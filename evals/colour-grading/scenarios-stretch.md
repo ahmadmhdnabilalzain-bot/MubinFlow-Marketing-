@@ -1,4 +1,4 @@
-# Scenarios (stretch): colourist
+# Scenarios (stretch): colour-grading
 
 Each scenario gives the full input. The agent has only the pack. Every
 client is a fictional business. Output expected: the stated decision

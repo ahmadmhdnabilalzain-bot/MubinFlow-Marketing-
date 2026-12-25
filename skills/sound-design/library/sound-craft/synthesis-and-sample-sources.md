@@ -8,7 +8,7 @@ success chime, a riser, a logo sting, a pad, a texture. It sits beside
 [music sources](music-sources.md) (what may be used) and the shared
 [music-led and synthesised sound][mlss].
 The agent has no synthesiser to play, so it writes the sound as code or
-as a patch sheet for the client's own sound designer.
+as a patch sheet for the client's own sound artist.
 
 ## What a top practitioner holds
 

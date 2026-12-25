@@ -13,7 +13,7 @@ file and promotional clips.
 ## Inputs
 
 The edited, mixed episode (a WAV or high-bit-rate file); the loudness
-target for the destination from the sound designer; the artwork; the
+target for the destination from the film editor; the artwork; the
 clip times; the caption file.
 
 ## Steps
@@ -77,7 +77,7 @@ The probe prints `Episode 1`.
 ## Decision points
 
 - Rule: speech loudness and the ceiling are the destination's, taken
-  from the sound designer's sheet.
+  from the film editor's sheet.
 - Rule: a waveform is decoration; where the audio is quiet, the
   waveform is small; use `scale=sqrt` or a fixed gain on the
   waveform branch only, not on the audio [judgment].
@@ -116,7 +116,7 @@ clip audio [S13901].
 - Cut at a breath or a pause: find silences with
   `silencedetect=n=-40dB:d=0.3` and cut inside one.
 - Mono speech at 96 kbps AAC measured as expected; keep the
-  show's loudness target from the sound designer's sheet.
+  show's loudness target from the film editor's sheet.
 - A caption file for every clip; a muted viewer has only the text.
 
 ## Choosing

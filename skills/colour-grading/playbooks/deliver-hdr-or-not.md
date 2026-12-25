@@ -134,7 +134,7 @@ in `../frameworks/hdr-reference-levels.md`, tests in
   file tagged HDR.
 - A film that mixes camera HDR and generated shots: SDR. Not an
   upgrade of generated shots: they sit at SDR diffuse white.
-- A platform row `[unverified]`: SDR, and tell the Film Editor. Not a
+- A platform row `[unverified]`: SDR, and note it for the edit. Not a
   public test upload.
 - A client who insists on HDR with no verified row: prepare the master,
   queue a private upload test. Not a promise.

@@ -1,4 +1,4 @@
-# Questions: community-manager, unit D1 (2 of 2)
+# Questions: community, unit D1 (2 of 2)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

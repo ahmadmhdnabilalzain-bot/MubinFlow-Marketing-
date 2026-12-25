@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-For the community manager. Public comments on public posts are
-data about the audience; they are also people. Reads here feed
+For community work by the social media manager. Public comments on public posts
+are data about the audience; they are also people. Reads here feed
 analysis and a reply queue; the agent does not reply from a read
 (SKILL.md, Acting alone).
 
@@ -27,7 +27,7 @@ has not connected the platform's inbox.
 2. Classify: question, complaint, praise, spam, other; language
    (Arabic, English, mixed, Hindi or Urdu in Roman script).
 3. Output: unanswered questions and complaints with links, to the
-   community manager's queue. Prefer the platform's own inbox via the
+   social media manager's queue. Prefer the platform's own inbox via the
    connected account when it exists; the public read misses hidden,
    filtered and deleted comments.
 

@@ -267,6 +267,6 @@ replaced by day-60 data.
 | `seo-specialist` | Arabic and English treatment pages | 2026-12-21 |
 | `ppc-specialist` | Search structure from the channel table | 2026-12-21 |
 | `cro-specialist` | Booking page and form review | 2026-12-21 |
-| `crm-email-specialist` | Advice only: recall is client's | 2026-12-21 |
-| `community-manager` | Voice and boundaries for replies | 2026-12-21 |
+| `cro-specialist` | Advice only: recall is client's | 2026-12-21 |
+| `social-media-manager` | Voice and boundaries for replies | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

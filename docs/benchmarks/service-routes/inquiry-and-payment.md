@@ -15,7 +15,7 @@ billing-rules.ts`, `packages/pay-stripe/README.md`.
    short brief, chosen colours, optional reference links (read by
    Firecrawl, as data). Stored as the first part of `client-brief`
    (a new `inquiry` section, no new artifact). Nothing is paid.
-2. **Automatic estimate**: the Costing Analyst builds the sheet from
+2. **Automatic estimate**: the Project Manager builds the sheet from
    the inquiry's scope variables (route files, "Costed"); price =
    total x 5, rounded up to AED 10, plus the sold rounds as their own
    line. Shown as `service-plan` in counts, never cost or multiplier
@@ -96,7 +96,7 @@ billing-rules.ts`, `packages/pay-stripe/README.md`.
 
 ## 4. Costing pack and artifacts
 
-- `skills/costing-analyst/`: a playbook "estimate from an inquiry"
+- `skills/costing/`: a playbook "estimate from an inquiry"
   (scope variables from thin input, the question list, when to refuse
   to estimate); the sheet template gains an "order" header (route,
   rounds sold, apart lines); a variance rule: work that trends past

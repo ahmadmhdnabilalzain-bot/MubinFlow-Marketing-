@@ -8,7 +8,7 @@ Use it when a name is still open, when a descriptor or tagline is to sit
 with the mark, or when the name's shape decides the mark's shape. A
 name is part of the mark: its length, letters and sound set the
 lockup. Naming is the client's; we do not sell it. The
-logo designer tests whether a name can carry a mark and builds the
+Brand Identity Designer tests whether a name can carry a mark and builds the
 lockup.
 
 ## Testing a name for a mark (before drawing)

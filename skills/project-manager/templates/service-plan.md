@@ -53,6 +53,6 @@ one figure and counts of pieces.
 |----|-------------------|----|
 | `account-manager` | What they do next | YYYY-MM-DD |
 | `operations-manager` | What they do next | YYYY-MM-DD |
-| `costing-analyst` | What they do next | YYYY-MM-DD |
+| `project-manager` | What they do next | YYYY-MM-DD |
 | `logo-designer` | What they do next | YYYY-MM-DD |
 ```

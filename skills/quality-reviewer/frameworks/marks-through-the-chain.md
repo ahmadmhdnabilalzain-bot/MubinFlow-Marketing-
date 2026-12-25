@@ -95,7 +95,7 @@ Per piece, per hop, write four answers (the record's section 1):
   assumed?
 
 Hops to list, in order: each generator; any stock or camera original;
-the designer or compositor export; the editor export; the colour and
+the design or composite export; the editor export; the colour and
 sound passes; the delivery encode for each platform. A hop whose
 answer is "assumed" is written `assumed`, never `kept`.
 

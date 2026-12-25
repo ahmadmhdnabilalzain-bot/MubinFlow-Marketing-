@@ -1,4 +1,4 @@
-# UAE culture map: index (unit G11, trend-analyst)
+# UAE culture map: index (unit G11, trends)
 
 Read this file to find the right culture method. Older files stay in
 [SKILL.md](../../SKILL.md).

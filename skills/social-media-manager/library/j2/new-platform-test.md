@@ -8,7 +8,7 @@ platform needs.
 
 ## When to use, and when not
 
-Use when a client or the trend analyst names a new platform or feature. Do not
+Use when a client or a trend watch names a new platform or feature. Do not
 use it for a platform the pack already covers (use [platform
 strategy](../../playbooks/platform-strategy.md)).
 
@@ -41,7 +41,7 @@ fail on gates 1 or 5.
    closes. Trap: a pilot with no stop date.
 3. **Never move the budget** from a proven platform in a pilot.
 4. **Watch list.** Platforms that fail gates 1 or 5 go on a list reviewed each
-   quarter with the trend analyst's note.
+   quarter with the trend watch's note.
 5. **Write the exit.** Decide what happens to the account if the pilot stops:
    a pinned note, a handle held, or deletion.
 

@@ -85,7 +85,7 @@ evidence: film-editor/tools.md (Interchange); video-editing/tool-map.md.
 
 10. After Effects
 senior: titles, motion graphics, compositing, logo reveals.
-agent: hands motion and composite to the compositor; motion-design pack
+agent: hands motion and composite to the film editor; motion-design pack
   gives numbers; Blender compositor named, part 2 not credited.
 rating: Partial
 evidence: motion-design/principles-as-numbers.md, logo-reveals.md;

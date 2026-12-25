@@ -37,7 +37,7 @@ against the source of the day; the client's or agency's adviser confirms.
 `vw` (Van Westendorp crossings), `gg` (Gabor-Granger revenue and profit
 peaks), `breakeven` (volume needed to repay a discount), `term-cost`
 (payment terms as a percentage). Run `node --test
-skills/costing-analyst/scripts/price-research.test.mjs`.
+skills/costing/scripts/price-research.test.mjs`.
 
 ## Shared
 

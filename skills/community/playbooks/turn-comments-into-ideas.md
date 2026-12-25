@@ -25,13 +25,13 @@ and the `content-calendar` slots that are open, the FAQ.
    ids, not names).
 4. Write each idea as a line: the question, the answer, the format that
    fits (reel, carousel, story, FAQ line), the pillar. Done when the
-   Social Media Manager could brief it.
+   idea could be briefed as it stands.
 5. Mark any idea that touches law, health, money or a person's story
    for the Account Manager before it goes; a customer's words or photo
    need their permission first.
-6. Hand to the Social Media Manager and the Copywriter on the weekly
-   hand-off; hand cultural or seasonal ideas to the trend analyst.
-   Done when the receivers have acknowledged.
+6. Put the ideas on your own publishing list and hand them to the
+   Copywriter on the weekly hand-off; check cultural or seasonal ideas
+   against the trends pack. Done when the receiver has acknowledged.
 7. Close the loop: when a post answers a question, reply to the people
    who asked with a link. Done when the log shows the reply.
 
@@ -45,7 +45,7 @@ and the `content-calendar` slots that are open, the FAQ.
   without claims the compliance pack restricts (health outcomes,
   comparisons).
 - Consumers say they want brands to understand cultural moments, not
-  copy every meme; check with the trend analyst before using one. [S17]
+  copy every meme; do the trends pack's check before using one. [S17]
 
 ## Quality gate
 
@@ -94,5 +94,5 @@ comments from one person do not.
   only.
 - One clear business reason, one asker: a note to the Account
   Manager. Not a post.
-- A cultural moment: the trend analyst. Not a meme chase.
+- A cultural moment: run the trends pack's check. Not a meme chase.
 - A repeated complaint: operations note. Not content.

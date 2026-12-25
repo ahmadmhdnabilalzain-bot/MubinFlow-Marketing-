@@ -4,7 +4,7 @@
 
 - Client: Tharwa Advisory (fictional)
 - Version: v1, 2026-12-14
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: signed off
 - Built from: `marketing-strategy` v2, `measurement-plan` v2,
   `access-checklist` v1
@@ -28,9 +28,9 @@
 ## Stages
 | Stage | Entry | Exit | Time-out | Owner | Size |
 |---|---|---|---|---|---|
-| Subscriber | consented form | reply | none | `crm-email-specialist` | 0 |
-| Lead | enquiry | booked | 90 d | `crm-email-specialist` | 1,900 |
-| Qualified | fit B+, band 2+ | booked | 60 d | `crm-email-specialist` | 0 |
+| Subscriber | consented form | reply | none | `cro-specialist` | 0 |
+| Lead | enquiry | booked | 90 d | `cro-specialist` | 1,900 |
+| Qualified | fit B+, band 2+ | booked | 60 d | `cro-specialist` | 0 |
 | Discovery held | call held | proposal | none | Arjun (business dev) | 0 |
 | Proposal | proposal sent | won, lost | none | Arjun (business dev) | 0 |
 | Customer | signed | ends | none | Hessa (partner) | 0 |
@@ -129,8 +129,8 @@
 | Item | Owner | Due |
 |---|---|---|
 | Referral leads go to Hessa, no nurture | Arjun (business dev) | 2026-12-21 |
-| Count consents from the 1,900 | `crm-email-specialist` | 2027-01-15 |
-| Weights review on won and lost data | `crm-email-specialist` | 2027-03-15 |
+| Count consents from the 1,900 | `cro-specialist` | 2027-01-15 |
+| Weights review on won and lost data | `cro-specialist` | 2027-03-15 |
 
 ## Hand-off
 | To | What they do next | By |

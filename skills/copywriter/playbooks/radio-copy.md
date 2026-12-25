@@ -35,8 +35,8 @@ ask the strategist and name no listening figure that you were not given.
   against each other. [S89] The abstract does not name Arabic, so the Arabic
   word budget below is a working figure to measure on the first job. [judgment]
 - Broadcasters need a written specification and clear the spot before
-  airing; ask each station for its lead time [judgment]. The sound
-  designer holds the audio specifications (`sound-designer` pack, its
+  airing; ask each station for its lead time [judgment]. The film
+  editor holds the audio specifications (`sound-design` pack, its
   `uae.md`). Rules on tobacco, health, finance and other categories
   apply to radio as to any medium: [compliance](../../compliance/SKILL.md).
 
@@ -103,8 +103,8 @@ ask the strategist and name no listening figure that you were not given.
     dates, the voices as labelled parts, sound cues in brackets, the
     tag last; English in capitals with wide line spacing so the
     announcer can read it [S84], Arabic in normal case with its
-    vowelling. Hand to the creative director, then to the sound
-    designer for music, sound and mix.
+    vowelling. Hand to the creative director, then to the film
+    editor for music, sound and mix.
 
 ## Word budgets
 
@@ -269,7 +269,7 @@ claim leaves radio.
 
 `copy-deliverable`: the script per length and language in broadcast
 layout, the timing sheet, the claims log; hand-off to the Creative
-Director and the Sound Designer.
+Director and the Film Editor.
 
 ## Failure modes
 

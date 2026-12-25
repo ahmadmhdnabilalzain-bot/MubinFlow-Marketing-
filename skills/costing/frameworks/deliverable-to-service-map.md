@@ -20,7 +20,7 @@ platforms). Done when each run has a token budget
   for a moving story; cost it as what it is.
 - **Short film (reel)**, 30 to 45 seconds, up to 60 (4wi):
   Generation Specialist, Film
-  Editor, Sound Designer and Compositor runs; start stills (one per
+  Editor runs (edit, sound and composite passes); start stills (one per
   shot of 5 seconds, so four for 20 seconds); Happy Wan seconds at
   1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
   language at a minute per 1,000 characters; one music track (no
@@ -29,7 +29,7 @@ platforms). Done when each run has a token budget
   takes ([coverage](coverage-and-film-seconds.md)); the 4 shots of
   5 seconds above are the first-pass line.
 - **Long film**, over 30 seconds: as a short film at its seconds, plus
-  a Colourist run; the generated seconds scale with length.
+  a grade run; the generated seconds scale with length.
 - **3D or rendered shot**: add RunPod GPU time at the frames and
   seconds a frame ([rate card](rate-card.md)).
 
@@ -68,7 +68,7 @@ piece resized.
 ## Choosing
 - Picture route: one still, one claim. Carousel: five stills, one per
   slide. Short film: shots at five seconds by class. Long film: the
-  same plus a Colourist run. A story is costed as what it is.
+  same plus a grade run. A story is costed as what it is.
 - Does not fit: a shoot or real-world service (use the
   [field-work card](field-work-card.md)); a website or logo (use the
   [route lines](service-route-lines.md)).

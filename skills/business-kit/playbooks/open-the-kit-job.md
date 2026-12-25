@@ -35,7 +35,7 @@ client's licence documents and logo files, if any.
    sheet; no licence line is laid out before it.
    Logo package job: the cards, the email signatures and the stamp
    are inside the logo package, and start only after the client
-   confirms the logo (the logo designer hands the job over). Cards:
+   confirms the logo (your own logo work ends there). Cards:
    three drafts, the client picks one. Stamp: delivered in blue
    and black as vector files; making the physical stamp is not
    included. Printing is not included. Done when the job note says so.
@@ -67,7 +67,7 @@ client's licence documents and logo files, if any.
 
 ## What the client must give (logo package)
 
-- The confirmed logo files from the logo designer.
+- The confirmed logo files from your logo work.
 - Per card person: name, title, one direct phone, email on their own
   domain, website; an address only for a retail or clinic client.
 - Answers to the card questions: faces (two by default), QR code or

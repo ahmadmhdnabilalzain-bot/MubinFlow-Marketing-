@@ -1,4 +1,4 @@
-# Tools of the compositor
+# Tools of the composite pass
 
 Verified: 2026-12-06
 
@@ -45,7 +45,7 @@ From the filters documentation [S7]:
 - Licence: FFmpeg is LGPL; some optional parts are GPL [S19].
 - **Pitfall**: a one-line filter that looks right on one frame.
 
-## Desk compositors (knowledge; we hold no seat)
+## Desk compositing artists (knowledge; we hold no seat)
 
 Layer-based tools stack layers; node-based tools connect operations in
 a graph [S6]. The agent specifies the task and the measures and

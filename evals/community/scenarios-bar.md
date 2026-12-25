@@ -1,4 +1,4 @@
-# Scenarios: community-manager, senior bar
+# Scenarios: community, senior bar
 
 Each scenario gives the full input. The agent has only the pack.
 

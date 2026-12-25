@@ -101,7 +101,7 @@ Flare 1207; GPT Image 2.5 Sunburst 1205; Nano Banana 3 1189; Seedream 5.5
 
 ## 2. Arabic type in an image
 
-- Best tool: our own renderer (Blender text, compositor, `arabic-editor`
+- Best tool: our own renderer (Blender text, compositing, `arabic-editor`
   check). The brand's words, prices and legal lines are laid on, never
   asked of a model. No model board tests Arabic type; the search of
   2026-12-10 found no controlled test of GPT Image 2.6 or Nano Banana 3
@@ -135,7 +135,7 @@ exact movement. No Flash, Lite, Mini, Turbo or Draft variant.
 
 - Pick: Muse Video 2 or Happy Wan, from the client's photographs as
   references.
-- Limit: the packshot is pasted in the compositor; a frame-by-frame
+- Limit: the packshot is pasted in the film editor; a frame-by-frame
   compare to the plate decides acceptance. Judgment on top of the board.
 
 ### 3b. Character shot (an AI person across shots)

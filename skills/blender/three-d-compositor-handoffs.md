@@ -2,14 +2,14 @@
 
 Verified: 2026-12-10 (bpy 5.3.1, Cycles on the CPU, run headless).
 
-Read for: what a 3D render must hand to the compositor and the
-grader: the passes to write, a multi-layer EXR, camera numbers that
+Read for: what a 3D render must hand to compositing and the
+grade: the passes to write, a multi-layer EXR, camera numbers that
 match a plate, and a product rendered into live footage with its
 shadow. The nodes themselves are in compositor-nodes-io.md and
 compositor-nodes-alpha-math-filters.md; keying and tracking are in
 compositor-keying-masks.md and tracking-and-stabilisation.md.
 
-Fits: what a 3D render must hand to the compositor and the grader: passes, a
+Fits: what a 3D render must hand to compositing and the grade: passes, a
 multi-layer EXR, camera numbers that match a plate, and a product rendered
 into live footage.
 
@@ -36,7 +36,7 @@ Not for: the nodes themselves, which are in the compositor-nodes files.
   Render Layers node outputs half as many images as the levels set
   [S51]. Use it, not the object index, for hair, glass and anything
   anti-aliased (compositor-keying-masks.md).
-- What the compositor uses each for: **depth** for defocus and fog
+- What compositing uses each for: **depth** for defocus and fog
   (lens-and-finish-effects.md), **mist** for atmosphere, **normal**
   for relighting, **diffuse colour and AO** for a texture or contact
   tweak, **vector** for motion blur, **shadow catcher** for ground
@@ -59,7 +59,7 @@ Results when run (320 x 180, 16-bit, DWAA) [S40]:
   `file_output_items`; the old `file_slots`, `layer_slots` and
   `base_path` are removed [S55]. This pack's scripts did not run the
   node; the render-result route above did.
-- Write the EXR for the grader at 16-bit half float with DWAA or ZIP;
+- Write the EXR for the grade at 16-bit half float with DWAA or ZIP;
   8-bit PNG cannot hold depth or normals (delivery-and-export.md).
   [judgment]
 
@@ -138,7 +138,7 @@ cam.data.lens = 35
 cam.location, cam.rotation_euler = (0, -3, 1), (math.radians(80), 0, 0)
 sc.collection.objects.link(cam)
 sc.camera = cam
-# passes the compositor and the grader will want
+# passes compositing and the grade will want
 vl.use_pass_z = vl.use_pass_normal = vl.use_pass_mist = True
 vl.use_pass_diffuse_color = vl.use_pass_ambient_occlusion = True
 vl.use_pass_object_index = vl.use_pass_cryptomatte_object = True
@@ -245,7 +245,7 @@ How it works [S52][S40]:
 
 ## Checks the agent can run
 
-- The EXR holds every part the compositor expects (list the parts).
+- The EXR holds every part compositing expects (list the parts).
 - Far-corner pixels of the composite equal the plate (3 steps).
 - Shadow pixel ratio to the plate within the range the brief gives
   [judgment].

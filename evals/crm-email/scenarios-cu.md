@@ -1,4 +1,4 @@
-# Scenarios (course upgrade): crm-email-specialist
+# Scenarios (course upgrade): crm-email
 
 Each scenario gives the agent its full input. The agent has only its
 pack.

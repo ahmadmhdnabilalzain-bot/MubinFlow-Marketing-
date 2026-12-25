@@ -34,8 +34,8 @@ Each item: how it looks, when it shows, the edit's answer.
   loops. Shows in slow shots. Edit: shorten, speed up 110 to 120 per
   cent, cut on the action before the fault.
 - **Flicker and shimmer.** Fine patterns (a thobe's weave, a mosaic, a
-  keyboard) crawl. Shows on a phone more than on a monitor. Edit: ask the
-  `colourist` for a temporal denoise; hide behind a graphic or a
+  keyboard) crawl. Shows on a phone more than on a monitor. Edit: run a
+  temporal denoise in the grade pass; hide behind a graphic or a
   scale change; do not hold.
 - **Foot slide and floaty movement.** The body glides. Shows in a walk.
   Edit: cut to a close or to the face; hide with a match cut.
@@ -53,7 +53,7 @@ Each item: how it looks, when it shows, the edit's answer.
 - **Looping and repetition.** The clip repeats its own movement. Shows
   past 4 to 6 seconds. Edit: use one pass of the loop only.
 - **Banding and blocks.** Gradients step; dark areas block. Shows in sky
-  and skin. Edit: ask the `colourist`; never crush the blacks to hide.
+  and skin. Edit: treat it in the grade pass; never crush the blacks to hide.
 - **Start and end artefacts.** The first 4 to 8 frames settle; the last
   12 to 24 frames drift or dissolve. Edit: cut in after the settle and
   out before the drift. [judgment]
@@ -131,7 +131,7 @@ footage: denoise the generated clip lightly, then lay one grain over
 the whole merge, the real and the generated together. Do not add grain
 to both clips: two grains stack, show at the join and read as a
 filter. Done when the join shows no change of texture at full size.
-The grain is the `colourist`'s pass; ask for it in the `grade-pass`
+The grain belongs to the grade; write it into the `grade-pass`
 request, naming one grain over the merge.
 
 ## Evidence for a disputed fault

@@ -1,4 +1,4 @@
-# Rubric W4 (crm-email-specialist)
+# Rubric W4 (crm-email)
 
 Scores as in `rubric.md`: 0 wrong; 1 junior; 2 competent; 3 senior.
 

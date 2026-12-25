@@ -44,7 +44,7 @@ shape overlay. Say so in the pass.
 
 ## Step 2: the hit frame (trailers and sound-led cuts)
 
-The Sound Designer's hit is a trailer frame number. It is the first
+The sound pass's hit is a trailer frame number. It is the first
 frame of ignition, not the middle of the flash.
 
 1. Convert both ways and write both: frame 1032 at 24 fps is
@@ -62,11 +62,11 @@ frame of ignition, not the middle of the flash.
    frame 24 has 24 frames (frames 24 to 47) for the whole effect: a
    fireball that needs 36 frames to grow, smoke that needs 60 and haze
    that needs 60 are cut short. Say so to the Creative Director; do
-   not move the cut (the Film Editor owns it). Size every element to
+   not move the cut (the edit pass owns it). Size every element to
    the frames the cut leaves.
 4. Frame ranges: first and last both counted. When a brief gives a
    range whose count does not match (1790 to 1850 given as 60, but 61
-   counted at both ends), ask the Film Editor which frame is the first
+   counted at both ends), check in your edit which frame is the first
    of the next shot; do not guess.
 
 ## Step 3: the explosion, as numbers
@@ -158,7 +158,7 @@ the interactive light as a curve per frame, not a glow:
   halo band within 6 levels; banding test at 400 per cent (four
   times contrast); grain within 20 per cent of the plate's; before
   and after of the same frames. Peaks listed by frame against the
-  Sound Designer's hit frames.
+  sound pass's hit frames.
 
 ## Landmarks and credentials
 

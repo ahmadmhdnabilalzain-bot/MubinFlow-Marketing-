@@ -1,4 +1,4 @@
-# Scenarios: sound-designer (senior bar additions)
+# Scenarios: film-editor (senior bar additions)
 
 Each gives the agent its whole input. The agent has only the pack.
 All clients are fictional. Today is 2026-12-10.

@@ -47,7 +47,7 @@ the sheet shows a visible jump when flipped.
   size (measures-and-tolerances); a generated white-point drift does
   not.
 - Light direction differs (a shadow on the other side): no grade fixes
-  it. Ask the Film Editor for a cut-away or a different take.
+  it. Cut away or take a different take in your edit pass.
 - A generated shot with a different white point: correct to the hero
   on a neutral; if there is no neutral, on skin; if neither, on the
   brand's known white.

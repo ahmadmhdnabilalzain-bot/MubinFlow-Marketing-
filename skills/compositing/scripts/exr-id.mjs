@@ -1,4 +1,4 @@
-// Checks a compositor makes on files that carry ids and depth:
+// Checks a composite pass makes on files that carry ids and depth:
 // the Cryptomatte id of a name, the size of a half-float step, and how
 // wide the bands of an 8-bit ramp are. Spec: Cryptomatte (S10801),
 // OpenEXR (S10800). Run: node exr-id.mjs <name> | node exr-id.mjs --half 4096

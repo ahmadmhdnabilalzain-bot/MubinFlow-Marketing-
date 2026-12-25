@@ -1,6 +1,6 @@
 # 12. Plan: lifecycle map for app members (screen: plan)
 
-Producer: crm-email-specialist. Sign-off: account-manager; client
+Producer: cro-specialist. Sign-off: account-manager; client
 approves; the approved message flow becomes a standing release. Shape:
 `lifecycle-map`. Rehearsal. Sends rely on the client's own accounts for
 email, WhatsApp, SMS and push; the agency drafts and the client's

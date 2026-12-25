@@ -146,7 +146,7 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
   - Do not touch: the Abu Dhabi page edit until the paid cut is read.
   - Report back: Nothing to report.
   - Dependencies: Nothing to report.
-- `crm-email-specialist`:
+- `cro-specialist`:
   - Do this week: draft the review-request message for Khalid (owner);
     the client sends it itself (we sell no messaging campaigns).
   - Do not touch: the customer list.
@@ -177,7 +177,7 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
 | `seo-specialist` | Holds the page edit | 2026-08-22 |
 | `ppc-specialist` | Actions in its block | 2026-08-24 |
 | `cro-specialist` | Reads the copy test | 2026-08-28 |
-| `crm-email-specialist` | Drafts the review message | 2026-08-24 |
+| `cro-specialist` | Drafts the review message | 2026-08-24 |
 | `account-manager` | Takes the message and asks to the client | 2026-08-22 |
 | `project-manager` | Moves the target CPA review to 2026-08-28 | 2026-08-22 |
 | `web-developer` | Nothing to report: no work this week | 2026-08-22 |

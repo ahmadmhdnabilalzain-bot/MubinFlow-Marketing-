@@ -1,4 +1,4 @@
-# Scenarios: sound-designer
+# Scenarios: film-editor
 
 Each scenario gives the agent its whole input. The agent has only the
 pack. All clients are fictional.

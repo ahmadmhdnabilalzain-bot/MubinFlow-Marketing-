@@ -9,7 +9,7 @@ gives a capacity model, and a way to train a client's in-house team.
 
 Use when a client asks for more posts, when a new platform is proposed,
 when a calendar slips and when a client team will take over part of the
-work. Do not use it to bill: the costing analyst prices; this file
+work. Do not use it to bill: the project manager prices; this file
 counts hours.
 
 ## Method

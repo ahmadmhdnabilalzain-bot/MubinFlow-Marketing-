@@ -10,7 +10,7 @@ When you need X, read from the line of Y:
 
 ## When to use
 
-The colourist has no calibrated eye, so the grade is judged by
+The agent has no calibrated eye, so the grade is judged by
 numbers (`../../frameworks/measures-and-tolerances.md` sets the
 tolerances; `../../frameworks/reading-scopes.md` the scopes). This file
 is the code that produces those numbers. Everything ran here on 14 Dec
@@ -18,7 +18,7 @@ is the code that produces those numbers. Everything ran here on 14 Dec
 OpenImageIO 3.2.3.0 (`pip install OpenImageIO`). The frame-level
 measures with OpenImageIO (`--diff`, `--printstats`) are held in the
 `video-editing` pack (library `h9`, image-measures-oiio); this file
-adds only what a colourist needs on top and does not repeat it.
+adds only what a grade needs on top and does not repeat it.
 
 ## Per frame
 

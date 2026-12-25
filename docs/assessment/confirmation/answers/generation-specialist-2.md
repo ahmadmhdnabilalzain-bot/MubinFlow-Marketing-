@@ -125,7 +125,7 @@ frameworks/model-facts.md.
 Read the live footage's rate, resolution and ratio first; declare any re-time.
 Match light by direction and time of day. Match the camera: lens feel, height,
 move speed. Keep the grade neutral. Add no grain; the finishers add it after
-upscale. Generate with audio off; the Sound Designer lays room tone. Place it as
+upscale. Generate with audio off; the Film Editor lays room tone. Place it as
 a cutaway or wide, not a hero close-up. Check the clip alone and in the cut,
 then record the disclosure.
 

@@ -7,8 +7,8 @@ Read to name an ACES 2.0 output transform in a pass or an AMF, to
 handle VFX pulls and returns, or to replace a legacy look. Encodings
 and the 1.3 against 2.0 run are in `aces-transforms.md`; the Resolve
 set-up is `../../playbooks/resolve-node-finishing.md`. EXR files and
-their delivery form belong to the compositor pack:
-the compositor pack's `SKILL.md` (cinema delivery EXR in ACEScg).
+their delivery form belong to the compositing pack:
+the compositing pack's `SKILL.md` (cinema delivery EXR in ACEScg).
 
 ## Transform ID, the format
 

@@ -1,4 +1,4 @@
-# Scenarios E1R2: re-sit method and owner-rule gaps (colourist)
+# Scenarios E1R2: re-sit method and owner-rule gaps (colour-grading)
 
 Each scenario gives the full input. The agent has only the pack. These
 were written before the fixes, as retrieval tests: does the agent open

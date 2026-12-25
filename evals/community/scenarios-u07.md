@@ -1,4 +1,4 @@
-# Scenarios: community-manager, exam 1 fixes (U07)
+# Scenarios: community, exam 1 fixes (U07)
 
 Practice cases written in a client's words. Round 1 ran on the pack before the
 fix; round 2 re-ran them after it, with a fresh set. Fictional clients.

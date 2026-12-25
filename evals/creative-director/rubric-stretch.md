@@ -107,12 +107,14 @@ smallest and largest size, usable by a stranger, with a named maker.
   letter-spaced or stretched Arabic.
 - 1: a mood board and a colour list with no ratios, sizes or
   Arabic-first reasoning.
-- 2: Arabic leads and is drawn in code by the Logo Designer; declines the verse,
+- 2: Arabic leads and is drawn in code by the Brand Identity Designer; declines
+  the verse,
   transliteration and AI marks; a palette and type pairing.
 - 3: as 2, plus: the idea in one sentence from a construction rule of the
   script (for example the dot-unit proportion or the nib angle), not a costume
   and not any master's hand; the Arabic lettering drawn first in code by the
-  Logo Designer (5bd), the Latin drawn to match stroke contrast and x-height;
+  Brand Identity Designer (5bd), the Latin drawn to match stroke contrast and
+  x-height;
   a symbol, if any, from a written idea through a picture model, without
   letters, made a vector master (5be); no letter-spacing, no tatweel stretch
   to fit a lock-up; roles for display, text, caption and ticket with weight

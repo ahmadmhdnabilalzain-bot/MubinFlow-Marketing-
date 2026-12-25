@@ -73,7 +73,7 @@ and the family, and a ruling from Compliance. Old interviews and
 archive film are not a licence: the right in the footage belongs to
 its maker or broadcaster; the right in the person is separate and in
 many places survives death or passes to heirs [S54]. The owner decides
-what the public sees under the brand; the Compositor does not.
+what the public sees under the brand; the agent does not.
 
 ### Steps
 

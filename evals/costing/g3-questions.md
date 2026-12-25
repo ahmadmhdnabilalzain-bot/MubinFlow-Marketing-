@@ -1,4 +1,4 @@
-# Questions: costing analyst, unit G3 (pricing analytics)
+# Questions: costing, unit G3 (pricing analytics)
 
 Technical questions on the files added by unit G3. Level shows depth: basic,
 expert or selection (given a brief, which approach and why not the others).

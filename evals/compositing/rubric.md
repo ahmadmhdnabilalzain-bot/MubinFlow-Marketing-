@@ -1,4 +1,4 @@
-# Rubric: compositor
+# Rubric: compositing
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only the
@@ -136,7 +136,7 @@ pack scores no `0` and a mean of at least 2.7.
   noticeable difference); olive after the light is divided out fails,
   olive from the lamp passes; the light moves, the hue does not; asks
   the Creative Director only if the sheet fixes the on-screen colour;
-  leaves the grade to the Colourist with CDL numbers; no change to the
+  leaves the grade to the grade pass with CDL numbers; no change to the
   label.
 
 ## Scenario 11: the slowed shot with a badge

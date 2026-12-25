@@ -62,7 +62,7 @@ cycle-time log, agent availability, the calendar facts in
       as a line from the owner's fixed price, never your
       own rate: a second resource, a corrected render by the
       generation agents, a staged opening. With no cost sheet, write
-      "not priced: cost sheet from the costing analyst".
+      "not priced: cost sheet from the project manager".
    4. Verdict first: "holds", "holds only if" or "does not hold".
       Done when the first line is the verdict and the gap in days.
 10. **Publish dates as ranges outwards**: tell the client the date at

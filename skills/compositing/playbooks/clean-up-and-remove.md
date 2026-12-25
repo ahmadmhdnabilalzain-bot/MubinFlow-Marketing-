@@ -28,8 +28,8 @@ the `generation-plan` (for a generated shot, a re-take may be cheaper).
 2. Climb the ladder from the cheapest rung:
    1. reframe or crop it out (check the delivery size and the safe
       zones in `platform-specs`);
-   2. cut to another take or shorten the shot (a Film Editor matter:
-      ask, never do);
+   2. cut to another take or shorten the shot (an edit pass matter:
+      never do it inside the composite);
    3. patch from other frames on a locked shot: the clean background
       from a frame where the object was elsewhere, placed by the track;
    4. fill from surrounding pixels, patch by patch (inpainting uses

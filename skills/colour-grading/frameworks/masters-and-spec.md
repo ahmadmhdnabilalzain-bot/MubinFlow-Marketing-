@@ -2,7 +2,7 @@
 
 Read when someone asks "what do I hand over": a social master, a
 broadcast or cinema file, an outdoor screen file, an archive. The
-bytes are the Film Editor's; the colour is yours. Sizes and codecs
+bytes are the edit pass's; the colour is the grade's. Sizes and codecs
 for each destination are in platform-specs; read them before you
 write a number here.
 
@@ -19,7 +19,7 @@ write a number here.
 - A 10-bit 4:2:2 intermediate keeps gradients (sky, wall) that an
   8-bit one bands. Apple ProRes 422 is a 10-bit 4:2:2 intermediate
   codec; ProRes 4444 supports up to 12 bits per channel [S28]. Ask
-  the Film Editor for a ProRes 422 HQ or equivalent master when the
+  for a ProRes 422 HQ or equivalent master from the edit when the
   film has gradients or generated shots, and an H.264 or H.265 file
   only as the platform upload copy [judgment].
 - Generated footage is usually 8-bit: a 10-bit master of it does not
@@ -66,13 +66,13 @@ Write one line per master (space; transfer; range; white; check;
 owner), never one file for three screens:
 
 - Cinema: P3 with DCI white; gamma 2.6; full range in the package;
-  48 cd/m2; probed to the spec supplied; file owner Film Editor.
+  48 cd/m2; probed to the spec supplied; file owner: the edit pass.
 - Lobby wall: BT.709; BT.709 transfer; limited range; SDR white;
-  probed, wall spec asked for; file owner Film Editor.
+  probed, wall spec asked for; file owner: the edit pass.
 - Social 9:16: BT.709; BT.709 transfer; limited; SDR white; probed,
-  crop checked; file owner Film Editor.
+  crop checked; file owner: the edit pass.
 
-The colourist owns the numbers in each row; the Film Editor owns the
+The grade pass owns the numbers in each row; the edit pass owns the
 file; the client's authorised user releases.
 
 ## Probe before it leaves

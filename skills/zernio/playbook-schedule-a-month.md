@@ -33,7 +33,7 @@ analytics; the workspace's account count (for cost).
    [scopes](scopes-and-access.md)).
 3. **Cost check.** Run the plan through the checker with the
    workspace count. Done when the cost is under half the smaller
-   package price, or the costing analyst has the note and
+   package price, or the project manager has the note and
    the managing director has settled it
    ([pricing](pricing-and-cost.md)).
 4. **Build the plan JSON.** One row per platform entry: time,

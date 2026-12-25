@@ -12,7 +12,7 @@ AFTER:
   website / web-developer: 5/6 = 0.83  off: skills/measurement/library/examples/tracking-build-clinic.md
   website / cro-specialist: 6/6 = 1.00
   logo-and-identity / logo-designer: 6/6 = 1.00
-  logo-and-identity / business-kit-designer: 6/6 = 1.00
+  logo-and-identity / business-kit: 6/6 = 1.00
   social-content / social-media-manager: 6/6 = 1.00
   social-content / copywriter: 6/6 = 1.00
   seo-geo / seo-specialist: 6/6 = 1.00

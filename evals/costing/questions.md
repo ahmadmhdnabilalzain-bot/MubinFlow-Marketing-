@@ -1,4 +1,4 @@
-# Costing Analyst questions
+# Costing questions
 
 Factual questions an agent must answer from the pack. Answers carry
 the file that holds them.
@@ -151,7 +151,7 @@ File: playbooks/refresh-rate-card.md.
 
 ### Q29
 "Set up the rate card so a reader can trust it." Per-row provenance,
-snapshot with SHA-256, Costing Analyst the only editor with a script
+snapshot with SHA-256, Project Manager the only editor with a script
 check, expiry date read + 30 days, a change-log line per edit.
 File: playbooks/refresh-rate-card.md.
 

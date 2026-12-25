@@ -67,7 +67,7 @@ patterns, checks and fixes are in the files named below.
 - CAM-CR-9: hold the end frame 1 to 1.5 seconds.
 - CAM-CR-10: shorten the line before the hold.
 - CAM-CL-1: ask for a neutral, gradable base.
-- CAM-CL-2: name the look in numbers for the colourist.
+- CAM-CL-2: name the look in numbers for the film editor.
 - CAM-CL-3: one look per film.
 - CAM-CL-4: brand colours are facts.
 - CAM-CL-5: skin on its line.
@@ -81,7 +81,7 @@ patterns, checks and fixes are in the files named below.
   reviewer applies CAM-CT-2 and CAM-CT-5.
 - No tool reports the lens look of a made clip; the reviewer judges it.
 - No automatic match of colour between a Muse Video 2.0 clip and a
-  Happy Wan clip; the colourist matches by hand and scopes.
+  Happy Wan clip; the film editor matches by hand and scopes.
 - No controllable camera path for the film models: moves are asked in
   words and checked after; a path from the 3D engine is the fallback
   (see the blender pack).

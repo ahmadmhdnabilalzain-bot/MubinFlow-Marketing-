@@ -1,4 +1,4 @@
-# Questions: community-manager, senior bar
+# Questions: community, senior bar
 
 ### QB1 How long after a comment may a Facebook private reply be sent,
 and how many messages?

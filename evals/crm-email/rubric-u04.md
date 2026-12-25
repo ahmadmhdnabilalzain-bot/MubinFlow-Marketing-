@@ -1,4 +1,4 @@
-# Rubric U04 (crm-email-specialist)
+# Rubric U04 (crm-email)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete and dated (C). One point each.

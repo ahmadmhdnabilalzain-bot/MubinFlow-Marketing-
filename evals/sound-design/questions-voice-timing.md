@@ -1,4 +1,4 @@
-# Sound designer: voice-led timing
+# Film editor: voice-led timing
 
 ### Q1
 A film cut to an English voice now takes an Arabic voice. What does the

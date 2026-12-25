@@ -7,7 +7,7 @@ budget needs a music-rights line, or when someone says "the new music
 fee". The law and the bodies are in compliance
 [music and broadcast rights](../../../compliance/music-and-broadcast-rights.md);
 this file adds the tariff table as published, who it falls on, and how
-a sound designer prices the line. It is not legal advice and the status
+the film editor prices a sound line. It is not legal advice and the status
 below changes: re-read it before any advice.
 
 ## Status at the date above
@@ -73,7 +73,7 @@ inside each range was not published in the summary.
 - A library track with a licence that covers public performance: the
   library says so on its terms; do not assume.
 
-## How a sound designer prices the line
+## How to price a sound line
 
 1. Name the use: venue, on-air, online film, event.
 2. For a venue, give the range for its sector and say "range

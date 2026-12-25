@@ -81,8 +81,8 @@ delivery [S9]. Resample once; never up and down.
 A layout names the channels: `mono`, `stereo`, `5.1`. Many files
 claim a layout their data does not match; probe `channel_layout`
 and `channels`. Stereo from 5.1: `-ac 2` uses default downmix
-coefficients that lower the centre; for a film mix, ask the sound
-designer for a stereo mixdown instead [judgment].
+coefficients that lower the centre; for a film mix, ask the film
+editor for a stereo mixdown instead [judgment].
 
 ```sh
 ffmpeg -i in.mp4 -vn -af "aformat=channel_layouts=stereo" \

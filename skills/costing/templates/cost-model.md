@@ -1,6 +1,6 @@
 # Template: cost-model
 
-Artifact id `cost-model`. Producer: Costing Analyst. Reviewer:
+Artifact id `cost-model`. Producer: Project Manager. Reviewer:
 `operations-manager`. Sign-off: `managing-director`. Never released:
 it stays inside the agency and the client never sees it. It costs one
 package line by line, in USD, and feeds the proposal or the
@@ -11,7 +11,7 @@ recommendation; pricing is parked (4qq, 4qy), so it holds no price.
 
 - Client: client name
 - Version: v<n> (a whole number), YYYY-MM-DD
-- Author: `costing-analyst`
+- Author: `project-manager`
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `client-brief` v<n>
@@ -52,5 +52,4 @@ recommendation; pricing is parked (4qq, 4qy), so it holds no price.
 |----|-------------------|----|
 | `account-manager` | What they do next | YYYY-MM-DD |
 | `managing-director` | What they do next | YYYY-MM-DD |
-| `project-manager` | What they do next | YYYY-MM-DD |
 ```

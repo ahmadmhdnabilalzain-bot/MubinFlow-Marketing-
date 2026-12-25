@@ -50,7 +50,7 @@ When you need X, read from the line of Y:
   water, and long characters with lip sync. These are film, made
   with pixels (`frameworks/makers-video.md`).
 - Rights: an animation from a library carries its own licence; log it
-  like any element (`licensed-element-log` in the compositor pack).
+  like any element (`licensed-element-log` in the compositing pack).
 
 ## Size and playback
 

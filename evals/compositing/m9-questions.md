@@ -1,8 +1,8 @@
-# Questions: compositor, unit M9 (ids, colour, repair, glow, capture, tools)
+# Questions: compositing, unit M9 (ids, colour, repair, glow, capture, tools)
 
 Technical questions with keys (4gs). Core first, then expert; the
 selection questions give a brief and ask which approach and why not the
-others (4gx). Files are in `skills/compositor/library/m9/`.
+others (4gx). Files are in `skills/compositing/library/m9/`.
 
 ### CM1 (core)
 How many 8-bit levels does a straight ramp from 0.20 to 0.30 across 1,920

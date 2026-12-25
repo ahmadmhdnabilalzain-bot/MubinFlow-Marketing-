@@ -1,4 +1,4 @@
-# Scenarios: colourist, fixes from the judges (FX4)
+# Scenarios: colour-grading, fixes from the judges (FX4)
 
 ## Scenario C1: warm premium on a real harbour
 

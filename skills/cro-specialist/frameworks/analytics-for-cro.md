@@ -7,7 +7,7 @@ Use when setting up or reading funnels, events and segments. The
 definitions of metrics, UTM and attribution are in the
 [measurement pack](../../measurement/SKILL.md); the tracking plan is
 the marketing-analyst's `measurement-plan`. This file holds what the
-CRO Specialist needs from them.
+Conversion Specialist needs from them.
 
 ## Events a CRO needs
 

@@ -14,7 +14,7 @@ When you need X, read from the line of Y:
 
 Use it when picture changes after the grade has started (a re-cut, a
 new version, a proxy swap) or when a grade must move between tools.
-The editor's side, frame rates and interchange files, is held in the
+The edit side, frame rates and interchange files, is held in the
 `video-editing` pack (`conform-and-interchange.md`); this file holds
 only what the grade needs on top. The ColorTrace facts are from the
 Resolve 20 Reference Manual, chapter 149 [S10703]; the relink check

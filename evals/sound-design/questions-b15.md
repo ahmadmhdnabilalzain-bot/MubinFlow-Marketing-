@@ -1,4 +1,4 @@
-# Sound designer: immersive files and QC tolerance (B15)
+# Film editor: immersive files and QC tolerance (B15)
 
 ### Q1
 An IAMF loudness block has `info_type` 21 and `loudness_range` 9. What

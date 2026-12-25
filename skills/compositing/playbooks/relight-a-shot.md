@@ -11,7 +11,7 @@ highlight, a shot that must match its neighbours' light.
 ## Inputs
 
 The shot, the neighbouring shots, the `look` of the grade (if the
-grade pass exists, read it; grade is the Colourist's), the brief.
+grade pass exists, read it; the grade pass owns it), the brief.
 
 ## What the bench can and cannot do
 
@@ -41,7 +41,7 @@ shot. See [who does the work](../frameworks/who-does-the-work.md).
    against the plate's. Targets in the
    [light framework](../frameworks/light-shadow-reflection.md).
 5. Check skin: relighting a face changes skin tone; leave tone to the
-   Colourist and ask for a hold on the grade for that shot if the
+   grade pass and ask for a hold on the grade for that shot if the
    change is large.
 6. Compare with the next and previous shots at normal speed; the light
    must not jump at the cut.
@@ -57,12 +57,12 @@ shot. See [who does the work](../frameworks/who-does-the-work.md).
   direction; costs a paid task, so it needs an estimate first.
 - New shot: fits a hard shadow across a face in a generated shot; it
   is cheaper than any repair.
-- Near alternative: a grade (Colourist) when the whole piece needs the
+- Near alternative: a grade (grade pass) when the whole piece needs the
   mood; a relight cannot do that, and a grade cannot move one light.
 
 ## Decision points
 
-- The change is a mood for the whole piece: it is a grade (Colourist),
+- The change is a mood for the whole piece: it is a grade (grade pass),
   not a relight.
 - A face needs relighting and the face is a real person's: keep it
   honest; ordinary clean-up only; larger changes need consent on file.

@@ -21,7 +21,7 @@ barcode) and the base were never photographed. Reserve USD 45.00 with a
 ## What we make and do not make
 
 - Made: steam, bean pour, light-sweep and counter plates with no tin.
-- Composited by the compositor: the real tin, from the new photographs.
+- Composited by the film editor: the real tin, from the new photographs.
 - Not made: the back panel text, barcode or roast date (the printer's
   vector file is the source, asked for in the same message), a turn
   before four sides exist, any lettering in the film.
@@ -33,7 +33,7 @@ barcode) and the base were never photographed. Reserve USD 45.00 with a
 | 3 | request and vector file asked for | generation specialist |
 | 14 | photographs in | client |
 | 26 | plates made | generation specialist |
-| 34 | composite and review done | compositor, `quality-reviewer` |
+| 34 | composite and review done | film editor, `quality-reviewer` |
 | 36 | slot; hours 34 to 36 are the reserve | |
 
 ## Money table (method: made seconds x estimate x attempts)
@@ -55,8 +55,8 @@ request. Plates are 1080p at 0.20 a second; gate stills
 Spend limit 45.00 / 1.15 = 39.13, hold 45.00 - 39.13 = 5.87. Worst case
 16.80 is under the limit, with 22.33 left (16.80 x 1.15 = 19.32 against
 45.00). Said plainly: most of the reserve is unspent. Beside it, not
-generation spend: the photographer and the compositor's hours, the
-client's and the compositor's lines.
+generation spend: the photographer and the film editor's hours, the
+client's and the film editor's lines.
 
 ## To the agency
 

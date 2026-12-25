@@ -97,17 +97,14 @@ One block per word or phrase:
 | To | What they do next | By |
 | `copywriter` | Write to the sheet; flag a gap | YYYY-MM-DD |
 | `graphic-designer` | Set names, digits, marks as written | YYYY-MM-DD |
-| `social-media-manager` | Use register, tag and handle rules | YYYY-MM-DD |
+| `social-media-manager` | Register, tags, replies, handles | YYYY-MM-DD |
 | `creative-director` | Hold it as the Arabic rule | YYYY-MM-DD |
-| `crm-email-specialist` | Subject lines, address form | YYYY-MM-DD |
+| `cro-specialist` | Subjects, address form, page forms | YYYY-MM-DD |
 | `ppc-specialist` | Ad text and prices as written | YYYY-MM-DD |
-| `sound-designer` | Voice register and word stress | YYYY-MM-DD |
+| `film-editor` | Captions, voice register, stress | YYYY-MM-DD |
 | `generation-specialist` | Arabic in prompts as allowed | YYYY-MM-DD |
 | `film-producer` | Arabic in the plan as allowed | YYYY-MM-DD |
-| `film-editor` | Captions and on-screen words | YYYY-MM-DD |
-| `community-manager` | Reply register and handle rules | YYYY-MM-DD |
 | `account-manager` | Chase the client | YYYY-MM-DD |
-| `cro-specialist` | Page words and forms as written | YYYY-MM-DD |
 | `logo-designer` | Names and marks as written | YYYY-MM-DD |
 | `marketing-analyst` | Report words and digits as written | YYYY-MM-DD |
 ```

@@ -5,7 +5,7 @@ in the [vendor reads](../library/d78/vendor-reads.md)).
 
 ## Trigger
 
-The Web Developer or CRO Specialist needs a hero, section visuals or
+The Web Developer or Conversion Specialist needs a hero, section visuals or
 components for a page.
 
 ## Inputs

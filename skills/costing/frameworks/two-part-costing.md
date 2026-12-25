@@ -56,14 +56,14 @@ Add to each piece, from the pages named, never copied:
   gpu-render-lines.md)).
 - **Voice and sound**: ElevenLabs per 1,000 characters and per
   minute of music and effects ([rate card](rate-card.md)).
-- **Effects and clean-up**: the compositor's generated passes, one
+- **Effects and clean-up**: the composite pass's generated items, one
   line each, at the card rate.
 - **Plates shot by people**: not generated; no ratio, no 0.9
   ([hybrid shoots](hybrid-shoot-and-quotes.md), [field work](
   field-work-card.md)).
 
 ## Standard piece costs
-The per-piece generation costs the costing agent starts from (owner,
+The per-piece generation costs costing starts from (owner,
 LEDGER 4hg, 4hi). Change one only with a stated reason on the sheet.
 Costed on the dearest model of each kind, rates read 2026-12-14; USD,
 before part one.

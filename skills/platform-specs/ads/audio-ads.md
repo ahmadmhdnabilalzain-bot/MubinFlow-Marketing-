@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-These rows close the loudness gap listed in the sound-designer pack.
+These rows close the loudness gap listed in the sound-design pack.
 Master each destination from the stems; one file never fits all.
 See [Amazon ads](amazon-ads.md) for Alexa and Twitch audio.
 
@@ -46,7 +46,7 @@ encoded file, not the WAV: lossy encoding can
 - Anghami's own help pages returned a bot wall (HTTP 403 or 406) on
   2026-12-10, and no second official page loaded. Every figure is
   [unverified].
-- The sound-designer pack records 15 seconds recommended, up to
+- The sound-design pack records 15 seconds recommended, up to
   30, with WAV, MP3 or OGG [unverified]. A third-party audio guide
   lists Anghami at 20 seconds or under, standard audio, with no file
   type [unverified]. The two disagree: take the length from the

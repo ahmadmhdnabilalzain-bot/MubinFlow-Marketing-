@@ -3,7 +3,7 @@
 Read when setting alerts or deciding whether a spike is a crisis. The
 numbers are starting points from judgment; fit them to the client's
 own baseline within the first month. The response itself is in the
-community manager's crisis playbook; this file sets when to call it.
+community pack's crisis playbook; this file sets when to call it.
 
 ## 1. Baseline first
 
@@ -35,7 +35,7 @@ Alert when any one signal trips; escalate on two.
 - Level 0, watch: one signal, under 30 negative posts. Read 50 posts,
   log, check again in 2 hours.
 - Level 1, alert: one signal and a cause found (a post, an outage, a
-  claim). Tell the community manager and the account manager within 30
+  claim). Tell the social media manager and the account manager within 30
   minutes.
 - Level 2, crisis: two signals, or a safety, health, legal or religious
   claim, or a regulator or media account involved. Tell the account
@@ -74,7 +74,7 @@ Daleel Home Care, Abu Dhabi. Baseline: 12 mentions an hour. At 21:00 a
 video of a flooded flat tagged with the brand gets 60 mentions in an
 hour (5 times) and 38 of 55 labelled posts are negative; a news account
 with 400,000 followers quotes it. Three signals trip: level 2. The
-community manager pauses scheduled posts, the account manager writes to
+social media manager pauses scheduled posts, the account manager writes to
 the client, and the copywriter drafts the reply for the client's release.
 Cause found by 21:40: a
 technician's visit three days ago; the client confirms and prepares a

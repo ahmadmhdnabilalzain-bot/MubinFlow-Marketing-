@@ -1,4 +1,4 @@
-# Checklist: before the composite pass goes to the Film Editor
+# Checklist: before the composite pass goes to your edit pass
 
 Each item passes or fails on evidence. Mark the evidence beside it.
 
@@ -71,7 +71,7 @@ Each item passes or fails on evidence. Mark the evidence beside it.
 
 ## Hand-off
 
-- [ ] File names let the Film Editor place each change by shot and frame
+- [ ] File names let your edit pass place each change by shot and frame
       range.
 - [ ] Open items list every held shot with an owner and a date.
 - [ ] Lines are at most 80 characters in the pass.

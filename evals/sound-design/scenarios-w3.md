@@ -1,4 +1,4 @@
-# Scenarios: sound designer, wave 3 retrieval (B8)
+# Scenarios: film editor, wave 3 retrieval (B8)
 
 Fictional clients and numbers. Retrieval test: the agent opens the file
 named in the rubric before it answers.

@@ -24,6 +24,6 @@ Read this file to find the right culture reading. Older files stay in
 
 ## Script
 
-The trend-analyst's
-`skills/trend-analyst/scripts/check-culture-claims.mjs` checks a
+The trends pack's
+`skills/trends/scripts/check-culture-claims.mjs` checks a
 culture map's claims for sources and sweeping statements.

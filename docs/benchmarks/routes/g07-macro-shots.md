@@ -86,7 +86,7 @@ client bar. What closes it is the proof below, on a real cut stone model.
 - Limit that stays: the stone is a 12-facet stand-in. A real round
   brilliant (57 facets) or the client's CAD stone is needed for fire that
   passes a jeweller. Macro depth of field at 0.1 m is physical; focus
-  stack in the compositor if the whole shank must be sharp.
+  stack in the film editor if the whole shank must be sharp.
 - Renders are not committed.
 
 ## Proof still needed

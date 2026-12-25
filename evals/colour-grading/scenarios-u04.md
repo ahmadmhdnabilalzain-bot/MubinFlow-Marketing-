@@ -1,4 +1,4 @@
-# Scenarios U04: platform and tool facts (colourist)
+# Scenarios U04: platform and tool facts (colour-grading)
 
 Each scenario gives the full input. The agent has only the pack.
 Facts read on 2026-12-13.

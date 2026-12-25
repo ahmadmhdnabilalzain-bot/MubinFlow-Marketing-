@@ -1,8 +1,8 @@
-# The Emirates and the trend analyst
+# The Emirates and trend work
 
 Read when a signal or a moment depends on where it happens. General
 facts live in the market pack: [uae-market](../uae-market/SKILL.md).
-Only this role's consequences are here.
+Only what matters for trend work is here.
 
 ## Who the audience is
 

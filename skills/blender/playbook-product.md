@@ -60,7 +60,7 @@ the client's own photographs, never built by script (`LEDGER.md` 5bd).
    depth of field (pass), grain over all layers at the end, bloom only
    on real highlights (lens-and-finish-effects.md).
 9. **Sound**: material sounds (pour, click, crisp seal) designed by
-   the sound designer; music supports; no sound on the end card except
+   the sound pass; music supports; no sound on the end card except
    a tail.
 10. **End card**: pack, name, call to action as layers; price and
     claim only if the claims log allows (compliance).

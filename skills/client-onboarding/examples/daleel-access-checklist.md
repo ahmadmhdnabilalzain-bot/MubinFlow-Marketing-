@@ -127,5 +127,5 @@ removed by the client admin or by us on request [S4].
 | `ppc-specialist` | Audit the inherited account once linked | 2026-12-15 |
 | `seo-specialist` | Search Console audit once granted | 2026-12-16 |
 | `social-media-manager` | Page and Instagram: first posts | 2026-12-16 |
-| `crm-email-specialist` | Wait: no customer list shared | 2026-12-20 |
+| `cro-specialist` | Wait: no customer list shared | 2026-12-20 |
 | `operations-manager` | Tool seats for the three platforms | 2026-12-10 |

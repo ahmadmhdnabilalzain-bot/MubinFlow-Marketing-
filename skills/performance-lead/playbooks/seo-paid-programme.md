@@ -46,8 +46,8 @@ the message tests queue. No separate artifact.
    - Paid only on high-value terms: hand to SEO as a priority
      ranking target; the paid conversion data tells SEO which pages
      matter.
-4. **Share landing pages.** One page per intent, owned by the CRO
-   specialist; paid and organic point to the same page where the
+4. **Share landing pages.** One page per intent, owned by the Conversion
+   Specialist; paid and organic point to the same page where the
    intent matches, so conversion work compounds. Done when the
    `landing-page-spec` lists which campaigns and which keyword-map
    rows use each page. Keep a separate paid-only page when an offer

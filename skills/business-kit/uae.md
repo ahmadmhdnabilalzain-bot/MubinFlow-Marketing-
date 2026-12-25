@@ -5,7 +5,7 @@ Verified: 2026-12-11
 General facts on people, culture and the calendar live in the
 [uae-market](../uae-market/SKILL.md) pack; claims and sector rules live
 in [compliance](../compliance/SKILL.md). This file holds what changes in
-the kit designer's craft.
+the kit's own craft.
 
 ## Mainland or free zone decides the licence lines
 

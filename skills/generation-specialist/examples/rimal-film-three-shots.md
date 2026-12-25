@@ -208,8 +208,8 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
 - promptData: the line from `copy-deliverable` v2, as written there; names
   and numbers as the brand sheet spells them
 - references: the brand voice reference id from the `arabic-brand-sheet`
-- settings: format as the host's list; stability and speed as the sound
-  designer's voice note
+- settings: format as the host's list; stability and speed as the film
+  editor's voice note
 - after: none
 - estimate: 80000 (2 attempts of 40000, 2027-03-02)
 - accept:
@@ -224,7 +224,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
 - kind: music
 - model: ElevenLabs music
 - why: music stays with ElevenLabs; instrumental only; rights as the
-  provider's terms say, checked by the sound designer
+  provider's terms say, checked by the film editor
 - promptData: a warm instrumental with oud and soft percussion, slow, no
   vocals, no words, 15 seconds, a gentle ending
 - references: none
@@ -241,7 +241,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
 - rr-s1, rr-s3, box label drift in motion: trigger, the label differs from
   the photograph at the last frame; fall-back, composite the real box
   photograph over the clip (the `composite-pass` already planned for S1 and
-  S3), cost 600000 in the compositor's time, outside this total.
+  S3), cost 600000 in the film editor's time, outside this total.
 - rr-still-2, the dress or the setting reads wrongly: trigger, a refusal on
   the dress row; fall-back, change the shot to hands and cup only at the
   window, no figure.

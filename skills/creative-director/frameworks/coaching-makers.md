@@ -11,8 +11,8 @@ slip: fix it in the `review-decision` and move on.
 ## Who your makers are here
 
 - Agent makers you manage: graphic designer, copywriter, Arabic editor,
-  generation specialist, film editor, colourist, sound designer,
-  compositor. They read their own pack and your brief; they do not
+  generation specialist, film editor. They read their own pack and your
+  brief; they do not
   remember the last round unless the record carries it.
 - Human makers you advise a client on: freelancers, studios, creators
   and talent, advice only

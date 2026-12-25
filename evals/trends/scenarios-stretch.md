@@ -1,4 +1,4 @@
-# Scenarios (stretch): trend-analyst
+# Scenarios (stretch): social-media-manager
 
 Round 61. Five of the hardest jobs of the role, held to the best teams
 in the world. The agent has its pack and nothing else. All clients and

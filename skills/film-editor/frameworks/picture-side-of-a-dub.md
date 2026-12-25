@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Read when a signed film needs an Arabic version (or an English one from an
 Arabic film) with a new voice: conforming the picture to the new voice,
 syncing any visible mouth, and timing subtitles and on-screen text. The
-voice side is the `sound-designer`'s: casting, register (formal Modern
+voice side belongs to the sound pass: casting, register (formal Modern
 Standard Arabic; a dialect only when the client asks, never a generated
 Emirati dialect in an ad, 5az),
 direction, performance and mix, delivered as a `sound-pass`. You take its
@@ -60,7 +60,7 @@ one language runs longer. [judgment]
    the gap after it, down to the floor; (b) start the phrase up to 6
    frames after its cut, or lead into the next cut by up to 8 frames (an
    L- or J-cut); (c) the hold at the end, if at least 24 frames remain
-   after the last word; (d) ask the `sound-designer` for a tighter read,
+   after the last word; (d) record a tighter read in the sound pass,
    at most 8 per cent faster than natural [judgment]; (e) a copy change
    from the `copywriter`.
 5. If a phrase still does not fit, the picture must give: any change that
@@ -91,8 +91,8 @@ end 40. Overruns: +12, minus 4, +18, +4.
   film) and it cost no picture, because the English had gaps. The test is
   the fit, not the sum: state both numbers in the `video-deliverable`.
 - If P3 had run 100 frames, it would end at 300; the end line would start
-  at 306 and end at 346, 10 frames past its limit of 336. Ask the
-  `sound-designer` for a read at most 8 per cent faster (93 frames: it
+  at 306 and end at 346, 10 frames past its limit of 336. Record
+  in the sound pass a read at most 8 per cent faster (93 frames: it
   would still end 3 past), then
   the `copywriter` for a shorter line. Moving the end card is the last
   resort and a new version.
@@ -170,7 +170,7 @@ otherwise.
   read.
 - A subtitle that covers the mouth in a speaking shot.
 - An English number or brand word read wrongly by the voice: note it for
-  the `sound-designer`; do not patch in the cut.
+  the sound pass; do not patch in the cut.
 - A mirrored shot to "feel right-to-left".
 
 ## Check before delivery

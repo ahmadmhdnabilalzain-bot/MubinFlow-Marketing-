@@ -1,4 +1,4 @@
-# Questions: business-kit-designer, unit F2 (print production and kit items)
+# Questions: business kit, unit F2 (print production and kit items)
 
 Technical questions only (4gs). Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why

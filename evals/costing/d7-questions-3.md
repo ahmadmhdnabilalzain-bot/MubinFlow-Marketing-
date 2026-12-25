@@ -1,4 +1,4 @@
-# Questions: costing-analyst, unit D7 (3 of 4)
+# Questions: costing, unit D7 (3 of 4)
 
 Answer from the pack alone. Technical questions only. Levels: expert,
 selection (given a brief, which approach, why not the others).

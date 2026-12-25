@@ -2,7 +2,7 @@
 
 Read when one film goes out as 16:9, 9:16 and 1:1, or when an event
 or launch must be graded within hours. The rule: one grade, many
-exports. The Film Editor reframes and exports; you check that the
+exports. Your edit pass reframes and exports; here you check that the
 grade survives each frame.
 
 ## Trigger
@@ -11,19 +11,19 @@ A film with more than one ratio; an event clip; a launch day.
 
 ## Inputs
 
-Graded master, the list of ratios, the editor's reframes, a stored
+Graded master, the list of ratios, the edit's reframes, a stored
 `look` with its reference frames.
 
 ## Steps (variants)
 
 1. Grade once on the master ratio. Done when the pass is complete.
-2. For each ratio the editor sends, sample the same shots at the new
+2. For each ratio the edit sends, sample the same shots at the new
    crop: the face and product patches still sit in band (a 9:16 crop
    may drop the window or the bright sky and change the median).
    Done when each ratio has a three-frame check.
 3. Check the safe areas: caption, brand bar and platform icons
-   cover no key colour (platform-specs). Ask the editor to move
-   them; do not grade around them.
+   cover no key colour (platform-specs). Move them
+   in the edit; do not grade around them.
 4. If a crop changes the balance (a tight face now fills the frame
    with skin), re-read skin and only trim the shot, noting the trim
    in `perShot`; never a second look.
@@ -117,7 +117,7 @@ Read when dozens of short clips arrive for one night.
    more, with every class and every person; view at two phone
    brightnesses. On an uncalibrated screen the measures lead.
 7. One 16:9 cut from vertical clips is a crop with a quality loss;
-   tell the Film Editor and check each crop.
+   note it for the edit and check each crop.
 8. Mark the pass "fast grade, v1" and list what was skipped; finish
    within 24 hours.
 
@@ -195,8 +195,8 @@ caption sits above the platform bar and covers no brand colour.
 
 - One film in 16:9, 9:16 and 1:1: one grade, several exports; check
   the grade survives each crop. Not three grades.
-- A safe area that hides a key colour: ask the Film Editor to move the
-  graphic. Not a regrade.
+- A safe area that hides a key colour: move the
+  graphic in your edit pass. Not a regrade.
 - A same-day event or launch: correct, match, the stored look at 0.8
   strength [judgment]; refuse unmeasured generated or product shots.
   Not a full pass in a rush.

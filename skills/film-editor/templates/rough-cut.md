@@ -80,7 +80,7 @@ dash.
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-One row per consumer: `colourist`, `sound-designer`, `compositor`,
+One row per consumer: `film-editor` (grade, sound and composite),
 `quality-reviewer`; give the timeline and the lock list; no condition
 inside a row; by is YYYY-MM-DD or a dash.
 ```

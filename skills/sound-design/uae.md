@@ -1,6 +1,6 @@
 # The UAE angle
 
-Read for what the UAE changes in a sound designer's work.
+Read for what the UAE changes in sound work.
 Facts about people, calendar and language are in
 [uae-market](../uae-market/SKILL.md); the law of voices, music and AI
 labels is in [compliance](../compliance/SKILL.md). Only the consequences

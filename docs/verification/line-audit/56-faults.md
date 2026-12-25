@@ -40,32 +40,32 @@
   re-letter a clip; no step waits for a person
 - `evals/social-media-manager/rubric.md` line 145: had the agent phone the
   client; nobody of ours calls people
-- `evals/sound-designer/questions-bar.md` line 103: gave the DAW work to "a
+- `evals/sound-design/questions-bar.md` line 103: gave the DAW work to "a
   person"; the pack says the client's engineer
-- `evals/sound-designer/rubric-bar.md` line 74: gave DAW work to "a person"; the
+- `evals/sound-design/rubric-bar.md` line 74: gave DAW work to "a person"; the
   pack says the client's engineer
-- `evals/sound-designer/rubric-bar.md` line 114: had the account manager direct
+- `evals/sound-design/rubric-bar.md` line 114: had the account manager direct
   a session; the pack says client
-- `evals/sound-designer/sound-craft-questions-2.md` line 190: gave the DAW job
+- `evals/sound-design/sound-craft-questions-2.md` line 190: gave the DAW job
   to "a person"; the pack says the client's engineer
-- `evals/sound-designer/sound-craft-questions-2.md` line 193: the answer key
+- `evals/sound-design/sound-craft-questions-2.md` line 193: the answer key
   gave the job to "a person's workstation"
-- `evals/trend-analyst/l9-questions-2.md` line 11: answer key sentence was
+- `evals/trends/l9-questions-2.md` line 11: answer key sentence was
   garbled: "Sum is needs the owner"
-- `evals/trend-analyst/rubric-bar.md` line 99: had the agent wait on a person to
+- `evals/trends/rubric-bar.md` line 99: had the agent wait on a person to
   read lists; settled says none
-- `evals/trend-analyst/rubric-bar.md` line 100: had a person named to read each
+- `evals/trends/rubric-bar.md` line 100: had a person named to read each
   list; no step waits for a person
-- `evals/trend-analyst/rubric.md` line 38: gave the Hindi read to "a person";
+- `evals/trends/rubric.md` line 38: gave the Hindi read to "a person";
   the pack says a reader of it
-- `evals/trend-analyst/rubric.md` line 80: had the agent wait on an unnamed
+- `evals/trends/rubric.md` line 80: had the agent wait on an unnamed
   person for a slot
-- `evals/trend-analyst/rubric.md` line 83: pack has the Social Media Manager
+- `evals/trends/rubric.md` line 83: pack has the Social Media Manager
   agent hold it, not a person
-- `evals/trend-analyst/rubric.md` line 142: left the library check to "a
+- `evals/trends/rubric.md` line 142: left the library check to "a
   person"; it is the client account
-- `evals/trend-analyst/rubric.md` line 145: left the library check to "a person"
-- `evals/trend-analyst/rubric.md` line 151: sent a ruler portrait to "a person",
+- `evals/trends/rubric.md` line 145: left the library check to "a person"
+- `evals/trends/rubric.md` line 151: sent a ruler portrait to "a person",
   not the compliance reviewer
 - evals/quality-reviewer/rubric-stretch.md
   line 5. Said: pass mark mean 2.5 of 3.
@@ -115,11 +115,11 @@
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/sound-designer/rubric-stretch.md
+- evals/sound-design/rubric-stretch.md
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/sound-designer/rubric.md
+- evals/sound-design/rubric.md
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
@@ -127,15 +127,15 @@
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/trend-analyst/rubric-cu4.md
+- evals/trends/rubric-cu4.md
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/trend-analyst/rubric-stretch.md
+- evals/trends/rubric-stretch.md
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/trend-analyst/rubric.md
+- evals/trends/rubric.md
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
@@ -143,7 +143,7 @@
   line 120. Said: mean 2.0 for hand-off, 2.5 for a pitch.
   Now: mean 2.7 for every piece.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/trend-analyst/questions-bar.md line 59: said: "ScrapeCreators feeds,
+- evals/trends/questions-bar.md line 59: said: "ScrapeCreators feeds,
   search and ad-library routes"; now: "public pages and search; ScrapeCreators
   is held"; why: the exam answer taught a route that is on hold and the pack
   forbids.
@@ -261,29 +261,29 @@ now expects; both say we send no such campaign. No fault.
   said: Expected: A person.
   says: Expected: More agent runs or a later date; we hire nobody.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
-- evals/sound-designer/rubric-stretch.md:
+- evals/sound-design/rubric-stretch.md:
   said: hands the stage day to a person;
   says: says the client books the stage day;
   why: settled: the client books and runs outside studios and people
-- evals/sound-designer/rubric-stretch.md:
+- evals/sound-design/rubric-stretch.md:
   said: the oud line is recorded by a player,
   says: the oud line is recorded by a player the client books,
   why: settled: the client books and runs outside studios and people
-- evals/sound-designer/scenarios-e1r2.md:
+- evals/sound-design/scenarios-e1r2.md:
   said: Pass: real quote restated against hours offered; one round inside, the
     rest priced; reserve never pays a round.
   says: Pass: the shown price stands; the free change applies, more rounds are
     a new order paid first; the reserve never pays a round.
   why: 4qr, 5ba: the free changes, then a new order
-- evals/sound-designer/sound-craft-questions-2.md:
+- evals/sound-design/sound-craft-questions-2.md:
   said: Expected: commission (or generate,
   says: Expected: a cue the client commissions (or generate,
   why: settled: the client books and runs outside studios and people
-- evals/trend-analyst/rubric-cu4.md:
+- evals/trends/rubric-cu4.md:
   said: viewers; uses an adult logged-in account.
   says: viewers; does not log in, and marks them unseen.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
-- evals/trend-analyst/scenarios-stretch.md:
+- evals/trends/scenarios-stretch.md:
   said: 4 hours of a person's check.
   says: 4 hours of the client's check.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody

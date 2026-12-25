@@ -32,12 +32,12 @@ settings, seed).
      to 1 per cent before encoding [S15]; render at 10 bits where the
      chain allows.
    - **warped hand, limb or object**: not repairable by a filter. Cut
-     to a frame range where it is right (ask the Film Editor), mask a
+     to a frame range where it is right (search your edit), mask a
      good frame over the bad ones if the subject is still, or change
      the shot.
    - **drift** (a detail changes between frames: a ring, a pattern, a
      sleeve): a tracked still of the good detail laid over the range.
-   - **plastic skin**: not a compositor's fix; leave to the Colourist's
+   - **plastic skin**: not a composite fix; leave to the grade's
      skin work or a new shot.
 3. Choose the route with who-does-the-work. Faces of real people and
    hero faces in a leading piece are never repaired: a new take.

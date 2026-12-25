@@ -506,7 +506,8 @@ Each entry: file, line as read, what it said, what it says now, why.
   tests 1 to 6 block the report. Now: tests 1, 3, 5, 8, 11 block. Why: same file
   and checklists say so.
 - `skills/marketing-analyst/frameworks/list-health-and-deliverability.md` line
-  8. Said: the CRM specialist sends. Now: the client sends; we advise. Why: 4uf.
+  8. Said: the Conversion Specialist sends. Now: the client sends; we advise.
+     Why: 4uf.
 - `skills/marketing-analyst/frameworks/list-health-and-deliverability.md` line
   10. Said: our method for sending. Now: advice on sending. Why: 4uf: we send no
   campaigns.
@@ -579,7 +580,7 @@ Each entry: file, line as read, what it said, what it says now, why.
   all pricing parked, never quoted, while step 7 quotes two. Now: the two
   social content packages excepted. Why: 4vf, 4wn.
 - skills/marketing-analyst/frameworks/list-health-and-deliverability.md line 9.
-  Said: the CRM and email specialist sends and fixes. Now: the specialist
+  Said: the Conversion Specialist sends and fixes. Now: the specialist
   advises; the client sends. Why: we send no campaign (4uf).
 - skills/managing-director/frameworks/contract-terms.md: let a small change be
   absorbed free and a second favour go unpaid; now only a fact correction is

@@ -49,8 +49,8 @@ separate sheets is real only for the shared lines; show them.
 
 ## Who approves
 
-There is no approver for a discount because none is given. The costing
-analyst issues each variant's sheet; the Managing Director signs the
+There is no approver for a discount because none is given. The project
+manager issues each variant's sheet; the Managing Director signs the
 ladder and the reply. A request that asks for a "special price" gets
 the nearest variant in the same reply.
 

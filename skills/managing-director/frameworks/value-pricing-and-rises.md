@@ -54,7 +54,7 @@ A regulated sector never carries an outcome promise
 
 For the agency's own packages, willingness to pay is learned from won
 and lost proposals and from structured price research
-(the costing analyst's price-research file holds Van Westendorp,
+(the costing pack's price-research file holds Van Westendorp,
 Gabor-Granger and conjoint, with a script). Three rules:
 
 1. Research tells which package shape to build and which variants to

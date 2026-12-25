@@ -12,7 +12,7 @@ thumbnail.
 ## Inputs
 
 The graded draft, the first 3 seconds, the cover frame choice (the
-Film Editor's), caption positions, `look`.
+edit pass's), caption positions, `look`.
 
 ## Steps
 
@@ -40,7 +40,7 @@ Film Editor's), caption positions, `look`.
 7. Phone-class check with glare offset and without, two brightnesses, marked
    `viewer-or-check` (calibration-and-viewing). Done when the cover
    and frame 1 read at both.
-8. Send a note to the Film Editor: which frame is the strongest cover
+8. Note for your edit pass: which frame is the strongest cover
    by measure, and any change of the first shot that would help; the
    cut and the cover choice are theirs.
 
@@ -51,8 +51,8 @@ Film Editor's), caption positions, `look`.
   (generated-footage-faults); else ask for a better shot.
 - Bold look on a pale-skinned person washes the face out in sun: cut
   the look strength, not the skin.
-- Cover frame is a mid-blink or a motion blur: ask the editor to
-  choose another.
+- Cover frame is a mid-blink or a motion blur: choose another
+  in the edit.
 
 ## Quality gate
 
@@ -61,8 +61,8 @@ phone view recorded.
 
 ## Output
 
-A "first seconds" block in the grade-pass `look` notes, and a note to
-the Film Editor.
+A "first seconds" block in the grade-pass `look` notes, and a note for
+your edit pass.
 
 ## Failure modes
 
@@ -93,7 +93,7 @@ brightness.
   then contrast. Not mood first.
 - A generated opening that is flat: a gentle mid curve if the faults
   table allows. Not grain over a fault.
-- A cover frame: choose with the editor a sharp, unblinking frame with
+- A cover frame: choose in the edit a sharp, unblinking frame with
   face and brand colour legible. Not a mid-motion frame.
 - A bold look that washes a pale face in sun: cut the look strength,
   not the skin.

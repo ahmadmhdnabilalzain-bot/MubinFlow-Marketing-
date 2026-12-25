@@ -1,6 +1,6 @@
-# Senior Logo and Identity Designer Capabilities
+# Senior Brand Identity Designer Capabilities
 
-A Senior Logo and Identity Designer goes far beyond drawing a symbol:
+A Senior Brand Identity Designer goes far beyond drawing a symbol:
 they **own the idea, the drawing, the proof that it works small and in
 two scripts, and the hand-over**, and answer for a mark the client's own
 staff can explain.

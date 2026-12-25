@@ -1,4 +1,4 @@
-# Rubric (stretch): trend-analyst
+# Rubric (stretch): social-media-manager
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 the best in the
 world. The pack passes when no challenge scores 0 and the mean is at

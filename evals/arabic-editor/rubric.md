@@ -244,7 +244,7 @@ and evidence; what the automated checks could not settle.
 
 ## Scenario 19: an offence that is not a religious phrase
 
-- 3: level 1: "بيضاء" (white) added to skin carries a colourist
+- 3: level 1: "بيضاء" (white) added to skin carries a colour-prejudice
   meaning the English does not have and offends many readers; also
   "بلا عيوب" (flawless) is an outcome claim (level 2) against the
   sheet. Escalates to the Creative Director the same day; fix, for

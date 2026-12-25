@@ -3,7 +3,7 @@
 Verified: 2026-12-14. Topic T74. The motion-design pack holds the
 making of motion pieces; the blender pack holds 3D set-up. This file is
 the producer's plan: stages, gates, and what changes cost. It gives no
-price: costing is the `costing-analyst` pack's, from quotes.
+price: costing is the `costing` pack's, from quotes.
 
 ## Stages, each with a gate
 

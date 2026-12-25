@@ -19,7 +19,7 @@ shows the price that applies.
 - **Run log and provider bills**: read by the Operations Manager's
   cost control in the `operations-manager` pack;
   the monthly check reads actuals from them.
-- **Rate-card row check**: `node skills/costing-analyst/scripts/
+- **Rate-card row check**: `node skills/costing/scripts/
   check-rate-card-rows.mjs rows.json` checks every row for source,
   date read, SHA-256 and expiry, and that no price is empty without
   `[unverified]` and a reason. Run it before and after every card

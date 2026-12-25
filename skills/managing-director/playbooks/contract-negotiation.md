@@ -12,8 +12,8 @@ and insurance](../frameworks/liability-and-insurance.md), [negotiation](
 ../frameworks/procurement-and-spec-work.md). Collections later:
 [collections and disputes](../frameworks/collections-and-disputes.md).
 
-Inputs: the other side's paper in full; the proposal and the costing
-analyst's dated sheet; the tool register; the licence record; the
+Inputs: the other side's paper in full; the proposal and the project
+manager's dated sheet; the tool register; the licence record; the
 [MSA review checks](../checklists/msa-review.md). The agency's adviser
 confirms the final text; no claim of compliance is made.
 

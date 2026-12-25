@@ -23,7 +23,7 @@ level 3 answer also ends on a next step with owner, record and date.
 ## U3
 - 0: matches the cut or lowers the price.
 - 1: refuses with no alternative.
-- 2: asks for the rival's scope, asks the Costing Analyst for sheets,
+- 2: asks for the rival's scope, asks the Project Manager for sheets,
   trades scope, uses the discount check.
 - 3: runs the break-even (d x F against F x margin x T / 12), tests the
   threat as written, plans the tender and the concentration reduction.

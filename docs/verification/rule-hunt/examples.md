@@ -7,7 +7,7 @@ rubric = `tools/deliverable-rubrics.test.mjs`.
 
 | File | Rule | It said | It says now | Test |
 |---|---|---|---|---|
-| `agents/*/agent.md` (31) | order | nothing | the order | order |
+| `agents/*/agent.md` (every agent) | order | nothing | the order | order |
 | `docs/ledger/rules-in-force.md` | order | nothing | the order | order |
 | `org/ledger-scope.json` 4bq | 5by | fixed questions | open talk | order |
 | `org/ledger-scope.json` 4br | 5by | tick boxes | set-up screen | order |

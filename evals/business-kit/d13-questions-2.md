@@ -1,8 +1,8 @@
-# Questions (D13, part 2): business-kit-designer
+# Questions (D13, part 2): business kit
 
 Answer from the pack alone. Each shows the expected answer and file.
 Level: basic, senior or expert. Selection questions are marked.
-Files are under skills/business-kit-designer/.
+Files are under skills/business-kit/.
 
 ### Q37
 Level: expert. What does Google Sheets do when you type Arabic into a cell?

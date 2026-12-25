@@ -6,7 +6,7 @@ published rate ([rate card](rate-card.md)). Model: the one in
 `org/runtime.json` after LEDGER 4hg: Sonnet 5.6 (USD 2 in, 10 out per
 million) for most agents, Opus 5.6 (4 / 20) for the Managing
 Director, Account Manager, Client Onboarding, Creative Director,
-Generation Specialist, Sound Designer and Graphic Designer [S1]. The USD figures
+Generation Specialist, Film Editor and Graphic Designer [S1]. The USD figures
 in "Runs counted" and "Posts and months" below are at Fable 5.2
 (8 / 40), superseded 2026-12-14: re-price the counted tokens at the
 agent's model. The token counts stand.
@@ -72,9 +72,9 @@ below do not hold. Add them per turn that sends tools.
 - Generation Specialist, picture: 7 steps, in 75,238, out 1,219, USD 0.651
 - Generation Specialist, full film: 11 steps, in 93,065, out 1,219, USD 0.793
 - Film Editor, rough cut: 12 steps, in 134,784, out 1,195, USD 1.126
-- Sound Designer, sound pass: 10 steps, in 76,101, out 1,275, USD 0.660
-- Colourist, grade generated: 8 steps, in 37,902, out 1,054, USD 0.345
-- Compositor, graphics over film: 7 steps, in 33,780, out 886, USD 0.306
+- Film Editor, sound pass: 10 steps, in 76,101, out 1,275, USD 0.660
+- Film Editor, grade generated: 8 steps, in 37,902, out 1,054, USD 0.345
+- Film Editor, graphics over film: 7 steps, in 33,780, out 886, USD 0.306
 - Strategist, content pillars: 8 steps, in 84,085, out 771, USD 0.704
 - Analyst, monthly report: 10 steps, in 72,544, out 944, USD 0.618
 - Account Manager, monthly report: 8 steps, in 48,878, out 822, USD 0.424
@@ -90,7 +90,7 @@ below do not hold. Add them per turn that sends tools.
   4.38.
 - Film: Copywriter scripts, Editor (copy and voice), Reader, Creative
   Director, Quality Reviewer (film), Social Media Manager, Generation
-  Specialist, Film Editor, Sound Designer, Colourist, Compositor: USD
+  Specialist, Film Editor (edit, sound, grade and composite): USD
   7.46.
 - Month: Strategist, Analyst, Account Manager, Creative Director,
   calendar, Operations Manager: USD 4.55.

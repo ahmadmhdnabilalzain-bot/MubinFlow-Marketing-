@@ -2,7 +2,7 @@
 
 ## Trigger
 
-A `landing-page-spec` (from the CRO Specialist) or a site build needs
+A `landing-page-spec` (from the Conversion Specialist) or a site build needs
 page copy. Inputs: `landing-page-spec` (sections, goal, traffic
 source), `cro-audit` (what to fix on an existing page),
 `creative-brief`, `creative-direction`, voice guide, proofs the client holds,
@@ -107,7 +107,7 @@ numbers must be as the client's regulator issued them.
 - **Social proof**: use counts with dates and sources; specific
   quotes with permission; never invent.
 - **Two audiences on one page**: split pages unless the spec says
-  otherwise; flag to the CRO Specialist.
+  otherwise; flag to the Conversion Specialist.
 
 ## Quality gate
 
@@ -132,7 +132,7 @@ Arabic, character counts and design notes.
 
 Check traffic quality, then message match, then first-screen clarity,
 then proof, then form friction, in that order; hand test ideas to the
-CRO Specialist with your variants labelled by variable.
+Conversion Specialist with your variants labelled by variable.
 
 ## Effort
 

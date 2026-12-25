@@ -116,7 +116,7 @@ not licensed for boosts or Spark Ads. The reels will later be ads, so:
 - Trend audio is swapped for the nearest cleared track the same week.
 
 I cannot hear a file. Loudness, pronunciation of Gulf names and dialect are
-"not checked" until a person (the sound designer) listens. The Creative
+"not checked" until a person (the film editor) listens. The Creative
 Director signs the brief.
 
 Files read: agent.md; SKILL.md; frameworks/sonic-branding.md;

@@ -123,4 +123,4 @@ date read before acting.
   forms (see graphic-designer `frameworks/accessibility.md`).
 - Account Manager: confirmation of fee, date and approver in writing.
 - Quality Reviewer and compliance: symbols, leaders, consent.
-- Community Manager: reply lines for public comments.
+- Social Media Manager: reply lines for public comments.

@@ -7,7 +7,7 @@ Verified: 2026-12-10.
 When sizing a new scope, a new order, a proposal or a plan for a
 launch, and when work will not fit the time or the team. The project-
 manager pack owns the plan and the resource calendar; the specialists
-own their hours; the costing analyst's sheet sets the price.
+own their hours; the project manager's cost sheet sets the price.
 You own the estimate you give the client and the phasing you propose.
 
 ## Price rule
@@ -35,7 +35,7 @@ a loss against a card to the Managing Director as a pricing question.
 3. **Add the invisible hours**: project management and account time
    (10 to 15 per cent), the free rounds (one social, two website or logo),
    approvals waiting, and client-owned inputs [judgment]. Never zero.
-4. **Send the hours to the costing analyst**; the price is the owner's
+4. **Send the hours to the project manager**; the price is the owner's
    (AED, no discount); the sheet shows cost and margin. Never multiply hours by
    a rate.
 5. **Check capacity**: the Project Manager shows who is free, in which

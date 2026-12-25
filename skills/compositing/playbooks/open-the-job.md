@@ -25,7 +25,7 @@ The `rough-cut` is signed and the `production-plan` declares
    Director, make no pass, and name the shots that seem to need work.
 2. Confirm the lock. The rough cut is signed and its `timelineRef`
    resolves. A shot you change keeps its in and out points to the
-   frame; a change of length is a re-cut and belongs to the Film Editor.
+   frame; a change of length is a re-cut and belongs to your edit pass.
 3. List the shots in the rough cut with the work each needs: cut-out,
    product placement, relight, removal, track and attach, graphic,
    repair, enlarge, frames. One shot may need several; write them in
@@ -70,8 +70,8 @@ since a cut that moves loses a track.
 ## Decision points
 
 - Shot passes as it is: no row of work; say "no work" in the pass.
-- Shot needs three or more tasks and is longer than 4 seconds: ask
-  the Film Editor if it can be cut shorter or split. [judgment]
+- Shot needs three or more tasks and is longer than 4 seconds: check
+  in your edit pass if it can be cut shorter or split. [judgment]
 - Shot's trouble comes from its source (wrong product, wrong pose):
   go to the Creative Director for a new generated shot.
 

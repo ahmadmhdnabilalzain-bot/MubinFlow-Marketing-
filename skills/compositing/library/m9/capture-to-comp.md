@@ -15,7 +15,7 @@ When you need X, read from the line of Y:
 Photogrammetry solves camera positions and a 3D surface from many
 overlapping photographs. Gaussian splatting fits millions of soft 3D
 blobs to the same photographs and renders them fast from new angles; it
-gives a view, not a clean mesh. Both give a compositor a way to turn a
+gives a view, not a clean mesh. Both give a composite a way to turn a
 real product, shop or room into something that can be re-lit, re-framed
 or placed, with the truth rules of
 `frameworks/product-truth-and-honest-edits.md`.

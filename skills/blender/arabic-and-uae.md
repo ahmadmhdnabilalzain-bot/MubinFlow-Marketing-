@@ -76,7 +76,7 @@ them in the destination's safe zone (platform-specs).
   they sit in sRGB, not in saturated wide gamut; check on a phone
   (colour-ocio-aces.md). [judgment]
 - **People and modesty**: clothing, gestures and mixed groups follow
-  the client's brief and the UAE market guidance; the compositor
+  the client's brief and the UAE market guidance; compositing
   never alters a person's body or dress without the client's
   approval and the person's consent (see compliance).
 - **Calendar**: Ramadan, Eid, National Day and the

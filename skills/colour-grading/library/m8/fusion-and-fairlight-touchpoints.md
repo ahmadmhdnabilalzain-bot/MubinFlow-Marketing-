@@ -1,11 +1,11 @@
-# Fusion and Fairlight: where a colourist touches them
+# Fusion and Fairlight: where a grade touches them
 
 Verified: 2026-12-14
 
 When you need X, read from the line of Y:
-- What the colourist does on the Fusion page, and what not: "Fusion".
+- What the grade does on the Fusion page, and what not: "Fusion".
 - Colour nodes inside Fusion and Resolve FX (CDL, OCIO): "Colour in Fusion".
-- Why the colourist stays out of Fairlight: "Fairlight".
+- Why the grade stays out of Fairlight: "Fairlight".
 - Which page for which job: "Choosing".
 
 ## When to use
@@ -14,8 +14,8 @@ Use it when a grade brief touches a shot that needs compositing, or a
 film that needs sound finished beside the grade. Resolve is divided into
 pages, with visual effects on the Fusion page, colour on the colour
 page and audio on the Fairlight page [S10704]. The compositing craft
-itself is held in the `compositor` pack (Fusion in Resolve free, Natron)
-and sound in the `sound-designer` pack; this file holds only the
+itself is held in the `compositing` pack (Fusion in Resolve free, Natron)
+and sound in the `sound-design` pack; this file holds only the
 colour hand-offs.
 Nothing was run: neither page is installed here.
 
@@ -30,13 +30,13 @@ Nothing was run: neither page is installed here.
   (`../../playbooks/grade-generated-footage.md`).
   Trap: grading a clip, then compositing over it, grades the plate
   twice if the pre-grade is left on.
-- Rule: hand the compositor a clip in the film's working space and say
+- Rule: take a clip to the composite in the film's working space and say
   which transform to display under, in one line; take the composite back
   as a clip in the same space (`../h3/pipeline-for-a-source.md`).
   Trap: a composite rendered display-referred (already tone-mapped) and
   graded again as scene-referred looks flat and clipped.
-- Not a colourist's job: roto, keying, tracking for removal, 3D. Send it
-  to the compositor.
+- Not a grade job: roto, keying, tracking for removal, 3D. Take it to
+  your composite pass.
 
 ## Colour in Fusion
 
@@ -63,27 +63,27 @@ space, not as a burned-in render, when a composite will follow.
 
 ## Fairlight
 
-The Fairlight page is the audio post workspace [S10704]. A colourist
-does not grade, mix or master sound there. The touchpoints are only:
+The Fairlight page is the audio post workspace [S10704]. The grade pass
+does not mix or master sound there. The touchpoints are only:
 - the render still carries the sound; check the audio track survives the
   colour render (`../../checklists/pre-handoff.md` lists the file
   checks);
-- sound is finished by the sound designer, who set loudness and the mix;
-  the colourist passes the picture lock version and does not re-time
+- sound is finished in your sound pass, which sets loudness and the mix;
+  the grade keeps the picture lock version and does not re-time
   picture after sound is signed.
 Rule: if a grade pass changes frame count, speed or length, tell the
-film editor before sound is sent out; sound sync is theirs.
+sound pass before sound is sent out; sound sync belongs there.
 
 ## Choosing
 
 - Colour only, no composite: the colour page. Not Fusion: a node graph
   with no colour scopes is a worse place to judge a grade.
 - A shot with a CG element or a screen replacement: composite first
-  (compositor), grade after, with the plate and element in one space.
+  (composite pass), grade after, with the plate and element in one space.
   Not a grade of the plate then a composite: the match breaks.
 - A client who wants the grade and the sound in one Resolve file: split
-  by page and by agent; the colourist owns the colour page. Not a
-  colourist mixing audio.
+  by page and by pass; the grade owns the colour page. The
+  grade does not mix audio.
 - A CDL that must travel to a Fusion or Nuke-style comp: a `.cc` or
   `.ccc` file read by an OCIO CDL node. Not a baked cube: it cannot be
   reversed.

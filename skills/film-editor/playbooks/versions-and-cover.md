@@ -40,11 +40,11 @@ ceilings; the titles; the cover candidates.
 5. Language versions: re-time the titles in the other language; the
    voice, if re-recorded, comes from the sound pass; do not stretch the
    picture to a longer voice. Done when each language has its own timing.
-6. Platform audio: a platform's own music rules apply to the sound
-   designer's track. YouTube says most songs in its Shorts library can
+6. Platform audio: a platform's own music rules apply to the film
+   editor's track. YouTube says most songs in its Shorts library can
    run 90 seconds in a three-minute Short, some 30 or 60, and that
-   Shorts under one minute are unchanged [S1]. Tell the `sound-designer`
-   the destination so it chooses.
+   Shorts under one minute are unchanged [S1]. Carry the
+   destination into the sound pass so it chooses.
 7. Cover: choose by [cover frame](../frameworks/cover-frame.md) for each
    version. Done when each destination has a cover or a stated reason.
 8. Name every file by the creative pattern of the plan, in its safe

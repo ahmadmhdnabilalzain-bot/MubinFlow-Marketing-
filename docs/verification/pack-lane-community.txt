@@ -1,140 +1,140 @@
-# Lane community: every file of community-manager and
+# Lane community: every file of community and
 # industry-playbooks was read whole. mended = changed on this branch.
-skills/community-manager/SKILL.md | whole | no change
-skills/community-manager/checklists/community-rules-review.md | whole | no change
-skills/community-manager/checklists/engagement-log-review.md | whole | no change
-skills/community-manager/checklists/moderation-action.md | whole | no change
-skills/community-manager/checklists/reply-before-sending.md | whole | mended
-skills/community-manager/examples/arabizi-refund-complaint.md | whole | no change
-skills/community-manager/examples/clinic-replies-sahra.md | whole | no change
-skills/community-manager/examples/community-rules-daleel.md | whole | mended
-skills/community-manager/examples/community-rules-rimal.md | whole | mended
-skills/community-manager/examples/conflicting-orders-night-delivery.md | whole | no change
-skills/community-manager/examples/copied-post-surge-zahra.md | whole | no change
-skills/community-manager/examples/cover-budget-hibr.md | whole | no change
-skills/community-manager/examples/cover-hours-nadra-optics.md | whole | mended
-skills/community-manager/examples/engagement-log-rimal.md | whole | mended
-skills/community-manager/examples/engagement-log-sahaab.md | whole | mended
-skills/community-manager/examples/incident-run-sheet-rihla.md | whole | no change
-skills/community-manager/examples/religion-error-post-nahla.md | whole | no change
-skills/community-manager/examples/replies-worked-tharwa.md | whole | no change
-skills/community-manager/examples/review-strike-dental.md | whole | no change
-skills/community-manager/examples/sample-hidden-comments-farha.md | whole | no change
-skills/community-manager/frameworks/affected-families-script.md | whole | no change
-skills/community-manager/frameworks/arabic-english-mixed.md | whole | no change
-skills/community-manager/frameworks/building-a-brand-community.md | whole | mended
-skills/community-manager/frameworks/clinic-review-replies.md | whole | no change
-skills/community-manager/frameworks/collab-and-live-comments.md | whole | no change
-skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md | whole | mended
-skills/community-manager/frameworks/cover-budget-and-honest-figure.md | whole | mended
-skills/community-manager/frameworks/escalation-speed.md | whole | no change
-skills/community-manager/frameworks/holding-lines.md | whole | mended
-skills/community-manager/frameworks/holding-statement.md | whole | no change
-skills/community-manager/frameworks/idempotency-and-retries.md | whole | no change
-skills/community-manager/frameworks/impersonators-and-fraud-accounts.md | whole | no change
-skills/community-manager/frameworks/incident-conflicting-orders.md | whole | no change
-skills/community-manager/frameworks/incident-run-sheet.md | whole | no change
-skills/community-manager/frameworks/instagram-controls-and-spam-folder.md | whole | no change
-skills/community-manager/frameworks/intent-classes.md | whole | mended
-skills/community-manager/frameworks/matters-of-law.md | whole | no change
-skills/community-manager/frameworks/measuring-answers.md | whole | no change
-skills/community-manager/frameworks/messaging-outside-the-window.md | whole | no change
-skills/community-manager/frameworks/moderation-ladder.md | whole | no change
-skills/community-manager/frameworks/out-of-hours-and-night-cover.md | whole | mended
-skills/community-manager/frameworks/patient-enquiries-and-privacy.md | whole | no change
-skills/community-manager/frameworks/personal-data-in-a-crisis.md | whole | no change
-skills/community-manager/frameworks/platform-reply-rules.md | whole | mended
-skills/community-manager/frameworks/platform-report-steps.md | whole | no change
-skills/community-manager/frameworks/religion-and-our-own-error.md | whole | no change
-skills/community-manager/frameworks/reply-faults.md | whole | no change
-skills/community-manager/frameworks/response-windows.md | whole | mended
-skills/community-manager/frameworks/review-attacks-and-extortion.md | whole | no change
-skills/community-manager/frameworks/voice-by-brand.md | whole | no change
-skills/community-manager/frameworks/whatsapp-economics-and-policy.md | whole | mended
-skills/community-manager/frameworks/whatsapp-message-count-design.md | whole | mended
-skills/community-manager/library/j4/account-safety.md | whole | no change
-skills/community-manager/library/j4/community-purpose-and-models.md | whole | no change
-skills/community-manager/library/j4/events-and-amas.md | whole | no change
-skills/community-manager/library/j4/health-metrics.md | whole | no change
-skills/community-manager/library/j4/index.md | whole | no change
-skills/community-manager/library/j4/moderator-wellbeing.md | whole | no change
-skills/community-manager/library/j4/onboarding-path.md | whole | no change
-skills/community-manager/library/j4/platform-choice.md | whole | no change
-skills/community-manager/library/j4/playbook-launch-an-owned-community.md | whole | mended
-skills/community-manager/library/j4/playbook-run-a-moderator-team.md | whole | mended
-skills/community-manager/library/j4/polls-and-prompts.md | whole | no change
-skills/community-manager/library/j4/rewards-and-gamification.md | whole | no change
-skills/community-manager/library/j4/roles-and-tiers.md | whole | no change
-skills/community-manager/library/j4/shift-handover-and-training.md | whole | no change
-skills/community-manager/library/j4/volunteer-moderators.md | whole | mended
-skills/community-manager/library/j5/answer-bank.md | whole | no change
-skills/community-manager/library/j5/chatbot-handoff.md | whole | no change
-skills/community-manager/library/j5/code-and-report-comments.md | whole | no change
-skills/community-manager/library/j5/comment-coding.md | whole | no change
-skills/community-manager/library/j5/discord-setup-and-moderation.md | whole | no change
-skills/community-manager/library/j5/forums-discourse.md | whole | no change
-skills/community-manager/library/j5/gulf-dialect-guide.md | whole | mended
-skills/community-manager/library/j5/inbox-suites-and-studios.md | whole | no change
-skills/community-manager/library/j5/index.md | whole | no change
-skills/community-manager/library/j5/minors-in-community.md | whole | no change
-skills/community-manager/library/j5/moderation-settings-by-platform.md | whole | no change
-skills/community-manager/library/j5/month-of-comments-hayat-clinic.md | whole | no change
-skills/community-manager/library/j5/open-a-channel.md | whole | no change
-skills/community-manager/library/j5/opening-the-majlis-server.md | whole | no change
-skills/community-manager/library/j5/ramadan-rumour-tamar-bakery.md | whole | no change
-skills/community-manager/library/j5/rumour-correction.md | whole | no change
-skills/community-manager/library/j5/rumour-response.md | whole | no change
-skills/community-manager/library/j5/seasonal-moderation.md | whole | mended
-skills/community-manager/library/j5/slack-communities.md | whole | no change
-skills/community-manager/library/j5/telegram-groups-and-bots.md | whole | no change
-skills/community-manager/library/j5/ticketing-routing.md | whole | no change
-skills/community-manager/library/j5/value-narrative-and-spot-checks.md | whole | no change
-skills/community-manager/library/j5/whatsapp-business-setup.md | whole | no change
-skills/community-manager/library/m11/choosing-channel-and-tool.md | whole | no change
-skills/community-manager/library/m11/comment-section-tactics.md | whole | no change
-skills/community-manager/library/m11/content-formats.md | whole | no change
-skills/community-manager/library/m11/creators-and-ambassadors-inside.md | whole | no change
-skills/community-manager/library/m11/filter-lists-by-platform.md | whole | no change
-skills/community-manager/library/m11/index.md | whole | no change
-skills/community-manager/library/m11/playbook-run-a-member-content-month.md | whole | no change
-skills/community-manager/library/m11/posts-pins-and-starters.md | whole | no change
-skills/community-manager/library/m11/worked-examples.md | whole | no change
-skills/community-manager/owner-terms.md | whole | generated, not edited
-skills/community-manager/playbooks/answer-questions.md | whole | mended
-skills/community-manager/playbooks/handle-complaints.md | whole | mended
-skills/community-manager/playbooks/handle-praise-and-mentions.md | whole | no change
-skills/community-manager/playbooks/log-and-measure.md | whole | no change
-skills/community-manager/playbooks/moderate-spam-and-abuse.md | whole | no change
-skills/community-manager/playbooks/pass-a-matter-up.md | whole | no change
-skills/community-manager/playbooks/reply-to-reviews.md | whole | no change
-skills/community-manager/playbooks/run-a-comment-crisis.md | whole | no change
-skills/community-manager/playbooks/run-an-advocate-programme.md | whole | mended
-skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md | whole | mended
-skills/community-manager/playbooks/source-and-brief-ugc-creators.md | whole | mended
-skills/community-manager/playbooks/test-a-keyword-filter.md | whole | no change
-skills/community-manager/playbooks/triage-the-shift.md | whole | no change
-skills/community-manager/playbooks/turn-comments-into-ideas.md | whole | no change
-skills/community-manager/playbooks/turn-messages-into-leads.md | whole | no change
-skills/community-manager/playbooks/warm-up-and-follow-through.md | whole | no change
-skills/community-manager/playbooks/write-community-rules.md | whole | mended
-skills/community-manager/playbooks/write-reply-sets-and-holding-line.md | whole | mended
-skills/community-manager/scripts/channel-chooser.mjs | whole | no change
-skills/community-manager/scripts/channel-chooser.test.mjs | whole | no change
-skills/community-manager/scripts/coding-agreement.mjs | whole | no change
-skills/community-manager/scripts/coding-agreement.test.mjs | whole | no change
-skills/community-manager/scripts/community-health.mjs | whole | no change
-skills/community-manager/scripts/community-health.test.mjs | whole | no change
-skills/community-manager/scripts/coordination-flags.mjs | whole | no change
-skills/community-manager/scripts/coordination-flags.test.mjs | whole | no change
-skills/community-manager/scripts/rates.mjs | whole | no change
-skills/community-manager/scripts/rates.test.mjs | whole | no change
-skills/community-manager/scripts/reply-lint.mjs | whole | no change
-skills/community-manager/scripts/reply-lint.test.mjs | whole | no change
-skills/community-manager/sources.md | whole | no change
-skills/community-manager/templates/community-rules.md | whole | no change
-skills/community-manager/templates/engagement-log.md | whole | no change
-skills/community-manager/tools.md | whole | mended
-skills/community-manager/uae.md | whole | no change
+skills/community/SKILL.md | whole | no change
+skills/community/checklists/community-rules-review.md | whole | no change
+skills/community/checklists/engagement-log-review.md | whole | no change
+skills/community/checklists/moderation-action.md | whole | no change
+skills/community/checklists/reply-before-sending.md | whole | mended
+skills/community/examples/arabizi-refund-complaint.md | whole | no change
+skills/community/examples/clinic-replies-sahra.md | whole | no change
+skills/community/examples/community-rules-daleel.md | whole | mended
+skills/community/examples/community-rules-rimal.md | whole | mended
+skills/community/examples/conflicting-orders-night-delivery.md | whole | no change
+skills/community/examples/copied-post-surge-zahra.md | whole | no change
+skills/community/examples/cover-budget-hibr.md | whole | no change
+skills/community/examples/cover-hours-nadra-optics.md | whole | mended
+skills/community/examples/engagement-log-rimal.md | whole | mended
+skills/community/examples/engagement-log-sahaab.md | whole | mended
+skills/community/examples/incident-run-sheet-rihla.md | whole | no change
+skills/community/examples/religion-error-post-nahla.md | whole | no change
+skills/community/examples/replies-worked-tharwa.md | whole | no change
+skills/community/examples/review-strike-dental.md | whole | no change
+skills/community/examples/sample-hidden-comments-farha.md | whole | no change
+skills/community/frameworks/affected-families-script.md | whole | no change
+skills/community/frameworks/arabic-english-mixed.md | whole | no change
+skills/community/frameworks/building-a-brand-community.md | whole | mended
+skills/community/frameworks/clinic-review-replies.md | whole | no change
+skills/community/frameworks/collab-and-live-comments.md | whole | no change
+skills/community/frameworks/contact-hours-matrix-and-cover-gap.md | whole | mended
+skills/community/frameworks/cover-budget-and-honest-figure.md | whole | mended
+skills/community/frameworks/escalation-speed.md | whole | no change
+skills/community/frameworks/holding-lines.md | whole | mended
+skills/community/frameworks/holding-statement.md | whole | no change
+skills/community/frameworks/idempotency-and-retries.md | whole | no change
+skills/community/frameworks/impersonators-and-fraud-accounts.md | whole | no change
+skills/community/frameworks/incident-conflicting-orders.md | whole | no change
+skills/community/frameworks/incident-run-sheet.md | whole | no change
+skills/community/frameworks/instagram-controls-and-spam-folder.md | whole | no change
+skills/community/frameworks/intent-classes.md | whole | mended
+skills/community/frameworks/matters-of-law.md | whole | no change
+skills/community/frameworks/measuring-answers.md | whole | no change
+skills/community/frameworks/messaging-outside-the-window.md | whole | no change
+skills/community/frameworks/moderation-ladder.md | whole | no change
+skills/community/frameworks/out-of-hours-and-night-cover.md | whole | mended
+skills/community/frameworks/patient-enquiries-and-privacy.md | whole | no change
+skills/community/frameworks/personal-data-in-a-crisis.md | whole | no change
+skills/community/frameworks/platform-reply-rules.md | whole | mended
+skills/community/frameworks/platform-report-steps.md | whole | no change
+skills/community/frameworks/religion-and-our-own-error.md | whole | no change
+skills/community/frameworks/reply-faults.md | whole | no change
+skills/community/frameworks/response-windows.md | whole | mended
+skills/community/frameworks/review-attacks-and-extortion.md | whole | no change
+skills/community/frameworks/voice-by-brand.md | whole | no change
+skills/community/frameworks/whatsapp-economics-and-policy.md | whole | mended
+skills/community/frameworks/whatsapp-message-count-design.md | whole | mended
+skills/community/library/j4/account-safety.md | whole | no change
+skills/community/library/j4/community-purpose-and-models.md | whole | no change
+skills/community/library/j4/events-and-amas.md | whole | no change
+skills/community/library/j4/health-metrics.md | whole | no change
+skills/community/library/j4/index.md | whole | no change
+skills/community/library/j4/moderator-wellbeing.md | whole | no change
+skills/community/library/j4/onboarding-path.md | whole | no change
+skills/community/library/j4/platform-choice.md | whole | no change
+skills/community/library/j4/playbook-launch-an-owned-community.md | whole | mended
+skills/community/library/j4/playbook-run-a-moderator-team.md | whole | mended
+skills/community/library/j4/polls-and-prompts.md | whole | no change
+skills/community/library/j4/rewards-and-gamification.md | whole | no change
+skills/community/library/j4/roles-and-tiers.md | whole | no change
+skills/community/library/j4/shift-handover-and-training.md | whole | no change
+skills/community/library/j4/volunteer-moderators.md | whole | mended
+skills/community/library/j5/answer-bank.md | whole | no change
+skills/community/library/j5/chatbot-handoff.md | whole | no change
+skills/community/library/j5/code-and-report-comments.md | whole | no change
+skills/community/library/j5/comment-coding.md | whole | no change
+skills/community/library/j5/discord-setup-and-moderation.md | whole | no change
+skills/community/library/j5/forums-discourse.md | whole | no change
+skills/community/library/j5/gulf-dialect-guide.md | whole | mended
+skills/community/library/j5/inbox-suites-and-studios.md | whole | no change
+skills/community/library/j5/index.md | whole | no change
+skills/community/library/j5/minors-in-community.md | whole | no change
+skills/community/library/j5/moderation-settings-by-platform.md | whole | no change
+skills/community/library/j5/month-of-comments-hayat-clinic.md | whole | no change
+skills/community/library/j5/open-a-channel.md | whole | no change
+skills/community/library/j5/opening-the-majlis-server.md | whole | no change
+skills/community/library/j5/ramadan-rumour-tamar-bakery.md | whole | no change
+skills/community/library/j5/rumour-correction.md | whole | no change
+skills/community/library/j5/rumour-response.md | whole | no change
+skills/community/library/j5/seasonal-moderation.md | whole | mended
+skills/community/library/j5/slack-communities.md | whole | no change
+skills/community/library/j5/telegram-groups-and-bots.md | whole | no change
+skills/community/library/j5/ticketing-routing.md | whole | no change
+skills/community/library/j5/value-narrative-and-spot-checks.md | whole | no change
+skills/community/library/j5/whatsapp-business-setup.md | whole | no change
+skills/community/library/m11/choosing-channel-and-tool.md | whole | no change
+skills/community/library/m11/comment-section-tactics.md | whole | no change
+skills/community/library/m11/content-formats.md | whole | no change
+skills/community/library/m11/creators-and-ambassadors-inside.md | whole | no change
+skills/community/library/m11/filter-lists-by-platform.md | whole | no change
+skills/community/library/m11/index.md | whole | no change
+skills/community/library/m11/playbook-run-a-member-content-month.md | whole | no change
+skills/community/library/m11/posts-pins-and-starters.md | whole | no change
+skills/community/library/m11/worked-examples.md | whole | no change
+skills/community/owner-terms.md | whole | generated, not edited
+skills/community/playbooks/answer-questions.md | whole | mended
+skills/community/playbooks/handle-complaints.md | whole | mended
+skills/community/playbooks/handle-praise-and-mentions.md | whole | no change
+skills/community/playbooks/log-and-measure.md | whole | no change
+skills/community/playbooks/moderate-spam-and-abuse.md | whole | no change
+skills/community/playbooks/pass-a-matter-up.md | whole | no change
+skills/community/playbooks/reply-to-reviews.md | whole | no change
+skills/community/playbooks/run-a-comment-crisis.md | whole | no change
+skills/community/playbooks/run-an-advocate-programme.md | whole | mended
+skills/community/playbooks/run-dm-funnels-and-shop-questions.md | whole | mended
+skills/community/playbooks/source-and-brief-ugc-creators.md | whole | mended
+skills/community/playbooks/test-a-keyword-filter.md | whole | no change
+skills/community/playbooks/triage-the-shift.md | whole | no change
+skills/community/playbooks/turn-comments-into-ideas.md | whole | no change
+skills/community/playbooks/turn-messages-into-leads.md | whole | no change
+skills/community/playbooks/warm-up-and-follow-through.md | whole | no change
+skills/community/playbooks/write-community-rules.md | whole | mended
+skills/community/playbooks/write-reply-sets-and-holding-line.md | whole | mended
+skills/community/scripts/channel-chooser.mjs | whole | no change
+skills/community/scripts/channel-chooser.test.mjs | whole | no change
+skills/community/scripts/coding-agreement.mjs | whole | no change
+skills/community/scripts/coding-agreement.test.mjs | whole | no change
+skills/community/scripts/community-health.mjs | whole | no change
+skills/community/scripts/community-health.test.mjs | whole | no change
+skills/community/scripts/coordination-flags.mjs | whole | no change
+skills/community/scripts/coordination-flags.test.mjs | whole | no change
+skills/community/scripts/rates.mjs | whole | no change
+skills/community/scripts/rates.test.mjs | whole | no change
+skills/community/scripts/reply-lint.mjs | whole | no change
+skills/community/scripts/reply-lint.test.mjs | whole | no change
+skills/community/sources.md | whole | no change
+skills/community/templates/community-rules.md | whole | no change
+skills/community/templates/engagement-log.md | whole | no change
+skills/community/tools.md | whole | mended
+skills/community/uae.md | whole | no change
 skills/industry-playbooks/SKILL.md | whole | mended
 skills/industry-playbooks/automotive.md | whole | mended
 skills/industry-playbooks/b2b-professional-services.md | whole | mended

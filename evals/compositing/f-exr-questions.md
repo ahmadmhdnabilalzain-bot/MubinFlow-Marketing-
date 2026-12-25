@@ -1,7 +1,7 @@
-# Questions: compositor, OpenEXR and ACES set (F-EXR)
+# Questions: compositing, OpenEXR and ACES set (F-EXR)
 
 Technical questions with keys (4gs); a third are selection questions.
-Answers use only what the named compositor files say.
+Answers use only what the named compositing files say.
 
 ### FX1 (core)
 A vendor will build on your matte and depth sequence. Which compression

@@ -33,7 +33,7 @@ default and say what was asked.
 Picture 4.55; carousel 4.92; film of 30 s 26.12 (Happy Wan at 0.20 a
 second: generated 5 x (4 + 3 x 2 + 2 x 3) = 80 s, billed 88.9 s =
 17.78); brand film 27.21 (generated 85 s, billed 94.4 s = 18.89; no
-Colourist run, as it is not over 30 s); rival reads 0.35 a period;
+grade run, as it is not over 30 s); rival reads 0.35 a period;
 month lines 5.43, and 5.55 in Period 3 (Cloudflare 5 / 8 = 0.625).
 Method: people shots take 4 takes, hero 3, plates 2; divide by 0.9
 once; add the Claude run, stills, voice, music and read.

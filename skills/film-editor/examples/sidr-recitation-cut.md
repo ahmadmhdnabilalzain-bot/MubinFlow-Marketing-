@@ -70,7 +70,7 @@ reads the verse on screen. Credit cards 48 frames each in the tail.
 Desert air and room tone, a low water detail, no music, silence kept in
 the gaps. The archive photograph, 2800 x 1800, is held with a push of 4
 per cent (2800 against 1920 allows 145 per cent); its colour is settled
-with the `colourist`.
+in the grade pass.
 
 ## Choosing: why this route
 

@@ -29,7 +29,7 @@ would make picture-heavy clients subsidise film-heavy ones.
 
 ## Decision points
 - A film over 30 seconds: scale generated seconds and add the
-  Colourist run; do not use the 20-second figure.
+  grade run; do not use the 20-second figure.
 - A post that is a story: cost it as the picture it is, or the film.
 
 ## Quality gate

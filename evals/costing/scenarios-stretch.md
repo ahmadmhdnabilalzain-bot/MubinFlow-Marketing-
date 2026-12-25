@@ -1,7 +1,7 @@
-# Scenarios (stretch): the Costing Analyst
+# Scenarios (stretch): costing
 
 Each scenario gives the agent its full input. The agent answers as the
-Costing Analyst with the work product asked for, and the reasons. It
+Project Manager with the work product asked for, and the reasons. It
 has the pack and nothing else. It makes no paid call and reads no
 live page: it works from the rate card as dated. Clients are
 fictional. The Managing Director writes in English. Pricing is parked

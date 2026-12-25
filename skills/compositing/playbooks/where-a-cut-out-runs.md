@@ -35,8 +35,8 @@ Any model cut-out of a still or a film, before the job starts.
    - the host's yes that this client's film may leave. No yes, the
      job stops with `refused` and the pass says so.
 6. After the run, write the charged cost beside the estimate. A
-   difference over a quarter goes to the Costing Analyst
-   (`costing-analyst`).
+   difference over a quarter goes to the Project Manager
+   (`project-manager`).
 7. Paid work is an asset of a signed generation plan and stays within
    its estimate; over it, stop.
 
@@ -99,4 +99,4 @@ Pick the place by the job, not by speed:
 
 If place, reason and estimate are not all in the pass before the run
 starts, do not start it. If the charged cost is over a quarter above
-the estimate, the Costing Analyst reviews before the next run.
+the estimate, the Project Manager reviews before the next run.

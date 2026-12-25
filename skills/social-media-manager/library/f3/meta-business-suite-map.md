@@ -74,7 +74,7 @@ Not run here: needs a Meta business account.
   a long contract, because a leaver strands tasks.
 - **Full control for the agency** fits no case; it makes the agency
   the owner of the client's brand assets.
-- **Business tools only** fits an analyst; not a community manager
+- **Business tools only** fits an analyst; not the person on replies
   who must reply as the Page on Facebook.
 
 State in the brief why the choice fits and why the nearest does not.

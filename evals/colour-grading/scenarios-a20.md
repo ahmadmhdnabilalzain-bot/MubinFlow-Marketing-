@@ -1,4 +1,4 @@
-# Scenarios: colourist, fix wave after exam 2 (A20)
+# Scenarios: colour-grading, fix wave after exam 2 (A20)
 
 ## Scenario K1: titles that glare in the HDR master
 

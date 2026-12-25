@@ -1,6 +1,7 @@
 # Template: logo-routes
 
-Artifact id `logo-routes`. Producer: Logo Designer. Sign-off: `creative-
+Artifact id `logo-routes`. Producer: Brand Identity Designer. Sign-off:
+`creative-
 director`. Five routes built and shown, each on the test sheet, for
 the client to choose from.
 
@@ -52,5 +53,5 @@ the client to choose from.
 |----|-------------------|----|
 | `creative-director` | What they do next | YYYY-MM-DD |
 | `graphic-designer` | What they do next | YYYY-MM-DD |
-| `business-kit-designer` | What they do next | YYYY-MM-DD |
+| `logo-designer` | What they do next | YYYY-MM-DD |
 ```

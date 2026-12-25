@@ -133,7 +133,7 @@ baseline. Cannot be read from outside: the agency's own outside look
   flagship company sits in a free zone with its own data law, that law.
   Ask. No message without opt-in on record. Marketing messages by SMS or
   chat are governed by the telemarketing rules and the telecom
-  regulator's policy; the CRM specialist checks each flow.
+  regulator's policy; the Conversion Specialist checks each flow.
 - Ramadan: about 8 Feb to 9 Mar 2027; daytime food imagery restraint.
 - Nothing here is a statement of compliance; a person decides.
 

@@ -30,7 +30,7 @@ the finishing engine, and the brand guide.
    line of answer.
 2. Relink check every clip against its original: rate, frame count,
    duration, start timecode (`grade-round-trip.md`). Done when no clip
-   is a proxy and none fails; a failure goes back to the editor.
+   is a proxy and none fails; a failure goes back to the edit.
 3. Name the edition and what it lacks (`resolve-studio-colour-tools.md`).
    Done when no planned step needs a tool the edition does not have, or
    it is marked "needs the owner".
@@ -56,7 +56,7 @@ the finishing engine, and the brand guide.
 10. Write the pass: look, per shot, consistency table, open issues, the
     rejected alternatives, and the screens assumed
     (`probes-and-profiling.md`). Done when the quality gate holds.
-11. Hand off to `film-editor` and `quality-reviewer`
+11. Hand off to `quality-reviewer`
     (`../../templates/grade-pass.md`).
 
 ## Quality gate

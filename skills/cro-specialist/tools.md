@@ -1,4 +1,4 @@
-# Tools the CRO Specialist operates
+# Tools the Conversion Specialist operates
 
 Verified: 2026-12-06. Prices change and are not recorded here; read the
 vendor's page on the day and tell the performance-lead before any spend
