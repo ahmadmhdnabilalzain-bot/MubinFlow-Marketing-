@@ -64,11 +64,9 @@ const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
 
 /** True where `who` has already put a question on the ruling. */
 const askedBefore = (t, who) => {
-  // from the first ruling, or from a release that came after it: the
-  // manager's later answers are rulings too and start no new count
-  const from = Math.max(t.turns.findIndex((x) => x.kind === 'ruling'),
-    t.turns.findLastIndex((x) => x.released));
-  return t.turns.slice(from + 1).filter((x) => x.kind === 'again'
+  const turns = sinceRelease(t);
+  const from = turns.findIndex((x) => x.kind === 'ruling');
+  return turns.slice(from + 1).filter((x) => x.kind === 'again'
     && x.by === who && !x.refusal).length > 1;
 };
 
