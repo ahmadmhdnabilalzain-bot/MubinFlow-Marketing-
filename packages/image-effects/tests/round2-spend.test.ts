@@ -12,8 +12,8 @@ import "../../../tools/lib/open-hold-for-tests.mjs";
 // loaded before any stand-in: the door learns which fetch is the network
 import "../../../tools/lib/usage.mjs";
 // test-only: the written record a paid picture needs (5bq)
-// @ts-expect-error a plain script without types
 import { fileStandIn, standInCalls }
+  // @ts-expect-error a plain script without types
   from "../../../tools/lib/prompt-record-testkit.mjs";
 // @ts-expect-error a plain script without types
 import { main, SOURCES, TAIL } from "../live/sources.mjs";
