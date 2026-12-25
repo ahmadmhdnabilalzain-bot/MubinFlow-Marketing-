@@ -45,7 +45,8 @@
    "confirm": "the receiver: received and usable, or a question back",
    "sites": [
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
-    "packages/marketing/src/marketing/services/orchestrator-run.ts"
+    "packages/marketing/src/marketing/services/orchestrator-run.ts",
+    "tools/lib/hand-over.mjs"
    ]
   },
   {

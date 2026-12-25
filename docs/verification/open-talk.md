@@ -111,3 +111,26 @@ invite chars: 667 tokens (cl100k): 157
 
 The token count is by `tools/lib/token-count.mjs` (cl100k), not Claude's
 own tokenizer, so treat 157 as an estimate.
+
+## Hand-over on the tools road
+
+Stand-in Claude command, real door; nothing paid. The walk uses the
+`social-content` service: a website order also loads its sector bar.
+
+```
+readers: web-developer, seo-specialist, cro-specialist, graphic-designer
+held before:
+  hand-over: web-developer has not confirmed website-copy v1 (run the hand-overs command)
+  hand-over: seo-specialist has not confirmed website-copy v1 (run the hand-overs command)
+  hand-over: cro-specialist has not confirmed website-copy v1 (run the hand-overs command)
+  hand-over: graphic-designer has not confirmed website-copy v1 (run the hand-overs command)
+call web-developer step hand-over claude-sonnet-5-6
+call seo-specialist step hand-over claude-sonnet-5-6
+call cro-specialist step hand-over claude-sonnet-5-6
+call graphic-designer step hand-over claude-opus-5-6
+talk web-developer -> copywriter [confirmed]
+talk seo-specialist -> copywriter [confirmed]
+talk cro-specialist -> copywriter [confirmed]
+talk graphic-designer -> copywriter [confirmed]
+held after: nothing
+```

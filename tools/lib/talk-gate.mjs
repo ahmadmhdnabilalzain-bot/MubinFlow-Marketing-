@@ -4,6 +4,7 @@
 // everywhere in what is delivered, not by a list of record kinds.
 import fs from 'node:fs';
 import path from 'node:path';
+import { handOverProblems } from './hand-over.mjs';
 import { talkProblems } from './talks.mjs';
 import { readOrderId } from './usage.mjs';
 
@@ -51,9 +52,11 @@ function orderFolders(root, orderId) {
     .filter((d) => readOrderId(d) === orderId);
 }
 
-/** The order file's own records, and every job folder of the order. */
+/** The order file's own records and hand-overs, and every job folder of
+ * the order. */
 export function orderTalkProblems(order,
   root = process.env.MF_JOBS_ROOT) {
-  return [...valueTalkProblems(order), ...(root && order?.orderId
+  return [...valueTalkProblems(order), ...handOverProblems(order),
+    ...(root && order?.orderId
     ? folderTalkProblems(...orderFolders(root, order.orderId)) : [])];
 }
