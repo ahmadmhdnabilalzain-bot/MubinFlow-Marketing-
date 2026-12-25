@@ -708,51 +708,51 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11248543
+   "bytes": 11248648
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129818
+   "bytes": 6129923
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10522998
+   "bytes": 10523103
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571304
+   "bytes": 6571409
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11166908
+   "bytes": 11167013
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173372
+   "bytes": 10173477
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431718
+   "bytes": 433101
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233861
+   "bytes": 235244
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379512
+   "bytes": 380895
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148402
+   "bytes": 149785
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 309395
+   "bytes": 310778
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260521
+   "bytes": 261904
   },
   "website/rules": {
    "files": 33,
@@ -11656,7 +11656,7 @@
     "automated-review.md": [
      "Automated review: the checks that replace a person",
      "Owner decision `LEDGER.md` 4er (2026-12-11): no...",
-     "2b4c5fa7f74ab99c",
+     "7e0d84408ffa1ac1",
      "review-bar",
      10131
     ],
@@ -11691,9 +11691,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "2151d23a319dcbad",
+     "ef946ba0044f7e3b",
      "order-steps",
-     20128
+     21511
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11985,7 +11985,7 @@
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "e54c840e15678747",
+     "2370df2c0c37871f",
      "craft",
      20634
     ],
@@ -21399,9 +21399,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "0e4bd34594ab782c",
+      "678b31becc664ee8",
       "craft",
-      8579
+      8684
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",

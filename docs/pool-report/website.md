@@ -21,12 +21,12 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 6013 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6017 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-5017 sources, 28762 KB.
+5017 sources, 28764 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Ingest journal: 6013 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | taste | 91 | 276 KB |
 | studies | 2826 | 15308 KB |
 | review-bar | 284 | 1492 KB |
-| order-steps | 61 | 422 KB |
+| order-steps | 61 | 423 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,7 +46,7 @@ Ingest journal: 6013 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10659 KB) are common to every service and copied into this one;
+1796 sources (10661 KB) are common to every service and copied into this one;
 2412 (12655 KB) are shared with some services; 809 (5448 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415593 | 103898 |
+| stable door prefix (cached) | 416976 | 104244 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads
