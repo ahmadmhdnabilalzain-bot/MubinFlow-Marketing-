@@ -1,0 +1,31 @@
+// Runs the real choice of views for the screen-choice channel.
+import assert from 'node:assert/strict';
+import { chooseViews, choiceProblems } from '../lib/screen-choice.mjs';
+
+const product = { name: 'Projects', does: 'runs building work',
+  screens: [{ id: 'home', bytes: Buffer.from('home') }] };
+
+const seats = (verdict) => async (q) => {
+  if (q.seat === 'choose') return { text: '{"views":["home"],"why":"w"}' };
+  if (q.seat === 'read') return { text: '{"says":"runs building work"}' };
+  if (q.seat === 'check') return { text: '{"verdict":"right","why":"yes"}' };
+  if (q.system.includes('Rule on')) return { text: 'Keep the home view.' };
+  if (q.system.includes('Say in one line')) return { text: 'I have it.' };
+  return { text: verdict() };
+};
+
+const answer = (settled) => () => JSON.stringify({ settled,
+  words: settled ? 'I take these views.' : 'It does not show a job.' });
+
+export default async function probe() {
+  const held = {};
+  await assert.rejects(chooseViews(product, { held, ask: seats(() => {
+    throw new Error('director run failed');
+  }) }), /director run failed/);
+  const block = choiceProblems([{ product: product.name,
+    views: ['home'], rounds: held.rounds, talks: held.talks }],
+  [product.name]);
+  const good = await chooseViews(product, { ask: seats(answer(true)) });
+  const never = await chooseViews(product, { ask: seats(answer(false)) });
+  return { block, confirmed: good.talks[0], third: never.talks[0] };
+}

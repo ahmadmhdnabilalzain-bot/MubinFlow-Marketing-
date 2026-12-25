@@ -14,15 +14,25 @@ import { commentPorts } from './lib/social-comment-ports.mjs';
 import { CAP_FILE, jobDir } from './lib/usage.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'comments-hold-'));
-/** A `claude` that answers every call with `text`, as the asked model. */
+const answerOf = (text) => `{"type":"result","result":${
+  JSON.stringify(text)},"modelUsage":{"MODEL":{}},"usage":{`
+  + '"input_tokens":1,"output_tokens":1},"total_cost_usd":0.01}';
+
+/** A `claude` that answers as the asked model: `text`, or, asked to
+ * confirm the reading it was handed, the maker's yes. */
 function standIn(text) {
-  const reply = `{"type":"result","result":${JSON.stringify(text)},`
-    + '"modelUsage":{"MODEL":{}},"usage":{"input_tokens":1,'
-    + '"output_tokens":1},"total_cost_usd":0.01}';
+  const yes = answerOf('{"settled":true,"words":"I have it and use it."}');
   fs.writeFileSync(path.join(dir, 'claude'), `#!/usr/bin/env node
 const at = process.argv.indexOf('--model');
-process.stdin.resume().on('end', () => process.stdout.write(
-  ${JSON.stringify(reply)}.replace('MODEL', process.argv[at + 1])));
+const fs = require('fs');
+// a long system prompt is passed in a file
+const file = process.argv.indexOf('--system-prompt-file');
+let asked = process.argv.join(' ')
+  + (file < 0 ? '' : fs.readFileSync(process.argv[file + 1], 'utf8'));
+process.stdin.on('data', (d) => { asked += d; }).on('end', () =>
+  process.stdout.write((asked.includes('Confirm or not')
+    ? ${JSON.stringify(yes)} : ${JSON.stringify(answerOf(text))})
+    .replace('MODEL', process.argv[at + 1])));
 `, { mode: 0o755 });
   process.env.PATH = `${dir}${path.delimiter}${process.env.PATH}`;
 }
@@ -53,7 +63,7 @@ test('the wish check is not stopped by the judging hold', async () => {
 
 test('a website change request is read with no social order', async () => {
   standIn('{"wishes":[],"facts":[],"lessons":[],"questions":[],'
-    + '"changesPiece":true}');
+    + '"changes_piece":true}');
   const records = store();
   const { comments } = ports(records);
   await comments.file({ client: 'c2', id: 'site-1', words: 'Bigger photo',
@@ -66,7 +76,7 @@ test('a website change request is read with no social order', async () => {
 
 test('reading a comment sets no cap on the order\'s own job', async () => {
   standIn('{"wishes":[],"facts":[],"lessons":[],"questions":[],'
-    + '"changesPiece":false}');
+    + '"changes_piece":false}');
   const records = store();
   const { comments } = ports(records);
   await comments.file({ client: 'c3', id: 'a1', words: 'Lovely',

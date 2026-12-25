@@ -489,14 +489,15 @@
    "id": "read-back",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the quality reviewer",
-   "answerer": "the account manager",
-   "confirm": "the reviewer confirms the restated brief",
+   "built": true,
+   "opener": "the account manager, who asks for the page",
+   "answerer": "the quality reviewer",
+   "confirm": "the account manager: takes the page or asks again",
    "sites": [
     "tools/lib/read-back.mjs",
     "packages/host-prod/src/read-back-order.ts",
-    "packages/host-prod/src/read-back-website.ts"
+    "packages/host-prod/src/read-back-website.ts",
+    "tools/lib/read-back-talk.mjs"
    ]
   },
   {
@@ -518,10 +519,10 @@
    "id": "screen-choice",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the creative director",
    "answerer": "the second viewer",
-   "confirm": "the director confirms the second reading",
+   "confirm": "the director takes the reading or asks for another choice",
    "sites": [
     "tools/lib/screen-choice.mjs",
     "tools/lib/screen-choice-command.mjs"
@@ -531,34 +532,39 @@
    "id": "wish-check",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the wish judge",
-   "answerer": "the writer",
-   "confirm": "the judge confirms the mended piece",
+   "built": true,
+   "opener": "the creative director, as wish judge",
+   "answerer": "the copywriter",
+   "confirm": "the judge reads the mended piece and finds no breach",
    "sites": ["tools/lib/wish-checks.mjs"]
   },
   {
    "id": "document-sheet",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the second reader",
    "answerer": "the sheet writer",
    "confirm": "the reader confirms nothing is lost",
-   "sites": ["tools/lib/document-sheet.mjs", "tools/lib/document-read.mjs"]
+   "sites": [
+    "tools/lib/document-sheet.mjs",
+    "tools/lib/document-read.mjs",
+    "tools/lib/document-sheet-talk.mjs"
+   ]
   },
   {
    "id": "comment-reading",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the comment reader",
-   "answerer": "the makers it hands to",
-   "confirm": "each maker: received and usable, or a question back",
+   "built": true,
+   "opener": "the maker who takes the reading",
+   "answerer": "the account manager, who read the comment",
+   "confirm": "the maker: received and usable, or a question back",
    "sites": [
     "tools/lib/comment-reading.mjs",
     "tools/lib/comment-take.mjs",
-    "packages/host-prod/src/comment-wiring.ts"
+    "packages/host-prod/src/comment-wiring.ts",
+    "tools/lib/talk-say.mjs"
    ]
   },
   {

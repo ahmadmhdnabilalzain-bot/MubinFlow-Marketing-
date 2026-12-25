@@ -3,6 +3,10 @@
 // say what the product does; a second agent, shown only those pictures,
 // says it; a third holds the words to the product's record. A wrong or
 // vague reading sends the choice back. No code judges a screen by a word.
+// The director takes the reading, or asks again (org/talk-channels.json).
+import { seatTalk } from './talk-say.mjs';
+import { talkProblems } from './talks.mjs';
+
 export const ROUNDS = 2;
 export const SEATS = { choose: 'creative-director',
   read: 'quality-reviewer', check: 'marketing-strategist' };
@@ -52,18 +56,48 @@ async function round(p, ask, back) {
     verdict: says ? check.verdict ?? 'vague' : 'vague', reason: check.why };
 }
 
+const roundWords = (r) => `The views ${r.views.join(', ') || '(none)'}: `
+  + `a stranger said "${r.says}"; held to the record: ${r.verdict}`
+  + `${r.reason ? ` (${r.reason})` : ''}.`;
+
+const again = (r) => `a stranger said "${r.says}" (${r.reason})`;
+
+/** The director takes the reading or asks for another choice; three
+ * answers not taken go to the manager above both. */
+async function taken(p, ask, held) {
+  const say = async (seat, system, task) => (await ask({ seat: 'talk',
+    role: seat, system, task, files: [] })).text;
+  const [last] = held.rounds.slice(-1);
+  await seatTalk(held.talks, { id: `screen-choice/${p.name}`,
+    channel: 'screen-choice', opener: SEATS.choose, answerer: SEATS.read,
+    about: `What do the views chosen for ${p.name} say it does? It `
+      + `${p.does}`.slice(0, 300), answer: roundWords(last),
+    shown: () => roundWords(held.rounds.at(-1)), say, save: held.save,
+    again: async (words) => {
+      held.rounds.push(await round(p, ask, words));
+      await held.save?.();
+      return roundWords(held.rounds.at(-1));
+    } });
+}
+
 /** `p`: { name, does, screens: [{ id, bytes }] }; `ask({ seat, task,
- * files })`. The record: { product, views, rounds }; no views when no
- * stranger got it. */
-export async function chooseViews(p, { ask }) {
-  const rounds = [];
-  while (rounds.length < ROUNDS && rounds.at(-1)?.verdict !== 'right') {
-    const last = rounds.at(-1);
-    rounds.push(await round(p, ask, last && `a stranger said "${last.says}" `
-      + `(${last.reason})`));
+ * files })`, and for the talk `ask({ seat: 'talk', role, system, task })`.
+ * The record: { product, views, rounds, talks }; no views when no
+ * stranger got it. `held` is { rounds, talks, save } of an earlier run
+ * that failed. */
+export async function chooseViews(p, { ask, held = {} }) {
+  held.rounds ??= [];
+  held.talks ??= [];
+  while (held.rounds.length < ROUNDS
+    && held.rounds.at(-1)?.verdict !== 'right') {
+    const last = held.rounds.at(-1);
+    held.rounds.push(await round(p, ask, last && again(last)));
+    await held.save?.();
   }
-  const ok = rounds.at(-1).verdict === 'right';
-  return { product: p.name, views: ok ? rounds.at(-1).views : [], rounds };
+  await taken(p, ask, held);
+  const ok = held.rounds.at(-1).verdict === 'right';
+  return { product: p.name, views: ok ? held.rounds.at(-1).views : [],
+    rounds: held.rounds, talks: held.talks };
 }
 
 /** Why the filed choices do not stand for these products. */
@@ -71,6 +105,8 @@ export function choiceProblems(records, products) {
   return products.flatMap((name) => {
     const r = list(records).find((x) => x.product === name);
     if (!r) return [`${name}: no screen choice on record`];
+    const open = talkProblems(r.talks);
+    if (open.length) return [`${name}: ${open.join('; ')}`];
     const last = list(r.rounds).at(-1);
     return r.views?.length && last?.says && last.verdict === 'right' ? []
       : [`${name}: no stranger has said what it does from its screens`];
