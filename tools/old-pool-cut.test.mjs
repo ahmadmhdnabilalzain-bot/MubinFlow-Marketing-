@@ -42,6 +42,18 @@ test('a tools seat carries none either, in its work or a talk', () => {
   assert.deepEqual(bad, []);
 });
 
+test('no seat prompt names a path of the old pool', async () => {
+  const bad = [];
+  for (const id of agentIds(ROOT)) {
+    for (const text of [(await seatOf(ROOT, id)).prompt,
+      buildSystem(id).text]) {
+      const at = /(skills|knowledge-index)\/[\w./-]+/.exec(text);
+      if (at) bad.push(`${id}: ${at[0]}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
 test('no seat holds a tool that opens the old pool', async () => {
   const bad = [];
   for (const id of agentIds(ROOT)) {

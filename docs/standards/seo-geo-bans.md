@@ -321,11 +321,9 @@ instruction.
 A machine-checkable item is a gate in `tools/lib/seo-geo-gates.mjs`, run
 by `node tools/check-seo-geo.mjs <site folder or https address>`. Every
 gate has a planted fault in `tools/seo-geo-gates.test.mjs`. The rest
-(taste, strategy, work off the site) is the rubric in
-`skills/seo-specialist/checklists/seo-geo-rubric.md`, which the judges
-carry. "Rubric" in the map means a judge scores the item held, broken or
-not applicable and cites it; "gate, rest by rubric" means code settles
-the part it can see.
+(taste, strategy, work off the site) is judged. "Rubric" in the map means
+a judge scores the item held, broken or not applicable and cites it;
+"gate, rest by rubric" means code settles the part it can see.
 
 | Item | Held by |
 | --- | --- |
