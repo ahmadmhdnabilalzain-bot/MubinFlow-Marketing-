@@ -8,6 +8,8 @@ import path from 'node:path';
 import { namesOf, saidByCode, treeOf } from './lib/talk-guard.mjs';
 import { answerReturns, closeReturns }
   from './lib/site-return-talk.mjs';
+import { ADULTS, judgePeople } from './lib/people-judge.mjs';
+import { peopleTalks } from './lib/people-talk.mjs';
 
 const read = (p) => (fs.existsSync(p)
   ? namesOf(treeOf(fs.readFileSync(p, 'utf8'), p), p, () => null) : null);
@@ -24,6 +26,28 @@ for (const file of ['approval-run', 'approval-talks', 'picture-judge',
     assert.deepEqual(codeWords(`./lib/${file}.mjs`), []);
   });
 }
+
+test('people: code\'s adults line steers the remake, it is not said',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'own-'));
+    const reply = JSON.stringify({ believed: true, tells: [], change: '',
+      youngest: 19 });
+    const verdict = await judgePeople({ bytes: Buffer.from('x'),
+      models: {}, cut: () => [{ name: 'c.png', bytes: Buffer.from('c') }],
+      ask: async (c) => ({ text: c.step === 'locate'
+        ? '{"boxes":[]}' : reply }) });
+    assert.equal(verdict.change, ADULTS);
+    // the look gave no words, so the judge is asked for its own
+    const own = 'I refuse it: one person looks nineteen.';
+    await peopleTalks({ job: 'J', dir, ask: async () => ({ text: own }) })
+      .heard({ key: 'k', verdict, bytes: 'b' });
+    const kept = fs.readdirSync(dir, { recursive: true })
+      .filter((f) => String(f).endsWith('.json'))
+      .map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join();
+    assert.match(kept, /looks nineteen/);
+    assert.doesNotMatch(kept, /thirty or older/);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
 
 test('site-return: a closed point is confirmed in the reviewer\'s words',
   async () => {
