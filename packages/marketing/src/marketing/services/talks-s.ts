@@ -125,7 +125,7 @@ export async function marketingBuildTalk(store: MarketingStore,
     // two askings and still no word on it: the account manager is told
     if (move === "unclear" && marketingTalkUnclear(m.talk, by)
       && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
-        i.client, `talk ${id}`, `${by} did not say whether the change `
+        i.client, m.talk, `${by} did not say whether the change `
         + "stands; the order is held", i.now)) {
       return marketingRefuse("store-failed", "nobody was told");
     }

@@ -3,13 +3,17 @@
 // verdict closes the report call the analyst makes anyway; the report is
 // handed back only once that talk is confirmed.
 import path from 'node:path';
+import { cleared } from './talk-maker.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
-import { bossTalk, fileTalks, nextTalkId, verdictOf }
+import { askerCheck, bossTalk, fileTalks, nextTalkId, verdictOf }
   from './talk-seat.mjs';
+import { holds } from './talk-say.mjs';
 
 const VERDICT = 'Last, on a line of its own, say whether the reel sheets '
   + 'are enough to report from, or what the video reader must look at '
-  + 'again and why: SHEETS: {"settled":true|false,"words":"one line"}';
+  + 'again and why: SHEETS: {"settled":true|false,"words":"…"} '
+  + holds('approval', 'change');
 
 /** The report call and the verdict that closes it. */
 async function write(claude, task, stills) {
@@ -38,13 +42,31 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
     channel: 'study-sheet', opener: 'marketing-analyst',
     answerer: 'film-editor', event: 'answerer',
     about: `${parts.length} reel sheets handed over to report from`,
-    answer: material(), save, read,
+    answer: material(), material, save, read,
     again: async (why) => {
       parts = await sheets(why);
       return material();
     },
+    // new sheets, and the report call made anyway carries the verdict
+    act: onNewWork(() => parts, async (order, t) => {
+      const was = JSON.stringify(parts);
+      parts = await sheets(order);
+      report = undefined;
+      if (JSON.stringify(parts) === was) return;
+      let got;
+      const taken = await askerCheck(t, async () => {
+        got = await write(claude, `${task(parts)}\n\nThe ruling on the reel `
+          + `sheets, to be followed:\n${order}`, stills);
+        return JSON.stringify(got.verdict);
+      }, {}, save);
+      if (!taken) {
+        throw new Error(`${t.asker} did not take the work on the ruling`);
+      }
+      report = got.report;
+    }),
     ...bossTalk(async (role, step, said, channel) =>
       (await claude({ task: said, role, channel })).text) });
+  cleared(talk);
   const ruled = talk.turns.some((x) => x.kind === 'ruling');
   // taken up after a stop, a ruled talk ends with no report call made:
   // the report is written under the ruling, which ends the matter

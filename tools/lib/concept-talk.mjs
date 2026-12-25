@@ -1,6 +1,7 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
+import { ruledText } from './talk-state.mjs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
@@ -51,6 +52,7 @@ async function hearOne(c, j, name, base, deps) {
   const seats = { ...doorSeats(door(base, deps), RULING), act: null };
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
+    material: () => JSON.stringify(j),
     about: open ? undefined : said, fact: filedAs(version, file),
     // content: the words of the call that was read, else the seat is asked
     read: async (t) => {
@@ -86,7 +88,7 @@ async function hearMatters(c, j, base, deps) {
     // a ruling is on the version it was made on, not on a later one
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, c.doc.record.envelope.version)) continue;
-    const ruling = t.turns.find((x) => x.kind === 'ruling').text;
+    const ruling = ruledText(t);
     return t.stands === false ? { reject: ruling } : { accept: true };
   }
   return null;

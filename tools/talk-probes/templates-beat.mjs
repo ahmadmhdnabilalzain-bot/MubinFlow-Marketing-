@@ -4,7 +4,7 @@ import { counted } from './calls.mjs';
 import path from 'node:path';
 import { fileBeat } from '../templates-beat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { ends, read, temp, upWords } from './version-kit.mjs';
+import { ends, read, temp, makerWords } from './version-kit.mjs';
 
 const lost = (round) => ({ template: 't', round, rival: { slug: 'r' },
     outcome: 'lose',
@@ -14,7 +14,7 @@ const lost = (round) => ({ template: 't', round, rival: { slug: 'r' },
 async function run(rounds, wins) {
   const t = ends();
   const file = path.join(temp(t, 'beat-'), 'v.json');
-  const say = counted(async (who, c) => upWords(c.task));
+  const say = counted(async (who, c) => makerWords(c.task));
   for (let n = 1; n <= rounds; n += 1) {
     await fileBeat(file, lost(n), say);
   }

@@ -15,7 +15,8 @@ import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
 import { readiness } from "@payroll/marketing-ai-visibility";
-import { HAVE_FORM, receiptOf } from "@payroll/marketing-worker-service";
+import { HAVE_FORM, receiptOf }
+  from "@payroll/marketing-worker-service";
 import type {
   ChangeSet, SearchOrder, SearchPorts, SearchRules,
 } from "@payroll/marketing-worker-service";

@@ -23,11 +23,12 @@ export const MARKETING_TALK_EMPTY = "a talk is written with its turns: "
   + "one from before the talk rule is only read";
 
 /** Whether this write is a talk with no turn in it. Such a record may
- * be read; no Store writes one. */
+ * be read; no Store writes one, but to mark an old one settled. */
 export function marketingTalkEmpty(collection: string,
-  record: unknown): boolean {
-  return collection === "consult"
-    && (record as { turns?: unknown[] }).turns?.length === 0;
+  record: unknown, replacing = false): boolean {
+  const t = record as { turns?: unknown[]; settledBy?: string };
+  return collection === "consult" && t.turns?.length === 0
+    && !(replacing && t.settledBy !== undefined);
 }
 
 export const MARKETING_TALK_KEPT = "a talk that has a ruling is not "

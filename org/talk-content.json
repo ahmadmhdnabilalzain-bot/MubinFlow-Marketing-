@@ -6,6 +6,32 @@
   "rule": "Such a field gives its reason."
  },
  "wish": "A wish of taste is no change: say which part, from what to what.",
+ "wishes": {
+  "words": ["more", "less", "very", "much", "bit", "a", "it", "the",
+   "make", "and", "or", "please", "feel", "look", "looking", "luxurious",
+   "luxury", "premium", "modern", "clean", "cleaner", "simple", "simpler",
+   "better", "nicer", "good", "bold", "bolder", "elegant", "fresh",
+   "pop", "stronger", "professional", "classy", "sleek", "improve"],
+  "rule": "A value made of these words alone names no thing."
+ },
+ "moves": {
+  "verdict": {
+   "field": "settled",
+   "of": {"true": "approval", "false": "change"}
+  },
+  "ruling": {
+   "field": "stands",
+   "of": {"true": "decision", "false": "decision"}
+  },
+  "receipt": {
+   "field": "confirmed",
+   "of": {"true": "answer", "false": "question"}
+  },
+  "restate": {
+   "field": "clear",
+   "of": {"true": "answer", "false": "question"}
+  }
+ },
  "roles": {
   "maker": "whose work it is",
   "reader": "a colleague who takes or checks it",
@@ -149,6 +175,16 @@
     },
     {"id": "harm", "holds": "the harm if it is done"},
     {"id": "instead", "holds": "what is proposed instead"}
+   ]
+  },
+  "matter": {
+   "is": "a matter handed to a manager",
+   "routes": ["maker>manager", "reader>manager"],
+   "points": [
+    {"id": "happened", "holds": "what happened, in facts"},
+    {"id": "sides", "holds": "the words of both sides, in full"},
+    {"id": "asked", "holds": "what is asked of the manager"},
+    {"id": "way", "holds": "the way on that is proposed"}
    ]
   },
   "blocked": {

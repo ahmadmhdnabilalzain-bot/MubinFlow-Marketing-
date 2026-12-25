@@ -53,14 +53,70 @@ test('planted: under 90 is adjusted and scored again', async (t) => {
     ['review', 'adjust', 'review']);
 });
 
-test('planted: stays under 90: refused, to our team', async (t) => {
-  const d = deps(list, { review: () => ({ score: 70, adjustments: [{ what: 'x',
-    where: 'y', rule: 'z' }] }) });
-  const got = await interactionStep(scratch(t).ctx, d);
+/** Never past 90 until `passAt` reviews; `changes` remakes the plan. */
+const under = (changes, passAt = 99) => {
+  const count = (calls, n) => calls.filter((c) => c.name === n).length;
+  return deps(list, { review: (calls) => ({ score: count(calls, 'review')
+    >= passAt ? 92 : 70, adjustments: [{ what: 'x', where: 'y',
+    rule: 'z' }] }), adjust: (calls) => ({ ...planOf(), ...(changes
+    ? { note: `take ${count(calls, 'adjust')}` } : {}) }) });
+};
+const RULED = ['review', 'adjust', 'review', 'adjust', 'review', 'rule',
+  'have', 'have', 'adjust'];
+
+test('planted: under 90 after the ruled rework: to our team', async (t) => {
+  const d = under(true);
+  const { ctx } = scratch(t);
+  const got = await interactionStep(ctx, d);
   assert.equal(got.ok, false);
   assert.match(got.message, /stays under 90/);
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3), ['review', 'adjust',
-    'review', 'adjust', 'review', 'rule', 'have', 'have']);
+  const rows = JSON.parse(fs.readFileSync(ctx.file)).approvals;
+  assert.deepEqual(rows.map((r) => [r.kind, r.to]),
+    [['held', 'account-manager']]);
+  // the reviewer's no sends the free rework back; after two noes the
+  // manager answers once more, one rework follows, and no more
+  assert.deepEqual(d.calls.map((c) => c.name).slice(3), [...RULED,
+    'review', 'adjust', 'review', 'rule', 'have', 'have', 'adjust',
+    'review']);
+});
+
+test('planted: the ruled rework passes and the plan goes on', async (t) => {
+  const got = await interactionStep(scratch(t).ctx, under(true, 4));
+  assert.equal(got.ok, true, got.message);
+  const [talk] = got.record.talks;
+  assert.ok(talk.acted);
+  const yes = talk.turns.findLast((x) => x.kind === 'confirm');
+  assert.equal(yes.by, 'quality-reviewer');
+  assert.match(yes.text, /"score":92/);
+});
+
+const heldRows = (ctx) => (JSON.parse(fs.readFileSync(ctx.file)).approvals
+  ?? []).filter((r) => r.kind === 'held' && r.to === 'account-manager');
+
+test('planted: a remake that fails on the ruling holds with a row',
+  async (t) => {
+    const count = (calls) => calls.filter((c) => c.name === 'adjust').length;
+    const d = deps(list, { review: () => ({ score: 70, adjustments: [{
+      what: 'x', where: 'y', rule: 'z' }] }), adjust: (calls) => {
+      if (count(calls) > 2) throw new Error('interaction: the seat died');
+      return { ...planOf(), note: `take ${count(calls)}` };
+    } });
+    const { ctx } = scratch(t);
+    const got = await interactionStep(ctx, d);
+    assert.equal(got.ok, false);
+    assert.equal(heldRows(ctx).length, 1);
+  });
+
+test('planted: no new plan on the ruling is held, not acted', async (t) => {
+  const d = under(false, 4);
+  const { ctx } = scratch(t);
+  const got = await interactionStep(ctx, d);
+  assert.equal(heldRows(ctx).length, 1);
+  assert.equal(got.ok, false);
+  assert.match(got.message, /not acted on/);
+  // both tries are used in this run
+  assert.deepEqual(d.calls.map((c) => c.name).slice(3),
+    [...RULED, 'adjust']);
 });
 
 test('planted: the owner\'s hold keeps the plan from being final',
@@ -101,7 +157,9 @@ test('planted: a picture drawn by code is stopped by the reading',
     made.plan.rest = LIQUID;
     assert.equal(faults(made), '', 'no word stops a plan by itself (5br)');
     const read = [];
-    const d = deps(list, { plan: () => made, adjust: () => made,
+    let take = 0;
+    const d = deps(list, { plan: () => made,
+      adjust: () => ({ ...made, note: `take ${take += 1}` }),
       review: () => ({ score: 40, adjustments: [{ what: 'code draws the '
         + 'ground', where: 'rest', rule: 'code never makes it' }] }) });
     const { ask } = d;

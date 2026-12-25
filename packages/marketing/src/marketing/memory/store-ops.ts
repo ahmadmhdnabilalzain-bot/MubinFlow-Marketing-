@@ -104,7 +104,7 @@ export function marketingStoreOps(
     if (why) return no("invalid-record", why);
     // a write played again was accepted when it was made
     const live = !replaying();
-    if (live && marketingTalkEmpty(c, k.record)) {
+    if (live && marketingTalkEmpty(c, k.record, version !== null)) {
       return no("invalid-record", MARKETING_TALK_EMPTY);
     }
     const talk = live && version === null

@@ -3,12 +3,14 @@
 // again, and only the judge's own reading of the new one confirms. One
 // still refused when its remakes are spent gets the writer's last answer,
 // and after three rounds the manager above both rules.
+import { ruledText } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
   talksAt,
   talksUnder, wasRuled } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 const JUDGE = 'creative-director';
 const MAKER = 'generation-specialist';
@@ -16,12 +18,12 @@ const RULING = ' A picture below the floor is never used, whatever you '
   + 'rule: say what is made in its place.';
 
 const spentAsk = (refused) => `The creative director holds: ${refused}\n`
-  + 'Event: your remakes are spent, no further picture is made. Answer in '
-  + 'a few lines.';
+  + 'Event: your remakes are spent, no further picture is made. '
+  + holds('answer');
 
 /** The manager's words where the talk was ruled; the run acts on it. */
 const rulingOf = (t) => (wasRuled(t)
-  ? t.turns.findLast((x) => x.kind === 'ruling').text : undefined);
+  ? ruledText(t) : undefined);
 
 /** `dir`: the concept's folder; `ask`: the seats' metered door. */
 export function previewTalk({ dir, job, concept, ask }) {
@@ -36,7 +38,10 @@ export function previewTalk({ dir, job, concept, ask }) {
       task: spentAsk(refused) });
   };
   // a ruling stops the pictures: there is nothing for the writer to do
+  // the last picture read in this run; after a restart that is said
+  let last = 'No picture was read in this run: the talk holds its verdicts.';
   const spec = (id, about) => ({ id, channel: 'picture-judge',
+    material: () => last,
     opener: JUDGE, answerer: MAKER, about, save: store.save, act: null,
     ...seats, handedOver: true });
   return {
@@ -46,6 +51,8 @@ export function previewTalk({ dir, job, concept, ask }) {
     async heard({ bytes, round, passed, plain, judged, prompt }) {
       const version = `${round}-${createHash('sha256').update(bytes)
         .digest('hex')}`;
+      last = { text: prompt ?? judged,
+        files: [{ name: 'preview.png', bytes }] };
       const { id, open } = talkFor(store.talks, root, version);
       if (passed && !open) return;
       const fact = passed ? filedAs(version)

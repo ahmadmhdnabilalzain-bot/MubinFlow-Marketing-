@@ -96,6 +96,10 @@ const Turn = z.strictObject({
     "event"]),
   text: said,
   at: Timestamp,
+  /** A seat said no, or nothing: the talk is held until released. */
+  refusal: z.boolean().optional(),
+  /** A person released the hold here: asks and tries start again. */
+  released: z.boolean().optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
 
@@ -107,8 +111,6 @@ export const MarketingConsult = z.strictObject({
   client: MarketingClientId,
   asker: MarketingAgentId,
   to: MarketingAgentId,
-  /** Turns in a row on which no waiting seat gave anything. */
-  missed: z.number().int().min(1).optional(),
   askerTask: text(1, 120),
   consultTask: text(1, 120),
   n: z.number().int().min(1),
@@ -153,6 +155,8 @@ export const MarketingConsult = z.strictObject({
    * were stored. A roster seat stands in their place above. */
   was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
     .partial().optional(),
+  /** Of an old record: the confirmed talk that settled it. */
+  settledBy: boundedText(1, 120, "id").optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;

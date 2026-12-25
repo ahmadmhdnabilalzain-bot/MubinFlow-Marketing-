@@ -13,7 +13,8 @@ import {
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingJobSeen, marketingTalksHeldTold }
+import { marketingTalkReleased, marketingJobSeen,
+  marketingTalksHeldTold }
   from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
@@ -29,7 +30,9 @@ const READER = "quality-reviewer", WRITER = "copywriter";
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[];
   /** The rulings the ads are already redone to: talk#number. */
-  redone?: string[] };
+  redone?: string[];
+  /** The ads each seat has been shown (core). */
+  shown: string[] };
 export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
   read: PanelRead; now: () => string; form: AdsFilled };
@@ -185,7 +188,8 @@ export const talkHeld = (t: MarketingTalk | undefined, r: Read) =>
 export async function talkedAds(o: AdsTalkRun,
   make: () => Promise<AdsCreative[]>): Promise<AdsTalks> {
   const kept = await o.env.records.get<AdsTalks>(ADS_TALKS, o.key);
-  const state = kept ?? { creatives: await make(), talks: [] };
+  const state = kept
+    ?? { creatives: await make(), talks: [], shown: [] };
   const save = () => o.env.records.put(ADS_TALKS, o.key, state);
   await save();
   for (let n = 0; n < state.creatives.length; n++) {
@@ -204,9 +208,12 @@ export async function talkedAds(o: AdsTalkRun,
         points(first), o.now()), handed: true }) - 1;
       await save();
     }
+    state.talks[i] = await marketingTalkReleased(
+      o.env.host.ports.store, o.client, state.talks[i]!);
+    await save();
     await settle(o, state, i, n, save).catch(async (e: Error) => {
       await marketingTalksHeldTold(o.env.host.ports.store, o.client,
-        [state.talks[i]!], `order ${o.order}, one ad`, o.now());
+        [state.talks[i]!], `order ${o.order}, one ad`, o.now(), "ads");
       throw e;
     });
   }

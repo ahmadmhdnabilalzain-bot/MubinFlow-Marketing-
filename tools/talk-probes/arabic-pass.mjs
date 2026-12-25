@@ -31,7 +31,7 @@ function world(said) {
     }
     if (spec.step.startsWith('arabic-talk-mend')) {
       // after a ruling the line comes back changed: new work
-      const ar = spec.task.includes(ORDERED) ? `${AR} الآن` : AR;
+      const ar = spec.task.includes('which you follow') ? `${AR} الآن` : AR;
       return JSON.stringify({ lines: [{ id: LINE, ar }] });
     }
     if (spec.step.startsWith('arabic-talk-rule')) {

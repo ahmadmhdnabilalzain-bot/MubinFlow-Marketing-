@@ -1,0 +1,47 @@
+// What a step's run left behind, for the host that asked for it: the
+// flow's own reason for a refusal, and the open held rows
+// (lib/held-rows.mjs) where the order is held.
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { openRows } from './held-rows.mjs';
+
+const said = new AsyncLocalStorage();
+let tapped = false;
+
+/** Lines printed inside a run are kept for that run alone. */
+function tap() {
+  if (tapped) return;
+  tapped = true;
+  for (const k of ['log', 'error']) {
+    const print = console[k];
+    console[k] = (...a) => {
+      said.getStore()?.push(a.join(' '));
+      print.apply(console, a);
+    };
+  }
+}
+
+const held = (rows) => ({ ok: false, code: 'held', message: rows[0].why,
+  held: rows.map(({ order, matter, why, at }) => (
+    { order, matter, why, at })) });
+
+/** `run`'s result, with what the flow said of it. A row still open holds
+ * the run, whenever it was filed, so a restart loses none. */
+export async function withOutcome(file, run, job) {
+  tap();
+  const lines = [];
+  let r;
+  let thrown;
+  try { r = await said.run(lines, run); } catch (e) {
+    if (!e.held) throw e;
+    thrown = e.held;
+  }
+  const rows = openRows(file, job);
+  if (thrown && !rows.some((x) => x.matter === thrown.matter)) {
+    rows.push(thrown);
+  }
+  if (rows.length > 0) return held(rows);
+  const why = lines.filter((l) => l.startsWith('REFUSED '))
+    .map((l) => l.slice('REFUSED '.length));
+  return !r.ok && why.length > 0
+    ? { ...r, message: `${r.message}: ${why.join('; ')}` } : r;
+}

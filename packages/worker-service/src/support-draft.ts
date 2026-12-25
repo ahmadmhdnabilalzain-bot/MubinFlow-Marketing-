@@ -105,7 +105,8 @@ export function claudeSeatDrafter(root: string, jobs: string,
       writeFileSync(path.join(dir, "task.md"), JSON.stringify({
         topic: a.topic, language: a.lang, order: a.order ?? null,
         message: a.message, round: a.round,
-        passedUpFrom: a.from ?? null }));
+        passedUpFrom: a.from ?? null,
+        ...a.note ? { accountManagerSays: a.note } : {} }));
       const r = await run(root, ["--model", MODEL, "--system",
         path.join(dir, "system.md"), "--task", path.join(dir, "task.md"),
         "--out", path.join(dir, "out.md"), "--job", job, "--step",

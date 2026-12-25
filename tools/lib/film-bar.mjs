@@ -2,10 +2,14 @@
 // delivered only with the record of that comparison, every line of the bar
 // passed, for that very file. The watch of our own film is a port of `d`;
 // a host without one delivers nothing.
+import { fileWork } from './ruling-case.mjs';
+import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { heldError } from './held-row.mjs';
+import { tellHeld } from './people-takes.mjs';
 import { LATER, keepJson, readKept, settle, talkProblems }
   from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
@@ -38,6 +42,11 @@ const held = (why) => Object.assign(new Error(`film held against the bar: `
   + `${why} (LEDGER 5ar)`), { unprepared: true });
 
 const OPENER = 'creative-director';
+
+// the makes are used up by the time a ruling comes: it ends the talk,
+// never the bar, and the Account Manager is told
+const ruledHold = (dir, id, why, job) => heldError(tellHeld(dir,
+  `film-bar/${id}`, held(why).message, job, OPENER));
 const MAKER = 'film-editor';
 
 // the judge opened this talk when a film failed; it is confirmed by its
@@ -52,6 +61,7 @@ async function barTalk({ record, out, bar, d, save }) {
     // the question and the hand-over are facts, nobody's speech
     event: 'answerer', about: `film ${film} compared with the bar`,
     handed: `film ${film}`, save,
+    material: () => fileWork(`film ${film}`, out),
     read: async () => {
       const all = bar.aspects.map(({ id }) => record.aspects?.[id]);
       const settled = !barFault(record, out, bar);
@@ -70,15 +80,18 @@ async function barTalk({ record, out, bar, d, save }) {
     ...bossTalk(async (...said) => {
       if (!d.barSay) throw held('this host has no seat to rule the talk');
       return d.barSay(...said);
-    }) });
+    }),
+    // a remade film alone meets no ruling: the talk stays the open one
+    act: async () => LATER });
   return { open: talkProblems([talk])[0],
-    ruling: talk.turns.findLast((x) => x.kind === 'ruling')?.text };
+    ruling: ruledText(talk) || undefined };
 }
 
 /** The film compared with the bar and the record filed beside it, or the
  * film held. The judge's talk with the maker is kept in that record; a
  * ruling ends the talk, never the bar. Returns { file, aspects }. */
-export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
+export async function comparedWithBar({ out, id, dir, d, job,
+  bar = readBar() }) {
   if (!d.compareBar) throw held('this host has no watch to compare with');
   const got = await d.compareBar(out, bar.aspects.map((a) => ({ id: a.id,
     bar: text(a.bar) })));
@@ -92,7 +105,9 @@ export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
   const { ruling, open } = await barTalk({ record, out, bar, d, save });
   // the bar's own fault is told first; a talk left open holds as well
   const why = barFault(record, out, bar) || open;
-  // a ruling ends the talk, never the bar: whoever remakes is told it
-  if (why) throw held(ruling ? `${why}; ruled: ${ruling}` : why);
+  if (why && ruling) {
+    throw ruledHold(dir, id, `${why}; ruled: ${ruling}`, job);
+  }
+  if (why) throw held(why);
   return { file: name, aspects: record.aspects };
 }

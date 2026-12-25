@@ -146,10 +146,9 @@ const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
 /** Seats that say `settled`, and note who was asked for what. */
 const seats = (settled: boolean | null, asked: string[] = []):
   MarketingTeamSeats => ({
-  async stuck() {},
   async decide(_t, seat) {
     asked.push(`decide:${seat}`);
-    return { words: "again" };
+    return { words: "again", stands: true };
   },
   async confirm(_t, seat) {
     asked.push(`confirm:${seat}`);
@@ -177,20 +176,25 @@ describe("team-queue: the raiser confirms the decision", () => {
     const asked: string[] = [];
     let ruled = false;
     await run(s, { ...seats(false, asked),
+      // no word on the ruling yet
+      async confirm(t) {
+        return t.ruler ? null : { settled: false, words: "as I see it" };
+      },
       async decide(t, seat) {
         asked.push(`decide:${seat}`);
         ruled ||= t.ruler !== undefined;
-        return { words: "again" };
+        return { words: "again", stands: true };
       } });
     let t = await talk(s);
     expect(ruled).toBe(true);
     expect(t.ruler).toBe("managing-director");
-    // ruled: the matter is not reopened, and a "no" confirms nothing
+    // ruled: the matter is not reopened, and silence confirms nothing
     expect(t.state).toBe("answered");
     await run(s, seats(true));
     t = await talk(s);
     expect(t.state).toBe("confirmed");
-    expect(kinds(t).slice(-3)).toEqual(["managing-director:ruling",
+    expect(kinds(t).filter((k) => !k.endsWith(":event")).slice(-3))
+      .toEqual(["managing-director:ruling",
       "operations-manager:confirm", "account-manager:confirm"]);
     expect(asked.filter((a) => a === "decide:account-manager"))
       .toHaveLength(2);

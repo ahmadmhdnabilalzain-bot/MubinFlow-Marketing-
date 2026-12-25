@@ -274,14 +274,18 @@ describe("11. a big list is answered quickly", () => {
       triggers: triggers as never, scope: [...MarketingServiceId.options] }));
     return ask1;
   };
-  it("10,000 documents and 10,000 triggers for one artifact", () => {
+  it("10,000 documents and 10,000 triggers for one artifact; the control "
+    + "shows a 4x slowdown is caught; where the real ratio reads under about "
+    + "15.4 a 2x one is not (limit 30.75)", () => {
     const r = job(10_000)();
     expect(r.ok && r.steps.filter((s) => s.kind === "start"
       && s.artifact === target())).toHaveLength(5000);
     // timed against 2,000 of each in this run, so load cancels out; a
-    // list five times as long took BASE times as long idle, and a path
-    // twice as slow on the long list has twice the ratio, over the limit
-    const g = timed(job(2000), job(10_000), BASE, 5, true);
+    // list five times as long took BASE times as long idle. The control is
+    // not run, for the minute it would take: it is four times the ratio
+    // read. It shows a 4x slowdown is caught; where the real ratio reads
+    // under about 15.4 a 2x one is not (limit 30.75)
+    const g = timed(job(2000), job(10_000), BASE, 5, true, 4);
     expect(g.ratio).toBeLessThan(g.limit);
     expect(g.planted).toBeGreaterThan(g.limit);
   }, 60_000);

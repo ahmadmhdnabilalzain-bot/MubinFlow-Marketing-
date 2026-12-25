@@ -9,13 +9,19 @@
 // with only a plain line, and no person is waited for in between. A
 // drafter that fails leaves the entry open for the next pass.
 import {
-  marketingClientLine, MARKETING_TALK_ASKS,
+  marketingClientLine,
   type MarketingSupportEntry, type MarketingSupportReply,
 } from "@payroll/contract";
 import type { MarketingNotify } from "../ports/notify";
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
-import { marketingTalkHeldAlarm } from "./talks-held";
+import {
+  marketingSupportAsked as asked, marketingSupportLine as line,
+  marketingSupportSaid as said,
+} from "./support-asked";
+import {
+  marketingSupportHeld, marketingSupportReask,
+} from "./support-reask";
 import { marketingTalkPeriod, marketingTalkTell } from "./talks-s";
 
 /** What a seat is asked to settle. */
@@ -24,7 +30,9 @@ export type MarketingSupportAsk = { seat: string; round: number;
   order?: string | undefined; message: string; from?: string;
   /** The last seat: nobody above it, so a matter it cannot settle goes
    * to the owner. */
-  final?: boolean };
+  final?: boolean;
+  /** The account manager's words, where a held talk is asked again. */
+  note?: string };
 /** What a seat answers: the reply in both languages, and whether it
  * settles the matter. */
 export type MarketingSupportDraft =
@@ -51,8 +59,6 @@ export const marketingManagementLine = (days: number) => {
     { days: d.en }).en, ar: marketingClientLine("support-answer.management",
     { days: d.ar }).ar };
 };
-/** A reply on one line, every word kept (4za). */
-const line = (s: string) => s.replace(/\s+/g, " ").trim();
 const MAX_PER_PASS = 20;
 const HOUR = 3_600_000;
 /** A reply over its cap is tried again after 1, 2, 4 and 8 hours; after
@@ -86,6 +92,7 @@ export async function marketingAnswerSupport(env: Env,
       // unread replies are not no replies: the next pass looks again
       if (!rs.ok) continue;
       const prior = rs.records.map((x) => x.record);
+      await marketingSupportReask(env, draft, e);
       if (prior.some((r) => ["answered", "held", "owner"]
         .includes(r.outcome))) continue;
       const waits = prior.filter((r) => r.outcome === "deferred")
@@ -96,20 +103,6 @@ export async function marketingAnswerSupport(env: Env,
     }
   }
   return out;
-}
-
-const said = (d: { en: string; ar: string }) =>
-  line(d.en) !== "" && line(d.ar) !== "";
-
-/** A seat that answers with no words is asked again, three times in
- * all; nothing is drafted for it. */
-async function asked(draft: MarketingSupportDrafter,
-  ask: MarketingSupportAsk) {
-  let d = await draft(ask);
-  for (let n = 1; n < MARKETING_TALK_ASKS && d.ok && !said(d); n += 1) {
-    d = await draft(ask);
-  }
-  return d;
 }
 
 /** Rounds of one entry until it is answered, with the owner, or a
@@ -199,8 +192,8 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
     return;
   }
   // passed up and nothing drafted: the talk stays open and holds
-  if (round > 1 && !d && !await marketingTalkHeldAlarm(env.store, e.client,
-    e.id, `support entry ${e.id}: ${seat} drafted nothing`, env.now())) {
+  if (round > 1 && !d && !await marketingSupportHeld(env.store, e, seat,
+    env.now())) {
     out.failed += 1;
     return;
   }

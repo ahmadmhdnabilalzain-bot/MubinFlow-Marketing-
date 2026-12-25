@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
-import { ends, temp, upWords } from './version-kit.mjs';
+import { ends, makerWords, temp } from './version-kit.mjs';
 
 async function run(verdicts) {
   const t = ends();
@@ -18,7 +18,7 @@ async function run(verdicts) {
     const text = `Read.\nVerdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,
-    c) => upWords(c.task)) });
+    c) => makerWords(c.task)) });
     const file = reviewFile({ text, inputTokens: 1, outputTokens: 1,
       thoughtTokens: 0 }, 'claude-opus-5-6', '0.0000') + line;
     got = { talk, gate: judgementProblems({ artifact: 'pictures',

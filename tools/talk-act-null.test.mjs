@@ -30,15 +30,15 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
-  'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
-  'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
-  // the ruling stops the work: the source is held for every user of it
-  'lib/site-used.mjs': ['lib/talk-ruling.mjs', /if \(stopped\(t\)\) \{/],
   'lib/preview-talk.mjs': ['lib/preview-run.mjs',
     /if \(ruling\) \{\s*return \{ kind: 'ruled'/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
 };
-/** Those who take `act: null` with the seats of judge-talk.mjs. */
+/** Those on the seats of judge-talk.mjs. A caller that passes no rework
+ * has its ruled talk held, never filed as acted, and stops on the line:
+ * own-module-step, pair-talk and website interaction pass theirs. Of the
+ * rest: interaction trial and media cannot yet remake inside the run;
+ * lettering's rework (logo-symbol) and screen choice's are not plugged. */
 const SEATED = {
   'lib/interaction-trial.mjs': ['lib/interaction-trial.mjs',
     /if \(ruledStop\(talk\)\)/],
@@ -71,4 +71,16 @@ test('every flow on the judge talk\'s seats stops on a ruling', () => {
 test('every beat fails its command on a ruling against it', () => {
   same(/import \{[^}]*\bpairTalk\b/, BEATS);
   stops(BEATS);
+});
+
+/** The judges' shelf (talk-shelf.mjs): nothing inside a judge remakes a
+ * piece, so a ruled one is never acted there. The two floor gates file it
+ * as held for the account manager and exit 3 (floor-ruled-held.test.mjs);
+ * a person's words release it, by `talk-reopen.mjs`. */
+const FLOORS = Object.fromEntries(['floor-all.mjs', 'floor-gate.mjs']
+  .map((f) => [f, [f, /holdRuled\(a, v\.talk\)/]]));
+
+test('each floor gate files the hold of a ruled piece', () => {
+  same(/import \{[^}]*\bholdRuled\b/, FLOORS);
+  stops(FLOORS);
 });

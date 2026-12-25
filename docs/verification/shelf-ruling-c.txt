@@ -1,0 +1,14 @@
+Shelf ruling, read-back row, Arabic probe scope. Real tools, stand-in
+seats, no paid call.
+
+Before the shelf mend, talk-shelf-ruled: fail 1 (a ruling of
+does-not-stand was filed with no flag and held nothing).
+After, files run:
+  pass 235
+  fail 6
+  talk-guard: no row of the allowed list is dead
+  talk-guard: every ruling in tools/ is read
+  talk-guard: no turn in tools/ is written by code
+  talk-guard: no talk in packages/ is written over
+  talk-guard: every ruling in packages/ is read
+  talk-guard: no turn in packages/ is written by code

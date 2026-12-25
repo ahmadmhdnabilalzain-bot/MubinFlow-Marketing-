@@ -80,7 +80,7 @@ const WORDS = {
   'read-review': 'Review the business read under review in the shared '
     + 'material against the signed intake. Your final message starts '
     + 'with `VERDICT: approved` or `VERDICT: changes-asked`, then your '
-    + 'reasons in a few lines. Ask for changes when the read has no '
+    + 'reasons in full. Ask for changes when the read has no '
     + '`Ambition:` section or frames the client as small, modest or '
     + 'limited (4rb). Approve only when each field rests on the '
     + 'intake or says `Not known:`, the buyer is not guessed from the '

@@ -67,7 +67,7 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
       models: gate.models, list: gate.list });
   } catch (e) {
-    // a spent door holds the film: no writer is asked to mend it
+    if (e?.held) throw e; // never a result; a spent door: no mending
     return { ...(e?.unprepared ? { unprepared: true } : {}),
       error: String(e?.message ?? e) };
   }
@@ -290,7 +290,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
     dir, id, d, hitAt: title?.hitAt });
   const rate = await rated({ film, made, files, out, d });
-  const bar = await comparedWithBar({ out, id, dir, d });
+  const bar = await comparedWithBar({ out, id, dir, d, job: d.job });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, fin, probe,
