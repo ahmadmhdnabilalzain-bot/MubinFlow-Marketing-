@@ -24,6 +24,11 @@ export function seat(name: string, model: "sonnet" | "opus",
   return { seat: name, model: `${model}-test`, asked,
     ask: async (task) => {
       asked.push(task);
+      // a seat shown a ruling says it has it; no script line is used
+      if (task.startsWith("The ruling on the text")) {
+        asked.pop();
+        return "CONFIRMED: yes\nSAID: I have the ruling and leave it held.";
+      }
       const a = answers[Math.min(asked.length - 1, answers.length - 1)];
       return a!;
     } };

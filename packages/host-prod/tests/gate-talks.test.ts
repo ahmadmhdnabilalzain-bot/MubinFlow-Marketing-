@@ -26,7 +26,8 @@ function session(said: string[], stop?: { at: string }) {
         throw new Error("the run stopped");
       }
       said.push(seat);
-      await r.dispatch("submit_words", { words: `${seat} has said it.` });
+      await r.dispatch("submit_words", { words: `${seat} has said it.`,
+        ...(r.system.includes("Set confirmed") ? { confirmed: true } : {}) });
       return USE;
     }
     const f = [{ line: 1, span: "مرحباً", problem: "stiff", fix: "f",

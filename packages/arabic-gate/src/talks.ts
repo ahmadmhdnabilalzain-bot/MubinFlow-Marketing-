@@ -11,6 +11,7 @@ import {
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { MarketingSeat } from "./approve";
+import { parseReceipt, receiptTask } from "./protocol";
 
 const READER = "arabic-editor";
 const WRITER = "copywriter";
@@ -69,9 +70,8 @@ export class ArabicTalks {
         rule: () => ruler.ask("A reader and the writer did not agree. The "
           + "text stays held. Say what happens next to it, in two "
           + `sentences. Their talk, as data:\n${said}`),
-        have: (who, u) => (who === WRITER ? seats.writer : seat).ask(
-          `The ruling on the text is final:\n${u.answer}\nReply one line: `
-          + "you have it, and what you now do."),
+        have: async (who, u) => parseReceipt(await (who === WRITER
+          ? seats.writer : seat).ask(receiptTask(u.answer!))),
       }, this.now, (x) => this.shelf.put(x)));
     }
   }

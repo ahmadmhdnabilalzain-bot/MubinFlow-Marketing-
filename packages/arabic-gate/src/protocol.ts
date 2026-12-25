@@ -65,6 +65,12 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
     + "no notes.";
 }
 
+/** What a side is shown of a ruling, and how it answers. */
+export const receiptTask = (ruling: string): string =>
+  `The ruling on the text is final:\n${ruling}\nAnswer only in two lines: `
+  + "CONFIRMED: yes if you have it and accept it, else CONFIRMED: no; "
+  + "and SAID: <one sentence in your words on what you now do>.";
+
 type Rec = { key: string; id: string; body: string };
 
 function records(text: string, join = true): Rec[] {
@@ -107,6 +113,11 @@ export function seatWords(text: string): string | null {
   const got = records(text, false).find((r) => r.key === "SAID")?.body;
   return got ? got.slice(0, 300) : null;
 }
+
+/** A side's receipt of a ruling: only a plain yes confirms. */
+export const parseReceipt = (text: string) => ({
+  confirmed: /^[\s*>-]*CONFIRMED\s*:\s*yes\b/imu.test(text),
+  words: seatWords(text) ?? "" });
 
 /** The review a seat gave, or null when it is not in the form. A
  * verdict may be worded pass/ok/approved or fail/faults; a list of

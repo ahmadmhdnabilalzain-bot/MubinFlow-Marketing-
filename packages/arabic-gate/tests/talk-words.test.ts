@@ -1,6 +1,7 @@
 // The gate's talks carry what the reader and the writer said; a reply
 // with no words of its own is refused and asked again.
 import { describe, expect, it } from "vitest";
+import { marketingTalkMemory } from "@payroll/engine/marketing";
 import { marketingArabicApproved } from "../src/approve";
 import { CLEAN, failing, LINES, NOW, PASS, rewrite, seat } from "./kit";
 
@@ -35,4 +36,42 @@ describe("the Arabic gate's talk words", () => {
     expect(r.approved).toBe(false);
     expect(r.record.heldBecause).toContain("did not say");
   });
+});
+
+describe("a side's receipt of the ruling in the gate's talks", () => {
+  const always = [failing("a"), failing("a"), failing("a"), failing("a")];
+  const given = async (answer: string) => {
+    const talks = marketingTalkMemory();
+    const receipt = (s: ReturnType<typeof seat>) => {
+      const ask = s.ask;
+      s.ask = async (task) => task.includes("The ruling on the text")
+        ? answer : ask(task);
+      return s;
+    };
+    await marketingArabicApproved({ subject: "t", lines: LINES }, {
+      editor: seat("arabic-editor", "sonnet", always),
+      second: seat("second", "opus", [PASS]),
+      writer: receipt(seat("writer", "sonnet", [rewrite("a", FIXED)])),
+      ruler: seat("ruler", "opus", ["It stays held."]), talks,
+      runTools: async () => CLEAN, now: NOW });
+    return (await talks.get("t:editor"))!;
+  };
+  const writers = (t: { turns?: { by: string; kind: string;
+    text: string }[] }) => t.turns!.filter((x) => x.by === "copywriter"
+    && !["answer"].includes(x.kind));
+
+  it("closes on a yes, in the side's words", async () => {
+    const t = await given("CONFIRMED: yes\nSAID: I have it.");
+    expect(writers(t).map((x) => [x.kind, x.text]))
+      .toEqual([["confirm", "I have it."]]);
+  });
+  for (const no of ["CONFIRMED: no\nSAID: I cannot do that.",
+    "SAID: I cannot do that."]) {
+    it(`closes nothing on "${no.split("\n")[0]}"`, async () => {
+      const t = await given(no);
+      expect(t.state).not.toBe("confirmed");
+      expect(writers(t).map((x) => x.kind)).not.toContain("confirm");
+      expect(writers(t).at(-1)!.text).toBe("I cannot do that.");
+    });
+  }
 });

@@ -179,7 +179,8 @@ describe("arabic-approve and reader-panel", () => {
   });
   it("lets only the reader that refused confirm", async () => {
     const r = await arabicRun(
-      ["VERDICT: faults\nFAULT a: wrong", "VERDICT: pass"]);
+      ["VERDICT: faults\nSAID: Line a is wrong.\nFAULT a: wrong",
+        "VERDICT: pass\nSAID: Line a is right now."]);
     const by = r.record.talks?.[0]?.turns
       ?.filter((t) => t.kind === "confirm").map((t) => t.by);
     expect(by).toEqual(["arabic-editor"]);
