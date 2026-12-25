@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The lean-door A/B (LEDGER 4vh; docs/briefs/w-door-ab.md): today's door
+// The lean-door A/B (LEDGER 4vh): today's door
 // (arm A) against a lean door (arm B, tools/lib/lean-door.mjs) on ten
 // briefs of the pool's subjects, same Sonnet maker, blind Opus judge.
 //   node tools/door-ab.mjs gated            (write lab/door-ab/gated.json)

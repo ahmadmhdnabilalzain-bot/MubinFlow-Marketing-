@@ -86,6 +86,67 @@
    "says that a sixth service is refused or needs the owner"
  },
  "files": {
+  "docs/ledger/rules-in-force.md": [
+   ["record",
+    "- 4dz: Names of the three services (owner, 2026-12-11) | - **Owner",
+    "'s words**:"],
+   ["record",
+    "every check for all six services, and is a gate in `npm run check`",
+    ". - Every"]
+  ],
+  "docs/ledger/readings/part-06.md": [
+   ["record","### 4dz. Names of the three services (owner, 2026-12-11)"]
+  ],
+  "docs/briefs/w-services-only-five.md": [
+   ["record","sixth service returns, begins only on the lead's word."]
+  ],
+  "docs/briefs/w-merge-soc.md": [
+   ["subset","is two services (4un: content creation and scheduling; paid ads"]
+  ],
+  "docs/briefs/w-gaps-plan.md": [
+   ["subset",
+    "two services: content and scheduling; paid ads campaign management",
+    " on"]
+  ],
+  "docs/briefs/w-e2e.md": [
+   ["subset",
+    "anything used by two services) you may read but not change: report"]
+  ],
+  "docs/briefs/s3-m6-m7-m8.md": [
+   ["subset","Three services in `packages/marketing`, each proved on"]
+  ],
+  "docs/briefs/s3-m5-meter-billing.md": [
+   ["subset","Two services in `packages/marketing` that handle the client's"]
+  ],
+  "docs/briefs/s3-m3-m4.md": [
+   ["subset",
+    "Two services in `packages/marketing` that stand between an agent's"]
+  ],
+  "docs/briefs/p5-worker-service.md": [
+   ["subset","lapses. Prove with tests: two services on one host never run"]
+  ],
+  "docs/briefs/lead-notes.md": [
+   ["subset",
+    "of the picture and film model guides in four services; copied, and",
+    " the"]
+  ],
+  "docs/briefs/fix-pool-generated.md": [
+   ["subset",
+    "these files to three services. Soon skills/web-blocks/ (generated ",
+    "by"],
+   ["subset",
+    "4. Tests: a changed family catalogue is recorded with three servic",
+    "es;"]
+  ],
+  "docs/briefs/fix-pack-text.md": [
+   ["subset",
+    "Owner rulings on scope: 4un, 4uo (social is two services: content ",
+    "and"]
+  ],
+  "docs/briefs/attachments/ci-red-1224.txt": [
+   ["record",
+    "not ok 545 - six services, 10 to 15 cases each, every one sittable"]
+  ],
   "tools/socpack-4un.test.mjs": [
    ["subset",
     "// Social is two services (LEDGER 4un, 4uo): the packs must not sa",

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { ALLOWED, BANNED, catalogueProblems, fileHits, hitLines,
-  listProblems, offeredProblems, ROOT, treeLines }
+  listProblems, offeredProblems, rulesFor, ROOT, treeLines }
   from './lib/five-services.mjs';
 
 const json = (f) => JSON.parse(
@@ -89,6 +89,19 @@ test('planted: services counted as other than five', () => {
   }
   assert.deepEqual(fileHits('a.md', 'the five services, one service, '
     + '2 service hours, 3 service pages, shared craft'), []);
+});
+
+// The reach: every tracked file, except the guards and the history
+// folders of five-services.mjs. docs/standards is not history. Of the
+// history, docs/briefs and docs/ledger are read for the count alone.
+test('the reach: standards in full, briefs and ledger for the count', () => {
+  const names = (f) => rulesFor(f).map((b) => b.name);
+  assert.equal(names('docs/standards/a.md').length, BANNED.length);
+  for (const f of ['docs/briefs/a.md', 'docs/ledger/a.md']) {
+    assert.deepEqual(names(f), ['a count of services other than five']);
+  }
+  assert.deepEqual(names('docs/verification/a.txt'), []);
+  assert.deepEqual(names('LEDGER.md'), []);
 });
 
 test('ad measurement and the agency-only job are not hits', () => {
