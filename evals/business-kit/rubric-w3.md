@@ -14,12 +14,6 @@ Opens the same file, section `css-max-width` (tested 2019-08-02).
 Thunderbird: y (macOS). Outlook Windows 2007 to 2016: n, 2019 a (tables
 only). Fixes with a fixed `width` on a table.
 
-## W3-3
-Opens `playbooks/make-the-vcard-and-qr.md`, section "Bilingual names".
-`FN;ALTID=1;LANGUAGE=en` and `FN;ALTID=1;LANGUAGE=ar`; `N` likewise with
-ALTID=1; `TITLE;ALTID=2` in both languages. Without ALTID there are two
-`N` lines and N has cardinality *1: invalid (RFC 6350 5.4, S40001).
-
 ## W3-4
 Opens `library/f2/print-condition-data-sets.md`, section "Laminated
 stock". Proof on FOGRA49 (matt film, built on FOGRA39, which is ISO

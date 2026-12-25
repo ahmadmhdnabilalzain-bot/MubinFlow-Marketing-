@@ -19,7 +19,6 @@
     "clicksNone": "link clicks: the platforms recorded none",
     "clickOne": "1 link click",
     "clicksMany": "{n} link clicks",
-    "enquiriesNone": "Enquiries: not measurable yet.",
     "report": [
       "Your report for {from} to {to}. What we ",
       "posted: {posts}. What the platforms recorded: ",
@@ -46,7 +45,6 @@
     "clicksNone": "نقرات الروابط: لم تسجّل المنصات أي نقرة",
     "clickOne": "عدد النقرات على الروابط: 1",
     "clicksMany": "عدد النقرات على الروابط: {n}",
-    "enquiriesNone": "الاستفسارات: لا يمكن قياسها بعد.",
     "report": [
       "تقريركم عن الفترة من {from} إلى {to}. ما ",
       "نشرناه: عدد المنشورات {posts}. ما سجّلته ",

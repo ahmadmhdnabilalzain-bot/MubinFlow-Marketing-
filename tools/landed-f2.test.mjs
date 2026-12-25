@@ -77,11 +77,11 @@ test('the script has two tests per command and runs', () => {
     '--margin', '5']).count, 21);
 });
 
-test('questions: 25 or more, a third expert, six selection', () => {
+test('questions: 30 or more, a third expert, six selection', () => {
   const q = read('evals/business-kit/f2-questions.md');
   assert.ok(q.split('\n').length <= 300);
   const heads = q.match(/^### .+$/gm) || [];
-  assert.ok(heads.length >= 25, `${heads.length} questions`);
+  assert.ok(heads.length >= 30, `${heads.length} questions`);
   const expert = heads.filter((h) => /\(expert\)/.test(h)).length;
   const select = heads.filter((h) => /\(selection\)/.test(h)).length;
   assert.ok(expert >= heads.length / 3 - 1, `${expert} expert`);

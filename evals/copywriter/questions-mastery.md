@@ -1,6 +1,6 @@
 # Questions: copywriter, mastery build
 
-Short checks on the creator, kit and radio files. A grader scores each
+Short checks on the hook, kit and mastery files. A grader scores each
 against the file named.
 
 ### Q10: what are the three parts of a modular copy kit?

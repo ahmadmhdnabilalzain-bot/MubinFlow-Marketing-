@@ -36,7 +36,7 @@ test('an unknown subject id in a row is refused, in either form', () => {
     SERVICES.length - 2);
 });
 
-test('every row has kinds from the six services and a reason or proof', () => {
+test('every row has kinds from the pool subjects and a reason or proof', () => {
   for (const r of [...rows.files, ...rows.lines]) {
     const k = expandKinds(r.kinds);
     assert.ok(k.length && k.every((x) => SERVICES.includes(x)), r.kinds);

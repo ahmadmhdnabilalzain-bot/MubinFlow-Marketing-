@@ -92,14 +92,12 @@ clear brief, scope and budget and to agree compensation and ownership
 first [S1]. The agency's policy:
 
 - No unpaid strategy, creative route or audit.
-- A paid pitch is priced as the owner's fixed price line and paid in advance.
 - A written credentials and method note is free; it uses past work with
   consent, never client-specific thinking. We hold no sessions.
 - A tender that requires free creative work: answer the compliance
   items, decline the free creative, say the reason in one
   sentence.
-- Ownership: an unpaid pitch idea stays the agency's; the paid pitch's
-  assignment follows [IP and AI output](ip-and-ai-output-rights.md).
+- Ownership: an unpaid pitch idea stays the agency's.
 
 When to depart: never for a session; we hold none. A written answer to
 a won account's question is free; anything designed is paid. Trap: the
@@ -108,9 +106,6 @@ it is issued before it starts.
 
 ## Choosing the response to a request for free work
 
-- **Paid pitch at the owner's fixed price**: fits a buyer with a budget and a
-  committee needing a visible idea. Misfit: a buyer who will not pay
-  for anything; do not pitch.
 - **Smaller first order**, paid first: fits an uncertain scope. No paid
   diagnostic is sold. Misfit: a buyer who has chosen the supplier and
   needs only a quote.

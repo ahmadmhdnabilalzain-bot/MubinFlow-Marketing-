@@ -52,8 +52,8 @@ vowels.ae, aimstyle. Evidence of each id is in its block under the table.
 | L16 | Email signature | BUILT | none |
 | L17 | Branded video-call background | BUILT | none |
 | L18 | Mock-up scenes: card, bag, shirt | UNREACHED | parity-logo-mockups |
-| L22 | Digital card page, QR, vCard, NFC | BUILT | none |
-| L23 | Apple and Google Wallet pass | MISSING | parity-wallet-pass, OWNER |
+| L22 | Digital card page, vCard, NFC | BARRED | none (4wy) |
+| L23 | Apple and Google Wallet pass | BARRED | none (4wy) |
 | L24 | Scan a paper card into a contact | MISSING | none, OWNER |
 | L25 | Card views, taps and leads | MISSING | none, OWNER |
 | L26 | AI contact enrichment | MISSING | none, OWNER |
@@ -121,15 +121,6 @@ stay disjoint. About 2 to 3 hours each.
   the job's image cap, the logo appears in each scene, Arabic keeps right
   to left. Free proof: render the four scenes in local Chromium for a made-up
   brand and file them in `docs/verification/parity-logo-mockups.txt`.
-- **parity-wallet-pass** (L23). Creates `packages/business-kit/src/
-  wallet-pass.ts` (Apple `pass.json` and manifest, Google class and object
-  JSON, signing through a port that stays empty here) and `tests/
-  wallet-pass.test.ts`. Path: the digital card step writes unsigned
-  bundles and says they need the client's certificate. Test: structural
-  validity against the pass field rules, Arabic fields right to left.
-  Free proof: bundles built with a self-made test key, structure checked,
-  nothing sent to Apple or Google. OWNER first: does the client bring their
-  own certificate or issuer account (spend, accounts).
 
 ## Table 2: social campaigns
 

@@ -14,7 +14,7 @@ order where one feeds the next; at most 6 workers at once (4up).
      social-campaigns becomes paid ads only, scheduling moves to
      social-content (4un, 4uo); craft scoped to the service it serves.
    - FIX-CONTRA: real contradictions, decided by R0 of
-     `pool-fixes-rulings.md`, fixed in the packs.
+     the pool-fix rulings (git history), fixed in the packs.
    - FIX-DOOR: every call path through the door with a service and a
      pool record (check 5); retrieval by need for craft, taste,
      studies.

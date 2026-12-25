@@ -86,10 +86,10 @@ Expected answer: Real staff as they are, with consent; stock diversity shows
 people who are not the business.
 File: representation.md
 
-### Q39 [expert]: Commemoration Day falls inside a sale the client planned.
-What runs on the day?
-Expected answer: No promotion on the day; silence and respect; the sale content
-moves to another date.
+### Q39 [expert]: a National Day design uses the flag as a background
+pattern. What do you say?
+Expected answer: No: no flag or emblem in a client ad or product without
+written permission; use colours that copy neither its order nor proportions.
 File: uae-season-codes.md
 
 ### Q40 [selection]: brief: a bank post for Eid Al Adha.

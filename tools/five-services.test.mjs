@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { ALLOWED, BANNED, catalogueProblems, fileHits, hitLines,
-  listProblems, offeredProblems, ROOT, treeLines }
+  listProblems, nameProblems, offeredProblems, rulesFor, ROOT, treeLines }
   from './lib/five-services.mjs';
 
 const json = (f) => JSON.parse(
@@ -48,7 +48,9 @@ test('planted: a removed document, pack or name returns', () => {
     'company profile', 'vehicle wrap', 'signage', 'a billboard',
     'print vendor', 'retail media', 'Mailchimp', '"proposal"',
     'skills/crm-email/SKILL.md', 'Klaviyo',
-    'out-of-home', 'the CLV model', 'service-plan', 'app marketing'];
+    'out-of-home', 'the CLV model', 'service-plan', 'app marketing',
+    'a digital business card', 'wallet passes', 'an NFC tag',
+    'card/ and vcard/', 'the digital card page'];
   for (const text of planted) {
     assert.equal(fileHits('a.md', text).length, 1, text);
   }
@@ -77,9 +79,31 @@ test('planted: a removed document, pack or name returns', () => {
   }
   assert.deepEqual(fileHits('skills/logo-designer/a.md',
     'the spread of round one; heads spread black'), []);
-  assert.equal(BANNED.length, 17);
+  assert.equal(BANNED.length, 19);
   assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
     f.startsWith('spend/')), 'a record of money paid is history');
+});
+
+test('planted: services counted as other than five', () => {
+  for (const text of ['six services', 'a six-service firm', 'sixth service',
+    'seven services', '6 client services', 'ستة خدمات', 'خدمة سادسة']) {
+    assert.equal(fileHits('a.md', text).length, 1, text);
+  }
+  assert.deepEqual(fileHits('a.md', 'the five services, one service, '
+    + '2 service hours, 3 service pages, shared craft'), []);
+});
+
+// The reach: every tracked file, except the guards and the history
+// folders of five-services.mjs. docs/standards is not history. Of the
+// history, docs/briefs and docs/ledger are read for the count alone.
+test('the reach: standards in full, briefs and ledger for the count', () => {
+  const names = (f) => rulesFor(f).map((b) => b.name);
+  assert.equal(names('docs/standards/a.md').length, BANNED.length);
+  for (const f of ['docs/briefs/a.md', 'docs/ledger/a.md']) {
+    assert.deepEqual(names(f), ['a count of services other than five']);
+  }
+  assert.deepEqual(names('docs/verification/a.txt'), []);
+  assert.deepEqual(names('LEDGER.md'), []);
 });
 
 test('ad measurement and the agency-only job are not hits', () => {
@@ -144,4 +168,33 @@ test('a key ending in * stands for the one file it starts', () => {
     /org\/notes\/abc\*: stands for 2 files/);
   assert.match(listProblems(found, list('org/notes/zzz*')).join(),
     /org\/notes\/zzz\*: stands for 0 files/);
+});
+
+test('the catalogue counts five services, named as the chats name them',
+  () => {
+    assert.deepEqual(nameProblems(catalogue, offered()), []);
+  });
+
+test('planted: an old name, a sixth counted row or a package name', () => {
+  const o = offered();
+  const rows = structuredClone(catalogue.services);
+  rows.find((s) => s.id === 'paid').name = 'Paid media';
+  delete rows.find((s) => s.id === 'paid-search').kind;
+  o.packages.services[0].name = 'Social media content and scheduling';
+  const found = nameProblems({ ...catalogue, services: rows }, o)
+    .join('; ');
+  assert.match(found, /paid is named "Paid media"/);
+  assert.match(found, /6 rows are services, not five/);
+  assert.match(found, /package service is named/);
+});
+
+test('the form a chat opens is named as that chat', () => {
+  // website and logo keep their own form names (LEDGER 4dz)
+  for (const c of offered().chats.services
+    .filter((x) => !['website', 'logo'].includes(x.id))) {
+    assert.equal(json(`org/intake/${c.intake}.json`).name.en, c.name.en,
+      c.intake);
+  }
+  const web = json('apps/web/src/messages/en.json');
+  assert.doesNotMatch(JSON.stringify(web), /Paid media|Organic social/);
 });

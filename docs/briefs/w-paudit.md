@@ -36,7 +36,7 @@ for the pool's design. Reuse their functions; do not copy them.
 4. Contradictions: run `audit()` from `tools/lib/pool-audit.mjs` with
    no cap; then read each conflict candidate and classify it real or
    false, with one line of reason. Count: real conflicts. The real
-   ones are the fix list; follow `docs/briefs/pool-fixes-rulings.md`
+   ones are the fix list; follow the pool-fix rulings (git history)
    R0 (order of authority) to say which side is right.
 5. Model call paths (4tz): the door scan finds no model call outside
    the door, and every seat call site passes a service and writes a

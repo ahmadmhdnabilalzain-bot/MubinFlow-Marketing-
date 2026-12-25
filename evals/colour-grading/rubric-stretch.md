@@ -73,7 +73,7 @@ who disagree answered with a record, not an average.
     reason and who asked in `perShot`.
 
 ## Scenario S3
-Held to: an award-grade fragrance film: product colour held as a claim
+Held to: a top-grade fragrance film: product colour held as a claim
 within 8 degrees and 8 per cent, film texture that survives the platform
 encode, a still handed over as readings, not as a "match".
 - 0: pushes saturation for "pop"; halation over the whole frame; claims a

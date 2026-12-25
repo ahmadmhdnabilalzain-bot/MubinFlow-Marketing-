@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"h40bb6aea0f",
+   "hash":"hd6f6cd901d",
    "tags":[
    "frameworks","read","playbooks","copy","arabic","examples","wording",
    "claims"
   ],"sections":[
-   [16,1,"Copywriter"],
-   [18,2,"Start here: the client's words, and the file to open"],
-   [44,2,"Role in brief"],
-   [56,2,"First and last"],
-   [70,2,"Operating principles"],
-   [87,2,"Definition of done"],
-   [94,2,"Acting alone"],
-   [113,2,"Escalate"],
-   [121,2,"Router"]
+   [15,1,"Copywriter"],
+   [17,2,"Start here: the client's words, and the file to open"],
+   [43,2,"Role in brief"],
+   [55,2,"First and last"],
+   [69,2,"Operating principles"],
+   [86,2,"Definition of done"],
+   [93,2,"Acting alone"],
+   [112,2,"Escalate"],
+   [120,2,"Router"]
   ]},
   {"file":
    "ambition-index.md",

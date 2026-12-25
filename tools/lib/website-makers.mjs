@@ -32,6 +32,7 @@ import { generateWith } from './gen-loop-ports.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { floorMaker } from './floor-preflight.mjs';
 import { paidOnce, refsKey } from './website-paid.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { openingForDesign } from './interaction-build.mjs';
 import { openingTalk } from './opening-talk.mjs';
@@ -83,10 +84,18 @@ const SYSTEM = 'You write one image prompt for a picture model. Answer '
   + 'with the prompt alone: plain text, English only, no title, no code '
   + 'fence, no claim of compliance or certification.';
 
+/** `call` as the live seat: a review goes without `maker`, through the
+ * whole door, with the rules (5br). */
+export const liveSeat = (call) => (q) =>
+  call(q.review ? { ...q, maker: undefined } : q);
+
 /** The words that are paid for: the draft read a second time against
  * the maker's pages, and its record filed for the gateway (5bq). */
-async function reviewed(draft, planId, brief, ask, model) {
-  const got = await secondReading({ ask, prompt: draft, brief,
+export async function reviewed(draft, planId, brief, ask, model) {
+  // a review of the loop (4ty), so it names its step and model
+  const seat = (q) => ask({ ...q, step: 'review',
+    model: loopModels(loopConfig()).review });
+  const got = await secondReading({ ask: seat, prompt: draft, brief,
     writerCallId: planId, maker: model ?? ENDPOINT });
   if (!got.prompt) throw new Error(got.faults.join('; '));
   return got.prompt;
@@ -133,7 +142,7 @@ function pictureMaker(step, deps) {
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,
       step: as, role: WRITER, service: 'website', root: deps.jobsRoot,
       spend: ctx.order.spend }, fn);
-    const ask = paid.ask(deps.ask ?? claudeAsk);
+    const ask = paid.ask(deps.ask ?? liveSeat(claudeAsk));
     const image = deps.image ?? imageSeam();
     // the edit endpoint needs a picture to work from: the order's own
     // wordmark, as the previews do (a concept's `logo` first)

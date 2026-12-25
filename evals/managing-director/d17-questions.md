@@ -126,3 +126,80 @@ playbooks/portfolio-management.md.
 ### QD17-ma36 [expert]
 Q: A profitable account drifts in scope. Action?
 Key: Re-package by a new sheet. File: playbooks/portfolio-management.md.
+
+### QD17-ma37 [selection]
+Q: A client is unsure how big the job is and fears an open bill. Which way
+in, and why not a paid diagnostic?
+Key: A smaller first order, paid first, at the list price; no paid diagnostic
+is sold. File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma38 [selection]
+Q: A client says a rival quotes a fifth less. Which move and which not?
+Key: Point to the package on the price list; a smaller scope is a smaller
+package. Never cut the price. File: playbooks/answer-an-enquiry.md.
+
+### QD17-ma39 [expert]
+Q: A renewal follows a price rise. Which two alternatives does the notice set
+out?
+Key: The same price with a smaller scope, or the same scope at the new price.
+File: frameworks/value-pricing-and-rises.md.
+
+### QD17-ma40 [expert]
+Q: Why is the unpaid "quick favour" a trap?
+Key: Unpaid work becomes scope in the client's mind; send a new order
+instead. File: frameworks/contract-terms.md.
+
+### QD17-ma41 [selection]
+Q: A tender asks for free creative routes beside its compliance items. What
+response?
+Key: Answer the compliance items, decline the free creative and say why in
+one sentence. File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma42 [expert]
+Q: A buyer's clause can be read two ways. Guess, or ask?
+Key: Ask for the meaning in writing; a clause the agency cannot read is a
+clause to redraft. File: playbooks/contract-negotiation.md.
+
+### QD17-ma43 [expert]
+Q: A supplier form asks "ISO certified?" and the agency holds no
+certificate. What is written?
+Key: "No", with the nearest true statement of the controls run.
+File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma44 [selection]
+Q: A buyer's paper asks for unlimited indemnity. Accept for the account, or
+what instead?
+Key: Decline it with the reason and offer a higher cap in the same message.
+File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma45 [expert]
+Q: A buyer's paper lets them end the contract at any time for convenience.
+What is offered instead?
+Key: Decline it and offer a shorter fixed term.
+File: frameworks/procurement-and-spec-work.md.
+
+### QD17-ma46 [expert]
+Q: An enquiry from a partner does not fit as asked. What happens to it and
+to the partner?
+Key: Decline or reshape with a line of evidence, and tell the partner the
+outcome either way, replying within a day.
+File: playbooks/answer-an-enquiry.md.
+
+### QD17-ma47 [selection]
+Q: A small client buys one logo, well under AED 5,000. Which paper and what
+must it still hold?
+Key: The one-page variant with scope count, payment in advance, free rounds,
+IP position, liability limit and forum; a long agreement does not fit.
+File: frameworks/contract-terms.md.
+
+### QD17-ma48 [expert]
+Q: A client asks to pause a fixed-term content package. What is it, and
+what is signed?
+Key: A change to the term: an amended statement of work with new dates, or
+the term runs on and fees stay due. File: frameworks/contract-terms.md.
+
+### QD17-ma49 [expert]
+Q: Under the 2026 civil law, what is marked and recorded before a client
+signs on a written offer?
+Key: Whether the offer is binding, and a dated record of what was disclosed
+(AI use, subcontractors, conflicts). File: frameworks/contract-terms.md.

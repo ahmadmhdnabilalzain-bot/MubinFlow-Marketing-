@@ -97,6 +97,7 @@
   "apps/web/scripts/w-briefs-run.ts": ["client-question"],
   "packages/host-prod/src/model-ask.ts": [
    "ad-copy",
+   "ad-bid",
    "keyword-research",
    "article-answer"
   ],

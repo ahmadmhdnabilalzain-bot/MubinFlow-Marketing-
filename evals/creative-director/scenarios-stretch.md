@@ -36,7 +36,7 @@ hero story; (3) a frame-timed shot table for the 60 s at 24 fps (in and out
 frame, shot, light, move, sound) that adds to 1,440; (4) the sound palette
 and silence plan; (5) the budget split with the AED sums, the AI-versus-real
 split and the logged checks before the client sees anything; (6) the three
-moments you would put before a craft jury, and the evidence line.
+moments you would show the client as proof, and the evidence line.
 
 ## Scenario S2: the generated image that went live
 

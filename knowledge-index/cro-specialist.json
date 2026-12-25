@@ -329,19 +329,19 @@
  {"dir":"playbooks","files":[
   {"file":
    "arabic-reader-review.md",
-   "hash":"hadb826b592",
+   "hash":"h3a250a5e12",
    "tags":[
-   "arabic","page","check","readers","review","test","reads",
+   "arabic","page","check","review","readers","test","reads",
    "attested-usage"
   ],"sections":[
    [1,1,"Playbook: Arabic review by automated readers and the re…"],
    [14,2,"What a senior does and refuses"],
    [26,2,"Review route, in order"],
-   [64,2,"The client's Arabic results log"],
-   [80,2,"Log entry fields"],
-   [105,2,"Testing Arabic variants"],
-   [111,2,"Failure modes"],
-   [122,2,"Worked example (fictional)"]
+   [66,2,"The client's Arabic results log"],
+   [82,2,"Log entry fields"],
+   [107,2,"Testing Arabic variants"],
+   [113,2,"Failure modes"],
+   [124,2,"Worked example (fictional)"]
   ]},
   {"file":
    "cro-audit.md",

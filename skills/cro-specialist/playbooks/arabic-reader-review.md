@@ -47,8 +47,10 @@ is an attested-usage review plus the client's own results, kept in one log.
 5. Check that the page speaks of cost, trust and tone in the words of
    the client's own call notes and chats; note dialect cues in them
    without ranking dialects. No one is asked.
-6. Record: each finding with severity, owner, fix and status. Send
-   defects to the web-developer, language to the arabic-editor.
+6. Record: each finding with severity, owner, fix and status. The
+   [audit template](../templates/cro-audit.md) names the owner:
+   web-developer for structure, buttons, links and forms, copywriter for
+   the words of the call. The arabic-editor reviews the language.
 7. After the fix, run the attested-usage check again on the changed
    lines only.
 

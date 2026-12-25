@@ -28,8 +28,9 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
   const held = () => c.loopConfig().reviewHold?.held !== false;
   const dir = env["MARKETING_ORDERS_DIR"];
   const seatOf = (client: string): Seat => async (a) => {
-    const read = await readerOf(env,
-      { ...readBackJob(client), channel: "read-back" });
+    // order files are website orders
+    const read = await readerOf(env, { ...readBackJob(client),
+      channel: "read-back", service: "website" });
     if (!read) throw new Error("no read-back seat: MF_JOBS_ROOT");
     return { text: await read({ role: a.seat, system: a.system,
       task: a.task }) };
@@ -38,7 +39,9 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
     seat: (c) => held() ? null : seatOf(c) } } : {}),
   page: async (o) => {
     if (held()) return null;
-    const job = readBackJob(o.client);
+    const job = { ...readBackJob(o.client),
+      service: (o.facts as { order?: { service?: string } } | null)
+        ?.order?.service ?? "website" };
     const write = await askOf(env, job);
     const check = await readerOf(env, { ...job, channel: "read-back" });
     if (!write || !check) return null;

@@ -8,7 +8,7 @@
   ],
   "pass": 90,
   "kinds": {
-    "website": { "cdRubric": ["page", "card-page", "effect"],
+    "website": { "cdRubric": ["page", "effect"],
       "artifacts": ["website-concept", "concept-cards", "card-preview",
         "concept-preview", "website-design", "website-motion",
         "website-build"] },

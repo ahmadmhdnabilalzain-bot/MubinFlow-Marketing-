@@ -155,11 +155,9 @@ Expected: Display is moving into Demand Gen. The tool ports up to 42 days of
 File: library/l2/display-and-remarketing.md The Display change
 
 ### Q18
-What may a supplemental feed source do, and what may it not?
-
-Expected: Update or add attributes on existing products; it cannot add or
-  remove products or stand alone, and the product ID must match.
-
+Can a regional inventory source add a product that is missing?
+Expected: No; it overrides price or stock for chosen regions and adds no
+  products.
 File: library/l2/merchant-center-feed.md Sources
 
 ### Q19

@@ -147,8 +147,7 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
   skills/marketing-strategist/playbooks/budget-forecast.md,
   skills/marketing-strategist/frameworks/one-forecast-and-reserve.md
 - Taught in: skills/marketing-strategist/playbooks/budget-forecast.md,
-  skills/marketing-strategist/frameworks/one-forecast-and-reserve.md,
-  skills/marketing-strategist/frameworks/media-buying-brief.md
+  skills/marketing-strategist/frameworks/one-forecast-and-reserve.md
 - Gap: Seven tests read and pass; the range is the widest spread of the rates
   given, not a probability, and no real history is read in.
 
@@ -349,7 +348,6 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
   skills/uae-market/SKILL.md, skills/compliance/permit-chain-check.md
 - Taught in: skills/marketing-strategist/uae.md,
-  skills/marketing-strategist/playbooks/annual-plan-360.md,
   ../uae-market/SKILL.md (shared pack),
   skills/marketing-strategist/frameworks/seasonality-planning.md
 - Gap: Dates are code; licence, creator-licence and language rules are text with
@@ -383,8 +381,7 @@ Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
 - Backed by: skills/marketing-strategist/checklists/review-checks.md
 - Taught in: skills/marketing-strategist/frameworks/offer-pricing.md,
   skills/marketing-strategist/frameworks/offer-timing-and-live-pricing.md,
-  skills/marketing-strategist/frameworks/concept-generation-and-validation.md,
-  skills/marketing-strategist/playbooks/product-concept.md
+  skills/marketing-strategist/frameworks/concept-generation-and-validation.md
 - Gap: No customer data is read; no scored run.
 
 ### MS17. B2B, hiring and written craft

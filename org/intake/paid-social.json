@@ -10,7 +10,7 @@
  ],
  "service": "paid-social",
  "name": {
-  "en": "Paid social"
+  "en": "Paid ads management"
  },
  "needs": {
   "site": false,
@@ -179,7 +179,7 @@
      "source": "ppc-specialist/playbooks/meta.md",
      "en": [
       "Which platforms should run ads: Instagram, Facebook,",
-      "TikTok, Snapchat, LinkedIn, X, Reddit and Google Search?"
+      "TikTok, Snapchat, LinkedIn, X, Reddit, YouTube and Google Search?"
      ]
     },
     {

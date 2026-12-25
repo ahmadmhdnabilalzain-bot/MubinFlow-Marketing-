@@ -100,12 +100,14 @@ heavy and outline in a warm consumer tab bar can feel thin. File:
 `library/f1/iconography.md`
 
 ### Q35 (selection)
-A social post proposal and an early business card concept both need
-mockups. Choose a type for each and say why not a 3D render for the second.
+A website screen proposal and an early business card concept both need
+mockups. Choose a type for each and say why not a 3D render for the
+second.
 
-Expected answer: A device frame only if it helps, else the post alone; flat
-view for the early card, because a 3D render costs time before
-direction is agreed. File: `library/f1/mockups.md`
+Expected answer: A device frame only if it helps, screens alone are
+cleaner for hand-off; flat or perspective for the early card, not a 3D
+render: cost and time before direction is agreed.
+File: `library/f1/mockups.md`
 
 ### Q36 (selection)
 A luxury perfume box wants Gulf heritage. Choose the pattern use and say why not

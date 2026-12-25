@@ -1084,20 +1084,20 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"h0b6004f08e",
+   "hash":"h7c4cb070bb",
    "tags":[
-   "menu","room","guest","outlets","arabic","family","bookings","dates"
+   "menu","room","guest","outlets","arabic","family","frameworks","light"
   ],"sections":[
    [1,1,"Hospitality: the designer's craft"],
    [11,2,"What the client buys"],
    [20,2,"What great work looks like here"],
    [35,2,"The craft rules for this pack's discipline"],
-   [81,2,"Arabic and audience"],
-   [91,2,"What goes wrong"],
-   [100,2,"Rules to check"],
-   [111,2,"Hand-offs"],
-   [121,2,"Choosing"],
-   [134,2,"Traps"]
+   [77,2,"Arabic and audience"],
+   [87,2,"What goes wrong"],
+   [96,2,"Rules to check"],
+   [107,2,"Hand-offs"],
+   [117,2,"Choosing"],
+   [130,2,"Traps"]
   ]},
   {"file":
    "sector-luxury.md",

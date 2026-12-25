@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:service-chats",
+ "textHash": [
+  "9cf262e441ae0dbf463a115a98e918c67c73e4785319026f207d",
+  "5b5766b46505"
+ ],
+ "lines": [
+  {
+   "id": "client.service-chats.name.website",
+   "ar": "الموقع الإلكتروني",
+   "en": "Website"
+  },
+  {
+   "id": "client.service-chats.name.logo",
+   "ar": [
+    "الشعار والهوية البصرية (بطاقات الأعمال وتوقيعات ",
+    "البريد والأختام)"
+   ],
+   "en": [
+    "Logo and identity (business cards, email ",
+    "signatures, stamps)"
+   ]
+  },
+  {
+   "id": "client.service-chats.name.social-content",
+   "ar": "إنشاء محتوى وسائل التواصل الاجتماعي",
+   "en": "Social media content creation"
+  },
+  {
+   "id": "client.service-chats.name.seo-geo",
+   "ar": "تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة",
+   "en": "SEO, GEO and related services"
+  },
+  {
+   "id": "client.service-chats.name.social-campaigns",
+   "ar": [
+    "جدولة المحتوى وإدارة الحملات على وسائل التواصل ",
+    "الاجتماعي"
+   ],
+   "en": "Social media scheduling and campaign management"
+  },
+  {
+   "id": "client.service-chats.name.ugc",
+   "ar": "محتوى صنّاع المحتوى (UGC)",
+   "en": "UGC"
+  },
+  {
+   "id": "client.service-chats.name.photography",
+   "ar": "التصوير الفوتوغرافي",
+   "en": "Photography"
+  },
+  {
+   "id": "client.service-chats.name.videography",
+   "ar": "التصوير بالفيديو",
+   "en": "Videography"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

@@ -9,7 +9,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createServer } from "node:http";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { approveSearchArabic, filedGated } from "./approved-search";
 import { marketingClientArabicShown } from "../../packages/contract/src";
 import { runOrderRules } from "../../packages/site-deploy/src";
 import {
@@ -30,6 +31,11 @@ import {
 } from "../../packages/host-prod/src/search-form";
 import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+
+// which groups' Arabic the gate approved: the walks say, never the file
+const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
+vi.mock("../../org/client-arabic/gated.json",
+  () => ({ default: { gated } }));
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
 const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
@@ -55,7 +61,9 @@ async function localSite() {
   return { url: `http://127.0.0.1:${port}/`, close: () => server.close() };
 }
 
-const walk = (lang: Lang) => async () => {
+const walk = (lang: Lang, approved: boolean) => async () => {
+  gated.splice(0, gated.length, ...filedGated());
+  if (approved) approveSearchArabic(gated);
   const t = new Trail("seo-launch", lang, "SEO-AR");
   const story: string[] = [];
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
@@ -238,5 +246,9 @@ const walk = (lang: Lang) => async () => {
 };
 
 describe.each(LANGS)("seo launch journey (%s)", (lang: Lang) => {
-  it("sign-up to the renewal notice", walk(lang), 240_000);
+  it("sign-up to the renewal notice", walk(lang, false), 240_000);
+});
+
+describe("seo launch journey with the search Arabic approved", () => {
+  it("serves every line in Arabic", walk("ar", true), 240_000);
 });

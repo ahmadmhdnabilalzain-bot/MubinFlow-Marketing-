@@ -7,7 +7,7 @@ import { type Check, type Identity, shape, loadRegistry }
 import { type Tokens, tokensOf } from "./design";
 import type { View } from "./gate";
 import { runs } from "./typeset";
-import { telUri } from "./vcard";
+import { telUri } from "./tel";
 import type { DataSheet } from "./types";
 
 export const done = (name: string, bad: string[],

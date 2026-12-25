@@ -399,20 +399,15 @@
     "blinq.me",
     "hihello.com"
    ],
-   "packs": [
-    "skills/business-kit"
-   ],
-   "code": [
-    "packages/business-kit/src/card-page.ts"
-   ],
+   "packs": [],
+   "code": [],
    "gap": {
     "reason": [
-     "No side-by-side picture of ours against the rivals' has been",
-     "reviewed by the lead yet (LEDGER 4ns)."
+     "The owner ruled it out of our services (LEDGER 4wy): the logo",
+     "order makes no digital card."
     ],
     "unit": [
-     "lead: pair ours with the pictures in org/visual-evidence.json,",
-     "then set visualEvidence on this row and remove this gap"
+     "none: kept as a fact about the rivals (logo-scope)"
     ]
    }
   },
@@ -425,8 +420,7 @@
    ],
    "packs": [],
    "code": [
-    "packages/business-kit/src/qr.ts",
-    "packages/business-kit/src/card-page.ts"
+    "packages/business-kit/src/qr.ts"
    ],
    "gap": null
   },
@@ -438,10 +432,16 @@
     "hihello.com"
    ],
    "packs": [],
-   "code": [
-    "packages/business-kit/src/vcard.ts"
-   ],
-   "gap": null
+   "code": [],
+   "gap": {
+    "reason": [
+     "The owner ruled it out of our services (LEDGER 4wy): the logo",
+     "order makes no digital card."
+    ],
+    "unit": [
+     "none: kept as a fact about the rivals (logo-scope)"
+    ]
+   }
   },
   {
    "id": "nfc-tap",
@@ -451,10 +451,16 @@
     "blinq.me"
    ],
    "packs": [],
-   "code": [
-    "packages/business-kit/src/card-page.ts"
-   ],
-   "gap": null
+   "code": [],
+   "gap": {
+    "reason": [
+     "The owner ruled it out of our services (LEDGER 4wy): the logo",
+     "order makes no digital card."
+    ],
+    "unit": [
+     "none: kept as a fact about the rivals (logo-scope)"
+    ]
+   }
   },
   {
    "id": "team-brand-control",

@@ -45,7 +45,8 @@ import {
 } from "./ads-replies-door";
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
-import { askOf, readerOf } from "./model-ask";
+import { askOf, decideOf, readerOf } from "./model-ask";
+import { bidderOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -245,7 +246,7 @@ Promise<CreativeMaker> {
     service: "paid-social" }).catch(() => null);
   const read = s.read !== undefined ? s.read : await readerOf(process.env,
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
-      channel: "reader-panel" })
+      channel: "reader-panel", service: "paid-social" })
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
@@ -332,12 +333,17 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
+  const decide = s.ask !== undefined ? s.ask : await decideOf(
+    process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
+      service: "paid-social", decision: "click-cap" }).catch(() => null);
+  const forms = adsFormStore(h.db, h.time.iso);
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
       ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
       ...s.writers }, run: s.run ?? await runOver(h, s, rec) });
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
     accounts: google.accounts,
+    bid: bidderOf(decide, (o) => forms.read(o)),
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: google.writers, run: google.run, replies,
@@ -433,6 +439,7 @@ export async function viewOver(rec: AdsRecords, client: string,
     text: c.creative.text, status: c.status,
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
+    ...(c.creative.film ? { film: c.creative.film } : {}),
     left: Math.max(0, 2 - c.rounds) })),
   // the paused campaigns an earlier plan left: kept, never deleted
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,

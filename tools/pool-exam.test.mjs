@@ -2,7 +2,7 @@
 // real pool, and the harness is proved on its dry run (stand-in seat
 // and judge, no spend) with planted faults: a missing pool record
 // scores 0, a trap taken fails the case, a case below 90 fails the
-// service.
+// subject.
 import './lib/order-testkit.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { MAX_CASES, MIN_CASES, SERVICES, loadCases, serviceProblems,
+import { MAX_CASES, MIN_CASES, SUBJECTS, loadCases, serviceProblems,
   caseProblems } from "./lib/pool-exam-cases.mjs";
 import { markCase, reviewVerdict, modeLine, serviceVerdict, trapTaken,
   recordProblems, pairProblems }
@@ -29,8 +29,9 @@ const line = (service, c) => ({ callId: "x", pool: { services: [service],
   segments: [{ id: `${service}/rules`, sha: "a" },
     { id: `${service}/order-steps`, sha: "b" }],
   passages: (c?.expect ?? []).map((e) => ({ id: `${e.file}#L1-2` })) } });
-test("six services, 10 to 15 cases each, every one sittable", () => {
-  for (const s of SERVICES) {
+test("the five services' subjects and the shared craft, 10 to 15 cases "
+  + "each, every one sittable", () => {
+  for (const s of SUBJECTS) {
     const n = loadCases(s).length;
     assert.ok(n >= MIN_CASES && n <= MAX_CASES, `${s}: ${n} cases`);
     assert.deepEqual(serviceProblems(s), [], s);
@@ -54,7 +55,7 @@ test("planted: a quote not in its file, a foreign rule, a bad seat", () => {
 
 test("every case plants one trap of the five kinds, across kinds", () => {
   const kinds = new Set();
-  for (const s of SERVICES) for (const c of loadCases(s)) {
+  for (const s of SUBJECTS) for (const c of loadCases(s)) {
     kinds.add(c.trap.kind);
     assert.ok(c.rules.length >= 1 && c.expect.length >= 1);
   }

@@ -21,16 +21,39 @@ const COLLECTION = "client-message";
 /** The second reader of a mail that states a sum: whether a sum in it
  * is given as our price is a question of meaning (5ca). */
 export type MarketingMailReader = (i: { mail: string;
-  figures: string[] }) => Promise<{ ok: boolean; reason: string }>;
+  figures: string[]; job: string; role: string; service: string }) =>
+  Promise<{ ok: boolean; reason: string }>;
 let reader: MarketingMailReader | undefined;
 export const marketingUseMailReader = (r: MarketingMailReader
   | undefined): void => { reader = r; };
 
-async function refusedSum(texts: string[]): Promise<string | undefined> {
+// the service a mail is about, by how its key begins
+const SERVICE: [RegExp, string][] = [[/^google-ads\//, "paid-search"],
+  [/^ads/, "paid-social"], [/^search\//, "search-optimisation"],
+  [/^logo\//, "logo-identity"],
+  [/^(schedule|social|comment|pacing)\//, "organic-social"]];
+
+/** The metered number, seat and service a mail's read runs under; the
+ * number is the client's mail job, and without one nothing is read. */
+function meterOf(m: { client: string; key: string }) {
+  const name = m.client.toLowerCase().replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (!name) {
+    throw new Error(`the mail "${m.key}" has no job number: not sent`);
+  }
+  return { job: `INT-mail-${name}`, role: "account-manager",
+    // a key that names no service runs under one that needs no order
+    // file, which a mail does not have
+    service: SERVICE.find(([re]) => re.test(m.key))?.[1]
+      ?? "organic-social" };
+}
+
+async function refusedSum(m: { client: string; key: string },
+  texts: string[]): Promise<string | undefined> {
   for (const mail of texts) {
     const figures = marketingStatedSums(mail);
     if (!reader || figures.length === 0) continue;
-    const v = await reader({ mail, figures });
+    const v = await reader({ mail, figures, ...meterOf(m) });
     if (!v.ok) return v.reason || "the reader gave no reason";
   }
   return undefined;
@@ -83,7 +106,7 @@ export async function queueClientMessage(
   }
   const key = `${m.client}/${m.key}`;
   if (await e.records.get(COLLECTION, key) !== undefined) return false;
-  const ours = await refusedSum([m.en, m.ar]);
+  const ours = await refusedSum(m, [m.en, m.ar]);
   if (ours !== undefined) {
     throw new Error(`client message breaks an owner term: 5ca ${ours}`);
   }

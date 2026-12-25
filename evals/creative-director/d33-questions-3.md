@@ -170,17 +170,17 @@ A voice that stays with tone that shifts by moment. `brand-voice-messaging.md`
 
 ### Q105
 
-What is the advertiser permit for?
+A client gives notes aloud in a meeting and nothing is written. What now?
 
-Promotional content on social media by people and creators. `brief-a-
-creator.md` [S56][S50].
+Write them down and send the record; a change with no log line is a fault.
+`handling-client-notes.md`.
 
 ### Q109 (expert)
 
 How do you defend an idea against a weak note?
 
-Turn the solution into a problem, then answer the problem. `pitch-and-defend-
-an-idea.md`.
+Turn the solution into a problem, then answer the problem.
+`handling-client-notes.md`.
 
 ### Q111
 

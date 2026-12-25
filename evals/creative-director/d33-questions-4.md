@@ -116,10 +116,10 @@ ideas and plates. `production-direction.md`, `ai-asset-direction.md`.
 
 ### Q140 (selection)
 
-An idea with no results yet. Write an effectiveness case?
+A rough of your route is to be tested against a rival's finished film. Run it?
 
-No; wait for results; collect evidence during the run. `effectiveness-
-case.md`.
+No; test like with like, or the rough loses on finish and not on the idea.
+`pre-testing.md`.
 
 ### Q141
 

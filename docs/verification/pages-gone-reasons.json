@@ -1,0 +1,246 @@
+{
+ "3e914c647c": [
+  "ok",
+  "not one of the five services: email, outdoor, app and test",
+  "knowledge"
+ ],
+ "3d69fc6b12": [
+  "ok",
+  "not one of the five services: advice-only guides about work",
+  "we do not sell"
+ ],
+ "a0fad463c7": [
+  "ok",
+  "not one of the five services: no service of the five uses it"
+ ],
+ "58254e90b3": [
+  "ok",
+  "not one of the five services: shoot, cinema master and",
+  "permit craft"
+ ],
+ "5159e0215e": [
+  "ok",
+  "not one of the five services: shoot, creator, print and",
+  "email craft"
+ ],
+ "c14f864f91": [
+  "ok",
+  "not one of the five services: radio, PR, naming, app store,",
+  "creator craft"
+ ],
+ "175559851c": [
+  "ok",
+  "not one of the five services: vendor, creator, pitch and",
+  "shoot craft"
+ ],
+ "463690fe0c": [
+  "ok",
+  "not one of the five services: packaging, store, outdoor and",
+  "sonic craft"
+ ],
+ "6d19593e4c": [
+  "ok",
+  "not one of the five services: shoot, live and creator-ad",
+  "craft"
+ ],
+ "c18ff38212": [
+  "ok",
+  "not one of the five services: event and cinema craft"
+ ],
+ "14377680e5": [
+  "ok",
+  "not one of the five services: cinema trailers"
+ ],
+ "cddace1f7c": [
+  "ok",
+  "not one of the five services: brochure, long document,",
+  "flyer, podcast"
+ ],
+ "65c8e16517": [
+  "ok",
+  "not one of the five services: company profile, signage,",
+  "fleet, brochures"
+ ],
+ "b3f41f6a98": [
+  "ok",
+  "not one of the five services: signage and event coverage"
+ ],
+ "1c3e3b7cb4": [
+  "ok",
+  "not one of the five services: items off the logo and",
+  "identity list"
+ ],
+ "39b23f5c89": [
+  "ok",
+  "not one of the five services: brochure and packaging copy"
+ ],
+ "d1457dd943": [
+  "ok",
+  "not one of the five services: app store and marketplace",
+  "search"
+ ],
+ "c16f18b566": [
+  "ok",
+  "not one of the five services: digital PR and creator work"
+ ],
+ "f9ff6b4578": [
+  "ok",
+  "not one of the five services: podcasts"
+ ],
+ "4915789c82": [
+  "ok",
+  "not one of the five services: words of removed services"
+ ],
+ "ed1ed8f543": [
+  "ok",
+  "not one of the five services: app icons"
+ ],
+ "4632085076": [
+  "ok",
+  "not one of the five services: recast on website and social",
+  "work"
+ ],
+ "8cf868438d": [
+  "ok",
+  "not one of the five services: media buying pack"
+ ],
+ "b3a89791b2": [
+  "ok",
+  "repeats a page that stays: web-developer website-build"
+ ],
+ "6d43ac5320": [
+  "ok",
+  "not one of the five services: its document is no longer made"
+ ],
+ "4a1207d6df": [
+  "ok",
+  "repeats a page that stays: the reworded guide"
+ ],
+ "3342949980": [
+  "ok",
+  "not one of the five services: stickers, film, long form,",
+  "agency set-up"
+ ],
+ "db5c82f733": [
+  "ok",
+  "not one of the five services: valuation, campaigns, year",
+  "plan"
+ ],
+ "67dba930ac": [
+  "ok",
+  "not one of the five services: award entries"
+ ],
+ "4d510eeaad": [
+  "ok",
+  "not one of the five services: direct media buying"
+ ],
+ "3d34dcdcf5": [
+  "ok",
+  "not one of the five services: ad outlet we do not run"
+ ],
+ "9741f7ac5a": [
+  "ok",
+  "app ads: installs goal and app marketing are out (the lead's",
+  "order; the older brief is overruled)"
+ ],
+ "c73415820b": [
+  "ok",
+  "not one of the five services: ad platform we do not run"
+ ],
+ "190cb1fa40": [
+  "ok",
+  "not one of the five services: our own hiring"
+ ],
+ "ff5ab11446": [
+  "ok",
+  "not one of the five services: our own hiring, we have no",
+  "staff"
+ ],
+ "913143ae50": [
+  "ok",
+  "not one of the five services: agency partnerships"
+ ],
+ "89006c6baf": [
+  "ok",
+  "not one of the five services: awards and signs"
+ ],
+ "2811d40196": [
+  "ok",
+  "repeats a page that stays: the card example"
+ ],
+ "47375e1cda": [
+  "ok",
+  "not one of the five services: re-recording and broadcast",
+  "sound"
+ ],
+ "498cc3a8f8": [
+  "ok",
+  "not one of the five services: cinema, podcast and brand",
+  "sound"
+ ],
+ "e0f5d79849": [
+  "ok",
+  "not one of the five services: desk, vendor and cinema craft"
+ ],
+ "c8bb95da7e": [
+  "ok",
+  "not one of the five services: stands, fleet signs,",
+  "merchandise"
+ ],
+ "df38b07453": [
+  "ok",
+  "not one of the five services: seat taken over, page not",
+  "carried"
+ ],
+ "e68a012f1f": [
+  "ok",
+  "email marketing: email campaigns and sends"
+ ],
+ "8198c9bcb5": [
+  "ok",
+  "email marketing: email campaigns"
+ ],
+ "a06000b686": [
+  "ok",
+  "generated map guide, cut 23 December by the object rule, no",
+  "pictures drawn by code (5bc); code families are a later unit"
+ ],
+ "3ca6f4477a": [
+  "ok",
+  "generated puppet guide, cut 23 December by the object rule,",
+  "no pictures drawn by code (5bc); code families are a later",
+  "unit"
+ ],
+ "27276d5f46": [
+  "ok",
+  "not one of the five services: no drawn pictures, confirmed",
+  "by the lead"
+ ],
+ "9769c3c594": [
+  "ok",
+  "the failed website starters, gone with their code"
+ ],
+ "221abffe0b": [
+  "ok",
+  "not one of the five services: app marketing, creator and",
+  "film costings"
+ ],
+ "49413742a2": [
+  "ok",
+  "not one of the five services: catalogues, reports, sector",
+  "kits, books"
+ ],
+ "13d2214020": [
+  "ok",
+  "not one of the five services: company profiles"
+ ],
+ "e48c30c5ea": [
+  "ok",
+  "not one of the five services: cinema, phone agent, campaign,",
+  "shoot"
+ ],
+ "65625bb541": [
+  "ok",
+  "not one of the five services: creator partnership lines"
+ ]
+}

@@ -4,6 +4,7 @@
 // 8,000 a month, no other price), the record written once per
 // order, a missing handle refused. The data path runs on a real host
 // folder; the page is rendered as the page is.
+import { marketingClientLine } from "@payroll/contract";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -188,9 +189,9 @@ describe("the data path, for the seat's own order", () => {
   });
 });
 
-/** Listed as held in English (4wa): its lines wait for the Arabic
- * check. A screen not listed must show its Arabic. */
-const HELD = "/start/social" in list.screens;
+/** A line as the Arabic page must show it: its judged Arabic, or the
+ * English while it is held (4wa). */
+const ar = (k: string) => marketingClientLine(`app-start-social.${k}`).ar;
 
 /** A service folder where no form is filed yet. */
 const fresh = () => { process.env["MARKETING_SERVICE_FOLDER"] =
@@ -246,10 +247,9 @@ describe("the page", () => {
     hoisted.lang.value = "ar";
     const h = await html();
     expect(h).toMatch(/[\u0600-\u06FF]/);
-    expect(plain(h)).toContain(HELD ? "Saved" : "تم الحفظ");
-    expect(plain(h)).toMatch(HELD
-      ? /Your price\s*:\s*AED 5,000\.00\s*a month, paid in advance/
-      : /السعر\s*:\s*AED 5,000\.00\s*شهريًا، يُدفع مقدّمًا/);
+    expect(plain(h)).toContain(ar("saved"));
+    expect(plain(h)).toMatch(new RegExp(`${ar("your-price")
+    }\\s*:\\s*AED 5,000\\.00\\s*${ar("a-month-paid-in-advance")}`));
     expect(h).toContain('dir="ltr">AED 5,000.00</b>');
     expect(h).toContain('data-testid="pay-wait"');
   });
@@ -270,10 +270,8 @@ describe("the page", () => {
     const en = plain(await html({ r: "ok" }));
     expect(en).toContain("Your page study starts once payment is received");
     hoisted.lang.value = "ar";
-    const ar = plain(await html({ r: "ok" }));
-    expect(ar).toContain(HELD
-      ? "Your page study starts once payment is received"
-      : "تبدأ دراسة صفحتك فور استلام الدفعة");
+    const shown = plain(await html({ r: "ok" }));
+    expect(shown).toContain(ar("your-page-study-starts-once-payment"));
   });
   it("shows a refusal with the platform named and keeps the entries",
     async () => {

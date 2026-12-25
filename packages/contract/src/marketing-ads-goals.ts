@@ -13,8 +13,8 @@ export const ADS_GOAL_PLATFORMS = {
   sales: ["google"],
   installs: [],
   followers: ["meta", "tiktok", "snapchat", "linkedin", "x"],
-  visits: ["meta", "tiktok", "google", "snapchat", "linkedin", "x",
-    "reddit"],
+  visits: ["meta", "tiktok", "google", "youtube", "snapchat",
+    "linkedin", "x", "reddit"],
   awareness: ["meta", "tiktok", "google", "snapchat", "linkedin", "x",
     "reddit"],
 } as const;

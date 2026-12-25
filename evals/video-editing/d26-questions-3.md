@@ -13,8 +13,8 @@ Sources as in part 1; read 2026-12-14.
 - level: expert
 - kind: selection
 
-### Q76. Long YouTube talk: visual change how often?
-- answer: Every 10 to 15 s, as a floor, not a call to interrupt.
+### Q76. A 45 s talking reel: visual change how often?
+- answer: Every 2 to 3 s: a cut, framing change, title or graphic.
 - file: skills/video-editing/rhythm-by-format.md
 - level: basic
 

@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"h9129b9e484",
+   "hash":"h14d3665e7c",
    "tags":[
-   "playbook","frameworks","library","arabic","files","cards","print",
+   "playbook","frameworks","library","arabic","files","print","cards",
    "read"
   ],"sections":[
    [16,1,"Business kit"],
@@ -28,116 +28,109 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"h48812f744b",
+   "hash":"heaec52cfb8",
    "tags":[
-   "support","https","publisher","title","published","retrieved","tier",
+   "support","https","title","published","publisher","retrieved","tier",
    "pages"
   ],"sections":[
    [1,1,"Sources"],
    [7,2,"S1"],
-   [16,2,"S2"],
-   [27,2,"S3"],
-   [36,2,"S4"],
-   [46,2,"S5"],
-   [56,2,"S6"],
-   [65,2,"S7"],
-   [74,2,"S8"],
-   [83,2,"S9"],
-   [92,2,"S10"],
-   [101,2,"S11"],
-   [111,2,"S12"],
-   [123,2,"S13"],
-   [134,2,"S14"],
-   [144,2,"S15"],
-   [154,2,"S16"],
-   [163,2,"S67"],
-   [174,2,"S71"],
-   [187,2,"S72"],
-   [198,2,"S73"],
-   [211,2,"S74"],
-   [221,2,"S79"],
-   [233,2,"S81"],
-   [245,2,"S82"],
-   [256,2,"S83"],
-   [269,2,"S5200"],
-   [279,2,"S5201"],
-   [290,2,"S5202"],
-   [300,2,"S5203"],
-   [313,2,"S5204"],
-   [324,2,"S5205"],
-   [337,2,"S5211"],
-   [350,2,"S5212"],
-   [361,2,"S5213"],
-   [372,2,"S5214"],
-   [383,2,"S5218"],
-   [394,2,"S5219"],
-   [406,2,"S5220"],
-   [417,2,"S5221"],
-   [428,2,"S5227"],
-   [440,2,"S5228"],
-   [449,2,"S7905"],
-   [459,2,"S7906"],
-   [469,2,"S7907"],
-   [479,2,"S7908"],
-   [489,2,"S7909"],
-   [499,2,"S7910"],
-   [510,2,"S7911"],
-   [520,2,"S7917"],
-   [530,2,"S7918"],
-   [540,2,"S10651"],
-   [549,2,"S10652"],
-   [559,2,"S10653"],
-   [569,2,"S10654"],
-   [578,2,"S10655"],
-   [587,2,"S10656"],
-   [596,2,"S10657"],
-   [606,2,"S13210"],
-   [617,2,"S15813"],
-   [627,2,"S15815"],
-   [637,2,"S15816"],
-   [646,2,"S17200"],
-   [656,2,"S17201"],
-   [666,2,"S17202"],
-   [676,2,"S34400"],
-   [686,2,"S34401"],
-   [697,2,"S34402"],
-   [708,2,"S34403"],
-   [719,2,"S34404"],
-   [731,2,"S34405"],
-   [742,2,"S34406"],
-   [753,2,"S34407"],
-   [763,2,"S34408"],
-   [774,2,"S34409"],
-   [785,2,"S34410"],
-   [795,2,"S34411"],
-   [806,2,"S34412"],
-   [816,2,"S34413"],
-   [826,2,"S34414"],
-   [838,2,"S38300"],
-   [851,2,"S38301"],
-   [863,2,"S38302"],
-   [875,2,"S38303"],
-   [886,2,"S38304"],
-   [897,2,"S38305"],
-   [909,2,"S38306"],
-   [919,2,"S40000"],
-   [932,2,"S40001"],
-   [949,2,"S40002"],
-   [964,2,"S40003"],
-   [982,2,"S40600"],
-   [994,2,"S40601"],
-   [1008,2,"S40602"],
-   [1025,2,"S40603"],
-   [1053,2,"S40604"],
-   [1068,2,"S40605"],
-   [1087,2,"S40606"],
-   [1108,2,"S40607"],
-   [1124,2,"S40608"],
-   [1135,2,"S40609"]
+   [16,2,"S3"],
+   [25,2,"S4"],
+   [35,2,"S5"],
+   [45,2,"S6"],
+   [54,2,"S7"],
+   [63,2,"S8"],
+   [72,2,"S9"],
+   [81,2,"S10"],
+   [90,2,"S11"],
+   [100,2,"S12"],
+   [112,2,"S13"],
+   [123,2,"S14"],
+   [133,2,"S15"],
+   [143,2,"S16"],
+   [152,2,"S67"],
+   [163,2,"S71"],
+   [176,2,"S72"],
+   [187,2,"S73"],
+   [200,2,"S74"],
+   [210,2,"S79"],
+   [222,2,"S81"],
+   [234,2,"S82"],
+   [245,2,"S83"],
+   [258,2,"S5200"],
+   [268,2,"S5201"],
+   [279,2,"S5202"],
+   [289,2,"S5203"],
+   [302,2,"S5204"],
+   [313,2,"S5205"],
+   [326,2,"S5211"],
+   [339,2,"S5212"],
+   [350,2,"S5213"],
+   [361,2,"S5214"],
+   [372,2,"S5218"],
+   [383,2,"S5219"],
+   [395,2,"S5220"],
+   [406,2,"S5221"],
+   [417,2,"S5227"],
+   [429,2,"S5228"],
+   [438,2,"S7905"],
+   [448,2,"S7906"],
+   [458,2,"S7907"],
+   [468,2,"S7908"],
+   [478,2,"S7909"],
+   [488,2,"S7910"],
+   [499,2,"S7911"],
+   [509,2,"S7917"],
+   [519,2,"S7918"],
+   [529,2,"S10651"],
+   [538,2,"S10652"],
+   [548,2,"S10653"],
+   [558,2,"S10654"],
+   [567,2,"S10655"],
+   [576,2,"S10656"],
+   [585,2,"S10657"],
+   [595,2,"S13210"],
+   [606,2,"S15813"],
+   [616,2,"S15815"],
+   [626,2,"S15816"],
+   [635,2,"S17200"],
+   [645,2,"S17201"],
+   [655,2,"S17202"],
+   [665,2,"S34403"],
+   [676,2,"S34404"],
+   [688,2,"S34405"],
+   [699,2,"S34406"],
+   [710,2,"S34407"],
+   [720,2,"S34408"],
+   [731,2,"S34409"],
+   [742,2,"S34410"],
+   [752,2,"S34411"],
+   [763,2,"S34412"],
+   [773,2,"S34413"],
+   [783,2,"S34414"],
+   [795,2,"S38300"],
+   [808,2,"S38301"],
+   [820,2,"S38302"],
+   [832,2,"S38303"],
+   [843,2,"S38304"],
+   [854,2,"S38305"],
+   [866,2,"S38306"],
+   [876,2,"S40000"],
+   [889,2,"S40002"],
+   [904,2,"S40003"],
+   [922,2,"S40602"],
+   [939,2,"S40603"],
+   [967,2,"S40604"],
+   [982,2,"S40605"],
+   [1001,2,"S40606"],
+   [1022,2,"S40607"],
+   [1038,2,"S40608"],
+   [1049,2,"S40609"]
   ]},
   {"file":
    "tools.md",
-   "hash":"h8b2e5c79df",
+   "hash":"h62dc894b8e",
    "tags":[
    "arabic","fonts","limits","marks","client","open","file","word"
   ],"sections":[
@@ -178,7 +171,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"hd5469ed815",
+   "hash":"hcdd4e8aa42",
    "tags":[
    "every","file","check","arabic","item","line","note","sheet"
   ],"sections":[
@@ -253,24 +246,24 @@
   ]},
   {"file":
    "tharwa-card-and-letterhead.md",
-   "hash":"h78f15375d6",
+   "hash":"h603b023709",
    "tags":[
-   "lines","arabic","card","licence","confirmed","contact","english",
-   "letterhead"
+   "lines","arabic","card","licence","confirmed","letterhead","contact",
+   "edge"
   ],"sections":[
    [1,1,"Example: bilingual card and letterhead, Tharwa Advisory"],
    [8,2,"The job note"],
    [17,2,"The direction"],
    [37,2,"Data sheet extract"],
    [50,2,"The card"],
-   [69,2,"The letterhead"],
-   [79,2,"The email signature"],
-   [87,2,"Hand-off note (extract)"],
-   [94,2,"Checks run"]
+   [66,2,"The letterhead"],
+   [76,2,"The email signature"],
+   [84,2,"Hand-off note (extract)"],
+   [91,2,"Checks run"]
   ]},
   {"file":
    "warda-small-budget-triage.md",
-   "hash":"he9fbbbcb68",
+   "hash":"haed1ef4827",
    "tags":[
    "cards","method","printer","days","sprig","client","letterheads",
    "mark"
@@ -316,9 +309,9 @@
   ]},
   {"file":
    "card-library-commerce.md",
-   "hash":"h0f5b6028ef",
+   "hash":"h1c5f63b8c8",
    "tags":[
-   "arabic","colour","stock","finish","card","type","layout","print"
+   "arabic","colour","stock","finish","type","card","layout","print"
   ],"sections":[
    [1,1,"Framework: card library, shops, food and personal care"],
    [7,2,"When to use it"],
@@ -342,13 +335,13 @@
    [146,3,"G2 Equipment silhouette"],
    [155,3,"G3 Soft palette for restorative work"],
    [164,2,"Choosing"],
-   [172,2,"Traps"]
+   [171,2,"Traps"]
   ]},
   {"file":
    "card-library-studios-and-services.md",
-   "hash":"h6caba6a2e2",
+   "hash":"h65549cb7d2",
    "tags":[
-   "arabic","stock","colour","card","print","finish","type","layout"
+   "arabic","stock","colour","card","finish","type","layout","print"
   ],"sections":[
    [1,1,"Framework: card library, studios, advisory, field servi…"],
    [5,2,"When to use it"],
@@ -360,28 +353,26 @@
    [56,2,"Advisory"],
    [58,3,"A1 Slate, gold line, soft-touch"],
    [67,3,"A3 Two-tone with a bold back"],
-   [76,3,"A5 Digital companion"],
-   [85,2,"Home and field services"],
-   [87,3,"M1 Emergency line first"],
-   [98,3,"M2 Magnet card"],
-   [107,3,"M4 Kraft and trade colour"],
-   [116,3,"M5 Appointment slip"],
-   [125,2,"Technology and start-ups"],
-   [127,3,"K1 Transparent edge"],
-   [136,3,"K2 NFC plus print"],
-   [145,3,"K3 Mono and one colour"],
-   [154,3,"K4 Founder card, short"],
-   [163,2,"Eco and sustainable brands"],
-   [165,3,"E1 Recycled stock, one ink"],
-   [174,3,"E2 Seed or plant card"],
-   [183,3,"E3 Kraft with deep colour"],
-   [192,3,"E5 Blind emboss on natural paper"],
-   [201,2,"Choosing"],
-   [210,2,"Traps"]
+   [76,2,"Home and field services"],
+   [78,3,"M1 Emergency line first"],
+   [89,3,"M2 Magnet card"],
+   [98,3,"M4 Kraft and trade colour"],
+   [107,3,"M5 Appointment slip"],
+   [116,2,"Technology and start-ups"],
+   [118,3,"K1 Transparent edge"],
+   [127,3,"K3 Mono and one colour"],
+   [136,3,"K4 Founder card, short"],
+   [145,2,"Eco and sustainable brands"],
+   [147,3,"E1 Recycled stock, one ink"],
+   [156,3,"E2 Seed or plant card"],
+   [165,3,"E3 Kraft with deep colour"],
+   [174,3,"E5 Blind emboss on natural paper"],
+   [183,2,"Choosing"],
+   [191,2,"Traps"]
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"h15c9233d2a",
+   "hash":"hc8230e504a",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -413,7 +404,7 @@
    [203,3,"T3 Product silhouette mark"],
    [213,3,"T5 Mini card for a sample set"],
    [223,2,"Choosing"],
-   [232,2,"Traps"]
+   [231,2,"Traps"]
   ]},
   {"file":
    "card-library.md",
@@ -493,16 +484,17 @@
   ]},
   {"file":
    "print-arithmetic.md",
-   "hash":"h8842567514",
+   "hash":"h9f75e6b1ff",
    "tags":[
-   "modules","version","bytes","capacity","print","card","level","days"
+   "modules","version","bytes","capacity","print","level","payload",
+   "days"
   ],"sections":[
    [1,1,"Framework: print arithmetic"],
    [5,2,"When to use"],
    [12,2,"QR version from payload and modules"],
-   [53,2,"Ramadan and Eid capacity in a schedule"],
-   [65,2,"Traps"],
-   [69,2,"Choosing"]
+   [50,2,"Ramadan and Eid capacity in a schedule"],
+   [62,2,"Traps"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "printed-arabic-bars-check.md",
@@ -614,7 +606,7 @@
   ]},
   {"file":
    "studied-cards.md",
-   "hash":"h0b8e98e49e",
+   "hash":"hb74d72261f",
    "tags":[
    "cards","arabic","faces","board","colour","name","reading","corner"
   ],"sections":[
@@ -903,18 +895,6 @@
    [71,2,"Quality gate"]
   ]},
   {"file":
-   "digital-business-card.md",
-   "hash":"hd76ec975c3",
-   "tags":[
-   "page","card","client","vcard","needs","counts","fits","holds"
-  ],"sections":[
-   [1,1,"Digital business card: page, QR, vCard and NFC tag"],
-   [16,2,"The page"],
-   [30,2,"The NFC tag"],
-   [42,2,"Proof"],
-   [49,2,"Choosing"]
-  ]},
-  {"file":
    "dtp-tools-and-dielines.md",
    "hash":"h6dc8211eac",
    "tags":[
@@ -1067,7 +1047,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"h520e31e44b",
+   "hash":"h3e59e49391",
    "tags":[
    "read","mail","file","signature","clients","script","check",
    "ghostscript"
@@ -1075,7 +1055,7 @@
    [1,1,"Kit mapping, documents, signatures, preflight and tools…"],
    [12,2,"The job, brief to hand-in"],
    [16,2,"Topics"],
-   [49,2,"What was run here"]
+   [45,2,"What was run here"]
   ]},
   {"file":
    "office-cloud-fonts.md",
@@ -1106,22 +1086,6 @@
    [66,2,"Ran here"],
    [81,2,"Choosing"],
    [91,2,"Quality gate"]
-  ]},
-  {"file":
-   "vcard-property-registry.md",
-   "hash":"hb8ee901f5e",
-   "tags":[
-   "component","s34401","value","language","street","names","reader",
-   "type"
-  ],"sections":[
-   [1,1,"vCard registry: which property, parameter and value to …"],
-   [15,2,"Component counts"],
-   [64,2,"The registry"],
-   [90,2,"Choose by need"],
-   [136,2,"Sort keys"],
-   [144,2,"Leave out"],
-   [157,2,"Traps"],
-   [171,2,"Worked example (invented)"]
   ]},
   {"file":
    "word-direction-elements.md",
@@ -1229,24 +1193,25 @@
   ]},
   {"file":
    "make-the-business-card.md",
-   "hash":"ha3d2d0d04d",
+   "hash":"hc83179026f",
    "tags":[
-   "card","faces","client","sheet","done","arabic","sizes","line"
+   "card","faces","client","sheet","arabic","done","name","sizes"
   ],"sections":[
    [1,1,"Playbook: make the business card"],
    [6,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Ask before drafting (logo package)"],
    [52,2,"Steps"],
-   [111,2,"First-read panel (blind model readers) [judgment]"],
-   [137,2,"Decision points"],
-   [155,2,"Quality gate"],
-   [164,2,"Output"],
-   [169,2,"Failure modes"],
-   [179,2,"Effort"],
-   [184,2,"Choosing"],
-   [197,2,"What the client must give"],
-   [204,2,"Sourced figures and traps"]
+   [111,2,"Three name forms"],
+   [119,2,"First-read panel (blind model readers) [judgment]"],
+   [145,2,"Decision points"],
+   [163,2,"Quality gate"],
+   [172,2,"Output"],
+   [177,2,"Failure modes"],
+   [187,2,"Effort"],
+   [192,2,"Choosing"],
+   [205,2,"What the client must give"],
+   [212,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-deck.md",
@@ -1307,6 +1272,24 @@
    [101,2,"Sourced figures and traps"]
   ]},
   {"file":
+   "make-the-qr-code.md",
+   "hash":"h81e8dbfdfa",
+   "tags":[
+   "code","address","client","link","print","card","confirmed","scan"
+  ],"sections":[
+   [1,1,"Playbook: make the QR code for print"],
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [14,2,"Steps"],
+   [40,2,"Decision points"],
+   [48,2,"Quality gate"],
+   [53,2,"Output"],
+   [57,2,"Failure modes"],
+   [62,2,"Effort"],
+   [66,2,"Choosing"],
+   [72,2,"Sourced figures and traps"]
+  ]},
+  {"file":
    "make-the-stamp-artwork.md",
    "hash":"h25c1369e6f",
    "tags":[
@@ -1323,26 +1306,6 @@
    [75,2,"Failure modes"],
    [83,2,"Effort"],
    [87,2,"Choosing"]
-  ]},
-  {"file":
-   "make-the-vcard-and-qr.md",
-   "hash":"ha38d23adf0",
-   "tags":[
-   "altid","lines","code","name","arabic","language","card","form"
-  ],"sections":[
-   [1,1,"Playbook: make the vCard and the QR code"],
-   [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [15,2,"Steps"],
-   [72,2,"Bilingual names: ALTID and LANGUAGE on each line"],
-   [108,2,"Sorting and the three name forms"],
-   [154,2,"Decision points"],
-   [162,2,"Quality gate"],
-   [168,2,"Output"],
-   [172,2,"Failure modes"],
-   [179,2,"Effort"],
-   [183,2,"Choosing"],
-   [193,2,"Sourced figures and traps"]
   ]},
   {"file":
    "open-the-kit-job.md",
@@ -1436,7 +1399,7 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"h99c34ddeec",
+   "hash":"h394a181a45",
    "tags":[
    "item","budget","idea","number","never","price","printing","carries"
   ],"sections":[
@@ -1475,12 +1438,12 @@
   ]},
   {"file":
    "review-kit-item-proof.md",
-   "hash":"h893ea5e0f8",
+   "hash":"h7ce5df729e",
    "tags":[
    "fails","pass","checked","item","proof","sheet","line","name"
   ],"sections":[
    [1,1,"Review: kit item proof"],
-   [45,2,"How a senior reads it"]
+   [44,2,"How a senior reads it"]
   ]}
  ]}
 ]}
