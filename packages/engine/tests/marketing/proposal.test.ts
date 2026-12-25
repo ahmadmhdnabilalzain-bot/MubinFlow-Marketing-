@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import {
-  MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED, MARKETING_NO_PRICE_TEXT,
+  MARKETING_FIXED_PRICES, MARKETING_NO_PRICE_TEXT,
   marketingCheckFixedLine, marketingFixedPriceFils,
   marketingMarginFlag,
   marketingPieceApiMicros,
@@ -62,10 +62,10 @@ describe("proposal price (4ml: never cost times a number)", () => {
       expect(marketingFixedPriceFils("poster-print"))
         .toMatchObject({ ok: false, code: "no-price" });
     });
-  it("refuses what is not offered", () => {
+  it("gives no price to what the agency does not sell", () => {
     expect(marketingProposalPrice({ rate, items: [
-      { item: "email-marketing" }] }))
-      .toMatchObject({ ok: false, code: "not-offered" });
+      { item: "newsletter" }] }))
+      .toMatchObject({ ok: false, code: "no-price" });
   });
   it("refuses bad input", () => {
     expect(marketingProposalPrice({ rate, items: [] }))
@@ -82,7 +82,7 @@ describe("proposal price (4ml: never cost times a number)", () => {
 
 const table = JSON.parse(readFileSync(
   new URL("./frozen-prices.json", import.meta.url), "utf8")) as {
-  items: { id: string; price: number }[]; notOffered: string[];
+  items: { id: string; price: number }[];
   vat: string;
 };
 
@@ -92,7 +92,6 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
       [i.id, i.price]));
     expect(MARKETING_FIXED_PRICES).toEqual(fromFile);
     expect(table.vat).toBe("none");
-    expect([...MARKETING_NOT_OFFERED]).toEqual(table.notOffered);
     expect(table).not.toHaveProperty("otherMultiplier");
   });
   it("accepts the fixed amount, refuses any other amount", () => {
@@ -104,10 +103,10 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
       }
     }
   });
-  it("refuses email and WhatsApp at any amount", () => {
-    for (const id of MARKETING_NOT_OFFERED) {
+  it("refuses anything outside the table at any amount", () => {
+    for (const id of ["newsletter", "message-campaign", "paid-ads"]) {
       expect(marketingCheckFixedLine(id, 100_000))
-        .toMatchObject({ ok: false, code: "not-offered" });
+        .toMatchObject({ ok: false, code: "no-price" });
     }
   });
   it("says what the pack says: no VAT, no hosting in the table", () => {

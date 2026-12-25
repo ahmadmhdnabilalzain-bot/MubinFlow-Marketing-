@@ -37,11 +37,6 @@ export const MARKETING_FIXED_PRICES = Object.freeze(Object.fromEntries(
 export const marketingPriceHeld = (item: string): boolean =>
   ROWS.some((r) => r.id === item && (r.held === true || r.price === 0));
 
-/** Services the agency does not sell (4ho, 4hq). */
-export const MARKETING_NOT_OFFERED = [
-  "email-marketing", "whatsapp-marketing",
-] as const;
-
 /** What an item with no price is told (4ml). */
 export const MARKETING_NO_PRICE_TEXT = "no price: the owner sets it";
 
@@ -52,7 +47,7 @@ const FILS_PER_AED = 100;
 
 export const MARKETING_PROPOSAL_CODES = [
   "bad-rate", "bad-piece", "bad-line", "too-large", "no-lines",
-  "bad-price", "not-offered", "no-price",
+  "bad-price", "no-price",
 ] as const;
 export type MarketingProposalCode =
   (typeof MARKETING_PROPOSAL_CODES)[number];
@@ -112,15 +107,11 @@ const whole = (n: number) => Number.isSafeInteger(n) && n >= 0;
 const tooLarge = (): Refused => marketingRefuse("too-large",
   "An amount is too large to be money.");
 
-/** The fixed price of an item in fils. An item the agency does not
- * sell is refused `not-offered`; an item not in the table, or whose
- * price is not set yet, is refused `no-price`: nothing is guessed
- * (4ml). Only a practice order takes an unset price, as 0 (5ca). */
+/** The fixed price of an item in fils. An item not in the table (what
+ * the agency does not sell among them), or whose price is not set yet,
+ * is refused `no-price`: nothing is guessed (4ml). Only a practice order takes an unset price, as 0 (5ca). */
 export function marketingFixedPriceFils(item: string, practice = false):
   { ok: true; fils: number } | Refused {
-  if ((MARKETING_NOT_OFFERED as readonly string[]).includes(item)) {
-    return marketingRefuse("not-offered", `${item} is not offered.`);
-  }
   const fixed = (MARKETING_FIXED_PRICES as Record<string, number>)[item];
   if (fixed === undefined) return marketingRefuse("no-price",
     `${item}: ${MARKETING_NO_PRICE_TEXT}.`);
@@ -130,8 +121,7 @@ export function marketingFixedPriceFils(item: string, practice = false):
 }
 
 /** The quote check: an item in the fixed table is quoted at exactly its
- * fixed price; email and WhatsApp are not offered; anything else has
- * no price. */
+ * fixed price; anything else has no price. */
 export function marketingCheckFixedLine(item: string, priceFils: number):
   { ok: true } | Refused {
   const fixed = marketingFixedPriceFils(item);
