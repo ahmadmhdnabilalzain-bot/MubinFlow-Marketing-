@@ -7,6 +7,8 @@
 // is always an agent (4qp); the model call is injected (`ask`).
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
 import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
+import { MARKETING_TALK_ROUNDS as ROUNDS }
+  from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, finishTalks, handUp, heldTalks, judged, makerOf, openOf,
   raise } from './approval-talks.mjs';
 
@@ -38,9 +40,9 @@ async function askConsult(run, seat, want) {
 
 /** The asker's next reading says what it made of the answer: it asks the
  * same colleague again, or has what it needs. */
-async function heard(run, seat, r, over) {
+async function heard(run, seat, r) {
   const t = openOf(run, 'approval-consult', seat);
-  if (!t || (r.verdict === 'consult' && over)) return;
+  if (!t) return;
   const again = r.verdict === 'consult' && r.consult?.seat === t.to;
   await judged(run, t, { settled: !again, words: again ? r.consult.question
     : (r.reasons ?? []).join('; ') || r.verdict });
@@ -71,15 +73,14 @@ function escalate(run, seat, why) {
 
 /** One seat's review, to its end: 'approve', 'return' or 'doubt'. */
 async function review(run, seat) {
-  const max = run.matrix.maxConsults;
-  for (let i = 0; ; i++) {
+  for (;;) {
     const r = await run.ask({ kind: 'review', seat, artifact: run.artifact,
-      positions: run.records, consults: run.consults, canConsult: i < max });
+      positions: run.records, consults: run.consults });
     if (!VERDICTS.includes(r.verdict)) {
       throw new Error(`approval: verdict "${r.verdict}" is not allowed`);
     }
-    await heard(run, seat, r, i >= max);
-    if (r.verdict !== 'consult' || i >= max) return r;
+    await heard(run, seat, r);
+    if (r.verdict !== 'consult') return r;
     await consult(run, seat, r.consult);
   }
 }
@@ -114,7 +115,7 @@ async function atSeat(run, seat) {
   const top = nextSeat(run.matrix, seat) === null;
   let returns = run.prior(seat);
   run.consults = [];
-  if (!top && returns >= run.matrix.maxReturns) {
+  if (!top && returns >= ROUNDS) {
     return { up: escalate(run, seat, `${returns} returns`) };
   }
   for (;;) {
@@ -143,7 +144,7 @@ async function atSeat(run, seat) {
     await run.rework(run.artifact, r.reasons ?? [], seat);
     await remade(run, seat);
     run.consults = [];
-    if (returns >= run.matrix.maxReturns) {
+    if (returns >= ROUNDS) {
       if (top) return { held: seat };
       return { up: escalate(run, seat, `${returns} returns`) };
     }
@@ -202,10 +203,10 @@ async function takenUp(run) {
 
 /** Run the approval of one artefact. Resolves to { status, by, records }:
  * 'signed-off' by the seat that approved, 'held' by the final seat
- * when it too sent the document back twice (no person is asked), or
+ * when it too sent the document back three times (no person is asked), or
  * 'returned' when `stopOnReturn` ends the run at the first send-back (the
  * maker remakes, then the approval is run again; `prior(seat)` counts the
- * returns of earlier runs, so two returns still send it up). */
+ * returns of earlier runs, so they still count towards going up). */
 export async function approve(opts) {
   const { artifact, matrix, ask, rework, agents } = opts;
   const matter = Object.keys(matrix.matters).find(

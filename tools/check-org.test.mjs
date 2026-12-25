@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 const CLI = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   'check-org.mjs');
 const agent = (id, reportsTo, manages) => ({ id, reportsTo, manages });
+import { checkApprovals } from './lib/approvals.mjs';
+
 const ORG = {
   agents: [agent('boss', null, ['worker']), agent('worker', 'boss', [])],
   stages: [{ id: 'onboarding' }], supportStages: [{ id: 'planning' }],
@@ -107,7 +109,7 @@ function approvalsFor(arts, org) {
     matters[a.signOff].artifacts.push(a.id);
   }
   const up = (id) => org.agents.find((g) => g.id === id)?.reportsTo ?? null;
-  return { maxReturns: 2, maxConsults: 2, matters,
+  return { matters,
     escalation: Object.fromEntries(Object.keys(matters)
       .map((k) => [k, up(k)])),
     noApproval: arts.filter((a) => !a.signOff).map((a) => a.id) };
@@ -179,6 +181,14 @@ test('unknown producer fails', () => {
 
 test('unknown signOff fails', () => {
   fails((s) => { s.arts[0].signOff = 'ghost'; }, 'signOff: "ghost"');
+});
+
+test('5dg: approvals may hold no cap or second number of rounds', () => {
+  const none = { matters: {} };
+  assert.deepEqual(checkApprovals(none, [], { agents: [] }), []);
+  const two = checkApprovals({ ...none, maxReturns: 2, maxConsults: 2 },
+    [], { agents: [] });
+  assert.equal(two.length, 2, two.join());
 });
 
 test('null signOff passes', () => {
