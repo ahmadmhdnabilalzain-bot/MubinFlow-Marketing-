@@ -5,8 +5,9 @@ Verified: 2026-12-10
 ## When to use
 
 Use when a page, ad landing, form, email or banner exists to get one
-action, and the layout is a lever on that action. The PPC Specialist runs
-tests of ads and their landing pages; the `measurement` pack holds the
+action, and the layout is a lever on that action. We run no split test on a
+website. The PPC Specialist may compare two ads, each leading to its own page:
+that is an ad test, sold under paid ads. The `measurement` pack holds the
 statistics. This file is the designer's half: layouts that give a test
 something to test, and how to read the evidence before redrawing. Ads and
 variations: `variations.md`.

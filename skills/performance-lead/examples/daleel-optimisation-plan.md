@@ -148,7 +148,7 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
   about AED 31 each.
 - Changing: we are trimming Abu Dhabi spend for ten days because
   technicians are 94 per cent booked.
-- Need: the Al Ain diary and a review message confirmed by 2026-08-27.
+- Need: the Al Ain diary confirmed by 2026-08-27.
 
 ## Open items
 

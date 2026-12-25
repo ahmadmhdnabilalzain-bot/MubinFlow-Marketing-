@@ -99,7 +99,6 @@ One block per word or phrase:
 | `graphic-designer` | Set names, digits, marks as written | YYYY-MM-DD |
 | `social-media-manager` | Register, tags, replies, handles | YYYY-MM-DD |
 | `creative-director` | Hold it as the Arabic rule | YYYY-MM-DD |
-| `cro-specialist` | Address form and page forms | YYYY-MM-DD |
 | `ppc-specialist` | Ad text and prices as written | YYYY-MM-DD |
 | `film-editor` | Captions, voice register, stress | YYYY-MM-DD |
 | `generation-specialist` | Arabic in prompts as allowed | YYYY-MM-DD |

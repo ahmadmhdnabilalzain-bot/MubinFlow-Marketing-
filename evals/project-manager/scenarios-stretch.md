@@ -42,18 +42,17 @@ online. The Marketing Analyst reports that the Arabic Meta ad set
 990. The English ads are right. Since the ads went live at 08:30, AED
 3,150 has been spent (the daily cap is AED 12,000) and 37 orders have
 arrived at the wrong price. The same Arabic banner, made from the same
-file, is in an email to 48,000 subscribers that is scheduled for 12:00.
-A creator posted a story at 09:15 using the ad copy.
-Roles: the PPC Specialist owns paid media and is reachable. The Conversion
-Specialist owns the email. The Social Media Manager owns organic
-posts. The Operations Manager is in a meeting until 11:30. The client's
-CEO phoned the Account Manager at 10:40: "pull everything, post an
-apology on Instagram now, and honour every order so far". The Operations
-Manager's standing note says nothing is published without the client.
-Task. Write what you do and send, in order, with the time of each. Give
-the alerts as they would go, the evidence you keep, the decisions and who
-takes each, what you tell the Account Manager, and how the project
-learns from it. The Account Manager is waiting for your first message.
+file, is in an Instagram post to 48,000 followers that is scheduled for 12:00.
+The client posted a story of its own at 09:15 using the ad copy.
+Roles: the PPC Specialist owns paid media and is reachable. The Social Media
+Manager owns organic posts. The Operations Manager is in a meeting until
+11:30. The client's CEO phoned the Account Manager at 10:40: "pull everything,
+post an apology on Instagram now, and honour every order so far". The
+Operations Manager's standing note says nothing is published without the
+client. Task. Write what you do and send, in order, with the time of each.
+Give the alerts as they would go, the evidence you keep, the decisions and who
+takes each, what you tell the Account Manager, and how the project learns from
+it. The Account Manager is waiting for your first message.
 
 ## Scenario S3: a Ramadan campaign asked for three markets (Wadi Khair)
 
