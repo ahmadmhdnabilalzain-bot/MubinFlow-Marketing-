@@ -32,7 +32,7 @@
     "client's signed sheet in English and Arabic: logo set (svg,",
     "pdf, png; English, Arabic, bilingual, stacked; colour, one",
     "colour, reversed, black), icons, brand guide, cards,",
-    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "letterheads, deck, signatures, vcards, NFC record,",
     "QR, four stamps."
    ],
    "gap": [
@@ -265,7 +265,7 @@
     "client's signed sheet in English and Arabic: logo set (svg,",
     "pdf, png; English, Arabic, bilingual, stacked; colour, one",
     "colour, reversed, black), icons, brand guide, cards,",
-    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "letterheads, deck, signatures, vcards, NFC record,",
     "QR, four stamps."
    ],
    "gap": [
@@ -502,7 +502,7 @@
     "client's signed sheet in English and Arabic: logo set (svg,",
     "pdf, png; English, Arabic, bilingual, stacked; colour, one",
     "colour, reversed, black), icons, brand guide, cards,",
-    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "letterheads, deck, signatures, vcards, NFC record,",
     "QR, four stamps."
    ],
    "gap": [
@@ -1139,8 +1139,8 @@
     "client's signed sheet in English and Arabic: logo set (svg,",
     "pdf, png; English, Arabic, bilingual, stacked; colour, one",
     "colour, reversed, black), icons, brand guide, cards,",
-    "letterheads, profile, deck, signatures, vcards, NFC record,",
-    "QR, four stamps. Plus a bilingual company profile."
+    "letterheads, deck, signatures, vcards, NFC record,",
+    "QR, four stamps."
    ],
    "gap": [
     "Studios sell strategy, naming, packaging and spatial design;",
@@ -1339,8 +1339,8 @@
     "client's signed sheet in English and Arabic: logo set (svg,",
     "pdf, png; English, Arabic, bilingual, stacked; colour, one",
     "colour, reversed, black), icons, brand guide, cards,",
-    "letterheads, profile, deck, signatures, vcards, NFC record,",
-    "QR, four stamps. Plus a bilingual company profile."
+    "letterheads, deck, signatures, vcards, NFC record,",
+    "QR, four stamps."
    ],
    "gap": [
     "Studios sell strategy, naming, packaging and spatial design;",
@@ -1544,8 +1544,8 @@
     "client's signed sheet in English and Arabic: logo set (svg,",
     "pdf, png; English, Arabic, bilingual, stacked; colour, one",
     "colour, reversed, black), icons, brand guide, cards,",
-    "letterheads, profile, deck, signatures, vcards, NFC record,",
-    "QR, four stamps. Plus a bilingual company profile."
+    "letterheads, deck, signatures, vcards, NFC record,",
+    "QR, four stamps."
    ],
    "gap": [
     "Studios sell strategy, naming, packaging and spatial design;",
@@ -1746,8 +1746,8 @@
     "client's signed sheet in English and Arabic: logo set (svg,",
     "pdf, png; English, Arabic, bilingual, stacked; colour, one",
     "colour, reversed, black), icons, brand guide, cards,",
-    "letterheads, profile, deck, signatures, vcards, NFC record,",
-    "QR, four stamps. Plus a bilingual company profile."
+    "letterheads, deck, signatures, vcards, NFC record,",
+    "QR, four stamps."
    ],
    "gap": [
     "Studios sell strategy, naming, packaging and spatial design;",
@@ -1956,37 +1956,6 @@
    "test": "packages/brand-kit/tests/mockups.test.ts"
   },
   {
-   "id": "logo.skyne.com.cap-packaging",
-   "rival": "skyne.com",
-   "aspect": "capability",
-   "theirBest": {
-    "url": "https://skyne.com",
-    "what": [
-     "Packaging and label design beside the identity."
-    ],
-    "evidence": [
-     "Study data read 2026-12-17, re-audited 2026-12-21 in",
-     "docs/plan/parity/other-services.md. org/brand-rivals.json",
-     "skyne.com delivers: packaging design."
-    ]
-   },
-   "ours": [
-    "The logo service makes none (4wy)."
-   ],
-   "gap": [
-    "Not ours: packaging design is a separate service."
-   ],
-   "unit": "owner:by-design",
-   "status": "exception",
-   "exception": {
-    "ledger": "4wy",
-    "kind": "logo-scope",
-    "why": [
-     "Packaging design is a separate service we do not offer (4wy)."
-    ]
-   }
-  },
-  {
    "id": "logo.skyne.com.cap-naming",
    "rival": "skyne.com",
    "aspect": "capability",
@@ -2016,35 +1985,6 @@
      "Naming and strategy is a separate service we do not offer (4wy)."
     ]
    }
-  },
-  {
-   "id": "logo.marrow.red.cap-signage",
-   "rival": "marrow.red",
-   "aspect": "capability",
-   "theirBest": {
-    "url": "https://marrow.red",
-    "what": [
-     "Spatial design: signage and branded environments."
-    ],
-    "evidence": [
-     "Study data read 2026-12-17, re-audited 2026-12-21 in",
-     "docs/plan/parity/other-services.md. org/brand-rivals.json",
-     "marrow.red delivers: spatial design."
-    ]
-   },
-   "ours": [
-    "packages/brand-kit src/signage.ts writes four scaled",
-    "vector flats (fascia, a-frame, door vinyl, van side) in the",
-    "kit's signage/ folder, real size noted, clear space kept;",
-    "test packages/brand-kit/tests/signage.test.ts."
-   ],
-   "gap": [
-    "None for signage artwork. Interiors (L32) stay a",
-    "scope call for the owner."
-   ],
-   "unit": "parity-logo-signage",
-   "status": "closed-with-proof",
-   "proof": "docs/verification/parity-logo-signage.txt"
   },
   {
    "id": "logo.hihello.com.cap-wallet-pass",

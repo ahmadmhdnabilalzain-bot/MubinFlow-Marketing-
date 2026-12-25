@@ -25,8 +25,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isIsoDate = (v) => typeof v === 'string' && ISO_DATE.test(v)
   && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
 /** The only exceptions to 4sn (4so). */
-export const EXCEPTIONS = ['domains-hosting', 'outside-uae',
-  'ugc-shoots'];
+export const EXCEPTIONS = ['domains-hosting', 'outside-uae'];
 /** The owner's later exception (4ti): no Figma, ChatGPT or similar
  * assistant app or plug-in, and no connection to them. */
 export const EXCEPTIONS_4TI = ['figma-chatgpt-apps'];

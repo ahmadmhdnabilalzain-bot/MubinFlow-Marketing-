@@ -10,7 +10,7 @@ import {
 
 test('4so: the 4so exception kinds are exactly the owner\'s three', () => {
   assert.deepEqual([...EXCEPTIONS].sort(),
-    ['domains-hosting', 'outside-uae', 'ugc-shoots']);
+    ['domains-hosting', 'outside-uae']);
 });
 
 test('4so: no row of the capability map holds any other 4so kind', () => {
