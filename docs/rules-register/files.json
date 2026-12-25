@@ -21202,6 +21202,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-examples.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// example is never copied and never lowers our own floor ",
+    "(4nt). ⏎ // a value stays on its own line and can never ",
+    "close the data fence"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-expert-decides.ts",
    "rules": 1,
    "kinds": "all",
@@ -27059,7 +27075,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/audit-reach.test.ts",
-    "packages/host-prod/tests/talk-share-p.test.ts"
+    "packages/host-prod/tests/client-examples.test.ts"
    ]
   },
   {
