@@ -4,6 +4,8 @@
 // kept. Stubbed model: nothing is spent.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { openingForDesign } from './lib/interaction-build.mjs';
@@ -69,3 +71,28 @@ test('the design carries the plan and a refused plan stops it',
       'website-design']({ ...ctx, order: { ...ctx.order } });
     assert.deepEqual(made, refusal);
   });
+
+test('R8: the writer answers the opening and the director confirms before '
+  + 'the design is prompted', async (t) => {
+  const { ctx, dir } = scratch(t);
+  const wordmark = path.join(dir, 'wm.png');
+  fs.writeFileSync(wordmark, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
+  const tasks = [];
+  const ask = stepAsk(async (r) => {
+    tasks.push(r.task);
+    const text = r.task.startsWith('The writer says')
+      ? '{"settled":true,"words":"yes"}' : 'I light the pressed frame.';
+    return { text, costUsd: 0, model: 'claude-sonnet-5-6' };
+  });
+  await makersFor({ live: true, read, premake: openGate(), ask, wordmark,
+    loop: config(false), jobsRoot: dir, interaction: async () => planned,
+    lookFor: async () => ({ note: '', costUsd: 0 }),
+    image: async () => ({ png: Buffer.from([0x89, 0x50, 0x4e, 0x47]),
+      costUsd: 0 }) })['website-design']({ ...ctx }).catch(() => {});
+  const [talk] = JSON.parse(fs.readFileSync(path.join(dir, 'docs',
+    'opening-talks.json'), 'utf8'));
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.asker, 'creative-director');
+  assert.ok(tasks.some((x) => /confirmed \(data[\s\S]*I light the pressed/
+    .test(x)), 'the confirmed words are not in the prompt task');
+});

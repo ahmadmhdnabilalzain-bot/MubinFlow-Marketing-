@@ -679,6 +679,18 @@
    ]
   },
   {
+   "id": "opening-note",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "generation-specialist",
+   "confirm": "the director reads how the writer uses the opening",
+   "sites": [
+    "tools/lib/opening-talk.mjs"
+   ]
+  },
+  {
    "id": "interaction-score",
    "road": "tools",
    "gate": "tools",
