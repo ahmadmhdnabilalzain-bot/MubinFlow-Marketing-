@@ -185,7 +185,7 @@ async function run(t, talk) {
   t.next = null;
   try {
     await settle(list, { ...spec(t, talk, list), save });
-    if (list[0].stands === false) cleared(list[0]);
+    cleared(list[0]);
   } finally { running.delete(key); }
   return t.next;
 }
