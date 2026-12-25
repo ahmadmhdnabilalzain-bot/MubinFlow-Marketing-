@@ -724,7 +724,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 275596
+   "bytes": 275642
   },
   "pictures-and-video/studies": {
    "files": 840,
@@ -736,15 +736,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 256606
+   "bytes": 256652
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 204712
+   "bytes": 204758
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 217204
+   "bytes": 217250
   },
   "website/review-bar": {
    "files": 275,
@@ -772,11 +772,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 233275
+   "bytes": 233321
   },
   "pictures-and-video/rules": {
    "files": 27,
-   "bytes": 197467
+   "bytes": 197513
   },
   "website/taste": {
    "files": 91,
@@ -11694,9 +11694,9 @@
     "product-policy-4.md": [
      "The product policy map, part 4",
      "Message customers or rivals unreleased",
-     "09c295d582fe359c",
+     "50ebda6e67480025",
      "rules",
-     8240
+     8286
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",

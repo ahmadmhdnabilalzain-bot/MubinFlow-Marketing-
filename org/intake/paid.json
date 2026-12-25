@@ -10,7 +10,7 @@
  ],
  "service": "paid",
  "name": {
-  "en": "Paid media"
+  "en": "Paid ads management"
  },
  "needs": {
   "site": false,

@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 375 KB | 96114 |
-| review | 231 KB | 59202 |
-| plan | 190 KB | 48589 |
-| study | 507 KB | 129743 |
-| all | 185 KB | 47343 |
+| make | 375 KB | 96125 |
+| review | 231 KB | 59213 |
+| plan | 190 KB | 48601 |
+| study | 507 KB | 129755 |
+| all | 185 KB | 47354 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 290806 | 72702 |
+| stable door prefix (cached) | 290852 | 72713 |
 | pack list after it | 429 | 107 |
 
 By size, 91.4 per cent of a call is the stable prefix, which a warm call reads

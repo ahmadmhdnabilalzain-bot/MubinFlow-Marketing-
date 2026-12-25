@@ -34,7 +34,7 @@
   "services": [
     {
       "id": "social-content-scheduling",
-      "name": "Social media content and scheduling",
+      "name": "Social media content creation",
       "ledger": ["5di", "4ry", "4re", "4qp", "4rz", "4ul", "4un"],
       "overrides": ["4gl"],
       "note": [

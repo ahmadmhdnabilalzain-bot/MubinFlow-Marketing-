@@ -52,6 +52,40 @@ export function offeredProblems({ chats, prices, packages, intakes }) {
     ...extra('intakes', intakes)];
 }
 
+/** The catalogue row each chat sells. */
+const ROW_OF_CHAT = { website: 'website', logo: 'logo-identity',
+  'social-content': 'organic-social', 'seo-geo': 'search-optimisation',
+  'social-campaigns': 'paid' };
+
+const CHAT_OF_PACKAGE = {
+  'social-content-scheduling': 'social-content',
+  'paid-ads-management': 'social-campaigns' };
+
+/** Why the catalogue's services are not five, under one name each. A row
+ * with a `kind` is a part of a service, or always in scope: not counted. */
+export function nameProblems(catalogue, { chats, packages }) {
+  const sold = (catalogue.services ?? []).filter((s) => !s.kind);
+  const out = sold.length === 5 ? []
+    : [`${sold.length} rows are services, not five`];
+  for (const chat of chats.services) {
+    const row = sold.find((s) => s.id === ROW_OF_CHAT[chat.id]);
+    // website and logo keep their route's pinned name (LEDGER 4dz)
+    const name = (catalogue.routes ?? [])
+      .find((r) => r.id === chat.id)?.name ?? chat.name.en;
+    if (row?.name !== name) {
+      out.push(`${ROW_OF_CHAT[chat.id]} is named "${row?.name}", `
+        + `not "${name}"`);
+    }
+  }
+  for (const p of packages.services ?? []) {
+    const chat = chats.services.find((c) => c.id === CHAT_OF_PACKAGE[p.id]);
+    if (p.name !== chat?.name.en) {
+      out.push(`package service is named "${p.name}"`);
+    }
+  }
+  return out;
+}
+
 const words = (...alternatives) => new RegExp(alternatives.join('|'), 'i');
 const COUNT_RULE = 'a count of services other than five';
 const LOGO_PACKS = /^skills\/(business-kit|logo-designer)\//;

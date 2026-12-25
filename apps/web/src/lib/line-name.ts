@@ -20,7 +20,8 @@ export function lineName(description: string): LineName {
     return { kind: "boosting" };
   }
   if (description === "SEO and GEO"
-    || description === "SEO, GEO, AEO, AIO and SXO") {
+    || description === "SEO, GEO, AEO, AIO and SXO"
+    || description === "SEO, GEO and related services") {
     return { kind: "seo-geo" };
   }
   if (description.startsWith("Study of your business")) {

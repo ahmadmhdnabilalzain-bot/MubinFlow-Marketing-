@@ -4,6 +4,7 @@
     {
       "id": "always",
       "name": "Always in scope",
+      "kind": "always",
       "available": true,
       "artifacts": [
         "client-brief",
@@ -56,7 +57,7 @@
     },
     {
       "id": "organic-social",
-      "name": "Organic social",
+      "name": "Social media content creation",
       "available": true,
       "artifacts": [
         "content-calendar",
@@ -68,7 +69,7 @@
     },
     {
       "id": "paid",
-      "name": "Paid media",
+      "name": "Paid ads management",
       "available": true,
       "artifacts": [
         "assessment-paid",
@@ -82,6 +83,7 @@
     {
       "id": "paid-social",
       "name": "Paid social",
+      "kind": "part",
       "available": true,
       "partOf": "paid",
       "artifacts": []
@@ -89,13 +91,14 @@
     {
       "id": "paid-search",
       "name": "Paid search",
+      "kind": "part",
       "available": true,
       "partOf": "paid",
       "artifacts": []
     },
     {
       "id": "search-optimisation",
-      "name": "SEO, GEO, AEO, AIO and SXO",
+      "name": "SEO, GEO and related services",
       "description": [
         [
           "SEO: Ranking in Google search results."
@@ -128,6 +131,7 @@
     {
       "id": "search-keywords",
       "name": "Search keywords",
+      "kind": "part",
       "available": true,
       "inScopeWhenAny": [
         "search-optimisation",
@@ -139,7 +143,7 @@
     },
     {
       "id": "website",
-      "name": "Website",
+      "name": "Website Design & Build",
       "available": true,
       "artifacts": [
         "assessment-website",
@@ -163,7 +167,7 @@
     },
     {
       "id": "logo-identity",
-      "name": "Logo and identity",
+      "name": "Logo & Brand Identity",
       "available": true,
       "artifacts": [
         "logo-brief",

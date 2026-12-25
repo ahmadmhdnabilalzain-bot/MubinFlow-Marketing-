@@ -10,7 +10,7 @@
  ],
  "service": "paid-social",
  "name": {
-  "en": "Paid social"
+  "en": "Paid ads management"
  },
  "needs": {
   "site": false,

@@ -14509,6 +14509,20 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/intake-website.json",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "\"Which tools must the site connect to: WhatsApp, booking, ",
+    "\", ⏎ \"Where must form enquiries arrive (which email, ",
+    "WhatsApp \","
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/web-section-claims.test.mjs"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/logo-guide.json",
    "rules": 9,
    "kinds": "logo-and-identity",
@@ -14567,7 +14581,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 34,
+   "rules": 35,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15310,7 +15324,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-website.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, \", ⏎ ",
@@ -15696,15 +15710,17 @@
   },
   {
    "id": "org/intake/website.json",
-   "rules": 1,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\","
+    "\"Is anything not ready yet that we must not talk about?\", ",
+    "⏎ \"Which tools must the site connect to: WhatsApp, ",
+    "booking,\","
    ],
    "check": "code",
    "evidence": [
-    "tools/enquiry-ways.test.mjs",
-    "tools/practice-gate.test.mjs"
+    "tools/practice-gate.test.mjs",
+    "tools/web-exports.test.mjs"
    ]
   },
   {
@@ -26958,8 +26974,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/audit-reach.test.ts",
-    "packages/host-prod/tests/search-pack.test.ts"
+    "packages/host-prod/tests/audit-reach.test.ts"
    ]
   },
   {
