@@ -2,8 +2,9 @@
 // an item in the fixed price table sells at its fixed AED price (4hj,
 // 4ho, 4hs, 4hz, read from org/prices.json; scheduling is inside the
 // content packages, 4ul, and the ads service is quoted, 4un, 4uo);
-// anything else is refused with `no-price`, for the owner to set. Cost is still worked out, to
-// show the margin and flag a cost above half the price (4hj, 4ho),
+// anything else is refused with `no-price`, for the owner to set. Cost is
+// still worked out, to show the margin and flag a cost above half the
+// price (4hj, 4ho),
 // never to set a price. One piece is made once and resized per platform,
 // each resize at its own cost (4df). Third-party costs are separate
 // lines at cost. Figures are computed here from records, never taken
@@ -109,7 +110,8 @@ const tooLarge = (): Refused => marketingRefuse("too-large",
 
 /** The fixed price of an item in fils. An item not in the table (what
  * the agency does not sell among them), or whose price is not set yet,
- * is refused `no-price`: nothing is guessed (4ml). Only a practice order takes an unset price, as 0 (5ca). */
+ * is refused `no-price`: nothing is guessed (4ml). Only a practice order
+ * takes an unset price, as 0 (5ca). */
 export function marketingFixedPriceFils(item: string, practice = false):
   { ok: true; fils: number } | Refused {
   const fixed = (MARKETING_FIXED_PRICES as Record<string, number>)[item];

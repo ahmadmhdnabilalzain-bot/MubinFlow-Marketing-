@@ -365,21 +365,19 @@ export function marketingNextSteps(
   have: readonly MarketingHaveDoc[],
   facts: MarketingNextFacts,
 ): MarketingNextAnswer {
-  const { live, retired } = sorted(have);
-  const h = marketingParse(z.array(Doc), live);
-  const sold = soldScope(facts);
-  const f = marketingParse(Facts, sold.facts);
-  if (!h.ok || !f.ok) {
-    return marketingRefuse("invalid-input", "The next-steps input is not "
-      + "valid.");
-  }
+  const invalid = () => marketingRefuse("invalid-input" as const,
+    "The next-steps input is not valid.");
   try {
+    const { live, retired } = sorted(have);
+    const sold = soldScope(facts);
+    const h = marketingParse(z.array(Doc), live);
+    const f = marketingParse(Facts, sold.facts);
+    if (!h.ok || !f.ok) return invalid();
     const r = assemble(h.data, f.data);
     return r.ok ? { ...r, blocked: [...r.blocked, ...retired,
       ...sold.gone] } : r;
   } catch {
-    return marketingRefuse("invalid-input", "The next-steps input is not "
-      + "valid.");
+    return invalid();
   }
 }
 
