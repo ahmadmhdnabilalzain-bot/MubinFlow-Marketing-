@@ -20,6 +20,24 @@ export function takeUp(kept, s) {
   if (had?.from !== s.from) return;
   s.draft = { ...s.draft, text: had.text };
   s.talks = readKept(fileOf(kept, s, 'talks'), s.talks);
+  return true;
+}
+
+/** How a draft comes into a round. One that brings a ruled talk a side has
+ * not confirmed, filed or on its record, is neither read nor written: only
+ * the missing yes is asked. `done`: 'held' without it, 'stood' where the
+ * ruling lets the draft stand. */
+export async function opening(o, s) {
+  // a ruling already had on a draft that is not the filed one is old news
+  s.old = new Set(takeUp(o.kept, s) ? [] : s.talks
+    .filter((t) => t.state === 'confirmed').map((t) => t.id));
+  const waited = s.talks.filter((t) => t.ruler && t.state !== 'confirmed');
+  if (!waited.length) return;
+  await finishTalk(o, s);
+  const ids = new Set(waited.map((t) => t.id));
+  if (s.talks.some((t) => ids.has(t.id) && t.state !== 'confirmed')) {
+    s.done = 'held';
+  } else if (letStand(s)) s.done = 'stood';
 }
 
 export function file(kept, s) {
@@ -30,19 +48,22 @@ export function file(kept, s) {
 
 /** A ruled talk a side has not confirmed is finished: before the round
  * redoes anything, and after it. The helper files and removes its held row,
- * in `rows` (the job's folder). Still without the word, it stays open and
- * the draft stays blocked. Only a filed run has a talk of its own. */
+ * in `rows` (the job's folder); a round that files nothing has no row to
+ * file. Still without the word, it stays open and the draft stays blocked. */
 export async function finishTalk(o, s) {
-  if (!o.kept) return;
+  const dir = o.rows ?? o.kept;
   try {
     await unfinished({ talks: s.talks, save: o.save,
-      order: o.job ?? path.basename(o.rows ?? o.kept),
+      order: o.job ?? (dir ? path.basename(dir) : 'unfiled'),
       matter: `rule-read-${s.draft.id}`, of: () => true,
-      dir: o.rows ?? o.kept, ...ruleSeats(o) });
+      ...(dir ? { dir } : { on: {} }), ...ruleSeats(o) });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
   }
 }
 
 /** The manager ruled that the draft stands as it is. */
-export const letStand = (s) => s.talks.at(-1)?.stands === true;
+export const letStand = (s) => {
+  const last = s.talks.at(-1);
+  return last?.stands === true && !s.old?.has(last.id);
+};

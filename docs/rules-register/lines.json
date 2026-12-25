@@ -32130,7 +32130,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/prompt-set.test.mjs"
+    "tools/prompt-set.test.mjs",
+    "tools/rule-kept.test.mjs"
    ]
   },
   {
