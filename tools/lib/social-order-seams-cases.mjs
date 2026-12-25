@@ -31,6 +31,7 @@ function run({ failFirst }) {
     revise: async (_b, p) => p };
   const seams = socialSeams({ arabicGate: standInArabic, pictures,
   agents, base, platform: 'instagram',
+    talkAsk: async (i) => ({ words: `stand-in ${i.seat}: ${i.kind}` }),
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ languages: ['en', 'ar'],
     business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',

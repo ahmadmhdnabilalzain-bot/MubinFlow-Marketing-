@@ -35,7 +35,7 @@ async function setup(folder, fakes, say) {
       pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => fakes.film, describe: fakes.describe,
       arabicGate: standInArabic, catalogue: 'CATALOGUE',
-      designer: fakes.designer } });
+      designer: fakes.designer, talkAsk: fakes.talkAsk } });
   return { ...run, tick: () => { now += MINUTE; return run.tick(); } };
 }
 
