@@ -8,6 +8,7 @@
   "app-delivery": [
    "order delivery and close refused while a talk is not confirmed"
   ],
+  "floor-write": "the guidelines are not written while a talk is open",
   "tools": "step record not done and order not delivered while a talk is open"
  },
  "channels": [
@@ -76,20 +77,30 @@
    "sites": [
     "packages/marketing/src/marketing/services/council-round.ts"
    ]},
-  {"id": "floor-guide", "road": "app", "gate": "app-delivery", "built": false,
-   "opener": "the creative director", "answerer": "the checking seat",
-   "confirm": "the checker confirms the revised guidelines",
+  {"id": "floor-guide", "road": "app", "gate": "floor-write", "built": true,
+   "opener": "the checking seat that refuses", "answerer":
+   "the creative director",
+   "confirm": "the checker passes the revision; ruled after three",
    "sites": [
     "packages/marketing/src/marketing/services/floor-guide.ts",
+    "packages/marketing/src/marketing/services/floor-guide-talks.ts",
     "packages/runner/src/floor-seats.ts"
-   ]},
-  {"id": "team-queue", "road": "app", "gate": "app-delivery", "built": false,
-   "opener": "the agent that raised a matter", "answerer": "the senior seat",
-   "confirm": "the raiser confirms the decision",
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/floor-guide-talks.ts",
+    "name": "marketingTalkConfirm"
+   }},
+  {"id": "team-queue", "road": "app", "gate": "app-delivery", "built": true,
+   "opener": "the seat whose matter it is", "answerer": "the senior seat",
+   "confirm": "that seat confirms the decision; ruled after three",
    "sites": [
     "packages/host-prod/src/team-decide.ts",
-    "packages/host-prod/src/team-decide-step.ts"
-   ]},
+    "packages/host-prod/src/team-decide-step.ts",
+    "packages/host-prod/src/team-talk.ts",
+    "packages/marketing/src/marketing/services/talks-d.ts"
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/talks-d.ts",
+    "name": "marketingTalkConfirm"
+   }},
   {"id": "loop-review", "road": "tools", "gate": "tools", "built": false,
    "opener": "the Opus reviewer of the loop", "answerer": "the maker",
    "confirm": "the reviewer reads the adjusted text: settled or still open",

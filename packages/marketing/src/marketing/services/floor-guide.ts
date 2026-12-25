@@ -231,10 +231,14 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     draft = talks.apply(draft);
     r.refused = pruned.refused.filter((v) => talks.refusedOpen(v.id));
   } catch (e) {
-    r.problems.push(`the checker gave no usable verdicts: ${String(e)}`);
+    r.problems.push(`the check gave no usable answer: ${String(e)}`);
     return { next: "held", why: r.problems.at(-1) as string };
   }
-  if (r.refused.length === 0 && talks.open().length === 0) {
+  if (r.refused.length === 0) {
+    // nothing left to answer, so a talk still open cannot be moved
+    if (talks.open().length > 0) {
+      return { next: "held", why: "a talk is open with nothing refused" };
+    }
     const left = codeProblems(draft, study);
     return left.length === 0 ? { next: "accepted", draft }
       : { next: "held", why: `the rulings leave: ${left.slice(0, 3)
