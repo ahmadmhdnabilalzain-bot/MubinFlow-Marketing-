@@ -210,7 +210,7 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
   if (!held) return open ? refuse([`make-talk: ${open}`]) : made;
   const why = `make-ruled: ${artifact} is held: ${held.to} has not met `
     + `the ruling on talk ${held.id}${failed ? ` (${failed})` : ''}`;
-  rowOn(order, { order: order.jobNumber, matter: held.id, seat: held.to,
+  rowOn(order, { order: base.job, matter: held.id, seat: held.to,
     why });
   waits(order, fileName, deps, artifact, why);
   return refuse([why]);
