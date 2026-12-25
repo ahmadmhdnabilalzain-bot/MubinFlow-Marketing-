@@ -84,8 +84,9 @@ describe("a no to the gate's ruling", () => {
       '{"stands":false,"words":"Cut the line."}']);
     const d = deps(Array.from({ length: 4 }, () => failing("a")),
       { talks, ruler });
-    d.writer = seat("writer", "sonnet", [rewrite("a", FIXED)]);
-    const ask = d.writer.ask;
+    const writer = seat("writer", "sonnet", [rewrite("a", FIXED)]);
+    d.writer = writer;
+    const ask = writer.ask;
     let no = true;
     d.writer.ask = async (task) => {
       if (no && task.startsWith("The ruling on the text")) {
@@ -98,12 +99,14 @@ describe("a no to the gate's ruling", () => {
     // two on the first version, one on the version sent back
     expect(ruler.asked).toHaveLength(3);
     expect(ruler.asked[1]).toContain("The line still reads badly.");
-    const t = (await talks.get("t:editor"))!;
+    // it went back once, in the writer's words: the first ruling is
+    // acted on, and the one on the new version is owed
+    expect(marketingTalkDue((await talks.get("t:editor"))!)).toBe(false);
+    const t = (await talks.get("t:editor:2"))!;
     expect(t.state).toBe("confirmed");
-    // it went back once, in the writer's words; the last ruling is owed
     expect(t.stands).toBe(false);
     expect(marketingTalkDue(t)).toBe(true);
-    expect(d.writer.asked.some((x) =>
+    expect(writer.asked.some((x) =>
       x.includes("creative director has ruled"))).toBe(true);
   });
 });

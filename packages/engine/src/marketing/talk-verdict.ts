@@ -228,6 +228,27 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   return t;
 }
 
+/** Every talk a pair had over one matter, oldest first: a confirmed
+ * talk is kept, and what comes after it is the next one. */
+export async function marketingTalkLine(shelf: MarketingTalkShelf,
+  base: string): Promise<MarketingTalk[]> {
+  const line: MarketingTalk[] = [];
+  let t = await shelf.get(base);
+  while (t !== undefined) {
+    line.push(t);
+    t = await shelf.get(`${base}:${line.length + 1}`);
+  }
+  return line;
+}
+
+/** The id the next verdict over that matter is written under. */
+export function marketingTalkNextId(line: readonly MarketingTalk[],
+  base: string): string {
+  const last = line.at(-1);
+  if (last === undefined) return base;
+  return last.state === "confirmed" ? `${base}:${line.length + 1}` : last.id;
+}
+
 /** Why talks still hold the work, or null. */
 export function marketingTalkHeld(talks: readonly (MarketingTalk
   | undefined)[]): string | null {

@@ -179,7 +179,7 @@ export async function marketingArabicApproved(
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;
   const approved = held === undefined;
-  const all = await talks.all();
+  const all = await talks.kept();
   const record: MarketingArabicRecord = { version: 1,
     subject: input.subject, textHash: marketingArabicTextHash(lines),
     lines, ...(input.known?.length ? { known: input.known.join("|") } : {}),

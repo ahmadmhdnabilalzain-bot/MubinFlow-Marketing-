@@ -8,7 +8,8 @@
 // in its own words with the new version. Code files no act.
 import {
   marketingTalkActed, marketingTalkDue,
-  marketingTalkForced, marketingTalkHeld, marketingTalkMended,
+  marketingTalkForced, marketingTalkHeld, marketingTalkLine,
+  marketingTalkMended, marketingTalkNextId,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -47,8 +48,8 @@ export class PanelTalks {
 
   async all(): Promise<MarketingTalk[]> {
     const got = await Promise.all(READING.map((r) =>
-      this.shelf.get(this.id(r))));
-    return got.filter((t): t is MarketingTalk => t !== undefined);
+      marketingTalkLine(this.shelf, this.id(r))));
+    return got.flat();
   }
 
   async held(): Promise<string | null> {
@@ -74,8 +75,9 @@ export class PanelTalks {
   async read(final: ReadingRecord[], drift: boolean, o: { writer: boolean;
     at: string }) {
     for (const r of READING) {
-      const id = this.id(r);
-      const was = await this.shelf.get(id);
+      const line = await marketingTalkLine(this.shelf, this.id(r));
+      const id = marketingTalkNextId(line, this.id(r));
+      const was = line.at(-1);
       // with no writer there is no one to answer: none is opened, and
       // one already ended is not opened again
       if (!o.writer && (was === undefined || was.state === "confirmed")) {
@@ -103,7 +105,9 @@ export class PanelTalks {
         (x) => this.shelf.put(x));
       await this.shelf.put(up);
       if (up.state !== "confirmed" || up.stands !== true) continue;
-      for (const r of READING) if (this.id(r) === up.id) lifted.add(r);
+      for (const r of READING) {
+        if (up.id.startsWith(this.id(r))) lifted.add(r);
+      }
     }
     return lifted;
   }

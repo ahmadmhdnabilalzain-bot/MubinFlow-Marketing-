@@ -6,7 +6,9 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingArabicApproved, type MarketingApprovalDeps }
   from "../src/approve";
-import { marketingArabicRecordProblems } from "../src/record";
+import {
+  MarketingArabicRecord, marketingArabicRecordProblems,
+} from "../src/record";
 import { CLEAN, failing, LINES, PASS, rewrite, seat } from "./kit";
 
 // a record keeps its times in UTC
@@ -17,7 +19,8 @@ const ruled = (stands: boolean) =>
   JSON.stringify({ stands, words: stands ? "It reads well enough."
     : "Say it in plain words." });
 const fails = Array.from({ length: 4 }, () => failing("a"));
-function deps(stands: boolean, more: Partial<MarketingApprovalDeps> = {}) {
+function deps(stands: boolean,
+  more: Pick<Partial<MarketingApprovalDeps>, "runTools"> = {}) {
   return { editor: seat("arabic-editor", "sonnet", fails),
     second: seat("second", "opus", [PASS]),
     writer: seat("writer", "sonnet", [rewrite("a", FIXED)]),
@@ -63,6 +66,19 @@ describe("a ruling that the text does not stand", () => {
       expect(t.turns!.at(-1)).toMatchObject({ kind: "answer",
         by: "copywriter" });
     });
+  it("keeps the ruled talk when the reader refuses again", async () => {
+    const d = deps(false);
+    d.editor = seat("arabic-editor", "sonnet", [...fails, failing("a")]);
+    const r = await run(d);
+    expect(r.approved).toBe(false);
+    const first = (await d.talks.get("t:editor"))!;
+    expect(first.turns!.map((x) => x.kind)).toContain("ruling");
+    expect(marketingTalkDue(first)).toBe(false);
+    expect((await d.talks.get("t:editor:2"))?.state).toBe("confirmed");
+    expect(r.record.talks!.map((t) => t.id))
+      .toEqual(["t:editor", "t:editor:2"]);
+    expect(MarketingArabicRecord.safeParse(r.record).error).toBeUndefined();
+  });
   it("holds it, the act still owed, where the writer says nothing",
     async () => {
       const d = deps(false);

@@ -8,7 +8,7 @@
 // words with the new version. Code files no act.
 import {
   marketingTalkActed, marketingTalkDue, marketingTalkForced,
-  marketingTalkHeld,
+  marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
   marketingTalkMemory, marketingTalkMended,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkRuling, type MarketingTalkShelf,
@@ -35,8 +35,15 @@ export class ArabicTalks {
 
   async all(): Promise<MarketingTalk[]> {
     const got = await Promise.all((["editor", "second"] as const).map((r) =>
-      this.shelf.get(this.id(r))));
-    return got.filter((t): t is MarketingTalk => t !== undefined);
+      marketingTalkLine(this.shelf, this.id(r))));
+    return got.flat();
+  }
+
+  /** What the record keeps: each reader's last two talks. */
+  async kept(): Promise<MarketingTalk[]> {
+    const got = await Promise.all((["editor", "second"] as const).map((r) =>
+      marketingTalkLine(this.shelf, this.id(r))));
+    return got.flatMap((line) => line.slice(-2));
   }
 
   async held(): Promise<string | null> {
@@ -66,8 +73,9 @@ export class ArabicTalks {
 
   /** One reader's verdict on the text it was shown, in its words. */
   async verdict(role: ArabicRole, open: string | null, words: string) {
-    const id = this.id(role);
-    const t = marketingTalkVerdict(await this.shelf.get(id), {
+    const line = await marketingTalkLine(this.shelf, this.id(role));
+    const id = marketingTalkNextId(line, this.id(role));
+    const t = marketingTalkVerdict(line.at(-1), {
       id, client: "mubinflow-arabic", channel: "arabic-approve",
       opener: READER, answerer: WRITER, open, words, at: this.now() });
     if (t) await this.shelf.put(t);
@@ -83,7 +91,7 @@ export class ArabicTalks {
     if (ruler === undefined) return lifted;
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
-      const role = t.id.endsWith(":second") ? "second" : "editor";
+      const role = t.id.startsWith(this.id("second")) ? "second" : "editor";
       const up = await marketingTalkUp(marketingTalkForced(t), {
         rule: async (u) => rulingOf(await ruler.ask(
           `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`)),
