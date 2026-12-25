@@ -6,15 +6,14 @@
 // form asks today (a Meta goal with no destination) is not carried: the
 // client is asked to fill it.
 import {
-  adsBudgetRefusal, adsGoalRefusal, adsNeedsRefusal, adsOffRefusal,
+  adsBudgetRefusal, adsGoalRefusal, adsMediaRefusal, adsNeedsRefusal,
+  adsOffRefusal,
   type MarketingAdsForm,
 } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { adsDoorsOf } from "./ads-doors";
 import { clientAssets } from "./ads-assets";
 import { adsFormStore } from "./ads-form";
-import { fileShape } from "./ads-shape";
-import { snapUnfit } from "./ads-zernio-parts";
 
 export const ADS_SERVICE = "paid-social";
 
@@ -38,17 +37,6 @@ export const adsBuildable = async (h: ProdHost):
 Promise<ReadonlySet<string>> =>
   new Set(Object.keys((await adsDoorsOf(h)).ports.writers));
 
-/** A Snapchat file the client already gave that Snapchat would not
- * take. With none yet, the form has told them what to bring. */
-async function givenUnfit(h: ProdHost, client: string):
-Promise<string | undefined> {
-  const media = await clientAssets(h).media(client, "snapchat");
-  const why = media && await snapUnfit({ shape: fileShape(h) }, client,
-    media);
-  return why ? `${why}. Send an upright 9:16 file, or untick Snapchat`
-    : undefined;
-}
-
 /** The sign-up flow's two hooks for the ads service. */
 export function adsFormGate(h: ProdHost) {
   const forms = adsFormStore(h.db, h.time.iso);
@@ -64,7 +52,7 @@ export function adsFormGate(h: ProdHost) {
         ?? adsNeedsRefusal(on, f.accounts)
         ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
         ?? adsOffRefusal(on, await adsBuildable(h))
-        ?? (on.includes("snapchat") ? givenUnfit(h, client) : undefined);
+        ?? adsMediaRefusal(on, await clientAssets(h).files(client));
     },
     opened: async (client: string, o: Opened): Promise<void> => {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;

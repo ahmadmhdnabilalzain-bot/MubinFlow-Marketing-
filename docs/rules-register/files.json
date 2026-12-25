@@ -15603,7 +15603,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 30,
+   "rules": 34,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -27706,21 +27706,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/ads-assets.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// media only: a licence scan or a document is never an ad ",
-    "⏎ // a Reddit film needs a thumbnail, which we do not hold"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/ads-doors.ts",
    "rules": 9,
    "kinds": "all",
@@ -27811,17 +27796,15 @@
   },
   {
    "id": "packages/host-prod/src/ads-zernio-parts.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "* film needs a thumbnail, which we do not hold: pictures ",
-    "only. */ ⏎ * is never turned into another. Leads need the ",
-    "client's instant form;"
+    "* is never turned into another. Leads need the client's ",
+    "instant form;"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-goal-table.test.ts",
-    "packages/host-prod/tests/ads-needs-host.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
@@ -27836,7 +27819,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-goal-table.test.ts",
-    "packages/host-prod/tests/ads-needs-host.test.ts"
+    "packages/host-prod/tests/ads-new-writers.test.ts"
    ]
   },
   {

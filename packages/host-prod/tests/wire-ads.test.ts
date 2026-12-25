@@ -12,6 +12,7 @@ import { keptProfile } from "../src/ads-accounts";
 import { adsMaker, creativesFrom } from "../src/ads-maker";
 import { pgRecords } from "../src/kv";
 import { hostServices } from "../src";
+import { giveAdFiles } from "./ads-files-kit";
 import { CLIENT, freshDb, host } from "./kit";
 import { signBrief } from "./social-world";
 
@@ -54,6 +55,7 @@ async function world() {
     if (!c.ok) throw new Error(c.message);
     return c;
   };
+  await giveAdFiles(h, CLIENT);
   return { h, s, choose, forms: adsFormStore(h.db, h.time.iso) };
 }
 
@@ -197,7 +199,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
     const shown = await ads.ports.preview.show(CLIENT, c.order.id, PLAN);
     expect(shown.creatives).toEqual([{ id: "cr-meta", platform: "meta",
       text: { en: "Fresh bread, baked at dawn in Dubai",
-        ar: "خبز طازج يُخبز كل فجر في دبي" } }]);
+        ar: "خبز طازج يُخبز كل فجر في دبي" },
+      media: expect.objectContaining({ kind: "image" }) }]);
     expect(seen[0]).toMatch(/Business: .*\nSector: /);
     expect(seen[0]).toContain("Goal of the ads: enquiries");
     const rec = pgRecords(w.h.db, w.h.time.iso);
