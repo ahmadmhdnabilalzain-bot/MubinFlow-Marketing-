@@ -3,6 +3,8 @@
 // that carries it reads each one: settled, or what is still wrong.
 import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
+import { askerCheck } from './talk-seat.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const OPENER = 'copywriter';
@@ -16,6 +18,9 @@ const ASK = 'You asked the Arabic editor for edits to a UAE business\'s '
   + 'whether it does what was asked and means what it should.';
 const AGAIN = 'The writer is not content with your edit of a filed Arabic '
   + 'legal sentence. Change only what the rule allows: ';
+const CHECK = 'The manager ruled on an edit of a filed Arabic legal '
+  + 'sentence you asked for. Say whether the new sentence does what was '
+  + 'ruled. Answer one JSON object {"settled":true|false,"words"}.';
 const ALLOWED = {
   language: 'verb and pronoun endings, to address the plural.',
   'not-live': 'take out the words for what is not offered; add none but '
@@ -36,6 +41,30 @@ async function redone(ctx, f, c, { words, turn }, check) {
   return to;
 }
 
+/** The writer who asked takes the ruled sentence, or it is no new work. */
+function taken(ctx, f, t, to) {
+  return askerCheck(t, async (task) => {
+    const said = await sayAs(ctx, f, { role: OPENER,
+      step: 'talk-legal-check', system: CHECK, task }, ['words']);
+    return JSON.stringify(said);
+  }, { to });
+}
+
+/** A ruled edit: the editor's new sentence, taken by the writer. The
+ * same one, or a refused one, is no new work. */
+function onRuling(ctx, f, c, id, check) {
+  let made;
+  const now = () => made
+    ?? lastAnswer(talksOf(ctx).find((t) => t.id === id));
+  return onNewWork(now, async (order, t) => {
+    const to = await redone(ctx, f, { ...c, to: now() },
+      { words: order, turn: t.turns.length }, check);
+    if (to === now() || !await taken(ctx, f, t, to)) return undefined;
+    made = to;
+    return to;
+  });
+}
+
 /** Each Arabic change as the writer confirmed it. `check(change, to)`
  * is the rule the sentence is held to. */
 export async function confirmEdits(ctx, f, changes, check) {
@@ -45,7 +74,8 @@ export async function confirmEdits(ctx, f, changes, check) {
   const ids = new Set(rows.map((r) => r.id).filter(Boolean));
   // the whole of each talk's settings: one taken up again may wait for
   // the ruling or for what the ruling asks
-  const moves = (c) => ({ save: ctx.save, ...managerOf(ctx, f),
+  const moves = (c, id) => ({ save: ctx.save, ...managerOf(ctx, f),
+    act: onRuling(ctx, f, c, id, check),
     again: (words, now) => redone(ctx, f, { ...c, to: lastAnswer(now) },
       { words, turn: now.turns.length }, check) });
   // every talk is opened first, so one call reads them all
@@ -55,7 +85,7 @@ export async function confirmEdits(ctx, f, changes, check) {
     const t = await settle(talks, { id, channel: 'site-legal',
       opener: OPENER, answerer: ANSWERER, event: 'answerer',
       about: `Proposed edit of the ${c.page} legal text. Filed: ${c.from}`,
-      answer: c.to, read: async () => null, ...moves(c) });
+      answer: c.to, read: async () => null, ...moves(c, id) });
     if (t.state !== 'confirmed') waiting.add(t.id);
   }
   const ask = readerOf(ctx, f, { system: ASK, step: 'talk-legal-read' },
@@ -66,7 +96,7 @@ export async function confirmEdits(ctx, f, changes, check) {
       out.push(c);
       continue;
     }
-    const t = await settle(talks, { id, read: ask, ...moves(c) });
+    const t = await settle(talks, { id, read: ask, ...moves(c, id) });
     const open = talkProblems([t]);
     if (open.length) throw new Error(`legal edit: ${open.join('; ')}`);
     out.push({ ...c, to: lastAnswer(t) });

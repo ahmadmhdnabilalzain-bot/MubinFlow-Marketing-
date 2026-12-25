@@ -9,7 +9,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
-import { against, AGREED, UNREAD } from './talk-ruling.mjs';
+import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
 import { LATER, settle, TALK_CHARS } from './talks.mjs';
 
 // the host's refusal names them; the real-host test ties the two
@@ -37,7 +37,7 @@ async function sourceOf(w, at) {
 }
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
-async function say(ctx, role, step, task) {
+export async function say(ctx, role, step, task) {
   if (ctx.seat) return ctx.seat({ step, role, task });
   const { seatCall } = await import('./hand-over.mjs');
   const { orderAsk } = await import('./order-context.mjs');
@@ -103,34 +103,49 @@ function idFor(talks, source, agent, doubt) {
 async function onOrder(ctx, agent, source, words) {
   const talks = ctx.order.talks ??= [];
   if (talks.some((t) => t.id === handOver(source, agent))) return;
-  await settle(talks, { id: handOver(source, agent), channel: 'hand-over',
+  return settle(talks, { id: handOver(source, agent), channel: 'hand-over',
     opener: agent, answerer: source.maker, save: ctx.save, event: 'opener',
     about: `${source.at} was handed to ${agent}.`,
     read: async () => ({ settled: true, words }),
     again: async () => LATER });
 }
 
+/** What the talk has said so far, as a seat reads it. */
+const heard = (source, t) => `${source.at}\n${source.text}\n\n${
+  t.turns.map((x) => `${x.by}: ${x.text}`).join('\n')}`;
+
 /** The maker's answer to a doubt, in its own words, and whether it
- * agrees; three askings at most. */
-async function answerOf(ctx, source, told) {
+ * agrees; three askings at most, undefined where none could be read. */
+async function answerOf(ctx, source, t) {
   for (let n = 0; n < ASKINGS; n += 1) {
     const text = await say(ctx, source.maker, 'used-answer', 'A colleague '
-      + `questions your document.\n\n${told}\n\nAnswer one JSON object: `
-      + '{"wrong":true|false (true: the point is right and your document '
-      + 'must be corrected),"words":"your answer"}.');
+      + `questions your document.\n\n${heard(source, t)}\n\nAnswer one `
+      + 'JSON object: {"wrong":true|false (true: the point is right and '
+      + 'your document must be corrected),"words":"your answer"}.');
     let got;
     try { got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null'); }
     catch { got = null; }
     const words = String(got?.words ?? '').trim();
     if (typeof got?.wrong === 'boolean' && words) {
-      return got.wrong ? `${source.maker}${AGREED}${words}` : words;
+      return { wrong: got.wrong, words };
     }
   }
-  return `${source.maker}${UNREAD} in ${ASKINGS} askings`;
 }
 
-const blocks = (answer) => String(answer).includes(AGREED)
-  || String(answer).includes(UNREAD);
+/** The maker's turn: its own words. What code makes of its answer is an
+ * event beside them, and nothing more is asked of it after that. */
+async function makerSays(ctx, source, t) {
+  if (disowned(t)) return LATER;
+  const got = await answerOf(ctx, source, t);
+  const fact = !got ? `${source.maker}${UNREAD} in ${ASKINGS} askings`
+    : got.wrong && `${source.maker}${AGREED}${got.words}`;
+  if (fact) {
+    t.turns.push({ by: t.to, kind: 'event', text: fact,
+      at: new Date().toISOString() });
+    await ctx.save?.();
+  }
+  return got?.words ?? LATER;
+}
 
 /** The producer's own dispute on a source, still to be ended. */
 const openDoubt = (talks, source, agent) => {
@@ -143,21 +158,19 @@ const openDoubt = (talks, source, agent) => {
  * (three rounds, then the manager): `{ words }`, the producer's last, or
  * `{ why }` the source may not be built on. */
 async function talked(ctx, agent, source, doubt) {
-  const told = `${source.at}\n${source.text}`;
-  const turns = (t) => t.turns.map((x) => `${x.by}: ${x.text}`).join('\n');
   const talks = ctx.order.talks ??= [];
   const talk = await settle(talks, {
     id: idFor(talks, source, agent, doubt),
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save,
-    again: (_q, t) => answerOf(ctx, source, `${told}\n\n${turns(t)}`),
-    read: async (t) => (blocks(t.answer) ? LATER
+    again: (_q, now) => makerSays(ctx, source, now),
+    read: async (t) => (disowned(t) ? LATER
       : verdictOf(await say(ctx, agent, 'used-read',
-        `${told}\n\n${turns(t)}\n\nAnswer one JSON object: {"settled":`
+        `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
         + 'true|false,"words":"one line: what you now take from it, or '
         + 'what is still wrong"}.'))),
-    // no new version is filed on this road: a ruling against it stops
-    act: null,
+    // a ruling waits for the source's writer (site-ruled.mjs)
+    act: async () => LATER,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
       task)) });
   const [why] = against([talk], source.at);
