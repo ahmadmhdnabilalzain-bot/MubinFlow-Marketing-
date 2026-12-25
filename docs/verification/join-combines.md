@@ -209,3 +209,5 @@ asked thrice and holds after one try.
   readings before the ruling use the same ask and are not checks.
 - clean-lab: a yes leaves no talks file; every talk kind asserted; its
   duplicate site-used skip row and stale option row dropped.
+- reader b67c3b2744: its one composer (the contract function) replaces
+  the gate composer; the dropped-stage guard now checks the real files.

@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  handleCallback, marketingPayAsk, marketingPriceOf, marketingPriceTableOf,
-  MARKETING_PRICE_TABLE, loadPriceTable,
+  createFlow, handleCallback, marketingPayAsk, marketingPriceOf,
+  marketingPriceTableOf,
+  MARKETING_PRICE_TABLE, loadPriceTable, storeListMissing, storeTiers,
 } from "../src";
-import { payByEvent, signedUp, world } from "./kit";
+import { PERIOD, payByEvent, signedUp, supplier, world } from "./kit";
+import { giveList } from "./list-kit";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +27,28 @@ describe("4re: payment is asked only on a full intake list", () => {
       expect(r).toMatchObject({ ok: false, code: "list-not-complete" });
       expect(w.pay.pending.size).toBe(0);
     });
+  it("refuses while the brief is not confirmed", async () => {
+    const w = world({ prices: PRICES });
+    const { client } = await signedUp(w);
+    const flow = createFlow({ book: w.book, proof: w.proof.port,
+      pay: w.pay.port, supplier, texts: w.texts, now: w.now,
+      tiers: storeTiers(w.host.ports.store, w.now), prices: PRICES,
+      studyFee: async () => null,
+      listMissing: storeListMissing(w.host.ports.store) });
+    const o = await flow.choose(client, "standard",
+      { start: "2027-03-01", days: PERIOD.days }, "website");
+    if (!o.ok) throw new Error(o.message);
+    const give = (yes: boolean) => giveList(w.host.ports.store, client,
+      o.order.id, "website", [], [], yes);
+    await give(false);
+    const r = await flow.pay(client, o.order.id,
+      { success: "https://x.test/ok", cancel: "https://x.test/no" });
+    expect(r).toMatchObject({ ok: false, code: "list-not-complete" });
+    expect((r as { message: string }).message).toContain("confirmation");
+    expect(w.pay.pending.size).toBe(0);
+    await give(true);
+    expect(await flow.payState(client, o.order.id)).toEqual({ ok: true });
+  });
   it("asks once the list is full, for the full price at once",
     async () => {
       const w = world({ prices: PRICES });

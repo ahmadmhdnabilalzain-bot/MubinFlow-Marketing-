@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
-import { composeSet, intakeSet, requiredFields, signedIntakeProblems }
+import { intakeSet, requiredFields, signedIntakeProblems }
   from './lib/intake-gate.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
 
@@ -42,9 +42,17 @@ test('a signed intake lacking any shared required answer is refused',
     }
   });
 
-test('a stage only a shared file has is refused, never dropped', () => {
-  const files = { own: { with: ['other'], stages: [{ id: 'a',
-    questions: [] }] }, other: { stages: [{ id: 'b',
-    questions: [{ id: 'q', field: 'q', required: true }] }] } };
-  assert.throws(() => composeSet('own', (n) => files[n]), /stage "b"/);
-});
+test('every stage a shared file uses is in each service that takes it',
+  () => {
+    // the composer keeps a service's own stages: a line in any other
+    // would be dropped without a word
+    for (const service of SERVICES) {
+      const own = raw(service).stages.map((s) => s.id);
+      for (const name of (raw(service).with ?? []).flatMap((n) => (n
+        === 'every' ? ['every-company', 'every-order'] : [n]))) {
+        for (const stage of raw(name).stages) {
+          assert.ok(own.includes(stage.id), `${service}: "${stage.id}"`);
+        }
+      }
+    }
+  });

@@ -230,8 +230,8 @@ test('the order opened from a signed intake keeps the client\'s sites '
 
 test('a permit is required only of the sectors the set names', () => {
   const set = intakeSet('website');
-  // the trade licence is required of every client (5dq)
-  assert.ok(requiredFields(set, 'software').includes('licence'));
+  assert.ok(requiredFields(set, 'software').includes('licence'),
+    'every company gives its licence');
   assert.ok(!requiredFields(set, 'software').includes('permits'));
   assert.ok(requiredFields(set, 'health').includes('permits'));
   const s = signedFor('website', { sector: 'software' });

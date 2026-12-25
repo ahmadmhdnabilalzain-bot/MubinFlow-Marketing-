@@ -9,13 +9,14 @@ const HASH = "a".repeat(64);
 
 export async function giveList(store: MarketingStore, client: string,
   order: string, service: string, without: string[] = [],
-  unsaid: string[] = []) {
+  unsaid: string[] = [], yes = true) {
   const st: any = { client, order, service, status: "confirmed",
     scenario: null, turns: [], floor: {}, benchmarks: [],
     directionPicked: "plain", brief: {}, briefVersion: 1, uploads: [],
     assetsMissing: { copy: false, photos: false, logo: false },
     deliverables: { list: ["x"], sha256: HASH, confirmedSha256: HASH,
-      confirmedAt: AT }, study: null, ready: true, confirmedAt: AT,
+      confirmedAt: AT }, study: null, ready: true,
+    ...(yes ? { confirmedAt: AT } : {}),
     startedAt: AT };
   for (const f of marketingIntakeOpen(st)) {
     if (!RECORDS.includes(f) && !without.includes(f)) {
