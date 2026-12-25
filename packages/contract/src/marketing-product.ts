@@ -145,7 +145,6 @@ export const MARKETING_SERVICES = [
     available: true,
     artifacts: [
       "assessment-website",
-      "landing-page-build",
       "qa-report",
       "cro-audit",
       "website-brief",
