@@ -27,7 +27,8 @@ const ports = (verdicts: ("approved" | "returned")[] = ["approved"]):
 SearchPorts => ({
   audit: async (step) => { seen.push(step); return F[step] ?? []; },
   approve: async (_s, seat): Promise<Approval> => ({ seat,
-    verdict: verdicts.shift() ?? "approved", at: "", notes: [] }),
+    verdict: verdicts[0] ?? "approved", at: "",
+    notes: verdicts.shift() === "returned" ? ["Mend the title."] : [] }),
   store: async () => undefined,
   report: async () => "report made",
 });
