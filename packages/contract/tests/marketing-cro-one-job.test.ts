@@ -56,8 +56,7 @@ describe("the conversion specialist", () => {
   });
   it("has no section of its own in the optimisation plan", () => {
     const body = contract.MARKETING_REGISTRY["optimisation-plan"].schema;
-    expect(JSON.stringify(body.shape.body.shape.actionsBySpecialist.shape
-      .entries ?? Object.keys(body.shape.body.shape.actionsBySpecialist
-      .shape))).not.toContain(SEAT);
+    expect(Object.keys(body.shape.body.shape.actionsBySpecialist.shape))
+      .not.toContain(SEAT);
   });
 });
