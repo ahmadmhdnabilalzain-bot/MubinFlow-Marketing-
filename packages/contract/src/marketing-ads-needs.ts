@@ -5,34 +5,61 @@
 /** The most days one plan is spread over. */
 export const ADS_PLAN_DAYS = 30;
 
-/** The least a day each takes, in dirhams. Snapchat asks 5 in the ad
- * account's currency; LinkedIn asks 10 US dollars (AED 3.6725 each). */
-export const ADS_MIN_DAILY_AED: Readonly<Record<string, number>> = {
-  linkedin: 37, snapchat: 5 };
+const page = (p: string) => `docs.zernio.com/platforms/${p}`;
 
-export type AdsNeed = { platform: "snapchat" | "linkedin" | "reddit";
-  field: string; kind: "uuid" | "page" | "yes"; ask: string;
-  help: string };
+/** The least a day each takes, in dirhams, where its page states one
+ * (read 2026-12-25). Snapchat asks 5 in the ad account's currency;
+ * LinkedIn asks 10 US dollars and TikTok 20 (AED 3.6725 each). The
+ * pages for Meta, X, Reddit and Google state none. */
+export const ADS_MINIMUMS: Readonly<Record<string,
+  { aed: number; source: string }>> = {
+  tiktok: { aed: 74, source: page("tiktok-ads/create-ads") },
+  linkedin: { aed: 37, source: page("linkedin-ads/create-ads") },
+  snapchat: { aed: 5, source: page("snapchat-ads/create-ads") } };
+
+export type AdsNeed = { platform: "meta" | "tiktok" | "snapchat"
+  | "linkedin" | "x" | "reddit"; field: string;
+  kind: "uuid" | "page" | "yes"; ask: string; help: string;
+  source: string };
 
 export const ADS_NEEDS: readonly AdsNeed[] = [
+  { platform: "meta", field: "meta-page", kind: "yes",
+    ask: "Do you have a Facebook Page for your business that you manage?",
+    help: "Ads run as your Page: create one in Facebook first. Instagram "
+      + "ads also need your Instagram professional account linked to it.",
+    source: page("meta-ads") },
+  { platform: "tiktok", field: "tiktok-identity", kind: "yes",
+    ask: "Is your TikTok account added in TikTok Ads Manager as an "
+      + "identity?",
+    help: "In TikTok Ads Manager, add your business's TikTok account as "
+      + "an identity.", source: page("tiktok-ads/create-ads") },
   { platform: "snapchat", field: "snapchat-profile", kind: "uuid",
     ask: "Your Snapchat Public Profile ID",
     help: "In Snapchat Business Manager, open Public Profiles, choose "
-      + "your profile and copy its ID." },
+      + "your profile and copy its ID.",
+    source: page("snapchat-ads/create-ads") },
   { platform: "linkedin", field: "linkedin-page", kind: "page",
     ask: "Your LinkedIn Company Page ID",
     help: "Open your Company Page as its administrator: the number in "
-      + "the page's address is its ID." },
+      + "the page's address is its ID.",
+    source: page("linkedin-ads/create-ads") },
   { platform: "linkedin", field: "linkedin-admin", kind: "yes",
-    ask: "Are you an administrator of that Company Page?",
-    help: "If not, ask an administrator of the Page to add you as one." },
+    ask: "Are you an administrator or sponsored content poster of that "
+      + "Company Page?",
+    help: "If not, ask an administrator of the Page to give you one of "
+      + "these roles.", source: page("linkedin-ads/create-ads") },
+  { platform: "x", field: "x-payment", kind: "yes",
+    ask: "Does your X Ads account have a payment method?",
+    help: "In X Ads, add a payment method.",
+    source: page("x-ads/create-ads") },
   { platform: "reddit", field: "reddit-pixel", kind: "yes",
     ask: "Does your Reddit ad account have a pixel?",
     help: "In Reddit Ads Manager, open Events Manager and create a "
-      + "pixel." },
+      + "pixel.", source: page("reddit-ads/create-ads") },
   { platform: "reddit", field: "reddit-profile", kind: "yes",
     ask: "Does your Reddit ad account have a profile to post from?",
-    help: "In Reddit Ads Manager, add a profile." },
+    help: "In Reddit Ads Manager, add a profile.",
+    source: page("reddit-ads/create-ads") },
 ];
 
 const SHAPE: Record<AdsNeed["kind"], RegExp> = {
@@ -72,7 +99,7 @@ export function adsBudgetRefusal(monthlyAed: number,
   ticked: readonly string[]): string | undefined {
   const daily = Math.floor(Math.floor(monthlyAed / ticked.length)
     / ADS_PLAN_DAYS);
-  const min = (p: string) => ADS_MIN_DAILY_AED[p] ?? 0;
+  const min = (p: string) => ADS_MINIMUMS[p]?.aed ?? 0;
   const p = [...ticked].sort((a, b) => min(b) - min(a))[0];
   if (!p || daily >= min(p)) return undefined;
   return `${named(p)} needs at least AED ${min(p)} a day. Your budget `
