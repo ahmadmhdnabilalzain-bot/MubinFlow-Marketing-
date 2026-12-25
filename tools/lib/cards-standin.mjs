@@ -210,6 +210,9 @@ function standInRead(task) {
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  if (q.channel === 'cards-drop') {
+    return { costUsd: 0, model, text: 'Answered for this set.' };
+  }
   // a correction: the stand-in writer hands the card back as it was
   if (MEND.test(q.task)) return { costUsd: 0, model, text: JSON.stringify({
     card: JSON.parse(q.task.slice(q.task.indexOf('{'), q.task.indexOf(

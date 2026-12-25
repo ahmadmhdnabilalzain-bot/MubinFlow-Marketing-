@@ -5,6 +5,7 @@
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { talkProblems } from './talks.mjs';
+import { answerDrops, RANKER, READER } from './cards-drop-talk.mjs';
 import { cardsForOrder } from './concept-card-lines.mjs';
 import { meaningRead } from './card-meaning.mjs';
 import { reviewRanked, seatOf, sendTwinsBack } from './cards-review.mjs';
@@ -56,7 +57,7 @@ export function preflight(order, models) {
     headline: 'x'.repeat(60), lead: 'x'.repeat(150),
     look: 'x'.repeat(200), motion: 'x'.repeat(100),
     sectorPattern: 'x'.repeat(100) }));
-  const fresh = sized('reader (text)', models.sonnet, 'creative-director',
+  const fresh = sized('reader (text)', models.sonnet, 'quality-reviewer',
     STEP_SELECT, FRESH_SYSTEM, freshTask(stub.map((c) => ({ id: c.id,
       headline: c.headline, message: c.lead,
       heroTreatment: c.firstScreen, layout: [] }))));
@@ -95,6 +96,15 @@ function turnedOf(rec, round) {
       faults: x.faults }));
   return [...lost, ...round.seats.filter((s) => s.error)
     .map((s) => ({ lens: s.lens, headline: '', faults: [s.error] }))];
+}
+
+/** The writers of this round's dropped cards answer their droppers. */
+function talkDrops(rec, round, d) {
+  const fresh = new Set(round.cards.map((c) => c.id));
+  const now = (list) => list.filter((x) => fresh.has(x.id));
+  return answerDrops([[READER, now(rec.readerDropped)],
+    [RANKER, now(rec.judgeDropped)]], rec.rounds, d, seatOf(d.models),
+  rec.talks ??= []);
 }
 
 /** The whole run. Resolves with the record to file: { status: 'ready' |
@@ -138,6 +148,7 @@ export async function runCards(order, d) {
     rec.judgeDropped.push(...whole(ch.below, cards));
     rec.costUsd += ch.costUsd;
     turned = turnedOf(rec, r);
+    await talkDrops(rec, r, d);
   }
   // draft, review, adjust, score again: only that reaches a picture
   ch = { ...ch, ranked: await reviewRanked(order, ch.ranked, sheet, d,
