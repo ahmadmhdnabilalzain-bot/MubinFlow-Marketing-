@@ -1,4 +1,5 @@
-// Which of W-POOL's six services a rule bears on (LEDGER 4tt to 4tv):
+// Which of W-POOL's subjects (the five services' and the shared craft)
+// a rule bears on (LEDGER 4tt to 4tv):
 // `kinds` on every register row. Several allowed; all six when it binds
 // every service. Pure: a path or a row's tags in, a list of kinds out.
 export const SERVICES = ['website', 'logo-and-identity', 'social-content',

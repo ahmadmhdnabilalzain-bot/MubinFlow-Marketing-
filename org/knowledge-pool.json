@@ -660,19 +660,19 @@
  "segments": {
   "website/studies": {
    "files": 2635,
-   "bytes": 14797184
+   "bytes": 14797173
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10663414
+   "bytes": 10663403
   },
   "social-content/studies": {
    "files": 2371,
-   "bytes": 12247080
+   "bytes": 12247069
   },
   "social-campaigns/studies": {
    "files": 2466,
-   "bytes": 12746424
+   "bytes": 12746413
   },
   "website/craft": {
    "files": 1600,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 838,
-   "bytes": 4897094
+   "bytes": 4897083
   },
   "seo-geo/studies": {
    "files": 710,
-   "bytes": 4057676
+   "bytes": 4057665
   },
   "social-content/rules": {
    "files": 33,
@@ -807,9 +807,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "b48c1d7105f2603f",
+   "b3c9a5875aef0190",
    "rules",
-   319255
+   319252
   ],
   "docs": {
    "benchmarks": {
@@ -10897,7 +10897,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "086bf7e8bf033084",
+     "b7644d02a6cd7583",
      "order-steps",
      32900
     ]
@@ -11300,9 +11300,9 @@
     "s3-schedulers.md": [
      "Scout: scheduling platforms (round 4)",
      "Since ruled: the product publishes through Zern...",
-     "467d4c1bae1bafe3",
+     "76278ddc0909958a",
      "studies",
-     7938
+     7927
     ],
     "s3-sound.md": [
      "S3 F7b: the sound engine, what was built and wh...",

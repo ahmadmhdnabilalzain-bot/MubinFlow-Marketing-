@@ -17,7 +17,7 @@ const questions = loadQuestions();
 const meta = (o) => metaOf({ pack: 'p', rel: 'x.md', services: ['website'],
   segment: 'craft', ...o });
 
-test('the question set: 120 or more, six services, three kinds', () => {
+test('the question set: 120 or more, every subject, three kinds', () => {
   assert.ok(questions.length >= 120);
   const by = (k) => questions.reduce((m, q) => ({ ...m, [q[k]]:
     (m[q[k]] ?? 0) + 1 }), {});

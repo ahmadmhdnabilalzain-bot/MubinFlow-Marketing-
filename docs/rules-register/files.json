@@ -14495,6 +14495,36 @@
    ]
   },
   {
+   "id": "org/client-arabic/held.json",
+   "rules": 36,
+   "kinds": "all",
+   "words": [
+    "\"store: group, then key. English only, never Arabic ",
+    "letters.\" ⏎ \"The least your budget must give each ",
+    "platform: TikTok \","
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/brand-kit/tests/guide.test.ts",
+    "packages/contract/tests/marketing-client-arabic.test.ts"
+   ]
+  },
+  {
+   "id": "org/client-arabic/held.json",
+   "rules": 36,
+   "kinds": "all",
+   "words": [
+    "\"store: group, then key. English only, never Arabic ",
+    "letters.\" ⏎ \"The least your budget must give each ",
+    "platform: TikTok \","
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/brand-kit/tests/guide.test.ts",
+    "packages/contract/tests/marketing-client-arabic.test.ts"
+   ]
+  },
+  {
    "id": "org/client-arabic/lines.ts",
    "rules": 2,
    "kinds": "all",
@@ -26106,7 +26136,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-door.test.ts",
-    "packages/host-prod/tests/ads-film.test.ts"
+    "packages/host-prod/tests/ads-eight.test.ts"
    ]
   },
   {
@@ -26246,8 +26276,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-files-kit.ts",
-    "packages/host-prod/tests/client-profile.test.ts"
+    "packages/host-prod/tests/ads-eight.test.ts",
+    "packages/host-prod/tests/ads-files-kit.ts"
    ]
   },
   {
@@ -41840,7 +41870,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-forecast.test.ts",
+    "packages/worker-service/tests/ads-plan-mail.test.ts"
    ]
   },
   {
@@ -41911,8 +41942,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-store-english.test.ts",
-    "packages/worker-service/tests/platform-names.test.ts"
+    "packages/worker-service/tests/ads-plan-mail.test.ts",
+    "packages/worker-service/tests/ads-store-english.test.ts"
    ]
   },
   {

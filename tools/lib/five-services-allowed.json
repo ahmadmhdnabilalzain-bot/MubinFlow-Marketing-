@@ -75,9 +75,290 @@
   "rubric":
    "the rubric key of the recommendation document",
   "logouse":
-   "where the client will use the logo, asked"
+   "where the client will use the logo, asked",
+  "theirs":
+   "a client's or a studied business's own services, not what we sell",
+  "subset":
+   "some of the five, or of a test's own, not a count of what we sell",
+  "otherkind":
+   "a service of another kind: an API, a code module, a platform",
+  "nosixth":
+   "says that a sixth service is refused or needs the owner"
  },
  "files": {
+  "docs/ledger/rules-in-force.md": [
+   ["record",
+    "- 4dz: Names of the three services (owner, 2026-12-11) | - **Owner",
+    "'s words**:"]
+  ],
+  "docs/ledger/readings/part-06.md": [
+   ["record","### 4dz. Names of the three services (owner, 2026-12-11)"]
+  ],
+  "docs/briefs/w-services-only-five.md": [
+   ["record","sixth service returns, begins only on the lead's word."]
+  ],
+  "docs/briefs/w-merge-soc.md": [
+   ["subset","is two services (4un: content creation and scheduling; paid ads"]
+  ],
+  "docs/briefs/w-gaps-plan.md": [
+   ["subset",
+    "two services: content and scheduling; paid ads campaign management",
+    " on"]
+  ],
+  "docs/briefs/w-e2e.md": [
+   ["subset",
+    "anything used by two services) you may read but not change: report"]
+  ],
+  "docs/briefs/s3-m6-m7-m8.md": [
+   ["subset","Three services in `packages/marketing`, each proved on"]
+  ],
+  "docs/briefs/s3-m5-meter-billing.md": [
+   ["subset","Two services in `packages/marketing` that handle the client's"]
+  ],
+  "docs/briefs/s3-m3-m4.md": [
+   ["subset",
+    "Two services in `packages/marketing` that stand between an agent's"]
+  ],
+  "docs/briefs/p5-worker-service.md": [
+   ["subset","lapses. Prove with tests: two services on one host never run"]
+  ],
+  "docs/briefs/lead-notes.md": [
+   ["subset",
+    "of the picture and film model guides in four services; copied, and",
+    " the"]
+  ],
+  "docs/briefs/fix-pool-generated.md": [
+   ["subset",
+    "these files to three services. Soon skills/web-blocks/ (generated ",
+    "by"],
+   ["subset",
+    "4. Tests: a changed family catalogue is recorded with three servic",
+    "es;"]
+  ],
+  "docs/briefs/fix-pack-text.md": [
+   ["subset",
+    "Owner rulings on scope: 4un, 4uo (social is two services: content ",
+    "and"]
+  ],
+  "docs/briefs/attachments/ci-red-1224.txt": [
+   ["record",
+    "not ok 545 - six services, 10 to 15 cases each, every one sittable"]
+  ],
+  "tools/socpack-4un.test.mjs": [
+   ["subset",
+    "// Social is two services (LEDGER 4un, 4uo): the packs must not sa",
+    "y the"]
+  ],
+  "tools/services.test.mjs": [
+   ["subset","test('an artifact in two services fails', () => {"]
+  ],
+  "tools/rules-u01.test.mjs": [
+   ["subset",
+    "// the shared rule was trimmed to fit: same two services, shorter ",
+    "words"]
+  ],
+  "tools/pool-ingest-generated.test.mjs": [
+   ["subset",
+    "/** A planted git root at its baseline, the catalogue given to 3 s",
+    "ervices. */"],
+   ["subset",
+    "test(\"a changed family catalogue is recorded with three services\","]
+  ],
+  "tools/lib/socpack-4un.mjs": [
+   ["subset",
+    "// Social is two services (LEDGER 4uk, 4ul, 4um, 4un, 4uo): (1) co",
+    "ntent"]
+  ],
+  "tools/lib/ledger-fixture.mjs": [
+   ["subset",
+    "// scope file, a knowledge map of two services and, as asked, the"]
+  ],
+  "tools/knowledge-pool.test.mjs": [
+   ["subset",
+    "test(\"a read-back carries the website rules; two services both\", (",
+    ") => {"]
+  ],
+  "tools/brief-coverage.test.mjs": [
+   ["theirs","headline: 'Four services, one plan.',"],
+   ["theirs",
+    "pagePicture: { prompt: 'The four services in a row.' }, ...change ",
+    "});"]
+  ],
+  "skills/web-developer/frameworks/brand-and-art-direction.md": [
+   ["theirs",
+    "weights per script, about 110 KB. The icon brief lists nine servic",
+    "es,"]
+  ],
+  "skills/taste/library/websites/made-good.md": [
+   ["theirs",
+    "- The drawn house explains the firm's three services in order with",
+    "out a"]
+  ],
+  "skills/taste/library/websites/m2-clinic.md": [
+   ["theirs",
+    "Offer: ten services with \"from\" prices in the list and each block;",
+    " first"]
+  ],
+  "skills/taste/library/websites/forge-automotive.md": [
+   ["theirs",
+    "**6. Six services (28 percent).** Bodystyling, Interior, Whe",
+    "els,"],
+   ["theirs",
+    "you; our approach; three principles; a sentence on detail; six ser",
+    "vices;"]
+  ],
+  "skills/sound-design/frameworks/spatial-and-delivery-formats.md": [
+   ["otherkind","## What the two services ask"]
+  ],
+  "skills/seo-specialist/frameworks/programmatic-seo-guardrails.md": [
+   ["theirs",
+    "The client asks for 90 pages: 6 services times 15 emirate ar",
+    "eas."],
+   ["theirs",
+    "- Decision: build 18 pages (6 services times 3 emirates), each wit",
+    "h its"]
+  ],
+  "skills/marketing-strategist/frameworks/derive-the-plan.md": [
+   ["theirs",
+    "- Carousels teach or compare (a menu, three services, a price list",
+    ")."]
+  ],
+  "skills/managing-director/playbooks/positioning-and-catalogue.md": [
+   ["nosixth","one client first; a sixth service needs the owner."]
+  ],
+  "skills/managing-director/library/l5/strategy-test.md": [
+   ["subset","paid-media capacity, drop two services. Score 9 of 10."]
+  ],
+  "skills/managing-director/library/g12/continuity-and-security.md": [
+   ["theirs",
+    "1. The survival list: the 5 to 10 services or assets whose loss in",
+    " a"]
+  ],
+  "skills/logo-designer/library/j7/trade-mark-search.md": [
+   ["theirs",
+    "classes 1 to 34 are goods and 35 to 45 services. The UAE is party ",
+    "to"]
+  ],
+  "skills/google-data/SKILL.md": [
+   ["otherkind",
+    "and client onboarding. Three services, one rule: every call has a"]
+  ],
+  "skills/costing/frameworks/service-route-lines.md": [
+   ["subset","Counted runs for the three services, with worked prices, are in"]
+  ],
+  "skills/costing/frameworks/discount-ladder.md": [
+   ["subset",
+    "once; cost the larger package on its own sheet. Bundle (two servic",
+    "es):"],
+   ["subset",
+    "- **Bundle**: fits a client buying two services that share set-up."]
+  ],
+  "skills/client-onboarding/library/l4/package-and-kickoff-choice.md": [
+   ["subset",
+    "month. Pick from the client's goal and capacity; if two services f",
+    "it, take"]
+  ],
+  "packages/worker-service/tests/service.test.ts": [
+   ["subset",
+    "it(\"two services on one host never run one step twice\", async () =",
+    "> {"]
+  ],
+  "packages/worker-service/src/combo-order.ts": [
+   ["subset",
+    "// one client, one concept, two services. Each service stays an or",
+    "dinary"]
+  ],
+  "packages/site-deploy/src/staging.ts": [
+   ["subset","/** The mode of the two services staging must not touch live. */"]
+  ],
+  "packages/marketing/tests/marketing/services/survey.test.ts": [
+   ["theirs",
+    "// 1 home + 9 services + about + contact + 2 guides, in 2 language",
+    "s"]
+  ],
+  "packages/marketing/tests/marketing/services/queue-release.test.ts": [
+   ["otherkind",
+    "it(\"makes one release for two services over one host\", async () =>",
+    " {"]
+  ],
+  "packages/marketing/tests/marketing/services/people-kit.ts": [
+   ["otherkind",
+    "// shapes (M2a stores the real ones), and the three services",
+    "."],
+   ["otherkind","/** The rig with the three services. */"]
+  ],
+  "packages/marketing/tests/marketing/services/people-fuzz.test.ts": [
+   ["otherkind",
+    "it(\"walks every method of the three services with arbitrary values",
+    "\","]
+  ],
+  "packages/contract/src/marketing-product-service-order.ts": [
+   ["subset","/** The two services sold alone. */"]
+  ],
+  "org/workflow-gaps.json": [
+   ["subset",
+    "\"campaign management\\\"; 4un makes two services. Ads knowledge is\","]
+  ],
+  "knowledge-index/sound-design.json": [
+   ["otherkind","[25,2,\"What the two services ask\"],"]
+  ],
+  "evals/web-developer/never-list-cases.md": [
+   ["theirs",
+    "Brief: \"Six services. Do image left and text right, then flip it, ",
+    "all the"],
+   ["theirs",
+    "Brief: \"For the six service tiles, draw simple arches, suns and wa",
+    "ves in"]
+  ],
+  "evals/web-developer/j10-questions.md": [
+   ["theirs",
+    "Level: senior. Ten services, four people, weekly rotation. Where d",
+    "o"]
+  ],
+  "evals/seo-specialist/scenarios.md": [
+   ["theirs",
+    "Client: Daleel Home Care. A vendor proposes 90 pages, six services",
+    " in"]
+  ],
+  "evals/seo-specialist/rubric.md": [
+   ["theirs",
+    "test on two sample pages; 18 pages (six services, three emirates)"]
+  ],
+  "evals/managing-director/questions-bar.md": [
+   ["nosixth","A client asks in writing for a sixth service. What happens?"],
+   ["nosixth",
+    "Expected: A sixth service needs the owner; it is not priced or pro",
+    "mised by"]
+  ],
+  "evals/logo-designer/j7-questions.md": [
+   ["theirs","1 to 34 goods, 35 to 45 services; beans 30, café 43, retail 35."]
+  ],
+  "evals/creative-director/scenarios-part-b.md": [
+   ["theirs",
+    "Input: Daleel needs 150 variants across two cities, three services",
+    " and"]
+  ],
+  "docs/plan/workflow-gaps.md": [
+   ["subset",
+    "campaign management\"; 4un makes two services. Ads knowledge is spr",
+    "ead over"]
+  ],
+  "docs/owner/keys-for-phase-1.md": [
+   ["otherkind","key. Restrict the key to those three services and save."]
+  ],
+  "clean-pool/websites/cases/m2-clinic.md": [
+   ["theirs","3. A two-column list of ten services with \"from\" prices."]
+  ],
+  "clean-pool/websites/cases/forge-automotive.md": [
+   ["theirs",
+    "- A statement fills letter by letter; six services, words left and",
+    " photo"]
+  ],
+  "apps/web/scripts/u5-services-run.ts": [
+   ["subset",
+    "// four services' hooks run on their own jobs. Nothing real is tou",
+    "ched."]
+  ],
   "packages/marketing/tests/stored-upgrade.test.ts": [
    ["guard","const old = { ...profile, cameBy: \"proposal\" };"],
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
@@ -165,7 +446,10 @@
   "docs/plan/parity/other-services.md": [
    ["record",
     "The pack `skills/uae-media-buying` has r",
-    "ates and worked examples."]
+    "ates and worked examples."],
+   ["subset",
+    "generated index. No unit was built: the audit of the four services",
+    ", the"]
   ],
   "docs/plan/phases.md": [
    ["record",
@@ -819,8 +1103,9 @@
     "\"tools/no-email-marketing.test.mjs\""]
   ],
   "org/ledger-map/5di.json": [
-   ["ruling",
-    "\"tools/no-email-marketing.test.mjs\""]
+   ["ruling","\"tools/no-email-marketing.test.mjs\""],
+   ["nosixth",
+    "\"fix\": \"None needed; the test fails when a sixth service returns\""]
   ],
   "org/ledger-scope.json": [
    ["ruling",
@@ -1242,20 +1527,18 @@
     "al, ugc, product-\","]
   ],
   "org/visual-evidence.json": [
-   ["third",
-    "\"signage, stationery, books.\""],
+   ["third","\"signage, stationery, books.\""],
    ["third",
     "\"Header and footer links include: Brands",
     ", Influencer Marketing,\","],
-   ["third",
-    "\"right, order button and newsletter card",
-    " at the bottom.\""],
+   ["third","\"right, order button and newsletter card"," at the bottom.\""],
    ["third",
     "\"Header and footer links include: Blog, ",
     "Guides, Podcast, Safe\","],
    ["third",
     "\"Large warm portrait of a smiling patien",
-    "t behind a newsletter\","]
+    "t behind a newsletter\","],
+   ["theirs","\"Four round badges mark the four main services, one colour\","]
   ],
   "packages/brand-kit/tests/files.test.ts": [
    ["guard",
@@ -1824,9 +2107,7 @@
     "ccounts, are violations [S80]."]
   ],
   "skills/compliance/sources.md": [
-   ["cite",
-    "- title: UAE influencer licence deadline",
-    " looms"],
+   ["cite","- title: UAE influencer licence deadline"," looms"],
    ["cite",
     "- url: https://www.pinsentmasons.com/out",
     "-law/news/uae-influencer-licence-deadlin",
@@ -1834,9 +2115,7 @@
    ["cite",
     "- supports: influencer disclosure, misle",
     "ading and exclusivity limits"],
-   ["cite",
-    "- title: EDE bans influencer promotion o",
-    "f medical products"],
+   ["cite","- title: EDE bans influencer promotion o","f medical products"],
    ["cite",
     "- url: https://gulfnews.com/uae/health/e",
     "mirates-drug-establishment-bans-influenc",
@@ -1845,25 +2124,21 @@
    ["cite",
     "- supports: EDE pre-approval, influencer",
     " ban, POM advert discussion"],
-   ["cite",
-    "- title: The UAE's finfluencer regime (C",
-    "lyde & Co insight)"],
+   ["cite","- title: The UAE's finfluencer regime (C","lyde & Co insight)"],
    ["cite",
     "- url: https://www.clydeco.com/zh/insigh",
     "ts/2026/09/the-uae-s-finfluencer-regime"],
    ["cite",
     "- supports: finfluencer resolution summa",
     "ry, carve-outs, cumulative permits"],
-   ["cite",
-    "- title: UAE introduces new licencing re",
-    "gime for finfluencers"],
+   ["cite","- title: UAE introduces new licencing re","gime for finfluencers"],
    ["cite",
     "- url: https://www.pinsentmasons.com/out",
     "-law/news/uae-new-licensing-regime-finfl",
     "uencers"],
    ["cite",
-    "- supports: finfluencer resolution; free",
-    "-zone scope; fee waiver"],
+    "- supports: finfluencer resolution; free-zone scope; fee wai",
+    "ver"],
    ["cite",
     "- url: https://www.gcgra.gov.ae/en/news/",
     "press-releases/december-2024-press-relea",
@@ -1899,21 +2174,21 @@
     "two-weeks-to-sign-up-to-mandatory-licens",
     "ing-scheme-what-you-need-to-know"],
    ["cite",
-    "- title: MoET introduces trademark servi",
-    "ce fees (press release)"],
-   ["cite",
-    "- publisher: ADGM (press release, Zawya)"],
+    "- title: MoET introduces trademark service fees (press relea",
+    "se)"],
+   ["cite","- publisher: ADGM (press release, Zawya)"],
    ["cite",
     "- url: https://www.zawya.com/en/press-re",
     "lease/companies-news/adgm-launches-real-",
     "estate-advertising-permit-service-in-col",
     "laboration-with-madhmoun-507957"],
-   ["cite",
-    "- title: Outdoor advertising permits ser",
-    "vice"],
+   ["cite","- title: Outdoor advertising permits ser","vice"],
    ["cite",
     "- supports: Sharjah municipal outdoor ad",
-    "vertising permit, not a property permit"]
+    "vertising permit, not a property permit"],
+   ["theirs",
+    "- supports: 28 services, per-class fees, one-day examination AED 2",
+    ",250,"]
   ],
   "skills/copywriter/SKILL.md": [
    ["brochure as a tone to avoid or a source, not a piece",
@@ -2260,7 +2535,8 @@
   "skills/industry-playbooks/home-services.md": [
    ["says we do not do it",
     "- We book no influencers; a client's own",
-    " booking is the client's."]
+    " booking is the client's."],
+   ["theirs","contract bundle (two services plus a priority slot); a landlord"]
   ],
   "skills/industry-playbooks/luxury.md": [
    ["law",
