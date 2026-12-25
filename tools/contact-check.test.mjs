@@ -47,9 +47,9 @@ const seat = (findings, { sign = [], fixed = [], have = [],
       if (a.step === 'contact-confirm') {
         return json(take(q[1], { settled: true, words: 'I accept it' }));
       }
-      // the mender's own line, then the opener's own yes on it
+      // the mender's own line, or the opener's own word on the work
       if (a.step === 'contact-word') {
-        return /names no fault/.test(a.task)
+        return a.task.includes('"settled"')
           ? json({ settled: true, words: 'I accept it' })
           : { text: 'I read the pages again.' };
       }
@@ -223,7 +223,8 @@ test('a ruling to stop refuses the signature', async () => {
 test('a no after the ruling closes nothing', async () => {
   const file = order(ONE);
   const r = await run(file, seat([], { sign: [NO, NO, NO, NO],
-    have: [{ confirmed: false, words: 'I do not accept it' }] }));
+    have: [1, 2].map(() => ({ confirmed: false,
+      words: 'I do not accept it' })) }));
   assert.equal(r.ok, false);
   assert.match(r.message, /not confirmed/);
   const [talk] = talksOf(file);
@@ -267,41 +268,6 @@ test('a page that sells without any listed word passes', async () => {
   'ar/index.html': '<button>احجز</button>' });
   assert.deepEqual(deadEnds(builtPages(path.join(path.dirname(file), 'b'))),
     []);
-  const deps = seat([], [true], [{ page: 'en/index.html', way: 'Shop now' },
-    { page: 'ar/index.html', way: 'احجز' }]);
-  assert.deepEqual(await run(file, deps), { ok: true });
-  assert.match(deps.calls[0].task, /Shop now/);
-});
-
-test('a page with the words and no way to buy or contact fails', async () => {
-  const bare = order({ 'en/index.html': '<p>Order now. Contact us.</p>' });
-  const r = await run(bare, seat([]));
-  assert.deepEqual(r.findings.map((f) => f.page), ['en/index.html']);
-  const nav = order({ 'en/index.html':
-    '<p>Buy today.</p><a href="/about">About</a>' });
-  const said = await run(nav, seat([{ page: 'en/index.html', problem: 'No way',
-    evidence: 'Only About', recommendation: 'Add one', owner:
-    'web-developer' }]));
-  assert.equal(said.ok, false);
-});
-
-test('a page left unanswered is asked again, then nothing passes', async () => {
-  const file = order({ 'en/index.html': '<a href="/about">About</a>' });
-  const deps = seat([]);
-  const r = await run(file, deps);
-  assert.match(r.message, /did not answer for: en\/index\.html/);
-  assert.match(deps.calls[1].task, /left out en\/index\.html/);
-  assert.equal(read(file).contactChecks, undefined);
-});
-
-
-// The owner's rule of 24 December: the lists gather, the specialist judges.
-test('a page that sells without any listed word passes', async () => {
-  const file = order({ 'en/index.html':
-    '<a href="https://shop.example/x">Shop now</a>',
-  'ar/index.html': '<button>احجز</button>' });
-  assert.deepEqual(deadEnds(builtPages(path.join(path.dirname(file), 'b'))),
-    []);
   const deps = seat([], { leads: [{ page: 'en/index.html', way: 'Shop now' },
     { page: 'ar/index.html', way: 'احجز' }] });
   assert.deepEqual(await run(file, deps), { ok: true });
@@ -328,4 +294,3 @@ test('a page left unanswered is asked again, then nothing passes', async () => {
   assert.match(deps.calls[1].task, /left out en\/index\.html/);
   assert.equal(read(file).contactChecks, undefined);
 });
-

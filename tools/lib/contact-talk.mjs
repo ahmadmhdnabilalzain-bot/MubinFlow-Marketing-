@@ -11,7 +11,7 @@ import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { verdictOf } from './talk-say.mjs';
 import { mendTalk, upSeats } from './talk-seats.mjs';
-import { LATER, settle, talkRules } from './talks.mjs';
+import { HAVE_ASK, LATER, settle } from './talks.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CHANNEL = 'contact-check';
@@ -29,59 +29,30 @@ function store(file) {
   return { talks, save };
 }
 
-/** A side's word on a ruling: only a yes in words confirms. A no is kept
- * as a turn and the talk waits. */
-const haveOf = (say, refusals) => async (who, t) => {
-  const got = JSON.parse(/\{[\s\S]*\}/.exec(String(await say(who,
-    'contact-have', `The ruling is final: ${t.answer}\nAnswer one JSON `
-    + 'object only: {"confirmed":true|false,"words":"one line in your own '
-    + 'words"}.')))?.[0] ?? '{}');
-  if (got.confirmed === true && String(got.words ?? '').trim()) {
-    return got.words;
-  }
-  if (String(got.words ?? '').trim()) {
-    refusals.push({ id: t.id, who, words: got.words });
-  }
-  return LATER;
-};
-
 /** The seats of a contact talk: the mender's own line and the opener's
  * own yes as on every road, the ruling and the word on it as here. */
-const above = (say, refusals) => ({
+const above = (say) => ({
   ...upSeats((who, task) => say(who, 'contact-word', task)),
   rule: async (t) => readRuling(await say(t.ruler, 'contact-rule', 'Two of '
     + 'our agents did not agree after three rounds. You are the manager '
     + `above both. ${DATA}${RULE_FORM}\n\n${turnsOf(t)}`)),
-  have: haveOf(say, refusals),
+  have: (who, t) => say(who, 'contact-have',
+    `The ruling is final: ${t.answer}\n${HAVE_ASK}`),
 });
-
-async function keepRefusals({ talks, save }, refusals) {
-  const r = await talkRules();
-  for (const no of refusals) {
-    const i = talks.findIndex((t) => t.id === no.id);
-    const kept = r.marketingTalkRefused(talks[i], no.who, no.words,
-      new Date().toISOString());
-    if (kept.ok) talks[i] = kept.talk;
-  }
-  if (refusals.length) await save();
-}
 
 /** The director's refusal, argued to its end. `sign()` -> '' for a yes,
  * else why not; `again(why)` has the specialist read once more. */
 export async function signTalk({ file, say }, stamp, { why, sign, again }) {
   const kept = store(file);
-  const refusals = [];
   let left = why;
-  const talk = await mendTalk(kept.talks, {
+  return mendTalk(kept.talks, {
     id: `${CHANNEL}:sign:${stamp}`, channel: CHANNEL, opener: SIGNER,
     answerer: SPECIALIST, points: [why],
     look: async () => {
       left = await sign();
       return left ? [left] : [];
     },
-    remake: () => again(left), up: above(say, refusals), save: kept.save });
-  await keepRefusals(kept, refusals);
-  return talk;
+    remake: () => again(left), up: above(say), save: kept.save });
 }
 
 /** The manager's decision on a talk: `proceed: …`, `stop: …` or none. */
@@ -101,7 +72,7 @@ const madeAgain = (stamp) => `[build ${stamp}] made again`;
 /** The specialist's own reading of the mended pages, per open talk. */
 export async function closeFindings({ file, say }, stamp, pages) {
   const kept = store(file);
-  const refusals = [], read = [];
+  const read = [];
   for (const who of ['web-developer', 'copywriter']) {
     const open = openFor(kept.talks, who);
     if (!open || open.question.startsWith(`[build ${stamp}]`)) continue;
@@ -114,9 +85,8 @@ export async function closeFindings({ file, say }, stamp, pages) {
         + '{"settled":true|false,"words":"one line: what you accept, or '
         + `what is still open"}.\n\n${turnsOf(t)}\n\n${
           JSON.stringify(pages)}`)),
-      ...above(say, refusals) }));
+      ...above(say) }));
   }
-  await keepRefusals(kept, refusals);
   return read;
 }
 

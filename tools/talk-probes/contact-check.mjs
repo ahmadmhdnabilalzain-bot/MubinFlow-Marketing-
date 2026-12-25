@@ -28,7 +28,7 @@ async function run(signs, findings = []) {
         : { sign: false, why: 'a page was missed' });
     }
     if (q.step === 'contact-word') {
-      return say(/names no fault/.test(q.task)
+      return say(q.task.includes('"settled"')
         ? { settled: true, words: 'I accept it' } : 'I read them again.');
     }
     if (q.step === 'contact-rule') {
