@@ -1,23 +1,32 @@
 # Handover
 
-Updated: 2026-12-24T23:50Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T00:52Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## FREEZE (24 Dec, 16:20Z)
+## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
 
-Until PR 69 is green and merged only mends of the main check are joined;
-then the waiting branches a few at a time, each run whole first.
+He wants one thing at a time, confirmed facts only, and "done" only after
+the lead's own proof on `main`. Only these five sessions run:
 
-## THE ORDER IN FORCE (5cn, 5co, 5cp to 5cy)
+- THE 23 AGENTS (5de), brief docs/briefs/w-org-23.md, four parts. Part 1
+  2fb6Lf7Am818gLYsdC `claude/w-org-23`; parts 2 to 4 `-packs-a`,
+  `-packs-b`, `-docs` (2fvRRW9QgeY1ubgwwe, 2gFGW8LK3XUjhKjAKr,
+  2dSUc8e1RYYRPeEGx3) run from df38b07453 since 00:56Z.
+- THE CLOSED LOOP (5df), brief docs/briefs/w-closed-loop.md:
+  2eP3Geud4dx9TuyazX `claude/w-closed-loop`.
+- THEN: the lead reviews and joins both, an independent review each, clears
+  LEDGER.md and this file of the eight names, deletes the two briefs,
+  makes PR 69 green and merges it (his word: "merge it"), runs the proof
+  on `main`, sends him the new chart, and tells him.
+- NOTHING ELSE RUNS and nothing else joins until he says so.
 
-A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject at a time,
-WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION. Told 23:41Z: best
-estimate this afternoon, UAE time, 25 December, no promise. He picks the
-next subject after it. Sessions: prefix session_013JoX.
+## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
+
+All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
@@ -37,20 +46,11 @@ next subject after it. Sessions: prefix session_013JoX.
   waits for the one hash and my word.
 - BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
   first six (at most 10 dollars), then stops for the lead.
-- 5cv: website pictures by Nano Banana 3 only, people too, layers; never
-  by code (B14 goes first). Brief w-site-one-picture-maker.
-- 5cw: every service's agent keeps asking till sure, then payment, then no
-  question. The staged questions still stand in code. Brief w-open-talk.
-- 5cx: what is replaced is deleted. Brief w-clear-out (part 1: a list).
-- 5cy: his audit in two parts before the confirmation: the split, then
-  every blacklist line attacked. Brief w-ban-attack, three shares.
-- 5cu: the agent picks the font: 2fcmHqKT2ComYMwMTz.
+- Rules 5cu to 5cy stand in LEDGER.md; briefs w-site-one-picture-maker,
+  w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
   dollars to prove the guide (5cm against 5cs). Never assume yes.
-- REVIEWS: meaning-check, rule-order, page-code f5ce49da27 finished; open:
-  no-operator b257413a4. TRIAL JOIN 2hFUgCaqgBywcKBgrd takes them in order.
-- THEN the lead reads what the seats made, fills staging with the sheets
-  (docs/verification/clean-pool/store.md), joins, merges, tells him.
+- TRIAL JOIN 2hFUgCaqgBywcKBgrd takes the reviewed branches in order.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
 PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
@@ -224,7 +224,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cz. A push of notes alone: [skip ci].
+- Next ledger number: 5dg. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 

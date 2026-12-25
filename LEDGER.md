@@ -5561,3 +5561,40 @@ The owner's words are in
   pages. The Insurance Brokers product page comes first, carried by
   generated pictures beside the app screens already in the repository; no new
   screens are taken for it.
+- **5db** (2026-12-25) Owner: "I dont want random stuff going on in the sub
+  sessions. We finish step by step."; "Save all their current work and pause.
+  No merging."; later: "you can use sub sessions to finish faster. but only
+  for the tasks i am giving".
+  Rule: work goes step by step, on the task he has just given. A sub-session
+  runs only for that task; all other work stays saved and paused, and joins
+  nothing, until he says so.
+- **5dc** (2026-12-25) Owner: "So i want confirmed answers only from now on
+  which are 100% accurate."; "you will do exactly as i say then confirm when
+  its done"; "and you wont say done unless you are 100% sure."
+  Rule: an answer to him is checked in the code just before it is given, and
+  what is not checked is called not confirmed. "Done" is said only after the
+  lead's own proof on the version that is on `main`, naming what was checked
+  and what was not.
+- **5dd** (2026-12-25) Owner, on the general guides for every kind of page:
+  "English only for now"; then "delete the guidelines fable gave", "dont
+  integrate anything from it to the code" and "Remove that rule".
+  Rule: those guides are deleted and nothing of them enters the code.
+- **5de** (2026-12-25) Owner: "apply this new organization chart and merge
+  it."; "anything related to agents in the code apart from what we are doing
+  need to be deleted permanently from the code. i dont wanna see the old
+  organization chart [...] anywhere else ever"; "you have to prove that. the 8
+  agents you removed shouldnt exist anywhere in the code".
+  Rule: the agency has 23 agents, held in one list, `org/org.json`; every
+  chart, count or list of agents is made from it. The eight removed agents
+  stand nowhere in the repository, by id or by title, but in the word for
+  word record of the talk with the owner; no agent makes and also reviews or
+  signs a document. A test reads every file and fails otherwise.
+- **5df** (2026-12-25) Owner: "make sure the communication between agents is a
+  loop and not a one way line. there shouldnt be a single case where they dont
+  finish their conversation without a final confirmation on any matter they
+  talk to each other with".
+  Rule: every matter between two agents ends only when the one who opened it
+  confirms, after an answer. Silence, a time limit or a finished task is no
+  confirmation. Until then the work it belongs to cannot be handed in, signed
+  or delivered. After three rounds the manager above both rules, and both
+  confirm that ruling. Every channel is on one list, each with its gate.
