@@ -8,7 +8,7 @@
 import { createHash } from "node:crypto";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
-import { talkedAds, talkHeld } from "./ads-talk";
+import { talkedAds, type AdsFilled, talkHeld } from "./ads-talk";
 import type { CreativeMaker } from "./ads-preview";
 import { queueClientMessage } from "./client-messages";
 import { adsLine } from "./ads-lines";
@@ -105,12 +105,11 @@ export function rankReads(reads: Read[]): CreativeAdvice[] {
 
 /** Reads and ranks the ads of one plan. */
 export async function preflight(read: PanelRead, cs: AdsCreative[],
-  plan: string, at: string, talks: MarketingTalk[] = [],
-  shown: readonly string[] = []):
+  plan: string, at: string, talks: MarketingTalk[] = []):
   Promise<PreflightAdvice> {
   const reads = await Promise.all(cs.map((c) => readCreative(read, c)));
   const ruled = reads.map((r) => ({ ...r, held: talkHeld(talks.find(
-    (t) => t.id.endsWith(`/ad/${r.c.id}`)), r, shown) }));
+    (t) => t.id.endsWith(`/ad/${r.c.id}`)), r) }));
   return { plan, at, kind: "advice", creatives: rankReads(ruled),
     costMicros: reads.reduce((n, r) => n + r.cost, 0) };
 }
@@ -154,7 +153,8 @@ function once(read: PanelRead): PanelRead {
  * the advice is kept (and mailed once, beside the preview mail), and the
  * ads come back best first. */
 export function preflightMaker(e: Env, inner: CreativeMaker,
-  reader: PanelRead, now: () => string = () => new Date().toISOString()):
+  reader: PanelRead, form: AdsFilled,
+  now: () => string = () => new Date().toISOString()):
   CreativeMaker {
   return async (client, order, plan, change) => {
     // the cost of each reading is counted where it was first made
@@ -168,12 +168,11 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
     // the whole note, not its start, tells two changes apart
     const of = change ? `/${change.old.id}/${createHash("sha256")
       .update(change.note).digest("hex").slice(0, 16)}` : "";
-    const { creatives: made, talks, shown } = await talkedAds({ env: e, client,
-      order, plan, write: inner, read, now,
+    const { creatives: made, talks } = await talkedAds({ env: e, client,
+      order, plan, write: inner, read, now, form,
       key: `${client}/${order}/${plan.id}${of}` },
     () => inner(client, order, plan, change));
-    const advice = { ...await preflight(read, made, plan.id, now(), talks,
-      shown),
+    const advice = { ...await preflight(read, made, plan.id, now(), talks),
       costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,

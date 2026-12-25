@@ -29,7 +29,7 @@ export function postedOf(h: ProdHost): (p: SentPost) => Promise<void> {
       id: idOf(p), client: p.client, platform: p.platform,
       kind: media.length > 0 ? "image" : "text",
       builtFrom: [{ artifact: "content-calendar", version: 1 }], media,
-      ...(media.length === 0 ? { words: p.caption.slice(0, 5000) } : {}),
+      ...(media.length === 0 ? { words: p.caption } : {}),
       dueAt: at, state: "public", platformPostId: p.postId.slice(0, 200),
       publishedAt: at, platformFields: {} } as never);
     if (!r.ok && r.code !== "exists") {

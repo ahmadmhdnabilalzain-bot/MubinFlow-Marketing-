@@ -30,8 +30,6 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
-  'lib/preview-talk.mjs': ['lib/preview-run.mjs',
-    /if \(ruling\) \{\s*return \{ kind: 'ruled'/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
   // a fault goes only on a ruling that stands: against it, it stays open
   'lib/contact-talk.mjs': ['lib/contact-talk.mjs',

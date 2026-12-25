@@ -48,7 +48,9 @@ const WorkspaceActs = z.discriminatedUnion("act", [
   z.strictObject({ act: z.literal("write"), path: Path,
     // bound: security: a sandbox file
     content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars) }),
-  z.strictObject({ act: z.literal("read"), path: Path }),
+  z.strictObject({ act: z.literal("read"), path: Path,
+    // bound: id: which part of a long file
+    part: z.number().int().min(1).max(10_000).optional() }),
   z.strictObject({ act: z.literal("list"), dir: Path.optional() }),
   z.strictObject({ act: z.literal("remove"), path: Path }),
   /** Copy a starter of your skills, `<skill>/<dir>`, into the workspace. */
@@ -77,6 +79,8 @@ const WORKSPACE_ACTS = ["write", "read", "list", "remove", "seed",
 export const MarketingWorkspaceInput = z.strictObject({
   act: z.enum(WORKSPACE_ACTS),
   path: Path.optional(),
+  // bound: id: which part of a long answer
+  part: z.number().int().min(1).max(10_000).optional(),
   // bound: security: a sandbox file
   content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars)
     .optional(),

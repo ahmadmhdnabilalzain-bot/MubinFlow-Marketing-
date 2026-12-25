@@ -256,7 +256,7 @@ export function createService(o: ServiceOptions) {
     if (!o.support) return;
     const r = await o.support(at).then((v) => ({ ok: true as const, v }),
       (x) => ({ ok: false as const, message: String(
-        (x as Error)?.message ?? x).slice(0, 300) }));
+        (x as Error)?.message ?? x) }));
     await records.put("job-state", "-/support-answer", {
       job: "support-answer", client: "-", slot: at, failures: 0,
       lastRunAt: at, ...(r.ok ? { lastOk: at, state: "done" }

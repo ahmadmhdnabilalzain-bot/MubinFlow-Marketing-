@@ -112,6 +112,3 @@ export async function marketingSafely<R extends { ok: boolean }, X>(
 export const marketingRefuseInternal = (message: string) =>
   marketingRefuse("internal-error", message);
 
-/** At most `n` characters of a talk's words. */
-export const clip = (s: string, n = 600) =>
-  s.length > n ? s.slice(0, n) : s;

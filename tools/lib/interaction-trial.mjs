@@ -3,6 +3,7 @@
 // and what was opened. A build that fails is looked at again when it is
 // remade; a third failure is ruled by the manager above both.
 import { createHash } from 'node:crypto';
+import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
@@ -189,6 +190,8 @@ export function trialOf(ctx, deps, plan) {
         opener: 'creative-director', answerer: 'web-developer',
         // the built page is a fact of the code, nobody's speech
         about: HANDED, event: 'opener', handed: HANDED, look: look1,
+        material: () => fileWork(`${HANDED} The plan: ${
+          JSON.stringify(plan)}`, file),
         up: seats = { ...talkSeats(ctx, deps),
           act: newPage(dir, file, async () => JSON.stringify(await look1())) },
         save });
@@ -227,8 +230,9 @@ export function trialOf(ctx, deps, plan) {
         holdFor(ctx, open);
         return false;
       }
-      const talk = await raiseNow(kept.talks, open.id, { up: seats,
-        save: kept.save, fact: `No further page will be generated: ${why}` });
+      const talk = await raiseNow(kept.talks, open.id, { up: { ...seats,
+        material: () => `The page: ${why}` }, save: kept.save,
+      fact: `No further page will be generated: ${why}` });
       holdFor(ctx, talk);
       return talk.stands === true;
     },

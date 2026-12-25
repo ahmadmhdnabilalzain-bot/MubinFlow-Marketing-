@@ -68,6 +68,14 @@ describe("the road", () => {
   it("13 silence releases", () => silenceReleases(r), T);
   it("13b silence is refused", () => silenceRefused(r), T);
   it("14 thirty days", () => thirtyDays(r), 900_000);
+  it("14b the publishing log follows the signed posts", async () => {
+    const l: any = await r.w.ports.store.list(r.client, "document");
+    const of = (a: string) => l.records.map((x: any) => x.record.envelope)
+      .filter((e: any) => e.artifact === a);
+    expect(of("publishing-log").length).toBeGreaterThan(0);
+    expect(of("copy-deliverable").map((e: any) => e.status))
+      .toEqual(Array(7).fill("released"));
+  });
   it("15 judged and alarmed", () => judgementsAndAlarms(r));
   it("16 alarms are answered", () => answerAlarm(r));
   it("17 a learning note", () => learningNote(r));

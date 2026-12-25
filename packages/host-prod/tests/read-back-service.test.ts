@@ -21,7 +21,7 @@ vi.mock("../../../tools/lib/gen-loop-config.mjs",
 
 const page = async (service?: string) => (await hostReadBack({})).page({
   client: "c1", order: "o1", corrections: [], talks: [],
-  keep: async () => {},
+  keep: async () => {}, said: async () => "",
   facts: { order: service === undefined ? {} : { service } } });
 
 beforeEach(() => { asked.length = 0; });

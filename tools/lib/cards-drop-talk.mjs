@@ -69,6 +69,7 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
   const seats = doorSeats(({ agent, ...q }) => metered(d)(agent, q), RULING);
   return settle(talks, { id, channel: 'cards-drop', opener: dropper,
     answerer: writer.role, about: JSON.stringify(drops.map((x) => x.said)),
+    material: () => JSON.stringify(drops),
     fact: mine.flatMap((x) => x.faults).join('; '),
     again: async (held) => (await say(writer.role, own,
       answerAsk(held, drops), (t) => agreeOf(t) !== null)).text,

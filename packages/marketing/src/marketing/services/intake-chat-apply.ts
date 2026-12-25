@@ -250,7 +250,7 @@ function unshown(say: string,
   const left = marketingPositioningUnshown(say, p);
   return left.length === 0 ? [] : ["ready: show the client in `say`, "
     + "in the same words, each line of why it is the stronger choice "
-    + `(not shown: ${left.join(" | ").slice(0, 200)})`];
+    + `(not shown: ${left.join(" | ")})`];
 }
 
 const changedPositioning = (st: MarketingIntakeChatState,

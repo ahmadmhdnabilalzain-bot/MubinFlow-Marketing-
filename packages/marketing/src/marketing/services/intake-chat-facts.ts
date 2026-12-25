@@ -157,7 +157,7 @@ export function marketingPlaceholderFaults(list: readonly string[],
     .join("\n");
   if (PROMISE.test(said)) return [];
   return list.filter((l) => PROMISE.test(l)).map((l) => `deliverables: `
-    + `"${l.slice(0, 80)}" promises placeholders; the client has not `
+    + `"${l}" promises placeholders; the client has not `
     + "asked for them. A client who lacks copy or photos is a gap to "
     + "settle (who writes or shoots them), not a placeholder");
 }

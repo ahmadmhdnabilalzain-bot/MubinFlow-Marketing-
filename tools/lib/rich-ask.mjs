@@ -7,6 +7,7 @@ import { received } from './talk-seat.mjs';
 import { SONNET }
   from './claude-pair.mjs';
 import { followRuling } from './follow-ruling.mjs';
+import { talkProblems } from './talks.mjs';
 
 const SYSTEM = 'You are the designer of a UAE brand website. Answer with '
   + 'JSON alone.';
@@ -40,11 +41,14 @@ export async function askRich(concept, ask, chosen, kinds = KINDS,
     if (got.refusal) throw new Error(got.refusal);
     costUsd += got.costUsd;
   };
-  await followRuling(await received(talks, { prefix: 'direction/rich-media',
-    channel: 'direction', maker: 'film-editor', director: 'web-developer',
+  const had = await followRuling(await received(talks, {
+    prefix: 'direction/rich-media', channel: 'direction',
+    maker: 'film-editor', director: 'web-developer',
     material: () => JSON.stringify(got.richMedia), say, save,
     redo: (q) => redo(`The maker asks: ${q}`) }),
   (words) => redo(`The ruling to follow: ${words}`));
+  const [open] = talkProblems([had]);
+  if (open) throw new Error(`the rich media are not taken on: ${open}`);
   return { richMedia: got.richMedia, costUsd };
 }
 

@@ -151,19 +151,20 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
   return r.ok ? marketingOk() : r;
 }
 
-/** The reviewer's verdict on the change. Approved: the round is done
- * with the change on record, and the build goes back to the client.
- * Otherwise the round stays open and a talk with the maker opens: the
- * reviewer's later pass confirms it, a new ask reopens it. */
+/** The reviewer's verdict on the change, in its own words. Approved:
+ * the round is done with the change (`made`) on record, and the build
+ * goes back to the client. Otherwise the round stays open and a talk
+ * with the maker opens: the reviewer's later pass confirms it, a new
+ * ask reopens it. */
 export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   k: K, by: MarketingJobBy, verdict: "approved" | "changes-asked",
-  change: string): A<{ backToClient: boolean }> {
+  words: string, made = words): A<{ backToClient: boolean }> {
   if (by.kind !== "agent" || by.id !== MARKETING_BUILD_REVIEWER) {
     return marketingRefuse("not-the-reviewer",
       `only the ${MARKETING_BUILD_REVIEWER} reviews the change`);
   }
   // the verdict is filed as the reviewer's turn: its own words, or none
-  if (change.trim() === "") {
+  if (words.trim() === "") {
     return marketingRefuse("no-words",
       "give the verdict in your own words: what you saw, what to change");
   }
@@ -171,12 +172,12 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
     key(k, "review", MARKETING_BUILD_REVIEWER), by, verdict);
   if (!closed.ok) return closed;
   if (verdict !== "approved") {
-    const t = await told(env, k, "asked", change);
+    const t = await told(env, k, "asked", words);
     return t.ok ? marketingOk({ backToClient: false }) : t;
   }
-  const t = await told(env, k, "passed", change);
+  const t = await told(env, k, "passed", words);
   if (!t.ok) return t;
   const done = await marketingDoneAdjustment(env, by,
-    { client: k.client, jobNumber: k.job, round: k.round }, change);
+    { client: k.client, jobNumber: k.job, round: k.round }, made);
   return done.ok ? marketingOk({ backToClient: true }) : done;
 }

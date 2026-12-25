@@ -131,3 +131,9 @@ Settled by hand, both meanings kept:
 - chat part: for merge 2 the chat is 041378c2a5. The commits after it
   (no-limits, old ways) are taken out again; merge 3 must revert that
   one commit to bring them back.
+- K (d86f807aba): 49 clashes settled. Kept the join's seat models, removed
+  seats and no rounds alarms; took K's talk-held alarm, director seat and
+  the hold on an open bar talk.
+- K: `seen` port and the ads `form` argument added to test stand-ins;
+  the ads state keeps no `shown` list (K removed it).
+- main (merge 1) taken in: only generated files clashed; rebuilt.

@@ -38,7 +38,8 @@ test('the same passage after a ruling is not filed', async () => {
   const repair = () => repairField(file, { name: 'x',
     why: 'say what the buyer gets', from, never: ['screen'],
     by: 'gulf-reader', said: 'mend it' },
-  { ctx: { order: {}, cacheDir: path.join(dir, 'cache'),
+  { ctx: { order: {}, jobNumber: 'JOB-1',
+    cacheDir: path.join(dir, 'cache'),
     seat: (c) => { calls += 1; return seat(c); } },
   gate: async () => ({ approved: true, models: ['claude-x'] }) });
   const held = /nothing is filed: .*ruled and not acted on/;

@@ -19,6 +19,9 @@ const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
 const ask = async (r) => {
   if (!r.system.startsWith('Rule read.')) {
     const words = 'The mark goes; the writer drops it.';
+    if (r.system.includes('"settled"')) {
+      return opus({ settled: true, words: 'The mark is gone.' });
+    }
     return opus(r.system.includes('"confirmed"')
       ? { confirmed: true, words } : { stands: true, words });
   }
