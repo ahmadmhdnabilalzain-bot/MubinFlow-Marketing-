@@ -504,7 +504,8 @@
    ["id","\"id\": \"ugc-07\","],
    ["id","\"id\": \"ugc-08\","],
    ["id","\"id\": \"ugc-09\","],
-   ["id","\"id\": \"ugc-10\","]
+   ["id","\"id\": \"ugc-10\","],
+   ["id","\"id\": \"ugc-01\","]
   ],
   "evals/retrieval/meaning.json": [
    ["technical",

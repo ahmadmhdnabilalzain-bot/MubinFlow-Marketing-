@@ -157,7 +157,10 @@ const PAGE = [`<!doctype html>`,
   `<body><header>Demo Bakery</header><main><h1>Cakes made for you</h1>`,
   `<p>${ANSWER}</p>`,
   ...SECTIONS.map(([h, t]) => `<h2>${h}</h2>\n<p>${t}</p>\n<p>${MORE}</p>`),
-  `</main><footer>Demo Bakery, Dubai</footer></body></html>`].join("\n");
+  `</main><footer>Demo Bakery, Dubai`,
+  // the client's own number: every page leads to contact (5di)
+  `<a href="https://wa.me/971500000001">Order on WhatsApp</a>`,
+  `</footer></body></html>`].join("\n");
 
 /** The design seat's recorded answer to which depth the site carries
  * (5bb): live 3D, which its design unit then asks the build for. */

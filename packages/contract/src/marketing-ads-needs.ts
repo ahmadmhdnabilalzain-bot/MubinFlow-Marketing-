@@ -30,7 +30,7 @@ export const ADS_MINIMUMS: Readonly<Record<string,
 /** Said on the form: an account may have a minimum of its own, which
  * is read only when the ad is built, before any ad starts. */
 export const ADS_ACCOUNT_MINIMUM_NOTE = "Facebook and Instagram, "
-  + "Google, X and Reddit may set their own minimum for your ad "
+  + "Google Search, X and Reddit may set their own minimum for your ad "
   + "account: if yours is higher than your budget gives it, we tell you "
   + "before any ad starts, and you raise the budget or untick that "
   + "platform.";
@@ -88,7 +88,7 @@ const SHAPE: Record<AdsNeed["kind"], RegExp> = {
 
 /** The names the client reads on the form. */
 export const ADS_PLATFORM_NAMES: Readonly<Record<string, string>> = {
-  meta: "Facebook and Instagram", tiktok: "TikTok", google: "Google",
+  meta: "Facebook and Instagram", tiktok: "TikTok", google: "Google Search",
   snapchat: "Snapchat", linkedin: "LinkedIn", x: "X", reddit: "Reddit" };
 const named = (p: string) => ADS_PLATFORM_NAMES[p] ?? p;
 

@@ -9546,11 +9546,12 @@
   },
   {
    "id": "evals/pool-exam/pictures-and-video/cases.json",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "\"quote\": \"Sum inside the estimate with at least 10 per ",
-    "cent spare\" ⏎ \"kind\": \"banned-model\","
+    "\"quote\": \"Cut shorter versions from the locked master, ",
+    "never the reverse.\" ⏎ \"quote\": \"Sum inside the estimate ",
+    "with at least 10 per cent spare\""
    ],
    "check": "review",
    "reasonKey": "guidance",

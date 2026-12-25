@@ -11,7 +11,7 @@ import {
   ADS_NEEDS, adsBudgetRefusal, adsNeedsRefusal,
 } from "./marketing-ads-needs";
 
-/** The platforms a client may tick (Google includes YouTube). */
+/** The platforms a client may tick ("google" is Google Search only). */
 export const ADS_PLATFORMS = ["meta", "tiktok", "google", "snapchat",
   "linkedin", "x", "reddit"] as const;
 /** Which reply doors each platform really has: a platform with no door

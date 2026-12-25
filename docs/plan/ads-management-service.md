@@ -7,7 +7,7 @@ answers section 7. Written 20 December 2026 (`LEDGER.md` 4un, 4uo).
 
 **What it is.** The second social service. The content service makes
 and schedules posts. This one runs the paid ads on every ad platform
-that serves the UAE (Meta, TikTok, Snapchat, Google and YouTube,
+that serves the UAE (Meta, TikTok, Snapchat, Google Search, YouTube,
 LinkedIn, X, Reddit) and answers the comments and messages that
 posts and ads bring in. It has its own order form and workflow. The
 client pays one month in full in advance; each month is a new order
@@ -125,7 +125,7 @@ spend, no campaign writer. UAE availability: not confirmed.
 tokens [S8]; the Ads API manages campaigns, ad squads and ads [S9]; an
 OAuth app follows Snap's terms [S10]. Code: no writer.
 
-**Google and YouTube.** Token levels: Test, Explorer (2,880 production
+**Google Ads.** Token levels: Test, Explorer (2,880 production
 operations a day), Basic, Standard (unlimited; about 10 business
 days) [S6]. Code: `connect-google` has readers and
 a dry-run builder (`gads-build.ts`); its gate refuses any change, so
@@ -262,7 +262,7 @@ before we take money.
 4. **Reply autonomy.** Advice: alone within written limits, sensitive
    topics always held; in week one the client sees every reply and
    may switch to approve-first.
-5. **Launch platforms.** Advice: Meta, TikTok, Google and YouTube,
+5. **Launch platforms.** Advice: Meta, TikTok, Google Search, YouTube,
    Snapchat; LinkedIn for business clients; X and Reddit later,
    after live checks and UAE availability are confirmed.
 6. **Name.** Show "Ads management"; keep id `paid-social`.
