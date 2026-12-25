@@ -130,26 +130,27 @@ export class PackAccess {
       throw new PackRefusal("the pattern is not a regular expression");
     }
     const hits: string[] = [];
+    let more = 0;
+    const take = (l: string, at: string) => {
+      if (!re.test(l)) return;
+      if (hits.length < MAX_HITS) hits.push(`${at}:${l.slice(0, 300)}`);
+      else more += 1;
+    };
+    const told = () => more === 0 ? hits : [...hits, `[${more} more lines `
+      + "match: name one pack or narrow the pattern]"];
     if (this.role !== undefined && (!where || where === ROLE_PACK)) {
-      this.role.split("\n").forEach((l, i) => {
-        if (hits.length < MAX_HITS && re.test(l)) {
-          hits.push(`${ROLE_PACK}/${ROLE_FILE}:${i + 1}:${l.slice(0, 300)}`);
-        }
-      });
-      if (where === ROLE_PACK) return hits;
+      this.role.split("\n").forEach((l, i) =>
+        take(l, `${ROLE_PACK}/${ROLE_FILE}:${i + 1}`));
+      if (where === ROLE_PACK) return told();
     }
     const ids = where ? [this.resolve(where).pack] : this.ids();
     for (const p of ids) {
       for (const f of this.files(p)) {
         const lines = readFileSync(this.resolve(`${p}/${f}`).abs, "utf8")
           .split("\n");
-        lines.forEach((l, i) => {
-          if (hits.length < MAX_HITS && re.test(l)) {
-            hits.push(`${p}/${f}:${i + 1}:${l.slice(0, 300)}`);
-          }
-        });
+        lines.forEach((l, i) => take(l, `${p}/${f}:${i + 1}`));
       }
     }
-    return hits;
+    return told();
   }
 }

@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { indexText } from "../../../tools/lib/knowledge-index.mjs";
 import { readAgentFile } from "../src/definition";
 import { Knowledge, KnowledgeRefusal, packSections } from "../src/knowledge";
+import { PackAccess } from "../src/packs";
 import { stepPreload } from "../src/preload";
 import { buildFullSystemPrompt, buildSystemPrompt } from "../src/prompt";
 import { sessionTools } from "../src/tools";
@@ -176,4 +177,13 @@ describe("the door's text and the prompt cache (LEDGER 4tz)", () => {
       expect(knowledgeSystem("S", k)).toBe(knowledgeSystem("S",
         { ...k, passageBlock: "## Q\ny" }));
     });
+});
+
+describe("a pack search with more hits than one answer holds", () => {
+  it("says how many more lines match", async () => {
+    const a = await readAgentFile(ROOT, TASK.agent);
+    const hits = new PackAccess(a.packs, a.body).grep(".");
+    expect(hits).toHaveLength(101);
+    expect(hits.at(-1)).toMatch(/^\[\d+ more lines match: /);
+  });
 });

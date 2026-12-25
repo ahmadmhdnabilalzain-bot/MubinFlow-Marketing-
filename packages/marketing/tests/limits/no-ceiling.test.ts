@@ -153,7 +153,7 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/contract/src/marketing-positioning.ts:NAME_MAX",
     "packages/contract/src/marketing-art-website-copy.ts:LEGAL_MAX",
   ]],
-  ["how many things one call, read or pass takes: not yet ruled", [
+  ["how many one call, read or pass takes: review sent to lead", [
     "packages/marketing/src/marketing/services/"
       + "chat-words.ts:MARKETING_TURN_MAX",
     "packages/marketing/src/marketing/services/support-answer.ts:MAX_PER_PASS",
@@ -207,7 +207,7 @@ const HELD_ROWS: [string, string[]][] = [
     "packages/marketing/src/marketing/services/intake-chat.ts:SUMMARY_HELD",
     "packages/marketing/src/marketing/services/intake-parts.ts:PARTS_HELD",
   ]],
-  ["a count of files, fields, claims or pages: not yet ruled", [
+  ["past it the file or part is held or listed, and said", [
     "packages/marketing/src/marketing/services/intake-chat.ts:UPLOADS_HELD",
     "packages/marketing/src/marketing/services/intake-file.ts:FIELDS_HELD",
     "packages/marketing/src/marketing/services/intake-parts.ts:CLAIMS_HELD",
