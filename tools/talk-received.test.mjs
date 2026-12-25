@@ -28,7 +28,8 @@ function world({ reads, change = true }) {
   };
   w.run = () => received(w.talks, { prefix: 'direction/x',
     channel: 'direction', maker: 'copywriter',
-    director: 'creative-director', say, material: () => w.material,
+    director: 'creative-director', say,
+    handlesHeld: 'test', material: () => w.material,
     save: () => { w.filed = structuredClone(w.talks); },
     redo: async (asked, isRuling) => {
       w.redos.push([asked, isRuling === true]);

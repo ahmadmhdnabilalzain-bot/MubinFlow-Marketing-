@@ -5,7 +5,7 @@
 // text; the call it makes names that channel.
 import fs from 'node:fs';
 import path from 'node:path';
-import { askUntil, onNewWork, SILENT, silentHeld }
+import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, settle, talkProblems, talksAt, unsettled }
@@ -67,11 +67,32 @@ export async function askerCheck(t, ask, work, save) {
   return v?.settled === true;
 }
 
+/** A talk left held: its work stops here. The talk is on its file. */
+export class TalkHeld extends Error {
+  constructor(talk, why, cause) {
+    super(why, { cause });
+    this.name = 'TalkHeld';
+    this.talk = talk;
+  }
+}
+
 /** `talk`, or a throw that says why it still holds the work. */
 export function unheld(talk) {
-  const [held] = talkProblems([talk]);
-  if (held) throw new Error(held);
+  const [why] = talkProblems([talk]);
+  if (why) throw new TalkHeld(talk, why);
   return talk;
+}
+
+/** The talk `id` as `run()` leaves it; a throw of it that leaves the talk
+ * held is a TalkHeld too. */
+async function run(talks, id, settled) {
+  try {
+    return await settled();
+  } catch (e) {
+    const talk = talks.find((t) => t.id === id);
+    if (talk && held(talk)) throw new TalkHeld(talk, e.message, e);
+    throw e;
+  }
 }
 
 /** The maker's read of the material, or LATER where it gave none in every
@@ -99,14 +120,17 @@ export const readBy = async (say, who, material, channel) => verdictOf(
 /** The maker given a direction confirms it, or asks the one who gave it.
  * `material()` is what was given now; `redo(asked, ruled)` gives it again,
  * `ruled` true where `asked` is a ruling. `act` stands in for that where
- * the ruled work is not the material; its result is checked alike. */
-export function received(talks, { prefix, channel, maker, director,
-  material, say, redo, act, save }) {
+ * the ruled work is not the material; its result is checked alike. A talk
+ * left held throws TalkHeld; `handlesHeld` is a caller's reason for taking
+ * it instead, and dealing with it itself. */
+export async function received(talks, { prefix, channel, maker, director,
+  material, say, redo, act, save, handlesHeld }) {
   // one ruling buys one redo, and only new material carries it out
   const made = act ?? onNewWork(material, async (order) => {
     await redo(order, true);
   });
-  return settle(talks, { id: nextTalkId(talks, prefix), channel,
+  const id = nextTalkId(talks, prefix);
+  const talk = await run(talks, id, () => settle(talks, { id, channel,
     opener: maker, answerer: director, about: 'Received and usable?',
     event: 'answerer',
     answer: material(), save,
@@ -116,7 +140,8 @@ export function received(talks, { prefix, channel, maker, director,
     act: checked(made, (t, said) => askerCheck(t,
       (task) => say(maker, 'confirm', task, channel),
       { work: material(), said }, save)),
-    ...bossTalk(say) });
+    ...bossTalk(say) }));
+  return handlesHeld ? talk : unheld(talk);
 }
 
 const files = new Map();
