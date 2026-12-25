@@ -31588,6 +31588,32 @@
    "kinds": "logo-and-identity"
   },
   {
+   "id": "L-5dw",
+   "source": {
+    "ledger": "5dw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the payment will be done once the full checklist is ",
+    "covered\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The unpaid study road is deleted. One test: every door, ",
+    "five services, unpaid, zero calls."
+   ],
+   "also": [
+    "tools/pay-first.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

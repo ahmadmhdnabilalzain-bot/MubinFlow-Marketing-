@@ -2869,3 +2869,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   Rule: every line that applies is closed before payment, whoever raised it and
   whenever. A line answered early is not asked again. A partial answer keeps it
   open and is followed up until it is whole, however often.
+- 5dw: before payment only the first chat, its own study and the brief run. No
+  concept, strategy, calendar, picture or other work starts, in any service,
+  until that order is paid; then the concepts start by themselves.

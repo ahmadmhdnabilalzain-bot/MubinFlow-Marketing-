@@ -5834,3 +5834,12 @@ The owner's words are in
   Rule: every line that applies is closed before payment, whoever raised it
   and whenever. A line answered early is not asked again. A partial answer
   keeps it open and is followed up until it is whole, however often.
+- **5dw** (2026-12-25) Owner: "the payment will be done once the full
+  checklist is covered"; "the concepts won't be shared unless the client
+  pays, because I'm thinking now the concepts actually involves a lot of AI
+  calls"; "we will collect all the information needed, and then we will tell
+  him here's the payment link. He pays, great, we start with concepts,
+  whatever, and it carries on". It repeats 4re, for every service.
+  Rule: before payment only the first chat, its own study and the brief run.
+  No concept, strategy, calendar, picture or other work starts, in any
+  service, until that order is paid; then the concepts start by themselves.

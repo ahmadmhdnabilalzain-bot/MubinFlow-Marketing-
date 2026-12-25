@@ -1629,6 +1629,20 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dw",
+  "grade": "partial",
+  "unit": "w-payment-door",
+  "plan": [
+   "The unpaid study road is deleted.",
+   "One test: every door, five services, unpaid, zero calls."
+  ],
+  "files": [
+   "tools/pay-first.test.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dv",
   "grade": "partial",
   "unit": "w-client-references",

@@ -48,7 +48,7 @@ is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
 5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
 2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
 old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
-order) 2gAiQEg8oUhH1EZipz, content L; 5dv: w-client-references.
+order) 2gAiQEg8oUhH1EZipz, content L; 5dv: T; 5dw: payment door.
 JOIN: app = w-talks-k (K), w-join-chat 2ehDAU9eN2GumQaRnf, M all.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE

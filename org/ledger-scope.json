@@ -1240,6 +1240,7 @@
   "5dr": "lead",
   "5dt": "lead",
   "5du": "lead",
+  "5dw": "lead",
   "5dv": "lead",
   "5ds": "lead",
   "5dj": [
@@ -4109,6 +4110,7 @@
   "5dp": "the talk code, the asks and the payment door carry it",
   "5dq": "the checklist files, the chat and the payment door carry it",
   "5dr": "how the lead applies an order; a test over the rows holds it",
+  "5dw": "the payment gate in code carries it, with a test per door",
   "5dv": "the intake list and the makers' asks carry it, with a test",
   "5du": "how the lead takes in the owner's paper, line by line",
   "5dt": "the code that builds a seat carries it, with a test",

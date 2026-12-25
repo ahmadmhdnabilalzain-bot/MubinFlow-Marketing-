@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T18:56Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T19:05Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -155,6 +155,12 @@ is added here the moment it comes.
   `----` To be tested in every service
 - **6.22** A partial answer: it goes deeper until it is whole
   `----` Found: a vague answer is asked deeper only once; that goes
+- **6.23** The payment link comes only when the whole list is covered
+  `o---` The link asks the list, by report; I check the joined version
+- **6.24** No concept and no other work before payment, in every service
+  `----` Found: an old road could make strategy and logo ideas unpaid
+- **6.25** He pays, and the concepts start by themselves
+  `----` To be tested in every service
 
 ## 7 Task 4: an agent for every task
 
