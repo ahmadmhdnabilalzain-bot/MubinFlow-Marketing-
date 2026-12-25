@@ -21,6 +21,7 @@ import {
   marketingConsultTodo, marketingTaskId,
 } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
+import { marketingMeetingSettle } from "./talks-c";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -193,7 +194,10 @@ async function move(tx: Tx, env: MarketingToolEnv, id: string, now: string,
       // the short task of several hand-overs ends by its own word
       && (r.channel !== "hand-over" || run.task.key === r.id)
       ? { moved: run.task.id } : {}) });
-  return bad ?? marketingOk({ talk: r.id, state: next.state,
+  const settled = bad === null && next.channel === "meeting-decisions"
+    && next.state === "confirmed"
+    ? await marketingMeetingSettle(tx, next, now) : null;
+  return bad ?? settled ?? marketingOk({ talk: r.id, state: next.state,
     asker: r.asker });
 }
 

@@ -83,10 +83,10 @@
    "id": "meeting-decisions",
    "road": "app",
    "gate": "app",
-   "built": false,
-   "opener": "the chair",
-   "answerer": "each attendee",
-   "confirm": "each attendee confirms or records dissent",
+   "built": true,
+   "opener": "each attendee, asked for the chair's close",
+   "answerer": "the chair",
+   "confirm": "each attendee confirms or records dissent; then it closes",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
@@ -97,7 +97,7 @@
    "id": "meeting-action",
    "road": "app",
    "gate": "app",
-   "built": false,
+   "built": true,
    "opener": "the chair",
    "answerer": "each action owner",
    "confirm": "the owner reports done and the chair confirms",
@@ -109,10 +109,10 @@
    "id": "council",
    "road": "app",
    "gate": "app-delivery",
-   "built": false,
-   "opener": "the council chair",
-   "answerer": "each seat",
-   "confirm": "each seat confirms the ruling on its points",
+   "built": true,
+   "opener": "each seat of the council, on its own points",
+   "answerer": "the council chair",
+   "confirm": "each seat confirms the ruling; the run is refused until then",
    "sites": [
     "packages/marketing/src/marketing/services/council-round.ts",
     "packages/marketing/src/marketing/services/council-types.ts",
@@ -120,7 +120,8 @@
     "tools/lib/council-resume.mjs",
     "tools/lib/visual-flow-council.mjs",
     "packages/runner/src/council-member.ts",
-    "packages/runner/src/council-members.ts"
+    "packages/runner/src/council-members.ts",
+    "packages/marketing/src/marketing/services/talks-c.ts"
    ]
   },
   {

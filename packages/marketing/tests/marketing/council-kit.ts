@@ -127,6 +127,8 @@ function benchAnswer(a: MarketingCouncilAsk, pick: string): string {
 
 function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
   if (s.text?.(a.phase) !== undefined) return s.text(a.phase)!;
+  if (a.prompt.startsWith("Confirm the ruling")) return JSON.stringify({
+    confirm: true, words: "Agreed: I take the five." });
   if (a.phase === "brainstorm") return JSON.stringify({
     sector: `sector ${id}`, attractive: `attractive ${id}`,
     extraValue: `value ${id}`,
