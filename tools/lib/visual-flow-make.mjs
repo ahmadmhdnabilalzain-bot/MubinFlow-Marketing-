@@ -18,7 +18,7 @@ import {
   READ, READ_SIGNER, READ_WRITER, arabicKept, filedVersion, makeProblems,
 } from './make-rules.mjs';
 import {
-  CHECK_FIRST, makeTodo, returnedOf, sharedOf,
+  CHECK_FIRST, makeTodo, ownOf, returnedOf, sharedOf,
 } from './make-text.mjs';
 import { gateBrief } from './gate-rules.mjs';
 import { makeRead } from './make-read.mjs';
@@ -88,7 +88,9 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
   const back = next.fix ? { openItems: [], back: { status:
     'changes-requested', by: [], notes: next.fix, blocking: [] } }
     : next.kind === 'submit'
-      ? returnedOf(doc.record.envelope, life.signer) : undefined;
+      ? returnedOf(doc.record.envelope, life.signer)
+      : ['sign-off', 'review'].includes(next.kind)
+        ? ownOf(doc.record.envelope, next.agent) : undefined;
   const from = next.builtFrom ?? (next.kind === 'start'
     ? life.needs.filter((n) => n === 'client-brief').map((n) =>
       ({ artifact: n, version: 1 })) : [{ artifact, version: next.version }]);
