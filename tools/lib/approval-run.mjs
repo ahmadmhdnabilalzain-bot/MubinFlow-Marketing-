@@ -126,7 +126,7 @@ const secondReadOf = (run) => run.talks.findLast((t) => t.channel
 async function secondStop(run, seat) {
   await finishTalks(run);
   const t = secondReadOf(run);
-  if (t) t.stopped = t.turns.length;
+  if (t) t.readStopped = t.turns.length;
   await run.save?.();
   return { status: 'held', by: seat, records: run.records,
     secondStop: true };
@@ -135,7 +135,7 @@ async function secondStop(run, seat) {
 /** After a stop nothing is bought again: only an answer to its hold, filed
  * on the talk, has the seat read once more. */
 async function readAgain(run, t) {
-  if (t.turns.slice(t.stopped).some((x) => x.released)) {
+  if (t.turns.slice(t.readStopped).some((x) => x.released)) {
     return lastRead(run, t.asker);
   }
   return { status: 'held', by: t.asker, records: run.records,
@@ -286,7 +286,7 @@ async function climb(run, opts) {
   if (back) return back;
   await takenUp(run);
   const read = secondReadOf(run);
-  if (read?.stopped !== undefined) return readAgain(run, read);
+  if (read?.readStopped !== undefined) return readAgain(run, read);
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);

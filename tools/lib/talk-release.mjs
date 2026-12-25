@@ -24,7 +24,7 @@ function heard(t, how, done) {
 function released(value, how, done) {
   if (!value || typeof value !== 'object') return value;
   if (isTalk(value)) {
-    if (value.stopped !== undefined
+    if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
     if (!held(value) || !how.wanted(value.id)) return value;
     done.push(value.id);

@@ -11,6 +11,9 @@ import { loadApprovals } from './lib/approvals.mjs';
 import { releaseFile } from './lib/talk-release.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 
+const { MarketingConsult } = await import(
+  '../packages/contract/src/marketing-consult.ts');
+
 const root = new URL('..', import.meta.url).pathname;
 const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));
 const matrix = loadApprovals(root);
@@ -58,6 +61,13 @@ test('a run after the second stop makes no call; the answer to the hold '
   const first = await w.run();
   assert.equal(first.status, 'held');
   assert.equal(w.calls.filter((c) => c === 'second-read').length, 1);
+  // no field the talk contract names is given another meaning
+  for (const t of readKept(w.file)) {
+    for (const [key, value] of Object.entries(t)) {
+      const field = key !== 'channel' && MarketingConsult.shape[key];
+      if (field) assert.ok(field.safeParse(value).success, key);
+    }
+  }
   for (let n = 0; n < 2; n += 1) {
     const again = await w.run();
     assert.equal(again.status, 'held');
