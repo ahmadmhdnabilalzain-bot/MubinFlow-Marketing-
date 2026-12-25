@@ -444,7 +444,9 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   const unheard = await draftSay({ file: fileName, artifact, jobsRoot,
     jobNumber: opts['job-number'], seat: deps.seat });
   if (unheard) return refuse([unheard]);
-  order.talks = deps.read(fileName).talks;
+  // the say writes the file itself: its talks and held rows stand
+  ({ talks: order.talks, approvals: order.approvals }
+    = deps.read(fileName));
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };
   if (arabicKept(order.names)) order.names.arKept = true;

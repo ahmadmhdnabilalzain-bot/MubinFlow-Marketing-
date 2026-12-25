@@ -95,3 +95,16 @@ test('the line drops at the one who asked: a try left, no row', async () => {
   assert.deepEqual((order().approvals ?? []).filter((r) => r.kind === 'held'),
     []);
 });
+
+test('released and then delivered: the clock takes the row off', async () => {
+  const { file, order } = await ruledOpen();
+  await clock(file, false, []);
+  const was = order();
+  assert.equal(was.approvals.filter((r) => r.kind === 'held').length, 1,
+    'set-up: no row');
+  fs.writeFileSync(file, JSON.stringify({ ...was,
+    talks: [reopen(was.talks[0], 'Try again.')] }));
+  await clock(file, true, []);
+  assert.ok(order().talks[0].acted, 'set-up: not delivered');
+  assert.deepEqual(order().approvals.filter((r) => r.kind === 'held'), []);
+});
