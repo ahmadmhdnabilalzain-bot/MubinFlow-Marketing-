@@ -15,7 +15,7 @@ import {
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
-import { marketingKeyedId } from "./common";
+import { clip, marketingKeyedId } from "./common";
 import { marketingTalkHeldAlarm } from "./talks-held";
 
 /** What the seats say, in their own words; null when a seat gave nothing
@@ -33,8 +33,6 @@ export type MarketingTeamSeats = {
 /** The seat answered but what it decided could not be done: no fault of
  * the seat's, so it is not counted and the next turn tries again. */
 export class MarketingTeamActFailed extends Error {}
-
-const clip = (s: string, n = 600) => s.length > n ? s.slice(0, n) : s;
 
 export const marketingTeamTalkId = (client: string, key: string,
   filed: string): string =>
