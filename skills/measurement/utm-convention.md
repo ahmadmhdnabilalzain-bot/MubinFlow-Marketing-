@@ -1,7 +1,6 @@
 # UTM convention
 
-Verified: 2026-12-14 (Meta, TikTok, the client's mail tool macros and settings
-read).
+Verified: 2026-12-14 (Meta and TikTok macros and settings read).
 
 Use when tagging any link, when auditing tracking, or when traffic shows
 as direct, unassigned or split across spellings. The campaign value
@@ -11,17 +10,17 @@ comes from [naming conventions](naming-conventions.md).
 
 - Lines 19-38: what the parameters mean.
 - Lines 39-61: agency rules.
-- Lines 62-130: the allowed values.
-- Lines 131-196: examples.
-- Lines 197-244: platform tagging mechanics.
-- Lines 245-266: what breaks reports.
-- Lines 267-274: quality gate.
+- Lines 62-128: the allowed values.
+- Lines 129-186: examples.
+- Lines 187-214: platform tagging mechanics.
+- Lines 215-236: what breaks reports.
+- Lines 237-244: quality gate.
 
 ## What the parameters mean
 
 From the analytics documentation [S38]:
 - `utm_source`: where the traffic comes from (the referrer).
-- `utm_medium`: the marketing medium (cpc, email and so on).
+- `utm_medium`: the marketing medium (cpc, social and so on).
 - `utm_campaign`: the campaign name, product or promotion.
 - `utm_term`: the paid keyword.
 - `utm_content`: tells apart creatives or links in the same campaign.
@@ -64,9 +63,8 @@ utm-case-normalisation.md).
 
 `utm_source` (the platform or sender, lowercase, one word):
 `google`, `bing`, `facebook`, `instagram`, `tiktok`, `linkedin`,
-`youtube`, `snapchat`, `x`, the sending tool's name, `whatsapp`,
-`sms`, `newsletter`, `qr`, `gbp` (Google Business Profile),
-`partner-<name>`. Use the site's own name for Meta traffic (`facebook`
+`youtube`, `snapchat`, `x`, `whatsapp`, `qr`, `gbp` (Google Business
+Profile), `partner-<name>`. Use the site's own name for Meta traffic (`facebook`
 or `instagram`): Google's page names Facebook as a social site; whether
 `meta` is on its list of social sites was not confirmed, so do not use
 it [unverified].
@@ -85,8 +83,8 @@ analytics default channel group rules, which are not case sensitive
   bare medium `video`: any medium containing "video" is Organic Video
   [S66].
 - `display` (also `banner`, `cpm`) is Display [S66].
-- `email` is Email; `sms` is SMS; `affiliate` is Affiliates;
-  `referral` is Referral; `organic` is Organic Search [S66].
+- `affiliate` is Affiliates; `referral` is Referral; `organic` is
+  Organic Search [S66].
 - `social` for unpaid posts and link-in-bio: Organic Social takes a
   social-site source or one of the media `social`, `social-network`,
   `social-media`, `sm` [S66]. The medium `organic-social` is not on
@@ -120,9 +118,8 @@ organic AI referrals, as in ai-search paid-in-answers.md.
 `utm_campaign`: the campaign name from the naming convention, for
 example `rim_uae_sal_meta_eid-gifting_202703`.
 
-`utm_content`: the ad or link name: `c0142_vid_proof_book_v2`; for email,
-the position (`hero`, `footer`, `e2-cta`); for a button on a poster,
-`poster-door`.
+`utm_content`: the ad or link name: `c0142_vid_proof_book_v2`; for a
+button on a poster, `poster-door`.
 
 `utm_term`: the keyword, search campaigns only, and only if auto-tagging
 is not already supplying it.
@@ -139,6 +136,7 @@ https://rimalroastery.example/collections/gifts
 &utm_campaign=rim_uae_sal_meta_eid-gifting_202703
 &utm_content=c0142_vid_proof_shop_v2
 ```
+
 
 LinkedIn lead ad landing page for Tharwa Advisory:
 ```
@@ -211,11 +209,6 @@ therefore do not appear under Paid Social in the default groups.
   upgraded Smart+ campaigns `__ADID_V2_NAME__` and `__ADID_V2__`.
   An option adds `utm_source` and `utm_medium` automatically; turn it
   on, then check nothing doubles [S16510].
-- **Other email and messaging tools**: many add UTMs automatically;
-  check what yours adds so that nothing is overwritten or doubled.
-  Mailchimp's help pages for this returned "page not found" on
-  2026-12-14, so its settings are [unverified]. Read the tool's own
-  page before relying on it.
 - **Link shorteners and bio tools**: some drop parameters or add their
   own redirect. Click the live link, never trust the builder preview.
 
@@ -257,7 +250,7 @@ therefore do not appear under Paid Social in the default groups.
   name must stay stable, because name macros freeze at first publish
   [S16509].
 - Google Ads: keep auto-tagging on and still add full UTMs [S65].
-- Email and bio-link tools: tag by hand and click the live link.
+- Bio-link tools: tag by hand and click the live link.
 - Many ads, one landing page: use `utm_content` for the creative, not
   a new campaign value.
 
