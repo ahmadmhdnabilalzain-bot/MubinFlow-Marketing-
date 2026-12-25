@@ -12,6 +12,7 @@ import { ownerJudges } from './judge-by.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
+import { stopped } from './talk-ruling.mjs';
 import { RULE_ASK, HAVE_ASK, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -91,6 +92,9 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
       return handed(t) === ready(kind, build) ? null
         : { event: ready(kind, build) };
     },
+    // a ruled talk is acted on only by a build handed over after it
+    act: (_order, t) => (handed(t) === ready(kind, build) ? { nothing: true }
+      : { event: ready(kind, build) }),
     ...up, save }));
 }
 
@@ -115,9 +119,21 @@ export async function buildTalks(ctx, kind, entry) {
   }
 }
 
-/** No further build of this kind will be made: every talk still open
- * goes to the manager, who rules. */
-export async function buildRuled(ctx, kind, fact) {
+/** The ruling the builder has not yet built on, or undefined. */
+export function owedRuling(order, kind) {
+  const t = (order.talks ?? []).findLast((x) => x.channel === CHANNEL
+    && x.to === MAKER && x.id.startsWith(`${kind}/`) && x.stands === false
+    && !x.acted);
+  return t?.turns.findLast((x) => x.kind === 'ruling')?.text;
+}
+
+/** What the builder is told: the fault, and the ruling where one is owed. */
+export const withRuling = (note, ruling) => (ruling
+  ? `${note} The ruling, which you follow: ${ruling}` : note);
+
+/** Every talk still open goes to the manager, who rules. `left`: a repair
+ * is still to be paid for, so nothing is held yet. */
+export async function buildRuled(ctx, kind, fact, left = false) {
   const order = readOrder(ctx.file);
   const talks = order.talks ?? [];
   const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
@@ -125,11 +141,14 @@ export async function buildRuled(ctx, kind, fact) {
     && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
   for (const t of open) {
     const { say, ...up } = seatsOf(ctx);
-    refused(await raiseNow(talks, t.id, { fact, up, save }));
+    // with a repair left the ruling stays open for the builder's next one
+    const act = left && t.to === MAKER ? () => ({ nothing: true }) : undefined;
+    refused(await raiseNow(talks, t.id, { fact, up: { ...up, act }, save }));
   }
   // no build is left: what was ruled not to stand is held
-  for (const t of talks.filter((x2) => x2.channel === CHANNEL
-    && x2.id.startsWith(`${kind}/`) && x2.stands === false)) {
+  for (const t of left ? [] : talks.filter((x2) => x2.channel === CHANNEL
+    && x2.id.startsWith(`${kind}/`)
+    && x2.stands === false && (!x2.acted || stopped(x2)))) {
     fileHeld(ctx.file, { order: ctx.jobNumber, matter: t.id, seat: t.to,
       why: `${kind} is held: ${t.ruler} ruled the build does not stand and `
         + 'no further build is made' });
