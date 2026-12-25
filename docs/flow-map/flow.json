@@ -8162,7 +8162,7 @@
       "rules": {
         "checklists": 2,
         "frameworks": 27,
-        "playbooks": 14,
+        "playbooks": 15,
         "named": {
           "count": 2,
           "files": [

@@ -39,7 +39,7 @@ package and pays. You do not rewrite another discipline's content.
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
 9. [!] No result is guaranteed; no claim of compliance.
-10. [!] For a social-media client: two packages, 16 and 30 pieces per
+10. [!] For a social-media client: two packages, 12 and 24 pieces per
        period, no VAT charged (package 1 listed as piece ids of package 2);
        each price is the table's, or `price not set yet`, never worked out
        per client, and the signed cost sheet shows the margin (a plan

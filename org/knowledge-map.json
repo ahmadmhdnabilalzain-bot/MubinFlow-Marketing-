@@ -3686,10 +3686,6 @@
    "why": "the lead's hand-over file, not guidance for making"
   },
   {
-   "match": "docs/direction/",
-   "why": "the owner's plans: read by the lead, quoted in the ledger"
-  },
-  {
    "match": "docs/owner/",
    "why": "the owner's plans: read by the lead, quoted in the ledger"
   },
@@ -4207,15 +4203,6 @@
   },
   {
    "match": [
-    "skills/graphic-designer/library/f1/rimal-share-sti",
-    "cker-email.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
-   "match": [
     "skills/copywriter/examples/rimal-instagram-caption",
     "s.md"
    ],
@@ -4233,21 +4220,6 @@
    "match": [
     "skills/copywriter/frameworks/social-search-words.m",
     "d"
-   ],
-   "services": [
-    "social-content"
-   ]
-  },
-  {
-   "match": "skills/copywriter/playbooks/creator-scripts.md",
-   "services": [
-    "social-content"
-   ]
-  },
-  {
-   "match": [
-    "skills/copywriter/library/d22/creator-scripts-choo",
-    "sing.md"
    ],
    "services": [
     "social-content"
@@ -4281,24 +4253,6 @@
    ]
   },
   {
-   "match": [
-    "skills/copywriter/library/l8/billboard-and-speech.",
-    "md"
-   ],
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
-   "match": [
-    "skills/copywriter/examples/rimal-ramadan-whatsapp.",
-    "md"
-   ],
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
    "match": "skills/copywriter/playbooks/seo-article.md",
    "services": [
     "website",
@@ -4311,24 +4265,6 @@
      "inline": false
     }
    }
-  },
-  {
-   "match": [
-    "skills/creative-director/library/j9/ooh-cinema-dir",
-    "ection.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
-   "match": [
-    "skills/creative-director/playbooks/brief-a-creator",
-    ".md"
-   ],
-   "services": [
-    "social-content"
-   ]
   },
   {
    "match": "skills/gulf-reader/examples/daleel-reel-read.md",
@@ -5454,16 +5390,6 @@
   },
   {
    "match": [
-    "skills/account-manager/playbooks/integrated-campai",
-    "gn.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/account-manager/templates/agency-recommenda",
     "tion.md"
    ],
@@ -5982,22 +5908,6 @@
   },
   {
    "match": [
-    "skills/community/frameworks/building-a-brand-commu",
-    "nity.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
     "skills/community/frameworks/clinic-review-replies.",
     "md"
    ],
@@ -6364,38 +6274,6 @@
    }
   },
   {
-   "match": [
-    "skills/community/frameworks/whatsapp-economics-and",
-    "-policy.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community/frameworks/whatsapp-message-count",
-    "-design.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "skills/community/owner-terms.md",
    "services": [
     "social-campaigns"
@@ -6520,40 +6398,8 @@
   },
   {
    "match": [
-    "skills/community/playbooks/run-an-advocate-program",
-    "me.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
     "skills/community/playbooks/run-dm-funnels-and-shop",
     "-questions.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community/playbooks/source-and-brief-ugc-cr",
-    "eators.md"
    ],
    "services": [
     "social-campaigns"
@@ -6919,16 +6765,6 @@
    "byName": true
   },
   {
-   "match": [
-    "skills/costing/frameworks/hybrid-shoot-and-quotes.",
-    "md"
-   ],
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/costing/playbooks/cost-the-post-mix.md",
    "services": [
     "social-content"
@@ -7233,16 +7069,6 @@
   },
   {
    "match": [
-    "skills/film-editor/frameworks/cinema-master-route.",
-    "md"
-   ],
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/film-editor/frameworks/code-rendered-video.",
     "md"
    ],
@@ -7530,13 +7356,6 @@
    "byName": true
   },
   {
-   "match": "skills/film-editor/playbooks/cut-creator-style.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/film-editor/playbooks/cut-for-continuity.md",
    "services": [
     "ugc-photo-video"
@@ -7621,16 +7440,6 @@
    "match": [
     "skills/film-editor/playbooks/sacred-script-in-fram",
     "e.md"
-   ],
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/film-editor/playbooks/same-day-event-edit.m",
-    "d"
    ],
    "services": [
     "ugc-photo-video"
@@ -7728,28 +7537,8 @@
   },
   {
    "match": [
-    "skills/film-producer/frameworks/camera-specs-and-f",
-    "licker.md"
-   ],
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/film-producer/frameworks/durations-and-vers",
     "ions.md"
-   ],
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/film-producer/frameworks/flicker-and-tlci.m",
-    "d"
    ],
    "services": [
     "ugc-photo-video"
@@ -7856,16 +7645,6 @@
   },
   {
    "match": "skills/film-producer/playbooks/review-gates.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/film-producer/playbooks/storage-and-disclos",
-    "ure.md"
-   ],
    "services": [
     "ugc-photo-video"
    ],
@@ -8214,16 +7993,6 @@
   },
   {
    "match": [
-    "skills/graphic-designer/playbooks/press-and-screen",
-    "-on-site.md"
-   ],
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/graphic-designer/playbooks/template-system.",
     "md"
    ],
@@ -8348,16 +8117,6 @@
   },
   {
    "match": [
-    "skills/managing-director/templates/agency-scorecar",
-    "d.md"
-   ],
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/marketing-analyst/frameworks/llm-assisted-a",
     "nalysis.md"
    ],
@@ -8370,16 +8129,6 @@
    "match": [
     "skills/marketing-analyst/templates/client-report.m",
     "d"
-   ],
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/marketing-analyst/templates/effectiveness-c",
-    "ase.md"
    ],
    "services": [
     "website"
@@ -8707,26 +8456,6 @@
    "byName": true
   },
   {
-   "match": [
-    "skills/operations-manager/templates/resource-confi",
-    "rmation.md"
-   ],
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/operations-manager/templates/security-quest",
-    "ionnaire-answers.md"
-   ],
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/operations-manager/templates/sop.md",
    "services": [
     "website"
@@ -8809,16 +8538,6 @@
   },
   {
    "match": "skills/platform-specs/ads/ai-search-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/platform-specs/ads/broadcast-cinema-and-ang",
-    "hami.md"
-   ],
    "services": [
     "social-campaigns"
    ],
@@ -9384,28 +9103,8 @@
   },
   {
    "match": [
-    "skills/ppc-specialist/playbooks/creator-spark-part",
-    "nership-ads.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
     "skills/ppc-specialist/playbooks/demand-gen-youtube",
     ".md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/ppc-specialist/playbooks/direct-publisher-b",
-    "uys.md"
    ],
    "services": [
     "social-campaigns"
@@ -9468,16 +9167,6 @@
   },
   {
    "match": "skills/ppc-specialist/playbooks/linkedin.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/ppc-specialist/playbooks/marketplace-ooh-li",
-    "nkups.md"
-   ],
    "services": [
     "social-campaigns"
    ],
@@ -10760,13 +10449,6 @@
    "byName": true
   },
   {
-   "match": "skills/video-production/budgets-and-roles.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/video-production/camera-movement-and-lenses",
     ".md"
@@ -10866,13 +10548,6 @@
    "byName": true
   },
   {
-   "match": "skills/video-production/live.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/video-production/music-and-sound.md",
    "services": [
     "ugc-photo-video"
@@ -10881,16 +10556,6 @@
   },
   {
    "match": "skills/video-production/performance-creative.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
-   "match": [
-    "skills/video-production/performance-rights-and-scr",
-    "eens.md"
-   ],
    "services": [
     "ugc-photo-video"
    ],

@@ -6,7 +6,7 @@ These three units were running when the lead's session was handed
 over (2026-12-06). Their instructions had been given by message, not
 by file; this file is their record, so that a new lead can check the
 branches or start the units again. Each is a worker's brief: read
-`CLAUDE.md`, `docs/direction/2026-12-06-owner-direction-28.md` to
+`CLAUDE.md`, `docs/history/chat-owner-2026-12-06-28.md` to
 `-31.md`, `LEDGER.md` 4ab to 4af and
 `docs/superpowers/specs/2026-12-06-studio-design.md` first. Open no
 pull request. Lines at most 80 characters. British spelling. No

@@ -18,15 +18,16 @@
   ]},
   {"file":
    "g8-index.md",
-   "hash":"34f5d28e3f",
+   "hash":"293edd353d",
    "tags":[
-   "library","client","renewals","first","buyers","craft","decision",
-   "gulf"
+   "library","client","renewals","first","names","buyers","craft",
+   "decision"
   ],"sections":[
    [1,1,"Gulf client craft, growth and money talk (unit G8)"],
-   [10,2,"Gulf client craft (M1-03)"],
-   [37,2,"Growth, retention and money talk (M1-08)"],
-   [54,2,"Which file for which brief"]
+   [11,2,"Gulf client craft (M1-03)"],
+   [38,2,"Growth, retention and money talk (M1-08)"],
+   [55,2,"Worked examples"],
+   [58,2,"Which file for which brief"]
   ]},
   {"file":
    "sources.md",
@@ -162,7 +163,7 @@
  {"dir":"checklists","files":[
   {"file":
    "asset-verdicts.md",
-   "hash":"306718c37b",
+   "hash":"23669087d6",
    "tags":[
    "claims","verdicts","approval","approver","asset","consent","date",
    "file"
@@ -171,15 +172,15 @@
    [7,2,"The three verdicts"],
    [19,2,"Verdict table (shape)"],
    [27,2,"Rules by claim type"],
-   [54,2,"Evidence on file"],
-   [60,2,"Fails the checklist when"]
+   [57,2,"Evidence on file"],
+   [63,2,"Fails the checklist when"]
   ]},
   {"file":
    "brief-coverage.md",
-   "hash":"ebdd89b615",
+   "hash":"16133c245b",
    "tags":[
    "line","brief","client","deliverable","missing","plan","anything",
-   "every"
+   "creators"
   ],"sections":[
    [1,1,"Checklist: brief to deliverable"]
   ]},
@@ -198,9 +199,9 @@
   ]},
   {"file":
    "client-facing-pages.md",
-   "hash":"9dff228c5c",
+   "hash":"a1681289ef",
    "tags":[
-   "client","cost","pages","agency","internal","line","never","note"
+   "cost","client","pages","agency","internal","line","never","note"
   ],"sections":[
    [1,1,"Checklist: client-facing pages"]
   ]},
@@ -253,7 +254,7 @@
   ]},
   {"file":
    "onboarding-review.md",
-   "hash":"46de295d26",
+   "hash":"19ba9ee965",
    "tags":[
    "client","never","brief","document","known","access","honest",
    "checklist"
@@ -261,11 +262,11 @@
    [1,1,"Checklist: onboarding review"],
    [8,2,"Client brief"],
    [27,2,"Access checklist"],
-   [40,2,"Onboarding pack"]
+   [41,2,"Onboarding pack"]
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"95658cf54e",
+   "hash":"861949184e",
    "tags":[
    "client","action","names","price","reads","claim","first","month"
   ],"sections":[
@@ -298,7 +299,7 @@
  {"dir":"examples","files":[
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"414b7ba53e",
+   "hash":"e87e5dc62b",
    "tags":[
    "pages","arabic","client","product","order","store","version","owner"
   ],"sections":[
@@ -311,11 +312,11 @@
    [103,2,"Tiers"],
    [123,2,"What is measured"],
    [129,2,"What we advise against"],
-   [137,2,"What we assumed"],
-   [140,2,"Questions for you"],
-   [147,2,"The choice"],
-   [151,2,"Open items"],
-   [155,2,"Hand-off"]
+   [138,2,"What we assumed"],
+   [141,2,"Questions for you"],
+   [148,2,"The choice"],
+   [152,2,"Open items"],
+   [156,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
@@ -395,7 +396,7 @@
   ]},
   {"file":
    "work-request-rimal.md",
-   "hash":"6889d7b102",
+   "hash":"1e66ad57dc",
    "tags":[
    "date","layla","launch","orders","roasted","founder","influencers",
    "omar"
@@ -414,9 +415,9 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"5828771063",
+   "hash":"83dd4807fa",
    "tags":[
-   "hours","sheet","price","order","cost","monthly","paid","cent"
+   "hours","price","sheet","order","cost","monthly","paid","cent"
   ],"sections":[
    [1,1,"Framework: account financials"],
    [10,2,"When to use, and when not"],
@@ -470,7 +471,7 @@
   ]},
   {"file":
    "bad-news-recovery.md",
-   "hash":"196883b8bf",
+   "hash":"6a776f25ca",
    "tags":[
    "cost","client","error","order","price","unit","list","below"
   ],"sections":[
@@ -538,7 +539,7 @@
   ]},
   {"file":
    "commercial-basics.md",
-   "hash":"0d59c0ac1a",
+   "hash":"c234b67ecc",
    "tags":[
    "payment","client","report","agency","terms","invoice","paid","notice"
   ],"sections":[
@@ -547,11 +548,11 @@
    [12,2,"Fee models"],
    [33,2,"Payment terms"],
    [52,2,"Notice, intellectual property and reporting positions"],
-   [78,2,"Cheques and late payment"],
-   [95,2,"An order not yet paid"],
-   [102,2,"Why a payment waits"],
-   [113,2,"Worked mini-example"],
-   [120,2,"Failure modes"]
+   [79,2,"Cheques and late payment"],
+   [96,2,"An order not yet paid"],
+   [103,2,"Why a payment waits"],
+   [114,2,"Worked mini-example"],
+   [121,2,"Failure modes"]
   ]},
   {"file":
    "communication-cadence.md",
@@ -1031,7 +1032,7 @@
   ]},
   {"file":
    "client-crisis-desk.md",
-   "hash":"23b10d4789",
+   "hash":"91c6553bfa",
    "tags":[
    "post","desk","minutes","adviser","clock","times","wait","approver"
   ],"sections":[
@@ -1137,9 +1138,9 @@
   ]},
   {"file":
    "escalation-talks.md",
-   "hash":"71d98e7fcd",
+   "hash":"2a4749a7ec",
    "tags":[
-   "clients","note","facts","write","date","first","hold","offered"
+   "clients","note","facts","write","date","first","offered","hold"
   ],"sections":[
    [1,1,"Playbook: escalate and hold difficult conversations"],
    [6,2,"Trigger"],
@@ -1154,14 +1155,14 @@
    [144,2,"Prevention list for a money error in a live advert"],
    [157,2,"Holding lines"],
    [170,2,"The press rule"],
-   [176,2,"Evidence preservation"],
-   [185,2,"Liability cap and remedies"],
-   [198,2,"Cover when the Managing Director cannot be reached"],
-   [210,2,"Quality gate"],
-   [215,2,"Output"],
-   [219,2,"Failure modes"],
-   [231,2,"Effort"],
-   [235,2,"Choosing"]
+   [179,2,"Evidence preservation"],
+   [188,2,"Liability cap and remedies"],
+   [201,2,"Cover when the Managing Director cannot be reached"],
+   [213,2,"Quality gate"],
+   [218,2,"Output"],
+   [222,2,"Failure modes"],
+   [234,2,"Effort"],
+   [238,2,"Choosing"]
   ]},
   {"file":
    "feedback-rounds.md",
@@ -1266,7 +1267,7 @@
   ]},
   {"file":
    "production-handover.md",
-   "hash":"f6875f8083",
+   "hash":"a55c1581a5",
    "tags":[
    "master","right","arabic","asset","client","delivery","adaptation",
    "date"
@@ -1274,14 +1275,14 @@
    [1,1,"Playbook: production hand-over and asset delivery"],
    [5,2,"When to use, and when not"],
    [15,2,"Steps"],
-   [51,2,"Retail and print notes [judgment]"],
-   [57,2,"Worked example: Rimal Roastery capsule launch"],
-   [64,2,"Failure modes"],
-   [71,2,"Choosing"]
+   [52,2,"Retail and print notes [judgment]"],
+   [58,2,"Worked example: Rimal Roastery capsule launch"],
+   [65,2,"Failure modes"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"7e92b5a7a5",
+   "hash":"dc948e1feb",
    "tags":[
    "client","assessment","tiers","price","never","done","holds","line"
   ],"sections":[
@@ -1297,7 +1298,7 @@
   ]},
   {"file":
    "regulated-launch.md",
-   "hash":"2c417bcb46",
+   "hash":"bc51146a6a",
    "tags":[
    "claims","date","assets","waves","working","count","path","approval"
   ],"sections":[
@@ -1307,10 +1308,10 @@
    [53,2,"Critical path: counting working days with float"],
    [100,2,"Wave table (example shape)"],
    [111,2,"Spoken claims and media phasing"],
-   [121,2,"Who says what"],
-   [136,2,"Quality gate"],
-   [143,2,"Output"],
-   [149,2,"Failure modes"]
+   [122,2,"Who says what"],
+   [137,2,"Quality gate"],
+   [144,2,"Output"],
+   [150,2,"Failure modes"]
   ]},
   {"file":
    "request-to-brief.md",
@@ -1404,7 +1405,7 @@
  {"dir":"templates","files":[
   {"file":
    "agency-recommendation.md",
-   "hash":"44853b902d",
+   "hash":"77001a4de2",
    "tags":[
    "client","line","price","tiers","assessments","choice","name","reads"
   ],"sections":[

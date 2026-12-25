@@ -46,6 +46,7 @@ function world() {
     },
     form: async () => FORM,
     account: async () => ({ currency: "AED", timeZone: null }),
+    shape: async () => ({ width: 1080, height: 1920, bytes: 1 }),
     address: async (_c, f) => `https://files.example/${f}`,
     business: async () => ({ name: "Demo Bakery",
       site: "https://bakery.example/" }) };
@@ -54,7 +55,9 @@ function world() {
 
 const media = { meta: { kind: "image", file: "a/bread.jpg" },
   tiktok: { kind: "video", file: "a/oven.mp4" }, x: undefined,
-  pinterest: { kind: "image", file: "a/bread.jpg" } };
+  snapchat: { kind: "image", file: "a/bread.jpg" },
+  linkedin: { kind: "image", file: "a/bread.jpg" },
+  reddit: { kind: "image", file: "a/bread.jpg" } };
 
 function builder(w: ReturnType<typeof world>, x: keyof typeof media) {
   return () => zernioCampaignPort(w.d, x).build(C, "o1", {
@@ -65,7 +68,8 @@ function builder(w: ReturnType<typeof world>, x: keyof typeof media) {
     ? { media: media[x] as never } : {}) }]);
 }
 
-describe.each(["meta", "tiktok", "x", "pinterest"] as const)(
+describe.each(["meta", "tiktok", "x", "snapchat", "linkedin",
+  "reddit"] as const)(
   "%s after no clear answer", (x) => {
     it("takes the campaign it finds and sends no second", async () => {
       const w = world(), build = builder(w, x);

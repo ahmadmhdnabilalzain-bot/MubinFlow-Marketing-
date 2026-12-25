@@ -36,7 +36,7 @@ export const REPLY_DOORS: Record<AdsPlatform, ReplyDoor> = {
   linkedin: { comment: true, message: false },
   x: { comment: true, message: false },
   snapchat: { comment: false, message: false },
-  pinterest: { comment: false, message: false },
+  reddit: { comment: false, message: false },
 };
 
 /** Lower case, no marks, one alef, so one pattern fits the spellings. */

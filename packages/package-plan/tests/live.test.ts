@@ -112,9 +112,9 @@ describe("live writer", () => {
       return { status: 200, body: JSON.stringify({
         content: [{ text: JSON.stringify(w) }] }) };
     };
-    const specs = await planPackage("four-a-week",
+    const specs = await planPackage("three-a-week",
       liveWriter({ key: "k", direction: "d", post,
         loop: { config: loopOf(false) } }), {}, ["x"], ["en"]);
-    expect(specs).toHaveLength(16);
+    expect(specs).toHaveLength(12);
   });
 });

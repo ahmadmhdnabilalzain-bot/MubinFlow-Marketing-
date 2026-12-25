@@ -12,7 +12,7 @@ Stage 3 builds the product: a business attaches its documents, sets
 one budget, links its social and advertising accounts, and the module
 plans and carries out its marketing, with an optional review by the
 client before anything is scheduled
-(`docs/direction/2026-12-06-owner-direction-2.md`, `LEDGER.md`
+(`docs/history/chat-owner-2026-12-06-2.md`, `LEDGER.md`
 section 4). Before the plan is written the lead needs facts, read
 today on the platforms' own pages, about what a third-party app may
 do in a business's accounts, what approval that takes, and what it

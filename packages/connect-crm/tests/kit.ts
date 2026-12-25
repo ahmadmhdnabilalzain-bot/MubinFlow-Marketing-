@@ -32,7 +32,7 @@ export function provider(route: Route) {
 }
 
 export async function rig(route: Route, extra: Partial<CrmOptions> = {},
-  providers: Provider[] = ["hubspot", "zoho", "klaviyo"]) {
+  providers: Provider[] = ["hubspot", "zoho"]) {
   const host = marketingMemoryHost({ start: START });
   const keys: Record<string, string> = {};
   const refs: Record<string, string> = {};

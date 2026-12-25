@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3b8c3bc8b3",
+   "hash":"ee9fe5cbf6",
    "tags":[
    "mark","reading","frameworks","five","logo","routes","playbooks",
    "arabic"
@@ -1396,7 +1396,7 @@
   ]},
   {"file":
    "hand-over.md",
-   "hash":"18212ecde7",
+   "hash":"05509a53dd",
    "tags":[
    "file","client","folder","hand-over","mark","licence","lists","font"
   ],"sections":[
@@ -1405,14 +1405,14 @@
    [8,2,"Inputs"],
    [14,2,"Steps"],
    [44,2,"Logo package: after the client confirms the logo"],
-   [71,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [84,2,"Output"],
-   [88,2,"Failure modes"],
-   [94,2,"Effort"],
-   [98,2,"Choosing"],
-   [110,2,"What the file lists add, read 14 Dec 2026"],
-   [120,2,"More traps"]
+   [75,2,"Decision points"],
+   [82,2,"Quality gate"],
+   [88,2,"Output"],
+   [92,2,"Failure modes"],
+   [98,2,"Effort"],
+   [102,2,"Choosing"],
+   [114,2,"What the file lists add, read 14 Dec 2026"],
+   [124,2,"More traps"]
   ]},
   {"file":
    "logo-method.md",
@@ -1636,6 +1636,22 @@
    [106,2,"Choosing"],
    [121,2,"What the sources add, read 14 Dec 2026"],
    [129,2,"More traps"]
+  ]},
+  {"file":
+   "write-the-usage-guide.md",
+   "hash":"770fe56c4e",
+   "tags":[
+   "part","client","folder","guide","line","page","done","files"
+  ],"sections":[
+   [1,1,"Playbook: write the usage guide"],
+   [3,2,"Trigger"],
+   [8,2,"Inputs"],
+   [13,2,"Steps"],
+   [25,2,"Quality gate"],
+   [30,2,"Output"],
+   [34,2,"Failure modes"],
+   [39,2,"Effort"],
+   [43,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

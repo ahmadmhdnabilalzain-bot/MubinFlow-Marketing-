@@ -77,8 +77,16 @@ function standInPages(wiring: Awaited<ReturnType<typeof wiringOf>>,
 async function drive(service: string) {
   const dirs = folders();
   const clock = hand();
-  const w = await world(service, (_d, _t, h) => wiringOf(h, dirs),
-    { now: clock }, BEFORE[service]);
+  const w = await world(service, (_d, _t, h) => {
+    // the till sells only what is connected: the Zernio connector is on
+    // for the ads order, and its key reads; the run has no network
+    if (service === "paid-social") {
+      Object.assign(h.config.vendors.zernio, { on: true, live: true,
+        keySecret: "k" });
+      vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
+    }
+    return wiringOf(h, dirs);
+  }, { now: clock }, BEFORE[service]);
   expect(await w.s.callback(w.ev.body, w.ev.signature))
     .toMatchObject({ ok: true });
   standInPages(w.wiring, path.join(dirs.MARKETING_ORDERS_DIR, CLIENT,

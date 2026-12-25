@@ -50,9 +50,9 @@ const GOALS: Record<string, Record<L, string>> = {
   launch: { en: "Launch something new", ar: T("launch-something-new") } };
 const PACKAGES: [string, Record<L, string>, Record<L, string>][] = [
   ["1", { en: "Package 1", ar: T("package-1") },
-    { en: "Four posts a week", ar: T("four-posts-a-week") }],
+    { en: "Three posts a week", ar: T("three-posts-a-week") }],
   ["2", { en: "Package 2", ar: T("package-2") },
-    { en: "Seven posts a week", ar: T("seven-posts-a-week") }]];
+    { en: "Six posts a week", ar: T("six-posts-a-week") }]];
 const LANGUAGES: [string, Record<L, string>][] = [
   ["en", { en: "English", ar: T("english") }],
   ["ar", { en: "Arabic", ar: T("arabic") }],
@@ -174,11 +174,11 @@ export default async function SocialStart({ searchParams }:
           className="app-t-small text-app-bad">{splitRule}</p> : null}
         <Field id="split-motion" label={appLine("social",
           "start.split.motion", lang)}><Input type="number" name="motion"
-          min={0} max={16} defaultValue={q["sp"] ?? "8"} /></Field>
+          min={0} max={12} defaultValue={q["sp"] ?? "6"} /></Field>
         <Field id="split-cinematic" label={appLine("social",
           "start.split.cinematic", lang)}><Input type="number"
-          name="cinematic" min={0} max={16}
-          defaultValue={q["sp"] ? String(16 - Number(q["sp"])) : "8"} />
+          name="cinematic" min={0} max={12}
+          defaultValue={q["sp"] ? String(12 - Number(q["sp"])) : "6"} />
         </Field>
         <Button type="submit" variant="secondary">{appLine("social",
           "start.split.save", lang)}</Button>
@@ -272,11 +272,11 @@ export default async function SocialStart({ searchParams }:
               "start.split.hint", lang)}</p>
             {e === "bad-split" ? <p role="alert" className={
               "app-t-small text-app-bad"}>{splitRule}</p> : null}
-            <Input type="number" name="motion" min={0} max={16}
-              defaultValue="8" aria-label={appLine("social",
+            <Input type="number" name="motion" min={0} max={12}
+              defaultValue="6" aria-label={appLine("social",
                 "start.split.motion", lang)} />
-            <Input type="number" name="cinematic" min={0} max={16}
-              defaultValue="8" aria-label={appLine("social",
+            <Input type="number" name="cinematic" min={0} max={12}
+              defaultValue="6" aria-label={appLine("social",
                 "start.split.cinematic", lang)} />
           </fieldset>
           <Button type="submit" size="lg" block>{w("send")}</Button>

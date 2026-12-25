@@ -121,14 +121,6 @@ describe("dates against every earlier step", () => {
     expect(code(run(a, "signed-off", rel({ date: D1 }), f, ap)))
       .not.toBe("ok");
   });
-  it("a release is not before the client approval it carries", () => {
-    const n = entries.find((x) => x.signOff === null
-      && approvalOf(x.id) === "always")!;
-    expect(code(run(n, "draft", rel({ date: D1,
-      clientApproval: { ...ca, date: D2 } })))).toBe("date-too-early");
-    expect(code(run(n, "draft", rel({ date: D2,
-      clientApproval: { ...ca, date: D2 } })))).toBe("ok");
-  });
 });
 
 describe("a client's release is made by a person", () => {

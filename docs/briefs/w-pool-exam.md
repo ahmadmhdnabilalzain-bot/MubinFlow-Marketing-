@@ -11,9 +11,9 @@ exam that shows they reach and apply that service's pool; pass mark
 
 ## Done when
 
-1. `evals/pool-exam/<service>/` for the six services (website,
-   logo-and-identity, social-content, social-campaigns, seo-geo,
-   ugc-photo-video): 10 to 15 cases each, realistic UAE client tasks
+1. `evals/pool-exam/<service>/` for the services (website,
+   logo-and-identity, social-content, social-campaigns, seo-geo): 10 to 15 cases
+   each, realistic UAE client tasks
    for that service's real seats (roles from the map's service lists).
    Every case names the pool items it expects the answer to rest on
    (file and a quoted fragment), the owner rules it must obey (ledger

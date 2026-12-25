@@ -67,10 +67,10 @@ describe("the tab bar marks the right tab", () => {
         .toBe(`/client/chat?service=${id}`);
     }
   });
-  it("drops an unknown service and one with no chat yet", () => {
+  it("drops an unknown service", () => {
     expect(startTarget({ signedIn: true, service: "bank" }))
       .toBe("/client");
-    expect(startTarget({ signedIn: true, service: "ugc" })).toBe("/client");
+    expect(startTarget({ signedIn: true, service: "film" })).toBe("/client");
   });
   it("lets a named place win over the service's chat", () => {
     expect(startTarget({ signedIn: true, service: "logo",

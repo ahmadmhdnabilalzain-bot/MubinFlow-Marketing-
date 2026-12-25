@@ -10,7 +10,7 @@ are the agency's cost on the ladder [S5].
 
 Brief: scheduling for January 2027, four posts a week. Platforms
 Instagram, TikTok, Facebook (a Page), Threads and Google Business.
-The owner signed off 16 pieces: 8 reels, 4 carousels, 4 offer cards.
+The owner signed off 12 pieces: 6 reels, 3 carousels, 3 offer cards.
 The workspace has 5 accounts from earlier clients.
 
 **Access.** One profile `sidra-roastery` (`externalId` SR-01). Five
@@ -59,7 +59,7 @@ checker's `timezone` flag showed it before any post was made [S8].
 
 ## Example 2: Al Noor Dental Clinic, Sharjah (clinic)
 
-Brief: scheduling for February 2027, 16 pieces a month on Instagram,
+Brief: scheduling for February 2027, 12 pieces a month on Instagram,
 Facebook and Google Business. Health content is educational only; the
 compliance pack's rules on claims and patient images apply, and the
 clinic's own regulator-facing approvals are the client's to confirm

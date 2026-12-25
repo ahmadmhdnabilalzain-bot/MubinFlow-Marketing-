@@ -598,11 +598,11 @@
    ],
    "condition": "No pack uses one total budget.",
    "authority": [
-    "docs/direction/2026-12-06-owner-direction-2.md",
+    "docs/history/chat-owner-2026-12-06-2.md",
     "LEDGER.md 4hn"],
    "date": "2026-12-23",
    "places": [
     {
-     "at": "docs/direction/2026-12-06-owner-direction-2.md:12",
+     "at": "docs/history/chat-owner-2026-12-06-2.md:15",
      "says": "one total budget",
      "becomes": "owner words kept; superseded"}]}]}

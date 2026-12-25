@@ -3,7 +3,7 @@
 // till, and rides on a renewal; one Zernio profile for a client; the
 // crisis hold and the ads jobs are joined. Recorded doors only: no real
 // ad account, no model, nobody is contacted.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { queuedMessages } from "@payroll/marketing-worker-service";
 import {
   adsDoorsOf, adsFormStore, liftAds, metaInputsOf, wiringOf,
@@ -32,6 +32,10 @@ const ANSWER = JSON.stringify({ ads: [{ platform: "meta",
 /** A client with an ads order, its signed brief, and the order's job. */
 async function world() {
   const h = await host(await freshDb());
+  // the till sells only what is connected: the Zernio connector is on
+  Object.assign(h.config.vendors.zernio, { on: true, live: true,
+    keySecret: "k" });
+  vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
   const s = await hostServices(h).signup();
   const store = h.ports.store, at = new Date().toISOString();
   await store.create("operator-own", "client-number", { client:
@@ -56,19 +60,20 @@ describe("the form's Meta destination", () => {
   it("is asked for at the form for the goals that need one", async () => {
     const { forms } = await world();
     const { destination: _d, ...bare } = FORM;
-    for (const goal of ["enquiries", "bookings", "sales", "installs"]) {
+    for (const goal of ["enquiries", "bookings"]) {
       const r = await forms.save(CLIENT, ORDER, { ...bare, goal });
       expect(r, goal).toMatchObject({ ok: false, code: "invalid" });
       expect((r as { why: string }).why).toContain("destination");
     }
     expect(await forms.save(CLIENT, ORDER, { ...bare, goal: "awareness" }))
       .toMatchObject({ ok: true });
-    // a goal asking for a pixel is not answered by an instant form
+    // no writer of ours sells or installs through Meta: refused here
     expect(await forms.save(CLIENT, ORDER, { ...FORM, goal: "sales" }))
       .toMatchObject({ ok: false });
     const nometa = { ...bare, platforms: [{ platform: "tiktok",
       adAccount: null }] };
-    expect(await forms.save(CLIENT, "o2", nometa)).toMatchObject({
+    expect(await forms.save(CLIENT, "o2", { ...nometa,
+      goal: "awareness" })).toMatchObject({
       ok: true });
   });
 
@@ -91,19 +96,6 @@ describe("the form's Meta destination", () => {
     return { rec, run: () => metaInputsOf(h)(CLIENT, ORDER, p, [cr]) };
   }
 
-  it("goes to Meta as a pixel for sales", async () => {
-    const t = await inputsFor({ ...FORM, goal: "sales", destination: {
-      kind: "pixel", pixelId: "700800900", event: "PURCHASE" } });
-    expect(await t.run()).toMatchObject({ ok: true, destination: {
-      kind: "website-sales", pixelId: "700800900", event: "PURCHASE" } });
-  });
-  it("goes to Meta as a store page for installs", async () => {
-    const t = await inputsFor({ ...FORM, goal: "installs", destination: {
-      kind: "app", appId: "600700800", store: "google",
-      storeUrl: "https://play.google.com/store/apps/details?id=a.b" } });
-    expect(await t.run()).toMatchObject({ ok: true, destination: {
-      kind: "app", appId: "600700800", store: "google" } });
-  });
   it("goes as an instant form, made from a stored picture", async () => {
     const t = await inputsFor(FORM);
     expect(await t.run()).toMatchObject({ ok: false,

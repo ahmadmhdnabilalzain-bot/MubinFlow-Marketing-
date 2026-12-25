@@ -22,21 +22,21 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 1015 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1034 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4399 sources, 24402 KB.
+4334 sources, 24004 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 252 KB |
-| craft | 1536 | 9861 KB |
+| craft | 1516 | 9673 KB |
 | taste | 77 | 230 KB |
-| studies | 2431 | 12242 KB |
-| review-bar | 272 | 1449 KB |
-| order-steps | 50 | 368 KB |
+| studies | 2388 | 12048 KB |
+| review-bar | 272 | 1447 KB |
+| order-steps | 48 | 354 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,14 +47,14 @@ Ingest journal: 1015 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1692 sources (10153 KB) are common to every service and copied into this one;
-2412 (12684 KB) are shared with some services; 295 (1575 KB) are this
+1665 sources (9974 KB) are common to every service and copied into this one;
+2378 (12500 KB) are shared with some services; 291 (1540 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (97 KB)
-- skills/copywriter/sources.md (72 KB)
 - skills/quality-reviewer/sources.md (66 KB)
+- skills/marketing-analyst/sources.md (63 KB)
 
 ## How an agent uses it
 
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 419 KB | 107264 |
-| review | 270 KB | 69144 |
-| plan | 231 KB | 59093 |
-| study | 540 KB | 138201 |
+| make | 417 KB | 106656 |
+| review | 270 KB | 69140 |
+| plan | 231 KB | 59032 |
+| study | 534 KB | 136638 |
 | all | 225 KB | 57491 |
 
 - make opens: rules, craft, taste
@@ -96,14 +96,14 @@ Left out of the pool on purpose:
 - sample data, art or asset records for pages and templates (7)
 - generated from the packs: the packs are in the pool (1)
 - the lead's hand-over file, not guidance for making (1)
-- the owner's plans: read by the lead, quoted in the ledger (3)
+- the owner's plans: read by the lead, quoted in the ledger (2)
 - the ledger's side files: the ledger itself is carried (2)
 
 ## Context size
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 440805 | 110201 |
+| stable door prefix (cached) | 440178 | 110045 |
 | pack list after it | 429 | 107 |
 
 By size, 94.1 per cent of a call is the stable prefix, which a warm call reads

@@ -339,7 +339,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   packages/connect-tiktok/src/ads-read.ts,
   packages/connect-linkedin/src/ads-read.ts,
   packages/connect-snapchat/src/ads-read.ts
-- Gap: All tested on fakes; no live account has been read. No Pinterest, X or
+- Gap: All tested on fakes; no live account has been read. No X or
   YouTube ad read; no common spend shape across the five.
 
 ### PL15. Signing off specialist work

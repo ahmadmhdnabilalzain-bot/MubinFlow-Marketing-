@@ -28,6 +28,30 @@ export function catalogueProblems(catalogue) {
     ...routes.filter((r) => !ROUTES.includes(r)).map((r) => `route ${r}`)];
 }
 
+/** What a client can order, by id, at each place it is offered. */
+export const OFFERED = {
+  chats: ['website', 'logo', 'social-content', 'seo-geo',
+    'social-campaigns'],
+  prices: ['social-package-1', 'social-package-2', 'seo-geo',
+    'logo-identity', 'website', 'extra-card-name'],
+  packages: ['social-package-1', 'social-package-2'],
+  intakes: Object.keys(SERVICE_OF) };
+
+const extra = (place, ids) => ids.filter((i) => !OFFERED[place].includes(i))
+  .map((i) => `${place} offers ${i}`);
+
+/** Why a service chat, price, package or intake form offers more than the
+ * five. The inputs are the files' parsed contents and the intake ids. */
+export function offeredProblems({ chats, prices, packages, intakes }) {
+  return [
+    ...extra('chats', chats.services.map((s) => s.id)),
+    ...chats.services.filter((s) => !(s.intake in SERVICE_OF))
+      .map((s) => `chat ${s.id} opens intake ${s.intake}`),
+    ...extra('prices', prices.items.map((i) => i.id)),
+    ...extra('packages', packages.packages.map((p) => p.id)),
+    ...extra('intakes', intakes)];
+}
+
 const words = (...alternatives) => new RegExp(alternatives.join('|'), 'i');
 /** A removed document by its id, quoted or in code ticks where the id is
  * also a plain English word. */
@@ -50,6 +74,25 @@ export const BANNED = [
     '\\bclv\\b', 'mix-model') },
   { name: 'app marketing', re: words('app[ -]marketing',
     'app[ -]store optimi[sz]ation') },
+  // Service-shaped forms only: photography, outdoor, press, retail,
+  // print and vehicle are ordinary craft words and stay writable.
+  { name: 'UGC, creators and talent', re: words('\\bugc\\b', 'influencer',
+    'talent[ _-](sign|release|book|brief|roster|fee)', '\\btalent-',
+    'creator[ _-](brief|script|shortlist|fee|booking)') },
+  { name: 'photography and videography', re: words('videograph',
+    'photo(graph(y|er)|[ _-]?shoot)[ _-](service|package|booking)') },
+  { name: 'company profile', re: words('company[ _-]profile') },
+  { name: 'signage and vehicle', re: words('\\bsignage\\b', '\\blivery\\b',
+    'vehicle[ _-](livery|wrap|graphics)') },
+  { name: 'printing and stands', re: words('print(ing)?[ _-]vendor',
+    'printing[ _-](service|order|quote)', 'exhibition[ _-](stand|booth)',
+    'stand[ _-]design') },
+  { name: 'other media buying', re: words(
+    'outdoor[ _-](ad|advertis|media|site|campaign|permit)', 'billboard',
+    'radio[ _-](ad|spot|campaign|buy|script)', 'retail[ _-]media',
+    'press[ _-](buy|release|ad\\b|advert)', 'uae-media-buying',
+    'microsoft[ _-]ads', '\\bdv360\\b', 'trading[ _-]desk') },
+  { name: 'mail platforms', re: words('mailchimp') },
 ];
 
 /** Records of what was done, never edited to fit a later rule, and

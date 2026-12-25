@@ -164,13 +164,6 @@ describe("scope and the product in the next steps", () => {
       marketingServiceOf(s.artifact) === "organic-social")).toEqual([]);
     expect(stepsOf(have).some((s) => s.artifact === organic)).toBe(true);
   });
-  it("never proposes a document the product does not make", () => {
-    const out: string[] = entries.filter((e) => !e.inProduct)
-      .map((e) => e.id);
-    const all = stepsOf(out.map((id) => docOf(id)), { scope: [...FULL,
-      "agency-only"] });
-    expect(all.filter((s) => out.includes(s.artifact))).toEqual([]);
-  });
   it("is the same list for the same input", () => {
     const have = [signed("budget-allocation"), docOf(organic)];
     expect(stepsOf(have)).toEqual(stepsOf(have));

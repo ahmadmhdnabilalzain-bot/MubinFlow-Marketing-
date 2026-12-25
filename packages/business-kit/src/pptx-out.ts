@@ -9,7 +9,6 @@ import type { Identity } from "@payroll/marketing-brand-kit";
 import { family, tokensOf } from "./design";
 import { sections } from "./content";
 import type { View } from "./gate";
-import { label } from "./labels";
 import type { Logo } from "./docx-out";
 import { type Ctx, type DeckLook, cards, masters } from "./pptx-look";
 
@@ -33,7 +32,7 @@ const textOpts = (c: Ctx, name: string) => ({ placeholder: name,
 
 function titleSlide(c: Ctx): void {
   const s = c.p.addSlide({ masterName: "TITLE" });
-  s.addText(label("profile", c.v.lang), textOpts(c, "title"));
+  s.addText(c.v.tradeName ?? c.v.name, textOpts(c, "title"));
   s.addText(c.v.name, textOpts(c, "sub"));
 }
 
@@ -77,7 +76,7 @@ export async function deckPptx(id: Identity, v: View,
   const t = tokensOf(id);
   const p = new PptxGenJS();
   p.layout = "LAYOUT_WIDE";
-  p.title = `${v.name}: ${label("profile", v.lang)}`;
+  p.title = v.tradeName ?? v.name;
   p.author = v.name;
   p.company = v.name;
   p.rtlMode = v.dir === "rtl";

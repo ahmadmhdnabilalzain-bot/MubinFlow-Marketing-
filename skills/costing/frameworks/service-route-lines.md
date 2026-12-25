@@ -60,8 +60,8 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   (LEDGER 4ul). The sheet shows the cost and flags a dear one. A dear
   sheet says why: the account band, the account count, the number of
   pieces.
-- Worked month: [scheduling, 16 pieces](
-  ../examples/scheduling-four-times-a-week.md).
+- Worked month: [scheduling, 12 pieces](
+  ../examples/scheduling-three-times-a-week.md).
 
 ## Campaigns (LEDGER 4gr)
 - Lines: the model and API costs of the profile audit, the build, the

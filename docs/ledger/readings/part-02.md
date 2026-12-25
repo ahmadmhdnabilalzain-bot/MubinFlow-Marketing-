@@ -6,7 +6,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
 ### 4k. Buy at cost, and two attempts at most (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-12.md`.
+`docs/history/chat-owner-2026-12-06-12.md`.
 
 - **Provider balances are funded for actual cost only.** The module
   never spends a client's payment on credits. It tells the operator
@@ -36,7 +36,7 @@ The owner's words are in
 ### 4l. A scheduling platform where needed (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+`docs/history/chat-owner-2026-12-06-13.md`. Each platform's
 own interface stays the first route (4b). A scheduling platform, a
 service that already holds the platforms' approvals and offers one
 interface to many of them, becomes a second route wherever the
@@ -59,7 +59,7 @@ lead brings the facts and a recommendation.
 ### 4m. The client's own keys (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-14.md`. Every platform on
+`docs/history/chat-owner-2026-12-06-14.md`. Every platform on
 the client's screen has a box where the client can enter the
 credentials of its own developer application for that platform (a
 key, a key and secret, or a token, as the platform issues them),
@@ -88,7 +88,7 @@ scheduling platform (4l), behind the same connector interface.
 ### 4n. Full access on each platform (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-15.md`. The agents must
+`docs/history/chat-owner-2026-12-06-15.md`. The agents must
 be able to do on a platform what a senior specialist does in its
 advertising manager: choose the type of campaign, set every
 parameter, build and choose audiences, placements, bids, schedules
@@ -121,7 +121,7 @@ and tracking. Publishing and scheduling alone is not enough.
 ### 4o. Everything an agency needs from a client (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-16.md`. The measure of
+`docs/history/chat-owner-2026-12-06-16.md`. The measure of
 access is what a marketing agency asks of a client it takes on. The
 packs already hold that list as a document, the access checklist
 (`skills/client-onboarding/templates/access-checklist.md`): pages
@@ -148,7 +148,7 @@ brand's own files.
 ### 4p. Who handles comments and replies (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-17.md`. It is the
+`docs/history/chat-owner-2026-12-06-17.md`. It is the
 client's own setting, separate from the review switch:
 
 - **The client handles them.** The agents send no reply. They still
@@ -168,7 +168,7 @@ client's own setting, separate from the review switch:
 ### 4q. Competitor study (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-18.md`.
+`docs/history/chat-owner-2026-12-06-18.md`.
 
 - **There is one, at the start.** The marketing strategist studies
   competitors when a client is taken on
@@ -192,7 +192,7 @@ The owner's words are in
 ### 4r. No one will review the Arabic (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-19.md`. The operator has
+`docs/history/chat-owner-2026-12-06-19.md`. The operator has
 no Arabic reviewer, so the product may not depend on one. The lead's
 way of managing it, in three layers:
 
@@ -222,7 +222,7 @@ client may review it.
 ### 4s. What the media agents must master (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-20.md`: knowledge,
+`docs/history/chat-owner-2026-12-06-20.md`: knowledge,
 judgement and workflow of a senior editor and creator. Where each
 part lives, and what is added:
 
@@ -260,7 +260,7 @@ part lives, and what is added:
 ### 4t. Applied, and better than the best (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-21.md`. Knowledge in a
+`docs/history/chat-owner-2026-12-06-21.md`. Knowledge in a
 pack is not the test. The test is the work: content that stands
 beside what the six agencies the owner named publish, and is better.
 
@@ -287,7 +287,7 @@ beside what the six agencies the owner named publish, and is better.
 ### 4u. A way to watch and to listen (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-22.md`. The agents judge
+`docs/history/chat-owner-2026-12-06-22.md`. The agents judge
 from measurements and still frames; what needs eyes on moving
 picture or ears was marked for a person. The owner's ruling: find a
 tool that watches and listens, and use another maker's model for
@@ -317,7 +317,7 @@ that one task where it is the one that can.
   review is off: a piece the viewer passes with confidence can go
   out; the rest is shown to the client.
 - The owner named a second candidate
-  (`docs/direction/2026-12-06-owner-direction-23.md`). Both named
+  (`docs/history/chat-owner-2026-12-06-23.md`). Both named
   models go to the scout on the same terms: whether the model exists
   under that name, what it accepts, what it costs, whether a UAE
   company can use it, and where a client's files would be processed
@@ -326,7 +326,7 @@ that one task where it is the one that can.
 ### 4v. A preview of every approved piece (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-24.md`. Every piece of
+`docs/history/chat-owner-2026-12-06-24.md`. Every piece of
 media the module has approved can be seen and played inside the app.
 
 - **A library screen.** Pictures, videos, voice-overs and music that
@@ -348,7 +348,7 @@ media the module has approved can be seen and played inside the app.
 - The same screen is where the client finds a piece again to ask for
   a change or a top-up.
 - **Posted means gone from the preview**
-  (`docs/direction/2026-12-06-owner-direction-25.md`). The library
+  (`docs/history/chat-owner-2026-12-06-25.md`). The library
   holds what is approved and waiting. When a piece has been published
   everywhere it was scheduled for, it leaves the library and its
   preview file is deleted; the client sees it from then on where it
@@ -360,7 +360,7 @@ media the module has approved can be seen and played inside the app.
 ### 4w. An Arabic expert among the agents (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-26.md`. The agency gains
+`docs/history/chat-owner-2026-12-06-26.md`. The agency gains
 an eighteenth role, the Arabic language editor.
 
 - **What it does.** It reviews everything in Arabic before sign-off:
@@ -390,7 +390,7 @@ an eighteenth role, the Arabic language editor.
 
 The owner attached a thirty-one section specification of a
 professional media content creator and editor agent and asked whether
-we have all of it (`docs/direction/2026-12-06-owner-direction-27.md`,
+we have all of it (`docs/history/chat-owner-2026-12-06-27.md`,
 with the document beside it). The lead reads it as the bar the media
 work must meet, and decides:
 
@@ -503,7 +503,7 @@ changes what the owner decided.
 ### 4ab. Publishable by the leader of the category (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-28.md`. He scored the
+`docs/history/chat-owner-2026-12-06-28.md`. He scored the
 second sample 2 out of 10 and asked whether a leading coffee brand
 would publish it. It would not, and the lead's own score was wrong.
 
@@ -516,7 +516,7 @@ would publish it. It would not, and the lead's own score was wrong.
 ### 4ac. A full toolbox for making video (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-29.md`. The media agents
+`docs/history/chat-owner-2026-12-06-29.md`. The media agents
 are to have HyperFrames, Remotion and the other tools of that kind,
 and to master them.
 

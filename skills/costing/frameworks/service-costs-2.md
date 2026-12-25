@@ -79,7 +79,7 @@ One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
 - **One-off**: Fable USD 5.71; mix USD 1.43.
 - Sold only inside the ads management service (4hq, 4uo), with no price
   of its own; its cost is added to section 4 above.
-- Not in either content package (4wn: 16 or 30 pieces a month; the content
+- Not in either content package (4wn: 12 or 24 pieces a month; the content
   service does not reply to comments or DMs, 4uo): it belongs to the ads
   management service at this cost.
 - Zernio Inbox: 10,000 outbound messages a month included, then USD 1 per

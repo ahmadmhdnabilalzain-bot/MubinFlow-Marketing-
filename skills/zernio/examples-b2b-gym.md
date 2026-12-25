@@ -8,7 +8,7 @@ are the agency's cost on the ladder [S5].
 
 ## Example 3: Mizan Logistics Consulting, Abu Dhabi (B2B firm)
 
-Brief: scheduling for March 2027, 16 pieces a month on LinkedIn and
+Brief: scheduling for March 2027, 12 pieces a month on LinkedIn and
 YouTube, nothing on X. The firm's page is a company page; the
 partner's own profile is not connected.
 

@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b367697c23",
+   "hash":"8d9965e6a8",
    "tags":[
-   "read","video","consent","planning","scripts","captions","client",
-   "editing"
+   "read","video","consent","planning","scripts","captions","editing",
+   "client"
   ],"sections":[
    [14,1,"Video production"],
    [27,2,"What the agent makes and what a person does"],
-   [43,2,"Operating principles"],
-   [73,2,"Definition of done"],
-   [81,2,"Acting alone"],
-   [96,2,"Router"]
+   [41,2,"Operating principles"],
+   [72,2,"Definition of done"],
+   [80,2,"Acting alone"],
+   [95,2,"Router"]
   ]},
   {"file":
    "accessibility.md",
@@ -373,7 +373,7 @@
   ]},
   {"file":
    "preproduction.md",
-   "hash":"ac7e97833b",
+   "hash":"2597f88ae3",
    "tags":[
    "script","location","call","shot","done","list","line","needs"
   ],"sections":[
@@ -421,10 +421,9 @@
   ]},
   {"file":
    "quality-checklist.md",
-   "hash":"f693b1d2a1",
+   "hash":"b5c8bc07cd",
    "tags":[
-   "file","client","captions","checked","speech","written","claims",
-   "client's"
+   "client","file","checked","written","captions","claims","fails","line"
   ],"sections":[
    [1,1,"Quality checklist before sign-off"],
    [7,2,"A. Idea and hook"],
@@ -435,8 +434,7 @@
    [62,2,"F. AI and disclosure"],
    [70,2,"G. Publishing"],
    [83,2,"Result"],
-   [90,2,"Choosing"],
-   [103,2,"Judging footage the agent receives"]
+   [90,2,"Choosing"]
   ]},
   {"file":
    "repurposing.md",

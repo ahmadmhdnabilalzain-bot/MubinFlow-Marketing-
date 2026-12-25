@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e368547846",
+   "hash":"ebebc70757",
    "tags":[
    "read","frameworks","playbooks","posts","client","briefs","calendars",
    "report"
@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"51d912f8aa",
+   "hash":"cd5fe48677",
    "tags":[
    "supports","published","tiers","retrieved","title","https","publisher",
    "linkedin"
@@ -271,42 +271,43 @@
    [2267,2,"S15007"],
    [2278,2,"S15008"],
    [2289,2,"S15010"],
-   [2299,2,"S15013"],
-   [2309,2,"S18500"],
-   [2327,2,"S18501"],
-   [2341,2,"S18502"],
-   [2355,2,"S18503"],
-   [2366,2,"S18504"],
-   [2376,2,"S19400"],
-   [2386,2,"S19401"],
-   [2396,2,"S19402"],
-   [2406,2,"S19403"],
-   [2417,2,"S19404"],
-   [2427,2,"S19405"],
-   [2438,2,"S19406"],
-   [2450,2,"S19408"],
-   [2460,2,"S19409"],
-   [2469,2,"S19410"],
-   [2480,2,"S19411"],
-   [2491,2,"S20307"],
-   [2501,2,"S20308"],
-   [2511,2,"S20309"],
-   [2521,2,"S20310"],
-   [2532,2,"S20311"],
-   [2543,2,"S38002"],
-   [2555,2,"S38003"],
-   [2565,2,"S38004"],
-   [2576,2,"S39600"],
-   [2590,2,"S39601"],
-   [2603,2,"S39602"],
-   [2615,2,"S39603"],
-   [2627,2,"S39604"],
-   [2638,2,"S40400"],
-   [2651,2,"S40902"],
-   [2666,2,"S41021"],
-   [2676,2,"S41022"],
-   [2686,2,"S41023"],
-   [2696,2,"S41024"]
+   [2299,2,"S15011"],
+   [2311,2,"S15013"],
+   [2321,2,"S18500"],
+   [2339,2,"S18501"],
+   [2353,2,"S18502"],
+   [2367,2,"S18503"],
+   [2378,2,"S18504"],
+   [2388,2,"S19400"],
+   [2398,2,"S19401"],
+   [2408,2,"S19402"],
+   [2418,2,"S19403"],
+   [2429,2,"S19404"],
+   [2439,2,"S19405"],
+   [2450,2,"S19406"],
+   [2462,2,"S19408"],
+   [2472,2,"S19409"],
+   [2481,2,"S19410"],
+   [2492,2,"S19411"],
+   [2503,2,"S20307"],
+   [2513,2,"S20308"],
+   [2523,2,"S20309"],
+   [2533,2,"S20310"],
+   [2544,2,"S20311"],
+   [2555,2,"S38002"],
+   [2567,2,"S38003"],
+   [2577,2,"S38004"],
+   [2588,2,"S39600"],
+   [2602,2,"S39601"],
+   [2615,2,"S39602"],
+   [2627,2,"S39603"],
+   [2639,2,"S39604"],
+   [2650,2,"S40400"],
+   [2663,2,"S40902"],
+   [2678,2,"S41021"],
+   [2688,2,"S41022"],
+   [2698,2,"S41023"],
+   [2708,2,"S41024"]
   ]},
   {"file":
    "tools.md",
@@ -330,7 +331,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"0491c80b44",
+   "hash":"01c64dd5ff",
    "tags":[
    "compliance","pack","read","check","content","dates","posting",
    "working"
@@ -341,18 +342,18 @@
    [59,2,"3. Calendar for planning"],
    [90,2,"Ramadan and Eid in practice"],
    [132,3,"Eid pairs and the shipping cut-off"],
-   [168,2,"4. Permits and disclosure"],
-   [200,2,"5. Comments, defamation and rumours"],
-   [218,2,"6. Data in DMs and giveaways"],
-   [246,2,"7. Regulated sectors"],
-   [270,2,"8. Planning habits that fit the UAE week"],
-   [284,2,"Another country"]
+   [168,2,"4. Influencers, permits and disclosure"],
+   [201,2,"5. Comments, defamation and rumours"],
+   [219,2,"6. Data in DMs and giveaways"],
+   [247,2,"7. Regulated sectors"],
+   [271,2,"8. Planning habits that fit the UAE week"],
+   [285,2,"Another country"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "calendar-review.md",
-   "hash":"ec5d201233",
+   "hash":"5208e2219a",
    "tags":[
    "post","case","every","name","hook","calendar","date","header"
   ],"sections":[
@@ -364,20 +365,20 @@
   ]},
   {"file":
    "pre-publish.md",
-   "hash":"4e7c5c7500",
+   "hash":"12b009d121",
    "tags":[
    "post","approved","content","live","matches","right","approvals",
    "check"
   ],"sections":[
    [1,1,"Checklist: pre-publish"],
    [5,2,"Approvals"],
-   [12,2,"Content"],
-   [27,2,"Technical"],
-   [37,2,"Disclosure"],
-   [43,2,"Old or reused content"],
-   [52,2,"Banked and live"],
-   [61,2,"Context"],
-   [69,2,"After publishing (30 minutes)"]
+   [13,2,"Content"],
+   [28,2,"Technical"],
+   [38,2,"Disclosure"],
+   [44,2,"Old or reused content"],
+   [53,2,"Banked and live"],
+   [62,2,"Context"],
+   [70,2,"After publishing (30 minutes)"]
   ]},
   {"file":
    "report-review.md",
@@ -399,7 +400,7 @@
   ]},
   {"file":
    "video-brief-review.md",
-   "hash":"7d70a5497d",
+   "hash":"0e09f004b6",
    "tags":[
    "first","hook","brief","every","film","frame","list","planned"
   ],"sections":[
@@ -430,7 +431,7 @@
   ]},
   {"file":
    "content-calendar-rimal.md",
-   "hash":"71065c594c",
+   "hash":"de67eeee88",
    "tags":[
    "date","posts","roast","instagram","idea","full","gifting","action"
   ],"sections":[
@@ -448,17 +449,17 @@
   ]},
   {"file":
    "crisis-holding-pair-zaitoon.md",
-   "hash":"022f1d3809",
+   "hash":"b37cda81ed",
    "tags":[
-   "kitchen","owner","pair","release","reply","agent","counsel","level"
+   "kitchen","counsel","reply","agent","owner","pair","release","level"
   ],"sections":[
    [1,1,"Example: a holding pair and a press reply for Zaitoon K…"],
    [11,2,"The rating"],
    [19,2,"The minute table (extract)"],
-   [31,2,"The holding pair"],
-   [52,2,"What is never said"],
-   [58,2,"The press reply, as a draft for counsel"],
-   [65,2,"What the agent tells each person"]
+   [32,2,"The holding pair"],
+   [53,2,"What is never said"],
+   [59,2,"The press reply, as a draft for counsel"],
+   [66,2,"What the agent tells each person"]
   ]},
   {"file":
    "crisis-tharwa.md",
@@ -477,18 +478,19 @@
   ]},
   {"file":
    "launch-sequence-ward-ember.md",
-   "hash":"6795548439",
+   "hash":"d9ecbb5500",
    "tags":[
-   "client","minus","final","reel","first","founder","window","candles"
+   "client","minus","first","post","creators","final","reel","founder"
   ],"sections":[
    [1,1,"Example: a launch sequence for Ward and Ember"],
    [10,2,"The idea, and the runner-up"],
    [16,2,"The grid (extract)"],
    [31,2,"The money"],
-   [35,2,"The pace line and the second half"],
-   [43,2,"The scarcity line"],
-   [50,2,"Launch day by the hour (extract)"],
-   [64,2,"What the lead tells each person"]
+   [38,2,"The pace line and the second half"],
+   [46,2,"The scarcity line"],
+   [53,2,"The creator"],
+   [59,2,"Launch day by the hour (extract)"],
+   [74,2,"What the lead tells each person"]
   ]},
   {"file":
    "publishing-log-daleel.md",
@@ -538,7 +540,7 @@
   ]},
   {"file":
    "social-study-mahd.md",
-   "hash":"9680365b80",
+   "hash":"a8f125e7a6",
    "tags":[
    "rivals","posts","arabic","read","reels","client","video","captions"
   ],"sections":[
@@ -548,12 +550,12 @@
    [28,2,"Faults found on the client (each with its still)"],
    [37,2,"Gaps and repetition"],
    [46,2,"The bar for a reel (extract)"],
-   [58,2,"The plan, 30 pieces"],
+   [58,2,"The plan, 24 pieces"],
    [66,2,"Gate"]
   ]},
   {"file":
    "video-brief-sahaab.md",
-   "hash":"533156e44b",
+   "hash":"b375e8781b",
    "tags":[
    "reem","seconds","caption","card","frames","hook","story","arabic"
   ],"sections":[
@@ -566,8 +568,8 @@
    [87,2,"Captions"],
    [95,2,"Sound"],
    [99,2,"Claims and rights"],
-   [114,2,"Open items"],
-   [121,2,"Hand-off"]
+   [115,2,"Open items"],
+   [122,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -653,7 +655,7 @@
   ]},
   {"file":
    "award-craft.md",
-   "hash":"5527ceb18b",
+   "hash":"beee80f24b",
    "tags":[
    "result","case","note","work","enter","idea","words","baseline"
   ],"sections":[
@@ -707,14 +709,14 @@
   ]},
   {"file":
    "brand-safety.md",
-   "hash":"521093873d",
+   "hash":"4281e14118",
    "tags":[
    "content","consent","posts","generated","labels","paid","person",
    "real"
   ],"sections":[
    [1,1,"Brand safety, disclosure and AI labels"],
    [5,2,"When to use"],
-   [10,2,"Paid content"],
+   [10,2,"Paid and creator content"],
    [24,2,"generated and altered content"],
    [40,2,"Brand-safety checks"],
    [54,2,"Old content under review"],
@@ -745,7 +747,7 @@
   ]},
   {"file":
    "content-matrix.md",
-   "hash":"0a5965636f",
+   "hash":"66a963dc0b",
    "tags":[
    "pillars","reach","formats","posts","three","cell","order","series"
   ],"sections":[
@@ -763,9 +765,9 @@
   ]},
   {"file":
    "crisis-severity.md",
-   "hash":"948c4447f7",
+   "hash":"7daf0d405d",
    "tags":[
-   "level","post","client","rating","replies","account","comments",
+   "level","post","replies","account","rating","client","comments",
    "times"
   ],"sections":[
    [1,1,"Crisis severity ladder"],
@@ -888,29 +890,30 @@
   ]},
   {"file":
    "launch-sequence.md",
-   "hash":"85665d941f",
+   "hash":"cff4fcb91b",
    "tags":[
-   "minus","posted","first","launch","product","cent","release","claims"
+   "minus","posted","first","launch","paid","product","creators",
+   "release"
   ],"sections":[
    [1,1,"Launch sequence and war room"],
    [5,2,"When to use"],
    [12,2,"One idea first"],
    [19,2,"The five phases, counted from T (launch day)"],
    [40,2,"The money: two tranches and a signal"],
-   [67,2,"Claims a trading officer could challenge"],
-   [81,2,"Settling a platform dispute by a data test"],
-   [93,2,"Launch-day war room"],
-   [112,2,"What you tell each person"],
-   [118,2,"Worked example"],
-   [122,2,"Failure modes"],
-   [127,2,"Platform settings that carry a launch (read 2026-12-14)"],
-   [135,2,"Advanced method: the pre-mortem"],
-   [143,2,"Traps"],
-   [150,2,"Choosing"]
+   [68,2,"Claims a trading officer could challenge"],
+   [82,2,"Settling a platform dispute by a data test"],
+   [94,2,"Launch-day war room"],
+   [113,2,"What you tell each person"],
+   [119,2,"Worked example"],
+   [123,2,"Failure modes"],
+   [129,2,"Platform settings that carry a launch (read 2026-12-14)"],
+   [144,2,"Advanced method: the pre-mortem"],
+   [152,2,"Traps"],
+   [160,2,"Choosing"]
   ]},
   {"file":
    "localisation.md",
-   "hash":"1285f02355",
+   "hash":"f5aca1ba20",
    "tags":[
    "arabic","variants","same","english","offer","hook","language",
    "posting"
@@ -927,7 +930,7 @@
   ]},
   {"file":
    "proof-and-holdout.md",
-   "hash":"2e3241eda9",
+   "hash":"c053e868e2",
    "tags":[
    "weeks","test","area","control","lift","group","work","cent"
   ],"sections":[
@@ -940,8 +943,8 @@
    [64,2,"Codes: source, QR, store visits"],
    [79,2,"Brand lift by survey"],
    [96,2,"Honest wording"],
-   [105,2,"The case note"],
-   [111,2,"Failure modes"]
+   [106,2,"The case note"],
+   [112,2,"Failure modes"]
   ]},
   {"file":
    "ranking-signals.md",
@@ -978,16 +981,16 @@
   ]},
   {"file":
    "rejected-tactics.md",
-   "hash":"b3b7bef27d",
+   "hash":"51d120189b",
    "tags":[
-   "engagement","replace","s160","comment","spam","follow","followers",
-   "growth"
+   "engagement","replace","s160","comment","posts","spam","follow",
+   "followers"
   ],"sections":[
    [1,1,"Rejected growth tactics: what we never do and what to s…"],
    [3,2,"When to use"],
    [11,2,"The rejections"],
-   [58,2,"How to say no"],
-   [64,2,"Failure modes"]
+   [59,2,"How to say no"],
+   [65,2,"Failure modes"]
   ]},
   {"file":
    "repurposing.md",
@@ -1235,25 +1238,25 @@
   ]},
   {"file":
    "audio-clips.md",
-   "hash":"00c06039a6",
+   "hash":"b122f91f3c",
    "tags":[
    "clips","speaker","talk","captions","platform","audio","fits","line"
   ],"sections":[
-   [1,1,"Audio and talk clips"],
+   [1,1,"Podcast and audio clips"],
    [10,2,"When to use, and when not"],
-   [19,2,"Cutting a clip: rule, start, depart, trap"],
-   [34,2,"Making the clip watchable"],
-   [53,2,"Tools (free first)"],
-   [62,2,"Choosing"],
-   [77,2,"Quality gate"],
-   [82,2,"Platform facts that bear on clips (read 2026-12-14)"],
-   [93,2,"Advanced method: the clip sheet"],
-   [101,2,"Traps"],
-   [109,2,"Choosing (additional)"]
+   [20,2,"Cutting a clip: rule, start, depart, trap"],
+   [35,2,"Making the clip watchable"],
+   [54,2,"Tools (free first)"],
+   [63,2,"Choosing"],
+   [78,2,"Quality gate"],
+   [83,2,"Platform facts that bear on clips (read 2026-12-14)"],
+   [94,2,"Advanced method: the clip sheet"],
+   [102,2,"Traps"],
+   [110,2,"Choosing (additional)"]
   ]},
   {"file":
    "build-platform-presence.md",
-   "hash":"d2b790f295",
+   "hash":"7e83d8a6ce",
    "tags":[
    "platform","brief","file","client","facts","pilot","access","account"
   ],"sections":[
@@ -1264,9 +1267,9 @@
    [51,2,"Quality gate"],
    [64,2,"Hand-in"],
    [71,2,"Live facts already read (2026-12-14), to re-check on th…"],
-   [82,2,"Advanced method: the exit line"],
-   [89,2,"Traps"],
-   [97,2,"Choosing (additional)"]
+   [84,2,"Advanced method: the exit line"],
+   [91,2,"Traps"],
+   [99,2,"Choosing (additional)"]
   ]},
   {"file":
    "caption-rules.md",
@@ -1284,7 +1287,7 @@
   ]},
   {"file":
    "craft-a-short-post.md",
-   "hash":"6df7493270",
+   "hash":"b4f39c40b3",
    "tags":[
    "caption","beat","clip","model","text","sheet","check","flag"
   ],"sections":[
@@ -1332,7 +1335,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"4a92b9651e",
+   "hash":"27734bbbca",
    "tags":[
    "read","posts","platform","caption","depth","script","clips","craft"
   ],"sections":[
@@ -1405,7 +1408,7 @@
   ]},
   {"file":
    "presence-zahra-kitchen.md",
-   "hash":"7228627195",
+   "hash":"4baf738010",
    "tags":[
    "weekly","group","step","zahra","orders","rules","account","client"
   ],"sections":[
@@ -1438,23 +1441,23 @@
  {"dir":"library/j2","files":[
   {"file":
    "budget-split.md",
-   "hash":"453dec93f3",
+   "hash":"2502461882",
    "tags":[
-   "split","paid","brand","organic","starting","quarter","boost",
-   "buckets"
+   "paid","split","creators","brand","organic","starting","fitness",
+   "quarter"
   ],"sections":[
-   [1,1,"Budget split across organic and paid"],
+   [1,1,"Budget split across organic, paid and creators"],
    [9,2,"When to use, and when not"],
    [16,2,"Method and its limit"],
    [28,2,"The split in three buckets [judgment]"],
    [43,2,"Rules: rule, start, depart, trap"],
-   [55,2,"Worked split (invented)"],
-   [62,2,"Choosing"],
-   [72,2,"Quality gate"]
+   [58,2,"Worked split (invented)"],
+   [66,2,"Choosing"],
+   [78,2,"Quality gate"]
   ]},
   {"file":
    "distinctive-assets.md",
-   "hash":"f8e1aea3a4",
+   "hash":"160ae8a4ac",
    "tags":[
    "assets","brand","colour","fame","category","uniqueness","audit",
    "feed"
@@ -1469,14 +1472,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"43e8773829",
+   "hash":"e1b266ea30",
    "tags":[
-   "read","plan","yearly","layer","sources","strategy","across","budget"
+   "read","plan","yearly","creator","layer","sources","strategy","across"
   ],"sections":[
-   [1,1,"J2 index: strategy layer"],
+   [1,1,"J2 index: strategy layer and creator money"],
    [9,2,"Strategy layer"],
-   [23,2,"Playbooks and examples"],
-   [30,2,"Script and questions"]
+   [23,2,"Creator money"],
+   [28,2,"Playbooks and examples"],
+   [35,2,"Script and questions"]
   ]},
   {"file":
    "kpi-tree.md",
@@ -1512,18 +1516,18 @@
   ]},
   {"file":
    "plan-the-strategy-layer.md",
-   "hash":"cea4b787f5",
+   "hash":"ebb10b8b34",
    "tags":[
-   "plan","arrow","done","split","tree","year","budget","bursts"
+   "plan","arrow","split","done","tree","year","budget","bursts"
   ],"sections":[
    [1,1,"Playbook: plan the strategy layer for a year"],
    [8,2,"Trigger"],
    [13,2,"Inputs"],
    [18,2,"Steps"],
-   [36,2,"Quality gate"],
-   [43,2,"Advanced method: the plan stress test"],
-   [51,2,"Traps"],
-   [59,2,"Choosing (additional)"]
+   [37,2,"Quality gate"],
+   [44,2,"Advanced method: the plan stress test"],
+   [52,2,"Traps"],
+   [60,2,"Choosing (additional)"]
   ]},
   {"file":
    "voice-chart.md",
@@ -1544,9 +1548,9 @@
   ]},
   {"file":
    "yearly-arc.md",
-   "hash":"bc050266be",
+   "hash":"dc7260c2ca",
    "tags":[
-   "burst","base","month","weeks","yearly","sales","four","dates"
+   "burst","base","month","weeks","yearly","sales","dates","four"
   ],"sections":[
    [1,1,"Yearly arc: burst, always-on and the UAE calendar"],
    [8,2,"When to use, and when not"],
@@ -1561,7 +1565,7 @@
   ]},
   {"file":
    "yearly-plan-qamar-gifts.md",
-   "hash":"0c1d94bd56",
+   "hash":"7e5a5d17d3",
    "tags":[
    "bursts","gifts","tested","weeks","orders","base","shop","yearly"
   ],"sections":[
@@ -1579,7 +1583,7 @@
  {"dir":"library/m6","files":[
   {"file":
    "account-recovery.md",
-   "hash":"7b6c0b4f0d",
+   "hash":"e91c07de02",
    "tags":[
    "account","admin","emails","roles","access","client","recovery","code"
   ],"sections":[
@@ -1589,22 +1593,22 @@
    [33,2,"Runbook: the day an account is taken [judgment]"],
    [48,2,"Trap"],
    [53,2,"Choosing"],
-   [64,2,"Quality gate"],
-   [69,2,"Instagram's own route, read on 2026-12-14"],
-   [81,2,"Advanced method: the access audit"],
-   [88,2,"Traps"],
-   [96,2,"Choosing"]
+   [65,2,"Quality gate"],
+   [70,2,"Instagram's own route, read on 2026-12-14"],
+   [82,2,"Advanced method: the access audit"],
+   [89,2,"Traps"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "accounts-handover-dar-clinic.md",
-   "hash":"5cfc0b1fd7",
+   "hash":"8b1b5f1eba",
    "tags":[
-   "admins","agency","clinic","hand-over","post","roles","accounts",
-   "asset"
+   "creator","admins","agency","clinic","hand-over","post","roles",
+   "accounts"
   ],"sections":[
    [1,1,"Example: hand-over for Dar Wellness"],
-   [13,2,"Notes on the example"],
-   [22,2,"Choosing (additional)"]
+   [14,2,"Notes on the example"],
+   [23,2,"Choosing (additional)"]
   ]},
   {"file":
    "audience-model.md",
@@ -1623,9 +1627,9 @@
   ]},
   {"file":
    "capacity-model.md",
-   "hash":"a948c1e8f3",
+   "hash":"dd6419e84e",
    "tags":[
-   "hours","week","client","start","team","capacity","cent","counts"
+   "hours","week","client","posts","start","team","capacity","cent"
   ],"sections":[
    [1,1,"Social team capacity and client enablement"],
    [8,2,"When to use, and when not"],
@@ -1638,17 +1642,17 @@
   ]},
   {"file":
    "choose-route-and-format.md",
-   "hash":"66db2ca931",
+   "hash":"0313487ac0",
    "tags":[
-   "fits","misfit","organic","format","route","paid","carousel","series"
+   "fits","misfit","organic","creator","format","paid","route","carousel"
   ],"sections":[
-   [1,1,"Choosing: organic or paid; live, short, carousel or ser…"],
+   [1,1,"Choosing: organic, paid or creator; live, short, carous…"],
    [9,2,"When to use, and when not"],
-   [14,2,"Route: organic or paid"],
-   [26,2,"Format: live, short video, carousel or series"],
-   [42,2,"Rules: rule, start, depart, trap"],
-   [52,2,"Choosing"],
-   [61,2,"Quality gate"]
+   [14,2,"Route: organic, paid or creator"],
+   [32,2,"Format: live, short video, carousel or series"],
+   [48,2,"Rules: rule, start, depart, trap"],
+   [58,2,"Choosing"],
+   [67,2,"Quality gate"]
   ]},
   {"file":
    "inbox-suites-and-care-handoff.md",
@@ -1669,7 +1673,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1ebc90ec29",
+   "hash":"cba336dece",
    "tags":[
    "read","account","script","sources","audience","capacity","examples",
    "format"
@@ -1714,41 +1718,41 @@
   ]},
   {"file":
    "sector-approvals.md",
-   "hash":"6c36951c75",
+   "hash":"a5a220d7c8",
    "tags":[
-   "approvals","regulator","claim","chain","compliance","record",
-   "calendar","client"
+   "approvals","regulator","claim","chain","compliance","post","record",
+   "rules"
   ],"sections":[
    [1,1,"Content approvals in regulated sectors"],
    [9,2,"When to use, and when not"],
    [16,2,"What the compliance pack says, by name"],
    [29,2,"The approval chain for the calendar"],
    [42,2,"Rules: rule, start, depart, trap"],
-   [54,2,"Choosing"],
-   [65,2,"Quality gate"]
+   [56,2,"Choosing"],
+   [67,2,"Quality gate"]
   ]},
   {"file":
    "secure-and-hand-over-accounts.md",
-   "hash":"7311e9d041",
+   "hash":"a6ce57d667",
    "tags":[
-   "admins","agency","client","recovery","roles","accounts","hand-over",
-   "sheet"
+   "admins","agency","client","recovery","roles","accounts","creator",
+   "hand-over"
   ],"sections":[
    [1,1,"Playbook: secure accounts at onboarding and hand-over"],
    [5,2,"Trigger"],
    [12,2,"Steps"],
    [21,2,"Quality gate"],
    [26,2,"Choosing"],
-   [31,2,"Method detail and platform facts (read 2026-12-14)"],
-   [40,2,"Advanced method: the exit test"],
-   [47,2,"Traps"],
-   [55,2,"Choosing (additional)"]
+   [33,2,"Method detail and platform facts (read 2026-12-14)"],
+   [42,2,"Advanced method: the exit test"],
+   [49,2,"Traps"],
+   [57,2,"Choosing (additional)"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "assess-new-client.md",
-   "hash":"86ca583098",
+   "hash":"fd4c8d6257",
    "tags":[
    "post","read","count","profile","links","look","client","client's"
   ],"sections":[
@@ -1775,24 +1779,24 @@
   ]},
   {"file":
    "boost-handoff.md",
-   "hash":"57ef4d45a8",
+   "hash":"31170eb55d",
    "tags":[
    "paid","boost","trigger","posts","days","jobs","weekly","client"
   ],"sections":[
    [1,1,"Playbook: choose what to boost and hand it to the PPC S…"],
    [3,2,"Trigger"],
    [14,2,"Inputs"],
-   [18,2,"Steps"],
-   [37,2,"The demand throttle"],
-   [60,3,"When run-rate and lag are not known"],
-   [89,2,"Decision points"],
-   [96,2,"Quality gate"],
-   [100,2,"Failure modes"],
-   [105,2,"Effort"]
+   [19,2,"Steps"],
+   [40,2,"The demand throttle"],
+   [63,3,"When run-rate and lag are not known"],
+   [92,2,"Decision points"],
+   [99,2,"Quality gate"],
+   [103,2,"Failure modes"],
+   [108,2,"Effort"]
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"f0fea338b3",
+   "hash":"f5f97298ee",
    "tags":[
    "never","arabic","question","posting","price","promise","asks",
    "package"
@@ -1917,7 +1921,7 @@
   ]},
   {"file":
    "content-package-handoff.md",
-   "hash":"6693288799",
+   "hash":"07566c97a7",
    "tags":[
    "files","posted","client","caption","connected","done","item","packs"
   ],"sections":[
@@ -1934,9 +1938,9 @@
   ]},
   {"file":
    "content-system-and-batching.md",
-   "hash":"a85bf5d1db",
+   "hash":"b6b434c684",
    "tags":[
-   "month","slots","review","hours","post","video","weekly","batch"
+   "month","shoot","slots","hours","review","post","weekly","batch"
   ],"sections":[
    [1,1,"Playbook: a content system that runs without burnout"],
    [3,2,"Trigger"],
@@ -1952,7 +1956,7 @@
   ]},
   {"file":
    "crisis.md",
-   "hash":"2b2c18e7ce",
+   "hash":"fbf53ad413",
    "tags":[
    "replies","client","account","level","post","stop","time","person"
   ],"sections":[
@@ -2056,7 +2060,7 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"bc5a5ef7e4",
+   "hash":"15d97cd044",
    "tags":[
    "calendar","slot","post","client","frameworks","weeks","done","first"
   ],"sections":[
@@ -2064,7 +2068,7 @@
    [3,2,"Trigger"],
    [14,2,"Inputs"],
    [26,2,"Steps"],
-   [82,2,"The two packages: 16 and 30 pieces a month"],
+   [82,2,"The two packages: 12 and 24 pieces a month"],
    [113,2,"Ramadan, Eid and launch months"],
    [124,2,"Goal-backward planning"],
    [136,2,"The first order"],
@@ -2078,20 +2082,19 @@
   ]},
   {"file":
    "paid-social-creative.md",
-   "hash":"ae8da13ab4",
+   "hash":"b2b2de6c8f",
    "tags":[
-   "hook","posts","organic","boosted","creative","paid","branded",
-   "claims"
+   "hook","posts","organic","boosted","brand","paid","creative","creator"
   ],"sections":[
    [1,1,"Playbook: organic-style creative built for paid teams t…"],
    [3,2,"Trigger"],
    [11,2,"Ad formats that use organic posts"],
-   [25,2,"Steps"],
-   [49,2,"Failure modes"],
-   [55,2,"Worked mini-example"],
-   [62,2,"Advanced method: the creative family"],
-   [71,2,"Traps"],
-   [79,2,"Choosing"]
+   [33,2,"Steps"],
+   [57,2,"Failure modes"],
+   [64,2,"Worked mini-example"],
+   [71,2,"Advanced method: the creative family"],
+   [80,2,"Traps"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "platform-facebook.md",
@@ -2225,7 +2228,7 @@
   ]},
   {"file":
    "platform-strategy.md",
-   "hash":"535e6e39b5",
+   "hash":"8684687195",
    "tags":[
    "platform","client","posts","pieces","week","cadence","plan",
    "capacity"
@@ -2265,7 +2268,7 @@
   ]},
   {"file":
    "platform-tiktok.md",
-   "hash":"234fbe737d",
+   "hash":"e9673b4c09",
    "tags":[
    "post","content","video","tiktok","sounds","brand","hook","account"
   ],"sections":[
@@ -2310,7 +2313,7 @@
   ]},
   {"file":
    "platform-youtube.md",
-   "hash":"bed3261bc6",
+   "hash":"4e63dc6911",
    "tags":[
    "shorts","video","chapters","vertical","thumbnail","title","first",
    "seconds"
@@ -2352,7 +2355,7 @@
   ]},
   {"file":
    "profile-and-search.md",
-   "hash":"acce4e8676",
+   "hash":"f2d293534b",
    "tags":[
    "names","links","account","handle","profile","brand","posts","search"
   ],"sections":[
@@ -2363,15 +2366,15 @@
    [48,2,"Decision points"],
    [56,2,"Quality gate"],
    [61,2,"Cross-promotion checklist"],
-   [70,2,"Failure modes"],
-   [75,2,"Effort"],
-   [79,2,"Advanced method: the five-second test log"],
-   [88,2,"Traps"],
-   [98,2,"Choosing"]
+   [71,2,"Failure modes"],
+   [76,2,"Effort"],
+   [80,2,"Advanced method: the five-second test log"],
+   [89,2,"Traps"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "repurposing-flywheel.md",
-   "hash":"d40633d81c",
+   "hash":"37e2638aee",
    "tags":[
    "clips","moment","pillar","asset","platform","every","brief",
    "repurposing"
@@ -2410,7 +2413,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"88843022c3",
+   "hash":"6d04e0cc0f",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
@@ -2429,9 +2432,9 @@
   ]},
   {"file":
    "signoff-workflow.md",
-   "hash":"02f7d46e50",
+   "hash":"c49c3c4ba8",
    "tags":[
-   "release","client","approval","post","standing","claims","rule",
+   "release","approval","client","post","standing","claims","rule",
    "approver"
   ],"sections":[
    [1,1,"Playbook: sign-off, client approval and release before …"],
@@ -2449,7 +2452,7 @@
    [108,2,"Platform steps that sit inside the chain (read 2026-12-…"],
    [119,2,"Advanced method: the sign-off ledger"],
    [126,2,"Traps"],
-   [133,2,"Choosing (additional)"]
+   [134,2,"Choosing (additional)"]
   ]},
   {"file":
    "social-commerce-and-dm-funnels.md",
@@ -2467,7 +2470,7 @@
   ]},
   {"file":
    "social-study.md",
-   "hash":"e5d2ff167c",
+   "hash":"e141fd9ca5",
    "tags":[
    "post","rivals","reads","account","best","client","client's","study"
   ],"sections":[
@@ -2487,9 +2490,9 @@
    [149,2,"Failure modes"],
    [156,2,"Worked example"],
    [160,2,"Platform limits on the study (read 2026-12-14)"],
-   [168,2,"Advanced method: the bar"],
-   [175,2,"Traps"],
-   [183,2,"Choosing (additional)"]
+   [170,2,"Advanced method: the bar"],
+   [177,2,"Traps"],
+   [185,2,"Choosing (additional)"]
   ]},
   {"file":
    "stories.md",
@@ -2513,7 +2516,7 @@
   ]},
   {"file":
    "trend-monitoring.md",
-   "hash":"426465956e",
+   "hash":"37d2a8f61b",
    "tags":[
    "trends","skip","posts","weekly","arabic","list","items","page"
   ],"sections":[
@@ -2532,7 +2535,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"88e9a74808",
+   "hash":"72bd91e588",
    "tags":[
    "brief","platform","reel","sound","claims","craft","done","length"
   ],"sections":[
@@ -2606,7 +2609,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"82d30033e5",
+   "hash":"cd663be0db",
    "tags":[
    "seconds","brief","lines","captions","cut-downs","language","shot",
    "client"

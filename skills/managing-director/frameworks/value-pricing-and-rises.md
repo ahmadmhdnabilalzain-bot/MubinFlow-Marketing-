@@ -32,12 +32,12 @@ client's numbers and compare it with the price.
 
 Worked case: Rawdah Dental (fictional) books 40 new patients a month
 from ads; a patient is worth AED 2,400 in gross profit over a year. The
-30-piece package costs what the price table holds per period (none is set
+24-piece package costs what the price table holds per period (none is set
 yet, 5ca); the plan expects 3 to 6 extra patients a month. Yearly
 incremental gross profit: low end 3 x 12 x 2,400 = AED 86,400, high end
 AED 172,800. Divide each by twelve periods of the price once the owner
-has set it. If the low end is under 1, the 30-piece package is not sold
-as it stands: offer the 16-piece package and a six-month measurement
+has set it. If the low end is under 1, the 24-piece package is not sold
+as it stands: offer the 12-piece package and a six-month measurement
 date. [judgment]
 
 Trap: a ratio built on the high end. Show the low end first.

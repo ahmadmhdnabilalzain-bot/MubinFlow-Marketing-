@@ -114,7 +114,7 @@ describe("7. waivedBy from the data", () => {
 });
 
 describe("8. the carry across two switches", () => {
-  const docs = ["content-calendar", "lifecycle-map", "community-rules",
+  const docs = ["content-calendar", "community-rules",
     "budget-allocation", "paid-media-plan"].map((artifact) =>
     ({ artifact, version: 1 }));
   const plan = { approval: { id: uid(1), client: "test-client",

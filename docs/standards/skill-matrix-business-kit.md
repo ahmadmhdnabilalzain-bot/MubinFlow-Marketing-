@@ -44,18 +44,14 @@ a person checked anything.
 - The idea, the default and the two builds: `SKILL.md`,
   `playbooks/find-the-direction.md` (rows K17, K11).
 - Reading the studied library: `frameworks/studied-profiles.md`,
-  `frameworks/studied-cards.md` (K11, K17).
-- Pacing and laying out the profile:
-  `playbooks/write-the-company-profile.md`,
-  `frameworks/profile-core-order.md`, the sector files.
+  `frameworks/studied-cards.md` (K12, K18).
 - The card as an object: `playbooks/make-the-business-card.md`
-  (K03). The old card and brochure libraries stay as production notes
-  for stock, finish and print lines, read after the direction (K03,
-  K13).
+  (K03). The old card libraries stay as production notes for stock,
+  finish and print lines, read after the direction (K03, K14).
 - Arabic set as Arabic and justified by kashida:
   `frameworks/arabic-setting-and-kashida.md` (K04, K18).
 - Everything else (sheet, gate, vCard and QR, stationery, deck,
-  signature, stamp, signage, sources, hand-off, changes) is as
+  signature, stamp, sources, hand-off, changes) is as
   version 1; the rows below keep it.
 
 Round 56 changes: the HTML and CSS writer with shaped Arabic and
@@ -66,7 +62,7 @@ anything: wording and files are checked by automated readers.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 11. Not built: 4. Rows: 18.
+Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 
 ## Rows
 
@@ -136,7 +132,21 @@ Built: 3 rows. Partly built: 11. Not built: 4. Rows: 18.
   and 18 print tests). The 4 of 5 craft
   score needs an automated reader (key, 4eg); no printer proof. Size M.
 
-### K04. Bilingual editions, Arabic first-class
+### K04. The usage guide
+
+- Mastery: a client with no designer can use every file from the guide
+  alone, in each language they chose.
+- Proof task: build the kit for a fixture and follow each guide step
+  against the zip listing.
+- Measured by: the logo kit tests (every delivered kind, no other).
+- Pass line: every delivered part is explained; no part that is not
+  delivered is named.
+- State: partly built
+- Backed by: tools/lib/logo-guide.mjs, tools/logo-kit.test.mjs,
+  skills/logo-designer/playbooks/write-the-usage-guide.md
+- Gap: no reader outside the team has followed it. Size S.
+
+### K05. Bilingual editions, Arabic first-class
 
 - Mastery: Arabic is set natively, not mirrored: joins kept, digits
   apart, direction right at paragraph and run level, frames mirrored.
@@ -236,20 +246,19 @@ Built: 3 rows. Partly built: 11. Not built: 4. Rows: 18.
   checked (idml tests pass). No layout application has opened one; that needs
   an InDesign or Affinity connection. Size M.
 
-### K09. Stamp and social kit
+### K10. Stamp and social kit
 
-- Mastery: the rest of the kit: a stamp, social and WhatsApp sizes.
-- Proof task: produce each from the fixture sheet and run the sheet's
-  own checks (tax invoice fields, stamp size, sign proportions).
-- Measured by: the kit review sheet; no writer exists to test.
+- Mastery: the company stamp as artwork, and the social picture sizes.
+- Proof task: produce both from the fixture sheet and run the sheet's
+  own checks (stamp size, picture sizes).
+- Measured by: the kit review sheet.
 - Pass line: each item has its file and passes its row on the review
   sheet at 4 of 5 or more; none is promised that is not made.
-- State: not built
+- State: partly built
 - Backed by: skills/business-kit/playbooks/make-the-stamp-artwork.md,
   skills/business-kit/playbooks/make-social-and-whatsapp-kit.md
-- Gap: Confirmed by search: business-kit writes no invoice, quotation, stamp,
-  signage or social file (the sheet holds stamp wording only); brand-kit
-  social.ts makes avatars, not a social kit. Packs only. Size L.
+- Gap: the stamp is drawn (worker-service logo-stamp.ts) and brand-kit
+  social.ts makes avatars; no review sheet score yet. Size M.
 
 ### K10. Print hand-off and printer sheet
 
@@ -339,21 +348,19 @@ Built: 3 rows. Partly built: 11. Not built: 4. Rows: 18.
 - Gap: Every file has a hash, so a diff is possible; no code compares two
   manifests or demands a fresh sign-off. Size S.
 
-### K15. Text layer and accessibility of the PDF
+### K16. Text layer and accessibility of the print files
 
-- Mastery: A client can select, copy and search the text of the profile and
-  letterhead, and a reader can open it with a screen reader.
-- Proof task: Open the profile PDF, extract its text and check for tags and a
+- Mastery: a print PDF keeps the words readable to a machine in both
+  scripts, or says plainly that it does not.
+- Proof task: extract the text of the letterhead PDF and check its
   document language.
 - Measured by: A PDF text-layer and tag check (none exists).
 - Pass line: The extracted text equals the source text in both scripts,
-  with zero characters lost; the document language is set; tagged
-  structure is present on every page.
+  with zero characters lost; the document language is set.
 - State: not built
-- Backed by: packages/business-kit/src/profile-pdf.ts
-- Gap: The PDF sets text as outlines to keep Arabic joins (README), so it has
-  no text layer, no tags and no language. The DOCX carries real styles. Size
-  L.
+- Backed by: packages/business-kit/README.md
+- Gap: the PDF sets text as outlines to keep Arabic joins, so it has no
+  text layer; the Word file carries real styles. Size L.
 
 ### K16. Regulated sectors
 
@@ -408,6 +415,5 @@ Built: 3 rows. Partly built: 11. Not built: 4. Rows: 18.
   packages/business-kit/tests/kashida.test.ts,
   packages/business-kit/tests/takumi-readback.test.ts,
   skills/business-kit/frameworks/arabic-setting-and-kashida.md
-- Gap: Tested in code on fixtures. It runs only where a writer calls it and
-  the HTML profile pages are not yet the default profile writer. No
+- Gap: Tested in code on fixtures. It runs only where a writer calls it. No
   printed-page review. Size M.

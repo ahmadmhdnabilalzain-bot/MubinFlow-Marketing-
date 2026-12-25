@@ -5,10 +5,10 @@ Run it yourself first. Each item passes or fails on evidence.
 - [ ] `builtFrom` lists the `client-brief`, the `research-dossier`,
       and all the assessments chosen for this
       client, each signed, with versions.
-- [ ] A social-media client has two packages (16 and 30 pieces a
+- [ ] A social-media client has two packages (12 and 24 pieces a
       month) at the fixed prices, package 1 listed as piece ids of
-      package 2; package 2's videos are the client's pick, 8 motion
-      and 8 cinematic by default.
+      package 2; package 2's videos are the client's pick, 6 motion
+      and 6 cinematic by default.
 - [ ] `whatWeSaw` has one row for each assessment chosen for this client,
       each with the maker and the version.
 - [ ] Each of the three things points to at least two finding ids, one

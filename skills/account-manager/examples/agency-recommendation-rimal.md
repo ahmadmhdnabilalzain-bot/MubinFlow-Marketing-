@@ -105,11 +105,11 @@
   package's total: AED 3,000 for the period, paid by the client to the platform.
   Keep that amount available on your card; after you Connect, we
   spend up to it, never above.
-- Package 16: price not set yet; 16 pieces (4 static, 4 carousels,
-  4 motion, 4 cinematic), with scheduling. Holds: the first-30-day actions
+- Package 12: price not set yet; 12 pieces (3 static, 3 carousel,
+  3 motion, 3 cinematic), with scheduling. Holds: the first-30-day actions
   and the gift-box posts. Leaves out: the lighter home page.
-- Package 30: price not set yet; 30 pieces (6 static, 8 carousels,
-  16 videos), with scheduling. Holds: every action in the first 60 days.
+- Package 24: price not set yet; 24 pieces (6 static, 6 carousels,
+  12 videos), with scheduling. Holds: every action in the first 60 days.
   Leaves out: the lighter home page.
 - Other services (SEO and GEO, website, logo, paid ads) are separate orders;
   their prices are not quoted here. We never host a site or put it on a
@@ -145,7 +145,7 @@
 - Is the gift box ready for December? The gift-box posts wait for it.
 
 ## The choice
-- Choose package 16 or 30 and pay on the order page by 2026-12-13. Nothing
+- Choose package 12 or 24 and pay on the order page by 2026-12-13. Nothing
   starts until you do.
 
 ## Open items

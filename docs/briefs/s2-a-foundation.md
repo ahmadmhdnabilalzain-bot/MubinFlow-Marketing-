@@ -154,9 +154,9 @@ Create:
   `marketing-stage-production.ts`, `marketing-stage-reach.ts`
   (community-rules, publishing-log, engagement-log, seo-audit,
   keyword-map, seo-change-set), `marketing-stage-convert.ts`
-  (paid-media-plan, campaign-build, cro-audit, experiment-plan,
-  landing-page-spec, landing-page-build, qa-report, lifecycle-map,
-  email-campaign), `marketing-stage-results.ts` (optimisation,
+  (paid-media-plan, campaign-build,
+  landing-page-spec, landing-page-build, qa-report),
+  `marketing-stage-results.ts` (optimisation,
   reporting and operations artifacts). Put a comment in each listing
   the artifact ids that belong there.
 - `packages/contract/src/marketing-registry.ts`: joins the seven maps;
@@ -192,7 +192,7 @@ Change:
   --if-present test`), `gen` and `gen:check`, and `check` extended to
   run them all. Every line at most 80 characters.
 - `tools/check-lines.mjs` and its test: add `docs` and `protocol` to
-  the checked roots, skip the directory `docs/direction` (the owner's
+  the checked roots, skip the files `docs/history/chat-owner-*` (the owner's
   words, kept verbatim), and check the Markdown and JSON files at the
   repository root. Five existing lines in `docs/verification/` are
   over 80 characters: leave them, the lead fixes those; make your

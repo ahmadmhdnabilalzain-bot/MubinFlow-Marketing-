@@ -45,6 +45,7 @@
     "soonLead": "Your set-up, what waits for you and your figures are here."
   },
   "refusal": {
+    "not-offered": "That is not something we do.",
     "not-signed-in": "Please sign in again.",
     "not-this-client": "That account is not yours to open.",
     "wrong-role": "Your account cannot do this.",
@@ -478,7 +479,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       }
     },
     "figures": {
@@ -711,7 +712,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       },
       "tooLong": "That is too long. Please shorten it and send it again.",
       "failed": "We could not record that. Please try again.",
@@ -1806,8 +1807,6 @@
     }
   },
   "appServiceChat": {
-    "soonTitle": "Not open to order yet",
-    "soon": "{name} is not open to order yet. We will tell you when it is.",
     "nav": "Your services"
   },
   "appConceptChat": {

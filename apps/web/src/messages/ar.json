@@ -45,6 +45,7 @@
     "soonLead": "يُبنى هنا الإعداد وما ينتظر قرارك وأرقامك."
   },
   "refusal": {
+    "not-offered": "هذا ليس من ضمن ما نقدّمه.",
     "not-signed-in": "يُرجى تسجيل الدخول مرة أخرى.",
     "not-this-client": "هذا الحساب ليس لكم.",
     "wrong-role": "لا يسمح حسابكم بهذا الإجراء.",
@@ -478,7 +479,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       }
     },
     "figures": {
@@ -711,7 +712,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       },
       "tooLong": "هذا طويل جدًا. اختصره من فضلك وأرسله مرة أخرى.",
       "failed": "تعذّر تسجيل ذلك. يُرجى المحاولة مرة أخرى.",
@@ -1806,8 +1807,6 @@
     }
   },
   "appServiceChat": {
-    "soonTitle": "الطلب غير متاح بعد",
-    "soon": "خدمة {name} غير متاحة للطلب بعد. سنخبرك عندما تصبح متاحة.",
     "nav": "خدماتك"
   },
   "appConceptChat": {

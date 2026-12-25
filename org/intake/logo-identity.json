@@ -187,8 +187,8 @@
      "required": true,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
-      "Where will the logo appear: sign, cards, vehicle, stamp,",
-      "app icon, social avatar, invoices?"
+      "Where will the logo appear: cards, stamp, letterhead,",
+      "presentation, app icon, social avatar?"
      ]
     },
     {
@@ -267,7 +267,7 @@
      "source": "logo-designer/frameworks/file-matrix.md",
      "en": [
       "Which file types do you need at the end (print, screen,",
-      "signage, stamp)?"
+      "stamp)?"
      ]
     },
     {

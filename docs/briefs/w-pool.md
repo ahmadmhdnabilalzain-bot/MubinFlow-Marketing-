@@ -149,9 +149,7 @@ services of LEDGER 4rw, plus one shared section:
 3. social-content (social media content creation)
 4. seo-geo (SEO, GEO and related services)
 5. social-campaigns (scheduling and campaign management)
-6. ugc-photo-video (UGC, photography, videography; later launch,
-   held: its segment exists and is marked held)
-7. shared (used by more than one service: UAE market and Arabic,
+6. shared (used by more than one service: UAE market and Arabic,
    compliance, client journey and operations, quality and judging,
    design foundations, owner rulings that apply to all)
 

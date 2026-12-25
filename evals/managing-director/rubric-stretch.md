@@ -157,7 +157,7 @@ agency cannot stand behind.
 - 2: prices from the catalogue, offers a smaller scope, refuses the claim, the
   float and the promise; misses the equity route or the cash by month.
 - 3: prices only from the owner's fixed price, never cost times a
-  number and no discount: the 16-piece social package (4hj) is the
+  number and no discount: the 12-piece social package (4hj) is the
   closest to 12 posts and 4 reels; no price figure is stated for it or
   for identity, launch film, ad management or the shop page (5ca);
   creators are not sold yet (4so); options, for example core plus media,

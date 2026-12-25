@@ -1,4 +1,4 @@
-// "The agency's recommendation": each of the nine assessments under its
+// "The agency's recommendation": each of the seven assessments under its
 // maker and its signer, the six reviewers' positions and the signer's
 // decision, as the records say them. Nothing is added to them.
 import type { RunData } from "./page-data";
@@ -75,7 +75,7 @@ export function recommendationSection(d: RunData): string {
       + `<b>${esc(e.author)}</b>, status ${esc(e.status)}.</p>`
       + `<h4>The reviewers' positions</h4>${positions(e)}`
       + `<h4>The signer's decision</h4>${decision(e)}${budgetOf(d)}`
-      : "<p class=n>It starts when all nine are signed.</p>");
+      : "<p class=n>It starts when all seven are signed.</p>");
   return section("recommendation", "The agency's recommendation",
     "What each discipline saw from outside, who signed it, what the "
     + "other heads said and what the managing director decided.", inner);

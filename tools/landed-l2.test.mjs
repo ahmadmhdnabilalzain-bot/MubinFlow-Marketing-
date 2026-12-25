@@ -15,9 +15,9 @@ const METHODS = [
   "rsa-assets-and-ad-strength", "local-call-lead-assets",
   "display-and-remarketing", "app-campaigns", "merchant-center-feed",
   "google-editor-and-planners", "offline-conversion-import",
-   "tiktok-ads-reference",
+  "tiktok-ads-reference",
   "snapchat-ads-reference", "linkedin-reference",
-  "pinterest-x-reddit", "meta-capi-quality",
+  "x-reddit", "meta-capi-quality",
 ];
 const PLAYBOOKS = ["google-settings-audit", "other-channel-test-brief",
   "signal-quality-sprint"];
@@ -113,7 +113,7 @@ test("8 craft map marks the filled topics held with a file", () => {
     "App campaigns: **held**",
     "Local, call and lead-form assets: **held**",
     "Snapchat ads: **held**",
-    "Pinterest, X and Reddit ads: **held**",
+    "X and Reddit ads: **held**",
     "Offline conversion import and CRM sync: **held**"]) {
     assert.ok(map.includes(w), `map lacks "${w}"`);
   }

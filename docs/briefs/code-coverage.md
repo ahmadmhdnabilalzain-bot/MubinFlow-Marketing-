@@ -43,7 +43,7 @@ about 300 lines. Do not change any pack or code.
 - **CC3 Paid, measurement and web**: ppc-specialist, performance-lead,
   measurement, marketing-analyst, cro-specialist, seo-specialist,
   ai-search, web-developer, cro-specialist, google-data,
-  ecommerce, app-marketing, out-of-home, uae-media-buying.
+  ecommerce, app-marketing, uae-media-buying.
 - **CC4 Agency running**: managing-director, account-manager,
   project-manager, operations-manager, client-onboarding,
   quality-reviewer, compliance, marketing-strategist, social-media-manager,

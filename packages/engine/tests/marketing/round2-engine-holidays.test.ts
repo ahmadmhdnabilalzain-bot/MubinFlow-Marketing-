@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingAddWorkingDays, marketingAnswerBy, marketingBackSchedule,
-  marketingIsWorkingDay, marketingPublicHoliday, marketingUgcAcceptClock,
+  marketingIsWorkingDay, marketingPublicHoliday,
   marketingWorkingDaysBetween, MARKETING_GULF_CALENDAR,
 } from "../../src/marketing";
 
@@ -35,11 +35,8 @@ describe("round 2: UAE public holidays are not working days", () => {
     expect(r.publicHolidays.map((h) => h.date))
       .toEqual(["2026-12-02", "2026-12-03"]);
   });
-  it("does not run an alarm or a creator clock over a holiday", () => {
+  it("does not run an alarm over a holiday", () => {
     expect(marketingAnswerBy("2026-12-01T06:00:00.000Z"))
       .toBe("2026-12-04T06:00:00.000Z");
-    const v = marketingUgcAcceptClock({ offeredAt: "2026-11-30",
-      now: "2026-12-04", acceptedAt: null } as never);
-    expect(v).toMatchObject({ action: "wait" });
   });
 });

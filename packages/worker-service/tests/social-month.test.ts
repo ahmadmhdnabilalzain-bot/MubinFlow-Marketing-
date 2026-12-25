@@ -14,20 +14,20 @@ import { gulfDay } from "../src/social-calendar";
 import { MIX1, MIX2, monthRig } from "./social-month-kit";
 
 describe("the month is shown whole", () => {
-  it("package 2: 30 pieces made, shown at once with one email", async () => {
+  it("package 2: 24 pieces made, shown at once with one email", async () => {
     const r = monthRig({ mix: MIX2, firstDay: "2026-12-28" });
     await r.tick();
     expect(r.calls.make).toBe(1);
     expect(r.calls.firstDay).toBe("2026-12-28");
     const st = (await r.state())!;
-    expect(st.pieces).toHaveLength(30);
+    expect(st.pieces).toHaveLength(24);
     const shown = new Set(st.pieces.map((p) => p.shownAt));
     expect(shown.size).toBe(1);
     expect(st.pieces.every((p) => p.status === "waiting")).toBe(true);
     const mail = (await r.msgs()).filter((x) => x.kind === "preview");
     expect(mail).toHaveLength(1);
     expect(mail[0]!.link).toBe("/client/month/o1");
-    expect(st.stories).toHaveLength(30);
+    expect(st.stories).toHaveLength(24);
     for (const p of st.pieces) {
       expect(p.hashtags!.length).toBeGreaterThan(0);
       expect(p.publishAt).toBeTruthy();
@@ -36,13 +36,13 @@ describe("the month is shown whole", () => {
     }
     expect(st.pieces[0]!.day).toBe("2026-12-28");
   });
-  it("package 1: 16 pieces across four weeks", async () => {
+  it("package 1: 12 pieces across four weeks", async () => {
     const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     await r.tick();
     const st = (await r.state())!;
-    expect(st.pieces).toHaveLength(16);
+    expect(st.pieces).toHaveLength(12);
     const days = st.pieces.map((p) => p.day).sort();
-    expect(days[15]! <= "2027-01-25").toBe(true);
+    expect(days[11]! <= "2027-01-25").toBe(true);
   });
   it("the deadline is recorded 24 hours after payment", async () => {
     const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
@@ -92,7 +92,7 @@ describe("the review clock starts at showing", () => {
     const st = (await r.state())!;
     expect(st.making!.shownAt).toBe(r.now());
     expect(st.pieces.filter((p) => p.shownAt === r.now()))
-      .toHaveLength(15);
+      .toHaveLength(11);
   });
 });
 
@@ -109,7 +109,7 @@ describe("the 18-hour alert and an honest status", () => {
     const a = await r.rec.get<{ kind: string; reasons: string[] }>(
       "senior-queue", "demo-bakery/o1/month/late");
     expect(a?.kind).toBe("month-late");
-    expect(a!.reasons[0]).toMatch(/1 of 16 pieces are not made/);
+    expect(a!.reasons[0]).toMatch(/1 of 12 pieces are not made/);
     const at = (await r.state())!.making!.alerted;
     r.hours(1); await r.tick();
     expect((await r.state())!.making!.alerted).toBe(at);
@@ -126,7 +126,7 @@ describe("the 18-hour alert and an honest status", () => {
     expect(await r.keys()).not.toContain("month/late");
     r.hours(2); await r.tick();
     const m = (await r.msgs()).find((x) => x.key.endsWith("month/late"))!;
-    expect(m.en).toMatch(/15 of 16 posts are ready/);
+    expect(m.en).toMatch(/11 of 12 posts are ready/);
     expect(m.en).toMatch(/taking longer than the 24 hours/);
   });
 });
@@ -222,44 +222,44 @@ describe("the first day, from intake to payment", () => {
     });
 });
 
-describe("the video split of package 2 (4wn)", () => {
-  it("refuses a split that does not add up to 16, in words", async () => {
+describe("the video split of package 2 (5dj)", () => {
+  it("refuses a split that does not add up to 12, in words", async () => {
     const rec = memoryRecords();
     const no = await setSplit(rec, "c", "o", 5, 5);
     expect(no.ok).toBe(false);
-    if (!no.ok) expect(no.message).toMatch(/add up to 16; you chose 10/);
-    expect((await setSplit(rec, "c", "o", -1, 17)).ok).toBe(false);
-    expect((await setSplit(rec, "c", "o", 1.5, 14.5)).ok).toBe(false);
+    if (!no.ok) expect(no.message).toMatch(/add up to 12; you chose 10/);
+    expect((await setSplit(rec, "c", "o", -1, 13)).ok).toBe(false);
+    expect((await setSplit(rec, "c", "o", 1.5, 10.5)).ok).toBe(false);
   });
   it("any split that adds up is kept, and the order reads it", async () => {
     const rec = memoryRecords();
     await openSocialOrder(rec, { client: "c", order: "o", business: "K",
-      count: 30, regulated: false, perPeriod: MIX2 });
+      count: 24, regulated: false, perPeriod: MIX2 });
     await confirmSocialBrief(rec, "c", "o", { business: "K",
       sector: "bakery", goals: "x", tone: "w", days: [] });
-    expect((await setSplit(rec, "c", "o", 3, 13)).ok).toBe(true);
+    expect((await setSplit(rec, "c", "o", 3, 9)).ok).toBe(true);
     const ports = recordsPorts(rec, {} as never);
     const f = await ports.facts("c", "o");
-    expect(f.perPeriod).toMatchObject({ static: 6, carousel: 8, motion: 3,
-      cinematic: 13 });
+    expect(f.perPeriod).toMatchObject({ static: 6, carousel: 6, motion: 3,
+      cinematic: 9 });
   });
-  it("without a choice the default 8 and 8 stands", async () => {
+  it("without a choice the default 6 and 6 stands", async () => {
     const rec = memoryRecords();
     await openSocialOrder(rec, { client: "c", order: "o", business: "K",
-      count: 30, regulated: false, perPeriod: MIX2 });
+      count: 24, regulated: false, perPeriod: MIX2 });
     const f = await recordsPorts(rec, {} as never).facts("c", "o");
-    expect(f.perPeriod).toMatchObject({ motion: 8, cinematic: 8 });
+    expect(f.perPeriod).toMatchObject({ motion: 6, cinematic: 6 });
   });
   it("the capacity offer follows the split", async () => {
     const rec = memoryRecords();
     await openSocialOrder(rec, { client: "c", order: "o", business: "K",
-      count: 30, regulated: false, perPeriod: MIX2 });
+      count: 24, regulated: false, perPeriod: MIX2 });
     const now = "2026-12-21T08:00:00.000Z";
-    const load = { ahead: 0, perHour: 4 };
-    await setSplit(rec, "c", "o", 16, 0);
+    const load = { ahead: 0, perHour: 3 };
+    await setSplit(rec, "c", "o", 12, 0);
     expect((await offerFirstDay(rec, "c", "o", now, load)).moved)
       .toBe(false);
-    await setSplit(rec, "c", "o", 0, 16);
+    await setSplit(rec, "c", "o", 0, 12);
     expect((await offerFirstDay(rec, "c", "o", now, load)).moved)
       .toBe(true);
   });

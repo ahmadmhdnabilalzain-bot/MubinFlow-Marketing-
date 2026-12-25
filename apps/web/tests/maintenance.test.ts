@@ -12,7 +12,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 describe("maintenance switch", () => {
   const paths = ["/", "/sign-in", "/sign-up", "/client", "/client/job/j1",
-    "/join/creator", "/owner", "/api/v1/orders", "/ar/", "/robots.txt",
+    "/owner", "/api/v1/orders", "/ar/", "/robots.txt",
     "/healthz", "/health/x"];
   it("answers 503 with Retry-After on every address but /health", () => {
     vi.stubEnv("MARKETING_MAINTENANCE", "1");

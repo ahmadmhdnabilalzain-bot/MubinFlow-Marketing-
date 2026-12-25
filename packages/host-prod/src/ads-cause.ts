@@ -14,7 +14,7 @@ import { platformAds } from "../../worker-service/src/platform-names";
 
 export const ADS_CAUSES = "ads-cause";
 const ABOUT = ["all", "meta", "tiktok", "google", "snapchat", "linkedin",
-  "x", "pinterest"];
+  "x", "reddit"];
 type Rec = Pick<ServiceRecords, "get" | "put" | "list">;
 export type CauseInput = { about: string; words: string };
 

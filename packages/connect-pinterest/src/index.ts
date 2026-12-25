@@ -6,7 +6,6 @@
 import {
   MARKETING_WRITING_METHODS, marketingHolds, marketingRefuse,
 } from "@payroll/marketing/marketing";
-import { pinAds, type PinAdsOptions } from "./ads-write";
 import { listBoards } from "./boards";
 import { memoryConnections, type PinCtx, type PinOptions } from "./ctx";
 import { fetchHttp, withTimeout } from "./http";
@@ -19,7 +18,6 @@ export type { PinOptions, FileCheck, PinConnection, PinConnections } from
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
 export type { PinLedger } from "./ledger";
-export type { PinAdsOptions } from "./ads-write";
 export type { PinCapability } from "./pages";
 export { capabilityRecords } from "./pages";
 export { HELD } from "./publish";
@@ -27,11 +25,12 @@ export { HELD } from "./publish";
 /** The port's operations that this connector does not offer. */
 const NOT_OFFERED = ["read", "readResults", "readSpend", "readInvoices",
   "listConversations", "reply", "moderate", "boost",
-  "handleCallback"] as const;
+  "handleCallback", "createCampaign", "updateCampaign",
+  "createAudience", "activate", "pause", "setAccountLimit"] as const;
 
 /** Makes the connector. */
 export function createPinterestConnector(
-  o: PinOptions & PinAdsOptions) {
+  o: PinOptions) {
   const ctx: PinCtx = { o, http: withTimeout(o.http ?? fetchHttp,
     o.timeoutMs ?? 30_000), blocked: new Map(), known: new Set(),
   ledger: o.ledger ?? memoryLedger(), flying: new Map(),
@@ -45,7 +44,7 @@ export function createPinterestConnector(
   const no = Object.fromEntries(NOT_OFFERED.map((n) =>
     [n, refused(n)]));
   const w = pinWrites(ctx);
-  return { ...no, ...pinLinks(ctx), ...pinAds(ctx), publish: w.publish,
+  return { ...no, ...pinLinks(ctx), publish: w.publish,
     removePost: w.removePost,
     /** Boards: reading is open, creating takes the worker capability. */
     createBoard: w.createBoard,

@@ -118,15 +118,15 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 ## 2. Scheduling, one subscription a client
 Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Month grid: social mgr S, 1 x 0.847 = 0.85
-- Queue a piece to all platforms, 16 pieces*: social mgr S, 16 x 0.453 = 7.25
+- Queue a piece to all platforms, 12 pieces*: social mgr S, 12 x 0.453 = 5.44
 - Failed-post retries, about 10%: social mgr S, 2 x 0.453 = 0.91
 - Daily monitor of the queue: operations S, 30 x 0.200 = 6.00
 - Per-platform timing review: analyst S, 1 x 0.618 = 0.62
 - Posted against planned: analyst S, 1 x 0.618 = 0.62
-- Monthly base: Fable 16.24; mix 4.06.
-- Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 3.62; mix 0.91.
+- Monthly base: Fable 14.43; mix 3.61.
+- Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 2.72; mix 0.68.
 - Zernio, 5 accounts x USD 6, no free credit, no band: USD 30.00
-- Monthly Claude with rework: Fable 19.86; mix 4.97; fees 30.00.
+- Monthly Claude with rework: Fable 17.15; mix 4.29; fees 30.00.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Connect accounts, five platforms*: social mgr S, 5 x 0.453 = 2.27
 - Test post each platform*: social mgr S, 5 x 0.453 = 2.27
@@ -135,13 +135,13 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off base: Fable 6.03; mix 1.51.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 2.59; mix 0.65.
 - One-off Claude with rework: Fable 8.63; mix 2.16; fees 0.00.
-- **Monthly total**: Fable worst case USD 49.86; 4hg mix USD 34.97.
+- **Monthly total**: Fable worst case USD 47.15; 4hg mix USD 34.29.
 - **One-off**: Fable USD 8.63; mix USD 2.16.
 - Zernio [S23]: the full per-account price of the 3 to 10 band, USD 6 an
   account a month; X left out; no ad account. Posts unlimited, no per-post
   fee. The free two and lower bands are the workspace's, not counted
   ([pricing](../../zernio/pricing-and-cost.md)).
-- Daily monitor: a short run, USD 0.20 Fable [estimate]; 16 pieces a month
+- Daily monitor: a short run, USD 0.20 Fable [estimate]; 12 pieces a month
   [estimate]. Files: zernio pack, `playbook-schedule-a-month`,
   `errors-and-retries`, `connect-flow`.
 
@@ -223,7 +223,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 | Service | Month, Fable | Month, mix | Once, Fable | Once, mix |
 |---|---|---|---|---|
 | 1 Search | 149.08 (94.42) | 63.87 (46.12) | 53.62 (42.82) | 36.82 (29.33) |
-| 2 Scheduling | 49.86 (46.24) | 34.97 (34.06) | 8.63 (6.03) | 2.16 (1.51) |
+| 2 Scheduling | 47.15 (46.24) | 34.29 (34.06) | 8.63 (6.03) | 2.16 (1.51) |
 | 3 Logo package | - (-) | - (-) | 132.06 (34.25) | 62.50 (14.60) |
 | 4 Paid ads | 170.24 (74.56) | 63.85 (25.13) | 11.55 (9.20) | 2.89 (2.30) |
 | 5 Community | 64.05 (32.75) | 16.09 (8.19) | 5.71 (3.81) | 1.43 (0.95) |

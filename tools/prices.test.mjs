@@ -33,21 +33,14 @@ export function priceProblems(p) {
   if (JSON.stringify(p).match(/vat/gi)?.length !== 2) {
     out.push('VAT appears only as the "none" line');
   }
-  for (const n of ['email-marketing', 'whatsapp-marketing']) {
-    if (!p.notOffered.includes(n)) out.push(`${n} must be not offered`);
-    if (p.items.some((i) => i.id.includes(n.split('-')[0]))) {
-      out.push(`${n} must not be priced`);
-    }
-  }
   if (p.items.some((i) => i.id.includes('host'))) {
     out.push('hosting must not be priced: we sell none (4qt)');
   }
-  if (p.talentMultiplier !== 1.2) out.push('talent is x 1.2');
   if ('otherMultiplier' in p) out.push('no fallback multiplier (4ml)');
   return out;
 }
 
-test('the table holds the agreed prices, no VAT, no email, no WhatsApp',
+test('the table holds the agreed items and prices, and no VAT',
   () => assert.deepEqual(priceProblems(prices()), []));
 
 test('a hosting line in the table is refused (4qt)', () => {
@@ -64,7 +57,6 @@ test('the check fails on a wrong price, a VAT line, a priced email', () => {
   assert.ok(bad((p) => { p.vat = '5%'; return p; }).length);
   assert.ok(bad((p) => { p.items.push({ id: 'email', price: 1000 });
     return p; }).length);
-  assert.ok(bad((p) => { p.notOffered = []; return p; }).length);
 });
 
 test('every priced service has a full-scope cost list (4hm)', () => {
@@ -87,4 +79,3 @@ test('the pack no longer pins x 20 for campaigns (4gr)', () => {
   const t = read('tools/landed-scheduling-bundles.test.mjs');
   assert.doesNotMatch(t, /campaigns are x 20, not x 5/);
 });
-

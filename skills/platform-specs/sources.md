@@ -295,7 +295,7 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Pinterest ad specs
+- supports: organic Pin ratio and title length
 
 ## S35
 - title: TikTok Auction In-Feed Ads

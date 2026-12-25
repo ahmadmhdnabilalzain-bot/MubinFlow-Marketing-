@@ -25,12 +25,15 @@ const triggered = ids.filter((id) => MARKETING_TRIGGERED.includes(
   rowOf(id)!.cadence as never));
 const selfStarting = ids.filter((id) => MARKETING_SELF_STARTING.includes(
   rowOf(id)!.cadence as never));
-/** A triggered document in scope whose needs are all self-starting. */
+/** A triggered document in scope, of one service, that needs others. */
 const target = triggered.find((id) => inProduct(id)
   && FULL.includes(marketingServiceOf(id) as never)
-  && rowOf(id)!.needs.every((n) => selfStarting.includes(n.artifact)))!;
+  && marketingServiceOf(id) !== "always"
+  && rowOf(id)!.needs.length > 0)!;
 const everything = (): MarketingHaveDoc[] => ids.filter((id) =>
-  selfStarting.includes(id)).flatMap((id) => [PERIOD, "2026-11-01-31d"].map(
+  selfStarting.includes(id)
+    || rowOf(target)!.needs.some((n) => n.artifact === id))
+    .flatMap((id) => [PERIOD, "2026-11-01-31d"].map(
   (period) => docOf(id, { status: "released", version: 9,
     clientApproved: true, period, key: "2026-W51" })));
 const trig = (key: string, over: object = {}) => ({ artifact: target, key,
@@ -102,13 +105,6 @@ describe("a trigger that cannot be answered says why", () => {
   };
   it("for a document out of scope", () => {
     expect(why(trig("z"), { scope: ["always"] })).toMatch(/out of scope/);
-  });
-  it("for a document outside the product", () => {
-    const out = entries.find((e) => !e.inProduct && triggered.includes(
-      e.id))?.id;
-    expect(out).toBeDefined();
-    expect(why(trig("z", { artifact: out! }), { scope: [...FULL,
-      "agency-only"] })).toMatch(/outside the product/);
   });
   it("for a document that starts by itself", () => {
     expect(why(trig("z", { artifact: selfStarting[0] }))).toMatch(/by itself/);

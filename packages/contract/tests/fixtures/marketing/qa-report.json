@@ -1,6 +1,5 @@
 {
-  "_from":
-  "skills/web-developer/examples/coffee-store-qa-report.md",
+  "_from": "skills/web-developer/examples/coffee-store-qa-report.md",
   "envelope": {
     "artifact": "qa-report",
     "client": "Rimal Roastery (fictional)",
@@ -14,7 +13,7 @@
         "version": 1
       },
       {
-        "artifact": "landing-page-spec",
+        "artifact": "website-brief",
         "version": 1
       },
       {

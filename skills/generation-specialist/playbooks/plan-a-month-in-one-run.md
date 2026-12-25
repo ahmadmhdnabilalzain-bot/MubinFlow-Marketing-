@@ -5,7 +5,7 @@ Verified: 2026-12-14
 ## Trigger
 
 A new social-media client has paid, and the month's `content-calendar`
-(16 or 30 pieces) and each piece's `production-plan` are signed. You
+(12 or 24 pieces) and each piece's `production-plan` are signed. You
 plan every piece of one kind (the carousels, the motion-graphics reels
 or the generated-footage reels) in one run, not one piece per run.
 Output: one `generation-plan` per piece, each with the final prompt of
@@ -40,7 +40,7 @@ final prompt is the one place a weak line costs a paid attempt.
    accept rows, `risks`, estimate. Done when every piece in the kind
    has a plan and every asset has a prompt that could be pasted
    as it stands.
-4. Mark each piece with its package (16 or 30 pieces), as the
+4. Mark each piece with its package (12 or 24 pieces), as the
    calendar does. Done when the project manager can total the
    package from the lines.
 5. Check the set as a set: the pieces differ from each other as the

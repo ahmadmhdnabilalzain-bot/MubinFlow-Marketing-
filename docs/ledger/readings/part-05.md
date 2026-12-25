@@ -86,7 +86,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   content creator, a senior SEO expert and a senior website designer,
   sent as "examples for the minimum standard required. i cant create
   for each agent but i am showing you an example". Kept as
-  `docs/direction/2026-12-10-owner-direction-58.md`.
+  `docs/history/chat-owner-2026-12-10-58.md`.
 
 ### 4cd. The lead writes to Higgsfield itself (owner, 2026-12-10)
 

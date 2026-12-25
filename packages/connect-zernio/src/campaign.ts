@@ -149,7 +149,7 @@ export function readLiveStatus(body: unknown): CampaignState {
  * zernio.com/ad-campaigns/update-ad-campaign-status (read 2026-12-21):
  * Meta ads are `facebook` or `instagram`, X is `twitter`. */
 export const STATUS_PLATFORMS = ["facebook", "instagram", "tiktok",
-  "linkedin", "pinterest", "google", "twitter", "openai", "reddit",
+  "linkedin", "google", "twitter", "openai", "reddit",
   "microsoft", "amazon", "tradedesk", "snapchat", "apple"] as const;
 
 /** The status-change platform of a linked account's platform name (the

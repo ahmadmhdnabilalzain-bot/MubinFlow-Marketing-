@@ -5,7 +5,7 @@
 // the turn. Split out of `intake-chat.ts` with no change.
 import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
-  type MarketingIntakeReview,
+  type MarketingIntakeReview, adsNeedsNote,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
@@ -286,7 +286,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const files = marketingTurnFiles(st0);
     const known = [await marketingProfileShown(d.profile, st1),
       await marketingEarlierTalks(d.ports.store, st1,
-          st1.turns.filter((x) => x.from === "client").at(-1)?.text)]
+          st1.turns.filter((x) => x.from === "client").at(-1)?.text),
+      st1.service === "paid-social" ? adsNeedsNote() : undefined]
       .filter(Boolean).join("\n") || undefined;
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);

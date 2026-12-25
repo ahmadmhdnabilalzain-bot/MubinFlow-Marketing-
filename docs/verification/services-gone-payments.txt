@@ -1,0 +1,52 @@
+Card holds removed with UGC: callers and proof (LEDGER 5di)
+
+Every caller of hold, capture and release on main 918e661a94.
+Paths are under packages/.
+
+Caller (call)                                    Where it went
+-----------------------------------------------  -----------------------------
+marketing/.../services/billing-ugc.ts            deleted: UGC orders
+  holdWindow, authorise, releaseHold, captureHold
+marketing/.../services/billing-ugc-time.ts       deleted: UGC clocks
+  releaseHold, hold state reads
+marketing/.../ports/payments.ts (declares)       four methods removed
+marketing/.../memory/payments.ts (implements)    methods removed
+pay-stripe/src/hold.ts (stripeHold port)         deleted
+pay-stripe/src/index.ts (PayPort.hold, webhook   field, export and branch
+  branch on meta.hold)                           removed
+pay-stripe/src/launch-gate.ts (createHold,       wrapper removed
+  capture closed while the gate is open)
+signup/src/hold.ts (MarketingHoldPort, script)   deleted
+signup/src/pay.ts (PayPort.hold)                 field removed
+contract .../marketing-product-ugc.ts (states)   deleted
+contract .../marketing-product-payments.ts       states authorised, released
+                                                 removed
+
+createHold had no caller outside tests, so the product never opened a
+Stripe hold session. billing-ugc used the payments port only.
+
+Payment tests (paytests: the pay-stripe and signup suites; marketing
+billing, card, capabilities, hardening, payments, signup, secrets and
+ids-case files; web pay-start, pay-step, pay-wait, stripe-only,
+order-timeline and order-truth files). No live or paid call.
+
+                 main 918e661a94      main + only this removal
+pay-stripe       44 pass, 1 skipped   34 pass, 1 skipped
+signup           145 pass             137 pass
+marketing        168 pass             166 pass
+web              55 pass              55 pass
+typecheck of pay-stripe, signup, marketing, contract after: 0 errors
+
+The fewer tests are the hold, UGC and talent tests deleted with the code.
+
+Cases, by test: one-time payment (signup proof "signs up, chooses,
+pays"), monthly (signup monthly, marketing billing-monthly), refund (no
+refund call exists: billing-order "a paid order has no refund", payments
+contract), webhook (pay-stripe stripe "reads a signed paid event",
+signup proof forged and repeated call-back), retry (signup proof
+"a repeated call-back does nothing", audit-payment).
+
+On the branch itself (not main): signup and marketing payment suites
+were already red at 689e8b86, before this removal, from fixtures of
+documents removed in that merge. This removal added one failure there, a
+syntax error in web change-guard.ts, fixed in 2354264d.

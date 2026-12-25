@@ -1,4 +1,4 @@
-// The win plan: made after the dossier and the nine assessments, an
+// The win plan: made after the dossier and the seven assessments, an
 // internal paper; no leader's name reaches a document a client reads.
 import { describe, expect, it } from "vitest";
 import {
@@ -48,7 +48,7 @@ async function rig() {
 }
 
 describe("the win plan", () => {
-  it("is needed by the recommendation, and needs the nine "
+  it("is needed by the recommendation, and needs the seven "
     + "assessments, not the dossier", () => {
     const need = (id: string) => [...(MARKETING_LIFECYCLE as any)[id].needs,
       ...((MARKETING_LIFECYCLE as any)[id].needsWhen ?? [])]
@@ -57,7 +57,7 @@ describe("the win plan", () => {
     expect(need("win-plan")).not.toContain("research-dossier");
     expect(need("agency-recommendation")).not.toContain("research-dossier");
     expect(need("win-plan").filter((n: string) =>
-      n.startsWith("assessment-"))).toHaveLength(9);
+      n.startsWith("assessment-"))).toHaveLength(7);
     expect((MARKETING_LIFECYCLE as any)["win-plan"].release).toBe(false);
   });
   it("is made by the strategist, and no one else", async () => {

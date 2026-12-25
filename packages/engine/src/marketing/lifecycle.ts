@@ -365,18 +365,43 @@ export function marketingNextSteps(
   have: readonly MarketingHaveDoc[],
   facts: MarketingNextFacts,
 ): MarketingNextAnswer {
-  const h = marketingParse(z.array(Doc), have);
-  const f = marketingParse(Facts, facts);
-  if (!h.ok || !f.ok) {
-    return marketingRefuse("invalid-input", "The next-steps input is not "
-      + "valid.");
-  }
+  const invalid = () => marketingRefuse("invalid-input" as const,
+    "The next-steps input is not valid.");
   try {
-    return assemble(h.data, f.data);
+    const { live, retired } = sorted(have);
+    const sold = soldScope(facts);
+    const h = marketingParse(z.array(Doc), live);
+    const f = marketingParse(Facts, sold.facts);
+    if (!h.ok || !f.ok) return invalid();
+    const r = assemble(h.data, f.data);
+    return r.ok ? { ...r, blocked: [...r.blocked, ...retired,
+      ...sold.gone] } : r;
   } catch {
-    return marketingRefuse("invalid-input", "The next-steps input is not "
-      + "valid.");
+    return invalid();
   }
+}
+
+/** A store may hold documents of work no longer done (5di): each is
+ * refused by name in `blocked`, and the rest go on. */
+function sorted(have: readonly MarketingHaveDoc[]) {
+  const gone = (d: MarketingHaveDoc) => typeof d?.artifact === "string"
+    && !MarketingArtifactId.safeParse(d.artifact).success;
+  const list = Array.isArray(have) ? have : [];
+  return { live: Array.isArray(have) ? list.filter((d) => !gone(d)) : have,
+    retired: list.filter(gone).map((d): MarketingBlocked => ({
+      version: d.version, why: `${d.artifact} is no longer made; the `
+        + "stored copy is kept as a record." })) };
+}
+
+/** A stored scope may name a service we no longer sell. */
+function soldScope(facts: MarketingNextFacts) {
+  const all: unknown = facts?.scope;
+  if (!Array.isArray(all)) return { facts, gone: [] };
+  const old = all.filter((x) => typeof x === "string"
+    && !MarketingServiceId.safeParse(x).success);
+  return { facts: { ...facts, scope: all.filter((x) => !old.includes(x)) },
+    gone: old.map((x): MarketingBlocked => (
+      { why: `${x} is no longer sold; nothing is made for it.` })) };
 }
 
 function assemble(have: D[], given: z.output<typeof Facts>):

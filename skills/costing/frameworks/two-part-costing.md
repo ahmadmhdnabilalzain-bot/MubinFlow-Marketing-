@@ -8,7 +8,7 @@ order of work. Read to its end.
 
 ## Part one, the agents' work
 Copy the stored month figure of the package from
-[agent work](average-agent-work.md): P1 USD 45.10, P2 75.81, the
+[agent work](average-agent-work.md): P1 USD 37.02, P2 62.75, the
 agents' talk from understanding the business to the proposal and its
 sign-off, down to the final generation prompts (LEDGER 4he), and the
 work after acceptance. The stored figures price the Managing Director
@@ -17,10 +17,10 @@ Sonnet 5.6; `org/runtime.json` now also puts the Account Manager,
 Client Onboarding and the Creative Director on Opus (4lf, 4na), so
 they are understated: say so on the sheet ([token counts](
 token-budgets.md)). Do not recount playbook characters.
-- **Two packages, per month** (LEDGER 4hi, 4wn). P1: 4 static
-  posts, 4 carousels, 4 motion reels, 4 cinematic reels = 16 pieces.
-  P2: 6 static posts, 8 carousels and 16 videos = 30 pieces; the
-  client picks the videos, 8 motion and 8 cinematic by default.
+- **Two packages, per month** (LEDGER 4hi, 4wn). P1: 3 static
+  posts, 3 carousels, 3 motion reels, 3 cinematic reels = 12 pieces.
+  P2: 6 static posts, 6 carousels and 12 videos = 24 pieces; the
+  client picks the videos, 6 motion and 6 cinematic by default.
 - **P2 is planned once**, before the quote. P1 is a subset of its
   pieces and takes only its own at the same per-piece planning
   figures, never a new plan ([spreading rule](
@@ -101,19 +101,19 @@ Unit costs:
   music goes into a client piece; a licensed track is used.
 
 ### Packages, a month
-- P1: 4 x (0.236 + 1.18 + 7.725 + 27.297) = 4 x 36.438 = 145.75.
-- P2, default 8 and 8: 6 x 0.236 + 8 x 1.18 + 8 x 7.725 + 8 x
-  27.297 = 1.416 + 9.44 + 61.80 + 218.38 = 291.03.
+- P1: 3 x (0.236 + 1.18 + 7.725 + 27.297) = 3 x 36.438 = 109.31.
+- P2, default 6 and 6: 6 x (0.236 + 1.18 + 7.725 + 27.297) = 6 x
+  36.438 = 218.63, of which 6 cinematic reels are 163.78.
 - P2, other splits: each motion reel swapped for a cinematic one adds
-  27.297 - 7.725 = 19.57. All 16 videos motion: 10.856 + 16 x 7.725
-  = 134.46. All cinematic: 10.856 + 16 x 27.297 = 447.61. Part one
+  27.297 - 7.725 = 19.57. All 12 videos motion: 8.496 + 12 x 7.725
+  = 101.20. All cinematic: 8.496 + 12 x 27.297 = 336.06. Part one
   also moves a little with the split (batch size); re-run it.
-- Add part one (P1 45.10, P2 75.81).
+- Add part one (P1 37.02, P2 62.75).
 
 ### No price, no margin, no flag (LEDGER 4qq, 4qy)
-The standard plans' cost today, in USD: P1 190.85 (145.75 + 45.10) and
-P2 366.84 (291.03 + 75.81, the default video split). Cinematic footage
-is still the largest line (218.38 of P2's generation) and the one to
+The standard plans' cost today, in USD: P1 146.33 (109.31 + 37.02) and
+P2 281.38 (218.63 + 62.75, the default video split). Cinematic footage
+is still the largest line (163.78 of P2's generation) and the one to
 watch. The sheet shows cost in USD, the rate
 card date and the lines; the owner sets what the client pays. Never change a
 model or a pass rate to bring a cost down: change the plan ([price

@@ -29,18 +29,15 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'u01-'));
 // target. These older briefs fail and may only be removed from the list.
 const OLD_BRIEFS = new Set([
   'README', 'account-manager', 'ai-search', 'build-in-code',
-  'client-onboarding', 'code-coverage', 'compliance-findings', 'compliance',
-  'copywriter', 'corrections-2026-12-06', 'creative-director',
-  'crm-email', 'cro-specialist', 'ecommerce',
+  'client-onboarding', 'code-coverage', 'copywriter',
+  'corrections-2026-12-06', 'creative-director', 'ecommerce',
   'final-round-2026-12-06', 'graphic-designer', 'industry-playbooks',
-  'links-unit-2', 'managing-director', 'marketing-analyst',
-  'marketing-strategist', 'measurement', 'operations-manager', 'p-common',
-  'performance-lead', 'platform-specs', 'ppc-specialist', 'project-manager',
-  'qf-a2-packs', 'round-63', 'seo-specialist', 'social-media-manager',
-  'u-depth-2', 'u-depth-3', 'u-depth-4', 'u-depth-5', 'u-depth-6', 'u-fix-1',
-  'u-fix-e2-agents', 'u-fix-e2', 'u-fix-e2r2-agents', 'u-fix-e2r2',
-  'u-fix-e2r3-agents', 'u-fix-e2r3', 'u-fix-e2r4', 'uae-market',
-  'video-production', 'w-wire-delivery-2', 'web-developer',
+  'managing-director', 'marketing-analyst', 'marketing-strategist',
+  'measurement', 'operations-manager', 'p-common', 'performance-lead',
+  'platform-specs', 'ppc-specialist', 'project-manager', 'qf-a2-packs',
+  'round-63', 'seo-specialist', 'u-depth-2', 'u-depth-4', 'u-depth-5',
+  'u-depth-6', 'u-fix-e2-agents', 'u-fix-e2', 'u-fix-e2r2-agents',
+  'u-fix-e2r2', 'uae-market', 'w-wire-delivery-2', 'web-developer',
 ].map((n) => `${n}.md`));
 export function briefProblems(text) {
   const out = [];
@@ -380,7 +377,7 @@ test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
   assert.match(play, /Zip it as one file and attach it to the client's/);
   // the shared rule was trimmed to fit: same two services, shorter words
   assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
-    ' '), new RegExp('Social: content \\(16 or 30 a month, each with a '
+    ' '), new RegExp('Social: content \\(12 or 24 a month, each with a '
     + 'story, via connected accounts\\) and ads management \\(no organic '
     + 'posts\\)'));
   const route = json('org/services.json').routes.find(

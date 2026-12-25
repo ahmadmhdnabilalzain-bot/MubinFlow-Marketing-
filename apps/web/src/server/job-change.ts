@@ -14,6 +14,7 @@ import { loadServer } from "./load";
 import type { HostKit } from "./kit";
 import { sceneStandIn } from "./scene-standin";
 import { guardChange } from "./change-guard";
+import { withinScope } from "./scope-guard";
 import type { Seat } from "./seat";
 import { serviceOfJob, withUsage } from "../../../../tools/lib/usage.mjs";
 
@@ -43,16 +44,21 @@ async function agentOf(): Promise<MarketingAdjustAgent> {
 /** The client says something in the adjustment chat. A request outside
  * the order is recorded and answered with the plain line (LEDGER 4qy):
  * nothing is priced, quoted or paid. */
-export async function adjustSay(k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData, heard = false) {
-  const g = await guardChange(k, seat, client, job, text(f, "words"));
+export const adjustSay = (k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData, heard = false) =>
+  withinScope(job, text(f, "words"),
+    (words) => adjust(k, seat, client, job, words, heard));
+
+async function adjust(k: HostKit, seat: Seat, client: string,
+  job: string, words: string, heard: boolean) {
+  const g = await guardChange(k, seat, client, job, words);
   if (g) return g;
   const chat = marketingAdjustChat({ ports: k.ports,
     agent: await agentOf(), heard });
   // the call names its job, step and role: the door (4sk) needs them
   return withUsage({ job, step: "adjust-chat", role: "account-manager",
     service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
-    () => chat.reply(client, job, text(f, "words"), byClient(seat)));
+    () => chat.reply(client, job, words, byClient(seat)));
 }
 
 const sceneSlot = globalThis as unknown as { __mubinScene?: SceneAgent };
@@ -83,9 +89,13 @@ export const sceneReady = async () => (await sceneAgentOf()) !== null;
  * chat) and a confirmed request is one of the order's two rounds,
  * recorded in the order's own change path. The levers are the order's
  * tuner schema (colour, speed, density); nothing is priced here. */
-export async function sceneSay(k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData, heard = false) {
-  const words = text(f, "words");
+export const sceneSay = (k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData, heard = false) =>
+  withinScope(job, text(f, "words"),
+    (words) => scene(k, seat, client, job, words, heard));
+
+async function scene(k: HostKit, seat: Seat, client: string,
+  job: string, words: string, heard: boolean) {
   const g = await guardChange(k, seat, client, job, words);
   if (g) return g;
   const folder = process.env["MARKETING_TUNE_FOLDER"];

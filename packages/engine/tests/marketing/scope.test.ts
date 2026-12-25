@@ -37,13 +37,12 @@ describe("marketingScope", () => {
       budgets: { contentCreating: "0.00", boostingAndOthers: "0.00" } });
     expect(s.inScope).toEqual(["always"]);
   });
-  it("never has an unavailable or agency-only service", () => {
+  it("never has an unavailable service", () => {
     const s = run();
     for (const x of services.filter((v) => !v.available)) {
       expect(s.inScope).not.toContain(x.id);
       expect(reason(s, x.id)).toBeDefined();
     }
-    expect(reason(s, "agency-only")).toMatch(/agency/);
   });
   it("organic social needs content money and a platform that carries it",
     () => {
