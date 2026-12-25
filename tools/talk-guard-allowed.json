@@ -41,15 +41,6 @@
     "line": "again: (words) => say(researcher, 'answer',",
     "reason": "the researcher's own reply; the strings are its task" },
   {
-    "file": "tools/lib/opening-talk.mjs",
-    "line": "again: (words) => say(WRITER, 'answer',",
-    "reason": "the writer's own reply; the strings are its task" },
-  {
-    "file": "tools/lib/opening-receipt.mjs",
-    "line":
-      "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
-    "reason": "the director's own reply; the strings are its task" },
-  {
     "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
     "reason": "a new sign-off record appended to records; none is replaced" },
