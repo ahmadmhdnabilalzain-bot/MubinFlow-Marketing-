@@ -82,7 +82,7 @@ export function keepingDoors(k) {
     const passed = [more.passed, ...refusedIdeas(c, o)].filter(Boolean)
       .join(' | ');
     const set = await setOfPiece(c, o, id, more.request, { used, wanted });
-    const input = { brief: b, ...set, ...more, passed };
+    const input = { brief: b, ...set, ...more, passed, piece: id };
     const make = async () => {
       let idea;
       const line = await withPiece(kindsOf(more.kind ?? ''),

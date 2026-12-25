@@ -119,9 +119,9 @@ const keyOf = (task) => createHash('sha256').update(task).digest('hex')
 const PREFIX = 'stranger-buyer/ideas';
 
 /** The talk of this choice not yet used, or the id of a new one. */
-function ideaTalkOf(talks, task) {
+function ideaTalkOf(talks, key) {
   const mine = talks.filter((t) => t.id.startsWith(`${PREFIX}#`));
-  const had = mine.find((t) => t.work?.key === keyOf(task) && !t.work.used);
+  const had = mine.find((t) => t.work?.key === key && !t.work.used);
   return had ? { id: had.id, work: had.work }
     : { id: `${PREFIX}#${mine.length + 1}` };
 }
@@ -167,7 +167,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, more }) {
  * whole positioning or no idea at all. The talk is kept in `talks`. */
 export const ideaChooser = (ask, { config } = {}) => async (
   { brief, request, passed, taken, kind, opening, used, wanted, things = [],
-    door, onChoice, talks = [], save }) => {
+    piece, door, onChoice, talks = [], save }) => {
   const p = brief.positioning;
   if (missingPositioning(p).length) return '';
   const named = (q) => ask({ channel: 'stranger-buyer', ...q });
@@ -184,7 +184,10 @@ export const ideaChooser = (ask, { config } = {}) => async (
     'copywriter', () => call(`${task}${why}`)), set, p, none);
   // the talk of this very choice still on file is taken up: its ideas
   // and the buyer's word are not asked for again
-  const { id, work } = ideaTalkOf(talks, task);
+  // a piece's choice is its own, whatever the others have taken since
+  const key = keyOf(piece === undefined ? task : JSON.stringify([piece,
+    kind, request, passed, opening, brief]));
+  const { id, work } = ideaTalkOf(talks, key);
   const first = work?.ideas ?? await more('');
   if (!first.length) return '';
   // choosing is its own action, under the reading's step
@@ -198,7 +201,7 @@ export const ideaChooser = (ask, { config } = {}) => async (
       model: loopModels(config ?? loopConfig()).draft, step: 'review' }))
       .text);
   const got = await ideaTalk({ talks, save, say, id, pick, more,
-    work: work ?? { key: keyOf(task), first, ideas: first } });
+    work: work ?? { key, first, ideas: first } });
   await closed(talks, id, save);
   // after a ruling with no pick the first goes on, marked by the reading
   // of the piece written from it
