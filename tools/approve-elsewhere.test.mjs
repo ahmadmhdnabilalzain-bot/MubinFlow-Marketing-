@@ -65,9 +65,9 @@ test('the social order still approves its post on its own road',
     await senior('c', 'o', { id: 'p1', caption: w.caption, files: [] });
     assert.deepEqual(seats, ['creative-director']);
     const talks = path.join(jobs, 'talks-p1.json');
-    assert.ok(!fs.existsSync(talks)
-      || JSON.parse(fs.readFileSync(talks, 'utf8')).every((t) =>
-        t.state === 'confirmed'));
+    const kept = fs.existsSync(talks)
+      ? JSON.parse(fs.readFileSync(talks, 'utf8')) : [];
+    assert.deepEqual(kept.filter((t) => t.state !== 'confirmed'), []);
   });
 
 test('what takes the posts is refused naming them and their step',

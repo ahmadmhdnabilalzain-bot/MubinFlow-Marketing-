@@ -54,8 +54,8 @@ export const rankSystem = 'You are a senior designer choosing among '
 
 // the ranker's own word on a note it gave, in the call that scores again
 const CONFIRMATION = ' On each card that shows your note, its scores also '
-  + 'hold "confirmation": {"confirmed": true or false, "words": "one line '
-  + 'in your own words: what you now accept, or what is still open"}.';
+  + 'hold "confirmation": {"confirmed": true or false, "words": "in your '
+  + 'own words and in full: what you now accept, or what is still open"}.';
 
 /** The ranking task: the cards under letters, no writer, no lens. */
 export function rankTask(cards, t, sheetText, notes = new Map()) {
