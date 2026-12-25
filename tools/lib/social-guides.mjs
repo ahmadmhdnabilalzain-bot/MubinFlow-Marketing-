@@ -10,14 +10,17 @@ const FILM = 'For the `film` piece: kind "reel" with `film`, no `motion`. '
   + 'shot earns the next, the brand name arrives where the idea pays off.';
 
 // the answer's shape, as the film's own checks read it: not craft
-const FILM_SHAPE = '`film` is { speaker?, shots, prepared, title? }.\n'
+const filmShape = (langs) => '`film` is '
+  + '{ speaker?, shots, prepared, title? }.\n'
   + '- `shots`: each { scene, seconds, line? }. `scene` is the place, the '
   + 'subject and the light in English words, no words on screen; `seconds` '
   + 'is 3 to 8; the film is at most 60. One shot at most carries `line`, '
   + 'the words spoken, 2.5 words a second at most.\n'
   + '- `speaker`, when a shot has a `line`: { look, voice: { language } }; '
   + '`look` is one sentence on an invented adult in modest dress, '
-  + '`language` "en" or "ar". Name no voice id.\n'
+  + `\`language\` ${langs.map((l) => `"${l}"`).join(' or ')}. Name no `
+  + 'voice id.\n'
+  + '- No `dub`: it is refused.\n'
   + '- A film past one take may give `script` (beats: words of a scene, or '
   + '{ scene, line?, seconds? }) and a whole `seconds`, in place of '
   + '`shots`.\n'
@@ -175,7 +178,7 @@ export function guidesFor(forms, brief) {
   if (/kind post/i.test(all)) out.push(STATIC, examples('still'));
   if (/`motion`/i.test(all)) out.push(motion(langs), examples('moving'));
   if (/carousel/i.test(all)) out.push(carousel(langs), examples('set'));
-  if (/film/i.test(all)) out.push(FILM, FILM_SHAPE, examples('filmed'),
+  if (/film/i.test(all)) out.push(FILM, filmShape(langs), examples('filmed'),
     titleGuide(brief));
   return out.length ? `\n\n${out.join('\n\n')}` : '';
 }
