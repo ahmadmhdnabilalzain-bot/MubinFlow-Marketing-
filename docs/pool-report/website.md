@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
+55 commits touched the pool's map, scope, cards or door in the last day:
+- Mend the lines the review returned and drop two profile studies [skip ci]
 - Drop the old subject aliases and recast one eval case [skip ci]
 - Rename the subject id in the newest ingest records [skip ci]
 - Cut unsold services from the protocol and standards [skip ci]
@@ -18,21 +19,20 @@ token is counted as four characters unless a line says it was measured.
   ci]
 - Ledger: retire the entries 5di replaced whole [skip ci]
 - Merge w-org-23; give each tools test file a time limit [skip ci]
-- Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 6261 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6200 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4692 sources, 26943 KB.
+4690 sources, 26930 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 270 KB |
 | craft | 1601 | 10094 KB |
 | taste | 91 | 276 KB |
-| studies | 2638 | 14469 KB |
+| studies | 2636 | 14457 KB |
 | review-bar | 276 | 1450 KB |
 | order-steps | 54 | 384 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 6261 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1645 sources (9857 KB) are common to every service and copied into this one;
-2352 (12299 KB) are shared with some services; 695 (4787 KB) are this
+2350 (12286 KB) are shared with some services; 695 (4787 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 447 KB | 114560 |
 | review | 289 KB | 74002 |
 | plan | 249 KB | 63783 |
-| study | 583 KB | 149334 |
+| study | 583 KB | 149259 |
 | all | 243 KB | 62107 |
 
 - make opens: rules, craft, taste

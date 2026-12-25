@@ -5,8 +5,6 @@ Read 2026-12-11. Study only: no code or pack changed. Owner direction:
 
 Files:
 
-- `profile-structure.md`: what a company profile holds, by sector;
-  bilingual layout.
 - `kit-items.md`: every kit item, its parts, working spec and files.
 - `print-and-formats.md`: print specs, finishing, editable formats,
   libraries with licence and price, owner decisions.

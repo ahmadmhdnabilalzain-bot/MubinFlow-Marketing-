@@ -922,26 +922,6 @@
   "supersededBy": "5di"
  },
  {
-  "id": "4gb",
-  "class": "superseded",
-  "grade": "n/a",
-  "why": "Closed by 5di: the agency sells no talent or UGC work",
-  "evidence": [
-   "tools/five-services.test.mjs"
-  ],
-  "supersededBy": "5di"
- },
- {
-  "id": "4gc",
-  "class": "superseded",
-  "grade": "n/a",
-  "why": "Closed by 5di: the agency sells no talent or UGC work",
-  "evidence": [
-   "tools/five-services.test.mjs"
-  ],
-  "supersededBy": "5di"
- },
- {
   "id": "4gd",
   "class": "rule",
   "grade": "enforced",

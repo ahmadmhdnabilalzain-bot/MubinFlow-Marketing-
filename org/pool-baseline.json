@@ -80,7 +80,6 @@
      "confirm-items.md": "94620856a9de4c0e",
      "kit-items.md": "3f8605b7ade36fef",
      "print-and-formats.md": "eeac7313de8f3735",
-     "profile-structure.md": "55c6c886745aec50",
      "sources.md": "ab5561f309903116"
     },
     "capability-gaps-2.md": "ff974d47a15429f4",
@@ -1471,7 +1470,6 @@
      "inquiry-and-payment.md": "11c2890f464bb1ed",
      "logo-route.md": "e9b979ceb2d86487",
      "overview.md": "bdc8c1b6de2f7e88",
-     "profile-kit-route.md": "044252739e838925",
      "website-route.md": "5c7f1a33a2cad60b"
     },
     "site-teardown": {
@@ -1785,10 +1783,8 @@
       "choosing-by-client-type.md": "ab9d4f32c9146a6c",
       "choosing-report-format.md": "e62f501b999a7c35",
       "choosing-scope-option.md": "c2e8faa30e8e263f",
-      "client-crisis-desk.md": "17de41911d4464e0",
       "client-workspace.md": "dd2ceb84b8a177a9",
       "index.md": "6b95b7c20f32ffd7",
-      "playbook-run-a-client-crisis-desk.md": "6da9ae4b5df3318b",
       "worked-examples.md": "a3db9acaac2ce8f9"
      }
     },
@@ -2665,7 +2661,6 @@
      "laundry-typical-figure.md": "f3d287755edfa220",
      "noura-micro-business.md": "cb10673a7dae40f3",
      "optician-implied-defects.md": "5677ec3ae23669ea",
-     "raha-reopening-platform.md": "81abe495ff07eb67",
      "rasid-instalment-strings.md": "5dda3a9b788baa15",
      "rimal-instagram-captions.md": "f11ba466d694c013",
      "sahaab-landing-page.md": "0c915e21ed9dd1a2",
@@ -2739,14 +2734,11 @@
      },
      "l8": {
       "arabic-saj-and-wordplay.md": "fbffd5070e68c211",
-      "award-jury-copy.md": "bdff9569726cae9f",
-      "case-study-and-white-paper.md": "66f50cc508967bda",
       "copy-operations-and-mentoring.md": "4b629f49facc6bc4",
       "defend-and-concede.md": "ac5897cea84d18f9",
       "ghostwriting.md": "c8b0c1d6c87c0f24",
       "humour.md": "fe6dec8cfdd3cf85",
       "index.md": "a0341c4be90526d5",
-      "job-ads.md": "d9a6261d71f6fe12",
       "l8-case-study-najm.md": "bb6ddc6e63e83f6a",
       "plain-language-access.md": "be79934051346553",
       "rhetoric-and-rhythm.md": "df42efda25c4ce51",
@@ -2759,7 +2751,6 @@
     "playbooks": {
      "arabic-copy-and-transcreation.md": "89d39a4cb7c0a980",
      "assess-new-client.md": "247296f3af5d4199",
-     "brand-platform-and-launch-film.md": "226008662b3dc15c",
      "brand-voice-and-messaging.md": "3a9f935ef94c32ba",
      "edit-proof-self-check.md": "a8c670de18cb7eae",
      "fintech-instalment-copy.md": "a204a8d593fe8185",
@@ -2976,7 +2967,6 @@
       "insight-mining.md": "0ca22c0e7f9005a0",
       "motion-direction.md": "3994020355d2cecb",
       "photo-direction.md": "36aad1fb58aefcc6",
-      "positioning-and-platform.md": "87db5730a6abedda",
       "set-and-suite-practice.md": "b44f3c07dead8b4b",
       "sonic-direction.md": "03cfb65f348c96bf"
      },
@@ -3288,7 +3278,6 @@
     },
     "examples": {
      "daleel-rough-cut.md": "3161bf0e3a6ae91c",
-     "najd-trailer-cut.md": "085877c54cd5d98b",
      "rahaal-live-fix.md": "0750bbde958aed5b",
      "reference-the-fall-cut.md": "f564473e7bf63beb",
      "rimal-rough-cut.md": "066048d26fc0c1f8",
@@ -3321,15 +3310,12 @@
      "sound-off.md": "749955023cd6331e",
      "speed-and-time.md": "9c19de310602a6a8",
      "subtitle-timing.md": "d1ed5cdaaf1f17f3",
-     "trailer-sound-request.md": "f46141f183bff3bd",
-     "trailer-structure.md": "f58cdf78d373a05f",
      "voice-handover-elevenlabs.md": "8be12be0a552b0cd"
     },
     "library": {
      "h4": {
       "avid-and-frameio.md": "de62268f9f20fec3",
       "bins-and-selects.md": "550ea1ccd152b45b",
-      "documentary-edit.md": "7fada6892ba49530",
       "final-cut-reference.md": "102e340184557ace",
       "grade-in-the-edit.md": "1ee16d55fe1a0d59",
       "index.md": "831b1369d503995f",
@@ -3378,7 +3364,6 @@
      "clean-frames-and-shot-request.md": "3ce5fd46ede69e9d",
      "close-out-and-archive.md": "62e451db34a5da97",
      "cut-a-recitation.md": "01c1cf5168a0eb87",
-     "cut-a-trailer.md": "aca29794af57a337",
      "cut-an-action-sequence.md": "7019b288d234eb6e",
      "cut-for-continuity.md": "a950a0f8d558f924",
      "cut-to-voice-and-music.md": "ba1822b91e4a3ea7",
@@ -3444,7 +3429,6 @@
       "look-book.md": "f81dd1d6bd478323",
       "playbook-develop-a-concept.md": "b07ae22f775042e9",
       "schedule-and-float.md": "fb4dfc3d1c0c38da",
-      "series-bible.md": "efa734bbf31d45d1",
       "treatment.md": "3525a529c4dc6fa5"
      }
     },
@@ -3496,7 +3480,6 @@
     "examples": {
      "daleel-technician-plate.md": "fe079478d2c45ae5",
      "dar-al-hilwa-sweets-film.md": "71e1b2afe19ac09f",
-     "glass-ferry-trailer-plates.md": "f89f439ace8c8dd3",
      "late-sign-film.md": "8f10c6d9756d149e",
      "najma-website-visuals.md": "ad86e6941ef26209",
      "qahwa-pictures.md": "d5767d5dc3c51113",
@@ -3593,7 +3576,6 @@
      "small-budget-film.md": "2be3979365a786bc",
      "speech-to-camera.md": "46b9444bf9e1c6d5",
      "stall-plan-no-photographs.md": "d6231d81188e1c23",
-     "trailer-plates.md": "f81d350f67122dee",
      "website-pictures-from-concept.md": "52bf048865ead898",
      "write-the-generation-plan.md": "87f9ad33804c8983"
     },
@@ -3730,7 +3712,6 @@
       "sahaab-retouch-and-icons.md": "e509deb85ab113a3",
       "share-image-matrix.md": "58d7ba6a90e21ccf",
       "slide-design.md": "058ef96ebff0bfc7",
-      "stickers.md": "ea50fd0784605a9d",
       "tools-canva-depth.md": "b25a7ff566c42ed4",
       "tools-figma-depth.md": "b3bd192dcf5527dc",
       "tools-fontforge.md": "781d887477f185d8",
@@ -3925,7 +3906,6 @@
      "tharwa-logo-routes.md": "c2e34198c0fdd355"
     },
     "frameworks": {
-     "app-icon-spec.md": "bdbaedc17e96e598",
      "arabic-calligraphic-styles.md": "98456d4bedb30c26",
      "arabic-latin-matching.md": "89082470ab3f7448",
      "arabic-latin-pairing.md": "134248cb33e066d5",
@@ -4062,7 +4042,6 @@
      "risk-register.md": "956bce558430ae70",
      "sector-choice-and-advice.md": "2dec990ee76064d9",
      "senior-method.md": "eb70cdf84d6e979d",
-     "synthetic-media-and-awards.md": "7bfe0eed65b1b8e8",
      "value-pricing-and-rises.md": "adfcfbd3a131cd8a"
     },
     "g12-index.md": "c198e08f0fe00e87",
@@ -4108,15 +4087,13 @@
      "escalation-handling.md": "88203056624c6417",
      "inherited-account-and-billing.md": "6032f3d28c2979b3",
      "lead-senior-team.md": "eec99fbe9f05849f",
-     "new-services.md": "d5273bf19878e519",
      "org-design-and-succession.md": "c6a0189fc1a25b54",
      "portfolio-management.md": "5a7e4c63ccbd7f9b",
      "positioning-and-catalogue.md": "6360777a1766d9a5",
      "pricing-and-packaging.md": "b87b7329742cca13",
      "process-and-tooling.md": "29c08039c3bd2fca",
      "resources-and-capacity.md": "9a5b28a2eb8423fa",
-     "strategy-approval.md": "5a21494ff3a2e3af",
-     "win-new-business.md": "3e798e7c62c877f1"
+     "strategy-approval.md": "5a21494ff3a2e3af"
     },
     "sources.md": "d0a5d1d4382fafbc",
     "tools.md": "8f33e493e0f2721f",
@@ -4182,7 +4159,6 @@
     "library": {
      "g7": {
       "anomaly-detection.md": "a9a9926e93f64211",
-      "app-cohorts.md": "af24acc4b24591d1",
       "arabic-name-matching.md": "d99f00dccb96814c",
       "arabic-reporting.md": "a2e5a775a09c89ff",
       "basket-analysis.md": "7bafc46db429073c",
@@ -4341,7 +4317,6 @@
       "brand-audit.md": "2ed9f52455a01c6a",
       "brand-platform.md": "d4c6c9b68421fbe8",
       "brand-tracking.md": "4b2ba48479ad92cd",
-      "brand-valuation.md": "15b170944401501b",
       "budgeting-method.md": "38646190cd4c439e",
       "category-design.md": "66d9e5142bc183db",
       "claims-and-cause.md": "c084d50b9ffdb319",
@@ -4350,7 +4325,6 @@
       "index.md": "7cf407bd1629e8f4",
       "interview-method.md": "73b1227353397afa",
       "mmm-scoping.md": "547757efa8dd02bf",
-      "new-offer-stage-gate.md": "d8b0321f7867010f",
       "okrs.md": "5913af84eec62914",
       "price-research-sahm-tutoring.md": "5d145cfcda820bb8",
       "price-research.md": "88f7330df1178f3f",
@@ -4361,14 +4335,9 @@
       "voice-strategy.md": "9377a7f687b5e270"
      },
      "l3": {
-      "awareness-bahr-logistics.md": "e48f704813cd8ea5",
-      "behaviour-change-campaigns.md": "a729407b4b38acf3",
       "index.md": "766a36373664e218",
       "multi-location.md": "0a9e014d55f1c1cb",
-      "operating-model.md": "bcdf2b8d0ab2e2b1",
-      "public-awareness-campaign.md": "6e186c4afe3f4e47",
-      "regulated-sector-routine.md": "d821c99306f73d33",
-      "store-plan.md": "9eac3814f02bf532"
+      "regulated-sector-routine.md": "d821c99306f73d33"
      },
      "m14": {
       "ai-use-in-strategy-outputs.md": "cbf07c8d9b808dd9",
@@ -4384,7 +4353,6 @@
      }
     },
     "playbooks": {
-     "annual-plan-360.md": "b95195dccbe8d8da",
      "audience-segmentation.md": "262c243d9cf7963d",
      "budget-forecast.md": "9267bd96d0194c7b",
      "capture-the-client-vision.md": "78326138db9b565b",
@@ -4400,7 +4368,6 @@
      "market-read-traffic.md": "83309b9d768ea2c5",
      "objectives-kpi-tree.md": "a66abd5c29147c71",
      "positioning-messaging.md": "89b54800d64d4ada",
-     "product-concept.md": "940b70a58a3d6cff",
      "review-refresh.md": "d24584391f8962a0",
      "roadmap-90d.md": "3e453153e9977ad2",
      "situation-analysis.md": "3d82dec9e29a5159",
@@ -4728,7 +4695,6 @@
      "demand-creation-capture.md": "0007c06eefcb5db7",
      "forecasting-ranges.md": "44635e0f93aecd30",
      "geo-test-power.md": "f2729610de611d02",
-     "guaranteed-buy-pacing.md": "334d4e567ce0495c",
      "incrementality-and-holdouts.md": "ca75e9e3f729a966",
      "ltv-and-payback.md": "20fb29eb095808cc",
      "marginal-returns.md": "fdf854d0dcbc5966",
@@ -4840,8 +4806,7 @@
      "meta-delivery-limits.md": "b64cfc65609aa892",
      "meta-insights-breakdowns.md": "e4a739ee9d4b61af",
      "meta-placement-sizes.md": "4011612e98011fbf",
-     "tiktok-snap-ads.md": "4fc3d40e125669cb",
-     "youtube-ctv.md": "f4e768c9b6db5f7b"
+     "tiktok-snap-ads.md": "4fc3d40e125669cb"
     },
     "api-limits.md": "99e1293e07541d7a",
     "delivery-ceilings.md": "ec73d7cecd72a481",
@@ -4870,7 +4835,6 @@
     "SKILL.md": "6396e175f422c954",
     "checklists": {
      "brief-edge-checks.md": "a0e68b259e85b899",
-     "io-and-traffic-sheet.md": "7cd526c3f98981e4",
      "pre-launch.md": "a7c7908ee10b2fab",
      "rep-meeting-brief.md": "368b2d227aa15641",
      "sign-off.md": "fbdc804e350e48be"
@@ -4909,9 +4873,7 @@
      "google-scaling-rules.md": "24e9cb9dd0b654ca",
      "guardrails.md": "dd839f065f92eeba",
      "incrementality.md": "999652f822f58629",
-     "insertion-order.md": "62fc043b5010dcc1",
      "invalid-traffic.md": "73583f1ad41029bb",
-     "make-goods.md": "98704e756aacee66",
      "match-negatives.md": "d1e87f0ba948d2b9",
      "media-maths.md": "14b2e7aaacf1c321",
      "message-match.md": "bd7547719d1f7381",
@@ -4953,7 +4915,6 @@
       "tiktok-build-salon.md": "9ca887e4cf4a7abb"
      },
      "l2": {
-      "app-campaigns.md": "4844cc4ed1ec305e",
       "display-and-remarketing.md": "c7c9d9772943b897",
       "example-fikra-payroll-channels.md": "aa77b11197b8d7fa",
       "example-marjan-movers-calls.md": "c00aa0e668cc30f2",
@@ -5173,7 +5134,6 @@
      "accessibility-rows.md": "4bbb5ff5562465b9",
      "arabic-edition-rows.md": "ec3fee9dfa1f2746",
      "arabic-letterforms.md": "6c5746b35fd46a92",
-     "award-entry-hold.md": "9d47c881bffdaa4d",
      "blind-comparison.md": "132e8afacc4e550b",
      "brand-conformance.md": "6fcd6c943609ea10",
      "critique-rubric.md": "7effd95c0f6898d7",
@@ -5411,7 +5371,6 @@
      "local-seo-multi-location.md": "fcb592074ba8ac27",
      "local-seo.md": "295589c2e5f7c5ba",
      "log-file-analysis.md": "e377b15fb21595b3",
-     "marketplace-and-feed-seo.md": "a7867333899c66d6",
      "migration-protection.md": "2d2d9257e4bdb979",
      "monitoring-report.md": "05763e4c567ea0e1",
      "multilingual-seo.md": "ec43176996d374d1",
@@ -5487,7 +5446,6 @@
      "angle-log.md": "03e5a77ba9e77706",
      "api-limits.md": "c29a4e92fb12164c",
      "arabic-register.md": "f79a303c5bfce2f8",
-     "award-craft.md": "af726cb445dc3409",
      "best-time-to-post.md": "a5a36915e4b4317b",
      "bilingual-posting.md": "8ac22ab8b5a4d71b",
      "brand-safety.md": "8a98dc2dcc83edac",
@@ -5620,8 +5578,7 @@
     "SKILL.md": "f91d5a3d866e4c21",
     "checklists": {
      "pre-handoff.md": "43f998a2c069fdec",
-     "review-check.md": "a941b839c9009c54",
-     "voice-session-brief.md": "70f7cea8154a4db3"
+     "review-check.md": "a941b839c9009c54"
     },
     "examples": {
      "live-failure-incident-example.md": "279418e0917bced2",
@@ -5632,13 +5589,11 @@
     },
     "frameworks": {
      "beat-grid-and-sync.md": "ddcd00c02a9a2168",
-     "broadcast-loudness-documents.md": "32f5486dfe5a2e91",
      "daw-and-tool-map.md": "a05bb893efb9e4ff",
      "effects-vocabulary.md": "ae7fead313b9e4a2",
      "generated-audio-faults.md": "ee70659f3afeb9a1",
      "gulf-and-standard-arabic.md": "a0e23251bda80c4a",
      "gulf-voice-shortlist.md": "5c788fe15554f6cc",
-     "immersive-iamf-and-adm.md": "ba57d660081720fa",
      "levels-ducking-and-bands.md": "60f6124a1bd28028",
      "music-and-licensing.md": "bfb2e51f0e61e483",
      "pace-and-breath.md": "8468c88605031819",
@@ -5658,7 +5613,6 @@
       "playbook-described-video.md": "8556ba797365e2f3"
      },
      "sound-craft": {
-      "adr-session.md": "0575918d48c47f2e",
       "atmos-binaural-and-downmix.md": "5144ea1f347e365a",
       "audio-open-tools.md": "a139fc573969d22b",
       "chant-and-singing.md": "54afb77cdae83685",
@@ -5686,7 +5640,6 @@
      "effects-to-picture.md": "05f855d41bb9808e",
      "final-listen.md": "300fd5219afd09ac",
      "fix-a-bad-sound.md": "7ab0dbfc8539fdc2",
-     "foley-and-adr-request.md": "d1133ba61f82a083",
      "live-failure-incident.md": "d3cc508be8a17b5e",
      "make-the-sound-pass.md": "9f2cc0ba61be490e",
      "mix-the-piece.md": "b8ea50f50d159ddf",
@@ -6129,7 +6082,6 @@
       "python-audio-measures.md": "dbe51e3a49774f5a"
      }
     },
-    "long-form.md": "952381bfd515b1e9",
     "loudness-standards.md": "aea41e15acae5858",
     "media-management.md": "d9de366293fa3922",
     "mixing-and-loudness.md": "e3a19249707e8a56",

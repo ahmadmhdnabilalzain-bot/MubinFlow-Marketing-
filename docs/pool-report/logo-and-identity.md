@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
+55 commits touched the pool's map, scope, cards or door in the last day:
+- Mend the lines the review returned and drop two profile studies [skip ci]
 - Drop the old subject aliases and recast one eval case [skip ci]
 - Rename the subject id in the newest ingest records [skip ci]
 - Cut unsold services from the protocol and standards [skip ci]
@@ -19,21 +20,20 @@ measured.
   ci]
 - Ledger: retire the entries 5di replaced whole [skip ci]
 - Merge w-org-23; give each tools test file a time limit [skip ci]
-- Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 570 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 569 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-3410 sources, 18092 KB.
+3408 sources, 18079 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 229 KB |
 | craft | 844 | 5497 KB |
 | taste | 141 | 393 KB |
-| studies | 2123 | 10427 KB |
+| studies | 2121 | 10414 KB |
 | review-bar | 244 | 1347 KB |
 | order-steps | 29 | 199 KB |
 
@@ -47,7 +47,7 @@ Ingest journal: 570 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1645 sources (9857 KB) are common to every service and copied into this one;
-1474 (6920 KB) are shared with some services; 291 (1338 KB) are this service's
+1472 (6907 KB) are shared with some services; 291 (1338 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 323 KB | 82649 |
 | review | 251 KB | 64167 |
 | plan | 205 KB | 52532 |
-| study | 477 KB | 122054 |
+| study | 476 KB | 121979 |
 | all | 202 KB | 51604 |
 
 - make opens: rules, craft, taste
