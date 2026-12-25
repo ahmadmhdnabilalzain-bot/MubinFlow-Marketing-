@@ -81,9 +81,11 @@ async function park(store: MarketingStore, task: MarketingTask):
  * `order` (null: the job could not be read, so nothing is let by). */
 function holds(c: MarketingTalk & { order?: string | undefined },
   job: string | undefined, order: string | null | undefined) {
-  // no job yet: only another order's own chat lets this order by
+  // no job yet: a named order is let by another job's or order's talk;
+  // asked of the whole client, every talk counts
   if (job === undefined) {
-    return c.order === undefined || !order || c.order === order;
+    return !order || (c.jobNumber === undefined
+      && (c.order === undefined || c.order === order));
   }
   if (c.jobNumber !== undefined) return c.jobNumber === job;
   return c.order === undefined || order === null || c.order === order;
