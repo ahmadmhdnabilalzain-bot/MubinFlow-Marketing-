@@ -47,7 +47,7 @@ describe("S19: conversion checks", () => {
   });
   it("names the maker who fixes it and claims no result", () => {
     for (const f of g.findings.filter((x) => x.id.startsWith("cro-"))) {
-      expect(["web-developer", "copywriter"]).toContain(f.owner);
+      expect(f.owner).toBe("web-developer");
       expect(`${f.title} ${f.fix}`).not.toMatch(
         /\b(increase|boost|double)\b|rank higher|more sales/i);
     }

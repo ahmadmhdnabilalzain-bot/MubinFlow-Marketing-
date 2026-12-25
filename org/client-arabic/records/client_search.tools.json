@@ -1018,11 +1018,6 @@
    "en": "Web developer"
   },
   {
-   "id": "client.search.owner.cro-specialist",
-   "ar": "أخصائي التحويل",
-   "en": "Conversion specialist"
-  },
-  {
    "id": "client.search.owner.arabic-editor",
    "ar": "محرّر العربية",
    "en": "Arabic editor"
@@ -2076,17 +2071,6 @@
   {
    "tool": "languagetool",
    "line": "client.search.owner.seo-specialist",
-   "excerpt": "أخصائي",
-   "message": [
-    "worduse_0065_akhiSaI: ويفضل أن يقال اختصاصي. ",
-    "\"اختصاصي\""
-   ],
-   "fix": "اختصاصي",
-   "clearedBecause": "correct, current Arabic; a style choice"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.search.owner.cro-specialist",
    "excerpt": "أخصائي",
    "message": [
     "worduse_0065_akhiSaI: ويفضل أن يقال اختصاصي. ",

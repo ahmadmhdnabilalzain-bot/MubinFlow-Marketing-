@@ -3,7 +3,7 @@
 
 /** The agent pack that owns the fix of a finding. */
 export type Owner = "seo-specialist" | "web-developer"
-  | "copywriter" | "arabic-editor";
+  | "arabic-editor";
 
 export type Level = "high" | "medium" | "low";
 
