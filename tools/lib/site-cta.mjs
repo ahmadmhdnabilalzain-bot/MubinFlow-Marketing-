@@ -58,6 +58,12 @@ export const secondAr = (name, f) => actionsOn(name, f).slice(1)
   .map((p, i) => ` Also answer "${ctaKey(i + 1)}Ar" for the button of ${
     p.name}.`).join('');
 
+/** A plain page's button: the named WhatsApp number when that is the
+ * action the client asked for, else the enquiry form. */
+const plainAt = (f) => (f.enquiryWhatsapp
+  && /whats\s*app|واتس/i.test(f.action ?? '')
+  ? `https://wa.me/${f.enquiryWhatsapp}` : enquiryAt(f));
+
 export function callsOf(name, f, en, ar) {
   const t = (v) => String(v).trim();
   const acts = actionsOn(name, f);
@@ -65,7 +71,7 @@ export function callsOf(name, f, en, ar) {
     t(ar?.[`${ctaKey(i)}Ar`]));
   const first = { label: label(0),
     destination: acts[0] ? destinationOf(acts[0], f.host)
-      : /^contact/i.test(name) ? '/contact#form' : enquiryAt(f) };
+      : /^contact/i.test(name) ? '/contact#form' : plainAt(f) };
   return [first, ...acts.slice(1).map((p, i) => ({ label: label(i + 1),
     destination: destinationOf(p, f.host) }))];
 }

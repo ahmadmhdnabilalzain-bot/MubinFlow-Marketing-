@@ -23,8 +23,11 @@ export function actionOf(name, f) {
   if (LEGAL.test(name)) return 'Read the text';
   if (/^contact/i.test(name)) return 'Send the contact form';
   const all = list(f.products).filter((p) => p.kind);
-  return name.toLowerCase() === 'home' && all.length
-    ? all.map(oneAction).join('; ') : 'Open the contact form';
+  if (name.toLowerCase() === 'home' && all.length) {
+    return all.map(oneAction).join('; ');
+  }
+  // the client's own answer to what a visitor should do
+  return String(f.action ?? '').trim() || 'Open the contact form';
 }
 
 /** The signed line of what the business is, never naming it bare. */
