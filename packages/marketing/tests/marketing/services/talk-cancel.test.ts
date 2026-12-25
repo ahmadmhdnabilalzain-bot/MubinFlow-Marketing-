@@ -36,7 +36,11 @@ async function askedOpener(r: Rig, id: string, gone: string) {
   expect([task.agent, task.state]).toEqual([t.asker, "queued"]);
   expect(t.turns.at(-1)).toMatchObject({ by: "project-manager",
     kind: "cancel" });
-  expect(t.turns.at(-1)!.text).toContain(WHY);
+  // the seat's own words, and nothing written in its name
+  expect(t.turns.at(-1)!.text).toBe(WHY);
+  expect(t.cancelled).toMatchObject({ by: "project-manager" });
+  const told = await stateOf(r, t.askerTask);
+  expect(told.todo).toContain("cancelled by project-manager");
   expect((await stateOf(r, gone)).state).toBe("cancelled");
   return t;
 }
