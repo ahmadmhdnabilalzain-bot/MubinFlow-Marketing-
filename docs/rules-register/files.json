@@ -32835,7 +32835,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// an ended, cancelled or finished task never ends or ",
