@@ -9,8 +9,6 @@ import { pathToFileURL } from "node:url";
 import type { Ask } from "./search-doors";
 import { modelForRole }
   from "../../../tools/lib/seat-model.mjs";
-import { SONNET }
-  from "../../../tools/lib/claude-pair.mjs";
 
 // what a door's seat makes, by the service it files under (4zn)
 const ACTIONS: Record<string, string[]> = {
@@ -42,12 +40,9 @@ const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
 /** The model a roster seat runs on (org/runtime.json); any other role
  * is refused before a call is made. */
 function seatModel(role: string): string {
-  const { models } = JSON.parse(fs.readFileSync(path.join(REPO,
-    "org/runtime.json"), "utf8")) as { models: Record<string, string> };
-  if (!Object.hasOwn(models, role)) {
-    throw new Error(`role "${role}" is not on the roster`);
-  }
-  return models[role]!;
+  const model = modelForRole(role, "");
+  if (!model) throw new Error(`role "${role}" is not on the roster`);
+  return model;
 }
 
 /** The metered job a door runs under: a folder of its own under the
@@ -106,8 +101,7 @@ Promise<Ask | null> {
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root, service: o.service }, () =>
-    c.claudeAsk({ model: modelForRole(role, SONNET), system,
-      task }))).text;
+    c.claudeAsk({ model: seatModel(role), system, task }))).text;
 }
 
 /** A decision a specialist takes, not a text: one metered call on the
