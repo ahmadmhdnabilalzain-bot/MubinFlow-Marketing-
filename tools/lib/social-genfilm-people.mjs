@@ -53,7 +53,10 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
   // `change` steers the remake; `words` are what a talk may quote
   const words = a.change || (a.tells ?? [])
     .map((t) => `${t.where}: ${t.tell}`).join('; ');
-  if (!adultsSeen(got)) return { believed: false, change: ADULTS, words };
+  // `underage`: the change is the code's line, never quoted as the judge's
+  if (!adultsSeen(got)) {
+    return { believed: false, underage: true, change: ADULTS, words };
+  }
   return { believed: a.believed, change: words, words };
 };
 

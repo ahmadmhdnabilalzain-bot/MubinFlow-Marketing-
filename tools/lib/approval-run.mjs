@@ -11,7 +11,7 @@ import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
-  openOf, raise } from './approval-talks.mjs';
+  actOn, openOf, orderOf, raise, waiting } from './approval-talks.mjs';
 import { askConsult, askReview, STANCES, Unclear } from './approval-asks.mjs';
 
 function assertAgent(seat, agents) {
@@ -125,7 +125,10 @@ async function atSeat(run, seat) {
     returns++;
     await sentBack(run, seat, base.reasons);
     if (run.stopOnReturn) return { returned: seat };
-    await run.rework(run.artifact, r.reasons ?? [], seat);
+    // where the manager ruled, the ruling is what the maker works to
+    const ruled = waiting(run).map(orderOf);
+    await run.rework(run.artifact, ruled.length ? ruled : r.reasons ?? [],
+      seat);
     await remade(run, seat);
     run.consults = [];
     if (returns >= ROUNDS) {
@@ -204,7 +207,7 @@ export async function approve(opts) {
     save: opts.save,
     open: (id) => run.talks.find((t) => t.id === id) };
   try {
-    return await climb(run, opts);
+    return finished(run, opts, await climb(run, opts));
   } catch (e) {
     if (!(e instanceof Unclear)) throw e;
     // nothing goes back on a bare verdict: the matter waits
@@ -215,9 +218,35 @@ export async function approve(opts) {
   }
 }
 
+/** A ruling an earlier run left unacted is taken up first: the maker
+ * acts on it, and where the run stops at a return it stops here. */
+async function ruledBefore(run) {
+  const due = waiting(run);
+  for (const t of due) {
+    await run.rework(run.artifact, [orderOf(t)], t.asker);
+    await actOn(run, t);
+  }
+  return due.length && run.stopOnReturn && !waiting(run).length
+    ? { status: 'returned', by: due[0].asker, records: run.records }
+    : undefined;
+}
+
+/** Nothing is signed off while a talk on it is unfinished. */
+function finished(run, opts, r) {
+  const [left] = heldTalks(run.talks, run.artifact);
+  if (r.status !== 'signed-off' || !left) return r;
+  const records = r.records.filter((x) => x.kind !== 'approval');
+  records.push(heldRow({ order: opts.order, matter: run.artifact,
+    seat: left.to, why: `${run.artifact} is held: ${left.to} has not `
+      + `finished talk ${left.id}`, at: run.now() }));
+  return { status: 'held', by: left.to, records };
+}
+
 async function climb(run, opts) {
   const { artifact, matrix } = run;
   await takenUp(run);
+  const back = await ruledBefore(run);
+  if (back) return back;
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);

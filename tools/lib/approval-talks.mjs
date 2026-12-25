@@ -4,7 +4,7 @@
 // its own reading, never code. What it is still not content with goes
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
-import { LATER, settle } from './talks.mjs';
+import { LATER, settle, unsettled } from './talks.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -16,9 +16,17 @@ export function makerOf(artifact) {
   return producers.get(artifact);
 }
 
-/** The unconfirmed talks of `artifact`; its id is in each talk's id. */
+/** The unfinished talks of `artifact` (its id is in each talk's id):
+ * not confirmed, or ruled against and not yet acted on. */
 export const heldTalks = (talks, artifact) => (talks ?? []).filter((t) =>
-  t.state !== 'confirmed' && t.id.split(':')[1] === artifact);
+  unsettled(t) && t.id.split(':')[1] === artifact);
+
+/** Those a ruling waits on: the maker has confirmed it, not acted. */
+export const waiting = (run) => heldTalks(run.talks, run.artifact)
+  .filter((t) => t.state === 'confirmed');
+
+export const orderOf = (t) => t.turns.findLast((x) => x.kind === 'ruling')
+  .text;
 
 /** A seat's reasons as one line; '' where it gave none. */
 export const said = (reasons) => (reasons ?? []).join('; ').trim();
@@ -52,7 +60,7 @@ const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),
  * handed up is the seat above's to answer and is not reused. */
 export const openOf = (run, channel, seat) => heldTalks(run.talks,
   run.artifact).find((t) => t.channel === channel && t.asker === seat
-  && !t.id.includes(':up:'));
+  && t.state !== 'confirmed' && !t.id.includes(':up:'));
 
 /** Opens a talk `seat` waits on, or nothing when there is no other
  * agent to talk to. */
@@ -125,6 +133,11 @@ export async function answerOpen(run, t) {
   await answered(run, t, await answerTo(run, t, t.turns.at(-1).text));
 }
 
+/** The maker does what a ruling says; silent, it stays due. */
+export const actOn = (run, t) => step(run, t, {
+  act: (order) => spoken(async () => String(await answerTo(run, t, order)
+    ?? '').trim()) });
+
 /** A doubt or a split view handed up: the opener asks the seat above. */
 export async function handUp(run, seat, up, why) {
   if (up === seat) return;
@@ -138,11 +151,17 @@ export async function handUp(run, seat, up, why) {
  * points on the document, and each colleague's answer on its own; what it
  * is still not content with goes its rounds. */
 export async function finishTalks(run) {
+  const LATER_ACT = async () => LATER;
   const seen = new Map();
   for (const t of heldTalks(run.talks, run.artifact)) {
     const key = t.channel === 'approval-consult' ? t.id : t.asker;
     let first = true;
+    if (t.state === 'confirmed') {
+      await actOn(run, t);
+      continue;
+    }
     await step(run, t, { again: (open) => answerTo(run, t, open),
+      act: LATER_ACT,
       read: async () => {
         const read = () => readingOf(run, run.open(t.id));
         if (!first) return read();
@@ -150,5 +169,9 @@ export async function finishTalks(run) {
         if (!seen.has(key)) seen.set(key, await read());
         return seen.get(key);
       } });
+    // a ruling made just now is acted on before the run ends
+    const ruled = run.open(t.id);
+    if (ruled.state === 'confirmed' && ruled.stands === false
+      && !ruled.acted) await actOn(run, ruled);
   }
 }
