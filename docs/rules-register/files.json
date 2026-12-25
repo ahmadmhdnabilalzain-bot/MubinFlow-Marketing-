@@ -26868,6 +26868,20 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/talk-verdict.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A machine fact about the answerer's work: filed, never ",
+    "speech. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/talk-words.test.ts",
+    "packages/engine/tests/marketing/talks-resume.test.ts"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/talks.ts",
    "rules": 3,
    "kinds": "all",
@@ -28865,19 +28879,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/team-decide.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// neither seat settled it: it is held and said so, never ",
-    "dropped"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/team-decide.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/team-notice.ts",
    "rules": 1,
    "kinds": "all",
@@ -30790,7 +30791,7 @@
     "packages/marketing/src/marketing/services/floor-guide-pr",
     "ompts.ts"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// never an instruction. Each prompt is the data, then a ",
@@ -30902,12 +30903,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/floor-guide.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* seat that fails to answer, or a draft that is never good ",
-    "enough, ⏎ // A draft that fails a gate was never judged: ",
-    "it is fixed, but it is"
+    "// only a round back answers a talk, so only it must say ",
+    "something ⏎ * seat that fails to answer, or a draft that ",
+    "is never good enough,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31881,7 +31882,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/judge-flow.test.ts"
+    "packages/marketing/tests/marketing/services/judge-flow.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/talk-b-words",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -32676,7 +32681,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** One talk for each order that uses the version, so one ",
@@ -32711,7 +32716,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// after a ruling neither side can refuse it"
+    "* to act on. `fact` is what was done: filed as an event, ",
+    "never as a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32734,6 +32740,21 @@
      "packages/marketing/tests/marketing/services/talk-share-n",
      ".test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks-n.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Why this call must carry `words`: a talk on the asset ",
+    "waits for the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -32766,13 +32787,10 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/limits/talk-words-written.test.ts",
     [
      "packages/marketing/tests/marketing/services/review-talk-",
      "launch.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/review-talk-",
-     "resubmit.test.ts"
     ]
    ]
   },
