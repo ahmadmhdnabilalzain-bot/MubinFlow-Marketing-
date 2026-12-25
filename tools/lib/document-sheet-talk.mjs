@@ -22,35 +22,35 @@ const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
 /** `io`: { check(sheet) -> the reader's answer, mend(sheet, asked) ->
  * the writer's lines, keep(raw) -> the facts code keeps, ask }. `held`:
  * { talks, sheet, save }. Returns the sheet the talk ended on. */
-export async function sheetTalk(held, id, name, io) {
+export async function sheetTalk(held, id, io) {
   let points;
   const read = async () => {
-    points = pointsOf(await io.check(held.sheet));
-    return clean(points) ? { settled: true,
-      words: 'Nothing is lost or wrong.' }
-      : { settled: false, words: `Lost or wrong: ${JSON.stringify(points)}` };
+    const got = await io.check(held.sheet);
+    points = pointsOf(got);
+    return { settled: clean(points), words: JSON.stringify(got) };
   };
   const say = seatSay(io.ask, 'document-sheet');
   // the ruling says what the sheet must still gain
   const rule = async (t) => {
     const text = await say(t.ruler, RULING,
       dataOf({ turns: t.turns.map((x) => x.text), sheet: held.sheet }));
-    const got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? '{}');
-    held.sheet = [...held.sheet, ...io.keep({ facts: got.facts ?? [] })];
+    const ruled = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? '{}');
+    held.sheet = [...held.sheet, ...io.keep({ facts: ruled.facts ?? [] })];
     await held.save?.();
-    return got.words;
+    return ruled.words;
   };
   await seatTalk(held.talks, { id, channel: 'document-sheet',
     opener: SEATS.checker, answerer: SEATS.writer,
-    about: `What did the fact sheet of ${name} lose or get wrong?`,
-    answer: `The sheet, ${held.sheet.length} lines.`, read,
+    // the talk is on file, as an event, before the reader is paid
+    event: true, about: JSON.stringify({ sheet: id }),
+    answer: JSON.stringify(held.sheet), read,
     say, rule, save: held.save,
     again: async (words) => {
-      const got = await io.mend(held.sheet,
+      const mended = await io.mend(held.sheet,
         `${MEND}\n${points ? dataOf(points) : dataOf(words)}`);
-      held.sheet = io.keep(got);
+      held.sheet = io.keep(mended);
       await held.save?.();
-      return `The mended sheet, ${held.sheet.length} lines.`;
+      return JSON.stringify(held.sheet);
     } });
   const open = talkProblems(held.talks);
   if (open.length) throw new Error(open.join('; '));

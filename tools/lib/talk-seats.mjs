@@ -32,14 +32,24 @@ export function talkFor(talks, id, version) {
     : { id: `${id}#${mine.length + 1}`, open: false };
 }
 
-/** `again` for an answerer that works between readings: its answer is
- * there once the version read differs from the one last faulted. */
-export const laterAnswer = (version) => async (_, t) => {
+const notRemade = (version, t) => {
   // a version already faulted, read again, is no new answer
   if (t.turns.some((x) => ['ask', 'again'].includes(x.kind)
     && x.text.startsWith(versionTag(version)))) {
     throw new TalkWaits('the new version is not made yet');
   }
+};
+
+/** `again` answered by the maker's own words or work: `made(faults)`. */
+export const madeAnswer = (version, made) => async (words, t) => {
+  notRemade(version, t);
+  return `${versionTag(version)} ${await made(words)}`;
+};
+
+/** `again` for an answerer that works between readings: its answer is
+ * there once the version read differs from the one last faulted. */
+export const laterAnswer = (version) => async (_, t) => {
+  notRemade(version, t);
   return `${versionTag(version)} made again.`;
 };
 

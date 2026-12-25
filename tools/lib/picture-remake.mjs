@@ -218,7 +218,7 @@ async function afterSecond(ctx, points) {
 export async function afterChanges(ctx) {
   const points = pointsOf(ctx.review);
   await heard(ctx.file, ctx.step, { settled: false,
-    words: points.join('; ') || 'changes asked' }, ctx.deps);
+    words: points.join('; ') || ctx.review }, ctx.deps);
   if (roundOf(ctx.order, ctx.step) < 2) return remake(ctx, points);
   return afterSecond(ctx, points);
 }

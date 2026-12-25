@@ -19,6 +19,7 @@ import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
+import { FORM } from './lib/talk-say.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -123,9 +124,16 @@ async function run(reads, more = {}) {
         return standInWriter(q);
       }
       if (q.task.startsWith(TALK_FORM.rule)) {
-        return { text: 'REJECT: the card goes out without this picture.' };
+        return { text: JSON.stringify({ stands: more.stands === true,
+          words: 'decided by the manager' }) };
       }
       if (q.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+      if (q.task.startsWith(FORM.confirm)) {
+        return { text: '{"settled":false,"words":"it is still wrong"}' };
+      }
+      if (q.task.startsWith('The reader holds')) {
+        return { text: 'The lettering is what I could make.' };
+      }
       read.push(q.files.map((f) => f.name));
       return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
         lines: reads[Math.min(n++, reads.length - 1)] }) };
@@ -138,7 +146,11 @@ async function run(reads, more = {}) {
   const file = path.join(out, `talks-${card.id}.json`);
   const talks = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  return { row, sent, asked, read, talks, dir: path.join(out, card.id) };
+  const again = () => previewCard({ ...card, planId: 'call-1' }, { out,
+    order: { brand: { logo: {
+      file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
+  return { row, sent, asked, read, talks, again, out,
+    dir: path.join(out, card.id) };
 }
 
 test('references go with the call; one remake fixes it', async () => {
@@ -162,7 +174,7 @@ test('a refusal is a talk the reader confirms in its words', async () => {
   assert.equal(t.state, 'confirmed');
   assert.deepEqual([t.asker, t.to],
     ['quality-reviewer', 'generation-specialist']);
-  assert.match(t.turns[0].text, /Event: .*headline/);
+  assert.match(t.turns[0].text, /"lines"/);
   assert.equal(t.turns.at(-1).by, 'quality-reviewer');
   assert.match(t.turns.at(-1).text, /"lines"/);
 });
@@ -171,16 +183,45 @@ test('a picture that passes first opens no talk', async () => {
   assert.deepEqual((await run([good])).talks, []);
 });
 
-test('still wrong: three rounds, the manager rules, held', async () => {
+test('a reader who refuses for ever costs exactly two', async () => {
   const r = await run([good.slice(1)]);
-  const kinds = r.talks[0].turns.map((x) => x.kind);
-  assert.equal(kinds.filter((x) => x === 'again').length, 3);
-  assert.equal(kinds.filter((x) => x === 'ruling').length, 1);
-  assert.equal(kinds.filter((x) => x === 'confirm').length, 2);
+  const [t] = r.talks;
+  const of = (kind) => t.turns.filter((x) => x.kind === kind);
+  assert.equal(of('again').length, 3);
+  assert.equal(of('ruling').length, 1);
+  assert.equal(of('confirm').length, 2);
+  // what code found is an event, never the reader's words
+  assert.match(of('event')[0].text, /headline/);
+  assert.doesNotMatch(of('ask')[0].text, /Event:|held to/);
   assert.equal(r.row.outcome, 'held');
-  assert.equal(r.row.ruled, true);
-  assert.equal(r.sent.length, 4);
-  assert.match(r.row.reasons[0], /headline/);
+  assert.match(r.row.reasons.join(), /headline.*ruled: decided/);
+  for (let n = 0; n < 2; n += 1) {
+    assert.equal((await r.again()).outcome, 'held');
+  }
+  assert.equal(r.sent.length, 2);
+});
+
+test('the manager lets the better picture stand', async () => {
+  const worse = good.slice(2);
+  const r = await run([good.slice(1), worse], { stands: true });
+  assert.equal(r.row.outcome, 'passed');
+  assert.deepEqual(r.row.reasons, []);
+  assert.equal(r.sent.length, 2);
+  const kept = JSON.parse(fs.readFileSync(
+    path.join(r.out, 'pictures-c1.json'), 'utf8'));
+  assert.equal(kept.pictures.length, 2);
+});
+
+test('a stop between passes buys no third picture', async () => {
+  const r = await run([good.slice(1)]);
+  // as a run that died after the second picture leaves it
+  fs.rmSync(path.join(r.out, 'talks-c1.json'));
+  const file = path.join(r.out, 'pictures-c1.json');
+  const kept = JSON.parse(fs.readFileSync(file, 'utf8'));
+  delete kept.verdict;
+  fs.writeFileSync(file, JSON.stringify(kept));
+  await r.again();
+  assert.equal(r.sent.length, 2);
 });
 
 test('the writer call is the render\'s plan id', async () => {

@@ -233,7 +233,7 @@ async function make(c, i, d, k) {
   fs.writeFileSync(png, img.png);
   recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
-  return { png };
+  return { png, prompt: w.prompt };
 }
 
 /** Under judgeBy owner the round ends at the picture: no judge seat, no
@@ -254,7 +254,8 @@ async function oneRound(c, i, d, k) {
     k.verdicts, null, 2)}\n`);
   const passed = j.verdict.outcome === 'pass';
   await k.talk.heard({ bytes: fs.readFileSync(m.png), round: k.round,
-    passed, plain: passed ? [] : plainOf(j.verdict) });
+    passed, plain: passed ? [] : plainOf(j.verdict), prompt: m.prompt,
+    judged: j.said || JSON.stringify(j.verdict) });
   if (passed) return { kind: 'pass' };
   keepBest(k, m.png, j.verdict);
   return { kind: 'floor', plain: plainOf(j.verdict),

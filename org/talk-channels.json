@@ -412,9 +412,9 @@
    "road": "tools",
    "gate": "tools",
    "built": true,
-   "opener": "the creative director",
+   "opener": "the managing director; the strategist on sameness",
    "answerer": "the concept makers",
-   "confirm": "the director confirms the five after the mend",
+   "confirm": "the opener reads the mended five: settled or not",
    "sites": [
     "tools/lib/make-concept-run.mjs",
     "tools/lib/concept-distinct-judge.mjs",

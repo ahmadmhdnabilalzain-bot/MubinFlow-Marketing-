@@ -3,7 +3,8 @@
 // the same seat's reading of the new version confirms.
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
-import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
+import fs from 'node:fs';
+import { doorSeats, madeAnswer, settleSoFar, spokeOf, talkFor, versionTag,
   wasRuled } from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -12,21 +13,25 @@ const RULING = ' Begin with ACCEPT: (the document stands) or REJECT: (it '
   + 'is not filed).';
 const UNLIKE = /the judge rates the difference/;
 
-/** Each matter: who raised it, its faults in a judgement, and whether
- * that judgement read the matter at all. */
+/** Each matter: who raised it, its faults in a judgement, whether that
+ * judgement read the matter at all, and what its judge said. */
 export const MATTERS = {
   distinct: { opener: 'marketing-strategist',
     faults: (j) => (j.kind === 'gate' ? j.fix.filter((f) => UNLIKE.test(f))
       : []),
-    read: (j) => j.approved || j.kind === 'review' },
-  review: { opener: 'creative-director',
+    read: (j) => j.approved || j.kind === 'review',
+    said: (j, c) => JSON.parse(fs.readFileSync(c.distinctAbs, 'utf8'))
+      .pairs.map((p) => p.reason).join('; ') },
+  review: { opener: 'managing-director',
     faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
-    read: (j) => !!(j.approved || j.directorOk) },
+    read: (j) => !!(j.approved || j.directorOk),
+    said: (j, c) => c.reviews.at(-1).text },
   // the seat that wrote no direction (`c.seat`): its own matter
   independent: {
     faults: (j) => (j.independent?.ok === false
       ? [j.independent.text] : []),
-    read: (j) => !!j.independent },
+    read: (j) => !!j.independent,
+    said: (j) => j.independent.text },
 };
 
 const door = (base, deps) => ({ agent, ...q }) => withUsage({
@@ -41,12 +46,15 @@ async function hearOne(c, j, name, base, deps) {
   const { id, open } = talkFor(c.talks.talks,
     `${base.job}/concept-${name}`, version);
   if (!faults.length && !(open && m.read(j))) return null;
-  const said = `${versionTag(version)} ${faults.join('; ') || 'Passed.'}`;
+  const words = faults.length ? faults.join('; ') : m.said(j, c);
+  const said = `${versionTag(version)} ${words}`;
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, about: said,
     save: c.talks.save,
     read: async () => ({ settled: !faults.length, words: said }),
-    again: laterAnswer(version), ...doorSeats(door(base, deps), RULING) });
+    again: madeAnswer(version,
+      () => JSON.stringify(c.doc.record.body.landingConcepts)),
+    ...doorSeats(door(base, deps), RULING) });
 }
 
 /** Moves the matters this judgement touches. { accept } or { reject }

@@ -61,7 +61,8 @@ test('the independent seat\'s objection is confirmed by that seat, on '
   const talks = [];
   const c = { seat: 'marketing-strategist', reviews: [],
     talks: { talks, save: () => {} },
-    doc: { record: { envelope: { version: 1 } } } };
+    doc: { record: { envelope: { version: 1 },
+      body: { landingConcepts: [] } } } };
   const base = { job: 'INT-seat' };
   await hearConcept(c, { kind: 'review', directorOk: true,
     whole: ['The independent seat asks for changes: the hero'],

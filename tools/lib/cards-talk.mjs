@@ -54,8 +54,8 @@ function faultsOf(state, id) {
 /** One card's talk, run to its confirmation. */
 function talkOn({ state, mend, d, talks }, id, note) {
   const card = () => state.card.get(id);
-  const answer = () => (state.gone.has(id) ? 'The adjustment was refused '
-    + 'by the gates.' : `Adjusted: ${card().headline ?? id}`);
+  // the writer's side is the card as it wrote it
+  const answer = () => JSON.stringify(card());
   const role = d.writerOf(card()).role;
   return settleSoFar(talks, { id: `${d.job}/card-${id}`,
     channel: 'cards-review',
@@ -70,9 +70,10 @@ function talkOn({ state, mend, d, talks }, id, note) {
       if (scoreless(state, id)) {
         throw new TalkWaits('the ranker did not score it');
       }
-      const faults = faultsOf(state, id);
-      return { settled: !faults.length,
-        words: faults.join('; ') || 'Scored again: it passes.' };
+      const low = state.got.below.find((x) => x.id === id);
+      const up = passed(state).find((x) => x.card.id === id);
+      return { settled: !low,
+        words: low ? low.faults.join('; ') : JSON.stringify(up.scores) };
     },
     again: async (words) => {
       await mend([id, words]);
