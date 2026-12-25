@@ -24,10 +24,14 @@ export function splitFault(motion: number, cinematic: number,
       + `you chose ${motion + cinematic}.`;
 }
 
-/** The mix with the client's split in place of the default. */
+/** The mix with the client's split in place of the default. A split
+ * that does not add up to the mix's videos (one kept from an older
+ * package size) is left out, so the month never changes its count. */
 export const withSplit = (mix: Partial<Mix> | undefined,
   s: Split | undefined): Partial<Mix> | undefined =>
-  mix && s ? { ...mix, motion: s.motion, cinematic: s.cinematic } : mix;
+  mix && s && s.motion + s.cinematic
+    === (mix.motion ?? 0) + (mix.cinematic ?? 0)
+    ? { ...mix, motion: s.motion, cinematic: s.cinematic } : mix;
 
 export async function splitOf(r: ServiceRecords, client: string,
   order: string): Promise<Split | undefined> {

@@ -14,6 +14,15 @@
     "and presentation"
    ]
   },
+  "logo-readme": {
+   "letterhead": [
+    "your letterhead. Type your letters in the Word ",
+    "file."
+   ],
+   "deck": [
+    "your presentation. Open it in PowerPoint."
+   ]
+  },
   "logo-guide": {
    "inside_7": [
     "letterhead/: your letterhead as Word files, to type your ",
