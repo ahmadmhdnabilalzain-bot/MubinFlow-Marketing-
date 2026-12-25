@@ -69,6 +69,8 @@ export async function clearCarried(held, { id, look, remake, talks, save,
   if (left.length || open) {
     const talk = await mendTalk(talks, { id, channel: 'app-look',
       opener: DIRECTOR, answerer: MAKER, remake, up, save,
+      material: () => `The work of ${id} still stands with: ${
+        left.join('; ')}`,
       points: left.length ? left : held, look: async () => {
         left = await look(held);
         return left;

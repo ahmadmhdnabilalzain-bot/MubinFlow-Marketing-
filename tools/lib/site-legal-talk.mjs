@@ -97,7 +97,8 @@ export async function confirmEdits(ctx, f, changes, check) {
       out.push(c);
       continue;
     }
-    const t = await settle(talks, { id, read: ask, ...moves(c, id) });
+    const t = await settle(talks, { id, read: ask, material: () => c.to,
+      ...moves(c, id) });
     const open = talkProblems([t]);
     if (open.length) throw new Error(`legal edit: ${open.join('; ')}`);
     out.push({ ...c, to: lastAnswer(t) });

@@ -169,7 +169,7 @@ export function batched(run) {
  * an earlier confirmed talk on them was about earlier work, unless a
  * ruling ended it. */
 export async function mendTalk(talks, { id, channel, opener, answerer,
-  points, look, remake, up, save, spent }) {
+  points, look, remake, up, save, spent, material }) {
   const same = talksUnder(talks, id);
   const last = same.at(-1);
   const ended = last !== undefined && !unsettled(last);
@@ -204,6 +204,7 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
     about: points.join('; '), event: 'answerer', handedOver: true,
+    material: material ?? (() => left.join('; ')),
     read: async (t) => {
       left = await look();
       return left.length === 0 ? up.reread(t)

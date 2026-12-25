@@ -41,8 +41,8 @@
     "reason": "a new council record: the command refuses where one is filed" },
   {
     "file": "tools/lib/open-talk.mjs",
-    "line": "await settle(list, { ...spec(t, talk), save });",
-    "reason": "settle() carries the ruling out itself, by act or again." },
+    "line": "await settle(list, { ...spec(t, talk, list), save });",
+    "reason": "Only seats' returns are filed; list[0].stands is read next." },
   {
     "file": "tools/lib/open-talk.mjs",
     "line": "again: (words, x) => colleague(t, x.to,",
@@ -74,7 +74,7 @@
     "reason": "settle runs `again` where the ruling does not stand." },
   {
     "file": "tools/lib/made-talk.mjs",
-    "line": "about: faults.map((f) => f.what).join('; '), read, again,",
+    "line": "read, again,",
     "reason":
       "again files the maker's own reply; its literals are the task sent" },
   {

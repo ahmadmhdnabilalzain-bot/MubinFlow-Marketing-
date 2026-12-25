@@ -131,6 +131,7 @@ function talkOf(run) {
     opener: WRITER, answerer: ARABIC_SEAT, event: 'answerer',
     about: `the Arabic of ${lines.length} lines says what was meant`,
     answer: JSON.stringify(lines), save, read: (t) => reading(run, t),
+    material: () => JSON.stringify(pieces(run.body)),
     again: (_open, t) => mend(run, t),
     rule: async (t) => {
       return answered(ctx, f, t.ruler, 'rule',
