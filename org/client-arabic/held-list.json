@@ -20,6 +20,12 @@
    "why": "new service names; no paid Arabic check before launch (4wa)"
   }
  },
+ "groups": {
+  "brand-guide": "5 lines left (5di); kept lines checked unchanged",
+  "print-labels": "record edited since; lines checked unchanged",
+  "search": "record edited since; lines checked unchanged",
+  "service-chats": "new service names; no paid check yet (4wa)"
+ },
  "keys": [
   "ads-app.adChanged",
   "ads-app.adChanging",

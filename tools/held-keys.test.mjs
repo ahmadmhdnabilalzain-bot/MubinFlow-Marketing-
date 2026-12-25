@@ -47,3 +47,14 @@ test('4wa: a screen listed as held has a reason and waiting lines', () => {
     }
   }
 });
+
+test('4wa: a whole group shown in English is listed with its reason', () => {
+  const gated = read('gated.json').gated;
+  const groups = Object.entries(read('held-list.json').groups);
+  assert.deepEqual(groups.map(([g]) => g),
+    ['brand-guide', 'print-labels', 'search', 'service-chats']);
+  for (const [g, why] of groups) {
+    assert.ok(why.length > 20, `${g} says why`);
+    assert.ok(!gated.includes(g), `${g} passed the gate: take it off`);
+  }
+});
