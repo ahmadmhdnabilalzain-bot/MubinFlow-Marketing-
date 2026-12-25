@@ -94,7 +94,8 @@ export async function screenChoiceCommand(orderFile, opts, io) {
       + `worst ${products.length * 18}`);
     return undefined;
   }
-  const ask = io.ask ?? askOn(order, opts['job-number']);
+  const seats = io.ask ?? askOn(order, opts['job-number']);
+  const ask = (q) => seats({ channel: 'screen-choice', ...q });
   // a choice that stands, on unchanged files, is not bought again
   const had = (choiceOf(orderFile)?.products ?? []).filter((r) => r.files
     ?.length && !talkProblems(r.talks).length

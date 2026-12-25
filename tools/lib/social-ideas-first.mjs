@@ -170,7 +170,8 @@ export const ideaChooser = (ask, { config } = {}) => async (
     door, onChoice, talks = [], save }) => {
   const p = brief.positioning;
   if (missingPositioning(p).length) return '';
-  const call = async (task) => parseDoc((await ask({ task, system: '',
+  const named = (q) => ask({ channel: 'stranger-buyer', ...q });
+  const call = async (task) => parseDoc((await named({ task, system: '',
     model: loopModels(config ?? loopConfig()).draft, files: [],
     step: 'review' })).text);
   const task = `${IDEA}\n\n${OFFER}\nThe piece is a ${kind
@@ -193,7 +194,7 @@ export const ideaChooser = (ask, { config } = {}) => async (
         ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
         listed(ideas)}</ideas>`))), ideas.length);
   const say = (role, step, words) => door(`social-talk-${step}`, role,
-    async () => (await ask({ task: words, system: '', files: [],
+    async () => (await named({ task: words, system: '', files: [],
       model: loopModels(config ?? loopConfig()).draft, step: 'review' }))
       .text);
   const got = await ideaTalk({ talks, save, say, id, pick, more,
