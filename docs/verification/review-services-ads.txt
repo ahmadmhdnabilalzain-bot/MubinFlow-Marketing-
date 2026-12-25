@@ -156,3 +156,13 @@ one type missing on the preview page added (tsc failed on it). Checks
 after: contract ads 58, worker-service ads 420, host-prod ads tests 311
 and the till test re-run (14), apps/web ads 124, journeys 13 passed 2
 skipped, tsc 0, Arabic check 0 findings.
+
+Fourth round: writer's head 309502da9d (click cap through the
+specialist's own pack, film link on the preview). Changed: the click cap
+is asked twice at most until the client answers or the build changes,
+and an answer is kept across a new plan of the same daily share.
+Checks on the merged head, no model reachable: worker-service ads 426,
+host-prod ads tests 315, apps/web ads 125, contract ads 58, tsc 0,
+journeys 13 passed 2 skipped. Related tool tests: four captions tests
+also fail on main 918e661a94 here (pysubs2 is not installed); two more
+pass on main: landed-org-6 (16) and rules-4rf judge. Not ads files.
