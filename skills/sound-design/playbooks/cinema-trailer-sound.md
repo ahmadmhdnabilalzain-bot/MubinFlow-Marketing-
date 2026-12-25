@@ -49,8 +49,8 @@ declined, held or handed to a person, and the `not checked` list.
    any excess is cured by lowering the whole master.
 9. Make the online masters from the signed mix after the stage day:
    16:9 and 9:16, each to its network profile; measured on the export.
-10. Route faults: a mouth that leads the voice goes to the
-    `film-editor`; Arabic line and subtitle to the `arabic-editor`;
+10. Route faults: a mouth that leads the voice goes back to your
+    edit pass; Arabic line and subtitle to the `arabic-editor`;
     rights doubts to the Director. Hand the stems and the list.
 
 ## Run sheet for an 8-hour stage day
@@ -75,8 +75,8 @@ declined, held or handed to a person, and the `not checked` list.
 
 - The distributor gives no ceiling: write "not confirmed" and mix
   to the cap the stage names; never invent one.
-- A picture change would save the sound: ask the `film-editor`
-  first; do not bend the music to a cut that is off the grid.
+- A picture change would save the sound: change it in your edit
+  pass first; do not bend the music to a cut that is off the grid.
 - The booking is only 5.1: deliver 5.1; offer Atmos when the
   booking allows; state the cost of a second day.
 - The client wants the room number online: decline, offer the

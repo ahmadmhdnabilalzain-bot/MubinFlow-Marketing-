@@ -263,10 +263,8 @@ replaced by day-60 data.
 | `performance-lead` | `budget-allocation` from the channel table | 2026-12-14 |
 | `marketing-analyst` | KPI tree to events: `measurement-plan` v2 | 2026-12-14 |
 | `project-manager` | Plan from `roadmap-90d` | 2026-12-21 |
-| `social-media-manager` | Calendar from `content-pillars` | 2026-12-21 |
+| `social-media-manager` | Calendar and reply voice | 2026-12-21 |
 | `seo-specialist` | Arabic and English treatment pages | 2026-12-21 |
 | `ppc-specialist` | Search structure from the channel table | 2026-12-21 |
-| `cro-specialist` | Booking page and form review | 2026-12-21 |
-| `cro-specialist` | Advice only: recall is client's | 2026-12-21 |
-| `social-media-manager` | Voice and boundaries for replies | 2026-12-21 |
+| `cro-specialist` | Booking and form; recall: advice only | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

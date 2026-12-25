@@ -4,7 +4,7 @@
 
 Seven days after a ride posts, and monthly for the client's report.
 Output: a short internal note feeding the next `trend-watch` and the
-learning log of the analyst's colleagues.
+learning log of your colleagues.
 
 ## Inputs
 

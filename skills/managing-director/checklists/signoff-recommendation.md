@@ -77,8 +77,8 @@ with a reason.
 ## Signing the `win-plan`
 
 It is the agency's own paper and goes to no client. Sign it only when
-the four reviews are in (creative director, social media manager,
-performance lead, social media manager).
+the three reviews are in (creative director, social media manager,
+performance lead).
 
 - [!] Every figure in it rests on a reading the host holds; none is the
   maker's own arithmetic.

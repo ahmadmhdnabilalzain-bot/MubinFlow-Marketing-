@@ -1,4 +1,4 @@
-// Numbers a senior composite pass checks before a match is called done.
+// Numbers checked before a composite pass calls a match done.
 // The formulas are in library/h5/camera-match.md and camera-solve-and-
 // screens.md. Pure functions; no files are read.
 

@@ -2,7 +2,7 @@
 
 Read when a mix or a generated sound fails a check or a reviewer's note.
 
-**Trigger:** the `quality-reviewer` or the `film-editor` returns a note,
+**Trigger:** the `quality-reviewer` or your edit pass raises a note,
 or your own check fails.
 **Inputs:** the note, the `sound-pass`, the stems, the asset records.
 **Output:** a changed `sound-pass` with the cause and the fix named.
@@ -36,7 +36,7 @@ or your own check fails.
 - Quiet on one platform: the target and the export, not the timeline.
 - Wrong word or name: the transcript, then the dictionary.
 - A seam or click: the join's fade, the loop length.
-- A track that fights the cut: the grid; the editor's list.
+- A track that fights the cut: the grid; the list for the edit.
 
 ## Choosing
 

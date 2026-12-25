@@ -69,7 +69,7 @@ UAE, and treat Gulf and other dialects as different
 - A trend from another Arab country is Arabic but not Emirati: check
   the place.
 - Local moments (the Dubai Shopping Festival, National Day, Ramadan)
-  produce their own formats each year; the analyst reads last year's
+  produce their own formats each year; the trend watch reads last year's
   shape and this year's difference.
 
 Guidance for marketers, not legal advice; check the primary source and note the

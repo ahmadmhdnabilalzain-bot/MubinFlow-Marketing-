@@ -24,7 +24,7 @@ camera. No ride.
 
 ## The HOLD alert (08:10)
 
-To the Account Manager, the Social Media Manager and the client's
+To the Account Manager and the client's
 operations lead. "HOLD. Posts that quote 'delivered in 3 days' rose to
 16 an hour, 43 times the usual 0.375. 14 of the top 20 are outrage or
 mockery; 4 show order chats. I cannot hold or phone. Hold now: Wed

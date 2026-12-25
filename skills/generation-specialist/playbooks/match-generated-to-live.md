@@ -50,7 +50,7 @@ agrees with nothing in the live footage.
    the prompt that the live footage lacks [judgment]. Note that the host
    lists a deflicker tool for shimmer, to be used before the grade [S31].
 5. Grain and sharpness: a generated clip is cleaner than camera footage.
-   Do not add noise in the prompt; ask the editor or Film Editor to add
+   Do not add noise in the prompt; ask the Film Editor to add
    matched grain after the upscale, and to soften an over-sharp clip. Done
    when the brief says "no grain added; match in finishing".
 6. Sound: generate with audio off when a bed or live sound is laid; a
@@ -88,8 +88,8 @@ Live: a technician at a villa door, shot at 30 fps, key from the right.
 Generated: a 4-second establishing view of the villa at golden hour.
 Brief: Happy Wan image to video from an accepted still, key from the
 right, low sun, slow push-in matched to the live pace, audio off, 30 fps
-noted; the editor conforms; the Film Editor brings it to the grade. Accept
-rows: key side agrees with the live door shot; no haze invented over the
+noted; the Film Editor conforms and brings it to the grade.
+Accept rows: key side agrees with the live door shot; no haze invented over the
 roofline; no readable sign or number plate.
 
 ## Failure modes

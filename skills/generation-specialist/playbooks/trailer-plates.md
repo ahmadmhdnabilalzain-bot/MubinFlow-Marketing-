@@ -52,7 +52,7 @@ the client's approved stills, the film's frame rate and ratio.
    leaves a clean area; the designer sets the type, right to left and
    left to right as the brief says; the sound is the Film Editor's.
 7. Delivery to the editor: plates only, no sound (`audio` off), neutral
-   grade, no grain and no "cinematic" in the prompt (the film editor and
+   grade, no grain and no "cinematic" in the prompt (the grade pass and
    the finishing house add the look). The note lists the frame rate,
    the handles, the `served_model` of each render and the plates made
    to be replaced if a payoff cannot be shown.
@@ -82,7 +82,7 @@ the client's approved stills, the film's frame rate and ratio.
 ## Output
 
 The plate rows of the `generation-plan`, the money table, the free
-generation list and the note to the editor and the film editor.
+generation list and the note to the film editor.
 
 ## Failure modes
 

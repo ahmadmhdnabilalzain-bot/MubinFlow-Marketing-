@@ -1,6 +1,6 @@
 # Trend-watch review checklist
 
-For the Marketing Strategist reviewing, and for the analyst before
+For the Marketing Strategist reviewing, and for you before
 sending. Agree, change or object, with reasons.
 
 - [ ] Each ride fits `strategy` and a content pillar; none is only

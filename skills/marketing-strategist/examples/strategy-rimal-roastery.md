@@ -272,10 +272,8 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | `performance-lead` | `budget-allocation` from the channel table | 2026-12-14 |
 | `marketing-analyst` | KPI tree to events: `measurement-plan` v2 | 2026-12-14 |
 | `project-manager` | Plan from `roadmap-90d` | 2026-12-21 |
-| `social-media-manager` | Calendar from `content-pillars` | 2026-12-21 |
+| `social-media-manager` | Calendar and reply voice | 2026-12-21 |
 | `seo-specialist` | Arabic and English product pages | 2026-12-21 |
 | `ppc-specialist` | Meta, TikTok and search structure | 2026-12-21 |
-| `cro-specialist` | Gift-box landing page | 2026-12-21 |
-| `cro-specialist` | Advice only: flows are client's | 2026-12-21 |
-| `social-media-manager` | Voice and boundaries for replies | 2026-12-21 |
+| `cro-specialist` | Gift-box page; flows: advice only | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

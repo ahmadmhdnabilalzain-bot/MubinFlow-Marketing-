@@ -84,7 +84,6 @@ money is US dollars, as the providers bill it.
 | To | What they do next | By |
 |----|-------------------|----|
 | `managing-director` | sign off, or ask for a rerun | YYYY-MM-DD |
-| `project-manager` | read the spend before the next step starts | YYYY-MM-DD |
-| `project-manager` | set the spend against the cost model | YYYY-MM-DD |
+| `project-manager` | read the spend; set it against the model | YYYY-MM-DD |
 | `account-manager` | nothing: the client's price does not change | - |
 ```

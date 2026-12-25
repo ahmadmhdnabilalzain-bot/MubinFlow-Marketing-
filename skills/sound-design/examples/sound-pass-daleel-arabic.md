@@ -107,10 +107,10 @@ Reference is the store place under c0207/snd/.
 |---|---|---|
 | Voice test on V1 and V2: transcript | `film-editor` | 2027-05-12 |
 | Phone-fold read-back at low level | `film-editor` | 2027-05-12 |
+| Place mixdown; E3 stays at 340 | `film-editor` | 2027-05-12 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| `film-editor` | Place mixdown; E3 stays at 340 | 2027-05-12 |
 | `quality-reviewer` | Read back against notHeard | 2027-05-12 |

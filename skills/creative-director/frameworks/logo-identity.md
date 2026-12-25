@@ -6,7 +6,7 @@ Verified: 2026-12-06
 
 Use it when judging a logo or the system around it. The logo craft
 (routes, drawing, tests, files, minimum sizes) is owned by the Brand
-Identity Designer: see Brand Identity Designer
+Identity Designer: see its pack
 (`skills/logo-designer/SKILL.md`). Skip it
 for campaign lock-ups that borrow an existing logo.
 

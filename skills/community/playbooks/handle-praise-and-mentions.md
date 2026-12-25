@@ -92,7 +92,7 @@ time, and it is the sample the Arabic Editor reads once.
 - Plain praise: one specific line. Not an emoji and not a code.
 - A story mention with a good photo: ask permission, then reshare to
   stories. Not a feed repost.
-- A creator's gifted post: pass to the social manager. Not a reply as
-  the brand.
+- A creator's gifted post: log it for your calendar. Not a reply
+  as the brand.
 - A famous account tags us: no reply, Account Manager. Not a
   "thank you!".

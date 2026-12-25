@@ -12,10 +12,10 @@ planned silence.
 1. List what the sound carries: each claim, number, price, name, the
    call to action. Done when the list is complete.
 2. Tick each to a visible carrier (a caption, a title, an unmistakable
-   picture). Done when 100 per cent are ticked; the rest go to the
-   `film-editor`. Do not edit captions yourself.
+   picture). Done when 100 per cent are ticked; the rest go to your
+   edit pass. Do not edit captions in the sound pass.
 3. Check the first two seconds: is a hook visible without sound? Done
-   when yes, or the editor is asked.
+   when yes, or it is an edit item.
 4. Check each beat that depends on sound alone (a joke, a sting): it
    needs a visual carrier or is cut.
 5. Decide silence: one hold of 1 to 2 s of near silence after a serious

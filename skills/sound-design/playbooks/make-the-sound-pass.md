@@ -18,7 +18,7 @@ models, seeds and `accept` rows); `creative-brief`; `brand-guidelines`;
    the sound must do work (the hook, the turn, the end).
 2. Make the muted version of the plan: list what the sound carries
    (claims, numbers, names, the call to action). Done when each has a
-   visible carrier or is sent back to the film editor
+   visible carrier or goes back to your edit pass
    ([sound off and silence](sound-off-and-silence.md)).
 3. List every audio asset and its right: voice, effects, music. Done
    when each has a rights row
@@ -43,8 +43,8 @@ models, seeds and `accept` rows); `creative-brief`; `brand-guidelines`;
    ([phone playback](../frameworks/phone-playback.md)) and write what
    was not checked ([final listen](final-listen.md)).
 10. Name and reference the stems ([stems](stems-and-hand-off.md));
-    run the [pre-hand-off check](../checklists/pre-handoff.md); hand to
-    the `film-editor`.
+    run the [pre-hand-off check](../checklists/pre-handoff.md); take it into
+    your edit pass.
 
 ## When a sound budget is stated: price the lines, hold a reserve
 
@@ -124,15 +124,15 @@ the Creative Director. Tell the client what changes and what is kept.
 ## Decision points
 
 - A line overruns its slot by more than 4 per cent: ask the copywriter
-  for a shorter line or the editor for 3 to 6 frames; do not push speed.
+  for a shorter line or find 3 to 6 frames in the edit; do not push speed.
 - Music cannot sit on the grid without moving a cut by more than 3
-  frames: ask the editor or take another track.
+  frames: move it in the edit or change track.
 - A needed asset is missing or fails its `accept` rows: report to the
   `generation-specialist` with the fault name; ask for no paid request
   yourself.
 - A voice or music item has no right on record: stop; ask the Director.
-- The picture has a gap sound would paper over (a bad join): say so to
-  the editor; do not hide it with a riser.
+- The picture has a gap sound would paper over (a bad join): mend it in
+  the edit; do not hide it with a riser.
 - The picture changes after hand-over: take the new `rough-cut`, list
   every shot whose in or out moved, and re-place only the lines,
   effects and music marks inside them. Re-fit the music tail, re-run

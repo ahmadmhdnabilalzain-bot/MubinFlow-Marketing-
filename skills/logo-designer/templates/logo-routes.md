@@ -47,11 +47,11 @@ the client to choose from.
 |------|-------|-----|
 - One row per open item; Owner is an agent id or a named person with
   a role; Due is YYYY-MM-DD
+- Your own cards and stamp, once the client confirms, are a row here
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
 | `creative-director` | What they do next | YYYY-MM-DD |
 | `graphic-designer` | What they do next | YYYY-MM-DD |
-| `logo-designer` | What they do next | YYYY-MM-DD |
 ```
