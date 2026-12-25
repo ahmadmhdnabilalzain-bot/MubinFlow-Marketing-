@@ -80,7 +80,7 @@ built yet.
 - Live proof: our own reader on one public test profile, report
   filed in `docs/verification/gu-profile-study.txt`; the reading
   model is the one the filed bake-off chose
-  (`docs/verification/social-study-bakeoff.md`).
+  ((removed record)).
 
 ### gu-story-reuse (about 2 h) closes SOC-21
 

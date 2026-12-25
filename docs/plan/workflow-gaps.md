@@ -140,8 +140,9 @@ All journeys: 22 open, 104 proven.
   - code:
     packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
     at
-  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
-  - live: docs/verification/w-briefs-logo-identity.txt
+  - test: tools/owner-terms-gate.test.mjs:gateClientText returns a clean
+    text
+  - live: docs/verification/w-z-journeys.txt
 - **LOGO-04** read-back and the client's confirm: proven, unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
   - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
@@ -377,8 +378,9 @@ All journeys: 22 open, 104 proven.
   - code:
     packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
     at
-  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
-  - live: docs/verification/w-briefs-search-optimisation.txt
+  - test: tools/owner-terms-gate.test.mjs:gateClientText returns a clean
+    text
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-04** read-back and the client's confirm: proven, unit w-j-readback
   - code: packages/worker-service/src/search-order.ts:clientStep
   - test: packages/worker-service/tests/search-order.test.ts:stops at the

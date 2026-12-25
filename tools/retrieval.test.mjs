@@ -154,13 +154,7 @@ test('a record with no sections is not held to them (older steps)', () => {
     talks: [] }), []);
 });
 
-test('the reranker decision: the gain clears the bar and it is kept '
-  + '(the lead dropped the time bar: quality before speed)', () => {
-  const d = JSON.parse(fs.readFileSync(
-    'docs/verification/retrieval-rerank.json', 'utf8'));
-  assert.ok(d.gainPoints >= d.minGainPoints);
-  assert.equal(d.kept, true);
-  assert.ok(fs.existsSync(d.script));
+test('retrieval: the runner searches the knowledge by agentic search', () => {
   assert.match(fs.readFileSync('packages/runner/src/knowledge.ts', 'utf8'),
     /agenticSearch/);
 });

@@ -22,7 +22,7 @@ const CONCEPT = ["client-message", "page-layout", "colour-type"];
 
 /** The limits of one chat turn. `maxCostMicros` is what a turn is
  * expected to cost on Sonnet, never a limit (LEDGER 4ui): the measured
- * cold opening is USD 0.47 to 0.59 (docs/verification/w-briefs-*). The
+ * cold opening is USD 0.47 to 0.59 (filed trial runs). The
  * speaker runs on Opus and is held to twice this (model-cost.ts); a
  * call over its figure is flagged, not stopped. */
 export const CHAT_LIMITS = { maxTurns: 12, maxSeconds: 240,

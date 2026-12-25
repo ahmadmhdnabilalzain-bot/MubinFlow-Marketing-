@@ -14,7 +14,7 @@
       "output": "org/acceptance/runs/w-study-tests.txt"
     }
   ],
-  "live": "docs/verification/social-study-bakeoff.md",
+  "live": "docs/verification/social-study/probe/access-evidence.txt",
   "visual": false,
   "review": "lead 2026-12-20: re-ran checks, read diff; merged",
   "gaps": [],

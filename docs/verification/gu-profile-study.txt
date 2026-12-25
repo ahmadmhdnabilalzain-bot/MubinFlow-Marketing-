@@ -9,7 +9,7 @@ reader, and `buildProfileReport` (ig-study) writes the report. The
 reading model steps are the recorded stand-ins (4sm); the file
 measures are real ffmpeg. ScrapeCreators is not called and not named
 in the code (4uo). The reading model for the full report is the one the
-bake-off chose (`social-study-bakeoff.md`: Gemini watches, Sonnet
+bake-off chose ((removed record): Gemini watches, Sonnet
 writes); this unit builds the order step and the report around it.
 
 Command (the harness is a scratch script; the code paths are the
