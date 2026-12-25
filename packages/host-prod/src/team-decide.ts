@@ -18,7 +18,7 @@ import { openTeamTalk, runTeamTalks } from "./team-talk";
 
 export type DecideDeps = { records: ServiceRecords; at: string;
   /** null: no seat may be asked now, so nothing is decided. */
-  seat: (client: string) => Promise<Seat | null>;
+  seat: (client: string, order?: string) => Promise<Seat | null>;
   retry: (client: string, job: string) => boolean;
   host: Parameters<typeof queueClientMessage>[0]["host"];
   /** The client's talks between agents (delivery waits for them). */
@@ -109,7 +109,7 @@ export async function carryOut(d: DecideDeps, key: string, m: QueueSource,
 async function one(d: DecideDeps, key: string, m: QueueSource) {
   const had = await d.records.get<Done>(TEAM_WORK, key);
   if (had?.of === m.at) return null;
-  const ask = await d.seat(m.client);
+  const ask = await d.seat(m.client, m.order);
   if (!ask) return null;
   const canRetry = m.kind === "launch-stuck" && !had?.retried
     && m.order !== undefined;
