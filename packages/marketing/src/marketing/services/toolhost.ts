@@ -21,8 +21,9 @@ import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
 import {
-  marketingToolConsult, marketingToolConsultAnswer,
+  marketingToolConsult, marketingToolConsultAnswer, marketingToolTalkClose,
 } from "./toolhost-consult";
+import { marketingTalkGate } from "./talks";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
@@ -85,6 +86,7 @@ const TOOLS: Record<MarketingToolName,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   consult: marketingToolConsult,
   consult_answer: marketingToolConsultAnswer,
+  talk_close: marketingToolTalkClose,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
   media_make: marketingToolMake, film_finish: marketingToolFinish,
@@ -126,6 +128,13 @@ function holdsCard(v: unknown, depth = 0): boolean {
   return false;
 }
 
+/** The calls that end a task's work: a talk that waits stops them. */
+const ENDS = ["artifact_submit", "signoff_decide", "review_record",
+  "release_request", "meeting_close"];
+const ends = (tool: string, input: unknown) => ENDS.includes(tool)
+  || (tool === "task_update"
+    && (input as { status?: string }).status === "done");
+
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   Promise<MarketingToolAnswer> {
   if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
@@ -156,6 +165,9 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
         tool === "artifact_submit" ? MARKETING_DOC_ISSUES : undefined)}`,
     "invalid-input");
   }
+  const held = ends(tool, p.data)
+    ? await marketingTalkGate(env.ports.store, env.run.task) : null;
+  if (held !== null) return marketingToolNo("not-ready", held);
   const a = await TOOLS[tool](env, p.data as never);
   return marketingBounded(env, a, key, asked?.cursor);
 }

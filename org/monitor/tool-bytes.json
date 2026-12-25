@@ -1,11 +1,12 @@
 {
-"date": "2026-12-24",
+"date": "2026-12-25",
 "makerCeiling": 56000,
 "otherCeiling": 33000,
 "columns": ["agent", "step", "bytes", "pairs", "first artifact"],
 "rows": [
 ["account-manager","start",53192,5,"agency-recommendation"],
-["account-manager","start",41684,3,"work-request"],
+["account-manager","start",41684,2,"work-request"],
+["account-manager","start",42351,1,"escalation"],
 ["arabic-editor","start",35284,2,"arabic-brand-sheet"],
 ["business-kit-designer","start",35284,1,"business-kit"],
 ["client-onboarding","start",47527,3,"client-brief"],

@@ -72,6 +72,10 @@ describe("consult: the refusals", () => {
       const t = await r.ports.store.get(CLIENT, "task", h.task.id);
       if (t.ok) await r.ports.store.replace(CLIENT, "task",
         { ...t.record, state: "running" }, t.version);
+      // the next question waits for the asker's confirmation
+      const s = await h.host.call("talk_close", { client: CLIENT,
+        talk: a.output.consult, settled: true, words: "Done." });
+      expect(ask(s).ok, ask(s).message).toBe(true);
     }
     const fourth = await consult(h);
     expect(fourth.ok).toBe(false);

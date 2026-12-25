@@ -11,19 +11,26 @@
   "tools": "step record not done and order not delivered while a talk is open"
  },
  "channels": [
-  {"id": "consult", "road": "app", "gate": "app", "built": false,
+  {"id": "consult", "road": "app", "gate": "app", "built": true,
    "opener": "the asking agent", "answerer": "the colleague named",
    "confirm": "the asker: settled (what it now does) or asks again",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-consult.ts",
-    "packages/marketing/src/marketing/services/orchestrator-consult.ts"
-   ]},
-  {"id": "escalation", "road": "app", "gate": "app", "built": false,
+    "packages/marketing/src/marketing/services/orchestrator-consult.ts",
+    "packages/marketing/src/marketing/services/talks.ts"
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/toolhost-consult.ts",
+    "name": "marketingToolTalkClose"
+   }},
+  {"id": "escalation", "road": "app", "gate": "app", "built": true,
    "opener": "the agent that escalates", "answerer": "the agent asked",
    "confirm": "the raiser: settled or what is still open",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-misc.ts"
-   ]},
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/toolhost-consult.ts",
+    "name": "marketingToolTalkClose"
+   }},
   {"id": "hand-over", "road": "app", "gate": "app", "built": false,
    "opener": "the receiver of a version", "answerer": "the maker of it",
    "confirm": "the receiver: received and usable, or a question back",

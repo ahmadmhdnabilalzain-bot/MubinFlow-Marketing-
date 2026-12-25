@@ -4,16 +4,23 @@
 import {
   MARKETING_CONSULT_LIMITS, MarketingAgentId, MarketingArtifactId,
   type MarketingConsult, type MarketingConsultAnswerInput,
-  type MarketingConsultInput, type MarketingRef, type MarketingTask,
+  type MarketingConsultInput, type MarketingRef, type MarketingTalkCloseInput,
+  type MarketingTask,
 } from "@payroll/contract";
+import {
+  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkOpen, marketingTalkRule, type MarketingTalk,
+  type MarketingTalkMove,
+} from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
 import { marketingBriefFieldIn } from "./toolhost-misc";
 import {
-  marketingConsultTodo, marketingResumedTodo, marketingTaskId,
+  marketingConsultTodo, marketingTaskId,
 } from "./orchestrator-todo";
+import { marketingTalkFollow } from "./talks";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -69,12 +76,14 @@ async function open(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
   now: string): Step {
   const { run } = env;
   const mine = await tx.list(run.client, "consult",
-    (c) => c.askerTask === run.task.id);
+    (c) => c.askerTask === run.task.id && (c.channel ?? "consult")
+      === "consult");
   const t = await tx.get(run.client, "task", run.task.id);
   if (!mine.ok || !t.ok) return marketingRefuse("store-failed", "no task");
-  if (mine.records.some((c) => c.record.state === "open")) {
-    return stop("you have a consult open on this task: wait for its "
-      + "answer");
+  if (mine.records.some((c) => c.record.state !== "confirmed"
+    && c.record.turns !== undefined)) {
+    return stop("you have a consult open on this task: confirm it with "
+      + "`talk_close`, or wait for its answer");
   }
   if (mine.records.length >= L.perTask) {
     return stop(`at most ${L.perTask} consults on one task`);
@@ -99,11 +108,12 @@ async function make(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
   const { run } = env;
   const to = i.to as MarketingTask["agent"];
   const { jobRef, ref } = refOf(i.ref);
-  const rec: MarketingConsult = { id, client: run.client, asker: run.agent,
-    to, askerTask: run.task.id, consultTask: taskIdOf(run.client, id), n,
-    question: i.question, ...(i.options ? { options: i.options } : {}),
-    ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}),
-    state: "open", askedAt: now };
+  const rec: MarketingConsult = { ...marketingTalkOpen({ id,
+    client: run.client, channel: "consult", opener: run.agent, to,
+    question: i.question, askerTask: run.task.id,
+    consultTask: taskIdOf(run.client, id), n }, now),
+  ...(i.options ? { options: i.options } : {}),
+  ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}) };
   const task: MarketingTask = { id: rec.consultTask, client: run.client,
     agent: to, artifact: "consult", step: "start", version: 1, key: id,
     todo: marketingConsultTodo(run.agent, id, i.question, i.options),
@@ -150,64 +160,75 @@ async function logMove(env: MarketingToolEnv, id: string,
     [id, env.run.task.id], `consult-${id}-${env.run.task.id}`);
 }
 
-async function close(tx: Tx, env: MarketingToolEnv,
-  i: MarketingConsultAnswerInput, now: string): Step {
+/** One move on a talk: read it, apply the rule, make the next tasks. */
+async function move(tx: Tx, env: MarketingToolEnv, id: string, now: string,
+  rule: (t: MarketingTalk) => MarketingTalkMove, more: (t: MarketingTalk) =>
+  Partial<MarketingTalk> = () => ({})): Step {
   const { run } = env;
-  const c = await tx.get(run.client, "consult", i.consult);
-  if (!c.ok) return marketingRefuse("no-such-document", "no such consult");
+  const c = await tx.get(run.client, "consult", id);
+  if (!c.ok) return marketingRefuse("no-such-document", "no such talk");
   const r = c.record;
-  if (r.to !== run.agent || r.consultTask !== run.task.id) {
-    return marketingRefuse("not-your-task", "not the colleague asked");
+  const here = r.asker === run.agent ? r.askerTask === run.task.id
+    : (r.to === run.agent || r.ruler === run.agent)
+      && r.consultTask === run.task.id;
+  if (!here) {
+    return marketingRefuse("not-your-task", "not a talk of yours on this "
+      + "task");
   }
-  if (r.state === "answered") {
-    return marketingRefuse("already-decided", "already answered");
-  }
-  if (i.choice !== undefined && (r.options?.length ?? 0) <= i.choice) {
-    return marketingRefuse("bad-input", "choice is not one of the options");
-  }
-  const w = await tx.replace(run.client, "consult", { ...r, state:
-    "answered", answer: i.answer, answeredAt: now,
-  ...(i.choice === undefined ? {} : { choice: i.choice }) }, c.version);
-  if (!w.ok) return marketingRefuse("store-failed", w.message);
-  return resume(tx, env, r, i);
+  const m = rule(r);
+  if (!m.ok) return marketingRefuse("already-decided", `${m.why} (already)`);
+  const next = { ...m.talk, ...more(m.talk) };
+  const bad = await marketingTalkFollow(tx, next, c.version, { now,
+    period: run.task.period,
+    ...(run.task.artifact === "consult"
+      || run.task.artifact === "escalation" ? { moved: run.task.id } : {}) });
+  return bad ?? marketingOk({ talk: r.id, state: next.state,
+    asker: r.asker });
 }
 
-async function resume(tx: Tx, env: MarketingToolEnv, r: MarketingConsult,
-  i: MarketingConsultAnswerInput): Step {
-  const { run } = env;
-  const mine = await tx.get(run.client, "task", run.task.id);
-  const asker = await tx.get(run.client, "task", r.askerTask);
-  if (!mine.ok) return marketingRefuse("store-failed", "no task");
-  const m = await tx.replace(run.client, "task",
-    { ...mine.record, state: "done" }, mine.version);
-  if (!m.ok) return marketingRefuse("store-failed", m.message);
-  if (asker.ok && asker.record.state === "blocked"
-    && asker.record.blockedReason === "consult") {
-    const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
-      = asker.record;
-    const pick = i.choice === undefined ? undefined : r.options?.[i.choice];
-    const q = await tx.replace(run.client, "task", { ...rest, state:
-      "queued", todo: marketingResumedTodo(rest.todo, r.to, r.question,
-        i.answer, pick) }, asker.version);
-    if (!q.ok) return marketingRefuse("store-failed", q.message);
-  }
-  return marketingOk({ consult: r.id, answered: true, asker: r.asker });
-}
-
-/** `consult_answer`: only the colleague asked, on the consult's task. */
-export async function marketingToolConsultAnswer(env: MarketingToolEnv,
-  i: MarketingConsultAnswerInput): Promise<MarketingToolAnswer> {
+async function moved(env: MarketingToolEnv, id: string,
+  apply: (tx: Tx, now: string) => Step): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
-  if (i.client !== run.client) {
-    return marketingToolNo("other-client", "not the task's client");
-  }
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("store-failed", "no clock");
   const r = await ports.store.transaction(run.client,
-    (tx) => close(tx, env, i, now.instant));
+    (tx) => apply(tx, now.instant));
   if (!r.ok) return refusal(r.code, r.message);
-  await logMove(env, i.consult, run.agent);
+  await logMove(env, id, run.agent);
   const t = await ports.store.get(run.client, "task", run.task.id);
   if (t.ok) await marketingEffortBook(env, t.record);
   return marketingOk({ output: r });
+}
+
+/** `consult_answer`: the colleague asked (or the ruler), on the talk's
+ * task. */
+export async function marketingToolConsultAnswer(env: MarketingToolEnv,
+  i: MarketingConsultAnswerInput): Promise<MarketingToolAnswer> {
+  const { run } = env;
+  if (i.client !== run.client) {
+    return marketingToolNo("other-client", "not the task's client");
+  }
+  return moved(env, i.consult, async (tx, now) => {
+    const got = await tx.get(run.client, "consult", i.consult);
+    if (got.ok && i.choice !== undefined
+      && (got.record.options?.length ?? 0) <= i.choice) {
+      return marketingRefuse("bad-input", "choice is not one of the options");
+    }
+    return move(tx, env, i.consult, now, (t) => t.ruler === run.agent
+      ? marketingTalkRule(t, run.agent, i.answer, now)
+      : marketingTalkAnswer(t, run.agent, i.answer, now),
+    () => (i.choice === undefined ? {} : { choice: i.choice }));
+  });
+}
+
+/** `talk_close`: settled, or asked again. */
+export async function marketingToolTalkClose(env: MarketingToolEnv,
+  i: MarketingTalkCloseInput): Promise<MarketingToolAnswer> {
+  const { run } = env;
+  if (i.client !== run.client) {
+    return marketingToolNo("other-client", "not the task's client");
+  }
+  return moved(env, i.talk, (tx, now) => move(tx, env, i.talk, now, (t) =>
+    i.settled ? marketingTalkConfirm(t, run.agent, i.words, now)
+      : marketingTalkAgain(t, run.agent, i.words, now)));
 }

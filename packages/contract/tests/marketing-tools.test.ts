@@ -45,7 +45,8 @@ describe("MARKETING_TOOLS", () => {
       "reply_send", "review_record", "signoff_decide", "site_check",
       "site_look", "site_speed", "site_survey", "site_workspace",
       "social_report", "spend_watch",
-      "targets_project", "task_update", "web_capture", "web_read"]);
+      "talk_close", "targets_project", "task_update", "web_capture",
+      "web_read"]);
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);

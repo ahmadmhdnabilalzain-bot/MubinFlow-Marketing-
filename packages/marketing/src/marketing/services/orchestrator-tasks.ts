@@ -102,10 +102,13 @@ export async function marketingEnsureTask(store: MarketingStore,
         (x) => x.task === id);
       if (!runs.ok) return marketingRefuse("store-failed", runs.message);
       const back = await tx.list(client, "consult", (c) =>
-        c.askerTask === id && c.state === "answered");
-      // A run that ended in a consult is no failed try: each answered
-      // consult gives the task its next run.
-      const given = back.ok ? back.records.length : 0;
+        c.askerTask === id);
+      // A run that ended in a consult is no failed try: each answer of a
+      // talk gives the task its next run.
+      const given = back.ok ? back.records.reduce((n, { record: c }) => n
+        + (c.turns ? c.turns.filter((x) => x.kind === "answer"
+          || x.kind === "ruling").length
+          : c.state === "answered" ? 1 : 0), 0) : 0;
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }

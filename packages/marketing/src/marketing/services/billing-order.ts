@@ -3,6 +3,7 @@
 // new order as a second charge, and the check of revision feedback.
 // Every free check runs before a card is touched. No money logic is
 // here: sums and rules come from the engine.
+import { marketingTalkHold } from "./talks";
 import {
   MARKETING_REVISION_ROUNDS, MarketingServiceOrder,
   type MarketingServiceChange,
@@ -374,6 +375,10 @@ export async function marketingOrderMove(e: Env, input: unknown):
       `an order that is ${held.record.state} cannot go to ${i.to}`);
   }
   if (i.to === "delivered" || i.to === "closed") {
+    const talks = await marketingTalkHold(e.ports.store, i.client);
+    if (talks !== null) {
+      return marketingBillingRefuse("order-not-open", talks);
+    }
     const read = await marketingDeliveryReadsPaid(e.ports.store,
       held.record);
     if (!read.ok) return marketingBillingRefuse(read.code, read.message);

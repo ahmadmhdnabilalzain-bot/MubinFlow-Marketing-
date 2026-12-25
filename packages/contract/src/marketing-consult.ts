@@ -45,8 +45,38 @@ export const MarketingConsultAnswerInput = z.strictObject({
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
 
-/** The record of a consult, kept from the question to the answer.
- * Key: its id. */
+/** `talk_close`: the opener (or, after a ruling, either side) says
+ * whether the matter is settled. `words`: what it now does, or what is
+ * still open. */
+export const MarketingTalkCloseInput = z.strictObject({
+  client,
+  talk: text(1, 120),
+  settled: z.boolean(),
+  words: text(1, L.answer),
+});
+export type MarketingTalkCloseInput =
+  z.infer<typeof MarketingTalkCloseInput>;
+
+/** The channels on which the app holds talks between agents. */
+export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
+  "hand-over", "review-point", "override", "return",
+  "meeting-decisions", "meeting-action"] as const;
+export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
+/** After this many answers not confirmed, the talk goes up. */
+export const MARKETING_TALK_ROUNDS = 3;
+
+const Turn = z.strictObject({
+  by: MarketingAgentId,
+  kind: z.enum(["ask", "answer", "again", "confirm", "ruling"]),
+  text: text(1, L.answer),
+  at: Timestamp,
+});
+export type MarketingTalkTurn = z.infer<typeof Turn>;
+
+/** The record of a talk between two agents, from the question to the
+ * opener's confirmation. `asker` opened it; only the asker confirms.
+ * A record without `turns` is from before: it blocks nothing. Key: its
+ * id. */
 export const MarketingConsult = z.strictObject({
   id: boundedText(1, 120, "id"),
   client: MarketingClientId,
@@ -61,16 +91,22 @@ export const MarketingConsult = z.strictObject({
   ref: MarketingRef.optional(),
   /** The job the colleague's task is booked under, as text. */
   jobRef: boundedText(1, 120, "id").optional(),
-  state: z.enum(["open", "answered"]),
+  state: z.enum(["open", "answered", "confirmed"]),
+  channel: z.enum(MARKETING_TALK_CHANNELS).optional(),
+  turns: z.array(Turn).optional(),
+  /** The manager the talk went up to; its ruling cannot be refused. */
+  ruler: MarketingAgentId.optional(),
   answer: text(1, L.answer).optional(),
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
 }).superRefine((c, ctx) => {
-  const done = c.state === "answered";
-  if (done !== (c.answer !== undefined && c.answeredAt !== undefined)) {
+  const done = c.state !== "open";
+  const has = c.answer !== undefined && c.answeredAt !== undefined;
+  // a talk reopened by the opener keeps the answer it did not take
+  if (done ? !has : has && c.turns === undefined) {
     ctx.addIssue({ code: "custom", path: ["answer"],
-      message: "an answered consult holds its answer and its time" });
+      message: "an answered talk holds its answer and its time" });
   }
   if (c.choice !== undefined && (c.options === undefined
     || c.choice >= c.options.length)) {
