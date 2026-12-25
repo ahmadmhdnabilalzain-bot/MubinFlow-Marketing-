@@ -23,7 +23,9 @@ describe("a content order that asks for a dialect", () => {
         service: "organic-social", status: "open", scenario: null,
         turns: [], benchmarks: [], brief: {}, briefVersion: 0, uploads: [],
         study: null, ready: false, startedAt: at, floor: { language: {
-          value: "Arabic, in Emirati dialect", at } } }));
+          value: "Arabic, in Emirati dialect", at },
+          // a logo on file, so only the dialect is held (4lu)
+          logoFiles: { value: "We have our logo", at } } }));
     expect(made.ok).toBe(true);
     const r = await w.w.flow.payState(CLIENT, c.order.id);
     expect(r).toMatchObject({ ok: false, code: "dialect-held" });
