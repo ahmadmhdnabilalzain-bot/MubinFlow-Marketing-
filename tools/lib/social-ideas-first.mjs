@@ -137,7 +137,7 @@ async function closed(talks, id, save) {
 // the buyer's seat (the creative director) and the writer talk until the
 // buyer takes one; after three rounds the manager above both rules
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
-  let { ideas: offered, a = null } = work;
+  let { ideas: offered, a = null, left } = work;
   const renew = async (ruled) => {
     let next = await more(`\n${ruled}The buyer took none of these (${a?.why
       ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
@@ -145,17 +145,29 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     // after a ruling an idea already refused is no new one
     const refused = new Set(offered.map((x) => x.line));
     if (ruled) next = next.filter((x) => !refused.has(x.line));
-    if (!next.length) return;
-    offered = next;
-    // the buyer's word was on the ideas before these
-    if (ruled) a = null;
+    if (next.length) offered = next;
+  };
+  // new ideas carry a ruling out only when the buyer takes one of them
+  const ruledOn = async (order) => {
+    const was = offered;
+    let taken = false;
+    try {
+      await renew(`The ruling, obey it: ${order}\n`);
+      if (offered === was) return;
+      const said = await pick(offered);
+      taken = pickOf(said, offered.length) > 0;
+      if (taken) [a, left] = [said, undefined];
+      else left = `the buyer took none of the new ideas: ${said.why}`;
+    } finally {
+      if (!taken) offered = was;
+    }
   };
   const talk = await settle(talks, {
     id, channel: 'stranger-buyer',
     opener: 'creative-director', answerer: 'copywriter',
     event: 'answerer', about: 'Ideas were handed to the buyer.',
     answer: JSON.stringify(work.first), save,
-    work: () => ({ ...work, ideas: offered, a }),
+    work: () => ({ ...work, ideas: offered, a, ...(left ? { left } : {}) }),
     read: async () => {
       a = await pick(offered);
       const n = pickOf(a, offered.length);
@@ -165,26 +177,16 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
       await renew('');
       return JSON.stringify(offered);
     },
-    // a ruling is met by new ideas the buyer is then asked about, or not
-    act: onNewWork(() => offered, (order) => renew(`The ruling, obey it: ${
-      order}\n`)),
+    act: onNewWork(() => offered, ruledOn),
     ...bossTalk(say) });
+  // a talk still held is what stops the run; this only reports it
   if (unsettled(talk)) {
     throw new Error(`talk ${id}: the buyer's ruling is not met or not `
-      + 'confirmed; no line is handed on');
+      + `confirmed; no line is handed on${left ? `: ${left}` : ''}`);
   }
   const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
   // a run taken up at the ruling has no pick yet: the buyer is asked
-  a ??= await pick(offered);
-  if (talk.stands === false && !(pickOf(a, offered.length) > 0)) {
-    // the buyer's no is kept, so a later run buys nothing to hear it again
-    const i = talks.findIndex((t) => t.id === id);
-    talks[i] = { ...talks[i], work: { ...work, ideas: offered, a } };
-    await save?.();
-    throw new Error(`talk ${id}: after the ruling the buyer took none of `
-      + 'the new ideas; no line is handed on');
-  }
-  return { ideas: offered, a, ruling };
+  return { ideas: offered, a: a ?? await pick(offered), ruling };
 }
 
 /** `choose({ brief, request, passed, taken, kind, opening, used, wanted,

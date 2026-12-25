@@ -111,6 +111,7 @@ const choice = (onRuling, onNew = 1) => {
   w.run = () => ideaChooser(ask)({ brief: { positioning: P }, piece: 'p1',
     door: (_s, _r, fn) => fn(), ...talks() });
   w.ruled = () => w.tasks.filter((t) => t.includes(RULING)).length;
+  w.talks = () => talks().talks;
   return w;
 };
 
@@ -179,10 +180,17 @@ for (const [name, again] of [
   });
 }
 
-test('ideas: new ones the buyer takes none of go to no writer', async () => {
-  const w = choice(ideas('ruled'), 0);
-  await assert.rejects(w.run(), /ruling/);
-  const [asked, picked] = [w.tasks.length, w.picks];
-  await assert.rejects(w.run(), /ruling/);
-  assert.deepEqual([w.tasks.length, w.picks], [asked, picked]);
-});
+test('ideas: new ones the buyer takes none of: held, not acted',
+  async () => {
+    const w = choice(ideas('ruled'), 0);
+    await assert.rejects(w.run(), /ruling/);
+    const [talk] = w.talks();
+    assert.equal(talk.acted, undefined);
+    assert.equal(talkProblems([talk]).length, 1);
+    assert.match(talk.work.left, /it names the hour/);
+    // a second run has the second try, and there is no third
+    await assert.rejects(w.run(), /ruling/);
+    const bought = [w.tasks.length, w.picks];
+    await assert.rejects(w.run(), /ruling/);
+    assert.deepEqual([w.tasks.length, w.picks], bought);
+  });
