@@ -183,9 +183,11 @@ export async function confirmBrief(w: World, client: string, job: string) {
     body: f["body"] } as never);
 }
 
-/** The search client's own form: the till asks for it (5dp). */
+/** The search client's own form: the till asks for it (5dp). It takes a
+ * public address only; the walk's audit reads the chat's local one. */
 export async function fillSearchForm(w: World, client: string,
-  order: string, site: string) {
+  order: string) {
+  const site = "https://demo-bakery.example/";
   const r = await writeSearchForm(pgRecords(w.db, w.h.time.iso), client,
     order, { site, sector: "food", areas: ["dubai"], goals: ["calls"],
       languages: ["en", "ar"] });
@@ -201,15 +203,31 @@ async function listInHand(w: World, client: string, id: string) {
 }
 
 /** The stand-in client's answers to every line its order asks for, where
- * the journey has held no chat of its own for it (LEDGER 5dp). */
+ * the journey's chat has not had the client's yes (LEDGER 5dp). What the
+ * chat already holds for this order stays as it was said. */
 export async function answerList(w: World, client: string, id: string) {
   const o = (await w.s.book.order(client, id))!;
   const store = w.h.ports.store;
   for (const service of o.service ? [o.service] : o.orderedServices ?? []) {
-    const had = await store.get(client, "intake-chat",
-      marketingChatKey(client, service as "website"));
-    if (had.ok && had.record.order === id) continue;
+    const key = marketingChatKey(client, service as "website");
+    const had = await store.get(client, "intake-chat", key);
+    const mine = had.ok && had.record.order === id ? had.record : undefined;
+    if (mine?.confirmedAt) continue;
     await giveList(store, client, id, service);
+    if (!mine) continue;
+    const now = await store.get(client, "intake-chat", key);
+    if (!now.ok) throw new Error(now.message);
+    const kept = await store.replace(client, "intake-chat", { ...now.record,
+      ...mine, confirmedAt: now.record.confirmedAt,
+      deliverables: now.record.deliverables,
+      assetsMissing: now.record.assetsMissing,
+      directionPicked: now.record.directionPicked,
+      // what sign-up prefilled, the client has now confirmed
+      prefilled: now.record.prefilled,
+      floor: { ...now.record.floor, ...Object.fromEntries(
+        Object.entries(mine.floor).map(([f, v]) =>
+          [f, { said: "0", ...now.record.floor[f], ...v }])) } }, now.version);
+    if (!kept.ok) throw new Error(kept.message);
   }
 }
 
