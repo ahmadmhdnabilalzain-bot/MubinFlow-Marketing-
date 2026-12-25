@@ -76,3 +76,19 @@ ok 1 - the signer is asked, and its words are the confirmation
 ok 2 - with no seat to ask, the talk stays open for its closing
 # pass 2
 # fail 0
+
+Assigned reds: voice cast, music guard, floor rules (stand-ins only).
+ok 1 - the voice seat casts from the allowed rows with a reason
+ok 2 - a run with a score is refused, and nothing is bought
+ok 3 - the door opens once the plan is set as in place
+ok 4 - the live ports hand the setting to the finish
+ok 5 - the live finish ports keep the door shut until the plan is on
+ok 6 - a client who wants no music gets none, plan in place or not
+ok 7 - a client who asked for music still reaches the door
+ok 8 - 4mt: a judge that says "re-skin" sends a perfect page back
+ok 9 - 4mt: the free layout check sends a colour-swapped floor site back at no cost, and lets an original layout on
+ok 10 - 4mt: the floor gate runs the layout check before any paid call, and every maker is told never to re-skin
+ok 11 - 4mw: ours must beat the best floor site by the margin on aesthetics, usability and originality
+ok 12 - 4mw: the margin lives in one file and makers are told to exceed the floor
+# pass 12
+# fail 0

@@ -72,5 +72,11 @@
   "line": "talks: [], returns: 0, decidedBy: null,",
   "reason":
    "a new record, appended; the council talks are kept in its run"
+ },
+ {
+  "file": "tools/lib/talk-seats.mjs",
+  "line": "again: mend, ...up, act: mend, save, spent });",
+  "reason":
+   "mend() files a code fact as an event; the words are the maker's own"
  }
 ]
