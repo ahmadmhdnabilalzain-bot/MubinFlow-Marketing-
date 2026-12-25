@@ -1,6 +1,7 @@
 // A client with no host (LEDGER 4qt): we never host, so the site goes
 // out as a zip, the order closes on our side, a follow-up "no host
 // yet" is raised, and our own client record holds the whole history.
+import { passRound } from "./adjust-kit";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import {
@@ -11,7 +12,7 @@ import { filedArabic } from "../../../../org/client-arabic/lines";
 import { describe, expect, it } from "vitest";
 import {
   marketingAskAdjustment, marketingClientRecord, marketingDeliverZip,
-  marketingDoneAdjustment, marketingFollowUpTick,
+  marketingFollowUpTick,
   marketingHostingAnswered, marketingLogEvent, marketingRecordHosting,
 } from "../../src/marketing";
 import {
@@ -207,7 +208,8 @@ describe("4qt: our own client record", () => {
     await ready(w, async () => {
       await marketingAskAdjustment(w.env, client, { client: C,
         jobNumber: w.job, request: "Make the phone number bigger" });
-      await marketingDoneAdjustment(w.env, agent, { client: C,
+      await passRound(w.env,
+      { client: C,
         jobNumber: w.job, round: 1 }, "Phone number set larger");
     });
     await none(w);
