@@ -145,6 +145,16 @@ export function intakeRecordOf(order, at) {
     notesData: clean(notesOf(order)), submittedAt: at };
 }
 
+/** What a signer or reviewer is told of its own open points, to close
+ * in its own words. */
+export function ownOf(envelope, by) {
+  const own = (envelope.ledger ?? [])
+    .filter((p) => p.state === 'open' && p.by === by)
+    .map((p) => `${p.id}: ${p.text}`);
+  return own.length === 0 ? undefined : { openItems: [], back: {
+    status: envelope.status, by: [], notes: [], own } };
+}
+
 /** What the maker of a returned document is told (as the orchestrator
  * tells it): its status, who may have returned it, the reviewers'
  * words and every open blocking point; the open items, as data. */

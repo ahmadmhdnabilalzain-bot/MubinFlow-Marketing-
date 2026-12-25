@@ -41,7 +41,8 @@ function judgeOf(table: Table, seen: { names: string[]; task: string }[] = [],
       if (who !== "ours") reskin[f.name[0] as string] = { yes: false };
     }
     out["reskin"] = reskin;
-    return { text: JSON.stringify(out), costUsd: 0.25,
+    return { text: JSON.stringify({ ...out,
+        words: "B is flatter." }), costUsd: 0.25,
       model: "gemini-test" };
   };
 }
@@ -116,6 +117,19 @@ describe("ours noticeably above the best floor site (LEDGER 4mw)", () => {
     const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(2) }),
       { round: 3 });
     expect(v.outcome).toBe("held");
+  });
+  it("asks a judge with no sentence twice, then stops", async () => {
+    const d = deps({ ...floorAt(6, 7, 8), ours: at(5) });
+    const spoke = d.judge;
+    let calls = 0;
+    d.judge = async (x) => {
+      calls += 1;
+      const r = await spoke(x);
+      const { words: _w, ...said } = JSON.parse(r.text);
+      return { ...r, text: JSON.stringify(said) };
+    };
+    await expect(run(d)).rejects.toThrow("floor judge: no words");
+    expect(calls).toBe(2);
   });
   it("records the judge seat's model and cost", async () => {
     const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(9) }));
@@ -240,7 +254,8 @@ describe("a bad answer is refused loudly", () => {
   it("when a letter has no scores", async () => {
     const d = deps({});
     const a = { ...at(5), originality: 5 };
-    d.judge = async () => ({ text: JSON.stringify({ A: a, B: a }),
+    d.judge = async () => ({ text: JSON.stringify({ A: a, B: a,
+      words: "B is flatter." }),
       costUsd: 0.1, model: "gemini-test" });
     await expect(run(d)).rejects.toThrow("C.type");
   });

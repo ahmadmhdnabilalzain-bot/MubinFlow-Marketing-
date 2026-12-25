@@ -11,7 +11,8 @@ import { gateFindings } from './gate-rules.mjs';
 import { shortOf, slotTable } from './concept-slots.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { mendRound, ROUNDS } from './rule-reader.mjs';
-import { withUsage } from './usage.mjs';
+import { jobDir, withUsage } from './usage.mjs';
+import path from 'node:path';
 
 export const STEP_RULES = 'concept-rules';
 /** The gates that only find words: notes, never a drop. */
@@ -119,7 +120,9 @@ async function readLoop(order, rows, d, spend) {
   const by = new Map(rows.filter((r) => !r.faults.length)
     .map((r) => [r.id, r]));
   if (!by.size) return;
+  const dir = d.jobsRoot && jobDir(d.jobsRoot, d.job);
   const got = await mendRound({ services: 'website',
+    ...(dir ? { kept: path.join(dir, 'rule-reads') } : {}),
     drafts: [...by.values()].map((r) => ({ id: r.id, text: cardText(r.card),
       by: r.by,
       notes: cardFindings(order, r.card).notes })),
