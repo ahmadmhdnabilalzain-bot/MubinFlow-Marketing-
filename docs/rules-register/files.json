@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ first six (at most 10 dollars), then stops for ",
-    "the lead."
+    "(4zr). ⏎ must pass); then FROZEN. Tools reviewer reads the ",
+    "unread callers."
    ],
    "check": "review",
    "reasonKey": "guidance",

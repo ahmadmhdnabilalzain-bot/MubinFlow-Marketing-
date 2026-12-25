@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T06:13Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T06:34Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -11,31 +11,31 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 
 Four tasks for the night, then STOP and wait for his fifth. One to three:
 proof, merge, the same proof on `main`; then four. No service is run.
-NO ONE runs host-prod/tests/six-orders.test.ts: it starts the REAL model
-client in a cloud session (about 25 runs tonight, told him; Q mends and
-counts: 2fvRRW9QgeY1ubgwwe, `w-talks-q2`). Not on main.
+NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
+7eaf52c2 joined: before it, it starts the REAL model (25 real calls, USD
+28.92 known at 06:30Z, more unknown; told him). Not on main.
 1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
-   2f11b2fa (three reviews in), whole run going. Main 918e661a94 was green
-   in all tests: a red of ours is ours. No agent: verification/org-23.
+   790ba6dc (three reviews in), whole run going. Main 918e661a94 was green
+   in every test on GitHub: a red of ours without a missing program is
+   ours. Jobs with no agent, 670 files not read by line: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   4746f476. RULE: code writes no words for an agent; missing = refused.
-   To join: c2 d647f312 (engine part, C goes on), b2 25ed710a, l 21ac0874,
-   then d2, e, f, k, j2 (open faults of the tools review), n2 (the apps/web
-   build is BROKEN at 4746f476: tsx in tools/lib/talks.mjs), q2; `npm run
-   build` must pass; then FROZEN. Tools reviewer reads the unread callers.
-   Red list: H, docs/verification/loop-reds.md. P recounts on the join.
-3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` bf0e05ff
+   2b603736. RULE: code writes no words for an agent; missing = refused.
+   To join: c2 6828e02a, b2 25ed710a, q2 7eaf52c2, then d (c1e44b07 is
+   REFUSED: closed a talk without its opener), e, f, k, j2 (tools faults),
+   n2 (apps/web build BROKEN: tsx in tools/lib/talks.mjs, `npm run build`
+   must pass); then FROZEN. Tools reviewer reads the unread callers.
+   Reds: H, docs/verification/loop-reds.md. P recounts on the join.
+3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` a23478bb
    (2gAiQEg8oUhH1EZipz, tools and org reds); packages and apps reds and
-   landing-page-build out: 2dcDznHVwUcBBfXqFQ `w-services-reds`. To join:
-   review-clear c841079c, ads (builds an upload for the client's ad
-   picture, refused before payment without), packages 65c8e165 (tests and
-   a scrub of packaging, signs, menus in the packs going on).
+   landing-page-build out: 2dcDznHVwUcBBfXqFQ `w-services-reds` 72489e7e.
+   To join: review-clear 054a3c0f, ads 13a94087 (upload of the client's ad
+   picture in), packages 65c8e165 (scrub going on), gone-packs 9ff0a0f8.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4, 1 with 2 at 959d6d74 `w-join-23-loops`, then the
-frozen loops, then services; the eight names out of this file; done briefs
-deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held: ads,
-service chats, social start, logo, brand guide; HIS DECISION: do we make
-ad pictures; main's older faults: picture-machine image, social calendar.
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops`: trial of 790ba6dc and
+2b603736, then the frozen loops, then services; the eight names out of
+this file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs;
+Arabic held; do we make ad pictures (HIS DECISION); main's older faults:
+picture-machine image, social calendar, no start of the website's qa.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
