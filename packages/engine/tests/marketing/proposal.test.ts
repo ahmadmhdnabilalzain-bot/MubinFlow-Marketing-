@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import {
-  MARKETING_FIXED_PRICES, MARKETING_NO_PRICE_TEXT,
+  MARKETING_FIXED_PRICES,
   marketingCheckFixedLine, marketingFixedPriceFils,
   marketingMarginFlag,
   marketingPieceApiMicros,
@@ -53,19 +53,12 @@ describe("proposal price (4ml: never cost times a number)", () => {
     expect(r.ok && r.passThroughFils).toBe(5000);
     expect(r.ok && r.totalFils).toBe(r.ok ? r.fixedPriceFils + 5000 : 0);
   });
-  it("refuses an item not in the table: no price, the owner sets it",
-    () => {
-      const r = marketingProposalPrice({ rate, items: [{
-        item: "poster-print", pieces: [piece] }] });
-      expect(r).toMatchObject({ ok: false, code: "no-price" });
-      expect(!r.ok && r.message).toContain(MARKETING_NO_PRICE_TEXT);
-      expect(marketingFixedPriceFils("poster-print"))
-        .toMatchObject({ ok: false, code: "no-price" });
-    });
-  it("gives no price to what the agency does not sell", () => {
-    expect(marketingProposalPrice({ rate, items: [
-      { item: "newsletter" }] }))
-      .toMatchObject({ ok: false, code: "no-price" });
+  it("refuses an item not in the table as no service", () => {
+    const r = marketingProposalPrice({ rate, items: [{
+      item: "poster-print", pieces: [piece] }] });
+    expect(r).toMatchObject({ ok: false, code: "not-a-service" });
+    expect(marketingFixedPriceFils("poster-print", true))
+      .toMatchObject({ ok: false, code: "not-a-service" });
   });
   it("refuses bad input", () => {
     expect(marketingProposalPrice({ rate, items: [] }))
@@ -106,7 +99,7 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
   it("refuses anything outside the table at any amount", () => {
     for (const id of ["newsletter", "message-campaign", "paid-ads"]) {
       expect(marketingCheckFixedLine(id, 100_000))
-        .toMatchObject({ ok: false, code: "no-price" });
+        .toMatchObject({ ok: false, code: "not-a-service" });
     }
   });
   it("says what the pack says: no VAT, no hosting in the table", () => {
@@ -120,9 +113,9 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
 });
 
 describe("nothing outside the table is guessed (4ml)", () => {
-  it("an item not in the table has no price", () => {
+  it("an item not in the table is no service", () => {
     expect(marketingCheckFixedLine("poster-print", 100))
-      .toMatchObject({ ok: false, code: "no-price" });
+      .toMatchObject({ ok: false, code: "not-a-service" });
   });
 });
 

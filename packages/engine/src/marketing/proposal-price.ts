@@ -47,7 +47,7 @@ const FILS_PER_AED = 100;
 
 export const MARKETING_PROPOSAL_CODES = [
   "bad-rate", "bad-piece", "bad-line", "too-large", "no-lines",
-  "bad-price", "no-price",
+  "bad-price", "not-a-service", "no-price",
 ] as const;
 export type MarketingProposalCode =
   (typeof MARKETING_PROPOSAL_CODES)[number];
@@ -107,22 +107,25 @@ const whole = (n: number) => Number.isSafeInteger(n) && n >= 0;
 const tooLarge = (): Refused => marketingRefuse("too-large",
   "An amount is too large to be money.");
 
-/** The fixed price of an item in fils. An item not in the table (what
- * the agency does not sell among them), or whose price is not set yet,
- * is refused `no-price`: nothing is guessed (4ml).
- * Only a practice order takes an unset price, as 0 (5ca). */
+/** The fixed price of an item in fils. What is not an item of the table
+ * is no service of the agency: refused `not-a-service` before any price
+ * is read. An item whose price is not set yet is refused `no-price`:
+ * nothing is guessed (4ml). Only a practice order takes an unset price,
+ * as 0 (5ca). */
 export function marketingFixedPriceFils(item: string, practice = false):
   { ok: true; fils: number } | Refused {
-  const fixed = (MARKETING_FIXED_PRICES as Record<string, number>)[item];
-  if (fixed === undefined) return marketingRefuse("no-price",
-    `${item}: ${MARKETING_NO_PRICE_TEXT}.`);
+  if (!Object.hasOwn(MARKETING_FIXED_PRICES, item)) {
+    return marketingRefuse("not-a-service",
+      `${item} is not a service of the agency.`);
+  }
+  const fixed = (MARKETING_FIXED_PRICES as Record<string, number>)[item]!;
   if (fixed === 0 && !practice) return marketingRefuse("no-price",
     `${item}: ${MARKETING_PRICE_NOT_SET}.`);
   return { ok: true, fils: fixed * FILS_PER_AED };
 }
 
 /** The quote check: an item in the fixed table is quoted at exactly its
- * fixed price; anything else has no price. */
+ * fixed price; anything else is not a service. */
 export function marketingCheckFixedLine(item: string, priceFils: number):
   { ok: true } | Refused {
   const fixed = marketingFixedPriceFils(item);

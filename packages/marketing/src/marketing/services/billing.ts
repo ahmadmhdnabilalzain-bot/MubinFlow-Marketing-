@@ -224,7 +224,7 @@ async function topUp(e: Env, input: unknown) {
 
 /** Prices a new top-up from the owner's fixed table and stores it
  * unpaid, so the price stays what it was when first asked. An item not
- * in the table has no price: the owner sets it (4ml). */
+ * in the table is no service and is refused. */
 async function ask(e: Env, i: TopIn, w: Who) {
   let fils = 0;
   for (const p of i.pieces) {
@@ -233,7 +233,7 @@ async function ask(e: Env, i: TopIn, w: Who) {
     }
     const one = marketingFixedPriceFils(p.item);
     if (!one.ok) return marketingBillingRefuse(one.code === "no-price"
-      ? "no-price" : "bad-amount", one.message);
+      ? "no-price" : "bad-input", one.message);
     fils += one.fils;
   }
   const price = marketingFilsToMoney(fils);
