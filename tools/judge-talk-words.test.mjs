@@ -27,7 +27,8 @@ test('the designer answers in the reason it gave', async () => {
   const talks = [];
   let looked = 0;
   const got = await letterName({ name: 'Zaytoon', face: 'inter', talks, up,
-    judge: async () => ((looked += 1) > 1 ? { ok: true }
+    judge: async () => ((looked += 1) > 1
+      ? { ok: true, reasons: ['reads at once'] }
       : { ok: false, reasons: ['thin'] }),
     ask: async () => {
       const [pick, why] = picks.shift();

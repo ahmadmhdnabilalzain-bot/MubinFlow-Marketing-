@@ -159,7 +159,7 @@ export const letterPort = (ctx) => async (
         files: [await pictured('lettering.png', svg, beside)] });
       const got = jsonOf(r.text);
       return { ok: got?.verdict === 'approve',
-        reasons: got?.reasons ?? ['the judge gave no clear verdict'] };
+        reasons: got?.reasons ?? [], said: r.text.trim() };
     } });
 };
 
