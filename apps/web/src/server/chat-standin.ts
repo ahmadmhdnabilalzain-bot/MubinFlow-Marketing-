@@ -66,12 +66,10 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
       sector: { words: "A home bakery", id: "food-drink" },
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" },
-      ...(service === "organic-social" ? { benchmarks: [{
-        handle: "@walkcafe", platform: "instagram", like: "calm" }],
-      social: { material: ["shop photos"], music: "calm",
-        voiceover: "none", nothingElse: true } }
-        : { benchmarks: [{ url: "https://example.com/",
-          like: "calm" }] }),
+      // no example is recorded: none is opened here (5dv)
+      ...(service === "organic-social" ? { social: {
+        material: ["shop photos"], music: "calm", voiceover: "none",
+        nothingElse: true } } : {}),
       assets: { copy: true, photos: false, logo: false },
       deliverables: [`Your ${service}, as agreed`] } as never;
   };
