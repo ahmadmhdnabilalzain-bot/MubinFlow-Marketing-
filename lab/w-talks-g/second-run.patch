@@ -1,4 +1,4 @@
-base bb284a6b1e (claude/w-closed-loop); needs tools/lib/talk-unfinished.mjs from A (dbcd2fed52) joined too; git apply --index; tree bed5e0945582b857838c0dd5969e3de3c06f050f
+base bb284a6b1e (claude/w-closed-loop); needs tools/lib/talk-unfinished.mjs from A (dbcd2fed52); git apply --index; tree 33276c5ecc9af95237b4d50997e33c00b67c72bd; with that one helper file too: a88ea781cab70d25dea07d5a9fde4ed4401f071d
 
 diff --git a/tools/lib/concept-talk.mjs b/tools/lib/concept-talk.mjs
 index e6714f4069..6a85938536 100644
@@ -78,21 +78,81 @@ index e6714f4069..6a85938536 100644
      if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
        || !spokeOf(t, version)) continue;
 diff --git a/tools/lib/lettering-pick.mjs b/tools/lib/lettering-pick.mjs
-index a5b0d7181d..e8ddb352c9 100644
+index a5b0d7181d..af70ef8b5b 100644
 --- a/tools/lib/lettering-pick.mjs
 +++ b/tools/lib/lettering-pick.mjs
-@@ -8,6 +8,7 @@ import { judgeTalk, latestTalk, ruledMet, ruledStop, TriesSpent }
+@@ -4,10 +4,13 @@
+ import { FACES, draw, options } from './lettering-draw.mjs';
+ import { letteringFaults } from './lettering-craft.mjs';
+ import { ROUNDS } from './logo-rounds.mjs';
++import crypto from 'node:crypto';
+ import { judgeTalk, latestTalk, ruledMet, ruledStop, TriesSpent }
    from './judge-talk.mjs';
  import { talkProblems } from './talks.mjs';
  import { onNewWork } from './talk-ruling.mjs';
 +import { unfinished } from './talk-unfinished.mjs';
++import { unsettled } from './talk-state.mjs';
  import { askerCheck, checked } from './talk-seat.mjs';
  
  const TRIES = ROUNDS.lettering;
-@@ -103,16 +104,32 @@ async function judged(run, { judge, talks, save, up }) {
-   return { talk, now };
- }
+@@ -66,16 +69,35 @@ const ruledDraw = ({ run, next, now, look, save }) => checked(
+   }, { free: true }), (t) => askerCheck(t,
+     async () => JSON.stringify(await look()), { drawing: now().change }, save));
  
++/** A drawing is filed the moment it is made, waiting until a talk takes
++ * it: a later run goes on with that drawing and draws nothing. `made` is
++ * the file: { get(key), put(key, drawing) }. */
++const filing = (made, base, symbol) => {
++  const beside = symbol
++    ? crypto.createHash('sha256').update(symbol).digest('hex') : '';
++  const had = made?.get(base);
++  return { had: had?.beside === beside ? had : null,
++    put: (drawn, waiting) => made?.put(base,
++      { ...drawn, beside, waiting }) };
++};
++
+ /** The judge's talk with the designer over the drawn name. */
+-async function judged(run, { judge, talks, save, up }) {
++async function judged(run, { judge, talks, save, up, made }) {
+   const { name, face, symbol, notes } = run;
+   const base = `lettering/${face}/${name}`;
+-  let now = null;
++  const file = filing(made, base, symbol);
++  let now = file.had;
+   const next = async () => {
+-    const made = await drawing(run);
+-    if (!made) throw new NoDrawing();
+-    now = made;
++    const drawn = await drawing(run);
++    if (!drawn) throw new NoDrawing();
++    now = drawn;
++    file.put(now, true);
+   };
++  const taken = latestTalk(talks, base);
++  // the talk has ended on this drawing and lets it stand: nothing is asked
++  if (now && taken && !unsettled(taken) && !ruledStop(taken)) {
++    return { talk: taken, now, file };
++  }
+   const talk0 = () => latestTalk(talks, base);
+   const look = async () => {
+     const verdict = await judge({ name, svg: now.made.svg,
+@@ -87,7 +109,7 @@ async function judged(run, { judge, talks, save, up }) {
+     return { settled, words: why };
+   };
+   // a talk left answered is read on the version drawn now
+-  if (latestTalk(talks, base)?.state !== 'open') await next();
++  if (!now && latestTalk(talks, base)?.state !== 'open') await next();
+   const talk = await judgeTalk(talks, { base, channel: 'lettering-judge',
+     opener: 'creative-director', answerer: 'graphic-designer',
+     material: () => now?.made.svg ?? 'No drawing was made in this run.',
+@@ -100,33 +122,50 @@ async function judged(run, { judge, talks, save, up }) {
+       await next();
+       return now.change.why;
+     } });
+-  return { talk, now };
++  return { talk, now, file };
++}
++
 +/** The faults where a talk on the drawing still misses a confirmation: it
 + * is asked for that alone, before anything is drawn again. */
 +async function stillHeld(base, { talks, save, up, job, hold }) {
@@ -104,14 +164,14 @@ index a5b0d7181d..e8ddb352c9 100644
 +    return [e.message];
 +  }
 +  return undefined;
-+}
-+
+ }
+ 
  /** { ok, lettering, change } or { ok: false, faults }. `judge` sees the
   * drawn master beside the symbol and answers { ok, reasons, said }; `up` is
   * the ruling's seats and `talks` where the talk is kept. */
  export async function letterName({ name, face, about, symbol, ask, judge,
 -  talks = [], save, up }) {
-+  talks = [], save, up, job = name, hold }) {
++  talks = [], save, up, job = name, hold, made }) {
    if (!FACES[face]) return { ok: false, faults: [`no such face: ${face}`] };
    const offered = options(face, name, { symbol });
    if (!offered.length) {
@@ -123,8 +183,25 @@ index a5b0d7181d..e8ddb352c9 100644
    const notes = [];
    const run = { name, face, about, symbol, ask, offered, notes, bad: 0 };
    let got;
+   try {
+-    got = await judged(run, { judge, talks, save, up });
++    got = await judged(run, { judge, talks, save, up, made });
+   } catch (e) {
+     if (!(e instanceof NoDrawing)) throw e;
+     return { ok: false, faults: [...notes, ...talkProblems(talks)] };
+   }
+-  const { talk, now } = got;
++  const { talk, now, file } = got;
+   const open = talkProblems([talk]);
+   if (open.length || (ruledStop(talk) && !ruledMet(talk))) {
+     return { ok: false, faults: [...notes, ...open] };
+   }
++  file.put(now, false);
+   const { svg, ...lettering } = now.made;
+   return { ok: true, lettering, change: now.change };
+ }
 diff --git a/tools/lib/logo-symbol-ports.mjs b/tools/lib/logo-symbol-ports.mjs
-index 054087bd13..4b12fa0cb3 100644
+index 054087bd13..073bcab651 100644
 --- a/tools/lib/logo-symbol-ports.mjs
 +++ b/tools/lib/logo-symbol-ports.mjs
 @@ -5,6 +5,7 @@
@@ -135,14 +212,38 @@ index 054087bd13..4b12fa0cb3 100644
  import './logo-tsx.mjs';
  import fs from 'node:fs';
  import { createRequire } from 'node:module';
-@@ -143,7 +144,10 @@ export const letterPort = (ctx) => async (
-     ? talksAt(path.join(ctx.dir, 'order-file', 'lettering-talks.json')) : {};
+@@ -19,6 +20,7 @@ import { sha } from './logo-symbol.mjs';
+ import { roundMeter, ROUNDS } from './logo-rounds.mjs';
+ import { letterName } from './lettering-pick.mjs';
+ import { talksAt, upSeats } from './judge-talk.mjs';
++import { keepJson, readKept } from './talks.mjs';
+ 
+ const ACTIONS = ['logo-mark'];
+ const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
+@@ -128,6 +130,18 @@ async function seen(svg, symbol) {
+ const pictured = async (name, svg, symbol) => ({ name, type: 'image/png',
+   bytes: await seen(svg, symbol) });
+ 
++/** Where the order keeps each name's drawing, and its held row. */
++export function letteringFiles({ dir }) {
++  if (!dir) return {};
++  const folder = path.join(dir, 'order-file');
++  const file = path.join(folder, 'lettering-drawings.json');
++  return { made: {
++    get: (key) => readKept(file, {})[key],
++    put: (key, drawn) => keepJson(file, { ...readKept(file, {}),
++      [key]: drawn }),
++  }, hold: (row) => fileHeldIn(folder, row) };
++}
++
+ /** The names of one route drawn: the draft seat picks the change, code
+  * makes it, the review seat judges the drawing (5bd). */
+ export const letterPort = (ctx) => async (
+@@ -144,6 +158,7 @@ export const letterPort = (ctx) => async (
    const up = upSeats(async (agent, c) => (await seat(ctx,
      'logo-lettering-talk', agent, { ...c, step: 'review' })).text);
-+  const hold = ctx.dir && ((row) => fileHeldIn(
-+    path.join(ctx.dir, 'order-file'), row));
    return letterName({ name, face, about, symbol, ...kept, up,
-+    job: ctx.job, hold,
++    job: ctx.job, ...letteringFiles(ctx),
      ask: async (task) => (await made(ctx, { kind: 'logo', task, files,
        id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
      'graphic-designer')).content,
@@ -316,10 +417,30 @@ index 305f70b6d6..71c491467d 100644
 +    assert.equal(after.out.code, 0, after.out.out);
 +  });
 diff --git a/tools/review-talks-ruled-lettering.test.mjs b/tools/review-talks-ruled-lettering.test.mjs
-index 52f43649c3..77f745f26f 100644
+index 52f43649c3..6ded19352c 100644
 --- a/tools/review-talks-ruled-lettering.test.mjs
 +++ b/tools/review-talks-ruled-lettering.test.mjs
-@@ -56,3 +56,29 @@ test('a ruled drawing the judge keeps refusing is not used', async () => {
+@@ -2,13 +2,18 @@
+ // more, and the drawing stands only where the judge then takes it.
+ import 'tsx';
+ import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
+ import test from 'node:test';
+ import './lib/logo-tsx.mjs';
+ import { had, ruled } from './lib/had-testkit.mjs';
+-import { upSeats } from './lib/judge-talk.mjs';
++import { talksAt, upSeats } from './lib/judge-talk.mjs';
++import { letteringFiles } from './lib/logo-symbol-ports.mjs';
+ import { options } from './lib/lettering-draw.mjs';
+ import { letterName } from './lib/lettering-pick.mjs';
+ import { TALK_FORM } from './lib/gen-loop-talk.mjs';
++import { reopen } from './lib/talk-ruling.mjs';
+ 
+ const ORDER = 'Cut the other letter.';
+ const [first, ...others] = options('inter', 'Zaytoon');
+@@ -56,3 +61,102 @@ test('a ruled drawing the judge keeps refusing is not used', async () => {
    const tries = talk.turns.filter((t) => /^A try /.test(t.text)).length;
    assert.ok(tries >= 1 && tries <= 3, `${tries} tries`);
  });
@@ -348,6 +469,79 @@ index 52f43649c3..77f745f26f 100644
 +    assert.match(held.faults.join(), /is held: .*not confirmed/);
 +    assert.equal(rows.length, 1);
 +    assert.equal(rows[0].matter, talks.at(-1).id);
++  });
++
++test('held, released, the same drawing goes on: none is drawn again',
++  async () => {
++    const talks = [];
++    const kept = new Map();
++    let has = false;
++    let drawn = 0;
++    const go = () => letterName({ name: 'Zaytoon', face: 'inter', talks,
++      job: 'INT-1',
++      made: { get: (k) => kept.get(k), put: (k, v) => kept.set(k, v) },
++      ask: async () => {
++        drawn += 1;
++        return JSON.stringify({ choice: first.id,
++          why: 'the cut leans like a leaf' });
++      },
++      judge: async () => ({ ok: false, reasons: ['weak'] }),
++      up: upSeats(async (_, c) => (c.task.startsWith(TALK_FORM.rule)
++        ? ruled('It stands.', true) : has ? had('I have it.')
++          : '{"confirmed":false,"words":"Say it again."}')) });
++    assert.equal((await go()).ok, false);
++    assert.equal([...kept.values()][0].waiting, true);
++    const before = drawn;
++    talks[talks.length - 1] = reopen(talks.at(-1), 'Ask it now.');
++    has = true;
++    const done = await go();
++    assert.equal(done.ok, true, done.faults?.join());
++    assert.equal(drawn, before, 'drawn again after the release');
++    assert.equal(done.change.letter, first.letter);
++    assert.equal([...kept.values()][0].waiting, false);
++  });
++
++test('a drawing a talk has taken is not drawn or judged again', async () => {
++  const talks = [];
++  const kept = new Map();
++  let calls = 0;
++  const go = () => letterName({ name: 'Zaytoon', face: 'inter', talks,
++    made: { get: (k) => kept.get(k), put: (k, v) => kept.set(k, v) },
++    ask: async () => {
++      calls += 1;
++      return JSON.stringify({ choice: first.id,
++        why: 'the cut leans like a leaf' });
++    },
++    judge: async () => {
++      calls += 1;
++      return { ok: true, reasons: ['clear'] };
++    } });
++  assert.equal((await go()).ok, true);
++  const before = calls;
++  assert.equal((await go()).ok, true);
++  assert.equal(calls, before);
++});
++
++test('the drawing kept on file is the one a later run goes on with',
++  async () => {
++    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lettering-kept-'));
++    let drawn = 0;
++    // each run reads its talks and drawings from the order's files anew
++    const go = () => letterName({ name: 'Zaytoon', face: 'inter',
++      ...talksAt(path.join(dir, 'order-file', 'lettering-talks.json')),
++      made: letteringFiles({ dir }).made,
++      ask: async () => {
++        drawn += 1;
++        return JSON.stringify({ choice: first.id,
++          why: 'the cut leans like a leaf' });
++      },
++      judge: async () => ({ ok: true, reasons: ['clear'] }) });
++    const one = await go();
++    const two = await go();
++    assert.equal(two.ok, true, two.faults?.join());
++    assert.deepEqual(two.lettering, one.lettering);
++    assert.equal(drawn, 1);
++    fs.rmSync(dir, { recursive: true, force: true });
 +  });
 diff --git a/tools/talk-reopen.mjs b/tools/talk-reopen.mjs
 index 90f8bcba05..8f469599a7 100644
