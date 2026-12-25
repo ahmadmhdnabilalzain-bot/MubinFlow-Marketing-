@@ -108,25 +108,26 @@ export function header(page, lang, ctx) {
     + `aria-label="${esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
 }
 
-/** The numbers the client gave for its site, on every page. */
-export function reachRow(facts) {
+/** The numbers the client gave for its site, as menu links. They join
+ * the footer's menu: the footer places its paragraphs by position. */
+export function reachLinks(facts) {
   const { enquiryWhatsapp: chat, callPhone: call } = facts ?? {};
   const tel = call && (call.startsWith('971') ? `+${call}` : call);
-  const links = [chat && `<a href="https://wa.me/${chat}">WhatsApp</a>`,
-    call && `<a href="tel:${tel}" dir="ltr">${tel}</a>`].filter(Boolean);
-  return links.length ? `<p class="reach">${links.join(' ')}</p>` : '';
+  return [chat && { href: `https://wa.me/${chat}`, attrs: '',
+    label: 'WhatsApp' },
+  call && { href: `tel:${tel}`, attrs: ' dir="ltr"', label: tel }]
+    .filter(Boolean);
 }
 
 export function footer(page, lang, ctx) {
   const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
-  lines.unshift(reachRow(ctx.facts));
   // the wordmark is the way home; the menu names the other pages
   // an English-only page is named as such (its Arabic title says so)
   // a staged site's footer carries the legal pages; the menu the rest
   const listed = ctx.pages.filter((p) => (ctx.first ? p.legal
     : p.key !== 'home')).map((p) => ({ href: urlOf(p.files[lang]),
     attrs: lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '',
-    label: navLabel(p, lang) }));
+    label: navLabel(p, lang) })).concat(reachLinks(ctx.facts));
   const change = ctx.first ? langLink(page, lang, ctx) : '';
   if (ctx.footer === 'index') {
     return indexFooter({ links: listed, brand: ctx.brand,

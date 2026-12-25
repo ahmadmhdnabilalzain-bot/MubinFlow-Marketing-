@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { waysOf } from './lib/contact-ways.mjs';
 import { wayFaults } from './lib/main-way.mjs';
-import { actionsOf, reachRow } from './lib/site-build/render.mjs';
+import { actionsOf, reachLinks } from './lib/site-build/render.mjs';
 import { callsOf, ctaRule } from './lib/site-cta.mjs';
 import { actionOf } from './lib/site-rows.mjs';
 
@@ -64,9 +64,8 @@ test('the specialist\'s check faults a button that leads elsewhere', () => {
 });
 
 test('the numbers the client gave stand on every page', () => {
-  const row = reachRow({ enquiryWhatsapp: '971557654321',
-    callPhone: '97141234567' });
-  assert.ok(row.includes('href="https://wa.me/971557654321"'), row);
-  assert.ok(row.includes('href="tel:+97141234567"'), row);
-  assert.equal(reachRow({}), '');
+  assert.deepEqual(reachLinks({ enquiryWhatsapp: '971557654321',
+    callPhone: '97141234567' }).map((l) => l.href),
+  ['https://wa.me/971557654321', 'tel:+97141234567']);
+  assert.deepEqual(reachLinks({}), []);
 });
