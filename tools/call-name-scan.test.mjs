@@ -14,6 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ELSEWHERE = {
   'tools/door-ab.mjs': 'a tool-use session, not claudeAsk',
   'tools/lead/replay.mjs': 'its own stand-in, no model',
+  'tools/fixtures/call-name-walk.mjs': 'one call unnamed, to be refused',
 };
 
 const sources = () => execFileSync('git', ['ls-files', '--cached',

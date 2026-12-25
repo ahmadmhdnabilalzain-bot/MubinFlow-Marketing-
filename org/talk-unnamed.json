@@ -11,6 +11,8 @@
   "tools/lib/document-read.mjs": "i",
   "tools/lib/document-sheet.mjs": "i",
   "tools/lib/read-back.mjs": "i",
+  "tools/lib/screen-choice-command.mjs": "i",
+  "tools/lib/social-ideas-first.mjs": "h",
   "tools/lib/website-interaction.mjs": "m"
  },
  "callers": [
@@ -20,6 +22,8 @@
   "tools/lib/document-read.mjs",
   "tools/lib/document-sheet.mjs",
   "tools/lib/read-back.mjs",
+  "tools/lib/screen-choice-command.mjs",
+  "tools/lib/social-ideas-first.mjs",
   "tools/lib/website-interaction.mjs"
  ]
 }

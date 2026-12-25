@@ -118,8 +118,7 @@ export const ideaChooser = (ask, { config } = {}) => async (
     door, onChoice }) => {
   const p = brief.positioning;
   if (missingPositioning(p).length) return '';
-  const call = async (task, name) => parseDoc((await ask({ ...name, task,
-    system: '',
+  const call = async (task) => parseDoc((await ask({ task, system: '',
     model: loopModels(config ?? loopConfig()).draft, files: [],
     step: 'review' })).text);
   const task = `${IDEA}\n\n${OFFER}\nThe piece is a ${kind
@@ -131,15 +130,14 @@ export const ideaChooser = (ask, { config } = {}) => async (
   let none = '';
   for (let round = 0; ; round++) {
     const ideas = await gathered((why) => door('social-ideas', 'copywriter',
-      () => call(`${task}${why}`, { work: 'copy-deliverable' })), set, p, none);
+      () => call(`${task}${why}`)), set, p, none);
     if (!ideas.length) return '';
     // choosing is its own action, under the reading's step
     const a = await choice(() => door('social-buyer', 'creative-director',
       () => withActions({ stepAs: 'social-idea-choice' }, () => call(
         `${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
           ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
-          listed(ideas)}</ideas>`,
-          { channel: 'stranger-buyer' }))), ideas.length);
+          listed(ideas)}</ideas>`))), ideas.length);
     const pick = pickOf(a, ideas.length);
     if (pick || round === ROUNDS - 1) {
       // after the last round the first goes on, marked by the reading of
