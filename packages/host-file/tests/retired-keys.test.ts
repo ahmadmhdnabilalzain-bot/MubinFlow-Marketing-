@@ -10,6 +10,7 @@ import { tempDir } from "./kit";
 
 const A = "demo-bakery";
 const PROFILE = { client: A, names: { ar: "مخبز", en: "Demo Bakery" },
+ 
   sector: "food", regulated: { verdict: "unsure", source: "client-stated", sectors: [],
     decidedAt: "2026-12-01T09:00:00Z" }, languages: ["en"], links: [] };
 const open = (dir: string) =>
