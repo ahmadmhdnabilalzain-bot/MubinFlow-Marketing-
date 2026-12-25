@@ -216,7 +216,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   }
   draft = talks.apply(draft);
   for (const g of talks.kept()) known.set(g.id, JSON.stringify(g));
-  talks.answer(draft, said);
+  talks.answer(said);
   const c: Seat = { m: i.checker, phase: "review",
     system: FLOOR_CHECKER_SYSTEM, signal, spend, budget,
     ...keep(i.partsDir, i.checker.model) };

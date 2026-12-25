@@ -140,6 +140,32 @@ talk confirmed: operations-manager ask | account-manager answer |
   confirm
 ```
 
+The real floor-guidelines step, scripted seats: each turn holds the
+seat's own sentence; keep or drop is told to the seats, not written into
+the ruler's words.
+
+```
+set accepted; talk confirmed
+web-developer ask: family.co: vague: it names no number a gate can read;
+  hilos.sh: vague: it names no number a gate can read | sites left: none
+  (needs 2)
+creative-director answer: I named the number the gate reads.
+web-developer again: family.co: vague: it names no number a gate can read;
+  hilos.sh: vague: it names no number a gate can read | sites left: none
+  (needs 2)
+creative-director answer: I named the number the gate reads.
+web-developer again: family.co: vague: it names no number a gate can read;
+  hilos.sh: vague: it names no number a gate can read | sites left: none
+  (needs 2)
+creative-director answer: I named the number the gate reads.
+web-developer again: family.co: vague: it names no number a gate can read;
+  hilos.sh: vague: it names no number a gate can read | sites left: none
+  (needs 2)
+managing-director ruling: as shown
+web-developer confirm: I have the ruling on general-speed.
+creative-director confirm: I have the ruling on general-speed.
+```
+
 The real preflight, which makes no call
 (`node --import tsx tools/floor-guidelines.mjs --preflight --job
 INT-floor-d`), before and after the talks' calls were counted:
