@@ -92,7 +92,8 @@ the best-practitioner bar of LEDGER 4gt.
   library/h4/multicam-method.md.
   Was thin: video-editing/sync-and-multicam.md (77 lines); no
   multicam clip workflow per NLE.
-- T18 Same-day event and live edits: HELD. fix-a-live-film.md. **Process**
+- T18 Same-day event and live edits: HELD. fix-a-live-film.md.
+**Process**
 
 - T19 Cut stages: assembly, rough, fine, lock: HELD.
   playbooks/build-the-rough-cut.md, fine-cut-and-lock.md,

@@ -43,7 +43,7 @@ Arabic written for the moment [judgment].
    Before: "Delicious creamy goodness the whole family loves." After:
    "Fresh laban. Made in Dubai. Ready to pour." (fictional).
 2. **One claim per surface.** The front of pack carries one claim;
-   others sit on the back or in a leaflet. A pack with five claims
+   others sit on the back or on the website. A pack with five claims
    proves none.
 3. **Nutrition and health words.** "No added sugar", "high in
    protein", "natural" are claims that need the formula, test or

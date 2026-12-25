@@ -84,7 +84,7 @@ searches, not from every line.
   playbooks/platform-x.md)
 **Snapchat**
 - Spotlight, Stories, lenses: held (playbooks/platform-snapchat.md)
-  **Pinterest**
+**Pinterest**
 - Pins, boards, Pinterest SEO: held (playbooks/platform-pinterest.md)
 **Local**
 - Google Business Profile posts, Q and A, reviews: held
@@ -153,7 +153,7 @@ searches, not from every line.
   boost-handoff.md)
 - Partnership ads, whitelisting, Spark Ads: held; was thin
   (playbooks/boost-handoff.md). Spark Ads and Partnership ad set-up steps thin
-  **Search**
+**Search**
 - Social SEO and platform search: held (frameworks/social-seo.md)
 - Hashtags and keywords: held (frameworks/hashtags-and-keywords.md)
 **Commerce**

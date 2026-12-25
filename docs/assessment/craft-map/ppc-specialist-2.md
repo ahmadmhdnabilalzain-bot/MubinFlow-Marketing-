@@ -148,7 +148,7 @@ Microsoft Advertising import,
 `frameworks/google-ads-settings.md`,
    `frameworks/google-assets-reference.md`,
 `playbooks/merchant-center-feed.md`,
-  
+
 `frameworks/google-editor-and-planners.md`, `playbooks/microsoft-ads.md`.
 2.
 Unit P2, other-channel references (10 topics): TikTok settings,

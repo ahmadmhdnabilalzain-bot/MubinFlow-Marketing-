@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Najm Freight and its customer Al Reem Spares are invented; all figures
 are made up to show the shape. Method:
-[case study and white paper](case-study-and-white-paper.md).
+[case study page](website-case-study.md).
 
 ## Consent and numbers (before writing)
 
@@ -51,8 +51,8 @@ Next: Al Reem Spares is adding its Abu Dhabi route.
   advertisement.
 - Source line added: dispatch log, customer-reported.
 
-Why not a white paper here: the buyer is choosing a vendor, so a case
-with a number answers faster.
+Why not one proof line here: the buyer is choosing a vendor, so a case
+study page with a number answers better.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

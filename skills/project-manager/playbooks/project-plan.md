@@ -110,14 +110,14 @@ for (const r of [...rows].reverse()) {
 }
 ```
 
-Worked mini-table (invented: a leaflet and a sign-up page; the client's
+Worked mini-table (invented: a post set and a sign-up page; the client's
 designer is in two days a week). Day 0 is the start date; durations are elapsed
 working days.
 
 | ID | Task | Owner | Effort d | Avail | Dur | After |
 |----|------|-------|----------|-------|-----|-------|
 | 1 | Copy | copywriter | 3 | 100% | 3 | start |
-| 2 | Leaflet design | designer | 4 | 40% | 10 | start |
+| 2 | Post design | designer | 4 | 40% | 10 | start |
 | 3 | Client approval | client | - | - | 2 | 1, 2 |
 | 4 | Tracking test | analyst | 2 | 100% | 2 | 1 |
 | 5 | Launch check | project-manager | 1 | 100% | 1 | 3, 4 |

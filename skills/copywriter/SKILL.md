@@ -134,8 +134,8 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
   [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
   [Products](playbooks/product-descriptions.md): store copy.
 - [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day.
-- [Brand platform and film](playbooks/brand-platform-and-launch-film.md):
-  read for a campaign platform, boards, a launch film, long copy.
+- [Website lines and social film](playbooks/website-lines-and-social-film.md):
+  read for a headline line, a page opening, a cinematic post's words.
 - [Instalment copy](playbooks/fintech-instalment-copy.md): read for
   buy-now-pay-later flows, fees, which amount leads, a legal line on each
   asset, reminders, bilingual strings.
@@ -200,7 +200,6 @@ Template, examples, checklists:
   [Daleel ads](examples/daleel-search-ads.md): a search matrix.
 - [Sahaab page](examples/sahaab-landing-page.md): medical copy.
   [Tharwa article](examples/tharwa-article.md): dated tax content.
-- [Launch platform](examples/raha-reopening-platform.md): a platform and film.
 - [Instalment strings](examples/rasid-instalment-strings.md): a flow.
   [Micro business](examples/noura-micro-business.md): a small business.
 - [Daleel script](examples/daleel-video-script.md): a script.

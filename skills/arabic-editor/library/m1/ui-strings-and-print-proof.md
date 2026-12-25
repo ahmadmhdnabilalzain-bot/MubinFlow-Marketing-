@@ -146,5 +146,5 @@ a bad extract as an accessibility finding.
 - A designer's mock-up in an image: ask for the text file. Why not
   proof the picture: marks and joins cannot be searched or fixed.
 
-Fits: apps, sites, brochures. Does not fit: a poster with display
+Fits: apps and sites. Does not fit: a poster with display
 lettering, which the titles playbook covers.

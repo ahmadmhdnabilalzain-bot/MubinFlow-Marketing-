@@ -134,12 +134,8 @@ the toggle does not replace the words [S18][S102].
   at the start and stays long enough to read; spoken in the video as
   well. Live: said at the start and again whenever the product is
   shown. [S18][judgment]
-- **Podcasts and audio**: spoken at the start and again before the
-  pitch. [judgment]
-- **Blogs, newsletters, email, WhatsApp channels and broadcast
-  lists**: "Ad" at the top; an affiliate link is disclosed beside the
-  link. Message rules are in
-  [electronic marketing](electronic-marketing.md).
+- **Website articles**: "Ad" at the top; an affiliate link is disclosed
+  beside the link.
 - **Arabic and English**: both, where the audience reads both.
 
 After approval, the brief says who switches on the toggle (the creator

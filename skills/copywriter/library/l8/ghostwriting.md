@@ -55,7 +55,7 @@ firm may publish, the publication's rules, and the approval route.
 - A weekly presence: short posts from a bank of stories in the voice
   file.
 - A person with no real view: do not manufacture one; the piece
-  becomes a case study ([case study](case-study-and-white-paper.md)).
+  becomes a case study ([case study](website-case-study.md)).
 
 Why not a polished corporate article under a personal name: readers
 know the difference, and it spends the executive's credibility on a
