@@ -208,7 +208,7 @@
     "tools/lib/social-film-seats.mjs", "tools/lib/website-motion-film.mjs",
     "tools/lib/website-motion-maker.mjs", "tools/social-film-board.mjs"
    ]},
-  {"id": "film-bar", "road": "tools", "gate": "tools", "built": false,
+  {"id": "film-bar", "road": "tools", "gate": "tools", "built": true,
    "opener": "the judge seat", "answerer": "the video viewer and maker",
    "confirm": "the judge confirms the remade shots",
    "sites": [
