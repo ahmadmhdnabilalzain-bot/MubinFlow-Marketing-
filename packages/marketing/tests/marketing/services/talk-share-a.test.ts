@@ -424,3 +424,16 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
   });
 });
+
+describe("two tasks of one agent on one document", () => {
+  it("both hand in when they finish side by side", async () => {
+    const r = await held();
+    const a = await reading(r, "copywriter");
+    const b = await reading(r, "copywriter");
+    const got = await Promise.all([finish(a),
+      finish(b, [row(1, "I take its promise for the post.")])]);
+    expect(got.map((x) => x.message ?? "")).toEqual(["", ""]);
+    expect(got.map((x) => x.ok)).toEqual([true, true]);
+    expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
+  });
+});
