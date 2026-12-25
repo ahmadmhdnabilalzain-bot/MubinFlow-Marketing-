@@ -114,14 +114,15 @@ generated files within its first 20 minutes; the lead then starts the
 other three from that commit. Each part has its own branch.
 
 - **Part 1**, `claude/w-org-23`: `org/`, `agents/`, `packages/`, `apps/`,
-  `tools/`, the renames under `skills/` and `evals/`, every generated
+  `tools/`, `protocol/`, `engines/`, `knowledge-index/`, the renames
+  under `skills/` and `evals/`, every generated
   file, the root files but `LEDGER.md` and `HANDOVER.md`, the new tests.
 - **Part 2**, `claude/w-org-23-packs-a`: the text of `skills/` packs and
   `evals/` folders whose name begins with a to d, after the renames.
 - **Part 3**, `claude/w-org-23-packs-b`: the same, e to z.
 - **Part 4**, `claude/w-org-23-docs`: `docs/` (not `docs/briefs/w-org-23.md`
   and `docs/briefs/w-closed-loop.md`, which the lead deletes at the end),
-  `jobs/`, `spend/`, and the two red tests' exam and page.
+  `jobs/`, `spend/`, `lab/`, and the two red tests' exam and page.
 
 Nobody touches `LEDGER.md` or `HANDOVER.md` (the lead does), nor the talk
 between agents, which `w-closed-loop` builds at the same time. In these
