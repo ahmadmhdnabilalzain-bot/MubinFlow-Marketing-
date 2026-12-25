@@ -23,7 +23,7 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { afterChanges, roundOf } from './picture-remake.mjs';
+import { afterChanges, heard, roundOf } from './picture-remake.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
@@ -197,5 +197,6 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
       jobNumber, deps, sign });
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
+  await heard(file, step, { settled: true, words: 'Approved.' }, deps);
   return sign(made, { model, reviewFile: r.out });
 }

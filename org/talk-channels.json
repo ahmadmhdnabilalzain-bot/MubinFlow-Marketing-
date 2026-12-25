@@ -217,7 +217,7 @@
    "id": "approval-return",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the approving seat",
    "answerer": "the maker",
    "confirm": "the seat: settled at its next reading",
@@ -227,14 +227,15 @@
     "tools/lib/approve-command.mjs",
     "tools/lib/logo-ports-order.mjs",
     "tools/lib/logo-run.mjs",
-    "tools/lib/approval-gate.mjs"
+    "tools/lib/approval-gate.mjs",
+    "tools/lib/approval-talks.mjs"
    ]
   },
   {
    "id": "approval-consult",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the approving seat",
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
@@ -244,13 +245,14 @@
    "id": "second-read",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the final seat on a fresh read",
    "answerer": "the maker",
    "confirm": "the seat confirms the road taken",
    "sites": [
     "tools/lib/second-read.mjs",
-    "tools/lib/visual-flow-commands.mjs"
+    "tools/lib/visual-flow-commands.mjs",
+    "tools/lib/picture-remake.mjs"
    ]
   },
   {

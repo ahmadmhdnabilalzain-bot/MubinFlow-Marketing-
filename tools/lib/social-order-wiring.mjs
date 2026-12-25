@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { askSenior } from './second-read.mjs';
+import { talkSeat } from './approval-seats.mjs';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
 import { buyerReader } from './social-buyer.mjs';
@@ -127,7 +128,8 @@ export async function socialOrderWiring({ records, profile = records, model,
     jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
-    secondRead: askSenior, root: path.resolve(import.meta.dirname, '../..'),
+    secondRead: askSenior, talkAsk: talkSeat,
+    root: path.resolve(import.meta.dirname, '../..'),
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,
     catalogue: catalogue ?? await catalogueSummary(),
