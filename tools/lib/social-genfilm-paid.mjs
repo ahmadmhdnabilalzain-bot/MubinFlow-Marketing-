@@ -11,7 +11,6 @@ import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
-import { sends, TAKES } from './people-takes.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
 export const PAID = ['speech', 'voiceCheck', 'shot', 'restyle',
@@ -76,22 +75,6 @@ function bought(dir, id) {
 const partsOf = (args) => Object.fromEntries(Object.entries(args ?? {})
   .map(([k, v]) => [k, keyOf(k, v)]));
 
-/** Two paid takes a shot (4k), whatever its words, and one more for each
- * release. Gives the count to add to; refuses past it. */
-function takesOf(d, dir, id, shot, ask) {
-  const bought = sends(dir, `shot ${id} ${shot}`);
-  const talk = `film ${shot}`;
-  if (bought.count() >= TAKES + (d.talk?.gate?.(talk).releases ?? 0)) {
-    const why = `shot ${shot} has had its ${bought.count()} paid takes`;
-    d.talk?.told?.({ key: talk, why });
-    // nothing is sent: the ask's own count is left as it was
-    ask.unsent();
-    throw Object.assign(new Error(`${why} (4k): held until a person `
-      + 'releases one more'), { unprepared: true });
-  }
-  return bought;
-}
-
 /** `d` with each paid door answering from `dir` when the same was asked
  * before. A door that throws keeps nothing. `id` names the film whose
  * refused shots are remembered (`d.refusals`). */
@@ -127,26 +110,20 @@ export function paidOnce(d, dir, id = 'film') {
         changed = ['the realism judge refused the last one'];
       }
       const said = changed.length && memo.reasonFor(args.shot);
-      const takes = name === 'shot'
-        ? takesOf(d, dir, id, args.shot, ask) : null;
       // written down before it is asked for
-      takes?.add();
       countDoor(dir, id, name, args, said ? [...changed, said] : changed);
-      let got;
       try {
-        got = await d[name](args);
+        const got = await d[name](args);
         ask.done();
+        keep(entry(key), got);
+        past.add(slot, key, args);
+        if (name === 'shot') memo.boughtNow(args.shot);
+        return got;
       } catch (e) {
-        // nothing came of the call, so it was no take
-        takes?.undo();
         // a lost answer is looked up, not bought again
         if (openCall(e)) ask.unsent(); else ask.failed(e);
         throw e;
       }
-      keep(entry(key), got);
-      past.add(slot, key, args);
-      if (name === 'shot') memo.boughtNow(args.shot);
-      return got;
     }]);
   return { ...d, ...Object.fromEntries(wrapped), refusals: memo };
 }

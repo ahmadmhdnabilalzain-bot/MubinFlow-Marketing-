@@ -34,19 +34,18 @@ for (const name of PAID) {
   });
 }
 
-test('4k: one that then answers starts its count again, for two takes',
-  async () => {
+test('one that then answers starts its count again', async () => {
   const dir = tmp();
   let sent = 0;
   const d = { shot: async () => { if (++sent % 2) throw new Error('no');
     return { bytes: Buffer.from('f') }; } };
   const ask = (prompt) => paidOnce(d, dir, 'p1').shot({ ...ARGS.shot,
     prompt });
-  for (const p of ['a', 'b']) {
+  for (const p of ['a', 'b', 'c']) {
     await assert.rejects(ask(p), /^Error: no$/);
     await ask(p);
   }
-  assert.equal(sent, 4);
+  assert.equal(sent, 6);
 });
 
 test('a lost answer still being looked up is not a failed ask', async () => {
