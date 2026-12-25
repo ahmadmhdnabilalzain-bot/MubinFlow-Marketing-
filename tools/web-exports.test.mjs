@@ -1,14 +1,16 @@
-// The export choice of a scene clip (CAP-BAKE-EXPORTS): words read
-// into a format, a width and a frame rate. A clip of shader looks,
-// drawn by code, is refused, and no intake asks for one.
+// The export choice of a website order (CAP-BAKE-EXPORTS): the intake
+// answer reads into a format, a width and a frame rate. The clip it
+// filed was of shader looks, drawn by code: it is refused, in words.
 import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { CLIENT_MAX_WIDTH, exportName, formatsOf,
+import { CLIENT_MAX_WIDTH, exportName, exportsOf, formatsOf,
   parseExports } from './lib/web-exports.mjs';
 import { assemble } from './lib/web-assemble.mjs';
+import { buildMaker } from './lib/website-build-maker.mjs';
+import { openGate } from './lib/pre-make.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wex-'));
 const page = (props) => `<!doctype html><html lang="en" dir="ltr"><head>`
@@ -28,6 +30,21 @@ test('the client\'s words read into format, width and frame rate', () => {
   for (const none of ['none', 'No', ' page clip only. ', '', null]) {
     assert.equal(parseExports(none), null, String(none));
   }
+});
+
+test('an order holds its choice as the chat floor answer or a '
+  + 'recorded brief\'s own field', () => {
+  const dir = tmp();
+  const f = (n, v) => { const p = path.join(dir, n);
+    fs.writeFileSync(p, JSON.stringify(v)); return p; };
+  const chat = { intake: { kind: 'chat', file: f('c.json', { floor: {
+    exports: { value: 'webm 4k 120 fps', at: 'x' } } }) } };
+  assert.equal(exportsOf(chat).width, 1920);
+  const stand = { intake: { file: f('s.json', { exports: 'mp4 1280 24' }) } };
+  assert.equal(exportsOf(stand).width, 1280);
+  const none = { intake: { kind: 'chat', file: f('n.json', { floor: {} }) } };
+  assert.equal(exportsOf(none), null);
+  assert.equal(exportsOf({}), null);
 });
 
 test('the export file is named by its width and frame rate', () => {
@@ -51,6 +68,16 @@ test('4K is not offered: any spelling is made at 1920, with the '
   }
 });
 
+test('the export question names 1280 and 1920 and no 4K', () => {
+  const j = JSON.parse(fs.readFileSync(path.join(path.dirname(
+    new URL(import.meta.url).pathname), '../org/intake/website.json'),
+  'utf8'));
+  const q = JSON.stringify(j).match(/"id": ?"exports"[\s\S]*?"id":/)[0];
+  assert.match(q, /1280/);
+  assert.match(q, /1920/);
+  assert.doesNotMatch(q, /4K|2160|3840/i);
+});
+
 test('a clip of shader looks, drawn by code, is refused with or without '
   + 'an export choice, and nothing is written', async () => {
   for (const exports of [undefined, { format: 'both', width: 320,
@@ -62,4 +89,23 @@ test('a clip of shader looks, drawn by code, is refused with or without '
     assert.match(r.faults.join(), /scene-sequence: refused, it films/);
     assert.equal(fs.existsSync(path.join(o.dir, 'handoff')), false);
   }
+});
+
+test('the build step refuses, in words, an export of a shader scene '
+  + 'drawn by code, and only when the order asks for one', async () => {
+  const dir = tmp();
+  const intake = (v) => { const p = path.join(dir, 'i.json');
+    fs.writeFileSync(p, JSON.stringify({ brief: {}, ...v })); return p; };
+  const concept = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
+    layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' };
+  const make = (v) => buildMaker({ live: false, premake: openGate(),
+    read: () => ({ body: { landingConcepts: [concept] } }) })({ jobNumber:
+    'J', file: path.join(dir, 'order.json'), order: { records: [{
+      artifact: 'website-concept', files: ['c.json'] }], picks: [{
+      concept: 'c1' }], intake: { file: intake(v) } } });
+  const asked = await make({ exports: 'WebM, 1920, 120 fps' });
+  assert.equal(asked.ok, false);
+  assert.match(asked.message, /code draws no scene/);
+  const none = await make({});
+  assert.doesNotMatch(none.plan.task, /own video file/);
 });

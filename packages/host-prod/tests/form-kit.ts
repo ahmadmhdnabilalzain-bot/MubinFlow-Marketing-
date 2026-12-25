@@ -33,8 +33,8 @@ export async function world(start = Date.UTC(2026, 11, 7, 6)) {
 export type World = Awaited<ReturnType<typeof world>>;
 
 export const deliver = (w: { hh: Parameters<typeof receiveSite>[0] },
-  job: string, email = OWNER, named: string | null = null) =>
-  receiveSite(w.hh, { client: CLIENT, job, named, email: async () => email,
+  job: string, email = OWNER) => receiveSite(w.hh, { client: CLIENT, job,
+  email: async () => email,
   orderDir: fs.mkdtempSync(path.join(os.tmpdir(), "rx-")),
   files: [{ path: "c.html", bytes: new TextEncoder().encode(PAGE) }] },
 ENV);

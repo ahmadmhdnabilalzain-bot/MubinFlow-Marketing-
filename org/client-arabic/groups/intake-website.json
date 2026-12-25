@@ -45,6 +45,10 @@
    "Do you need a single high-converting landing page, or ",
    "several pages (services, about, case studies)?"
   ],
+  "q.tools": [
+   "Which tools must the site connect to: WhatsApp, booking, ",
+   "CRM, payment, email? Say none if none."
+  ],
   "q.language": [
    "Should the site be in English, Arabic or both? The Arabic ",
    "will be Modern Standard Arabic."
@@ -66,6 +70,10 @@
    "Who will update text, prices or blog posts after launch?"
   ],
   "q.launch": "By what date do you need the site live?",
+  "q.enquiries": [
+   "Where must form enquiries arrive (which email, WhatsApp ",
+   "number or system), and who answers them?"
+  ],
   "stage.local-details": "Local details",
   "q.licence": [
    "Does the footer need to show a UAE trade licence number, a ",
@@ -142,6 +150,10 @@
    "هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة صفحات ",
    "(الخدمات، من نحن، دراسات الحالة)؟"
   ],
+  "q.tools": [
+   "بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، إدارة ",
+   "العملاء، الدفع، البريد؟ اكتب لا شيء إن لم يكن هناك."
+  ],
   "q.language": [
    "هل يكون الموقع بالإنجليزية أم بالعربية أم بهما؟ سيُكتب ",
    "المحتوى العربي بالفصحى المعاصرة."
@@ -164,6 +176,10 @@
   ],
   "q.launch": [
    "في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟"
+  ],
+  "q.enquiries": [
+   "إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو رقم ",
+   "WhatsApp أو نظام)، ومن يردّ عليها؟"
   ],
   "stage.local-details": "التفاصيل المحلية",
   "q.licence": [

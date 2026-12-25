@@ -70,10 +70,6 @@ const hostLines = (f) => [['inbox', 'Contact requests inbox'],
   ['app', 'Client app address']].filter(([k]) => f.host?.[k])
   .map(([, what]) => `\n${what}: ${GIVEN}.`).join('');
 
-// what the forms do, and no more: no CRM or other system is connected
-const FORMS = 'each enquiry is sent to you by e-mail; no other system '
-  + 'is connected';
-
 const limitsOf = (f) => {
   // each footer line stands alone: only so is the maker line exempt
   const footer = f.footer?.lines?.length
@@ -82,7 +78,7 @@ const limitsOf = (f) => {
   const out = list(f.bans ?? f.forbidden);
   return { budget: notGiven('a website budget'),
     deliveryWeeks: notGiven('a delivery time'),
-    tech: `Forms: ${FORMS}${hostLines(f)}${footer}`.trim(),
+    tech: `Forms: ${f.tools}${hostLines(f)}${footer}`.trim(),
     outOfScope: out.filter((x) => !/headline|verbatim|as written/i
       .test(x)) };
 };

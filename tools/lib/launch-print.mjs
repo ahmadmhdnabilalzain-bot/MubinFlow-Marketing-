@@ -4,15 +4,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
-import { enquiryWaysOf } from './enquiry-ways.mjs';
 import { fingerprintOf, inboxPrint }
   from '../../packages/site-deploy/src/fingerprint.mjs';
 
-/** The order's own inbox, else the address the client named for
- * enquiries, else the host's setting; null: none yet. */
+/** The order's own inbox, else the host's setting; null: none yet. */
 export const inboxOf = (order, env = process.env) =>
-  order.hosting?.inbox || enquiryWaysOf(order).email
-  || env.SITE_FORM_INBOX || null;
+  order.hosting?.inbox || env.SITE_FORM_INBOX || null;
 
 /** { fingerprint, inbox } of the order's newest build, both hashes; null
  * when it has no build on disk. */

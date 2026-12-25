@@ -31,7 +31,25 @@ const GROUPS = {
     + 'sentence caption. Each block holds its real text as the '
     + 'fallback. The hero also shows the order\'s own picture '
     + 'assets/marsa-roasters-copper-coffee-bean.png as a plain <img> '
+    + 'with its alt text.',
+  c: 'The hero background is a slow sequence of two shader looks: place '
+    + 'the block scene-sequence (looks jade-flute-glass-001 and '
+    + 'ember-rays-011, join dissolve, shotSeconds 1, joinSeconds 0.3) '
+    + 'with a one-sentence caption. It holds its real text as the '
+    + 'fallback. The hero also shows the order\'s own picture '
+    + 'assets/marsa-roasters-copper-coffee-bean.png as a plain <img> '
     + 'with its alt text.' };
+
+/** The client's export answer, as a recorded brief holds it (a chat
+ * intake holds it as the floor answer `exports`, tested apart; an order
+ * on a chat intake also waits for the client's read-back, a seam of its
+ * own that this run does not fake). */
+export const EXPORT_ANSWER = 'WebM, 4K, 120 frames a second';
+function exportAnswer(file) {
+  const i = JSON.parse(fs.readFileSync(file, 'utf8'));
+  i.exports = EXPORT_ANSWER;
+  fs.writeFileSync(file, JSON.stringify(i));
+}
 
 // the flow's answer-block gate counts the paragraph under each heading
 const WORDS = ' Under the h1 and under every h2 write one paragraph of '
@@ -59,6 +77,8 @@ export function seedBake(out, set, picture) {
   const doc = JSON.parse(fs.readFileSync(cf, 'utf8'));
   doc.body.landingConcepts[0].heroTreatment = GROUPS[set] + WORDS;
   fs.writeFileSync(cf, JSON.stringify(doc));
+  if (set === 'c') exportAnswer(path.join(path.dirname(file),
+    'intake.json'));
   const dir = path.join(out, 'files');
   fs.mkdirSync(dir, { recursive: true });
   const assets = [picture];

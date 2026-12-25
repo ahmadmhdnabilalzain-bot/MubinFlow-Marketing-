@@ -95,9 +95,9 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
   "website": {
     site: true, brandSource: true,
     required: ["contact", "site", "offer", "action",
-              "whyUs", "feel", "pages", "language",
+              "whyUs", "feel", "pages", "tools", "language",
               "domain", "launch", "enquiries"],
-    optional: [...MARKETING_CHAT_ASKED, "testimonials", "prices",
+    optional: [...MARKETING_CHAT_ASKED, "exports", "testimonials", "prices",
               "traffic", "maintainer", "licence"] },
 };
 

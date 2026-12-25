@@ -14,8 +14,7 @@ function order(result: { ok: boolean }) {
   const file = path.join(dir, "order.json");
   writeFileSync(file, "{}");
   // a build the flow takes is a build record on the order; nothing else
-  const tools = { picks: () => null, namedInbox: () => null,
-    jobNumberOf: () => "MF-7",
+  const tools = { picks: () => null, jobNumberOf: () => "MF-7",
     flow: null, port: () => ({ run: async (_c: string, _o: string,
       step: string) => {
       mkdirSync(path.join(dir, "build"), { recursive: true });

@@ -24,8 +24,6 @@ export const SITE_HARD = 2000;
 export const HELD = "form-over";
 export const RATE = "form-rate";
 export const SEEN = "form-seen";
-/** An address the client named for enquiries, as `client/address`. */
-export const NAMED = "form-named";
 
 export type Keeping = { db: SqlRunner;
   time: { iso(): string; ms(): number };
@@ -36,14 +34,10 @@ export type Keeping = { db: SqlRunner;
 export const uaeDay = (ms: number): string =>
   new Date(ms + 4 * 3_600_000).toISOString().slice(0, 10);
 
-/** The address the client named for enquiries, as filed; else the
- * client's address as it is now, else the one on the form. */
+/** The client's address as it is now, else the one on the form. */
 export async function addressOf(h: Keeping, client: string,
   filed: string): Promise<string> {
   try {
-    const named = await h.db.query("select 1 from host_kv where area = $1 "
-      + "and key = $2", [NAMED, `${client}/${filed}`]);
-    if (named.rows.length) return filed;
     if (h.emailOf) return await h.emailOf(client) ?? filed;
     const a = await h.ports?.store.get(client, "signup-account", client);
     return a?.ok ? a.record.email : filed;

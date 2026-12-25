@@ -18,7 +18,7 @@ function world(clients: string[], page: (c: string) => string) {
     fs.writeFileSync(path.join(d, "build", page(c)), "x");
   }
   const tools = { picks: () => null, flow: null,
-    namedInbox: () => null, jobNumberOf: (f: string) => `J-${clients.find((c) =>
+    jobNumberOf: (f: string) => `J-${clients.find((c) =>
       f.startsWith(dirs.get(c)!))}`,
     port: (c: string) => ({ orders: async () => [c],
       state: async () => ({ step: "hosting" }) }) };

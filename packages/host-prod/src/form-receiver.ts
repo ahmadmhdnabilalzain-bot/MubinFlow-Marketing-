@@ -15,7 +15,7 @@ import {
   createFormHandler, FormSpec, notice, type InboxPort, type Lang,
 } from "@payroll/marketing-site-forms";
 import { callerOf, limited } from "./form-limits";
-import { addressOf, keep, NAMED, type Keeping } from "./form-overflow";
+import { addressOf, keep, type Keeping } from "./form-overflow";
 import { mailTransportOf } from "./mail-transport";
 
 type Env = Record<string, string | undefined>;
@@ -53,8 +53,6 @@ export async function receiveSite(h: Receiving, i: { client: string;
   job: string; orderDir: string;
   /** Read only when the site has a form. */
   email: () => Promise<string | null>;
-  /** The address the client named for enquiries, when they named one. */
-  named?: string | null;
   files: SiteFile[] }, env: Env = process.env):
   Promise<{ ok: true; files: SiteFile[] } | { ok: false;
     message: string }> {
@@ -63,7 +61,7 @@ export async function receiveSite(h: Receiving, i: { client: string;
   const base = receiverBase(h, env);
   if (!base) return { ok: false, message: "the site has a form and the "
     + "host has no public address (app.origin) to receive it" };
-  const email = i.named || await i.email();
+  const email = await i.email();
   if (!email) return { ok: false, message: "the site has a form and "
     + "no e-mail address of the client is on file" };
   const site = i.job.toLowerCase();
@@ -76,11 +74,6 @@ export async function receiveSite(h: Receiving, i: { client: string;
   });
   if (bad.length) return { ok: false, message: "the site's form settings "
     + `cannot be used: ${bad.join("; ")}` };
-  if (i.named) {
-    await h.db.query("insert into host_kv values ($1, $2, '1', $3) on "
-      + "conflict (area, key) do nothing",
-    [NAMED, `${i.client}/${i.named}`, h.time.iso()]);
-  }
   for (const [id, spec] of specs) {
     await h.db.query("insert into host_kv values ($1, $2, $3, $4) on "
       + "conflict (area, key) do update set value = excluded.value, "
