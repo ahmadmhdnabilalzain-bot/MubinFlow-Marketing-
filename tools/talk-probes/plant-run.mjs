@@ -13,7 +13,7 @@ try {
   error = `${e.name}: ${e.message}`.slice(0, 300);
 }
 process.stdout.write(`PLANT ${JSON.stringify({ ruled: seen.ruled,
-  reached: seen.reached, files: [...seen.files], error,
+  reached: seen.reached, files: [...seen.files], at: [...seen.at], error,
   talk: talk && { stands: talk.stands, acted: talk.acted,
     state: talk.state } })}\n`);
 process.exit(0);

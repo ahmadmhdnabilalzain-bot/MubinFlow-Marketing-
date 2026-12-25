@@ -17,9 +17,15 @@ const rules = (n) => (n.type === 'CallExpression'
   || (n.type === 'ObjectMethod' && n.key.name === 'rule')
   || (n.type === 'ObjectProperty' && n.key.name === 'rule' && isFn(n.value));
 
-export function ruledFiles(root) {
-  return sources(path.join(root, 'tools')).filter((f) => {
+const found = (n, test) => (test(n) ? n : kids(n).reduce((got, c) => got
+  ?? found(c, test), null));
+
+/** Every such file with the line of its first ruled talk. */
+export function ruledSites(root) {
+  return sources(path.join(root, 'tools')).flatMap((f) => {
     const tree = treeOf(fs.readFileSync(f, 'utf8'), f);
-    return some(tree, talks) && some(tree, rules);
-  }).map((f) => path.relative(root, f)).sort();
+    const at = some(tree, talks) && found(tree, rules);
+    return at ? [{ file: path.relative(root, f), line: at.loc.start.line }]
+      : [];
+  }).sort((a, b) => a.file.localeCompare(b.file));
 }

@@ -4,15 +4,19 @@
 // handed those words. TALK_PLANT=same makes each stand-in then give what it
 // gave before: a maker that changes nothing.
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
-export const seen = { ruled: 0, reached: 0, files: new Set() };
+export const seen = { ruled: 0, reached: 0, files: new Set(),
+  at: new Set() };
 
+// a ruling's call site is many awaits down
+Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
 const textOf = (v) => (typeof v === 'string' ? v : v?.text);
 const args = (a) => { try { return JSON.stringify(a) ?? ''; } catch {
   return ''; } };
 const callers = () => [...new Error().stack.matchAll(
-  /\/(tools\/(?!talk-probes)[\w./-]+?\.mjs)/g)].map((m) => m[1]);
+  /\/(tools\/(?!talk-probes)[\w./-]+?\.mjs):(\d+)/g)]
+  .map((m) => ({ file: m[1], at: `${m[1]}:${m[2]}` }));
 
 // `proceed` is how a ruling says the same where it has no `stands`
 /** The stand-in's reply, with a ruling turned against the work. */
@@ -22,7 +26,10 @@ function turned(out, files) {
     === 'boolean');
   if (!flag) return out;
   seen.ruled += 1;
-  files.forEach((f) => seen.files.add(f));
+  files.forEach((f) => {
+    seen.files.add(f.file);
+    seen.at.add(f.at);
+  });
   const mine = { ...said, [flag]: false, words: MARK };
   if (typeof out === 'string') return JSON.stringify(mine);
   return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
