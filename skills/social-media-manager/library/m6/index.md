@@ -22,7 +22,6 @@ Meta and TikTok help pages could not be read here and are marked.
   when an account is taken.
 - [Sector approvals](sector-approvals.md): read before a regulated
   sector calendar.
-- [Shoot logistics](shoot-logistics.md): read before a shoot day.
 - [Capacity model](capacity-model.md): read to size work and train a
   client team.
 - [Choose route and format](choose-route-and-format.md): read to pick

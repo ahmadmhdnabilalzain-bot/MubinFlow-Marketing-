@@ -43,10 +43,7 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
 8. **Add Arabic** when specified: [bilingual RTL](bilingual-rtl-pages.md).
 9. **Add the consent gate and tracking**:
    [tracking](tracking-implementation.md).
-10. **Add test hooks**: `data-test` attributes and the experiment
-    event if the spec lists variants:
-    [A/B hooks](../frameworks/ab-test-hooks.md).
-11. **Add search basics**: title, description, canonical, `noindex` for
+10. **Add search basics**: title, description, canonical, `noindex` for
     paid-only pages unless told otherwise, social preview image, schema
     only if the `seo-change-set` asks.
 12. **Deploy to staging** with HTTP authentication and `noindex`.

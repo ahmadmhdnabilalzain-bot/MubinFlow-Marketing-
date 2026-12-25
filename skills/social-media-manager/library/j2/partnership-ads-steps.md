@@ -52,8 +52,7 @@ the chosen post and cannot be edited in Ads Manager [S7803].
    paid use, priced in the contract.
 3. **Do not edit the creator's words.** Where the platform fixes the caption,
    brief the caption before the post, not after.
-4. **Keep the label.** Boosted creator posts keep disclosure; see the [permits
-   checklist](../../checklists/creator-and-shoot-permits.md).
+4. **Keep the label.** Boosted creator posts keep disclosure.
 5. **Log the code and its end date** in the campaign file; an expired code
    ends the ad.
 6. **Read paid and organic apart** in the report; paid metrics count within

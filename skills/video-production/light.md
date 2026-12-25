@@ -7,7 +7,6 @@ Read when planning or judging the light of a shot: where the shoot
 happens, what time, which window, which lamp, what to ask a client
 who has only a phone. The agent writes the light plan; a person sets
 it up. Framing is in [framing-composition.md](framing-composition.md).
-Phone settings that hold exposure: [phone-shooting.md](phone-shooting.md).
 
 Verified: 2026-12-06
 
@@ -77,9 +76,8 @@ same shot. [judgment]
 
 - Expose for the skin of the main subject, not for the room. Ask the
   person filming to tap the face and slide the exposure so the skin
-  is a natural mid-tone; then lock exposure and focus on the phone
-  ([phone-shooting.md](phone-shooting.md)). Done when the face is
-  neither a bright patch nor a dark mask.
+  is a natural mid-tone; then lock exposure and focus on the phone.
+  Done when the face is neither a bright patch nor a dark mask.
 - Deep skin tones need more light on the face, not a brighter
   background; add a reflector to the shadow side. Do not raise
   exposure until the background clips.
@@ -97,8 +95,7 @@ same shot. [judgment]
   [judgment]
 - Keep the light on the face the same across cuts. A person who is
   warm in shot one and green in shot two needs one white balance set
-  ([phone-shooting.md](phone-shooting.md) locks it; Apple lists a
-  Lock White Balance setting for video [S27]).
+  (Apple lists a Lock White Balance setting for video [S27]).
 - Gold, cream and tan wall colours reflect and tint skin; frame
   against a neutral wall or move the subject a metre away.
 - The colour pass is in the edit: the `video-editing` pack. Say in

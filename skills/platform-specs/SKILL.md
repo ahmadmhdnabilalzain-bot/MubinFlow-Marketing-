@@ -149,8 +149,6 @@ Paid formats
   switch a creative enhancement on or off by API.
 - [TV, cinema and Anghami masters](ads/broadcast-cinema-and-anghami.md):
   read when mastering a spot for a Gulf channel, cinema or Anghami.
-- [DOOH](ads/dooh.md): read when sizing or exporting a digital
-  out-of-home file, with the out-of-home pack for the owner's sheet.
 
 Delivery ceilings
 - [Delivery ceilings](delivery-ceilings.md): read first when choosing
@@ -165,10 +163,6 @@ Delivery ceilings
   paid placement delivers.
 
 Other
-- [Email](email.md): read when building an email template or checking
-  rendering, image weight or dark mode.
-- [SMS segments](sms-segments.md): read when costing or writing an SMS:
-  160 or 70 characters, joined parts of 153 or 67, Arabic, euro sign.
 - [Quick reference](quick-reference.md): read first, for the handful
   of sizes that cover most work.
 - [Refresh procedure](refresh-procedure.md): read when a figure is

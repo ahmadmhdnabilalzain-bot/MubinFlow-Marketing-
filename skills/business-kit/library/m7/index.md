@@ -16,7 +16,6 @@ signature file.
 ## Topics
 
 - [guideline-to-kit](guideline-to-kit.md): read to map rules to items.
-- [einvoice-layout](einvoice-layout.md): read for invoice slots.
 - [email-signature-clients](email-signature-clients.md): read for mail
   clients, limits and Arabic.
 - [arabic-in-office-tools](arabic-in-office-tools.md): read for Word,

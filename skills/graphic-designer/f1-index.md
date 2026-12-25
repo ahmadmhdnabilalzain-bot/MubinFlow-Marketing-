@@ -26,7 +26,6 @@ Craft files, by topic:
   [density](library/f1/density-and-rhythm.md),
   [long documents](library/f1/long-documents.md),
   [slides](library/f1/slide-design.md),
-  [email](library/f1/email-design.md),
   [share images](library/f1/share-image-matrix.md),
   [stickers](library/f1/stickers.md).
 - Tools: [Inkscape](library/f1/tools-inkscape.md),
@@ -37,9 +36,7 @@ Craft files, by topic:
   [Canva depth](library/f1/tools-canva-depth.md).
 
 Worked examples (fictional clients):
-[Rimal share image, stickers, email](library/f1/rimal-share-sticker-email.md),
 [Sahaab retouch and icons](library/f1/sahaab-retouch-and-icons.md),
-[Daleel free-tool brochure](library/f1/daleel-free-tool-brochure.md),
 [Marjan pattern and mockup](library/f1/marjan-pattern-and-mockup.md).
 
 Paid tools (Adobe suite, Glyphs, Figma Dev Mode) are named in

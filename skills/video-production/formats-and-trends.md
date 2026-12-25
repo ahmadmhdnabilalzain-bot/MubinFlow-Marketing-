@@ -38,10 +38,8 @@ Pick the format after the idea, not before. [judgment]
 - **Skit or POV.** A short scene with a character. Good for reach and
   brand personality; high cost in script and acting; poor for brands
   that need gravity.
-- **Customer story or review.** Real person, written consent
-  ([ugc-and-rights.md](ugc-and-rights.md)). Strong proof; UGC is not sold until
-  talent
-  signs up.
+- **Customer story or review.** Real person, written consent. Strong
+  proof.
 - **Day in the life or tour.** A place and a person. Good for
   hospitality, schools.
 - **Reply to a comment or question.** Reuses a real viewer question

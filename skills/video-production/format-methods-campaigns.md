@@ -194,9 +194,6 @@ tier ([budgets-and-roles.md](budgets-and-roles.md)). [judgment]
 - Social-first talking head: [talking-head.md](talking-head.md).
 - Animation-led storytelling: motion-graphics steps with character
   and story ([story-craft.md](story-craft.md)).
-- UGC-style content (not sold until talent signs up):
-  [ugc-and-rights.md](ugc-and-rights.md); label it
-  where a viewer could mistake it for an unpaid customer.
 - Photo-led editorial or carousel: photography campaign; the graphic
   designer for layout.
 - Corporate presentation and internal communication: corporate

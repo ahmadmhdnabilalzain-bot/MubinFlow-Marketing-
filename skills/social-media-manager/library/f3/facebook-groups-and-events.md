@@ -89,8 +89,7 @@ upgraded there can be seen and deleted but not edited on Facebook.
    ticketing page in the first line.
 4. **Trap.** "Interested" counts are not attendance; plan catering
    from the client's own sign-up, never from the Event count.
-5. Event photography and filming follow the
-   [permits checklist](../../checklists/creator-and-shoot-permits.md).
+5. Event photography and filming need permits and consent.
 
 ## Choosing
 

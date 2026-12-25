@@ -80,9 +80,12 @@ client's release and an operator build from the spec with test cases.
 - Sending won deals after the window closes [c35].
 
 ## Pages behind the tags (read 6 to 10 December 2026)
-- [c34] <https://developers.facebook.com/documentation/ads-commerce/conversions-api/best-practices>
+- - [c34]
+  <https://developers.facebook.com/documentation/ads-commerce/conversions-api/best-practices>
 - [c35] <https://support.google.com/google-ads/answer/10029210?hl=en>
-- [c54] <https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration>
-- [c82] <https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html>
+- - [c54]
+  <https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration>
+- - [c82]
+  <https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html>
 - [c83] <https://www.hubspot.com/data-centers>
 - [c84] <https://www.salesforce.com/eu/products/hyperforce-uae/>

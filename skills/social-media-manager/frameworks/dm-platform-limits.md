@@ -116,7 +116,10 @@ Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
 
 ## Pages behind the tags (read 10 December 2026)
-- [d90] <https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api>
-- [d91] <https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api/private-replies/>
-- [d92] <https://developers.facebook.com/docs/messenger-platform/policy/policy-overview>
+- - [d90]
+  <https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api>
+- - [d91]
+  <https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api/private-replies/>
+- - [d92]
+  <https://developers.facebook.com/docs/messenger-platform/policy/policy-overview>
 - [d93] <https://developers.facebook.com/docs/graph-api/overview/rate-limiting/>

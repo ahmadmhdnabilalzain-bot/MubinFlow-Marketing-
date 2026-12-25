@@ -23,7 +23,6 @@ formats and limits from `platform-specs`.
 2. Choose the format file and read it: [long
    documents](long-documents.md),
    [slides](slide-design.md),
-   [email](email-design.md),
    [share images](share-image-matrix.md),
    [stickers](stickers.md). Done when the limits are
    written on the note.

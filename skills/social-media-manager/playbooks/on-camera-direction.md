@@ -17,10 +17,9 @@ done by the client's own lead or the creator.
   willingness, a fit with the audience's language, and consent in
   writing. Regulated roles (doctor, adviser) need the client's expert
   to approve the words and any claims.
-- A staff member: good for behind the scenes and how-to; voluntary
-  (see [UGC and advocacy](ugc-and-advocacy.md)).
+- A staff member: good for behind the scenes and how-to; voluntary.
 - A creator: for reach and for an audience the brand lacks; permits and
-  disclosure apply (see [permits](../checklists/creator-and-shoot-permits.md)).
+  disclosure apply.
 - A generated presenter: only if the app's tools allow it, labelled,
   never as a real doctor, patient or staff member (see
   [smart production](../frameworks/ai-production.md)).

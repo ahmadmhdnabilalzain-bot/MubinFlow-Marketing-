@@ -84,7 +84,8 @@ date read before acting.
   ads. Not manual ad sets by interest, which the format removes.
 - A fintech or loan app that falls under a special ad category:
   the Advantage+ app campaign cannot carry one, so use the manual
-  structure and read the policy first ([compliance](../../../compliance/SKILL.md)).
+  structure and read the policy first
+  ([compliance](../../../compliance/SKILL.md)).
 - iOS app already promoted by another agency's ad account: stop; a
   second SKAdNetwork campaign for the same app is not allowed [S36].
 - Need target cost on iOS: with Campaign Budget Optimization the

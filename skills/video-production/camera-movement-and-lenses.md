@@ -173,8 +173,7 @@ Cannot (plan around it):
 - Optical shallow depth of field; software blur is imperfect.
 - Long zoom without loss: digital zoom past the real telephoto is a
   crop.
-- Clean audio from across a room: a microphone near the mouth
-  ([phone-shooting.md](phone-shooting.md)).
+- Clean audio from across a room: a microphone near the mouth.
 - A precise follow focus; Cinematic mode cannot save a missed focus.
 
 When a shot is beyond the phone, change the shot (closer, brighter,

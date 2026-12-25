@@ -17,7 +17,6 @@ Files of unit J9 for the creative director. Start with
 
 - [Dynamic creative](dynamic-creative.md): kit, rules, worst case.
 - [Email, web, app](email-web-app-direction.md): reading surfaces.
-- [Out-of-home and cinema](ooh-cinema-direction.md): glance and dark room.
 
 ## Responsibility
 

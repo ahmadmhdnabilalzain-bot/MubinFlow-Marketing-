@@ -8,8 +8,7 @@ coverage are the client's.
 ## Trigger
 
 A client asks for a live or event coverage. Uses the
-[live settings](live-settings-and-encoders.md),
-[shoot logistics](shoot-logistics.md) and
+[live settings](live-settings-and-encoders.md), and
 [sector approvals](sector-approvals.md) files. The agent plans; people run.
 
 ## Steps

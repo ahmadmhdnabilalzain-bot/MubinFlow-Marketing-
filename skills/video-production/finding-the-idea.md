@@ -121,8 +121,7 @@ Make a true fact bigger by form: scale, speed, repetition.
 A real customer says it, or their words are on screen.
 
 - Works when the words are specific, short and checkable; written
-  reviews with the customer's permission
-  ([ugc-and-rights.md](ugc-and-rights.md)).
+  reviews with the customer's permission.
 - Fails when the words are generic ("great service"), edited to say
   more than was said, or when the sector restricts testimonials or
   results (health: see Sahaab Skin Clinic below).

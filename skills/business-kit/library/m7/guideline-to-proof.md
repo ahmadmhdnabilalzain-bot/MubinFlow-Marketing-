@@ -23,8 +23,8 @@ Signed `brand-guidelines` and logo, the kit list, the client's tools
 3. Pick the tool by the client's file chain ([DTP tools and
    dielines](dtp-tools-and-dielines.md)). Done when the Arabic test is
    shown or the tool is kept to Latin.
-4. If the item is an invoice or quotation: slot to field one to one
-   ([e-invoice layout](einvoice-layout.md)). Done when the adviser is
+4. 4. If the item is an invoice or quotation: slot to field one to one. Done
+   when the adviser is
    named.
 5. If the item is for staff to edit: build the Office template and
    run the test paragraph ([Arabic in office tools](

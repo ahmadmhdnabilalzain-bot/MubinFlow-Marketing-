@@ -65,8 +65,7 @@ film; say so in the plan.
 1. Brief the crew the day before: shot list (arrival, hero moment,
    speakers, crowd, details, quotes), three must-have people, the
    hashtag, the posting windows.
-2. Pre-clear: permits, venue filming rules and photo consent (see
-   [permits checklist](../checklists/creator-and-shoot-permits.md)).
+2. Pre-clear: permits, venue filming rules and photo consent.
 3. Set a fast lane: a named approver, a 30-minute window per post,
    a posting rhythm (first post within 20 minutes of the opening,
    then one an hour) [judgment].

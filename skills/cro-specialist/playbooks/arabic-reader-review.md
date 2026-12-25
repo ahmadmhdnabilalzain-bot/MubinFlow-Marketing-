@@ -126,6 +126,7 @@ Daleel Home Care asks for an Arabic quote page. Defects: price shown
 names. The arabic-editor changes the address from masculine to a form
 that suits both and fixes two agreement errors. The reader panel
 reads it; two readers find the button "Send request" formal and
-prefer a plainer verb: a lead, so the editor adjusts it. The log notes: Arabic 3.1 per cent
+prefer a plainer verb: a lead, so the editor adjusts it. The log notes:
+Arabic 3.1 per cent
 against English 4.4, Arabic 80 per cent mobile Instagram, grade C;
 no figure quoted.

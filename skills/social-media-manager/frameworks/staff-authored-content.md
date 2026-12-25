@@ -20,8 +20,8 @@ Applies to Sahaab-type clinics and Tharwa-type firms most.
 5. Approval times: expert draft within 3 days, editor 2 days, then
    regulated review (Dr Reem for clinic claims) 2 days; put these in
    the calendar. Arabic drafts go to the Arabic editor.
-6. Staff posting on personal accounts: follow the staff-posting rules
-   in [UGC and advocacy](../playbooks/ugc-and-advocacy.md). Where staff
+6. 6. Staff posting on personal accounts: voluntary, in their own words.
+   Where staff
    are paid or gifted for promotion, the label and the permit apply.
    [S161]
 

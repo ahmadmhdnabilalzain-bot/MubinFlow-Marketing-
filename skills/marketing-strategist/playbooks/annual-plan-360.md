@@ -69,7 +69,8 @@ launch day (L).
    (client's own task). Label organic against paid ([organic and
    paid](../frameworks/organic-and-paid.md)).
 3. **Work back from L with each medium's lead time.** Longest first:
-   regulator or permit approvals, advertiser permits for creators (S57), film and print production,
+   regulator or permit approvals, advertiser permits for creators (S57),
+   film and print production,
    PR embargoes, retail listing dates. Done when no date depends on an
    unanswered approval.
 4. **Sequence the medium order** (see

@@ -13,7 +13,7 @@ TV and other screens. The batch method is in
 
 A creator post becomes an ad only with the creator's permission,
 given in the platform, not by message alone. The contract and usage
-terms come first (see [ugc-and-rights.md](ugc-and-rights.md)); the
+terms come first; the
 platform permission comes second and does not replace them.
 
 ### Meta partnership ads

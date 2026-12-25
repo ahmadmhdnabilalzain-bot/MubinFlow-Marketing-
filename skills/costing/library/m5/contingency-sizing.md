@@ -38,7 +38,7 @@ quote with a stated price.
   line; unused contingency is returned or shown as unspent, never
   kept as a hidden margin.
 - The cost sheet: no line. A hidden contingency is a margin by
-  another name ([quotes](../../frameworks/hybrid-shoot-and-quotes.md)).
+  another name.
 - Pass-through lines carry none: the supplier's quote is the cost
   ([pass-through](../../frameworks/pass-through-lines.md)).
 

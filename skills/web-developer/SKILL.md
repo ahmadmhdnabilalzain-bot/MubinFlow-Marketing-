@@ -204,7 +204,7 @@ Frameworks:
 - [Consent and data layer](frameworks/consent-and-data-layer.md): read for
   tags; [server-side and dedup](frameworks/server-side-and-dedup.md).
 - [Headless and SPA](frameworks/headless-and-spa.md): read for framework apps.
-- [Spam](frameworks/form-spam-controls.md), [A/B](frameworks/ab-test-hooks.md),
+- [Spam](frameworks/form-spam-controls.md),
   [staging](frameworks/staging-and-rollback.md),
   [pipeline](frameworks/delivery-pipeline-policy.md): read before live.
 - [Platform limits](frameworks/platform-limits.md): 429, caps, locales;

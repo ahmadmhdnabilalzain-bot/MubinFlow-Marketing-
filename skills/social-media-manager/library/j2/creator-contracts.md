@@ -27,8 +27,7 @@ business needs no such contract, but the permit rule still applies.
    live only after written approval. Regulated claims need the client's
    sign-off.
 4. **Disclosure**: the platform's paid-partnership label on, plus the UAE rule
-   for stating the relationship; see the [permits
-   checklist](../../checklists/creator-and-shoot-permits.md).
+   for stating the relationship.
 5. **Usage rights**: where the content may be used (organic repost, website,
    paid ads), for how long, in which markets, and whether the creator's face
    or voice may be used. Each extra use is priced.

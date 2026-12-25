@@ -34,8 +34,6 @@ description: >-
   checks disagree", then the [Arabic review]( checklists/arabic-review.md).
 - "The numbers do not match across documents", "the brochure says", "numbers in
   Arabic": [landing pages](playbooks/landing-page-copy.md), steps 8a and 9a.
-- "Reply now", "within the hour", "24/7", "same day": [email and
-  WhatsApp](playbooks/email-and-whatsapp.md), step 1a.
 - "Average", "median", "typical", "usually takes", "delivered only", "outside
   the works": [claims](frameworks/specificity-proof-claims.md), "Quoting a
   typical figure", then steps 6 to 8.
@@ -133,8 +131,7 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
   number runs, ad promise check.
 - [Company hero](playbooks/first-screen-company-site.md): company-site hero.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
-  brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
-  promises checked against operations (advice: we send no campaigns).
+  brief.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
   [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
@@ -212,8 +209,6 @@ Template, examples, checklists:
   [Daleel ads](examples/daleel-search-ads.md): a search matrix.
 - [Sahaab page](examples/sahaab-landing-page.md): medical copy.
   [Tharwa article](examples/tharwa-article.md): dated tax content.
-- [Rimal emails](examples/rimal-ramadan-emails.md): a sequence.
-  [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): templates.
 - [Launch platform](examples/raha-reopening-platform.md): a platform and film.
   [Recall notice](examples/hamra-recall-notice.md): a recall set.
 - [Instalment strings](examples/rasid-instalment-strings.md): a flow.
@@ -233,7 +228,6 @@ Template, examples, checklists:
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
   [Text hygiene](checklists/arabic-text-hygiene.md): "NFC", "zero hits".
-  [SMS test](checklists/sms-send-test.md): "test handset", "STOP".
 - [Ambition first](ambition-index.md): [files](library/ambition/index.md).
 - [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
 - [Site, language, practice](l8-index.md): [files](library/l8/index.md);

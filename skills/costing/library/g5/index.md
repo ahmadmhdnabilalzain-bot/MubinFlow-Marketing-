@@ -29,7 +29,6 @@ Sources S6000 to S6006 are in [sources](../../sources.md).
 
 ## Playbooks and examples
 
-- [Cost a shoot and its licences](cost-a-shoot-with-licences.md)
 - [Check a supplier quote](check-a-supplier-quote.md)
 - [Surf club film](example-surf-club-film.md)
 - [Bakehouse creator campaign](example-bakehouse-creator.md)
