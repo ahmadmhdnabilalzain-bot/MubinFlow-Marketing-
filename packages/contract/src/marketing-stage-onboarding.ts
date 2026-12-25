@@ -15,31 +15,6 @@ import {
   MarketingOnboardingPack,
 } from "./marketing-art-onboarding-pack";
 import {
-  MARKETING_RESOURCE_CONFIRMATION_HEADER,
-  MARKETING_RESOURCE_CONFIRMATION_SECTIONS,
-  MarketingResourceConfirmation,
-} from "./marketing-art-resource-confirmation";
-import {
-  MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_HEADER,
-  MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_SECTIONS,
-  MarketingSecurityQuestionnaireAnswers,
-} from "./marketing-art-security-questionnaire-answers";
-import {
-  MARKETING_COST_MODEL_HEADER,
-  MARKETING_COST_MODEL_SECTIONS,
-  MarketingCostModel,
-} from "./marketing-art-cost-model";
-import {
-  MARKETING_PROPOSAL_HEADER,
-  MARKETING_PROPOSAL_SECTIONS,
-  MarketingProposal,
-} from "./marketing-art-proposal";
-import {
-  MARKETING_PROPOSAL_DRAFT_HEADER,
-  MARKETING_PROPOSAL_DRAFT_SECTIONS,
-  MarketingProposalDraft,
-} from "./marketing-art-proposal-draft";
-import {
   MARKETING_ASSESSMENT_SOCIAL_HEADER,
   MARKETING_ASSESSMENT_SOCIAL_SECTIONS,
   MarketingAssessmentSocial,
@@ -70,16 +45,6 @@ import {
   MarketingAssessmentPaid,
 } from "./marketing-art-assessment-paid";
 import {
-  MARKETING_ASSESSMENT_CONVERSION_HEADER,
-  MARKETING_ASSESSMENT_CONVERSION_SECTIONS,
-  MarketingAssessmentConversion,
-} from "./marketing-art-assessment-conversion";
-import {
-  MARKETING_ASSESSMENT_LIFECYCLE_HEADER,
-  MARKETING_ASSESSMENT_LIFECYCLE_SECTIONS,
-  MarketingAssessmentLifecycle,
-} from "./marketing-art-assessment-lifecycle";
-import {
   MARKETING_ASSESSMENT_WEBSITE_HEADER,
   MARKETING_ASSESSMENT_WEBSITE_SECTIONS,
   MarketingAssessmentWebsite,
@@ -107,30 +72,10 @@ import {
 // the agency recommendation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_ONBOARDING = {
-  "cost-model": {
-    schema: MarketingCostModel,
-    sections: MARKETING_COST_MODEL_SECTIONS,
-    header: MARKETING_COST_MODEL_HEADER,
-  },
   "logo-brief": {
     schema: MarketingLogoBrief,
     sections: MARKETING_LOGO_BRIEF_SECTIONS,
     header: MARKETING_LOGO_BRIEF_HEADER,
-  },
-  "proposal": {
-    schema: MarketingProposal,
-    sections: MARKETING_PROPOSAL_SECTIONS,
-    header: MARKETING_PROPOSAL_HEADER,
-  },
-  "proposal-draft": {
-    schema: MarketingProposalDraft,
-    sections: MARKETING_PROPOSAL_DRAFT_SECTIONS,
-    header: MARKETING_PROPOSAL_DRAFT_HEADER,
-  },
-  "security-questionnaire-answers": {
-    schema: MarketingSecurityQuestionnaireAnswers,
-    sections: MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_SECTIONS,
-    header: MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_HEADER,
   },
   "access-checklist": {
     schema: MarketingAccessChecklist,
@@ -141,11 +86,6 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingOnboardingPack,
     sections: MARKETING_ONBOARDING_PACK_SECTIONS,
     header: MARKETING_ONBOARDING_PACK_HEADER,
-  },
-  "resource-confirmation": {
-    schema: MarketingResourceConfirmation,
-    sections: MARKETING_RESOURCE_CONFIRMATION_SECTIONS,
-    header: MARKETING_RESOURCE_CONFIRMATION_HEADER,
   },
   "assessment-social": {
     schema: MarketingAssessmentSocial,
@@ -176,16 +116,6 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingAssessmentPaid,
     sections: MARKETING_ASSESSMENT_PAID_SECTIONS,
     header: MARKETING_ASSESSMENT_PAID_HEADER,
-  },
-  "assessment-conversion": {
-    schema: MarketingAssessmentConversion,
-    sections: MARKETING_ASSESSMENT_CONVERSION_SECTIONS,
-    header: MARKETING_ASSESSMENT_CONVERSION_HEADER,
-  },
-  "assessment-lifecycle": {
-    schema: MarketingAssessmentLifecycle,
-    sections: MARKETING_ASSESSMENT_LIFECYCLE_SECTIONS,
-    header: MARKETING_ASSESSMENT_LIFECYCLE_HEADER,
   },
   "assessment-website": {
     schema: MarketingAssessmentWebsite,

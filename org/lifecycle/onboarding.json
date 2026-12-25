@@ -3,8 +3,6 @@
   "stage": "onboarding",
   "order": [
     "client-brief",
-    "security-questionnaire-answers",
-    "proposal-draft",
     "access-checklist",
     "onboarding-pack",
     "assessment-social",
@@ -13,33 +11,12 @@
     "assessment-arabic",
     "assessment-search",
     "assessment-paid",
-    "assessment-conversion",
-    "assessment-lifecycle",
     "assessment-website",
     "win-plan",
-    "cost-model",
-    "proposal",
     "agency-recommendation",
-    "resource-confirmation",
     "logo-brief"
   ],
   "artifacts": {
-    "cost-model": {
-      "needs": [
-        {
-          "artifact": "generation-plan",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "production-plan",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "on-event",
-      "clientApproval": "none",
-      "release": false,
-      "feeds": ["proposal", "agency-recommendation", "request-routing"]
-    },
     "logo-brief": {
       "needs": [
         {
@@ -52,46 +29,13 @@
       "release": true,
       "releasedBy": "client"
     },
-    "proposal-draft": {
-      "needs": [],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "proposal": {
-      "needs": [
-        {
-          "artifact": "cost-model",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
-    },
-    "security-questionnaire-answers": {
-      "needs": [],
-      "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
-    },
     "client-brief": {
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "client",
-      "needsWhen": [
-        {
-          "artifact": "proposal-draft",
-          "status": "draft",
-          "when": "the client came by a proposal",
-          "whenId": "came-by-proposal",
-          "holdsWhen": "client"
-        }
-      ]
+      "needsWhen": []
     },
     "access-checklist": {
       "needs": [
@@ -122,30 +66,6 @@
       "release": true,
       "releasedBy": "agent",
       "releaseSeat": "account-manager"
-    },
-    "resource-confirmation": {
-      "needs": [
-        {
-          "artifact": "agency-recommendation",
-          "status": "signed-off",
-          "clientApproved": true
-        },
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "access-checklist",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "onboarding-pack",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
     },
     "assessment-social": {
       "needs": [
@@ -213,28 +133,6 @@
       "clientApproval": "none",
       "release": false
     },
-    "assessment-conversion": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
-    "assessment-lifecycle": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "none",
-      "release": false
-    },
     "assessment-website": {
       "needs": [
         {
@@ -275,10 +173,6 @@
         {
           "artifact": "content-calendar",
           "status": "signed-off"
-        },
-        {
-          "artifact": "cost-model",
-          "status": "signed-off"
         }
       ],
       "cadence": "once",
@@ -317,20 +211,6 @@
           "holdsWhen": ["paid", "paid-social", "paid-search"]
         },
         {
-          "artifact": "assessment-conversion",
-          "status": "signed-off",
-          "when": "the client bought conversion",
-          "whenId": "assessment-conversion-sold",
-          "holdsWhen": ["conversion"]
-        },
-        {
-          "artifact": "assessment-lifecycle",
-          "status": "signed-off",
-          "when": "the client bought email-and-messaging",
-          "whenId": "assessment-lifecycle-sold",
-          "holdsWhen": ["email-and-messaging"]
-        },
-        {
           "artifact": "assessment-website",
           "status": "signed-off",
           "when": "the client bought website",
@@ -367,14 +247,6 @@
         },
         {
           "artifact": "assessment-paid",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-conversion",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "assessment-lifecycle",
           "status": "signed-off"
         },
         {

@@ -90,10 +90,10 @@
       "about": "What goes to the client, and the client brief.",
       "artifacts": [
         "social-report",
-        "performance-report", "service-update", "engagement-log",
+        "performance-report", "engagement-log",
         "client-brief", "access-checklist", "onboarding-pack",
         "assessment-social", "content-calendar", "community-rules",
-        "performance-dashboard", "client-report", "service-plan"
+        "performance-dashboard", "client-report"
       ]
     },
     "build-qa": {
@@ -115,12 +115,10 @@
       ],
       "about": "Search, paid, conversion and lifecycle work.",
       "artifacts": [
-        "assessment-search", "assessment-paid", "assessment-conversion",
-        "assessment-lifecycle", "seo-audit", "keyword-map",
+        "assessment-search", "assessment-paid", "seo-audit", "keyword-map",
         "seo-change-set", "paid-media-plan", "campaign-build",
-        "cro-audit", "experiment-plan", "landing-page-spec",
-        "lifecycle-map", "learning-log",
-        "ranking-report", "paid-report", "lifecycle-report"
+        "cro-audit", "learning-log",
+        "ranking-report", "paid-report"
       ]
     },
     "money-scope": {
@@ -130,8 +128,8 @@
       ],
       "about": "Money and scope: costs, budget, change of scope.",
       "artifacts": [
-        "budget-allocation", "request-routing", "cost-model", "win-plan",
-        "agency-recommendation", "effectiveness-case", "account-plan"
+        "budget-allocation", "request-routing", "win-plan",
+        "agency-recommendation"
       ]
     },
     "governance": {
@@ -141,7 +139,7 @@
       ],
       "about": "How the agency runs: security answers, reviews, SOPs.",
       "artifacts": [
-        "security-questionnaire-answers", "ops-review", "usage-report",
+        "usage-report",
         "sop"
       ]
     }
@@ -155,12 +153,10 @@
     "scope-change": "money-scope",
     "refund-request": "money-scope"
   },
-  "noApproval": [ "proposal-draft", "proposal", "resource-confirmation",
-        "status-report", "task-log",
+  "noApproval": [ "status-report", "task-log",
         "work-request", "creative-brief", "review-decision",
         "disclosure-record", "grade-pass", "sound-pass", "composite-pass",
         "publishing-log", "optimisation-plan", "client-update",
-        "escalation", "agency-scorecard",
-        "meeting-notes", "concept-cards", "card-preview"
+        "escalation", "meeting-notes", "concept-cards", "card-preview"
       ]
 }

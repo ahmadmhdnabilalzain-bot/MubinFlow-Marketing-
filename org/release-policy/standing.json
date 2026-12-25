@@ -109,21 +109,6 @@
       "inProduct": false
     },
     {
-      "id": "test-programme",
-      "name": "Test programme",
-      "owner": "cro-specialist",
-      "basedOn": "landing-page-spec",
-      "mustState": [
-        "named pages",
-        "traffic share",
-        "guardrails",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": true
-    },
-    {
       "id": "research-pull-rules",
       "name": "Research pull rules",
       "owner": "marketing-strategist",
@@ -159,15 +144,6 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2,
-      "inProduct": false
-    },
-    {
-      "id": "owner-scorecard-release",
-      "name": "Monthly scorecard to the owner",
-      "owner": "managing-director",
-      "basedOn": "agency-scorecard",
-      "mustState": ["recipient", "schedule", "owner", "limits", "end date"],
       "fromLevel": 2,
       "inProduct": false
     },

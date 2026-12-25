@@ -6,11 +6,7 @@
       "minFrameworks": 6,
       "minExamples": 2,
       "minSources": 15,
-      "templates": [
-        "proposal",
-        "proposal-draft",
-        "agency-scorecard"
-      ]
+      "templates": []
     },
     "account-manager": {
       "kind": "role",
@@ -20,7 +16,6 @@
       "minSources": 15,
       "templates": [
         "client-update",
-        "account-plan",
         "escalation",
         "work-request",
         "request-routing",
@@ -66,8 +61,6 @@
         "project-plan",
         "status-report",
         "task-log",
-        "service-plan",
-        "service-update",
         "meeting-notes",
         "website-launch"
       ]
@@ -79,10 +72,7 @@
       "minExamples": 2,
       "minSources": 15,
       "templates": [
-        "ops-review",
         "sop",
-        "resource-confirmation",
-        "security-questionnaire-answers",
         "usage-report"
       ]
     },
@@ -141,9 +131,7 @@
       "kind": "shared",
       "heldBy": "project-manager",
       "minSources": 11,
-      "templates": [
-        "cost-model"
-      ]
+      "templates": []
     },
     "gulf-reader": {
       "kind": "role",
@@ -240,8 +228,7 @@
         "performance-dashboard",
         "performance-report",
         "client-report",
-        "learning-log",
-        "effectiveness-case"
+        "learning-log"
       ]
     },
     "generation-specialist": {
