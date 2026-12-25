@@ -71,9 +71,9 @@ export async function briefChat(w: World, client: string, order: string,
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
-  for (const words of ["We bake custom cakes in Dubai for families.",
-    "Home, shop, about, contact; orders by WhatsApp on 0500000001; "
-      + "both languages. "
+  for (const words of ["We bake custom cakes in Dubai for families; "
+      + "orders by WhatsApp on 0500000001.",
+    "Home, shop, about, contact; orders by WhatsApp; both languages. "
       + "I like example.com/cakes.",
     "Yes, that is everything. I like example.com/cakes."]) {
     said.push(await chat.reply(client, words));

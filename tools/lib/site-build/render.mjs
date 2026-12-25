@@ -108,8 +108,18 @@ export function header(page, lang, ctx) {
     + `aria-label="${esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
 }
 
+/** The numbers the client gave for its site, on every page. */
+export function reachRow(facts) {
+  const { enquiryWhatsapp: chat, callPhone: call } = facts ?? {};
+  const tel = call && (call.startsWith('971') ? `+${call}` : call);
+  const links = [chat && `<a href="https://wa.me/${chat}">WhatsApp</a>`,
+    call && `<a href="tel:${tel}" dir="ltr">${tel}</a>`].filter(Boolean);
+  return links.length ? `<p class="reach">${links.join(' ')}</p>` : '';
+}
+
 export function footer(page, lang, ctx) {
   const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
+  lines.unshift(reachRow(ctx.facts));
   // the wordmark is the way home; the menu names the other pages
   // an English-only page is named as such (its Arabic title says so)
   // a staged site's footer carries the legal pages; the menu the rest
