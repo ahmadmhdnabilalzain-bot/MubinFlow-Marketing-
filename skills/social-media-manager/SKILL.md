@@ -139,29 +139,23 @@ Director. Paid amplification: PPC Specialist.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.
 - [Trend monitoring](playbooks/trend-monitoring.md): read to use a trend.
-- Held (4so), none sent: [creators](playbooks/creator-collaboration.md).
 - [Crisis](playbooks/crisis.md), [weekly report](playbooks/weekly-report.md).
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
 - [Generated film](playbooks/generated-film-for-reels.md): read for `film`.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
-- [Live](playbooks/live-and-event-coverage.md): read for lives, events.
-- [Live selling](playbooks/live-selling-show.md): read to sell on a live show.
 - [Social study](playbooks/social-study.md): client against the stored five.
-- [On camera](playbooks/on-camera-direction.md): read to direct a face.
 - [Flywheel](playbooks/repurposing-flywheel.md): read for one asset, 20 pieces.
 - [Listening to ideas](playbooks/listening-to-ideas.md): read to plan from talk.
 - [Paid creative](playbooks/paid-social-creative.md): read for Spark, ads.
 - [Commerce](playbooks/social-commerce-and-dm-funnels.md): read for shops, DMs.
 - [DM limits](frameworks/dm-platform-limits.md): read before a funnel.
 - [Content system](playbooks/content-system-and-batching.md): read to batch.
-- [Vendors](playbooks/production-vendors-and-budget.md): read for crew, budget.
 - [Profile and search](playbooks/profile-and-search.md): read for bios, tags.
 - [Boost hand-off](playbooks/boost-handoff.md): read to pick a post to boost.
 - [Instagram](playbooks/platform-instagram.md): read for Instagram.
 - [Stories](playbooks/stories.md): read to plan Stories and Highlights.
 - [Account stages](playbooks/instagram-account-stages.md): by follower stage.
-- [Brand collaborations](playbooks/brand-collaborations.md): a joint post.
 - [TikTok](playbooks/platform-tiktok.md): read for TikTok.
 - [Facebook](playbooks/platform-facebook.md): read for Facebook Pages.
 - [LinkedIn](playbooks/platform-linkedin.md): read for LinkedIn.
@@ -169,7 +163,6 @@ Director. Paid amplification: PPC Specialist.
 - [YouTube](playbooks/platform-youtube.md): read for YouTube and Shorts.
 - [Snapchat](playbooks/platform-snapchat.md): read for Snapchat.
 - [Pinterest](playbooks/platform-pinterest.md): read for Pinterest.
-- [WhatsApp Channels](playbooks/platform-whatsapp.md): read for Channels.
 - [Google Business Profile](playbooks/platform-gbp.md): read for GBP posts.
 - [The idea](frameworks/campaign-idea.md): before any calendar row, the one
   idea of a campaign.
@@ -189,7 +182,6 @@ Director. Paid amplification: PPC Specialist.
   cap promotion.
 - [Rejected tactics](frameworks/rejected-tactics.md): read when anyone
   proposes pods, follow and unfollow, swaps, bought engagement.
-- [Media kit](frameworks/creator-media-kit.md): read to brief a creator.
 - [Prompt cards](frameworks/ai-prompt-cards-social.md): read before using
   a model for analysis or drafts.
 - [Staff authors](frameworks/staff-authored-content.md): read when client
@@ -204,7 +196,6 @@ Director. Paid amplification: PPC Specialist.
 - [Repurposing](frameworks/repurposing.md): read to fit one post to each size.
 - [Response matrix](frameworks/response-matrix.md): read to route a reply
   and for the illness or product-safety minutes.
-- [Creator scoring](frameworks/creator-scoring.md): read to rank creators.
 - [Crisis severity](frameworks/crisis-severity.md): read to rate an incident.
 - [Ranking signals](frameworks/ranking-signals.md): read on "algorithm" claims.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.

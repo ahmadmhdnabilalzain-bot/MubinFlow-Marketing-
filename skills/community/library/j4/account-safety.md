@@ -31,10 +31,9 @@ Starting point (all [judgment]):
 3. **Business accounts own the page or channel**, not a personal
    profile that may leave; add and remove people through the business
    tool and keep the access list.
-4. **Least role** for everyone else: the roles table in
-   [roles and tiers](roles-and-tiers.md). Telegram keeps rights as
-   separate flags, so admin rights can be limited [S8007]; Discord
-   keeps administrator for few and warns about @everyone [S8003].
+4. **Least role** for everyone else. Telegram keeps rights as separate flags, so admin rights can be limited
+   [S8007]; Discord keeps administrator for few and warns about @everyone
+   [S8003].
 5. **Quarterly access review**: remove leavers the same day, check
    third-party apps and connected tools, check recovery e-mail and
    number belong to the client.

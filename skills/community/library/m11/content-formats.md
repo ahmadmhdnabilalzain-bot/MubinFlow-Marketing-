@@ -1,10 +1,8 @@
 # Community content formats: showcase, spotlight, and the rest
 
-Use when a members' space needs content that members make or star in:
-a customer showcase, a member spotlight, a question of the week, a
-"how I use it" thread. Not for paid creator work
-or the advocate list (see
-[advocate programme](../../playbooks/run-an-advocate-programme.md)).
+Use when a members' space needs content that members make or star in: a customer
+showcase, a member spotlight, a question of the week, a "how I use it" thread.
+Not for paid creator work or the advocate list.
 
 Decision rule: pick the format from who must do the work. If the
 member does nothing but say yes, use a spotlight. If the member
@@ -30,17 +28,15 @@ Each: rule, starting point, when to depart, trap.
    the text before it posts. Start: one a month. Depart: a business
    member may add a link; the client decides if that is promotion.
    Trap: a spotlight that is really an advert for the member's shop.
-3. Question of the week (see [polls and prompts](../j4/polls-and-prompts.md)).
-   Rule: same day, same slot, the result posted after. Trap: no
-   result post.
+3. Question of the week. Rule: same day, same slot, the result posted after.
+   Trap: no result post.
 4. "How I use it": members post a use; the manager collects the best
    into one pinned thread (pin steps: see
    [posts and pins](posts-pins-and-starters.md); no pin limit read for
    a members' space on any platform, so check the admin screen).
    Trap: instructions that are unsafe or void a
    warranty; read each before pinning.
-5. Ask the maker: staff answer for an hour. See
-   [events and AMAs](../j4/events-and-amas.md).
+5. Ask the maker: staff answer for an hour.
 6. Member win: a member's goal reached (a first run, a first loaf).
    Rule: the member names the win; the brand does not decide what
    counts. Trap: celebrating a purchase milestone, which reads as a
@@ -61,11 +57,8 @@ Each: rule, starting point, when to depart, trap.
 
 ## Cadence
 
-Starting point: one anchor format on a fixed day, one rotating format.
-Start with the one that costs the member least. Review after 8 weeks
-with [health metrics](../j4/health-metrics.md): did contributors
-beyond the usual five appear? If not, swap the format; do not push the
-same one harder.
+Starting point: one anchor format on a fixed day, one rotating format. Start
+with the one that costs the member least.
 
 ## Choosing
 

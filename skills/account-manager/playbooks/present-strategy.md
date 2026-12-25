@@ -66,8 +66,7 @@ objections from the client.
 - Client wants to "think about it": ask what information would make it a yes,
   and ask for a decision date.
 - Client asks for a lower price at this point: do not discount; offer a smaller
-  scope with the trade stated (see
-  [Negotiation and scope economics](../frameworks/negotiation-scope.md)).
+  scope with the trade stated.
 - A senior person who was not pre-wired objects: thank them, restate their
   concern, offer a written reply within two days, take no decision.
 - Government-linked or family-owned decision cycles: allow three to six weeks

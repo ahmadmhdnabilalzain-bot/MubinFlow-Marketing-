@@ -64,8 +64,6 @@ where the pack holds it:
 - Cost, budget: [budget and commercials](budget-and-commercials.md).
 - Risk and issues: [risk register](risk-register.md).
 - Change control: [change control](../playbooks/change-control.md).
-- Procurement: [supplier booking](../playbooks/supplier-booking.md) and
-  [tender costing](../playbooks/tender-costing.md).
 - Stakeholders, communication: [stakeholder map](
   ../playbooks/stakeholder-map-and-contact-report.md).
 - Quality, acceptance: [gate](../playbooks/pre-delivery-gate.md).

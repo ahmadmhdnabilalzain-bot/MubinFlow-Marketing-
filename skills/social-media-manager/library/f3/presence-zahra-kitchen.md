@@ -21,14 +21,8 @@ already ask each other for recommendations.
 Options weighed: a Facebook Group, a TikTok LIVE, a LinkedIn
 programme, a Snap Lens.
 
-- **Chosen: private Facebook Group**, per the
-  [groups file](facebook-groups-and-events.md). Mothers
-  already trade recommendations in Groups; the product is weekly, so a
+- **Chosen: private Facebook Group.** Mothers already trade recommendations in Groups; the product is weekly, so a
   weekly reason to talk exists (what is in the box, swaps, reviews).
-- **Not TikTok LIVE**: the brand has no host and 4 hours a week
-  cannot feed a LIVE run; the
-  [TikTok file](tiktok-shop-and-live.md) wants a host
-  and a desk.
 - **Not LinkedIn**: the buyer is a parent choosing dinner, not a
   professional choosing a supplier.
 - **Not a Lens**: a build costs more than one week of box sales and

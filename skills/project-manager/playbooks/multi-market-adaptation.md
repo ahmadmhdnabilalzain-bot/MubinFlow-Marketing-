@@ -110,9 +110,8 @@ run in parallel with edits to the same file.
 
 ## 5. Cost and effort
 
-Add the Arabic rows to the costing ([tender costing](tender-costing.md))
-as days per language. Do not treat adaptation as a percentage of the
-master.
+Add the Arabic rows to the costing as days per language. Do not treat adaptation
+as a percentage of the master.
 
 ## Failures
 

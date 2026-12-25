@@ -24,9 +24,7 @@ when to depart, the trap and a "Choosing" part.
 
 ## Delivery types (playbooks)
 
-- [Event and activation delivery](event-delivery.md) (advice only)
 - [Website and app delivery](website-delivery.md)
-- [Production coordination](production-coordination.md) (advice only)
 
 ## Quality, closing and learning
 
@@ -38,7 +36,6 @@ when to depart, the trap and a "Choosing" part.
 
 - [Rimal: schedule risk run](g10-schedule-sim-rimal.md)
 - [Tharwa: charter](g10-charter-tharwa.md)
-- [Rimal: tasting event](g10-event-rimal.md) (advice only)
 - [Sahaab: site UAT and live checks](g10-website-sahaab.md)
 - [Noor: closure note](g10-closure-noor.md)
 

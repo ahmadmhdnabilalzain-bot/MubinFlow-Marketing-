@@ -41,8 +41,6 @@ Find the client's words, open that file first, then the pre-flight check.
 - "is this claim allowed", "who signs off the claim", "regulator
   wording", "disputed element": [who decides a
   claim](media-content-standards.md#who-decides).
-- "sender ID", "AD-", "SMS window", "opt-out": [SMS sender IDs and
-  opt-out](sms-sender-ids-and-opt-out.md).
 - "age 21", "parent permission", "teen creator", "under 15":
   [minors and the age rules](minors-capacity-and-age-rules.md).
 - "flag", "emblem", "the ruler's photo", "AI image of the King",
@@ -124,12 +122,6 @@ The legal map:
   installing pixels, tags or a consent banner.
 - [Electronic marketing](electronic-marketing.md): read before any
   SMS, email, WhatsApp or call campaign.
-- [Electronic marketing: choosing](electronic-marketing-choosing.md):
-  which channel, message type and send window.
-- [SMS sender IDs and opt-out](sms-sender-ids-and-opt-out.md): read to
-  register an AD- sender ID, set the send window (our default
-  09:00 to 18:00; TDRA outer limit 07:00 to 21:00), or answer
-  a blocked or undelivered promotional text.
 - [Online content and cybercrime](online-content-cybercrime.md): read
   when moderating comments or posting about people or events.
 - [Flag, emblem, leaders and sacred text](national-symbols-and-sacred-text.md):

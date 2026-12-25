@@ -9,13 +9,10 @@ Verified: 2026-12-10.
 
 ## When to use, and when not
 
-Monthly, for each account, before the status meeting; and before a
-renewal, a new order or a price talk. You do not set prices, issue
-invoices or move money; finance and the Managing Director do. You read
-the numbers, forecast, schedule billing with the client and pace media.
-Fee models and invoice facts live in
-[commercial basics](commercial-basics.md); scope economics in
-[negotiation and scope economics](negotiation-scope.md).
+Monthly, for each account, before the status meeting; and before a renewal, a
+new order or a price talk. You do not set prices, issue invoices or move money;
+finance and the Managing Director do. You read the numbers, forecast, schedule
+billing with the client and pace media.
 
 ## The monthly account sheet
 

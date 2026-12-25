@@ -7,10 +7,8 @@ moves an amount toward a benchmark.
 
 ## What stays
 
-- A benchmark is a cost reference only where it prices a supplier's
-  work we buy (a shoot, a printer, a venue): [price research](
-  price-research.md) and [field-work card](field-work-card.md) hold the
-  method, with three dated sources.
+- A benchmark is a cost reference only where it prices a supplier's work we buy
+  (a shoot, a printer, a venue).
 - A supplier's page that shows a price without 5% VAT: the cost line
   carries what the supplier charges us, and the sheet says which: a
   supplier invoice of USD 100 carrying 5% VAT is a cost line of USD

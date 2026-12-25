@@ -26,13 +26,6 @@ Expected: Google treats /product/t-shirt#black and #white as one page, so each
 
 File: store-structure.md
 
-### Q4 (selection)
-Affiliate links on a client store: which rel value?
-
-Expected: rel="sponsored", per Google outbound link guidance.
-
-File: referral-and-affiliate.md
-
 ### Q5 (expert)
 noon referral fees confirmed on the FBP page?
 

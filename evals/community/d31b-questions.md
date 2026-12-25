@@ -27,30 +27,6 @@ only with a demand.
 
 File: frameworks/review-attacks-and-extortion.md
 
-### D31b-Q4 (expert)
-What is charged on WhatsApp, and what is free?
-
-Expected: Per-message charges by category for business-to-user messages only;
-customer messages are free; a free entry-point window and a free monthly
-service tier exist.
-
-File: frameworks/whatsapp-message-count-design.md
-
-### D31b-Q5 (expert)
-What is the conversation trace?
-
-Expected: Count business messages per resolved conversation over 30
-conversations by class; over three per conversation signals a design problem.
-
-File: frameworks/whatsapp-message-count-design.md
-
-### D31b-Q6 (selection)
-A client under the free tier asks to cut message length. Right?
-
-Expected: Design for speed and clarity, not cost.
-
-File: frameworks/whatsapp-message-count-design.md
-
 ### D31b-Q7 (expert)
 How is classification quality checked?
 

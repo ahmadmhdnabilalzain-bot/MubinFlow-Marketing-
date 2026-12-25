@@ -79,14 +79,11 @@ agency's adviser, not this file.
 
 ## Choosing
 
-Fits: a quarterly read for strategy and pricing; a one-time read
-before a pitch against a named rival. Does not fit: deciding the
-agency's positioning (start from clients, then check rivals; see
-[positioning](../../playbooks/positioning-and-catalogue.md));
-negotiating a price (use the client's value, see
-[pricing under pressure](../../frameworks/pricing-under-pressure.md)).
-Near alternative: a paid competitive-intelligence feed. Why not:
-needs the owner to buy, and the eight public reads answer the
-questions that change a decision at this size. Near alternative:
-mystery-shopping a rival. Why not: it deceives, and it breaks the
-honesty rule ([client honesty](../../frameworks/client-honesty.md)).
+Fits: a quarterly read for strategy and pricing; a one-time read before a pitch
+against a named rival. Does not fit: deciding the agency's positioning (start
+from clients, then check rivals; see
+[positioning](../../playbooks/positioning-and-catalogue.md)). Near alternative: a paid competitive-intelligence feed. Why not: needs
+the owner to buy, and the eight public reads answer the questions that change a
+decision at this size. Near alternative: mystery-shopping a rival. Why not: it
+deceives, and it breaks the honesty rule ([client
+honesty](../../frameworks/client-honesty.md)).

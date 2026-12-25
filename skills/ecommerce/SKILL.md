@@ -69,10 +69,6 @@ terms and returns decisions are never automatic.
   recovering checkout.
 - [Delivery and returns](delivery-returns.md): read when setting
   shipping promises, carriers or a returns policy.
-- [Retention](retention.md): read when planning repeat purchase,
-  subscription or loyalty.
-- [Referral and affiliate](referral-and-affiliate.md): read when a
-  store wants buyers or partners to bring new buyers for a reward.
 - [Unit economics](unit-economics.md): read when judging store
   profit, ad efficiency or the cost of cash on delivery.
 - [Seasonal playbooks](seasonal-playbooks.md): read when planning

@@ -135,26 +135,3 @@ Expected: Last delivery minus transit gives last collection; roast day before;
   last order the working day before.
 
 File: seasonal-playbooks.md
-
-### Q61 (expert)
-When pay affiliate commission?
-
-Expected: After the return window or delivery confirmation, net of returns and
-  refusals.
-
-File: referral-and-affiliate.md
-
-### Q62 (selection)
-Premium brand: reward?
-
-Expected: Early access or sample, not a deep discount.
-
-File: referral-and-affiliate.md
-
-### Q63 (expert)
-Fraud signals.
-
-Expected: Many referrals from one address or device, same delivery address,
-  orders just over minimum then returns.
-
-File: referral-and-affiliate.md

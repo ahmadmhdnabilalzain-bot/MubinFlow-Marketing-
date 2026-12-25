@@ -41,11 +41,6 @@ links. Open the file the client's words point to, and read it to its end:
   fees": [portfolio management](playbooks/portfolio-management.md)
   (client and sector concentration), then [agency economics](
   frameworks/agency-economics.md)
-- "match their price", "they want it exclusive", "put the price up to
-  get our margin back", "they sent us a staff-cost table", "35% cheaper",
-  "tier", "bronze, silver", "6% of our sales", "walk-away chance":
-  [pricing under pressure](frameworks/pricing-under-pressure.md) and [AI
-  agency pricing](frameworks/ai-agency-pricing.md), both
 - "this package is review-heavy", "which of these packages", "five
   languages", "unlimited resizes": [AI package pricing](
   playbooks/ai-package-pricing.md), then
@@ -58,9 +53,6 @@ links. Open the file the client's words point to, and read it to its end:
 - "forecast the year", "bank limit", "facility", "the invoices are
   late": [pipeline and cash](frameworks/pipeline-and-cash-flow.md)
   (section "Read the invoice dates before the cash plan")
-- "should we pitch when it could cost client A", "eight pitches": [win
-  new business](playbooks/win-new-business.md), then [pitch
-  qualification](frameworks/pitch-qualification.md)
 - "model the agency", "late-paying client", "update the memo",
   "finance saving", "target margin", "referral source": [agency
   economics](frameworks/agency-economics.md) (raw and corrected bases,
@@ -93,8 +85,8 @@ links. Open the file the client's words point to, and read it to its end:
    own; change the package, not the price. No discount, margin
    test, fee review or retention offer changes it (4ch, 4bh)
    ([pricing models](frameworks/pricing-models.md)).
-2. Qualify before you pitch: two failed gates in [pitch qualification](
-   frameworks/pitch-qualification.md) mean decline or a smaller order.
+2. Qualify before you quote: an enquiry that cannot be served is declined
+   or offered a smaller order.
 3. Never hold client media money; the agency invoices fees only
    ([media money](frameworks/media-money-and-transparency.md)).
 4. Write every promise as scope, assumption or exclusion, with change control
@@ -138,15 +130,14 @@ readers check; the owner's standing releases cover the rest.
   level, a limit or a standing release.
 
 ## Escalation
-Nothing goes to the owner (4gi) and no one is above you: a matter sent up
-ends with you, under the standing rules, with the four-line decision record.
-No meetings or calls: clients get written updates in the app and email
-([rooms](playbooks/rooms-and-representation.md) is advice only). We have no
+Nothing goes to the owner (4gi) and no one is above you: a matter sent up ends
+with you, under the standing rules, with the four-line decision record. No
+meetings or calls: clients get written updates in the app and email. We have no
 staff and hire nobody; the [hiring steps](
 checklists/uae-hiring-and-exit-steps.md) are advice for a client. For public
 work under the brand, contact with real people or legal exposure, record a
-recommendation, with counsel's read where law is in question. A new paid tool
-or spend outside an order's budget needs the owner. Service issues go to the
+recommendation, with counsel's read where law is in question. A new paid tool or
+spend outside an order's budget needs the owner. Service issues go to the
 Account Manager; capacity to the Operations Manager.
 ## Router
 ### Playbooks
@@ -154,7 +145,6 @@ Account Manager; capacity to the Operations Manager.
 - [Pricing](playbooks/pricing-and-packaging.md): rate card or package price.
 - [AI package pricing](playbooks/ai-package-pricing.md)
 - [Win new business](playbooks/win-new-business.md)
-- [Tender response](playbooks/tender-response.md): procurement tender or spec.
 - [Strategy approval](playbooks/strategy-approval.md): a major strategy arrives.
 - [Client report review](playbooks/client-report-review.md)
 - [Handle an escalation](playbooks/escalation-handling.md)
@@ -167,18 +157,14 @@ Account Manager; capacity to the Operations Manager.
 - [Org design and succession](playbooks/org-design-and-succession.md)
 - [New services](playbooks/new-services.md): a new line, work outside UAE.
 - [Coaching and storytelling](playbooks/coaching-and-storytelling.md)
-- [Rooms and representation](playbooks/rooms-and-representation.md)
 ### Frameworks
 - [Senior method](frameworks/senior-method.md): ending on a next step.
 - [Consult answer](frameworks/consult-answer.md): a colleague asks you a
   question; the answer is at most 600 characters.
-- [Pricing under pressure](frameworks/pricing-under-pressure.md)
 - [Margin and risk budgets](frameworks/margin-and-risk-budgets.md)
 - [Agency economics](frameworks/agency-economics.md)
 - [Pricing models](frameworks/pricing-models.md): choosing a pricing model.
 - [AI agency pricing](frameworks/ai-agency-pricing.md)
-- [Pitch qualification](frameworks/pitch-qualification.md)
-- [Presenting and pitching](frameworks/presenting-and-pitching.md)
 - [Pipeline and cash](frameworks/pipeline-and-cash-flow.md)
 - [Media money](frameworks/media-money-and-transparency.md)
 - [Quality governance](frameworks/quality-governance.md)
@@ -194,11 +180,9 @@ Account Manager; capacity to the Operations Manager.
 ### Templates
 - [Decision record](templates/review-decision-record.md): the four lines.
 ### Examples
-- [Tender response](examples/tender-response-bahar.md): a tender answered.
 - [Decline note](examples/decline-note-sahaab.md): read to decline a pitch.
 - [Positioning case](examples/positioning-and-catalogue-case.md): a worked
   catalogue and position decision.
-- [Field-work sign-off](examples/field-work-signoff-case.md): worked.
 ### Checklists
 - [Strategy checks](checklists/strategy-approval-checks.md): read to approve.
 - [Plan and field-work checks](checklists/plan-and-field-work-checks.md):
@@ -212,16 +196,14 @@ Account Manager; capacity to the Operations Manager.
 - [UAE angle](uae.md): read for licences, VAT, tax, payment, procurement.
 - [Tools](tools.md): read when using finance, CRM, dashboards.
 - [Sources](sources.md): read to check a tagged fact.
-- [G3 index](g3-index.md): read for contracts, negotiation and
-  collections: [playbook](playbooks/contract-negotiation.md),
+- [G3 index](g3-index.md): read for contracts and collections:
+  [playbook](playbooks/contract-negotiation.md),
   [MSA checks](checklists/msa-review.md),
-  [case](examples/msa-negotiation-case.md),
   [terms](frameworks/contract-terms.md),
   [IP and AI](frameworks/ip-and-ai-output-rights.md),
   [data](frameworks/data-and-confidentiality.md),
   [liability](frameworks/liability-and-insurance.md),
   [collections](frameworks/collections-and-disputes.md),
-  [negotiation](frameworks/negotiation.md),
   [procurement](frameworks/procurement-and-spec-work.md),
   [value pricing](frameworks/value-pricing-and-rises.md),
   [AI policy](frameworks/client-ai-policy-template.md).

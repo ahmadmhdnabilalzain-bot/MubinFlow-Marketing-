@@ -97,9 +97,7 @@ supplier "confirmed" by phone is not booked.
 
 ## Events and installations: route
 
-On-site build and live-event work needs people in the room. See
-[person-in-the-room routes](../frameworks/person-in-the-room-routes.md)
-for the suppliers' day-of rules, venue permits and who attends.
+On-site build and live-event work needs people in the room.
 
 ## Failures
 

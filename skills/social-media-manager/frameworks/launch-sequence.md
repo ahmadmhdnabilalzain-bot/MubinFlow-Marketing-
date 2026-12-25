@@ -6,9 +6,8 @@ Verified: 2026-12-11
 
 Use for a first store, a first product line or a flagship release with
 a date, a hero asset and a budget with a hard cap. For a monthly
-rhythm use the [calendar playbook](../playbooks/monthly-calendar.md);
-for a day of coverage use the [live playbook](
-../playbooks/live-and-event-coverage.md).
+rhythm use the
+[calendar playbook](../playbooks/monthly-calendar.md).
 
 ## One idea first
 
@@ -187,4 +186,3 @@ plan with no failure row is a wish.
 - A product with a regulated claim: the claim approved at T minus 28.
   Not at the end.
 
-[lv]: ../playbooks/live-and-event-coverage.md

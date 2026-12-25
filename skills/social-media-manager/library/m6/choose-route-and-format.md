@@ -27,10 +27,8 @@ talent signs up (4so).
 - **Reach in a cold category**: fits paid;
   misfit organic on a small account.
 
-Reasons: paid buys reach on a date; creators lend trust; organic builds
-an owned base. The split is in
-[budget split](../j2/budget-split.md); creator money is in
-[creator contracts](../j2/creator-contracts.md).
+Reasons: paid buys reach on a date; creators lend trust; organic builds an owned
+base.
 
 ## Format: live, short video, carousel or series
 

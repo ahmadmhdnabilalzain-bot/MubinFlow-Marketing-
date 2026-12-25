@@ -63,11 +63,10 @@ rules, not examples.
 8. **Feedback on the final preview** is not a further round.
    Offer a new order (paid first) or the piece as it stands; the
    48 hours keep running while the client chooses.
-9. **A reshoot is asked.** Write the new order
-   ([present the plan](present-the-plan-and-field-work.md)). Unpaid:
-   nothing is booked and no work starts; the clock is not paused. If
-   the window closes unpaid, the piece goes as it stands. Send one
-   reminder, from the template, before the window ends.
+9. **A reshoot is asked.** Write the new order. Unpaid: nothing is booked and no
+   work starts; the clock is not paused. If the window closes unpaid, the piece
+   goes as it stands. Send one reminder, from the template, before the window
+   ends.
 10. **Record and confirm** every step in writing the same day.
 
 ## Worked case
@@ -104,9 +103,8 @@ it stands.
   warning, then a ban, and the request reopens to the others.
 - If a client says a law gives them a right, pass the facts to the
   managing director; do not promise anything.
-- Do not offer a credit, voucher or discount; a credit note is only
-  the correcting invoice document, issued to the client's company
-  ([chase payment](../library/g8/chase-payment.md)).
+- Do not offer a credit, voucher or discount; a credit note is only the
+  correcting invoice document, issued to the client's company.
 
 ## Linked facts
 - Meta insights breakdowns and async report jobs (quota): the

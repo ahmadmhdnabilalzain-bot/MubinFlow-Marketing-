@@ -19,14 +19,10 @@ and any spend or new paid tool it would need.
 
 ## Steps
 
-1. **Pick the file.** Facebook Groups and Events:
-   [groups file](facebook-groups-and-events.md).
-   LinkedIn: [LinkedIn depth](platform-linkedin-depth.md).
-   X: [X depth](platform-x-depth.md). Snapchat Lens:
-   [Lenses](snap-lenses.md). TikTok:
-   [Shop and LIVE](tiktok-shop-and-live.md). Meta access:
-   [Business Suite map](meta-business-suite-map.md).
-   Done when the file is named in the brief.
+1. **Pick the file.** LinkedIn:
+   [LinkedIn depth](platform-linkedin-depth.md). X:
+   [X depth](platform-x-depth.md). Meta access:
+   [Business Suite map](meta-business-suite-map.md). Done when the file is named in the brief.
 2. **Write the case for the platform.** The goal in one line, the
    audience and where the client's own data shows them, the capacity
    in hours, the nearest alternative and why it is not chosen (the

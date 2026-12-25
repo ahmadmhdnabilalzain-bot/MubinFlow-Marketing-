@@ -102,26 +102,6 @@ File: frameworks/creative-testing.md
 Expected: A draw, and it is logged as a result.
 File: frameworks/creative-testing.md
 
-### Q23: A client wants to gift products to five creators and skip a
-  contract. What do you say?
-Expected: Gifting counts as compensation for the permit rule; use the
-  same short contract clauses: permit number matched to the account,
-  label, usage period, takedown.
-File: frameworks/creator-programme.md
-
-### Q24: How do you split a creator programme budget, and what is held?
-Expected: About 55 to 65 per cent fees and product, 25 to 35
-  amplification, 10 production and tracking; hold 20 per cent until
-  four posts are read.
-File: frameworks/creator-programme.md
-
-### Q25: What is the pass line for the whitelisting test, and is it
-  measured?
-Expected: Partnership ad against the brand's best ad for seven days at
-  equal spend; cost per result at least 15 per cent lower; result to
-  measure in the first real job.
-File: frameworks/creator-programme.md
-
 ### Q26: Cost of a survey sample and its margin of error at 400 and
   600 completes?
 Expected: About plus or minus 4.9 and 4.0 points at 95 per cent for a
@@ -138,18 +118,3 @@ Expected: Consent sheet in the participant's language, recording yes
   on the record, dialect screening, separate groups where personal,
   the client releases outreach.
 File: playbooks/gulf-audience-research.md
-
-### Q32: How many qualified leads must a AED 20,000 event deliver at an
-  allowable AED 900 each?
-Expected: About 22; follow-up within two working days.
-File: frameworks/events-and-sponsorship.md
-
-### Q33: When is a Ramadan daytime stand wrong?
-Expected: Daytime stands rarely work; use evening iftar or suhoor
-  slots; check programme hours.
-File: frameworks/events-and-sponsorship.md
-
-### Q34: Who owns the creator brief, scripts, cut and check?
-Expected: Creative Director, Copywriter, Film Editor, Quality Reviewer;
-  the strategist owns the programme.
-File: frameworks/creator-programme.md

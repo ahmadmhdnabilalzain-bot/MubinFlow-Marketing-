@@ -111,9 +111,6 @@ Open the file the words point to, and read it to its end:
   checklists/cost-sheet-checks.md), "If the load doubles"
 - "bronze, silver, gold", "tiers", "match their price", "35% cheaper",
   "cut the price": [price ladder and cuts](frameworks/price-ladder-and-cuts.md)
-- "we have no photos", "shoot", "studio", "models",
-  "drone", "no set price", "reshoot": [field-work card](
-  frameworks/field-work-card.md)
 - "the client did not choose formats", "you decide": cost the plan the
   agent chose, [estimate a package](playbooks/estimate-a-package.md);
   a clear client request wins and is what is costed
@@ -146,9 +143,6 @@ Playbooks:
   read when a plan runs over periods with a changing mix.
 - [Fit a package to a budget](playbooks/fit-a-package-to-a-budget.md):
   read when the client names a budget (no VAT to back out).
-- [Cost the field work](playbooks/cost-field-work.md) (shoots advice
-  only): read when a
-  plan's media is a shoot or needs a real-world service.
 Frameworks:
 - [Two-part costing](frameworks/two-part-costing.md): the method for
   every quote, read first.
@@ -194,9 +188,6 @@ Frameworks:
   read to turn a budget into a ceiling and fit a package.
 - [Client line in Arabic](frameworks/arabic-client-line.md): read to
   read an Arabic brief and write the line the client sees.
-- [Field-work card](frameworks/field-work-card.md): read when a piece
-  needs a shoot, models, a stylist, drone, a
-  permit, travel, printing, or a product set with extras.
 - [Run counts for services](frameworks/service-run-counts.md): read
   for logo, website and kit runs.
 - [Terms and offers](frameworks/terms-and-over-budget-offers.md):
@@ -215,8 +206,6 @@ Template, checklist, examples:
   that moves and a flat-price ask.
 - [Fit to a budget](examples/fit-to-budget-bakehouse.md): read for a
   net budget, options and a voice the client asks for.
-- [Field work](examples/field-work-restaurant-jewellery.md): read for a
-  venue shoot and a product set with extras.
 - [Variance split](examples/variance-split-no-coverage.md): read for a
   period that ran over on an old sheet, split into parts;
   [part period](examples/variance-part-month.md): mid-period.

@@ -6,13 +6,11 @@ Contingency is money held for risks inside the scope, never for
 scope the client adds later. Size it from how uncertain the budget
 is, not as a habit.
 
-Where it is allowed: the agency's cost sheet carries none and the
-price is the owner's fixed price with nothing added (owner, LEDGER 4ml;
-[price rule](../../frameworks/price-rule.md)). It is a line in a
-shoot or licence budget kept apart from the sheet
-([budget structure](../g5/production-budget-structure.md)). For the
-sheet, the same sizing only checks the retry allowance, which is
-already counted.
+Where it is allowed: the agency's cost sheet carries none and the price is the
+owner's fixed price with nothing added (owner, LEDGER 4ml; [price
+rule](../../frameworks/price-rule.md)). For the
+sheet, the same sizing only checks the
+retry allowance, which is already counted.
 
 ## Three ways, in order of preference
 

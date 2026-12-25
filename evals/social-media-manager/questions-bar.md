@@ -92,23 +92,6 @@ Expected: 16:9 for videos; 9:16 for Shorts.
 
 File: playbooks/carousel-and-thumbnail-brief.md
 
-### Q12
-YouTube live in both formats: what is the default and when do the
-vertical metrics arrive?
-
-Expected: horizontal 16:9 and vertical 9:16 together by default;
-vertical metrics 24 hours after.
-
-File: playbooks/live-and-event-coverage.md
-
-### Q13
-Who must be present on a live besides the host?
-
-Expected: a moderator watching chat, with the response matrix and a
-stop word.
-
-File: playbooks/live-and-event-coverage.md
-
 ### Q14
 A track is licensed for organic posts. Can it run in a Spark Ad?
 
@@ -137,15 +120,6 @@ How many attempts per step may media generation make?
 Expected: at most two.
 
 File: frameworks/ai-production.md
-
-### Q18
-Who can be the face of a video, and what does a generated presenter
-never stand in for?
-
-Expected: the client's face, a staff member, a creator; never a real
-doctor, patient or staff member.
-
-File: playbooks/on-camera-direction.md
 
 ### Q19
 What are Spark Ads' limits on length and account count?
@@ -178,13 +152,6 @@ Expected: hook, humour and idioms, register, names and units, visual
 references, calendar.
 
 File: frameworks/localisation.md
-
-### Q23
-How big a contingency does a production budget carry?
-
-Expected: 10 to 15 per cent.
-
-File: playbooks/production-vendors-and-budget.md
 
 ### Q24
 How long should the content queue hold at minimum, and how many

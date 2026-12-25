@@ -17,8 +17,7 @@ not be done.
 5. **Three actions:** each with owner, date, cost (local post series,
    a partner swap, a listing fix, a staff incentive).
 6. **Central support:** what head office supplies (assets, budget).
-7. **Offers and dates:** only licensed offers
-   ([trade marketing](trade-marketing.md)).
+7. **Offers and dates:** only licensed offers.
 8. **Measure and month-end read:** visits, calls, reviews, cost per
    visit.
 

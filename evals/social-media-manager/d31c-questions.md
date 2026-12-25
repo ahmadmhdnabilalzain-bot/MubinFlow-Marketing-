@@ -97,29 +97,6 @@ Expected: No; the film-editor and colour-grading packs.
 
 File: library/m6/mobile-editing-and-link-tools.md
 
-### D31c-Q13 (expert)
-What numbers must a rehearsal record?
-
-Expected: Upload speed, audio level, backup test, and time the moderator saw
-the first test comment.
-
-File: library/m6/run-a-live-event.md
-
-### D31c-Q14 (expert)
-Which YouTube encoder settings were read?
-
-Expected: RTMP or RTMPS, constant bitrate, AAC or MP3 audio, bitrate from the
-table for resolution and frame rate.
-
-File: library/m6/run-a-live-event.md
-
-### D31c-Q15 (selection)
-Venue with weak signal: how plan?
-
-Expected: A second network or a recorded premiere.
-
-File: library/m6/run-a-live-event.md
-
 ### D31c-Q16 (expert)
 What is in the plan B table?
 
@@ -141,73 +118,6 @@ A summer exterior shoot: midday or early and late?
 Expected: Early or late with shade.
 
 File: library/m6/shoot-logistics.md
-
-### D31c-Q19 (expert)
-Why check each clause against a platform action?
-
-Expected: A clause with no platform action (label, tag approval, permission,
-takedown) is wishful; add the date and person.
-
-File: library/j2/creator-contracts.md
-
-### D31c-Q20 (expert)
-What must the usage clause name for paid ads?
-
-Expected: The post, the creator's permission, and the period.
-
-File: library/j2/creator-contracts.md
-
-### D31c-Q21 (selection)
-A single organic post: full clause set?
-
-Expected: Short form with label and approval clauses.
-
-File: library/j2/creator-contracts.md
-
-### D31c-Q22 (expert)
-How is a quote tested?
-
-Expected: Three quotes in a grid; the middle sets the band; rank by fee over
-the median of the last ten posts' views.
-
-File: library/j2/rate-cards.md
-
-### D31c-Q23 (expert)
-Why price paid use separately?
-
-Expected: Each paid use needs per-post permission and a period; it is a rights
-uplift, not part of the post fee.
-
-File: library/j2/rate-cards.md
-
-### D31c-Q24 (selection)
-A unique talent with no peers: three-quote rule?
-
-Expected: Depart from it and say so.
-
-File: library/j2/rate-cards.md
-
-### D31c-Q25 (expert)
-What is read at week eight of a pilot?
-
-Expected: Per member posts, cost, tracked result and quality; keep the top
-half; cost per primary result.
-
-File: library/j2/ambassador-programmes.md
-
-### D31c-Q26 (expert)
-When is the programme not right?
-
-Expected: A one-off launch or a client with no monthly product or time.
-
-File: library/j2/ambassador-programmes.md
-
-### D31c-Q27 (selection)
-One-off launch: ambassadors or campaign creators?
-
-Expected: Campaign creators.
-
-File: library/j2/ambassador-programmes.md
 
 ### D31c-Q28 (expert)
 What if a gate cannot be evidenced from a page read today?
