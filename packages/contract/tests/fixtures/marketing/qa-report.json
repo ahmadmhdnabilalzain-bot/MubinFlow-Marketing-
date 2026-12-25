@@ -9,7 +9,7 @@
     "status": "signed-off",
     "builtFrom": [
       {
-        "artifact": "landing-page-build",
+        "artifact": "website-build",
         "version": 1
       },
       {

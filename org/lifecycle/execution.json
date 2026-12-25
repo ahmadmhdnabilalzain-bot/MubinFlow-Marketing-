@@ -11,7 +11,6 @@
     "seo-change-set",
     "paid-media-plan",
     "campaign-build",
-    "landing-page-build",
     "qa-report",
     "website-build",
     "cro-audit",
@@ -196,41 +195,13 @@
       "clientApproval": "none",
       "release": false
     },
-    "landing-page-build": {
-      "needs": [
-        { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "usage-report", "status": "signed-off" }
-      ],
-      "needsWhen": [
-        {
-          "artifact": "copy-deliverable",
-          "status": "signed-off",
-          "when": "the page carries a piece's copy",
-          "whenId": "page-carries-copy",
-          "holdsWhen": "agent"
-        },
-        {
-          "artifact": "design-deliverable",
-          "status": "signed-off",
-          "when": "the page carries a piece's designs",
-          "whenId": "page-carries-designs",
-          "holdsWhen": "agent"
-        }
-      ],
-      "startsOn": [{ "when": "submitted", "starts": ["qa-report"] }],
-      "cadence": "per-campaign",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
-    },
     "qa-report": {
       "needs": [
-        { "artifact": "landing-page-build", "status": "draft",
-          "anyOf": [{ "artifact": "website-build", "status": "draft" }] },
+        { "artifact": "website-build", "status": "draft" },
         { "artifact": "measurement-plan", "status": "signed-off" }
       ],
       "needsWhen": [],
-      "cadence": "per-campaign",
+      "cadence": "once",
       "clientApproval": "none",
       "release": false
     }

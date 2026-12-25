@@ -5,11 +5,6 @@ import {
   MarketingCroAudit,
 } from "./marketing-art-cro-audit";
 import {
-  MARKETING_LANDING_PAGE_BUILD_HEADER,
-  MARKETING_LANDING_PAGE_BUILD_SECTIONS,
-  MarketingLandingPageBuild,
-} from "./marketing-art-landing-page-build";
-import {
   MARKETING_QA_REPORT_HEADER,
   MARKETING_QA_REPORT_SECTIONS,
   MarketingQaReport,
@@ -26,7 +21,7 @@ import {
 
 // Artifact ids that belong in this map:
 // paid-media-plan, campaign-build, cro-audit, experiment-plan,
-// landing-page-spec, landing-page-build, qa-report, lifecycle-map.
+// landing-page-spec, qa-report, lifecycle-map.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 import {
   MARKETING_WEBSITE_BUILD_HEADER,
@@ -54,11 +49,6 @@ export const MARKETING_STAGE_CONVERT = {
     schema: MarketingCroAudit,
     sections: MARKETING_CRO_AUDIT_SECTIONS,
     header: MARKETING_CRO_AUDIT_HEADER,
-  },
-  "landing-page-build": {
-    schema: MarketingLandingPageBuild,
-    sections: MARKETING_LANDING_PAGE_BUILD_SECTIONS,
-    header: MARKETING_LANDING_PAGE_BUILD_HEADER,
   },
   "qa-report": {
     schema: MarketingQaReport,

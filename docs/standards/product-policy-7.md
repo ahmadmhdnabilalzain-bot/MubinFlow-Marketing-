@@ -2,12 +2,6 @@
 
 Part 7 of 7.
 
-#### `escalation`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
 #### `sop`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
@@ -133,18 +127,11 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief.
 
-#### `landing-page-build`
-Service: website. Cadence: per-campaign.
-Client approval: always. Release: yes, by client.
-Screen: queue, with the action it feeds.
-Needs: measurement-plan, usage-report, copy-deliverable (page-carries-copy),
-design-deliverable (page-carries-designs).
-
 #### `qa-report`
-Service: website. Cadence: per-campaign.
+Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: landing-page-build, measurement-plan.
+Needs: website-build, measurement-plan.
 
 #### `cro-audit`
 Service: website. Cadence: once.

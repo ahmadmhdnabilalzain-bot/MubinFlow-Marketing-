@@ -2787,9 +2787,9 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"e6dde94d99",
+   "hash":"3a66ac5a13",
    "tags":[
-   "picture","plan","file","model","layers","page","generated","make"
+   "picture","plan","file","model","layers","ordering","make","generated"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
    [15,2,"The rule"],
@@ -3225,22 +3225,22 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"f5d02736a3",
+   "hash":"52b85c54d1",
    "tags":[
    "picture","plan","blender","renders","shots","site","assets","need"
   ],"sections":[
    [1,1,"GPU studio: generated photography and Blender renders"],
    [15,2,"Technique"],
-   [23,2,"Choose the tool"],
-   [42,2,"Generated photography with mediamake"],
-   [69,3,"Prompt rules for Nano Banana 3 site pictures"],
-   [85,2,"Blender with mediarender"],
-   [102,2,"Where outputs go in a build"],
-   [114,2,"Budget"],
-   [131,2,"Licence notes"],
-   [143,2,"Failure it prevents"],
-   [151,2,"Phone version"],
-   [157,2,"Sources"]
+   [24,2,"Choose the tool"],
+   [43,2,"Generated photography with mediamake"],
+   [70,3,"Prompt rules for Nano Banana 3 site pictures"],
+   [86,2,"Blender with mediarender"],
+   [103,2,"Where outputs go in a build"],
+   [115,2,"Budget"],
+   [132,2,"Licence notes"],
+   [144,2,"Failure it prevents"],
+   [152,2,"Phone version"],
+   [158,2,"Sources"]
   ]},
   {"file":
    "index.md",
@@ -4926,7 +4926,7 @@
   ]},
   {"file":
    "media-make.md",
-   "hash":"1950c800b7",
+   "hash":"749e473cb6",
    "tags":[
    "attempt","plan","make","next","asset","client","first","never"
   ],"sections":[

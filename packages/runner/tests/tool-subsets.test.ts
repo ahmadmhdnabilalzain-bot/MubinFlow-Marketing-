@@ -75,14 +75,26 @@ describe("the table", () => {
     expect(AGENTS).toEqual([...AGENT_IDS].sort());
   });
   it("keeps the contract's order, the same on every call", () => {
-    const a = names("web-developer", "landing-page-build", "start");
-    expect(a).toEqual(names("web-developer", "landing-page-build", "start"));
+    const a = names("web-developer", "website-build", "start");
+    expect(a).toEqual(names("web-developer", "website-build", "start"));
     expect(a).toEqual(Object.keys(RULES).filter((n) => a.includes(n)));
     const j = (x: string[]) => JSON.stringify(sessionTools(
       FILES.get("web-developer")!, x));
     expect(j(a)).toBe(j(a));
   });
 });
+
+// Every document that is released: one that goes missing is named.
+const RELEASING = [
+  "access-checklist", "agency-recommendation", "arabic-brand-sheet",
+  "brand-guidelines", "budget-allocation", "business-kit", "campaign-build",
+  "client-brief", "client-report", "client-update", "community-rules",
+  "content-calendar", "copy-deliverable", "creative-direction",
+  "design-deliverable", "logo-brief", "logo-routes", "marketing-strategy",
+  "onboarding-pack", "paid-media-plan", "paid-report", "ranking-report",
+  "request-routing", "seo-change-set", "video-deliverable", "website-brief",
+  "website-concept", "website-copy", "website-launch",
+  "website-motion-choice"];
 
 // What each step's gate cannot be done without.
 const NEEDS: Record<string, string[]> = {
@@ -113,7 +125,7 @@ describe("every lifecycle artifact", () => {
     + "has an outward class", () => {
     const rel = releasedArtifacts(ROOT);
     const out = outwardRoles(ROOT);
-    expect(rel.size).toBeGreaterThan(30);
+    expect([...rel].sort()).toEqual(RELEASING);
     expect(out.has("account-manager") && out.has("web-developer")).toBe(true);
     expect(out.has("copywriter") || out.has("film-editor")).toBe(false);
     for (const a of ARTS) for (const k of ["start", "submit"]) {

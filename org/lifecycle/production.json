@@ -467,7 +467,7 @@
       "needs": [{
         "artifact": "production-plan",
         "status": "signed-off",
-        "anyOf": [{ "artifact": "landing-page-build", "status": "draft" }]
+        "anyOf": [{ "artifact": "website-build", "status": "draft" }]
       }],
       "needsWhen": [
         {
