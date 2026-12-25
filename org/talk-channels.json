@@ -195,7 +195,7 @@
     "tools/lib/social-genfilm-mend.mjs",
     "tools/lib/social-genfilm-parts-ports.mjs", "tools/lib/cast-of.mjs"
    ]},
-  {"id": "app-look", "road": "tools", "gate": "tools", "built": false,
+  {"id": "app-look", "road": "tools", "gate": "tools", "built": true,
    "opener": "the creative director", "answerer": "the design seat",
    "confirm": "the director reads the remade direction: settled or not",
    "sites": [
