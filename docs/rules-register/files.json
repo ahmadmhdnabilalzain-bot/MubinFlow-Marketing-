@@ -21724,8 +21724,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* never entries held here. */ ⏎ * that carry no money or ",
-    "status. An adapter must also refuse any"
+    "/** A group of people to reach. Never from a customer ",
+    "list: we build ⏎ * that carry no money or status. An ",
+    "adapter must also refuse any"
    ],
    "check": "code",
    "evidence": [
