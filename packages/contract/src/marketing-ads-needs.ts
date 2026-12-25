@@ -166,9 +166,10 @@ export function adsOffRefusal(ticked: readonly string[],
 
 /** Whether the ad on this platform links to the client's website:
  * every goal but awareness sends people there (Snapchat's followers
- * too), and Meta's, Reddit's and Google's ads always link to it. */
+ * too), and Meta's, Reddit's and Google's ads always link to it.
+ * YouTube opens the address given on the ads form instead, which the
+ * form's own questions require. */
 export const adsSendsToSite = (platform: string, goal: string) =>
-  // a YouTube ad opens the address given on the ads form
   platform !== "youtube" && (platform === "meta" || platform === "reddit"
     || platform === "google" || goal === "visits"
     || (platform === "snapchat" && goal === "followers"));

@@ -48,7 +48,7 @@ const json = (url: string, body: object) => new NextRequest(
     headers: { "content-type": "application/json" } });
 
 async function upload(name: string, bytes: Uint8Array,
-  platforms: string[]) {
+  platforms: string[], use = "ad-media") {
   const a = await (await (await import("../src/app/client/upload/route"))
     .POST(json("/client/upload", { name, size: bytes.length }))).json();
   if (!a.ok) return a;
@@ -58,7 +58,7 @@ async function upload(name: string, bytes: Uint8Array,
     { params: Promise.resolve({ token: a.url.split("/").pop()! }) });
   return (await (await import("../src/app/client/upload/finish/route"))
     .POST(json("/client/upload/finish", { upload: a.upload,
-      use: "ad-media", platforms }))).json();
+      use, platforms }))).json();
 }
 
 const UUID = "0f8fad5b-d9cb-469f-a165-70867728950e";
@@ -85,9 +85,9 @@ const ROAD = [
 ] as const;
 
 async function newClientWorld(platform: string, website?: string,
-  goal = "awareness") {
+  goal = "awareness", own: [string, string][] = []) {
   const f = new FormData();
-  for (const [k, v] of [["platform", platform], ["meta-page", "yes"],
+  for (const [k, v] of [["platform", platform], ...own, ["meta-page", "yes"],
     ["tiktok-identity", "yes"], ["snapchat-profile", UUID],
     ["linkedin-page", "107655573"], ["linkedin-admin", "yes"],
     ["reddit-pixel", "yes"], ["reddit-profile", "yes"], ["x-payment", "yes"],
@@ -153,4 +153,24 @@ describe("a website the ad would link to", () => {
       await setWebsite(SITE);
       expect(String(await ready())).not.toContain("website");
     });
+});
+
+const YOUTUBE: [string, string][] = [
+  ["youtube-film", "https://youtu.be/dQw4w9WgXcQ"],
+  ["youtube-own", "yes"], ["youtube-site", SITE]];
+
+describe("YouTube at the same till", () => {
+  it("takes the form's own address and refuses a removed logo",
+    async () => {
+      const ready = await newClientWorld("youtube", undefined, "visits",
+        YOUTUBE);
+      await clear();
+      expect(await ready(), "no logo").toContain("needs");
+      expect(await upload("y.png", still("y.png", "256x256"), ["youtube"],
+        "ad-logo")).toMatchObject({ ok: true });
+      // the address a click opens is on the form, not the profile
+      expect(await ready()).toBeUndefined();
+      await clear();
+      expect(await ready(), "removed").toContain("needs");
+    }, 200_000);
 });

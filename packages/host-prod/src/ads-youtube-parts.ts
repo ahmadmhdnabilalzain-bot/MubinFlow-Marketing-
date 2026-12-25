@@ -34,8 +34,10 @@ Promise<Parts> {
       why: "youtube needs your square logo and none is stored" };
   }
   const { name } = await d.business(client);
-  if ([...name].length > ADS_NAME_CAPS.youtube!) return { mend: "long" as const,
-    why: "your business name is too long to be shown on the ad" };
+  if ([...name].length > ADS_NAME_CAPS.youtube!) {
+    return { mend: "long" as const,
+      why: "your business name is too long to be shown on the ad" };
+  }
   const en = form.languages.includes("english");
   const ar = form.languages.some((l) => l !== "english");
   const words = [...(en ? [c.text.en] : []), ...(ar ? [c.text.ar] : [])];
