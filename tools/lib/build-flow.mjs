@@ -27,6 +27,7 @@ function atoms(text) {
 }
 
 const MIN_SIZE = 14; // a repeated subtree shorter than this stays inline
+const MAX_ALIASES = 100; // the YAML reader's default
 // The JSON text of a value that may be shared: an object, an array or
 // a long string. Short scalars are never shared.
 function sizeKey(v) {
@@ -68,7 +69,8 @@ export class AnchorPool {
   }
 
   fresh(useful) {
-    return { useful, defined: new Set(), used: new Set(), names: new Map() };
+    return { useful, defined: new Set(), used: new Set(), names: new Map(),
+      seen: new Map(), open: [] };
   }
 
   name(st, key) {
@@ -76,29 +78,46 @@ export class AnchorPool {
     return st.names.get(key);
   }
 
-  // Compact JSON with anchors and aliases. Inside an anchored subtree
-  // nothing is anchored or aliased: aliases of aliases multiply, and the
-  // YAML reader refuses the file as a resource attack.
-  text(v, st = this.state, inside = false) {
+  // Whether one more alias of `key` stays inside the YAML reader's
+  // limit, counted as the reader counts: aliases of an anchor times the
+  // aliases it holds. Past it the reader refuses the whole file.
+  alias(st, key) {
+    const a = st.seen.get(key);
+    const cost = a.cost || Math.max(1, ...[...a.holds].map((k) =>
+      st.seen.get(k).count * st.seen.get(k).cost));
+    if ((a.count + 1) * cost > MAX_ALIASES) return false;
+    a.count += 1;
+    a.cost = cost;
+    st.open.forEach((o) => o.holds.add(key));
+    return true;
+  }
+
+  // Compact JSON with anchors and aliases.
+  text(v, st = this.state) {
     const key = sizeKey(v);
     let mark = '';
-    if (!inside && key !== null && this.repeats.has(key)) {
-      if (st.defined.has(key)) {
+    let mine = null;
+    if (key !== null && this.repeats.has(key)) {
+      if (!st.defined.has(key)) {
+        st.defined.add(key);
+        if (st.useful === null || st.useful.has(key)) {
+          mark = `&${this.name(st, key)} `;
+          mine = { count: 1, cost: 0, holds: new Set() };
+          st.seen.set(key, mine);
+        }
+      } else if (st.seen.has(key) && this.alias(st, key)) {
         st.used.add(key);
         return `*${this.name(st, key)}`;
       }
-      st.defined.add(key);
-      if (st.useful === null || st.useful.has(key)) {
-        mark = `&${this.name(st, key)} `;
-      }
-    }
-    const within = inside || mark !== '';
-    if (Array.isArray(v)) {
-      return `${mark}[${v.map((x) => this.text(x, st, within)).join(',')}]`;
     }
     if (v === null || typeof v !== 'object') return mark + scalar(v);
-    return `${mark}{${Object.entries(v)
-      .map(([k, x]) => entry(k, this.text(x, st, within))).join(',')}}`;
+    if (mine) st.open.push(mine);
+    const body = Array.isArray(v)
+      ? `[${v.map((x) => this.text(x, st)).join(',')}]`
+      : `{${Object.entries(v)
+        .map(([k, x]) => entry(k, this.text(x, st))).join(',')}}`;
+    if (mine) st.open.pop();
+    return mark + body;
   }
 }
 
