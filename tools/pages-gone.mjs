@@ -1,5 +1,5 @@
 // Every skills page on main and gone now, with the commit that removed it
-// and why. node tools/page-floors.mjs  writes docs/verification/page-floors*
+// and why. node tools/pages-gone.mjs  writes docs/verification/pages-gone*
 // Needs full history. A page without a reason stops the run.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -62,24 +62,25 @@ const short = (f) => f.replace(/^skills\//, '').replace(/\.md$/, '');
 
 export function reasoned() {
   const reasons = JSON.parse(fs.readFileSync(
-    `${DIR}/page-floor-reasons.json`, 'utf8'));
+    `${DIR}/pages-gone-reasons.json`, 'utf8'));
   const moved = moves();
   const by = deleters();
   const to = steps();
   return gonePages().map((file) => {
     const pack = file.split('/')[1];
     const move = moved.get(file);
-    // under half alike is a guess: the lead confirms it
-    if (move) return { file, pack,
-      tier: move.alike < 50 ? 'confirm' : 'moved',
-      why: `moved or merged: ${short(move.to)} (${move.alike}% alike)` };
+    // paired by content (git's rename detection)
+    if (move) return { file, pack, tier: 'moved',
+      why: `moved or renamed: ${short(move.to)} (${move.alike}% alike)` };
     const { commit, last } = removal(file, by, to);
     if (last !== file && fs.existsSync(last)) {
-      return { file, pack, tier: 'moved', why: `moved: ${short(last)}` };
+      const why = `moved or renamed: ${short(last)}`;
+      return { file, pack, tier: 'moved', why };
     }
     const r = reasons[commit];
     if (!r) throw new Error(`no reason: ${file} ${commit}`);
-    const agent = fs.existsSync(`skills/${pack}`) ? '' : 'agent gone; ';
+    const agent = fs.existsSync(`skills/${pack}`) ? ''
+      : `agent gone (${pack}); `;
     return { file, pack, tier: r[0],
       why: `${agent}${r.slice(1).join(' ')} (${commit})` };
   });
@@ -94,31 +95,30 @@ async function write() {
       return section(`${pack}: ${mine.length}`, mine.map((r) => ({
         id: short(r.file).split('/').slice(1).join('/'), why: r.why })));
     });
-  const confirm = rows.filter((r) => r.tier === 'confirm');
-  const kept = rows.filter((r) => r.tier !== 'confirm');
+  const ask = rows.filter((r) => r.tier === 'ask');
   const emit = (stem, title, list) => parts(names(list)).map((text, i) => {
     fs.writeFileSync(`${DIR}/${stem}-${i + 1}.md`,
       `# ${title}, part ${i + 1}\n\n${text}`);
     return `${stem}-${i + 1}.md`;
   });
-  const first = emit('page-floors-confirm', 'Pages for the lead to confirm',
-    confirm);
-  const rest = emit('page-floors', 'Pages gone by an owner order or moved',
-    kept);
-  const gonePacks = rows.filter((r) => !fs.existsSync(`skills/${r.pack}`));
-  fs.writeFileSync(`${DIR}/page-floors.md`, `# Knowledge pages gone since main
+  const first = emit('pages-gone-ask', 'Pages the lead must rule on', ask);
+  const rest = emit('pages-gone-list', 'Pages gone, with why',
+    rows.filter((r) => r.tier !== 'ask'));
+  const left = new Set(rows.map((r) => r.pack)
+    .filter((p) => !fs.existsSync(`skills/${p}`)));
+  fs.writeFileSync(`${DIR}/pages-gone.md`, `# Knowledge pages gone since main
 
-Made by \`node tools/page-floors.mjs\` against commit ${MAIN}; reasons by
-removing commit are in \`page-floor-reasons.json\`.
+Made by \`node tools/pages-gone.mjs\` against commit ${MAIN}; reasons by
+removing commit are in \`pages-gone-reasons.json\`.
 
 - Pages on main and not here: ${rows.length}.
-- From agents that left or were renamed: ${gonePacks.length}.
 - Moved or renamed: ${rows.filter((r) => r.tier === 'moved').length}.
-- To confirm, no owner order quoted: ${confirm.length}.
+- Agent folders gone or renamed: ${left.size}.
+- For the lead to rule on: ${ask.length}.
 
 ${wrap(`Read first: ${first.join(', ')}.`)}
 ${wrap(`Then: ${rest.join(', ')}.`)}
 `);
-  console.log(rows.length, 'gone,', confirm.length, 'to confirm');
+  console.log(rows.length, 'gone,', ask.length, 'to ask');
 }
-if (process.argv[1]?.endsWith('page-floors.mjs')) await write();
+if (process.argv[1]?.endsWith('pages-gone.mjs')) await write();

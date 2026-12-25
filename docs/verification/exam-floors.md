@@ -8,4 +8,5 @@ Made by `node tools/exam-floors.mjs`; reasons given by hand are in
 - Exam files under main's count: 210.
 - Questions they had on main: 4720; now: 2029.
 - Questions of main not now asked word for word: 2846.
-- Each has its reason, in parts 1 to 6.
+- Scenario and rubric files lowered: 68.
+- Each entry has its reason, in parts 1 to 7.

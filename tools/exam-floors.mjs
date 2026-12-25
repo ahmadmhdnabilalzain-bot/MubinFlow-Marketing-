@@ -76,15 +76,37 @@ export function readReasons() {
   })));
 }
 
+/** Scenario and rubric files with fewer headings than main, each gone
+ * heading with its reason (the same reasons file, key 'file label'). */
+export function lowered(reasons) {
+  const heads = (t) => t.split('\n').filter((l) => /^##+ /.test(l))
+    .map((l) => l.replace(/^#+ /, ''));
+  return git(['ls-tree', '-r', '--name-only', MAIN, 'evals']).split('\n')
+    .filter((f) => /(scenarios|rubric)[^/]*\.md$/.test(f) && fs.existsSync(f))
+    .flatMap((f) => {
+      const main = heads(git(['show', `${MAIN}:${f}`]));
+      const now = heads(fs.readFileSync(f, 'utf8'));
+      if (now.length >= main.length) return [];
+      const gone = main.filter((h) => !now.includes(h)).map((h) => {
+        const id = h.replace(/^Scenario:? /, '').split(/[:(]/)[0].trim()
+          .replace(/ /g, '_').slice(0, 40);
+        return { id, why: reasons[`${f} ${id}`]
+          ?? reasons[`${f.split('/')[1]} ${id}`] ?? null };
+      });
+      return [{ file: f, main: main.length, now: now.length, gone }];
+    });
+}
+
 async function write() {
   const { section, parts } = await import('./lib/floors-doc.mjs');
   const reasons = readReasons();
   const rows = lost(reasons);
-  const bare = rows.flatMap((r) => r.gone.filter((g) => !g.why)
+  const cases = lowered(reasons);
+  const bare = [...rows, ...cases].flatMap((r) => r.gone.filter((g) => !g.why)
     .map((g) => `${r.file} ${g.id}`));
   if (bare.length) throw new Error(`no reason:\n${bare.join('\n')}`);
   const dir = 'docs/verification';
-  const made = parts(rows.map((r) => section(
+  const made = parts([...rows, ...cases].map((r) => section(
     `${r.file.replace(/^evals\/|\.md$/g, '')}: ${r.main} to ${r.now}`,
     r.gone)));
   made.forEach((text, i) => fs.writeFileSync(
@@ -103,7 +125,8 @@ Made by \`node tools/exam-floors.mjs\`; reasons given by hand are in
   total((r) => r.now)}.
 - Questions of main not now asked word for word: ${total((r) => r.gone
     .length)}.
-- Each has its reason, in parts 1 to ${made.length}.
+- Scenario and rubric files lowered: ${cases.length}.
+- Each entry has its reason, in parts 1 to ${made.length}.
 `);
   console.log(rows.length, 'files', made.length, 'parts');
 }

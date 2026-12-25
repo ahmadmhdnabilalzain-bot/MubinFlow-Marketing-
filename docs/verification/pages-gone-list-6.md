@@ -1,9 +1,10 @@
-# Pages gone by an owner order or moved, part 6
+# Pages gone, with why, part 6
 
 ## crm-email-specialist: 114
 
-- agent gone; 5di, service not sold: email, outdoor, app and test knowledge
-  (3e914c647c): SKILL, checklists/flow-go-live, checklists/governance-review,
+- agent gone (crm-email-specialist); not one of the five services: email,
+  outdoor, app and test knowledge (3e914c647c): SKILL,
+  checklists/flow-go-live, checklists/governance-review,
   checklists/incident-containment, checklists/pre-send,
   checklists/signoff-review, examples/daleel-renewal-email,
   examples/fanar-micro-budget, examples/raha-kids-launch-send,
@@ -51,30 +52,32 @@
   playbooks/small-business-budget, playbooks/upgrade-flow, sources,
   templates/assessment-lifecycle, templates/lifecycle-map,
   templates/lifecycle-report, tools, uae
-- moved or merged: ppc-specialist/frameworks/crm-outcomes-to-ad-platforms (85%
-  alike): frameworks/conversions-to-ad-platforms
-- moved or merged: social-media-manager/frameworks/dm-platform-limits (73%
+- moved or renamed: ppc-specialist/frameworks/crm-outcomes-to-ad-platforms
+  (85% alike): frameworks/conversions-to-ad-platforms
+- moved or renamed: social-media-manager/frameworks/dm-platform-limits (73%
   alike): frameworks/dm-platform-limits
-- moved or merged: web-developer/frameworks/dmarc-reports (82% alike):
+- moved or renamed: web-developer/frameworks/dmarc-reports (82% alike):
   frameworks/dmarc-reports
-- moved or merged: web-developer/frameworks/dmarc-rollout-and-reports (98%
+- moved or renamed: web-developer/frameworks/dmarc-rollout-and-reports (98%
   alike): frameworks/dmarc-rollout-and-reports
-- moved or merged: web-developer/frameworks/email-authentication (81% alike):
+- moved or renamed: web-developer/frameworks/email-authentication (81% alike):
   frameworks/email-authentication
-- moved or merged: measurement/lead-source-in-crm (69% alike):
+- moved or renamed: measurement/lead-source-in-crm (69% alike):
   frameworks/lead-source-taxonomy
-- moved or merged: web-developer/frameworks/rejection-codes (69% alike):
+- moved or renamed: web-developer/frameworks/rejection-codes (69% alike):
   frameworks/rejection-codes
-- agent gone; 5di, service not sold: email campaigns and sends (e68a012f1f):
-  playbooks/email-campaign, playbooks/incident-misend-deliverability,
-  playbooks/launch-send, playbooks/sms-marketing, playbooks/whatsapp-marketing
-- agent gone; 5di, service not sold: email campaigns (8198c9bcb5):
-  templates/email-campaign
+- agent gone (crm-email-specialist); email marketing: email campaigns and
+  sends (e68a012f1f): playbooks/email-campaign,
+  playbooks/incident-misend-deliverability, playbooks/launch-send,
+  playbooks/sms-marketing, playbooks/whatsapp-marketing
+- agent gone (crm-email-specialist); email marketing: email campaigns
+  (8198c9bcb5): templates/email-campaign
 
 ## cro-specialist: 102
 
-- 5di, service not sold: email, outdoor, app and test knowledge (3e914c647c):
-  checklists/test-readout-review, examples/experiment-plan-rimal-roastery,
+- not one of the five services: email, outdoor, app and test knowledge
+  (3e914c647c): checklists/test-readout-review,
+  examples/experiment-plan-rimal-roastery,
   examples/landing-page-spec-rawda-open-day,
   examples/landing-page-spec-sahaab-skin-clinic,
   examples/low-traffic-plan-falak-pottery,
@@ -133,38 +136,43 @@
 
 ## ecommerce: 8
 
-- 5di, service not sold: no service of the five uses it (a0fad463c7):
+- not one of the five services: no service of the five uses it (a0fad463c7):
   amazon-ads, marketplace-advertising, noon-ads, quick-commerce-retail-media,
   retail-media-measurement
-- 5di, service not sold: advice-only guides about work we do not sell
+- not one of the five services: advice-only guides about work we do not sell
   (3d69fc6b12): referral-and-affiliate, retention
-- moved or merged: ecommerce/reviews-and-user-content (77% alike): reviews-ugc
+- moved or renamed: ecommerce/reviews-and-user-content (77% alike):
+  reviews-ugc
 
 ## ffmpeg: 1
 
-- 5di, service not sold: podcasts (f9ff6b4578): playbook-podcast-audiogram
+- not one of the five services: podcasts (f9ff6b4578):
+  playbook-podcast-audiogram
 
-## film-editor: 7
+## film-editor: 8
 
-- moved or merged: film-editor/examples/najd-teaser-cut (66% alike):
+- moved or renamed: film-editor/examples/najd-teaser-cut (66% alike):
   examples/najd-trailer-cut
-- 5di, service not sold: event and cinema craft (c18ff38212):
+- not one of the five services: event and cinema craft (c18ff38212):
   frameworks/cinema-master-route, playbooks/same-day-event-edit
-- moved or merged: film-editor/frameworks/teaser-sound-request (86% alike):
+- moved or renamed: film-editor/frameworks/teaser-sound-request (86% alike):
   frameworks/trailer-sound-request
-- moved or merged: film-editor/frameworks/teaser-structure (73% alike):
+- moved or renamed: film-editor/frameworks/teaser-structure (73% alike):
   frameworks/trailer-structure
-- moved or merged: film-editor/playbooks/cut-a-teaser (82% alike):
+- not one of the five services: stickers, film, long form, agency set-up
+  (3342949980): library/h4/documentary-edit
+- moved or renamed: film-editor/playbooks/cut-a-teaser (82% alike):
   playbooks/cut-a-trailer
-- moved or merged: film-editor/playbooks/cut-native-style (79% alike):
+- moved or renamed: film-editor/playbooks/cut-native-style (79% alike):
   playbooks/cut-creator-style
 
-## film-producer: 21
+## film-producer: 22
 
-- 5di, service not sold: shoot, cinema master and permit craft (58254e90b3):
-  frameworks/camera-specs-and-flicker, frameworks/flicker-and-tlci,
-  library/m10/dcp-delivery, library/m10/event-and-documentary-plan,
-  library/m10/hybrid-plan, library/m10/playbook-event-and-animation-brief,
+- not one of the five services: shoot, cinema master and permit craft
+  (58254e90b3): frameworks/camera-specs-and-flicker,
+  frameworks/flicker-and-tlci, library/m10/dcp-delivery,
+  library/m10/event-and-documentary-plan, library/m10/hybrid-plan,
+  library/m10/playbook-event-and-animation-brief,
   library/m10/playbook-plan-a-hybrid-film,
   library/m10/uae-rates-and-drones-today,
   library/money-development/budget-lines,
@@ -177,85 +185,74 @@
   library/money-development/talent-and-buyout-terms,
   library/money-development/uae-rate-table, playbooks/plan-a-cinema-trailer,
   playbooks/storage-and-disclosure
-- 5di, service not sold: shoot, creator, print and email craft (5159e0215e):
-  library/money-development/playbook-quote-a-shoot,
+- not one of the five services: shoot, creator, print and email craft
+  (5159e0215e): library/money-development/playbook-quote-a-shoot,
   library/money-development/uae-shoot-windows
+- not one of the five services: stickers, film, long form, agency set-up
+  (3342949980): library/money-development/series-bible
 
 ## generation-specialist: 2
 
-- moved or merged: generation-specialist/examples/glass-ferry-teaser-plates
+- moved or renamed: generation-specialist/examples/glass-ferry-teaser-plates
   (82% alike): examples/glass-ferry-trailer-plates
-- moved or merged: generation-specialist/playbooks/teaser-plates (71% alike):
+- moved or renamed: generation-specialist/playbooks/teaser-plates (71% alike):
   playbooks/trailer-plates
 
-## graphic-designer: 18
+## graphic-designer: 19
 
-- 5di, service not sold: shoot, creator, print and email craft (5159e0215e):
-  examples/brochure-24-page, library/f1/daleel-free-tool-brochure,
-  library/f1/email-design, library/f1/rimal-share-sticker-email
-- 5di, service not sold: packaging, store, outdoor and sonic craft
+- not one of the five services: shoot, creator, print and email craft
+  (5159e0215e): examples/brochure-24-page,
+  library/f1/daleel-free-tool-brochure, library/f1/email-design,
+  library/f1/rimal-share-sticker-email
+- not one of the five services: packaging, store, outdoor and sonic craft
   (463690fe0c): examples/tea-tin-barcode, frameworks/large-format-and-objects,
   frameworks/packaging-and-finishing, library/m7/store-screenshots
-- 5di, service not sold: brochure, long document, flyer, podcast (cddace1f7c):
-  library/f1/long-documents
-- moved or merged: graphic-designer/library/j10/marsa-card-proof-and-lettering
-  (58% alike): library/j10/marsa-pack-proof-and-lettering
-- 5di, service not sold: no service of the five uses it (a0fad463c7):
+- not one of the five services: brochure, long document, flyer, podcast
+  (cddace1f7c): library/f1/long-documents
+- not one of the five services: stickers, film, long form, agency set-up
+  (3342949980): library/f1/stickers
+- moved or renamed:
+  graphic-designer/library/j10/marsa-card-proof-and-lettering (58% alike):
+  library/j10/marsa-pack-proof-and-lettering
+- not one of the five services: no service of the five uses it (a0fad463c7):
   library/j10/print-and-site-to-handoff, library/j10/stand-design,
   library/j10/waha-clinic-wayfinding, library/j10/wayfinding,
   playbooks/press-and-screen-on-site
-- moved or merged: graphic-designer/library/j10/printer-and-proofs (86%
+- moved or renamed: graphic-designer/library/j10/printer-and-proofs (86%
   alike): library/j10/print-vendor-and-proofs
-- 5di, service not sold: signage and event coverage (b3f41f6a98):
+- not one of the five services: signage and event coverage (b3f41f6a98):
   library/m7/uae-print-and-sign-market
-- moved or merged: graphic-designer/playbooks/image-prompts-after-intake (71%
+- moved or renamed: graphic-designer/playbooks/image-prompts-after-intake (71%
   alike): playbooks/image-prompts-before-the-quote
 
 ## logo-designer: 3
 
-- 5di, service not sold: app icons (ed1ed8f543): frameworks/app-icon-spec
-- 5di, service not sold: company profile, signage, fleet, brochures
+- not one of the five services: app icons (ed1ed8f543):
+  frameworks/app-icon-spec
+- not one of the five services: company profile, signage, fleet, brochures
   (65c8e16517): library/j7/signage-and-livery
-- 5di, service not sold: packaging, store, outdoor and sonic craft
+- not one of the five services: packaging, store, outdoor and sonic craft
   (463690fe0c): library/j7/sonic-logo
 
-## managing-director: 11
+## managing-director: 24
 
-- 5di, service not sold: advice-only guides about work we do not sell
+- not one of the five services: its document is no longer made (6d43ac5320):
+  checklists/monthly-review-checks, checklists/proposal-checks,
+  checklists/proposal-pre-release, examples/draft-tharwa,
+  examples/proposal-tharwa-advisory, examples/scorecard-example,
+  frameworks/proposal-and-sow-anatomy, playbooks/monthly-agency-review,
+  templates/agency-scorecard, templates/proposal-draft, templates/proposal
+- not one of the five services: advice-only guides about work we do not sell
   (3d69fc6b12): examples/field-work-signoff-case,
   examples/msa-negotiation-case, examples/tender-response-bahar,
   frameworks/negotiation, frameworks/pitch-qualification,
   frameworks/presenting-and-pitching, frameworks/pricing-under-pressure,
   playbooks/rooms-and-representation, playbooks/tender-response
-- moved or merged: managing-director/frameworks/synthetic-media (68% alike):
+- moved or renamed: managing-director/frameworks/synthetic-media (68% alike):
   frameworks/synthetic-media-and-awards
-- moved: managing-director/playbooks/answer-an-enquiry:
+- not one of the five services: stickers, film, long form, agency set-up
+  (3342949980): playbooks/new-services
+- not one of the five services: agency partnerships (913143ae50):
+  playbooks/partnerships-and-representation
+- moved or renamed: managing-director/playbooks/answer-an-enquiry:
   playbooks/win-new-business
-
-## marketing-analyst: 2
-
-- 5di, service not sold: advice-only guides about work we do not sell
-  (3d69fc6b12): frameworks/list-health-and-deliverability,
-  library/g7/social-influencer-lift
-
-## marketing-strategist: 16
-
-- 5di, service not sold: advice-only guides about work we do not sell
-  (3d69fc6b12): examples/creator-programme-rimal-roastery,
-  frameworks/creator-programme, frameworks/events-and-sponsorship,
-  frameworks/meeting-craft, library/l3/abm-najd-fleet-leasing,
-  library/l3/abm-programme, library/l3/abm, library/l3/loyalty-design,
-  library/l3/loyalty-reset-hayat-bakeries, library/l3/pr-and-comms,
-  library/l3/pr-plan, library/l3/trade-marketing, playbooks/naming
-- 5di, service not sold: no service of the five uses it (a0fad463c7):
-  examples/offline-plan-daleel-home-care, frameworks/offline-and-earned-media
-- 5di, service not sold: media buying pack (8cf868438d):
-  frameworks/media-buying-brief
-
-## operations-manager: 4
-
-- 5di, service not sold: advice-only guides about work we do not sell
-  (3d69fc6b12): examples/incident-wrong-post-sahaab,
-  examples/margin-memo-ajman, examples/replay-dubai-clinic
-- moved or merged: operations-manager/playbooks/vendors (58% alike):
-  playbooks/vendors-freelancers

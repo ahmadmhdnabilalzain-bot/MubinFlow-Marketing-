@@ -615,5 +615,316 @@
   "ids": [
    "evals/cro-specialist/questions-tools-2.md Q36"
   ]
+ },
+ {
+  "why": [
+   "not one of the five services: tender, six workstreams, sponsorship"
+  ],
+  "ids": [
+   "account-manager 9 11 16"
+  ]
+ },
+ {
+  "why": [
+   "no meetings are held (4wd): a weekly meeting"
+  ],
+  "ids": [
+   "account-manager 3"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: a set with CRM, creator and event",
+   "plans"
+  ],
+  "ids": [
+   "account-manager 15"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: outdoor permit"
+  ],
+  "ids": [
+   "compliance 2"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: outdoor permits"
+  ],
+  "ids": [
+   "compliance 4"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: creator advertising"
+  ],
+  "ids": [
+   "compliance 3 U03-7"
+  ]
+ },
+ {
+  "why": [
+   "email marketing: list and WhatsApp sends"
+  ],
+  "ids": [
+   "compliance 6 8"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: creator script and brief"
+  ],
+  "ids": [
+   "copywriter CU8 WQ1-6"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: radio"
+  ],
+  "ids": [
+   "copywriter S3"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: creator brief"
+  ],
+  "ids": [
+   "creative-director CU5 1"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: conversion testing and research; one",
+   "job now, new cases"
+  ],
+  "ids": [
+   "cro-specialist 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21",
+   "cro-specialist 22 23 24"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: TV and cinema delivery"
+  ],
+  "ids": [
+   "film-producer P2_QC_time_and_a_bounced_file"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: billboard and sound spot"
+  ],
+  "ids": [
+   "generation-specialist PM4 PM5"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: press check, we print nothing"
+  ],
+  "ids": [
+   "graphic-designer B14"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: national tender"
+  ],
+  "ids": [
+   "managing-director S1"
+  ]
+ },
+ {
+  "why": [
+   "email marketing: list health"
+  ],
+  "ids": [
+   "marketing-analyst B3"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: radio and outdoor, app and creator",
+   "test"
+  ],
+  "ids": [
+   "marketing-analyst B7 B11"
+  ]
+ },
+ {
+  "why": [
+   "email marketing: lifecycle plan for a list"
+  ],
+  "ids": [
+   "marketing-strategist B3"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: tender, creator programme, boards"
+  ],
+  "ids": [
+   "marketing-strategist CU-11 creator_programme_for_a_roaster",
+   "marketing-strategist boards_for_a_small_spend"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: our own hiring"
+  ],
+  "ids": [
+   "operations-manager 21"
+  ]
+ },
+ {
+  "why": [
+   "no meetings are held (4wd): briefing a rep meeting"
+  ],
+  "ids": [
+   "performance-lead 16"
+  ]
+ },
+ {
+  "why": [
+   "email marketing: sign-off of a campaign"
+  ],
+  "ids": [
+   "performance-lead 27"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: guaranteed buy and creators"
+  ],
+  "ids": [
+   "performance-lead CU11 CU12"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: creator posts"
+  ],
+  "ids": [
+   "ppc-specialist 20 88"
+  ]
+ },
+ {
+  "why": [
+   "email marketing: bought number list"
+  ],
+  "ids": [
+   "ppc-specialist 87"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: direct buy order, or app installs"
+  ],
+  "ids": [
+   "ppc-specialist 30"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: direct media buying"
+  ],
+  "ids": [
+   "ppc-specialist 31 32"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: tender costing"
+  ],
+  "ids": [
+   "project-manager 16"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: creators"
+  ],
+  "ids": [
+   "project-manager 23 24 11 12 U09-A7_creator_waves",
+   "project-manager U09-B5_creator_waves_and_small_counts"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: radio spot"
+  ],
+  "ids": [
+   "protocol A1"
+  ]
+ },
+ {
+  "why": [
+   "email marketing: WhatsApp broadcast"
+  ],
+  "ids": [
+   "protocol A6"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: creator pieces"
+  ],
+  "ids": [
+   "quality-reviewer 21 23"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: influencer and launch event plans"
+  ],
+  "ids": [
+   "quality-reviewer 24"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: radio broadcast spot"
+  ],
+  "ids": [
+   "quality-reviewer 29"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: digital PR, app and marketplace"
+  ],
+  "ids": [
+   "seo-specialist 28 31 40"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: creators"
+  ],
+  "ids": [
+   "social-media-manager SB12 SC4 7 9"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: live selling shows"
+  ],
+  "ids": [
+   "social-media-manager live_selling_show_for_a_gift_shop",
+   "social-media-manager a_live_show_where_the_checkout_link_fail"
+  ]
+ },
+ {
+  "why": [
+   "not one of the five services: gifted creator"
+  ],
+  "ids": [
+   "video-production 7"
+  ]
  }
 ]

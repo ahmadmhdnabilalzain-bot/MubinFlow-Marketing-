@@ -5,8 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { MAIN, lost, readReasons } from './exam-floors.mjs';
-import { gonePages } from './page-floors.mjs';
+import { MAIN, lost, lowered, readReasons } from './exam-floors.mjs';
+import { gonePages } from './pages-gone.mjs';
 
 const read = (f) => fs.readFileSync(`docs/verification/${f}`, 'utf8');
 const has = () => {
@@ -34,7 +34,13 @@ test('exam floors totals match the tree', { skip }, () => {
   assert.equal(stated(text, 'word for word'), sum((r) => r.gone.length));
 });
 
+test('lowered scenario and rubric counts match the tree', { skip }, () => {
+  const text = read('exam-floors.md');
+  assert.equal(stated(text, 'Scenario and rubric files lowered'),
+    lowered(readReasons()).length);
+});
+
 test('page floors total matches the tree', { skip }, () => {
-  assert.equal(stated(read('page-floors.md'), 'and not here'),
+  assert.equal(stated(read('pages-gone.md'), 'and not here'),
     gonePages().length);
 });
