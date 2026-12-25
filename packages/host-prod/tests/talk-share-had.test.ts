@@ -1,6 +1,7 @@
 // A ruling in the read-back page and in the search change set: only
 // {"confirmed": true, words} closes it. A "no" is on file in the seat's
 // words and holds the work; the seat is asked again when it is taken up.
+import { HAVE_FORM } from "@payroll/marketing-worker-service";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -21,7 +22,7 @@ const seats = (had: string[], rules: boolean[] = []) => {
   const calls = { all: 0 };
   const ask: Ask = async (a) => {
     calls.all += 1;
-    if (a.system.startsWith("Say in one line")) return had.shift() ?? YES;
+    if (a.system === HAVE_FORM) return had.shift() ?? YES;
     if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
       return `{"send":${rules.shift() ?? true},"words":"So.","drop":[],`
         + `"stands":true}`;

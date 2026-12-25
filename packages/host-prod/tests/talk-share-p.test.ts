@@ -2,6 +2,7 @@
 // manager and the writer, and the search change set between the senior
 // seat and the maker. Both run for real (the runner's read-back step,
 // the search machine); only the model's words are stood in.
+import { HAVE_FORM } from "@payroll/marketing-worker-service";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -40,7 +41,7 @@ const answering = (say: Say, calls: string[]): Ask => async (a) => {
     say.lost.shift();
     throw new Error("the run was lost");
   }
-  if (a.system.startsWith("Say in one line")) {
+  if (a.system === HAVE_FORM) {
     return '{"confirmed":true,"words":"I have it."}';
   }
   if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
