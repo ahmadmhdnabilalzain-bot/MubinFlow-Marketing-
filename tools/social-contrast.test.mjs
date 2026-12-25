@@ -117,6 +117,8 @@ test('a buyer who does not see their business sends it to the ideas',
           return { ...p, caption: { en: 'Typed once, done.' } }; } },
       stranger: async () => null,
       buyer: async () => (reads++ ? null : { myBusiness: false }),
+      // with no reading of the new version the director says it takes it
+      talkSeat: async () => '{"settled":true,"words":"I take it."}',
       ideas: async (a) => (a.passed ? 'CHOSEN ANEW' : 'CHOSEN'),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
       standIns: true });

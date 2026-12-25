@@ -155,6 +155,13 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
       if (next.length) offered = next;
       return JSON.stringify(offered);
     },
+    act: async (order) => {
+      const next = await more(`\nIt was ruled: ${order} Offer new ideas.`);
+      if (!next.length) throw new Error('no idea carries out the ruling');
+      offered = next;
+      a = null; // the buyer picks among the new ones
+      return JSON.stringify(offered);
+    },
     ...bossTalk(say) });
   const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
   // a run taken up at the ruling has no pick yet: the buyer is asked
