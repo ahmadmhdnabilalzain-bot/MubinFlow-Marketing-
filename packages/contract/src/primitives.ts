@@ -28,6 +28,11 @@ export function text(min: number, aim: number) {
   return z.string().trim().min(min).max(MARKETING_RUNAWAY_CHARS)
     .regex(SAFE_TEXT).meta({ aim });
 }
+/** `text` for what a seat said: line breaks and tabs stay. */
+export function said(min: number, aim: number) {
+  return z.string().trim().min(min).max(MARKETING_RUNAWAY_CHARS)
+    .regex(SAID_TEXT).meta({ aim });
+}
 /** A list wrapper: `{ items: [...] }`. */
 export function listOf<T extends z.ZodType>(item: T) {
   return z.object({ items: z.array(item) });

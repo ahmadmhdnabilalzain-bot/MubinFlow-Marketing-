@@ -43,7 +43,7 @@ export type BuildGuideDeps = { operator: string; drafter: GuideDrafter;
   arabic?: GuideArabicGate };
 type Task = MarketingGuideTask;
 type Out = { task: Task };
-const note = (s: string) => s.replace(/\s+/g, " ").trim() || "no note";
+const note = (s: string) => s.trim() || "no note";
 
 async function checkRound(d: BuildGuideDeps, draft: MarketingGuideDraft,
   read: GuidePage[]) {

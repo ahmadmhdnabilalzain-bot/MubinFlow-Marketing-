@@ -2,6 +2,7 @@
 // the work (engine MarketingSeen), from the store. Where the store holds
 // none, this refuses aloud: nothing stands in for the client.
 import type { MarketingPorts } from "../ports";
+import { marketingTalkHeldAlarm } from "./talks-held";
 
 type Store = MarketingPorts["store"];
 type Said = { from: string; text: string; at: string };
@@ -31,9 +32,14 @@ export async function marketingClientWords(store: Store, client: string,
     `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
   const said = await chatted(store, client);
   if (!filled.length && !said.length) {
-    throw new Error(`client ${client} has no form answers and no chat `
-      + "message on record: the account manager must get the client's "
-      + "words before this is ruled");
+    const why = `client ${client} has no form answers and no chat message `
+      + "on record: the account manager must get the client's words "
+      + "before this is ruled";
+    if (!await marketingTalkHeldAlarm(store, client,
+      `no words of client ${client}`, why, new Date().toISOString())) {
+      throw new Error(`no alarm could be raised: ${why}`);
+    }
+    throw new Error(why);
   }
   return [...filled.length
     ? ["The form, as the client filled it:", ...filled] : [],
