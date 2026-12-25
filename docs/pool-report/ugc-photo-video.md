@@ -6,27 +6,28 @@ measured.
 
 ## What was upgraded (from git)
 
-20 commits touched the pool's map, scope, cards or door in the last day:
-- Protocol and hand-off standard tell the confirmed way; map rows [skip ci]
-- Shared talk rules, tools store, loop-review pattern, hold fixes [skip ci]
-- Owner's orders 5db to 5df: 23 agents, every talk confirmed [skip ci]
-- Rule of a guide for every page removed, the owner's word [skip ci]
-- Owner's rulings 5cz and 5da saved as they stand [skip ci]
-- Owner's rulings 5cv to 5cy: one picture maker, open talk, clear-out, ban
-  audit
-- 5cu: the agent picks the client's font; brief for the code [skip ci]
-- 5ct: the clean pool is one folder a subject [skip ci]
-- 5cr, 5cs: technical standard, hosting guide, nothing enters untried
-- 5cp widened, 5cq: the pool raised, security and words; site check mend
-- 5cp: three working guides ordered; busy font server asked again
-- 5co: cheap looks forbidden in fact; the pool's use proved [skip ci]
+47 commits touched the pool's map, scope, cards or door in the last day:
+- Remove words and code for services no longer sold (work in progress) [skip
+  ci]
+- Join the newer share heads; mend a comma in two form tests [skip ci]
+- Join the shares; drop the map rows of removed pack files [skip ci]
+- Bring the marketing, pilot, runner and signup tests to the five services
+  [skip ci]
+- Retire rows and references of the removed knowledge files [skip ci]
+- Cut the labelled parts of the mixed knowledge files [skip ci]
+- Drop outlets outside the five and the unused show class [skip ci]
+- Keep only knowledge a service of the five uses [skip ci]
+- Take rows of removed documents and packs out of the org maps [skip ci]
+- Remove the media buying pack and routes outside the five services [skip ci]
+- Cut matrix rows and map entries of removed services [skip ci]
+- Move the paid ads terms to their own service row; regenerate [skip ci]
 
-Ingest journal: 1014 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1015 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2646 sources, 16237 KB.
+2646 sources, 16238 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -35,7 +36,7 @@ Ingest journal: 1014 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | taste | 41 | 131 KB |
 | studies | 854 | 4857 KB |
 | review-bar | 263 | 1426 KB |
-| order-steps | 34 | 238 KB |
+| order-steps | 34 | 240 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,7 +47,7 @@ Ingest journal: 1014 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1662 sources (9942 KB) are common to every service and copied into this one;
+1662 sources (9944 KB) are common to every service and copied into this one;
 792 (5040 KB) are shared with some services; 192 (1270 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
@@ -102,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 341307 | 85327 |
+| stable door prefix (cached) | 341325 | 85331 |
 | pack list after it | 429 | 107 |
 
 By size, 92.6 per cent of a call is the stable prefix, which a warm call reads

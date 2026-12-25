@@ -8,6 +8,9 @@ import path from 'node:path';
 import { handOverProblems, handOvers, runHandOvers }
   from './lib/hand-over.mjs';
 import { orderTalkProblems } from './lib/talk-gate.mjs';
+import { useSpawn } from './lib/claude-spawn.mjs';
+import { barSaid, fakeCommand } from './lib/open-talk-testkit.mjs';
+import { jobDir, readUsage } from './lib/usage.mjs';
 import { directorSignOff } from './lib/visual-flow-make.mjs';
 
 function world() {
@@ -18,8 +21,9 @@ function world() {
     files: ['copy.md'] };
   fs.writeFileSync(file, JSON.stringify({ records: [
     { ...made, kind: 'make' },
+    { artifact: 'website-design', role: 'graphic-designer', kind: 'make' },
     directorSignOff({}, { ...made, role: 'creative-director' },
-      { version: 2, model: 'opus' })] }));
+      { version: 2, model: 'stand-in' })] }));
   return { file, order: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
 const usable = (c) => JSON.stringify({ 'website-copy':
@@ -28,7 +32,7 @@ const usable = (c) => JSON.stringify({ 'website-copy':
 test('each reader holds the order until it confirms', async () => {
   const w = world();
   const readers = handOvers(w.order()).map((h) => h.reader);
-  assert.ok(readers.length > 0);
+  assert.deepEqual(readers, ['graphic-designer'], 'only who used it');
   assert.equal(handOverProblems(w.order()).length, readers.length);
   assert.match(orderTalkProblems(w.order())[0], /has not confirmed/);
   const calls = [];
@@ -75,3 +79,23 @@ test('a new version is a new hand-over', async () => {
   o.records.at(-1).version = 3;
   assert.ok(handOverProblems(o).length > 0);
 });
+
+test('a website order goes past the sector bar on the real door',
+  async () => {
+    const w = world();
+    fs.writeFileSync(w.file, JSON.stringify({ ...w.order(),
+      services: ['website'], sector: 'software' }));
+    const seen = [];
+    useSpawn(fakeCommand((c) => usable() + barSaid(c.system + c.task), seen,
+      'reader'));
+    try {
+      assert.deepEqual(await runHandOvers(w.file, { 'job-number': 'INT-w',
+        'jobs-root': path.dirname(w.file) }), []);
+    } finally { useSpawn(null); }
+    assert.equal(seen.length, 1);
+    assert.ok(barSaid(seen[0].system + seen[0].task), 'the bar was told');
+    const [line] = readUsage(jobDir(path.dirname(w.file), 'INT-w'))
+      .filter((l) => l.outcome === 'ok');
+    assert.equal(line.service, 'website');
+    assert.deepEqual(orderTalkProblems(w.order()), []);
+  });

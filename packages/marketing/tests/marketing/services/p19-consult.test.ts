@@ -177,6 +177,11 @@ describe("consult: through the orchestrator", () => {
       let asked = false;
       const r = await m2aRig({ script: (t) => {
         if (t.artifact === "consult") {
+          // the asker, resumed, ended without confirming: asked again
+          if (t.todo.startsWith("A talk waits for your confirmation")) {
+            return { calls: [{ tool: "talk_close", input: { client: CLIENT,
+              talk: t.key, settled: true, words: "Warm it is." } }] } as never;
+          }
           return { calls: [{ tool: "consult_answer", input: { client:
             CLIENT, consult: t.key, answer: "Warm." } }] } as never;
         }
@@ -195,12 +200,15 @@ describe("consult: through the orchestrator", () => {
       expect(w.ok).toBe(true);
       const ran = w.ok ? w.walk.ran : [];
       const consulted = ran.filter((x) => x.artifact === "consult");
-      expect(consulted.length).toBe(1);
+      // the colleague's answer, then the asker's own confirmation
+      expect(consulted.length).toBe(2);
+      expect(consulted[0]!.agent).not.toBe(consulted[1]!.agent);
       const rec = await r.ports.store.list(CLIENT, "consult",
         (c) => c.channel !== "hand-over");
       expect(rec.ok && rec.records.map((x) => x.record.state))
-        .toEqual(["answered"]);
-      const mine = rec.ok ? rec.records[0]!.record.askerTask : "";
+        .toEqual(["confirmed"]);
+      const mine = ran.find((x) => x.artifact !== "consult"
+        && x.agent === consulted[1]!.agent)!.task;
       const turns = ran.filter((x) => x.task === mine);
       expect(turns.length).toBe(2);
       expect(ran.indexOf(turns[1]!)).toBeGreaterThan(

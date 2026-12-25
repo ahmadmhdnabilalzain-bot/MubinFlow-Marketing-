@@ -19,7 +19,8 @@ async function ruled(over = {}, extra = {}) {
   const saved = [];
   const model = fakeModel({ confirm: never, ...over });
   const out = await generate(job(extra), { config: config(false),
-    render: fakeRender(), save: (r) => saved.push(structuredClone(r.talks)),
+    render: fakeRender(), part: { had: null, done: () => {},
+      save: (p) => saved.push(structuredClone(p.record.talks)) },
     model: (c) => {
       seen.push({ ...c, role: usageContext()?.role });
       return model(c);

@@ -159,7 +159,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       shelf: { dir, take: true, refs: [ratio, d.people ?? null] },
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
-    { config: d.config,
+    { config: d.config, folder: dir && { dir },
       render: ({ plan, stage, planId }) => shot(plan, stage, planId) });
     if (tooYoung) throw tooYoung;
     // the made picture is looked at for age too (not a test's stand-in)

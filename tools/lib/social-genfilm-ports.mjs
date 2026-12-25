@@ -193,7 +193,8 @@ export async function genFilmPorts(o) {
       service: 'social', madeBy: 'gateway', ...more,
       task: 'Write the full prompt '
         + `of one ${kind}. Answer with the prompt only.\n\n${prompt}` },
-    ask, { config: o.config, render: ({ plan }) => build(plan) });
+    ask, { config: o.config, render: ({ plan }) => build(plan),
+      folder: { job: o.job, root: o.jobsRoot } });
     if (r.held) throw new Error('review held (4ts): the film is not made');
     return { bytes: r.content, costUsd: r.costUsd };
   };

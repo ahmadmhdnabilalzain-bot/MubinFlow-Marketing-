@@ -2,7 +2,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // A judgement from the creative director's Claude (Opus, the model of
 // org/runtime.json; LEDGER 4na, 4nb), for a role. Pictures go as
 // images, a film as a few stills; sound cannot be heard by Claude.
-//   node tools/media-review.mjs --role creative-director
+//   node --import tsx tools/media-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
 //     --maker <agent whose work this is>
 //     [--kit route|picture|render|film|sound|web]
@@ -31,6 +31,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
+import { talkRules } from "./lib/talks.mjs";
 import { mediaTalk, returnedBy, reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
@@ -264,6 +265,11 @@ export function sentNeeds(names, cwd = process.cwd()) {
 }
 
 export async function main() {
+  // the talk's rules are TypeScript: without the loader, stop before the
+  // judgement is paid for (this file is imported by the app, so no tsx here)
+  await talkRules().catch((e) => {
+    throw new Error(`run it with node --import tsx: ${e.message}`);
+  });
   const a = parseArgs(process.argv.slice(2));
   const bar = checkPremium(a.kit, a.refs);
   await ensureReferences({ pack: [a.role],
@@ -302,7 +308,8 @@ export async function main() {
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
   const { talk, line } = await mediaTalk({ a, text: r.text, returned,
-    say: meteredSay({ job: a.job, step: a.step }) });
+    say: meteredSay({ job: a.job, step: a.step,
+      door: orderAsk(claudeAsk, a.order) }) });
   fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
     + wrapLong(tail) + line);
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `

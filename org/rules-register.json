@@ -17812,8 +17812,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/rules-u06.test.mjs",
-    "packages/package-plan/tests/live.test.ts"
+    "tools/rules-u06.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24495,7 +24494,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/approval-flow.test.mjs",
+    "packages/engine/tests/marketing/lifecycle.test.ts",
     "tools/website-flow.test.mjs",
     "tools/visual-flow-make.test.mjs"
    ],

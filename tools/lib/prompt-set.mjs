@@ -7,7 +7,7 @@
 import { quoted, writerSystem } from './maker-write.mjs';
 import { buildRecord, fileRecord, recordFaults }
   from './prompt-record.mjs';
-import { mendRound } from './rule-reader.mjs';
+import { isRuleSystem, mendRound } from './rule-reader.mjs';
 import { passedOf, textSha } from './set-marks.mjs';
 import { readingSections, rulesHeld } from './set-rules.mjs';
 import { estimateSeatUsd, PRICE } from './seat-cost.mjs';
@@ -86,6 +86,8 @@ async function readSet(o, system, drafts) {
   const ask = async (q) => {
     const r = await o.ask(q);
     o.costs.push(r.costUsd ?? 0);
+    // a ruling or a confirmation of the talk is no reading of the set
+    if (!isRuleSystem(q.system)) return r;
     o.ids.reviewCallId = r.callId;
     for (const sha of passedOf(q.task, r.text)) passedBy.set(sha, r.callId);
     return r;

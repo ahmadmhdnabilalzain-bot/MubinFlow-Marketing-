@@ -266,11 +266,11 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
   why?: string, ownerJudged = false) {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
-  const { refills, ...rest } = w;
+  const { refills, talks = [], ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
     ...(why === undefined ? {} : { refusedWhy: marketingToldCut(why, 600) }),
-    seats, ...rest, ...(ownerJudged ? { ownerJudged } : {}),
+    seats, ...rest, talks, ...(ownerJudged ? { ownerJudged } : {}),
     ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
     ...(r.slips === 0 ? {} : { failureBudget: { limit:

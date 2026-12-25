@@ -149,3 +149,14 @@ morning.:editor [reader-panel] arabic-editor with copywriter: confirmed
     arabic-editor confirm: arabic-editor has the ruling and goes on.
     copywriter confirm: copywriter has the ruling and goes on.
 ```
+
+## Three floor runs through the real talk (25 December)
+
+Real talk code and on-disk shelf; the judge replays a filed verdict.
+
+```
+outcome fail talk {"id":"visual:card:proof","client":"mubinflow-floor","channel"
+:"floor-judge","asker":"crea
+files talk-visual_card_proof.json v.json.run1.json v.json.run2.json v.json.run3.
+json
+```

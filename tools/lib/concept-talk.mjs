@@ -2,6 +2,7 @@
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
 import { claudeAsk } from './claude-ask.mjs';
+import { stampTalk } from './media-talk.mjs';
 import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
   wasRuled } from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
@@ -19,8 +20,13 @@ export const MATTERS = {
       : []),
     read: (j) => j.approved || j.kind === 'review' },
   review: { opener: 'creative-director',
-    faults: (j) => (j.kind === 'review' ? j.whole : []),
-    read: (j) => !!j.approved },
+    faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
+    read: (j) => !!(j.approved || j.directorOk) },
+  // the seat that wrote no direction (`c.seat`): its own matter
+  independent: {
+    faults: (j) => (j.independent?.ok === false
+      ? [j.independent.text] : []),
+    read: (j) => !!j.independent },
 };
 
 const door = (base, deps) => ({ agent, ...q }) => withUsage({
@@ -37,7 +43,8 @@ async function hearOne(c, j, name, base, deps) {
   if (!faults.length && !(open && m.read(j))) return null;
   const said = `${versionTag(version)} ${faults.join('; ') || 'Passed.'}`;
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
-    opener: m.opener, answerer: MAKER, about: said, save: c.talks.save,
+    opener: m.opener ?? c.seat, answerer: MAKER, about: said,
+    save: c.talks.save,
     read: async () => ({ settled: !faults.length, words: said }),
     again: laterAnswer(version), ...doorSeats(door(base, deps), RULING) });
 }
@@ -45,6 +52,19 @@ async function hearOne(c, j, name, base, deps) {
 /** Moves the matters this judgement touches. { accept } or { reject }
  * where a ruling has ended one; else nothing. */
 export async function hearConcept(c, j, base, deps) {
+  const up = await hearMatters(c, j, base, deps);
+  // the review on file says where the concept's talks stand
+  const review = c.reviews.at(-1)?.abs;
+  const talks = c.talks.talks.filter((t) =>
+    t.id.startsWith(`${base.job}/concept-`));
+  if (review) {
+    stampTalk(review,
+      talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
+  }
+  return up;
+}
+
+async function hearMatters(c, j, base, deps) {
   for (const name of Object.keys(MATTERS)) {
     const t = await hearOne(c, j, name, base, deps);
     // a ruling is on the version it was made on, not on a later one

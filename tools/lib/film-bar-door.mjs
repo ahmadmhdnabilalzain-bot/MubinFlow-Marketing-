@@ -39,6 +39,6 @@ export const barSayDoor = ({ job, root, model, ask }) => async (role, step,
   service: 'social-content', root }, async () => {
   const own = ask ?? (await import('./claude-ask.mjs')).claudeAsk;
   const { loopConfig, loopModels } = await import('./gen-loop-config.mjs');
-  return (await own({ step: 'review', system: '', task, files: [],
-    model: model ?? loopModels(loopConfig()).review })).text;
+  return (await own({ channel: 'film-bar', step: 'review', system: '', task,
+    files: [], model: model ?? loopModels(loopConfig()).review })).text;
 });

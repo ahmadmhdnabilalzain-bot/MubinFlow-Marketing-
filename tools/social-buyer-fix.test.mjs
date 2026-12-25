@@ -154,3 +154,12 @@ test('a brief that cannot be read is kept aside, never lost', () => {
   assert.equal(fs.readFileSync(path.join(dir,
     'client-brief.corrupt-1.json'), 'utf8'), '{broken');
 });
+
+test('an order with no talk list on file is never delivered', async () => {
+  const r = rig();
+  const pieces = await made(r.seams);
+  fs.rmSync(path.join(r.base, 'pieces', 'c', 'o', 'talks.json'));
+  const sent = await r.seams.deliver('c', 'o', pieces);
+  assert.equal(sent.ok, false);
+  assert.match(sent.message, /no talks on the record/);
+});

@@ -666,119 +666,119 @@
   },
   "logo-and-identity/studies": {
    "files": 2136,
-   "bytes": 10736053
+   "bytes": 10736046
   },
   "social-content/studies": {
    "files": 2386,
-   "bytes": 12319082
+   "bytes": 12319075
   },
   "social-campaigns/studies": {
    "files": 2487,
-   "bytes": 12851826
+   "bytes": 12851819
   },
   "website/craft": {
    "files": 1616,
-   "bytes": 10441633
+   "bytes": 10441767
   },
   "logo-and-identity/craft": {
    "files": 847,
-   "bytes": 5669708
+   "bytes": 5669836
   },
   "social-content/craft": {
    "files": 1514,
-   "bytes": 9879922
+   "bytes": 9880056
   },
   "seo-geo/craft": {
    "files": 888,
-   "bytes": 6104978
+   "bytes": 6105106
   },
   "social-campaigns/craft": {
    "files": 1516,
-   "bytes": 9984939
+   "bytes": 9985079
   },
   "ugc-photo-video/craft": {
    "files": 1427,
-   "bytes": 9616688
+   "bytes": 9616824
   },
   "website/order-steps": {
    "files": 56,
-   "bytes": 401918
+   "bytes": 403312
   },
   "logo-and-identity/order-steps": {
    "files": 31,
-   "bytes": 212768
+   "bytes": 214171
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 361515
+   "bytes": 362916
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146270
+   "bytes": 147671
   },
   "social-campaigns/order-steps": {
    "files": 42,
-   "bytes": 287447
+   "bytes": 288848
   },
   "ugc-photo-video/order-steps": {
    "files": 34,
-   "bytes": 243888
+   "bytes": 245289
   },
   "website/rules": {
    "files": 32,
-   "bytes": 276440
+   "bytes": 276439
   },
   "ugc-photo-video/studies": {
    "files": 854,
-   "bytes": 4973376
+   "bytes": 4973369
   },
   "seo-geo/studies": {
    "files": 728,
-   "bytes": 4146229
+   "bytes": 4146222
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 257660
+   "bytes": 257449
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 205556
+   "bytes": 205555
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 218048
+   "bytes": 218047
   },
   "website/review-bar": {
    "files": 278,
-   "bytes": 1490724
+   "bytes": 1490732
   },
   "logo-and-identity/review-bar": {
    "files": 245,
-   "bytes": 1383791
+   "bytes": 1383801
   },
   "social-content/review-bar": {
    "files": 272,
-   "bytes": 1480033
+   "bytes": 1480041
   },
   "seo-geo/review-bar": {
    "files": 252,
-   "bytes": 1430573
+   "bytes": 1430579
   },
   "social-campaigns/review-bar": {
    "files": 281,
-   "bytes": 1516636
+   "bytes": 1516644
   },
   "ugc-photo-video/review-bar": {
    "files": 263,
-   "bytes": 1460210
+   "bytes": 1460218
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 234426
+   "bytes": 234425
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 198311
+   "bytes": 198310
   },
   "website/taste": {
    "files": 91,
@@ -11626,7 +11626,7 @@
     "automated-review.md": [
      "Automated review: the checks that replace a person",
      "Owner decision `LEDGER.md` 4er (2026-12-11): no...",
-     "2b4c5fa7f74ab99c",
+     "7e0d84408ffa1ac1",
      "review-bar",
      10131
     ],
@@ -11661,9 +11661,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "2151d23a319dcbad",
+     "b135f644350f8dc0",
      "order-steps",
-     20128
+     21529
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11696,44 +11696,44 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Reorder a queue, hold at a WIP cap, move a due...",
-     "58e8db439f5353a6",
+     "5dd74e2fcb463720",
      "rules",
      5128
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Auto-optimise bids and budgets in limits",
-     "4ac534cd25591002",
+     "Run A/B tests inside the test reserve",
+     "479b05e5311fdf40",
      "rules",
-     5843
+     5962
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Launch or edit campaigns, spend or publish (str...",
-     "c3ed7de147ad8de7",
+     "Message customers or rivals unreleased",
+     "0b2d8c22d4b50f20",
      "rules",
-     8211
+     8260
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Row: community-rules needs arabic-brand-sheet (...",
-     "dc97712b0e4c1a52",
+     "Row: paid-media-plan needs keyword-map (signed-...",
+     "2e69bc36289a823c",
      "rules",
-     9812
+     9893
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: arabic-brand-sheet needs marketing-strateg...",
-     "4a047d73138fcda7",
+     "Service: always. Cadence: once.",
+     "3dce1318603e6a61",
      "rules",
-     8440
+     8308
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: on-event.",
-     "a4036bb601f4597d",
+     "b946ecae25bd47eb",
      "rules",
-     7488
+     7370
     ],
     "product-policy.md": [
      "The product policy map",
@@ -11934,7 +11934,7 @@
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "e54c840e15678747",
+     "2370df2c0c37871f",
      "craft",
      20634
     ],
@@ -14278,9 +14278,9 @@
      "review-check.md": [
       "Checklist: reviewing a kit someone else made",
       "For the reviewers the catalogue names (`arabic-...",
-      "de0355993abcac62",
+      "92dd1d09dbbeee41",
       "review-bar",
-      1435
+      1437
      ]
     },
     "examples": {
@@ -15526,9 +15526,9 @@
     "SKILL.md": [
      "Colour grading",
      "As `film-editor` you grade every film the agenc...",
-     "c012cbde7184d9ed",
+     "7b24707662154ba1",
      "craft",
-     12556
+     12558
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -16029,9 +16029,9 @@
      "rework-after-refusal.md": [
       "Playbook: rework after a refusal",
       "A quality reviewer or the Creative Director ref...",
-      "42388a6d09af6037",
+      "73e1ea048a172556",
       "craft",
-      2573
+      2575
      ],
      "secondary-grading.md": [
       "Playbook: secondary grading (windows, keys, tra...",
@@ -17198,9 +17198,9 @@
      "review-check.md": [
       "Checklist: reviewing a composite",
       "Frames of a video: no Claude agent reads them (...",
-      "e505c5159aef5f87",
+      "eb808419a8b2e667",
       "review-bar",
-      2282
+      2284
      ]
     },
     "examples": {
@@ -17797,9 +17797,9 @@
      "close-and-escalate.md": [
       "Closing a task and escalating",
       "Escalate only where this list says so. Everythi...",
-      "2f16ff7a84ad9a25",
+      "9a6c8291c26e6a43",
       "review-bar",
-      2517
+      2519
      ],
      "pre-handoff.md": [
       "Checklist: pre-handoff",
@@ -19361,9 +19361,9 @@
      "signoff-review.md": [
       "Checklist: sign-off (others' work)",
       "Use before signing off a `copy-deliverable`, `d...",
-      "c30e4fddc87bf1ba",
+      "9564253008675d02",
       "review-bar",
-      4778
+      4780
      ]
     },
     "examples": {
@@ -20126,9 +20126,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "0e4bd34594ab782c",
+      "ecdd8fef32a8c7d3",
       "craft",
-      8579
+      8686
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",
@@ -20147,9 +20147,9 @@
      "the-ambition-bar.md": [
       "Playbook: the ambition bar",
       "When you need the three questions, read from \"...",
-      "2026a61102be1975",
+      "f6b95a765d84bff5",
       "craft",
-      6399
+      6403
      ],
      "website-concept-pictures.md": [
       "Playbook: the concept loop, the choice, then mo...",
@@ -23875,9 +23875,9 @@
      "write-the-generation-plan.md": [
       "Playbook: write the generation plan",
       "Verified: 2026-12-06",
-      "339190ea2e5da66c",
+      "de8854116c9ae416",
       "craft",
-      10144
+      10146
      ]
     },
     "sources.md": [
@@ -24121,9 +24121,9 @@
      "review-check.md": [
       "Checklist: Creative Director review",
       "Marks: `[!]` is a line whose failure may block...",
-      "09eede33c90034e8",
+      "ee3a752fb1c3c02a",
       "review-bar",
-      4018
+      4020
      ]
     },
     "examples": {
@@ -24911,9 +24911,9 @@
      "deliver-and-check-a-video.md": [
       "Playbook: deliver and check a video",
       "Verified: 2026-12-06",
-      "b08417e04d8b8987",
+      "71c8a15a6db9078e",
       "craft",
-      3977
+      3979
      ],
      "export-handoff.md": [
       "Playbook: export, name and hand off",
@@ -25657,9 +25657,9 @@
     "website-order.md": [
      "The website order: who makes, who reviews, what...",
      "Verified: 2026-12-16. No client is named here....",
-     "e5a54f0c36a5b258",
+     "343dc1475198a86d",
      "order-steps",
-     15160
+     15153
     ]
    },
    "judge-standards": {
@@ -25795,9 +25795,9 @@
      "review-check.md": [
       "Checklist: reviewing a logo made by another hand",
       "Use it as the Creative Director (signer) or as...",
-      "a515c336e5a98238",
+      "17070d971054c1a1",
       "review-bar",
-      2280
+      2282
      ]
     },
     "examples": {
@@ -26299,9 +26299,9 @@
      "accept-and-build.md": [
       "Playbook: accept and build",
       "The client has signed one route (or the revised...",
-      "4a8c23130e3a0955",
+      "3c82494109179b86",
       "order-steps",
-      3807
+      3809
      ],
      "build-the-routes.md": [
       "Playbook: build and show the five routes",
@@ -31422,9 +31422,9 @@
      "plan-signoff.md": [
       "Playbook: sign off a specialist's plan",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "c3e32dee37ac19ab",
+      "4e8913fd59277359",
       "craft",
-      4324
+      4330
      ],
      "planted-flaw-read.md": [
       "Playbook: read a specialist's artifact for plan...",
@@ -33369,9 +33369,9 @@
      "meeting-kickoff.md": [
       "Playbook: chair the internal kickoff",
       "Verified: 2026-12-11",
-      "481822ae579a2fd7",
+      "eb8e6028d865745f",
       "craft",
-      6312
+      6329
      ],
      "meeting-wip.md": [
       "Playbook: chair the weekly work-in-progress mee...",

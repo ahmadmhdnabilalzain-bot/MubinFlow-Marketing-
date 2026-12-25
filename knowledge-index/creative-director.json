@@ -342,7 +342,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"c987130641",
+   "hash":"0511431e50",
    "tags":[
    "arabic","every","file","check","failed","field","piece","record"
   ],"sections":[
@@ -2270,7 +2270,7 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"1045ad2679",
+   "hash":"254eb33186",
    "tags":[
    "note","sign","changes","fail","files","brief","decline","order"
   ],"sections":[
@@ -2327,9 +2327,9 @@
   ]},
   {"file":
    "the-ambition-bar.md",
-   "hash":"ac1be98f94",
+   "hash":"edc0cd6912",
    "tags":[
-   "tests","concept","rules","check","company","fails","first","idea"
+   "tests","concept","rules","three","check","company","fails","first"
   ],"sections":[
    [1,1,"Playbook: the ambition bar"],
    [7,2,"Trigger"],

@@ -63,6 +63,9 @@ export function judgingDoors(k) {
     const had = fs.existsSync(sidecar(c, o, id))
       ? written(c, o, id).design : undefined;
     const own = (x) => lay ? leftToDesigner(x, had) : x;
+    // the order's talks are on file from its first piece read: one with
+    // none is never delivered
+    talksOf(c, o).save();
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
     const { left: _l, ...first } = w0;

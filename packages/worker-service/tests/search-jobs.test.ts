@@ -39,7 +39,8 @@ function rig(over: Partial<SearchJobPorts> = {}) {
     ports: { searchOrders: ports } as unknown as JobPorts,
     host: { run: {}, ports: { notify: { put: async (_c: string,
       n: unknown) => { notified.push(n); return { ok: true }; } },
-    store: { get: async () => ({ ok: false }) } } } } as never;
+    store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }) } } } } as never;
   const row = JOBS.find((j) => j.id === "search-order")!;
   return { records, e, row, notified, ports,
     tick: (at = "2026-12-20T08:00:00Z") =>

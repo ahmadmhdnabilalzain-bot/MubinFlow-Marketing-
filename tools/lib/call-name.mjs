@@ -1,8 +1,6 @@
 // Every call to an agent names its channel, or its own step as `work`
 // (owner, 25 December 2026: the old way is removed, not left open).
 // `claudeAsk` refuses a call that names neither, both or an unknown one.
-// org/talk-unnamed.json lists today's callers that name nothing yet; it
-// must be empty at the join, and then it goes.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,20 +33,7 @@ function workProblem(work) {
     : `no row is named as handing on the result of "${work}"`;
 }
 
-/** The whole call stack: a stored ask runs from another file. */
-function stackNow() {
-  const was = Error.stackTraceLimit;
-  Error.stackTraceLimit = Infinity;
-  const { stack } = new Error();
-  Error.stackTraceLimit = was;
-  return stack;
-}
-
-const onList = (stack) => read('org/talk-unnamed.json').callers
-  .some((f) => stack.includes(`${path.join(ROOT, f)}:`));
-
-/** Why a call may not be made for want of its name; null when it may.
- * Call it before any await, or the caller is off the stack. */
+/** Why a call may not be made for want of its name; null when it may. */
 export function unnamedProblem(o) {
   const { channel, work } = o ?? {};
   const no = (why) => `claudeAsk: ${why}; ${WHAT_TO_DO}`;
@@ -63,6 +48,5 @@ export function unnamedProblem(o) {
     const why = workProblem(work);
     return why && no(why);
   }
-  return onList(stackNow()) ? null
-    : no('this call names no channel and no work');
+  return no('this call names no channel and no work');
 }

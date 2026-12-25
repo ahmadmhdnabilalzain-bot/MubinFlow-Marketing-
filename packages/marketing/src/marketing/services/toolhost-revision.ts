@@ -8,9 +8,10 @@ import type {
   MarketingSignoffDecideInput,
 } from "@payroll/contract";
 import {
-  MARKETING_RETURNS_TO_LEAD, marketingCarryOver, marketingChangedSections,
+  marketingCarryOver, marketingChangedSections,
   marketingStrayAnswers, marketingUnanswered,
 } from "@payroll/engine/marketing";
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingToolEscalate } from "./toolhost-misc";
 import { marketingFindDoc } from "./toolhost-moves";
@@ -31,7 +32,12 @@ export async function marketingRevision(env: MarketingToolEnv,
   const got = run.step.kind === "submit" && e.version > 1
     ? await marketingFindDoc(tx, run.client, ref, run.step) : null;
   const before = got?.record;
-  if (!before || before.envelope.status !== "changes-requested") return {};
+  // a draft of a returned version still holds what was handed back
+  const held = before?.envelope.status === "draft"
+    && before.envelope.ledger !== undefined;
+  if (!before || (before.envelope.status !== "changes-requested" && !held)) {
+    return {};
+  }
   const told = (e.answers ?? []).map((a) => a.point);
   const stray = marketingStrayAnswers(before.envelope, told);
   if (stray.length > 0) {
@@ -43,7 +49,8 @@ export async function marketingRevision(env: MarketingToolEnv,
     return bad("answer every open point and note in `answers` (the point "
       + `and what was done, or why not): ${left.join(", ")}`);
   }
-  const changed = marketingChangedSections(before.body, i.document.body);
+  const changed = [...new Set([...(held ? before.envelope.changed ?? [] : []),
+    ...marketingChangedSections(before.body, i.document.body)])];
   const kept = marketingCarryOver(before.envelope, changed, e.date);
   const { status: _s, ...rest } = kept;
   return { ...rest, reviews: i.as === "for-review" ? kept.reviews : [] };
@@ -58,7 +65,7 @@ export async function marketingThirdReturn(env: MarketingToolEnv,
   const got = await marketingFindDoc(env.ports.store, env.run.client,
     i.ref, env.run.step);
   if (!got || (got.record.envelope.returns ?? 0)
-    < MARKETING_RETURNS_TO_LEAD) return null;
+    < MARKETING_TALK_ROUNDS) return null;
   const lead = MARKETING_AGENTS.find((a) => a.id === env.run.agent)
     ?.reportsTo ?? null;
   const r = await marketingToolEscalate(env, { client: env.run.client,

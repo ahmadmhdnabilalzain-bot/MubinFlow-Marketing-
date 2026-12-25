@@ -112,7 +112,7 @@ describe("the time limit", () => {
       targetMs: 120_000, limitMs: 300_000, withinTarget: false,
       phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0,
         bench: 0 },
-      costUsd: 0 };
+      costUsd: 0, talks: [] };
     const e = MarketingCouncilRun.safeParse(base);
     expect(e.success).toBe(false);
     expect(JSON.stringify(e.error?.issues)).toMatch(/past the limit/);

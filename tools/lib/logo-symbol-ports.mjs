@@ -53,7 +53,7 @@ async function made(ctx, spec, step, role, ports = {}) {
   const r = await generateWith({ actions: ACTIONS,
     service: 'logo-and-identity', ...spec },
   (c) => seat(ctx, `${step}-${c.step}`, role, c),
-  { config: ctx.d.loop, ...ports });
+  { config: ctx.d.loop, folder: ctx.dir && { dir: ctx.dir }, ...ports });
   if (r.held) throw new Error('review held (4ts): nothing is final');
   return r;
 }

@@ -63,6 +63,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // the senior seat's fresh read after a last return (4er), and the root
   // its call runs from
   secondRead, root,
+  // the seat each side of a returned piece's talk is asked by
+  talkAsk,
   // may the maker's labelled stand-in pass as a piece? Only a test's
   standIns = pictures !== pictureOrStandIn }) {
   const k = {
@@ -71,7 +73,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     draw, trial, peopleDoor, metric, hashtags, memory, describePicture,
     filesGiven, arabicGate, directAsk, seeScreens, lockSeat, designer,
     stranger, wishFaults, wishSay, watchFor, buyer, ideas, sorter, standIns,
-    secondRead, root, talkSeat,
+    secondRead, root, talkSeat, talkAsk,
   };
   // each part adds its own doors; a later part may use an earlier one
   Object.assign(k, contextDoors(k));

@@ -8,8 +8,8 @@ import { dataOf, modelOfSeat, seatTalk } from './talk-say.mjs';
 export const ASKER = 'account-manager';
 
 const sayOf = (deps) => async (seat, system, task) =>
-  (await deps.ask({ actions: ['client-message'], seat, system, task,
-    model: modelOfSeat(seat) })).text;
+  (await deps.ask({ channel: 'read-back', actions: ['client-message'], seat,
+    system, task, model: modelOfSeat(seat) })).text;
 
 const parse = (text) => {
   try {
@@ -29,8 +29,9 @@ export async function pageTalk(io, deps, state) {
   if (state.key !== io.key) Object.assign(state, { key: io.key,
     talks: [], got: undefined });
   const page = async (why) => {
-    const got = parse((await deps.ask({ actions: io.actions, seat: io.seat,
-      system: io.system, task: askedAgain(io.task, why) })).text);
+    const got = parse((await deps.ask({ channel: 'read-back',
+      actions: io.actions, seat: io.seat, system: io.system,
+      task: askedAgain(io.task, why) })).text);
     return got?.summary && got.facts ? got : undefined;
   };
   const hold = () => deps.hold?.(state);

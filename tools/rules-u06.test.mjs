@@ -291,8 +291,7 @@ test('4ee: an Envato record that is no longer "not readable" is named', () => {
 });
 
 // ---- 4eg: no Claude API key in the repository, only gated callers ----
-const API_CALLERS = ['packages/package-plan/src/live.ts',
-  'packages/rival-find/src/live-search.ts',
+const API_CALLERS = ['packages/rival-find/src/live-search.ts',
   'packages/queue/src/metered-session.ts',
   'packages/queue/src/batch-session.ts', 'packages/runner/src/env.ts',
   // names the host to meter (4ro); takes no key
@@ -311,9 +310,9 @@ export function keyProblems(src) {
       e.push(`${f}: carries a Claude key`);
     }
   }
-  const live = src.read('packages/package-plan/src/live.ts');
-  if (!/KEY_NAME = "MARKETING_CLAUDE_API_KEY"/.test(live)) {
-    e.push('the live writer no longer reads only its own key');
+  const live = src.read('tools/lib/rival-scan.mjs');
+  if (!/const key = env\.MARKETING_CLAUDE_API_KEY;/.test(live)) {
+    e.push('the live search no longer reads only its own key');
   }
   return e;
 }
@@ -321,11 +320,11 @@ test('4eg: no Claude key and no new caller that takes one', () => {
   ok(keyProblems(real));
 });
 test('4eg: a new key caller, an env key and a changed key are named', () => {
-  const live = 'packages/package-plan/src/live.ts';
+  const live = 'tools/lib/rival-scan.mjs';
   const out = keyProblems(patched({ 'tools/x.mjs': 'fetch("https://'
     + 'api.anthropic.com/v1")', 'apps/web/.env.example': 'MARKETING_CLAUDE'
-    + '_API_KEY=abc', [live]: real.read(live).replace('"MARKETING_CLAUDE_',
-    '"ANTHROPIC_') }));
+    + '_API_KEY=abc', [live]: real.read(live).replace('env.MARKETING_CLAUDE_',
+    'env.ANTHROPIC_') }));
   has(out, 'tools/x.mjs: calls Claude by key');
   has(out, '.env.example: carries a Claude key');
   has(out, 'no longer reads only its own key');

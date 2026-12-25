@@ -32,8 +32,7 @@ import { CLIENT as CLIENT_WP, rec as wpRec, rig }
 import { LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
-const RULES = { seat: "performance-lead", escalateTo: "creative-director",
-  maxReturns: 2 };
+const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
 const loopback = (h: string) => h === "127.0.0.1";
 
 async function localSite() {

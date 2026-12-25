@@ -124,4 +124,7 @@ export const LOOPS: Record<string, readonly MarketingToolName[]> = {
   // and the start and end (`task_update`, in ALWAYS). Its packs it
   // reads with the local reads.
   council: ["artifact_read"],
+  // A turn of a talk inside the intake chat, which may run unpaid:
+  // the talk's own moves and nothing that spends.
+  "talk-turn": ["artifact_read", "consult_answer", "talk_close"],
 };

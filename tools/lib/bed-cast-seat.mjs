@@ -25,7 +25,8 @@ export async function pickBed({ o, film, rows }) {
       + 'If none suits the script\'s mood, '
       + 'answer id null. '
       + 'Answer with JSON only: {"id": "", "reason": ""}.\n\n'
-      + lines.join('\n') }, ask, { config: o.config });
+      + lines.join('\n') }, ask, { config: o.config,
+    folder: { job: o.job, root: o.jobsRoot } });
   if (r.held) throw new Error('review held (4ts): no bed is picked');
   return JSON.parse(String(r.content).replace(/^```(json)?|```$/g, ''));
 }

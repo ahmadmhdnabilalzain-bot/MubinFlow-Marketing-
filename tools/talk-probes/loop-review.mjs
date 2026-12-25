@@ -1,4 +1,6 @@
 // Runs the real loop (generate) for the loop-review channel.
+import 'tsx';
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { generate } from '../lib/gen-loop.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
@@ -6,7 +8,7 @@ import { config, fakeModel, fakeRender, job }
   from '../lib/gen-loop-testkit.mjs';
 
 const run = (over) => generate(job(), { config: config(false),
-  model: fakeModel(over), render: fakeRender() });
+  model: counted(fakeModel(over)), render: fakeRender() });
 const verdict = (settled) => () => JSON.stringify({ settled,
   words: settled ? 'Taken: I accept it.' : 'Line 1 is still long.' });
 

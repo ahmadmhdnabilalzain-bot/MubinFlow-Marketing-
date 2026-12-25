@@ -23,12 +23,16 @@ export function talksIn(value, out = []) {
 
 export const valueTalkProblems = (value) => talkProblems(talksIn(value));
 
-/** A JSON file that cannot be read may hold an open talk: it holds. */
+/** A file talks are filed in: in a `talks/` folder, or named for one. */
+const talkFile = (file) => path.basename(path.dirname(file)) === 'talks'
+  || /^talk-|talks\.json$/.test(path.basename(file));
+
+/** A talk file that cannot be read may hold an open talk: it holds. */
 function fileProblems(file) {
   try {
     return valueTalkProblems(JSON.parse(fs.readFileSync(file, 'utf8')));
   } catch (e) {
-    return path.basename(path.dirname(file)) === 'talks'
+    return talkFile(file)
       ? [`talk file ${file} cannot be read: ${e.message}`] : [];
   }
 }

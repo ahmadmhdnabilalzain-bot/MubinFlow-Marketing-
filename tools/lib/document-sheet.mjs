@@ -125,8 +125,9 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
     return (got.facts ?? []).map((f) => factOf(f, leftOut, doc, kind))
       .filter(Boolean);
   };
-  const call = async (role, system, extra) => jsonOf((await ask({ role,
-    system, task: task(name, chunk, extra, about) })).text);
+  const call = async (role, system, extra) => jsonOf((await ask({
+    channel: 'document-sheet', role, system,
+    task: task(name, chunk, extra, about) })).text);
   const shown = (sheet) => `\n\n[THE SHEET]\n${sheet.map(lineOf)
     .join('\n')}\n[END SHEET]`;
   // a sheet already paid for is taken up, not written again
@@ -155,7 +156,8 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
  * run is taken up from. */
 export async function sheetOf({ ask: seat, name, text, doc, kind, who,
   words, service, keep = { state: {} } }) {
-  const ask = (q) => seat({ ...q, ...(service ? { service } : {}) });
+  const ask = (q) => seat({ channel: 'document-sheet', ...q,
+    ...(service ? { service } : {}) });
   const about = kind === 'link' ? PAGE(who, words) : '';
   const out = { facts: [], lost: [], leftOut: [] };
   keep.state.talks ??= [];

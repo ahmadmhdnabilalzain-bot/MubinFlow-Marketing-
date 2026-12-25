@@ -8,6 +8,7 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 //   node --import tsx tools/logo-beat.mjs [--logo id] [--row slug]
 //     [--round 1] [--seed n] [--jobs 4]
 // MF_JOBS_ROOT defaults to lab/w-gap-logos/jobs (job INT-logo-beat).
+import 'tsx';
 import { meteredSay } from './lib/judge-talk.mjs';
 import { pairTalk } from './lib/pair-talk.mjs';
 import fs from 'node:fs';
@@ -96,7 +97,8 @@ async function judgeOne(env, row, logo, a) {
     round: a.round, rival: { id: 'horizonx', url: row.url },
     ours: f.ours, theirs: f.theirs });
   await pairTalk(fileVerdict(VERDICTS, v), v, { maker: 'logo-designer',
-    say: meteredSay({ job: JOB, step: 'logo-beat' }) });
+    say: meteredSay({ job: JOB, step: 'logo-beat',
+      service: 'logo-and-identity' }) });
   console.log(`${row.slug} <- ${logo} r${a.round}: ${v.outcome}; ours `
     + `${v.oursOverall} originality ${v.oursOriginality} vs `
     + `${v.rivalOriginality}; falls ${v.falls.map((x) => `${x.criterion} `

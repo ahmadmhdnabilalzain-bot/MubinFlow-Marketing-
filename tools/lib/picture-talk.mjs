@@ -6,6 +6,7 @@ import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
+import { stampTalk } from './media-talk.mjs';
 import { composeStep } from './picture-composed.mjs';
 import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor,
   talksUnder, versionTag } from './talk-seats.mjs';
@@ -68,17 +69,17 @@ export async function composedTalk(ctx) {
   const ask = door(ctx, readOrder(file));
   const say = async (agent, task) => {
     const { model, system } = await agentSeat(agent);
-    return (await ask({ agent, model, system, task })).text;
+    return (await ask({ channel: had.channel, agent, model, system, task }))
+      .text;
   };
-  const note = 'Composed without the picture.';
   return settle(store.talks, { id: had.id, channel: had.channel,
     opener: had.asker, answerer: had.to, about: had.question,
     save: store.save,
     read: async (t) => jsonOf(await say(SIGNER, COMPOSED_ASK(t.question)),
       'the director\'s word on the composition'),
-    again: async (words) => (words === had.question ? note
-      : say(made.role, `The creative director still holds: ${words}\nThe `
-        + 'step is composed without the picture. Answer in a few lines.')),
+    again: async (words) => say(made.role, `The creative director holds: ${
+      words}\nEvent: the step is composed without the picture. Answer in a `
+      + 'few lines.'),
     ...doorSeats(ask, RULING) });
 }
 
@@ -95,6 +96,7 @@ export async function byRuling({ file, step, made, r, talk, sign, flow,
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);
+  stampTalk(out, talk);
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
   return sign(made, { model, reviewFile: out });
 }

@@ -12,7 +12,7 @@ const root = path.resolve(import.meta.dirname, '../..');
 /** The metered seat call of the sheet's seats; a manager who rules on
  * their talk is asked at its own model. */
 export const sheetAsk = ({ system, task, model }) => claudeAsk({
-  model: model ?? SHEET_MODEL, system, task });
+  channel: 'document-sheet', model: model ?? SHEET_MODEL, system, task });
 
 export async function readFileText(file) {
   const { createIntakeReader, sdkSee } = await import(

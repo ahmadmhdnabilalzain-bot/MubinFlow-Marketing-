@@ -1491,9 +1491,10 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a",
-   "tools/website-flow.test.mjs: 4rd: after two returns the seat above",
-   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above"
+   "packages/engine/tests/marketing/lifecycle.test.ts",
+   "test: does not list one that exists, or whose gate is shut",
+   "tools/website-flow.test.mjs: 4rd: after three returns the seat above",
+   "tools/visual-flow-make.test.mjs: 4rd: after three returns the seat above"
   ]
  },
  {

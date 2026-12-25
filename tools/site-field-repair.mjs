@@ -9,6 +9,7 @@
 // `keep`: the new passage follows `from`. An agent named in `by` reads
 // the new passage and confirms it before it is filed; a person who asks
 // is the client's own talk.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -86,9 +87,12 @@ async function confirmed(file, ask, ctx, first) {
   }, null, 2)}\n`);
   const facts = ask.facts ?? {};
   const talks = talksOf(ctx);
+  // a later repair of one passage has its own talk, `<id>#2` onwards
+  const id = `website-copy:field:${ask.name}`;
   const read = readerOf(ctx, facts, { system: CHECK, step: 'talk-field' },
-    () => talks.filter((t) => t.id === `website-copy:field:${ask.name}`));
-  const t = await settle(talks, { id: `website-copy:field:${ask.name}`,
+    () => talks.filter((t) => t.state === 'answered'
+      && (t.id === id || t.id.startsWith(`${id}#`))));
+  const t = await settle(talks, { id,
     channel: 'site-return', opener: ask.by, answerer: 'copywriter',
     about: ask.why, answer: said(first), read,
     again: async (words, now) => said(await written(ctx, ask,

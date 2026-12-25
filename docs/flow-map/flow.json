@@ -741,7 +741,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/approvals-scenario.mjs",
             "tools/check-org.mjs",
             "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
@@ -1384,7 +1383,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/approvals-scenario.mjs",
             "tools/check-org.mjs",
             "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
@@ -4990,17 +4988,8 @@
         "beside": "guide-have",
         "actors": [],
         "artifacts": [],
-        "agents": [
-          {
-            "role": "quality-reviewer",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
+        "agents": [],
+        "state": "partial",
         "proof": [
           {
             "id": "guide-build",
@@ -5034,6 +5023,18 @@
                 ],
                 "problems": []
               }
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": [
+              "MARKETING_BUILD_MAKER is not read from",
+              "website-build; MARKETING_BUILD_REVIEWER is not",
+              "read from website-build"
             ]
           }
         ]

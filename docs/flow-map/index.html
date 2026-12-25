@@ -85,7 +85,7 @@ summary.bad{color:var(--bad)}
 <p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 16 of 16 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 0 elements are red.</p>
+loops; pills are approvals. 1 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 5533" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -171,7 +171,7 @@ then</text>
 <text x="833" y="4213" class="l ok" text-anchor="start">yes: send it</text>
 <path class="edge no ok" d="M950,4125.5 H1040" marker-end="url(#arrow-ok)"/>
 <text x="958" y="4119.5" class="l ok" text-anchor="start">no guide yet</text>
-<path class="edge next ok" d="M1165,4157 V4239 H825 V4257"
+<path class="edge next ok" d="M1165,4144 V4239 H825 V4257"
 marker-end="url(#arrow-ok)"/>
 <path class="edge next ok" d="M825,4331 V4391" marker-end="url(#arrow-ok)"/>
 <path class="edge loop ok" d="M700,4462.5 H674 V4294 H700"
@@ -554,17 +554,16 @@ proven</text>
 <text x="825" y="4161" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-guide-build">
-<rect class="shape ok" x="1040" y="4054" width="250" height="103" rx="8"/>
+<rect class="shape bad" x="1040" y="4054" width="250" height="90" rx="8"/>
 <text x="1165" y="4073" class="t" text-anchor="middle">Guide built from
 the</text>
 <text x="1165" y="4089" class="t" text-anchor="middle">provider's help
 pages,</text>
 <text x="1165" y="4105" class="t" text-anchor="middle">checked, kept</text>
-<text x="1165" y="4119" class="s" text-anchor="middle">quality-reviewer
-(opus-5-6), web-developer</text>
-<text x="1165" y="4132" class="s" text-anchor="middle">(sonnet-5-6)</text>
-<text x="1165" y="4149" class="p ok" text-anchor="middle">proof: 1 requirement
-proven</text>
+<text x="1165" y="4119" class="s" text-anchor="middle">
+</text>
+<text x="1165" y="4136" class="p bad" text-anchor="middle">missing:
+agents</text>
 </g>
 <g id="n-host-guide">
 <rect class="shape ok" x="700" y="4257" width="250" height="74" rx="8"/>
@@ -1475,8 +1474,8 @@ route and steps are chosen for it<br>
 </ul>
 </details>
 <details>
-<summary class="">step: Guide built from the provider's help pages, checked,
-kept &mdash; proven</summary>
+<summary class="bad">step: Guide built from the provider's help pages, checked,
+kept &mdash; partial</summary>
 <ul>
 <li class="ok">4mb: a provider with no guide gets one task to build it from its
 help pages, checked, and the checked guides are kept<br>
@@ -1492,6 +1491,9 @@ help pages, checked, and the checked guides are kept<br>
 <br>
 <code>test: packages/domain-connect/tests/guide-build.test.ts</code>
 </li>
+<li class="no">4lx: every agent of the node is read from code &mdash;
+MARKETING_BUILD_MAKER is not read from website-build; MARKETING_BUILD_REVIEWER
+is not read from website-build</li>
 </ul>
 </details>
 <details>

@@ -803,16 +803,14 @@ characters) and, if useful, `options` and `ref` (documents, as
 has answered. Several talks may be open at once. Asked yourself, you
 may ask others first, then answer with `consult_answer`.
 
-End what you opened. After the answers, call `talk_close` (`talk`,
-`settled`, `words`), once for a talk of several: `settled` true with one
-line on what you now do, or false with what is still open, which asks
-again. Until then you cannot submit, sign or finish. After three answers
-you do not take, a manager above you both rules; both of you confirm it
-with `talk_close`. An `escalate` to an agent is a talk too: the one
-asked answers with `consult_answer`, you confirm. So is each hand-over:
-when your task names what you were handed, confirm it received and
-usable, or ask your question, before your own step. `talk_read` gives a
-talk whole, in order.
+End what you opened: after the answers call `talk_close` (`talk`,
+`settled`, `words`), once for a talk of several; `settled` true with one
+line on what you now do, or false with what is still open, to ask again.
+Until then you cannot submit, sign or finish. After three answers not
+taken, a manager above you both rules and both `talk_close` it. An
+`escalate` to an agent is a talk too: you confirm its `consult_answer`.
+So is a hand-over: confirm what your task names, or ask your question,
+before your own step. `talk_read` gives a talk whole.
 
 A talk replaces no review, sign-off, release or approval, and no
 colleague's answer counts as one. People are reached by `escalate`,

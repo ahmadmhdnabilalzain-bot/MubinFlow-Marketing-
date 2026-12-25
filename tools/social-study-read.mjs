@@ -5,6 +5,7 @@
 // call goes through the usage gateway under a job, the service
 // social-content and the pool door; Claude through claudeAsk, which
 // starts the command with spawnClaude. No cap stops a call (4ui).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -63,11 +64,11 @@ async function falRun(bytes, mime, prompt) {
 
 /** One film's sheet by Gemini: { note, problems }. The note is kept in
  * a temporary folder, never in the repository's store. */
-export async function watchReel(film, { askFn, root, date } = {}) {
+export async function watchReel(film, { askFn, root, date, why } = {}) {
   const store = fs.mkdtempSync(path.join(os.tmpdir(), 'study-notes-'));
   const r = await describeVideo(film, { usage: usageOf('film-editor',
     root), date: date ?? new Date().toISOString().slice(0, 10),
-  root: store, askFn, withVoice: false });
+  root: store, askFn, withVoice: false, analystAsks: why });
   return { note: r.note, problems: r.problems ?? [] };
 }
 

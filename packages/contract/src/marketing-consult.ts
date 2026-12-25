@@ -63,8 +63,8 @@ export const MarketingTalkCloseInput = z.strictObject({
 export type MarketingTalkCloseInput =
   z.infer<typeof MarketingTalkCloseInput>;
 
-/** `talk_read`: one talk whole, in order; with no id, the client's
- * talks, oldest first. */
+/** `talk_read`: one talk of the reader's whole, in order; with no id,
+ * the reader's talks, oldest first. */
 export const MarketingTalkReadInput = z.strictObject({
   client,
   talk: text(1, 120).optional(),
@@ -79,12 +79,14 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
   "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
-/** After this many answers not confirmed, the talk goes up. */
-export const MARKETING_TALK_ROUNDS = 3;
+export { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 
 const Turn = z.strictObject({
   by: MarketingAgentId,
-  kind: z.enum(["ask", "answer", "again", "confirm", "ruling"]),
+  // `event` is a machine fact (a piece was made): it is nobody's speech
+  // and moves the talk nowhere
+  kind: z.enum(["ask", "answer", "again", "confirm", "ruling", "cancel",
+    "event"]),
   text: said,
   at: Timestamp,
 });
@@ -98,6 +100,8 @@ export const MarketingConsult = z.strictObject({
   client: MarketingClientId,
   asker: MarketingAgentId,
   to: MarketingAgentId,
+  /** Turns in a row on which no waiting seat gave anything. */
+  missed: z.number().int().min(1).optional(),
   askerTask: text(1, 120),
   consultTask: text(1, 120),
   n: z.number().int().min(1),
@@ -115,9 +119,13 @@ export const MarketingConsult = z.strictObject({
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
   turns: z.array(Turn),
-  /** The job of the task that opened it; a talk without one holds
-   * every order of the client. */
+  /** The job of the task that opened it; a talk with neither this nor
+   * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
+  /** The order an intake chat is for, told before that has a job. */
+  order: boundedText(1, 100, "id").optional(),
+  /** The matter is no part of anything delivered: it holds no order. */
+  noHold: z.literal(true).optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
   answer: said.optional(),

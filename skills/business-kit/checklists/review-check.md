@@ -33,4 +33,4 @@ the data sheet, not from the pictures.
 - A point the brief does not support goes to the account manager as
   scope, not back to the maker.
 - A point on a governed fact goes to the confirm gate, not to a rewrite.
-- After two returns the Creative Director, who signs, decides alone.
+- After three returns the Creative Director, who signs, decides alone.

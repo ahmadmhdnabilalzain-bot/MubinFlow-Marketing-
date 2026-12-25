@@ -170,7 +170,8 @@ export async function readComment({ ask, model, comment, piece, told,
   const data = { service, comment: str(comment, 2000), piece, told,
     earlierWishes: wishes.map((w) => ({ id: w.id, say: w.say })),
     openLessons: lessons.map((l) => ({ id: l.id, rule: l.rule })) };
-  const reader = async (asked) => sanitise(jsonIn((await ask({ model,
+  const named = (q) => ask({ channel: 'comment-reading', ...q });
+  const reader = async (asked) => sanitise(jsonIn((await named({ model,
     role: READER, system: TASK, step: 'review',
     task: `${dataOf(data)}${asked}` })).text), { wishes, lessons });
   let reading = keep.reading ?? await reader('');
@@ -182,7 +183,7 @@ export async function readComment({ ask, model, comment, piece, told,
     channel: 'comment-reading', opener: maker, answerer: READER,
     about: `${HAND} Comment: ${str(comment, 300)}`,
     answer: JSON.stringify(reading), shown: () => reading,
-    say: seatSay(ask),
+    say: seatSay(named, 'comment-reading'),
     save: keep.save,
     again: async (words) => {
       reading = await reader(`\nThe ${maker} asks: ${words}`);

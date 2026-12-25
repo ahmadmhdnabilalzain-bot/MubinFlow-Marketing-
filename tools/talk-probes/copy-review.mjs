@@ -1,5 +1,7 @@
 // Runs the real review (reviewPages) for the copy-review channel, its
 // record saved where the website-copy step's gate reads it.
+import 'tsx';
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -24,6 +26,9 @@ function world(verdict) {
   confirm: async () => `## Home\n1: ${verdict()}`,
   rule: async () => 'Say only what the facts hold.',
   have: async () => 'I have the ruling and act on it.' };
+  for (const k of ['ask', 'rewrite', 'confirm', 'rule', 'have']) {
+    io[k] = counted(io[k]);
+  }
   const run = (had = {}, pages = [page('version 1')]) =>
     reviewPages(pages, had, io);
   return { file, run, saved, io };

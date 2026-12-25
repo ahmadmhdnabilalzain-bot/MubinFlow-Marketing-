@@ -129,11 +129,11 @@ export function arabicOnlyWordless(order) {
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
   const { order, file, deps } = ctx;
+  const open = orderTalkProblems(order, ctx.jobsRoot);
+  if (open.length) return open.join('; ');
   const changed = releaseProblems(order, path.resolve(file),
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');
-  const open = orderTalkProblems(order, ctx.jobsRoot);
-  if (open.length) return open.join('; ');
   // 5bi: our own site never goes live without one of its products
   const left = ownSiteProductFaults(order, file);
   if (left.length) return left.join('; ');

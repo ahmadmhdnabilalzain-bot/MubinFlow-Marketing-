@@ -68,7 +68,8 @@ function caller(ctx, deps, record) {
     if (fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
     const meter = (sent) => withUsage({ job: ctx.jobNumber, step: row.step,
       role, service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
-    () => (deps.ask ?? claudeAsk)({ model, system, task: sent,
+    () => (deps.ask ?? claudeAsk)({ channel: 'interaction-score', model,
+      system, task: sent,
       actions, step: review ? 'review' : 'draft' }));
     const said = await adjusted(meter, task);
     row.costUsd = said.costUsd ?? 0;

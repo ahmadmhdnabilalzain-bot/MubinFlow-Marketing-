@@ -1,12 +1,13 @@
 // The talks of the reader panel (channel `reader-panel`): a reader who
-// fails a piece opens a talk with the writer; the rewrite answers it;
+// fails a piece opens a talk with the writer; the writer's own words
+// with its rewrite answer it;
 // only that reader's next reading confirms it. The third failed
 // reading, or a piece given up on, goes to the manager above both,
 // whose ruling both sides confirm.
 import {
-  marketingTalkForced, marketingTalkHeld, marketingTalkUp,
-  marketingTalkVerdict, type MarketingTalk, type MarketingTalkSeats,
-  type MarketingTalkShelf,
+  marketingTalkForced, marketingTalkHeld, marketingTalkMended,
+  marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
+  type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { ReaderId, ReadingRecord } from "./types";
 
@@ -49,21 +50,33 @@ export class PanelTalks {
     return marketingTalkHeld(await this.all());
   }
 
+  /** The writer's own words with its rewrite, to every open talk. */
+  async answer(words: string, at: string) {
+    for (const t of await this.all()) {
+      if (t.state === "open") {
+        await this.shelf.put(marketingTalkMended(t, words, at));
+      }
+    }
+  }
+
   /** One round's readings. With no writer a refusal opens no talk:
    * there is no one to answer it; an open one is still judged. */
   async read(final: ReadingRecord[], drift: boolean, o: { writer: boolean;
-    rewritten: boolean; at: string }) {
+    at: string }) {
     for (const r of READING) {
       const id = this.id(r);
       const was = await this.shelf.get(id);
-      if (!o.writer && was === undefined) continue;
+      // with no writer there is no one to answer: none is opened, and
+      // one already ended is not opened again
+      if (!o.writer && (was === undefined || was.state === "confirmed")) {
+        continue;
+      }
       const rec = final.find((x) => x.reader === r);
       const open = openOf(r, rec, drift);
       if (open === undefined) continue;
       const t = marketingTalkVerdict(was, { id, client: "mubinflow-arabic",
         channel: "reader-panel", opener: PANEL_READER_AGENT[r],
-        answerer: WRITER, open, at: o.at,
-        ...(o.rewritten ? { mended: "I rewrote the piece" } : {}) });
+        answerer: WRITER, open, words: rec?.words, at: o.at });
       if (t) await this.shelf.put(t);
     }
   }
@@ -74,7 +87,7 @@ export class PanelTalks {
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),
-        seats, now));
+        seats, now, (x) => this.shelf.put(x)));
     }
   }
 }

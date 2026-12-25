@@ -3,6 +3,7 @@
 // clips and print what it did. Run under tsx:
 //   node --import tsx tools/genfilm-proof-b.mjs takes|finish|record
 // No fal call, no key, no order: nothing leaves this machine.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeGenFilm } from './lib/social-genfilm.mjs';

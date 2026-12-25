@@ -10,6 +10,10 @@ import { clearCarried, heldFaults, keepHeld } from
   './lib/app-look/carried.mjs';
 import { published, reviewAsk } from './lib/app-look/directions.mjs';
 import { load, newOrder, save } from './lib/app-look/order.mjs';
+import { upSeats } from './lib/talk-seats.mjs';
+
+const talking = () => ({ id: 'APP-1/held/x', talks: [], save: () => {},
+  up: upSeats(async () => 'Understood.') });
 
 /** An order whose directions step left `id` faulted, `id` picked. */
 function picked(id = 'b') {
@@ -51,15 +55,16 @@ test('planted: recorded as open and the words gone: refused', () => {
 test('planted: the order does not pass while a held fault stands',
   async () => {
     const made = [];
-    await assert.rejects(clearCarried(['clipped'], {
+    await assert.rejects(clearCarried(['clipped'], { ...talking(),
       look: async () => ['clipped'], remake: async (l) => made.push(l) }),
     /still stands/);
-    assert.equal(made.length, 2);
+    // three rounds, then the manager rules (no more two-round counter)
+    assert.equal(made.length, 3);
   });
 
 test('a mended fault closes by the director', async () => {
   let n = 0;
-  const points = await clearCarried(['clipped'], {
+  const points = await clearCarried(['clipped'], { ...talking(),
     look: async () => ((n += 1) === 1 ? ['clipped'] : []),
     remake: async () => {} });
   assert.deepEqual(points.map((p) => [p.status, p.closedBy]),

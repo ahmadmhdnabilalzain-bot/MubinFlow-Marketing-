@@ -5,6 +5,7 @@
 // decides anything: the engine's three rounds and ruling do.
 import { marketingTalkOpen, type MarketingTalk }
   from "@payroll/engine/marketing";
+import { ownWords } from "./own-words";
 import type { Reply, Rules, SearchOrder, SearchPorts } from "./search-order";
 import type { Approval, ChangeSet } from "./search-set";
 import { runTalk, unconfirmed } from "./talk-run";
@@ -23,7 +24,7 @@ export function holdOldReturn(o: SearchOrder, r: Rules, at: string): void {
   const old = o as SearchOrder & { returns?: number };
   if (!old.returns || o.talks || o.done.includes("handover")) return;
   o.talks = [marketingTalkOpen({ ...start(o, r, "Returned before."),
-    id: `${o.id}/change-set/1`, answered: "The set as it stands." }, at)];
+    id: `${o.id}/change-set/1` }, at)];
   o.done = o.done.filter((x) => x !== "approval");
 }
 
@@ -53,11 +54,15 @@ async function verdictOfSeat(o: SearchOrder, p: SearchPorts, seat: string,
 }
 
 /** Changes the set as a seat's answer says and gives its words. */
-async function took(o: SearchOrder, reply: Promise<Reply>) {
-  const { words, drop } = await reply;
+async function took(o: SearchOrder, who: string,
+  reply: () => Promise<Reply>) {
+  const { words, drop } = await ownWords(reply, (x) => x.words, who);
   o.set = without(o.set as ChangeSet, drop);
   return words;
 }
+
+/** What the seat itself said of the set; a coded gate says nothing. */
+const said = (a: Approval) => a.coded ? "" : a.notes.join(" ");
 
 /** The senior seat's approval: at once, or at the end of its talk with
  * the maker. It returns only when the set is approved. */
@@ -65,22 +70,26 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
   at: string, r: Rules): Promise<void> {
   let notes: string[] = [];
   if (!unconfirmed(o.talks)) {
-    const a = await verdictOfSeat(o, p, r.seat);
+    // a return that says nothing is asked for again
+    const a = await ownWords(() => verdictOfSeat(o, p, r.seat),
+      (v) => v.verdict === "approved" ? v.verdict : v.notes.join(" "),
+      r.seat);
     (o.set as ChangeSet).approval = { ...a, at };
     if (a.verdict === "approved") return;
     notes = a.notes;
   }
   let last: Approval | undefined;
+  const set = () => o.set as ChangeSet;
   const talk = await runTalk(o.talks ??= [], start(o, r, notes.join(" ")), {
     read: async (t) => {
-      last = await verdictOfSeat(o, p, r.seat, t);
-      return { settled: last.verdict === "approved",
-        words: last.notes.join(" ") || last.verdict };
+      last = await ownWords(() => verdictOfSeat(o, p, r.seat, t), said,
+        r.seat);
+      return { settled: last.verdict === "approved", words: said(last) };
     },
-    again: (open) => took(o, door(p.answer, "answer the notes")
-      .call(p, o.set as ChangeSet, open)),
-    rule: (t) => took(o, door(p.rule, "rule").call(p, o.set as ChangeSet,
-      t)),
+    again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
+      .call(p, set(), open)),
+    rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
+      .call(p, set(), t)),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
   }, () => at);
   (o.set as ChangeSet).approval = { seat: talk.ruler ?? r.seat,

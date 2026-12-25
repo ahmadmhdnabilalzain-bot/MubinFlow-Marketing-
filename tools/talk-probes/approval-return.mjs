@@ -1,4 +1,5 @@
 // Runs the real approval for the approval-return channel.
+import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { back, matrix, ok, run, seats } from './approval-kit.mjs';
@@ -10,14 +11,15 @@ export default async function probe() {
   const open = [];
   let n = 0;
   await assert.rejects(run({ talks: open, ask: async (i) => {
+    if (i.kind === 'answer') return { words: 'I shortened line 1.' };
     if (i.kind === 'review' && n++) throw new Error('the seat run failed');
     return back();
   } }), /seat run failed/);
   const good = [];
   await run({ talks: good,
     ask: seats({ 'creative-director': [back, ok] }) });
-  // the director returns twice, the seat above signs, the director never
-  // is content: the matter goes up to a ruling
+  // the director returns three times, the seat above signs, the director
+  // never is content: the matter goes up to a ruling
   const never = [];
   await run({ talks: never, ask: seats({
     'creative-director': [back], 'managing-director': [ok] }) });

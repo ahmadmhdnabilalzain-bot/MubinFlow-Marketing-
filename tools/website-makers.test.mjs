@@ -15,7 +15,8 @@ import { banFaults, pageFaults } from './lib/website-build-maker.mjs';
 import { answerBlockFaults } from './lib/answer-block-gate.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
-import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
+import { config as loopOf, receipt, stepAsk }
+  from './lib/gen-loop-testkit.mjs';
 
 // the build maker runs the five-step loop (4ty): the stub answers the
 // draft, the review has nothing to adjust
@@ -395,8 +396,8 @@ test('the picture and build makers put the guideline text in the task',
     const order = JSON.parse(fs.readFileSync(f, 'utf8'));
     const guidelines = { files: ['g.md'], text: '[DATA guideline g.md]' };
     const tasks = [];
-    const ask = async (r) => { tasks.push(r.task);
-      return { text: PAGE, costUsd: 0.1 }; };
+    const ask = async (r) => receipt(r) ?? (tasks.push(r.task),
+      { text: PAGE, costUsd: 0.1 });
     await makersFor({ live: true, ask, clip: async () => [],
       qa: async () => [] })[
       'website-build']({ order, file: f, jobNumber: 'j', guidelines });

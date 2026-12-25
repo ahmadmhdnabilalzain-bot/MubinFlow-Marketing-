@@ -1,5 +1,6 @@
-// Runs the real approval, held after two returns at the top seat, then
+// Runs the real approval, held after three returns at the top seat, then
 // the shared fresh read, for the second-read channel.
+import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { back, matrix, ok, run, seats } from './approval-kit.mjs';
@@ -15,10 +16,11 @@ export default async function probe() {
   }, ask: seats({ 'managing-director': [back] }) }), /maker failed/);
   const good = [];
   await sop({ talks: good,
-    ask: seats({ 'managing-director': [back, back, ok] }) });
+    ask: seats({ 'managing-director': [back, back, back, ok] }) });
   const never = [];
   await sop({ talks: never, ask: seats({ 'managing-director': [back] }) });
   const of = (t) => t.find((x) => x.channel === 'second-read');
-  return { block: trailProblems({ talks: open }, ROW, matrix),
+  // the second read's talk alone: no other open talk may hold for it
+  return { block: trailProblems({ talks: [of(open)] }, ROW, matrix),
     confirmed: of(good), third: of(never) };
 }

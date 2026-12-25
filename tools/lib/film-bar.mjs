@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { settle } from './talks.mjs';
+import { keepJson, readKept, settle } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
 export const BAR_FILE = fileURLToPath(new URL('../../org/film-bar.json',
@@ -74,12 +74,10 @@ export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
     bar: text(a.bar) })));
   const name = `${id}-bar.json`;
   const file = path.join(dir, name);
-  const talks = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')).talks ?? [] : [];
+  const talks = readKept(file, {}).talks ?? [];
   const record = { ledger: '5ar', film: hashOf(out),
     fromFilms: bar.fromFilms, aspects: got.aspects, talks };
-  const save = () => fs.writeFileSync(file,
-    `${JSON.stringify(record, null, 1)}\n`);
+  const save = () => keepJson(file, record);
   save();
   await barTalk({ record, out, bar, d, save });
   const why = barFault(record, out, bar);

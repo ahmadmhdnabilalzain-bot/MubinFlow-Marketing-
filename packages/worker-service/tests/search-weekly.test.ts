@@ -110,7 +110,8 @@ function rig(week?: SearchJobPorts["week"]) {
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }) } } } } as never;
+      store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }) } } } } as never;
   const row = JOBS.find((j) => j.id === "search-order")!;
   return { records, e, tick: (at: string) =>
     searchJobs(e, row, "c1", at) };

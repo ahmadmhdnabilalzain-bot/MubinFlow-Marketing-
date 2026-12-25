@@ -5,6 +5,7 @@
 // models, so the words say so, and a reader that is unsure, stops or
 // fails counts as no. The creative model is a recorded stand-in (4sm);
 // nothing here judges a picture (4tr) or reaches an ad account (4uo).
+import { createHash } from "node:crypto";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
 import { talkedAds, talkHeld } from "./ads-talk";
@@ -104,11 +105,12 @@ export function rankReads(reads: Read[]): CreativeAdvice[] {
 
 /** Reads and ranks the ads of one plan. */
 export async function preflight(read: PanelRead, cs: AdsCreative[],
-  plan: string, at: string, talks: MarketingTalk[] = []):
+  plan: string, at: string, talks: MarketingTalk[] = [],
+  shown: readonly string[] = []):
   Promise<PreflightAdvice> {
   const reads = await Promise.all(cs.map((c) => readCreative(read, c)));
   const ruled = reads.map((r) => ({ ...r, held: talkHeld(talks.find(
-    (t) => t.id.endsWith(`/ad/${r.c.id}`)), r) }));
+    (t) => t.id.endsWith(`/ad/${r.c.id}`)), r, shown) }));
   return { plan, at, kind: "advice", creatives: rankReads(ruled),
     costMicros: reads.reduce((n, r) => n + r.cost, 0) };
 }
@@ -141,7 +143,8 @@ function once(read: PanelRead): PanelRead {
     const k = JSON.stringify(q), had = kept.get(k);
     if (had) return { ...had, costMicros: 0 };
     const r = await read(q);
-    if (r.verdict !== "failed") kept.set(k, r);
+    // a wordless answer is not kept: it is asked for again
+    if (r.verdict !== "failed" && r.why.trim()) kept.set(k, r);
     return r;
   };
 }
@@ -162,12 +165,15 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
       return r;
     };
     const read = once(counted);
-    const of = change ? `/${change.old.id}/${change.note.slice(0, 80)}` : "";
-    const { creatives: made, talks } = await talkedAds({ env: e, client,
+    // the whole note, not its start, tells two changes apart
+    const of = change ? `/${change.old.id}/${createHash("sha256")
+      .update(change.note).digest("hex").slice(0, 16)}` : "";
+    const { creatives: made, talks, shown } = await talkedAds({ env: e, client,
       order, plan, write: inner, read, now,
       key: `${client}/${order}/${plan.id}${of}` },
     () => inner(client, order, plan, change));
-    const advice = { ...await preflight(read, made, plan.id, now(), talks),
+    const advice = { ...await preflight(read, made, plan.id, now(), talks,
+      shown),
       costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,

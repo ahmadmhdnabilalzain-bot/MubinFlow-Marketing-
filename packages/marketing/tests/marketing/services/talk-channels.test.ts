@@ -11,6 +11,7 @@ import { Q_PROBES } from "./talk-q-probes";
 import { answer, asked, call, close, done, talkOf, type Rig }
   from "./talk-kit";
 import { SHARE_S } from "./talk-kit-s";
+import { PROBES_C } from "./talk-probes-c";
 
 type Run = Awaited<ReturnType<typeof runFor>>;
 type Open = (r: Rig) => Promise<{ id: string; h: Run }>;
@@ -64,6 +65,7 @@ const handed: Open = async (r) => {
 const PROBES: Record<string, () => Promise<object>> = {
   ...Q_PROBES,
   ...SHARE_S,
+  ...PROBES_C,
   consult: probe(asked, "marketing-strategist"),
   escalation: probe(escalated, "creative-director"),
   "hand-over": probe(handed, "creative-director"),

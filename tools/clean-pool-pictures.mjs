@@ -4,6 +4,7 @@
 //   sheet <site> --src <dir> [--keep] [--lane name]
 //   fetch [site] [--lane name]    one store machine, ended at once
 //   check                         every case file
+import 'tsx';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';

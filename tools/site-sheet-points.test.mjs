@@ -6,11 +6,13 @@ import { copyWordHits } from './lib/site-copy-gates.mjs';
 import { arabicSheet, smartLeads } from './lib/site-sheet-doc.mjs';
 import { sheetFaults } from './lib/site-sheet-checks.mjs';
 import { copyFaults } from './lib/site-copy-gates.mjs';
+import { writerSaid } from './lib/site-testkit.mjs';
 
 const made = async (over = {}, rewrite = (l) => l) => {
   const calls = [];
   const ctx = { cacheDir: `/tmp/sheet-points-${process.pid}-${
-    Math.random()}`, pageGate: async (lines, step) => {
+    Math.random()}`, seat: async ({ step }) => writerSaid(step),
+  pageGate: async (lines, step) => {
     calls.push({ step, lines });
     return { approved: true, lines: lines.map(rewrite) };
   } };

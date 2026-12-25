@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from '../gen-loop-record.mjs';
 import { dirOf, lastOf, load } from './order.mjs';
-import { ROUNDS } from './review.mjs';
-import { DIRECTOR } from './seat.mjs';
+import { DIRECTOR, MAKER } from './seat.mjs';
+import { mendTalk, talksUnder } from '../talk-seats.mjs';
 
 const privately = (file, ...p) => path.join(dirOf(file), 'private', ...p);
 
@@ -44,18 +44,25 @@ export function heldFaults(file) {
   return list.map(String);
 }
 
-/** `look(held)` says which still stand; `remake(list)` sends them back.
- * The points to record once none stands; else the order stops. */
-export async function clearCarried(held, { look, remake }) {
+/** `look(held)` says which still stand; `remake(list)` sends them back,
+ * in a talk (app-look) only the director ends. The points to record once
+ * none stands; else, after the manager's ruling, the order stops. */
+export async function clearCarried(held, { id, look, remake, talks, save,
+  up }) {
   if (!held.length) return [];
-  for (let round = 1; ; round += 1) {
-    const standing = await look(held);
-    if (!standing.length) break;
-    if (round > ROUNDS) {
-      throw new Error(`a fault held on the picked direction still stands: ${
-        standing.join('; ')}`);
-    }
-    await remake(standing);
+  let left = await look(held);
+  const open = talksUnder(talks, id).some((t) => t.state !== 'confirmed');
+  if (left.length || open) {
+    await mendTalk(talks, { id, channel: 'app-look', opener: DIRECTOR,
+      answerer: MAKER, points: left.length ? left : held, remake, up, save,
+      look: async () => {
+        left = await look(held);
+        return left;
+      } });
+  }
+  if (left.length) {
+    throw new Error(`a fault held on the picked direction still stands: ${
+      left.join('; ')}`);
   }
   return held.map((_, i) => ({ id: `held-${i + 1}`, kind: 'blocking',
     status: 'closed', raisedBy: DIRECTOR, closedBy: DIRECTOR,

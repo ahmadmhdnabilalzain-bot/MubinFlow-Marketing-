@@ -13,6 +13,7 @@ import { pgRecords } from "../src/kv";
 import { readBackStep, type ReadBackAsk } from "../src/read-back-order";
 import { checkedPage } from "../src/read-back-talk";
 import { searchDoors, type Ask } from "../src/search-doors";
+import { counted } from "../../../tools/talk-probes/calls.mjs";
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
 import { CLIENT } from "./kit";
 import { world } from "./order-world";
@@ -29,7 +30,9 @@ const RULES = { seat: "performance-lead" };
 
 /** The seats' words: what is answered is by role; `lost` fails once. */
 type Say = { verdicts?: string[]; rule?: string; lost?: string[] };
-const seats = (say: Say, calls: string[] = []): Ask => async (a) => {
+const seats = (say: Say, calls: string[] = []): Ask =>
+  counted(answering(say, calls));
+const answering = (say: Say, calls: string[]): Ask => async (a) => {
   calls.push(a.role);
   // the writer is lost only while it answers the checker, never at first
   if (say.lost?.[0] === a.role && (a.role !== "client-onboarding"

@@ -9,6 +9,7 @@ process.env.MF_USAGE_SERVICE ??= 'social-content';
 // stands. Run under `node --import tsx`.
 //   node --import tsx tools/profile-pictures.mjs --order <order-folder>
 //     --out <dir> [--cap 1]
+import 'tsx';
 import { keptThenLetGo, paidJobsDir }
   from './lib/paid-jobs.mjs';
 import './lib/logo-tsx.mjs';
@@ -88,8 +89,9 @@ function pictureLoop(k, direction, ask, d) {
   (c) => withUsage({ actions: ACTIONS,
     job: JOB, step: step(c.step), role:
     'graphic-designer' }, () => ask(c)),
-  { config: d.config, render: ({ plan, stage, planId }) => imageOf(plan,
-    step(`render-${stage}`), d, planId) });
+  { config: d.config, folder: { job: JOB, root: process.env.MF_JOBS_ROOT },
+    render: ({ plan, stage, planId }) => imageOf(plan,
+      step(`render-${stage}`), d, planId) });
 }
 
 export async function main() {

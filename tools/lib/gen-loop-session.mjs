@@ -136,7 +136,10 @@ async function runLoop(inner, r, o) {
   let made;
   try {
     made = await generate(job, { config: cfg, pool: o.pool
-      && ((j) => o.pool(j)), model: port(inner, r, o, ctx, st) });
+      && ((j) => o.pool(j)), model: port(inner, r, o, ctx, st),
+    // the held tool calls of the draft and adjust runs, filed with a talk
+    keep: () => ({ final: st.final, end: st.end }),
+    restore: (x) => Object.assign(st, x) });
   } catch (e) { return failed(r, String(e?.message ?? e), st.cost); }
   if (made.record.status === "review-held") {
     return failed(r, "review held (4ts): the draft is not filed",

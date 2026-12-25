@@ -8,7 +8,8 @@ import type {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { jsonOf } from "./council-fields";
@@ -24,19 +25,18 @@ import { marketingTalkFollow } from "./talks";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
-const ASK = "Do you confirm the decisions of this meeting? If not, "
-  + "settled false and your dissent in words.";
-
 const decisionTalk = (meeting: string, attendee: string) =>
   `${meeting}-dec-${attendee}`;
 export const marketingActionTalk = (meeting: string, n: number) =>
   `${meeting}-act-${n}`;
 
-function decisionsText(m: MarketingMeeting,
+/** What happened, as the code states it: the attendee is to confirm or
+ * record dissent. */
+function proposedText(m: MarketingMeeting,
   p: MarketingMeetingProposed): string {
-  const list = p.decisions.map((d, i) => `${i + 1}. ${d}`).join(" ");
-  return marketingToldCut(`${m.kind} meeting on "${m.agenda}". `
-    + (list === "" ? "No decision was taken." : `Decisions: ${list}`), 600);
+  return marketingToldCut(`The chair closed the ${m.kind} meeting on `
+    + `"${m.agenda}" with ${p.decisions.length} decision(s), for each `
+    + "attendee to confirm or dissent.", 400);
 }
 
 /** The chair's close as a proposal, and one talk for each attendee. */
@@ -48,9 +48,10 @@ export async function marketingMeetingPropose(tx: Tx,
   for (const a of m.attendees) {
     const id = decisionTalk(m.id, a);
     const t = marketingTalkOpen({ id, client: m.client,
-      channel: "meeting-decisions", opener: a, to: m.chair, question: ASK,
-      askerTask: id, consultTask: id,
-      answered: decisionsText(m, p) }, p.at);
+      channel: "meeting-decisions", opener: a, to: m.chair,
+      event: "opener", question: proposedText(m, p), askerTask: id,
+      consultTask: id, ...(p.decisions.length === 0 ? {} : {
+        answered: marketingToldCut(p.decisions.join(" "), 600) }) }, p.at);
     const c = await tx.create(m.client, "consult", t);
     const got = c.ok ? await tx.get(m.client, "consult", id) : c;
     if (!got.ok) return marketingRefuse("store-failed", "no talk");
@@ -86,8 +87,8 @@ async function actionTalks(tx: Tx, m: MarketingMeeting,
     const id = marketingActionTalk(m.id, n);
     const t = marketingTalkOpen({ id, client: m.client,
       channel: "meeting-action", opener: m.chair, to: a.owner as string,
-      question: marketingToldCut(`Report this action done: ${a.what} `
-        + `(due ${a.due}).`, 400), askerTask: id,
+      event: "answerer", question: marketingToldCut("The meeting set an "
+        + `action: ${a.what} (due ${a.due}).`, 400), askerTask: id,
       consultTask: ids[n]! }, at);
     const c = await tx.create(m.client, "consult", t);
     if (!c.ok && c.code !== "exists") return c.message;
@@ -123,28 +124,6 @@ export async function marketingMeetingSettle(tx: Tx, talk: MarketingTalk,
       actions: p.actions.map((a, n) => ({ ...a, task: ids[n]! })) } },
   got.version);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
-}
-
-/** An action task that ended with its report still owed: the owner is
- * asked again on a talk task, which the orchestrator then runs. */
-export async function marketingMeetingTalksTakeUp(ops: MarketingStoreOps,
-  client: string, now: string): Promise<number> {
-  const l = await ops.list(client, "consult", (c) =>
-    c.channel === "meeting-action" && c.state === "open"
-    && c.ruler === undefined);
-  if (!l.ok) return 0;
-  let taken = 0;
-  for (const { record } of l.records) {
-    const t = await ops.get(client, "task", record.consultTask);
-    if (!t.ok || t.record.artifact !== "meeting-notes"
-      || t.record.state !== "done") continue;
-    const got = await ops.get(client, "consult", record.id);
-    if (!got.ok) continue;
-    const bad = await marketingTalkFollow(ops as Tx, got.record,
-      got.version, { now, period: t.record.period });
-    if (bad === null) taken += 1;
-  }
-  return taken;
 }
 
 export const marketingMeetingClosedOutput = () => marketingOk({
@@ -196,16 +175,19 @@ async function councilMove(t: MarketingTalk, who: string,
   Promise<MarketingTalk | null> {
   const body = `\n\n${talkText(t)}`;
   if (t.ruler !== undefined && !ruled(t)) {
-    const r = await say(chair, `${SYSTEM} You rule as the ${t.ruler}.`,
+    const by = t.ruler;
+    return say(chair, `${SYSTEM} You rule as the ${by}.`,
       "Rule on the ruling the two cannot agree. Answer "
-      + `{"ruling": words}.${body}`, (o) => words(o, "ruling"));
-    return r === null ? null : must(marketingTalkRule(t, t.ruler, r, AT));
+      + `{"ruling": words}.${body}`, (o) => words(o, "ruling"))
+      .then((reply) => reply === null ? null
+        : must(marketingTalkRule(t, by, reply, AT)));
   }
   if (t.state === "open") {
-    const a = await say(chair, SYSTEM, "A seat objects to the ruling. "
+    return say(chair, SYSTEM, "A seat objects to the ruling. "
       + `As the chair, answer: taken or not taken, and why. `
-      + `{"answer": words}.${body}`, (o) => words(o, "answer"));
-    return a === null ? null : must(marketingTalkAnswer(t, who, a, AT));
+      + `{"answer": words}.${body}`, (o) => words(o, "answer"))
+      .then((reply) => reply === null ? null
+        : must(marketingTalkAnswer(t, who, reply, AT)));
   }
   const final = t.ruler !== undefined;
   const got = await say(who === t.to ? chair : who, SYSTEM,
@@ -216,14 +198,11 @@ async function councilMove(t: MarketingTalk, who: string,
       if (typeof o["confirm"] !== "boolean") {
         throw new Error("no confirm true or false");
       }
-      if (final && o["confirm"] !== true) {
-        throw new Error("a final ruling is confirmed, not refused");
-      }
       return { ok: o["confirm"], words: words(o, "words") };
     });
   if (got === null) return null;
-  return must(got.ok ? marketingTalkConfirm(t, who, got.words, AT)
-    : marketingTalkAgain(t, who, got.words, AT));
+  const no = final ? marketingTalkRefused : marketingTalkAgain;
+  return must((got.ok ? marketingTalkConfirm : no)(t, who, got.words, AT));
 }
 
 /** The talk of one seat with the chair, run to its end or until a
@@ -232,13 +211,16 @@ export async function marketingCouncilTalk(job: string, seat: string,
   chair: string, ruling: string, say: MarketingCouncilSay):
   Promise<MarketingCouncilTalk> {
   let t = marketingTalkOpen({ id: `council-${seat}`, client: job,
-    channel: "council", opener: seat, to: chair, question:
-    "Confirm the ruling on your points.", answered: ruling }, AT);
+    channel: "council", opener: seat, to: chair, event: "opener",
+    question: "The chair ruled on this seat's points.",
+    answered: ruling }, AT);
   while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] as string;
     const next = await councilMove(t, who, chair, say);
     if (next === null) break;
     t = next;
+    // a no to the final ruling leaves the talk open, to be shown
+    if (ruled(t) && t.turns.at(-1)!.kind === "again") break;
   }
   return { seat, state: t.state,
     turns: t.turns.map((x) => ({ by: x.by, kind: x.kind,
@@ -266,14 +248,15 @@ function rulingFor(seat: string, w: Ruled): string {
 /** Each sitting seat but the chair confirms the ruling with the chair. */
 export async function marketingCouncilConfirm(r: CouncilRun, job: string,
   w: Ruled, judge?: string): Promise<MarketingCouncilTalk[]> {
-  const chair = judgeOf(r.members, judge)!.id;
+  const sitting = r.members.filter((m) =>
+    r.seats.get(m.id)?.failures.length === 0);
+  const chair = judgeOf(sitting, judge)!.id;
   const say: MarketingCouncilSay = async (id, system, prompt, read) => {
     const got = await each(r, "review", system, () => prompt,
       (_m, a) => read(jsonAnswer(a.text)), id);
     return got.length === 0 ? null : got[0]!.value;
   };
-  const sat = r.members.filter((m) => m.id !== chair
-    && r.seats.get(m.id)?.failures.length === 0);
+  const sat = sitting.filter((m) => m.id !== chair);
   return Promise.all(sat.map((m) => marketingCouncilTalk(job, m.id, chair,
     rulingFor(m.id, w), say)));
 }

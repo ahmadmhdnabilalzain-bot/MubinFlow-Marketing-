@@ -23,7 +23,8 @@ async function reading(run) {
   const open = new Set(kept.open.map((o) => o.id));
   const sent = lines.map((en, i) => ({ id: `line-${i + 1}`, en, ar: ar[i] }))
     .filter((l) => !open.size || open.has(l.id));
-  const r = await ask({ seat: briefWriter(), system: CONFIRM,
+  const r = await ask({ channel: 'arabic-pass',
+    seat: briefWriter(), system: CONFIRM,
     task: JSON.stringify(sent) });
   const a = jsonOf(r.text, 'the brief writer\'s reading');
   const bad = verdictFaults(a, sent.map((l) => l.id));
@@ -45,7 +46,8 @@ async function mend(run, ruling = '') {
 }
 
 const said = async (run, seat, move, task) => {
-  const r = await run.ask({ seat, system: talkSystem(seat, move), task });
+  const r = await run.ask({ channel: 'arabic-pass', seat,
+    system: talkSystem(seat, move), task });
   return r.text;
 };
 

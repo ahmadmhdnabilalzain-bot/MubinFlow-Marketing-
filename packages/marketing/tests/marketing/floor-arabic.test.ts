@@ -24,7 +24,8 @@ async function judge(arabic: boolean) {
     judge: async ({ task }) => {
       tasks.push(task);
       return { costUsd: 0.1, model: "claude-t", text: JSON.stringify(
-        { A: row(1), B: row(8), C: row(8), D: row(8) }) };
+        { A: row(1), B: row(8), C: row(8), D: row(8),
+          words: "B is flatter." }) };
     } }, { kind: KIND, subject: "k", version: "1", ours: [f("o.png")],
     pictures, evidence: evidenceOf(KIND), arabic });
   return { v, tasks };

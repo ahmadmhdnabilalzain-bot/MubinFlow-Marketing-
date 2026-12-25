@@ -78,6 +78,9 @@ export type MarketingIntakeReviewerInput = {
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
+  /** One sentence in the reviewer's words on this verdict: asked for
+   * again where its earlier points are open and it gave none. */
+  words?: string | undefined;
   /** Nice to have; never blocks. */ later?: string[] | undefined };
 export type MarketingIntakeReviewer =
   (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;

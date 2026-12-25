@@ -37,10 +37,11 @@ const refusals = (refused) => Object.entries(refused).map(([page, why]) =>
   `\n\nThe writer would not rewrite ${page}: ${why}`).join('');
 
 /** One metered call of a seat of the review and its talk. */
-const metered = (ctx, order, role, { step = 'website-copy-review',
+export const metered = (ctx, order, role, { step = 'website-copy-review',
   ...q }) => withUsage({ actions: ACTIONS, job: ctx.jobNumber, step, role,
   service: 'website', root: ctx.jobsRoot, spend: order.spend },
-() => (ctx.ask ?? claudeAsk)({ model: MODEL, step: 'review', ...q }));
+() => (ctx.ask ?? claudeAsk)({ channel: 'copy-review', model: MODEL,
+  step: 'review', ...q }));
 
 /** `name`: where the answer is kept; `refused`: the writer's refusals. */
 function director(ctx, f, order, base, { name = 'page-review',

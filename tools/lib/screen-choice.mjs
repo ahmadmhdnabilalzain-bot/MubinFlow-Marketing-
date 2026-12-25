@@ -35,7 +35,8 @@ const checkTask = (p, says) => `The product ${p.does}. A stranger shown `
 async function round(p, ask, back) {
   const all = p.screens.map((s) => ({ name: `${s.id}.${s.ext ?? 'png'}`,
     bytes: s.bytes }));
-  const answer = (await ask({ seat: 'choose', task: chooseTask(p, back),
+  const answer = (await ask({ channel: 'screen-choice', seat: 'choose',
+    task: chooseTask(p, back),
     files: all })).text;
   const got = json(answer);
   // a screen named by its file name is that screen
@@ -48,10 +49,10 @@ async function round(p, ask, back) {
     const s = p.screens.find((x) => x.id === id);
     return { name: `view-${n + 1}.${s.ext ?? 'png'}`, bytes: s.bytes };
   });
-  const { says = '' } = json((await ask({ seat: 'read', task: READ,
-    files: shown })).text);
-  const check = json((await ask({ seat: 'check', task: checkTask(p, says),
-    files: [] })).text);
+  const { says = '' } = json((await ask({ channel: 'screen-choice',
+    seat: 'read', task: READ, files: shown })).text);
+  const check = json((await ask({ channel: 'screen-choice', seat: 'check',
+    task: checkTask(p, says), files: [] })).text);
   return { views, answer, why: got.why, says,
     verdict: says ? check.verdict ?? 'vague' : 'vague', reason: check.why };
 }
@@ -65,8 +66,9 @@ const again = (r) => `a stranger said "${r.says}" (${r.reason})`;
 /** The director takes the reading or asks for another choice; three
  * answers not taken go to the manager above both. */
 async function taken(p, ask, held) {
-  const say = async (seat, system, task) => (await ask({ seat: 'talk',
-    role: seat, system, task, files: [] })).text;
+  const say = async (seat, system, task) => (await ask({
+    channel: 'screen-choice', seat: 'talk', role: seat, system, task,
+    files: [] })).text;
   const [last] = held.rounds.slice(-1);
   await seatTalk(held.talks, { id: `screen-choice/${p.name}`,
     channel: 'screen-choice', opener: SEATS.choose, answerer: SEATS.read,

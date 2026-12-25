@@ -48,8 +48,8 @@ export function taskOf(i, doc) {
     + `${(p.reasons ?? []).join('; ')}`).join('\n');
   const [head, form] = TALK[i.kind]?.(i)
     ?? [`You are ${i.seat}. Review ${i.artifact} and decide.`, REVIEW];
-  const ways = i.kind === 'review' && i.canConsult === false
-    ? ' You may not consult again.' : '';
+  const ways = i.closing === true ? ' This is your closing reading of '
+    + 'it: approve, or return it with what is still open.' : '';
   return `${head}${ways}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
     + `${seen || 'none'}\n\n${form}`;
 }
@@ -59,6 +59,11 @@ export function parseAnswer(text) {
   if (!m) throw new Error('approval seat: no JSON in the answer');
   return JSON.parse(m[0]);
 }
+
+// a consult's moves are its own talk; the rest return to the maker
+const CONSULTING = ['consult', 'answer', 'confirm'];
+const channelOf = (i) => (CONSULTING.includes(i.kind) ? 'approval-consult'
+  : 'approval-return');
 
 /** An `ask` for `approve()`: `docOf(artifact)` gives the text shown.
  * `order` (an order file) puts the shared order context first (4px). */
@@ -73,7 +78,7 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
       || i.kind === 'consult');
     const files = eyes ? await look?.(i.artifact, i) : [];
     if (eyes) assertSees(files, `${i.seat} on ${i.artifact}`);
-    const r = await ask({ actions: ACTIONS,
+    const r = await ask({ channel: channelOf(i), actions: ACTIONS,
       model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
     ...(files.length ? { files } : {}) });

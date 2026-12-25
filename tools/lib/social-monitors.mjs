@@ -62,10 +62,12 @@ const LOCATE = (n, phone) => `The picture should hold ${n} ${phone
   + 'few or too many, or a screen that already shows something; else "".';
 
 /** The seat that looks for the screens: `ask` as claudeAsk. */
-export const screenSeer = (ask, model) => async (bytes, n, phone) => {
+export const screenSeer = (ask, model) => async (bytes, n, phone,
+  asked) => {
   const { text } = await ask({ channel: 'direction',
-    step: 'locate', model, task: LOCATE(n, phone),
-    files: [{ name: 'picture.png', bytes }] });
+    step: 'locate', model,
+    task: asked ? `${LOCATE(n, phone)}\nThe maker asks: ${asked}`
+      : LOCATE(n, phone), files: [{ name: 'picture.png', bytes }] });
   const found = /\{[\s\S]*\}/.exec(String(text));
   if (!found) throw new Error('the screens could not be looked for');
   return JSON.parse(found[0]);

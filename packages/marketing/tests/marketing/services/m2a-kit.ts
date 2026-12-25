@@ -19,6 +19,7 @@ import {
   marketingToolHost, type MarketingOrchestratorOptions,
   type MarketingScript,
 } from "../../../src/marketing";
+import { withUsed } from "./used-kit";
 
 export const DATE = "2026-12-06";
 export const PERIOD = "2026-12-01-31d";
@@ -39,7 +40,8 @@ export function answersOf(todo: string) {
 export function closesOf(todo: string) {
   const at = todo.split("First close each of your own")[1] ?? "";
   return [...at.matchAll(/"([a-z0-9-]+): /g)].map((m) => ({
-    point: m[1] as string, how: "fixed" as const }));
+    point: m[1] as string, how: "fixed" as const,
+      words: "Seen in this version." }));
 }
 
 /** A document of the fixtures as an agent would submit it. */
@@ -148,7 +150,9 @@ function callsFor(t: MarketingTask, todo: Todo) {
           : { closes: closesOf(t.todo) }) } }];
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
-      kind: todo.step === "approve" ? "approval" : "sign-off" } }];
+      kind: todo.step === "approve" ? "approval" : "sign-off",
+      ...(closesOf(t.todo).length === 0 ? {}
+        : { closes: closesOf(t.todo) }) } }];
     case "release": return [{ tool: "signoff_decide" as const, input: {
       client, ref, decision: "pass", openItems: [], kind: "release" } }];
     case "show": {
@@ -177,7 +181,7 @@ export async function m2aRig(more: {
   store?: (s: any) => any;
 } = {}) {
   const host = marketingMemoryHost({ scriptFor: (t) =>
-    (more.script ?? scriptOf)(t) });
+    withUsed(t, (more.script ?? scriptOf)(t)) });
   await marketingSeedClient(host);
   const { store } = host.ports;
   const sw = await store.get(CLIENT, "switch", CLIENT);

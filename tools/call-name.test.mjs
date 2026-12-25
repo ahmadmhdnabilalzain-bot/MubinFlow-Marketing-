@@ -31,12 +31,9 @@ test('a call planted the old way is refused and costs nothing',
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
-test('a named channel passes; the list holds only real callers', () => {
+test('a named channel passes; an unnamed call does not', () => {
   assert.equal(unnamedProblem({ channel: 'open-talk' }), null);
   assert.match(unnamedProblem({}), /names no channel and no work/);
-  for (const f of read('org/talk-unnamed.json').callers) {
-    assert.ok(fs.existsSync(path.join(ROOT, f)), `${f} is gone`);
-  }
 });
 
 test('own work names a known step whose result a row hands on', () => {
@@ -54,6 +51,8 @@ test('the work data names real steps and rows, each closed run why',
   () => {
     const data = read('org/talk-work.json');
     const ids = read('org/talk-channels.json').channels.map((c) => c.id);
+    assert.ok(Object.keys(data.handedOn).length >= 100);
+    assert.equal(data.closed.length, 3);
     for (const [step, row] of Object.entries(data.handedOn)) {
       assert.ok(knownSteps().includes(step), `${step} is no step`);
       assert.ok(ids.includes(row), `${step}: ${row} is no row`);

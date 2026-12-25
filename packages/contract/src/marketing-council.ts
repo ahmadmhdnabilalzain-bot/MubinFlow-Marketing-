@@ -269,7 +269,8 @@ export const MarketingCouncilTalk = z.strictObject({
   seat: Slug,
   state: z.enum(["open", "answered", "confirmed"]),
   turns: z.array(z.strictObject({ by: Slug,
-    kind: z.enum(["ask", "answer", "again", "confirm", "ruling"]),
+    kind: z.enum(["ask", "answer", "again", "confirm", "ruling", "cancel",
+      "event"]),
     text: Para })),
 });
 export type MarketingCouncilTalk = z.infer<typeof MarketingCouncilTalk>;
@@ -289,7 +290,7 @@ export const MarketingCouncilRun = z.strictObject({
   picks: z.array(MarketingCouncilPick),
   bench: MarketingCouncilBench.optional(),
   /** Each seat's talk on the ruling; an accepted run has all ended. */
-  talks: z.array(MarketingCouncilTalk).optional(),
+  talks: z.array(MarketingCouncilTalk),
   /** The owner judged the order (4xe): no judge of distinctness, no
    * bench; the record says so. */
   ownerJudged: z.boolean().optional(),
@@ -323,7 +324,10 @@ export type MarketingCouncilRun = z.infer<typeof MarketingCouncilRun>;
 /** Why a record may not be accepted; [] when it may. */
 function acceptedProblems(r: MarketingCouncilRun): string[] {
   const out: string[] = [];
-  for (const t of r.talks ?? []) {
+  if (r.talks.length === 0) {
+    out.push("an agreed council carries each seat's talk");
+  }
+  for (const t of r.talks) {
     if (t.state !== "confirmed") {
       out.push(`${t.seat} has not confirmed the ruling`);
     }

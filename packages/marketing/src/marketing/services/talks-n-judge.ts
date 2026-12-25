@@ -24,15 +24,32 @@ export type MarketingJudgeTalkDeps = {
   seats?: MarketingTalkSeats | undefined;
 };
 
+/** The line that asks a blind judge for its words. */
+export const MARKETING_JUDGE_WORDS = 'Add to the same JSON object a key '
+  + '"words": one sentence, in your words, on what tells the best and the '
+  + "weakest piece apart, by letter.";
+
+/** The judge's own words in a reply, or null where it gave none. */
+export function marketingJudgeWords(text: string): string | null {
+  const m = /\{[\s\S]*\}/.exec(text);
+  const w = m ? (JSON.parse(m[0]) as { words?: unknown }).words : undefined;
+  return typeof w === "string" && w.trim() !== "" ? w.trim() : null;
+}
+
 /** `open`: what is still wrong, null when content, undefined when this
- * verdict says nothing about the maker's work. */
+ * verdict says nothing about the maker's work. `words` are the judge's
+ * own, `made` the maker's on the piece; neither is written here. */
 export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
   i: { id: string; maker: string; open: string | null | undefined;
+    words?: string | undefined; made?: string | undefined;
     version: string; at: string }): Promise<MarketingTalk | undefined> {
   if (i.open === undefined) return d.talks?.get(i.id);
   return marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
     id: i.id, client: "mubinflow-floor", channel: "floor-judge",
-    opener: MARKETING_FLOOR_JUDGE, answerer: i.maker, open: i.open,
-    at: i.at, mended: `the mended piece, ${i.version}`,
-    handed: `the piece, ${i.version}` }, d.seats);
+    opener: MARKETING_FLOOR_JUDGE, answerer: i.maker,
+    open: i.open === null ? null : i.words ?? "",
+    ...(i.open === null ? {} : { found: i.open }), at: i.at,
+    words: i.words, mended: i.made, handed: i.made,
+    ...(i.made === undefined
+      ? { event: `the piece, ${i.version}, was made` } : {}) }, d.seats);
 }

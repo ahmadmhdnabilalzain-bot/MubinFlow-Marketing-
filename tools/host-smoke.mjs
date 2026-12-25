@@ -7,6 +7,7 @@
 // no job twice; SIGTERM lets a running step end and a restart takes the
 // work up. Its output is filed in docs/verification/host-smoke.txt.
 // It needs PostgreSQL, Java and the Arabic tools; about 10 minutes.
+import 'tsx';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

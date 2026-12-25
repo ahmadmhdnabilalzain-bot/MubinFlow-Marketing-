@@ -10,7 +10,6 @@ const A = "marketing-strategist";
 const B = "creative-director";
 const C = "project-manager";
 
-type T = { artifact: string; agent: string; key?: string; todo: string };
 const run = (tool: string, input: object) =>
   ({ tool, input: { client: CLIENT, ...input } });
 
@@ -18,7 +17,7 @@ async function walk() {
   let first = "";
   const asked = new Set<string>();
   const once = (k: string) => !asked.has(k) && !!asked.add(k);
-  const r = await m2aRig({ script: (t: T) => {
+  const r = await m2aRig({ script: (t) => {
     const talk = /[Tt]alk "([^"]+)"/.exec(t.todo)?.[1];
     if (t.todo.startsWith("You asked")) {
       // end what you opened, then go on: a colleague still gets an answer
@@ -58,7 +57,13 @@ describe("open talk through the orchestrator", () => {
       const { r, w, first } = await walk();
       expect(w.ok).toBe(true);
       const l = await r.ports.store.list(CLIENT, "consult");
-      const talks = l.ok ? l.records.map((x) => x.record) : [];
+      const all = l.ok ? l.records.map((x) => x.record) : [];
+      // this script's receivers use no seeded document, so their
+      // hand-overs stay open and hold: nothing else may be left
+      const talks = all.filter((t) => t.channel === "consult");
+      const left = all.filter((t) => t.state !== "confirmed");
+      expect(left.length).toBeGreaterThan(0);
+      expect(left.filter((t) => t.channel !== "hand-over")).toEqual([]);
       const lines = talks.map((t) => `${t.asker} -> ${t.to} [${t.state}]`
         + `: ${(t.turns ?? []).map((x) => `${x.by} ${x.kind}`).join(", ")}`);
       if (process.env.TALK_PROOF) {
@@ -70,13 +75,14 @@ describe("open talk through the orchestrator", () => {
       expect(talks.some((t) => t.to === first()), lines.join("\n")).toBe(true);
       expect(talks.map((t) => t.state), lines.join("\n"))
         .toEqual(talks.map(() => "confirmed"));
-      expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
+      expect(await marketingTalkHold(r.ports.store, CLIENT))
+        .toContain("waits for");
     });
 });
 
 describe("a run that ends without its answer", () => {
   it("shows the talk as stuck, by name, never lost", async () => {
-    const r = await m2aRig({ script: (t: T) => {
+    const r = await m2aRig({ script: (t) => {
       if (t.artifact === "consult") return { calls: [] } as never;
       return { calls: t.agent === "copywriter" ? [] : [run("consult",
         { to: "copywriter", question: "Warm?" })] } as never;
@@ -85,7 +91,8 @@ describe("a run that ends without its answer", () => {
     const w = await r.make().runClient({ client: CLIENT,
       period: "2026-12-01-31d" });
     const l = await r.ports.store.list(CLIENT, "consult");
-    const open = l.ok ? l.records.map((x) => x.record) : [];
+    const open = l.ok ? l.records.map((x) => x.record)
+      .filter((t) => t.channel === "consult") : [];
     expect(open.length).toBeGreaterThan(0);
     const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
     for (const t of open) expect(stopped).toContain(t.consultTask);

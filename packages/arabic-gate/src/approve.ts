@@ -10,7 +10,7 @@ import {
 } from "./engine-checks";
 import type { MarketingKeptBrand } from "./brand-kept";
 import {
-  parseReview, parseRewrite, reviewTask, rewriteTask,
+  parseReview, parseRewrite, reviewTask, rewriteTask, seatWords,
   type RefFinding, type ReviewAnswer,
 } from "./protocol";
 import {
@@ -22,6 +22,7 @@ import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
+import type { MarketingTalkShelf } from "@payroll/engine/marketing";
 import { ArabicTalks } from "./talks";
 
 /** A seat: who answers, on which model, and how a task reaches it.
@@ -35,6 +36,8 @@ export type MarketingApprovalDeps = {
   editor: MarketingSeat; second: MarketingSeat; writer: MarketingSeat;
   /** Rules a talk that goes up; without it the talk stays open. */
   ruler?: MarketingSeat;
+  /** Where the talks are kept; without it they end with the run. */
+  talks?: MarketingTalkShelf;
   runTools?: (l: readonly MarketingArabicLine[]) =>
     Promise<MarketingToolRun[]>;
   now?: () => string;
@@ -73,15 +76,20 @@ const unanswered = (a: ReviewAnswer, found: readonly RefFinding[]) =>
 async function review(role: "editor" | "second", s: MarketingSeat,
   lines: readonly MarketingArabicLine[], found: RefFinding[],
   now: () => string, earlier: readonly string[],
-): Promise<MarketingArabicReview | null> {
+): Promise<MarketingArabicReview | string> {
   const task = reviewTask(role, lines, found, earlier);
   // Only a clear of a finding, with a reason, counts.
-  const sane = (r: ReviewAnswer | null) => r && { ...r, clears:
+  // and a review with no words of its own is no review
+  const sane = (r: ReviewAnswer | null) => r?.words ? { ...r, clears:
     r.clears.filter((c) => c.because.length >= 3
-      && found.some((f) => f.ref === c.ref)) };
-  let a = sane(parseReview(await ask(s, task)))
-    ?? sane(parseReview(await ask(s, task)));
-  if (!a) return null;
+      && found.some((f) => f.ref === c.ref)) } : null;
+  let read = parseReview(await ask(s, task));
+  if (!sane(read)) read = parseReview(await ask(s, task));
+  let a = sane(read);
+  if (!a) {
+    return read ? `the ${role} passed no judgement in its own words`
+      : `the ${role} answered in no readable form`;
+  }
   const left = unanswered(a, found);
   if (left.length > 0) {
     const again = sane(parseReview(await ask(s, `${task}\n\nYour answer `
@@ -89,7 +97,7 @@ async function review(role: "editor" | "second", s: MarketingSeat,
       + " in full: each finding needs a CLEAR with a reason, or a FAULT.")));
     if (again) a = { verdict: again.verdict,
       faults: [...a.faults, ...again.faults],
-      clears: [...a.clears, ...again.clears] };
+      clears: [...a.clears, ...again.clears], words: again.words! };
   }
   const cleared = new Set(a.clears.map((c) => c.ref));
   const open: Fault[] = found.filter((f) => !cleared.has(f.ref)
@@ -99,7 +107,7 @@ async function review(role: "editor" | "second", s: MarketingSeat,
   const faults = [...a.faults, ...open];
   return { role, seat: s.seat, model: s.model,
     verdict: a.verdict === "pass" && faults.length === 0 ? "pass"
-      : "faults", faults, clears: a.clears, at: now() };
+      : "faults", words: a.words!, faults, clears: a.clears, at: now() };
 }
 
 const hasArabic = (l: MarketingArabicLine) =>
@@ -146,8 +154,7 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
         if (e instanceof SeatDown) e.round = round;
         throw e;
       });
-    if (!v) return { round, faults: [],
-      unreadable: `the ${role} answered in no readable form` };
+    if (typeof v === "string") return { round, faults: [], unreadable: v };
     round.reviews.push(v);
     if (v.verdict === "faults") return { round, faults: v.faults };
   }
@@ -192,7 +199,7 @@ export async function marketingArabicApproved(
   let drift: MarketingArabicFinding[] = [];
   let base = input.lines;
   const rounds: Round[] = [];
-  const talks = new ArabicTalks(input.subject, now);
+  const talks = new ArabicTalks(input.subject, now, d.talks);
   let held: string | undefined;
   const earlier: string[] = [];
   for (let n = 0; n <= MARKETING_ARABIC_MAX_REWRITES; n++) {
@@ -210,7 +217,8 @@ export async function marketingArabicApproved(
     rounds.push(r.round);
     for (const v of r.round.reviews) {
       await talks.verdict(v.role, v.verdict === "pass" ? null
-        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "), n > 0);
+        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "),
+        v.words ?? "");
     }
     if (r.unreadable) { held = r.unreadable; break; }
     if (r.faults.length === 0) break;
@@ -220,7 +228,13 @@ export async function marketingArabicApproved(
     }
     let reply: string;
     try {
-      reply = await ask(d.writer, rewriteTask(lines, r.faults));
+      const task = rewriteTask(lines, r.faults);
+      reply = await ask(d.writer, task);
+      // no words of its own while a talk waits for them: asked again
+      if (seatWords(reply) === null && await talks.held() !== null) {
+        reply = await ask(d.writer, `${task}\n\nYour answer had no SAID `
+          + "line. Answer again in full.");
+      }
     } catch (e) {
       if (!(e instanceof SeatDown)) throw e;
       held = e.message;
@@ -235,6 +249,12 @@ export async function marketingArabicApproved(
       held = `the writer left no Arabic in ${gone.map((l) => l.id).join(", ")}`;
       break;
     }
+    const words = seatWords(reply);
+    if (words === null && await talks.held() !== null) {
+      held = "the writer did not say what it changed";
+      break;
+    }
+    if (words !== null) await talks.answer(words);
     r.round.rewrittenBy = { seat: d.writer.seat,
       model: d.writer.model };
     const asked = r.round.reviews.flatMap((v) => v.faults);
@@ -243,7 +263,10 @@ export async function marketingArabicApproved(
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
   }
-  if (held !== undefined) await talks.finish(d);
+  // an open talk nobody answered goes up: no word is made for anyone
+  if (held !== undefined || await talks.held() !== null) {
+    await talks.finish(d);
+  }
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;
   const approved = held === undefined;

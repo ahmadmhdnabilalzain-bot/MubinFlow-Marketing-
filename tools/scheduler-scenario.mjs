@@ -5,6 +5,7 @@ process.env.MF_USAGE_SERVICE ??= 'social-campaigns';
 // after the site goes up. Nothing leaves this machine: messages go to
 // an outbox folder, the "domain" is a local server.
 //   node --import tsx tools/scheduler-scenario.mjs
+import 'tsx';
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';

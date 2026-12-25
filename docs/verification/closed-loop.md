@@ -1,65 +1,114 @@
-# Talks between agents: what is proven so far
+# Talks between agents: the walk
 
-**This is not the walk the brief asks for.** One order from brief to
-delivery, with a hand-over, an overridden point and a meeting in it,
-cannot run on this branch: those channels are built on other branches.
-It is run after they are joined. No paid call was made; every agent
-below is a stand-in.
-
-## Through the real tool host (app), 2026-12-25
-
-`npx vitest run tests/marketing/services/talk-
-tests/marketing/services/billing-order`, in `packages/marketing`:
+Run on 2026-12-25. Unpaid: the real tool host and talk gate, the
+in-memory store, one invented client, every seat scripted. No model was
+called, so this shows the moves and the gate, not what an agent would
+say. It is a walk of the talks, not of a service's order: the lead
+changed that (the owner said no service's order is run).
 
 ```
-ok  billing-order: service order: moves, new orders, revision, refund > an
-      unconfirmed talk refuses delivery
-ok  talk-channels: each built app channel, run for real > consult
-ok  talk-channels: each built app channel, run for real > escalation
-ok  talk-holds: a lost run is taken up at each move > answer, confirm, again
-      and ruling
-ok  talk-holds: the delivery hold is per order > does not hold one order for
-      another's talk
-ok  talk-holds: the delivery hold is per order > holds every order where the
-      talk tells none
-ok  talk-holds: the delivery hold is per order > records the order of the task
-      that opened it
-ok  talk-holds: the managing director as a party > rules, and the other side
-      must confirm too
-ok  talk-holds: the opener is held while the talk is out > cannot finish
-      before an escalation is decided
-ok  talk-holds: the opener is held while the talk is out > cannot finish while
-      the ruling is out
-ok  talk-holds: the opener is held while the talk is out > goes on once the
-      ruling is in
-ok  talk-loop: consult: no end without the asker's confirmation > asks again
-      in the same talk and both see it whole
-ok  talk-loop: consult: no end without the asker's confirmation > goes up
-      after three rounds, and both confirm the ruling
-ok  talk-loop: consult: no end without the asker's confirmation > leaves a
-      record from before today blocking nothing
-ok  talk-loop: consult: no end without the asker's confirmation > lets the
-      colleague neither confirm nor leave without answering
-ok  talk-loop: consult: no end without the asker's confirmation > refuses the
-      asker's finish after the answer, then frees it
-ok  talk-loop: consult: no end without the asker's confirmation > takes up a
-      talk whose run was lost
-ok  talk-loop: consult: through the orchestrator > ends confirmed and holds
-      nothing
-ok  talk-loop: consult: through the orchestrator > withheld, stays answered
-      and holds delivery
-ok  talk-loop: escalation to an agent: the raiser confirms > is a talk the
-      raiser closes after the answer
+cd packages/marketing
+TALK_PROOF=<file> npx vitest run talk-closed-loop-walk
 ```
 
-Whole run (with the other billing tests):
+Result: 2 tests passed. With every talk confirmed, delivery is free.
+With one confirmation withheld (the chair's, on one meeting action),
+delivery is held and names that talk. "delivery" below is the answer of
+`marketingTalkHold`, the function order delivery and close ask; no
+order was delivered in this walk.
 
 ```
-Test Files  4 passed (4)
-Tests  42 passed (42)
+all confirmed | meeting: decisions proposed | delivery: not delivered: 3
+    talk(s) not confirmed: <id>-dec-copywriter (copywriter with
+    creative-director, waits for copywriter); <id>-dec-graphic-designer
+    (graphic-designer with creative-director, waits for graphic-designer);
+    <id>-dec-social-media-manager (social-media-manager with
+    creative-director, waits for social-media-manager)
+all confirmed | meeting: actions reported | delivery: free
+all confirmed | question: the first answer refused | delivery: not
+    delivered: 1 talk(s) not confirmed: <id> (copywriter with
+    marketing-strategist, waits for marketing-strategist)
+all confirmed | hand-over: sent back with a question | delivery: not
+    delivered: 1 talk(s) not confirmed: <id> (copywriter with
+    creative-director, waits for creative-director)
+all confirmed | escalation: answered | delivery: not delivered: 1 talk(s)
+    not confirmed: <id> (copywriter with creative-director, waits for
+    copywriter)
+all confirmed | override: the reviewer told | delivery: not delivered: 1
+    talk(s) not confirmed: <id> (creative-director with account-manager,
+    waits for creative-director)
+all confirmed | talk escalation: copywriter -> creative-director
+    [confirmed] ask,answer,confirm
+all confirmed | talk override: creative-director -> account-manager
+    [confirmed] ask,answer,confirm
+all confirmed | talk hand-over: copywriter -> creative-director [confirmed]
+    ask,answer,again,answer,confirm
+all confirmed | talk consult: copywriter -> marketing-strategist
+    [confirmed] ask,answer,again,answer,confirm
+all confirmed | talk meeting-action: creative-director -> copywriter
+    [confirmed] ask,answer,confirm
+all confirmed | talk meeting-action: creative-director -> graphic-designer
+    [confirmed] ask,answer,confirm
+all confirmed | talk meeting-decisions: copywriter -> creative-director
+    [confirmed] ask,answer,confirm
+all confirmed | talk meeting-decisions: graphic-designer ->
+    creative-director [confirmed] ask,answer,confirm
+all confirmed | talk meeting-decisions: social-media-manager ->
+    creative-director [confirmed] ask,answer,confirm
+all confirmed | end | delivery: free
+one withheld | meeting: decisions proposed | delivery: not delivered: 3
+    talk(s) not confirmed: <id>-dec-copywriter (copywriter with
+    creative-director, waits for copywriter); <id>-dec-graphic-designer
+    (graphic-designer with creative-director, waits for graphic-designer);
+    <id>-dec-social-media-manager (social-media-manager with
+    creative-director, waits for social-media-manager)
+one withheld | meeting: actions reported | delivery: not delivered: 1
+    talk(s) not confirmed: <id>-act-1 (creative-director with
+    graphic-designer, waits for creative-director)
+one withheld | question: the first answer refused | delivery: not
+    delivered: 2 talk(s) not confirmed: <id> (copywriter with
+    marketing-strategist, waits for marketing-strategist); <id>-act-1
+    (creative-director with graphic-designer, waits for creative-director)
+one withheld | hand-over: sent back with a question | delivery: not
+    delivered: 2 talk(s) not confirmed: <id> (copywriter with
+    creative-director, waits for creative-director); <id>-act-1
+    (creative-director with graphic-designer, waits for creative-director)
+one withheld | escalation: answered | delivery: not delivered: 2 talk(s)
+    not confirmed: <id> (copywriter with creative-director, waits for
+    copywriter); <id>-act-1 (creative-director with graphic-designer, waits
+    for creative-director)
+one withheld | override: the reviewer told | delivery: not delivered: 2
+    talk(s) not confirmed: <id> (creative-director with account-manager,
+    waits for creative-director); <id>-act-1 (creative-director with
+    graphic-designer, waits for creative-director)
+one withheld | talk escalation: copywriter -> creative-director [confirmed]
+    ask,answer,confirm
+one withheld | talk override: creative-director -> account-manager
+    [confirmed] ask,answer,confirm
+one withheld | talk hand-over: copywriter -> creative-director [confirmed]
+    ask,answer,again,answer,confirm
+one withheld | talk consult: copywriter -> marketing-strategist [confirmed]
+    ask,answer,again,answer,confirm
+one withheld | talk meeting-action: creative-director -> copywriter
+    [confirmed] ask,answer,confirm
+one withheld | talk meeting-action: creative-director -> graphic-designer
+    [answered] ask,answer
+one withheld | talk meeting-decisions: copywriter -> creative-director
+    [confirmed] ask,answer,confirm
+one withheld | talk meeting-decisions: graphic-designer ->
+    creative-director [confirmed] ask,answer,confirm
+one withheld | talk meeting-decisions: social-media-manager ->
+    creative-director [confirmed] ask,answer,confirm
+one withheld | end | delivery: not delivered: 1 talk(s) not confirmed:
+    <id>-act-1 (creative-director with graphic-designer, waits for
+    creative-director)
 ```
 
 ## Not shown here
 
-- A walk of one order from brief to delivery.
-- Channels in `org/talk-channels.json` marked `"built": false`.
+- A paid run with real models.
+- The tools side in this walk: each share filed its own run
+  (`closed-loop-*.md`, `open-talk.md`).
+- Channels marked `"built": false` in `org/talk-channels.json`:
+  rule-read, direction, guide-research.
+- The number of extra model calls per channel: not measured.

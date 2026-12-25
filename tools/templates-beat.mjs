@@ -7,10 +7,13 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // answers to lab/w-gap-templates/pairs/.
 //   node --import tsx tools/templates-beat.mjs [--template id]
 //     [--round 1] [--seed n]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { meteredSay } from './lib/judge-talk.mjs';
+import { pairTalk } from './lib/pair-talk.mjs';
 import { readHeld } from './lib/references.mjs';
 import { beatParse, beatTask, beatVerdict, fileVerdict, readVerdicts }
   from './lib/templates-beat.mjs';
@@ -35,6 +38,18 @@ export function parseArgs(argv) {
 }
 
 const file = (name, bytes) => ({ name, bytes: new Uint8Array(bytes) });
+
+/** Files the verdict and runs its talk with the maker of the template. */
+export async function fileBeat(file, v, say) {
+  const rec = readVerdicts(fs.existsSync(file)
+    ? fs.readFileSync(file, 'utf8') : '');
+  fs.writeFileSync(file, `${JSON.stringify(fileVerdict(rec, v), null, 1)}\n`);
+  return pairTalk(file, v, { maker: 'web-developer', say,
+    channel: 'templates-beat', piece: `${v.template}--${v.rival.slug}`,
+    words: v.outcome === 'win' ? 'it beats the rival'
+      : [v.reasons?.ours, v.reasons?.verdict].flat().filter(Boolean)
+        .join(' ') });
+}
 
 /** Our template as two stills, in the pair's settings. */
 async function shootOurs(pair, dir) {
@@ -109,10 +124,7 @@ export async function main(argv) {
     const v = beatVerdict({ pair: p, round: a.round, order,
       answer: beatParse(r.text), model: r.model, costUsd: r.costUsd,
       now: () => new Date().toISOString() });
-    const rec = readVerdicts(fs.existsSync(VERDICTS)
-      ? fs.readFileSync(VERDICTS, 'utf8') : '');
-    fs.writeFileSync(VERDICTS, `${JSON.stringify(fileVerdict(rec, v),
-      null, 1)}\n`);
+    await fileBeat(VERDICTS, v, meteredSay({ job: JOB, step: 'beat-check' }));
     console.log(`${p.template} vs ${p.rival.slug} r${a.round}: `
       + `${v.outcome}; ours ${v.oursOverall} vs ${v.rivalOverall}; falls `
       + `${v.falls.map((f) => `${f.criterion} ${f.ours}<${f.rival}`)

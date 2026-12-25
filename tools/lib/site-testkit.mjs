@@ -30,6 +30,10 @@ export const formSaid = (task) => JSON.stringify({ lines: JSON
   .map(({ id, en }) => ({ id, ar: /UAE/.test(en)
     ? 'أوافق على المعالجة خارج الإمارات' : 'أرسلوا طلبكم' })) });
 
+/** The writer's stand-in answer on what the Arabic gate did. */
+export const writerSaid = (step) => (step.includes('-read-')
+  ? ARABIC_SETTLED : JSON.stringify({ words: 'I have it.' }));
+
 /** A seat that reads talks and finds each settled. */
 export const settledSaid = (task) => JSON.stringify({ verdicts: JSON
   .parse(task.slice(task.indexOf('['), task.lastIndexOf(']') + 1))
@@ -46,6 +50,7 @@ export function ctxOf(cacheDir, die = null) {
     if (step === die) throw new Error(`died at ${step}`);
     calls.push(step);
     if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
+    if (step.startsWith('arabic-talk-wrote-')) return writerSaid(step);
     if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
     if (/^contact-form(-first)?-ar$/.test(step)) return formSaid(task);
     if (step.startsWith('legal-language-')) return '{"changes":[]}';

@@ -45,7 +45,7 @@ export async function takeOf(o, { task, uploads, people = true,
       : ['it holds a banned word of the people brief']),
     // candidates share their words, so only a refused one is filed
     shelf: { dir } },
-  seatOf(job, d), { config: d.config, render })
+  seatOf(job, d), { config: d.config, render, folder: dir && { dir } })
     .catch((e) => { throw refused ?? e; });
   if (refused) throw refused;
   if (r.held) throw new Error('review held (4ts): the frame is a stand-in');

@@ -12,7 +12,7 @@ import type { MarketingTalk } from "@payroll/engine/marketing";
 import {
   marketingFloorGuidelines, marketingMemoryStore, marketingTalkHold,
   marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
-  type MarketingTeamSeats,
+  MarketingTeamActFailed, type MarketingTeamSeats,
 } from "../../../src/marketing";
 import {
   checkerOn, floorRoot, goodDraft, onceRefusing, rulerOn, studyOf,
@@ -107,12 +107,6 @@ describe("floor-guide: the checker ends its own refusal", () => {
       expect(again.status).toBe("accepted");
       expect(again.talks[0]!.state).toBe("confirmed");
     });
-  it("still reads a set written before the talk rule", () => {
-    const twin = JSON.parse(readFileSync(path.resolve(__dirname,
-      "../../../../../org/floor-guidelines.json"), "utf8"));
-    expect(MarketingFloorGuidelines.shape.rounds.safeParse(twin.rounds)
-      .success).toBe(true);
-  });
 });
 
 const CLIENT = "cafe";
@@ -120,7 +114,7 @@ const open = (store: ReturnType<typeof marketingMemoryStore>) =>
   marketingTeamTalkOpen(store, { client: CLIENT, key: "cafe/launch/J1",
     filed: NOW(), raiser: "operations-manager",
     decider: "account-manager", matter: "launch-stuck: it failed",
-    decision: "the launch is tried again: the record shows it",
+    words: "the record shows it", fact: "the launch is tried again",
     now: NOW() });
 const ID = marketingTeamTalkId(CLIENT, "cafe/launch/J1", NOW());
 const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
@@ -131,7 +125,11 @@ const talk = async (s: ReturnType<typeof marketingMemoryStore>) => {
 /** Seats that say `settled`, and note who was asked for what. */
 const seats = (settled: boolean | null, asked: string[] = []):
   MarketingTeamSeats => ({
-  async decide(_t, seat) { asked.push(`decide:${seat}`); return "again"; },
+  async stuck() {},
+  async decide(_t, seat) {
+    asked.push(`decide:${seat}`);
+    return { words: "again" };
+  },
   async confirm(_t, seat) {
     asked.push(`confirm:${seat}`);
     return settled === null ? null : { settled, words: "as I see it" };
@@ -148,7 +146,8 @@ describe("team-queue: the raiser confirms the decision", () => {
     await run(s, seats(true, asked));
     expect(asked).toEqual(["confirm:operations-manager"]);
     expect(kinds(await talk(s))).toEqual(["operations-manager:ask",
-      "account-manager:answer", "operations-manager:confirm"]);
+      "account-manager:answer", "account-manager:event",
+      "operations-manager:confirm"]);
     expect(await marketingTalkHold(s, CLIENT)).toBeNull();
   });
   it("asks the decider again, and takes the third round up", async () => {
@@ -160,13 +159,16 @@ describe("team-queue: the raiser confirms the decision", () => {
       async decide(t, seat) {
         asked.push(`decide:${seat}`);
         ruled ||= t.ruler !== undefined;
-        return "again";
+        return { words: "again" };
       } });
-    const t = await talk(s);
+    let t = await talk(s);
     expect(ruled).toBe(true);
     expect(t.ruler).toBe("managing-director");
+    // ruled: the matter is not reopened, and a "no" confirms nothing
+    expect(t.state).toBe("answered");
+    await run(s, seats(true));
+    t = await talk(s);
     expect(t.state).toBe("confirmed");
-    // after the ruling the raiser's "not settled" no longer reopens it
     expect(kinds(t).slice(-3)).toEqual(["managing-director:ruling",
       "operations-manager:confirm", "account-manager:confirm"]);
     expect(asked.filter((a) => a === "decide:account-manager"))
@@ -188,15 +190,5 @@ describe("team-queue: the raiser confirms the decision", () => {
     await open(s);
     expect((await talk(s)).state).toBe("confirmed");
   });
-  it("leaves a record from before the rule readable and not holding",
-    async () => {
-      const old = MarketingConsult.parse({ id: ID, client: CLIENT,
-        asker: "operations-manager", to: "account-manager",
-        askerTask: ID, consultTask: ID, n: 1, question: "q",
-        state: "answered", answer: "a", answeredAt: NOW(),
-        askedAt: NOW() });
-      const s = marketingMemoryStore();
-      await s.create(CLIENT, "consult", old);
-      expect(await marketingTalkHold(s, CLIENT)).toBeNull();
-    });
 });
+

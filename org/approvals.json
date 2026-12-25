@@ -6,8 +6,6 @@
         "managing director is final. consult = seats the approving seat may",
         "ask. The client approves its own steps; this file never names it."
       ],
-  "maxReturns": 2,
-  "maxConsults": 2,
   "escalation": {
     "creative-director": "managing-director",
     "account-manager": "managing-director",

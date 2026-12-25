@@ -25,6 +25,10 @@ export const MARKERS = [
   /\b(generateWith|seatJson|seatRepaired|seatAsk|askAgain|askSeat)\(/,
   /\b(askJudge|runSeat|askClaude)\(/,
   /\b(ask|judge|review|read)\(\{[^}]*\b(model|system|seat)\b/,
+  // the seat command is run, or the Google door is called: no import of a
+  // door above need show either
+  /['"`](?:[^'"`]*\/)?claude-seat\.mjs['"`]/,
+  /\b(geminiFetch|throughDoor)\(/,
   // a task is made for an agent, or a tool host is opened for one
   /\bcreate\([^,]+,\s*["']task["']/,
   /\bmakeTasks\(|forRun\(/,
@@ -69,8 +73,9 @@ function rowFaults(list, row, root) {
     if (words(row[k]) === '') out.push(`${row.id}: no ${k}`);
   }
   if (!words(list.gates?.[row.gate])) out.push(`${row.id}: no gate`);
-  // fewer than three rounds only where the client waits, and said why
-  if (row.rounds !== undefined && (![1, 2, 3].includes(row.rounds)
+  // fewer than three rounds only where the client waits, or none where
+  // the answer is a decision already made; either way the row says why
+  if (row.rounds !== undefined && (![0, 1, 2, 3].includes(row.rounds)
     || words(row.roundsWhy) === '')) out.push(`${row.id}: bad rounds`);
   if (!['app', 'tools'].includes(row.road)) out.push(`${row.id}: no road`);
   for (const f of row.sites ?? []) {

@@ -179,3 +179,33 @@ describe("a round back asks only for what changes", () => {
       ?.sentence).toMatch(/under 2\.5 s on a plain/);
   });
 });
+
+describe("the guideline talks across a stopped run", () => {
+  it("takes them up from the kept answers, asking nobody again",
+    async () => {
+      const root = floorRoot();
+      const good = JSON.stringify(goodDraft(studyOf(root).sites));
+      const partsDir = path.join(root, "parts");
+      const writer = () => writerOn(() => good);
+      const checker = () => checkerOn((_, k) => verdicts(k.prompt,
+        { "general-motion": "below what the files show" }));
+      const first = writer();
+      const stopped = await marketingFloorGuidelines({ root, partsDir,
+        // an unreadable ruling stops the run at the ruler
+        writer: first, checker: checker(), ruler: rulerOn(() =>
+          "none" as never) }).catch((e: unknown) => e);
+      expect(stopped).not.toMatchObject({ status: "accepted" });
+      const again = writer();
+      const c = checker();
+      const ruler = rulerOn();
+      const out = await marketingFloorGuidelines({ root, partsDir,
+        writer: again, checker: c, ruler });
+      expect(out.status).toBe("accepted");
+      expect(ruler.calls).toHaveLength(1);
+      // only what had not been answered is asked: the two confirmations
+      expect(again.calls).toHaveLength(1);
+      expect(c.calls).toHaveLength(1);
+      expect(out.talks.find((t) => t.id === "general-motion")!.state)
+        .toBe("confirmed");
+    });
+});

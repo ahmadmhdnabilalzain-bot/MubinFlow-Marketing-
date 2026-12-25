@@ -2,6 +2,7 @@
 // order): a FIXTURE client, invented, takes two orders in a row. Prints
 // the run; filed as docs/verification/client-memory.txt.
 //   node tools/client-memory-dry-run.mjs > docs/verification/client-memory.txt
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

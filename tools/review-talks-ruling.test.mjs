@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { judgeTalk, ruledStop } from './lib/judge-talk.mjs';
+import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
+
+test('a ruling to stop is not undone by judging again', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-ruling-'));
+  const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
+    role: 'creative-director', maker: 'film-editor', media: ['a.png'] };
+  const say = async (_agent, { task }) => (task.includes('proceed')
+    ? '{"proceed":false,"words":"It goes to our team."}' : 'I have it.');
+  const run = (returned) => mediaTalk({ a, returned, say,
+    text: `Judged.\nVerdict: ${returned ? 'returned' : 'pass'}` });
+  let got;
+  for (let i = 0; i < 6 && !got?.line.includes(" stopped"); i += 1) {
+    got = await run(true);
+  }
+  assert.match(reviewTalkFault(got.line), /stops the work/);
+  const after = await run(false);
+  assert.match(reviewTalkFault(after.line), /stops the work/);
+});
+
+test('no judged channel opens a new talk over a ruling to stop', async () => {
+  const talks = [];
+  const up = { rule: async () => 'stop: it goes to our team.',
+    have: async () => 'I have it.' };
+  const run = (settled) => judgeTalk(talks, { base: 'INT-r/module/x',
+    channel: 'module-review', opener: 'quality-reviewer',
+    answerer: 'web-developer', about: 'the module', answer: 'code', up,
+    remake: async () => {},
+    look: async () => ({ settled, words: settled ? 'passed' : 'faulted' }) });
+  assert.ok(ruledStop(await run(false)));
+  assert.ok(ruledStop(await run(true)));
+  assert.equal(talks.length, 1);
+});

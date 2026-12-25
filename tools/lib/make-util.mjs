@@ -2,6 +2,8 @@
 // first use, the printing of a refusal, the paths and the step's spec.
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { MARKETING_TALK_ROUNDS as ROUNDS }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 // the product store and runner load the packages' TypeScript: only
 // when a make or a signoff is really asked for
@@ -13,10 +15,10 @@ export const approveDoc = async (...a) => (await host()).approveDoc(...a);
 export const confirmWordOf = async (...a) => (await host()).confirmWordOf(...a);
 export const openMakeHost = async (...a) => (await host()).openMakeHost(...a);
 
-/** The most runs one `make` spends on a document: its maker, its
- * signer, and two returns (LEDGER 4kf, 4rd: after two, the seat above
- * signs; the final seat's own returns hold the document). */
-export const MAX_RUNS = 6;
+/** The most runs one `make` spends on a document: maker and signer for
+ * each round, and one pair more for the seat above (LEDGER 4kf, 4rd; the
+ * final seat's own returns hold the document). */
+export const MAX_RUNS = 2 * ROUNDS + 2;
 
 export const refuse = (list) => {
   for (const b of list) console.log(`REFUSED ${b}`);

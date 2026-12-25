@@ -77,6 +77,9 @@ export async function talks(r: Rig, channel: string) {
 
 export const hold = (r: Rig) => marketingTalkHold(r.ports.store, CLIENT);
 
+export const docOfB = async (r: Rig, v: number) =>
+  (await docOf(r, ART, v))!;
+
 export const statusOf = async (r: Rig, v: number) =>
   (await docOf(r, ART, v))!.record.envelope.status;
 

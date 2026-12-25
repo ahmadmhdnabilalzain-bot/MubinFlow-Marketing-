@@ -78,6 +78,9 @@ export function promptFor(m, problems = [], part = null) {
       + 'video; its times start at 0.\n' : '')
     + `The video lasts ${m.durationS} s, ${m.aspectRatio}. ${sound} Code `
     + `found ${m.cutCount} cuts at [${m.cutTimes.join(', ')}] s.\n`
+    + (m.analystAsks ? 'The analyst who asked for this asks you to look '
+      + `at this closely and answer in your breakdown: ${m.analystAsks}\n`
+      : '')
     + `Write at least ${floor} words in all (aim for `
     + `${Math.ceil(floor * 1.3)}, so a short count still clears it). `
     + 'Cover every moment: no stretch of more than 2 seconds may be '
@@ -274,9 +277,10 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
 /** Describes a video file and stores the note. A long one is described
  * in parts (motion-segments.mjs). Returns { note, asks, problems,
  * refused } where note is null when a part fell short after its asks
- * (nothing is stored then). */
+ * (nothing is stored then). `analystAsks` is the question of the seat
+ * that asked for the sheet, watching again. */
 export async function describeVideo(file, { usage, date, root, askFn,
-  voiceAsk, withVoice = true }) {
+  voiceAsk, withVoice = true, analystAsks }) {
   const measured = measureVideo(file);
   const mime = MIME_OF(file);
   if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
@@ -291,7 +295,7 @@ export async function describeVideo(file, { usage, date, root, askFn,
   for (const [i, seg] of segs.entries()) {
     const out = await describePart({ usage, mime, asked: askFn ?? ask,
       sent: segs.length === 1 ? bytesForGemini(file) : cutPart(file, seg),
-      facts: partFacts(measured, seg),
+      facts: { ...partFacts(measured, seg), analystAsks },
       part: segs.length === 1 ? null : { n: i + 1, of: segs.length } });
     asks += out.asks;
     refused.push(...out.refused);
