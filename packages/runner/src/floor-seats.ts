@@ -1,6 +1,7 @@
-// The two seats of the floor-guidelines step (LEDGER 4mj, 4mu): the
-// creative director's seat on Claude Sonnet 5.6 and the web developer's
-// on Claude Opus 5.6, each an agent that reads its packs and each
+// The seats of the floor-guidelines step (LEDGER 4mj, 4mu): the
+// creative director's seat on Claude Sonnet 5.6, the web developer's and
+// the ruling managing director's on Claude Opus 5.6, each an agent that
+// reads its packs and each
 // metered by the usage gateway under `job`. No Gemini sits here. The
 // checker may read the whole study, so its limits are wider than a
 // council seat's.
@@ -12,6 +13,7 @@ import {
   MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
   marketingFloorSeatsRefusal, marketingTestClock,
 } from "@payroll/marketing/marketing";
+import { marketingTalkRuler } from "@payroll/engine/marketing";
 import { marketingClaudeCouncilMember } from "./council-member";
 import { knowledgeMessage, knowledgeSystem } from "./door-session";
 
@@ -19,6 +21,8 @@ import { knowledgeMessage, knowledgeSystem } from "./door-session";
 // by the phase, not the seat: every member both writes and reviews
 const actionsOf = (phase: string) => /review|judge|score|vote|rank/
   .test(phase) ? ["judge:web-copy"] : ["web-copy"];
+
+type Agent = Parameters<typeof marketingClaudeCouncilMember>[0]["agent"];
 
 export type MarketingFloorSeatsConfig = { root: string;
   /** What one call of the writer may spend, USD. */
@@ -62,19 +66,24 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
   } };
 }
 
-/** The writer and the checker of the step. Throws when the pair is not
+/** The writer, the checker and the ruler of the step. Throws when the
+ * pair is not
  * allowed (a Gemini seat, the same model, a checker that is not Opus,
  * a cheap model). */
 export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
-  { writer: MarketingCouncilMember; checker: MarketingCouncilMember } {
-  const seat = (id: string, agent: "creative-director" | "web-developer",
-    model: string, usd: number) => marketingClaudeCouncilMember({ id,
+  { writer: MarketingCouncilMember; checker: MarketingCouncilMember;
+    ruler: MarketingCouncilMember } {
+  const seat = (id: string, agent: Agent, model: string,
+    usd: number) => marketingClaudeCouncilMember({ id,
     agent, model, root: c.root, client: "mubinflow-floor",
     clock: marketingTestClock().port, ids: () => randomUUID(),
     maxTurns: 60, maxCostUsd: usd, maxSeconds: 900 });
   const writer = seat("claude-creative-director", "creative-director",
     MARKETING_FLOOR_WRITER_MODEL, c.writerCallUsd);
   const checker = seat("claude-web-developer", "web-developer",
+    MARKETING_FLOOR_CHECKER_MODEL, c.checkerCallUsd);
+  const above = marketingTalkRuler("web-developer", "creative-director");
+  const ruler = seat(`claude-${above}`, above,
     MARKETING_FLOOR_CHECKER_MODEL, c.checkerCallUsd);
   const bad = marketingFloorSeatsRefusal(writer, checker);
   if (bad !== null) throw new Error(`floor seats: ${bad}`);
@@ -83,5 +92,7 @@ export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
     estimateUsd: c.writerCallUsd }),
   checker: marketingMeteredSeat(checker, { job,
     step: "floor-check", role: "web-developer", service: "website",
-    estimateUsd: c.checkerCallUsd }) };
+    estimateUsd: c.checkerCallUsd }),
+  ruler: marketingMeteredSeat(ruler, { job, step: "floor-rule",
+    role: above, service: "website", estimateUsd: c.checkerCallUsd }) };
 }

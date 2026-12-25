@@ -186,7 +186,8 @@ export async function resent(ask, task) {
 async function callDoor(c, ctx, role, step, task, model) {
   const t0 = Date.now();
   const ask = (t) => withUsage({ job: ctx.job, step: `${step}-${c.id}`,
-    role, service: ctx.service, root: ctx.root }, () => claudeAsk({ model,
+    role, service: ctx.service, root: ctx.root }, () => claudeAsk({
+      work: 'pool-exam', model,
     system: SYSTEM(role), task: t, step: step === "review" ? "review"
       : c.step }));
   const a = await resent(ask, task);

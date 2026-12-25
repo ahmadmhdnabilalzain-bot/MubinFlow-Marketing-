@@ -17,12 +17,15 @@ import {
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
+import {
+  marketingFloorTalk, marketingFloorTalkId, type MarketingJudgeTalkDeps,
+} from "./talks-n-judge";
 import { marketingStandardsFor } from "./standards";
 import {
   marketingLiveJudge, type MarketingLiveInput, type MarketingLiveResult,
 } from "./floor-live-judge";
 
-export type MarketingVisualJudgeDeps = {
+export type MarketingVisualJudgeDeps = MarketingJudgeTalkDeps & {
   /** The judge seat: one call, metered by the caller. */
   judge: (i: { task: string; files: MarketingFloorFile[] }) =>
     Promise<{ text: string; costUsd: number; model: string }>;
@@ -46,6 +49,8 @@ export type MarketingVisualJudgeInput = {
   cd?: MarketingCdVerdict;
   /** The order holds Arabic; without it that aspect is not scored. */
   arabic?: boolean;
+  /** The agent who made ours; a page's is the web developer. */
+  maker?: string;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -193,7 +198,8 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
     model: model || live.model, live, notSeen: st.notSeen });
 }
 
-function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
+async function finish(d: MarketingVisualJudgeDeps,
+  i: MarketingVisualJudgeInput,
   r: { ids: string[]; refs: Map<string, { scores: MarketingFloorScores;
     originality: number | null; extra: Row }>; ours: Row;
   oursOr: number | null; extras: string[]; cost: number; model: string;
@@ -214,6 +220,14 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
     && r.notSeen.length === 0 && references.length > 0
     && r.live.gaps.length === 0
     && marketingCdGateProblems({ kind: i.kind, at, cd: i.cd }).length === 0;
+  const falls = [...c.falls.map((f) =>
+    `${f.criterion} ${f.ours} under ${f.floor}`),
+  ...aspectFalls.map((f) => `${f.aspect} falls short`)];
+  const talk = await marketingFloorTalk(d, {
+    id: marketingFloorTalkId("visual", i.kind, i.subject), version: i.version,
+    maker: i.maker ?? (i.kind === "page" ? "web-developer"
+      : "graphic-designer"), at,
+    open: pass ? null : falls.length ? falls.join("; ") : undefined });
   return MarketingVisualVerdict.parse({ kind: i.kind, subject: i.subject,
     version: i.version, judge: r.model, costUsd: r.cost, references,
     notSeen: r.notSeen, ours: mine, oursOriginality: r.oursOr, ...c,
@@ -222,5 +236,5 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
     liveGaps: r.live.gaps, liveExcused: r.live.excused,
     ...(i.cd ? { cd: i.cd } : {}),
     notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),
-    outcome: pass ? "pass" : "fail", at });
+    outcome: pass ? "pass" : "fail", at, ...(talk ? { talk } : {}) });
 }

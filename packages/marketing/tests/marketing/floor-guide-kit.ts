@@ -86,7 +86,9 @@ export function seat(vendor: string, model: string,
     async ask(a: MarketingCouncilAsk) {
       const c = { phase: a.phase, system: a.system, prompt: a.prompt };
       calls.push(c);
-      const r = say(calls.length - 1, c);
+      // a scripted seat confirms a ruling the way a model must
+      const r = c.prompt.startsWith("RULINGS:") ? haveAll(c.prompt)
+        : say(calls.length - 1, c);
       if (r instanceof Error) throw r;
       return { text: r, costUsd };
     } };
@@ -96,6 +98,19 @@ export const writerOn = (say: Parameters<typeof seat>[2]) =>
   seat("anthropic", WRITER_MODEL, say);
 export const checkerOn = (say: Parameters<typeof seat>[2]) =>
   seat("anthropic", CHECKER_MODEL, say);
+
+/** The ids a talk's cases or rulings name. */
+export const talkIds = (prompt: string): string[] => (JSON.parse(
+  /^(?:TALKS|RULINGS):\n(.*)\n/.exec(prompt)?.[1] ?? "[]") as
+  { id: string }[]).map((t) => t.id);
+/** A seat's confirmation that it has each ruling. */
+export const haveAll = (prompt: string): string =>
+  JSON.stringify({ have: talkIds(prompt) });
+/** The managing director: keeps, or drops when `keep` says so. */
+export const rulerOn = (keep: (id: string) => boolean = () => true) =>
+  seat("anthropic", CHECKER_MODEL, (_n, c) => JSON.stringify({ rulings:
+    talkIds(c.prompt).map((id) => ({ id, keep: keep(id), why: "as shown" }))
+  }));
 
 /** Verdicts for every id in the guidelines the prompt carries: all ok,
  * except those named in `refuse` (id to reason). */

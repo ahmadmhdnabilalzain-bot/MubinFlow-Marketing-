@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { marketingResumedTodo } from "../../../src/marketing";
-import { CLIENT, m2aRig, runFor } from "./m2a-kit";
+import { CLIENT, m2aRig, runFor, storeDoc } from "./m2a-kit";
 
 type Rig = Awaited<ReturnType<typeof m2aRig>>;
 type Ans = { ok: boolean; message: string; output?: any };
@@ -196,7 +196,8 @@ describe("consult: through the orchestrator", () => {
       const ran = w.ok ? w.walk.ran : [];
       const consulted = ran.filter((x) => x.artifact === "consult");
       expect(consulted.length).toBe(1);
-      const rec = await r.ports.store.list(CLIENT, "consult");
+      const rec = await r.ports.store.list(CLIENT, "consult",
+        (c) => c.channel !== "hand-over");
       expect(rec.ok && rec.records.map((x) => x.record.state))
         .toEqual(["answered"]);
       const mine = rec.ok ? rec.records[0]!.record.askerTask : "";

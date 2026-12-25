@@ -18,6 +18,7 @@ import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
 import { marketingConsultTodo, marketingTaskId } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
+import { marketingMeetingSettle } from "./talks-c";
 import { marketingTalkShowMany } from "./toolhost-talk-view";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -183,10 +184,10 @@ async function logMove(env: MarketingToolEnv, id: string,
 
 type Rule = (t: MarketingTalk) => MarketingTalkMove;
 
-/** The task is closed by this move when it was made for this talk; a
- * task asked in another talk goes on to its own answer. */
+/** A talk's own task is closed by this move, unless another talk on
+ * it still waits for its agent (`marketingTalkFollow` looks). */
 const madeFor = (task: MarketingTask, ids: readonly string[]) =>
-  (task.artifact === "consult" && ids.includes(task.key ?? ""))
+  task.artifact === "consult"
   || (task.artifact === "escalation" && ids.includes(task.id));
 
 /** One move on one record: apply the rule, make the next tasks. */
@@ -196,13 +197,25 @@ async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
   const { run } = env;
   const c = await tx.get(run.client, "consult", id);
   if (!c.ok) return marketingRefuse("no-such-document", "no such talk");
-  const m = rule(c.record);
+  const r = c.record;
+  // a receiver confirms a hand-over from whichever task of its own
+  const handed = r.channel === "hand-over" && r.asker === run.agent;
+  // tasks running side by side may each be handed the same version
+  if (handed && r.state === "confirmed") {
+    return marketingOk({ talk: r.id, state: r.state, asker: r.asker });
+  }
+  const m = rule(r);
   if (!m.ok) return marketingRefuse("already-decided", `${m.why} (already)`);
-  const next = { ...m.talk, ...more };
+  // asked back: the receiver's task it asked from waits for the answer
+  const next = { ...m.talk, ...more, ...(handed && m.talk.state === "open"
+    ? { askerTask: run.task.id } : {}) };
   const bad = await marketingTalkFollow(tx, next, c.version, { now,
     period: run.task.period,
     ...(madeFor(run.task, ids) ? { moved: run.task.id } : {}) });
-  return bad ?? marketingOk({ talk: next.id, state: next.state,
+  const settled = bad === null && next.channel === "meeting-decisions"
+    && next.state === "confirmed"
+    ? await marketingMeetingSettle(tx, next, now) : null;
+  return bad ?? settled ?? marketingOk({ talk: next.id, state: next.state,
     asker: next.asker });
 }
 
@@ -218,7 +231,8 @@ const notYours = () => marketingRefuse("not-your-task",
 
 /** Whether this task is where `run`'s agent moves this talk. */
 const here = (env: MarketingToolEnv, r: MarketingTalk) =>
-  r.asker === env.run.agent ? r.askerTask === env.run.task.id
+  r.asker === env.run.agent
+    ? r.channel === "hand-over" || r.askerTask === env.run.task.id
     : (r.to === env.run.agent || r.ruler === env.run.agent)
       && r.consultTask === env.run.task.id;
 

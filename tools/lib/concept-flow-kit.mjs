@@ -59,7 +59,7 @@ export function prepare(name = 'one') {
     after.brand.colours.push({ hex: '10151C', from: 'current-site' });
     after.records.push({ artifact: 'council-record', role:
       'creative-director', kind: 'make', model: 'x', round: 1, files: [],
-    findings: 0, points: [], returns: 0, decidedBy: null, done: true,
+    findings: 0, points: [], talks: [], returns: 0, decidedBy: null, done: true,
     started: '2026-12-18T10:00:00+04:00', finished:
       '2026-12-18T10:01:00+04:00', costUsd: 1, orderFileVersion: 1 });
     after.amendments = [{ date: '2026-12-18', by: 'Client', said: 'Keep '

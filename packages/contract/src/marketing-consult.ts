@@ -74,7 +74,10 @@ export type MarketingTalkReadInput = z.infer<typeof MarketingTalkReadInput>;
 /** The channels on which the app holds talks between agents. */
 export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "hand-over", "review-point", "override", "return",
-  "meeting-decisions", "meeting-action"] as const;
+  "meeting-decisions", "meeting-action", "council", "floor-guide",
+  "team-queue", "intake-review", "floor-judge", "arabic-approve",
+  "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
+  "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
 /** After this many answers not confirmed, the talk goes up. */
 export const MARKETING_TALK_ROUNDS = 3;
@@ -89,8 +92,7 @@ export type MarketingTalkTurn = z.infer<typeof Turn>;
 
 /** The record of a talk between two agents, from the question to the
  * opener's confirmation. `asker` opened it; only the asker confirms.
- * A record without `turns` is from before: it blocks nothing. Key: its
- * id. */
+ * Key: its id. */
 export const MarketingConsult = z.strictObject({
   id: boundedText(1, 120, "id"),
   client: MarketingClientId,
@@ -111,8 +113,8 @@ export const MarketingConsult = z.strictObject({
   /** The job the colleague's task is booked under, as text. */
   jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered", "confirmed"]),
-  channel: z.enum(MARKETING_TALK_CHANNELS).optional(),
-  turns: z.array(Turn).optional(),
+  channel: z.enum(MARKETING_TALK_CHANNELS),
+  turns: z.array(Turn),
   /** The job of the task that opened it; a talk without one holds
    * every order of the client. */
   jobNumber: text(1, 70).optional(),
@@ -126,7 +128,7 @@ export const MarketingConsult = z.strictObject({
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;
   // a talk reopened by the opener keeps the answer it did not take
-  if (done ? !has : has && c.turns === undefined) {
+  if (done && !has) {
     ctx.addIssue({ code: "custom", path: ["answer"],
       message: "an answered talk holds its answer and its time" });
   }

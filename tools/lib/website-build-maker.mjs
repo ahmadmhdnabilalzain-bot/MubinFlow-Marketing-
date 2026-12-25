@@ -302,6 +302,7 @@ export function buildMaker(deps = {}) {
       ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => paid.ask(deps.shaderAsk ?? claudeAsk, { same: true })({
+      work: 'website-build',
       step: 'draft', model: deps.shaderModel ?? 'claude-sonnet-5-6',
       task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
@@ -414,7 +415,7 @@ export function buildMaker(deps = {}) {
         runtimeGzip: built.runtime.gzip, hash: built.runtime.hash } } : {}),
       files: [path.relative(process.cwd(), path.join(final, 'index.html'))],
       findings: 0,
-      points: [], returns: 0, decidedBy: null, done: true,
+      points: [], talks: [], returns: 0, decidedBy: null, done: true,
       started: uae(started), finished: uae(Date.now()),
       costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }],

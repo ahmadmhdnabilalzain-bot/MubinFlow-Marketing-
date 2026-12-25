@@ -1,0 +1,53 @@
+// Runs the real functions of the site-return channel: the writer's
+// answers, then the reviewer's own act on the stored document.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { answerReturns, closeReturns } from '../lib/site-return-talk.mjs';
+import { siteTalkProblems } from '../lib/site-talk.mjs';
+
+const artifact = 'website-copy';
+const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
+  state: 'open', version: 1, text: 'The first line reads as translated.' };
+const signed = (state) => ({ version: 2, status: 'signed-off', reviews: [],
+  ledger: [{ ...point, state, ...(state === 'fixed'
+    ? { closedIn: 2 } : {}) }] });
+
+const verdicts = (task, settled) => ({ verdicts: JSON.parse(task)
+  .map(({ id }) => ({ id, settled,
+    words: settled ? 'I accept it.' : 'It still reads as translated.' })) });
+
+/** A stand-in seat; `read` answers the reviewer's one call. */
+const seat = (read) => async ({ step, task }) => {
+  if (step === 'talk-returns') return JSON.stringify(read(task));
+  if (step === 'talk-answer') {
+    return JSON.stringify({ done: 'The line now reads as written.' });
+  }
+  return JSON.stringify({ words: 'Keep the line as the writer has it.' });
+};
+
+/** The writer answered version 2; the reviewer has not looked yet. */
+async function answered(read) {
+  const ctx = { order: {}, seat: seat(read),
+    cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-ret-')) };
+  await answerReturns(ctx, {}, { artifact, version: 2, points: [point],
+    done: { g1: 'The first line is written anew.' } });
+  return ctx;
+}
+
+export default async function probe() {
+  const good = await answered();
+  const block = siteTalkProblems(good.order, artifact);
+  await closeReturns(good, {}, artifact, signed('fixed'));
+  const lost = await answered(() => {
+    throw new Error('the reviewer run failed');
+  });
+  await assert.rejects(closeReturns(lost, {}, artifact, signed('recorded')),
+    /run failed/);
+  assert.equal(lost.order.talks[0].state, 'answered');
+  const never = await answered((task) => verdicts(task, false));
+  await closeReturns(never, {}, artifact, signed('recorded'));
+  return { block, confirmed: good.order.talks[0],
+    third: never.order.talks[0] };
+}

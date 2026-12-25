@@ -98,10 +98,16 @@ test(`after ${REPAIRS} repairs it tells once and pays no more`, async () => {
   assert.equal(r.told, true);
   assert.match(r.message, /after 2 repairs: the headline differs/);
   assert.equal(told.length, REPAIRS);
-  assert.equal(asked.length, REPAIRS + 1);
+  const compared = () => asked.filter((q) => q.step === 'review').length;
+  assert.equal(compared(), REPAIRS + 1);
+  // three rounds without a match: the manager above rules, both have it
+  const [talk] = read(w.file).talks;
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.turns.filter((t) => t.kind === 'ruling').length, 1);
+  assert.equal(asked.length, REPAIRS + 4);
   const again = await run(w, deps, builder(w, told));
   assert.equal(again.ok, false);
-  assert.equal(asked.length, REPAIRS + 1);
+  assert.equal(asked.length, REPAIRS + 4);
   assert.equal(told.length, REPAIRS);
 });
 

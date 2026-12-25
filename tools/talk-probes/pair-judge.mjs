@@ -1,0 +1,42 @@
+// Runs the real pair judge and its talk for the pair-judge channel.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { marketingFloorCompare } from
+  '../../packages/contract/src/marketing-floor-verdict.ts';
+import { logoPairJudge } from '../lib/logo-pair.mjs';
+import { pairTalk } from '../lib/pair-talk.mjs';
+import { talkProblems } from '../lib/talks.mjs';
+import { ends, read, temp, upWords } from './version-kit.mjs';
+
+const still = [{ name: 'a.png', bytes: new Uint8Array([1]) }];
+const side = (n) => ({ type: n, colour: n, layout: n, imagery: n,
+  originality: n, reason: 'seen' });
+
+async function run(ours) {
+  const t = ends();
+  const file = path.join(temp(t, 'pair-'), 'row.json');
+  fs.writeFileSync(file, '{}');
+  for (const [i, n] of ours.entries()) {
+    const d = { shuffle: (x) => x, now: () => 'now',
+      compare: marketingFloorCompare, judge: async () => ({ costUsd: 0,
+        model: 'm', text: JSON.stringify({ A: side(n), B: side(7),
+          verdict: 'seen' }) }) };
+    const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
+      rival: { id: 'r' }, ours: still, theirs: still });
+    await pairTalk(file, v, { maker: 'logo-designer',
+      say: async (who, c) => upWords(c.task) });
+  }
+  const { talks } = read(file);
+  t.done();
+  return talks;
+}
+
+export default async function probe() {
+  const open = await run([4]);
+  const good = await run([4, 9]);
+  assert.equal(good.length, 1);
+  const never = await run([4, 4, 4, 4]);
+  assert.equal(never.length, 1);
+  return { block: talkProblems(open), confirmed: good[0], third: never[0] };
+}

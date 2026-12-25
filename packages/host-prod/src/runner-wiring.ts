@@ -104,15 +104,12 @@ Promise<RunnerWiring["social"]> {
 }
 
 /** The rules of the search order's approval, from org/approvals.json:
- * the matter's seat, who it is escalated to, and the returns allowed. */
+ * the matter's senior seat. */
 export function searchRules(root = REPO) {
   const a = JSON.parse(fs.readFileSync(path.join(root,
-    "org/approvals.json"), "utf8")) as { maxReturns: number;
-    escalation: Record<string, string>;
+    "org/approvals.json"), "utf8")) as {
     matters: Record<string, { seat: string }> };
-  const seat = a.matters["performance"]!.seat;
-  return { seat, escalateTo: a.escalation[seat]!,
-    maxReturns: a.maxReturns };
+  return { seat: a.matters["performance"]!.seat };
 }
 
 /** The search orders of a client not yet whole, each with the moment

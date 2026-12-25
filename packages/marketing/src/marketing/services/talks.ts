@@ -67,7 +67,7 @@ async function park(store: MarketingStore, task: MarketingTask):
 }
 
 const ruledYet = (t: MarketingTalk) =>
-  (t.turns ?? []).some((x) => x.kind === "ruling");
+  t.turns.some((x) => x.kind === "ruling");
 
 /** The talks not confirmed that hold this order, as a sentence that
  * refuses delivery, or null. A talk that tells no order holds every
@@ -156,6 +156,11 @@ async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
   if (!m.ok || !["consult", "escalation"].includes(m.record.artifact)) {
     return true;
   }
+  // one task may carry several talks: it ends with the last of them
+  const others = await tx.list(t.client, "consult", (c) => c.id !== t.id
+    && (c.askerTask === moved || c.consultTask === moved)
+    && marketingTalkWaits(c).includes(m.record.agent));
+  if (!others.ok || others.records.length > 0) return others.ok;
   // it may answer while a talk of its own is still out
   const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
     = m.record;

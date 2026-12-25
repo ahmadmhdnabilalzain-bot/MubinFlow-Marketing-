@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { choiceProblems, chooseViews, SEATS } from './screen-choice.mjs';
+import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
@@ -54,15 +55,20 @@ function doesOf(order, name) {
   return `is described in the signed brief as ${JSON.stringify(it)}`;
 }
 
-const askOn = (order, job) => ({ seat, task, files }) => {
-  const role = SEATS[seat];
+const askOn = (order, job) => ({ seat, task, files, role: by, system }) => {
+  // a talk's call names its own seat and instructions
+  const role = by ?? SEATS[seat];
   const { models } = json(new URL('../../org/runtime.json', import.meta.url));
   return withUsage({ job, step: 'screen-choice', service: 'website', role,
     root: process.env.MF_JOBS_ROOT, spend: order.spend }, () => claudeAsk({
-    model: models[role], system: SYSTEM, task, files,
+    model: models[role], system: system ?? SYSTEM, task, files,
     step: seat === 'check' ? 'review' : 'screen-choice',
     actions: ['website-guide', 'app-screen'], actionText: SYSTEM }));
 };
+
+const hashOfScreens = (screens) => crypto.createHash('sha256')
+  .update(screens.map((s) => `${s.id}:${sha(s.file)}`).join()).digest('hex')
+  .slice(0, 16);
 
 const rel = (f) => path.relative(process.cwd(), path.resolve(f));
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f))
@@ -84,29 +90,40 @@ export async function screenChoiceCommand(orderFile, opts, io) {
   if (opts.preflight) {
     for (const p of products) console.log(`  ${p.name}: ${p.screens.length} `
       + `screens (${p.screens.map((s) => s.id).join(', ')})`);
-    console.log(`ESTIMATE screen-choice: ${products.length * 3} calls, at `
-      + `worst ${products.length * 6}`);
+    console.log(`ESTIMATE screen-choice: ${products.length * 4} calls, at `
+      + `worst ${products.length * 18}`);
     return undefined;
   }
   const ask = io.ask ?? askOn(order, opts['job-number']);
   // a choice that stands, on unchanged files, is not bought again
   const had = (choiceOf(orderFile)?.products ?? []).filter((r) => r.files
-    ?.length && r.files.every((f) => fs.existsSync(f.file)
-    && sha(f.file) === f.sha256));
+    ?.length && !talkProblems(r.talks).length
+    && r.files.every((f) => fs.existsSync(f.file)
+      && sha(f.file) === f.sha256));
   const out = { at: new Date().toISOString(), products: [] };
   const save = (rows) => fs.writeFileSync(recordFile(orderFile),
     `${JSON.stringify({ ...out, products: rows }, null, 2)}\n`);
+  // a product a failed run left, on the same screens, goes on
+  const before = choiceOf(orderFile)?.products ?? [];
+  const others = (name) => before.filter((r) => r.product !== name
+    && !out.products.some((o) => o.product === r.product));
   // one product at a time: the next reads what the first cached
   for (const p of products) {
     const kept = had.find((r) => r.product === p.name);
     if (kept) { out.products.push(kept); continue; }
+    const on = hashOfScreens(p.screens);
+    const left = before.find((r) => r.product === p.name && r.on === on);
+    const held = { rounds: left?.rounds, talks: left?.talks };
+    held.save = () => save([...out.products, ...others(p.name),
+      { product: p.name, on, views: [], rounds: held.rounds,
+        talks: held.talks }]);
     const got = await chooseViews({ name: p.name, does: doesOf(order, p.name),
       screens: p.screens.map((s) => ({ ...s,
-        bytes: fs.readFileSync(s.file) })) }, { ask });
+        bytes: fs.readFileSync(s.file) })) }, { ask, held });
     const files = got.views.map((id) => p.screens.find((s) => s.id === id))
       .map((s) => ({ id: s.id, file: rel(s.file), narrow: rel(s.narrow),
         sha256: sha(s.file) }));
-    out.products.push({ ...got, files });
+    out.products.push({ ...got, on, files });
     save([...out.products, ...had.filter((r) => !out.products
       .some((o) => o.product === r.product))]);
     console.log(`  ${p.name}: ${got.views.join(', ') || 'HELD'}`);

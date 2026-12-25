@@ -10,7 +10,7 @@ import type { MarketingFloorDraft } from "@payroll/contract";
 import { marketingFloorGuidelines } from "../../src/marketing";
 import { floorPrune } from "../../src/marketing/services/floor-guide-prune";
 import {
-  checkerOn, floorRoot, goodDraft, studyOf, verdicts, writerOn,
+  checkerOn, floorRoot, goodDraft, studyOf, verdicts, writerOn, rulerOn,
 } from "./floor-guide-kit";
 
 /** Verdicts item by item: `bad` maps `guideline@site` to the reason. */
@@ -41,7 +41,8 @@ describe("a site that does not back a guideline is pruned", () => {
       const w = writerOn(() => JSON.stringify(d));
       const c = checkerOn((_, k) => byItem(k.prompt, {
         [`general-speed@${speed[1]}`]: "its study did not measure this" }));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: c, now: NOW });
       expect(out.status).toBe("accepted");
       expect(w.calls).toHaveLength(1);
@@ -70,7 +71,8 @@ describe("a site that does not back a guideline is pruned", () => {
         first = false;
         return byItem(k.prompt, bad);
       });
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: c, now: NOW });
       expect(out.status).toBe("accepted");
       expect(w.calls).toHaveLength(2);
@@ -91,8 +93,9 @@ describe("a site that does not back a guideline is pruned", () => {
         [`general-speed@${speed[0]}`]:
           "asks for less than the study shows: it measured 1.9 s" }));
       const out = await marketingFloorGuidelines({ root, writer: w,
-        checker: c, now: NOW });
+        ruler: rulerOn(() => false), checker: c, now: NOW });
       expect(out.status).toBe("held");
+      // four drafts, then the writer's confirmation of the ruling
       expect(w.calls).toHaveLength(5);
       expect(out.rounds[0]!.dropped).toEqual([]);
       expect(out.rounds[0]!.refused.map((v) => v.why).join())
@@ -101,7 +104,8 @@ describe("a site that does not back a guideline is pruned", () => {
   it("records what was dropped for every round of a run", async () => {
     const root = floorRoot();
     const { d, speed } = threeSites(root);
-    const out = await marketingFloorGuidelines({ root, now: NOW,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, now: NOW,
       writer: writerOn(() => JSON.stringify(d)),
       checker: checkerOn((_, k) => byItem(k.prompt, {
         [`general-speed@${speed[2]}`]: "not measured" })) });
@@ -116,6 +120,7 @@ describe("a site that does not back a guideline is pruned", () => {
       const bad = { [`general-speed@${speed[1]}`]: "not measured" };
       const go = (w: ReturnType<typeof writerOn>,
         c: ReturnType<typeof checkerOn>) => marketingFloorGuidelines({
+          ruler: rulerOn(),
         root, writer: w, checker: c, partsDir: parts, now: NOW });
       const first = await go(writerOn(() => JSON.stringify(d)),
         checkerOn((_, k) => byItem(k.prompt, bad)));
@@ -136,7 +141,7 @@ describe("a draft that fails a gate is not a round back", () => {
     d.general.find((g) => g.id === "general-speed")!.sites.push("no.example");
     return d;
   };
-  it("fixes a made-up site without using one of the four rounds",
+  it("fixes a made-up site without using one of the rounds",
     async () => {
       const root = floorRoot();
       const full = goodDraft(studyOf(root).sites);
@@ -146,16 +151,18 @@ describe("a draft that fails a gate is not a round back", () => {
       const c = checkerOn((_, k) => verdicts(k.prompt,
         { "general-motion": "asks for less than the study shows" }));
       const out = await marketingFloorGuidelines({ root, writer: w,
-        checker: c, now: NOW });
+        ruler: rulerOn(() => false), checker: c, now: NOW });
       expect(out.status).toBe("held");
       expect(out.rounds[0]!.checked).toBe(false);
+      // the made-up draft, four judged drafts and one confirmation
       expect(w.calls).toHaveLength(6);
-      expect(out.rounds.filter((r) => r.checked)).toHaveLength(5);
+      expect(out.rounds.filter((r) => r.checked)).toHaveLength(4);
     });
   it("holds a writer whose drafts keep failing the gates", async () => {
     const root = floorRoot();
     const w = writerOn(() => JSON.stringify(stray(root)));
-    const out = await marketingFloorGuidelines({ root, writer: w,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: w,
       checker: checkerOn(() => "{}") });
     expect(out.status).toBe("held");
     expect(w.calls).toHaveLength(3);
@@ -165,40 +172,38 @@ describe("a draft that fails a gate is not a round back", () => {
   });
 });
 
-describe("a guideline still refused after the last round back", () => {
+describe("a guideline still refused after the third revision", () => {
   const spare = (root: string) => {
     const d = goodDraft(studyOf(root).sites);
     d.general.push({ ...d.general.find((g) => g.id === "general-speed")!,
       id: "general-speed-spare" });
     return d;
   };
-  it("is dropped when every point and sector stays covered", async () => {
-    const root = floorRoot();
-    const w = writerOn(() => JSON.stringify(spare(root)));
-    const c = checkerOn((_, k) => verdicts(k.prompt, {
-      "general-speed-spare": "asks for less than the study shows" }));
-    const out = await marketingFloorGuidelines({ root, writer: w,
-      checker: c, now: NOW });
+  const run = async (draft: (root: string) => unknown, id: string,
+    root = floorRoot()) => {
+    const d = JSON.stringify(draft(root));
+    const w = writerOn(() => d);
+    const c = checkerOn((_, k) => verdicts(k.prompt,
+      { [id]: "asks for less than the study shows" }));
+    return marketingFloorGuidelines({ root, writer: w, checker: c,
+      now: NOW, ruler: rulerOn(() => false) });
+  };
+  it("is dropped on the ruling, confirmed by both seats", async () => {
+    const out = await run(spare, "general-speed-spare");
     expect(out.status).toBe("accepted");
     if (out.status !== "accepted") return;
-    expect(out.guidelines.rounds).toBe(4);
+    expect(out.guidelines.rounds).toBe(3);
+    expect(out.guidelines.general).toHaveLength(10);
     expect(out.guidelines.general.some((g) =>
       g.id === "general-speed-spare")).toBe(false);
-    expect(out.guidelines.general).toHaveLength(10);
-    expect(out.rounds.at(-1)!.droppedAtEnd).toEqual([{
-      guideline: "general-speed-spare",
-      why: expect.stringContaining("asks for less") }]);
+    expect(out.talks.map((t) => t.state)).toEqual(["confirmed"]);
   });
-  it("holds the run when the drop would uncover a point", async () => {
-    const root = floorRoot();
-    const d = goodDraft(studyOf(root).sites);
-    const out = await marketingFloorGuidelines({ root, now: NOW,
-      writer: writerOn(() => JSON.stringify(d)),
-      checker: checkerOn((_, k) => verdicts(k.prompt,
-        { "general-motion": "asks for less than the study shows" })) });
+  it("holds the run when the ruling would uncover a point", async () => {
+    const out = await run((r) => goodDraft(studyOf(r).sites),
+      "general-motion");
     expect(out.status).toBe("held");
     if (out.status === "held") {
-      expect(out.why).toMatch(/leaves: point motion: no general/);
+      expect(out.why).toMatch(/rulings leave: point motion: no general/);
     }
   });
 });

@@ -20,6 +20,9 @@ const script = (plan, seen = []) => async (i) => {
 };
 const v = (verdict, extra = {}) => ({ verdict, reasons: [verdict], ...extra });
 const st = (stance) => ({ stance, reasons: [stance] });
+const took = () => ({ settled: true, words: 'I take the decision.' });
+const words = () => ({ words: 'This is what I did.' });
+const open = (talks) => talks.filter((t) => t.state !== 'confirmed');
 
 test('4rd: a seat sends it back with reasons, then approves', async () => {
   const sent = [];
@@ -58,8 +61,10 @@ test('4rd: a consult of a seat outside the matter is refused', async () => {
 
 test('4rd: a disagreement escalates to the next senior seat', async () => {
   const seen = [];
-  const r = await approve({ artifact: A, matrix, agents,
+  const talks = [];
+  const r = await approve({ artifact: A, matrix, agents, talks,
     ask: script({
+      'confirm:creative-director': [took()],
       'review:creative-director': [
         v('consult', { consult: { seat: 'copywriter', question: 'ok?' } }),
         v('approve')],
@@ -72,13 +77,16 @@ test('4rd: a disagreement escalates to the next senior seat', async () => {
   const up = r.records.find((x) => x.kind === 'escalation');
   assert.equal(up.to, 'managing-director');
   assert.match(up.reasons[0], /disagreement with copywriter/);
-  assert.equal(seen.at(-1), 'review:managing-director');
+  assert.equal(seen.at(-2), 'review:managing-director');
+  assert.equal(seen.at(-1), 'confirm:creative-director');
+  assert.deepEqual(open(talks), []);
 });
 
 test('4rd: doubt escalates; two returns escalate', async () => {
   const d = await approve({ artifact: A, matrix, agents, ask: script({
     'review:creative-director': [v('doubt')],
-    'review:managing-director': [v('approve')] }) });
+    'review:managing-director': [v('approve')],
+    'confirm:creative-director': [took()] }) });
   assert.equal(d.by, 'managing-director');
   const t = await approve({ artifact: A, matrix, agents, ask: script({
     'review:creative-director': [v('return'), v('return')],
@@ -90,12 +98,19 @@ test('4rd: doubt escalates; two returns escalate', async () => {
 });
 
 test('4rd: the final seat decides; two returns hold it', async () => {
+  const talks = [];
   const r = await approve({ artifact: 'budget-allocation', matrix, agents,
-    ask: script({ 'review:managing-director': [v('doubt'), v('return'),
-      v('return')] }) });
+    talks, ask: script({ 'review:managing-director': [v('doubt'),
+      v('return'), v('return'), v('return')],
+    'answer:performance-lead': [words()],
+    'rule:managing-director': [words()],
+    'have:managing-director': [words()],
+    'have:performance-lead': [words()] }) });
   assert.equal(r.status, 'held');
   assert.equal(r.by, 'managing-director');
   assert.ok(r.records.every((x) => agents.includes(x.decidedBy)));
+  assert.deepEqual(open(talks), []);
+  assert.ok(talks[0].turns.some((t) => t.kind === 'ruling'));
 });
 
 test('4rd: an unknown verdict or stance is refused', async () => {

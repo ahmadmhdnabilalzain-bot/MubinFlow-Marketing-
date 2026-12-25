@@ -1,0 +1,34 @@
+// Runs the real seat door (claudeAsk) for the open-talk channel.
+import assert from 'node:assert/strict';
+import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
+import { folderTalkProblems } from '../lib/talk-gate.mjs';
+
+const ASK = JSON.stringify({ ask: { to: 'web-developer',
+  question: 'How long may the hero line be on a phone?' } });
+
+/** The copywriter asks once; `settled` says how it takes the answer. */
+const seats = (settled) => (c) => {
+  if (c.agent === 'web-developer') return 'Forty characters.';
+  if (c.agent !== 'copywriter') return 'Keep it to forty characters.';
+  if (c.task.includes('was ruled on')) return 'I have it: forty at most.';
+  if (!c.task.includes('## Your talks')) return ASK;
+  if (c.task.includes('has answered') && !c.task.includes('(confirmed)')) {
+    return settled ? 'SETTLED: I keep it under forty.\nBuilt for Ajman.'
+      : ASK;
+  }
+  return 'Built for Ajman.';
+};
+
+export default async function probe() {
+  const good = openTalkWorld();
+  const lost = (c) => {
+    if (c.task.includes('has answered')) throw new Error('lost run');
+    return seats(true)(c);
+  };
+  await assert.rejects(good.run(lost), /lost run/);
+  const block = folderTalkProblems(good.dir);
+  await good.run(seats(true));
+  const never = openTalkWorld();
+  await never.run(seats(false));
+  return { block, confirmed: good.talks()[0], third: never.talks()[0] };
+}

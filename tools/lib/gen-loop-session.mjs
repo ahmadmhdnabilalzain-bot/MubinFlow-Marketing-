@@ -51,7 +51,8 @@ async function review(o, c, ctx, cost) {
   const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
   const a = await withUsage({ ...ctx, step: `${ctx.step}-review` }, () =>
     ask({ model: c.model, system: c.system, task: c.task,
-      step: "review", carried: c.carried }));
+      step: "review", carried: c.carried,
+      channel: c.channel }));
   cost.usd += a.costUsd ?? 0;
   return { text: a.text, model: a.model ?? c.model };
 }
@@ -61,7 +62,8 @@ async function talk(o, c, ctx, cost) {
   const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
   const a = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` }, () =>
     ask({ model: c.model, system: c.system, task: c.task,
-      step: c.step, carried: c.carried }));
+      step: c.step, carried: c.carried,
+      channel: c.channel, work: c.work }));
   cost.usd += a.costUsd ?? 0;
   return { text: a.text, model: a.model ?? c.model };
 }

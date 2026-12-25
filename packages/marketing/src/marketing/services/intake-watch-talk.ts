@@ -1,0 +1,96 @@
+// The talk between the watch on a live conversation and the chat agent
+// (the `intake-watch` channel of org/talk-channels.json). A refused reply
+// opens it; the watch's pass on the rewrite confirms it. A second refusal
+// sends the client down the safe road at once, and the talk goes up: the
+// manager rules and both confirm, in their own tasks, not in the chat.
+import { marketingToldCut } from "./told-cut";
+import {
+  marketingDayPeriodKey, type MarketingIntakeChatState,
+} from "@payroll/contract";
+import {
+  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkOpen, marketingTalkRaise, type MarketingTalk,
+} from "@payroll/engine/marketing";
+import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
+import { marketingPeriodAt } from "./period-at";
+import { marketingTalkFollow } from "./talks";
+import type { MarketingWatchVerdict } from "./intake-chat-watch";
+
+const WATCH = "account-manager", CHAT = "client-onboarding";
+/** The most a turn of a talk holds. */
+const cut = (s: string) => marketingToldCut(s, 600) || "no words";
+const mine = (order: string) => `watch-${order}-`.replace(/[^\w.-]/g, "-");
+
+type Held = { talk: MarketingTalk; version: number };
+
+async function pending(store: MarketingStore,
+  st: MarketingIntakeChatState): Promise<{ held?: Held; n: number }> {
+  const l = await store.list(st.client, "consult", (c) =>
+    c.channel === "intake-watch" && c.id.startsWith(mine(st.order)));
+  if (!l.ok) return { n: 0 };
+  const r = l.records.find((x) => x.record.state !== "confirmed"
+    && x.record.ruler === undefined);
+  return { n: l.records.length,
+    ...(r ? { held: { talk: r.record, version: r.version } } : {}) };
+}
+
+/** The talk after the watch's verdict on the reply `say`. */
+function moved(st: MarketingIntakeChatState, held: Held | undefined,
+  n: number, v: MarketingWatchVerdict, say: string, at: string):
+  MarketingTalk | undefined {
+  const passed = v.ok && !v.lost;
+  if (!held) {
+    return v.ok ? undefined : marketingTalkOpen({
+      id: `${mine(st.order)}${n + 1}`, client: st.client,
+      channel: "intake-watch", opener: WATCH, to: CHAT,
+      question: cut(v.reason) }, at);
+  }
+  const a = marketingTalkAnswer(held.talk, CHAT, cut(say), at);
+  const t = a.ok ? a.talk : held.talk;
+  // the line is the watch's own verdict on the rewrite
+  const m = passed
+    ? marketingTalkConfirm(t, WATCH, cut(v.reason || "ok, not lost"), at)
+    : marketingTalkAgain(t, WATCH, cut(v.reason), at);
+  if (!m.ok) throw new Error(`the watch's talk refused a move: ${m.why}`);
+  return m.talk;
+}
+
+/** Keeps the talk of one reading; `up` sends it to the manager. Returns
+ * why it could not be kept, or null. */
+export async function marketingWatchTalk(store: MarketingStore,
+  st: MarketingIntakeChatState, v: MarketingWatchVerdict, say: string,
+  at: string, up: boolean): Promise<string | null> {
+  const { held, n } = await pending(store, st);
+  let talk = moved(st, held, n, v, say, at);
+  if (!talk) return null;
+  const raised = up && talk.state !== "confirmed";
+  if (raised) {
+    const r = marketingTalkRaise(talk);
+    if (!r.ok) return r.why;
+    talk = r.talk;
+  }
+  const t = talk, day = at.slice(0, 10);
+  const period = await marketingPeriodAt(store, st.client, day)
+    ?? marketingDayPeriodKey(day);
+  const w = await store.transaction(st.client, async (tx) => {
+    let version = held?.version;
+    if (version === undefined) {
+      const c = await tx.create(st.client, "consult", t);
+      if (!c.ok) return marketingRefuse("store-failed", c.message);
+      const got = await tx.get(st.client, "consult", t.id);
+      if (!got.ok) return marketingRefuse("store-failed", got.message);
+      version = got.version;
+    } else if (!raised) {
+      const r = await tx.replace(st.client, "consult", t, version);
+      return r.ok ? marketingOk({})
+        : marketingRefuse("store-failed", r.message);
+    }
+    if (raised) {
+      const f = await marketingTalkFollow(tx, t, version,
+        { now: at, period });
+      if (f) return f;
+    }
+    return marketingOk({});
+  });
+  return w.ok ? null : w.message;
+}

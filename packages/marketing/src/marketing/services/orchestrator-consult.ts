@@ -18,20 +18,20 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
     && t.artifact === "consult");
   if (!tasks.ok) return [];
   const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
-  const waits = (c: (typeof l.records)[number]["record"]) =>
-    c.turns === undefined && c.state === "open" ? [c.to]
-      : marketingTalkWaits(c);
   const notDue = (c: (typeof l.records)[number]["record"]) =>
     l.records.some(({ record: o }) => o.id !== c.id && o.state === "open"
       && o.askerTask === c.askerTask && o.asker === c.asker);
-  return l.records.flatMap((c) => waits(c.record).filter((who) =>
-    !(who === c.record.asker && c.record.state === "answered"
-      && notDue(c.record))).flatMap(
-    (who) => {
-      const task = mine.get(who === c.record.asker ? c.record.askerTask
-        : c.record.consultTask);
-      return task && task.agent === who ? [{ kind: "start" as const,
-        artifact: "consult" as never, version: task.version, period,
-        key: c.record.id, by: who }] : [];
-    }));
+  // a task may carry several talks: one step for it
+  const steps = new Map<string, MarketingStep>();
+  for (const { record: c } of l.records) {
+    for (const who of marketingTalkWaits(c)) {
+      // the opener's turn waits while another of its talks is open
+      if (who === c.asker && c.state === "answered" && notDue(c)) continue;
+      const task = mine.get(who === c.asker ? c.askerTask : c.consultTask);
+      if (task?.agent !== who) continue;
+      steps.set(task.id, { kind: "start", artifact: "consult" as never,
+        version: task.version, period, key: task.key ?? c.id, by: who });
+    }
+  }
+  return [...steps.values()];
 }

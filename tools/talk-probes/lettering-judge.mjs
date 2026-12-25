@@ -1,0 +1,38 @@
+// Runs the real lettering pick for the lettering-judge channel.
+import assert from 'node:assert/strict';
+import '../lib/logo-tsx.mjs';
+import { options } from '../lib/lettering-draw.mjs';
+import { upSeats } from '../lib/judge-talk.mjs';
+import { letterName } from '../lib/lettering-pick.mjs';
+import { talkProblems } from '../lib/talks.mjs';
+import { upWords } from './version-kit.mjs';
+
+async function run(judge) {
+  const pick = options('inter', 'Zaytoon')[0];
+  const talks = [];
+  let got;
+  try {
+    got = await letterName({ name: 'Zaytoon', face: 'inter', talks, judge,
+      up: upSeats(async (who, c) => upWords(c.task)),
+      ask: async () => JSON.stringify({ choice: pick.id,
+        why: 'the cut leans like a leaf' }) });
+  } catch (e) { got = { ok: false, faults: [e.message] }; }
+  return { got, talks };
+}
+const no = async () => ({ ok: false, reasons: ['weak'] });
+
+export default async function probe() {
+  let n = 0;
+  const lost = await run(async () => {
+    n += 1;
+    if (n > 1) throw new Error('the judge run failed');
+    return no();
+  });
+  assert.equal(lost.got.ok, false);
+  const good = await run(async () => ({ ok: true }));
+  assert.equal(good.got.ok, true, good.got.faults?.join());
+  const never = await run(no);
+  assert.equal(never.got.ok, false);
+  return { block: talkProblems(lost.talks), confirmed: good.talks[0],
+    third: never.talks[0] };
+}

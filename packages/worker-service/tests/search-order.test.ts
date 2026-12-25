@@ -10,9 +10,7 @@ import type { Approval, FindingIn } from "../src/search-set";
 const approvals = JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8"));
 const matter = approvals.matters.performance;
-const rules = { seat: matter.seat as string, escalateTo:
-  approvals.escalation[matter.seat] as string,
-maxReturns: approvals.maxReturns as number };
+const rules = { seat: matter.seat as string };
 const ev = [{ url: "https://client.example/" }];
 const F: Record<string, FindingIn[]> = {
   "audit-technical": [{ id: "redirect-chain", level: "medium",
@@ -107,20 +105,15 @@ describe("planted faults", () => {
     expect(o.done).not.toContain("approval");
     expect(o.log.join()).toMatch(/not performance-lead/);
   });
-  it("a return goes back to the change set; after two the escalation "
-    + "seat decides", async () => {
+  it("a return with no seat to answer it holds the order by the talk's "
+    + "name", async () => {
     const o = paidOrder();
-    await approved(o, ports(["returned", "returned", "approved"]));
-    expect(o.returns).toBe(2);
-    expect(o.set?.approval?.seat).toBe(rules.escalateTo);
-    expect(o.done).toContain("handover");
-  });
-  it("a return by the escalation seat leaves the order stuck, "
-    + "not waiting on a person", async () => {
-    const o = paidOrder();
-    await tick(o, ports(["returned", "returned", "returned"]), "d", rules);
-    expect(o.stuck).toMatch(/senior seat/);
-    expect(o.done).not.toContain("handover");
+    for (let i = 0; i < 3; i += 1) {
+      await tick(o, ports(["returned"]), "2026-12-20T00:00:00.000Z", rules);
+    }
+    expect(o.stuck)
+      .toMatch(/talk S-1\/change-set\/1 is not confirmed, it waits for seo/);
+    expect(o.done).not.toContain("approval");
   });
   it("no hand-over without an approved set", async () => {
     const o = paidOrder();

@@ -91,7 +91,8 @@ export const GRID = [0, 1, 2].flatMap((y) => [0, 1].map((x) => ({
 async function closeLook({ bytes, ask, model, cut }) {
   const frame = { name: 'frame.png', bytes };
   for (let n = 0; n < 2; n += 1) {
-    const r = await ask({ step: 'locate', model, task: LOCATE,
+    const r = await ask({ channel: 'people-judge',
+      step: 'locate', model, task: LOCATE,
       files: [frame] });
     let boxes = [];
     try { boxes = json(r.text).boxes ?? []; } catch { /* asked again */ }
@@ -123,7 +124,8 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   const craft = craftFor({ work: 'picture-judge', people: true });
   const ref = reference ? [{ name: 'accepted-person.png',
     bytes: reference.bytes }] : [];
-  const a = json((await ask({ step: 'judge', model: models.judge,
+  const a = json((await ask({ channel: 'people-judge',
+    step: 'judge', model: models.judge,
     task: `${craft.text}\n\n${question}${asks({ reference, age, scene })}${
       AGE_ASK}`,
     files: [{ name: 'frame.png', bytes }, ...crops, ...ref] })).text);
@@ -141,7 +143,7 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
 export async function lookAge({ bytes, ask, model }) {
   for (let n = 0; n < 3; n += 1) {
     try {
-      const a = json((await ask({ step: 'age', model,
+      const a = json((await ask({ channel: 'people-judge', step: 'age', model,
         task: `Look at the whole picture, edges and background too.${AGE_ASK
           .replace(' Also give', ' Give').replace(' in the same object', '')
         } Answer one JSON object only: {"youngest":0}.`,
