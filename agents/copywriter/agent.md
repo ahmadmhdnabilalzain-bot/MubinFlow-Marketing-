@@ -842,9 +842,9 @@ For every task:
     `brand-guidelines` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `social-media-manager`, `ppc-specialist`,
-    `cro-specialist`, `web-developer`, `seo-specialist`, `creative-director`,
-    `film-editor` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
+    `web-developer`, `seo-specialist`, `creative-director`, `film-editor` (one
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: `content-calendar`, `video-brief`, `paid-media-plan`
   - released: yes, by the client's own release
 - `website-copy`: Website copy: every page, English and Modern Standard Arabic

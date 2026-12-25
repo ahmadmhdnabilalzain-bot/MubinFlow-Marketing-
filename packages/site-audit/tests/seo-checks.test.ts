@@ -45,9 +45,9 @@ describe("S19: conversion checks", () => {
     expect(b.findings.find((f) => f.id === "cro-no-trust-marks")!.count)
       .toBe(1);
   });
-  it("names the CRO pack and claims no result", () => {
+  it("names the maker who fixes it and claims no result", () => {
     for (const f of g.findings.filter((x) => x.id.startsWith("cro-"))) {
-      expect(f.owner).toBe("cro-specialist");
+      expect(["web-developer", "copywriter"]).toContain(f.owner);
       expect(`${f.title} ${f.fix}`).not.toMatch(
         /\b(increase|boost|double)\b|rank higher|more sales/i);
     }

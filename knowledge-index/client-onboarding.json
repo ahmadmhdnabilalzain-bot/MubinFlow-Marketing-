@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5a2c1ca9f9",
+   "hash":"4c6b0cb018",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -936,7 +936,7 @@
  {"dir":"library/l4","files":[
   {"file":
    "brand-audit.md",
-   "hash":"9963a30dc2",
+   "hash":"cdb025e17a",
    "tags":[
    "licence","fonts","needs","score","client","keep","logo","rebuild"
   ],"sections":[

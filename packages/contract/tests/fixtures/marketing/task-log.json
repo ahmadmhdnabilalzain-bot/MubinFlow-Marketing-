@@ -98,7 +98,7 @@
           "n": 8,
           "taskId": "T14",
           "artifactId": "website-brief",
-          "owner": "cro-specialist",
+          "owner": "account-manager",
           "from": "queued",
           "to": "in-progress"
         },
@@ -138,7 +138,7 @@
           "n": 13,
           "taskId": "T14",
           "artifactId": "website-brief",
-          "owner": "cro-specialist",
+          "owner": "account-manager",
           "from": "in-progress",
           "to": "in-review"
         }

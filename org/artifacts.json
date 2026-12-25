@@ -450,7 +450,6 @@
         "graphic-designer",
         "social-media-manager",
         "ppc-specialist",
-        "cro-specialist",
         "web-developer",
         "seo-specialist",
         "creative-director",
@@ -775,8 +774,7 @@
         "performance-lead"
       ],
       "reviewers": [
-        "seo-specialist",
-        "cro-specialist"
+        "seo-specialist"
       ],
       "signOff": "operations-manager"
     },
@@ -808,8 +806,7 @@
         "copywriter",
         "graphic-designer",
         "generation-specialist",
-        "web-developer",
-        "cro-specialist"
+        "web-developer"
       ],
       "reviewers": [
         "marketing-strategist"
@@ -923,8 +920,7 @@
         "copywriter"
       ],
       "reviewers": [
-        "quality-reviewer",
-        "cro-specialist"
+        "quality-reviewer"
       ],
       "signOff": "creative-director"
     },
@@ -967,14 +963,12 @@
       "inProduct": true,
       "producer": "web-developer",
       "consumers": [
-        "cro-specialist",
         "seo-specialist",
         "quality-reviewer",
         "performance-lead"
       ],
       "reviewers": [
-        "quality-reviewer",
-        "cro-specialist"
+        "quality-reviewer"
       ],
       "signOff": "creative-director"
     },

@@ -7,7 +7,7 @@ import { MarketingClientId } from "./marketing-product-ids";
 
 /** The roles that may call `ad_math`. */
 export const MARKETING_ADMATH_CALLERS = ["ppc-specialist",
-  "performance-lead", "marketing-analyst", "cro-specialist"] as const;
+  "performance-lead", "marketing-analyst"] as const;
 
 /** The calculations of `ad_math`. */
 export const MARKETING_ADMATH_CALCS = [

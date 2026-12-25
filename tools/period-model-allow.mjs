@@ -20,10 +20,6 @@ export const ALLOW = {
     ['vendor', ['monthly-offer']],
   'skills/crm-email/playbooks/dm-funnels.md':
     ['client', ['a-month-fee']],
-  'skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md':
-    ['client', ['a-month-fee', 'monthly-offer']],
-  'skills/cro-specialist/library/f5/pricing-page-tests.md':
-    ['client', ['monthly-offer']],
   'skills/ecommerce/product-feeds.md':
     ['vendor', ['monthly-offer']],
   'skills/ecommerce/sources.md':

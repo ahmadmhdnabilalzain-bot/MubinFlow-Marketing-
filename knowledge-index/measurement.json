@@ -229,7 +229,7 @@
   ]},
   {"file":
    "ga4-conversions-audiences.md",
-   "hash":"56f8006ff9",
+   "hash":"833e5fd9d6",
    "tags":[
    "events","count","conversions","google","audience","custom","name",
    "audiences"
@@ -269,7 +269,7 @@
   ]},
   {"file":
    "ga4-default-channel-group.md",
-   "hash":"36857ce794",
+   "hash":"1eb8277321",
    "tags":[
    "paid","medium","shopping","channel","campaign","s31400","source",
    "lists"
@@ -279,7 +279,7 @@
    [22,2,"The three dimensions and the rules that apply to all"],
    [49,2,"Manual tagging (source, medium, campaign name)"],
    [118,2,"Google Ads and Google Marketing Platform traffic"],
-   [150,2,"Engaged sessions, key event names, other limits"]
+   [147,2,"Engaged sessions, key event names, other limits"]
   ]},
   {"file":
    "ga4-import-and-dedup.md",
@@ -777,7 +777,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"b853b2a5d6",
+   "hash":"caba7fb3a5",
    "tags":[
    "supports","google","https","published","publisher","title",
    "retrieved","tier"
@@ -1278,7 +1278,7 @@
   ]},
   {"file":
    "utm-convention.md",
-   "hash":"4f2fc9617b",
+   "hash":"d551227ebf",
    "tags":[
    "campaign","source","medium","name","link","paid","lists","meta"
   ],"sections":[

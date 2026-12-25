@@ -366,9 +366,9 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"7dd393d81f",
+   "hash":"56e929a637",
    "tags":[
-   "music","voice","terms","plan","rights","client","consent","output"
+   "music","voice","terms","rights","plan","client","consent","output"
   ],"sections":[
    [1,1,"Terms and rights"],
    [11,2,"Ownership of what you make"],
@@ -378,8 +378,8 @@
    [77,2,"Voices, consent and impersonation"],
    [96,2,"Disclosure and marking"],
    [109,2,"Traps"],
-   [124,2,"Choosing"],
-   [137,2,"Operating rules"]
+   [122,2,"Choosing"],
+   [135,2,"Operating rules"]
   ]},
   {"file":
    "transcription-and-alignment.md",

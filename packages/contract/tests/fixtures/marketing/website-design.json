@@ -22,11 +22,6 @@
         "by": "quality-reviewer",
         "verdict": "agree",
         "date": "2027-06-19"
-      },
-      {
-        "by": "cro-specialist",
-        "verdict": "agree",
-        "date": "2027-06-19"
       }
     ],
     "signOff": {
@@ -87,24 +82,10 @@
         "date": "2027-06-19"
       },
       {
-        "page": "home",
-        "by": "cro-specialist",
-        "verdict": "agree",
-        "note": "Button is above the fold",
-        "date": "2027-06-19"
-      },
-      {
         "page": "services",
         "by": "quality-reviewer",
         "verdict": "agree",
         "note": "The lead leads",
-        "date": "2027-06-19"
-      },
-      {
-        "page": "services",
-        "by": "cro-specialist",
-        "verdict": "agree",
-        "note": "Prices are readable",
         "date": "2027-06-19"
       }
     ],
