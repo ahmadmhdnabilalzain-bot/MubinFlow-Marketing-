@@ -1,83 +1,24 @@
-// An approval run (LEDGER 4rd): the seat the matrix names reviews a
-// document that is ready. It approves, sends it back with reasons,
-// consults another seat (the answer is filed), or doubts. A doubt, two
-// returns, or a consulted seat that disagrees with its decision sends
-// the document up to the next senior seat; the final seat decides. Every
-// decision is filed with the seat, the reasons and any consult. A seat
-// is always an agent (4qp); the model call is injected (`ask`).
+// An approval run (LEDGER 4rd): the named seat approves, sends back with
+// reasons, consults or doubts. A doubt, two returns or a consulted seat
+// that disagrees takes the document to the next senior seat; the final one
+// decides, and every decision is filed with its reasons. A seat is always
+// an agent (4qp); the model call is injected (`ask`).
 import { heldRow } from './held-row.mjs';
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
-import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
+import { nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
-import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
-  actOn, openOf, raise, said, waiting } from './approval-talks.mjs';
-import { askConsult, askReview, STANCES, Unclear } from './approval-asks.mjs';
-
-function assertAgent(seat, agents) {
-  if (PERSON_WORDS.includes(seat) || !agents.has(seat)) {
-    throw new Error(`approval: "${seat}" is not an agent seat (4qp)`);
-  }
-}
-
-function file(run, rec) {
-  const row = { artifact: run.artifact, at: run.now(), costUsd: 0,
-    ...rec, decidedBy: rec.seat };
-  run.records.push(row);
-  return row;
-}
-
-/** The asker's next reading says what it made of the answer: it asks the
- * same colleague again, or has what it needs. */
-async function heard(run, seat, r) {
-  const t = openOf(run, 'approval-consult', seat);
-  if (!t) return;
-  const again = r.verdict === 'consult' && r.consult?.seat === t.to;
-  await judged(run, t, { settled: !again, words: again ? r.consult.question
-    : said(r.reasons) });
-}
-
-async function consult(run, seat, want) {
-  const m = run.matrix.matters[run.matter];
-  if (!m.consult.includes(want?.seat)) {
-    throw new Error(`approval: ${seat} may not consult ${want?.seat}`);
-  }
-  assertAgent(want.seat, run.agents);
-  const talk = openOf(run, 'approval-consult', seat)
-    ?? await raise(run, 'approval-consult', seat, want.seat, want.question);
-  const a = await askConsult(run, seat, want);
-  await answered(run, talk, said(a.reasons));
-  const rec = file(run, { kind: 'consult', seat: want.seat, asker: seat,
-    question: want.question, verdict: a.stance, reasons: a.reasons ?? [],
-    costUsd: a.costUsd ?? 0 });
-  run.consults.push(rec);
-}
+import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
+  makerOf, actOn, openOf, raise, said, waiting } from './approval-talks.mjs';
+import { against, assertAgent, disagree, file, review }
+  from './approval-review.mjs';
+import { askConsult, Unclear } from './approval-asks.mjs';
 
 function escalate(run, seat, why) {
   const up = nextSeat(run.matrix, seat);
   file(run, { kind: 'escalation', seat, to: up, verdict: 'escalate',
     reasons: [why] });
   return up;
-}
-
-const against = (run) => run.talks.filter((t) => t.stands === false
-  && t.id.split(':')[1] === run.artifact).length;
-
-/** One seat's review, to its end: 'approve', 'return' or 'doubt'. */
-async function review(run, seat) {
-  for (;;) {
-    // the rulings against the work that this reading comes after
-    run.read = against(run);
-    const r = await askReview(run, seat);
-    await heard(run, seat, r);
-    if (r.verdict !== 'consult') return r;
-    await consult(run, seat, r.consult);
-  }
-}
-
-function disagree(run, verdict) {
-  return run.consults.filter((c) => STANCES.includes(verdict)
-    && c.verdict !== verdict);
 }
 
 /** The seat passed it: its own open points are settled by that. */
@@ -109,7 +50,8 @@ async function atSeat(run, seat) {
   }
   for (;;) {
     const r = await review(run, seat);
-    const bad = disagree(run, r.verdict);
+    if (r.stuck) return { stuck: seat };
+    const bad = r.ruled ? [] : disagree(run, r.verdict);
     const base = { seat, reasons: r.reasons ?? [], costUsd: r.costUsd ?? 0,
       consults: run.consults.map((c) => ({ seat: c.seat,
         question: c.question, stance: c.verdict, reasons: c.reasons })) };
@@ -135,11 +77,18 @@ async function atSeat(run, seat) {
     else await run.rework(run.artifact, r.reasons ?? [], seat);
     await remade(run, seat);
     run.consults = [];
+    run.asked.clear();
     if (returns >= ROUNDS) {
       if (top) return { held: seat };
       return { up: escalate(run, seat, `${returns} returns`) };
     }
   }
+}
+
+async function stuck(run, seat) {
+  await finishTalks(run);
+  return { status: 'held', by: seat, records: run.records,
+    why: 'asks again what was already ruled or answered' };
 }
 
 /** The final seat sent it back for the last time: the shared fresh read
@@ -166,7 +115,9 @@ async function afterHold(run, seat, opts) {
   await answerOpen(run, talk);
   await remade(run, seat);
   run.consults = [];
+  run.asked.clear();
   const r = await review(run, seat);
+  if (r.stuck) return stuck(run, seat);
   const ok = r.verdict === 'approve';
   if (ok) await passed(run, seat, said(r.reasons));
   else await judged(run, openOf(run, 'second-read', seat), { settled: false,
@@ -205,7 +156,7 @@ export async function approve(opts) {
   const run = { artifact, matrix, ask, matter,
     agents: new Set(agents),
     rework: rework ?? (async () => {}), work: opts.work ?? (() => null),
-    records: [], consults: [],
+    records: [], consults: [], asked: new Set(), closing: new Set(),
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),
@@ -224,9 +175,9 @@ export async function approve(opts) {
   }
 }
 
-async function actOnAll(run) {
+const actOnAll = async (run) => {
   for (const t of waiting(run)) await actOn(run, t);
-}
+};
 
 /** A ruling an earlier run left unacted is taken up first: the maker
  * acts on it, and where the run stops at a return it stops here. */
@@ -271,6 +222,7 @@ async function climb(run, opts) {
     }
     if (r.returned) return { status: 'returned', by: r.returned,
       records: run.records };
+    if (r.stuck) return stuck(run, r.stuck);
     if (r.held && opts.secondRead) return afterHold(run, r.held, opts);
     if (r.signed || r.held) {
       await finishTalks(run);

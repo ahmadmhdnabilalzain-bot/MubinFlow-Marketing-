@@ -142,6 +142,15 @@ export function haveOf(reply) {
       ? { unread: true } : {}) };
 }
 
+/** May a door keep `answer` to `asked`? A ruling or confirmation that
+ * cannot be read is not kept: asking again must reach the seat. */
+export function keepable(asked, answer) {
+  if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
+  if (!asked.includes(HAVE_ASK)) return true;
+  const h = haveOf(answer);
+  return !h.unread && h.words !== '';
+}
+
 export const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
     throw new Error(`talk: ${what} gave no words`);

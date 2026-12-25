@@ -9,14 +9,14 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
  * Nothing new opens on the matter while it is. */
 export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
 
-/** Every word the manager ruled, the answers to questions among them. */
-export const ruledText = (t) => [...new Set(t.turns
-  .filter((x) => x.kind === 'ruling').map((x) => x.text))].join('\n');
-
 /** A judge's verdict a gate may exit 0 on: a pass whose talk with the
  * maker, where it has one, holds nothing. */
 export const passes = (v) => v.outcome === 'pass'
   && (v.talk === undefined || !unsettled(v.talk));
+
+/** Every word the manager ruled, the answers to questions among them. */
+export const ruledText = (t) => [...new Set(t.turns
+  .filter((x) => x.kind === 'ruling').map((x) => x.text))].join('\n');
 
 /** The asker's own readable "no" to ruled work: it sends the work back
  * and holds nothing by itself. Silence is filed as an event, and holds. */

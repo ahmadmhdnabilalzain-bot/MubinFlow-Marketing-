@@ -74,10 +74,10 @@ function found(row, at, table) {
   judge: judged(row, at), add: !!row.add };
 }
 
-// an answer to a review's findings on a document opens its guides
+// an answer to a review's findings, or to a ruling, opens a document's guides
 function docsOf(step, root) {
   const base = baseOf(step ?? "");
-  const name = /^answers-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
+  const name = /^(?:answers|ruled)-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
   return name ? documentActions(name, { root }) : [];
 }
 

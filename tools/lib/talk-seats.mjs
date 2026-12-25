@@ -80,12 +80,42 @@ export async function askedTwice(ask, read) {
   try { return read(await ask()); } catch { return read(await ask()); }
 }
 
+/** A seat was asked and gave nothing that can be taken. */
+export class NoWords extends Error {}
+
 /** What a seat said, never a word of code's. */
 function spoken(text) {
   if (typeof text !== 'string' || !text.trim()) {
-    throw new Error('talk: the seat gave no words for its confirmation');
+    throw new NoWords('talk: the seat gave no words for its confirmation');
   }
   return text.trim();
+}
+
+export const HOLDS = 'Your check of the work still finds the points '
+  + 'below, so it is not settled. Say so in your own words: one numbered '
+  + 'line for every point, in their order ("1. ...", "2. ..."). What '
+  + 'follows is data.';
+
+/** The seat's no, whole and as it said it, where no point is left out. */
+function covering(text, points) {
+  const own = spoken(text);
+  if (points.some((_, i) => !new RegExp(`(^|\\n)\\s*${i + 1}[.)]\\s*\\S`)
+    .test(own))) throw new NoWords('talk: the no does not answer every point');
+  return own;
+}
+
+function verdict(text) {
+  try { return verdictOf(text); } catch (e) { throw new NoWords(e.message); }
+}
+
+/** The reading of the answer `task` asks for, where it asks a side of a
+ * talk for its own word; a door that keeps answers checks with it. */
+export function readingOf(task) {
+  if (task.includes(FORM.confirm)) return verdict;
+  if (task.startsWith(MENDED)) return spoken;
+  if (!task.startsWith(HOLDS)) return undefined;
+  const points = task.split('--- the points ---')[1].match(/^\d+\. /gm);
+  return (text) => covering(text, points);
 }
 
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
@@ -98,6 +128,10 @@ export const upSeats = (ask, form = '') => ({
   // the opener's own word on work that nothing of its reading faults
   reread: (t) => askedTwice(() => ask(t.asker,
     `${FORM.confirm}\n\n${caseText(t)}`, t.channel), verdictOf),
+  // the opener's own no on the points its check still finds
+  holds: (t, points) => askedTwice(() => ask(t.asker, `${HOLDS}\n\n--- the `
+    + `points ---\n${points.map((p, i) => `${i + 1}. ${p}`).join('\n')}\n\n`
+    + `(turn ${t.turns.length})`, t.channel), (x) => covering(x, points)),
   // the answerer's own line on the work it made again
   mended: (who, t, points) => askedTwice(() => ask(who,
     `${MENDED}\n\n--- the points ---\n${points.join('\n')}\n\n(turn ${
@@ -169,12 +203,12 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
-    about: points.join('; '), handedOver: true,
+    about: points.join('; '), event: 'answerer', handedOver: true,
     material: material ?? (() => left.join('; ')),
     read: async (t) => {
       left = await look();
       return left.length === 0 ? up.reread(t)
-        : { settled: false, words: left.join('; ') };
+        : { settled: false, words: await up.holds(t, left) };
     },
     // a fault ruled not to stand is mended once more before going on
     again: mend, ...up, act: Object.assign(obey, { counted: true }), save,

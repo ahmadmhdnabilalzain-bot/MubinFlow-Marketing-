@@ -373,7 +373,8 @@
    "opener": "the approving seat",
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
-   "sites": ["tools/lib/approval-run.mjs"]
+   "sites": ["tools/lib/approval-run.mjs",
+    "tools/lib/approval-review.mjs", "tools/lib/approve-remake.mjs"]
   },
   {
    "id": "second-read",
@@ -433,6 +434,7 @@
     "tools/site-field-repair.mjs",
     "tools/lib/site-copy-return.mjs",
     "tools/lib/site-return-talk.mjs",
+    "tools/lib/site-ruled.mjs",
     "tools/lib/site-talk.mjs"
    ]
   },
@@ -904,6 +906,7 @@
     "packages/marketing/src/marketing/services/floor-pair.ts",
     "packages/mockup-studio/src/judge.ts",
     "tools/lib/talk-shelf.mjs",
+    "tools/lib/floor-hold.mjs",
     "tools/floor-gate.mjs",
     "tools/floor-all.mjs",
     "tools/cursors-beat.mjs",
@@ -1129,7 +1132,10 @@
  "noTalk": [
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
-   "files": ["packages/engine/src/marketing/talk-verdict.ts"]
+   "files": [
+    "packages/engine/src/marketing/talk-verdict.ts",
+    "packages/engine/src/marketing/talk-asked.ts"
+   ]
   },
   {
    "why": "one yes or no check of a file; nobody is answered",

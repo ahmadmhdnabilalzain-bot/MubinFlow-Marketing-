@@ -26884,11 +26884,11 @@
   },
   {
    "id": "packages/engine/src/marketing/talk-verdict.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** A machine fact about the answerer's work: filed, never ",
-    "speech. */"
+    "speech. */ ⏎ * and one that never says is held. */"
    ],
    "check": "code",
    "evidence": [
@@ -30268,7 +30268,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/common.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* failed read is never taken for an empty answer (nothing ",

@@ -9,7 +9,7 @@ import { keepReading, liveWishes, readBook } from './client-wishes.mjs';
 import { readComment } from './comment-reading.mjs';
 import { ruleAndHave, seatSay } from './talk-say.mjs';
 import { settle, talkProblems, talkRules } from './talks.mjs';
-import { PERSON_ASKS } from './talk-ruling.mjs';
+import { held as isHeld, PERSON_ASKS, reopen } from './talk-ruling.mjs';
 
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
@@ -128,12 +128,24 @@ async function giveUp(records, row, ask) {
     at: laterThan(last?.at) });
 }
 
+const unmet = (t) => t.state === 'confirmed' && t.stands === false
+  && !t.acted;
+
+/** The row after a person's "done" on a ruling not yet met: its hold is
+ * released and the reading has one more try; else the row as it is. */
+const released = (row) => (row.unruled && row.talks?.some(unmet)
+  ? { ...row, unruled: false, tries: MOST_TRIES - 1,
+    talks: row.talks.map((t) => (unmet(t) && isHeld(t)
+      ? reopen(t, PERSON_ASKS) : t)) }
+  : row);
+
 /** Reads one filed comment and keeps what it holds. `ask` is the metered
  * seat call, `told` the brief the seats read, `terms` the names that
  * may never reach a lesson. null when the reading failed. */
 export async function takeComment({ records, profile = records, ask, model,
   row, told,
   piece, terms = [] }) {
+  row = released(row);
   // its tries are spent: only the ruling is still owed, no new reading
   if (row.tries >= MOST_TRIES) {
     await giveUp(records, row, ask);

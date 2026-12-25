@@ -81,8 +81,7 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
   return settle(talks, { ...spec, again, save,
     read: read ?? (async (t, answer) => verdictOf(await say(spec.opener,
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
-    rule: rule
-      ?? ((t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf(ruledCase(t)))),
+    rule: rule ?? ruleAndHave(say).rule,
     have: ruleAndHave(say).have });
 }
 

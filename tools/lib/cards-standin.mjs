@@ -10,6 +10,8 @@ import { brandKept } from './brand-source.mjs';
 import { MEND } from './card-meaning.mjs';
 import { toTalk } from './had-testkit.mjs';
 import { HAVE_ASK, RULE_ASK } from './talks.mjs';
+import { HOLDS } from './talk-seats.mjs';
+import { noes } from './talk-standin.mjs';
 import { hasArabic } from './card-text-rules.mjs';
 import { slotTable } from './concept-slots.mjs';
 import { ruleAnswer } from './rule-read-standin.mjs';
@@ -222,6 +224,8 @@ export const standInAsk = (order) => async (q) => {
   if (asked.includes(RULE_ASK) || asked.includes(HAVE_ASK)) return {
     costUsd: 0, model,
     text: toTalk(asked, 'The card is dropped.', false) };
+  if (q.task.startsWith(HOLDS)) return { costUsd: 0, model,
+    text: noes(q.task, 'This fault still stands.') };
   // a correction: the stand-in writer hands the card back as it was
   if (MEND.test(q.task)) return { costUsd: 0, model, text: JSON.stringify({
     card: JSON.parse(q.task.slice(q.task.indexOf('{'), q.task.indexOf(

@@ -1,0 +1,103 @@
+{
+ "packages/connect-crm/src/http.ts": ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-email/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-gbp/src/http.ts": ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-google/src/http.ts":
+  ["if (n > max) { await reader.cancel()"],
+ "packages/connect-linkedin/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-meta/src/http.ts": ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-pinterest/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-shopify/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-snapchat/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-threads/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-tiktok/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-whatsapp/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-wordpress/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-x/src/http.ts": ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-youtube/src/http.ts":
+  ["if (n > max) { await reader?.cancel()"],
+ "packages/connect-youtube/src/upload.ts": ["if (from >= n) return"],
+ "packages/edit-remote/src/collect.ts": ["if (now() - t0 > limit)"],
+ "packages/edit-remote/src/results.ts": ["if (i >= 3) throw e"],
+ "packages/edit-remote/src/runpod.ts": ["if (!cursor) return null"],
+ "packages/edit/src/resolve.ts": ["if (Date.now() > end)"],
+ "packages/finish/src/picture-encode.ts": ["q >= 31"],
+ "packages/host-file/src/folder.ts": ["if (up === dir) return null"],
+ "packages/host-pg/src/blobs-db.ts": ["if (!r) return"],
+ "packages/host-prod/src/ads-zernio-find.ts": ["if (n + 1 >= MAX_PAGES)"],
+ "packages/host-prod/src/finish-jobs.ts": ["now() > until"],
+ "packages/host-prod/src/queue-runner.ts":
+  ["if (now() > until)", "if (!found) break", "if (++lost === 5)"],
+ "packages/ig-study/src/list.ts": ["if (seenCursors.has(page.next))"],
+ "packages/marketing/src/marketing/services/floor-guide.ts":
+  ["q.budget.take(", "slips > MARKETING_FLOOR_GATE_FIXES_MAX"],
+ "packages/marketing/src/marketing/services/job.ts":
+  ["r.records.length < 1000"],
+ "packages/marketing/src/marketing/services/orchestrator-walk.ts":
+  ["!== \"went\""],
+ "packages/marketing/src/marketing/services/toolhost-release.ts":
+  ["return id;"],
+ "packages/media-gen/src/matte-runpod.ts": ["if (spent >= until)"],
+ "packages/media-gen/src/queue-film.ts": ["if (i >= 2) throw e"],
+ "packages/media-gen/src/runpod-studio-film.ts": ["spent >= (d.maxWaitMs"],
+ "packages/piece-make/src/index.ts": ["n >= most"],
+ "packages/pilot/src/driver.ts": ["w.walk.boundReached"],
+ "packages/queue/src/batch-find.ts": ["!page.has_more"],
+ "packages/queue/src/execute.ts": ["r.atMs > until"],
+ "packages/queue/src/metered-session.ts":
+  ["if (stop) return stop", "provider answered ${x.status}"],
+ "packages/queue/src/sim/day.ts": ["if (wake === null) return"],
+ "packages/reader-panel/src/panel.ts": ["round > MAX_REWRITES"],
+ "packages/road/src/figures.ts": ["if (Date.now() > until)"],
+ "packages/road/src/world.ts": ["if (Date.now() > until)"],
+ "packages/signup/src/book.ts": ["if (tries >= 4) throw"],
+ "packages/site-deploy/src/adapters/wordpress.ts": ["if (got.length < 100)"],
+ "packages/site-deploy/src/http.ts": ["if (n > max)"],
+ "packages/site-deploy/src/launch/account.ts": ["if (list.length < 100) break"],
+ "packages/site-deploy/src/launch/follow.ts": ["n === 4) return"],
+ "packages/site-deploy/src/site-post.ts": ["if (size > MAX_BYTES)"],
+ "packages/site-runtime/src/web-b/loader/progress.ts":
+  ["if (done) return true"],
+ "packages/studio/src/capture.ts":
+  ["if (attempt >= 3) throw", "if (attempt >= 3) throw"],
+ "packages/vector-kit/src/fonts.ts": ["if (left <= 0) throw"],
+ "packages/web-capture/src/gpu.ts": [">= maxMs) break"],
+ "packages/worker-service/src/records.ts": ["Date.now() - statSync(lock)"],
+ "tools/app-judge/run.mjs": ["if (i >= tries ||"],
+ "tools/clean-pool-pictures.mjs": ["if (clock() >= end)"],
+ "tools/interface-beat.mjs": ["if (i === 1) throw e"],
+ "tools/lib/app-look/checks.mjs": ["if (round >= ROUNDS)"],
+ "tools/lib/app-look/directions.mjs": ["!wasRuled(talks.get(x))"],
+ "tools/lib/approval-review.mjs": ["return { stuck: true }"],
+ "tools/lib/approval-run.mjs": ["if (r.stuck) return { stuck: seat }"],
+ "tools/lib/build-match-step.mjs": ["!repairsLeft(file)"],
+ "tools/lib/fal-scribe.mjs": ["if (t >= waitMs) throw"],
+ "tools/lib/gen-loop-answer.mjs": ["n === ANSWER_REPAIRS"],
+ "tools/lib/load-engine.mjs": ["if (to === null) return this"],
+ "tools/lib/open-talk.mjs": ["else if (reminded++)", "if (refused++) throw"],
+ "tools/lib/people-casting.mjs": ["if (abandoned(file))"],
+ "tools/lib/people-shoot.mjs": ["n >= JUDGE_ASKS"],
+ "tools/lib/site-vitals.mjs": ["if (n >= 3) throw err"],
+ "tools/lib/social-directions.mjs": ["if (tries === 1) throw e"],
+ "tools/lib/social-genfilm-mend.mjs": ["if (next === 'remake') throw"],
+ "tools/lib/social-genfilm-ready.mjs": ["if (!gate.test) return gate"],
+ "tools/lib/social-order-form.mjs": ["if (tries === 2) throw"],
+ "tools/lib/social-order-memory.mjs": ["if (tries === 2) throw"],
+ "tools/lib/social-order-terms.mjs": ["if (tries === TRIES) throw"],
+ "tools/lib/social-order-vet.mjs":
+  ["if (tries === 2) throw", "tries === 2) return"],
+ "tools/lib/usage.mjs": ["asks > 0) break"],
+ "tools/lib/visit/agent/push.mjs": ["if (go >= 4 ||"],
+ "tools/lib/visual-flow-make.mjs": ["runs.length >= limit"],
+ "tools/social-briefing-ask.mjs":
+  ["if (i >= tries) throw", "if (i >= 4) throw"]
+}
