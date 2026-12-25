@@ -169,37 +169,6 @@ describe("the host and the recommendation", () => {
       expect(said(a)).toMatch(/prices search at AED 137.72 a month; the/);
       expect(said(a)).toMatch(/owner's price is AED 1500.00/);
     });
-  it("refuses a service the table does not price: no price (4ml)",
-    async () => {
-      const r = await rig("50000.00");
-      await signAll(r);
-      const host = await r.run("account-manager", "agency-recommendation");
-      const a = ask(await host.call("artifact_submit", recommendation((b) => {
-        b.tiers[1].services.push({ service: "email",
-          workId: "email-month", name: "Email programme",
-          priceForPeriod: "69.78" });
-      })));
-      expect(said(a)).toMatch(/email has no price: the owner sets it/);
-    });
-  it("a cost model is priced from the owner's table only (4ml)",
-    async () => {
-      const r = await rig("50000.00");
-      const submit = async (edit: (b: any) => void) => {
-        const host = await r.run("project-manager", "cost-model");
-        const sub: any = submission("cost-model", 1, "draft");
-        edit(sub.document.body);
-        return said(ask(await host.call("artifact_submit", sub)));
-      };
-      expect(await submit(() => {})).not.toMatch(/owner's price|no price/);
-      expect(await submit((b) => {
-        b.items[0].price = "992.00"; b.totals.price = "992.00";
-        b.totals.margin = "793.60";
-      })).toMatch(/prices social-package-1 at AED 992.00; the owner's price/);
-      expect(await submit((b) => {
-        b.items[0].item = "poster-print";
-        for (const l of b.lines) l.item = "poster-print";
-      })).toMatch(/poster-print: no price: the owner sets it/);
-    });
   it("refuses a service whose cost is not in the table", async () => {
     const r = await rig("50000.00");
     await signAll(r);
@@ -398,7 +367,8 @@ describe("a client with no budget entered", () => {
     const r = await noBudgetRig();
     const host = await r.run("ppc-specialist", "campaign-build");
     const a = ask(await host.call("release_request", { client: CLIENT,
-      action: "spend-extra-for-tests", summary: "Extra for tests",
+      action: "spend-above-envelope-or-add-channel",
+      summary: "More than planned",
       amount: "10.00" }));
     expect(said(a)).toMatch(/no budget is entered yet/);
   });

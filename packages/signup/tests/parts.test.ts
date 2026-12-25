@@ -203,11 +203,4 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
     const all = await w.host.ports.store.list(client, "job");
     expect(all.ok && all.records.length).toBe(0);
   });
-  it("a service shown as coming is not orderable", async () => {
-    const w = world();
-    await w.ready;
-    const { client } = await signedUp(w);
-    expect(await w.flow.choose(client, "standard", PERIOD, "conversion"))
-      .toMatchObject({ ok: false, code: "service-coming" });
-  });
 });

@@ -9,7 +9,7 @@ import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
 const kinds = Object.keys(MARKETING_ASSESSMENT_MAKERS);
 
-describe("the nine assessments", () => {
+describe("the seven assessments", () => {
   it.each(kinds)("accepts the %s example", (k) => {
     const schema = marketingSchemaFor(`assessment-${k}`) as any;
     const r = schema.safeParse(loadFixture(`assessment-${k}`));

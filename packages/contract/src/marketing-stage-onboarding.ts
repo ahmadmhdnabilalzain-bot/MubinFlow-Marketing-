@@ -68,7 +68,7 @@ import {
 // Artifact ids that belong in this map:
 // proposal-draft, proposal, security-questionnaire-answers, client-brief,
 // access-checklist, onboarding-pack,
-// resource-confirmation, cost-model, the nine assessments and
+// resource-confirmation, cost-model, the seven assessments and
 // the agency recommendation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_ONBOARDING = {

@@ -12,7 +12,7 @@ const row = (agent: string, period: string, n = 0) => ({ client: CLIENT,
   kind: "work", jobRef: null, period, runs: 2, cost: 1000,
   startedAt: "2026-12-01T00:00:00Z", endedAt: "2026-12-02T00:00:00Z" });
 const read = (h: any, kind: string, more: object = {}) =>
-  h.host.call("artifact_read", { client: CLIENT, artifact: "ops-review",
+  h.host.call("artifact_read", { client: CLIENT, artifact: "sop",
     part: { kind, ...more } });
 const upd = (h: any, task: string, more: object) =>
   h.host.call("task_update", { client: CLIENT, task, ...more });
@@ -42,7 +42,7 @@ describe("capacity view", () => {
   it("is read by the operations manager only", async () => {
     const r = await m2aRig();
     await runFor(r, "copywriter", "start", "copy-deliverable");
-    const ops = await runFor(r, "operations-manager", "start", "ops-review");
+    const ops = await runFor(r, "operations-manager", "start", "sop");
     const a = ask(await read(ops, "capacity"));
     expect(a.ok).toBe(true);
     expect(a.output.part).toBe("capacity");
@@ -67,7 +67,7 @@ describe("hot list for agents", () => {
       const r = await m2aRig();
       for (const [who, art] of [["project-manager", "project-plan"],
         ["account-manager", "status-report"],
-        ["operations-manager", "ops-review"]]) {
+        ["operations-manager", "sop"]]) {
         const a = await seen(r, who!, art!);
         expect(a.ok).toBe(true);
         expect(a.output.part).toBe("hot-list");
@@ -110,7 +110,7 @@ describe("cancelled tasks", () => {
     const r = await m2aRig();
     const w = await runFor(r, "copywriter", "start", "copy-deliverable");
     const ops = await runFor(r, "operations-manager", "start",
-      "ops-review");
+      "sop");
     await upd(ops, w.task.id, { status: "cancelled", note: "Dropped" });
     for (const status of ["started", "done"]) {
       expect(ask(await upd(w, w.task.id, { status })).ok).toBe(false);

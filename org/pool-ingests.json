@@ -296679,6 +296679,42 @@
     "social-campaigns",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "skills/cro-specialist/examples/cro-audit-daleel-home-care.md",
+   "sha": "7152e2ee078f66f0",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 6,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 6,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

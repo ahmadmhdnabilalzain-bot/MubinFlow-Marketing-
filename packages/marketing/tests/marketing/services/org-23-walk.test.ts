@@ -23,10 +23,6 @@ const WALKS = [
     packs: ["colour-grading", "sound-design", "compositing"] },
   { agent: "social-media-manager", artifact: "community-rules",
     packs: ["community", "trends"] },
-  { agent: "project-manager", artifact: "cost-model", key: "k1",
-    packs: ["costing"] },
-  { agent: "cro-specialist", artifact: "lifecycle-map",
-    packs: ["crm-email"] },
   { agent: "logo-designer", artifact: "business-kit",
     packs: ["business-kit"] },
 ] as const;

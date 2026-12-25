@@ -28,7 +28,7 @@ describe("round 2, 1: a request is tied to the run's step", () => {
       const r = await m2aRig();
       await storeDoc(r, "client-update", 1, "draft");
       const { host } = await runFor(r, "account-manager", "start",
-        "account-plan");
+        "client-report");
       expect(said(ASK(await host.call("release_request", SHOW))))
         .toMatch(/^not-your-step/);
       const d = await getDoc(r, "client-update", 1);

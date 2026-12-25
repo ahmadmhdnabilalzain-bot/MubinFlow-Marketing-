@@ -6,7 +6,7 @@ import { CLIENT, ROOT, decisionsOf, scripted, tempRun } from "./kit";
 
 /* A self-serve client with a website and nothing else, walked with no
  * model: the brief is signed awaiting the client, the dossier is made
- * with what only the client knows as "not known", the nine assessments
+ * with what only the client knows as "not known", the seven assessments
  * run, and the recommendation is signed with its tiers and its stated
  * assumption. Nothing is escalated. */
 const walkOf = (kind: string, artifact: string, version = 1) => ({

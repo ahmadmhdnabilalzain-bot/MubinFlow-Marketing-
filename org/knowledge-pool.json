@@ -692,7 +692,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675164
+   "bytes": 15666893
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -22305,11 +22305,11 @@
     },
     "examples": {
      "cro-audit-daleel-home-care.md": [
-      "Conversion audit (`cro-audit`)",
-      "views only), 20 session recordings, 14 days of...",
-      "456d4766902f803b",
+      "Contact and buy check (`cro-audit`)",
+      "call or ask for a quote, and the English button...",
+      "7152e2ee078f66f0",
       "studies",
-      9484
+      1213
      ],
      "experiment-plan-rimal-roastery.md": [
       "Test plan (`experiment-plan`)",

@@ -64898,22 +64898,6 @@
    ]
   },
   {
-   "id": "skills/cro-specialist/examples/cro-audit-daleel-home-care.md",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "figures]; a booked job earns at most AED 122 of margin, so ",
-    "about ⏎ - Effect: visitors do not see the promise they ",
-    "clicked and leave."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/cro-specialist/examples/experiment-plan-rimal-roa",
     "stery.md"
