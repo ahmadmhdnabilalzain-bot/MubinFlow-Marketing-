@@ -365,18 +365,32 @@ export function marketingNextSteps(
   have: readonly MarketingHaveDoc[],
   facts: MarketingNextFacts,
 ): MarketingNextAnswer {
-  const h = marketingParse(z.array(Doc), have);
+  const { live, retired } = sorted(have);
+  const h = marketingParse(z.array(Doc), live);
   const f = marketingParse(Facts, facts);
   if (!h.ok || !f.ok) {
     return marketingRefuse("invalid-input", "The next-steps input is not "
       + "valid.");
   }
   try {
-    return assemble(h.data, f.data);
+    const r = assemble(h.data, f.data);
+    return r.ok ? { ...r, blocked: [...r.blocked, ...retired] } : r;
   } catch {
     return marketingRefuse("invalid-input", "The next-steps input is not "
       + "valid.");
   }
+}
+
+/** A store may hold documents of work no longer done (5di): each is
+ * refused by name in `blocked`, and the rest go on. */
+function sorted(have: readonly MarketingHaveDoc[]) {
+  const gone = (d: MarketingHaveDoc) => typeof d?.artifact === "string"
+    && !MarketingArtifactId.safeParse(d.artifact).success;
+  const list = Array.isArray(have) ? have : [];
+  return { live: Array.isArray(have) ? list.filter((d) => !gone(d)) : have,
+    retired: list.filter(gone).map((d): MarketingBlocked => ({
+      version: d.version, why: `${d.artifact} is no longer made; the `
+        + "stored copy is kept as a record." })) };
 }
 
 function assemble(have: D[], given: z.output<typeof Facts>):
