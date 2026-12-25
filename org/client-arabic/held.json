@@ -19,7 +19,9 @@
     "your letterhead. Type your letters in the Word ",
     "file."
    ],
-   "deck": "your presentation. Open it in PowerPoint."
+   "deck": [
+    "your presentation. Open it in PowerPoint."
+   ]
   },
   "logo-guide": {
    "inside_7": [

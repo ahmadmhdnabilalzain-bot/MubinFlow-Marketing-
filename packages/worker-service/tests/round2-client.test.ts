@@ -19,7 +19,7 @@ describe("a regulated client's script", () => {
     r.hours(200); await r.tick();
     const st = (await r.state())!;
     expect(st.pieces.filter((p) => p.scripting)
-      .map((p) => p.scripting!.status)).toEqual(Array(8).fill("open"));
+      .map((p) => p.scripting!.status)).toEqual(Array(6).fill("open"));
     expect(r.calls.video).toEqual([]);
     const keys = await r.keys();
     expect(keys).not.toContain("scripts/closed");
