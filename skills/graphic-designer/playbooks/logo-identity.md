@@ -8,8 +8,8 @@ A client needs a logo built, cleaned up or applied: new brand, a
 trace of a poor file, a variant set, or identity guidelines.
 
 Router: the Logo Designer owns the logo (`skills/logo-designer`: the
-routes, the drawing, the tests and the files) and the Business Kit
-Designer owns the cards (`skills/business-kit-designer`). This
+routes, the drawing, the tests and the files) and the Brand Identity
+Designer owns the cards (`skills/business-kit`). This
 playbook holds only what the Graphic Designer adds when applying a
 signed identity.
 

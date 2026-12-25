@@ -1,4 +1,4 @@
-# Rubric: trend-analyst
+# Rubric: social-media-manager
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean

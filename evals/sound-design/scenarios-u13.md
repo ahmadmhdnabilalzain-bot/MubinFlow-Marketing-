@@ -1,4 +1,4 @@
-# Scenarios U13: voices, budget, dub sign-off (sound designer)
+# Scenarios U13: voices, budget, dub sign-off (film editor)
 
 Each scenario gives the full input. The agent has only the pack.
 Set 1 ran before the fix and again after; set 2 was written after.

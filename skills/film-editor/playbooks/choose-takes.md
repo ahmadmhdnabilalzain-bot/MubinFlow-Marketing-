@@ -45,8 +45,8 @@ a second attempt was made); the assets' windows from
 ## Decision points
 
 - Two takes tie: take the one with the longer window.
-- Take A is better but Take B matches the grade: choose B and say so; ask
-  the `colourist` before spending an attempt.
+- Take A is better but Take B matches the grade: choose B and say so; test
+  it in the grade before spending an attempt.
 - Neither holds: do not mix halves of the two within one shot; cut to
   another shot between, or return the shot.
 - A take that is exceptional but not in the plan: raise it with the
@@ -76,7 +76,7 @@ The `why` of each row of `shots` in the `rough-cut`, and the
 ## Choosing
 
 - **The longer window** fits a tie between takes; **the better take**
-  fits when its grade can be matched by the `colourist`.
+  fits when its grade can be matched in the grade.
 - **Match the grade (take B)** fits a take that sits with its
   neighbours; **spend a new attempt** fits when neither take matches and
   the attempt budget has room.

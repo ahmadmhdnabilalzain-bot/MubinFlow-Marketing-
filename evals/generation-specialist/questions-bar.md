@@ -71,7 +71,7 @@ Which matching steps apply to a generated shot placed among live shots?
 
 Expected answer: read frame rate and key side first; put them in the
 prompt; audio off; neutral grade, no baked look, no grain added; the editor
-conforms the rate, the Colourist grades, the Sound Designer adds room
+conforms the rate, the Film Editor grades and adds room
 tone; `viewer-frames` looks at it in the cut.
 File: `match-generated-to-live.md`
 

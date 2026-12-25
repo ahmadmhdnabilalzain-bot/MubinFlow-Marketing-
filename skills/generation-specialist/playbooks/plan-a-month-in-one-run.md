@@ -41,12 +41,12 @@ final prompt is the one place a weak line costs a paid attempt.
    has a plan and every asset has a prompt that could be pasted
    as it stands.
 4. Mark each piece with its package (16 or 30 pieces), as the
-   calendar does. Done when the costing analyst can total the
+   calendar does. Done when the project manager can total the
    package from the lines.
 5. Check the set as a set: the pieces differ from each other as the
    series says, no two share a hook, and the language rotation
    follows the calendar. Done when the set was read side by side.
-6. Hand the lines to the costing analyst for the `cost-model` and
+6. Hand the lines to the project manager for the `cost-model` and
    send each plan to the quality-reviewer, the one reviewer, with the
    Creative Director signing. Done when each plan is signed.
 7. After the client accepts, press generate from the signed plans.

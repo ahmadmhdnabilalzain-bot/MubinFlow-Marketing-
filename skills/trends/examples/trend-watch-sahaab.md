@@ -2,7 +2,7 @@
 
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v4, 2027-01-10
-- Author: `trend-analyst`
+- Author: `social-media-manager`
 - Status: signed off
 - Built from: `research-dossier` v2; `trend-watch` v3
 - Reviews: `marketing-strategist`: change, 2027-01-10

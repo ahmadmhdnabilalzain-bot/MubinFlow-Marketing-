@@ -15,7 +15,7 @@ follow this block heading for heading.
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `sound-designer`
+- Author: `film-editor`
 - Status: draft | superseded
 - Built from: `rough-cut` v<n> (required, signed off);
   `generation-plan` v<n> (required, signed off, voice, effects and

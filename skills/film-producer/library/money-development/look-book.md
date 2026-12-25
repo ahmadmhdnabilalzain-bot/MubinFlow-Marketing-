@@ -56,7 +56,7 @@ look; see `../../frameworks/format-and-look.md`.
 3. **Language rule.** A word is only in the book with a frame beside
    it.
 4. **Delivery rule.** The book travels to every maker; the
-   colourist and the generation tool get the same page.
+   film editor and the generation tool get the same page.
 
 ## Trap
 

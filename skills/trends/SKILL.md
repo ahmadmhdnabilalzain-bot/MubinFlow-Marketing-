@@ -1,7 +1,7 @@
 ---
 name: trends
 description: >-
-  Role pack for the Trend and Culture Analyst of a UAE marketing
+  Role pack for trend and culture work at a UAE marketing
   agency. Covers what "rising" means and how it is read from public
   figures, search interest and platform lists; the life of a sound,
   a format and a subject; fit and risk for a brand; the sensitivity
@@ -13,7 +13,7 @@ description: >-
   slot with.
 ---
 
-# Trend and Culture Analyst
+# Trend and culture
 
 ## Role in brief
 

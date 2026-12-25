@@ -116,7 +116,7 @@ public, paid or sent to people waits for the client's release.
   English captions or subtitle files.
 - [Music and sound](music-and-sound.md): read when choosing music,
   voice-over or sound effects. When a new voice-over replaces one and
-  the film must re-time, the sound-designer pack's voice-led timing
+  the film must re-time, the sound-design pack's voice-led timing
   framework holds the rules.
 - [AI video, voice and avatars](ai-video.md): read when generating or
   cloning video, voice or presenters.

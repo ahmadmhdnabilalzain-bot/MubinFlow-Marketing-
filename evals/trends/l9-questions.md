@@ -1,4 +1,4 @@
-# Questions L9: trend-analyst detection, activation, analysis
+# Questions L9: social-media-manager detection, activation, analysis
 
 Answer from the pack alone. Sources are dated 2026-12-14. Expert items
 are marked (expert); selection items (selection).

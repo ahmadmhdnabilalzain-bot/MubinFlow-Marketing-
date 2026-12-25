@@ -2,7 +2,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-02-16
-- Author: `sound-designer`
+- Author: `film-editor`
 - Status: draft
 - Built from: `rough-cut` v1 (signed off); `generation-plan` v1 (signed
   off, voice, effects and music assets accepted); `creative-brief` v1;
@@ -116,8 +116,8 @@ file pattern.
 
 | Item | Owner | Due |
 |---|---|---|
-| Phone-fold read-back at low level | `sound-designer` | 2027-02-17 |
-| Voice test on L1 to L3: transcript | `sound-designer` | 2027-02-17 |
+| Phone-fold read-back at low level | `film-editor` | 2027-02-17 |
+| Voice test on L1 to L3: transcript | `film-editor` | 2027-02-17 |
 | Reveal cut sits 2 frames early | `film-editor` | 2027-02-17 |
 
 ## Hand-off

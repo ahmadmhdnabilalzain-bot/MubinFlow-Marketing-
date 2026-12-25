@@ -207,7 +207,7 @@ Recipes are our reading of what the screen shows, not the studios' code.
 | Reel and globe (Siena) | video textures on curved planes, | web-blocks, |
 | | sliced titles, grain overlay, | shaders |
 | | a sphere of thumbnails | |
-| Gate that starts sound | one press, then the bed | sound-designer |
+| Gate that starts sound | one press, then the bed | film-editor |
 
 - Camera and light: on Lando Norris the page is the camera (flat layers at
   different speeds) and the helmet has a soft studio box light with no cast

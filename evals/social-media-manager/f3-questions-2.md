@@ -4,7 +4,7 @@ Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).
 
 ### F3-Q22 (selection)
-A community manager must reply as the Page on Facebook. Business tools only,
+A social media manager must reply as the Page on Facebook. Business tools only,
 partial with Facebook, or full control, and why not the others?
 
 Expected: Partial access (business tools and Facebook): replying as the Page

@@ -29,11 +29,11 @@ still gets its five-day preview. The preview is not shortened.
    AED 3,600.
 2. Corrected render by the generation agents for the stills: saves 2
    days. Decider: Operations Manager, 28 April. Not priced: cost sheet
-   from the costing analyst.
+   from the project manager.
 3. Staged opening, 15-second cut and stills on 13 May, hero film 20
    May: saves 6 days. Decider: Account Manager with the client's
-   authorised user, 28 April. Not priced: cost sheet from the costing
-   analyst.
+   authorised user, 28 April. Not priced: cost sheet from the project
+   manager.
 
 ## Verdict first
 

@@ -4,7 +4,7 @@ Verified: 2026-12-16. Read when a site sends enquiries to WhatsApp as
 well as, or instead of, a form. This covers the website side: the
 button, the opt-in on the form, what you may promise, and the fields a
 CRM needs. Wiring the WhatsApp Business Platform itself (templates,
-webhooks, sender numbers) belongs to the crm-email-specialist; do not
+webhooks, sender numbers) belongs to the cro-specialist; do not
 build it without their request. We sell no WhatsApp campaigns: this is
 for enquiries and their replies. Basic link syntax is in [forms, CRM and
 WhatsApp](forms-crm-whatsapp.md).

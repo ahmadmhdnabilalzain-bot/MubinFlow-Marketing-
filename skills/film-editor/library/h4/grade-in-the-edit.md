@@ -6,8 +6,8 @@ Verified: 2026-12-14
 
 Use it when the editor balances shots to see a cut, checks that a file
 will pass a delivery's range, or prepares the hand-off to the grade.
-The grade itself belongs to the colourist pack, not loaded here:
-the colourist pack is the owner of looks.
+The grade itself belongs to the colour-grading pack, not loaded here:
+the colour-grading pack is the owner of looks.
 It adds numbers to
 [colour correction](../../../video-editing/colour-correction.md) and
 [scopes](../../../video-editing/colour-scopes-and-transforms.md).
@@ -17,7 +17,7 @@ It adds numbers to
 Does: exposure and white balance match so shots sit together; one
 node or one adjustment layer for a scene; flag shots that cannot match.
 Does not: set a look, change the colour space of the project, or crush
-the shadows to "pop"; that is the colourist's, and it leaves no
+the shadows to "pop"; that is the grade's, and it leaves no
 headroom for the grade.
 
 ## Method 1: range check by numbers
@@ -57,7 +57,7 @@ Trap: a laptop in a bright room misleads; do not trust it for contrast.
   and timeline grades survive; an adjustment clip colours many shots;
   the cache can store the colour output of a clip [S7100].
 - Premiere and Final Cut: colour corrections are effects on the clip;
-  send out by XML or AAF, or a round trip; the colourist usually
+  send out by XML or AAF, or a round trip; the grade usually
   re-builds from the source. [judgment]
 - Rule: the editor's balance is a guide; label it "guide grade" on
   the hand-off.
@@ -66,7 +66,7 @@ Trap: a laptop in a bright room misleads; do not trust it for contrast.
 
 - Quick match in the edit: fits a same-day event cut or a phone film.
   It does not fit a brand film where colour is the brand.
-- Hand to the colourist: fits any film with a brand colour, skin tone
+- Hand to the grade pass: fits any film with a brand colour, skin tone
   concerns or a mixed-camera shoot. It does not fit a 15 s bumper
   against a deadline of hours; one adjustment layer does.
 - Range check by number: fits every delivery. Eyes only: fits nothing

@@ -38,7 +38,7 @@ direction, so every Arabic frame goes through the Arabic gate
    crop, not only the master.
 5. **Light and contrast.** Say the plain area is lighter or darker than
    the type will be, evenly, with no gradient banding that the renderer
-   would have to fight (see the colourist for the grade).
+   would have to fight (see the film editor for the grade).
 6. **No faux lettering.** End the picture prompt with "no text, no
    signs, no logos, no watermark". Where a street or a shelf is in frame,
    add "any writing is out of focus and unreadable".

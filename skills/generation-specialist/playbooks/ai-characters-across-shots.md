@@ -79,7 +79,7 @@ specific person, and brings the consent rows.
    hold; never make a look-alike of a public figure; never present a generated
    character as a real customer, a patient or an employee. Done when
    the label is recorded for compliance review.
-8. Give the `colourist` the skin tone value and the sheet id so skin
+8. Give the `film-editor` the skin tone value and the sheet id so skin
    is held across shots; give the `film-editor` the list of shots by
    character so the cut can be checked for continuity.
 9. When a character cannot be held in a shot (a crowd, a profile at

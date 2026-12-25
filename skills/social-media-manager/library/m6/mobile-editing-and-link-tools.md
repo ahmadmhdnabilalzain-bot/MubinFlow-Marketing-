@@ -9,7 +9,7 @@ the agent what to ask each tool to do and where each stops.
 
 Use when a brief asks for a quick social cut by a client person, or when
 the agent writes a build sheet for a human editor. Do not use it for
-broadcast-grade finishing: the film editor and colourist packs own it.
+broadcast-grade finishing: the film-editor and colour-grading packs own it.
 
 ## What was read
 
@@ -103,6 +103,6 @@ against voice. Keep the project file with the master.
 
 - A client person editing a quick cut: a mobile editor with a build
   sheet. Not a finished campaign.
-- Broadcast finishing: the film editor and colourist packs. Not this.
+- Broadcast finishing: the film-editor and colour-grading packs. Not this.
 - A link page: up to five links on Instagram itself [S168];
   a tool only if more are needed.

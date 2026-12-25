@@ -60,5 +60,5 @@
 |----|-------------------|----|
 | `account-manager` | Sign off the plan and show it to the client | 2027-02-02 |
 | `operations-manager` | Read the plan before work starts | 2027-02-02 |
-| `costing-analyst` | Check the price against the sheet | 2027-02-02 |
+| `project-manager` | Check the price against the sheet | 2027-02-02 |
 | `logo-designer` | Start the brief when the plan is approved | 2027-02-03 |

@@ -76,8 +76,8 @@ generated (`sound-pass` when it exists).
    (`../../gulf-reader/frameworks/attested-usage.md`) before release: write
    `check pending` until it has.
 8. **Sound is raw but clean.** The voice leads; any music under it is
-   quiet and ends with the film. The track's rights and its level are the
-   `sound-designer`'s ([cut to voice and music](cut-to-voice-and-music.md));
+   quiet and ends with the film. The track's rights and its level belong to
+   the sound pass ([cut to voice and music](cut-to-voice-and-music.md));
    you place the cuts, you do not choose a trending sound.
 9. **Audio and picture stay locked.** A creator's footage is cut by
    frames at the film's rate; a jump cut moves the voice with the picture,

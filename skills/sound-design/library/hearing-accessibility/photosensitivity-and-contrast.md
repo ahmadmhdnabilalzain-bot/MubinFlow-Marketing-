@@ -2,8 +2,8 @@
 
 Read when a cut has strobes, lightning, camera flashes, a flashing
 call-to-action or light text over a changing picture. The editor's own
-pack holds the full cut method; this file gives the measures the sound
-designer meets at the mix, where a beat-synced flash is added. Verified:
+pack holds the full cut method; this file gives the measures the film
+editor meets at the mix, where a beat-synced flash is added. Verified:
 2026-12-14. Tags: [S#] source; [judgment]; [run here]; [not run].
 
 ## What was run, and what was not

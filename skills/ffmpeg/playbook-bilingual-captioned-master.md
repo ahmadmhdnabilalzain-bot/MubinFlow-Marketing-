@@ -20,7 +20,7 @@ platform list.
 
 ## Steps
 
-1. Probe the cut; check its audio is the final mix (sound-designer
+1. Probe the cut; check its audio is the final mix (sound-design
    sign-off). Done when the probe JSON and the sign-off are in the job.
 2. Validate the caption files: UTF-8, times ascending, no overlap,
    no empty events, Arabic lines wrapped in the embedding marks. Done

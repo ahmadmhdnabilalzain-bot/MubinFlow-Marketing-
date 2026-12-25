@@ -17,7 +17,7 @@ description: >-
 
 ## What this pack is for
 
-The sound designer, the generation specialist and the copywriter use
+The film editor, the generation specialist and the copywriter use
 it. It holds what an expert in this platform knows: what each model
 and endpoint takes, what it costs, how it fails, how to get the best
 audio from it, and how to tell a good result from a cheap one.

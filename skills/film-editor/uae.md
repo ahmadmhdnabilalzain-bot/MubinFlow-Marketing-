@@ -67,7 +67,7 @@ cut.
   no eating or drinking in daytime scenes (the agency's rule, [judgment];
   the dates and the rule's scope are in
   [uae-market](../uae-market/SKILL.md)); evening-first light; the music
-  and voice lower; the `sound-designer` knows the rule for music.
+  and voice lower; the sound-design pack holds the rule for music.
 - Eid and National Day: brighter and faster, but a day of mourning or a
   solemn day (Commemoration Day) has no sale creative [judgment]. Ask the
   `social-media-manager` for the calendar.

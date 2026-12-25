@@ -285,7 +285,7 @@ delivery (= high), standard, high; fps 1 to 240; workers 1 to 24, about
   CRF set to the platform's cap, because the default is large.
 - Format: MP4 for a finished post; WebM or MOV with a transparent
   page for a graphic that an editor will lay over footage; PNG
-  sequence when a compositor needs every frame; never GIF, even for a
+  sequence when compositing needs every frame; never GIF, even for a
   platform that refuses video.
 - In the page: anime.js for tweens (MIT); a hand-written `renderAt(t)`
   for paths and for particles over a real picture; no library that reads

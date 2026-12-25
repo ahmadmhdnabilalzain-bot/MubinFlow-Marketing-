@@ -15,16 +15,16 @@ sound mix, every grade and every cut the agent drafts.
 |---|---|---|---|
 | Sound mixes | 8 | 15 | 2 |
 | Agent-drafted cuts awaiting a human | 12 | 10 | 2 |
-| Colourist | 5 | 12 | 1 |
+| Grades | 5 | 12 | 1 |
 
 ```
 scripts/signoff-draw.mjs --stage-hours 13 --available 18 \
   --signoff "sound mixes:8:15" \
-  --signoff "agent-drafted cuts:12:10" --signoff "colourist:5:12"
+  --signoff "agent-drafted cuts:12:10" --signoff "grades:5:12"
 sign-off draw per week:
   sound mixes: 2 h
   agent-drafted cuts: 2 h
-  colourist: 1 h
+  grades: 1 h
 draw 5 h; stage hours now 18
 load 72.2% -> 100.0%
 (at or over 100%: the queue grows)

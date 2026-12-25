@@ -124,7 +124,7 @@ regulated sector: nothing here is a claim of approval or compliance.
 - sk-pic-3, a label smeared: trigger, the label row refused; fall-back,
   composite the three product photographs onto a generated empty shelf
   (the `composite-pass`).
-- sk-pic-2c, the gap is the wrong size: trigger, the compositor says so;
+- sk-pic-2c, the gap is the wrong size: trigger, the film editor says so;
   fall-back, regenerate the plate once.
 
 Changed from the production plan: The production plan's P4, a before-and-after

@@ -83,7 +83,5 @@ Not applicable: nothing is open that the cut cannot hold.
 
 | To | What they do next | By |
 |---|---|---|
-| `colourist` | Match s01 to s05, one clip | 2027-05-13 |
-| `sound-designer` | Mix to speech cuts; room tone | 2027-05-13 |
-| `compositor` | Real van and logo in s06 | 2027-05-13 |
+| `film-editor` | Grade, mix and composite passes | 2027-05-13 |
 | `quality-reviewer` | Check sizes against the source pixels | 2027-05-11 |

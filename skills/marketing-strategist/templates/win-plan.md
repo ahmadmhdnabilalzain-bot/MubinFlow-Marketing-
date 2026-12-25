@@ -3,10 +3,10 @@
 Produced by the Marketing Strategist once for a new client, after the research
 dossier and the assessments chosen for this client are signed off and before
 the agency's recommendation. The Creative Director, the Social Media Manager,
-the Performance Lead and the Trend Analyst review it; the Managing Director
-signs it off. The Account Manager reads it to write the recommendation. It is
-the agency's own working paper: **never shown to a client**, and no leader is
-named in anything a client sees (LEDGER 4ba). Playbook: [how we
+the Performance Lead and the Social Media Manager review it; the Managing
+Director signs it off. The Account Manager reads it to write the recommendation.
+It is the agency's own working paper: **never shown to a client**, and no leader
+is named in anything a client sees (LEDGER 4ba). Playbook: [how we
 win](../playbooks/win-plan.md). The whole structure sits in the block below.
 
 ```
@@ -18,7 +18,7 @@ win](../playbooks/win-plan.md). The whole structure sits in the block below.
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `research-dossier` v<n>; the chosen `assessment-*` v<n>
 - Reviews: `creative-director`, `social-media-manager`,
-  `performance-lead`, `trend-analyst`: agree | change | object,
+  `performance-lead`, `social-media-manager`: agree | change | object,
   YYYY-MM-DD
 - Sign-off: `managing-director`, YYYY-MM-DD
 
@@ -56,7 +56,7 @@ win](../playbooks/win-plan.md). The whole structure sits in the block below.
 ## Hand-off
 | To | What they do next | By |
 | `account-manager` | <carry it on, unnamed> | <YYYY-MM-DD> |
-| `trend-analyst` | <read what none of them does> | <YYYY-MM-DD> |
+| `social-media-manager` | <read what none of them does> | <YYYY-MM-DD> |
 ```
 
 For a B2B bid, read the buyer's request for proposal for the priority

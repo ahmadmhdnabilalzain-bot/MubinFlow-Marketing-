@@ -137,4 +137,4 @@ long the gap between trigger and alert was. That gap is the metric.
 - A first illness report: level 2 and a log; a second in seven days:
   level 3. Not a public reply naming the cause.
 
-[imp]: ../../community-manager/frameworks/impersonators-and-fraud-accounts.md
+[imp]: ../../community/frameworks/impersonators-and-fraud-accounts.md

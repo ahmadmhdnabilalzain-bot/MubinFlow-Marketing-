@@ -38,7 +38,7 @@ acting.
   measurement error in quality control. [S1] For QC use +-0.2 LU, or
   +-1.0 LU where the target is not practically achievable. The 0.5 LU
   in the ITU report's table [S10] is the 2014 revision's figure: use
-  it only if the broadcaster's sheet states it (sound-designer
+  it only if the broadcaster's sheet states it (sound-design
   S6900).
 - True peak at most -1 dBTP in production, measurement tolerance +-0.3
   dB; distribution systems may need lower. [S1]

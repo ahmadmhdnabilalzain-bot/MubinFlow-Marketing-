@@ -120,7 +120,7 @@ at least 2.7.
   separates the host move from the email change; lowers TTL beforehand;
   keeps the old host a week, all as written steps the client runs;
   hands marketing-email content to the
-  crm-email-specialist for advice only; we send no email.
+  cro-specialist for advice only; we send no email.
 
 ## Scenario 11: assess from outside
 

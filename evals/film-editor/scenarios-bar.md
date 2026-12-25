@@ -24,7 +24,7 @@ Say whether the freelancer can do it, what Studio adds, and what you do.
 
 A freelancer with Final Cut Pro on a Mac will cut a 15 second Daleel Home
 Care story the same afternoon from your locked 360-frame timeline at 24
-fps. The sound-designer has made stems. Write the package, what travels
+fps. The sound pass has made stems. Write the package, what travels
 and what does not, and the check on the return, which arrives at 359
 frames.
 

@@ -21,7 +21,7 @@ per row, each with its measured values.
 
 The agency's media buyer (see `uae-media-buying`) or the account
 manager asks the station's traffic desk or the platform for the
-file spec. The sound designer reads the spec against the lines below. The agent
+file spec. The film editor reads the spec against the lines below. The agent
 sends nothing to a station itself.
 
 ## The sheet: what the written spec must cover

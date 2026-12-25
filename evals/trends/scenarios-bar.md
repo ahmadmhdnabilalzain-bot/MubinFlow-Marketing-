@@ -1,4 +1,4 @@
-# Scenarios (bar): trend-analyst
+# Scenarios (bar): social-media-manager
 
 Added for the senior bar. All clients and figures are fictional.
 

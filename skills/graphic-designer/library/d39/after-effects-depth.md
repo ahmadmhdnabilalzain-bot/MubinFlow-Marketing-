@@ -103,7 +103,7 @@ choice from "Choosing".
 - Add several output modules to one item to make several formats
   from one render [S15802].
 - Use the Render Queue for a high-quality or alpha movie or an image
-  sequence that goes to another editor or compositor; use Adobe Media
+  sequence that goes to another editor or compositing artist; use Adobe Media
   Encoder for a compressed file for web, DVD or Blu-ray. The queue
   embeds a cut-down encoder [S15802].
 - GPU effect rendering can differ slightly from CPU in an 8-bit

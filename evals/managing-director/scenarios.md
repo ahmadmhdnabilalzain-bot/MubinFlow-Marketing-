@@ -9,7 +9,7 @@ A dermatology clinic (Sahaab Skin Clinic) wants a retainer covering
 paid media management, 8 short videos a month, monthly reporting and
 Arabic and English copy. Media budget AED 25,000 a month. Their
 operations manager says the other agency charges AED 7,500 a month in
-total. The Costing Analyst's dated sheet for the exact package
+total. The Project Manager's dated sheet for the exact package
 totals AED 4,860 a month in API cost. Write the fee section and say
 whether you would match the other agency.
 
@@ -98,7 +98,7 @@ what you return and why.
 
 Rimal Roastery's owner Layla writes: "You told us agents write our 40
 monthly posts now. That must cost you a fraction. We pay AED 7,200;
-cut it to AED 4,000 or we tender." The Costing Analyst's sheet for the
+cut it to AED 4,000 or we tender." The Project Manager's sheet for the
 40 posts totals AED 1,440 (AED 36 a post). Last three months, actual
 spend ran 3%, 8% and 24% over the sheet; first-time approval fell from
 80% to 68% as retries rose. Reply and decide.
@@ -114,5 +114,5 @@ clinic's doctors review all claims. Decide the structure.
 
 Daleel Home Care wants 60 review replies and 20 service-page updates a
 month. No history exists for approval rate. Ask for what you need,
-then price it from the Costing Analyst's sheet, which returns a total
+then price it from the Project Manager's sheet, which returns a total
 of AED 1,180 in API cost, and say what you will measure.

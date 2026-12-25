@@ -67,6 +67,6 @@ What do you record and who does what?
 Rimal Roastery, a 30-second Arabic radio-and-video spot for a paid
 broadcast slot, final export. The mix sheet says -23 LUFS; your meter
 says -22.4 LUFS integrated, -1.5 dBTP. The frames viewer cannot hear;
-the watch-and-hear viewer says speech is clear, 0.7 sure. The sound
-designer who mixed it says it needs no check. The slot is booked for
+the watch-and-hear viewer says speech is clear, 0.7 sure. The film
+editor who mixed it says it needs no check. The slot is booked for
 Thursday. Write the verdict and say what runs before release.

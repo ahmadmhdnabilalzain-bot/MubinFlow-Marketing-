@@ -1,4 +1,4 @@
-# Rubric: sound-designer (stretch)
+# Rubric: film-editor (stretch)
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 world-class. The
 pack passes when no scenario scores 0 and the mean is at least 2.7.
