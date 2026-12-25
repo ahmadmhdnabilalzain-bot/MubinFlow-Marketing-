@@ -8,7 +8,7 @@ import { ALL_SERVICES, ROOT, TASK, fakeHost, make, scripted }
   from "./kit";
 
 const WEBSITE = ["always", "website"];
-const OUT = ["out-of-home", "platform-specs"];
+const OUT = ["platform-specs"];
 const task = { ...TASK, agent: "graphic-designer",
   artifact: "design-deliverable" } as never;
 
@@ -24,6 +24,8 @@ describe("packs follow the job's services (LEDGER 4on)", () => {
     () => {
       const { a, packs, access, know } = scoped(WEBSITE);
       const ids = packs.map((p) => p.id);
+      // 5di: the out-of-home pack left with its service
+      expect(a.packs.map((p) => p.id)).not.toContain("out-of-home");
       for (const id of OUT) {
         expect(a.packs.map((p) => p.id)).toContain(id);
         expect(ids).not.toContain(id);
