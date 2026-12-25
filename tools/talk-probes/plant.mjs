@@ -18,6 +18,9 @@ const callers = () => [...new Error().stack.matchAll(
   /\/(tools\/(?!talk-probes)[\w./-]+?\.mjs):(\d+)/g)]
   .map((m) => ({ file: m[1], at: `${m[1]}:${m[2]}` }));
 
+/** True where the code asks a side to confirm it has a ruling: its
+ * answer is an acknowledgement, never the ruled work. */
+const having = () => /\bconfirmHad\b/.test(new Error().stack);
 // `proceed` is how a ruling says the same where it has no `stands`
 /** The stand-in's reply, with a ruling turned against the work. */
 function turned(out, files) {
@@ -68,9 +71,11 @@ export function plant(fn) {
     const files = callers();
     const after = seen.ruled > 0;
     const given = args(a);
+    const asked = having();
     const { exact, loose } = keys(a);
     const out = (v) => {
-      const have = typeof json(textOf(v))?.confirmed === 'boolean';
+      const have = asked
+        && typeof json(textOf(v))?.confirmed === 'boolean';
       const made = turned(v, files);
       if (made !== v || have) return made;
       if (!after) {

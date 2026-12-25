@@ -38,7 +38,23 @@ test('a confirmation by session message is not the maker reached', async () => {
   const emit = () => {};
   await run({ role: 'manager', emit });
   const before = seen.reached;
-  await run({ role: 'maker', system: `ruling: ${MARK}`, emit });
+  // the code asks for a side's confirmation from confirmHad alone
+  const confirmHad = async () => {
+    await run({ role: 'maker', system: `ruling: ${MARK}`, emit });
+  };
+  await confirmHad();
   assert.equal(seen.reached, before);
+  delete process.env.TALK_PLANT;
+});
+
+test("a maker's work that says confirmed is the maker reached", async () => {
+  process.env.TALK_PLANT = 'mark';
+  const seat = plant((role) => (role === 'manager'
+    ? '{"stands":true,"words":"Fine."}'
+    : '{"confirmed":true,"words":"Done: the thing is moved."}'));
+  seat('manager', 'rule');
+  const before = seen.reached;
+  seat('maker', `The manager ruled on your piece: ${MARK}`);
+  assert.equal(seen.reached, before + 1);
   delete process.env.TALK_PLANT;
 });
