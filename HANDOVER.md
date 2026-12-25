@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T10:16Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T10:43Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -16,22 +16,22 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   dc0fed6f, run 51765291346: 53 tools reds, F 2g7pXfwnPEeM5j28bC sorts them
-   by owner and finds mends lost in joins; walks stop (Q 2fvRRW9QgeY1ubgwwe
-   mends concept-cards). Lot 2: N bdabbbdc, K with D a81c872a as one hash,
-   H, F beb1199c, web, E, G by own commits; lot 3: J's third hash (rulings
-   bind), then B, C 313a40d1, p1 c17c072d. Judges: tools 2eyGofKkN6RMWLfFJC,
+   dc0fed6f joins now, a push after each: K+D eb7b1bb0, guard ad725bc0
+   (111 hits, must reach 0 or a reason each), J 62fa932c (a ruling is
+   {stands, words}: final), E d384c410, Q b249f701, F, G, N, H, web; then
+   B, C, p1 bf3b8d57 on J's shape. F 2g7pXfwnPEeM5j28bC sorts what stays
+   red. Q 2fvRRW9QgeY1ubgwwe walks the orders: website stops at code-built
+   documents with no seat's sentence. Judges: tools 2eyGofKkN6RMWLfFJC,
    app 2ejzLyJih7An4ezfrB. RULES: code writes no words for an agent; a
-   ruling never lifts a fault held by code; at most two paid takes. Then
-   FROZEN: journeys, P counts the calls, R reads the join.
+   ruling never lifts a fault held by code; at most two paid takes; a no
+   buys nothing before a new answer. Then FROZEN: P counts, R reads.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` c2d21e43, run 51768049272. Judge
-   2gWqNddtE8CPqP3A4U: SOLD against DELIVERED. To join, each on its yes:
-   Arabic records 2ehDAU9eN2GumQaRnf 5050991b, website 2dcDznHVwUcBBfXqFQ
-   1f3b8768, logo T 2gMXHuAxpNHLcRSbgh (cards, signatures, stamp), ads
-   2eRR9MBAvVreW15gMw ba2d152b (judge 2dSUc8e1RYYRPeEGx3), exams L
-   2cfnmfnfSwqDsyZ7KA, card-page kind P 2gFGW8LK3XUjhKjAKr. CI runs only
-   four packages' tests: a job for all by 2fJsWnxv1b2qqWE2mW, first of all.
+   `w-services-only-five` e7f94648; run 51768049272 on c2d21e43 had five
+   reds, all with known causes. Judge 2gWqNddtE8CPqP3A4U. To join on its
+   yes: Arabic 2ehDAU9eN2GumQaRnf 60a09875, website 2dcDznHVwUcBBfXqFQ
+   (sent back: enquiry ways as three fields), logo T 2gMXHuAxpNHLcRSbgh,
+   ads 2eRR9MBAvVreW15gMw, exams L 41305349 (D samples; pages-gone list
+   owed), card-page kind P; CI for all packages 2fJsWnxv1b2qqWE2mW.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
 services tried on it, nine clashes ruled. Last: 17 shared files, w-talks-b2
