@@ -201,7 +201,7 @@ describe("the other operations", () => {
       await h.s.create(h.client, "audience-spec", aud);
       const mk = (n: number, more: object) => fx("action", h.client,
         { id: uid(n), idempotencyKey: `key-other-${n}`, platform:
-          "meta-ads", agent: "cro-specialist", dueAt: DUE,
+          "meta-ads", agent: "ppc-specialist", dueAt: DUE,
         allowedBy: { by: "person", release: uid(900) }, ...more });
       const a = mk(51, { classId: "upload-audience-or-outcomes-to-ad-platform",
         payload: { type: "audience", ref: aud.id,

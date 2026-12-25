@@ -1,4 +1,4 @@
-// The five agents that took over seats, each on a document it took over,
+// The agents that took over seats, each on a document it took over,
 // through the real tool host with the scripted runner stand-in: the maker
 // submits, the row's reviewers and signer act, and the maker is refused
 // its own review. `ORG23_WALK=<file>` also writes what happened.
@@ -23,10 +23,6 @@ const WALKS = [
     packs: ["colour-grading", "sound-design", "compositing"] },
   { agent: "social-media-manager", artifact: "community-rules",
     packs: ["community", "trends"] },
-  { agent: "project-manager", artifact: "cost-model", key: "k1",
-    packs: ["costing"] },
-  { agent: "cro-specialist", artifact: "lifecycle-map",
-    packs: ["crm-email"] },
   { agent: "logo-designer", artifact: "business-kit",
     packs: ["business-kit"] },
 ] as const;

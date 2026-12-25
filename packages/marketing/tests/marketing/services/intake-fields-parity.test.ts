@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_INTAKE_RECORDS,
   MARKETING_INTAKE_SCENARIOS, MARKETING_INTAKE_SERVICES,
-  MARKETING_INTAKE_STAGES, MARKETING_SIGNUP_COMING,
+  MARKETING_INTAKE_STAGES,
   MARKETING_SIGNUP_SERVICES, marketingClientArabicShown,
   marketingClientLineHeld,
 } from "@payroll/contract";
@@ -27,14 +27,13 @@ describe("the intake chat's lists", () => {
     expect(org.scenarios).toEqual([...MARKETING_INTAKE_SCENARIOS]);
     expect(org.floor).toBeUndefined();
   });
-  it("every service of org/services.json that is ordered or coming "
+  it("every service of org/services.json that is ordered "
     + "has a question set, and nothing else has one", () => {
     const skip = ["always", "agency-only", "standalone"];
     const ids = json("org/services.json").services.map(
       (s: { id: string }) => s.id).filter((i: string) => !skip.includes(i));
     expect([...ids].sort()).toEqual([...MARKETING_INTAKE_SERVICES].sort());
-    for (const s of [...MARKETING_SIGNUP_SERVICES,
-      ...MARKETING_SIGNUP_COMING]) {
+    for (const s of MARKETING_SIGNUP_SERVICES) {
       expect(MARKETING_INTAKE_SERVICES).toContain(s);
     }
     const files = readdirSync(new URL("org/intake/", ROOT))
