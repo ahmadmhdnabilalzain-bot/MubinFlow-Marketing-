@@ -14,8 +14,6 @@ only: we do not sell them.
 
 - [Whole-site copy](library/l8/site-copy.md): home, about, service,
   pricing, contact.
-- [Email craft](library/l8/email-craft.md): subject lines, previews,
-  sequences.
 - [Push, in-app, chatbot](library/l8/push-and-chatbot-copy.md)
 - [App store copy](library/l8/app-store-copy.md): limits, keywords,
   with a checker.

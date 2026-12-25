@@ -1203,26 +1203,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: Widescreen 16:9 is the default; Standard 4:3 and custom sizes
 
-## S5123
-- title: Gmail is clipping my email
-- publisher: Mailchimp Help
-- url: https://mailchimp.com/help/gmail-is-clipping-my-email/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: Gmail clips messages larger than 102 KB behind a View entire
-  message link
-
-## S5124
-- title: Can I email: support tables for HTML and CSS in emails
-- publisher: caniemail.com
-- url: https://www.caniemail.com/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: per-client support of HTML and CSS features in email; latest-
-  feature list
-
 ## S5125
 - title: Set up Brand Kits
 - publisher: Canva Help Center

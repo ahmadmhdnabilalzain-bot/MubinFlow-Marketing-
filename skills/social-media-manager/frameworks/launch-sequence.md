@@ -76,8 +76,7 @@ signs up (4so). The client arranges it, or the tier is left out.
   client's release, at the agreed minute, labelled "Ad" or the Arabic
   word first and with the platform's paid label, through the creator's
   own account, never the client's. Permit number on file or the
-  exemption in writing ([permits checklist](
-  ../checklists/creator-and-shoot-permits.md)).
+  exemption in writing.
 - Tier B: six to ten mid or micro creators who fit the product,
   briefed with the same facts, embargoed to the same release.
 - Tier C: gifted pieces to a few dozen small accounts; gifted is still

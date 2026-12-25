@@ -3,9 +3,7 @@
 Verified: 2026-12-14
 
 An ambassador programme is a standing group of creators or customers who
-represent a brand over months for a defined return. The pack's [UGC and
-advocacy](../../playbooks/ugc-and-advocacy.md) covers customer content; this
-file designs the programme.
+represent a brand over months for a defined return.
 
 **Advice only: not a service we sell** (no influencer or creator
 work until talent signs up, 4so).

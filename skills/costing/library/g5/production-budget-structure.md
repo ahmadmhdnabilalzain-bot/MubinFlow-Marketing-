@@ -14,7 +14,7 @@ sheet covers API cost only; a shoot is a quote line apart, at its price
 ## When to use, and when not
 
 Use when a client wants live footage, photography with a crew, or a
-hybrid film ([hybrid shoot](../../frameworks/hybrid-shoot-and-quotes.md)).
+hybrid film.
 Do not use for generated film: that is the cost sheet. Do not use for
 a phone-shot clip by the client's own staff: no crew line exists.
 

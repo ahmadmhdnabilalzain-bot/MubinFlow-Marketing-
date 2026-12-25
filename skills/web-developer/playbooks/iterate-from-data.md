@@ -38,9 +38,7 @@ why. Do not change a design on a heatmap alone. [judgment]
    phone field because the keyboard type is wrong") and the cheapest
    test: a fix you can verify, or a test.
 6. **Choose: fix or test.** Fix at once what is plainly broken (error,
-   overlap, wrong keyboard). Test a preference or a change with
-   unclear direction; hand to the cro-specialist; see
-   [A/B hooks](../frameworks/ab-test-hooks.md).
+   overlap, wrong keyboard). A preference waits for data.
 7. **Prove the change:** same measures, same segment, a full
    business cycle (at least two weeks) before calling a win.
    [judgment]

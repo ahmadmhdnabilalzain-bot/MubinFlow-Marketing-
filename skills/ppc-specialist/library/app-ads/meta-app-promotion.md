@@ -10,29 +10,29 @@ Instagram. Ad policies are in [compliance](../../../compliance/SKILL.md).
 - Advantage+ app campaigns (formerly Automated App Ads): one campaign,
   one ad set, many ads, with machine-learning adjustments instead of
   manual ones; the page states manual and Advantage+ both allow up to
-  50 creative combinations. [S35]
-- Only the auction buying type is supported. [S35]
+  50 creative combinations. [S41114]
+- Only the auction buying type is supported. [S41114]
 - Marketing API: from version 25.0 the old
   `SMART_APP_PROMOTION` field cannot create these campaigns; developers
   use Advantage+ audience, budget and placements with an
-  `advantage_state`. [S35] A team that builds through the API must
+  `advantage_state`. [S41114] A team that builds through the API must
   check its version before relying on old scripts.
-- Needs ads_management and ads_read permissions. [S35]
+- Needs ads_management and ads_read permissions. [S41114]
 
 ## iOS limits (SKAdNetwork and AEM)
 
 - Per Meta app ID, for iOS 14 and later: 9 campaigns, across up to 9
-  ad accounts, and 5 ad sets. [S36]
+  ad accounts, and 5 ad sets. [S41115]
 - The promoted app must be an App Store app; the Meta Business SDK
-  must be at least version 8.0 (or the partner SDK updated). [S36]
+  must be at least version 8.0 (or the partner SDK updated). [S41115]
 - Once an SKAdNetwork campaign is live, the promoted object and the
-  attribution flag cannot be edited. [S36]
+  attribution flag cannot be edited. [S41115]
 - Deferred deep linking is not available for new iOS 14 and later
-  SKAdNetwork campaigns. [S36]
+  SKAdNetwork campaigns. [S41115]
 - Aggregated Event Measurement for app events does not support custom
   event optimisation; the help page read on 11 Dec 2026 gives no event
-  count, so quote none. [S36]
-- Cost-per-action billing is not available on such ad sets. [S36]
+  count, so quote none. [S41115]
+- Cost-per-action billing is not available on such ad sets. [S41115]
 
 ## Re-read 2026-12-14 [S14435]
 
@@ -68,9 +68,9 @@ strategy TARGET_COST not available with Campaign Budget Optimization.
 ## Failure modes
 
 - Creating a second SKAdNetwork campaign for an app already promoted
-  in another ad account (not allowed). [S36]
+  in another ad account (not allowed). [S41115]
 - Choosing events wrongly after the campaign is live (flag locked).
-  [S36]
+  [S41115]
 - Buying installs and measuring revenue ten days later: iOS reports
   are delayed by Apple's postback timing
   ([skan-adattributionkit](skan-adattributionkit.md)).
@@ -84,9 +84,10 @@ date read before acting.
   ads. Not manual ad sets by interest, which the format removes.
 - A fintech or loan app that falls under a special ad category:
   the Advantage+ app campaign cannot carry one, so use the manual
-  structure and read the policy first ([compliance](../../../compliance/SKILL.md)).
+  structure and read the policy first
+  ([compliance](../../../compliance/SKILL.md)).
 - iOS app already promoted by another agency's ad account: stop; a
-  second SKAdNetwork campaign for the same app is not allowed [S36].
+  second SKAdNetwork campaign for the same app is not allowed [S41115].
 - Need target cost on iOS: with Campaign Budget Optimization the
   TARGET_COST strategy is unavailable; budget at ad set level.
 
@@ -97,8 +98,8 @@ date read before acting.
 
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
-against the page text by script, with every mismatch read by hand: [S36].
-Not readable today (bot check, script-only page or empty): [S35] [S14435].
+against the page text by script, with every mismatch read by hand: [S41115].
+Not readable today (bot check, script-only page or empty): [S41114] [S14435].
 Lines resting only on them keep the earlier dated reading and are [unverified]
 until the page can be read again.
 Items tagged [judgment] are the pack's own methods; the vendor settings they

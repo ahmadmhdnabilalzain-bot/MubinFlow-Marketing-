@@ -158,7 +158,6 @@ comments: PPC Specialist. Leads: client contact, Conversion Specialist.
 - [Comment crisis](playbooks/run-a-comment-crisis.md): volume or anger spikes.
 - [Comments to ideas](playbooks/turn-comments-into-ideas.md): read weekly.
 - [Advocate programme](playbooks/run-an-advocate-programme.md): repeat fans.
-- [UGC and creators](playbooks/source-and-brief-ugc-creators.md): held (4so).
 - [DM funnels](playbooks/run-dm-funnels-and-shop-questions.md): keyword
   trigger, link in a DM, shop question.
 - [Write the rules](playbooks/write-community-rules.md): read to build or

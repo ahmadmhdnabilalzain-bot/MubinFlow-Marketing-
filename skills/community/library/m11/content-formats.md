@@ -2,8 +2,7 @@
 
 Use when a members' space needs content that members make or star in:
 a customer showcase, a member spotlight, a question of the week, a
-"how I use it" thread. Not for paid creator work (see
-[UGC creators](../../playbooks/source-and-brief-ugc-creators.md))
+"how I use it" thread. Not for paid creator work
 or the advocate list (see
 [advocate programme](../../playbooks/run-an-advocate-programme.md)).
 

@@ -83,9 +83,6 @@ Worked: a 20-second film at 1080p = 20 x 0.20 / 0.9 = USD 4.44 on Happy Wan.
   reverse-costing-and-vat.md).
 - A plan over several months: [multi-month](
   ../playbooks/cost-a-multi-month-package.md).
-- A live shoot inside a package: [hybrid](hybrid-shoot-and-quotes.md);
-  a shoot the agency arranges: [field-work card](
-  field-work-card.md), the shooter's quote at cost, never cost times a
   number.
 
 ## Check first when a sheet looks wrong

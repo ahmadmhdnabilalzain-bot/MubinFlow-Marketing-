@@ -7,8 +7,6 @@ repeated. UAE only; no foreign figure is used.
 
 ## Playbooks
 
-- [Quote a shoot](playbook-quote-a-shoot.md): read to price a shoot,
-  brief to signed estimate.
 - [Develop a concept](playbook-develop-a-concept.md): read to go from
   goal to approved treatment.
 - [Stripboard and call sheet](stripboard-and-call-sheet.md): read to
@@ -34,8 +32,6 @@ repeated. UAE only; no foreign figure is used.
   shortlisting and several desks.
 - [Schedule and float](schedule-and-float.md): read for the critical
   path and post time.
-- [UAE shoot windows](uae-shoot-windows.md): read to pick a month and
-  hours.
 - [Drone and permit lead times](drone-and-permit-lead-times.md): read
   to set a trigger date and fallback.
 

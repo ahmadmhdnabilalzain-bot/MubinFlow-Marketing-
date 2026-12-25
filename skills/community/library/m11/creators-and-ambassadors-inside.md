@@ -3,8 +3,7 @@
 Use when a creator, an influencer or an ambassador is already inside
 the client's community, posts in it, or is about to be added to it,
 and something needs deciding: where they post, who answers them, what
-happens when they clash. Not for finding them or the brief (see
-[UGC creators](../../playbooks/source-and-brief-ugc-creators.md)).
+happens when they clash. Not for finding them or the brief.
 Not legal advice: contracts are signed by the agency or the client;
 you never promise money or rights.
 

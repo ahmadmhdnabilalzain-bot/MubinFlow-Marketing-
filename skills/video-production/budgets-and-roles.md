@@ -66,8 +66,7 @@ and never quote from this file.
    terms checked.
 4. Use templates; repurpose long video into clips (see
    [repurposing.md](repurposing.md)).
-5. Collect customer content with consent (see
-   [ugc-and-rights.md](ugc-and-rights.md)).
+5. Collect customer content with consent.
 6. Generate B-roll with AI only where it does not misrepresent (see
    [ai-video.md](ai-video.md)).
 7. Skip anything needing a permit; shoot inside the client's premises

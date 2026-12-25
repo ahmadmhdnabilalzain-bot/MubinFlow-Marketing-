@@ -9,33 +9,33 @@ Attribution of the installs it drives is in
 ## Placements
 
 - Today tab: shows app name, icon and subtitle; the tap goes to a
-  custom product page. [S21]
-- Search tab: a prominent ad at the top of the Search tab. [S21]
+  custom product page. [S41108]
+- Search tab: a prominent ad at the top of the Search tab. [S41108]
 - Search results: an ad at the top of results for a keyword; two
   bidding strategies, manual bids or a conversion-maximising option
   ("Maximize Conversions"), with keywords you pick or suggested ones.
-  [S21]
+  [S41108]
 - Product pages: ads shown to people who scroll to the bottom of a
-  product page, across all categories or chosen ones. [S21]
+  product page, across all categories or chosen ones. [S41108]
 - Pricing is cost per tap: you set the highest amount you will pay
-  for a tap. [S21]
+  for a tap. [S41108]
 - Apple states a 100 USD credit for new advertisers and a platform API
-  and an Attribution API for download measurement. [S21][S23]
+  and an Attribution API for download measurement. [S41108][S41110]
 - Claims such as "70 per cent of visitors use search" and "over 60
   per cent conversion at the top of search" are Apple's own marketing
-  figures; do not quote them as benchmarks for a client. [S21]
+  figures; do not quote them as benchmarks for a client. [S41108]
 
 ## Account structure
 
 - Campaigns hold ad groups. Search results ad groups carry bids,
   audience settings, keywords and negative keywords; other campaign
-  types carry bids and audience only. [S22]
+  types carry bids and audience only. [S41109]
 - Search Match can be on or off, and a CPA cap can be set on a
-  search results ad group. [S22]
+  search results ad group. [S41109]
 - Audience refinement: customer type, demographics, location; devices
   (iPhone, iPad); dayparting. The account time zone sets start and end
-  times and reporting. [S22]
-- Keep each ad group to one keyword theme. [S22]
+  times and reporting. [S41109]
+- Keep each ad group to one keyword theme. [S41109]
 
 Campaign type matters for the structure below. Read 2026-12-14 [S16623]: a
 Maximize Conversions search results campaign creates its ad group with
@@ -52,7 +52,7 @@ control, and keep Maximize Conversions for discovery [judgment].
 2. **Category** (generic words that fit the app): the volume
    campaign.
 3. **Competitor**: only if the client agrees; guideline 2.3.7 bars
-   using trademarks in the app's own metadata, not bidding. [S13]
+   using trademarks in the app's own metadata, not bidding. [S41101]
    Check the client's legal view first. [judgment]
 4. **Discovery** (Search Match on, broad): to harvest search terms;
    move winners to exact in the category campaign and add the rest as
@@ -63,7 +63,7 @@ control, and keep Maximize Conversions for discovery [judgment].
 ## Decision rules
 
 - Pair each ad group with the custom product page that matches its
-  keywords ([product-page-variants](index.md)). [S21]
+  keywords ([product-page-variants](index.md)). [S41108]
 - Judge on cost per install from the attribution partner and on
   in-app events, not on taps. Set the CPA cap only after 30 or more
   conversions in the ad group. [judgment]
@@ -85,7 +85,7 @@ Ads account before planning product page budget.
 - Search Match on in a brand campaign, spending on unrelated words.
 - One bid for English and Arabic although competition differs.
 - Counting reinstalls as new users: the Attribution API reports
-  downloads and redownloads separately. [S21]
+  downloads and redownloads separately. [S41108]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
@@ -104,7 +104,7 @@ date read before acting.
    [judgment].
 4. **Page-per-keyword-theme.** Give the category ad group a custom
    product page whose first screenshot answers the keyword's intent;
-   read conversion by page, not by campaign [S21].
+   read conversion by page, not by campaign [S41108].
 
 ## Choosing
 - New app, small budget: search results with exact match on brand
@@ -120,10 +120,12 @@ date read before acting.
 
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
-against the page text by script, with every mismatch read by hand: [S23] [S22]
-[S13].
-Not readable today (bot check, script-only page or empty): [S21]. Lines resting
-only on them keep the earlier dated reading and are [unverified]. The S21
+against the page text by script, with every mismatch read by hand: [S41110]
+[S41109]
+[S41101].
+Not readable today (bot check, script-only page or empty): [S41108]. Lines
+resting
+only on them keep the earlier dated reading and are [unverified]. The S41108
 address returned page not found on 24 December 2026.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

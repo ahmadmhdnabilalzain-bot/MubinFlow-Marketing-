@@ -37,7 +37,7 @@ quotation waits.
   the sheet says "none" or names the request that needs it.
 - Each quote carries its date, its validity (14 days is common),
   its lapse date and a request to reconfirm when the proposal goes
-  out ([hybrid](hybrid-shoot-and-quotes.md)).
+  out.
 - A quote from the supplier or authority is the cost; no estimate
   without one. If none exists, write the line `[unverified]` and ask
   the Account Manager to obtain it.

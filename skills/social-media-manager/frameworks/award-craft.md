@@ -35,7 +35,7 @@ An idea that fails test 5 is not entered, however well it is made.
   one.
 - Filming in homes or of people without written consent.
 - A giveaway without its permit; a charity appeal without its
-  authority ([permits checklist](../checklists/creator-and-shoot-permits.md)).
+  authority.
 - Undisclosed paid, creator or AI content.
 - A result with no baseline, or one that only coincides.
 

@@ -9,16 +9,16 @@ when its numbers and the ad platform's disagree.
 ## What the partner does
 
 - It sits in the app as an SDK, receives install, open and event data,
-  matches installs to ads, and sends postbacks to ad networks. [S37]
+  matches installs to ads, and sends postbacks to ad networks. [S41116]
 - For iOS paid media it reads the Apple postbacks and maps
   conversion values ([skan-adattributionkit](skan-adattributionkit.md)).
 - It can detect uninstalls: Adjust sends silent Firebase Cloud
   Messaging messages to the app's push token, and AppsFlyer sends a
   daily request through FCM and the Apple Push Notification service,
   which deliver a silent push to check whether the app is still
-  installed. [S37][S38]
+  installed. [S41116][S41117]
 - Uninstall counts are late: an iOS uninstall may show days after it
-  happened. [S38]
+  happened. [S41117]
 
 ## The vendor pages could not be read
 
@@ -54,7 +54,7 @@ registration, first key action, purchase, subscription start, plus
 the churn signals. Name events once, in the shape the
 [measurement](../../../measurement/SKILL.md) event taxonomy uses. Keep paid
 optimisation events few; read the platform's current limit before
-setting them, as the Meta page read gives no event count. [S36][judgment]
+setting them, as the Meta page read gives no event count. [S41115][judgment]
 
 ## Reconciliation routine (monthly)
 
@@ -119,7 +119,8 @@ date read before acting.
 
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
-against the page text by script, with every mismatch read by hand: [S37] [S38]
-[S14438] [S36].
+against the page text by script, with every mismatch read by hand: [S41116]
+[S41117]
+[S14438] [S41115].
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

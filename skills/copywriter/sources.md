@@ -507,14 +507,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: text expansion in translation
-## S75
-- title: Public holidays
-- publisher: UAE Government portal
-- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
-- published: 2026-10-29
-- retrieved: 2026-12-06
-- tier: P
-- supports: holiday list, moon sighting, National Day
 ## S77
 - title: Ramadan Kareem or Ramadan Mubarak: which greeting is right?
 - publisher: Gulf News
@@ -1319,25 +1311,6 @@
 - tier: P
 - supports: description 1 to 5,000 characters; product only; consistent with
   landing page
-
-## S12413
-- title: Template fundamentals (WhatsApp Business Platform)
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: three categories, 100 creations an hour, names, language, parameters
-
-## S12414
-- title: Template components (WhatsApp Business Platform)
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: header 60, body 1,024, footer 60, buttons 10, URL buttons 2,
-  labels 25
 
 ## S12415
 - title: How users read on the web

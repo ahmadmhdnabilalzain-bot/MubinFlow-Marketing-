@@ -136,8 +136,6 @@ Task words, then file:
   `playbooks/release-unsigned-work.md`,
   [example](examples/mazaya-sale-conflicts.md).
 - "QR", "scan from", "poster", "link is long": `frameworks/print.md`.
-- "spread", "PDF flavour", "24-page": `playbooks/prepare-print-files.md`,
-  then `frameworks/print.md`, [example](examples/brochure-24-page.md).
 - "barcode", "GTIN", "check digit", "bottle label", "curved":
   `frameworks/packaging-and-finishing.md`,
   [example](examples/tea-tin-barcode.md).

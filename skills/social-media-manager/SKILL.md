@@ -139,9 +139,7 @@ Director. Paid amplification: PPC Specialist.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.
 - [Trend monitoring](playbooks/trend-monitoring.md): read to use a trend.
-- Held (4so), none sent: [creators](playbooks/creator-collaboration.md),
-  [programme](playbooks/creator-and-ugc-programme.md),
-  [UGC](playbooks/ugc-and-advocacy.md) (staff posts).
+- Held (4so), none sent: [creators](playbooks/creator-collaboration.md).
 - [Crisis](playbooks/crisis.md), [weekly report](playbooks/weekly-report.md).
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
@@ -238,7 +236,6 @@ Director. Paid amplification: PPC Specialist.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.
 - [Brief review](checklists/video-brief-review.md): read before it goes.
 - [Report review](checklists/report-review.md): read before it goes.
-- [Permits](checklists/creator-and-shoot-permits.md): read before a shoot.
 - [UAE](uae.md): read for what the UAE changes.
 - [Tools](tools.md), [depth](library/m6/index.md): schedulers, lives.
 - [Sources](sources.md): read to check where a fact came from.

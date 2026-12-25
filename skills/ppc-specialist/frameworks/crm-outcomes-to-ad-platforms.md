@@ -15,9 +15,9 @@ algorithm what a good lead is.
 ## Google
 
 - Offline conversion import keeps the click id (GCLID) for 90 days;
-  uploads must fall within that window [c35].
+  uploads must fall within that window [S41016].
 - Enhanced conversions for leads use hashed contact details and have a
-  shorter 63-day limit [c35].
+  shorter 63-day limit [S41016].
 - Store gclid on the contact at form submit; upload stage events
   (booked, qualified, won) with value.
 
@@ -25,10 +25,10 @@ algorithm what a good lead is.
 
 - Conversions API: send the same event name with an `event_id` to
   deduplicate against the pixel; hash customer parameters; read Event
-  Match Quality in Events Manager [c34].
+  Match Quality in Events Manager [S41015].
 - CRM lead optimisation needs Lead Ads, downstream stage events inside
   28 days, uploads at least daily, and about 200 leads a month for
-  useful learning [c54]. Below that volume, send only the final
+  useful learning [S41017]. Below that volume, send only the final
   stage. [judgment]
 
 ## How
@@ -52,7 +52,7 @@ that has about 50 or more a week in the platform; below that, optimise
 on visit booked and report cost per qualified lead beside cost per
 lead [judgment]. Meta wants downstream events within 28 days; keep the
 Google click id and import within 90 days (63 for enhanced
-conversions for leads) [c35][c54].
+conversions for leads) [S41016][S41017].
 
 ## Consent gate for lists and events
 
@@ -69,20 +69,12 @@ client's regulated system.
 
 Ask first for the contract or regulator duty that fixes where
 data sits. HubSpot lists no UAE region; the UAE options are Salesforce
-Hyperforce in the UAE and Zoho's UAE centres [c82][c83][c84].
+Hyperforce in the UAE and Zoho's UAE centres [S41018][S41019][S41020].
 Store only what the next step needs. No upload or build without the
 client's release and an operator build from the spec with test cases.
 
 ## Failure modes
 
 - Uploading without consent for advertising use.
-- Duplicate events with no `event_id`: inflated numbers [c34].
-- Sending won deals after the window closes [c35].
-
-## Pages behind the tags (read 6 to 10 December 2026)
-- [c34] <https://developers.facebook.com/documentation/ads-commerce/conversions-api/best-practices>
-- [c35] <https://support.google.com/google-ads/answer/10029210?hl=en>
-- [c54] <https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration>
-- [c82] <https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html>
-- [c83] <https://www.hubspot.com/data-centers>
-- [c84] <https://www.salesforce.com/eu/products/hyperforce-uae/>
+- Duplicate events with no `event_id`: inflated numbers [S41015].
+- Sending won deals after the window closes [S41016].

@@ -10,8 +10,7 @@
 
 The same people thank, answer other customers, tag the brand or write
 reviews again and again, or the client asks for "ambassadors". Run it
-for people who are already fans; it is not a paid creator deal (see
-[source and brief UGC creators](source-and-brief-ugc-creators.md)).
+for people who are already fans; it is not a paid creator deal.
 
 ## Inputs
 

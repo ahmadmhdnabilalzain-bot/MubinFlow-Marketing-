@@ -1,9 +1,7 @@
 # Conversion-focused page design
 
 Use when a page must produce sign-ups, leads or sales and the design
-decides how well. The cro-specialist owns hypotheses and test
-statistics; you own how a page looks and works so a visitor acts.
-Hooks for experiments are in [A/B hooks](ab-test-hooks.md).
+decides how well. You own how a page looks and works so a visitor acts.
 
 Verified: 2026-12-16
 

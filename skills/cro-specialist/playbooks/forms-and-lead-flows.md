@@ -111,7 +111,8 @@ automation.
 ## Decision points
 
 - Multi-step forms: use for branching or when the first step is
-  trivial; there is no primary-source proof they lift conversions; see form design
+  trivial; there is no primary-source proof they lift conversions; see form
+  design
   evidence.
 - Booking widgets: show real availability, not a request for a call
   back, when the business can honour it.

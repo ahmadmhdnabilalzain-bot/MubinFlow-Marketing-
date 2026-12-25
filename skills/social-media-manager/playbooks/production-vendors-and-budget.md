@@ -53,8 +53,7 @@ is the client's release.
 
 - No licence for footage; a vendor reuses the client's shots.
 - A budget with no contingency.
-- Booking the location before the permit route is known (see
-  [permits](../checklists/creator-and-shoot-permits.md)).
+- Booking the location before the permit route is known.
 - Paying in full before delivery.
 
 ## Worked mini-example
