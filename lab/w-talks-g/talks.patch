@@ -1,4 +1,4 @@
-base 418024bb16 (claude/w-closed-loop); git apply --index; tree 3e90a680921d8d668f2852435cbd6b0f0c8a7572
+base de20ea3b74 (claude/w-closed-loop); git apply --index; tree e2ff32a1b814ff4f48dbf41764fb2630bc045cab
 
 diff --git a/tools/card-meaning.test.mjs b/tools/card-meaning.test.mjs
 index deb9600865..807e17255b 100644
@@ -284,48 +284,50 @@ index 089c6d4934..28c363d46a 100644
 +  return wasRuled(talk) && !talk.stands ? narrow : [];
  }
 diff --git a/tools/lib/concept-edit-talk.mjs b/tools/lib/concept-edit-talk.mjs
-index e50b3fe728..ad33c961a1 100644
+index 4efa878bfc..8888834731 100644
 --- a/tools/lib/concept-edit-talk.mjs
 +++ b/tools/lib/concept-edit-talk.mjs
-@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
- import { jsonOf } from './gen-loop-record.mjs';
+@@ -7,6 +7,8 @@ import { jsonOf } from './gen-loop-record.mjs';
  import { TALK_FORM } from './gen-loop-talk.mjs';
  import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
+ import { cleared } from './talk-maker.mjs';
 +import { onNewWork } from './talk-ruling.mjs';
 +import { askerCheck, checked } from './talk-seat.mjs';
  import { settle } from './talks.mjs';
  
  export const OPENER = 'creative-director';
-@@ -47,7 +49,8 @@ function readingOf(say, before, now) {
+@@ -48,7 +50,8 @@ function readingOf(say, before, now) {
  
  /** Ends the talk about one edit of the five. `tools.say(agent, task)` is
   * that seat's own call; `tools.redo(words)` is the editor's. Returns the
 - * five as they now stand; a ruling against the edit puts `before` back. */
 + * five as they now stand; a ruling against the edit that brings no new
-+ * one puts `before` back. */
++ * one puts `before` back, which the director reads. */
  export async function takeEdit(job, before, after, file, tools) {
    let dirs = after;
    const edited = editedOf(before, after);
-@@ -61,11 +64,18 @@ export async function takeEdit(job, before, after, file, tools) {
+@@ -63,11 +66,20 @@ export async function takeEdit(job, before, after, file, tools) {
      handed: 'The concepts were edited as shown.',
      read: readingOf(tools.say, before, () => dirs),
      again: async (words) => {
 -      dirs = await tools.redo(words);
 +      dirs = await tools.redo([words]);
        return { event: 'The concepts were edited again.' };
--    }, ...upSeats(tools.say, RULE) });
+-    }, ...upSeats(tools.say, RULE) }));
 -  const no = talk.stands === false;
 -  return no && before ? before : dirs;
 +    },
 +    // ruled against: the editor reworks once, told the ruling
 +    act: checked(onNewWork(() => dirs.map(shown), async (order) => {
++      const was = tagOf(dirs);
 +      dirs = await tools.redo([`The ruling to follow: ${order}`]);
++      // nothing new from the editor: the ruling's own end, `before`
++      if (before && tagOf(dirs) === was) dirs = before;
 +    }, { free: true }), (t, said) => askerCheck(t,
 +      (task) => tools.say(OPENER, task),
 +      { work: dirs.map(shown), said }, file.save)),
-+    ...upSeats(tools.say, RULE) });
-+  // a ruled edit with no new one in its place puts `before` back
-+  return talk.stands === false && !talk.acted && before ? before : dirs;
++    ...upSeats(tools.say, RULE) }));
++  return talk.acted || talk.stands !== false ? dirs : before ?? dirs;
  }
  
  /** A seat's own call through `call(agent, system, task)`. */
@@ -425,6 +427,23 @@ index d81bfaaa95..916879d0cd 100644
      }
      if (task.startsWith('Say whether you have this ruling')) {
        return answered({ ...base, text: had('I have the ruling.') });
+diff --git a/tools/lib/follow-ruling.mjs b/tools/lib/follow-ruling.mjs
+deleted file mode 100644
+index ceb22cc0c4..0000000000
+--- a/tools/lib/follow-ruling.mjs
++++ /dev/null
+@@ -1,11 +0,0 @@
+-// A ruling is done before the work goes on: where a talk ended in one,
+-// the maker makes again under it, told what the manager above decided.
+-import { ruledText } from './talk-state.mjs';
+-
+-export async function followRuling(talk, redo) {
+-  // "it stands" reworks nothing
+-  if (ruledText(talk) && talk.state === 'confirmed' && talk.stands !== true) {
+-    await redo(ruledText(talk));
+-  }
+-  return talk;
+-}
 diff --git a/tools/lib/lettering-pick.mjs b/tools/lib/lettering-pick.mjs
 index 8b5f6575c8..a5b0d7181d 100644
 --- a/tools/lib/lettering-pick.mjs
@@ -593,7 +612,7 @@ index 49b4594fed..0322c0535d 100644
    stampTalk(r.out, talk);
    if (!ok && wasRuled(talk) && talk.state === 'confirmed'
 diff --git a/tools/lib/picture-talk.mjs b/tools/lib/picture-talk.mjs
-index ca1ad3ab6c..f003173494 100644
+index ca1ad3ab6c..015eb3c45e 100644
 --- a/tools/lib/picture-talk.mjs
 +++ b/tools/lib/picture-talk.mjs
 @@ -4,12 +4,15 @@
@@ -632,13 +651,13 @@ index ca1ad3ab6c..f003173494 100644
 + * who asked reads the composed piece. */
 +const ruledAway = ({ file, step, made, flow }, say, save) => checked(
 +  onNewWork(() => isComposed(file, step), async (order) => {
-+    const words = await say(made.role, 'The manager ruled that the picture '
++    const told = await say(made.role, 'The manager ruled that the picture '
 +      + `cannot stay: ${order}\nEvent: no further picture is bought; the `
 +      + 'step is composed without it. Say in full what you now do.');
 +    const refused = await fileComposed({ file, step,
 +      fileRemade: await filing(file, step, flow) }, [order]);
 +    if (refused) throw new Error(refused.message);
-+    return words;
++    return told;
 +  }, { free: true }), (t, said) => askerCheck(t, (task) => say(SIGNER, task),
 +    { work: composedNote(file, step), said }, save));
 +
@@ -675,7 +694,7 @@ index ca1ad3ab6c..f003173494 100644
  /** The composition ends the step with no new reading of a picture, so the
   * director is asked once whether the open matter is settled by it. */
  export async function composedTalk(ctx) {
-@@ -75,13 +114,14 @@ export async function composedTalk(ctx) {
+@@ -75,13 +114,18 @@ export async function composedTalk(ctx) {
    const had = talksUnder(store.talks, talkId(step)).at(-1);
    // a ruling still to be acted on is taken up again, not passed over
    if (!had || (had.state === 'confirmed' && !waits(had))) return had;
@@ -684,19 +703,18 @@ index ca1ad3ab6c..f003173494 100644
 +    return held(step, refusal(had));
 +  }
    const ask = door(ctx, readOrder(file));
--  const say = async (agent, task) => {
--    const { model, system } = await agentSeat(agent);
--    return (await ask({ channel: had.channel, agent, model, system, task }))
--      .text;
--  };
+   const say = async (agent, task) => {
+     const { model, system } = await agentSeat(agent);
+     return (await ask({ channel: had.channel, agent, model, system, task }))
+       .text;
+   };
 -  return settle(store.talks, { id: had.id, channel: had.channel,
-+  const say = sayer(ask, had.channel);
 +  const after = await settle(store.talks, { id: had.id,
 +    channel: had.channel,
      opener: had.asker, answerer: had.to, about: had.question,
      save: store.save,
      material: () => fileWork('The step composed without the picture.',
-@@ -96,17 +136,19 @@ export async function composedTalk(ctx) {
+@@ -96,17 +140,19 @@ export async function composedTalk(ctx) {
        throw new Error(`picture-judge: ${step}: ruled against the composition`
          + `: ${words}`);
      } });
@@ -719,6 +737,102 @@ index ca1ad3ab6c..f003173494 100644
    }
    const out = path.join(docsDir(file), `${step}-ruling.md`);
    fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
+diff --git a/tools/lib/rich-ask.mjs b/tools/lib/rich-ask.mjs
+index bfd1d54adc..f17f3dcab8 100644
+--- a/tools/lib/rich-ask.mjs
++++ b/tools/lib/rich-ask.mjs
+@@ -4,7 +4,6 @@
+ import { richProblems, KINDS } from './rich-media-record.mjs';
+ import { conceptText } from './preview-prompt.mjs';
+ import { received } from './talk-seat.mjs';
+-import { followRuling } from './follow-ruling.mjs';
+ import { talkProblems } from './talks.mjs';
+ 
+ const SYSTEM = 'You are the designer of a UAE brand website. Answer with '
+@@ -39,12 +38,12 @@ export async function askRich(concept, ask, chosen, kinds = KINDS,
+     if (got.refusal) throw new Error(got.refusal);
+     costUsd += got.costUsd;
+   };
+-  const had = await followRuling(await received(talks, {
+-    prefix: 'direction/rich-media', channel: 'direction',
+-    maker: 'film-editor', director: 'web-developer',
++  // `ruled`: the same maker's one rework under the manager's ruling
++  const had = await received(talks, { prefix: 'direction/rich-media',
++    channel: 'direction', maker: 'film-editor', director: 'web-developer',
+     material: () => JSON.stringify(got.richMedia), say, save,
+-    redo: (q) => redo(`The maker asks: ${q}`) }),
+-  (words) => redo(`The ruling to follow: ${words}`));
++    redo: (q, ruled) => redo(`${ruled ? 'The ruling to follow'
++      : 'The maker asks'}: ${q}`) });
+   const [open] = talkProblems([had]);
+   if (open) throw new Error(`the rich media are not taken on: ${open}`);
+   return { richMedia: got.richMedia, costUsd };
+diff --git a/tools/lib/social-buyer-profile.mjs b/tools/lib/social-buyer-profile.mjs
+index c258b83344..9f8af146a8 100644
+--- a/tools/lib/social-buyer-profile.mjs
++++ b/tools/lib/social-buyer-profile.mjs
+@@ -6,7 +6,6 @@ import { parseDoc } from './social-layout.mjs';
+ import { loopConfig, loopModels } from './gen-loop-config.mjs';
+ import { remember } from './client-dossier.mjs';
+ import { received } from './talk-seat.mjs';
+-import { followRuling } from './follow-ruling.mjs';
+ import { talkProblems } from './talks.mjs';
+ import { OURS, positioningForOrder }
+   from './client-dossier-positioning.mjs';
+@@ -97,13 +96,13 @@ export function drafter({ ask, research, model, brief, say, talks = [],
+     };
+     let got = await write('');
+     const redo = async (asked) => { got = await write(`\n${asked}`); };
+-    const talk = await followRuling(await received(talks, {
++    const talk = await received(talks, {
+       prefix: 'stranger-buyer/positioning',
+       channel: 'stranger-buyer', maker: 'copywriter',
+       director: 'marketing-strategist', say, save,
+       material: () => JSON.stringify(got),
+-      redo: (q) => redo(`The writer asks: ${q}`) }),
+-    (words) => redo(`The ruling to follow: ${words}`));
++      redo: (q, ruled) => redo(`${ruled ? 'The ruling to follow'
++        : 'The writer asks'}: ${q}`) });
+     const [open] = talkProblems([talk]);
+     if (open) throw new Error(`the profile is not taken on: ${open}`);
+     return got;
+diff --git a/tools/lib/strategy-statements.mjs b/tools/lib/strategy-statements.mjs
+index 059e23c68c..c1224e1485 100644
+--- a/tools/lib/strategy-statements.mjs
++++ b/tools/lib/strategy-statements.mjs
+@@ -9,7 +9,6 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { scopeOf } from './visual-flow-council.mjs';
+ import { fileTalks, received } from './talk-seat.mjs';
+-import { followRuling } from './follow-ruling.mjs';
+ import { talkProblems } from './talks.mjs';
+ 
+ const MIN = 10;
+@@ -110,20 +109,21 @@ export async function strategyStatements(o, seat, gates, maker) {
+     const redo = async (asked) => {
+       said = await write(` ${asked}`) || said;
+     };
+-    const talk = await followRuling(await received(record.talks, {
++    const talk = await received(record.talks, {
+       prefix: 'direction/statements',
+       channel: 'direction', maker: 'creative-director',
+       director: 'marketing-strategist',
+       material: () => said.map((x) => x.text).join('\n'),
+       save: fileTalks(path.join(o.out, 'talks.json')).save,
+-      redo: (q) => redo(`The creative director asks: ${q}`),
++      redo: (q, ruled) => redo(`${ruled ? 'The ruling to follow'
++        : 'The creative director asks'}: ${q}`),
+       say: async (role, _step, words) => {
+         const who = role === 'creative-director' ? maker : seat;
+         const got = await who.ask({ phase: 'brainstorm', system: '',
+           prompt: words, signal: AbortSignal.timeout(900_000) });
+         record.costUsd += got.costUsd;
+         return got.text;
+-      } }), (words) => redo(`The ruling to follow: ${words}`));
++      } });
+     const [open] = talkProblems([talk]);
+     if (open) throw new Error(`the statements are not taken on: ${open}`);
+   }
 diff --git a/tools/lib/talk-seat.mjs b/tools/lib/talk-seat.mjs
 index 5d9060f401..8cc02e32e8 100644
 --- a/tools/lib/talk-seat.mjs
@@ -732,6 +846,58 @@ index 5d9060f401..8cc02e32e8 100644
    const did = await act(order, t);
    if (did === LATER || did?.nothing) return did;
    return await check(t, did?.words) ? did : { nothing: true };
+diff --git a/tools/review-talks-followed.test.mjs b/tools/review-talks-followed.test.mjs
+index 80d1507e78..0ce56ce565 100644
+--- a/tools/review-talks-followed.test.mjs
++++ b/tools/review-talks-followed.test.mjs
+@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
+ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
++import { ruled } from "./lib/had-testkit.mjs";
+ import { askRich } from "./lib/rich-ask.mjs";
+ import { comparedWithBar, readBar } from "./lib/film-bar.mjs";
+ 
+@@ -14,12 +15,16 @@ test("a ruling on the motion choice is carried out", async () => {
+   const chosen = [];
+   const ask = async (a) => {
+     chosen.push(a.task);
+-    return { costUsd: 0, text: '{"routes":[{"kind":"film","why":"motion"}],'
++    // told the ruling, the maker chooses again, and otherwise
++    const why = /ruling to follow/.test(a.task) ? "still" : "motion";
++    return { costUsd: 0, text: `{"routes":[{"kind":"film","why":"${why}"}],`
+       + '"pages":[],"references":["https://example.ae"]}' };
+   };
+   const have = '{"confirmed":true,"words":"I have the ruling."}';
+-  const say = async (_role, step) => ({ rule: "Keep it still.", have,
+-    read: '{"settled":false,"words":"Why none?"}' })[step];
++  const say = async (_role, step) => ({ have,
++    rule: ruled("Keep it still.", false),
++    read: '{"settled":false,"words":"Why none?"}',
++    confirm: '{"settled":true,"words":"It is still now."}' })[step];
+   await askRich(CONCEPT, ask, undefined, undefined, { talks: [], say });
+   assert.equal(chosen.length, 4, chosen.join().slice(0, 300));
+   assert.match(chosen.at(-1), /ruling to follow: Keep it still\./);
+@@ -32,7 +37,7 @@ test("a ruling on the film is told to whoever remakes it", async () => {
+     { pass: false, seen: "no sound on the pour" }]));
+   const d = { compareBar: async () => ({ aspects: bad }),
+     barSay: async (_role, step) => (step === "rule"
+-      ? "Record the pour sound."
++      ? ruled("Record the pour sound.", false)
+       : '{"confirmed":true,"words":"I have the ruling."}') };
+   let why = "";
+   for (let n = 0; n < 4; n += 1) {
+@@ -44,6 +49,8 @@ test("a ruling on the film is told to whoever remakes it", async () => {
+   }
+   assert.match(why, /ruled: Record the pour sound\./);
+   const rec = JSON.parse(fs.readFileSync(path.join(dir, "x-bar.json")));
+-  // a remade film is a fact: the maker is given no words
+-  assert.equal(rec.talks[0].turns.some((t) => t.kind === "answer"), false);
++  // what the maker says in the talk is its seat's words, never code's
++  const answers = rec.talks[0].turns.filter((t) => t.kind === "answer");
++  assert.deepEqual([...new Set(answers.map((t) => t.text))],
++    ["I have the ruling."]);
+ });
 diff --git a/tools/review-talks-ruled-concept.test.mjs b/tools/review-talks-ruled-concept.test.mjs
 new file mode 100644
 index 0000000000..305f70b6d6
@@ -866,10 +1032,10 @@ index 0000000000..52f43649c3
 +});
 diff --git a/tools/review-talks-ruled-rows.test.mjs b/tools/review-talks-ruled-rows.test.mjs
 new file mode 100644
-index 0000000000..8507e99818
+index 0000000000..e4ed065640
 --- /dev/null
 +++ b/tools/review-talks-ruled-rows.test.mjs
-@@ -0,0 +1,109 @@
+@@ -0,0 +1,129 @@
 +// A talk ruled against its work hands the maker the ruling; only work that
 +// changed is filed as acted, and a composition is read by who asked.
 +import assert from 'node:assert/strict';
@@ -979,6 +1145,26 @@ index 0000000000..8507e99818
 +  assert.deepEqual(told, [`The ruling to follow: ${ORDER}`]);
 +  assert.deepEqual(got, [{ id: 'a', headline: `try ${n}` }]);
 +});
++
++test('concept edit: a rework that changes nothing gives the five back',
++  async () => {
++    const before = [{ id: 'a', headline: 'one' }];
++    const after = [{ id: 'a', headline: 'two' }];
++    let isRuled = false;
++    const say = async (_agent, task) => {
++      if (task.startsWith(TALK_FORM.have)) return had('I have it.');
++      if (task.startsWith(TALK_FORM.rule)) {
++        isRuled = true;
++        return ruled(ORDER, false);
++      }
++      return JSON.stringify({ settled: isRuled, words: 'As I read it.' });
++    };
++    const file = { talks: [] };
++    const got = await takeEdit('J', before, after, file, { say,
++      redo: async () => after });
++    assert.deepEqual(got, before);
++    assert.ok(file.talks[0].acted);
++  });
 diff --git a/tools/talk-act-null.test.mjs b/tools/talk-act-null.test.mjs
 index 3c4451316f..6b111b4ff6 100644
 --- a/tools/talk-act-null.test.mjs
@@ -1016,6 +1202,33 @@ index 3c4451316f..6b111b4ff6 100644
    'lib/media-talk.mjs': ['lib/media-talk.mjs',
      /ruledStop\(talk\) \? 'stopped'/],
    'lib/own-module-step.mjs': ['lib/own-module-step.mjs',
+diff --git a/tools/talk-probes/concept-edit.mjs b/tools/talk-probes/concept-edit.mjs
+index 53445f4794..e2abe36d98 100644
+--- a/tools/talk-probes/concept-edit.mjs
++++ b/tools/talk-probes/concept-edit.mjs
+@@ -21,6 +21,7 @@ async function run(takes) {
+   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-edit-'));
+   let readings = 0;
+   let edits = 0;
++  let isRuled = false;
+   const ask = async ({ system, task, model }) => {
+     let text = had('I have it.');
+     if (system === EDIT_SYSTEM) {
+@@ -29,9 +30,12 @@ async function run(takes) {
+         .map((d) => ({ ...d, narrow: true, narrowWhy: 'a list' })) });
+     } else if (task.startsWith('Confirm or not.')) {
+       readings += 1;
+-      text = JSON.stringify({ settled: takes(readings),
+-        words: takes(readings) ? 'taken' : 'give my lead back' });
++      // once ruled, what they read is their own five, put back
++      const yes = isRuled || takes(readings);
++      text = JSON.stringify({ settled: yes,
++        words: yes ? 'taken' : 'give my lead back' });
+     } else if (task.startsWith('Rule on this talk')) {
++      isRuled = true;
+       text = ruled('the director\'s five stand.', false);
+     } else if (task.includes('THE COUNCIL')) {
+       text = JSON.stringify({ concepts: five('Baked before the city') });
 diff --git a/tools/talk-probes/concept-judge.mjs b/tools/talk-probes/concept-judge.mjs
 index 17d6d5ad43..1e956cfb17 100644
 --- a/tools/talk-probes/concept-judge.mjs
@@ -1044,127 +1257,3 @@ index 45d7cb5963..ccb2e841ca 100644
      } else if (task.startsWith('Rule on this talk')) {
        text = ruled('the step is made without it.', false);
      }
-diff --git a/tools/talk-probes/plant-run.mjs b/tools/talk-probes/plant-run.mjs
-new file mode 100644
-index 0000000000..e88739df48
---- /dev/null
-+++ b/tools/talk-probes/plant-run.mjs
-@@ -0,0 +1,20 @@
-+// One channel's probe under a planted ruling, in a process of its own.
-+// Prints one line: PLANT {ruled, reached, files, talk, error}.
-+import 'tsx';
-+import { seen } from './plant.mjs';
-+
-+const [id] = process.argv.slice(2);
-+let talk;
-+let error;
-+try {
-+  const probe = (await import(`./${id}.mjs`)).default;
-+  talk = (await probe()).third;
-+} catch (e) {
-+  error = `${e.name}: ${e.message}`.slice(0, 300);
-+}
-+process.stdout.write(`PLANT ${JSON.stringify({ ruled: seen.ruled,
-+  reached: seen.reached,
-+  fresh: seen.fresh, files: [...seen.files], at: [...seen.at], error,
-+  talk: talk && { stands: talk.stands, acted: talk.acted,
-+    state: talk.state } })}\n`);
-+process.exit(0);
-diff --git a/tools/talk-probes/plant.mjs b/tools/talk-probes/plant.mjs
-new file mode 100644
-index 0000000000..a1ba7a5e38
---- /dev/null
-+++ b/tools/talk-probes/plant.mjs
-@@ -0,0 +1,92 @@
-+// A planted ruling (tools/talk-ruled.test.mjs). Under TALK_PLANT every
-+// ruling a stand-in gives says the work does not stand, in words no code
-+// holds. What the stand-ins are asked after it shows whether the maker was
-+// handed those words. TALK_PLANT=same makes each stand-in then give what it
-+// gave before: a maker that changes nothing.
-+export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
-+export const seen = { ruled: 0, reached: 0, fresh: 0, files: new Set(),
-+  at: new Set() };
-+
-+// a ruling's call site is many awaits down
-+Error.stackTraceLimit = 80;
-+const mode = () => process.env.TALK_PLANT;
-+const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
-+const textOf = (v) => (typeof v === 'string' ? v : v?.text);
-+const args = (a) => { try { return JSON.stringify(a) ?? ''; } catch {
-+  return ''; } };
-+const callers = () => [...new Error().stack.matchAll(
-+  /\/(tools\/(?!talk-probes)[\w./-]+?\.mjs):(\d+)/g)]
-+  .map((m) => ({ file: m[1], at: `${m[1]}:${m[2]}` }));
-+
-+// `proceed` is how a ruling says the same where it has no `stands`
-+/** The stand-in's reply, with a ruling turned against the work. */
-+function turned(out, files) {
-+  const said = json(textOf(out)) ?? (typeof out === 'object' ? out : null);
-+  const flag = ['stands', 'proceed'].find((k) => typeof said?.[k]
-+    === 'boolean');
-+  if (!flag) return out;
-+  seen.ruled += 1;
-+  files.forEach((f) => {
-+    seen.files.add(f.file);
-+    seen.at.add(f.at);
-+  });
-+  const mine = { ...said, [flag]: false, words: MARK };
-+  if (typeof out === 'string') return JSON.stringify(mine);
-+  return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
-+}
-+
-+/** Who was asked: a role named first, else what the call says of its
-+ * seat; `loose` leaves out the step, which a mend may name anew. */
-+const keys = ([q]) => {
-+  if (typeof q === 'string') return { exact: q, loose: q };
-+  const who = [q?.agent ?? q?.seat ?? q?.role, q?.model, q?.system
-+    ?.slice(0, 300)];
-+  return { exact: JSON.stringify([...who, q?.step, q?.channel]),
-+    loose: JSON.stringify(who) };
-+};
-+
-+/** A session's seat speaks by `emit`, not by what the call returns: each
-+ * message goes through `out` as a reply does. */
-+function heard(a, out, said) {
-+  const [q, ...rest] = a;
-+  if (typeof q?.emit !== 'function') return a;
-+  const emit = (e) => {
-+    if (e?.kind !== 'message') return q.emit(e);
-+    said.message = true;
-+    return q.emit({ ...e, text: out(e.text) });
-+  };
-+  return [{ ...q, emit }, ...rest];
-+}
-+
-+/** `fn` under the plant; itself where nothing is planted. Under `same`
-+ * each seat gives its own last work from before the ruling again, never a
-+ * ruling and never another seat's words. */
-+export function plant(fn) {
-+  if (!mode()) return fn;
-+  const work = new Map();
-+  return (...a) => {
-+    const files = callers();
-+    const after = seen.ruled > 0;
-+    const given = args(a);
-+    const { exact, loose } = keys(a);
-+    const out = (v) => {
-+      const have = typeof json(textOf(v))?.confirmed === 'boolean';
-+      const made = turned(v, files);
-+      if (made !== v || have) return made;
-+      if (!after) {
-+        work.set(exact, v).set(loose, v);
-+        return v;
-+      }
-+      if (given.includes(MARK)) seen.reached += 1;
-+      if (mode() !== 'same') return v;
-+      const had = work.has(exact) ? exact : loose;
-+      if (!work.has(had)) seen.fresh += 1;
-+      return work.has(had) ? work.get(had) : v;
-+    };
-+    const said = {};
-+    const r = fn(...heard(a, out, said));
-+    // what a session said was judged as it was said
-+    const done = (v) => (said.message ? v : out(v));
-+    return typeof r?.then === 'function' ? r.then(done) : done(r);
-+  };
-+}
