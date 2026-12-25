@@ -120,6 +120,31 @@ test('a fixed word turned into text is still code\'s', () => {
     answer: said, again: () => String('mended') });`), 1);
 });
 
+test('what a seat is asked is not what it says', () => {
+  const t = (code, key = 'again') => planted(saidByCode, `${code.def ?? ''}
+    settle(t, { channel: 'c', opener: a, answer: said,
+      ${key}: ${code.run ?? code} });`);
+  const word = 'async function word(o, seat, task) { return o.ask(task); }';
+  assert.equal(t({ def: word, run:
+    `async () => word(o, READER, 'Read it again.')` }), 0);
+  assert.equal(t(`async () => say(WRITER, 'answer', 'Answer briefly.')`), 0);
+  assert.equal(planted(saidByCode, `settle(t, { channel: 'c', opener: a,
+    read: async () => ({ settled: true,
+      words: await word(o, READER, 'Say what you read.') }) });`), 0);
+  // a helper that only dresses up code's own line is still code's
+  assert.equal(t(`() => words('Mended.')`), 1);
+  assert.equal(t({ def: `const say = () => 'I have mended it.';`,
+    run: '() => say(t)' }), 1);
+});
+
+test('an event where an answer or a yes is due is speech', () => {
+  const spec = (k) => planted(saidByCode, `settle(t, { channel: 'c',
+    opener: a, event: 'opener', again: go, ${k} });`);
+  assert.equal(spec(`answer: { event: 'The work was made again.' }`), 1);
+  assert.equal(planted(saidByCode, `const x = { settled: true,
+    words: { event: 'The work was made again.' } };`), 1);
+});
+
 test('an allowed row must still name a hit, and say why', () => {
   const hits = [{ file: 'a', text: 'talks: [],' }];
   const row = { file: 'a', line: 'talks: [],', reason: 'never talked' };

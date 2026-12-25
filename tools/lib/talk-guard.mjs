@@ -66,6 +66,8 @@ const bare = (n) => n.properties.length > 0
   && n.properties.every((p) => p.key && keyOf(p) === 'event');
 const textOf = (n) => (['StringLiteral', 'TemplateElement']
   .includes(n.type) ? n.value.raw ?? n.value : null);
+// a call that asks a seat: what it is handed is the task, not the answer
+const ASKS = /^(say|word|wordOf|ask|askSeat|askJson|door)$/;
 // what hands its argument on as text
 const TURNS = ['String', 'JSON.stringify'];
 const calleeOf = (n) => (n.object
@@ -95,6 +97,9 @@ function parts(n, names) {
       if (['join', 'split', 'replace'].includes(n.callee.property?.name)) {
         return [n.callee.object];
       }
+      if (ASKS.test(n.callee.property?.name ?? n.callee.name)) {
+        return own(n.callee.name);
+      }
       return [...own(n.callee.name), ...n.arguments.filter((a, i) =>
         (i === 0 && TURNS.includes(calleeOf(n.callee)))
         || !(a.type === 'StringLiteral' && /^[a-z-]+$/.test(a.value)))];
@@ -105,7 +110,8 @@ function parts(n, names) {
   }
 }
 /** True where `test` holds for a text of the code that `n` can say.
- * `strict`: an event counts as words too. */
+ * `strict`: an event counts as words too, as where an answer or a yes
+ * is due. */
 function found(n, names, test, strict, seen = new Set()) {
   if (!n || seen.has(n)) return false;
   seen.add(n);
@@ -152,7 +158,8 @@ export function saidByCode(tree, names) {
     if (n.type !== 'ObjectExpression') return;
     const m = propsOf(n);
     for (const k of turnKeys(n, m)) {
-      const strict = k === 'again' && onQuestion(n, m);
+      // only the maker's move may state a fact, and only of handed work
+      const strict = k !== 'again' || onQuestion(n, m);
       if (m.has(k) && written(m.get(k), names, strict)) {
         out.push([m.get(k).loc.start.line, `${k} is code's words`]);
       }
