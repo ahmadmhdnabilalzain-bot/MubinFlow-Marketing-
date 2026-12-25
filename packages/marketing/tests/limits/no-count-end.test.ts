@@ -70,6 +70,7 @@ const COUNTS: [string, string[]][] = [
   ]],
   ["says so and ends nothing", [
     "packages/contract/src/marketing-consult.ts:MARKETING_TALK_MANY_TURNS",
+    "packages/runner/src/long-run.ts:LONG_TURNS",
     "apps/web/src/server/chat-desk-state.ts:TOLD_AFTER_FAILS",
   ]],
   ["words wait for the running turn; client told", [
