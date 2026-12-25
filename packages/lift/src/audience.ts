@@ -1,5 +1,5 @@
 // Audience holdout: when the ads can be switched off for a random slice
-// of known people (a customer list, a remarketing pool), compare the
+// of known people (a remarketing pool), compare the
 // slice that saw ads with the slice that did not. Two proportions.
 import { normalInv } from "./stats";
 

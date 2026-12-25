@@ -93,18 +93,17 @@ const AudienceFacts = z.strictObject({
   consentOnRecord: z.boolean().optional(),
 });
 
-/** An audience drawn from the client's customers: a list needs consent
- * on record; any such audience used for the first time is flagged. What
- * cannot be read counts as first use and no consent. */
+/** An audience drawn from the client's customers. We build none from a
+ * list, so a list is always refused; any other such audience used for
+ * the first time is flagged. What cannot be read counts as first use. */
 export function marketingFlagAudience(input: unknown): MarketingRaised {
   const p = AudienceFacts.safeParse(input);
   if (!p.success) return bad();
   const f = p.data;
   const out: MarketingRaise[] = [];
-  if (f.source === "customer-list" && f.consentOnRecord !== true) {
+  if (f.source === "customer-list") {
     out.push({ id: "use-customer-list-without-consent",
-      evidence: f.consentOnRecord === false ? "no-consent-on-record"
-        : "consent-unreadable" });
+      evidence: "no-list-is-used" });
   }
   if (f.source !== "targeting" && f.usedBefore !== true) {
     out.push({ id: "contact-clients-customers", evidence:

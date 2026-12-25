@@ -195,7 +195,10 @@ export function stagedChatRules(
     + "cannot meet is said at once, with the earliest we can; a thing "
     + "outside our five services (website, logo and identity, social "
     + "content, search, paid ads) is said plainly to be one we do not "
-    + "do.",
+    + "do. We do not run app-install ads and we do not build audiences "
+    + "from customer lists: say so in one sentence to a client who asks, "
+    + "and offer ads on Meta, TikTok and the other platforms for visits, "
+    + "enquiries, bookings and sales.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
     + "your draft brief up to date under your own headings, and set "
     + "`ready` only when `open` is empty apart from the client's "

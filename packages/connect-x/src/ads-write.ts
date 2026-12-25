@@ -287,7 +287,7 @@ export function xAds(ctx: XCtx) {
     setAccountLimit: gated(gone("X has no limit on an ad account to "
       + "set; the funding instrument's credit limit is X's own")),
     createAudience: gated(gone("an audience's targeting goes into each "
-      + "ad group of a plan; a customer list needs the client's consent "
+      + "ad group of a plan; we build no audience from a customer list "
       + "record, which this unit does not hold")),
   };
 }

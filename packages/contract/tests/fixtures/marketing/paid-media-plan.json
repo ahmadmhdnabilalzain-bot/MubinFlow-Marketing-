@@ -362,16 +362,7 @@
           "windowDays": 30
         }
       ],
-      "exclusions": "booked patients and staff.",
-      "customerLists": {
-        "notApplicable": {
-          "$lines": [
-            "no list with consent on record (0 addresses); no",
-            "lists or lookalikes for health categories on Google",
-            "[S58]."
-          ]
-        }
-      }
+      "exclusions": "booked patients and staff."
     },
     "creativeAndOffer": {
       "offer": {

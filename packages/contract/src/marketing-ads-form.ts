@@ -29,7 +29,7 @@ export const ADS_REPLY_DOORS: Record<(typeof ADS_PLATFORMS)[number],
   reddit: { comment: false, message: false },
 };
 export const ADS_GOALS = ["enquiries", "sales", "visits", "followers",
-  "bookings", "installs", "awareness"] as const;
+  "bookings", "awareness"] as const;
 /** The seven emirates of the UAE, and nothing outside them. */
 export const ADS_EMIRATES = ["abu-dhabi", "dubai", "sharjah", "ajman",
   "umm-al-quwain", "ras-al-khaimah", "fujairah"] as const;
