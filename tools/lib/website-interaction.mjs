@@ -8,7 +8,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { forCall } from './actions.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { RuleBreach } from './model-door.mjs';
 import { conceptOf } from './concept-of.mjs';
@@ -59,10 +58,8 @@ function caller(ctx, deps, record) {
   return async (name, { role, model, actions, task, review,
     system = SYSTEM }) => {
     const kept = path.join(dir, `${name}-${sha(`${model}\n${task}`)}.txt`);
-    const guides = forCall({ declared: actions, review }).record;
     const row = { step: `website-interaction-${name}`, role, model,
-      taskChars: task.length, guideChars: guides.chars,
-      guides: guides.opened.map((g) => g.file), costUsd: 0 };
+      taskChars: task.length, costUsd: 0 };
     record.calls.push(row);
     if (fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
     const meter = (sent) => withUsage({ job: ctx.jobNumber, step: row.step,
