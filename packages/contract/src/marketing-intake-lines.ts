@@ -12,19 +12,31 @@ export const MARKETING_INTAKE_SOURCES = [
 export const MarketingIntakeSource = z.enum(MARKETING_INTAKE_SOURCES);
 export type MarketingIntakeSource = z.infer<typeof MarketingIntakeSource>;
 
-const Words = z.string().min(1).max(300);
+/** A sentence, whole or in the lines of the 80-column rule. */
+const Words = z.union([z.string().min(1).max(300),
+  z.array(z.string().min(1).max(80)).min(1).transform((l) => l.join(" "))]);
+
+/** How a line closes: `fact` never by a bare yes or no, `consent` is a
+ * yes to words shown, `taste` may be left to us, `record` is kept in
+ * its own record (references, assets, deliverables). */
+export const MARKETING_LINE_ANSWERS = ["fact", "consent", "taste",
+  "record"] as const;
 
 export const MARKETING_INTAKE_LINE = {
   /** What the line is, in a line of English. */
   what: Words,
-  /** The later steps that use it, as "<service>/<step>". */
-  usedBy: z.array(Words).min(1),
+  /** The later steps that use it, as "<service>/<step>" (all: every
+   * service). */
+  usedBy: z.array(z.string().min(1).max(80)).min(1),
+  answer: z.enum(MARKETING_LINE_ANSWERS),
   /** Where it can be read first. */
   readFrom: z.array(MarketingIntakeSource),
   /** What counts as in hand: a bare yes or no never does for a fact. */
   inHand: Words,
   /** The only reason it may be left out; absent: always needed. */
   notNeeded: Words.optional(),
+  /** The lines that open again when the client changes this one. */
+  touches: z.array(z.string().min(1).max(40)).optional(),
   /** The client's own yes is needed, even when it was read. */
   ownYes: z.boolean(),
 } as const;

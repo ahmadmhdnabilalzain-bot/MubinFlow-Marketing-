@@ -1,0 +1,348 @@
+{
+ "note": [
+  "Lines every service holds (LEDGER 5dq):", "the company and its customers."
+ ],
+ "stages": [
+  {
+   "id": "business-goal",
+   "questions": [
+    {
+     "id": "contact", "field": "contact", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is your name, and what is the best number or email",
+      "to reach you on?"
+     ],
+     "what": "Who we speak with: name and best number or email",
+     "usedBy": ["all/client-brief", "all/access-checklist"],
+     "readFrom": ["site-text"], "inHand": "A name and a number or email",
+     "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "tradeName", "field": "tradeName", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is the business called, as your customers know it?",
+      "Write it in each language you use."
+     ],
+     "what": [
+      "The business name as customers know it, in each language", "used"
+     ],
+     "usedBy": ["all/client-brief", "all/logo-brief", "all/ads-order"],
+     "readFrom": ["site-text", "social", "google-listing"],
+     "inHand": "The name, letter for letter, in each language",
+     "answer": "fact", "ownYes": true,
+     "touches": ["nameSpelling", "names", "stampYes"]
+    },
+    {
+     "id": "offer", "field": "offer", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "In one plain sentence, what do you sell and who is your",
+      "ideal buyer?"
+     ],
+     "what": "What the business does, in the client's words",
+     "usedBy": ["all/client-brief", "all/marketing-strategy"],
+     "readFrom": ["site-text", "social"],
+     "inHand": "Their own sentence of what they sell and to whom",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "services", "field": "services", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "List every product or service you sell. Which should",
+      "come first, and which must we never show?"
+     ],
+     "what": [
+      "Every service or product, which come first, which must", "not be shown"
+     ],
+     "usedBy": [
+      "all/client-brief", "all/content-calendar", "all/search-set",
+      "all/ads-order"
+     ],
+     "readFrom": ["site-text", "social"],
+     "inHand": "The list, the order, and what to leave out", "answer": "fact",
+     "ownYes": true,
+     "touches": [
+      "serviceDetail", "prices", "showProducts", "priorities", "promote"
+     ]
+    },
+    {
+     "id": "since", "field": "since", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["In which year did the business start?"],
+     "what": "Since when the business works",
+     "usedBy": ["all/client-brief", "all/website-build"],
+     "readFrom": ["site-text", "google-listing"], "inHand": "A year",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "size", "field": "size", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["How many people work in the business?"],
+     "what": "The size of the business",
+     "usedBy": ["all/client-brief", "all/marketing-strategy"],
+     "readFrom": ["site-text"], "inHand": "A number of staff or a plain size",
+     "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "branches", "field": "branches", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which branches do you have, and which areas and emirates",
+      "do you serve?"
+     ],
+     "what": "Branches and the areas and emirates served",
+     "usedBy": ["all/client-brief", "all/website-build", "all/search-set"],
+     "readFrom": ["site-text", "google-listing"],
+     "inHand": "Each branch and every area served", "answer": "fact",
+     "ownYes": true, "touches": ["locations", "emirates"]
+    },
+    {
+     "id": "buyer", "field": "buyer", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who buys from you, exactly: what kind of person or",
+      "company, and who decides? A few words or a voice note is", "enough."
+     ],
+     "what": "Who buys and who decides",
+     "usedBy": [
+      "all/client-brief", "all/marketing-strategy", "all/copy-deliverable"
+     ],
+     "readFrom": ["site-text", "social"],
+     "inHand": "The kind of person or company and who decides",
+     "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "worries", "field": "worries", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["What do buyers worry about, and what do they ask you", "first?"],
+     "what": "What buyers worry about and ask first",
+     "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
+     "readFrom": ["social", "web-search"],
+     "inHand": "Their first questions and worries, in words", "answer": "fact",
+     "ownYes": false
+    },
+    {
+     "id": "today", "field": "today", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Before they come to you, what do those buyers use or do", "today?"
+     ],
+     "what": ["What buyers use or do before they come to the client"],
+     "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
+     "readFrom": ["web-search"], "inHand": "What they do today",
+     "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "annoys", "field": "annoys", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["What annoys them about doing it that way?"],
+     "what": "What annoys buyers about that way",
+     "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
+     "readFrom": ["web-search"], "inHand": "The annoyance in words",
+     "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "whyUs", "field": "whyUs", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["Why do your best customers choose you over the others?"],
+     "what": "Why customers choose this business",
+     "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
+     "readFrom": ["site-text", "google-listing"],
+     "inHand": "The reasons, in the client's words", "answer": "fact",
+     "ownYes": false
+    },
+    {
+     "id": "rivals", "field": "rivals", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["Who are your two or three closest rivals? Name them."],
+     "what": "The two or three rivals by name",
+     "usedBy": [
+      "all/client-brief", "all/marketing-strategy", "all/competitor-watch"
+     ],
+     "readFrom": ["web-search", "rival-pages"],
+     "inHand": ["Two or three names, or that the client knows none"],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "proof", "field": "proof", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What can you show for it? A review, a photo, a number or",
+      "a finished job is enough."
+     ],
+     "what": [
+      "Proof we may show: reviews, finished work, numbers,", "client names"
+     ],
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build"
+     ],
+     "readFrom": ["site-text", "social", "google-listing"],
+     "inHand": "Each piece of proof and where it is", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "proofRights", "field": "proofRights", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "May we use each of those reviews, names and numbers in",
+      "public? Say which ones we may not."
+     ],
+     "what": ["That the client may use each proof, name and number"],
+     "usedBy": [
+      "all/copy-deliverable", "all/website-build", "all/content-calendar"
+     ],
+     "readFrom": [], "inHand": "A yes for each named proof",
+     "answer": "consent", "ownYes": true,
+     "notNeeded": "no proof names a person or a client"
+    },
+    {
+     "id": "goal", "field": "goal", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What should your social media do for the business first:",
+      "enquiries, bookings, sales, awareness or trust?"
+     ],
+     "what": "What this order must bring",
+     "usedBy": [
+      "all/client-brief", "all/marketing-strategy", "all/measurement-plan"
+     ],
+     "readFrom": [], "inHand": "The result wanted, in words", "answer": "fact",
+     "ownYes": false
+    },
+    {
+     "id": "measure", "field": "measure", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["How will you judge that it worked?"],
+     "what": "How the client will judge the result",
+     "usedBy": ["all/measurement-plan", "all/client-report"], "readFrom": [],
+     "inHand": "What they will look at to say it worked", "answer": "fact",
+     "ownYes": false
+    },
+    {
+     "id": "notReady", "field": "notReady", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Is anything not ready yet that we must not talk about?",
+      "Say nothing if all is ready."
+     ],
+     "what": "What is not public yet",
+     "usedBy": [
+      "all/copy-deliverable", "all/content-calendar", "all/website-build"
+     ],
+     "readFrom": [], "inHand": "The list, or that all of it may be shown",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "tried", "field": "tried", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["What have you tried before for this, and what went", "wrong?"],
+     "what": "What was tried before and what went wrong",
+     "usedBy": ["all/client-brief", "all/marketing-strategy"],
+     "readFrom": ["site-text", "social"],
+     "inHand": "What was tried and how it went", "answer": "fact",
+     "ownYes": true, "notNeeded": "nothing was tried before"
+    }
+   ]
+  },
+  {"id": "taste-references", "questions": []},
+  {"id": "scope", "questions": []},
+  {"id": "technical-launch", "questions": []},
+  {
+   "id": "local-details",
+   "questions": [
+    {
+     "id": "legalName", "field": "legalName", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["What is the exact legal name on your trade licence?"],
+     "what": "The exact legal name on the trade licence",
+     "usedBy": ["all/client-brief", "all/access-checklist", "all/logo-brief"],
+     "readFrom": ["site-text"], "inHand": "The name as on the licence",
+     "answer": "fact", "ownYes": true,
+     "notNeeded": "the legal name is the same as the trade name",
+     "touches": ["stamp", "stampYes", "letterhead"]
+    },
+    {
+     "id": "publicPhone", "field": "publicPhone", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["Which phone number should customers see?"],
+     "what": "The phone number the public may see",
+     "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
+     "readFrom": ["site-text", "google-listing", "social"],
+     "inHand": ["A number, or a clear statement that none is shown"],
+     "answer": "fact", "ownYes": true, "touches": ["letterhead", "cards"]
+    },
+    {
+     "id": "publicWhatsapp", "field": "publicWhatsapp", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["Which WhatsApp number should customers message?"],
+     "what": "The WhatsApp number the public may see",
+     "usedBy": [
+      "all/client-brief", "all/website-build", "all/content-calendar"
+     ],
+     "readFrom": ["site-text", "social"], "inHand": "A number",
+     "answer": "fact", "ownYes": true,
+     "notNeeded": "the business does not use WhatsApp"
+    },
+    {
+     "id": "publicEmail", "field": "publicEmail", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["Which email address should customers use?"],
+     "what": "The e-mail address the public may see",
+     "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
+     "readFrom": ["site-text"], "inHand": "An address", "answer": "fact",
+     "ownYes": true, "touches": ["emailSignature", "cards"]
+    },
+    {
+     "id": "publicAddress", "field": "publicAddress", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What address may we show the public? If there is none to",
+      "show, say so."
+     ],
+     "what": "The address the public may see",
+     "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
+     "readFrom": ["site-text", "google-listing"],
+     "inHand": "An address, or that no address is shown", "answer": "fact",
+     "ownYes": true, "touches": ["addressAr", "letterhead", "cards"]
+    },
+    {
+     "id": "hours", "field": "hours", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["What are your working days and hours?"],
+     "what": "Working hours the public may see",
+     "usedBy": ["all/client-brief", "all/website-build", "all/search-set"],
+     "readFrom": ["site-text", "google-listing", "social"],
+     "inHand": "The days and hours", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "licence", "field": "licence", "required": false,
+     "requiredFor": [
+      "health", "property", "finance", "law", "education", "construction",
+      "hotels-hospitality", "travel-tourism", "food-drink", "beauty-salons",
+      "fitness-wellness"
+     ],
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Does the footer need to show a UAE trade licence number,",
+      "a TRN, or a sector permit number (for example a RERA",
+      "permit for property, a DHA licence for a clinic)? We",
+      "only display what you give us."
+     ],
+     "what": "The permit or licence number to show",
+     "usedBy": [
+      "all/client-brief", "all/website-build", "all/design-deliverable",
+      "all/content-calendar", "all/ads-order"
+     ],
+     "readFrom": ["site-text", "site-tech"],
+     "inHand": "The number and the issuing authority", "answer": "fact",
+     "ownYes": true,
+     "notNeeded": "the sector needs no permit or licence number",
+     "touches": ["stamp", "stampYes", "letterhead", "permits"]
+    }
+   ]
+  }
+ ]
+}

@@ -18,6 +18,10 @@ import {
   marketingChatMissing, marketingChatScenario,
 } from "./intake-chat-fields";
 import { marketingIntakeKnown } from "./intake-chat-sets";
+import {
+  marketingIntakeLine, marketingLineLeftOutRefusal, marketingLineRefusal,
+  marketingReopened,
+} from "./intake-lines";
 import { marketingLogoListed } from "./intake-logo";
 import {
   marketingPositioningTaken, marketingPositioningUnshown,
@@ -49,7 +53,9 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
-  floor?: { field: string; value: string }[] | undefined;
+  floor?: { field: string; value: string;
+    /** The line's own reason lets it be left out; `value` says it. */
+    notNeeded?: boolean | undefined }[] | undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
@@ -105,9 +111,14 @@ const arabicShare = (say: string): number => {
 const spoke = (st: MarketingIntakeChatState) =>
   st.turns.some((t) => t.from === "client");
 
+const closeRefusal = (st: MarketingIntakeChatState, field: string,
+  v: string) => marketingLineRefusal(
+  marketingIntakeLine(st.service, field)!, v);
+
 function floorOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
   const floor = { ...st.floor };
+  const out = new Set(st.notNeeded ?? []);
   const problems: string[] = [];
   let site: string | null = null;
   const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
@@ -118,10 +129,17 @@ function floorOf(st: MarketingIntakeChatState,
       + "speaks");
     else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
-    else if (v === "") problems.push(`"${f.field}" has no value`);
+    else if (f.notNeeded === true) {
+      const no = marketingLineLeftOutRefusal(
+        marketingIntakeLine(st.service, f.field)!, st.sector);
+      if (no) problems.push(no);
+      else { out.add(f.field); delete floor[f.field]; }
+    } else if (v === "") problems.push(`"${f.field}" has no value`);
     else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
       VALUE_HELD));
-    else if (f.field === "site" && siteKept) {
+    else if (closeRefusal(st, f.field, v)) {
+      problems.push(closeRefusal(st, f.field, v)!);
+    } else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);
       if (!a) problems.push(`site is a web address, or exactly the word `
@@ -132,8 +150,12 @@ function floorOf(st: MarketingIntakeChatState,
         floor["site"] = { value: a, at };
       }
     } else floor[f.field] = { value: v, at };
+    if (floor[f.field] !== undefined) out.delete(f.field);
   }
-  return { floor, problems, site };
+  const given = new Set((t.floor ?? []).map((x) => x.field));
+  const re = marketingReopened(st.service, st.floor, floor, given);
+  for (const x of re.opened) out.delete(x);
+  return { floor: re.floor, notNeeded: [...out], problems, site };
 }
 
 function briefOf(st: MarketingIntakeChatState,
@@ -256,6 +278,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     prefilled: left,
+    ...(f.notNeeded.length > 0 || st.notNeeded
+      ? { notNeeded: f.notNeeded } : {}),
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",

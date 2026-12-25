@@ -106,7 +106,9 @@ describe("the licence", () => {
     if (!st.ok) throw new Error("no state");
     expect(st.record.notice).toMatch(/licence/);
     expect(marketingChatMissing(st.record)).toEqual(["licence"]);
-    const soft = { ...st.record, sector: "software" };
+    // a software house says why it shows none (LEDGER 5dq)
+    const soft = { ...st.record, sector: "software",
+      notNeeded: ["licence"] };
     expect(marketingChatMissing(soft)).toEqual([]);
     expect(marketingChatProblems(soft, true).join()).not.toMatch(/licence/);
   });

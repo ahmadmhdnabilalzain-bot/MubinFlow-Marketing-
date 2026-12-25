@@ -1,0 +1,237 @@
+{
+ "note": [
+  "Lines every service holds (LEDGER 5dq):",
+  "the look, the order and what follows."
+ ],
+ "stages": [
+  {"id": "business-goal", "questions": []},
+  {
+   "id": "taste-references",
+   "questions": [
+    {
+     "id": "logoFiles", "field": "logoFiles", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Please send the best copy of your logo, or tell me there", "is none."
+     ],
+     "what": "Their logo files, the best copy they have",
+     "usedBy": [
+      "all/brand-guidelines", "all/design-deliverable", "all/website-build",
+      "all/logo-brief"
+     ],
+     "readFrom": ["site-look", "site-text"],
+     "inHand": ["The files, or a clear statement that there are none"],
+     "answer": "fact", "ownYes": true,
+     "notNeeded": "there is no logo: we make one"
+    },
+    {
+     "id": "brandColours", "field": "brandColours", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which colours and fonts do you use, and is there a brand",
+      "guide? Tell me if there is none."
+     ],
+     "what": "Colours, fonts and brand guide, or none",
+     "usedBy": [
+      "all/brand-guidelines", "all/design-deliverable", "all/website-build"
+     ],
+     "readFrom": ["site-look"],
+     "inHand": [
+      "Colour values and fonts, the guide, or that we choose", "them"
+     ],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "feel", "field": "feel", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["If your brand walked into a room, how would it feel?"],
+     "what": "How it should feel",
+     "usedBy": [
+      "all/creative-direction", "all/design-deliverable",
+      "all/copy-deliverable"
+     ],
+     "readFrom": ["site-look", "social"],
+     "inHand": "Their words, or a chosen option", "answer": "taste",
+     "ownYes": false,
+     "choices": [
+      {"en": "ultra-luxury and minimal"},
+      {"en": "bold, high-energy and modern"},
+      {"en": "warm, trustworthy and approachable"}
+     ]
+    },
+    {
+     "id": "dislike", "field": "dislike", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What do you dislike in look or words? If nothing, say", "nothing."
+     ],
+     "what": "What they dislike in look and voice",
+     "usedBy": ["all/creative-direction", "all/design-deliverable"],
+     "readFrom": [], "inHand": "What to avoid, or that they dislike nothing",
+     "answer": "fact", "ownYes": false
+    },
+    {
+     "id": "pictures", "field": "pictures", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which photos and films do you have? Do you own them, and",
+      "did the people in them agree to their use?"
+     ],
+     "what": [
+      "Which pictures and films exist, who owns them, whether",
+      "the people agreed"
+     ],
+     "usedBy": [
+      "all/content-calendar", "all/design-deliverable",
+      "all/video-deliverable", "all/website-build"
+     ],
+     "readFrom": ["site-look", "social"],
+     "inHand": [
+      "Which exist, that they own them, that people in them",
+      "agreed, or that we make our own"
+     ],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "references", "records": "benchmarks", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Share two or three websites you love, even outside your",
+      "industry, and tell me in a few words what you like about",
+      "each. No sites in mind? Say: show me three directions."
+     ],
+     "what": "Examples liked and why",
+     "usedBy": ["all/creative-direction", "all/creative-brief"],
+     "readFrom": [],
+     "inHand": ["Two or three, with what they like, or a chosen direction"],
+     "answer": "record", "ownYes": false
+    },
+    {
+     "id": "assets", "records": "assets", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which of these do you have, and which should we create:",
+      "a logo, brand colours, page text, product or team",
+      "photos? Name each."
+     ],
+     "what": "Which of copy, photos and logo are missing",
+     "usedBy": ["all/production-plan", "all/generation-plan"],
+     "readFrom": ["site-text", "site-look"], "inHand": "Recorded for each",
+     "answer": "record", "ownYes": false
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "questions": [
+    {
+     "id": "language", "field": "language", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which language should the work be in: English, Arabic or",
+      "both? Arabic is Modern Standard Arabic unless you want a",
+      "dialect, and say which."
+     ],
+     "what": "English, Arabic or both",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build",
+      "all/logo-brief", "all/ads-order"
+     ],
+     "readFrom": ["site-text", "social"],
+     "inHand": "The language or languages named", "answer": "fact",
+     "ownYes": true,
+     "touches": [
+      "nameSpelling", "aboutAr", "servicesAr", "addressAr", "authorityAr"
+     ]
+    },
+    {
+     "id": "nameSpelling", "field": "nameSpelling", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How is your business name, and any product name, written",
+      "in English and in Arabic?"
+     ],
+     "what": "How names are written in each language",
+     "usedBy": ["all/copy-deliverable", "all/logo-brief", "all/ads-order"],
+     "readFrom": ["site-text", "social", "google-listing"],
+     "inHand": "Each name, letter for letter, in each language",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "never", "field": "never", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["What must we never say or show? If nothing, say nothing."],
+     "what": "What must never be said or shown",
+     "usedBy": [
+      "all/copy-deliverable", "all/content-calendar", "all/ads-order",
+      "all/review-decision"
+     ],
+     "readFrom": [], "inHand": "The list, or that there is nothing",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "deliverables", "records": "deliverables", "required": true,
+     "askLast": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Here is the exact list of what we will deliver. Please",
+      "read it, then press Approve or say yes."
+     ],
+     "what": "The exact list of what they get and do not",
+     "usedBy": ["all/client-brief", "all/onboarding-pack"], "readFrom": [],
+     "inHand": "The list, read and agreed", "answer": "record", "ownYes": true
+    }
+   ]
+  },
+  {
+   "id": "technical-launch",
+   "questions": [
+    {
+     "id": "approver", "field": "approver", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who is the one person who approves our work, with their",
+      "number or email, and who stands in when they are away?"
+     ],
+     "what": [
+      "The one person who approves, name and contact, and a", "stand-in"
+     ],
+     "usedBy": [
+      "all/client-brief", "all/onboarding-pack", "all/review-decision"
+     ],
+     "readFrom": [],
+     "inHand": ["A name and contact for the approver and for a stand-in"],
+     "answer": "fact", "ownYes": true, "touches": ["approvals", "adApprover"]
+    },
+    {
+     "id": "launch", "field": "launch", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Is there a date this depends on, such as an opening or a",
+      "season? Give the date and why, or tell me there is none."
+     ],
+     "what": "Any date it depends on and why",
+     "usedBy": ["all/roadmap-90d", "all/project-plan", "all/onboarding-pack"],
+     "readFrom": [],
+     "inHand": "A date and the reason, or that there is no date",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "afterPayment", "field": "afterPayment", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "After you pay we connect the accounts this work needs",
+      "and start. Please say you have read this and agree."
+     ],
+     "what": [
+      "What happens after payment, the accounts to connect", "included"
+     ],
+     "usedBy": ["all/onboarding-pack", "all/access-checklist"], "readFrom": [],
+     "inHand": ["Their yes to what happens next, accounts included"],
+     "answer": "consent", "ownYes": true
+    }
+   ]
+  },
+  {"id": "local-details", "questions": []}
+ ]
+}

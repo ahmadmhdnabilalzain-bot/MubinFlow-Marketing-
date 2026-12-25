@@ -714,9 +714,8 @@
     "the licensing authority"
    ],
    "q.stampYes": [
-    "Your stamp will carry your legal name, licence number and ",
-    "authority, exactly as in the list you approve. Shall we make ",
-    "it with those words? Yes or no."
+    "Please read the words your stamp will carry in the list ",
+    "and say you approve them exactly, or say what to change."
    ],
    "q.wordingApproved": [
     "Is the public wording for your cards and documents approved ",
@@ -751,10 +750,7 @@
     "Where will the logo appear: cards, stamp, letterhead, ",
     "presentation, app icon, social avatar?"
    ],
-   "q.files": [
-    "Which file types do you need at the end (print, screen, ",
-    "stamp)?"
-   ],
+   "q.files": "Which file types do you need, and who does the printing?",
    "q.legalName": [
     "What is the exact name on your trade licence, in the ",
     "languages you chose? Skip it if it is the same."
@@ -768,9 +764,7 @@
    "q.publicEmail": [
     "Which email address should customers use?"
    ],
-   "q.website": [
-    "Do you have a website? Send the link, or skip."
-   ],
+   "q.website": "What website address goes on your cards?",
    "q.about": [
     "In one or two sentences, how should we describe your ",
     "business on your cards page and profile?"
@@ -783,8 +777,9 @@
     "is its number and which authority issued it?"
    ],
    "q.rivalLogos": [
-    "Are there logos of rivals we must not look like? If so, ",
-    "upload them here."
+    "Name or upload the logos of rivals we must not look ",
+    "like, and say which parent or sister brand there is, if ",
+    "any."
    ],
    "q.oldmark": [
     "Are you changing from an old name or mark? If so, tell ",
@@ -808,6 +803,46 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.names": [
+    "Write your business name, tagline and any short form, ",
+    "letter for letter in English and Arabic, and how it is ",
+    "said aloud."
+   ],
+   "q.nameStory": "What does your name mean, and what is its story?",
+   "q.markKind": [
+    "What kind of mark do you like: a name in type, a symbol, ",
+    "or both? You may leave it to us."
+   ],
+   "q.trademark": [
+    "Has anyone checked that the name can be registered as a ",
+    "mark, and what did they find? We give no legal advice."
+   ],
+   "q.cards": [
+    "Who gets cards? Give each person's name, title, phone ",
+    "and email in each language, how many people, and what ",
+    "goes on the back."
+   ],
+   "q.emailSignature": [
+    "Who needs an email signature, which mail program do they ",
+    "use, and which links go in it?"
+   ],
+   "q.stamp": [
+    "What must your stamp carry: legal name, licence number, ",
+    "authority, emirate, and any shape rule?"
+   ],
+   "q.letterhead": [
+    "What goes on your letterhead: legal line, address, ",
+    "phones, website and licence line?"
+   ],
+   "q.presentation": [
+    "If you want a presentation: what is it for, who sees it, ",
+    "which slides and facts, and which program do you use?"
+   ],
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "an old mark, brand colours, a tagline, photos of your ",
+    "sign or cards? Name each."
    ]
   },
   "logo": {
@@ -1257,6 +1292,55 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.site": [
+    "What is the address of your website today? If there is ",
+    "none, say none."
+   ],
+   "q.change": [
+    "What on your site today should stay, what should go, and ",
+    "why?"
+   ],
+   "q.pageWords": [
+    "Who writes the words for each page: you, or us from the ",
+    "facts you give?"
+   ],
+   "q.serviceDetail": [
+    "For each service: what is included, who is it for, and ",
+    "what is its price, or that no price is shown?"
+   ],
+   "q.realPictures": [
+    "Please send real pictures of your product or place. ",
+    "Behind a sign-in, send screenshots with no private data."
+   ],
+   "q.shop": [
+    "What will you sell online: the products, prices, ",
+    "pictures, stock, delivery and returns?"
+   ],
+   "q.domain": [
+    "Which domain name will the site use, where is it ",
+    "registered, who can sign in, and is your email on it?"
+   ],
+   "q.hosting": [
+    "Where is your current site hosted, and who can sign in? ",
+    "We do not host it ourselves."
+   ],
+   "q.oldAddresses": [
+    "Which old page addresses must keep working, and which ",
+    "pages rank today?"
+   ],
+   "q.legalPages": [
+    "Do you give us your privacy, terms and returns text, or ",
+    "who will write it?"
+   ],
+   "q.motion": [
+    "What movement, 3D or film do you want on the site? You ",
+    "may leave that to us."
+   ],
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "a logo, brand colours, page text, product or team ",
+    "photos? Name each."
    ]
   },
   "fx-marquee": {
@@ -1889,6 +1973,55 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.package": "Which package: 12 or 24 pieces a month?",
+   "q.videoSplit": [
+    "How should the films be divided between moving graphics ",
+    "and cinematic pieces?"
+   ],
+   "q.channels": [
+    "For each platform you want: the page's address, who is ",
+    "its admin, can they sign in today and will they connect ",
+    "it; or the name you want and who opens it."
+   ],
+   "q.subjects": [
+    "Which subjects, offers, dates, events and launches ",
+    "should this month cover?"
+   ],
+   "q.neverTouch": [
+    "Which subjects, words, people, music or rivals must we ",
+    "never touch?"
+   ],
+   "q.showProducts": [
+    "Which products or services should we show, with which ",
+    "facts and prices?"
+   ],
+   "q.faces": [
+    "Will real staff appear? If so, who, and did each agree? ",
+    "Or none."
+   ],
+   "q.voice": [
+    "Should films have a voice: which language, a man or a ",
+    "woman, and what tone? Or no voice."
+   ],
+   "q.media": [
+    "Which pictures and films of yours do we use, and what do ",
+    "we make ourselves?"
+   ],
+   "q.history": "What did you post before that worked or went wrong?",
+   "q.approvals": [
+    "Who approves each piece and how fast? Silence for 48 ",
+    "hours approves it: do you agree?"
+   ],
+   "q.access": [
+    "Who holds the admin login of each account? They will add ",
+    "us as a partner after payment: do they agree?"
+   ],
+   "q.firstPiece": "When must the first piece go out?",
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "a logo, brand colours, photos, videos, written captions? ",
+    "Name each."
    ]
   },
   "intake-paid": {
@@ -1910,6 +2043,85 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.promote": [
+    "What do we advertise first, what is one customer worth ",
+    "or its price and margin, and what must never be ",
+    "advertised?"
+   ],
+   "q.budget": [
+    "What is your monthly ad money in AED, the most in a day, ",
+    "is it fixed or can it move, and do you agree the ",
+    "platform takes it from your own card?"
+   ],
+   "q.adAccounts": [
+    "For each ad account: does it exist, who is admin, can ",
+    "they sign in, was it ever blocked or limited, what ",
+    "currency, is a card on it, and will you connect it?"
+   ],
+   "q.destination": [
+    "Which page or number should the ad lead to, and does it ",
+    "work today?"
+   ],
+   "q.answering": [
+    "Who answers enquiries from the ads, how fast, in which ",
+    "hours and languages?"
+   ],
+   "q.offer": [
+    "What is the offer, its dates and conditions, and is ",
+    "stock or are places limited?"
+   ],
+   "q.permits": [
+    "Does what you advertise need a permit, such as health, ",
+    "property, food, finance or schools? Give the number and ",
+    "who holds it."
+   ],
+   "q.media": [
+    "Which pictures, films and words do you have for the ads, ",
+    "and what do we make?"
+   ],
+   "q.history": [
+    "Which ads have you run before, what did they cost and ",
+    "what did they bring?"
+   ],
+   "q.adApprover": "Who approves the ads and any change in the money?",
+   "q.metaPage": [
+    "Which Facebook Page do you manage, and is your Instagram ",
+    "account linked to it? Send the address."
+   ],
+   "q.tiktokIdentity": [
+    "Which TikTok account is added in TikTok Ads Manager as ",
+    "an identity? Send the handle."
+   ],
+   "q.snapchatProfile": [
+    "What is your Snapchat Public Profile ID? In Business ",
+    "Manager, open Public Profiles and copy it."
+   ],
+   "q.linkedinPage": [
+    "What is your LinkedIn Company Page ID, and are you its ",
+    "administrator or sponsored content poster?"
+   ],
+   "q.youtubeFilm": [
+    "Send the link of your YouTube film, tell me you own all ",
+    "in it, and the website a click should open."
+   ],
+   "q.xPayment": [
+    "Does your X Ads account hold a payment method? Tell me ",
+    "which kind."
+   ],
+   "q.redditSetup": [
+    "On your Reddit ad account, which pixel and which profile ",
+    "are set up?"
+   ],
+   "q.emirates": "Which emirates should the ads cover?",
+   "q.access": [
+    "Who owns your ad accounts and payment card, and will ",
+    "they add us as a partner after payment?"
+   ],
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "a logo, brand colours, product photos or videos, ad ",
+    "copy? Name each."
    ]
   },
   "intake-paid-social": {
@@ -1931,6 +2143,15 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.access": [
+    "Who owns your business manager, ad account and payment ",
+    "card, and will they connect them after payment?"
+   ],
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "a logo, brand colours, product photos or videos, ad ",
+    "copy? Name each."
    ]
   },
   "intake-paid-search": {
@@ -1960,6 +2181,10 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "ad copy, a logo, a landing page? Name each."
    ]
   },
   "intake-search-keywords": {
@@ -1981,6 +2206,10 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "a keyword list, service pages, a logo? Name each."
    ]
   },
   "intake-search-optimisation": {
@@ -2002,6 +2231,52 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.site": [
+    "What is your website address? Say none if you have no ",
+    "site yet."
+   ],
+   "q.developer": [
+    "Who changes your website, which system is it built on, ",
+    "and is a redesign or move planned?"
+   ],
+   "q.locations": [
+    "For each branch or area: its name, address, phone and ",
+    "opening hours."
+   ],
+   "q.listing": [
+    "Do you have a Google Business Profile? Who holds it, and ",
+    "has it had trouble?"
+   ],
+   "q.tools": [
+    "For Search Console, Analytics and Bing: which exist, who ",
+    "holds them, and will they connect them after payment?"
+   ],
+   "q.words": [
+    "Which words do customers use to find you, in Arabic and ",
+    "English, and how else is your name spelled?"
+   ],
+   "q.avoidTerms": [
+    "Which searches or brands must we not target, and which ",
+    "rivals rank above you?"
+   ],
+   "q.earlierWork": [
+    "Has anyone worked on your search before, bought links, ",
+    "had a penalty or moved your address?"
+   ],
+   "q.value": [
+    "What is one customer from search worth to you in AED, ",
+    "and what counts as success?"
+   ],
+   "q.experts": [
+    "Who are your experts, and which awards, papers or press ",
+    "mention you?"
+   ],
+   "q.approvals": "Who approves changes and new pages?",
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "page copy, case studies, reviews, photos, a logo? Name ",
+    "each."
    ]
   },
   "app-client-job": {
@@ -2461,6 +2736,138 @@
   "social-report-roi": {
    "enquiriesNone": [
     "Enquiries: not measurable yet."
+   ]
+  },
+  "intake-every": {
+   "q.contact": [
+    "What is your name, and what is the best number or email ",
+    "to reach you on?"
+   ],
+   "q.tradeName": [
+    "What is the business called, as your customers know it? ",
+    "Write it in each language you use."
+   ],
+   "q.legalName": "What is the exact legal name on your trade licence?",
+   "q.offer": [
+    "In one plain sentence, what do you sell and who is your ",
+    "ideal buyer?"
+   ],
+   "q.services": [
+    "List every product or service you sell. Which should ",
+    "come first, and which must we never show?"
+   ],
+   "q.since": "In which year did the business start?",
+   "q.size": "How many people work in the business?",
+   "q.branches": [
+    "Which branches do you have, and which areas and emirates ",
+    "do you serve?"
+   ],
+   "q.publicPhone": "Which phone number should customers see?",
+   "q.publicWhatsapp": "Which WhatsApp number should customers message?",
+   "q.publicEmail": "Which email address should customers use?",
+   "q.publicAddress": [
+    "What address may we show the public? If there is none to ",
+    "show, say so."
+   ],
+   "q.hours": "What are your working days and hours?",
+   "q.buyer": [
+    "Who buys from you, exactly: what kind of person or ",
+    "company, and who decides? A few words or a voice note is ",
+    "enough."
+   ],
+   "q.worries": [
+    "What do buyers worry about, and what do they ask you ",
+    "first?"
+   ],
+   "q.today": [
+    "Before they come to you, what do those buyers use or do ",
+    "today?"
+   ],
+   "q.annoys": "What annoys them about doing it that way?",
+   "q.whyUs": "Why do your best customers choose you over the others?",
+   "q.rivals": "Who are your two or three closest rivals? Name them.",
+   "q.proof": [
+    "What can you show for it? A review, a photo, a number or ",
+    "a finished job is enough."
+   ],
+   "q.proofRights": [
+    "May we use each of those reviews, names and numbers in ",
+    "public? Say which ones we may not."
+   ],
+   "q.goal": [
+    "What should your social media do for the business first: ",
+    "enquiries, bookings, sales, awareness or trust?"
+   ],
+   "q.measure": "How will you judge that it worked?",
+   "q.logoFiles": [
+    "Please send the best copy of your logo, or tell me there ",
+    "is none."
+   ],
+   "q.brandColours": [
+    "Which colours and fonts do you use, and is there a brand ",
+    "guide? Tell me if there is none."
+   ],
+   "q.feel.c0": "ultra-luxury and minimal",
+   "q.feel.c1": "bold, high-energy and modern",
+   "q.feel.c2": "warm, trustworthy and approachable",
+   "q.feel": "If your brand walked into a room, how would it feel?",
+   "q.dislike": [
+    "What do you dislike in look or words? If nothing, say ",
+    "nothing."
+   ],
+   "q.pictures": [
+    "Which photos and films do you have? Do you own them, and ",
+    "did the people in them agree to their use?"
+   ],
+   "q.language": [
+    "Which language should the work be in: English, Arabic or ",
+    "both? Arabic is Modern Standard Arabic unless you want a ",
+    "dialect, and say which."
+   ],
+   "q.nameSpelling": [
+    "How is your business name, and any product name, written ",
+    "in English and in Arabic?"
+   ],
+   "q.never": "What must we never say or show? If nothing, say nothing.",
+   "q.notReady": [
+    "Is anything not ready yet that we must not talk about? ",
+    "Say nothing if all is ready."
+   ],
+   "q.approver": [
+    "Who is the one person who approves our work, with their ",
+    "number or email, and who stands in when they are away?"
+   ],
+   "q.tried": [
+    "What have you tried before for this, and what went ",
+    "wrong?"
+   ],
+   "q.launch": [
+    "Is there a date this depends on, such as an opening or a ",
+    "season? Give the date and why, or tell me there is none."
+   ],
+   "q.afterPayment": [
+    "After you pay we connect the accounts this work needs ",
+    "and start. Please say you have read this and agree."
+   ],
+   "q.licence": [
+    "Does the footer need to show a UAE trade licence number, ",
+    "a TRN, or a sector permit number (for example a RERA ",
+    "permit for property, a DHA licence for a clinic)? We ",
+    "only display what you give us."
+   ],
+   "q.deliverables": [
+    "Here is the exact list of what we will deliver. Please ",
+    "read it, then press Approve or say yes."
+   ],
+   "q.references": [
+    "Share two or three websites you love, even outside your ",
+    "industry, and tell me in a few words what you like about ",
+    "each. No sites in mind? Say: show me three directions."
+   ],
+   "q.assets": [
+    "Which of these do you have, and which should we create: ",
+    "a logo, brand colours, page text, product or team ",
+    "photos? Name each."
    ]
   }
  }

@@ -39,6 +39,7 @@ export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-release";
 export * from "./intake-chat-sets";
+export * from "./intake-lines";
 export * from "./intake-chat-scope";
 export * from "./intake-chat-study";
 export * from "./intake-needs";

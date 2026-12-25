@@ -1,32 +1,18 @@
 {
  "note": [
-  "Staged intake questions of the paid order (LEDGER 4pj).",
-  "Each text is an array of lines, joined by a space (the",
-  "80-column rule). The contract mirrors the stage and field",
-  "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from.",
-  "The Arabic is kept in the gated store:",
-  "org/client-arabic/groups/intake-paid.json."
+  "The lines of this service's intake list (LEDGER 5dq): what",
+  "must be in hand before payment. `with`: files whose lines it",
+  "also holds; a line here with the same id overrides theirs.",
+  "Arabic: org/client-arabic (held until written)."
  ],
- "service": "paid",
- "name": {
-  "en": "Paid ads management"
- },
- "needs": {
-  "site": false,
-  "brandSource": false
- },
+ "service": "paid", "name": {"en": "Paid ads management"},
+ "needs": {"site": false, "brandSource": false}, "with": ["every"],
  "stages": [
   {
-   "id": "business-goal",
-   "title": {
-    "en": "Business and goal"
-   },
+   "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
      "id": "contact",
-     "field": "contact",
-     "required": true,
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [
       "What is your name, and what is the best number or email",
@@ -34,97 +20,90 @@
      ]
     },
     {
-     "id": "offer",
-     "field": "offer",
-     "required": true,
+     "id": "offer", "field": "offer", "required": true,
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [
-      "In one plain sentence, what do you sell and who is your",
-      "ideal buyer?"
-     ]
+      "What is the offer, its dates and conditions, and is",
+      "stock or are places limited?"
+     ],
+     "what": ["The offer, its dates and conditions, stock or places", "left"],
+     "usedBy": ["paid/ads-order", "paid/copy-deliverable"],
+     "readFrom": ["site-text", "social"],
+     "inHand": "The offer with dates, or that there is none", "answer": "fact",
+     "ownYes": true
     },
     {
-     "id": "goal",
-     "field": "goal",
-     "required": true,
+     "id": "goal", "field": "goal", "required": true,
      "source": "performance-lead/playbooks/kpis-and-guardrails.md",
      "en": [
       "What result must paid media deliver: leads, sales,",
-      "bookings or awareness, and what is one worth to you in",
-      "AED?"
-     ]
+      "bookings or awareness, and what is one worth to you in", "AED?"
+     ],
+     "what": "The goal and how many now",
+     "usedBy": ["paid/ads-order", "paid/measurement-plan"], "readFrom": [],
+     "inHand": [
+      "Seen, visits, followers, enquiries, bookings or sales,",
+      "and today's count"
+     ],
+     "answer": "fact", "ownYes": false
     },
     {
-     "id": "whyUs",
-     "field": "whyUs",
-     "required": true,
-     "source": "performance-lead/playbooks/small-account.md",
+     "id": "whyUs", "source": "performance-lead/playbooks/small-account.md",
      "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
      ]
     },
     {
-     "id": "buyer",
-     "field": "buyer",
-     "required": false,
-     "source": "performance-lead/playbooks/small-account.md",
+     "id": "buyer", "source": "performance-lead/playbooks/small-account.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
      ]
     },
     {
-     "id": "today",
-     "field": "today",
-     "required": false,
-     "source": "performance-lead/playbooks/small-account.md",
+     "id": "today", "source": "performance-lead/playbooks/small-account.md",
      "en": [
-      "Before they come to you, what do those buyers use or do",
-      "today?"
+      "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
-     "id": "annoys",
-     "field": "annoys",
-     "required": false,
-     "source": "performance-lead/playbooks/small-account.md",
-     "en": [
-      "What annoys them about doing it that way?"
-     ]
+     "id": "annoys", "source": "performance-lead/playbooks/small-account.md",
+     "en": ["What annoys them about doing it that way?"]
     },
     {
-     "id": "proof",
-     "field": "proof",
-     "required": false,
-     "source": "performance-lead/playbooks/small-account.md",
+     "id": "proof", "source": "performance-lead/playbooks/small-account.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
-     "field": "notReady",
-     "required": false,
-     "source": "performance-lead/playbooks/small-account.md",
+     "id": "notReady", "source": "performance-lead/playbooks/small-account.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
+    },
+    {
+     "id": "history", "field": "history", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Which ads have you run before, what did they cost and",
+      "what did they bring?"
+     ],
+     "what": "What they ran before, what it cost and brought",
+     "usedBy": ["paid/ads-order", "paid/marketing-strategy"],
+     "readFrom": ["rival-ads", "web-search"], "inHand": "Ads, cost and result",
+     "answer": "fact", "ownYes": true, "notNeeded": "no ads were run before"
     }
    ]
   },
   {
-   "id": "taste-references",
-   "title": {
-    "en": "Taste and references"
-   },
+   "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
      "id": "references",
-     "records": "benchmarks",
-     "required": true,
      "source": "ppc-specialist/playbooks/craft-comparison.md",
      "en": [
       "Share two or three ads or campaigns you love, even",
@@ -134,79 +113,75 @@
      ]
     },
     {
-     "id": "feel",
-     "field": "feel",
-     "required": true,
-     "source": "ppc-specialist/playbooks/craft-comparison.md",
+     "id": "feel", "source": "ppc-specialist/playbooks/craft-comparison.md",
+     "en": ["How should your ads feel to the people who see them?"],
      "choices": [
-      {
-       "en": "premium and restrained"
-      },
-      {
-       "en": "bold, direct and offer-led"
-      },
-      {
-       "en": "friendly, proof-led and reassuring"
-      }
-     ],
-     "en": [
-      "How should your ads feel to the people who see them?"
+      {"en": "premium and restrained"}, {"en": "bold, direct and offer-led"},
+      {"en": "friendly, proof-led and reassuring"}
      ]
     },
     {
      "id": "assets",
-     "records": "assets",
-     "required": true,
      "source": "ppc-specialist/playbooks/meta-creative-formats.md",
      "en": [
-      "Do you already have a logo, brand colours, product",
-      "photos or videos and ad copy, or are we creating them",
-      "from scratch?"
+      "Which of these do you have, and which should we create:",
+      "a logo, brand colours, product photos or videos, ad",
+      "copy? Name each."
      ]
     }
    ]
   },
   {
-   "id": "scope",
-   "title": {
-    "en": "Scope"
-   },
+   "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "channels",
-     "field": "channels",
-     "required": true,
+     "id": "channels", "field": "channels", "required": true,
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [
       "Which channels do you want considered: search, social,",
       "video, display, outdoor?"
+     ],
+     "what": "Platforms, or that we choose",
+     "usedBy": ["paid/ads-order", "paid/access-checklist"], "readFrom": [],
+     "inHand": "Named platforms, or that we choose", "answer": "fact",
+     "ownYes": false,
+     "touches": [
+      "adAccounts", "metaPage", "tiktokIdentity", "snapchatProfile",
+      "linkedinPage", "youtubeFilm", "xPayment", "redditSetup"
      ]
     },
     {
-     "id": "budget",
-     "field": "budget",
-     "required": true,
+     "id": "budget", "field": "budget", "required": true,
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [
-      "What is your monthly media budget in AED, and is it",
-      "fixed or can it move with results?"
-     ]
+      "What is your monthly ad money in AED, the most in a day,",
+      "is it fixed or can it move, and do you agree the",
+      "platform takes it from your own card?"
+     ],
+     "what": [
+      "Money for ads a month in AED, a daily top, fixed or",
+      "movable, taken from their card"
+     ],
+     "usedBy": ["paid/ads-order"], "readFrom": [],
+     "inHand": [
+      "Monthly figure, daily top, and agreement the platform",
+      "takes it from their card"
+     ],
+     "answer": "fact", "ownYes": true, "touches": ["adApprover"]
     },
     {
-     "id": "audience",
-     "field": "audience",
-     "required": true,
+     "id": "audience", "field": "audience", "required": true,
      "source": "ppc-specialist/playbooks/paid-media-plan.md",
      "en": [
       "Where are your buyers (which emirates), what languages",
       "do they use, and who should we leave out?"
-     ]
+     ],
+     "what": "Areas, age, language, kind of person; who not",
+     "usedBy": ["paid/ads-order"], "readFrom": ["social"],
+     "inHand": "The people and the excluded", "answer": "fact", "ownYes": true
     },
     {
-     "id": "language",
-     "field": "language",
-     "required": true,
-     "source": "ppc-specialist/playbooks/paid-media-plan.md",
+     "id": "language", "source": "ppc-specialist/playbooks/paid-media-plan.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
@@ -214,81 +189,229 @@
     },
     {
      "id": "deliverables",
-     "records": "deliverables",
-     "required": true,
-     "askLast": true,
      "source": "ppc-specialist/playbooks/paid-media-plan.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
      ]
+    },
+    {
+     "id": "promote", "field": "promote", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "What do we advertise first, what is one customer worth",
+      "or its price and margin, and what must never be", "advertised?"
+     ],
+     "what": [
+      "What is advertised first, its price, margin or worth of",
+      "a customer; never advertised"
+     ],
+     "usedBy": ["paid/ads-order", "paid/marketing-strategy"],
+     "readFrom": ["site-text"],
+     "inHand": "The offer, the number and what to leave out", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "answering", "field": "answering", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Who answers enquiries from the ads, how fast, in which",
+      "hours and languages?"
+     ],
+     "what": ["Who answers enquiries, how fast, hours and languages"],
+     "usedBy": ["paid/ads-order", "paid/community-report"], "readFrom": [],
+     "inHand": "A person, a time, hours and languages", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "media", "field": "media", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Which pictures, films and words do you have for the ads,",
+      "and what do we make?"
+     ],
+     "what": ["Pictures, films and words they have; what we make"],
+     "usedBy": ["paid/ads-order", "paid/design-deliverable"],
+     "readFrom": ["social", "site-text"],
+     "inHand": "Which to use and what we make", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "emirates", "field": "emirates", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": ["Which emirates should the ads cover?"],
+     "what": "Which emirates the ads cover", "usedBy": ["paid/ads-order"],
+     "readFrom": ["google-listing"], "inHand": "The emirates named",
+     "answer": "fact", "ownYes": true
     }
    ]
   },
   {
-   "id": "technical-launch",
-   "title": {
-    "en": "Technical and launch"
-   },
+   "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "tracking",
-     "field": "tracking",
-     "required": true,
+     "id": "tracking", "field": "tracking", "required": true,
      "source": "performance-lead/playbooks/measurement-governance.md",
      "en": [
       "Where should a result be counted: a form, calls,",
-      "WhatsApp or a checkout, and is tracking already",
-      "installed?"
-     ]
+      "WhatsApp or a checkout, and is tracking already", "installed?"
+     ],
+     "what": ["Tracking there today and who can put it on the site"],
+     "usedBy": ["paid/ads-order", "paid/measurement-plan"],
+     "readFrom": ["site-tech"], "inHand": "What is installed and the person",
+     "answer": "fact", "ownYes": true
     },
     {
-     "id": "access",
-     "field": "access",
-     "required": true,
+     "id": "access", "field": "access", "required": true,
      "source": "client-onboarding/playbooks/collect-access-assets.md",
      "en": [
-      "Who owns your ad accounts and the payment card, and can",
-      "they add us as a partner?"
-     ]
+      "Who owns your ad accounts and payment card, and will",
+      "they add us as a partner after payment?"
+     ],
+     "what": [
+      "Who owns the ad accounts and card; agreement to connect",
+      "after payment"
+     ],
+     "usedBy": ["paid/access-checklist"], "readFrom": [],
+     "inHand": "Owner named and agreement to connect", "answer": "consent",
+     "ownYes": true
     },
     {
      "id": "launch",
-     "field": "launch",
-     "required": true,
      "source": "performance-lead/playbooks/launch-readiness-gate.md",
+     "en": ["By what date should the first ads run?"]
+    },
+    {
+     "id": "adAccounts", "field": "adAccounts", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [
-      "By what date should the first ads run?"
-     ]
+      "For each ad account: does it exist, who is admin, can",
+      "they sign in, was it ever blocked or limited, what",
+      "currency, is a card on it, and will you connect it?"
+     ],
+     "what": [
+      "Each ad account: exists, admin, can sign in, blocked or",
+      "limited, currency, card, will connect"
+     ],
+     "usedBy": ["paid/access-checklist", "paid/ads-order"], "readFrom": [],
+     "inHand": "Per account, each answer", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "destination", "field": "destination", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Which page or number should the ad lead to, and does it", "work today?"
+     ],
+     "what": ["The page or number the ad leads to, and that it works"],
+     "usedBy": ["paid/ads-order"], "readFrom": ["site-tech", "site-text"],
+     "inHand": "A link or number that works today", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "adApprover", "field": "adApprover", "required": true,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": ["Who approves the ads and any change in the money?"],
+     "what": "Who approves the ads and any change of money",
+     "usedBy": ["paid/review-decision"], "readFrom": [], "inHand": "A name",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "metaPage", "field": "metaPage", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Which Facebook Page do you manage, and is your Instagram",
+      "account linked to it? Send the address."
+     ],
+     "what": "The Facebook page the client manages",
+     "usedBy": ["paid/ads-order", "paid/access-checklist"],
+     "readFrom": ["social"],
+     "inHand": "The page address and that they manage it", "answer": "fact",
+     "ownYes": true, "notNeeded": "Facebook and Instagram are not chosen"
+    },
+    {
+     "id": "tiktokIdentity", "field": "tiktokIdentity", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Which TikTok account is added in TikTok Ads Manager as",
+      "an identity? Send the handle."
+     ],
+     "what": ["The TikTok account added in Ads Manager as an identity"],
+     "usedBy": ["paid/ads-order", "paid/access-checklist"],
+     "readFrom": ["social"], "inHand": "The handle and that it is added",
+     "answer": "fact", "ownYes": true, "notNeeded": "TikTok is not chosen"
+    },
+    {
+     "id": "snapchatProfile", "field": "snapchatProfile", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "What is your Snapchat Public Profile ID? In Business",
+      "Manager, open Public Profiles and copy it."
+     ],
+     "what": "The Snapchat Public Profile ID", "usedBy": ["paid/ads-order"],
+     "readFrom": [], "inHand": "The ID as shown", "answer": "fact",
+     "ownYes": true, "notNeeded": "Snapchat is not chosen"
+    },
+    {
+     "id": "linkedinPage", "field": "linkedinPage", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "What is your LinkedIn Company Page ID, and are you its",
+      "administrator or sponsored content poster?"
+     ],
+     "what": ["The LinkedIn Company Page ID and that they administer it"],
+     "usedBy": ["paid/ads-order", "paid/access-checklist"],
+     "readFrom": ["social", "site-text"], "inHand": "The ID, and their role",
+     "answer": "fact", "ownYes": true, "notNeeded": "LinkedIn is not chosen"
+    },
+    {
+     "id": "youtubeFilm", "field": "youtubeFilm", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Send the link of your YouTube film, tell me you own all",
+      "in it, and the website a click should open."
+     ],
+     "what": [
+      "The film on their YouTube channel, theirs to advertise,",
+      "and the site a click opens"
+     ],
+     "usedBy": ["paid/ads-order"], "readFrom": ["social"],
+     "inHand": [
+      "The film link, ownership of everything in it, and the", "site link"
+     ],
+     "answer": "fact", "ownYes": true, "notNeeded": "YouTube is not chosen"
+    },
+    {
+     "id": "xPayment", "field": "xPayment", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Does your X Ads account hold a payment method? Tell me", "which kind."
+     ],
+     "what": "A payment method on the X Ads account",
+     "usedBy": ["paid/ads-order"], "readFrom": [],
+     "inHand": "That it is added", "answer": "fact", "ownYes": true,
+     "notNeeded": "X is not chosen"
+    },
+    {
+     "id": "redditSetup", "field": "redditSetup", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "On your Reddit ad account, which pixel and which profile",
+      "are set up?"
+     ],
+     "what": ["The Reddit ad account's pixel and posting profile"],
+     "usedBy": ["paid/ads-order"], "readFrom": [],
+     "inHand": "The pixel and the profile named", "answer": "fact",
+     "ownYes": true, "notNeeded": "Reddit is not chosen"
     }
    ]
   },
   {
-   "id": "local-details",
-   "title": {
-    "en": "Local details"
-   },
+   "id": "local-details", "title": {"en": "Local details"},
    "questions": [
     {
      "id": "licence",
-     "field": "licence",
-     "required": false,
-     "requiredFor": [
-      "health",
-      "property",
-      "finance",
-      "law",
-      "education",
-      "construction",
-      "hotels-hospitality",
-      "travel-tourism",
-      "food-drink",
-      "beauty-salons",
-      "fitness-wellness"
-     ],
      "source": [
-      "ppc-specialist/playbooks/",
-      "google-policy-and-verification-uae.md"
+      "ppc-specialist/playbooks/", "google-policy-and-verification-uae.md"
      ],
      "en": [
       "Does your sector need a licence, permit or approval",
@@ -296,6 +419,22 @@
       "a sector permit)? We only show what you give us and",
       "never claim compliance."
      ]
+    },
+    {
+     "id": "permits", "field": "permits", "required": false,
+     "source": "performance-lead/playbooks/budget-allocation.md",
+     "en": [
+      "Does what you advertise need a permit, such as health,",
+      "property, food, finance or schools? Give the number and",
+      "who holds it."
+     ],
+     "what": [
+      "Permits needed before it may be advertised, and who", "holds each"
+     ],
+     "usedBy": ["paid/ads-order", "paid/review-decision"],
+     "readFrom": ["site-text", "web-search"],
+     "inHand": "The number and the holder", "answer": "fact", "ownYes": true,
+     "notNeeded": "the subject needs no permit to be advertised"
     }
    ]
   }
@@ -304,32 +443,17 @@
   "directions": [
    {
     "id": "search-led",
-    "en": [
-     "Search-led: catch people already looking, then",
-     "widen."
-    ]
+    "en": ["Search-led: catch people already looking, then", "widen."]
    },
    {
     "id": "social-led",
-    "en": [
-     "Social-led: create demand with strong visuals and",
-     "video."
-    ]
+    "en": ["Social-led: create demand with strong visuals and", "video."]
    },
    {
     "id": "balanced-mix",
-    "en": [
-     "Balanced mix: search and social share the budget."
-    ]
+    "en": ["Balanced mix: search and social share the budget."]
    }
   ],
-  "assetKinds": [
-   "copy",
-   "photos",
-   "logo"
-  ],
-  "confirmWords": [
-   "Confirmed"
-  ]
+  "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }
