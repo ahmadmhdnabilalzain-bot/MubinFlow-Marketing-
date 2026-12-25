@@ -7,7 +7,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
-  where: 'all', rule: 'support/bar' }], checked: [] });
+  where: 'all', rule: 'account-manager/bar' }], checked: [] });
 
 async function run(settled) {
   const rec = [];
@@ -23,7 +23,7 @@ async function run(settled) {
     }
     return { text, costUsd: 0, model: a.model };
   });
-  await chatAsk(ask, { services: ['support'], ask, config: config(false),
+  await chatAsk(ask, { services: ['website'], ask, config: config(false),
     onRecord: (r) => rec.push(r) })({ task: 'a question' });
   return rec[0].talks[0];
 }
