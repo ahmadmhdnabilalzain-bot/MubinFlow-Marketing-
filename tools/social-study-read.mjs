@@ -65,7 +65,7 @@ async function falRun(bytes, mime, prompt) {
  * a temporary folder, never in the repository's store. */
 export async function watchReel(film, { askFn, root, date } = {}) {
   const store = fs.mkdtempSync(path.join(os.tmpdir(), 'study-notes-'));
-  const r = await describeVideo(film, { usage: usageOf('motion-notes',
+  const r = await describeVideo(film, { usage: usageOf('film-editor',
     root), date: date ?? new Date().toISOString().slice(0, 10),
   root: store, askFn, withVoice: false });
   return { note: r.note, problems: r.problems ?? [] };

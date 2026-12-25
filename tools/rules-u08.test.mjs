@@ -76,7 +76,7 @@ test('4fr: runtime.json holds no Haiku off a mechanical seat', () => {
 test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
   const OPUS_SET = ['client-onboarding', 'creative-director',
     'film-editor', 'generation-specialist', 'graphic-designer',
-    'managing-director'];
+    'managing-director', 'marketing-strategist', 'quality-reviewer'];
   const m = runtime().models;
   for (const [id, model] of Object.entries(m)) {
     const want = OPUS_SET.includes(id) ? 'claude-opus-5-6'
@@ -97,19 +97,19 @@ test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
 // (4na) and the final-prompt
 // writers (generation-specialist, graphic-designer), and the film editor,
 // who took the colour, sound and compositing work (owner, 25 Dec 2026).
-test('4hg: the Opus set is these seven and the runner note says so', () => {
+test('4hg: the Opus set is these eight and the runner note says so', () => {
   const opus = Object.entries(runtime().models)
     .filter(([, v]) => v === 'claude-opus-5-6').map(([k]) => k).sort();
   assert.deepEqual(opus, ['client-onboarding', 'creative-director',
     'film-editor', 'generation-specialist', 'graphic-designer',
-    'managing-director']);
+    'managing-director', 'marketing-strategist', 'quality-reviewer']);
   assert.match(flat(runtime().note.join(' ')),
     /Opus: MD, prompt writers \(4hg\)/);
   const bad = runtime();
   bad.models['project-manager'] = 'claude-opus-5-6';
   const got = Object.entries(bad.models)
     .filter(([, v]) => v === 'claude-opus-5-6').length;
-  assert.equal(got, 7, 'an extra Opus agent changes the set');
+  assert.equal(got, 9, 'an extra Opus agent changes the set');
 });
 
 // 4fl: use the installed skills and plugins without asking.

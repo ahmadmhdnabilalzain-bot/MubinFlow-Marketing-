@@ -49,7 +49,7 @@ const ASK = { method: 'POST', body: JSON.stringify({ contents: [{ parts: [
 const dir = path.join(tmp, 'internal', 'INT-u10-demo');
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 0.0001);
-const ask = (ctx) => withUsage({ role: 'ai-visibility', root: tmp, ...ctx },
+const ask = (ctx) => withUsage({ role: 'marketing-analyst', root: tmp, ...ctx },
   () => gatedFetch(GEM, ASK)).catch((e) => e.message);
 say('4la no job', await ask({}));
 say('4la over cap', await ask({ job: 'INT-u10-demo', step: 'review' }));

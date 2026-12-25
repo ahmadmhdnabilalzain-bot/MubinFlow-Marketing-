@@ -1,7 +1,8 @@
 {
   "note": [
     "Opus: MD, prompt writers (4hg), client onboarding (4lf), creative",
-    "director (4na). Every seat that reasons is Claude (4na, 4nb); Haiku",
+    "director (4na), film editor, marketing strategist, quality reviewer",
+    "(5dh). Every seat that reasons is Claude (4na, 4nb); Haiku",
     "only on a plainly mechanical step named in mechanicalSeats (4nc)."
   ],
   "mechanicalSeats": [],
@@ -12,7 +13,7 @@
     "managing-director": "claude-opus-5-6",
     "account-manager": "claude-sonnet-5-6",
     "client-onboarding": "claude-opus-5-6",
-    "marketing-strategist": "claude-sonnet-5-6",
+    "marketing-strategist": "claude-opus-5-6",
     "project-manager": "claude-sonnet-5-6",
     "operations-manager": "claude-sonnet-5-6",
     "creative-director": "claude-opus-5-6",
@@ -31,6 +32,6 @@
     "film-producer": "claude-sonnet-5-6",
     "film-editor": "claude-opus-5-6",
     "logo-designer": "claude-sonnet-5-6",
-    "quality-reviewer": "claude-sonnet-5-6"
+    "quality-reviewer": "claude-opus-5-6"
   }
 }

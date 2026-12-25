@@ -41,7 +41,7 @@ const dir = jobDir(root, JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 0.5);
 const ref = fs.readFileSync(path.join(here, 'assets/art/ref.png'));
-await withUsage({ root, job: JOB, dir, step: 'art', role: 'worker' },
+await withUsage({ root, job: JOB, dir, step: 'art', role: 'generation-specialist' },
   async () => {
     for (const [i, name] of NAMES.entries()) {
       if (want.length && !want.includes(name)) continue;
