@@ -23,7 +23,7 @@ import type { OrderState } from "./types";
 import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
-import { holdAnswer, holdRun } from "./order-held";
+import { holdReleased, holdRun } from "./order-held";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
 /** An endless-loop guard, well above the real count of steps. */
@@ -93,16 +93,11 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         done: true });
       return;
     }
-    if (rec?.held !== undefined && rec.step === st.step) {
-      const said = await holdAnswer(e, client, rec.held);
-      if (!said) {
-        out.push({ job: `${k.record}:${order}`, slot: st.step,
-          state: "held" });
-        return;
-      }
-      await k.ports.release?.(client, order, said.words, said.by);
-      delete rec.held;
-      await e.records.put(k.record, rk, rec);
+    if (rec?.held !== undefined && rec.step === st.step
+      && !await holdReleased(e, k, client, order, rk, rec)) {
+      out.push({ job: `${k.record}:${order}`, slot: st.step,
+        state: "held" });
+      return;
     }
     if (isHeldStep(st.step)) {
       if (await heldStep({ e, row, k, client, order, st, at, zone, out,

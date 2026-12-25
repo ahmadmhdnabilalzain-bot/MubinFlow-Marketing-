@@ -53,8 +53,11 @@ export type JobResult =
     composed?: true }
   | { ok: false; code: "not-connected" | "failed"; message: string }
   /** The run ended held: it is not tried again until answered. */
-  | { ok: false; code: "held"; message: string;
-    held: { order: string | null; matter: string } };
+  | { ok: false; code: "held"; message: string; held: HeldRow[] };
+
+/** One open held row of a tool's run (tools/lib/held-row.mjs). */
+export type HeldRow = { order: string | null; matter: string; why: string;
+  at: string };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform
@@ -167,10 +170,10 @@ export interface WebsiteOrderPorts {
   /** Asks the spend rule before a paid step; a refusal holds it. */
   maySpend(client: string, order: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
-  /** The answer to a held run's alarm: the order's held talks start
+  /** The answer to the alarm of one held row: that matter's talk starts
    * again with these words. Absent: the order keeps none. */
-  release?(client: string, order: string, words: string, by: string):
-  Promise<void>;
+  release?(client: string, order: string,
+    said: { matter: string; words: string; by: string }): Promise<void>;
   /** Runs the step through the flow's function and records it. */
   run(client: string, order: string, step: string, at: string):
   Promise<JobResult>;

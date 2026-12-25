@@ -32,9 +32,11 @@ test('a refused step carries the reason the flow printed', async () => {
 test('a held row left by the run makes it held, once', async () => {
   const f = order();
   const r = await withOutcome(f, async () => { hold(f); return FAILED; });
-  assert.deepEqual([r.code, r.message, r.held.matter],
+  assert.deepEqual([r.code, r.message, r.held[0].matter],
     ['held', ROW.why, 'logo']);
-  // the same old row holds no later run
+  // an open row holds a later run too; a released one is taken away
+  assert.equal((await withOutcome(f, async () => FAILED)).code, 'held');
+  fs.writeFileSync(f, JSON.stringify({ approvals: [] }));
   const later = await withOutcome(f, async () => FAILED);
   assert.equal(later.code, 'failed');
 });
