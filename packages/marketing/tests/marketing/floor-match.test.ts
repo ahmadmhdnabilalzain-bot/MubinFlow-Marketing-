@@ -34,7 +34,8 @@ const judge = (met: (p: string) => boolean | undefined,
     }
     const match = Object.fromEntries(MARKS.flatMap((p) => met(p) === undefined
       ? [] : [[p, { met: met(p), note: met(p) ? "" : "not shown" }]]));
-    return { text: JSON.stringify({ ...out, reskin, match }),
+    return { text: JSON.stringify({ ...out, reskin, match,
+      words: "B is flatter." }),
       costUsd: 0.25, model: "judge-test" };
   };
 const run = (j: MarketingFloorJudgeDeps["judge"], concept?: string,
