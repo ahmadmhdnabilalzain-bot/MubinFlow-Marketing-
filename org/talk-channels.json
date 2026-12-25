@@ -974,6 +974,19 @@
    ]
   },
   {
+   "id": "concept-bar",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the blind judge of the bar test",
+   "answerer": "the editor, or the maker when director-led",
+   "confirm": "the judge lifts its narrowing or keeps it",
+   "sites": [
+    "tools/lib/concept-bar-talk.mjs",
+    "tools/talk-probes/concept-bar.mjs"
+   ]
+  },
+  {
    "id": "concept-edit",
    "road": "tools",
    "gate": "tools",

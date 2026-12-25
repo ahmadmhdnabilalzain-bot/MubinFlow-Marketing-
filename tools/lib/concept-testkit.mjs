@@ -2,6 +2,7 @@
 // fictional council run for our own site's order, the document its
 // creative director's team submits, and scripted answers for the blind
 // bench and the director's review. Nothing here is paid.
+import { JUDGE_SYSTEM } from './bar-judge.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { session } from './make-testkit.mjs';
@@ -197,6 +198,15 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
           : /^Ten/.test(task) ? 'bench' : /^Read the five/.test(task)
             ? 'independent' : /^\[DATA concept/.test(task) ? 'distinct'
               : 'review');
+    // the blind judge keeps its narrowing to the end, and is upheld
+    if (system === JUDGE_SYSTEM && task.startsWith('Confirm or not.')) {
+      return answered({ ...base,
+        text: '{"settled":false,"words":"they still read narrow"}' });
+    }
+    if (task.startsWith('Rule on this talk')) {
+      return answered({ ...base,
+        text: '{"stands":true,"words":"the narrowing stands"}' });
+    }
     // the director takes what the editor changed
     if (task.startsWith('Confirm or not.')) {
       return answered({ ...base,
