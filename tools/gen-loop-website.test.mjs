@@ -7,7 +7,8 @@ import os from "node:os";
 import path from "node:path";
 import { buildMaker } from "./lib/website-build-maker.mjs";
 import { makersFor } from "./lib/website-makers.mjs";
-import { config, stepAsk } from "./lib/gen-loop-testkit.mjs";
+import { config, receipt, stepAsk }
+  from "./lib/gen-loop-testkit.mjs";
 import { stepOf } from "./lib/gen-loop-fake.mjs";
 
 const concept = { id: "c1", centralIdea: "one idea", palette: ["112233"],
@@ -40,8 +41,9 @@ test("every render names the plan call its prompt came from (4tz)",
 test("held (4ts): only the Sonnet draft is made, no page is kept",
   async () => {
     const log = [];
-    const ask = async (r) => { log.push(`${stepOf(r.system)}@${r.model}`);
-      return { text: BAD, costUsd: 0.1 }; };
+    const ask = async (r) => receipt(r)
+      ?? (log.push(`${stepOf(r.system)}@${r.model}`),
+        { text: BAD, costUsd: 0.1 });
     const out = await buildMaker({ live: true, ask, read, premake,
       jobsRoot: dir, loop: config(true) })(ctx);
     assert.deepEqual(log, ["draft@claude-sonnet-5-6"]);
@@ -148,4 +150,18 @@ test("open: the Opus review sees the page at 390 and 1440 px "
     assert.deepEqual(names, ["page-390-fold.png", "page-390-full.png",
       "page-1440-fold.png", "page-1440-full.png"]);
   }
+});
+
+test("nothing is built while the builder's talk is open", async () => {
+  const asked = [];
+  // a seat that answers with a page has not said it can build
+  const ask = async (r) => { asked.push(r.task);
+    return { text: BAD, costUsd: 0 }; };
+  const own = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-talk-"));
+  const out = await buildMaker({ live: true, ask, read, premake,
+    jobsRoot: own, loop: config(false) })({ ...ctx,
+    file: path.join(own, "order.json") });
+  assert.equal(out.ok, false);
+  assert.match(out.message, /opening talk is not confirmed/);
+  assert.equal(asked.length, 1);
 });
