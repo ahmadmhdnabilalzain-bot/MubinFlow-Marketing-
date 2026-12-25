@@ -21,12 +21,12 @@ const LIST = { cast: [{ role: 'baker' }], places: [{ name: 'bakery' }],
   props: [{ name: 'loaves', client: true }, { name: 'peel' },
     { name: 'oven', room: true }], shotList: ROWS.map((r) => r.entry) };
 
-test('a 30 s film costs what every paid line of it adds up to', () => {
+test('4k: a 30 s film costs what every paid line of it adds up to', () => {
   const c = filmCost({ shots: ROWS.map((r) => r.plan), list: LIST });
-  // 12 part pictures and the plate 1.74, the test take with its
+  // 11 part pictures and the plate 1.60, the test take with its
   // blocking 2.88, shot 1 1.28, 22 s with blocking 7.04
-  assert.equal(c.usd, 12.94);
-  assert.deepEqual(c.lines, { parts: 1.61, plate: 0.13, testTake: 2.88,
+  assert.equal(c.usd, 12.81);
+  assert.deepEqual(c.lines, { parts: 1.47, plate: 0.13, testTake: 2.88,
     shots: 8.32, voice: 0 });
 });
 
@@ -37,11 +37,11 @@ test('the voice is counted by its characters', () => {
   assert.equal(c.lines.voice, 0.08);
 });
 
-test('the estimate on the record is the whole film, not one render of '
-  + 'its shots', () => {
+test('4k: the estimate on the record is the whole film, not one render '
+  + 'of its shots', () => {
   const e = estimate(SPOKEN);
-  // 7 s: parts 2.68, plate 0.13, take 2.88, shots 2.88 with handles, voice
-  assert.equal(Math.round(e.micros / 1e4) / 100, 8.58);
+  // 7 s: parts 2.54, plate 0.13, take 2.88, shots 2.88 with handles, voice
+  assert.equal(Math.round(e.micros / 1e4) / 100, 8.44);
 });
 
 test('a resumed run counts no kept shot or voice again', async () => {

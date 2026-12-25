@@ -2,6 +2,7 @@
 // loop (LEDGER 4ty) with the craft pages of the work, rendered by the
 // typed fal path, judged by crops (4zi) and kept with its prompt. A
 // scene with nobody in it goes the place way. Finals are 2K.
+import { createHash } from 'node:crypto';
 import { peopleTalks } from './people-talk.mjs';
 import { changeTask, FACELESS, momentTask, ruledTask, writeTask } from
   './people-brief.mjs';
@@ -18,6 +19,7 @@ import { makeReader, makeRewriter } from './people-read.mjs';
 import { keepTake, shootJudged, takeFiles, turnTake } from
   './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
+import { once } from './people-takes.mjs';
 
 export { MODELS, pictureModel, renderPeople, SIZES, VIEW_SIZES, needOf }
   from './people-render.mjs';
@@ -47,6 +49,8 @@ export function facelessTask(prompt, person, model) {
 
 const keyOf = (o, words, uploads) => `${o.model} ${o.ratio} ${words} ${
   uploads.map((u) => u.bytes?.length).join()}`;
+const claimOf = (key) => createHash('sha256').update(key).digest('hex')
+  .slice(0, 16);
 
 /** One believed scene with the accepted person, or an error: never
  * one that looks made, never a person who is not on file. */
@@ -59,7 +63,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
   const take = (more) => takeOf(o, { task, uploads: refs, ...more });
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
   const key = `shot ${keyOf(o, `${person.id} ${task}`, refs)}`;
-  return shootJudged({
+  return once(o.dir, claimOf(key), () => shootJudged({
     heard: (read) => talk.heard({ key, ...read }),
     gate: () => talk.gate(key),
     spent: () => talk.spent({ key }),
@@ -75,7 +79,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
       question: `${FACELESS_QUESTION}${QUESTION}` }),
     files: takeFiles(o.dir, keyOf(o, `${person.id} ${task}`, refs)),
     keep: (t, verdict, turn) => o.dir
-      && keepTake(o.dir, t, verdict, turn) });
+      && keepTake(o.dir, t, verdict, turn) }));
 }
 
 const EMPTY_WORDS = ' No person and no part of a person is in the picture.';
@@ -83,6 +87,11 @@ const EMPTY_WORDS = ' No person and no part of a person is in the picture.';
 /** A scene with nobody: the place or product way, looked at for age. */
 export async function placeShot(o, { prompt, uploads = [] }) {
   adultsOnly(prompt);
+  return once(o.dir, claimOf(`place ${prompt}`),
+    () => placed(o, prompt, uploads));
+}
+
+async function placed(o, prompt, uploads) {
   const at = pictureFor('place', o.need);
   const own = { ...o, model: at.model, finalSize: at.size,
     enlarge: at.enlarge };

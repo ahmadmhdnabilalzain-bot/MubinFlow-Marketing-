@@ -484,6 +484,7 @@
     "packages/marketing/src/marketing/services/meter-ledger.ts",
     "tools/lib/people-takes.mjs",
     "tools/people-two-takes.test.mjs",
+    "tools/people-take-paths.test.mjs",
     "tools/social-genfilm-refused.test.mjs"
    ],
    "fix": [],

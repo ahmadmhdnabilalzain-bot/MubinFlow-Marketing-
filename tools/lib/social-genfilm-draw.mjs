@@ -7,12 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { sizeOf } from './social-genfilm-rules.mjs';
+import { takeFiles, turnTake } from './people-shoot.mjs';
+import { TAKES } from './people-takes.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
 
-export const AGAIN = 2;
-export const LEAD_TAKES = 3;
 const PLAIN = 'Photographed, not drawn. No text, no logos, no national '
   + 'dress and no flag.';
 const PERSON = 'One invented adult, alone, on plain grey in even light: ';
@@ -29,24 +29,44 @@ const ANGLES = ['three-quarter front', 'side', 'in use'];
 const onFile = (dir, f) => typeof f === 'string'
   && fs.existsSync(path.join(dir, f));
 
-/** One judged picture, or `{ why }` after the last refused try. */
-async function judgedPicture(k, { kind, prompt, entry, refs = [] }) {
-  let ask = prompt;
+/** One take of a picture, on file before and after it is paid for. */
+const takeAt = (k, a, files, turn, ask, carried) => turnTake({ turn, files,
+  carried, judge: (bytes) => k.d.parts.judge({ kind: a.kind, bytes,
+    entry: a.entry }),
+  make: () => {
+    k.pay(k.d.parts.price, `${a.kind} picture`);
+    return k.d.parts.picture({ kind: a.kind, prompt: ask, entry: a.entry,
+      refs: a.refs ?? [], shape: shapeOfFilm(k.film) });
+  } });
+
+/** The believed takes of one picture and why the last was refused. Two
+ * takes over all runs (4k) and one more a release; `both` takes the
+ * second even where the first is believed, for a lead's choice. */
+async function judgedPicture(k, a, both = false) {
+  const talk = k.d.parts.talk;
+  const key = `picture ${a.name}`;
+  const files = takeFiles(k.dir, key);
+  const gate = () => talk?.gate(key) ?? { releases: 0 };
+  const good = [];
   let why = '';
-  let had = null;
-  for (let n = 0; n <= AGAIN; n += 1) {
-    k.pay(k.d.parts.price, `${kind} picture`);
-    const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
-      shape: shapeOfFilm(k.film) });
-    const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
-    const ruled = await k.d.parts.talk?.heard({ key: `${kind} ${prompt}`,
-      verdict: v, bytes: got.bytes, carried: had });
-    had = ruled ?? null;
-    if (v.believed) return { bytes: got.bytes };
-    why = ruled ?? v.change;
-    ask = `${prompt} The last picture was refused: ${why}. Mend that.`;
+  let had = gate().order;
+  for (let n = 1; n <= TAKES + gate().releases; n += 1) {
+    const carried = files.filed(`take-${n}`) ? undefined : had;
+    const ask = why ? `${a.prompt} The last picture was refused: ${why}. `
+      + 'Mend that.' : carried ? `${a.prompt} ${carried}` : a.prompt;
+    const t = await takeAt(k, a, files, `take-${n}`, ask, carried);
+    if (t.lost) continue;
+    had = await talk?.heard({ key, verdict: t.verdict, bytes: t.bytes,
+      carried: t.carried ?? null }) ?? undefined;
+    if (t.verdict.believed) good.push({ bytes: t.bytes });
+    why = t.verdict.believed ? '' : had ?? t.verdict.change;
+    if (good.length && !both) break;
   }
-  return { why };
+  if (!good.length) {
+    why = await talk?.spent({ key }) ?? why;
+    talk?.told({ key, why: `${a.name} was refused: ${why}` });
+  }
+  return { good, why };
 }
 
 const put = (k, name, bytes) => {
@@ -58,9 +78,9 @@ const put = (k, name, bytes) => {
  * or the film is held naming what was refused. */
 async function filed(k, name, what, ask) {
   if (onFile(k.dir, name)) return name;
-  const got = await judgedPicture(k, ask);
-  if (!got.bytes) throw new Held(`${what} was refused: ${got.why}`);
-  return put(k, name, got.bytes);
+  const got = await judgedPicture(k, { ...ask, name });
+  if (!got.good.length) throw new Held(`${what} was refused: ${got.why}`);
+  return put(k, name, got.good[0].bytes);
 }
 
 /** The client's photograph that answers this part, set in the film's
@@ -94,25 +114,13 @@ const personWords = (k, c) => {
     + `Wearing: ${wear || 'plain work clothes'}. ${PLAIN}`;
 };
 
-/** The face: a lead has three candidates and the judge chooses. */
+/** The face: a lead's two takes are its candidates, the judge choosing. */
 async function faceFor(k, c, i, lead) {
   const prompt = `${PERSON}${FACE}. Expressions the part needs: ${c
     .expressions ?? 'neutral'}. ${personWords(k, c)}`;
-  const tries = [];
-  for (let n = 0; n < (lead ? LEAD_TAKES : 1); n += 1) {
-    // a candidate that passed is filed, so a hold does not buy it again
-    const name = `${k.id}-cast-${i + 1}-try-${n + 1}.png`;
-    if (onFile(k.dir, name)) {
-      tries.push({ bytes: fs.readFileSync(path.join(k.dir, name)) });
-      continue;
-    }
-    const got = await judgedPicture(k, { kind: 'cast', prompt, entry: c });
-    if (got.bytes) put(k, name, got.bytes);
-    tries.push(got);
-  }
-  const good = tries.filter((t) => t.bytes);
-  if (!good.length) throw new Held(`cast "${c.role}" was refused: ${tries
-    .at(-1).why}`);
+  const { good, why } = await judgedPicture(k, { kind: 'cast', prompt,
+    entry: c, name: `${k.id}-cast-${i + 1}.png` }, lead);
+  if (!good.length) throw new Held(`cast "${c.role}" was refused: ${why}`);
   const pick = good.length > 1 ? await k.d.parts.choose({ entry: c,
     look: k.made.look, pictures: good.map((t) => t.bytes) }) : 0;
   return (good[pick] ?? good[0]).bytes;

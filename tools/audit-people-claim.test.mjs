@@ -5,11 +5,11 @@ import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bibleOf, filePerson } from './lib/people-cast.mjs';
-import { claimed } from './lib/people-casting.mjs';
+import { claimed } from './lib/people-takes.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ac-'));
 const left = (dir, text, ageMs = 0) => {
-  const file = path.join(dir, 'cast', 'char-9.claim');
+  const file = path.join(dir, 'claims', 'char-9.claim');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
   const at = new Date(Date.now() - ageMs);

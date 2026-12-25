@@ -37,11 +37,19 @@ export function takeFiles(dir, what) {
   const to = path.join(dir, 'takes', sha(what));
   const at = (turn, ext) => path.join(to, `${turn}.${ext}`);
   return {
+    // written before the paid call, so a lost result is not bought again
+    intend(turn) {
+      fs.mkdirSync(to, { recursive: true });
+      fs.writeFileSync(at(turn, 'intent'), '');
+    },
+    unintend: (turn) => fs.rmSync(at(turn, 'intent'), { force: true }),
     filed(turn) {
-      if (!fs.existsSync(at(turn, 'json'))) return null;
+      const lost = () => (fs.existsSync(at(turn, 'intent'))
+        ? { lost: true, bytes: null, verdict: { believed: false } } : null);
+      if (!fs.existsSync(at(turn, 'json'))) return lost();
       const t = JSON.parse(fs.readFileSync(at(turn, 'json')));
       const png = fs.existsSync(at(turn, 'png'));
-      if (!png && !t.verdict) return null;
+      if (!png && !t.verdict) return lost();
       return { ...t, bytes: png ? fs.readFileSync(at(turn, 'png')) : null };
     },
     file(turn, take, verdict) {
@@ -69,8 +77,16 @@ export async function turnTake({ turn, make, judge, files = {}, keep,
   carried }) {
   let take = files.filed?.(turn);
   let paid = 0;
+  if (take?.lost) return { ...take, paid };
   if (!take) {
-    take = { ...await make(), ...(carried && { carried }) };
+    files.intend?.(turn);
+    try {
+      take = { ...await make(), ...(carried && { carried }) };
+    } catch (e) {
+      // the call itself failed: nothing was made or paid for
+      files.unintend?.(turn);
+      throw e;
+    }
     paid = take.costUsd ?? 0;
     files.file?.(turn, take, null);
   }
@@ -80,12 +96,16 @@ export async function turnTake({ turn, make, judge, files = {}, keep,
   return { ...take, verdict, record, paid };
 }
 
+/** The take after `was`: a lost one said nothing, so it is asked anew. */
+const after = (ports, was, order) => (was.lost ? ports.first(order)
+  : ports.change(was, order ?? was.verdict.change));
+
 /** The one more take a release buys, after `was`. */
 function released(ports, was, kind, order) {
   const turn = { judge: ports.judgeFaceless ?? ports.judge };
   if (kind === 'faceless') return [ports.faceless, turn];
   const make = kind === 'fresh' && !order ? () => ports.fresh(was)
-    : () => ports.change(was, order ?? was.verdict.change);
+    : () => after(ports, was, order);
   return [make, { carried: order }];
 }
 
@@ -105,7 +125,7 @@ export async function shootJudged(ports) {
     const t = await turnTake({ turn, make, judge, files: ports.files,
       keep: ports.keep, carried });
     // a ruling that the take does not stand orders the next one
-    const order = await ports.heard?.({ verdict: t.verdict,
+    const order = t.lost ? ruled : await ports.heard?.({ verdict: t.verdict,
       bytes: t.bytes ?? turn, carried: t.carried ?? null });
     cost += t.paid;
     ruled = order ?? ruled;
@@ -121,8 +141,8 @@ export async function shootJudged(ports) {
     { carried: held?.order });
   for (let n = 1; n <= CHANGES && !t.verdict.believed; n += 1) {
     const was = t;
-    t = await run(`change-${n}`, () => ports.change(was,
-      was.order ?? was.verdict.change), { carried: was.order });
+    t = await run(`change-${n}`, () => after(ports, was, was.order),
+      { carried: was.order });
   }
   if (t.verdict.believed) return done(t, false);
   ruled = await ports.spent?.() ?? ruled;
@@ -138,7 +158,8 @@ export async function shootJudged(ports) {
   if (kinds.length) ruled = await ports.spent?.() ?? ruled;
   if (t.verdict.underage) throw new AgeRefused(
     'the takes may show someone under age');
-  const why = 'no take reads as photographed: ' + t.verdict.change
+  const why = 'no take reads as photographed: '
+    + (t.verdict.change ?? 'a paid take left no result')
     + (ruled ? `; ruled: ${ruled}` : '');
   ports.held?.(why);
   throw new Error(why + (ports.gate ? `; ${ports.gate().how}` : ''));

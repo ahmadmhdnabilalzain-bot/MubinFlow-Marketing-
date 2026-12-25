@@ -71,12 +71,12 @@ test('a shot that names a part nobody made is refused unpaid', async () => {
   assert.equal(real.length, 0);
 });
 
-test('the person is separate pictures of one face', async () => {
+test('4k: the person is separate pictures of one face', async () => {
   const { log } = await make();
   const cast = log.filter((l) => l.name === 'picture'
     && l.arg.kind === 'cast').map((l) => l.arg);
-  assert.equal(cast.length, 3 + 4);
-  assert.ok(cast.slice(3).every((a) => a.refs.length === 1));
+  assert.equal(cast.length, 2 + 4);
+  assert.ok(cast.slice(2).every((a) => a.refs.length === 1));
 });
 
 test('a view a side looked at; a room prop is the room\'s', async () => {

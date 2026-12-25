@@ -15289,6 +15289,7 @@
     "packages/engine/tests/marketing/funding.test.ts",
     "packages/engine/tests/marketing/generation-rule.test.ts",
     "tools/people-two-takes.test.mjs",
+    "tools/people-take-paths.test.mjs",
     "tools/social-genfilm-refused.test.mjs"
    ],
    "kinds": "all"
