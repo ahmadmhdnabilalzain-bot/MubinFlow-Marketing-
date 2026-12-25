@@ -89,6 +89,10 @@ async function readingOf(run, t) {
     consults: [], closing: true }));
 }
 
+/** The opener's own reading of an open talk, asked of its seat. */
+export const readOpen = async (run, t) => judged(run, t,
+  await readingOf(run, t));
+
 const answerTo = async (run, t, open) => (t.channel === 'approval-consult'
   && !t.id.includes(':up:') ? said((await run.ask({ kind: 'consult',
     seat: t.to, asker: t.asker, artifact: run.artifact, question: open,

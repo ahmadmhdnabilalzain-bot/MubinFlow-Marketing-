@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { OPUS } from './claude-pair.mjs';
-import { answered, finishTalks, judged, openOf, raise }
+import { answered, finishTalks, judged, openOf, raise, readOpen }
   from './approval-talks.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope', 'ask-client'];
@@ -146,14 +146,16 @@ const runOf = (order, artifact, ask) => {
 export const openRead = (order, artifact, seat, maker, line) =>
   raise(runOf(order, artifact), 'second-read', seat, maker, line);
 
-/** The seat's next reading of what the maker made of it: true when
- * there was a talk to hear. */
+/** The seat's next reading of what the maker made of it: `v` where the
+ * seat already gave it in its own words, else the seat is asked. True
+ * when the talk was heard; with neither, it waits for its closing. */
 export async function readHeard(order, artifact, seat, v, ask) {
   const run = runOf(order, artifact, ask);
   const t = openOf(run, 'second-read', seat);
-  if (!t) return false;
+  if (!t || (!v && !ask)) return false;
   await answered(run, t, 'The version now on file is my answer.');
-  await judged(run, openOf(run, 'second-read', seat), v);
+  const open = openOf(run, 'second-read', seat);
+  await (v ? judged(run, open, v) : readOpen(run, open));
   return true;
 }
 

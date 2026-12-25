@@ -70,3 +70,9 @@ ok 7 - a fixed word turned into text is still code's
 ok 8 - an allowed row must still name a hit, and say why
 ok 9 - no row of the allowed list is dead
 Guard hit left in my old files: people-talk:127 (E's file).
+
+Make flow second read: the signer's own words (no model, scripted).
+ok 1 - the signer is asked, and its words are the confirmation
+ok 2 - with no seat to ask, the talk stays open for its closing
+# pass 2
+# fail 0

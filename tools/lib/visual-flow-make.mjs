@@ -197,10 +197,8 @@ export async function makeDoc(w, artifact, first, base, deps) {
         + 'covers one review' };
     }
     if (next.kind === 'sign-off') {
-      const heard = await readHeard(base.order, artifact, life.signer, {
-        settled: r.status === 'signed-off',
-        words: `Read again: ${r.status}.` },
-      deps.talkAsk && ((i) => deps.talkAsk(i, '')));
+      const heard = await readHeard(base.order, artifact, life.signer,
+        undefined, deps.talkAsk && ((i) => deps.talkAsk(i, '')));
       if (heard) deps.write(deps.file, base.order);
     }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
