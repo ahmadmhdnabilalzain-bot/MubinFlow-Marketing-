@@ -10,6 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 export { askClaude } from './lib/study-claude.mjs';
 import { describeVideo } from './lib/motion-gemini.mjs';
+import { assertStudyWatch } from './lib/film-watch-hold.mjs';
+import { UnseenPiece } from './lib/seen-piece.mjs';
 import { gatedFetch, jobDir, withUsage, writeCap } from './lib/usage.mjs';
 import { parseAnswer } from './lib/motion-gemini.mjs';
 
@@ -32,8 +34,10 @@ export const FAL_COSTS = [];
 
 export const falAsk = (bytes, mime, prompt, usage) => withUsage(usage,
   () => falRun(bytes, mime, prompt));
+falAsk.paidStudy = true;
 
 async function falRun(bytes, mime, prompt) {
+  assertStudyWatch();
   const film = `data:${mime};base64,${Buffer.from(bytes)
     .toString('base64')}`;
   const body = JSON.stringify({ model: WATCH_MODEL, prompt,
@@ -49,14 +53,19 @@ async function falRun(bytes, mime, prompt) {
   const out = await (await gatedFetch(q.response_url,
     { headers: AUTH })).json();
   FAL_COSTS.push(out.usage?.cost ?? null);
-  return { answer: parseAnswer(out.output ?? ''), model: WATCH_MODEL };
+  const tokensIn = out.usage?.prompt_tokens;
+  if (tokensIn === undefined) {
+    throw new UnseenPiece('fal states no input token count');
+  }
+  return { answer: parseAnswer(out.output ?? ''), model: WATCH_MODEL,
+    tokensIn };
 }
 
 /** One film's sheet by Gemini: { note, problems }. The note is kept in
  * a temporary folder, never in the repository's store. */
 export async function watchReel(film, { askFn, root, date } = {}) {
   const store = fs.mkdtempSync(path.join(os.tmpdir(), 'study-notes-'));
-  const r = await describeVideo(film, { usage: usageOf('motion-notes',
+  const r = await describeVideo(film, { usage: usageOf('film-editor',
     root), date: date ?? new Date().toISOString().slice(0, 10),
   root: store, askFn, withVoice: false });
   return { note: r.note, problems: r.problems ?? [] };

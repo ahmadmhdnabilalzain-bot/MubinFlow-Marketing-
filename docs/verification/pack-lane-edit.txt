@@ -1,0 +1,198 @@
+Lane edit: file | read | state
+Read: whole means first line to last.
+
+skills/ffmpeg/SKILL.md | whole | mended
+skills/ffmpeg/alpha-and-sequences.md | whole | no change
+skills/ffmpeg/analysis-ffprobe.md | whole | no change
+skills/ffmpeg/analysis-filters-detectors.md | whole | no change
+skills/ffmpeg/analysis-quality-metrics.md | whole | no change
+skills/ffmpeg/arabic-captions-libass.md | whole | mended
+skills/ffmpeg/audio-codecs-layouts-rates.md | whole | no change
+skills/ffmpeg/audio-loudness.md | whole | mended
+skills/ffmpeg/audio-mixing-and-ducking.md | whole | mended
+skills/ffmpeg/colour-conversion-and-tonemap.md | whole | no change
+skills/ffmpeg/colour-tags-and-range.md | whole | no change
+skills/ffmpeg/command-anatomy.md | whole | no change
+skills/ffmpeg/cutting-and-stream-copy.md | whole | no change
+skills/ffmpeg/encoding-h264.md | whole | mended
+skills/ffmpeg/encoding-h265.md | whole | mended
+skills/ffmpeg/encoding-prores-and-masters.md | whole | no change
+skills/ffmpeg/encoding-vp9-av1.md | whole | no change
+skills/ffmpeg/filtergraphs.md | whole | no change
+skills/ffmpeg/frame-rate-conversion.md | whole | mended
+skills/ffmpeg/gif-webp-avif.md | whole | mended
+skills/ffmpeg/hardware-encoders-and-licence.md | whole | mended
+skills/ffmpeg/headless-at-scale.md | whole | mended
+skills/ffmpeg/joining-concat.md | whole | no change
+skills/ffmpeg/judging-an-ffmpeg-output.md | whole | mended
+skills/ffmpeg/overlays-and-logos.md | whole | no change
+skills/ffmpeg/pixel-formats-profiles-faststart.md | whole | no change
+skills/ffmpeg/platform-handoff.md | whole | mended
+skills/ffmpeg/playbook-ad-versions.md | whole | mended
+skills/ffmpeg/playbook-archive-master.md | whole | no change
+skills/ffmpeg/playbook-bilingual-captioned-master.md | whole | mended
+skills/ffmpeg/playbook-generated-assembly.md | whole | mended
+skills/ffmpeg/playbook-podcast-audiogram.md | whole | mended
+skills/ffmpeg/playbook-social-cutdown.md | whole | mended
+skills/ffmpeg/prores-data-rates.md | whole | mended
+skills/ffmpeg/rate-control-and-gop.md | whole | mended
+skills/ffmpeg/reframing-social-ratios.md | whole | mended
+skills/ffmpeg/scaling-and-aspect.md | whole | mended
+skills/ffmpeg/scripts/audit-quote.test.mjs | whole | no change
+skills/ffmpeg/scripts/check-probe-spec.mjs | whole | no change
+skills/ffmpeg/scripts/check-probe-spec.test.mjs | whole | no change
+skills/ffmpeg/scripts/loudnorm-pass2.mjs | whole | no change
+skills/ffmpeg/scripts/loudnorm-pass2.test.mjs | whole | no change
+skills/ffmpeg/scripts/readme.md | whole | no change
+skills/ffmpeg/scripts/spec-master-prores-hq.mjs | whole | no change
+skills/ffmpeg/scripts/spec-social-9x16.mjs | whole | no change
+skills/ffmpeg/seeking-and-keyframes.md | whole | no change
+skills/ffmpeg/sources.md | whole | no change
+skills/ffmpeg/stills-and-contact-sheets.md | whole | no change
+skills/ffmpeg/stream-selection-and-map.md | whole | no change
+skills/ffmpeg/subtitles-soft-and-burned.md | whole | mended
+skills/ffmpeg/test-bench.md | whole | no change
+skills/ffmpeg/timestamps-and-variable-frame-rate.md | whole | mended
+skills/ffmpeg/transitions-xfade-acrossfade.md | whole | no change
+skills/ffmpeg/troubleshooting.md | whole | no change
+skills/film-editor/SKILL.md | whole | no change
+skills/film-editor/checklists/caption-check.md | whole | no change
+skills/film-editor/checklists/final-film-audit.md | whole | mended
+skills/film-editor/checklists/passes-and-lock-check.md | whole | no change
+skills/film-editor/checklists/rights-scope-check.md | whole | no change
+skills/film-editor/checklists/rough-cut-check.md | whole | mended
+skills/film-editor/examples/daleel-rough-cut.md | whole | mended
+skills/film-editor/examples/najd-trailer-cut.md | whole | mended
+skills/film-editor/examples/rahaal-live-fix.md | whole | no change
+skills/film-editor/examples/reference-the-fall-cut.md | whole | no change
+skills/film-editor/examples/rimal-rough-cut.md | whole | mended
+skills/film-editor/examples/rimal-video-deliverable.md | whole | mended
+skills/film-editor/examples/sahaab-video-deliverable.md | whole | mended
+skills/film-editor/examples/sidr-recitation-cut.md | whole | no change
+skills/film-editor/examples/wahat-batch-plan.md | whole | mended
+skills/film-editor/examples/zayna-split-brief.md | whole | mended
+skills/film-editor/frameworks/action-cut-rules.md | whole | no change
+skills/film-editor/frameworks/after-effects-and-capcut-routes.md | whole | mended
+skills/film-editor/frameworks/attention-in-the-emirates.md | whole | no change
+skills/film-editor/frameworks/cinema-master-route.md | whole | mended
+skills/film-editor/frameworks/code-rendered-video.md | whole | mended
+skills/film-editor/frameworks/cover-frame.md | whole | mended
+skills/film-editor/frameworks/cut-point-rule.md | whole | no change
+skills/film-editor/frameworks/cuts-and-joins.md | whole | mended
+skills/film-editor/frameworks/cycles-render-checks.md | whole | no change
+skills/film-editor/frameworks/effects-request.md | whole | no change
+skills/film-editor/frameworks/film-brief-structure.md | whole | no change
+skills/film-editor/frameworks/generated-faults.md | whole | mended
+skills/film-editor/frameworks/nle-seats-and-routes.md | whole | mended
+skills/film-editor/frameworks/pace-by-platform.md | whole | mended
+skills/film-editor/frameworks/picture-lock.md | whole | no change
+skills/film-editor/frameworks/picture-side-of-a-dub.md | whole | mended
+skills/film-editor/frameworks/reading-time.md | whole | mended
+skills/film-editor/frameworks/reframing.md | whole | mended
+skills/film-editor/frameworks/short-film-structure.md | whole | mended
+skills/film-editor/frameworks/shot-request.md | whole | no change
+skills/film-editor/frameworks/sound-off.md | whole | mended
+skills/film-editor/frameworks/speed-and-time.md | whole | mended
+skills/film-editor/frameworks/subtitle-timing.md | whole | mended
+skills/film-editor/frameworks/trailer-sound-request.md | whole | mended
+skills/film-editor/frameworks/trailer-structure.md | whole | mended
+skills/film-editor/frameworks/voice-handover-elevenlabs.md | whole | mended
+skills/film-editor/library/h4/avid-and-frameio.md | whole | no change
+skills/film-editor/library/h4/bins-and-selects.md | whole | no change
+skills/film-editor/library/h4/documentary-edit.md | whole | mended
+skills/film-editor/library/h4/final-cut-reference.md | whole | no change
+skills/film-editor/library/h4/grade-in-the-edit.md | whole | no change
+skills/film-editor/library/h4/index.md | whole | mended
+skills/film-editor/library/h4/montage-and-match.md | whole | no change
+skills/film-editor/library/h4/multicam-method.md | whole | no change
+skills/film-editor/library/h4/premiere-and-ae-reference.md | whole | mended
+skills/film-editor/library/h4/resolve-edit-page.md | whole | mended
+skills/film-editor/library/h4/series-edit.md | whole | mended
+skills/film-editor/library/h9/ffprobe-reports.md | whole | no change
+skills/film-editor/library/h9/index.md | whole | mended
+skills/film-editor/library/h9/interchange-reference.md | whole | no change
+skills/film-editor/library/h9/open-desktop-editors.md | whole | no change
+skills/film-editor/library/h9/otio-scripting.md | whole | no change
+skills/film-editor/library/h9/playbook-auto-assembly.md | whole | mended
+skills/film-editor/library/h9/playbook-conform-by-otio.md | whole | no change
+skills/film-editor/library/h9/playbook-scripted-cutdown.md | whole | mended
+skills/film-editor/library/h9/scene-and-shot-detection.md | whole | mended
+skills/film-editor/library/h9/scripted-editing.md | whole | no change
+skills/film-editor/library/m10/alternatives-rejected.md | whole | no change
+skills/film-editor/library/m10/content-credentials-handoff.md | whole | no change
+skills/film-editor/library/m10/dialogue-premix.md | whole | mended
+skills/film-editor/library/m10/ffmpeg-for-the-edit.md | whole | no change
+skills/film-editor/library/m10/index.md | whole | mended
+skills/film-editor/library/m10/music-fitting.md | whole | mended
+skills/film-editor/library/m10/photosensitivity-check.md | whole | no change
+skills/film-editor/library/m10/playbook-premix-dialogue-and-music.md | whole | mended
+skills/film-editor/library/m10/playbook-seasonal-cutdown.md | whole | mended
+skills/film-editor/library/m10/seasonal-cutdowns.md | whole | mended
+skills/film-editor/library/m10/tool-route-choice.md | whole | mended
+skills/film-editor/library/m10/upscale-and-interpolate.md | whole | mended
+skills/film-editor/owner-terms.md | whole | generated, not edited
+skills/film-editor/playbooks/ai-assisted-post.md | whole | mended
+skills/film-editor/playbooks/auto-captions.md | whole | no change
+skills/film-editor/playbooks/batch-from-a-template.md | whole | mended
+skills/film-editor/playbooks/build-the-rough-cut.md | whole | no change
+skills/film-editor/playbooks/captions-by-shape.md | whole | no change
+skills/film-editor/playbooks/change-after-lock.md | whole | mended
+skills/film-editor/playbooks/choose-takes.md | whole | no change
+skills/film-editor/playbooks/clean-frames-and-shot-request.md | whole | no change
+skills/film-editor/playbooks/close-out-and-archive.md | whole | no change
+skills/film-editor/playbooks/cut-a-recitation.md | whole | no change
+skills/film-editor/playbooks/cut-a-trailer.md | whole | mended
+skills/film-editor/playbooks/cut-an-action-sequence.md | whole | no change
+skills/film-editor/playbooks/cut-creator-style.md | whole | mended
+skills/film-editor/playbooks/cut-for-continuity.md | whole | no change
+skills/film-editor/playbooks/cut-to-voice-and-music.md | whole | mended
+skills/film-editor/playbooks/deliver-the-film.md | whole | no change
+skills/film-editor/playbooks/drive-the-edit-suite.md | whole | no change
+skills/film-editor/playbooks/fine-cut-and-lock.md | whole | no change
+skills/film-editor/playbooks/fix-a-live-film.md | whole | no change
+skills/film-editor/playbooks/hand-over-to-a-person.md | whole | no change
+skills/film-editor/playbooks/hide-generated-faults.md | whole | no change
+skills/film-editor/playbooks/keep-generated-sources.md | whole | no change
+skills/film-editor/playbooks/one-source-many-angles.md | whole | mended
+skills/film-editor/playbooks/review-and-brief-another-editor.md | whole | mended
+skills/film-editor/playbooks/review-claims-and-samples.md | whole | no change
+skills/film-editor/playbooks/sacred-script-in-frame.md | whole | no change
+skills/film-editor/playbooks/same-day-event-edit.md | whole | mended
+skills/film-editor/playbooks/split-a-two-language-brief.md | whole | mended
+skills/film-editor/playbooks/take-in-from-generation.md | whole | mended
+skills/film-editor/playbooks/take-in-the-assets.md | whole | no change
+skills/film-editor/playbooks/take-in-the-passes.md | whole | no change
+skills/film-editor/playbooks/versions-and-cover.md | whole | no change
+skills/film-editor/playbooks/words-and-captions.md | whole | no change
+skills/film-editor/playbooks/write-a-film-brief.md | whole | mended
+skills/film-editor/scripts/archive-fit.mjs | whole | no change
+skills/film-editor/scripts/archive-fit.test.mjs | whole | no change
+skills/film-editor/scripts/caption-digits.mjs | whole | no change
+skills/film-editor/scripts/caption-digits.test.mjs | whole | no change
+skills/film-editor/scripts/edit-checks.mjs | whole | no change
+skills/film-editor/scripts/edit-checks.test.mjs | whole | no change
+skills/film-editor/scripts/flash-measure.mjs | whole | no change
+skills/film-editor/scripts/flash-measure.test.mjs | whole | no change
+skills/film-editor/scripts/otio-check.mjs | whole | no change
+skills/film-editor/scripts/otio-check.test.mjs | whole | no change
+skills/film-editor/scripts/safe-names.mjs | whole | no change
+skills/film-editor/scripts/safe-names.test.mjs | whole | no change
+skills/film-editor/sources.md | whole | mended
+skills/film-editor/templates/rough-cut.md | whole | no change
+skills/film-editor/templates/video-deliverable.md | whole | no change
+skills/film-editor/tools.md | whole | no change
+skills/film-editor/uae.md | whole | mended
+
+Exams mended (searched for old answers, not read whole):
+evals/ffmpeg/d20-questions-3.md
+evals/ffmpeg/d20-questions-5.md
+evals/ffmpeg/d20-questions.md
+evals/ffmpeg/questions-2.md
+evals/film-editor/d30-questions.md
+evals/film-editor/d48-questions.md
+evals/film-editor/m10-questions.md
+evals/film-editor/questions-bar.md
+evals/film-editor/rubric-bar.md
+evals/film-editor/rubric-stretch.md
+evals/film-editor/rubric.md
+evals/film-editor/scenarios-retrieval.md

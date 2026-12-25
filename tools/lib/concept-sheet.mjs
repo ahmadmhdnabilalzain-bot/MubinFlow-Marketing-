@@ -13,6 +13,7 @@ import { CARD_ART, CARD_GATES } from './gate-rules-card.mjs';
 import { gateLines } from './gate-rules.mjs';
 import { slotLines, slotTable } from './concept-slots.mjs';
 import { intakeOf } from './order-context.mjs';
+import { usableUploads } from './client-pictures.mjs';
 import { liveOnlyFaults } from './live-only.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { withInkAndGround } from './brand-pair.mjs';
@@ -66,7 +67,8 @@ export function briefWords(order) {
 
 /** The amendments override the signed brief body, field by field, the
  * later one winning: a change that defines the brand sets the business
- * line, "Customers:" the audience, "Actions:" the actions. */
+ * line, "Customers:" the audience, "Actions:" the actions. "Actions: X"
+ * with a `to` sets one product's action and keeps the others'. */
 export function amendedWords(order, w) {
   const out = { ...w };
   for (const a of list(order?.amendments)) {
@@ -78,7 +80,9 @@ export function amendedWords(order, w) {
         out.audience = c.name.replace(/^Customers:\s*/i, '')
           .split(';')[0];
       } else if (/^Actions\b/i.test(c.name)) {
-        out.actions = c.name.replace(/^Actions:\s*/i, '');
+        const said = c.name.replace(/^Actions:\s*/i, '');
+        out.actions = c.to ? [out.actions, `${said}: ${c.to}`]
+          .filter(Boolean).join('; ') : said;
       }
     }
   }
@@ -104,14 +108,15 @@ export function clean(s, order, t) {
 
 /** The real files on file: marks, and product screens by name. */
 export function assetLines(order) {
-  const names = [...new Set(list(intakeOf(order).uploads).map((u) =>
+  const names = [...new Set(usableUploads(intakeOf(order).uploads).map((u) =>
     String(u.name)))];
   const mark = /wordmark|logo|favicon|app-icon/i;
   const marks = names.filter((n) => mark.test(n));
   const filed = list(order.screenAssets).map((a) => path.basename(a.file));
   const shots = [...new Set([...names, ...filed])].filter((n) =>
     /\.(png|jpe?g|webp)$/i.test(n) && !mark.test(n))
-    .map((n) => n.replace(/\.\w+$/, '').replace(/[-_]+/g, ' '));
+    .map((n) => n.replace(/\.\w+$/, '').replace(/[-_]+/g, ' '))
+    .filter((n, i, all) => all.indexOf(n) === i);
   return [marks.length ? `Brand marks on file: ${marks.length} (wordmark `
     + 'in ink and paper, icons); code places them, never draw one.'
     : 'No logo on file.',
@@ -136,7 +141,7 @@ const FORMAT = ['Write four cards. Each has exactly seven fields, about '
 '- headline, lead: the words on the first screen',
 '- look: colour roles from the kept palette as `#RRGGBB on #RRGGBB`, '
   + 'type, material',
-'- motion: one signature movement',
+'- motion: the four moments of the opening, as asked below',
 '- sectorPattern: one pattern name from the list, a colon, why it fits'];
 
 /** The rivals section: one line each, dated; empty when none. */
@@ -147,6 +152,17 @@ const rivalSection = (rv) => (rv.rivals.length === 0 ? [] : [
     + 'how a visitor finds the products (4yj, 4yk). Do not follow them: '
     + 'our standard is far higher, with 3D, motion graphics and advanced '
     + 'design. Never copy them, never name them on the page.', '']);
+
+/** The business line; a product an older brand definition does not
+ * name (added later, 5bi) is told in the signed brief's own words. */
+function businessLine(order, t) {
+  const brief = briefWords(order);
+  const w = amendedWords(order, brief);
+  const untold = t.products.filter((p) => !w.business.includes(p.name));
+  const told = String(brief.business).split(/(?<=[.;])\s+/).filter((s) =>
+    untold.some((p) => s.includes(p.name)));
+  return clean([w.business, ...told].join(' '), order, t);
+}
 
 /** The sheet of an order: { text, bytes }. */
 export function conceptSheet(order) {
@@ -159,7 +175,7 @@ export function conceptSheet(order) {
   const lines = [`# Concept sheet: ${t.brand || order?.client || 'client'}`,
     '', 'You write short concept cards for the first screen of a '
     + 'website. Nothing else is asked of you.', '',
-  ...sec('The business', clean(w.business, order, t),
+  ...sec('The business', businessLine(order, t),
     order?.sector ? `Sector: ${order.sector}.` : ''),
   ...sec('The offer: every card carries every product, by slot',
     ...slotLines(t), `${briefItemsOf(order, suiteRecordOf(order)).length}`

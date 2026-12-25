@@ -4,14 +4,15 @@
 
 Use when briefing music, voice-over and sound effects for any video,
 and when a client asks for "a sound of our own". The craft belongs to
-the sound-designer pack; this agent briefs, chooses sources and checks
+the sound-design pack; this agent briefs, chooses sources and checks
 rights. Do not add music to a post only because a trend uses it.
 
 ## The sonic identity, in four parts
 
 1. Voice: who speaks (founder, doctor, a recorded voice), in which
    language and dialect, at what pace; one description a new editor can
-   follow. A cloned or synthetic voice needs consent (see below).
+   follow. No real person's voice
+   is cloned (see below).
 2. Music: a set of 3 to 5 cleared tracks of one mood and tempo, rotated;
    a short sting (2 to 3 seconds) for the start or end of series.
 3. Effects: a small set of sounds for the same moments each time
@@ -46,12 +47,15 @@ the next video from it.
 
 ## Choosing and checking
 
+No client piece carries generated (ElevenLabs) music, and no generated voice
+speaks Emirati in an ad.
+
 1. Mood from the brief; tempo from the cut (the editor's beat grid).
 2. Pick from the cleared list first; a new track enters the list only
    with its licence on file.
 3. Voice-over: the agent cannot hear a file; the speech-to-text read-back checks
   pace, names and Arabic dialect, and loudness is measured (see the
-   sound-designer pack). Write "not checked" where not heard.
+   sound-design pack). Write "not checked" where not heard.
 4. Synthetic voices: use the app's voice tools only where permitted,
    label as AI where required [S77][S43], and never clone a person's
    voice without written consent.

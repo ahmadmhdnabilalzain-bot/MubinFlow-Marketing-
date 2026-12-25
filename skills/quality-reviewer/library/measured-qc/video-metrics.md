@@ -13,6 +13,9 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 
 ## What was run, and what was not
 
+You have no command line: these commands are run by the host. Ask for
+their output; with none, the row is `held for machine check`.
+
 - SSIM and PSNR: run here, on a 10 s 1280x720 clip encoded at three
   quality settings. Numbers below are real.
 - VMAF: not run. The FFmpeg on this host lists no `libvmaf` filter
@@ -132,11 +135,11 @@ not ours).
   beside them; the cheaper setting that holds within 1 VMAF point wins.
 - A graded versus an ungraded clip: none of the three. The grade is meant
   to change the pixels; a metric will report damage that was the brief.
-  Use the colourist's checks.
+  Use the colour-grading checks.
 - A generated clip against a reference photo: none. There is no pixel
   alignment; use the fault catalogue and a reader panel.
 - A cinema or HDR master: none of these default models. Use the
-  broadcaster's or cinema's own QC and the colourist route.
+  broadcaster's or cinema's own QC and the grading route.
 
 Trap: scoring a file against itself returns the maximum and proves only
 that the command ran. Run one control pair (a copy, expect the top score)

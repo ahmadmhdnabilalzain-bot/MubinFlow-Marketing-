@@ -7,6 +7,7 @@ The measure is the best studios and agencies in the world, not the
 average local agency. No scenario names a real film, brand or person.
 Nobody checks the agency's work by hand: automated readers do; the
 client's authorised user releases; contracts are signed by people.
+Shoots and talent are the client's to book; the agency advises (4so).
 
 ## Scenario S1: the 60-second Ramadan film for a watch house
 

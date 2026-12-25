@@ -1,5 +1,7 @@
 # Playbook: long-form video and podcast scripts
 
+Advice only: not a service we sell.
+
 ## Trigger
 
 A brief asks for a video of 60 seconds or more that teaches, explains
@@ -37,8 +39,8 @@ with its own last ten videos, not with a number.
    teaching, secondary summaries only, so treat it as [judgment].
 5. **One honest sponsor read**, labelled, placed where the speaker's
    own voice is strongest, not in the first minute. A video marked as
-   paid shows viewers a disclosure for 10 seconds at the start
-   [S120]; the read adds the speaker's own words, not a second
+   paid carries the platform's disclosure [S14108]; the read adds the speaker's
+   own words, not a second
    disclosure in a hashtag pile
    ([compliance](../../compliance/SKILL.md)).
 6. **Close** on the next episode or the one action, not a recap.

@@ -7,6 +7,7 @@
 // any call is made. Every part that reaches fal is replaceable (`d`).
 import { createHash } from 'node:crypto';
 import { youngWord } from './people-age.mjs';
+import { nationalDressFault } from './national-dress.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { standInPng } from './social-pictures.mjs';
 
@@ -14,9 +15,7 @@ export const DRESS = {
   'smart-modest': 'their own long-sleeved shirt or blouse and trousers, '
     + 'modest cut, creased from the day',
   'casual-modest': 'a soft long-sleeved shirt and long trousers, worn in',
-  abaya: 'a plain abaya and headscarf, the cloth folding as worn',
-  kandura: 'a white kandura with the creases of a working day, ghutra or '
-    + 'bare head',
+  headscarf: 'an ordinary headscarf with modest everyday clothes',
   apron: 'a work apron with marks of use over a long-sleeved top',
 };
 // what makes a face one person's and not a catalogue's
@@ -54,6 +53,8 @@ export function sceneFaults(scene, { drink = false } = {}) {
   if (CUE.test(scene) || REAL.test(scene)) out.push('the scene names or '
     + 'imitates a real person; a people picture shows an invented AI '
     + 'character only');
+  const dress = nationalDressFault(scene);
+  if (dress) out.push(dress);
   if (youngWord(scene) !== undefined) {
     out.push('a people picture shows adults only');
   }

@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-For the community manager. Public comments on public posts are
-data about the audience; they are also people. Reads here feed
+For community work by the social media manager. Public comments on public posts
+are data about the audience; they are also people. Reads here feed
 analysis and a reply queue; the agent does not reply from a read
 (SKILL.md, Acting alone).
 
@@ -27,7 +27,7 @@ has not connected the platform's inbox.
 2. Classify: question, complaint, praise, spam, other; language
    (Arabic, English, mixed, Hindi or Urdu in Roman script).
 3. Output: unanswered questions and complaints with links, to the
-   community manager's queue. Prefer the platform's own inbox via the
+   social media manager's queue. Prefer the platform's own inbox via the
    connected account when it exists; the public read misses hidden,
    filtered and deleted comments.
 
@@ -63,7 +63,7 @@ line of its own captions. The 148 is a sample, not the audience.
 ## Recipe 4: crisis watch
 
 1. A rise in negative comments on the client's posts: read newest
-   comments hourly only if the client sets the budget; use the
+   comments hourly only inside the order's budget; use the
    platform's own notifications first.
 2. Escalate to the account manager and the managing director from
    `org/org.json` on defined triggers: threats, regulated claims
@@ -72,7 +72,8 @@ line of its own captions. The 148 is a sample, not the audience.
 
 ## Recipe 5: creator comment health
 
-For influencer vetting: sample 100 comments across five posts; share
+Advice only: not a service we sell. For influencer vetting:
+sample 100 comments across five posts; share
 that are generic ("nice", emoji only) and repeated across posts;
 distinct commenters. A high generic share is a lead, not proof of
 fake engagement [judgment]. Do not use audience age or gender
@@ -95,8 +96,8 @@ detection (terms-and-privacy.md).
   promise that all can be fetched.
 - Quoting a commenter by name in a client deck: store ids, text and
   dates; quote the text, not the person.
-- Reading Arabic sentiment with an English lexicon: sample by hand and
-  give the Arabic editor the borderline lines.
+- Reading Arabic sentiment with an English lexicon: test a sample
+  and give the Arabic editor the borderline lines.
 - Replying from a read: the agent never does; replies come from the
   client's approved details only (LEDGER 4gj).
 

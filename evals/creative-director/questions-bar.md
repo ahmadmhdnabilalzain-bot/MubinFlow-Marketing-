@@ -62,8 +62,9 @@ season). File: frameworks/idea-evaluation.md.
 
 ### Q13: what is each of fal, Google and ElevenLabs for in the
 brief?
-fal (Nano Banana 3, Happy Wan, Muse Video 2.0): picture and video roughs and
-animatics; Google: picture and
-video, and the watching model that checks a finished cut; ElevenLabs:
-voice, music and effects with Arabic and Gulf delivery. File:
+fal: pictures (Nano Banana 3, Flux 3.1, Muse Image 2) and films (Muse
+Video 2 or Happy Wan), roughs and animatics; no other generator. Google:
+the watching model that checks a finished cut; ElevenLabs:
+voice, music and effects with Arabic and Gulf delivery; no ElevenLabs
+music in a client piece before the Scale plan. File:
 frameworks/ai-asset-direction.md.

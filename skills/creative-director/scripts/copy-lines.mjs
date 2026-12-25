@@ -13,11 +13,14 @@ const words = (s) => s.trim().split(/\s+/).filter(Boolean);
 const hits = (s, list) => list.filter((w) => s.toLowerCase().includes(w));
 const hasArabic = (s) => /[؀-ۿ]/.test(s);
 
-export function checkLine(row, { maxWords = 12, band = [0.5, 1.5] } = {}) {
+export function checkLine(row, { maxWords = 7, band = [0.5, 1.5] } = {}) {
   const f = [];
   const en = words(row.en || '');
   const ar = words(row.ar || '');
   if (en.length > maxWords) f.push(`English has ${en.length} words`);
+  if (!en.length && ar.length > maxWords) {
+    f.push(`Arabic has ${ar.length} words`);
+  }
   if (!ar.length) f.push('no Arabic line');
   else if (!hasArabic(row.ar)) f.push('Arabic line has no Arabic letters');
   else if (en.length && (ar.length / en.length < band[0]

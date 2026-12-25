@@ -39,4 +39,47 @@ describe("the team's matters", () => {
     expect((await queue(e)).map((m) => m.kind))
       .toEqual(["triage", "triage"]);
   });
+  it("opens again a matter marked done while the fault stands", async () => {
+    const { e } = env();
+    const m = { client: "cafe", kind: "schedule-config-fault", at: AT,
+      reasons: ["x"] };
+    await fileMatter(e, "k", m);
+    await e.records.put("senior-queue-work", "k", { of: AT,
+      done: { at: "2026-12-23T08:05:00.000Z" }, log: [] });
+    // not at once: the person has an hour to mend it
+    await fileMatter(e, "k", { ...m, at: "2026-12-23T08:30:00.000Z" });
+    expect(await queue(e)).toMatchObject([{ at: AT }]);
+    const later = "2026-12-23T09:30:00.000Z";
+    await fileMatter(e, "k", { ...m, at: later });
+    expect(await queue(e)).toMatchObject([{ at: later }]);
+  });
+  it("clears a slow step's matter once it runs well", async () => {
+    const { e } = env();
+    await noteStepTime(e, "cafe", "o1", "website-build", 100_000, AT);
+    await noteStepTime(e, "cafe", "o1", "website-build", 1, AT);
+    expect(await queue(e)).toMatchObject([{ status: "cleared" }]);
+  });
+  it("keeps a reason whole", async () => {
+    const { e } = env();
+    await e.records.put("client-message", "cafe/delay/read-day/d1", {});
+    const long = "x".repeat(900);
+    await triage(e, "cafe", { job: "read-day", slot: "d1",
+      lastError: long } as never, AT);
+    const [m] = await e.records.list<{ reasons: string[] }>("senior-queue");
+    expect(m!.value.reasons[0]).toContain(long);
+  });
+  it("takes the newest reason, and opens anew when it got worse",
+    async () => {
+      const { e } = env();
+      const m = { client: "cafe", kind: "launch-stuck", at: AT,
+        reasons: ["the host did not answer"] };
+      await fileMatter(e, "k", m);
+      await fileMatter(e, "k", { ...m, at: "later", reasons: ["slow"] });
+      expect(await queue(e)).toMatchObject([{ at: AT,
+        reasons: ["slow"] }]);
+      await fileMatter(e, "k", { ...m, at: "worse", grave: true,
+        reasons: ["NOT restored"] });
+      expect(await queue(e)).toMatchObject([{ at: "worse",
+        reasons: ["NOT restored"] }]);
+    });
 });

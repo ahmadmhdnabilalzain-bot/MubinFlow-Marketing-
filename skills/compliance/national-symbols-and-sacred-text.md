@@ -56,7 +56,8 @@ United Arab Emirates Flag Guidelines on the government portal
 
 1. National flag or emblem in a paid ad, pack or sleeve in the UAE:
    leave it out unless the client shows written permission from the
-   UAE authority. A colours-only design needs none [judgment].
+   UAE authority. A colours-only design that does not copy the flag's
+   order or proportions needs none [judgment].
 2. Leader's image, name or quote: leave it out of client ads; a
    generated or edited likeness is the same stop case, not a looser one
    [judgment][S197].
@@ -80,8 +81,8 @@ United Arab Emirates Flag Guidelines on the government portal
   no flag, no emblem, no portrait. Fits every client; costs the
   patriotic image, which a skyline or a family scene can carry.
 - A client who insists on the flag: written permission from the
-  issuing UAE authority first; the compliance lead confirms, not the
-  agency. Do not start the shoot before the permit exists.
+  issuing UAE authority first; the client holds and shows it. The piece
+  is made without the flag until the permit is on file.
 - Edible or single-use items (cake, cup, box): no flag at all, since
   the guide names both uses [S14205].
 - Sacred text: no published rule found, so default to plain

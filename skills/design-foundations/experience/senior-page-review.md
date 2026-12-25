@@ -21,8 +21,9 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 - Sizes all on the pack scale (12 to 72 px list) [S63][S56]; 4 to 6
   sizes on the page.
-- Body at least 16 px on a phone [S65]; measure 60 to 75 characters
-  [S34]; leading 1.4 to 1.6, Arabic 1.7 to 1.9 [S35].
+- Body at least 16 px on a phone [S65]; measure 60 to 75 characters,
+  Arabic 40 to 70, never above 75 [S34]; leading 1.4 to 1.6, Arabic 1.6
+  to 1.8 [S35].
 - At most 2 families and 3 weights, 150 KB WOFF2; licences are recorded
   ([licences](../fonts/licences-in-practice.md)).
 - Heading levels in order (one h1); no skipped levels.
@@ -38,7 +39,8 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 ## Phone
 
-- 360, 390, 430 px: no horizontal scroll; target size at least 44 px
+- 320, 390, 768, 1024, 1440, 1920 px and a phone sideways (the release
+  set); on 360, 390, 430 px: no horizontal scroll; target size at least 44 px
   [S5], never below 24 px [S4].
 - Main action reachable in the lower two thirds; fixed bar clears the
   home indicator [S12].
@@ -59,15 +61,17 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 - `lang` and `dir` set; flow-relative CSS; arrows flipped; logos not
   [S21][S59].
-- Arabic leading, size match and zero tracking ([pairing](
-  ../type/arabic-latin-pairing.md)); no clipped marks.
+- Arabic leading, size match and zero tracking (pairing (
+  `../type/arabic-latin-pairing.md`)); no clipped marks.
 - One digit set; numbers and Latin runs in `bdi` or `dir=ltr` [S58].
-- Machine Arabic check from [automated review](
-  ../../../docs/standards/automated-review.md) passes.
+- Machine Arabic check from automated review (
+  `../../../docs/standards/automated-review.md`) passes.
 
 ## Sign-off
 
-A page passes when every check above passes or has a written reason.
+A page passes when every check above passes. A [judgment] line may be
+kept with a written reason; speed, accessibility, font and owner rules
+take none.
 Report in this shape: page, widths tested, fails with evidence, fixes
 made, open items. The checker `scripts/check-scale.mjs` covers the type
 sizes, spacing values and target sizes in CSS; the rest is judged by

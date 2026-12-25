@@ -1,4 +1,7 @@
 // Layers and the file around them.
+import {
+  assertRate,
+} from "../../../tools/lib/frame-rate.mjs";
 import { transform } from "./shapes";
 import type { Layer, LayerTransform, Lottie, ShapeItem } from "./types";
 
@@ -21,6 +24,7 @@ export function animation(c: Canvas, layers: LayerSpec[]): Lottie {
     || !Number.isFinite(c.fps)) {
     throw new Error("An animation needs at least two frames and a frame rate");
   }
+  assertRate("animation", c.fps);
   if (!(c.width > 0) || !(c.height > 0) || !Number.isFinite(c.width)
     || !Number.isFinite(c.height)) {
     throw new Error("An animation needs a size above zero in both ways");

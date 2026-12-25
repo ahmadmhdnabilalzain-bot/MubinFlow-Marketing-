@@ -10,15 +10,14 @@ import {
   type Resolver,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
-import { file, hostRef, on, opts, reply, scripted } from "./kit";
+import {
+  file, hostRef, on, opts, reply, scripted, vercelHost, OWN,
+} from "./kit";
 
 const pass: PreLaunch = Object.fromEntries(PRE_LAUNCH.map((c) =>
   [c, { pass: true, evidence: `${c} report` }]));
 const files = [file("index.html", "<h1>Demo Bakery</h1>"),
   file("menu/index.html", "<h1>Menu</h1>"), file("robots.txt", "ok")];
-const vercel = [on("POST", "/v13/deployments", reply(200,
-  { id: "dpl_new", url: "demo.vercel.example" })),
-on("POST", "/promote/", reply(200, {}))];
 const site = (ok: boolean) => (r: { url: string }) =>
   r.url.startsWith("https://demobakery.example")
     ? (ok ? reply(200, "<h1>Demo Bakery</h1>") : reply(500)) : undefined;
@@ -29,6 +28,7 @@ const input = (build?: { root: string; name: string }): GoLiveInput => ({
     liveRef: "dpl_old", rehearsal: { state: "platform-rollback" } },
   release: { classId: "publish-page-or-site-change", by: "client-owner",
     at: "t", planHash: fingerprintOf(files, null) },
+  own: OWN,
   preLaunch: pass, stagingProved: true,
   now: Date.parse("2026-12-12T21:00:00Z"),
   smoke: { base: "https://demobakery.example", pages: ["/"],
@@ -39,7 +39,7 @@ describe("the build folder", () => {
   it("deploy writes the built files; the live check reads them",
     async () => {
       const b = { root: root(), name: "demo-bakery" };
-      const { http } = scripted(...vercel, site(true));
+      const { http } = scripted(...vercelHost(), site(true));
       const r = await goLive(opts(http), input(b));
       expect(r).toMatchObject({ ok: true });
       const pages = readBuildOf(b);
@@ -61,7 +61,7 @@ describe("the build folder", () => {
     });
   it("a deploy that rolls back leaves no build folder", async () => {
     const b = { root: root(), name: "demo-bakery" };
-    const { http } = scripted(...vercel, site(false));
+    const { http } = scripted(...vercelHost(), site(false));
     const r = await goLive(opts(http), input(b));
     expect(r.ok).toBe(false);
     expect(() => readBuildOf(b)).toThrow();

@@ -2,7 +2,7 @@
 
 Dated 2026-12-10. The top anchor of every file in this folder. Analysis:
 `../higgsfield-samples.md` and the pattern file
-`skills/generation-specialist/frameworks/sample-patterns.md`.
+`skills/motion-design/sample-patterns.md`.
 
 - Link: https://higgsfield.ai/s/d1NjFzX9VVY (1920x1080, created 2026-12-07)
 - Gemini, high media resolution, same rubric: overall 6/10 (camera 6,

@@ -4,10 +4,9 @@ import { COPY } from './copy.js';
 
 const STEPS = ['biz', 'goal', 'budget', 'slot'];
 const MIX = {
-  bookings: [['search', 35], ['social', 30], ['content', 20], ['chat', 15]],
-  awareness: [['social', 40], ['creators', 25], ['content', 20],
-    ['search', 15]],
-  sales: [['shop', 40], ['social', 30], ['chat', 15], ['content', 15]],
+  bookings: [['search', 40], ['social', 35], ['content', 25]],
+  awareness: [['social', 50], ['content', 30], ['search', 20]],
+  sales: [['shop', 40], ['social', 35], ['content', 25]],
 };
 const PER_WEEK = { 5000: 3, 10000: 4, 20000: 5 };
 const OPTION_IDS = {

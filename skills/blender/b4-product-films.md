@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14 (read in full; manual pages S809, S810, S811 re-read
 and 5.3.1 defaults read headless the same day; S817 to S819 are blogs,
-not vendor pages, and carry the lighting habits only). Run:
+not vendor pages, and carry the lighting habits only). Apply by reading:
 `scripts/turntable-loop.mjs` in Blender 5.3.1 headless, Cycles CPU,
 24 frames, 360 degrees, seam check passed ("turntable ok"). The other
 methods here were not run; their claims rest on the manual.
@@ -37,7 +37,7 @@ fits and why the near alternatives do not (4gx).
 - **Rule**: key the turn at frame 1 and frame N+1, linear, and render
   frames 1 to N only. Frame N+1 would repeat frame 1, so the loop
   hitches by one frame [judgment].
-- **Starting point**: 360 degrees, 240 frames at 24 fps (10 s), 1080 x 1080
+- **Starting point**: 360 degrees, 300 frames at 30 fps (10 s), 1080 x 1080
   or 1080 x 1920. One full turn in 10 s reads as "slow and premium";
   under 6 s reads as a toy [judgment].
 - **Depart**: a half turn (180 degrees) with an ease at both ends when
@@ -150,10 +150,11 @@ small and far is hard [S817].
 
 ## 6. Macro
 
-- **Rule**: macro needs real scale and a real focus plane. Model in
-  metres (a 4 cm capsule is 0.04); turn depth of field on with the
-  f-stop at 2.8 to 5.6 for a shallow macro [judgment]; set the focus
-  distance by an empty on the focus feature, not by number.
+- **Rule**: macro needs real scale and a real focus plane. Load the
+  supplied or scanned model in metres (a 4 cm capsule is 0.04); turn
+  depth of field on with the f-stop at 2.8 to 5.6 for a shallow macro
+  [judgment]; set the focus distance by an empty on the focus feature,
+  not by number.
 - **Starting point**: f/4, a 50 to 100 mm lens, focus on the first sharp
   edge. At a shallow stop only the focus plane is sharp; two or
   three hero macros of 1.5 to 2 s each, as in the product playbook.
@@ -161,7 +162,7 @@ small and far is hard [S817].
   the compositor (a near and a far focus) rather than closing the
   aperture, which loses the macro look.
 - **Surface detail** (brushed metal, grain, leather): real height
-  from a displacement or bump map from CC0 sets (`repos-b4.md`); the
+  from a displacement or bump map we build; the
   texture must be 4K for a close frame; check the memory
   (`render-engines-and-cost.md`, out of memory).
 - **Trap**: depth of field from the camera is expensive in noise;
@@ -175,7 +176,7 @@ small and far is hard [S817].
   (`render-engines-and-cost.md`). EEVEE at 2 s a frame is a sixth of
   that. The 12 s is an example; time the hardest frame.
 - Render a PNG sequence (lossless), then encode (see
-  `tool-ffmpeg-assembly.md`): `ffmpeg -framerate 24 -i f_%04d.png
+  `tool-ffmpeg-assembly.md`): `ffmpeg -framerate 30 -i f_%04d.png
   -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart out.mp4`
   [judgment]. To repeat a loop for a longer clip, `-stream_loop 2`
   before the input of a short encoded clip; do not re-render.

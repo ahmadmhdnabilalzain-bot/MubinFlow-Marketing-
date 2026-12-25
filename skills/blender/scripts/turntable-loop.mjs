@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 export const PYTHON = String.raw`"""Seamless turntable, Blender 5.3 headless.
 
 blender -b scene.blend -P turntable-loop.py -- --object Product \
-  --frames 240 --degrees 360 --axis Z --fps 24 --render-dir out/
+  --frames 240 --degrees 360 --axis Z --fps 30 --render-dir out/
 
 Frame N+1 equals frame 1, so only frames 1..N are rendered. A swing
 (--degrees not a multiple of 360) is refused unless --swing is given.
@@ -36,7 +36,7 @@ def parse_args(argv=None):
     p.add_argument("--frames", type=int, default=240)
     p.add_argument("--degrees", type=float, default=360.0)
     p.add_argument("--axis", choices=sorted(AXES), default="Z")
-    p.add_argument("--fps", type=int, default=24)
+    p.add_argument("--fps", type=int, default=30)
     p.add_argument("--render-dir", default="")
     p.add_argument("--seam-check", action="store_true")
     p.add_argument("--swing", action="store_true")

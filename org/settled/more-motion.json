@@ -1,0 +1,41 @@
+{
+ "topic": "motion lane: what code may draw",
+ "about": [
+  "Clashes found while mending skills/motion-design (5bd)."
+ ],
+ "items": [
+  {
+   "question": [
+    "May a film rebuild a product's app screen in code, or must it",
+    "be a capture of the real screen?"
+   ],
+   "sideA": [
+    "LEDGER 5bd: \"objects or anything else is a no\"; code makes",
+    "lettering only."
+   ],
+   "sideB": [
+    "skills/motion-design/interface-animation.md, \"Capture or",
+    "rebuild\": rebuild in code for zoomed or private screens."
+   ],
+   "status": [
+    "Left as it is; needs the owner's or lead's ruling."
+   ]
+  },
+  {
+   "question": [
+    "May code draw plain colour fields, gradients, rules, masks and",
+    "wipes around lettering?"
+   ],
+   "sideA": [
+    "5bd: code may draw lettering only, menu icons and figure bars."
+   ],
+   "sideB": [
+    "Motion packs build type cards on colour fields and wipe",
+    "transitions in code; ANSWERS.md allows a gradient with motion on it."
+   ],
+   "status": [
+    "Treated as layout under lettering, not as a picture."
+   ]
+  }
+ ]
+}

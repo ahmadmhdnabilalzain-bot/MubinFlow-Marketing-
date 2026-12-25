@@ -6,10 +6,14 @@ rows, a lead-and-side work layout and a large closing link. Read the
 recipe `library/craft/cap-kinetic.md` first; this folder is the code it
 describes.
 
+This starter is a ground, not the depth of a brand website (`LEDGER.md`
+5bb): such a site also carries live 3D, film or 3D made in advance.
+
 ## Use it
 
 Copy the folder into the client's workspace with `site_workspace`, then
-change only the content and brand tokens:
+keep only the plumbing; layout, type and story are the client's own
+(4tj). Edit:
 
 - Copy: `index.html` (every `REPLACE:` marker) and the phrases in
   `src/wall.js`. Keep British spelling, write real words, no filler.
@@ -23,8 +27,8 @@ change only the content and brand tokens:
   `{id, prompt, width, height, seed}` shape). Output goes in
   `public/assets/generated/` and stays out of git. Never draw shapes as
   stand-ins; an empty slot is a dark box until the real image exists.
-- Check with `site_check` at all eight widths, including 375, and with
-  reduced motion on.
+- Check with `site_check` at every width of the list (320, 390, 768, 1024, 1440,
+  1920 px and a phone held sideways), including 320, and with reduced motion on.
 
 ## Files
 

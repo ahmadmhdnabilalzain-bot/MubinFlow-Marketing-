@@ -5,9 +5,9 @@ import { serviceChat } from "../../../lib/service-chats";
 import {
   Button, Card, CardHeader, Field, Input,
 } from "../../../components/app";
-import { POSTING, type Posting } from "../../../lib/platforms";
+import { SOCIAL, type Social } from "../../../lib/platforms";
 import {
-  filedForm, orderPaid, ordersOf,
+  filedForm, lastLanguages, orderPaid, ordersOf,
 } from "../../../server/data/social-form-write";
 import { appLine } from "../../../lib/app-lines";
 import { requireSeat } from "../../../server/seat";
@@ -26,10 +26,10 @@ type Q = Record<string, string | undefined>;
 
 // A short mark for each platform in the app's own tokens (one accent);
 // the name is always beside it.
-const MARK: Record<Posting, string> = { instagram: "Ig", facebook: "f",
+const MARK: Record<Social, string> = { instagram: "Ig", facebook: "f",
   tiktok: "Tk", youtube: "Yt", x: "X", linkedin: "in", snapchat: "Sc",
-  "google-business-profile": "G" };
-const NAME: Record<Posting, Record<L, string>> = {
+  "google-business-profile": "G", threads: "@" };
+const NAME: Record<Social, Record<L, string>> = {
   instagram: { en: "Instagram", ar: T("instagram") },
   facebook: { en: "Facebook", ar: T("facebook") },
   tiktok: { en: "TikTok", ar: T("tiktok") },
@@ -38,7 +38,8 @@ const NAME: Record<Posting, Record<L, string>> = {
   linkedin: { en: "LinkedIn", ar: T("linkedin") },
   snapchat: { en: "Snapchat", ar: T("snapchat") },
   "google-business-profile": { en: "Google Business Profile",
-    ar: T("google-business-profile") } };
+    ar: T("google-business-profile") },
+  threads: { en: "Threads", ar: "Threads" } };
 const GOALS: Record<string, Record<L, string>> = {
   awareness: { en: "Be known by more people",
     ar: T("be-known-by-more-people") },
@@ -66,8 +67,12 @@ const W: Record<string, Record<L, string>> = {
   pack: { en: "How many posts", ar: T("how-many-posts") },
   languages: { en: "Language of your posts",
     ar: T("language-of-your-posts") },
+  dialect: { en: "Arabic dialect, if you want one",
+    ar: T("arabic-dialect") },
   send: { en: "Save", ar: T("save") },
   price: { en: "Your price", ar: T("your-price") },
+  priceLater: { en: "The price is shown before you pay.",
+    ar: T("price-later") },
   month: { en: "a month, paid in advance", ar: T("a-month-paid-in-advance") },
   pay: { en: "Pay now", ar: T("pay-now") },
   payWait: { en: "You can pay once your brief is confirmed.",
@@ -95,7 +100,7 @@ const W: Record<string, Record<L, string>> = {
   other: { en: "This could not be saved. Please try again.",
     ar: T("this-could-not-be-saved-please") } };
 
-function Mark({ p }: { p: Posting }) {
+function Mark({ p }: { p: Social }) {
   return <span aria-hidden data-logo={p} className={"inline-flex size-8 "
     + "items-center justify-center rounded-lg bg-app-sunken "
     + "text-xs font-bold text-app-ink"}>{MARK[p]}</span>;
@@ -117,6 +122,9 @@ export default async function SocialStart({ searchParams }:
   const filed = order ? await filedForm(seat, order) : null;
   const paid = order ? await orderPaid(seat, order) : true;
   const done = q["r"] === "ok" || (filed?.ok && filed.value !== undefined);
+  const last = order ? await lastLanguages(seat, orders, order) : undefined;
+  const ticked = q["l"]
+    ?? (last && (last.length > 1 ? "both" : last[0]));
   const world = await signupWorld();
   const cost = (n: number) => { const f = world.socialPrice(n);
     return f === null ? null : world.showAed(f); };
@@ -132,8 +140,8 @@ export default async function SocialStart({ searchParams }:
     ? await firstDayOffer(seat, seat.client, order) : undefined;
   const fd = (k: string) => appLine("social", `start.firstday${k}`, lang);
   const splitRule = appLine("social", "start.split.hint", lang);
-  const at = q["p"] && (POSTING as readonly string[]).includes(q["p"])
-    ? NAME[q["p"] as Posting][lang] : "";
+  const at = q["p"] && (SOCIAL as readonly string[]).includes(q["p"])
+    ? NAME[q["p"] as Social][lang] : "";
   return <main
     className="app-scope mx-auto max-w-3xl px-4 pb-24 pt-6 md:px-8">
     <h1 className="app-t-h1">{w("title")}</h1>
@@ -180,15 +188,15 @@ export default async function SocialStart({ searchParams }:
         <CardHeader title={w("done")} hint={w("doneBody")} />
         {cost(picked) ? <p className="mt-3" data-testid="price">
           {w("price")}: <b dir="ltr">{cost(picked)}</b> {w("month")}</p>
-          : null}
-        {cost(picked) ? payable ? <form action={startPayment}
+          : <p className="mt-3" data-testid="price-later">
+            {w("priceLater")}</p>}
+        {payable ? <form action={startPayment}
           className="mt-3" data-testid="pay">
           <input type="hidden" name="client" value={seat.client ?? ""} />
           <input type="hidden" name="order" value={order} />
           <Button type="submit" size="lg" block>{w("pay")}</Button></form>
-          : <p className="app-t-small mt-2" data-testid="pay-wait">
-            {w("payWait")}</p>
-            : null}
+          : cost(picked) ? <p className="app-t-small mt-2"
+            data-testid="pay-wait">{w("payWait")}</p> : null}
         <Button asChild variant="secondary" className="mt-3">
           <Link data-testid="chat-link"
             href="/client/chat?service=social-content">
@@ -203,7 +211,7 @@ export default async function SocialStart({ searchParams }:
             {w(e)} {e.endsWith("handle") ? at : ""}</p> : null}
           <fieldset className="grid gap-3"><legend className="app-t-h3">
             {w("platforms")}</legend>
-            {POSTING.map((p) => <div key={p}
+            {SOCIAL.map((p) => <div key={p}
               className="flex flex-wrap items-end gap-3">
               <label className="flex min-h-11 items-center gap-3">
                 <input type="checkbox" name={`on-${p}`}
@@ -233,9 +241,11 @@ export default async function SocialStart({ searchParams }:
             <legend className="app-t-h3">{w("languages")}</legend>
             {LANGUAGES.map(([k, v]) => <label key={k}
               className="flex min-h-11 items-center gap-3">
-              <input type="radio" name="languages" value={k}
-                defaultChecked={(q["l"] || "en") === k} />{v[lang]}
+              <input type="radio" name="languages" value={k} required
+                defaultChecked={ticked === k} />{v[lang]}
             </label>)}
+            <Field id="dialect" label={w("dialect")}>
+              <Input name="dialect" maxLength={40} /></Field>
           </fieldset>
           {PACKAGES.some(([k]) => cost(Number(k))) ? <div
             data-testid="price">
@@ -243,7 +253,8 @@ export default async function SocialStart({ searchParams }:
             {PACKAGES.map(([k, n]) => <p key={k} id={`price-${k}`}
               data-picked={String(picked) === k ? "1" : undefined}>
               {n[lang]}: <b dir="ltr">{cost(Number(k))}</b>{" "}
-              {w("month")}</p>)}</div> : null}
+              {w("month")}</p>)}</div>
+            : <p data-testid="price-later">{w("priceLater")}</p>}
           {offer ? <fieldset className="grid gap-2"
             data-testid="first-day-field">
             <legend className="app-t-h3">{fd("")}</legend>

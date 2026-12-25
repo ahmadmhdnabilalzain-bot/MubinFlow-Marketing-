@@ -3,14 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { guardFaults } from './lib/site-guard.mjs';
-import { copyFaults } from './lib/site-copy-gates.mjs';
+import { copyFaults, copyWordHits } from './lib/site-copy-gates.mjs';
 import { clientWords } from './lib/site-client-words.mjs';
+import { beforeProjects } from './lib/before-projects.mjs';
+import { byLanguage } from './lib/site-page-text.mjs';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = 'jobs/fixtures-own-site/order.json';
 const refused = (artifact, cut) => {
-  const order = JSON.parse(fs.readFileSync(ORDER, 'utf8'));
+  const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
   const doc = JSON.parse(fs.readFileSync(
     `lab/w-site-docs/samples/${artifact}.json`, 'utf8'));
+  doc.body = byLanguage(artifact, doc.body);
   cut(doc.body);
   return guardFaults(order, artifact, doc).join('\n');
 };
@@ -26,30 +29,36 @@ test('the samples as made pass', () => {
 });
 
 hole('About loses Vision in English', C, (b) => { const p = page(b,
-  '/about'); p.english = p.english.split('\n## ')[0]; }, /Vision/);
+  '/about'); p.text.en.body = p.text.en.body.split('\n## ')[0]; }, /Vision/);
 hole('About loses Vision in Arabic', C, (b) => { const p = page(b,
-  '/about'); p.arabic = p.arabic.replace('## الرؤية', '## القسم'); },
+  '/about'); p.text.ar.body = p.text.ar.body
+  .replace('## الرؤية', '## القسم'); },
 /Vision/);
 hole('Arabic footer dropped', C, (b) => { const p = page(b, '/');
-  p.arabic = p.arabic.split('\n---')[0]; }, /footer/);
+  p.text.ar.body = p.text.ar.body.split('\n---')[0]; }, /footer/);
 hole('home footer rule removed', C, (b) => { const p = page(b, '/');
-  p.english = p.english.replace('\n---', ''); }, /footer/);
+  p.text.en.body = p.text.en.body.replace('\n---', ''); }, /footer/);
 hole('a product page without its action', C, (b) => {
   page(b, '/insurance-brokers').callsToAction = [{ destination: '/about',
     label: { en: 'x', ar: 'x' } }]; }, /action/);
-hole('a banned claim added after writing', C, (b) => {
-  page(b, '/about').english += '\n\nWe are ISO certified.'; },
-/compliance claim/);
+// LEDGER 5br: a claim word is a note to the rule read, not a refusal
+test('a claim word added after writing is a note, not a refusal', () => {
+  assert.equal(refused(C, (b) => { page(b, '/about').text.en.body
+    += '\n\nWe are ISO certified.'; }), '');
+  assert.ok(copyWordHits('We are ISO certified.')
+    .some((h) => h.why.includes('compliance claim')));
+});
 hole('a rival named after writing', C, (b) => {
-  page(b, '/about').english += '\n\nUnlike Odoo, it is whole.'; }, /rival/);
+  page(b, '/about').text.en.body
+    += '\n\nUnlike Odoo, it is whole.'; }, /rival/);
 hole('a reply time promised', C, (b) => {
-  page(b, '/contact').english += '\n\nWe reply in one working day.'; },
+  page(b, '/contact').text.en.body += '\n\nWe reply in one working day.'; },
 /time promise/);
 hole('a reply time promised in Arabic', C, (b) => {
-  page(b, '/contact').arabic += '\n\nسنرد عليكم خلال يوم عمل واحد.'; },
+  page(b, '/contact').text.ar.body += '\n\nسنرد عليكم خلال يوم عمل واحد.'; },
 /time promise/);
 hole('singular address', C, (b) => {
-  page(b, '/contact').arabic += '\n\nيسعدنا التواصل، نشاطك يهمنا.'; },
+  page(b, '/contact').text.ar.body += '\n\nيسعدنا التواصل، نشاطك يهمنا.'; },
 /singular/);
 hole('singular address on the sheet sample', 'arabic-brand-sheet', (b) => {
   b.register.channels[0].sampleLine = 'حدّثنا عن نشاطك التجاري.'; },

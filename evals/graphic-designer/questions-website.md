@@ -6,10 +6,10 @@ Answer from the pack alone. Each shows the expected answer and file.
 Which favicon files does a site need, and what does the favicon.ico
 link carry?
 
-Expected answer: six: a 32 x 32 `favicon.ico` at the site root, an
-`icon.svg` with a dark-theme rule, a 180 x 180 touch icon, 192 and 512
-manifest icons and a 512 maskable icon. The ico link carries
-`sizes="32x32"` [S33603].
+Expected answer: the code's seven files: `favicon.ico` at the site
+root, `favicon.svg` with a dark-theme rule, `apple-touch-icon-180.png`,
+`icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and
+`site.webmanifest`. The ico link carries `sizes="48x48"` [S33603].
 File: `web-brand-assets-and-icons.md`
 
 ### QW2

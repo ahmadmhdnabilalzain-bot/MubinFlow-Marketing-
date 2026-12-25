@@ -12,7 +12,8 @@ voice guide, the platform's field limits.
 
 1. **Collect the facts.** From the data: name, size, weight, material
    or origin, ingredients, care, compatibility, warranty, delivery
-   conditions, certifications. Missing facts are listed for the
+   conditions. Never claim certification or
+   approval. Missing facts are listed for the
    client, never invented. Done when each product has a fact block.
 2. **Find the reader's question.** For each product, the top three
    questions from reviews, chats and returns reasons. Returns are a
@@ -37,7 +38,8 @@ voice guide, the platform's field limits.
 7. **Add trust details**: delivery time (as the ops team confirms),
    returns, payment methods incl. cash on delivery if offered,
    freshness or shelf dates where relevant.
-8. **Arabic.** Write the Arabic title and description from the facts;
+8. **Arabic**, where the client chose it (5bf). Write the Arabic title and
+   description from the facts;
    keep the Latin brand and model names as written, with spacing
    rules from [Arabic craft](../frameworks/arabic-craft.md).
 9. **Claims check.** Origin, "organic", "single estate", "handmade",
@@ -55,8 +57,8 @@ voice guide, the platform's field limits.
 
 ## Quality gate
 
-Facts match the feed; no duplicate text; limits met; Arabic present
-where the store is bilingual; claims logged; spec list has units.
+Facts match the feed; no duplicate text; limits met; every chosen
+language present; claims logged; spec list has units.
 
 ## Output
 
@@ -99,7 +101,7 @@ policy change.
 - **Written with AI.** Text made with generative AI goes in the
   structured title or structured description attribute with its source
   type marked; a title sent both ways uses the plain title [S12411,
-  S12412]. Tell the client; a person still checks every fact.
+  S12412]. Tell the client; check every fact against the product data.
 - **The vendor may rewrite a title** to match a query, using the page and
   images. A title that is already the best fit is left alone [S12411].
   Put the key attribute first so a rewrite has less to correct.
@@ -138,7 +140,7 @@ policy change.
   cent by revenue; does not fit a feed that must pass strict review.
 - Title with benefit words: fits no feed; benefit belongs in the page
   and the ad, not the title [S12411].
-- AI first draft with a human fact check: fits a large catalogue with
+- Drafted first, then checked fact by fact: fits a large catalogue with
   clean data; does not fit one with missing or contested facts.
 Choose by the product's price and doubt, then the channel's rules.
 

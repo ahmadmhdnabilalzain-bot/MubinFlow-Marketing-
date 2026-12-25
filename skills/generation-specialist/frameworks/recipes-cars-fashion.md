@@ -2,6 +2,13 @@
 
 Verified: 2026-12-06
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Use when the subject is a car or a garment or accessory. These
 two subjects punish a model's weakest habits: exact shape and fine
 print. In each, the real thing is the product, so the first question
@@ -31,7 +38,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 1. A static hero: the client's own photograph as the still, a slow push-in
    or a 90-degree orbit of 5 seconds, light constant [judgment].
 2. A plate and composite: the road, the dusk sky or the showroom generated
-   empty, the real car laid in with shadow and reflection (the compositor).
+   empty, the real car laid in with shadow and reflection (the film editor).
 3. A detail close-up: a wheel arch, a headlamp, a stitched seat, slow.
 
 ### Shots that fail
@@ -85,11 +92,12 @@ Nothing here is a prompt to reuse. Build each piece through the
 
 ### Spec facts that matter (layer 3)
 
-- Name the garment as the maker does (kandura with ghutra and agal, an
-  abaya with open front, a shayla), its fabric, cut and colour, and bind
-  it to a reference image [judgment]. Dress is described in plain, specific
-  terms (see
-  [dress and settings](emirates-dress-settings.md)).
+- Name the garment as the maker does (an abaya with open front, a
+  kandura), its fabric, cut and colour, and bind it to a reference image
+  [judgment]. A kandura or an Emirati abaya is shown flat, on a form or in
+  the client's own photograph, never on a generated person. Dress is described
+  in plain, specific terms (see [dress and
+  settings](emirates-dress-settings.md)).
 - Pose and gaze in words; hands at the sides, holding a bag by its handle,
   or out of frame.
 - Light: soft window or softbox; colour accuracy matters, so the grade is

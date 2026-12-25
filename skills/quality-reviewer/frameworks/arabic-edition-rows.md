@@ -44,9 +44,10 @@ structure. Verified: 2026-12-11.
    visible while the choice stays as easy to refuse as to accept. The
    cookie rules themselves are the compliance pack's
    ([cookies](../../compliance/cookies-and-tracking.md)).
-7. **Video and weight.** A hero video that autoplays at 11 MB and a
-   page of 14 MB against a hero of 1 MB and a first load of 3 MB are
-   rows on line 7 of the standard, with the budgets stated.
+7. **Video and weight.** A hero video that autoplays at 11 MB against
+   a hero of 1 MB, and a first view over its 3 MB budget, are rows on
+   line 7 of the standard, with the budgets stated. No ceiling applies
+   to the whole page.
 
 ## Failure modes
 - Clearing the Arabic page on the English page's score.

@@ -49,10 +49,11 @@ function linesOf(start, items) {
 }
 
 export function cardLines({ brief, deliverables, products, menu,
-  floorAction }) {
+  floorAction, order }) {
   const words = list(menu).length ? menu
     : briefPages(brief).map((p) => p.name);
-  const actions = productsOf(brief, products, deliverables)
+  // the order's amendments name a later product's own action
+  const actions = productsOf(brief, products, deliverables, order)
     .map((p) => actionOf(p, floorAction)).filter(Boolean);
   return [...linesOf(MENU, words.length ? words : ['Home']),
     ...linesOf(CLOSING, actions)];
@@ -73,7 +74,7 @@ const briefOf = (order) => {
 /** The lines of an order's card concept, from what it holds on file. */
 export function orderCardLines(order) {
   const intake = order.intake?.file ? readJson(order.intake.file) : {};
-  return cardLines({ brief: briefOf(order),
+  return cardLines({ order, brief: briefOf(order),
     deliverables: list(intake.deliverables?.list),
     products: list(suiteRecordOf(order)?.live),
     menu: list(cardPickOf(order)?.fixes?.menu),
@@ -81,6 +82,21 @@ export function orderCardLines(order) {
 }
 
 const ours = (l) => l.startsWith(MENU) || l.startsWith(CLOSING);
+
+/** A layout whose closing lines also carry the actions of `names`, taken
+ * from the order's own lines; every line already there stays as it is. */
+export function withAddedActions(layout, lines, names) {
+  const own = lines.filter((l) => l.startsWith(CLOSING))
+    .map((l) => l.slice(CLOSING.length).trim()).join('; ')
+    .replaceAll('; + ', ' ').replaceAll('; = ', '').split(/;\s*/);
+  const added = names.map((n) => own.find((a) => a.includes(n)))
+    .filter(Boolean);
+  const at = list(layout).findLastIndex((l) => String(l)
+    .startsWith(CLOSING));
+  return at < 0 || !added.length ? layout
+    : [...layout.slice(0, at + 1), ...linesOf(CLOSING, added),
+      ...layout.slice(at + 1)];
+}
 
 /** A layout with our lines in place of any others, before the footer. */
 export function withCardLines(layout, lines) {
@@ -101,14 +117,13 @@ export function demoScreens(order, brief) {
     && !DENIED.test(a.finding));
 }
 
-/** The two words of the first screen, as every whole page states them
- * (concept-expand's rules): the Live mark only when the signed record
- * has a live product (4qa), the label only for screens with demo data;
- * each added only when the card says nothing. */
-const WORDS = [['live', /\w+ mark\b/, 'A Live mark on each live product.'],
-  ['demo', /label .+? beside/, 'The label Example: demo with fictional '
-    + 'data beside demo screens.']];
-const HERO_MAX = 400;
+/** The word of the first screen every whole page states: the label for
+ * screens with demo data, added only when the card says nothing. */
+const WORDS = [['demo', /label .+? beside/,
+  'The label Example: demo with fictional data beside demo screens.']];
+/** The contract's limit on `heroTreatment`; a longer text is never cut,
+ * it goes back to the writer. */
+export const HERO_MAX = 1200;
 
 // the label's own words, and the phrase that hangs it on the page
 const LABEL = 'Example:?\\s*demo with fictional data';
@@ -146,7 +161,7 @@ export function withCardWords(hero, has) {
     .map(([, , w]) => w);
   if (!add.length) return text;
   const tail = ` ${add.join(' ')}`;
-  return `${text.slice(0, HERO_MAX - tail.length).trim()}${tail}`;
+  return `${text.trim()}${tail}`;
 }
 
 const CARD_TEXT = ['idea', 'firstScreen', 'headline', 'lead', 'look',
@@ -163,5 +178,4 @@ export function cardsForOrder(order, cards) {
 
 /** What an order holds that the two words speak of. */
 export const orderWords = (order) => ({
-  live: list(suiteRecordOf(order)?.live).length > 0,
   demo: demoScreens(order, briefOf(order)) });

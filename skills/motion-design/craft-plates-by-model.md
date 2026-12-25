@@ -1,5 +1,9 @@
 # Plates and elements by model
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when writing the picture request or film clip prompt for a
 background plate, backdrop, looping steam or texture clip, transparent
 element or logo reveal clip, made by Muse Video 2.0, Happy Wan or Nano
@@ -11,11 +15,12 @@ as the specs that the product's prompt builder takes
 (`packages/media-gen`), so the builder checks the words, the camera
 vocabulary and the ending.
 
-Verified: 2026-12-21 against the three prompt dialects in the product.
-Muse Video 2.0 and Happy Wan are written in the shared film form; their
-makers' own prompting guides were not read, so each dialect is marked
-unverified and the patterns below are starting points to test, not
-promises. Nano Banana 3 follows its maker's page, read 2026-12-11.
+Verified: 2026-12-23 against the three prompt dialects in the product.
+Muse Video 2.0 and Happy Wan are written in the shared film form. Happy
+Wan's maker guide was read 2026-12-23 (`docs/benchmarks/makers/
+video-happy-wan.md`); Meta's was read 2026-12-24 (`video-muse.md`).
+The patterns below are starting points to test, not promises.
+Nano Banana 3 follows its maker's page, read 2026-12-11.
 
 Fits: briefing the model that makes the ground for a motion piece.
 
@@ -104,8 +109,10 @@ ending.
 
 **Pattern D: looping ambient backdrop (8 s)**
 
+Patterns D to F each start from a made and checked first picture.
+
 ```
-family: muse   mode: text   aspect: 9:16   seconds: 8
+family: muse   mode: image   aspect: 9:16   seconds: 8
 ending: loop-seam   sound: off
 shot: size wide, move locked-off,
   subject "a bowl of Arabic coffee beans on a marble counter",
@@ -120,7 +127,7 @@ loop is checked on the seam by the studio's `loop` check, not trusted.
 **Pattern E: reveal plate for a logo (4 s)**
 
 ```
-family: muse   mode: text   aspect: 16:9   seconds: 4
+family: muse   mode: image   aspect: 16:9   seconds: 4
 ending: reveal   sound: off
 shot: size medium, move push-in, speed slow,
   subject "a dark stone slab",
@@ -133,15 +140,15 @@ mark ([MG-P4](craft-lines.md)).
 
 ## Happy Wan: plates that move, with one fault to respect
 
-Duration is 2 to 45 s, aspect ratio as a field, `generate_audio` on
-only when sound is set. The maker's page names two faults: liquid and
-dust particles flicker, and faces drift in close-ups after a cut. The
-builder flags both.
+Duration is 2 to 45 s, aspect ratio as a field, `audio` on only when
+sound is set. Reported from our tests, not on the maker's pages: liquid
+and dust particles flicker, and faces drift in close-ups after a cut.
+The builder flags both.
 
 **Pattern F: texture or cloth plate (6 s)**
 
 ```
-family: happy-wan   mode: text   aspect: 9:16   seconds: 6
+family: happy-wan   mode: image   aspect: 9:16   seconds: 6
 ending: hero-hold   sound: off
 shot: size close-up, move locked-off,
   subject "folds of ivory silk",
@@ -150,9 +157,8 @@ shot: size close-up, move locked-off,
 ```
 
 Cloth and light are safe. For smoke, spray, sparks or dust ask for
-"a few" of them, keep the shot to 5 s or less, or leave the particles
-to the studio's `particles` and `liquid-flow`, which are drawn by
-code, not generated.
+"a few" of them and keep the shot to 5 s or less. Code does not draw
+particles or liquid: they come from the model or from footage.
 
 ## Chaining and reference
 

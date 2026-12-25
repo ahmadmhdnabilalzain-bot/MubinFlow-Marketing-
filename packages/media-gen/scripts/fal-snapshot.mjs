@@ -12,7 +12,13 @@ const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)),
 const LIST = path.join(path.dirname(fileURLToPath(import.meta.url)),
   "../../../org/gen-models.json");
 
+const refs = (x) => x.anyOf?.some((a) => a.$ref);
+
 const flat = (v) => {
+  // fal's ImageSize: {width, height} or a preset name.
+  if (refs(v)) return { t: "size",
+    e: v.anyOf.find((x) => x.enum)?.enum ?? [],
+    ...(v.anyOf.some((x) => x.type === "null") ? { null: true } : {}) };
   const o = v.anyOf?.find((x) => x.type !== "null") ?? v;
   const p = { t: o.type };
   if (o.enum) p.e = o.enum;
@@ -21,7 +27,7 @@ const flat = (v) => {
   if (o.minItems !== undefined) p.minN = o.minItems;
   if (o.maxItems !== undefined) p.maxN = o.maxItems;
   if (o.maxLength !== undefined) p.maxLen = o.maxLength;
-  if (o.type === "array") p.of = o.items?.type;
+  if (o.type === "array") p.of = o.items?.$ref ? "object" : o.items?.type;
   if (v.default !== undefined) p.d = v.default;
   if (v.anyOf?.some((x) => x.type === "null")) p.null = true;
   return p;

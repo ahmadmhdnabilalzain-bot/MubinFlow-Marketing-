@@ -6,7 +6,7 @@ date shown.
 ## S1
 - title: Zernio API documentation index (llms.txt)
 - publisher: Zernio Documentation
-- url: https://docs.zernio.com/llms.txt.txt
+- url: https://docs.zernio.com/llms.txt
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P

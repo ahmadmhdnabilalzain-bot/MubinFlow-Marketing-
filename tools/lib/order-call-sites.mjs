@@ -3,6 +3,10 @@
 // a test fails if a file asks Claude and is in neither list. `needle`:
 // the text that proves the site reads the context.
 export const ORDER_CALL_SITES = [
+  { file: 'tools/lib/studies-choice.mjs', call: 'studies chosen',
+    needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/website-interaction.mjs', call: 'interaction plan',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'review and bench',
     needle: 'orderContext(order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'blind bench',
@@ -34,22 +38,53 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(claudeAsk, d.order)' },
   { file: 'tools/social-order-live.mjs', call: 'social copywriter (loop)',
     needle: 'orderAsk(claudeAsk, orderFile)' },
-  { file: 'tools/logo-live-run.mjs', call: 'logo order agents',
+  { file: 'tools/lib/logo-ports-order.mjs', call: 'logo order agents',
     needle: 'orderAsk(raw, orderFile)' },
+  { file: 'tools/lib/logo-symbol-ports.mjs', call: 'logo symbol seats',
+    needle: 'orderAsk(net, orderFile)' },
   { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
+    needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/motion-write.mjs',
+    call: 'motion writers\' one seat (scene, film script, model)',
+    needle: 'withOrderTold(ctx, c)' },
+  { file: 'tools/lib/website-motion-maker.mjs', call: '3D scene writer',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/site-seat.mjs', call: 'website document writers',
     needle: 'sharedTask(ctx, spec)' },
   { file: 'tools/lib/gen-loop-chat.mjs', call: 'chat review (4ty)',
     needle: 'orderAsk(raw, o.orderFile)' },
+  { file: 'tools/lib/prompt-write.mjs',
+    call: 'maker prompt writer and its second reading (5bq)',
+    needle: 'orderContext(order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/copy-review-command.mjs',
+    why: 'one paid review of pages already filed, judged from each '
+      + 'product\'s filed facts; it scores and writes nothing for the '
+      + 'order' },
+  { file: 'tools/lib/screen-choice-command.mjs',
+    why: 'screens are read against the signed brief\'s stock line; the '
+      + 'blind reader goes by the picture alone, so no order context' },
+  { file: 'tools/lib/interaction-trial.mjs',
+    why: 'the director sees filmed frames and the plan made from the '
+      + 'order context; it scores and writes nothing for the order' },
+  { file: 'tools/lib/own-module-step.mjs',
+    why: 'the writer is given one need and the plan, made from the '
+      + 'order context; the review sees only that need and its code' },
+  { file: 'tools/lib/sector-bar-seats-testkit.mjs',
+    why: 'a proof that the bar reaches the seats, its model a stand-in' },
+  { file: 'tools/lib/bed-cast-seat.mjs',
+    why: 'it picks one licensed track for the approved script; it writes '
+      + 'nothing of the order' },
+  { file: 'tools/lib/voice-cast-seat.mjs',
+    why: 'it picks one voice row for the character the prepared list, '
+      + 'written from the order, names; it writes nothing of the order' },
   { file: 'tools/lib/document-read.mjs',
     why: 'it reads a client\'s document into their profile, which the '
       + 'order context then carries; it makes nothing for an order' },

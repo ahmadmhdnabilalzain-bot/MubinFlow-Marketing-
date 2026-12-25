@@ -1,10 +1,9 @@
 # Pricing and the cost of a client's month
 
-> The content creation and scheduling service has two prices set by the
-> owner, AED 5,000 (4 a week) and AED 8,000 (7 a week) a month, paid in
-> full in advance, no deposit, no VAT (4uk, 4uo, 4qs, 4ru). The ads
-> management service has no price set: it is quoted. Nobody sets or
-> adjusts a price by hand.
+> The content creation and scheduling service has two packages, 16 and 30
+> pieces a month, paid in full in advance, no deposit, no VAT (4uk, 4uo,
+> 4qs, 4ru). No price is set yet (5ca): ask the owner. No price figure is told
+> to anyone. Nobody sets or adjusts a price by hand.
 
 Verified: 2026-12-13
 
@@ -72,11 +71,11 @@ price is not worked out from this cost: it is the owner's package price
 ## The cost check
 
 The cost column is shown with the margin against the fixed price and
-flagged when it passes half the smaller package price, AED 2,500
+flagged when it passes half the smaller package price
 (4uk). The first client (AED 66), the client past 10 accounts and the
 ordinary 5-account client all sit far under it; a client with hundreds
 of accounts does not (AED 2,956 for 600 accounts after 5). A flag is a
-finding, not an error: the costing analyst reports why, and the
+finding, not an error: the project manager reports why, and the
 managing director settles it. The price does not change.
 
 - Do not connect an ad account for a content service client; it adds a

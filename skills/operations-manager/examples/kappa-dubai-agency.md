@@ -34,7 +34,7 @@ carry almost every item, so two coders guessing would agree about
 half the time.
 
 ```
-node scripts/agreement-kappa.mjs nov-codes.csv
+scripts/agreement-kappa.mjs nov-codes.csv
 n 41
 raw agreement 0.756
 chance agreement 0.474

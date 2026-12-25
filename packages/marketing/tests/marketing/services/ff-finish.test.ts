@@ -49,9 +49,11 @@ describe("film_finish", () => {
   it("refuses the wrong caller, an earlier pass unsigned, no engine",
     async () => {
       const r = await rig();
-      const colour = await r.run("colourist", "grade-pass");
+      const colour = await r.run("film-editor", "grade-pass");
       const editor = await r.run("film-editor", "rough-cut");
-      expect(said(await call(colour, act(r.tl, "conform", "key-conf-01"))))
+      // conform is the film editor's: another maker may only wait
+      const other = await r.run("graphic-designer", "design-deliverable");
+      expect(said(await call(other, act(r.tl, "conform", "key-conf-01"))))
         .toMatch(/not-your-task/);
       expect(said(await call(colour, act(r.tl, "grade", "key-grade-01"))))
         .toMatch(/not-ready: the piece has no rough-cut/);
@@ -84,6 +86,23 @@ describe("film_finish", () => {
       expect(l.ok && l.records.map((x) => x.record)).toMatchObject([
         { pass: "rough-cut", engine: "draft", machineMs: 1000,
           outcome: "done" }]);
+    });
+  it("hands the film's class to the engine and keeps it on the act",
+    async () => {
+      const got: unknown[] = [];
+      const r = await rig((q) => { got.push(q.rateClass); return ok(q); });
+      await storeDoc(r, "production-plan", 1, "signed-off", signed);
+      await storeDoc(r, "rough-cut", 1, "signed-off", signed);
+      await storeDoc(r, "grade-pass", 1, "draft");
+      await storeDoc(r, "sound-pass", 1, "draft");
+      const h = await r.run("film-editor", "video-deliverable");
+      const a = await call(h, act(r.tl, "export", "key-export-1",
+        { profile: "instagram.reel", rateClass: "cinematic" }));
+      await call(h, waitOn(a.output.job));
+      expect(got).toEqual(["cinematic"]);
+      const l = await r.ports.store.list(CLIENT, "finishing-act", () => true);
+      expect(l.ok && l.records.map((x) => x.record.rateClass))
+        .toEqual(["cinematic"]);
     });
   it("keeps a refusal of the engine, with its words and no file",
     async () => {
@@ -120,7 +139,7 @@ describe("film_finish", () => {
     const declare = (d: string[]) => (b: any) => ({ ...b, piece:
       { ...b.piece, declares: d } });
     const r = await rig(ok);
-    const comp = await r.run("compositor", "composite-pass");
+    const comp = await r.run("film-editor", "composite-pass");
     expect(said(await call(comp, act(r.tl, "composite", "key-comp-01"))))
       .toMatch(/not-ready: the piece has no production-plan/);
     await storeDoc(r, "production-plan", 1, "signed-off", signed,

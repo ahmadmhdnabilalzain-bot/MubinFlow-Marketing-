@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: finance
 
@@ -24,8 +24,8 @@ A changed study file makes this stale: rerun the step. Study hash:
   Gate: page-capture. Sites: stripe.com, wise.com.
 
 - **imagery-working-product** (imagery): The product is shown on the page as a
-  calculator, card, form or interface drawing, real enough to understand without
-  reading.
+  working calculator or form, or a supplied card or screen capture, real enough
+  to understand without reading.
   Gate: picture. Sites: wise.com, stripe.com.
 
 - **content-money-job-line** (content): The first screen states the money job in
@@ -38,7 +38,6 @@ A changed study file makes this stale: rerun the step. Study hash:
   with a worked example before sign-up.
   Gate: page-capture. Sites: ziina.com, wise.com.
 
-- **speed-lcp-two-finance** (speed): Largest paint is 2 seconds or less on
-  desktop and the phone size, and nothing jumps when fonts, rates or prices
-  load.
+- **speed-lcp-two-finance** (speed): Largest paint is 2.5 s or less on desktop
+  and the phone size, and nothing jumps when fonts, rates or prices load.
   Gate: measure. Sites: stripe.com, wise.com, ziina.com.

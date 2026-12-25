@@ -142,7 +142,7 @@ Fictional client, made-up pages: Daleel Home Care, `daleelhome.example`.
   let them be judged.
 - Which words bring bookings: no analytics or test record is held.
 - Whether any claim is approved or lawful: for the client's approver.
-- The voice the owner wants: needs a short conversation with the owner.
+- The voice the owner wants: needs a written question to the owner.
 - The about page and the Al Ain pages: not looked at; looks were kept
   for the pages nearest the goal.
 

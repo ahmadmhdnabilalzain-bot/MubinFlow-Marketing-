@@ -55,7 +55,7 @@ const ids = (t: Timeline) => videoTrack(t)!.items.map((c) => c.id);
 describe("freeze in the middle of a clip", () => {
   it("runs, holds, runs on, and adds only the hold", () => {
     const t = tl(["flat"]);
-    const f = freeze(t, "c-flat", 1.5, 2);
+    const f = freeze(t, "c-flat", 1.5, 2, "freeze");
     expect(ids(f)).toEqual(["c-flat-a", "c-flat-freeze", "c-flat-b"]);
     const len = (x: Timeline) => videoTrack(x)!.items
       .reduce((s, c) => s + clipSeconds(c).seconds, 0);
@@ -66,17 +66,20 @@ describe("freeze in the middle of a clip", () => {
     expect(hold.audio.mute).toBe(true);
   });
   it("refuses a freeze outside the clip or on a ramp", () => {
-    expect(() => freeze(tl(["flat"]), "c-flat", 9, 1)).toThrow(/outside/);
+    expect(() => freeze(tl(["flat"]), "c-flat", 9, 1, "freeze"))
+      .toThrow(/outside/);
     const t = tl(["flat"]);
     const [c] = videoTrack(t)!.items;
-    for (const extra of [{ ramp: {} }, { hold: 1 }, { reverse: true }]) {
+    for (const extra of [{ ramp: {} }, { hold: 1, effect: "freeze" },
+      { reverse: true }]) {
       const marked = { ...t, tracks: t.tracks.map((k) => ({ ...k,
         items: [{ ...c, ...extra }] })) } as unknown as Timeline;
-      expect(() => freeze(marked, "c-flat", 1, 1)).toThrow(/not frozen/);
+      expect(() => freeze(marked, "c-flat", 1, 1, "freeze"))
+        .toThrow(/not frozen/);
     }
   });
   it("holds one picture for the whole freeze when rendered", async () => {
-    const f = freeze(tl(["flat"]), "c-flat", 1, 1);
+    const f = freeze(tl(["flat"]), "c-flat", 1, 1, "freeze");
     const placed = layout(f)[1]!;
     const file = await conformClip(f, placed, flat, dir);
     const r = await rgbFrames(file, { w: 32, h: 18 });

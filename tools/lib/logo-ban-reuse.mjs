@@ -47,9 +47,11 @@ export function overlap(a, b) {
 export async function reuseFaults(cand, library = [], delivered = []) {
   const out = [];
   const o = cand.spec?.origin;
-  if (o !== 'library-start' && o !== 'drawn') out.push(fault(17,
-    'origin', `origin "${o ?? 'none'}" is not library-start or drawn `
-    + '(no stock vectors, even changed slightly)'));
+  if (!['library-start', 'drawn', 'generated'].includes(o)) {
+    out.push(fault(17, 'origin', `origin "${o ?? 'none'}" is not `
+      + 'library-start, drawn or generated (no stock vectors, even changed '
+      + 'slightly)'));
+  }
   if (!cand.spec?.cut || !cand.spec?.cut.kind || !cand.spec?.cut.note) {
     out.push(fault(143, 'no-bespoke-cut', 'no bespoke optical cut or '
       + 'proportion is recorded for this client'));

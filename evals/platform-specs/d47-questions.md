@@ -7,8 +7,8 @@ Answer from the pack alone. Dated 2026-12-14. Expert items are marked
 What video length and size may a normal, non-Premium X account post, and which
   figure is the DM cap?
 
-Expected: Post video 0.5 s to 20 minutes and 512 MB; Premium or verified 6
-  hours and 16 GB; 140 seconds is the DM video cap (10 minutes Premium).
+Expected: In the free app 140 s and 512 MB (also the DM cap); by API 0.5 s
+  to 20 minutes and 512 MB; Premium or verified by API 6 hours and 16 GB.
 
 File: organic/x.md
 

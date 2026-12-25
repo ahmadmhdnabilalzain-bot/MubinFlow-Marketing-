@@ -21,7 +21,7 @@ import {
 } from "../../packages/host-prod/src/study-record";
 import { noPicture } from "./no-picture";
 import type { World } from "./world";
-import { withPositioning } from
+import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
@@ -65,7 +65,8 @@ export async function briefByChat(w: World, client: string,
     { say: "Photos, music or a voice?", sector: SECTOR },
     { say: "Anything else I should know?", social: {
       material: ["shop photos"], music: "calm", voiceover: { voice:
-        "female", language: "Arabic", dialect: "Emirati" } } },
+        "female", language: "Arabic", dialect:
+        "Modern Standard Arabic" } } },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
       floor: FLOOR, brief: [{ heading: "The business",
         text: "A home bakery in Dubai." }], deliverables: LIST,
@@ -75,15 +76,15 @@ export async function briefByChat(w: World, client: string,
       sector: SECTOR, ready: true, social: { nothingElse: true } }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => withPositioning(
-      turns[Math.min(n++, turns.length - 1)] as never, {}, false),
+    agent: async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never),
     reviewer: async () => ({ enough: true, gaps: [] }),
     social: socialChatPort(rec) });
   const ref = `${client}/organic-social`;
   const st = await chat.start({ client, order, service: "organic-social" });
   const said = [];
-  for (const w2 of ["We bake cakes.", "Our own photos, calm music, an "
-    + "Emirati woman's voice. I like @flourandfig.", "Nothing else."]) {
+  for (const w2 of ["We bake cakes.", "Our own photos, calm music, a "
+    + "woman's voice in Arabic. I like @flourandfig.", "Nothing else."]) {
     said.push(await chat.reply(ref, w2));
   }
   return { st, said, answers: (await readSocialForm(rec, client, order))
@@ -127,7 +128,7 @@ export async function useBookBrief(w: World) {
   // no picture model in a journey: its stand-ins are files (4sm)
   w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(w.db,
-    w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
+    w.h.time.iso), model: "claude-sonnet-5-6", base: `${w.ordersDir}/social`,
   jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
     .ports;
 }

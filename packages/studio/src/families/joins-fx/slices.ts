@@ -73,7 +73,7 @@ export const slices = defineJoin<Props>({
       + 'turn, one from each side, like blinds: a quick, graphic '
       + 'change that suits a list, a menu, a set of units or a run of '
       + 'products. Hard edges, no blur.',
-    notFor: 'A soft or luxury feel (use dissolve or liquid), or text '
+    notFor: 'A soft or luxury feel (use dissolve), or text '
       + 'over the bars; hold text off screen through the window.',
     example: { at: 90, frames: 14, props: { bars: 8, axis: 'rows',
       stagger: 0.4, reading: 'ltr', ease: 'standard' } },

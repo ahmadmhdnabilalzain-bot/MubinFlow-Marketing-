@@ -2,7 +2,7 @@
 
 Trigger: a site has list pages, Arabic URLs, heavy images or fonts,
 a CDN, or a redesign; or a crawl shows URL and markup faults.
-Inputs: a crawl export, Search Console access, template list, hosting
+Inputs: a crawl export, a Search Console export if sent, template list, hosting
 and CDN facts. Outputs: a technical brief with URL rules, image and font
 recipes, parity findings, header rules and a test list.
 
@@ -13,7 +13,7 @@ Verified: 2026-12-14.
 1. Crawl with the [reference settings](screaming-frog-reference.md):
    desktop and smartphone, raw and, if needed, rendered. Done when both
    exports are saved.
-2. URLs: run `scripts/check-url-design.mjs` on the export; apply
+2. URLs: the gate runs `scripts/check-url-design.mjs` on the export; apply
    [pagination](pagination-and-urls.md) and
    [Arabic URL](arabic-url-design.md) rules. Done when each finding has
    a fix.

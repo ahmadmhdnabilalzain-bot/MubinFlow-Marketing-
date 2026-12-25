@@ -136,7 +136,7 @@ days.
   proof; role: proof; feeling: confidence. Minimum: a static of the bag
   label and a six-second pour.
 - **Route B, "The first three minutes"**: a morning ritual in close
-  sound. Role: tool; feeling: relief; needs a shoot.
+  sound. Role: tool; feeling: relief; needs footage the client films.
 - **Route C, "Ask Omar"**: the roaster answers customers' questions on
   camera. Role: witness; feeling: belonging; costs almost nothing.
 - Cliché caught: "beans on a map" for the origin story. Specified into
@@ -151,9 +151,8 @@ days.
   and a brief with one clear tension. Near alternative, one route
   defended: fits a small budget or a mandated idea; why not otherwise:
   the client has nothing to compare and tests the idea on taste.
-- Five or more routes: fits a naming or a platform search with a
-  panel. Why not for a campaign: the client cannot compare more than
-  three [judgment].
+- Five or more routes: fits a platform search with a panel. Why not for a
+  campaign: the client cannot compare more than three [judgment].
 - A route chosen by the kill test: pick the one whose cheapest kill
   test can be run before the quote; if two tie, pick the one whose
   minimum still carries the device (section 4).

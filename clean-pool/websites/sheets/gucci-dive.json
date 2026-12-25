@@ -1,0 +1,119 @@
+{
+ "site": "gucci-dive",
+ "sheets": [
+  {
+   "name": "stills",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "s2.jpg"
+    },
+    {
+     "video": "s3.jpg"
+    },
+    {
+     "video": "s1.jpg"
+    }
+   ]
+  },
+  {
+   "name": "visit",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "select.mp4",
+     "t": 0
+    },
+    {
+     "video": "select.mp4",
+     "t": 1.5
+    },
+    {
+     "video": "select.mp4",
+     "t": 2.75
+    },
+    {
+     "video": "game.mp4",
+     "t": 0.5
+    },
+    {
+     "video": "game.mp4",
+     "t": 2
+    },
+    {
+     "video": "game.mp4",
+     "t": 4
+    },
+    {
+     "video": "game.mp4",
+     "t": 5
+    },
+    {
+     "video": "game.mp4",
+     "t": 6
+    },
+    {
+     "video": "game.mp4",
+     "t": 6.5
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "select.mp4",
+     "t": 0.5
+    },
+    {
+     "video": "select.mp4",
+     "t": 0.8
+    },
+    {
+     "video": "select.mp4",
+     "t": 0.9
+    },
+    {
+     "video": "select.mp4",
+     "t": 1.0
+    },
+    {
+     "video": "select.mp4",
+     "t": 1.1
+    },
+    {
+     "video": "select.mp4",
+     "t": 1.4
+    },
+    {
+     "video": "game.mp4",
+     "t": 3.3
+    },
+    {
+     "video": "game.mp4",
+     "t": 3.5
+    },
+    {
+     "video": "game.mp4",
+     "t": 3.8
+    },
+    {
+     "video": "game.mp4",
+     "t": 4.0
+    },
+    {
+     "video": "game.mp4",
+     "t": 4.2
+    },
+    {
+     "video": "game.mp4",
+     "t": 4.4
+    }
+   ]
+  }
+ ]
+}

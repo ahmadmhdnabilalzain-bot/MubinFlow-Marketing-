@@ -98,6 +98,7 @@ export function withApprovals(dossier, taken, now) {
     if (have.get(piece.id) === piece.say.trim()) continue;
     const product = marketingDossierProduct(dossier, undefined, about);
     d = marketingDossierApproved(d ?? dossier, { ...piece,
+      seat: 'account-manager',
       say: piece.say.trim() || piece.id, at: at ?? now,
       ...(product ? { product } : {}) });
   }

@@ -82,7 +82,7 @@ another; the option value a third. In practice:
 ```sh
 cat > graph.txt <<'G'
 [0:v]scale=640:360,
- fps=12,
+ fps=30,
  format=yuv420p[v]
 G
 ffmpeg -i in.mp4 -filter_complex_script graph.txt -map "[v]" -t 2 \

@@ -55,8 +55,10 @@ the general light recipes in three-d-lighting-camera.md.
   time-of-day animation; an HDRI only to match a plate or to give
   chosen reflections. [judgment]
 - Poly Haven assets, HDRIs among them, are CC0: any purpose,
-  including commercial work [S417]. Poly Haven is the default
-  source. Record each file name in the job note even though CC0
+  including commercial work [S417]. They are recorded here as facts only. We
+  build the sky and lamps
+  ourselves and use no downloaded HDRI. Record each file name in the job note
+  even though CC0
   asks for no credit.
 - **Trap**: an HDRI of a European overcast sky over a Gulf skyline.
   The dust, the white-blue horizon and the sun angle belong to the
@@ -103,7 +105,7 @@ the general light recipes in three-d-lighting-camera.md.
 - Sun elevation below the horizon (the script uses minus 8 degrees)
   and the sky strength lowered to about 0.6 gives a blue-hour sky
   [S40]. Stars are not part of the sky node; use a procedural noise
-  threshold or a night HDRI from Poly Haven [S417]. [judgment]
+  threshold [S417]. [judgment]
 - **Windows**: emissive materials, with Emission Strength above zero,
   on a share of windows chosen by hash of the floor and column
   (building file) [S40]. Colour mix: warm (about 3000 K) in 80 per

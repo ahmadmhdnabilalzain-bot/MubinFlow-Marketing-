@@ -26,6 +26,9 @@
 - Finish: the cookie note is headed "Quiet, please." and says in one sentence
   what is measured, with "only essential" beside "accept".
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## The idea
 
 Tennis for people with jobs: unhurried, grown-up, local.
@@ -56,8 +59,9 @@ and a gallery.
 
 - Write the headline to the exact member you want.
 - Use outline type to soften the end of a line.
-- Film real customers, at their real pace.
-- Carry the brand voice into small print: consent notes, loaders, errors.
+- Use the client's own footage of real customers, at their real pace; we
+  sell no shoots or talent.
+- Carry the brand voice into small print: consent notes and errors.
 - Keep one booking action fixed in the header.
 
 ## Suits and does not suit

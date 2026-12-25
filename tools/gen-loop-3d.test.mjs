@@ -17,7 +17,10 @@ function seams(log) {
   };
 }
 
-test("picture, review on Opus, adjusted plan, final picture and mesh",
+// turned (24 December): no draft is bought; one picture and one mesh
+const views = async () => [{ name: "f1.png", bytes: Buffer.from("v") }];
+
+test("sheet, review on Opus, adjusted, then one picture and mesh",
   async () => {
     const log = [];
     const asked = [];
@@ -26,14 +29,14 @@ test("picture, review on Opus, adjusted plan, final picture and mesh",
       c.carried).matchAll(/## segment (\S+)/g)].map((m) => ({
         id: m[1] })) });
     const r = await makeModel3d("a baby cot", "J-3d:1", {
-    service: "website", ...seams(log),
+    service: "website", ...seams(log), views,
       ask, config: config(false), premake: openGate() });
     assert.equal(r.held, false);
     assert.equal(r.record.status, "final");
     assert.deepEqual(asked.map((c) => c.step), ["draft", "review",
-      "adjust"]);
-    assert.equal(log.filter((x) => x.startsWith("call:nano")).length, 2);
-    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 2);
+      "adjust", "review"]);
+    assert.equal(log.filter((x) => x.startsWith("call:nano")).length, 1);
+    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 1);
     const where = { client: "c", jobNumber: "J", path: "assets/cot.glb",
       at: "2026-12-20T10:00:00.000Z" };
     const rec = assetRecordOf({ content: r.content, record: r.record },
@@ -42,23 +45,24 @@ test("picture, review on Opus, adjusted plan, final picture and mesh",
     assert.equal(rec.route, "fal");
   });
 
-test("held (4ts): the draft picture is made, no model is final",
+test("held (4ts): nothing is bought, no model is final",
   async () => {
     const log = [];
     const r = await makeModel3d("a baby cot", "J-3d:2", {
-    service: "website", ...seams(log),
+    service: "website", ...seams(log), views,
       ask: async (c) => fakeModel()({ ...c, segments: [] }),
       config: config(true), premake: openGate() });
     assert.equal(r.held, true);
     assert.equal(r.content, null);
-    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 1);
+    assert.deepEqual(log, []);
   });
 
 test("the pre-make pause refuses before any render call", async () => {
   const log = [];
   await assert.rejects(() => makeModel3d("a baby cot", "J-3d:3", {
     service: "website",
-    ...seams(log), ask: async (c) => fakeModel()({ ...c, segments: [] }),
+    ...seams(log), views,
+    ask: async (c) => fakeModel()({ ...c, segments: [] }),
     config: config(false),
     premake: { ...openGate(), visualMaking: { paused: true } } }),
   /paused/);

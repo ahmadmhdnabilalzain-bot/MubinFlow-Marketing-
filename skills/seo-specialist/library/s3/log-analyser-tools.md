@@ -7,6 +7,9 @@ what to measure; this file says what each tool can and cannot do.
 
 Verified: 2026-12-14.
 
+You have no shell and no logs: the client's developer runs the tool from
+your written spec, and you read the output.
+
 Decision rule: pick the lightest tool that answers the question,
 anonymise addresses before storing, and never report crawler counts
 from a tool that reads only the user-agent text without a bot check.

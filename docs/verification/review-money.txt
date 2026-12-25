@@ -1,0 +1,20 @@
+Live scenarios with stand-ins, 2026-12-24. No paid call.
+
+1. The real spend gate refuses a send; the vendor is a stand-in.
+ask 1 elevenlabs: nothing was sent (usage refused: job INT-scenario: a render 
+carries the id of the plan call that produced its prompt; none was given 
+(4tz)) | charge unknown: false | vendor calls: 0
+ask 2 elevenlabs: nothing was sent (usage refused: job INT-scenario: a render 
+carries the id of the plan call that produced its prompt; none was given 
+(4tz)) | charge unknown: false | vendor calls: 0
+ask 3 elevenlabs: nothing was sent (usage refused: job INT-scenario: a render 
+carries the id of the plan call that produced its prompt; none was given 
+(4tz)) | charge unknown: false | vendor calls: 0
+sends counted: 0
+
+2. Six processes ask for 300 things at once, two sends each.
+# pass 1
+# fail 0
+
+3. A payment arrives while a step holds the order (real host).
+Tests  1 passed (1)

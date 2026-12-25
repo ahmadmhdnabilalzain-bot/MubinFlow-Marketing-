@@ -32,7 +32,7 @@ search sources below.
    figurative marks and classes. WIPO's Global Brand Database holds
    international marks and takes part-national registers; it advises
    a search of national registers too, since it does not cover them
-   all [S47]. Add: the national register of each market of use;
+   all [S47]. Add: the UAE national register;
    a reverse-image search of the piece (and of each distinctive
    generated picture); a search of app stores, map listings and
    social handles in the category; for copy, the exact phrase in
@@ -90,7 +90,7 @@ Worked: [Hayat Bakeries, three routes](../examples/hayat-routes-review.md).
 ## Failure modes
 - "Looks like X" as the whole finding.
 - A search by image only, missing the word mark.
-- Searching one register for a mark that will run in twelve markets.
+- Searching only the international database, not the UAE register.
 - Reading "no results" as "clear".
 
 ## Effort

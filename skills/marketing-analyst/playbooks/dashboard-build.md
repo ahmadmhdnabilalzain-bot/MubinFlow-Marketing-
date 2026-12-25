@@ -128,7 +128,7 @@ one.
 - A rate computed per row and then averaged; compute it from summed
   numerators and denominators ([analysis traps](
   ../frameworks/analysis-traps.md)).
-- Reading a 12-hour refresh as real time in a morning client call.
+- Reading a 12-hour refresh as real time in a morning client note.
 - A report shared with edit rights, so a client's colleague changes a
   metric definition.
 

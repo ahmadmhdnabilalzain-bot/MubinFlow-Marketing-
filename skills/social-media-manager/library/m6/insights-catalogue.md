@@ -33,7 +33,7 @@ agent to open the panel and copy the definition on the day. [judgment]
 - **LinkedIn Page**: content, followers, visitors, page appearances,
   competitors, employer brand and newsletter views for every admin
   role; audience segments, leader and engager insights need a paid
-  Page plan (the managing-director agent approves the spend) [S10502].
+  Page plan, which is a new paid plan and needs the owner [S10502].
 - **YouTube**: the retention report shows intro (share still watching
   at 30 seconds), top moments, spikes and dips; it needs a video of at
   least 60 seconds with at least 100 views [S10501]. Spikes mean

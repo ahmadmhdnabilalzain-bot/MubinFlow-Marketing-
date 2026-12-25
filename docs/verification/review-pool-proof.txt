@@ -1,0 +1,38 @@
+Review of the pool-use proof (w-pool-proof), 2026-12-24.
+
+Fixed here, each with a test in tools/review-pool-proof.test.mjs:
+1. A file whose text is not sent was filed as carried in part.
+2. A claimed rule could match inside other words or figures.
+3. Words written for one order counted for a file that reached another;
+   an order's internal calls now belong to that order.
+4. The report printed a stray "NaN" line.
+
+Live run: node --import tsx tools/pool-proof.mjs --write on the stored
+jobs. Result: docs/verification/w-pool-proof.md. Proved: 3 agents,
+unchanged; one evidence line of the creative director no longer counts.
+External packs: each seat's files were asked for by their own title.
+Carried at the door: graphic designer 25 of 30, social media manager 26
+of 30, web developer 22 of 22.
+
+Tests (pool, worked-from, usage, door, answer, seen):
+# tests 441
+# pass 440
+# fail 1
+The one failure is a clash between tests run side by side: its file
+(pool-audit-door) passes 5 of 5 on its own.
+
+Second round, on the lead's rulings:
+- A claim is listed, and never makes an agent proved.
+- A claim on a part-sent file is checked against what the call carried.
+- "Served" counts only files with a road to the door, a guide included.
+
+The four files a seat held and the measure called unreachable:
+- design-foundations/interface/navigation-cards-tables.md: the map gave
+  it no service; it now has every service, as its pack does.
+- social-media-manager/playbooks/platform-instagram.md: the map gave it no
+  service; it now has social content.
+- zernio/scheduling-and-queues.md: the map gave it no service; it now has
+  social content.
+- social-media-manager/playbooks/social-commerce-and-dm-funnels.md: a
+  document step already opens it as a guide; the measure ignored guides.
+Proved after these mends: 3 agents (w-pool-proof.md).

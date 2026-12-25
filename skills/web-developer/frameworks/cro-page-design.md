@@ -43,7 +43,8 @@ not the company's message. [judgment]
 
 ## Numbers and rules of thumb
 
-- Form fields: lead form 3 to 6; checkout under about 12 (the average
+- Form fields: lead form 3 to 5 (more only where each answer changes
+  the next step); checkout under about 12 (the average
   is 11.3). [S191][judgment]
 - Button: at least 44 px tall on phones [judgment]; contrast 3:1 or
   better against the page [S10].
@@ -79,7 +80,8 @@ One block per module: job, must contain, fails when. Content is the
 client's; no invented proof in any module. [judgment]
 
 - **Value proposition**: job, say who it is for and what they get.
-  Holds a 2 to 4 word headline, one sub-line, the action. Fails when it
+  Holds a headline aimed at 2 to 4 words (client-approved words stand),
+  one sub-line, the action. Fails when it
   names the company, or two promises compete.
 - **Trust**: job, remove the first doubt. Holds licence line, years,
   named people, supplied logos only with permission. Fails with a logo
@@ -118,11 +120,12 @@ client's; no invented proof in any module. [judgment]
 - **FAQ**: job, answer doubts before they become a call. Real
   questions from enquiries in `details` and `summary`, answers of two
   or three lines, a link on. [S45401] Fails with questions we made up.
-- **Lead CTA**: job, take the enquiry. One form, 3 to 6 fields, a
+- **Lead CTA**: job, take the enquiry. One form, 3 to 5 fields, a
   result-worded button, reply time, privacy line. Fails with two forms
   or a vague "Contact us".
 - **Newsletter**: job, keep the visitor. Says what, how often, how to
-  leave; consent box unticked. Fails when it is the only action.
+  leave; consent box unticked. The client sends; we sell no email
+  campaigns. Fails when it is the only action.
 - **Contact**: job, make reaching the client easy. Only channels the
   client answers (WhatsApp, phone, form, map). Fails with a fake pin
   or an unwatched address.
@@ -207,7 +210,8 @@ and say what is cut to fit. State no price (4qq). [judgment]
   form, WhatsApp link).
 - Tags and consent: 3 h (banner, pixel on consent, one event per
   action, debug proof).
-- QA: 3 h (eight widths, throttled phone, form to CRM).
+- QA: 3 h (every width of the list: 320, 390, 768, 1024, 1440, 1920 px and a
+  phone held sideways, throttled phone, form to CRM).
 - Hand-over: 2 h (restore point, notes, client release).
 - Total: 20 h.
 
@@ -216,7 +220,8 @@ no stock hunt, two revision rounds in the 2 h of hand-over. Options
 when the client asks for more:
 - Arabic twin: about +20 % (4 h): trade for a smaller QA pass, or
   state the gap in writing. Never ship a machine translation.
-- Custom animation: not in 20 h; offer a static hero.
+- Custom animation: not in 20 h; offer a short film or a 3D-made still
+  set for the hero (5bb).
 - Second landing page for another offer: a new order.
 - Extra fields or a booking calendar: swap with the Arabic twin.
 The client decides; write the choice and the hours in the build.

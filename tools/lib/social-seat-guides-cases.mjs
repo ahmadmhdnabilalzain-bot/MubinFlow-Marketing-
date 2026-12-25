@@ -22,13 +22,15 @@ import { judgeWishes } from './wish-checks.mjs';
 import { screenSeer } from './social-monitors.mjs';
 import { drafter } from './social-buyer-profile.mjs';
 import { seatsOf } from './social-film-seats.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-guides-'));
 process.env.MF_JOBS_ROOT = root;
 process.env.MF_GAPS_DIR = path.join(root, 'gaps');
 // stubbed calls are no spend: never the repository's ledger
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
-const MODEL = 'claude-sonnet-5-6';
+const MODEL = SONNET;
 const ORDER = 'o-seats';
 const JOB = 'INT-social-seats';
 const sent = [];
@@ -39,14 +41,19 @@ useSpawn((_cmd, args) => {
   p.stdout = new EventEmitter();
   p.stderr = new EventEmitter();
   const alias = args[args.indexOf('--model') + 1];
+  // the stable guides ride in the cached system text (call cost): the
+  // model receives that and the message
+  const file = args.indexOf('--system-prompt-file');
+  const system = file >= 0 ? fs.readFileSync(args[file + 1], 'utf8')
+    : args[args.indexOf('--system-prompt') + 1];
   p.stdin = { end: (line) => {
-    sent.push(JSON.parse(line).message.content.filter((b) => b.text)
-      .map((b) => b.text).join('\n'));
+    sent.push([system, ...JSON.parse(line).message.content
+      .filter((b) => b.text).map((b) => b.text)].join('\n'));
     queueMicrotask(() => {
       p.stdout.emit('data', `${JSON.stringify({ type: 'result',
         result: '[]', session_id: 's', total_cost_usd: 0,
         usage: { input_tokens: 1, output_tokens: 1 },
-        modelUsage: { [`claude-${alias}-5-6`]: {} } })}\n`);
+        modelUsage: { [alias]: {} } })}\n`);
       p.emit('close', 0);
     });
   } };
@@ -55,14 +62,13 @@ useSpawn((_cmd, args) => {
 
 const runner = await import('../../packages/runner/src/index.ts');
 const session = { run: async (r) => {
-  sent.push(r.first);
+  sent.push(`${r.system}\n${r.first}`);
   return { state: 'done', reason: 'finished', costMicros: 0, turns: 1,
     usage: { inputTokens: 1, outputTokens: 1 } };
 } };
 const agents = byPieceAgents(runner.runnerSocialAgents({ root:
-  path.resolve(import.meta.dirname, '../..'), model: MODEL,
-  session: runner.doorSession(session, { model: MODEL,
-    estimateUsd: 0.1 }),
+  path.resolve(import.meta.dirname, '../..'),
+  session: runner.doorSession(session, { estimateUsd: 0.1 }),
   limits: { maxTurns: 2, maxSeconds: 30, maxCostMicros: 100000 } }));
 
 const brief = { business: 'Qamar Test Bakery', sector: 'bakery',

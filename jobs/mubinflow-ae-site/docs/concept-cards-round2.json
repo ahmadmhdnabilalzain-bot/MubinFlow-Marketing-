@@ -1,0 +1,225 @@
+{
+  "mode": "paid",
+  "rounds": 1,
+  "seats": [
+    {
+      "lens": "product-led",
+      "model": "claude-opus-5-6",
+      "costUsd": 2.139784,
+      "round": 1,
+      "cards": 4
+    },
+    {
+      "lens": "sector-led",
+      "model": "claude-sonnet-5-6",
+      "costUsd": 1.114814,
+      "round": 1,
+      "cards": 4
+    },
+    {
+      "lens": "brand-led",
+      "model": "claude-sonnet-5-6",
+      "costUsd": 1.0818180000000002,
+      "round": 1,
+      "cards": 4
+    }
+  ],
+  "drafted": 12,
+  "gateDropped": [
+    {
+      "id": "card-p-1",
+      "faults": [
+        "concept card-p-1: a note rests on one product's feature (MubinFlow - Insurance Brokers) without naming it: \"The real broker renewals screen fills the right two thirds, so close that one client's row reads as large as a shop sign\" (4xr)"
+      ]
+    },
+    {
+      "id": "card-p-2",
+      "faults": [
+        "card card-p-2: lead types \"Insurance Brokers\"; write the slot instead ({product:N}, {status:N}, {action:primary}) (4yg)"
+      ]
+    },
+    {
+      "id": "card-p-3",
+      "faults": [
+        "card card-p-3: motion types \"Live\"; write the slot instead ({product:N}, {status:N}, {action:primary}) (4yg)"
+      ]
+    },
+    {
+      "id": "card-s-1",
+      "faults": [
+        "concept card-s-1: a feature of MubinFlow - Marketing is claimed for the family: \"MubinFlow builds business software sector by sector, so brokers, campaign teams and developers each work in a system mad\"; say it of Marketing by name (4xr)"
+      ]
+    },
+    {
+      "id": "card-b-4",
+      "faults": [
+        "concept card-b-4: the headline and idea name only one product (MubinFlow - Marketing) and speak for no family; a statement is the angle of a concept, never its scope (4xr)"
+      ]
+    }
+  ],
+  "readerDropped": [],
+  "costUsd": 5.3772,
+  "sheetBytes": 6847,
+  "status": "ready",
+  "reasons": [],
+  "kept": [
+    {
+      "id": "card-s-2",
+      "lens": "sector-led",
+      "planCallId": "62c73cfb-2220-4fda-9151-b69aac783fa4",
+      "total": 23,
+      "scores": {
+        "reads": 5,
+        "hero": 5,
+        "whole": 5,
+        "differs": 4,
+        "builds": 4,
+        "why": "Real broker and marketing screens stand at full size beside a building on its drawings, under a headline that names the offer. The gallery setting is familiar, and the headline is the same as F's."
+      },
+      "filled": {
+        "id": "card-s-2",
+        "lens": "sector-led",
+        "idea": "The working gallery: the real product at full size, walked like an exhibition",
+        "firstScreen": "Ink wordmark top left. A daylight gallery with depth: a large standing screen carries the real broker home (MubinFlow - Insurance Brokers), a tablet beside it carries the real marketing approvals screen (MubinFlow - Marketing), and a drafting table holds a scale building on its drawings (MubinFlow - Projects). Names are set beneath each exhibit, with Start Marketing and Book a demo below the headline.",
+        "headline": "Complete business systems built for the work you do.",
+        "lead": "See the screens brokers and campaign teams work in, and follow a building from drawing to handover on one shared record.",
+        "look": "Pale stone, smoked glass edges, long soft shadows. Headline #10151C on #F4F6F8, lead #434C59 on #F4F6F8, exhibit notes #5B6471 on #F4F6F8, second action #F4F6F8 on #10151C, primary action #10151C on #F7C948. Inter Display, Inter, IBM Plex Sans Arabic.",
+        "motion": "A rendered camera walk, paced by scroll. At each exhibit the screen comes forward and turns to its next real screen, while the building gains a floor. Drag to look closer. Phones walk the gallery upright.",
+        "sectorPattern": "proof-wall: real screens come first as evidence, staged as objects the visitor can walk up to."
+      }
+    },
+    {
+      "id": "card-b-1",
+      "lens": "brand-led",
+      "planCallId": "38ab4ce0-6aa3-4566-b326-7852dafe3996",
+      "total": 22,
+      "scores": {
+        "reads": 4,
+        "hero": 4,
+        "whole": 5,
+        "differs": 4,
+        "builds": 5,
+        "why": "The family shows at once on one hinged object, and the yellow dash is truly MubinFlow's own. Projects gets only an embossed plan, and the headline is the same as B's."
+      },
+      "filled": {
+        "id": "card-b-1",
+        "lens": "brand-led",
+        "idea": "The dash that opens: one MubinFlow mark, three complete systems, carried by a hinged three-leaf display object.",
+        "firstScreen": "Centre: a dark machined-metal folio, rendered in advance from a real model, with its three leaves open. One carries the real broker home screen for MubinFlow - Insurance Brokers, one the real marketing dashboard for MubinFlow - Marketing, and one an embossed site plan for MubinFlow - Projects. The paper wordmark sits above, with Start Marketing and Book a demo under the lead.",
+        "headline": "Complete business systems built for the work you do.",
+        "lead": "One family for insurance brokerages, marketing teams, and developers with their consultants. Each system covers the work of its sector, in English and Arabic.",
+        "look": "Headline #F4F6F8 on #10151C; lead #AEB7C4 on #10151C; primary button #10151C on #F7C948. Wide grotesque with a matched Arabic face. Brushed dark metal, one soft key light from the upper side.",
+        "motion": "Scroll turns the folio leaf by leaf. A yellow dash draws out from the wordmark, the product name settles after it, and that leaf comes forward to fill the view. Phone: swipe turns the leaves. Reduced motion holds the open folio.",
+        "sectorPattern": "suite-first: the shared mark and the three leaves show the whole family at once, before any single feature."
+      }
+    },
+    {
+      "id": "card-p-4",
+      "lens": "product-led",
+      "planCallId": "5ba8f1c1-909c-4936-b932-600aecb6f134",
+      "total": 21,
+      "scores": {
+        "reads": 4,
+        "hero": 4,
+        "whole": 5,
+        "differs": 4,
+        "builds": 4,
+        "why": "One sun crossing real screens gives a clear thread and a strong arc. Seen from above, the screens may read small, 'one system' blurs three products, and no phone cut is given."
+      },
+      "filled": {
+        "id": "card-p-4",
+        "lens": "product-led",
+        "idea": "A Day's Work: the real screens are lit by the hours of one working day, from first renewal to evening report.",
+        "firstScreen": "A long dark desk seen from directly above, crossed by low morning sun. Broker renewals lies nearest the light at the left, labelled MubinFlow - Insurance Brokers. The marketing order timeline lies at the centre, labelled MubinFlow - Marketing, with marketing results on a phone beside it. A building model on unrolled drawings stands at the right, labelled MubinFlow - Projects, its shadow reaching across the sheets. The headline sits in the open upper left, with Start Marketing and Book a demo under it.",
+        "headline": "The whole working day, in one system",
+        "lead": "From the first renewal to the last site record, MubinFlow runs the work of your sector: insurance broking, marketing, or building projects through to handover.",
+        "look": "Headline #F4F6F8 on #232B36, lead #AEB7C4 on #232B36, product labels #F4F6F8 on #10151C, main button #10151C on #F7C948. Hanken Grotesk in a confident medium weight, with IBM Plex Sans Arabic. Smoked oak, matt paper and satin-coated screen prints, with long soft shadows and visible grain.",
+        "motion": "Scroll moves the sun. Shadows swing across the desk while the light rests on each product in turn, and that screen rises to reading height as its hour arrives. By evening all three are lit together. It is one sequence rendered in advance and it follows the hand both ways.",
+        "sectorPattern": "proof-wall: real screens lie in plain view from the first second, shown as made, so the evidence arrives before any claim."
+      }
+    },
+    {
+      "id": "card-b-2",
+      "lens": "brand-led",
+      "planCallId": "38ab4ce0-6aa3-4566-b326-7852dafe3996",
+      "total": 21,
+      "scores": {
+        "reads": 4,
+        "hero": 4,
+        "whole": 5,
+        "differs": 3,
+        "builds": 5,
+        "why": "Three workplaces on one table name the sectors at once, with an upright phone cut and a right-to-left Arabic camera move. The desk still life is close to C, and the screens share the view with props."
+      },
+      "filled": {
+        "id": "card-b-2",
+        "lens": "brand-led",
+        "idea": "One long table at dusk: the camera travels from a broker's desk to a marketing studio to a site office, never leaving the same surface.",
+        "firstScreen": "A film still of one continuous dark table holding three settings. A laptop with the real broker renewals screen marks MubinFlow - Insurance Brokers, a tablet with the real content calendar marks MubinFlow - Marketing, and rolled drawings beside a white massing model mark MubinFlow - Projects. The headline sits in calm shadow above, with Start Marketing and Book a demo beside it.",
+        "headline": "A complete system for the sector you run.",
+        "lead": "Brokerages, marketing teams, developers and consultants each get a system shaped around their own working day, from the first record to the final report.",
+        "look": "Headline #F4F6F8 on #232B36; sector names #F7C948 on #232B36; lead #AEB7C4 on #232B36; primary button #10151C on #F7C948. Tall editorial grotesque. Warm low light on stone, paper and glass.",
+        "motion": "One sideways camera move, tied to scroll, glides along the table. At each setting the light rises on its objects and its name and action arrive. The Arabic page travels right to left. Phone uses an upright cut of each setting.",
+        "sectorPattern": "industry-led: each sector is seen as its own working place and named before any feature."
+      }
+    },
+    {
+      "id": "card-s-3",
+      "lens": "sector-led",
+      "planCallId": "62c73cfb-2220-4fda-9151-b69aac783fa4",
+      "total": 19,
+      "scores": {
+        "reads": 3,
+        "hero": 3,
+        "whole": 4,
+        "differs": 5,
+        "builds": 4,
+        "why": "The boldest entry and a real chooser, but the question alone does not say business software. Only one product shows its screen; the other two are words until pressed."
+      },
+      "filled": {
+        "id": "card-s-3",
+        "lens": "sector-led",
+        "idea": "Name your work: the page asks, and a whole world answers",
+        "firstScreen": "Paper wordmark top left. Three very large typeset answers, stacked: brokering cover (MubinFlow - Insurance Brokers), running campaigns (MubinFlow - Marketing), delivering buildings (MubinFlow - Projects). The first is already chosen, and behind it a large phone shows the real client claims screen. Start Marketing and Book a demo stay at the foot.",
+        "headline": "What work do you run?",
+        "lead": "Choose yours and MubinFlow shows the complete system made for it, with the screens, records and next step that belong to your sector.",
+        "look": "Type as architecture, one kept ground for each answer: #F4F6F8 on #10151C, then #F4F6F8 on #232B36, then #10151C on #AEB7C4. A thin yellow underline marks the choice. Primary action #10151C on #F7C948. Inter Display, Inter, IBM Plex Sans Arabic.",
+        "motion": "Pressing an answer opens its letters into a window onto a film made from real models: the phone turns through a claim, calendar sheets lift into a street poster, or drawings rise into a tower. Reduced motion swaps stills.",
+        "sectorPattern": "ai-front-door: the visitor states their work first and the page answers with the matching product."
+      }
+    },
+    {
+      "id": "card-s-4",
+      "lens": "sector-led",
+      "planCallId": "62c73cfb-2220-4fda-9151-b69aac783fa4",
+      "total": 19,
+      "scores": {
+        "reads": 3,
+        "hero": 3,
+        "whole": 5,
+        "differs": 5,
+        "builds": 3,
+        "why": "The parts locking shut show completeness well, but machined metal suggests engineering before software. Only one real screen is in view, and the engraved labels will be hard to read on a phone."
+      },
+      "filled": {
+        "id": "card-s-4",
+        "lens": "sector-led",
+        "idea": "Nothing left outside: every part of a sector locks into one solid",
+        "firstScreen": "Paper wordmark top left. Three machined solids stand large on a dark bench, the first opened: parts engraved leads, quotes, renewals and claims surround a phone with the real broker quotes screen (MubinFlow - Insurance Brokers). The second holds calendar, concepts and approvals (MubinFlow - Marketing); the third holds drawings, site, quality and money (MubinFlow - Projects). Start Marketing and Book a demo follow the lead.",
+        "headline": "Every part of your work, one system",
+        "lead": "Most business software sells separate modules. Each MubinFlow product is the complete system for one sector, covering what that business needs.",
+        "look": "Dark brushed metal with crisp bevels and one warm edge light. Headline #F4F6F8 on #10151C, lead #AEB7C4 on #10151C, engraved labels #F4F6F8 on #434C59, primary action #10151C on #F7C948. Inter Display, Inter, IBM Plex Sans Arabic.",
+        "motion": "Scroll draws one solid apart into its named parts, then locks it shut with a weighted settle before the next opens. Tap a part to bring forward its real screen where one is on file. Rendered in advance.",
+        "sectorPattern": "product-catalogue: each product is an object the visitor can open and compare, with its screen and action."
+      }
+    }
+  ],
+  "shown": [
+    "card-s-2",
+    "card-b-1",
+    "card-p-4",
+    "card-b-2",
+    "card-s-3"
+  ],
+  "spare": "card-s-4"
+}

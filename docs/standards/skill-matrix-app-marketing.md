@@ -21,8 +21,9 @@ Tools named here:
   halves of the Arabic check (4er).
 
 Release of spend, a public listing, sends to real people and tracking
-declarations is the client's yes. Nothing here claims compliance or
-store acceptance.
+declarations is the client's yes. Store listings are not a service we sell
+(4vi): the listing is advice the client publishes. Nothing here claims
+compliance or store acceptance.
 
 ## Summary of state
 

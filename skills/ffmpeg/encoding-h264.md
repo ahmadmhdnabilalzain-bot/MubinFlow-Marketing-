@@ -99,7 +99,7 @@ ffprobe -v error -select_streams v:0 -show_entries stream=profile,level \
 ```
 
 The probe prints `High,42`. Rule: 1080p at 30 fps fits level 4.1;
-1080p at 60 fps and 4K at 30 need 4.2 and 5.1 [judgment]. Set a
+1080p at 60 fps needs 4.2 [judgment]. Set a
 level only when a platform or a TV asks. Trap: a level too low for
 the CRF's peak rate makes x264 raise the CRF silently on that frame.
 

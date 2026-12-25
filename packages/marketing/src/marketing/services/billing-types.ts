@@ -52,6 +52,9 @@ export type MarketingBillingEnv = {
   /** The age at which a claim the provider knows nothing of is given
    * up; five minutes unless set. */
   claimMinutes?: number | undefined;
+  /** True only for dry runs and test orders: they may use a held
+   * price. Unset on a live host, where it is "price not set yet". */
+  dryOrders?: boolean | undefined;
   /** The service terms now in force: their version and wording hash. */
   serviceTerms?: (() => { version: string; wordingHash: string })
     | undefined;

@@ -15,6 +15,12 @@ exists, not that people sit together.
 
 ## Practice by practice
 
+The statuses and gaps below are as of 2026-12-11. Built since: the
+effort record, rounds-used meter, capacity view, daily hot list, the
+quarterly review in `account-plan`, the "changed without an order" rows
+in `ops-review`, and the meeting playbooks. Past the free round no
+further round is taken and no change order buys one.
+
 Format: practice (source), then our status.
 
 1. **Start-up meeting after the brief is approved** (S3, S13).
@@ -191,13 +197,11 @@ names the record, who runs it and how it is checked.
   signed `proposal`, a field) against rounds used (the host counts
   returns in the envelope ledger it already keeps).
 - Who: the host raises it as an alarm to the account manager, who
-  already answers alarms within a business day (`alarm_answer`); the
-  operations manager gives the evidence for the `change-order`.
+  already answers alarms within a business day (`alarm_answer`).
 - Cadence: on each return; at 80 per cent of rounds sold and at the
   limit.
 - Check: a test with a scope of two rounds: an alarm at the second
-  return and a refusal of unpriced work at the third; the alarm text
-  names the `change-order` route.
+  return and a refusal of the next maker task past the limit.
 
 ### 3. Meeting triggers and a retro due list
 

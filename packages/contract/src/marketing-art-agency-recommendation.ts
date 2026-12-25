@@ -27,7 +27,7 @@ export const MARKETING_ASSESSMENT_MAKERS = {
   search: "seo-specialist",
   paid: "ppc-specialist",
   conversion: "cro-specialist",
-  lifecycle: "crm-email-specialist",
+  lifecycle: "cro-specialist",
   website: "web-developer",
 } as const;
 export const MarketingDiscipline = z.enum(
@@ -95,12 +95,16 @@ const Piece = z.strictObject({
   reason: marketingProse(200),
 });
 
+/** A service's price, or the words for a price that is held (4ro). */
+export const MarketingServiceLinePrice =
+  z.union([Money, z.literal("price not set yet")]);
+
 // A service sold apart from content, with its own price for the period.
 const Service = z.strictObject({
   service: MarketingWorkService,
   workId: boundedText(1, 40, "id"),
   name: text(1, 80),
-  priceForPeriod: Money,
+  priceForPeriod: MarketingServiceLinePrice,
 });
 
 const Tier = z.strictObject({

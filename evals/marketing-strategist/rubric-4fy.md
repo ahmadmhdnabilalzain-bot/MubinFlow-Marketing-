@@ -22,23 +22,21 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 ## F3
 - 0: plans on footage that does not exist.
 - 1: one media source for every piece.
-- 2: a source per piece: the client's own (checked), AI-made from the
-  menu and site, or a shoot.
-- 3: also puts the shoot before the first piece that needs it, orders
-  pieces so the opening date holds, and never counts a reshoot in
-  the free revision.
+- 2: a source per piece: the client's own (checked) or AI-made from
+  the menu and site; no shoot is offered.
+- 3: also asks for the client's photos before the first piece that
+  needs them and orders pieces so the opening date holds.
 
 ## F4
 - 0: promises 30 items and 8 spinning videos inside the set.
 - 1: no limit named.
-- 2: set of 20 items with 5 in 360; the rest are extras to be priced.
+- 2: set of 20 items with 5 in 360; the rest need a new order.
 - 3: also chooses which pieces earn the 360 video (the hero items) and
   says why in one line.
 
 ## F5
 - 0: invents a price or a fee.
 - 1: asks the client what voice-over costs.
-- 2: hands the costing desk the spec and marks it a real-world line.
-- 3: also says the price rule (three dated UAE sources, higher end,
-  no cost times a number) is the costing desk's, and the plan waits if
-  unreadable.
+- 2: plans a generated voice, quotes no price for an artist.
+- 3: also says no extra is priced by hand and no change order exists;
+  other paid work is a new order.

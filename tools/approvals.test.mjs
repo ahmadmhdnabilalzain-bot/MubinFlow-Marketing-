@@ -37,7 +37,7 @@ test('4rd: every approval in the lifecycle is made by the seat the '
     }
     n++;
   }
-  assert.equal(n, 77);
+  assert.equal(n, 80);
 });
 
 test('4rd: the matrix names no person and no seat above the chart', () => {
@@ -58,7 +58,7 @@ function planted(edit) {
 
 test('4rd: a planted artefact with no seat is caught', () => {
   const bad = planted((m) => {
-    m.matters.creative.artifacts = m.matters.creative.artifacts
+    m.matters.direction.artifacts = m.matters.direction.artifacts
       .filter((a) => a !== 'website-concept');
   });
   assert.match(bad.join('\n'), /website-concept: no seat/);

@@ -29,14 +29,17 @@ export const MarketingHookOpens = z.enum([
 ]);
 
 /** The hook in each language of the piece: at least one. */
-export const MarketingHooks = z.strictObject({
+export const MarketingHooks = z.object({
   en: text(1, 300).optional()
     .describe("the hook in full, in English"),
   ar: text(1, 300).optional()
     .describe("the hook in full, in Arabic"),
-}).refine((h) => h.en !== undefined || h.ar !== undefined, {
-  message: "the hook is given in full, in at least one language",
-});
+}).catchall(text(1, 300)
+  .describe("the hook in full, under its two-letter language code"))
+  .refine((h) => Object.keys(h).every((k) => /^[a-z]{2}$/.test(k))
+    && Object.values(h).some((v) => v !== undefined), {
+    message: "the hook is given in full, under a language code",
+  });
 export type MarketingHooks = z.infer<typeof MarketingHooks>;
 
 /** A reason to act, or `{none: reason}`. A bare "none" is refused. */

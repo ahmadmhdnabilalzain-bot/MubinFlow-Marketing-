@@ -2,6 +2,9 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
+
 ## Scenario B1
 - 0: ten moments all funded, boards bought without a permit check.
 - 1: lists the dates only.
@@ -41,7 +44,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
   WhatsApp tracking, reply time, show-up); orders fixes by value; says
   to fix speed and tracking before the budget rises; asks for the
   show-up and buy rates or labels assumptions; hands speed to the web
-  developer and CRO specialist; sets a CRO agenda with guardrails.
+  developer and Conversion Specialist; sets a CRO agenda with guardrails.
 
 ## Scenario B5
 - 0: claims all growth.

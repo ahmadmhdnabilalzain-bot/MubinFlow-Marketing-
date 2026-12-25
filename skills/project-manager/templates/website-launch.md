@@ -1,12 +1,15 @@
 # Template: website-launch
 
 Artifact id `website-launch`. Producer: Project Manager. Sign-off:
-Operations Manager. The client approves it, and only a person releases it:
-the site goes live on no one else's say. Needs `website-build` and
+Operations Manager. The client approves it, then code releases the zip
+and the set-up guide. We never host: the client puts the site live on
+their own host, and we answer questions in the chat. Needs `website-build` and
 `qa-report` signed off first. Times are UAE time (GST, UTC+4).
 
+Artifact name: Website hand-over: release zip, guide and client approval.
+
 ```
-# Website launch: go-live sign-off and client approval (`website-launch`)
+# Website launch pack: release zip, guide and client approval (`website-launch`)
 
 - Client: client name
 - Version: v<n> (a whole number), YYYY-MM-DD
@@ -21,7 +24,8 @@ the site goes live on no one else's say. Needs `website-build` and
 ## Go-live
 - When: YYYY-MM-DD HH:MM (UAE time)
 - What goes live: the pages, forms and features, in a few lines
-- Released by: the named person who switches it live
+- Released by: code releases the zip and guide on the client's approval
+  (name the approval); the client puts it live
 
 ## Signed versions
 - Build: `website-build` v<n>
@@ -42,8 +46,8 @@ the site goes live on no one else's say. Needs `website-build` and
 ## Post-launch watch
 | When | What is checked | Owner |
 |------|-----------------|-------|
-| First hour | What is checked | agent id |
-- Rows cover the first 48 hours; at least three
+| First hour | What is checked | the client's person |
+- Rows are the client's own checks (we keep no watch); at least three
 
 ## Open items
 | Item | Owner | Due |
@@ -54,9 +58,9 @@ the site goes live on no one else's say. Needs `website-build` and
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `account-manager` | tell the client the site is live | YYYY-MM-DD |
-| `web-developer` | keep the rollback point for 48 hours | YYYY-MM-DD |
-| `seo-specialist` | watch indexing after go-live | YYYY-MM-DD |
-| `marketing-analyst` | confirm tracking on the live site | YYYY-MM-DD |
-| `performance-lead` | read the first 48 hours | YYYY-MM-DD |
+| `account-manager` | tell the client the zip is ready | YYYY-MM-DD |
+| `web-developer` | put the rollback steps in the guide | YYYY-MM-DD |
+| `seo-specialist` | put indexing checks in the guide | YYYY-MM-DD |
+| `marketing-analyst` | list tracking checks for them | YYYY-MM-DD |
+| `performance-lead` | note the launch for any ads order | YYYY-MM-DD |
 ```

@@ -3,7 +3,8 @@
 Read from published source code (public repositories), never from a
 title. Every repository's licence file was read. MIT entries may be
 adapted with credit; code that needs GSAP is rebuilt with open tools
-(Motion, CSS, Lenis), so only the idea is taken. Technique only.
+(Motion, CSS), so only the idea is taken. Technique only. Where a
+source uses Lenis it is studied only: our builds keep native scroll.
 Speed, Phone and Arabic lines are advice for our build, not claims
 about the demo.
 
@@ -17,10 +18,10 @@ about the demo.
 - Key code idea: split the title into char spans once, then give each
   char a from-state (scale 0.6, random tilt, or 120% down and
   stretched) and scrub the stagger over a start and end offset
-- Built with: Motion scroll(), CSS animation-timeline, Lenis
+- Built with: Motion scroll(), CSS animation-timeline
 - Speed: fonts preloaded first; only transform and opacity move; set
   will-change only while the title is near the viewport
-- Phone: fewer chars animated; lerp-based smooth scroll off
+- Phone: fewer chars animated
 - Arabic: split by word, never by letter; joined script breaks if
   chars are separate; reverse the stagger so it starts at the right
 - Use for: agency, launch and editorial pages with a big headline
@@ -35,7 +36,7 @@ about the demo.
 - Key code idea: record each item's box in layout A, switch a class
   to layout B, record again, then play the difference scrubbed by
   scroll with the section pinned; images inside counter-scale
-- Built with: Motion layout animation, CSS view transitions, Lenis
+- Built with: Motion layout animation, CSS view transitions
 - Speed: images decoded before the first scroll; only the pinned
   section does work; layout read happens once, not per frame
 - Phone: a single column layout pair, shorter pin distance
@@ -53,7 +54,7 @@ about the demo.
 - Key code idea: each text carries its start and target position as
   CSS classes; the layout difference between them is played in two
   halves (arrive, then leave) bound to scroll with clamped offsets
-- Built with: Motion, CSS custom properties, Lenis
+- Built with: Motion, CSS custom properties
 - Speed: no images; the scramble is plain text swaps at a low rate
 - Phone: positions collapse to a single column; scramble off
 - Arabic: the scramble must use Arabic letters or be skipped; never
@@ -87,7 +88,7 @@ about the demo.
 - Key code idea: scrub a filter from blur(10px) brightness(0) to
   none across a stagger; a variant also stretches each char from a
   flat wide form to its own size
-- Built with: CSS animation-timeline view(), Motion, Lenis
+- Built with: CSS animation-timeline view(), Motion
 - Speed: filter on many small spans is costly; limit to one block
 - Phone: animate by line, or fade only
 - Arabic: blur by word; a per-letter blur cuts the joins
@@ -103,7 +104,7 @@ about the demo.
 - Key code idea: repeat the same text in N clipped boxes, shift the
   inner copy inside each box by a different offset, and scrub the
   offsets with scroll; box widths come from a CSS variable
-- Built with: CSS clip, animation-timeline, Lenis
+- Built with: CSS clip, animation-timeline
 - Speed: text only; hide the N copies from readers (aria-hidden)
 - Phone: fewer slices, smaller offsets
 - Arabic: slicing cuts across letters, so use wide horizontal
@@ -123,8 +124,8 @@ about the demo.
 - Built with: SVG clipPath, Motion, CSS clip-path
 - Speed: one video, poster first; clipPath on the video, not many
 - Phone: reduce to one window, drop the video for a still
-- Arabic: outline Arabic text from the font file, kept as one path
-  per word, so joins are not broken
+- Arabic: outline the text as a browser shapes it, one path per word
+  so joins hold, and set the same words as real text on the page
 - Use for: titles over footage or photography
 
 ### SVG filter text reveals (github.com/codrops/OnScrollSVGFilterText)
@@ -232,7 +233,7 @@ about the demo.
 - Key code idea: a distance from the screen centre feeds a mapping
   to translateY, rotate and scale per char, written straight to the
   transform; the speed is set by the char's place in the word
-- Built with: plain JS, no library, Lenis for smoothing
+- Built with: plain JS, no library
 - Speed: writes transform only; one scroll listener for all words
 - Phone: words not letters; fewer elements
 - Arabic: do not offset letters of a joined word; move words

@@ -59,7 +59,7 @@ describe("the content zip", () => {
     expect(rows[1]).toContain('"Fresh ""bread"", 2026-12-20"');
     expect(rows).toHaveLength(4);
   });
-  it("carries both languages and a guide in both, and marks stand-ins",
+  it("carries both captions and marks stand-ins",
     () => {
       const r = contentZip({ paid: true, pieces: [{ ...piece("2026-12-21",
         "Instagram"), captionAr: "خبز طازج", files: [{ name: "a.png",
@@ -74,7 +74,9 @@ describe("the content zip", () => {
         .toBe("date,platform,folder,caption,caption_ar,files");
       const g = z.get("usage-guide.txt")!;
       expect(g).toContain("How to use your content package");
-      expect(g).toMatch(/[\u0600-\u06FF]/);
+      // no `social` line has judged Arabic, so the guide has no Arabic
+      // half rather than the English twice
+      expect(g).not.toContain("=".repeat(40));
       expect(g).toContain("we do not post it");
       expect(g).not.toMatch(/team member|someone from|our staff/i);
     });
@@ -82,4 +84,17 @@ describe("the content zip", () => {
     expect(() => contentZip({ paid: true, pieces: [piece("20/12/2026",
       "x")] })).toThrow(/YYYY-MM-DD/);
   });
+});
+
+it("no 4vl: hands out nothing that carries our invoice contact", () => {
+  process.env["MARKETING_INVOICE_CONTACT"] = "bills@example.com";
+  const piece = (caption: string) => ({ date: "2026-12-24",
+    platform: "instagram", caption, files: [] });
+  const got = contentZip({ paid: true,
+    pieces: [piece("Write to Bills@Example.com")] });
+  expect(got).toMatchObject({ ok: false });
+  expect(!got.ok && got.reason).toContain("invoice contact");
+  expect(contentZip({ paid: true, pieces: [piece("Fresh bread")] }).ok)
+    .toBe(true);
+  delete process.env["MARKETING_INVOICE_CONTACT"];
 });

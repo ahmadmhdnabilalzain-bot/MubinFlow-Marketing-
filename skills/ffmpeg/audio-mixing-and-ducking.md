@@ -3,10 +3,10 @@
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
 Read for: putting music under a voice, summing tracks, panning and
-channel work, and the FFmpeg form of the sound designer's gap and
+channel work, and the FFmpeg form of the film editor's gap and
 ducking numbers.
 
-The levels come from the sound designer's levels sheet and from
+The levels come from the film editor's levels sheet and from
 [mixing and loudness](../video-editing/mixing-and-loudness.md);
 this file is the commands and what each filter does.
 
@@ -55,11 +55,13 @@ release=400:makeup=1[ducked];\
 ffprobe -v error -show_entries stream=codec_name -of csv=p=0 duck.mp4
 ```
 
-The sound-designer pack's example uses a duck of about 8 dB with an
-attack of 80 ms and a release of 400 ms. Convert: threshold is a
-linear level (0.03 is about -30 dBFS); ratio 8 gives a deep duck; a
-ratio near 3 gives a duck of 6 to 8 dB for moderate speech
-[judgment]. `attack` and `release` are in milliseconds [S2].
+The example starts from an attack of 80 ms and a release of 400 ms.
+Convert:
+threshold is a linear level (0.03 is about -30 dBFS);
+ratio 8 gives a deep duck; a
+ratio near 3 gives a duck of only 6 to 8 dB for moderate speech, too
+little on its own: set the bed so the gap is 12 to 18 dB [judgment].
+`attack` and `release` are in milliseconds [S2].
 `sidechaincompress` defaults [S30402]: `threshold` 0.125 (about -18
 dBFS), `ratio` 2, `attack` 20 ms, `release` 250 ms, `makeup` 1,
 `knee` 2.82843, `link` average, `detection` rms, `level_sc` 1, `mix`
@@ -101,7 +103,7 @@ The probe prints `h264` and `aac,2,stereo`. A mono source for a
 stereo destination is duplicated to both channels, not left on one
 side (the commonest phone-clip fault). Check the mono sum of every
 stereo mix: sum to mono and measure; a drop of more than 3 LU means
-a phase problem (the sound-designer pack gives the rule).
+a phase problem (the sound-design pack gives the rule).
 
 ```sh
 ffmpeg -loglevel info -i in.mp4 -af \
@@ -127,13 +129,14 @@ explicit length.
 ## Decision rules
 
 - Rule: levels in dB per track, `normalize=0`, duck by measured gap.
-- Default: music bed 8 to 12 dB under voice (the sound designer's
-  numbers rule), sidechain compress for variable lines, envelope for
-  scripted ones.
-- Depart when: dialogue-heavy film: ask the sound designer for a
+- Default: music 12 to 18 dB below the voice, never under 12
+  [judgment]; sidechain compress for variable lines, envelope for
+  scripted ones. No generated music goes into a client piece.
+- Depart when: dialogue-heavy film: ask the film editor for a
   stem mix; FFmpeg sums, it does not mix.
 - Trap: judging the mix by the numbers alone: loudness shows level,
-  not intelligibility; a listener checks that the voice is clear.
+  not intelligibility; the listening tool checks that the voice is
+  clear.
 
 ## Advanced: mixing traps that tests exposed (2026-12-14)
 
@@ -153,7 +156,7 @@ filters manual [S13901].
   see: a quiet voice (-30 dBFS and below) never crosses 0.03;
   normalise the key copy only, not the voice in the mix.
 - Check the result as a duck depth in dB, measured from the music
-  with the voice and without; compare to the sound designer's
+  with the voice and without; compare to the film editor's
   number, not to "it sounds right" on laptop speakers.
 
 Trap: a duck that works on a script's loud lines and fails on a
@@ -166,7 +169,7 @@ whisper line. Test the quietest and loudest lines, not the average.
   dip, which ducks silence and misses loud lines.
 - A scripted film with exact line times: a `volume` envelope;
   not a compressor, which reacts a few hundred ms late.
-- Dialogue-heavy film with effects: a stem mix from the sound
-  designer; not `amix`, which only sums.
+- Dialogue-heavy film with effects: a stem mix from the film
+  editor; not `amix`, which only sums.
 - Two mono tracks that belong on two sides: `amerge`; not `amix`,
   which sums them to the same centre.

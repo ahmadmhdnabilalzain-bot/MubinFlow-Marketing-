@@ -52,8 +52,10 @@ from "Tests"; choice from "Choosing".
 ## Managing it
 
 Account page: skip a delivery, change date, change item, pause, cancel,
-update card, each in one or two taps. Remind before each charge (message
-in the buyer's language) with a one-tap skip. Every extra step adds
+update card, each in one or two taps. The client's system reminds before each
+charge (message
+in the buyer's language; we send none) with a one-tap skip. Every extra step
+adds
 cancellations that turn into complaints.
 
 ## Cancel flow
@@ -65,8 +67,8 @@ cancellations that turn into complaints.
 3. No "call us to cancel" for a person who signed up online [S5539].
 4. Terms (minimum term, fee) are shown at sign-up, not first at cancel
    [S5539].
-5. UAE consumer-protection rules apply to online sales and automatic
-   renewals; ask the compliance lead to review the flow. This pack
+5. No UAE rule on automatic renewals was read (see above); ask the
+   compliance lead to review the flow. This pack
    makes no claim of compliance, and the source above is a vendor
    audit guide whose legal text is not used here.
 Trap: measuring success as "saved" cancellations; also track

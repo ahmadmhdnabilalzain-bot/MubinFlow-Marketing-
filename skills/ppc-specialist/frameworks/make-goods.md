@@ -7,6 +7,8 @@ creative, breaks a placement or separation promise, or reports late.
 A make-good is compensation in extra delivery or money for a missed
 commitment. Related: [order terms](insertion-order.md),
 [pacing](delivery-pacing.md), [discrepancies](discrepancies.md).
+"Standard terms" below means the IAB and 4A's model terms, a US model
+and not UAE law; the signed order governs [S308].
 
 ## What a make-good can cover
 

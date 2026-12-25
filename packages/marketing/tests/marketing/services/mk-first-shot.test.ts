@@ -153,11 +153,12 @@ describe("right first time: before delivery", () => {
     scorer: "quality-reviewer", makers: ["copywriter"], editors: [],
     blindFirst: true, carriesArabic: false, openTells: [],
     benchmarkParagraph: "The category ships a stock skyline and a promise.",
-    lines: TASTE_LINES.map((line) => ({ line, result: "scored", score })) });
+    lines: TASTE_LINES.map((line) => ({ line, result: "scored", score,
+      evidence: "Seen in the piece." })) });
   it("blocks a taste sheet below the pass mark", () => {
-    expect(marketingDeliveryBlock(sheeted(sheet(2)))).toBeNull();
-    expect(marketingDeliveryBlock(sheeted(sheet(1))))
-      .toMatch(/below the pass mark \(2\)/);
+    expect(marketingDeliveryBlock(sheeted(sheet(3)))).toBeNull();
+    expect(marketingDeliveryBlock(sheeted(sheet(2))))
+      .toMatch(/below the pass mark \(2\.7\)/);
   });
   it("blocks a taste sheet that does not read", () => {
     expect(marketingDeliveryBlock(sheeted({}))).toMatch(/not valid/);

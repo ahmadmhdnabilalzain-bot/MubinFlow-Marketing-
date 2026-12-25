@@ -12,7 +12,7 @@ vi.mock("playwright-core", () => ({ chromium: { launch: (a: unknown) =>
   launch(a) } }));
 
 const shot: ShotInput = { version: 1, name: "life", seed: 1,
-  canvas: { width: 90, height: 160, fps: 12, seconds: 1 },
+  canvas: { width: 90, height: 160, fps: 24, seconds: 1 },
   objects: [{ id: "b", model: { kind: "box", size: [4, 4, 4] },
     position: [0, 2, 0], material: { baseColor: "#ffffff" },
     physics: { mode: "none" } }] as never,

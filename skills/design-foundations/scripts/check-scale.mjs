@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 export const TYPE = [12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72];
 export const SPACE = [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96,
   128];
-export const TARGET = { fail: 24, warn: 44 };
+export const TARGET = { fail: 44 };
 const SPACE_PROP = new RegExp('^(margin|padding)(-(block|inline))?'
   + '(-(top|right|bottom|left|start|end))?$|^(gap|row-gap|column-gap)$');
 const TARGET_SEL = new RegExp('(^|[\\s>+~,])(button|select|input|summary)\\b'
@@ -106,9 +106,7 @@ function targetFindings(rule, d, out) {
   if (/^(max-)/.test(d.prop)) return;
   for (const px of lengths(d.value, false)) {
     if (px < TARGET.fail) {
-      out.push(f(d, 'error', 'target-fail', `${px}px under 24 (WCAG 2.5.8)`));
-    } else if (px < TARGET.warn) {
-      out.push(f(d, 'warn', 'target-small', `${px}px under 44 target`));
+      out.push(f(d, 'error', 'target-fail', `${px}px under our 44 target`));
     }
   }
 }

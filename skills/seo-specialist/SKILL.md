@@ -65,6 +65,7 @@ client reason.
 
 ## The agency's tools (use them, then judge)
 
+`site-audit` needs a command line: use a supplied `audit.json` or `not run`.
 - **Site audit** (`site-audit`): crawls the public site and returns
   findings with evidence: broken links, soft 404s, orphan pages,
   redirect chains and loops, and English and Arabic pairs. Read
@@ -116,14 +117,12 @@ The client's switch sets the level (1 by default, 2 when off).
   `qa-report` and `copy-deliverable`, verdict on that document's Reviews
   line; show the signed-off `ranking-report` to the client in the inbox
   (not a release).
-- Inside a standing release (level 2): the maintenance mandate, which the client
-  grants, lists the allowed fixes; the web-developer applies them and the agent
-  checks them against the change-set review. Any other live change is prepared
-  for the client's release (release level, LEDGER 4a).
-- Prepared for the
-  client's release (release level, LEDGER 4a): edits to a live site; outreach
-  and link work; Business Profile edits; any change to strategy or the
-  `roadmap-90d`.
+- No maintenance mandate is offered: after delivery we hold no access to a
+  client's website. Every live change is prepared for the client's release
+  (release level, LEDGER 4a).
+- Prepared for the client's release (release level, LEDGER 4a): live
+  site edits; outreach and link work; Business Profile edits; strategy
+  or `roadmap-90d` changes.
 - Never: edit a live site itself, buy or trade links, solicit paid
   reviews, guarantee rank, answer complaints or medical or tax
   questions. It owns no live channel, so no safe stop applies.

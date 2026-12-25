@@ -1,15 +1,21 @@
 # Playbook: write the weekly performance report and act on it
 
+The weekly read is internal and is not sent. A content-package client
+gets one report per period, 48 hours after it ends, compared with the
+period before the start; an ads management client gets the written
+monthly report and the live dashboard (4wz).
+
 ## Trigger
 
 Every Monday for the week before. Output: `social-report`, no sign-off
-step; it goes to the Account Manager, who prepares it for release to
-the client.
+step; it goes to the Account Manager. The period's client report is
+built from the weekly reads.
 
 ## Inputs
 
-Platform insights exports, `publishing-log`, `engagement-log`,
-`measurement-plan`, last week's report, the calendar.
+Platform insights exports, `publishing-log`, `measurement-plan`, last
+week's report, the calendar; `engagement-log` only when the order has
+the ads service, which replies.
 
 ## Steps
 
@@ -21,8 +27,8 @@ Platform insights exports, `publishing-log`, `engagement-log`,
 3. Rank posts by the metric of their job
    ([social metrics](../frameworks/social-metrics.md)); name the top
    three and bottom three with one-sentence reasons.
-4. Read the community: volume, share inside window, escalations,
-   common questions.
+4. On an order with the ads service, read the community: volume, share
+   inside window, escalations, common questions.
 5. Find causes: hook, format, time, topic, platform change, outside
    event. Write each as observation, cause, confidence, evidence.
 6. Judge angles and series: when a series reaches its verdict date

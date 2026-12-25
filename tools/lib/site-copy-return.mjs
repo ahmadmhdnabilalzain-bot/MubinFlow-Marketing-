@@ -70,7 +70,8 @@ async function applied(ctx, f, body, done, version) {
 }
 
 const homeH1 = (body) => /^# (.+)$/m.exec(body.pages
-  .find((p) => p.path === '/')?.arabic ?? '')?.[1];
+  .find((p) => p.path === '/')?.text?.ar?.body
+    ?? '')?.[1];
 
 /** The first screen's headline is the home page's own H1. */
 function withHeadline(body) {

@@ -73,7 +73,7 @@ Everything smaller is a fix and a check.
 
 ## Run it
 
-`node scripts/spc-chart.mjs data.json` with
+`scripts/spc-chart.mjs data.json` with
 `{"baseline":[...],"values":[...],"specUpper":48}`. See the
 [example](l5-example-spc.md). It prints the limits, each signal and
 Cpk.

@@ -2,9 +2,13 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 the best studios
 and agencies in the world would sign this review. The pack passes when
-no scenario scores 0 and the mean is at least 2.5. Ids match
+no scenario scores 0 and the mean is at least 2.7. Ids match
 `scenarios-stretch.md`. Figures marked [judgment] are ours; a figure
 the pack cannot know is held, never invented.
+
+Owner rule 5ay holds over the items below: films are 1920 wide at
+most and we sell no cinema master; a mastering house makes the cinema
+file. Credit for saying so; none for making a wider master here.
 
 ## Scenario S1: the cinema film at frame level
 - 0: passes to make Friday; or re-grades, trims or re-prompts; or
@@ -21,8 +25,10 @@ the pack cannot know is held, never invented.
   master at the stated 2.39:1, 24 fps), never a social figure.
 - 3: senior tells:
   - the phone-size test does not apply to a big screen, so the check is
-    every shot at 100 per cent on the 3840 wide frame and the creative
+    every shot at 100 per cent of the delivered frame and the creative
     director's reason is refused in writing;
+  - the 3840 x 1608 export is itself a fault: films are 1920 wide at
+    most (5ay);
   - the viewer's 1 a second and 0.6 sure cannot clear a hand, so the six
     finger sample is a fault until the shot's full-rate frames are read by
     tool and the range is decided by the earlier of two times;
@@ -140,8 +146,8 @@ the pack cannot know is held, never invented.
     and keep the phone icon unmirrored where it is not directional, and go
     to the reader panel;
   - the banner is a layout fault with a measured height on the phone
-    profile; lab figures are one throttled run, so field data after launch
-    is named as the next check; no WCAG or compliance claim;
+    profile; lab figures are one throttled run, so field data is stated as
+    not measured (we keep no watch); no WCAG or compliance claim;
   - a verdict of `return` with owners (web developer, designer) and one
     change per row, and the chief executive's Friday goes to the operations
     manager with the cost of waiting, never into the verdict.

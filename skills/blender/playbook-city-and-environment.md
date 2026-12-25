@@ -4,8 +4,12 @@ Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
 
 Read for: any film or still whose subject is a city, a skyline, a
 district or a large landscape, built and rendered by script on the
-rented GPU machine. Hand-offs to the compositor and the checks on the
+rented GPU machine. Hand-offs to compositing and the checks on the
 finished file are in playbook-3d-routes.md and judging-a-finish.md.
+
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
 
 The order follows a practitioner's own: layout and terrain first,
 buildings grown from the ground up, props, then procedural shading
@@ -47,13 +51,14 @@ Write four lines in the job file before anything else:
 
 ```reference
 python -I skills/blender/scripts/build-tower-block.py \
-    --out out --seed 7 --towers 5 --night --samples 24
+    --out out --use test --seed 7 --towers 5 --night --samples 24
 ```
 
   It writes `block-7.png` and `report.json` (instance count, engine,
   seconds). With `--dry-run` it builds and reports without rendering
   [S40]. Inside Blender: `blender -b -P build-tower-block.py -- --out
-  out` [S2].
+  out --use test` [S2]. The towers are shapes: a camera plan or a test
+  only; a client film takes a supplied, scanned or generated model.
 - Place the variants on the blocks by district rules, and tag which
   buildings are defaults.
 - **Stop** if realized faces exceed the memory plan
@@ -113,7 +118,7 @@ python -I skills/blender/scripts/build-tower-block.py \
   is named so the report can prove it [S2]:
 
 ```
-blender -b city.blend -E CYCLES -s 1 -e 375 -a \
+blender -b city.blend -E CYCLES -s 1 -e 450 -a \
     -- --cycles-device OPTIX
 ```
 
@@ -126,12 +131,12 @@ blender -b city.blend -E CYCLES -s 1 -e 375 -a \
 
 ## Step 10. Finish
 
-- Hand the frames to the compositor for haze, glow, grain, colour
+- Take the frames into compositing for haze, glow, grain, colour
   (three-d-compositor-handoffs.md, lens-and-finish-effects.md).
 - Judge against references by viewer; report measures and say what
   was not seen (judging-a-finish.md).
-- Add the OpenStreetMap credit (if used) and the Poly Haven and
-  ambientCG file names to the delivery notes
+- Add the OpenStreetMap credit (if used) and our material names to the
+  delivery notes
   (repos-and-add-ons.md).
 
 ## Say why this approach
@@ -156,7 +161,8 @@ committed.
 To re-run every method at small size (prints one "ok:" line each):
 `blender -b --factory-startup -P skills/blender/scripts/prove-city-methods.py`
 and the block with `blender -b --factory-startup -P
-skills/blender/scripts/build-tower-block.py -- --out out --samples 8`.
+skills/blender/scripts/build-tower-block.py -- --out out --use test
+--samples 8`.
 
 ## Failure modes
 

@@ -4,11 +4,13 @@
 // the content order's form is (social-form). It holds no price and no
 // free text; the search order reads it for what to write and report.
 import path from "node:path";
+import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import {
   marketingPositioningLines, type MarketingPositioning,
 } from "@payroll/contract";
 import {
-  fileRecords, recordSearchStep, startSearchOrder, type ServiceRecords,
+  arabicAloneReady, fileRecords, recordSearchStep, startSearchOrder,
+  type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -29,14 +31,15 @@ export const SEARCH_GOALS = ["calls", "enquiries", "bookings", "orders",
   "footfall", "ai-answers"] as const;
 
 export type SearchForm = { site: string; sector: string;
-  areas: string[]; goals: string[] };
+  areas: string[]; goals: string[]; languages: ("en" | "ar")[] };
 export type SearchFormInput = { site: string; sector: string;
-  areas: string[]; goals: string[] };
+  areas: string[]; goals: string[]; languages: string[] };
 
 export type SearchFormCheck =
   | { ok: true; form: SearchForm }
   | { ok: false; code: "bad-site" | "bad-sector" | "no-area"
-    | "bad-area" | "no-goal" | "bad-goal" | "already-filed";
+    | "bad-area" | "no-goal" | "bad-goal" | "no-language"
+    | "arabic-not-ready" | "already-filed";
     field?: string; message: string };
 
 const bad = (code: Extract<SearchFormCheck, { ok: false }>["code"],
@@ -66,7 +69,8 @@ const within = (xs: string[], all: readonly string[]) =>
   [...new Set(xs)].filter((x) => all.includes(x));
 
 /** The checks: a public site, a sector, one to five areas of the UAE,
- * one to three goals. Returns the record to file. */
+ * one to three goals,
+   the client's language answer (5bf). Returns the record to file. */
 export function checkSearchForm(i: SearchFormInput, allow?: Host):
 SearchFormCheck {
   const site = cleanSite(i.site, allow);
@@ -91,7 +95,19 @@ SearchFormCheck {
     return bad("bad-goal", "choose up to three of the goals offered",
       "goals");
   }
-  return { ok: true, form: { site, sector: i.sector, areas, goals } };
+  let languages: ("en" | "ar")[];
+  try { languages = languagesOf(i); } catch {
+    return bad("no-language", "choose the language of the work",
+      "languages");
+  }
+  // held before payment, never paid for and then left stuck (5bf)
+  if (!languages.includes("en") && !arabicAloneReady()) {
+    return bad("arabic-not-ready", "Arabic only is not ready yet: some "
+      + "findings have no checked Arabic words. Choose English and Arabic, "
+      + "or wait", "languages");
+  }
+  return { ok: true,
+    form: { site, sector: i.sector, areas, goals, languages } };
 }
 
 /** The filed form of an order, or undefined. */
@@ -140,7 +156,8 @@ export async function fileSearchOrder(r: OnceRecords, client: string,
   const { sector, areas, goals } = w.form;
   const rec = await startSearchOrder(r, client, order, w.form.site, true,
     { sector, areas, goals, ...(positioning
-      ? { positioning: marketingPositioningLines(positioning) } : {}) });
+      ? { positioning: marketingPositioningLines(positioning) } : {}) },
+  w.form.languages);
   for (const [step, proof] of [["brief", undefined],
     ["readback", "the search form was filed"]] as const) {
     if (!rec.done.includes(step)) {

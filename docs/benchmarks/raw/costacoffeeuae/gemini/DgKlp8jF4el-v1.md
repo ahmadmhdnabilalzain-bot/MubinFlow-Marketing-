@@ -30,3 +30,4 @@ Answer, unedited apart from line wrapping:
   product focus.
 - needs_real_filming_or_people: Can be achieved with product photography,
   compositing, or AI.
+  (their answer; we hold the client's own photograph)

@@ -52,9 +52,9 @@ burned for social.
 File: `playbook-bilingual-captioned-master.md`
 
 ### D107
-(E) A line the Arabic editor has not cleared?
+(E) A line the Arabic gate has not passed?
 
-Expected answer: Hold the file; not shipped on a machine's reading.
+Expected answer: Hold the file and rewrite the line.
 File: `playbook-bilingual-captioned-master.md`
 
 ### D108
@@ -133,7 +133,8 @@ File: `judging-an-ffmpeg-output.md`
 ### D119
 (S) A creative grade and a rendering regression?
 
-Expected answer: A person judges the grade; a metric pass for the regression.
+Expected answer: A reviewing agent judges the grade; a metric pass for the
+regression.
 File: `judging-an-ffmpeg-output.md`
 
 ### D120

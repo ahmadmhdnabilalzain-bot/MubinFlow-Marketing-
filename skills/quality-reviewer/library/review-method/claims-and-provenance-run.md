@@ -23,7 +23,7 @@ decision the account manager can act on. Under the pack's
    "not known".
 5. **Run the provenance method** on each file
    ([provenance](provenance-check.md)): hash, plain tags, manifest sniff,
-   validation where a validator is approved, watermark route by a person.
+   validation where a validator is approved, watermark route through its owner.
    Done when each file's state is written, including "none found, no
    conclusion".
 6. **Label.** From the record, not from the marks. Done when the

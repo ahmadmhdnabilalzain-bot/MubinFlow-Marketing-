@@ -4,6 +4,7 @@
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { whole } from './site-sentences.mjs';
+import { tongues } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const stop = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
@@ -33,19 +34,23 @@ const brandLine = (f) => String(f.brand ?? '').split(/(?<=\.)\s+/)[0]
 function sentencesOf(name, f) {
   const own = productOf(name, f);
   if (name.toLowerCase() === 'home') {
-    const names = list(f.products).map((p) => p.name).join(' and ');
+    const all = list(f.products).map((p) => p.name);
+    const names = [all.slice(0, -1).join(', '), all.at(-1)]
+      .filter(Boolean).join(' and ');
     return { must: [brandLine(f)
       || 'Say what the business offers and lead to the main action.',
-    ...(names ? [`Shows both live products: ${names}.`] : [])],
+    ...(names ? [`Shows ${all.length > 2 ? 'every' : 'both'} product${
+      all.length > 2 ? '' : 's'}: ${names}.`] : [])],
     may: list(f.products).filter((p) => p.kind)
       .map((p) => stop(oneAction(p))) };
   }
-  if (own) return { must: [stop(`${own.name} ${own.about || 'is live'}`)],
+  if (own) return { must: [stop([own.name, own.about].filter(Boolean)
+    .join(' '))],
     may: [...(own.kind === 'app' && f.approvalPromise
       ? [f.approvalPromise] : []),
     'Shown with its own screens and its own action.'] };
   if (LEGAL.test(name)) return { must: [
-    `The client's own ${name} text, in English and Arabic.`,
+    `The client's own ${name} text, in ${tongues(f)}.`,
     stop(f.legalRule || 'Carried as filed, legal substance kept')],
     may: [] };
   if (/^contact/i.test(name)) return { must: [stop(`Takes ${

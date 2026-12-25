@@ -66,11 +66,11 @@ pages, put the key word at the right start of lines and headings.
 
 No NN/g source for the named test was confirmed; the procedure is
 professional practice [judgment].
-1. Show the first screen to five people from the target audience for
-   five seconds.
+1. Run five blind task-visitor runs on the first screen only (no
+   recruiting; the runs are model runs, a lead and not proof).
 2. Ask: what is this, who is it for, what would you do next?
 3. Pass if four of five answer all three correctly without prompting.
-4. If it fails, change the headline and re-run on five other people.
+4. If it fails, change the headline and run five fresh ones.
 It is qualitative: it finds unclear pages, not winning variants.
 
 ## Choosing

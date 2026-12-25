@@ -64,6 +64,7 @@ wall with one button.
 - Put the working calculator on the home page of any priced service.
 - Print the rate and conditions beside the result.
 - Give refusal the same weight as acceptance in the consent bar.
+- We sell no shoots or talent: ask for the client's own photographs.
 - Replace 3D numbers and posed families with real customers; cast the
   Arabic and English heroes with equal care.
 - Set currency signs in the text face so figures align.

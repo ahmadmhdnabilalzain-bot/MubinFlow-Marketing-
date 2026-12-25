@@ -40,6 +40,15 @@ describe("read", () => {
     expect((await import("node:fs")).existsSync(shot)).toBe(true);
   });
 
+  it("gives a markdown or plain-text page as it is", async () => {
+    for (const p of ["/page.md", "/llms.txt"]) {
+      const r = await read(`${base}${p}`, o);
+      expect(r.markdown).toContain("# Index\n\n- [A](https://x.test/a.md)");
+      expect(r.title).toBe("Index");
+      expect(r.rendered).toBe(false);
+    }
+  });
+
   it("reads a PDF", async () => {
     const r = await read(`${base}/file.pdf`, o);
     expect(r.markdown).toContain("Hello from a PDF");

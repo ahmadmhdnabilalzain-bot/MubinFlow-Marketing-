@@ -68,9 +68,9 @@ decides on 21 October 2027.
   break-even 8.3 per cent against 7.9, a bare pass; or more markets in
   the donor pool to lower s; or no test, and "not read" written on the
   line.
-- Calendar: last data day 21 Oct - 10 = 11 Oct. A 4-week tail ends 26
-  Sep (Sunday), so the 6-week window ends 29 Aug and starts Monday 19
-  Jul. Method: count back from the decision date, one step at a time.
+- Calendar: last data day 21 Oct - 10 = 11 Oct. A 4-week tail ends
+  10 Oct (Sunday), so the 6-week window ends 12 Sep and starts Monday 2
+  Aug. Method: count back from the decision date, one step at a time.
 - A 4-week tail for carry-over: n = 10 gives n_eff 3.33, SE 2.19, 6.1
   per cent. Pre-register the tail as a separate read.
 
@@ -82,11 +82,9 @@ decides on 21 October 2027.
   commuters, or switch to an audience holdout when none qualifies.
 - **Fit before spend, judge on held-out weeks**, never on the fit
   period.
-- **Name the shocks.** Exclude promotional festival weeks from the fit
-  (they run in the UAE only); keep Ramadan in the fit if every country
-  shares it, with the country alignment checked; treat a holiday that
-  differs by country (Eid al-Adha) as a named week with a dummy or an
-  exclusion, with the date marked as an estimate until announced.
+- **Name the shocks.** Exclude promotional festival weeks from the fit;
+  keep Ramadan in the fit; treat Eid al-Adha as a named week with a
+  dummy or an exclusion, the date marked as an estimate until announced.
 - **Move any promotion in the treated market**: a same-week UAE-only
   sale breaks the test. Cancel it or move it outside the window.
 - **Outcome from the client's ledger**: delivered store sales, VAT

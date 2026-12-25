@@ -3,9 +3,12 @@
 Artifact `seo-change-set`: on-page and technical changes to implement. Built
 with [the change-set playbook](../playbooks/on-page-change-set.md). The whole
 structure is in the block below. The web-developer reads, for each change, the
-page, the change, the reason, the priority and the effort; the copywriter reads
-the body-copy rows. Any change to a live site is a release by the client
-(release level, LEDGER 4a), or applied under a standing release.
+page, the change, the reason, the priority and the effort; the copywriter
+reads the body-copy rows. Any change to a live site is a release by the client
+(release level, LEDGER 4a), or applied under a standing release. On a client's
+own live site the change set is files and steps the client applies, or is
+applied through a connection the client made themselves; we never hold a
+password.
 
 ```
 # On-page and technical changes to implement (`seo-change-set`)
@@ -25,7 +28,8 @@ the body-copy rows. Any change to a live site is a release by the client
   structured data, speed.
 - Answers: finding ids and cluster ids it responds to, ids only.
 - Planned launch: YYYY-MM-DD.
-- Applied by: an agent id.
+- Applied by: the client from these steps, or an agent id through a
+  connection the client made; we never hold a password.
 - Test or rollout: one of test, rollout with monitoring.
 
 ## Changes

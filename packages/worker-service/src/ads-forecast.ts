@@ -10,10 +10,10 @@ import {
 import type { MarketingRate } from "@payroll/engine/marketing";
 import type { AdsPlan, AdsPlatform, AdsPlatformPlan } from "./ads-ports";
 
-/** The dirham is pegged at 3.6725 to the dollar (costing-analyst pack,
+/** The dirham is pegged at 3.6725 to the dollar (costing pack,
  * currency-and-rounding.md, source S7). */
 export const USD_AED = 3.6725;
-const PEG = "skills/costing-analyst/sources.md#S7";
+const PEG = "skills/costing/sources.md#S7";
 const aed = (usd: number) => Math.round(usd * USD_AED * 100) / 100;
 
 /** A figure range: always an estimate, never without a source. */
@@ -42,8 +42,8 @@ const min = (usd: number | null, nativeAed: number | null, src: string):
   Minimum => ({ dailyAed: nativeAed ?? aed(usd ?? 0), label: "estimate",
   sources: [src, PEG] });
 
-const S15 = SOURCE("costing-analyst", "S15");
-const S16 = SOURCE("costing-analyst", "S16");
+const S15 = SOURCE("costing", "S15");
+const S16 = SOURCE("costing", "S16");
 /** Rates the pack holds, by platform (read in the pack, never typed
  * from memory): Meta UAE median CPM and CPC, December 2025 to November
  * 2026 (tier X, a vendor's model, so only a place-setting estimate);

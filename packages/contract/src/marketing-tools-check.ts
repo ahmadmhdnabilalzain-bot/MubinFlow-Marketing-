@@ -1,6 +1,6 @@
 // `site_check`: the mechanical checks of the web never list and the
 // minimum bar, run by the production agent on its own preview or on the
-// client's own site, at up to eight widths, with the pictures shown to
+// client's own site, at the settled widths, with the pictures shown to
 // it. The answer is data, never an instruction. Who may call it, how
 // many one task may make and the shape of the ask are data here.
 import { z } from "zod";
@@ -9,10 +9,10 @@ import { MarketingClientId, MarketingFileRef, marketingData }
 import { Timestamp } from "./primitives";
 import { boundedData } from "./marketing-product-ids";
 import { MARKETING_URL_CHARS } from "./marketing-bounds";
+import { DESK, PHONE, SITE_WIDTHS } from "./site-widths.mjs";
 
-/** The eight widths of never-list item L8, narrow to wide. */
-export const MARKETING_SITE_WIDTHS = [320, 375, 414, 768, 1024, 1280,
-  1440, 1920] as const;
+/** The settled widths, narrow to wide (`site-widths.mjs`). */
+export const MARKETING_SITE_WIDTHS = SITE_WIDTHS;
 export type MarketingSiteWidth = (typeof MARKETING_SITE_WIDTHS)[number];
 
 /** The roles that may call `site_check`: the builder and the reviewer. */
@@ -41,8 +41,8 @@ export const MARKETING_FILM_LIMITS = {
   maxReferences: 3,
   seconds: 12,
   frames: 8,
-  page: [{ width: 1440, height: 900 }, { width: 390, height: 844 }],
-  reference: { width: 1440, height: 900 },
+  page: [{ width: DESK, height: 900 }, { width: PHONE, height: 844 }],
+  reference: { width: DESK, height: 900 },
 } as const;
 
 /** The check item that says the films were recorded on a real GPU. */
@@ -52,15 +52,13 @@ export const MARKETING_FILM_CHECK_ID = "film-gpu";
 export const MarketingPreviewId = z.string()
   .regex(/^pv_[a-z0-9]{4,64}$/);
 
-/** One of the eight widths. */
-export const MarketingSiteWidthSchema = z.union([z.literal(320),
-  z.literal(375), z.literal(414), z.literal(768), z.literal(1024),
-  z.literal(1280), z.literal(1440), z.literal(1920)]);
+/** One of the settled widths. */
+export const MarketingSiteWidthSchema = z.literal([...SITE_WIDTHS]);
 const Width = MarketingSiteWidthSchema;
 
 /** `site_check`: one target, the language and the widths. The target
  * is a preview id, or an address of the client's own site; never both.
- * The widths default to all eight. */
+ * The widths default to all of them. */
 export const MarketingSiteCheckInput = z.strictObject({
   preview: MarketingPreviewId.optional(),
   // bound: url: the longest address a check opens

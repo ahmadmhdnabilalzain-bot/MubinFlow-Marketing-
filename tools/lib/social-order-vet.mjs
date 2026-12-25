@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { makeFilm, motionReasons } from './social-film.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
+import { titleRuleFaults } from './social-genfilm-title.mjs';
 import {
   requiredScriptReasons
 } from '../../packages/engine/src/marketing/ad-script.ts';
@@ -27,6 +28,8 @@ export function vettingDoors(k) {
       // MUST carry it; both go back together
       const why = [...(await motionReasons(cur, motion,
         await clientFiles(c, o))).map((x) => `motion: ${x}`),
+        ...(cur.film ? titleRuleFaults(cur.film, await briefOf(c, o)) : [])
+          .map((x) => `motion: ${x}`),
         ...filmLanguageFaults(cur, await langsOf(c, o))
           .map((x) => `motion: ${x}`),
         ...strayArabic(cur, await langsOf(c, o)),
@@ -44,7 +47,9 @@ export function vettingDoors(k) {
     `${id}.png`));
   // a `film` ask is made by the generated film (soc-film): its doors
   // are the real ones unless `genPorts(c, o, dir)` gives a test's own
-  const gen = (c, o) => async (a) => makeGenFilm({ ...a, d: genPorts
+  // `filmOf` has already asserted the script's approval
+  const gen = (c, o) => async (a) => makeGenFilm({ ...a, approved: true,
+    d: genPorts
     ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
   const realPorts = async (c, o, d) => (await import(
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
@@ -72,7 +77,8 @@ export function vettingDoors(k) {
     let w = w0;
     for (let tries = 0; ; tries++) {
       const film = await filmOf(c, o, id, w, plate);
-      if (!film?.error || tries === 2) return { w, film };
+      // an unprepared film is not the writer's render fault: no repair
+      if (!film?.error || film.unprepared || tries === 2) return { w, film };
       const next = await mend(c, o, w, film);
       if (!sameScript(w0, next)) return { w, changed: true,
         film: { error: 'the render needs a change to the approved script: '

@@ -13,7 +13,7 @@ When you need X, read from the line of Y:
 Use when a page, article, product or event link is shared and the
 preview image is designed: Open Graph and card images, WhatsApp
 previews, event covers. Organic and paid post sizes are in
-`../platform-specs/SKILL.md`; covers and thumbnails are
+`../../../platform-specs/SKILL.md`; covers and thumbnails are
 `covers-thumbnails.md`; app icons and favicons are `iconography.md`.
 
 ## Matrix

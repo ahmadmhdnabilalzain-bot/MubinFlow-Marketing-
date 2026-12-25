@@ -5,13 +5,14 @@ Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 Read for: bringing a file to a loudness target, measuring a file, and
 checking a delivery before hand-off.
 
-The targets are not set here. Read them from the sound designer's levels
-sheet and from the shared [loudness
+The house targets [judgment]: social film -14 LUFS integrated, true
+peak -1 dBTP, within 2 LU; audio ad -16 LUFS; broadcast or cinema,
+the buyer's sheet, else -23 LUFS; Spotify audio peaks at -2 dBTP, -1
+elsewhere. The film editor's sheet and the destination's page
+rule. Read the rest from the shared [loudness
 standards](../video-editing/loudness-standards.md)
-and [mixing and loudness](../video-editing/mixing-and-loudness.md); for
-broadcast and cinema, take the number from the destination's written
-spec. The rule in those files applies: a broadcast target comes from
-the destination's page, never from memory.
+and [mixing and loudness](../video-editing/mixing-and-loudness.md). A
+broadcast target comes from the destination's page, never from memory.
 This file is how to hit and prove a target with FFmpeg.
 
 When you need X, read from the line of Y:
@@ -131,9 +132,9 @@ ffmpeg -loglevel info -i ln2.mp4 -af \
 ```
 
 The result is within 0.5 LU of -14 and its true peak at or below -1.
-Rule: accept within 1 LU of the target and below the ceiling;
+Rule: accept within 2 LU of the target and below the ceiling;
 tighter only if the destination says so [judgment]. Encoding adds up
-to 1 dB of overshoot, so measure after the encode (the sound-designer
+to 1 dB of overshoot, so measure after the encode (the sound-design
 file says the same).
 
 ## The helper
@@ -165,10 +166,10 @@ measurement, but only loudnorm changes audio.
 
 - Rule: all three targets explicit; two-pass for files; measure after
   encoding.
-- Default: read the target from the sound designer's sheet; use
+- Default: read the target from the film editor's sheet; use
   `linear=true` with measured values.
 - Depart when: a live stream: one-pass dynamic. A loudness target
-  above -14 LUFS: decline it (sound-designer pack).
+  above -14 LUFS: decline it (sound-design pack).
 - Trap: normalising a mix that has not been mixed: loudnorm cannot
   fix a buried voice. Level the voice first (audio-mixing-and-
   ducking.md).

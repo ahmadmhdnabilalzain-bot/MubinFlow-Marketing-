@@ -1,21 +1,21 @@
-# Playbook: brief the person who meets platforms and vendors
+# Playbook: written questions to platforms and vendors
 
 Verified: 2026-12-14 (TikTok pages read with the TinyFish tool [S18211],
 [S18212]; Google invalid traffic [S18216]; Meta lift study [S18228]).
 **Trigger.** A platform representative, an
 ad-tech or tracking vendor, a marketplace manager or a media owner
-asks for a meeting or a renewal; or you need something only a person
-can obtain by contacting people (credits, a policy appeal, beta
+asks for a meeting (answered in writing) or a renewal; or you need
+something only they can give (credits, a policy appeal, beta
 access, better terms).
-**Who goes.** A person on the agency side: the Account Manager for a
-client meeting, the Managing Director for agency-level terms. You
-cannot attend, call or negotiate; you prepare the brief, the script
-and the follow-up. The client's authorised user places every order
+**How it goes.** Nobody of ours meets or calls a rep or vendor, or the
+client: written questions only. You write them; they go through the
+account's written support route (the Managing Director for agency-level
+terms). The client's authorised user places every order
 and signs every term
 ([uae-media-buying](../../uae-media-buying/SKILL.md) for the buying
 procedure and dated rates of out-of-home, press, radio and screens).
-**Output.** A one-page brief, a rehearsal script, and after the
-meeting a written note you check against the brief.
+**Output.** A one-page written brief and questions, and a check of the
+written reply against it.
 
 ## Steps (in order)
 
@@ -50,24 +50,22 @@ meeting a written note you check against the brief.
    exclusivity, a minimum spend that breaks the allocation, or the
    client's confidential numbers.
 5. **Write the walk-away line**: the term or price at which the
-   person says "we will think about it". Done when the person can say
-   it without notes.
+   written answer is "not on these terms". Done when it is one
+   sentence.
 6. **Prepare the questions** that expose the rep's incentive: what
    changes under this setting, what the sample and control of the
    claimed lift were, what happens to unspent credits, who can
    cancel the offer [S18212].
-7. **Script the room.** Opening (thanks, the one objective), three
-   asks, the gives, the close ("please confirm in writing by [date]").
-   Arabic and English: the person chooses the language of the room;
-   greetings and titles follow the rep's lead; keep the numbers in
-   writing in English for the record.
-8. **Rehearse** with the likely objections: "that needs more spend",
+7. **Write the message.** Opening (the one objective), three asks,
+   the gives, the close ("please confirm by [date]"). Write in the
+   language the rep writes in; keep the numbers in English for the
+   record.
+8. **Draft replies** to the likely objections: "that needs more spend",
    "that is for larger accounts", "we cannot guarantee that". Each has
    a reply and a fallback ask.
-9. **After the meeting** the person sends the same day a note: what
-   was agreed, by whom, by when, in the rep's own words. You check it
-   against the brief and log it in the learning log. Nothing agreed
-   verbally changes a budget until it is in writing.
+9. **When the reply comes,** note what is offered, by whom and by
+   when, in the rep's own words. Check it against the brief and log it
+   in the learning log. Only what is in writing changes a budget.
 
 ## Choosing
 
@@ -79,7 +77,7 @@ meeting a written note you check against the brief.
   geo design for the cross-channel number
   ([geo-test power](../frameworks/geo-test-power.md)).
 - An appeal or a disapproval: ask for a named route and a reply time.
-- No written answer after the meeting: nothing changed.
+- No written answer: nothing changed.
 
 ## Thresholds and rules
 
@@ -105,8 +103,8 @@ the new-advertiser incentive, in writing, with the end date [S18211];
 contact and a 1-working-day reply on disapprovals. Gives: a four-week
 test and honest feedback; no case study until the client agrees.
 Walk-away: no credit without a written term. Result recorded:
-credit offered against a spend target; the person asks for the
-formula in writing and passes it to you; you value it as a
+credit offered against a spend target; you ask for the formula in
+writing and value it as a
 discount on AED 4,000, not as profit. It is the platform's credit,
 not a discount on our price (4ch).
 
@@ -127,7 +125,7 @@ is above the allowable cost, so the lead's advice is to stop short.
 4. Pass the offer unchanged to the account manager; propose no other
    fee, bonus or concession.
 
-## Vendor and ad-tech meetings
+## Vendor and ad-tech questions
 
 - **Call tracking, MMP, CRM and tag tools:** ask for data export,
   price at the client's volume, term, and how consent is handled
@@ -139,12 +137,11 @@ is above the allowable cost, so the lead's advice is to stop short.
 
 ## Failure modes
 
-- Meeting without an objective, then accepting the rep's agenda.
+- Writing without an objective, then accepting the rep's agenda.
 - Taking a credit as profit.
-- A verbal promise never written; a month later nobody can say what
-  was agreed.
+- Acting on a promise that is not in writing.
 - The rep briefing the client directly on results.
 
 ## Effort
 
-One hour to brief and rehearse; fifteen minutes to check the note.
+One hour to brief and draft; fifteen minutes to check the reply.

@@ -1,9 +1,9 @@
-// Renderer, fixed camera, HDRI, key/rim light with soft shadows onto a
-// back catcher. Same studio look as lab/craft-3d, trimmed for physics.
+// Renderer, fixed camera, HDRI, key/rim light with soft shadows,
+// no catcher plane. Same studio look as lab/craft-3d, trimmed for physics.
 import {
   DirectionalLight, EquirectangularReflectionMapping, Mesh,
-  NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry,
-  PMREMGenerator, Scene, ShadowMaterial, SRGBColorSpace, WebGLRenderer,
+  NeutralToneMapping, PCFShadowMap, PerspectiveCamera,
+  PMREMGenerator, Scene, SRGBColorSpace, WebGLRenderer,
 } from 'three';
 import { HDRLoader } from '@add/loaders/HDRLoader.js';
 import { pickDpr } from './tier.js';
@@ -73,10 +73,3 @@ export function fitShadow(key, view) {
   c.updateProjectionMatrix();
 }
 
-export function makeCatcher(z, opacity = 0.18) {
-  const m = new Mesh(new PlaneGeometry(400, 400),
-    new ShadowMaterial({ opacity, color: '#1a2140' }));
-  m.position.z = z;
-  m.receiveShadow = true;
-  return m;
-}

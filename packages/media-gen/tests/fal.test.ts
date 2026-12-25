@@ -20,7 +20,7 @@ const AUD = "https://example.com/a.mp3";
 const MIN: Record<string, Record<string, unknown>> = {
   "generate": { prompt: "a loaf" },
   "edit": { prompt: "make it blue", image_urls: [IMG] },
-  "upsample": { image_urls: [IMG], resolution: "4K" },
+  "upsample": { image_urls: [IMG], resolution: "2K" },
   "layers": { image_url: IMG },
   "segment": { image_url: IMG, objects: ["the tin"] },
   "dense-perception": { image_url: IMG, task: "metric_depth" },
@@ -63,7 +63,8 @@ describe("the functions each model has on fal", () => {
     expect(c("meta/muse-video-2/continue-video")).toBe(7);
     expect(c("alibaba/happy-wan/reference-to-video")).toBe(9);
     expect(c("google/nano-banana-3")).toBe(14);
-    expect(c("google/nano-banana-3/edit")).toBe(18);
+    // 19 since fal added image_size (snapshot of 2026-12-24).
+    expect(c("google/nano-banana-3/edit")).toBe(19);
   });
   it("records Happy Wan Prime's parameters and does not allow it", () => {
     const rec = Object.keys(FAL_ENDPOINTS).filter((e) =>
@@ -245,7 +246,8 @@ describe("a sheet picks the function by its references", () => {
     expect(m.g.message).toContain("no last frame");
     const big = await send("muse_video_2_0", [], { asked: { width: 1080,
       height: 1920, lengthSeconds: 5, format: "mp4" } });
-    expect(big.g.message).toContain("720p at most");
+    // a 1080p ask is made at 720p and resized at the export
+    expect(big.body.resolution).toBe("720p");
     const mix = await send("happy_wan", [{ role: "first-frame" }, {}]);
     expect(mix.g.message).toContain("cannot be mixed");
     expect(mix.s.seen).toHaveLength(0);

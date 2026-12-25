@@ -41,7 +41,8 @@ limits change; read the live page before relying on a limit.
 - Photoshop: raster, retouching, composites, PSD templates. Export As
   for web: JPEG quality 80 to 90 per cent, convert to sRGB on, metadata
   none [judgment]. Photoshop API v2 takes files to 5 GB, UXP scripting,
-  Generative Fill and Expand, remove background and autocrop [S50].
+  remove background and autocrop [S50]; its generative tools are not
+  used, because pictures come through fal only.
 - Illustrator: logos and icons; SVG with outlined text, PDF for print;
   scripts or actions batch artboard exports. API scripting model is not
   stated on its page [unverified].
@@ -50,7 +51,7 @@ limits change; read the live page before relying on a limit.
   Server [S52]. The Middle Eastern edition gives Arabic shaping and
   justification [unverified].
 - After Effects: animated banners and video covers; H.264 for video, a
-  PNG sequence then gifski for GIF; command-line render with aerender
+  PNG sequence (we export no GIF); command-line render with aerender
   [judgment].
 - Express: quick resizes and templates for non-designers [judgment].
 - Pitfall: Photoshop smart-object and live-font files need the client
@@ -80,10 +81,13 @@ limits change; read the live page before relying on a limit.
 
 ## AI image models
 
-- Pictures: Nano Banana 3 through fal only (4ud, 4pc, 4qi): up to 14
+- Pictures: through fal only, with Nano Banana 3, Flux 3.1 or Muse
+  Image 2, chosen by kind of picture (4ud, 4pc, 4qi); take Nano
+  Banana 3 where parts are lifted out. Nano Banana 3: up to 14
   reference images and a SynthID watermark on outputs [S59]; 1K, 2K,
-  4K or 8K output (4K or 8K only when the client's brief asks for it
-  in writing, upscaled from an approved 1K or 2K master [S17630] (official)).
+  4K or 8K output (above 2K only for a still for
+  print, the reason on the job, upscaled from an
+  approved 1K or 2K master [S17630] (official)).
   It also gives transparent cutouts and a layer split
   [S17630] (official). No other picture maker is used or taught here.
 - Pitfalls: model names and limits change monthly; record the model
@@ -112,7 +116,7 @@ sizes [S62]; IAB lightweight guidance [S63]. See banners playbook.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor
@@ -223,8 +227,9 @@ decision: each gives a measurement or a draft that you look at.
   paths. Open the SVG over the source at 400 per cent and look at
   corners and curves; snapped circles and lines can tidy away a
   wobble that was the charm of the sketch.
-- Never: a traced logo. A mark is rebuilt on the grid by the
-  `logo-designer`; a traced path is never a final mark. The same
+- Never: a raw trace as a logo. A symbol is made a clean master by
+  the logo order (5be); a client's mark is rebuilt by the
+  `logo-designer`. The same
   rights rule applies to a traced picture as to its source.
 
 ### Shaped Arabic and kashida in print (`packages/business-kit`)
@@ -233,7 +238,7 @@ decision: each gives a measurement or a draft that you look at.
   report, a bilingual card. The package renders shaped,
   bidirectional text to PDF and PNG and can justify Arabic lines
   with kashida, the stretch bar, in place of wide word gaps. The
-  `business-kit-designer` operates it for kit jobs; for a campaign
+  `logo-designer` operates it for kit jobs; for a campaign
   piece ask for the render through the Creative Director or use the
   tool if it is in your list.
 - Read: look at every justified paragraph at print size. Good
@@ -247,7 +252,7 @@ decision: each gives a measurement or a draft that you look at.
   ran in the right direction; it does not mean the page is well
   composed. That judgement is yours and the Arabic Editor's.
 - Pitfall: automatic kashida is for running text. Lettering for a
-  title is drawn or set by hand and judged as artwork.
+  title is set by code and judged as artwork.
 
 ### Motion templates (`packages/motion-html`)
 
@@ -266,9 +271,9 @@ decision: each gives a measurement or a draft that you look at.
   Not a layered Adobe file they cannot open.
 - A press job: a layout app with PDF/X export and preflight. Not a
   web design tool.
-- Animated banner or lower third: After Effects with a template
-  for editors (see [After Effects](library/d39/after-effects-depth.md)).
-- Concept or texture image: Nano Banana 3 through fal (see
+- Animated banner or lower third: hand it to `motion-design` (see
+  Motion templates above).
+- Concept or texture image: one of the three fal models by kind (see
   [AI images](playbooks/ai-images.md)). Not for logos.
 - A program must drive the tool: pick one with a documented API and
   read its rate limits today. Not a tool with no API.

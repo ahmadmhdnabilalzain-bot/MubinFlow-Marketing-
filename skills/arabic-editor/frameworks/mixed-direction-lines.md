@@ -45,7 +45,7 @@ Apply in order; each ends when the line passes the check beside it.
    (U+061C) and state it in the finding. [S1] The bar on embedding
    and isolate characters (U+202A to U+202E and U+2066 to U+2069)
    is for stored agency documents only: the document schema refuses
-   them there. In client text and client strings, client text may
+   them there. Client text and client strings may
    carry isolates: an isolate (U+2066 to U+2069) around a Latin handle
    or code is allowed and often right; an embedding (U+202A to U+202E)
    is still not. [S3][S13] See
@@ -59,7 +59,7 @@ Apply in order; each ends when the line passes the check beside it.
    See the ffmpeg pack's `arabic-captions-libass.md`.
 9. **Page and language**: in web copy the page sets its direction with
    `dir` on the html element, and text inserted at run time takes
-   `dir="auto"`. [S4] Each passage each passage in another language has
+   `dir="auto"`. [S4] Each passage in another language has
    its own lang attribute; use `ar` for Standard Arabic, with the
    region AE where the page is for the UAE. [S5][S8][S15][S16]
 
@@ -151,8 +151,8 @@ character is used anywhere. Not run here: the render on a device
 U+061F (؟) and U+061B (؛) are Arabic letters for ordering (class AL),
 U+060C (،) is a common separator (CS), U+066A (٪) a terminator (ET).
 None is "neutral". [S1] [unverified here: a platform's own handling]
-1. **Look the class up, do not guess.** Run
-   `node skills/arabic-editor/scripts/bidi-class.mjs "<string>"`.
+1. **Look the class up, do not guess.** The classes are above; the
+   check of `scripts/bidi-class.mjs` also runs on your text.
    Done when each mark beside the code has its class on the note.
 2. **Build a table per surface** (SMS, WhatsApp, email subject, app
    string, web, PDF): the string, the expected order, what to test.

@@ -38,7 +38,7 @@ and weigh most; no design "beat" claim without a side-by-side picture.
 
 ## Do
 1. Capture every rival in those four files, plus the references in
-   `docs/direction/horizonx-blueprint.md`, with
+   `docs/history/chat-owner-horizonx-blueprint.md`, with
    `node --import tsx tools/capture.mjs <url> --out <dir>`: home and
    one page of shown work (portfolio, sample card, case study), phone
    and desktop. Store pictures under `lab/w-visual-evidence/shots/`

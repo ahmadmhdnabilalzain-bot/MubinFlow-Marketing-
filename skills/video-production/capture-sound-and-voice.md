@@ -109,7 +109,7 @@ The agent writes the direction; a person in the room gives it. [judgment]
 
 - **Pace**: set the target words per minute from the length
   ([preproduction.md](preproduction.md) rates: English 130 to 160,
-  Arabic 110 to 150) and mark breath points in the script with a
+  Arabic 110 to 130) and mark breath points in the script with a
   slash. A nervous speaker rushes; ask for a pause after each
   sentence.
 - **Warmth**: ask the speaker to smile slightly and to talk to one
@@ -124,7 +124,7 @@ The agent writes the direction; a person in the room gives it. [judgment]
   with the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`); record a short test of the
   hard words first. For Arabic,
-  choose Modern Standard or Khaleeji from the audience (see
+  use formal Modern Standard Arabic unless the client asks for a dialect (see
   [music-and-sound.md](music-and-sound.md)).
 - **Emphasis**: mark one stressed word per sentence in the script (bold
   or underline); the viewer hears the claim and the number, not the

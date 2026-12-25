@@ -44,8 +44,8 @@ online. The Marketing Analyst reports that the Arabic Meta ad set
 arrived at the wrong price. The same Arabic banner, made from the same
 file, is in an email to 48,000 subscribers that is scheduled for 12:00.
 A creator posted a story at 09:15 using the ad copy.
-Roles: the PPC Specialist owns paid media and is reachable. The CRM and
-Email Specialist owns the email. The Community Manager owns organic
+Roles: the PPC Specialist owns paid media and is reachable. The Conversion
+Specialist owns the email. The Social Media Manager owns organic
 posts. The Operations Manager is in a meeting until 11:30. The client's
 CEO phoned the Account Manager at 10:40: "pull everything, post an
 apology on Instagram now, and honour every order so far". The Operations

@@ -5,7 +5,6 @@
 // own files), writes it beside the page and adds one script tag whose
 // hash stands in a Content-Security-Policy meta. The model's own script
 // is refused earlier (pageFaults); assembledFaults checks this result.
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -25,6 +24,10 @@ import { fillFaults } from './web-fill.mjs';
 import { NOTES } from './web-notes.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { withoutUnfiled } from './web-claims.mjs';
+import { codeFaults } from './code-look.mjs';
+import { DRAWN_BLOCKS, drawnFaults } from './drawn-objects.mjs';
+import { iconMarks } from './site-build/social.mjs';
+import { lateName, splitRuntime, sri } from './web-split.mjs';
 
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
@@ -35,16 +38,15 @@ export const LIMITS = { declared: 120000, runtime: 450000, mounts: 8 };
 
 const ids = (s) => [...s.matchAll(/'(sha256-[A-Za-z0-9+/=]+)'/g)]
   .map((m) => m[1]);
-const sri = (buf) => `sha256-${crypto.createHash('sha256').update(buf)
-  .digest('base64')}`;
 /** Lead ruling: only a page that places the ktx2-model block may carry
  * 'wasm-unsafe-eval' (the Meshopt decoder is WebAssembly). The Basis
  * transcoder also needs 'unsafe-eval' (embind builds functions from
  * strings), which no page may carry: see the ktx2 adapter. */
 export const WASM_BLOCK = 'ktx2-model';
 export const WASM_SRC = '\'wasm-unsafe-eval\'';
-export const cspOf = (hash, wasm = false) => ['default-src \'none\'',
-  `script-src '${hash}'${wasm ? ` ${WASM_SRC}` : ''}`,
+export const cspOf = (hashes, wasm = false) => ['default-src \'none\'',
+  `script-src ${[hashes].flat().map((h) => `'${h}'`).join(' ')}${
+    wasm ? ` ${WASM_SRC}` : ''}`,
   'style-src \'unsafe-inline\'',
   'img-src \'self\' data: blob:', 'media-src \'self\' blob:',
   'connect-src \'self\' blob: data:', 'font-src \'self\' data:',
@@ -81,9 +83,23 @@ async function check(m, cat, { files = [], dir, onFile }) {
   try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
     return { faults: [`${m.id}: data-mf-props is not valid JSON`] };
   }
+  if (!given || typeof given !== 'object' || Array.isArray(given)) {
+    return { faults: [`${m.id}: data-mf-props must be an object`] };
+  }
   const faults = withEnumRef(d, t.validateValue(d.props, given,
     `${m.id}.props`));
   const full = { ...t.defaultsOf(d.props), ...given };
+  try {
+    return await rest(m, d, { given, full, faults }, { files, dir, onFile });
+  } catch (e) {
+    // props the schema already refused must not crash a later check
+    if (faults.length) return { d, faults, props: full };
+    throw e;
+  }
+}
+
+/** The checks past the schema: files, stage, fill and media. */
+async function rest(m, d, { given, full, faults }, { files, dir, onFile }) {
   const placed = d.id === 'hls-film' ? { props: full, faults: [] }
     : placeFiles(d, full, files);
   faults.push(...placed.faults);
@@ -108,8 +124,19 @@ const declared = (rows) => rows.reduce((n, r) => n + r.d.budget.gzipBytes, 0);
 
 const head = (html, add) => html.replace(/<\/head>/i, `${add}\n</head>`);
 
+/** The page's own markup and script, under the one code check. The
+ * order's SVG files are its logo files; they may be inline. */
+function pageFaults(html, { files = [], dir }) {
+  const logos = files.filter((f) => /\.svg$/i.test(f)).map((f) =>
+    path.resolve(dir ?? '.', f)).filter((f) => fs.existsSync(f))
+    .map((f) => fs.readFileSync(f, 'utf8'));
+  return codeFaults([{ path: 'page.html', text: html }],
+    { icons: [...iconMarks(), ...logos] });
+}
+
 /** Assembles the page. `ctx`: { dir, files, catalogueFile, limits,
- * shape, onFile } (files: paths of the order's files in the build folder;
+ * shape, onFile, split } (split: a heavy runtime loads after the page, as
+ * every built site asks; files: paths of the order's files in the folder;
  * onFile: the client's filed testimonials and prices, web-facts.mjs). */
 export async function assemble(html, ctx) {
   const lim = { ...LIMITS, ...ctx.limits };
@@ -118,6 +145,10 @@ export async function assemble(html, ctx) {
   if (parseMounts(html).some((m) => m.id === BAKED_VIDEO)) return {
     ok: false, faults: [`${BAKED_VIDEO}: the build makes this mount from `
       + 'a video-fx-clip or mockup-screen-clip; do not write it'] };
+  // refused before any bake step spends work on it
+  const drawn = [...drawnFaults(parseMounts(html), ctx),
+    ...pageFaults(html, ctx)];
+  if (drawn.length) return { ok: false, faults: drawn };
   const made = await bakeAll(html, ctx, cat);
   if (made.faults.length) return { ok: false, faults: made.faults };
   html = made.html;
@@ -152,12 +183,11 @@ export async function assemble(html, ctx) {
   const file = ctx.runtime ?? RUNTIME;
   const code = await bundle(runtimeSource(done.entries, done.shapes,
     await pauseWords(), scenes));
-  fs.mkdirSync(ctx.dir, { recursive: true });
-  fs.writeFileSync(path.join(ctx.dir, file), code);
+  const { hashes } = splitRuntime(ctx.dir, file, code, ctx.split);
   const wasm = mounts.some((m) => m.id === WASM_BLOCK);
-  const hash = sri(code);
+  const [hash] = hashes;
   const tag = `<meta http-equiv="Content-Security-Policy"\n content="${
-    cspOf(hash, wasm)}">\n<script src="${file}" defer\n integrity="${
+    cspOf(hashes, wasm)}">\n<script src="${file}" defer\n integrity="${
     hash}"></script>`;
   const out = assembledFaults(head(done.html, tag), ctx.dir, lim, file);
   return out.length ? { ok: false, faults: out } : { ok: true,
@@ -208,6 +238,9 @@ async function place(html, mounts, rows, ctx) {
 /** Why an assembled page is not kept: only our script, its hash, size. */
 export function assembledFaults(html, dir, lim = LIMITS, name = RUNTIME) {
   const bad = [];
+  // the finished page holds no block that draws a picture from code
+  bad.push(...drawnFaults(parseMounts(html), { dir }).filter((f) =>
+    !f.startsWith('particle-form:')));
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((s) => !/\stype\s*=\s*["']?application\/ld\+json["'\s>]/i
       .test(`${s[1]} `));
@@ -226,18 +259,26 @@ export function assembledFaults(html, dir, lim = LIMITS, name = RUNTIME) {
   }
   const buf = fs.readFileSync(file);
   const want = sri(buf);
+  // the late part of a heavy runtime is named by the policy too
+  const late = path.join(dir, lateName(name));
+  const rest = fs.existsSync(late) ? fs.readFileSync(late) : null;
+  if (rest && !buf.includes(sri(rest))) bad.push('the late file is not '
+    + 'the one the runtime asks for');
   const csp = /http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i
     .exec(html)?.[1];
   if (!csp) bad.push('no Content-Security-Policy meta');
-  else if (ids(csp).join() !== want) bad.push('the CSP hash is not the '
-    + 'hash of the runtime file');
+  else if (ids(csp).join() !== [want, ...(rest ? [sri(rest)] : [])].join()) {
+    bad.push('the CSP hash is not the hash of the runtime file (or of its '
+      + 'late part)');
+  }
   if (csp?.includes(WASM_SRC) && !new RegExp(`data-mf-block\\s*=\\s*["']${
     WASM_BLOCK}["']`).test(html)) bad.push(`${WASM_SRC} is allowed only `
     + `on a page that places ${WASM_BLOCK}`);
   if (mine && !mine[1].includes(`integrity="${want}"`)) bad.push(
     'the script tag carries no matching integrity');
   if (/<script[^>]*src="https?:/i.test(html)) bad.push('an external script');
-  const gz = zlib.gzipSync(buf).length;
+  const gz = zlib.gzipSync(buf).length
+    + (rest ? zlib.gzipSync(rest).length : 0);
   if (gz > lim.runtime) bad.push(`the runtime is ${gz} gzip bytes; the `
     + `budget is ${lim.runtime}`);
   return bad;
@@ -258,7 +299,7 @@ export function placeable(cat = catalogue()) {
   const allowed = (d) => !scanText('index.html', `<div data-mf-block="${
     d.id}" data-x='${JSON.stringify(d.props)}'>`).length;
   return [...cat.values()].filter((d) => (ADAPTERS[d.id] || BAKES[d.id])
-    && !UNPLACEABLE[d.id] && allowed(d));
+    && !UNPLACEABLE[d.id] && !DRAWN_BLOCKS[d.id] && allowed(d));
 }
 
 /** One block's line of the list: id, what it does, props, its hint

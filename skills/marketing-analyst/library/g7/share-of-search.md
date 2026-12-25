@@ -18,7 +18,7 @@ indicator for share, never as share itself.
 - Source: Google Trends gives an anonymised, normalised sample on a
   0 to 100 scale; values depend on the set compared and are not counts
   [S6212]. Use Trends for direction; use Keyword Planner volumes for
-  ratios (needs the owner when paid).
+  ratios; the client's account holder exports them.
 - On Trends: compare all brands in one query set (up to five) so values
   share a scale; export weekly; compute shares from the indexed values.
 - Lag: brand search tends to lead sales; compare with sales at 0 to 12

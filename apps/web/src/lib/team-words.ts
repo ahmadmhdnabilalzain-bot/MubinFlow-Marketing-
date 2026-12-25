@@ -25,14 +25,43 @@ export const KINDS: Record<string, L> = {
   "schedule-config-fault": l("The settings of a scheduling order cannot "
     + "be read, so nothing is planned for it",
     "تتعذر قراءة إعدادات طلب جدولة، فلا يُخطط له شيء"),
+  "maker-paused": l("A paid order waits because the maker it needs is "
+    + "paused. Join the maker, then the order runs on",
+    "طلب مدفوع ينتظر لأن أداة الصنع اللازمة له متوقفة. أعيدوا ربطها "
+    + "فيستمر الطلب"),
+  "read-back-waiting": l("A paid website order waits for the page "
+    + "that reads its brief back to the client. Make that page",
+    "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "
+    + "الصفحة"),
+  "price-not-set": l("A client is ready to pay and no price is set. "
+    + "Nothing was charged. Set the price, then tell the client",
+    "عميل جاهز للدفع ولم يُحدَّد السعر. لم يُخصم أي مبلغ. حدّدوا السعر "
+    + "ثم أبلغوا العميل"),
+  "port-missing": l("A paid order cannot run: something it needs is not "
+    + "joined. Join it, then the order runs on",
+    "طلب مدفوع لا يمكن تنفيذه لأن أداة يحتاج إليها غير مربوطة. اربطوها "
+    + "فيستمر الطلب"),
+  "logo-brief-maker": l("A paid logo order waits: its brief cannot be "
+    + "made. Put right what is recorded, then it runs on",
+    "طلب شعار مدفوع ينتظر لأن موجزه لم يُنجز. أصلحوا السبب المسجل "
+    + "فيستمر الطلب"),
   "form-flood": l("A website form is far busier than usual. Look whether "
     + "it is an attack", "نموذج في أحد المواقع يستقبل أكثر من المعتاد "
     + "بكثير. تحققوا إن كان هجومًا"),
   "form-unsent": l("Website enquiries could not be e-mailed to a client",
     "تعذر إرسال استفسارات الموقع إلى العميل بالبريد"),
+  "launch-stuck": l("A website could not be put live and is waiting",
+    "تعذر نشر أحد المواقع وهو بالانتظار"),
+  "service-silent": l("The service that does the work has stopped "
+    + "answering. It must be restarted", "توقفت الخدمة التي تنجز العمل عن "
+    + "الاستجابة. يجب إعادة تشغيلها"),
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The launch goes on by itself", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. ويستمر النشر من تلقاء نفسه"),
+  "ads-held": l("An ads campaign is held and needs a look",
+    "حملة إعلانية متوقفة وتحتاج إلى مراجعة"),
+  "ads-release": l("A regulated ad's words need a person to read them",
+    "كلمات إعلان لنشاط خاضع للتنظيم تحتاج إلى مراجعة قبل النشر"),
   "silence-setting-unread": l("The client's answer time could not be "
     + "read, so nothing is approved by silence", "تعذرت قراءة مهلة رد "
     + "العميل، فلا يُعتمد شيء بالسكوت"),
@@ -54,6 +83,11 @@ export const WORDS = {
   apply: l("Show", "عرض"), order: l("Order", "الطلب"),
   piece: l("Piece", "القطعة"), recorded: l("What was recorded",
     "ما سُجل"), view: l("Open the piece or order", "فتح القطعة أو الطلب"),
+  retryLaunch: l("Try the launch again", "إعادة محاولة النشر"),
+  retryLaunchWhy: l("This website failed to launch three times and waits. "
+    + "Put right what stopped it, then let it try again.", "تعذر نشر هذا "
+    + "الموقع ثلاث مرات وهو بالانتظار. أصلحوا سبب التعذر ثم أعيدوا "
+    + "المحاولة."),
   owner: l("Open the order on the dashboard", "فتح الطلب في اللوحة"),
   back: l("Back to the queue", "العودة إلى القائمة"),
   take: l("Take it", "أتولاها"), giveBack: l("Give it back", "أتركها"),
@@ -80,6 +114,8 @@ export const ACTS: Record<string, L> = {
 export const REFUSED: Record<string, L> = {
   taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
   done: l("This one is already closed.", "هذا البند مغلق."),
+  changed: l("This changed since the page was read. Reload it.",
+    "تغير هذا البند منذ قراءة الصفحة. أعيدوا تحميلها."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
   "note-long": l("Your note is over 500 letters. Shorten it.",
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),

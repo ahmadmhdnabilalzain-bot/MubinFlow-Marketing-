@@ -124,3 +124,33 @@ test('more than 25 posts an hour on one account is held', () => {
   }));
   assert.ok(settings(p).includes('cap'));
 });
+
+const NOW = '2027-01-01T00:00:00Z';
+const times = (change) => {
+  const p = sound();
+  change(p.posts[0]);
+  return checkPlan(p, { now: NOW }).filter((f) => f.setting === 'time')
+    .map((f) => `${f.severity}: ${f.reason}`);
+};
+
+test('a date gone by is an error: it would post at once', () => {
+  const [f] = times((x) => { x.scheduledFor = '2026-12-05T19:30:00'; });
+  assert.match(f, /^error: .*gone by/);
+});
+
+test('a row over 15 minutes from the calendar time is an error', () => {
+  const off = times((x) => { x.calendarAt = '2027-01-05T15:14:00Z'; });
+  assert.match(off[0], /^error: .*calendar/);
+  assert.deepEqual(times((x) => {
+    x.calendarAt = '2027-01-05T15:15:00Z';
+  }), []);
+});
+
+test('a date that is not in the calendar is flagged', () => {
+  for (const at of ['2027-02-30T10:00:00+04:00', '2027-04-31T10:00:00+04:00']) {
+    const out = checkPlan({ posts: [{ id: 'p1', content: 'x',
+      scheduledFor: at, platforms: [{ platform: 'instagram' }] }] },
+    { now: '2026-12-21T06:00:00Z' });
+    assert.match(out.map((f) => f.reason).join(), /not a real date/);
+  }
+});

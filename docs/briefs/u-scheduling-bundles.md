@@ -47,7 +47,7 @@ Read first: `CLAUDE.md` (Worker, Everyone); `LEDGER.md` 4fz, 4gg,
    `content-package-handoff.md` point to it where a content client
    asks for posting. One worked example: an invented UAE client,
    one month, four posts a week across platforms, times in GST.
-2. `skills/costing-analyst/`: the scheduling cost lines (framework
+2. `skills/costing/`: the scheduling cost lines (framework
    or service-route lines, wherever the pack keeps per-service
    lines) and a worked example for the month in item 1, showing the
    sheet, x 5, VAT handling as the pack already does, and the check

@@ -36,7 +36,7 @@ as seen; judged as AI characters in the account file. Newest first.
   ball felt, clay court dust, smooth metallic car paint.
 - People: Carlos Alcaraz in white tennis polo and shorts; face, eyes, hands,
   and full body visible playing tennis; no lip-sync; continuous outfit.
-- Product: Grey BMW 3 Series sedan (license plate M PH 3537) and BMW-branded
+- Product: Grey BMW 3 Series sedan (license plate [plate]) and BMW-branded
   yellow tennis balls.
 - Set, place: Outdoor clay tennis court with green backdrop, and a paved
   two-lane desert/mountain road.
@@ -119,7 +119,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - Edit pace: Starts moderate (~5 cuts in first 10s), accelerating to fast
   (~10-12 cuts per 10s) during the driving montage.
 - Ending, CTA: Cross-dissolves to the BMW logo, 'THE ULTIMATE DRIVING
-  MACHINE.', phone number '1-800-334-4BMW', and 1996 USA Olympic Team logos.
+  MACHINE.', phone number '[phone]', and 1996 USA Olympic Team logos.
 - Generation notes: Authentic 1990s analog broadcast texture, synchronized
   formation driving of six identical E36 BMWs on a salt flat, and exact
   brand/Olympic logos would require real footage or 3D assets.

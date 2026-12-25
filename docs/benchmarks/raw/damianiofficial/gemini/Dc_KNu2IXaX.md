@@ -41,6 +41,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   glasses. AI must maintain exact facial likeness, a small wing/leaf tattoo on
   her right shoulder blade, consistent pink coral leaf jewelry, and natural
   hand-to-jewelry interactions.
+  (their answer; we never recreate a real person)
 
 **product_shots**: Macro and close-up shots of rose gold leaf-motif high jewelry
   with pink cabochon stones: bracelet (00:10, 00:18, 00:43), earrings (00:22,
@@ -83,5 +84,6 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **real_product_or_venue_needed**: Real high jewelry pieces (or exact 3D renders)
   and an authentic Italian lakefront villa are needed for luxury authenticity.
+  (their answer; we hold the client's own photograph)
 
 **confidence**: 0.95

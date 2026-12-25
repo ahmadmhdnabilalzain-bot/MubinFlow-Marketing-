@@ -12,7 +12,7 @@ const AD = new URL('../../packages/ad-report/src/index.ts',
 export async function winnersOf(raw, o = {}) {
   if (!Array.isArray(raw) || raw.length === 0) return null;
   const ad = await import(AD);
-  const { rows, notRead } = ad.readCreativeRows(raw);
+  const { rows, notRead } = ad.readCreativeRows(raw, o.before);
   const metric = o.metric ?? 'ctr';
   const ranking = ad.rankAds(rows, { metric });
   return { metric, read: rows.length, notRead,

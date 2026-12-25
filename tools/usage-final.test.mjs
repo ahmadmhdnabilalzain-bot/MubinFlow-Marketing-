@@ -14,9 +14,10 @@ const life = Object.assign({}, ...fs.readdirSync(
   .artifacts));
 const { services } = json("org/services.json");
 
-// What leaves the agency as the client's finished work.
+// What leaves the agency as the client's finished work. No email
+// campaign is one: we make none for clients (LEDGER 4uf).
 const FINAL = ["website-launch", "campaign-build", "seo-change-set",
-  "email-campaign", "landing-page-build", "business-kit",
+  "landing-page-build", "business-kit",
   "service-update"];
 // A piece of a calendar is covered by the report of its cycle: the
 // weekly service-update needs a signed usage-report for the cycle.

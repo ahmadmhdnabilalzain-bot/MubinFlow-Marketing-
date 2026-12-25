@@ -40,8 +40,8 @@ for a width; the table above is the rule it encodes.
 Write one line each, so a reviewer can repeat it:
 
 1. Primary to stacked: stack the two names; keep symbol.
-2. Stacked to compact: drop the tagline and the secondary name; keep
-   the symbol and one name.
+2. Stacked to compact: drop the tagline; keep the symbol and both
+   names, or the symbol alone if both cannot fit.
 3. Compact to symbol: drop all text; the symbol must stand alone
    (test with the name hidden).
 4. Symbol to optical small: thicken strokes, open counters, drop

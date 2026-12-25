@@ -4,7 +4,9 @@
 import {
   marketingOk, marketingRefuse, type MarketingMediaRequest,
 } from "@payroll/marketing/marketing";
-import { refuseYoung } from "./adults";
+import { refuseEmirati, refuseYoung } from "./adults";
+import { emiratiVoiceFault }
+  from "../../../tools/lib/national-dress.mjs";
 import { refuseCopied } from "./copy-guard";
 import { priceAgeDays } from "./prices";
 import { readSheet } from "./sheet";
@@ -12,9 +14,9 @@ import { elevenMusic } from "./eleven-music";
 import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
 import { falAdapter } from "./adapter-fal";
-import { falVoice, FAL_VOICE_MODEL } from "./fal-speech";
+import { falVoice } from "./fal-speech";
 import { chooseVideo } from "./video-routing";
-import { whyNotAllowed } from "./gen-models";
+import { pictureModelFor, whyNotAllowed } from "./gen-models";
 import type {
   GeneratingMediaOptions, Kind, MediaAdapter, Purpose,
 } from "./types";
@@ -35,12 +37,12 @@ MediaAdapter | "render" | "none" {
 
 export type ChosenBy = "setting" | "request" | "route";
 
-/** Where a model name goes (LEDGER 4pa, 4pc): "auto" for a picture is
- * Nano Banana 3; "auto" for a film takes the routing rule
- * (video-routing.ts). Any other picture or film model is refused here,
- * whoever named it: a host setting, a sheet or a caller. Both models
- * and the picture model are made on fal. Lip-sync is removed: only
- * Muse and Happy Wan make or change film. */
+/** Where a model name goes (LEDGER 4pa, 4zm): "auto" for a picture is
+ * chosen by its kind (gen-models.ts); "auto" for a film takes the
+ * routing rule (video-routing.ts). Any model off the allow-list is
+ * refused here, whoever named it: a host setting, a sheet or a caller.
+ * Every one is made on fal. Lip-sync is removed: only Muse and Happy
+ * Wan make or change film. */
 async function route(r: MarketingMediaRequest,
   sheet: import("./sheet").Sheet) {
   if ((r.kind !== "image" && r.kind !== "video"))
@@ -48,7 +50,7 @@ async function route(r: MarketingMediaRequest,
   const kind = r.kind === "image" ? "picture" : "video";
   let model = r.model, routed = false;
   if (model === "auto" && kind === "picture") {
-    model = "nano_banana_3"; routed = true;
+    model = pictureModelFor(sheet.job, r.asked); routed = true;
   } else if (model === "auto") {
     const roles = (sheet.references ?? []).map((x) => x.role);
     const c = chooseVideo({ roles,
@@ -63,30 +65,45 @@ async function route(r: MarketingMediaRequest,
   return marketingOk({ request: { ...r, model }, routed });
 }
 
-/** Checks a paid request in full before anything is spent. The model
- * the host set for this kind and purpose replaces the request's. */
-export async function prepare(o: GeneratingMediaOptions, client: string,
-  r0: MarketingMediaRequest) {
-  if (r0.step === "render") return marketingOk({ render: true as const });
-  const s = await readSheet(o.files, client, r0.requestSheet);
-  if (!s.ok) return s;
-  if (r0.kind === "image" || r0.kind === "video") {
+/** Why these words may not be sent, or nothing: the plan's before the
+ * sheet is priced, and the written ones before they are paid. */
+export async function refusedWords(o: GeneratingMediaOptions,
+  client: string, kind: string,
+  s: { sheet: import("./sheet").Sheet }) {
+  if (kind === "image" || kind === "video") {
     const bad = refuseCopied([s.sheet.prompt], await o.noteCheck(client));
     if (bad) return refuse(bad.message);
     const young = refuseYoung([s.sheet.prompt],
       (s.sheet.references?.length ?? 0) > 0);
     if (young) return refuse(young.message);
+    const emirati = refuseEmirati([s.sheet.prompt]);
+    if (emirati) return refuse(emirati.message);
   }
+  // a voice sheet's prompt is the words to be spoken
+  if (kind === "voice") {
+    const why = emiratiVoiceFault(s.sheet.prompt);
+    if (why) return refuse(`refused: ${why}`);
+  }
+  return undefined;
+}
+
+/** Checks a paid request in full before anything is spent. The model
+ * the host set for this kind and purpose replaces the request's. */
+export async function prepare(o: GeneratingMediaOptions, client: string,
+  r0: MarketingMediaRequest) {
+  if (r0.step === "render") return marketingOk({ render: true as const });
+  if (r0.kind === "music" && !o.musicPlanInPlace) return refuse(
+    "generated music is refused: the music plan that covers client work "
+    + "is not set as in place; use licensed library music");
+  const s = await readSheet(o.files, client, r0.requestSheet);
+  if (!s.ok) return s;
+  const bad = await refusedWords(o, client, r0.kind, s);
+  if (bad) return bad;
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
   const r1a = set ? { ...r0, provider: set.provider, model: set.model }
     : r0;
-  // no ElevenLabs key set, a fal key set: voice runs through fal
-  const viaFal = r1a.kind === "voice" && r1a.provider === "elevenlabs"
-    && !o.keys.slots.elevenlabs?.ref && !!o.keys.slots.fal?.ref;
-  const r1 = viaFal ? { ...r1a, provider: "fal" as const,
-    model: FAL_VOICE_MODEL } : r1a;
-  const routed = await route(r1, s.sheet);
+  const routed = await route(r1a, s.sheet);
   if (!routed.ok) return routed;
   const r = routed.request;
   const adapter = adapterFor(r);

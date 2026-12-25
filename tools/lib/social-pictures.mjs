@@ -62,9 +62,8 @@ export function standInPng(size = 64) {
  * packages/media-gen (the plan is checked and priced first, the call
  * is metered and capped by the usage gateway): the loop's render port.
  * Returns { content, files, note, costUsd } or throws the reason. */
-async function render({ prompt, ratio, job, dir, planId, people,
+async function render({ prompt: full, ratio, job, dir, planId,
   stage, read }) {
-  const full = prompt + (people ? PEOPLE_TAIL : TAIL);
   // nothing reaches the model unread for age
   await admit(full, read ?? makeReader({ job, dir }));
   const { writeCap, withUsage, gatedHttp } = await import('./usage.mjs');
@@ -91,7 +90,7 @@ async function render({ prompt, ratio, job, dir, planId, people,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   const got = await withUsage({ actions: ACTIONS,
     job, step: 'social-picture',
-    role: 'media-generation', planId, checklist: files },
+    role: 'generation-specialist', planId, checklist: files },
     () => m.runFalOp({ ...c, planId }, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
@@ -141,7 +140,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
     const ask = d.ask ?? ((c) => withUsage({ actions: ACTIONS,
       job, step: `social-picture-${
-      c.step}`, role: 'media-generation', service: 'social-content' },
+      c.step}`, role: 'generation-specialist', service: 'social-content' },
       () => seat(c)));
     const shot = (plan, stage, planId) => {
       // the full prompt is checked against the art direction before any
@@ -156,6 +155,8 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
       planCheck: d.planCheck,
+      fixed: [d.people ? PEOPLE_TAIL : TAIL],
+      shelf: { dir, take: true, refs: [ratio, d.people ?? null] },
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
     { config: d.config,
@@ -202,7 +203,7 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
       const seat = orderAsk(claudeAsk, order);
       ask = (c) => withUsage({ actions: ACTIONS,
         job, step: `social-picture-${c.step}`,
-        role: 'media-generation', service: 'social-content' },
+        role: 'generation-specialist', service: 'social-content' },
       () => seat(c));
     }
     // the model and size are the table's, by the final's use (4zm)

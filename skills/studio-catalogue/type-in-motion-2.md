@@ -132,7 +132,7 @@ Languages: en and ar.
 
 Properties:
 
-- `items` (list of text {text, lang}, 1 or 2, required): The facts, top to
+- `items` (list of text {text, lang}, 1 to 5, required): The facts, top to
   bottom, one language each (1 to 5).
 - `size` (number, 44 to 200, default 84): Pixels at the Latin scale; shrunk to
   fit the safe width.

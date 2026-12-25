@@ -20,6 +20,8 @@ not, the line does not run. Nothing here claims regulator acceptance.
   Refuse when quotes are edited or invented.
 - rated #1, best, الأفضل: needs the survey or ranking, date, base, who ran it.
   Refuse when no source, or a source the client paid to win.
+  In an ad, the ad words gate refuses best, first and number one even
+  with proof: state the sourced fact instead.
 - limited seats, only N left: needs the real cap and the live count, same day.
   Refuse when the cap is not real, or a timer resets.
 - guaranteed, ضمان, مضمون: needs a contract term the client will

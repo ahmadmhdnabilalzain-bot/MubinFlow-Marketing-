@@ -1,20 +1,19 @@
 {
   "card": "card-s-2",
-  "headline": "One name. A complete system for your field.",
+  "headline": "Complete business systems built for the work you do.",
   "outcome": "passed",
   "reasons": [],
   "rounds": 1,
-  "costUsd": 0.1499,
-  "seconds": 49,
+  "costUsd": 0.3703,
+  "seconds": 50,
   "linesRead": [
-    "One name. A complete system for your field.",
-    "Choose MubinFlow - Insurance Brokers to run the whole brokerage, or MubinFlow - Marketing to cover everything your company's marketing needs, in Arabic and English.",
     "MubinFlow",
-    "MubinFlow - Insurance Brokers",
-    "Live",
+    "Complete business systems built for the work you do.",
+    "See the screens brokers and campaign teams work in, and follow a building from drawing to handover on one shared record.",
+    "Start Marketing",
     "Book a demo",
+    "MubinFlow - Insurance Brokers",
     "MubinFlow - Marketing",
-    "Live",
-    "Start Marketing"
+    "MubinFlow - Projects"
   ]
 }

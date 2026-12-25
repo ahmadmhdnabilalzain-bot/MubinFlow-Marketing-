@@ -2,41 +2,6 @@
 
 Answer from the pack alone. Each shows the expected answer and file.
 
-### Q1
-What is the cap on end-of-service gratuity, and what pay is it calculated on?
-
-Expected: Total gratuity must not exceed two years' wage; it is calculated on
-the last basic salary only, not allowances. Entitlement starts after one year
-of continuous service.
-
-File: hiring-onboarding.md
-
-### Q2
-How is gratuity counted for a person with seven years' service?
-
-Expected: 21 days of basic salary for each of the first five years and 30 days
-for each year after the fifth, pro rata for fractions: 105 + 60 = 165 days.
-Paid with all wages within 14 days of the contract ending.
-
-File: hiring-onboarding.md
-
-### Q3
-What is the longest probation period, and what notice does the employer give
-to end it?
-
-Expected: Six months, not extended; 14 days' written notice by the employer.
-
-File: hiring-onboarding.md
-
-### Q4
-What is the notice period range in the labour law, and what is owed if it is
-not served?
-
-Expected: 30 to 90 days, paid in full during the period; the side that does
-not serve it pays the other an allowance based on the last wage.
-
-File: hiring-onboarding.md
-
 ### Q5
 Within what time must a VAT return be filed, and how often for a business
 under AED 150 million turnover?
@@ -102,9 +67,9 @@ File: scope-and-new-orders.md
 ### Q12
 Can out-of-scope work begin on a verbal yes?
 
-Expected: No. No signature, no start, and no goodwill cap or free extra: one
-free revision is in the price; more is a new order at the owner's price,
-paid first.
+Expected: No. No signature, no start, and no goodwill cap or free extra:
+the free changes (one per social piece, two per website or logo) are in the
+price; more is a new order at the owner's price, paid first.
 
 File: scope-and-new-orders.md
 
@@ -172,30 +137,12 @@ apart.
 
 File: team-leadership.md
 
-### Q20
-Which UAE Emiratisation rules apply to a 22-person agency?
-
-Expected: The 2 per cent yearly rule is for 50 or more staff; establishments
-with 20 to 49 staff in 14 listed activities (information and communications
-among them) had to hire one in 2024 and one more in 2025 and must now keep the
-number. Check the activity list; the corporate service provider confirms.
-
-File: hiring-onboarding.md
-
-### Q21
-What does the Wage Protection System flag, and from when?
-
-Expected: A delay in paying wages after the due date: alerts from the second
-day, with fines rising later. Payroll release is the owner's.
-
-File: hiring-onboarding.md
-
 ### Q22
 Who presents at a quarterly review, and what does the agent do?
 
-Expected: A person presents (the Managing Director for the owner, the account
-manager for a client). The agent cannot attend; it prepares the one-page
-decision, evidence, hard-questions sheet, speaker notes and the record.
+Expected: Only the owner presents, and only at a meeting the owner holds; a
+client gets the written report. The agent cannot attend; it prepares the
+one-page decision, evidence, hard-questions sheet, speaker notes and the record.
 
 File: reviews-in-the-room.md
 
@@ -215,8 +162,8 @@ What is the monthly check of actual spend against the cost sheet, and what
 does operations do when it fails?
 
 Expected: Per package client, sum actual spend on the sheet's paid services
-against the Costing Analyst's estimate; flag when more than 20 per cent over,
-naming the line that moved; send the flag to the Costing Analyst for a new
+against the Project Manager's estimate; flag when more than 20 per cent over,
+naming the line that moved; send the flag to the Project Manager for a new
 sheet and to the Managing Director. Operations never re-prices.
 
 File: agency-financials.md

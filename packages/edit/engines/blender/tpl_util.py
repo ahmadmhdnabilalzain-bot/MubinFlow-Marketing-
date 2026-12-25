@@ -8,6 +8,15 @@ import bpy
 from mathutils import Vector
 
 
+def shapes_only_for_a_test(j):
+    """A scene built from shapes is never a client render (5bd)."""
+    if j.get("use") not in ("camera-plan", "test"):
+        raise SystemExit(
+            "refused: this scene is built from shapes, for a camera plan "
+            "or a test only; for a client render give a supplied, scanned "
+            "or generated model")
+
+
 def job():
     with open(sys.argv[sys.argv.index("--") + 1]) as f:
         return json.load(f)

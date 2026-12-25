@@ -13,9 +13,9 @@ import { amendedSuite } from './lib/visual-flow-amend.mjs';
 
 const IB = 'MubinFlow - Insurance Brokers';
 const MK = 'MubinFlow - Marketing';
-const SIX = ['Projects Management', 'Legal', 'F&B', 'Event Management',
+const SIX = ['Projects', 'Legal', 'F&B', 'Event Management',
   'Facilities Management', 'Factories'].map((n) => `MubinFlow - ${n}`);
-const HOW = 'Each live product shows a Live mark naming it.';
+const HOW = 'Each product is named with its action.';
 const two = { live: [IB, MK], next: [], coming: [] };
 const eight = { live: [IB, MK], next: [], coming: SIX, comingCount: 6 };
 

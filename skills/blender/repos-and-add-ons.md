@@ -1,8 +1,8 @@
 # Open repositories, add-ons and free libraries
 
-Verified: 2026-12-13. Licence files were read from each repository
-and last-activity dates from the GitHub search listing the same day
-[S427]. Nothing here is vendored into this repository.
+Verified: 2026-12-13. Licence files were read from each repository and
+last-activity dates from the GitHub search listing the same day [S427]
+[unverified]. Nothing here is vendored into this repository.
 
 Read for: which open tools to use or study for cities, buildings,
 map import, scatter and sky, which free asset libraries are safe for
@@ -31,6 +31,10 @@ vendored into this repository.
   Most add-ons expose interactive operators that need a window or a
   context; a job runs one on a machine with a screen, saves a
   `.blend`, and renders headless from the saved file.
+
+Client pieces (`LEDGER.md` 5bd): objects and buildings come from
+generated, scanned or supplied models. A generator or modeller below is
+for tests, layout and camera plans, not for what the client is shown.
 
 ## Map and terrain import
 
@@ -85,7 +89,7 @@ its district and street method.
 (LICENSE read). Last push 2026-09-24; 1,555 stars. Interactive floor
 plans, floors, doors, windows and roofs; the README names version
 1.0.13 and Blender 4.0 compatibility [S422]. Headless: no, it is
-operator-driven. Verdict: **use** for modelling hero buildings by hand.
+operator-driven. Verdict: **use** for test massing only.
 
 **Blender Procedural Buildings** (github.com/wsparcie/procedural_
 buildings). Licence MIT (LICENSE read). Last push 2025-05-24. Geometry
@@ -120,17 +124,19 @@ no longer in development [S420]. Headless: not stated. Verdict:
 **study only** for the method; the agency's own geometry-nodes
 scatter (city-scatter-and-instancing.md) is the working route.
 
-**Sky**. Blender's own Sky Texture node (Multiple Scattering) is the
-default; no add-on is needed for a daylight city [S401]. A search for
-sky and atmosphere add-ons on 2026-12-13 returned no repository with
-a permissive licence worth adopting [S427]. Verdict: **use** the
-built-in node.
+**Sky**. Blender's own Sky Texture node (Multiple Scattering) is the default;
+no add-on is needed for a daylight city [S401]. A search for sky and
+atmosphere add-ons on 2026-12-13 returned no repository with a permissive
+licence worth adopting [S427] [unverified]. Verdict: **use** the built-in
+node.
 
-**Poly Haven** (polyhaven.com). All assets CC0: any purpose,
+**Poly Haven** (polyhaven.com). Facts only: not used in client work.
+All assets CC0: any purpose,
 commercial included [S417]. HDRIs, textures and models. Verdict:
 **use**; record each file name in the job note.
 
-**ambientCG** (ambientcg.com). All assets CC0, free for any purpose,
+**ambientCG** (ambientcg.com). Facts only: not used in client work.
+All assets CC0, free for any purpose,
 commercial included, without attribution [S425]. Textures and
 materials. Verdict: **use**.
 
@@ -209,12 +215,11 @@ beyond the machines. For one machine, a plain script is simpler.
   (city-streets-blocks-terrain.md), with the building and
   district generators studied for method; not a generator whose
   licence is missing.
-- Hero buildings: Building Tools (MIT) by hand, or the grammar
-  generator (Apache-2.0) from footprints; not a Pro or paid add-on
-  nobody has bought.
+- Hero buildings: a supplied, scanned or generated model (5bd); not a
+  hand build, and not a paid add-on nobody has bought.
 - One rented machine: a script; two or more at once: Flamenco; not
   hand-splitting frame ranges.
-- Assets: Poly Haven and ambientCG (CC0); not unlicensed models.
+- Assets: our own; no free-library asset.
 - Near alternative: study, then write: where a repository is
   missing a licence, learn the method and rebuild it in geometry
   nodes.

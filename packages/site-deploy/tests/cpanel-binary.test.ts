@@ -34,7 +34,7 @@ beforeAll(async () => {
     } else {
       const form = await new Response(Buffer.concat(chunks), { headers:
         { "content-type": req.headers["content-type"]! } }).formData();
-      const file = form.get("file-1");
+      const file = form.get("file-0");
       if (u.pathname.endsWith("upload_files") && file instanceof File) {
         if (refuseUpload) data = { succeeded: 0, failed: 1 };
         else {
@@ -59,6 +59,8 @@ const http: Http = (r) => fetchHttp({ ...r,
 const adapter = () => cpanelAdapter({ http, secret: "t",
   facts: { host: "h.example.ae", cpanelUser: "u" },
   review: { user: "r", pass: "p" } });
+const put = (path: string, bytes: Uint8Array) =>
+  adapter().files!.ops.write(`/public_html/${path}`, bytes);
 const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10,
   26, 10, 0, 0, 0xff, 0xfe]), randomBytes(4000)]);
 const font = randomBytes(3000);
@@ -66,48 +68,36 @@ const page = Buffer.from("<h1>مرحبا</h1>");
 
 describe("a cPanel upload", () => {
   it("sends pictures and fonts unharmed", async () => {
-    await adapter().deploy([{ path: "index.html", bytes: page },
-      { path: "a.png", bytes: png }, { path: "f.woff2", bytes: font }],
-    "live");
+    await put("index.html", page);
+    await put("a.png", png);
+    await put("f.woff2", font);
     expect(disk.get("/public_html/a.png")?.equals(png)).toBe(true);
     expect(disk.get("/public_html/f.woff2")?.equals(font)).toBe(true);
     expect(disk.get("/public_html/index.html")?.equals(page)).toBe(true);
   });
   it("says so when the host does not take the file", async () => {
     refuseUpload = true;
-    await expect(adapter().deploy([{ path: "b.png", bytes: png }], "live"))
-      .rejects.toThrow(/did not save/);
+    await expect(put("b.png", png)).rejects.toThrow(/did not save/);
     refuseUpload = false;
   });
-  it("never writes back a mangled copy of a picture", async () => {
+  it("never counts a mangled copy of a picture as a copy", async () => {
     disk.clear();
     disk.set("/public_html/a.png", Buffer.from(png));
     disk.set("/public_html/index.html", Buffer.from("old"));
-    const a = adapter();
-    const backup = await a.backup();
+    const backup = await adapter().backup();
     expect(backup.limits.join(" ")).toMatch(/1 pictures, fonts/);
-    const next = Buffer.from(randomBytes(500));
-    const deployed = await a.deploy([{ path: "a.png", bytes: next },
-      { path: "index.html", bytes: page }], "live");
-    await a.rollback({ backup, deployed });
-    expect(disk.get("/public_html/index.html")?.toString()).toBe("old");
-    expect(disk.get("/public_html/a.png")?.equals(next)).toBe(true);
+    expect(backup.files.map((f) => f.path)).toEqual(["index.html"]);
   });
 });
 
 describe("a page that is not UTF-8", () => {
-  it("is put back with its own letters", async () => {
+  it("is copied with its own letters", async () => {
     disk.clear();
     // "مرحبا" in windows-1256
     const old = Buffer.from([0x3c, 0x70, 0x3e, 0xe3, 0xd1, 0xcd, 0xc8,
       0xc7]);
     disk.set("/public_html/index.html", Buffer.from(old));
-    const a = adapter();
-    const backup = await a.backup();
+    const backup = await adapter().backup();
     expect(Buffer.from(backup.files[0]!.bytes).equals(old)).toBe(true);
-    const deployed = await a.deploy([{ path: "index.html", bytes: page }],
-      "live");
-    await a.rollback({ backup, deployed });
-    expect(disk.get("/public_html/index.html")?.equals(old)).toBe(true);
   });
 });

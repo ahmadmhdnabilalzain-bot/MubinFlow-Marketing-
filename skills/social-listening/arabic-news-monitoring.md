@@ -27,7 +27,8 @@ or alert before relying on it.
   [S28]. Feed addresses for other outlets were not confirmed on
   the check date [unverified]; look for the feed link on each site, and
   record the address you tested and the date.
-- Google Alerts: choose frequency, source types, language and region
+- Google Alerts (set up by the client's team in its own account; you
+  give the list): choose frequency, source types, language and region
   per alert, and the email account that receives it [S8]. Use one alert
   per language [judgment].
   The alert is a net, not a count; do not report its volume.

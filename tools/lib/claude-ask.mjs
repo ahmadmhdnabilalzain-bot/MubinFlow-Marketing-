@@ -10,11 +10,17 @@
 // may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { killOnStop, turnBeat } from "./turn-stop.mjs";
+import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
-import { isWarm, markWarm } from "./prefix-warmth.mjs";
+import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
+import { isWarm } from "./prefix-warmth.mjs";
+import { leadCache } from "./cache-lead.mjs";
+import { guidesText } from "./stable-guides.mjs";
+import { unstable } from "./stable-mark.mjs";
 import { claudeUnits } from "./prompt-cache.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./seat-cost.mjs";
@@ -31,11 +37,10 @@ const sameId = (m, want) => {
   return id === want || id.replace(/-\d{8}$/, '') === want;
 };
 
-/** The model that answered a call for `model`: the same id (maybe dated
- * or with a window suffix), or a newer release of the same family (a 5.6
- * asked, a 5.7 of that family served), which the provider may do without
- * notice. A namesake, an older release or another family is not
- * accepted. The usage line records the id. */
+/** For reading a FILED record only: does the model it names count for a
+ * seat asked as `model`: the same id (maybe dated or with a window
+ * suffix) or a newer release of the family. A live answer is held to the
+ * exact model (claude-pair takenFrom), never to this. */
 export function servedAs(model, served) {
   const want = String(model).replace(/\[.*$/, '');
   const exact = served.find((m) => sameId(m, want));
@@ -74,9 +79,9 @@ export function contentOf(task, files = [], notesRoot) {
   return [...blocks, { type: "text", text: task }];
 }
 
-function run(alias, system, content) {
+function run(model, system, content, started = () => {}) {
   return new Promise((resolve, reject) => {
-    const args = ["-p", "--model", alias, "--input-format", "stream-json",
+    const args = ["-p", "--model", model, "--input-format", "stream-json",
       "--output-format", "stream-json", "--verbose", "--tools", "",
       "--no-session-persistence",
       // the judge reads what it is sent, not the machine's plugins
@@ -85,8 +90,14 @@ function run(alias, system, content) {
       "--setting-sources", "local"];
     if (system) args.push("--system-prompt", system);
     const p = spawnClaude(args);
+    killOnStop(p);
+    const beat = turnBeat();
     let out = ""; let err = "";
-    p.stdout.on("data", (d) => (out += d));
+    p.stdout.on("data", (d) => {
+      out += d;
+      beat();
+      if (out.includes('"type":"assistant"')) started();
+    });
     p.stderr.on("data", (d) => (err += d));
     p.on("error", reject);
     p.on("close", (c) => {
@@ -101,33 +112,64 @@ function run(alias, system, content) {
   });
 }
 
-/** The door's prefix and whether the API's cache holds it now. */
-const warmth = (k, model) => ({ prefix: k.prefix,
-  warm: isWarm(k.prefix, Date.now(), model) });
+/** The text of this call the API's cache holds now: the whole system
+ * text, or the rules prefix alone, or nothing. */
+function warmth(k, system, model) {
+  const at = (text) => isWarm(text, Date.now(), model);
+  return at(system) ? { prefix: system, warm: true }
+    : { prefix: k.prefix, warm: at(k.prefix) };
+}
 
 /** One call: { text, costUsd, model }. Throws when the model that
- * answered is not the one asked for. Needs `withUsage` around it. */
+ * answered is not the one asked for. Needs `withUsage` around it.
+ * `guides`: repository files every call of this step reads whole; they
+ * go in the cached system text, once. Stable text given in `system`
+ * after stable-mark.mjs's mark is cached the same way, and is not read
+ * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions }) {
+  step, actions, actionText, notesRoot, guides = [], maker, queries,
+  cardWrite }) {
   const alias = aliasOf(model);
-  return gatedCommand({ provider: "anthropic", model, query: task,
-    actions, actionText: `${system}\n${task}`,
-    stepKind: step === "review" ? "review" : "make", askStep: step,
-    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, files.length, warmth(k, model)),
-    expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
-      task, files.length) }, async (k) => {
-    const full = withKnowledge(system, k);
+  // a rule read goes with its own rules only, a blind read with
+  // nothing but its line (rule-door.mjs)
+  const shape = { system, task, files, guides };
+  const rules = isRuleRead(shape);
+  const ruleRead = rules || isBlindRead(shape) ? shape : undefined;
+  // a maker's write carries its own guides only (maker-write.mjs)
+  const makerWrite = maker ? { system, task, files, guides, maker }
+    : undefined;
+  const own = ruleRead ?? makerWrite;
+  const systemOf = (k) => {
+    if (!own) return withKnowledge(system, k, guidesText(guides, k));
+    return k.prefix ? `${k.prefix}\n${system}` : system;
+  };
+  const passages = (k) => (own ? task : withPassages(task, k));
+  // a run of several pages reads one text for its actions, so each of
+  // its calls is given the same guides and passages
+  const acted = queries ? queries.join("\n") : task;
+  return gatedCommand({ provider: "anthropic", model, query: task, queries,
+    ...(cardWrite ? { cardWrite: { system, files, guides } } : {}),
+    actions, actionText: actionText ?? `${unstable(system)}
+${acted}`,
+    stepKind: ["review", "rank"].includes(step) ? "review" : "make",
+    askStep: step, ruleRead, makerWrite,
+    estimateUsd: (k) => { const full = systemOf(k);
+      return estimateSeatUsd(alias, full, passages(k),
+        files.length, warmth(k, full, model)); },
+    expectTokensIn: (k) => estimateSeatTokens(systemOf(k),
+      passages(k), files.length) }, async (k) => {
+    const full = systemOf(k);
     // no cap holds a call (LEDGER 4ui): its cost is logged against the
     // estimate and a call over it is flagged
-    const content = contentOf(withPassages(task, k), files);
-    const j = await run(alias, full, content);
+    const content = contentOf(passages(k), files,
+      notesRoot);
+    const j = await leadCache([k.prefix, full], model, (started) =>
+      run(model, full, content, started));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
-    markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
-    const at = servedAs(model, served);
-    if (!at) throw new Error(`asked for ${model}, served by ${served}`);
-    return { text: j.result, costUsd: j.total_cost_usd ?? null, model: at,
+    const at = takenFrom(model, served);
+    const text = rules ? findingsOnly(j.result) : j.result;
+    return { text, costUsd: j.total_cost_usd ?? null, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),
         // the pictures the call carried, for the usage line (fix-seat-sees)
         images: content.filter((b) => b.type === 'image').length } };

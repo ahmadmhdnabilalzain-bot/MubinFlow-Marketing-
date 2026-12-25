@@ -1,0 +1,4 @@
+en 390: {"dir":"ltr","zip":true,"records":["A kestrel-bakery.example 192.0.2.10","CNAME www.kestrel-bakery.example sites.mubinflow.example"],"guideSteps":22,"passwordFields":0,"hostAccess":0,"sideways":0}
+en 1440: {"dir":"ltr","zip":true,"records":["A kestrel-bakery.example 192.0.2.10","CNAME www.kestrel-bakery.example sites.mubinflow.example"],"guideSteps":22,"passwordFields":0,"hostAccess":0,"sideways":0}
+ar 390: {"dir":"rtl","zip":true,"records":["A kestrel-bakery.example 192.0.2.10","CNAME www.kestrel-bakery.example sites.mubinflow.example"],"guideSteps":22,"passwordFields":0,"hostAccess":0,"sideways":0}
+ar 1440: {"dir":"rtl","zip":true,"records":["A kestrel-bakery.example 192.0.2.10","CNAME www.kestrel-bakery.example sites.mubinflow.example"],"guideSteps":22,"passwordFields":0,"hostAccess":0,"sideways":0}

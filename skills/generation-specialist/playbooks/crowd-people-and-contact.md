@@ -13,7 +13,7 @@ Gap G17; route file `docs/benchmarks/routes/g17-*.md`. Built on
 
 ## Inputs
 
-One sheet for each generated character, each with its identity id; the shot
+One sheet for each generated character, each with its reference ids; the shot
 list from the production plan; where a crowd is needed, a clip from the
 client with its licence row. All people are generated
 characters; no real person is shown without the consent rows.
@@ -24,8 +24,8 @@ characters; no real person is shown without the consent rows.
 - Three to five: only far apart enough to read, or made in two halves.
 - Contact: by cuts (reach, cut, met, reaction), never one generated take.
 - A crowd: the client's own clip first; generated only from far.
-Near alternative: a composite of real extras; fits a hero crowd and
-needs a shoot day and releases.
+Near alternative: a composite of the client's own crowd footage, with
+releases; we book no shoot and no extras.
 
 ## Steps
 
@@ -49,7 +49,7 @@ needs a shoot day and releases.
    a wipe on a foreground object, or shoot wide and far so no face
    needs to read. Check that every face is distinct and no limb merges.
 5. A crowd, in this order:
-   - the client's or licensed crowd clip, with titles and grade added;
+   - the client's own crowd clip, with titles and grade added;
    - a wide generated crowd from far, faces blurred into light, with
      the camera behind or above, short (a few seconds);
    - a crowd of generic figures rendered in Blender for far shots;
@@ -84,7 +84,7 @@ version first; the payoff itself is not promised.
    frame): split by depth. Three to five distinct figures near, each on
    a sheet; the mass behind as far figures in silhouette or blurred
    light; or two plates joined (a far crowd plate and a near group
-   plate) by the compositor. Count faces in the plan: a shot row says
+   plate) by the film editor. Count faces in the plan: a shot row says
    "near 4, far mass". A model asked for forty faces repeats faces and
    shares limbs. Done when no row asks for more than five readable
    faces.
@@ -97,7 +97,7 @@ version first; the payoff itself is not promised.
 3. A vehicle roll: the geometry of a truck changes as it turns. Show
    the approach and the crest, cut to the dust cloud and one wheel in
    sand; or have the Blender route simulate the roll and hand the
-   plate to the compositor ([blender](../../blender/SKILL.md)). Done
+   plate to the film editor ([blender](../../blender/SKILL.md)). Done
    when no frame needs the body to rotate through the air.
 4. One attempt per version: the implied version first; if the client
    wants the full payoff, one attempt as a separate row; never a third.
@@ -114,7 +114,7 @@ the crowd source rows and licence rows, and the drift rows.
 - A contact take of one generation.
 - Five faces from one prompt with no sheets.
 - A crowd shown near, with faces that melt.
-- A licensed crowd with no licence row.
+- A client's crowd clip with no consent row.
 
 ## Effort
 

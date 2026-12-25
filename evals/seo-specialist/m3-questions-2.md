@@ -112,7 +112,7 @@ File: library/s3/question-mining.md
 A team has an AI draft for 12 service pages with technician facts. Ship,
 hold or refuse?
 
-Expected: Ship after the batch test and a human sample read; the facts and
+Expected: Ship after the batch test and the automated sample read; the facts and
   checks make the pages pass; a pilot first.
 
 File: library/s3/scaled-content-policy.md

@@ -31,8 +31,9 @@ File: `product-and-hook-frame.md`
 
 ### Q35 (selection)
 Drawn or photographed product?
-Expected answer: Photograph or lit model if it exists; drawn only when
-illustration is the brand style.
+Expected answer: The client's photograph, or a shot generated from it; a
+drawn stand-in stays in a layout animatic. Illustration, where it is the
+brand style, is generated or supplied.
 File: `product-and-hook-frame.md`
 
 ### Q36 (expert)
@@ -98,8 +99,9 @@ File: `tracking-and-repair.md`
 
 ### Q48 (expert)
 Moving camera and moving subject, clean plate?
-Expected answer: Needs hand work; say so and decline.
-File: `tracking-and-repair.md`
+Expected answer: Painting it out would need hand work, which is not done: say
+so, decline, and cut the shot or ask for a new take. File:
+`tracking-and-repair.md`
 
 ### Q49 (expert)
 What may differ between two candidates?
@@ -166,8 +168,9 @@ File: `method.md`
 
 ### Q61 (expert)
 Does every catalogue kind name a near alternative?
-Expected answer: Yes: all 87 carry a Near alternative line (D6).
-File: `catalogue/index.md`
+Expected answer: The 84 numbered entries in the kind files do (D6); the three
+GSAP entries (21, 41, 42) are not used and carry none. File:
+`catalogue/index.md`
 
 ### Q62 (expert)
 Kind 52 Arabic word stagger: near alternative and why?

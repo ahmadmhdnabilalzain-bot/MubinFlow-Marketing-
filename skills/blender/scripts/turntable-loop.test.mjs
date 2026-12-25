@@ -44,7 +44,10 @@ test('structure: guarded bpy import, flags, linear keys, N frames', () => {
 test('arguments: defaults, required object, bad frames', () => {
   const ok = py(LOAD + `a=m.parse_args(['x','--','--object','P']);`
     + `print(a.frames,a.degrees,a.axis,a.fps,a.swing)`);
-  assert.equal(ok.out, '240 360.0 Z 24 False', ok.err);
+  assert.equal(ok.out, '240 360.0 Z 30 False', ok.err);
+  const cine = py(LOAD + `a=m.parse_args(['x','--','--object','P',`
+    + `'--fps','24']);print(a.fps)`);
+  assert.equal(cine.out, '24', cine.err);
   const bad = py(LOAD + `m.parse_args(['x','--','--frames','240'])`);
   assert.notEqual(bad.code, 0);
   const few = py(LOAD

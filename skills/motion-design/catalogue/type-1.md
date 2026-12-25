@@ -8,10 +8,10 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - word stagger (any script): line 16
-- arabic word stagger (right to left): line 55
-- character stagger (latin only): line 95
-- scramble decode: line 131
-- variable weight hover: line 163
+- arabic word stagger (right to left): line 57
+- character stagger (latin only): line 99
+- scramble decode: line 136
+- variable weight hover: line 169
 
 ## 51. Word stagger (any script)
 

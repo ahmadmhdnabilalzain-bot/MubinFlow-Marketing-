@@ -26,7 +26,6 @@
   "graphic-designer": ["colour-type"],
   "marketing-strategist": ["strategy"],
   "account-manager": ["client-message"],
-  "media-generation": ["picture-product"],
   "generation-specialist": ["picture-product"],
   "arabic-editor": ["arabic-wording"],
   "logo-designer": ["logo-mark"],
@@ -61,6 +60,17 @@
    "does": "judge",
    "add": true,
    "actions": ["app-restyle"]},
+  "website-studies": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["website-studies"]},
+  "website-interaction": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["opening-interaction"]},
+  "website-interaction-review": {
+   "does": "judge",
+   "actions": ["opening-interaction"]},
   "website-copy": {
    "does": "call",
    "artefact": "words",
@@ -96,12 +106,12 @@
    "artefact": "concept",
    "add": true,
    "web": true,
-   "actions": ["web-concept", "headline-hook"]},
+   "actions": ["website-guide", "web-concept", "headline-hook"]},
   "concept-judge": {
    "does": "judge",
    "add": true,
    "web": true,
-   "actions": ["web-concept"]},
+   "actions": ["website-guide", "web-concept"]},
   "council": {
    "does": "judge",
    "add": true,
@@ -115,13 +125,13 @@
    "artefact": "concept",
    "add": true,
    "web": true,
-   "actions": ["web-concept"]},
+   "actions": ["website-guide", "web-concept"]},
   "concept-cards": {
    "does": "make",
    "artefact": "concept",
    "add": true,
    "web": true,
-   "actions": ["web-concept", "page-layout", "headline-hook"]},
+   "actions": ["website-guide", "web-concept", "page-layout", "headline-hook"]},
   "concept-preview": {
    "does": "call",
    "artefact": "page",
@@ -141,12 +151,20 @@
    "artefact": "design",
    "add": true,
    "web": true,
-   "actions": ["page-layout", "colour-type", "design-system"]},
+   "actions": ["website-guide", "page-layout", "colour-type", "design-system"]},
   "website-visuals": {
    "does": "call",
    "artefact": "picture",
    "add": true,
-   "actions": ["picture-place", "picture-product"]},
+   "actions": ["website-guide", "picture-place", "picture-product"]},
+  "film-prepare": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["film-prepare"]},
+  "scene": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["motion-script"]},
   "website-motion": {
    "does": "call",
    "artefact": "motion",
@@ -157,19 +175,19 @@
    "artefact": "page",
    "add": true,
    "web": true,
-   "actions": ["page-layout", "web-copy", "headline-hook"]},
+   "actions": ["website-guide", "page-layout", "web-copy", "headline-hook"]},
   "website-build-system": {
    "does": "call",
    "artefact": "system",
    "add": true,
    "web": true,
-   "actions": ["design-system", "page-layout"]},
+   "actions": ["website-guide", "design-system", "page-layout"]},
   "website-build-design-pass": {
    "does": "call",
    "artefact": "design",
    "add": true,
    "web": true,
-   "actions": ["page-layout", "colour-type"]},
+   "actions": ["website-guide", "page-layout", "colour-type"]},
   "measurement-plan": {
    "does": "call",
    "artefact": "plan",
@@ -298,6 +316,18 @@
   "social-monitors": {"does": "judge", "actions": ["app-screen"]},
   "social-lock": {"does": "judge", "actions": ["picture-person"]},
   "social-describe": {"does": "judge", "actions": ["film-shot"]},
+  "film-prepare": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["film-prepare"]},
+  "direct": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["film-shot", "film-prepare"]},
+  "film-blocking": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["film-prepare"]},
   "social-picture": {
    "does": "call",
    "artefact": "picture",
@@ -323,13 +353,21 @@
    "byPiece": true,
    "actions": ["caption", "headline-hook"]},
   "build-match": {"does": "judge", "actions": ["page-layout"]},
+  "bar-compare": {"does": "judge", "actions": ["page-layout"]},
   "bar-judge": {"does": "judge", "actions": ["page-layout"]},
   "bar-fresh": {"does": "judge", "actions": ["page-layout"]},
-  "card-preview": {
-   "does": "call",
+  "screen-choice": {
+   "add": true, "does": "call",
    "artefact": "page",
-   "actions": ["page-layout", "picture-product"]},
-  "cards-preview": {"does": "judge", "actions": ["picture-product"]},
+   "actions": ["website-guide", "page-layout", "app-screen"]},
+  "card-preview": {
+   "add": true, "does": "call",
+   "artefact": "page",
+   "actions": ["website-guide", "page-layout", "picture-product"]},
+  "screen-choice": {"add": true, "does": "judge",
+   "actions": ["website-guide", "app-screen"]},
+  "cards-preview": {"add": true, "does": "judge",
+   "actions": ["website-guide", "picture-product"]},
   "concept-distinct": {"does": "judge", "actions": ["strategy"]},
   "approve": {"does": "judge", "actions": ["strategy"]},
   "motion-notes": {"does": "judge", "actions": ["film-shot"]},
@@ -359,6 +397,9 @@
   ["^social-arabic-", "arabic-headlines"],
   ["^social-people-rewrite$", "social-people-rewrite"],
   ["^social-people-", "social-people-read"],
+  ["^website-interaction-review", "website-interaction-review"],
+  ["^website-interaction-", "website-interaction"],
+  ["^website-studies-", "website-studies"],
   ["^website-build-", "website-build"],
   ["^social-film-(draft|review|adjust)$", "social-picture"],
   ["^social-film-", "social-describe"],

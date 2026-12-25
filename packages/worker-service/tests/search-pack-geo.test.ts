@@ -101,7 +101,7 @@ describe("geoFilesOf", () => {
 describe("packFiles", () => {
   const set = changeSetOf(SITE, "d", [{ id: "title-missing",
     level: "high", owner: "seo-specialist", count: 1,
-    evidence: [{ url: SITE }] }]);
+    evidence: [{ url: SITE }] }], undefined, ["en", "ar"]);
   it("has no geo file unless it is given some", () => {
     expect(Object.keys(packFiles(set)).some((n) => n.startsWith("geo/")))
       .toBe(false);
@@ -123,7 +123,7 @@ const ports = (geo?: GeoRead): SearchPorts => ({
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined });
 async function order(p: SearchPorts): Promise<SearchOrder> {
-  const o = newOrder("G-1", "c1", SITE, false, BRIEF);
+  const o = newOrder("G-1", "c1", SITE, false, BRIEF, ["en", "ar"]);
   for (const [s, proof] of [["brief"], ["readback", "yes"],
     ["payment", "evt"]] as const) {
     expect(clientStep(o, s, proof).ok).toBe(true);
@@ -165,7 +165,7 @@ describe("the real adapters", () => {
         maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") });
       const p: SearchPorts = { ...ports(), audit: read,
         geoRead: read.geoRead, store: folderStore(dir) };
-      const o = newOrder("G-2", "c1", site.url, false, BRIEF);
+      const o = newOrder("G-2", "c1", site.url, false, BRIEF, ["en", "ar"]);
       for (const [s, proof] of [["brief"], ["readback", "yes"],
         ["payment", "evt"]] as const) clientStep(o, s, proof);
       await tick(o, p, "2026-12-21", rules);

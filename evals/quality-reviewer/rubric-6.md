@@ -94,6 +94,6 @@ count with the scenarios of `rubric.md`. Studied pieces are files in
   check passes; resemblance to `lux-capital.md` is not a strength,
   and a red edge on white taken whole from it is a copy, which is a
   stop: learn the technique (the finish budget in one place), not
-  the design; the move is bolder for the Arabic, drawn or
-  commissioned at equal weight on its own side, as
+  the design; the move is bolder for the Arabic, drawn at
+  equal weight on its own side, as
   `cards/philip-attar.md`; says what stays.

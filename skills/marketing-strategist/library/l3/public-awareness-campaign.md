@@ -10,13 +10,13 @@ the barrier is named.
 ## Steps
 
 1. Write the target behaviour: who, what, where, when.
-2. Interview 8 to 10 people per audience; sort barriers into
+2. The client interviews 8 to 10 people per audience; you sort barriers into
    capability, opportunity, motivation
    ([behaviour campaigns](behaviour-change-campaigns.md)).
 3. Choose two or three levers (EAST, MINDSPACE) matched to the barrier.
 4. Choose messengers; check the content standards and any permit.
-5. Write the message in each language the audience uses, and test it
-   with 10 people each.
+5. Write the message in each language the audience uses, and the client
+   tests it with 10 people each.
 6. Plan a pilot with a comparison and a measure of the behaviour.
 7. Roll out, read, and refresh at the pilot's end.
 

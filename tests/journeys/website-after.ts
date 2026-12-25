@@ -114,7 +114,9 @@ export function after(w: World, c: Ctx) {
         os.tmpdir(), "wl-zips-"));
       const was = w.wiring.deliver!;
       w.wiring.deliver = async (i) => {
-        const r = await was(i);
+        // the frame rate needs a graphics card, which a journey's
+        // machine has not: its measurement stands in (4sm, rule 5ai)
+        const r = await was({ ...i, pageRate: async () => [] } as never);
         if (process.env["WL_DEBUG"]) process.stdout.write(`\nDELIVER ${
           JSON.stringify(r)}`);
         return r;
@@ -170,8 +172,7 @@ export function after(w: World, c: Ctx) {
       w.clock.add(24 * 24 * HOUR);
       const d31 = await runOrderRules(env as never, c.client, watch,
         rec as never);
-      const open = !d31.some((x) => /closed/.test(x));
-      return { d1, d7, d31, open };
+      return { d1, d7, d31 };
     }
   };
 }

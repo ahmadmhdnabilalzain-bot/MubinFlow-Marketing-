@@ -15,7 +15,7 @@ do not state it. Back to
   Treat a Gulf dub as untested: plan the speech-to-text read-back and
   the Arabic gate (4me) before delivery. Hindi, Urdu, Persian, Tagalog and
   English variants are listed, useful for UAE audiences; each language
-  needs its own listener. The page lists 90 or more languages: read
+  needs its own read-back. The page lists 90 or more languages: read
   the live list before promising a language beyond these (re-read
   before quoting).
 - Flow (v2): create a project with one source, wait for the source to be
@@ -32,8 +32,9 @@ do not state it. Back to
 
 ## ElevenLabs voice changer
 
-- Use it for: speech or singing in another voice (`voice_id`, cloned or
-  designed), with `remove_background_noise` for field recordings. Avoid
+- Use it for: speech or singing in another voice (`voice_id`, designed or
+  library; never a clone), with `remove_background_noise` for field
+  recordings. Avoid
   it for an Arabic or Gulf accent: the accent list holds no Arabic or
   Gulf accent.
 - `eleven_voice_changer_v2` is the default (48 kHz out; ask for
@@ -48,6 +49,8 @@ do not state it. Back to
 
 ## ElevenLabs voice isolator
 
+- Use it for: cleaning a field recording's speech before a dub or a voice
+  change. Limits: not found on the pages read for this file.
 
 ## Choosing
 

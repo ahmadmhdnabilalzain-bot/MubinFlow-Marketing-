@@ -74,7 +74,7 @@
           "home-hero-cards"
         ],
         "words": "live-text",
-        "layout": "Three cards",
+        "layout": "One lead, two below",
         "layers": "One layer"
       }
     ],
@@ -97,7 +97,7 @@
         "page": "services",
         "by": "quality-reviewer",
         "verdict": "agree",
-        "note": "Cards align",
+        "note": "The lead leads",
         "date": "2027-06-19"
       },
       {

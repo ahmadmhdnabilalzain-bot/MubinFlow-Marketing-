@@ -5,6 +5,7 @@
 // run swaps only the Claude command for a stand-in (`useSpawn`): the
 // door, the cache and the usage line all run for real, the model does
 // not. The proof of a row is a file in docs/verification.
+import { standInBar } from "./sector-bar-standin.mjs";
 import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import os from "node:os";
@@ -20,10 +21,11 @@ export function standIn(state) {
     const p = new EventEmitter();
     p.stdout = new EventEmitter();
     p.stderr = new EventEmitter();
-    p.stdin = { end() {
+    p.stdin = { end(sent) {
       setImmediate(() => {
         p.stdout.emit("data", `${JSON.stringify({ type: "result",
-          result: state.text, total_cost_usd: 0, session_id: "stand-in",
+          result: state.text + standInBar(sent),
+          total_cost_usd: 0, session_id: "stand-in",
           usage: { input_tokens: 0, output_tokens: 0 },
           modelUsage: { [state.model]: {} } })}\n`);
         p.emit("close", 0);

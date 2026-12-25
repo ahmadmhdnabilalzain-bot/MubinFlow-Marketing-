@@ -27,9 +27,10 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 
 Rule: four passes, in this order, each with one question.
 
-1. **Mechanics (script):** run the lint. Done when each finding is fixed
-   or marked intended with a reason.
-2. **Sense (eye, aloud):** read it at speaking pace. Does it say what the
+1. **Mechanics (script):** read the lint's output; you have no command
+   line, so with none, check section 2's list by eye and say so. Done
+   when each finding is fixed or marked intended with a reason.
+2. **Sense (as speech):** read it at speaking pace. Does it say what the
    brief says, once, with nothing added? Done when the line can be
    paraphrased in English and matches the approved English.
 3. **Spelling and grammar (eye, slowly):** the rows in section 3, one pass

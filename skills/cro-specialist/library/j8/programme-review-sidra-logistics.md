@@ -18,7 +18,7 @@ Dates show build time as the longest stage (an average 32 days of the 69),
 then decision (19 days), then traffic (18 days live). The page has about
 260 accepted enquiries a month, so only large changes can be read in four
 weeks ([B2B pages](b2b-pages.md)). Process fix: a build-ready template
-for the quote page and one tester each week.
+for the quote page and one tester named at the firm each week.
 
 ## Backlog and value
 
@@ -33,8 +33,9 @@ value is stated as five, not 36.
 ## Plan
 
 Four tests, each with a stopping rule; one holdout of 10% for the pricing
-scenario box. Decision rights: the agency ships copy and layout, the firm
-signs claims and prices; the decision metric is accepted enquiries.
+scenario box. Decision rights: the agency writes copy and layout, the
+firm's developer ships them, the firm signs claims and prices; the
+decision metric is accepted enquiries.
 
 ## Check
 

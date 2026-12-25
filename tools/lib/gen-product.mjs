@@ -38,7 +38,7 @@ function screensRow(p) {
   const s = p.screens ?? {};
   for (const k of ['intake', 'setup', 'terms', 'strategy', 'plan', 'batch',
     'campaign', 'queue', 'grant', 'change', 'library', 'flagged', 'link',
-    'top-up', 'switch', 'order', 'concepts', 'handover', 'status']) {
+    'switch', 'order', 'concepts', 'handover', 'status']) {
     need(s[k] !== undefined, `screen ${k} is missing`);
   }
   return s;

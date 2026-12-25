@@ -18,16 +18,17 @@ English), UAE location, the question to answer, and the budget.
 
 1. Frame the question and write the tooling plan in the shape the
    checker reads (`plan.json`, see the script header).
-2. Access: Search Console property type
-   ([settings](search-console-settings.md)); read-only users only.
+2. Data: the client's export; Search Console property type
+   ([settings](search-console-settings.md)); no login taken (4rz).
 3. Crawl: configure first, crawl second
    ([crawl settings](crawl-audit-settings.md)).
 4. Data: keyword and competitor routes with cost
    ([data routes](keyword-competitor-data.md)).
 5. Speed, markup and Bing
    ([tools](speed-schema-bing-tools.md)).
-6. Run `node skills/seo-specialist/scripts/check-seo-tooling.mjs
-   plan.json`; fix every error; explain every warning.
+6. The tooling check (`scripts/check-seo-tooling.mjs`) runs on your
+   `plan.json` (without commands, it runs on your text); fix every error
+   and explain every warning.
 7. Read results against the question, not against the report.
 8. Hand in with the evidence and the limits.
 
@@ -37,8 +38,8 @@ English), UAE location, the question to answer, and the budget.
   tool, date and the sample.
 - Google's own data beats third-party estimates for the client's site.
 - One change at a time per URL set so a gain has one cause.
-- No action that contacts people, spends money or edits a live site
-  without sign-off through the performance-lead.
+- Money needs the owner; contacting people and editing a live site need
+  the client's release, through the performance-lead.
 
 
 ## Settings read from the vendors, 2026-12-14

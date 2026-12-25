@@ -14,6 +14,8 @@ const Rising = z.strictObject({
   kind: z.enum(["sound", "format", "subject", "phrase", "style", "event"]),
   whereSeen: text(1, 300),
   figures: marketingProse(400),
+  /** The rules of "rising" met: search, posts, strength, list. */
+  rulesMet: text(1, 80),
   firstSeen: IsoDate,
   fit: marketingProse(400),
   risk: marketingProse(400),
@@ -52,6 +54,21 @@ type Ctx = z.RefinementCtx;
 const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
   ctx.addIssue({ code: "custom", path: ["body", ...path], message });
 
+/** The call `trendCall` makes (engine): rising needs rules met from two
+ * kinds of source; the strength rule reads the posts the posts rule
+ * does, so they are one kind. */
+function checkRising(b: MarketingTrendWatchBody, ctx: Ctx) {
+  b.rising.forEach((r, i) => {
+    const kinds = new Set((r.rulesMet.toLowerCase()
+      .match(/\b(search|posts|strength|list)\b/g) ?? [])
+      .map((k) => k === "strength" ? "posts" : k));
+    if (kinds.size < 2) {
+      fail(ctx, ["rising", i, "rulesMet"],
+        "rising needs rules met from two kinds of source");
+    }
+  });
+}
+
 function checkDates(b: MarketingTrendWatchBody, ctx: Ctx) {
   const { from, to } = b.window;
   if (days(from, to) < 0 || days(from, to) > 7) {
@@ -77,6 +94,7 @@ export const MarketingTrendWatch = marketingArtifact(
   "trend-watch", MarketingTrendWatchBody,
 ).superRefine((doc, ctx) => {
   checkDates(doc.body, ctx);
+  checkRising(doc.body, ctx);
   requireBuiltFrom(doc, ctx, ["research-dossier"], "a trend watch");
 });
 export type MarketingTrendWatch = z.infer<typeof MarketingTrendWatch>;

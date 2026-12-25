@@ -16,7 +16,8 @@ import {
 import { queuedMessages }
   from "../../packages/worker-service/src/client-messages";
 import { Trail } from "./kit";
-import { payAndStart, signUp, world } from "./world";
+import { confirmLogoBrief, payAndStart, signUp, world }
+  from "./world";
 
 it("runs one logo order from sign-up to the zip", async () => {
   process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
@@ -31,6 +32,8 @@ it("runs one logo order from sign-up to the zip", async () => {
   say(`signed up: service logo-identity, order ${order}`);
   say(`unit after the verified payment: ${await payAndStart(w, t,
     up as Required<typeof up>)}`);
+  await confirmLogoBrief(w, client, order);
+  say("the client confirmed the logo brief");
   const records = pgRecords(w.h.db, w.h.time.iso);
   const ev = logoEvents(records);
   const env = jobsEnv(w.h, w.wiring, "live") as unknown as JobEnv;

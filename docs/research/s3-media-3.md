@@ -1,5 +1,8 @@
 # Stage 3 scout, media (part 3): other tools
 
+Since ruled: Remotion is not used, and no generation upscaler is used on
+film. No picture generator outside the three allowed models.
+
 Same tags as part 1. All pages read 2026-12-06 with `curl -sL`. For
 each tool the six points of the brief are answered in brief: 1 what
 it does, 2 how a job runs, 3 cost, 4 terms, 5 keys, 6 UAE. Where a

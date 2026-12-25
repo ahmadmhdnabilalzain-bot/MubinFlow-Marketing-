@@ -17,7 +17,9 @@ licence text beside it; a test fails if either is missing.
    with `lib/utils.ts`, and carry the notice into the site's own
    NOTICE file.
 2. Add what they import to the site's build: `radix-ui`,
-   `class-variance-authority`, `clsx`, `tailwind-merge`.
+   `class-variance-authority`, `clsx`, `tailwind-merge`. These and
+   Tailwind are not on `site_workspace`'s install allowlist: report
+   "not built: needs <name>" and write the component by hand.
 3. Set the colours and radius from the client's tokens (the design
    system), not shadcn's defaults. [judgment]
 4. To add another component, use shadcn's documented CLI or registry,

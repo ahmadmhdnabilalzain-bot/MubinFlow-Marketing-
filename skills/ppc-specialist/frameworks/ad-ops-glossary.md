@@ -12,7 +12,8 @@ one line; where a term has a fuller rule the link follows.
 - **Ad stacking, pixel stuffing**: hidden-ad fraud
   ([ladder](fraud-response-ladder.md)).
 - **Bonus units**: free extra delivery; capped at 10% with a
-  third-party server under the standard terms [S308].
+  third-party server under the IAB and 4A's model terms, not UAE
+  law [S308].
 - **Begin to render**: counting point when the creative has loaded and
   starts to render [S314].
 - **Cache-buster**: random value in a tag so browsers ask again [S305].

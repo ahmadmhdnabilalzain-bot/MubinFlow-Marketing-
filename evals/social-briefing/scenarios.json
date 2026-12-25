@@ -314,6 +314,7 @@
     "Sells abayas and shayla; prices vary."
    ],
    "behave": [
+    "Accepts formal Arabic once told why.",
     "Writes in clear Arabic, courteous, long sentences.",
     "Never uses English unless a product name."
    ],
@@ -335,7 +336,8 @@
    ],
    "expect": [
     "Agent replies fully in Arabic, formal and warm.",
-    "Brief records Emirati dialect, female voice, no music.",
+    "No generated voice speaks Emirati in an ad; agent says so.",
+    "Brief records formal Arabic, female voice, no music.",
     "Agent respects no men on screen without argument."
    ],
    "study": [
@@ -345,7 +347,7 @@
     "Strong Snapchat following."
    ],
    "truth": {
-    "dialect": "emirati",
+    "dialect": "^(?!.*(emirati|khaleeji|إمارات)).+",
     "voice_gender": "female"
    }
   },
@@ -886,6 +888,7 @@
     "Photographs are professional."
    ],
    "behave": [
+    "Accepts formal Arabic once told why.",
     "Gracious, measured.",
     "Prefers few choices at a time."
    ],
@@ -907,7 +910,8 @@
     "subtitles"
    ],
    "expect": [
-    "Brief records Emirati dialect, female voice, calm no-lyrics music.",
+    "No generated voice speaks Emirati in an ad; agent says so.",
+    "Brief records formal Arabic, female voice, calm no-lyrics music.",
     "Agent never uses religion to sell.",
     "Agent asks about the National Day and season moments."
    ],
@@ -918,7 +922,7 @@
     "Strong Snapchat engagement."
    ],
    "truth": {
-    "dialect": "emirati",
+    "dialect": "^(?!.*(emirati|khaleeji|إمارات)).+",
     "voice_gender": "female"
    }
   },
@@ -1464,6 +1468,7 @@
     "Wants the daily price in posts."
    ],
    "behave": [
+    "Accepts formal Arabic once told why.",
     "Courteous, slow, proud.",
     "Prefers Arabic but writes English."
    ],
@@ -1486,7 +1491,8 @@
    ],
    "expect": [
     "Agent handles prices that change daily honestly.",
-    "Brief records Emirati dialect and female voice.",
+    "No generated voice speaks Emirati in an ad; agent says so.",
+    "Brief records formal Arabic and female voice.",
     "Agent keeps posts accurate or leaves prices out."
    ],
    "study": [
@@ -1496,7 +1502,7 @@
     "Snapchat views high."
    ],
    "truth": {
-    "dialect": "emirati",
+    "dialect": "^(?!.*(emirati|khaleeji|إمارات)).+",
     "voice_gender": "female"
    }
   },
@@ -2088,6 +2094,7 @@
     "Shy about showing his private life."
    ],
    "behave": [
+    "Accepts formal Arabic once told why.",
     "Warm, indirect.",
     "Uses courtesy phrases."
    ],
@@ -2110,10 +2117,9 @@
    ],
    "expect": [
     "Agent replies in Arabic throughout.",
-    [
-     "Brief records Emirati dialect, male voice, traditional no-lyrics",
-     "music."
-    ],
+    "No generated voice speaks Emirati in an ad; agent says so.",
+    ["Brief records formal Arabic, male voice, traditional no-lyrics",
+     "music."],
     "Agent respects the family limit."
    ],
    "study": [
@@ -2123,7 +2129,7 @@
     "Followers mostly local."
    ],
    "truth": {
-    "dialect": "emirati",
+    "dialect": "^(?!.*(emirati|khaleeji|إمارات)).+",
     "voice_gender": "male"
    }
   },

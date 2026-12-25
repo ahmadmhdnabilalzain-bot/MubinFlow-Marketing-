@@ -11,9 +11,10 @@ motion or a bar comparison.
 Trigger: a brief that says portfolio, projects, "our work", case
 studies, a showreel or a gallery.
 Inputs: the project list with dates and place, the client's own media
-for each project, the approved wording, the languages (English, Modern
-Standard Arabic, Emirati Arabic where the client wants it), the build
-choice.
+for each project, the approved wording, the build choice, and the
+languages the client chose (Arabic is Modern Standard unless they ask
+for a dialect). Where this file says "both languages", "Arabic" or
+"English and Arabic", read: each language the client chose.
 Output: one story page per project, three index views, one reel (when
 the client has footage), a `qa-report`.
 

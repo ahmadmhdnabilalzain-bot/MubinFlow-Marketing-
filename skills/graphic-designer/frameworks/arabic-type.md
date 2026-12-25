@@ -33,7 +33,9 @@ x-height impression at the sizes you set.
 3. A UAE government design system uses Noto Kufi Arabic as primary
    and Alexandria as secondary Arabic faces, with Roboto and Inter for
    English [S29]: a good neutral choice when the client has no brand
-   face and wants a federal-feeling register [judgment].
+   face and wants a federal-feeling register, only for a government
+   client that requires that system. Our default with no brand face
+   is Inter and IBM Plex Sans Arabic [judgment].
 4. Brand-supplied Arabic faces win. If the brand has none, propose an
    Arabic companion to the Latin face and record it for sign-off.
 
@@ -187,8 +189,9 @@ compare in the layout tool at the same point size.
 1. Set both lines at the same point size and measure the Latin cap
    height and the Arabic alef height on the page, in millimetres.
 2. Scale the Arabic until the heights and the visual weight agree.
-   Arabic runs about 10 to 15 per cent larger in size than the Latin
-   beside it [judgment]: Latin 40 pt, Arabic 44 to 46 pt. Confirm by
+   Match the alef to the Latin cap height first; where the two
+   languages are equal, add 5 to 10 per cent [judgment]: Latin
+   40 pt, Arabic 42 to 44 pt. Confirm by
    eye at final size, then record the ratio in the spec.
 3. Leading: Arabic paragraphs 1.5 to 1.8 of the point size, because
    marks above and below the line need room; display lines 1.1 to 1.2

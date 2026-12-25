@@ -49,7 +49,7 @@ the screen view only; rotate, mirror and shrink before judging.
 
 1. Make the four versions above plus the mark at 16 px.
 2. Write what each version could be mistaken for, in one line each.
-3. Read the Arabic out loud, then in Latin; write both.
+3. Write how the Arabic reads aloud, then the Latin form.
 4. Check the colour pair against the sector's usual colours and against
    the colour-vision risk (about 1 in 12 men [S8309]).
 5. Record verdicts on a sheet: lens, finding, change made, who is

@@ -11,6 +11,9 @@ the facts with dates, and the client's approval papers when the
 sector is regulated. The platform is the Creative Director's to accept; you
 propose it with two rejected routes.
 
+Strategy and brochure work are not services on their own; use this inside
+an order that needs a platform or film, and as advice otherwise.
+
 ## Facts that shape the work
 
 - Outdoor copy: seven words or fewer, one idea, the business name
@@ -70,8 +73,8 @@ propose it with two rejected routes.
    Done when one route passes all five and two are rejected, each
    with its reason in a sentence.
 4. **Write the Arabic first-hand, not mirrored.** Write it from the
-   same stance with its own image, state the address ("you") and the
-   dialect call: Gulf for warmth, plain MSA for a line that must age
+   same stance with its own image, state the address ("you"); the
+   register is formal MSA unless the client asked for a dialect
    ([Arabic craft](../frameworks/arabic-craft.md),
    [address](../frameworks/arabic-address-gender.md)). Gloss it back.
    Done when the Arabic is not the English re-ordered.

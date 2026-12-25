@@ -25,7 +25,7 @@ the rehearsal files they cite in `docs/assessment/enterprise/`.
 ## Units (file sets do not overlap)
 
 - **FX1 idea, copy, Arabic**: `skills/creative-director`,
-  `copywriter`, `arabic-editor`, `gulf-reader`, `community-manager`.
+  `copywriter`, `arabic-editor`, `gulf-reader`, `social-media-manager`.
   An ownable idea and hero story test; calques list (for example
   "من الحبّة إلى الكوب", "محاصيل", "احصل على"); official place
   names; feminine imperatives and counted nouns; full Arabic scripts;
@@ -40,7 +40,7 @@ the rehearsal files they cite in `docs/assessment/enterprise/`.
   test reported; paid start dates after the launch they support;
   pause switch on every platform.
 - **FX3 consistency and delivery**: `skills/account-manager`,
-  `project-manager`, `quality-reviewer`, `crm-email-specialist`.
+  `project-manager`, `quality-reviewer`, `cro-specialist`.
   A cross-document gate (same numbers, dates and weekdays in every
   file); a brief-to-deliverable checklist so no asked-for plan is
   missing (influencer, maps listings, launch event); no internal
@@ -48,7 +48,7 @@ the rehearsal files they cite in `docs/assessment/enterprise/`.
   measurement partner); merge fields with Latin names and gender by
   member.
 - **FX4 production specs**: `skills/film-editor`, `graphic-designer`,
-  `generation-specialist`, `colourist`. A film brief with timecodes,
+  `generation-specialist`, `film-editor`. A film brief with timecodes,
   sound and shot list; lens and light per frame; no stock look; AI
   characters held across shots; product and place fidelity rules.
 

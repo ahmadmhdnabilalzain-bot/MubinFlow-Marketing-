@@ -104,7 +104,7 @@ An inserted element fails when it differs from the plate in any of:
 
 ## Checks
 
-From sampled frames:
+From code measures and the watching note:
 
 1. Edge strip: sample 1 to 3 px outside the matte edge; luminance
    difference from the plate beyond 8 per cent flags a halo or dark
@@ -113,7 +113,7 @@ From sampled frames:
 3. No pixel of the old layer visible past the mask edge.
 4. Reveal mask is full on the last frame.
 5. Believable result: `viewer-or-check`; a hard composite needs a
-   person at a desk.
+   second check by a blind model viewer.
 
 ## Failure modes
 
@@ -137,7 +137,7 @@ The picks are judgment. [judgment]
 
 - Straight alpha: fits delivery files (PNG, WebM, ProRes 4444) and
   most editors' import. Premultiplied: fits renders that already
-  carry soft edges for a game or compositor. A wrong choice shows
+  carry soft edges for a game or compositing tool. A wrong choice shows
   as a dark or bright fringe; test on a light and a dark ground.
 - Luma matte against alpha matte: luma fits a grey ramp or a text
   cut-out; alpha fits a clean shape layer. Near alternative: a mask.

@@ -21,9 +21,8 @@ File: `tool-remotion.md`
 ### Q3 (selection)
 Forty property listings, same layout, new data each week, Remotion
 licence not settled. Which tool?
-Expected answer: Repeated data-driven work suits code rendering; while
-the Remotion company licence is undecided, build in HyperFrames, which
-is Apache-2.0.
+Expected answer: Repeated data-driven work suits code rendering; Remotion
+is not used, so build in HyperFrames, which is Apache-2.0.
 File: `tool-remotion.md`
 
 ### Q4 (expert)
@@ -49,9 +48,9 @@ File: `tool-lottie-rive.md`
 
 ### Q7 (selection)
 A booking page and a brand story page. Where does Lenis go?
-Expected answer: Only the story page; forms, checkout and pages with
-nested scrollers or iframes keep native scroll. Never for a visitor
-with reduced motion.
+Expected answer: Nowhere: native scroll is read, never taken over, so the
+booking page and the story page both keep it (pinned chapters keep the
+visitor speed).
 File: `tool-motion-libraries.md`
 
 ### Q8 (expert)

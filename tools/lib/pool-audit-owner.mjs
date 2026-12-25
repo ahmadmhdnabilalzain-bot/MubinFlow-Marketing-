@@ -14,7 +14,24 @@ const NEG = re("\\b(never|banned?|bans?|not|no|refus\\w+|remove\\w*|",
   "outside|unlike|than)\\b");
 const LEDGERS = new Set(["LEDGER.md", "docs/ledger/rules-in-force.md"]);
 
-/** [owner entry, what it fixed, pattern, only these sources]. */
+/** The package prices the owner has set; at 0 there is none (5ca). */
+const setPrices = () => (JSON.parse(fs.readFileSync(
+  process.env.MARKETING_PRICES_FILE
+  ?? new URL("../../org/prices.json", import.meta.url), "utf8")).items ?? [])
+  .filter((x) => x.price > 0 && x.id.startsWith("social-package-"))
+  .map((x) => String(x.price).replace(/(?=\d{3}$)/, ",?"));
+
+/** The line with a figure the text holds back until cost is measured
+ * taken out: no selling price may stand in the text (5ca). */
+const untold = (line, next = "") => {
+  const rest = setPrices().reduce((text, n) => text.replace(
+    new RegExp(`AED ?${n}\\b`, "g"), ""), line);
+  return /cost is measured|price held/i.test(`${line} ${next}`)
+    ? rest.replace(/AED ?3,000\b/g, "") : rest;
+};
+
+/** [owner entry, what it fixed, pattern, only these sources, and what
+ * to take out of a line first]. */
 export const PROBES = [
   ["4ud/4pa", "pictures only through Nano Banana 3; video makers Muse "
     + "Video 2.0 and Happy Wan: no other generator is taught",
@@ -25,7 +42,7 @@ export const PROBES = [
       "royalty-free )?stock (photos?|images?|photography)")],
   ["4qq/4qy", "pricing is parked: no AED figure or worked fee in the "
     + "costing pack", re("\\bAED ?\\d|\\d ?AED\\b"),
-  /costing-analyst/]];
+  /costing/, untold]];
 
 /** One item per pack line against an owner entry. */
 export function ownerItems(ctx) {
@@ -37,9 +54,10 @@ export function ownerItems(ctx) {
     const lines = fs.readFileSync(path.join(ctx.root, e.source), "utf8")
       .split("\n");
     lines.forEach((line, i) => {
-      for (const [id, fixed, pat, only] of PROBES) {
+      for (const [id, fixed, pat, only, strip] of PROBES) {
         if (only && !only.test(e.source)) continue;
-        if (pat.test(line) && !NEG.test(line)) out.push(`${e.source}:`
+        const read = strip ? strip(line, lines[i + 1]) : line;
+        if (pat.test(read) && !NEG.test(line)) out.push(`${e.source}:`
           + `${i + 1} | owner ${id} (${fixed}): ${line.trim()
             .slice(0, 100)}`);
       }

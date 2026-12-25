@@ -1,0 +1,76 @@
+{
+ "topic": "lead rulings of 24 December, website hunt",
+ "about": [
+  "Four clashes the website rule hunt could not settle, ruled by the lead.",
+  "Service rules win over packs."
+ ],
+ "items": [
+  {
+   "id": "site-weight",
+   "question": "Is there an MB or KB ceiling on a website?",
+   "answer": [
+    "No, nowhere. The poster and first words come at once, scrolling and 3D",
+    "stay smooth and text reads while the rest loads. Every file is still",
+    "optimised (compressed, right size, loaded when needed): an unoptimised",
+    "file goes back with the reason; its size alone never does. An aim in MB",
+    "may be told as an aim."
+   ],
+   "authority": "Lead ruling of 24 December (LEDGER 4za, 5ah, 5bb)",
+   "date": "2026-12-24",
+   "places": [
+    { "file": "skills/website-guide/minimum-bar.md",
+      "says": "5 MB at most" },
+    { "file": "skills/web-developer/frameworks/performance-budget.md",
+      "says": "under 2 MB applies only" },
+    { "file": "skills/quality-reviewer/frameworks/website-standard.md",
+      "says": "3 MB or less in all" }
+   ]
+  },
+  {
+   "id": "concept-watermark",
+   "question": "Are concept pictures shown to a client watermarked?",
+   "answer": [
+    "Yes. They carry the watermark and cannot be downloaded until the work",
+    "is delivered. Delivered work never carries one."
+   ],
+   "authority": "LEDGER 4kv, lead ruling of 24 December",
+   "date": "2026-12-24",
+   "places": [
+    { "file": "skills/industry-playbooks/website-order.md",
+      "says": "A picture is never watermarked" }
+   ]
+  },
+  {
+   "id": "tap-targets",
+   "question": "How large is anything tapped on a phone?",
+   "answer": [
+    "44 x 44 px or more, 48 for the main action. A link inside a running",
+    "sentence is the only exception. There is no 24 px floor."
+   ],
+   "authority": "Lead ruling of 24 December (LEDGER 4sh item 133)",
+   "date": "2026-12-24",
+   "places": [
+    { "file": "skills/website-guide/owner-guide-2.md",
+      "says": "never under 24 by 24" },
+    { "file": "skills/cro-specialist/frameworks/calls-to-action.md",
+      "says": "at least 24 by 24" },
+    { "file": "skills/web-developer/checklists/pre-handoff.md",
+      "says": "desktop-only control at least 24" }
+   ]
+  },
+  {
+   "id": "pick-final",
+   "question": "May a client change the website pick?",
+   "answer": [
+    "No. The client picks when ready, within the day; the build starts the",
+    "moment they pick and the pick is then final."
+   ],
+   "authority": "LEDGER 4yc, lead ruling of 24 December",
+   "date": "2026-12-24",
+   "places": [
+    { "file": "skills/web-developer/owner-terms.md",
+      "says": "may pick again within the day" }
+   ]
+  }
+ ]
+}

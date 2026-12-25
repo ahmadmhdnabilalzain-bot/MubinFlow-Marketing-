@@ -89,7 +89,7 @@ pixel is installed or missing.
 - Where the page does not hold the intent of the query (a quote form
   for an emergency query, English for an Arabic query), the
   opportunity is the page first and the campaign second; ask the
-  CRO specialist's assessment for the same page before you spend.
+  Conversion Specialist's assessment for the same page before you spend.
 - For a regulated sector, no advert wording is drafted here; mark it
   for the client's expert and [compliance](../../compliance/SKILL.md).
 
@@ -164,7 +164,7 @@ Effort: about two hours; six to eight looks. Stop at three opportunities.
 ## Choosing
 
 - Outside assessment: fits a signed client with no ad account shared
-  yet, or a prospect's first call. Does not fit a client who can
+  yet, or a prospect before any access. Does not fit a client who can
   share exports; use the [audit](audit.md), which sees spend.
 - Ad library read: fits finding who else buys the client's queries
   on Meta [S18813]. It cannot show the client's own spend; an empty

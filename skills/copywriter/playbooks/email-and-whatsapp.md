@@ -1,11 +1,17 @@
 # Playbook: email and WhatsApp copy
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-06
 
 ## Trigger
 
-A `lifecycle-map` or campaign brief calls for a sequence, a one-off
-send, subject lines or message templates.
+A question about a sequence, a one-off send, subject lines or message
+templates that a client would run itself.
+
+We send no campaign or bulk email and no WhatsApp marketing for anyone;
+only an order's own service mail. This is advice for a client's own
+sends, and no such work is sold.
 
 ## Inputs
 
@@ -23,7 +29,10 @@ each list, send tool.
    unsubscribe; see `compliance` ([compliance](../../compliance/SKILL.md)).
    Done when each segment has a permission note; if it lacks one,
    stop, say "prepared, stopped" and escalate to the
-   Creative Director, reason `missing-input`.
+   Creative Director, reason `missing-input`. Plan SMS and WhatsApp
+   promotion 09:00 to 18:00 UAE time (wider only with the client's
+   written confirmation, never beyond 07:00 to 21:00). An opt-out is
+   honoured at once, never later than 24 hours.
 1a. **Check each promise against operations.** For every promise of
    speed, hours, stock, price, eligibility or channel in the sequence,
    compare it with the client's policy or support document. Number each
@@ -44,8 +53,8 @@ each list, send tool.
    first line; body; CTA; footer. The first line continues the
    subject. One main link repeated is fine; five competing links
    are not.
-4. **Subject lines.** The agency's rule is the CRM and Email
-   Specialist pack's, in its subject-lines file: the first 30
+4. **Subject lines.** The agency's rule is the crm-email
+   pack's, in its subject-lines file: the first 30
    characters carry the point, and no more than 9 words and 60
    characters. Your craft inside that rule: name something specific, a
    number or a real deadline; match the promise to the body; write five
@@ -53,7 +62,7 @@ each list, send tool.
    length are correlational or give no method [S23][S24], so test
    locally. Done when each subject fits the rule, names something
    specific and promises nothing the body does not deliver.
-5. **Check sender requirements** with the CRM and Email Specialist.
+5. **Check sender requirements** with the Conversion Specialist.
    The rules of the large mailbox providers are in
    `electronic-marketing.md` of the
    [compliance](../../compliance/SKILL.md) pack, deliverability
@@ -72,14 +81,14 @@ each list, send tool.
    each template with: opening that names the business, one purpose,
    variable slots with sample values, a clear button or reply
    instruction, and an opt-out line for marketing.
-7. **Arabic versions.** Each template exists as a written-in-Arabic
-   version, not a gloss; see
-   [Arabic craft](../frameworks/arabic-craft.md). Done when a Gulf
-   reader would reply to it naturally.
+7. **Arabic versions**, where the client asks for Arabic: written in
+   formal MSA, not a gloss; see
+   [Arabic craft](../frameworks/arabic-craft.md). Done when it passes
+   the Arabic gate (4me).
 8. **Mobile and plain-text check.** Preview at phone width and with
    images off. Done when the message works without the hero image.
 9. **Stop rules.** Define what ends the sequence: purchase, reply,
-   unsubscribe. Done when the PM or CRM role can configure them.
+   unsubscribe. Done when the client's own tool could be set from them.
 
 ## Decision points
 

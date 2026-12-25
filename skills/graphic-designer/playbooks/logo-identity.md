@@ -7,9 +7,9 @@ Verified: 2026-12-14
 A client needs a logo built, cleaned up or applied: new brand, a
 trace of a poor file, a variant set, or identity guidelines.
 
-Router: the Logo Designer owns the logo (`skills/logo-designer`: the
-routes, the drawing, the tests and the files) and the Business Kit
-Designer owns the cards (`skills/business-kit-designer`). This
+Router: the Brand Identity Designer owns the logo (`skills/logo-designer`: the
+routes, the drawing, the tests and the files); the same agent's
+business-kit pack (`skills/business-kit`) holds the cards. This
 playbook holds only what the Graphic Designer adds when applying a
 signed identity.
 
@@ -32,16 +32,17 @@ if any, `creative-brief`, usage list (where the logo appears).
    height of a letter or the icon x) and set clear space as 1x on all
    sides; for small sizes 0.5x [judgment]. Write it as a diagram spec
    with values.
-5. Set minimum sizes from the logo designer's `marks-that-scale.md`
+5. Set minimum sizes from the Brand Identity Designer's `marks-that-scale.md`
    (`skills/logo-designer/frameworks`), the one source; test
    legibility there.
 6. Colour: record palette values in sRGB hex, CMYK values from the
    print profile and, for every colour, the nearest Pantone reference
    labelled "confirm on the swatch book"; measure contrast of each
    pair (colour framework).
-7. Arabic lockup: design the Arabic wordmark in the same pass, not a
-   Latin mark with Arabic text added (Arabic typography and bilingual
-   playbooks). Arabic marks read right to left; decide lockup
+7. Arabic lockup: only when the client has an Arabic name (a Latin
+   brand name stays in Latin letters): design the Arabic wordmark in
+   the same pass, not a Latin mark with Arabic text added (Arabic typography
+   and bilingual playbooks). Arabic marks read right to left; decide lockup
    stacking and alignment.
 8. Misuse list: stretching, recolouring, effects, busy backgrounds,
    cropping; show each as a spec, not a picture.
@@ -78,10 +79,11 @@ does not export by hand. The decision holds:
 - **The type** for Latin and Arabic, from fonts whose licence allows
   logo use, outlining and delivery.
 
-No image model touches a logo, not even as sketch input (4r, 4k,
-4qg); the rule is in `skills/logo-designer/SKILL.md`.
-The package has no step that traces a bitmap: a logo supplied as a
-bitmap is redrawn as shapes on a grid.
+A new symbol is designed by one of our picture models from a written
+idea, one colour first and without letters, then made a clean vector
+master and checked against the picture; the letters are code. No image
+model draws letters, Arabic or a client's existing logo. A client's logo
+supplied as a bitmap is redrawn as shapes on a grid.
 
 ## What the package refuses
 
@@ -108,7 +110,7 @@ reasons, and the fix is made in the decision, not in the files.
 - Gradient logos: provide a flat version at the same time.
 - Wordmark vs symbol: if the name is longer than about 14 characters,
   provide a compact symbol for small spaces.
-- Generated marks: none (4r, 4k, 4qg).
+- Generated marks: the symbol only, never letters or a raw trace.
 
 ## Quality gate
 
@@ -132,12 +134,14 @@ Creative Director in rounds.
 
 ## Choosing
 
-- New brand, no mark: build from the idea sentence in vector on a grid,
-  Arabic wordmark in the same pass. Not a Latin mark with Arabic
+- New brand, no mark: the symbol is model-made from the idea sentence,
+  then made a vector master on a grid; the letters are code, the Arabic
+  wordmark in the same pass, only for the client's own Arabic
+  name. Not a Latin mark with Arabic
   typed beside it.
 - Existing poor file: rebuild the mark in vector from the client's
-  best artwork. Near alternative: auto-trace, only for a rough mark; it
-  leaves wobble and node clutter that fails at 16 px.
+  best artwork. Not auto-trace: it is for our own generated symbol only,
+  and on a client's mark leaves wobble that fails at 16 px.
 - Printed on one colour or stamped: a one-colour variant drawn on
   purpose. Not a greyscale conversion.
 - A client who prints spot colour: record the nearest Pantone

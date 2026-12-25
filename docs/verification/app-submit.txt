@@ -1,0 +1,111 @@
+A real submit of one stand-in order of each service, 24 December 2026.
+No paid call, no real client, no page read, no trace kept.
+
+Two runs, because a production build refuses the stand-ins:
+
+A. Host run: packages/host-prod/tests/six-orders.test.ts. The real host
+   on PGlite, its real wiring, queue worker and three days of runner
+   turns. The model command and the network are stand-ins; prices are
+   invented. Weekly, from packages/host-prod:
+     ORDERS_PROOF=/tmp/orders.txt npx vitest run tests/six-orders.test.ts
+B. Page walk: apps/web/tests/e2e/launch-walk.test.ts under next dev,
+   on a phone screen, sign-up to the signed brief. From apps/web:
+     SHOTS=<folder> npx vitest run tests/e2e/launch-walk.test.ts
+
+Result: A passed 5 of 5, B passed 5 of 5.
+
+One line a service (picture: the walk's last page, app-submit/)
+- website: brief signed; paid; waited for its read-back page, which the
+  team makes (the team is now told); after it, the card step refused the
+  stand-in's answer and the client was told of the delay. website.png
+- logo: brief signed; paid; five concepts announced to the client, made
+  by the stand-in makers while visual making is paused (4tr): no
+  picture. logo.png
+- social: form and brief signed; paid; month plan announced, then held on
+  the stand-in's answer, client and team told. social.png
+- search: brief signed; paid; could not finish on the stand-ins, the
+  client told of the delay. search.png
+- ads: form and brief signed; paid; client asked to link their own ad
+  accounts; a set-up step could not finish, client told. ads.png
+- film: not run. Sign-up has no film order: a film is a piece of a social
+  order, and neither run reaches the making of one.
+
+"client-not-told" on the team queue is expected here: no mail is set up.
+
+What was mended
+- A website order held for its read-back reached no one. It now files one
+  team matter, cleared when the hold lifts (team-matter.ts, jobs.ts;
+  test in worker-service/tests/jobs-matters.test.ts).
+- The page walk did not tick the social form's language choice, so it
+  stopped there. It ticks it now.
+
+What neither run shows
+- No next build and next start in the loop; the walk runs next dev.
+- The web app does not submit a document: the host run does not drive it,
+  and the walk stops at the signed brief.
+- No real Postgres, model, image or film maker, ad platform, search
+  account, mail or payment provider. A stand-in's answer is refused, so
+  no run shows a good made document.
+- The words at the top left of the pictures are not in the app's source
+  (likely the dev server's own marks); not checked in a built app.
+
+Output of run A
+== website
+  documents: agency-recommendation (signed-off)
+  client told: There is a short delay with your website. We are on it and
+  expect to be back on track in about 1 hour. | We have not been able to
+  finish your website yet. We try again on our own, next in about 4 hours.
+  You do not need to do anything. | We are now working on your website
+  ideas. We expect it in about 7 minutes.
+  team queue: read-back-waiting (cleared), client-not-told (open), triage
+  (open)
+  runner failures: none; logged errors: none
+== logo-identity
+  documents: agency-recommendation (signed-off)
+  client told: Logo concept 1.1 is ready to look at. Open it to pick it, or
+  tell us what you would change. | Logo concept 1.2 is ready to look at.
+  Open it to pick it, or tell us what you would change. | Logo concept 1.3
+  is ready to look at. Open it to pick it, or tell us what you would change.
+  | Logo concept 1.4 is ready to look at. Open it to pick it, or tell us
+  what you would change. | Logo concept 1.5 is ready to look at. Open it to
+  pick it, or tell us what you would change. | Your turn: please choose the
+  logo concept you like best. We carry on at once when you reply, and expect
+  to finish in about 12 minutes. | We are now working on your logo concepts.
+  We expect it in about 8 minutes.
+  team queue: client-not-told (open)
+  runner failures: none; logged errors: none
+== organic-social
+  documents: agency-recommendation (signed-off)
+  client told: There is a short delay with your marketing work. We are on it
+  and expect to be back on track in about 1 hour. | We have not been able to
+  finish your marketing work yet. We try again on our own, next in about 4
+  hours. You do not need to do anything. | Your payment is received. Your
+  scheduling service starts as soon as the connection to your accounts is
+  ready; we will tell you. | Before we write: tell us who buys from you,
+  what they use today, what that costs them, why you are different. With no
+  answer in a day we will draft it ourselves, for you to confirm, and carry
+  on. | Payment received. We are making your month plan now: every post with
+  its day, time, hook, caption and hashtags, and the script of every video.
+  Posts without a video will be ready within 24 hours, by 8 Dec at 13:00.
+  Each video is made only after you approve its script. Your first post is
+  planned for 14 Dec 2026.
+  team queue: client-not-told (open), triage (open), triage (open)
+  runner failures: none; logged errors: none
+== search-optimisation
+  documents: agency-recommendation (signed-off)
+  client told: There is a short delay with your marketing work. We are on it
+  and expect to be back on track in about 1 hour. | We have not been able to
+  finish your marketing work yet. We try again on our own, next in about 4
+  hours. You do not need to do anything. | We are reading your site and
+  writing your changes.
+  team queue: client-not-told (open)
+  runner failures: none; logged errors: none
+== paid-social
+  documents: agency-recommendation (signed-off)
+  client told: We could not finish a step of your ads set-up and are fixing
+  it. Nothing is spent beyond what you approved. | Your payment is received.
+  We are setting up your ads service now and will ask you to link your own
+  ad accounts.
+  team queue: client-not-told (open)
+  runner failures: none; logged errors: none
+stand-in model calls: 67; network tries, all refused: 2

@@ -15,7 +15,7 @@ effect (see the minimum below).
    observed conversions a month, a USD 5,000 minimum budget and at
    least 7 days (14 recommended) [S104]; Meta runs a randomised
    holdout through its lift tools and needs a conversions objective
-   [S107]. Ask the platform representative for the current
+   [S107]. Ask the platform in writing for the current
    thresholds before promising a study.
 2. Geography test: split regions into test and control, match them on
    history, run 3 to 10 weeks plus a cool-down of two weeks or more,
@@ -28,7 +28,7 @@ effect (see the minimum below).
 4. On-off test in one emirate: a planned pause of a campaign for 2
    to 4 weeks in one location, compared with others. Weak but cheap
    [judgment]. A planned pause is not a safe stop: it is prepared for
-   a person's release, like any change that reduces spend on purpose.
+   the client's approval, like any change that reduces spend on purpose.
 
 ## Procedure for a geo or on-off test
 

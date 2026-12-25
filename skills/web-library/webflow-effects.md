@@ -1,5 +1,9 @@
 # Webflow: single effects and interactions
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Read from live sites with a browser: headings, libraries, media counts
 and weight. Effects inferred, not source. Technique only.
 
@@ -21,8 +25,8 @@ and weight. Effects inferred, not source. Technique only.
 - Idea: a headline stays fixed while a stack of images passes beneath it, in a
   canvas-backed frame
 - Techniques: scroll-pinned, webgl-image, editorial
-- Built with: likely position: sticky, CSS scroll-driven animation, OGL for the
-  canvas
+- Built with: likely position: sticky, CSS scroll-driven animation, three.js
+  for the canvas
 - Speed: short page with one canvas, light first paint; first read about 1196 ms
 - Phone: keep native scroll, drop pinning if it fights the browser bar
 - Arabic: scroll stays vertical; mirror the layout and any sideways travel; keep
@@ -63,7 +67,9 @@ and weight. Effects inferred, not source. Technique only.
 - Phone: smaller canvas or static poster; no pointer effects on touch
 - Arabic: mirror the layout; the canvas is decoration, so keep Arabic copy in
   the DOM above it and drag direction mirrored
-- Use for: agency heroes and playful 404 or loading pages
+- Not ours: shapes drawn by code (5bc); the bodies are supplied
+  pictures or 3D models.
+- Use for: agency heroes and playful 404 pages
 
 ### how-it-works-scroll-hor (https://how-it-works-scroll-horizontal.webflow.io/)
 - Sector: effect demo
@@ -92,12 +98,13 @@ and weight. Effects inferred, not source. Technique only.
 - Sector: effect demo
 - Idea: a slow moving gradient behind a single heading
 - Techniques: shader-background, minimal
-- Built with: likely CSS animated gradient or a small OGL shader
+- Built with: likely CSS animated gradient or a small three.js shader
 - Speed: 162 KB; CSS gradient is the safest fallback; first read about 404 ms
 - Phone: smaller canvas or static poster; no pointer effects on touch
 - Arabic: scroll stays vertical; mirror the layout and any sideways travel; keep
   Arabic headings joined, never split by letter
-- Use for: calm hero backgrounds for finance, health and spa
+- Use for: calm hero backgrounds for finance, health and spa, under real
+  imagery or motion only (a bare two-stop gradient is refused)
 
 ### Changing words in a sente (https://changing-words-in-a-sentence.webflow.io/)
 - Sector: effect demo
@@ -140,7 +147,7 @@ and weight. Effects inferred, not source. Technique only.
 - Sector: effect demo
 - Idea: a grid that lights cells along the pointer path, leaving a fading trail
 - Techniques: cursor-trail, instanced-grid
-- Built with: likely a canvas with a fading trail, OGL or plain 2D canvas
+- Built with: likely a canvas with a fading trail, three.js or plain 2D canvas
 - Speed: one canvas; throttle to 60 fps and skip on touch; first read about 514
   ms
 - Phone: smaller canvas or static poster; no pointer effects on touch
@@ -152,7 +159,7 @@ and weight. Effects inferred, not source. Technique only.
 - Sector: effect demo
 - Idea: an endless grid of tiles you drag or scroll in any direction
 - Techniques: drag, webgl-image, horizontal-gallery
-- Built with: likely Three.js or OGL textured planes with inertia
+- Built with: likely three.js textured planes with inertia
 - Speed: a WebGL canvas; load textures as small compressed images; first read
   about 1452 ms
 - Phone: smaller canvas or static poster; no pointer effects on touch

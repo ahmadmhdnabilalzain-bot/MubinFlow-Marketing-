@@ -50,7 +50,7 @@ against the stress band of 52 to 108.
   a trend (cost per click falling every week), a ramp in the first
   month, or a landing-page change; widen for those by adding the named
   risk, not by guessing a bigger percentage [judgment].
-- Interval theory the method rests on: a 80 per cent prediction interval
+- Interval theory the method rests on: an 80 per cent prediction interval
   is the forecast plus or minus 1.28 standard deviations and a 95 per
   cent interval 1.96, when errors are close to normal [S13534]. For a
   naive forecast the spread grows with the square root of the horizon

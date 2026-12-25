@@ -93,9 +93,10 @@ city-scatter-and-instancing.md.
   and a plus or minus 15 per cent speed removes the marching look.
 - **Trap**: characters in clothes and faces of a real culture.
   Dress and behaviour in UAE shots must read as the place and be
-  respectful; the creative director signs off crowd scenes, and no
-  real person's likeness is used without release (the pack's
-  escalation rule in SKILL.md).
+  respectful; no modelled or generated person wears Emirati national
+  dress or is presented as Emirati; the creative director signs off
+  crowd scenes, and no real person's likeness is used without release
+  (the pack's escalation rule in SKILL.md).
 
 ## 5. Boats, birds and air traffic
 

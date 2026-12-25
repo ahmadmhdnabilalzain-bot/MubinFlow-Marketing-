@@ -12,6 +12,7 @@ import { LIB } from './lib/logo-lib.mjs';
 import { kitMark } from './lib/logo-svg.mjs';
 import { fitIdentity } from './lib/logo-kit.mjs';
 import { cafeSheet } from './lib/logo-fixture.mjs';
+import { drawnSample } from './lib/lettering-sample.mjs';
 
 const BK = '../packages/brand-kit/src/';
 const bk = (f) => import(new URL(BK + f, import.meta.url).href);
@@ -40,7 +41,8 @@ export function compute(part = 0, of = 1) {
   const all = [...LIB.MARKETING_LOGOS, ...LIB.MARKETING_KIT_LOGOS];
   for (const l of all.filter((_, i) => i % of === part)) {
     if (!kitMark(l.draw, [...l.colours, '#000000'])) continue;
-    const id = fitIdentity({ mark: l.id, palette: pal }, cafeSheet());
+    const id = fitIdentity(drawnSample({ mark: l.id, palette: pal },
+      cafeSheet()), cafeSheet());
     if (!id) console.error(`${l.id}: no size passes`);
     const faults = id ? deliveryFaults(id) : [];
     if (faults.length) console.error(`${l.id}: ${faults.join('; ')}`);
@@ -53,14 +55,23 @@ export function compute(part = 0, of = 1) {
 const run = promisify(execFile);
 const self = fileURLToPath(import.meta.url);
 
+/** One part of the list, worked out in its own process. */
+export async function computePart(part, of) {
+  const r = await run(process.execPath,
+    ['--import', 'tsx', self, '--part', `${part}/${of}`]);
+  process.stderr.write(r.stderr);
+  return JSON.parse(r.stdout);
+}
+
+/** The ids `part` of `of` answers for. */
+export const partIds = (part, of) => [...LIB.MARKETING_LOGOS,
+  ...LIB.MARKETING_KIT_LOGOS].filter((_, i) => i % of === part)
+  .map((l) => l.id);
+
 /** The whole list, worked out on every core and put in library order. */
 export async function computeAll(of = Math.min(4, availableParallelism())) {
-  const parts = await Promise.all(Array.from({ length: of }, async (_, k) => {
-    const r = await run(process.execPath,
-      ['--import', 'tsx', self, '--part', `${k}/${of}`]);
-    process.stderr.write(r.stderr);
-    return JSON.parse(r.stdout);
-  }));
+  const parts = await Promise.all(Array.from({ length: of },
+    (_, k) => computePart(k, of)));
   const got = Object.assign({}, ...parts);
   return Object.fromEntries([...LIB.MARKETING_LOGOS,
     ...LIB.MARKETING_KIT_LOGOS].filter((l) => got[l.id])

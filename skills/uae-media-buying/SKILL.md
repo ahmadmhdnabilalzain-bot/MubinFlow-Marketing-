@@ -15,6 +15,9 @@ description: >-
 
 # UAE media buying
 
+Outdoor, radio and press adverts are advice only, not services we
+sell (4vi): the client buys and runs them.
+
 Route knowledge for planners and buyers. The agent maps routes,
 prices them with dated ranges, writes the brief and the proof-of-play
 clause, and designs the measurement. The client buys: no order, deposit

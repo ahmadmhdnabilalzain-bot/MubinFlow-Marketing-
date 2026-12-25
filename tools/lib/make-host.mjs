@@ -6,10 +6,12 @@
 // kept. Run under tsx; the packages' TypeScript loads on first use.
 import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
+import { barless } from './sector-bar-door.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
-import { inScope } from './scope-languages.mjs';
+import { orderLanguages } from './scope-languages.mjs';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
@@ -21,6 +23,9 @@ import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
+import { byLanguage } from './site-page-text.mjs';
+import { unrepeated } from './rule-binding.mjs';
+import { orderPictures } from './order-pictures.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -86,11 +91,16 @@ export async function openMakeHost(file, order) {
   // checks, to prove the host's own gates still judge what it files.
   const gates = new Map();
   const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
+  // the pictures a tool makes reach the model as pictures
+  const v = await import(pkg('vision/src/index.ts'));
+  const pictures = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-shown-'));
+  const tools = v.withPictures(m.marketingToolHost(ports, flagger,
+    { stepGates, checkFirst: checkFirstOf(process.env),
+      ...orderPictures(path.dirname(path.resolve(file))),
+      signedCredits: signedCreditsOf(order) }), ports.files, pictures);
   return { m, e, host, env, store: env.store, client, job, gates,
-    clock, tools: m.marketingToolHost(ports, flagger, { stepGates,
-      checkFirst: checkFirstOf(process.env),
-      signedCredits: signedCreditsOf(order) }),
-    close: () => host.close() };
+    clock, tools, close: () => { fs.rmSync(pictures,
+      { recursive: true, force: true }); return host.close(); } };
 }
 
 /** A written (stand-in) brief is not a signed intake: it has no
@@ -103,6 +113,9 @@ function signedCreditsOf(order) {
     throw e;
   }
 }
+
+/** Whether the sector bar judges this run: a sign-off or a review. */
+export const barJudged = (spec) => ['sign-off', 'review'].includes(spec.kind);
 
 /** Whether a for-review submit needs a clean `artifact_check` (am-40).
  * Only a test run (node's own test runner sets NODE_TEST_CONTEXT) may
@@ -118,8 +131,10 @@ export async function docOf(w, artifact, version) {
   const l = await w.store.list(w.client, 'document', (d) =>
     d.envelope.artifact === artifact
     && (version === undefined || d.envelope.version === version));
-  return l.ok ? l.records.sort((a, b) => b.record.envelope.version
+  const found = l.ok ? l.records.sort((a, b) => b.record.envelope.version
     - a.record.envelope.version)[0] : undefined;
+  return found && { ...found, record: { ...found.record,
+    body: byLanguage(artifact, found.record.body) } };
 }
 
 /** The task of a step, made in the store (or taken again after a run
@@ -162,7 +177,7 @@ function sinkOf(dir, spec, events) {
  * the order, also for a job of our own (INT-). `deps.model`: a trial
  * runs every agent on one model (workers run Sonnet, LEDGER 4ge); only
  * Claude is ever named (LEDGER 4na). */
-function metered(inner, spec, deps, lc) {
+export function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
     service: spec.service,
@@ -173,18 +188,39 @@ function metered(inner, spec, deps, lc) {
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits),
+      // judged by the sector bar only: the door's own review rules and
+      // the judging hold are `stepKind`'s
+      barJudge: barJudged(spec) },
     async (k) => {
-      const end = await guideless(inner).run({ ...r, model,
-        system: withKnowledge(r.system, k),
-        first: withPassages(r.first, k) });
+      const said = [];
+      const end = await barless(guideless(inner), said).run({ ...r, model,
+        ...sentOf(spec, r, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
         followed: end.followed,
-        requestId: randomUUID(), answer: end };
+        requestId: randomUUID(), answer: end,
+        barSaid: said.join('\n') };
     });
     return got.answer;
   }) };
+}
+
+/** The system and first message of a call. The concept maker is sent
+ * nothing twice, and the sizes are printed: the system text is the part
+ * that stays the same between its calls, so the cache can serve it. */
+function sentOf(spec, r, k) {
+  const system = withKnowledge(r.system, k);
+  const all = withPassages(r.first, k);
+  if (spec.artifact !== 'website-concept' || barJudged(spec)) {
+    return { system, first: all };
+  }
+  const first = unrepeated(all, system);
+  console.log(`SIZE concept maker call: system ${system.length}, message ${
+    first.length} characters (${all.length - first.length} repeated left `
+    + `out); cacheable ${Math.round(100 * system.length
+      / (system.length + first.length))}%`);
+  return { system, first };
 }
 
 /** What a run's usage line records, with the cache figures. */
@@ -219,6 +255,8 @@ export async function runStep(w, spec, deps = {}) {
   const session = metered(inner, spec, deps, lc);
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
+    // a real order, not a test's session: the search must be whole
+    strictSearch: !deps.session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
     ...(spec.shared ? { shared: spec.shared } : {}),
     liftStep: { jobNumber: spec.jobNumber, runsDir: spec.runsDir },
@@ -295,7 +333,7 @@ async function seedAccount(m, store, order, at) {
     sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
-    languages: inScope(order.languages), links: [] });
+    languages: orderLanguages(order), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));
   await put('content-choice', f('content-choice'));

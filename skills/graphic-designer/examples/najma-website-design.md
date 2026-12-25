@@ -14,14 +14,14 @@
 | Page | Pictures | Words | Layout | Layers |
 |------|----------|-------|--------|--------|
 | home | home-hero-ring, home-hero-cards | live-text | Hero left | Two layers |
-| services | home-hero-cards | live-text | Three cards | One layer |
+| services | home-hero-cards | live-text | One lead, two below | One layer |
 
 ## Checks
 | Page | By | Verdict | Note | Date |
 |------|----|---------|------|------|
 | home | quality-reviewer | agree | Words stay sharp | 2027-06-19 |
 | home | cro-specialist | agree | Button is above the fold | 2027-06-19 |
-| services | quality-reviewer | agree | Cards align | 2027-06-19 |
+| services | quality-reviewer | agree | The lead leads | 2027-06-19 |
 | services | cro-specialist | agree | Prices are readable | 2027-06-19 |
 
 ## Approval

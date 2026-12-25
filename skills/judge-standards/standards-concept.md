@@ -33,9 +33,9 @@ Floor guidelines, each met or not met:
   black ground, and the photographs or products carry the rest of the colour.
 - layout-first-screen: The first screen holds one picture or product, one
   short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
+- layout-container-width: Page content sits in a container of 1200 px at most
+  on desktop, with a side margin of 32 px or more and no text line running
+  edge to edge.
 - layout-one-idea-section: Each section makes one point with one heading, one
   picture and no more than two sentences, so the page reads as a clear
   sequence.
@@ -45,14 +45,14 @@ Floor guidelines, each met or not met:
   and shows a visible close mark.
 - nav-main-action-header: The main action (book, buy, enquire or search) stays
   in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
+- nav-short-menu: A header shows three or four links; a longer menu sits
+  behind a menu button, on desktop and on the phone, and the main action stays
+  visible.
 - nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
   and it jumps past the header.
-- img-own-art: Pictures are the client's own product, place or people, not
-  stock or unedited generated images, and real people are shown only with the
-  client's approval.
+- img-own-art: A real product, place or person is shown from the client's own
+  photograph, with approval for people; other scenes may be generated and
+  checked, never stock.
 - img-one-style: Product pictures share one tinted or flat ground and one
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
@@ -79,12 +79,14 @@ Floor guidelines, each met or not met:
   source named.
 - content-price-terms: Prices, delivery or booking terms and any offer end
   date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 1 s or less on desktop and on the phone size,
-  measured on an unthrottled test link.
+- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
+  measured on an unthrottled test link; 1 s is the aim and missing it alone
+  fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first page weighs under 2 MB on the phone size,
-  measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls

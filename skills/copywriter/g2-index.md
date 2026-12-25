@@ -24,7 +24,7 @@ starting point, when to depart, the trap, and a "Choosing" part.
 - [Paid social text fields](library/g2/paid-social-copy.md): Meta,
   TikTok, Snapchat, LinkedIn.
 - [Marketplace titles and bullets](library/g2/marketplace-copy.md):
-  Amazon.ae and noon, with a title checker.
+  Amazon.ae and noon, with a title checker. Advice only: not sold.
 
 ## Strategy inputs (C2)
 
@@ -46,7 +46,7 @@ starting point, when to depart, the trap, and a "Choosing" part.
 
 - [`scripts/title-check.mjs`](scripts/title-check.mjs): marketplace
   title length, banned characters, repeats, promotion words, brand
-  first. Run: `node scripts/title-check.mjs "<title>" "<brand>" [max]`.
+  first. Apply by reading: `scripts/title-check.mjs "<title>" "<brand>" [max]`.
 - [`scripts/tension-markers.mjs`](scripts/tension-markers.mjs): counts
   want-and-fear markers in buyer statements.
 
@@ -59,7 +59,7 @@ starting point, when to depart, the trap, and a "Choosing" part.
 - "We need a campaign idea": insight, competitor map, idea methods.
 - "The brief says everyone": challenge a brief, then jobs.
 - "Write the Instagram ad": paid social text fields.
-- "List this product on noon": marketplace titles and bullets.
+- "List this product on noon": marketplace titles (advice only).
 - "What did the last test teach us": copy learning log.
 
 Guidance for marketers, not legal advice; confirm with the regulator or

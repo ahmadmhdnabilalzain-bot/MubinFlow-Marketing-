@@ -1,6 +1,14 @@
 # Muse Video 2.0: what the maker says and what is only reported
 
-Verified: 2026-12-21
+Verified: 2026-12-24
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
+Meta's present prompting page holds where it and the older cookbook
+disagree. Writers are handed one text, the whole guide
+(docs/benchmarks/makers/video-muse.md); this page is for reading.
 
 Read before writing or judging any Muse Video 2.0 request. Facts are
 marked: `official` means Meta's own prompting guide or announcement
@@ -23,9 +31,10 @@ Our own words throughout; no text is copied.
    A bare tag used as a noun is weaker. official
 5. One idea per clip. Keep the client's own wording rather than
    rewriting it hard; heavy rewrites make results worse. official
-6. Spoken lines go in quotes with the speaker named, each line once.
-   official. (Client words are still never spoken in a clip: the pack
-   rule stands, and any needed words are laid on in the edit.)
+6. Never let the film model invent a speaking voice. A line said on
+   screen uses the recorded voice given as the audio reference, quoted
+   with the speaker named, once; otherwise it goes off screen.
+   (On-screen words are laid on in the edit.)
 7. Big motion and fast camera moves cost fine detail; a "static
    camera" on a sprint rarely holds. Match the camera to the action.
    official
@@ -34,10 +43,12 @@ Our own words throughout; no text is copied.
 
 - About 10 s is the sweet spot for quality and following the prompt.
   official
-- Up to about 12 s: one take. 13 to 29 s without dialogue: one take,
-  never chopped into chunks. 13 to 30 s with dialogue: one take,
-  review, repair the second half if needed. Over 30 s: a 20 to 30 s
-  opening, then 8 to 10 s extensions. official
+- Up to about 12 s: one take. 13 to 20 s: one take too, but with
+  dialogue several clips are safer. Over 20 s: split, each part
+  continuing the last. official
+- A film is built from short shots cut in the edit (our film method);
+  these figures bound one request, not the film. Each shot is its own
+  call unless the shot list plans several in one. our rule
 - A long single take suits one continuous action with few beats. With
   many beats it drops shots, adds cuts and reorders events. official
 - At 20 s or more a jump cut can appear; ask "one continuous shot, no
@@ -87,7 +98,8 @@ All reported [S17837]: write how a real phone would film the moment;
 let the camera arrive a beat late; let a crowd react at slightly
 different moments; keep the product in use, not held up to the lens;
 let room noise sit over the speech and keep lines short; leave nothing
-to read. Start from a checked still as the first frame, and look at two
+to read. Always give a made and checked first frame; redo a weak one before the
+clip, since its faults spread. Look at two
 frames a second for hands, faces and product before keeping a take.
 For client work add: no one claims a result or says they used the
 product (compliance pack).
@@ -99,7 +111,8 @@ product (compliance pack).
   @Video1, do not continue it". A swap that looks pasted on: let an
   image model make the person in the footage's light first. official
 - Motion transfer: keep the whole body in frame; the prompt can be
-  short; about 4 takes give most of the gain. official
+  short; the guide says about 4
+  takes give most of the gain (official); our limit stays two (4k).
 - Previs: keep a piece to about 10 s, hold each shot about 3 s or more,
   and keep words like "render", "mannequin" and "placeholder" out.
   official

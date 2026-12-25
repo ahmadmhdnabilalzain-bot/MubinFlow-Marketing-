@@ -10,8 +10,8 @@ No cue, no mix and no bed in this unit has been heard by a person or by
 a listening model. An agent cannot listen. Everything below is a
 measurement of samples (peak position, envelope, spectrum, loudness) or
 the reading of a spectrogram picture made by FFmpeg. A cue can pass
-every test here and still sound thin, harsh or silly. A person must
-listen before any of it is used for a client.
+every test here and still sound thin, harsh or silly. The listening tool
+must hear it before any of it is used for a client.
 
 ## What is in the folder
 

@@ -191,24 +191,33 @@ https://www.instagram.com/p/DfpAY6Hl7I5/
 
 https://www.instagram.com/reel/Dfmwkimowby/
 - Counts: likes 238, comments 36, plays 348107, 110 s.
-- Caption start: I’ve been running my mouth for years. Danny thinks it’s time I
+- Caption start: I’ve been running my mouth for years. [trainer] thinks it’s
+  time I
   started
 - Format: Vertical social video, 1 minute 50 seconds.
-- Hook: Medium shot of Ali on the beach at night saying 'It's 5 a.m.' under the
+- Hook: Medium shot of [host] on the beach at night saying 'It's 5 a.m.' under
+  the
   title 'COSTA FITNESS CHALLENGE EPISODE 01'.
-- Shots: 00:00 MS Ali speaking, static; 00:03 WhatsApp screen recording; 00:08
-  MS Ali speaking, static; 00:11 WS Kite Beach sign, static; 00:13 WS boardwalk,
-  static; 00:15 MCU Danny, static; 00:18 MS Ali, static; 00:19 WS both warming
-  up, static; 00:22 MS Danny jogging, static; 00:24 MS Ali jogging, static;
+- Shots: 00:00 MS [host] speaking, static; 00:03 WhatsApp screen recording;
+  00:08
+  MS [host] speaking, static; 00:11 WS Kite Beach sign, static; 00:13 WS
+  boardwalk,
+  static; 00:15 MCU [trainer], static; 00:18 MS [host], static; 00:19 WS both
+  warming
+  up, static; 00:22 MS [trainer] jogging, static; 00:24 MS [host] jogging,
+  static;
   00:26 WS high knees, static; 00:28 MWS both walking, tracking; 00:34 WS group
   starting run, static; 00:35 split-screen running shots, tracking; 00:39 CU
-  behind Ali cheering, handheld; 00:42 WS Ali on ground, static; 00:50 MS Ali
-  exhausted, static; 00:55 CU Costa drinks on table, static; 00:58 MS Ali
-  drinking, static; 01:00 MS Ali running, tracking; 01:02 MS Ali talking,
-  static; 01:05 MS Danny, static; 01:06 MS Ali, static; 01:09 MS Danny pointing,
+  behind [host] cheering, handheld; 00:42 WS [host] on ground, static; 00:50 MS
+  [host]
+  exhausted, static; 00:55 CU Costa drinks on table, static; 00:58 MS [host]
+  drinking, static; 01:00 MS [host] running, tracking; 01:02 MS [host] talking,
+  static; 01:05 MS [trainer], static; 01:06 MS [host], static; 01:09 MS
+  [trainer] pointing,
   static; 01:12 MS Costa A-frame sign, static; 01:15 WS both walking with
-  drinks, tracking; 01:21 MS Danny talking, tracking; 01:33 MWS both walking,
-  tracking; 01:41 MS Ali on sand, tracking; 01:44 MCU Ali holding coffee,
+  drinks, tracking; 01:21 MS [trainer] talking, tracking; 01:33 MWS both
+  walking,
+  tracking; 01:41 MS [host] on sand, tracking; 01:44 MCU [host] holding coffee,
   static.
 - Light: Transitions from dim pre-dawn artificial street lighting to soft blue
   hour, then bright, warm morning sunlight.
@@ -216,9 +225,10 @@ https://www.instagram.com/reel/Dfmwkimowby/
   warm, and vibrant tones in daylight.
 - Texture: Clean digital video with slight low-light noise at the start and
   crisp details in daylight.
-- People as AI characters: Ali (bearded man, glasses, backwards yellow cap,
+- People as AI characters: [host] (bearded man, glasses, backwards yellow cap,
   brown shirt/shorts) must hold natural lip-sync, sweat progression, and
-  consistent outfit. Danny (fit man, blonde hair, grey Adidas tank, grey shorts)
+  consistent outfit. [trainer] (fit man, blonde hair, grey Adidas tank, grey
+  shorts)
   must hold athletic running form and natural lip-sync.
 - Product: Close-up of two iced Costa Coffee cups (brown latte, green matcha) on
   a wooden table in front of a protein sign, plus handheld shots while walking.
@@ -228,18 +238,21 @@ https://www.instagram.com/reel/Dfmwkimowby/
   wipe, and a brief cross-dissolve at 01:00.
 - Effects: Split-screen layout at 00:35.
 - Graphics and type: White handwritten brush text ('COSTA FITNESS CHALLENGE
-  EPISODE 01', 'KITE BEACH', 'MEET DANNY', 'SOS SEND HELP', '22g+ PROTEIN') with
+  EPISODE 01', 'KITE BEACH', 'MEET [TRAINER]', 'SOS SEND HELP', '22g+ PROTEIN')
+  with
   animated arrows and a dotted shoe-icon divider.
 - Captions: None.
 - Music: Upbeat, medium-fast electronic pop-funk background track playing
   consistently under the dialogue.
-- Voice: Human dialogue from Ali (male, North American accent, humorous/casual)
-  and Danny (male, British accent, encouraging).
+- Voice: Human dialogue from [host] (male, North American accent,
+  humorous/casual)
+  and [trainer] (male, British accent, encouraging).
 - Sound effects and mix: WhatsApp notification and typing sounds, subtle
   whooshes on graphics, and ambient beach noise mixed cleanly under clear
   dialogue.
 - Edit pace: Moderate pace, averaging 2 to 4 cuts per 10 seconds.
-- Ending and CTA: Ali walks on the beach holding his Costa coffee, saying he is
+- Ending and CTA: [host] walks on the beach holding his Costa coffee, saying he
+  is
   excited for the second challenge; no explicit on-screen CTA.
 - Aspect: 9:16
 - Language: English

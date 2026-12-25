@@ -3,7 +3,8 @@
 Verified: 2026-12-14
 
 ## Trigger
- Any piece that carries Arabic is about to be passed or handed over: a caption,
+
+Any piece that carries Arabic is about to be passed or handed over: a caption,
 advert, page text, voice script, title, subtitle file, card or sheet. No person
 reads the Arabic. The gate is the check, with the Claude Opus second check
 (4mn); it never says a person read the piece.
@@ -22,7 +23,9 @@ made and the piece is re-run from step 1.
 
 ### 1. Text hygiene (script)
 
-Who: the Arabic editor runs `scripts/text-hygiene.mjs <file>`.
+Who: the check runs on your text (`scripts/text-hygiene.mjs`); the
+editor reads its result and runs nothing. With no result in front of
+you, write "hygiene check not seen" and do not call the step passed.
 
 It reports findings with line, column and index: mixed digit sets
 (Arabic-Indic against Western in one piece, Persian digits), Latin
@@ -33,13 +36,14 @@ ya and alef maqsura swaps at word end (the listed words in the
 [spelling framework](../frameworks/spelling-agreement-grammar.md); the
 ambiguous علي and إلي warn), and doubled spaces. [S1][S2][S6]
 
-Done when: the script exits 0 (no error finding), and every warning
+Done when: the check shows no error finding, and every warning
 is either fixed or named in the review with the sheet entry that
 allows it (a bidi mark a mixed line needs, a decorative tatweel).
 
 ### 2. Dialect word list (script)
 
-Who: the Arabic editor runs `scripts/dialect-markers.mjs <file>`.
+Who: the check runs on your text (`scripts/dialect-markers.mjs`);
+the editor also reads for the words itself.
 
 The table is short on purpose: every row cites a dictionary label, and
 a word with no citable label is not in it. A dialect marker found in
@@ -53,10 +57,14 @@ block always.
 | وايد | Gulf, "very, many" (support) | [S39009] |
 | الحين | Gulf, "now" (support) | [S39010] |
 | مب | Emirati negator (support) | [S15602] |
- Not in the table, because no source was read for it: any other word. The editor
+
+Not in the table, because no source was read for it: any other word. The editor
 adds a row only with a source in `sources.md`. شو is not a marker here: it is
 also heard in the UAE (gulf-reader pack, `emirati-markers`). A word on no table
 stays `unsure` with the Arabic gate (4me).
+
+The script not flagging شو does not clear it: in Modern Standard copy
+it is still a finding, which the editor reads for.
 
 Dialect models are not used: Lahja (MARBERT) is non-commercial,
 the CAMeL-Lab NADI model is unstable on short Gulf lines, and neither
@@ -83,7 +91,8 @@ the panel's findings, or the sheet's verdicts. Ask in one call,
 numbered, JSON with a schema, "not-answered" allowed. Questions:
 
 1. Spelling and grammar: list each error with the quoted span.
-2. "Natural Gulf, or translated?": per line, yes, no, unsure, and
+2. "Natural in the sheet's register, or translated?": per line, yes,
+   no, unsure, and
    the phrase that reads translated.
 3. Back-translation: the English meaning of each line, written
    without sight of the brief. A separate call compares it with the
@@ -143,8 +152,8 @@ re-run from step 1 on any changed line.
 - A wrong claim, price or legal line that is well written.
 - A word that is Gulf and wrong for this family, or a new slang
   word: absence from the table is not proof of Gulf.
-- Meaning both model families share a blind spot on; they are two
-  families, not a person.
+- Meaning both readers share a blind spot on: both are Claude models,
+  so they are not independent, and neither is a person.
 - Whether Emirati sounds right to an Emirati.
 - A mark the script allows because the sheet says so.
 

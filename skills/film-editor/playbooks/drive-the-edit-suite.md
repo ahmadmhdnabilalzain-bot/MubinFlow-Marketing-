@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 You need to look at footage, try an edit change, or render a draft,
@@ -31,7 +35,7 @@ stills or a final. The tools and their bounds are in [tools](../tools.md).
    enlargement and added frames return `not-connected` [S19]. Do not
    work round them with a filter that tears; write the need in the
    `rough-cut`'s `openIssues` with its frames and who it goes to.
-7. When a person or the `colourist` works in professional software,
+7. When a person works in professional software,
    hand the timeline in an interchange form (OTIO, FCPXML, EDL) and
    read the view that a round trip must keep: each clip's source, in
    and out, speed, join and grade [S19][S7][S8]. The agency owns no

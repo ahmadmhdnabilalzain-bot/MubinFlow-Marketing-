@@ -11,7 +11,10 @@ from the film (4ox).
 
 1. A fixed set of sections, every one filled: the opening, a timeline,
    the people and objects seen, camera and motion, on-screen text, sound
-   and speech, the ending [judgment].
+   and speech, the ending [judgment]. A note also names each
+   archetype by time range and fills the matching sheet, motion or
+   video (4oy, 4oz; `org/video-sheet.json`); the code refuses one
+   without it.
 2. A timeline with no gap over 2 seconds (`LEDGER.md` 4os).
 3. At least 300 words, plus 150 for every 10 seconds after the first 20
    (4os). A note that falls short is redone, not used.
@@ -20,6 +23,8 @@ from the film (4ox).
 
 ## How to ask
 
+- The call is `tools/motion-notes.mjs`; its model is
+  `gemini-3.8-flash` (`tools/lib/motion-gemini.mjs`, 4or).
 - One call per film, the sections numbered, the minimum length stated in
   the request [judgment].
 - Ask for times with every statement, so the reader can check a claim

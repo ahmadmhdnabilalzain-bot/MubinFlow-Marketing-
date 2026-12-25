@@ -18,6 +18,10 @@ export const DOCUMENT_GATES = [
       + 'file was not read), says nothing of your tools or session, and '
       + 'keeps the brand as the order holds it.',
     run: (c) => producedFaults(c.m, c.order, c.body) },
+  // a mark is a note to the rule read, never a drop (5br)
+  { id: 'ready', ledger: '5bk', by: 'host',
+    checks: 'On our own site no product carries a readiness mark; the '
+      + 'rule read judges a "live" or "coming soon" by what it means.' },
   { id: 'brief-counts', ledger: 'am-13', by: 'code',
     checks: 'In a client brief, a counted line in the service lines or '
       + 'the hero stock names each product it counts.',
@@ -61,6 +65,15 @@ export function gateLines(g, ctx) {
       + 'run it.)');
 }
 
+/** A long list already printed by a gate above is named, not repeated. */
+function once(line, id, printed) {
+  return line.replace(/: ([^:;\[\]]{60,}?)(?=[;.]( |$))/g, (all, list) => {
+    if (printed.has(list)) return `: as under [${printed.get(list)}]`;
+    printed.set(list, id);
+    return all;
+  });
+}
+
 const HEAD = {
   maker: 'GATES code applies to your submission (printed from the gate '
     + 'code itself, am-40). Each one refuses the document. Run '
@@ -83,6 +96,9 @@ const HEAD = {
 /** The gate text of a step for its maker or its reviewer, generated
  * from the gates' data and the order (never written by hand). */
 export function gateBrief(artifact, ctx, who = 'maker') {
-  return `${HEAD[who]}\n${gatesOf(artifact).map((g) => gateLines(g,
-    { ...ctx, artifact })).join('\n')}`;
+  const printed = new Map();
+  return `${HEAD[who]}\n${gatesOf(artifact)
+    .filter((g) => g.applies?.(ctx.order) ?? true)
+    .map((g) => once(gateLines(g, { ...ctx, artifact }), g.id, printed))
+    .join('\n')}`;
 }

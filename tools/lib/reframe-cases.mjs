@@ -65,8 +65,9 @@ ff('-f', 'lavfi', '-i', 'anoisesrc=d=8:c=white:r=22050:a=0.3', '-ac', '1',
 out.noBeat = (await readBeats(path.join(tmp, 'noise.wav'))).error;
 out.snap = snapCuts({ beats: [0, 0.5, 1] }, [0.52, 0.8], 0.12);
 // the order's own render, with the three steps, on the studio
-const geo = { family: 'geo', component: 'geo-route', props: { from:
-  'dubai', to: 'abu-dhabi', lang: 'en', duration: 60 } };
+// a headline stands where the drawn map route did
+const geo = { family: 'type-in-motion', component: 'headline', props: {
+  text: { text: 'Dubai', lang: 'en' }, size: 96, y: 0.4 } };
 const order = { ...geo, reframe: { subject: { x: 0.3, y: 0.3, w: 0.4,
   h: 0.2 }, ratios: ['4:5', '1:1'] }, beats: { bed: 'pulse-96', cuts:
   [2.4] }, handoff: true };

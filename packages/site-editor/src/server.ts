@@ -7,7 +7,7 @@ import { createServer, type IncomingMessage, type Server,
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildPreset, VERTEX, type PresetName }
+import { buildPreset, marketingDrawnReason, VERTEX, type PresetName }
   from "@payroll/marketing-site-shaders";
 import { marketingEditorExport, marketingEditorSectionPage }
   from "./export";
@@ -25,7 +25,9 @@ const ATLAS = /^(atlas|env)[a-z-]*\.jpg$/;
 class BadRequest extends Error {}
 
 function preset(u: URL): PresetName {
-  const n = u.searchParams.get("preset") ?? "orb";
+  const n = u.searchParams.get("preset") ?? "beams";
+  const drawn = marketingDrawnReason(n);
+  if (drawn) throw new BadRequest(drawn);
   if (!(MARKETING_EDITOR_PRESETS as readonly string[]).includes(n))
     throw new BadRequest(`unknown preset: ${n}`);
   return n as PresetName;

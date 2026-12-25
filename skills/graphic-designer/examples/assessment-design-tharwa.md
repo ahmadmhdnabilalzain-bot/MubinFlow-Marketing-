@@ -1,5 +1,8 @@
 # Design assessment (`assessment-design`)
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
 
 - Client: Tharwa Advisory (fictional)
@@ -123,7 +126,8 @@ Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
   - because: F5, F7
   - effect: the site looks like a particular firm with named people
   - effort: large
-  - needs: a half-day with the partners; a budget decision
+  - needs: a half-day with the partners and their own photographer;
+    we cannot yet order a shoot
   - can start: needs-client
 
 ## Not assessed

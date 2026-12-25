@@ -20,6 +20,9 @@ Decision rule: no research without a decision it could change.
 6. Analysis plan written before fielding: the cuts, the tests.
 7. Hand-in: findings, decision, what remains unknown.
 
+Agents talk to no one: the client (or a supplier the owner approves)
+runs interviews, surveys and pretests; the agent writes the guide.
+
 ## Quality gate
 
 - A decision is named and could go either way.

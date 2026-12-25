@@ -61,6 +61,9 @@ Read from the vendor's Docker guide and example environment file
 
 ## Playbook: choose a workflow tool for a client service
 
+Advice only: not a service we sell. Do not offer a client an automation
+service; use this for the agency's own flows.
+
 Trigger: a client asks for an automation the platform does not cover.
 
 1. Write the flow in one sentence and list the apps it touches.
@@ -83,8 +86,8 @@ step with telemetry or a template fetch on. Read what leaves the server.
 
 ## Choosing
 
-- Activepieces fits an agency that wants a free community build it may
-  run for clients, many ready pieces and a sandboxed code step. It does
+- Activepieces fits an agency that wants a free community build under
+  MIT for its own flows, many ready pieces and a sandboxed code step. It does
   not fit if the needed feature is in an `ee` folder and nobody will pay
   (needs the owner).
 - n8n fits the agency's own internal automations and a team that knows

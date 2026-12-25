@@ -12,7 +12,7 @@ while drafting; you have no veto. You are the reviewer of
 `cost-model`. State your position in the first line: `agree` or
 `change: <what and why>`. You judge what the agency can run, hold and
 keep safe; the managing director signs; the client then chooses a
-package and accepts. You do not rewrite another discipline's content.
+package and pays. You do not rewrite another discipline's content.
 
 1. [!] Each action in `programme` has an owner who exists in the
        roster, and each owner's load for the period is within what the
@@ -21,28 +21,28 @@ package and accepts. You do not rewrite another discipline's content.
        does now; `after-connection` names the connection;
        `not-yet` is said plainly. Check each against the product's
        services, not against what the actions' makers expect.
-3. [!] Each tier is a plan: by platform, the pieces a month with a
+3. [!] Each package is a plan: by platform, the pieces a month with a
        reason, inside the product's sizing as its ceiling and inside
        what an account keeps. A tier that states the ceiling as its
        plan is returned.
 4. [!] Everything that needs the client's access (site, tags, ad
-       accounts, email platform, social logins) is listed once, with
+       accounts, social logins) is listed once, with
        who asks and by when; nothing is scheduled before its access.
 5. [!] Every action that makes something public, spends money or reaches
    real people says it waits for the client's release or the Managing
    Director's decision.
 6. [!] The first 30 days could start on Monday with the access the
        client can give in a week; if not, the gap is named.
-7. [!] Cost: nothing in a tier needs a tool or vendor not already
+7. [!] Cost: nothing in a package needs a tool or vendor not already
        approved; any new one is named with a cost.
 8. [!] Each assessment chosen for this client is in `whatWeSaw` with its
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
 9. [!] No result is guaranteed; no claim of compliance.
-10. [!] For a social-media client: two packages, 16 pieces at AED 5,000
-       and 30 at AED 8,000 per period, no VAT charged (package 1 listed as piece
-       ids of package 2); the prices are fixed, not worked out per
-       client, and the signed `cost-model` shows the margin (a plan
+10. [!] For a social-media client: two packages, 16 and 30 pieces per
+       period, no VAT charged (package 1 listed as piece ids of package 2);
+       each price is the table's, or `price not set yet`, never worked out
+       per client, and the signed `cost-model` shows the margin (a plan
        whose cost passes half its price is flagged to the MD).
 11. [!] The strategy, calendar and plans it rests on are signed; the
        quote promises nothing a plan does not hold.

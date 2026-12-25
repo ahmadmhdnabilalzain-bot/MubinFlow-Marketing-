@@ -62,7 +62,7 @@ Change one thing, log it, and read the next day's delivery.
   publisher's file can be treated as unauthorised: the SupplyChain object
   lists the sellers and resellers a
   buyer can check against ads.txt and sellers.json [S50].
-- The person places and signs every order; you check the numbers.
+- The client signs and pays every order; you check the numbers.
 
 ## Advanced reads [judgment]
 

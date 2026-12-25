@@ -27,6 +27,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   across slides: man in white jacket/vest, black pants, cross necklaces; woman
   in green satin dress, floral jewelry. Natural hand poses showing
   rings/bracelets. No motion or lip-sync (stills).
+  (their answer; we never recreate a real person)
 
 **product_shots**: Jewelry worn by models (cross necklaces, rings, bracelets,
   floral necklace/earrings) and displayed in glass cases.

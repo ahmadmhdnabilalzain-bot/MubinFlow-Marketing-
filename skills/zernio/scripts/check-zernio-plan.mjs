@@ -12,9 +12,11 @@ import {
 
 const ORDER = { error: 0, warn: 1 };
 
-export function checkPlan(plan) {
+export function checkPlan(plan, { now } = {}) {
   const flags = [
-    ...scopeFlags(plan), ...timeFlags(plan), ...captionFlags(plan),
+    ...scopeFlags(plan),
+    ...timeFlags(plan, now ? Date.parse(now) : undefined),
+    ...captionFlags(plan),
     ...keyFlags(plan), ...mediaFlags(plan), ...capFlags(plan),
     ...fieldFlags(plan), ...costFlags(plan),
   ];

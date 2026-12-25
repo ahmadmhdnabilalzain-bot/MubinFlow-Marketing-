@@ -116,6 +116,11 @@ export const pictureVersion = (file) => 'sha256:' + crypto
 /** Why a verdict does not cover the references that have pictures now. */
 export function coverageProblems(v, evidence, unreachable = floor
   .unreachable, sector = undefined) {
+  // beside the sector's own references (5af): their count alone decides
+  if (v.basis === 'bar') {
+    return list(v.references).length >= 3 ? [] : ['a page is judged beside '
+      + 'at least 3 of the sector\'s references'];
+  }
   const all = referencesOf(v.kind, sector);
   const have = list(v.references).map((r) => r.id);
   const out = [];

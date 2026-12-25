@@ -70,8 +70,9 @@ test('4zj: the film is stopped before the join, by the real ports', () => {
   const src = (f) => fs.readFileSync(new URL(`./lib/${f}`, import.meta.url),
     'utf8');
   const run = src('social-genfilm.mjs');
-  const at = run.indexOf('await shotsLookMade(made, d)');
+  const at = run.indexOf('await lookedShots(');
   assert.ok(at > 0 && at < run.indexOf('await d.join('));
+  assert.match(src('social-genfilm-mend.mjs'), /await shotsLookMade\(made/);
   assert.match(src('social-genfilm-ports.mjs'),
     /looksReal: looksRealDoor\(filmJudges\(o\)\)/);
 });

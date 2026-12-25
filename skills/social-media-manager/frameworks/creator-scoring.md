@@ -1,5 +1,8 @@
 # Creator scoring and audience vetting
 
+Advice only: we sell no influencer or creator work until talent signs
+up (4so).
+
 ## When to use
 
 Use before any paid or gifted creator collaboration, to rank

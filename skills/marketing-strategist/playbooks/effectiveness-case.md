@@ -44,7 +44,7 @@ guide before an award entry [unverified, entry guide not readable on
    attribution file].
 4b. **Sums before the test.** A proposed test or survey is
    unfinished without the power sum, the leakage line and the stop
-   rule. Run `node scripts/test-math.mjs` for the arithmetic.
+   rule. Apply by reading `scripts/test-math.mjs` for the arithmetic.
    1. Power sum. Geo test: standard error = weekly area noise x
       square root of 2 over the square root of (areas per arm x
       weeks), from the client's own noise; the smallest effect seen

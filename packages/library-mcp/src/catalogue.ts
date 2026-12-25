@@ -3,7 +3,7 @@
 // sound notes (skills), and the design-system notes.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MARKETING_EFFECT_NAMES, PRESET_NAMES }
+import { MARKETING_OFFERED_EFFECTS, PRESET_NAMES }
   from "@payroll/marketing-site-shaders";
 import { EFFECT_META } from "./effect-meta";
 import { readSoundItems, readWebItems, WEB_DIR } from "./read-library";
@@ -35,7 +35,7 @@ const DESIGN: MarketingItem[] = [
 ];
 
 function effects(): MarketingItem[] {
-  return [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES].map((name) => {
+  return [...PRESET_NAMES, ...MARKETING_OFFERED_EFFECTS].map((name) => {
     const m = EFFECT_META[name];
     if (!m) throw new Error(`effect ${name} has no row in effect-meta`);
     return { id: `effect/${name}`, kind: "effect" as const,

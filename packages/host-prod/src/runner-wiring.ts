@@ -1,5 +1,7 @@
 // The runner's wiring from the environment: what a host that starts it
 // sets, named in docs/deploy/runner.md. Nothing here holds a value.
+import { hostTeamSeat } from "./team-decide-step";
+import { jobPorts, reportJobs } from "./job-ports";
 import { commentsOf } from "./comment-wiring";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +15,7 @@ import { filesIn, loadTools, type OrderDeps,
 import { searchWiring, type Ask } from "./search-doors";
 import { gscOf } from "./search-gsc";
 import type { RunnerWiring } from "./runner-steps";
+import type { LogoMakers } from "@payroll/marketing-worker-service";
 import { logoWiring } from "./logo-wiring";
 import { httpsMailTransport } from "./mail-transport";
 import { reportMail } from "./runner-mail";
@@ -20,6 +23,7 @@ import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
+import { hostReadBack } from "./read-back-wiring";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
 import { barPorts, type BarPorts } from "./site-bar-step";
@@ -78,24 +82,24 @@ W & { supportLink?: string } {
 
 /** The social content order's ports (LEDGER 4rr, 4sk): the job's own
  * over the host's records, the agents through the knowledge door. Only
- * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
- * (`MARKETING_SOCIAL_DIR`) are set, and the wiring is there. */
+ * when `MARKETING_SOCIAL` is `on`, the folder for the pictures
+ * (`MARKETING_SOCIAL_DIR`) is set and the wiring is there. Each seat runs
+ * on its own agent's model (5dh). */
 export async function socialOf(h: ProdHost, env: Env):
 Promise<RunnerWiring["social"]> {
-  const model = env.MARKETING_SOCIAL_MODEL;
   const base = env.MARKETING_SOCIAL_DIR;
-  if (!model || !base) return undefined;
+  if (env.MARKETING_SOCIAL !== "on" || !base) return undefined;
   const file = path.resolve(import.meta.dirname,
     "../../../tools/lib/social-order-wiring.mjs");
   if (!fs.existsSync(file)) return undefined;
   const w = await import(pathToFileURL(file).href) as {
     socialOrderWiring(o: { records: unknown; profile: unknown;
-      model: string; base: string; jobsRoot: string; briefOf?: unknown }):
+      base: string; jobsRoot: string; briefOf?: unknown }):
     Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
   return (await w.socialOrderWiring({ profile: profileRecords(h),
     records: pgRecords(h.db,
-    h.time.iso), model, base, jobsRoot,
+    h.time.iso), base, jobsRoot,
     briefOf: briefOfBook(h) })).ports;
 }
 
@@ -147,10 +151,17 @@ async function sayWhat(h: ProdHost, env: Env, tools: unknown,
   await reportMail(h, mail?.transport ?? null, mail?.why ?? "");
 }
 
+const motionNote = (m: { motion: boolean; made3d: boolean }) => !m.motion
+  ? "motion is not joined (a named gap: the client is not offered it)"
+  : `motion is joined; ${m.made3d ? "made 3D can be rendered here"
+    : "made 3D is not offered: no Blender was found on this host"}`;
+
 /** What a test may stand in at the edge of the wiring: the model and
  * picture seams of the website makers, and the bar's ports. */
 export type WiringSeams = { website?: object; bar?: BarPorts;
-  conceptPath?: OrderDeps["conceptPath"] };
+  conceptPath?: OrderDeps["conceptPath"];
+  /** A walk's stand-in logo makers; production passes none. */
+  logoMakers?: LogoMakers };
 
 export async function wiringOf(h: ProdHost, env: Env = process.env,
   seams: WiringSeams = {}): Promise<RunnerWiring> {
@@ -159,11 +170,12 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     .catch(() => null) : null;
   const deliver = tools ? await deliverOf(h).catch(() => undefined)
     : undefined;
-  const made = tools ? await websiteMakers(env, seams.website)
+  // the makers put a job's frame set among the client's own files
+  const made = tools ? await websiteMakers(env,
+    { clientFiles: h.ports.files, ...seams.website })
     .catch(() => null) : null;
   if (tools) h.setPart("runner:website-makers", made ? "on" : "not-connected",
-    made ? `the makers run on the host's model door; motion is ${made.motion
-      ? "joined" : "not joined (a named gap: the client is not offered it)"}`
+    made ? `the makers run on the host's model door; ${motionNote(made)}`
       : "MF_JOBS_ROOT is not set: no website maker is connected");
   const social = await socialOf(h, env).catch(() => undefined);
   const ask = env.MARKETING_SEARCH_OUT
@@ -178,10 +190,14 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const comments = social?.comments || !tools ? undefined
     : await commentsOf(h, env).catch(() => undefined);
   const self: { w?: RunnerWiring } = {};
-  const logo = logoWiring(h, () => self.w!, "runner");
+  const logo = logoWiring(h, () => self.w!, "runner",
+    seams.logoMakers);
   // the ads order's doors, made once for the host (ads-doors.ts)
   const ads = await adsDoorsOf(h);
-  const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
+  const readBack = await hostReadBack(env);
+  const teamSeat = await hostTeamSeat(env);
+  const wired: RunnerWiring = { env, mail, readBack, teamSeat,
+    ...(search ? { search } : {}),
     ...(schedule ? { schedule } : {}),
     logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs,
       ...(comments ? { comments } : {}) },
@@ -206,5 +222,6 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
   self.w = wired;
+  reportJobs(h, jobPorts(h, wired));
   return wired;
 }

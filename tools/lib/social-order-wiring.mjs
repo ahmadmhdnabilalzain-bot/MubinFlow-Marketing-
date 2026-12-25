@@ -2,10 +2,11 @@
 // ports over the host's own records, with the copywriter and the
 // creative director on the runner through the knowledge door, pictures
 // by Nano Banana 3 on fal, the approvals matrix and the durable zip.
-// The host-prod runner loads this when MARKETING_SOCIAL_MODEL is set
+// The host-prod runner loads this when MARKETING_SOCIAL is on
 // and hands the ports to `RunnerWiring.social`. Run under tsx.
 import fs from 'node:fs';
 import path from 'node:path';
+import { askSenior } from './second-read.mjs';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
 import { buyerReader } from './social-buyer.mjs';
@@ -50,7 +51,7 @@ export async function briefWithBrand(records, c, o, brief) {
  * must not spend); `genPorts(c, o, dir)` the generated film's doors
  * (soc-film: a proof sends its own), `proof` lets
  * a studio proof reach a held family. */
-export async function socialOrderWiring({ records, profile = records, model,
+export async function socialOrderWiring({ records, profile = records,
   base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures, describe, genPorts, spend, proof, draw, trial,
@@ -78,8 +79,8 @@ export async function socialOrderWiring({ records, profile = records, model,
   const { recordsPorts } = await import(store);
   // no actions here: each call takes its step's and its piece's (4zt)
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
-    model, limits: { maxTurns: 12, maxSeconds: 240,
+    session: doorSession(sdkSession(), { estimateUsd: 0.12 }),
+    limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the
   // creative director's seat, the repair and the revision stay as they
@@ -102,8 +103,8 @@ export async function socialOrderWiring({ records, profile = records, model,
   profile);
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
-  const research = async (i) => runnerPositioningResearch({ root, model,
-    session: doorSession(sdkSession(), { model, estimateUsd: 0.3 }),
+  const research = async (i) => runnerPositioningResearch({ root,
+    session: doorSession(sdkSession(), { estimateUsd: 0.3 }),
     limits: { maxTurns: 24, maxSeconds: 300, maxCostMicros: 900_000 } })(i);
   // a paid draft is metered under the order's job like every seat
   const draftFor = (c, o, brief) => positioner ?? (given ? undefined
@@ -126,6 +127,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
+    secondRead: askSenior, root: path.resolve(import.meta.dirname, '../..'),
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,
     catalogue: catalogue ?? await catalogueSummary(),

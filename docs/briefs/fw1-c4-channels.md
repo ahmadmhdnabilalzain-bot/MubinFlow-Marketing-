@@ -23,8 +23,8 @@ here (other units own them). Regenerate `agents/` with `npm run gen`
 and commit the result; the lead regenerates again when merging.
 
 Branch: `claude/fw1-c4-channels`. Packs:
-`skills/social-media-manager`, `skills/community-manager`,
-`skills/crm-email-specialist`, `skills/cro-specialist`,
+`skills/social-media-manager`, `skills/community`,
+`skills/crm-email`, `skills/cro-specialist`,
 `skills/gulf-reader`, `skills/arabic-editor`,
 `skills/seo-specialist`, `skills/web-developer`.
 
@@ -33,14 +33,14 @@ Branch: `claude/fw1-c4-channels`. Packs:
 1. social-media-manager: an expired held post follows R7; reason words
    follow R9 (a never item or limit is `outside-policy`, not
    `other`); `builtFrom` lists only sources used.
-2. community-manager: a regulated question (for example medical) goes
+2. social-media-manager: a regulated question (for example medical) goes
    manager first (R4), not straight to the managing director beside the
    account manager; fix the digest-style lines, the never line and the
    complaints playbook to match; SKILL.md routes to the triage
    playbook when the client handles replies; a reply worded
    differently from a listed class is outside the listed classes; the
    community-rules template states the moderation classes.
-3. crm-email-specialist: protective acts follow R6.
+3. cro-specialist: protective acts follow R6.
 4. cro-specialist: R10 (record a review only for a task given; after
    two returns the signer decides); a price change inside a test is
    `outside-policy`.

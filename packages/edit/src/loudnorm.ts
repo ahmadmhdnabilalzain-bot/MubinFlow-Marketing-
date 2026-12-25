@@ -2,7 +2,8 @@
 // brings it to the target, the ENCODED file's true peak is measured
 // and, while it is over the limit, the gain is lowered for a few
 // milliseconds around each peak that is too high and the film is
-// encoded again (a bounded number of passes, each one reported). The
+// encoded again (a bounded number of passes, each one reported). A
+// mix the dips cannot tame goes through an oversampled limiter. The
 // picture is copied, not touched. The measured values come back so
 // that the act can keep them. A film with no sound is left alone.
 import fs from "node:fs";
@@ -41,8 +42,12 @@ const dipFilter = (d: Dips, delay: number) => [...d].map(([w, db]) =>
   + ":eval=frame");
 
 async function encode(src: string, out: string, gainDb: number,
-  dips: Dips, audio: { codec: string; kbps: number }) {
+  dips: Dips, audio: { codec: string; kbps: number }, limitDb?: number) {
   const af = [`volume=${gainDb.toFixed(3)}dB:precision=double`,
+    // four times the rate, so peaks between samples are held too
+    ...(limitDb === undefined ? [] : ["aresample=192000",
+      `alimiter=limit=${(10 ** (limitDb / 20)).toFixed(5)}:level=false`
+      + ":latency=true", "aresample=48000"]),
     ...(dips.size ? ["asetnsamples=n=48:p=0", ...dipFilter(dips,
     audio.codec === "PCM" ? 0 : AAC_DELAY)] : [])];
   await ffmpeg(["-i", src, "-map", "0", "-c:v", "copy", "-af",
@@ -69,6 +74,30 @@ async function loudWindows(file: string, limitDb: number) {
   return found;
 }
 
+type Passes = Normalised["passes"];
+
+/** The limiter passes: the gain is set toward the target and the
+ * limiter's ceiling lowered while the encoded peak is over. Returns the
+ * last measure, or null when it cannot be read. */
+async function limitPasses(file: string, out: string, t: LoudnessTarget,
+  audio: { codec: string; kbps: number }, gain: number, passes: Passes) {
+  let limit = t.maxTruePeakDb - MARGIN_DB;
+  let after = null;
+  for (let i = 0; i < MAX_PASSES; i++) {
+    await encode(file, out, gain, new Map(), audio, limit);
+    after = await loudnessOf(out);
+    if (!after) return null;
+    passes.push({ pass: passes.length + 1, gainDb: gain, dips: 0,
+      truePeakDb: after.truePeak, lufs: after.integrated });
+    const over = after.truePeak - t.maxTruePeakDb;
+    const short = t.targetLufs - after.integrated;
+    if (over <= 0 && Math.abs(short) <= 0.5) break;
+    if (over > 0) limit -= over + 0.2;
+    gain += short;
+  }
+  return after;
+}
+
 /** Sets the film's sound to the target in place; null when the file
  * has no sound (or its loudness cannot be read). The true peak of the
  * ENCODED file is measured; while it is over the limit the gain is
@@ -93,6 +122,10 @@ export async function normaliseLoudness(file: string, t: LoudnessTarget,
     for (const [w, over] of await loudWindows(out, t.maxTruePeakDb)) {
       if (dips.size < MAX_DIPS) dips.set(w, (dips.get(w) ?? 0) + over);
     }
+  }
+  if (after && after.truePeak > t.maxTruePeakDb) {
+    after = await limitPasses(file, out, t, audio, gain, passes);
+    if (!after) { fs.rmSync(out, { force: true }); return null; }
   }
   fs.renameSync(out, file);
   return { beforeLufs: before.integrated, beforeTruePeakDb: before.truePeak,

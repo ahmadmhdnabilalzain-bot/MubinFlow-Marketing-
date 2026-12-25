@@ -49,7 +49,7 @@ Answer, unedited apart from line wrapping:
 - edit_pace_cuts_per_10s: Very fast, averaging 10 to 12 cuts or major visual
   shifts per 10 seconds.
 - ending_and_call_to_action: Black end card with 'WE HELP YOU build hype AROUND
-  YOUR BRAND', email 'connect@thedigitalnuts.com', and Instagram
+  YOUR BRAND', email '[email]', and Instagram
   '@digitaldunes.ae'.
 - aspect_ratio: 9:16 vertical
 - language_spoken_and_written: English

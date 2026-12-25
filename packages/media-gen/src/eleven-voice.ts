@@ -12,6 +12,8 @@
 // characters (the models page says 100,000: the lower is kept); mp3
 // at 44.1 kHz comes by `output_format`. They do not say: a Gulf form
 // of Arabic, a mark embedded in speech, or the billed figure.
+import { emiratiVoiceFault }
+  from "../../../tools/lib/national-dress.mjs";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { charged, refuse } from "./answer";
 import { postAudio } from "./eleven-common";
@@ -31,6 +33,8 @@ Failure | null {
   const v = sheet.voice;
   if (!v) return refuse("a voice request names its voice, language "
     + "and form");
+  const dialect = emiratiVoiceFault(sheet.prompt);
+  if (dialect) return refuse(`refused: ${dialect}`);
   if (!(v.language in model.languages)) return refuse(`${r.model} is `
     + `asked for ${Object.values(model.languages).join(" or ")} only`);
   if ((v.form ?? "standard") === "gulf") return refuse(

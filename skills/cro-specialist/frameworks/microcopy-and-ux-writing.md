@@ -14,8 +14,8 @@ specified together, so the copy sits in the wireframe, not after it.
 
 The copywriter owns the writing; the arabic-editor owns Arabic
 correctness; the creative-director gives final brand sign-off on
-wording, as on all copy; the reader panel checks it and the client
-chooses. This agent
+wording, as on all copy; the Arabic gate checks Arabic and the
+client chooses. This agent
 owns neither wording nor brand sign-off: it writes the job, the limit
 and the evidence, and the page spec says who signs.
 
@@ -93,12 +93,11 @@ the source row, never a person's name.
 - Write Arabic buttons and errors in Arabic, not translated from
   the English line; length differs, so test the button at both
   widths.
-- Address: second person plural or masculine singular by default
-  is a trap on a service for women; the copywriter and arabic-editor
-  packs hold the rule for address by audience, so ask them, and state
-  the address form in the spec.
-- Khaleeji register for a casual brand, plainer standard Arabic for a
-  bank, clinic or government-linked client; the arabic-editor sets it.
+- Address for a mixed audience: nouns or the brand's "we", plural
+  where a verb is needed; masculine singular only when the client
+  chooses it (recorded). State the form in the spec.
+- Register: formal Modern Standard Arabic; a dialect only when the
+  client asks. The arabic-editor checks it.
 - Digits: follow the client's sheet; Latin digits inside prices and
   phone fields are the safe default; check with the editor.
 - Placeholders and error text change direction with the field; test
@@ -164,11 +163,13 @@ the source row, never a person's name.
 
 ## Worked example (fictional)
 
-Rimal Roastery's checkout: the button says "Continue", the phone error says
-"Invalid", no reason beside the phone field, the delivery cost appears on the
-payment step. Inventory rows give: "Continue" to "See delivery cost and pay";
-phone hint "For the courier only. e.g. 050 123 4567"; error "Add 9 digits after
-05, or start with +971"; delivery line "AED 18, free over AED 150" on the basket
-page. All four are defect fixes shipped without a test; the Arabic versions go
-to the arabic-editor and the attested-usage check before release. The wording of
-the button is logged as a hypothesis for a test only if traffic allows.
+Rimal Roastery's checkout: the button says "Continue", the phone error
+says "Invalid", no reason beside the phone field, the delivery cost
+appears on the payment step. Inventory rows give: "Continue" to "See
+delivery cost and pay"; phone hint "For the courier only. e.g. 050 123
+4567"; error "Enter 05 and 8 more digits, or start with +971"; delivery
+line "AED 18, free over AED 150" on the basket page. All four are defect
+fixes shipped without a test; the Arabic versions go to the
+arabic-editor and the attested-usage check before release. The wording
+of the button is logged as a hypothesis for a test only if traffic
+allows.

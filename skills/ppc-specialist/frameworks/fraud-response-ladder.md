@@ -36,7 +36,8 @@ display and video patterns and sets the escalation.
 
 1. Compare clicks with landing-page sessions: sessions under 80% of
    clicks is a fault or invalid traffic
-   ([data-quality tolerances](../../measurement/SKILL.md)).
+   ([data-quality tolerances](
+   ../../measurement/data-quality-checklist.md)).
 2. Placement report: spend, viewable share, sessions, conversion, by
    domain and app; odd game or utility apps with high clicks first.
 3. Viewability below about 50% on display signals a quality problem

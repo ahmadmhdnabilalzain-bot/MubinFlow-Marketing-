@@ -1,0 +1,53 @@
+{
+ "site": "casa-momo",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "d.mp4", "t": 4},
+   {"video": "d.mp4", "t": 14},
+   {"video": "d.mp4", "t": 32},
+   {"video": "d.mp4", "t": 40},
+   {"video": "d.mp4", "t": 60},
+   {"video": "d.mp4", "t": 117},
+   {"video": "d.mp4", "t": 141},
+   {"video": "d.mp4", "t": 165},
+   {"video": "d.mp4", "t": 195},
+   {"video": "d.mp4", "t": 225},
+   {"video": "d.mp4", "t": 234},
+   {"video": "d.mp4", "t": 270}
+  ]},
+  {"name": "motion", "cols": 4, "width": 497, "stills": [
+   {"video": "d.mp4", "t": 1.6},
+   {"video": "d.mp4", "t": 2.6},
+   {"video": "d.mp4", "t": 3.2},
+   {"video": "d.mp4", "t": 3.9},
+   {"video": "d.mp4", "t": 4.5},
+   {"video": "d.mp4", "t": 5.6},
+   {"video": "d.mp4", "t": 6.3},
+   {"video": "d.mp4", "t": 7.2},
+   {"video": "d.mp4", "t": 132},
+   {"video": "d.mp4", "t": 135},
+   {"video": "d.mp4", "t": 141},
+   {"video": "d.mp4", "t": 147},
+   {"video": "d.mp4", "t": 156},
+   {"video": "d.mp4", "t": 162},
+   {"video": "d.mp4", "t": 171},
+   {"video": "d.mp4", "t": 180},
+   {"video": "r.mp4", "t": 73.5},
+   {"video": "r.mp4", "t": 74.2},
+   {"video": "r.mp4", "t": 74.8},
+   {"video": "r.mp4", "t": 75.3},
+   {"video": "r.mp4", "t": 75.9},
+   {"video": "r.mp4", "t": 76.4},
+   {"video": "r.mp4", "t": 76.9},
+   {"video": "r.mp4", "t": 78}
+  ]},
+  {"name": "phone", "cols": 3, "width": 662, "stills": [
+   {"video": "p.mp4", "t": 5},
+   {"video": "p.mp4", "t": 10},
+   {"video": "p.mp4", "t": 15},
+   {"video": "p.mp4", "t": 20},
+   {"video": "p.mp4", "t": 32.5},
+   {"video": "p.mp4", "t": 57.5}
+  ]}
+ ]
+}

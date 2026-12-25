@@ -5,7 +5,7 @@
 - Author: `copywriter`
 - Status: in review
 - Built from: `creative-brief` v1, `creative-direction` v1,
-  `keyword-map` v1, and the interview notes with Hessa
+  `keyword-map` v1, and Hessa's written answers
 - Reviews: `arabic-editor`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative
   director signs off after review
@@ -36,7 +36,7 @@
 - Phrases used: "Do I need to register if I'm in a free zone?" (client
   call notes, 2026-11-20); "Is it too late?" (client call notes,
   2026-11-27).
-- Gaps: Hessa's insight from interview, 2026-12-04: clients confuse
+- Gaps: Hessa's written insight, 2026-12-04: clients confuse
   registration with filing and think a free zone licence settles both.
 
 ## Assets
@@ -116,10 +116,10 @@
 - Call to action: Book a 20-minute discovery call.
 - Form text: Not applicable: the call booking form sits in the
   `landing-page-spec`.
-- Title and description: title tag "Corporate Tax Registration in the
-  UAE: Do Free Zone Companies Need It?"; meta description "A plain
-  guide for founders: who registers for UAE corporate tax, how to
-  check your position, what to prepare, and when to ask an adviser."
+- Title and description: title tag "UAE Corporate Tax Registration: Do
+  Free Zone Firms Need It?" (59); meta description "A plain guide for UAE
+  founders: who registers for corporate tax, how to check your position,
+  what to prepare, and when to ask a registered tax adviser."
 - Variant: `thw_c0311`; control; single version.
 
 ## Attention case
@@ -151,7 +151,7 @@ The case is in the `creative-brief`; each row adds the hook as written.
   and a plain account of who wrote it, as Google's guidance asks [S1];
   no fabricated credentials, the byline names Hessa and her role only.
   Machine-assisted drafting, if used, is checked fact by fact and adds
-  the interview material, which keeps it clear of the scaled-content
+  her written answers, which keeps it clear of the scaled-content
   policy [S2].
 - Sector rules: no outcome promise or saving claim appears; "we do not
   promise a tax outcome" is a deliberate line. No penalty figure goes

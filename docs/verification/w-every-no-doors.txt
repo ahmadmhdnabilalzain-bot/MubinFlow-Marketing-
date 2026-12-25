@@ -1,0 +1,23 @@
+# live run, Thu Dec 24 02:55:14 UTC 2026: each attempt at its real door
+owner noes: 101 stand, 88 with a block, 13 without, 0 fault(s)
+ok 1 - no 4kl: our own copy says AI
+ok 2 - no 4pg: an order in a general sector
+ok 3 - no 4ft: a password at sign-in
+ok 4 - no 4us: the metered interface before go-live
+ok 5 - no 4pi: an intake reply that lists our sectors
+ok 6 - no 4zs: a refused social picture put in a download
+ok 7 - no 4sf: a built site page with drawn art
+ok 8 - no 4zc: a built page with the headline as it was
+ok 9 - no drawn-record: a card picture no maker made
+ok 10 - no drawn-preview-record: a preview picture no maker made
+# pass 10
+# fail 0
+
+Second pass, 2026-12-24: the real functions, no network, no paid call.
+4tn a cafe picture with no guideline checklist: the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+requests sent: 0
+4fn a session asked in fast mode: the speed mode is not turned on (4fn)
+4vl a caption carrying the invoice contact: 2026-12-24-instagram-01/caption.txt carries our private invoice contact, which is not handed out
+4ml a poster with no fixed price: poster-print: no price: the owner sets it.
+4uf an offer of the week to the cafe's list: we run no email or WhatsApp campaign for anyone (4uf)
+requests sent in all: 0

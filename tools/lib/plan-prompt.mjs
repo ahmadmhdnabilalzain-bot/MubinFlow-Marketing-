@@ -25,7 +25,7 @@ export function expectedPrompt({ s, film, planned }) {
   const tail = s.scene.startsWith(done) ? s.scene.slice(done.length).trim()
     : '';
   const p = shotPrompt({ ...s, scene: tail ? `${done} ${tail}` : done },
-    personText(film.speaker));
+    personText(film.speaker), film.shape);
   const bind = s.with.length ? bindText(film, s) : '';
   return bind ? `${bind} ${p}` : p;
 }

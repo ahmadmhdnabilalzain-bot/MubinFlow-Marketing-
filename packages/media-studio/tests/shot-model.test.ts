@@ -7,10 +7,8 @@ import { describe, expect, it } from "vitest";
 import { coffeeShot, ModelRefused }
   from "@payroll/marketing-studio-three-d";
 import { runpodShotEngine } from "../src/runpod-shot";
-import { CLIENT, rig, store } from "./kit";
+import { CLIENT, rig, SHOT, store } from "./kit";
 
-const SHOT = JSON.stringify(coffeeShot(
-  { width: 270, height: 480, seconds: 1 }, 1));
 const GLB = Buffer.from("glTF-fake-bytes");
 const FACTS = { triangles: 1200, materials: 2, bytes: GLB.length,
   draco: false, bounds: { min: [0, 0, 0], max: [0.1, 0.1, 0.2] } };

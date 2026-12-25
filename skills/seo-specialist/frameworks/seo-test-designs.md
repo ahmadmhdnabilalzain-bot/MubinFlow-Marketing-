@@ -91,6 +91,9 @@ the rule before launch.
 
 ## Analysis
 
+The agent runs no code: it writes the plan and reads the result, and the
+web-developer or marketing-analyst runs the model on the exported data.
+
 1. Build the counterfactual: forecast the variant group from the
    control group and pre-period (a time-series causal model such as
    CausalImpact [S106], or the vendor-style forecast method [S107]).

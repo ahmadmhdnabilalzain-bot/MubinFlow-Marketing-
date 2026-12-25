@@ -1,5 +1,7 @@
 # Experiential, activation and event ideas
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-14
 
 Read when a brief wants people to do, touch or visit something: a pop-up,

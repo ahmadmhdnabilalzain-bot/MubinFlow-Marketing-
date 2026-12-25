@@ -1,5 +1,8 @@
 # Studio survey, part 3: captions, sound, fonts, agent skills
 
+Since ruled: the GSAP and Remotion skills and packages listed here are not
+used.
+
 Part of `s3-studio-open-source.md`. Legend as in part 1 (Ver, Date,
 Lic, KB, HL, AR, V). Python and system tools: KB is `-`.
 

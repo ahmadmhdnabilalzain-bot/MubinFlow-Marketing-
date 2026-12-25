@@ -435,7 +435,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u06.test.mjs: 4ed, 4ee tests",
-   "skills/business-kit-designer/sources.md"
+   "skills/business-kit/sources.md"
   ]
  },
  {
@@ -444,7 +444,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u06.test.mjs: 4ed, 4ee tests",
-   "skills/business-kit-designer/sources.md"
+   "skills/business-kit/sources.md"
   ]
  },
  {
@@ -907,7 +907,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u08b.test.mjs",
-   "skills/costing-analyst/scripts/field-work-quote.test.mjs",
+   "skills/costing/scripts/field-work-quote.test.mjs",
    "skills/client-onboarding/templates/client-brief.md"
   ],
   "fix": "test media source field"

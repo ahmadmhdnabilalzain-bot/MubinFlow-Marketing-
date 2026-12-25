@@ -16,9 +16,9 @@ or a rival's brand in ad copy.
   ([incrementality](incrementality.md)). When no rival bids on the
   name and the organic result ranks first, expect low incrementality
   [judgment].
-- Performance Max can steal brand traffic. Use brand exclusions at
-  account level; they apply to Search, Shopping and YouTube search
-  inventory and override inclusions [S27]. Accept that exclusions
+- Performance Max can steal brand traffic. Apply a brand list as a
+  brand exclusion on each Performance Max campaign; it covers Search,
+  Shopping and YouTube search inventory [S803]. Accept that exclusions
   reduce reach.
 - Search campaigns with exact-match keywords take priority over
   Performance Max for matching searches [S27].

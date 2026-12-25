@@ -1,0 +1,132 @@
+W-REVIEW pack-gates: what was found, fixed and proved.
+
+Found and fixed (tests: review-pack-gates.test.ts, review-seen.test.mjs)
+1. An Arabic caption naming a brand in Latin letters was refused as a
+   mixed-script block. It is now advice.
+2. The client's filed privacy and terms text was refused for words such
+   as "never". Findings on those pages are now advice.
+3. The promise check read website pages only, not the first screen, home,
+   form or turn lines.
+4. A page path with no leading slash was never checked (it was read as
+   part of the host name).
+5. A true short film on the fal viewing path was refused as never seen:
+   the 6,000-character prompt was taken at 3 characters a token. It is
+   now 4, and the Google path uses the reply's count by modality.
+
+Part 3: a recorded announcement does reach the report, through
+GULF_ANNOUNCEMENTS, which gulfMovingDates merges itself
+(review-period.test.ts). The list is empty today.
+
+Live run 1: scripted agent on the real tool host (artifact_check, submit)
+== Arabic text (copy-deliverable)
+bad check: {"clean":false,"faults":["dal_c0412_rsa_ar_v1: Latin , ; ? in an
+  Arabic run; use ، ؛ ؟ [S6] (at \",\"). Mend the words named and keep the
+  rest"],"stored":false,"next":"fix every fault listed, keep every other part
+  as it is, and check again"}
+bad submit: not-ready: dal_c0412_rsa_ar_v1: Latin , ; ? in an Arabic run;
+  use ، ؛ ؟ [S6] (at ","). Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== caption (copy-deliverable)
+bad check: {"clean":false,"faults":["Instagram caption: the instagram
+  caption: too many hashtags (28 characters, 6 hashtags). Mend the words named
+  and keep the rest"],"stored":false,"next":"fix every fault listed, keep
+  every other part as it is, and check again"}
+bad submit: not-ready: Instagram caption: the instagram caption: too many
+  hashtags (28 characters, 6 hashtags). Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== headline (copy-deliverable)
+bad check: {"clean":false,"faults":["static post picture: the headline on
+  the picture \"We will come to your villa and cool every room tonight\":
+  English has 11 words (7 words at most). Mend the words named and keep the
+  rest"],"stored":false,"next":"fix every fault listed, keep every other part
+  as it is, and check again"}
+bad submit: not-ready: static post picture: the headline on the picture "We
+  will come to your villa and cool every room tonight": English has 11 words
+  (7 words at most). Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== search ad (copy-deliverable)
+bad check: {"clean":false,"faults":["dal_c0412_rsa_en_v1: search ad:
+  headline over 30: \"A headline that runs far past the thirty characters\".
+  Mend the words named and keep the rest"],"stored":false,"next":"fix every
+  fault listed, keep every other part as it is, and check again"}
+bad submit: not-ready: dal_c0412_rsa_en_v1: search ad: headline over 30: "A
+  headline that runs far past the thirty characters". Mend the words named and
+  keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== page (website-copy)
+bad check: {"clean":false,"faults":["page /#page=2: fragment changes content
+  or page: use a path or ?page=n. Mend the words named and keep the
+  rest"],"stored":false,"next":"fix every fault listed, keep every other part
+  as it is, and check again"}
+bad submit: not-ready: page /#page=2: fragment changes content or page: use
+  a path or ?page=n. Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"website-copy","version":1,"status":"in-review"}
+== sound mix (sound-pass)
+bad check: {"clean":false,"faults":["the mix peaks at -0.2 dBTP: bring the
+  true peak to -1 dBTP or lower. Mend the words named and keep the
+  rest"],"stored":false,"notChecked":["quality-reviewer/probe-report not run:
+  needs the sound file's ffprobe report"],"next":"fix every fault listed, keep
+  every other part as it is, and check again"}
+bad submit: not-ready: the mix peaks at -0.2 dBTP: bring the true peak to -1
+  dBTP or lower. Mend the words named and keep the rest
+good check:
+  {"clean":true,"faults":[],"stored":false,"notChecked":["quality-reviewer/pro
+  be-report not run: needs the sound file's ffprobe report"],"next":"submit
+  this same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"sound-pass","version":1,"status":"draft","notChecked"
+  :["quality-reviewer/probe-report not run: needs the sound file's ffprobe
+  report"]}
+
+Live run 2: real gate runner and scripts, realistic pieces
+{
+ "caption": {
+  "faults": [],
+  "advice": [
+   "Instagram caption: the instagram caption: mixed script block (41 
+characters, 1 hashtags)"
+  ],
+  "missing": []
+ },
+ "website": {
+  "faults": [
+   "firstScreen headline en: absolute promise \"Guaranteed\": say only what 
+can be kept"
+  ],
+  "advice": [
+   "pages[1] english: absolute promise \"never\": say only what can be kept",
+   "pages[1] arabic: absolute promise \"أبداً\": say only what can be 
+kept",
+   "first screen headline: claim needs proof or cut: guaranteed"
+  ],
+  "missing": []
+ }
+}
+
+Live run 3: node tools/viewed-answers.mjs (saved records, no paid call)
+marked docs/benchmarks/raw/fitnglamgym/gemini/De9X1CASS54.md: the piece never 
+reached the model: 212 tokens in, where the prompt alone is about 250
+marked docs/benchmarks/raw/nike/gemini/Df0U_JQP8Y3.md: the piece never 
+reached the model: 213 tokens in, where the prompt alone is about 250
+marked docs/benchmarks/raw/ufcmena/gemini/DgmUI1WuiJb.md: the piece never 
+reached the model: 212 tokens in, where the prompt alone is about 250
+marked docs/benchmarks/raw/ufcmena/gemini/Dgp72aOIfj6.md: the piece never 
+reached the model: 212 tokens in, where the prompt alone is about 250
+marked docs/benchmarks/raw/ufcmena/gemini/DgvR-9PtB-6.md: the piece never 
+reached the model: 212 tokens in, where the prompt alone is about 250
+972 answers read, 5 refused

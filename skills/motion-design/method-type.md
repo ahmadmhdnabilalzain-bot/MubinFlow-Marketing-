@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when words are animated, in a hook, a quote, a figure, a spoken
 line shown word by word, or a title over footage. This file gives the
 reasoning; the recipes, sizes and Arabic rules stay where they are:
@@ -76,10 +80,10 @@ figure is scaled with the width.
 
 For a line of `n` words, spoken or silent:
 
-1. **Speech-led:** word in-frame is the word's start minus 2 frames
-   ([kinetic-type.md](kinetic-type.md)). The 2-frame lead exists
-   because the eye needs about a frame to arrive and a frame to
-   resolve; a word that appears on the spoken frame already feels late.
+1. **Speech-led:** word in-frame is the word's start minus 3 frames
+   at 30 fps ([kinetic-type.md](kinetic-type.md)); 0.1 to 0.2 s early or on
+   the spoken frame is the range, never after. The lead exists because the
+   eye needs about a frame to arrive and a frame to resolve.
 2. **Music-led:** hero words on beats, support on the half beat. At
    120 bpm and 30 fps a beat is 15 frames and a half beat 7 or 8. The
    viewer hears the beat before seeing the word, so a word one or two
@@ -98,7 +102,7 @@ For a line of `n` words, spoken or silent:
 - **Measure with the loaded font.** A fit-to-box measure made before
   the font loads gives widths that change once it does, so the line
   re-wraps mid-move
-  ([in-code.md](in-code.md), [tool-remotion.md](tool-remotion.md)).
+  ([in-code.md](in-code.md)).
 - **Fixed box, transform scale.** Animate scale on a fixed box, not
   font size: font size changes the line's width and wraps its
   neighbours.

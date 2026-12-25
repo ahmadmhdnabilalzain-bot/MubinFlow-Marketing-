@@ -11,6 +11,8 @@ Destination: instant form (client reception replies; the agency does not)
 Figures are invented for teaching, not benchmarks. Method:
 [build playbook](../../playbooks/tiktok-campaign-build.md).
 
+The client chose Arabic and English for this order (5bf).
+
 ## Every setting chosen
 
 - Objective: Lead generation, instant form [S4220].
@@ -23,7 +25,7 @@ Figures are invented for teaching, not benchmarks. Method:
 - Location: Sharjah and Ajman; language open; Arabic ads first.
 - Dayparting: ads run in reception hours [S4221].
 - Bid: Maximum Results for 7 days, then Target Cost per Result.
-- Reply: leads reach the reception phone within the hour; named owner.
+- Reply: leads reach the reception phone at once; named owner.
 
 ## The build as JSON (the checker passes it)
 
@@ -54,7 +56,7 @@ Cost to the client: AED 4,500 buys leads nobody answers in time.
 - **A long form.** Date of birth and Emirates ID are not needed for a
   first visit and lower the completion rate; name and phone only.
 - **No named replier.** A lead with no owner goes cold; the reception
-  phone and a named person get the lead within the hour.
+  phone and a named person get the lead at once.
 - **Ads at night.** Dayparting to reception hours avoids leads that
   wait until morning.
 - **Gender as a wall.** Women as a suggestion; narrow only if lead

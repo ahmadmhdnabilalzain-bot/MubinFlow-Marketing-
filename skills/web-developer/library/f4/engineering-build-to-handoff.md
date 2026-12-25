@@ -17,6 +17,10 @@ model data and edges from step 3; build from step 5; the gate from
 
 ## Steps
 
+`site_workspace` writes, installs, builds and previews only. Git, tests,
+lint and type checks run in the client's pipeline or by its developer:
+write them into the workflow file and report what was not run.
+
 0. **Taking over an existing build** (if a repository is supplied).
    Never overwrite a working app. Before any change: read the file
    tree and any README; run `git status` and note the branch and
@@ -53,10 +57,11 @@ model data and edges from step 3; build from step 5; the gate from
    [build tool](build-tools.md) choice. Done when a clean
    clone builds with two commands.
 5. **Build the hero path first**, then the money path, then the rest. Render and
-   look at each at the [eight widths](../../playbooks/eight-widths.md). Done
-   when the money path works end to end in a sandbox. After each stage
-   (not once at the end): type check, lint, tests, look at three
-   widths, read console and network, save stills.
+   look at each at [every width of the
+   list](../../playbooks/eight-widths.md) (320, 390, 768, 1024, 1440, 1920 px
+   and a phone held sideways). Done when the money path works end to end in a
+   sandbox. After each stage (not once at the end): type check, lint, tests,
+   look at three widths, read console and network, save stills.
 6. **Add tests where the risk is**
    ([testing and CI](testing-and-ci.md)):
    unit tests for maths and validators, one end-to-end test per money
@@ -77,8 +82,8 @@ model data and edges from step 3; build from step 5; the gate from
    rollback ([staging and rollback](../../frameworks/staging-and-rollback.md)).
    Done when the rollback time is measured.
 10. **Hand in.** Write the engineering note, the hand-over notes and
-    the monitoring list. Going live is a release by a person; you
-    prepare it.
+    the monitoring list. Our own site goes live on the owner's yes; a client
+    gets the zip and guide and puts it live themselves (4rz).
 
 ## Decision points
 
@@ -91,7 +96,7 @@ model data and edges from step 3; build from step 5; the gate from
   approval.
 - Cache or live: money, stock and personal data live; content caches.
 - Rewrite or repair an old build: repair when the defects are under about a
-  third of the pages; otherwise price a rebuild
+  third of the pages; otherwise rebuild as a new order
   ([scope and estimate](../../playbooks/scope-and-estimate.md)). [judgment]
 
 ## Engineering note (format)
@@ -154,7 +159,8 @@ Worked examples: [Rimal order flow](rimal-order-webhook-email.md),
   rung cannot meet (sign-in, live data, many content types).
 - **Buy or build** auth, email and search: buy when the client cannot
   patch and monitor; build when the vendor's price or data rules fail.
-  A recurring price goes to the managing-director agent.
+  A recurring price needs the client's approval, and a new paid
+  service the owner's yes.
 - **Tests**: unit tests for maths and validators, one end-to-end test
   per money path; not a test for every component.
 - **Does not fit**: a one-page campaign site; use

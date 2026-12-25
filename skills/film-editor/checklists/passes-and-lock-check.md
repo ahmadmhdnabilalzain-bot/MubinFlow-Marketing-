@@ -1,5 +1,9 @@
 # Checklist: passes and lock
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 When taking in the grade, sound and composite passes. Each item passes
 or fails on evidence.
 
@@ -20,7 +24,7 @@ or fails on evidence.
 7. `sound-pass`: loudness and true peak are measured, and measured
    again on the export; the two agree within 0.5 LU
    (a level match, not QC; broadcast QC is +-0.2 LU, S40203 in
-   sound-designer). Evidence: both
+   sound-design). Evidence: both
    numbers.
 8. `sound-pass`: the voice words equal the approved copy; the voice
    asset is the accepted one. Evidence: the string comparison.

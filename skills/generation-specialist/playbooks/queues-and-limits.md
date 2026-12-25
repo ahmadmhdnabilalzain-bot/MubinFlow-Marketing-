@@ -46,10 +46,8 @@ The request's status and error from the host, the asset row, the plan's
    workaround.
 5. On a blocked model or a server error: wait with backoff; if a model stays
    blocked past the
-   day, use the plan's named fall-back and record that the model was
-   blocked. A model the account does not offer is not a wait: go to the
-   fall-back at once. Tell the Creative Director the same day if the
-   fall-back is not named in the signed plan.
+   day, record that the model was blocked and tell the Creative Director
+   the same day. No second film model is taken unasked.
 6. On `nsfw`: read it as a signal that the input or output tripped
    moderation. Do not reword to evade it, do not split a prompt to slip
    through, and do not move the request to another model to bypass a
@@ -67,9 +65,9 @@ The request's status and error from the host, the asset row, the plan's
 - Batch by dependency level: many assets and low concurrency; tell the
   project manager a time, never a duration no page states.
 - One at a time: a first asset whose acceptance decides the rest.
-- Another model: only where the plan names the fall-back (a film model
-  for the other film model), and a model that is blocked or retired is
-  replaced by plan amendment. A picture is never moved to another model.
+- No fall-back to a second film model that nobody asked for. A refused
+  shot follows the coded road: one remake, two rewrites, then another
+  shot. A model that is retired is replaced by plan amendment.
 Near alternative: a second account to widen concurrency; never, since
 the limits are the host's.
 

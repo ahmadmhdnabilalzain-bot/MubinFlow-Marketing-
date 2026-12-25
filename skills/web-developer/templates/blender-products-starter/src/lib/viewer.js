@@ -10,7 +10,7 @@ export function makeLoader() {
 }
 
 export async function loadProduct(loader, name, file, renderer) {
-  const gltf = await loader.loadAsync(`/models/${name}${file ? `.${file}` : ""}.glb`);
+  const gltf = await loader.loadAsync(`${import.meta.env.BASE_URL}models/${name}${file ? `.${file}` : ""}.glb`);
   const model = gltf.scene;
   const size = new Box3().setFromObject(model).getSize(new Vector3());
   model.userData.base = HEIGHT[name] / size.y;
@@ -32,7 +32,7 @@ export async function loadProduct(loader, name, file, renderer) {
 // slot, so load it here and use the channel the AO map was exported on.
 export async function applyBake(model, name, { ao = 1, light = 0.6 } = {}) {
   const src = await new TextureLoader().loadAsync(
-    `/models/${name}.light.webp`);
+    `${import.meta.env.BASE_URL}models/${name}.light.webp`);
   src.flipY = false;
   src.colorSpace = SRGBColorSpace;
   const byChannel = {};

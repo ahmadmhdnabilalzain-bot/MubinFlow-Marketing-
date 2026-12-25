@@ -18,5 +18,8 @@
  "marketing-order-timeline-ar-phone": {"text": 15, "scale": 3},
  "marketing-concepts-ar-phone": {"text": 15, "scale": 3},
  "marketing-results-ar-phone": {"text": 11, "scale": 3},
- "marketing-approvals-phone": {"text": 12, "scale": 3}
+ "marketing-approvals-phone": {"text": 12, "scale": 3},
+ "marketing-month": {"text": 10, "scale": 2},
+ "marketing-ideas": {"text": 13, "scale": 2},
+ "marketing-ideas-ar": {"text": 15, "scale": 2}
 }

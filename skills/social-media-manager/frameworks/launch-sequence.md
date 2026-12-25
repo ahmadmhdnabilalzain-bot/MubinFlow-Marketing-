@@ -68,6 +68,9 @@ each fee until the post is live and the label is checked [judgment].
 
 ## Tiered seeding
 
+Advice only: we sell no influencer or creator work until talent
+signs up (4so). The client arranges it, or the tier is left out.
+
 - Tier A: one paid creator with reach (one post, one story set, fee
   fixed, usage rights for paid use priced apart). Posts only after the
   client's release, at the agreed minute, labelled "Ad" or the Arabic
@@ -113,7 +116,7 @@ the first post.
 
 Open a war room from T minus 1 to T plus 1.
 
-- Seats: the lead (you), a community manager, the PPC Specialist, the
+- Seats: the lead (you, also on replies), the PPC Specialist, the
   releaser (client) and a deputy named in writing.
 - The clock: the day is a table by the hour from 06:00 to 23:00. Each
   row has the post, the platform, the language, the asset, the

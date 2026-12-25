@@ -53,14 +53,15 @@ test('the maker\'s own versions of the lines are replaced', () => {
 test('the words are stated only for what the order holds', () => {
   const bare = 'x'.repeat(400);
   const both = withCardWords(bare, { live: true, demo: true });
-  assert.ok(both.length <= 400);
-  assert.match(both, /Live mark/);
+  // nothing is cut to fit the label
+  assert.ok(both.startsWith(bare));
+  assert.doesNotMatch(both, /Live/);
   assert.match(both, /label Example: demo with fictional data beside/);
   const noDemo = withCardWords('Plates.', { live: true, demo: false });
   assert.doesNotMatch(noDemo, /demo/);
   const got = englishOfScreen({ ...concept(of(['Home'])),
     heroTreatment: noDemo });
-  assert.equal(got.liveMark, 'Live');
+  assert.equal(got.liveMark, undefined);
   assert.equal(got.demoLabel, null);
   assert.equal(withCardWords('Plates.', { live: false, demo: false }),
     'Plates.');

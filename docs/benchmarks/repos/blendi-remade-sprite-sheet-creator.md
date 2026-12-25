@@ -4,6 +4,9 @@ Read 2026-12-11 from the repository on GitHub (README, the image
 helper, the sprite-sheet and background routes). Nothing was run or
 installed.
 
+Note (2026-12-24): some pack files named below are gone. Check the pack
+before acting on a proposal here.
+
 ## What it is
 
 A Next.js app that turns one character (from a text prompt, or an

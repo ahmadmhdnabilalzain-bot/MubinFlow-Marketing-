@@ -1,5 +1,9 @@
 # G04. One AI character that holds across shots
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used.
+
 Dated 2026-12-10. Free reads only; nothing was generated.
 The person is an invented AI character, never a named real person
 (LEDGER 4cq).

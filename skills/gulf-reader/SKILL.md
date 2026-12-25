@@ -42,7 +42,8 @@ description: >-
   "Three published rules", and [Ramadan and Eid](
   frameworks/ramadan-and-eid-tone.md).
 - "A website", "the Arabic pages of a site", "make the site more Emirati":
-  no dialect on a site; a culture and trust read instead, in
+  no dialect on a site unless the client asked (4rh); a culture and
+  trust read instead, in
   [read a business website](playbooks/read-a-business-website.md).
 - "Round trip", "unvowelled", "diacritics", "OCR read-back",
   "reader panel": [tools](tools.md).

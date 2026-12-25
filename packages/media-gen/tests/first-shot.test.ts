@@ -3,7 +3,7 @@
 // provider, and a scan that no adapter is called around the gate.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import type { ShotSpec } from "../../marketing/src/marketing";
 import {
   createFirstShot, elevenTools, emptyContinuity, planFilm,
@@ -13,6 +13,10 @@ import { gateIsOpen } from "../src/route-guard";
 import {
   CLIENT, falQueue, request, rig, scripted, sheet,
 } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const ALL = ["brief", "colours", "words", "sizes", "rights"] as const;
 const spec = (o: Partial<ShotSpec> = {}): ShotSpec => ({ piece: "p1",
@@ -49,15 +53,13 @@ describe("the gate: every refusal names what is missing", () => {
       prompt: "A loaf with subtitles along the bottom" }));
     expect(said(a)).toMatch(/words on screen/);
   });
-  it("refuses cheap rows and a 4K size without the written ask",
+  it("refuses cheap rows and any 4K size",
     async () => {
       const g = gate();
       expect(said(await g.admit(CLIENT, spec({ model: "x-flash" }))))
         .toMatch(/not used for client work/);
       expect(said(await g.admit(CLIENT, spec({ size: "4K" }))))
-        .toMatch(/4K needs/);
-      const ok = gate({ written4k: () => true });
-      expect((await ok.admit(CLIENT, spec({ size: "4K" }))).ok).toBe(true);
+        .toMatch(/4K is not made/);
     });
   it("refuses a rule break from the rule table", async () => {
     const g = gate({ rules: () => ({ model: "happy_wan",

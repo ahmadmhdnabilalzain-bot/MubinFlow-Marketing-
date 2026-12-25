@@ -13,9 +13,10 @@ whenever the build record asks for a `reviewLoop`.
 - `grade.premium` is true: a brand or agency site that sells on feel,
   a 3D or "wow" ask ([premium brand sites](
   ../../frameworks/premium-brand-sites.md)). The loop is forced.
-- `grade.premium` is false (form-heavy, catalogue, restrained): the
-  `reviewLoop` field says "Not applicable:" and why. The usual eight
-  widths and the quality reviewer's pass still run.
+- `grade.premium` is false (form-heavy, catalogue, restrained): the `reviewLoop`
+  field says "Not applicable:" and why. The usual every width of the list (320,
+  390, 768, 1024, 1440, 1920 px and a phone held sideways) and the quality
+  reviewer's pass still run.
 
 ## The tools
 

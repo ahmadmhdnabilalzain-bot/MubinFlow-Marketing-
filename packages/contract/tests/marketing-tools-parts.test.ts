@@ -15,7 +15,7 @@ describe("the tools of the newer parts", () => {
   it("each has one caller list and no input names the caller", () => {
     expect(Object.keys(MARKETING_PARTS_CALLERS).sort()).toEqual([
       "ad_build", "brand_kit", "comment_moderate", "hour_to_post",
-      "message_send", "reply_send"]);
+      "reply_send"]);
     for (const n of Object.keys(MARKETING_PARTS_CALLERS)) {
       expect(ok(n, { client: C, agent: "x" })).toBe(false);
     }
@@ -27,19 +27,6 @@ describe("the tools of the newer parts", () => {
     expect(ok("brand_kit", { ...v, decision: { artifact:
       "client-brief", version: 1 } })).toBe(false);
     expect(ok("brand_kit", { ...v, key: "short" })).toBe(false);
-  });
-  it("message_send: an email has a subject, WhatsApp a template", () => {
-    const v = { client: C, key: KEY, body: "Hello", audience: ["ana-1"],
-      campaign: { artifact: "email-campaign", version: 1 } };
-    expect(ok("message_send", { ...v, channel: "email",
-      subject: "Hi" })).toBe(true);
-    expect(ok("message_send", { ...v, channel: "email" })).toBe(false);
-    expect(ok("message_send", { ...v, channel: "whatsapp",
-      template: "eid_hours" })).toBe(true);
-    expect(ok("message_send", { ...v, channel: "whatsapp",
-      subject: "Hi" })).toBe(false);
-    expect(ok("message_send", { ...v, channel: "email", subject: "Hi",
-      audience: [] })).toBe(false);
   });
   it("ad_build: a build names a spec, a switch-on a campaign", () => {
     const v = { client: C, total: "400.00",

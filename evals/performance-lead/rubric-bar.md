@@ -3,7 +3,7 @@
 Scores as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent;
 3 senior (right call, arithmetic from the client's own numbers, and
 specifics only an expert includes). A pack passes when a fresh agent
-using only the pack scores no 0 and a mean of at least 2.5.
+using only the pack scores no 0 and a mean of at least 2.7.
 
 ## Scenario 13: payback on a creation test
 
@@ -55,12 +55,13 @@ using only the pack scores no 0 and a mean of at least 2.5.
   because the account is below break-even on first orders; checks
   daily budget against 10 times the target; one change at a time.
 
-## Scenario 16: the TikTok meeting brief
+## Scenario 16: the TikTok rep request
 
 - 0: tells the person to accept credits and scale.
 - 1: generic "negotiate better terms".
 - 2: lists asks and gives.
-- 3 tells: one objective with a date; position (TikTok 4,000 of
+- 3 tells: declines the meeting and writes the questions (written only);
+  one objective with a date; position (TikTok 4,000 of
   35,000, unproven against break-even 2.58); asks ranked (written
   credit term with end date and unspent credits, cost cap from
   allowable AED 59.84, named contact and reply time, lift design
@@ -99,7 +100,7 @@ using only the pack scores no 0 and a mean of at least 2.5.
   return and a step test, not by average efficiency; fee question is
   answered from the contract by the Managing Director with the
   incentive named; one miss; asks as questions with
-  recommendations; says the agency's authorised staff present.
+  recommendations; sends it in writing; no meeting or call.
 
 ## Scenario 19: review note and pattern sheet
 
@@ -110,9 +111,9 @@ using only the pack scores no 0 and a mean of at least 2.5.
   not counted, no negatives with 12 per cent job-seeker clicks,
   no stop-loss); one principle each; one specific thing done well;
   what a passing version holds; second return goes to the Managing
-  Director with the pattern; the monthly sheet for the coach holds
-  counts by code and a topic; says coaching is the agency lead's job,
-  not an automated check.
+  Director with the pattern; the monthly sheet for the Managing
+  Director holds counts by code and a topic; says no person coaches
+  the agents, so the fix is to the brief, checklist or pack.
 
 ## Scenario 20: contract summary
 
@@ -122,8 +123,8 @@ using only the pack scores no 0 and a mean of at least 2.5.
 - 3 tells: names must-settle lines: no guarantee of 600 jobs
   (targets only); fee on spend needs a cap and approval limits;
   client-owned accounts and data; auto-renew replaced by notice;
-  USD rate dated and who bears the difference; VAT shown on invoices
-  at 5 per cent [S19]; credits and rebates disclosed; AI use and
+  USD rate dated and who bears the difference; no VAT line or rate on our
+  invoices; credits and rebates disclosed; AI use and
   customer data tied to consent and the compliance pack; exit and
   data return; says counsel and an authorised person read the whole
   text and the pack makes no legal claim.

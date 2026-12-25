@@ -1,5 +1,8 @@
 # Scout: scheduling platforms, part 1 (Ayrshare, Zernio, bundle.social)
 
+Since ruled: the product publishes through Zernio only (4ws). The other
+schedulers here are not used and no plan here is to be bought.
+
 Read 2026-12-06. Gaps only: see `s3-routes.md` for what it verified.
 Summary table and "Not found" are in `s3-schedulers.md`.
 

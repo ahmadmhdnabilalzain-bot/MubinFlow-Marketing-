@@ -20,3 +20,18 @@ Instagram, the Arabic review and the first report.
 
 Run: `pnpm --filter @payroll/marketing-e2e-agency test`. No other
 package is edited.
+
+## Practice clients (the exam of the interview)
+
+Real model calls, run by hand from the repository root, each with
+`NODE_USE_ENV_PROXY=1 node --import tsx packages/e2e-agency/src/practice/`
+and one of:
+
+- `round.ts --label <name> [--n 20] [--watch] [--reuse]`
+- `compare.ts <label>`: the same clients with a plain Claude, judged blind
+- `planted.ts`: four planted faults the watch and the judges must catch
+
+Invented clients and scores are in `docs/verification/practice-clients/`;
+transcripts and judgements stay in `jobs/practice-clients/private/`
+(git-ignored). `npm run release:intake` fails until a full round of 20 new
+clients and every kept failure pass on the present prompts, guides and model.

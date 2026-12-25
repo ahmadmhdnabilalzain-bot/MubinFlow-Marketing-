@@ -39,7 +39,7 @@ const PIECE = '(?:pieces?|items?|(?<!platform )posts?)';
 const PER_WEEK = '(?:a|per|each|every)\\s+week';
 
 function weekly(p) {
-  if (!/package|AED 5,000|AED 8,000/i.test(p)) return false;
+  if (!/package/i.test(p)) return false;
   const re = rx(`\\b(${NUM})\\s+${PIECE}\\s+${PER_WEEK}`, 'gi');
   for (const m of p.matchAll(re)) if (!OK_COUNT.test(m[1])) return true;
   return /\b(24|20|12|10)[- ]pieces\b/i.test(p)

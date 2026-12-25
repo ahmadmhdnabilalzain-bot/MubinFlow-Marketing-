@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when a rendered shot from Blender Cycles comes in as several
 partial renders, or arrives with motion blur that looks wrong against
 the plate. Settings and values are in the [Cycles settings](
@@ -68,4 +72,4 @@ From the Cycles manual [S35462] [S35463]:
    object, baked physics, lights parented to the camera or not.
 3. The frame rate of the plate it is to sit beside.
 Link back to the [faults](generated-faults.md) when a frame shows a
-fault, and to the compositor for added blur.
+fault, and to compositing for added blur.

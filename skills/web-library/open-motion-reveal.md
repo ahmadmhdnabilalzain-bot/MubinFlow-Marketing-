@@ -1,5 +1,9 @@
 # Open source: cursors, pixels, layers and tilt
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Read from published source code (public repositories), never from a
 title. Every licence file was read. MIT entries may be adapted with
 credit; code that needs GSAP is rebuilt with Motion, CSS or canvas,
@@ -113,7 +117,7 @@ so only the idea is taken. Speed, Phone and Arabic lines are advice.
 - Key code idea: draw the picture to a canvas at a pixelation factor
   that is scrubbed from coarse to fine by scroll, and run the last
   steps a little past the end so no gap remains
-- Built with: canvas, Lenis, Motion scroll
+- Built with: canvas, Motion scroll
 - Speed: the real image loads in place while the canvas shows
 - Phone: coarser steps, fewer canvases
 - Arabic: no change

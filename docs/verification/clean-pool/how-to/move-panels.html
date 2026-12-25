@@ -1,0 +1,53 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="panel.css"><style>
+.row{perspective:1200px;display:grid;gap:24px;padding:10vh 5vw;
+  grid-template-columns:repeat(3,1fr);transform-style:preserve-3d}
+.panel{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:1.5rem;
+  background:var(--deep);color:var(--ground);text-decoration:none;
+  border:2px solid transparent;
+  --ry:0deg;--z:0px;--lx:0deg;--ly:0deg;--s:1;--rx:10deg;--y:0px;
+  transform:translate3d(0,var(--y),var(--z))
+    rotateX(calc(var(--rx) + var(--lx)))
+    rotateY(calc(var(--ry) + var(--ly))) scale(var(--s));
+  transition:transform .9s cubic-bezier(.2,1.5,.4,1),opacity .3s,
+    border-color .3s}
+.panel:nth-child(1){--ry:10deg}.panel:nth-child(3){--ry:-10deg}
+.panel:nth-child(2){--z:30px}
+.folded .panel{--rx:35deg;--y:40px;opacity:.2}
+.panel:nth-child(2){transition-delay:.08s}
+.panel:nth-child(3){transition-delay:.16s}
+.arrived .panel{transition-delay:0s}
+.panel.lean{transition:transform .15s linear,opacity .3s}
+@media (hover:hover){
+  .row:has(.panel:hover) .panel{opacity:.55}
+  .row:has(.panel:hover) .panel:hover{opacity:1;border-color:var(--accent);
+    --rx:0deg;--ry:0deg;--s:1.04}}
+.panel:focus-visible{opacity:1;--rx:0deg;--ry:0deg;--s:1.04}
+.panel:active{--s:.98}
+@media (max-width:600px){.row{grid-template-columns:1fr}
+  .panel{aspect-ratio:3/2;--rx:4deg;--ry:0deg;--z:0px}}
+@media (prefers-reduced-motion:reduce){.panel{transition:opacity .2s;
+  --rx:0deg;--ry:0deg;--y:0px}}</style>
+<main><div class="row folded">
+<a class="panel" href="panel-page.html"><h2>One</h2></a>
+<a class="panel plate" href="panel-page.html"><h2>Two</h2></a>
+<a class="panel" href="panel-page.html"><h2>Three</h2></a></div></main>
+<script>
+const row=document.querySelector('.row');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  row.classList.remove('folded');
+  setTimeout(()=>row.classList.add('arrived'),1100);}));
+// the pointer leans one panel only, the middle one, 8 degrees at most
+const lead=row.children[1];
+if(!calm&&matchMedia('(hover:hover)').matches){
+  addEventListener('pointermove',e=>{
+    if(row.querySelector('.panel:hover'))return rest();
+    lead.classList.add('lean');
+    lead.style.setProperty('--ly',(e.clientX/innerWidth-.5)*16+'deg');
+    lead.style.setProperty('--lx',(.5-e.clientY/innerHeight)*16+'deg');});}
+function rest(){lead.classList.remove('lean');
+  lead.style.removeProperty('--lx');lead.style.removeProperty('--ly');}
+</script>

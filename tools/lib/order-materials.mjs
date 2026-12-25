@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..', '..');
-export const SCOPES = ['insurance-brokers', 'projects-management',
+export const SCOPES = ['insurance-brokers', 'projects',
   'factories', 'legal', 'fnb', 'event-management', 'facilities-management'];
 const KEYS = ['id', 'repo', 'commit', 'path', 'sha256', 'scope', 'ledger'];
 const word = (v) => typeof v === 'string' && v.trim().length > 0;

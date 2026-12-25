@@ -20,8 +20,8 @@ marketing, not operations.
 3. **Subordinate** everything else to it [S3]. Upstream stages release
    work at the constraint's pace; downstream stages clear its output
    first. Done when WIP in front of the constraint is capped.
-4. **Elevate** it: bigger changes or spend [S3]. Add a person, an agent,
-   a freelancer or a tool. Only after steps 2 and 3. Done when the
+4. **Elevate** it: bigger changes or spend [S3]. Add agent runs or
+   a tool. Only after steps 2 and 3. Done when the
    spend is approved and throughput is re-measured.
 5. **Repeat** when the constraint moves, and watch for habits that
    have become the new limit [S3]. Done when the review names the
@@ -50,9 +50,10 @@ bunch at its door and thin out after it.
 - **Creative Director review** (one reviewer for all assets): batch by
   client twice daily; review at the brief stage so fewer assets
   return; delegate low-risk formats to a written checklist.
-- **Client approval:** set a service level (two working days) in the
-  onboarding pack; auto-reminder at day 1; account manager phones at
-  day 2; after day 3 the item leaves the plan, with consequence stated.
+- **Client approval:** state the rule in the onboarding pack (social 48
+  hours of silence with a reminder at 24; video script 2 UAE working
+  days; other approvals an email every 24 hours, no calls; about a month
+  of silence closes the case).
 - **Web developer:** protect from small requests; bundle them into
   a weekly release; give a template library for repeat page types.
 - **Medical or legal sign-off at the client:** ask for it earlier, on

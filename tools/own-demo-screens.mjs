@@ -31,7 +31,10 @@ const TWINS = {
   'client-claims': [null, 'Claimed'],
   'company-fleet': [null, 'DX F 1548'],
   'company-medical': [null, 'Request a leaver'],
+  'view-claim-broker': [null, '3,260'],
 };
+// the story tool shoots this one's desktop picture, with its marks
+const PHONE_ONLY = new Set(['view-claim-broker']);
 // a margin over the heading; less under the card, to stop before the next
 const AIR = [12, 6];
 // a page is its address, or the name of its link
@@ -40,7 +43,8 @@ const SETS = [
     'broker-home': '#/home', 'broker-insurance': '#/bkprem/premiums',
     'broker-quotes': '#/broker/quotes',
     'broker-renewals': '#/broker/renewals',
-    'broker-commission': '#/broker/commissions' }],
+    'broker-commission': '#/broker/commissions',
+    'view-claim-broker': '#/broker-claimdesk/claim/clm-035' }],
   [['I am a client', 'Faisal Barakat'], { 'client-home': '#/client',
     'client-claims': '#/client/claims' }],
   [['I am a company', 'Noura Al Ketbi'], { 'company-fleet': 'Fleet',
@@ -191,7 +195,9 @@ try {
   // the phone finds the named links, so both sizes start as a phone does
   for (const set of onSite) {
     await take(browser, PHONE, set, site(true));
-    await take(browser, DESKTOP, set, site(false));
+    const [door, pages] = set;
+    await take(browser, DESKTOP, [door, Object.fromEntries(Object
+      .entries(pages).filter(([id]) => !PHONE_ONLY.has(id)))], site(false));
   }
 } finally {
   await browser.close();

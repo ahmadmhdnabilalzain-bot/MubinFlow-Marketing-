@@ -158,14 +158,14 @@ with a 95 per cent range of minus 8 to plus 2.
    trigger that reopens it: a date or a signal and threshold (for
    example, new customers below the pre-cut band for three weeks).
 
-Worked case (made-up, a language school, margin 55 per cent, r* 1.8):
-cut AED 90,000 over three lines: prospecting video (r 1.2, repeat
-adds 40 per cent of first-order value, so r 1.7 with life value),
-retargeting (platform 9, fed by video), brand search (platform 14).
-Order: cut brand search by a tested share only after a holdout;
-retargeting follows video down after about 4 weeks, so its cut waits;
-video has a floor of AED 30,000 to keep the audience. Cut AED 40,000
-from the other two lines now, hold the rest; read retargeting at week
+Worked case (made-up, a language school, margin 55 per cent, r* 1.8): cut AED
+90,000 over three lines: prospecting video (r 1.2, repeat adds 40 per cent of
+first-order value, so r 1.7 with life value), retargeting (platform 9, fed by
+video), brand search (platform 14). Order: cut brand search by a tested share
+only after a holdout; retargeting follows video down after about 4 weeks, so its
+cut waits; video has a floor of AED 30,000 to keep the audience. Cut AED 40,000
+from video now, staying above its floor, and hold the rest; read retargeting at
+week
 6. Test refused: reopen on 1 June or if enrolments fall 10 per cent
 below the band for three weeks. Record: owner, date, rule. [judgment]
 
@@ -242,8 +242,8 @@ group eligible to see the ads and a control that is not.
    A small client may not reach the floor; check before promising one.
 2. Google Conversion Lift: user-based (split by aggregated attributes,
    such as age and gender) or geography-based (supports offline data).
-   It is not on every account; the Google account representative
-   opens it. Reports: incremental conversions, relative lift,
+   It is not on every account; where absent, the client asks Google
+   in writing to open it. Reports: incremental conversions, relative lift,
    incremental value, incremental cost per action and incremental
    return on ad spend (iROAS) for the user type; iROAS, incremental
    conversions, value and cost for geography [S18305].

@@ -6,6 +6,8 @@ import {
 import type { MarketingFiles } from "@payroll/marketing/marketing";
 import type { Page } from "playwright-core";
 import type { z } from "zod";
+import { pageHeight } from "../../contract/src/site-widths.mjs";
+import { sideways } from "../../contract/src/site-overflow.mjs";
 import { readHeight } from "./measure";
 
 const SETTLE_MS = 300;
@@ -55,11 +57,11 @@ export async function widthShots(page: Page, files: MarketingFiles,
   const out: { width: MarketingSiteWidth; ref: string;
     overflowX: boolean }[] = [];
   for (const width of widths) {
-    await page.setViewportSize({ width, height });
+    await page.setViewportSize({ width,
+      height: pageHeight(width, height) });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(SETTLE_MS);
-    const overflowX = await page.evaluate(() =>
-      document.documentElement.scrollWidth > innerWidth + 1);
+    const { over: overflowX } = await page.evaluate(sideways, width);
     const put = await files.put(client, { purpose: "evidence",
       ...await frame(page) });
     if (!put.ok) return { failed: put.message };

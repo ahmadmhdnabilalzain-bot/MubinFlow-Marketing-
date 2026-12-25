@@ -22,8 +22,8 @@ const page = {
 const look = {
   elementId: z.string().optional().describe("Id of the element the "
     + "effect fills; a generated one when absent."),
-  atlas: z.string().optional().describe("URL of the picture atlas for "
-    + "effects whose controls list atlas; drawn plates when absent."),
+  atlas: z.string().optional().describe("URL of the order's picture "
+    + "atlas; required by effects whose controls list atlas."),
   poster: z.string().optional().describe("URL of a still shown while "
     + "the effect loads or when motion is reduced."),
   scrollRate: z.number().min(T.scrollRate.min).max(T.scrollRate.max)
@@ -34,7 +34,7 @@ const look = {
     .describe(`${T.maxDpr.detail} ${T.maxDpr.min} to ${T.maxDpr.max}, `
       + `step ${T.maxDpr.step}, default ${T.maxDpr.default}.`) };
 const id = z.string().describe("Item id from marketing_search or "
-  + "marketing_browse, for example effect/orb.");
+  + "marketing_browse, for example effect/beams.");
 
 export type MarketingToolDoc = { name: string; description: string;
   shape: z.ZodRawShape };
@@ -142,7 +142,7 @@ export const MARKETING_INSTRUCTIONS = [
   "Marketing library: live effects, web technique notes, sound notes "
     + "and DESIGN.md. Everything is free and read-only.",
   "Work in this order: marketing_search (or marketing_browse) to find "
-    + "ids such as effect/orb; marketing_inspect for an effect's controls "
+    + "ids such as effect/beams; marketing_inspect for an effect's controls "
     + "and the export formats offered now; marketing_export_effect with "
     + "brand colours (ground first); marketing_copy_prompt to hand the "
     + "setup to another tool.",

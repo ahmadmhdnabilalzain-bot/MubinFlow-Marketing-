@@ -9,6 +9,8 @@ import { briefPages, needSentences, sourceOf } from './lib/site-source.mjs';
 import { whole } from './lib/site-sentences.mjs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { ctxOf } from './lib/site-testkit.mjs';
+import { beforeProjects } from './lib/before-projects.mjs';
+import { byLanguage } from './lib/site-page-text.mjs';
 
 const BRIEF = { sectorWords: 'Cakes and classes.',
   snapshot: { business: 'Sources: Amendments 1 to 2. Pages: Home, Bake - '
@@ -55,7 +57,7 @@ test('nothing is cut: every sentence is kept, however long (4za)', () => {
   assert.equal(whole([long]), long);
 });
 
-const ORDER = 'jobs/mubinflow-ae-site';
+const ORDER = 'jobs/fixtures-own-site';
 const docsIn = (v) => (!v || typeof v !== 'object' ? []
   : v.envelope?.artifact ? [v] : Object.values(v).flatMap(docsIn));
 const stored = () => fs.readFileSync(`${ORDER}/order.json.store/store/`
@@ -64,7 +66,8 @@ const stored = () => fs.readFileSync(`${ORDER}/order.json.store/store/`
 
 test('the guard fails on the returned v1 of the real order', (t) => {
   if (!fs.existsSync(ORDER)) return t.skip('the order is not here');
-  const order = JSON.parse(fs.readFileSync(`${ORDER}/order.json`, 'utf8'));
+  const order = beforeProjects(
+    JSON.parse(fs.readFileSync(`${ORDER}/order.json`, 'utf8')));
   const v1 = stored().findLast((d) => d.envelope.artifact === 'website-brief'
     && d.envelope.version === 1);
   const said = guardFaults(order, 'website-brief', v1).join('\n');
@@ -77,11 +80,13 @@ test('the guard fails on the returned v1 of the real order', (t) => {
 
 test('the guard passes the four rebuilt samples', () => {
   if (!fs.existsSync(ORDER)) return;
-  const order = JSON.parse(fs.readFileSync(`${ORDER}/order.json`, 'utf8'));
+  const order = beforeProjects(
+    JSON.parse(fs.readFileSync(`${ORDER}/order.json`, 'utf8')));
   for (const a of ['website-brief', 'measurement-plan',
     'arabic-brand-sheet', 'website-copy']) {
     const doc = JSON.parse(fs.readFileSync(
       `lab/w-site-docs/samples/${a}.json`, 'utf8'));
+    doc.body = byLanguage(a, doc.body);
     assert.deepEqual(guardFaults(order, a, doc), [], a);
   }
 });

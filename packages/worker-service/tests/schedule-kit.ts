@@ -8,6 +8,7 @@ import type { NewUnit } from "@payroll/marketing-queue";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { clientRecords } from "./client-records";
+import type { JobEnv } from "../src/jobs";
 import {
   runPostUnit, scheduleOrderJobs, type ContentPiece, type ScheduleConfig,
   type SchedulePorts,
@@ -43,11 +44,13 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
   const queue: NewUnit[] = [];
   const state = { pieces: o.pieces ?? [piece()], approval: o.approval,
     pay: o.pay ?? true };
+  // the product's clock: the last time the order or the queue was run
+  let clock = "2026-12-01T00:00:00.000Z";
   const ports: SchedulePorts = {
     orders: async () => ["o1"], config: async () => cfg,
     content: async () => state.pieces,
     zernio: createZernio({ apiKey: "k", http: fake.http,
-      wait: async () => {} }),
+      wait: async () => {}, now: () => clock }),
     connectUrl: async (_c, _o, p) => `https://link.example/${p}`,
     enqueue: async (u) => { if (!queue.some((q) => q.uniqueKey
       === u.uniqueKey)) queue.push(u); },
@@ -61,9 +64,13 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
   const { market, seeded, ports: own } = clientRecords((n) =>
     notified.push(n));
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
-    host: { run: {}, ports: own } } as never;
-  const tick = (at: string) => scheduleOrderJobs(e, ports, "demo-bakery", at);
+    host: { run: {}, ports: own } } as unknown as JobEnv;
+  const tick = (at: string) => {
+    clock = at;
+    return scheduleOrderJobs(e, ports, "demo-bakery", at);
+  };
   const drain = async (at: string) => {
+    clock = at;
     const out: string[] = [];
     for (const u of queue.splice(0)) {
       out.push(await runPostUnit(e, ports, "demo-bakery", "o1",

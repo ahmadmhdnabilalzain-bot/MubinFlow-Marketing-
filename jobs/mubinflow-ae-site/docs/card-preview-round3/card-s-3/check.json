@@ -1,0 +1,24 @@
+{
+  "card": "card-s-3",
+  "headline": "What work do you run?",
+  "outcome": "held",
+  "reasons": [
+    "Garbled lettering on the paper tower drawing behind the tablet: the upper callout reads roughly \"PROPOZITION\", with half-formed letters",
+    "Garbled lettering on the same drawing: the lower callout reads roughly \"ENSEE VAPL\" and is not real words",
+    "Half-formed dimension figures up the left side of the same drawing, not readable as real measurements"
+  ],
+  "rounds": 2,
+  "costUsd": 8.1964,
+  "seconds": 359,
+  "linesRead": [
+    "MubinFlow",
+    "What work do you run?",
+    "Choose yours and MubinFlow shows the complete system made for it, with the screens, records and next step that belong to your sector.",
+    "MubinFlow - Insurance Brokers",
+    "MubinFlow - Marketing",
+    "MubinFlow - Projects",
+    "Start Marketing",
+    "Book a demo",
+    "Book a walkthrough"
+  ]
+}

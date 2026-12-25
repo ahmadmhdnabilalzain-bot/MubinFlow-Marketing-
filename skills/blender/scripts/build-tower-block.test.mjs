@@ -13,7 +13,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SCRIPT = path.join(HERE, 'build-tower-block.py');
 const src = fs.readFileSync(SCRIPT, 'utf8');
 const FLAGS = ['--out', '--seed', '--towers', '--width', '--height',
-  '--samples', '--engine', '--night', '--dry-run'];
+  '--samples', '--engine', '--night', '--dry-run', '--use'];
 const NODES = ['GeometryNodeMeshGrid', 'GeometryNodeMeshToPoints',
   'GeometryNodeInstanceOnPoints', 'FunctionNodeRandomValue',
   'GeometryNodeSetMaterial', 'ShaderNodeTexSky'];
@@ -66,10 +66,20 @@ test('dry run in bpy builds the block (skipped without bpy)', (t) => {
   if (!py) return t.skip('bpy is not installed here');
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tower-'));
   const r = spawnSync(py, ['-I', SCRIPT, '--out', out, '--seed', '3',
-    '--towers', '4', '--dry-run'], { encoding: 'utf8' });
+    '--towers', '4', '--dry-run', '--use', 'test'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const rep = JSON.parse(fs.readFileSync(path.join(out, 'report.json')));
   assert.equal(rep.instances, 16);
   assert.equal(rep.rendered, false);
   assert.equal(rep.seed, 3);
+});
+
+test('a client render, or no stated use, is refused with what to do', () => {
+  for (const use of [[], ['--use', 'client']]) {
+    const r = spawnSync('python3', ['-I', SCRIPT, '--out', '/tmp/never',
+      ...use], { encoding: 'utf8' });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /camera plan or a test only/);
+    assert.match(r.stderr, /supplied, scanned or generated/);
+  }
 });

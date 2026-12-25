@@ -21,7 +21,7 @@ export const UI2 = {
   B02: 'c:display-tracking,line-measure,centred-paragraph',
   B03: 'c:tabular-nums,date-format',
   B04: 'r:taste|spacing-scale', B05: 'c:radius-scale',
-  B06: 'r:taste', B07: 'r:taste|pure-black,white-on-black',
+  B06: 'r:taste', B07: 'r:taste',
   B08: 'r:taste', B09: 'r:taste|site-states',
   B10: 'c:icon-libs,emoji-icons,hover-state,focus-ring,site-vitals',
   B11: 'c:vague-buttons', B12: 'r:picture-look|asset-dims,prompt:baked-text',

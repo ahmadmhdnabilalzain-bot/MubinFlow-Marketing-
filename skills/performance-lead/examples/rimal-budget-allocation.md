@@ -89,8 +89,8 @@ ROAS 9.0) is as given in scenario briefs.
     off. Owner: `ppc-specialist`.
 - Owned channels spend: AED 0 of media (sends run on the existing
   Klaviyo plan).
-- Owned channels pacing: gifting sends on 2027-03-01 and 2027-03-05
-  for the `crm-email-specialist`.
+- Owned channels pacing: the client's own gifting sends on 2027-03-01
+  and 2027-03-05 (not sold by us).
 - Owned channels fees: Not known: plan and broadcast fees; Omar
   (operations) confirms by 2027-02-07.
 - Test budget: AED 4,500 (12.9 per cent).
@@ -131,8 +131,9 @@ ROAS 9.0) is as given in scenario briefs.
   - 2027-02-14: below 0.85, check the Ramadan evening weights and ad
     schedule, then the cause as on 02-07; above 1.10, lower the daily
     budget on the evening-weighted campaigns first.
-  - 2027-02-21: below 0.85, move AED 500 a day from the weakest
-    capture line to Shopping if its marginal ROAS is above 2.58; above
+  - 2027-02-21: below 0.85, move AED 90 a day from the weakest
+    capture line to Shopping, within its ceiling, if its marginal ROAS
+    is above 2.58; above
     1.10, cut the daily budget 10 per cent on the line that overspends.
   - 2027-02-25: below 0.85, add no new spend and report the
     month-end shortfall as unspent; above 1.10, lower every daily budget
@@ -157,7 +158,8 @@ ROAS 9.0) is as given in scenario briefs.
   2027-02-07. Eid al-Fitr falls between 2027-03-09 (earliest) and
   2027-03-10 (latest); forecast until announced; dates from the UAE
   market pack.
-- Seasonal lift: 25 per cent for 10 days before Eid, funded with AED
+- Seasonal lift: 25 per cent for the days of this month that fall in
+  the 10 before Eid (the rest sits in March's plan), funded with up to AED
   3,250 (AED 1,750 of reserve and AED 1,500 of the test budget)
   ([peak-season plan](../playbooks/peak-season-plan.md)).
 - Capacity: Not applicable: Rimal is not capacity-bound; the five-day
@@ -180,6 +182,6 @@ ROAS 9.0) is as given in scenario briefs.
 | --- | --- | --- |
 | `ppc-specialist` | Writes `paid-media-plan` inside the lines | 2027-02-01 |
 | `seo-specialist` | Plans organic work to the stated roles | 2027-02-01 |
-| `crm-email-specialist` | Plans two gifting sends to its row | 2027-02-01 |
+| `cro-specialist` | Notes on the client's own sends | 2027-02-01 |
 | `account-manager` | Shares with Layla; changes need approval | 2027-01-28 |
 | `marketing-analyst` | Issues `measurement-plan` v2 | 2027-02-01 |

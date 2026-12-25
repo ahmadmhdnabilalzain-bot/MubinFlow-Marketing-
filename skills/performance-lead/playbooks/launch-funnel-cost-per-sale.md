@@ -65,7 +65,7 @@ inside the reporting week.
    as the edge, not the safe point.
 8. **Phase and release by read.** Cap weeks 1 and 2 at about a quarter
    of the capture money. After a read of cost per qualified visit,
-   step 15 to 25 per cent. Hold the rest as a reserve with release
+   step up to 20 per cent. Hold the rest as a reserve with release
    rules that name the date, the metric, the threshold and who
    releases ([allocation and pacing](../frameworks/allocation-and-pacing.md)).
 9. **Fix the gates.** No spend on the places before the permit or

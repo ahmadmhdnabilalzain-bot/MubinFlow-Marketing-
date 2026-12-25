@@ -48,6 +48,10 @@ and `description` from the demuxer, not by hand. [S41133][judgment]
 
 ## Demuxing
 
+Our builder does not list `mp4box.js`, so a page built here cannot demux
+an `.mp4`: use the seek loop. The steps below are for a client site that
+may take the library.
+
 WebCodecs decodes chunks; it does not read an `.mp4`. Read the file
 with `mp4box.js` (BSD-style licence, three clauses) to get the track,
 the sample list and the codec description [S41134]. Do this in the
@@ -62,8 +66,8 @@ the API not Baseline for that reason [S41133]. It needs HTTPS.
 Support for the API says nothing about a codec: ask
 `VideoDecoder.isConfigSupported` for the exact codec string on the
 visitor's device. For Safari use H.264 (`avc1`) first; do not assume
-VP9 or AV1 there [unverified]. Test on a real iPhone: Safari
-behaviour was not run here. [judgment]
+VP9 or AV1 there [unverified]. Safari behaviour was not run here: say
+so in the report unless an iPhone is held. [judgment]
 
 Ran here (Chromium 158, VP9 `vp09.00.10.08`, 320x180, 30 frames all
 keyframes made with `VideoEncoder`): `isConfigSupported` was true for
@@ -80,7 +84,7 @@ a phone.
    sets in the same page.
 3. Reduced motion: the three stills, and the script never loads.
 
-Decide on a device test, not on the user-agent string. [judgment]
+Decide by `isConfigSupported`, not on the user-agent string. [judgment]
 
 ## Weight and memory
 

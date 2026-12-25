@@ -185,7 +185,7 @@ the old; the second visit loses the context.
 
 ## 7. Phone checks before launch
 
-1. 1. A trace on a real mid-range phone for the heaviest scene ([scroll and
+1. A trace on a real mid-range phone for the heaviest scene ([scroll and
    frame budgets](../../frameworks/scroll-and-frame-budgets.md)); none held:
    label it "throttled profile, not a phone".
 2. Ten minutes of use, five route changes: memory flat in the browser's

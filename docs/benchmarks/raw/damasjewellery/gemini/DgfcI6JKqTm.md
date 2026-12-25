@@ -26,6 +26,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **people_as_ai_character_needs**: Consistent Emirati and diverse mall visitors,
   sand artist in black abaya, natural hand articulation for sand
   drawing/jewelry, and accurate lip-sync for Arabic/English speakers.
+  (their answer; we never generate Emirati dress)
 
 **product_shots**: Close-ups of wavy gold and diamond rings, bracelets, and
   necklaces from the Rimal collection in glass cases and on hands.

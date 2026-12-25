@@ -1,12 +1,18 @@
 # Business cards by business category: studied library
 
-Forty-six cards, each looked at in captured pictures on 2026-12-11 and
+Fifty-seven cards, each looked at in captured pictures on 2026-12-11 and
 written up in our own words: what is on the card, the idea, why it works,
 why it sells, what the average version does, and what our agents can
 reuse. The work belongs to the studios and printers named in each file.
 We describe and learn; we never copy a layout, a line of copy or a mark.
 
 Read this page first, then open the two or three pieces nearest the brief.
+
+Where a study says commission, shoot or direct photography: we sell no
+shoots or talent, so use what the client supplies or what we make.
+
+Where a study plans an Arabic side, name, label or mark, or a second
+script: only when the client chose that language (5bf).
 
 ## Where the pieces came from
 
@@ -135,9 +141,9 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
   copy (`northzone`) or pattern (`echo-capital`), never in clutter.
 - **Clinics:** warmth through stock colour and soft shapes; the card
   doubles as an appointment card (`doctors-studio`, `partick-dental`).
-- **Interiors and fit-out:** one owned colour or one line of wit, carried
-  from sign to card (`henshaw-fox`, `fox-real-estate`, `stow-brothers`,
-  `cooke-curtis`).
+- **Property, interiors and fit-out:** one owned colour or one line of
+  wit, carried from sign to card (`henshaw-fox`, `fox-real-estate`,
+  `stow-brothers`, `cooke-curtis`).
 - **Cafés, restaurants, hospitality:** the card is a piece of the room
   or the food (`mere`, `on-rye`, `nota-bene`, `golden-hour`); formats
   change for the bar (`broadview-hotel`).
@@ -151,7 +157,7 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
 
 ## What the UAE and Arabic pieces do well
 
-This group was thin until round 58, when twelve pieces by a Dubai studio
+This group was thin until round 58, when eleven pieces by a Dubai studio
 were added: see "Dubai-made cards" below. What the first round held:
 
 - `philip-attar`: Arabic calligraphy by a named calligrapher, composed
@@ -159,8 +165,8 @@ were added: see "Dubai-made cards" below. What the first round held:
   name engraved in colour on the other. One script per side, one
   technique per script, equal dignity.
 - `little-italy-amman`: a full identity made for a restaurant.
-  The craft is high, but the card is English only; for our clients the
-  second script must be planned from the first sketch.
+  The craft is high, but the card is English only; for a client who chose
+  two languages, plan the second script from the first sketch.
 - `full-of-luck-club`: not Arabic, but the best two-script lockup here.
   English and Chinese share one line weight and one foil and interlock,
   so neither reads as a translation. The same rule serves Arabic with
@@ -168,16 +174,16 @@ were added: see "Dubai-made cards" below. What the first round held:
 - `kisume` and `omakase-room`: a non-Latin culture signalled by drawing
   and material, not by its stock symbols.
 
-Rules to take from these for Arabic and English cards: commission the
-Arabic from a calligrapher or type designer and credit them; give the
-two scripts equal weight and one finish; prefer one script per side
+Rules to take from these where the client chose Arabic and English: set
+the Arabic with our own lettering or calligraphy the client supplies;
+give the two scripts equal weight and one finish; prefer one script per side
 over two squeezed on one; never stretch or letter-space Arabic to match
 a Latin line; keep numerals and phone formats consistent across sides.
 
 ## Dubai-made cards
 
-Twelve cards and small stationery sets added in round 58, seen on
-2026-12-11. All twelve are by one studio, Moloobhoy & Brown of Dubai,
+Eleven cards and small stationery sets added in round 58, seen on
+2026-12-11. All eleven are by one studio, Moloobhoy & Brown of Dubai,
 and were read from the studio's own project pages; its robots file
 allows them. One studio is a narrow base, and the section says so: these
 show one house's taste, not the UAE's. No printer, stock or process
@@ -197,7 +203,7 @@ is named on the pages, so finishes are described as they look.
 | [jumeirah](gulf-jumeirah-stationery.md) | Hotel | EN | white set |
 | [virgin](gulf-virgin-megastore.md) | Retail | EN | contrast piece |
 
-The first finding is the column of scripts: nine of twelve pieces made
+The first finding is the column of scripts: nine of eleven pieces made
 in the UAE for UAE businesses show English alone. A bilingual card is
 still a choice here, not a habit, and it is where our clients can stand
 apart.
@@ -253,8 +259,8 @@ time; one museum letterhead was seen and left out as not a card.
 - One printer page showed the reverse of a card already studied and was
   folded into `rock-woods-strategy`.
 
-In all, about 75 pages were captured and 46 cards studied against a
-target of about 40.
+In the first round about 75 pages were captured and 46 cards studied,
+against a target of about 40; round 58 added eleven.
 
 ## Choosing
 

@@ -4,6 +4,10 @@ Read 2026-12-11 from Kling's own API documentation: the Omni Video page
 (`/document-api/api/video/4-0/video-omni`) and the video pricing page.
 Nothing generated.
 
+Record only. Our films are made with Muse Video 2 or Happy Wan (not Prime),
+at 720p or 1080p, never 4K.
+Kling is not one of ours.
+
 ## Models and routes
 
 - Kling 4.0 and Kling 4.0 Flash. One create route:

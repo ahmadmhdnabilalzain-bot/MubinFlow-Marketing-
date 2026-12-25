@@ -18,10 +18,9 @@ talk into shorts, or turning one shoot into many posts.
    framings; check the face stays in the safe zone (platform-specs).
 5. **Caption** and style (see [captions.md](captions.md)).
 6. **Check context**: a cut that changes meaning is a misquote.
-   Expert speakers give client approval of the cuts.
-7. **Package** one clip per post with its own title and cover; vary
-   hook and cover across versions rather than posting the same clip
-   twice.
+   The client approves cuts of expert speakers.
+7. **Package** one clip per post with its own title and cover; do not
+   post the same clip twice to one account.
 8. **Schedule** the clips across the week; link to the full video.
 
 ## Decision rules

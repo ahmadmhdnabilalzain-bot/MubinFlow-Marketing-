@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read with [take in the assets](take-in-the-assets.md). That playbook is
 the intake; this one says what the generation side hands over, what you
 check before the first cut, and how a fault goes back. Source: the
@@ -21,8 +25,8 @@ playbook, step 6 (read-only; this pack copies no rule from it).
    take your own copy on arrival.
 5. Any leftovers from a failed step, with the reason. A paid clip is
    never discarded because a later step failed; ask for it.
-6. A timeline file (OTIO or EDL) beside the rendered clips when a
-   person finishes the cut. The AI proposes the cut; a person decides.
+6. A timeline file (OTIO or EDL) beside the rendered clips when the
+   client's own editor finishes a cut (optional; nothing waits for it).
 
 A clip without its settings, attempt number or accept rows is not
 taken in. Send it back to the Creative Director with the missing item
@@ -44,9 +48,9 @@ named.
    ([faults](../frameworks/generated-faults.md)).
 5. The cut sits on the music: analyse the track first, then place cuts
    on its beats.
-6. A preview proxy of footage you already hold is fine for the cut. It
-   does not permit a draft, Flash, Lite, Mini or 480p pass on a
-   generated shot for client work.
+6. A preview proxy of footage you already hold is fine for the cut. A
+   draft or 480p pass on a generated shot is allowed as a test only; it is
+   never the delivered file.
 
 ## How a fault goes back
 
@@ -85,7 +89,7 @@ six counts are answered; every return carries frame numbers.
   it cannot, in one message to the Creative Director with the frames.
 - **Tell the Director, who decides** when a still with a slow zoom would
   replace promised motion; swapping silently is rejected.
-- **A preview proxy of held footage** fits the cut; a draft or low-tier
-  pass on a generated shot for client work is never chosen.
+- **A preview proxy of held footage** fits the cut; a draft or 480p pass on
+  a generated shot is a test only, never delivered.
 - **Take your own copy on arrival**: the generator deletes files after
   seven days.

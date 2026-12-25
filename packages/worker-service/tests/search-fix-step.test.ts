@@ -40,7 +40,8 @@ async function lane(connected = true) {
     tell: async (_o, key, _k, line) => { told.push({ key, en: line.en }); },
     ...(connected ? { fixes: async () => tools } : {}),
   };
-  const o = newOrder("S-1", CLIENT, "https://demo.example/", false);
+  const o = newOrder("S-1", CLIENT, "https://demo.example/", false, undefined,
+    ["en", "ar"]);
   clientStep(o, "brief"); clientStep(o, "readback", "yes");
   clientStep(o, "payment", "evt");
   return { r, p, o, told, writes: () => r.fake.log

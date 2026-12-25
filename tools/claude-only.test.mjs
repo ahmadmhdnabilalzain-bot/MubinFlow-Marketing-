@@ -71,7 +71,9 @@ test('the gateway refuses a Google text call for any role but '
     assert.match(geminiRefusal({ ...text, role }),
       /ai-visibility measurement only/, String(role));
   }
-  assert.equal(geminiRefusal({ ...text, role: 'ai-visibility' }), null);
+  assert.equal(geminiRefusal({ ...text, role: 'marketing-analyst',
+    use: 'engine-measure'
+    }), null);
   // And through the real gate: nothing is sent.
   const real = globalThis.fetch;
   let sent = 0;
@@ -93,8 +95,8 @@ test('the gateway refuses a Google text call for any role but '
 
 test('the viewer reads with the director\'s model (4na)', () => {
   const src = fs.readFileSync('packages/viewer-av/src/claude.ts', 'utf8');
-  assert.equal(/VIEWER_MODEL = "([^"]+)"/.exec(src)?.[1],
-    runtime().models['creative-director']);
+  assert.match(src,
+    /VIEWER_MODEL = marketingModelOf\("creative-director"\)/);
 });
 
 test('the council sits on Claude only, the director on its model (4na)',
@@ -102,7 +104,8 @@ test('the council sits on Claude only, the director on its model (4na)',
     const src = fs.readFileSync('packages/runner/src/council-members.ts',
       'utf8');
     assert.doesNotMatch(src, /gemini|google|relay/i);
-    assert.match(src, /models\["creative-director"\]/);
+    assert.match(src, /"creative-director"/);
+    assert.match(src, /model: modelOf\(c\.root, agent\)/);
   });
 
 // LEDGER 4nc: Haiku, only on a plainly mechanical seat.

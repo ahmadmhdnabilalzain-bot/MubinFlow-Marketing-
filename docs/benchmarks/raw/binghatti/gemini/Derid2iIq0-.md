@@ -46,6 +46,8 @@ Usage: 19603 in, 1587 out, 848 thought tokens
   PPE (01:05, 01:10, 01:21, 01:28, 02:38). AI recreation would require
   consistent facial likenesses, realistic hand-pen/shovel grips, natural
   handshake physics, and accurate lip-sync for speakers and singer.
+  (their answer; we never generate Emirati dress)
+  (their answer; we never recreate a real person)
 - product_or_property_shots: Mercedes-Benz concept cars and production models
   (EQS, SL, Maybach, PureSpeed), Mercedes-Benz Museum vintage cars, Binghatti
   City architectural scale model (01:40-01:46), and CGI renders plus active

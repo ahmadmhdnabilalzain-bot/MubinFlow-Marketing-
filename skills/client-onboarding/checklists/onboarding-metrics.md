@@ -67,15 +67,15 @@ a document for the operations-manager, who owns the agency's SOP set.
 
 ## 6. The post-onboarding review (day 30)
 
-Held by the account manager with the client's day-to-day contact;
-this agent prepares the pre-read from the log and metrics.
+Written, never a meeting: the account manager sends it to the client's
+day-to-day contact; this agent prepares the pre-read from the log and metrics.
 
 1. What happened against the 14-day plan and the dates promised.
 2. What the client had to do twice, and why.
 3. Which assumptions were replaced by facts; which remain.
 4. Which risk flags were raised and what each cost in days.
-5. The client's own view: two questions, "What was easy?" and "What
-   would you change?" asked by the account manager.
+5. The client's own view: two written questions, "What was easy?" and
+   "What would you change?" sent by the account manager.
 6. Lessons: at most three, each with an owner and a pack or SOP to
    change. Done when each is passed to the operations-manager (process)
    or the account manager (client).

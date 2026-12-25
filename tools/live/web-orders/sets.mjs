@@ -29,9 +29,9 @@ export const SETS = {
       'Book print runs and sell the monthly poster club.'),
     concept: concept('Ink on paper', 'Every print is pulled by hand.',
       'Place these blocks, each once. The hero headline is the block '
-      + 'text-gl (mode warp) with the words Noor Print Studio. Behind '
-      + 'the header strap line place the block bg-retro (kind crt) in a '
-      + 'band with a min-height. The pictures strip is the block '
+      + 'text-gl (mode warp) with the words Noor Print Studio. The '
+      + 'header strap line sits on a plain ground. The pictures strip is '
+      + 'the block '
       + 'cursor-image (mode trail) holding the order\'s four pictures. '
       + 'The portfolio is the block gallery-fx (mode masonry) with the '
       + 'same four pictures, each with width, height and alt. The '
@@ -39,7 +39,7 @@ export const SETS = {
       + 'labelled Hold to join. The card of the month is the block '
       + 'paper-fx (mode flip) with a front and a back face.',
       ['211F1C', 'F3EDE2', 'B5472E']),
-    blocks: ['text-gl', 'bg-retro', 'cursor-image', 'gallery-fx',
+    blocks: ['text-gl', 'cursor-image', 'gallery-fx',
       'micro-tactile', 'paper-fx'], pictures: 4 },
   fit: { standIn: ME('volt-bay', 'Volt Bay Charging'),
     intake: intake('Volt Bay Charging', 'Dubai, Al Quoz',
@@ -47,21 +47,20 @@ export const SETS = {
       + 'and bays open all night.',
       'Bring drivers to the hub and sell lounge memberships.'),
     concept: concept('Open all night', 'The bays never close.',
-      'Place these blocks, each once. The hero is the block electric '
-      + '(kind bolt) behind the headline Open all night, in a band with '
-      + 'a min-height. The strap line under the headline is the block '
-      + 'text-glyph (mode outline) holding the words Charging bays, '
-      + 'Al Quoz.',
+      'Place this block once. The hero is the order\'s picture of the '
+      + 'bays behind the headline Open all night. The strap line under '
+      + 'the headline is the block text-glyph (mode outline) holding the '
+      + 'words Charging bays, Al Quoz.',
       ['0F1316', 'F4F6F8', '8A8F98']),
-    blocks: ['electric', 'text-glyph'], pictures: 1 },
+    blocks: ['text-glyph'], pictures: 1 },
   ui: { standIn: ME('dunes-cycles', 'Dunes Cycles'),
     intake: intake('Dunes Cycles', 'Dubai, Al Quoz',
       'A bicycle workshop in Al Quoz that services and builds bikes and '
       + 'runs Friday desert rides.',
       'Book services and fill Friday ride places.'),
     concept: concept('Built for the sand', 'We tune bikes for the dunes.',
-      'Place these blocks, each once. The hero is the block shader-extra '
-      + '(shader grid-dot-orbit) behind the headline. A reading bar over '
+      'Place these blocks, each once. The hero is the order\'s picture of '
+      + 'the workshop behind the headline. A reading bar over '
       + 'the page is the block site-utils (mode progress). The service '
       + 'steps are the block scene-variables with one range input '
       + 'inside it that drives a variable called tension and a line of '
@@ -70,7 +69,7 @@ export const SETS = {
       + 'Friday ride card is the block webcam-grid, with a line saying '
       + 'the camera is only used when the visitor presses the button.',
       ['1B2225', 'EEE9DF', 'D9822B']),
-    blocks: ['shader-extra', 'site-utils', 'scene-variables',
+    blocks: ['site-utils', 'scene-variables',
       'ui-motion-piece', 'webcam-grid'], pictures: 1 },
   stage: { standIn: ME('falaj-glass', 'Falaj Glass'),
     intake: intake('Falaj Glass', 'Ras Al Khaimah, Al Hamra',
@@ -82,26 +81,24 @@ export const SETS = {
       + 'below, each once: the block blur-lens-effects (effect bokeh-'
       + 'blur) in the hero; the block distort-effects (effect distort-'
       + 'liquify) in the lamps section; the block distort-feedback in '
-      + 'the classes band; the block sdf-solid (shape gem, material '
-      + 'glass) beside the story; the block layer-stack with the '
+      + 'the classes band; the block layer-stack with the '
       + 'picture as its one layer in the footer band. Each mount holds '
       + 'the <img> of the lamp picture as its fallback.',
       ['16201F', 'F1EEE6', '3E9C8F']),
     blocks: ['blur-lens-effects', 'distort-effects', 'distort-feedback',
-      'sdf-solid', 'layer-stack'], pictures: 1 },
+      'layer-stack'], pictures: 1 },
   hero: { standIn: ME('sidr-salon', 'Sidr Salon'),
     intake: intake('Sidr Salon', 'Abu Dhabi, Al Maryah',
       'A hair salon on Al Maryah Island that colours, cuts and treats '
       + 'hair and sells its own care range.',
       'Book colour appointments and sell the care range.'),
     concept: concept('Hair, in light', 'Colour is light on strands.',
-      'Place these blocks, each once. The hero is the block strands-'
-      + 'hair behind the headline. The colour section is the block '
+      'Place these blocks, each once. The colour section is the block '
       + 'post-grade (bloom on). The treatment section is the block '
       + 'atmos-hero (fog on, rays on). The booking band is the block '
       + 'portal-scene (mode pass) with a short line of words.',
       ['231C1E', 'F6EFEA', 'B3567A']),
-    blocks: ['strands-hair', 'post-grade', 'atmos-hero', 'portal-scene'],
+    blocks: ['post-grade', 'atmos-hero', 'portal-scene'],
     pictures: 1, models: ['box'] },
   media: { standIn: ME('zaffran-market', 'Zaffran Market'),
     intake: intake('Zaffran Market', 'Dubai, Deira',
@@ -132,14 +129,12 @@ export const SETS = {
       + 'private dinners across the emirates.',
       'Book event days and introduce the team.'),
     concept: concept('The team, hanging', 'Every host wears a badge.',
-      'Place these blocks, each once. The team lead\'s badge is the '
-      + 'block lanyard: its first three lines are the name, the role '
-      + 'and the company, and the mount has a min-height of 480px. The '
+      'Place this block once. The '
       + 'event timeline is the block path-scrub: the mount\'s children '
       + 'are the milestones, top to bottom, and the page draws no SVG '
       + 'of its own.',
       ['1F2A2E', 'F1ECE2', 'B8892E']),
-    blocks: ['lanyard', 'path-scrub'], pictures: 1 },
+    blocks: ['path-scrub'], pictures: 1 },
   depth: { standIn: ME('majlis-lamps', 'Majlis Lamps'),
     intake: intake('Majlis Lamps', 'Dubai, Al Serkal Avenue',
       'A lighting studio on Al Serkal Avenue that makes brass and glass '

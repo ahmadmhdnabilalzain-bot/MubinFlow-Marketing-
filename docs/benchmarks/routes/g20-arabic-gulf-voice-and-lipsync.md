@@ -1,5 +1,7 @@
 # Arabic and Gulf voice-over and lip-sync
 
+Note (2026-12-24): dated study. Gemini no longer checks Arabic (4mn).
+
 Verdict: **Split, see file**
 
 Gap code: G20 (`capability-gaps-2.md`). No media was generated for this note:

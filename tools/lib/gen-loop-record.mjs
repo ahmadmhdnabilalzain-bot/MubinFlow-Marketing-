@@ -93,6 +93,9 @@ export function recordProblems(r, content) {
   const open = (r.adjustments ?? []).filter((a) => a.outcome !== "applied"
     && !(a.outcome === "refused" && a.reason));
   if (open.length) out.push(`${open.length} adjustment(s) not applied`);
+  if (r.rules && r.rules.status !== "clear") {
+    out.push(`the rule read is ${r.rules.status}`);
+  }
   if (r.status !== "final") out.push(`status is ${r.status}`);
   if (!r.finalHash || r.finalHash !== sha(content ?? "")) {
     out.push("final hash does not match the artefact");

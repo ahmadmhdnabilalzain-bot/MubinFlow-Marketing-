@@ -10,7 +10,8 @@ budgets and break-even cost per result
 ([ad data in BigQuery](bigquery-ad-data.md) or platform
 exports). Output: an alert sheet added to the `optimisation-plan`: the
 rules with thresholds per campaign, who reads, who acts, and the
-dated test. The check script is `../../scripts/alert-check.mjs`.
+dated test. The check runs on your text
+(`../../scripts/alert-check.mjs`).
 
 ## The five rules
 
@@ -64,14 +65,14 @@ Each rule has a starting threshold, when to depart, and the trap.
    disapproval cases, they act inside the platform), an exported sheet
    with formulas, or the BigQuery query (Q2 in the BigQuery file) with
    the check script. Done when each rule says where it reads from.
-4. Dry-run: feed three past days, one of them a known fault, through the
-   script and show that the fault alerts and the other days do not.
+4. Dry run: write three past days, one of them a known fault, in the
+   sheet; the check runs on your text and only the fault may alert.
    Done when the dry run is attached.
 5. Write the action for each alert: who reads it, what they check first,
    what they may do alone, what goes to the client. A safe stop is
    ordered to the channel owner ([Acting alone](../../SKILL.md#acting-alone)).
-   Done when each alert names an owner and a time (one working hour for
-   a stop).
+   Done when each alert names an owner and a time (one hour for a
+   stop).
 6. Hand in the sheet, the dry run and the test date. Done when the next
    weekly review ([weekly review](../../playbooks/weekly-review.md)) lists
    the alerts fired and the actions taken.

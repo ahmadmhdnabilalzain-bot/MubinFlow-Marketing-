@@ -24,9 +24,11 @@ at an average AED 32 (73% Meta). Method: ceiling per lead, then mix.
 | Meta | 7,008 | 841 | 336 | 67 | 58 |
 | Search | 2,592 | 311 | 124 | 25 | 22 |
 
-Low 56, base 80, high 104 enrolments. Low case AED 6,800 an
-enrolment breaches AED 3,800: escalated before build. Search alone
-costs AED 5,600 an enrolment; it stays with a read date.
+Low 56, base 80, high 104 enrolments. Base: Meta and Search
+(AED 304,000) give AED 3,800; the rest is released only on a read. Low
+case, on all AED 380,000 of lead spend, is AED 6,800 an enrolment and
+breaches AED 3,800: escalated before build. Search alone costs AED
+5,600 an enrolment; it stays with a read date.
 
 ## Ladder
 

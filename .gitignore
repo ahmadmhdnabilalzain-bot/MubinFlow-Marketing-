@@ -140,3 +140,15 @@ jobs/mubinflow-app-look/work/
 jobs/mubinflow-app-look/private/
 lab/w-app-visuals/**/work/
 lab/w-app-visuals/**/private/
+
+# what agents wrote back: the repository is public
+**/answers.private/
+
+# practice clients: transcripts and judgements (public repository)
+jobs/practice-clients/private/
+# review words name weaknesses; the repository is public
+jobs/*/internal/**/page-review.*
+
+# Clean pool picture sheets show other sites: kept in the private store,
+# listed by sha256 in clean-pool/websites/pictures.json, never committed.
+clean-pool/websites/pictures/

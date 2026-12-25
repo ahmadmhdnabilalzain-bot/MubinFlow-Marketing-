@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 A brief has a fight, a crash, a chase or a collapse: something large
@@ -41,7 +45,7 @@ platform length.
 6. Place the sound at each cut: the hit on the cut frame or up to 12
    frames after it; a dip of about 5 dB for 4 frames before the hit on
    the first big cuts; for the cut during a swing, the hit begins 4
-   frames before the cut. Write it into the `sound-designer` request
+   frames before the cut. Write it into the sound request
    with [trailer sound request](../frameworks/trailer-sound-request.md).
 7. Check the line: the two parties keep their sides across every cut,
    unless a shot says it crosses. Done when each join has "left" or
@@ -60,7 +64,7 @@ platform length.
 ## Decision points
 
 - A shot that does not carry its element: cut earlier or later inside the
-  window; do not add dust in post; ask the `compositor` only if the
+  window; do not add dust in post; composite it only if the
   carry is the whole point of the join.
 - A hit that arrives too late in the generated shot: shift the sound to
   the cut, not the cut to the sound.
@@ -88,7 +92,7 @@ An action sequence of five to nine shots: one to two hours.
 ## Choosing
 
 - **Cut earlier or later in the window** fits a shot that does not carry
-  its element; **ask the compositor** fits only a join whose carry is the
+  its element; **a composite** fits only a join whose carry is the
   whole point; adding dust in post is rejected.
 - **Move the sound to the cut** fits a hit that arrives late in the
   generated shot; moving the cut to the sound would shorten the shot.

@@ -44,9 +44,8 @@ the compliance pack.
 
 ## Script
 
-- `../../scripts/learning-feasibility.mjs`: read to test whether a
-  budget can feed learning on Meta, TikTok or Google; its test sits
-  beside it.
+- `../../scripts/learning-feasibility.mjs`: tests whether a budget can
+  feed learning on Meta, TikTok or Google; it runs on your text.
 
 ## Worked examples (fictional clients)
 

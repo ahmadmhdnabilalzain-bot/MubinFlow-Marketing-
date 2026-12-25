@@ -11,6 +11,7 @@ import {
 import { MarketingLogId } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
 import { boundedText } from "./marketing-bounds";
+import { MarketingLanguageChoice } from "./marketing-order-languages";
 
 const Post = z.strictObject({
   logId: MarketingLogId,
@@ -37,7 +38,7 @@ const Content = z.strictObject({
     }
   }),
   assets: z.array(text(1, 120)).min(1),
-  captionLanguages: z.enum(["ar", "en", "both"]),
+  captionLanguages: MarketingLanguageChoice,
 });
 
 const Utm = z.strictObject({

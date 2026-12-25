@@ -101,8 +101,10 @@ async function refuseFor(ctx: YtCtx, w: Who, res: HttpResponse,
     return marketingRefuse("rate-limited", `${said}. The channel's daily `
       + "upload limit is YouTube's own and no time to return is given.");
   }
-  if (oauth === "invalid_grant" || res.status === 401
-    || AUTH.has(reason)) {
+  // a wrong application is our fault, never the end of the client's grant
+  const ours = oauth === "invalid_client" || oauth === "unauthorized_client";
+  if (!ours && (oauth === "invalid_grant" || res.status === 401
+    || AUTH.has(reason))) {
     return marketingRefuse("token-lapsed", said);
   }
   return marketingRefuse("platform-error", said);

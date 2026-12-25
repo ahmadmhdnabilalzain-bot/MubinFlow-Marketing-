@@ -1,8 +1,8 @@
 // The browser entry. The page works without it; this adds the 3D
-// bag, smooth scroll, reveals and the menu filter. Three.js loads
-// only when the form is not "static", and after the first paint.
-import { chooseForm, detectEnv, reveal, scroll, startSmoothScroll,
-  type Block } from "@payroll/marketing-site-runtime";
+// bag, reveals and the menu filter; scrolling is the browser's own.
+// Three.js loads only when the form is not "static", after first paint.
+import { chooseForm, detectEnv, reveal, scroll, type Block }
+  from "@payroll/marketing-site-runtime";
 import { COPY, type Lang } from "./content";
 import { mountStory } from "./story";
 
@@ -59,7 +59,6 @@ async function hero(stage: HTMLElement): Promise<void> {
 
 function start(): void {
   reveal(document, env);
-  void startSmoothScroll(env);
   filters();
   const story = document.querySelector<HTMLElement>("[data-story]");
   if (story) mountStory(story, env);

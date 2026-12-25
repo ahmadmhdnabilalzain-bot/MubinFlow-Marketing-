@@ -3,9 +3,9 @@
 Verified: 2026-12-14 on the API reference [S31429], the guide to
 getting performance data [S31430] and the performance report help
 [S31431]; limits and property forms in the table below. The query
-call only reads data. The product's adapter list
-([adapter today](adapter-today.md)) does not name this API, so treat
-it as a manual or analyst-side pull.
+call only reads data. The product reads it with a client's sign-in
+(`packages/connect-google`, `gsc-query.ts`); check there which of
+the fields below it sends.
 
 Read when a client asks for organic search figures by query, page,
 device or country, a branded against non-branded split, how much of

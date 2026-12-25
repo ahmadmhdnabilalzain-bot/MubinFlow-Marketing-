@@ -2,7 +2,7 @@
 // one touch, or say no with a comment the agency puts right.
 import { getTranslations } from "next-intl/server";
 import { Check, MessageSquareWarning } from "lucide-react";
-import { approvePiece, declineSend, decideDocument, sayNo } from
+import { approvePiece, decideDocument, sayNo } from
   "../../app/client/actions";
 import { Button } from "../ui/button";
 import { Area } from "./form";
@@ -47,17 +47,6 @@ export async function ApprovePiece({ action, hash, to }:
     <input type="hidden" name="to" value={to} />
     <Button type="submit" className="w-full"><Check size={18}
       aria-hidden />{t("approve")}</Button>
-  </form>;
-}
-
-export async function DeclineSend({ action, to }:
-  { action: string; to: string }) {
-  const t = await getTranslations("me.waiting");
-  return <form action={declineSend} className="mt-2">
-    <input type="hidden" name="action" value={action} />
-    <input type="hidden" name="to" value={to} />
-    <Button type="submit" variant="outline" className="w-full">
-      {t("sendNo")}</Button>
   </form>;
 }
 

@@ -107,15 +107,15 @@ test lead is read once.
 
 Method: one row per asset, owner of record first, the least level.
 
-1. Meta business portfolio owned by Sidra Dental; agency partner,
-   standard level.
+1. Meta business portfolio owned by Sidra Dental; connected by the
+   one-click Connect, no partner add or admin invite.
 2. Ad account created inside the client's portfolio by the client.
-3. Facebook Page: client is admin; agency advertiser role.
-4. Instagram account connected to the Page; agency task access.
+3. Facebook Page: client is admin; Connect allows what was ordered.
+4. Instagram account connected to the Page; same Connect.
 5. Domain: registrant moved from the old agency to the client;
    agency named user.
-6. DNS host: client's account; agency edit for one verification
-   record, reviewed 2027-02-15.
+6. DNS host: client's account; the client adds the one verification
+   record from our table; no DNS access for us.
 7. Analytics: new property owned by the client; editor level.
 8. Search Console: verified by the client; agency full user.
 9. Tag manager container: client's account; agency publish level.

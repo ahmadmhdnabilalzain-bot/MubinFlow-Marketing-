@@ -1,0 +1,146 @@
+{
+ "site": "chartogne-taillet",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "d.mp4",
+     "t": 12
+    },
+    {
+     "video": "d.mp4",
+     "t": 33
+    },
+    {
+     "video": "d.mp4",
+     "t": 44
+    },
+    {
+     "video": "d.mp4",
+     "t": 90
+    },
+    {
+     "video": "d.mp4",
+     "t": 104
+    },
+    {
+     "video": "d.mp4",
+     "t": 140
+    },
+    {
+     "video": "d.mp4",
+     "t": 228
+    },
+    {
+     "video": "d.mp4",
+     "t": 268
+    },
+    {
+     "video": "d.mp4",
+     "t": 280
+    },
+    {
+     "video": "d.mp4",
+     "t": 432
+    },
+    {
+     "video": "d.mp4",
+     "t": 444
+    },
+    {
+     "video": "d.mp4",
+     "t": 456
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "d.mp4",
+     "t": 24
+    },
+    {
+     "video": "d.mp4",
+     "t": 25.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 27
+    },
+    {
+     "video": "d.mp4",
+     "t": 29.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 30
+    },
+    {
+     "video": "d.mp4",
+     "t": 31.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 93.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 95.3
+    },
+    {
+     "video": "d.mp4",
+     "t": 96.1
+    },
+    {
+     "video": "d.mp4",
+     "t": 96.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 96.7
+    },
+    {
+     "video": "d.mp4",
+     "t": 98
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 6,
+   "width": 328,
+   "stills": [
+    {
+     "video": "p.mp4",
+     "t": 4
+    },
+    {
+     "video": "p.mp4",
+     "t": 23
+    },
+    {
+     "video": "p.mp4",
+     "t": 25
+    },
+    {
+     "video": "p.mp4",
+     "t": 28
+    },
+    {
+     "video": "p.mp4",
+     "t": 34
+    },
+    {
+     "video": "p.mp4",
+     "t": 46
+    }
+   ]
+  }
+ ]
+}

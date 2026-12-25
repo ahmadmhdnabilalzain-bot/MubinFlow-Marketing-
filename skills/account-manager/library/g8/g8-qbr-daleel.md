@@ -1,5 +1,8 @@
 # Example: a QBR and a satisfaction check (Daleel Home Care)
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Invented client, invented figures. Daleel Home Care, a package client
 for 14 months. Uses [QBR](qbr.md), [satisfaction](client-satisfaction.md)
 and [numbers storytelling](numbers-storytelling.md); the template is
@@ -7,7 +10,7 @@ and [numbers storytelling](numbers-storytelling.md); the template is
 
 ## Decision list (slide one)
 
-1. Approve AED 12,000 a month more on search to cover Arabic queries.
+1. Approve AED 12,000 a month more ad spend on search for Arabic queries.
 2. Choose route A or B for the spring campaign by 20 January.
 
 ## Results
@@ -24,8 +27,8 @@ Five contacts answered the 0 to 10 question: 10, 9, 9, 8, 6. Promoters 3,
 passives 1, detractors 1; score 40. Run `node skills/account-manager/
 scripts/nps-score.mjs 10 9 9 8 6`: n=5 promoters=3 passives=1 detractors=1
 score=40 (under 10 answers: read the comments, not the score). The 6
-came from the finance lead: invoices arrive late. Action: invoice on the
-last working day; report at the next QBR.
+came from the finance lead: the invoice reaches them late. Action: send it
+with the order confirmation; check at the next review.
 
 ## Upsell
 

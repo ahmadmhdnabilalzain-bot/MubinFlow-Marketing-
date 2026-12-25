@@ -23,7 +23,7 @@ const small = (t: string): string =>
 
 export const RUNTIME_SOURCE = small(`function mfEmbed(box, sc, opt) {
   var d = { scale: 1, dpi: 1.5, fps: 60, lazyLoad: true, production: true };
-  var r = { scale: [.25, 2], dpi: [1, 3], fps: [1, 120] }, o = {}, k;
+  var r = { scale: [.25, 2], dpi: [1, 3], fps: [1, 60] }, o = {}, k;
   for (k in d) o[k] = opt && opt[k] != null ? opt[k] : d[k];
   for (k in r) if (!(o[k] >= r[k][0] && o[k] <= r[k][1])) o[k] = d[k];
   var cv, gl, pr, raf = 0, vis = false, built = false, last = -1e9;

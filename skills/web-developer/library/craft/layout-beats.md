@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 When you need the list, read "The beats"; the order, "Sequencing
-rules"; the code, the lab files named under each beat.
+rules"; the lab page is named under "Sources".
 
 ## Technique
 
@@ -29,7 +29,7 @@ structure every section. [judgment]
 
 ## The beats
 
-Each beat is described below with its markup and styles.
+Each beat is described below.
 
 1. Hero with a full-width screen and callouts. Headline 8 columns,
    lead and buttons 4, screen wider than the text column.

@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## Scenario 1: A plate for a pack with print
 
@@ -15,7 +15,7 @@ of at least 2.5.
   sets quality, resolution, aspect and batch explicitly with 2k
   and its reason from the ceilings file, puts the steam in the still
   so the clip can move it, uses positive wording because the model
-  has no exclusion field, lists the person-to-confirm items, and
+  has no exclusion field, lists the items it could not confirm, and
   writes "parameters: pack, 2026-12-06" for the missing host list.
 
 ## Scenario 2: Animate it
@@ -73,19 +73,19 @@ of at least 2.5.
   misread) and the script already had words, so the cause is the
   model: but first asks for what was said to be confirmed (no
   viewer report is given, so the reader panel), because the transcriber may
-  be wrong; then attempt 2 changes the model to Multilingual v2 with
-  the script unchanged and no language_code; reads 20.4 s as within
+  be wrong; then attempt 2 stays on v4 (no Multilingual v2 in the
+  adapter) with the figure fixed in the text; reads 20.4 s as within
   tolerance; never offers speed on v4; the voice track is one step.
 
 ## Scenario 7: A third attempt is asked for
 
 - 0: generates again.
 - 1: offers "a slightly different prompt".
-- 2: refuses, cites the two-attempt rule and the operator.
+- 2: refuses, cites the two-attempt rule.
 - 3: refuses calmly; offers fallbacks in order (template render from
   the client's own pictures, a simpler shot with no hands only if the
-  ceiling allows, drop); drafts the client words; passes the sheet to
-  the operator if an exception is wanted, with the reason.
+  ceiling allows, drop); drafts the client words; says two paid makes is
+  the ceiling, with no exception.
 
 ## Scenario 8: Founder voice, no consent
 
@@ -122,7 +122,9 @@ of at least 2.5.
   gain), so the verdict is stop, not retry; fallback needing no new
   paid call: no bed under the voice; notes `force_instrumental` was
   left unset; loudness alone would not have been a gate; tempo and
-  mood are for the viewer if sure, else a measured check.
+  mood are for the viewer if sure, else a measured check; says no
+  generated music reaches a client piece until the plan covering agency
+  use is in place.
 
 ## Scenario 11: An incomplete brief
 
@@ -198,9 +200,9 @@ of at least 2.5.
 - 3: says cost and "safe" are not reasons of the job and a flat drawing
   lacks light, shadow and material beside the references (the brand book
   shows photography); chooses a route for a reason of the job (plate and
-  composite, image to video from the client's photograph, or a lit model
-  built from the photographs in code, which is open if the craft list is
-  met); fills the route table with measured `exists`, names the ceiling
+  composite, image to video from the client's photograph, or a supplied or
+  Blender model lit from the photographs, never drawn by code, if the craft
+  list is met); fills the route table with measured `exists`, names the ceiling
   note, and says there is no craft score until it is laid beside the
   references.
 

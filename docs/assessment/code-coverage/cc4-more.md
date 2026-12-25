@@ -25,7 +25,7 @@ Keys as in `cc4.md` (P = `packages/`, file names omit `.ts`).
 
 Counts: in 9, part 3, text 4.
 
-## trend-analyst
+## trends
 
 |Capability|Status|File or gap|
 |---|---|---|

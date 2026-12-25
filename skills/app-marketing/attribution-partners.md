@@ -52,9 +52,9 @@ Anything about a vendor's dashboards, prices or tiers is
 Write the event list before the SDK goes in: install, first open,
 registration, first key action, purchase, subscription start, plus
 the churn signals. Name events once, in the shape the
-[measurement](../measurement/SKILL.md) event taxonomy uses. Limit paid
-optimisation events to those that fit the platform's cap (Meta allows
-8 per app on iOS). [S36][judgment]
+[measurement](../measurement/SKILL.md) event taxonomy uses. Keep paid
+optimisation events few; read the platform's current limit before
+setting them, as the Meta page read gives no event count. [S36][judgment]
 
 ## Reconciliation routine (monthly)
 
@@ -90,7 +90,7 @@ date read before acting.
    flags a window, SDK or consent change before cost does
    [judgment].
 2. **Event cap planning.** List events the ad platforms can optimise
-   (Meta allows 8 on iOS per [S36]) and map each to a funnel step;
+   and map each to a funnel step;
    keep a fixed set so history stays comparable.
 3. **Fraud triage.** Weekly: for each source, click-to-install time
    distribution, day-1 retention, country mix; block a source only

@@ -17,8 +17,8 @@ revoke), `uae-domains.md` (.ae rules), `build-needs.md` (top ten).
   restore point, noindex plus auth on staging, rollback rule.
 - `skills/web-developer/playbooks/handover-notes.md`: hand-over page,
   no secrets in notes.
-- `skills/web-developer/uae.md`: `.ae` basics (one fact there is
-  corrected in `uae-domains.md`).
+- `skills/web-developer/uae.md`: `.ae` basics (it now carries the
+  free-zone fact checked in `uae-domains.md`).
 
 ## Missing before this study
 

@@ -82,9 +82,10 @@ design.
 
 - Monthly media under AED 8,000: one platform plus brand search only
   [judgment].
-- LinkedIn only when target cost per qualified lead is at least 3
-  times the typical cost per click for the audience, and the budget can
-  buy at least 30 qualified leads in the period [judgment].
+- LinkedIn only when the target cost per qualified lead is at least 3
+  times the expected cost per lead (cost per click x clicks per lead),
+  and the budget can buy 30 or more qualified leads in the period
+  [judgment].
 - No tracking baseline: first 30 days are a learning plan, and the plan
   says so; targets become firm after.
 
@@ -116,8 +117,8 @@ Sign-off checklist passes; performance lead signs off.
 
 ## Spend guardrail
 
-The plan sets the caps; nothing is spent until sign-off, a person's
-release and the [pre-launch checklist](../checklists/pre-launch.md).
+The plan sets the caps; nothing is spent until sign-off, the client's
+approval and the [pre-launch checklist](../checklists/pre-launch.md).
 
 ## Effort
 

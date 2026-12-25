@@ -30,7 +30,7 @@ the alternatives rejected.
 ## Quality gate
 
 - Every daytime food or drink shot is listed with its action.
-- Arabic lines have passed the gulf-reader check.
+- Arabic lines have passed the Arabic gate (4me).
 - Flash result is pass with a margin of at least one flash.
 - Version names carry season and language.
 - The spare and the trigger date are in the note.

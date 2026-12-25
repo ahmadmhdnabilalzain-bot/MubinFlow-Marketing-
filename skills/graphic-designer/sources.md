@@ -171,14 +171,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Google Ads AI label setting and auto-labelling
-## S37
-- title: Copyright and Artificial Intelligence, Part 2: Copyrightability
-- publisher: U.S. Copyright Office
-- url: https://www.copyright.gov/newsnet/2025/1060.html
-- published: 2025-01-29
-- retrieved: 2026-12-06
-- tier: P
-- supports: prompts alone do not give authorship
 ## S38
 - title: United Arab Emirates Federal Decree-Law 38 of 2021 on copyright
 - publisher: WIPO Lex
@@ -219,14 +211,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Photoshop API v2 capabilities
-## S51
-- title: Firefly API
-- publisher: Adobe Developer
-- url: https://developer.adobe.com/firefly-services/docs/firefly-api/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Firefly generation, custom models, seed in response
 ## S53
 - title: sharp: output options
 - publisher: sharp documentation
@@ -906,9 +890,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: S
-- supports: a listing of 280% total area coverage for PSO Uncoated
-  v3 and 300% for PSO Coated v3 (search result excerpt only; the
-  printer's figure rules)
+- supports: a device-link service lists total area coverage of 280% to PSO
+  uncoated v3 and 300% to PSO coated v3; opened again 2026-12-24
 
 ## S114
 - title: Creating signage that sells

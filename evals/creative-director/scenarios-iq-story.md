@@ -4,7 +4,8 @@ All clients are fictional. These ten scenarios were written without
 reading the packs, from platform pages, award work and what a senior
 meets on real UAE briefs. Each gives a brief, the hand-over expected,
 and a pointer to its rubric lines in `rubric-iq-story.md`. Arabic is
-Gulf Arabic unless stated, and is marked for the attested-usage check
+formal Modern Standard unless the brief asks for a dialect, and is marked for
+the attested-usage check
 (4cx).
 
 ## Scenario WQ2-1: a 30 second film (Safar Pay)

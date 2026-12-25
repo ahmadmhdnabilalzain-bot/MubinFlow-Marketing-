@@ -44,8 +44,8 @@ one or two; the more you stack the busier the hold.
 - **Light**: a slow soft sweep or glow whose opacity changes by 3 to 6
   per cent over 45 to 90 frames. Total frame luminance changes by under
   2 per cent a second: no flash question arises.
-- **Particles**: 3 to 8 motes drifting 0.3 to 1 px a frame at 20 to 40
-  per cent opacity, seeded.
+- **Particles**: in a supplied or generated plate, or code particles
+  moving over a real picture and never forming one.
 - **Grain** alone passes the identical-frame test but is not
   perceived as life; pair it with one of the above.
 
@@ -54,8 +54,8 @@ one or two; the more you stack the busier the hold.
 - On the ground, floor, hero and decoration. Text, logo and call to
   action stay pixel-still while they are read: moving type during
   reading time costs reading ([kinetic-type.md](kinetic-type.md)).
-- A hold that is a single hero and a line (a card) gets the push-in
-  and drifting motes. An end card with a stamp gets the turn and a
+- A hold that is a single hero and a line (a card) gets the push-in.
+  An end card with a stamp gets the turn and a
   slow glow.
 - At restraint level 1 ([restraint.md](restraint.md)) only the
   slow push-in of 2 to 3 per cent, nothing else.
@@ -101,9 +101,8 @@ price tick) is a series of holds. Rules, at 30 fps: [judgment]
 Rimal Roastery end card, f411 to f449 (38 frames). Text, lockup and pill
 pixel-still from f411. Ground: the cream-to-tan gradient drifts 0.4 px a
 frame; the stamp turns 0.5 degrees a frame; a push-in of 3 per cent over
-the card (0.08 per cent a frame) on the ground group only; three
-seeded dust motes at 25 per cent opacity. Expected `d` 0.0015 to 0.003
-on every frame; measured series shows no frame under 0.001: pass.
+the card (0.08 per cent a frame) on the ground group only. Expected `d` 0.0015
+to 0.003 on every frame; measured series shows no frame under 0.001: pass.
 
 ## Failure modes
 
@@ -132,7 +131,7 @@ Pick by the brief; the picks are judgment. [judgment]
   piece. Does not fit a piece where nothing else rotates.
 - Light sweep: fits a premium or glass look. Does not fit a regulated
   or calm brand at restraint level 1; use the push-in only.
-- Particles: fits a festive or warm brief. Does not fit finance,
+- Particles in a plate: fit a festive or warm brief. Do not fit finance,
   health or legal pieces, where motes read as dust.
 - A fully static declared hold up to 15 frames: fits a title or price
   that must be read without a competing move. Past 15 frames add one

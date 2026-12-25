@@ -36,8 +36,8 @@ placement, and what negatives you add.
 Client: Daleel Home Care. A Google rep proposes a 40% budget rise and
 a switch to broad match "to fix your optimisation score", and offers
 a credit if spend passes AED 25,000 in a quarter. The account manager
-asks for a brief before the call. Task: write what goes in the brief,
-what is refused in the room, and how each claim is tested.
+asks what to send the rep in writing. Task: write the questions to
+send, what is refused, and how each claim is tested.
 
 ## Scenario 24: a test that cannot be read
 

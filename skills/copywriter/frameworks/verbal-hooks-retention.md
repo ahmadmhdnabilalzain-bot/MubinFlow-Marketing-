@@ -193,16 +193,16 @@ rule above applies.
    seconds; sample not shown, so use as direction [S111]. A
    proverb as an opener must pass the Arabic gate (4me); Arabic
    lines in this file go through it.
-5. **Arabic hook patterns for the first seconds** [judgment], each
-   Write the hook for the Arabic ear
-   first; never translate the English line.
+5. **Arabic hook patterns for the first seconds** [judgment]. Write each
+   hook for the Arabic ear first; never translate the English line.
    - *A fact in a pair*: two verbs of equal weight and one fact,
      "نحمّص ونوصّل" (we roast and we deliver).
    - *A known form turned*: a greeting or saying the audience knows,
      twisted in the same beat; needs the Arabic gate (4me) to
      pass it and a source for the form.
-   - *The question as people ask it*: spoken, in the white register
-     ("بارد من جديد؟"), not a written-style question.
+   - *The question as people ask it*: short and plain
+     ("بارد من جديد؟"), in formal MSA unless the client asked for a
+     dialect.
    - *A ritual first*: the picture or line starts on the habit (the
      first cup, the gathering), then the claim.
    Say the line aloud: it must end inside the hook window, and the
@@ -214,15 +214,17 @@ rule above applies.
 ## Who does the in-person part
 
 Being on camera, delivering the line and shooting are done by a
-creator, the client's own face, a generated presenter or an agency
-person. The agent cannot perform or time the read. It writes the
+creator, the client's own face or a generated presenter (no shoot or
+creator can be ordered yet). The agent cannot perform or time the read. It
+writes the
 hook, the alternates and the muted version, briefs the creator, and
 judges the take against the three tests when the creator sends the
 cut or a transcript.
 
 ## Failure modes
 
-- A greeting or the brand name as the first line.
+- A greeting the audience does not expect, or the brand name, as the
+  first line.
 - A hook that promises a result the video never shows.
 - On-screen text that repeats the spoken line.
 - An English hook read in Arabic words.
@@ -251,7 +253,8 @@ quote".
 [Ad script craft](ad-script-craft.md) holds the order of work; these are
 the points that change a hook.
 
-- A hook runs about 1.5 seconds and is three things that differ: the
+- A hook lands by 2 seconds (measured at 3) and is three things that
+  differ: the
   spoken line, the visual, and an on-screen line of 4 to 6 words [G].
 - **Call-outs** that name the person fast: place plus trade label, a
   yes-question, if-then, a true surprising result, or no words [G].
@@ -263,7 +266,8 @@ the points that change a hook.
   change, so the test tells you about the hook [G][Z]. This is the test
   set of the count rule above, not another count.
 - A recognisable moment beats a clever line: name the problem in the
-  viewer's own words [R][Z]. Never open on the logo or a greeting [X].
+  viewer's own words [R][Z]. Never open on the logo [X]; a greeting opens
+  only as point 4 above allows.
 - Seeds for UAE trades are in the [hook bank](hook-starter-bank.md).
 - Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
   https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[R]`

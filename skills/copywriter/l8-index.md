@@ -9,6 +9,9 @@ File list: [library/l8/index.md](library/l8/index.md).
 
 ## Site and owned channels (C3)
 
+Email, push, chatbot, app-store, outdoor and packaging files are advice
+only: we do not sell them.
+
 - [Whole-site copy](library/l8/site-copy.md): home, about, service,
   pricing, contact.
 - [Email craft](library/l8/email-craft.md): subject lines, previews,
@@ -47,7 +50,7 @@ File list: [library/l8/index.md](library/l8/index.md).
 
 [`scripts/store-copy-check.mjs`](scripts/store-copy-check.mjs): store
 field lengths, Apple keyword bytes, repeated app name, short words.
-Run: `node scripts/store-copy-check.mjs apple|play fields.json [name]`.
+Apply by reading: `scripts/store-copy-check.mjs apple|play fields.json [name]`.
 
 ## Which file for which brief
 

@@ -35,8 +35,7 @@ Say each as "first read" and "decision point", never "results".
 - SEO: technical fixes show within weeks; content and authority take
   3 to 6 months to move rankings and often longer in competitive
   sectors [judgment][S24].
-- Email and CRM re-engagement on an existing list: first read inside
-  two weeks; the fastest channel when a list exists [judgment].
+- Email and CRM: not a service we sell; give no timeline for it.
 - Local (Google Business Profile): profile fixes show within weeks;
   review growth is the long lever [judgment].
 

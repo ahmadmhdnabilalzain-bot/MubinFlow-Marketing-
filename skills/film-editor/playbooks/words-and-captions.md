@@ -56,7 +56,7 @@ exists; the platform's safe zone from
 
 10. The digit pass, on every caption file before step 11:
     1. Read the brand sheet's digit family for each language.
-    2. Run `scripts/caption-digits.mjs <file>`. It lists every digit,
+    2. Read `scripts/caption-digits.mjs <file>`. It lists every digit,
        every separator (comma, semicolon, question sign, decimal,
        thousands, percent) and every cue, per file, and exits non-zero
        when one file mixes Arabic-Indic and Western digits or Latin and

@@ -5,7 +5,7 @@
   "costBasis": {
     "footage": { "model": "Happy Wan", "size": "1080p",
       "usdPerSecond": 0.2 },
-    "picture": { "model": "Nano Banana 3", "size": "4K", "usd": 0.133 },
+    "picture": { "model": "Nano Banana 3", "size": "2K", "usd": 0.059 },
     "music": "top option",
     "footageNote": "4pa: the dearer of Muse (0.08 a s, 720p) and Happy Wan"
   },

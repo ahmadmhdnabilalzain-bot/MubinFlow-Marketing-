@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MARKETING_ENVIRONMENTS } from './envs.mjs';
 import { exportGlb } from './glb.mjs';
-import { measure, checkBudget } from './budgets.mjs';
+import { measure, checkBudget, overStart } from './budgets.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -36,12 +36,14 @@ function textureMap(root) {
   return map;
 }
 
-/** Build one item: its glb bytes, measurements and budget problems. */
+/** Build one item: its glb bytes, measurements what is wrong and what is
+ * past the starting figures. */
 export async function buildItem(item) {
   const root = item.build();
   const stats = measure(root);
   const glb = await exportGlb(root, textureMap(root));
-  return { glb, stats, problems: checkBudget(item, stats, glb.length) };
+  return { glb, stats, problems: checkBudget(item, stats),
+    notes: overStart(item, stats, glb.length) };
 }
 
 export function pickItems(ids) {

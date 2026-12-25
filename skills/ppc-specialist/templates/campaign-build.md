@@ -1,8 +1,8 @@
 # Template: campaign-build
 
 Use with the platform playbooks (Google Search, Performance Max, Meta,
-and the others). One build sheet per platform. A person must be able to
-upload it without asking a question. Fill every field: a value, or "Not
+and the others). One build sheet per platform. It must be complete
+enough to upload without asking a question. Fill every field: a value, or "Not
 known:" and how it will be found, or "Not applicable:" and why. A
 repeated item (campaign, ad group, ad, extension) gets every field on
 every item. The structure is the fenced block.

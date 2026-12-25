@@ -12,7 +12,7 @@ describe("a verified payment on a logo order (LEDGER 4qx)", () => {
     expect(kinds).toEqual(["intake", "brief-confirmed", "paid"]);
     expect(await ev.orders("cafe")).toEqual(["L1"]);
     expect(logoState(await ev.list("cafe", "L1"), "2026-12-20T06:00:00Z")
-      .step).toBe("routes");
+      .step).toBe("brief");
   });
   it("marks nothing paid before a payment is recorded", async () => {
     const ev = logoEventsOver(memoryRecords());

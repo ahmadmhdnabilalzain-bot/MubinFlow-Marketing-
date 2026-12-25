@@ -8,6 +8,12 @@ each were viewed by us: no model call, no paid tool, nothing generated.
 Audio tracks exist but were not heard. Timings are about one frame per
 1.1 to 1.3 s. No mark: one viewer, a maker's own best clips.
 
+Record only. These are a maker's showcase, and a "Copy" line is not an order:
+films are made with Muse Video 2 or Happy Wan, pictures with Nano Banana 3,
+Flux 3.1 or Muse Image 2; no words are generated in them (code lays the
+lettering), nothing is made in 4K, and no artist, brand or real face is
+copied.
+
 The page says Gemini Omni Flash covers video editing, text to video,
 image to video and reference to video, and that edits build on the one
 before in one coherent scene. Those are the maker's claims.

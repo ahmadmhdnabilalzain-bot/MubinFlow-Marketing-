@@ -105,7 +105,8 @@ in [Search Console set-up](setup-search-console.md); in short:
 - Use a URL-prefix property (HTML tag, HTML file, GA4 or Tag Manager)
   only when the registrar login is unreachable; it misses other
   subdomains.
-- Add the agency as Full user and keep ownership with the client. The
+- Keep ownership with the client; the agency is added as Full user
+  only where there is no Connect button yet (4gm). The
   verification token must stay in place for good: removing it drops
   verification [S37800].
 - Two owners, not one: if every verified owner loses access, every

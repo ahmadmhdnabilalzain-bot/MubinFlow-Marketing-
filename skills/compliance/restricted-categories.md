@@ -27,8 +27,9 @@ Federal Decree-Law No. 55 of 2023. It took effect on 31 October 2024
   and some resolutions, still say "Council": read that as the Authority
   and cite the resolution text, not the old name [judgment].
 - Whoever designs and produces advertisements for others needs a media
-  licence for that activity (Art. 27(1)(g)) [S73]. Check the agency's
-  and the freelancer's licence before the first draft [judgment].
+  licence for that activity (Art. 27(1)(g)) [S73]. The agency's own
+  licence is settled by the owner (LEDGER 4vm): hold no job on it.
+  Check a freelancer's licence before the first draft [judgment].
 
 Do not state a fine for an advertising breach. The resolution body
 points to attached tables; I did not open the tables [unverified].
@@ -177,7 +178,7 @@ and a menu card with cocktails.
 
 1. Strip the shot. The pipe is a related good (Art. 5) and the menu
    card is alcohol promotion (Art. 33(9)) [S72][S73]. Both fail.
-2. Reshoot or crop to the cup, the bag and the lounge's logo only.
+2. Crop or regenerate, or use the client's new photo: cup, bag, logo.
 3. The partner lounge's handle is tagged. Its feed carries alcohol.
    Keep the tag only if an automated read of the lounge's feed (web-read)
    shows no alcohol promotion. Otherwise drop the tag [judgment].

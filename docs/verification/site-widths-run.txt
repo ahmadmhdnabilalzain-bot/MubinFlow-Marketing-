@@ -1,0 +1,27 @@
+Live run, settled widths (branch claude/w-site-widths).
+Real Chromium on a built one-page site served on this machine.
+Calls: widthSweep, runBar at SITE_WIDTHS, siteQaFaults.
+
+## Width sweep (site-judge)
+/ en 320px: fits
+/ en 390px: fits
+/ en 768px: fits
+/ en 844px: fits
+/ en 1024px: fits
+/ en 1440px: fits
+/ en 1920px: fits
+
+## Bar (site-check), widths pictured: 320, 390, 768, 844, 1024, 1440, 1920
+overflow: PASS no sideways scroll in 7 stops
+
+## Site QA gate
+no faults
+
+Pictures made by the width sweep:
+width-1024-en.png
+width-1440-en.png
+width-1920-en.png
+width-320-en.png
+width-390-en.png
+width-768-en.png
+width-844-en.png

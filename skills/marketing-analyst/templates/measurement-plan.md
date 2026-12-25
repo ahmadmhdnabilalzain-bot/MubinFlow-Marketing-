@@ -81,7 +81,8 @@ event names, UTM values and tolerances live in the shared
   the sector needs it (agent id or named role), or "Not applicable:".
 
 ## Reporting rhythm
-- Weekly and monthly reports, alert rules, recipients (agent ids).
+- Internal weekly read, client report (content: 48 hours after each
+  period; ads: monthly), alert rules, recipients (agent ids).
 
 ## Build list
 | Task | Owner | Due (YYYY-MM-DD) | Verified by | How verified |
@@ -96,10 +97,9 @@ event names, UTM values and tolerances live in the shared
 | `web-developer` | <build and test the events> | <YYYY-MM-DD> |
 | `ppc-specialist` | <use the UTM rules and conversions> | <YYYY-MM-DD> |
 | `seo-specialist` | <use the UTM rules and events> | <YYYY-MM-DD> |
-| `crm-email-specialist` | <use the events and UTM rules> | <YYYY-MM-DD> |
+| `cro-specialist` | <events, UTM rules, test metrics> | <YYYY-MM-DD> |
 | `marketing-strategist` | <check the KPI map> | <YYYY-MM-DD> |
 | `performance-lead` | <use targets and rhythm> | <YYYY-MM-DD> |
-| `cro-specialist` | <use the events for test metrics> | <YYYY-MM-DD> |
 | `social-media-manager` | <use the UTM rules and events> | <YYYY-MM-DD> |
 ```
 

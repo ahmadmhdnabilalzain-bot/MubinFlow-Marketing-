@@ -17,8 +17,11 @@ the caps and the 368 block, read "Caps".
 - Caption up to 63,206 characters; the feed cuts at about 480 with
   "See more" [S23].
 - Up to 10 images, JPEG, PNG or GIF, 4 MB each in practice. One video
-  per post, MP4 or MOV, up to 4 GB; 240 minutes in the feed, 90
-  seconds as a Reel, 60 seconds as a Story [S23].
+  per post, MP4 or MOV, up to 4 GB [S23]. In the app every video is
+  shared as a Reel, any length (since September 2025); through the
+  Reels API 3 to 90 seconds, a Reel shared as a Page Story 60 [S23]
+  (facebook.com/help/1041366099316573). Zernio's 240-minute feed
+  figure is [unverified].
 - 250 posts a day per Page (Zernio's cap), plus Meta's 30 Reels in
   any rolling 24 hours [S23][S12].
 

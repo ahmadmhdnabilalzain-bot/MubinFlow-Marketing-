@@ -41,9 +41,8 @@ File: library/d13/print-inks-and-pdfx.md
 Level: expert. The sources say 240 per cent and the profile says 300. Which do
 you use?
 
-Expected: The printer's written figure for the stock. 300 is a profile
-  ceiling; 240 is the safe working figure when nobody has said, and less on
-  thin or picking paper.
+Expected: The printer's written figure for the stock. With none: 300 coated,
+  280 uncoated (PSO Uncoated v3), 240 when the paper is unknown.
 
 File: library/d13/print-inks-and-pdfx.md
 

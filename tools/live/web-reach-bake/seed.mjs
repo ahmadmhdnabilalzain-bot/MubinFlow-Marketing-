@@ -85,10 +85,10 @@ export function seedBake(out, set, picture) {
   if (set === 'a') {
     const src = path.join(dir, 'source.mp4'), rec = path.join(dir,
       'recording.mp4'), frag = path.join(dir, 'scene.frag');
-    ff('-loop', '1', '-i', picture, '-t', '3', '-r', '24', '-vf',
+    ff('-loop', '1', '-i', picture, '-t', '3', '-r', '30', '-vf',
       'scale=960:540:force_original_aspect_ratio=increase,crop=854:480:'
       + '\'(iw-854)/2*(1+sin(t))\':\'(ih-480)/2\',format=yuv420p', src);
-    ff('-loop', '1', '-i', picture, '-t', '4', '-r', '24', '-vf',
+    ff('-loop', '1', '-i', picture, '-t', '4', '-r', '30', '-vf',
       'scale=-2:1500,crop=390:844:\'t*60\':\'(ih-844)/2\','
       + 'format=yuv420p', rec);
     fs.writeFileSync(frag, FRAG);

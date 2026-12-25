@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const Language = z.enum(["ar", "en"]);
+/** The two-letter code of the language spoken (the client's choice). */
+export const Language = z.string().regex(/^[a-z]{2}$/);
 export type Language = z.infer<typeof Language>;
 
 const Seconds = z.number().finite().nonnegative();

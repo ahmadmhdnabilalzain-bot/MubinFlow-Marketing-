@@ -53,7 +53,7 @@ async function referenceLinks(env: MarketingToolEnv): Promise<string[]> {
 }
 
 /** The client's own site and the links it gave at intake. */
-async function clientGiven(env: MarketingToolEnv):
+export async function marketingClientGiven(env: MarketingToolEnv):
   Promise<{ website: string | null; links: string[] }> {
   const { run, ports } = env;
   const t = await ports.store.get(run.client, "intake", run.client);
@@ -70,7 +70,7 @@ export async function marketingWebWhy(env: MarketingToolEnv,
   if (await marketingIsOwnPreview(env, url)) {
     return "the agent's own preview";
   }
-  const g = await clientGiven(env);
+  const g = await marketingClientGiven(env);
   if (marketingSiteOwn(url, g.website, g.links)) return "the client's own";
   if (marketingSiteIsSocial(url)) return null;
   for (const r of await signedRivals(env)) {
@@ -88,6 +88,6 @@ export async function marketingWebWhy(env: MarketingToolEnv,
  * intake address), not only a link it gave. */
 export async function marketingWebOwnSite(env: MarketingToolEnv,
   url: string): Promise<boolean> {
-  const g = await clientGiven(env);
+  const g = await marketingClientGiven(env);
   return marketingSiteOwn(url, g.website, []);
 }

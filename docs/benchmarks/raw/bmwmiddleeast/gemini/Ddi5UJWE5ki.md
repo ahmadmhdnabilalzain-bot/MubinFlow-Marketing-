@@ -112,7 +112,7 @@ Starts moderate (~5 cuts in first 10s), accelerating to fast (~10-12 cuts per
 ## ending_and_cta
 
 Cross-dissolves to the BMW logo, 'THE ULTIMATE DRIVING MACHINE.', phone number
-'1-800-334-4BMW', and 1996 USA Olympic Team logos.
+'[phone]', and 1996 USA Olympic Team logos.
 
 ## ai_generation_notes
 

@@ -87,7 +87,8 @@ the Creative Director, when it:
 
 - promises a result, a guarantee, a financial outcome, a health or safety
   effect, or legal compliance, or sits in a regulated sector;
-- compares with a named competitor, quotes a person, or uses a testimonial;
+- compares with a rival (we never name one), quotes a person, or uses a
+  testimonial;
 - rests on one person's say-so, or on two primary records that disagree;
 - is a prediction in the client's voice;
 - the client insists on without proof (log it as "client instructs").
@@ -127,7 +128,7 @@ date read before acting.
 Each log row has a type and a check date. A short `node` script compares
 the age of each row with a maximum age by type and prints those to
 re-check. Maximum ages used, as working figures `[judgment]`: price 1
-day, rule 30 days, capability 30 days, figure 90 days, name 180 days.
+day, rule 7 days, capability 30 days, figure 90 days, name 180 days.
 Run today on four invented rows it printed: the price checked two days
 ago RE-CHECK (age 2 over 1), the rule checked 42 days ago RE-CHECK, the
 figure at 74 days ok, the name at 104 days ok. Rule: any RE-CHECK row

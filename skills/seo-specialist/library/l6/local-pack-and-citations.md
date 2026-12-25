@@ -2,9 +2,10 @@
 
 Trigger: a client with a place or a service area wants more calls and
 visits from local search; or a rival holds the pack.
-Inputs: profile access, Search Console, the client's NAP sheet, the
-list of services and areas. Outputs: a local brief with a pack table,
-a citation table, a review plan and a 90-day change set.
+Inputs: the public profile, a Search Console export if sent, the
+client's NAP sheet, the list of services and areas. Outputs: a local
+brief with a pack table, a citation table, a review plan and a 90-day
+change set.
 
 Verified: 2026-12-14.
 

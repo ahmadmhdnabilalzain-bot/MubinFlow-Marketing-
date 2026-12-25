@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when something must stay attached to a moving feature, a shaky
 shot must be steadied, a thing must be removed from a shot, or a
 camera artefact must be repaired. Hand work (difficult tracks,
@@ -13,6 +17,9 @@ steady, a thing to remove from a shot, or a camera artefact to repair.
 
 Not for: hand work such as difficult tracks or cloning through a moving
 camera; the agent specifies, checks, and cuts or re-shoots instead.
+
+**No shoot is sold.** "Reshoot" here means asking the client for a new
+take of their own footage, or generating the shot.
 
 ## Choose the tracker
 

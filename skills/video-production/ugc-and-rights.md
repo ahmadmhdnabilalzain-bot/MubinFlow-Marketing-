@@ -1,5 +1,7 @@
 # Creator-made and customer-made content
 
+Advice only: UGC is not sold until talent signs up.
+
 Read when briefing a creator, commissioning user-style content or
 reusing a customer's video or photo.
 
@@ -39,8 +41,9 @@ the creator can start without a call.
    whether raw files are included. Done when each right is yes or no.
 4. **Edits and re-use.** Only the client's editor may cut, crop,
    caption or re-voice a creator's or freelancer's footage, and only
-   within the usage rights agreed; no change of meaning, no new
-   voice or AI likeness of the creator without written consent. The
+   within the usage rights agreed; no change of meaning, no clone of the
+   creator's voice, and no AI likeness without written
+  consent. The
    brief carries the line: "The client may edit this footage for the
    agreed uses; the creator consents to those edits." [judgment]
 5. **Client approval before posting.** The client approves the draft in
@@ -70,7 +73,7 @@ writing; the
   or waived, according to law-firm commentary; the maker keeps the
   right to be credited and against distortion even after a licence.
   Confirm with counsel. [unverified]
-- Music, fonts, stock clips and logos inside the video carry their
+- Music, fonts and logos inside the video carry their
   own rights; the creator's warranty must cover them.
 
 ## Decision points
@@ -105,5 +108,5 @@ Deepened 2026-12-14. Guidance for marketers, not legal advice.
   reposting from a comment.
 - A testimonial: only what the creator experienced; not scripted
   claims.
-- Near alternative: a staged, paid shoot with actors, when
-  the client needs control over every line.
+- Near alternative: a generated scene (ai-video.md), or a staged shoot
+  the client runs, when they need control over every line.

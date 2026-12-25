@@ -5,8 +5,8 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## gfx-badge
 
-Use for: A circle, burst, ribbon or tag with a price or percentage that pops
-into place beside the product and then holds still.
+Use for: A circle with a price or percentage that pops into place beside the
+product and then holds still.
 Never for: A figure that is not true or not allowed in the market (prices and
 discounts need sign-off); a price that changes while it is read; an idle
 wobble.
@@ -14,16 +14,15 @@ Languages: en and ar.
 
 Properties:
 
-- `shape` (one of circle | burst | ribbon | tag, default "circle"): circle,
-  burst, ribbon or tag.
+- `shape` (one of circle, default "circle"): The plate behind the lettering: a
+  circle.
 - `figure` (text {text, lang}, required): The price or percentage; static once
   in.
 - `caption` (text {text, lang}, optional): A small word under it: off, new.
 - `x` (number, 0 to 1, default 0.5): Centre across the safe zone, 0 to 1.
 - `y` (number, 0 to 1, default 0.5): Centre down the safe zone, 0 to 1.
-- `size` (number, 160 to 560, default 340): Width of a circle or burst, px at
-  1080 wide.
-- `points` (whole number, 12 to 24, default 16): Points of a burst, 12 to 24.
+- `size` (number, 160 to 560, default 340): Width of the circle, px at 1080
+  wide.
 - `rotation` (number, -12 to 12, default 0): Degrees, -12 to 12.
 - `fill` (colour #rrggbb, default "#d92b3a"): Badge colour.
 - `color` (colour #rrggbb, default "#ffffff"): Text colour.
@@ -46,7 +45,7 @@ Worked example (frames 0 to 89):
   "from": 0,
   "to": 89,
   "props": {
-    "shape": "burst",
+    "shape": "circle",
     "figure": {
       "text": "30%",
       "lang": "en"

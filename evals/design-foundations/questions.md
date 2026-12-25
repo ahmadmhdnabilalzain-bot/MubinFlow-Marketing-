@@ -40,7 +40,7 @@ File: `type/measure-leading-tracking.md`
 ### Q6
 State body leading for Latin and for Arabic.
 Expected answer: Latin 120 to 145 per cent (1.5 default, 1.6 from 18 px).
-Arabic about 0.2 more: 1.7 to 1.9.
+Arabic screen body text 1.6 to 1.8.
 File: `type/measure-leading-tracking.md`
 
 ### Q7
@@ -250,9 +250,8 @@ File: `experience/heuristics.md`
 
 ### Q40 (expert)
 Which findings does check-scale.mjs treat as errors, and which as warnings?
-Expected answer: Errors: text under 12 px, inputs under 16 px, targets under 24
-px, Arabic tracking, removed focus. Warnings: off-scale type and space, targets
-under 44.
+Expected answer: Errors: text under 12 px, inputs under 16 px, targets under 44
+px, Arabic tracking, removed focus. Warnings: off-scale type and space.
 File: `SKILL.md`
 
 ### Q41 (expert)

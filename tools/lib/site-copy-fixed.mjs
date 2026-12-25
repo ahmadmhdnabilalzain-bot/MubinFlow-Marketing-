@@ -3,20 +3,25 @@
 // word, the home actions in the first screen's own words, the privacy
 // subject as the legal text quotes it, a claims row for each feature,
 // one tanwin form and the two language names on the switch.
-import { isClientApp } from './site-cta.mjs';
+import { actionsOn, isClientApp } from './site-cta.mjs';
 import { footerOf, lineOf } from './site-filed.mjs';
 import { quotedPrivacy } from './site-legal-subjects.mjs';
 import { withClaims } from './site-claims.mjs';
 import { LEGAL } from './site-facts.mjs';
+import { chosenOf } from './scope-languages.mjs';
 
 export const SWITCH = { ar: 'العربية', en: 'English' };
 
-/** The home page's buttons read as the first screen's, word for word. */
-function homeActions(pages, screen) {
+/** The home page's buttons read as the first screen's, word for word:
+ * each takes its own product's, for the two lists are in different
+ * orders. */
+export function homeActions(f, pages, screen) {
   if (!screen) return pages;
+  const own = actionsOn('home', f).map((p) => screen.actions
+    .find((a) => a.product === p.name));
   return pages.map((p) => (p.path !== '/' ? p : { ...p,
-    callsToAction: p.callsToAction.map((c, i) => (screen.actions[i]
-      ? { ...c, label: screen.actions[i].label } : c)) }));
+    callsToAction: p.callsToAction.map((c, i) => (own[i]
+      ? { ...c, label: own[i].label } : c)) }));
 }
 
 const isApp = (c) => isClientApp(c.destination);
@@ -38,21 +43,30 @@ function oneLabel(pages) {
 const under = (text, lines) => `${text.split(/^-{3,}$/m)[0].trimEnd()}`
   + `\n\n---\n${lines.join('\n')}`;
 
+const withFooter = (text, foot) => Object.fromEntries(
+  Object.entries(text).map(([code, t]) =>
+    [code, { ...t, body: under(t.body, foot[code]) }]));
+
 function filedFooter(f, pages) {
   const foot = footerOf(f);
   if (!foot) return pages;
   return pages.map((p) => (p.path !== '/' ? p : { ...p,
-    english: under(p.english, foot.en), arabic: under(p.arabic, foot.ar) }));
+    text: withFooter(p.text, foot) }));
 }
+
+const filedLine = (f, p) => {
+  const filed = lineOf(f, p.product);
+  return filed ? chosenOf(f, filed) : p.line;
+};
 
 const filedLines = (f, home) => home && { home: { ...home,
   products: home.products.map((p) =>
-    ({ ...p, line: lineOf(f, p.product) ?? p.line })) } };
+    ({ ...p, line: filedLine(f, p) })) } };
 
 function legalSubject(f, form) {
   const said = quotedPrivacy(f);
   return form && { contactForm: { ...form,
-    privacy: { ...form.privacy, ...said } } };
+    privacy: chosenOf(f, { ...form.privacy, ...said }) } };
 }
 
 /** The fathatan is written before its alif, one way everywhere; a legal
@@ -69,9 +83,9 @@ function oneTanwin(value) {
 }
 
 export function withFixed(f, body) {
-  const pages = filedFooter(f, oneLabel(homeActions(body.pages,
+  const pages = filedFooter(f, oneLabel(homeActions(f, body.pages,
     body.firstScreen)));
   return oneTanwin(withClaims(f, { ...body, pages,
     ...filedLines(f, body.home), ...legalSubject(f, body.contactForm),
-    languageSwitch: SWITCH }));
+    languageSwitch: chosenOf(f, SWITCH) }));
 }

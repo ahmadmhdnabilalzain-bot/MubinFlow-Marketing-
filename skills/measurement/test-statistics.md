@@ -23,14 +23,14 @@ split data: [reading test data](reading-test-data.md).
 
 ## Map
 
-- Lines 34-52: plain-words vocabulary.
-- Lines 53-110: how big a test must be.
-- Lines 111-150: how to judge a result.
-- Lines 151-174: peeking and stopping rules.
-- Lines 175-205: many metrics or variants.
-- Lines 206-232: broken split (SRM).
-- Lines 233-252: other traps.
-- Lines 253-259: decision template.
+- Lines 35-53: plain-words vocabulary.
+- Lines 54-112: how big a test must be.
+- Lines 113-152: how to judge a result.
+- Lines 153-176: peeking and stopping rules.
+- Lines 177-211: many metrics or variants.
+- Lines 212-241: broken split (SRM).
+- Lines 242-276: other traps.
+- Lines 277-287: decision template.
 
 ## Vocabulary a client can follow
 

@@ -1,0 +1,76 @@
+{
+  "note": [
+    "Fixed selling prices, plain AED, no VAT (4io). Engine mirrors it.",
+    "Scheduling is inside the content packages (4ul); the ads management",
+    "service has no price yet. A row marked held waits for its measured",
+    "cost (4ro): dry runs may use it, a live order never."
+  ],
+  "currency": "AED",
+  "vat": "none",
+  "items": [
+    {
+      "id": "social-package-1",
+      "name": "Social media package 1",
+      "price": 5000,
+      "per": "package",
+      "ledger": [
+        "4hj"
+      ]
+    },
+    {
+      "id": "social-package-2",
+      "name": "Social media package 2",
+      "price": 8000,
+      "per": "package",
+      "ledger": [
+        "4hj"
+      ]
+    },
+    {
+      "id": "seo-geo",
+      "held": true,
+      "name": "SEO, GEO, AEO, AIO and SXO",
+      "price": 1500,
+      "per": "package",
+      "ledger": [
+        "4ho",
+        "4ip"
+      ]
+    },
+    {
+      "id": "logo-identity",
+      "held": true,
+      "name": "Logo and full identity",
+      "price": 1500,
+      "per": "once",
+      "ledger": [
+        "4ho"
+      ]
+    },
+    {
+      "id": "website",
+      "held": true,
+      "name": "Website",
+      "price": 2000,
+      "per": "once",
+      "ledger": [
+        "4ho"
+      ]
+    },
+    {
+      "id": "extra-card-name",
+      "held": true,
+      "name": "Extra business card name",
+      "price": 10,
+      "per": "name",
+      "ledger": [
+        "4hz"
+      ]
+    }
+  ],
+  "notOffered": [
+    "email-marketing",
+    "whatsapp-marketing"
+  ],
+  "talentMultiplier": 1.2
+}

@@ -35,8 +35,9 @@ data graphics are in `data-charts.md`.
 
 - Rule: one idea per slide; the title states the point as a short
   sentence (an action title), not a topic; the body proves it.
-- Start: title at 36 to 44 pt, body at 24 pt and up, nothing under 18 pt
-  in a room deck [judgment]; a reading deck sent as PDF can go to 14 pt.
+- Start: title at 36 to 44 pt, body at 28 pt and up in a room deck (24
+  pt in a screen or PDF deck), nothing under 18 pt
+  [judgment].
 - Maximum: one title, one picture or chart, at most three short
   statements (or six words per bullet) [judgment].
 - Charts: label directly, remove gridlines, one colour for the focus
@@ -70,15 +71,15 @@ data graphics are in `data-charts.md`.
 ## Choosing
 
 - Boardroom decision deck: dense, sent in advance, read as a
-  document at 12 to 14 pt. Not a stage deck.
+  document at 24 pt body. Not a stage deck.
 - Stage or event deck: large type, few words, pictures; the
   speaker talks. Not a reading deck.
 - Client proposal sent by email: a PDF with a clean cover, summary
   slide and prices; fonts embedded.
 - Training: step-by-step, screenshots with callouts (`callouts-
   comparisons.md`).
-- Venue unknown: export a PDF and bring the original; embed fonts or
-  outline; test on the venue's computer or a clean machine.
+- Venue unknown: send a PDF and the original; embed fonts or outline;
+  ask the client to test on the venue's computer.
 
 ## Checks
 

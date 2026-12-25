@@ -11,9 +11,9 @@ import { productsIn } from './one-product.mjs';
 import { ownBrand, ownDesktop, ownScreens } from './social-own-brand.mjs';
 import { fullName, pageFacts, setOf } from './social-own-products.mjs';
 import { DOSSIER } from './client-dossier.mjs';
+import { ownSite } from './own-site.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const SOURCE = 'jobs/mubinflow-ae-site';
 const PRODUCT = 'Insurance Brokers';
 export const OWN = { client: 'mubinflow-social-1',
   order: 'mubinflow-social-1', product: PRODUCT,
@@ -38,6 +38,7 @@ export function brandFrom(name, colours) {
 /** The signed brief and order of our site; refused when either is not
  * ours or not signed off. */
 function signedSource() {
+  const SOURCE = ownSite();
   const order = read(`${SOURCE}/order.json`);
   const doc = read(`${SOURCE}/docs/client-brief.json`);
   if (order.ownSite !== true) {
@@ -49,21 +50,34 @@ function signedSource() {
   return { order, body: doc.body };
 }
 
+// A product as the snapshot writes it: "Name (what; more)". An older
+// brief put a mark, "live;", before the words (5bk took it out).
+const ENTRY = '\\((?:live; )?([^;)]+)';
+
 /** What our product does, in the signed brief's own words. */
 function offerOf(body) {
-  const said = new RegExp(`${OWN.business} \\(live; ([^;)]+)`)
+  const said = new RegExp(`${OWN.business} ${ENTRY}`)
     .exec(body.snapshot?.business ?? '')?.[1];
   if (!said) throw new Error('the signed brief does not say our offer');
-  return { offer: `${OWN.business} ${said}` };
+  return { offer: `${OWN.business}: ${said}`.replace(': covers', ' covers') };
 }
 
 const BRIEF = 'signed client brief: jobs/mubinflow-ae-site';
+const WHOLE = /each product is a complete system for one sector[^.(]*/;
 
-// what each product covers, in the signed brief's own words
-function covers(said) {
-  return [...said.matchAll(/(MubinFlow - [A-Z][A-Za-z ]+?) \(live; ([^;)]+)/g)]
-    .map(([, name, what]) => ({ say: `${name} ${what}`,
-      source: `${BRIEF}, snapshot.business` }));
+// what each product covers, in the signed brief's own words: its own
+// entry, and what the brief says of every product
+function covers(body) {
+  const named = new RegExp(`(MubinFlow - [A-Z][A-Za-z ]+?) ${ENTRY}`, 'g');
+  const all = WHOLE.exec(body.offerAndSalesProcess
+    ?.competitivePosition ?? '')?.[0].trim();
+  return [...(body.snapshot?.business ?? '').matchAll(named)]
+    .flatMap(([, name, what]) => [
+      { say: `${name}: ${what}`.replace(': covers', ' covers'),
+        source: `${BRIEF}, snapshot.business` },
+      ...(what.startsWith('covers') || !all ? [] : [{
+        say: `${name}: ${all}`,
+        source: `${BRIEF}, offerAndSalesProcess.competitivePosition` }])]);
 }
 
 // a promise of one product is not said of the other
@@ -77,8 +91,8 @@ export function ownFacts(facts, body, languages) {
     audience: [{ say: audience, source: `${BRIEF}, products` }],
     pain: (facts.pain ?? []).map((p) => ({ ...p,
       say: p.say.replace(MARKETING_ONLY, '') })),
-    offers: covers(body.snapshot?.business ?? '')
-      .filter((o) => o.say.startsWith(`${OWN.business} `)),
+    offers: covers(body)
+      .filter((o) => o.say.startsWith(OWN.business)),
     proof: [...pageFacts(OWN.product),
       ...ownScreens(OWN.product, languages).map((s) => ({
         say: 'A real screen of the '
@@ -105,7 +119,7 @@ export function oneProduct(read, name = OWN.business) {
  * it: the file the signed website order names, under this order's client
  * id. What a comment teaches is written back to that one file. */
 export function ownProfile(records, file) {
-  const named = read(`${SOURCE}/order.json`).profile;
+  const named = read(`${ownSite()}/order.json`).profile;
   const at = path.resolve(root, file ?? named.file);
   const held = () => JSON.parse(fs.readFileSync(at, 'utf8'));
   return {

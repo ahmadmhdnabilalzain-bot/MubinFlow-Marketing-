@@ -5,7 +5,7 @@ Verified: 2026-12-11
 ## Trigger
 
 Before the final prompts of a client's social or ad piece are written
-(for a new social client, before the quote). No generation is
+(for a new social client, after payment and intake). No generation is
 speculative: each shot has a reason found in what the client's and
 rivals' posts did.
 

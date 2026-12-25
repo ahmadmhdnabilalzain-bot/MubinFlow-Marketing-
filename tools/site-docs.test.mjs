@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { copyFaults } from './lib/site-copy-gates.mjs';
+import { copyFaults, copyWordHits }
+  from './lib/site-copy-gates.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { measurementPlan } from './lib/site-plan-doc.mjs';
 import { arabicSheet } from './lib/site-sheet-doc.mjs';
@@ -55,14 +56,17 @@ test('no baseline or target is invented in the plan', async () => {
   assert.ok(body.baselineAudit.baseline[0].value.notKnown);
 });
 
-test('the copy gates refuse what must not be said', async () => {
+test('the copy gates refuse exact facts; words are noted (5br)', async () => {
   for (const [text, fault] of [['Only AED 99 a month', /price/i],
-    ['Our ERP for bakeries', /CRM or ERP/i],
-    ['Demo Later is coming soon', /coming soon/i],
-    ['ISO certified and compliant', /compliance|certification/i],
     ['Loved by 500 shops', /figure/i]]) {
     const out = copyFaults({ english: text }, FACTS);
     assert.match(out.map((f) => f.fault).join(' '), fault, text);
+  }
+  for (const [text, why] of [['Our ERP for bakeries', /CRM or ERP/],
+    ['More is coming soon', /later product/],
+    ['ISO certified and compliant', /compliance claim/]]) {
+    assert.deepEqual(copyFaults({ english: text }, FACTS), [], text);
+    assert.match(copyWordHits(text).map((h) => h.why).join(), why, text);
   }
   assert.deepEqual(copyFaults({ english: 'Smart orders for bakeries.' },
     FACTS), []);

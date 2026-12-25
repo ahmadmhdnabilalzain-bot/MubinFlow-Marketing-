@@ -1,9 +1,8 @@
 # Statistics depth and customer analytics: index (unit G7)
 
-Read this file to find the right method. Each entry says when to read
-it. Older files stay in [SKILL.md](../../SKILL.md). The brief names this
-file `g7-index`; the pack check requires the name `index.md` here.
-All figures from own runs are invented and dated 2026-12-13.
+Read this file to find the right method. Each entry says when to read it. Older
+files stay in [SKILL.md](../../SKILL.md). All figures from own runs are invented
+and dated 2026-12-13.
 
 ## Statistics core
 

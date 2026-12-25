@@ -1,12 +1,16 @@
 // The mask role, the host's ceilings, the ElevenLabs tools and the
 // cut-out through the router's checks. Stand-ins only: no live call.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { elevenTools, matteTools, readCeilings } from "../src";
 import { readReferences } from "../src/refs";
 import {
   audio, CLIENT, enc, falQueue, json, MP3, PNG, request, rig, scripted,
   sheet,
 } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const png = (w: number, h: number, colour = 6) => {
   const b = new Uint8Array(33);

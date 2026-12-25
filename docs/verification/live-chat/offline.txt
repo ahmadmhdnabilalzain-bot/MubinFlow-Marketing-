@@ -1,0 +1,6 @@
+[28s] server KILLED
+[29s] the screen says it after 97 ms
+[46s] server up
+[46s] the restart signed the client out; signing in again
+[56s] sent by itself, with no press of send
+[56s] answered; still typed: half typed while offline

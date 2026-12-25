@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10 (engine note read the same day).
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read for: brand films, testimonials, interviews and event films shot
 on a camera. Example client: Daleel Home Care, a 60-technician
 maintenance firm; a 90-second testimonial of an annual-contract
@@ -20,7 +23,7 @@ licence record.
 ## Engine today
 
 - Supported: trimmed clips, reframes (one 4K source into wide, medium
-  and close crops), eight joins, a global grade per clip and film,
+  and close crops), nine joins, a global grade per clip and film,
   picture and film layers (titles, lower thirds, logo), sound strips
   with fades and ducking, export from a delivery profile.
 - Not yet: stabilising and denoising, a grade inside a mask, skin

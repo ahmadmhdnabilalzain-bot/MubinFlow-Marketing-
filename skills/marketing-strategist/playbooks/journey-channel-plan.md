@@ -40,7 +40,8 @@ positioning, baseline funnel, channel audit, budget, capacity.
 6. **Split the budget.** Start from the
    [playbook shape](../frameworks/playbook-shapes.md) default, then
    adjust. Typical start for a small account: 60 to 80% to demand
-   capture, 15 to 30% to reach, 5 to 10% to test. Done when the split
+   capture, 15 to 30% to reach, 10 to 15% to test
+   (a new budget up to 20%). Done when the split
    sums to the budget and shows the monthly pacing. [judgment]
 6b. **Borrowed ratio check.** A split borrowed from a study (60:40,
    a share for reach) is a benchmark, not a pack fact. Before it sets
@@ -61,9 +62,9 @@ positioning, baseline funnel, channel audit, budget, capacity.
    KPI each, with floor, target and stretch from the tree. Done when
    each channel's first test is named.
 8. **Write the plan table** (channel, job, segment, message, KPI, budget,
-   owner) and hand to the Performance Lead for review
-   ([team briefing](team-briefing.md)). Done when the Performance Lead
-   has answered in writing.
+   owner) and brief the Performance Lead in the hand-off
+   ([team briefing](team-briefing.md)). Done when their row names the
+   sections and a date.
 
 ## Decision points
 

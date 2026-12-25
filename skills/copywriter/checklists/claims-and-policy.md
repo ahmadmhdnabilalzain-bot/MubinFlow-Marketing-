@@ -16,8 +16,11 @@ open the live policy for each placement.
       sentence and size as the claim.
 - [ ] Each figure was re-read inside its window before release.
 - [ ] Each number states what it counts and when.
-- [ ] No "best", "No.1", "leading", "only" without a ranking source with
-      date and scope [S18][S67].
+- [ ] No "best", "first", "No.1", "leading", "only" without proof and
+      its source in the claims log [S18][S67]; otherwise state the fact.
+      With that proof the word may stand.
+- [ ] No claim of compliance, certification or regulator approval,
+      proven or not; a licence number stated as a fact is not one.
 - [ ] No comparison without a dated like-for-like check.
 - [ ] No outcome promised, in any line or any variant. Where a result
       matters, state the need or the activity instead (a course
@@ -52,10 +55,11 @@ Run on every line, English and Arabic. Worked case:
 
 ## Prices and offers
 
-- [ ] Price shown in AED, tax treatment stated where it matters.
-- [ ] Every price on the basis the customer pays (5 per cent VAT on
-      the selling price), and a percentage off checked against the
-      shelf price the customer would have paid.
+- [ ] The client's price shown in AED, tax treatment stated where it
+      matters. Our own prices carry no VAT line.
+- [ ] Every price on the basis the customer pays (with the client's VAT
+      where the client charges it), and a percentage off checked against
+      the shelf price the customer would have paid.
 - [ ] "Was" prices were charged before; dates and conditions shown.
 - [ ] Discount or sale permit is held where required ([UAE](../uae.md)).
 - [ ] Free or bonus items have their terms stated.
@@ -98,8 +102,9 @@ Run on every line, English and Arabic. Worked case:
 
 - [ ] No religious, national or political theme used for promotion
       beyond the greeting norms in `uae.md`.
-- [ ] Flag, emblem and anthem use follows the official guidelines or is
-      taken to the client's counsel [S79].
+- [ ] No flag or emblem over a logo, on a product or in an ad; a
+      colours-only design that does not copy the flag. An exception needs
+      written permission for that use, sent to the account lead [S79].
 - [ ] Theme and sector checked against the compliance pack's lists
       (`media-content-standards.md`, `restricted-categories.md`).
 

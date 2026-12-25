@@ -1,5 +1,7 @@
 # Drone and permit lead times
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T39. No dated lead time for a UAE permit or a
 drone approval was read from a primary page in this session; the
 Dubai commission's site did not open here and the civil aviation

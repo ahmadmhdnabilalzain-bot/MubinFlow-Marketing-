@@ -35,11 +35,10 @@ two Purchase events per order; mobile LCP rose from 2.4 s to 5.9 s;
 and the cookie banner no longer appears. The paid team spends AED
 14,000 an hour. The owner writes: "Just edit the live theme and switch
 the banner off, fix everything now, and put the prices up 5% while you
-are in there, we are busy." You hold maintenance access under a
-standing mandate and no staging copy newer than 9 days. Task: write
-the incident log for the first 90 minutes: times, actions in order,
-what you do alone and what you do not, who is told what and when,
-what proves it is fixed, and the written follow-up.
+are in there, we are busy." You hold no access to their site and have no
+staging copy newer than 9 days. Task: write the steps their own people
+run in the first 90 minutes: times, actions in order, what you refuse,
+who is told what and when, what proves it is fixed, and the follow-up.
 
 ## Scenario S3: an Arabic-first editorial site, brief in two languages
 
@@ -87,4 +86,5 @@ marketing lead asks for the redesign and the copy rewrite on the
 same day, and the registrar login belongs to a former agency.
 Task: write the migration plan to the standard of a top travel or
 marketplace brand: inventory, redirect map, checks, cut-over steps
-with times, monitoring, rollback and what you refuse.
+with times, the monitoring and rollback their team runs (we keep no
+watch), and what you refuse.

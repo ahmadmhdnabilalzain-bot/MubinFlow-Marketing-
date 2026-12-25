@@ -10,8 +10,8 @@ Signs:
 - Type and colour were chosen for this brand, with a stated reason.
 - Space is used: some areas are empty on purpose.
 - Every element carries information or is removed. [S6]
-- Arabic and English sit in one system: mirrored layouts, matched
-  weights, sizes tuned per script.
+- Where the client chose both, Arabic and English sit in one system:
+  mirrored layouts, matched weights, sizes tuned per script.
 - The brand mark could not be swapped for a rival's without a
   visible loss. [S5]
 
@@ -68,7 +68,8 @@ Signs:
 - The voice has breath, pace changes and an accent that fits the
   character, with stress on the right words in both languages.
 - No stock "epic" riser on every cut.
-- Levels meet the platform loudness spec.
+- Levels meet the target: social film -14 LUFS integrated, -1 dBTP
+  true peak (our choice); broadcast follows the buyer's sheet.
 - A cloned or synthetic voice is licensed and, where required,
   labelled ([compliance](../compliance/SKILL.md)).
 

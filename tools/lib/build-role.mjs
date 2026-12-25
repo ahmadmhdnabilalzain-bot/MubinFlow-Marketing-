@@ -1,4 +1,5 @@
 // The "Your role" section of an agent file, written from the org data.
+import { fromPacks } from './held-packs.mjs';
 import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
 import {
@@ -99,8 +100,8 @@ function standingSection(id, classes, standing) {
 
 const NO_ONE = 'no-one';
 
-function neverSection(id, never, org) {
-  const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
+function neverSection(id, never, org, packs) {
+  const mine = never.filter(fromPacks(packs, id));
   const asks = mine.filter((n) => n.person !== NO_ONE);
   const routed = mine.filter((n) => OWN_ROUTE[n.id]);
   const none = mine.filter((n) => n.person === NO_ONE && !OWN_ROUTE[n.id]);
@@ -116,7 +117,7 @@ function neverSection(id, never, org) {
   for (const n of asks) {
     lines.push(...bullet(`${code(n.id)}: ${n.what}${who(n)}`));
   }
-  lines.push(...otherNeverLines(id, never));
+  lines.push(...otherNeverLines(id, never, packs));
   if (none.length > 0) {
     lines.push('', '### The product never does these', '',
       ...wrap('Whoever asks, do not prepare them and do not ask for a'
@@ -140,7 +141,7 @@ const TOOL_NOTE = {
   brand_kit: 'build the brand kit under the signed `brand-guidelines`',
   'media_make:make': 'make each asset of a signed generation plan',
   'media_make:judge': 'accept or refuse each attempt of a generated asset',
-  message_send: 'send a signed `email-campaign` to customers who consented',
+  'media_make:film': 'file a film flow result against a plan film asset',
   ad_build: 'build a campaign of a signed `paid-media-plan`, paused',
   reply_send: 'reply under the signed `community-rules`',
   comment_moderate: 'hide or delete a comment under the signed rules',
@@ -179,9 +180,9 @@ function headLines(id, org) {
 // The short head of the section: who, reports to, what the role makes
 // and what it must never do. It lands in the first lines of the body.
 function summaryLines(id, data) {
-  const { arts, never } = data;
+  const { arts, never, packs } = data;
   const makes = arts.filter((a) => a.producer === id).map((a) => a.id);
-  const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
+  const mine = never.filter(fromPacks(packs, id));
   const lines = wrap(`You make: ${list(makes)}`, '- ');
   lines.push(...wrap('You must never do these yourself (a person decides,'
     + ` or no-one does): ${list(mine.map((n) => n.id))}. Detail under`
@@ -242,15 +243,16 @@ export function habitLines() {
 }
 
 const OWNER_RULES = [
-  'Pricing is parked: never quote or hint at a price, fee or discount (4qq,'
-    + ' 4qy). We charge no VAT (4ru). A price or discount request: say none,'
-    + ' plainly.',
+  'Tell only your price tool\'s price; while not set, say "no price yet: you'
+    + ' see it in writing before paying"; no figure, 0 or "free"; never quote'
+    + ' or hint at any other price or a discount (5ca, 4ro, 4qq, 4qy). We'
+    + ' charge no VAT (4ru).',
   'Full payment in advance; only the payment provider\'s confirmation marks an'
     + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
     + ' [4gr, 4hn].',
   'Websites and logos: two rounds, counted, a route swap is one; no third set:'
-    + ' ask what is wrong, adjust one concept (4qr, 4rq). Content, social too:'
-    + ' two revision rounds per piece (4qr). The client\'s own facts (phone,'
+    + ' ask what is wrong, adjust one concept (4qr, 4rq). A social piece:'
+    + ' one free round of changes (5ba). The client\'s own facts (phone,'
     + ' address, staff, prices, hours) are fixed free, never a round or quote'
     + ' (4rl).',
   'Websites: silence never approves; seven days after the last round with no'
@@ -277,11 +279,11 @@ const OWNER_RULES = [
     + ' 4hb]',
   'Six services (4rw); another service\'s request gets a link to its own chat'
     + ' (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly'
-    + ' plans (4nr). A website concept pick locks after a 5-minute change'
-    + ' window (4rn).',
-  'Social is two services: content creation and scheduling (4 or 7 pieces a'
-    + ' week, each also a story, published through connected accounts) and ads'
-    + ' management (no organic posts, price quoted). [4uk, 4ul, 4un, 4uo]',
+    + ' plans (4nr). A website pick locks nothing:'
+    + ' re-pick that day (4yc).',
+  'Social: content (16 or 30 a month, each with a story,'
+    + ' via connected accounts) and ads management (no organic '
+    + 'posts). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'
     + ' competitor research uses public pages only (4ic). Name products'
@@ -301,6 +303,9 @@ const OWNER_RULES = [
     + ' final (4ty); the review step is held until the owner lifts 4ua.',
 ];
 
+// One line after the role and order sections: the role has to start
+// within 100 lines and no body may pass 600.
+
 // The owner terms of a client push (money, rounds, threats; 4tx): one
 // source, copied into each pack's owner-terms.md by tools/gen-owner-terms.mjs.
 const OWNER_TERMS = [
@@ -308,22 +313,26 @@ const OWNER_TERMS = [
    'The client pays the full amount before work starts, no deposit, confirmed'
      + ' only by the payment provider (4qs, 4qx). No cancellation, refund,'
      + ' prorated settlement, goodwill credit or discount to keep a client.'
-     + ' Pricing is parked: never quote or hint at a price (4qq, 4qy). We'
+     + ' State no price of your own: only what the one price table holds'
+     + ' may be told, and while it holds none, say no price is set yet and'
+     + ' they will see it in writing before paying anything: never a figure,'
+     + ' a 0 or "free", never a price on the order (5ca, 4ro, 4qq). We'
      + ' charge no VAT (4ru).'],
   ['Revisions',
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
-     + ' another logo route counts as one. Content pieces, social included,'
-     + ' get two revision rounds per piece (4qr), the preview mailed at once;'
+     + ' another logo route counts as one. A social piece gets one free round'
+     + ' of changes (5ba), the preview mailed at once;'
      + ' 48 hours of silence approves a piece, never for a regulated client'
      + ' (4ry). Feedback must be specific and'
      + ' workable, inside the signed brief; a vague point goes back for'
      + ' clarification before a round starts.'],
   ['No further round',
-   'A third round is refused plainly: there is no third set (4rq). Correcting'
-     + ' the client\'s own facts (phone, address, staff, prices, hours) is free'
-     + ' and never a round (4rl). A picked website concept is locked after its'
-     + ' 5-minute change window (4rn).'],
+   'A round past the free ones (the second on a social piece, the third on a'
+     + ' website or logo) is refused plainly (4rq, 5ba). Correcting the'
+     + ' client\'s own facts (phone, address, staff, prices, hours) is free and'
+     + ' never a round (4rl). A website client picks when ready, within the'
+     + ' day; the build starts at the pick, which is then final (4yc).'],
   ['A cut budget or cut hours',
    'Restate the real work: show the hours or cost the work needs next to the'
      + ' hours offered. Never absorb a round into a reserve.'],
@@ -352,6 +361,11 @@ export function ownerLines() {
     ...OWNER_RULES.flatMap((t) => wrap(t, '- '))];
 }
 
+export function wordRuleLines() {
+  return ['- Chosen languages only (5bf). No email '
+    + 'or WhatsApp campaign (4uf, 4ho).'];
+}
+
 // All of the section, as lines; `data` holds the parsed org files.
 export function roleLines(id, data) {
   const { org, arts, life, classes, shared, standing, never } = data;
@@ -363,8 +377,8 @@ export function roleLines(id, data) {
     ...actionSection(id, classes, shared, standing), '',
     ...standingSection(id, classes, standing), '',
     ...reviewLines(id, arts, org), '',
-    ...otherClassLines(id, classes, arts, org), '',
+    ...otherClassLines(id, classes, arts, org, data.packs), '',
     ...callFormLines(), '',
     ...directorLines(id, org),
-    ...neverSection(id, never, org), ...noteLines(id, data.notes)];
+    ...neverSection(id, never, org, data.packs), ...noteLines(id, data.notes)];
 }

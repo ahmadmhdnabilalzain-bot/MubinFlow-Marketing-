@@ -2,12 +2,12 @@
 
 Verified: 2026-12-14
 
-Recipe for a first screen where one canvas is the page. The runnable
-files are the hero starter (`templates/hero-glass-starter`):
-seed a workspace from it with `site_workspace` (seed, install, build,
-preview), check it with `site_check` at eight widths, make extra
-pictures with `media_make`. Technique only; the two references below
-are never copied. [S39524][S39525]
+Recipe for a first screen where one canvas is the page. It has no
+starter: seed `spatial-starter` with `site_workspace`, bring the letter
+as a supplied or generated model, check with `site_check` at every
+width of the list, make extra pictures with `media_make`. Technique
+only; the two references below are never copied. [S39524][S39525] No
+solid is built from shapes or hulls in code (5ad).
 
 ## What it is
 
@@ -18,12 +18,12 @@ and a cursor follower sit on top. The Arabic version mirrors all of it.
 Fonts, both OFL and self-hosted: Bricolage Grotesque (weight, width,
 optical size) [S39527] and Noto Kufi Arabic (weight) [S39526].
 
-## The letter from a real outline
+## The letter from a real outline (the client's own mark or font)
 
 Take the letter's outline from the brand's own font (a font parser
-gives lines and curves), store it as a list of commands, and build
-`ShapePath`, `toShapes()`, then `ExtrudeGeometry` scaled to one unit
-tall. The noon (ن) has two parts, a body and a dot, and no holes.
+gives lines and curves) as a typeface file, and build it with
+`TextGeometry`, scaled to one unit tall. The noon (ن) has two parts, a
+body and a dot, and no holes.
 
 ```js
 { depth: 70, bevelEnabled: true, bevelThickness: 34, bevelSize: 26,
@@ -39,14 +39,11 @@ or box as the subject.
 `MeshTransmissionMaterial`: samples 6, resolution 640, thickness 1.0,
 roughness .03, ior 1.5, chromatic aberration .22, anisotropy .3,
 distortion .18, flat shading, white colour, faint warm attenuation.
-Light it with drawn panels, not an image file: an environment of five
-light panels (a wide warm-white strip above, a cool strip left, a warm
-strip right, a ring below, a thin strip in front), baked once. This
-loads on any host, because no `.hdr` or image is fetched, and the panels
-leave crisp reflections on the bevels. Add a warm spot that follows the
-cursor in 3D (intensity 520 after the intro), a cool rim point, and two
-narrow white spots for bevel highlights. Keep the ground dark where the
-letter sits: on a mid-brown haze the glass looks dull.
+Light it with three's `RoomEnvironment` or a supplied `.hdr` with
+its licence. Add a warm spot that follows the cursor in 3D (intensity
+520 after the intro), a cool rim point, and two narrow white spots for
+bevel highlights. Keep the ground dark where the letter sits: on a
+mid-brown haze the glass looks dull.
 
 A vertex ripple rides on top. The material already patches its own
 shader, so chain the patch, never replace it: keep the old
@@ -65,15 +62,12 @@ A damped spring per axis, not a lerp, so it overshoots slightly:
 clamped to .033. Pointer x maps to 1.1 rad, y to .8 rad across the
 screen. Idle drift adds a slow sine to height, tilt and roll.
 
-## Backdrop shader
+## Backdrop
 
-A full-screen quad in clip space with depth test off, drawn first, so
-the glass refracts it. Warm near-black ground (.02, .014, .013; never
-pure black); haze from 4-octave noise warped once; a warm key at the
-cursor (core `exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool
-rim on the top-right; vignette; grain re-seeded every frame. Two nested
-noise calls cost too much on a phone; one warp is enough. Postprocess:
-bloom .55 (threshold .62), noise .05, vignette, filmic tone mapping last.
+Not used: a haze or light drawn by a shader behind the glass is a picture
+drawn by code (5bc). Behind it stands a generated or real picture, or one
+plain warm near-black ground (.02, .014, .013), and the glass refracts
+that.
 
 ## The type
 
@@ -106,16 +100,19 @@ crosses bright glass. That crossing is the signature moment.
 
 ## Scroll flight
 
+Fragments are supplied glb pieces or left out: the build refuses
+code-built hulls.
+
 Body 400vh (about 300vh of travel). Native scroll reports progress;
 a second damped value (`1 - exp(-dt*4)`) feeds the camera: z from 10 to
 -26 with an ease, drifting left 2.2 and up .6, looking ahead; the
 letter also turns by progress * 2.6 rad so it sweeps past. The headline
-fades and rises 9vh over the first .28. Fragments: 44 convex hulls of
-nine random points, flat shaded, scaled .8 to 2.3, set at depth -5 to
+fades and rises 9vh over the first .28. Fragments: the supplied pieces,
+flat shaded, scaled .8 to 2.3, set at depth -5 to
 -45. Material: transmission 1, thickness .4, ior 1.52, dispersion .8,
 roughness .04, clearcoat 1, strong reflection, plus an additive
-edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add six
-additive light shafts behind them and fog (exp, .03). Fade the layer in
+edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add fog
+(exp, .03); code draws no light shaft (5bc). Fade the layer in
 from progress .03 to .23 by scaling, so the first screen stays clean.
 Keep point lights at depth faint: strong ones turned the shards into
 white paper.
@@ -132,11 +129,12 @@ over links and words; none on touch or reduced motion.
 
 ## Intro (1.8 s, one clock)
 
-A black veil fades over 1.3 s; backdrop light, environment and the
-cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
+No veil (a preloader curtain is barred). Backdrop light, environment
+and the cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
 lines reveal from .45 s, the bar at 1.15 s, the sub line at 1.3 s. One
 clock drives the canvas and the page animations, so any frame can be
-frozen for a check.
+frozen for a check. The opening is skippable and never delays the
+headline or the main action.
 
 ## Phone and reduced motion
 
@@ -146,13 +144,13 @@ frozen for a check.
   wordmark and the action. With no pointer on touch, the light wanders
   on its own.
 - Reduced motion: the clock jumps to the end, frames render on demand,
-  no veil, no spring, no cursor, no smooth scroll; the composed frame
+  no spring, no cursor, no smooth scroll; the composed frame
   is the poster. A hidden tab stops rendering.
 - Pixel ratio 1 to 2; antialias off in the renderer (the composer does
   it); canvas paused when hidden.
 - Check the headline fits at 375, 390, 768, 1024, 1280, 1440, 1920 and
   2560 in both languages: bar above, sub line below, nothing past the
-  sides (all pass in the starter).
+  sides.
 
 ## Pitfalls hit
 
@@ -164,4 +162,4 @@ frozen for a check.
 - Fragments lit by strong lights read as paper; by weak ones as dark.
   Transmission with edge lines, lit by the panels, reads as glass.
 - Software rendering cannot show frame rate: stills are reliable, the
-  60 fps gate needs a real GPU.
+  frame-rate gate (30 to 60) needs a real GPU.

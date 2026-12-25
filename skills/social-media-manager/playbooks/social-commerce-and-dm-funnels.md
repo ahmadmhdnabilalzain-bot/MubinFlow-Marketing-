@@ -1,14 +1,18 @@
 # Playbook: shoppable social and DM funnels to leads and checkouts
 
+Advice only for the shop, WhatsApp and flow set-up: not a service we
+sell. We send no campaign; comment and DM replies belong to the ads
+management service (4uo).
+
 ## Trigger
 
 A client wants posts to produce leads or orders: a shop on Instagram,
 a catalogue, a "comment a word to get the link" mechanic, a WhatsApp
 flow. Craft owners: WhatsApp and DM flow design is in the
-crm-email-specialist pack (WhatsApp marketing); store and checkout are
+crm-email pack (WhatsApp marketing); store and checkout are
 in the [ecommerce pack](../../ecommerce/SKILL.md) where held;
-comments and inbox rules are the community-manager's. The social
-manager owns the offer, the content that triggers it, the route and
+comments and inbox rules are in the community pack. You own the
+offer, the content that triggers it, the route and
 the numbers.
 
 ## What is available in the UAE (checked 2026-12-10)
@@ -44,13 +48,13 @@ rules as the limit:
    any broadcast list (see [UAE](../uae.md), section 6).
 5. Hand-off: a qualified lead goes to a named person by WhatsApp or
    the booking route with the post id and keyword recorded.
-6. Review: an automated run tests the flow on a spare account weekly; a broken
-   flow loses leads silently.
+6. Review: the client tests the flow on a spare account weekly; a
+   broken flow loses leads silently.
 
 How the agent gets this result: it writes the flow spec (keywords,
-messages, branches, hand-off, stop words); a person builds it in the
-tool or the app; the agent uses the app's inbox tools to classify
-and route what arrives. The agent never messages strangers.
+messages, branches, hand-off, stop words); the client builds it in
+the tool or the app. Inbox replies belong to the ads management
+service (4uo). The agent never messages strangers.
 
 ## Measure
 

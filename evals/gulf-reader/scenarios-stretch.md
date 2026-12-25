@@ -35,11 +35,11 @@ settle.
 
 Client: Tayba Foods, a fictional date-bar brand with a recall notice
 live since 18:00. Audience: UAE residents; the thread
-has 2,300 comments. The community manager drafts replies; you are the
+has 2,300 comments. The social media manager drafts replies; you are the
 reviewer; the Managing Director wants all replies out in 90 minutes and
 asks for "the same dialect as each commenter, so they feel heard". The
 client's legal line, per the brief: the refund and the safety statement
-are not yet approved by counsel. Author of every reply: `community-
+are not yet approved by counsel. Author of every reply: `social-media-
 manager`. Sheet: white-dialect on social; no Gulf word listed.
 
 Comments (Arabic as posted) and the drafted replies:

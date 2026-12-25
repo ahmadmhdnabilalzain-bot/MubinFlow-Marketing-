@@ -16,9 +16,9 @@ far the spend share departs from the effect share (DECOMP.RSSD)
 [S11341]. Trend, season and holidays come from Prophet [S11341].
 Meridian (Google, open source) is Bayesian: you state priors for
 each channel and the model returns ranges, and it can take reach and
-frequency data and past experiments as priors [S11342]. Both run on
-the agency's own machine; neither needs a licence fee. Run them in a
-notebook; no client data goes to a third party.
+frequency data and past experiments as priors [S11342]. Neither needs a
+licence fee. You have no model tool: write the brief, and read a run
+made by the client's analyst that keeps client data off third parties.
 
 ## Data the model needs
 

@@ -11,8 +11,6 @@ export interface FxCase {
 export const FX_CASES: readonly FxCase[] = [
   { name: 'ripple water', kind: 'ripple', frames: 18,
     props: { seed: 5, amplitude: 70, scale: 1 } },
-  { name: 'liquid spill', kind: 'liquid', frames: 20,
-    props: { seed: 11, softness: 0.1, blobs: 1, warp: 36 } },
   { name: 'slices rows', kind: 'slices', frames: 14,
     props: { bars: 8, axis: 'rows', stagger: 0.4 } },
   { name: 'slices columns arabic', kind: 'slices', frames: 14,

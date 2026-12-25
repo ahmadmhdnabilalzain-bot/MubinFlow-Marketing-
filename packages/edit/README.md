@@ -174,7 +174,8 @@ and `at` (a position; omitted, it follows the last clip).
   (`hqdn3d`), `clean` (a voice's hum and hiss, the floor measured from
   the clip's pauses).
 - **Cut, time and picture** (from the Concat survey, see
-  `docs/plan/concat-gap.md`): `freeze` (hold a frame mid-clip), `join`
+  `docs/plan/concat-gap.md`): `freeze` (a chosen effect, named: hold a
+  frame mid-clip), `join`
   (a studio transition by name, refused outside its frame window),
   `key` (a colour key for footage shot on a screen, refused when no
   screen is there).

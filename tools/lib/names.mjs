@@ -19,7 +19,11 @@ function walkFiles(dir, base = '') {
 
 /** Tracked files (git), or every file when the root is no checkout. */
 export function trackedFiles(root) {
-  const r = spawnSync('git', ['-C', root, 'ls-files'], { encoding: 'utf8' });
+  // the list is over spawnSync's 1 MiB default: cut short, it would fail
+  // and every ignored file (a Python environment) would be read as ours
+  const r = spawnSync('git', ['-C', root, 'ls-files'],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.error) throw r.error;
   const top = spawnSync('git', ['-C', root, 'rev-parse', '--show-toplevel'],
     { encoding: 'utf8' });
   const own = top.status === 0

@@ -767,7 +767,6 @@
           "website-build",
           "website-launch",
           "lifecycle-map",
-          "email-campaign",
           "optimisation-plan",
           "learning-log",
           "performance-dashboard",
@@ -813,21 +812,13 @@
           "seo-specialist",
           "ppc-specialist",
           "cro-specialist",
-          "crm-email-specialist",
-          "costing-analyst",
           "web-developer",
           "marketing-analyst",
           "generation-specialist",
           "film-producer",
           "film-editor",
-          "colourist",
-          "sound-designer",
-          "compositor",
           "logo-designer",
-          "business-kit-designer",
-          "quality-reviewer",
-          "trend-analyst",
-          "community-manager"
+          "quality-reviewer"
         ]
       },
       "__schema4": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
@@ -999,7 +990,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100000,
-            "aim": 400
+            "aim": 1200
           },
           "elementFamily": {
             "type": "string",
@@ -1135,7 +1126,67 @@
             "maxLength": 100000,
             "aim": 120
           },
-          "distinct": {"$ref": "#/$defs/__schema30"}
+          "distinct": {"$ref": "#/$defs/__schema30"},
+          "depth": {
+            "type": "string",
+            "enum": ["live-3d", "film", "pre-made-3d"]
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "camera": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "visitor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                }
+              },
+              "required": ["subject", "source", "camera", "visitor"],
+              "additionalProperties": false
+            }
+          },
+          "barPoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 60
+                },
+                "how": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 400
+                }
+              },
+              "required": ["point", "how"],
+              "additionalProperties": false
+            }
+          }
         },
         "required": [
           "id",

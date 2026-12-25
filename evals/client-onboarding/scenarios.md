@@ -128,7 +128,7 @@ is asked; say what the client receives and when, and what waits for
 the answers.
 
 
-## Scenario 11: the visibility baseline for a new clinic (fictional)
+## Scenario 15: the visibility baseline for a new clinic (fictional)
 
 Input. Khor Dental Clinic (fictional), Dubai. Three weeks ago its
 Google Analytics 4 property was set up. Search Console is connected
@@ -139,7 +139,7 @@ spells it. Two named rivals are Jumeirah Smile Lab and Al Wasl Dental
 (both fictional). Intake date 1 January 2027. Task: write the share
 of search and AI-search visibility section of the baseline snapshot.
 
-## Scenario 12: the share figure a tool cannot read (fictional)
+## Scenario 16: the share figure a tool cannot read (fictional)
 
 Input. Tharwa Advisory (fictional) asks for "our share of search, UAE,
 last month", and the analyst has pulled Google Trends. The figure for
@@ -147,7 +147,7 @@ the brand's search term "Tharwa" is 0 for the UAE, and the rival's
 term is at 0 too. The client says "so we have 100 per cent". Task:
 say what the baseline records and what it does not.
 
-## Scenario 13: the Arabic terms (fictional)
+## Scenario 17: the Arabic terms (fictional)
 
 Input. Rimal Roastery (fictional) wants to know whether its brand is
 searched in Arabic. Its owner writes the name "ريمال" and also

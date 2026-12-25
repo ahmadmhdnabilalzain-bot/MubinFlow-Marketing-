@@ -24,7 +24,8 @@ first visit worth about AED 400; most come from search and Instagram.
 
 ## Choices and why
 
-- Consent mode: advanced, asked at intake; client adviser accepted pings.
+- Consent mode: advanced, asked at intake; the client's lawyer accepted
+  cookieless pings in writing (until then, basic).
 - Google signals off: the notice does not name it; health pages make
   demographics unwise [judgment].
 - No server container: ad spend too small to pay for hosting (decision rule).
@@ -54,7 +55,7 @@ first visit worth about AED 400; most come from search and Instagram.
 
 ## Plan and checker
 
-Run `node skills/measurement/scripts/check-tracking-plan.mjs plan.json`.
+The check runs on your text (`scripts/check-tracking-plan.mjs`).
 Expected: `PASS: no flags`.
 
 ```json

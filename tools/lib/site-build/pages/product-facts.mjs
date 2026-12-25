@@ -27,7 +27,7 @@ export function productOf(page, ctx) {
   // the first product's own further captures stand beside its sections
   const extra = at ? [] : all.filter((id) => !signed.includes(id));
   const screens = filed.length ? filed : [...signed, ...extra];
-  return { name: group.product.en, live: group.live, note: group.note,
+  return { name: group.product.en, note: group.note,
     window: filed.length > 0, screens, signed: group.screens, extra };
 }
 
@@ -62,7 +62,7 @@ export const leadScreens = (ctx) => (ctx.first?.groups ?? [])
       ?? g.screens.find((id) => ctx.screens[id]) }))
   .filter((x) => x.id);
 
-const WORDS = [['live', 'liveMark'], ['note', 'demoLabel']];
+const WORDS = [['note', 'demoLabel']];
 
 /** Why a product page cannot be composed: every missing part by name. */
 export function productFaults(page, ctx, languages) {

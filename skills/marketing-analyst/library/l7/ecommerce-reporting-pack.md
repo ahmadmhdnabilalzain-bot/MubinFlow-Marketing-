@@ -47,7 +47,8 @@ of returns, with or without VAT, and in AED.
 - Marketplace sellers: fit the retail-media pack in the `ecommerce`
   pack instead, where the platform owns the order data.
 
-Not run here: no shop data; the GA4 ecommerce page was listed, not
-read.
+Not run here: no shop data. The GA4 ecommerce page lists view_item,
+add_to_cart, begin_checkout, purchase and refund (read 2026-12-24)
+[S9617].
 
 Sources: [S9617], [S9601].

@@ -29,10 +29,11 @@ export const SECTORS = pairs("sector", SECTOR_IDS);
 export const AREAS = pairs("area", AREA_IDS);
 export const GOALS = pairs("goal", GOAL_IDS);
 
-const PLAIN = ["title", "lead", "site", "sector", "areas", "goals", "send",
+const PLAIN = ["title", "lead", "site", "sector", "areas", "goals",
+  "language", "send",
   "done", "doneBody", "price", "month", "pay", "payWait", "none"];
 const ERRORS = ["bad-site", "bad-sector", "no-area", "bad-area", "no-goal",
-  "bad-goal", "already-filed", "too-many", "other"];
+  "bad-goal", "arabic-not-ready", "already-filed", "too-many", "other"];
 
 /** The page's words by key; a refusal's key is its code. */
 export const W: Record<string, Pair> = {

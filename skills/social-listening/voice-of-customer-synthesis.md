@@ -14,7 +14,7 @@ measure sentiment share; for that use the
 ## When to use it, and when not
 
 - Use it for a brief, a message test, a competitor comparison or a
-  "why do people leave" question where hand reading beats counting.
+  "why do people leave" question where close reading beats counting.
 - Do not use it to prove a rate ("40 per cent are unhappy"). A review
   set is a self-selected sample.
 - Do not run it on private groups, closed chats or personal data the
@@ -34,8 +34,9 @@ measure sentiment share; for that use the
    fewer than 5 independent items on a theme, call it a lead, not a
    finding. [judgment]
 5. Keep both languages. Arabic, English and mixed text are read in
-   their own words, never run through a translator first. Note the
-   dialect where it shows (Gulf, Levantine, Egyptian). See
+   their own words, never run through a translator first. Note
+   whether it is Gulf dialect, Modern Standard or another variety,
+   and never infer where the writer is from. See
    [Arabic sentiment research](arabic-sentiment-research.md) for what
    tools miss.
 6. Done when a table lists source, count, date range and language mix.
@@ -74,7 +75,7 @@ base is honest.
    - **Low**: one source, or one loud voice. Treat as a lead.
 4. Flag contradictions: what people say they want against what they
    do (for example, "price" in reviews, but bookings do not move with
-   a discount). Send the contradiction to the CRO Specialist or the
+   a discount). Send the contradiction to the Conversion Specialist or the
    Marketing Strategist for a test.
 5. Done when every theme has count, confidence and at least two
    verbatim lines in the original language.

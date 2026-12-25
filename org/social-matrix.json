@@ -222,7 +222,7 @@
     "skills/social-media-manager/playbooks/creator-and-ugc-programme.md",
     "skills/social-media-manager/playbooks/creator-collaboration.md",
     "skills/social-media-manager/frameworks/creator-scoring.md",
-    "skills/community-manager/playbooks/source-and-brief-ugc-creators.md"
+    "skills/community/playbooks/source-and-brief-ugc-creators.md"
    ]
   },
   {
@@ -259,7 +259,7 @@
     "ignitesocialmedia"
    ],
    "ours": [
-    "skills/community-manager/SKILL.md",
+    "skills/community/SKILL.md",
     "packages/connect-meta/src/comments.ts",
     "packages/connect-meta/src/dm-send.ts"
    ]
@@ -335,7 +335,7 @@
     "ignitesocialmedia"
    ],
    "ours": [
-    "skills/community-manager/playbooks/run-a-comment-crisis.md",
+    "skills/community/playbooks/run-a-comment-crisis.md",
     "skills/social-media-manager/playbooks/crisis.md"
    ]
   },
@@ -415,7 +415,7 @@
     "lyfemarketing"
    ],
    "ours": [
-    "skills/crm-email-specialist/SKILL.md",
+    "skills/crm-email/SKILL.md",
     "skills/seo-specialist/SKILL.md",
     "packages/connect-email/src/index.ts"
    ]
@@ -439,7 +439,7 @@
     "ogilvy"
    ],
    "ours": [
-    "skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md",
+    "skills/community/playbooks/run-dm-funnels-and-shop-questions.md",
     "skills/social-media-manager/playbooks/live-selling-show.md",
     "packages/connect-shopify/src/index.ts"
    ]
@@ -508,7 +508,7 @@
     "monks"
    ],
    "ours": [
-    "skills/trend-analyst/SKILL.md",
+    "skills/trends/SKILL.md",
     "skills/social-media-manager/frameworks/trend-forecasting.md"
    ]
   }

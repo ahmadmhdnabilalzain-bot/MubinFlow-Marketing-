@@ -116,8 +116,8 @@ A client sends 900 emails a week. Use Postmaster Tools or something
 else for health?
 
 Expected: Postmaster may show little at that volume; read bounce and
-  click data from the platform, a seed test only as a hint, and say
-  what the data cannot see.
+  click data from the platform, a seed test the client runs only as a
+  hint, and say what the data cannot see.
 
 File: frameworks/list-health-and-deliverability.md Choosing
 

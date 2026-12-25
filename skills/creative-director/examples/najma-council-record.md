@@ -11,9 +11,9 @@
 ## Members
 | Id | Vendor | Model |
 |----|--------|-------|
-| claude-lead | anthropic | claude-sonnet-5-5 |
-| claude-opus-lead | anthropic | claude-opus-5-5 |
-| claude-second | anthropic | claude-sonnet-5-5 |
+| claude-lead | anthropic | claude-sonnet-5-6 |
+| claude-opus-lead | anthropic | claude-opus-5-6 |
+| claude-second | anthropic | claude-sonnet-5-6 |
 
 ## Round 1 notes
 | Member | Sector | Attraction | Extra value |

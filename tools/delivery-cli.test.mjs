@@ -15,6 +15,7 @@ import {
   evidenceFile, verdictFile, visualVerdictFile,
 } from './lib/floor-testkit.mjs';
 import { goodFiles, today, writeSite } from './lib/seo-geo-fixture.mjs';
+import { addLive3d } from './lib/rich-media-fixture.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools', 'visual-flow.mjs');
@@ -30,6 +31,15 @@ const put = (name, v) => {
   const f = path.join(tmp, name);
   fs.writeFileSync(f, JSON.stringify(v));
   return f;
+};
+
+/** Files a page verdict as the reviewer step does: in code. */
+const asReviewer = (file) => {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', `import('${
+    root}/tools/lib/delivery-dispatch.mjs').then((m) => m.deliveryCommand(
+    'file-visual-floor', ${JSON.stringify(order)}, ${JSON.stringify(file)},
+    {}))`], { cwd: root, encoding: 'utf8' });
+  return r.stdout + r.stderr;
 };
 
 const SIGNED = 'website-copy,website-visuals,website-design,'
@@ -50,8 +60,10 @@ test('our own site opens a job; launch lists every open record', () => {
   fs.writeFileSync(brief, '# the lead\'s written brief');
   run(['init', order, '--job', 'agency-only', '--stand-in', brief,
     '--sector', 'consultancy', '--client', 'ownsite', '--signed', SIGNED]);
+  const site = writeSite(goodFiles(today()));
+  addLive3d(order, site);
   const rec = put('rec.json', { role: 'web-developer', kind: 'make',
-    buildDir: path.relative(tmp, writeSite(goodFiles(today()))),
+    buildDir: path.relative(tmp, site),
     origin: 'https://example.test' });
   assert.match(run(['build', order, rec, '--doc', buildDoc()]),
     /FILED the build as .*website-build.*v2/);
@@ -107,10 +119,14 @@ test('a failed live check is filed and keeps the launch refused', () => {
     assert.match(run(['floor', order, verdictFile(tmp, `f${v}.json`,
       { kind: 'page', subject: `v${v}`, ours: 8 })]),
     /RECORDED floor page v\d round 1: pass/);
-    assert.match(run(['visual-floor', order, visualVerdictFile(tmp,
-      `w${v}.json`, { kind: 'page', subject: 'C-0001-J001',
-        version: `v${v}`, ours: 9 })]),
-    /RECORDED visual floor page C-0001-J001 v\d: pass/);
+    const whole = visualVerdictFile(tmp, `w${v}.json`, { kind: 'page',
+      subject: 'C-0001-J001', version: `v${v}`, ours: 9 });
+    // no command takes a written page verdict: the reviewer step files it
+    assert.match(run(['visual-floor', order, whole]),
+      /a written one is not taken/);
+    assert.doesNotMatch(run(['file-visual-floor', order, whole]),
+      /FILED visual floor/);
+    assert.match(asReviewer(whole), /FILED visual floor page/);
   }
   assert.match(run(['approve', order, '--version', '1']),
     /RECORDED approval of version 1/);
@@ -124,6 +140,18 @@ test('a failed live check is filed and keeps the launch refused', () => {
   assert.match(out, /NOT LIVE nowhere.invalid/);
   assert.match(out, /RECORDED the live check/);
   assert.match(run(['launch', order]), /OPEN the live check of .* failed/);
+});
+
+test('a rebuild files the next version of the build document', () => {
+  const build = JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).buildDir;
+  const rec = put('rec-again.json', { role: 'web-developer', kind: 'make',
+    buildDir: build, origin: 'https://example.test' });
+  assert.match(run(['build', order, rec, '--doc', buildDoc()]),
+    /FILED the build as .*website-build.*v3/);
+  // the order's record carries the number every later step names it by
+  assert.equal(JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).version, 3);
 });
 
 test('the approve command binds to what stands, as the job page does', () => {

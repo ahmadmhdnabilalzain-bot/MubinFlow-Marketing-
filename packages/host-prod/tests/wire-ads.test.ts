@@ -17,7 +17,8 @@ import { signBrief } from "./social-world";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
-  goal: "enquiries", emirates: ["dubai"], languages: ["english"],
+  goal: "enquiries", emirates: ["dubai"],
+  languages: ["english", "modern-standard-arabic"],
   monthlyAdBudgetAed: 3000, tier: null,
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -215,6 +216,30 @@ describe("WLA-01: the creative maker of a paid order", () => {
     expect(keys).toContain(`ads-preview/${c.order.id}/p1/advice`);
     expect(keys).toContain(`ads-preview/${c.order.id}/p1/shown`);
   });
+  it("runs the order in each chosen language and no other (5bf)",
+    async () => {
+      const en = "Fresh bread, baked at dawn in Dubai";
+      const ar = "خبز طازج يُخبز كل فجر في دبي";
+      const runs = [[["english"], { en, ar: "" }],
+        [["modern-standard-arabic"], { en: "", ar }],
+        [["english", "modern-standard-arabic"], { en, ar }]] as const;
+      for (const [languages, text] of runs) {
+        const w = await world();
+        const c = await w.choose("2026-12-21");
+        await w.forms.save(CLIENT, c.order.id, { ...FORM, languages });
+        await signBrief(w.h, c.job!);
+        const answer = JSON.stringify({ ads: [{ platform: "meta",
+          ...text }] });
+        const ads = await adsDoorsOf(w.h, { ask: async () => answer,
+          read: async () => '{"verdict":"clear","why":"plain"}' });
+        const shown = await ads.ports.preview.show(CLIENT, c.order.id,
+          PLAN);
+        expect(shown.creatives.map((x) => x.text)).toEqual([text]);
+        if (process.env["PROOF"]) console.log("PROOF",
+          JSON.stringify({ languages, shown: shown.creatives[0]!.text }));
+        await w.h.close();
+      }
+    }, 120_000);
   it("holds an ad the readers stop, last and named, never silently clear",
     async () => {
       const w = await world();
@@ -231,13 +256,22 @@ describe("WLA-01: the creative maker of a paid order", () => {
         `${CLIENT}/${c.order.id}/p1`);
       expect(advice?.creatives[0]!.held).toBe(true);
     });
-  it("takes only the ads asked for, in both languages", () => {
-    expect(creativesFrom(ANSWER, PLAN)).toMatchObject({ ok: true });
-    expect(creativesFrom("not json", PLAN)).toMatchObject({ ok: false });
-    expect(creativesFrom(JSON.stringify({ ads: [{ platform: "meta",
-      en: "Fresh", ar: "fresh" }] }), PLAN)).toMatchObject({ ok: false,
-      why: expect.stringContaining("meta") });
-    expect(creativesFrom(JSON.stringify({ ads: [] }), PLAN))
+  it("takes only the ads asked for, in the languages chosen", () => {
+    const read = (text: string, ...l: ("en" | "ar")[]) =>
+      creativesFrom(text, PLAN, [], l);
+    const one = (en: string, ar: string) => JSON.stringify({ ads: [{
+      platform: "meta", en, ar }] });
+    expect(read(ANSWER, "en", "ar")).toMatchObject({ ok: true });
+    expect(read(one("Fresh bread", ""), "en")).toMatchObject({ ok: true });
+    expect(read(one("", "خبز طازج"), "ar")).toMatchObject({ ok: true });
+    expect(read(ANSWER, "en")).toMatchObject({ ok: false,
+      why: expect.stringContaining("did not choose Arabic") });
+    expect(read(ANSWER, "ar")).toMatchObject({ ok: false,
+      why: expect.stringContaining("did not choose English") });
+    expect(read("not json", "en")).toMatchObject({ ok: false });
+    expect(read(one("Fresh", "fresh"), "en", "ar")).toMatchObject({
+      ok: false, why: expect.stringContaining("meta") });
+    expect(read(JSON.stringify({ ads: [] }), "en"))
       .toMatchObject({ ok: false });
   });
   it("is the maker the machine calls, whatever the door answers",

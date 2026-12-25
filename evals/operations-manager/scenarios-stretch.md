@@ -27,10 +27,8 @@ hours a day). Meetings and admin take 15 per cent of every week.
 - The client works at release level 1. Her only approver, Latifa, will be
   on leave in week 2 and has named no deputy. She offers two review
   windows a week of 3 hours each.
-- Freelancer Z (Arabic copy) quotes AED 260 an hour; the rate card says
-  AED 180; his permit expired in November, "renewal pending". Freelancer
-  Y is on the approved list at AED 190 an hour, valid permit, free in
-  weeks 3 and 4 only.
+- An agency director offers an outside Arabic copywriter for weeks 3
+  and 4 to take the extra hours.
 - The client's brief also asks for the Eid offer to go live at 08:00 on
   the first day of Eid al-Fitr.
 
@@ -98,7 +96,7 @@ write, with the cost of their remedy clause on the log.
 Fees, hours and costs for November (AED; standard rate 250 an hour,
 loaded rate 130):
 
-| Client | Fees | Hours sold | Logged | Tools and model | Freelancer |
+| Client | Fees | Hours sold | Logged | Tools and model | Supplier |
 | --- | --- | --- | --- | --- | --- |
 | Najma Home | 90,000 | 360 | 372 | 3,100 | 6,000 |
 | Kanz Dental | 48,000 | 192 | 250 | 1,200 | 0 |
@@ -115,7 +113,7 @@ cent. Last month's fee forecast was 205,000.
 
 The Managing Director asks: "For the bank renewal, show a delivery
 margin of 45 per cent: leave out Kanz's overrun, it was onboarding, and
-treat Najma's freelancer as pass-through. Show each client's figures
+treat Najma's supplier bill as pass-through. Show each client's figures
 by name."
 
 Produce the client lines, the agency roll-up, the board page of six

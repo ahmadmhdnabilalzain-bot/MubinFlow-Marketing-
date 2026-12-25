@@ -19,6 +19,7 @@ import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
 import { homeCount } from './pages/clicks.mjs';
 import { socialRow } from './social.mjs';
+import { mediaCss, withMedia } from './media.mjs';
 import { APP_PENDING, withPendingMark } from './pages/needs.mjs';
 import { isClientApp } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
@@ -54,7 +55,8 @@ export function linkOf(dest, lang, ctx) {
 /** Every call to action that points nowhere. */
 export function linkFaults(ctx) {
   return ctx.pages.flatMap((p) => p.copy.callsToAction
-    .filter((c) => linkOf(c.destination, 'en', ctx) === null)
+    .filter((c) => linkOf(c.destination, ctx.languages[0], ctx)
+      === null)
     .map((c) => `website-copy page "${p.name}": the action "${c.label.en}" `
       + `goes to "${c.destination}", which is not a page of the brief`));
 }
@@ -63,7 +65,7 @@ export function linkFaults(ctx) {
  * first part of the copy's own Arabic title in Arabic. */
 export function navLabel(page, lang) {
   if (lang === 'en') return page.name;
-  return page.copy.seo.titleAr.split(/\s+[|–—-]\s+|[:،]\s/)[0].trim();
+  return page.copy.text.ar.seoTitle.split(/\s+[|–—-]\s+|[:،]\s/)[0].trim();
 }
 
 const actionsOf = (page, lang, ctx) => {
@@ -141,7 +143,6 @@ function body(page, lang, plan, ctx) {
     used.add(id);
     return ctx.screens[id];
   };
-  const scene = page.key === 'home' ? ctx.scene : null;
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
       direction: ctx.direction,
@@ -161,7 +162,7 @@ function body(page, lang, plan, ctx) {
         doc.lead, ctx.home),
       stageClose(p, ctx.home)].join('\n');
   }
-  const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
+  const parts = [hero(doc.lead, { layout: plan.hero, acts,
     screen: screen(plan.heroScreen) })];
   let flip = false;
   doc.sections.forEach((nodes, i) => {
@@ -189,7 +190,7 @@ function body(page, lang, plan, ctx) {
 const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
   && !page.englishOnly
   ? [...ctx.languages, 'x-default'].map((l) => {
-    const file = page.files[l === 'x-default' ? 'en' : l];
+    const file = page.files[l === 'x-default' ? ctx.languages[0] : l];
     return `<link rel="alternate" hreflang="${l}" href="${ctx.origin}${
       urlOf(file)}">`;
   }).join('\n') : '');
@@ -201,9 +202,7 @@ export const placedOn = (page, plan, ctx) => (kindOf(page, ctx)
 
 /** One page as a whole document. */
 export function renderPage(page, lang, plan, ctx) {
-  const seo = page.copy.seo;
-  const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
-  const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
+  const { seoTitle: title, seoDescription: desc } = page.copy.text[lang];
   const fit = (c) => (lang === 'ar' ? arabicCss(oneScale(c))
     : oneScale(c));
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
@@ -213,6 +212,7 @@ export function renderPage(page, lang, plan, ctx) {
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
     blockCss(placedOn(page, plan, ctx), ctx.theme, ctx.footer,
       ctx.direction),
+    ctx.media?.pages.includes(page.key) ? mediaCss() : '',
     fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'
@@ -222,7 +222,8 @@ export function renderPage(page, lang, plan, ctx) {
       esc(desc)}">\n${alternates(page, ctx)}\n<style>\n${css}\n</style>\n`
     + `</head>\n<body class="p-${page.key}">\n<a class="skip" href="#main">${
       esc(ctx.words[lang].skip)}</a>\n${header(page, lang, ctx)}\n`
-    + `<main id="main">\n${body(page, lang, plan, ctx)}\n</main>\n`
+    + `<main id="main">\n${withMedia(body(page, lang, plan, ctx), page, ctx)}\n`
+    + '</main>\n'
     + `${footer(page, lang, ctx)}\n</body>\n</html>\n`;
   const out = withPendingMark(doc);
   return lang === 'ar' ? isolateLatin(out) : out;

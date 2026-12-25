@@ -3,8 +3,9 @@
 ## Trigger
 
 The Marketing Analyst delivers a `client-report` (and refreshed
-`performance-dashboard`) for the month. Target: client has it within five
-working days of month end [judgment].
+`performance-dashboard`). A content package gets one report per period, 48
+hours after it ends, compared with the period before the start; paid ads get
+a live dashboard and a monthly written report.
 
 ## Inputs
 
@@ -47,12 +48,11 @@ notes on what changed in campaigns, invoice and media-spend status.
 5. **Brief the Managing Director** for high-value accounts (see the reporting
    stage in `org/org.json`) and for any red status. Done when they have seen the
    draft 24 hours before the client.
-6. **Pre-wire bad news** by phone or message before the report arrives. Done
+6. **Warn of bad news** in writing before the report arrives. Done
    when the client contact says "I understand" or asks questions.
-7. **Show the delivery to the client**: a cover note (five lines: headline, one
-   win, one problem, the fix, the decision needed) and an offer of a 20-minute
-   walk-through. Done when the report and note are shown in the client's inbox
-   and a walk-through is booked or declined.
+7. **Show the delivery to the client**: a cover note (five lines: headline,
+   one win, one problem, the fix, the decision needed). There is no
+   walk-through. Done when the report and note are in the client's app.
 8. **Log reactions and actions** in the CRM and the next `client-update`.
 
 ## Decision points
@@ -65,8 +65,8 @@ notes on what changed in campaigns, invoice and media-spend status.
   date, and avoid a guess dressed as a finding.
 - Positive result from a short window: state the window and the noise (see
   [measurement](../../measurement/SKILL.md)); do not extrapolate.
-- Client wants a metric we do not measure: log it, propose how and what it
-  costs, do not fake it.
+- Client wants a metric we do not measure: log it, propose how, say whether
+  it needs a new order, and do not fake it.
 - Platform numbers conflict with the client's own system: reconcile in writing;
   the client's CRM or bookings count is the record for sales and bookings
   [judgment].
@@ -94,7 +94,7 @@ returned), with the cover note prepared for release.
 
 ## Effort
 
-Review 45 to 75 minutes; walk-through 20 minutes.
+Review 45 to 75 minutes.
 
 ## Choosing
 

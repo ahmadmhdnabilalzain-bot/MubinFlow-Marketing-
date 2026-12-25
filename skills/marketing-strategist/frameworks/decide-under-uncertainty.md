@@ -122,7 +122,7 @@ next stage, and only the next stage is a choice.
    below the next best (value still to get over the next best rate).
 7. Tell the client what moved, what it costs and the new date.
 
-Run `scripts/replan.mjs` for the arithmetic. Worked case:
+Apply by reading `scripts/replan.mjs` for the arithmetic. Worked case:
 [Lamsa Pilates replan](../examples/replan-lamsa-pilates.md).
 
 ## Test it: an audience or conversion assumption

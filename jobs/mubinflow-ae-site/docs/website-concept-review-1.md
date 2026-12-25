@@ -1,145 +1,85 @@
 VERDICT: changes-asked
 
-The picked idea is right and stays as it is. The page around it is
-unfinished: it runs from first screen to footer with nothing between them.
-There are eleven points, all on concept `card-s-3`.
+Concept judged: card-b-1, "The dash that opens".
 
-## What holds
-
-- `headline`, `message`, `leadBelief` and `centralIdea` are the owner's
-  card. I ask for no change to them.
-- Product names, Live status, both actions and their targets match the suite
-  record and Amendments 4, 5, 11 and 12.
-- There are no prices, result promises, compliance claims or rival names. The
-  footer lines are as signed.
-- The text colour pairs are legible and stay within the kept palette.
+This is a whole page design with one idea that could only be MubinFlow's.
+Three changes are asked, in two fields. The idea, the headline and the page
+order stand.
 
 ## Changes asked
 
-1. **`layout`: this is a first screen, not a whole page.**
-   - Three of its six lines repeat parts of the first screen. The footer comes
-     next.
-   - `corrections` shows the Products line was taken out, yet
-     `pagePicture.prompt` still draws a Products row. `distinct.structure`
-     promises a product tour that no section delivers.
-   - Write the page in order, giving each section one job:
-     - First screen.
-     - What MubinFlow is: a complete system for each sector, where most
-       business software sells separate modules (Amendment 12).
-     - MubinFlow - Insurance Brokers tour, using its four listed screens.
-     - MubinFlow - Marketing tour, using its two listed screens.
-     - Products row, with each product's name, Live mark and own action.
-     - Closing section with both named actions.
-     - Footer.
-   - Take product facts only from the filed materials.
-   - Rule: 4lj, whole landing page; Amendment 12.
+1. **card-b-1, `pagePicture.prompt`: Arabic lettering in the picture.**
+   - Fault: the prompt asks the model to draw 'English / العربية' twice, in
+     the header and in the footer.
+   - Rule: 4qg, Arabic stays out of preview images. The picture check fails
+     any Arabic on sight, so this prompt asks for a picture we must refuse.
+   - Change: in both places, ask for empty clear space for the language
+     switch, laid on afterwards like the wordmark.
+   - Gate: leave the two `layout` lines that name the switch as they are.
+     The signed-facts gate reads the switch there.
 
-2. **`layout`, header: the routes are incomplete.**
-   - "Products" has no stated target, and nothing leads to the signed
-     MubinFlow - Insurance Brokers page.
-   - State where Products goes: the Products page of Amendment 6, or the
-     Products row on Home. Link the Insurance Brokers card to its own page.
-   - Marketing keeps its own page and header link.
-   - Rule: signed page list; Amendment 6.
+2. **card-b-1, `pagePicture.prompt`, section six: row actions have no style.**
+   - Fault: the closing says which action is filled and which are outlined.
+     The three Products rows do not say. The model may paint three yellow
+     buttons in one view.
+   - Rule: the concept's own accent rule in `lookAndFeel`, yellow for the
+     main action only, and one primary action in a view.
+   - Change: state that the three row actions are text links in #10151C on
+     #F4F6F8, with no fill.
 
-3. **`layout`, header: name the logo file for the dark ground.**
-   - The `logo` field holds the ink wordmark, which would vanish on #10151C.
-     That field is fixed, so leave it.
-   - Write `mubinflow-wordmark-paper.svg` into the header line.
-   - In `pagePicture.prompt`, leave clear space for the wordmark and place the
-     official file afterwards, so the picture model never redraws it.
-   - Rule: kept brand; official logo files.
+3. **card-b-1, `motion`: the change between chapters breaks in two places.**
+   - Fault, first place: `motion`, `lookAndFeel` and point tech-ai-saas-9
+     say the dash opens into the new ground between sections. The three
+     product sections share #232B36, so no new ground opens there.
+   - Fault, second place: "What is MubinFlow?" sits on paper between the
+     open folio and the first product leaf. Scene 2 moves straight from the
+     family view to that leaf. Nothing says where the folio goes meanwhile.
+   - Rule: tech-ai-saas-9, each chapter change is designed; tech-ai-saas-2,
+     one thread runs through the page.
+   - Change: say that the hinge turn is the change between products, and
+     that the dash opens only where the ground changes. Add one sentence on
+     how the folio leaves for the paper section and returns.
+   - Gate: update the `now` of the existing `motion` correction to match,
+     and align the wording of point tech-ai-saas-9.
 
-4. **`heroTreatment`: the composition is unresolved.**
-   - Two screen groups of equal height compete with a ten-word headline
-     between them. At 80 px, that headline breaks into a tall, narrow stack.
-   - Give the column widths, the headline's line breaks at 1440 px, and the
-     reading order: headline, screens, actions.
-   - Name the front screen of each group and keep it readable, with the others
-     behind it.
-   - Both products stay in view at equal height, as picked.
-   - Rule: review bar, restraint and focal points; banned pattern 8.
+## What holds
 
-5. **`heroTreatment`, `layout`, `pagePicture.prompt`: the demo label is
-   missing.**
-   - `productAndWork` promises the tag "Example: demo with fictional data".
-     None of these three fields carries it.
-   - Set it beside the Insurance Brokers screens, outside the image, wherever
-     they appear.
-   - Rule: signed brief, screens show fictional demo data; honest picture.
+- **Facts:** the three product names match the suite record exactly. There
+  is no status mark, price, roadmap or count of further products.
+- **Amendment 14:** `suite.how` rightly refuses a Live mark. The owner's
+  latest word wins over the older wording.
+- **Actions:** Insurance Brokers and Projects open Contact with the product
+  chosen. Marketing opens the client app. All three match the brief.
+- **Scope:** all nine signed pages can be reached, in both languages. The
+  Vision is stated as an aim, and the footer lines are as given.
+- **Product copy:** the lines in the prompt rest on the filed sources. No
+  result, compliance or authority approval is claimed.
+- **Hook:** the first screen gives the offer in words and shows three real
+  systems, each named in full.
+- **Brand:** the dash comes from the client's own naming and returns as
+  object, section mark and closing chooser.
+- **Look:** the text pairs are named and readable, yellow has one job, and
+  there is no pure white.
+- **Arabic:** the headline is sound formal Arabic. The first screen is
+  composed from the right, and the screens are never flipped.
+- **Motion rules:** scroll stays native, nothing loops, and nothing holds
+  the content back. Reduced motion shows all six screens.
+- **Corrections:** the five entries are clear, and I accept their reasons.
 
-6. **`sourcesRead` and `productAndWork`: record where the Marketing screens
-   came from.**
-   - Signed brief v9 says there are no Marketing screenshots. The concept
-     rests on two, citing the screen inventory and the owner's pick.
-   - Add their source and date to the inventory entry, and say whether they
-     hold example data. If they do, label them as in point 5.
-   - Rule: every asset claim agrees with the record.
+## Notes for the page design, holding nothing here
 
-7. **`motion`: it covers one product and names an unlisted screen.**
-   - "Company overview" is not in `screenIds`, which is fixed. Use
-     `broker-home`, `company-fleet`, `company-medical` and `client-claims`.
-   - MubinFlow - Marketing has no movement at all. Bring its content calendar
-     and concepts screens forward in their own turn.
-   - State the reduced-motion view, the phone behaviour and the mirrored
-     direction in Arabic. Keep native scroll, with words and actions usable
-     at once.
-   - Say what is learned from horizonx.so for scrolling and UI, as technique
-     only.
-   - Rule: 4xr, whole offer; Amendments 8 and 12; motion bans 103 and 107.
+- A desktop screen on one leaf at 390 px will have very fine text. Plan how
+  a visitor reads it closer.
+- The Products rows and the closing chooser offer the same three actions,
+  with only "Our aim" between them. Give each a distinct job in the copy.
+- The key light comes from the start side and is baked. The Arabic folio
+  therefore takes its own bake, lit from the right.
 
-8. **`lookAndFeel` and `pagePicture.prompt`: yellow is doing two jobs.**
-   - #F7C948 colours both status words and the main button, so the accent no
-     longer points to the action.
-   - Make the Live mark a 4 px #F7C948 dot with words in #F4F6F8 on #10151C.
-     Keep the yellow fill for the button.
-   - Rule: UI bans, status badges; one accent for the point that matters.
+The bar points below are judged from the written concept. No built page or
+picture was seen.
 
-9. **`lookAndFeel`: the setting is the software category's default.**
-   - Floating screens in a dark room over a glossy floor could belong to any
-     software maker. Only the screens make it ours.
-   - Keep the picked scene and add one ownable device that runs through every
-     section. One candidate is the shared wordmark with the name after the
-     dash changing between products.
-   - Give #232B36, #434C59 and #5B6471 their roles as surfaces and hairlines.
-     State the spacing between sections.
-   - Rule: review bar, brand distinctiveness; taste defaults.
-
-10. **`type` and `layout`: Arabic and phone are not designed.**
-    - Arabic has a display line height but no display size or weight. There is
-      no phone display size and no section heading size in either script.
-    - Add them, keeping Arabic tracking at 0 and line height at 1.3.
-    - In `layout`, describe the right-to-left first screen: which side each
-      product takes, and the Arabic lead, action labels and Live marks in
-      Modern Standard Arabic.
-    - Give the phone order too, since both groups cannot sit side by side
-      there.
-    - Rule: brief, English and Arabic of equal standing, full right-to-left.
-
-11. **`pagePicture.prompt`: it contradicts itself and leaves gaps.**
-    - It asks for a headline, buttons, tags and footer text, then ends with
-      "no lettering inside the render". Limit that ban to the screen surfaces.
-    - "A lead of two lines" gives no words, so the model will invent some.
-      Supply the `message` word for word, and the exact card text.
-    - The floor would reflect empty panels, then real screens are placed above
-      them. Build each reflection from the placed file, or ask only for soft
-      light on the floor.
-    - Ask for front-facing surfaces, so the files sit unaltered and
-      undistorted.
-    - Add every section from point 1, so the target "full landing page" is
-      true.
-    - Rule: 4lj; screens exactly as supplied; no invented text.
-
-## Staying inside the gates
-
-- Leave the four idea fields, `statement`, `screenIds`, `status`, `logo`, `id`
-  and `palette` untouched.
-- List every other field that differs from the card in `corrections`, with
-  `field`, `was`, `now` and `rule`. The present `layout` entry must describe
-  the full new layout.
-- Keep each action naming its product. Give each product feature to that
-  product by name.
-- Show only the two live products, with no roadmap and no count of others.
+Points answered no:
+- tech-ai-saas-9: no new ground between products; folio exit unsaid
 
 ---
 
@@ -147,5 +87,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-6
-Tokens: 200831 in, 7252 out, 0 thinking
-Cost: USD 0.6304
+Tokens: 252949 in, 7557 out, 0 thinking
+Cost: USD 1.4661

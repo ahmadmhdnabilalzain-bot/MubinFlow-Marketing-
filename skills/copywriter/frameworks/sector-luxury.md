@@ -76,8 +76,9 @@ and values it done with taste.
 - **Which leads:** Arabic leads for Gulf-focused seasonal campaigns
   (Ramadan, Eid, gifting); English leads for international tourist
   and travel-retail copy. Decide from the client's customer mix.
-- **Register:** elevated MSA with a warm, formal Gulf note; no
-  slang; no translation-smell ([Arabic craft](arabic-craft.md)).
+- **Register:** elevated formal MSA, warm; a Gulf note only when the
+  client asks for a dialect; no slang; no translation-smell ([Arabic
+  craft](arabic-craft.md)).
 - **Transcreate the idea:** the English line "Time, kept well" is not
   translated word for word; write what the Arabic reader would call
   it, for example الوقت حين يُصنع بإتقان (time, made with mastery)
@@ -155,8 +156,8 @@ extend the list from the client's own past copy.
 2. No scarcity without a count the client holds ("numbered edition of
    88" only if so).
 3. Heritage is a date or a place, never "legacy of excellence".
-4. Arabic written for the Gulf client's own register, not translated;
-   formal and unhurried ([Arabic craft](arabic-craft.md)).
+4. Arabic written for the Gulf reader, not translated; formal MSA,
+   unhurried ([Arabic craft](arabic-craft.md)).
 5. The client's brand guide wins over this file.
 
 ## Traps

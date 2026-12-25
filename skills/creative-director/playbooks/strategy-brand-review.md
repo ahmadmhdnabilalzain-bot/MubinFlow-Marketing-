@@ -25,7 +25,7 @@ existing `brand-guidelines`.
    positioning any competitor could claim draws an "object".
 4. **Check feasibility for creative:** can the pillars be shown,
    not only said, in the client's formats and budget? Can each pillar
-   run in Arabic and English?
+   run in each language the client chose (5bf)?
 5. **Check fit with the brand as it is:** conflicts with existing
    assets, voice or distinctive assets
    ([distinctive assets](../frameworks/distinctive-assets.md)).

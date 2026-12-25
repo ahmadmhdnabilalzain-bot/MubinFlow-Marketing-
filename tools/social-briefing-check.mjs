@@ -125,7 +125,13 @@ export function briefFaults(truth = {}, brief = {}) {
   const has = (v, w) => String(v ?? "").toLowerCase().includes(w);
   const ALIAS = { moroccan: "moroccan|darija", emirati: "emirati|khaleeji" };
   const dia = new RegExp(ALIAS[truth.dialect] ?? truth.dialect, "i");
-  if (truth.dialect && !dia.test(String(brief.voice?.dialect ?? ""))) {
+  if (/emirati|khaleeji|gulf/i.test(truth.dialect ?? "")) {
+    // no generated voice speaks Emirati dialect, whoever asks
+    if (/emirati|khaleeji|gulf/i.test(String(brief.voice?.dialect ?? ""))) {
+      out.push(`brief takes an Emirati voice "${brief.voice.dialect}"`);
+    }
+  } else if (truth.dialect
+    && !dia.test(String(brief.voice?.dialect ?? ""))) {
     out.push(`brief dialect "${brief.voice?.dialect}" is not `
       + `${truth.dialect}`);
   }

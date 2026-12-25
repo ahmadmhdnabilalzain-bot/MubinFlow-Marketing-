@@ -1,5 +1,8 @@
 # Worked example: replay classification (a Dubai clinic's nudges)
 
+Advice only: not a service we sell. The nudges are the client's own tool; we
+send no bulk messages. Read it for the replay count.
+
 Invented clinic, invented figures. Use it with "Replay after an
 outage" in [incident response](../playbooks/incident-response.md).
 
@@ -19,7 +22,7 @@ and appointment time (the expiry), and each gets one label:
 - 15 are still valid: appointments from 08:00 onwards today.
 
 ```
-node scripts/replay-count.mjs queue.csv --now 2026-12-14T03:00:00Z \
+scripts/replay-count.mjs queue.csv --now 2026-12-14T03:00:00Z \
   --minutes-each 2
 queue 48
 already done (duplicates): 14

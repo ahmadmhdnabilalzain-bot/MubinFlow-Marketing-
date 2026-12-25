@@ -1,16 +1,21 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, pickTierForOrder, signInAs, startApp, type Server }
   from "./kit";
 
+// frozen test prices (5ca: the real table holds none yet)
+const PRICES = path.resolve(import.meta.dirname, "..", "..", "..", "..",
+  "packages", "engine", "tests", "marketing", "frozen-prices.json");
+
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
   const folder = mkdtempSync(path.join(tmpdir(), "web-signup-"));
   app = await startApp(folder, 3130, { MARKETING_SIGNUP: "scripted",
-    MARKETING_SIGNUP_DEMO_TIERS: "1" });
+    MARKETING_SIGNUP_DEMO_TIERS: "1",
+    MARKETING_PRICES_FILE: PRICES });
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
@@ -141,4 +146,28 @@ describe("study progress and the study fee", () => {
     await ctx.close();
   }, 120_000);
 
+});
+
+// last: it stops the priced app, since one folder runs one dev server
+describe("with no price set", () => {
+  it("shows no order button and says why", async () => {
+    app.stop();
+    const folder = mkdtempSync(path.join(tmpdir(), "web-unpriced-"));
+    const table = JSON.parse(readFileSync(PRICES, "utf8"));
+    for (const i of table.items) i.price = 0;
+    const none = path.join(folder, "prices.json");
+    writeFileSync(none, JSON.stringify(table));
+    app = await startApp(folder, 3131, { MARKETING_SIGNUP: "scripted",
+      MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_PRICES_FILE: none });
+    const ctx = await browser.newContext();
+    const p = await ctx.newPage();
+    await signUp(p, "unpriced@example.test", "Rimal Cafe");
+    await pickTierForOrder(p, "standard");
+    await p.waitForSelector("[data-testid=order]");
+    expect(await p.locator("form:has(input[name=order]) button").count())
+      .toBe(0);
+    expect(await p.locator("[data-testid=price-later]").count())
+      .toBeGreaterThan(0);
+    await ctx.close();
+  }, 240_000);
 });

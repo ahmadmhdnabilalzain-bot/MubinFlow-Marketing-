@@ -8,11 +8,14 @@ export type Status = (typeof STATUS)[number];
 
 const status = z.enum(STATUS);
 const text = z.string().trim().min(1);
-const both = z.object({ en: text, ar: text.optional() }).strict();
+const words = { en: text.optional(), ar: text.optional() };
+const some = (b: { en?: unknown; ar?: unknown }) => !!(b.en ?? b.ar);
+const said = { message: "has no words in any language" };
+const both = z.object(words).strict().refine(some, said);
 
 const fact = z.object({ value: text, status }).strict();
-const bothFact = z.object({ en: text, ar: text.optional(), status })
-  .strict();
+const bothFact = z.object({ ...words, status }).strict()
+  .refine(some, said);
 
 const unit = z.number().min(0).max(1);
 
@@ -46,6 +49,8 @@ export const SECTORS = ["trade", "contracting", "professional-services",
 export type Sector = (typeof SECTORS)[number];
 
 export const sheetSchema = z.object({
+  /** The client's answer (LEDGER 5bf): what the kit is made in. */
+  languages: z.array(z.enum(["en", "ar"])).min(1).optional(),
   sector: z.enum(SECTORS),
   legalName: both,
   tradeName: both.optional(),
@@ -83,6 +88,15 @@ export type Person = DataSheet["people"][number];
 export type Credential = DataSheet["credentials"][number];
 export type Lang = "en" | "ar";
 export const LANGS: Lang[] = ["en", "ar"];
+
+/** The languages a sheet asks for, English first; never a default. */
+export function langsOf(answer: readonly Lang[] | undefined): Lang[] {
+  if (!answer?.length) {
+    throw new KitRefused(["data sheet languages: the client has not said "
+      + "which languages the kit is in"]);
+  }
+  return LANGS.filter((l) => answer.includes(l));
+}
 
 export function parseSheet(raw: unknown): DataSheet {
   const r = sheetSchema.safeParse(raw);

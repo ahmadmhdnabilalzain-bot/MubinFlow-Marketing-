@@ -127,7 +127,7 @@ describe("action target (platform, item, Arabic, amount)", () => {
     expect(issuePath(MarketingAction, base())).toBe(null);
   });
   it.each(["publish-copy-or-creative", "run-creative-in-paid",
-    "send-creative-to-people", "go-live-flow"])(
+    "send-creative-to-people", "edit-business-profile"])(
     "rejects a %s action with no platform", (c) => {
       const a = asClass(c, { carriesArabic: false, amount: "10.00" });
       expect(issuePath(MarketingAction, a)).toBe("platform");
@@ -154,7 +154,7 @@ describe("action target (platform, item, Arabic, amount)", () => {
     expect(issuePath(MarketingAction, a)).toBe(null);
   });
   it("accepts sent-to-people and live-change with a platform alone", () => {
-    for (const c of ["send-creative-to-people", "go-live-flow"]) {
+    for (const c of ["send-creative-to-people", "edit-business-profile"]) {
       expect(issuePath(MarketingAction, asClass(c, { platform: "tiktok" })))
         .toBe(null);
     }

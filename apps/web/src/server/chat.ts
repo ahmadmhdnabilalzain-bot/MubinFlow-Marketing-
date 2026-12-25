@@ -5,16 +5,19 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
   from "./data/social-form-write";
 import { loadServer } from "./load";
+import { marketingKeyedId } from "@payroll/marketing/marketing";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
+import { chatOn } from "./chat-on";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
   __mubinRecords?: import("@payroll/marketing-worker-service")
@@ -22,21 +25,34 @@ const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
 
 /** The host sets who holds the chats. */
 export function setChatPeople(p: { agent: MarketingIntakeAgent;
-  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader }) {
+  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  watch?: ChatPeople["watch"] }) {
   slot.__mubinChat = p;
 }
 
-/** With MARKETING_CHAT_MODEL set and no people set, the runner's. */
+/** With MARKETING_CHAT on and no people set, the runner's. */
 async function people(): Promise<Partial<ChatPeople>> {
   if (slot.__mubinChat) return slot.__mubinChat;
   const standIn = chatStandIn();
   if (standIn) return (slot.__mubinChat = standIn);
-  const model = process.env.MARKETING_CHAT_MODEL;
-  if (!model) return {};
+    if (!chatOn()) return {};
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  const { agent, reviewer, reader } = m.runnerChatPeople(model);
-  return (slot.__mubinChat = { agent, reviewer, reader });
+  const { agent, reviewer, reader, looker, watch } =
+    m.runnerChatPeople();
+  return (slot.__mubinChat = { agent, reviewer, reader, looker,
+    watch: { read: watch.read, notify: tellSafeRoad } });
+}
+
+/** Our team is told that a conversation left the normal road. */
+async function tellSafeRoad(n: { client: string; order: string;
+  turn: number }) {
+  const k = await kit();
+  const r = await k.ports.notify.put(n.client, { to: { kind: "operator" },
+    kind: "to-read", refersTo: ["team-queue", "intake-safe-road"],
+    idempotencyKey: marketingKeyedId("intake-safe-road", n.client,
+      `${n.order}/${n.turn}`) });
+  if (!r.ok) throw new Error(`safe-road notice not sent: ${r.message}`);
 }
 
 /** The service's records: the host's database on the production host,
@@ -65,8 +81,40 @@ async function profileFor(k: Awaited<ReturnType<typeof kit>>,
     sheets: (client: string) => m.sheetOldUploads(h, client) };
 }
 
-export async function runChat(a: ChatAct) {
+const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
+
+/** The budget the client typed into the ads form, so the chat may read
+ * it back as theirs (5ca). */
+async function adsStated(prod: Awaited<ReturnType<typeof kit>>["prod"]):
+  Promise<ChatPeople["form"]> {
+  if (!prod) return undefined;
+  const m = await loadServer<{ adsFormStore(db: unknown,
+    now: () => string): { read(order: string): Promise<{ client: string;
+    adBudget: { monthlyAed: number } } | undefined> } }>(ADS_FORM);
+  const forms = m.adsFormStore(prod.db, prod.time.iso);
+  return async (client, order) => {
+    const r = await forms.read(order);
+    return r?.client === client
+      ? [`AED ${r.adBudget.monthlyAed} a month`] : [];
+  };
+}
+
+/** Every real host of a chat gates a paying client; the browser walks'
+ * stand-in (development only) has no real client to gate. */
+async function releaseGate() {
+  if (chatStandIn()) return undefined;
+  const m = await loadServer<typeof import("./intake-release")>(
+    "intake-release.ts");
+  return m.hostRelease();
+}
+
+export async function runChat(a: ChatAct,
+  step?: ChatPeople["step"], wanted?: () => boolean) {
   const p = await people();
+  // the app lacks no check the practice harness has (5ca)
+  if (p.agent && !p.watch && !chatStandIn()) {
+    throw new Error("the intake chat has no watch: no interview runs");
+  }
   // the call names its job, step and role: the door (4sk) needs them
   const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
@@ -74,18 +122,30 @@ export async function runChat(a: ChatAct) {
       service: (a as { service?: string }).service,
       preBrief: true },
     async () => {
-      const k = await kit();
+      const held = await kit();
+      // a stopped turn may run on, but writes nothing
+      const k = wanted ? guardedKit(held, wanted) : held;
       const social = (a as { service?: string }).service
         === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
       const profile = await profileFor(k, p);
       if (a.kind === "start") await profile.sheets(a.client);
+      const release = await releaseGate();
+      const form = (a as { service?: string }).service === "paid-social"
+        ? await adsStated(k.prod) : undefined;
       return chatAct(k.ports, { profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
+      ...(p.looker ? { looker: p.looker } : {}),
+      ...(p.watch ? { watch: p.watch } : {}),
       ...(social ? { social } : {}),
-      records: await records() }, a);
+      ...(release ? { release } : {}),
+      ...(form ? { form } : {}),
+      records: await records(), ...(step ? { step } : {}) }, a);
     });
 }
+
+/** Whether an agent holds the intake chat on this host at all. */
+export const chatReady = async () => (await people()).agent !== undefined;
 
 export async function viewChat(client: string, service?: string) {
   return chatView((await kit()).ports, client, service);

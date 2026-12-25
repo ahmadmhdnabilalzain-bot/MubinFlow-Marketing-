@@ -69,3 +69,11 @@ test('explainer words: 30, 45 and 60 second budgets at 2.5 a second', () => {
   assert.ok(checkScript(s).some((x) => x.rule === 'words-per-second'
     && /at most 75/.test(x.why)));
 });
+
+test('a stock picture is not a licensed one', () => {
+  const s = structuredClone(Object.values(GOOD)[0]);
+  const line = [...(s.lead ?? []), ...(s.body ?? [])][0];
+  line.picture = 'Stock photo of a smiling barista';
+  line.from = 'licensed';
+  assert.ok(rules(s).includes('bad-picture-source'));
+});

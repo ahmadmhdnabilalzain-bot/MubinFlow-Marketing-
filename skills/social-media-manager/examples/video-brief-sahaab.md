@@ -40,19 +40,20 @@ The case is in the `creative-brief`; this document adds its own part.
 ## Delivery specification
 
 - Master ratio: 9x16.
-- Length: 24 seconds; cut-down for TikTok, 15 seconds; story set, 3
+- Arabic: the client's brief asked for both languages.
+- Length: 36 seconds; cut-down for TikTok, 15 seconds; story set, 3
   frames of 5 seconds.
 - Language: ar voice with en subtitles; second master en voice with
   ar subtitles.
-- Resolution and frame rate: 1080 x 1920 pixels, shot at 30 fps
-  native (Instagram reels need 30 fps minimum); every cut-down keeps
-  30 fps.
-- Cut-down derivation: TikTok 15 seconds lifts beats 1, 3 and 6 of
-  the master, re-cut with a new end card; story frames are stills
+- Resolution and frame rate: 1080 x 1920 pixels, filmed by the
+  clinic at 30 fps (the Instagram API takes 23 to 60); every cut-down
+  keeps 30 fps.
+- Cut-down derivation: TikTok 15 seconds lifts beats 1, 2 and 3 of
+  the master, then a new 2-second end card; story frames are stills
   from beats 2, 4 and 5.
 - Deliverables: master, TikTok cut, three story frames, cover frame,
   caption in each language, alt text.
-- Dates: shoot 2027-02-03, first cut 2027-02-05, review (Dr Reem)
+- Dates: clinic filming 2027-02-03, first cut 2027-02-05, review (Dr Reem)
   2027-02-08, publication 2027-02-11 19:30.
 
 ## Script
@@ -65,20 +66,20 @@ The case is in the `creative-brief`; this document adds its own part.
 | beat | time | picture | voice | on-screen text |
 |---|---|---|---|---|
 | 1 hook | 0-2 | hand applies SPF | none | the hook line |
-| 2 | 2-7 | Dr Reem to camera | reason one | "Reason one" |
-| 3 | 7-13 | UV card by window | none | no figures |
-| 4 | 13-20 | Dr Reem | reasons two, three | one line each |
-| 5 | 20-24 | end card | none | name, licence, CTA |
+| 2 | 2-11 | Dr Reem to camera | reason one | "Reason one" |
+| 3 | 11-20 | UV card by window | none | no figures |
+| 4 | 20-31 | Dr Reem | reasons two, three | one line each |
+| 5 | 31-36 | end card | none | name, licence, CTA |
 
 ## Shot list
 
 | shot | framing | action | location | talent | seconds |
 |---|---|---|---|---|---|
 | S1 | close | hand and bottle | bathroom set | hand | 2 |
-| S2 | medium | Dr Reem speaks | corridor | Dr Reem | 5 |
-| S3 | over shoulder | UV card | window | Dr Reem | 6 |
-| S4 | medium | Dr Reem speaks | corridor | Dr Reem | 7 |
-| S5 | end card | clinic name | graphic | none | 4 |
+| S2 | medium | Dr Reem speaks | corridor | Dr Reem | 9 |
+| S3 | over shoulder | UV card | window | Dr Reem | 9 |
+| S4 | medium | Dr Reem speaks | corridor | Dr Reem | 11 |
+| S5 | end card | clinic name | graphic | none | 5 |
 
 - Caption safe area: captions sit clear of the interface; no brand
   is visible in S1.

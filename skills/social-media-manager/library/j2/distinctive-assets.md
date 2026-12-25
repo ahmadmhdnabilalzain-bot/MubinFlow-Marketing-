@@ -10,17 +10,19 @@ small or absent, assets do the recognising.
 
 Use when a brand's posts look like any category post, when a new creator or
 agency joins, and before a refresh. Do not use it to choose a logo: that is
-the logo designer's job. Do not run a consumer test here: ask for the client's
+the Brand Identity Designer's job. Do not run a consumer test here: ask for the
+client's
 brand-health data.
 
 ## The method: fame and uniqueness
 
 The Ehrenberg-Bass Institute's approach, set out by Romaniuk, scores each
 asset on fame (the share of category buyers who link it to the brand) and
-uniqueness (how few other brands they also link it to) [S7806][S7807]. Plot
-assets on a two-by-two: high on both is core; high fame and low uniqueness is
-a shared cue to sharpen or pair with something owned. I read these through a
-secondary summary, not the book; tag [judgment] on any threshold.
+uniqueness (how few other brands they also link it to) [S7806][S7807]
+[unverified]. Plot assets on a two-by-two: high on both is core; high fame and
+low uniqueness is a shared cue to sharpen or pair with something owned. I read
+these through a secondary summary, not the book; tag [judgment] on any
+threshold.
 
 ## Rules: rule, start, depart, trap
 
@@ -31,7 +33,7 @@ secondary summary, not the book; tag [judgment] on any threshold.
    cover colour and a sound on every Reel in a set. Depart: a paid ad, where
    the name sits in the first line anyway.
 3. **Consistency beats freshness.** Change an asset only with a reason and a
-   plan; each change resets its fame [S7806].
+   plan; each change resets its fame [S7806] [unverified].
 4. **Own it against competitors.** Search the category on the platform; a
    colour three rivals use is a category cue, not yours.
 5. **Pair a weak asset with a strong one** (a shared colour with an owned
@@ -42,7 +44,7 @@ secondary summary, not the book; tag [judgment] on any threshold.
 ## Run here
 
 Not run here: fame and uniqueness need a survey of category buyers, which
-needs a paid panel (spend the managing-director agent approves). The
+needs a paid panel, a new paid service that needs the owner. The
 feed audit above can be run with the platform's own search and the
 last 30 posts.
 

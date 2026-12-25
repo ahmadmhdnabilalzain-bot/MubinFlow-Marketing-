@@ -39,7 +39,7 @@
         "due": "2026-12-07"
       },
       {
-        "item": "November freelancer invoices, for margin",
+        "item": "November supplier invoices, for margin",
         "owner": "operations-manager",
         "due": "2026-12-04"
       },
@@ -546,7 +546,7 @@
             "value": 90,
             "unit": "percent"
           },
-          "decision": "freelancer",
+          "decision": "agent drafts",
           "decidedBy": {
             "person": "Samira Haddad, agency director"
           }
@@ -613,7 +613,7 @@
       "marginPerClient": {
         "notKnown": {
           "$lines": [
-            "freelancer invoices for November are due 2026-12-04;",
+            "supplier invoices for November are due 2026-12-04;",
             "margin = retainer less cost to serve"
           ]
         }

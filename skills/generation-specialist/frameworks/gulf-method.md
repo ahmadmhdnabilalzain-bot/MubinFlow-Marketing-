@@ -103,7 +103,7 @@ pages read (see the playbook for the dated claims).
 - Mixed-language line broken in order (dialect).
   Fix: renderer lays it; direction isolates.
 - Voice with an accent from elsewhere (dialect).
-  Fix: person confirms the voice's sample.
+  Fix: pick the voice by its sample; Arabic gate (4me).
 - Digits read in the wrong order or language (dialect).
   Fix: numbers written as words for speech.
 - Flag, ruler or emblem generated (intent).
@@ -129,7 +129,7 @@ Pick the Gulf treatment by what the piece carries:
 
 - Words in Arabic inside the picture: route by
   [Arabic in pictures](gulf-method-pictures.md): leave room and set
-  live type, unless a model has passed the line test.
+  live type; no model draws it.
 - Spoken Arabic: the voice method in
   [voice and calendar](gulf-method-voice-calendar.md).
 - People, dress, gesture, setting: [dress and settings](

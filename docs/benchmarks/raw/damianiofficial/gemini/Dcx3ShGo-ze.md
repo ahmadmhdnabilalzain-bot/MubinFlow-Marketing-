@@ -67,5 +67,6 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **real_product_or_venue_needed**: Real jewelry pieces (bracelets, ring,
   necklace) and talent/likeness of Luciano Darderi.
+  (their answer; we never recreate a real person)
 
 **confidence**: 0.95

@@ -1,10 +1,14 @@
 # Motion catalogue
 
-87 named motion techniques, each with numbers, code that
-was run here, a reduced-motion fallback and a phone cost. Link into
+87 named motion techniques, each with numbers, code run
+here, a reduced-motion fallback and a phone cost (GSAP entries: none). Link into
 [motion design](../SKILL.md); read the judgement files first.
 
 Verified: 2026-12-13. Vendor reads: [vendor-reads.md](vendor-reads.md).
+
+Two rules stand above every entry: GSAP is never used (skip 21, 41, 42 for
+their near alternatives), and code draws only lettering, small menu icons
+and figure bars; other pictures are supplied or generated, code moves them.
 
 ## How to use it
 
@@ -29,7 +33,7 @@ cost, right to left, what was checked here, then the code.
   off screen.
 - linear: `linear`; scroll-linked, progress and conveyor moves only.
 - steps: `steps(n, end)`; typewriter and frame-stepped moves.
-- spring: `spring()`; Remotion spring, damping 12, mass 0.6.
+- spring: `spring()`; damping 12, mass 0.6.
 
 Rule: out for arrivals, in only for exits, in-out only for
 moves that start and end hidden [judgment][S922][S923]. Frequent
@@ -141,7 +145,7 @@ interface moves stay at 100 to 300 ms [judgment][S917][S915].
      content.
 - 49. Scroll velocity skew: Cards lean 3 degrees while scrolling fast and
      settle when it stops.
-- 50. Snap sections with dot index: Full-screen sections snap; a dot rail
+- 50. Snap sections with dot index: Full-screen sections settle; a dot rail
      marks the active one.
 
 ### [Type motion (1)](type-1.md)
@@ -180,7 +184,7 @@ interface moves stay at 100 to 300 ms [judgment][S917][S915].
      the front.
 - 66. Cursor spotlight: A soft light follows the pointer across a dark
      surface.
-- 67. Particle field: Eighty dots drift and link when near each other.
+- 67. Particle field (not used in client work).
 - 68. Shader hover warp: An image bulges around the pointer and relaxes when
      it leaves.
 - 69. Ripple displacement: A ring of distortion spreads from the point you
@@ -188,8 +192,7 @@ interface moves stay at 100 to 300 ms [judgment][S917][S915].
 
 ### [Three dimensions and canvas (2)](canvas-and-3d-2.md)
 
-- 70. Noise gradient background: Soft colour fields flow slowly behind the
-     content.
+- 70. Noise gradient background (not used in client work).
 - 71. Turntable with drag orbit: A model turns slowly; dragging spins it and
      it glides to rest.
 - 72. Depth layers follow cursor: Foreground, middle and back layers shift by
@@ -237,7 +240,7 @@ Web Animations API [S908].
 Write each move as a row and run the script:
 
 ```
-node skills/motion-design/scripts/check-motion-spec.mjs spec.json
+skills/motion-design/scripts/check-motion-spec.mjs spec.json
 ```
 
 A row is `{"technique":"hover-lift","durationMs":180,"easing":
@@ -254,9 +257,8 @@ variant.
   made here, so no Rive code was run. Choose it over Lottie only when the
   piece needs a state machine driven by the page; see
   [Lottie and Rive](../tool-lottie-rive.md).
-- GSAP SplitText: part of the free plugin set under the no-charge terms
-  [S907], but not run here; the catalogue splits with `Intl.Segmenter`
-  [S916]. Test any splitter on joined Arabic before use.
+- GSAP SplitText: GSAP is not used; the catalogue splits with
+  `Intl.Segmenter` [S916]. Test any splitter on joined Arabic before use.
 - Spline, Babylon.js and PlayCanvas scenes belong to the web developer's
   3D files, not to this catalogue.
 
@@ -276,12 +278,9 @@ variant.
 
 ## Licences to know before shipping
 
-- GSAP and its plugins: free in commercial work; tools that rebuild a
-  visual animation builder are excluded; the plain-English summary
-  still mentions end-user fees, so counsel confirms where users pay
-  to use our screens [S907][S8800].
-- Remotion: free for individuals, up to three employees and non-profits;
-  a company licence otherwise [S910].
+- GSAP: not used, whatever its terms [S907][S8800].
+- Remotion: not used; a company licence is needed above three employees
+  [S910].
 - Motion, lottie-web and three.js carry MIT licences (read from
   each package here).
 

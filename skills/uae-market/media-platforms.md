@@ -101,6 +101,8 @@ radio, retail media, press) are in the
 
 ## Influencers
 
+**Advice only: not a service we sell.**
+
 The advertiser permit is issued by the National Media Authority
 (formerly the UAE Media Council) [S38]; NMA pages, read 11 Dec 2026.
 The rule belongs to the `compliance`

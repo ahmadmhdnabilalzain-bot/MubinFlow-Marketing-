@@ -43,6 +43,8 @@ export type RoiBlock = {
   left: number;
   /** What the platforms showed as results in the same period. */
   platformResults: number;
+  /** Platforms whose figures were not read: in no sum above. */
+  unread?: AdsPlatform[];
   /** Customer paths that ended in a sale or enquiry. */
   paths: number;
   /** Per place, whole per cent of those paths, across the methods. */
@@ -108,7 +110,7 @@ function shares(js: Journey[], platforms: string[]) {
 }
 
 type Base = { client: string; order: string; from: string; to: string;
-  rows: { platform: AdsPlatform;
+  rows: { platform: AdsPlatform; missing?: true;
     now: { spendAed: number; results: number } }[] };
 
 /** The block for one month: from the order's recorded conversions and
@@ -127,6 +129,9 @@ Promise<RoiBlock> {
   const js = readPaths(rec?.journeys ?? []);
   const paths = js.filter((j) => j.converted).length;
   const platforms = rep.rows.map((r) => r.platform as string);
+  // figures that were not read are no zeros: they are left out
+  const read = rep.rows.filter((r) => !r.missing);
+  const unread = rep.rows.filter((r) => r.missing).map((r) => r.platform);
   const counted = sale.length + enquiries;
   const state = counted === 0 ? "none" : counted < ENOUGH ? "few" : "enough";
   const valueAed = dirham.length === 0 ? null
@@ -140,8 +145,9 @@ Promise<RoiBlock> {
   const block = { state, from: rep.from, to: rep.to, purchases: sale.length,
     enquiries, valueAed, enquiryValueAed,
     otherCurrency: sale.length - dirham.length, left,
-    platformResults: rep.rows.reduce((t, r) => t + r.now.results, 0), paths,
-    share, platforms: platformFigures(rep.rows.map((r) => ({
+    platformResults: read.reduce((t, r) => t + r.now.results, 0), paths,
+    ...(unread.length ? { unread } : {}),
+    share, platforms: platformFigures(read.map((r) => ({
       platform: r.platform, now: r.now })), rank, worth),
     recordFrom: addDays(gulfDate(at), 1) } as Omit<RoiBlock, "words">;
   return { ...block, words: roiWords(block) };

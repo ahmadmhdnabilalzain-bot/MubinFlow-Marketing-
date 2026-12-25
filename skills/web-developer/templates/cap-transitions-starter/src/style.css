@@ -45,7 +45,7 @@ body.no-gl[data-route='contact']::before { background-image:
   background: var(--ink); color: #fff; padding: .6em 1em; }
 .skip:focus { top: 12px; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 #main:focus { outline: none; }
 header.bar {
   position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex;
@@ -54,7 +54,7 @@ header.bar {
   border-bottom: 1px solid var(--hair); text-transform: uppercase;
   letter-spacing: .12em; font-size: .78rem;
 }
-.brand { font-weight: 700; }
+.brand { font-weight: 700; padding-block: 4px; }
 nav.menu { display: flex; gap: clamp(14px, 3vw, 44px); }
 nav.menu a, .snd {
   position: relative; display: inline-block; padding: 10px 2px;
@@ -133,3 +133,8 @@ main { view-transition-name: page; }
   animation: none;
 }
 ::view-transition-group(page) { animation-duration: .2s; }
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .brand, nav.menu a, .snd { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
+}

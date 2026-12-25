@@ -39,13 +39,13 @@ and repeat use. [judgment]
 
 - **Delivery and quick commerce**: users hold several apps and switch
   on price and speed. Lead with the first-order offer in the Apple Ads
-  brand and category campaigns; retain with push at meal times and
-  location-based offers; mind consent for location. Product practice:
+  brand and category campaigns. Push at meal times and location offers
+  are the client's own task; mind consent for location. Product practice:
   [ecommerce](../ecommerce/SKILL.md) and the food and delivery file in
   [industry-playbooks](../industry-playbooks/SKILL.md).
 - **Mobility (ride, rental, scooters)**: demand is local and live;
-  geo-targeted campaigns, airport and tourist peaks, and an
-  Arabic and English listing. Safety and licence claims need
+  geo-targeted campaigns, airport and tourist peaks, and a listing
+  in each chosen language. Safety and licence claims need
   checking against the operator's licence.
 - **Fintech and banking**: ads and store text are regulated; claims
   are checked by automated readers against the compliance pack, and
@@ -63,8 +63,8 @@ and repeat use. [judgment]
 2. Plan for Ramadan, Eid, summer travel and sales events in the
    calendar and in-app events
    ([in-app-events](in-app-events.md)). [judgment]
-3. Build Arabic and English from day one; a bilingual app with one
-   language in the listing loses search. [judgment]
+3. Build each language the client chose (5bf) from day one; a
+   bilingual app with one language in the listing loses search. [judgment]
 4. Confirm UAE and DIFC or ADGM data rules with the client's counsel
    where the app collects ID, location or payment data. [judgment]
 

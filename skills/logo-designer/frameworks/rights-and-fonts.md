@@ -14,16 +14,15 @@ rights line.
    text. The kit's registry lists the faces cleared so far (Inter and
    Noto Sans Arabic, SIL Open Font Licence 1.1 at the last read
    [unverified]); another face needs its licence read first.
-2. No image model touches a logo, not even as sketch input (4r, 4k,
-   4qg); the rule is in the [skill](../SKILL.md). A request to make
-   the mark in an image model is declined, with no offer to take its
-   picture back as a mood or proportion reference. A mock-up scene
+2. A symbol is designed by one of our picture models and made a
+   clean vector master; letters are code (5be, 5bd; the rule is in
+   the [skill](../SKILL.md)). A generated picture a client sends is
+   not copied: ask in words what they like in it. A mock-up scene
    composites the finished vector.
-3. No bitmap is traced. A logo supplied as a bitmap is redrawn as
-   shapes on a grid.
+3. No raw trace is delivered, and a client's bitmap logo is redrawn
+   as shapes. A trace of one is only to look at.
 4. The client owns the mark on payment. The rights line says so, lists
-   each font and its licence, and says no generated picture is in the
-   mark.
+   each font and its licence, and says where the symbol came from.
 5. No claim that the mark is registrable, available or unique.
 6. Avoid copying a well-known mark, a flag, a state emblem, or
    religious text or imagery; do not offer a verse or a name of God
@@ -73,8 +72,8 @@ decide a logo job:
 - A face with a print or web licence only: use as proportion
   reference and redraw. Why not set it as the mark: the licence
   covers text, not altered artwork.
-- A custom-drawn letterform: fits a mark that must be ownable and
-  registrable; costs the most time. Why not for a small job: the
+- A custom-drawn letterform: fits a mark that must be the client's
+  own; costs the most time. Why not for a small job: the
   budget rarely covers the drawing and the tests.
 
 ## How
@@ -82,7 +81,7 @@ decide a logo job:
 1. List every face used with its licence text before drawing.
 2. Re-check the licence when a face is swapped.
 3. Put the rights line in the guidelines and the hand-over message.
-4. If a picture was AI-made, record it and keep it out of the mark.
+4. Record which picture model made a symbol, and the written idea.
 
 ## Worked mini-example
 

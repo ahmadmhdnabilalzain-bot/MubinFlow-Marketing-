@@ -56,8 +56,8 @@ dentistry" in a script face. Printed colour on white board with a white edge.
   and add one colour the rivals never use.
 - Specify colour as stock where the budget allows; say so in the print notes.
 - One mark, small, in one corner, in foil: size is not what makes a mark seen.
-- Build the set as a family of stocks that look good stacked, and photograph
-  it stacked.
+- Build the set as a family of stocks that look good stacked, and show
+  it stacked in the mock-up.
 
 ## Suits and does not suit
 

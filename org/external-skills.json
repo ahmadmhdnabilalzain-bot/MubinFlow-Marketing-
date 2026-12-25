@@ -11,16 +11,15 @@
         {
           "path": "SKILL.md",
           "sha256":
-            "3ab463354c69f972154c23af65bbecf7a9f10ea9d37ba59c280f00488925ae95"
+            "c966c19ff2ace0caf7d11c1cc1c472c12aec5c534aed274c14968a1d66cb70d5"
         }
       ],
       "agents": [
         "creative-director",
         "graphic-designer",
         "social-media-manager",
-        "compositor",
-        "generation-specialist",
         "film-editor",
+        "generation-specialist",
         "film-producer"
       ]
     },
@@ -72,9 +71,8 @@
         "creative-director",
         "graphic-designer",
         "social-media-manager",
-        "compositor",
-        "generation-specialist",
         "film-editor",
+        "generation-specialist",
         "film-producer"
       ]
     },
@@ -126,9 +124,8 @@
         "creative-director",
         "graphic-designer",
         "social-media-manager",
-        "compositor",
-        "generation-specialist",
         "film-editor",
+        "generation-specialist",
         "film-producer"
       ]
     },
@@ -180,9 +177,8 @@
         "creative-director",
         "graphic-designer",
         "social-media-manager",
-        "compositor",
-        "generation-specialist",
         "film-editor",
+        "generation-specialist",
         "film-producer"
       ]
     },
@@ -295,9 +291,8 @@
         "creative-director",
         "graphic-designer",
         "social-media-manager",
-        "compositor",
-        "generation-specialist",
         "film-editor",
+        "generation-specialist",
         "film-producer"
       ]
     },
@@ -382,9 +377,8 @@
         "creative-director",
         "graphic-designer",
         "social-media-manager",
-        "compositor",
-        "generation-specialist",
         "film-editor",
+        "generation-specialist",
         "film-producer"
       ]
     },
@@ -554,9 +548,8 @@
         "creative-director",
         "graphic-designer",
         "social-media-manager",
-        "compositor",
-        "generation-specialist",
         "film-editor",
+        "generation-specialist",
         "film-producer"
       ]
     },
@@ -694,8 +687,7 @@
       "agents": [
         "operations-manager",
         "project-manager",
-        "quality-reviewer",
-        "costing-analyst"
+        "quality-reviewer"
       ]
     },
     {
@@ -842,10 +834,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -912,10 +902,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -968,10 +956,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1024,10 +1010,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1080,10 +1064,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1136,10 +1118,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1234,10 +1214,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1297,10 +1275,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1360,10 +1336,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1416,10 +1390,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1479,10 +1451,8 @@
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",
@@ -1496,14 +1466,12 @@
         {
           "path": "SKILL.md",
           "sha256":
-            "e8ef340f5aca7d9b86a5dcea42a9cfef4375d86f1531f5669170e7bb4e197a0b"
+            "a6477e27a68209b677abbba007bcde01bf76ae9fef1ae5e8a28c9b15e88d056f"
         }
       ],
       "agents": [
-        "colourist",
-        "compositor",
-        "creative-director",
         "film-editor",
+        "creative-director",
         "film-producer",
         "generation-specialist",
         "quality-reviewer",

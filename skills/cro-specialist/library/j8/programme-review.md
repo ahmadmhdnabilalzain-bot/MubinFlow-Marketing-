@@ -1,6 +1,6 @@
 # Playbook: the quarterly programme review
 
-Trigger: three months of tests, a stalled test flow, a renewal talk, or a
+Trigger: three months of tests, a stalled test flow, a renewal note, or a
 new client with a history of tests. Output: a review note with a maturity
 step, velocity numbers, a re-scored backlog and a next-quarter plan.
 Effort: half a day.

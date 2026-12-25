@@ -36,7 +36,7 @@ connect for LinkedIn access.
 ## Handling a client's customer list
 
 1. Ask the purpose in a sentence: "what will we use the list for?"
-   (a custom audience, an email send, analysis).
+   (a custom audience, analysis). We send no email campaigns.
 2. Ask whether the people agreed to be contacted for that purpose.
    Record the answer; if the client does not know, do not use the
    list for ads or email.

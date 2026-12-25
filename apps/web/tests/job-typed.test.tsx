@@ -54,10 +54,10 @@ describe("a refused act on a job page", () => {
     h.thrown = null;
   });
   it("never keeps a password, token or code", async () => {
-    const { keepLogin } = await acts();
-    await went(keepLogin(form({ job: "J1", user: "noor", pass: "p4ss",
-      token: "tok", code: "123" })));
-    expect(await typed()).toEqual({ user: "noor" });
+    const { askChange } = await acts();
+    await went(askChange(form({ job: "J1", request: "x", user: "noor",
+      pass: "p4ss", token: "tok", code: "123" })));
+    expect(await typed()).toEqual({ request: "x" });
   });
   it("forgets them once the act goes through", async () => {
     const { askChange, saveHosting } = await acts();

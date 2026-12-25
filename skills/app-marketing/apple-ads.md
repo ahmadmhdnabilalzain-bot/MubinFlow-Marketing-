@@ -108,8 +108,8 @@ date read before acting.
 
 ## Choosing
 - New app, small budget: search results with exact match on brand
-  plus five category terms. Not Today tab, which is a premium
-  placement and not bought by cost per tap.
+  plus five category terms. Not Today tab, a premium placement
+  [judgment].
 - Wanting installs for a category the app is new to: Discovery with
   Search Match on, capped daily spend. Not Maximize Conversions
   without 30 conversions of history.
@@ -123,7 +123,7 @@ Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S23] [S22]
 [S13].
 Not readable today (bot check, script-only page or empty): [S21]. Lines resting
-only on them keep the earlier dated reading and are [unverified] until a person
-opens the page.
+only on them keep the earlier dated reading and are [unverified]. The S21
+address returned page not found on 24 December 2026.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

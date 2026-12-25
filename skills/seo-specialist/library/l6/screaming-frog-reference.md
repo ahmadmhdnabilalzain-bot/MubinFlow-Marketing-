@@ -109,7 +109,8 @@ audit.
 
 - Desktop crawler: fits sites under about 100,000 URLs and one analyst;
   does not fit a continuous cloud monitor.
-- `tools/web.mjs crawl`: fits a few pages; does not fit full audits.
+- `web_read` crawl (ten pages): fits a few pages; does not fit full
+  audits.
 - Cloud crawler (paid, needs the owner): fits large, scheduled crawls;
   does not fit one-off small sites.
 - Search Console only: fits indexing facts; does not show links or

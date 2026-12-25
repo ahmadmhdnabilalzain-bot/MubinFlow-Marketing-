@@ -227,14 +227,15 @@ async function glanced(env: MarketingToolEnv, url: string,
   return (await settle(env, b.n, started)) ?? out;
 }
 
-/** `web_capture`: seven roles may see how an allowed page looks. */
+/** `web_capture`: these roles may see how an allowed page looks. */
 export async function marketingToolWebCapture(env: MarketingToolEnv,
   i: MarketingWebCaptureInput): Promise<MarketingToolAnswer> {
   if (!(MARKETING_WEB_CAPTURE_CALLERS as readonly string[])
     .includes(env.run.agent)) {
     return marketingToolNo("not-your-document", "only the web developer, "
       + "creative director, graphic designer, marketing strategist, SEO "
-      + "and CRO specialists and the quality reviewer capture a page");
+      + "and CRO specialists, the quality reviewer and client onboarding "
+      + "capture a page");
   }
   const a = await marketingAddressOrPreview(env, i.address);
   if (!a.ok) return said("refused", a.why);

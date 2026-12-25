@@ -12,6 +12,9 @@ const NAMES = { linkedin: 'LinkedIn', instagram: 'Instagram',
 const icon = ([width, d]) => `<svg viewBox="0 0 ${width} 512" width="22" `
   + `height="22" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 
+/** The licensed marks a page may carry inline. */
+export const iconMarks = () => Object.values(ICONS).map(icon);
+
 // CC BY 4.0: the credit travels with the marks into the built page
 export const CREDIT = '<!-- Icons: Font Awesome Free 6.7.2, '
   + 'fontawesome.com/license/free, CC BY 4.0 -->';

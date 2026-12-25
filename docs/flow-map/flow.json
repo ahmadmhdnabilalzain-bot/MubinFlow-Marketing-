@@ -405,7 +405,7 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-6"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "client-onboarding",
@@ -584,7 +584,7 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-6"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "arabic-editor",
@@ -596,7 +596,7 @@
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
@@ -971,6 +971,7 @@
             "tools/lib/website-state.mjs"
           ],
           "runners": [
+            "tools/handover-scenario.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
@@ -1201,7 +1202,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -1324,8 +1325,12 @@
           "model": "claude-opus-5-6"
         },
         {
+          "role": "managing-director",
+          "model": "claude-opus-5-6"
+        },
+        {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -1335,7 +1340,7 @@
           "name": "Website concept: idea, page map, look and tone",
           "stage": "production",
           "producer": "creative-director",
-          "signOff": "creative-director",
+          "signOff": "managing-director",
           "reviewers": [
             "marketing-strategist"
           ],
@@ -1360,6 +1365,7 @@
       "records": [],
       "roles": [
         "creative-director",
+        "managing-director",
         "marketing-strategist"
       ],
       "clientSees": [
@@ -1651,6 +1657,7 @@
           "fn": "promptFaults",
           "found": true,
           "calledBy": [
+            "tools/lib/card-prompt-write.mjs",
             "tools/lib/pre-make.mjs",
             "tools/lib/preview-run.mjs",
             "tools/lib/rules-prompt-words.mjs"
@@ -1787,11 +1794,11 @@
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -1929,10 +1936,12 @@
           "found": true,
           "calledBy": [
             "tools/lib/make-preview.mjs",
+            "tools/lib/release.mjs",
             "tools/lib/visual-flow-make.mjs",
             "tools/watermark.mjs"
           ],
           "runners": [
+            "tools/check-org.mjs",
             "tools/watermark.mjs"
           ]
         }
@@ -1992,6 +2001,7 @@
             "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
+            "tools/handover-scenario.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
@@ -2026,9 +2036,9 @@
       "requirements": [
         {
           "id": "motion-choice",
-          "ledger": "4lm 6, 4lo",
+          "ledger": "4lm 6, 4lo, 5bb",
           "text": [
-            "the client chooses static, 3D or animated after",
+            "the client picks live 3D, film or made 3D after",
             "the pick"
           ],
           "proven": true,
@@ -2141,7 +2151,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         }
       ],
       "artifacts": [
@@ -2160,8 +2170,7 @@
             "gulf-reader"
           ],
           "needs": [
-            "website-concept (signed-off)",
-            "arabic-brand-sheet (signed-off)"
+            "website-concept (signed-off)"
           ],
           "needsRecords": [],
           "clientApproval": "always",
@@ -2337,8 +2346,8 @@
           "id": "motion-build",
           "ledger": "4lm 6",
           "text": [
-            "motion is built only when the client chose 3D or",
-            "animated"
+            "motion is built only when the client chose a",
+            "film or made 3D"
           ],
           "proven": true,
           "probes": [
@@ -2363,7 +2372,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "web-developer",
@@ -2511,7 +2520,7 @@
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-6"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "seo-specialist",
@@ -2692,69 +2701,6 @@
           ]
         },
         {
-          "id": "host-grant",
-          "ledger": "4mb",
-          "text": [
-            "the client presses one link and grants access",
-            "(Domain Connect, OAuth, scoped token, invite or",
-            "manual steps), with a scope and an expiry"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "packages/domain-connect/src/link.ts",
-              "fn": "marketingGrantLink",
-              "test": "packages/domain-connect/tests/link.test.ts",
-              "label": [
-                "packages/domain-connect/src/link.ts",
-                "marketingGrantLink"
-              ],
-              "problems": []
-            },
-            {
-              "file": "packages/domain-connect/src/grant.ts",
-              "fn": "marketingOpenGrant",
-              "test": "packages/domain-connect/tests/grant.test.ts",
-              "label": [
-                "packages/domain-connect/src/grant.ts",
-                "marketingOpenGrant"
-              ],
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "host-set",
-          "ledger": "4mb",
-          "text": [
-            "the agent changes DNS and hosting only through",
-            "an active grant, every change logged"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "packages/domain-connect/src/grant.ts",
-              "fn": "marketingAuthorise",
-              "test": "packages/domain-connect/tests/grant.test.ts",
-              "label": [
-                "packages/domain-connect/src/grant.ts",
-                "marketingAuthorise"
-              ],
-              "problems": []
-            },
-            {
-              "file": "packages/domain-connect/src/grant.ts",
-              "fn": "marketingRecordChange",
-              "test": "packages/domain-connect/tests/grant.test.ts",
-              "label": [
-                "packages/domain-connect/src/grant.ts",
-                "marketingRecordChange"
-              ],
-              "problems": []
-            }
-          ]
-        },
-        {
           "id": "guide-have",
           "ledger": "4mb",
           "text": [
@@ -2881,37 +2827,6 @@
               "fn": "liveCheck",
               "test": "packages/site-deploy/tests/live.test.ts",
               "label": "packages/site-deploy/src/live-check.ts liveCheck",
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "host-revoke",
-          "ledger": "4mb",
-          "text": [
-            "the grant is revoked or left to expire when the",
-            "job is delivered"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "packages/domain-connect/src/grant.ts",
-              "fn": "marketingRevoke",
-              "test": "packages/domain-connect/tests/grant.test.ts",
-              "label": [
-                "packages/domain-connect/src/grant.ts",
-                "marketingRevoke"
-              ],
-              "problems": []
-            },
-            {
-              "file": "packages/domain-connect/src/check.ts",
-              "fn": "marketingCloseGrant",
-              "test": "packages/domain-connect/tests/check.test.ts",
-              "label": [
-                "packages/domain-connect/src/check.ts",
-                "marketingCloseGrant"
-              ],
               "problems": []
             }
           ]
@@ -3164,7 +3079,7 @@
           "id": "website-launch",
           "inCatalogue": true,
           "name": [
-            "Website launch: go-live sign-off and client",
+            "Website hand-over: release zip, guide and client",
             "approval"
           ],
           "stage": "execution",
@@ -3277,7 +3192,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3341,7 +3256,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3415,7 +3330,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3509,7 +3424,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
@@ -3606,7 +3521,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3690,7 +3605,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3731,7 +3646,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3793,7 +3708,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3847,7 +3762,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "arabic-editor",
@@ -3859,7 +3774,7 @@
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
@@ -3956,7 +3871,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4123,18 +4038,18 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
-          },
-          {
-            "role": "council seat claude-opus-creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat creative-director",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
+          },
+          {
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4266,15 +4181,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4320,8 +4235,12 @@
             "model": "claude-opus-5-6"
           },
           {
+            "role": "managing-director",
+            "model": "claude-opus-5-6"
+          },
+          {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4391,15 +4310,15 @@
             "model": "claude-sonnet-5-6"
           },
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4481,11 +4400,11 @@
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4565,15 +4484,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -4736,7 +4655,7 @@
       {
         "id": "motion-choice",
         "kind": "step",
-        "label": "Static, 3D or animated",
+        "label": "Live 3D, film or made 3D",
         "step": "motion-choice",
         "actors": [
           "client"
@@ -4747,7 +4666,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
@@ -4762,9 +4681,9 @@
         "proof": [
           {
             "id": "motion-choice",
-            "ledger": "4lm 6, 4lo",
+            "ledger": "4lm 6, 4lo, 5bb",
             "text": [
-              "the client chooses static, 3D or animated after",
+              "the client picks live 3D, film or made 3D after",
               "the pick"
             ],
             "proven": true,
@@ -4834,7 +4753,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4881,7 +4800,7 @@
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "seo-specialist",
@@ -4919,8 +4838,8 @@
             "id": "motion-build",
             "ledger": "4lm 6",
             "text": [
-              "motion is built only when the client chose 3D or",
-              "animated"
+              "motion is built only when the client chose a",
+              "film or made 3D"
             ],
             "proven": true,
             "probes": [
@@ -4945,7 +4864,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
@@ -5074,7 +4993,7 @@
         "agents": [
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-6"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "web-developer",
@@ -5201,95 +5120,6 @@
         ]
       },
       {
-        "id": "host-grant",
-        "kind": "step",
-        "label": "One link: the client grants access",
-        "actors": [
-          "client"
-        ],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "host-grant",
-            "ledger": "4mb",
-            "text": [
-              "the client presses one link and grants access",
-              "(Domain Connect, OAuth, scoped token, invite or",
-              "manual steps), with a scope and an expiry"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/link.ts",
-                  "marketingGrantLink"
-                ],
-                "test": "packages/domain-connect/tests/link.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingOpenGrant"
-                ],
-                "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "host-set",
-        "kind": "step",
-        "label": "Agent sets the DNS and hosting",
-        "actors": [],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "host-set",
-            "ledger": "4mb",
-            "text": [
-              "the agent changes DNS and hosting only through",
-              "an active grant, every change logged"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingAuthorise"
-                ],
-                "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingRecordChange"
-                ],
-                "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "host-check",
         "kind": "step",
         "label": "Live check of the site",
@@ -5326,49 +5156,6 @@
               {
                 "label": "packages/site-deploy/src/live-check.ts liveCheck",
                 "test": "packages/site-deploy/tests/live.test.ts",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "host-revoke",
-        "kind": "step",
-        "label": "Grant revoked or expired",
-        "actors": [],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "host-revoke",
-            "ledger": "4mb",
-            "text": [
-              "the grant is revoked or left to expire when the",
-              "job is delivered"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingRevoke"
-                ],
-                "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/check.ts",
-                  "marketingCloseGrant"
-                ],
-                "test": "packages/domain-connect/tests/check.test.ts",
                 "problems": []
               }
             ]
@@ -5498,15 +5285,15 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat claude-opus-creative-director",
+            "role": "council seat creative-director",
             "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-6"
+            "role": "council seat marketing-strategist",
+            "model": "claude-opus-5-6"
           },
           {
-            "role": "council seat claude-sonnet-web",
+            "role": "council seat web-developer",
             "model": "claude-sonnet-5-6"
           }
         ],
@@ -5975,38 +5762,6 @@
               {
                 "label": "row website-copy clientApproval always",
                 "test": "tools/flow-rows.test.mjs",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "ok-grant",
-        "kind": "approval",
-        "label": "Client grants access",
-        "parent": "host-grant",
-        "by": "client",
-        "actors": [],
-        "artifacts": [],
-        "agents": [],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "ok-grant-client",
-            "ledger": "4mb",
-            "text": [
-              "the client's grant is recorded with its scope",
-              "and expiry"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingOpenGrant"
-                ],
-                "test": "packages/domain-connect/tests/grant.test.ts",
                 "problems": []
               }
             ]
@@ -6622,14 +6377,6 @@
       },
       {
         "from": "hosting",
-        "to": "host-grant",
-        "kind": "next",
-        "label": "after providers approve us",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "hosting",
         "to": "guide-have",
         "kind": "next",
         "label": "today: until then",
@@ -6852,28 +6599,7 @@
         "state": "proven"
       },
       {
-        "from": "host-grant",
-        "to": "host-set",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "host-set",
-        "to": "host-check",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
         "from": "host-check",
-        "to": "host-revoke",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "host-revoke",
         "to": "changes",
         "kind": "next",
         "proof": [],
@@ -7196,13 +6922,6 @@
         "state": "proven"
       },
       {
-        "from": "host-grant",
-        "to": "ok-grant",
-        "kind": "approval",
-        "proof": [],
-        "state": "proven"
-      },
-      {
         "from": "live",
         "to": "ok-final",
         "kind": "approval",
@@ -7221,7 +6940,7 @@
   "roles": {
     "account-manager": {
       "agentFile": "agents/account-manager/agent.md",
-      "model": "claude-opus-5-6",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "account-manager",
         "compliance",
@@ -7305,10 +7024,10 @@
       "packs": [
         "creative-director",
         "blender",
-        "business-kit-designer",
-        "colourist",
+        "business-kit",
+        "colour-grading",
         "compliance",
-        "compositor",
+        "compositing",
         "copywriter",
         "design-foundations",
         "document-shapes",
@@ -7328,14 +7047,15 @@
         "motion-design",
         "out-of-home",
         "platform-specs",
-        "sound-designer",
-        "studio-catalogue",
+        "social-design",
+        "sound-design",
         "studio-catalogue",
         "taste",
         "uae-market",
         "uae-media-buying",
         "video-editing",
         "video-production",
+        "web-blocks",
         "web-developer",
         "web-library",
         "website-guide",
@@ -7369,6 +7089,7 @@
         "ai-search",
         "app-marketing",
         "compliance",
+        "crm-email",
         "design-foundations",
         "document-shapes",
         "ecommerce",
@@ -7403,7 +7124,6 @@
         "media-generation",
         "motion-design",
         "platform-specs",
-        "studio-catalogue",
         "studio-catalogue",
         "taste",
         "uae-market",
@@ -7448,7 +7168,7 @@
         "motion-design",
         "out-of-home",
         "platform-specs",
-        "studio-catalogue",
+        "social-design",
         "studio-catalogue",
         "taste",
         "uae-market",
@@ -7484,9 +7204,28 @@
       ],
       "websiteGuide": true
     },
+    "managing-director": {
+      "agentFile": "agents/managing-director/agent.md",
+      "model": "claude-opus-5-6",
+      "packs": [
+        "managing-director",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "judge-standards",
+        "measurement",
+        "platform-specs",
+        "taste",
+        "uae-market",
+        "website-guide",
+        "external/status-report"
+      ],
+      "websiteGuide": true
+    },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
-      "model": "claude-sonnet-5-6",
+      "model": "claude-opus-5-6",
       "packs": [
         "marketing-strategist",
         "ai-search",
@@ -7534,29 +7273,37 @@
       "model": "claude-sonnet-5-6",
       "packs": [
         "project-manager",
+        "blender",
         "compliance",
+        "costing",
         "document-shapes",
         "ecommerce",
+        "elevenlabs",
+        "gemini",
         "industry-playbooks",
         "measurement",
+        "media-generation",
         "out-of-home",
         "platform-specs",
+        "scrapecreators",
         "uae-market",
+        "uae-media-buying",
         "website-guide",
+        "zernio",
         "external/risk-assessment"
       ],
       "websiteGuide": true
     },
     "quality-reviewer": {
       "agentFile": "agents/quality-reviewer/agent.md",
-      "model": "claude-sonnet-5-6",
+      "model": "claude-opus-5-6",
       "packs": [
         "quality-reviewer",
         "blender",
-        "business-kit-designer",
-        "colourist",
+        "business-kit",
+        "colour-grading",
         "compliance",
-        "compositor",
+        "compositing",
         "copywriter",
         "document-shapes",
         "ecommerce",
@@ -7574,7 +7321,7 @@
         "media-generation",
         "out-of-home",
         "platform-specs",
-        "sound-designer",
+        "sound-design",
         "taste",
         "uae-market",
         "video-editing",
@@ -7637,6 +7384,7 @@
         "studio-catalogue",
         "taste",
         "uae-market",
+        "web-blocks",
         "web-library",
         "website-guide",
         "external/_blender-bridge",
@@ -7733,9 +7481,9 @@
         }
       }
     },
-    "business-kit-designer": {
-      "id": "business-kit-designer",
-      "path": "skills/business-kit-designer",
+    "business-kit": {
+      "id": "business-kit",
+      "path": "skills/business-kit",
       "exists": true,
       "validation": "PASS",
       "rules": {
@@ -7758,7 +7506,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 4,
-        "frameworks": 26,
+        "frameworks": 27,
         "playbooks": 16,
         "named": {
           "count": 1,
@@ -7768,9 +7516,9 @@
         }
       }
     },
-    "colourist": {
-      "id": "colourist",
-      "path": "skills/colourist",
+    "colour-grading": {
+      "id": "colour-grading",
+      "path": "skills/colour-grading",
       "exists": true,
       "validation": "PASS",
       "rules": {
@@ -7804,9 +7552,9 @@
         }
       }
     },
-    "compositor": {
-      "id": "compositor",
-      "path": "skills/compositor",
+    "compositing": {
+      "id": "compositing",
+      "path": "skills/compositing",
       "exists": true,
       "validation": "PASS",
       "rules": {
@@ -7839,6 +7587,25 @@
         }
       }
     },
+    "costing": {
+      "id": "costing",
+      "path": "skills/costing",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 1,
+        "frameworks": 33,
+        "playbooks": 10,
+        "named": {
+          "count": 3,
+          "files": [
+            "frameworks/price-rule.md",
+            "library/g5/ad-spend-rules.md",
+            "library/m5/ai-model-pricing-rules.md"
+          ]
+        }
+      }
+    },
     "creative-director": {
       "id": "creative-director",
       "path": "skills/creative-director",
@@ -7851,6 +7618,26 @@
         "named": {
           "count": 0,
           "files": []
+        }
+      }
+    },
+    "crm-email": {
+      "id": "crm-email",
+      "path": "skills/crm-email",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 5,
+        "frameworks": 35,
+        "playbooks": 19,
+        "named": {
+          "count": 4,
+          "files": [
+            "frameworks/engagement-merges-and-rule-checks.md",
+            "frameworks/message-queue-and-stale-rules.md",
+            "frameworks/stop-rules.md",
+            "library/e3/uae-content-rules-playbook.md"
+          ]
         }
       }
     },
@@ -8289,7 +8076,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 26,
-        "playbooks": 34,
+        "playbooks": 35,
         "named": {
           "count": 2,
           "files": [
@@ -8442,6 +8229,23 @@
         }
       }
     },
+    "managing-director": {
+      "id": "managing-director",
+      "path": "skills/managing-director",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 9,
+        "frameworks": 31,
+        "playbooks": 20,
+        "named": {
+          "count": 1,
+          "files": [
+            "library/g12/banking-and-credit.md"
+          ]
+        }
+      }
+    },
     "marketing-strategist": {
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
@@ -8512,7 +8316,7 @@
       "rules": {
         "checklists": 9,
         "frameworks": 16,
-        "playbooks": 25,
+        "playbooks": 24,
         "named": {
           "count": 1,
           "files": [
@@ -8575,8 +8379,23 @@
       "validation": "PASS",
       "rules": {
         "checklists": 13,
-        "frameworks": 27,
+        "frameworks": 28,
         "playbooks": 21,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "scrapecreators": {
+      "id": "scrapecreators",
+      "path": "skills/scrapecreators",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
         "named": {
           "count": 0,
           "files": []
@@ -8598,6 +8417,21 @@
         }
       }
     },
+    "social-design": {
+      "id": "social-design",
+      "path": "skills/social-design",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "social-listening": {
       "id": "social-listening",
       "path": "skills/social-listening",
@@ -8613,15 +8447,15 @@
         }
       }
     },
-    "sound-designer": {
-      "id": "sound-designer",
-      "path": "skills/sound-designer",
+    "sound-design": {
+      "id": "sound-design",
+      "path": "skills/sound-design",
       "exists": true,
       "validation": "PASS",
       "rules": {
         "checklists": 4,
         "frameworks": 23,
-        "playbooks": 25,
+        "playbooks": 26,
         "named": {
           "count": 1,
           "files": [
@@ -8714,6 +8548,21 @@
       "path": "skills/video-production",
       "exists": true,
       "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "web-blocks": {
+      "id": "web-blocks",
+      "path": "skills/web-blocks",
+      "exists": true,
+      "validation": "not-in-packs-json",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8857,6 +8706,20 @@
       "pack": "studio-catalogue",
       "gap": [
         "a role loads skills/studio-catalogue, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "social-design",
+      "gap": [
+        "a role loads skills/social-design, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "web-blocks",
+      "gap": [
+        "a role loads skills/web-blocks, which",
         "org/packs.json does not list: not validated"
       ]
     },

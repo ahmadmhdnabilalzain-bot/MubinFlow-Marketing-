@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // A live run of the two social services through the door (LEDGER 4un,
 // 4uo): six client questions, asked of the social media manager and the
-// community manager, once in the content service (social-content) and
+// community pack, once in the content service (social-content) and
 // once in the ads service (social-campaigns). Each answer is checked
 // against the rules; the cost of every call is recorded (no cap, 4ui).
 //   MF_JOBS_ROOT=<scratch> node tools/fixtures/socpack-live.mjs
@@ -24,7 +24,7 @@ fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 1000);
 
 const SERVICES = ["social-content", "social-campaigns"];
-const ROLES = ["social-media-manager", "community-manager"];
+const ROLES = ["social-media-manager", "social-media-manager"];
 const system = (role) => `You are the ${role.replace(/-/g, " ")} of a UAE `
   + "marketing agency, talking to a client in a chat. Answer in two to "
   + "five plain sentences, in the client's words, from your knowledge. "

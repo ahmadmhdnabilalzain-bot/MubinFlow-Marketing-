@@ -17,20 +17,10 @@ describe("release policy for host access", () => {
       kind: "shown-to-client", level0: "alone", level1: "alone",
       level2: "alone" });
   });
-  it("needs the client at level 0 only to read and back up", () => {
-    expect(cell("read-and-back-up-client-host")).toMatchObject({
-      level0: "person", level1: "alone", level2: "alone",
-      person: "client" });
-  });
-  it("needs the client for DNS and mail records at every level", () => {
+  it("needs the owner for our own DNS and mail records at every level", () => {
     expect(cell("change-dns-and-mail-records")).toMatchObject({
       kind: "live-change", level0: "person", level1: "person",
-      level2: "person", person: "client" });
-  });
-  it("deletes stored access alone at every level", () => {
-    expect(cell("delete-stored-host-access")).toMatchObject({
-      kind: "protective", level0: "alone", level1: "alone",
-      level2: "alone" });
+      level2: "person", person: "operator" });
   });
   it("never changes a domain's owner, contacts or transfer", () => {
     const n = read("never.json").never as { id: string; person: string }[];

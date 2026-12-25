@@ -22,7 +22,7 @@ classes that share the variables with the real pseudo-classes.
 ## The matrix
 
 - Rest: base. Hover: accent fill, lift -2px, arrow +4px. Focus-visible:
-  2px ring, 3px offset, ring colour from context. Pressed: scale 0.97,
+  3px ring, 2px offset, ring colour from context. Pressed: scale 0.97,
   deeper fill, arrow +1px. Disabled: sand fill, grey text, no lift.
 - Link: underline height 0.08em at rest, 0.16em hover, 0.3em pressed.
 - Card: lift -4px, image scale 1.04, ring, arrow +6px; pressed -1px.
@@ -37,7 +37,7 @@ classes that share the variables with the real pseudo-classes.
 @media (hover: hover) { .btn:hover { --b-bg: var(--accent); --y: -2px; } }
 .btn:active { --y: 0px; --s: 0.97; }
 :where(a, button, [role='tab']):focus-visible {
-  outline: 2px solid var(--ring); outline-offset: 3px; }
+  outline: 3px solid var(--ring); outline-offset: 2px; }
 .btn[disabled] { --b-bg: var(--paper-2); --b-fg: #8a948e; cursor:
   not-allowed; }
 ```

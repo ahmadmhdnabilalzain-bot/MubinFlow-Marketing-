@@ -13,7 +13,7 @@ describe("service-plan", () => {
   });
   it.each([
     ["the marketing route", "body.route", "marketing"],
-    ["two revision rounds", "body.scope.roundsSold", 2],
+    ["one revision round", "body.scope.roundsSold", 1],
     ["a price paid in part", "body.price.paidInFull", false],
     ["a price with a cent missing", "body.price.amount", "2400"],
     ["terms shown before the sheet", "body.price.termsShownOn",
@@ -30,5 +30,10 @@ describe("service-plan", () => {
   });
   it("a website plan names its host type", () => {
     expect(path("body.route", "website")).toBe("body.hostType");
+  });
+  it("accepts a French order", () => {
+    expect(MarketingServicePlan.safeParse(withPath(good,
+      "body.scope.languages", ["fr"])).success)
+      .toBe(true);
   });
 });

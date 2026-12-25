@@ -11,7 +11,7 @@ import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
-import { carry, makeFirstSet, plain, releaseHeld, vetted }
+import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
@@ -103,6 +103,13 @@ async function reviseOne(c: Ctx, p: PieceState) {
   const v = await vetted(c, { ...plain({ ...p, ...next }),
     ...(p.request ? { request: p.request } : {}),
     revised: roundsOf(p.revised) });
+  // a change that waits for parts or a take is a hold, not a failure
+  if (!("piece" in v) && v.unprepared) {
+    Object.assign(p, next, { status: "held", check: "unprepared",
+      reasons: v.reasons, checkedAt: c.at });
+    await tellHold(c, p);
+    return;
+  }
   if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
     + `pass our own review: ${v.reasons.join("; ")}`);
   delete p.left;
@@ -258,6 +265,7 @@ async function one(c: Ctx) {
   // a script nobody answered counts as approved at its deadline; a
   // video is made from its approved script, never before (4xa)
   await watchScripts(c);
+  await resumeHeld(c);
   await makeApproved(c, carry);
   await watchVideos(c);
   await showMonth(c);

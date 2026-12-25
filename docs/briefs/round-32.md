@@ -6,7 +6,7 @@ Owner direction: `LEDGER.md` 4dv, 4dw, 4dx, 4dy, 4dz, 4ea, 4eb. Website
 Design & Build, Logo & Brand Identity, and Company Profile & Business
 Kit are each sold alone, paid in full in advance, with one free
 revision of clear, workable feedback, no cancellations and no "cannot
-deliver". Two new agents join (logo designer, business kit designer).
+deliver". Two new agents join (logo designer, brand identity designer).
 The client pays host, domain and provider fees directly and gives us
 access; our agent sets everything up and the site works from the
 first launch. No GSAP; open tools only.
@@ -82,16 +82,16 @@ matrix, guidelines for a logo-only sale, trade mark hand-over note
 (the client's own step; not legal advice), and evals under
 `evals/logo-designer/`. Point at `packages/brand-kit` for the files.
 
-## BK1. The business kit designer agent and pack
+## BK1. The brand identity designer agent and pack
 
-New agent `business-kit-designer` under the creative director, the
-same set of org entries, and a full pack `skills/business-kit-
-designer/` from `docs/benchmarks/business-kit/`: company profile by
+New agent `logo-designer` under the creative director, the
+same set of org entries, and a full pack
+`skills/business-kit/` from `docs/benchmarks/business-kit/`: company profile by
 sector (trade, contracting, professional services, hospitality,
 health), client data sheet with a status per field, every kit item as
 a playbook, bilingual editions, confirm-items gate (no licence
 number, TRN, certificate or claim until the client confirms), print
-hand-off, and evals under `evals/business-kit-designer/`.
+hand-off, and evals under `evals/business-kit/`.
 
 ## LF1. Logo file writers
 
@@ -148,14 +148,14 @@ classes in `org/release-policy/` as the design names them.
 ## SO1. Service orders paid in advance
 
 From `service-routes/inquiry-and-payment.md`: inquiry into the client
-brief, estimate by the costing analyst (cost times five, 4ch; one
+brief, estimate by the project manager (cost times five, 4ch; one
 revision round included, 4ea), full payment through the existing
 Stripe path before any paid work, terms shown and accepted before
 payment (no cancellation, one revision, change orders for more), a
 change order as a second charge by the same path, and the
 account manager's check that revision feedback is specific and
 within the brief. Provider fees are never added. The billing files
-and engine rules the addendum names, plus a costing-analyst playbook
+and engine rules the addendum names, plus a project-manager playbook
 "estimate from an inquiry".
 
 ## SH1. Shopify and Telr connectors

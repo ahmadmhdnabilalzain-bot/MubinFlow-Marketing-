@@ -1,0 +1,50 @@
+{
+ "pages": [
+  {
+   "url": "fal:blackforestlabs/flux-3.1/text-to-image/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "01ebfebe120ee84bd357a9549ea7d273f08668e76a4a5fbe2ce03f5c436b3c13",
+   "advice": [
+    {
+     "say": "fields, sizes",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "price",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "safety tolerance",
+     "in": "picture-flux-3-1-road.md#Safety and keeping"
+    },
+    {
+     "say": "queue, key, errors",
+     "leftOut": "API code is the adapter’s job, not prompt advice"
+    }
+   ]
+  },
+  {
+   "url": "fal:blackforestlabs/flux-3.1/edit-image/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "8025843bfb5a5252650618132a0612727617fdd1ff0bad45897309ba25cab0fc",
+   "advice": [
+    {
+     "say": "1 to 10 image_urls",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "price",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "safety tolerance",
+     "in": "picture-flux-3-1-road.md#Safety and keeping"
+    },
+    {
+     "say": "queue, key, errors",
+     "leftOut": "API code is the adapter’s job, not prompt advice"
+    }
+   ]
+  }
+ ]
+}

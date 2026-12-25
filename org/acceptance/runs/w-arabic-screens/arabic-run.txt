@@ -1,0 +1,8 @@
+job 390: dir=rtl sideways=0 latin=["Cloudflare","GoDaddy"]
+job 1440: dir=rtl sideways=0 latin=["Cloudflare","GoDaddy"]
+checkout 390: dir=rtl sideways=0 latin=["Payment received. Your work has opene
+d.","The day your plan starts","How many days it runs","Which service is this 
+order for?","Your website, full price\t1 × 2500.00\t2500.00"]
+checkout 1440: dir=rtl sideways=0 latin=["Payment received. Your work has open
+ed.","The day your plan starts","How many days it runs","Which service is this
+ order for?","Your website, full price\t1 × 2500.00\t2500.00"]

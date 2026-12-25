@@ -6,6 +6,7 @@
 // No account is real, nothing is published, nobody is contacted.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
+import { marketingClientLine } from "../../packages/contract/src";
 import { actAds, allOrderWatch } from "../../packages/host-prod/src";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
@@ -22,8 +23,10 @@ import {
   approvePlan, briefChat, D0, DAY, formOf, maker, note, PLATFORMS,
   platforms, reader, reads, said, story,
 } from "./ads-launch-kit";
+import { shownMark } from "./ads-drive";
 import { ARABIC, LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import { saveProfile } from "./profile";
 
 const WALK = process.env["WALK_OUT"];
 const T0 = D0 + 6 * 36e5, MIN = 6e4;
@@ -41,6 +44,7 @@ async function start(lang: Lang, p: Door) {
   const records = pgRecords(w.h.db, w.h.time.iso);
   const up = await signUp(w, "paid-social");
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
+  await saveProfile(w, up.client);
   const at = (ms: number) => { w.clock.set(ms); return w.h.time.iso(); };
   const { client } = up, order = up.order.id;
   return { lang, w, p, env, records, up, client, order, at,
@@ -66,7 +70,8 @@ async function form(c: C) {
 
 async function brief(c: C) {
   const { w, lang, client, order, env, up } = c;
-  const chat = await briefChat(w, client, order);
+  const chat = await briefChat(w, client, order,
+    () => c.forms.read(order));
   expect([chat.st.ok, chat.a.ok, chat.b.ok], JSON.stringify(chat.b)
     .slice(0, 400)).toEqual([true, true, true]);
   const s = (chat.b as { state: { turns: unknown[]; ready: boolean } })
@@ -75,7 +80,11 @@ async function brief(c: C) {
   w.clock.set(Date.UTC(2026, 11, 20, 9));
   const unit = await payAndStart(w, { did: () => undefined },
     up as Required<typeof up>);
-  reads(lang, "paid", await said(env, client, lang, `ads/${order}/paid`));
+  // the one payment message; its Arabic is held for its gate record
+  // (LEDGER 4me), so the client reads what the line itself gives
+  const told = await said(env, client, lang, `order/${order}/received`);
+  expect(told).toBe(marketingClientLine("order.received")[lang]);
+  note(lang, "paid", told!);
   note(lang, "unit", unit);
   const f = (await allOrderWatch(w.h, w.wiring)!.facts(client))
     .find((x) => x.order === order);
@@ -116,7 +125,8 @@ async function creatives(c: C) {
   reads(lang, "revision", await said(env, client, lang, "round-1"));
   for (const [i, id] of ["cr-meta", "cr-meta-b", "cr-tiktok",
     "cr-google"].entries()) {
-    await act(5 + i, { kind: "approve-creative", creative: id });
+    await act(5 + i, { kind: "approve-creative", creative: id,
+      shown: await shownMark(c.w.h, c, plan, id) });
   }
   await tick(T0 + 10 * MIN);
   expect(p.log.filter((x) => x.startsWith("build")).length).toBe(3);
@@ -216,7 +226,8 @@ async function languages(c: C) {
     // the figures lines are in org/client-arabic (group `ads`): the
     // client reads English there until the group's gate record passes
     // (LEDGER 4me), so only the other messages must hold Arabic
-    if (m.key.includes("/figures/")) continue;
+    // the payment line's Arabic is held the same way
+    if (m.key.includes("/figures/") || m.key.endsWith("/received")) continue;
     expect(ARABIC.test(m.ar), `${m.key}: no Arabic text`).toBe(true);
   }
 }

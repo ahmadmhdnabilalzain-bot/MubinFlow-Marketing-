@@ -175,6 +175,10 @@ describe("the download route serves the social order's own zip", () => {
       order: "o2", name: "o2-content.zip", ref: keepZip(CLIENT, other),
       sha256: createHash("sha256").update(other).digest("hex"),
       bytes: other.length, at: new Date().toISOString() });
+    // its posts approved by the client, and paid (4kv)
+    await rec.put("social-order", `${CLIENT}/o2`, { pieces: [{ id: "q1",
+      status: "approved", approvedBy: "client" }] });
+    await rec.put("social-facts", `${CLIENT}/o2`, { paid: true });
     const a = await call(ORDER, "owner"), b = await call("o2", "owner");
     expect(Buffer.from(await a.arrayBuffer()).toString())
       .toBe("PK-social");
@@ -198,6 +202,11 @@ describe("the download route serves the social order's own zip", () => {
       { order: "L1", ...row(kit, "logo-kit.zip") });
     await rec.put("social-delivery", `${CLIENT}/L0`,
       { order: "L0", ...row(old, "logo-kit.zip") });
+    // the client's own pick and the payment are on record (4kv)
+    for (const o of ["L1", "L0"]) {
+      await rec.put("logo-order-events", `${CLIENT}/${o}`,
+        [{ kind: "paid" }, { kind: "picked", concept: "c1-1" }]);
+    }
     const a = await call("L1", "owner"), b = await call("L0", "owner");
     expect(Buffer.from(await a.arrayBuffer()).toString())
       .toBe("PK-logo-kit");

@@ -51,7 +51,8 @@ underneath.
 ## Lessons for our agent
 
 - Lead an offer card with the figure.
-- Put terms on the back of the card behind a plus, not under an asterisk.
+- Put the fine detail behind a plus, not under an asterisk; on booking and
+  buying pages price and key terms stay on the front.
 - Let the cut-out image cross the card edge.
 - A demo that borrows another brand's advert is not a model for client work:
   make the artwork our own.

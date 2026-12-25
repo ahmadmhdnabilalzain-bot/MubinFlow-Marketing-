@@ -1,0 +1,45 @@
+Independent review, scope no-drawn: live run, 2026-12-24.
+Real stdio library server, the build check, Chromium (software WebGL).
+The card pages were given a picture file that does not exist: the cards
+stayed flat colour.
+
+export orb: drawn_object - orb: refused, it draws a globe with orbit rings
+export blob: drawn_object - blob: refused, it draws an orrery of solid bodies
+export glass: drawn_object - glass: refused, it draws a glass star
+export sculpt: drawn_object - sculpt: refused, it draws a satin sculpture
+export star: drawn_object - star: refused, it draws a cut star and its frame
+export glow: drawn_object - glow: refused, it draws nested glass arches
+export gallery without atlas: atlas_needed
+export carousel without atlas: atlas_needed
+export marquee without atlas: atlas_needed
+export film without atlas: atlas_needed
+build check of exported beams: []
+build check of exported gallery: []
+build check of exported carousel: []
+beams in Chromium (picture file missing for the card ones): state=live
+gallery in Chromium (picture file missing for the card ones): state=live
+carousel in Chromium (picture file missing for the card ones): state=live
+
+Editor, film door and build check, run live (2026-12-24):
+editor /api/preset?preset=orb 400 orb: refused, it draws a globe with orbit r
+ings; objects are
+editor /api/schema?preset=glass 400 glass: refused, it draws a glass star; ob
+jects are never dra
+editor /api/export?preset=sculpt 400 sculpt: refused, it draws a satin sculpt
+ure; objects are nev
+editor /api/section?preset=blob&section=1 400 blob: refused, it draws an orre
+ry of solid bodies; objects a
+editor /?preset=star 400 star: refused, it draws a cut star and its frame; ob
+jects ar
+editor /api/preset?preset=beams 200 
+film gfx-badge {"shape":"tag","fi gfx-badge: shape "tag" refused, it draws a 
+thing; use a circ
+film gfx-badge {"shape":"burst"," gfx-badge: shape "burst" refused, it draws 
+a thing; use a ci
+film gfx-badge {"shape":"ribbon", gfx-badge: shape "ribbon" refused, it draws
+ a thing; use a c
+film recipe-offer-badge {"figure":{"text": accepted
+site build check svg.html ["svg.html: refused, it draws inline SVG that is no
+t one of our icons or the logo file; no object is drawn in 
+site build check canvas.html ["canvas.html: refused, it draws on a 2D canvas;
+ no object is drawn in code: use a picture, film or model file

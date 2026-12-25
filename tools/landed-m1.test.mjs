@@ -76,7 +76,8 @@ test('3 a playbook per area with steps and gate; fixtures invented', () => {
     assert.ok(t.includes('## Quality gate'), `${n} lacks a quality gate`);
   }
   const ex = read(`${D}m1-examples.md`);
-  assert.ok(/Daleel/.test(ex) && /Rasid/.test(ex) && /Rimal/.test(ex));
+  // the line audit renamed the third invented client
+  assert.ok(/Daleel/.test(ex) && /Rasid/.test(ex) && /Mawj/.test(ex));
   assert.ok(/invented/i.test(ex));
 });
 

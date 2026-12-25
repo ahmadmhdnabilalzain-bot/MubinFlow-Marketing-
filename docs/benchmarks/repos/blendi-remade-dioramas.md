@@ -93,6 +93,10 @@ Our pack covers product and place fidelity
 - The image-to-3D step is a third-party service with its own terms; we
   have not read them and must before any use.
 
+> **Overtaken, 2026-12-24.** The owner has since asked for 3D pages: a
+> brand site carries live 3D, film or 3D made in advance (LEDGER 5bb).
+> Our picture models are Nano Banana 3, Flux 3.1 and Muse Image 2.
+
 ## Verdict
 
 **Adapt**, ideas only.

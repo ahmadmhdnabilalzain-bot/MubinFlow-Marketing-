@@ -6,18 +6,18 @@ are USD, copied from the page; "not found" means the page gave none. A
 price in a row of `prices-fal.ts` only where the page states a figure for
 a stated unit. Full detail for every endpoint is in `fal-catalogue.md`.
 
+Record only. Served does not mean used: pictures are Nano Banana 3, Flux 3.1
+or Muse Image 2, films Muse Video 2 or Happy Wan; no lip-sync on finished
+clips, no generation upscaler and no 4K.
+
 ## What to know before using this
 
 - fal's model list is not whole: `bytedance/seedance-2.0/text-to-video`,
   priced in `prices-fal.ts`, answers its OpenAPI address but is absent from
   the list read on 2026-12-11. A model missing here may still exist.
-- Rows read but not added to `prices-fal.ts`: MiniMax H3, Happy Wan and Bria
-  film. The contract's hidden-name list (`marketing-hidden-names.ts`) does
-  not hold "minimax", "alibaba", "happy wan" or "bria", and the hidden-names
-  test fails a row whose key it cannot match. Add the names, then add the
-  rows: minimax/h3-max/text-to-video USD 0.08 a second at 768p;
-  alibaba/happy-wan/text-to-video USD 0.10 at 720p (prime 0.14);
-  bria/video/background-removal USD 0.14 a second.
+- Happy Wan rows are in `prices-fal.ts` and the hidden-name list holds its
+  names. Read but not added: minimax/h3-max/text-to-video USD 0.08 a second
+  at 768p and bria/video/background-removal USD 0.14 a second.
 - Direct prices not found: Seedream, Seedance, Kling, Veo, MiniMax and Wan
   film (other than Happy Wan). The makers' pages were read 2026-12-11 and
   either load their figures by script or do not carry them.

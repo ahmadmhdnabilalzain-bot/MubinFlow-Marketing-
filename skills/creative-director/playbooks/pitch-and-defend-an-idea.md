@@ -17,6 +17,12 @@ the idea. The routine client presentation of ordinary work is in
 budget. For a pitch: the `agency-recommendation` (or, for a service other than
 social media, the `win-plan`) from the strategist and account manager.
 
+## Meetings
+
+No meeting, call or human review with a client: the client reads and
+approves in the app. The meeting sections below are advice only, not a
+service we sell; put the same questions and arguments in writing.
+
 ## Chemistry and credentials meetings
 
 A first meeting is judged on whether the client would enjoy working
@@ -112,17 +118,18 @@ fix that breaks the idea. Do not defend; diagnose.
 
 ## Present smart-made work honestly
 
-- Say at the start which parts are smart-made and which tools made them;
-  never let the client discover it. Done when the first slide says so
+- Say at the start which parts are concept frames or generated scenes,
+  and never name tools or models (4bn); never let the client discover
+  it. Done when the first slide says so
   in a line.
-- Show the human decisions: who chose, who edited, who checked rights.
+- Show what was chosen, what was cut and why the rights are clear.
 - Never present smart work as a finished production: label it as a
   concept frame or animatic until it passes the review and the rights
   check ([smart assets](../frameworks/ai-asset-direction.md),
   [honest picture](../frameworks/honest-picture.md)).
-- Say what the final will cost if made for real, and what the smart
-  version cannot show (real product, real person, real result).
-- Name the risk: a client who loves an smart frame that cannot be
+- Say what the smart version cannot show (real product, real person,
+  real result). Quote no price.
+- Name the risk: a client who loves a smart frame that cannot be
   produced to that quality is a worse problem than a rough sketch.
 - Disclosure rules for published work: `ai-generated-content.md` in
   [compliance](../../compliance/SKILL.md).
@@ -135,11 +142,14 @@ or rate card, and no discount is offered.
 1. **State the scope.** The steps (brief, routes, development, kit,
    review rounds) and what the client gets to keep. Done when the
    scope is in the proposal.
-2. **State the rounds included.** A website and a logo have two rounds (4qr);
-   a logo is shown as five routes and a swap to another route counts as a
-   round; a social piece has two rounds (4qr). A further round is refused
-   plainly, and a new direction after the pick is refused because the pick is
-   locked after 5 minutes (4rk, 4rn) (`request-routing`). A correction of the
+2. **State the rounds included.** A website and a logo have two rounds
+   (4qr); a logo is shown as five routes and a swap to another route counts
+   as a round; a social piece has one round (5ba). A further round is
+   refused plainly, and a new direction after the pick is refused because the
+   logo pick is locked after 5 minutes (4rn) and a website build starts at
+   once (4yc) (4rk, `request-routing`). The way on (4gi): a new piece
+   from the package or a new order. A correction
+   of the
    client's own facts is free and never a round (4rl).
 3. **State what is not in scope:** media, the client's own approvals
    delay, translation of a final script in a new language.
@@ -157,7 +167,7 @@ line is on the first slide; the risk is named.
 
 ## Output
 
-The pitch or presentation deck and a dated meeting record; for an
+The pitch or presentation deck and a dated written record; for an
 approved idea, `creative-direction` signed and `review-decision`
 recorded. No new catalogued artifact.
 
@@ -165,16 +175,16 @@ recorded. No new catalogued artifact.
 
 - Presenting to the wrong person. Detect: the decision-maker was never
   named in step 2.
-- Five routes. Detect: the client picks the safest.
+- Five idea routes. Detect: the client picks the safest.
 - Defending by seniority. Detect: "in my experience" appears in your
   reply.
-- Pricing silently including production. Detect: the margin is
-  invisible to the client.
+- A price or production cost slipping into a proposal. Detect: any
+  figure of ours (4qq, 4qy).
 
 ## Effort
 
 Chemistry meeting prep: two hours. Tissue session: half a day. Big idea
-presentation prep: one to two days; the meeting, an hour.
+presentation prep: one to two days; we hold no meeting (4wd).
 
 ## Worked example: Daleel Home Care (fictional)
 
@@ -209,5 +219,5 @@ and what it costs") is untouched.
 ## More traps
 
 - Defending an idea by authority.
-- A pitch with no cost.
-- Showing five routes.
+- A pitch that never shows the cost of the wrong idea.
+- Showing five routes for one big idea.

@@ -22,7 +22,7 @@ were never opened because nothing led to them.
 - skills/seo-specialist/
 - skills/ppc-specialist/
 - skills/performance-lead/
-- skills/crm-email-specialist/
+- skills/crm-email/
 - and their evals folders
 
 

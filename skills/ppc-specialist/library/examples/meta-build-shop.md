@@ -13,8 +13,8 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 
 ## Every setting chosen
 
-- Objective: Sales, event: begin checkout first (400 x 7 / 35 = 80 a week on
-  the AED 35 cost goal for this event; purchases at AED 80 give 35).
+- Objective: Sales, event: begin checkout first (prospecting 300 x 7 / 35 = 60
+  a week at AED 35 a checkout; purchases at AED 80 give 26).
 - Structure: prospecting and retargeting campaigns (apart
   ([structure](../../frameworks/structure.md))).
 - Budget: prospecting AED 300, retargeting AED 100 (pool of retargeting is
@@ -43,12 +43,12 @@ a day each, interests per category, no exclusions, plugin pixel only.
 
 Cost to the client: AED 12,000 spread so thin that none of the six
 learns; the account reads "learning limited" for the month, while one
-ad set at AED 400 would have left learning in week 2.
+ad set at AED 300 on checkouts would have left learning in week 2.
 
 ## Traps in this case
 
 - **Purchase goal on day one.** AED 400 a day at AED 110 an order is
-  about 25 purchases a week, under 50; begin checkout reaches 80.
+  about 25 purchases a week, under 50; begin checkout reaches 60.
 - **Six ad sets by category.** Each buys about 4 orders a week and
   none leaves learning.
 - **Retargeting buyers.** Exclude buyers of the last 30 days or pay to

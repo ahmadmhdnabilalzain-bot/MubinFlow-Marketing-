@@ -1,7 +1,8 @@
 // The cost line of a concept-preview run (LEDGER 4qf): what each call is
 // likely to cost, from tools/lib/usage-prices.json, and the most five
 // concepts can cost: two rounds each, a prompt written again in each
-// round, one image and one judgement a round. The token counts are
+// round, every prompt read a second time, one image and one judgement a
+// round. The token counts are
 // allowances (the writer reads about 9 000 tokens and writes 1 500; the
 // image prompt and 2 references take about 3 000 tokens in and 1 680
 // tokens out at 2K; the judge reads four pictures and a long task); the
@@ -37,9 +38,11 @@ export function estimate(table, { writer, judge, n = 5, writerChars }) {
     + usd(rows, 'fal/google/nano-banana-3:out-text', ALLOW.image.text);
   const j = usd(rows, `anthropic/${judge}:in`, ALLOW.judge.in)
     + usd(rows, `anthropic/${judge}:out`, ALLOW.judge.out);
-  const perConcept = 2 * (2 * w + img + j);
-  const base = n * (w + img + j);
-  return { writer: w, image: img, judge: j, perConcept, base,
+  // every prompt is read a second time: the same pages, the same seat
+  const reading = w;
+  const perConcept = 2 * (2 * (w + reading) + img + j);
+  const base = n * (w + reading + img + j);
+  return { writer: w, reading, image: img, judge: j, perConcept, base,
     worst: n * perConcept, n };
 }
 
@@ -47,7 +50,8 @@ export function estimate(table, { writer, judge, n = 5, writerChars }) {
 export function costLine(e) {
   const f = (x) => x.toFixed(2);
   return `ESTIMATE concept-preview (USD, from tools/lib/usage-prices.json)`
-    + `: a prompt ${f(e.writer)}, an image ${f(e.image)}, a judgement `
+    + `: a prompt ${f(e.writer)} and its second reading `
+    + `${f(e.reading)}, an image ${f(e.image)}, a judgement `
     + `${f(e.judge)}; ${e.n} concepts at worst (two rounds each, a `
     + `prompt written twice a round): ${f(e.worst)}`;
 }

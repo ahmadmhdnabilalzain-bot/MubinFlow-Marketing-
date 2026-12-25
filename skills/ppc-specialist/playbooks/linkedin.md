@@ -59,10 +59,9 @@ B2B plan where buyers are identifiable by role, seniority or company.
   the test is cost per qualified meeting, read from the CRM report in
   step 11 [judgment]. Pause any ad set whose leads are under 30% in the
   target company band after 30 leads [judgment].
-- Arabic and English: one profile language per ad set, so run separate
-  ad sets; most UAE B2B buyers read English on LinkedIn, so test Arabic
-  only where the buyer is a government or family-business owner
-  [judgment].
+- Arabic and English: the client picks the languages on the order
+  (5bf). One profile language per ad set, so run separate ad sets;
+  most UAE B2B buyers read English on LinkedIn [judgment].
 - Company lists: a UAE list built from a trade licence database needs
   the client's right to use it; the consent rule is in the
   [compliance pack](../../compliance/SKILL.md).

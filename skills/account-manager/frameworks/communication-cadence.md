@@ -10,45 +10,34 @@ than two weeks; use a single channel and a single recap.
 
 ## The cadence
 
-- **Weekly**: 30-minute meeting and `client-update` (see
-  [Weekly client meeting](../playbooks/weekly-meeting.md)).
-- **Monthly**: `client-report` and a 20-minute walk-through.
-- **Quarterly**: business review with the economic buyer.
-- **Ad hoc**: approvals, urgent issues, bad news (same day).
-- **Daily**: none by default. Offer a daily check-in only during a launch, a
-  crisis or Ramadan peak, and end it by date.
+- **Weekly**: a written `client-update` (see
+  [Weekly client update](../playbooks/weekly-meeting.md)). No meetings or
+  calls with clients.
+- **Ads**: a live dashboard and a written monthly `client-report`.
+- **Content package**: one written report per period, 48 hours after it
+  ends.
+- **Ad hoc**: approvals, urgent issues, bad news (same day), all written.
 
 ## Channel rules
 
 Agree these in writing at kickoff and repeat them in the first update.
 
-- **Email**: the formal record: scope, approvals, invoices, reports, new orders,
-  anything quoting AED.
-- **Project tool**: work status, files, comments on deliverables.
-- **WhatsApp or another messaging app**: quick questions, nudges, a heads-up
-  call request, logistics. Often the client's default channel in the UAE; use
-  it, do not fight it, but fence it.
-- **Calls and meetings**: relationship, complex issues, bad news. Always
-  followed by a written recap.
+- **The client's app**: the formal record: approvals, reports, new orders,
+  work status, files and comments.
+- **Email**: reminders and written updates to the sign-up email.
+- No messaging app, phone call or meeting is a channel for us.
 
-Messaging-app boundaries [judgment]:
+Chat and voice-note rules in the app [judgment]:
 
 1. Decisions made in a chat are copied into the project tool or email the same
    day with "As agreed in chat on [date]: ...".
 2. No files of record, no credentials, no personal data sent in chat. Use the
    access checklist and the secure share route.
-3. Use one group per client, with named members only; remove people who leave
-   the account the same day.
+3. We answer no client WhatsApp chat: send the client to the app.
 4. Voice notes: reply in text; recap decisions in writing.
-5. Service hours stated at kickoff, aligned to the UAE working week (see
-   [UAE considerations](../uae.md)). Outside hours, an acknowledgement only.
-   Emergencies get a named number.
-6. Do not give personal numbers to every specialist; the Account Manager is the
-   single door unless the client agrees otherwise.
-7. If the business API is used for client contact, keep to the platform's window
-   rule: a business can reply freely only within 24 hours of the user's last
-   message, then needs an approved template [S7]. Opt-in is required before
-   proactive messages [S7].
+5. State at kickoff that replies follow the UAE working week (see
+   [UAE considerations](../uae.md)). Outside it, an acknowledgement only.
+   No phone number is given; urgent matters go by app alert and email.
 
 ## Response-time commitments
 
@@ -59,15 +48,16 @@ No credible benchmark exists for how fast B2B clients expect replies
   [judgment]; that is an acknowledgement, not an answer.
 - Answer routine questions within 1 working day; approvals chased on the
   schedule in [Approvals and decision trail](approvals-trail.md).
-- Urgent (something is live, wrong or costing money): 30 minutes to a person on
-  the phone, within service hours [judgment].
-- Never commit to 24/7 unless the contract prices it.
+- Urgent (something is live, wrong or costing money): a written message in
+  the app within 30 minutes, within service hours [judgment].
+- Never commit to 24/7.
 
-## Meeting preparation
+## Written notes
 
-Send the agenda and a one-page pre-read in advance. One vendor experiment found
-page-led meetings reached their goals more often (85 percent against 69 percent)
-[S23], but it was an internal study, so treat it as support, not proof.
+Put the answer first on one page. One vendor experiment found page-led
+meetings reached their goals more often (85 per cent against 69 per cent)
+[S23]; it was an internal study and about meetings, so it only supports a
+written page.
 
 ## Detecting channel failure
 
@@ -76,19 +66,19 @@ page-led meetings reached their goals more often (85 percent against 69 percent)
   Manager, and agree the route again.
 - Late-night messages become the norm. Fix: restate service hours, deliver the
   answer inside the window, do not reward after-hours.
-- A group grows beyond twelve people. Fix: split decisions from information.
 
 ## Worked mini-example
 
 Daleel's owner sends a voice note at 22:40: "Pause the ads in Al Ain, too many
 calls." Reply in text the next morning at 08:30: "Understood. I asked the ad
 owner to pause the Al Ain campaigns and it is done as of 08:20. Please confirm
-so I can log it. I will check capacity with Mariam at 12:00." Log the decision
+so I can log it. I will ask Mariam about capacity here at
+12:00." Log the decision
 and the owner's confirmation in the project tool.
 
 ## Failure modes
 
 - Agreeing "I am available any time". The client now expects it.
-- Letting the group chat run the account. Detect: no email trail.
-- Using chat for the formal record; no legal weight if there is a dispute and no
-  export. Fix: email confirms.
+- Letting the chat run the account. Detect: decisions with no record.
+- A decision left only in a chat line. Fix: record it in the app and confirm
+  by email.

@@ -78,7 +78,7 @@ and write the viewport.
 File: `web-qa.md`
 
 ### MQ31 (expert)
-Why is a visual-regression baseline signed by a person, not the tool?
+Why does the reviewer, not the tool, sign a visual-regression baseline?
 
 Expected answer: The first run writes the baseline and so claims the page was
 right. A reviewer in role signs it; otherwise a bug becomes the standard.
@@ -97,7 +97,7 @@ Which PDF standards does veraPDF check, and what does that mean for a PDF/X
 claim?
 
 Expected answer: PDF/A and PDF/UA, not PDF/X. A PDF/X pass needs the printer's
-or Acrobat's preflight (the owner's tool); the reviewer's first check cannot
+or Acrobat's preflight; the reviewer's first check cannot
 claim it.
 File: `qc-tools-register.md`
 
@@ -143,7 +143,7 @@ or both, and which matrix?
 
 Expected answer: Lab (Lighthouse mobile, three runs) because no field data
 exists, flagged lab, and `held: no field data`. Chromium and WebKit at phone
-and laptop, Arabic at 390 px, real iPhone held for the owner. Not Firefox-
+and laptop, Arabic at 390 px, real iPhone stated `not run`. Not Firefox-
 first, not a pixel diff before a baseline exists.
 File: `web-qa-run.md`
 

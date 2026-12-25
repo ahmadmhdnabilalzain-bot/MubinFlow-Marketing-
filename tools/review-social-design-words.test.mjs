@@ -57,7 +57,8 @@ test('a repaired piece is laid out again knowing why', async () => {
   const tasks = [];
   const seams = socialSeams({ base, job: 'j', jobsRoot: base,
     platform: 'instagram', agents: { repair: async () => w },
-    briefOf: async () => ({ business: 'S', sector: 'x', goals: 'y',
+    briefOf: async () => ({ languages: ['en'],
+        business: 'S', sector: 'x', goals: 'y',
       tone: 'z' }),
     designer: async (a) => { tasks.push(a.task);
       return JSON.stringify(standInDoc(1)); } });

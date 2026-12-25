@@ -9,7 +9,8 @@ Vertical 9:16 video, 43 seconds.
 
 ## hook_first_2s
 
-Blue BMW X5 M60i drives past city skyline with 'GABY'S X5 M60i' title, cutting
+Blue BMW X5 M60i drives past city skyline with '[DRIVER]'S X5 M60i' title,
+cutting
 to a woman driving and a close-up of a spinning wheel.
 
 ## shots
@@ -44,7 +45,7 @@ brushed metal.
 
 ## people
 
-One blonde woman (Gaby) in a beige jacket; natural facial expressions,
+One blonde woman ([driver]) in a beige jacket; natural facial expressions,
 smiling, speaking with synced lip movement, hands on steering wheel or door.
 
 ## product
@@ -67,7 +68,8 @@ Subtle speed-ramping and motion blur on rolling wheel shots.
 
 ## motion_graphics_and_type
 
-Bold red/white Latin title 'GABY'S X5 M60i'; animated white callout lines with
+Bold red/white Latin title '[DRIVER]'S X5 M60i'; animated white callout lines
+with
 Arabic labels; end card with 'EVERYDAY /MPLIFIED.' and Arabic tagline.
 
 ## on_screen_captions
@@ -97,7 +99,8 @@ Fast-paced, roughly 5 cuts per 10 seconds.
 
 ## ending_and_cta
 
-Gaby says 'See you next time'; black end card with 'EVERYDAY /MPLIFIED.', BMW
+[driver] says 'See you next time'; black end card with 'EVERYDAY /MPLIFIED.',
+BMW
 M logo, and Arabic tagline 'ارتقِ بتجربتك في القيادة'.
 
 ## ai_generation_notes

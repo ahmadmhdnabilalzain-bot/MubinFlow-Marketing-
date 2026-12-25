@@ -40,10 +40,10 @@ pixel sign up, page view, add to cart, purchase. A 2-second view is
 2 or more consecutive seconds or a click, whichever comes first; a
 15-second view is 15 seconds, 97% of the video or a click [S9141].
 Pixel-goal bids are subject to an event "exploration" phase [S9141].
-A pixel goal wants roughly 50 conversions in 7 days to work
-[unverified: vendor summary, not on the page read].
+Plan on about 25 conversions in 7 days for a pixel goal [judgment];
+50 is an unverified higher mark, not a gate.
 
-Rule: a small account without 50 events a week starts on landing page
+Rule: a small account without about 25 events a week starts on landing page
 views or leads from the form, then moves down the funnel when volume
 allows. Trap: bidding on purchase with 4 sales a week.
 
@@ -71,11 +71,11 @@ summary].
 ## UAE points
 
 UAE Snapchat reach is in the [UAE angle](../../uae.md); the audience is
-young, mobile and Arabic-first, so test Arabic copy and
-right-to-left text on device, and vertical 9:16 creative with sound
-and text safe from the interface. Snapchat is strong for QSR, retail,
-events and beauty; regulated sectors follow [regulated ads
-routing](../../frameworks/regulated-ads-routing.md).
+young and mobile. Ads are in the language the client
+chose (5bf); for Arabic check right-to-left text on device. Use vertical
+9:16 creative with sound, text safe from the interface. Snapchat is
+strong for QSR, retail, events and beauty; regulated sectors follow
+[regulated ads routing](../../frameworks/regulated-ads-routing.md).
 
 ## Choosing
 
@@ -89,4 +89,4 @@ routing](../../frameworks/regulated-ads-routing.md).
 - Collection or catalogue: fits a retailer with a feed.
 
 Failure modes: purchase goal with no events; Max Bid set too low so
-nothing delivers; edits in learning; English-only creative.
+nothing delivers; edits in learning.

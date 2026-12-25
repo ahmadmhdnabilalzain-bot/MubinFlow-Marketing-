@@ -154,7 +154,8 @@ test('the footer is one layout on every page, the home too', async () => {
 const ctx404 = () => {
   const page = (key, name, titleAr) => ({ key, name,
     files: { en: `en/${key}.html`, ar: `ar/${key}.html` },
-    copy: { seo: { titleAr } }, doc: { en: { footer: ['Foot'] } } });
+    copy: { text: { ar: { seoTitle: titleAr } } },
+    doc: { en: { footer: ['Foot'] } } });
   return { brand: 'Brand', languages: ['en', 'ar'], formKey: 'contact',
     pages: [page('home', 'Home', 'الرئيسية'),
       page('contact', 'Contact', 'اتصال')],
@@ -252,7 +253,7 @@ test('a product\'s questions stand under a heading where approved', () => {
 
 test('each page and language gets its own designed card', async () => {
   const out = fs.mkdtempSync(path.join(dir, 'site-'));
-  const page = { key: 'privacy', copy: { seo: {} }, doc: {
+  const page = { key: 'privacy', copy: { text: {} }, doc: {
     en: { lead: [{ k: 'h1', t: 'Privacy policy' }] },
     ar: { lead: [{ k: 'h1', t: 'إشعار الخصوصية' }] } } };
   const ctx = { out, brand: 'Brand', languages: ['en', 'ar'], pages: [page],

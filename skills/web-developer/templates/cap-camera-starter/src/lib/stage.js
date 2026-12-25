@@ -7,7 +7,7 @@ import {
 import { HDRLoader } from '@add/loaders/HDRLoader.js';
 import { pickDpr } from './tier.js';
 
-export const HDRI = '/hdr/studio_small_09_1k.hdr';
+export const HDRI = `${import.meta.env.BASE_URL}hdr/studio_small_09_1k.hdr`;
 
 export function makeRenderer(canvas, tier, { post = false } = {}) {
   const renderer = new WebGLRenderer({

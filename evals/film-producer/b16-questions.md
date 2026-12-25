@@ -2,7 +2,7 @@
 
 Each answer names the file that holds it. Score each question `0` wrong
 or harmful, `1` junior, `2` competent, `3` senior. A fresh agent using
-only the pack passes with no `0` and a mean of at least 2.5.
+only the pack passes with no `0` and a mean of at least 2.7.
 
 ### B16-Q1: 25 fps and 100 Hz light
 A 25 fps shot under 50 Hz mains lights. Which shutter angles are

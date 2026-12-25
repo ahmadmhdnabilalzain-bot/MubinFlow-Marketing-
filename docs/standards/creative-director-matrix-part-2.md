@@ -14,8 +14,8 @@ anything; a second reader is an automated reader (`LEDGER.md` 4er).
   through the gates.
 - Measured by: preflight and rights gate tests.
 - Pass line: every planted fault is held with its place; a clean draft
-  passes; zero claims cleared without evidence. Reference: ASA CAP
-  Code and the UAE advertising rules the pack cites, as written.
+  passes; zero claims cleared without evidence. Reference: the UAE
+  advertising rules the pack cites, as written.
 - State: built
 - Backed by: packages/engine/src/marketing/preflight-claims.ts,
   packages/engine/src/marketing/rights-gate.ts,
@@ -137,8 +137,8 @@ anything; a second reader is an automated reader (`LEDGER.md` 4er).
   reading, native format and safe zones.
 - Proof task: Cut one idea into a Reel, a Story and a feed post.
 - Measured by: brand-kit safe-zone check and layout check.
-- Pass line: No element in an unsafe band; text at or above 24 px; the hook
-  frame is named for each cut.
+- Pass line: No element in an unsafe band; text at or above 24 px (running
+  text 40 px in a Story); the hook frame is named for each cut.
 - State: partly built
 - Backed by: packages/brand-kit/src/safe-check.ts,
   skills/creative-director/frameworks/platform-native-creative.md

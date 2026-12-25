@@ -96,8 +96,8 @@ describe("what each document shows", () => {
   });
   it("motion: the three choices, and the one taken", () => {
     expect(marketingShownByDocument("website-motion-choice",
-      { choice: { motion: "3d" } }, ORDER)).toMatchObject({
-      shown: ["static", "3d", "animated"], picked: "3d" });
+      { choice: { motion: "made-3d" } }, ORDER)).toMatchObject({
+      shown: ["live-3d", "film", "made-3d"], picked: "made-3d" });
   });
   it("a document that shows nothing shows no options", () => {
     expect(marketingShownByDocument("seo-audit", {}, ORDER)).toBeNull();

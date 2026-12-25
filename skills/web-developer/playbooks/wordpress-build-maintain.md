@@ -2,9 +2,12 @@
 
 Verified: 2026-12-06
 
-**Trigger**: a new WordPress build, or care of an existing site
-(Sahaab Skin Clinic, Daleel Home Care).
-**Inputs**: hosting and admin access, the spec or change request, a
+**Trigger**: a new WordPress build, or a new order to change an
+existing site (Sahaab Skin Clinic, Daleel Home Care). No care plan is
+sold and no delivered site is kept (4qt, 4rz): update steps below are
+for the client's own people, or our own site.
+**Inputs**: a staff role the client grants (never their password or host
+login), the spec or change request, a
 list of installed plugins.
 **Output**: working site or change, change log entry, `qa-report`.
 
@@ -26,7 +29,7 @@ Recheck on the day you work.
    Done when staging and a restore test exist.
 2. **Install lean.** Core, one light theme (block theme or a
    minimal classic), no demo content, no preinstalled plugins.
-   Done when a blank page loads under 100 KB of HTML and CSS
+   Done when a blank page loads little HTML and CSS (aim 100 KB)
    combined. [judgment]
 3. **Plugins by need** (see [vet a plugin](vet-app-or-plugin.md)): SEO
    fields, forms, caching, security, backup, consent. One plugin
@@ -54,7 +57,7 @@ Recheck on the day you work.
   or through the `auto_update_plugin` filter in a must-use plugin; use
   it only for plugins that passed staging before. [S23]
 - Weekly: check updates; apply security and minor ones on staging, test
-  forms and tracking, then live (Tier 1 inside a mandate, see
+  forms and tracking, then live (our own site only, Tier 1, see
   [auto-fix limits](../frameworks/auto-fix-limits.md) if staged).
 - Monthly: major updates on staging, full QA, prepared for the client's
   release out of hours.
@@ -101,8 +104,9 @@ Run `--dry-run` before every search-replace; it handles serialised data.
 
 ## Effort
 
-Lean marketing site of five to ten pages: two to four days. Monthly
-care: two to four hours per site. [judgment]
+Lean marketing site of five to ten pages: two to four days. The
+client's own monthly care takes two to four hours per site; we sell no
+care plan (4qt). [judgment]
 
 ## Choosing
 

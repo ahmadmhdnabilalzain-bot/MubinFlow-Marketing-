@@ -16,7 +16,7 @@ colours: [accessibility evaluation](accessibility-evaluation.md).
 
 1. **Core colour(s):** one or two brand colours that carry
    recognition. Done when each has HEX, RGB, CMYK and a Pantone
-   reference.
+   reference. A new logo or card uses two colours at most.
 2. **Neutrals:** a light, a dark and two greys, for text and surfaces.
 3. **Accent:** one colour for calls to action; used rarely so it
    stays loud.
@@ -80,21 +80,22 @@ When the palette is fixed, a failing pair is solved with what the
 palette holds.
 
 1. **Compute every allowed pair** with
-   `node skills/creative-director/scripts/contrast.mjs <hex> <hex> ...`.
+   `skills/creative-director/scripts/contrast.mjs <hex> <hex> ...`.
    Done when the matrix shows each pair and its grade.
 2. **Prefer the one-ink reversal** (knock-out) from the existing
    palette. A second gold or a new green is not an option when the
    palette is fixed.
 3. **If no pair passes,** raise the size or the weight (large text
    needs 3:1), or open a palette change as a separate, signed decision.
-4. **Ask the printer about fringing** for fine reversed Arabic: thin
-   joins can fill in on press.
+4. **Have the client ask their printer about fringing** for fine
+   reversed Arabic: thin joins can fill in on press.
 
 Worked case (invented, Najm Pools): palette teal 1F5C5B, sand E8DCC8,
 gold B8923A. Gold on teal gives 2.63:1: it fails even for large text.
 Sand on teal gives 5.65:1: passes 4.5:1. The small line on the dark
 teal block is reversed in sand, inside the palette; gold stays off
-that block. Question to the printer: will fine reversed Arabic fringe?
+that block. Question for the client to put to their printer: will fine
+reversed Arabic fringe?
 
 ## Colour vision
 

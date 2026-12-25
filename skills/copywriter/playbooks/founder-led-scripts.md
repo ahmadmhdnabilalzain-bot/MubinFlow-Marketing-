@@ -18,8 +18,8 @@ loses viewers. Write beats and capture the voice first.
 ## Steps
 
 1. **Capture the voice before you write.** Record ten minutes of the
-   founder talking on the one point (a call, or a voice note they
-   record), get a transcript, and write from the transcript, using
+   founder talking on the one point (a voice note they record; we
+   hold no calls), get a transcript, and write from the transcript, using
    their own words and order. Ten short messages are not a
    substitute. Keep the founder's own words and order; the Arabic
    is formal MSA unless the client asked for a dialect (4rh)

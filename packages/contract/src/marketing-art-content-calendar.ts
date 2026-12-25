@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
-  MarketingLanguageChoice,
   MarketingPlatform,
   MarketingPostId,
   MarketingUtm,
@@ -28,6 +27,7 @@ import {
   requireBuiltFrom,
 } from "./marketing-attention-case";
 import { boundedText } from "./marketing-bounds";
+import { MarketingLanguageChoice } from "./marketing-order-languages";
 
 const Cadence = z.strictObject({
   platform: MarketingPlatform,
@@ -227,7 +227,7 @@ export const MarketingContentCalendarBody = z.strictObject({
   b.postAttentionCase.forEach((r, i) => {
     const m = b.postMessage.find((x) => x.id === r.id);
     const at = ["postAttentionCase", i, "case", "hook"];
-    if (m && m.hook !== r.case.hook.en && m.hook !== r.case.hook.ar) {
+    if (m && !Object.values(r.case.hook).includes(m.hook)) {
       ctx.addIssue({ code: "custom", path: at,
         message: "the hook of the case is the hook of the message" });
     }

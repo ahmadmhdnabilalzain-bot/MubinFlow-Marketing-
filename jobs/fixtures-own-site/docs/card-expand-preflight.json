@@ -1,0 +1,31 @@
+{
+  "pick": "card-s-3",
+  "fixes": {
+    "menu": [
+      "Home",
+      "Products",
+      "Marketing",
+      "About",
+      "Contact"
+    ],
+    "banned": [
+      "Pricing",
+      "Sign in",
+      "Contact sales"
+    ],
+    "noFigures": [
+      "MubinFlow - Marketing"
+    ]
+  },
+  "screens": [
+    "broker-home",
+    "client-claims",
+    "company-fleet",
+    "company-medical"
+  ],
+  "estimateUsd": 4,
+  "holds": [
+    "held (4ua): the creative director's review of the expanded concept needs the owner's one-step lift (as 4ym): an entry in org/gen-loop.json reviewHold.lifts for order mubinflow-ae-site, website-concept (its filed version), creative-director",
+    "before the build: the Arabic editor (Claude only) approves the Arabic half of the picked headline (\"English / Arabic\", 4qg, 4mn)"
+  ]
+}

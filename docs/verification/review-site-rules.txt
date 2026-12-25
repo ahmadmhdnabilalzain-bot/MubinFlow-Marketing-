@@ -1,0 +1,19 @@
+Review of claude/w-site-rules (5bb), 24 December 2026.
+
+Mended (test first, seen failing):
+1. packages/site-check/src/bar/rich-media.mjs: the plan was read next to
+   the page, so every page in a folder (/en/, /ar/) failed.
+   packages/site-check/tests/review-rich-root.test.ts
+2. tools/lib/rich-ask.mjs, website-makers.mjs: the design was not told
+   the client's choice; a design without it passed and failed at build.
+   tools/review-rich-ask.test.mjs
+
+Live run (built film site, Chromium, scanRich on /en/):
+  before: FAIL no rich-media.json; a brand site names live-3d, film or
+          made-3d and why (5bb)
+  after:  PASS carries film
+
+Checks: line length ok; site-check vitest 59/59, tsc clean; 22 tool
+test files of the flow 169/170, 0 fail (1 todo); the package tests
+named by the website asks pass; contract 3941/3941, engine 3019/3019.
+The tool tests named by the asks: 6 fail, the same 6 on the base.

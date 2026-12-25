@@ -83,6 +83,9 @@ export interface JobPorts {
   /** Moves an approved month's working files to storage (disk-clean.ts
    * `diskCleanJob`); absent: the job reports "not connected". */
   cleanDisk?(client: string, slot: string): Promise<JobResult>;
+  /** Names the voices a client's orders hold that are about to go
+   * (tools/lib/voice-watch.mjs); absent: the job is off. */
+  watchVoices?(client: string, week: string): Promise<JobResult>;
   /** One more try of a job that gave up, by another route; null when
    * the job has none. Absent: no job has one. */
   alternativeRoute?(client: string, job: string, slot: string):
@@ -99,7 +102,9 @@ export interface JobPorts {
   /** The website orders of a client; absent: none are run. */
   websiteOrders?: WebsiteOrderPorts;
   /** The logo orders of a client (logo-ports.ts); absent: none. */
-  logoOrders?: WebsiteOrderPorts;
+  logoOrders?: WebsiteOrderPorts & {
+    /** Why this host cannot take the order's next step at all. */
+    stuck?(client: string, order: string): Promise<string | null> };
   /** The logo order's events, for the client's own steps (mails,
    * reminder, silence, delivery); absent: none are told. */
   logoClient?: { events: import("./logo-ports").LogoEvents };

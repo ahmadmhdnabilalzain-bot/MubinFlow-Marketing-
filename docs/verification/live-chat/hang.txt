@@ -1,0 +1,4 @@
+[77s] sent to an agent that will not answer three times
+[668s] picture 12-hung-three-times-honest-line: You | We are a family bakery in Dubai, like https://example.com/ | Us | Still working on it. I will come back to you here. I am studying what you told me. | Us | Still working on it. I will come back to you here. I am studying what you told me. | Us | Still working on it. I will come back to you here. I am studying what you told me. | Us | Our fault. Your words are safe and our team knows. | I am studying what you told me. | Reply in the chat
+[795s] picture 13-hung-then-answered: Reply in the chat
+[795s] main:

@@ -26,8 +26,8 @@ transcript and the speaker's contact.
    B problem-method-result, C story, D loop), write the beat sheet, and
    fit the seconds. Done when each beat has an image and a line.
 3. **Write the caption.** Use the
-   [caption rules](caption-rules.md); run
-   `node skills/social-media-manager/scripts/caption-check.mjs
+   [caption rules](caption-rules.md); the gate runs
+   `skills/social-media-manager/scripts/caption-check.mjs
    --platform <p> --file caption.txt`; clear every flag or note why
    it stays.
 4. **Set accessibility.** Alt text (run `--alt`), captions proofed in
@@ -35,7 +35,8 @@ transcript and the speaker's contact.
    [accessibility settings](accessibility-settings.md).
 5. **If a clip.** Cut by the
    [audio clips](audio-clips.md) method, get the
-   speaker's written approval, and vary the first line per platform.
+   speaker's written approval, and keep one first line on every
+   platform.
 6. **Check the law and the calendar.** UAE content rules in
    [uae.md](../../uae.md), permits for creators and shoots, no joke on a
    solemn day; then the [pre-publish list](../../checklists/pre-publish.md).

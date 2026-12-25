@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 **Trigger**: a client asks for AR, sound, a fluid type system or a
-client-side data feature on a site you build or maintain. For other
+client-side data feature on a site you build. For other
 work use the engineering playbook, `../f4/engineering-build-to-handoff.md`.
 
 **Inputs**: the brief, the audience's devices (analytics or the
@@ -41,8 +41,7 @@ client's own figures), the brand files, the current page weights.
 - Weights within budget; the heavy script loads late.
 - Real-device result or a stated gap; no AR claim from a desktop run.
 - Zoom, keyboard, reduced motion and RTL checked.
-- Paid tools named "settled by the managing-director agent"; nothing
-  bought or assumed.
+- Paid tools named "needs the owner"; nothing bought or assumed.
 
 **Engineering note** (hand-in): feature, technique and rung, files and
 weights, fallbacks, test list with results and gaps, review date.

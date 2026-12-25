@@ -1,5 +1,7 @@
 # Offline and earned media: out-of-home, radio, press
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-10. Authority pages and rate cards could not be opened in this
 build; permit and price facts are `[unverified]` or `[judgment]`. Planning only:
 the strategist decides when, where and how it is measured. The client buys and
@@ -67,7 +69,7 @@ Do not report impressions from the media owner as results.
   versions per station.
 - Measure: a unique phone number or web path spoken once; call
   volume and search lift as for out-of-home.
-- Script and voice belong to the Copywriter and Sound Designer;
+- Script and voice belong to the Copywriter and Film Editor;
   Arabic reading checked by the Arabic Editor.
 
 ## Press and Arabic media relations

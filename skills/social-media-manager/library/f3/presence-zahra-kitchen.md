@@ -4,6 +4,10 @@ Fictional client. Follows the
 [build-platform-presence playbook](build-platform-presence.md).
 Dated 2027-03-01. Every figure is invented for the example.
 
+**Advice only: not a service we sell.** Group moderation is the client's; where
+the plan below names the agency's manager as moderator, read a person
+of the client.
+
 ## Brief
 
 Zahra Kitchen is a home-cooking brand in Sharjah selling weekly
@@ -30,10 +34,10 @@ programme, a Snap Lens.
 - **Not a Lens**: a build costs more than one week of box sales and
   nothing in the product is tried on.
 
-## Step 3: decisions for the managing-director agent
+## Step 3: spend decisions
 
-None spent. A boost for the Group's launch post goes to the managing-director
-agent (spend); recommended AED 0 for the first month and review.
+None spent. A boost for the Group's launch post is ad spend and goes to
+the client; recommended AED 0 for the first month and review.
 
 ## Step 4: dated facts (checked 2027-03-01)
 
@@ -83,14 +87,14 @@ reels plan.
 ## Gate read
 
 Platform file named, nearest alternative answered, all facts dated
-or sourced, access owned by the client, managing-director decision listed, rules
+or sourced, access owned by the client, spend decision listed, rules
 in two languages, stop rule present. Passed.
 
 ## Notes on the example
 
 The platform was chosen against three options with capacity four hours
 a week and a goal in boxes a week. Copy the method: write the case,
-name the nearest alternative and why not, set a 30-day pilot with one
+name the nearest alternative and why not, set a 6-week pilot with one
 deciding metric and an exit number, check live facts on the day
 (Live needs a public account with 1,000 followers [S15008]; trial
 reels need 200 on a professional account [S144]).

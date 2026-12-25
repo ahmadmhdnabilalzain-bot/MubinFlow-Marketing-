@@ -1,0 +1,365 @@
+Pack lane: analyst. Read 2026-12-24.
+
+Files read whole: 177 of 177. Files mended: 60.
+Each line: file | read | what was mended (lines added/removed).
+
+## marketing-analyst: 124 files
+skills/marketing-analyst/SKILL.md
+  whole | mended +5 -4
+skills/marketing-analyst/checklists/pre-handoff.md
+  whole | no change
+skills/marketing-analyst/checklists/report-review.md
+  whole | no change
+skills/marketing-analyst/checklists/review-and-coaching.md
+  whole | no change
+skills/marketing-analyst/checklists/review-recommendation.md
+  whole | no change
+skills/marketing-analyst/examples/arabic-summary-wajeeh.md
+  whole | no change
+skills/marketing-analyst/examples/caveat-khazna.md
+  whole | mended +2 -2
+skills/marketing-analyst/examples/client-report-daleel.md
+  whole | mended +2 -1
+skills/marketing-analyst/examples/dashboard-tharwa.md
+  whole | no change
+skills/marketing-analyst/examples/dup-correction-libas.md
+  whole | no change
+skills/marketing-analyst/examples/effectiveness-case-daleel.md
+  whole | no change
+skills/marketing-analyst/examples/geo-limits-qasr.md
+  whole | no change
+skills/marketing-analyst/examples/incident-layali.md
+  whole | no change
+skills/marketing-analyst/examples/launch-funnel-marsa.md
+  whole | no change
+skills/marketing-analyst/examples/learning-log-rimal.md
+  whole | mended +2 -1
+skills/marketing-analyst/examples/measurement-plan-sahaab.md
+  whole | mended +9 -6
+skills/marketing-analyst/examples/mix-model-brief-hadiya.md
+  whole | no change
+skills/marketing-analyst/examples/performance-report-rimal.md
+  whole | mended +1 -1
+skills/marketing-analyst/examples/quality-tile-rihla.md
+  whole | no change
+skills/marketing-analyst/examples/report-bridge-dibba.md
+  whole | no change
+skills/marketing-analyst/examples/setting-change-bayan.md
+  whole | no change
+skills/marketing-analyst/examples/staged-test-noor.md
+  whole | mended +1 -1
+skills/marketing-analyst/examples/wrong-sign-zaytoun.md
+  whole | mended +1 -1
+skills/marketing-analyst/frameworks/analysis-traps.md
+  whole | no change
+skills/marketing-analyst/frameworks/analytics-data-model.md
+  whole | no change
+skills/marketing-analyst/frameworks/baselines-seasonality.md
+  whole | no change
+skills/marketing-analyst/frameworks/brand-measurement.md
+  whole | mended +1 -1
+skills/marketing-analyst/frameworks/brand-perception-tracking.md
+  whole | mended +4 -3
+skills/marketing-analyst/frameworks/chart-choice.md
+  whole | no change
+skills/marketing-analyst/frameworks/cohort-ltv-funnel.md
+  whole | no change
+skills/marketing-analyst/frameworks/consent-and-privacy.md
+  whole | mended +10 -8
+skills/marketing-analyst/frameworks/creative-test-reading.md
+  whole | mended +7 -2
+skills/marketing-analyst/frameworks/dashboard-tool.md
+  whole | no change
+skills/marketing-analyst/frameworks/data-cleaning-decisions.md
+  whole | no change
+skills/marketing-analyst/frameworks/data-quality-checks.md
+  whole | no change
+skills/marketing-analyst/frameworks/escalation-record.md
+  whole | no change
+skills/marketing-analyst/frameworks/incident-note-format.md
+  whole | no change
+skills/marketing-analyst/frameworks/insight-writing.md
+  whole | no change
+skills/marketing-analyst/frameworks/list-health-and-deliverability.md
+  whole | mended +3 -0
+skills/marketing-analyst/frameworks/llm-assisted-analysis.md
+  whole | no change
+skills/marketing-analyst/frameworks/media-mix-incrementality.md
+  whole | no change
+skills/marketing-analyst/frameworks/mix-model-spec.md
+  whole | no change
+skills/marketing-analyst/frameworks/opportunity-sizing.md
+  whole | mended +3 -2
+skills/marketing-analyst/frameworks/personal-data-reports.md
+  whole | no change
+skills/marketing-analyst/frameworks/platform-vs-analytics.md
+  whole | no change
+skills/marketing-analyst/frameworks/report-completeness.md
+  whole | no change
+skills/marketing-analyst/frameworks/reporting-apis.md
+  whole | no change
+skills/marketing-analyst/frameworks/reporting-tool-limits.md
+  whole | no change
+skills/marketing-analyst/frameworks/retired-metrics.md
+  whole | no change
+skills/marketing-analyst/frameworks/signal-vs-noise.md
+  whole | no change
+skills/marketing-analyst/frameworks/spreadsheet-methods.md
+  whole | no change
+skills/marketing-analyst/frameworks/sql-and-bigquery.md
+  whole | mended +2 -2
+skills/marketing-analyst/frameworks/staged-budget-format.md
+  whole | no change
+skills/marketing-analyst/frameworks/stakeholder-challenge.md
+  whole | mended +5 -5
+skills/marketing-analyst/library/g7/anomaly-detection.md
+  whole | no change
+skills/marketing-analyst/library/g7/app-cohorts.md
+  whole | no change
+skills/marketing-analyst/library/g7/arabic-name-matching.md
+  whole | mended +3 -2
+skills/marketing-analyst/library/g7/arabic-reporting.md
+  whole | no change
+skills/marketing-analyst/library/g7/basket-analysis.md
+  whole | mended +2 -2
+skills/marketing-analyst/library/g7/bayesian-reading.md
+  whole | no change
+skills/marketing-analyst/library/g7/causal-methods.md
+  whole | no change
+skills/marketing-analyst/library/g7/descriptive-statistics.md
+  whole | mended +1 -1
+skills/marketing-analyst/library/g7/example-causal-readout-sharjah-cafes.md
+  whole | no change
+skills/marketing-analyst/library/g7/example-rfm-najm-pharmacy.md
+  whole | mended +2 -1
+skills/marketing-analyst/library/g7/example-stats-readout-zahra-home.md
+  whole | no change
+skills/marketing-analyst/library/g7/index.md
+  whole | no change
+skills/marketing-analyst/library/g7/multiple-comparisons.md
+  whole | no change
+skills/marketing-analyst/library/g7/organic-analytics.md
+  whole | no change
+skills/marketing-analyst/library/g7/playbook-causal-readout.md
+  whole | no change
+skills/marketing-analyst/library/g7/playbook-customer-analytics.md
+  whole | mended +3 -0
+skills/marketing-analyst/library/g7/playbook-statistics-readout.md
+  whole | no change
+skills/marketing-analyst/library/g7/power-by-metric.md
+  whole | no change
+skills/marketing-analyst/library/g7/promotion-lift.md
+  whole | no change
+skills/marketing-analyst/library/g7/propensity-churn.md
+  whole | no change
+skills/marketing-analyst/library/g7/regression.md
+  whole | no change
+skills/marketing-analyst/library/g7/response-curves.md
+  whole | no change
+skills/marketing-analyst/library/g7/segmentation-rfm.md
+  whole | mended +1 -1
+skills/marketing-analyst/library/g7/share-of-search.md
+  whole | mended +1 -1
+skills/marketing-analyst/library/g7/social-influencer-lift.md
+  whole | mended +4 -1
+skills/marketing-analyst/library/l7/bigquery-cost-and-schema.md
+  whole | no change
+skills/marketing-analyst/library/l7/clarity-setup.md
+  whole | no change
+skills/marketing-analyst/library/l7/duckdb-local-analysis.md
+  whole | mended +2 -1
+skills/marketing-analyst/library/l7/ecommerce-reporting-pack.md
+  whole | mended +3 -2
+skills/marketing-analyst/library/l7/example-ecommerce-mirsal-fresh.md
+  whole | no change
+skills/marketing-analyst/library/l7/example-warehouse-sidra-books.md
+  whole | no change
+skills/marketing-analyst/library/l7/gtm-reference.md
+  whole | no change
+skills/marketing-analyst/library/l7/index.md
+  whole | no change
+skills/marketing-analyst/library/l7/looker-blends.md
+  whole | no change
+skills/marketing-analyst/library/l7/mmm-run-guide.md
+  whole | no change
+skills/marketing-analyst/library/l7/pipelines-and-scheduling.md
+  whole | no change
+skills/marketing-analyst/library/l7/playbook-ecommerce-report.md
+  whole | no change
+skills/marketing-analyst/library/l7/playbook-warehouse-build.md
+  whole | no change
+skills/marketing-analyst/library/l7/python-recipes.md
+  whole | no change
+skills/marketing-analyst/library/l7/report-data-protection.md
+  whole | no change
+skills/marketing-analyst/playbooks/anomaly-alerts.md
+  whole | mended +7 -3
+skills/marketing-analyst/playbooks/attribution-incrementality.md
+  whole | no change
+skills/marketing-analyst/playbooks/dashboard-build.md
+  whole | no change
+skills/marketing-analyst/playbooks/data-collection.md
+  whole | no change
+skills/marketing-analyst/playbooks/deep-dive.md
+  whole | no change
+skills/marketing-analyst/playbooks/effectiveness-case.md
+  whole | no change
+skills/marketing-analyst/playbooks/experiment-analysis.md
+  whole | no change
+skills/marketing-analyst/playbooks/forecast-and-pacing.md
+  whole | no change
+skills/marketing-analyst/playbooks/measurement-method.md
+  whole | no change
+skills/marketing-analyst/playbooks/measurement-plan.md
+  whole | mended +6 -4
+skills/marketing-analyst/playbooks/monthly-client-report.md
+  whole | mended +4 -2
+skills/marketing-analyst/playbooks/monthly-learning-log.md
+  whole | no change
+skills/marketing-analyst/playbooks/report-automation.md
+  whole | mended +5 -4
+skills/marketing-analyst/playbooks/tracking-audit.md
+  whole | no change
+skills/marketing-analyst/playbooks/weekly-analysis.md
+  whole | mended +2 -1
+skills/marketing-analyst/scripts/export-checks.mjs
+  whole | no change
+skills/marketing-analyst/scripts/export-checks.test.mjs
+  whole | no change
+skills/marketing-analyst/scripts/pull-checks.mjs
+  whole | no change
+skills/marketing-analyst/scripts/pull-checks.test.mjs
+  whole | no change
+skills/marketing-analyst/scripts/stat-checks.mjs
+  whole | no change
+skills/marketing-analyst/scripts/stat-checks.test.mjs
+  whole | no change
+skills/marketing-analyst/sources.md
+  whole | mended +6 -7
+skills/marketing-analyst/templates/client-report.md
+  whole | mended +1 -1
+skills/marketing-analyst/templates/effectiveness-case.md
+  whole | no change
+skills/marketing-analyst/templates/learning-log.md
+  whole | no change
+skills/marketing-analyst/templates/measurement-plan.md
+  whole | mended +2 -1
+skills/marketing-analyst/templates/performance-dashboard.md
+  whole | no change
+skills/marketing-analyst/templates/performance-report.md
+  whole | mended +3 -2
+skills/marketing-analyst/tools.md
+  whole | no change
+skills/marketing-analyst/uae.md
+  whole | no change
+
+## scrapecreators: 23 files
+skills/scrapecreators/SKILL.md
+  whole | mended +3 -3
+skills/scrapecreators/ad-libraries.md
+  whole | no change
+skills/scrapecreators/adapter.md
+  whole | no change
+skills/scrapecreators/bulk-and-pagination.md
+  whole | no change
+skills/scrapecreators/credits-and-costs.md
+  whole | no change
+skills/scrapecreators/errors-and-recovery.md
+  whole | mended +4 -4
+skills/scrapecreators/facebook.md
+  whole | mended +1 -2
+skills/scrapecreators/how-the-api-works.md
+  whole | no change
+skills/scrapecreators/instagram.md
+  whole | no change
+skills/scrapecreators/integrations.md
+  whole | no change
+skills/scrapecreators/linkedin.md
+  whole | no change
+skills/scrapecreators/other-platforms.md
+  whole | no change
+skills/scrapecreators/reading-the-data.md
+  whole | no change
+skills/scrapecreators/recipes-community.md
+  whole | mended +4 -3
+skills/scrapecreators/recipes-competitors.md
+  whole | mended +5 -5
+skills/scrapecreators/recipes-trends.md
+  whole | no change
+skills/scrapecreators/routes.md
+  whole | no change
+skills/scrapecreators/sources.md
+  whole | no change
+skills/scrapecreators/terms-and-privacy.md
+  whole | no change
+skills/scrapecreators/tiktok.md
+  whole | mended +2 -2
+skills/scrapecreators/uae-use.md
+  whole | mended +5 -4
+skills/scrapecreators/x-twitter.md
+  whole | no change
+skills/scrapecreators/youtube.md
+  whole | no change
+
+## zernio: 30 files
+skills/zernio/SKILL.md
+  whole | mended +1 -1
+skills/zernio/account-model.md
+  whole | no change
+skills/zernio/advanced-methods.md
+  whole | no change
+skills/zernio/analytics.md
+  whole | mended +6 -5
+skills/zernio/captions-and-first-comment.md
+  whole | mended +7 -5
+skills/zernio/comments-api.md
+  whole | mended +3 -3
+skills/zernio/connect-flow.md
+  whole | no change
+skills/zernio/connect-per-platform.md
+  whole | mended +3 -3
+skills/zernio/errors-and-retries.md
+  whole | no change
+skills/zernio/examples-b2b-gym.md
+  whole | mended +13 -11
+skills/zernio/examples-cafe-clinic.md
+  whole | mended +10 -14
+skills/zernio/facebook-posting.md
+  whole | mended +5 -2
+skills/zernio/instagram-posting.md
+  whole | mended +18 -14
+skills/zernio/limits-against-native.md
+  whole | mended +6 -6
+skills/zernio/media-and-uploads.md
+  whole | mended +2 -2
+skills/zernio/other-platforms-posting.md
+  whole | mended +13 -6
+skills/zernio/playbook-schedule-a-month.md
+  whole | mended +9 -7
+skills/zernio/posting-request.md
+  whole | no change
+skills/zernio/pricing-and-cost.md
+  whole | mended +4 -4
+skills/zernio/rate-limits-and-caps.md
+  whole | mended +7 -5
+skills/zernio/scheduling-and-queues.md
+  whole | mended +1 -1
+skills/zernio/scopes-and-access.md
+  whole | no change
+skills/zernio/scripts/check-zernio-plan.mjs
+  whole | no change
+skills/zernio/scripts/check-zernio-plan.test.mjs
+  whole | no change
+skills/zernio/scripts/zernio-rules-2.mjs
+  whole | mended +1 -1
+skills/zernio/scripts/zernio-rules.mjs
+  whole | mended +2 -0
+skills/zernio/sources.md
+  whole | no change
+skills/zernio/tiktok-posting.md
+  whole | no change
+skills/zernio/time-zones-gulf.md
+  whole | no change
+skills/zernio/webhooks.md
+  whole | no change
+

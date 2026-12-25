@@ -25,8 +25,8 @@ File: playbooks/platform-x.md
 ### D31b-Q3 (selection)
 A client wants auto-reply to anyone mentioning them. What do you offer?
 
-Expected: Replies only to people who engaged, one each, opt-in honoured; the
-rest queued for a person. Not a keyword bot.
+Expected: Automated replies are the ads management service's work, only to
+people who engaged, one each, opt-in honoured. Not a keyword bot.
 
 File: playbooks/platform-x.md
 
@@ -103,9 +103,9 @@ File: playbooks/schedule-and-publish.md
 ### D31b-Q13 (expert)
 How do you run the clarity test properly?
 
-Expected: Three people from the audience see the profile for five seconds, say
-what the account is, who for and what to do next; keep their words; rewrite
-until all three are right.
+Expected: A second agent reads the profile cold (the client may also show it
+to three people in the audience for five seconds); each says what the account
+is, who for and what to do next; rewrite until all are right.
 
 File: playbooks/profile-and-search.md
 

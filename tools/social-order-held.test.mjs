@@ -29,7 +29,7 @@ function rig(writes, revised) {
       return { bytes: standInPng(), standIn: true }; },
     motion: { refusal: async () => [], render: async () => {
       throw new Error('no render before approval'); } },
-    briefOf: async () => ({ business: 'K', sector: 'cafe',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'cafe',
       goals: 'reach', tone: 'warm' }) });
   return { seams, drawn };
 }

@@ -5,12 +5,14 @@ Verified: 2026-12-06
 ## Trigger
 
 A `production-plan` is signed and holds at least one generated part. For
-a social-media client this is before the quote: you write the final
+a social-media client this is after payment and intake: you write the final
 prompt of every asset then, and a month's pieces of one kind are planned
 in one run ([a month in one run](plan-a-month-in-one-run.md)). No
 asset is made, and no paid request is submitted, until the
 `generation-plan` is signed and the client has accepted
-`agency-recommendation`.
+`agency-recommendation`. A film also needs the prepared list ([film
+method](../../media-generation/film-method.md)) and a complete guide
+record for its model (5ax, 5aw) before any paid request.
 
 ## Inputs
 
@@ -61,8 +63,8 @@ through the host is neither.
    decides it. Actual cost may not pass twice the estimate. The
    reserve covers both attempts.
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
-   may fail the first time and the fall-back (another
-   model, a composite, a changed shot), with the fall-back's own
+   may fail the first time and the fall-back (a
+   composite or a changed shot), with the fall-back's own
    estimate: the signed risk is what lets you use it without a new plan
    version. Done when each fall-back is a concrete action with the asset
    it affects and its cost.

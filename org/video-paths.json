@@ -8,7 +8,9 @@
   "to them (LEDGER 4ot, 4ox). notes: a model is given the note, not",
   "frames. not-claude: code or a person only. open: frames reach a",
   "model through a tool answer or the runner; each is debt under 4ox,",
-  "and the list can only shrink. tools/video-paths.test.mjs holds it."
+  "and the list can only shrink. owner-5cn: the owner's order of 24 Dec:",
+  "agents check the visuals of the clean pool's cases; one tool, no more.",
+  " tools/video-paths.test.mjs holds it."
  ],
  "paths": [
   {
@@ -222,6 +224,11 @@
    "why": "ffmpeg or pixel work; no model call"
   },
   {
+   "path": "packages/studio/src/titles/frames.ts",
+   "status": "not-claude",
+   "why": "draws one blank frame for a title; no model call"
+  },
+  {
    "path": "packages/video-tools/src/contact-sheet.ts",
    "status": "not-claude",
    "why": "contact sheet for people; no model call reads it"
@@ -290,6 +297,11 @@
    "path": "packages/worker-service/src/social-order-types.ts",
    "status": "notes",
    "why": "names a contact sheet file; a model reads the note"
+  },
+  {
+   "path": "tools/live/frame-rate/proof.mjs",
+   "status": "not-claude",
+   "why": "draws test-pattern frames for the rate proof; no model call"
   },
   {
    "path": "tools/film-long-proof.mjs",
@@ -435,6 +447,51 @@
    "path": "tools/visit-shots.mjs",
    "status": "not-claude",
    "why": "pictures of a website visit; no model call"
+  },
+  {
+   "path": "tools/lib/genfilm-standins.mjs",
+   "status": "not-claude",
+   "why": "a grey stand-in picture; no model judges it"
+  },
+  {
+   "path": "tools/lib/social-genfilm-block.mjs",
+   "status": "not-claude",
+   "why": "joins Blender renders with ffmpeg; no model call"
+  },
+  {
+   "path": "tools/lib/social-genfilm-draw.mjs",
+   "status": "not-claude",
+   "why": "fits a still cast or place photo; no film frame"
+  },
+  {
+   "path": "tools/lib/social-genfilm-ports.mjs",
+   "status": "not-claude",
+   "why": "last frame extends a shot on the video model, not Claude"
+  },
+  {
+   "path": "tools/lib/motion-model-testkit.mjs",
+   "status": "not-claude",
+   "why": "stand-in frames for the made-3D dry run; no model gets them"
+  },
+  {
+   "path": "tools/lib/website-motion-maker.mjs",
+   "status": "not-claude",
+   "why": "the reduced-motion still for the site; no model is given it"
+  },
+  {
+   "path": "tools/walk-live.mjs",
+   "status": "not-claude",
+   "why": "shrinks filed still pictures for the proof folder"
+  },
+  {
+   "path": "packages/video-tools/src/stills.ts",
+   "status": "not-claude",
+   "why": "closed: order_pictures refuses sheet and still (4ox)"
+  },
+  {
+   "path": "tools/clean-pool-pictures.mjs",
+   "status": "owner-5cn",
+   "why": "still sheets of the reference website cases; seats see them"
   }
  ]
 }

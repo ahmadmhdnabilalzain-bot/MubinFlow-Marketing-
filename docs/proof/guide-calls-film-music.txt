@@ -1,0 +1,8 @@
+== call: draft, 22118 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== call: review, 22172 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== call: adjust, 22221 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sent {"prompt":"draft v1 Instrumental only, no voice.","music_length_ms":8000,"model_id":"music_v2_5","force_instrumental":true,"sign_with_c2pa":true}
+== sent {"prompt":"draft v2 Instrumental only, no voice.","music_length_ms":8000,"model_id":"music_v2_5","force_instrumental":true,"sign_with_c2pa":true}

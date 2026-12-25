@@ -11,8 +11,7 @@ import { arabicFaults, contrast, detailFaults, typeFaults } from
 const fault = (ban, code, msg) => `ban-${ban} ${code}: ${msg}`;
 export const MIN_INSET_PX = 20;
 export const MIN_CONTRAST = 4.5;
-const DEFAULT_RGB = { '#ff0000': 80, '#0000ff': 80, '#00ff00': 80,
-  '#000000': 93 };
+const DEFAULT_RGB = { '#ff0000': 80, '#0000ff': 80, '#00ff00': 80 };
 const AR_PREFIX = new RegExp('^(\\u0627\\u0644\\u0647\\u0627\\u062a'
   + '\\u0641|\\u0647\\u0627\\u062a\\u0641|\\u0627\\u0644\\u0628'
   + '\\u0631\\u064a\\u062f|\\u0627\\u0644\\u0645\\u0648\\u0642'
@@ -59,12 +58,11 @@ export function directionFaults(r) {
       + `${r.htmlLang} ${r.htmlDir}; it must be ${want}`)] : [];
 }
 
-/** Items 80, 93: no colour-picker red, green or blue, no pure black. */
+/** Item 80: no colour-picker red, green or blue. */
 export function defaultColourFaults(r) {
   return dedupe(r.hexes.map((h) => h.toLowerCase()).filter((h) =>
     DEFAULT_RGB[h]).map((h) => fault(DEFAULT_RGB[h], 'default-colour',
-    `${h} off the colour picker (use a deep near-black or the client `
-    + 'colour)')));
+    `${h} off the colour picker (use the client colour)`)));
 }
 
 /** Items 52, 79, 88: every text pair holds 4.5:1 (screen type, ruling 5). */

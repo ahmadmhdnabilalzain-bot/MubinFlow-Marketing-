@@ -2,8 +2,8 @@
 Every source below was opened on the retrieval date; the vendor's
 documentation host refuses direct requests from the build environment,
 so those pages were read through a web reader. The TikTok Commercial
-Content Library help page refused automated access; the pack states
-its coverage with [unverified].
+Content Library help page refused automated access on 2026-12-10; it
+was read on 2026-12-14 (S14612).
 
 ## S1
 - title: Scrape Creators API Documentation: Introduction

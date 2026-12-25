@@ -5,7 +5,7 @@ or colour tags need work. Correction makes the picture neutral and
 consistent; grading (colour-grading.md) makes it stylish. Inputs:
 sampled frames, scopes or pixel statistics, technical data with
 colour tags ([inputs.md](inputs.md)). Output: grade notes
-([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md)). Numbers
+([artifacts-look-and-titles.md](artifacts-look-and-titles.md)). Numbers
 are starting points. [judgment] Blind model viewers (`viewer-frames`) and the
 scopes confirm; no screen is claimed calibrated.
 

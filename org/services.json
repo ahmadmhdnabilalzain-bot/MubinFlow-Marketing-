@@ -62,9 +62,7 @@
         "content-calendar",
         "video-brief",
         "trend-watch",
-        "community-rules",
         "publishing-log",
-        "engagement-log",
         "social-report"
       ]
     },
@@ -76,7 +74,9 @@
         "assessment-paid",
         "paid-media-plan",
         "campaign-build",
-        "paid-report"
+        "paid-report",
+        "community-rules",
+        "engagement-log"
       ]
     },
     {
@@ -144,7 +144,6 @@
       "artifacts": [
         "assessment-lifecycle",
         "lifecycle-map",
-        "email-campaign",
         "lifecycle-report"
       ]
     },
@@ -311,7 +310,7 @@
           "brand-guidelines": "creative-director"
         }
       },
-      "rounds": 1
+      "rounds": 2
     },
     {
       "id": "website",
@@ -371,7 +370,7 @@
         },
         "signers": {}
       },
-      "rounds": 1
+      "rounds": 2
     },
     {
       "id": "profile",
@@ -430,8 +429,8 @@
         "producers": {},
         "signers": {}
       },
-      "rounds": 1,
-      "pendingLead": "business-kit-designer"
+      "rounds": 2,
+      "pendingLead": "logo-designer"
     },
     {
       "id": "content",

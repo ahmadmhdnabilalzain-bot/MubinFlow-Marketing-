@@ -79,8 +79,8 @@ adjectives, never conditions.
 - Ad slot with a hard limit: short, one idea; length lives on the page.
 - Landing page: decide by the table, then check the read-only-sub-heads
   test.
-- Email: short to the click when the page does the selling; longer when
-  the email is the page (a launch note to a warm list).
+- Email (advice only; we send none, 4uf): short to the click when the
+  page sells; longer when the email is the page (a note to a warm list).
 - Print brochure: long is allowed; the reader holds it; structure by
   headings still applies.
 

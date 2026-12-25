@@ -37,7 +37,8 @@ account's story insights.
 
 - Story captions: a caption set when creating a Story container by
   API now appears on the published Story (changelog 20 October 2026,
-  all versions) [S40400]; it is valid, not a fault. The Captions
+  all versions) [S40400]; it is valid, not a fault. Our publishing
+  route sends none today. The Captions
   sticker is the in-app route [S38003]. Words that belong to the
   design are burned into the frame. The API facts are in
   [Instagram specs, Stories](../../platform-specs/organic/instagram.md).
@@ -48,7 +49,8 @@ account's story insights.
 ## Steps
 
 1. Set the weekly jobs: one proof story, one question, one behind the
-   scenes, one action (link sticker) as a floor [judgment]. Done when
+   scenes, one action (link sticker, added by hand) as a floor
+   [judgment]. Done when
    each has a slot in `content-calendar`.
 2. Write each story as an arc of three to five frames: hook frame,
    one idea, one prompt. The first frame states the topic in text, as

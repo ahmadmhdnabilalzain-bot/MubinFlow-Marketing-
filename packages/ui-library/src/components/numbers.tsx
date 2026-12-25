@@ -1,3 +1,6 @@
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 import { useEffect, useId, useState } from "react";
 import { useMarketing } from "../context";
 import { marketingNumber } from "../format";
@@ -21,10 +24,10 @@ function Count({ s }: { s: MarketingStat }) {
     const tick = (now: number) => {
       const k = Math.min(1, (now - t0) / 1200);
       setShown(Math.round(s.value * (1 - (1 - k) ** 3)));
-      if (k < 1) raf = requestAnimationFrame(tick);
+      if (k < 1) raf = nextFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    raf = nextFrame(tick);
+    return () => stopFrame(raf);
   }, [seen, reduced, s.value]);
   const fmt = (n: number) => `${marketingNumber(n, lang)}${s.suffix ?? ""}`;
   return (

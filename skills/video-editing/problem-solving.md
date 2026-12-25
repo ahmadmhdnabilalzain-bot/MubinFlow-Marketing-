@@ -26,9 +26,10 @@ person's time or money. [judgment]
    in a row.
 3. Cost 1: cover with text, a graphic or a still from the client's
    brand folder.
-4. Cost 2: add stock footage (licensed; check the licence).
-5. Cost 3: a short pick-up shoot of the missing shots; list them with
-   the shot sizes needed.
+4. Cost 2: add a generated shot (no stock footage); never of the real
+   product or a real person.
+5. Cost 3: ask the client to film the missing shots (we sell no
+   shoots); list them with the shot sizes needed.
 6. Never loop one clip to fill time; viewers notice at 3 repeats.
 
 ## Flawed audio
@@ -110,7 +111,7 @@ Cost 3: the client's talent records, the agent briefs and edits.
 3. Place the line over a cut-away or a shot where the mouth is out of
    frame. Lip sync on camera is never replaced unless the sync
    measure (input 9) passes. Match tone and room (sound-finishing.md).
-4. A synthetic voice is allowed only with written consent
+4. A synthetic voice is a designed or library one, never a clone
    (video-production `ai-video.md`).
 
 ## Retiming, freeze and reverse as covers
@@ -138,8 +139,8 @@ Cost 3: the client's talent records, the agent briefs and edits.
   over the line, a shorter shot, or a re-shoot. Sharpening beyond
   about 30 per cent adds halos and noise. [judgment]
 - Soft focus on a background item only: crop or accept.
-- Checking focus uses sampled frames (input 2): the agent can see a
-  soft still; whether it reads as soft in motion is `viewer-or-check`.
+- Checking focus uses code measures and the watching note (input 2);
+  what neither settles is `viewer-or-check`.
 
 ## Restructuring sound to fix pace
 
@@ -167,9 +168,9 @@ Say `re-shoot` in the check report when any of these hold:
   that cannot be substantiated;
 - two or more fixes failed on the same beat and the beat is the hook
   or the call to action.
-Include the exact lines or shots needed, the cost estimate (in AED
-from the client's rate card), and the date by which the re-shoot saves
-the schedule. The client decides and books it (their money, their call).
+Include the exact lines or shots needed and the date by which the
+re-shoot saves the schedule. We quote no shoot: the client films it,
+decides and pays (their money, their call).
 
 ## Retime covers, measured here (2026-12-14)
 

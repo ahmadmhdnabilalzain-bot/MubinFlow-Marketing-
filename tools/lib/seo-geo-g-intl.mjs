@@ -136,7 +136,9 @@ export const mixedCopy = (site) => {
       // a product name is not a language mixed into an Arabic line
       const said = loc === 'ar' && ar > 0 ? own.replace(PRODUCT, ' ') : own;
       const lat = count(strip(said, ok), LATIN);
-      const mixed = loc === 'ar' ? lat > 0.2 * (ar + lat)
+      // a line held in English (4wa) says so: one script, not a mix
+      const held = f.lang === 'en' && ar === 0;
+      const mixed = loc === 'ar' ? !held && lat > 0.2 * (ar + lat)
         : loc === 'en' && ar > 0;
       return mixed ? [msg(pg.url, `a ${loc} paragraph mixes both scripts: `
         + `"${f.text.slice(0, 40)}"`)] : [];

@@ -4,7 +4,8 @@ import type { Check } from "@payroll/marketing-brand-kit";
 import { done } from "./checks";
 import { MAX_BYTES } from "./signature";
 import { MAX_CHARS, MAX_ITEMS } from "./pptx-out";
-import { type Piece, BLEED, SAFE } from "./print";
+import { type Piece, BLEED, CARD, CARD_SAFE, MAX_CARD_QR_MM, SAFE }
+  from "./print";
 import { type Qr, MIN_MODULE_MM, QUIET, qrColours, scanBack }
   from "./qr";
 import { bbox_ } from "./page-geom";
@@ -143,6 +144,20 @@ export function qrCheck(name: string, q: Qr, svg: string, fg: string,
   return done(`qr:${name}`, bad, ["reads back", `level ${q.ecc}`]);
 }
 
+/** A card's type floor, by its language, and its QR's largest size. */
+function cardType_(name: string, pc: Piece): string[] {
+  const floor = pc.rec?.lang === "ar" ? 7.5 : 6.5;
+  const sizes = [pc.minTypePt, ...(pc.rec?.lines ?? [])
+    .map((l) => l.sizePt)];
+  const bad = sizes.some((v) => v < floor)
+    ? [`${name}: type under ${floor} pt`] : [];
+  const qr = pc.rec?.boxes.find((b) => b.role === "qr");
+  if (qr && qr.wMm > MAX_CARD_QR_MM + 0.01) {
+    bad.push(`${name}: QR over ${MAX_CARD_QR_MM} mm`);
+  }
+  return bad;
+}
+
 /** Bleed, safe margin, type floor, writing area, buffer boxes. */
 export async function printCheck(name: string, pc: Piece, rgb: Buffer,
   letter: boolean): Promise<Check> {
@@ -154,15 +169,18 @@ export async function printCheck(name: string, pc: Piece, rgb: Buffer,
     bg.x1 < mm(tw + BLEED) - 0.01 || bg.y1 < mm(th + BLEED) - 0.01) {
     bad.push(`${name}: the ground does not reach the 3 mm bleed`);
   }
+  const card = pc.trim[0] === CARD[0] && pc.trim[1] === CARD[1];
+  const safe = card ? CARD_SAFE : SAFE;
   for (const it of pc.art) {
     const b = bbox_(it.cmds);
-    if (b && (b.x0 < mm(SAFE) - 0.5 || b.y0 < mm(SAFE) - 0.5 ||
-      b.x1 > mm(tw - SAFE) + 0.5 || b.y1 > mm(th - SAFE) + 0.5)) {
-      bad.push(`${name}: ink inside the ${SAFE} mm safe margin`);
+    if (b && (b.x0 < mm(safe) - 0.5 || b.y0 < mm(safe) - 0.5 ||
+      b.x1 > mm(tw - safe) + 0.5 || b.y1 > mm(th - safe) + 0.5)) {
+      bad.push(`${name}: ink inside the ${safe} mm safe margin`);
       break;
     }
   }
-  if (pc.minTypePt < 6) bad.push(`${name}: type under 6 pt`);
+  bad.push(...(card ? cardType_(name, pc) : pc.minTypePt < 6
+    ? [`${name}: type under 6 pt`] : []));
   if (letter) bad.push(...writingArea(name, pc));
   const d = await PDFDocument.load(rgb);
   const t = d.getPage(0).getTrimBox();

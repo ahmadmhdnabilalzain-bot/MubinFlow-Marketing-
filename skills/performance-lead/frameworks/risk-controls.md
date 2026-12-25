@@ -26,13 +26,17 @@ more than one day of a stated limit.
    counts only spend made after it is set [S39009]
    ([spend cap rules](../library/l1/api-versions-and-spend-cap.md)).
    Set it at the plan
-   plus a margin, diarise a date to raise it, and read a sudden
+   itself, no margin added, diarise a date to raise it, and read a sudden
    zero-spend alert as a possible cap first.
 2. **Anomaly alerts.** Alert the Performance Lead when any of these
    happen (limits are starting points [judgment]):
-   - spend for the day above 150 per cent of the daily plan, or
-     below 50 per cent when budget is available;
-   - zero conversions after spend above 2 times the target CPA;
+   - spend for the day above 150 per cent of the daily plan (a look;
+     above the platform's own day cap, Meta 175 per cent or Google
+     2 times, it is an incident), or below 50 per cent when budget is
+     available;
+   - zero conversions after spend above 2 times the target CPA (check
+     tracking); at 3 times, and 7 days for an ad, pause it if tracking
+     works;
    - conversion rate down by more than half against the trailing
      14-day median;
    - cost per click up 50 per cent in a day;
@@ -45,21 +49,21 @@ more than one day of a stated limit.
    creative, tracking and attribution settings is logged with date,
    time in the UAE time zone, author, reason and expected effect.
    Done when any result swing can be matched to a change.
-5. **Access control.** Two named owners per account; a former
-   specialist's access is removed the day they leave; billing sits
-   with the client.
+5. **Access control.** Two named owners per account (the channel agent
+   and a named cover); a former user's access is removed the day they
+   leave; billing sits with the client.
 
 ## Responding to a spend anomaly
 
 1. Confirm the anomaly in the platform and the bank or card feed.
    Done when you know the amount and the time window.
 2. Contain. Under the safe-stop rule only the agent that owns the
-   channel stops it: the PPC specialist for paid campaigns, the CRM
-   specialist for flows, and so on. The Performance Lead orders the
+   channel stops it: the PPC specialist for paid campaigns, the Conversion
+   Specialist for flows, and so on. The Performance Lead orders the
    stop (`order-safe-stop` first, then one urgent `stop-rule` escalation
    to the owner), and the channel agent stops or lowers the daily budget
-   and logs it. If the channel agent has not acted within 1 hour in
-   working hours (15 minutes when daily spend is above 200 per cent of
+   and logs it. If the channel agent has not acted within 1 hour
+   (15 minutes when daily spend is above 200 per cent of
    plan), the Performance Lead tells the Managing Director, who decides.
    A stop costs a day; a runaway costs the month. Starting again is a
    release (see the restart classes below).
@@ -76,7 +80,8 @@ more than one day of a stated limit.
 ## Hand-off table: a fault found while the channel owner is away
 
 Use when you find a broken tag, a doubled event or a runaway budget
-in a channel whose owning agent or person is on leave or unreachable.
+in a channel whose owning agent is not running, or whose client contact
+cannot be reached.
 You do not take over the channel; you route the fix to someone who is
 allowed to make it. Each row is a step with its owner.
 
@@ -90,7 +95,7 @@ allowed to make it. Each row is a step with its owner.
 - Order the containment (you, in the `optimisation-plan` channel and
   by direct message): the covering owner lowers the budget or stops
   the affected campaign. You never stop another role's channel.
-- No reply in 1 hour in working hours, 15 minutes when spend is
+- No reply in 1 hour, 15 minutes when spend is
   above 200 per cent of plan (you): tell the Managing Director, who
   decides.
 - Edit the tag or pixel (the covering owner, as a release item):
@@ -102,8 +107,8 @@ allowed to make it. Each row is a step with its owner.
   owner applies it [judgment].
 - Restart anything stopped (a release: the client's authorised user,
   asked by the owner: `launch-or-unpause-campaign` for the PPC
-  specialist, `restart-sends-or-flows` for the CRM email specialist,
-  `restart-stopped-test` for the CRO specialist,
+  specialist,
+  `restart-stopped-test` for the Conversion Specialist,
   `restart-social-after-stop` for the social media manager,
   `restart-stopped-page-or-form` for the web developer).
 - Tell the client (the Account Manager, same day, plain terms: what
@@ -148,8 +153,8 @@ The change log records time, negatives added and the reason.
   shared-budget level.
 - Promotion or peak: temporary caps with an end date, logged.
 - Client card limits: set the platform cap under the card limit.
-- Unattended weekend: alerts routed to a named person with authority to
-  pause, per the hand-off table.
+- Weekend: alerts go to the channel agent, which makes the safe stop at
+  any hour, per the hand-off table.
 
 ## More traps
 

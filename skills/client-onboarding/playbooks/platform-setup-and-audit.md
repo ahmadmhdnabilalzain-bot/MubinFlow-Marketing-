@@ -26,7 +26,8 @@ handed to the performance lead and the PPC specialist. The files used:
    others, then pixels and tags, then events. Done when the order is
    dated per step, with the client's administrator named where only
    they can act.
-4. Where Connect covers the step, use it. Where it does not, write the
+4. Where Connect covers the step, use it. Where the platform offers no
+   such connection, say why the step is by hand, and write the
    click path from the framework files as numbered plain-word steps
    for the client's administrator, with the screen's name, what to
    press, and what they should see after. Done when each step ends on
@@ -42,8 +43,10 @@ handed to the performance lead and the PPC specialist. The files used:
 8. Run the [tracking audit](../checklists/tracking-audit.md) with five
    live test conversions. Done when each item passes or is waived with a
    date.
-9. Authenticate the sending domain if email or forms send (SPF, DKIM,
-   DMARC) and run the DNS script. Done when the headers read pass.
+9. Where the client's forms or own mail send from their domain, give the
+   client the SPF, DKIM and DMARC records (type, host, value); the client or
+   their administrator adds them, we never edit DNS. Check with the DNS
+   script. Done when the headers read pass.
    For SPF, run the envelope domain test in
    [domain and email](../frameworks/setup-domain-email.md) section 3
    for every sender (the Return-Path domain decides who goes in the
@@ -52,7 +55,7 @@ handed to the performance lead and the PPC specialist. The files used:
    the client owns (or a report service that has published its
    `_report._dmarc` record; section 5 has the check and the override
    rule), then read the first aggregate report
-   with the crm-email-specialist pack's `dmarc-reports` framework
+   with the crm-email pack's `dmarc-reports` framework
    before any policy change. Done when each sender in the report is
    named as legitimate or unknown.
 10. Write the hand-in: the record, the audit with evidence, the failed
@@ -76,11 +79,9 @@ Run with step 2 and step 5 above; each has its own file with values.
    content admin and the paid media roles the plan needs; the
    client keeps super admin). Done when the Manage admins screen shows
    each agency user once with one Page role.
-Worked case: the clinic in the Search Console file adds the agency
-as content admin and Sponsored Content poster on a Page whose super
-admin is the practice manager; the agency's second user fails to add
-with the admin-limit message, so the practice manager removes a
-former agency's analyst and the add succeeds.
+Worked case: the clinic in the Search Console file has a Page whose
+super admin is the practice manager. She presses Connect for LinkedIn,
+says yes and picks the Page; nobody is added as a Page admin (4gm).
 
 ## Decision points
 
@@ -103,8 +104,8 @@ former agency's analyst and the add succeeds.
 - Lead-gen service business with a CRM: Tag Manager, enhanced
   conversions on, offline upload route planned at set-up so the first
   lead already carries the click ID; the WhatsApp number is tracked.
-- Clinic or school with enquiry volume: platform WhatsApp through a
-  vendor, server events considered, and sensitive pages kept out of
+- Clinic or school with enquiry volume: WhatsApp clicks tracked,
+  server events considered, and sensitive pages kept out of
   LinkedIn and unconsented tags.
 - App client: stores first, the mobile measurement partner second,
   ads after.

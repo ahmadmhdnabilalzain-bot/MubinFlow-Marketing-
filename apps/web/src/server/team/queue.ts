@@ -7,12 +7,14 @@ import type {
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { loadServer } from "../load";
 import type { Seat } from "../seat";
+import type * as Launch from "../team-launch-node";
 import type * as Node from "../team-queue-node";
 import { isTeamSeat, personOf } from "./access";
 
 export type { Act, QueueDetail, QueueItem };
 
 const node = () => loadServer<typeof Node>("team-queue-node.ts");
+const launch = () => loadServer<typeof Launch>("team-launch-node.ts");
 
 /** The records, for a team seat; null when the seat is not one or the
  * host keeps none. */
@@ -31,12 +33,13 @@ Promise<QueueItem[] | null> {
   } catch { return null; }
 }
 
+/** Null: not on the queue. "failed": it could not be read. */
 export async function teamItem(seat: Seat, id: string):
-Promise<QueueDetail | null> {
+Promise<QueueDetail | "failed" | null> {
   try {
     const r = await open(seat);
     return r ? await (await node()).queueDetail(r, id) : null;
-  } catch { return null; }
+  } catch { return "failed"; }
 }
 
 export type Move = "take" | "give-back" | "done";
@@ -44,14 +47,31 @@ export type Moved = { ok: true } | { ok: false;
   code: Extract<Act, { ok: false }>["code"] | "failed" };
 
 export async function teamMove(seat: Seat, id: string, move: Move,
-  note: string, at = new Date().toISOString()): Promise<Moved> {
+  note: string, at = new Date().toISOString(), seen?: string):
+  Promise<Moved> {
   try {
     const r = await open(seat);
     if (!r) return { ok: false, code: "failed" };
     const q = await node();
     const who = personOf(seat);
-    if (move === "take") return await q.takeItem(r, id, who, at);
-    if (move === "give-back") return await q.giveBack(r, id, who, at);
-    return await q.finishItem(r, id, who, note, at);
+    if (move === "take") return await q.takeItem(r, id, who, at, seen);
+    if (move === "give-back") return await q.giveBack(r, id, who, at, seen);
+    return await q.finishItem(r, id, who, note, at, seen);
   } catch { return { ok: false, code: "failed" }; }
+}
+
+export async function teamLaunchHeld(seat: Seat, client: string,
+  job: string): Promise<boolean> {
+  return isTeamSeat(seat) && (await launch()).launchHeld(client, job);
+}
+
+export async function teamHeldWhy(seat: Seat, client: string,
+  job: string): Promise<string | null> {
+  return isTeamSeat(seat) ? (await launch()).heldWhy(client, job) : null;
+}
+
+/** Lets a held launch be tried again; false when none is held. */
+export async function teamRetryLaunch(seat: Seat, client: string,
+  job: string): Promise<boolean> {
+  return isTeamSeat(seat) && (await launch()).askRetry(client, job);
 }

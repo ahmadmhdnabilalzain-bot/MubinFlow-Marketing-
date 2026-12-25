@@ -24,6 +24,9 @@
   selected dot.
 - Finish: the selected dot has a thin ring; nothing else is on screen.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
 ## The idea
 
 Pick your colour before you come in: the name of the venue becomes the first
@@ -51,17 +54,17 @@ everywhere.
 ## Lessons for our agent
 
 - Look for a way to act out the brand name as the first interaction.
-- A harmless choice at the door (colour, mood, language) engages without
+- A harmless choice on the page (colour, mood, language) engages without
   asking for data.
 - Carry the chosen colour through the rest of the visit.
-- An entry gate costs search visibility and patience: use only where mood is
-  the product.
+- Offer the choice beside the content, never as a door: ours has no entry
+  gate.
 
 ## Suits and does not suit
 
-- Suits: a venue or festival where the name can be acted out at a gate (pick a
-  colour) and mood is the product
-- Does not suit: a service site that must be found by search; an entry gate
-  costs visibility and patience
+- Suits: a venue or festival where the name can be acted out on the page
+  (pick a colour) and mood is the product
+- Does not suit: a service site that must be found by search and read at
+  once
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

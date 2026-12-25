@@ -20,10 +20,8 @@ checks by number, required fixes, who fixes them, resubmission date.
   first, as the gate below.
 - Signing off is an agent's decision and needs no person. It is not a
   release. The client releases the page to the public (a live site
-  changes: release level, LEDGER 4a); a maintenance mandate, a standing
-  release the client signs once, covers the web developer's tier-one
-  fixes inside its limits. Anything outside the mandate goes to the
-  client's release.
+  changes: release level, LEDGER 4a). After delivery we hold no access
+  to a client's site, so its own people make every change to it.
 
 ## project-plan
 
@@ -35,9 +33,9 @@ Use the [project-plan checklist](../checklists/signoff-project-plan.md).
    [capacity planning](capacity-planning.md)). Any person above 80
    per cent without a stated decision: decline.
 3. Check dependencies and the critical path, UAE calendar (Ramadan,
-   Eid, weekends of the client), client approval time (two working
-   days default) and float of at least 15 per cent on the critical
-   path [judgment].
+   Eid, weekends of the client), the client's approval rule
+   (see [service levels](client-service-levels.md)) and float of at
+   least 15 per cent on the critical path [judgment].
 4. Check gates: reviews and sign-offs appear as tasks with owners.
 5. Decide. Done when the note names every failed check.
 

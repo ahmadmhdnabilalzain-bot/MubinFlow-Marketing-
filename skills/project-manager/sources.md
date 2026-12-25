@@ -365,11 +365,11 @@
 - published: 2025-09-01
 - retrieved: 2026-12-13
 - tier: P
-- supports: continuing business justification and stopping unjustified work;
-  closing: outcomes confirmed, unfulfilled requirements documented, ongoing
-  risks and benefit tracking handed over and accepted, team reassigned;
-  lessons captured and used (read as search excerpts of principles and clause
-  6.4.8)
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: continuing business justification and stopping
+  unjustified work; closing: outcomes confirmed, unfulfilled requirements
+  documented, ongoing risks and benefit tracking handed over and accepted,
+  team reassigned; lessons captured and used
 
 ## S6504
 - title: Benefits practitioner workbook, Part A: overview of benefits
@@ -379,9 +379,10 @@
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: benefits reassessed through the work; actual realisation tracked
-  against plan once triggered; business case built in stages (read as a search
-  excerpt)
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: benefits reassessed through the work; actual
+  realisation tracked against plan once triggered; business case built in
+  stages
 
 ## S6505
 - title: GAO Schedule Assessment Guide: Best Practices for Project Schedules
@@ -391,11 +392,9 @@
 - published: 2015-12-22
 - retrieved: 2026-12-13
 - tier: P
-- supports: best practice 8 schedule risk analysis by simulation: confidence
-  in the date, reserve for a confidence level, high-priority risks;
-  optimistic, most likely, pessimistic fields; best practice 6 resource
-  levelling and the risk-critical path may differ from the static critical
-  path (read as search excerpts; direct download refused)
+- supports: schedule risk analysis by simulation: confidence in the date,
+  reserve, priority risks, three-point durations; risk-critical path may differ
+  from the critical path; opened again 2026-12-24
 
 ## S6506
 - title: NASA Lessons Learned, and Review of NASA's Lessons Learned
@@ -405,9 +404,8 @@
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: system holds official, reviewed lessons; lessons submitted by
-  individuals and projects, reviewed by committees, uploaded by a curator
-  (read as search excerpts)
+- supports: NASA lessons system: lessons are submitted, reviewed and uploaded
+  by a curator; opened again 2026-12-24
 
 ## S6507
 - title: OpenProject user guide: Gantt chart; Team planner
@@ -475,9 +473,10 @@
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: closing practice area: arrangements for tracking post-closure
-  outcomes and benefits; those owning benefits after closure are identified
-  and accept responsibility (read as a search excerpt)
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: closing practice area: arrangements for tracking
+  post-closure outcomes and benefits; those owning benefits after closure are
+  identified and accept responsibility
 ## S10340
 - title: OpenProject COPYRIGHT
 - publisher: OpenProject GmbH (GitHub)

@@ -23,6 +23,17 @@ export function loadSupersedes(root) {
   } catch { return {}; }
 }
 
+/** Ids ruled to state no rule (only a quoted aside or an opening):
+ * {id: why}. The list leaves them out. */
+function noRuleFaults(root, ids) {
+  const f = path.join(root, SUPERSEDES_FILE);
+  const { noRule = {} } = JSON.parse(fs.readFileSync(f, "utf8"));
+  return Object.entries(noRule).flatMap(([id, why]) => [
+    ids.includes(id) ? null : "not in LEDGER.md",
+    why ? null : "no reason",
+  ].filter(Boolean).map((t) => `${SUPERSEDES_FILE} noRule ${id}: ${t}`));
+}
+
 /** The patterns of a row ([] for "all"). Throws on a bad regex. */
 const patterns = (row) => row.gone === "all" ? []
   : row.gone.map((g) => new RegExp(g, "i"));
@@ -35,6 +46,7 @@ export function mapFaults(root, rows = loadSupersedes(root)) {
     `${SUPERSEDES_FILE} is missing`];
   const ids = fs.existsSync(f) ? ledgerIds(fs.readFileSync(f, "utf8")) : [];
   const at = (id) => ids.indexOf(id);
+  out.push(...noRuleFaults(root, ids));
   for (const [old, row] of Object.entries(rows)) {
     const w = `${SUPERSEDES_FILE} ${old}`;
     if (at(old) < 0) out.push(`${w}: not in LEDGER.md (the entry is gone: `

@@ -5,6 +5,8 @@
 //     [--signed a,b] [--job agency-only|client] [--order-version n]
 //     [--scenario new|upgrade] [--order-id id]
 //     [--stand-in file --stand-in-by role]
+//     [--languages en,ar]  (the client's answer, for an order with no
+//     signed intake; without an answer no step is made, LEDGER 5bf)
 //     [--read file --read-by role --read-signed-by role]
 //     (the business read of the order, LEDGER 4jz; without it no step)
 //     --intake <signed-intake.json> (a client job: the intake chat's
@@ -47,6 +49,9 @@
 //     --job-number <n>  (the agents make business-read, client-brief or
 //     assessment-website; run under tsx, LEDGER 4lc) and
 //     signoff <order.json> <artifact> --typed <word> [--by name]
+//     [--said "<the sentence the word was in>"]
+//   node --import tsx tools/visual-flow.mjs new-concepts <order.json>
+//     --said "<words>" --by owner  (sets the signed concept round aside)
 //   node tools/visual-flow.mjs make <order.json> website-concept
 //     --job-number <n> [--council-run run.json] [--model m]  (the
 //     creative director's team writes the document around the council's
@@ -83,6 +88,9 @@
 //     [--concept id] [--by owner --verdict match|differs]
 //     (LEDGER 4qh: the built page against the approved picture; the
 //     approve command is refused until it matches)
+//   node tools/visual-flow.mjs bar-compare <order.json> --version n
+//     [--by owner --verdict passes|weaker --note ..]
+//     (LEDGER 5af: the site blind beside the sector's references)
 //   node --import tsx tools/visual-flow.mjs live-check <order.json>
 //     --domain d --points-at ip --pages-dir dir [--type A|CNAME]
 //     [--version n]   (the same functions as the web app's job page)
@@ -107,13 +115,18 @@ export const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
 export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',
   'signoff', 'amend', 'material', 'screens', 'legal', 'spend',
   'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
-  'owner-answer', 'owner-pick', 'build-match', 'pick', 'motion',
+  'screen-choice', 'copy-pages',
+  'owner-answer', 'owner-pick', 'build-match', 'bar-compare', 'pick',
+  'motion', 'new-concepts',
   ...CLIENT_TALK];
 
 /** Commands whose first word after the order is a flag, not a file. */
-const FLAGS_FIRST = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
+const FLAGS_FIRST = ['new-concepts', 'init', 'paid', 'next', 'reintake',
+  'council', 'cards',
   'cards-preview', 'cards-expand', 'amend', 'material', 'screens',
-  'legal', 'spend', 'build-match', 'stand-in', ...CLIENT_TALK];
+  'screen-choice', 'copy-pages',
+  'legal', 'spend', 'build-match', 'bar-compare', 'stand-in',
+  ...CLIENT_TALK];
 
 /** The `--name value` pairs of a command; a bare flag is on. */
 export function optionsOf(cmd, rec, rest) {

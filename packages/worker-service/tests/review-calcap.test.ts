@@ -24,21 +24,21 @@ describe("review: the first day", () => {
   });
 });
 
-describe("review: the quiet Friday late morning", () => {
-  it("never lands in 10:00-13:00 on a Friday, any platform or hours",
+describe("review: Friday prayer is kept clear", () => {
+  it("never lands in 12:30-14:00 on a Friday, any platform or hours",
     () => {
       const fri = "2026-12-25";
       for (const p of ["instagram", "linkedin", "x", "facebook",
         "tiktok", "youtube", "snapchat", "pinterest", "threads"]) {
         for (let i = 0; i < 10; i++) {
           const t = timeFor(p, fri, i);
-          expect(mins(t) >= 600 && mins(t) < 780, `${p} ${i} ${t}`)
+          expect(mins(t) >= 750 && mins(t) < 840, `${p} ${i} ${t}`)
             .toBe(false);
         }
       }
       const t = timeFor("instagram", fri, 1, { instagram: ["09:00",
-        "12:00"] });
-      expect(mins(t) >= 600 && mins(t) < 780).toBe(false);
+        "13:00"] });
+      expect(mins(t) >= 750 && mins(t) < 840).toBe(false);
     });
 });
 

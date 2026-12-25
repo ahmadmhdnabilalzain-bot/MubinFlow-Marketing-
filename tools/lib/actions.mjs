@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { craftFor, markOf, craftMap, sectionOf } from "./craft-handover.mjs";
+import { ASK_WORKED } from "./worked-from.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), "..", "..");
@@ -96,8 +97,11 @@ export function unfit(declared, kind, map) {
 export function resolve({ declared = [], text = "", kind, review,
   only, map = actionMap() }) {
   const known = declared.filter((id) => map.actions[bare(id)]);
+  // `follows`: a page of a work (a named style) is opened by the call's
+  // words whenever that work is among its actions, step row or not
   const asked = detect(text, map).filter((id) => !only
-    || only.includes(id));
+    || only.includes(id) || map.actions[id].follows?.some((p) =>
+    known.map(bare).includes(p)));
   const all = [...new Set([...known, ...asked])];
   // a judge asked for by name is not also handed the making guides
   const judged = new Set(all.filter((x) => x.startsWith("judge:"))
@@ -179,11 +183,11 @@ export function guidesOfSafe(ids, { model, text = "", root = ROOT } = {}) {
 
 const ASK = "After your answer, add one last line, taken off before the "
   + "answer is read: <guides>G1: what it decided for you; G3: ..."
-  + "</guides>.";
+  + "</guides>." + ASK_WORKED;
 const ASK_JUDGE = "Judge the work against these same guides. After your "
   + "answer, add one last line, taken off before it is read: <guides>"
   + "broke G2: what, where; ...</guides> or <guides>none broken</guides>."
-  + " Name the guide's number in each adjustment too.";
+  + " Name the guide's number in each adjustment too." + ASK_WORKED;
 
 /** The block the seat receives, or "" when no action applies. */
 export function guideBlock(ids, guides) {
@@ -249,10 +253,10 @@ function declarationGaps(declared, kind, map) {
 /** Everything one call carries for its actions. `only` limits what the
  * call's words may add (a call given its actions by its step). */
 export function forCall({ declared = [], text = "", kind, model, review,
-  step, only, root = ROOT }) {
+  step, only, keep = () => true, root = ROOT }) {
   const map = actionMap(root);
   const ids = resolve({ declared, text, kind, only,
-    review: review || judging({ step }), map });
+    review: review || judging({ step }), map }).filter(keep);
   const got = guidesOfSafe(ids, { model, text, root });
   // the step table's rows are ours: they are no declaration to doubt
   const gaps = [...only ? [] : declarationGaps(declared, kind, map),

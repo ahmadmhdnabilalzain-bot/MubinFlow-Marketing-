@@ -37,8 +37,8 @@ Action by the list:
 - Audience upload: only contacts whose consent covers advertising use,
   and treat it as a cross-border transfer with a processor contract.
 - Health, biometric, children's or religion data: hold the item.
-- A "stop" in any wording: suppress across channels within one working
-  day; keep the suppression list for good.
+- A "stop" in any wording: suppress across channels at once, never
+  later than 24 hours; keep the suppression list for good.
 - Erasure or access request: hand to the data owner, log the date.
 
 Traps

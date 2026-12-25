@@ -22,9 +22,9 @@ export const SYSTEM = (role) => `You are the ${role} of a UAE marketing `
   + "as the finished text the client would read, with no preamble.";
 
 /** One seat call: the result line of the Claude command. */
-export function runSeat(alias, system, text) {
+export function runSeat(model, system, text) {
   return new Promise((resolve, reject) => {
-    const args = ["-p", "--model", alias, "--input-format", "stream-json",
+    const args = ["-p", "--model", model, "--input-format", "stream-json",
       "--output-format", "stream-json", "--verbose", "--tools", "",
       "--no-session-persistence", "--disable-slash-commands",
       "--strict-mcp-config", "--setting-sources", "local",
@@ -85,7 +85,7 @@ export async function ask(ctx, { model, system, task, stepKind, lean,
           lean.order}` : swapped(withKnowledge(system, k), swap);
         const msg = lean ? leanMessage(task, lean) : withPassages(task, k);
         got.system = sys;
-        const j = await runSeat(alias, sys, msg);
+        const j = await runSeat(model, sys, msg);
         if (j.is_error) throw new Error(`claude failed: ${j.result}`);
         got.text = j.result; got.j = j;
         got.k = { prefix: k.prefix, passages: k.passages.length };

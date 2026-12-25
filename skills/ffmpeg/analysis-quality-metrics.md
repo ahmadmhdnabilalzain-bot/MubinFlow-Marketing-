@@ -2,13 +2,17 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read for: proving that an encode is close to its source, comparing two
 encodes, and choosing a CRF by evidence.
 
 Metrics compare a reference with a distorted copy. They are objective
 checks that catch a gross loss; they do not replace a viewer, because
 a score cannot see banding, a colour shift or a lip-sync fault the way a
-person does [judgment].
+viewer does [judgment].
 
 ## Preconditions
 

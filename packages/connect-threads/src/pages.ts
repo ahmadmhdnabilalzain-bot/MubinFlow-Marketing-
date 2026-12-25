@@ -12,6 +12,8 @@ export const PAGE = {
   trouble: `${D}/troubleshooting`,
   user: `${D}/reference/user`,
   profiles: `${D}/threads-profiles`,
+  /** Read 2026-12-23. */
+  insights: `${D}/insights`,
 };
 
 /** What the page states, in one place. */

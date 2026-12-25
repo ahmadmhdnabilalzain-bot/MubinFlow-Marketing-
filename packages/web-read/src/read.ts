@@ -44,6 +44,12 @@ async function pdf(url: string, f: { body: Buffer; status: number;
     notes: [...f.notes, `PDF, ${p.pages} page(s)`] });
 }
 
+/** A markdown or plain-text page needs no article finding. */
+function asText(base: ReadResult, text: string): ReadResult {
+  const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? "";
+  return { ...base, title, markdown: text.trim() };
+}
+
 async function once(url: string, o: ReadOptions): Promise<ReadResult> {
   const only = o.onlyMain ?? true;
   const f = await safeFetch(url, { ...(o.timeoutMs ? { timeoutMs:
@@ -59,6 +65,7 @@ async function once(url: string, o: ReadOptions): Promise<ReadResult> {
     return base;
   }
   const html = f.body.toString("utf8");
+  if (/^text\/(plain|markdown)/.test(f.type)) return asText(base, html);
   const x = extract(html, f.finalUrl, only);
   if (!o.render && !thin(html, x.words)) return fill(base, x, false);
   return viaBrowser(url, o, only, base, x);

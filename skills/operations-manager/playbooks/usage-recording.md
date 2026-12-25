@@ -29,7 +29,7 @@ gateway `tools/lib/usage.mjs`. Nobody logs spend by hand. The gateway:
   price table, cost, outcome and request id;
 - writes cost `unknown` for a call that failed, timed out or got no
   answer, because the provider may still have charged it; the cap holds
-  such a call at its estimate until a person resolves it.
+  such a call at its estimate until it is settled (step 3).
 
 The host hands the gateway each step's job number, step and role (the
 runner wraps every task, with `jobs.root` in the host configuration),

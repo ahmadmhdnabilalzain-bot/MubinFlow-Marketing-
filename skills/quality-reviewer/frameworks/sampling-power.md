@@ -83,8 +83,8 @@ whose fault would cost most to miss
 ## Cost of a miss against the cost of a read
 
 Set the cost of a missed critical fault against the media behind the
-lot. Worked: AED 2.1 million over 6 markets is AED 350,000 a market. A
-wrong word on a pack that runs the whole flight in one market costs up
+lot. Worked: AED 2.1 million over 6 areas is AED 350,000 an area. A
+wrong word on a pack that runs the whole flight in one area costs up
 to AED 350,000 of media to pull, plus the remake. At a 3 per cent
 critical rate, a draw of 20 misses it 54 times in 100: expected loss
 about 0.54 x 350,000 = AED 189,000. A draw of 100 misses about 5 in

@@ -7,7 +7,8 @@ Verified: 2026-12-14
 A brief asks for a brochure, a sales or investor deck, a proposal, or
 the words on a pack or shelf. Layout belongs to the design packs
 (named in plain text); regulated label content belongs to the
-compliance pack. This file is the words and their order.
+compliance pack. This file is the words and their order. Packaging is not
+a service we sell; use that part for advice.
 
 ## Brochure and deck: steps
 
@@ -26,7 +27,8 @@ compliance pack. This file is the words and their order.
    leave-behind holds the full sentences and the conditions.
 6. End with one step, who does it and by when.
 7. Arabic: write as its own piece; plan the layout to read right to
-   left, with Arabic at about 20 to 30 per cent more width [judgment];
+   left, leaving room for Arabic to run wider and checking the set
+   string [judgment];
    confirm with the designer.
 
 ## Proposal: steps

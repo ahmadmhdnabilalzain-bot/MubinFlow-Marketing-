@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { conceptSheet } from './lib/concept-sheet.mjs';
 import { rivalNames, rivalsOf } from './lib/concept-rivals.mjs';
-import { ourCounts, parityFaults, theirCounts }
+import { HOLDERS, ourCounts, parityFaults, theirCounts }
   from './lib/library-parity.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -46,3 +46,16 @@ test('4yj 4yk: our site studies the global leaders, never Odoo or Zoho',
     assert.doesNotMatch(rivalNames(order).join(), /odoo|zoho/i);
     assert.match(rivalNames(order).join(), /horizonx/);
   });
+
+test('5ad: a holder takes the client\'s files and is no design', () => {
+  const { blocks } = read('org/web-blocks.json');
+  for (const id of HOLDERS) {
+    const b = blocks.find((x) => x.id === id);
+    assert.ok(b?.needs?.some((n) => n === 'picture' || n === 'video'), id);
+    // no look of its own to choose: a path or a description only
+    const types = Object.values(b.props.properties ?? b.props)
+      .map((p) => p.type);
+    assert.deepEqual([...new Set(types)], ['string'], id);
+  }
+  assert.equal(ourCounts('.').component, blocks.length - HOLDERS.length);
+});

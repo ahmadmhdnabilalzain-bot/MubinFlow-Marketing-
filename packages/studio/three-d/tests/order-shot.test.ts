@@ -13,7 +13,7 @@ import path from "node:path";
 
 const ask = (o: Partial<OrderShotAsk> = {}): OrderShotAsk => ({
   subject: "text", text: "Dubai", lang: "en", flight: "spline",
-  light: "sweep", width: 270, height: 480, fps: 12, seconds: 2, ...o });
+  light: "sweep", width: 270, height: 480, fps: 24, seconds: 2, ...o });
 
 describe("an order's 3D shot", () => {
   it("is accepted by the validator for every subject and flight", () => {

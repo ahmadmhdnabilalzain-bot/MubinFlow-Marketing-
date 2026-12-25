@@ -26,10 +26,6 @@ import {
 } from "./marketing-art-qa-report";
 import type { MarketingArtifactId } from "./marketing-org";
 import {
-  MARKETING_EMAIL_CAMPAIGN_SECTIONS,
-  MarketingEmailCampaign,
-} from "./marketing-art-email-campaign";
-import {
   MARKETING_PAID_MEDIA_PLAN_SECTIONS,
   MarketingPaidMediaPlan,
 } from "./marketing-art-paid-media-plan";
@@ -44,8 +40,7 @@ import {
 
 // Artifact ids that belong in this map:
 // paid-media-plan, campaign-build, cro-audit, experiment-plan,
-// landing-page-spec, landing-page-build, qa-report, lifecycle-map,
-// email-campaign.
+// landing-page-spec, landing-page-build, qa-report, lifecycle-map.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 import {
   MARKETING_WEBSITE_BUILD_HEADER,
@@ -72,11 +67,6 @@ export const MARKETING_STAGE_CONVERT = {
   "paid-media-plan": {
     schema: MarketingPaidMediaPlan,
     sections: MARKETING_PAID_MEDIA_PLAN_SECTIONS,
-    header: [],
-  },
-  "email-campaign": {
-    schema: MarketingEmailCampaign,
-    sections: MARKETING_EMAIL_CAMPAIGN_SECTIONS,
     header: [],
   },
   "experiment-plan": {

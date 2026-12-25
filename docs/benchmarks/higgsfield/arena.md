@@ -36,6 +36,9 @@ beside the independent board in `../best-tools.md` section 3.
 
 ## What this means for our picks (decided by the lead)
 
+Superseded: film is Muse Video 2 or Happy Wan only; pictures are Nano Banana
+3, Flux 3.1 or Muse Image 2 only. What follows is as decided on the date.
+
 - Film: the host's own voters rank Happy Wan above Seedance 2.5 by a
   clear margin, and the owner's reference was made with it. Decision
   (lead, 2026-12-11): Happy Wan is the first model to prove for pieces

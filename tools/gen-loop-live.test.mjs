@@ -20,7 +20,8 @@ test("under the shipped hold the text job stops after the draft", () => {
 
 test("under the shipped hold the picture job is not made", () => {
   const a = out.split("PART B")[0];
-  assert.match(a, /renders: draft\n/);
+  // turned (24 December): nothing is bought while the sheet is held
+  assert.match(a, /renders: \n/);
   assert.match(a, /not made, "review held \(4ts\)"/);
 });
 
@@ -30,7 +31,7 @@ test("with the hold flipped (test config) all five steps run", () => {
     /review@claude-opus-5-6 adjust@claude-sonnet-5-6/));
   assert.match(b, cat(/steps: pool:done draft:done review:done /,
     /adjust:done final:done/));
-  assert.match(b, /renders: draft, final/);
+  assert.match(b, /renders: final/);
   assert.match(b, /name the brand once -> refused \(/);
   assert.match(b, /delivery: accepted/);
 });

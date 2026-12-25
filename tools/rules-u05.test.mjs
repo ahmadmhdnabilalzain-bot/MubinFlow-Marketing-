@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // LEDGER 4mx, unit U05: the owner rules 4bu to 4cy that were text only.
 // Each rule is a pure check on real files, run on the real repository
 // and, in the same test, on a planted fault that it must refuse.

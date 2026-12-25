@@ -108,9 +108,9 @@ describe("the React, Next and Svelte wrappers", () => {
 
 describe("the Webflow and Framer code embeds", () => {
   it("Webflow: options are data attributes, one script, many boxes", () => {
-    const w = code("webflow", { fps: 24, lazyLoad: false });
+    const w = code("webflow", { fps: 30, lazyLoad: false });
     expect(w).toContain('data-mf-embed="dune-wave"');
-    expect(w).toContain('data-fps="24"');
+    expect(w).toContain('data-fps="30"');
     expect(w).toContain('data-lazy-load="false"');
     expect(w).toContain("querySelectorAll");
     expect(w).toContain("(function () {");

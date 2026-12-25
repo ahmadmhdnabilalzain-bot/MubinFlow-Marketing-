@@ -51,8 +51,8 @@
   chosen with the client (see [tools](../tools.md)).
 - Holds: `ppc-specialist` keeps campaign targeting and budgets on the
   five pages unchanged, 2027-01-11 to 2027-02-01;
-  `crm-email-specialist` keeps Klaviyo sends equal across arms (sends
-  are random by recipient, not by arm), 2027-01-11 to 2027-02-01.
+  the client keeps its own Klaviyo sends equal across arms (random by
+  recipient, not by arm; we send none), 2027-01-11 to 2027-02-01.
 
 ## Metrics
 - Primary metric: purchases per product page session, event `purchase`
@@ -93,7 +93,8 @@
   lower bound above zero and all guardrails fine, shipped to all pages;
   lose or flat keeps the control and logs the learning; inconclusive
   with a positive trend is not shipped on trend, and runs three more
-  weeks only if guardrails are healthy.
+  weeks only if guardrails are healthy and the calendar allows: Ramadan
+  (about 2027-02-08) ends this window.
 - Segments: Arabic against English and mobile against desktop are read
   as leads, not results.
 - Calendar: Ramadan starts about 2027-02-08 [judgment, an estimate];
@@ -120,11 +121,12 @@
 | No Eid or sale in the window | Layla (founder) | 2027-01-08 |
 | Confirm delivery times in the copy | Omar (operations) | 2027-01-08 |
 | Ramadan start date confirmed before day 21 | `cro-specialist` | 2027-01-22 |
+| Note the client's own send dates | `cro-specialist` | 2027-02-01 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
 | `web-developer` | builds the variant, split and events | 2027-01-08 |
 | `ppc-specialist` | holds campaign changes on the five pages | 2027-02-01 |
-| `crm-email-specialist` | keeps sends equal across arms | 2027-02-01 |
+
 | `marketing-analyst` | confirms events; runs sample-ratio check | 2027-01-14 |

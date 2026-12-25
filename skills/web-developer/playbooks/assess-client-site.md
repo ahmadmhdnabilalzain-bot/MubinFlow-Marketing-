@@ -156,8 +156,9 @@ than every service page.
 - **Outside-in assessment** (this playbook): a new client, signed brief,
   no back-end access. Judges weight, failure modes, measurement and
   who holds the keys.
-- **Full audit with access**: only after access is granted; it adds
-  server logs, tag configuration and database health. Near alternative
+- **Full audit with access**: server logs, tag settings and database
+  health, only from exports the client supplies (we hold no sign-in, 4rz). Near
+  alternative
   to a re-run of this playbook; do not claim its findings from outside.
 - **Skip the grade test** for a one-page site with one owner; the
   coverage section is enough.

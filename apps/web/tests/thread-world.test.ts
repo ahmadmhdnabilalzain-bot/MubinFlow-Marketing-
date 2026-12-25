@@ -17,6 +17,8 @@ import { markThreadRead, threadOf, threadSay, zipOf }
   from "../src/server/data/mine-thread";
 import { setAdjustAgent } from "../src/server/job-change";
 import { noChatReviewer } from "../src/server/chat-run";
+import { deskRecords } from "../src/server/chat-desk-host";
+import { DESK, talkKey, type Talk } from "../src/server/chat-desk-state";
 import { keepZip, readZip } from "../src/server/zip-store";
 import { GET as download } from
   "../src/app/client/messages/download/[job]/[version]/route";
@@ -61,7 +63,8 @@ beforeAll(async () => {
   fs.writeFileSync(nodePath.join(orders, CLIENT, "order.json"), "{}");
   process.env["MARKETING_ORDERS_DIR"] = orders;
   setChatPeople({ agent: async () => ({ say: "Thank you, tell me more." }),
-    reviewer: noChatReviewer });
+    reviewer: noChatReviewer, watch: { notify: async () => {},
+      read: async () => ({ ok: true, lost: false, reason: "" }) } });
   setAdjustAgent(async () => ({ say: "I will make it larger. Shall I?" }));
   seeded = await seedThread(w, { build: true });
   siteReport = await seedSiteLive(w, seeded.later);
@@ -136,6 +139,10 @@ describe("replies where a reply is allowed", () => {
       const ok = await threadSay(w.owner, CLIENT, { chat: "intake" },
         "We sell bread and cakes.");
       expect(ok.ok).toBe(true);
+      // the words went through the desk: kept before the agent ran
+      const held = await (await deskRecords()).get<Talk>(DESK,
+        talkKey(CLIENT, "website"));
+      expect(held?.said.map((m) => m.state)).toEqual(["done"]);
       const after = await threadOf(w.owner, CLIENT);
       expect(after.ok && after.value.entries.some((e) =>
         e.kind === "intake" && e.text.en === "We sell bread and cakes."))

@@ -6,14 +6,14 @@ Verified: 2026-12-14
 
 A film has a generated voice asset, a music asset, or both. Both are
 accepted before you cut. Mixing, loudness and sound design are the
-`sound-designer`'s; you give it the grid and the timing and take its
-pass back in.
+sound pass's; the cut gives it the grid and the timing and takes its
+stems back in.
 
 ## Inputs
 
 The voice asset and its phrase table; the music asset with its tempo
 and phase from `edit_look` with `beats` [S19]; the `copy-deliverable`
-(the approved words); the `sound-designer`'s notes on voice.
+(the approved words); the sound notes on voice.
 
 ## Steps
 
@@ -34,16 +34,16 @@ and phase from `edit_look` with `beats` [S19]; the `copy-deliverable`
    "on beat" or "on speech", and says which.
 5. Places for sound: mark a drop (the music silent for 4 to 8 frames
    before the turn), a rise into the end and each hit that wants an
-   effect (a join, a pour, a click); give them to the sound designer as a
+   effect (a join, a pour, a click); carry them to the sound pass as a
    list of frames. Done when the list is in the `rough-cut`'s
    `rhythm`.
-6. Length: music ends on the film's end frame with a tail; the editor
-   does not cut music, the sound designer does; but the end frame is
-   yours.
+6. Length: music ends on the film's end frame with a tail; the cut
+   does not edit music, the sound pass does; but the end frame is
+   set by the cut.
 7. Arabic voice: cut after the end of a phrase; keep 2 frames after the
    last word so the last sound is not clipped; never cut inside a
    code-switched phrase (an Arabic sentence with an English brand name).
-   Gulf speech runs about 10 to 15 per cent fewer words than English
+   Arabic speech runs about 10 to 15 per cent fewer words than English
    at the same comfort. [judgment]
 8. Silence is a choice: a 6 to 12 frame silence before the payoff. A
    speech that fills every second tires; leave 12 frames of picture with
@@ -56,7 +56,7 @@ and phase from `edit_look` with `beats` [S19]; the `copy-deliverable`
 - No voice (music only): cut to the beat first, with two or three
   holds off the beat for variety.
 - A generated voice with a flat read: it cannot be fixed by cutting;
-  tell the Director and the `sound-designer` for a new take.
+  tell the Director and order a new take in the sound pass.
 - A film with a person speaking to camera from a model: lip sync is
   judged by `viewer-av`; do not claim it passes.
 
@@ -78,8 +78,9 @@ the sound pass takes.
 - Rights: music with no licence record stays out of the timeline. A
   sound trending in a platform's app is not a licence for a business
   film: TikTok points advertisers to its Commercial Music Library [S2].
-  Ask the `sound-designer` for a licensed or generated track; a sound
-  played in the background of client footage is a track too.
+  Use a licensed track in the sound pass; no generated music goes
+  into a client piece. A
+  sound played in the background of client footage is a track too.
 
 ## Effort
 
@@ -98,5 +99,6 @@ the sound pass takes.
   change (see [voice hand-over](../frameworks/voice-handover-elevenlabs.md)
   for per-line files).
 - **Lip sync** is judged by `viewer-av` and never claimed by the editor.
-- **Cut away from the mouth** fits a generated voice over a face; a
-  recorded take and a voice change fit a face that must speak.
+- **Cut away from the mouth** fits an off-screen voice over a face; a face
+  that must speak gets a shot made by Muse Video 2 or Happy Wan with the
+  recorded voice. No lip-sync tool moves a mouth on a finished clip.

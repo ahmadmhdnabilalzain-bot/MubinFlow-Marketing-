@@ -17,8 +17,8 @@ export async function lineParts(ctx, f, concept, h1) {
     ...f.pages.map((name) => faqDraft(ctx, f, name))]);
   const parts = [screen, turns, form, home, ...faqs].filter(Boolean);
   const said = await gateGroups(ctx, 'website-copy-screens',
-    parts.map((p) => p.group));
-  const made = (p) => p?.build(said.get(p.group.key));
+    parts.map((p) => p.group).filter(Boolean));
+  const made = (p) => p?.build(said.get(p.group?.key));
   return { screen: made(screen), turns: made(turns), form: made(form),
     home: made(home), faqs: new Map(faqs.filter(Boolean)
       .map((q) => [q.path, made(q)])) };
@@ -36,8 +36,8 @@ export async function completed(ctx, f, body, formLacks, legal = []) {
   const parts = [form, home, ...faqs].filter(Boolean);
   if (parts.length + legal.length === 0) return body;
   const said = await gateGroups(ctx, 'website-copy-new',
-    [...parts, ...legal].map((p) => p.group));
-  const made = (p) => p.build(said.get(p.group.key));
+    [...parts, ...legal].map((p) => p.group).filter(Boolean));
+  const made = (p) => p.build(said.get(p.group?.key));
   const faq = new Map(faqs.filter(Boolean).map((q) => [q.path, made(q)]));
   const rows = new Map(legal.map(made).map((row) => [row.path, row]));
   // only the missing words are new: the returned form's own stay

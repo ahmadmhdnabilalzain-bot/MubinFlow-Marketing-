@@ -62,6 +62,8 @@ const fetchBatch: BatchHttp = async (r) => {
 export type MeteredConfig = {
   http?: MeteredHttp; secrets: MarketingSecrets;
   cap: MarketingAdapterCapability; holder: string;
+  /** Set only by a test; unset, `org/gate.json` says (4us). */
+  goLive?: boolean;
   /** The secret's name for messages, and its reference. */
   key: { name: string; ref?: string };
   prices: PriceTable; today: () => string;

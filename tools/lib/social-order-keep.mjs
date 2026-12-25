@@ -38,7 +38,8 @@ export function keepingDoors(k) {
     if (id !== 'winners') {
       const stray = strayArabic(await gated(c, o, w), await langsOf(c, o));
       if (stray.length) throw new Error(`${id}: ${stray.join('; ')}`);
-      await arabic(w, { dir: dir(c, o), id, c, o });
+      await arabic(w, { dir: dir(c, o), id, c, o,
+        dialect: (await briefOf(c, o))?.dialect });
     }
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));

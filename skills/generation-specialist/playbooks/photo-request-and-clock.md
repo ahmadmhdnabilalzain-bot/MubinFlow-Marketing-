@@ -58,7 +58,7 @@ product that turns, when the files exist.
    turn is offered only from new photographs or from a 3D model built
    from them; a turn from two front photographs invents the back.
 6. Generate product-free plates (smoke, liquid, light, a surface) while
-   waiting; the real bottle is tracked into them by the compositor and
+   waiting; the real bottle is tracked into them by the film editor and
    the pixels are the photograph's, not a model's. Hands are out of
    frame, since fingers fail. Save the plates against the shot id.
 
@@ -69,9 +69,9 @@ product that turns, when the files exist.
    cent hold sits inside the reserve), the hold (reserve minus limit)
    and the room left. Method: made seconds x estimate x attempts = worst
    case; the sum of worst cases must be at or
-   under the spend limit. The photographs and the compositor's hours
+   under the spend limit. The photographs and the film editor's hours
    are not generation spend: list them beside it as the client's and the
-   compositor's lines. Done when the table closes under the limit; if
+   film editor's lines. Done when the table closes under the limit; if
    not, drop a plate, not the model.
 
 ## Decision points
@@ -79,8 +79,8 @@ product that turns, when the files exist.
 - The photographs arrive at hour 22: drop the turn, run the fall-back.
 - The client sends a render of the bottle: it is a render, not the
   product; only the photograph or the artwork is the truth.
-- A 4K upscale to "look like cinema": only on a written brief, and the
-  platform decides whether it is kept.
+- A 4K upscale of a film to "look like cinema": not made (1080p or
+  720p only).
 
 ## Output
 

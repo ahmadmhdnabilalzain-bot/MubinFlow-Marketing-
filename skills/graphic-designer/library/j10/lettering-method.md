@@ -88,6 +88,6 @@ Map: when to letter from "When"; the steps from "Method"; Arabic from
 ## Quality gate
 
 - Tested at the smallest and largest size, one colour and reversed.
-- Spacing checked by eye on a printed sheet, not only on screen.
+- Spacing checked on a large and a small render, not at one size.
 - Arabic letter forms and dots checked by the Arabic gate (4me).
 - Vector master outlined; rights and any font licence noted.

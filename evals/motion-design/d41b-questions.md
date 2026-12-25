@@ -11,7 +11,7 @@ File: `tool-hyperframes.md`
 ### Q23 (selection)
 A graphic to lay over footage in an editor: format?
 Expected answer: WebM or MOV with a transparent page; a PNG sequence when
-a compositor needs every frame; MP4 has no alpha.
+compositing needs every frame; MP4 has no alpha.
 File: `tool-hyperframes.md`
 
 ### Q24 (selection)
@@ -34,8 +34,8 @@ File: `tool-ffmpeg-assembly.md`
 
 ### Q27 (selection)
 A branded 9:16 advert from approved copy and a 40-variant batch.
-Expected answer: HyperFrames with anime.js and batch rows; Remotion only
-after the company licence is settled.
+Expected answer: HyperFrames with anime.js and batch rows; Remotion is
+not used.
 File: `toolbox.md`
 
 ### Q28 (expert)

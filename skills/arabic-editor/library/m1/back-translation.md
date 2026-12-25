@@ -79,9 +79,9 @@ a bilingual review or the
 
 Per unit: the Arabic line, the back-translation, the source line, the
 class of difference (none, loose, drift, source ambiguity) and the
-action. A table of five columns kept short; the pack's brand sheet
-has the field "why not" for choices (see
-[name form and the why-not field](name-form-choice.md)).
+action. A table of five columns kept short. A form rejected for good
+goes under Words not used on the brand sheet (see
+[name form and the why-not record](name-form-choice.md)).
 
 ## Choosing: back-translation, bilingual review or panel
 

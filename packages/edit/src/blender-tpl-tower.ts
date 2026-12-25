@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { checkSize, TPL_DIR, runTemplate, type Common, type Refused,
+import { checkSize, DRAWN, TPL_DIR, runTemplate, type Common, type Refused,
   type TplRun } from "./blender-tpl-common";
 
 const ARABIC = /[؀-ۿ]/;
@@ -24,6 +24,8 @@ export function towerJob(p: TowerIn): { ok: true; job: object } | Refused {
     message: "sun between -4 and 80 degrees" });
   if (!p.titlePng) bad.push({ where: "titlePng", message: "an Arabic "
     + "title picture is part of the reveal (see makeTitle)" });
+  if (!p.model) bad.push({ where: "model", message: "the stand-in "
+    + "tower is " + DRAWN });
   if (bad.length) return { ok: false, refusals: bad };
   return { ok: true, job: { width: p.width, height: p.height,
     fps: p.fps, frames: Math.round(p.seconds * p.fps), out: p.out,

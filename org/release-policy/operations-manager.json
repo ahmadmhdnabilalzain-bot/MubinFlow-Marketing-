@@ -87,19 +87,6 @@
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
-      "id": "move-work-to-freelancer",
-      "what": "Move work to a freelancer",
-      "owner": "operations-manager",
-      "kind": "paid",
-      "level0": "person",
-      "level1": "person",
-      "level2": "standing",
-      "standing": "freelancer-roster",
-      "person": "operator",
-      "inProduct": false,
-      "from": ["skills/operations-manager/SKILL.md"]
-    },
-    {
       "id": "buy-or-change-tool",
       "what": "Buy, upgrade or cancel a tool",
       "owner": "operations-manager",
@@ -137,22 +124,6 @@
       "person": "operator",
       "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
-    },
-    {
-      "id": "hire-or-exit",
-      "what": "Hire, engage or exit a person",
-      "owner": "operations-manager",
-      "kind": "paid",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "operator",
-      "inProduct": false,
-      "from": [
-        "skills/operations-manager/SKILL.md",
-        "skills/managing-director/SKILL.md"
-      ]
     },
     {
       "id": "restart-stopped-automation",

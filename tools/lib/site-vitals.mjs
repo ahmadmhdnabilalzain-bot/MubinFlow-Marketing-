@@ -11,6 +11,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { redirectRules } from './seo-geo-site.mjs';
 import { fileFor } from './site-qa-serve.mjs';
+import { optimiseSite } from './site-optimise.mjs';
 
 const run = promisify(execFile);
 // Same bands as packages/site-look/src/vitals.ts (good thresholds);
@@ -18,14 +19,34 @@ const run = promisify(execFile);
 export const BUDGET = { 'largest-contentful-paint': 2500,
   'cumulative-layout-shift': 0.1, 'total-blocking-time': 200,
   'first-contentful-paint': 1800 };
-export const SCORE_MIN = { performance: 0.9, seo: 0.9, accessibility: 0.9 };
+export const SCORE_MIN = { seo: 0.9, accessibility: 0.9 };
+// Speed is an aim, not a pass mark (5bb): under it, the report must say
+// what was optimised and what still weighs most.
+export const SPEED_AIM = 0.9;
+
+/** The three heaviest things a visit loaded, from Lighthouse. */
+export const heaviest = (lhr) => [...(lhr.audits?.['total-byte-weight']
+  ?.details?.items ?? [])].sort((a, b) => b.totalBytes - a.totalBytes)
+  .slice(0, 3).map((i) => `${i.url} ${Math.round(i.totalBytes / 1024)} KB`);
+
+/** One page's speed report line. `done`: what was optimised. */
+export const speedReport = (lhr, url, done = lhr.optimised ?? []) =>
+  `${url}: speed score ${lhr.categories?.performance?.score}; optimised: `
+  + `${done.join(', ') || 'nothing listed'}; weighs most: `
+  + `${heaviest(lhr).join(', ') || 'nothing listed'}`;
 
 /** Problems of one Lighthouse JSON result against the budget. `ignore`
  * names audits left out; use it only on a machine too slow to read
  * them, and say so in the report. */
 export function budgetProblems(lhr, url = lhr.finalDisplayedUrl,
-  ignore = []) {
+  ignore = [], done = lhr.optimised ?? []) {
   const e = [];
+  const speed = lhr.categories?.performance?.score;
+  if (typeof speed !== 'number') e.push(`${url}: no performance score`);
+  else if (speed < SPEED_AIM && (!done.length || !heaviest(lhr).length)) {
+    e.push(`${url}: speed score ${speed} is under ${SPEED_AIM} and the report `
+      + `lists no ${done.length ? 'heaviest file' : 'optimising step'}`);
+  }
   for (const [id, max] of Object.entries(BUDGET)) {
     if (ignore.includes(id)) continue;
     const v = lhr.audits?.[id]?.numericValue;
@@ -163,16 +184,21 @@ export async function settledProblems(visit, runs, judge) {
 
 /** Serves the build, reads each path and returns the problems. */
 export async function checkSiteVitals({ root, paths = ['/'], bin, chrome,
-  tmp, runs = 7, cpu, ignore }) {
+  tmp, runs = 7, cpu, ignore, notes = [] }) {
+  const { problems, done } = optimiseSite(root);
   const srv = await serve(path.resolve(root));
   const read = fairReader((slow, address, out) => lighthouse(address,
     { bin, chrome, out, cpu: slow }), { set: cpu });
   try {
-    const e = [];
+    const e = [...problems];
     for (const p of paths) {
-      e.push(...await settledProblems((n) => read(srv.url + p, path.join(tmp,
-        `lh-${p.replace(/\W+/g, '_')}-${n}.json`)), runs,
-      (r) => budgetProblems(r, p, ignore)));
+      let last;
+      e.push(...await settledProblems(async (n) => {
+        last = await read(srv.url + p, path.join(tmp,
+          `lh-${p.replace(/\W+/g, '_')}-${n}.json`));
+        return last;
+      }, runs, (r) => budgetProblems(r, p, ignore, done)));
+      notes.push(speedReport(last, p, done));
     }
     return e;
   } finally { await srv.close(); }

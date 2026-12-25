@@ -37,33 +37,79 @@ function addSpan(row: Float32Array, xa: number, xb: number, w: number) {
   }
 }
 
+type Box = { x0: number; x1: number; y0: number; y1: number };
+
+// The pixels the edges can touch: nothing outside it is worked on.
+function boxOf(edges: Edge[], w: number, h: number): Box {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const e of edges) {
+    x0 = Math.min(x0, e.x0, e.x1); x1 = Math.max(x1, e.x0, e.x1);
+    y0 = Math.min(y0, e.y0); y1 = Math.max(y1, e.y1);
+  }
+  return { x0: Math.max(0, Math.floor(x0)), x1: Math.min(w, Math.ceil(x1)),
+    y0: Math.max(0, Math.floor(y0)), y1: Math.min(h, Math.ceil(y1)) };
+}
+
+function sweep(row: Float32Array, live: Edge[], sy: number, w: number) {
+  const xs: [number, number][] = [];
+  for (const e of live) {
+    if (sy >= e.y0 && sy < e.y1) {
+      xs.push([e.x0 + ((sy - e.y0) / (e.y1 - e.y0)) * (e.x1 - e.x0),
+        e.dir]);
+    }
+  }
+  xs.sort((p, q) => p[0] - q[0]);
+  let wind = 0;
+  for (let i = 0; i < xs.length - 1; i++) {
+    wind += xs[i]![1];
+    if (wind !== 0) addSpan(row, xs[i]![0], xs[i + 1]![0], w);
+  }
+}
+
+// Writes one layer's coverage into `cov` (all zero) and returns the box
+// written. Only the edges that reach a row are looked at for it.
+function fill(cov: Float32Array, cmds: Cmd[], vw: number, vh: number,
+  w: number, h: number): Box {
+  const edges = edgesOf(flatten(cmds, 16), w / vw, h / vh)
+    .sort((p, q) => p.y0 - q.y0);
+  const box = boxOf(edges, w, h);
+  const row = new Float32Array(w);
+  let live: Edge[] = [], next = 0;
+  for (let y = box.y0; y < box.y1; y++) {
+    row.fill(0);
+    while (next < edges.length && edges[next]!.y0 < y + 1) {
+      live.push(edges[next++]!);
+    }
+    live = live.filter((e) => e.y1 > y);
+    for (let s = 0; s < SUB; s++) sweep(row, live, y + (s + 0.5) / SUB, w);
+    for (let x = box.x0; x < box.x1; x++) cov[y * w + x] = row[x]! / SUB;
+  }
+  return box;
+}
+
 // Coverage 0..1 of one layer per pixel.
 export function coverage(cmds: Cmd[], vw: number, vh: number, w: number,
   h: number): Float32Array {
   const cov = new Float32Array(w * h);
-  const edges = edgesOf(flatten(cmds, 16), w / vw, h / vh);
-  const row = new Float32Array(w);
-  for (let y = 0; y < h; y++) {
-    row.fill(0);
-    for (let s = 0; s < SUB; s++) {
-      const sy = y + (s + 0.5) / SUB;
-      const xs: [number, number][] = [];
-      for (const e of edges) {
-        if (sy >= e.y0 && sy < e.y1) {
-          xs.push([e.x0 + ((sy - e.y0) / (e.y1 - e.y0)) * (e.x1 - e.x0),
-            e.dir]);
-        }
-      }
-      xs.sort((p, q) => p[0] - q[0]);
-      let wind = 0;
-      for (let i = 0; i < xs.length - 1; i++) {
-        wind += xs[i]![1];
-        if (wind !== 0) addSpan(row, xs[i]![0], xs[i + 1]![0], w);
-      }
-    }
-    for (let x = 0; x < w; x++) cov[y * w + x] = row[x]! / SUB;
-  }
+  fill(cov, cmds, vw, vh, w, h);
   return cov;
+}
+
+// Lays one colour over `acc` where `cov` reaches, and empties `cov`.
+function paint(acc: Float32Array, cov: Float32Array, box: Box, w: number,
+  hex: string) {
+  const [r, g, b] = hexToRgb(hex);
+  for (let y = box.y0; y < box.y1; y++) {
+    for (let i = y * w + box.x0; i < y * w + box.x1; i++) {
+      const c = cov[i]!;
+      if (c <= 0) continue;
+      cov[i] = 0;
+      const o = i * 4, k = 1 - c;
+      acc[o] = acc[o]! * k + r * c; acc[o + 1] = acc[o + 1]! * k + g * c;
+      acc[o + 2] = acc[o + 2]! * k + b * c;
+      acc[o + 3] = acc[o + 3]! * k + c;
+    }
+  }
 }
 
 export function render(layers: Layer[], vw: number, vh: number, w: number,
@@ -72,20 +118,13 @@ export function render(layers: Layer[], vw: number, vh: number, w: number,
   if (bg) {
     const [r, g, b] = hexToRgb(bg);
     for (let i = 0; i < w * h; i++) {
-      acc.set([r, g, b, 1], i * 4);
+      acc[i * 4] = r; acc[i * 4 + 1] = g; acc[i * 4 + 2] = b;
+      acc[i * 4 + 3] = 1;
     }
   }
+  const cov = new Float32Array(w * h);
   for (const l of layers) {
-    const [r, g, b] = hexToRgb(l.hex);
-    const cov = coverage(l.cmds, vw, vh, w, h);
-    for (let i = 0; i < w * h; i++) {
-      const c = cov[i]!;
-      if (c <= 0) continue;
-      const o = i * 4, k = 1 - c;
-      acc[o] = acc[o]! * k + r * c; acc[o + 1] = acc[o + 1]! * k + g * c;
-      acc[o + 2] = acc[o + 2]! * k + b * c;
-      acc[o + 3] = acc[o + 3]! * k + c;
-    }
+    paint(acc, cov, fill(cov, l.cmds, vw, vh, w, h), w, l.hex);
   }
   const data = new Uint8Array(w * h * 4);
   for (let i = 0; i < w * h; i++) {

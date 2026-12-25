@@ -21,6 +21,9 @@ below); platforms revise them, so re-check before quoting a client.
   significant edit [S2].
 - TikTok: volatility falls after about 25 results or 7 days [S75][S4003];
   the page gives no 50-conversion figure (read 2026-12-13).
+- Snapchat: plan for 25 results a week; below that, optimise one step
+  higher in the funnel (50 is an unverified higher mark, not a gate)
+  [judgment].
 - LinkedIn: run at least 7 days with four or more creatives per ad set
   [S61].
 - Rule for this agency: a campaign or ad set that cannot reach its
@@ -115,7 +118,8 @@ below); platforms revise them, so re-check before quoting a client.
 - Target set below the achievable CPA: delivery shrinks. Raise the
   target first; do not remove it and refill budget.
 - Budget too small for the target: Google advises 10 times target CPA
-  for Demand Gen [S30]; use that as a floor for any automated
-  campaign [judgment].
+  for Demand Gen [S30]; use that as a floor for automated Google and
+  TikTok campaigns [judgment]. A Meta ad set needs about 7.1 times the
+  target cost per result a day (about 50 results a week) [S2].
 - Lowering a target repeatedly "to improve efficiency": each cut
   restarts the wait. Cut once, then hold two cycles.

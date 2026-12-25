@@ -1,5 +1,7 @@
 # Loyalty, membership and referral design
 
+Advice only: not a service we sell.
+
 Use before a client launches or rebuilds a points card, tier club,
 paid membership or referral scheme. Not for a retention email flow
 (read [lifecycle strategy](../../frameworks/lifecycle-strategy.md)).

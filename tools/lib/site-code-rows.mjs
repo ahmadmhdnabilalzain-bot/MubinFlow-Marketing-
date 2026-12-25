@@ -18,13 +18,13 @@ const pick = (row) => Object.fromEntries(PAGE
   .filter((k) => row[k] !== undefined).map((k) => [k, row[k]]));
 
 const english = (s) => (s ? { headline: s.headline.en, lead: s.lead.en,
-  actions: s.actions.map((a) => a.label.en), live: s.liveMark.en,
+  actions: s.actions.map((a) => a.label.en),
   demo: s.demoLabel?.en, menu: s.menu.map((m) => m.en) } : null);
 
 const expectedScreen = (concept) => {
   const en = englishOfScreen(concept);
   return en ? { headline: en.headline, lead: en.lead, actions: en.actions,
-    live: en.liveMark, demo: en.demoLabel, menu: en.menu } : null;
+    demo: en.demoLabel, menu: en.menu } : null;
 };
 
 const briefRows = {
@@ -42,7 +42,8 @@ const copyRows = {
   form: hasContact(f) ? formEnglish(f) : null,
   legal: [...legalQuestions(f), ...codeChanges(f)].map((q) => q.from) }),
   held: (body, f) => {
-    const home = list(body.pages).find((p) => p.path === '/')?.english ?? '';
+    const home = list(body.pages).find((p) => p.path === '/')?.text
+      ?.en?.body ?? '';
     return { pages: list(body.pages).length,
       turns: list(body.turns).map((t) => t.screen),
       screen: english(body.firstScreen),

@@ -23,8 +23,8 @@ November lapses at the date printed on it (read it; if three months, 15
 February) and does not cover new lines. If the lapse falls before the flight
 starts, nothing runs until a new approval is on file. File now every asset that
 will run to the intake (6 June), so the approval period reaches it; if it
-cannot, diary a second filing before the lapse. The account manager files; the
-agent prepares the pack: each asset, its count, placement, language and the
+cannot, diary a second filing before the lapse. The client files; the agent
+prepares the pack: each asset, its count, placement, language and the
 evidence for any claim. The turnaround is whatever KHDA says; ask.
 
 ## 2. Arabic and English sets

@@ -10,6 +10,8 @@ import {
 import { handoverSite } from "../../../../tools/lib/site-handover.mjs";
 import { bundleQaFaults }
   from "../../../../tools/lib/site-bundle-qa.mjs";
+import { filesRateProblems }
+  from "../../../../tools/lib/page-rate.mjs";
 import { standsNow } from "./build-gate";
 import type { HostKit } from "./kit";
 import { hostRights } from "./asset-rights";
@@ -52,7 +54,9 @@ export async function deliverSiteZip(k: HostKit, i: { client: string;
   rights?: AssetRightsContext;
   reports?: { scan: string; audit: string };
   /** Replaces the QA gate over the delivered bundle (tests). */
-  qa?: (file: string, d: { handlers: string[] }) => Promise<string[]> }) {
+  qa?: (file: string, d: { handlers: string[] }) => Promise<string[]>;
+  /** Replaces the page frame-rate check (tests). */
+  pageRate?: (files: Site) => Promise<string[]> }) {
   const env: MarketingJobEnv = { store: k.ports.store,
     now: () => new Date().toISOString(), stands: standsNow };
   const site = await addressed(env, i.client, i.job, i.files);
@@ -64,8 +68,10 @@ export async function deliverSiteZip(k: HostKit, i: { client: string;
     message: `the delivered site fails the QA gate: ${qa.slice(0, 6)
       .join("; ")}` };
   const reports = i.reports ?? await buildSiteReports(i.name, site.files);
-  const { rights: given, reports: _r, files: _f, qa: _q, ...rest } = i;
+  const { rights: given, reports: _r, files: _f, qa: _q,
+    pageRate, ...rest } = i;
   return marketingDeliverZip(env, { kind: "system", id: "delivery" },
     { ...rest, files: site.files, reports, rights: given ?? hostRights(),
-      keep: (_name, bytes) => keepZip(i.client, bytes) });
+      keep: (_name, bytes) => keepZip(i.client, bytes),
+      pageRate: (files) => (pageRate ?? filesRateProblems)([...files]) });
 }

@@ -27,7 +27,7 @@ import { boundedText } from "./marketing-bounds";
 export const MarketingActionPayloadType = z.enum([
   "post", "campaign", "audience", "boost", "reply", "pause",
   "activate", "account-limit", "charge", "report", "remove-post",
-  "moderate", "update-campaign", "raise-campaign-total", "send",
+  "moderate", "update-campaign", "raise-campaign-total",
 ]);
 export type MarketingActionPayloadType =
   z.infer<typeof MarketingActionPayloadType>;
@@ -120,9 +120,7 @@ function checkTarget(a: Target, ctx: Ctx) {
   const kind = MARKETING_ACTION_CLASSES.find((k) => k.id === a.classId)
     ?.kind as string | undefined;
   if (kind === undefined) return;
-  // an email or a WhatsApp message goes to people, on no platform
-  if (NEEDS_PLATFORM.includes(kind) && !a.platform
-    && a.payload?.type !== "send") {
+  if (NEEDS_PLATFORM.includes(kind) && !a.platform) {
     fail(ctx, ["platform"], `a ${kind} action names its platform`);
   }
   if ((kind === "public" || kind === "paid")

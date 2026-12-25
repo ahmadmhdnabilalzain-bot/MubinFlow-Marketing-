@@ -1,0 +1,273 @@
+{
+ "pages": [
+  {
+   "url": "ms:happywan-video-generation-prompt-guide.md",
+   "read": "2026-12-23",
+   "sha256": "3a80a71a6e35c7397475b3f3e36411575d2c37191a81b37bc079ebc8d206d112",
+   "advice": [
+    {
+     "say": "basic order: subject, scene, action, references",
+     "in": "video-happy-wan.md#Order of a prompt"
+    },
+    {
+     "say": "multi-shot order: overview, asset map, setup, shots",
+     "in": "video-happy-wan.md#Order of a prompt"
+    },
+    {
+     "say": "whole-film setup: scene, subjects, aesthetics, global controls",
+     "in": "video-happy-wan.md#Order of a prompt"
+    },
+    {
+     "say": "shot line: subject, action, camera, sound",
+     "in": "video-happy-wan.md#Order of a prompt"
+    },
+    {
+     "say": "describe content first, then finer controls",
+     "in": "video-happy-wan.md#Order of a prompt"
+    },
+    {
+     "say": "prompt limit 25,000 characters",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "number each asset type by upload order; @ tags",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "say each asset role, target, what to keep and drop",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "state once when a role holds throughout; list when many",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "do not restate what the asset shows",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "image, video and audio each carry what they can carry",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": [
+      "partial reference: face, outfit, camera, action, effect, style,",
+      "voice, scene"
+     ],
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "name the exact element among several subjects",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "face large in character pictures; views must not conflict",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "size picture when proportions are odd; video adds detail",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "scene references: whole scene or one arrangement or angle",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "up to 70 assets: 50 images, 10 videos, 10 audio",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "storyboard by shot number or timestamp",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "check continuity between adjacent shots and explain changes",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "timestamps to 0.1 s; ranges connect without gaps",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "enough time per segment; too little or too much goes wrong",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "trigger at end of shot, transition opens the next",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "pacing: beats, tempo, shot count and length",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "more cuts for fast beats; long shot can be the peak",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "speed ramps within one shot",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "close-up can be 1 s; wide, group and speaking shots need more",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": [
+      "write exact dialogue and speaker; sound source and timing; music",
+      "style and entry"
+     ],
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": [
+      "braces for effects, angle brackets for vocal noises, quotes for",
+      "speech"
+     ],
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "volume and layers; say what leads the mix",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "distance, reverb and off-screen side",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "sound start and stop: fade, continuity, J and L cut, silencing",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": [
+      "realistic effects: action, material, space; single vs evolving vs",
+      "ambience"
+     ],
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "designed effects synced to UI and motion graphics",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": [
+      "music: mood, genre, instruments, tempo, progression; sections by",
+      "time"
+     ],
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "say no music to have none",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "singing: singer, voice, style, language, lyrics, on or off screen",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "instrumental performance on screen: name instruments",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "place audio per shot or per time range",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": [
+      "replicate voice, lines, effects, music from an audio reference;",
+      "same length for BGM"
+     ],
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "voice traits: character, gender, age, timbre, language, accent",
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": "dialogue line: speaker, emotion, intent, pace, volume, style",
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": "language named and lines written in it; mix per line",
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": "dialects and accents written as spoken",
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": "non-human speakers with fitting timbre",
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": "spoken speech and inner monologue differ",
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": "narration labelled VO with tone",
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": [
+      "up to 5 English words or 10 Chinese characters a second; pauses,",
+      "action first"
+     ],
+     "in": "video-happy-wan.md#Speech, languages and voices"
+    },
+    {
+     "say": "Chinese dialect word and slang lists",
+     "leftOut": [
+      "dialect word tables are for Chinese regions; the UAE is our only",
+      "market and Arabic is not named by the maker"
+     ]
+    },
+    {
+     "say": "negative wording: subtitles, music, cuts, watermarks, speech",
+     "in": "video-happy-wan.md#What to leave out"
+    },
+    {
+     "say": "subtitles in quotes with their place",
+     "in": "video-happy-wan.md#What to leave out"
+    },
+    {
+     "say": "style named first, then subject, details and where",
+     "in": "video-happy-wan.md#Light, colour and look"
+    },
+    {
+     "say": "mood first when no style",
+     "in": "video-happy-wan.md#Light, colour and look"
+    },
+    {
+     "say": "real light sources: time, source, direction, what it lands on",
+     "in": "video-happy-wan.md#Light, colour and look"
+    },
+    {
+     "say": "light types and their uses",
+     "in": "video-happy-wan.md#Light, colour and look"
+    },
+    {
+     "say": "colour from scene objects; palette or mood",
+     "in": "video-happy-wan.md#Light, colour and look"
+    },
+    {
+     "say": [
+      "borrow one trait from a work, director, era or format; one lead",
+      "look"
+     ],
+     "in": "video-happy-wan.md#Light, colour and look"
+    },
+    {
+     "say": "style terms 1-3, medium first, say what they cover",
+     "in": "video-happy-wan.md#Light, colour and look"
+    },
+    {
+     "say": [
+      "image and video references inherit style; a prompt blends or",
+      "overrides"
+     ],
+     "in": "video-happy-wan.md#Light, colour and look"
+    }
+   ]
+  }
+ ]
+}

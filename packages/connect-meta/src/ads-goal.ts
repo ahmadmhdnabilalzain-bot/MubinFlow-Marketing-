@@ -99,7 +99,7 @@ function promoted(d: Destination): Record<string, string> | undefined {
 
 function story(d: Destination): Story | undefined {
   if (d.kind === "instant-form") return { pageId: d.pageId,
-    link: d.link, cta: { type: d.cta ?? "LEARN_MORE", value: {} },
+    link: d.link, cta: { type: d.cta ?? "SIGN_UP", value: {} },
     copy: d.copy, ...("name" in d.form ? { form: d.form } : {}),
     ...("id" in d.form ? { formId: d.form.id } : {}) };
   if (d.kind === "whatsapp") return { pageId: d.pageId, copy: d.copy,

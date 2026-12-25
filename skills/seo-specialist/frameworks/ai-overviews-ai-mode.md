@@ -74,8 +74,9 @@ features [S46130]; do not sell them as a Google tactic. We still make
    comparisons, "best X in Dubai", price and "how to" questions. For
    each, look from a UAE location and record: is a generated answer
    shown (yes, no, not available in that language), who is linked, and
-   what the answer says about the client's facts. Done when each
-   query has a dated row.
+   what the answer says about the client's facts. Where the tool
+   cannot set the location, the row says so. Done when each query
+   has a dated row.
 3. **Fan-out coverage.** For each money page list the sub-questions the
    topic implies and confirm the page answers them as sections. Add a
    section, not a new page; separate pages made only to match fan-out

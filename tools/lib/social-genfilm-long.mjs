@@ -9,9 +9,12 @@
 // is made and recorded on the piece; no spend stops it (4ys). Nothing
 // here calls fal; the media-gen code is loaded on demand under tsx (as
 // the ports).
+import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
-import { LIMITS, MUSIC_MICROS, RATE, filmRefusal, fitSeconds, planShots,
-  priceOf }
+import { sourceSeconds } from './social-genfilm-extend.mjs';
+import { filmCost } from './social-genfilm-cost.mjs';
+import { LIMITS, MUSIC_MICROS, RATES, filmRefusal, fitSeconds, handleOf,
+  planShots, priceOf }
   from './social-genfilm-plan.mjs';
 
 /** 4wi: standard 30 to 45 s; the film's ceiling is LIMITS.totalSeconds
@@ -110,28 +113,39 @@ export async function expandFilm(film) {
   return { film: out, cut, faults: filmRefusal(out) };
 }
 
-/** The film's cheapest honest cost in USD millionths before anything is
- * made: the shots at the model's rate (a spoken shot at the length its
- * voice will fit it to), the speech, the speaker's picture, and a dub
- * at `dubMicros(seconds)` when one is asked. */
-export function estimate(film, { dubMicros = () => 0,
-  voiceSeconds } = {}) {
+// each shot is ordered, and paid for, with its second of handle
+const ordered = (shots) => shots.map((s) => ({ ...s,
+  seconds: s.seconds + handleOf(s) }));
+
+/** What the film's approved cost leaves for its shots, in USD: every
+ * planned shot at the table price, made twice. A take past it is not
+ * paid for (5as). */
+export function shotsApproved(film, { plan, list }) {
+  const { lines } = filmCost({ shots: ordered(plan.shots), list,
+    size: plan.size });
+  return lines.shots * 2
+    + sourceSeconds(plan) * RATES[plan.size] * 4 / 1e6;
+}
+
+/** The film's whole cost in USD millionths before anything is made
+ * (social-genfilm-cost): parts, test take, shots (a spoken one at the
+ * length its voice will fit it to) and voice; on top, a second make of
+ * every shot (`retry`) and a paid music bed. */
+export function estimate(film, { voiceSeconds, list } = {}) {
   const plan = planShots(film);
   const words = (l) => l.trim().split(/\s+/).length;
-  let chars = 0;
   const shots = plan.shots.map((s) => {
     if (!s.spoken) return s;
-    chars += s.line.length;
     const voice = voiceSeconds ?? words(s.line) / 2.5;
     return { ...s, seconds: fitSeconds(voice, s.seconds) };
   });
   const total = shots.reduce((a, s) => a + s.seconds, 0);
-  const spoken = shots.find((s) => s.spoken);
-  // worst case: every shot made twice (`retry`), and a paid music bed
-  const again = film.retry ? total * RATE : 0;
+  const whole = filmCost({ shots: ordered(shots), list, size: plan.size });
+  // an extension bills its source's seconds as well
+  const source = sourceSeconds(plan) * RATES[plan.size] * 2;
+  const again = film.retry ? whole.lines.shots * 1e6 : 0;
   const bed = film.score ? Math.ceil(total * MUSIC_MICROS / 60) : 0;
-  const micros = priceOf({ shots, total }, { chars }) + again + bed
-    + (film.dub && spoken ? dubMicros(spoken.seconds) : 0);
+  const micros = Math.round(whole.usd * 1e6 + source + again + bed);
   return { micros, seconds: total, class: lengthClass(total) };
 }
 
@@ -139,9 +153,8 @@ export function estimate(film, { dubMicros = () => 0,
  * passes the limit; [] when it may be made. Free. With `voiceSeconds`
  * (the voice as made) the spoken shot is fitted to it and the film is
  * checked again, before any shot is paid for. */
-export function spendRefusal(film, budget, voiceSeconds) {
-  const e = estimate(film, { dubMicros: budget?.dubMicros,
-    voiceSeconds });
+export function spendRefusal(film, voiceSeconds) {
+  const e = estimate(film, { voiceSeconds });
   if (e.seconds > LIMITS.totalSeconds) return [`the film is ${e.seconds} s`
     + ` once the spoken shot is fitted to its voice; ${LIMITS.totalSeconds}`
     + ' s is the limit'];
@@ -156,6 +169,7 @@ export function spendRefusal(film, budget, voiceSeconds) {
 export async function jobWaves(film, parallel = 4) {
   const { batchPlan, emptyContinuity } = await mg();
   const plan = planShots(film);
+  const ratio = shapeOfFilm(film).made;
   const takes = plan.shots.map((s) => ({ id: s.id, prompt: s.scene,
     seconds: s.seconds, chain: s.start === 'last-frame' }));
   const board = { doc: { title: 'film', outline: '', people: [],
@@ -163,8 +177,8 @@ export async function jobWaves(film, parallel = 4) {
   needs: [], gaps: [] };
   const guard = { registry: [], estimate: () => 1,
     request: (s) => ({ model: 'happy_wan', mode: s.chain ? 'i2v' : 't2v',
-      fields: { duration: s.seconds, ratio: '9:16' } }),
-    need: (s) => ({ shot: s.id, seconds: s.seconds, ratio: '9:16',
+      fields: { duration: s.seconds, ratio } }),
+    need: (s) => ({ shot: s.id, seconds: s.seconds, ratio,
       needs: [s.chain ? 'image-to-video' : 'text-to-video'] }) };
   const r = batchPlan(board, guard, { parallel });
   if (!r.ok) return { faults: [r.message] };
@@ -181,9 +195,9 @@ export async function filmFaults(film, files) {
 /** The record of a long film on the piece: its length class, the
  * estimate it was checked at, the script's cut and the job waves.
  * `{}` for a film asked as `shots`. */
-export async function longRecord(film, cut, budget) {
+export async function longRecord(film, cut) {
   if (!cut) return {};
-  const e = estimate(film, { dubMicros: budget?.dubMicros });
+  const e = estimate(film);
   const w = await jobWaves(film);
   return { long: { class: e.class, seconds: e.seconds,
     estimateUsd: Math.round(e.micros) / 1e6, cut, ...(w.waves

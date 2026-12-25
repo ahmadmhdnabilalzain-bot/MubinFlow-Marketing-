@@ -30,11 +30,11 @@ is there sound; what can they do next. Then add the lines below.
   offer, above the fold. Brief: the headline, proof and one action; an
   alt text and a text version of anything in a video; load weight
   agreed with the web developer. [judgment]
-- **E-mail and newsletters**: the viewer opened by choice, scanning in
-  seconds. Many clients block images or video; Rimal's list is mostly
-  Apple Mail. Brief: subject and preview line as the first creative;
-  one story, one action; an image that works with images off; a link,
-  not an embedded video, with a still and a play icon. Consent first
+- **E-mail and newsletters** (client's own): the viewer opened by choice,
+  scanning in seconds. Many clients block images or video; Rimal's list is
+  mostly Apple Mail. Brief: subject and preview line as the first creative;
+  one story, one action; an image that works with images off; a link, not an
+  embedded video, with a still and a play icon. Consent first
   ([compliance](../../compliance/SKILL.md)).
 - **Digital signage and in-store screens**: a passer-by looks for
   two to five seconds, from a distance, with no sound. Brief: one

@@ -20,13 +20,14 @@ from "Account screens"; the choice from "Choosing".
   login is the most common source of account takeover in small
   builds. [judgment]
 - Build your own only when the three conditions hold: no platform
-  login fits, the client accepts the on-call duty, and a person who
-  has built one reviews it.
+  login fits, the client accepts the on-call duty, and an independent
+  security review by a second agent passes it.
 
 ## Passwords
 
 - Rule: store a password only as a slow, salted hash. OWASP names
-  Argon2id, bcrypt or PBKDF2 and rejects fast hashes such as SHA-256.
+  Argon2id, scrypt, bcrypt or PBKDF2 and rejects fast hashes such as
+  SHA-256.
   Minimum Argon2id setting: 19 MiB memory, 2 iterations, 1 degree of
   parallelism. [S5450]
 - Length: NIST requires at least 15 characters when the password is the
@@ -146,7 +147,8 @@ Design every state, not only the happy path. [judgment]
   step, and a request passed to the data owner (see
   [data protection](../../../compliance/data-protection.md)). Do not
   promise instant erasure.
-- Copy for every state is in both languages and tested in RTL.
+- Copy for every state is in each chosen language, and tested in RTL
+  where Arabic is one.
 
 ## Choosing
 
@@ -166,8 +168,8 @@ Design every state, not only the happy path. [judgment]
 
 ## Quality gate
 
-Done when no password is stored except as an Argon2id, bcrypt or
-PBKDF2 hash; cookies are `Secure`, `HttpOnly` and `SameSite`; the
+Done when no password is stored except as an Argon2id, scrypt, bcrypt
+or PBKDF2 hash; cookies are `Secure`, `HttpOnly` and `SameSite`; the
 session id renews at login; errors do not reveal account existence;
 login and reset are rate limited; OAuth uses code flow with PKCE and
 exact redirect URIs; and the recovery route is tested.

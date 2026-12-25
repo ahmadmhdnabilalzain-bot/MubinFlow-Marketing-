@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10
 
+Advice only: not a service we sell. We sell no creator or influencer
+work until talent has signed up; nothing here is offered to a client.
+Boosting the client's own post stays part of paid ads.
+
 ## Trigger
 
 A plan uses creator or founder video that looks like an organic post
@@ -13,8 +17,8 @@ film from and a performance team can scale.
 
 - The agent writes the brief, the paid set-up and the read of results.
 - A creator, the client's own face, or a generated presenter films
-  (the agent cannot be on camera). Sourcing and contracting a creator
-  sit with the account manager and the social-media-manager.
+  (the agent cannot be on camera). We source and contract no
+  creator; the client arranges their own creator or founder.
 - The creator (or the client) gives the authorisation, in the app.
   The agent never asks for a login ([SKILL](../SKILL.md)).
 - Editing craft belongs to the film-editor; the agent briefs and
@@ -61,8 +65,9 @@ permits file).
      language; face in frame; no logo opening.
    - Must say and must not say: the claims file, price form, any
      disclosure line; no outcome claim the client cannot prove.
-   - Format: vertical 9:16, sound on, burned-in Arabic and English
-     subtitles; length 15 to 30 seconds for the first cut.
+   - Format: vertical 9:16, sound on, burned-in subtitles in the ad's
+     language (the client's choice on the order, 5bf); length 15 to 30
+     seconds for the first cut.
    - Three hook variants per concept, same body, so the paid team
      can test openings without a reshoot.
    - The creator's own words and setting stay; the brief fixes the

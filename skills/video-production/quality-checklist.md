@@ -51,7 +51,8 @@ client. Each item passes or fails on evidence; write the evidence
 
 - [ ] Music: track, source, licence and scope recorded; cleared for
       the account type and paid use (music-and-sound.md).
-- [ ] Fonts, stock, templates and logos licensed for commercial use.
+- [ ] Fonts, templates and logos licensed for commercial use; no stock or
+      library photographs.
 - [ ] Consent forms signed by every identifiable person; guardian
       signatures for minors.
 - [ ] Location permission and film permit reference in the shoot row's
@@ -66,7 +67,7 @@ client. Each item passes or fails on evidence; write the evidence
 - [ ] AI use is listed (tool, model, date, prompt log).
 - [ ] Realistic AI content is labelled with the platform tool and
       the caption (ai-video.md).
-- [ ] No real person's likeness or voice without written consent.
+- [ ] No real person's likeness without written consent; no real voice cloned.
 - [ ] No AI avatar presented as a real doctor, adviser or customer.
 
 ## G. Publishing

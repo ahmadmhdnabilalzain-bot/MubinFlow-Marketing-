@@ -75,7 +75,8 @@ form thickens it to 2.5 units and drops the second steam line.
 
 - Correcting by number only, never looking at 24 px.
 - Ink traps on a screen master: odd notches at 400 per cent zoom.
-- Corrections applied to a traced bitmap: the shape is wrong already.
+- Corrections applied to a raw trace: make the clean vector master
+  first (5be).
 - No record: the next revision undoes the correction.
 
 ## Vendor numbers, read 14 Dec 2026

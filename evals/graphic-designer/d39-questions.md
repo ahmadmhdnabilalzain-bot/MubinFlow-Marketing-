@@ -104,23 +104,24 @@ File: library/d39/adobe-express-depth.md
 Level: senior. Selection: a bilingual menu with Arabic lettering. Express or a
 layout app, and why?
 
-Expected: A layout app with a native reader; Express's Arabic shaping was not
-  tested here.
+Expected: A layout app, then the Arabic gate; Express's Arabic shaping was
+  not tested here.
 
 File: library/d39/adobe-express-depth.md
 
 ### Q13
 Level: basic. Which picture maker does the pack use, and through what?
 
-Expected: Nano Banana 3 through fal, and no other (4pc, 4ud, 4qi).
+Expected: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal, by kind
+  of picture, and no other (4zm, 4qi).
 
 File: playbooks/ai-images.md
 
 ### Q14
 Level: expert. May an image prompt carry a logo, letters or Arabic?
 
-Expected: No. No image model draws a logo, letters or Arabic (4r, 4qg);
-  Arabic is laid by the renderer and composited.
+Expected: No letters, Arabic or existing logo: the renderer lays them.
+  A new logo symbol, without letters, is designed by a picture model.
 
 File: playbooks/ai-images.md
 
@@ -129,7 +130,7 @@ Level: senior. Selection: a client with no photography asks for a stock
 photograph. What is offered instead?
 
 Expected: No stock or free-library photograph is used (4sg); a consented
-  client photo, a Nano Banana 3 picture, an illustration or type. A shoot is
+  client photo, a generated picture, an illustration or type. A shoot is
   held (4so).
 
 File: playbooks/ai-images.md
@@ -145,7 +146,7 @@ File: tools.md
 ### Q17
 Level: senior. What does the rights table record for a generated picture?
 
-Expected: Source (Nano Banana 3 through fal), the vendor's terms, holder,
+Expected: Source (the model used, through fal), the vendor's terms, holder,
   limits, date and the generation log.
 
 File: frameworks/licensing.md

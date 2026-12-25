@@ -47,7 +47,7 @@ prints grey in place of real foil.
 - Consider a logo-only face for name-led businesses.
 - Real foil, not metallic-look ink, when the face has only one element.
 - Tilt or offset a lone wordmark to give it life.
-- Black-on-black cards rely on photography; shoot them with a single hard
+- Black-on-black cards rely on the picture; mock them up with a single hard
   light.
 
 ## Suits and does not suit

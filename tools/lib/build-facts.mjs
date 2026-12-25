@@ -2,13 +2,13 @@
 // release of a class, who reviews and signs what, which classes of other
 // roles it works inside, the call forms and the managing director's routes.
 import { wrap } from './build-wrap.mjs';
+import { fromPacks } from './held-packs.mjs';
 
 const code = (id) => `\`${id}\``;
 const codes = (ids) => ids.map(code).join(', ');
 const bullet = (text, depth = 0) => wrap(text, `${'  '.repeat(depth)}- `);
 const everyone = (v) => v === 'all' || (v ?? []).includes('all');
 const has = (v, id) => everyone(v) || (v ?? []).includes(id);
-const mine = (id) => (c) => (c.from ?? []).includes(`skills/${id}/SKILL.md`);
 const bossOf = (org, id) => org.agents.find((a) => a.id === id)?.reportsTo;
 
 // Item 1: the standing release behind a class, and who owns it.
@@ -31,12 +31,23 @@ export function reviewLines(id, arts, org) {
     || a.signOff === id);
   const lines = ['### Artifacts you review or sign', ''];
   if (rows.length === 0) lines.push('You review or sign none.');
+  // Said once, not on every line it is true of.
+  if (rows.some((a) => a.signOff === id)) {
+    const own = bossOf(org, id);
+    lines.push(`Where you sign, you are the signer, under ${own
+      ? code(own) : 'none'}.`, '');
+  }
   for (const a of rows) {
-    const verb = a.signOff === id ? 'you sign' : 'you review';
+    if (a.signOff === id) {
+      lines.push(...bullet(`${code(a.id)} (you sign): maker `
+        + code(a.producer)));
+      continue;
+    }
     const signer = a.signOff ? code(a.signOff) : 'none';
     const boss = a.signOff && bossOf(org, a.signOff);
     const up = boss ? code(boss) : 'none';
-    lines.push(...bullet(`${code(a.id)} (${verb}): maker ${code(a.producer)};`
+    lines.push(...bullet(`${code(a.id)} (you review): maker ${
+      code(a.producer)};`
       + ` signer ${signer}; signer's manager ${up}`));
   }
   return lines;
@@ -64,12 +75,13 @@ const classLine = (c) => `${code(c.id)}, owned by ${code(c.owner)}:`
   + ` ${c.what} (${c.kind}; level 0: ${WHERE[c.level0] ?? c.level0})`;
 
 // Items 4 and 5: classes of other roles to work inside or ask for.
-export function otherClassLines(id, classes, arts, org) {
+export function otherClassLines(id, classes, arts, org, packs) {
   const others = classes.filter((c) => c.owner !== id && c.inProduct !== false);
   const near = neighbours(id, arts, org);
-  const inside = others.filter((c) => mine(id)(c) && c.kind !== 'protective');
+  const inside = others.filter((c) => fromPacks(packs, id)(c)
+    && c.kind !== 'protective');
   const prot = others.filter((c) => c.kind === 'protective'
-    && (mine(id)(c) || near.has(c.owner)));
+    && (fromPacks(packs, id)(c) || near.has(c.owner)));
   const lines = ['### Classes of other roles', ''];
   lines.push(...wrap('Ask the owner; never act inside another role\'s'
     + ' class yourself.', ''), '');
@@ -134,8 +146,8 @@ export const OWN_ROUTE = {
 
 // Every never item the role's own list lacks, as ids only, so a request
 // that touches any of them can be named in the `escalate` summary.
-export function otherNeverLines(id, never) {
-  const rest = never.filter((n) => !mine(id)(n)).map((n) => n.id);
+export function otherNeverLines(id, never, packs) {
+  const rest = never.filter((n) => !fromPacks(packs, id)(n)).map((n) => n.id);
   if (rest.length === 0) return [];
   return ['', ...wrap('Every other `never` item, for any role (name the id'
     + ' when a request touches one):', ''), '',

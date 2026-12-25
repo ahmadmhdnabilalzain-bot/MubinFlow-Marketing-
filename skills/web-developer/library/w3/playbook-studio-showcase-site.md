@@ -2,7 +2,8 @@
 
 Decision rule: build it DOM first so every case is HTML a crawler and a
 screen reader can read; add one canvas or one video layer where the
-idea needs it; keep the whole home page near 3 MB.
+idea needs it; start the home page's budget near 3 MB (no fixed ceiling:
+a rich page writes its own and measures it).
 
 Map: steps 1 to 3 positioning and plan; 4 to 6 build; 7 gate; worked
 example last.
@@ -24,7 +25,8 @@ HTML, the QA report with the gate.
 ## Steps
 
 1. **Write the positioning sentence** and pick the one thing a
-   visitor must do (call, brief, book a meeting). Done when the home
+   visitor must do (call, brief, book a meeting; the agency's own site
+   offers no call or meeting). Done when the home
    page's first screen says both.
 2. **Choose the layer**: none, one video, one canvas, or a world (rule
    in the method). The lightest studio pages in the teardown used no
@@ -35,7 +37,8 @@ HTML, the QA report with the gate.
 4. **Build the home page**: type voice, one colour logic, the layer,
    the case list as links. Page transitions use view transitions where
    the browser has them. [S712]
-5. **Arabic and English**: separate URLs, mirrored layout, the layer
+5. **Where Arabic and English are both chosen**: separate URLs, mirrored
+   layout, the layer
    composed for both directions.
 6. **Fallbacks**: poster or still for the layer, reduced motion, the
    no-script reading of the home page.
@@ -43,7 +46,8 @@ HTML, the QA report with the gate.
 
 ## Quality gate
 
-- Home page 3 MB or less in total on desktop; stage 0 500 KB or less.
+- Home page inside its written budget (start at 3 MB on desktop), stage 0
+  aim 500 KB.
 - Every case is a crawlable page: heading, text and image alt in the
   server HTML; no shell without a heading.
 - Language set on the root; Arabic alternates declared both ways.
@@ -78,9 +82,9 @@ eight cases, Arabic and English.
 
 ## Choosing
 
-- **No layer** (type and photographs): a studio whose work is the
-  photography, or a small budget. The lightest studio pages in the
-  teardown used no 3D engine at all.
+- **No live layer** (type, photographs and a film of the work, 5bb): a
+  studio whose work is the photography, or a small budget. The lightest
+  studio pages in the teardown used no 3D engine at all.
 - **One silent video loop**: a film or motion studio, where the
   loop is the proof. Does not fit when the loop is over 1.5 MB on a
   phone; serve the poster there.

@@ -1,5 +1,7 @@
 # Playbook: stripboard, day-out-of-days and the call sheet
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T12, T43, T22. A call sheet carries the day's
 schedule, scenes, locations, contacts, transport, safety notes,
 weather, sunrise and sunset, hospital, meals and department needs

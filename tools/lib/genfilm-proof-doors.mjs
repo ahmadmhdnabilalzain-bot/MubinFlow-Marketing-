@@ -22,11 +22,11 @@ export const run = (cmd, args) => {
 /** A real clip: `source` is a lavfi video source, `tone` a sine pitch
  * (0: none), `vol` its level. Returns the mp4's bytes. */
 export function clip({ secs, source = 'testsrc2', tone = 440, vol = 0.3,
-  filter = '' }) {
+  filter = '', size = '540x960', rate = 30 }) {
   const work = tmpdir('clip-');
   const out = path.join(work, 'c.mp4');
-  const v = ['-f', 'lavfi', '-i', `${source}=duration=${secs}:size=540x`
-    + '960:rate=30'];
+  const v = ['-f', 'lavfi', '-i', `${source}=duration=${secs}:size=`
+    + `${size}:rate=${rate}`];
   const a = tone ? ['-f', 'lavfi', '-i', `sine=frequency=${tone}:`
     + `duration=${secs}`, '-af', `volume=${vol}`] : [];
   run('ffmpeg', ['-y', '-v', 'error', ...v, ...a,
@@ -66,9 +66,14 @@ export function proofPorts(log, { shot, voiceSeconds = 3.2, face,
   let n = 0;
   const note = (name, arg) => log.push({ name, arg });
   return { log,
+    // fake doors: the prepared gate has its own tests
+    prepared: () => [],
+    castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
+      reason: 'fits the character' }),
+    compareBar: async (_f, aspects) => ({ aspects: Object.fromEntries(
+      aspects.map((x) => [x.id, { pass: true, seen: 'fake door' }])) }),
     // the order's spend cap and what it has spent (not a logged call)
-    budget: async () => ({ capUsd: cap, spentUsd: 0,
-      dubMicros: () => 1_400_000 }),
+    budget: async () => ({ capUsd: cap, spentUsd: 0 }),
     animatic: async (shots, out) => { note('animatic'); fs.writeFileSync(
       out, 'animatic'); return { seconds: shots.length }; },
     portrait: async () => { note('portrait'); return { bytes:
@@ -83,8 +88,8 @@ export function proofPorts(log, { shot, voiceSeconds = 3.2, face,
       costUsd: a.seconds * 0.05 }; },
     lastFrame: async (f, out) => { run('ffmpeg', ['-y', '-v', 'error',
       '-sseof', '-0.2', '-i', f, '-frames:v', '1', out]); },
-    join: async (files, out) => { note('join', { n: files.length });
-      joinShots(files.map(withSound), out); },
+    join: async (files, out, shape) => { note('join', { n: files.length });
+      joinShots(files.map(withSound), out, shape); },
     probe: async (f) => probeOf(f),
     sync: async () => ({ verdict: 'pass', reason: 'fake door' }),
     face: async () => face ? face(n) : { verdict: 'pass', shots: [] },

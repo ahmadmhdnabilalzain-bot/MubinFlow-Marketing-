@@ -64,10 +64,10 @@ fast one, turn it into leads and AED before asking for the fix:
 Worked case (fictional bookings page, one month, mobile only): 24,000
 visits; 14,400 in the fast band convert at 3.6% to a booking enquiry,
 9,600 in the slow band at 2.1%. Gap 1.5 points, interval 1.1 to 1.9
-points. Leads lost = 9,600 x 0.015 = 144 (range 104 to 184). Of the
+points. Leads lost = 9,600 x 0.015 = 144 (range 106 to 182). Of the
 enquiries 40% become paid bookings (interval 36% to 44%, 500
 enquiries) at AED 220 contribution: 144 x 0.40 x 220 = about AED
-12,700 a month, range about AED 8,200 to AED 17,900. Grade D,
+12,700 a month, range about AED 8,400 to AED 17,700. Grade D,
 observational, a ceiling. Fix: compress and size the hero image and
 defer two scripts, three developer days at AED 3,000 in all. The low
 figure is nearly three times the cost: fix first, then read the band
@@ -90,8 +90,8 @@ split again after four weeks.
 
 ## Mobile ergonomics checklist
 
-- Tap targets at least 24 CSS px, 48 px for primary actions with
-  spacing [S16][S17].
+- Tap targets 44 by 44 CSS px or more on a phone, 48 for primary actions,
+  with spacing [S16][S17].
 - Primary action reachable by thumb; sticky bar tested.
 - Forms: correct keyboards (`tel`, `email`, `inputmode="numeric"`),
   autofill attributes, labels visible, no horizontal scroll [S18].

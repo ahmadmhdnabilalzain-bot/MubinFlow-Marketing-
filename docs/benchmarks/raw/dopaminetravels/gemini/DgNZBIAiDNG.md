@@ -97,3 +97,4 @@ and WhatsApp number '[phone]'.
 Consistent facial features, traditional Emirati attire details, and exact
 table/rug continuity across angles are hard to match; requires real brand logo
 and WhatsApp contact.
+(their answer; we never generate Emirati dress)

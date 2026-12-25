@@ -36,8 +36,9 @@ in [UTM convention](utm-convention.md).
    digits, hyphens and underscores only. A value with a capital is
    rejected by the builder, not corrected later [judgment].
 2. One spelling per platform, written in the register of allowed
-   sources (`meta`, `google`, `tiktok`, `email`). A new spelling needs
-   an entry first [judgment].
+   sources (`facebook`, `instagram`, `google`, `tiktok`, `email`; see
+   [the convention](utm-convention.md)). A new spelling needs an entry
+   first [judgment].
 3. Campaign names follow the [naming rules](naming-conventions.md);
    the same string goes into the ad platform, the cost import file
    and the link [judgment].

@@ -1,0 +1,40 @@
+{
+ "model": "elevenlabs",
+ "name": "ElevenLabs",
+ "match": "eleven",
+ "bases": {
+  "el": "https://elevenlabs.io/docs/",
+  "how": "https://elevenlabs.io/docs/eleven-api/guides/how-to/"
+ },
+ "index": "el:llms.txt",
+ "guide": [
+  "docs/benchmarks/makers/sound-elevenlabs.md"
+ ],
+ "listed": [
+  "el:eleven-api/concepts/voice-cloning.md",
+  "el:eleven-api/guides/cookbooks/sound-effects.md",
+  "el:eleven-creative/playground/sound-effects.md",
+  "el:eleven-creative/playground/text-to-speech.md",
+  "el:eleven-creative/products/music.md",
+  "el:eleven-creative/voices/voice-design.md",
+  "el:overview/capabilities/music.md",
+  "el:overview/capabilities/music/best-practices.md",
+  "el:overview/capabilities/music/marketplace.md",
+  "el:overview/capabilities/sound-effects.md",
+  "el:overview/capabilities/text-to-dialogue.md",
+  "el:overview/capabilities/text-to-speech.md",
+  "el:overview/capabilities/text-to-speech/best-practices.md",
+  "el:overview/capabilities/text-to-speech/eleven-v4.md",
+  "el:overview/capabilities/voice-changer.md",
+  "el:overview/capabilities/voice-isolator.md",
+  "el:overview/capabilities/voice-remixing.md",
+  "el:overview/capabilities/voices.md",
+  "how:music/composition-plans.md",
+  "how:music/inpainting-examples.md",
+  "how:music/inpainting.md",
+  "how:text-to-speech/pronunciation-dictionaries.md",
+  "how:text-to-speech/request-stitching.md",
+  "how:voices/remix-a-voice.md",
+  "how:voices/voice-design.md"
+ ]
+}

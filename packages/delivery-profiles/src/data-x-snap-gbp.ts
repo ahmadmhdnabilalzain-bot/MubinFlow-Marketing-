@@ -7,20 +7,20 @@ import type { DeliveryProfile } from "./types";
 export const X_VIDEO = {
   kind: "video" as const, formats: ["mp4"], container: ["mp4"],
   videoCodec: ["h264"],
-  pixels: { min: { w: 32, h: 32 }, deliver: { w: 1280, h: 720 } },
+  pixels: { min: { w: 32, h: 32 }, max: { w: 1920, h: 1200 },
+    deliver: { w: 1280, h: 720 } },
   ratio: { min: 1 / 3, max: 3, label: "1:3 to 3:1" },
-  frameRate: { max: 60, deliver: 30 },
+  frameRate: { max: 40, deliver: 30 },
   bitRateKbps: { deliver: 5000 },
   lengthSeconds: { min: 0.5, max: 1200 },
-  fileBytes: { max: 8_000_000_000 },
+  fileBytes: { max: 512_000_000 },
   video: { progressive: true, chroma420: true, closedGop: true },
   audio: { codec: ["aac"], bitRateKbps: { deliver: 128 },
     sampleRateHz: { deliver: 48000 }, channels: [1, 2] },
   loudness: LOUD,
-  notes: ["Premium accounts: 1080p playback, 125 minutes, 16 GB. "
-    + "Others: 720p playback, 20 minutes, 8 GB.",
-  "The page's 1280 x 1024 largest size contradicts its own 720 x 1280 "
-  + "portrait row, so no largest size is applied.",
+  notes: ["By API, default: 20 minutes and 512 MB; Premium 6 hours and "
+    + "16 GB. By hand: free 140 seconds, Premium under 4 hours.",
+  "Keep our films under 140 seconds.",
   "The page states two bit rates, 5 Mbps (minimum) and 2 Mbps (table); "
   + "the higher is delivered. High-Efficiency AAC is not supported.",
   "X says every upload is processed for optimisation."],
@@ -30,6 +30,7 @@ export const X_VIDEO_FACTS = {
     "fileBytes", "videoCodec", "video.closedGop", "audio.codec",
     "audio.bitRateKbps", "pixels.deliver", "frameRate.deliver",
     "bitRateKbps.deliver"),
+  ...F("x-help", "pixels.max", "frameRate.max", "fileBytes"),
   formats: np("the page names codecs, not containers; MP4"),
   container: np("the page names codecs, not containers; MP4"),
   "video.progressive": own("progressive 4:2:0 is the common case"),

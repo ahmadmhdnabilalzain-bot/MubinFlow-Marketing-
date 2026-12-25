@@ -12,6 +12,8 @@ export const MARKETING_REGISTRY_NAME = "marketing-library";
 export const MARKETING_REGISTRY_COLOURS = ["#101820", "#2d6bff",
   "#ffee2d"];
 const SCHEMA = "https://ui.shadcn.com/schema";
+/** Where an installed card effect looks for the site's pictures. */
+const ATLAS = "/marketing/atlas.jpg";
 
 export type MarketingRegistryFile = { path: string; type: string;
   target?: string; content?: string };
@@ -35,14 +37,15 @@ export const marketingRegistryName = (id: string) => id.replace(/\//g, "-");
 function effectFiles(it: MarketingItem, colours: readonly string[],
   content: boolean): MarketingRegistryFile[] {
   const n = it.id.slice("effect/".length) as PresetName;
+  const o = it.needsPictures ? { atlas: ATLAS } : {};
   const out: MarketingRegistryFile[] = [{ path: `effects/${n}.html`,
     type: "registry:file", target: `public/marketing/${n}.html`,
-    ...(content ? { content: marketingExportAs("html", n, colours)! }
+    ...(content ? { content: marketingExportAs("html", n, colours, o)! }
       : {}) }];
   if (marketingOfferedFormats().includes("react")) out.push({
     path: `effects/${n}.tsx`, type: "registry:component",
     target: `components/marketing/${n}.tsx`,
-    ...(content ? { content: marketingExportAs("react", n, colours)! }
+    ...(content ? { content: marketingExportAs("react", n, colours, o)! }
       : {}) });
   return out;
 }
@@ -66,8 +69,8 @@ export function marketingRegistryItem(c: MarketingCatalogue, it:
     title: it.title, description: it.summary,
     categories: [it.kind, ...it.tags], dependencies: [],
     docs: USAGE[it.kind === "effect" ? "effect" : "note"]!
-      + (it.needsPictures ? " It shows pictures: pass a picture atlas "
-        + "when you export, or it draws plates." : ""),
+      + (it.needsPictures ? ` It shows pictures: put their picture atlas `
+        + `at public${ATLAS}; until then the cards are flat colour.` : ""),
     meta: { kind: it.kind, weight: it.weight,
       needsPictures: it.needsPictures ?? false },
     files: it.kind === "effect" ? effectFiles(it, colours, content)

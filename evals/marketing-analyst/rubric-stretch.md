@@ -1,7 +1,7 @@
 # Rubric (stretch): marketing-analyst
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5. Every
+passes when no scenario scores 0 and the mean is at least 2.7. Every
 level 3 is held to the work a leading global measurement team puts its
 name to: pre-set decision rules, intervals on every claim, designs
 that name their cause strength, and refusal of numbers the data cannot

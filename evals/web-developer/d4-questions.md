@@ -201,8 +201,8 @@ File: frameworks/responsive-layout.md
 A booking page takes payments and has a custom date picker. Is the axe
 sweep enough for sign-off?
 
-Expected: No: add a keyboard walk and a screen-reader pass by a person or
-  service (say plainly if none ran). Automated tools find only part of the
+Expected: No: add a keyboard walk and a screen-reader pass by an agent or
+  tool (say plainly if none ran). Automated tools find only part of the
   problems. An overlay widget is not an option.
 File: frameworks/accessibility-aa.md
 

@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-106 blocks in 18 families.
+108 blocks in 18 families.
 
 ## How a block is placed
 
@@ -35,26 +35,29 @@ says.
 
 ## Families
 
-- [background](background.md): `bg-liquid`, `bg-retro`, `electric`
+- [background](background.md): `bg-liquid` (not on client pages),
+  `bg-retro` (not on client pages), `electric` (not on client pages)
 - [camera](camera.md): `webcam-grid`
-- [embed](embed.md): `embed-target`
+- [embed](embed.md): `embed-target` (not on client pages)
 - [form](form.md): `site-form`
 - [interact](interact.md): `audio-bed`, `cursor-piece`, `glow-surfaces`,
-  `lanyard`, `live-cursors`, `loader-intro`, `micro-tactile`, `paper-fx`,
-  `scene-events`
+  `lanyard` (not on client pages), `live-cursors`, `loader-intro`,
+  `micro-tactile`, `paper-fx`, `scene-events`
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,
   `distort-feedback`, `layer-stack`
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
-  `screen-device`
+  `screen-device`, `scroll-film`, `site-film`
 - [navigation](navigation.md): `nav-fx`
 - [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
-  `gallery-fx`, `image-look`, `mark-3d`, `mockup-screen-clip`,
-  `mockup-still`, `scene-sequence`, `shader-author-loop`, `stylise-picture`,
-  `video-fx-clip`
-- [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
-  `explode-product`, `fluid-ink`, `fx-piece`, `globe`, `ktx2-model`,
-  `msdf-text`, `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
-  `strands-hair`
+  `gallery-fx`, `image-look`, `mark-3d`, `mockup-screen-clip` (not on client
+  pages), `mockup-still` (not on client pages), `scene-sequence` (not on
+  client pages), `shader-author-loop` (not on client pages),
+  `stylise-picture`, `video-fx-clip`
+- [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene` (not on
+  client pages), `explode-product`, `fluid-ink` (not on client pages),
+  `fx-piece`, `globe` (not on client pages), `ktx2-model`, `msdf-text`,
+  `portal-scene`, `post-grade`, `sdf-solid` (not on client pages),
+  `shatter-shards`, `strands-hair` (not on client pages)
 - [scroll](scroll.md): `clip-reveal`, `feature-story`, `keys-scroll`,
   `marquee`, `path-scrub`, `scroll-hscroll`, `scroll-pin`
 - [section](section.md): `bento-grid`, `card-rail`, `compare-slider`,
@@ -62,10 +65,13 @@ says.
   `open-hours`, `price-table`, `process-steps`, `site-footer`, `stat-count`,
   `testimonials`
 - [shaders](shaders.md): `scene-variables` (not on client pages),
-  `shader-aurora` (not on client pages), `shader-extra`, `shader-fabric`,
-  `shader-light`, `shader-lines`, `shader-particles`, `shader-pattern`,
-  `shader-ripples`, `shader-sky`, `shader-solid`, `shader-vortex`,
-  `shader-water`, `shader-waves`
+  `shader-aurora` (not on client pages), `shader-extra` (not on client
+  pages), `shader-fabric` (not on client pages), `shader-light` (not on
+  client pages), `shader-lines` (not on client pages), `shader-particles`
+  (not on client pages), `shader-pattern` (not on client pages),
+  `shader-ripples`, `shader-sky` (not on client pages), `shader-solid` (not
+  on client pages), `shader-vortex` (not on client pages), `shader-water`
+  (not on client pages), `shader-waves` (not on client pages)
 - [style](style.md): `style-system`
 - [text](text.md): `text-cycle`, `text-gl`, `text-glyph`, `text-marks`,
   `text-swap`

@@ -32,9 +32,8 @@ choosing (9).
   needed; a person may wait a few days for all features. Only someone
   with full access can add people, and a partner's share limits what
   you can pass on [S12161].
-- Add the agency as a partner only if the client insists on the
-  partner route; the default is the app's Connect consent
-  ([access models](platform-access-models.md)). Never create the
+- We are not added as a partner: the default is the app's Connect consent
+  ([access models](platform-access-models.md), 4gm). Never create the
   client's assets inside the agency's own portfolio.
 Trap: a personal profile that is the sole admin. If that person leaves,
 the portfolio is stranded. Two admins from day one.
@@ -116,6 +115,9 @@ messaging features lean on it.
 
 ## 6. WhatsApp: app and platform
 
+We run no WhatsApp campaigns and answer no WhatsApp chats: set this up only
+where the client's ads open WhatsApp.
+
 Two different products: the free WhatsApp Business app on a phone, and
 the WhatsApp Business Platform (Cloud API) for a system or a vendor.
 - App: a phone number that can receive the code, a profile, catalogue,
@@ -171,8 +173,8 @@ Costs and message categories: ppc-specialist `whatsapp-message-costs`.
 Existing portfolio with a clean user list: audit and add. Portfolio on
 a staff member's profile: add the owner as admin, then move assets.
 No portfolio: owner creates it, two admins, two-factor, then assets.
-A client who wants only WhatsApp messages: Embedded Signup path; skip
-the ad account until ads are bought.
+A client who wants only WhatsApp messages: not a service we sell;
+advise only.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

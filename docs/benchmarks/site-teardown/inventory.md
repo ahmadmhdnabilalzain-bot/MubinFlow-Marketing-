@@ -5,6 +5,13 @@ commit named by `git log` (d296978e). Every statement is from the files
 named; `[judgment]` marks my reading. No code was changed and nothing
 was run beyond reading. "Today" means in the repository now.
 
+> **Overtaken, 2026-12-24.** This is what stood on 2026-12-11. The live
+> 3D page, shaders, page transitions and model export named as missing
+> below are ours now (`packages/site-runtime`, `packages/scene-kit`,
+> `packages/env-scenes`, `packages/asset-pipe`). Never refuse a site or an
+> effect from this page; read `skills/website-guide` and
+> `skills/web-developer`.
+
 ## The short answer
 
 We can make a website that is calm, fast, accessible and bilingual
@@ -192,7 +199,7 @@ change for this direction [judgment].
 ### skills/blender
 
 - Can do: Blender 5.3 finishing by code on a rented GPU machine:
-  sequencer, compositor, colour (OCIO, ACES), 3D for product and type
+  sequencer, compositing, colour (OCIO, ACES), 3D for product and type
   (modelling, materials, light, animation, geometry nodes,
   simulation, grease pencil, Arabic text in 3D), Cycles and EEVEE
   choice and render cost, three route templates (turntable, jewellery

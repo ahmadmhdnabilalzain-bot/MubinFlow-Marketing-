@@ -1,0 +1,32 @@
+[
+  {
+    "id": "turn-1",
+    "en": "Gives your brokerage team a shared home for sales, service, claims and finance work.",
+    "ar": "تمنح فريق الوساطة لديكم مساحة مشتركة لأعمال المبيعات وخدمة العملاء والمطالبات والمالية."
+  },
+  {
+    "id": "turn-2",
+    "en": "Lets your corporate clients view their vehicle fleet and send vehicle changes to their account handler.",
+    "ar": "تتيح لعملائكم من الشركات الاطلاع على أسطول مركباتهم وإرسال تغييرات المركبات إلى مسؤول حسابهم."
+  },
+  {
+    "id": "turn-3",
+    "en": "Lets a client's HR team see medical members and e-cards, and send joiner, leaver and newborn requests.",
+    "ar": "تتيح لفريق الموارد البشرية لدى العميل عرض أعضاء التأمين الطبي الجماعي وبطاقاتهم الإلكترونية، وإرسال طلبات المنضمين والمغادرين والمواليد الجدد."
+  },
+  {
+    "id": "turn-4",
+    "en": "Lets your customers start an insurance claim and follow its progress from their own app.",
+    "ar": "تتيح لعملائكم بدء مطالبة تأمين ومتابعة سيرها من تطبيقهم الخاص."
+  },
+  {
+    "id": "turn-5",
+    "en": "Shows your month of posts with each day, time, picture and approval state, so you see what is waiting.",
+    "ar": "تعرض منشوراتكم للشهر مع يوم كل منشور ووقته وصورته وحالة اعتماده، لتعرفوا ما ينتظر اعتمادكم."
+  },
+  {
+    "id": "turn-6",
+    "en": "Presents website ideas as full pages, so you can compare them and choose a direction.",
+    "ar": "تقدّم أفكار المواقع الإلكترونية في صفحات كاملة، لتتمكنوا من المقارنة بينها واختيار الاتجاه."
+  }
+]

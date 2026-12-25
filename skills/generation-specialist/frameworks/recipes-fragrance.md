@@ -2,6 +2,9 @@
 
 Verified: 2026-12-11
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Built on [composite or generate](../playbooks/composite-or-generate.md)
 and [photo request](../playbooks/photo-request-and-clock.md). The bottle
 is the real product to the pixel; the generator makes what moves around
@@ -31,11 +34,11 @@ it. Prompts are built through the [prompt method](prompt-method.md).
 
 ## Smoke
 
-1. Smoke is made on a dark plain background so the compositor can lift
+1. Smoke is made on a dark plain background so the film editor can lift
    it by luminance: "a single thin ribbon of pale smoke rising in still
    air against black, soft side light from the left, no sparks".
 2. Rising slowly, one source. Many plumes flicker and merge.
-3. Make two or three plates with different drift and let the compositor
+3. Make two or three plates with different drift and let the film editor
    choose; never ask the model to place smoke around a bottle.
 4. Accept rows: black stays black, edges soft not blocky, drift in one
    direction, no shape that reads as a face or letter.

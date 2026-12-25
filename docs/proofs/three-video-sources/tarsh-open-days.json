@@ -1,0 +1,179 @@
+{
+ "title": "Tarsh Advisory open days (invented business)",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 270
+ },
+ "safe": {
+  "top": 269,
+  "bottom": 480,
+  "left": 86,
+  "right": 86
+ },
+ "fonts": [
+  {
+   "id": "plex",
+   "lang": "en",
+   "weight": 400,
+   "file": "../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2"
+  },
+  {
+   "id": "plex",
+   "lang": "en",
+   "weight": 700,
+   "file": "../../../packages/studio/assets/fonts/IBMPlexSans-Bold.woff2"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "ground",
+   "clips": [
+    {
+     "id": "ground",
+     "component": "picture",
+     "from": 0,
+     "to": 269,
+     "props": {
+      "source": "cream"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "clips": [
+    {
+     "id": "head",
+     "component": "line-rise",
+     "from": 0,
+     "to": 269,
+     "props": {
+      "text": {
+       "text": "Books ready\nbefore\nyear end.",
+       "lang": "en"
+      },
+      "size": 130,
+      "y": 0.08,
+      "align": "start",
+      "color": "#111111",
+      "duration": 12,
+      "stagger": 3,
+      "curve": "decelerate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "clips": [
+    {
+     "id": "rule",
+     "component": "gfx-stroke",
+     "from": 36,
+     "to": 269,
+     "props": {
+      "shape": "underline",
+      "x": 0,
+      "y": 0.4,
+      "w": 1,
+      "h": 0.04,
+      "color": "#c8321f",
+      "width": 14,
+      "duration": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "clips": [
+    {
+     "id": "date",
+     "component": "line-rise",
+     "from": 90,
+     "to": 269,
+     "props": {
+      "text": {
+       "text": "Open days\n14 to 16 January",
+       "lang": "en"
+      },
+      "size": 92,
+      "y": 0.66,
+      "align": "start",
+      "color": "#c8321f",
+      "duration": 12,
+      "stagger": 3,
+      "curve": "decelerate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "clips": [
+    {
+     "id": "card",
+     "component": "line-rise",
+     "from": 195,
+     "to": 269,
+     "props": {
+      "text": {
+       "text": "Tarsh Advisory\nAbu Dhabi",
+       "lang": "en"
+      },
+      "size": 76,
+      "y": 1.0,
+      "align": "start",
+      "color": "#111111",
+      "duration": 12,
+      "stagger": 3,
+      "curve": "decelerate"
+     }
+    }
+   ]
+  }
+ ],
+ "soundEvents": [
+  {
+   "event": "bed",
+   "at": 0
+  },
+  {
+   "event": "click",
+   "at": {
+    "clip": "head",
+    "plus": 0.4
+   }
+  },
+  {
+   "event": "tick",
+   "at": {
+    "clip": "rule",
+    "plus": 0.4
+   }
+  },
+  {
+   "event": "pop",
+   "at": {
+    "clip": "date",
+    "plus": 0.4
+   }
+  },
+  {
+   "event": "hit",
+   "at": {
+    "clip": "card",
+    "plus": 0.4
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "cream",
+   "kind": "photograph",
+   "path": "../../../packages/studio/assets/media/cream.png"
+  }
+ ]
+}

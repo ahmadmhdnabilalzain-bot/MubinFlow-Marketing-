@@ -30,8 +30,8 @@ other disciplines.
   return, or claims compliance, approval or certification.
 - [!] A creative action touches a regulated claim, a likeness, a flag or
   a religious reference with no approver or review named.
-- [ ] Arabic is absent from a programme where the client's audience
-  reads it, or is planned as a translation after the English.
+- [ ] Arabic is absent from a programme where the client chose it, or
+  is planned as a translation after the English.
 - [!] A tier counts more creative pieces a week than the product's
   sizing gives for its sum, or counts none for Arabic review.
 

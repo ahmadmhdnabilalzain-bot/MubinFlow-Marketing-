@@ -19,7 +19,7 @@ client's adviser confirms the grants. [judgment]
    (see [talent and buy-outs](../money-development/talent-and-buyout-terms.md)).
 5. **Locations and artwork**: permits and owner consents
    (see [clearance log](clearance-log.md)).
-6. **Music and stock**: licences with scope and term.
+6. **Music and third-party files**: licences with scope and term.
 7. **Generated assets**: the tool, the plan, the date and the tool's
    terms in force on that date. Terms change; save the terms page as a
    file the day each batch is made, with its address and date.

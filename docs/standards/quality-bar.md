@@ -158,7 +158,7 @@ that cannot be run holds the piece.
    generated frames: media-generation `judging.md` hard gate 3 and the
    viewer's report on the product in motion.
 4. **Consent or usage rights are missing.** Found by: `fc` item 23 (an
-   id per person, place, track, font, stock clip); compliance
+   id per person, place, track, font, clip); compliance
    `people-consent-in-media.md`, `licence-record.md`; `qc` E.
 5. **Private or confidential information is exposed.** Found by: `fc`
    item 32, a read of sampled frames and the transcript against the
@@ -175,9 +175,11 @@ that cannot be run holds the piece.
    items 19, 25; Arabic: the checker's back-translation.
 
 **The route is the agent's choice for the job** (`LEDGER.md` 4ae).
-Code (the studio, HTML5 Canvas, SVG, Three.js, WebGL and GLSL,
-HyperFrames, Blender), filmed or photographed material, and generating
-services are routes among each other: none is the answer to
+Filmed or photographed material and generating services carry every
+picture and object. Code (the studio, HTML5 Canvas, SVG, Three.js, WebGL
+and GLSL, HyperFrames, Blender) draws lettering only, with plain colour
+fields, gradients, wipes and bars of real figures as layout, and shows a
+website's 3D scene from real models (5bd, 5bb). No route is the answer to
 everything and none is a sketch by nature. What is judged is the
 result beside its references, whatever the route. A piece is cheap or
 finished by its craft: movement that obeys weight and physics; light,

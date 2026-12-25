@@ -4,11 +4,14 @@ Verified: 2026-12-06
 
 ## Trigger
 
-An asset of kind `film-from-words`: no still can exist, because the scene
-is a movement or a place no picture of the client holds (a journey, an
-establishing shot of a city morning, a mood sequence), and the production
-plan marks it generated. Prefer film from a still wherever a still can
-exist; film from words leaves all the look to the model [judgment].
+Never make a film from words alone: every shot starts from a first
+picture, made and checked first. A plan that names `film-from-words` is
+changed to `film-from-still`. This page is only for writing the words
+sent with that first picture, where the scene is a movement or a place
+no picture of the client holds [judgment].
+It is one shot inside a prepared film, never a film from a prompt alone:
+the prepared list and a complete guide record are on file first ([film
+method](../../media-generation/film-method.md), 5ax, 5aw).
 
 ## Inputs
 
@@ -19,9 +22,8 @@ anatomy](../frameworks/prompt-method.md).
 
 ## Steps
 
-1. Test the premise: can a still exist? If a still of the scene can be made
-   and accepted in one attempt, make it and use [film from a
-   still](film-from-a-still.md). Done when the answer is written in `why`.
+1. Make the first picture and accept it, then follow [film from a
+   still](film-from-a-still.md). Done when the picture is named in `why`.
 2. Count the beats the clip must hold. One beat is 2 to 3 seconds; keep to
    one dominant action arc [judgment]. Done when beats × 2.5 gives the
    duration, at least 4 and at most 15 unless stages are used.
@@ -39,9 +41,10 @@ anatomy](../frameworks/prompt-method.md).
    16:9 default is the commonest first-attempt loss.
 7. Add the audio line and the exclusions: no subtitles, no text, no music
    when a music bed is added later [judgment].
-8. No draft or Flash pass on client work (`LEDGER.md` 4db): settle the
-   camera move and the composition in the prompt and the storyboard
-   still, then render once with the chosen model.
+8. No Flash or cheaper model (`LEDGER.md` 4db): settle the camera move
+   and the composition in the prompt and the storyboard still; a hard
+   movement gets one cheap test take in the same model (5ax). Then one
+   call a shot, two paid takes at most.
 9. Write accept rows: the one arc happens in order; the count of people
    or objects is as written; no text appears; the end state is reached;
    no hands or faces in a state the catalogue lists; sound as asked.
@@ -58,11 +61,13 @@ anatomy](../frameworks/prompt-method.md).
 
 ## Decision points
 
-- A person must appear: keep them small, from behind or in profile, or a
-  silhouette, unless a reference holds the face and consent is on file
+- A person must appear: a close face is fine when it reads as real (an
+  uncanny one is refused); keep them small, from behind or a silhouette
+  where the story asks. A real person needs their own photograph and
+  consent on file
   ([people and consent](people-and-consent.md)).
 - A landmark must be recognised: generated look-alikes are generic; use the
-  client's or a licensed photograph as a still or reference [judgment].
+  client's own photograph as a still or reference [judgment].
 - A crowd: three figures or fewer, or backs and silhouettes [judgment].
 - A long scene: generate beats as separate assets and let the editor join
   them; one 30-second prompt multiplies the risks of every beat [judgment].
@@ -70,7 +75,7 @@ anatomy](../frameworks/prompt-method.md).
 ## Quality gate
 
 Aspect ratio field set; one arc per clip; every stage with an end state;
-audio decision made; no draft pass planned (4db).
+audio decision made; the movement test is the only trial (5ax).
 
 ## Output
 

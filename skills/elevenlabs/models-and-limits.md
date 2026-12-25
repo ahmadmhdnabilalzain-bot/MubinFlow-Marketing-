@@ -54,9 +54,8 @@ callers to name the model [S1]. Rule: every request names its model.
   "100,000 characters per Eleven v4 request"; the pricing FAQ still says
   10,000, probably out of date [S1][S27][S11]. Plan to 10,000 anyway:
   re-takes are cheaper and the product's adapter refuses more.
-- Music length: the compose reference accepts 3,000 to 600,000 ms; the
-  music overview and the pricing page say a 5 minute maximum [S5][S4]
-  [S11]. Plan to 300 seconds.
+- Music length: the compose reference and the music overview say up to
+  10 minutes, the pricing page 5 [S5][S17441][S11]. Plan to 300 seconds.
 - Sound effect length: the API reference says 0.5 to 30 seconds; the
   overview says 0.1 to 30 [S7][S6]. Plan to 0.5 to 30.
 - Latency figures differ by page (Flash about 75 ms on pricing, about
@@ -83,14 +82,15 @@ creation and `eleven_v4_turbo` for low latency [S28]. For marketing:
 1. Finished marketing voice-over, any language it covers: `eleven_v4`.
    Re-test when a voice sounded better on v3, because v4 clones sound
    different from their v3 versions [S10].
-2. Very long single read where steadiness beats drama:
-   `eleven_multilingual_v2`, but it cannot take `language_code` [S2].
+2. Very long single read: split it on `eleven_v4` (10,000 characters a
+   request). The adapter does not offer `eleven_multilingual_v2`, which
+   cannot name a language [S2].
 3. Two or more speakers in one file: dialogue endpoint, see
    [dialogue.md](dialogue.md).
-4. Live phone or agent audio: `eleven_v4_turbo` or Flash; not a
-   marketing deliverable.
-5. Any number-heavy line on Flash: switch `apply_text_normalisation`
-   to `on` or pick a larger model [S1][S8].
+4. Live phone or agent audio: `eleven_v4_turbo` or Flash; not a service
+   we sell.
+5. The adapter offers no Flash model; a number-heavy line goes on
+   `eleven_v4` with the numbers written as words [S1][S8].
 
 ## Regions
 

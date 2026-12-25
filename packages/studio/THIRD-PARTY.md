@@ -38,6 +38,15 @@ not committed)
   1.1. npm package `@ibm/plex-sans-arabic`, integrity checked.
 - The licence text is copied beside the fonts in `assets/fonts/`.
 
+## Fonts for film titles (`src/titles/fonts`, committed)
+
+All SIL Open Font Licence 1.1; each licence text sits beside its file.
+
+- Cinzel 700, Jost 600, Archivo 600, Amiri 700 (Arabic), Reem Kufi 600
+  (Arabic): npm `@fontsource/*` 5.3.1, the WOFF file unpacked to TTF.
+- Inter Bold and Noto Sans Arabic Bold: copied from
+  `packages/brand-kit/fonts`.
+
 ## Media
 
 - The sound kit (`whoosh`, `tick`, `rise`, `hit`, a soft `bed`, and

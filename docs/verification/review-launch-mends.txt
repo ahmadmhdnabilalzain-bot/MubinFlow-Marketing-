@@ -1,0 +1,100 @@
+Review of the launch and way back (site-deploy, hosts and the launch tool)
+Base claude/w-launch-mends at dfae7a11 with claude/adoring-rubin-ijyjx6
+merged once. Scope: git diff origin/claude/adoring-rubin-ijyjx6...HEAD.
+Stand-in hosts only: no real account, deploy, mail or paid call.
+
+BUGS FIXED (each test was seen failing before its fix)
+1 Netlify: a lock the client put on their published deploy was not read.
+  Now read before the upload and again before going live; the launch is
+  refused (code "locked") with its own held client line.
+  tests/review-launch-mends.test.ts, two "lock" tests
+2 Vercel: the way back called promote for an earlier production
+  deployment, which Vercel does not allow. It now calls rollback.
+  tests/review-launch-mends.test.ts, two "vercel" tests
+3 A run stopped after the switch, settled as live by the next run, left
+  no live record, so the way back had nothing to act on. (cPanel,
+  Netlify, Vercel.) The build being switched in is now on record.
+  tests/review-launch-mends.test.ts, three "stopped" tests
+4 Cloudflare: after two stops, our own unchecked release was no longer
+  known as ours, and a way back after a failed page kept it.
+  tests/review-pages-stop.test.ts
+5 A stop between the two writes of a way back asked for a second one,
+  going a release further back.
+  tools/site-launch-review.test.mjs, first test
+6 A way back that failed on a passing host fault dropped the request.
+  It now stays and is tried at the next tick.
+  tools/site-launch-review.test.mjs, second test
+
+STAND-IN AND EXISTING TESTS CHANGED WITH BUG 2 (no assertion removed)
+fake-platforms: rollback route; promoting a deployment that served before
+is refused (409 is the stand-in's choice); rollback stops automatic
+domains, promote restores them; a locked Netlify site does not publish.
+provider-specs: the published rollback call. adapters, golive, kit,
+mends-kit: the URL is /rollback/ where it was /promote/. release-kill:
+where the client's new Vercel release is held back after our rollback,
+the client promotes it, as they would have to.
+apps/web team-launch: the new line's key added to the list checked.
+
+WHAT THE HOSTS' DOCUMENTATION SAYS (read 23 Dec 2026)
+Vercel
+ https://vercel.com/docs/deployments/promoting-a-deployment
+  "If a deployment has already been promoted in the past, you can't
+  promote it again. If you want to use a previously promoted deployment,
+  you must do a rollback to it"
+ https://vercel.com/docs/instant-rollback
+  "After a rollback, Vercel turns off auto-assignment of production
+  domains." A promote "re-enables auto-assignment of production domains."
+  "Hobby users can roll back to the immediately previous deployment."
+ https://openapi.vercel.sh (requestRollback)
+  POST /v1/projects/{projectId}/rollback/{deploymentId}
+ Not settled: the status a repeated promote answers with; whether
+ targets.production shows a rolled-back deployment.
+Netlify
+ https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/
+  "Locked deploys give you the ability of pinning a site to the latest
+  published deploy for the time being. New deploys won't be published to
+  the main site"
+ https://open-api.netlify.com/swagger.json
+  a deploy has "locked" and "published_at"; restoreSiteDeploy
+  "Publishes a previous deploy of the site."
+ Not settled: what a restore does to published_at, and whether a restore
+ succeeds on, or keeps, a lock.
+Cloudflare Pages
+ https://developers.cloudflare.com/pages/configuration/rollbacks/
+  "Any production deployment that has been successfully built, and has
+  not been deleted, is a valid rollback target." "preview deployments are
+  not valid rollback targets."
+ Not settled: that canonical_deployment shows the rolled-back one.
+
+RUNS AFTER THE FIXES
+site-deploy  npx vitest run
+  before  Test Files 58 passed (58)   Tests 366 passed (366)
+  after   Test Files 60 passed (60)   Tests 374 passed (374)
+  tsc --noEmit (both configs): exit 0
+host-prod    pnpm test
+  Test Files 130 passed | 4 skipped (134)  Tests 618 passed | 4 skipped
+  typecheck: exit 0
+worker-service   pnpm test
+  Test Files 136 passed | 1 skipped (137)  Tests 1022 passed | 2 skipped
+  typecheck: exit 0
+contract         pnpm test
+  Test Files 178 passed (178)  Tests 3941 passed (3941)
+  typecheck: exit 0
+apps/web         pnpm test
+  Test Files 220 passed (220)  Tests 1538 passed (1538)
+  typecheck: exit 0
+node --test tools/site-launch*.test.mjs   # pass 21  # fail 0
+node scripts/plant-faults.mjs      32 planted, 0 survived
+node tools/check-lines.mjs         line length ok (max 80)
+npm run gen:check                  exit 0
+Live, scripted, stand-in hosts:
+  node --import tsx tools/site-launch-scenario.mjs <out>      exit 0
+    9 second version again: site-live -> live
+    10 roll back asked: site-rollback -> rolled back
+    11 the tick after: order stands at done, writes made: 0
+  apps/web: node --import tsx scripts/wave1-launch-live.ts    exit 0
+    5. the client adds a rule of their own, then the way back
+       their address shows theirs again: true
+  apps/web: node --import tsx scripts/wave1-launch-team-live.ts  exit 0
+  packages/site-deploy/scripts/apache-proof.ts (real Apache)  exit 0
+    .htaccess byte for byte as it was: true; apache errors: 0

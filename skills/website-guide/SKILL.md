@@ -17,12 +17,15 @@ Verified: 2026-12-16. One home for the owner's website rules (LEDGER
 4ix, 4iy, 4iz, 4jg, 4jh, 4lp) [S1]. The web developer, creative director,
 graphic designer, copywriter, generation specialist, marketing
 strategist, account manager and client onboarding agents all hold it,
-and so does every member of the concept council, whatever its model
-vendor: the council gives each member the never list and the minimum
-bar whole, and the master-guide sections that match the job.
+and so does every member of the concept council: the council gives each
+member the never list and the minimum bar whole, and the master-guide
+sections that match the job.
 
 ## What is here
 
+- [The owner's guide](owner-guide.md) and its
+  [part 2](owner-guide-2.md): every website ask still in force, newest
+  answer only, by ledger entry. Read it first.
 - [The never list, part 1: layout, surface, imagery](anti-patterns.md)
   and [part 2: motion, copy, tech](anti-patterns-2.md). Item ids (L1,
   S1, I1, M1, C1, T1) are quoted in work and reports. A page that

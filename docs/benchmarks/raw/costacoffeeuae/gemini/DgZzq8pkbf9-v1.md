@@ -26,3 +26,4 @@ Answer, unedited apart from line wrapping:
 - call_to_action: Exclusive to Costa Club app members.
 - why_it_works: Clear 55% discount with strong local UAE tie-in.
 - needs_real_filming_or_people: Yes, requires real hand/product photo or CGI.
+  (their answer; we hold the client's own photograph)

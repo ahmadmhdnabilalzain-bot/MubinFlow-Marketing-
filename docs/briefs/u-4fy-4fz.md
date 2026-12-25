@@ -62,7 +62,7 @@ The owner has two new rules the packs do not carry yet:
 ## Scope
 
 In: `skills/client-onboarding/`, `skills/account-manager/`,
-`skills/costing-analyst/`, `skills/managing-director/`,
+`skills/costing/`, `skills/managing-director/`,
 `skills/marketing-strategist/` (each: SKILL.md routing plus new or
 edited frameworks, playbooks, examples) and their `evals/<pack>/`
 (new `scenarios-4fy.md` and `rubric-4fy.md` per pack, at least 3
@@ -74,7 +74,7 @@ Who does what:
   questions (footage owned? venue? products? count? 360?).
 - marketing-strategist: deriving platforms, formats, sizes and mix
   from the business; the one-line "what I chose and why".
-- costing-analyst: field-work card (framework) and the lines above;
+- project-manager (costing): field-work card (framework) and the lines above;
   update the shoot framework and checklist.
 - account-manager: presenting the recommendation and the field-work
   lines to a client in plain words; the change order for a reshoot.
@@ -90,7 +90,7 @@ Out: every other path, all code under `apps/`, `packages/`,
 - `node tools/validate-pack.mjs skills/<pack>` for all five packs.
 - `node tools/check-lines.mjs`
 - `node --test tools/*.test.mjs`
-- `node --test skills/costing-analyst/scripts/*.test.mjs`
+- `node --test skills/costing/scripts/*.test.mjs`
 - Run each new eval case yourself against the pack once (read the
   pack as the agent would, answer, mark against your rubric) and
   report the level reached; fix the pack until each reaches 3.

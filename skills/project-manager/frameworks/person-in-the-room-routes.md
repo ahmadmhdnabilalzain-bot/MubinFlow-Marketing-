@@ -8,6 +8,10 @@ be present, and no agency person judges the result in person. You give
 the contact what they need and read the result from the record. Say so
 plainly in every plan that holds one.
 
+We sell no events, shoots or client meetings: the on-site and steering
+routes below are advice only, and every contact with a client is written,
+in the app or by email.
+
 - **On-site installation and live events.** Does it: the client's named
   on-site contact, asked via the account manager. You prepare the
   run-sheet, supplier day sheet and venue file. You cannot stand on
@@ -73,10 +77,9 @@ hours apply (estimated from 8 February).
 
 A phone "yes" books nothing: an order exists once the signatory signs
 and the Operations Manager or owner approves; the Account Manager
-tells the client in writing. You cannot be on site: name the on-site
-lead (an Operations Manager nominee, with the Account Manager and the
-client's events team); you keep the sheet current and re-forecast from
-their posts at set times.
+tells the client in writing. You cannot be on site: the client names
+the on-site lead (their events team or the fabricator); you keep the
+sheet current and re-forecast from their posts at set times.
 
 Use the [run-sheet and venue file](run-sheet-and-venue-file.md)
 for the minute-level sheet. Every venue item not seen is "unknown",

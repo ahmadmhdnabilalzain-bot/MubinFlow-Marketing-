@@ -17,8 +17,8 @@ the choice from "Choosing".
   bake the result; physics is for motion that depends on the visitor.
   [judgment]
 - Rule: real physics only where objects collide with each other or with
-  a visitor-moved thing. A cursor that pushes 40 spheres is physics;
-  spheres that float are noise.
+  a visitor-moved thing. A cursor that pushes 40 modelled objects is
+  physics; objects that float are noise.
 - Depart: for a "toy" feel with few objects, a spring plus a distance
   check beats an engine and a 1.6 MB script. [judgment]
 
@@ -63,8 +63,8 @@ the choice from "Choosing".
   (`../w1/3d-camera-and-picking.md`). Not physics.
 - A game with a character and a map: Rapier with a kinematic
   character controller; a larger scope than a marketing site, say so
-  in the quote.
-- Cloth, fluids and soft bodies: not in a web quote; prebake in
+  before payment.
+- Cloth, fluids and soft bodies: not in a web build; prebake in
   Blender (the Blender pack, named here in plain text) and play the
   frames.
 

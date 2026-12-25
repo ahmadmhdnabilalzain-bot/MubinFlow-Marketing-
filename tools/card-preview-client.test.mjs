@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { cardPrompt, cardRefs } from './lib/card-preview.mjs';
+import { cardRefs } from './lib/card-preview.mjs';
+import { briefOf, writeTask } from './lib/card-prompt-write.mjs';
 import { readerTask } from './lib/card-preview-read.mjs';
 import { PNG } from './lib/preview-testkit.mjs';
 
@@ -35,9 +36,11 @@ test('an order with screens still needs the card to name one', () => {
 test('the prompt and reader name the client, not MubinFlow', () => {
   const facts = { brand: 'Demo Bakery', products: [], marks: [],
     actions: ['Order'], rivals: [], footer: [] };
-  const p = cardPrompt(card, facts, []);
-  assert.ok(!/app screens|References 2/.test(p));
-  assert.ok(!p.includes('MubinFlow'));
+  const b = briefOf(card, facts, []);
+  const p = writeTask(card, b);
+  // no screen reference and no other business's name among the facts
+  assert.equal(b.refs.length, 1);
+  assert.ok(!p.slice(p.indexOf('## The card')).includes('MubinFlow'));
   assert.match(readerTask(facts), /Demo Bakery wordmark/);
 });
 

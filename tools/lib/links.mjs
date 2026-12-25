@@ -3,15 +3,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { problem, unfenced } from './util.mjs';
 
-const LINK = /\[[^\]]*\]\(([^)\s]*)(?:\s+"[^"]*")?\)/g;
+// The target is everything up to ")" less a title: a path broken by a
+// line end keeps its space, so it is reported as missing.
+const LINK = /\[[^\]]*\]\(\s*([^)]*?)(?:\s+"[^"]*")?\s*\)/g;
 
+/** The whole text is searched, so a link whose label or target wraps
+ * onto the next line is checked too; `n` is the line it starts on. */
 export function extractLinks(lines) {
-  const out = [];
-  for (const { n, text } of unfenced(lines)) {
-    const plain = text.replace(/`[^`]*`/g, '');
-    for (const m of plain.matchAll(LINK)) out.push({ n, target: m[1] });
-  }
-  return out;
+  const kept = unfenced(lines).map(({ n, text }) =>
+    ({ n, text: text.replace(/`[^`]*`/g, '') }));
+  const all = kept.map((l) => l.text).join('\n');
+  return [...all.matchAll(LINK)].map((m) => ({
+    n: kept[all.slice(0, m.index).split('\n').length - 1].n,
+    target: m[1],
+  }));
 }
 
 const noFragment = (target) => target.split('#')[0];

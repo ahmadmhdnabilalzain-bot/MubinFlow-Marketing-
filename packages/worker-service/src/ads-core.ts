@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import type { JobEnv } from "./jobs";
@@ -31,8 +32,10 @@ export type AdsOrderRecord = { paid: true; paidAt: string;
 export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
   | "launch" | "running";
 export type CreativeState = { creative: AdsCreative; shownAt: string;
-  status: "shown" | "approved"; how?: "client-signed-in" | "silence";
-  rounds: number;
+  status: "shown" | "approved" | "rewriting";
+  how?: "client-signed-in" | "silence"; rounds: number;
+  /** The change asked for, until the new words are made. */
+  note?: string;
   /** The mail that told the client of this version; unset for one
    * changed since, or filed before it was kept. */
   told?: string };
@@ -44,6 +47,9 @@ export type AdsState = { step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];
+  /** Claims proven for this order; "best" or "first" passes only with
+   * one. TODO: no screen records them yet, so they stay refused. */
+  claims?: ClaimProof[];
   baseline?: Partial<Record<AdsPlatform, AdsTotals>>;
   /** The days the baseline was read over (inclusive). */
   baselineRange?: { from: string; to: string };
@@ -125,7 +131,9 @@ export function makePlan(order: string, form: MarketingAdsForm,
   const plan = { id: `${order}-plan${no}`, monthlyAed: form.adBudget.monthlyAed,
     totalAed: platforms.reduce((t, x) => t + x.totalAed, 0),
     startDate, platforms };
-  return { ...plan, forecast: forecastPlan(plan, at) };
+  const narrow = new Set(form.emirates).size < 7;
+  return { ...plan, ...(narrow ? { wholeUae: true } : {}),
+    forecast: forecastPlan(plan, at) };
 }
 
 /** What the scheduler's order rules read of an ads order (the shape of

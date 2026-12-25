@@ -1,9 +1,10 @@
 // The parts of the logo screen, from the app's own components.
-import { Button, Card, CardHeader, Field, Status, Textarea }
+import { Button, Card, CardHeader, Field, Input, Status, Textarea }
   from "../../../../components/app";
 import { Select } from "../../../../components/client/select";
 import { Submit } from "../../../../components/client/submit";
 import { WordGuard } from "../../../../components/client/word-guard";
+import { appLine } from "../../../../lib/app-lines";
 import { LOGO_PIECES } from "../../../../lib/logo-pieces";
 import type { LogoScreen } from "../../../../server/logo-view-node";
 import { logoForm } from "./actions";
@@ -100,4 +101,23 @@ export function Files({ v, w, zip }: Base & { v: LogoScreen;
       "app-t-label mt-2 inline-flex min-h-11 items-center underline"}>
       {w("download")}</a> : null}
     </div></Card>;
+}
+
+/** The brief to read, and the client's own typed yes. Its lines are
+ * held in English until their Arabic passes the gate (4wa). */
+export function Brief({ order, text, lang }: { order: string;
+  text: string; lang: "en" | "ar" }) {
+  const say = (id: string) => appLine("app-logo", id, lang);
+  return <Card data-testid="brief">
+    <div lang="en" dir="ltr"><CardHeader level={2}
+      title={say("brief-title")} /></div>
+    <p dir="auto" className="app-t-body mb-3 whitespace-pre-line">{text}</p>
+    <form action={logoForm} className="grid gap-3">
+      <Hidden order={order} kind="confirm-brief" />
+      <p lang="en" dir="ltr" className="app-t-small">{say("brief-yes")}</p>
+      <Input name="text" dir="auto" maxLength={40} required
+        autoComplete="off" aria-label={say("brief-yes")} />
+      <Submit className="w-full sm:w-auto sm:justify-self-start">
+        <span lang="en">{say("brief-confirm")}</span></Submit>
+    </form></Card>;
 }

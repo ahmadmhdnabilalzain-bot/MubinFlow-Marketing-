@@ -2,8 +2,8 @@
 
 ## Trigger
 
-Weekly, at the report, and when a topic spikes. The community-manager
-logs and tags what people say (its pack holds the daily craft); the
+Weekly, at the report, and when a topic spikes. You
+log and tag what people say (the community pack holds the daily craft); the
 social-listening pack holds query design and sentiment testing. This
 playbook is the social manager's side: reading that evidence and
 changing the plan.
@@ -26,9 +26,9 @@ exists, `content-pillars`, the open calendar slots.
 3. Pick at most three ideas for the next two weeks; write each as a
    brief line with the hook, the format and the pillar. Done when each
    names the comments behind it.
-4. Close the loop: answer the people who asked, in a comment under the
-   new post ("you asked, here is the answer") where the response matrix
-   allows; this builds a two-way pattern the audience sees.
+4. Close the loop: answer the people who asked in the new post's caption
+   ("you asked, here is the answer"); comment replies belong to the ads
+   management service (4uo); this builds a two-way pattern the audience sees.
 5. Route non-content findings: a product or price issue goes to the
    Account Manager with the count; a regulated claim question goes
    to the client's expert; a crisis pattern goes to the crisis steps.

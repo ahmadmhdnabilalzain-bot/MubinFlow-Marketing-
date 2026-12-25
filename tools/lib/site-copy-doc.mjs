@@ -1,6 +1,7 @@
 // website-copy (W-SITE-DOCS): every confirmed page, English first, then
 // Arabic through the Arabic gate. Pages are written side by side from
 // one fact sheet, so they agree; each answer is checked and kept.
+import { pageFacts } from './site-product-page.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
@@ -20,20 +21,46 @@ import { withFixed } from './site-copy-fixed.mjs';
 import { lineParts } from './site-copy-parts.mjs';
 import { actionsOn } from './site-cta.mjs';
 import {
-  HOME_STEP, ROLE, RULES, arabicFaults, arabicTask, englishFaults,
+  HOME_STEP, ROLE, RULES, arabicFaults, arabicFirstTask,
+  arabicTask, englishFaults,
   englishTask, isHome, keyFor, pageGroup, pageRow, stepOf,
 } from './site-copy-page.mjs';
+import { wants } from './scope-languages.mjs';
+import { editedPage } from './copy-edits.mjs';
 
-async function writePage(ctx, f, name) {
+/** `asks`: what a review found wrong with the page as it was. */
+export async function writePage(ctx, f, name, englishOnlyNow, asks) {
+  const why = asks ? ` The director's review of your last text asks for `
+    + `this, fix every point: ${asks.replace(/\s+/g, ' ')}` : '';
   const step = stepOf(name);
-  const spec = { role: ROLE, system: RULES, facts: f };
-  const en = await seatRepaired(ctx, { ...spec, step: `${step}-en`,
-    task: englishTask(name, f) }, englishFaults(name, f));
+  // answers kept before pages had their own facts are still found (`was`)
+  const { productFacts: _own, ...was } = f;
+  const spec = { role: ROLE, system: RULES, facts: pageFacts(f, name), was };
+  // the run's pages, when there are several: see `sharedStable`
+  const shared = ctx.run && { shared: ctx.run.map((p) => englishTask(p, f)) };
+  if (!wants(f, 'en')) return arabicPage(ctx, f, name, spec);
+  const en = await seatRepaired(ctx, { ...spec, ...shared,
+    step: `${step}-en`, task: englishTask(name, f) + why },
+  englishFaults(name, f));
+  // pages written in turn are English; Arabic waits its own gate
+  if (englishOnlyNow || !wants(f, 'ar')) {
+    return editedPage({ name, en }, ctx.order?.textEdits);
+  }
   const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
     task: arabicTask(name, en, f) }, arabicFaults(f, name,
     { ...en, arabicHeadline: f.concept.headline.ar }));
   return { name, en, written: ar.arabic, group: { key: keyFor(name),
     step, ...pageGroup(f, step, en, ar) } };
+}
+
+/** A page written in Arabic from the brief: no English is made. */
+async function arabicPage(ctx, f, name, spec) {
+  const step = stepOf(name);
+  const seed = { arabicHeadline: f.concept.headline.ar };
+  const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
+    task: arabicFirstTask(name, f) }, arabicFaults(f, name, seed));
+  return { name, written: ar.arabic, group: { key: keyFor(name), step,
+    ...pageGroup(f, step, seed, ar) } };
 }
 
 /** Which field of the page each legal label becomes. */
@@ -51,6 +78,7 @@ const labelFaults = (f, sent) => (back) => {
 
 /** A legal page's group: the client's text as filed, our Arabic labels. */
 function legalGroup(ctx, f, name) {
+  if (!wants(f, 'ar')) return { name };
   const sent = legalLines(f, name);
   return { name, group: { key: keyFor(name), step: stepOf(name),
     lines: sent, check: labelFaults(f, sent) } };
@@ -74,11 +102,11 @@ export async function legalPage(ctx, f, name) {
 /** Every page's Arabic in one gate call. */
 async function gatedPages(ctx, drafts) {
   const said = await gateGroups(ctx, 'website-copy-pages',
-    drafts.map((d) => d.group));
+    drafts.map((d) => d.group).filter(Boolean));
   return new Map(drafts.map(({ name, en, written, group }) => {
-    const lines = said.get(group.key);
-    return [name, { name, en, written, lines, ar: group.rebuilt?.(lines),
-      key: group.key }];
+    const lines = said.get(group?.key);
+    return [name, { name, en, written, lines, ar: group?.rebuilt?.(lines),
+      key: group?.key }];
   }));
 }
 
@@ -104,8 +132,8 @@ function briefOf(f) {
   return { concept: f.concept.centralIdea,
     reader: f.offerWords || f.sector,
     singleAction: acts.join(' ') || f.action,
-    arabic: { register: 'msa', digits: 'western',
-      address: 'Plural, to the business.' } };
+    ...(wants(f, 'ar') ? { arabic: { register: 'msa', digits: 'western',
+      address: 'Plural, to the business.' } } : {}) };
 }
 
 /** What the form's product field offers: a document has no place for it. */
@@ -113,29 +141,42 @@ const formChoices = (f) => (f.live.length > 1 ? ' The contact form\'s '
   + `product field offers ${f.live.join(' and ')}, and a product\'s own `
   + 'button opens it with that product chosen.' : '');
 
+const said = (f) => (!wants(f, 'ar') ? 'in English' : !wants(f, 'en')
+  ? 'in Arabic' : 'both languages, Arabic mirrored');
+
 /** The body in its envelope, with what still waits for the client. */
 export function framed(order, f, body, changes, extra = []) {
   const items = [
     ...f.pages.filter((p) => missingLegal(f, p)).map(legalItem),
-    ...f.pages.filter((p) => englishOnly(f, p)).map(arabicItem),
+    ...f.pages.filter((p) => wants(f, 'ar') && englishOnly(f, p))
+      .map(arabicItem),
     ...legalOpenItems(f, changes), ...extra];
   const envelope = envelopeOf('website-copy', order,
     items.map((x) => openItem(x)), f.versions);
   return { envelope: { ...envelope, handOff: [{ to: 'web-developer',
     by: today(), next: 'Build the pages and the first screen from this '
-    + 'copy, both languages, Arabic mirrored.' + formChoices(f) }] }, body };
+    + `copy, ${said(f)}.` + formChoices(f) }] }, body };
 }
 
-export async function websiteCopy(order, given, seats) {
-  const ctx = { ...seats, gateRecords: new Set() };
+/** The facts every page is written from. One maker of them, so a page
+ * written in turn is the same call as in the whole run, and is kept. */
+export async function copyFacts(ctx, order, given) {
   // a line the concept lacks is refused before any seat is paid
   const concept = conceptOf(order);
   englishOfScreen(concept);
   const f = { ...given, concept: { ...given.concept, headline:
-    { ...given.concept.headline, ar: await headlineAr(ctx, given) } } };
+    { ...given.concept.headline, ...(wants(given, 'ar')
+      ? { ar: await headlineAr(ctx, given) } : {}) } } };
+  return { concept, f };
+}
+
+export async function websiteCopy(order, given, seats) {
+  const ctx = { ...seats, gateRecords: new Set() };
+  const { concept, f } = await copyFacts(ctx, order, given);
   // every page at once; a failure waits for the others, so none is paid
   // for again on the next run
   const wanted = f.pages.filter((p) => !missingLegal(f, p));
+  ctx.run = wanted.filter((p) => !LEGAL.test(p));
   const done = await Promise.allSettled(wanted.map((p) =>
     (LEGAL.test(p) ? legalGroup : writePage)(ctx, f, p)));
   const bad = done.filter((d) => d.status === 'rejected');
@@ -147,8 +188,8 @@ export async function websiteCopy(order, given, seats) {
     ? f.concept.message : '';
   const pages = wanted.map((p) => (LEGAL.test(p)
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
-  const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
-    ?? '')?.[1];
+  const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.text
+    ?.ar?.body ?? '')?.[1];
   const { screen, turns, form, home, faqs } = await lineParts(ctx, f,
     concept, h1);
   const changes = await legalChanges(ctx, f);
@@ -163,6 +204,7 @@ export async function websiteCopy(order, given, seats) {
     ...(changes.length ? { legalChanges: changes } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
-    + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
+    + `mention, claims, UAE${wants(f, 'ar')
+      ? '; Arabic passed the Arabic gate' : ''}.` } };
   return { document: framed(order, f, withFixed(f, body), changes) };
 }

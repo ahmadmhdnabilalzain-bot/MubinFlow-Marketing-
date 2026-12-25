@@ -14,6 +14,7 @@ import { flatten, serial, viaFlow } from './owner-sign.mjs';
 import { noteOf } from './site-return.mjs';
 import { overName, overNote } from './client-bounds.mjs';
 import { changesPage } from './site-legal-offer.mjs';
+import { byLanguage } from './site-page-text.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -39,14 +40,14 @@ export function contentOf(artifact, body) {
     ...(body.turns ? [turnsPage(body.turns)] : []),
     ...(body.legalChanges ? [changesPage(body.legalChanges)] : [])];
   return { pages: [...screen, ...(body.pages ?? []).map((p) => ({
-    path: p.path, heading: p.heading, english: p.english,
-    arabic: p.arabic }))] };
+    path: p.path, heading: p.heading, english: p.text.en?.body,
+    arabic: p.text.ar?.body }))] };
 }
 
 /** The first screen's words, shown as the first thing to approve. */
 function screenPage(s) {
   const lines = [s.headline, s.lead, ...s.actions.map((a) => a.label),
-    s.liveMark, s.demoLabel, ...s.menu].filter(Boolean);
+    s.demoLabel, ...s.menu].filter(Boolean);
   const text = (lang) => lines.map((l) => l[lang]).join('\n');
   return { path: 'first-screen', heading: 'First screen', english: text('en'),
     arabic: text('ar') };
@@ -64,7 +65,8 @@ function waitingDoc(file, order, artifact, mark) {
   const token = createHash('sha256').update(`${mark.version ?? 1}|${
     mark.since}|${raw}`).digest('hex').slice(0, 24);
   return { artifact, state: 'waiting', version: mark.version ?? 1, token,
-    ...contentOf(artifact, JSON.parse(raw).body) };
+    ...contentOf(artifact,
+      byLanguage(artifact, JSON.parse(raw).body)) };
 }
 
 function docState(file, order, step, artifact) {

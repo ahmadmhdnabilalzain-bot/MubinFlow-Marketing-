@@ -1,0 +1,322 @@
+[
+ [
+  "4jy",
+  "16 Dec",
+  "(no quote) Four concepts approved; plans checked first",
+  "-",
+  1,
+  "packages/marketing/src/marketing/services/toolhost-make.ts",
+  "test"
+ ],
+ [
+  "4jz",
+  "16 Dec",
+  "If they don't understand the type of busines..",
+  "all",
+  3,
+  "packages/contract/src/marketing-product-job.ts",
+  "test"
+ ],
+ [
+  "4ka",
+  "16 Dec",
+  "why your view again? one of the agents shoul..",
+  "-",
+  2,
+  "packages/contract/src/marketing-product-job.ts",
+  "test"
+ ],
+ ["4kb","16 Dec","Generate after review","-",0,"","n/a"],
+ [
+  "4kc",
+  "16 Dec",
+  "change it to gemini top model",
+  "-",
+  7,
+  "skills/creative-director/playbooks/review-decision.md",
+  "test"
+ ],
+ [
+  "4ke",
+  "16 Dec",
+  "need to be",
+  "WG",
+  6,
+  "skills/cro-specialist/frameworks/bilingual-experiment-design.md",
+  "test"
+ ],
+ [
+  "4kf",
+  "16 Dec",
+  "this feels like a real company. It's not jus..",
+  "all",
+  5,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4kg",
+  "16 Dec",
+  "whenever you build any function or loop ... ..",
+  "-",
+  29,
+  "apps/web/scripts/decide-live-run.ts",
+  "test"
+ ],
+ [
+  "4kh",
+  "16 Dec",
+  "has to be a shared knowledge as well with th..",
+  "W",
+  4,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4ki",
+  "16 Dec",
+  "a folder where everything gets there, all re..",
+  "-",
+  14,
+  "skills/operations-manager/playbooks/usage-recording.md",
+  "test"
+ ],
+ ["4kj","16 Dec","Approve all ten","-",0,"","n/a"],
+ ["4kk","16 Dec","Approve hero pictures","-",0,"","n/a"],
+ [
+  "4kl",
+  "16 Dec",
+  "smart",
+  "W",
+  10,
+  "skills/copywriter/library/ambition/ambition-first-method.md",
+  "part"
+ ],
+ [
+  "4km",
+  "16 Dec",
+  "they look pretty cheap. what prompt was used?",
+  "-",
+  1,
+  "packages/contract/src/marketing-art-website-concept-pictures.ts",
+  "test"
+ ],
+ ["4ko","16 Dec","thats what i got","-",0,"","n/a"],
+ [
+  "4kp",
+  "16 Dec",
+  "then we need to proceed with concepts. once ..",
+  "W",
+  15,
+  "skills/blender/website-product-hero-scene.md",
+  "test"
+ ],
+ [
+  "4kq",
+  "16 Dec",
+  "i dont approve, the creative director. and o..",
+  "-",
+  2,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ ["4kr","16 Dec","google api charged to 10 usd","-",0,"","n/a"],
+ [
+  "4ks",
+  "16 Dec",
+  "what is the agent building. we already said ..",
+  "-",
+  2,
+  "skills/creative-director/playbooks/website-concept-pictures.md",
+  "n/a"
+ ],
+ [
+  "4ku",
+  "16 Dec",
+  "5 concept = 5 images. once approved, then th..",
+  "W",
+  8,
+  "skills/creative-director/playbooks/website-concept-pictures.md",
+  "test"
+ ],
+ [
+  "4kv",
+  "16 Dec",
+  "later for customers, when we generated these..",
+  "W",
+  11,
+  "skills/generation-specialist/playbooks/website-pictures-from-concept.md",
+  "test"
+ ],
+ [
+  "4kw",
+  "16 Dec",
+  "also for the seo and geo. i think we need to..",
+  "G",
+  4,
+  "skills/seo-specialist/frameworks/ai-overviews-ai-mode.md",
+  "test"
+ ],
+ [
+  "4kx",
+  "16 Dec",
+  "wait before we generate more. i am sure ther..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ky",
+  "16 Dec",
+  "whoever made these concepts and designed the..",
+  "-",
+  1,
+  "tools/lib/live-run-table.mjs",
+  "test"
+ ],
+ [
+  "4kz",
+  "16 Dec",
+  "the concepts themselves have to be checked. ..",
+  "W",
+  4,
+  "skills/creative-director/templates/website-concept.md",
+  "test"
+ ],
+ [
+  "4la",
+  "16 Dec",
+  "there should be someone recording the api us..",
+  "-",
+  15,
+  "skills/operations-manager/playbooks/usage-recording.md",
+  "test"
+ ],
+ [
+  "4lb",
+  "16 Dec",
+  "rejected ones are kept for a reason. cause t..",
+  "-",
+  2,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4lc",
+  "16 Dec",
+  "if such mistakes are happening then maybe yo..",
+  "-",
+  36,
+  "apps/web/scripts/w-briefs-run.ts",
+  "test"
+ ],
+ [
+  "4ld",
+  "16 Dec",
+  "I wanna see the final approved 5 before gene..",
+  "-",
+  12,
+  "skills/creative-director/playbooks/website-concept-pictures.md",
+  "test"
+ ],
+ [
+  "4le",
+  "16 Dec",
+  "Yes, because it's case to case. I cannot put..",
+  "-",
+  15,
+  "packages/contract/src/marketing-art-client-brief.ts",
+  "test"
+ ],
+ [
+  "4lf",
+  "16 Dec",
+  "(no quote) The client-facing agents run the top model",
+  "-",
+  2,
+  "apps/web/src/server/chat-people.ts",
+  "test"
+ ],
+ [
+  "4lg",
+  "16 Dec",
+  "No they all has to be mentioned.",
+  "G",
+  1,
+  "apps/web/src/components/client/seo-geo-note.tsx",
+  "test"
+ ],
+ [
+  "4lh",
+  "16 Dec",
+  "now we are in the phase of website. We want ..",
+  "-",
+  7,
+  "packages/connect-meta/src/ctx.ts",
+  "test"
+ ],
+ [
+  "4li",
+  "16 Dec",
+  "regarding the image generation, yeah, I mean..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4lj",
+  "16 Dec",
+  "i am waiting for concepts of the landing pag..",
+  "W",
+  7,
+  "skills/creative-director/templates/website-concept.md",
+  "test"
+ ],
+ [
+  "4lk",
+  "16 Dec",
+  "there is something fundamentally wrong in th..",
+  "-",
+  8,
+  "skills/website-guide/SKILL.md",
+  "test"
+ ],
+ [
+  "4ll",
+  "16 Dec",
+  "no the issue is not in the model. the issue ..",
+  "-",
+  13,
+  "skills/creative-director/frameworks/sector-technology.md",
+  "test"
+ ],
+ [
+  "4lm",
+  "16 Dec",
+  "(no quote) The website job flow, client case and test c..",
+  "W",
+  31,
+  "skills/creative-director/templates/council-record.md",
+  "test"
+ ],
+ [
+  "4ln",
+  "16 Dec",
+  "(no quote) Show how the agents really communicate",
+  "-",
+  3,
+  "tools/lib/flow-map-check.mjs",
+  "test"
+ ],
+ [
+  "4lo",
+  "16 Dec",
+  "(no quote) Pay after the pick; build, adjust, then depl..",
+  "-",
+  37,
+  "skills/account-manager/templates/website-motion-choice.md",
+  "test"
+ ]
+]

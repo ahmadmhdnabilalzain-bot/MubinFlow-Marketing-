@@ -74,7 +74,9 @@ ports.join = async (files, o) => { fs.writeFileSync(o, 'film'); };
 const wired = await socialOrderWiring({ arabicGate: standInArabic,
   records: recs, model: 'fake',
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
-  pictures: dry.picture, motion: { refusal: REAL.refusal, render },
+  // the pictures play made ones: a marked stand-in is never shown
+  pictures: async (a) => ({ ...await dry.picture(a), standIn: false }),
+  motion: { refusal: REAL.refusal, render },
   catalogue: 'CATALOGUE', describe: async () => ({ text: 'DESCRIPTION' }),
   genPorts: async () => ports });
 let setCalls = 0;
@@ -97,7 +99,8 @@ perPeriod: pkg.perPeriod });
 await ws.confirmSocialBrief(recs, CLIENT, order, { business:
   'Kestrel Bakery',
   offer: 'from 7 am to 3 pm', sector: 'bakery', goals: 'sourdough orders',
-tone: 'warm', days: [], positioning: Object.fromEntries(['buyer', 'today',
+tone: 'warm', days: [], languages: ['en'],
+    positioning: Object.fromEntries(['buyer', 'today',
   'cost', 'difference'].map((k) => [k, k === 'buyer'
   ? { say: 'Families nearby', source: 'brief' }
   : [{ say: `Filed ${k}`, source: 'brief' }]])) });

@@ -50,7 +50,7 @@ profile through glass; no lip-sync, consistent dark clothing.
 
 ## product
 
-Dark BMW 7 Series sedan with German license plate 'M CI 778E'.
+Dark BMW 7 Series sedan with German license plate '[plate]'.
 
 ## set_location
 

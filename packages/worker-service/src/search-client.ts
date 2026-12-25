@@ -113,10 +113,11 @@ export async function watchSilence(o: SearchOrder, p: Outbox,
 
 /** The delivery zip: the pack's files and the set-up guide folder (the
  * registrar and host guides every zip carries, LEDGER 4rx). */
-export function deliveryZip(pack: Record<string, string>) {
+export function deliveryZip(pack: Record<string, string>,
+  languages: readonly ("en" | "ar")[]) {
   const own = Object.entries(pack).map(([path, text]) => ({ path,
     bytes: Buffer.from(text, "utf8") }));
-  const files = [...own, ...marketingGuideFiles()];
+  const files = [...own, ...marketingGuideFiles({ languages })];
   return { name: "search-pack.zip", bytes: marketingZip(files),
     paths: files.map((f) => f.path) };
 }

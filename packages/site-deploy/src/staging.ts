@@ -1,27 +1,9 @@
 // Protected staging (step 6): behind a password, never indexed, and
 // proved so by reading it the way a visitor and a crawler would. A
 // review login is not host access and is never the host token.
-import { createHash } from "node:crypto";
 import { type Answer, ok, refuse } from "./answer";
-import { enc, str } from "./api";
-import type { SiteFile } from "./adapter";
+import { str } from "./api";
 import { type Http, text } from "./http";
-
-/** Files that put a file-based host's staging folder behind a Basic
- * password with noindex. `authFile` is the absolute path to the
- * password file on the host. */
-export function protectedStagingFiles(
-  user: string, pass: string, authFile: string,
-): SiteFile[] {
-  const sha = createHash("sha1").update(pass).digest("base64");
-  const htaccess = [
-    "AuthType Basic", 'AuthName "Review"', `AuthUserFile ${authFile}`,
-    "Require valid-user",
-    'Header set X-Robots-Tag "noindex, nofollow, noarchive"', ""].join("\n");
-  return [{ path: ".htaccess", bytes: enc(htaccess) },
-    { path: ".htpasswd", bytes: enc(`${user}:{SHA}${sha}\n`) },
-    { path: "robots.txt", bytes: enc("User-agent: *\nDisallow: /\n") }];
-}
 
 export type StagingRead = {
   url: string; reviewAuth: string;

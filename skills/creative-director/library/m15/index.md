@@ -5,8 +5,8 @@ Verified: 2026-12-14
 What this unit adds to the pack, and which file answers which question.
 Every method states the rule, a starting point, when to depart, the
 trap and a "Choosing" part: what each option fits, what it does not
-and why (4gx). Nothing here is legal advice. Paid tools are marked
-"for the managing-director agent"; nothing is bought.
+and why (4gx). Nothing here is legal advice. A new paid tool needs the
+owner (4gi); nothing is bought.
 
 ## Frameworks
 
@@ -18,7 +18,7 @@ and why (4gx). Nothing here is legal advice. Paid tools are marked
 - [Review and annotation](review-and-annotation.md): Frame.io, Figma
   comments, where notes live.
 - [Asset libraries, boards and generators](asset-libraries-and-ai.md):
-  licence tiers read today, the five-field record, Are.na.
+  no stock (4sg), the five-field record.
 - [Choosing format, platform and production route](route-choice.md):
   five questions, the map and its misfits.
 

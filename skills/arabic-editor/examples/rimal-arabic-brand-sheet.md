@@ -19,8 +19,8 @@ All names are fictional.
 - Channel: Instagram and TikTok captions.
 - Register: msa.
 - Where and why: Gulf home brewers aged 25 to 44 read on a phone. Plain
-  standard grammar with light Gulf vocabulary keeps the brand close
-  without claiming an accent the team cannot check.
+  Modern Standard Arabic in short lines keeps the brand close; no
+  dialect was asked for.
 - Sample line: فنجانك الأول يستحق حبوباً طازجة (Your first cup
   deserves fresh beans).
 
@@ -33,26 +33,27 @@ All names are fictional.
   التحميص (We roast every batch in Dubai and it reaches you fresh
   within five days of roasting).
 
-- Channel: Email and WhatsApp.
+- Channel: Comment and direct-message replies.
 - Register: msa.
-- Where and why: Customers write to the brand in short Gulf phrases,
-  and the reply matches their language, as on the English side.
+- Where and why: Customers write to the brand in short Gulf phrases;
+  the reply is warm Modern Standard Arabic in their language, as the
+  client asked for no dialect.
 - Sample line: طلبك في الطريق إليك، وسيصلك غداً قبل الظهر (Your order
   is on its way and will reach you tomorrow before noon).
 
 - Channel: Reel voice-over.
 - Register: msa.
-- Where and why: The Arabic voice is chosen from a library and the agency cannot
-  hear it; standard Arabic stays safe until a Gulf voice has passed the voice
-  step of the Arabic gate (4me).
-- Sample line: من الحبة إلى الفنجان، كل شيء طازج (From the bean to the
-  cup, everything is fresh).
+- Where and why: The Arabic voice is chosen from a library; standard Arabic,
+  as no dialect was asked for. The voice reading is checked with the listening
+  tool and the Arabic gate (4me).
+- Sample line: نحمّص حسب الطلب، وتصلك قهوتك طازجة (We roast to order,
+  and your coffee reaches you fresh).
 
 - Address: impersonal.
 - Address rule: Use nouns and possessives that carry no gender
   (فنجانك، طلبك، اشتراكك). Where a caption or a button needs a verb,
-  use the masculine singular imperative, as Gulf retail sites and
-  captions do; community replies use the plural. Not used in formal
+  use the masculine singular imperative, which Layla chose and this
+  sheet records; community replies use the plural. Not used in formal
   text or in copy aimed at women only. Never write the slash form (احجز/ي).
 - Greetings and occasions: رمضان كريم in Ramadan, عيدكم مبارك at Eid
   and كل عام وأنتم بخير for both. No national-day or other occasion
@@ -158,7 +159,7 @@ All names are fictional.
 
 - Word: كوفي
 - Gloss: Coffee, spelled as English sounds.
-- Reason: Reads as imported and clashes with the plain Gulf voice.
+- Reason: Reads as imported and clashes with the plain standard Arabic voice.
 - Use instead: قهوة.
 
 ## Latin names in Arabic lines
@@ -175,17 +176,17 @@ All names are fictional.
 
 ## Client confirmation
 - Confirmed by: Layla Al Rashid, founder, for the names.
-- Method: One call on 2026-12-10, entry by entry, then her written
+- Method: One written message on 2026-12-10, entry by entry, then her written
   agreement by email.
 - Only the client or the check can settle:
-  - How the brand name is said in a Gulf voice-over.
+  - How the brand name is said in the Arabic voice-over.
   - Whether the box prints أكياس التقطير or another word.
-  - A Gulf voice reading of the first reel script.
+  - The voice reading of the first reel script.
 
 ## Open items
 | Item | Owner | Due |
 | Drip bags word against the box print | `account-manager` | 2026-12-14 |
-| Gulf voice-over: Arabic gate (4me) | `account-manager` | 2026-12-18 |
+| Arabic voice-over: Arabic gate (4me) | `account-manager` | 2026-12-18 |
 
 ## Hand-off
 | To | What they do next | By |
@@ -193,6 +194,5 @@ All names are fictional.
 | `graphic-designer` | Set names, digits, marks as written | 2026-12-11 |
 | `social-media-manager` | Use register, tag and handle rules | 2026-12-11 |
 | `creative-director` | Hold the sheet as the Arabic rule | 2026-12-11 |
-| `crm-email-specialist` | Subject lines and address form | 2026-12-14 |
 | `ppc-specialist` | Ad text and prices as written | 2026-12-14 |
 | `account-manager` | Chase the founder for the names | 2026-12-14 |

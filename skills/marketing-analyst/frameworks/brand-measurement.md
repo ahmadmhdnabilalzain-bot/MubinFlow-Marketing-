@@ -22,7 +22,7 @@ Start at step 1 and move down only when the decision needs it.
 ## Brand tracker: the five measures
 Ask the same questions, in the same order, of the same kind of person.
 - Unaided awareness: "Which [category] brands in the UAE can you
-  name?" Open answers, coded by hand; accept Arabic and English spellings.
+  name?" Open answers, coded; accept Arabic and English spellings.
 - Aided awareness: list the brand among 8 to 10 real competitors.
 - Consideration: "Which would you consider next time?"
 - Mental availability: "Which comes to mind when [buying situation]?"

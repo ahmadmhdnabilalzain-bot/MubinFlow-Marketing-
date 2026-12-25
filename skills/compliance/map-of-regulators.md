@@ -159,7 +159,8 @@ competent authority specifies [S2].
   rules in full; confirm with the free zone authority that its licence
   allows the advertising activity. [judgment]
 - Business in DIFC or ADGM selling a financial product: stop; this is
-  a financial-promotion question for a licensed compliance person.
+  a financial-promotion question for the client's own licensed
+  compliance officer, in writing.
 - The person responsible for a digital media activity answers for what
   it publishes, whether or not the activity is permitted [S1]. Agency
   accounts therefore carry responsibility; do not publish on a client's
@@ -212,9 +213,10 @@ relying on them [unverified]:
   the industry-playbooks pack, events and entertainment file.
 - Hotel licensing and classification: see the industry-playbooks pack,
   hospitality and tourism file.
-- A press report that national dress is reserved for citizens in
-  promotional content: see the creative-director pack, cultural
-  sensitivity framework.
+- National dress in ads is for Emirati citizens only (Dubai
+  Municipality outdoor manual 1.08, 2.2.6.1; NMA statement quoted by
+  Khaleej Times, 18 May 2026). No generated person wears it (agency
+  rule). See the creative-director cultural sensitivity framework.
 - Unlicensed internet calling: see the uae-market pack, media and
   platforms file.
 

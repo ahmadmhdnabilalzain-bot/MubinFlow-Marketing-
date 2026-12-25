@@ -1,18 +1,20 @@
 // What a generated film has paid for is kept beside the piece, under
 // the exact words and pictures it was asked with. A run that stops later
 // (the join, a measure, the host) takes it up again instead of buying it
-// twice; a changed ask is a new one. An answer that can never pass is
-// not kept for ever: after REUSES takings it is bought anew. A shot the
-// realism judge refused is dropped at once (social-genfilm-refused.mjs).
+// twice, however many runs. A new purchase needs a changed input, and the
+// call's record says which; the one exception is a shot the realism judge
+// refused, dropped to be made again (social-genfilm-refused.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { openCall } from './paid-job.mjs';
+import { asking } from './paid-asks.mjs';
+import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
 export const PAID = ['speech', 'voiceCheck', 'shot', 'restyle',
-  'dubRelip', 'music'];
-export const REUSES = 4;
+  'music'];
 
 const sha = (x) => createHash('sha256').update(x).digest('hex')
   .slice(0, 24);
@@ -35,19 +37,43 @@ function keep(file, got) {
   const body = bytes ?? content;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (body) fs.writeFileSync(`${file}.bin`, body);
-  fs.writeFileSync(`${file}.json`, JSON.stringify({ uses: 0,
+  fs.writeFileSync(`${file}.json`, JSON.stringify({
     bytes: Boolean(body), rest }));
 }
 
 function taken(file) {
   const was = held(`${file}.json`);
-  if (!was || was.uses >= REUSES
-    || (was.bytes && !fs.existsSync(`${file}.bin`))) return null;
-  fs.writeFileSync(`${file}.json`, JSON.stringify({ ...was,
-    uses: was.uses + 1 }));
+  if (!was || (was.bytes && !fs.existsSync(`${file}.bin`))) return null;
   return { ...was.rest, ...(was.bytes
     ? { bytes: fs.readFileSync(`${file}.bin`) } : {}) };
 }
+
+/** What each paid slot (a door, a shot) was last bought with. */
+function bought(dir, id) {
+  const file = path.join(dir, 'paid', `bought-${id}.json`);
+  const was = held(file) ?? {};
+  return {
+    /** Why this is a new purchase: the inputs that changed, [] when the
+     * slot was never bought, null when the same ask was bought before. */
+    changed(slot, key, args) {
+      const last = was[slot];
+      if (!last) return [];
+      if (last.keys.includes(key)) return null;
+      const now = partsOf(args);
+      return [...new Set([...Object.keys(now), ...Object.keys(last.parts)])]
+        .filter((k) => now[k] !== last.parts[k]);
+    },
+    add(slot, key, args) {
+      was[slot] = { keys: [...(was[slot]?.keys ?? []), key],
+        parts: partsOf(args) };
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(was));
+    },
+  };
+}
+
+const partsOf = (args) => Object.fromEntries(Object.entries(args ?? {})
+  .map(([k, v]) => [k, keyOf(k, v)]));
 
 /** `d` with each paid door answering from `dir` when the same was asked
  * before. A door that throws keeps nothing. `id` names the film whose
@@ -55,6 +81,7 @@ function taken(file) {
 export function paidOnce(d, dir, id = 'film') {
   const entry = (key) => path.join(dir, 'paid', key);
   const memo = refusals({ dir, id, entry });
+  const past = bought(dir, id);
   const wrapped = PAID.filter((n) => d[n]).map((name) => [name,
     async (args) => {
       const key = keyOf(name, args);
@@ -69,9 +96,34 @@ export function paidOnce(d, dir, id = 'film') {
         memo.asked(args.shot, key, words);
       }
       if (had) return had;
-      const got = await d[name](args);
-      keep(entry(key), got);
-      return got;
+      // the same shot, whatever its words: they are rewritten on a retry
+      const ask = asking(path.join(dir, 'paid'), sha(JSON.stringify(
+        [id, name, args.shot ?? '', args.model ?? ''])));
+      if (ask.refused) throw Object.assign(new Error(`${name}${args.shot
+        ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
+      const slot = `${name} ${args.shot ?? ''}`.trim();
+      let changed = past.changed(slot, key, args);
+      if (changed === null) {
+        if (!memo.wasRefused(key)) throw Object.assign(new Error(`${slot} was `
+          + 'already paid for with these inputs and the kept answer is gone; '
+          + 'change an input to buy it again'), { unprepared: true });
+        changed = ['the realism judge refused the last one'];
+      }
+      const said = changed.length && memo.reasonFor(args.shot);
+      // written down before it is asked for
+      countDoor(dir, id, name, args, said ? [...changed, said] : changed);
+      try {
+        const got = await d[name](args);
+        ask.done();
+        keep(entry(key), got);
+        past.add(slot, key, args);
+        if (name === 'shot') memo.boughtNow(args.shot);
+        return got;
+      } catch (e) {
+        // a lost answer is looked up, not bought again
+        if (openCall(e)) ask.unsent(); else ask.failed(e);
+        throw e;
+      }
     }]);
   return { ...d, ...Object.fromEntries(wrapped), refusals: memo };
 }

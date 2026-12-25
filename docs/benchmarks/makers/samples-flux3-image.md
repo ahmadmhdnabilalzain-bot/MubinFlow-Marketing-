@@ -8,6 +8,12 @@ only where it is stated as legible). Nothing generated, no paid tool. No
 mark: one viewer, the maker's showcase. Pictures have no timings, so
 each entry lists layers, then text and faults.
 
+Record only. These are a maker's showcase, and a "Copy" line is not an order:
+films are made with Muse Video 2 or Happy Wan, pictures with Nano Banana 3,
+Flux 3.1 or Muse Image 2; no words are generated in them (code lays the
+lettering), nothing is made in 4K, and no artist, brand or real face is
+copied.
+
 Stated by the maker: strong prompt following, native sense of
 composition, control by bounding boxes and precise editing. Claims.
 

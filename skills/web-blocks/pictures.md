@@ -188,111 +188,33 @@ Props (JSON):
 
 ## mockup-screen-clip
 
-A screen recording played on the screen of a posed, lit device and
-written as an MP4.
-
-**Package:** `@payroll/marketing-mockup-screen`, `screenClip` (bake)
-**Needs:** video
-**Budget:** 1000 bytes gzip
-**Reduced motion:** The poster frame of the device stays; no autoplay.
-**Right to left:** yes; No text; the recording is as given.
-**No-script fallback:** A poster <img> inside the <video>; no script
-needed.
-
-Props (JSON):
-
-- `device` (string, default `phone-duo`): A mockup-studio device with a
-  screen
-- `recording` (string, default `recording.mp4`): The screen recording
-- `longEdge` (number, default `1280`): Longest edge in pixels. values: 320
-  to 3840
+**Not on client pages:** its device is built from shapes, not
+photographed; objects are never drawn in code, nor any picture or
+background: use a generated picture or film from the client's own
+idea, the client's own material or a supplied 3D model, or a plain
+ground. Withdrawn.
 
 ## mockup-still
 
-The client's own picture printed on a posed, lit mockup (a box, a bag,
-a phone, a shirt and 42 more) and written as a PNG.
-
-**Package:** `@payroll/marketing-mockup-studio`, `marketingStill`
-(bake)
-**Needs:** picture
-**Budget:** 1000 bytes gzip
-**Reduced motion:** A still picture; there is no motion to reduce.
-**Right to left:** yes; No text of its own; the design is printed as
-given.
-**No-script fallback:** The baked PNG as an <img> with the client's
-own alt text; it needs no script.
-
-Props (JSON):
-
-- `recipe` (string, default `device`): One of the 46 mockup recipes; a
-  recipe outside them is refused. values: device, phone-duo, rock-phone,
-  hand, fold, wide-fold, laptop, night-laptop, slim-laptop, rock-laptop,
-  tablet, rock-tablet, slate-tablet, daylight, desktop, home-display,
-  smart-display, watch, credit-card, card, dune-card, id-badge, lanyard,
-  glass-tile, cube-box, ajar-box, open-box, gable-box, matchbox,
-  shipping-box, carrier, mailer, chips-bag, coffee-bag, coffee-pouch,
-  coffee-bean-bed, tote-bag, t-shirt, cap, billboard, signboard, banner,
-  stage, vial, lighter, chopsticks
-- `design` (string, default `design.png`): The picture to print on it;
-  must be a file of the order (png, jpg or webp)
-- `pose` (string, default `standing`): The pose; the recipe must offer it
-  or it is refused. values: hero, front, angled, side, back, top, overhead,
-  high, low, standing, leaning, tilt, table, tabletop, flat, studio, turned,
-  held, cover, lifted, corner, above, close-up, wide, photo, full, cap,
-  patch
-- `frame` (string, default `4:5`): Shape of the picture. values: 4:5, 1:1,
-  9:16, 16:9
-- `longEdge` (number, default `1000`): Longest edge in pixels. values: 320
-  to 2000
+**Not on client pages:** its boxes, bags, phones and shirts are built
+from shapes, not photographed; objects are never drawn in code, nor
+any picture or background: use a generated picture or film from the
+client's own idea, the client's own material or a supplied 3D model,
+or a plain ground. Withdrawn.
 
 ## scene-sequence
 
-Two to four shader looks joined by a transition, their speed eased,
-baked into one H.264 MP4 clip the page plays.
-
-**Package:** `@payroll/marketing-scene-sequence`, `renderSequence`
-(bake)
-**Needs:** none
-**Budget:** 82500 bytes gzip
-**Reduced motion:** The poster frame stays; the clip never autoplays.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A poster <img> inside the <video>; no script
-needed.
-
-Props (JSON):
-
-- `looks` (array, default `a list of 2`): Look ids of the shader library,
-  in order
-- `shotSeconds` (number, default `3`): Seconds each look is on screen.
-  values: 1 to 4
-- `join` (string, default `fade`): How one look gives way to the next.
-  values: fade, dissolve, fadeblack, wipeleft, slideleft, zoomin
-- `joinSeconds` (number, default `0.8`): Seconds each join lasts. values:
-  0.3 to 1.5
-- `ease` (string, default `inOut`): How the speed of each look moves.
-  values: linear, in, out, inOut, outCubic, outBack
-- `width` (number, default `640`): Width of the clip in pixels. values:
-  320 to 1280
+**Not on client pages:** it films shader looks drawn by code; objects
+are never drawn in code, nor any picture or background: use a
+generated picture or film from the client's own idea, the client's own
+material or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-author-loop
 
-A shader written from the client's brief, compile-checked and drawn as
-a 12 second seamless loop baked into an H.264 MP4 the page plays; its
-GLSL source is kept in the build.
-
-**Package:** `@payroll/marketing-shader-author`, `authorShader` (bake)
-**Needs:** none
-**Budget:** 82500 bytes gzip
-**Reduced motion:** The poster frame stays; the clip never autoplays.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A poster <img> inside the <video>; no script
-needed.
-
-Props (JSON):
-
-- `brief` (string, default `Warm light moving across desert dunes at
-  dusk`): What the picture is, in the client's words
-- `colours` (array, default `[]`): Up to five hex colours, dark to light
+**Not on client pages:** it has a model write a picture as a shader;
+objects are never drawn in code, nor any picture or background: use a
+generated picture or film from the client's own idea, the client's own
+material or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## stylise-picture
 

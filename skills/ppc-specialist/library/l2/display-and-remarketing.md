@@ -34,8 +34,9 @@ week you act; the dates move [S9114].
 
 Remarketing lists are supported in the migration table [S9114]. Build
 lists in layers: all visitors, product or service viewers, cart or
-form starters, buyers (excluded). Starting point: list windows of 30
-days for fast purchases and 90 days for high-ticket ones. Minimum
+form starters, buyers (excluded). Starting point: cart 7 days, product
+viewers 14 or 30 by cycle, visitors 60 to 90 (B2B may use 90); see
+[audiences](../../frameworks/audiences.md). Minimum
 list sizes differ by network and change; read the Audience manager
 status before launching [unverified]. Customer lists need consent and
 the customer data terms; see [audiences](../../frameworks/audiences.md)

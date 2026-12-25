@@ -6,10 +6,10 @@ const COL = ["#101820", "#2d6bff", "#ffee2d"];
 
 describe("copy prompt", () => {
   it("writes an effect's setup in words with its code", () => {
-    const r = marketingCopyPrompt(cat, { id: "effect/orb", colours: COL,
+    const r = marketingCopyPrompt(cat, { id: "effect/beams", colours: COL,
       elementId: "hero-fx" });
     if (!r.ok) throw new Error(r.error.message);
-    expect(r.prompt).toContain('Add the "Orb effect" to my page.');
+    expect(r.prompt).toContain('Add the "Beams effect" to my page.');
     expect(r.prompt).toContain("#101820, #2d6bff, #ffee2d");
     expect(r.prompt).toContain("Element id: hero-fx");
     expect(r.prompt).toMatch(/```html\n[\s\S]*hero-fx[\s\S]*```/);
@@ -40,8 +40,8 @@ describe("copy prompt", () => {
       const r = marketingCopyPrompt(cat, a);
       return r.ok ? "ok" : r.error.code;
     };
-    expect(code({ id: "effect/orb" })).toBe("colours_needed");
-    expect(code({ id: "effect/orb", colours: ["red", "#000000"] }))
+    expect(code({ id: "effect/beams" })).toBe("colours_needed");
+    expect(code({ id: "effect/beams", colours: ["red", "#000000"] }))
       .toBe("bad_colour");
     expect(code({ id: "effect/nope" })).toBe("unknown_id");
   });

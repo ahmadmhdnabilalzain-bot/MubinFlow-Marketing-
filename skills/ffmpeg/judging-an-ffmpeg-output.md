@@ -2,6 +2,10 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read for: the check a senior runs on every file before it leaves for a
 client or a platform, and what the agent can and cannot say about it.
 
@@ -9,15 +13,20 @@ The quality bar itself is `docs/standards/quality-bar.md` and the
 reviewer's pack; this file is the FFmpeg part: the measures a file
 yields, and the boundary between measured and judged.
 
-## Measured by the agent, and judged by a person
+## Measured by the agent, and judged by a reviewing agent
+
+A viewer or listener in this pack is a reviewing agent (the Gemini watching
+note and the listening tool; Gemini never reads Arabic, which the Arabic
+gate judges with an Opus second check), not a person. No agency step waits
+for a person [judgment].
 
 - Measured (name the input for each): container, codecs, profile, pixel
   format, size, SAR, frame rate and count, duration, colour tags, GOP
   spacing, audio codec, rate and layout, loudness (integrated, true
   peak, range), black, freeze and silence detections, caption times,
   file size and bit rate, sampled frames.
-- Needs a person: whether it looks and sounds good; the shaping and
-  reading order of Arabic; lip sync; the feel of a transition;
+- Judged: whether it looks and sounds good; the shaping and reading
+  order of Arabic (the Arabic gate); lip sync; the feel of a transition;
   whether a crop kept the subject; brand colour fidelity beyond a
   sampled-pixel tolerance; whether artefacts are visible.
 - The agent never writes "I watched" or "I listened"; it writes the
@@ -80,7 +89,7 @@ The first command makes a stand-in output so the block runs on its own.
 | Blocky dark areas | CRF too high, hardware encoder |
 | Captions in the wrong order | embedding marks (Arabic) |
 | Stretched picture | SAR not square |
-| Soft vertical | cropped from 1080p; scaled up |
+| Soft vertical | cropped from 1080p; enlarged |
 
 Each row maps to a file in this pack; troubleshooting.md has the
 steps.
@@ -94,11 +103,11 @@ verdict (pass, fail, held for viewer). Example:
 Loudness: ebur128 on out.mp4: I -14.0 LUFS, TP -1.6 dBTP. Target -14,
   ceiling -1. Pass.
 Arabic caption: frame grab at 1.0 s present, shaping not judged.
-  Held for viewer (Arabic editor).
+  Held for the Arabic gate.
 ```
 
-Rule: fail on any measured miss; hold on any item only a person can
-judge; never pass on a feeling.
+Rule: fail on any measured miss; hold any judged item until the
+reviewing agent has passed it; never pass on a feeling.
 
 ## Decision rules
 
@@ -118,8 +127,8 @@ joining-concat.md, audio-loudness.md).
 
 - A job with a spec: the spec checker plus the detectors; not a look
   at one frame.
-- A creative judgment (grade, look, caption sense): a person; not a
-  metric.
+- A creative judgment (grade, look, caption sense): a reviewing
+  agent; not a metric.
 - A join or a copy cut: count frames and check each frame's size;
   not the exit code.
 - A delivery on a deadline: the hand-off check in full; not skipped

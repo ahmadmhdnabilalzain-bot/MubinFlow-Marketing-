@@ -1,0 +1,18 @@
+:root{ /* no brand value: loud magenta, lime and yellow, on purpose */
+  --ground:var(--brand-ground,#f0f);--ink:var(--brand-ink,#0f0);
+  --accent:var(--brand-accent,#ff0);--deep:var(--brand-deep,#f0f);
+  --alert:var(--brand-alert,#0ff);
+  --h:clamp(2.5rem,8vw,7.5rem);--sub:clamp(1.5rem,3vw,2.5rem);
+  --body:clamp(1rem,.95rem + .25vw,1.125rem)}
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');
+  font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url(plex-ar.woff2)
+  format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);
+  font:400 var(--body)/1.5 Inter,sans-serif}
+h1{font-size:var(--h);line-height:1;letter-spacing:-.02em;
+  text-wrap:balance}
+h2{font-size:var(--sub);line-height:1.15}
+p{max-width:66ch}
+a{color:var(--accent)}

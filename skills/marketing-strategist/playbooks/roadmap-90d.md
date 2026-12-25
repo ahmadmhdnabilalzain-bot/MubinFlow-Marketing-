@@ -36,7 +36,7 @@ client approval times, access status.
 2b. **Calendar shift check.** The fasting month starts about eleven days
    earlier each year, so its days fall in different months. Compare
    days per month inside the window this year and last
-   (`node scripts/window-overlap.mjs`, four dates), then re-weight each
+   (`scripts/window-overlap.mjs`, four dates), then re-weight each
    month's phasing by the change instead of copying last year's
    shape; scale the other months so the year still sums to the
    budget. Done when a changed month shows before and after. Worked
@@ -62,9 +62,10 @@ client approval times, access status.
 7. **Place tests.** One to three tests per phase with hypothesis, metric,
    sample and stop date ([test and learn](../frameworks/test-and-learn.md)).
    Done when tests do not collide on the same audience.
-8. **Add the review rhythm.** Weekly operating check, fortnightly
-   client update, day-45 and day-90 reviews with decision rules
-   ([review and refresh](review-refresh.md)). Done when dates are set.
+8. **Add the review rhythm.** Weekly operating check (internal), the client
+   report once per period (ads: monthly), day-45 and day-90 reviews with
+   decision rules ([review and refresh](review-refresh.md)). Done when dates
+   are set.
 9. **Add buffers and the not-doing list.** Reserve 15% of capacity for
    rework; list what is deliberately deferred and why. [judgment] The
    not-doing list is required output: it sits under "Open items" of

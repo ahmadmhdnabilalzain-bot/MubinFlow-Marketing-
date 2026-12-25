@@ -17,7 +17,7 @@ question trees.
    did you see that made you say it?), and the action (what should
    change).
 3. Use the double diamond: first diverge to understand the problem by
-   speaking to people affected, then converge to define it [S6310].
+   reading reviews and comments, then converge to define it [S6310].
 4. Write the hypothesis: "If we change X, then audience Y will do or
    feel Z, shown by measure M." Example (fictional Rawda Dental): "If
    the page leads with the dentist's face and a fixed-price card, then

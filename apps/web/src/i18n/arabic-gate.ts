@@ -14,11 +14,9 @@ import job from "../messages/arabic-records/messages_ar_me.job.json";
 import terms from
   "../messages/arabic-records/messages_ar_signup.terms.json";
 import help from "../messages/arabic-records/messages_ar_me.help.json";
-import assisted from
-  "../messages/arabic-records/messages_ar_me.assisted.json";
 
 export const GATED_ARABIC = ["signup.checkout", "signup.hosted",
-  "me.job", "signup.terms", "me.help", "me.assisted"] as const;
+  "me.job", "signup.terms", "me.help"] as const;
 /** Gated parts with no passing record yet: they show their English
  * until `tools/arabic-gate.mjs run messages:ar:<part>` files one. A
  * part whose Arabic words change needs its record again. Empty now:
@@ -29,7 +27,7 @@ export const ARABIC_PENDING: readonly string[] = [];
 export const PENDING_ARABIC: readonly string[] = [];
 export const ARABIC_RECORDS: Readonly<Record<string, unknown>> = {
   "signup.checkout": checkout, "signup.hosted": hosted, "me.job": job,
-  "signup.terms": terms, "me.help": help, "me.assisted": assisted };
+  "signup.terms": terms, "me.help": help };
 
 type Messages = Parameters<typeof marketingGateMessages>[0];
 

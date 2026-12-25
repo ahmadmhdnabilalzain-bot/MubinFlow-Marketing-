@@ -1,0 +1,7 @@
+{
+  "preview.png": {
+    "sha256": "9202a4a7db74648fa6587f15e2a70dfcfc2f98fef64a18d28d31d500d5567600",
+    "model": "google/nano-banana-3/edit",
+    "costUsd": 0.087243
+  }
+}

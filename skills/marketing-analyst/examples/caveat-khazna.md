@@ -29,11 +29,11 @@ same basis and source. Please quote them together."
 - Keep 3.1 as the headline in every document the agency writes.
 - Refuse an unrecorded side agreement: the 30-day figure goes to the
   lender only with this caveat and the client's written instruction.
-- File a note of any call: date, who, what was said, what was agreed,
+- We hold no calls; file the written messages with what was agreed,
   by the end of the day.
 
 ## Hand-off
 | To | Next | By |
 |---|---|---|
 | `account-manager` | send the caveat in writing | 2026-12-16 |
-| `marketing-analyst` | file the call note and instruction | 2026-12-14 |
+| `marketing-analyst` | file the message record and instruction | 2026-12-14 |

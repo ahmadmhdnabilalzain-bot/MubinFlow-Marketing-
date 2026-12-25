@@ -36,7 +36,7 @@ or a secret: write an entry so it can stand without them.
 | Preferred Arabic | the form, with marks only where needed |
 | Plural or variants | plural, article form, accepted spellings |
 | Not used | the rejected form and why |
-| Register | msa; Gulf only if the client asked |
+| Register | msa; a dialect only if the client asked |
 | Gloss | a literal English reading of the Arabic |
 | Evidence | dictionary entry, regulator page, reader, sheet |
 | Status | proposed, confirmed, disputed, retired |

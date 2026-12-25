@@ -40,7 +40,7 @@ pure entertainment slots, where search plays no part [judgment].
    questions (inbox, calls), the autocomplete of each platform's search
    bar, the SEO Specialist's keyword research, and the words used in
    comments of rivals' best posts. Done when each pillar has 10 terms
-   in Arabic and 10 in English.
+   in English, and 10 in Arabic where the client chose Arabic.
 2. Choose the form that matches the need. People search Arabic in
    Modern Standard Arabic and Gulf spellings, and English with Arabic
    transliteration ("lazer" and "laser"). Keep both spellings in the

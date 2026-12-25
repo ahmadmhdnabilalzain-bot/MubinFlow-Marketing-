@@ -5,7 +5,8 @@ built or fixed: URLs, language choice, the switcher, text with numbers,
 dates and money. Page layout and type rules are in [bilingual RTL
 pages](../playbooks/bilingual-rtl-pages.md); hreflang tags and sitemaps
 for search are the seo-specialist's, built to the same rules below.
-Website Arabic is Modern Standard Arabic (LEDGER 4ke).
+Website Arabic is Modern Standard Arabic (LEDGER 4ke); a dialect only
+when the client asks, then any dialect asked (4rh, 4um).
 
 ## One URL per language
 
@@ -100,8 +101,9 @@ Website Arabic is Modern Standard Arabic (LEDGER 4ke).
   change after the freeze reopens the Arabic key (name an owner).
 - Brand names, product names and Latin acronyms inside Arabic text keep
   their spelling, wrapped for direction (`<bdi>` or `dir`). [S14]
-- Arabic is written by the Arabic writer and checked by the native
-  reviewer; a machine draft is a draft. You do not sign off Arabic.
+- Arabic is written by the `arabic-editor` and passes the Arabic gate
+  (4me); no human reader is engaged. A machine draft is a draft. You do
+  not sign off Arabic.
 - Parity check before launch: same pages, same forms, same consent
   text, same legal pages, same image alt text in both languages.
 - Form errors, emails, WhatsApp pre-filled text and the thank-you page

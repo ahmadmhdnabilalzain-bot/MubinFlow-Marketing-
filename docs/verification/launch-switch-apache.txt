@@ -1,0 +1,62 @@
+The switch against a real Apache (Apache/2.4.58 (Ubuntu)), 23 Dec 2026
+Run: node --import tsx packages/site-deploy/scripts/apache-proof.ts (exit 0)
+
+before
+  /                                  /                              200 their Wo
+  /en/                               /en/                           200 their Wo
+  /en                                /en                            200 their Wo
+  /ar/                               /ar/                           200 their Wo
+  /img/logo.png                      /img/logo.png                  200 their lo
+  /about.html                        /about.html                    200 their ab
+  /blog/a-post                       /blog/a-post                   200 their Wo
+  /old-menu                          /old-menu                      301 -> /abou
+  /.well-known/check.txt             /.well-known/check.txt         200 their we
+  /en/index.html                     /en/index.html                 301 -> /en/
+publish first: "live"
+publish second: "live"
+live
+  /                                  /                              301 -> /en/
+  /en/                               /en/                           200 second e
+  /en                                /en                            301 -> /en/
+  /ar/                               /ar/                           200 second a
+  /img/logo.png                      /img/logo.png                  200 PNG seco
+  /about.html                        /about.html                    200 their ab
+  /blog/a-post                       /blog/a-post                   200 their Wo
+  /old-menu                          /old-menu                      301 -> /abou
+  /.well-known/check.txt             /.well-known/check.txt         200 their we
+  /en/index.html                     /en/index.html                 200 second e
+  our folder asked for by name       /mf-6065c4d42caff5f8/en/       200 second e
+their lines unchanged below the block: true
+way back: put-back
+  the release before                 /en/                           200 first en
+way back: put-back
+after the way back
+  /                                  /                              200 their Wo
+  /en/                               /en/                           200 their Wo
+  /en                                /en                            200 their Wo
+  /ar/                               /ar/                           200 their Wo
+  /img/logo.png                      /img/logo.png                  200 their lo
+  /about.html                        /about.html                    200 their ab
+  /blog/a-post                       /blog/a-post                   200 their Wo
+  /old-menu                          /old-menu                      301 -> /abou
+  /.well-known/check.txt             /.well-known/check.txt         200 their we
+  /en/index.html                     /en/index.html                 301 -> /en/
+.htaccess byte for byte as it was: true
+their own force-https and www rules, below our block
+  before
+  http://demo.example/en/            301 https://demo.example/en/
+  http://www.demo.example/en/        301 https://www.demo.example/en/
+  https://demo.example/en/           200 their WordPress
+  https://www.demo.example/en/       301 https://demo.example/en/
+  publish: live
+  live
+  http://demo.example/en/            301 https://demo.example/en/
+  http://www.demo.example/en/        301 https://www.demo.example/en/
+  https://demo.example/en/           200 third en/
+  https://www.demo.example/en/       301 https://demo.example/en/
+the same, where the server is not told the scheme
+  publish: nothing-changed: your host cannot tell http from https, or one name o
+a server that does not read their .htaccess rules
+  publish: nothing-changed: your host does not follow the rewrite rules we need 
+  .htaccess untouched: true
+apache errors: 0

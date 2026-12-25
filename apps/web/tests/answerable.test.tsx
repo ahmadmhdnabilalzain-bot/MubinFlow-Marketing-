@@ -1,7 +1,10 @@
 // The home page counts a question only where the client can answer it.
 import { describe, expect, it, vi } from "vitest";
 
-const h = vi.hoisted(() => ({ thread: null as unknown, down: false }));
+const h = vi.hoisted(() => ({ thread: null as unknown, down: false,
+  question: null as unknown }));
+vi.mock("../src/server/open-question", () => ({
+  openQuestionFor: async () => h.question }));
 vi.mock("../src/server/data/mine-thread", () => ({ threadOf: async () => {
   if (h.down) throw new Error("down");
   return h.thread;
@@ -21,6 +24,12 @@ describe("open questions on the home page", () => {
       h.thread = chat(reply);
       expect(await count()).toBe(0);
     }
+  });
+  it("counts them while the thread asks one after sign-off", async () => {
+    h.thread = chat(null);
+    h.question = { job: "f1", ask: "?" };
+    expect(await count()).toBe(3);
+    h.question = null;
   });
   it("keeps the count when the chat cannot be read", async () => {
     h.thread = { ok: false, code: "no-chat" };

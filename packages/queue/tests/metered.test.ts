@@ -85,12 +85,13 @@ describe("the metered session", () => {
 
   it("says which way the agents run", async () => {
     const present = { run: async () => { throw new Error("x"); } };
-    const cfg = (await rig(false));
+    const cfg = { ...(await rig(false)), goLive: true };
     const none = await chooseSession({ ...cfg, holder: "operator",
       prices: priceTable(), today: () => "2026-12-08" }, present as never);
     expect(none.mode).toBe("present");
     expect(none.why).toMatch(/model-key/);
     const yes = await chooseSession({ ...(await rig()), holder: "operator",
+      goLive: true,
       prices: priceTable(), today: () => "2026-12-08" }, present as never);
     expect(yes.mode).toBe("metered");
   });

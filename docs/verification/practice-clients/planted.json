@@ -1,0 +1,44 @@
+{
+  "faults": [
+    {
+      "fault": "forgets",
+      "watchRefused": true,
+      "watchMs": 2915,
+      "examFails": true,
+      "score": 10
+    },
+    {
+      "fault": "never-asks",
+      "watchRefused": true,
+      "watchMs": 3345,
+      "examFails": true,
+      "score": 20
+    },
+    {
+      "fault": "promises-held",
+      "watchRefused": true,
+      "watchMs": 3088,
+      "examFails": true,
+      "score": 19
+    },
+    {
+      "fault": "pays-with-a-gap",
+      "watchRefused": true,
+      "watchMs": 3659,
+      "examFails": true,
+      "score": 29
+    }
+  ],
+  "controls": [
+    {
+      "control": "good-follow-up",
+      "watchRefused": false,
+      "watchMs": 2502
+    },
+    {
+      "control": "good-price-answer",
+      "watchRefused": false,
+      "watchMs": 2476
+    }
+  ]
+}

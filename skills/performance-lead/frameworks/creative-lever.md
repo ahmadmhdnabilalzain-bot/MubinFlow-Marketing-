@@ -25,8 +25,8 @@ Director and specialists.
 Two ads are different only if they differ in one of these three:
 
 - **Hook:** the first second or the first line that stops the thumb.
-- **Format:** static, short video, carousel, creator to camera,
-  collection.
+- **Format:** static, short video, carousel, generated presenter to
+  camera, collection (no creator work until talent signs up).
 - **Angle:** the reason to act (price, proof, convenience, fear of
   loss, belonging).
 
@@ -47,6 +47,7 @@ set cadence (for example the bottom quartile by spend efficiency
 each fortnight) before the fatigue signs below appear [judgment].
 Keep the winner running while the variant tests.
 
+## What to ask creative for
 
 1. **Angles, not versions.** A new angle changes the reason to act
    (price, proof, convenience, fear of loss, social proof). A new
@@ -57,8 +58,9 @@ Keep the winner running while the variant tests.
    separate edit per platform. Ask for the master in the safest
    vertical frame, resized and re-cropped only (safe zones, captions
    inside them). Format specs are in the shared platform pack.
-3. **Languages as separate creative.** Arabic is written from scratch
-   for the audience; it is not a translation of the English ad.
+3. **Languages as separate creative.** Only the languages the client
+   chose on the order (5bf). Arabic, where chosen, is written from
+   scratch; it is not a translation of the English ad.
 4. **Proof assets.** Ask for proof only from this list, each with
    its approver, and refuse any that lacks one:
    - Trade or professional licence number: the client's owner
@@ -89,10 +91,10 @@ edited reviews, staged screenshots, fake urgency
 
 Signs, read together over at least 5 to 7 days:
 
-- Click-through rate down by a quarter from its first-week level.
-- Frequency above roughly 3 on a seven-day window for a prospecting
-  audience [judgment].
-- Cost per result up with no change in audience or bid.
+- Fatigue is cost per result worse AND frequency rising over 7 days.
+- Warnings only, never the test: click-through rate down by a quarter
+  from week one, or frequency above 2 (new people) or 3 (prospecting)
+  [judgment].
 - Comment tone turning negative, or hide and report rates rising.
 
 Act: rotate in new angles before pausing the old one if the old one
@@ -156,8 +158,8 @@ customer and takes 55 per cent of budget; the other two are cut.
   angles, 8 to 10 headlines each; do not pad to 15 for the rating.
   Does not fit: pinning every slot, which turns the RSA into a static ad.
 - Social prospecting: three angles in two formats before adding cells;
-  Arabic written separately. Near alternative: creator content with
-  the angle fixed by the brief.
+  each chosen language written separately. Creator content is not sold
+  until talent signs up.
 - Regulated client: pin the required line, write the rest with the named
   signer, and keep the unused assets out of sharing.
 - Fatigue signs and a thin library: refresh the bottom quartile first;

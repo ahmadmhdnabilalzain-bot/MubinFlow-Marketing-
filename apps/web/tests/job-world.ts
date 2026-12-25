@@ -87,10 +87,11 @@ export async function jobWorld(o: { brief?: boolean;
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
   const prices = path.join(folder, "prices.json");
-  // the owner's file is the one table of the two content packages
-  // (LEDGER 4vf); a test adds a website price on top of it
+  // frozen test prices (5ca: the real table holds none); a test adds
+  // a website price on top of them
   const own = JSON.parse(readFileSync(path.join(import.meta.dirname,
-    "..", "..", "..", "packages", "signup", "texts", "prices.json"), "utf8"));
+    "..", "..", "..", "packages", "signup", "tests", "fixtures",
+    "prices.json"), "utf8"));
   writeFileSync(prices, JSON.stringify(o.price === false ? own
     : { ...own, website: TEST_PRICE }));
   process.env["MARKETING_PRICES_FILE"] = prices;

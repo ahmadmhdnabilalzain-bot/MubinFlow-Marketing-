@@ -8,7 +8,7 @@ real traffic must follow without loss.
 map, a staging site, the client's own host and registrar, the
 client's own go-ahead.
 **Output**: a cut-over with times, a rollback with a decision time,
-14 days of monitoring and a written close.
+14 days of checks for the client to run and a written close (4rz).
 
 Related: [redirects and hreflang](../frameworks/structured-data-redirects.md),
 [staging and rollback](../frameworks/staging-and-rollback.md),
@@ -43,20 +43,26 @@ protected pages. [S209]
 
 ## Clock
 
+"You" below is the client's own people on their site, or us on ours; we
+hold no access to a client's site (4qt, 4rz).
+
 - **T-14 d** (you): baseline, map, staging crawl; verify the old and
   new sites in Search Console.
 - **T-7 d** (you): capacity check, as crawling rises after a move
-  [S209]; tell the host.
-- **T-72 h** (you): content freeze; lower DNS time to live to 300 s;
-  final crawl diff.
+  [S209]; the client tells the host.
+- **T-72 h**: you freeze content and run the final crawl diff; the
+  client lowers DNS time to live to 300 s.
 - **T-24 h** (operations-manager): go or no-go; rollback owner named;
   ads frozen.
-- **T-1 h** (you): full backup of the old site; the client's DNS export
-  copied.
+- **T-1 h** (client's user): full backup of the old site; their DNS
+  export copied.
 - **T0** (client's user): switch at the client's own provider with the
   owner's approval.
 - **T+15 min** (you): smoke test home, forms, checkout, login,
   language switch, a 404.
+On a client's site their people take every step below marked "you" or
+"operations-manager" (4rz).
+
 - **T+1 h** (you): crawl the old list (one hop, 200); live checks
   below; submit the sitemap.
 - **T+2 h** (operations-manager): rollback decision time.
@@ -93,10 +99,12 @@ that comes before any date is fixed. [judgment]
 ## Rollback
 
 Write: the trigger list, the decision time (T+2 h for hard faults),
-who decides (operations-manager), and the steps. Hard triggers: 5xx
+who decides (the client; on our own site the operations-manager), and the steps
+(the client makes any
+DNS change). Hard triggers: 5xx
 over 2 % of requests for 15 minutes, redirect test under 99 %, forms
 or checkout failing, `noindex` or a block found live. Steps: restore
-the old DNS records from the export (300 s time to live makes this
+the old DNS records from the export (the client) (300 s time to live makes this
 minutes), re-enable the old host, post a status note, keep the new
 site on staging. Keep the old site running, read-only, for 30 days.
 A traffic dip is not a hard trigger: rankings move for weeks after a
@@ -111,13 +119,15 @@ every link must work as a plain link with the rules off. [judgment]
 
 ## Monitoring for 14 days
 
-Daily for 14 days: Search Console coverage and sitemap counts, logs
-for 404 and 5xx, ranking sample of 20 terms, leads against the
-baseline for the same weekdays. Trigger: organic down over 20 % for 3
-days: investigate redirects, canonicals, speed and indexing first,
-tell the performance-lead, and decide on rollback with the
-operations-manager. Done when day 14 is written and the old redirects
-are kept for at least 12 months. [S209]
+On a client's site their own people run this; we hold no access and
+answer in the chat (4qt, 4rz). Daily for 14 days: Search Console
+coverage and sitemap counts, logs for 404 and 5xx, ranking sample of 20
+terms, leads against the baseline for the same weekdays. Trigger:
+organic down over 20 % for 3 days: investigate redirects, canonicals,
+speed and indexing first, tell the performance-lead, and the client
+decides on rollback (on our own site, with the operations-manager). Done when
+day 14 is written and
+the old redirects are kept for at least 12 months. [S209]
 
 ## Failure modes
 
@@ -141,7 +151,7 @@ are kept for at least 12 months. [S209]
   back when a revenue path fails and the fix is not understood within
   15 minutes.
 - **DNS first, or content first**: content on the new host verified by
-  a hosts-file test, then DNS, then redirects; keep the old host for a
-  week.
+  a hosts-file test, then DNS, then redirects; keep the old host,
+  read-only, for 30 days.
 - **Does not fit**: a move with no list of old URLs; build the list first.
 - **Trap**: moving name servers and web host on the same day.

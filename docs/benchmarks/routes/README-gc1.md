@@ -1,5 +1,9 @@
 # Routes for gaps 1 to 10 (GC1)
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used.
+
 Dated 2026-12-10. Routes were made from free reads and public samples.
 Nothing was generated. Samples were viewed through the Gemini relay on
 the flash model at low resolution: 11 calls (one refused), cost USD 0.58

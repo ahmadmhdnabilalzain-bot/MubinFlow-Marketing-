@@ -21,7 +21,7 @@ test('one order id, two clients: the second shares no folder', async () => {
     platform: 'instagram', job: (o) => `INT-social-${o}`,
     agents: { write: async (b) => [post(`${b.business} bakes.`)] },
     pictures: async () => ({ bytes: standInPng(), standIn: true }),
-    briefOf: async (c) => ({ business: c, sector: 'bakery',
+    briefOf: async (c) => ({ languages: ['en'], business: c, sector: 'bakery',
       goals: 'orders', tone: 'warm' }) });
   const AT = '2026-12-21T08:00:00Z';
   const first = await seams.makeSet('first', 'o1', 1, AT);

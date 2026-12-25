@@ -129,6 +129,10 @@ describe("a logo order's records", () => {
     const tick = async (h: number) => { now = at(h);
       await logoJobs(env, row("logo-order"), C, now, "Asia/Dubai"); };
     await tick(3);
+    // no design before the client says yes to the written brief
+    await logoAct(env, ev, C, "L1", { kind: "confirm-brief", text: "yes" },
+      at(3));
+    await tick(3);
     await logoAct(env, ev, C, "L1", { kind: "pick", concept: "c1-1" },
       at(4));
     await tick(5);
@@ -150,6 +154,7 @@ describe("a logo order's records", () => {
 describe("an ads order's records", () => {
   it("date link, plan, build and a change asked", async () => {
     const r = adsRig();
+    r.ports.preview.rewrite = async (_c, _o, old) => old;
     (r.e as { records: unknown }).records = records();
     await r.pay(at(1));
     r.st.linked = [own("meta"), own("tiktok")];

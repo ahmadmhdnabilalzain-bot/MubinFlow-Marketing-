@@ -20,14 +20,11 @@ const HEX = "^#[0-9a-fA-F]{6}$";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "particle-form", package: "@payroll/marketing-particle-form",
     family: "type", kind: "mount", mount: "mountParticleForm",
-    what: "Particles that form a word or an SVG path (shaped at build " +
-      "time; a set path wins over the word), scatter from the pointer " +
+    what: "Particles that form a word (lettering only, shaped at build " +
+      "time), scatter from the pointer " +
       "and flow home.",
     props: obj({
       word: str("دبي", "The word to form; Arabic or English"),
-      path: str("", "An SVG path (the d of one path of the client's own " +
-        "mark) formed instead of the word; empty forms the word",
-        { maxLength: 6000 }),
       colour: str("#ffffff", "Dot colour", { pattern: HEX }),
       size: num(1.5, 0.5, 6, "Dot radius in pixels"),
       radius: num(60, 10, 300, "Pointer reach in pixels"),

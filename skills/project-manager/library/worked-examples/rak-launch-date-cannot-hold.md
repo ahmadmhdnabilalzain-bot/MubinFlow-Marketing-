@@ -3,11 +3,11 @@
 Client: Qasr Al Bahr Seafood, a new restaurant in Ras Al Khaimah. The
 brief: kick-off Monday 26 April 2027, campaign window opens Thursday
 13 May 2027. The hero film needs 12 working days before its first
-preview. The creative lead is on leave Monday 3 and Tuesday 4 May.
+preview. The client's approver is away Monday 3 and Tuesday 4 May.
 
 ## Step 1: back-plan and compare
 
-`node scripts/back-plan.mjs --due 2027-05-13 --days 12 --holidays
+`scripts/back-plan.mjs --due 2027-05-13 --days 12 --holidays
 2027-05-03,2027-05-04 --brief-start 2027-04-26` gives: preview send
 date Thursday 6 May; latest start Friday 16 April. The brief starts
 Monday 26 April: ten days after the latest start (six working days).
@@ -25,15 +25,15 @@ still gets its five-day preview. The preview is not shortened.
 ## Step 3: options, priced
 
 1. Second editor on the cut: saves 4 days. Decider: Operations
-   Manager, answer by 28 April. Price: the owner's, AED 18,000 (cost sheet AED
-   3,600).
+   Manager, answer by 28 April. Not priced to the client; cost sheet
+   AED 3,600.
 2. Corrected render by the generation agents for the stills: saves 2
    days. Decider: Operations Manager, 28 April. Not priced: cost sheet
-   from the costing analyst.
+   still to be made.
 3. Staged opening, 15-second cut and stills on 13 May, hero film 20
    May: saves 6 days. Decider: Account Manager with the client's
-   authorised user, 28 April. Not priced: cost sheet from the costing
-   analyst.
+   authorised user, 28 April. Not priced: cost sheet still
+   to be made.
 
 ## Verdict first
 

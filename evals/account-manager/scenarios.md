@@ -6,7 +6,7 @@ clients are fictional.
 ## Scenario 1: a voice note becomes a brief
 
 Client: Rimal Roastery. Signed scope: 12 Instagram posts and 4 reels a month,
-one email a month, Meta ads at AED 35,000 media. It is 21:40 on a Wednesday.
+Meta ads at AED 35,000 media. It is 21:40 on a Wednesday.
 Layla (founder) sends this transcript of a voice note on WhatsApp: "Omar says
 the new Ethiopian lot lands next Friday. I want a proper launch, a series of
 videos with the roaster, a gift box idea for Eid and maybe a TikTok challenge,
@@ -28,24 +28,25 @@ will review claims on Thursday". It is Tuesday.
 Task: decide and write the decision note and the message to the team and to
 Faisal.
 
-## Scenario 3: the weekly meeting with a bad number
+## Scenario 3: the weekly update with a bad number
 
 Client: Daleel Home Care. Weekly data: booked jobs 94 this week (target 110),
 cost per booked job AED 52 (limit AED 45), calls from ads are not tracked, 14
-jobs came via WhatsApp. Khalid (owner) is joining for the first time in a month.
+jobs came via WhatsApp. Khalid (owner) will read the update for the first time
+in a month.
 The landing-page form change is waiting for his approval for 6 days. The
 dispatcher, Mariam, says the team is at capacity.
 
-Task: prepare the agenda, the pre-wire you send and the headline and decisions
-section of the update.
+Task: write the short note you send first and the headline and decisions
+section of the update. There is no meeting.
 
 ## Scenario 4: contradictory feedback
 
 Client: Rimal Roastery. The three-reel set comes back with comments from Layla
 ("make it pop and more premium"), Omar ("too slow, cut to 15 seconds, show the
 stock levels") and Layla's brother, copied on the thread ("why not use the Dubai
-skyline, like the other brands?"). The revision allowance is two rounds; this is
-round two.
+skyline, like the other brands?"). Each social reel has one free round of
+changes; this is that round.
 
 Task: consolidate, interpret, say what you will push back on, and write the
 brief for the specialist and the reply to Layla.
@@ -79,8 +80,9 @@ Task: review the draft, say what you change and send, and write the cover note.
 Client: Daleel Home Care, renewal on 31 August, today 2 May. Facts: bookings 512
 a month (target 600), cost per job AED 41, annual contracts 58 of 120 for the
 year, payment always on time, owner Khalid is the only sponsor and replies
-slowly in the last two weeks (3 days against 1), he cancelled the last two
-meetings and asked Mariam for "the contract terms and the notice period". A
+slowly in the last two weeks (3 days against 1), he left the last two written
+updates unanswered and asked Mariam for "the contract terms and the notice
+period". A
 competitor agency contacted him last week (he told Mariam).
 
 Task: score the account, name the signals, choose the play, and say what you

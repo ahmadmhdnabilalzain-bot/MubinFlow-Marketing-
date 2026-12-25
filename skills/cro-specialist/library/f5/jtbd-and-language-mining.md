@@ -1,5 +1,9 @@
 # Jobs to be done and customer-language mining
 
+We contact and interview no one (no recruiting). Apply the interview
+steps to what the client already holds (call notes, chats, reviews); a
+interview the client runs itself may be coded the same way.
+
 Verified: 2026-12-14. The four-forces model re-read on the Jobs to Be
 Done site [S5507]: two forces push a buyer toward a switch (the push of
 the situation, the pull of the new option) and two hold them back
@@ -9,12 +13,12 @@ vendor's guide [S5508] and was not re-read.
 
 Use when a page, offer or ad must be written from what buyers say, when
 the reason people buy or stall is unknown, or when a test backlog has
-ideas but no customer evidence. Not for a site with no past buyers to
-interview: then use [user research](../../playbooks/user-research.md) with
-prospects and mark every finding as unconfirmed.
+ideas but no customer evidence. Not where there is no record from past
+buyers: then use [user research](../../playbooks/user-research.md) on
+what prospects wrote and mark every finding as unconfirmed.
 
-Decision rule: interview recent buyers about the day they switched, code
-what they said by force, and write page copy only from words that
+Decision rule: take what recent buyers said about the day they
+switched, code it by force, and write page copy only from words that
 three or more people used.
 
 Map: interviews from "Switch interview"; coding from "Coding the
@@ -33,10 +37,12 @@ are what proof, guarantees, trials and easy reversal answer [S5507].
 
 ## Switch interview
 
-1. Recruit five to eight people who bought in the last 90 days, and two
+For interviews the client runs itself, or its notes of them:
+
+1. Take five to eight people who bought in the last 90 days, and two
    who looked and did not buy. Memory of the day fades fast [judgment].
    Done when each has a purchase date on the sheet.
-2. Run 30 to 45 minutes, one person at a time, in their language
+2. Each runs 30 to 45 minutes, one person at a time, in their language
    (Arabic, English or mixed), recorded with consent.
 3. Start at the purchase day and walk backwards: first thought of
    buying, what else they tried, who they asked, what nearly stopped
@@ -90,7 +96,8 @@ Done when the phrase list names its count per phrase.
   home service, B2B). Does not fit a 30-dirham impulse buy, where
   reviews and on-site polls are cheaper.
 - Review and chat mining: fits any client with 50 or more lines and no
-  time to interview; blind to people who never wrote, so add three calls.
+  time to interview; blind to people who never wrote, so read the
+  client's call notes too.
 - Outcome-driven job statements (the other JTBD school [S5508]): fits
   a product team ranking features by importance and satisfaction with a
   survey of 100 or more; it is wrong for a page copy brief, which needs

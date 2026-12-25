@@ -11,7 +11,8 @@ import {
   buildItem,
   sha256,
 } from './lib/asset-3d/pipeline.mjs';
-import { checkBudget, MARKETING_BUDGETS } from './lib/asset-3d/budgets.mjs';
+import { checkBudget, MARKETING_BUDGETS, overStart }
+  from './lib/asset-3d/budgets.mjs';
 import { MARKETING_PALETTE, oklchHex } from './lib/asset-3d/palette.mjs';
 import { MARKETING_ASSET_DIR } from './asset-3d.mjs';
 
@@ -26,23 +27,20 @@ test('budget: a model that fits has no problem', () => {
   assert.deepEqual(checkBudget(model, fit, 100_000), []);
 });
 
-test('budget: too many triangles is named', () => {
-  const t = MARKETING_BUDGETS.model.maxTriangles + 1;
-  const p = checkBudget(model, { ...fit, triangles: t }, 100_000);
-  assert.match(p.join(), /triangles over/);
+test('budget: a starting point, so going over is said, not refused', () => {
+  const m = MARKETING_BUDGETS.model;
+  const big = { triangles: m.maxTriangles + 1,
+    materials: m.maxMaterials + 1 };
+  assert.deepEqual(checkBudget(model, big, m.maxBytes + 1), []);
+  const said = overStart(model, big, m.maxBytes + 1).join();
+  assert.match(said, /triangles over/);
+  assert.match(said, /bytes over/);
+  assert.match(said, /materials over/);
 });
 
-test('budget: file size and material count are enforced', () => {
-  const big = MARKETING_BUDGETS.model.maxBytes + 1;
-  assert.match(checkBudget(model, fit, big).join(), /bytes over/);
-  const m = MARKETING_BUDGETS.model.maxMaterials + 1;
-  const p = checkBudget(model, { ...fit, materials: m }, 1000);
-  assert.match(p.join(), /materials over/);
-});
-
-test('budget: environments get their own, larger limits', () => {
+test('budget: environments start larger; an empty model fails', () => {
   const t = MARKETING_BUDGETS.model.maxTriangles + 1;
-  assert.deepEqual(checkBudget(env, { ...fit, triangles: t }, 100_000), []);
+  assert.deepEqual(overStart(env, { ...fit, triangles: t }, 100_000), []);
   assert.match(checkBudget(model, { ...fit, triangles: 3 }, 9).join(), /empty/);
 });
 

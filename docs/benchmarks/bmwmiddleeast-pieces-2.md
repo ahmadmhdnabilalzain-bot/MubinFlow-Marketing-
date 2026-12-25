@@ -150,7 +150,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - People: One young woman wearing a hijab, sunglasses, green/pink floral
   dress, and brown handbag. Seen walking, driving, working on a laptop, and
   ordering coffee; lip-syncs when speaking to the car.
-- Product: Silver BMW iX3 electric SAV (Dubai plate S 88907), My BMW iPhone
+- Product: Silver BMW iX3 electric SAV (Dubai plate [plate]), My BMW iPhone
   app, and in-car panoramic display/infotainment.
 - Set, place: Dubai residential street, highway, solar-paneled parking lot,
   modern cafe/workspace, and a night tunnel.
@@ -203,7 +203,7 @@ as seen; judged as AI characters in the account file. Newest first.
   leather steering wheel.
 - People: One adult male driver; hands gripping the steering wheel and a brief
   side profile through glass; no lip-sync, consistent dark clothing.
-- Product: Dark BMW 7 Series sedan with German license plate 'M CI 778E'.
+- Product: Dark BMW 7 Series sedan with German license plate '[plate]'.
 - Set, place: Winding coastal asphalt road flanked by barren, rocky mountains
   and sea in the distance.
 - Transitions: Fast whip-pans, motion-blur cuts, and hard cuts.

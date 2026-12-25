@@ -101,8 +101,8 @@ Hand-reading to state a share within 5 points at 95 percent?
 
 ### Q14716 (S)
 The tool misses a platform the audience uses. Do you scrape it?
-- Answer: no. State the gap, add a manual weekly route from the
-  platform's own search, tell the account manager it is a tool choice.
+- Answer: no. State the gap, search the platform's public pages with
+  web_search, tell the account manager it is a tool choice.
 - File: tool-limits.md
 
 ### Q14717 (B)

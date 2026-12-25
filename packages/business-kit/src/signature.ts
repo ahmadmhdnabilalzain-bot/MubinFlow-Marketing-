@@ -14,7 +14,8 @@ import { telUri } from "./vcard";
 
 export const MAX_BYTES = 10 * 1024;
 const LATIN = "Inter, Arial, Helvetica, sans-serif";
-const ARABIC = "'Noto Sans Arabic', Tahoma, Arial, sans-serif";
+const ARABIC = "'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, "
+  + "sans-serif";
 
 export const esc = (s: string): string => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -14,8 +14,9 @@ File: `playbooks/website-order-copy-run.md`
 
 ### QW2 [factual]
 What three tests does a value line pass before it is kept?
-Expected answer: The stranger test (five seconds, a person outside the
-trade says what the firm does and for whom), the swap test (a
+Expected answer: The stranger test (five seconds, a fresh reader agent outside
+the trade
+says what the firm does and for whom), the swap test (a
 competitor's name would not still read true), and the so-what chain.
 File: `frameworks/website-copy-kit.md`
 
@@ -52,9 +53,9 @@ File: `playbooks/website-order-copy-run.md`
 ### QW7 [expert]
 A client asks for the Arabic site "in the same Gulf voice as our
 Instagram". What is the answer?
-Expected answer: Decline the dialect: website Arabic is Modern Standard
-Arabic as a newspaper writes it, no dialect, no accent (ledger 4ke);
-dialect is a per-client social media decision.
+Expected answer: Website Arabic is Modern Standard unless the client asks
+for a dialect; this client asks, so write the dialect asked (4rh, 4um),
+one voice across the site.
 File: `playbooks/website-order-copy-run.md`
 
 ### QW8 [factual]

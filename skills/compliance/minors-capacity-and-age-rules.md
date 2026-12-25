@@ -87,15 +87,17 @@ pulled, and log the date. Done when the file shows the stop date.
   groups or open channels, or taking part in large interactive spaces.
   Platforms must apply the technical and control measures to enforce
   it [S30810].
-- The portal text is on the government page updated 3 November 2026;
-  the resolution itself is Arabic only and was not opened [S30810].
-- Dates: law-firm commentary reports that the resolution was announced
-  on 17 June 2026, takes effect on publication in the Official
-  Gazette and gives platforms 12 months of compliance after it takes
-  effect [S30811]. Another summary gives 30 June 2026 as the effect
-  date, which puts full compliance around 30 June 2027
-  [unverified]. Neither date was read in the Gazette. Where a campaign
-  would rely on the date, ask the client's lawyer.
+- The official English text of the resolution, issued 17 June 2026,
+  was read 2026-12-24 (uaelegislation.gov.ae legislation 4506)
+  [S30810]. It comes into force the day after it is published in the
+  Official Gazette (Art 9) and gives 12 months from then (Art 8). The
+  Gazette date was not read: quote no end date.
+- Ages 15 to under 16: access is allowed with special restrictions
+  (content classes, limited public sharing and unknown-user contact,
+  time limits, parental controls, restricted private messaging, live
+  and algorithmic feeds) (Art 3). A parent's consent does not lift the
+  under-15 bar (Art 3). Age checks may not rest on self-declaration
+  (Art 4).
 - Age verification: the child digital safety law (Federal Decree-Law
   26 of 2025) requires platforms to run effective age verification,
   matched to the platform and its risk [S30810]. Law-firm reports
@@ -110,6 +112,9 @@ What this means for work [judgment]:
   social account from a person under 15. Offer a parent-run entry.
 - Do not target paid social to under-15 audiences on any platform;
   expect platform age gates to start to bite through 2027.
+- No behavioural or profile targeting of anyone under 18: contextual
+  only (Resolution 106 Art 5, written for platforms; we apply it)
+  [judgment].
 - A teen influencer under 15 cannot hold the account that carries the
   campaign. The parent or an adult runs it, and the disclosure goes on
   that account.

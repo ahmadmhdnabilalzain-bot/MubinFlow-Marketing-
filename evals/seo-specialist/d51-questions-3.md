@@ -51,7 +51,8 @@ Which spam policies cover mass city pages and what must happen to AI
 content?
 
 Expected: Scaled content abuse and doorway abuse; AI output must be
-  fact-checked and reviewed by a person; Merchant Center needs IPTC
+  fact-checked and reviewed by a person, which Google says; ours is read
+  by automated readers. Merchant Center needs IPTC
   TrainedAlgorithmicMedia on AI images and AI product text labelled.
 
 File: seo-specialist/frameworks/programmatic-seo-guardrails.md

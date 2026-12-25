@@ -7,6 +7,7 @@
 // client confirms what was said back, and it counts as one round
 // (4rl). A fact of the client's own is put right at once and uses no
 // round. The schema is read, never imported: the host hands it in.
+import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import {
   MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingClientLine,
@@ -61,6 +62,8 @@ function checked(c: SceneControl, v: unknown): SceneValue {
 }
 
 export type SceneAgentInput = {
+  /** The client's other talks, their own words (5bz). */
+  earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
   /** What it last said back and the client has not yet confirmed. */
   pending?: string | undefined;
@@ -118,6 +121,9 @@ SceneChatState {
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingSceneChatDeps = { ports: Ports; agent: SceneAgent;
   schema: SceneSchema; state: SceneChatState; tries?: number;
+  /** The record already holds these words (a turn tried again): they
+   * are not written a second time (5bz). */
+  heard?: boolean;
   rounds?: number;
   /** The scene's settings now; the schema defaults when absent. */
   current?: () => SceneSettings };
@@ -186,7 +192,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     if (turns.length === 0) return marketingRefuse("empty", "say something");
     const had = (await d.state.get(client, job)) ?? { turns: [] };
     const st: SceneChatRecord = { ...had,
-      turns: [...had.turns, ...turns] };
+      turns: d.heard ? had.turns : [...had.turns, ...turns] };
     let notice: string | undefined;
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);
@@ -202,7 +208,13 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     notice: string | undefined): Promise<SceneAgentTurn | Error> {
     const left = await marketingRoundsLeft(store, client, job, allowed);
     const now = settingsNow();
-    return d.agent({ turns: st.turns.map((x) => ({ from: x.from,
+    const earlier = await marketingEarlierTalks(store,
+      { client: client, own: `scene, job ${job}` },
+      st.turns
+        .filter((x) => x.from === "client")
+        .at(-1)?.text);
+    return d.agent({ ...(earlier ? { earlier } : {}),
+        turns: st.turns.map((x) => ({ from: x.from,
       text: x.text })), pending: st.pending?.request, roundsLeft: left,
     levers: levers.map((l) => ({ key: l.control.key, lever: l.lever,
       current: now[l.control.key] })), notice })

@@ -55,8 +55,8 @@ wins.
   reels.
 - **Master for archive**: ProRes 422 HQ, or EXR sequence for a
   graded hero; 48 kHz PCM.
-- **Broadcast**: the broadcaster's file spec; ProRes 422 HQ is
-  common, check frame rate, loudness and true peak.
+- **TV station**: we make no broadcast master; a station's own sheet
+  wins for its file only.
 - **HDR**: H.265 or AV1, 10-bit, Rec.2100 PQ display; only when the
   destination plays it [S10].
 - **Alpha for editors**: ProRes 4444 or PNG sequence [S11].

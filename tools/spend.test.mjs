@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= "website";
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // The spend ledger (W-SPEND-LOG): every gated call leaves a spend
 // line; a usage line without one fails the check; an import is once.
 import assert from "node:assert/strict";
@@ -13,10 +13,10 @@ import { missing, summarise } from "./lib/spend-report.mjs";
 import { compare, fetchUsage } from "./lib/spend-fal.mjs";
 
 let root, dir, spend;
-const spec = { provider: "anthropic", model: "claude-opus-5-5",
+const spec = { provider: "anthropic", model: "claude-opus-5-6",
   estimateUsd: 0.4 };
 const call = (fn) => withUsage({ job: "INT-test", step: "s1",
-  role: "arabic-seat", root }, () => gatedCommand(spec, fn));
+  role: "arabic-editor", root }, () => gatedCommand(spec, fn));
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "spend-"));

@@ -60,15 +60,15 @@ ended; check against the claims list each time.
 - Every recurring part measures the same in every episode.
 - Loudness and colour are within the sheet's limits across episodes.
 - Every recap line is a fact the next episode uses.
-- The continuity log is complete and read by a second person.
+- The continuity log is complete and read by a second reviewer agent.
 - Names, dates and offers match the brief at the time of release.
 - Final audit run on every episode, not on a sample.
 
 ## Worked example (invented)
 
 Brief: Sadaf Dates (invented), a date grower, wants 30 daily films of
-45 s for the holy month, plus one 90 s opener. At 25 fps: a 3 s open
-(75 frames), a 4 s end card (100 frames), 38 s of story. Template
+45 s for the holy month, plus one 60 s opener. At 24 fps: a 3 s open
+(72 frames), a 4 s end card (96 frames), 38 s of story. Template
 frozen at episode one. Loudness reference set once; the 30 films
 measured within 0.8 LU. Recaps used only on the weekly film of day 7,
 14, 21 and 28: three facts, 18 s. One continuity error found at day 12

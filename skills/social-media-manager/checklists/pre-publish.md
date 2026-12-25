@@ -12,7 +12,8 @@ Run before every post. Each item passes or fails on evidence.
 
 ## Content
 
-- [ ] Caption in each language passes the gulf-reader's attested-usage check
+- [ ] Arabic passes the Arabic gate with its Opus second check (4me, 4mn)
+      and the gulf-reader's attested-usage check
       (`../../gulf-reader/frameworks/attested-usage.md`); no machine translation
       left unreviewed.
 - [ ] First line or first second matches the approved hook, and the

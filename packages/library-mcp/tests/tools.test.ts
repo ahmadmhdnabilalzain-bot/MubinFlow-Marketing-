@@ -45,7 +45,7 @@ describe("tools", () => {
       min?: number; max?: number }[]).map((c) => [c.name, c]));
     expect(by.colours).toMatchObject({ min: 2, max: 6 });
     expect(by.atlas).toBeDefined();
-    const plain = marketingInspect(cat, "effect/orb");
+    const plain = marketingInspect(cat, "effect/beams");
     if (!plain.ok) throw new Error(plain.error.message);
     expect((plain.controls as { name: string }[]).map((c) => c.name))
       .not.toContain("atlas");
@@ -67,9 +67,9 @@ describe("tools", () => {
     expect(r.hits[0]!.reasons.length).toBeGreaterThan(0);
   });
   it("inspect shows an effect with its formats", () => {
-    const r = marketingInspect(cat, "effect/orb");
+    const r = marketingInspect(cat, "effect/beams");
     expect(r).toMatchObject({ ok: true,
-      item: { id: "effect/orb", kind: "effect" } });
+      item: { id: "effect/beams", kind: "effect" } });
     expect(r.ok && r.exportFormats).toEqual(marketingOfferedFormats());
   });
   it("exports html in brand colours, self-contained", () => {
@@ -112,24 +112,24 @@ describe("tools", () => {
 
 describe("refusals", () => {
   it("refuses unknown ids with near suggestions", () => {
-    for (const r of [marketingInspect(cat, "effect/orbb"),
+    for (const r of [marketingInspect(cat, "effect/beamz"),
       marketingReadEntry(cat, "sound/nope"),
       marketingExport(cat, { id: "effect/nope", colours: BRAND })]) {
       expect(r).toMatchObject({ ok: false,
         error: { code: "unknown_id" } });
     }
-    const near = marketingInspect(cat, "effect/orbb");
-    expect(!near.ok && near.error.hint).toContain("effect/orb");
+    const near = marketingInspect(cat, "effect/beamz");
+    expect(!near.ok && near.error.hint).toContain("effect/beams");
   });
   it("refuses export of a non-effect and text of an effect", () => {
     expect(marketingExport(cat, { id: "sound/dialogue-premix",
       colours: BRAND })).toMatchObject({ error:
       { code: "not_exportable" } });
-    expect(marketingReadEntry(cat, "effect/orb")).toMatchObject({
+    expect(marketingReadEntry(cat, "effect/beams")).toMatchObject({
       error: { code: "not_text" } });
   });
   it("refuses a colour that is not a hex", () => {
-    expect(marketingExport(cat, { id: "effect/orb",
+    expect(marketingExport(cat, { id: "effect/beams",
       colours: ["red", "#000000"] })).toMatchObject({ error:
       { code: "bad_colour" } });
   });

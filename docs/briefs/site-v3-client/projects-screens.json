@@ -1,0 +1,280 @@
+[
+ {
+  "id": "projects-project-home",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-project-home.png",
+  "demo": true,
+  "shows": "Project home: what waits, progress, stage.",
+  "language": "English",
+  "sees": "Developer",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-project-home-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-project-home-ar.png",
+  "demo": true,
+  "shows": "Project home: what waits, progress, stage.",
+  "language": "Arabic",
+  "sees": "Developer",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-review",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-review.png",
+  "demo": true,
+  "shows": "Review: the sheet beside the A to D decision.",
+  "language": "English",
+  "sees": "Consultant reviewer",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-review-ar",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-review-ar.png",
+  "demo": true,
+  "shows": "Review: the sheet beside the A to D decision.",
+  "language": "Arabic",
+  "sees": "Consultant reviewer",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-drawing-sheet",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-drawing-sheet.png",
+  "demo": true,
+  "shows": "A drawing sheet with its revisions.",
+  "language": "English",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-drawing-sheet-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-drawing-sheet-ar.png",
+  "demo": true,
+  "shows": "A drawing sheet with its revisions.",
+  "language": "Arabic",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-signature",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-signature.png",
+  "demo": true,
+  "shows": "Signing the decision with a drawn mark.",
+  "language": "English",
+  "sees": "Consultant reviewer",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-signature-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-signature-ar.png",
+  "demo": true,
+  "shows": "Signing the decision with a drawn mark.",
+  "language": "Arabic",
+  "sees": "Consultant reviewer",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-rfi",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-rfi.png",
+  "demo": true,
+  "shows": "A request for information, answered.",
+  "language": "English",
+  "sees": "Main contractor",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-rfi-ar",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-rfi-ar.png",
+  "demo": true,
+  "shows": "A request for information, answered.",
+  "language": "Arabic",
+  "sees": "Main contractor",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-submittals",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-submittals.png",
+  "demo": true,
+  "shows": "Submittals, who holds each and since when.",
+  "language": "English",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-submittals-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-submittals-ar.png",
+  "demo": true,
+  "shows": "Submittals, who holds each and since when.",
+  "language": "Arabic",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-drawings",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-drawings.png",
+  "demo": true,
+  "shows": "Drawing register with revision and status.",
+  "language": "English",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-drawings-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-drawings-ar.png",
+  "demo": true,
+  "shows": "Drawing register with revision and status.",
+  "language": "Arabic",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-meeting-record",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-meeting-record.png",
+  "demo": true,
+  "shows": "A meeting: agenda and attendance.",
+  "language": "English",
+  "sees": "Meeting chair",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-meeting-record-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-meeting-record-ar.png",
+  "demo": true,
+  "shows": "A meeting: agenda and attendance.",
+  "language": "Arabic",
+  "sees": "Meeting chair",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-my-work",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-my-work.png",
+  "demo": true,
+  "shows": "Everything waiting for one person, overdue first.",
+  "language": "English",
+  "sees": "Each person",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-my-work-ar",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-my-work-ar.png",
+  "demo": true,
+  "shows": "Everything waiting for one person, overdue first.",
+  "language": "Arabic",
+  "sees": "Each person",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-contracts",
+  "product": "MubinFlow - Projects",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-contracts.png",
+  "demo": true,
+  "shows": "The contract register as a tree.",
+  "language": "English",
+  "sees": "Those with contract rights",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-contracts-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-contracts-ar.png",
+  "demo": true,
+  "shows": "The contract register as a tree.",
+  "language": "Arabic",
+  "sees": "Those with contract rights",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-organisation",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-organisation.png",
+  "demo": true,
+  "shows": "Organisation chart: companies, seats, holders.",
+  "language": "English",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-organisation-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-organisation-ar.png",
+  "demo": true,
+  "shows": "Organisation chart: companies, seats, holders.",
+  "language": "Arabic",
+  "sees": "Project parties",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-site-weather",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-site-weather.png",
+  "demo": true,
+  "shows": "Site weather and the days that reached a limit.",
+  "language": "English",
+  "sees": "Site team",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ },
+ {
+  "id": "projects-site-weather-ar",
+  "product": "MubinFlow - Projects",
+  "file":
+  "docs/briefs/site-v3-client/screens/projects/projects-site-weather-ar.png",
+  "demo": true,
+  "shows": "Site weather and the days that reached a limit.",
+  "language": "Arabic",
+  "sees": "Site team",
+  "data": "Demo data, all invented",
+  "source": "project.management 3720eb49"
+ }
+]

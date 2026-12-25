@@ -6,7 +6,8 @@ Read when a hire needs an offer, a person asks for a rise, or the
 year-end bonus pool is set. Pay law (wage payment, gratuity,
 contracts, notice) is in [uae.md](../../uae.md) and the
 [hiring and exit steps](../../checklists/uae-hiring-and-exit-steps.md);
-this file covers design. Not legal or tax advice: the agency's
+this file covers design. Any pay or bonus spend needs the owner. Not
+legal or tax advice: the agency's
 adviser confirms contract and wage rules against the official UAE
 source of the day.
 

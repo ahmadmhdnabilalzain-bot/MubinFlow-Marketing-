@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 ## Trigger
 
 A campaign or a piece is to appear in more than one place, length,

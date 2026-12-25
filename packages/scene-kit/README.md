@@ -2,8 +2,8 @@
 
 Our own code for 3D scenes, run headless in Blender (`bpy`):
 
-- `src/render/`: scripted multi-view renders, camera paths, product
-  geometry from dimensions (unit BC-A).
+- `src/render/`: scripted multi-view renders and camera paths of
+  model files (unit BC-A).
 - `src/terrain/`: real terrain and places from open map data (BC-B).
 - `src/textures/`: AI textures and procedural models (BC-C).
 
@@ -30,7 +30,6 @@ is copied from them. See `docs/briefs/build-in-code.md`.
 - `makeShip`, `makeSkyline`, `makeArcade`, `makeProps`: seeded models
   (OBJ and MTL out). Same seed, same model.
 
-Proof run: `scripts/proof-textures.ts` (a few paid calls, capped).
 ## Terrain and places (BC-B)
 
 `src/terrain/` does the same job as BlenderGIS (domlysz/BlenderGIS):

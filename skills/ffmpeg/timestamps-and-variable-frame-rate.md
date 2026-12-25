@@ -40,7 +40,10 @@ ffprobe -v error -select_streams v:0 -count_frames \
 
 The probe prints 25/1, 25/1 and 250 frames: the `fps` filter filled
 the gap by repeating the previous frame, so duration and sync are
-kept [S2]. `-fps_mode` replaces the older `-vsync` and has the values
+kept [S2]. Repeated frames are not a way to reach the timeline rate:
+use this for a held or paused screen, and interpolate or refuse moving
+footage (frame-rate-conversion.md) [judgment]. `-fps_mode` replaces
+the older `-vsync` and has the values
 `passthrough`, `cfr`, `vfr` and `drop` [S1].
 
 Default: `fps=<target>` in the filter chain plus `-fps_mode cfr`.
@@ -118,9 +121,9 @@ loses half its vertical detail [S25][judgment]. Probe `field_order`;
 ## Decision rules
 
 - Rule: probe, convert to constant rate early, then everything else.
-- Default: constant 25 fps for UAE broadcast-style and social films
-  unless the client's spec says 30 or 24 [judgment].
-- Depart when: a phone clip at 29.97 joins 25 fps material: choose
+- Default: one constant rate per job: 24 cinematic, 30 to 60
+  otherwise [judgment].
+- Depart when: a phone clip at 29.97 joins other material: choose
   one rate for the job and convert once (frame-rate-conversion.md).
 - Trap: trusting the container duration. Count frames
   (`-count_frames`) and compare with duration times rate.

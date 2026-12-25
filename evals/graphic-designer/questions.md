@@ -14,7 +14,7 @@ and 3:1 contrast [S1]. File: `visual-language.md`
 How is a visual metaphor tested?
 
 Expected answer: State it as "X is shown as Y because Z"; show it for
-three seconds to someone outside the project; if they do not say
+three seconds to a blind model viewer; if it does not say
 something close, use the literal image. File: `visual-language.md`
 
 ### Q3
@@ -143,8 +143,8 @@ What are the three routes to an Arabic wordmark and the rule for
 choosing one?
 
 Expected answer: Typeset, customised, custom or calligraphic; take
-the lowest route that passes the 24 px test and move up only when a
-blind test of five people mistakes the mark for another brand. File:
+the lowest route that passes the 24 px test and move up only when the
+machine stranger test mistakes the mark for another brand. File:
 `arabic-lettering-systems.md`
 
 ### Q21

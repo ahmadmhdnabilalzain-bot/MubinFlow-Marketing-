@@ -67,6 +67,6 @@ one client's work for a week before all.
   for tone. Why not model grading everywhere: it drifts and costs.
 - Rubric grading by a model: fits tone and completeness once calibrated.
   Why not without calibration: it rewards length.
-- Person review: fits the 20-case calibration and new task types.
+- Second-agent review: fits the 20-case calibration and new task types.
 - Shadow run (new version beside old, only old is used): fits risky
   changes. Why not a straight switch: no safe comparison.

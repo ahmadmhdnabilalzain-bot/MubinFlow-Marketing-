@@ -1,0 +1,1830 @@
+{
+ "topic": "owner",
+ "part": 2,
+ "scope": [
+  "Every owner message in the saved chat (it begins 20 December)",
+  "and everything shared in it. Ledger entries themselves are",
+  "another session's part."
+ ],
+ "method": [
+  "ledger rows: entry, place, check grade (org/ledger-map), and",
+  "which services get it in their rules digest; places are", "file:line."
+ ],
+ "chats": ["20-21", "21-evening", "22", "23", "lead2-23"],
+ "messages": 319,
+ "items": [
+  {
+   "key": "limits",
+   "date": "2026-12-20",
+   "said": "the weekly limit was reached; apply both",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:9",
+    "docs/history/chat-2026-12-20-21.md:79"
+   ],
+   "ledger": [
+    "4up LEDGER.md:3514; check enforced; call lead only",
+    "4uq LEDGER.md:3529; check enforced; call lead only"
+   ],
+   "where": "brief rules in lean-rules.md"
+  },
+  {
+   "key": "pool-perfect",
+   "date": "2026-12-20",
+   "said": "I want the pool perfect",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:211",
+    "docs/history/chat-2026-12-20-21.md:268"
+   ],
+   "ledger": [
+    "4ur LEDGER.md:3541; check partial; call all six",
+    "4ut LEDGER.md:3559; check enforced; call all six"
+   ],
+   "where": "pool audit; pool door; cache checks"
+  },
+  {
+   "key": "no-api",
+   "date": "2026-12-20",
+   "said": "i dont wanna use the api. Only once we go live",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:253"],
+   "ledger": ["4us LEDGER.md:3554; check enforced; call lead only"]
+  },
+  {
+   "key": "clean-inject",
+   "date": "2026-12-20",
+   "said": "we inject things cleanly from now on",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:313"],
+   "ledger": ["4uv LEDGER.md:3579; check enforced; call all six"],
+   "where": "tools/pool.mjs ingest; org/pool-ingests.json"
+  },
+  {
+   "key": "pool-green",
+   "date": "2026-12-20",
+   "said": "tell me when the pool is green",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:423",
+    "docs/history/chat-2026-12-20-21.md:994"
+   ],
+   "ledger": ["4uy LEDGER.md:3617; check missing; call lead only"],
+   "where": "pool audit and exams"
+  },
+  {
+   "key": "handover-30",
+   "date": "2026-12-20",
+   "said": "update the handover every 30 minutes, with the chat",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:793",
+    "docs/history/chat-2026-12-20-21.md:12482",
+    "docs/history/chat-2026-12-22.md:3169",
+    "docs/history/chat-2026-12-23.md:470",
+    "docs/history/chat-2026-12-23.md:5733"
+   ],
+   "ledger": [
+    "4uw LEDGER.md:3594; check enforced; call lead only",
+    "4xy LEDGER.md:4254; check enforced; call lead only",
+    "4zr LEDGER.md:4705; check enforced; call lead only",
+    "5an LEDGER.md:4901; check enforced; call lead only"
+   ],
+   "where": "HANDOVER.md, docs/history, tools/chat-record.mjs"
+  },
+  {
+   "key": "more-sessions",
+   "date": "2026-12-20",
+   "said": "add more tasks on sub sessions",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:832",
+    "docs/history/chat-2026-12-20-21.md:6466",
+    "docs/history/chat-2026-12-20-21.md:7356",
+    "docs/history/chat-2026-12-21-evening.md:2839",
+    "docs/history/chat-2026-12-21-evening.md:3712",
+    "docs/history/chat-2026-12-22.md:406",
+    "docs/history/chat-2026-12-22.md:938",
+    "docs/history/chat-2026-12-22.md:1871",
+    "docs/history/chat-2026-12-22.md:1970",
+    "docs/history/chat-2026-12-20-21.md:726",
+    "docs/history/chat-2026-12-23.md:1296",
+    "docs/history/chat-2026-12-23.md:5379",
+    "docs/history/chat-2026-12-23.md:5455",
+    "docs/history/chat-lead2-2026-12-23.md:261"
+   ],
+   "ledger": [
+    "4ux LEDGER.md:3606; check enforced; call lead only",
+    "4uz LEDGER.md:3639; check enforced; call lead only",
+    "4vd LEDGER.md:3671; check enforced; call lead only",
+    "4ub LEDGER.md:3383; check n/a; call lead only"
+   ],
+   "where": "CLAUDE.md (up to 30)"
+  },
+  {
+   "key": "tidy-sessions",
+   "date": "2026-12-20",
+   "said": "confirm closed ones are archived, chase stalled ones",
+   "status": "unrecorded",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:3114",
+    "docs/history/chat-2026-12-21-evening.md:783",
+    "docs/history/chat-2026-12-22.md:954",
+    "docs/history/chat-2026-12-23.md:2524",
+    "docs/history/chat-2026-12-23.md:3312"
+   ],
+   "ledger": [],
+   "where": "practised by the lead",
+   "gap": "no rule says archive finished sessions"
+  },
+  {
+   "key": "director-first",
+   "date": "2026-12-20",
+   "said": "creative director gives 5 concepts, another applies",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:3197"],
+   "ledger": ["4vu LEDGER.md:3808; check partial; call all six"],
+   "where": "concept path; later replaced by the card path (4yg)"
+  },
+  {
+   "key": "order-of-work",
+   "date": "2026-12-20",
+   "said": "finish all gaps, then Fable",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:3252",
+    "docs/history/chat-2026-12-20-21.md:3295"
+   ],
+   "ledger": [
+    "4vv LEDGER.md:3819; check n/a; call lead only",
+    "4vw LEDGER.md:3826; check partial; call lead only"
+   ]
+  },
+  {
+   "key": "no-4k",
+   "date": "2026-12-21",
+   "said": "we dont do 4k at the moment",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:6075",
+    "docs/history/chat-2026-12-20-21.md:6308",
+    "docs/history/chat-2026-12-20-21.md:6344"
+   ],
+   "ledger": [
+    "4vz LEDGER.md:3861; check partial; call all six",
+    "4we LEDGER.md:3890; check enforced; call lead only",
+    "4wf LEDGER.md:3892; check enforced; call all six",
+    "5ay LEDGER.md:4979; check partial; call all six"
+   ],
+   "where": "1080p/720p; block is unit w-film-sizes"
+  },
+  {
+   "key": "arabic-weekly",
+   "date": "2026-12-21",
+   "said": "dont spend more time on arabic",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:6191"],
+   "ledger": [
+    "4wa LEDGER.md:3866; check enforced; call all six",
+    "4wb LEDGER.md:3873; check enforced; call all six"
+   ],
+   "where": "weekly upgrade"
+  },
+  {
+   "key": "talent-signup",
+   "date": "2026-12-21",
+   "said": "UGC sign up in the launch, no ordering",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:6241"],
+   "ledger": ["4wc LEDGER.md:3879; check enforced; call all six"],
+   "where": "app talent sign-up"
+  },
+  {
+   "key": "video-later",
+   "date": "2026-12-21",
+   "said": "trained characters, enlarging, relight: later",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:6617",
+    "docs/history/chat-2026-12-20-21.md:6672"
+   ],
+   "ledger": ["4wh LEDGER.md:3900; check enforced; call all six"],
+   "where": "open rows, after launch"
+  },
+  {
+   "key": "blender-tools",
+   "date": "2026-12-21",
+   "said": [
+    "install blender-skills; inspect all about blender; it is on", "RunPod"
+   ],
+   "status": "noted",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:6946",
+    "docs/history/chat-2026-12-20-21.md:7035",
+    "docs/history/chat-2026-12-20-21.md:7119",
+    "docs/history/chat-2026-12-20-21.md:7143"
+   ],
+   "ledger": [],
+   "where": "org/external-skills.json; docs/plan/blender-ecosystem*.md",
+   "gap": "no own ledger entry (falls under 4gu)"
+  },
+  {
+   "key": "other-services",
+   "date": "2026-12-21",
+   "said": "the same applies to other services",
+   "status": "noted",
+   "messages": ["docs/history/chat-2026-12-20-21.md:7778"],
+   "ledger": [],
+   "where": "lead's answer: every service runs the same way"
+  },
+  {
+   "key": "returning",
+   "date": "2026-12-21",
+   "said": "next month expectations higher; show what worked",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:8268",
+    "docs/history/chat-2026-12-20-21.md:8326"
+   ],
+   "ledger": [
+    "4wk LEDGER.md:3924; check enforced; call all six",
+    "4wl LEDGER.md:3937; check enforced; call lead only"
+   ],
+   "where": "client memory and result lessons units"
+  },
+  {
+   "key": "month-ahead",
+   "date": "2026-12-21",
+   "said": "whole month within 24 hours",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:8409",
+    "docs/history/chat-2026-12-20-21.md:8481"
+   ],
+   "ledger": [
+    "4wm LEDGER.md:3947; check enforced; call all six",
+    "4wn LEDGER.md:3961; check enforced; call all six",
+    "4xb LEDGER.md:4067; check enforced; call all six"
+   ],
+   "where": "social calendar unit"
+  },
+  {
+   "key": "capacity",
+   "date": "2026-12-21",
+   "said": "one client a day, maybe 2; upgrade later",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:8522",
+    "docs/history/chat-2026-12-20-21.md:8566"
+   ],
+   "ledger": ["4wo LEDGER.md:3969; check enforced; call all six"],
+   "where": "capacity check"
+  },
+  {
+   "key": "no-old-marks",
+   "date": "2026-12-21",
+   "said": "we wont go back for previous judgement",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:8778"],
+   "ledger": ["4wp LEDGER.md:3977; check enforced; call all six"]
+  },
+  {
+   "key": "social-test",
+   "date": "2026-12-21",
+   "said": "5000 package as a test, one by one",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:8810"],
+   "ledger": [
+    "4wr LEDGER.md:3990; check enforced; call all six",
+    "4yu LEDGER.md:4472; check enforced; call all six"
+   ],
+   "where": "social order flow"
+  },
+  {
+   "key": "zernio",
+   "date": "2026-12-21",
+   "said": "is zernio stronger than postiz? (and the connector command)",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:8840",
+    "docs/history/chat-2026-12-20-21.md:10334",
+    "docs/history/chat-2026-12-20-21.md:10426"
+   ],
+   "ledger": [
+    "4ws LEDGER.md:4005; check enforced; call all six",
+    "4xc LEDGER.md:4075; check partial; call all six"
+   ],
+   "where": "packages/connect-zernio; skills/zernio",
+   "gap": [
+    "Postiz not built in; the connector command does not work in the", "cloud"
+   ]
+  },
+  {
+   "key": "wording",
+   "date": "2026-12-21",
+   "said": "questions will never be worded exactly",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:8988"],
+   "ledger": ["4wt LEDGER.md:4012; check partial; call all six"],
+   "where": "retrieval test on reworded questions"
+  },
+  {
+   "key": "eighty",
+   "date": "2026-12-21",
+   "said": "why 80 character limit?",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:9600"],
+   "ledger": ["4wv LEDGER.md:4026; check enforced; call all six"],
+   "where": "tools/check-lines.mjs"
+  },
+  {
+   "key": "logo-scope",
+   "date": "2026-12-21",
+   "said": "exclude all four from the logo service",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:10059"],
+   "ledger": ["4wy LEDGER.md:4040; check enforced; call all six"],
+   "where": "logo service scope"
+  },
+  {
+   "key": "site-first",
+   "date": "2026-12-21",
+   "said": "finish the website upgrade first",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:10471"],
+   "ledger": ["4xd LEDGER.md:4082; check partial; call lead only"],
+   "where": "order mubinflow-ae-site"
+  },
+  {
+   "key": "instant",
+   "date": "2026-12-21",
+   "said": "no 2 days: build straight away, progress bar",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:10675"],
+   "ledger": ["4xm LEDGER.md:4140; check enforced; call all six"],
+   "where": "client app timeline"
+  },
+  {
+   "key": "you-choose",
+   "date": "2026-12-21",
+   "said": "pick what you see better, I am not an expert",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:11002"],
+   "ledger": ["4xq LEDGER.md:4181; check enforced; call lead only"]
+  },
+  {
+   "key": "set-up",
+   "date": "2026-12-21",
+   "said": "instance and database questions; done for supabase",
+   "status": "done",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:11334",
+    "docs/history/chat-2026-12-20-21.md:11347",
+    "docs/history/chat-2026-12-20-21.md:11381",
+    "docs/history/chat-2026-12-20-21.md:12199"
+   ],
+   "ledger": [
+    "4xv LEDGER.md:4236; check enforced; call lead only",
+    "4ww LEDGER.md:4028; check partial; call all six"
+   ]
+  },
+  {
+   "key": "concept-faults",
+   "date": "2026-12-21",
+   "said": "concepts ignored most products; reads as construction",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:11877",
+    "docs/history/chat-2026-12-20-21.md:12012"
+   ],
+   "ledger": [
+    "4xr LEDGER.md:4188; check enforced; call all six",
+    "4xs LEDGER.md:4199; check enforced; call all six",
+    "4xt LEDGER.md:4211; check enforced; call all six"
+   ],
+   "where": "concept gates (every brief item, sector read)"
+  },
+  {
+   "key": "no-cap",
+   "date": "2026-12-21",
+   "said": "remove the spending cap",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:12280",
+    "docs/history/chat-2026-12-21-evening.md:4526"
+   ],
+   "ledger": [
+    "4xx LEDGER.md:4245; check enforced; call all six",
+    "4ys LEDGER.md:4462; check enforced; call lead only",
+    "4zz LEDGER.md:4759; check enforced; call all six"
+   ],
+   "where": "cost logged, no stop"
+  },
+  {
+   "key": "keys",
+   "date": "2026-12-21",
+   "said": "give me a button to paste each key, make it easy",
+   "status": "unrecorded",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:191",
+    "docs/history/chat-2026-12-21-evening.md:285",
+    "docs/history/chat-2026-12-21-evening.md:353",
+    "docs/history/chat-2026-12-21-evening.md:409",
+    "docs/history/chat-2026-12-21-evening.md:442",
+    "docs/history/chat-2026-12-21-evening.md:488",
+    "docs/history/chat-2026-12-21-evening.md:510",
+    "docs/history/chat-2026-12-21-evening.md:563",
+    "docs/history/chat-2026-12-21-evening.md:638",
+    "docs/history/chat-2026-12-21-evening.md:665",
+    "docs/history/chat-2026-12-21-evening.md:1777"
+   ],
+   "ledger": [],
+   "where": "keys went in through one new session",
+   "gap": "wish for an easy way to give keys is in no rule or note"
+  },
+  {
+   "key": "stop-them",
+   "date": "2026-12-21",
+   "said": "run them if no clash; stop them",
+   "status": "done",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:833",
+    "docs/history/chat-2026-12-21-evening.md:876",
+    "docs/history/chat-2026-12-21-evening.md:889",
+    "docs/history/chat-2026-12-21-evening.md:914"
+   ],
+   "ledger": []
+  },
+  {
+   "key": "fable-fix",
+   "date": "2026-12-21",
+   "said": "run a Fable session to fix it",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:968",
+    "docs/history/chat-2026-12-21-evening.md:1252"
+   ],
+   "ledger": ["4xz LEDGER.md:4263; check enforced; call lead only"],
+   "where": "gates shown to agents before submit"
+  },
+  {
+   "key": "token-waste",
+   "date": "2026-12-21",
+   "said": "is a plugin or tool consuming many tokens?",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:1046",
+    "docs/history/chat-2026-12-21-evening.md:1092",
+    "docs/history/chat-2026-12-21-evening.md:1132",
+    "docs/history/chat-2026-12-21-evening.md:1169",
+    "docs/history/chat-2026-12-21-evening.md:1218"
+   ],
+   "ledger": ["4up LEDGER.md:3514; check enforced; call lead only"],
+   "where": "owner removed plugins"
+  },
+  {
+   "key": "live-only",
+   "date": "2026-12-21",
+   "said": "remove coming soon; all-in-one solution for business sectors",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:1505",
+    "docs/history/chat-2026-12-21-evening.md:1556"
+   ],
+   "ledger": [
+    "4ya LEDGER.md:4271; check enforced; call all six",
+    "4yb LEDGER.md:4282; check enforced; call all six"
+   ],
+   "where": "client brief v9 of the own site"
+  },
+  {
+   "key": "concept-time",
+   "date": "2026-12-21",
+   "said": "keep the repair loop, fix why slow; client has a whole day",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:1661",
+    "docs/history/chat-2026-12-21-evening.md:1789",
+    "docs/history/chat-2026-12-21-evening.md:1794"
+   ],
+   "ledger": ["4yc LEDGER.md:4306; check enforced; call all six"],
+   "where": "pick window in the app"
+  },
+  {
+   "key": "no-opus-fixes",
+   "date": "2026-12-21",
+   "said": "Fable diagnoses only; a cheaper session applies",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:1823",
+    "docs/history/chat-2026-12-21-evening.md:2381"
+   ],
+   "ledger": ["4yd LEDGER.md:4315; check enforced; call lead only"]
+  },
+  {
+   "key": "gemini-compare",
+   "date": "2026-12-21",
+   "said": "Gemini made these in one minute; ours is slow",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:2007",
+    "docs/history/chat-2026-12-21-evening.md:2065",
+    "docs/history/chat-2026-12-21-evening.md:2078",
+    "docs/history/chat-2026-12-21-evening.md:2145",
+    "docs/history/chat-2026-12-21-evening.md:2450",
+    "docs/history/chat-2026-12-21-evening.md:2498",
+    "docs/history/chat-2026-12-21-evening.md:2542",
+    "docs/history/chat-2026-12-21-evening.md:2548",
+    "docs/history/chat-2026-12-21-evening.md:2560"
+   ],
+   "ledger": [
+    "4ye LEDGER.md:4320; check enforced; call lead only",
+    "4yf LEDGER.md:4332; check enforced; call lead only",
+    "4yg LEDGER.md:4342; check enforced; call lead only"
+   ],
+   "where": "attachments/gemini-concepts; card path"
+  },
+  {
+   "key": "nano-preview",
+   "date": "2026-12-21",
+   "said": "nano banana step is a must for me",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:2649",
+    "docs/history/chat-2026-12-21-evening.md:2657",
+    "docs/history/chat-2026-12-21-evening.md:2665"
+   ],
+   "ledger": [
+    "4yg LEDGER.md:4342; check enforced; call lead only",
+    "4yh LEDGER.md:4355; check enforced; call all six"
+   ],
+   "where": "concept previews made by the picture model"
+  },
+  {
+   "key": "soft-limits",
+   "date": "2026-12-21",
+   "said": "limits that dont make sense should be removed",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:2786",
+    "docs/history/chat-2026-12-22.md:1764"
+   ],
+   "ledger": [
+    "4yi LEDGER.md:4364; check enforced; call all six",
+    "4za LEDGER.md:4532; check enforced; call all six"
+   ],
+   "where": "size limits warn, not stop"
+  },
+  {
+   "key": "new-brief",
+   "date": "2026-12-21",
+   "said": "make sure the new cards have the new brief",
+   "status": "done",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:2870"],
+   "ledger": []
+  },
+  {
+   "key": "rivals",
+   "date": "2026-12-21",
+   "said": "rivals are the biggest companies worldwide for that service",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:2885",
+    "docs/history/chat-2026-12-21-evening.md:2972",
+    "docs/history/chat-2026-12-21-evening.md:3051"
+   ],
+   "ledger": [
+    "4yj LEDGER.md:4375; check enforced; call all six",
+    "4yk LEDGER.md:4394; check partial; call all six"
+   ],
+   "where": "rival study; site studies"
+  },
+  {
+   "key": "sign-offs",
+   "date": "2026-12-21",
+   "said": "approved; 1 approved; allow all",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:3137",
+    "docs/history/chat-2026-12-21-evening.md:3187",
+    "docs/history/chat-2026-12-21-evening.md:3568",
+    "docs/history/chat-2026-12-21-evening.md:4168",
+    "docs/history/chat-2026-12-21-evening.md:4177"
+   ],
+   "ledger": [
+    "4yl LEDGER.md:4412; check enforced; call lead only",
+    "4ym LEDGER.md:4417; check enforced; call lead only",
+    "4yo LEDGER.md:4436; check enforced; call lead only",
+    "4yq LEDGER.md:4450; check enforced; call all six"
+   ],
+   "where": "recorded on the order"
+  },
+  {
+   "key": "picture-time",
+   "date": "2026-12-21",
+   "said": "a picture shouldnt take more than 1-2 minutes",
+   "status": "unrecorded",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:3429"],
+   "ledger": [],
+   "gap": [
+    "no entry and no time check; 4rp (2-3 minutes for concepts) is", "older"
+   ]
+  },
+  {
+   "key": "picture-each",
+   "date": "2026-12-21",
+   "said": "generate a picture for each concept",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:3392"],
+   "ledger": [
+    "4yg LEDGER.md:4342; check enforced; call lead only",
+    "4yh LEDGER.md:4355; check enforced; call all six"
+   ]
+  },
+  {
+   "key": "timeline",
+   "date": "2026-12-21",
+   "said": "every step shows in the client's profile",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:3458"],
+   "ledger": ["4yn LEDGER.md:4425; check enforced; call all six"],
+   "where": "client dashboard timeline"
+  },
+  {
+   "key": "full-flow",
+   "date": "2026-12-21",
+   "said": "speed it up; dont skip any step",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:3603",
+    "docs/history/chat-2026-12-21-evening.md:3616",
+    "docs/history/chat-2026-12-21-evening.md:3646",
+    "docs/history/chat-2026-12-21-evening.md:3674"
+   ],
+   "ledger": ["4xl LEDGER.md:4130; check enforced; call all six"]
+  },
+  {
+   "key": "own-app-shots",
+   "date": "2026-12-21",
+   "said": "take screenshots from my app repo; demo data",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:3727",
+    "docs/history/chat-2026-12-21-evening.md:3731",
+    "docs/history/chat-2026-12-21-evening.md:3735"
+   ],
+   "ledger": ["4km LEDGER.md:2158; check enforced; call lead only"],
+   "where": "real screens used on the site"
+  },
+  {
+   "key": "model-set",
+   "date": "2026-12-21",
+   "said": "model switched by command",
+   "status": "done",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:3759"],
+   "ledger": []
+  },
+  {
+   "key": "sonnet56",
+   "date": "2026-12-21",
+   "said": "use 5.6 for sessions and for the app's agents",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:4024",
+    "docs/history/chat-2026-12-21-evening.md:4224"
+   ],
+   "ledger": [
+    "4yp LEDGER.md:4445; check enforced; call lead only",
+    "4yr LEDGER.md:4456; check enforced; call lead only"
+   ],
+   "where": "agent files and code defaults"
+  },
+  {
+   "key": "no-budget",
+   "date": "2026-12-21",
+   "said": "client gave no budget? how is that?",
+   "status": "done",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:4461"],
+   "ledger": [],
+   "where": "site brief now says not given"
+  },
+  {
+   "key": "allow-tiring",
+   "date": "2026-12-21",
+   "said": "remove the scaffolder skill; too many asks",
+   "status": "done",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:4711"],
+   "ledger": [],
+   "where": "a session tool, not the repo"
+  },
+  {
+   "key": "keep-check",
+   "date": "2026-12-21",
+   "said": "keep the check",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:4773"],
+   "ledger": ["4yt LEDGER.md:4467; check enforced; call all six"],
+   "where": "done check needs a model-call trace"
+  },
+  {
+   "key": "social-four",
+   "date": "2026-12-22",
+   "said": "test social too: static, film, motion, carousel; awareness",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:424",
+    "docs/history/chat-2026-12-22.md:429",
+    "docs/history/chat-2026-12-22.md:440",
+    "docs/history/chat-2026-12-22.md:444"
+   ],
+   "ledger": ["4yu LEDGER.md:4472; check enforced; call all six"],
+   "where": "social order (later three pieces, 4yy)"
+  },
+  {
+   "key": "yes-both",
+   "date": "2026-12-22",
+   "said": "yes to both; add all socials links",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:591",
+    "docs/history/chat-2026-12-22.md:892"
+   ],
+   "ledger": [
+    "4yv LEDGER.md:4486; check enforced; call all six",
+    "4yw LEDGER.md:4494; check enforced; call all six"
+   ],
+   "where": "footer of own site"
+  },
+  {
+   "key": "overnight",
+   "date": "2026-12-22",
+   "said": "keep building while I sleep",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:906",
+    "docs/history/chat-2026-12-22.md:3160"
+   ],
+   "ledger": ["4gy LEDGER.md:1527; check n/a; call lead only"]
+  },
+  {
+   "key": "not-text",
+   "date": "2026-12-22",
+   "said": "tell me the website is done, not send me text",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:1204",
+    "docs/history/chat-2026-12-22.md:1247",
+    "docs/history/chat-2026-12-22.md:1265"
+   ],
+   "ledger": ["4yx LEDGER.md:4500; check enforced; call all six"],
+   "where": "no document waits for him on own site"
+  },
+  {
+   "key": "products-apart",
+   "date": "2026-12-22",
+   "said": "dont mix the 2 products",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:1539",
+    "docs/history/chat-2026-12-22.md:1553",
+    "docs/history/chat-2026-12-22.md:1558",
+    "docs/history/chat-2026-12-22.md:1573"
+   ],
+   "ledger": ["4yy LEDGER.md:4512; check enforced; call all six"],
+   "where": "one set per product"
+  },
+  {
+   "key": "english",
+   "date": "2026-12-22",
+   "said": "90% of media content is English",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:1584"],
+   "ledger": ["4yz LEDGER.md:4523; check enforced; call all six"],
+   "where": "social pieces"
+  },
+  {
+   "key": "cover-keys",
+   "date": "2026-12-22",
+   "said": "why the keys? create a scenario, not screenshots",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:1984",
+    "docs/history/chat-2026-12-22.md:1990",
+    "docs/history/chat-2026-12-22.md:2025"
+   ],
+   "ledger": ["4zb LEDGER.md:4541; check enforced; call all six"],
+   "where": "idea rules for social pieces"
+  },
+  {
+   "key": "remove-see",
+   "date": "2026-12-22",
+   "said": "remove the word see",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:2166"],
+   "ledger": ["4zc LEDGER.md:4558; check enforced; call all six"],
+   "where": "headline of own site"
+  },
+  {
+   "key": "buyer",
+   "date": "2026-12-22",
+   "said": "it is silly; who buys it, why different",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:2376",
+    "docs/history/chat-2026-12-22.md:2465"
+   ],
+   "ledger": [
+    "4zd LEDGER.md:4564; check enforced; call all six",
+    "4ze LEDGER.md:4583; check enforced; call all six"
+   ],
+   "where": "writer asks and researches the buyer"
+  },
+  {
+   "key": "brand",
+   "date": "2026-12-22",
+   "said": [
+    "whole solutions per sector, sold like Odoo; marketing is used",
+    "directly"
+   ],
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:2481",
+    "docs/history/chat-2026-12-22.md:2498"
+   ],
+   "ledger": [
+    "4zf LEDGER.md:4598; check enforced; call all six",
+    "4zg LEDGER.md:4612; check enforced; call all six"
+   ],
+   "where": "positioning and product facts"
+  },
+  {
+   "key": "comments-learn",
+   "date": "2026-12-22",
+   "said": "structure the flow from my comments",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:2508"],
+   "ledger": ["4zh LEDGER.md:4626; check enforced; call all six"],
+   "where": "comment mends, standing wish, lesson"
+  },
+  {
+   "key": "fake-people",
+   "date": "2026-12-22",
+   "said": "why do the people look fake? is there a prompting section?",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:2753",
+    "docs/history/chat-2026-12-22.md:2774",
+    "docs/history/chat-2026-12-22.md:2795"
+   ],
+   "ledger": ["4zi LEDGER.md:4635; check enforced; call all six"],
+   "where": "photography guides handed to the prompt writer"
+  },
+  {
+   "key": "muse-default",
+   "date": "2026-12-22",
+   "said": "Muse2 is our default video; there is a method",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:2955"],
+   "ledger": ["4zk LEDGER.md:4648; check enforced; call all six"],
+   "where": "cast, views, keep, then scenes"
+  },
+  {
+   "key": "skin",
+   "date": "2026-12-22",
+   "said": "it is the skin; use the pool, dont improvise",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:2969"],
+   "ledger": ["4zl LEDGER.md:4658; check enforced; call all six"],
+   "where": "guide handed over by code"
+  },
+  {
+   "key": "models",
+   "date": "2026-12-22",
+   "said": "Flux and Muse too; videos Muse 2 and Happy 1",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:2982"],
+   "ledger": [
+    "4zm LEDGER.md:4667; check enforced; call all six",
+    "4zn LEDGER.md:4677; check enforced; call all six"
+   ],
+   "where": "knowledge triggered by the action"
+  },
+  {
+   "key": "missing-guide",
+   "date": "2026-12-22",
+   "said": "dont stop work if no guide: find and fill",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:3138"],
+   "ledger": ["4zo LEDGER.md:4685; check enforced; call all six"],
+   "where": "gap recorded and put into the pool"
+  },
+  {
+   "key": "pdf-skipped",
+   "date": "2026-12-22",
+   "said": "my PDF was skipped; it belongs in my client profile",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:3150",
+    "docs/history/chat-2026-12-22.md:3164"
+   ],
+   "ledger": [
+    "4zp LEDGER.md:4692; check enforced; call all six",
+    "4zq LEDGER.md:4699; check enforced; call all six"
+   ],
+   "where": "one client profile read by every service"
+  },
+  {
+   "key": "handover-zip",
+   "date": "2026-12-23",
+   "said": "you are the lead, carry on",
+   "status": "done",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:9"],
+   "ledger": [],
+   "where": "handover file read; private copy not committed"
+  },
+  {
+   "key": "audit-repo",
+   "date": "2026-12-23",
+   "said": "audit line by line, then fix; finish today; audit first",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:9", "docs/history/chat-2026-12-23.md:30",
+    "docs/history/chat-2026-12-23.md:49",
+    "docs/history/chat-2026-12-23.md:412",
+    "docs/history/chat-2026-12-23.md:541",
+    "docs/history/chat-2026-12-23.md:934",
+    "docs/history/chat-2026-12-23.md:1118",
+    "docs/history/chat-2026-12-23.md:1122",
+    "docs/history/chat-2026-12-23.md:1139",
+    "docs/history/chat-2026-12-23.md:2575"
+   ],
+   "ledger": [
+    "5aa LEDGER.md:4764; check partial; call all six",
+    "5ab LEDGER.md:4770; check partial; call all six"
+   ],
+   "where": "tools/audit-read.mjs; audit plan"
+  },
+  {
+   "key": "rejected-work",
+   "date": "2026-12-23",
+   "said": "rejected; agent not following the pool",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:58", "docs/history/chat-2026-12-23.md:68",
+    "docs/history/chat-2026-12-23.md:137"
+   ],
+   "ledger": [
+    "4zs LEDGER.md:4711; check partial; call all six",
+    "4zt LEDGER.md:4716; check partial; call all six",
+    "4zu LEDGER.md:4724; check partial; call all six"
+   ],
+   "where": "pool-guide check on every push"
+  },
+  {
+   "key": "dates",
+   "date": "2026-12-23",
+   "said": "adjust date; stop worrying about dates",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:152",
+    "docs/history/chat-2026-12-23.md:2691"
+   ],
+   "ledger": [
+    "4zv LEDGER.md:4730; check enforced; call all six",
+    "5ae LEDGER.md:4793; check enforced; call all six"
+   ]
+  },
+  {
+   "key": "founder",
+   "date": "2026-12-23",
+   "said": "founder details, company licence and about page",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:317",
+    "docs/history/chat-2026-12-23.md:321",
+    "docs/history/chat-2026-12-23.md:368"
+   ],
+   "ledger": ["4zw LEDGER.md:4734; check partial; call all six"],
+   "where": "site about page; licence kept private"
+  },
+  {
+   "key": "every-step",
+   "date": "2026-12-23",
+   "said": "confirm no step skipped the pool",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-23.md:392"],
+   "ledger": ["4zx LEDGER.md:4744; check partial; call all six"],
+   "where": "replay proof (answer then was: not confirmed)"
+  },
+  {
+   "key": "fast",
+   "date": "2026-12-23",
+   "said": "enable fast mode",
+   "status": "unrecorded",
+   "messages": ["docs/history/chat-2026-12-23.md:421"],
+   "ledger": [],
+   "where": "his own switch (/fast) for the lead's replies; workers never",
+   "gap": "CLAUDE.md says never the fast mode; no entry records this ask"
+  },
+  {
+   "key": "public",
+   "date": "2026-12-23",
+   "said": "leave it public",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-23.md:612"],
+   "ledger": ["4zy LEDGER.md:4754; check enforced; call lead only"],
+   "where": "private-detail check"
+  },
+  {
+   "key": "pool-enough",
+   "date": "2026-12-23",
+   "said": "does the pool cover all, better than the best agencies?",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:1418",
+    "docs/history/chat-2026-12-23.md:2586",
+    "docs/history/chat-2026-12-23.md:3532",
+    "docs/history/chat-2026-12-23.md:3585"
+   ],
+   "ledger": [
+    "5ak LEDGER.md:4865; check partial; call all six",
+    "4tz LEDGER.md:3374; check enforced; call all six"
+   ],
+   "where": "docs/briefs/w-agency-parity.md (not started)"
+  },
+  {
+   "key": "app-look",
+   "date": "2026-12-23",
+   "said": "option B is good",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-23.md:2461"],
+   "ledger": ["5ac LEDGER.md:4775; check partial; call all six"],
+   "where": "app look direction B; screens on hold"
+  },
+  {
+   "key": "cheap-art",
+   "date": "2026-12-23",
+   "said": "didnt I say all pictures are generated",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:2579",
+    "docs/history/chat-2026-12-23.md:2640",
+    "docs/history/chat-2026-12-23.md:2646"
+   ],
+   "ledger": ["5ad LEDGER.md:4782; check enforced; call lead only"],
+   "where": "drawn batch refused; review running"
+  },
+  {
+   "key": "sector-bar",
+   "date": "2026-12-23",
+   "said": "a list of 54 sites as the minimum per sector",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-23.md:2756"],
+   "ledger": [
+    "5af LEDGER.md:4801; check partial; call all six",
+    "5ao LEDGER.md:4909; check enforced; call all six"
+   ],
+   "where": "org/sector-bar.json (53)"
+  },
+  {
+   "key": "study",
+   "date": "2026-12-23",
+   "said": "browse like a human, study all, wins over the pool; strong GPU",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:2955",
+    "docs/history/chat-2026-12-23.md:2995",
+    "docs/history/chat-2026-12-23.md:3104",
+    "docs/history/chat-2026-12-23.md:3177",
+    "docs/history/chat-2026-12-23.md:3438",
+    "docs/history/chat-2026-12-23.md:3272",
+    "docs/history/chat-2026-12-23.md:3481",
+    "docs/history/chat-2026-12-23.md:4454",
+    "docs/history/chat-2026-12-23.md:4478",
+    "docs/history/chat-2026-12-23.md:4539",
+    "docs/history/chat-2026-12-23.md:4544",
+    "docs/history/chat-2026-12-23.md:4548",
+    "docs/history/chat-2026-12-23.md:4552",
+    "docs/history/chat-2026-12-23.md:5171",
+    "docs/history/chat-2026-12-23.md:5229",
+    "docs/history/chat-2026-12-23.md:5559",
+    "docs/history/chat-lead2-2026-12-23.md:378",
+    "docs/history/chat-lead2-2026-12-23.md:432",
+    "docs/history/chat-lead2-2026-12-23.md:1030",
+    "docs/history/chat-lead2-2026-12-23.md:1337"
+   ],
+   "ledger": [
+    "5ag LEDGER.md:4812; check partial; call all six",
+    "5ah LEDGER.md:4835; check partial; call all six",
+    "5aj LEDGER.md:4858; check partial; call all six",
+    "5am LEDGER.md:4889; check partial; call all six"
+   ],
+   "where": "53 studies accepted; joining them to agents is running",
+   "gap": "a stronger graphics card is only in the handover note"
+  },
+  {
+   "key": "frames",
+   "date": "2026-12-23",
+   "said": "30 to 60 frames; instagram limits; cinema 24",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:3206",
+    "docs/history/chat-2026-12-23.md:3215",
+    "docs/history/chat-2026-12-23.md:3219"
+   ],
+   "ledger": ["5ai LEDGER.md:4845; check partial; call all six"],
+   "where": "frame-rate unit"
+  },
+  {
+   "key": "gemini-web",
+   "date": "2026-12-23",
+   "said": "stop gemini for sites; dont pay that much",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-2026-12-23.md:4275",
+    "docs/history/chat-2026-12-23.md:4307",
+    "docs/history/chat-2026-12-23.md:4327",
+    "docs/history/chat-2026-12-23.md:4332",
+    "docs/history/chat-2026-12-23.md:4336",
+    "docs/history/chat-2026-12-23.md:4340",
+    "docs/history/chat-2026-12-23.md:4346"
+   ],
+   "ledger": ["5al LEDGER.md:4878; check partial; call lead only"],
+   "where": "tools/visit-shots.mjs"
+  },
+  {
+   "key": "passed54",
+   "date": "2026-12-23",
+   "said": "what do you 0 of 54 passed?",
+   "status": "done",
+   "messages": ["docs/history/chat-2026-12-23.md:4614"],
+   "ledger": []
+  },
+  {
+   "key": "drop-site",
+   "date": "2026-12-23",
+   "said": "drop it from the list",
+   "status": "ledger",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:181"],
+   "ledger": ["5ao LEDGER.md:4909; check enforced; call all six"],
+   "where": "org/sector-bar.json"
+  },
+  {
+   "key": "devices",
+   "date": "2026-12-23",
+   "said": "these sites open on my laptop with no graphics card",
+   "status": "noted",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:547",
+    "docs/history/chat-lead2-2026-12-23.md:600"
+   ],
+   "ledger": [],
+   "where": "docs/briefs/lead-notes.md: try the site on ordinary devices",
+   "gap": "promise is in lead notes only, not in the ledger or a check"
+  },
+  {
+   "key": "video-repos",
+   "date": "2026-12-23",
+   "said": "take only what is needed, commercial free, more tools",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:676",
+    "docs/history/chat-lead2-2026-12-23.md:778",
+    "docs/history/chat-lead2-2026-12-23.md:782",
+    "docs/history/chat-lead2-2026-12-23.md:792",
+    "docs/history/chat-lead2-2026-12-23.md:801"
+   ],
+   "ledger": ["5ap LEDGER.md:4914; check enforced; call lead only"],
+   "where": "branch w-three-video-sources, in review"
+  },
+  {
+   "key": "more-repos",
+   "date": "2026-12-23",
+   "said": "any of these useful? (37 links)",
+   "status": "noted",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:932"],
+   "ledger": [],
+   "where": "docs/briefs/lead-notes.md"
+  },
+  {
+   "key": "competitor",
+   "date": "2026-12-23",
+   "said": "a direct competitor; keep it in the record",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:1088",
+    "docs/history/chat-lead2-2026-12-23.md:1278",
+    "docs/history/chat-lead2-2026-12-23.md:1302",
+    "docs/history/chat-lead2-2026-12-23.md:1319",
+    "docs/history/chat-lead2-2026-12-23.md:1328"
+   ],
+   "ledger": ["5aq LEDGER.md:4923; check enforced; call lead only"],
+   "where": "chat record only",
+   "gap": "not filed with the rivals the studies and checks read"
+  },
+  {
+   "key": "films-bar",
+   "date": "2026-12-23",
+   "said": "sample films are the standard; no excuse",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:1373",
+    "docs/history/chat-lead2-2026-12-23.md:1383",
+    "docs/history/chat-lead2-2026-12-23.md:1396",
+    "docs/history/chat-lead2-2026-12-23.md:1402"
+   ],
+   "ledger": ["5ar LEDGER.md:4928; check partial; call all six"],
+   "where": "study of the films started"
+  },
+  {
+   "key": "flash-pool",
+   "date": "2026-12-23",
+   "said": "how will Flash's notes reach the pool; audit every aspect",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:1416",
+    "docs/history/chat-lead2-2026-12-23.md:1436",
+    "docs/history/chat-lead2-2026-12-23.md:1709",
+    "docs/history/chat-lead2-2026-12-23.md:1713"
+   ],
+   "ledger": ["5au LEDGER.md:4950; check partial; call all six"],
+   "gap": "lead's answer: notes do not reach the makers yet"
+  },
+  {
+   "key": "realism",
+   "date": "2026-12-23",
+   "said": "people so real that nobody knows; find the exact steps",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:1498",
+    "docs/history/chat-lead2-2026-12-23.md:1571",
+    "docs/history/chat-lead2-2026-12-23.md:1576",
+    "docs/history/chat-lead2-2026-12-23.md:1602",
+    "docs/history/chat-lead2-2026-12-23.md:1677",
+    "docs/history/chat-lead2-2026-12-23.md:1693"
+   ],
+   "ledger": [
+    "5as LEDGER.md:4937; check partial; call all six",
+    "5at LEDGER.md:4943; check partial; call all six"
+   ],
+   "where": "branch w-film-method, not merged"
+  },
+  {
+   "key": "two-models",
+   "date": "2026-12-23",
+   "said": "it is Happy Wan; in some videos Muse 2 was better",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:1840",
+    "docs/history/chat-lead2-2026-12-23.md:1869"
+   ],
+   "ledger": ["5av LEDGER.md:4956; check partial; call all six"],
+   "where": "branch w-film-method, not merged"
+  },
+  {
+   "key": "maker-guides",
+   "date": "2026-12-23",
+   "said": "confirm the pool holds every model's guide",
+   "status": "ledger",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:1879"],
+   "ledger": ["5aw LEDGER.md:4964; check partial; call all six"],
+   "where": "branch w-maker-guides (Happy Wan first)"
+  },
+  {
+   "key": "film-guide",
+   "date": "2026-12-23",
+   "said": "guides for films and motion graphics; shape per platform",
+   "status": "ledger",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:2009",
+    "docs/history/chat-lead2-2026-12-23.md:2182",
+    "docs/history/chat-lead2-2026-12-23.md:2186"
+   ],
+   "ledger": ["5ax LEDGER.md:4970; check partial; call all six"],
+   "where": "docs/briefs/attachments/owner-film-guide.md"
+  },
+  {
+   "key": "shorts-bar",
+   "date": "2026-12-22",
+   "said": "an AI video that looks real: the bar",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-22.md:2855"],
+   "ledger": ["4zj LEDGER.md:4642; check enforced; call all six"],
+   "where": "the judge compares against it"
+  },
+  {
+   "key": "meet-video",
+   "date": "2026-12-23",
+   "said": "a luxury film to compare with",
+   "status": "ledger",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:1591"],
+   "ledger": ["5as LEDGER.md:4937; check partial; call all six"]
+  },
+  {
+   "key": "samurai",
+   "date": "2026-12-23",
+   "said": "which face looks more realistic?",
+   "status": "ledger",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:1793"],
+   "ledger": ["5av LEDGER.md:4956; check partial; call all six"]
+  },
+  {
+   "key": "vat",
+   "date": "2026-12-20",
+   "said": "you found the trade licence? we have no VAT",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:2466"],
+   "ledger": [
+    "4vk LEDGER.md:3741; check enforced; call all six",
+    "4vl LEDGER.md:3748; check enforced; call all six"
+   ],
+   "where": "invoice issuer; documents kept private"
+  },
+  {
+   "key": "portal",
+   "date": "2026-12-20",
+   "said": "the portal covers it",
+   "status": "ledger",
+   "messages": ["docs/history/chat-2026-12-20-21.md:2589"],
+   "ledger": ["4vm LEDGER.md:3759; check enforced; call lead only"]
+  },
+  {
+   "key": "fal",
+   "date": "2026-12-20",
+   "said": "I can give the fal key; what is it used for; plan upgraded",
+   "status": "done",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:448",
+    "docs/history/chat-2026-12-20-21.md:482",
+    "docs/history/chat-2026-12-20-21.md:535",
+    "docs/history/chat-2026-12-20-21.md:882"
+   ],
+   "ledger": []
+  },
+  {
+   "key": "skills-film",
+   "date": "2026-12-21",
+   "said": "skills for facial expression and fights",
+   "status": "noted",
+   "messages": ["docs/history/chat-2026-12-20-21.md:9033"],
+   "ledger": [],
+   "where": "skills/video-editing/performance-faces.md"
+  },
+  {
+   "key": "guide-links",
+   "date": "2026-12-21",
+   "said": "links to Nano Banana 3 guides",
+   "status": "noted",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:9138",
+    "docs/history/chat-2026-12-20-21.md:9182"
+   ],
+   "ledger": [],
+   "where": "sources of the picture and web packs",
+   "gap": "two of the links are in no source list"
+  },
+  {
+   "key": "skilldb",
+   "date": "2026-12-21",
+   "said": "a video production skill collection",
+   "status": "unrecorded",
+   "messages": ["docs/history/chat-2026-12-20-21.md:9326"],
+   "ledger": [],
+   "gap": "no coverage table or note of it was found"
+  },
+  {
+   "key": "threed",
+   "date": "2026-12-21",
+   "said": "why not use runpod for 3d; we need pictures; i have a runpod key",
+   "status": "done",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:11605",
+    "docs/history/chat-2026-12-20-21.md:11648",
+    "docs/history/chat-2026-12-20-21.md:11689"
+   ],
+   "ledger": [],
+   "where": "RunPod connected"
+  },
+  {
+   "key": "ten-repos",
+   "date": "2026-12-21",
+   "said": "ten projects, shared in case anything is useful for the app",
+   "status": "noted",
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:12378",
+    "docs/history/chat-2026-12-21-evening.md:707"
+   ],
+   "ledger": [],
+   "where": "docs/plan/repo-survey-2.md"
+  },
+  {
+   "key": "twelve-repos",
+   "date": "2026-12-22",
+   "said": "are any of these useful to us?",
+   "status": "noted",
+   "messages": ["docs/history/chat-2026-12-22.md:1448"],
+   "ledger": [],
+   "where": "docs/briefs/lead-notes.md",
+   "gap": "ideas kept as one line; per-project reasons only in chat"
+  },
+  {
+   "key": "ambition",
+   "date": "2026-12-21",
+   "said": "a text on setting ambition, pasted in",
+   "status": "unrecorded",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:3774"],
+   "ledger": [],
+   "gap": "not filed in any pack, brief or note"
+  }
+ ],
+ "shared": [
+  {
+   "what": "Cola skill install guide (Blender skills)",
+   "outcome": "used",
+   "where": "11 Blender skills taken in through ingest; installer not run",
+   "messages": ["docs/history/chat-2026-12-20-21.md:6946"]
+  },
+  {
+   "what": "Skills directory page, Blender video editing",
+   "outcome": "used",
+   "where": "part of the same set, skills/external/blender-video-editing",
+   "messages": ["docs/history/chat-2026-12-20-21.md:7119"]
+  },
+  {
+   "what": "Blender add-on store and themes pages (seen via replies)",
+   "outcome": "part",
+   "where": [
+    "add-ons surveyed, docs/plan/blender-ecosystem-addons.md; themes",
+    "left out: they only recolour the editor"
+   ],
+   "messages": []
+  },
+  {
+   "what": "Nano Banana guides: seven links and one on layered web design",
+   "outcome": "part",
+   "where": "6 of 8 are in the sources of the picture and web packs",
+   "gap": [
+    "the AI Studio developer guide and banana-3.co are in no source",
+    "list, with no reason on file"
+   ],
+   "messages": [
+    "docs/history/chat-2026-12-20-21.md:9138",
+    "docs/history/chat-2026-12-20-21.md:9182"
+   ]
+  },
+  {
+   "what": "SkillDB video production collection",
+   "outcome": "lost",
+   "where": "passed to a worker with a coverage table promised",
+   "gap": "no table, source line or note of it was found in the repo",
+   "messages": ["docs/history/chat-2026-12-20-21.md:9326"]
+  },
+  {
+   "what": [
+    "Ad script guide (16 page PDF) and seven web pages (seen via", "replies)"
+   ],
+   "outcome": "used",
+   "where": "ad-script-craft.md, tools/ad-script-check.mjs",
+   "messages": []
+  },
+  {
+   "what": "Cinematic short film skill (seen via replies)",
+   "outcome": "used",
+   "where": "skills/film-producer/sources.md",
+   "messages": []
+  },
+  {
+   "what": "Short film ideas article (seen via replies)",
+   "outcome": "used",
+   "where": "skills/film-producer/sources.md",
+   "messages": []
+  },
+  {
+   "what": "Short Film Toolkit (seen via replies)",
+   "outcome": "part",
+   "where": "four story points used; the rest is UK funding and careers",
+   "messages": []
+  },
+  {
+   "what": "Concat video editor (seen via replies)",
+   "outcome": "part",
+   "where": [
+    "not installed (licence, second engine); ideas built in our own", "code"
+   ],
+   "messages": []
+  },
+  {
+   "what": "Two 200-point website checklists (seen via replies)",
+   "outcome": "used",
+   "where": "attachments/web-200.md and web-200b.md (4xn)",
+   "messages": []
+  },
+  {
+   "what": "Zernio connector command",
+   "outcome": "left out",
+   "where": "does not work in a cloud session; the app calls Zernio itself",
+   "messages": ["docs/history/chat-2026-12-20-21.md:10334"]
+  },
+  {
+   "what": "Ten public projects for the app",
+   "outcome": "part",
+   "where": [
+    "docs/plan/repo-survey-2.md: taken, reference or refused, each",
+    "with its reason"
+   ],
+   "messages": ["docs/history/chat-2026-12-20-21.md:12378"]
+  },
+  {
+   "what": "Concept text and pictures from a plain Gemini chat",
+   "outcome": "used",
+   "where": "attachments/gemini-concepts-2026-12-21.md",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:2078",
+    "docs/history/chat-2026-12-21-evening.md:2145"
+   ]
+  },
+  {
+   "what": "Three ideas from ChatGPT (no text given)",
+   "outcome": "left out",
+   "where": "nothing to file",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:2450"]
+  },
+  {
+   "what": "His brief in his own words for the own site",
+   "outcome": "used",
+   "where": "client brief v9 (4yb)",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:1556"]
+  },
+  {
+   "what": "An ambition method text (pasted from a session skill)",
+   "outcome": "lost",
+   "where": "loaded into the lead's session only",
+   "gap": "not in the pool, a brief or a note",
+   "messages": ["docs/history/chat-2026-12-21-evening.md:3774"]
+  },
+  {
+   "what": "His own app repo and live demo for screenshots",
+   "outcome": "used",
+   "where": "real product screens on the own site",
+   "messages": [
+    "docs/history/chat-2026-12-21-evening.md:3727",
+    "docs/history/chat-2026-12-21-evening.md:3731"
+   ]
+  },
+  {
+   "what": "Insurance Brokers capabilities PDF",
+   "outcome": "used",
+   "where": "own site page and client profile; PDF not committed",
+   "messages": ["docs/history/chat-2026-12-22.md:3164"]
+  },
+  {
+   "what": "Company licence",
+   "outcome": "used",
+   "where": "invoice issuer and about page; kept out of the repo",
+   "messages": ["docs/history/chat-2026-12-23.md:368"]
+  },
+  {
+   "what": "Company about page address",
+   "outcome": "used",
+   "where": "founder line",
+   "messages": ["docs/history/chat-2026-12-23.md:368"]
+  },
+  {
+   "what": "Twelve social media projects",
+   "outcome": "part",
+   "where": "one already used; four skipped; seven kept as ideas only",
+   "gap": [
+    "per-project reasons stand only in the chat record; the ideas",
+    "(zoom on clicks, ad wear warning, stronger reel openings) are",
+    "one line in the lead notes, not built"
+   ],
+   "messages": ["docs/history/chat-2026-12-22.md:1448"]
+  },
+  {
+   "what": "An AI video short that looks real",
+   "outcome": "used",
+   "where": "the bar for people (4zj)",
+   "messages": ["docs/history/chat-2026-12-22.md:2855"]
+  },
+  {
+   "what": "Thirteen public video projects",
+   "outcome": "part",
+   "where": "three taken (in review, not merged); ten skipped (5ap)",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:676"]
+  },
+  {
+   "what": "Thirty seven public projects",
+   "outcome": "part",
+   "where": [
+    "six already used; design resource list queued; headroom trial at",
+    "launch; rest skipped"
+   ],
+   "gap": "the queued list is not yet taken in",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:932"]
+  },
+  {
+   "what": "A competitor's website",
+   "outcome": "part",
+   "where": "kept in the chat record with the lead's comparison (5aq)",
+   "gap": "not filed as a rival to study",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:1088"]
+  },
+  {
+   "what": "Folder of sample films (21)",
+   "outcome": "part",
+   "where": "the bar for films (5ar); study started",
+   "gap": [
+    "films stay outside the repo; lessons not yet in the makers'", "guides"
+   ],
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:1373",
+    "docs/history/chat-lead2-2026-12-23.md:1396"
+   ]
+  },
+  {
+   "what": "Luxury fashion film",
+   "outcome": "used",
+   "where": "set beside our pictures (5as)",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:1591"]
+  },
+  {
+   "what": "Muse 2 against Happy Wan sword fight",
+   "outcome": "used",
+   "where": "model chosen per shot (5av)",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:1793"]
+  },
+  {
+   "what": "Film and motion graphics guides",
+   "outcome": "used",
+   "where": "attachments/owner-film-guide.md; method being built",
+   "messages": [
+    "docs/history/chat-lead2-2026-12-23.md:2009",
+    "docs/history/chat-lead2-2026-12-23.md:2186"
+   ]
+  },
+  {
+   "what": "List of minimum-standard websites per sector",
+   "outcome": "used",
+   "where": "org/sector-bar.json; 53 studies; 1 dropped at his word",
+   "messages": ["docs/history/chat-2026-12-23.md:2756"]
+  },
+  {
+   "what": "Screenshots and pictures of faults",
+   "outcome": "used",
+   "where": "each led to a rule (4zb, 4zc, 5ad)",
+   "messages": [
+    "docs/history/chat-2026-12-22.md:1984",
+    "docs/history/chat-2026-12-22.md:2166",
+    "docs/history/chat-2026-12-23.md:2579"
+   ]
+  },
+  {
+   "what": "Handover file from the other account",
+   "outcome": "used",
+   "where": "read by the lead; not committed",
+   "messages": ["docs/history/chat-lead2-2026-12-23.md:9"]
+  }
+ ],
+ "meets": [
+  {
+   "topic": "4K",
+   "first": "no 4k at the moment (21 Dec, 4vz)",
+   "second": "his film guide asks 4K masters (23 Dec, 5ax)",
+   "holds": [
+    "1080p and 720p only: yea no 4k (23 Dec, 5ay). The 5ay words are",
+    "in the ledger, after the chat record ends"
+   ],
+   "needsOwner": false
+  },
+  {
+   "topic": "film shape",
+   "first": "guide: 21:9 (5ax)",
+   "second": "it depends on the platform (5ax)",
+   "holds": "the platform; 21:9 only for cinema style",
+   "needsOwner": false
+  },
+  {
+   "topic": "picture models",
+   "first": "for pictures its nano banana 3 (4ud)",
+   "second": "Muse 2 and Flux 3.1 as well (22 Dec, 4zm)",
+   "holds": "three models by kind",
+   "needsOwner": false
+  },
+  {
+   "topic": "concept pick window",
+   "first": "5 mins (4rn)",
+   "second": "they have a whole day (4yc)",
+   "holds": "a day, for websites",
+   "needsOwner": false
+  },
+  {
+   "topic": "sessions",
+   "first": "up to 20 (4uz)",
+   "second": "open 20, 30 (4vd)",
+   "holds": "up to 30",
+   "needsOwner": false
+  },
+  {
+   "topic": "dates",
+   "first": "everything will finish today (5aa)",
+   "second": "stop worrying about the date (5ae)",
+   "holds": "quality decides; no dates",
+   "needsOwner": false
+  },
+  {
+   "topic": "Google watching",
+   "first": "i dont wanna pay that much for google api (5al)",
+   "second": "is gemini flash now watching? (5au)",
+   "holds": [
+    "no Google for websites; Google Flash for films, one audit shown", "first"
+   ],
+   "needsOwner": false
+  },
+  {
+   "topic": "concept speed",
+   "first": "concepts in 2-3 minutes (4rp)",
+   "second": "a picture in 1-2 minutes (21 Dec 20:19)",
+   "holds": "the newer, for one picture",
+   "needsOwner": false,
+   "recommendation": "record it and time it"
+  },
+  {
+   "topic": "missing guide",
+   "first": "we cant stop the work if no referral (4zo)",
+   "second": [
+    "confirm the pool holds every model guide fully (5aw); the lead",
+    "ruled no paid shot on an incomplete model"
+   ],
+   "holds": [
+    "both, if scoped: the block is for films with a model not yet", "recorded"
+   ],
+   "needsOwner": true,
+   "recommendation": "keep the block until all guides are in, then 4zo only"
+  },
+  {
+   "topic": "written first",
+   "first": "he reads words and script before pictures (4zu, social)",
+   "second": "no document waits for me (4yx, own website)",
+   "holds": "each for its own service",
+   "needsOwner": false
+  },
+  {
+   "topic": "first day",
+   "first": "at least 72 hours from payment (4wm)",
+   "second": "72 hours we change it to 5 working days (4xb)",
+   "holds": "5 working days",
+   "needsOwner": false
+  },
+  {
+   "topic": "cost",
+   "first": "dont put limits on cost (4ys)",
+   "second": "i dont want my credits wasted (5au)",
+   "holds": [
+    "no cap stops work, and each paid watch must be worth it; one",
+    "film audit is shown before more are paid for"
+   ],
+   "needsOwner": true,
+   "recommendation": "say yes to the one audit"
+  },
+  {
+   "topic": "judging our site",
+   "first": "i wanna be the judge (4xe)",
+   "second": [
+    "allow all seat reviews of that order (4yq); senior review of the",
+    "social pieces (4yv)"
+   ],
+   "holds": "he judges; reviews only where he allowed them",
+   "needsOwner": false
+  }
+ ],
+ "noRuleInThem": [
+  "docs/history/chat-2026-12-20-21.md:2168",
+  "docs/history/chat-2026-12-20-21.md:5982",
+  "docs/history/chat-2026-12-20-21.md:6375",
+  "docs/history/chat-2026-12-20-21.md:6401",
+  "docs/history/chat-2026-12-20-21.md:8611",
+  "docs/history/chat-2026-12-20-21.md:11811",
+  "docs/history/chat-2026-12-20-21.md:12352",
+  "docs/history/chat-2026-12-20-21.md:12444",
+  "docs/history/chat-2026-12-20-21.md:12459",
+  "docs/history/chat-2026-12-21-evening.md:9",
+  "docs/history/chat-2026-12-21-evening.md:98",
+  "docs/history/chat-2026-12-21-evening.md:138",
+  "docs/history/chat-2026-12-21-evening.md:928",
+  "docs/history/chat-2026-12-21-evening.md:1305",
+  "docs/history/chat-2026-12-21-evening.md:1327",
+  "docs/history/chat-2026-12-21-evening.md:1424",
+  "docs/history/chat-2026-12-21-evening.md:1685",
+  "docs/history/chat-2026-12-21-evening.md:1694",
+  "docs/history/chat-2026-12-21-evening.md:1745",
+  "docs/history/chat-2026-12-21-evening.md:1891",
+  "docs/history/chat-2026-12-21-evening.md:1918",
+  "docs/history/chat-2026-12-21-evening.md:2803",
+  "docs/history/chat-2026-12-21-evening.md:3268",
+  "docs/history/chat-2026-12-21-evening.md:4920",
+  "docs/history/chat-2026-12-22.md:286", "docs/history/chat-2026-12-22.md:420",
+  "docs/history/chat-2026-12-22.md:1109",
+  "docs/history/chat-2026-12-22.md:1974",
+  "docs/history/chat-2026-12-22.md:2356"
+ ]
+}

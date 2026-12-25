@@ -9,6 +9,8 @@
 // text-to-speech/convert.md and /docs/cookbooks/text-to-speech/
 // request-stitching.md. If a part fails after others were made, the
 // failure carries what the made parts cost.
+import { emiratiVoiceFault }
+  from "../../../tools/lib/national-dress.mjs";
 import { refuse } from "./answer";
 import { joinAudio } from "./eleven-join";
 import { VOICE_MODELS } from "./eleven-models";
@@ -75,6 +77,9 @@ export async function speakLong(c: CallContext, a: LongArgs):
 Promise<LongSpeech | Failure> {
   const probe = checkSpeak({ ...a, text: "x" });
   if (probe) return probe;
+  // the whole text first: no part is paid for a text refused later on
+  const dialect = emiratiVoiceFault(a.text);
+  if (dialect) return refuse(`refused: ${dialect}`);
   const limit = Math.min(a.maxChars ?? Infinity,
     VOICE_MODELS[a.model]!.limit!);
   if (!(limit >= 20)) return refuse("a part holds at least 20 characters");

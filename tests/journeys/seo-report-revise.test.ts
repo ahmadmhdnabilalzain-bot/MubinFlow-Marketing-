@@ -113,7 +113,8 @@ async function fileOrder(w: World, t: Trail, site: string, month: number,
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
   const { client, order } = up as Required<typeof up>;
   const records = pgRecords(w.db, w.h.time.iso);
-  await startSearchOrder(records, client, order.id, site, true);
+  await startSearchOrder(records, client, order.id, site, true, undefined,
+    ["en", "ar"]);
   if (next) {
     // the chat is kept once for a client and service: a later order
     // has none, so it is filed with the steps the chat start records
@@ -134,7 +135,8 @@ async function fileOrder(w: World, t: Trail, site: string, month: number,
   if (!got.ok) throw new Error("no chat");
   await w.h.ports.store.replace(client, "intake-chat", { ...got.record,
     status: "handed-over", floor: { ...got.record.floor,
-      site: { value: site, at: w.h.time.iso() } } }, got.version);
+      site: { value: site, at: w.h.time.iso() },
+      language: { value: "both", at: w.h.time.iso() } } }, got.version);
   expect(await startSearchFromChat(ports, records, client))
     .toMatchObject({ started: true });
   t.did(`month-${month}-filed`);

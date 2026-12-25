@@ -1,6 +1,9 @@
 // A switch that squashes under the finger and springs past its mark on
 // release. It is a real switch (role, aria-checked, Space and Enter),
 // so the squash is only paint. Under reduced motion nothing scales.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import { COPY, type Lang } from "./copy";
 import { announce, confirmEvent, isReduced, type Control } from "./live";
 import { injectStyle } from "./style";
@@ -53,18 +56,18 @@ export function mountSquish(host: HTMLElement, o: SquishOpts): Control {
   const spring = (t0: number) => {
     const t = (performance.now() - t0) / 1000;
     paint(t);
-    if (t < 0.7) raf = requestAnimationFrame(() => spring(t0));
+    if (t < 0.7) raf = nextFrame(() => spring(t0));
     else paint(99);
   };
   b.addEventListener("pointerdown", () => {
-    pressed = true; cancelAnimationFrame(raf); paint(0);
+    pressed = true; stopFrame(raf); paint(0);
   });
   // Let go off the switch (no click follows): spring back, don't stay
   // squashed.
   const letGo = () => {
     if (reduced || !pressed) return;
     pressed = false;
-    cancelAnimationFrame(raf); spring(performance.now());
+    stopFrame(raf); spring(performance.now());
   };
   for (const t of ["pointercancel", "pointerleave"] as const)
     b.addEventListener(t, letGo);
@@ -72,12 +75,12 @@ export function mountSquish(host: HTMLElement, o: SquishOpts): Control {
     pressed = false; on = !on; place();
     announce(on ? copy.switchOn : copy.switchOff, doc);
     o.onChange?.(on); confirmEvent(b, "switch");
-    cancelAnimationFrame(raf); const t0 = performance.now();
+    stopFrame(raf); const t0 = performance.now();
     if (!reduced) spring(t0);
   });
   place();
   return {
     el: b, state: () => b.dataset["state"] ?? "off",
-    destroy() { cancelAnimationFrame(raf); b.remove(); },
+    destroy() { stopFrame(raf); b.remove(); },
   };
 }

@@ -90,6 +90,7 @@ export function marketingCategoryProblems(kind: string, ids: string[],
  * score on each aspect a reference shows (as pictures), and each
  * such reference needs one too. */
 export function marketingAspectCoverage(v: { kind: string;
+  arabic?: boolean | undefined;
   ours: Record<string, number | null>;
   aspects: Partial<Record<string, { ours: number | null;
     refs: Record<string, number | null> }>>;
@@ -98,7 +99,9 @@ export function marketingAspectCoverage(v: { kind: string;
   for (const a of marketingAspectsOf(v.kind)) {
     const shown = v.references.filter((r) =>
       evidence[r.id]?.aspects?.[a] === "pictures");
-    if (shown.length === 0) continue;
+    if (shown.length === 0 || (a === "arabic" && v.arabic === false)) {
+      continue;
+    }
     const point = MARKETING_ASPECT_POINT[a];
     if (point !== undefined) {
       if (v.ours[point] === null) out.push(`${a} (${point}) was not `

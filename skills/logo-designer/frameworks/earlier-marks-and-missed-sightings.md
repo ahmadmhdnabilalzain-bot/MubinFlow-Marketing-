@@ -36,7 +36,7 @@ the table.
 Tier the result:
 - Tier 1, tell the Creative Director today: shares the main element
   and the goods are the same or neighbouring, whatever the status.
-- Tier 2, show in the routes meeting: shares a part, or the main
+- Tier 2, show with the routes: shares a part, or the main
   element in another trade on the same street.
 - Tier 3, record only: different picture, other trade, elsewhere.
 
@@ -53,7 +53,7 @@ unlisted. None is "cleared" or "blocked"; the agent decides.
 
 A delivered mark is challenged and the record shows our sheet listed
 the other mark with a soft rating, or missed it.
-1. Within the day, the logo designer escalates to the Creative
+1. Within the day, the Brand Identity Designer escalates to the Creative
    Director (who passes it on) and informs the Account Manager: what
    the sheet listed, the rating in its words, the date, what the
    delivered mark and the other mark share.

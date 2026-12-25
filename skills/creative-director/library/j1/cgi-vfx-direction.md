@@ -26,8 +26,8 @@ this file holds direction.
 5. **Composite and grade.** Layers (passes) combined and graded to
    match footage. Done when the shot cuts into the film unnoticed.
 
-Every stage has a sign-off and a number of rounds in the quote (two is
-usual [judgment]); a change to an earlier signed stage is a new quote.
+Every stage has a sign-off and a number of rounds in the quote (social work:
+one free round); a change to an earlier signed stage is a new quote.
 
 ## What to specify
 
@@ -39,7 +39,7 @@ usual [judgment]); a change to an earlier signed stage is a new quote.
   Reference Platform, so files open the same everywhere [S7716].
   Name the year in the hand-in so the studio's tools and yours match.
 - **Passes.** Beauty, depth, object or cryptomatte IDs, shadows and
-  reflections as separate layers let the colourist change one element
+  reflections as separate layers let the grade change one element
   without a re-render [judgment].
 - **Camera match.** On a live-action plate, collect lens, height,
   tilt, a grey and a chrome ball and a set of measurements; the VFX
@@ -52,8 +52,9 @@ usual [judgment]); a change to an earlier signed stage is a new quote.
 
 ## Starting points
 
-- Product turntable, 10 seconds at 25 fps = 250 frames; at 6 minutes a
-  frame on one machine that is 25 machine-hours [judgment].
+- Product turntable, 10 seconds at 30 fps = 300 frames; at 6 minutes a
+  frame on one machine that is 30 machine-hours [judgment]. Films top
+  out at 1080p.
 - A product render passes when edges are clean, reflections show a
   believable environment, and logo and label type are sharp at
   100 per cent.
@@ -63,13 +64,15 @@ usual [judgment]); a change to an earlier signed stage is a new quote.
 ## Run here
 
 No render was made here; the sources were read, not run. Paid
-studios and render farms go to the managing-director agent.
+studios and render farms are the client's to hire; a new paid service of
+ours needs the owner.
 
 ## Trap
 
 Reviewing the final render for a look the client never signed. Fix the
-look at stage 2, and refuse later "can it feel richer" notes once the two rounds
-are used.
+look at stage 2, and refuse later "can it feel richer" notes once the counted
+rounds are used (one on a social piece, two on a website or logo);
+offer the way on: a new piece from the package or a new order.
 
 ## When to depart
 
@@ -80,7 +83,8 @@ frame.
 ## Choosing
 
 - **Full CG.** Fits impossible products, exploded views, repeated
-  variants; not a hand-held human moment. Nearest alternative: shoot.
+  variants; not a hand-held human moment. Nearest alternative: the
+  client's own footage.
 - **Live action plus VFX.** Fits real people in a place with one
   addition (a sign, a skyline, a creature); not a total world swap.
 - **Product CG on a real plate.** Fits packshot control with a real

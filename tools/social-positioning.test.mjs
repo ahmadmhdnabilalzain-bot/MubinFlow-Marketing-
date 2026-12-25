@@ -2,6 +2,8 @@
 // for it before a word is written; a campaign that lands no filed
 // difference, a drama or a boast goes back; a buyer reads the whole
 // piece before a picture is paid for.
+import { rankHits } from './lib/social-claims.mjs';
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -53,7 +55,9 @@ test('a boast or an app store claim goes back', () => {
     + 'App Store.' } };
   const got = claimFaults(w, { ...P, notYet: [l('Never say the customer '
     + 'app is on an app store')] });
-  assert.equal(got.length, 2);
+  // the app store is a thing on the record; "the only" is noted (5br)
+  assert.equal(got.length, 1);
+  assert.match(rankHits(w.caption.en).join(), /the only/i);
   assert.deepEqual(claimFaults({ caption: { en: 'One book.' } }, P), []);
 });
 
@@ -115,7 +119,8 @@ test('what the buyer found wrong reaches the writer before a picture',
     let reads = 0;
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p, r) => { why.push(...r); order.push('repair');
@@ -133,7 +138,8 @@ test('what the buyer found wrong reaches the writer before a picture',
   });
 
 test('the writer is told to start from the buyer', () => {
-  const g = guidesFor(['a carousel (kind carousel)'], {});
+  const g = guidesFor(['a carousel (kind carousel)'],
+    { languages: ['en'] });
   assert.match(g, /Start from the buyer/);
   assert.match(g, /positioning\.difference/);
   assert.match(g, /no emergencies, accidents/);
@@ -142,11 +148,11 @@ test('the writer is told to start from the buyer', () => {
 test('our order takes up a brief that changed, nothing by hand',
   async () => {
     const records = memoryRecords(), key = `${OWN.client}/${OWN.order}`;
-    await openOwnOrder(records);
+    await openOwnOrder(records, ['en']);
     const f = await records.get('social-facts', key);
     const { positioning: _p, ...old } = f.brief;
     await records.put('social-facts', key, { ...f, brief: old });
-    await openOwnOrder(records);
+    await openOwnOrder(records, ['en']);
     const { brief } = await records.get('social-facts', key);
     assert.deepEqual(missingPositioning(brief.positioning), []);
     assert.ok(brief.claimRules.some((x) => /app store/.test(x)));

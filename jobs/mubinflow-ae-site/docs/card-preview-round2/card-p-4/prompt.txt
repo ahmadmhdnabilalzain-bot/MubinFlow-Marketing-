@@ -1,0 +1,27 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: A long dark desk seen from directly above, crossed by low morning sun. Broker renewals lies nearest the light at the left, labelled MubinFlow - Insurance Brokers. The marketing order timeline lies at the centre, labelled MubinFlow - Marketing, with marketing results on a phone beside it. A building model on unrolled drawings stands at the right, labelled MubinFlow - Projects, its shadow reaching across the sheets. The headline sits in the open upper left, with Start Marketing and Book a demo under it.
+Look: Headline #F4F6F8 on #232B36, lead #AEB7C4 on #232B36, product labels #F4F6F8 on #10151C, main button #10151C on #F7C948. Hanken Grotesk in a confident medium weight. Smoked oak, matt paper and satin-coated screen prints, with long soft shadows and visible grain.
+Motion, shown as one still moment: Scroll moves the sun. Shadows swing across the desk while the light rests on each product in turn, and that screen rises to reading height as its hour arrives. By evening all three are lit together. It is one sequence rendered in advance and it follows the hand both ways.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "The whole working day, in one system"
+Lead: "From the first renewal to the last site record, MubinFlow runs the work of your sector: insurance broking, marketing, or building projects through to handover."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 4 are the real app screens (marketing-order-timeline, marketing-results, broker-renewals): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+=== round 2 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: A long dark desk seen from directly above, crossed by low morning sun. Broker renewals lies nearest the light at the left, labelled MubinFlow - Insurance Brokers. The marketing order timeline lies at the centre, labelled MubinFlow - Marketing, with marketing results on a phone beside it. A building model on unrolled drawings stands at the right, labelled MubinFlow - Projects, its shadow reaching across the sheets. The headline sits in the open upper left, with Start Marketing and Book a demo under it.
+Look: Headline #F4F6F8 on #232B36, lead #AEB7C4 on #232B36, product labels #F4F6F8 on #10151C, main button #10151C on #F7C948. Hanken Grotesk in a confident medium weight. Smoked oak, matt paper and satin-coated screen prints, with long soft shadows and visible grain.
+Motion, shown as one still moment: Scroll moves the sun. Shadows swing across the desk while the light rests on each product in turn, and that screen rises to reading height as its hour arrives. By evening all three are lit together. It is one sequence rendered in advance and it follows the hand both ways.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "The whole working day, in one system"
+Lead: "From the first renewal to the last site record, MubinFlow runs the work of your sector: insurance broking, marketing, or building projects through to handover."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 4 are the real app screens (marketing-order-timeline, marketing-results, broker-renewals): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+The last picture was wrong. Correct exactly these faults: Insurance Brokers screenshot: the description under 'Renewals' is garbled. It reads about as 'Foldiins ending in the next to the last site record, thave lapsed', and seems to have picked up words from the page's subline.; Insurance Brokers screenshot: the search field reads as 'Ask, search or um a command', and the green tab under the description is half-formed ('Renewcle desk').; Insurance Brokers screenshot: several small amounts, dates and record references are smeared or half-formed.; Phone screen: the small paragraph and footnote text under 'Reach' and below the chart is mostly unreadable, half-formed lettering.; Architectural drawings: the small annotations are garbled. The line under 'CONSTRUCTION PLAN' reads about as 'SEALE VLUS', and the title-block and dimension text is half-formed.; The 'MubinFlow - Marketing' label covers part of that screenshot's header, including the language switch..

@@ -2,7 +2,7 @@
 
 ## When to use it
 Use it on every piece, from the day the brief is taken to the day the
-preview goes out. The two rounds per piece is on the agency
+preview goes out. The free rounds per piece are on the agency
 (LEDGER 4gg): the owner's fixed price covers it and no sheet carries a line for
 it. The agency's margin is kept by not needing it. Each step below
 is a standard studio practice; none rests on a statistic. Run them in
@@ -18,7 +18,8 @@ this order, because each one is cheaper than the one after it.
    starts (the agency's standard stage gate). Done when the client
    answers yes or a correction, in writing. Silence is not a yes
    here: ask again once, then record the brief as assumed.
-2. **Approve the direction before making.** The creative director
+2. **Approve the direction before making** (not for a website: the
+   client sees pictures only, never a concept). The creative director
    writes the direction on one page: references, the look (palette,
    type, composition, light), the words on screen in each language,
    the voice. The client sees it and approves it before any
@@ -26,8 +27,8 @@ this order, because each one is cheaper than the one after it.
    production (mood boards, style frames, a script or storyboard).
    Done when the approval is recorded against the brief version.
 3. **Show the preview as agreed (4ry, 4rm, 4qr).** A social piece:
-   the preview link is emailed at once, the client has two
-   revision rounds (4qr), and 48 hours of silence approves it (4ry;
+   the preview link is emailed at once, the client has one
+   revision round (5ba), and 48 hours of silence approves it (4ry;
    never for a regulated client). A website: two revision rounds (4qr);
    silence never approves it (4rm), and
    seven days after the last round with no approval the client is
@@ -59,8 +60,9 @@ this order, because each one is cheaper than the one after it.
   step 2 is told why in one sentence (the first look costs less to
   correct on a page than in a made piece), and offered a
   one-day turnaround on the direction page, not a skip.
-- The two rounds are spent on a clear, workable note. A reshoot is never in it:
-  it is refused, or the client orders it afresh.
+- The free rounds are spent on a clear, workable note. A remake from
+  new material is never in them: it is refused, or the client orders it
+  afresh.
 - Never promise "no revision". Promise the steps.
 
 ## Failure modes

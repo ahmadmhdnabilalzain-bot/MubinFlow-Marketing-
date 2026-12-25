@@ -5,6 +5,9 @@ licence, the two skills with their reference files, the generator
 script as text, the prompt data). No script was run, no package
 installed, no key used.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## What it is
 
 A list of about 150 Seedance 2.5 prompts (the data file holds 1,147

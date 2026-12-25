@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pickedIdOf } from './concept-set.mjs';
 import { SCREENS, briefFixture, copyFixture } from './site-build-fixture.mjs';
+import { byLanguage } from './site-page-text.mjs';
+import { ownSite } from './own-site.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -27,12 +29,15 @@ const oneAi = (text) => text.replace('named in AI answers',
   'named in search answers');
 
 function distinct({ body }) {
-  return { body: { ...body, pages: body.pages.map((page) => {
+  const filed = byLanguage('website-copy', body);
+  return { body: { ...filed, pages: filed.pages.map((page) => {
     const name = page.path.replace(/\W+/g, ' ').trim() || 'home';
-    const seo = Object.fromEntries(Object.entries(page.seo)
-      .map(([k, v]) => [k, `${v} (${name})`]));
-    return { ...page, seo, english: named(oneAi(page.english), name),
-      arabic: named(page.arabic, name) };
+    const tag = (v) => `${v} (${name})`;
+    const text = Object.fromEntries(Object.entries(page.text)
+      .map(([code, t]) => [code, { seoTitle: tag(t.seoTitle),
+        seoDescription: tag(t.seoDescription), body: named(code === 'en'
+          ? oneAi(t.body) : t.body, name) }]));
+    return { ...page, text };
   }) } };
 }
 
@@ -54,8 +59,8 @@ const SOCIAL = [
 ].map(([platform, url]) => ({ platform, url }));
 
 /** { file, order, deps } for the build maker. */
-export function standInOrder(dir, job = path.join(ROOT,
-  'jobs/mubinflow-ae-site'), { samples } = {}) {
+export function standInOrder(dir, job = path.join(ROOT, ownSite()),
+  { samples } = {}) {
   fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
   const write = (name, v) => {
     const f = path.join(dir, 'docs', name);

@@ -6,9 +6,10 @@ measured proof per skill) and 4eo (websites only for web work). The
 same shape and the same meaning of `built` as `skill-matrix-web.md`
 and `skill-matrix-logo.md`.
 
-Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
-docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
-tests, all passing), then the package tests the rows name, and each pass line
+Re-marked in round 49 (2026-12-11, audit of every row against its proof;
+the audit file is not in the repository). The engine
+suite was run (129 files, 2,568 tests, all passing), then the package tests
+the rows name, and each pass line
 was read against the test names. A clause that no test or run shows keeps a row
 at partly built. A step that waited on a person has no machine replacement yet
 (LEDGER 4er); where a row names one, it is a gap, not a pass. Rows PP14 to PP17
@@ -364,7 +365,7 @@ Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
 
 ### PP15. Ads on TikTok, LinkedIn and Snapchat
 
-- Mastery: builds, reads and checks paid campaigns on the platforms where Gulf
+- Mastery: builds, reads and checks paid campaigns on the platforms where UAE
   B2B and youth buyers are.
 - Proof task: read and plan a fixture campaign on each platform and join its
   spend to the plan.

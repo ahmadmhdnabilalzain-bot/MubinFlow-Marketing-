@@ -3,7 +3,7 @@ name: design-foundations
 description: >-
   Shared knowledge pack on the craft every designer and front-end
   builder needs, held once: type scales, measure, leading, Arabic and
-  Latin pairing, a catalogue of 100-plus free fonts for commercial use
+  Latin pairing, a catalogue of 97 free fonts for commercial use
   with licences read from source, spacing, grids, breakpoints and
   right-to-left mirroring, phone-first layout (thumb zones, targets,
   safe areas, forms), interface craft (buttons, forms, navigation,
@@ -17,8 +17,9 @@ description: >-
 
 ## What this pack is for
 
-Used by the web developer, graphic designer, creative director, logo
-designer, business-kit designer and CRO specialist. One shelf for the
+Used by the web developer, graphic designer, creative director, Brand
+Identity Designer (logo and business kit) and Conversion Specialist. One shelf
+for the
 rules every screen and sheet obeys, so no pack repeats them. Every rule
 has numbers where numbers exist; a number with a tag was read on a page
 named in `sources.md`, a number marked judgment is the pack's own call,
@@ -30,12 +31,13 @@ clean console. UAE only: Arabic and English, right-to-left, the dirham.
 1. Start from the scales: type 12 to 72 px list, space on a 4 px base
    ([type scales](type/type-scales.md), [spacing](
    space/spacing-scale.md)).
-2. Body is 16 px or more on a phone, at 60 to 75 characters a line,
-   with Arabic leading 0.2 taller and tracking 0 ([measure](
+2. Body is 16 px or more on a phone; lines hold 60 to 75 characters
+   (Arabic 40 to 70), Arabic leading 1.6 to 1.8, tracking 0 ([measure](
    type/measure-leading-tracking.md)).
-3. Choose fonts only from the catalogue, whose licences were read; record
-   the licence line in the job notes ([licences](
-   fonts/licences-in-practice.md)).
+3. Own work and websites use Inter, Inter Display and IBM Plex Sans
+   Arabic unless the client has a brand font. Choose others only from the
+   catalogue, whose licences were read; record the licence line in the job
+   notes ([licences](fonts/licences-in-practice.md)).
 4. Pair Arabic and Latin by alef-to-cap size match and restrict each face
    to its script ([pairing](type/arabic-latin-pairing.md)).
 5. Design the phone first: 44 px targets, the lower third for actions,

@@ -34,8 +34,8 @@ named only) and the ppc-specialist `disapproval` playbook.
 
 1. Contain (same hour). Stop other spend that depends on the
    account; check the client's other accounts for the same cause;
-   change shared passwords if access is in doubt. Done when the
-   exposure is stated in AED per day.
+   tell the client to secure their own sign-in if access is in doubt. Done
+   when the exposure is stated in AED per day.
 2. Classify from the notice: policy (which policy), billing,
    security, verification. The route differs. Done when one class is
    named and the notice text is filed.
@@ -50,13 +50,14 @@ named only) and the ppc-specialist `disapproval` playbook.
 5. Appeal once, well: the account, the policy named, what happened,
    what changed, what stops it recurring; plain, true, short.
    Never argue the policy; never ask staff for exceptions
-   by other routes. Done when the text is read by a second person
+   by other routes. Done when a second agent has read the text
    against the evidence.
 6. Wait without rebuilding elsewhere. Do not open a new account to
    keep spending [S9010]. Run the client's demand through channels
    that are unaffected, with the owner told the cost.
-7. After return: rebuild campaigns in order of value; ask the client
-   whether the cause came from the agency or from the client's page.
+7. After return: rebuild campaigns in order of value; read our change
+   log and page captures to say whether the cause was on our side or the
+   client's page.
    Done when the first week is spend-capped at half the old level.
 8. Prevention: fill the list in [billing](billing.md) (roles, two
    admins, cards); a pre-launch policy read per
@@ -67,9 +68,9 @@ named only) and the ppc-specialist `disapproval` playbook.
 - Policy suspension, true violation, fixable: fix then appeal once.
   Does not fit: appeal without a change; the same text fails again.
 - Policy suspension, a mistake in the platform's reading: appeal with
-  the proof of the page as it was. Near alternative: a platform rep
-  escalation; use only for large accounts, and the written appeal
-  stays the record.
+  the proof of the page as it was. Near alternative: a written note to
+  the platform representative, only for large accounts; the written
+  appeal stays the record.
 - Billing suspension: pay or verify first; the appeal comes after.
   Does not fit: a policy-style explanation.
 - Hijacked access: the platform's security form first, then rotate

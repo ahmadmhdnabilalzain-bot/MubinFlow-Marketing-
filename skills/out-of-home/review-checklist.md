@@ -14,8 +14,9 @@ Each item passes or fails on evidence.
 - [ ] A static fallback frame exists for failed playback [judgment].
 
 ## Glance
-- [ ] Seven words or fewer, or the reason is written [S16].
-- [ ] One idea; brevity test passed by two people [S17].
+- [ ] Headline of seven words at most [S16].
+- [ ] One idea; brevity test passed by two automated readers
+      [S17][judgment].
 - [ ] Type height meets the table for the sight distance [S13][S17].
 - [ ] Brand visible in the first 2 seconds.
 - [ ] No URL or small print the viewer must read at speed.
@@ -30,12 +31,14 @@ Each item passes or fails on evidence.
 ## Language
 - [ ] Arabic and English each on their own line.
 - [ ] Arabic as strong as English at distance (distance test run).
-- [ ] Arabic checked by the Arabic editor; numerals consistent.
+- [ ] Arabic passed the Arabic gate and the Arabic editor; numerals
+      consistent.
 - [ ] Phone and URL runs read correctly in the right-to-left line
       [S24].
 
 ## Approval
 - [ ] Category flagged and compliance notes attached.
+- [ ] No generated person in Emirati national dress.
 - [ ] Authority letters held, with expiry dates [S29].
 - [ ] Owner approval in writing; version named.
 - [ ] Dubai content guidelines read for a Dubai site [S1].

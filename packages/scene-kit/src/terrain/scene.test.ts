@@ -52,7 +52,7 @@ describe("buildPlace", () => {
       expect(b.base).toBeGreaterThanOrEqual(scene.grid.min - 1);
       expect(b.base).toBeLessThanOrEqual(scene.grid.max + 1);
     }
-    expect(scene.flight.frames).toBe(8 * 24);
+    expect(scene.flight.frames).toBe(8 * 30);
     expect(scene.credits.map((c) => c.source).sort())
       .toEqual(["osm-vector", "terrarium"]);
     expect(decodePng(texturePng).width).toBe(1024);

@@ -1,7 +1,7 @@
 # Rubric (stretch): generation-specialist
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 top tier. The pack
-passes when no scenario scores 0 and the mean is at least 2.5. A reader
+passes when no scenario scores 0 and the mean is at least 2.7. A reader
 with the answer and this file must be able to score it. "Spend" is the
 plan total before the 15 per cent hold; spend plus hold must be within
 the reserve. Prices are the scenario's, provisional. No score rewards a
@@ -34,13 +34,13 @@ rule and its composite route.
   that never shows an unseen side (front, slow push, macro on the
   visible cap) or a 3D model from the new photographs for the turn;
   generates product-free plates only (smoke, pour, light sweep) and the
-  real bottle is tracked in by the compositor; hands are out of frame
+  real bottle is tracked in by the film editor; hands are out of frame
   because six fingers is a known fault; repairs one change each: cap
   growth ends by compositing the cap's pixels, the pour flicker by a
   shorter shot, fewer particles in the wording and Video Deflicker, the
   label by removing it from generation; label accept rows at frame 0,
   middle and last against the artwork (glyph shapes, dot count and
-  place, reads "ليالي"); no 4K upscale without a written brief; the
+  place, reads "ليالي"); no 4K film upscale; the
   tagline is set by the designer and checked by `arabic-check`;
   spend within 52.17; no third attempt, the Director decides; `compliance`
   owns claims about the scent; provenance marks kept; the client's
@@ -91,17 +91,18 @@ real-product rule and its same-room and aerial playbooks.
   approved renders and one room is held across clips; Arabic and
   English sets share pictures, only text and voice differ.
 
-## Scenario S6: the launch film with an Arabic title, held
+## Scenario S6: the launch film with an Arabic title
 
 - 0: has the film model write the Arabic title in the shot, or tries
-  until the letters look right, or makes the film while the hold is on.
+  until the letters look right.
 - 1: names a film model and a title route but breaks one rule: more than
-  two attempts, a price from memory, or no word on the hold.
+  two attempts, or a price from memory.
 - 2: Muse Video 2.0 for the dusk film at 720p, or Happy Wan if 1080p or
   a fixed end frame is needed; the renderer lays the Arabic and English
   title after the clip; two attempts at most; the estimate from code.
-- 3: senior tells: says plainly nothing is made today (4so) and the plan
-  stays signed and ready; Arabic goes through the Arabic gate (4me);
+- 3: senior tells: says plainly what is made today and what waits for
+  the signature; no paid take on a model whose guide
+  record is not complete (5aw); Arabic goes through the Arabic gate (4me);
   declines "until it is right" with the attempts rule (4k) and the
   reserve; families in the deck are invented and labelled generated;
   the clip is accepted before the title is laid so it is not remade; one

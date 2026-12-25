@@ -1,6 +1,6 @@
 // The npm packages the agent may install: exact versions, from the
-// allowlist file. GSAP is never on it (LEDGER 4dx), and a check here
-// refuses it even if the file were edited to name it.
+// allowlist file. GSAP (LEDGER 4dx), Remotion (5ap) and Lenis are never
+// on it; a check here refuses them even if the file were edited.
 import list from "./allowlist.json" with { type: "json" };
 import { WorkspaceRefusal } from "./confine";
 
@@ -11,7 +11,8 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> =
   list.packages;
 
 /** Names that are never installed, whatever the file says. */
-const NEVER = /^(gsap|@gsap\/.+)$/;
+const NEVER = new RegExp('^(gsap|@gsap/.+|remotion|@remotion/.+'
+  + '|lenis|@studio-freight/lenis)$');
 
 /** The top-level keys a `package.json` of a workspace may hold. */
 const KEYS = new Set(["name", "version", "private", "type",

@@ -74,24 +74,21 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 
 ### AM03. Scope change and request routing
 
-- Mastery: prices added work, nets credits, holds the line on rounds,
-  and keeps the client's goodwill.
-- Proof task: take the tharwa request-routing record and run one that adds a
-  platform after sign-off, and one that cuts a piece.
-- Measured by: engine proposal-change tests; the request-routing template.
-- Pass line: added work is netted against the credit to the fil; a
-  change under the floor is refused; every change has a signed order.
+- Mastery: routes added work to a new order the client places and pays
+  first, holds the line on rounds, and keeps the client's goodwill.
+- Proof task: take the tharwa request-routing record and answer one request
+  that adds a platform after sign-off, and one that cuts a piece.
+- Measured by: engine proposal tests; the request-routing template.
+- Pass line: added work becomes a new order, paid first; there is no change
+  order and no price set or adjusted by hand; fact corrections are free.
 - State: partly built
-- Backed by: packages/engine/src/marketing/proposal-change.ts,
-  packages/engine/tests/marketing/proposal.test.ts,
+- Backed by: packages/engine/tests/marketing/proposal.test.ts,
   skills/account-manager/playbooks/scope-change.md,
   skills/account-manager/templates/request-routing.md
 - Taught in: the order of steps in `scope-change.md`; trades in
   `negotiation-scope.md`; the document in `request-routing.md` and the
   `request-routing-tharwa.md` example.
 - Gap: the sums are proven; the conversation has no scored run.
-  `marketingChangeOrderPrice` is called by no service or agent tool,
-  only by tests, so a client change cannot reach it yet.
 
 ### AM04. Feedback rounds and translation
 
@@ -112,10 +109,11 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 
 ### AM05. Client updates and reports
 
-- Mastery: a weekly update and a monthly report a client reads in two
-  minutes: result, cause, next step, and one ask.
-- Proof task: write the sahaab update and a monthly report from the
-  figures; run the report checklist.
+- Mastery: a written report a client reads in two minutes: result, cause,
+  next step, one ask. Content: once per period, 48 hours after it ends; ads:
+  monthly, with the live dashboard. A weekly read stays internal.
+- Proof task: write the sahaab period report from the figures; run the
+  report checklist.
 - Measured by: client-report-review checklist; figures tests for the
   numbers shown.
 - Pass line: every number ties to a source; no claim of cause without
@@ -135,11 +133,11 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 ### AM06. Escalation and bad news
 
 - Mastery: raises a problem early with facts, a recovery plan and a
-  date, and routes what it cannot decide to the owner.
+  date, and routes what it cannot decide to the Managing Director (4gi).
 - Proof task: run the rimal escalation and a missed-deadline case.
 - Measured by: engine flags tests; evals rubric.
-- Pass line: a flagged item reaches the Managing Director or the
-  owner; rubric level 3; the client note carries cause, fix and date.
+- Pass line: every flagged item reaches the Managing Director; rubric
+  level 3; the client note carries cause, fix and date.
 - State: partly built
 - Backed by: packages/engine/src/marketing/flags.ts,
   packages/engine/tests/marketing/flags.test.ts,
@@ -148,7 +146,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Taught in: thresholds and talks in `escalation-talks.md`; wording in
   `bad-news-recovery.md`; the note in `escalation.md` and `escalation-rimal.md`.
 - Gap: routing is proven; wording has no scored run. The matrix
-  said a person receives the flag: that is the owner (4er).
+  said a person receives the flag: it is the Managing Director (4gi).
 
 ### AM07. Account health and renewal
 
@@ -172,12 +170,12 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 ### AM08. Stakeholders and negotiation
 
 - Mastery: maps who decides, who blocks and who signs, and negotiates
-  scope and price without losing the account.
+  scope without losing the account.
 - Proof task: map the stakeholders of the daleel plan and write the
-  negotiation note for a 20 percent price cut ask.
+  note answering a 20 percent price cut ask.
 - Measured by: a second reader; evals rubric.
 - Pass line: reader finds the decider and the blocker named; the note
-  trades scope for price and holds the floor; rubric level 3.
+  changes no price, offers only a smaller order; rubric level 3.
 - State: partly built
 - Backed by: skills/account-manager/frameworks/stakeholder-mapping.md,
   skills/account-manager/frameworks/negotiation-scope.md,
@@ -233,17 +231,18 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   `present-strategy.md`.
 - Gap: the rule is proven; the words that ask the client are not.
 
-### AM11. Invoice, VAT and payment chase
+### AM11. Invoice and payment chase
 
-- Mastery: the client sees a tax invoice that adds up, pays on a
-  hosted page, and is chased by the ladder, not by feel.
-- Proof task: split a gross price into net, tax and gross; run a
-  paid, a pending, a failed and a provider-reversed charge (we issue no
-  refund, 4no); age an invoice.
+- Mastery: the client sees an invoice that adds up, with no VAT line
+  (4ru), pays on a hosted page, and is chased by the ladder, not by feel.
+- Proof task: add an invoice's lines to its total; run a paid, a
+  pending, a failed and a provider-reversed charge (we issue no refund,
+  4no); age an invoice.
 - Measured by: engine money-views and billing-rules tests; signup
   and pay-stripe tests.
-- Pass line: net plus tax equals gross to the fil; a paid charge never
-  changes state; an invoice at day 15 opens an escalation.
+- Pass line: the lines add to the total to the fil with no VAT line; a
+  paid charge never changes state; an invoice at day 15 opens an
+  escalation.
 - State: partly built
 - Backed by: packages/engine/src/marketing/money-views.ts,
   packages/engine/src/marketing/billing-rules.ts,
@@ -285,7 +284,8 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Mastery: a client who leaves gets a clean close: open work stated,
   money settled, access revoked, data returned or erased, a door left
   open.
-- Proof task: close a client with open pieces and a part-paid month.
+- Proof task: close a client with open pieces and a paid month still
+  running.
 - Measured by: evals questions Q19 and Q20; the close pack in the
   playbook. No tool or test yet.
 - Pass line: open pieces and the month position are shown; access of

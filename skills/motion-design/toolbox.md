@@ -55,7 +55,7 @@ measure the real piece before promising a time.
 ```
 need                 material it comes from      tool(s) chosen
 -------------------  --------------------------  ---------------
-picture under all    footage / photo / drawn     ...
+picture under all    footage / photo / generated ...
 lettering EN + AR    brand fonts with Arabic     ...
 numbers or chart     data file                   ...
 interface on screen  capture / rebuilt           ...
@@ -78,10 +78,9 @@ line is not "not proved" for that need.
   still mentions end-user fees, so counsel confirms where a client
   pays to use our screens [S8800]. Use anime.js (MIT); HyperFrames
   drives it.
-- **Remotion: the owner's decision before use in the product.** Free for
-  an individual, up to 3 people or a non-profit; else a company licence,
-  also for `@remotion/transitions`, `@remotion/lottie`,
-  `@remotion/media` [S48][S49][S66].
+- **Remotion: not used in the product** (decided; its ideas may be
+  studied). Its licence is free only for an individual, up to 3 people
+  or a non-profit [S48][S49][S66].
 - **LottieFiles animations are share-alike**; the player is MIT. No
   LottieFiles files in the studio or a client piece [S66][S67].
 - **HyperFrames sends telemetry**: run with `DO_NOT_TRACK=1`; decline its
@@ -128,16 +127,17 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
 - Licence: Apache-2.0. Proof: proved, with alpha and a video clip;
   anime.js skeleton proved.
 
-### Remotion 4.0.548 [S48][S49] (owner's decision first)
+### Remotion 4.0.548 [S48][S49] (not used; ideas only)
 - Best at: React components, typed props, captions, ecosystem.
 - Arabic: correct. Sound: `Audio`. Speed: 27 s warm. Identical runs.
 - Colour: `Config.setColorSpace('bt709')` needed. Blur: `@remotion/
   motion-blur`.
-- Licence: company licence rules above. Proof: proved, with alpha.
+- Licence: rules above. Proof: proved, with alpha; not for client work.
 
 ### Canvas 2D, SVG, WebGL with GLSL [S65]
-- Best at: particles, paths, shader backgrounds and transitions drawn by
-  hand; seeded and frame-pure; no licence.
+- Best at: paths and shader transitions for lettering and figures, seeded
+  and frame-pure; no licence. Particles only over a real picture; no
+  background picture (plain gradients and wipes are layout).
 - Cannot: blur or tone by itself; needs a host or a capture loop.
 - Arabic: canvas and SVG text correct; WebGL via a texture.
 - Speed: 19 s (HyperFrames) or 21 s (own loop) for 120 frames.
@@ -170,10 +170,10 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
 - Licence: GPL build here (see the licence traps); editly MIT. Proof:
   both proved.
 
-### Blender: see the studio's 3D guide
+### Blender: see the blender pack
 Photoreal 3D with real simulation (falling, pouring, collisions), depth
-of field and motion blur is the job of Blender, proved by another unit.
-Do not install it from here; read that guide first. Not proved here.
+of field and motion blur is the job of Blender: read the
+[blender](../blender/SKILL.md) pack. Not proved here.
 
 ### Claude Motion: not a tool the agent drives (verified first-party)
 - What it is: Anthropic's beta feature, announced 8 October 2026, in the
@@ -201,20 +201,18 @@ Do not install it from here; read that guide first. Not proved here.
    sound in FFmpeg; graphics with alpha from HyperFrames; composite last
    (recipe below). A push-in on a still may sit under graphics in one
    tool.
-3. **Product piece drawn wholly in code** is allowed (4ae): then light,
-   shadow, material, depth and blur are the work: three with shadows and
-   tone mapping, 2x edges, sub-frame blur; Blender where simulation is
-   needed. Judge the result beside its references.
+3. **A product piece** is never drawn in code: use the client's footage
+   or photograph, or a generated shot; code adds the lettering.
 4. **Data piece**: HyperFrames with D3 and anime.js (animated-data.md).
-5. **UI demonstration**: capture or rebuilt HTML, callouts in the graphics
+5. **UI demonstration**: a real capture, callouts in the graphics
    tool, capture cut in FFmpeg (interface-animation.md).
 6. **Templated series**: HyperFrames variables and `--batch`; check every
    variant for overflow in both languages.
-7. **3D**: three inside HyperFrames (proved); Blender per the 3D guide.
+7. **3D**: three inside HyperFrames (proved); Blender per its pack.
 8. **Ready-made animation**: lottie-web or Rive with a recorded licence.
 9. **Draft to settle timing**: Revideo's in-browser exporter; never ship.
-10. **Shader backgrounds and transitions**: raw WebGL (own shaders only:
-    LYGIA is not free for commercial use [S66]).
+10. **Shader gradients, wipes and transitions**: raw WebGL (own shaders
+    only: LYGIA is not free for commercial use [S66]).
 
 ## Combining tools
 
@@ -225,7 +223,7 @@ Proved: HyperFrames WebM alpha over footage, sound at -16.1 LUFS [S65].
 ffmpeg -i footage.mp4 -c:v libvpx-vp9 -i graphics.webm -i bed.wav \
  -filter_complex "[0]eq=contrast=1.06:saturation=1.1,format=yuva420p[g];
   [g][1:v]overlay=format=auto,format=yuv420p[v];
-  [2]loudnorm=I=-16:TP=-1.5:LRA=11,aformat=sample_rates=48000[a]" \
+  [2]loudnorm=I=-14:TP=-1:LRA=11,aformat=sample_rates=48000[a]" \
  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac -t 6 out.mp4
 ```
 
@@ -243,9 +241,10 @@ decision) [judgment].
 
 ## When the table cannot be filled
 
-- A piece that must look real and has no real material: build it, and
-  judge it beside its references (light, weight, blur, depth); say what
-  is missing (code-or-generation.md) if it falls short.
+- A piece that must look real and has no real material: generate the
+  picture (never draw it in code), and judge it beside its references
+  (light, weight, blur, depth); say what is missing
+  (code-or-generation.md) if it falls short.
 - Two tools fit: the one the series already uses.
 - "Not proved" for the need: render a test frame before promising.
 
@@ -263,12 +262,11 @@ The decision rules above pick by capability; this picks by brief.
 
 - A branded vertical or square advert from approved copy: HyperFrames
   (HTML, determinate, safe-zone checks), with anime.js for tweens.
-- Forty or more variants from data rows: HyperFrames batch, or
-  Remotion once the company licence is settled.
+- Forty or more variants from data rows: HyperFrames batch.
 - A scene explained as steps of a diagram: Motion Canvas or Revideo
   for a draft, then rebuilt in HTML if it ships.
-- A shader background or a particle field: Canvas 2D or WebGL by hand
-  inside one of the page tools.
+- A background picture: generated or supplied, never drawn by code;
+  code may move particles over a real picture, never form one.
 - Footage with graphics over it: render the graphics with alpha, then
   assemble and mix with FFmpeg or the editor.
 - A designer's vector animation in a piece: Lottie in a page host with

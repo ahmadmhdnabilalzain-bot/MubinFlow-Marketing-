@@ -64,11 +64,6 @@
         "by": "performance-lead",
         "verdict": "agree",
         "date": "2027-02-11"
-      },
-      {
-        "by": "trend-analyst",
-        "verdict": "agree",
-        "date": "2027-02-11"
       }
     ],
     "signOff": {
@@ -83,7 +78,7 @@
         "by": "2027-02-13"
       },
       {
-        "to": "trend-analyst",
+        "to": "social-media-manager",
         "next": "Read what none of them does",
         "by": "2027-02-13"
       }

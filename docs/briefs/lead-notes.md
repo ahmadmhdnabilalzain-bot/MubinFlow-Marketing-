@@ -32,6 +32,26 @@ it true at every handover (LEDGER 4zr).
 - After each round of visits check that no rented machine still runs.
 - About 19 cloud sessions run at once: above that, archive one first.
 
+## Line audit (5bg)
+
+- A reader's "0 faults" is a claim: re-read one long clean file per unit.
+  Both first tries missed something that way.
+- Rows: faults column a number, the faults file names full paths, every
+  last column its own. `check` before and after the join (a mended file's
+  hash only matches after it).
+- Study answers can be invented: compare them with data.json and the
+  caption, and look at the tokens in.
+
+## Joining
+
+- One join a command, or stop the chain at the first clash: a chain that
+  ran on committed the conflict marks once (nothing was pushed).
+  `git grep -nE "^(<<<<<<<|>>>>>>>) "` before every commit of a join.
+- Tests that read the pool fail with "port run failed" when the generated
+  index is stale: run regen.sh first, then judge.
+- GitHub's "types" check is the judge of types: a full local typecheck
+  takes over ten minutes here.
+
 ## Commands
 
 - Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,
@@ -588,7 +608,294 @@ two approval lines, lines listed by w-comments and w-positioning.
   Hanwha (r16), Polestar (r6), Explore Primland (r24), Montfort, Zentry
   (r8). Montfort, Zentry, Polestar, Primland and ON Energy are read and
   match; only the visit's new recordings are left to compare.
-- After `chat-record.mjs`, run `private/chat-trim.py <file>` too: it keeps
-  one competitor comparison out of the public record.
+- The chat record keeps the competitor he named (5aq): run
+  `chat-record.mjs` with the private word list and nothing after it.
 - Ads mends: 1e013086 on claude/w-ads-mends; the independent review runs
   on claude/w-review-ads-mends.
+
+## 23 December, 23:05Z
+
+- 43 of 53: Explore Primland (r24, closed) matches its films.
+- Pull request 68 merged as 918e661a9 with all 30 checks green on
+  fe733d138; 67 closed, it held nothing more. Main builds a new
+  mf-gpu-studio image; the live endpoint is pinned to an older one and
+  was not touched.
+
+## 23 December, 23:15Z
+
+- The owner: "i have also downloaded a collection of videos which are
+  basically the standards for us in terms of the quality, editing, vfx,
+  sfx". Asked to put them in one Dropbox folder (that connector works;
+  his computer's folders are not offered to cloud sessions). When they
+  arrive: a ledger entry, then a study film by film (shots, cuts, effects,
+  sound), after the last website studies (5ag). The films are other
+  people's: study only, stored privately, never in this repository.
+
+## 23 December, 23:20Z: why our people look made (5as)
+
+The owner put a fashion film beside the refused carousel. Causes in code:
+
+- `people-cast.mjs`: a face is drawn by lot from four faces, four skins
+  and four marks; nobody casts for the brand or the role.
+- `social-people.mjs`: six plain outfits; no styling.
+- `people-brief.mjs`: asks for "an ordinary, particular person" in "a
+  used place"; nothing directs set, colour or attitude to a look.
+- Screens and objects are made blank and unmarked.
+- `people-judge.mjs` asks only "would a person scrolling take it for a
+  photograph"; never "is it as good as the bar". Every picture with a
+  verdict on file passed, with 4 to 10 faults listed.
+- Film: at most two people are held (`social-genfilm-refs.mjs`), from
+  one picture each; a spoken shot always looks at the camera.
+
+Mend: casting, styling, set, light and posing directed per brief; judge
+side by side with the bar; the cast kept with several views and
+outfits; then film. Modest dress stays.
+
+## 23 December, 23:47Z
+
+- Count studies against the owner's list by name, never by files: two
+  Dior files hid that Umami Land was missing.
+- A shallow clone says "unrelated histories": `git fetch --deepen=60`
+  both branches, then merge.
+- Test a join in its own worktree while suites run in the main tree;
+  remove the worktree after, `npm run org` reads it.
+- CI's "quick" stops at its first fault: run every later step here
+  before pushing the mend.
+- A bot check is a refusal: no second network, no other machine.
+
+## 24 December, 02:20Z
+
+- Readers waited 20 minutes on full test runs they did not need: the
+  brief now says the lead runs the suites. Look at what a session is
+  waiting for, not only that it runs.
+- An audit reader may cut a line a `landed` test asserts. After a join:
+  `node --test tools/landed-*.test.mjs` (under two minutes).
+
+- Pack checker: a link broken over two lines passes unseen (found in
+  cro-specialist video-on-page.md). Mend with the pack-scripts review.
+
+## 24 December, 02:41Z
+
+- The pull request's own logs are the quickest full test run: list the red
+  tests with `gh api repos/<repo>/actions/jobs/<id>/logs`, and wait for all
+  eight shards before giving a number.
+- Two lanes may merge the same studies: name one branch to join, once.
+- `tools/lead/regen.sh` must be read, never sent to /dev/null: a stale line
+  in org/knowledge-map.json stopped the pool build unseen for some joins and
+  turned five more of the pull request's checks red.
+
+## 24 December, 03:30Z
+
+- Never name one unit to two sessions: messages cross. Ask the first for
+  one line before the second starts. (Unit 48 was read twice by mistake;
+  the second reading still found faults the first had missed.)
+- A clash in the audit's own rows: keep both fault lists; for a row take
+  the one whose hash fits the file on disk.
+
+## 24 December, 10:15Z
+
+- A message to a session deep in a long command is read only when that
+  command ends. When the owner has just answered, send it with priority
+  "now" and look a minute later that the work has truly begun; only then
+  tell the owner it is running.
+- Archive a finished session in the same turn its branch is joined: a
+  finished one shows to the owner as waiting for input.
+- A worker closes on the tests of its own files; GitHub runs the whole.
+
+## 24 December, 11:15Z
+
+- When the owner stops a call, check with `list_sessions` whether any of it
+  went through before saying what runs; then wait for a yes, do not resend.
+- Before telling the owner a mend is permanent, name the roads it covers,
+  the ones it does not, and the test that fails if the gap returns.
+
+## 24 December, 12:00Z
+
+- Tests that load TypeScript run as `node --import tsx --test`; without
+  it whole files fail on a missing module and look like a bad join.
+- Before adding a row to a JSON table, look whether the id is there:
+  writing 4pj anew in org/ledger-supersedes.json lost its text once.
+- `card` holds one rule card, `more` the further ones; the card fidelity
+  test names every clause that no card carries.
+
+## 24 December, 13:05Z
+
+- Reading every page is not an audit. A reader wrote down what a page
+  offered and still passed it. An audit starts from each rule, looks for
+  what breaks it by meaning, and is proved with planted breaks.
+- The pool as one file for the owner: walk `pool/`, each page once with
+  the services that use it, rules first; about 41 MB, sent with a zip.
+- j.sh prints "NOT IN HEAD" when an earlier join is still uncommitted.
+
+## 24 December, 13:50Z
+
+- A hunt by search is no proof: planted faults must be worded unlike the
+  rule, set mid-page, with equal file times, and the reader must read,
+  not search (hunt-service: 5 of 5 by file time, 0 of 5 fairly).
+- A client's later word is an amendment on the order, never a new intake.
+  Everything reads the order with its amendments applied.
+- An outside report is weighed claim by claim against the files; what is
+  true becomes a unit, the rest is said plainly.
+- A rule read is exempt at the door from sector bar and role knowledge,
+  one named kind only (given to 2gQmW).
+
+## 24 December, 13:50Z: why the lead kept missing things
+
+He asked. The causes, so the next lead does not repeat them:
+
+- "Done" was said on a worker's report or on a narrow check, and heard
+  as the whole. Say what was checked, how, and what was not.
+- A rule was written down and taken as followed. A rule counts only when
+  a check stops work that breaks it, tried once with a planted break.
+- Work was briefed by hand beside the coded flow (the walk-in), so the
+  flow's inputs, the studies among them, never reached it. Every brief
+  names the studies and rules it needs, and the lead asks for the trace.
+- A question from him found the gap, not the lead. At each half-hour
+  check take one thing reported as done and try to prove it false.
+
+## 24 December, 14:30Z
+
+- Put every built still beside the picked picture, one image, same size,
+  before a word to him. The lead praised a build he then refused.
+- "He dislikes it" about a build is not "he takes back his pick": ask
+  what he looked at before starting anything new (5cc).
+- A worker's screen choice is checked against docs/screen-choice.json:
+  the opening used a screen nobody had chosen.
+- A new file in docs/standards needs its rule in org/knowledge-map.json
+  BEFORE the push: every CI job stops on "not in the map".
+- A field added to a writer's answer must be added to its record in
+  packages/contract in the same change.
+
+## 24 December, 15:30Z
+
+- A join that adds a gate breaks every scripted agent: run the journeys
+  (`npx vitest run -c vitest.journeys.config.ts`) after a join that
+  touches the interview, not only the package's own tests.
+- `tools/lead/push.sh` is the only way to push: twice a file missing from
+  the knowledge map turned every GitHub job red.
+- One blind reader with a whole family finds nothing: at most 40 pages.
+
+## 24 December, 16:30Z
+
+- 73 of 100 GitHub runs were cancelled by the lead's own pushes: join in
+  small batches and let each run end. Until green, only its mends go in.
+- A join that adds a field to a shared input breaks the other package's
+  tests in types only: push.sh finds it, vitest does not.
+
+- Never `git fetch --depth=N` into the lead checkout: it cuts the shared
+  history and the audit count jumps. Mend: `git fetch --deepen=4000`.
+
+## 24 December, 17:14Z
+
+- "Final" from a worker: ask for the exact number done of the number asked
+  before accepting. Two finals today had whole lists untouched.
+
+## 24 December, 17:22Z
+
+- The rejected example pictures were made on a road the lead allowed by
+  brief: briefs by hand, no director, no study, one take, no judge. That
+  broke 4lc and 4nt. An example picture is an order like any other.
+
+## 24 December, 17:48Z
+
+- The spending stop ordered at 17:20Z for our own tests was wrong: 4ui and
+  4ys let no money limit stand before launch. Withdrawn. In its place the
+  true counted cost is printed before each paid call, then expected
+  beside actual. Whoever finds a stop turns it into a flag.
+- "659 pages" was a wrong reading by the lead: they are 659 flagged
+  lines, each judged (docs/verification/rule-hunt/pictures-659.md on
+  claude/w-hunt-visuals).
+- Audit stamps were measured over every open branch: 602 pages stay
+  without one after all of them join. 407 are given out now, 193 come
+  after the join. Stamps are measured again after every join.
+- The plate picture of the walk-in: its writer must see the picked
+  picture and the judge's reasons; the task no longer asks for hairlines.
+
+## 24 December, 18:16Z
+
+- A planted fault shows that a reader is awake, not that they know every
+  rule: 20 of 60 approved pages, drawn by lot, had a real fault. From now
+  a reading is accepted by a fresh sample drawn by lot, not by plants.
+- 4gc and 4hp stand (shooter's price plus 20 per cent once talent is
+  registered); 5ca unsets only our own packages and services.
+- We have no staff: pages on hiring, pay and team culture leave the pool.
+- The interview seat did too much in one call; it is split into a talker
+  and a silent recorder. Patching single replies did not converge.
+- Local rivals: real Google places read for 0.044 dollars a study.
+
+## 24 December, 18:46Z
+
+- No order ever filed a strategy, pillars or a plan, though the pool and
+  the contract define them. Knowledge that no step calls for is not used:
+  after a rule or a method is taught, look for the step that makes it.
+- Swapping word lists for a reader removes a check when the reader is
+  switched off. Build the reader first, prove it, then take the list out.
+- Two sessions mended one fault in two ways: name one owner per red file.
+- The client picks the depth of a website; we advise one and say why.
+- "Most are mended" is no report: found, mended, left, each a number.
+
+## 24 December, 19:40Z
+
+- He called it an endless loop, and he was right: 5,042 pages cannot be
+  kept clean, and only about 850 are named in any record of work. The
+  answer is a small new pool, not more reading of the old one.
+- A search for faults under-reads; a page counts only when read whole.
+- push.sh checks the types of every package when tools/lib changed: 15
+  minutes with another load beside it. Never run a second one.
+- regen.sh during a merge drops the other branch's spend rows: commit the
+  merge first (mended on w-no-operator).
+
+## 24 December, 20:15Z
+
+- A worker that waits for a brief behind a slow push ends its turn: send
+  the brief whole in the message instead.
+- A worker for one page ran the whole test suite. Every brief now names
+  the few checks it needs.
+- The case list is 54, counted from the files; "52" and "53" were wrong.
+- Two paid Sonnet calls were made by a test run on w-strategy-first before
+  its guard; none since.
+
+## 24 Dec, 20:45Z
+
+- Reading one case of each clean-pool lane beside its sheets found a fault
+  in five of six, never in the pictures, always in a sentence that claims
+  more ("price on the cards", "every button amber", "one cold grade").
+  The writer's own check does not see it: another lane must hold each case
+  against its sheets, and the picture table is checked by the tool.
+
+## 24 Dec, 21:15Z
+
+- A list of refusals written from memory forbids good work too: hold each
+  line against the master cases AND against what the owner himself asked
+  (panels that lean, a border that lights) before a block is built on it.
+- Second readers find about two faults a case; no writer found them alone.
+- 21:46Z: whoever builds a block must not set its exam: the exam's maker
+  found seven kinds the builder's list had missed.
+- Sample code in a guide must carry no usable colours or sizes: agents
+  copy them and every site comes out alike.
+
+## 24 Dec, 23:50Z
+
+- A ledger entry that says "replaces" needs its row in
+  org/ledger-supersedes.json at once; run tools/ledger-*.test.mjs and
+  tools/card-fidelity.test.mjs before any push, not regen alone.
+- What is replaced is deleted in the same work (5cx). Told twice by him.
+
+## 25 Dec, 03:00Z
+
+- LATER UNIT, not in his present order: a change a client asks for on a
+  finished website opens a round in the app, but nothing in the running app
+  gives that round to an agent; it waits until the adjust tool is run by
+  hand. Tell him when services are tested.
+- Prove a loop with the real runner: `talk_close` was built, tested, and on
+  no agent's list of tools. Only a live walk saw it.
+
+## 25 Dec, 03:40Z: the owner's order for the night
+
+Four tasks and nothing else: 1 the 23 agents, 2 the closed loops, 3 the
+five services, 4 an owner for every task (LEDGER 5di to 5dl). One to three:
+proof on the finished version, merge, the same proof on main. Then four,
+the same way. "you wont proceed with anything after that and wait for my
+5th task when i wake up." Paused units stay paused. No service is run.
+The Conversion Specialist stays ("Fine keep him"), checking that every
+website page leads visitors to contact or buy.

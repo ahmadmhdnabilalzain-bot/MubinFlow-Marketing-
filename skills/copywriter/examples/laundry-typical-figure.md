@@ -8,7 +8,7 @@ failed from 12 to 25 October, the disrupted fortnight. All invented.
 ## Step 6: every order placed, not only those delivered
 
 Hours from order to return. Two orders were never delivered (cancelled
-after 72 and 96 hours); one more in the fortnight (120). Run
+after 72 and 96 hours); one more in the fortnight (120). Apply by reading
 `scripts/typical-figure.mjs`:
 
 | Base | Orders | Median | 90th percentile | Share above median |

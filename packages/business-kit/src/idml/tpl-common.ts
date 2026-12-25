@@ -30,7 +30,7 @@ export function stylesFor(lang: Lang): ParaStyle[] {
     mk("Heading", true, 16, 20, "Primary", 4),
     mk("Subhead", true, 10, 13, "Ink", 2),
     mk("Body", false, 9, 13, "Ink", 4),
-    mk("Small", false, 7, 10, "Ink"),
+    mk("Small", false, lang === "ar" ? 7.5 : 7, 10, "Ink"),
     mk("Contact", false, 8, 12, "Ink")];
 }
 

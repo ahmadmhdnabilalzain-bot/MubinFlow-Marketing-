@@ -47,7 +47,7 @@ and report the file and line.
    `production-plan` shoot row (who holds it, status); the client's
    own permit is asked for through the account manager; a permit the
    agency must buy is a pass-through line on the field-work card
-   (costing analyst).
+   (project manager).
 5. **Package ids.** `org/services.json` has no id for the content,
    scheduling, campaigns, all-in-one and all-in-one-plus-rework
    packages (`LEDGER.md` 4gl, 4gq). Decision: add them with the
@@ -62,9 +62,9 @@ and report the file and line.
    scheduling-only client needs no marketing strategy; a content or
    campaigns client does (content is made to perform, 4gd). State it
    with the lifecycle's own condition form (`needsWhen` or similar).
-8. **Ad spend.** `agents/costing-analyst/agent.md` front matter
+8. **Ad spend.** `agents/project-manager/agent.md` front matter
    (generated from the pack: "listed apart at cost") and
-   `skills/costing-analyst/frameworks/pass-through-lines.md` (lists
+   `skills/costing/frameworks/pass-through-lines.md` (lists
    the client's ad spend beside the total) disagree with 4gr. Decision
    (4gr): ad spend is the client's own, paid on the client's card,
    never on the agency's quotation or invoice; a quotation may state
@@ -78,13 +78,13 @@ and report the file and line.
 10. **Moderation under `reply-rules`.** Decision: the client's
     `reply-rules` record covers both replies and moderation (hide or
     delete by the client's listed classes); say so in
-    `org/release-policy/standing.json` and the community manager's
+    `org/release-policy/standing.json` and the social media manager's
     pack.
 11. **`cost-model` in product.** `org/artifacts.json` (about 268)
     marks it `inProduct: false`, yet quotations and change orders
     price from it. Check the host: if the product stores it, set it
     true; if not, report and leave it.
-12. **The costing analyst "reports why".** When a sheet comes out far
+12. **The project manager "reports why".** When a sheet comes out far
     from the owner's check figure (4gq), it says why in the
     `cost-model` notes, handed to the account manager and the managing
     director. State it in the costing role text.
@@ -100,11 +100,12 @@ and report the file and line.
     maker states them in the envelope's notes line "Conditions:"; no
     new field.
 16. **Pack lines still sending matters to the operator or `person`**
-    (U-org-5 did not touch these files): `skills/business-kit-
-    designer/SKILL.md` about 143, `skills/logo-designer/SKILL.md`
+    (U-org-5 did not touch these files):
+    `skills/business-kit/SKILL.md` about 143, `skills/logo-designer/SKILL.md`
     about 137, `skills/managing-director/SKILL.md` about 144 (the
-    managing director has no one above it), `skills/media-generation/
-    SKILL.md` about 33 and 93 (a third attempt goes to the manager,
+    managing director has no one above it),
+    `skills/media-generation/SKILL.md` about 33 and 93 (a third attempt goes to
+    the manager,
     then the managing director), `skills/project-manager/SKILL.md`
     about 248. Apply the 4gi routing of `docs/briefs/u-org-5-4gi.md`;
     keep each SKILL.md at most 249 lines by `wc -l`.

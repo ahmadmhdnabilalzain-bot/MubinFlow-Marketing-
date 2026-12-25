@@ -135,8 +135,8 @@ an offset near 0.
 
 ## Method the best specialists use
 
-1. Write the name in the target hand on paper at three sizes before any
-   vector work; keep the one that stays clear at the smallest.
+1. Render rough outlines of the name in the target hand at three sizes
+   before any finish; keep the one that stays clear at the smallest.
 2. Fix the module, the four lines and the dot first, then draw.
 3. Draw the whole word in one pass; never assemble from stock letters.
 4. Compare the drawing to the shaped text from the engine, letter by

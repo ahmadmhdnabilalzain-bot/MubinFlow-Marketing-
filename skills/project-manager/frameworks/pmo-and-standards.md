@@ -74,8 +74,7 @@ where the pack holds it:
 
 PMI practice (the Project Management Body of Knowledge, other bodies
 of knowledge) was not read: its pages were refused [unverified]. Do not
-quote it. Gap to close with a person: only an APM or PMI member can
-read the full guides.
+quote it. The full guides are members only: leave them unread.
 
 ## 4. Issue log and risk register: the difference
 
@@ -110,5 +109,5 @@ Week of 11 January 2027, four live projects (Daleel, Rimal, Sahaab,
 Tharwa). Load week 3: 96 per cent; Sahaab's claim review and Rimal's
 Eid production overlap on the Creative Director. Entry on the sheet:
 clash, decision by the Operations Manager by Wednesday; options: move
-Rimal's concept sign-off by two days (inside buffer), or book a
-freelance designer ([supplier booking](../playbooks/supplier-booking.md)).
+Rimal's concept sign-off by two days (inside buffer), or move
+Sahaab's claim review to the next free day.

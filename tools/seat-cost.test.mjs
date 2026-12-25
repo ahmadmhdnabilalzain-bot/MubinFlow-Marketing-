@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // LEDGER 4td, 4ui: a seat's reply has an expected cost, logged beside
 // the actual one; no cap refuses it. The call is lean: it carries no
 // host skills, commands or tool servers. A fake `claude` stands in for
@@ -15,7 +15,7 @@ import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
 import { assemble as assembleRaw } from './lib/model-door.mjs';
 // every call names a service (4tz); the website carries every module
 const assemble = (r, root, o) => assembleRaw(r, root,
-  { service: 'website', ...o });
+  { service: 'seo-geo', ...o });
 import { estimateSeatTokens, estimateSeatUsd } from './lib/seat-cost.mjs';
 import * as seatCost from './lib/seat-cost.mjs';
 
@@ -40,9 +40,10 @@ test('4td: every claude command is lean, unless it asks for the repo',
   () => {
     const seen = [];
     const fake = (cmd, args) => { seen.push(args); return { on() {} }; };
-    spawnClaude(['-p', '--model', 'sonnet'], {}, fake);
-    spawnClaude(['-p', '--strict-mcp-config'], {}, fake);
-    spawnClaude(['-p'], { repo: true }, fake);
+    spawnClaude(['-p', '--model', 'claude-sonnet-5-6'], {}, fake);
+    spawnClaude(['-p', '--model', 'claude-sonnet-5-6',
+      '--strict-mcp-config'], {}, fake);
+    spawnClaude(['-p', '--model', 'claude-sonnet-5-6'], { repo: true }, fake);
     for (const f of LEAN) assert.ok(seen[0].includes(f), f);
     assert.equal(seen[1].filter((x) => x === '--strict-mcp-config').length,
       1);

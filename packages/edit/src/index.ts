@@ -32,6 +32,7 @@ export {
 export { resolveEngine as marketingEditResolveEngine } from "./resolve";
 export { deliver as marketingEditDeliver, exportFromProfile
   as marketingEditExportFromProfile } from "./deliver";
+export { timelineHolds as marketingEditHolds } from "./layout";
 export { captionClips as marketingEditCaptionClips, checkCaptions
   as marketingEditCheckCaptions } from "./captions";
 export type { TimedWord as MarketingEditTimedWord } from "./captions";
@@ -84,3 +85,5 @@ export type { HlsManifest as MarketingEditHlsManifest, PackResult as
 export { packWebAlpha as marketingEditWebAlpha } from "./web-alpha";
 export type { WebAlphaOptions as MarketingEditWebAlphaOptions,
   WebAlphaResult as MarketingEditWebAlphaMade } from "./web-alpha";
+export { layOverlays as marketingEditLayOverlays } from "./overlays";
+export type { Overlay as MarketingEditOverlay } from "./overlays";

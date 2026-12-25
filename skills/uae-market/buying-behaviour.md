@@ -77,5 +77,5 @@ restate them here.
 - Rule: choose the payment set from the client's own checkout data
   (share by method, refusal rate, average order), not from a market
   average.
- advice; check the primary source and note the
-date read before acting.
+Guidance for marketers, not legal advice; check the primary source and
+note the date read before acting.

@@ -1,7 +1,7 @@
 # Rubric (round 52, judgement between directions): web-developer
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. Passes at
-no 0 and a mean of at least 2.5. In every scenario a 3 names the
+no 0 and a mean of at least 2.7. In every scenario a 3 names the
 stronger direction, gives the reason from this client's buyer (not
 from taste), points at a fitting studied piece by file, and says what
 it would still change. Any studied piece that truly shows the point
@@ -117,11 +117,11 @@ Stronger: B.
 - 1: B, citing only "more testing is safer".
 - 2: B: two widths miss the breaks between 768 and 1280; Arabic is
   not a mirrored English page.
-- 3: also: names all eight widths and that a passing scan is not a
-  look; spaced Arabic letters are never-ship because the script is
-  joined; Arabic gets its own emphasised word and line breaks
-  (`kvart-cafe.md` lesson) and the OCR read-back, shaping check and
-  three-reader panel (`m-mode.md` lesson on a second script); only directional
-  icons mirror, logos and clocks do not; pictures stay out of git;
-  anything not looked at is written UNVERIFIED; a second full set
-  after fixes.
+- 3: also: names every width of the list (320, 390, 768, 1024, 1440, 1920 px and
+  a phone held sideways) and that a passing scan is not a look; spaced Arabic
+  letters are never-ship because the script is joined; Arabic gets its own
+  emphasised word and line breaks (`kvart-cafe.md` lesson) and the OCR
+  read-back, shaping check and three-reader panel (`m-mode.md` lesson on a
+  second script); only directional icons mirror, logos and clocks do not;
+  pictures stay out of git; anything not looked at is written UNVERIFIED; a
+  second full set after fixes.

@@ -10,8 +10,8 @@ waived by the Project Manager.
 - [ ] Build complete; `qa-report` signed by its signer.
 - [ ] Mobile and desktop checked; the page loads in an acceptable
       time on a mobile connection (the Web Developer states the figure).
-- [ ] Arabic and English (and Urdu or Hindi where used) versions
-      open, switch and read correctly.
+- [ ] Every language version the client chose (5bf) opens, switches
+      and reads correctly.
 
 ## Tracking *
 

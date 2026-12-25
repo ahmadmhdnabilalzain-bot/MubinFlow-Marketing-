@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14. Read after [the platform fit file](
 short-video-and-b2b-platforms.md) has picked the channel, and before
-a plan, list upload, lead form or creator post is signed. Lead
+a plan, list upload, lead form or client-arranged post is signed. Lead
 form and custom audience limits for both platforms are kept in
 [platform-specs](
 ../../../platform-specs/ads/linkedin-tiktok-forms-audiences.md);
@@ -71,8 +71,8 @@ CRM list, not with look-alike names.
 - Lifetime budget with a set schedule must meet a minimum shown in
   Campaign Manager; daily spend may reach 100 per cent over the daily
   budget on a day, but a week does not exceed seven times it
-  [S39027]. Read the floor in the account on the day: the older "USD
-  10 a day" figure was not found on the pages read today.
+  [S39027]. The minimum is USD 10 a day for any format [judgment];
+  read the account's own figure on the day.
 - Amounts above are USD; read the account currency in the account
   [judgment].
 
@@ -124,6 +124,9 @@ CRM list, not with look-alike names.
   condition name. For a clinic client see the compliance pack.
 
 ## TikTok: Spark Ads authorisation
+
+We sell no creator work until talent signs up: these rules cover a post a
+client arranged itself.
 
 - A creator authorises a post with a code generated in the TikTok app
   (video, three dots, Ad settings, Generate) [S39021].

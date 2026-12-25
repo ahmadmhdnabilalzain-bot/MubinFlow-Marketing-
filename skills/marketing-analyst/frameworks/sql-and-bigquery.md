@@ -32,8 +32,8 @@ never imply a query was run.
 6. **Reconcile**: totals back to the platform UI and the order system
    within the tolerance in
    [platform vs analytics](platform-vs-analytics.md).
-7. **Hand back** the query text, the grain line and the checks, so a
-   person can re-run it next month.
+7. **Hand back** the query text, the grain line and the checks, so
+   anyone can re-run it next month.
 
 ## GA4 export facts
 - Daily tables `events_YYYYMMDD`; streaming tables

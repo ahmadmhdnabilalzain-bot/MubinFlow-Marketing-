@@ -22,7 +22,7 @@ needed: the client's break-even cost per result (from the
 [plan template](../../templates/paid-media-plan.md)), 90 days of
 campaign exports, the change history, billing summary, CRM lead
 counts for the same weeks. Run the check script on the money map:
-`node scripts/triage-account.mjs account.json`.
+`scripts/triage-account.mjs account.json`.
 
 ## Steps
 
@@ -58,7 +58,7 @@ counts for the same weeks. Run the check script on the money map:
   false zeros removes the campaigns that produce the leads that
   never reached the count [judgment].
 - Tracking sound and a campaign has spent three times the target cost
-  with zero results over at least 30 days: pause it [judgment].
+  with zero results: pause it [judgment].
 - More than half the spend on irrelevant terms, or tracking wrong:
   rebuild structure after tracking, as the audit says.
 - Do not cut total spend by more than 30% in the first week unless

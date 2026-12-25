@@ -34,8 +34,9 @@ File: library/l2/tiktok-ads-reference.md Budget and bids
 After the first 7 days of a TikTok Smart+ campaign, how fast may you change
 bids and budget?
 
-Expected: Bids by up to 15% every 2 days; raise budget by up to 30% when
-  spending 90% or more of it.
+Expected: Bids by at most 15% once a learning period; budget by at most 20%
+once in 7 days (house rule; TikTok allows 15% every 2 days and 30%), and only
+when spending 90% or more of it.
 
 File: library/l2/tiktok-ads-reference.md Budget and bids
 

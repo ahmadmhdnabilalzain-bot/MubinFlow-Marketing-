@@ -1,5 +1,8 @@
 # bmwmiddleeast De9VvGvCHUG: Gemini answer, unedited
 
+**Do not use this answer:** the answer gives 25 seconds; data.json lists 30, so
+part of the video may not have been seen.
+
 Model gemini-4-hydrogen, low media resolution, 1 call.
 Tokens in 3619, out 2773, USD 0.0262.
 
@@ -36,7 +39,7 @@ range.
 - 00:18-00:19: Close-up of lower display showing 'Offroad' and '16:07'.
 - 00:19-00:20: Driving POV inside a warmly lit tunnel.
 - 00:20-00:21: Low-angle rear 3/4 of car with Dubai plate and skyscrapers.
-- 00:21-00:22: Front close-up of BMW grille and Dubai plate 'Z 16764'.
+- 00:21-00:22: Front close-up of BMW grille and Dubai plate '[plate]'.
 - 00:22-00:23: Wide shot of car parked under slatted roof.
 - 00:23-00:24: Interior shot from backseat, screen says 'WELCOME'.
 - 00:24-00:25: Black screen with centered BMW logo.
@@ -114,5 +117,5 @@ BMW logo.
 ## ai_generation_notes
 
 Exact BMW iX3 50 exterior/interior details, accurate iDrive UI screens, Dubai
-license plate 'Z 16764', and real Dubai venues ('Wellfit', 'Innovation One',
+license plate '[plate]', and real Dubai venues ('Wellfit', 'Innovation One',
 'Peet's Coffee') require real product and location filming.

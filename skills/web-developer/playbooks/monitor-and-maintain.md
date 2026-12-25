@@ -3,10 +3,14 @@
 Verified: 2026-12-14 (certificate schedule read from the Baseline
 Requirements; S18922).
 
-**Trigger**: a site goes live (set up once), then a recurring routine
-and any alert.
-**Inputs**: list of client sites with URLs, hosts, owners, risk level.
+**Trigger**: our own site goes live (set up once), then a recurring
+routine and any alert.
+**Inputs**: our own site's URLs, host, owners, risk level.
 **Output**: a monitoring set-up, a weekly log, and incident notes.
+
+We never host or sign in to a client's site (4qt, 4rz): these steps
+are run on our own site; for a client's site they are advice in the
+chat, and the client or their host does them.
 
 ## Set up monitoring
 
@@ -91,7 +95,9 @@ when it will be. [judgment]
 
 ## The first 90 minutes: an incident clock
 
-Use when a revenue path breaks on a peak day. Mitigate first, find
+A client's own people run this on their site; we hold no access there
+and watch nothing (4qt, 4rz). Use when a revenue path breaks on a
+peak day. Mitigate first, find
 the cause second: roll back or switch off the last change, then
 investigate. [S240] Keep a working record from the first minute; it
 becomes the written follow-up. [S240] Roles: the operations-manager
@@ -172,9 +178,8 @@ proofs; and do not hide a consent banner or bypass it to look faster.
 
 ## Decision points
 
-- Expired certificate: renew at once (Tier 1, inside a mandate; else
-  prepare it and tell the operations-manager) and fix the
-  automation.
+- Expired certificate: on our own site renew at once (Tier 1) and fix
+  the automation.
 - Hacked site: take it offline (503), preserve logs, restore from a
   clean backup made before the intrusion, rotate every password and key,
   then patch the cause. Tell the operations-manager; the client

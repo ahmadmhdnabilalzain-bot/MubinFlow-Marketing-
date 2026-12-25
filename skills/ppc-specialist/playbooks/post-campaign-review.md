@@ -35,8 +35,7 @@ verification reports, optimisation log, invoices, tracking data.
 7. Attach screenshots of each live unit and the final creative.
 8. Write recommendations: keep, cut, change, test next, with the
    evidence for each; one page.
-9. Offer a presentation only when the client asked; otherwise send the
-   pack with a 10-line summary.
+9. Send the written pack; there is no presentation or call (4wz).
 10. Done when a person who was not on the campaign can follow what ran,
     what it cost, what it gave and what to do next.
 

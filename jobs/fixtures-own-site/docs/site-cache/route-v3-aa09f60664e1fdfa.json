@@ -1,0 +1,367 @@
+{
+  "routes": [
+    {
+      "point": "ar-two-leads",
+      "parts": [
+        "firstScreen",
+        "/"
+      ],
+      "why": "The two Arabic versions of the lead are on the first screen and the Home page."
+    },
+    {
+      "point": "ar-latin-first",
+      "parts": [
+        "/",
+        "/insurance-brokers",
+        "/marketing",
+        "home"
+      ],
+      "why": "Arabic paragraphs and search titles that open on a Latin name sit on the Home and product pages."
+    },
+    {
+      "point": "ar-footer",
+      "parts": [
+        "/"
+      ],
+      "why": "The footer lines are added by code across the site, so the point is answered through the Home page."
+    },
+    {
+      "point": "ar-repeat-marketing",
+      "parts": [
+        "/marketing"
+      ],
+      "why": "The repeated claim is in the last Arabic paragraph of the Marketing page."
+    },
+    {
+      "point": "ar-home-stiff",
+      "parts": [
+        "/",
+        "home"
+      ],
+      "why": "The padded approval sentence is in the Home copy."
+    },
+    {
+      "point": "ar-calendar-waiting",
+      "parts": [
+        "turns"
+      ],
+      "why": "The content calendar line belongs to the screen turns."
+    },
+    {
+      "point": "ar-tanwin-hr",
+      "parts": [
+        "/",
+        "/insurance-brokers",
+        "/contact",
+        "firstScreen",
+        "turns",
+        "contactForm",
+        "home"
+      ],
+      "why": "The demo wording must be spelled one way wherever it appears, and «(HR)» is in the turns and on the Insurance Brokers page."
+    },
+    {
+      "point": "claims-rows",
+      "parts": [
+        "claimsList",
+        "home",
+        "/"
+      ],
+      "why": "The claim about results needs a sourced row, or must be cut from the Home copy."
+    },
+    {
+      "point": "gr-service-timers",
+      "parts": [
+        "/",
+        "home",
+        "/insurance-brokers"
+      ],
+      "why": "The timer wording is on the Home and Insurance Brokers pages."
+    },
+    {
+      "point": "gr-producers",
+      "parts": [
+        "/insurance-brokers"
+      ],
+      "why": "The commission term is on the Insurance Brokers page."
+    },
+    {
+      "point": "gr-marketing-h1",
+      "parts": [
+        "/marketing"
+      ],
+      "why": "This is the Marketing page heading."
+    },
+    {
+      "point": "gr-demo-label",
+      "parts": [
+        "firstScreen",
+        "turns",
+        "/insurance-brokers",
+        "/marketing"
+      ],
+      "why": "The demo data label appears beside the screens in each of these places."
+    },
+    {
+      "point": "gr-footer-det",
+      "parts": [
+        "/"
+      ],
+      "why": "The footer licence line is added by code, so the point is answered through the Home page."
+    },
+    {
+      "point": "gr-lang-switch",
+      "parts": [
+        "firstScreen"
+      ],
+      "why": "Code adds the language switch, which the reviewer raised on the first screen menu."
+    },
+    {
+      "point": "gr-contact-cues",
+      "parts": [
+        "none"
+      ],
+      "why": "No words can change until the client supplies a phone, address or hours, so this is a question for the account manager."
+    },
+    {
+      "point": "gr-legal-not-cleared",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "The legal wording stays uncleared and any change of substance remains with the managing director."
+    },
+    {
+      "point": "ar2-home-singular",
+      "parts": [
+        "home"
+      ],
+      "why": "The singular address is in the Home Marketing line."
+    },
+    {
+      "point": "ar2-ai-wording",
+      "parts": [
+        "home",
+        "/marketing",
+        "claimsList"
+      ],
+      "why": "The wording is in the Home Marketing line, on the Marketing page and in claim c9."
+    },
+    {
+      "point": "ar2-marketing-mismatch",
+      "parts": [
+        "/marketing"
+      ],
+      "why": "English and Arabic on the Marketing page must name the same doer."
+    },
+    {
+      "point": "ar2-faq-approve",
+      "parts": [
+        "/marketing"
+      ],
+      "why": "FAQ 2 is on the Marketing page."
+    },
+    {
+      "point": "ar2-button-names",
+      "parts": [
+        "/marketing",
+        "/",
+        "home",
+        "firstScreen",
+        "turns"
+      ],
+      "why": "The quoted labels and the Start buttons must match across these places."
+    },
+    {
+      "point": "ar2-latin-first",
+      "parts": [
+        "/insurance-brokers"
+      ],
+      "why": "FAQ 1 is on the Insurance Brokers page."
+    },
+    {
+      "point": "ar2-faq-terms",
+      "parts": [
+        "/insurance-brokers",
+        "turns"
+      ],
+      "why": "The Insurance Brokers FAQ, body and screen text must use the same terms."
+    },
+    {
+      "point": "ar2-closing",
+      "parts": [
+        "home"
+      ],
+      "why": "This is the Home closing section."
+    },
+    {
+      "point": "gr2-ai-people",
+      "parts": [
+        "home",
+        "/marketing",
+        "claimsList"
+      ],
+      "why": "The Home Marketing line, its matching Marketing page wording and claim c9 change together."
+    },
+    {
+      "point": "gr2-contact-start",
+      "parts": [
+        "/contact"
+      ],
+      "why": "The Contact page points to a Start button that it does not offer."
+    },
+    {
+      "point": "gr2-software-sells",
+      "parts": [
+        "home",
+        "/about"
+      ],
+      "why": "The sentence is in the Home block and on About."
+    },
+    {
+      "point": "gr2-google-spelling",
+      "parts": [
+        "home"
+      ],
+      "why": "The differing spelling is in the Home Marketing line."
+    },
+    {
+      "point": "s2-1",
+      "parts": [
+        "home",
+        "/marketing",
+        "claimsList"
+      ],
+      "why": "These hold the Home Marketing line, the Marketing page and claim c9."
+    },
+    {
+      "point": "s2-2",
+      "parts": [
+        "home",
+        "/",
+        "/insurance-brokers",
+        "/marketing",
+        "/about",
+        "/contact",
+        "firstScreen",
+        "turns",
+        "contactForm"
+      ],
+      "why": "The Home Marketing line changes, and every non-legal Arabic text must be searched for singular address."
+    },
+    {
+      "point": "s2-3",
+      "parts": [
+        "/marketing",
+        "/",
+        "home",
+        "/contact",
+        "firstScreen",
+        "turns"
+      ],
+      "why": "One Start label must be used on every page, button and quotation."
+    },
+    {
+      "point": "s2-4",
+      "parts": [
+        "firstScreen",
+        "/"
+      ],
+      "why": "Both Arabic leads must carry the same Marketing sentence."
+    },
+    {
+      "point": "s2-5",
+      "parts": [
+        "/marketing"
+      ],
+      "why": "FAQ 2 is on the Marketing page."
+    },
+    {
+      "point": "s2-6",
+      "parts": [
+        "contactForm"
+      ],
+      "why": "The product field options belong to the contact form."
+    },
+    {
+      "point": "s2-7",
+      "parts": [
+        "claimsList",
+        "/about",
+        "/contact"
+      ],
+      "why": "The sources are corrected in the claims list, and the About and Contact claims need rows linked to them."
+    },
+    {
+      "point": "s2-8",
+      "parts": [
+        "/",
+        "claimsList"
+      ],
+      "why": "The code-added footer line is answered through the Home page, and its source is recorded with the claims."
+    },
+    {
+      "point": "s2-9",
+      "parts": [
+        "legalChanges",
+        "contactForm"
+      ],
+      "why": "The legal page titles and names change, and the form's reference to the privacy page must use the same name."
+    },
+    {
+      "point": "s2-10",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "The singular heading is on the Privacy page."
+    },
+    {
+      "point": "s2-11",
+      "parts": [
+        "home"
+      ],
+      "why": "Only the Home about block is rewritten."
+    },
+    {
+      "point": "s2-12",
+      "parts": [
+        "/insurance-brokers",
+        "turns",
+        "home",
+        "/"
+      ],
+      "why": "The shared broker terms must match in the body, FAQ, screen text and Home copy."
+    },
+    {
+      "point": "s2-13",
+      "parts": [
+        "/about",
+        "home"
+      ],
+      "why": "The two Arabic sentences are on About and in the Home closing."
+    },
+    {
+      "point": "s2-14",
+      "parts": [
+        "/",
+        "/insurance-brokers",
+        "/marketing",
+        "/about",
+        "/contact",
+        "firstScreen",
+        "turns",
+        "contactForm",
+        "home",
+        "legalChanges",
+        "claimsList"
+      ],
+      "why": "Glosses and the Arabic check must be redone for every changed text in any part."
+    },
+    {
+      "point": "s2-15",
+      "parts": [
+        "none"
+      ],
+      "why": "This is a message to the client that changes no site words and does not hold the next version."
+    }
+  ]
+}

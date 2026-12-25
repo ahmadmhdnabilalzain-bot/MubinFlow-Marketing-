@@ -8,7 +8,7 @@ const PACK = 'skills/film-editor';
 const read = (p) => fs.readFileSync(`${PACK}/${p}`, 'utf8');
 const FILES = ['library/h4/premiere-and-ae-reference.md',
   'library/h4/resolve-edit-page.md', 'library/h4/final-cut-reference.md',
-  'library/h4/avid-and-frameio.md', 'frameworks/code-rendered-video.md'];
+  'library/h4/avid-and-frameio.md'];
 
 test('each file cites a D48 source that exists in sources.md', () => {
   const src = read('sources.md');
@@ -19,10 +19,13 @@ test('each file cites a D48 source that exists in sources.md', () => {
   }
 });
 
-test('the Remotion terms and the index link are in place', () => {
+// settled 5az: Remotion stays out; code-rendered video is HyperFrames
+test('HyperFrames stands, Remotion is out, the index link is in place', () => {
   const t = read('frameworks/code-rendered-video.md');
-  assert.match(t, /up to 3 people/);
-  assert.match(t, /USD 0\.01 a render/);
+  assert.match(t, /\*\*Remotion is not used\*\* \(settled 5az\)/);
+  assert.match(t, /no\s+Remotion code or licence enters a job/);
+  assert.match(t, /\[S14906\]/);
+  assert.match(read('sources.md'), /^## S14906$/m);
   assert.doesNotMatch(t, /not read here/);
   assert.match(read('library/h4/index.md'), /avid-and-frameio\.md/);
 });

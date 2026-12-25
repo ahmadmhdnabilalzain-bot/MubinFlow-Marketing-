@@ -60,8 +60,9 @@ From the browser-compatibility data behind MDN [S41123]:
 | `position-anchor` | 151 | 151 | 27 |
 | `popover` attribute | 114 | 125 | 17, iPhone 18.3 |
 
-MDN marks `anchor-name` and `position-area` Baseline 2026, newly
-available since January 2026 [S41124][S41125]. The data lists
+The Baseline data (web-features) dates the whole feature newly
+available from 8 December 2026: Chrome and Edge 157, Firefox 162,
+Safari 27. [S20601] The data lists
 `position-anchor` later than the others (Chrome and Firefox 151,
 Safari 27), so test the whole set with `CSS.supports` in the
 browsers you serve; do not infer it from one property. A phone that

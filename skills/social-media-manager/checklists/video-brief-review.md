@@ -33,10 +33,10 @@ Run before sending a `video-brief` to the Creative Director.
 - [ ] Audio plan names the source and rights; business accounts use
       cleared libraries.
 - [ ] Claims listed with the approver for each; the client's own expert
-      approves each before the shoot.
+      approves each before the film is made.
 - [ ] Talent releases and creator permit status noted; no minors
       without guardian consent.
 - [ ] Disclosure and AI labelling planned.
 - [ ] Cut-downs and cover frame listed.
-- [ ] Dates for shoot, first cut, review and publish agreed.
+- [ ] Dates for client filming (if any), first cut, review and publish agreed.
 - [ ] Links to the calendar row and the pillar.

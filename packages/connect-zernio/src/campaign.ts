@@ -108,13 +108,42 @@ export const boostedCampaign = (j: Job): string | null => {
  * 2026-12-21): `POST /v2/campaigns/status-changes`, body `{ status:
  * active|paused, campaigns: [{ platformCampaignId, platform }] }`, an
  * idempotency key, and a `202` job whose result has one row each. */
+export const statusChangeRequest = (key: string, campaignId: string,
+  platform: string, status: "active" | "paused", intent: string): Req =>
+  ({ method: "POST", url: `${ZERNIO_API}/campaigns/status-changes`,
+    headers: { ...auth(key), "content-type": "application/json",
+      // one key for one intent: the service answers a repeated key from
+      // its memory for a day, without doing anything
+      "idempotency-key": `${status}:${campaignId}:${intent}` },
+    body: JSON.stringify({ status, campaigns: [{
+      platformCampaignId: campaignId, platform }] }) });
+
 export const pauseRequest = (key: string, campaignId: string,
-  platform: string): Req => ({ method: "POST", url:
-  `${ZERNIO_API}/campaigns/status-changes`,
-headers: { ...auth(key), "content-type": "application/json",
-  "idempotency-key": `pause:${campaignId}` },
-body: JSON.stringify({ status: "paused", campaigns: [{
-  platformCampaignId: campaignId, platform }] }) });
+  platform: string, intent: string): Req =>
+  statusChangeRequest(key, campaignId, platform, "paused", intent);
+
+/** A campaign's own status read from its network now. Docs: https://
+ * docs.zernio.com/v2/ads/get-campaign-live-status (read 2026-12-23). */
+export const liveStatusRequest = (key: string, campaignId: string): Req =>
+  ({ method: "GET", headers: auth(key), url: `${ZERNIO_API}/campaigns/${
+    encodeURIComponent(campaignId)}/live-status` });
+
+export type CampaignState = "live" | "paused" | "ended" | "unknown";
+
+/** The network's own word for the status; `unknown` when it was not
+ * read now (no live read on that network, or the call failed). */
+export function readLiveStatus(body: unknown): CampaignState {
+  const b = (body ?? {}) as { platformStatus?: unknown;
+    statusReadAt?: unknown };
+  if (!b.statusReadAt || typeof b.platformStatus !== "string") {
+    return "unknown";
+  }
+  const s = b.platformStatus.toLowerCase();
+  if (/^(active|enable|enabled)$/.test(s)) return "live";
+  if (/^(paused|disable|disabled)$/.test(s)) return "paused";
+  return /removed|deleted|archived|completed|cancel/.test(s) ? "ended"
+    : "unknown";
+}
 
 /** The `platform` values the status change takes. Docs: https://docs.
  * zernio.com/ad-campaigns/update-ad-campaign-status (read 2026-12-21):

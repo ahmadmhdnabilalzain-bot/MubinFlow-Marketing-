@@ -244,27 +244,30 @@ About a fifth, with a 10 per cent reserve. `small-budget-ideas.md`.
 
 A client with AED 12,000 and a kitchen. One hero film or six pieces?
 
-One idea, six pieces from a half-day shoot. `small-budget-ideas.md`.
+One idea, six pieces from a half-day the client films (advice: we shoot
+nothing). `small-budget-ideas.md`.
 
 ### Q76
 
-Why is contingency not a percentage?
+Why is a production reserve not a percentage?
 
-It is a cost-sheet line priced from open lines; the price rule the owner's fixed
-price holds the margin. `production-quotes.md`.
+It is a list of likely second attempts on the open parts; a flat share pads
+the fixed parts. `production-quotes.md`.
 
 ### Q77 (expert)
 
-What base does contingency apply to?
+Which parts carry the reserve?
 
-Open lines (day-rated, still movable), not committed lines. `production-
-quotes.md`.
+Open parts (crew days, locations, travel, post rounds), never committed parts
+or media. `production-quotes.md`.
 
 ### Q78 (selection)
 
-A quote with an unclear total. Apply contingency to it?
+A film is dropped from a bundle of two shot on one day. Keep the bundle's
+advantage?
 
-First ask for the pre-contingency total. `production-quotes.md`.
+No; re-plan from the supplier in writing, since it may fall away.
+`production-quotes.md`.
 
 ### Q79
 

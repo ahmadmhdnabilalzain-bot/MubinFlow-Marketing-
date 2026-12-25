@@ -14,6 +14,9 @@ blog, news, articles, "sell online" or "add a shop".
 Inputs: how the client takes work today, opening hours and days, the
 languages, who answers, the tools the client already uses, the build
 choice.
+Languages: the client chooses them on the order. Where this file says
+"both languages" or "English and Arabic", read: each language the
+client chose. With one language, add no other.
 Output: a one-page decision sheet per job, a test log, a `qa-report`.
 
 Verified: 2026-12-20. Rules of thumb here are our judgement and carry
@@ -69,10 +72,10 @@ same UAE hour.
 **The confirmation.** Send it at once, by the channel the visitor gave,
 and keep it short. It carries: what was booked, the day and hour in
 UAE time, the place with a map link, who to contact, how to change or
-cancel, and what to bring. One message in English and one in Arabic
-(Modern Standard Arabic by default; Emirati Arabic only where the
-client's voice file asks for it). Do not send a mixed paragraph; send
-the visitor's chosen language first and the other beneath it.
+cancel, and what to bring. Write it in each language the client chose
+(Arabic is Modern Standard unless they ask for a dialect). Do not send
+a mixed paragraph; send the visitor's own language first and any
+other beneath it.
 
 **Change and cancel.** One link in the confirmation changes or cancels
 the booking without a call. Say the client's own rule for late

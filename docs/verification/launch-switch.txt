@@ -1,0 +1,41 @@
+The launch by one switch: what was run (23 Dec 2026). Stand-ins and a
+local Apache only: no real host, no real account.
+
+Real Apache 2.4.58: docs/verification/launch-switch-apache.txt
+
+Every call, stopped before and after it
+  packages/site-deploy/tests/switch-kill.test.ts: a first publish, a
+  second, a way back, a way back to the release before; at each call the
+  client changes nothing, a rule, empties .htaccess, a page, a picture,
+  or adds a file. release-kill.test.ts: the same for Netlify and Vercel
+  with the client releasing something of their own.
+
+One planted fault for each point
+  Run from packages/site-deploy: node scripts/plant-faults.mjs (exit 0)
+  caught  1 writes outside our folder: 15 failed | 38 passed (53)
+  caught  2 switches without proof: 4 failed | 49 passed (53)
+  caught  3 writes over their file from an old read: 1 failed | 52 passed (53)
+  caught  3 drops their lines when switching: 11 failed | 42 passed (53)
+  caught  4 goes back to the kept copy, not to their file of now: 4 failed | 49 
+  caught  5 does not mend its own half write: 2 failed | 51 passed (53)
+  caught  6 clears a folder that is not ours: 1 failed | 52 passed (53)
+  caught  7 writes into a folder that was there: 12 failed | 41 passed (53)
+  caught  releases: takes theirs off production: 6 failed | 47 passed (53)
+  caught  releases: goes over a newer release: 3 failed | 50 passed (53)
+  caught  redirects: takes a form their rules redirect: 3 failed | 50 passed (53
+  caught  releases: stays over theirs in silence: 1 failed | 52 passed (53)
+  12 planted, 0 survived
+
+The four address forms, and a release of theirs during a Vercel build
+  switch-forms.test.ts, release-meanwhile.test.ts, and the Apache run
+  (their own force-https and www rules below our block).
+
+The real app in Chromium
+  apps/web/scripts/wave1-launch-live.ts (exit 0): a host that does not
+  follow our rules: nothing written, the card says so; then published by
+  one switch; their own files unchanged; their added rule kept by the way
+  back. 24 screens, no sideways scroll.
+  apps/web/scripts/wave1-launch-team-live.ts (exit 0): told now: 4; a
+  held launch let go by the team's button.
+  New client sentences stay English until their Arabic is reviewed:
+  apps/web/tests/team-launch.test.ts.

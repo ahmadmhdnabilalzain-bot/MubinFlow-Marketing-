@@ -67,8 +67,9 @@ Values must match what the shopper sees. [S30][S9]
 - Price, availability and delivery on the page equal the feed.
 - Mobile load meets LCP 2.5 seconds or better. [S12]
 - No claim a customer could not check on the page.
-- Done when a stranger can answer "what is it, what does it cost, when
-  does it arrive, how do I return it" in 10 seconds. [judgment]
+- Done when an automated cold reader shown the page can answer "what is
+  it, what does it cost, when does it arrive, how do I return it".
+  [judgment]
 
 ## When the standard move is wrong
 

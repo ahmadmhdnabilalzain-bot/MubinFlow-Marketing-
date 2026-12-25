@@ -1,0 +1,29 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: A broad glass lens rests over the real company medical and broker insurance screens, labelled MubinFlow - Insurance Brokers, Live, with Book a demo. Beside them, MubinFlow - Marketing, Live, is a sharp studio still of unlettered brand materials under the same light, with Start Marketing. MubinFlow wordmark above.
+Look: Headline #10151C on #F4F6F8; lead #434C59 on #F4F6F8; primary button #10151C on #F7C948; secondary #F4F6F8 on #232B36. Inter Display, Inter;, line height 1.7, untracked. Cool paper, refracting glass, generous space.
+Motion, shown as one still moment: The lens glides across as you scroll, taking each product from soft depth into crisp focus. Reduced motion shows both sharp.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "See your whole business clearly"
+Lead: "Complete sector systems from MubinFlow: MubinFlow - Insurance Brokers for everything in insurance broking, MubinFlow - Marketing for everything in marketing, built for UAE companies of every size."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing"
+Status marks: "Live"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-insurance, company-medical): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+=== round 2 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: A broad glass lens rests over the real company medical and broker insurance screens, labelled MubinFlow - Insurance Brokers, Live, with Book a demo. Beside them, MubinFlow - Marketing, Live, is a sharp studio still of unlettered brand materials under the same light, with Start Marketing. MubinFlow wordmark above.
+Look: Headline #10151C on #F4F6F8; lead #434C59 on #F4F6F8; primary button #10151C on #F7C948; secondary #F4F6F8 on #232B36. Inter Display, Inter;, line height 1.7, untracked. Cool paper, refracting glass, generous space.
+Motion, shown as one still moment: The lens glides across as you scroll, taking each product from soft depth into crisp focus. Reduced motion shows both sharp.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "See your whole business clearly"
+Lead: "Complete sector systems from MubinFlow: MubinFlow - Insurance Brokers for everything in insurance broking, MubinFlow - Marketing for everything in marketing, built for UAE companies of every size."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing"
+Status marks: "Live"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-insurance, company-medical): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+The last picture was wrong. Correct exactly these faults: Inside the Insurance Brokers screenshot, under the 'Premiums' heading: garbled or misspelt body text, reading like 'Complse invoices per policy, what has been pain and…' instead of 'Compose/Complete … paid'.; Inside the Insurance Brokers screenshot, top tab row: misspelt tab label, reading like 'Pradacer commission' instead of 'Producer commission'.; Inside the Insurance Brokers screenshot, around and under the glass disc: several half-formed, smeared or broken words and figures (the top tabs and header fragments, 'AE…', 'AED 519,872.50' with deformed digits).; Inside the Insurance Brokers screenshot, the first amount under 'Total' appears to read 'UAE 425,722.50' instead of 'AED …'..

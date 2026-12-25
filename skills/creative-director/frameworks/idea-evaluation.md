@@ -81,7 +81,8 @@ three results in the `creative-direction` (swap line already there).
 1. List the candidate ideas in one line each, no art.
 2. Score the four gates, noting the evidence for each score.
 3. Show the client the top two with a recommendation. A client given
-   five options chooses the safest; give two and a view.
+   five options chooses the safest; give two and a view. A logo order
+   shows five routes.
 4. Record the choice and the reason in the `creative-direction`.
 
 ## When the standard move is wrong

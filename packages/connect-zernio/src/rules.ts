@@ -87,7 +87,10 @@ export type PostIn = { content: string; idempotencyKey: string;
   externalId?: string;
   /** When the client's approval of this post was given. Kept here: it
    * is never sent to Zernio. */
-  approval?: { at: string } };
+  approval?: { at: string };
+  /** The time the month's calendar gave the post. Kept here: it is
+   * never sent to Zernio. */
+  calendarAt?: string };
 
 /** Why a post is not allowed, or null. A post with no schedule field
  * would sit as a draft and never post: the quiet failure. */
@@ -135,7 +138,7 @@ export function postRequest(key: string, i: PostIn): Req {
   const bad = postFault(i);
   if (bad) throw new Error(`post refused: ${bad}`);
   const { idempotencyKey, aiGenerated, alsoStory, tiktokSettings, dryRun,
-    approval: _a, ...rest } = i;
+    approval: _a, calendarAt: _cal, ...rest } = i;
   type Dest = PostIn["platforms"][number];
   const dest = (p: Dest, story: boolean) => {
     const { platformSpecificData, contentType: _t, ...d } = p;
@@ -179,7 +182,9 @@ export function postOutcome(status: number, body: unknown):
   if (status === 201 || status === 200 || status === 202) return "posted";
   if (status === 207) return "partial";
   const e = (body as { error?: { retryable?: boolean } })?.error;
-  if (status === 429 || status >= 500 || e?.retryable === true) {
+  // 408 and 409 do not say the post was not made
+  if (status === 408 || status === 409 || status === 429 || status >= 500
+    || e?.retryable === true) {
     return "retry";
   }
   return "refused";

@@ -2,8 +2,9 @@
 
 Verified: 2026-12-16
 
-**Trigger**: a build is on staging, a live page changed, a weekly
-routine, or a client reports "something is wrong on mobile".
+**Trigger**: a build is on staging, our own site changed or its weekly
+routine, or a client reports "something is wrong on mobile" (an
+answer in the chat: no watch on their site after delivery, 4rz).
 **Inputs**: `landing-page-build` or the live URL list, `landing-page-spec`
 (the main action), `measurement-plan` (events to expect), and the
 latest `qa-report` to compare against.
@@ -25,8 +26,9 @@ inbox or a flagged test route, never to a client's live CRM or phone.
    so add a keyboard pass. See
    [accessibility](../frameworks/accessibility-aa.md). Done when each
    page has counts and a list of selectors.
-2. **Responsive screenshots.** Load each page at 320, 375, 768 and 1280
-   pixels in English and Arabic; save full-page screenshots; compare
+2. **Responsive screenshots.** Load each page at 320, 390, 768, 1024,
+   1440 and 1920 pixels, and a phone held sideways, in English and Arabic; save
+   full-page screenshots; compare
    against the previous run and flag a pixel change over about 2%.
    [judgment] Also check: no horizontal scroll (document width equals
    viewport width), sticky bars not covering the form, and the main
@@ -53,7 +55,7 @@ inbox or a flagged test route, never to a client's live CRM or phone.
 A headless browser (the pack's agents have Chromium with Playwright)
 gives the screenshots and the form path; a command-line scanner gives
 the accessibility counts. Pass `--trace off` unless debugging. Keep
-requests few: five pages at four widths is twenty loads; do not crawl
+requests few: five pages at seven widths is thirty-five loads; do not crawl
 a live site faster than one request a second. [judgment]
 
 ```js
@@ -76,13 +78,13 @@ Checked: run on the agent environment's Chromium with Playwright,
 
 ```
 UX check <date> <site> <build>
-Pages: n  Widths: 4  Languages: en, ar
+Pages: n  Widths: 7  Languages: en, ar
 A11y: counts per category, new since last run
 Layout: pages with scroll, overlap, or >2% change
 Flows: path, result, failing step
 Vitals (lab, median of 3): LCP, CLS, blocking time, change
 Links: flagged, real, false, blocked
-Action: Tier 1 done in mandate (log id) | prepared (Tier 2) | client
+Action: Tier 1 done on our site (log id) | prepared (Tier 2) | client
 ```
 
 ## Decisions
@@ -90,7 +92,7 @@ Action: Tier 1 done in mandate (log id) | prepared (Tier 2) | client
 - A new accessibility failure on the main path or a failed form path is a
   blocker for a release; stop and tell the operations-manager.
 - A broken internal link to a moved page with a certain target: Tier 1,
-  fix and log inside a maintenance mandate under
+  on our own site fix and log under
   [auto-fix limits](../frameworks/auto-fix-limits.md);
   everything else is a proposal.
 - A vital that regresses by over 20% against the last run: find the

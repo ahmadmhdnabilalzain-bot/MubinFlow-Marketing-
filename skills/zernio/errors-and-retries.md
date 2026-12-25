@@ -87,8 +87,9 @@ retried: create a new post [S9].
 
 Decision rule:
 - Retry once for `platform_error`, `system_error` and
-  `platform_rate_limit` after the wait; hand-post if it fails again,
-  then log (the scheduling playbook's rule).
+  `platform_rate_limit` after the wait. If it fails again, send the
+  client the files and the caption to post themselves, in the app and
+  by e-mail, then log; nobody of ours posts by hand.
 - Never retry `user_content` unchanged.
 
 ## Codes worth knowing

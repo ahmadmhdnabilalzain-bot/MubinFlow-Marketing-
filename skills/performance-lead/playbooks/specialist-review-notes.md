@@ -3,15 +3,14 @@
 Verified: 2026-12-14 (vendor pages re-read: [S18224], [S18225]; the
 note shape is the agency's own method). **Trigger.** You return or sign off a
 specialist's artifact, the same fault appears twice, a specialist's
-returns pass the second round, or the person who coaches the team
-asks for a pattern report. **Who coaches.** Hiring, one-to-ones,
-pay and development are a person's job (the Managing Director or the
-agency's human lead; the managing director's pack covers hiring). You
-do not manage people. You write notes that teach, keep a pattern log
-and give the coach what they need. The sign-off decision itself is in
+returns pass the second round, or the Managing Director asks for a
+pattern report. **Who acts on it.** The specialists are agents: nobody
+is hired or paid, and no person coaches them. You write notes that
+teach, keep a pattern log and give the Managing Director what a change
+of brief, checklist or pack needs. The sign-off decision itself is in
 [plan sign-off](plan-signoff.md).
-**Output.** A review note per artifact; a monthly pattern sheet for
-the coach.
+**Output.** A review note per artifact; a monthly pattern sheet for the
+Managing Director.
 
 ## A review note (the shape)
 
@@ -39,7 +38,7 @@ language; short sentences.
   150 has no conversion history behind it" not "you did not think".
 - Never rewrite the work; name the fix and let the specialist make it.
 - Teach one principle a note. A pattern across notes becomes a
-  playbook line, a checklist item or a coach's topic.
+  playbook line, a checklist item or a change of brief.
 - Return, do not patch, when a must-pass line fails.
 - Recompute at least three numbers and say which ones; a specialist
   learns more from "I recomputed X and got Y" than from "check
@@ -60,16 +59,16 @@ Reason codes: tracking, target not from economics, platform number
 used as proof, no stop-loss, no owner or date, claim without proof,
 structure over data, capacity ignored, language or consent.
 
-Monthly, for the coach, one page:
+Monthly, for the Managing Director, one page:
 
 - count of returns by role and by code;
 - the repeat faults (same code twice for one person) with the note
   that taught it;
 - the median rounds to pass;
 - one thing each role does well;
-- a suggested topic for a one-to-one or a team session, with the
-  checklist line it comes from;
-- anything that is not coaching: a missing tool, a vague brief, a
+- a suggested change to a brief or checklist, with the checklist line
+  it comes from;
+- anything a note cannot fix: a missing tool, a vague brief, a
   client delay.
 
 A returned plan twice goes to the Managing Director with the pattern
@@ -106,7 +105,7 @@ AED 150 on form fills, AED 133 a day, no brand exclusions. Note:
   excluded, stop-loss at AED 1,200 per qualified lead for two reads,
   owner and date.
 - Pattern log row: code "target not from economics"; if it recurs
-  for this specialist, the coach is told.
+  for this specialist, the Managing Director is told.
 
 ## Failure modes
 
@@ -114,7 +113,7 @@ AED 150 on form fills, AED 133 a day, no brand exclusions. Note:
 - Notes that blame the person.
 - Praise that is generic.
 - Fixing the artifact for the specialist, who then never learns.
-- A pattern log nobody reads: send it to the coach monthly.
+- A pattern log nobody reads: send it to the Managing Director monthly.
 
 ## Effort
 

@@ -1,10 +1,14 @@
 // The host's model setting: each kind and purpose names its provider
 // and model; the record says who chose and what the provider reported.
 // A setting can only name a model on org/gen-models.json (4pa, 4pc).
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   CLIENT, dec, falQueue, request, rig, scripted, sheet,
 } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const record = async (r: any, ref: string) => JSON.parse(dec(
   (await r.files.read(CLIENT, ref)).bytes));

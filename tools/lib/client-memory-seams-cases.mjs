@@ -43,7 +43,8 @@ function seams(writes, perf, bytes, seen) {
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-fx${++jobs}`,
     pictures: async () => ({ bytes, standIn: false }),
     performanceOf: async () => perf,
-    briefOf: async () => ({ business: 'Fixture Bakery', sector: 'bakery',
+    briefOf: async () => ({ languages: ['en'],
+        business: 'Fixture Bakery', sector: 'bakery',
       goals: 'orders', tone: 'warm' }) });
 }
 const seen = () => ({ write: [], repair: [], seat: [] });

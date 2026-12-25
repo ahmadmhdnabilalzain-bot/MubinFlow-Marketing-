@@ -15,7 +15,7 @@ const tmp = () => mkdtempSync(path.join(tmpdir(), "glb-"));
 const model = (o: object = {}) => ({ kind: "glb", file: "m.glb", size: 20,
   licence: "CC0-1.0", source: "made for the test", ...o });
 const shotWith = (m: object, secs = 2): ShotInput => ({ version: 1,
-  name: "glb", seed: 3, canvas: { width: 270, height: 480, fps: 12,
+  name: "glb", seed: 3, canvas: { width: 270, height: 480, fps: 24,
     seconds: secs },
   objects: [{ id: "thing", model: m as never, position: [0, 0, 0],
     material: { baseColor: "#ffffff" }, physics: { mode: "none" } }],
@@ -172,7 +172,7 @@ describe.skipIf(!three.ok)("a supplied GLB rendered in Three.js", () => {
   it("plays the clip: a later frame moves, a still model does not",
     async () => {
       const diff = async (s: ShotInput) => {
-        const a = await run(s, 1), b = await run(s, 13);
+        const a = await run(s, 1), b = await run(s, 25);
         return meanAbsDiff(readFrame(a.files[0]!), readFrame(b.files[0]!));
       };
       const moving = await diff(shotWith(model({ clip: "spin" })));

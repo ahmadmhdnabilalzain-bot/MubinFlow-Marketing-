@@ -106,7 +106,8 @@ File: `library/m1/mqm-and-iso-17100.md`
 ### QM17 [expert]
 Why is a clean ASR transcript not proof of a good pronunciation hint?
 Expected answer: Recognition accepts readings a listener would reject; it
-proves recognisability only. A native listener decides accent.
+proves recognisability only. The Arabic gate decides; no person or native
+listener is asked.
 File: `library/m1/speech-phoneme-hints.md`
 
 ### QM18 [expert]

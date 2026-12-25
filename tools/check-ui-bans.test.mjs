@@ -31,22 +31,18 @@ test('hand-drawn SVG over 28 px fails; a 24 px icon passes', () => {
   has('a.svg', '<svg viewBox="0 0 800 600"><g/></svg>', 'svg-art');
 });
 
-test('pure black and off-band voids fail; #08080A passes', () => {
-  has('a.html', css('body{background:#000}'), 'pure-black');
-  has('a.css', 'x{background-color:rgb(0,0,0)}', 'pure-black');
-  has('a.tsx', "s={{ background: '#000000' }}", 'pure-black');
-  has('a.css', 'x{background:#050505}', 'off-band-void');
-  has('a.css', 'x{background:#111}', 'off-band-void');
-  clean('a.css', 'x{background:#08080A}', 'off-band-void');
-  clean('a.css', 'x{background:#08080A}', 'pure-black');
-  clean('a.css', 'x{background:#1a1a22}', 'off-band-void');
+test('a black or near-black ground passes: no gate holds it (5bb)', () => {
+  for (const v of ['#000', '#000000', 'black', '#050505', '#111', '#08080A']) {
+    assert.deepEqual(scanText('a.css', `x{background:${v}}`), [], v);
+  }
+  assert.deepEqual(scanText('a.css', 'x{color:#fff;background:#000}'), []);
 });
 
 test('purple-to-cyan and rainbow gradients fail', () => {
   const pc = 'x{background:linear-gradient(90deg,#8b5cf6,#06b6d4)}';
   has('a.css', pc, 'neon-gradient');
   has('a.css', 'x{background:linear-gradient(#ff0000,#ffff00,#00ff00,'
-    + '#00ffff,#0000ff)}', 'neon-gradient');
+    + '#00ff66,#0000ff)}', 'neon-gradient');
   has('a.tsx', '<div className="bg-gradient-to-r from-purple-500 '
     + 'to-cyan-400"/>', 'neon-gradient');
   clean('a.css', 'x{background:linear-gradient(#08080A,#12121A)}',
@@ -55,7 +51,7 @@ test('purple-to-cyan and rainbow gradients fail', () => {
 
 test('neon glows fail; a 4 px state dot passes', () => {
   has('a.css', 'x{box-shadow:0 0 24px rgba(139,92,246,.8)}', 'neon-glow');
-  has('a.css', 'x{text-shadow:0 0 18px #00ffff}', 'neon-glow');
+  has('a.css', 'x{text-shadow:0 0 18px #00ff66}', 'neon-glow');
   clean('a.css', 'x{box-shadow:0 0 4px rgba(120,220,160,.9)}', 'neon-glow');
   clean('a.css', 'x{box-shadow:0 24px 48px rgba(8,8,10,.08)}', 'neon-glow');
 });
@@ -167,28 +163,29 @@ test('direct image-model calls fail outside the gateway', () => {
 });
 
 test('a reviewed exception on the line is honoured', () => {
-  const t = 'x{background:#000} /* ui-bans-allow: pure-black */';
-  clean('a.css', t, 'pure-black');
+  const t = 'x{box-shadow:0 0 20px #00ff66} /* ui-bans-allow: neon-glow */';
+  clean('a.css', t, 'neon-glow');
 });
 
 test('ratchet: a new breach fails, an old one passes', () => {
-  const found = countBy(scanText('lab/x/a.css', 'x{background:#000}'));
-  assert.deepEqual(compare(found, { 'lab/x/a.css': { 'pure-black': 1 } }),
+  const found = countBy(scanText('lab/x/a.css',
+    'x{box-shadow:0 0 20px #00ff66}'));
+  assert.deepEqual(compare(found, { 'lab/x/a.css': { 'neon-glow': 1 } }),
     { fresh: [], stale: [] });
   const fresh = compare(found, {}).fresh;
   assert.equal(fresh.length, 1);
-  assert.equal(fresh[0].rule, 'pure-black');
+  assert.equal(fresh[0].rule, 'neon-glow');
   const more = countBy(scanText('lab/x/a.css',
-    'x{background:#000}\ny{background:#000}'));
+    'x{box-shadow:0 0 20px #00ff66}\ny{box-shadow:0 0 20px #00ff66}'));
   assert.equal(compare(more, found).fresh.length, 1);
 });
 
 test('ratchet: the baseline only shrinks', () => {
-  const base = { 'a.css': { 'pure-black': 2 }, 'b.css': { 'svg-art': 1 } };
-  const found = { 'a.css': { 'pure-black': 1 },
-    'c.css': { 'pure-black': 5 } };
+  const base = { 'a.css': { 'neon-glow': 2 }, 'b.css': { 'svg-art': 1 } };
+  const found = { 'a.css': { 'neon-glow': 1 },
+    'c.css': { 'neon-glow': 5 } };
   const next = shrink(found, base);
-  assert.deepEqual(next, { 'a.css': { 'pure-black': 1 } });
+  assert.deepEqual(next, { 'a.css': { 'neon-glow': 1 } });
   assert.equal(compare(found, base).stale.length, 2);
 });
 
@@ -209,6 +206,18 @@ test('a minified page is scanned, not skipped', () => {
     + `<g/></svg>${pad}</body></html>`;
   assert.ok(!mini.includes('\n') && mini.length > 2000);
   has('a.html', mini, 'svg-art');
-  const css = '.a{color:red}'.repeat(300) + 'x{background:#000}';
-  has('a.css', css, 'pure-black');
+  const css = '.a{color:red}'.repeat(300) + 'x{box-shadow:0 0 20px #00ff66}';
+  has('a.css', css, 'neon-glow');
+});
+
+test('5bd: lettering drawn by code passes; other svg art still fails', () => {
+  const svg = (attrs, body) => `<svg width="480" height="120" ${attrs}>`
+    + `${body}</svg>`;
+  clean('a.html', svg('data-lettering="Mubin"', '<title>Mubin</title>'
+    + '<g><path d="M0 0L9 9"/></g>'), 'svg-art');
+  has('a.html', svg('data-lettering=""', '<path d="M0 0"/>'), 'svg-art');
+  has('a.html', svg('data-lettering="Mubin"', '<circle r="40"/>'), 'svg-art');
+  // a name merely typed in a font is not lettering
+  has('a.html', svg('data-lettering="Mubin"', '<text>Mubin</text>'),
+    'svg-art');
 });

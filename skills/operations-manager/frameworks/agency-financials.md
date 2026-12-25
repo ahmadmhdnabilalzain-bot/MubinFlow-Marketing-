@@ -7,8 +7,8 @@ board act on. Definitions and test lines come from the managing-director
 pack's agency-economics file (delivery margin test line 45 per cent,
 measured only; never sets or changes a price (4ch); target 55; net
 margin target 15, red below 8; utilisation 70 to 75).
-Operations does not set prices or test lines: a price is the Costing
-Analyst's the owner's fixed price (hours are a delivery plan and a burn
+Operations does not set prices or test lines: a price is the
+owner's fixed price (hours are a delivery plan and a burn
 measure only; they never set or discount a price), and Operations
 measures against it, says early when a client or the agency crosses
 one, and prepares the decision. The Managing Director (the owner's
@@ -34,8 +34,8 @@ seat) signs the numbers that leave the agency.
 - Logged hours: Toggl or Harvest; API read ([tools](../tools.md)) or CSV.
 - Hours sold: signed `proposal` and `resource-confirmation`, read with
   `artifact_read`. A delivery plan and a burn measure; price is the
-  the owner's fixed price (4ml).
-- Estimate to check against: the Costing Analyst's cost sheet for
+  owner's fixed price (4ml).
+- Estimate to check against: the Project Manager's cost sheet for
   each package sold (see "Actual spend against the cost sheet").
 - Model spend: the run log (see
   [cost control](../playbooks/cost-control.md)).
@@ -55,26 +55,27 @@ loss and an aged receivables list as CSV, which is all the agent needs.
 
 Monthly check, for every client on a package: actual spend on the
 paid services the sheet lists (model tokens, Gemini, fal,
-ElevenLabs, ScrapeCreators, RunPod and the rest) against the Costing
-Analyst's estimate for that month.
+ElevenLabs, ScrapeCreators, RunPod and the rest) against the Project
+Manager's estimate for that month.
 
-1. Read the sheet the client was quoted from, with its rate-card date.
+1. Read the sheet the package was costed on, with its rate-card date.
 2. Sum actual spend per line from the run log and provider bills.
 3. Flag the client when actual is more than 20% over the sheet
    [judgment]; name the line that moved and why (retries, a rate, a
    changed brief).
-4. Send the flag to the Costing Analyst for a new sheet and to the
-   Managing Director; a price changes only by a new sheet.
+4. Send the flag to the Project Manager for a new sheet and to the
+   Managing Director; no price is changed by it (every price comes from
+   the set price list, 4qy).
 
 Operations never re-prices; it reports the gap with the method.
 
 ## Definitions the page prints
 
-- **Fees**: invoiced fees (no VAT is charged) and excluding media paid
+- **Fees**: invoiced fees (no VAT is charged), excluding media paid
   through to platforms; show pass-through on its own line.
 - **Delivery cost**: loaded staff hours (salary, gratuity accrual,
   visa and insurance, divided by paid hours) at the hours logged to
-  the client, plus freelancers, plus allocated tools and model spend.
+  the client, plus allocated tools and model spend.
 - **Delivery margin** = (fees - delivery cost) / fees. Gross margin per
   client uses the same formula [S81].
 - **Net margin** = (fees - delivery cost - allocated overhead) / fees
@@ -94,7 +95,7 @@ Operations never re-prices; it reports the gap with the method.
 
 ## Method, step by step
 
-1. **Close the month's inputs.** Fees, hours, model spend, freelancer
+1. **Close the month's inputs.** Fees, hours, model spend, supplier
    invoices, tool bills, overhead. Done when each has a date and an
    owner, and each gap is listed.
 2. **Compute per client.** Fees, delivery cost, delivery margin,
@@ -105,7 +106,8 @@ Operations never re-prices; it reports the gap with the method.
    Done when each client under the test line has a cause: scope creep
    first (see
    [scope and new orders](../playbooks/scope-and-new-orders.md)),
-   then workflow waste, then price at renewal.
+   then workflow waste, then a note to the owner that the price does not
+   cover the work (only the owner sets prices, 4qy).
 4. **Roll up to the agency.** Fees, delivery margin, overhead, net
    margin, revenue per head (humans only, AI agents counted apart),
    utilisation by role against the 80 per cent knee in
@@ -131,8 +133,7 @@ Rebuild monthly; never edit last month's forecast, so the error shows.
   agency's own win rate by stage from the pipeline log, never a hoped
   rate. Show three lines: signed, signed plus likely, and signed with
   the largest client lost [judgment].
-- **Cost**: payroll as supplied; freelancers committed in the
-  `freelancer-roster`; tool renewals in the next 90 days (see
+- **Cost**: payroll as supplied; tool renewals in the next 90 days (see
   [tool governance](../playbooks/tool-governance.md)); model spend at
   its three-month trend; VAT and tax payments from the
   [calendar](corporate-admin-calendar.md).
@@ -154,20 +155,17 @@ the agency.
 
 ## Worked example (Rimal Roastery content package, November)
 
-Illustrative numbers invented for this example; the client is a fixture.
+Illustrative numbers invented for this example; the client is a fixture,
+and the fees are not prices we sell.
 
-- Package AED 30,000 for 120 hours sold. Standard rate AED 250.
+- Package fee F (no price is set yet, 5ca) for 120 hours sold.
 - Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
-  AED 214, no freelancer.
+  AED 214, no supplier bill.
 - Delivery cost = 148 x 130 + 420 + 214 = AED 19,874.
-- Delivery margin = (30,000 - 19,874) / 30,000 = 33.8 per cent.
-  Had the work stayed at 120 hours: (30,000 - 16,234) / 30,000 =
-  45.9 per cent, just above the 45 test line.
-- Overrun ratio 148 / 120 = 1.23. Scope realisation 81.1 per cent;
-  price realisation 100 per cent (120 x 250 = 30,000). Realisation
-  30,000 / (148 x 250) = 81.1 per cent. The 28 extra hours cost AED
-  3,640 and are 12.1 points of margin; at the standard rate that is AED
-  7,000 of work not billed.
+- Delivery margin = (F - 19,874) / F. Had the work stayed at 120
+  hours: (F - 16,234) / F.
+- Overrun ratio 148 / 120 = 1.23. Scope realisation 81.1 per cent.
+  The 28 extra hours cost AED 3,640 of margin.
 - Read it: the price is right and the scope leaked. The fix is a new order for
   work outside the 120 hours, not a price rise. The account
   manager and Managing Director decide; operations brings the hours by
@@ -183,11 +181,11 @@ bridge is a reconciliation for the Managing Director, never the margin.
 |---|---|---|
 | Delivery margin as measured | 74,900 | 38.2 |
 | Add back an overrun (62 h x 130) | 8,060 | +4.1 |
-| Treat a freelancer as pass-through | 7,000 | +3.6 |
+| Treat a supplier bill as pass-through | 7,000 | +3.6 |
 | Requested view (not a margin) | 89,960 | 45.9 |
 
 Refuse both adjustments: the overrun was work the agency paid for and
-the freelancer was not in the fee, so neither is a pass-through. A
+the supplier bill was not in the fee, so neither is a pass-through. A
 pass-through is a cost the client was invoiced at cost; if not
 invoiced, it is delivery cost.
 
@@ -214,22 +212,22 @@ and each one is checked against the books before it is sent.
   40.8 per cent) and top three (85.7). An invoice 33 days past term gets
   an owner: the account manager, with the Managing Director.
 - **Cost-sheet drift.** Model spend 1,500 against 1,100 allowed is 36.4
-  per cent over; flag to the Costing Analyst; do not re-price.
+  per cent over; flag to the Project Manager; do not re-price.
 - **Cause and a repeat.** A one-off is not called one until last month's
   log shows the same client at the same ratio.
 
 ## Pricing a remedy clause from the service log
 
 Credits are cost. Expected misses a month x credit = monthly cost; set it
-against the fee and the margin. 2.3 misses x AED 5,500 = about AED
-12,800: 23 per cent of a AED 55,000 fee and about half of AED 26,400
-margin. Operations brings this to the Managing Director with a proposed
-cap; see [service levels](../playbooks/client-service-levels.md).
+against the fee and the margin. 2.3 misses x 10 per cent of the fee
+= 23 per cent of it: about half of a 48 per cent
+margin. Operations brings this to the Managing Director to decline the
+clause; see [service levels](../playbooks/client-service-levels.md).
 
 ## Worked month: four clients, forecast and error
 
-Standard rate 250, loaded rate 130, overhead 52,000. Delivery margin =
-(fees - logged x 130 - tools - freelancer) / fees.
+Standard rate 250, loaded rate 130, overhead 48,000. Delivery margin =
+(fees - logged x 130 - tools - supplier bills) / fees.
 
 | Client | Fees | Sold | Logged | Margin % | Scope real. % |
 |---|---|---|---|---|---|
@@ -244,8 +242,8 @@ cent, net 13.7 per cent after 48,000. Realisation 93.3 per cent: price
 leak: ratio 1.30, 62 hours, AED 8,060, 15.5 points of its margin;
 cause is rounds or scope first; ask for last month's log before
 calling it one-off. A is under the test line even at hours sold (36.0 per
-cent): the freelancer and tools were not in the fee, so a cost-sheet
-question to the Costing Analyst before its 30 April end (notice given
+cent): the supplier bills and tools were not in the fee, so a cost-sheet
+question to the Project Manager before its 30 April end (notice given
 by 31 March). C and D under-run: check logging first.
 
 Board page, six numbers each with last month, three-month trend and

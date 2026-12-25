@@ -14,13 +14,14 @@ not be told. Links point to the public post; nothing is copied.
   'BEYOND THE NUMBERS' logo (00:00-00:02), paired with digital glitch SFX and
   an upbeat chill electronic beat.
 - shots in order: 00:00-00:02 animated title card; 00:02-00:03 pillow on
-  chair; 00:03-00:10 medium shot Yana sitting and introducing herself;
+  chair; 00:03-00:10 medium shot [Adviser] sitting and introducing herself;
   00:10-00:13, 00:23-00:26, 00:54-00:57, 01:19-01:23 question title cards;
   00:13-00:23, 00:26-00:40, 00:47-00:54, 00:57-01:19, 01:23-01:32, 01:42-01:48
-  medium static shots of Yana seated answering; 00:40-00:43 medium shot Yana
+  medium static shots of [Adviser] seated answering; 00:40-00:43 medium shot
+  [Adviser]
   with laptop in lounge; 00:43-00:47 close-up laptop screen; 01:32-01:35
-  split-screen meeting room presentation; 01:35-01:38 medium close-up Yana
-  presenting; 01:38-01:42 medium wide Yana pointing at screen; 01:48-01:51
+  split-screen meeting room presentation; 01:35-01:38 medium close-up [Adviser]
+  presenting; 01:38-01:42 medium wide [Adviser] pointing at screen; 01:48-01:51
   outro title card.
 - light: Soft, even indoor studio and office lighting with warm ambient
   background tones.
@@ -54,7 +55,7 @@ not be told. Links point to the public post; nothing is copied.
   throughout.
 - music: Upbeat, chill electronic/lo-fi instrumental beat, steady mid-tempo,
   plays continuously under dialogue.
-- voice over: No separate voice-over; on-camera human female speaker (Yana)
+- voice over: No separate voice-over; on-camera human female speaker ([Adviser])
   with a slight Eastern European accent, calm and professional tone,
   discussing real estate consistency and Property Monitor data.
 - sound effects and mix: Digital glitch and whoosh SFX on intro/outro logos

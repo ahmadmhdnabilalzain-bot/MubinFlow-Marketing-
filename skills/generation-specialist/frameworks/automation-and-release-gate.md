@@ -102,7 +102,7 @@ Pick how much to automate by the volume and the risk:
   checklist.
 - A repeated format (many sizes or languages): a pipeline as a
   specification, with accept rows per asset and a release gate.
-- Anything public: the gate, always; a person releases.
+- Anything public: the gate, always; the client releases.
 - Anything paid and unattended: no. Paid calls are confirmed per plan.
 - Near alternative: schedule posts automatically. Wrong for this
   agent; the gate holds release.

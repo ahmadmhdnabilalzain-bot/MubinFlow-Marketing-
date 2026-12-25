@@ -20,17 +20,18 @@ rules only: it holds no copy of any piece.
   named in words
 - Arabic gate (4me): passed, <YYYY-MM-DD>,
   rewrites <0 to 2>
-- Sign-off: `creative-director`, <YYYY-MM-DD>, after the panel passed
+- Sign-off: `creative-director`, <YYYY-MM-DD>, after the gate passed
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: the client releases (release level, LEDGER 4a): <name>,
   <YYYY-MM-DD>, level <n> |
   standing release <name>
 
 ## Register
-One block per channel the client uses (site, social, paid, email,
-WhatsApp, voice-over, print), each with:
+One block per channel the client uses (site, social, paid, comment
+and direct-message replies, voice-over, print), each with:
 - Channel.
-- Register: msa by default; gulf or emirati only if the client asked (4rh).
+- Register: msa by default; gulf or emirati only if the client
+  asked (4rh). No generated voice speaks Emirati dialect in an advert.
 - Where and why: who reads or hears it there, and why this register.
 - Sample line: one Arabic line in that register, with gloss.
 Then:
@@ -84,7 +85,7 @@ One block per word or phrase:
 ## Client confirmation
 - Confirmed by: the client (name and role), or "Not known:" and how it will be
   found.
-- Method: how each entry was confirmed (call, message, document).
+- Method: how each entry was confirmed (written message or document).
 - Only the client or the Arabic gate (4me) can settle: the entries and
   questions the agent cannot close, one line each.
 
@@ -96,17 +97,14 @@ One block per word or phrase:
 | To | What they do next | By |
 | `copywriter` | Write to the sheet; flag a gap | YYYY-MM-DD |
 | `graphic-designer` | Set names, digits, marks as written | YYYY-MM-DD |
-| `social-media-manager` | Use register, tag and handle rules | YYYY-MM-DD |
+| `social-media-manager` | Register, tags, replies, handles | YYYY-MM-DD |
 | `creative-director` | Hold it as the Arabic rule | YYYY-MM-DD |
-| `crm-email-specialist` | Subject lines, address form | YYYY-MM-DD |
+| `cro-specialist` | Subjects, address form, page forms | YYYY-MM-DD |
 | `ppc-specialist` | Ad text and prices as written | YYYY-MM-DD |
-| `sound-designer` | Voice register and word stress | YYYY-MM-DD |
+| `film-editor` | Captions, voice register, stress | YYYY-MM-DD |
 | `generation-specialist` | Arabic in prompts as allowed | YYYY-MM-DD |
 | `film-producer` | Arabic in the plan as allowed | YYYY-MM-DD |
-| `film-editor` | Captions and on-screen words | YYYY-MM-DD |
-| `community-manager` | Reply register and handle rules | YYYY-MM-DD |
 | `account-manager` | Chase the client | YYYY-MM-DD |
-| `cro-specialist` | Page words and forms as written | YYYY-MM-DD |
 | `logo-designer` | Names and marks as written | YYYY-MM-DD |
 | `marketing-analyst` | Report words and digits as written | YYYY-MM-DD |
 ```

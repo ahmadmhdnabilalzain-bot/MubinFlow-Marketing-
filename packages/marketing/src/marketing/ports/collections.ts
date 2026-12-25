@@ -26,7 +26,8 @@ import {
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
   MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
-  MarketingSpendEntry, MarketingWebUse,
+  MarketingSpendEntry, MarketingWebUse, MarketingWebMaterial,
+  MarketingWalkStep,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
   MarketingIntakeChatState,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
@@ -62,7 +63,7 @@ import {
   MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
   MarketingHostAccess, MarketingHostBackupConfirm, MarketingLaunchDomain,
   marketingRoundKey,
-  MarketingHostGrant, MarketingDnsChange,
+
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
   MarketingSupportEntry, MarketingSupportReply, MarketingOwnerDecision,
   MarketingOwnerAnswer,
@@ -168,6 +169,9 @@ export const MARKETING_COLLECTIONS = {
   conversation: def(MarketingConversation, (r) => r.id),
   "site-look": def(MarketingSiteLook, (r) => `${r.task}/${r.n}`, true),
   "web-use": def(MarketingWebUse, (r) => `${r.task}/${r.n}`),
+  // The pictures filed as the order's material.
+  "web-material": def(MarketingWebMaterial, (r) => r.name),
+  "web-walk-step": def(MarketingWalkStep, (r) => `${r.task}/${r.id}`),
   "site-check-use": def(MarketingSiteCheckUse, (r) => `${r.task}/${r.n}`),
   // The survey of the client's own site (LEDGER 4bl): its pages, a
   // cheap read of each, the whole, the accounts it links and what
@@ -270,7 +274,6 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/v${r.version}/${r.at}`, true),
   // The client's grant over their DNS and every change made under it
   // (LEDGER 4mb); the change log is only ever added to.
-  "job-grant": def(MarketingHostGrant, (r) => r.id),
   // A client's shop orders and bookings (site-shop, site-booking).
   "shop-order": def(MarketingShopOrder, (r) => r.id),
   "site-booking": def(MarketingSiteBooking, (r) => r.id),
@@ -284,8 +287,6 @@ export const MARKETING_COLLECTIONS = {
   "host-backup": def(MarketingHostBackupConfirm,
     (r) => `${r.host}/${r.at}`, true),
   "job-launch-domain": def(MarketingLaunchDomain, (r) => r.jobNumber),
-  "job-dns-change": def(MarketingDnsChange,
-    (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
   // The floor gate's verdicts, round by round (LEDGER 4mg).
   "job-floor": def(MarketingFloorFiled, marketingFloorKey, true),
   // Verdicts of the floor beside the whole reference list (LEDGER 4nt):

@@ -68,7 +68,9 @@ async function refuseFor(ctx: GbpCtx, w: Who, res: HttpResponse,
     return marketingRefuse("rate-limited", `${said}. Come back after `
       + `${new Date(until).toISOString()} (about ${secs} seconds).`);
   }
-  if (res.status === 401 || status === "UNAUTHENTICATED") {
+  // a wrong application is our fault, never the end of the client's grant
+  if (!/invalid_client|unauthorized_client/.test(said)
+    && (res.status === 401 || status === "UNAUTHENTICATED")) {
     ctx.access.delete(w.client);
     return marketingRefuse("token-lapsed", said);
   }

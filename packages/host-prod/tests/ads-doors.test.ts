@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import {
   ADS_ORDERS, memoryRecords, openAdsOrder, queuedMessages,
 } from "@payroll/marketing-worker-service";
+import { adMark } from "@payroll/marketing-worker-service";
 import { actOver, viewOver } from "../src/ads-doors";
 import {
   actAds, adsDoorsOf, allOrderWatch, machinesOf, metaInputsOf, wiringOf,
@@ -84,7 +85,7 @@ describe("an order without its form record", () => {
     expect(await records.get("ads-order", `${CLIENT}/${ORDER}`))
       .toBeUndefined();
     expect((await queuedMessages(records, CLIENT)).map((x) => x.key))
-      .toEqual([`ads/${ORDER}/no-form`, `ads/${ORDER}/paid`]);
+      .toEqual([`ads/${ORDER}/no-form`]);
   });
   it("nothing starts before payment: the order list is empty", async () => {
     const { ads } = await rig();
@@ -126,7 +127,12 @@ describe("the client's acts", () => {
         at: h.time.iso(),
         event: { id: "evt-ads-1", amountFils: 90000 } }, false);
       const seat = { client: CLIENT, name: "Noor" };
-      const a = { kind: "approve-creative" as const, creative: "cr-meta" };
+      const text = { en: "Fresh", ar: "طازج" };
+      await records.put("ads-order", `${CLIENT}/${ORDER}`, { seenActs: [],
+        built: {}, creatives: { "cr-meta": { rounds: 0, status: "shown",
+          creative: { id: "cr-meta", platform: "meta", text } } } });
+      const a = { kind: "approve-creative" as const, creative: "cr-meta",
+        shown: adMark({ id: "cr-meta", platform: "meta", text }, 0) };
       expect(await actAds(h, seat, ORDER, a)).toEqual({ ok: true });
       expect(await actAds(h, seat, ORDER, a)).toEqual({ ok: true });
       const acts = await ads.ports.preview.acts(CLIENT, ORDER);
@@ -221,11 +227,16 @@ describe("the page's door over any records (the screens' walk)", () => {
     const records = memoryRecords();
     const at = "2026-12-21T06:00:00.000Z";
     const seat = { client: CLIENT, name: "Noor" };
-    const a = { kind: "approve-creative" as const, creative: "cr-meta" };
+    const text = { en: "Fresh", ar: "طازج" };
+    const a = { kind: "approve-creative" as const, creative: "cr-meta",
+      shown: adMark({ id: "cr-meta", platform: "meta", text }, 1) };
     expect(await actOver(records, at, seat, ORDER, a))
       .toEqual({ ok: false, why: "no such order" });
     await records.put(ADS_ORDERS, `${CLIENT}/${ORDER}`,
       { paid: true, paidAt: at });
+    await records.put("ads-order", `${CLIENT}/${ORDER}`, { seenActs: [],
+      built: {}, creatives: { "cr-meta": { rounds: 1, status: "shown",
+        creative: { id: "cr-meta", platform: "meta", text } } } });
     expect(await actOver(records, at, seat, ORDER, a)).toEqual({ ok: true });
     expect(await actOver(records, at, { client: "another", name: "X" },
       ORDER, a)).toEqual({ ok: false, why: "no such order" });
@@ -237,7 +248,8 @@ describe("the page's door over any records (the screens' walk)", () => {
       .toBeNull();
     await records.put("ads-order", `${CLIENT}/${ORDER}`, { plan: {
       id: `${ORDER}-plan1`, totalAed: 3000, startDate: "2026-12-22",
-      platforms: [] }, creatives: { "cr-meta": { rounds: 1,
+      platforms: [] }, seenActs: ["x"], creatives: { "cr-meta": {
+      rounds: 1,
       status: "shown", creative: { id: "cr-meta", platform: "meta",
         text: { en: "Fresh", ar: "طازج" } } } } });
     expect(await viewOver(records, CLIENT, ORDER, `${ORDER}-plan1`))
@@ -246,4 +258,15 @@ describe("the page's door over any records (the screens' walk)", () => {
     expect(await viewOver(records, CLIENT, ORDER, "another-plan"))
       .toBeNull();
   });
+});
+
+describe("5bf: the client is told about Arabic in adverts", () => {
+  it("keeps the choice and that they were told with the order",
+    async () => {
+      const h = await host(await freshDb());
+      const forms = adsFormStore(h.db, h.time.iso);
+      const r = await forms.save(CLIENT, "o-told", FIELDS);
+      expect(r.ok && r.record.toldArabicLawAt).toBeTruthy();
+      await h.close();
+    });
 });

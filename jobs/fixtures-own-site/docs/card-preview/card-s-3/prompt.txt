@@ -1,0 +1,29 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Real broker home, company fleet, company medical and client claims screens rise in layered depth, labelled MubinFlow - Insurance Brokers, Live, with Book a demo. Across from them, at equal height, a finished photoreal campaign installation carries the placed mark for MubinFlow - Marketing, Live, with Start Marketing. The headline sits on open space between them.
+Look: Deep night studio: #F4F6F8 on #10151C headline, #AEB7C4 on #10151C lead, #F7C948 on #10151C status words, #10151C on #F4F6F8 screen captions. Inter Display. Polished dark floor reflecting each screen.
+Motion, shown as one still moment: Scroll draws the camera along the screens: company overview, fleet, then claims come forward in turn and settle sharply for reading.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "See complete business systems built for the work you do."
+Lead: "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing"
+Status marks: "Live"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 5 are the real app screens (broker-home, client-claims, company-fleet, company-medical): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+=== round 2 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Real broker home, company fleet, company medical and client claims screens rise in layered depth, labelled MubinFlow - Insurance Brokers, Live, with Book a demo. Across from them, at equal height, a finished photoreal campaign installation carries the placed mark for MubinFlow - Marketing, Live, with Start Marketing. The headline sits on open space between them.
+Look: Deep night studio: #F4F6F8 on #10151C headline, #AEB7C4 on #10151C lead, #F7C948 on #10151C status words, #10151C on #F4F6F8 screen captions. Inter Display. Polished dark floor reflecting each screen.
+Motion, shown as one still moment: Scroll draws the camera along the screens: company overview, fleet, then claims come forward in turn and settle sharply for reading.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "See complete business systems built for the work you do."
+Lead: "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing"
+Status marks: "Live"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 5 are the real app screens (broker-home, client-claims, company-fleet, company-medical): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+The last picture was wrong. Correct exactly these faults: Marketing screenshot: much of the lettering is garbled or half-formed. The readings below are approximate because the text is small.; Marketing screenshot heading and subtitle: 'Campaign Pacts', followed by a garbled line reading roughly 'A rich-ha-dned mark, multi-channel ad performance'; Marketing screenshot stat cards: garbled labels such as 'Campaign Froggss' and 'Analytics Wetgest', and malformed 'Average' captions; Marketing screenshot button: garbled, reads like '6e campaign'; Marketing screenshot ad creatives: nonsense text such as 'Nouse Your Iwarlvmns Siles to autitme', 'Levering campleign willis ahlior yisurones' and 'Beady To Bsontlore Campaign Preelicae'; Marketing screenshot right panel: garbled labels such as 'Analytics Probabilities' (malformed letters), 'Conteof Insplt', 'Nathenting Targets' and 'Avaketed Strategy'; Marketing screenshot lower charts: 'Campaign Goutives', 'Target Respoces', 'Total Froduct', 'Pending Cuget'; Marketing screenshot side menu: 'Analytics' appears twice; Insurance Brokers screenshot, third window: the company name is garbled, reading like 'Sahra Duw - insurance Brokers' instead of 'Sahra Demo Insurance Brokers'; Page header: the menu reads 'My cover', 'Claims', 'Documents', which are tabs from the insurance app, not pages of the website.

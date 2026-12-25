@@ -175,7 +175,8 @@ async function cutting(d: EditDeps, t: Timeline, op: TryIn["op"],
     case "trim": return ok(trim(t, op.clip, { ...(op.in !== undefined
       ? { in: op.in } : {}), ...(op.out !== undefined
       ? { out: op.out } : {}) }));
-    case "freeze": return ok(freeze(t, op.clip, op.at, op.seconds));
+    case "freeze": return ok(freeze(t, op.clip, op.at,
+      op.seconds, op.effect));
     case "join": return ok(setJoin(t, op.clip, op.kind, op.seconds));
     case "order": return ok(order(t, op.clips));
     case "remove": return ok(remove(t, op.clip));

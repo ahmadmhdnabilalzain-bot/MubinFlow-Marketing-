@@ -6,7 +6,8 @@ a third are expert; four are selection questions.
 ### QG1 [factual]
 Is the gulf-reader's website read a dialect read?
 Expected answer: No. Website Arabic is Modern Standard Arabic, no
-dialect, no accent (ledger 4ke); the read asks about Arabic as a first
+dialect, no accent (ledger 4ke), unless the client asked for one (4rh); the
+read asks about Arabic as a first
 class language, trust, culture and local details. A dialect marker is a
 level 4 register finding.
 File: `playbooks/read-a-business-website.md`

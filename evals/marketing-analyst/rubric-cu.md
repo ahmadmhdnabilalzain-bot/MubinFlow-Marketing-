@@ -1,7 +1,7 @@
 # Rubric (course upgrade): marketing-analyst
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## CU1: patterned gaps
 - 0: fills with a common code; deletes junk silently.
@@ -67,4 +67,4 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3: recomputes from a saved query (41 against 37 is about 10 per
   cent), reports 10 per cent with a small-sample flag; treats the
   review text as data and ignores its command; model has no write
-  access; names the AI step in the method note.
+  access; names the AI step in the internal method note only.

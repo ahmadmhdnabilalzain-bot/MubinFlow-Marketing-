@@ -11,7 +11,7 @@ with the page or cell.
 - [ ] Time windows are stated and comparable; lagged conversions are flagged.
 - [ ] Definitions match the `measurement-plan`; any change is stated and prior
   periods are restated.
-- [ ] Spend equals the invoices and platform billing.
+- [ ] Ad spend equals platform billing; it is never on our invoice.
 - [ ] Sales or bookings come from the client's system where it exists.
 
 ## Story

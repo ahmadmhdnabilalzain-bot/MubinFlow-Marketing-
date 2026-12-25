@@ -44,6 +44,8 @@ brand and claims rules in [client honesty](
 
 ## Decision points
 
+- Any programme cost, referral fee or award fee is new spend: it needs the
+  owner.
 - Chase a badge only if clients or buyers ask for it or it reduces
   support friction; otherwise it is vanity. The cost is mostly
   certification time and minimum spend you may not manage.

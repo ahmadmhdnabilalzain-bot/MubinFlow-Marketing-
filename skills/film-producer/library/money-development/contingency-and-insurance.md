@@ -1,5 +1,7 @@
 # Contingency, insurance and completion cover
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T17. No source found for a UAE contingency
 percentage or a UAE premium. Both are decided per job from a risk
 list and a broker's written quote. [judgment]

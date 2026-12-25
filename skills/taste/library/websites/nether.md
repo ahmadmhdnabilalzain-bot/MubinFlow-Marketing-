@@ -28,6 +28,9 @@
 - Finish: the window has a thick dark gasket and reflections; the phone crops
   to the window and keeps the card.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## The idea
 
 The company is a window seat: you ride past its world, and its details are a

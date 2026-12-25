@@ -1,0 +1,19 @@
+- edits: pages/0/arabic: the brand is written "MubinFlow - <Product>" in Latin: "منصة MubinFlow من إنتاج QuotesDone Technologies"; name the full product there, or say "we" or "our products"
+- edits: pages/5/seo/titleEn: the brand is written "MubinFlow - <Product>" in Latin: "Privacy policy | MubinFlow by QuotesDone Technologies, Dubai"; name the full product there, or say "we" or "our products"
+- edits: pages/6/seo/titleEn: the brand is written "MubinFlow - <Product>" in Latin: "Terms of use | MubinFlow by QuotesDone Technologies, Dubai"; name the full product there, or say "we" or "our products"
+- edits: pages/5/seo/titleAr: the brand is written "MubinFlow - <Product>" in Latin: "إشعار الخصوصية | MubinFlow من QuotesDone Technologies، دبي"; name the full product there, or say "we" or "our products"
+- edits: pages/6/seo/titleAr: the brand is written "MubinFlow - <Product>" in Latin: "شروط الاستخدام | MubinFlow من QuotesDone Technologies، دبي"; name the full product there, or say "we" or "our products"
+- edits: ar-latin-first: has no edit and is in neither write nor ask
+- edits: ar-footer: has no edit and is in neither write nor ask
+- edits: ar-repeat-marketing: has no edit and is in neither write nor ask
+- edits: ar-calendar-waiting: has no edit and is in neither write nor ask
+- edits: ar-tanwin-hr: has no edit and is in neither write nor ask
+- edits: claims-rows: has no edit and is in neither write nor ask
+- edits: gr-service-timers: has no edit and is in neither write nor ask
+- edits: gr-marketing-h1: has no edit and is in neither write nor ask
+- edits: gr-demo-label: has no edit and is in neither write nor ask
+- edits: ar2-latin-first: has no edit and is in neither write nor ask
+- edits: ar2-closing: has no edit and is in neither write nor ask
+- edits: gr2-contact-start: has no edit and is in neither write nor ask
+- edits: gr2-google-spelling: has no edit and is in neither write nor ask
+- edits: ar3-rights-heading: has no edit and is in neither write nor ask

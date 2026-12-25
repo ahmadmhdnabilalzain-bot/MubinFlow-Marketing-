@@ -50,8 +50,8 @@ Sources are S5300 to S5313 in the [sources](../../sources.md).
 
 ## Script and questions
 
-`scripts/caption-check.mjs` checks a caption or alt text: run
-`node skills/social-media-manager/scripts/caption-check.mjs --platform
+`scripts/caption-check.mjs` checks a caption or alt text: the gate runs
+`skills/social-media-manager/scripts/caption-check.mjs --platform
 instagram --text "..."` or `--alt "..."`. Its test sits beside it.
 Questions with keys are in `evals/social-media-manager/f3-questions.md`
 and `f3-questions-2.md`.

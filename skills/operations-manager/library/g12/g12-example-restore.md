@@ -18,7 +18,7 @@ of 24 hours and a recovery time of 120 minutes (see the
 Run on 14 December 2026: the script prints `OK`: the newest good
 backup is 6 hours old and the last passing restore took 95 minutes.
 
-## The same log 13 weeks later with no new drill
+## The same log 13 weeks after the last drill
 
 Setting `now` to 2027-02-20 at 08:00 and the newest backup to the same
 day at 02:00 gives

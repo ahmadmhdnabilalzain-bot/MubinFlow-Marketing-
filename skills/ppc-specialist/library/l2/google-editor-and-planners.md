@@ -58,7 +58,7 @@ Rules:
 Reach Planner plans YouTube and Google video partner campaigns and
 forecasts reach, frequency, average weekly frequency, views, impressions
 and conversions; it is updated weekly and is not available in all
-regions: ask the Google representative [S9118]. Its figures are
+regions: check the account, or ask Google in writing [S9118]. Its figures are
 estimates and not guarantees [S9118]. Since August 2026 a YouTube view
 counts the moment a video starts across formats [S9118], so compare
 older plans with care. Plans export to CSV or Slides [S9118].

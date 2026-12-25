@@ -2,8 +2,8 @@
 
 ## When to use
 
-Use when one idea runs in Arabic and English, or for different Gulf
-markets. Which language goes where is decided in
+Use when one idea runs in Arabic and English, or for different
+audiences in the UAE. Which language goes where is decided in
 [bilingual posting](bilingual-posting.md); this file is how to make
 the variants. The Arabic craft belongs to the arabic-editor and
 copywriter packs; this agent briefs the variants and judges that they

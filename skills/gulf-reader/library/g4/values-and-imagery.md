@@ -18,8 +18,8 @@ fixed in the line.
 
 - What the media law says, line 24; Family and hospitality, 34; Children,
   parents and schools, 48; Dress, modesty and imagery with text, 75; Alcohol,
-  pork and chance cues, 101; Sport and car lines, 130; Money and debt, 141;
-  Choosing the reading approach, 152.
+  pork and chance cues, 101; Sport and car lines, 131; Money and debt, 142;
+  Choosing the reading approach, 153.
 
 ## What the media law says
 
@@ -83,11 +83,11 @@ client's approver.
   word claims a religious standard for a garment: the line says what
   the garment is (long sleeves, loose cut) [judgment].
 - A person's image needs consent; privacy is a standard [S5920] (standard 10).
-- Visit Dubai advises modest dress and avoiding revealing clothing in
-  public places; swimwear only at hotel pools, resorts and beaches
-  [S6612]. Visit Sharjah asks visitors to dress conservatively
-  [S6614]. The caption must not contradict the picture: "beach day"
-  over a street scene reads off.
+- Visit Dubai advises modest dress and avoiding revealing clothing in public
+  places; swimwear only at hotel pools, resorts and beaches [S6612]
+  [unverified]. Visit Sharjah asks visitors to dress conservatively [S6614].
+  The caption must not contradict the picture: "beach day" over a street scene
+  reads off.
 - Traditional dress is identity; a kandura or abaya used as a theme
   costume or a joke is level 1 [judgment].
 - Gender: avoid caption lines that rank the sexes; mixed-audience
@@ -118,12 +118,13 @@ read in compliance, not here.
 - Drink: `نخب` (a toast), `كأس` beside a party scene, `سكران`,
   `ثمل`, `قنينة` [judgment]; a mocktail or a juice is fine, and the
   line says `بدون كحول` only if the client's sheet does.
-- Pork: any dish name or ingredient list that hints (`لحم مقدد`,
-  `بيكون`); a halal claim is a certificate claim [S5924].
+- Pork: any dish name or ingredient list that hints (`لحم مقدد`, `بيكون`); a
+  halal claim is a certificate claim [S5924] [unverified].
 - Chance: `اربح` (win) with a paid entry, `سحب` (draw), `رهان`,
   `يانصيب`; `ربح` also means profit, so a line that wins and pays can
-  read as chance [judgment]. The regulator for chance games was not
-  read; any prize draw goes to the client's adviser.
+  read as chance [judgment]. Lottery and commercial gaming are licensed
+  by the General Commercial Gaming Regulatory Authority [S41103]; any
+  prize draw goes to the client's adviser.
 - Result: any cue is `unsure` with the cue named; a clear promotion
   is a level 2 finding.
 
@@ -154,7 +155,7 @@ read in compliance, not here.
 - Text-image pair read as one. Fits: social, OOH, packaging. Does not
   fit: a plain-text email. Why: the pair makes the meaning.
 - Text-only read with the image flagged as unseen. Fits: scripts and
-  captions drafted before the shoot. Does not fit: a final check.
+  captions drafted before the pictures are made. Does not fit: a final check.
   Why: the verdict cannot clear what was not seen.
 - Cue scan (alcohol, pork, chance) as a separate pass. Fits: food,
   hospitality, events and prize promotions. Does not fit: a dense

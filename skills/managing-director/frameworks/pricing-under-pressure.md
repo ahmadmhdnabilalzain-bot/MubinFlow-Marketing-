@@ -22,7 +22,7 @@ section 3; a tier ladder, section 4.
 1. Ask for the rival's written scope. Compare line by line: pieces,
    languages, rounds, reports, reviews, who is accountable. A price with
    no scope beside it is not a quote.
-2. Ask the Costing Analyst for a dated sheet of the package as it
+2. Ask the Project Manager for a dated sheet of the package as it
    stands, and two or three reduced variants (fewer pieces, one
    language, lighter reports). Each variant is priced at the owner's fixed
    price.
@@ -78,8 +78,8 @@ Break-even, in the client's own numbers (F annual fee, d the cut asked):
   giving the cut and holding cost the same. Let p be that chance and C
   the annual cost to serve. Giving the cut leaves F x (1 - d) - C.
   Holding leaves (1 - p) x (F - C). Setting them equal:
-  p = 1 - (F x (1 - d) - C) / (F - C). Run
-  `node scripts/agency-sums.mjs break-even-churn --fee F --cut d
+  p = 1 - (F x (1 - d) - C) / (F - C). Apply by reading
+  `scripts/agency-sums.mjs break-even-churn --fee F --cut d
   --cost C`; the script puts p back into both sides and shows them
   equal. Done when both sides print the same figure.
 - The answer is evidence only; no cut is given (4ml). It tells you how
@@ -101,31 +101,13 @@ renewal and for the next client who asks. Offer the scope trade only.
 If the account is above 20% of fee revenue, start a reduction plan
 whichever way it goes
 ([agency economics](agency-economics.md)). Next step: sheets from the
-Costing Analyst by Friday; your recorded decision before Monday.
+Project Manager by Friday; your recorded decision before Monday.
 
-## 3. A fee tied to a revenue share, with a seasonal base
+## 3. A fee tied to a revenue share
 
-A pure share of revenue is refused. Offer the sheet price as the base,
-plus a capped bonus on a result both sides can read in the client's own
-system ([pricing models](pricing-models.md)).
-
-1. Define the base revenue: net of VAT and returns, one source.
-2. Take last year by month. The bonus baseline is the same month last
-   year, not a flat average; a flat average pays a bonus for the
-   season, not for us.
-3. Cash test: the share in the quietest month against the monthly cost
-   of serving. Where the share falls under cost, the base must cover it.
-4. Cap the bonus (30% of base is the figure already in the
-   [AI package pricing](../playbooks/ai-package-pricing.md) playbook) and set a
-   window of at least 90 days.
-
-Worked case (fictional): 6% of AED 18m online revenue, 40% falling in
-three months. Peak month 2.4m x 6% = AED 144,000; other months about
-1.2m x 6% = AED 72,000; a summer month at 0.8m gives AED 48,000. Cost
-of serving is level, say AED 60,000, so summer loses AED 12,000. Base
-from the sheet covers it; the bonus pays only on growth over each
-month's own baseline. Next step: ask the client for revenue by month
-for two years, by Thursday.
+Refused, with or without a base: no results bonus on top of a price and
+no share of revenue. Offer the catalogue price and a report on the
+client's own sales data.
 
 ## 4. Coherence of a tiered price ladder
 
@@ -155,7 +137,7 @@ date read before acting.
 ## Choosing
 
 Four pressures come up; each has its own answer. The price stays the
-the owner's fixed price whichever you choose (4ml, 4cl) [judgment].
+owner's fixed price whichever you choose (4ml, 4cl) [judgment].
 
 - **"A rival is cheaper"**: Re-cost the same result and show what the rival
   leaves out. Why not the others: Matching a figure resets the anchor.
@@ -163,8 +145,8 @@ the owner's fixed price whichever you choose (4ml, 4cl) [judgment].
   not the others: A lower price is a discount.
 - **"We will leave"**: Offer the term or scope trade, in the same reply. Why
   not the others: Silence loses the client; a discount loses the price.
-- **A revenue-share fee**: Base from the sheet plus a capped bonus. Why not
-  the others: A share alone has no floor in a weak season.
+- **A revenue-share fee**: Refuse; the catalogue price. Why not the
+  others: any share moves the price after work starts.
 
 - Hold fits a client who compares unlike things; the sheet shows the
   difference line by line. It does not fit a client who has changed

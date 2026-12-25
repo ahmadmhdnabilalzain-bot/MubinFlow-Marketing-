@@ -6,8 +6,9 @@
 // audio-isolation/convert.md (multipart/form-data, `audio` file),
 // /speech-to-speech/convert.md and /dubbing/create-project.md. The key
 // goes in the `xi-api-key` header, and only to api.elevenlabs.io.
+import { limited } from "./ask-limit";
 import {
-  errorWords, keyRefused, providerWords, unknownCharge,
+  errorWords, keyRefused, providerWords, notSent, unknownCharge,
 } from "./answer";
 import { ELEVEN_BASE } from "./eleven-common";
 import type { CallContext, Failure, HttpResponse, Meter } from "./types";
@@ -53,13 +54,25 @@ Promise<Answer | Failure> {
     headers["content-type"] = m.type;
     req = { bytes: m.bytes };
   }
+  const send = () => answered(c, s, headers, req);
+  // a read buys nothing
+  if (s.method !== "POST") return send();
+  return limited({ jobs: c.jobs, client: c.client, work: c.work,
+    url: s.path, body: s.json ?? s.form }, send, (why): Failure => ({
+    ok: false, code: "render-refused", message: `elevenlabs: ${why}` }));
+}
+
+async function answered(c: CallContext, s: Send,
+  headers: Record<string, string>,
+  req: { body?: string; bytes?: Uint8Array }): Promise<Answer | Failure> {
   let res: HttpResponse;
   try {
     res = await c.http({ method: s.method, headers, ...req,
       ...(s.meter ? { meter: s.meter } : {}),
       url: `${ELEVEN_BASE}${s.path}` });
-  } catch {
-    return unknownCharge("elevenlabs: the call went out and no answer "
+  } catch (e) {
+    return notSent("elevenlabs", e)
+      ?? unknownCharge("elevenlabs: the call went out and no answer "
       + "came; whether money was taken is not known");
   }
   if (res.status === 401 || res.status === 403) {

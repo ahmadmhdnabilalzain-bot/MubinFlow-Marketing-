@@ -23,9 +23,14 @@ used no 3D engine at all. [S724] A 3D engine is a cost the idea must pay for.
 Done when the brief's one-sentence idea (see award techniques, section 1) still
 reads with the engine switched off.
 
+The defaults below record the trade's stacks. A build made with
+`site_workspace` installs only its allowlist (no Next.js, Astro, Rive
+or Spline): use Vite with React or static HTML, and report the rest as
+not built.
+
 ## 1. Single-object launch (one product, one hero)
 
-- **Default**: Three.js or React Three Fiber, one glb of 1.5 MB or less,
+- **Default**: Three.js or React Three Fiber, one compressed glb (aim 1.5 MB),
   a poster, Motion for type, CSS scroll timelines for section reveals
   [S713]; native scroll even when the camera is driven by scroll.
 - **Evidence**: a fictional-product launch used Astro, Three.js, GSAP,
@@ -59,16 +64,15 @@ reads with the engine switched off.
   gives a one-second catch-up [S714], which Motion and a damped scroll
   value reproduce (see [first frame and gates](first-frame-and-gates.md),
   section 9).
-- **Depart when**: the client holds a GSAP licence and the site already
-  runs it; keep it there and add nothing new. [S703]
+- **Never**: GSAP, on any site we build or change, licence or not (4dx).
 - **Trap**: all scenes up front (one site pulled 41 MB of glb files
   onto a phone). Stage them ([weight ledger](weight-ledger-from-teardowns.md)).
 
 ## 4. Technology product page
 
 - **Default**: DOM, product UI as the hero, Rive for UI loops, an
-  optional small Spline or r3f object. Two sites used a Spline scene
-  file of 0.08 to 0.5 MB as an accent. [S724]
+  optional small r3f object. Two sites used a Spline scene file of 0.08
+  to 0.5 MB as an accent. [S724]
 - **Depart when**: the product is a 3D tool; then the scene is the proof
   and gets the stage limits of the ledger.
 - **Trap**: a scene exported for one graphics backend only; the console
@@ -82,8 +86,9 @@ Film and photography lead; real-time 3D belongs to a separate configurator (1 of
 
 ## 6. Restaurant, café, hospitality
 
-A photograph and a reservation button first; 3D only where a dish or a
-room needs turning. See [food and hospitality 3D](food-and-hospitality-3d.md).
+A photograph and a reservation button first; live 3D only where a dish
+or a room needs turning, else film or 3D made in advance (5bb). See [food and
+hospitality 3D](food-and-hospitality-3d.md).
 
 ## 7. Campaign game
 
@@ -104,8 +109,9 @@ requests; set a request budget too.
 ## Kinds with no teardown playbook
 
 No award teardown covers these. Defaults are judgment, DOM-first, no 3D
-engine unless the client's idea needs one. [judgment] UAE only; Arabic
-and right-to-left in each.
+engine unless the client's idea needs one; a brand page still carries
+film or 3D made in advance (5bb). [judgment] UAE only; where
+Arabic is chosen, right-to-left.
 
 - **Industrial B2B with technical data**: static or server-rendered
   pages, one product page per item with a spec table (`th scope`,
@@ -147,8 +153,8 @@ and right-to-left in each.
   [S701] use it. Choose with the W1 pack's engine table.
 - **Spline**: a small accent by a designer who owns the plan; vendor
   runtime, study only for builds we ship (see [repos-w3](repos-w3.md)).
-- **OGL or PixiJS**: a shader image or a 2D effect without a scene
-  graph.
+- **three.js or PixiJS**: a shader image or a 2D effect without a
+  scene graph.
 - **CSS and video**: when the idea is flat. Prefer this first.
 
 ## Arabic and right to left
@@ -173,8 +179,7 @@ does not.
   engine. A studio or tech page starts DOM-first; a single-object launch
   or a scroll story earns Three.js.
 - **Scroll tool**: CSS scroll timelines or Motion `scroll()`; native scroll.
-- **Depart for a client's own GSAP licence**: keep what runs; add
-  nothing new.
+- **A client page already on GSAP**: we read it; we add no GSAP.
 - **Does not fit**: a service or advice site; use
   [studied sites](../../frameworks/studied-sites.md) patterns instead.
 - **Trap**: all scenes loaded up front; stage them with the

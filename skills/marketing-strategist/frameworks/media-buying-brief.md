@@ -1,8 +1,10 @@
 # Media buying: the brief for the person who negotiates
 
-Verified: 2026-12-10. The agent plans reach and writes the brief; a
-person (the Account Manager or the Performance Lead) meets media owners
-and vendors, negotiates and signs. The agent never contacts a seller.
+Advice only: not a service we sell.
+
+Verified: 2026-12-10. The agent plans reach and writes the brief; the
+client's own person meets media owners and vendors, negotiates and
+signs. The agency never contacts a seller.
 Route and rate knowledge is in
 [uae-media-buying](../../uae-media-buying/SKILL.md); outdoor formats and
 permits in [out-of-home](../../out-of-home/SKILL.md).

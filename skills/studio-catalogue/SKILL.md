@@ -148,6 +148,9 @@ curves are those of easing-and-springs.md.
   or the composition is refused (no silent fallback font).
 - A scene needs real or generated picture material; there is no
   component that draws a product or a scene.
+- Liquid and smoke are never drawn by code, and no object or scene is:
+  a liquid or 3D component takes a supplied model, a Blender render or a
+  generated plate, or it is refused.
 - A component may return SVG nodes (`svg`, `g`, `path`, `rect`,
   `circle`, `line`, `defs`, gradients, `mask`, `clipPath`) with an
   `attrs` record; the page builds them in the SVG namespace.
@@ -271,8 +274,8 @@ steps, by family. Open the file of the family you need.
 ### Picture
 
 - [picture](picture.md#picture): A photograph or a footage clip cover-fitted
-  under the type, with a slow eased push or drift and a simple grade. Text
-  clips carry their own soft plate measured from this picture.
+  under the type, with a slow eased push or drift and a simple grade. Type
+  over it reads by placing and weight, or on a clip's solid panel.
 - [overlay](picture.md#overlay): A picture placed over or under the rest: a
   numbered image sequence or a video with alpha (a 3D render, a particle pass,
   a product cut-out) or a still, positioned, scaled and blended. Transparent
@@ -330,7 +333,7 @@ steps, by family. Open the file of the family you need.
 
 ### Graphics and data
 
-- [gfx-stroke](graphics.md#gfx-stroke): A line, outline or path drawn from
+- [gfx-stroke](graphics.md#gfx-stroke): A line or one of our marks drawn from
   nothing along its length, or a segment that travels along it, with echoes
   that follow at an offset. Arabic lines draw from the right.
 - [gfx-chart](graphics.md#gfx-chart): Bars, a line or a donut that build mark
@@ -340,9 +343,8 @@ steps, by family. Open the file of the family you need.
 - [gfx-callout](graphics.md#gfx-callout): A mark drawn round or to the thing
   it points at (a circle, underline, box, bracket, highlight or cross), with a
   leader line to one short label on a solid pill.
-- [gfx-badge](graphics-2.md#gfx-badge): A circle, burst, ribbon or tag with a
-  price or percentage that pops into place beside the product and then holds
-  still.
+- [gfx-badge](graphics-2.md#gfx-badge): A circle with a price or percentage
+  that pops into place beside the product and then holds still.
 - [gfx-counter](graphics-2.md#gfx-counter): A figure that rolls to its value,
   odometer style, on a solid panel with a label, then holds exactly on the
   final figure. Digits keep one width, so nothing shifts.
@@ -367,7 +369,7 @@ steps, by family. Open the file of the family you need.
   counts up to its true figure in 30 frames with the currency before it;
   static for the rest.
 - [recipe-offer-badge](recipes.md#recipe-offer-badge): Recipe O1: an offer in
-  a burst that pops in 9 frames and then stays still, three per cent
+  a circle that pops in 9 frames and then stays still, three per cent
   overshoot.
 - [recipe-list-reveal](recipes.md#recipe-list-reveal): Recipe L1: up to four
   facts, each 14 frames, 8 apart, from the reading start with a short rule as
@@ -394,10 +396,10 @@ steps, by family. Open the file of the family you need.
 
 ### Path and shape morph
 
-- [path-morph](path-morph.md#path-morph): One closed outline turns into
-  another, such as a logo mark into a circle and back. Both are resampled to
-  the same number of points and matched at the start, so the in-between shapes
-  stay clean.
+- [path-morph](path-morph.md#path-morph): One of our fixed outlines, a box or
+  a circle, turns into the other and back. Both are resampled to the same
+  number of points and matched at the start, so the in-between shapes stay
+  clean.
 
 ### Data race
 
@@ -426,13 +428,6 @@ steps, by family. Open the file of the family you need.
   of the picture, and can flatten the tones under them: a cel or comic-panel
   look.
 
-### Map route and globe arcs
-
-- [geo-route](geo.md#geo-route): A route drawn from one UAE city to another on
-  a flat map, with a dot at its head and both city names in English or Arabic.
-- [geo-globe](geo.md#geo-globe): A globe over the UAE with arcs drawn between
-  its cities, each arc ending on its city, the globe turning slowly.
-
 ### Particles
 
 - [particles](particles.md#particles): Confetti that bursts and falls, dust
@@ -447,10 +442,6 @@ steps, by family. Open the file of the family you need.
   swells to a peak mid-window and settles, and the new clip fades in behind
   it. Good for a pool, a fountain, a sea view or a reflection leading to the
   next place.
-- [liquid](joins-fx.md#liquid-join): The next picture spills over the frame
-  through a soft liquid edge, like paint or water running in, while both
-  pictures bend slightly. A luxury, hospitality or beauty change of scene that
-  wants softness with motion.
 - [slices](joins-fx.md#slices-join): The next picture is drawn in through bars
   that open in turn, one from each side, like blinds: a quick, graphic change
   that suits a list, a menu, a set of units or a run of products. Hard edges,
@@ -463,13 +454,6 @@ steps, by family. Open the file of the family you need.
   squares, each opening from its own centre: in a wave across the frame, or as
   a checkerboard that fills one colour of squares and then the other. A crisp,
   playful change for retail, tech and product moments.
-
-### Layered 2D character rig
-
-- [puppet](puppet.md#puppet): A flat character made of layers on joints: a
-  hand waves, a head nods, a cloth tail swings and settles. The rig is JSON
-  (joints with pivots and limits, layers hung on joints); the layers may be
-  drawn shapes or pictures from the composition.
 
 ### Baked 2D physics
 
@@ -495,23 +479,19 @@ steps, by family. Open the file of the family you need.
 ### Layers made for the order
 
 - [liquid-flow](made.md#liquid-flow): Moving liquid behind or over the
-  picture: a pool of liquid metal, a film of oil, a lava lamp or ink drifting
-  in water. The order draws the liquid with a real shader before the film is
-  rendered and this plays it; it loops without a seam.
-- [scene-3d](made.md#scene-3d): A lit 3D object over the picture, filmed by a
-  moving camera: a model (bottle, sculpture or block) or a line of extruded
-  type, with the camera orbiting, pushing in or flying a curved path through
-  keys. The order renders the shot with the 3D engine and this plays the
-  frames with their alpha.
+  picture, played from a clip the order holds: a supplied film, a Blender
+  render or a generated plate. Liquid is never drawn by code, so without that
+  clip it is refused.
+- [scene-3d](made.md#scene-3d): A lit 3D subject over the picture, filmed by a
+  moving camera: the client's own model or a line of extruded type, with the
+  camera orbiting, pushing in or flying a curved path through keys. The order
+  renders the shot with the 3D engine and this plays the frames with their
+  alpha.
 - [pinned-label](made.md#pinned-label): A label pinned to a point of the
   picture while the camera moves over it: the order makes a short clip of the
   plate with the camera drifting, follows your point through that clip with
   the tracker, and the label rides the track. Where the tracker loses the
   point the label is hidden, never held.
-- [puppet-figure](made.md#puppet-figure): A flat character built from five
-  layers on joints (body, head, arm, forearm and a cloth tail) painted in
-  colours you choose: it waves, nods, and the tail swings and settles. The
-  order builds the rig; you give colours and the motion.
 
 ### Reel summary
 

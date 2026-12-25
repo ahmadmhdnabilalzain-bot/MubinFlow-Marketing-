@@ -1,10 +1,10 @@
-# Effects request (to the `compositor`)
+# Effects request (to the composite pass)
 
 Verified: 2026-12-14
 
 Send with the `rough-cut`. The picture is locked; an effect is made on
 the frames named and does not change a clip's length. Frames are at the
-film's rate. The compositor owns how; the editor owns what and when.
+film's rate. The composite pass owns how; the cut owns what and when.
 
 ## The action effects list
 
@@ -20,17 +20,18 @@ film's rate. The compositor owns how; the editor owns what and when.
 
 Flash rule: flashes per second = 24 / interval in frames; the limit is
 three in any second [S6]. For hits every 6 frames flash every other hit
-(two a second), or hold one white frame a third of a second.
+(two a second), or hold the white for more than a third of a second so it
+counts once.
 
 ## Lettering and marks
 
 Lettering on a vehicle, product or sign that is garbled in the clip is
 never kept. Say which shots, which frames, which surface, and ask the
-compositor to set the real artwork from the client's own file, tracked
+composite pass to set the real artwork from the client's own file, tracked
 to the surface with the plane and the light of the shot. If no artwork
 exists, ask the Director for it; do not ask for generated lettering.
 Hold the name legible for its reading time (0.3 s plus 0.3 s a word at
-least [S4]) and tell the compositor the frames.
+least [S4]) and write the frames into the request.
 
 ## Return
 
@@ -41,7 +42,7 @@ length in frames, every flash count and every join before taking it in.
 ## Choosing
 
 - **Name the effect by what it must do and the frames it covers**; how
-  belongs to the `compositor`.
+  belongs to the composite pass.
 - **Send with the locked `rough-cut`**; an effect that changes a clip's
   length is a change after lock.
 - **Real artwork from the client** fits lettering and marks; invented

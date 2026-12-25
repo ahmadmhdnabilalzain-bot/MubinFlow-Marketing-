@@ -1,6 +1,7 @@
 // The review loop of a website step (LEDGER 4kf): a step is done only
 // when every blocking point is closed by a reviewer, with an answer,
 // and its record names the order file version it read (LEDGER 4kh).
+import { mayGoClean } from './release.mjs';
 import { CONCEPT_COUNT } from './concept-set.mjs';
 import { designProblems } from './concept-breadth.mjs';
 import { internalOf, split } from './client-lines.mjs';
@@ -187,7 +188,8 @@ export function chosenProblems(body) {
  * approved. Our own site's pictures are exempt. Each problem comes in
  * two voices: `internal` for the record, `client` for the client. */
 export function sendProblemLines({ to, marked, ownSite, paid, approved }) {
-  if (ownSite || to !== 'client' || marked) return [];
+  if (to !== 'client' || marked) return [];
+  if (mayGoClean({ approved, paid, own: ownSite })) return [];
   const out = [];
   if (!paid) {
     out.push(split('send', 'not-paid', 'send: the order is not paid'));

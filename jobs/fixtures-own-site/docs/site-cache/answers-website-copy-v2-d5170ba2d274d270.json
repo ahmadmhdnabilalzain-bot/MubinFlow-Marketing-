@@ -1,0 +1,84 @@
+{
+  "answers": [
+    {
+      "point": "ar-legal-singular",
+      "done": "legalChanges now proposes plural wording for the singular Arabic sentences in Privacy and Terms, awaiting the client's approval, while the page text still shows the filed singular wording."
+    },
+    {
+      "point": "ar-menu-contact",
+      "done": "The Arabic menu item now reads «تواصلوا معنا», the same as the Contact buttons on the Privacy and Terms pages."
+    },
+    {
+      "point": "ar-two-leads",
+      "done": "Partly changed: both Arabic leads share the Insurance Brokers sentence, but the Marketing sentence still differs, «احتياجات التسويق في شركتكم» on the first screen and «احتياجات شركتكم التسويقية» on Home."
+    },
+    {
+      "point": "legal-arabic-payroll",
+      "done": "No proposed change now drops payroll advice in either language: English Terms keep «payroll advice» and Arabic Terms keep «أو استشارة رواتب»."
+    },
+    {
+      "point": "legal-payroll-offered",
+      "done": "The payroll and salary file wording and the «not payroll advice» disclaimer are kept, and no proposed legal change removes them."
+    },
+    {
+      "point": "terms-subject-missing",
+      "done": "legalChanges proposes 'Enquiry' and «استفسار» in place of 'Something else' and «أمر آخر»; the Terms text keeps the old words until the client approves."
+    },
+    {
+      "point": "privacy-subject-label",
+      "done": "The form label and the Privacy text now both read «طلب متعلق بالخصوصية», so the two match on the legal text's wording rather than «يتعلق»."
+    },
+    {
+      "point": "gr-quote-term",
+      "done": "The Insurance Brokers page now uses «عرض سعر التأمين» and «عروض الأسعار», and its H2 reads «كيف يتحول عرض السعر إلى وثيقة تأمين؟»."
+    },
+    {
+      "point": "s1-1",
+      "done": "Partly changed: contactForm now holds the label «Product» / «المنتج» but no separate list of product options, and adding the product to Privacy is a proposed legal change in both languages."
+    },
+    {
+      "point": "s1-2",
+      "done": "Partly changed: the Marketing page names posts, ads, logos, websites, SEO and GEO, but it says «AI specialists» / «الذكاء الاصطناعي», not smart, and its FAQ repeats the approval-and-cost line."
+    },
+    {
+      "point": "s1-3",
+      "done": "Home now holds the What MubinFlow is block, a line per product and a closing heading in both languages, with both actions in callsToAction; the Marketing line says AI and its Arabic addresses one person."
+    },
+    {
+      "point": "s1-4",
+      "done": "Partly changed: Home buttons now name their product in both languages, but the Arabic body still quotes «ابدؤوا مع MubinFlow - Marketing», not the button's «ابدؤوا استخدام MubinFlow - Marketing»."
+    },
+    {
+      "point": "s1-5",
+      "done": "Partly changed: «results» / «النتائج» is cut and claimsList holds c1 to c10 with sources, but About, Contact, Privacy and Terms still have empty evidence and not every feature claim has its own row."
+    },
+    {
+      "point": "s1-6",
+      "done": "Payslip, salary file and payroll stay in both languages, nothing says you do not offer them, and an open item asks the client about wage protection, end-of-service pay and e-invoicing."
+    },
+    {
+      "point": "s1-7",
+      "done": "The Arabic footer has no «المنتجان» and uses the Privacy page's licence wording, but the document does not record that its first line was taken from the client's source.js footer."
+    },
+    {
+      "point": "s1-8",
+      "done": "Insurance Brokers now has four FAQ questions and Marketing three, each with answers in English and Arabic and no prices."
+    },
+    {
+      "point": "s1-9",
+      "done": "The Contact H1 now reads «Book a demo or ask a question», which is seven words."
+    },
+    {
+      "point": "s1-10",
+      "done": "Partly changed: Privacy and Terms have English titles and real descriptions in both languages, but the titles stay short and Privacy still uses both «إشعار الخصوصية» and «سياسة الخصوصية»."
+    },
+    {
+      "point": "s1-11",
+      "done": "The Home footer gloss now says MubinFlow as the Arabic does, the Insurance Brokers gloss says «insurance quote» for «عرض سعر التأمين», and the document records the Arabic gate as passed."
+    },
+    {
+      "point": "s1-12",
+      "done": "The switch strings «العربية» and «English» are added, and no phone, address or hours were invented, with open items saying why those and the legal wording clearance are not changed."
+    }
+  ]
+}

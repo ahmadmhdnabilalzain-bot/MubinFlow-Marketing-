@@ -1,0 +1,35 @@
+{
+ "topic": "more-director",
+ "placeFields": [
+  "file",
+  "lines",
+  "says",
+  "becomes"
+ ],
+ "settled": [
+  {
+   "id": "DIR01",
+   "question": "May a fee carry a results bonus on top of the fixed price?",
+   "authority": "org/settled/README.md",
+   "mended": "yes",
+   "answer": "No results bonus on top of a price."
+  },
+  {
+   "id": "DIR02",
+   "question": "May the agency give a service credit off its price?",
+   "authority": "org/settled/README.md",
+   "mended": "yes",
+   "answer": "No service credit."
+  },
+  {
+   "id": "DIR03",
+   "question": "What may the Account Manager concede alone?",
+   "authority": "org/settled/README.md",
+   "mended": "yes",
+   "answer": [
+    "Nobody concedes money.",
+    "Our own fault is redone free, said in writing."
+   ]
+  }
+ ]
+}

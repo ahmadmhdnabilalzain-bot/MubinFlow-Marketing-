@@ -12,7 +12,7 @@ const VISION = /[^.!?]*\bstrongest\b[^.!?]*/gi;
 const SENTENCE = /(?<=[.!?؟])\s+/;
 
 export function aboutFaults(page) {
-  const bad = (String(page.copy.english).match(VISION) ?? [])
+  const bad = (String(page.copy.text.en?.body ?? '').match(VISION) ?? [])
     .filter((s) => !/\baim/i.test(s));
   const short = page.doc.en.sections.length < 2
     ? [`website-copy page "${page.name}": it needs what the company is, `

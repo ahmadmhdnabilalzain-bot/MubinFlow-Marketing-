@@ -36,8 +36,8 @@ skill is to find what can break it, and to say `unsure` honestly.
 4. Check the edges (sensitivities). A joke that touches one is a
    finding whether it is funny or not.
 5. Decide: a clear break (the pun needs an accent the persona does
-   not have) is a finding; a joke you cannot judge is `unsure` with a
-   named person to hear it.
+   not have) is a finding; a joke you cannot judge is `unsure`: send
+   it to the audio read-back, or use the plain line.
 
 ## Suggested fixes
 
@@ -147,7 +147,8 @@ and an automated reader settles the exact wording before use.
 
 ## Worked mini-example
 
-Daleel reel, AC repair, caption: `تكييفك مو ببرودة؟ نجيك الحين!` meant
+Daleel reel, AC repair, caption in the Gulf dialect the client asked
+for: `تكييفك مو ببرودة؟ نجيك الحين!` meant
 as a pun "is your AC not cool? we come now". The pun on cool is
 English; the Arabic word for cool (`بارد`) does not carry the slang
 sense. The line reads as a plain question: no break, no joke. Result:
@@ -172,7 +173,7 @@ client's option, and the automated panel stands without it.
   for transcreation; why: a swap almost never holds. Not for a plain
   claim line, which needs no joke.
 - Joke needing a persona's accent the persona lacks: a finding.
-- Joke you cannot hear: `unsure` with a named person to hear it,
+- Joke you cannot hear: `unsure`; audio read-back or the plain line,
   never a pass.
 - Common proverb quoted exactly: safe and warm; one word swapped:
   `unsure` until read aloud in each accent of the buy; two or more

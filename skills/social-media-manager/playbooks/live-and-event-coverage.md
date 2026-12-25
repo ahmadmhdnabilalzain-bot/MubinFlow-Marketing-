@@ -1,5 +1,8 @@
 # Playbook: live streams and same-day event coverage
 
+Advice only: not a service we sell. We host no live and send no crew,
+photographer or creator (4so); the client runs these.
+
 ## Trigger
 
 The client wants a live (Instagram Live, TikTok LIVE, LinkedIn Live,
@@ -11,11 +14,11 @@ film; say so in the plan.
 ## Who does the in-person part
 
 - Host: the client's own face (founder, doctor with approval, chef), a
-  creator under contract (see the
-  [creator playbook](creator-collaboration.md)), or an agency person.
+    creator under contract (see the
+  [creator playbook](creator-collaboration.md)).
   A generated presenter is not a live host.
 - Camera and sound: the client's person with a phone and a lavalier
-  microphone, or a freelance crew (see
+  microphone, or a crew the client hires (see
   [vendors and budget](production-vendors-and-budget.md)).
 - Moderator: a second person watches chat, with the
   [response matrix](../frameworks/response-matrix.md) and a stop word.
@@ -144,7 +147,7 @@ Worked (AED 6,500 for the weekend):
 - Photographer and editor on site, three evenings at AED 900 = 2,700.
 - Bank day before the event (shoot and cut the banked items) = 800.
 - Paid boosts on the banked reels, kept to the venue's area = 1,800.
-- Community manager's extra evening hours = 700.
+- Extra evening hours on replies = 700.
 - Contingency = 500 (7.7 per cent).
 Sum 6,500. Spend shifts only when the contingency allows; a boost
 runs only on an item that has passed the news check that day.

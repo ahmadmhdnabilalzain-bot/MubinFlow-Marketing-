@@ -23,7 +23,9 @@ function approvedOrder({ then, between } = {}) {
   fs.writeFileSync(path.join(build, 'index.html'), '<html></html>');
   fs.writeFileSync(`${build}.server.json`, '{"form":{"id":"contact"}}');
   const file = path.join(dir, 'order.json');
+  // our own site's order: the only one that goes live
   fs.writeFileSync(file, JSON.stringify({ client: 'demo-bakery',
+    ownSite: true, orderId: 'mubinflow-ae-site',
     signed: ['website-build'], hostAccess: { ref: 'r', accountId: 'a' },
     records: [{ artifact: 'website-build', buildDir: 'build',
       finished: '2030-01-01T09:00:00Z' }] }));

@@ -2,12 +2,16 @@
 // a film goes into the body as a data address (proved to be accepted,
 // lab/w-gen-models/upload-proof.md); each upload is listed on the job
 // record by label, type, size and hash. No call is made to fal.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   applyUploads, makeUpload, planFalEndpoint, planFalOp, sniff, UPLOAD_CAPS,
   uploadRecords,
 } from "../src";
 import { CLIENT, falQueue, request, rig, sheet } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const CK = { check: { notes: [], sections: [] } };
 const bytes = (...h: (number | string)[]) => Uint8Array.from(

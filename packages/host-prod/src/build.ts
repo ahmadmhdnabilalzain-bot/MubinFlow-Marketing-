@@ -1,6 +1,7 @@
 // The host, built from a configuration. One function; every part of
 // the product joined here and nowhere else. A part that is switched
 // off or has no secret is not made, and says so in the report.
+import { openShared, sharedFiles } from "./shared-file";
 import {
   marketingMemorySecrets, marketingRefuse, marketingOk,
   type MarketingAnswer, type MarketingClock,
@@ -17,10 +18,14 @@ import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
 import { chooseSession, pgBatchKeep } from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,
+  newStats, runnerMailReader,
 } from "@payroll/marketing-runner";
 import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
 } from "@payroll/marketing-watch";
+import {
+  marketingUseMailReader, type MarketingMailReader,
+} from "@payroll/marketing-worker-service";
 import { buildConnectors, type Built } from "./connectors";
 import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
@@ -72,8 +77,14 @@ export type HostDeps = {
   Promise<{ ok: boolean }>;
   /** The agents' model session when no metered key is stored. */
   session?: ModelSession;
+  /** For a test only: stands in for the model that reads a mail which
+   * states a sum (5ca). The real host gives none. */
+  mailReader?: MarketingMailReader;
   /** What the knowledge search has on this machine (search-part.ts). */
   search?: import("./search-part").SearchState;
+  /** Set by the real commands: a making or reviewing step stops when
+   * the knowledge search cannot run in full. */
+  strictSearch?: boolean;
   /** Seams for the finishing engines (a Resolve session, a Python). */
   finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -91,6 +102,7 @@ export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
   vault: Vault; built: Built; finishing: Finishing;
   operator: OperatorService;
+  openShared(token: string): { client: string; ref: string } | undefined;
   /** Counts tries for the doors that have a limit (support). */
   tries: ReturnType<typeof marketingPgTries>;
   /** The service terms in force (set by the operator). */
@@ -255,8 +267,10 @@ async function assemble(config: HostConfig, d: Ctx, env: Env,
   db: SqlRunner, pg: PgHost, setVault: (v: Vault) => void):
 Promise<ProdHost> {
   const parts = partBook(), cap = pg.capabilities;
+  const share = { master: masterKey(env[config.database.secretsKeyEnv]),
+    nowMs: d.time.ms, ...(config.app ? { origin: config.app.origin } : {}) };
   const base = { ...pg.ports, secrets: secretsOf(config, db, env, parts,
-    d.time.iso) };
+    d.time.iso), files: sharedFiles(pg.ports.files, share) };
   const vault = await sealVault(base.secrets, { [TOKEN]: cap.adapter,
     [PAY]: cap.adapter }, config.holder, config.secrets, env,
   purposeOf(config));
@@ -273,6 +287,8 @@ Promise<ProdHost> {
     vendors);
   const { close: _c, ...rest } = pg;
   const host = { ...rest, ports, config, db, pg, vault, built, vendors,
+    /** The file a shared address names, or nothing. */
+    openShared: (token: string) => openShared(share, token),
     tries: marketingPgTries(db),
     time: d.time,
     ...inner, report: () => parts.report(d.time.iso()),
@@ -294,6 +310,11 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   const so: { fn?: (c: string, o: string) =>
     Promise<{ ok: boolean; message?: string }> } = {};
   const model = await modelOf(config, d, vendors, parts, db);
+  // a mail that states a sum is read before it is queued (5ca)
+  marketingUseMailReader(d.mailReader ?? runnerMailReader({
+    root: d.root ?? "", session: model.session,
+    limits: { maxTurns: 4, maxSeconds: 120, maxCostMicros: 150_000 } },
+  newStats()));
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
   const alerts = { book: kvBook(pgKeyValue(db, "alerts", d.time.iso)),
@@ -330,9 +351,10 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     ...(d.http?.media ? { http: d.http.media } : {}) });
   if (film) ports.film = film;
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
-    tools: { ...toolParts(config, d, db, ports, pg, vendors),
+    tools: { ...toolParts(d, ports, vendors),
       ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
+    ...(d.strictSearch ? { strictSearch: true } : {}),
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
     ...(d.study ? { study: studyStep(pgRecords(db, d.time.iso), d.study,

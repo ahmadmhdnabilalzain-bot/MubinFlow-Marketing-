@@ -35,11 +35,12 @@ So 3D is a choice that must beat a photograph and a button.
 - **Option 2, turntable**: 36 to 48 frames or a 1.5 MB loop, rendered in
   Blender from a modelled or scanned dish, played by scrub or tap.
   Works on every phone ([video-led pages](../../frameworks/video-led-pages.md)).
-- **Option 3, real-time dish**: one glb per hero dish, 600 KB or less
-  compressed with 1024 textures [judgment], loaded when the dish is
-  one swipe away, one shared canvas. For layered dishes (a burger, a
+- **Option 3, real-time dish**: one glb per hero dish, 600 KB
+  compressed with 1024 textures as a starting point [judgment], loaded when the
+  dish is one swipe away, one shared canvas. For layered dishes (a burger, a
   cake, a mezze board) lift the layers apart on scroll. [S706]
-- **Depart when**: the venue has no dish photographs yet; shoot first.
+- **Depart when**: the venue has no dish photographs yet; ask the client
+  for them (we sell no shoot). Without them, no model of a real dish.
 - **Trap**: a 3D dish that looks like plastic. A bad model sells worse
   than a good photograph. Get the model checked against the food by the
   chef before it goes live.
@@ -140,8 +141,10 @@ Reduced motion: strength stays 0.
 
 ## 6. Arabic and right to left
 
-Menus are bilingual. The dish rail mirrors; dish names, descriptions and prices
-are HTML text in both languages (never drawn on the 3D canvas); numerals follow
+Where the client chose Arabic, the dish rail mirrors; dish names, descriptions
+and prices
+are HTML text in each chosen language (never drawn on the 3D canvas); numerals
+follow
 the client's style; the Arabic type pair is tested at the sizes used on the menu
 ([scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md)). The
 teardown found Arabic alternates on 1 of 5 hospitality sites. [S724]
@@ -168,4 +171,5 @@ exists only inside a canvas cannot be found or read aloud. See
 Depth image fits venues with good photographs; it does not fit layered dishes.
 Turntable fits solid single dishes; real-time fits layered or assembled dishes
 and costs most. Plain photograph and button fits a venue whose guests decide by
-location and hours. Say why for this venue and why not the neighbours.
+location and hours; the site still carries one of the three depths
+(5bb). Say why for this venue and why not the neighbours.

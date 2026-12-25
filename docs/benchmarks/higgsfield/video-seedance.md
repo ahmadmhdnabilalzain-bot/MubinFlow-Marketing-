@@ -4,9 +4,11 @@ Dated 2026-12-10. Facts are from the read-only model catalogue
 (`models_get` schema, free) and the model pages; prices are the API list
 price (`open.higgsfield.ai`) or the credits the page shows for default
 settings. "Not published" means no public figure. Samples: see
-`samples-video-1.md`. The vendor's own recipes are in
-`skills/generation-specialist/frameworks/higgsfield-cookbook-2.md`; this
-file adds only what the live pages and samples show.
+`samples-seedance.md` and `samples-seedance-2.md`.
+
+Superseded as routing: films are made with Muse Video 2 or Happy Wan only (not
+Prime), no 4K anywhere and no generation upscaler. The "pick when" and "never
+for" lines below are what the record found, not what we route to.
 
 How to read an entry: Is for; Modes; Inputs; Price; Pick when; Never
 for; Samples (n viewed, mean viewer mark, faults a clip).
@@ -38,9 +40,8 @@ for; Samples (n viewed, mean viewer mark, faults a clip).
 
 - Is for: fast drafts and edits. 480p or 720p only, same four modes,
   4 to 30 s, up to 10 image, 5 video and 5 audio references.
-- Price: not published per second. Pick when: a look test or a cheap
-  edit. Never for: a delivered client shot (house rule: no Flash,
-  Lite, Mini or Draft on a client shot; `best-tools.md`).
+- Price: not published per second. Not used for client work: video is
+  Muse Video 2 or Happy Wan only (`best-tools.md`).
 
 ## Seedance 2.5 Draft (page list) and Edit
 

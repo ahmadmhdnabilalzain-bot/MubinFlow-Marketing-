@@ -111,8 +111,8 @@ FEFCO. `brief-a-craft-direction.md` [S7714].
 
 Real people, a place and exact product. Shoot or generate?
 
-Shoot; generate only ideas and plates. `production-direction.md`, `ai-asset-
-direction.md`.
+The client's own photographs or footage (we shoot nothing); generate only
+ideas and plates. `production-direction.md`, `ai-asset-direction.md`.
 
 ### Q138
 

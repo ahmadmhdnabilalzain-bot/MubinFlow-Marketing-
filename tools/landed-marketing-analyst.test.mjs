@@ -120,7 +120,8 @@ test('F6: a daily ratio check follows a duplicate correction', () => {
 
 test('F7: draft the caveat for a third party figure', () => {
   wants('frameworks/stakeholder-challenge.md', ['draft the caveat',
-    'unrecorded side agreement', 'note of any call']);
+    // no calls with clients: a written instruction is what is filed (4qp)
+    'unrecorded side agreement', 'note of any written instruction']);
   const l = routerLine('lender');
   assert.match(l, /stakeholder-challenge\.md/, 'Router F7 names framework');
   example('examples/caveat-khazna.md', ['al ain', 'draft the caveat']);

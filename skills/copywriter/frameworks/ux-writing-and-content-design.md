@@ -49,9 +49,9 @@ often skipped or rushed [S101].
    in both directions. Done when each frame reads correctly in
    English left to right and in Arabic right to left, with no
    clipped, wrapped or reversed text.
-8. **Hand to the CRO Specialist.** Write the three questions the test
+8. **Hand to the Conversion Specialist.** Write the three questions the test
    must answer: what the screen is for, what to do next, and what
-   would stop the reader. The CRO Specialist runs the test.
+   would stop the reader. The Conversion Specialist runs the test.
 
 ## Rules for the common strings [S31][S32]
 
@@ -131,9 +131,9 @@ often skipped or rushed [S101].
 - **Google Sheets or a table in the copy-deliverable**: the string
   table. The agent writes it as Markdown; the client or developer
   imports it.
-- **Content inventories from a live site**: a crawl export (a tool
-  such as Screaming Frog, run by a person or the SEO Specialist) is
-  read as data; the agent writes the rows of the inventory from it.
+- **Content inventories from a live site**: read the client's pages with
+  web_fetch, or a crawl export the client supplies; the agent writes the
+  rows of the inventory from it.
 - **Readability checkers** (see [tools](../tools.md)): a smoke alarm,
   not a score to hit.
 

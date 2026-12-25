@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ce6f2bceac",
+   "hash":"1e879cd21d",
    "tags":[
-   "read","motion","catalogue","piece","ideas","renders","code","moves"
+   "read","motion","catalogue","piece","ideas","renders","first","moves"
   ],"sections":[
    [18,1,"Motion design"],
    [20,2,"What this pack is for"],
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "animated-data.md",
-   "hash":"ed3c854cf0",
+   "hash":"dec131208c",
    "tags":[
    "frames","value","change","chart","counter","axis","line","animated"
   ],"sections":[
@@ -32,7 +32,7 @@
   ]},
   {"file":
    "callouts-and-highlights.md",
-   "hash":"6e8d759949",
+   "hash":"d3adc528fc",
    "tags":[
    "frames","callouts","label","ring","text","time","frame","arrow"
   ],"sections":[
@@ -48,22 +48,22 @@
   ]},
   {"file":
    "character-and-rigs.md",
-   "hash":"e64e28a9c1",
+   "hash":"5e6e2b441c",
    "tags":[
-   "frames","character","poses","frame","holds","loops","lottie","parts"
+   "frames","character","poses","holds","frame","loops","lottie","parts"
   ],"sections":[
    [1,1,"Two-dimensional character and object animation, and rigs"],
    [13,2,"Decide the scope first"],
    [24,2,"Limited animation: poses and holds"],
-   [37,2,"A rig"],
-   [60,2,"Object motion with numbers"],
-   [74,2,"Lip sync"],
-   [84,2,"Loops"],
-   [93,2,"Formats for delivery of the rig"],
-   [119,2,"Checks"],
-   [129,2,"Failure modes"],
-   [138,2,"Read today"],
-   [146,2,"Choosing"]
+   [39,2,"A rig"],
+   [62,2,"Object motion with numbers"],
+   [76,2,"Lip sync"],
+   [86,2,"Loops"],
+   [95,2,"Formats for delivery of the rig"],
+   [117,2,"Checks"],
+   [127,2,"Failure modes"],
+   [136,2,"Read today"],
+   [144,2,"Choosing"]
   ]},
   {"file":
    "choreography.md",
@@ -84,26 +84,26 @@
   ]},
   {"file":
    "code-or-generation.md",
-   "hash":"600456f1a6",
+   "hash":"e70f9fce72",
    "tags":[
-   "generation","code","shot","footage","real","client's","light",
-   "motion"
+   "generation","code","client's","real","footage","product","shot",
+   "never"
   ],"sections":[
    [1,1,"Code or generation: how a shot is made"],
-   [15,2,"What is judged, and what makes a render cheap"],
-   [33,2,"The ladder, cheapest first"],
-   [56,2,"What code draws well"],
-   [75,2,"What code finds hard"],
-   [83,2,"What generation must never be asked for"],
-   [90,2,"Deciding a shot"],
-   [103,2,"After a shot is generated"],
-   [119,2,"Worked mini-example"],
-   [131,2,"Failure modes"],
-   [152,2,"Choosing"]
+   [27,2,"What is judged, and what makes a render cheap"],
+   [45,2,"The ladder, cheapest first"],
+   [69,2,"What code draws well"],
+   [80,2,"What code may not draw"],
+   [88,2,"What generation must never be asked for"],
+   [95,2,"Deciding a shot"],
+   [108,2,"After a shot is generated"],
+   [126,2,"Worked mini-example"],
+   [136,2,"Failure modes"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "compositing-basics.md",
-   "hash":"321fdf6774",
+   "hash":"2aae1718bb",
    "tags":[
    "masks","matte","alpha","edge","layers","light","blends","colour"
   ],"sections":[
@@ -122,26 +122,26 @@
   ]},
   {"file":
    "craft-faults-and-fixes.md",
-   "hash":"4bac3e1a07",
+   "hash":"461c002728",
    "tags":[
    "line","seen","checks","frame","frames","faults","plate","word"
   ],"sections":[
    [1,1,"Motion graphics: faults, fixes and review checks"],
    [20,2,"The review order"],
-   [33,2,"Faults of type"],
-   [58,2,"Faults of marks and cards"],
-   [77,2,"Faults of data and interface"],
-   [94,2,"Faults of joins"],
-   [109,2,"Faults of plates"],
-   [128,2,"Fixing in order"],
-   [135,2,"Reviewer's sheet"],
-   [142,2,"Examples"]
+   [34,2,"Faults of type"],
+   [59,2,"Faults of marks and cards"],
+   [78,2,"Faults of data and interface"],
+   [95,2,"Faults of joins"],
+   [110,2,"Faults of plates"],
+   [129,2,"Fixing in order"],
+   [136,2,"Reviewer's sheet"],
+   [143,2,"Examples"]
   ]},
   {"file":
    "craft-grid-and-timing.md",
-   "hash":"7bc3683410",
+   "hash":"8b5a776261",
    "tags":[
-   "frame","bands","frames","hook","read","zone","lines","craft-lines"
+   "frame","bands","frames","hook","read","zone","craft-lines","lines"
   ],"sections":[
    [1,1,"Grids and timing for moving graphics"],
    [22,2,"The frame by format (1080 px wide unless noted)"],
@@ -154,69 +154,69 @@
   ]},
   {"file":
    "craft-lines.md",
-   "hash":"4f7b1ff154",
+   "hash":"af83e1a4ab",
    "tags":[
-   "frame","lines","frames","word","read","type","zone","cent"
+   "frame","lines","frames","word","read","type","zone","card"
   ],"sections":[
    [1,1,"Motion graphics craft lines"],
    [25,2,"How a plan cites a line"],
    [32,2,"Kinetic type (K)"],
    [60,2,"Logo and brand marks (L)"],
-   [79,2,"Lower thirds and name cards (T)"],
-   [97,2,"Data and counters (D)"],
-   [115,2,"Interface and device shots (U)"],
-   [128,2,"Joins and transitions (X)"],
-   [145,2,"Easing and timing (E)"],
-   [163,2,"Grids and layout (G)"],
-   [180,2,"Plates and model pictures (P)"],
+   [80,2,"Lower thirds and name cards (T)"],
+   [98,2,"Data and counters (D)"],
+   [116,2,"Interface and device shots (U)"],
+   [129,2,"Joins and transitions (X)"],
+   [146,2,"Easing and timing (E)"],
+   [164,2,"Grids and layout (G)"],
+   [181,2,"Plates and model pictures (P)"],
    [200,2,"Review (R)"]
   ]},
   {"file":
    "craft-plates-by-model.md",
-   "hash":"323f39c595",
+   "hash":"8f93b2d13e",
    "tags":[
-   "plate","muse","patterns","banana","nano","word","frame","happy"
+   "plate","patterns","muse","banana","frame","happy","model","nano"
   ],"sections":[
    [1,1,"Plates and elements by model"],
-   [26,2,"What each model is asked for"],
-   [46,2,"Nano Banana 3: still plates and elements"],
-   [98,2,"Muse Video 2.0: plates that move"],
-   [134,2,"Happy Wan: plates that move, with one fault to respect"],
-   [157,2,"Chaining and reference"],
-   [168,2,"UAE examples"],
-   [181,2,"Checks on a plate before it goes in"]
+   [31,2,"What each model is asked for"],
+   [51,2,"Nano Banana 3: still plates and elements"],
+   [103,2,"Muse Video 2.0: plates that move"],
+   [141,2,"Happy Wan: plates that move, with one fault to respect"],
+   [163,2,"Chaining and reference"],
+   [174,2,"UAE examples"],
+   [187,2,"Checks on a plate before it goes in"]
   ]},
   {"file":
    "depth-and-richness.md",
-   "hash":"775b66ddc3",
+   "hash":"ee2e03ba5f",
    "tags":[
-   "cent","light","shadow","frame","hero","depth","grain","object"
+   "cent","light","shadow","frame","hero","depth","object","grain"
   ],"sections":[
    [1,1,"Depth and richness in a drawn piece"],
-   [16,2,"What flat looks like in numbers"],
-   [37,2,"The moves, in order of value"],
-   [85,2,"A hero graphic is never crossed"],
-   [100,2,"How the renderer does it"],
-   [109,2,"When to stop"],
-   [123,2,"Worked example (an illustration or a layout animatic)"],
-   [145,2,"Failure modes"],
-   [154,2,"Choosing"]
+   [18,2,"What flat looks like in numbers"],
+   [39,2,"The moves, in order of value"],
+   [87,2,"A hero graphic is never crossed"],
+   [102,2,"How the renderer does it"],
+   [111,2,"When to stop"],
+   [125,2,"Worked example (a layout animatic, never delivered)"],
+   [147,2,"Failure modes"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "device-frames.md",
-   "hash":"7d89bb6db4",
+   "hash":"d00e299763",
    "tags":[
-   "screen","frame","device","corner","frames","judgment","text","cent"
+   "screen","device","frame","picture","corner","text","filmed","frames"
   ],"sections":[
    [1,1,"Device frames, screen replacement and perspective"],
-   [10,2,"Frames: drawn, not borrowed"],
-   [26,2,"Size and legibility on the canvas"],
-   [37,2,"Perspective and turns"],
-   [56,2,"Screen replacement on filmed footage"],
-   [83,2,"Right to left products"],
-   [91,2,"Checks"],
-   [104,2,"Failure modes"],
-   [115,2,"Choosing"]
+   [10,2,"Frames: a picture of a device, or none"],
+   [27,2,"Size and legibility on the canvas"],
+   [38,2,"Perspective and turns"],
+   [57,2,"Screen replacement on filmed footage"],
+   [84,2,"Right to left products"],
+   [92,2,"Checks"],
+   [105,2,"Failure modes"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "easing-and-springs.md",
@@ -236,9 +236,9 @@
   ]},
   {"file":
    "end-cards.md",
-   "hash":"f5ddff599c",
+   "hash":"8b3bec0806",
    "tags":[
-   "cards","lines","frames","action","cent","offer","word","frame"
+   "cards","lines","frames","action","cent","offer","words","frame"
   ],"sections":[
    [1,1,"End cards: hierarchy, one action, and the time to read"],
    [11,2,"Hierarchy"],
@@ -246,35 +246,35 @@
    [63,2,"How long the card may be"],
    [72,2,"The reading-time arithmetic"],
    [93,2,"What to do when the lines do not fit"],
-   [118,2,"Checks"],
-   [128,2,"Failure modes"],
-   [136,2,"Choosing"]
+   [119,2,"Checks"],
+   [129,2,"Failure modes"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "faults-and-diagnosis.md",
-   "hash":"8b00821149",
+   "hash":"12ca1e0539",
    "tags":[
-   "frame","change","move","symptom","faults","frames","step","cause"
+   "frame","change","frames","move","reads","symptom","faults","step"
   ],"sections":[
    [1,1,"Faults and their diagnosis from frames and scores"],
-   [10,2,"Judder"],
-   [24,2,"Strobing"],
-   [37,2,"Text that moves faster than it can be read"],
-   [46,2,"A hold too short"],
-   [57,2,"Overshoot that clips the safe zone"],
-   [67,2,"A key with a fringe"],
-   [79,2,"A track that slips"],
-   [90,2,"Flicker and non-determinism"],
-   [100,2,"Flash thresholds"],
-   [111,2,"Banding, softness, shimmer"],
-   [123,2,"Other faults, shorter"],
-   [137,2,"Order of diagnosis"],
-   [144,2,"Failure modes of diagnosing"],
-   [151,2,"Choosing"]
+   [14,2,"Judder"],
+   [28,2,"Strobing"],
+   [41,2,"Text that moves faster than it can be read"],
+   [50,2,"A hold too short"],
+   [61,2,"Overshoot that clips the safe zone"],
+   [71,2,"A key with a fringe"],
+   [83,2,"A track that slips"],
+   [94,2,"Flicker and non-determinism"],
+   [104,2,"Flash thresholds"],
+   [115,2,"Banding, softness, shimmer"],
+   [127,2,"Other faults, shorter"],
+   [141,2,"Order of diagnosis"],
+   [148,2,"Failure modes of diagnosing"],
+   [155,2,"Choosing"]
   ]},
   {"file":
    "feedback-notes.md",
-   "hash":"bd2b6cd9b4",
+   "hash":"4eb625c2b4",
    "tags":[
    "notes","change","render","cent","frames","observed","input","faults"
   ],"sections":[
@@ -290,10 +290,24 @@
    [120,2,"Choosing"]
   ]},
   {"file":
-   "holds-and-ambient-motion.md",
-   "hash":"aa9f78c244",
+   "film-titles.md",
+   "hash":"41e2dea3d7",
    "tags":[
-   "holds","frames","frame","read","cent","motion","ambient","drift"
+   "film","cards","order","title","arabic","words","letters","never"
+  ],"sections":[
+   [1,1,"Film titles and cards: the owner's set"],
+   [20,2,"The set and its lengths"],
+   [30,2,"The rules"],
+   [56,2,"Letters"],
+   [71,2,"Marks that borrow American cinema"],
+   [76,2,"Ordering"],
+   [86,2,"Checks"]
+  ]},
+  {"file":
+   "holds-and-ambient-motion.md",
+   "hash":"487993f526",
+   "tags":[
+   "holds","frames","frame","read","motion","ambient","cent","ground"
   ],"sections":[
    [1,1,"Holds and ambient motion"],
    [14,2,"The rule"],
@@ -302,8 +316,8 @@
    [67,2,"What the checker should expect"],
    [77,2,"A numeral that changes in place"],
    [99,2,"Worked example"],
-   [108,2,"Failure modes"],
-   [119,2,"Choosing"]
+   [107,2,"Failure modes"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "ideas-then-builds.md",
@@ -325,68 +339,68 @@
   ]},
   {"file":
    "in-code.md",
-   "hash":"6ba3cfdb0f",
+   "hash":"d8c0f0ea8c",
    "tags":[
    "frame","rendered","frames","file","code","fonts","every","props"
   ],"sections":[
    [1,1,"In code: carrying the specification out in a code rende…"],
-   [23,2,"The idea"],
-   [29,2,"Determinism: five rules"],
-   [48,2,"The same rules in the other tools"],
-   [65,2,"What makes a render look expensive"],
-   [75,2,"Waiting for what the picture needs"],
-   [87,2,"Spec row to code"],
-   [125,2,"Time structure"],
-   [144,2,"Props and variants"],
-   [150,2,"Motion blur and cost"],
-   [158,2,"Other formats inside a render"],
-   [165,2,"Rendering with alpha, and other settings"],
-   [178,2,"Presence of every element, on the final file"],
-   [198,2,"Checking the determinism of a build"],
-   [206,2,"Failure modes"],
-   [221,2,"Choosing"]
+   [24,2,"The idea"],
+   [30,2,"Determinism: five rules"],
+   [49,2,"The same rules in the other tools"],
+   [67,2,"What makes a render look expensive"],
+   [77,2,"Waiting for what the picture needs"],
+   [89,2,"Spec row to code"],
+   [127,2,"Time structure"],
+   [146,2,"Props and variants"],
+   [152,2,"Motion blur and cost"],
+   [160,2,"Other formats inside a render"],
+   [167,2,"Rendering with alpha, and other settings"],
+   [180,2,"Presence of every element, on the final file"],
+   [200,2,"Checking the determinism of a build"],
+   [208,2,"Failure modes"],
+   [223,2,"Choosing"]
   ]},
   {"file":
    "interface-animation.md",
-   "hash":"9ab4dc19c3",
+   "hash":"5eca0cd9a9",
    "tags":[
-   "frames","screens","zooms","product","cursor","capture","real","time"
+   "frames","screens","zooms","product","capture","cursor","reads","real"
   ],"sections":[
    [1,1,"Interface and app walkthrough animation"],
-   [19,2,"Truth rules for screens"],
-   [47,2,"Capture or rebuild"],
-   [59,2,"The cursor"],
-   [78,2,"Typing and scroll"],
-   [91,2,"Zoom and framing"],
-   [103,2,"Moves between screens"],
-   [114,2,"Notifications and toasts"],
-   [119,2,"Checks"],
-   [132,2,"Worked mini-example"],
-   [140,2,"Failure modes"],
-   [149,2,"Choosing"]
+   [23,2,"Truth rules for screens"],
+   [51,2,"Capture or rebuild"],
+   [65,2,"The cursor"],
+   [84,2,"Typing and scroll"],
+   [97,2,"Zoom and framing"],
+   [109,2,"Moves between screens"],
+   [120,2,"Notifications and toasts"],
+   [125,2,"Checks"],
+   [139,2,"Worked mini-example"],
+   [147,2,"Failure modes"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "keying-and-roto.md",
-   "hash":"b45cd76010",
+   "hash":"c73f131d7d",
    "tags":[
-   "screen","subject","edge","green","shot","hair","checks","matte"
+   "screen","shot","subject","edge","green","hair","matte","checks"
   ],"sections":[
    [1,1,"Keying, spill and rotoscoping"],
-   [10,2,"What each party does"],
-   [24,2,"Chroma key"],
-   [49,2,"The key, in order"],
-   [65,2,"Measures and targets (measured on a frame 1080 pixels w…"],
-   [85,2,"Automatic subject separation"],
-   [95,2,"Rotoscoping"],
-   [117,2,"When to push back"],
-   [127,2,"Checks"],
-   [140,2,"Failure modes"],
-   [148,2,"Read today"],
-   [157,2,"Choosing"]
+   [20,2,"What each party does"],
+   [34,2,"Chroma key"],
+   [59,2,"The key, in order"],
+   [75,2,"Measures and targets (measured on a frame 1080 pixels w…"],
+   [95,2,"Automatic subject separation"],
+   [105,2,"Rotoscoping"],
+   [127,2,"When to push back"],
+   [136,2,"Checks"],
+   [150,2,"Failure modes"],
+   [158,2,"Read today"],
+   [167,2,"Choosing"]
   ]},
   {"file":
    "kinetic-type.md",
-   "hash":"02e7c63413",
+   "hash":"6f1c267b2c",
    "tags":[
    "words","line","frames","read","time","frame","text","reveal"
   ],"sections":[
@@ -398,12 +412,12 @@
    [90,2,"Layout in motion"],
    [104,2,"Exit"],
    [111,2,"Worked mini-example"],
-   [122,2,"Failure modes"],
-   [132,2,"Choosing"]
+   [121,2,"Failure modes"],
+   [131,2,"Choosing"]
   ]},
   {"file":
    "logo-reveals.md",
-   "hash":"1078d24d85",
+   "hash":"c57a8af659",
    "tags":[
    "mark","brand","frame","reveals","frames","parts","supplied","cent"
   ],"sections":[
@@ -411,15 +425,15 @@
    [10,2,"Guardrails first"],
    [35,2,"Recipes (30 fps)"],
    [59,2,"Timing"],
-   [69,2,"Checks on the final frame"],
-   [86,2,"Bilingual lockups"],
-   [93,2,"Worked mini-example"],
-   [101,2,"Failure modes"],
-   [111,2,"Choosing"]
+   [70,2,"Checks on the final frame"],
+   [87,2,"Bilingual lockups"],
+   [94,2,"Worked mini-example"],
+   [102,2,"Failure modes"],
+   [112,2,"Choosing"]
   ]},
   {"file":
    "measuring-a-render.md",
-   "hash":"8dcda7954b",
+   "hash":"d1306364bb",
    "tags":[
    "frame","frames","steps","move","check","motion","against","inputs"
   ],"sections":[
@@ -437,9 +451,9 @@
   ]},
   {"file":
    "method-arabic-and-gulf.md",
-   "hash":"0d44618cee",
+   "hash":"11cb0086de",
    "tags":[
-   "arabic","words","piece","read","direction","right","check","digits"
+   "arabic","words","piece","direction","read","right","check","digits"
   ],"sections":[
    [1,1,"The method for Arabic and right-to-left motion"],
    [21,2,"What changes in each layer"],
@@ -455,53 +469,53 @@
   ]},
   {"file":
    "method-routes-and-faults.md",
-   "hash":"45033aa7ca",
+   "hash":"6c507713f3",
    "tags":[
    "layer","faults","frame","seen","beats","code","spec","cause"
   ],"sections":[
    [1,1,"Routes per element, and faults traced to their cause"],
-   [19,2,"Routes per element, not per piece"],
-   [41,2,"The tracing procedure"],
-   [59,2,"Faults, causes and fixes (from the samples and the pack)"],
-   [63,3,"Texture warp, flicker or morph on a moving edge"],
-   [73,3,"Sliding flat overlay over a still, reading as dead"],
-   [79,3,"Cluttered letter dispersal"],
-   [85,3,"An abrupt shift on background type"],
-   [90,3,"Blank or unrendered first frame, or a flash to white be…"],
-   [98,3,"Ghost trails behind a product"],
-   [105,3,"Loop seam on a scroll"],
-   [110,3,"Text overlapping the face on a split presenter"],
-   [116,3,"Mouth jitter, hands and limbs"],
-   [123,3,"Floaty, weightless movement"],
-   [129,3,"Judder, strobing, a fringe, a slipping track"],
-   [135,2,"Faults the samples cannot show"],
-   [144,2,"When to redo one beat"],
-   [152,2,"Failure modes"],
-   [160,2,"Choosing"]
+   [23,2,"Routes per element, not per piece"],
+   [46,2,"The tracing procedure"],
+   [64,2,"Faults, causes and fixes (from the samples and the pack)"],
+   [68,3,"Texture warp, flicker or morph on a moving edge"],
+   [79,3,"Sliding flat overlay over a still, reading as dead"],
+   [85,3,"Cluttered letter dispersal"],
+   [91,3,"An abrupt shift on background type"],
+   [96,3,"Blank or unrendered first frame, or a flash to white be…"],
+   [104,3,"Ghost trails behind a product"],
+   [111,3,"Loop seam on a scroll"],
+   [116,3,"Text overlapping the face on a split presenter"],
+   [122,3,"Mouth jitter, hands and limbs"],
+   [129,3,"Floaty, weightless movement"],
+   [135,3,"Judder, strobing, a fringe, a slipping track"],
+   [141,2,"Faults the samples cannot show"],
+   [150,2,"When to redo one beat"],
+   [158,2,"Failure modes"],
+   [166,2,"Choosing"]
   ]},
   {"file":
    "method-type.md",
-   "hash":"3597105d56",
+   "hash":"a804717f3d",
    "tags":[
-   "words","frame","read","line","beat","type","frames","time"
+   "words","reads","frame","line","beat","frames","type","time"
   ],"sections":[
    [1,1,"The method for kinetic type"],
-   [19,2,"The one law: type is read, not watched"],
-   [36,2,"Choosing the unit, with the reason"],
-   [55,2,"Finding the rest frame"],
-   [75,2,"Timing a type beat, step by step"],
-   [96,2,"Layout rules that cause most faults"],
-   [111,2,"Hierarchy in motion"],
-   [121,2,"Type over generated or filmed picture"],
-   [139,2,"Two languages and one piece"],
-   [147,2,"What the samples show about type"],
-   [178,2,"Checks for a type piece"],
-   [191,2,"Failure modes"],
-   [200,2,"Choosing by brief"]
+   [23,2,"The one law: type is read, not watched"],
+   [40,2,"Choosing the unit, with the reason"],
+   [59,2,"Finding the rest frame"],
+   [79,2,"Timing a type beat, step by step"],
+   [100,2,"Layout rules that cause most faults"],
+   [115,2,"Hierarchy in motion"],
+   [125,2,"Type over generated or filmed picture"],
+   [143,2,"Two languages and one piece"],
+   [151,2,"What the samples show about type"],
+   [182,2,"Checks for a type piece"],
+   [195,2,"Failure modes"],
+   [204,2,"Choosing by brief"]
   ]},
   {"file":
    "method.md",
-   "hash":"97da8ef317",
+   "hash":"9a98e248b9",
    "tags":[
    "layers","frame","beats","faults","piece","numbers","read","viewer"
   ],"sections":[
@@ -516,41 +530,41 @@
   ]},
   {"file":
    "motion-html-templates.md",
-   "hash":"a02e7cd6c3",
+   "hash":"e5f5f3d3ca",
    "tags":[
-   "template","piece","render","same","line","read","arabic","captions"
+   "template","piece","read","render","same","arabic","caption","frame"
   ],"sections":[
    [1,1,"The motion templates: when to use one and how to read i…"],
-   [15,2,"What the tool is"],
-   [37,2,"Template or built piece: the judgement"],
-   [64,2,"Each kind: what it is for and where it goes wrong"],
-   [104,2,"Tokens in: what to set and what to leave"],
-   [117,2,"Ratios are three compositions, not one cropped"],
-   [125,2,"Reading the result"],
-   [158,2,"What the templates never do"],
-   [167,2,"Choosing"]
+   [19,2,"What the tool is"],
+   [41,2,"Template or built piece: the judgement"],
+   [68,2,"Each kind: what it is for and where it goes wrong"],
+   [108,2,"Tokens in: what to set and what to leave"],
+   [121,2,"Ratios are three compositions, not one cropped"],
+   [129,2,"Reading the result"],
+   [162,2,"What the templates never do"],
+   [171,2,"Choosing"]
   ]},
   {"file":
    "motion-judgement.md",
-   "hash":"c63cc22d2c",
+   "hash":"7e070c79f0",
    "tags":[
-   "moves","piece","feels","number","wrong","leads","read","reason"
+   "moves","piece","feels","number","reads","wrong","leads","reason"
   ],"sections":[
    [1,1,"Motion judgement: the few rules, each with its reason"],
-   [15,2,"Decide the feeling before the property"],
-   [36,2,"Ask who sees it, and how often"],
-   [48,2,"A move has a shape: prepare, act, settle"],
-   [66,2,"One lead, a little support, a little life"],
-   [89,2,"A brand moves one way"],
-   [111,2,"Direction says something"],
-   [121,2,"Motion has a job or it goes"],
-   [135,2,"When the standard move is wrong"],
-   [151,2,"What to check first when a piece feels wrong"],
-   [170,2,"Choosing"]
+   [19,2,"Decide the feeling before the property"],
+   [40,2,"Ask who sees it, and how often"],
+   [52,2,"A move has a shape: prepare, act, settle"],
+   [70,2,"One lead, a little support, a little life"],
+   [93,2,"A brand moves one way"],
+   [115,2,"Direction says something"],
+   [125,2,"Motion has a job or it goes"],
+   [139,2,"When the standard move is wrong"],
+   [155,2,"What to check first when a piece feels wrong"],
+   [174,2,"Choosing"]
   ]},
   {"file":
    "motion-specification.md",
-   "hash":"310a890127",
+   "hash":"6370120e7a",
    "tags":[
    "frame","frames","ease","linear","checked","opacity","enter","every"
   ],"sections":[
@@ -565,9 +579,9 @@
   ]},
   {"file":
    "principles-as-numbers.md",
-   "hash":"c7d1057374",
+   "hash":"585ec95ffe",
    "tags":[
-   "frame","frames","move","blur","cent","interface","pixels","type"
+   "frames","frame","move","blur","cent","interface","motion","pixels"
   ],"sections":[
    [1,1,"Principles of motion as numbers"],
    [11,2,"Time in frames"],
@@ -581,18 +595,18 @@
   ]},
   {"file":
    "product-and-hook-frame.md",
-   "hash":"aef40c0f6a",
+   "hash":"b7fb91d438",
    "tags":[
-   "product","hook","mark","client's","frame","photographs","piece",
+   "product","hook","mark","client's","photographs","frame","piece",
    "first"
   ],"sections":[
    [1,1,"The product, and the hook frame"],
    [19,2,"The rule"],
    [32,2,"The hook frame"],
    [59,2,"A built product must be the client's product"],
-   [110,2,"Worked example (a layout animatic, then the finish)"],
-   [129,2,"Failure modes"],
-   [139,2,"Choosing"]
+   [108,2,"Worked example (a layout animatic, then the finish)"],
+   [128,2,"Failure modes"],
+   [138,2,"Choosing"]
   ]},
   {"file":
    "recipes-hook-product.md",
@@ -673,34 +687,34 @@
   ]},
   {"file":
    "reduced-motion-and-lottie-weight.md",
-   "hash":"300c5d536f",
+   "hash":"7d094a7c45",
    "tags":[
    "motion","lottie","reduce","rule","judgment","setting","keeps","page"
   ],"sections":[
    [1,1,"Reduced motion and Lottie weight: the rule to point to"],
    [9,2,"The reduced-motion rule"],
    [38,2,"Lottie and Rive weight budget"],
-   [64,2,"Failure modes"],
-   [79,2,"Read again today (2026-12-14)"],
-   [102,2,"Choosing"]
+   [63,2,"Failure modes"],
+   [78,2,"Read again today (2026-12-14)"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "repo-patterns.md",
-   "hash":"69fae59452",
+   "hash":"34bdac2091",
    "tags":[
-   "film","frame","shots","page","generated","scroll","text","product"
+   "shot","film","frame","page","generated","prompts","scroll","text"
   ],"sections":[
    [1,1,"Repository patterns: generated film looks, scroll sites…"],
    [13,2,"1. The ten looks and how to adapt one"],
-   [44,2,"2. Shot map and the meaning test"],
+   [46,2,"2. Shot map and the meaning test"],
    [60,2,"3. Review against the brief"],
    [79,2,"4. Fast versus smooth, storyboard sheet, code motion"],
    [98,2,"5. Scroll-driven pages"],
-   [147,2,"6. One technique per page"],
-   [163,2,"7. Gated film production"],
-   [193,2,"8. Ad craft notes from prompt packs"],
-   [208,2,"What to leave"],
-   [219,2,"Choosing"]
+   [149,2,"6. One technique per page"],
+   [165,2,"7. Gated film production"],
+   [195,2,"8. Ad craft notes from prompt packs"],
+   [210,2,"What to leave"],
+   [221,2,"Choosing"]
   ]},
   {"file":
    "restraint.md",
@@ -721,49 +735,49 @@
   ]},
   {"file":
    "sample-patterns.md",
-   "hash":"f9ce58f8ab",
+   "hash":"002e43fe4f",
    "tags":[
-   "model","motion","animation","film","sound","beat","code","lines"
+   "model","motion","animation","film","sound","code","beat","lines"
   ],"sections":[
    [1,1,"Sample patterns: animation and motion graphics"],
-   [20,2,"The anchor and what carries over"],
-   [40,2,"Quality bar"],
-   [50,2,"Animation patterns (stylised film, cartoon, illustratio…"],
-   [79,2,"Motion graphics patterns"],
-   [102,2,"First-check list (24 MG and 125 animation samples) [S81]"],
-   [112,2,"How to reach the bar"],
-   [124,2,"Choosing"]
+   [24,2,"The anchor and what carries over"],
+   [44,2,"Quality bar"],
+   [54,2,"Animation patterns (stylised film, cartoon, illustratio…"],
+   [83,2,"Motion graphics patterns"],
+   [106,2,"First-check list (24 MG and 125 animation samples) [S81]"],
+   [116,2,"How to reach the bar"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"e0e03713a1",
+   "hash":"869ff9eead",
    "tags":[
-   "lines","frames","inputs","scoring","frame","motion","read","area"
+   "lines","frames","frame","inputs","scoring","reads","motion","area"
   ],"sections":[
    [1,1,"Scoring sheet for a motion specification or a render"],
-   [21,2,"Rules (as in video-editing scoring-sheet.md)"],
-   [42,2,"Feeds the quality bar"],
-   [53,2,"Hard gates (a fail returns the work whatever the total)"],
-   [65,2,"1. Specification completeness"],
-   [75,2,"2. Hierarchy and choreography"],
-   [83,2,"3. Timing and curves"],
-   [92,2,"4. Legibility and reading time"],
-   [101,2,"5. Brand and guardrails"],
-   [109,2,"6. Composite and edge craft"],
-   [118,2,"7. Truth: data, screens, product"],
-   [126,2,"8. Technical delivery"],
-   [135,2,"9. Restraint and level"],
-   [143,2,"10. Platform and accessibility"],
-   [151,2,"11. Composition and richness"],
-   [165,2,"12. First frame, product and end card"],
-   [180,2,"Reading the contact sheet"],
-   [200,2,"Not scored: feel"],
-   [208,2,"Totals"],
-   [215,2,"Choosing"]
+   [25,2,"Rules (as in video-editing scoring-sheet.md)"],
+   [46,2,"Feeds the quality bar"],
+   [57,2,"Hard gates (a fail returns the work whatever the total)"],
+   [69,2,"1. Specification completeness"],
+   [79,2,"2. Hierarchy and choreography"],
+   [87,2,"3. Timing and curves"],
+   [96,2,"4. Legibility and reading time"],
+   [105,2,"5. Brand and guardrails"],
+   [113,2,"6. Composite and edge craft"],
+   [122,2,"7. Truth: data, screens, product"],
+   [130,2,"8. Technical delivery"],
+   [139,2,"9. Restraint and level"],
+   [147,2,"10. Platform and accessibility"],
+   [155,2,"11. Composition and richness"],
+   [169,2,"12. First frame, product and end card"],
+   [184,2,"Reading the contact sheet"],
+   [204,2,"Not scored: feel"],
+   [212,2,"Totals"],
+   [219,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
-   "hash":"c49474f98f",
+   "hash":"3eddad50d0",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "docs"
@@ -924,7 +938,9 @@
    [1516,2,"S17816"],
    [1527,2,"S17817"],
    [1536,2,"S17818"],
-   [1547,2,"S17819"]
+   [1547,2,"S17819"],
+   [1561,2,"S50001"],
+   [1572,2,"S50003"]
   ]},
   {"file":
    "studied-motion.md",
@@ -967,59 +983,59 @@
   ]},
   {"file":
    "three-d-literacy.md",
-   "hash":"e7135c182a",
+   "hash":"7aa4dbf25c",
    "tags":[
-   "product","light","frame","camera","fits","judgment","model","gives"
+   "product","light","camera","frame","fits","judgment","model","gives"
   ],"sections":[
    [1,1,"Three-dimensional literacy: camera, light, materials, a…"],
-   [12,2,"The product comes first"],
-   [28,2,"Camera"],
-   [48,2,"Light"],
-   [64,2,"Materials (physically based)"],
-   [80,2,"In a code renderer"],
-   [88,2,"Checks"],
-   [103,2,"Failure modes"],
-   [113,2,"Choosing"]
+   [16,2,"The product comes first"],
+   [32,2,"Camera"],
+   [52,2,"Light"],
+   [68,2,"Materials (physically based)"],
+   [84,2,"In a code renderer"],
+   [92,2,"Checks"],
+   [107,2,"Failure modes"],
+   [117,2,"Choosing"]
   ]},
   {"file":
    "tool-canvas-frameworks.md",
-   "hash":"04eb21c82a",
+   "hash":"b0853f4523",
    "tags":[
-   "rendered","revideo","canvas","const","scene","exporter","motion",
-   "project"
+   "rendered","revideo","canvas","const","scene","exporter","frames",
+   "motion"
   ],"sections":[
    [1,1,"Revideo and Motion Canvas: generator-style canvas scenes"],
-   [11,2,"What they are"],
-   [21,2,"Revideo"],
-   [116,3,"Exporters, speed, determinism, alpha [S65]"],
-   [135,2,"Motion Canvas"],
-   [159,3,"Rendering is done from the editor"],
-   [216,2,"The Arabic rule for both"],
-   [227,2,"What makes the output look expensive or cheap in these …"],
-   [258,2,"Failure modes met"],
-   [271,2,"Checks on the output"],
-   [277,2,"Choosing"]
+   [15,2,"What they are"],
+   [25,2,"Revideo"],
+   [120,3,"Exporters, speed, determinism, alpha [S65]"],
+   [139,2,"Motion Canvas"],
+   [163,3,"Rendering is done from the editor"],
+   [220,2,"The Arabic rule for both"],
+   [231,2,"What makes the output look expensive or cheap in these …"],
+   [262,2,"Failure modes met"],
+   [275,2,"Checks on the output"],
+   [281,2,"Choosing"]
   ]},
   {"file":
    "tool-canvas-svg-webgl.md",
-   "hash":"6742d9be40",
+   "hash":"decff87494",
    "tags":[
-   "const","vec2","canvas","shader","webgl","page","time","drawing"
+   "const","canvas","webgl","page","drawing","shader","await","loop"
   ],"sections":[
    [1,1,"Canvas 2D, SVG and WebGL with GLSL: drawing frames by h…"],
-   [19,2,"The one rule"],
-   [28,2,"What was proved"],
-   [46,2,"Canvas 2D, SVG: the shape of the code"],
-   [75,2,"WebGL with GLSL: a helper, a background, a transition"],
-   [157,2,"A capture loop with no framework (30 lines)"],
-   [196,2,"What makes the output look expensive or cheap here"],
-   [238,2,"Failure modes met"],
-   [250,2,"Checks on the output"],
-   [256,2,"Choosing"]
+   [24,2,"The one rule"],
+   [33,2,"What was proved"],
+   [51,2,"Canvas 2D, SVG: the shape of the code"],
+   [80,2,"WebGL with GLSL: a helper and a transition"],
+   [150,2,"A capture loop with no framework (30 lines)"],
+   [189,2,"What makes the output look expensive or cheap here"],
+   [231,2,"Failure modes met"],
+   [243,2,"Checks on the output"],
+   [249,2,"Choosing"]
   ]},
   {"file":
    "tool-ffmpeg-assembly.md",
-   "hash":"bd75e1f78b",
+   "hash":"f58dfad2c6",
    "tags":[
    "ffmpeg","rendered","editly","arabic","filters","format","line",
    "printf"
@@ -1029,100 +1045,101 @@
    [25,2,"What this build supports"],
    [35,2,"The working skeleton: a whole piece in one command"],
    [104,2,"Cutting, grading, mixing: what was rendered"],
-   [120,2,"Compositing graphics rendered elsewhere"],
-   [135,2,"editly: a JSON or JavaScript spec on top of FFmpeg"],
-   [214,2,"Failure modes met"],
-   [234,2,"What makes the output look expensive or cheap in this t…"],
+   [121,2,"Compositing graphics rendered elsewhere"],
+   [136,2,"editly: a JSON or JavaScript spec on top of FFmpeg"],
+   [215,2,"Failure modes met"],
+   [235,2,"What makes the output look expensive or cheap in this t…"],
    [278,2,"Checks on the output"],
    [286,2,"Choosing"]
   ]},
   {"file":
    "tool-hyperframes.md",
-   "hash":"47f0f96b45",
+   "hash":"9557675c55",
    "tags":[
-   "hyperframes","rendered","clip","frame","font","looks","frames","html"
+   "hyperframes","rendered","clip","frame","font","anime","looks",
+   "frames"
   ],"sections":[
    [1,1,"HyperFrames: HTML rendered to video"],
    [14,2,"What it is"],
    [29,2,"Install and prerequisites"],
    [42,2,"Project layout"],
    [57,2,"The working skeleton (rendered, 42 s under load, frames…"],
-   [136,2,"Commands"],
-   [155,2,"A photograph or a clip under graphics"],
-   [168,2,"Rendering with alpha, for compositing"],
-   [183,2,"Fonts and Arabic"],
-   [197,2,"Sound"],
-   [204,2,"Failure modes met, and how each looks in frames"],
-   [222,2,"What makes the output look expensive or cheap in this t…"],
-   [265,2,"Checks on the output"],
-   [274,2,"Choosing"]
+   [133,2,"Commands"],
+   [152,2,"A photograph or a clip under graphics"],
+   [165,2,"Rendering with alpha, for compositing"],
+   [180,2,"Fonts and Arabic"],
+   [194,2,"Sound"],
+   [201,2,"Failure modes met, and how each looks in frames"],
+   [219,2,"What makes the output look expensive or cheap in this t…"],
+   [262,2,"Checks on the output"],
+   [271,2,"Choosing"]
   ]},
   {"file":
    "tool-lottie-rive.md",
-   "hash":"acd1eca13b",
+   "hash":"581d02b58d",
    "tags":[
    "file","lottie","rive","animation","page","renders","canvas","host"
   ],"sections":[
    [1,1,"Lottie and Rive: ready-made animation inside a composit…"],
    [11,2,"What was proved, and what was not"],
    [25,2,"Licence and the file's own terms"],
-   [38,2,"Putting a library in a HyperFrames page"],
-   [100,2,"Under a photograph, over footage, alpha"],
-   [108,2,"Arabic and fonts"],
-   [116,2,"Failure modes met"],
-   [130,2,"What makes the output look expensive or cheap here"],
-   [154,2,"dotLottie against Lottie JSON, read 2026-12-14 [S16004]…"],
-   [188,2,"Choosing"],
-   [212,2,"Checks on the output"]
+   [39,2,"Putting a library in a HyperFrames page"],
+   [101,2,"Under a photograph, over footage, alpha"],
+   [109,2,"Arabic and fonts"],
+   [117,2,"Failure modes met"],
+   [131,2,"What makes the output look expensive or cheap here"],
+   [155,2,"dotLottie against Lottie JSON, read 2026-12-14 [S16004]…"],
+   [189,2,"Choosing"],
+   [213,2,"Checks on the output"]
   ]},
   {"file":
    "tool-motion-libraries.md",
-   "hash":"9fdbad99f7",
+   "hash":"53687c011b",
    "tags":[
-   "three","rendered","motion","scene","canvas","scroll","gsap","times"
+   "three","rendered","scene","motion","canvas","scroll","anime","const"
   ],"sections":[
    [1,1,"GSAP, anime.js, three, PixiJS and D3: movement, depth, …"],
    [12,2,"Licence rules, one line each (no legal advice)"],
    [32,2,"GSAP (kept out of the product) and anime.js"],
    [50,2,"three: depth and 3D"],
-   [92,2,"PixiJS: filtered 2D"],
-   [118,2,"D3: a chart in SVG"],
-   [137,3,"What makes three look expensive or cheap"],
-   [173,2,"Motion and native scroll for the live web, read 2026-12…"],
-   [203,2,"Choosing"],
-   [226,2,"Failure modes met"],
-   [235,2,"Checks on the output"]
+   [96,2,"PixiJS: filtered 2D"],
+   [122,2,"D3: a chart in SVG"],
+   [141,3,"What makes three look expensive or cheap"],
+   [177,2,"Motion and native scroll for the live web, read 2026-12…"],
+   [207,2,"Choosing"],
+   [230,2,"Failure modes met"],
+   [239,2,"Checks on the output"]
   ]},
   {"file":
    "tool-remotion.md",
-   "hash":"151d43c89f",
+   "hash":"103911958f",
    "tags":[
-   "remotion","rendered","frames","config","piece","const","default",
-   "props"
+   "rendered","remotion","frames","config","piece","const","default",
+   "fonts"
   ],"sections":[
    [1,1,"Remotion: React components rendered to video"],
-   [11,2,"Owner's decision before use in the product"],
-   [21,2,"Licence rule, in one line"],
-   [32,2,"Install"],
-   [45,2,"Project layout"],
-   [56,2,"The working skeleton (rendered, frames looked at)"],
-   [130,2,"Measured on the test piece [S65]"],
-   [147,2,"A photograph or a clip under graphics"],
-   [158,2,"Rendering with alpha"],
-   [176,2,"Fonts and Arabic"],
-   [188,2,"Sound"],
-   [193,2,"Failure modes met"],
-   [203,2,"What makes the output look expensive or cheap in this t…"],
-   [237,2,"Checks on the output"],
-   [246,2,"Render flags that change the output, read 2026-12-14 [S…"],
-   [282,2,"Choosing"]
+   [11,2,"Why it is not used"],
+   [19,2,"Licence rule, in one line"],
+   [30,2,"Install"],
+   [43,2,"Project layout"],
+   [54,2,"The working skeleton (rendered, frames looked at)"],
+   [128,2,"Measured on the test piece [S65]"],
+   [145,2,"A photograph or a clip under graphics"],
+   [156,2,"Rendering with alpha"],
+   [174,2,"Fonts and Arabic"],
+   [186,2,"Sound"],
+   [191,2,"Failure modes met"],
+   [201,2,"What makes the output look expensive or cheap in this t…"],
+   [235,2,"Checks on the output"],
+   [244,2,"Render flags that change the output, read 2026-12-14 [S…"],
+   [280,2,"Choosing"]
   ]},
   {"file":
    "toolbox.md",
-   "hash":"3f9eea901f",
+   "hash":"82af28914a",
    "tags":[
    "tool","hyperframes","proved","arabic","motion","piece","canvas",
-   "licence"
+   "rendered"
   ],"sections":[
    [1,1,"Toolbox: choosing the tool for the piece"],
    [12,2,"The route is the agent's choice"],
@@ -1130,53 +1147,53 @@
    [44,2,"The test piece, so the figures mean something"],
    [53,2,"The table the agent fills"],
    [73,2,"Licence traps that decide a choice (no legal advice)"],
-   [101,2,"Arabic rules that decide a choice"],
-   [116,2,"The tools"],
-   [120,3,"HyperFrames 0.10.15 [S52]"],
-   [131,3,"Remotion 4.0.548 [S48][S49] (owner's decision first)"],
-   [138,3,"Canvas 2D, SVG, WebGL with GLSL [S65]"],
+   [100,2,"Arabic rules that decide a choice"],
+   [115,2,"The tools"],
+   [119,3,"HyperFrames 0.10.15 [S52]"],
+   [130,3,"Remotion 4.0.548 [S48][S49] (not used; ideas only)"],
+   [137,3,"Canvas 2D, SVG, WebGL with GLSL [S65]"],
    [146,3,"Revideo 0.11.0 [S55] and Motion Canvas 3.17.2 [S56]"],
    [153,3,"lottie-web 5.13.0 [S58], Rive 2.57.1 [S59]"],
    [158,3,"anime.js 5.0.0, three 0.187.0, PixiJS 8.23.0, D3 7.9.2,…"],
    [165,3,"FFmpeg 6.1.1 [S54] and editly 0.14.2 [S57]"],
-   [173,3,"Blender: see the studio's 3D guide"],
+   [173,3,"Blender: see the blender pack"],
    [178,3,"Claude Motion: not a tool the agent drives (verified fi…"],
    [197,2,"Decision rules"],
-   [219,2,"Combining tools"],
-   [235,2,"Considered and not added"],
-   [244,2,"When the table cannot be filled"],
-   [260,2,"Choosing by kind of brief"]
+   [217,2,"Combining tools"],
+   [233,2,"Considered and not added"],
+   [242,2,"When the table cannot be filled"],
+   [259,2,"Choosing by kind of brief"]
   ]},
   {"file":
    "tracking-and-repair.md",
-   "hash":"cd4b896c36",
+   "hash":"cde5c31fd2",
    "tags":[
    "shot","tracking","camera","frame","patch","checks","fits","moving"
   ],"sections":[
    [1,1,"Tracking, stabilising, clean plates and repair"],
-   [17,2,"Choose the tracker"],
-   [33,2,"What goes wrong, and the number to check"],
-   [49,2,"Stabilising"],
-   [69,2,"Rolling shutter"],
-   [84,2,"Clean plates and object removal"],
-   [106,2,"Rules for logos and people"],
-   [115,2,"What the agent does and what it does not do"],
-   [123,2,"Failure modes"],
-   [131,2,"Choosing"]
+   [24,2,"Choose the tracker"],
+   [40,2,"What goes wrong, and the number to check"],
+   [56,2,"Stabilising"],
+   [76,2,"Rolling shutter"],
+   [91,2,"Clean plates and object removal"],
+   [113,2,"Rules for logos and people"],
+   [122,2,"What the agent does and what it does not do"],
+   [130,2,"Failure modes"],
+   [138,2,"Choosing"]
   ]},
   {"file":
    "transition-timings.md",
-   "hash":"8531f70de0",
+   "hash":"0586dce045",
    "tags":[
-   "frames","join","s17818","read","frame","start","grid","resolve"
+   "frames","join","reads","s17818","frame","start","grid","resolve"
   ],"sections":[
    [1,1,"Transition timings by job"],
-   [17,2,"How to use the list"],
-   [32,2,"The eight joins"],
-   [80,2,"Decide"],
-   [94,2,"When the standard move is wrong"],
-   [104,2,"UAE"],
-   [111,2,"Failure modes"]
+   [22,2,"How to use the list"],
+   [37,2,"The eight joins"],
+   [85,2,"Decide"],
+   [99,2,"When the standard move is wrong"],
+   [109,2,"UAE"],
+   [116,2,"Failure modes"]
   ]},
   {"file":
    "transitions.md",
@@ -1198,71 +1215,71 @@
   ]},
   {"file":
    "transparency-and-delivery.md",
-   "hash":"8204a706cb",
+   "hash":"1ff3e46344",
    "tags":[
-   "alpha","file","formats","prores","webm","browsers","elements",
+   "alpha","file","formats","webm","prores","browsers","elements",
    "frames"
   ],"sections":[
    [1,1,"Transparency and delivery of motion elements"],
    [19,2,"Formats that carry alpha"],
    [46,2,"Producing alpha in a code renderer"],
-   [59,2,"Straight or premultiplied"],
-   [66,2,"Choosing, and file size"],
-   [76,2,"Checks (file data and frames)"],
-   [91,2,"Failure modes"],
-   [101,2,"Read today (2026-12-14)"],
-   [113,2,"More choosing"]
+   [63,2,"Straight or premultiplied"],
+   [70,2,"Choosing, and file size"],
+   [80,2,"Checks (file data and frames)"],
+   [95,2,"Failure modes"],
+   [105,2,"Read today (2026-12-14)"],
+   [117,2,"More choosing"]
   ]},
   {"file":
    "two-candidates.md",
-   "hash":"7753427e74",
+   "hash":"ee7e2b06cb",
    "tags":[
    "piece","questions","price","verdict","beats","candidates","second",
    "still"
   ],"sections":[
    [1,1,"Choosing between two motion pieces"],
-   [23,2,"The six questions, in order"],
-   [60,2,"Writing the verdict"],
-   [75,2,"Four pairs, worked"],
-   [111,2,"When the obvious winner is wrong"],
-   [124,2,"Choosing"]
+   [27,2,"The six questions, in order"],
+   [64,2,"Writing the verdict"],
+   [79,2,"Four pairs, worked"],
+   [115,2,"When the obvious winner is wrong"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "type-led-pieces.md",
-   "hash":"25a6b8c611",
+   "hash":"31f04f689b",
    "tags":[
    "line","cent","sizes","arabic","words","hero","frame","fits"
   ],"sections":[
    [1,1,"Type-led pieces and two languages as one system"],
    [13,2,"Size bands (share of the frame height, and pixels)"],
-   [31,2,"The width limit"],
-   [44,2,"Type that carries the message"],
-   [69,2,"Two languages as one system"],
-   [104,2,"Worked example"],
-   [114,2,"Failure modes"],
-   [122,2,"Choosing"]
+   [32,2,"The width limit"],
+   [45,2,"Type that carries the message"],
+   [70,2,"Two languages as one system"],
+   [105,2,"Worked example"],
+   [115,2,"Failure modes"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "vertical-composition.md",
-   "hash":"e2bb101fca",
+   "hash":"b3201a59be",
    "tags":[
    "hero","cent","floors","frame","zones","bottom","grounds","hook"
   ],"sections":[
    [1,1,"Composing the whole vertical frame"],
-   [11,2,"Two kinds of content"],
-   [21,2,"What may sit behind the interface area"],
-   [36,2,"The empty-band test"],
-   [49,2,"Anchor, scale and balance"],
-   [83,2,"Layout recipes (1080 x 1920, zone from platform-specs)"],
-   [95,2,"Where the hook goes when the zone and the grid crop bot…"],
-   [106,2,"Worked example (a layout animatic)"],
-   [133,2,"Checks from a still"],
-   [140,2,"Failure modes"],
-   [149,2,"Choosing"]
+   [15,2,"Two kinds of content"],
+   [25,2,"What may sit behind the interface area"],
+   [40,2,"The empty-band test"],
+   [53,2,"Anchor, scale and balance"],
+   [87,2,"Layout recipes (1080 x 1920, zone from platform-specs)"],
+   [99,2,"Where the hook goes when the zone and the grid crop bot…"],
+   [111,2,"Worked example (a layout animatic)"],
+   [138,2,"Checks from a still"],
+   [145,2,"Failure modes"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "worked-decisions-2.md",
-   "hash":"bfad7831c1",
+   "hash":"035798c1fb",
    "tags":[
    "frames","junior","screen","frame","senior","situation","cent",
    "evidence"
@@ -1271,14 +1288,14 @@
    [12,2,"7. \"More energy\" for a serious brand"],
    [38,2,"8. A call-to-action spring that clips the edge"],
    [61,2,"9. A keyed technician with a green fringe"],
-   [85,2,"10. Replacing the screen on a hand-held phone shot"],
-   [109,2,"11. A cut or a whip for a grinder to pour"],
-   [129,2,"12. A lower third for an editor and for a web page"],
-   [153,2,"Choosing"]
+   [86,2,"10. Replacing the screen on a hand-held phone shot"],
+   [110,2,"11. A cut or a whip for a grinder to pour"],
+   [130,2,"12. A lower third for an editor and for a web page"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"a0945c6347",
+   "hash":"7f30181c17",
    "tags":[
    "frames","frame","junior","case","cent","senior","arabic","situation"
   ],"sections":[
@@ -1287,89 +1304,89 @@
    [34,2,"2. A logo reveal under a no-distortion rule"],
    [56,2,"3. A chart that wants to look dramatic"],
    [77,2,"4. A walkthrough capture with a secret in it"],
-   [100,2,"5. Steam over a cup"],
-   [121,2,"6. A bilingual title with Arabic leading"],
-   [145,2,"Choosing"]
+   [98,2,"5. Steam over a cup"],
+   [115,2,"6. A bilingual title with Arabic leading"],
+   [139,2,"Choosing"]
   ]}
  ]},
  {"dir":"catalogue","files":[
   {"file":
    "canvas-and-3d-1.md",
-   "hash":"d85b36a61e",
+   "hash":"a3032ba99a",
    "tags":[
-   "const","judgment","texture","height","width","canvas","reduced",
+   "const","judgment","texture","width","height","reduced","canvas",
    "card"
   ],"sections":[
    [1,1,"Three dimensions and canvas (1)"],
-   [15,2,"63. Pointer tilt card"],
-   [47,2,"64. Card flip"],
-   [79,2,"65. CSS 3D carousel"],
-   [113,2,"66. Cursor spotlight"],
-   [144,2,"67. Particle field"],
-   [179,2,"68. Shader hover warp"],
-   [233,2,"69. Ripple displacement"]
+   [18,2,"63. Pointer tilt card"],
+   [50,2,"64. Card flip"],
+   [82,2,"65. CSS 3D carousel"],
+   [116,2,"66. Cursor spotlight"],
+   [147,2,"67. Particle field (not used in client work)"],
+   [169,2,"68. Shader hover warp"],
+   [223,2,"69. Ripple displacement"]
   ]},
   {"file":
    "canvas-and-3d-2.md",
-   "hash":"1652396037",
+   "hash":"c82316c1c7",
    "tags":[
-   "const","judgment","canvas","reduced","width","drag","height","still"
+   "judgment","reduced","const","drag","width","canvas","checked","still"
   ],"sections":[
    [1,1,"Three dimensions and canvas (2)"],
-   [17,2,"70. Noise gradient background"],
-   [68,2,"71. Turntable with drag orbit"],
-   [108,2,"72. Depth layers follow cursor"],
-   [142,2,"73. Burst on success"],
-   [175,2,"74. SVG path morph"],
-   [203,2,"75. Cursor follower"]
+   [20,2,"70. Noise gradient background (not used in client work)"],
+   [42,2,"71. Turntable with drag orbit"],
+   [83,2,"72. Depth layers follow cursor"],
+   [117,2,"73. Burst on success"],
+   [152,2,"74. SVG path morph"],
+   [180,2,"75. Cursor follower"]
   ]},
   {"file":
    "choosing.md",
-   "hash":"a6c41e5297",
+   "hash":"e4f70172f9",
    "tags":[
    "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[
    [1,1,"Choosing and combining catalogue techniques"],
    [21,2,"The job a move does"],
    [54,2,"How much motion one screen can carry"],
-   [83,2,"Invented UAE examples"],
-   [119,2,"What works together and what clashes"],
-   [147,2,"Arabic and right to left"],
-   [160,2,"No technique is a default"],
-   [168,2,"The review before a motion goes out"]
+   [84,2,"Invented UAE examples"],
+   [121,2,"What works together and what clashes"],
+   [149,2,"Arabic and right to left"],
+   [162,2,"No technique is a default"],
+   [170,2,"The review before a motion goes out"]
   ]},
   {"file":
    "index.md",
-   "hash":"20236e3e90",
+   "hash":"32427f47e6",
    "tags":[
-   "scroll","motion","card","word","move","fades","start","cent"
+   "scroll","motion","card","word","moves","fades","start","cent"
   ],"sections":[
    [1,1,"Motion catalogue"],
-   [9,2,"How to use it"],
-   [20,2,"The curves used"],
-   [38,2,"The five groups"],
-   [40,3,"[Interface controls (1)](interface-controls-1.md)"],
-   [55,3,"[Interface controls (2)](interface-controls-2.md)"],
-   [71,3,"[Routes, shared elements and lists (1)](routes-and-list…"],
-   [83,3,"[Routes, shared elements and lists (2)](routes-and-list…"],
-   [94,3,"[Scroll motion (1)](scroll-1.md)"],
-   [112,3,"[Scroll motion (2)](scroll-2.md)"],
-   [128,3,"[Scroll motion (3)](scroll-3.md)"],
-   [147,3,"[Type motion (1)](type-1.md)"],
-   [159,3,"[Type motion (2)](type-2.md)"],
-   [173,3,"[Three dimensions and canvas (1)](canvas-and-3d-1.md)"],
-   [189,3,"[Three dimensions and canvas (2)](canvas-and-3d-2.md)"],
-   [202,3,"[Video motion for posts and ads (1)](video-1.md)"],
-   [217,3,"[Video motion for posts and ads (2)](video-2.md)"],
-   [235,2,"The checker"],
-   [251,2,"Not in the catalogue, and why"],
-   [263,2,"Related files"],
-   [277,2,"Licences to know before shipping"],
-   [291,2,"Choosing"]
+   [13,2,"How to use it"],
+   [24,2,"The curves used"],
+   [42,2,"The five groups"],
+   [44,3,"[Interface controls (1)](interface-controls-1.md)"],
+   [59,3,"[Interface controls (2)](interface-controls-2.md)"],
+   [75,3,"[Routes, shared elements and lists (1)](routes-and-list…"],
+   [87,3,"[Routes, shared elements and lists (2)](routes-and-list…"],
+   [98,3,"[Scroll motion (1)](scroll-1.md)"],
+   [116,3,"[Scroll motion (2)](scroll-2.md)"],
+   [132,3,"[Scroll motion (3)](scroll-3.md)"],
+   [151,3,"[Type motion (1)](type-1.md)"],
+   [163,3,"[Type motion (2)](type-2.md)"],
+   [177,3,"[Three dimensions and canvas (1)](canvas-and-3d-1.md)"],
+   [193,3,"[Three dimensions and canvas (2)](canvas-and-3d-2.md)"],
+   [205,3,"[Video motion for posts and ads (1)](video-1.md)"],
+   [220,3,"[Video motion for posts and ads (2)](video-2.md)"],
+   [238,2,"The checker"],
+   [254,2,"Not in the catalogue, and why"],
+   [265,2,"Related files"],
+   [279,2,"Licences to know before shipping"],
+   [290,2,"Choosing"]
   ]},
   {"file":
    "interface-controls-1.md",
-   "hash":"61b9e08b10",
+   "hash":"ef62d2925e",
    "tags":[
    "transform","judgment","cubic-bezier","button","reduced","background",
    "transition","checked"
@@ -1386,7 +1403,7 @@
   ]},
   {"file":
    "interface-controls-2.md",
-   "hash":"5062ca84d8",
+   "hash":"dfe49ecb65",
    "tags":[
    "judgment","transform","button","opacity","reduced","background",
    "width","class"
@@ -1402,10 +1419,10 @@
   ]},
   {"file":
    "routes-and-lists-1.md",
-   "hash":"a978ee7f2b",
+   "hash":"965adddb81",
    "tags":[
-   "judgment","page","class","cubic-bezier","reduced","reads","const",
-   "document"
+   "judgment","page","cubic-bezier","reads","reduced","transforms",
+   "animation","document"
   ],"sections":[
    [1,1,"Routes, shared elements and lists (1)"],
    [17,2,"16. View Transition cross-fade"],
@@ -1417,7 +1434,7 @@
   ]},
   {"file":
    "routes-and-lists-2.md",
-   "hash":"733b7889b4",
+   "hash":"81ebcb281c",
    "tags":[
    "judgment","const","number","cubic-bezier","reduced","reads","frame",
    "lists"
@@ -1431,7 +1448,7 @@
   ]},
   {"file":
    "scroll-1.md",
-   "hash":"c86c397a64",
+   "hash":"b5640bf50f",
    "tags":[
    "scroll","class","background","judgment","height","motion","reduced",
    "auto"
@@ -1448,10 +1465,10 @@
   ]},
   {"file":
    "scroll-2.md",
-   "hash":"c7bcf4947b",
+   "hash":"6d33c8280e",
    "tags":[
-   "judgment","span","class","background","motion","reduced","scroll",
-   "height"
+   "span","judgment","scroll","line","motion","class","reduced",
+   "transform"
   ],"sections":[
    [1,1,"Scroll motion (2)"],
    [15,2,"35. Clip-path image reveal"],
@@ -1461,11 +1478,11 @@
    [142,2,"39. Zoom-through hero"],
    [171,2,"40. Marquee loop"],
    [202,2,"41. GSAP pin and scrub"],
-   [239,2,"42. GSAP batch reveal"]
+   [207,2,"42. GSAP batch reveal"]
   ]},
   {"file":
    "scroll-3.md",
-   "hash":"bc26c5fb6c",
+   "hash":"fdee57de7d",
    "tags":[
    "scroll","background","judgment","class","section","motion","reduced",
    "height"
@@ -1482,7 +1499,7 @@
   ]},
   {"file":
    "type-1.md",
-   "hash":"598710c153",
+   "hash":"7722fb017e",
    "tags":[
    "word","arabic","const","letter","judgment","textcontent","none",
    "joined"
@@ -1496,26 +1513,26 @@
   ]},
   {"file":
    "type-2.md",
-   "hash":"90953d310f",
+   "hash":"d52a5c5bfd",
    "tags":[
-   "judgment","arabic","letter","reduced","animation","line","reads",
-   "words"
+   "judgment","arabic","letter","reduced","animation","words","line",
+   "reads"
   ],"sections":[
    [1,1,"Type motion (2)"],
    [15,2,"56. Kinetic type rows"],
    [46,2,"57. Typewriter by clip"],
-   [72,2,"58. Gradient sweep text"],
-   [101,2,"59. Odometer digits"],
-   [139,2,"60. Blur focus-in"],
-   [167,2,"61. Outline draw"],
-   [195,2,"62. Marker highlight"]
+   [73,2,"58. Gradient sweep text"],
+   [102,2,"59. Odometer digits"],
+   [140,2,"60. Blur focus-in"],
+   [168,2,"61. Outline draw"],
+   [196,2,"62. Marker highlight"]
   ]},
   {"file":
    "vendor-reads.md",
-   "hash":"26a064c987",
+   "hash":"e5bb15c495",
    "tags":[
-   "available","widely","newly","s17812","transform","pointer","s17814",
-   "s17815"
+   "available","widely","newly","s17812","transform","pointer","s17815",
+   "s17806"
   ],"sections":[
    [1,1,"Catalogue: vendor reads for every kind"],
    [14,2,"Correction read today"],
@@ -1524,33 +1541,113 @@
   ]},
   {"file":
    "video-1.md",
-   "hash":"0e3b819822",
+   "hash":"8bbc715a17",
    "tags":[
-   "reads","judgment","duration","line","word","frames","const",
-   "hyperframes"
+   "reads","judgment","duration","line","word","frames","hyperframes",
+   "const"
   ],"sections":[
    [1,1,"Video motion for posts and ads (1)"],
-   [17,2,"76. Logo wipe reveal"],
-   [50,2,"77. Lower third slide"],
-   [86,2,"78. Before and after wipe"],
-   [121,2,"79. End card button pulse"],
-   [153,2,"80. Kinetic headline on beats"],
-   [188,2,"81. Caption with word highlight"]
+   [20,2,"76. Logo wipe reveal"],
+   [53,2,"77. Lower third slide"],
+   [89,2,"78. Before and after wipe"],
+   [124,2,"79. End card button pulse"],
+   [156,2,"80. Kinetic headline on beats"],
+   [191,2,"81. Caption with word highlight"]
   ]},
   {"file":
    "video-2.md",
-   "hash":"2cffc6b1ce",
+   "hash":"f838484537",
    "tags":[
-   "reads","judgment","frames","frame","ffmpeg","const","stills",
+   "reads","judgment","frames","ffmpeg","frame","const","stills",
    "duration"
   ],"sections":[
    [1,1,"Video motion for posts and ads (2)"],
-   [17,2,"82. Price pop with spring"],
-   [47,2,"83. Stat count card"],
-   [79,2,"84. Ken Burns push-in"],
-   [105,2,"85. Slide transition between clips"],
-   [130,2,"86. Seamless looping gradient"],
-   [155,2,"87. Lottie pop-in on view"]
+   [20,2,"82. Price pop with spring"],
+   [50,2,"83. Stat count card"],
+   [82,2,"84. Ken Burns push-in"],
+   [108,2,"85. Slide transition between clips"],
+   [133,2,"86. Seamless looping gradient"],
+   [158,2,"87. Lottie pop-in on view"]
+  ]}
+ ]},
+ {"dir":"library/styles","files":[
+  {"file":
+   "depth-and-material.md",
+   "hash":"c7c80e3742",
+   "tags":[
+   "judgment","s50001","blur","arabic","builds","liquid","product",
+   "small"
+  ],"sections":[
+   [1,1,"Styles: depth, material and light"],
+   [10,2,"Isometric miniature"],
+   [28,2,"Soft 3D product ident"],
+   [45,2,"Liquid motion"],
+   [62,2,"Soft gradient and frosted glass"],
+   [79,2,"Tilt-shift miniature"]
+  ]},
+  {"file":
+   "drawn-and-paper.md",
+   "hash":"a8ba250ea8",
+   "tags":[
+   "judgment","layers","arabic","paper","frame","grain","s50001","build"
+  ],"sections":[
+   [1,1,"Styles: hand-drawn, paper and print"],
+   [10,2,"Line boil, frame by frame"],
+   [28,2,"Cut-paper collage"],
+   [47,2,"Marker and whiteboard explainer"],
+   [64,2,"Paper pop-up and cut layers"],
+   [83,2,"Risograph print"]
+  ]},
+  {"file":
+   "flat-and-line.md",
+   "hash":"57187b719a",
+   "tags":[
+   "judgment","s50001","arabic","line","reads","shape","colour","draws"
+  ],"sections":[
+   [1,1,"Styles: flat, line and geometry"],
+   [15,2,"Flat vector"],
+   [34,2,"Line art, one continuous line"],
+   [53,2,"Shape morph"],
+   [69,2,"Geometric grid poster"],
+   [87,2,"Pictogram motion"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"13cc6261cf",
+   "tags":[
+   "type","line","screen","type-and-screen","flat","information","paper",
+   "depth"
+  ],"sections":[
+   [1,1,"Which style"],
+   [36,2,"Frame rate"],
+   [43,2,"Judging a styled piece"],
+   [52,2,"Where this came from"]
+  ]},
+  {"file":
+   "information.md",
+   "hash":"135e2d91ac",
+   "tags":[
+   "judgment","labels","draws","arabic","part","axis","build","client's"
+  ],"sections":[
+   [1,1,"Styles: information"],
+   [10,2,"Blueprint and teardown"],
+   [26,2,"Data story"],
+   [41,2,"Map explainer"]
+  ]},
+  {"file":
+   "type-and-screen.md",
+   "hash":"2e54284385",
+   "tags":[
+   "judgment","s50001","arabic","frames","grid","line","build","fits"
+  ],"sections":[
+   [1,1,"Styles: type, screens and eras"],
+   [10,2,"Reaction captions"],
+   [26,2,"Sticker explainer"],
+   [43,2,"Retro grid"],
+   [61,2,"Pixel art"],
+   [76,2,"Interface overlay"],
+   [93,2,"Dark keynote"],
+   [108,2,"Swiss type grid"]
   ]}
  ]}
 ]}

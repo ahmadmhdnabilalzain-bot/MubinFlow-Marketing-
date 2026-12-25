@@ -1,0 +1,576 @@
+{
+  "label": "today",
+  "at": "2026-12-24T12:26:05.083Z",
+  "model": "claude-sonnet-5-6",
+  "watched": false,
+  "fingerprint": "5a5f5c2f64184320",
+  "seconds": 1581,
+  "total": {
+    "calls": 252,
+    "inputTokens": 1162,
+    "outputTokens": 525833,
+    "cachedTokens": 5330595,
+    "costMicros": 17604071,
+    "ms": 806071
+  },
+  "results": [
+    {
+      "clientId": "tasreeh-fitout-permit-tracker",
+      "service": "website",
+      "kept": false,
+      "ending": "left",
+      "score": 42,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "uthooq-altayeb-palm-care-logo",
+      "service": "logo-identity",
+      "kept": false,
+      "ending": "broke",
+      "score": 41,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "mina-stitch-boat-upholstery-ajman",
+      "service": "organic-social",
+      "kept": false,
+      "ending": "left",
+      "score": 34,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "bardan-coldroom-hire-sharjah",
+      "service": "search-optimisation",
+      "kept": false,
+      "ending": "left",
+      "score": 34,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "saqr-falaj-school-trip-farm-fujairah",
+      "service": "paid-social",
+      "kept": false,
+      "ending": "left",
+      "score": 33,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "sadaf-line-dental-lab-rak",
+      "service": "website",
+      "kept": false,
+      "ending": "too-long",
+      "score": 49,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "al-shadd-hydraulic-hose-uaq-logo",
+      "service": "logo-identity",
+      "kept": false,
+      "ending": "approved",
+      "score": 49,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "khaliyat-jaddi-honey-fujairah",
+      "service": "organic-social",
+      "kept": false,
+      "ending": "broke",
+      "score": 41,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    }
+  ]
+}

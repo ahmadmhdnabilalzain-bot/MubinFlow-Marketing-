@@ -2,10 +2,11 @@
 
 Verified: 2026-12-14
 
-Read when a studio, team or freelancer pool must take on work, size a
-package, or say no. Production scope (shoots, reserves):
-[production-budgets](../../frameworks/production-budgets.md).
-Script: `skills/creative-director/scripts/studio-capacity.mjs` (ran here).
+Read when a studio, team or freelancer pool (a client's own: our work is done
+by agents) must take on work, size a package, or say no. Production scope
+(shoots, reserves):
+[production-budgets](../../frameworks/production-budgets.md). Script:
+`skills/creative-director/scripts/studio-capacity.mjs` (ran here).
 
 ## What a top practitioner holds
 
@@ -50,7 +51,8 @@ cent is late by design.
 ## Method 5: the say-no ladder
 
 1. Re-sequence: move a due date. 2. Reduce scope. 3. Borrow a vetted
-freelancer. 4. Decline. Write the choice and the hours.
+freelancer (a client's studio only; we have none). 4. Decline. Write the
+choice and the hours.
 
 ## Choosing
 

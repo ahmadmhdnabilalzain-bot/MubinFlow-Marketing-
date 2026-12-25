@@ -2,7 +2,8 @@
 
 O opened the right file, L used the line, C complete and dated.
 
-- A11: Music match test on platform, caption count rule, end-card hold. Before
+- A11: Generated music is held off the client piece until its plan is in
+  place (B7 the same). Caption count rule, end-card hold. Before
   part/no/part; after yes/yes/yes.
 - A12: 20 ppi fails; margin over minimum. Before no/no/part; after
   yes/yes/yes.

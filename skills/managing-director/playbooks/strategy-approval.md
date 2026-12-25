@@ -48,7 +48,7 @@ Also read: [strategy approval checks](
    ../../compliance/SKILL.md): automated checks for health, finance, tax
    and legal claims, which are avoided or sent to the client; no outcome
    promise; consent and data rules.
-6. **Check the client conversation.** Who presents, what they will be
+6. **Check the client message.** Who sends it, what they will be
    asked, what the agency will not promise, the decisions the client
    must take. Done when the Account Manager can state them.
 7. **Decide** within three working days: approve, approve with changes,

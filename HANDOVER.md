@@ -1,91 +1,206 @@
 # Handover
 
-> THE MOVE IS DONE (23 Dec 20:35Z). Lead: session_013JoX2gufpA9B8Vif9hnGGA
-> on branch `claude/adoring-rubin-ijyjx6`, which holds all of the former
-> branch `claude/dazzling-meitner-68qe52`. Study lanes now follow
-> `docs/briefs/w-study-close.md` (r1 to r23).
-> Connections: GitHub, RunPod, the store, the Gemini relay, ElevenLabs
-> answer. Render has no key here. Zernio's key is not in this account.
-> `rest.runpod.io` answers 502: use `api.runpod.io` (our tool does).
-> Sessions (21:15Z), named "MF ...", all on Sonnet: every lane r1 to r22,
-> the launch mends and the ads mends. Woken at 21:12Z and waiting for a
-> place (send one message, never create again; ids in lead-notes): r23,
-> frame rate, no drawn objects. About 24 workers fit at once; RunPod
-> gives 8 graphics machines at once, so return visits queue and each lane
-> retries by itself. CONFIRMED BY THE LEAD: 42 of 53.
-> Visited (35): Lando Norris, Messenger, Siena film (r3), Autopilot
-> (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
-> Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
-> BBF, Casa Momo (r2), Kriss, Terminal Industries (r11), Vibrant
-> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed, Anima (r14),
-> Floema, RSPCA (r21), Star Atlas, Tracing Art (r4), ESA eclipse,
-> ARTIS, Monet (r20), Lightship, Pebble (r5), both Cartier (r7).
-> From films only (7): Navigate (r12), Google Cloud healthcare (r14),
-> Springs, Rouge Dior, Dioriviera, Gucci Dive, Moncler Mondogenius
-> (r23, closed; Rouge Dior
-> stands in for the Dior perfume project and Mondogenius for Grenoble,
-> neither of which was found). Each on its lane's
-> branch `claude/w-study-close-rN`, joined with the study.
-> Pull request 68 replaces 67.
+Updated: 2026-12-25T19:32Z (lead). Owner: "Update handover every 30 minutes".
 
-## START HERE
+Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
+`claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
+(draft, watched). The owner must never repeat himself (4zr).
 
-Updated: 2026-12-23T22:15Z (lead)
+## THE ORDER IN FORCE NOW (5db to 5dx, 25 Dec, the owner awake)
 
-The owner must never repeat himself (4zr). Everything he said and decided
-is in this repository. Read, in this order, before the first word to him:
-1. CLAUDE.md (your role: lead), then this file.
-2. docs/handover/2026-12-23-decisions.md: what he said and decided, how
-   he wants to be told things, what waits for him.
-3. docs/handover/2026-12-23-study.md: the 53 websites one by one, how a
-   site passes, how to carry on. THIS IS THE WORK NOW.
-4. docs/handover/2026-12-23-code.md: unfinished code units, packed work,
-   the pull request, order of joining.
-5. docs/briefs/lead-notes.md: commands and lessons, by hour.
-6. LEDGER.md from 5aa on; the chat word for word in
-   docs/history/chat-2026-12-23.md (then chat-lead2-*); older state in
-   docs/history/handover-archive.md.
+THREE MERGES (19:10Z): 1 = 23 agents, PR 69; 2 = loops + services, frozen,
+M's branch; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv, 5dw. Then four, five.
+NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
+7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
+1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
+   merged into this branch; merge when PR 69 is green. More: org-23.md.
+2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
+   80f108e4; next J 9207c8ca, E, I, N, Q, L, C, G. THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
+   starts the change; 21 talks to clear). ONE RULE: stands:false hands its
+   words to the maker, one rework, asker checks, else HELD, account manager
+   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe c1f09619,
+   B H 2eNy3j6D6s93EfmEuV d6ce8fec. THEN I
+   2dcDznHVwUcBBfXqFQ 62d31f38, L 2cfnmfnfSwqDsyZ7KA 35240370, G
+   2epCbE78tq3qrkVhCi fe7834c6 (patch), web 2cfYPrHtCimGnQSWG1 1db02169, E
+   2fsMdCezphqDxnGJ29 a52986f1, J j3 9207c8ca, T 2gMXHuAxpNHLcRSbgh de1fa0cc, N
+   2dfyTdusDqehizQ4Sg 6f08afb5, K 2e6PQSRBPrWR6T2pZc 07d8db96 yes, D
+   2ecpFHfEvD3gRVAPpR c1e086c5, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
+   2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
+   2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
+   2gFGW8LK3XUjhKjAKr. C 2fg5y8GQYiGh914xG7 dd007de5 (tools judge).
+3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
+   `w-services-only-five` 3bdbec5b, 879ca078: yes of 2gWqNddtE8CPqP3A4U;
+   yes too: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
+   1381e88e. PAYMENT DOOR 2eRR9MBAvVreW15gMw d0ecdcfc. NO ORDER IS WALKED.
+4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
+5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
+   w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
+   `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
+   study of the 53 websites. His website order and all old trials go.
+   THEN (5dn) small tests, one at a time, by his word, each run twice.
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` d2b2da5e, services in; reds
+with CI 2fJsWnxv1b2qqWE2mW. Then freeze (R reads), briefs deleted, proof.
+HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
+HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
+is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
+5dt: OLD POOL CUT 2gWqNddtE8CPqP3A4U; 5du: compare only, p2.
+5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
+2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
+old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
+order) 2gAiQEg8oUhH1EZipz, content L; 5dv: T; 5dw: payment door.
+JOIN: app = w-talks-k (K), w-join-chat 2ehDAU9eN2GumQaRnf, M all.
 
-## First hour of the new lead
+## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
-1. Work on branch `claude/dazzling-meitner-68qe52`, or the branch your
-   session names: then merge this one into it first. `pnpm install`.
-2. Ask the owner once for the private file he was given (plan, open
-   weaknesses, review scenarios, word list of the chat record), if he
-   has not attached it. It never goes into the repository.
-3. Check the connections with one small request each: GitHub (push),
-   RunPod, the Gemini relay, fal, Render, Zernio. Keys do NOT move with
-   the account. Name to the owner, in one message, those that are
-   missing, and use the secure form (`request_credential`), never chat.
-   Without RunPod there are no visits and no stored recordings.
-4. `git fetch origin`; unpack the three bundles (code file) into
-   branches and push them, so that nothing lives in a bundle only.
-5. Make your own two hourly tasks for the 30-minute refresh (4uw, 4zr):
-   this file, lead-notes.md, the chat record. The old ones are deleted.
-6. Subscribe to pull request 67. Your first code push runs the whole
-   online check; bring it to green by root causes, then merge (4bb).
-7. Start the study lanes again (study file, "How to carry on"), about 19
-   sessions at once, all on Sonnet, and look at each every 15 to 20
-   minutes. Tell him each time a site has truly passed.
+- BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
+  blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
+  (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
+  used: `node tools/clean-pool-entry.mjs list`.
+- GUIDES, claude/w-make-*. Read, yes of a judge: speed 46b5d1f41,
+  materials 067b39a76, motion 6b9b79259, toolkit 877a2a964 (3 moments).
+  LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
+  (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
+  words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
+  2hKLrfyvKazbrxJKRR (ten mends).
+- RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK
+  2fXQKsK8mej718dWpP, EXAM 2h8mbnDrnYyNx9sKv6: paused.
+- Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
+Asked, open: Nano Banana 3 test pictures (5cs). Then apps, website (5cl). NO
+PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
 
-## The state in ten lines
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 
-- THE ORDER (5ag): the study of his 53 websites first. No social work, no
-  new design; only mends already begun go on beside it.
-- Confirmed by the lead: 42 of 53 (named at the top). The owner dropped Into
-  the Storm (5ao). Most sites owe one return visit, some owe sheets.
-- After it, his four steps (5am): study done and proved useful to agents;
-  the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
-- Two mends are finished but not reviewed (launch, ads); frame rate and
-  no-drawn-objects are pushed and not ready; the wiring of the study is
-  pushed and waits for the study.
-- The audit's reading is finished; it closes when no serious fault is
-  open and all checks are green. mubinflow.ae is NOT finished.
-- Tools suite here at the move: stopped part way, 3725 passed and
-  10 failed, all captions tests that need pysubs2 (green online).
-- "Is the app built fully?" Not yet: only when his own site has gone from
-  pick to finished with nobody stepping in, all checks pass and the open
-  list is closed.
+- Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
+  the contact form, its screens come from project.management (public, read
+  only; never touch its online demo). It still lists parts as example
+  pages: settle before its page goes public.
+- He PICKED CONCEPT 1 (card-b-1, folio of three panels) in LIVE 3D (5bs,
+  5bt); press a panel, walk in, and land on that product's own full page
+  (5cb). The build must BE the picture; it comes to him only when the lead
+  has put it beside it and found it equal (5cc). He gave the movement:
+  tilt with the pointer, unfold on arrival, hover focus, then walk in
+  (5cd).
+- Rule check by meaning (5br); agents finish alone after the pick (5bu);
+  real material before concepts (5bv); an open interview (5bw, 5by);
+  practice clients first (5bx); a chat is never silent or lost (5bz).
+- Every selling price is 0 = not set yet; no figure, zero or "free" is
+  ever stated (5ca). He names prices when the builds give real costs.
+- A product is shown by its strongest screen, examples from several
+  trades, never food alone (5ce). The app's look is remade later (5cf) by his
+  two lists: `docs/standards/app-look-owner.md`, `-2.md` (5cg, 5ch).
+- Screenshots of our apps are always English, on Arabic pages too (5ci).
+  All three apps work in English and Arabic; English leads (5cj). But
+  the Brokers code still parks Arabic: told to him twice; settle before
+  that page is public.
+
+TO ASK HIM with the prices: a post after its free round; working days.
+## Where each step stands (sessions: prefix session_013JoX)
+
+1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
+   join after main: reading 1 681e2b076, 2 ed38921cb, 3 75a72dbdf, 4 1f69193414
+   (its open points: missed-kinds-part4.md, one code unit after main), 5
+   d5d18fc1e, 6 10465851a, 7 3c1ab383b,
+   8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
+   hunt-visuals 76de35682, hunt-service 96be34712.
+2. FIXES IN CODE
+   - REASON BEFORE ANYTHING (5cm): 2eG5Jz2iZ6zhX7rJVt `w-strategy-first`
+     085cc15ab: strategy, plan, scenario, words, judge in social, ads,
+     logo, website, search, on stand-ins only; holds picture-direction
+     (no generation at all; no picture without its chain). RESTS.
+   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check`, reviewed (59c1402d8): one reader
+     by meaning; word lists refuse until it is proved.
+   - 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` b20ccbfb5: no code-drawn
+     pictures; generated block pages and trend posts now; then
+     `w-families-out` deletes the 16 stock layouts, separately.
+   - 2fsJuJ4wt18PDPqMjS `w-no-operator` f6d005a07: cost shown before each
+     call; reading 1 (2cYTFCscbr2E4ucPRM) still tests beside it.
+   - 2h15W48oRRzPv1Gu9j `w-rule-order`, reviewed (77f916b5b), rests.
+   - 2ciitCvbN4zt2nGcSD `w-page-code`, reviewed (f5ce49da27).
+   - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
+     lost, five planted faults stopped; rests.
+3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps
+   (advice) or Marketing only. His lists: docs/standards/app-look*.md.
+4. WEBSITE, PAUSED. Order runs free from pick to approval with stand-ins;
+   55 to 60 dollars left (18 more if two pages are rewritten).
+   Walk-in 2fSHW2wf5vguEizvWB 8d735b57d: 8 of 9 mends open, state.md.
+   Site order 2cdbKbznsfPMquDmZo ff238fa86; rehearsal
+   2en9pm8Py52AdNsojz 2eff2ce51; live 3D 2dA6Ng8JydKWHCLXun 1689a21bd;
+   app home 2h5B4HsvWVQB35i87b; practice clients 2gYrgA66WX9FSCFbPf
+   3526673b8 (docs/plan/interview-pause.md: talker and recorder).
+
+## Code
+
+- WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
+  the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
+  picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
+  hunt-visuals 76de35682, hunt-service 96be34712, the readers above, and
+  the reviewed branches.
+- UNIT TO START after main: packages/site-deploy still publishes a client's
+  site; we never host (4qt), guidance only. Our own site's part stays.
+- Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
+  running check. Wait for END in the regen log before a commit.
+- Never join `claude/w-measured-costs`.
+
+## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
+
+"confirm once all fixes that came from audit report are done, tested,
+green and merged". Tell him only when every line is on `main`:
+
+- [ ] order of rules in every agent's reading (joined, not on main)
+- [ ] examples and templates against the rules (joined, not on main)
+- [ ] 4bq and 4br worded so 5by cannot be misread (same)
+- [ ] the page missing from the pool, linked from five (same)
+- [ ] every deliverable has a rubric that fits it (same)
+- [ ] no work waits for a person who is not there (`w-no-operator`)
+- [ ] claims stand on opened pages; connectors told truly (joined)
+- [ ] no price figure anywhere (`w-review-today`, `w-hunt-service`)
+- [ ] no refused rule offered as active: hunts joined, page reading
+      passed with its hidden faults found, line audit exits 0
+- [ ] pull request 69 green and merged
+- [ ] he has the second-supplier proposal and a fresh pool file
+
+## Rules that are easy to break
+
+- No film watched by Google Flash and nothing paid beyond 5bj without his
+  yes ("i dont want my credits wasted for nothing"). The offer of one
+  full audit of ATELIER (2 dollars at most) is unanswered.
+- Films 1080p or 720p, no 4K (5ay). No GSAP. UAE only.
+- Every no of his is a block in code (5bc).
+- Sessions titled "P4 · ..." are his other project: leave them alone.
+- Never touch the volumes `mubinflow-gpu-studio` and `jewelry-agent` nor
+  the endpoint `gpu-studio`. Nothing in the store is deleted.
+- The repository is public: no private word, no list of weaknesses.
+
+## Promised to him, still owed
+
+True audit numbers; how many studies were invented and what they fed;
+the full list of his website asks; who reads the "rules in force" list;
+his site tested on an ordinary laptop and phone; the seven missed items;
+free design resources; the headroom trial at launch; the competitor's
+gaps used on mubinflow.ae; the final upgrade list with sound; the guide
+checks nobody runs; our measured costs, told to him directly; that the
+ElevenLabs plan cannot be read with today's key, so every spoken film
+stops before anything is paid.
+
+## A new lead starts here
+
+1. CLAUDE.md, this file, then
+   `docs/handover/2026-12-23-decisions.md` (what he decided, how he
+   wants to be told things) and `docs/briefs/lead-notes.md` (commands,
+   lessons).
+2. LEDGER.md from 5aa on; the chat word for word in
+   `docs/history/chat-lead2-2026-12-24.md` and the ones before it.
+3. Merge this branch into yours, `pnpm install`. The private file (plan,
+   word list of the chat record) comes from him, never into git.
+4. Check the connections with one small request each. Keys do not move
+   with the account: missing ones by the secure form, never in chat.
+5. Make the two tasks at minutes 12 and 42 that rewrite this file, the
+   lead notes and the chat record. Subscribe to pull request 69.
+6. Sessions of the former account cannot be reached: their work is on
+   the branches named here; start each open unit again from its brief.
+
+## How he sells
 
 How he sells, which every text must carry (4zd to 4zg): MubinFlow sells
 complete systems, one per business sector, ready made, never modules;
@@ -105,17 +220,12 @@ manager with our app in place of a full team.
   conflict ours is taken for generated files; org/pool-ingests.json,
   spend/*.jsonl and org/client-arabic/held*.json are joined by keeping
   both sides; then everything is generated again.
-- Regenerate after any merge or LEDGER change:
-  `npm run -s gen && npm run -s gen:web-blocks &&
-  node tools/build-pool.mjs && node tools/pool.mjs ingest-generated`,
-  then `git checkout -- spend lab/door-ab/gated.json`, re-wrap
-  org/pool-ingests.json with jsonOf from tools/lib/pool-ingest-check.mjs,
-  and run `node tools/pool.mjs ingest-check`, `node tools/check-lines.mjs`
-  and `node --test tools/ledger-map.test.mjs tools/ledger-scope.test.mjs`.
+- After any merge or LEDGER change: `bash tools/lead/regen.sh`, wait for
+  END and "# fail 0", restore `spend` and `lab/door-ab/gated.json`.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5ap. A push of notes alone carries [skip ci].
+- next ledger number: 5dt. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
@@ -132,35 +242,8 @@ manager with our app in place of a full team.
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
-- RunPod volumes: mf-site-study (140 GB, our recordings),
-  mubinflow-gpu-studio and jewelry-agent (never touch).
-- No Anthropic API until go-live (4us).
-
-## Owner rulings of 21 December (detail in LEDGER.md)
-
-- 4xe/4xl: the owner judges their own site; the regular creative
-  director flow runs, only the judge is off.
-- 4xm: builds outside social are instant, with a progress bar.
-- 4xn/4xp: both owner website checklists apply; visuals win, built
-  cheaply; UAE only; no compliance claims. 4xq: lead's technical calls
-  (contrast 55-60%, self-hosted Inter and IBM Plex Sans Arabic, 44 px
-  targets, no preloader, audits private).
-- 4xr/4xs: every concept carries the whole signed brief, for every
-  client and service; priority sets emphasis, never scope.
-- 4xt: a concept reads as the client's real sector at first glance;
-  study the sector's leaders first; fresh-eyes check.
-- 4xu: on the owner's site, written concepts first; no pictures until
-  the owner picks.
-- 4xv: Supabase URL set by the owner.
-- 4xx: no spend cap stops a run; repair the faulty field and resume
-  the failed part; no blind reruns.
-- Click depth: every core page within 2 clicks (the stricter owner
-  list; docs/standards/seo-geo-bans.md item 12).
+- Ours at RunPod: mf-site-study (140 GB). No Anthropic API yet (4us).
 
 ## Reporting to the owner
 
-Short plain text: what changed, what it means, what is next, and any
-decision that is theirs. The owner is not technical: make technical
-calls and report outcomes. Ask once, with a recommendation, only for
-what changes the public face, spends money, contacts people or
-deletes live data.
+Short plain text: what changed, what it means, next, his one decision.

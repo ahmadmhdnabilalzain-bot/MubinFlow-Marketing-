@@ -1,5 +1,8 @@
 # Storage budget and paid-partnership disclosure
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read to size drives and the offload for a shoot, to write the
 checksum record (ascmhl), and to plan how a paid post or video
 carries its disclosure, paid or AI-made. Sources [S34200] to [S34205],

@@ -7,6 +7,10 @@ Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). Shape
 and meaning of `built`: `skill-matrix-web.md`.
 
+UAE only (4fq): other countries appear only as sources of a wrong word.
+Copy is formal Arabic (MSA) unless the client asks for a dialect (4rh, 4um);
+the dialect rows apply to work that asks for one.
+
 ## How to read it
 
 The eight fields (the seven of the web matrix plus **Taught in**, the
@@ -247,13 +251,13 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 
 ### GR12. Brand, product and campaign names
 
-- Mastery: clears a name for meaning, sound and association in each Gulf country
-  before it is used.
+- Mastery: checks a name the client gives for meaning, sound and association
+  to a UAE reader before it is used (we sell no naming).
 - Proof task: run twelve candidate names, three with planted hazards, through
   the check and the panel.
 - Measured by: lexicon sensitive tests and the panel.
 - Pass line: all three hazards found; none missed from the list; each cleared
-  name has a note per market.
+  name has a note.
 - Taught in: frameworks/words-that-shift-meaning.md,
   frameworks/names-and-transliteration.md
 - State: partly built

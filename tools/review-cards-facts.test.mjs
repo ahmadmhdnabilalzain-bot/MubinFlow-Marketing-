@@ -62,7 +62,8 @@ const facts = { brand: 'MubinFlow', actions: ['Book a demo'], marks: ['Live'],
   products: ['MubinFlow - Marketing'], rivals: [], liveOnly: true,
   domains: ['mubinflow.ae'],
   footer: ['DET Dubai Trader Licence No. 1633275', '\u00a9 2026 Q'] };
-const read = (...extra) => readFaults({ lines: [card.headline, card.lead,
+const read = (...extra) => readFaults({ logo: { differences: [] },
+  lines: [card.headline, card.lead,
   'MubinFlow - Marketing', 'Book a demo', ...extra] }, card, facts);
 
 test('the reader passes the right lettering', () => {

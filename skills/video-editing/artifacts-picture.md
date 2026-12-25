@@ -38,7 +38,7 @@ Filled example (24 fps, non-drop):
 ```
 S001 R014 sc2 tk1 00:00:12:08-00:00:19:20 handles 12/40
   Layla: "We roast on Monday and we ship on Tuesday."
-  A  clean delivery, one breath  flags: person-to-confirm
+  A  clean delivery, one breath  flags: viewer-or-check
   use: quote
 S002 R015 sc2 tk2 00:00:31:00-00:00:35:10 handles 12/12
   Layla repeats the line, stumbles on "Tuesday"

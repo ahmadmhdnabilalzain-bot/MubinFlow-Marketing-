@@ -44,7 +44,7 @@
 .nav a[aria-current]::before { transform: scaleY(1); }
 .nav a:hover span, .nav a:focus-visible span,
 .nav a[aria-current] span { color: #000; }
-.nav a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.nav a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 html.has-cursor, html.has-cursor * { cursor: none; }
 .cursor { position: fixed; left: -6px; top: -6px; width: 12px;

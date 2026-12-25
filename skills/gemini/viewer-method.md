@@ -30,19 +30,16 @@ rest is method, marked `[judgment]`.
   low confidence.
 - Confidence is not calibrated by the platform. Treat it as an ordering,
   not a probability, until a small set of films with known answers has
-  been scored [judgment]. For calibrated yes/no or score answers the
-  platform offers `gemini-decision-1` on the Decisions API; its
-  fitness for film is not documented in the pages read, so measure it
-  before use [S2][S16].
+  been scored [judgment]. Gemini judges nothing (4nb): no
+  decision model is used for yes, no or score answers.
 
 ## Two viewers
 
-Ask two different viewers (two model families, or the frames viewer and the film
-viewer) and keep the stricter answer per question: a found problem beats a clean
-answer; a lower confidence is kept; a viewer that cannot hear does not veto
-sound [judgment]. Disagreement of one grade or more goes to the reviewing
-Claude seat for
-a verdict; Gemini decides nothing.
+Ask two different viewers (two model families, both watching the film; no
+frames go to Claude, 4ox) and keep the stricter answer per question: a found
+problem beats a clean answer; a lower confidence is kept; a viewer that cannot
+hear does not veto sound [judgment]. Disagreement of one grade or more goes to
+the reviewing Claude seat for a verdict; Gemini decides nothing.
 
 ## Scoring the viewer itself [judgment]
 

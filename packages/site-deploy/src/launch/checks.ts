@@ -7,7 +7,7 @@ import { type Http, json, type HttpResponse, text } from "../http";
 export type Form = { action: string; id: string; product?: string };
 
 /** The addresses of the built pages. */
-export const pagesOf = (files: SiteFile[]) => files
+export const pagesOf = (files: { path: string }[]) => files
   .filter((f) => f.path.endsWith(".html") && !/(^|\/)404\.html$/
     .test(f.path))
   .map((f) => `/${f.path.replace(/(^|\/)index\.html$/, "$1")}`).sort();

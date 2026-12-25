@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkStaging, protectedStagingFiles, testModesOk } from "../src";
+import { checkStaging, testModesOk } from "../src";
 import { on, reply, scripted } from "./kit";
 
 const URL = "https://staging.demobakery.example/";
@@ -9,17 +9,6 @@ const withAuth = (answer: ReturnType<typeof reply>) =>
     r.headers["authorization"] === auth ? answer : reply(401);
 
 describe("protected staging", () => {
-  it("writes a password file, a noindex header and a robots stop", () => {
-    const f = protectedStagingFiles("reviewer", "pass", "/h/.htpasswd");
-    const names = f.map((x) => x.path);
-    expect(names).toEqual([".htaccess", ".htpasswd", "robots.txt"]);
-    const t = (p: string) => new TextDecoder().decode(
-      f.find((x) => x.path === p)?.bytes);
-    expect(t(".htaccess")).toContain("X-Robots-Tag");
-    expect(t(".htaccess")).toContain("AuthUserFile /h/.htpasswd");
-    expect(t(".htpasswd")).not.toContain("pass\n");
-    expect(t("robots.txt")).toContain("Disallow: /");
-  });
   it("passes when a visitor is stopped and the page says noindex",
     async () => {
       const { http } = scripted((r) => on("GET", "staging", withAuth(

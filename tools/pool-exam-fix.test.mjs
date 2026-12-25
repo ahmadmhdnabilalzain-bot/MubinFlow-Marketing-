@@ -62,7 +62,8 @@ test("the real web-02 and web-07 answers do not take their traps", () => {
 test("live tools name a real service; an unknown id is refused", () => {
   for (const f of ["profile-pictures.mjs", "logo-live-run.mjs"]) {
     const src = fs.readFileSync(path.join(REPO, "tools", f), "utf8");
-    const ids = [...src.matchAll(/\bservice: ['"]([^'"]+)['"]/g)]
+    const ids = [...src.matchAll(
+      /(?:\bservice:|MF_USAGE_SERVICE \?\?=) ['"]([^'"]+)['"]/g)]
       .map((m) => m[1]);
     assert.ok(ids.length >= 1, `${f} names a service`);
     for (const id of ids) {
@@ -82,7 +83,7 @@ test("the reviewer's critique is not gated as copy", () => {
     .flatMap((m) => JSON.parse(`{${m}}`).checkRoles);
   assert.ok(gated.includes("creative-director"), "the gate exists");
   assert.ok(!gated.includes(REVIEWER), `${REVIEWER} is gated as copy`);
-  assert.equal(seatModel(REVIEWER, REPO).includes("sonnet"), true);
+  assert.equal(seatModel(REVIEWER, REPO).includes("opus"), true); // 5dh
 });
 
 test("a breach is sent back once; a second stands; faults come first",

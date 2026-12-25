@@ -1,5 +1,9 @@
 # Real estate: brokerages and developers
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-14 (permit facts); market figures read 2026-12-06.
 Read with [choosing a playbook](choosing-a-playbook.md)
 if the client is both broker and developer: the two buy differently.
@@ -127,7 +131,7 @@ if the client is both broker and developer: the two buy differently.
   an example with dates and no promise.
 - Proof: a real floor plan, a dated price per square foot against the
   community average, the developer's delivered projects, a walkthrough
-  video shot on site, the agent's licence number, and the Oqood or
+  video the client filmed on site, the agent's licence number, and the Oqood or
   escrow reference where the project is off-plan [S31].
 
 ## The funnel and its KPIs
@@ -181,7 +185,8 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
 - Small, AED 15,000: about 470 leads, 42 viewings, 3 deals, on one
   project or area with search plus click-to-WhatsApp.
 - Medium, AED 50,000: about 1,560 leads, 140 viewings, 11 deals; two
-  or three projects, retargeting, phone verification, call listening.
+  or three projects, retargeting, phone verification, the client's own call
+  review.
 - Larger, AED 120,000: about 3,750 leads, 340 viewings, 27 deals on
   paper; in practice the lead price rises, so treat as an upper bound.
   Adds launch bursts, overseas campaigns, event support, CRM routing.

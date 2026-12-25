@@ -28,7 +28,7 @@ reviews, chat themes) as listed in the brief.
    compliance owner has seen them; fieldwork waits for the client's
    release (LEDGER 4a; it contacts real people).
 6. Prepare the field plan for the client to run: recruiter or panel
-   brief, quotas, dates. The agent never fields it alone. The agency
+   brief, quotas, dates. The agent never fields it. The agency
    prepares the plan; no step waits for a person in the agency;
    Arabic wording is checked by the automated read.
 6b. **Size the sample.** Margin of error is about 0.98 over the square
@@ -73,7 +73,7 @@ Findings inside `research-dossier`
 - Translation that reads as another region's dialect to UAE readers:
   run the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`).
-- Fieldwork overlapping Ramadan evenings or Eid: recruit lower.
+- Fieldwork overlapping Ramadan evenings or Eid: expect lower recruitment.
 
 ## Effort
 

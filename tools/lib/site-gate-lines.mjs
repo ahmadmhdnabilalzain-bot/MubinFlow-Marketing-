@@ -182,7 +182,7 @@ export const arabicLinesOf = (body) => new Set(textsIn(body)
 
 /** A page's lines as the gate is sent them: its text, then `ids`. */
 export function pageLines(en, ar, ids) {
-  const page = splitPage(ar.arabic ?? '', en.english);
+  const page = splitPage(ar.arabic ?? '', en.english ?? '');
   return { page, lines: [...page.lines, ...ids.filter((id) => ar[id])
     .map((id) => ({ id, ar: ar[id] }))] };
 }

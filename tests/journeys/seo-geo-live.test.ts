@@ -51,7 +51,8 @@ describe.skipIf(!live)("search order, live (skipped unless "
     const at = w.h.time.iso();
     await w.h.ports.store.replace(client, "intake-chat", { ...got.record,
       status: "handed-over", floor: { ...got.record.floor,
-        site: { value: site, at } } }, got.version);
+        site: { value: site, at },
+        language: { value: "English and Arabic", at } } }, got.version);
     const records = pgRecords(w.db, w.h.time.iso);
     say(`chat handed over: ${JSON.stringify(await startSearchFromChat(
       ports, records, client))}`);

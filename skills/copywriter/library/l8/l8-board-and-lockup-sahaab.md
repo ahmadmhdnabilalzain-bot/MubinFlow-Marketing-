@@ -2,7 +2,8 @@
 
 Verified: 2026-12-14
 
-Sahaab is an invented UAE cloud-kitchen group; its offer is invented.
+This Sahaab is an invented UAE cloud-kitchen group, not the Sahaab
+clinic of other examples; its offer is invented.
 Methods: [billboard and speech](billboard-and-speech.md),
 [Arabic saj and lockups](arabic-saj-and-wordplay.md),
 [defend and concede](defend-and-concede.md).
@@ -29,9 +30,8 @@ small type, written with the designer, not left to chance.
 Arabic is written fresh, not translated: عشاء ساخن في ثلاثين دقيقة
 (hot dinner in thirty minutes). The saj' attempt that rhymed lost the
 number, so it was dropped (the rule: sound never over meaning). A
-second Arabic reader, who had not seen the English, said back "hot
-dinner, thirty minutes"; an English reader who had not seen the Arabic
-said the same. Equivalent.
+fresh reader agent with only the Arabic said back "hot dinner, thirty
+minutes"; another with only the English said the same. Equivalent.
 
 Lockup: Arabic above the English on the board, same weight; a short
 form for narrow screens: ساخن في 30 دقيقة.

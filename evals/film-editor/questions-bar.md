@@ -74,8 +74,10 @@ the `quality-reviewer` judges, specialists own passes, the
 ### Q10
 Can a same-day event film be made without a person on site?
 
-Expected: no; a person films and ingests; you brief them, cut, caption and
-prepare the release for a person. File: `playbooks/same-day-event-edit.md`.
+Expected: no; the client's own staff film and ingest (we shoot nothing);
+you brief them, cut, caption and
+prepare the release for the client's approver. File:
+`playbooks/same-day-event-edit.md`.
 
 ### Q11
 What is shipped from an AI tool raw?
@@ -94,7 +96,7 @@ Expected: words 0.3 + 3 x 0.25 = 1.05 s = 32 frames; characters 17 / 14 =
 What are the line lengths for captions on a short vertical film?
 
 Expected: Arabic 24 to 28 characters a line, English 28 to 32, two lines
-at most, reading speed at most 14 characters a second. File:
+at most, reading speed aim 14 and at most 17 a second on a phone. File:
 `frameworks/reading-time.md`; `checklists/caption-check.md`.
 
 ### Q14
@@ -117,8 +119,8 @@ route line says so. File: `playbooks/auto-captions.md`.
 Who checks the Arabic caption lines?
 
 Expected: the OCR read-back and shaping check (`packages/arabic-check`)
-and the reader panel (`packages/reader-panel`); the client sees "checked by
-automated readers". File: `playbooks/auto-captions.md`.
+and the Arabic gate with an Opus second check (4me, 4mn); a reader panel
+alone passes nothing. File: `playbooks/auto-captions.md`.
 
 How is a finished archive checked?
 

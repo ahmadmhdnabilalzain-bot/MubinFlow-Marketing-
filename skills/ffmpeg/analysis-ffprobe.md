@@ -130,7 +130,7 @@ Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`; fields checked
 against the ffprobe manual [S13904].
 
 - Exit codes: `ffprobe` returns 1 on a missing or unreadable file;
-  `ffmpeg` on the same input returns 183 (both ran). A job script
+  `ffmpeg` returns 254 when missing and 183 on bad data (ran). A job script
   tests the code, not the printed text.
 - A file cut short before its `moov` box fails with `moov atom not
   found` (the test `in.mp4` has no `+faststart`, so its index is

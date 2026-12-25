@@ -135,8 +135,8 @@ Work these in order whenever a memo sets a target or loses an income.
    date and its effect, and record them (four lines). Done when the
    remaining gap after decided actions is written.
 5. **A lost source is gross profit over its full annual flow**, set
-   beside agency profit, not the fee alone. Run
-   `node scripts/agency-sums.mjs source-loss --revenue N --gp PCT
+   beside agency profit, not the fee alone. Apply by reading
+   `scripts/agency-sums.mjs source-loss --revenue N --gp PCT
    --profit N`. Done when the loss and its share of profit are on one
    line.
 
@@ -182,8 +182,8 @@ not in costs: net 11%. The first figure flatters; use the second.
 
 ## Test the sheet, not the price
 
-If delivery margin on an account reads under 45%, ask the Costing
-Analyst whether the sheet missed a cost. The price stays the owner's fixed
+If delivery margin on an account reads under 45%, ask the Project
+Manager whether the sheet missed a cost. The price stays the owner's fixed
 price; a margin test never produces a quote.
 
 ## Failure modes

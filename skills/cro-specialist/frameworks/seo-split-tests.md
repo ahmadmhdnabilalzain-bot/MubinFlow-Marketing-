@@ -127,7 +127,7 @@ Arabic title test needs the arabic-editor's review and the attested-usage check
   above; ranking is not at stake.
 - Titles, descriptions, headings, schema: page-group test over comparable
   pages (the method above); never a visitor split on one URL.
-- Site with under about 20 comparable pages [judgment]: before and after,
+- Site with under about 30 comparable pages [judgment]: before and after,
   with the seasonality and algorithm updates named; call it a read, not a
   test.
 - Client site on a testing tool that injects by JavaScript: check the

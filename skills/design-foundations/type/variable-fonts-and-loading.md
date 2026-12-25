@@ -37,7 +37,8 @@ Real sizes, WOFF2 made from the repository files with fontTools on
 
 Budget: at most two families and 150 KB of WOFF2 on the first view of a
 phone page. [judgment] Noto Sans Arabic variable alone breaks it; use
-Cairo, or a static Arabic file at one or two weights.
+IBM Plex Sans Arabic at one or two weights (the ruled face) or, for a
+client brand, Cairo.
 
 ## Loading
 
@@ -80,7 +81,7 @@ Scheherazade New, Lora, Merriweather, Readex Pro and more) follow this.
 Default: serve the Google-hosted files or the full WOFF2; if you subset
 a Reserved-Font-Name family, change its internal family name too.
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 - `font-display` periods: `auto` gives a short block period and an
   infinite swap period; `swap` an extremely small block and infinite

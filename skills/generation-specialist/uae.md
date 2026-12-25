@@ -83,6 +83,10 @@ Procedure [judgment]:
 
 ## People and law (guidance for the generator)
 
+- No generated person wears the kandura, ghutra and agal or the Emirati
+  abaya and shayla, or is presented as Emirati, and no generated voice
+  speaks Emirati dialect in an ad (settled answers). The client may
+  supply their own Emirati people.
 - A person who exists needs written consent for face and voice, and for
   generated
   generation by name; an invented person is recorded for compliance review

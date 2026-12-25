@@ -1,145 +1,20 @@
 # The product policy map, part 5
 
-Part 5 of 9.
-
-#### `contact-client-or-regulator-by-ops`
-Contact a client or regulator
-Person: client.
-
-#### `switch-off-a-safeguard`
-Switch off a safeguard
-Person: no-one (the product never does it, whoever asks).
-
-#### `send-report-or-export-without-release`
-Report or export to anyone but the client's users, unreleased
-Person: client.
-
-#### `change-domain-ownership-or-transfer`
-Change a domain's owner, contacts, transfer, code or registrar
-Person: client.
-
-## Settings
-
-#### `replies`
-Options: client, agents. Default: none chosen.
-Until chosen at set-up, no reply is sent.
-Creates reply-rules on the plan screen only when the setting is "agents".
-
-#### `arabicCheck`
-Options: on, off. Default: on.
-On: a piece with Arabic is shown to the client before it goes public, even at
-level 2. No human at the company reads it.
-
-## Screens
-
-#### `intake`
-Performed by: the client.
-Gesture: confirm.
-Confirm the brief the agents drafted.
-Documents: client-brief.
-
-#### `recommendation`
-Performed by: the client.
-Gesture: choose.
-Choose a package; it approves the plan behind it.
-Documents: agency-recommendation.
-
-#### `setup`
-Performed by: the client.
-Gesture: confirm.
-Link accounts and confirm access.
-Documents: access-checklist, onboarding-pack.
-
-#### `terms`
-Performed by: the client.
-Accept the terms of service.
-
-#### `strategy`
-Performed by: the client.
-Gesture: approve.
-Approve the strategy, first time or on a major change.
-Documents: marketing-strategy (new-or-major), brand-guidelines
-(first-or-changed), arabic-brand-sheet.
-
-#### `plan`
-Performed by: the client.
-Gesture: approve.
-Once a period. Approve and release each document; create each release.
-Documents: budget-allocation, creative-direction (new-campaign),
-content-calendar (in-scope), community-rules (in-scope), lifecycle-map
-(in-scope), paid-media-plan (in-scope).
-Standing releases: released-content-calendar, approved-message-flow,
-reply-rules, budget-and-bid-limits, budget-move-limits, released-paid-plan.
-Charges: content-creating-budget.
-Renews: A released, unchanged document continues; its release renews.
-A release is created only when its base document is on the screen for that
-client.
-
-#### `batch`
-Performed by: the client.
-Gesture: release.
-Release each post's copy, design and publish action.
-Documents: copy-deliverable, design-deliverable, video-deliverable.
-Actions: publish-post-made-after-calendar-release.
-Review: on.
-
-#### `campaign`
-Performed by: the client.
-Gesture: release.
-Release one campaign: build, launch, creative, boost.
-Documents: campaign-build (in-scope).
-Actions: launch-or-unpause-campaign, run-creative-in-paid, send-boost-brief.
-Review: on.
-
-#### `queue`
-Performed by: the person the class names.
-Release or refuse prepared actions, one by one or all.
-People: client, operator.
-
-#### `grant`
-Performed by: the person who makes the grant.
-Make a standing release no plan document creates.
-Grants: maintenance-mandate (client), test-programme (client),
-research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
-(operator).
-
-#### `change`
-Performed by: the client.
-Gesture: approve.
-Approve a change to scope, price or dates.
-Documents: request-routing.
-
-#### `library`
-Performed by: the client.
-Look through approved media not yet posted.
-Shows: preview, piece, destination, due.
-Filters: month, platform, kind.
-A piece leaves when: posted on every destination it was made for.
-
-#### `flagged`
-Performed by: the person the held item names.
-Release or refuse one held item, as the named person.
-Held by: never-automatic, platform-rule.
+Part 5 of 8.
 
 #### `link`
 Performed by: the client.
 Link a platform; stores the consents the platform asks.
 
-#### `top-up`
-Performed by: the client.
-Add to the content creating budget; the card is charged.
-Charges: top-up.
-
 #### `switch`
 Performed by: the client.
-undefined
 On is level 1, off is level 2; default on.
 Level 0: No approved plan, or paused by the client or the company.
 
 #### `order`
 Performed by: the client.
 Gesture: approve.
-Approve plan and price; pay before work.
+Pay the full price after intake, before any concept.
 Documents: service-plan (in-scope).
 Charges: service-price.
 
@@ -158,7 +33,7 @@ Actions: hand-over-logo-files, re-export-signed-off-logo.
 
 #### `status`
 Performed by: the client.
-Read the weekly update on a paid order.
+Read the written update on a paid order.
 Shows: service-update.
 
 ## Services
@@ -179,13 +54,14 @@ escalation, sop, usage-report, meeting-notes.
 
 #### `organic-social`
 Organic social: available.
-Documents: content-calendar, video-brief, trend-watch, community-rules,
-publishing-log, engagement-log, social-report.
+Documents: content-calendar, video-brief, trend-watch, publishing-log,
+social-report.
 
 #### `paid`
 Paid media: available.
 In scope when any part is: paid-social, paid-search.
-Documents: assessment-paid, paid-media-plan, campaign-build, paid-report.
+Documents: assessment-paid, paid-media-plan, campaign-build, paid-report,
+community-rules, engagement-log.
 
 #### `paid-social`
 Paid social: available.
@@ -208,8 +84,7 @@ Documents: keyword-map.
 
 #### `email-and-messaging`
 Email and messaging: not available yet.
-Documents: assessment-lifecycle, lifecycle-map, email-campaign,
-lifecycle-report.
+Documents: assessment-lifecycle, lifecycle-map, lifecycle-report.
 
 #### `conversion`
 Conversion: not available yet.
@@ -240,7 +115,7 @@ Documents: service-plan, service-update.
 
 #### `motion-is-moving`
 Row: website-build needs website-motion (signed-off).
-When: the client chose 3D or animated.
+When: the client chose a film or made 3D.
 Holds when in scope: the client's profile says so.
 
 #### `piece-carries-arabic`
@@ -287,3 +162,124 @@ Holds when in scope: the producing agent only.
 Row: landing-page-build needs design-deliverable (signed-off).
 When: the page carries a piece's designs.
 Holds when in scope: the producing agent only.
+
+#### `qa-covers-landing-page`
+Row: qa-report needs landing-page-spec (signed-off).
+When: the page is a campaign landing page.
+Holds when in scope: the producing agent only.
+
+#### `came-by-proposal`
+Row: client-brief needs proposal-draft (draft).
+When: the client came by a proposal.
+Holds when in scope: the client's profile says so.
+
+#### `win-plan-needed`
+Row: agency-recommendation needs win-plan (signed-off).
+When: the client bought more than social media.
+Holds when in scope: paid, paid-social, paid-search, search-optimisation,
+search-keywords, email-and-messaging, conversion, website.
+
+#### `assessment-search-sold`
+Row: agency-recommendation needs assessment-search (signed-off).
+When: the client bought search-optimisation.
+Holds when in scope: search-optimisation.
+
+#### `assessment-paid-sold`
+Row: agency-recommendation needs assessment-paid (signed-off).
+When: the client bought paid.
+Holds when in scope: paid, paid-social, paid-search.
+
+#### `assessment-conversion-sold`
+Row: agency-recommendation needs assessment-conversion (signed-off).
+When: the client bought conversion.
+Holds when in scope: conversion.
+
+#### `assessment-lifecycle-sold`
+Row: agency-recommendation needs assessment-lifecycle (signed-off).
+When: the client bought email-and-messaging.
+Holds when in scope: email-and-messaging.
+
+#### `assessment-website-sold`
+Row: agency-recommendation needs assessment-website (signed-off).
+When: the client bought website.
+Holds when in scope: website.
+
+#### `channel-runs-paid`
+Row: performance-report needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-social`
+Row: performance-report needs social-report (draft).
+When: the client runs that channel.
+Holds when in scope: organic-social.
+
+#### `channel-runs-organic-search`
+Row: performance-report needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-lifecycle`
+Row: performance-report needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `channel-runs-lifecycle`
+Row: optimisation-plan needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `channel-runs-paid`
+Row: optimisation-plan needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-search`
+Row: optimisation-plan needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-paid`
+Row: learning-log needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-lifecycle`
+Row: learning-log needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `service-sold-alone`
+Row: request-routing needs service-plan (signed-off).
+When: the client bought one service alone.
+Holds when in scope: standalone.
+
+#### `site-is-upgrade`
+Row: council-record needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
+
+#### `site-is-upgrade`
+Row: website-concept needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-concept needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-concept-pictures needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.

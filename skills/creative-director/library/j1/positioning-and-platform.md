@@ -61,16 +61,15 @@ audience uses. No other country's market is a frame.
 ## Starting points
 
 - A position is one sentence of at most 25 words [judgment].
-- Test the category frame with five buyers and a rival's name in
-  place of yours; note which frame they pick unprompted.
+- Test the category frame with a rival's name in place of yours, run
+  by agents; a test with real buyers is the client's own to run.
 - Keep a "what we are not" list of three lines; it protects the
   platform later.
 
 ## Run here
 
 The swap test was run by hand on the invented brand below; there is
-no script. Research with real buyers needs the
-managing-director agent's go-ahead.
+no script. Research with real buyers is the client's own to run.
 
 ## Trap
 

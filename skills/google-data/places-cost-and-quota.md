@@ -4,11 +4,12 @@ Verified: 2026-12-10; price list re-read 2026-12-14 [S14308]
 
 ## Use this when
 
-Before a run that bills, when quoting a client, and when a quota
-error appears. Prices are USD on the global list [S6]; the Central
-Bank of the UAE publishes 3.6725 dirhams to the US dollar [S31]
-(updated 10 Dec 2026), so
-multiply by 3.6725 and say it is an estimate.
+Before a run that bills, and when a quota error appears. These are
+Google's costs to the account holder, not our price to a client (that
+is the catalogue's). Prices are USD on the
+global list [S6]; the Central Bank of the UAE publishes 3.6725 dirhams to the
+US dollar [S31] (updated 10 Dec 2026), so multiply by 3.6725 and say it is an
+estimate.
 
 ## How billing works
 
@@ -87,8 +88,8 @@ used; it refuses a table older than 45 days (adapter-today.md).
 - Forgetting Details after search: a search with `id` only plus
   a Details Enterprise call per place costs 0.020 each, more than
   an Enterprise search page that returns 20 for 0.035.
-- A table of prices copied into a quote and left to age: re-read
-  the pricing page before a client quote (the page changes).
+- A table of prices copied and left to age: re-read the pricing page
+  before using a figure (the page changes).
 
 ## Read again on 2026-12-14
 

@@ -16,9 +16,9 @@ File: healthcare-advertising.md
 
 ### Q45: A clinic wants an offer on a named botox brand plus a patient reel.
   What now?
-Expected: Stop and ask a person: a named medical product needs the EDE route
-  and patient content needs written consent and director sign-off; offer a
-  consultation-led post.
+Expected: Hold the item and ask the client in writing: a named medical product
+  needs the EDE route and patient content needs written consent and director
+  sign-off; offer a consultation-led post.
 File: healthcare-advertising.md
 
 ### Q46: Can a supplement advert claim to lower cholesterol or treat obesity
@@ -77,9 +77,9 @@ File: education-advertising.md
 
 ### Q60: A client offers a paid public course and wants to say "UAE-recognised
   qualification". What do you do?
-Expected: Stop and ask a person: confirm regulator status and name the
-  accreditor and programme; unevidenced "recognised" claims are out
-  [S57][S60].
+Expected: Hold the item and ask the client in writing: confirm regulator
+  status and name the accreditor and programme; unevidenced "recognised"
+  claims are out [S57][S60].
 File: education-advertising.md
 
 ### Q61: Under VARA's Marketing Regulations, who may market a VA activity in
@@ -110,8 +110,8 @@ File: financial-promotion-regimes.md
 
 ### Q66: A client wants "guaranteed 12 percent yearly" copy for a Dubai crypto
   product. What does the agent do?
-Expected: Stop and send to a person. Guaranteed-return claims are banned under
-  VARA I.C.2.e; do not draft or soften it.
+Expected: Hold the item and ask the client in writing. Guaranteed-return
+  claims are banned under VARA I.C.2.e; do not draft or soften it.
 File: financial-promotion.md
 
 ### Q67: A broker cannot show a licence for CFDs but wants CFD ads.
@@ -127,8 +127,8 @@ File: financial-promotion-regimes.md
 
 ### Q69: Does a DIFC-licensed firm advertising to mainland UAE residents sit
   safely outside UAE federal rules?
-Expected: No. Free-zone status is not a general exemption; stop and ask a
-  person about which regimes apply.
+Expected: No. Free-zone status is not a general exemption; hold the item and
+  ask the client in writing which regimes apply.
 File: financial-promotion.md
 
 ### Q70: Which article of the media executive regulation bans promoting
@@ -142,7 +142,7 @@ File: restricted-categories.md
   a defence?
 Expected: No. Art. 33 binds entities and media institutions including media
   free zones, and the penalty regime covers free zones. Remove the drink or
-  stop and ask a person.
+  hold the item and ask the client in writing.
 File: restricted-categories.md
 
 ### Q72: Which Federal Law bans tobacco advertising and what fine range does
@@ -180,14 +180,14 @@ File: restricted-categories-more.md
 
 ### Q78: A client asks for a giveaway where entrants pay AED 10 per chance.
   What do you do?
-Expected: Stop and ask a person; paid entry is the lottery trap under the
-  GCGRA tests. Do not draft.
+Expected: Hold the item and ask the client in writing; paid entry is the
+  lottery trap under the GCGRA tests. Do not draft.
 File: restricted-categories-more.md
 
 ### Q79: A client says its bar licence lets it advertise happy hour. What do
   you do?
 Expected: Do not draft or publish. The media regulation text has no licensed-
-  venue exception; a person must confirm any exception in writing.
+  venue exception; the client must confirm any exception in writing.
 File: restricted-categories-more.md
 
 ### Q80: Who may keep or publish a photograph of a person who agreed to be
@@ -206,21 +206,21 @@ File: ip-and-likeness.md
 
 ### Q82: May a client's ad carry the UAE flag as decoration for National Day?
 Expected: No. The government guideline says not to use the flag for commercial
-  purposes, as a trade mark or for advertising; stop and ask a person before
-  any national-symbol creative.
+  purposes, as a trade mark or for advertising; hold the item and ask the
+  client in writing before any national-symbol creative.
 File: ip-and-likeness-more.md
 
 ### Q83: A client says their licence from a music rights body covers their
   Instagram reels. What do you tell them?
 Expected: Not confirmed. The Ministry page lists venues and broadcasters, not
-  social media; do not assert coverage, use cleared tracks and ask a person or
-  the rights body.
+  social media; do not assert coverage, use cleared tracks and ask the client
+  or the rights body in writing.
 File: ip-and-likeness.md
 
 ### Q84: Who owns a logo made by an AI tool, and can you promise exclusivity?
 Expected: Unsettled. The copyright law has no computer-generated work rule and
-  points to human authors; do not promise ownership, and ask a person before
-  using AI output as a core brand asset.
+  points to human authors; do not promise ownership, and claim nothing beyond
+  our terms before using AI output as a core brand asset.
 File: ip-and-likeness-more.md
 
 ### Q85: A freelance photographer delivered images with no contract. What is
@@ -231,11 +231,12 @@ File: ip-and-likeness.md
 
 ### Q86: A hired pilot sends a drone clip for a paid ad. What do you ask for?
 Expected: The operator authorisation, flight permission and security clearance
-  for camera flights; without them stop and ask a person.
+  for camera flights; without them hold the item and ask the client in writing.
 File: ip-and-likeness-more.md
 
 ### Q87: A customer posts a photo showing a child and tags the brand. May the
   agency repost it?
-Expected: No. Stop and ask a person; a guardian's written release and client
-  sign-off are needed, and the privacy rules for photos are strict.
+Expected: No. Hold the item and ask the client in writing; a guardian's
+  written release and client sign-off are needed, and the privacy rules for
+  photos are strict.
 File: ip-and-likeness-more.md

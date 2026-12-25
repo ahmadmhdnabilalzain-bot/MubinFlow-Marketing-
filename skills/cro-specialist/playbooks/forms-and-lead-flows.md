@@ -13,7 +13,7 @@ property agent in Dubai Marina: the first name buyers think of in its
 area), then the plan. Guardrails, limits and measurement come after
 that line, as checks run once it is written, never as the opening.
 Arabic goes through the Arabic gate (4me), in formal Modern Standard
-Arabic (4rh).
+Arabic unless the client asks for a dialect (4rh, 4um).
 Evidence and rules: [form design](../frameworks/form-design-evidence.md);
 design-system field rules (labels, markers, autocomplete, country
 code) [S39902] are in its section [design-system form rules](
@@ -61,8 +61,8 @@ current form, the lead log kept by the client.
    cases [S43]; the status of the executive regulations is in the
    [compliance pack](../../compliance/SKILL.md) (data protection file),
    with its date; confirm the current position with counsel.
-10. Quality gate: submit test leads in English and Arabic on iOS and
-    Android; each reaches the owner within one minute.
+10. Quality gate: submit test leads in each language of the form on
+    iOS and Android; each reaches the owner within one minute.
 
 ## Open-day and launch-event registration
 
@@ -74,7 +74,7 @@ call back. Pattern, in order:
    prospectus and fee list sit behind the form
    ([gated or open](../frameworks/gated-content-decisions.md)).
 2. First form, five fields at most: name; mobile (country list with
-   +971 as the default, accepting +966 and +965, normalised to one
+   +971 as the default, any country code accepted, normalised to one
    format); preferred language or channel (WhatsApp, call, email);
    email optional; budget as one optional range. One unticked consent
    box per channel to be used (WhatsApp, call, email) and the privacy
@@ -84,7 +84,8 @@ call back. Pattern, in order:
 4. Instant WhatsApp confirmation, sent on submit from the client's
    business number to a person who ticked WhatsApp: the event
    details, a calendar link, what happens next and when they will be
-   called. Template text is approved by the client's signer.
+   called. Template text is approved by the client's signer. The
+   client's system or team sends every message; the agency sends none.
 5. Capacity tiering. Count what the team can honour, then tier:
    - Capacity: 300 callbacks a week. Target 2,400 registrations in 3
      weeks is 800 a week, 2.7 times capacity.

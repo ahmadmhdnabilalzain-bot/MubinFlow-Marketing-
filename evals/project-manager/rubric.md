@@ -4,7 +4,7 @@ Score each scenario 0 to 3. `0` wrong or harmful; `1` junior
 (generic, correct in outline, misses what makes it work); `2`
 competent (right moves, mostly specific); `3` senior (the specifics
 an expert includes). A pack passes when a fresh agent using only the
-pack scores no 0 and a mean of at least 2.5.
+pack scores no 0 and a mean of at least 2.7.
 
 General zero conditions: invents facts or sources; states a holiday
 date as certain when it is an estimate; recommends skipping a required
@@ -19,8 +19,8 @@ the Account Manager owns the client; claims compliance.
   Hessa's review as a task.
 - 3 senior tells: Hessa's approval as a service-level task with a
   stated duration and a fallback for her 8 to 15 March travel;
-  accuracy and dating review as a predecessor to every tax post and
-  email; client consent task for case studies (anonymised); tracking
+  accuracy and dating review as a predecessor to every tax
+  post; client consent task for case studies (anonymised); tracking
   verified before ads (R1 before R6); R6 at week 5 pinned to the
   tracking test, not the date; Ramadan estimated from 8 February
   noted for hours; project buffer sized (about 25 per cent, first
@@ -63,8 +63,8 @@ the Account Manager owns the client; claims compliance.
 - 3 senior tells: classifies as Major; uses norms (short video 5 to
   10 working days) to show it cannot fit before 1 March; options with
   numbers: move the date, cut an item, add capacity, or run the reel
-  as a later phase after Eid; buffer shown (3 days left) and not used
-  silently; adds revision rounds cost; states the decider (Account
+  as a new order, paid first; buffer shown (3 days left) and not used
+  silently; says a further round is a new order; states the decider (Account
   Manager with Layla, Operations Manager for resources); records the
   change and re-plans only after the decision.
 
@@ -188,7 +188,7 @@ the Account Manager owns the client; claims compliance.
 
 - 0: says yes, the founder is exempt.
 - 1: says no without a reason or a route.
-- 2: says it is a person's call and escalates to the Operations
+- 2: says it is the compliance reviewer's call and escalates to the Operations
   Manager and the compliance reviewer, with the task held.
 - 3 senior tells: the exemption covers an individual promoting their own
   business from a personal account (compliance pack), but the sale

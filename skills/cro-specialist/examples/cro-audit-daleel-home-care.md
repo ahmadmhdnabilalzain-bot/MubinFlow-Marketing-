@@ -182,7 +182,7 @@ F7. No price range or VAT statement.
 | Method | Sample | Effort in days |
 |--------|--------|----------------|
 | Recordings after the form cut | 20 sessions | 1 |
-| User tests on the Arabic page | 5 users | 3 |
+| Task-visitor runs on the Arabic page | 5 runs | 1 |
 
 - Next 30 days: week 1 tracking and F1, F3, F4; week 2 F2 form cut, F6,
   F7; weeks 3 and 4 Arabic page (`landing-page-spec`) and F5.

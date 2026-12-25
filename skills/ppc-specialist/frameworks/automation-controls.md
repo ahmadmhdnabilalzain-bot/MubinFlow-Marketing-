@@ -14,9 +14,9 @@ control carries the risk.
 
 ## What changed in 2026
 
-- AI Max for Search: its beta label and any Google credits stay
-  [unverified]; see performance-lead frameworks/platform-rep-advice.md.
-  From September 2026 campaigns using
+- AI Max for Search: the page read on 2026-12-14 carries no beta
+  label; any Google credits stay [unverified]: see performance-lead
+  frameworks/platform-rep-advice.md. From September 2026 campaigns using
   automatically created assets or the campaign-level broad match setting
   upgrade to AI Max automatically; Dynamic Search Ads follow from
   February 2027, and new DSA campaigns can no longer be created from the

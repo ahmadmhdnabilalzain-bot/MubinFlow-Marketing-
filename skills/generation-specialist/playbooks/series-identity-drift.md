@@ -73,8 +73,8 @@ character sheet; the accepted still of each scene.
 - A step at one episode with a model change: if the new model holds the
   character better, keep it for all episodes by redoing 1 to 3, only if
   the client wants one look; otherwise keep the first model.
-- Wandering drift on a mascot with many clips: move identity to a
-  trained identity or a LoRA
+- Wandering drift on a mascot with many clips: pass the accepted
+  reference views on every shot (no listed model trains an identity)
   ([mascot across clips](mascot-held-across-clips.md)).
 - Drift inside one episode (first frame to last): shorten the shots;
   that is a clip fault, not a series fault.
@@ -87,10 +87,10 @@ character sheet; the accepted still of each scene.
   a first-time character with no sheet (build the sheet first, see
   [Generated characters](ai-characters-across-shots.md)).
 - Near alternatives: re-prompt the tail (cheap, does not stop a chain,
-  so not for a series); train an identity (right only for a mascot
-  with many clips, see [mascot across clips](mascot-held-across-clips.md)).
-  Pick by the shape in step 2: chain and step go to anchors and pins,
-  wander goes to a trained identity.
+  so not for a series); pass the accepted reference views on every
+  shot (right for a mascot with many clips, see [mascot across
+  clips](mascot-held-across-clips.md)). Pick by the shape in step 2: chain and
+  step go to anchors and pins, wander goes to the reference views.
 
 ## Quality gate
 

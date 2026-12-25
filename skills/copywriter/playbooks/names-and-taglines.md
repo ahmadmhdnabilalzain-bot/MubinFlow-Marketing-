@@ -1,5 +1,7 @@
 # Playbook: names and taglines
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-11
 
 ## Trigger
@@ -9,6 +11,9 @@ needs a line to sit under its mark. Inputs: `creative-brief`,
 `creative-direction`, the voice guide, the claims log, the client's
 existing names. The legal view on a mark is not yours: you screen,
 you never clear (see [compliance](../../compliance/SKILL.md)).
+
+No name or
+tagline is promised as part of an order.
 
 ## Studied work
 
@@ -36,7 +41,8 @@ you never clear (see [compliance](../../compliance/SKILL.md)).
   by the listener, it fails [judgment].
 - Arabic has no capital letters and no short vowels in print, so a
   Latin name written in Arabic letters can be read two ways. Test the
-  Arabic spelling aloud with the Gulf reader [judgment].
+  Arabic spelling with the listening tool or a fresh Arabic reader agent
+  [judgment].
 - A client brand written in Latin letters stays in Latin letters in
   Arabic copy; it is never transliterated unless the client's own
   Arabic name is in Arabic script (LEDGER 4pu). Other names: the
@@ -67,8 +73,7 @@ you never clear (see [compliance](../../compliance/SKILL.md)).
    A failure goes back for a rewrite at most twice, then the name
    is dropped. Done when each name has one meaning in every reading.
 6. **Screen the clash.** Search the public trade mark registers for
-   the names and near spellings: the UAE register and the registers
-   of the other Gulf markets the client sells in [judgment]. Log exact
+   the names and near spellings in the UAE register only. Log exact
    and close hits. You give no legal view; the client's own lawyer or
    agent clears the mark (the client's choice). Done when the log is
    attached.
@@ -111,7 +116,8 @@ name sheet flags each finalist against these heads: descriptive, place
 name, a person's name, an Arabic or English rendering of a known brand.
 The flag is a prompt for the adviser, not a finding.
 1. **Name sheet.** For each finalist: Latin spelling, Arabic spelling
-   chosen once, spoken test (said once, written by a listener), meaning
+   chosen once, spoken test (said once by the listening tool and written back,
+   or by the client's own listeners), meaning
    in Arabic and in the client's other audience languages, and any
    negative or accidental reading found by the Arabic gate (4me).
 2. **Call for a search, never a verdict.** The deliverable lists "needs
@@ -122,8 +128,8 @@ The flag is a prompt for the adviser, not a finding.
 4. **Tagline pairs.** Write the English line and the Arabic line each
    from the idea; test each alone, and test them together on a bilingual
    asset.
-5. **Test with the target.** Ten people from the audience say the name
-   back and write it; count how many get it right the first time.
+5. **Test with the target.** The client may ask ten people from the
+   audience to say the name back and write it; count first-time hits.
 
 ## Decision rules
 1. No name is called "available" or "safe"; the adviser decides.

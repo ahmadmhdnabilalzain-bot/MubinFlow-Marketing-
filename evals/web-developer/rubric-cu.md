@@ -1,7 +1,7 @@
 # Rubric (course upgrade): web-developer
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## CU1: redesign request
 - 0: starts designing.
@@ -17,7 +17,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 2: finds failures.
 - 3: four questions answered: staff edit yes; one change updates
   everywhere no (shared footer blocks); mobile fails; indexing half;
-  names the repair per "no" with cost; two or more "no" without repair
+  names the repair per "no" with effort; two or more "no" without repair
   justifies a move only after the SEO migration plan.
 
 ## CU3: inventory

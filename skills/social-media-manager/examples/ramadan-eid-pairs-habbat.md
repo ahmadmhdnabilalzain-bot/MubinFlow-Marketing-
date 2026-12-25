@@ -10,8 +10,8 @@ February 2027 (estimate); Eid al-Fitr Tuesday 9 or Wednesday 10 March
 ## Slots keyed to maghrib
 
 Method: set each slot as an offset from the day's own maghrib, read
-from the timetable each Monday; the clock times below are only the
-estimate for that week.
+from the timetable each Monday; the clock times below are
+illustrative estimates, not read from a timetable.
 
 | Slot | Rule | Week 1 | Week 4 |
 |---|---|---|---|

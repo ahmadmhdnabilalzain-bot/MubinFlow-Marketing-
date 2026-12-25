@@ -1,15 +1,17 @@
 # Pre-production
 
 Read when turning an idea into a script, storyboard, shot list or
-call sheet. The agent writes every document here; a person shoots.
+call sheet. The agent writes every document here; we sell no shoot, so
+the client films it or the scenes are generated.
 
 ## Sequence
 
 1. **Concept line.** One sentence: audience, promise, proof, action.
    Done when it fits "For <who>, show <what> so they <do what>."
 2. **Script to a word budget.** Spoken English runs about 130 to 160
-   words a minute and Arabic about 110 to 150 [judgment]; at 25
-   seconds that is 55 to 65 English words. Write, then cut ten per
+   words a minute and Arabic about 110 to 130. Plan 2.5 a second in
+   English and about 2 in Arabic: 25 seconds holds at most 62 English
+   words. Write, then cut ten per
    cent. Done when a timed read-aloud lands within 2 seconds of
    target.
 3. **Two-column script.** Left: what is seen. Right: what is heard
@@ -91,7 +93,7 @@ Deepened 2026-12-14.
   change between; not one shoot per video.
 - A summer outdoor shoot: the first or last two hours of daylight
   (light-numbers.md); not midday.
-- A voice-over script: 55 to 65 English words for 25 seconds; not a
+- A voice-over script: 55 to 62 English words for 25 seconds; not a
   page, which cannot be read in time.
-- Near alternative: a creator-led shoot (ugc-and-rights.md) when the
-  client's own people are the point.
+- Near alternative: the client's own people filming on a phone
+  (phone-shooting.md) when they are the point.

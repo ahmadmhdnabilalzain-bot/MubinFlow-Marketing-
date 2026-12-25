@@ -28,7 +28,7 @@ signed off by the Managing Director.
    Done when one stage is named with queue age and weekly output.
 5. Read quality: error log counts by cause, rework by stage, sign-off
    declines. Done when the top two causes are named.
-6. Read cost: model, tool and freelancer spend per client against the
+6. Read cost: model, tool and supplier spend per client against the
    package. Done when each client has a margin line, or the gap in
    data is named. Add realisation, the hours-sold ratio, service-level
    attainment and the forecast score (see
@@ -78,8 +78,8 @@ recommendation has a metric; no finding rests on one item.
 - Review as ritual: detect by the same action carried over twice.
   Close it or say why not.
 
-**Effort:** two to four hours of agent time and one hour of a
-person's reading.
+**Effort:** two to four hours of agent time and one hour of the
+Managing Director's reading.
 
 [dash]: ../frameworks/flow-metrics.md#design-a-dashboard-from-a-log
 

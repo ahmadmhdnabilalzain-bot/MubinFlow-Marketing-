@@ -1,5 +1,4 @@
 // Checks a scene spec and says every problem at once.
-import { buildProduct } from "./product";
 import { SpecError, type ObjectSpec, type SceneSpec } from "./spec";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -11,21 +10,11 @@ function checkObject(o: ObjectSpec, seen: Set<string>): string[] {
   if (!o.id) p.push("an object has no id");
   if (seen.has(o.id)) p.push(`object id ${o.id} is used twice`);
   seen.add(o.id);
-  if ((o.model ? 1 : 0) + (o.product ? 1 : 0) !== 1) {
-    p.push(`object ${o.id}: set exactly one of model or product`);
-  }
-  if (o.model && !MODEL.test(o.model)) {
+  if (!o.model || !MODEL.test(o.model)) {
     p.push(`object ${o.id}: model must be glb, gltf, obj, stl or ply`);
   }
   if (o.material && !HEX.test(o.material.color)) {
     p.push(`object ${o.id}: material colour must be #rrggbb`);
-  }
-  if (o.product) {
-    try { buildProduct(o.product); } catch (e) {
-      if (e instanceof SpecError) p.push(...e.problems.map(
-        (x) => `object ${o.id}: ${x}`));
-      else throw e;
-    }
   }
   return p;
 }

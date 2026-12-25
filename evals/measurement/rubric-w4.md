@@ -1,7 +1,7 @@
 # Rubric (wave 4): measurement
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## W1
 - 0: says no cap is published, or allows 24 cards.

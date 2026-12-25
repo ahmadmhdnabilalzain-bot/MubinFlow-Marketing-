@@ -48,8 +48,8 @@ Hardware decoding (`-hwaccel cuda`) speeds big sources without changing
 quality of the encode; filters then run on the CPU unless the GPU
 filters (`scale_cuda`) are used, and a mix needs `hwdownload` and
 `format` [S20][S26]. Rule: for a typical 1080p job the CPU decode is
-not the bottleneck; use hardware decode only for 4K and higher or many
-parallel streams [judgment].
+not the bottleneck; use hardware decode only for a client's 4K or
+larger footage or many parallel streams [judgment].
 
 ## The licence rule
 

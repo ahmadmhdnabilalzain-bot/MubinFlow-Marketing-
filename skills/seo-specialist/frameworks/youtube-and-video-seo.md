@@ -5,7 +5,8 @@ Verified: 2026-12-14.
 Use when: a client has or wants videos that should be found through
 Google results, YouTube search, or both. Not for ad creative, and not for
 production: the social team and the film editor make the video; this role
-makes it findable. Short-form discovery on other apps is a community job.
+makes it findable. Short-form discovery on other apps belongs to the
+social-media-manager.
 
 ## Two surfaces, two jobs
 
@@ -103,7 +104,8 @@ Arabic and English are separate markets
 exception.
 
 - Research each language's wording separately in YouTube's search box
-  and Analytics. Do not translate the English title.
+  and Analytics (the client's team reads them for you). Do not translate
+  the English title.
 - One video, two languages: set the spoken language as default, add the
   other as subtitles, and write the title and description for the
   default language first. Publish the second-language title through

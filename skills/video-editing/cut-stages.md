@@ -120,7 +120,7 @@ Craft practice [judgment]; confirm against the brief.
   fine cut, then lock; four named stages are for longer work.
 - A film with client approvals: lock the picture before sound and grade;
   a change after lock costs the sound and colour already done.
-- A late client change: ask what it moves (the table above) before
-  agreeing a time; a trim after lock is cheap, a reorder is not.
+- A late client change: ask what it moves (the list above) before
+  agreeing a time; a same-length swap is cheap, a trim or reorder is not.
 - Montage against parallel cutting: montage for time passing or
   accumulation; parallel only where two lines of action meet.

@@ -22,7 +22,8 @@ client may never have briefed a website.
   text the client reviews.
 - Domain and hosting yet to buy: say what they are in plain words,
   ask whether the client already has a name in mind or owns one, and
-  say we give the steps to buy and connect them.
+  say we do not host or sell domains, and we give the steps for the
+  client to buy and connect them.
 - Who approves, and the client's timing.
 
 ## Watch for

@@ -10,9 +10,9 @@ it never rewrites it.
 
 Trigger: a brief with "3D", "interactive", "immersive", "scroll story",
 "see it in your space", "launch page" or a named effect from the table.
-Inputs: the client's own media and models, the languages (English,
-Modern Standard Arabic), the device mix of the client's customers, the
-approved wording.
+Inputs: the client's own media and models, the languages the client
+chose (Arabic is Modern Standard unless they ask), the device mix of the
+client's customers, the approved wording.
 Output: the page with the chosen blocks mounted, a poster for each, a
 `qa-report` with the form each block took on a phone and on a desktop.
 

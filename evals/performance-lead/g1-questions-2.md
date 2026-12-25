@@ -102,7 +102,7 @@ manual file?
 
 Expected answer: Data Manager with the CRM export or BigQuery as source; the API
 fits a product with its own server; a manual file fits under about 20 sales a
-month with a person to do it weekly.
+month with the client doing it weekly.
 File: `library/g1/conversion-setup-by-platform.md`
 
 ### G1-Q35 (selection)

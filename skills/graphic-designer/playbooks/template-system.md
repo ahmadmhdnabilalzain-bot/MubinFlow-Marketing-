@@ -23,13 +23,13 @@ month) or more than one person or agent will produce on-brand work.
    story 9:16, ad 1.91:1). Maximum 12 masters to start.
 4. Define fields: what is editable (headline, image, price, badge) and
    what is locked (logo position, grid, footers). Set character
-   limits per field from real copy, in both languages.
-5. Build Arabic and English versions as sibling templates with the
+   limits per field from real copy, in each chosen language.
+5. Build one sibling template per chosen language (5bf), with the
    same fields; the Arabic is designed, not flipped (bilingual
    playbook).
-6. Build in the client's tool: Canva brand templates with data fields,
-   Figma components, or Adobe files with smart objects (see tools).
-   Where the tool allows data fill by API, keep field names stable.
+6. For the client's own tool (Canva, Figma or Adobe), give the field
+   specification; we hold no connection to it (see tools). Keep field
+   names stable.
 7. Test with five real pieces of copy at maximum and minimum length,
    including the longest Arabic line. Done when no field overflows.
 8. Write a one-page guide: when to use each template, field limits,
@@ -59,8 +59,9 @@ month) or more than one person or agent will produce on-brand work.
 
 ## Quality gate
 
-Any person with no design training can make an on-brand asset in under
-15 minutes from the guide; both languages work in every template.
+A blind model reader can make an on-brand asset from the guide alone
+(design aim: under 15 minutes for the client's staff [judgment]); both
+languages work in every template.
 
 ## Output
 

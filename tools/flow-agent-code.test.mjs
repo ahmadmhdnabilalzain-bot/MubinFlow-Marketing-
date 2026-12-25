@@ -60,7 +60,7 @@ test('planted: an unknown reference is refused', () => {
 test('the real table gives every hosting step its agent', () => {
   const t = stepAgentTable(REAL);
   for (const id of ['sign-up', 'payment', 'hosting-answer', 'connection',
-    'guide', 'dns-change', 'grant-close']) {
+    'guide']) {
     assert.ok(t[id], id);
   }
 });
@@ -69,9 +69,11 @@ test('the real chart: every node has agents read from code', () => {
   const g = buildFlowMap(REAL).graph;
   const bad = g.nodes.filter((n) => n.state !== 'proven');
   assert.deepEqual(bad.map((n) => n.id), []);
+  // no grant, DNS change or revoke: we hold no client access (4rz)
+  assert.deepEqual(g.nodes.filter((n) => ['host-grant', 'host-set',
+    'host-revoke', 'ok-grant'].includes(n.id)), []);
   for (const id of ['start', 'floorg', 'pay', 'hosting', 'guide-have',
-    'guide-build', 'host-guide', 'host-grant', 'host-set',
-    'host-revoke']) {
+    'guide-build', 'host-guide']) {
     const n = g.nodes.find((x) => x.id === id);
     assert.ok(n.agents.length > 0, `${id} has an agent`);
     assert.ok(n.proof.every((p) => p.id !== 'agents'), id);

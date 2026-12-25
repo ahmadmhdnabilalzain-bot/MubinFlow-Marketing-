@@ -70,7 +70,7 @@ const asMeasured = (a, b) => ['probe', 'sync', 'face'].every((k) =>
 /** A take, as the ladder reads it. */
 const record = (id, s, n, m, cost) => ({ shot: `${id}-${s.id}`
   .toLowerCase().replace(/[^a-z0-9-]/g, '-'), kind: 'film-shot',
-attempt: n, role: 'final', model: 'happy_wan', prompt: s.scene,
+attempt: n, role: 'final', model: s.model ?? 'happy_wan', prompt: s.scene,
 promptVersion: n, settings: {}, move: n === 1 ? 'first' : 'reword',
 change: n === 1 ? '' : 'one clause added', cost: { amount: cost,
   unit: 'usd' }, verdict: m.flaws.length ? 're-roll' : 'keep',

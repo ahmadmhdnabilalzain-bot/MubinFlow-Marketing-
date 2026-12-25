@@ -55,7 +55,8 @@ licence row, `licence-record.md`. This file is the sequence.
 8. Replace: in order of speed, (a) a library track whose licence names
    the channels, territory and term; (b) a track from the platform's
    commercial library for that platform only; (c) a commissioned track
-   with a written assignment from a human composer; (d) a new
+   with a written assignment from a human composer (paid: the owner
+   approves first); (d) a new
    recording of a cleared composition. Music made only by a generator
    cannot be licensed through the UAE bodies (compliance file) and is
    not a way round a refusal.

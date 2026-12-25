@@ -89,51 +89,8 @@ characters. Captions are measured, not copied.
 - Kind reel, 2026-12-07, slides 1, likes 4.4K, comments 42, plays 612.6K.
 - Caption: 88 characters, Arabic, 1 hashtags, 0 mentions. Opens:
 - "#في_مثل_هذا_اليوم آبوت كاد أن يقذف ورشام خارج الأوكتاغون 😳 ا"
-- Format and length: 85s vertical Instagram reel.
-- Hook (first 2 s): A creator holds a smartphone showing a screen
-  setup, speaking directly to camera while pointing to the screen.
-- Shots: Shot 1: Medium shot, static camera, creator presenting to
-  camera with phone in hand. Shot 2: Close-up screen capture overlay
-  of app setup. Shot 3: Medium shot, static, creator explaining
-  workflow. Shot 4: Close-up screen recording demonstrating feature
-  navigation. Shot 5: Medium shot, static, creator delivering final
-  summary and call-to-action.
-- Light: Soft indoor studio lighting with key light front-left and
-  subtle fill light on background wall.
-- Grade: Clean, natural color grading with balanced contrast,
-  neutral tones, and realistic skin shades.
-- Texture: Sharp digital video texture with smooth background blur
-  and clear high-definition screen recordings.
-- People (as AI characters): Male presenter in late 20s, light brown
-  hair, neat facial hair, expressive hand gestures, natural lip-
-  sync, wearing a casual dark t-shirt with consistent appearance
-  across cuts.
-- Product: Mobile app and digital software interface demonstrated on
-  a smartphone and screen recording.
-- Set and location: Minimalist indoor home office studio featuring a
-  blurred neutral wall and desk setup.
-- Transitions: Hard cuts between creator camera shots and full-
-  screen screen recordings.
-- Effects: Subtle zoom-ins on screen recordings to highlight UI
-  elements.
-- Motion graphics and type: Clean sans-serif Latin font, minimalist
-  lower-third graphics, dynamic highlight pop-ups.
-- On-screen captions: Bold white sans-serif text captions with
-  dynamic word-by-word highlight animation synchronized to spoken
-  words in English.
-- Music: Upbeat, low-profile instrumental lo-fi background beat,
-  constant tempo throughout.
-- Voice-over: Male, natural American accent, informative and clear
-  tone, human voiceover delivering a step-by-step tutorial script.
-- Sound effects and mix: Subtle click and pop sound effects
-  accompanying text pop-ups and UI transitions, mixed under
-  voiceover.
-- Edit pace: Approximately 3 to 4 cuts per 10 seconds.
-- Ending and CTA: Presenter invites viewers to save the reel and
-  check the caption for the link.
-- Why it works: The fast-paced combination of clear face-to-camera
-  delivery and direct screen demonstrations keeps viewer engagement
-  high while delivering clear utility quickly.
+- **Not seen.** The viewer got 212 input tokens, about the prompt alone:
+  the film never reached it. No field of its answer is recorded here.
 
 ## https://www.instagram.com/reel/DgpigSwI1ZO/
 

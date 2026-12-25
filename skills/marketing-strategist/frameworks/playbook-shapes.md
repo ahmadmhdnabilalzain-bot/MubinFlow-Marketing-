@@ -17,7 +17,7 @@ first, then adjust. Splits are starting points. [judgment]
 ## 2. E-commerce (Rimal Roastery)
 
 - Mix: 40 to 50% prospecting on Meta and TikTok, 15 to 20% search and
-  shopping, 10 to 15% retention (email, WhatsApp), 10% creators,
+  shopping, 10 to 15% retention (client's email), 10% creators (unsold),
   5 to 10% tests. Retention is cheapest.
 - KPIs: new customer cost, average order value, repeat rate,
   contribution margin, marketing efficiency (revenue over total
@@ -28,7 +28,7 @@ first, then adjust. Splits are starting points. [judgment]
 ## 3. B2B lead generation (Tharwa Advisory)
 
 - See [B2B differences](b2b-differences.md). Mix: 40 to 55% LinkedIn and
-  content, 20 to 30% search, 10 to 20% email to CRM, 5 to 10% events.
+  content, 20 to 30% search, 10 to 20% client's email, 5 to 10% events.
 - KPIs: qualified leads, discovery calls, pipeline by stage, proposals,
   win rate, sales cycle.
 - Traps: counting low-quality leads; no CRM discipline.
@@ -50,7 +50,7 @@ first, then adjust. Splits are starting points. [judgment]
 
 - Longer cycle, multiple touches, offline steps, relationship selling.
 - Mix: reach and proof (video, testimonials, events) 40%, search 30%,
-  retargeting and email 20%, tests 10%.
+  retargeting and client's email 20%, tests 10%.
 - KPIs: qualified enquiries, viewings or meetings, pipeline value.
 - Traps: judging at 30 days; no CRM; no follow-up cadence.
 

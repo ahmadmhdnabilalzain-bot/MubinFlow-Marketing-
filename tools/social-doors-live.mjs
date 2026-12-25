@@ -83,7 +83,7 @@ const records = memoryRecords();
 const plans = [];
 const genPorts = async (c, o, dir) => {
   const real = await genFilmPorts({ job: `INT-social-${O}`,
-    jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'direct', capUsd: 6,
+    jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'loop', capUsd: 6,
     brief: { business: brief.business, order: o } });
   return { ...real, restyle: async (a) => {
     const op = planRestyleOp(m, check, a);
@@ -92,7 +92,7 @@ const genPorts = async (c, o, dir) => {
         + ` (${u.kind}, ${u.bytes} bytes)`), message: op.message });
     return { bytes: a.source, costUsd: 0 }; } };
 };
-const wiring = await socialOrderWiring({ records, model: 'recorded',
+const wiring = await socialOrderWiring({ records, 
   agents, base: path.join(work, 'base'), jobsRoot: process.env.MF_JOBS_ROOT,
   catalogue: await catalogueSummary(), briefOf: async () => brief,
   pictures: async () => ({ bytes: standInPng(64), standIn: true,

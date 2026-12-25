@@ -44,7 +44,7 @@ File: press.md
 
 ### Q5 (selection)
 A reseller guide lists Sheikh Zayed Road LED at AED 80 to 200 CPM. Do
-you put it in the client's quote?
+you put it in the client's plan?
 
 Expected: As a planning range only, marked reseller (tier X); the same
   page gives two programmatic ranges. Get two dated written quotes.

@@ -17,7 +17,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
 - The first view is real HTML text and a poster, never an empty DOM.
 - A block-list screen ("browser not supported") is forbidden: a
   device we cannot grade gets the poster and the full text.
-- A page weight over 15 MB before the first interaction is refused.
+- A first view over its written budget is refused; the scene loads
+  after it under its own budget.
 
 ## The techniques, each with its open tool and test of done
 
@@ -40,8 +41,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
      are drawn by the team or generated; never taken from a site.
    - Done when: the object holds its look at pixel ratio 1.5 on a
      mid phone at 30 frames a second or better.
-4. **Instanced particles.** Petals, dust or cubes as one
-   `InstancedMesh` of very small meshes (a few kilobytes), moved by
+4. **Instanced particles.** Dust or petals over a real picture as one
+   `InstancedMesh` of very small supplied meshes (a few kilobytes), moved by
    a vertex shader or a per-frame matrix update.
    - Tool: three.js `InstancedMesh`; count capped per tier.
    - Done when: draw calls stay at 30 or fewer and the count halves
@@ -57,8 +58,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
    Flat colour, noise, a colour look-up table and a few small
    meshes can carry a whole look in under 1 MB. [judgment]
    - Tool: a 3D look-up texture for grading; Blender for baking.
-   - Done when: the whole first view loads in 1.5 MB or less, or the
-     reason it cannot is written in the build file.
+   - Done when: the poster and first words show at once; the first view aims
+     at 1.5 MB.
 7. **Post-processing, last and optional.** Bloom, depth of field and
    grain only on a high tier, off on mid phones and under reduce.
    - Tool: the three.js `EffectComposer` (MIT) before any
@@ -87,9 +88,10 @@ never cleared on a weak graphics card. Our builds do the opposite.
     - Done when: the page reads the JSON and plays with no editor
       code in the bundle.
 11. **Sound only after a gesture.** The browser blocks audio before a
-    tap; a "start" control gates music, and sound is off by default.
-    - Tool: the Web Audio API, or howler (MIT) for cues; files in
-      ogg or m4a, 1.5 MB or less in all.
+    tap; a control that names sound
+    (not a plain "start") gates music, and sound is off by default.
+    - Tool: the Web Audio API (not howler); files in ogg or m4a,
+      aim 1.5 MB in all.
     - Done when: nothing plays before a tap, a mute control is
       reachable and remembers the choice, and reduced motion keeps
       sound off.
@@ -100,11 +102,13 @@ never cleared on a weak graphics card. Our builds do the opposite.
       ms steps down.
     - Done when: a software renderer lands on the poster tier with
       the full page, tested with WebGL off.
-13. **No preloader.** The text is in the DOM and the poster paints at
-    once; the scene fades in over it when ready, whatever its state.
+13. **No preloader that holds content.** A short designed opening that
+    delays nothing and can be skipped is allowed. The text is in the
+    DOM and the poster paints at once; the scene fades in over it when ready,
+    whatever its state.
     - Tool: a plain timer and a `ready` class.
     - Done when: a throttled run with the scene blocked still shows
-      the page with no loader.
+      the page with no loader holding it.
 
 ## The tier table
 
@@ -121,14 +125,14 @@ never cleared on a weak graphics card. Our builds do the opposite.
   unrelated blocks; separate small scenes, or video.
 - **Matcap or one small environment map**: a glossy hero object on a
   phone. Does not fit a scene where light must move or cast shadows.
-- **Instanced particles**: dust, petals, cubes; cap the count per tier.
+- **Instanced particles**: dust or petals over a picture; cap the count.
   Not for ten objects: a plain mesh is simpler.
 - **Noise-mask wipe**: a state change between two images; the CSS
   `mask-image` version when the browser list or budget forbids a shader.
 - **Post-processing**: last, optional, off on mid phones; the scene must
   read with every pass off.
-- **Virtual scroll**: refused unless the page is camera-led; native scroll
-  with a sticky stage serves reading pages.
+- **Virtual scroll**: refused; a camera-led page reads native scroll over
+  a sticky stage, as reading pages do.
 - Decide by what the visitor must do (watch, look around, choose) and
   the lowest tier that must still complete the action. [judgment]
 

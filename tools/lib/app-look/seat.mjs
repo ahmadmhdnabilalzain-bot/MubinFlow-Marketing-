@@ -2,6 +2,7 @@
 // loop and usage meter as the website order. A call names no action of
 // its own, so the door gives it its step's row (org/action-steps.json).
 // Answers are kept on disk by what was asked: nothing is paid twice.
+import { EYE_QUESTION } from '../eye-question.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from '../atomic-write.mjs';
@@ -51,7 +52,8 @@ async function make(ctx, spec) {
 /** A judging call: one look by the reviewing model, no loop of its own. */
 async function judge(ctx, spec) {
   const r = await meter(ctx, spec.step, spec.role, () => ctx.ask({
-    model: ctx.loop.models.review, system: spec.system, task: spec.task,
+    model: ctx.loop.models.review, system: spec.system,
+    task: `${EYE_QUESTION}\n\n${spec.task}`,
     files: spec.files ?? [], step: 'review' }));
   ctx.spent.usd += r.costUsd ?? 0;
   ctx.spent.calls += 1;

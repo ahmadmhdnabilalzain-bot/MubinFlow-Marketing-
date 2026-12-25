@@ -3,6 +3,7 @@
 // picked concept filled out as a maker would, and a review that
 // approves. They prove the wiring and the gates, not the writing.
 import { cardPickOf } from './card-pick.mjs';
+import { barFor } from './sector-bar.mjs';
 import { reviewOf } from './make-concept.mjs';
 import { figureScreens } from './concept-expand.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
@@ -15,6 +16,16 @@ const END = { reason: 'finished', turns: 1, costMicros: 0,
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
 
 const cite = (source) => ({ source, cited: `The ${source} was read.` });
+
+/** A scene line and every point of the order's bar, as a maker states
+ * them (5af). */
+function standInLines(order) {
+  return { depth: 'film', scenes: [{ subject: 'The product on its own screen',
+    source: 'the screens on file', camera: 'eases closer as the page '
+      + 'scrolls', visitor: 'reads each screen and books a demo' }],
+  barPoints: barFor(order).points.map((p) => ({ point: p.id,
+    how: 'The first screen states the offer and the action.' })) };
+}
 
 /** The fields the maker writes around the card, the fixes applied. */
 function written(order, c, suite) {
@@ -32,7 +43,7 @@ function written(order, c, suite) {
     type: { families: 'Inter Display; IBM Plex Sans Arabic',
       scale: 'Display 64 px, Arabic line height 1.4, body 18 px' },
     suite: { live: suite.live, coming: suite.coming ?? [],
-      how: `${live}, each with a Live mark and its action.` },
+      how: `${live}, each with its action.` },
     productAndWork: figureScreens(order).length > 0
       ? `The screens as filed (${screens}), ${none} among them.`
       : `The broker screens as filed; ${none} by name and action only, `
@@ -40,6 +51,7 @@ function written(order, c, suite) {
     pagePicture: { target: 'full landing page', prompt: 'A full landing '
       + `page: header, first screen (${hero}), products, footer.` },
     angle: 'The working software shown first.',
+    ...standInLines(order),
     elementFamily: 'buttons', elementMood: 'calm', corrections };
 }
 
@@ -75,7 +87,7 @@ export const standInReview = (id) => async (q) => ({ model: MODEL,
   text: q.system === FRESH_SYSTEM
     ? JSON.stringify({ [id]: { sector: 'software company',
       offer: 'a platform of systems' } })
-    : 'VERDICT: approved\nStand-in review.' });
+    : 'VERDICT: approved\nSCORE: 95/100\nStand-in review.' });
 
 /** `version`: the next one the store takes. */
 export const submission = (order, concept, brand, version) => () => ({

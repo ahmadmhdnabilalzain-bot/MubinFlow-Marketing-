@@ -68,8 +68,8 @@ and replace each with a measured figure as it arrives.
   with no capacity figure is not handed over.
 - r unknown: assume the full capacity could arrive in 5 days, so r =
   C / 5 a day. Start paid at a quarter of the planned daily spend, and
-  double it every 2 days only while the week's count is under half the
-  trigger.
+  raise it by at most 20 per cent, once in 7 days, only while the week's
+  count is under half the trigger.
 - L unknown: assume 2 days, the top of the usual range.
 - Default trigger = C - (C / 5 x 2) = 0.6 C. Worked: C is 48, so r is
   9.6 (call it 10), L is 2, trigger = 48 - 20 = 28.

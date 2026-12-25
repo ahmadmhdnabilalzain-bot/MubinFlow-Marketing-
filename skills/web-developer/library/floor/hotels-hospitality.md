@@ -26,7 +26,7 @@ median. Why every other candidate was dropped: the w-floor-c candidate record.
    language selector and a close mark.
 5. Proof: a loyalty programme, a numbers band or a press quote; a list of
    destinations.
-6. Media budget: first load under 30 MB (44 MB is a fault).
+6. Media: films load after first view; no page ceiling (5bb).
 
 Points covered by the list: 1 type, 2 colour, 3 layout, 4 navigation, 5 imagery,
 6 motion, 7 interaction, 8 clarity, 9 speed, 10 phone. Where a point is missing,

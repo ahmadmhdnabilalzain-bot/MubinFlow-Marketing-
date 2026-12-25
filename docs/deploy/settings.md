@@ -24,6 +24,10 @@ own (its value); the part that uses it is "not connected" without it.
 
 ## Optional
 
+- `MARKETING_DISK_CLEAN`: `on` removes old temporary files of the job folders.
+  Without it: the disk clean only reports what it would remove.
+- `ELEVENLABS_API_KEY`: the ElevenLabs key; turns the weekly voice check on.
+  Without it: the voice check is off.
 - `MARKETING_HOST_CONFIG`: the host's configuration file (absolute). Without
   it: give the file as the command's argument instead.
 - `MARKETING_APP_COMMAND`: command that runs the web app as a child. Without
@@ -53,8 +57,8 @@ own (its value); the part that uses it is "not connected" without it.
   the makers use each order's own.
 - `MARKETING_MOTION_MAKER`: the motion maker to join. Without it: motion is
   not offered.
-- `MARKETING_SOCIAL_MODEL`: model of the social content order. Without it:
-  social orders are not made.
+- `MARKETING_SOCIAL`: `on` runs the social content order. Without it: off.
+  It replaces `MARKETING_SOCIAL_MODEL`, which is no longer read.
 - `MARKETING_SOCIAL_DIR`: folder of the social pictures. Without it: social
   orders are not made.
 - `MARKETING_SEARCH_OUT`: folder of the search order's reports. Without it:
@@ -166,8 +170,13 @@ own (its value); the part that uses it is "not connected" without it.
   real sign-in.
 - `MARKETING_DEV_SIGNIN`: development sign-in, refused in production. Without
   it: off.
-- `MARKETING_CHAT_MODEL`: model of the intake chat. Without it: the default.
+- `MARKETING_CHAT`: `on` lets the agents hold the chats. Without it: off.
+  It replaces `MARKETING_CHAT_MODEL`, which is no longer read.
 - `MARKETING_CHAT_STANDIN`: stand-in chat (development). Without it: off.
+- `MARKETING_CHAT_STANDIN_SECONDS`: stand-in reply delay (development).
+  Without it: 0.
+- `MARKETING_CHAT_STANDIN_HANG`: stand-in hung turns (development). Without
+  it: 0.
 - `MARKETING_SCENE_STANDIN`: stand-in scene (development). Without it: off.
 - `MARKETING_ADS_FIXTURE`: recorded ads door, refused in production. Without
   it: off.
@@ -188,10 +197,6 @@ own (its value); the part that uses it is "not connected" without it.
   previews.
 - `MARKETING_MODEL_FOLDER`: folder of 3D models shown. Without it: none shown.
 - `MARKETING_TUNE_FOLDER`: folder of tuning pages. Without it: none shown.
-- `MARKETING_ASSISTED_SHOTS`: folder of assisted set-up shots. Without it: a
-  default.
-- `MARKETING_CHROMIUM`: Chromium of the assisted set-up. Without it:
-  Playwright's own.
 - `MARKETING_SITE_HOST_IP`: address of the site host. Without it: not named.
 - `MARKETING_SITE_HOST_CNAME`: name of the site host. Without it: not named.
 - `MARKETING_INVOICE_CONTACT`: contact printed on invoices. Without it: no

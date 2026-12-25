@@ -4,6 +4,9 @@
 // no WebAssembly is needed. The real HTML words stay in the page,
 // unseen under the canvas, for readers and search. A still (reduced
 // motion, data saver, no WebGL) keeps those words as they are.
+import {
+  ratio,
+} from "../../governor.mjs";
 import * as T from "three";
 import {
   mountMsdfText, planMsdf, prepareAtlasTexture, tableShaper,
@@ -40,7 +43,7 @@ export const msdfText: Adapter = async (host, p, env) => {
   const fit = () => {
     const b = host.getBoundingClientRect();
     const w = Math.max(1, b.width), h = Math.max(1, b.height);
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    r.setPixelRatio(ratio(2));
     r.setSize(w, h, false);
     const L = set.layout, size = p["size"];
     const top = size * 0.95, bottom = top - L.height;

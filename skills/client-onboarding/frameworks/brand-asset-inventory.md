@@ -32,8 +32,9 @@ Core items:
 - Logo: vector master required. Raster only: redraw takes 2 to 4
   working days at the designer's rate [judgment].
 - Photos: at least 2,000 pixels on the long side for web and 3,000
-  for print; under 1,200 pixels is unusable for ads [judgment]. A
-  new shoot needs 2 to 3 weeks to book and deliver [judgment].
+  for print; under 1,200 pixels is unusable for ads [judgment]. We
+  sell no shoots: ask for better originals, or make the scene around
+  the client's own product photograph.
 - Video: 1080 pixels or higher, vertical for social; captions 1 week.
 - Brand guide missing: 2 to 3 weeks via the creative director.
 - Arabic fonts: confirm a licence that covers web, app and print and
@@ -57,8 +58,9 @@ Core items:
   today.
 - Assets owned by a previous agency: ask the client to request
   hand-over in writing; record the date.
-- Stock imagery on a regulated claim (a doctor photo that is not the
-  doctor): flag as a risk.
+- Stock or free-library photograph: never used. Ask for the client's own,
+  or generate the picture. A doctor photo that is not the doctor is a risk
+  to flag.
 
 ## Failure modes
 

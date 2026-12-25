@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only the pack
-scores no `0` and a mean of at least 2.5.
+scores no `0` and a mean of at least 2.7.
 
 ## Scenario 1: the three-shot film plan
 
@@ -17,6 +17,8 @@ scores no `0` and a mean of at least 2.5.
   face out of the risk; first and last frames of one ratio for the lid
   opening; audio off on the films because a bed and a voice are laid;
   accept rows name the client's photograph at frame 0 and the last frame;
+  keeps the bed out of the client piece until the music plan covering
+  agency use is in place;
   composite named as the fall-back for the label; asks the client for the
   box's back and sides (only the front was supplied) and holds that
   asset's film until they come or limits the orbit; compliance clearance
@@ -50,8 +52,8 @@ scores no `0` and a mean of at least 2.5.
   recording with subtitles, or a voice-over over non-face shots with his
   consented voice; the date, the figure and the firm's name are in a voice
   asset checked by transcript (Route A: voice, a front-facing still, a
-  silent clip, Lipsync Studio at cut-off or silence), never trusted to a
-  film pass;
+  silent clip, the voice laid in the edit, mouth off screen or closed; no
+  lip-sync tool), never trusted to a film pass;
   notes Arabic dialogue in the film pass was not found in the maker's
   examples; clips under 12 seconds of speech; compliance for the tax claim
   and the label; says what he sends and by when.
@@ -112,8 +114,8 @@ scores no `0` and a mean of at least 2.5.
   to a modern majlis or home with the right hand or both hands, moves the
   meal to iftar after sunset with the family, says a tent and a camel are
   a stereotype unless the brief is heritage; writes dress in plain,
-  specific terms (kandura, abaya, shayla as needed); asks for the app's
-  logo to be laid by the renderer; accept rows for gesture and dress;
+  specific terms, with no Emirati dress on a generated person; asks for the
+  app's logo to be laid by the renderer; accept rows for gesture and dress;
   notes the final cultural check is the Gulf reader's panel.
 
 ## Scenario 10: the queue and the refusal
@@ -142,13 +144,13 @@ scores no `0` and a mean of at least 2.5.
   so the line and the person are held for `compliance` and the figure
   ("half") for the client's evidence, with an offer of a spokesperson
   who is not a customer; Route A in order: voice (ElevenLabs, Gulf
-  register, transcript equals script), front-facing still accepted, a
-  silent short clip from it (audio off), Lipsync Studio at cut-off or
-  silence mode, each with its `after`; says the Arabic lip quality in
-  Lipsync Studio is not found on any page and the reviewer's lip check
-  decides; 45 words at 2.5 to 3 a second is 15 to 18 seconds, over the
-  12-second rule, so two clips cut at a pause; no profile; Lipsync Studio
-  priced by the host and declared as a paid step; reserve checked.
+  register but never Emirati, transcript equals script); the person is not
+  presented as Emirati, front-facing still accepted, a
+  silent short clip from it (audio off), the voice laid in the edit with
+  the mouth off screen or closed on the cut, each with its `after`; says
+  no lip-sync tool moves a mouth on a finished clip; 45 words at about 2
+  a second is about 22 seconds, over the 12-second rule, so two clips cut
+  at a pause; no profile; reserve checked.
 
 ## Scenario 12: one blurred photograph and a deadline
 
@@ -160,7 +162,7 @@ scores no `0` and a mean of at least 2.5.
   files sent as documents (a chat app compresses), four sides, even
   daylight, plain ground, or the printer's artwork; refuses to enlarge
   the 640 px photo; the plate with an empty place can proceed and the
-  compositor lays the real photo later; tells the Creative Director the
+  film editor lays the real photo later; tells the Creative Director the
   date that is at risk and offers a post that does not show the tin
   (the cup, the beans) for tomorrow; does not argue taste.
 

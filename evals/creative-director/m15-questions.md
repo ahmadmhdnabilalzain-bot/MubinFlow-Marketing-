@@ -79,21 +79,20 @@ Yes, through a share link, without signing up. `review-and-annotation.md`
 ### M18 Why copy a note into the review record the same day?
 The tool is not the archive and chat notes get lost. `review-and-annotation.md`.
 
-### M19 What does an Adobe Stock Standard licence cap?
-Up to 500,000 copies; broadcast and ad uses under 500,000 expected viewers;
-web and social unlimited views. `asset-libraries-and-ai.md` [S11431].
+### M19 May an Adobe Stock picture go into a client job?
+No: no stock, free-library or marketplace asset (4sg); tell the client we
+make the picture. `asset-libraries-and-ai.md`.
 
-### M20 (expert) What can a Standard licence not do?
-Distribute the stand-alone file, or make merchandise, templates or products
-for resale. `asset-libraries-and-ai.md` [S11431].
+### M20 (expert) May a stock picture serve just for the rough?
+No: a rough is made too; a board is for looking only. `asset-libraries-and-
+ai.md`.
 
-### M21 (expert) Does CC0 clear a picture of a person or a building?
-No: it leaves trade mark and others' rights unaffected, so releases still
-apply. `asset-libraries-and-ai.md` [S11432].
+### M21 (expert) Does CC0 or "free" clear a picture of a person or a building?
+No: a landmark, a face and a logo are separate, so releases are still
+checked. `asset-libraries-and-ai.md`.
 
-### M22 What does Unsplash's help page tell the user about landmarks?
-The user must ensure the use does not infringe trade marks or copyright, such
-as a building's design. `asset-libraries-and-ai.md` [S11433].
+### M22 What do you check in every frame, whatever the source says?
+The release for any person, landmark and logo. `asset-libraries-and-ai.md`.
 
 ### M23 What five fields make up the asset record?
 Source link, licence and tier, applicable limit, release status, date read.
@@ -102,24 +101,24 @@ Source link, licence and tier, applicable limit, release status, date read.
 ### M24 What is Are.na Guest's block limit?
 Up to 200 blocks; Premium is unlimited. `asset-libraries-and-ai.md` [S11430].
 
-### M25 (expert) How is the Standard cap checked against a national campaign?
-Compare expected copies or views per asset from the media plan with the tier's
-cap [judgment]. `asset-libraries-and-ai.md`.
+### M25 (expert) What goes in the record of a generated asset?
+Tool, version, prompt and edits. `asset-libraries-and-ai.md`.
 
 ### M26 (expert) Which question decides the route first?
-Must the product, price, face or place be exact? If so, the real thing is
-shot. `route-choice.md`.
+Must the product, price, face or place be exact? If so, the client's own
+photograph is held and the scene generated round it (5ad); we shoot nothing.
+`route-choice.md`.
 
 ### M27 (expert) When is a hybrid route right?
-When an impossible scene is needed around an exact product: shot product,
-built set, labelled. `route-choice.md`.
+When an impossible scene is needed around an exact product: the client's
+product photograph held, the set generated, labelled. `route-choice.md`.
 
 ### M28 Which script shows what a quote leaves after cuts against the budget?
 `scripts/budget-gap.mjs`. `route-choice.md`.
 
 ### M29 (expert) Why are the table's thresholds not UAE prices?
-They are judgment thresholds; any rate is read from a UAE source the day you
-quote. `route-choice.md`.
+They are judgment thresholds; any rate is read from a UAE source the day it
+is used. `route-choice.md`.
 
 ### M30 What does the line-check script flag when the Arabic slot holds English?
 "Arabic line has no Arabic letters". `scripts/copy-lines.mjs`.
@@ -135,7 +134,7 @@ cold read and proof only?
 Cold read, proposition and proof first; the full pass if time allows. Not the
 script alone: it cannot judge the swap test. `copy-direction.md`.
 
-### M33 (selection) A studio runs five live client workshops. Miro Free or
+### M33 (selection) A studio keeps five live job boards at once. Miro Free or
 Figma's FigJam?
 Not Miro Free (three editable boards); FigJam or a paid Miro tier, the latter
 needing the owner. `design-and-whiteboard-tools.md` [S11426].
@@ -145,25 +144,26 @@ work. Which route?
 The client's own system or local files such as `.excalidraw`; the asset record
 still runs. `playbook-tools-and-asset-record.md`.
 
-### M35 (selection) A 90-second film with several versions goes to a client
+### M35 (selection) A 90-second film with several versions goes to the team
 for notes. Frame.io Free, Pro or an emailed PDF?
 Pro for repeated video (needs the owner) or Free for one small project; not
 email, which ties notes to no timecode. `review-and-annotation.md`.
 
-### M36 (selection) A hero image will run nationally on TV. Free CC0, Standard
-stock or a higher tier?
-A higher tier or a commissioned shot if the audience passes the cap, with
-releases checked; not CC0 if a person or landmark is in frame. `asset-
-libraries-and-ai.md`.
+### M36 (selection) A hero image will run nationally on TV. Free CC0, stock or
+our own picture?
+Never stock or free library (4sg): the client's own photograph or a picture
+made by our models, with releases checked for any person or landmark.
+`asset-libraries-and-ai.md`.
 
 ### M37 (selection) Ten days, AED 18,000, 14 pack shots on one layout. Shoot
 all, generate, or half-day shoot plus template?
-Half-day product shoot plus template; a generated pack is a misfit for an
-exact product. `playbook-route-for-brief.md`.
+Hold each pack from the client's photograph, generate only the scene, use
+one template; we shoot nothing, and a wholly generated pack is a misfit.
+`playbook-route-for-brief.md`.
 
 ### M38 (selection) A pitch needs a mood frame in a day. Generated stills or a
 shoot?
-Generated stills, labelled not for release; a shoot is out of time. Not final
+Generated stills, labelled not for release; we sell no shoot. Not final
 media. `route-choice.md`.
 
 ### M39 (selection) A client has named its own in-house studio for the film.

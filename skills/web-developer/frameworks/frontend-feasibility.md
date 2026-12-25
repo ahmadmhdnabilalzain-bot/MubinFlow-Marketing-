@@ -79,12 +79,13 @@ break is a reason to change the route, never to say no. Tools:
    element and tells the story alone. Motion and 3D arrive after it.
 2. **Route by brief.** A brand or sales site starts at the top: a
    lazy three.js scene, scroll choreography, a designed fallback
-   ([premium brand sites](premium-brand-sites.md)). Content-heavy,
-   form-heavy or very-low-budget work: CSS and View Transitions,
+   ([premium brand sites](premium-brand-sites.md)). Content-heavy or
+   form-heavy work: CSS and View Transitions,
    then a video loop, then Motion, then a scene. [judgment]
-3. **Weight budgets** (starting numbers, measured in the build):
-   hero under 1 MB (poster plus first paint assets); whole page under
-   3 MB on first load; 3D code, models and textures deferred until
+3. **Weight aims** (starting numbers, measured in the build): hero 1 MB
+   (poster plus first paint assets); first load 3 MB; size alone never fails a
+   build. 3D code, models and
+   textures deferred until
    after first paint and after the poster shows. A 3D page writes its
    own second budget in the build file; the 100 KB script line in
    [performance budget](performance-budget.md) holds for the page

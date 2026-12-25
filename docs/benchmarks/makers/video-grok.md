@@ -5,6 +5,10 @@ Read 2026-12-11 from xAI's developer docs (`docs.grok.com`, formerly
 generation page and the models and prices page (cached copies dated
 2026-12-09 and 2026-12-10). Nothing generated.
 
+Record only. Our films are made with Muse Video 2 or Happy Wan (not Prime),
+at 720p or 1080p, never 4K.
+Grok is not one of ours.
+
 ## Models
 
 | Model | Does | Price a second |

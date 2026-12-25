@@ -45,8 +45,8 @@ an unproven structure, because colour hides structural faults. [judgment]
    either, mark the labels UNVERIFIED for real visitors, since models
    share each other's biases. Under about 30 pages, skip the tree
    test and read labels against the task list. [judgment]
-4. **Set navigation rules.** Five to seven top-level items; the
-   primary action stays visible; labels are nouns the visitor uses;
+4. **Set navigation rules.** Three or four header links and one main
+   action, which stays visible; labels are nouns the visitor uses;
    Arabic labels are written, not translated, by the `arabic-editor`.
    Group destinations by task. Links go to places and buttons do
    things: a header action is styled and labelled as an action, not
@@ -79,7 +79,7 @@ an unproven structure, because colour hides structural faults. [judgment]
   put the offer, proof and primary action there. [S190]
 - Fewer form fields beat fewer steps: the average checkout was 5.1
   steps and 11.3 fields, and 17% of users had abandoned because of
-  complexity. [S191] Target 8 fields or fewer for a lead form
+  complexity. [S191] A first enquiry form has 3 to 5 fields
   [judgment]; remove any field nobody reads.
 - One primary action per screen; the same label for the same action
   everywhere.
@@ -99,7 +99,7 @@ an unproven structure, because colour hides structural faults. [judgment]
 
 ## Tools
 
-- Figma, FigJam: the client's or agency designer draws them; the agent
+- Figma, FigJam: the client's designer or graphic-designer draws them; the agent
   writes the sitemap as an indented list, flows as numbered steps with
   decision points, and wireframes as a block-by-block outline (block,
   heading, content, action, state) that the designer draws.

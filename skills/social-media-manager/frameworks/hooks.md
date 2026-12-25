@@ -140,3 +140,24 @@ information, not a diagnosis.
 - Choosing between two hooks: the one the case can pay off in the first
   15 seconds. Not the more shocking one: a hook the content cannot
   keep raises early drop-off.
+
+## Learn hooks from posts that beat their own account
+
+A large view count on a large account mostly shows the size of the
+account. Study a post only if it did far better than that account
+should be able to do (after the open project
+w-avw/instagram-viral-reels-research-claude-skill on GitHub, read
+24 December 2026). [judgment]
+
+1. Compare it with the account's median views for the same kind of
+   post, and with its follower count. One open project asks for five
+   times the followers and 700,000 views; those figures are
+   its own, not proven for the Emirates, so set the bars from the
+   field read and write them down. [judgment]
+2. Write the skeleton of each kept post: opening, reason to keep
+   watching, turn, ask. [judgment]
+3. Build the client's piece on the skeleton with the client's own
+   product, words and footage; never reuse another account's footage,
+   sound or lines.
+4. Fewer than three posts clear the bars: say so; lower no bar.
+   [judgment]

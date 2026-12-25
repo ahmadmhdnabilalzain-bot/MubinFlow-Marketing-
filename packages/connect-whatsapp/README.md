@@ -33,7 +33,7 @@ account/phone-number-management-api`.
    the count of values must match.
 5. **Hours and frequency (marketing only)**: `rules.hours` and
    `rules.weeklyCap` from the caller. Defaults: 09:00 to 18:00 Gulf time
-   and 2 a week, from the CRM specialist pack's working rule
+   and 2 a week, from the CRM and email pack's working rule
    ("promotional SMS and WhatsApp between 09:00 and 18:00 Gulf time";
    "no more than one or two a week per contact", both marked judgment).
    The UAE pack itself is silent on hours and frequency. Outside the

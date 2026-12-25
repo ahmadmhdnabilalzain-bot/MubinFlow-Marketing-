@@ -238,10 +238,10 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/domain-connect/tests/site-rule.test.ts",
+   "packages/domain-connect/tests/route.test.ts",
    "test: the connection route for each registrar"
   ],
-  "fix": "None needed"
+  "fix": "None needed; the access grant gave way to 4rz"
  },
  {
   "id": "4mc",
@@ -550,12 +550,8 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/domain-connect/tests/assisted-login.test.ts",
-   "packages/domain-connect/tests/assisted-run.test.ts",
-   "packages/domain-connect/tests/assisted-path.test.ts",
-   "packages/domain-connect/tests/assisted-mock.test.ts",
    "apps/web/tests/help-assisted.test.ts",
-   "lab/claude/w-assisted-connect/live-run.md"
+   "tools/no-client-password.test.mjs"
   ],
   "fix": "None needed"
  },
@@ -1953,7 +1949,8 @@
   "grade": "enforced",
   "evidence": [
    "tools/check-product-names.test.mjs: planted: Marketing not live",
-   "tools/live-mark.test.mjs: family file states Marketing live"
+   "tools/live-mark.test.mjs: family file states Marketing live",
+   "tools/readiness-mark.test.mjs: 5bk: a built page shows no mark"
   ],
   "why": "owner: Marketing shows Live and links to our client app"
  },
@@ -1979,7 +1976,7 @@
   "evidence": [
    "tools/logo-bans.test.mjs",
    "tools/logo-bans-b.test.mjs",
-   "tools/logo-bans-order.test.mjs"
+   "tools/logo-live-run.test.mjs"
   ],
   "why": "standard carried by every seat; order gate step runs the bans"
  },

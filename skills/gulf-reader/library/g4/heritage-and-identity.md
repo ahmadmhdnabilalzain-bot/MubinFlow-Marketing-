@@ -56,8 +56,8 @@ The Arabic names are the practice's own (`المجلس`, `القهوة العر�
 check each Arabic spelling in the attested-usage check before it runs
 [unverified].
 
-- The Al-Ayyala listing (2014) is a joint inscription [S6600]. Use the
-  listed names; a "tradition" that is not on a list needs a source
+- The Al-Ayyala listing (2014) is a joint inscription [S6600] [unverified].
+  Use the listed names; a "tradition" that is not on a list needs a source
   from the client.
 - Majlis: a sitting place for news, guests, condolences and weddings;
   open to all ages; women have their own majlis; children learn
@@ -172,7 +172,7 @@ imagery](values-and-imagery.md).
 - Full: any line that names an element, a rite or the founding.
 - Light: a general sense of "tradition" in a mood board.
 - Why not skip: a heritage slip is noticed by the reader before any
-  other, and is a level 1 or 2 finding.
+  other, and can be a level 1 or 2 finding.
 
 - Name-exactly fix: the thing is real and listed. Misfit: a vague
   "heritage" mood; use a specific item or drop it.
@@ -181,7 +181,7 @@ imagery](values-and-imagery.md).
 - Ask-the-client fix: a history claim has no source.
 - Why not "check with one Emirati colleague": one voice, no panel;
   use [panel and split
-  verdicts](../../playbooks/mark-findings-and-unsure.md) when the
+  verdicts](../l10/panel-and-split-verdicts.md) when the
   read is contested.
 
 Record the depth and the why-not. Quality check: each heritage item

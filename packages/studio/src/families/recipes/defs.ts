@@ -65,7 +65,7 @@ export const priceCount = recipe({
 
 export const offerBadge = recipe({
   id: 'recipe-offer-badge', base: badge,
-  purpose: 'Recipe O1: an offer in a burst that pops in 9 frames and '
+  purpose: 'Recipe O1: an offer in a circle that pops in 9 frames and '
     + 'then stays still, three per cent overshoot.',
   notFor: 'A badge without a real, dated offer behind it; two badges '
     + 'in one frame.',
@@ -75,7 +75,7 @@ export const offerBadge = recipe({
     p.text('caption', 'One small word under it.', { optional: true }),
     p.num('y', 'Centre down the safe zone, 0 to 1.',
       { def: 0.4, min: 0, max: 1 })],
-  map: (g) => ({ shape: 'burst', figure: g.figure, caption: g.caption,
+  map: (g) => ({ shape: 'circle', figure: g.figure, caption: g.caption,
     y: g.y, size: 360, rotation: -6, popFrames: 9, overshoot: 0.03,
     exitFrames: 6 }),
 });
@@ -88,7 +88,8 @@ export const listReveal = recipe({
     + 'chart.',
   example: { from: 0, to: 89, props: { items: [EN('5 bedrooms'),
     EN('Private pool'), EN('Ready to move in')] } },
-  props: [p.texts('items', 'The facts, one language each (1 to 4).'),
+  props: [p.texts('items', 'The facts, one language each (1 to 4).',
+    { max: 4 }),
     Y],
   map: (g) => ({ items: g.items, y: g.y, size: 88, stagger: 8,
     duration: 14, marker: 'rule', align: 'start', exitFrames: 6 }),
@@ -133,10 +134,13 @@ export const closeCard = recipe({
   example: { from: 0, to: 119, props: { mark: [EN('Oakfield')],
     action: [EN('Book your visit')], address: EN('oakfield.example'),
     terms: [EN('Terms apply.')] } },
-  props: [p.texts('mark', 'The wordmark; one entry or two.'),
-    p.texts('action', 'The action; one entry or two.'),
+  props: [p.texts('mark', 'The wordmark; one entry or two.',
+    { max: 2 }),
+    p.texts('action', 'The action; one entry or two.',
+    { max: 2 }),
     p.text('address', 'The address or number to act on.'),
-    p.texts('terms', 'The terms line; one entry or two.')],
+    p.texts('terms', 'The terms line; one entry or two.',
+    { max: 2 })],
   map: (g) => ({ mark: g.mark, action: g.action, address: g.address,
     terms: g.terms }),
 });

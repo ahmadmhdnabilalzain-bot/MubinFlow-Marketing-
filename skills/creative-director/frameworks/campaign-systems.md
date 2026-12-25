@@ -63,9 +63,10 @@ flexible there is no system, only a mood board. [judgment]
 4. **Retire by rule.** A variant leaves when it fatigues or fails its
    threshold, not when someone tires of it; the rule is written in the
    kit.
-5. **Language is a variant dimension, not a layer.** Arabic and English
-   versions are authored in parallel from the same pattern; the Arabic
-   layout is its own check, not a flipped English file
+5. **Language is a variant dimension, not a layer.** Pieces use the
+   languages the client chose for the order (5bf). Where those are both,
+   the Arabic and English versions are authored in parallel from the same
+   pattern; the Arabic layout is its own check, not a flipped English file
    ([UAE angle](../uae.md)).
 
 ## Naming and versions
@@ -197,18 +198,19 @@ and the strategist decide; no prize draw.
 
 **Dub or recast.** Method: if a mouth is on screen, recast; if only a
 voice, record native. Dubbing fails because lips, cadence and idiom do
-not move. Where a mouth is on screen, record per audience with local
-cast on the same set-up; where only a voice is heard, a native voice-
+not move. Where a mouth is on screen, make a version per audience on
+the same set-up; where only a voice is heard, a native voice-
 over per audience from copy written natively. Captions per audience.
-Shot once: the empty table, the pitcher, the light, the music bed.
-Shot per audience: every spoken scene.
+Made once: the empty table, the pitcher, the light, the music bed.
+Made per audience: every spoken scene.
 
 **Speech and casting matrix.** Method: one row per audience, with who
 reads it.
 
-- Emirati families: Emirati speech and cast, a Gulf-trained voice.
-- Arab residents: white-dialect Arabic, a mixed Arab cast, a creator
-  only after the licence check and with the paid-partnership label.
+- Emirati families: the client's own Emirati people and voices, or no
+  Emirati character; never a generated Emirati person or voice.
+- Arab residents: formal Arabic (a dialect only if the client asks), a
+  mixed Arab cast; no creators (we sell none).
 - English-speaking residents: English copy written natively, a mixed
   cast.
 Each Arabic version carries the Arabic gate record (4me). The Gulf
@@ -252,9 +254,9 @@ recitation request, and counsel's contest position.
 
 **Answers.** CMO "one film with subtitles": no, recast where mouths
 show; one shared system. Arab-resident team lead: an audience film
-inside the system; a creator only with the licence check and the
-label. CFO "80 per cent performance": the long-and-short evidence is
-evidence, not law ([long and short](long-and-short.md)); the split
+inside the system; we sell no creator work. CFO "80 per cent performance": the
+long-and-short evidence is evidence, not law ([long and
+short](long-and-short.md)); the split
 goes to the managing director. Counsel: no prize draw; a non-contest
 mechanic.
 

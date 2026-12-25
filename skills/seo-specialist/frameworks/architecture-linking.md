@@ -59,9 +59,9 @@ without the [migration playbook](../playbooks/migration-protection.md).
 - Add contextual links in body copy from relevant, already-linked pages
   to the target; a link inside content, near related text, beats a
   footer link [judgment].
-- Cap on navigation sprawl: if the header carries over about 100 links,
-  consider cutting; a page with hundreds of links dilutes each one
-  [judgment].
+- The header of a site we build holds three or four links (4jg); more
+  go in hub pages and the footer. A page with hundreds of links dilutes
+  each one [judgment].
 - Breadcrumbs on all pages below the home page, as HTML links, with
   BreadcrumbList markup ([structured data](structured-data.md)).
 - Related-items modules must be crawlable HTML in the rendered page.
@@ -80,8 +80,8 @@ the canonical you chose. [S14020][S17041]
 ## Choosing the structure
 
 - Brief: service firm with 10 to 30 pages. Flat: home, services,
-  locations, proof, contact; every page in the main menu or one click
-  below it. Why not deep silos: nothing to organise.
+  locations, proof, contact; three or four in the header, every page
+  within two clicks of home. Why not deep silos: nothing to organise.
 - Brief: shop with 500 or more products. Category hierarchy up to
   three levels, facets governed ([facets](duplicates-facets.md)),
   breadcrumbs on every page. Why not tag pages for everything: crawl
@@ -111,8 +111,9 @@ the canonical you chose. [S14020][S17041]
 
 Daleel Home Care has one AC servicing page and Abu Dhabi and Al Ain
 sub-pages found only in the footer. The crawl shows the AC page has 4
-inlinks and sits 3 clicks deep. Change: add "AC servicing" to the main
-menu, link it from 12 blog and FAQ pages in body copy, add a city
-switcher block on the service page. Target: the page receives at least
-20 contextual inlinks and is one click from the home page. Measure
-impressions on the cluster at 6 weeks, with the change logged.
+inlinks and sits 3 clicks deep. Change: make "AC servicing" one of the main
+menu's three or four links, link it from 12 blog and FAQ pages in body
+copy, add a city switcher block on the service page. Target: the page
+receives at least 20 contextual inlinks and is one click from the home
+page. Measure impressions on the cluster at 6 weeks, with the change
+logged.

@@ -33,3 +33,12 @@ describe("renewing a token", () => {
       .toMatchObject({ ok: false, code: "platform-error" });
   });
 });
+
+describe("a refusal of our own application", () => {
+  it.each([401, 400])("does not lapse the client's link (%i)",
+    async (status) => {
+      expect(await refreshing(() => json(status,
+        { error: "invalid_client" }))).toMatchObject({ ok: false,
+        code: "platform-error" });
+    });
+});

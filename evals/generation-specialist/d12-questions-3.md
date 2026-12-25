@@ -75,7 +75,8 @@ File: `playbooks/audit-first-attempt.md`.
 ### GD61 (core)
 How many Gulf Arabic words fill about 7 to 8 seconds?
 
-Expected answer: About 20, at 2.5 to 3 words a second [judgment]. File:
+Expected answer: About 15, at about 2 words a second, then time the take
+[judgment]. File:
 `playbooks/speech-to-camera.md`.
 
 ### GD62 (expert)

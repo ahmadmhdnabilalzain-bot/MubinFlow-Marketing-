@@ -11,12 +11,14 @@ import type {
   MarketingIntakeReviewer, MarketingIntakeReviewerInput,
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
+import { priced } from "./model-cost";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
 import {
   stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
 } from "./intake-stages";
+import { laterSteps, needsMethod, needsProps } from "./intake-needs-seat";
 import {
   POSITIONING_CHAT_RULES, positioningProp,
 } from "./positioning-seat";
@@ -25,10 +27,10 @@ import type {
   ModelSession, RunLimits, SessionRequest, SessionTool, ToolReply,
 } from "./types";
 
-/** What a pair of agents is given. */
+/** What the chat's agents are given. Each runs on its own agent's model,
+ * the one its file and org/runtime.json give it (5dh): none is passed. */
 export type IntakeAgentsConfig = { root: string; session: ModelSession;
-  /** The model both run on, e.g. `claude-sonnet-5-6`. */
-  model: string; limits: RunLimits };
+  limits: RunLimits };
 
 /** What the runs cost and which pack files were read, as they go. */
 export type IntakeAgentStats = { calls: number; costMicros: number;
@@ -84,6 +86,11 @@ const Turn = z.object({
   deliverables: z.array(z.string()).optional(),
   ready: z.boolean().optional(),
   positioning: z.unknown().optional(),
+  needs: z.unknown().optional(),
+  materials: z.array(z.object({ need: z.string(), name: z.string(),
+    address: z.string().optional(), permission: z.string().optional() }))
+    .optional(),
+  secretSeen: z.boolean().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
   gaps: z.array(z.string()), later: z.array(z.string()).optional() });
@@ -116,7 +123,8 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "page or research." },
     noLogo: { type: "boolean", description: "True when the client has "
       + "said, in the chat, that it has no logo." },
-    ready: { type: "boolean" }, positioning: positioningProp } } });
+    ready: { type: "boolean" }, positioning: positioningProp,
+    ...needsProps } } });
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
@@ -151,11 +159,13 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   try {
     const end = await cfg.session.run({
       system: `${buildSystemPrompt(agent)}\n${rules}`, first,
-      model: cfg.model, tools: [...READ, ...(extra?.tools ?? []), tool],
+      model: agent.model, tools: [...READ, ...(extra?.tools ?? []), tool],
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
       native: extra?.native ?? [],
-      limits: cfg.limits, signal: ctl.signal,
+      limits: { ...cfg.limits,
+        maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
+      signal: ctl.signal,
       emit: extra?.emit ?? (() => {}),
       dispatch: async (name, input): Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
@@ -233,6 +243,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,
       research: i.research, positioning: i.positioning,
+      laterSteps: laterSteps(cfg.root, s.service),
+      needs: s.needs, materials: s.materials,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
         name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
@@ -243,7 +255,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       + "and begin." : "Take your next turn."].join("\n\n");
     const r = await one(cfg, stats, "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
-        i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}`,
+        i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
+        needsMethod(cfg.root)}`,
       replyTool(s), Turn, first);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
@@ -255,6 +268,8 @@ export function runnerIntakeReviewer(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats = newStats()): MarketingIntakeReviewer {
   return async (i: MarketingIntakeReviewerInput) => {
     const first = ["The draft brief to judge:", dataOf("brief", i),
+      "The later steps of this order, and what each reads:",
+      dataOf("laterSteps", laterSteps(cfg.root, i.service)),
       "Say whether it is enough."].join("\n\n");
     const r = await one(cfg, stats, "account-manager",
       stagedReviewRules(i.service), VERDICT, Verdict, first);

@@ -111,7 +111,8 @@ how do you make it constant?
 
 Expected answer: A variable-frame-rate file (ten frames removed, gap in
 timestamps). Convert with `fps=25` and `-fps_mode cfr`, which fills the gap by
-repeating frames; trim real dropouts first.
+repeating frames: keep that for a held or paused screen; moving footage is
+interpolated or refused. Trim real dropouts first.
 File: `timestamps-and-variable-frame-rate.md`
 
 ### Q13

@@ -2,6 +2,9 @@
 
 ## When to use it
 
+**Advice only: shoots, talent and creators are not a service we sell.**
+Use this to advise a client who books them.
+
 Use it when a job needs a person or a company outside the agency's own
 makers: a director or DOP, a motion or 3D studio, a photographer, an
 illustrator, a type designer, a voice actor, on-camera talent, a
@@ -13,10 +16,8 @@ that first ([production budgets](production-budgets.md)).
 - You own: the creative brief to the vendor, the shortlist on craft,
   the creative review of every stage, the credit and the usage terms
   you ask for.
-- The managing director owns: hiring staff, engaging a freelancer for
-  over 90 days, and spend limits (resources and capacity, senior
-  team). The operations manager owns short freelance engagements
-  inside the monthly cap. Ask them; do not decide them.
+- The agency hires no staff. Hiring and freelance engagements in this
+  page are advice to a client, who decides them.
 - The account manager owns the client's budget conversation and the
   purchase order. The [compliance](../../compliance/SKILL.md) pack owns permits,
   licences and consent (see its advertiser-and-creator-permits file;
@@ -29,12 +30,11 @@ that first ([production budgets](production-budgets.md)).
 You never post a job or interview. When someone asks for a permanent
 maker, reply with the route and your craft view:
 
-- The managing director decides. Their rule: hire when the role is
+- The client decides. A rule to offer them: hire when the role is
   needed above 60 per cent of a full week for six months or more,
-  otherwise a freelancer (`skills/managing-director/` resources and
-  capacity). Say it is theirs to apply; do not apply it for them.
-- Meanwhile offer a short freelancer trial inside the operations
-  manager's monthly cap, so the work is not stuck.
+  otherwise a freelancer. Say it is theirs to apply.
+- Meanwhile suggest the client tries a freelancer on a short paid
+  trial, so their work is not stuck.
 - Craft screen for a senior motion designer: a reel of the last 12
   months; the credit line for each piece (what they did, not the
   studio); Arabic motion work shown (joins, direction, reading
@@ -70,7 +70,7 @@ maker, reply with the route and your craft view:
 4. Test with a paid, small, scoped trial when the job is over about
    AED 15,000 or the vendor is new to you. Pay the trial. Unpaid spec
    work is refused. [judgment]
-5. Call one reference who is not on the vendor's list.
+5. The client calls one reference who is not on the vendor's list.
 6. Decide on craft fit, reliability, then price. A cheap quote is not
    a reason to pick; it is a reason to ask what is missing.
 
@@ -125,9 +125,9 @@ Send the `creative-brief` plus a vendor sheet:
 
 ## Manage the work through the stages
 
-1. **Kick-off.** Read the brief aloud to the vendor (or send a short
-   video from a person), including the proposition. Done when the
-   vendor restates the idea and the audience correctly.
+1. **Kick-off.** Send the brief in writing, the proposition first,
+   and ask the vendor to restate it. Done when the vendor restates the
+   idea and the audience correctly.
 2. **Concept gate.** Judge fit to the idea, not polish.
 3. **Rough gate.** Judge on the actual cut or layout, not a description
    ([signoff review](../checklists/signoff-review.md)).
@@ -182,9 +182,9 @@ under 3 on reliability does not get a gate-critical job. [judgment]
 
 Need: a 45-second film, Arabic and English, two patients as talent
 (real patients, consent), clinic premises. Candidates: two production
-companies and one DOP-led freelancer. The CD asks for three reels with
-credit lines, runs a paid half-day test on the clinic's corridor
-(AED 3,000 set against the final fee), and calls one referee. The
+companies and one DOP-led freelancer. The CD advises the client to ask
+for three reels with credit lines, pay for a half-day test on the
+clinic's corridor (AED 3,000 against the fee), and call one referee. The
 winner has no healthcare reel, so the CD adds a stage gate for Dr
 Reem's claim review and the regulator's approval before the fine
 cut; payment 30/40/30; usage: organic and paid, UAE, 12 months, end

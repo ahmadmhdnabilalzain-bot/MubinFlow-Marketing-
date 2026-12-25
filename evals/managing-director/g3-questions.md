@@ -85,8 +85,8 @@ pack's response?
 Expected answer: A court can reduce an excessive agreed sum and a creditor can
 claim more on proof of fraud or gross fault; a term barring adjustment is void
 (Article 340) [S5801]. The agency declines penalties and credits and offers
-dated milestones and re-performance in 5 working days; if forced, a written
-genuine estimate capped at 5% of the fee.
+dated milestones and re-performance in 5 working days; it accepts no
+liquidated sum, and does not bid if one is required.
 File: `frameworks/liability-and-insurance.md`
 
 ### Q9
@@ -135,8 +135,9 @@ File: `frameworks/data-and-confidentiality.md`
 Level: basic
 How does the agency treat a client's request for exclusivity?
 
-Expected answer: Never free: priced from the forgone gross profit, limited to
-a named list, one sector in one emirate, for the SOW term; a blanket 'no
+Expected answer: Never free: the forgone gross profit goes to the owner,
+who sets any price; limited to a named list, one sector in one emirate, for the
+SOW term; a blanket 'no
 competing campaigns' clause is declined and replaced by a conflicts clause.
 File: `frameworks/data-and-confidentiality.md`
 
@@ -185,8 +186,8 @@ What is the value ratio and the decision band?
 
 Expected answer: Incremental gross profit over the term divided by the package
 price (the owner's fixed price), media excluded. At or above 3 at the low end:
-proceed. Between 1 and 3: smaller scope or longer window. Below 1: paid
-diagnostic. File: `frameworks/value-pricing-and-rises.md`
+proceed. Between 1 and 3: smaller scope or longer window. Below 1: say so and
+propose a smaller order. File: `frameworks/value-pricing-and-rises.md`
 
 ### Q19
 Level: expert
@@ -194,7 +195,7 @@ A provider raises a rate 12% on a line that is 10% of a sheet. What is the
 price rise and what notice is given?
 
 Expected answer: Sheet rises 1.2%, the price does not move (the owner's); only
-the margin falls; new the owner's fixed price; 60 days' notice before renewal
+the margin falls; any new price is the owner's; 60 days' notice before renewal
 with two alternatives; no mid-term rise.
 File: `frameworks/value-pricing-and-rises.md`
 
@@ -243,9 +244,9 @@ Level: selection
 A client owes AED 33,000 on an unpaid new order, 40 days late, with a
 signed approval email. Which route?
 
-Expected answer: Chase ladder to day 21 demand with five days, then payment
-order on the written right. Not DIFC arbitration (cost outweighs the sum), not
-a travel ban (heavy for a client in the same market).
+Expected answer: None: work starts only after payment in full, so nothing
+is owed and nothing is chased; the order stays unstarted. Not DIFC
+arbitration, a payment order or a travel ban.
 File: `frameworks/collections-and-disputes.md`
 
 ### Q25
@@ -254,9 +255,9 @@ A buyer demands three free campaign routes in a tender. Which response and why
 not the others?
 
 Expected answer: Decline free creative with the reason, answer the compliance
-items and offer a paid two-to-four-week diagnostic credited against a first
-retainer. Not a free pitch (policy), not a paid pitch if the buyer will not
-pay for anything.
+items and offer a smaller first order, paid first (no paid diagnostic is
+sold). Not a free pitch (policy), not a paid pitch if the buyer will not pay
+for anything.
 File: `frameworks/procurement-and-spec-work.md`
 
 ### Q26

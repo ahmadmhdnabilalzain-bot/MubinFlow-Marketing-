@@ -24,9 +24,9 @@ hours plan from the proposal, time-tracking data, pipeline forecast.
 4. **Test economics.** The move pays back within six months at current
    margin, or the work is declined. Done when cost per month and
    expected extra fees are shown.
-5. **Decide and set limits.** You decide hires and any freelancer
-   engagement over 90 days; the Operations Manager decides short
-   freelancers within the monthly cap ([decision rights](
+5. **Decide and set limits.** You decide freelancer engagements over 90
+   days and the Operations Manager short ones, inside order budgets; a
+   hire or other new paid spend needs the owner ([decision rights](
    ../frameworks/decision-rights.md)).
 6. **Gate new work.** A proposal is accepted only if the load after
    signing stays under 85% for each role. Done when the Operations

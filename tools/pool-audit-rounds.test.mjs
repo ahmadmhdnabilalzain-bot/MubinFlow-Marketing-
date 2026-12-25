@@ -39,6 +39,12 @@ test("planted: one playbook says one round, another two: fails", () => {
   assert.match(items[0], /creator\.md:1: 1 revision round, but .*programme/);
 });
 
+test("one round on a social piece is right, on a website it is not", () => {
+  const of = (t) => roundCounts(t).map((c) => c.n);
+  assert.deepEqual(of("each social post: one round of changes"), []);
+  assert.deepEqual(of("a website has one round of changes"), [1]);
+});
+
 test("the ledger's count is the reference", () => {
   const ctx = planted({
     "LEDGER.md": "- 4qr: every order includes two revision rounds.\n",

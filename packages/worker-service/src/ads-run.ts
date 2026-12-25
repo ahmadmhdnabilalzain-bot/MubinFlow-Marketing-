@@ -18,11 +18,16 @@ import type { Words } from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { pauseKind } from "./ads-forecast";
 import type { JobEnv, JobRan } from "./jobs";
+import {
+  countsLive, settle, settleOrder, syncLaunched, want,
+} from "./ads-switch";
 
 export const RUN = "ads-run";
 /** Platforms that cannot hold a total themselves; we stop them early.
  * Google's daily budgets can overspend about twice a day, so the run
- * watches its spend against the approved total itself. */
+ * watches its spend against the approved total itself. A campaign its
+ * writer made with a daily budget only (`dailyOnly`) is stopped early
+ * too: a day may spend above it (Meta up to 25%). */
 export const NO_TOTAL: readonly AdsPlatform[] = ["pinterest", "google"];
 /** The spend is read at most this often within one Gulf day. */
 export const READ_EVERY_HOURS = 6;
@@ -125,13 +130,19 @@ function reason(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan): Why | null {
   if (c.today > addDays(first, pp.days - 1)) return "days";
   // One more day may spend as much as the biggest day so far.
   const day = Math.max(pp.dailyAed, ...Object.values(c.rs.days[x] ?? {}));
-  if (NO_TOTAL.includes(x) && pp.totalAed - spent < day) return "next-day";
+  const early = NO_TOTAL.includes(x) || c.s.built[x]!.dailyOnly === true;
+  if (early && pp.totalAed - spent < day) return "next-day";
   return costWhy(c, x) ? "cost" : null;
 }
 
 async function stop(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan,
   why: Why): Promise<void> {
-  await c.p.run.pause(c.client, c.order, x, c.s.built[x]!.campaignId);
+  const id = c.s.built[x]!.campaignId;
+  await want(c.e, c.client, c.order, id, (s) => {
+    s.holds[why] ??= c.at; });
+  const s = await settle(c.e, c.p, c.client, c.order, id, c.at);
+  // said to the client and the team by the switch; tried again
+  if (!s || countsLive(s)) throw new Error(`${x}: not paused`);
   const spentAed = spentOn(c.rs, x);
   // Recorded once the client is told: a failed message leaves the
   // pause to be made again (it is idempotent) and the message retried.
@@ -198,9 +209,13 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   at: string, force: boolean): Promise<JobRan | null> {
   const key = `${client}/${order}`, job = `ads-run:${order}`;
   const rec = await e.records.get<AdsOrderRecord>(ORDERS, key);
-  if (!rec || rec.closed || (await p.order.config(client, order)).closed) {
-    return null;
-  }
+  if (!rec) return null;
+  const shut = rec.closed === true
+    || (await p.order.config(client, order)).closed === true;
+  // a closed order is the close job's to set right
+  if (shut) return null;
+  // every run sets each campaign beside what the platform says of it
+  await settleOrder(e, p, client, order, at);
   const s = await e.records.get<AdsState>(COLL, key);
   // A half-started order is watched too: what did start spends.
   if (!s || !s.plan || !s.money) return null;
@@ -214,6 +229,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     && Date.parse(at) - Date.parse(rs.readAt) < READ_EVERY_HOURS * HOUR) {
     return null;
   }
+  await syncLaunched(e, client, order, s);
   const c: Ctx = { e, p, client, order, at, today, s, plan: s.plan, rs,
     cap: Math.min(s.plan.totalAed, s.money.totalAed) };
   if (live(c).length === 0) return { job, slot: today, state: "done" };

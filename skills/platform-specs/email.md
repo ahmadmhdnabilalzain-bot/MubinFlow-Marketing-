@@ -1,5 +1,7 @@
 # Email: widths, weights, client quirks, dark mode
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14
 
 ## Re-read 2026-12-14 [S14485]
@@ -56,7 +58,7 @@ no change.
   `overflow`; animated GIFs show only the first frame [S51].
 - Later desktop versions are believed to keep the Word engine
   [unverified]; test them.
-- Therefore: table layout, width set in attributes, a first-frame GIF
+- Therefore: table layout, width set in attributes, a still first picture
   that carries the message, bulletproof buttons with padding on the
   cell [S51][judgment].
 
@@ -91,13 +93,13 @@ no change.
 ## Advanced methods
 1. **Weight budget.** Build the template at under 60 KB of HTML before
    content; each section of copy and each tracked link costs more.
-2. **Test matrix.** Test in Gmail web, Gmail iOS, Gmail Android, Apple
-   Mail dark mode, Outlook desktop and Outlook.com for every new
-   template; screenshot and keep the set.
+2. **Test matrix.** The client tests in Gmail web, Gmail iOS, Gmail Android,
+   Apple Mail dark mode, Outlook desktop and Outlook.com for every new template
+   and keeps the screenshots.
 3. **Dark-mode logo pair.** Supply a light and a dark logo through
    transparent PNG with a halo, or a solid tile that survives inversion.
-4. **RTL test.** Send a test in Arabic, check bullet and button order,
-   and confirm numerals and punctuation sit on the correct side.
+4. **RTL test.** For Arabic, the client sends a test and checks bullet and
+   button order, and confirms numerals and punctuation sit on the correct side.
 
 ## Choosing
 - Newsletter with images: 600 px, table layout, live text buttons.

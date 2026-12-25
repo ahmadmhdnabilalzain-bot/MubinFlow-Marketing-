@@ -99,12 +99,12 @@ a split at all; fix measurement first.
 
 ## Worked mini-example: Tharwa Advisory
 
-AED 12,000 a month. Leads 8 a month, referral-led. Plan: 55% to reach
-and trust (LinkedIn thought leadership, email to the 1,900-contact
-CRM, events), 35% to capture (search on "VAT filing" and "corporate tax
-registration" terms), 10% to tests. The skew toward reach follows the
-B2B finding and the sales cycle of 30 to 60 days; it is a judgment
-because the sample behind it is small [S31].
+AED 12,000 a month. Leads 8 a month, referral-led. Plan: 55% to reach and trust
+(LinkedIn thought leadership, the client's own email to its 1,900 contacts,
+events), 35% to capture (search on "VAT filing" and "corporate tax registration"
+terms), 10% to tests. The skew toward reach follows the B2B finding and the
+sales cycle of 30 to 60 days; it is a judgment because the sample behind it is
+small [S31].
 
 ## Tracking how the brand is perceived [judgment]
 

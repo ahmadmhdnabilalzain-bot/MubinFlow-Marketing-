@@ -2,6 +2,9 @@
 // or end of a scroll chapter; a chapter is a slice of the page's scroll
 // distance. Also here: the rate gate and the plan that ducks the
 // ambient bed under a cue. The rules are plain functions of numbers.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 export interface Chapter { id: string; from: number; to: number }
 export type Binding =
   | { cue: string; on: "hover" | "click"; selector: string }
@@ -111,11 +114,11 @@ export function bindChapters(win: Window, chapters: Chapter[],
   let queued = 0;
   const run = (): void => { queued = 0; tracker.update(scrollShare(win)); };
   const onScroll = (): void => {
-    if (!queued) queued = win.requestAnimationFrame(run);
+    if (!queued) queued = nextFrame(run, win);
   };
   win.addEventListener("scroll", onScroll, { passive: true });
   return () => {
     win.removeEventListener("scroll", onScroll);
-    if (queued) win.cancelAnimationFrame(queued);
+    if (queued) stopFrame(queued);
   };
 }

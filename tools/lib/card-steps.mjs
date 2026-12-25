@@ -7,8 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
+import { MEND } from './card-meaning.mjs';
+import { jsonOf } from './gen-loop-record.mjs';
+import { isRuleSystem } from './rule-reader.mjs';
 import { parseCards } from './concept-cards.mjs';
-import { parseScores, rankSystem } from './concept-select.mjs';
+import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
 import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
 import { afreshAsk, askedAfresh } from './card-held.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
@@ -33,9 +36,15 @@ export const isCardStep = (order, step) => onCardPath(order)
 /** True when the step can read the answer to `q`. */
 function readable(q, text) {
   try {
+    if (isRuleSystem(q.system)) {
+      const got = jsonOf(text, 'the rule read');
+      return Boolean(got.findings ?? got.drafts);
+    }
+    if (MEND.test(q.task)) return Boolean(jsonOf(text, 'the card').card);
     if (q.system === FRESH_SYSTEM) return Boolean(freshAnswers(text));
     if (q.system === rankSystem) {
-      return Object.keys(parseScores(text)).length > 0;
+      const n = Object.keys(parseScores(text)).length;
+      return n > 0 && Boolean(samePairs(text, n));
     }
     return Boolean(parseCards(text));
   } catch { return false; }

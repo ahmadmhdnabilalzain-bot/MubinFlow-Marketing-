@@ -8,14 +8,13 @@ import { MarketingMakeKey } from "./marketing-tools-make";
 import { MarketingPieceKey } from "./marketing-tools-media";
 import { boundedText } from "./marketing-bounds";
 
-/** The roles that may call each act. A pass is its own agent's. */
+/** The roles that may call each act. Every pass is the film editor's. */
 export const MARKETING_FINISH_CALLERS = {
-  conform: ["film-editor"], grade: ["colourist"],
-  mix: ["sound-designer"], composite: ["compositor"],
+  conform: ["film-editor"], grade: ["film-editor"],
+  mix: ["film-editor"], composite: ["film-editor"],
   export: ["film-editor"],
   "export-picture": ["graphic-designer", "generation-specialist"],
-  wait: ["film-editor", "colourist", "sound-designer", "compositor",
-    "graphic-designer", "generation-specialist"],
+  wait: ["film-editor", "graphic-designer", "generation-specialist"],
 } as const;
 
 /** The pass (a document of the roster) each act belongs to. */
@@ -42,6 +41,8 @@ export const MarketingFilmFinishInput = z.strictObject({
   key: MarketingMakeKey.optional(),
   timeline: Ref.optional(),
   profile: boundedText(1, 80, "id").optional(),
+  /** `export`: the film's frame-rate class (rule 5ai); none is refused. */
+  rateClass: z.enum(["animation", "cinematic", "film"]).optional(),
   /** `export-picture`: the placements (delivery profiles) to write. */
   // bound: guard: files one export call renders
   profiles: z.array(boundedText(1, 80, "id")).min(1).max(8).optional(),
@@ -54,7 +55,8 @@ export const MarketingFilmFinishInput = z.strictObject({
     ctx.addIssue({ code: "custom", path: [path], message });
   if (v.act === "wait") {
     if (!v.job) bad("job", "name the job to wait for");
-    for (const k of ["key", "timeline", "profile", "profiles", "draft",
+    for (const k of ["key", "timeline", "profile", "rateClass", "profiles",
+      "draft",
       "times"] as const) if (v[k] !== undefined) bad(k, "only an act has this");
     return;
   }

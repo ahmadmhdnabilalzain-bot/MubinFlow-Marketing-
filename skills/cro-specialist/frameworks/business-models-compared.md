@@ -44,11 +44,11 @@ metrics and test cadence.
 
 ## Traffic reality check (UAE)
 
-Most UAE SMBs have a few thousand visitors a month. With a 3% baseline
-you need about 13,900 visitors per arm to detect a 20% relative lift
-(see [test statistics](test-statistics.md)), so a 3,000-visitor site
-cannot test small changes at all. Plan for research-led changes and
-before-and-after monitoring.
+Expect a few thousand visitors a month from a UAE SMB [judgment]. With a
+3% baseline you need about 13,900 visitors per arm to detect a 20%
+relative lift (see [test statistics](test-statistics.md)), so a
+3,000-visitor site cannot test small changes at all. Plan for
+research-led changes and before-and-after monitoring.
 
 ## Failure modes
 

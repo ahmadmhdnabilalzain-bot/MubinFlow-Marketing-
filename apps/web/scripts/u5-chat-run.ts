@@ -26,9 +26,9 @@ const say = (s: string) => console.log(s);
 const CAP_USD = 0.2;
 
 // The production wiring, as it is: the chat's agent is made by the
-// host from MARKETING_CHAT_MODEL (chat-people.ts), runs through the
+// host from MARKETING_CHAT (chat-people.ts), runs through the
 // knowledge door (4sk), and the call is metered under the job's folder.
-process.env["MARKETING_CHAT_MODEL"] = "claude-sonnet-5-6";
+process.env["MARKETING_CHAT"] = "on";
 const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "u5-jobs-"));
 process.env["MF_JOBS_ROOT"] = jobsRoot;
 

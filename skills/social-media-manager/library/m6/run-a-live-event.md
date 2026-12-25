@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+**Advice only: not a service we sell.** Live streaming and event
+coverage are the client's.
+
 ## Trigger
 
 A client asks for a live or event coverage. Uses the

@@ -8,11 +8,16 @@ import path from "node:path";
 // @ts-expect-error plain module of the flow's tools
 import { withInkAndGround } from "../../tools/lib/brand-pair.mjs";
 // @ts-expect-error plain module of the flow's tools
+import { SCREEN_IDS } from "../../tools/lib/card-preview.mjs";
+// @ts-expect-error plain module of the flow's tools
 import { standInDeps } from "../../tools/lib/card-steps-testkit.mjs";
 
 type Seams = { models: unknown; readerModel: unknown; brandDir: string;
   ask(q: unknown): Promise<unknown>; image(a: unknown): Promise<unknown>;
   expand(a: unknown): Promise<unknown> };
+
+const OUR_SCREENS = new RegExp((SCREEN_IDS as string[])
+  .map((id) => id.replace(/-/g, " ")).join("|"), "gi");
 
 /** The stand-ins made from the order file, once it exists. */
 export function cardSeams(order: () => string) {
@@ -25,7 +30,11 @@ export function cardSeams(order: () => string) {
     const r = await deps().ask(q) as { text: string };
     return { ...r, text: r.text.replaceAll("{product:1}", "our cakes")
       .replaceAll("{product:2}", "celebration cakes")
-      .replace(/\{status:\d\}/g, "made to order") };
+      .replace(/\{status:\d\}/g, "made to order")
+      // and the screens they name are the client's one photo, as a
+      // writer told what is on file would write it
+      .replace(OUR_SCREENS, "product shot")
+      .replace(/"firstScreen"\s*:\s*"/g, "$&The product shot. ") };
   };
   return { get models() { return probe().models; },
     get readerModel() { return probe().readerModel; },

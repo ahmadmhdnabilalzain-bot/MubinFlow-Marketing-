@@ -13,11 +13,13 @@ synthesis from "Synthesis"; choice from "Choosing".
 
 ## Interviews
 
+Interviews are the client's own to run (we hold no calls and contact
+nobody): give them the guide and use the notes they send.
+
 1. Ask the client for five to eight recent customers, with their
    consent; sprint practice also recruits customers who fit the target
    profile and interviews them against a written guide [S9308]. The
-   agent never contacts a customer without the client asking first,
-   and records only with agreement.
+   agent never contacts a customer.
 2. 20 to 25 minutes, six questions: what happened before you looked
    for us, what else did you consider, what nearly stopped you,
    what made you choose, what was the first month like, what would

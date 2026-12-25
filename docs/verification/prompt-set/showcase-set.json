@@ -1,0 +1,21 @@
+{"job":"INT-showcase-art","maker":"google/nano-banana-3",
+"brand":["Loomwood Interiors, a made-up furniture maker in Dubai:",
+"solid walnut and oak, limewash walls, sand and stone colours, warm low",
+"sun. Real photographs as a commercial photographer would shoot them:",
+"true grain, joints that hold, real light, slight imperfection.",
+"No lettering, logos or watermark anywhere. No identifiable face."],
+"services":["social"],
+"out":"/tmp/showcase-set",
+"jobs":[
+{"id":"room","brief":["16:9. A living and dining room furnished by the",
+"maker: walnut table and chairs on the right two thirds, a calm empty",
+"limewash wall on the left third where a headline will be set later."]},
+{"id":"joint","brief":["4:5. Close detail of making: hands fitting a",
+"hand-cut walnut joint on a workbench, shavings, window light."]},
+{"id":"maker","brief":["9:16. A person seen from behind, in a work apron,",
+"oiling the back of a finished oak chair in the workshop, morning."]},
+{"id":"chair","brief":["4:5. The product alone: one boucle lounge chair",
+"with a walnut frame against a plain limewash wall, soft floor shadow."]},
+{"id":"ground","brief":["4:5. A plain surface for a graphic post: freshly",
+"oiled walnut boards seen straight on, the upper half even and calm."]}
+]}

@@ -2,16 +2,20 @@
 // (LEDGER 4rw, 4st): the site the client gave in the chat becomes the
 // order the clock then takes step by step. No person is asked.
 import {
-  fileRecords, memoryRecords, recordSearchStep, startSearchOrder,
+  arabicAloneReady, fileRecords, memoryRecords, recordSearchStep,
+  startSearchOrder,
   type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import { marketingChatKey } from "@payroll/contract";
+import { languagesAsked }
+  from "../../../../tools/lib/social-languages.mjs";
 import type { ChatPorts } from "./chat-run";
 
 export type SearchStart =
   | { started: true; order: string; site: string }
   | { started: false; why: "other-service" | "not-handed-over"
-    | "no-site" | "no-chat" };
+    | "no-site" | "no-chat" | "no-language"
+    | "arabic-not-ready" };
 
 /** The address the client said, made whole; null when none was given. */
 export function siteOf(said: string | undefined): string | null {
@@ -39,7 +43,14 @@ export async function startSearchFromChat(ports: ChatPorts,
   }
   const site = siteOf(s.floor["site"]?.value);
   if (!site) return { started: false, why: "no-site" };
-  const o = await startSearchOrder(records, client, s.order, site, false);
+  // the client's answer rules the order; none means none starts (5bf)
+  const languages = languagesAsked(s.floor["language"]?.value);
+  if (!languages) return { started: false, why: "no-language" };
+  if (!languages.includes("en") && !arabicAloneReady()) {
+    return { started: false, why: "arabic-not-ready" };
+  }
+  const o = await startSearchOrder(records, client, s.order, site, false,
+    undefined, languages);
   await recordSearchStep(records, client, o.id, "brief");
   // a signed hand-over is the client's own confirmation of the read-back
   await recordSearchStep(records, client, o.id, "readback",

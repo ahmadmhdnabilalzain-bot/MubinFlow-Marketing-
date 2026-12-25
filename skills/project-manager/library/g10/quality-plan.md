@@ -21,7 +21,7 @@ read the faults found.
    "Static post done = copy approved, image approved, Arabic reviewed,
    alt text added, scheduled, tracking tag set."
 3. Who checks what: the maker checks its own work against the list; a
-   second agent or person checks the gate; the quality reviewer samples
+   second agent checks the gate; the quality reviewer samples
    after the fact.
 4. Where the checks sit on the plan: each as a task with a duration,
    before the approval step, not after.

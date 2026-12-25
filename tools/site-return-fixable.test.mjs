@@ -4,6 +4,7 @@
 // the same comments would have come back for ever.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { copyWordHits } from './lib/site-copy-gates.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -36,10 +37,12 @@ test('software is never written as people', () => {
   assert.ok(lineOf(F, 'MubinFlow - Insurance Brokers'));
 });
 
-test('a line that breaks a rule is a point without a reviewer', () => {
+test('words that read as people are a note, not a point', () => {
   const of = withLineRules(F, { home: HOME, pages: [] }, new Map());
-  assert.match(of.get('home').map((p) => p.text).join(' '),
+  assert.doesNotMatch((of.get('home') ?? []).map((x) => x.text).join(' '),
     /human experts/);
+  assert.match(copyWordHits('AI specialists make your posts.')
+    .map((h) => h.why).join(), /human experts/);
 });
 
 test('a point about the home sections changes both languages', async () => {
@@ -60,8 +63,8 @@ test('a point about the home sections changes both languages', async () => {
 test('one button, one label; the contact page has the app\'s too', () => {
   const app = 'client-app: SITE_APP_URL';
   const act = (en, destination) => ({ label: both(en, en), destination });
-  const page = (p, callsToAction) => ({ path: p, heading: p, english: 'x',
-    arabic: 'x', evidence: [], callsToAction });
+  const page = (p, callsToAction) => ({ path: p, heading: p, text: {
+    en: { body: 'x' }, ar: { body: 'x' } }, evidence: [], callsToAction });
   const out = withFixed(F, { claimsList: [], pages: [
     page('/', [act('Book', '/contact?product=a#form'), act('Start A', app)]),
     page('/marketing', [act('Start', app)]),

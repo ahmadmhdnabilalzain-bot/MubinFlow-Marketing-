@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Use before a caption layer or a sidecar file is signed. Each item: pass,
 fail or not checked, with its input. A caption you did not look at in a
 render is `not checked`.
@@ -16,7 +20,7 @@ render is `not checked`.
 - Muted, the captions carry the message (item 23, [sound
   off](../frameworks/sound-off.md)).
 - The digit pass, before anything else is read: read the brand sheet's
-  digit family for each language; run
+  digit family for each language; apply by reading
   `scripts/caption-digits.mjs <file>` (it lists every digit, every
   separator and every cue, and exits non-zero on mixed digits or mixed
   Latin and Arabic signs); convert the file, not the note, and log it

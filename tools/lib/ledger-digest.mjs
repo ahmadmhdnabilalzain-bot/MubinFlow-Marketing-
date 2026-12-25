@@ -1,8 +1,10 @@
-// The rules in force of LEDGER.md, one short line each (LEDGER 4tz): the
-// id, the title and the rule line of every entry. Carried in every call
-// instead of the whole ledger when the ledger is too big to carry.
+// The rules in force of LEDGER.md, one entry each (LEDGER 4tz): the id,
+// the title and the whole rule, less what a later entry replaced.
+// Carried in every call instead of the whole ledger when the ledger is
+// too big to carry.
 import fs from "node:fs";
 import path from "node:path";
+import { RULE_ORDER } from "./rule-order.mjs";
 
 export const DIGEST_FILE = "docs/ledger/rules-in-force.md";
 export const LEDGER_MAX = 120 * 1024;
@@ -90,14 +92,67 @@ export function ledgerRows(text) {
 export const lineText = (r) => r.derived || r.rule === r.title ? r.rule
   : `${r.title} | ${r.rule}`;
 
+const POINTER = /The owner's words are in `[^`]*`( and `[^`]*`)?\.?/g;
+/** A last sentence that only leads into a list the ledger has dropped. */
+const LEAD_IN = /(^|[.!?]["']?\s+)[^.!?]*:$/;
+
+/** The whole rule of an entry: its "Rule:" clause, else its body with
+ * the speaker's label and any pointer to another file taken off. */
+function fullRuleOf(body) {
+  const rule = /\bRule:\s*(.*)$/.exec(body)?.[1];
+  const text = (rule ?? body.replace(/^Owner[^:]{0,60}:\s*/, ""))
+    .split(/\s(?:Fact|Unit|Source):/)[0].replace(POINTER, "").trim();
+  return text.replace(LEAD_IN, "$1").trim();
+}
+
+const joined = (c) => [c].flat().join(" ").trim();
+const cardsOf = (id, { card, more }) => card?.[id] === undefined ? ""
+  : [card[id], ...(more?.[id] ?? [])].map((c) => joined(c.text ?? c))
+    .join(" ");
+
+/** A rule that is only a quoted aside left beside a pointer: a card,
+ * where the entry has one, says the rule instead. */
+const ASIDE = /^- \*\*Owner, (also|same day)\*\*: "[^"]*"$/;
+const stated = (r, inputs) => {
+  const t = fullRuleOf(r.body);
+  return ASIDE.test(t) ? cardsOf(r.id, inputs) || t : t;
+};
+
+/** What the list says after the id, or "" when nothing is in force. A
+ * row replaced in part drops its title, which may state the old rule. */
+function inForce(r, inputs) {
+  const sup = inputs.supersedes?.[r.id];
+  if (sup?.gone === "all" || inputs.noRule?.[r.id]) return "";
+  // the whole rule is the entry's own, unless part of it is replaced
+  const text = sup ? joined(sup.stands ?? "") || cardsOf(r.id, inputs)
+    || stated(r, inputs) : stated(r, inputs) || cardsOf(r.id, inputs);
+  if (!text) return "";
+  if (sup) return `${text} (Replaced in part by ${sup.by.join(", ")}.)`;
+  return r.derived || text === r.title ? text : `${r.title} | ${text}`;
+}
+
+/** The scope cards and supersede rows of a root, for digestOf. */
+export function ruleInputs(root) {
+  const read = (rel) => {
+    const f = path.join(root, rel);
+    return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
+  };
+  const { card, more } = read("org/ledger-scope.json");
+  const { supersedes, noRule } = read("org/ledger-supersedes.json");
+  return { card, more, supersedes, noRule };
+}
+
 /** The generated text of docs/ledger/rules-in-force.md. */
-export function digestOf(text) {
-  const out = ["# Rules in force: the owner's ledger, one line each", "",
+export function digestOf(text, inputs = {}) {
+  const out = ["# Rules in force: the owner's ledger, one entry each", "",
     "Generated from LEDGER.md by tools/build-pool.mjs; never edited by",
-    "hand. Each line: id, title, then the rule. The whole entry is in",
-    "LEDGER.md (`node tools/pool.mjs read LEDGER.md`).", ""];
+    "hand. Each entry: id, title, then the whole rule. What a later entry",
+    "replaced is left out. The full entry is in LEDGER.md",
+    "(`node tools/pool.mjs read LEDGER.md`).", "",
+    ...RULE_ORDER.flatMap((t) => wrap(t)), ""];
   for (const r of ledgerRows(text)) {
-    out.push(...wrap(`- ${r.id}: ${lineText(r)}`));
+    const line = inForce(r, inputs);
+    if (line) out.push(...wrap(`- ${r.id}: ${line}`));
   }
   return `${out.join("\n")}\n`;
 }
@@ -106,5 +161,5 @@ export function digestOf(text) {
 export function digestFiles(root) {
   const f = path.join(root, "LEDGER.md");
   return fs.existsSync(f) ? [{ file: DIGEST_FILE,
-    text: digestOf(fs.readFileSync(f, "utf8")) }] : [];
+    text: digestOf(fs.readFileSync(f, "utf8"), ruleInputs(root)) }] : [];
 }

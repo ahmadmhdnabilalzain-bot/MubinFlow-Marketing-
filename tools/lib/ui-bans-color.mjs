@@ -61,12 +61,3 @@ export function toHsl({ r, g, b }) {
   return { h: (h * 60 + 360) % 360, s, l };
 }
 
-export const isPureBlack = (c) => c.r < 1 && c.g < 1 && c.b < 1;
-
-// The void band (4sh item 44): #070709 to #0D0D11. #08080A is the void.
-export function inVoidBand(c) {
-  return c.r >= 7 && c.r <= 13 && c.g >= 7 && c.g <= 13
-    && c.b >= 9 && c.b <= 17;
-}
-
-export const isDark = (c) => c.r <= 20 && c.g <= 20 && c.b <= 24;

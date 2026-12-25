@@ -10,12 +10,13 @@ to image while the job is from a reference, or it does not test Arabic, a real
 product kept true or 9:16. File: `playbooks/choose-the-model.md`.
 
 ### GD27 (selection)
-Brief: existing footage must be dubbed. Sync, a still-to-avatar tool or a
-character model? Why?
+Brief: existing footage must be dubbed. A lip-sync tool, an avatar tool or
+neither? Why?
 
-Expected answer: Sync on existing footage; avatar tools start from a still and
-character tools suit stylised acting. File: `playbooks/talking-head-lip-
-sync.md`.
+Expected answer: Neither. No lip-sync tool moves a mouth on a finished clip
+and film is made only on Muse Video 2 or Happy Wan: lay the voice with the
+mouth off screen or closed, or make the shot again with the speech in it.
+File: `playbooks/speech-to-camera.md`.
 
 ### GD28 (core)
 Which setting is the largest cost lever on film?

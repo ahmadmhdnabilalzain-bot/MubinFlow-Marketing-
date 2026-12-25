@@ -5,6 +5,9 @@ All clients are fictional. Numbered after the base scenarios.
 
 ## Scenario 9: a tender invitation
 
+Scenarios 9, 11 and 16 test advice: we sell no tenders, creators, PR or
+sponsorship.
+
 Client: Tharwa Advisory. Hessa invites the agency, with two other agencies, to
 quote for a 12-month lead programme (target 25 qualified leads a month, from
 a baseline of 8). The invitation arrives Monday 10:00; it closes Thursday
@@ -64,8 +67,9 @@ Task: produce the account sheet flags, the pacing call and what you do.
 ## Scenario 15: a bilingual decision memo
 
 Client: Rimal Roastery. Layla needs to choose by Thursday between a Ramadan
-gift-box shoot (AED 4,200 extra, live 5 February) and library images (no extra
-cost, live 3 February). She reads Arabic first and English second; Omar reads
+gift-box set from new photographs she will take (live 5 February) and one from
+the photographs already on file (live 3 February). She reads Arabic first and
+English second; Omar reads
 English.
 
 Task: write the memo in English and formal Arabic, and say what is checked

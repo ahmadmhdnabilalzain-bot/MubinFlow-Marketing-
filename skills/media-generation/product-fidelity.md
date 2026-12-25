@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 A real pack, label and logo stay true. This is the strongest rule of
 the pack and it is a hard gate: a frame in which the product's shape,
 label or colour is wrong is a failed attempt, however good the rest is
@@ -50,8 +54,9 @@ the frames [judgment].
   label in the prompt; put the one needing the most precise reference
   first. It re-draws the subject from the references, so the label
   may drift.
-- Muse Video 2.0 has no start or end frame: a real pack held as a
-  first frame goes to Happy Wan.
+- Muse Video 2.0 image to video starts from the photograph and has no
+  end frame: a real pack that must be exact is composited, or held as
+  the first frame on either model and judged in every sample.
 - Video edit on either model redraws what it touches, so a real pack
   is judged as for any generation.
 
@@ -97,7 +102,7 @@ viewer's report on fidelity in motion (judging.md).
   client's photograph, short, one move, label judged in motion.
 - Only references exist (a worn item, a hand-held pack): reference
   generation, with the label added by the renderer afterwards; expect
-  one attempt in two to fail the label gate.
+  one attempt in two to fail the label gate. [judgment]
 - Never take a model for its label fidelity: no vendor page states it,
   so the frames decide on every attempt (judging.md, gate 3).
 - A product drawn from words alone is never chosen; stop and ask the

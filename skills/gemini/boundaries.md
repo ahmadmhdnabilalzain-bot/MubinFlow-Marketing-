@@ -2,7 +2,8 @@
 
 Verified: 2026-12-20. The single statement of these limits for this pack.
 
-- No pictures: pictures are Nano Banana 3 through fal (`LEDGER.md` 4ud).
+- No pictures: pictures are Nano Banana 3, Flux 3.1 or Muse Image 2
+  through fal, by kind (`LEDGER.md` 4zm).
 - No films: film is Muse Video 2.0 or Happy Wan (4pa).
 - No Arabic: Gemini never touches Arabic; the second check of
   Arabic is Claude Opus (4mn, 4me). A cropped still of an on-screen

@@ -2,7 +2,7 @@
 
 Trigger: a `keyword-map` or `seo-audit` yields changes to specify.
 Inputs: `seo-audit`, `keyword-map`, `copy-deliverable`,
-`landing-page-build` where a page is new, CMS access or a page export,
+`landing-page-build` where a page is new, a page export the client sends,
 the style guide.
 Output: `seo-change-set` ([template](../templates/seo-change-set.md)).
 Feeds the web-developer and the copywriter.

@@ -1,0 +1,218 @@
+{
+ "pages": [
+  {
+   "url": "ms:happywan-guide.md",
+   "read": "2026-12-23",
+   "sha256": "37e5108fbf4dc6af5c636a693c9f23de914633add5f5b23e3a8d9c8d012a403c",
+   "advice": [
+    {
+     "say": "single or multiple shots; long ones by time segment",
+     "in": "video-happy-wan.md#Shots and timing"
+    },
+    {
+     "say": "audio on gives dialogue, music, effects",
+     "in": "video-happy-wan.md#Sound and music"
+    },
+    {
+     "say": "audio false gives no track",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "duration -1 lets the model choose",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "ratio adaptive follows the input; resolution levels",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "task chosen by reference_task_type at the maker; endpoint at fal",
+     "in": "video-happy-wan-road.md#Endpoints"
+    },
+    {
+     "say": "first and last frame cannot join references; asset format limits",
+     "in": "video-happy-wan-road.md#Files we send"
+    },
+    {
+     "say": "mp4 H.264 24 fps, 24 h links; input seconds billed",
+     "in": "video-happy-wan-road.md#Output and billing"
+    },
+    {
+     "say": "4K, HDR and mov only on fields we do not send",
+     "in": "video-happy-wan-road.md#Output and billing"
+    },
+    {
+     "say": "assets counted by type; say each purpose",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {"say": "say what to edit and keep", "in": "video-happy-wan.md#Editing"},
+    {
+     "say": "continuation must match the real ending",
+     "in": "video-happy-wan.md#Extending"
+    },
+    {
+     "say": "SDK, curl, region and account setup",
+     "leftOut": "the Alibaba SDK, region, key and polling setup; we call fal"
+    },
+    {
+     "say": "rate and concurrency limits; do not resubmit queued work",
+     "leftOut": "limit of the maker’s own account, not of fal"
+    }
+   ]
+  },
+  {
+   "url": "ms:happywan-video-generation-api-reference.md",
+   "read": "2026-12-23",
+   "sha256": "25d0c0ee4b8996c34e8aef7b197861f6397c546a5e5cd6ceb5a4e272137a3710",
+   "advice": [
+    {
+     "say": "prompt limit and cut; English and Chinese",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "media rules: at least prompt or media",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "ratio, duration, audio defaults and edit/extend locks",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "image, video and audio formats and limits",
+     "in": "video-happy-wan-road.md#Files we send"
+    },
+    {
+     "say": [
+      "reference_task_type, return_last_frame, output_format, watermark,",
+      "dynamic_range are maker fields"
+     ],
+     "in": "video-happy-wan-road.md#Output and billing"
+    },
+    {
+     "say": "one direction returns new segment; inputs billed",
+     "in": "video-happy-wan-road.md#Output and billing"
+    },
+    {
+     "say": "headers, polling, response fields, error codes",
+     "leftOut": [
+      "request headers, async task states, task id, response and error",
+      "fields of the maker’s API, which we do not call"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "ms:happywan.md",
+   "read": "2026-12-23",
+   "sha256": "03230d45e268d617ff7bba79543808e7a8d47df8abf3ab58e500a909d43da029",
+   "advice": [
+    {
+     "say": "45 s, 480p to 1080p, no prompt rewriting",
+     "in": "video-happy-wan-road.md#Output and billing"
+    },
+    {
+     "say": "price list per region",
+     "leftOut": [
+      "price rows live in packages/media-gen and video-alibaba.md, never",
+      "in a prompt"
+     ]
+    },
+    {
+     "say": "capability table, rate limits, console steps",
+     "leftOut": "platform support table, rate limit and console facts"
+    }
+   ]
+  },
+  {
+   "url": "ms:happywan-prime.md",
+   "read": "2026-12-23",
+   "sha256": "681838055f9070691507ec781cbb2f2908e3223cec2bbbb78f90409ce02e3c44",
+   "advice": [
+    {
+     "say": "prime: faster, adds 4K and HDR, not on fal",
+     "in": "video-happy-wan-road.md#Output and billing"
+    },
+    {
+     "say": "price list per region",
+     "leftOut": [
+      "price rows live in packages/media-gen and video-alibaba.md, never",
+      "in a prompt"
+     ]
+    },
+    {
+     "say": "capability table, rate limits, console steps",
+     "leftOut": "platform support table, rate limit and console facts"
+    }
+   ]
+  },
+  {
+   "url": "ms:happywan-prime-us.md",
+   "read": "2026-12-23",
+   "sha256": "e1b77f5cda66c639e31f8552d4eb27f67cf9b6cd7f5091f6f7365b2d37503e2e",
+   "advice": [
+    {
+     "say": "prime-us: US region, same abilities",
+     "in": "video-happy-wan-road.md#Output and billing"
+    },
+    {
+     "say": "price list per region",
+     "leftOut": [
+      "price rows live in packages/media-gen and video-alibaba.md, never",
+      "in a prompt"
+     ]
+    },
+    {
+     "say": "capability table, rate limits, console steps",
+     "leftOut": "platform support table, rate limit and console facts"
+    }
+   ]
+  },
+  {
+   "url": "ms:happywan-api-reference.md",
+   "read": "2026-12-23",
+   "sha256": "df1f21015fc2e8b13410d01158cd1620358c674d6251fc58412557d7415a1190",
+   "advice": [
+    {
+     "say": "link to the API reference",
+     "leftOut": "a one-line pointer to the video generation API page"
+    }
+   ]
+  },
+  {
+   "url": "ms:video-generate-edit-model.md",
+   "read": "2026-12-23",
+   "sha256": "b0b6da2a45668e206c5df2d451d4c4af0dc9c08ef84e2aadd42aaa1290bb8431",
+   "advice": [
+    {
+     "say": "which maker model to pick for t2v, i2v, references, editing",
+     "leftOut": [
+      "a choice table among the maker’s models; no model is fixed to a",
+      "kind of shot"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "ms:cli/video.md",
+   "read": "2026-12-23",
+   "sha256": "4b1f9a09c10144bb5abcf59b8e6976dedae03e81241bfdee252389737e0919af",
+   "advice": [
+    {
+     "say": "CLI flags, defaults, workspace setup",
+     "leftOut": "the maker’s command line tool; we do not install or run it"
+    }
+   ]
+  },
+  {
+   "url": "ms:newly-released-models.md",
+   "read": "2026-12-23",
+   "sha256": "bad7d9459d66d0b41ebcb534857432b1d52e4a855adf15c84f8571e78c9d4575",
+   "advice": [
+    {
+     "say": "release entries for the three model names",
+     "leftOut": "a release log with no prompting or field advice"
+    }
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@ import { fileProblems, scan } from "./lib/door-scan.mjs";
 import { gatedCommand, readUsageRaw, withUsage, writeCap } from
   "./lib/usage.mjs";
 
-process.env.MF_USAGE_SERVICE ??= "website";
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 const roster = fs.readdirSync(path.join(REPO, "agents"));
 
 /** A copy of the door's inputs, so a fault can be planted in it. */
@@ -56,7 +56,7 @@ function plant(fn) {
 }
 
 test("every roster agent assembles its packs and rules", () => {
-  assert.equal(roster.length, 31);
+  assert.equal(roster.length, 23);
   for (const a of roster) {
     const k = assemble(a);
     assert.equal(k.agent, a);
@@ -139,7 +139,7 @@ test("a call files its agent, pack hashes and rules version", async () => {
   const j = job("copywriter");
   let carried;
   await j.run(() => gatedCommand({ provider: "anthropic",
-    model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async (k) => {
+    model: "claude-sonnet-5-6", estimateUsd: 0.01 }, async (k) => {
     carried = k.text;
     return { costUsd: 0.001, units: {}, requestId: "r", text: "Big." };
   }));
@@ -156,7 +156,7 @@ test("a call files its agent, pack hashes and rules version", async () => {
 test("a call on an order files the brief's hash on its line", async () => {
   const j = job("copywriter");
   await j.run(() => gatedCommand({ provider: "anthropic",
-    model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => ({
+    model: "claude-sonnet-5-6", estimateUsd: 0.01 }, async () => ({
     costUsd: 0.001, units: {}, requestId: "r", text: "Big." })));
   const lines = readUsageRaw(j.dir);
   const hashes = new Set(lines.map((l) => l.briefHash));
@@ -173,7 +173,7 @@ test("a call with no roster role is refused, unsent and logged", async () => {
   const j = job("not-an-agent");
   let sent = false;
   await assert.rejects(j.run(() => gatedCommand({ provider: "anthropic",
-    model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => {
+    model: "claude-sonnet-5-6", estimateUsd: 0.01 }, async () => {
     sent = true; return { costUsd: 0 };
   })), /door refused/);
   assert.equal(sent, false);
@@ -186,7 +186,7 @@ test("planted breach: an output that breaks a carried rule is stopped",
   async () => {
     const j = job("copywriter");
     await assert.rejects(j.run(() => gatedCommand({ provider: "anthropic",
-      model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async (k) => ({
+      model: "claude-sonnet-5-6", estimateUsd: 0.01 }, async (k) => ({
       costUsd: 0.001, units: {}, requestId: "r", text:
         "Since this is just a small shop, a simple basic site will do.",
       knew: k.agent }))), RuleBreach);
@@ -203,13 +203,15 @@ test("a clean output passes the judge for its rules", async () => {
 
 test("an HTTP model call carries the door's text in its system part",
   async () => {
-    const j = job("creative-director");
+    // a website call: its order is named as a command line names it
+    await import("./lib/order-testkit.mjs");
+    const j = job("creative-director", "website");
     const real = globalThis.fetch;
     let sent;
     globalThis.fetch = async (u, init) => {
       sent = JSON.parse(init.body);
       return new Response(JSON.stringify({ id: "m", model:
-        "claude-sonnet-5-5", content: [{ type: "text", text: "Bold." }],
+        "claude-sonnet-5-6", content: [{ type: "text", text: "Bold." }],
       usage: { input_tokens: 10, output_tokens: 5 } }), { status: 200,
       headers: { "content-type": "application/json" } });
     };
@@ -217,7 +219,7 @@ test("an HTTP model call carries the door's text in its system part",
       const { gatedFetch } = await import("./lib/usage.mjs");
       await j.run(() => gatedFetch("https://api.anthropic.com/v1/messages",
         { method: "POST", body: JSON.stringify({ model:
-          "claude-sonnet-5-5", max_tokens: 50, system: "You judge.",
+          "claude-sonnet-5-6", max_tokens: 50, system: "You judge.",
         messages: [{ role: "user", content: "hi" }] }) }));
     } finally { globalThis.fetch = real; }
     const sys = JSON.stringify(sent.system);
@@ -443,7 +445,7 @@ test("the system text puts the prefix first and the packs last", () => {
 // ---- LEDGER 4tz: the pool before every action ----
 
 const call = (j) => j.run(() => gatedCommand({ provider: "anthropic",
-  model: "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => ({
+  model: "claude-sonnet-5-6", estimateUsd: 0.01 }, async () => ({
   costUsd: 0.001, units: {}, requestId: "r", text: "Big." })));
 
 test("a call with no service is refused before it runs", async () => {
@@ -453,7 +455,7 @@ test("a call with no service is refused before it runs", async () => {
     let ran = false;
     const j = job("account-manager");
     await assert.rejects(j.run(() => gatedCommand({ provider:
-      "anthropic", model: "claude-sonnet-5-5", estimateUsd: 0.01 },
+      "anthropic", model: "claude-sonnet-5-6", estimateUsd: 0.01 },
     async () => { ran = true; return { costUsd: 0, units: {} }; })),
     /no service/);
     assert.equal(ran, false);

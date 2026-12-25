@@ -22,3 +22,29 @@ describe("the 18-hour video alert", () => {
     expect(q).toBeDefined();
   });
 });
+
+describe("a film refused for unprepared parts", () => {
+  it("holds the piece with the parts named and asks no seat or writer",
+    async () => {
+    const r = rig();
+    await r.tick();
+    const error = "the film has no prepared list (beatSheet, story)";
+    let made = 0, asked = 0;
+    r.ports.makeVideo = async (_c, _o, p) => { made += +(p.id === "p9");
+      return { ...p, files: ["p9.png"], film: { error,
+        unprepared: true } }; };
+    const senior = r.ports.senior, repair = r.ports.repair;
+    r.ports.senior = async (...a) => { asked++; return senior(...a); };
+    r.ports.repair = async (...a) => { asked++; return repair(...a); };
+    r.acts.push({ id: "a1", piece: "p9", kind: "script-approve", at: "" });
+    r.hours(1); await r.tick();
+    const before = asked;
+    for (let i = 0; i < 4; i++) { r.hours(30); await r.tick(); }
+    expect(made).toBe(1);
+    expect(before).toBe(0);
+    expect(asked).toBe(0);
+    const q = await r.rec.get<{ reasons: string[] }>("senior-queue",
+      "demo-bakery/o1/p9/held");
+    expect(q?.reasons).toEqual([error]);
+  });
+});

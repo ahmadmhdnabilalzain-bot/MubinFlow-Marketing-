@@ -35,4 +35,4 @@ AED 15,000 of media is the clinic's own and is never on our invoice.
 ## What this case does not do
 
 No performance fee, no package-plus-bonus, no retention offer, no
-fee review. Hours are a delivery plan only.
+fee review.

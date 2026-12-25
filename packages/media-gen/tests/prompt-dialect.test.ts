@@ -18,8 +18,9 @@ const two = (family: FilmFamily, o: Partial<FilmSpec> = {}) => film({
       action: "breaks the crust with both thumbs" })], ...o });
 
 describe("every family has a dialect", () => {
-  it("names the three models and no other", () => {
-    expect(Object.keys(DIALECTS).sort()).toEqual(["happy-wan", "muse",
+  it("names the allowed models and no other", () => {
+    expect(Object.keys(DIALECTS).sort()).toEqual(["flux",
+      "happy-wan", "muse", "muse-image",
       "nano-banana"]);
   });
   it("refuses a family it has no dialect for", () => {
@@ -48,7 +49,7 @@ describe("film dialects write sheet B", () => {
     expect(r.prompt).toContain("SHOT 2 [4-10 s] Close-up shot.");
     expect(r.prompt).toContain("Hard cuts between shots.");
     expect(r.fields).toEqual({ aspect_ratio: "9:16", duration: 10,
-      generate_audio: true });
+      audio: true });
   });
   it("takes 30 seconds on muse and 45 on happy wan, no more", () => {
     const one = [shot({ half: false })];
@@ -78,14 +79,14 @@ describe("film dialects write sheet B", () => {
       action: "pours water over the stone" })] })));
     expect(codes(h, "warnings")).toContain("fault-particles");
   });
-  it("marks only the unread maker as unverified", () => {
+  it("marks no maker as unread: both guides were read", () => {
     for (const f of ["happy-wan", "muse"] as FilmFamily[]) {
       const r = ok(buildPrompt(film({ family: f, seconds: 8 })));
-      // Meta's guide was read on 2026-12-22 (video-muse.md)
-      expect(codes(r, "warnings").includes("family-unverified"))
-        .toBe(f === "happy-wan");
+      // Meta's read 2026-12-22, Happy Wan's 2026-12-23
+      expect(codes(r, "warnings")).not.toContain("family-unverified");
     }
   });
+
 });
 
 describe("the one picture dialect", () => {

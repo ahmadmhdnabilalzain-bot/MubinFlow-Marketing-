@@ -1,0 +1,263 @@
+{
+ "about": "owner film guide points (5ax) that reach Muse Video 2",
+ "points": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  "stage3-test",
+  "stage3-jobs",
+  "stage3-camera",
+  "stage3-face",
+  "stage3-clock"
+ ],
+ "owner": [
+  {
+   "point": 1,
+   "say": "no praise strings",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "general principles"
+  },
+  {
+   "point": 2,
+   "say": "do not say what not to show",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "positive phrasing"
+  },
+  {
+   "point": 3,
+   "say": "one big action or move a beat",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "one idea per clip"
+  },
+  {
+   "point": 4,
+   "say": "no block of text over 8 s",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "clip length"
+  },
+  {
+   "point": 5,
+   "say": "camera moves that fight",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "camera fits action"
+  },
+  {
+   "point": 6,
+   "say": "people with a stated place",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "troubleshooting"
+  },
+  {
+   "point": 7,
+   "say": "face over feeling names",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "general principles"
+  },
+  {
+   "point": 8,
+   "say": "era with light and colour",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "darkness"
+  },
+  {
+   "point": 9,
+   "say": "cuts need shot numbers",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "shot openings"
+  },
+  {
+   "point": 10,
+   "say": "no small words",
+   "verdict": "differs",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "on-screen text"
+  },
+  {
+   "point": 12,
+   "say": "no extra files in extend",
+   "verdict": "differs",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "extending"
+  },
+  {
+   "point": 13,
+   "say": "restyle of wide travels",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "editing"
+  },
+  {
+   "point": 14,
+   "say": "references without marks",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "references"
+  },
+  {
+   "point": 15,
+   "say": "several views for a turn",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "character sheets"
+  },
+  {
+   "point": 16,
+   "say": "reference tied to a name",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "naming subjects"
+  },
+  {
+   "point": 17,
+   "say": "2 to 4 references",
+   "verdict": "differs",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "how many references"
+  },
+  {
+   "point": 18,
+   "say": "references of one shape",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "references"
+  },
+  {
+   "point": 19,
+   "say": "video has a stated job",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "reference videos"
+  },
+  {
+   "point": 20,
+   "say": "test movement cheaply",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "takes"
+  },
+  {
+   "point": 21,
+   "say": "long takes by the clock",
+   "verdict": "differs",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "long videos"
+  },
+  {
+   "point": 22,
+   "say": "say no music, no speech",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "sound"
+  },
+  {
+   "point": 23,
+   "say": "no automatic captions",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "on-screen text"
+  },
+  {
+   "point": 24,
+   "say": "no tiny distant faces",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "large casts"
+  },
+  {
+   "point": 25,
+   "say": "a line written once",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "dialogue"
+  },
+  {
+   "point": 26,
+   "say": "blockout for hand-to-hand",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "previs styles"
+  },
+  {
+   "point": 27,
+   "say": "720p not the master",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "clip length"
+  },
+  {
+   "point": 28,
+   "say": "files not left on server",
+   "verdict": "agree",
+   "page": "meta:docs/muse-video.md",
+   "section": "how it works"
+  },
+  {
+   "point": "stage3-test",
+   "say": "cheap movement test",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "takes"
+  },
+  {
+   "point": "stage3-jobs",
+   "say": "each reference a job",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "referring to media"
+  },
+  {
+   "point": "stage3-camera",
+   "say": "camera, lens, sound, speech apart",
+   "verdict": "silent",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "text to video"
+  },
+  {
+   "point": "stage3-face",
+   "say": "face from the sheet",
+   "verdict": "agree",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "character sheets"
+  },
+  {
+   "point": "stage3-clock",
+   "say": "written by the clock",
+   "verdict": "differs",
+   "page": "meta:docs/skills/muse-video-2-guide.md",
+   "section": "keyframes"
+  }
+ ]
+}

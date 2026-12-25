@@ -8,6 +8,9 @@ Decision rule: the client sees only what is theirs to see: briefs,
 drafts for approval, delivered files, dated reports. Never internal
 costs, margins or other clients. Set access before the first upload.
 
+Our own app holds the client's briefs, approvals and reports. The tools
+below are background, for a client who asks to use its own workspace.
+
 Map: the three tools from "Tools read"; the set-up from "Set-up"; the
 hygiene from "Hygiene"; choice from "Choosing". Paid plans need the
 owner; nothing here is bought.

@@ -1,0 +1,79 @@
+Live proof, W-PACK-SCRIPTS: a scripted agent (no model call) on the real
+tool host, artifact_check then artifact_submit, one bad and one good piece.
+Run: PACK_GATES_PROOF=<file> npx vitest run \
+  tests/marketing/services/pack-gates.test.ts (in packages/marketing)
+
+== Arabic text (copy-deliverable)
+bad check: {"clean":false,"faults":["dal_c0412_rsa_ar_v1: Latin , ; ? in an
+  Arabic run; use ، ؛ ؟ [S6] (at \",\"). Mend the words named and keep the
+  rest"],"stored":false,"next":"fix every fault listed, keep every other part
+  as it is, and check again"}
+bad submit: not-ready: dal_c0412_rsa_ar_v1: Latin , ; ? in an Arabic run;
+  use ، ؛ ؟ [S6] (at ","). Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== caption (copy-deliverable)
+bad check: {"clean":false,"faults":["Instagram caption: the instagram
+  caption: too many hashtags (28 characters, 6 hashtags). Mend the words named
+  and keep the rest"],"stored":false,"next":"fix every fault listed, keep
+  every other part as it is, and check again"}
+bad submit: not-ready: Instagram caption: the instagram caption: too many
+  hashtags (28 characters, 6 hashtags). Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== headline (copy-deliverable)
+bad check: {"clean":false,"faults":["static post picture: the headline on
+  the picture \"We will come to your villa and cool every room tonight\":
+  English has 11 words (7 words at most). Mend the words named and keep the
+  rest"],"stored":false,"next":"fix every fault listed, keep every other part
+  as it is, and check again"}
+bad submit: not-ready: static post picture: the headline on the picture "We
+  will come to your villa and cool every room tonight": English has 11 words
+  (7 words at most). Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== search ad (copy-deliverable)
+bad check: {"clean":false,"faults":["dal_c0412_rsa_en_v1: search ad:
+  headline over 30: \"A headline that runs far past the thirty characters\".
+  Mend the words named and keep the rest"],"stored":false,"next":"fix every
+  fault listed, keep every other part as it is, and check again"}
+bad submit: not-ready: dal_c0412_rsa_en_v1: search ad: headline over 30: "A
+  headline that runs far past the thirty characters". Mend the words named and
+  keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"copy-deliverable","version":1,"status":"draft"}
+== page (website-copy)
+bad check: {"clean":false,"faults":["page /#page=2: fragment changes content
+  or page: use a path or ?page=n. Mend the words named and keep the
+  rest"],"stored":false,"next":"fix every fault listed, keep every other part
+  as it is, and check again"}
+bad submit: not-ready: page /#page=2: fragment changes content or page: use
+  a path or ?page=n. Mend the words named and keep the rest
+good check: {"clean":true,"faults":[],"stored":false,"next":"submit this
+  same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"website-copy","version":1,"status":"in-review"}
+== sound mix (sound-pass)
+bad check: {"clean":false,"faults":["the mix peaks at -0.2 dBTP: bring the
+  true peak to -1 dBTP or lower. Mend the words named and keep the
+  rest"],"stored":false,"notChecked":["quality-reviewer/probe-report not run:
+  needs the sound file's ffprobe report"],"next":"fix every fault listed, keep
+  every other part as it is, and check again"}
+bad submit: not-ready: the mix peaks at -0.2 dBTP: bring the true peak to -1
+  dBTP or lower. Mend the words named and keep the rest
+good check:
+  {"clean":true,"faults":[],"stored":false,"notChecked":["quality-reviewer/pro
+  be-report not run: needs the sound file's ffprobe report"],"next":"submit
+  this same document with artifact_submit"}
+good submit:
+  {"ok":true,"artifact":"sound-pass","version":1,"status":"draft","notChecked"
+  :["quality-reviewer/probe-report not run: needs the sound file's ffprobe
+  report"]}

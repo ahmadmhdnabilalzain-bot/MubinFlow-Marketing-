@@ -44,8 +44,8 @@ Every platform learns after a significant edit. Meta ends it at about
 budget of 10 times the average daily CPA of the last 7 days to pass
 learning under Maximum Results, and a budget of at least 10 times the
 bid under Target Cost per Result [S9011]. Rule: one significant edit
-per campaign per learning period; log each one. Check the arithmetic
-with `../../scripts/learning-feasibility.mjs`.
+per campaign per learning period; log each one. The arithmetic check
+runs on your text (`../../scripts/learning-feasibility.mjs`).
 
 ## Margin-aware targets (profit bidding)
 
@@ -81,7 +81,7 @@ per cent margin line: the system buys the cheap-margin line.
   Manual: not offered in the same way.
 - LinkedIn lead form, small audience. Fits: Cost cap [S9012]. Does not fit:
   Maximum delivery (spends fast, buys cheap clicks). Near alternative: Manual:
-  only with a monitored person.
+  only where the channel agent checks bids daily.
 
 For each brief write why the nearest option is wrong; "the platform
 recommends it" is not a reason.

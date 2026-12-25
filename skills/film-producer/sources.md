@@ -35,15 +35,6 @@ the files of the units that cite them.
 - supports: teaser usually 20 to 30 s; made while the film is still in
   production; purpose is awareness, not story
 
-## S3
-- title: Motion Picture Association film rating system
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Motion_Picture_Association_film_rating_system
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: green, yellow and red band cards and their wording
-
 ## S4
 - title: Digital Cinema Initiatives
 - publisher: Wikipedia

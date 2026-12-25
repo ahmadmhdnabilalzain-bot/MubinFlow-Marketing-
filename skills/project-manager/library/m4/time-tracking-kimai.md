@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-Read when estimates need real hours, when a client contract bills by
+Read when estimates need real hours, when a supplier bills by
 time, or when a subcontractor's hours must be checked against an
 invoice. The pack's rule stands: hours per task feed estimates and
 price checks; they never rank agents ([tools](../../tools.md)). Nothing
@@ -76,8 +76,8 @@ scheduled run hours.
 5. Lock the week; copy the totals to the status report.
 
 Example: Al Wasl Creative (invented) planned 40 hours for a landing
-page, logged 47 (17.5 percent over), invoiced 40. The reconciliation
-raises a change request for 7 hours before the invoice goes out.
+page and logged 47 (17.5 percent over). The client paid a fixed price
+up front, so the 7 hours go to the lessons log and the next estimate.
 
 ## Trap
 
@@ -88,8 +88,8 @@ open for one day is an error.
 
 ## Choosing
 
-- Kimai fits an agency that bills by time or must check subcontractor
-  hours, with someone to host PHP and MariaDB. It does not fit a
+- Kimai fits an agency that must check the time bills of a supplier or
+  its hours, with someone to host PHP and MariaDB. It does not fit a
   fixed-fee agency that only wants estimates: log hours in the task
   tool instead.
 - OpenProject's own time and cost reporting

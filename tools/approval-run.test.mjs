@@ -9,7 +9,8 @@ const root = new URL('..', import.meta.url).pathname;
 const matrix = loadApprovals(root);
 const agents = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'))
   .agents.map((a) => a.id);
-const A = 'website-concept';
+// a concept matter the creative director decides, with a senior above
+const A = 'website-design';
 
 /** A scripted ask: answers by seat and kind, in order. */
 const script = (plan, seen = []) => async (i) => {
@@ -88,6 +89,14 @@ test('4rd: doubt escalates; two returns escalate', async () => {
   assert.match(t.records.find((x) => x.kind === 'escalation').reasons[0],
     /2 returns/);
 });
+
+test('4rd: the concept\'s maker never signs it: the director decides it',
+  async () => {
+    const r = await approve({ artifact: 'website-concept', matrix, agents,
+      ask: script({ 'review:managing-director': [v('approve')] }) });
+    assert.equal(r.status, 'signed-off');
+    assert.equal(r.by, 'managing-director');
+  });
 
 test('4rd: the final seat decides; two returns hold it', async () => {
   const r = await approve({ artifact: 'budget-allocation', matrix, agents,

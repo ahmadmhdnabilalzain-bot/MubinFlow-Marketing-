@@ -33,7 +33,11 @@ export async function makePicture(w: World, client: string, piece: string) {
 
 /** The final render of a composition: the film of a post. */
 export async function makeFilm(w: World, client: string, piece: string) {
-  const ref = await source(w, client, "composition", COMPOSITION);
+  // the headline arrives as one line: between two words one frame barely
+  // changes, and some encoders make the rate check read it as repeated
+  const c = JSON.parse(COMPOSITION);
+  c.tracks[1].clips[0].props.build = "line";
+  const ref = await source(w, client, "composition", JSON.stringify(c));
   const r = await w.ports.media.renderPiece(client, { piece,
     route: "composition", source: ref, mode: "final" });
   if (!r.ok) return r;

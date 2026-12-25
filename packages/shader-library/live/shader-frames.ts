@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { bundle, openPage } from "./bundle";
 
 export type FrameOptions = { width: number; height: number; fps: number;
@@ -13,9 +14,11 @@ export type FrameOptions = { width: number; height: number; fps: number;
 
 export function checkFrameOptions(o: FrameOptions): void {
   const whole = (n: number) => Number.isInteger(n) && n > 0;
-  if (!whole(o.width) || !whole(o.height) || o.width > 2160
-    || o.height > 3840) throw new Error("size must be whole pixels, "
-    + "at most 2160 by 3840");
+  if (!whole(o.width) || !whole(o.height)) {
+    throw new Error("size must be whole pixels");
+  }
+  const big = filmSizeProblem(o.width, o.height);
+  if (big) throw new Error(big);
   if (!whole(o.fps) || o.fps > 60) throw new Error("fps 1 to 60");
   if (!(o.seconds > 0 && o.seconds <= 15)) {
     throw new Error("seconds above 0 and at most 15");

@@ -90,6 +90,7 @@ JobPorts {
   return { ...unjoinedJobs(), ...studyJobs(h),
     socialOrders: holdOrders(h, "social", socialBookPorts(h, social)),
     platforms: f.platforms,
+    ...(f.pacing ? { pacing: f.pacing } : {}),
     posts: f.posts,
     readDay: async (client, platform, day) => {
       await h.queue.enqueue({ client, kind: "daily-read",

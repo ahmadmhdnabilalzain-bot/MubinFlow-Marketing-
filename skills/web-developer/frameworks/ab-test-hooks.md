@@ -72,8 +72,8 @@ let the cro-specialist and the client choose.
 - A test needs traffic. Do not build a variant for a page with a few
   dozen visits a month; tell the cro-specialist to test sequentially or
   to use a larger change. [judgment]
-- Never test price, regulated claims or consent wording without client
-  client approval of every variant.
+- Never test price, regulated claims or consent wording without the
+  client's approval of every variant.
 - Cache layers can serve one variant to everyone; bypass the cache for
   the experiment cookie, or serve variants from the edge.
 

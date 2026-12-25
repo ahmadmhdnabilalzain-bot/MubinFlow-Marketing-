@@ -1,6 +1,7 @@
 // The owner's positioning of our brand (LEDGER 4zf) and of the Marketing
 // product (4zg): filed, held in our client profile that every service
 // reads, and public words that break it are refused.
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -55,6 +56,8 @@ test('4zf 4zg: our website is told the brand and each product', () => {
 });
 
 const BAD = {
+  'an app store claim': ['Download it on the App Store.',
+    'Get our app on Google Play.', 'حمله من متجر التطبيقات'],
   'another brand': ['Better than Odoo.', 'مثل زوهو'],
   'modules as our offer': ['Choose your modules.', 'Add our module.'],
   'work said to vanish': ['No more paperwork.', 'Fully automated.',

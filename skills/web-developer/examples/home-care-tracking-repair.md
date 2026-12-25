@@ -40,8 +40,8 @@ sign-off and the client's release)
    stays as an optional second step.
 6. Consent banner in English and Arabic with equal buttons; analytics
    and ads wait.
-7. Arabic and Urdu or Hindi: Arabic page added; Urdu and Hindi
-   deferred to the copywriter's decision.
+7. Languages: as the client's order answer says (5bf): Arabic page
+   added; Urdu and Hindi not ordered, so not added.
 
 ## Test log (staging, 2026-12-05)
 
@@ -61,7 +61,7 @@ Proposal sent: the client releases out of hours 2026-12-06 after 22:00;
 rollback by restoring the container version "daleel v3". The
 ppc-specialist sets
 call and chat as secondary conversions and the lead as primary; the
-marketing-analyst compares counts after 7 days and the dispatcher's
+client compares counts after 7 days (4rz) and the dispatcher's
 sheet should agree within the tolerance in the measurement pack
 (event taxonomy and data-quality checklist files).
 

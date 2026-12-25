@@ -75,7 +75,7 @@ manager gets the client's yes first.
    Over about 800,000 on a standard property [judgment]: plan event
    exclusions now. Done when the number and the headroom are written.
 4. Cost for streaming: events a day times 30, divided by 600,000,
-   times USD 0.05. Done when the monthly figure is in the quote.
+   times USD 0.05. Done when the monthly figure is in the note to the client.
 5. Client creates the Cloud project in their own organisation, adds
    billing, and gives the agency BigQuery roles; the link is made
    by the client's OWNER. Done when the link row shows the project.

@@ -17,8 +17,8 @@ them, live; a diff list with before and after evidence and a
 
 ## Steps
 
-1. **Triage the list.** Sort items into Tier 1 (inside a
-   maintenance mandate), Tier 2 (prepare on staging) and Tier 3 (client) using
+1. **Triage the list.** Sort items into Tier 1 (our own
+   site only), Tier 2 (prepare on staging) and Tier 3 (client) using
    [auto-fix limits](../frameworks/auto-fix-limits.md). Anything that
    changes titles, canonicals, robots, schema or links is Tier 2 at
    least. Done when each item has a tier and an owner.
@@ -52,7 +52,8 @@ them, live; a diff list with before and after evidence and a
    out of hours, with the restore point.
 7. **Post-release crawl.** Repeat the baseline crawl on live; diff
    against staging; check Search Console's crawl stats and coverage a
-   week later. [S146] Done when the live crawl equals the intended
+   week later (our own site; a client gets these checks, 4rz). [S146] Done when
+   the live crawl equals the intended
    state.
 8. **Report** to the seo-specialist: what changed, URLs affected,
    evidence, anything not done and why.
@@ -98,7 +99,8 @@ does not make a page crawled or indexed. [S45902][S45903]
   everywhere they appear on the site. [judgment]
 - **Fake locations**: no address, map pin or area the business does
   not serve. Refuse and tell the seo-specialist.
-- **After launch, read Search Console** for the five signals:
+- **After launch, on our own site read Search Console** (a client reads
+  their own, 4rz) for the five signals:
   indexing (pages indexed against submitted), queries, click-through
   rate by page, landing pages, and search appearance. Look at
   changes after two to four weeks, as effects take time. [S45903]
@@ -124,7 +126,7 @@ check. [judgment]
 
 - **Batch by type, or all at once**: by type (titles, canonicals,
   redirects, schema) so a change in rankings traces to one cause.
-- **Inside the mandate, or prepare**: only the Tier 1 items go live
+- **Alone, or prepare**: only Tier 1 items on our own site go live
   alone; any change in how a page ranks is prepared on staging for the
   client's release.
 - **Redirect, canonical or noindex**: 301 for a page that moved;

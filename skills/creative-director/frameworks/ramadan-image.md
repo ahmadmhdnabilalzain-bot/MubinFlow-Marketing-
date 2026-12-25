@@ -2,7 +2,8 @@
 
 ## When to use it
 
-Use it when briefing a designer, a shoot or a generated image for the
+Use it when briefing a designer, a generated image or the client's
+own photographs for the
 season. Image rules for people and symbols also sit in
 [cultural sensitivity](cultural-sensitivity.md) and the
 [honest picture](honest-picture.md) framework.
@@ -20,14 +21,14 @@ season. Image rules for people and symbols also sit in
 
 ## Family and majlis
 
-- Real homes and real tables beat staged identical dishes. Vary
-  clothes, food and relations across the cast; the UAE audience spans
-  nationalities, and many residents do not fast ([culture
+- Real homes and real tables beat staged identical dishes. Age, look,
+  clothes and manner of the cast come from the brand and the role
+  (variety only breaks a tie); many residents do not fast ([culture
   note](../../uae-market/SKILL.md)).
 - Majlis imagery: respect seating, no shoes on the cushions, modest
   dress for all cast. Brief the stylist in writing.
 - Prayer: do not stage prayer for a product; if it is in frame, it is
-  real, with consent and a cultural adviser.
+  real, with consent, and it passes the cultural review.
 
 ## Charity and giving, without exploitation
 
@@ -75,9 +76,9 @@ date read before acting.
 - Table laid, hands, water jug, dates: fits daytime slots. Near
   alternative, food hero: why not, it teases a fasting viewer.
 - Food hero after sunset: fits evening slots, after the call to prayer.
-- Real homes shot on location: fits a hospitality or home brand with a
-  budget. Generated scenes: fits a small budget; disclose, and keep the
-  cast varied (see smart asset direction and honest picture).
+- The client's own photographs of real homes: fits a hospitality or
+  home brand. Generated scenes: fits the rest; disclose (see smart
+  asset direction and honest picture).
 - A charity partner shown: fits a giving idea, credit the charity as
   large as the brand.
 - Majlis: fits family and gifting; brief the stylist on seating and

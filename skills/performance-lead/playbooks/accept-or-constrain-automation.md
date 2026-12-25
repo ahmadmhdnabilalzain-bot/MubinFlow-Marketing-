@@ -51,7 +51,7 @@ results [S18201].
 - Strategy status Learning: wait up to 7 days; change nothing else
   [S15717][S18203].
 - Status Limited by budget with a healthy marginal return: raise budget in
-  a 15 to 25 per cent step; with a weak return: narrow scope.
+  a step of up to 20 per cent in 7 days; if weak: narrow scope.
 - Status Limited by bid limits: loosen the cap by one step and read.
 - Automated recommendation to switch type: accept only with a written test
   and a stop rule; see the automation file.

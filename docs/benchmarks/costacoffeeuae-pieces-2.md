@@ -242,10 +242,11 @@ https://www.instagram.com/reel/DgP_mj6IMcG/
   contrast, and vibrant Costa burgundy and green/brown can colors.
 - Texture: Crisp digital video texture with natural skin, fabric, and metallic
   can surfaces.
-- People as AI characters: Host (Ali) must hold his bearded face, glasses, black
+- People as AI characters: Host ([host]) must hold his bearded face, glasses,
+  black
   cap, black hoodie/t-shirt, shorts, colorful socks, and sneakers across
   indoor/outdoor shots, with natural hand gestures, tired expressions, and
-  accurate lip-sync. Guest (Sam) must hold his reddish-brown hair, blue Nike
+  accurate lip-sync. Guest ([guest]) must hold his reddish-brown hair, blue Nike
   t-shirt, blue shorts, and sneakers, with consistent cycling motion and
   lip-sync.
 - Product: Costa Protein Iced Latte can on the cafe table (00:00-00:23), cooler
@@ -262,20 +263,23 @@ https://www.instagram.com/reel/DgP_mj6IMcG/
   (01:35-01:36).
 - Graphics and type: White brush-style title 'COSTA FITNESS CHALLENGE EPISODE
   04' (00:00); animated timer '24:00' counting down to '00:20' (00:04-00:11);
-  handwritten callouts 'MEET SAM' and 'OCCUPATION: ATHLETE & PODCASTER'
+  handwritten callouts 'MEET [GUEST]' and 'OCCUPATION: ATHLETE & PODCASTER'
   (00:25-00:28); 'PROTEIN ICED MATCHA', 'PROTEIN ICED LATTE', and '22g+ PROTEIN'
   with arrows (00:59-01:04).
 - Captions: None.
 - Music: Upbeat, energetic funk/pop instrumental with a steady medium-fast tempo
   sitting underneath the dialogue without strict beat-syncing.
-- Voice: Human male speakers (Ali and Sam) in conversational, humorous, and
-  encouraging tones; Ali has a casual Middle Eastern-accented English, and Sam
+- Voice: Human male speakers ([host] and [guest]) in conversational, humorous,
+  and
+  encouraging tones; [host] has a casual Middle Eastern-accented English, and
+  [guest]
   has a British accent.
 - Sound effects and mix: Dialogue-forward mix with ducked background music,
   subtle whoosh/pop sounds for graphics, a can-opening hiss (01:05), and ambient
   outdoor cheering.
 - Edit pace: Moderate pace, averaging roughly 2 to 3 cuts per 10 seconds.
-- Ending and CTA: Ali and Sam clink cans by the waterfront; Ali jokes 'Unfriend
+- Ending and CTA: [host] and [guest] clink cans by the waterfront; [host] jokes
+  'Unfriend
   me on Instagram' and walks off frame, followed by a fade to black with no
   formal CTA graphic.
 - Aspect: 9:16 vertical.

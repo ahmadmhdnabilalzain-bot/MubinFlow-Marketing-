@@ -82,7 +82,7 @@ test('a planted copy of every stale phrase is caught', () => {
 
 test('the website order carries the order rules it cites', () => {
   const s = rd('skills/industry-playbooks/website-order.md');
-  for (const id of ['4qh', '4re', '4rp', '4rq', '4rf', '4rg', '4rm', '4rn',
+  for (const id of ['4qh', '4re', '4rp', '4rq', '4rf', '4rg', '4rm', '4yc',
     '4rk', '4rl', '4rr', '4rs', '4rx', '4nf', '4qt', '4rz', '4tj', '4tk',
     '4ti', '4pj', '4ph', '4pi', '4lz', '4ls', '4py', '4qg', '4qf']) {
     assert.ok(s.includes(id), `website-order.md lacks ${id}`);

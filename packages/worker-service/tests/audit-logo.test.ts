@@ -23,7 +23,8 @@ function rig(start: LogoEvent[]) {
     add: async (_c, _o, e) => { events.push(e); } };
   const ok = (step: string) => async () => { ran.push(step);
     return { ok: true as const }; };
-  const m: LogoMakers = { routes: ok("routes"), adjust: ok("adjust"),
+  const m: LogoMakers = { brief: ok("brief"),
+    routes: ok("routes"), adjust: ok("adjust"),
     revise: ok("revise"), fix: ok("fix"), kit: ok("kit"),
     gates: ok("kit-gates"), approve: ok("approval"),
     deliver: ok("delivery"), maySpend: async () => ({ ok: true }) };

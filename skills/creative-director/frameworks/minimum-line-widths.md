@@ -7,7 +7,7 @@ Verified: 2026-12-13
 Use it when a mark or an Arabic wordmark with a fine stroke goes to a
 screen, an app icon, a banner or a cap, and someone asks "how thin
 can the line be". For the full size ladder and the logo checks, read
-[logo and identity](logo-identity.md); the logo designer's
+[logo and identity](logo-identity.md); the Brand Identity Designer's
 `logo-routes` artifact carries the maker-by-maker sums.
 
 ## Map
@@ -159,7 +159,8 @@ A 30 mm mark passes; the spec is queried with the desk.
   the screen's.
 - Heavier small master: fits any mark with a detail under the floor;
   thickening beats removing.
-- When two documents differ: use the stricter, and record both.
+- When two documents differ: the brand guideline governs; a supplier's
+  process minimum is a floor under it. Record both.
 
 ## More traps
 

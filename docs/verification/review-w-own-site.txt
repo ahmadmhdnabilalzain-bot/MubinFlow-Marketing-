@@ -1,0 +1,18 @@
+Review of W-OWN-SITE-PROJECTS (4vd), 24 December 2026. Mended faults only.
+
+1. The home page got buttons for two products; the guard asks for every one.
+2. The Projects button would have read "Book a demo": the action is now
+   read from the owner's amendment, "Book a walkthrough".
+3. The Projects page rules (no price, no claim, nothing coming, button
+   picks Projects and reads "Book a walkthrough") did not run at the build
+   or the launch.
+4. The brief said "both live products" of three.
+
+Tests: tools/review-own-site.test.mjs, on the order as it stands.
+node --import tsx --test, site, visual-flow, website and own-products
+tests: 1042 pass, 0 fail. Other tools tests naming the order or the mended
+files: 224 pass, 0 fail.
+
+Run on the real order (free, no seat called):
+factsOf: Projects kind contact, label "Book a walkthrough"
+home buttons: Insurance Brokers, Projects, Marketing

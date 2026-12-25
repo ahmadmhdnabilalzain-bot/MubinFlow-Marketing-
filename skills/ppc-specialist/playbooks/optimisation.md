@@ -12,7 +12,9 @@ creative), client outcome sheet, change log, plan targets.
 
 ## Daily (10 minutes)
 
-1. Spend against cap, by campaign. Done when none is over 110%.
+1. Spend against cap, by campaign. Done when no day is over the platform's day
+   maximum
+   and the month is on course to the cap.
 2. Disapprovals and billing alerts.
 3. Conversion count against the 7-day average; flag a drop over 40%
    [judgment] and check tracking before blaming the market.

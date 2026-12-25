@@ -17,8 +17,8 @@ plans, audio reference and inpainting [S4][S1].
 - `prompt`: plain text. Cannot be used with `composition_plan` [S5].
 - `composition_plan`: structured plan. Cannot be used with `prompt` [S5].
 - `music_length_ms`: only with `prompt`. The reference allows 3,000 to
-  600,000 ms; the overview and pricing say 5 minutes maximum; the plan
-  guide says 10 minutes. If omitted the model chooses a length
+  600,000 ms; the overview and the plan guide say 10 minutes, the
+  pricing page says 5 minutes [S17441]. If omitted the model chooses a length
   [S5][S4][S11][S30]. Plan to 300,000 ms.
 - `model_id`: `music_v1`, `music_v2`, `music_v2_5` [S5].
 - `seed`: cannot be combined with `prompt`; reproducibility is not
@@ -167,4 +167,4 @@ styles set the genre for the whole song.
 - Not suited: a plan for a loop; use the loop prompt in
   [music craft](music-craft.md).
 - The page limits conflict (5 minutes on the price page, 10 in the
-  plan guide): treat 5 as the safe limit and test above it.
+  overview and plan guide): the adapter keeps the lower, 5 [S17441].

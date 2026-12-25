@@ -29,9 +29,9 @@ not from the maker's work.
 Rule: list every input that varies, split each into valid and invalid
 classes, write one case per class, then add cases for the boundaries.
 
-- Starting point for a caption line: valid (1 to 42 characters, 1 to 2
-  lines), invalid (0 characters; 43 or more; 3 lines; a line with a break
-  inside a name). The 42 comes from the timed-text file
+- Starting point for a caption line: valid (1 to 42 characters wide,
+  32 upright, 1 to 2 lines), invalid (0 characters; 43 or more; 3 lines; a
+  line with a break inside a name). The 42 comes from the timed-text file
   ([timed text](../measured-qc/timed-text-conformance.md)).
 - For a UAE phone field: valid mobile form, valid landline form, with and
   without the country code, Arabic-Indic digits, spaces and dashes,

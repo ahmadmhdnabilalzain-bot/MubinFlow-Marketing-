@@ -15,7 +15,7 @@
 .team__head p { color: var(--ink-2); max-width: 46ch; justify-self: end; }
 .chips { display: flex; gap: 26px; flex-wrap: wrap;
   border-bottom: 1.5px solid var(--ink); padding-bottom: 14px; }
-.chip { position: relative; border: 0; background: 0; padding: 4px 0;
+.chip { position: relative; border: 0; background: 0; padding: 5px 0;
   font: 650 15px/1 inherit; font-family: inherit; cursor: pointer;
   color: var(--ink-2);
   transition: color var(--t-hover) var(--ease-out),
@@ -141,4 +141,9 @@
   .tile .kd { grid-column: 1 / -1; grid-row: 2; }
   .process { margin-left: 0; padding-block: 44px 64px; }
   .band { padding-block: 56px 68px; }
+}
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .chip { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
 }

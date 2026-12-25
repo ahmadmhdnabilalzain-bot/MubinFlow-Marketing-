@@ -49,7 +49,7 @@ layer cannot be read while an earlier one is broken.
    time or trust, the ads are fine and the offer is the issue.
 5. **Landing page.** Compare mobile and desktop conversion, load
    time, form length, WhatsApp and call prominence, Arabic parity.
-   Hand a hypothesis list to the CRO specialist
+   Hand a hypothesis list to the Conversion Specialist
    ([review conversion](../checklists/review-conversion.md)).
 6. **Sales follow-up.** Measure response time to leads, contact
    rate, booked rate and show-up rate. Response speed is decisive:

@@ -19,7 +19,7 @@ month; correct in the next, with a note.
 2. Revenue: all delivered work invoiced; work done but not invoiced
    accrued; deferred revenue for prepaid packages.
 3. Costs: supplier bills in; accrue received but not billed; check
-   freelancers and media against purchase orders
+   suppliers and media against purchase orders
    ([procure to pay](procure-to-pay.md)).
 4. Payroll: posted, with leave and gratuity accruals.
 5. Bank: reconcile every account; list differences with age.
@@ -28,7 +28,8 @@ month; correct in the next, with a note.
    for doubtful debts after 90 days overdue [judgment].
 7. Media and pass-through: client money held, spent, left; the
    balance must tie to the client statement.
-8. VAT: collected, paid, net, return due date (see UAE tax file).
+8. VAT: we charge none now; once registered: collected, paid, net, return
+   due date (see UAE tax file).
 9. Review: variance of each line against budget and last month; any
    line off by more than 10% and AED 5,000 gets a one-line reason
    [judgment].

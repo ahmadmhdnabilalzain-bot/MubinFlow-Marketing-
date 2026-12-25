@@ -8,6 +8,9 @@ are touching. Each file ends with a "Choosing" part: which brief the
 option fits, which it does not, and why. State why the chosen option
 fits this brief and why the near ones do not.
 
+Our builder installs only the packages on its list. A tool here that is
+not on it is for the client's own repository and developer.
+
 ## The job, brief to hand-in
 
 - [Engineering build, brief to hand-in](engineering-build-to-handoff.md):

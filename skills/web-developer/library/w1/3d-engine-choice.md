@@ -15,7 +15,9 @@ compare two builds on the same machine. [judgment]
 
 3D earns its place only when the visitor can do something a photograph cannot:
 turn an object, change a part, see a dish from above, walk a space. If a
-12-second video or six photographs say the same thing, ship those (see
+12-second video or six photographs say the same thing, make no turn-it object;
+the site still carries one
+of the three depths (5bb), (see
 [video-led pages](../../frameworks/video-led-pages.md)). Default: one hero
 object and one interaction, never a full world. Depart when the client sells a
 configurable product or a venue and the budget covers the model work. The
@@ -157,10 +159,12 @@ Spline exports code for vanilla JavaScript, three.js, React, Next.js and R3F;
 animations and events are enabled only in the vanilla and React exports, and
 it draws with WebGPU first and falls back to WebGL. [S518] Its runtime package
 carries no licence field and no licence file, so the agency treats it as
-unlicensed code: use it only where the owner has accepted that, and never as
-the default. [S529] [judgment] No-code hosts can carry real 3D: one write-up
+unlicensed code: prototypes only until the managing-director agent
+settles it, as [repos](repos-w1.md) says. [S529] [judgment] No-code hosts can
+carry real 3D: one write-up
 builds a Webflow page around a three.js terrain scene, with Blender models
-exported as glTF with Draco, GSAP animation and object storage for the files.
+exported as glTF with Draco, GSAP animation (we use none, 4dx) and object
+storage for the files.
 [S523] A Spline scene is a good prototype to show a client; rebuild it in
 three.js for the shipped site when speed and SEO matter.
 
@@ -173,8 +177,9 @@ three.js for the shipped site when speed and SEO matter.
 
 ## Choosing
 
-- **No 3D**: a photograph, six stills or a 12-second video says the same.
-  The default test; 3D must let the visitor do what a photo cannot.
+- **No live 3D**: six stills from real models or a 12-second film say the
+  same, and give the depth a brand page needs (5bb). The default test;
+  live 3D must let the visitor do what film cannot.
 - **three.js**: content sites with a few scenes. **React Three Fiber**:
   an app whose state drives the scene. **Babylon.js or PlayCanvas**: a
   game-like walk-through or an editor team. **model-viewer**: one

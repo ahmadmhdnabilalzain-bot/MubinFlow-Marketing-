@@ -9,9 +9,10 @@ as seen; judged as AI characters in the account file. Newest first.
 - Link: https://www.instagram.com/reel/DejqXlQiohK/
 - Numbers: likes 107, comments 8, plays 4968
 - Caption: 477 chars, Arabic + English, 5 tags, 2 emoji
-- Caption line: “What else do I need?” - Gaby
+- Caption line: “What else do I need?” - [driver]
 - Format, length: Vertical 9:16 video, 43 seconds.
-- Hook (first 2 s): Blue BMW X5 M60i drives past city skyline with 'GABY'S X5
+- Hook (first 2 s): Blue BMW X5 M60i drives past city skyline with '[DRIVER]'S
+  X5
   M60i' title, cutting to a woman driving and a close-up of a spinning wheel.
 - Shots: 1. Wide tracking shot of blue SUV driving past skyline. 2. Medium
   close-up profile of woman driving. 3. Extreme close-up of spinning BMW
@@ -32,7 +33,7 @@ as seen; judged as AI characters in the account file. Newest first.
   and crisp contrast.
 - Texture: Smooth digital video, sharp focus on metallic paint, leather
   stitching, and brushed metal.
-- People: One blonde woman (Gaby) in a beige jacket; natural facial
+- People: One blonde woman ([driver]) in a beige jacket; natural facial
   expressions, smiling, speaking with synced lip movement, hands on steering
   wheel or door.
 - Product: Marina Bay Blue BMW X5 M60i SUV with M-tuned V8 engine, brown
@@ -41,7 +42,8 @@ as seen; judged as AI characters in the account file. Newest first.
   dealership/showroom exterior, and palm-lined city streets.
 - Transitions: Hard cuts, whip-pan/motion-blur transitions on wheel shots.
 - Effects: Subtle speed-ramping and motion blur on rolling wheel shots.
-- Motion graphics, type: Bold red/white Latin title 'GABY'S X5 M60i'; animated
+- Motion graphics, type: Bold red/white Latin title '[DRIVER]'S X5 M60i';
+  animated
   white callout lines with Arabic labels; end card with 'EVERYDAY /MPLIFIED.'
   and Arabic tagline.
 - On-screen captions: Centered white Arabic subtitles with dark drop shadow,
@@ -54,7 +56,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - Sound, mix: Engine revs and whoosh SFX on wheel/dial transitions; clean mix
   keeping voice-over prominent over music.
 - Edit pace: Fast-paced, roughly 5 cuts per 10 seconds.
-- Ending, CTA: Gaby says 'See you next time'; black end card with 'EVERYDAY
+- Ending, CTA: [driver] says 'See you next time'; black end card with 'EVERYDAY
   /MPLIFIED.', BMW M logo, and Arabic tagline 'ارتقِ بتجربتك في القيادة'.
 - Generation notes: Exact BMW X5 M60i badging, iDrive dial, and Marina Bay
   Blue paint require real product; consistent lip-sync and Arabic callout

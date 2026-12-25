@@ -33,20 +33,24 @@ export function fold(line: string): string {
 
 type Who = { name: string; title?: string };
 
-function pair(prop: string, id: number, en: string, ar?: string): string[] {
+function pair(prop: string, id: number, lang: string, one: string,
+  ar?: string): string[] {
   const p = (l: string) => `${prop};ALTID=${id};LANGUAGE=${l}`;
-  return [`${p("en")}:${esc(en)}`, ...(ar ? [`${p("ar")}:${esc(ar)}`] : [])];
+  return [`${p(lang)}:${esc(one)}`,
+    ...(ar ? [`${p("ar")}:${esc(ar)}`] : [])];
 }
 
-/** One contact card. `en` is required; `ar` adds the Arabic forms. */
+/** One contact card. `en` is the main view (Arabic in an Arabic-only
+ * kit); `ar` adds the Arabic forms beside English. */
 export function vcard(en: View, ar: View | undefined, i: number): string {
   const p = en.people[i];
   if (!p) throw new KitRefused([`no confirmed person at ${i}`]);
   const pa: Who | undefined = ar?.people[i];
-  const lines = ["BEGIN:VCARD", "VERSION:4.0", ...pair("FN", 1, p.name,
+  const L = en.lang;
+  const lines = ["BEGIN:VCARD", "VERSION:4.0", ...pair("FN", 1, L, p.name,
     pa?.name), ...(pa ? [`NICKNAME;LANGUAGE=ar:${esc(pa.name)}`] : []),
-  ...pair("ORG", 2, en.name, ar?.name),
-  ...pair("TITLE", 3, p.title, pa?.title)];
+  ...pair("ORG", 2, L, en.name, ar?.name),
+  ...pair("TITLE", 3, L, p.title, pa?.title)];
   const tels = [p.phone, ...en.phones].filter((x): x is string => !!x);
   [...new Set(tels)].forEach((t, k) => lines.push(
     `TEL;VALUE=uri;TYPE=work,voice${k === 0 ? ";PREF=1" : ""}:${telUri(t)}`));
@@ -54,7 +58,7 @@ export function vcard(en: View, ar: View | undefined, i: number): string {
   if (en.web) lines.push(`URL;TYPE=work:${en.web}`);
   if (en.address) lines.push(`ADR;TYPE=work;LABEL=${quote(en.address)}:` +
     `;;${esc(en.address)};;;;`);
-  lines.push("LANG;PREF=1:en", ...(ar ? ["LANG;PREF=2:ar"] : []));
+  lines.push(`LANG;PREF=1:${L}`, ...(ar ? ["LANG;PREF=2:ar"] : []));
   lines.push("END:VCARD");
   return lines.map(fold).join("\r\n") + "\r\n";
 }

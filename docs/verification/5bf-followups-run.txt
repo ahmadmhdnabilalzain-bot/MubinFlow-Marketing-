@@ -1,0 +1,65 @@
+LEDGER 5bf follow-ups, live dry run (no paid call, 24 December 2026).
+Real sign-up flow on a test database, real note and file writers,
+made-up client. The weekly note group has no gated Arabic yet, so an
+Arabic order reads English; Arabic-only search stays refused.
+
+# Checkout
+content order, form says dialect Emirati: dialect-held: You asked for
+"Emirati". Our Arabic check can only judge formal Modern Standard Arabic
+today, so this order is held: nothing is written or charged. To go on, choose
+formal Arabic.
+paid-social order, no ads form: form-not-filled: Your ads order needs its
+form first: the platforms you want, your goal, where in the UAE, the
+languages and your own monthly ad budget. Fill it in, then pay.
+logo-identity order, Arabic only: arabic-logo-not-ready: A logo kit in Arabic
+only is not ready yet: the Arabic lettering and guide are still being made.
+Nothing is charged. Choose English and Arabic, or wait.
+# Weekly note, en order
+en slot:
+Your search update: week 1 of 4, 2027-01-01 to 2027-01-07
+No search figures were recorded this week, because Google Search Console is
+not connected. Connect it in your account and next week's update will include
+them.
+Every figure here is what Google Search Console reported. Nothing is
+estimated.
+ar slot the same: true
+# Weekly note, ar order
+en slot:
+Your search update: week 1 of 4, 2027-01-01 to 2027-01-07
+No search figures were recorded this week, because Google Search Console is
+not connected. Connect it in your account and next week's update will include
+them.
+Every figure here is what Google Search Console reported. Nothing is
+estimated.
+ar slot the same: true
+# English order: geo and theme headings
+# Bakery
+
+> Bakery
+
+## Pages
+
+- [Bakery](https://client.example/)
+
+no,language,form,question,chatgpt,claude,perplexity,gemini,google-ai-overvi
+ews
+# Keyword themes and content briefs
+
+https://client.example/ · 2027-01-01
+
+No volume data: these are words people may type, read from your pages, your
+areas and the sector. No search volume, rank or difficulty was measured, and
+none is claimed.
+
+## Bread
+
+Basis: sector pack
+
+| EN |
+| --- |
+
+### Brief
+
+- Page: new page
+- Head term: -
+

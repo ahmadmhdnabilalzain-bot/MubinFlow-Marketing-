@@ -22,7 +22,7 @@ function show(p) {
   $('tag').textContent = p.tag;
   $('title').textContent = p.title;
   document.documentElement.dataset.theme = p.dark ? 'dark' : 'light';
-  $('poster').src = `/posters/${p.name}.jpg`;
+  $('poster').src = `${import.meta.env.BASE_URL}posters/${p.name}.jpg`;
   for (const b of $('pick').children) {
     b.setAttribute('aria-current', String(b.dataset.name === p.name));
   }

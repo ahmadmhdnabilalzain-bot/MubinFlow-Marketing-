@@ -20,7 +20,8 @@ const seams = socialSeams({ arabicGate: standInArabic, base, jobsRoot,
     seat: async () => ({ ok: true }), revise: async (_b, p) => p },
   pictures: async () => ({ bytes: standInPng(), standIn: true }),
   describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
-  briefOf: async () => ({ business: 'K', offer: 'from 7 am to 3 pm',
+  briefOf: async () => ({ languages: ['en'],
+      business: 'K', offer: 'from 7 am to 3 pm',
     sector: 'bakery', goals: 'orders', tone: 'warm' }) });
 const AT = '2026-12-21T08:00:00Z';
 const set = await seams.makeSet('c1', 'o-receipt', 1, AT);

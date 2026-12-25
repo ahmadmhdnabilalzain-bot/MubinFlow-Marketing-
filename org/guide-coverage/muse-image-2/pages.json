@@ -1,0 +1,202 @@
+{
+ "pages": [
+  {
+   "url": "meta:docs/muse-image.md",
+   "read": "2026-12-24",
+   "sha256": "af2bb81de98bd64c3e847b7adbd2d620b0ec18c2f2d41deb48ef529d500ce408",
+   "advice": [
+    {
+     "say": "describe subject, setting, style, framing; quote words",
+     "in": "picture-muse-image-2.md#Writing"
+    },
+    {
+     "say": "up to 10 images, combine by role",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "sizes, counts, formats",
+     "in": "picture-muse-image-2-road.md#Fields on fal"
+    },
+    {
+     "say": "references for video",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "safety and zero data retention",
+     "in": "picture-muse-image-2-road.md#Safety and keeping"
+    },
+    {
+     "say": "auth, SDK, uploads, errors",
+     "leftOut": [
+      "API code, keys and uploads are the adapter’s, not prompt",
+      "advice"
+     ]
+    },
+    {
+     "say": "the Muse Image 1 section",
+     "leftOut": [
+      "Muse Image 1 only (Responses API, search, stored turns);",
+      "not this model"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/muse-image.md",
+   "read": "2026-12-24",
+   "sha256": "299eb98fbcb4d0d76f6204b2dc5568d04564f0b20303893e5262c9ebadf70cfa",
+   "advice": [
+    {
+     "say": "recipe list",
+     "leftOut": "index or overview; the advice is on the pages it lists"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/precise-multi-turn-edit.md",
+   "read": "2026-12-24",
+   "sha256": "d471571cb56c9c12df8e4b11db45a216343ad8fbf8db3c5bfb76ca8d72a1b68e",
+   "advice": [
+    {
+     "say": "one change a turn, name what stays",
+     "in": "picture-muse-image-2.md#Editing"
+    },
+    {
+     "say": "feed output back",
+     "in": "picture-muse-image-2.md#Editing"
+    },
+    {
+     "say": "same size and PNG",
+     "in": "picture-muse-image-2.md#Editing"
+    },
+    {
+     "say": "check where it changed",
+     "in": "picture-muse-image-2.md#Editing"
+    },
+    {
+     "say": "diff map code",
+     "leftOut": [
+      "API code, keys and uploads are the adapter’s, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/anchored-image-series.md",
+   "read": "2026-12-24",
+   "sha256": "9cec7374563088b31c18951a2ce54e899a8bd5c3dbbab3b248fc0f0a92e60c97",
+   "advice": [
+    {
+     "say": "anchor every recurring subject",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "letter the page last",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "compare with references",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "chained turns by response id",
+     "leftOut": [
+      "Muse Image 1 only (Responses API, search, stored turns);",
+      "not this model"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/image-generation-basics.md",
+   "read": "2026-12-24",
+   "sha256": "a502ad0054ed672d7c96ecba6af9e289c96e5796d7b1f20ade12bae2d9685916",
+   "advice": [
+    {
+     "say": "generate, chain and compose by response id",
+     "leftOut": [
+      "Muse Image 1 only (Responses API, search, stored turns);",
+      "not this model"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/image-editing-with-reasoning.md",
+   "read": "2026-12-24",
+   "sha256": "8c79aff5d874b7588998f64be1d291fd88b3620ba024f18a2f56adb10b0eea7f",
+   "advice": [
+    {
+     "say": "keep the true condition of goods",
+     "in": "picture-muse-image-2.md#Editing"
+    },
+    {
+     "say": "multi-turn edits by response id",
+     "leftOut": [
+      "Muse Image 1 only (Responses API, search, stored turns);",
+      "not this model"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/search-grounded-image-generation.md",
+   "read": "2026-12-24",
+   "sha256": "b8fe770b1fa3b726c423b23fda00072feb9d6b9186505dc0fb70e4ec8166fe4c",
+   "advice": [
+    {
+     "say": "web search before rendering",
+     "leftOut": [
+      "Muse Image 1 only (Responses API, search, stored turns);",
+      "not this model"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/media-generation.md",
+   "read": "2026-12-24",
+   "sha256": "84be5b8065f0aaf65aa4638ff6676d5db4bf084f8c366dd744a36204ee0e3c65",
+   "advice": [
+    {
+     "say": "mode overview",
+     "leftOut": "index or overview; the advice is on the pages it lists"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/models.md",
+   "read": "2026-12-24",
+   "sha256": "7f51b4d08eb775e5e257001483213285a49ac48340dbbeb7b770aafaf4ee1365",
+   "advice": [
+    {
+     "say": "model list",
+     "leftOut": "index or overview; the advice is on the pages it lists"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/overview.md",
+   "read": "2026-12-24",
+   "sha256": "2a3241d72a412fa1e233a2a827ee2974b9dc8b822267a8255205b78f4ba9f1ab",
+   "advice": [
+    {
+     "say": "product overview",
+     "leftOut": "index or overview; the advice is on the pages it lists"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/pricing-rate-limits.md",
+   "read": "2026-12-24",
+   "sha256": "11f642daf9ef04309653421f6521a568bebbb8c94c8417196520e02f84cd5867",
+   "advice": [
+    {
+     "say": "per-picture price",
+     "in": "picture-muse-image-2-road.md#Fields on fal"
+    }
+   ]
+  }
+ ]
+}

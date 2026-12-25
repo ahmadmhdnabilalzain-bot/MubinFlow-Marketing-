@@ -26,7 +26,7 @@ same message what it will do the day the money arrives.
   theirs.
 - Day 45: evidence file complete; legal route chosen (below).
 
-Run `node skills/managing-director/scripts/agency-sums.mjs ageing` for
+Apply by reading `skills/managing-director/scripts/agency-sums.mjs ageing` for
 the ageing table; a payment due today is not overdue. Starting point
 for the tone: the first two messages assume an error in the client's
 payment run, because most are.
@@ -135,5 +135,5 @@ Worked case: Hadiqa Organics (fictional) owes AED 33,000 for an unpaid
 new order, 40 days late. The agency sends the day-21 demand with five
 days to pay, pauses work on day 30, and on day 45 files for a payment
 order with the SOW, the request-routing approval email and the invoice.
-The managing director offers a two-part payment plan with dates in
-the same message; the sum is not reduced and no discount is given.
+No instalments are offered and the sum is not reduced; the message
+says work restarts the day it arrives (4qs).

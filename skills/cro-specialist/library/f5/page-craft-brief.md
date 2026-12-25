@@ -31,7 +31,7 @@ proposition](headline-and-value-prop.md), [channel scent](channel-scent.md),
 5. For a repeat product: write the subscription offer and the cancel
    path first.
 6. Decide on video: yes or no, with the position and file budget.
-7. Run the cheap tests: five-second on the first screen, 50 people.
+7. Run the cheap tests: five-second on the first screen, task-visitor runs.
 8. Pick the first live test (one change, one metric) and size it.
 9. Send claims to the [claims
    cross-check](../../frameworks/claims-cross-check.md) and Arabic wording to

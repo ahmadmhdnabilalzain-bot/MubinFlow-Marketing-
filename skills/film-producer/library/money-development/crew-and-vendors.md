@@ -1,5 +1,7 @@
 # Crew hierarchy, vendor shortlisting and running several desks
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T22, T23, T27. Role names follow the common
 shoot structure taught in production-management textbooks; the
 function matters more than the title. [judgment]
@@ -52,7 +54,7 @@ reserve, no transport). A quote is compared line by line.
 
 ## Running several desks at once
 
-The compositor pack holds a method for several vendors and desks;
+The compositing pack holds a method for several vendors and desks;
 use it in a hybrid film and read it by name, not copied here. The
 producer adds:
 

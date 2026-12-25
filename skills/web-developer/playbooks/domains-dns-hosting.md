@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14 (Let's Encrypt, HSTS preload, Cloudflare CNAME
 flattening, AWS regions and IANA .ae pages read again; S18917 to
-S18921). Sender rules: read by the crm-email-specialist pack.
+S18921). Sender rules: read by the crm-email pack.
 
 **Trigger**: new site or move, new sending service, mail going to spam,
 certificate trouble, or domain renewal.
@@ -18,8 +18,8 @@ change (4rz).
    host and mail host are named.
 2. **Domain ownership.** The client owns the registration, in their
    own registrar account, with two named contacts and a shared role
-   mailbox. Never hold a client's domain in an agency account without
-   a written agreement. [judgment] For `.ae`, see
+   mailbox. Never hold a client's domain
+   in an agency account (4rz). [judgment] For `.ae`, see
    [UAE specifics](../uae.md): registration is through an accredited
    registrar. [S99]
 3. **Lower the TTL** 72 hours before a move (to 300 seconds; earlier if
@@ -65,25 +65,26 @@ change (4rz).
      DMARC is specified by RFC 9989, which obsoletes RFC 7489. [S113]
    - Bulk senders to Gmail need SPF, DKIM and DMARC and one-click
      unsubscribe on marketing mail. [S111] The spam-rate target is the
-     one in the crm-email-specialist pack's deliverability playbook:
+     one in the crm-email pack's deliverability playbook:
      aim under 0.10 per cent and never reach 0.30. Yahoo adds
      the same expectations and processing unsubscribes within two
      days, which is the mailbox provider's limit [S112]; the UAE
      working rule is stricter: act at once, at most 24 hours (see the
      electronic-marketing file of the
-     [compliance](../../compliance/SKILL.md) pack). Hand marketing-email
-     set-up detail to the
-     crm-email-specialist.
-   Done when a test message to a Gmail inbox shows SPF, DKIM and DMARC
-   as pass.
+     [compliance](../../compliance/SKILL.md) pack). We sell no email
+     campaigns; the client's mail provider handles that set-up.
+   Done when the client's test message to a Gmail inbox shows SPF,
+   DKIM and DMARC as pass.
 9. **Hosting location.** Choose near visitors: UAE regions exist at AWS
    (me-central-1, opt-in) and Azure (UAE North Dubai, UAE Central Abu Dhabi
    restricted); Google Cloud lists no UAE region (the nearest is outside the
    UAE). [S119][S120][S121] A CDN with a Dubai city location covers static
    assets. [S122] AWS's regions table, read 2026-12-14, lists Middle East (UAE)
-   `me-central-1`. [S18920] Measure from UAE mobile.
-10. **Verify.** Check the live site from two networks, the
-    certificate chain, the redirect from `www` to apex (or the reverse),
+   `me-central-1`. [S18920] Judge from field data
+   for UAE visitors; no UAE phone is here.
+10. **Verify.** Check the live site from here and ask the client to
+    check from their own network; check the certificate chain,
+    the redirect from `www` to apex (or the reverse),
     email tests, and the old host kept for a week as fallback.
 11. **Document** the record sheet and renewal dates in the hand-over
     notes.

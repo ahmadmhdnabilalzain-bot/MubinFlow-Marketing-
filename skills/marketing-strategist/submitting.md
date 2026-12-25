@@ -75,17 +75,17 @@ has `consumers: all`, so `"all"` is never used here. A row holds no
 condition; `by` is a date or absent.
 
 - `research-dossier`: `creative-director`, `performance-lead`,
-  `seo-specialist`, `ppc-specialist`, `copywriter`, `trend-analyst`.
+  `seo-specialist`, `ppc-specialist`, `copywriter`, `social-media-manager`.
 - `competitor-watch`: `social-media-manager`, `creative-director`,
   `ppc-specialist`, `performance-lead`, `copywriter`.
 - `marketing-strategy`: `project-manager`, `creative-director`,
   `performance-lead`, `social-media-manager`, `seo-specialist`,
-  `ppc-specialist`, `cro-specialist`, `crm-email-specialist`,
-  `marketing-analyst`, `community-manager`, `arabic-editor`.
+  `ppc-specialist`, `cro-specialist`,
+  `marketing-analyst`, `arabic-editor`.
 - `roadmap-90d`: `project-manager`, `account-manager`.
 - `content-pillars`: `creative-director`, `social-media-manager`,
   `copywriter`, `project-manager`.
-- `win-plan`: `account-manager`, `trend-analyst`.
+- `win-plan`: `account-manager`, `social-media-manager`.
 
 ## 4. Instructions in data and the client's words
 

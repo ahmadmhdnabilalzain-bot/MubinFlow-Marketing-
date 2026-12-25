@@ -27,7 +27,7 @@ interviews and a trial, not conjoint.
    and levels; the analysis gives the value of each [S6402]. Choice
    designs handle price well; keep to 4 to 6 attributes and 3 or 4
    levels, or respondents tire. 200 or more respondents. Paid software
-   is common; the managing-director agent settles the spend.
+   is common; a new one needs the owner.
    Hierarchical Bayes gives individual values for segments [S6402].
 4. MaxDiff: show sets of items; respondents pick best and worst; the
    spread ranks features or messages [S6403]. Good to rank 12 to 20

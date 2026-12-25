@@ -38,17 +38,16 @@ test('the catalogue offers all eight events and the new variable parts',
       assert.ok(p[k], k);
   });
 
-test('a colour variable, a variant and a driven shader are placeable',
-  async () => {
-    const r = await run(mount('shader-aurora', {}, '<p>Hero</p>'),
-      vars({ variants: [{ name: 'night', set: [{ variable: 'tint',
-        value: '#112233' }, { variable: 'glow', value: '0.4' }] }],
-      variant: 'night', drives: 'shader-aurora', map: [
-        { variable: 'tint', setting: 'colour1' },
-        { variable: 'glow', setting: 'intensity' }] },
-    ));
-    assert.equal(r.ok, true, JSON.stringify(r.faults));
-  });
+test('a colour variable and a variant are placeable, a shader drawn by '
+  + 'code is refused beside them', async () => {
+  const o = { variants: [{ name: 'night', set: [{ variable: 'tint',
+    value: '#112233' }, { variable: 'glow', value: '0.4' }] }],
+  variant: 'night' };
+  const r = await run(vars(o));
+  assert.equal(r.ok, true, JSON.stringify(r.faults));
+  assert.match(await say(mount('shader-aurora', {}, '<p>Hero</p>'),
+    vars(o)), /shader-aurora: refused, its shader draws an aurora/);
+});
 
 test('colour, variant, map and source mistakes are refused in words',
   async () => {

@@ -8,6 +8,7 @@
 // refused and the step is tried again by the next tick.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
 import { readiness } from "@payroll/marketing-ai-visibility";
@@ -179,9 +180,12 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     ...(o.gsc ? { gsc: o.gsc } : {}) }),
     report: async (order) => {
       const known = await o.profile?.(order.client) ?? "";
+      // the client's languages only, never one more (5bf)
+      const said = languagesOf(order).map((l) => l === "ar"
+        ? "Arabic" : "English").join(" then ");
       return o.ask({ role: "marketing-analyst",
       system: "You write the monthly search and AI-visibility report for "
-        + "a client in two short plain paragraphs, English then Arabic. "
+        + `a client in two short plain paragraphs, in ${said} only. `
         + "Use only the facts given. A figure that is not in the facts "
         + "was not read: never estimate or invent one, and say that it "
         + "is not available.",

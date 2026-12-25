@@ -1,0 +1,15 @@
+Review of W-FILM-METHOD, 24 December 2026. Free: nothing was sent.
+
+Mended, each with a test in tools/social-genfilm-review.test.mjs:
+- a folder name passed as a file on file;
+- the order's own plate passed as a made cast or place picture;
+- "no people" passed although a shot had a person;
+- national dress named in Arabic was not caught;
+- a test result was dropped when another order had the same piece id;
+- the beat rule had lost its whole-frame tempos for 30 fps motion.
+
+node --test tools/social-genfilm*.test.mjs tools/sound-craft-plan.test.mjs
+  tools/people-*.test.mjs
+  pass 236, fail 4 (espeak-ng is not on this host; the same 4 fail on the
+  lead branch)
+node tools/check-lines.mjs: ok

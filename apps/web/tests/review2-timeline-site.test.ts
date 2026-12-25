@@ -58,11 +58,11 @@ describe("motion steps", () => {
     expect(ids([doc("website-design")])).not.toContain("website-motion");
   });
   it("are not listed for a still page", () => {
-    expect(ids([doc("website-design"), choice("static")]))
+    expect(ids([doc("website-design"), choice("live-3d")]))
       .not.toContain("website-motion");
   });
   it("are listed when the choice moves", () => {
-    expect(ids([doc("website-design"), choice("animated")])[0])
+    expect(ids([doc("website-design"), choice("film")])[0])
       .toBe("website-motion");
   });
 });

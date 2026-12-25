@@ -64,7 +64,8 @@ only the stock smiles.
 - State the entry condition (salary, deposit) beside each plan.
 - An accent used on everything stops being an accent; keep it for actions.
 - Replace stock smiles with one picture that could only be this city.
-- Consider a logo that carries both scripts for a bilingual market.
+- Carry both scripts in the logo only where the client already uses an
+  Arabic name.
 
 ## Suits and does not suit
 

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { headlineFaults } from './lib/site-headline.mjs';
+import { byLanguage } from './lib/site-page-text.mjs';
 
 const SIGNED = 'شاهد أنظمة أعمال متكاملة مبنية للعمل الذي تؤديه.';
 const PLURAL = 'شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.';
@@ -28,13 +29,14 @@ test('another headline is refused', () => {
 });
 
 test('the guard holds the Arabic home headline to it', () => {
-  const file = 'jobs/mubinflow-ae-site/order.json';
+  const file = 'jobs/fixtures-own-site/order.json';
   // the order is in the repository: a missing one is a failure, not a pass
   assert.ok(fs.existsSync(file), file);
   const doc = JSON.parse(fs.readFileSync(
     'lab/w-site-docs/samples/website-copy.json', 'utf8'));
+  doc.body = byLanguage('website-copy', doc.body);
   const home = doc.body.pages.find((p) => p.path === '/');
-  home.arabic = home.arabic.replace(/^# .*/, '# اشتروا الآن.');
+  home.text.ar.body = home.text.ar.body.replace(/^# .*/, '# اشتروا الآن.');
   assert.match(guardFaults(JSON.parse(fs.readFileSync(file, 'utf8')),
     'website-copy', doc).join(), /signed headline/);
 });

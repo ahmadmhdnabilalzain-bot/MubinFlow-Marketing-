@@ -18,7 +18,7 @@ automotive, and food and hospitality sites.
 - [studios.md](studios.md): 11 studios and portfolios.
 - [showcase-3d.md](showcase-3d.md): 6 award-style 3D sites.
 - [tech.md](tech.md): 9 technology products.
-- [automotive.md](automotive.md): 10 car makers and one configurator.
+- [automotive.md](automotive.md): 9 car makers and one configurator.
 - [food-hospitality.md](food-hospitality.md): 5 food, hotel, consumer.
 - [findings.md](findings.md): what recurs, with the numbers.
 - [libraries-seen.md](libraries-seen.md): library counts and licences.

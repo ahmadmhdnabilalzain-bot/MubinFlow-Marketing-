@@ -36,6 +36,7 @@ export type LiOptions = {
 
 /** What a checker is asked, and answers. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "linkedin"; kind: "image" | "video"
     | "document"; file: string; bytes: Uint8Array;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;

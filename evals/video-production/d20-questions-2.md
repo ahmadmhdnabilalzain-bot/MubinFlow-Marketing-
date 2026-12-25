@@ -63,7 +63,7 @@ File: `structure.md`
 ### V42
 (E) How many English words in a 25 s read?
 
-Expected answer: 55 to 65 at 130 to 160 words a minute.
+Expected answer: 55 to 62 at 130 to 150 words a minute.
 File: `preproduction.md`
 
 ### V43
@@ -148,7 +148,8 @@ File: `editing.md`
 ### V56
 (S) A hands-on story cut?
 
-Expected answer: A person in an app; the agent writes the list.
+Expected answer: The client's editor in their own app, from the agent's
+list; otherwise the agent builds the cut.
 File: `editing.md`
 
 ### V57

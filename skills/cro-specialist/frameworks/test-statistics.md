@@ -18,7 +18,7 @@ small-sample decisions](../../measurement/small-sample-decisions.md); ranges:
 Use it before every A/B test and when reading any result. Do not use it
 to justify a change that is cheap, reversible and fixes a clear defect
 (a broken button, a missing field label): ship that without a test and
-monitor.
+read the figures before and after.
 
 ## Step 1: size the test before proposing it
 
@@ -158,8 +158,9 @@ SRM [S21], so expect it.
    alpha by the number of comparisons) or name one primary comparison
    in advance, and size the test for the adjusted alpha.
 8. Novelty: a new element can win for the first days because it is
-   new, then fade. Compare week 1 with week 2 and monitor two weeks
-   after launch ([roll-out](../playbooks/rollout-and-learning.md)).
+   new, then fade. Compare week 1 with week 2 and read two weeks of
+   figures after launch
+   ([roll-out](../playbooks/rollout-and-learning.md)).
 
 ## Bundled changes and many arms
 

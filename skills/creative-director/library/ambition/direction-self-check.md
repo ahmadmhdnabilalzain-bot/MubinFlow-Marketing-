@@ -35,7 +35,8 @@ seven passes is the floor.
 ## The second pass
 
 Honesty, no invented proof, no compliance claim, regulator wording,
-consent, UAE only, British spelling, no "AI" in client-facing words.
+consent, UAE only, British spelling; say "smart", and "AI" never as
+a headline or selling point.
 A failure changes the claim; it does not flatten the idea.
 
 ## Hand-over note

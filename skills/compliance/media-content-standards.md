@@ -192,9 +192,11 @@ quoting it as current [unverified].
 
 ## Failure modes and what to check first
 
-- A complaint or takedown notice arrives: check the post date, the
-  label, the claim evidence and whether a sector approval existed.
-  Remove or edit first, then tell the client in writing.
+- A customer complaint or platform takedown: check the post date, the
+  label, the claim evidence and any sector approval; pause or fix
+  first, then tell the client in writing. A regulator, court, police or
+  lawyer contact: delete and edit nothing ([stop rules](stop-rules.md)
+  rule 1).
 - A creator posts different copy from the approved brief: you still
   face the rule on endorsements [S2]. Require approval before posting.
 - Check in this order: religion and symbols; people in frame and

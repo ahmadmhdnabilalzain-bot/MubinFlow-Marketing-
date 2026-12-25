@@ -1,0 +1,31 @@
+Sideways-scroll mend, live runs (branch claude/w-overflow-check).
+Real Chromium; phone widths emulate a phone. Read from built files.
+
+Planted pages (tools/site-overflow.test.mjs): 7 of 8 tests failed
+before the mend (the page that fits passed); all 8 pass after.
+
+Built sites at all seven widths (320 to 1920 and 844 sideways):
+jobs/mubinflow-ae-site/build/404.html: fits all 7
+jobs/mubinflow-ae-site/build/ar/about.html: fits all 7
+jobs/mubinflow-ae-site/build/ar/contact.html: fits all 7
+jobs/mubinflow-ae-site/build/ar/index.html: fits all 7
+jobs/mubinflow-ae-site/build/ar/insurance-brokers.html: fits all 7
+jobs/mubinflow-ae-site/build/ar/marketing.html: fits all 7
+jobs/mubinflow-ae-site/build/ar/privacy.html: fits all 7
+jobs/mubinflow-ae-site/build/ar/terms.html: fits all 7
+jobs/mubinflow-ae-site/build/en/about.html: fits all 7
+jobs/mubinflow-ae-site/build/en/contact.html: fits all 7
+jobs/mubinflow-ae-site/build/en/index.html: fits all 7
+jobs/mubinflow-ae-site/build/en/insurance-brokers.html: fits all 7
+jobs/mubinflow-ae-site/build/en/marketing.html: fits all 7
+jobs/mubinflow-ae-site/build/en/privacy.html: fits all 7
+jobs/mubinflow-ae-site/build/en/terms.html: fits all 7
+jobs/mubinflow-ae-site/build/index.html: fits all 7
+jobs/mubinflow-app-look/page/index.html: fits all 7
+jobs/mubinflow-app-look/directions/a.html: 320px is 330 wide
+jobs/mubinflow-app-look/directions/b.html: fits all 7
+jobs/mubinflow-app-look/directions/c.html: fits all 7
+
+a.html at 320 is 10 to 12 px too wide (it moves); nav and canvases
+stick out.
+It is an app-look mock-up, not a published site.

@@ -36,8 +36,11 @@ test('a refused rebuild leaves the last good build in place', async () => {
   fs.writeFileSync(path.join(out, 'index.html'), 'good');
   const d = setup(dir);
   const record = { artifact: 'website-build', buildDir: 'build' };
-  const r = await siteStep({ file: path.join(dir, 'order.json'),
-    order: { ...d.order, records: [record] } }, d.concept,
+  const order = { ...d.order, records: [record] };
+  // the step reads the record from the order file as it now stands
+  fs.writeFileSync(path.join(dir, 'order.json'), JSON.stringify(order));
+  const r = await siteStep({ file: path.join(dir, 'order.json'), order },
+    d.concept,
   { name: 'MubinFlow', assets: [], harden: false }, { hero: () => null });
   assert.equal(r.ok, false);
   assert.equal(read(path.join(out, 'index.html')), 'good');

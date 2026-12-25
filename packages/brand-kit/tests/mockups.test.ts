@@ -60,14 +60,22 @@ describe("mock-up scenes", () => {
 });
 
 describe("mock-ups in the kit", () => {
-  it("writes the scenes into the zip folder mockups/", async () => {
+  it("writes no drawn scene, and says why for each", async () => {
     const kit = await plainKit();
-    const paths = kit.files.filter((f) => f.path.startsWith("mockups/"))
-      .map((f) => f.path);
-    expect(paths).toHaveLength(4);
+    expect(kit.files.filter((f) => f.path.startsWith("mockups/")))
+      .toEqual([]);
     const row = MATRIX.find((r) => r.id === "mockups")!;
-    expect(row.paths("sidra", lockupNames(id))).toEqual(paths);
-    expect(JSON.parse(kit.manifest).matrix.mockups).toEqual(paths);
+    expect(row.status).toBe("none");
+    expect(row.paths("sidra", lockupNames(id))).toEqual([]);
+    const owed = kit.pictureSeat;
+    expect(owed).toHaveLength(4);
+    expect(owed[0]!.reason).toContain("objects drawn in code");
+    expect(owed[0]!.next).toContain("picture seat");
+    // the team reads it in the kit itself, scene by scene
+    const note = kit.files.find((f) => f.path === "notes/hand-over.md")!;
+    const said = new TextDecoder().decode(note.bytes);
+    expect(said).toContain("Left out: mock-ups");
+    for (const o of owed) expect(said).toContain(o.path);
     expect(kit.checks.filter((c) => !c.ok)).toEqual([]);
   }, 120000);
 });

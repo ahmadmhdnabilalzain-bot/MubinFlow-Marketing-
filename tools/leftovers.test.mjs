@@ -61,7 +61,7 @@ test('claude CLI runs in a clean dir, not where CLAUDE.md is', async () => {
       assert.deepEqual(fs.readdirSync(seen), []);
       return { on() {} };
     };
-    spawnClaude(['-p'], {}, fake);
+    spawnClaude(['-p', '--model', 'claude-sonnet-5-6'], {}, fake);
     assert.notEqual(fs.realpathSync(seen), fs.realpathSync(caller));
     assert.equal(fs.existsSync(path.join(seen, 'CLAUDE.md')), false);
     assert.equal(fs.realpathSync(claudeCwd({ repo: true }).dir),

@@ -1,0 +1,26 @@
+{
+ "topic": "graphic",
+ "read": "2026-12-24",
+ "items": [
+  {
+   "question": "Are social image prompts written before an accepted quote?",
+   "answer": [
+    "Open: the settled answer says full price once the intake is",
+    "complete, before any concept, with no quote to accept first; the",
+    "playbook writes prompts before the quote and generates only after",
+    "the client approves agency-recommendation."],
+   "condition": ["Every service sold through an order."],
+   "authority": ["org/settled/ANSWERS.md, when does the client pay"],
+   "date": "2026-12-24",
+   "places": [
+    {"file":
+     "skills/graphic-designer/playbooks/image-prompts-after-intake.md",
+     "line": 8, "says": "planned before the quote",
+     "becomes": "lead decides the flow; not mended"},
+    {"file": "skills/graphic-designer/SKILL.md", "line": 19,
+     "says": "final image prompts before the quote",
+     "becomes": "as above"}
+   ]
+  }
+ ]
+}

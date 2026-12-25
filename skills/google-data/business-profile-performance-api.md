@@ -2,9 +2,9 @@
 
 Verified: 2026-12-14 on the reference pages [S37021][S37022]
 [S37023][S37024][S37025][S37026]. Mapping advice is the agency's
-[judgment]. The product's adapter does not call this API
-([adapter today](adapter-today.md)); it is a manual or analyst pull
-with the owner's consent and the `business.manage` scope.
+[judgment]. The product calls its daily series with the owner's
+consent and the `business.manage` scope (`packages/connect-gbp`,
+`read.ts`); the monthly keyword call was not found there.
 
 Read when a client wants calls, direction requests, website clicks or
 search impressions for a listing, or an old report built on the

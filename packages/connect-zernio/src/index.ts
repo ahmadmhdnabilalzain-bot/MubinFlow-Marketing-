@@ -5,5 +5,6 @@ export * from "./accounts";
 export * from "./calendar";
 export * from "./insights";
 export * from "./campaign";
+export { postTimeFault } from "./time";
 export { createZernio, fetchHttp, type Http } from "./client";
 export { fakeZernio, type FakeZernio } from "./fake";

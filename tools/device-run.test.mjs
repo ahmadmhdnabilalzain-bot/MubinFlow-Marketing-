@@ -12,7 +12,7 @@ const seen = [];
 const engine = (name, wide = false) => ({ launch: async () => ({
   newContext: async (d) => { seen.push([name, d.viewport.width]);
     return { newPage: async () => ({ goto: async () => {},
-      evaluate: async () => wide }) }; },
+      evaluate: async () => ({ over: wide }) }) }; },
   close: async () => {} }) });
 
 test('every profile is launched with its device descriptor', async () => {

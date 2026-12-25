@@ -87,8 +87,9 @@ export type Hand = ReturnType<typeof hand>;
  * fixed instant unless given); it is `h.time.ms`. */
 export async function host(db: SqlRunner, deps: HostDeps = {},
   extra: Partial<HostConfigInput> = {}) {
-  const r = await buildHost(config(extra), { db, env: ENV,
-    now: hand(), ...deps });
+  // the scripted model reads no mail: a stand-in lets a sum go
+  const r = await buildHost(config(extra), { db, env: ENV, now: hand(),
+    mailReader: async () => ({ ok: true, reason: "" }), ...deps });
   if (!r.ok) throw new Error(r.message);
   return r.host;
 }

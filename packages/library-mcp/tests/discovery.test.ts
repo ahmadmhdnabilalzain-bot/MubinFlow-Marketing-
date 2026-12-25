@@ -71,7 +71,7 @@ describe("discovery files", () => {
     const x = marketingSitemap(open, cat);
     expect((x.match(/<loc>/g) ?? []).length).toBeGreaterThan(
       cat.items.length + 8);
-    expect(x).toContain("<loc>https://a.test/r/effect-orb.json</loc>");
+    expect(x).toContain("<loc>https://a.test/r/effect-beams.json</loc>");
     expect(x).toContain("<loc>https://a.test/mcp/claude-code</loc>");
   });
   it("llms files name every tool and every catalogue item", () => {
@@ -98,7 +98,7 @@ describe("discovery files", () => {
     }
     expect(t).toContain("Weight tells what an item costs");
     expect(t).toContain("npx shadcn@latest add https://a.test/r/"
-      + "effect-orb.json");
+      + "effect-beams.json");
   });
   it("the hub shows every client's text and real results", () => {
     const h = marketingHubMarkdown(open, cat);

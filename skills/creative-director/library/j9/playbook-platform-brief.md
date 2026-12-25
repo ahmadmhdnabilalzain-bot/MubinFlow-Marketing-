@@ -18,7 +18,8 @@ gate record.
    [compliance](../../../compliance/SKILL.md) for the rule.
 6. People pass: [representation](representation.md) grid.
 7. Season pass: [seasons](uae-season-codes.md) and the calendar.
-8. Capacity pass: [studio capacity](studio-capacity.md); run the script.
+8. Capacity pass, only for a client's own team:
+   [studio capacity](studio-capacity.md); the check reads the hours.
 9. Write the hand-in.
 
 ## Hand-in template
@@ -29,17 +30,18 @@ gate record.
 - Claim ledger: claim, evidence, date, approver.
 - People grid.
 - Risks and fallback.
-- Capacity: hours, utilisation.
+- Capacity (client's own team only): hours, utilisation.
 
 ## Quality gate (all yes to pass)
 
 - The idea reads without a medium.
 - Every claim has evidence and an approver.
 - A worst-case render or crop was checked.
-- Arabic and English both read at full size.
+- Every language the piece carries reads at full size.
 - Flash and motion limits met [S8501] [S8502].
-- Hours fit under the utilisation line.
-- No step asked the owner; the managing director agent decides.
+- A client team's hours fit under the utilisation line.
+- Any new paid tool or service went to the owner (4gi); the rest was
+  settled by the managing-director agent.
 
 ## Worked example 1: Nakhla Orchard
 

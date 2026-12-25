@@ -24,8 +24,8 @@ a month's notice for a rate change [S16900].
 Per delivered message in AED, +971 row, effective 1 October 2026
 [S16901]: marketing 0.2115; utility 0.0576; authentication 0.0576;
 service 0.0576. The 1 January 2027 card repeats them [S16902]. The
-costing analyst's rate card holds the same line, dated, for quotes. A quote
-still carries the date read and the rate as symbols (r_marketing and so
+costing pack's rate card holds the same line, dated, for estimates. An
+estimate still carries the date read and the rate as symbols (r_marketing and so
 on), because the next change is on a quarter day [S16900].
 
 - Marketing costs about 3.7 times utility or service in the UAE
@@ -36,7 +36,8 @@ on), because the next change is on a quarter day [S16900].
   the UAE list rate holds to 100,000 a month, so a small client prices
   at the list rate [S16902].
 - Convert any USD figure at the Central Bank of the UAE rate read on
-  the day of the quote, and record that date [S830].
+  the day of
+  the estimate, and record that date [S830].
 - The marketing site (business.whatsapp.com) still says four categories,
   free service messages and 72 hours. It lags: the developer page, dated
   11 December 2026, and the AED workbook govern [S16900][S16903].
@@ -87,8 +88,9 @@ and the break-even sheet ([break-even](break-even.md)) uses that figure.
 
 ## Rules for the agent
 
-- Reply to every ad click inside the free window by hand or by flow; a
-  slow first reply loses the free window and the lead together
+- The client's team replies to every ad click inside the free window;
+  a slow first reply loses the free window and the lead together. We
+  do not answer the client's chats or send messages for them
   [judgment].
 - Re-engagement after the window closes needs a template and a user who
   opted in; messaging a user who never agreed breaks WhatsApp's rules
@@ -124,7 +126,7 @@ from desktop or web. Each chat gets one reply, one booking template
 reminder all free inside the window, so AED 0. The 20: the reply is a
 service message (free while the number is under 1,000 a month), booking
 and reminder are 2 utility messages each, 20 x 2 x 0.0576 = AED 2.30.
-Add a marketing follow-up to all 100 after the window: 100 x 0.2115 =
-AED 21.15, nine times the whole utility cost, which is why the funnel
-stops at utility unless the client opted the person in for offers
-[S16901][judgment]. A third-party bot would add its own fee.
+A marketing follow-up to all 100 after the window would cost 100 x
+0.2115 = AED 21.15, nine times the whole utility cost; the funnel
+stops at utility, and we send no campaign message [S16901][judgment].
+A third-party bot would add its own fee.

@@ -206,8 +206,9 @@ advice; check the primary source and note the date read before acting.
    owner and a refresh date; a field with no owner is removed.
 4. Kill switch. A noindex flag by template that the developer can set
    in one release if the set turns out to be thin.
-5. Human sample. A named reviewer reads 5 per cent of pages each
-   release, in the language of the page.
+5. Sample read. Automated readers read 5 per cent of pages each
+   release, in the language of the page; Arabic goes through the Arabic
+   gate (4me). No person of ours is waited for.
 6. Folder isolation. Put the set in its own folder with its own
    sitemap so it can be measured and withdrawn without touching the
    rest.

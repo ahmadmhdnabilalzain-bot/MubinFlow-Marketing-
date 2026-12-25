@@ -6,6 +6,7 @@
 // (4rn, 4rk) only the picked concept can be adjusted: the agent is
 // shown that one alone. The adjustment reaches the order file through
 // the flow's own `amend` (tools/lib/concept-adjust-bridge.mjs).
+import type { HostKit } from "../kit";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { loadServer } from "../load";
 import type { Seat } from "../seat";
@@ -23,7 +24,7 @@ export type ConceptChatView = { turns: { from: string; text: string }[];
   pending: { concept: string; change: string } | null };
 
 /** The newest concept document of a job: what the client was shown. */
-async function conceptsBody(k: { ports: { store: {
+export async function conceptsBody(k: { ports: { store: {
   list: (c: string, n: "document",
     f: (d: Doc) => boolean) => Promise<{ ok: boolean;
     records?: { record: Doc }[] }> } } }, client: string, job: string) {
@@ -44,10 +45,10 @@ export function limitedTo(body: Body, picked: string | null): Body {
     earlierSets: (body.earlierSets ?? []).map(only) };
 }
 
-async function lockedPick(k: Awaited<ReturnType<typeof seatFor>> & {
-  ok: true }, client: string, job: string) {
-  const g = await k.value.ports.store.get(client, "concept-pick", job);
-  const now = await k.value.ports.clock.now();
+export async function lockedPick(k: HostKit, client: string,
+  job: string) {
+  const g = await k.ports.store.get(client, "concept-pick", job);
+  const now = await k.ports.clock.now();
   if (!g.ok || !now.ok) return null;
   return secondsLeft(g.record.firstAt, now.instant) === 0
     ? g.record.pick : null;
@@ -91,7 +92,7 @@ export async function sayConcepts(seat: Seat, client: string,
   }
   const body = await conceptsBody(k.value as never, client, job);
   if (!body) return no("no-concepts", "no concepts are ready yet");
-  const locked = await lockedPick(k, client, job);
+  const locked = await lockedPick(k.value, client, job);
   try {
     const r = await (await sayer()).conceptSay(k.value, seat, client, job,
       words, limitedTo(body, locked), locked ?? undefined);

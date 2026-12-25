@@ -35,7 +35,8 @@ Read: 2026-12-11. Tags: [npm] = npm registry, read 2026-12-11;
    scenes, loading, disposal, device tiers.
 2. WebGPU and the three.js WebGPU renderer: not mentioned.
 3. 3D asset pipeline: glTF, Draco, Meshopt, KTX2, texture budgets.
-4. Lenis, ScrollTrigger pinning, page transitions (Barba, Swup, View
+4. Pinned scroll chapters that keep the visitor's speed (no GSAP, no
+   smooth-scroll library), page transitions (Barba, Swup, View
    Transitions in a heavy scene).
 5. Spline and Theatre.js: not in the pack.
 6. Fallbacks when WebGL fails or the phone is weak.
@@ -48,9 +49,8 @@ Read: 2026-12-11. Tags: [npm] = npm registry, read 2026-12-11;
 
 `tool-motion-libraries.md` says GSAP is "not usable" in the paid
 product because it required a fee-free end user. The GSAP pages read
-today say otherwise (see `01-stack-and-licences.md`). The licence is
-still custom, so by this brief it is an owner decision, but the
-reason for the old ban has changed. Flag to the lead.
+today say otherwise (see `01-stack-and-licences.md`). Settled since:
+the owner said no GSAP on any site, so no build of ours uses it.
 
 ## Not done in this unit
 

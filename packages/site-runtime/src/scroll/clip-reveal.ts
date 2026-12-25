@@ -2,6 +2,9 @@
 // clip-path when it scrolls into view. Start and end follow the page
 // direction. Content stays visible until the script runs; reduced
 // motion leaves everything uncovered.
+import {
+  nextFrame,
+} from "../../../../tools/lib/governor.mjs";
 import { isRtl, type Env } from "../capabilities";
 import { chooseForm, type Block } from "./form";
 import { clipPath, type ClipKind } from "./math";
@@ -53,7 +56,7 @@ export function mountClipReveal(root: ParentNode, env: Env,
   };
   const queue = () => {
     if (queued || pending.size === 0) return;
-    queued = true; requestAnimationFrame(check);
+    queued = true; nextFrame(check);
   };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);

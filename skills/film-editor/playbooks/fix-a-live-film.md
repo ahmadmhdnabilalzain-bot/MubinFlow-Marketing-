@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 A signed, released film is running (paid, organic or both) and someone
@@ -17,8 +21,8 @@ Read [change after lock](change-after-lock.md) and the
    or cultural matter, a brand mark, a plain visual fault. A cultural
    or claim fault is tell-the-Director-first; see
    [sacred script](sacred-script-in-frame.md). Say the class and the cost
-   to the Director before changing anything; price it by
-   [Pricing a change](change-after-lock.md#pricing-a-change).
+   to the Director before changing anything; cost it by
+   [Costing a change](change-after-lock.md#costing-a-change).
 3. List every file and every frame range touched, before work: for each
    file its shape, length, language, where the shot sits (frames) and
    whether it contains the fault. Include the covers and the stills made
@@ -31,7 +35,7 @@ Read [change after lock](change-after-lock.md) and the
    same fault in other frames. Done when the chosen attempt's window is
    at least as long as the longest slot, in frames, counted inclusive.
 6. Pass work: a swapped shot is ungraded unless the attempt was graded;
-   ask the `colourist` for the shot, and the `sound-designer` for any
+   grade the shot in the grade pass, and redo in the sound pass any
    hit tied to the old action. Picture is never moved to fit sound.
 7. Write the numbered change record: number, date, file, frames,
    old asset, new asset, class, who asked, root cause as a note (the

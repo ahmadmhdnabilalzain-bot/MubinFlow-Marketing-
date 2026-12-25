@@ -13,26 +13,30 @@ as seen; judged as AI characters in the account file. Newest first.
   character.” - S
 - Format, length: Vertical 9:16 video, 50 seconds.
 - Hook (first 2 s): Low-angle front shot of a parked dark blue BMW M440i with
-  'SAMEER'S M440i' title animation, cutting to a fast rolling shot of the car
+  '[DRIVER]'S M440i' title animation, cutting to a fast rolling shot of the car
   on a highway.
 - Shots: (1) 00:00-00:01: Static low-angle medium-wide of parked BMW front.
   (2) 00:01-00:02: Tracking front three-quarter shot of BMW driving. (3)
-  00:02-00:07: Medium close-up of Sameer speaking, handheld pan to car and
-  back. (4) 00:07-00:08: Medium shot of Danny waving with camera, handheld.
-  (5) 00:08-00:09: Medium close-up of Sameer speaking, handheld. (6)
-  00:09-00:10: Wide shot of Danny opening car passenger door. (7) 00:10-00:11:
+  00:02-00:07: Medium close-up of [driver] speaking, handheld pan to car and
+  back. (4) 00:07-00:08: Medium shot of [photographer] waving with camera,
+  handheld.
+  (5) 00:08-00:09: Medium close-up of [driver] speaking, handheld. (6)
+  00:09-00:10: Wide shot of [photographer] opening car passenger door. (7)
+  00:10-00:11:
   Tracking front shot of BMW driving. (8) 00:11-00:12: Over-the-shoulder
-  close-up of Sameer driving. (9) 00:12-00:16: Medium close-up of Sameer
+  close-up of [driver] driving. (9) 00:12-00:16: Medium close-up of [driver]
   speaking while driving, static mount. (10) 00:16-00:18: Close-up tracking
   shot of spinning front wheel. (11) 00:18-00:19: Side tracking wide shot of
-  BMW driving. (12) 00:19-00:21: Over-the-shoulder close-up of Sameer driving.
+  BMW driving. (12) 00:19-00:21: Over-the-shoulder close-up of [driver] driving.
   (13) 00:21-00:23: Front three-quarter tracking shot of BMW driving. (14)
-  00:23-00:25: Profile medium close-up of Sameer driving. (15) 00:25-00:26:
-  Front medium shot of BMW parking, Danny smiling inside. (16) 00:26-00:28:
-  Medium close-up of Sameer speaking, static. (17) 00:28-00:29: Medium shot
-  from behind of Danny taking photos with DSLR. (18) 00:29-00:41: Montage of
+  00:23-00:25: Profile medium close-up of [driver] driving. (15) 00:25-00:26:
+  Front medium shot of BMW parking, [photographer] smiling inside. (16)
+  00:26-00:28:
+  Medium close-up of [driver] speaking, static. (17) 00:28-00:29: Medium shot
+  from behind of [photographer] taking photos with DSLR. (18) 00:29-00:41:
+  Montage of
   still car photos in layered frames. (19) 00:41-00:45: Medium close-up of
-  Sameer signing off, static. (20) 00:45-00:50: Black end card with animated
+  [driver] signing off, static. (20) 00:45-00:50: Black end card with animated
   text and BMW M logo.
 - Light: Bright natural late-afternoon daylight, warm golden-hour highlights
   on buildings and car, soft shadows.
@@ -40,8 +44,9 @@ as seen; judged as AI characters in the account file. Newest first.
   skin tones, and balanced contrast.
 - Texture: Crisp digital video, smooth motion blur on road and wheels, sharp
   still photography in montage.
-- People: Sameer (bearded man, grey-streaked hair, sunglasses, yellow Shell
-  t-shirt, tattooed right arm, lav mic) speaks and drives; Danny (sunglasses,
+- People: [driver] (bearded man, grey-streaked hair, sunglasses, yellow Shell
+  t-shirt, tattooed right arm, lav mic) speaks and drives; [photographer]
+  (sunglasses,
   black overshirt, holding DSLR) waves, enters car, and photographs it.
   Natural lip-sync and continuity.
 - Product: Dark blue BMW M440i Gran Coupe with red interior, M Sport steering
@@ -52,24 +57,24 @@ as seen; judged as AI characters in the account file. Newest first.
   driving, layered photo-stacking transitions in the montage.
 - Effects: Motion blur on rolling shots; layered picture-in-picture photo
   montage over a blurred background.
-- Motion graphics, type: Bold red/white Latin 'SAMEER'S M440i' title; animated
+- Motion graphics, type: Bold red/white Latin '[DRIVER]'S M440i' title; animated
   callout lines with Arabic labels on car photos; 'EVERYDAY /M/PLIFIED.' and
   BMW M logo with Arabic tagline at end.
 - On-screen captions: Yellow/white Arabic subtitles centered in the lower
   third, timed to English speech throughout.
 - Music: Upbeat electronic/rock-infused background track, medium-fast tempo,
   likely licensed, with cuts loosely aligned to the beat in the montage.
-- Voice-over: Male (Sameer), Middle Eastern-accented English, casual and
-  enthusiastic, human, introducing himself, Danny, his M440i's
+- Voice-over: Male ([driver]), Middle Eastern-accented English, casual and
+  enthusiastic, human, introducing himself, [photographer], his M440i's
   power/sound/daily drivability, and wrapping up.
 - Sound, mix: Engine revs, exhaust notes, camera shutter clicks in the
   montage, and transition swooshes; voice mixed clearly above music.
 - Edit pace: Approximately 5-6 cuts per 10 seconds overall, accelerating to
   10+ cuts per 10 seconds during the photo montage.
-- Ending, CTA: Sameer signs off, followed by black end card with 'EVERYDAY
+- Ending, CTA: [driver] signs off, followed by black end card with 'EVERYDAY
   /M/PLIFIED.', BMW M logo, and Arabic CTA 'ارتقِ بتجربتك في القيادة'.
 - Generation notes: AI would struggle with accurate Arabic callout typography,
-  exact BMW M440i badging/grille/interior details, Sameer's specific tattoos
+  exact BMW M440i badging/grille/interior details, [driver]'s specific tattoos
   and lav mic continuity, and authentic engine exhaust sound synced to
   driving.
 
@@ -206,7 +211,7 @@ as seen; judged as AI characters in the account file. Newest first.
   transitioning to clean, sharp digital-film texture.
 - People: Not visible; no people appear in the video.
 - Product: Dark grey BMW E36 3 Series Touring (station wagon) with M-contour
-  alloy wheels, M side molding badge, and Dubai plate 'DD 20146'.
+  alloy wheels, M side molding badge, and Dubai plate '[plate]'.
 - Set, place: Outdoor paved road and parking area with crosswalks, dry bushes,
   palm trees, and a 'V 16' sign.
 - Transitions: Hard cuts between all shots, ending with a fade to black.
@@ -220,5 +225,5 @@ as seen; judged as AI characters in the account file. Newest first.
 - Edit pace: 4 cuts per 10 seconds (10 cuts in 25 seconds).
 - Ending, CTA: Close-up of the rear taillight fading to black; no on-screen CTA.
 - Generation notes: AI would struggle to keep exact continuity of the specific
-  BMW E36 Touring, M-contour wheels, interior dash, and Dubai plate 'DD 20146'
+  BMW E36 Touring, M-contour wheels, interior dash, and Dubai plate '[plate]'
   across angles; requires the real vehicle.

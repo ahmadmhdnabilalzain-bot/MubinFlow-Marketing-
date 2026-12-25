@@ -1,0 +1,64 @@
+{
+ "topic": "more-line-11",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "sms-to-a-list",
+   "question": [
+    "Does the agency send SMS campaigns or a one-off SMS to a list?"
+   ],
+   "status": "owner",
+   "answer": [
+    "Proposed: no send to a list on any channel; only the order's",
+    "own service mail. SMS rules stay as advice to the client."
+   ],
+   "condition": [
+    "4uf names email and WhatsApp; it does not name SMS."
+   ],
+   "authority": [
+    "LEDGER 4uf; settled send-window answers; hand-offs.md."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "org/settled",
+     "file": "RULINGS.md",
+     "line": 405,
+     "says": [
+      "09:00 to 18:00 UAE time until the client confirms the wider",
+      "window in writing."
+     ],
+     "becomes": [
+      "Unchanged until the owner answers."
+     ]
+    },
+    {
+     "dir": "docs/standards",
+     "file": "hand-offs.md",
+     "line": 206,
+     "says": [
+      "A one-off SMS to a list is released by a person at every level."
+     ],
+     "becomes": [
+      "No SMS to a list, if the owner says no."
+     ]
+    },
+    {
+     "dir": "docs/standards",
+     "file": "product-policy-3.md",
+     "line": 129,
+     "says": [
+      "Send a one-off campaign: email, WhatsApp or SMS"
+     ],
+     "becomes": [
+      "Generated: change its source once the owner answers."
+     ]
+    }
+   ]
+  }
+ ]
+}

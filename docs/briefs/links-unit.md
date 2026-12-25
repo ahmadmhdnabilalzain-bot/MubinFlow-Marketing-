@@ -20,16 +20,15 @@ this file collects the lines.
 
 ## Holder links (shared packs)
 
-- blender: film-editor, compositor, colourist, sound-designer,
+- blender: film-editor,
   generation-specialist, quality-reviewer
 - higgsfield: generation-specialist, graphic-designer,
   quality-reviewer
 - gemini: generation-specialist, quality-reviewer, film-editor
-- elevenlabs: sound-designer, generation-specialist, copywriter
-- google-data: marketing-analyst, seo-specialist, trend-analyst,
+- elevenlabs: film-editor, generation-specialist, copywriter
+- google-data: marketing-analyst, seo-specialist, social-media-manager,
   client-onboarding
-- scrapecreators: marketing-analyst, trend-analyst,
-  community-manager
+- scrapecreators: marketing-analyst, social-media-manager
 - gcc-markets, social-listening, out-of-home, uae-media-buying,
   app-marketing: as their reports name
 
@@ -94,20 +93,20 @@ this file collects the lines.
 - measurement topic: compare marketplace returns with ecommerce
   retail-media-measurement.md.
 
-### crm-email-specialist
+### cro-specialist
 
 - link industry-playbooks lead-platforms.md for the portal-lead speed
   rule and routing.
 - crm-platforms-gulf: CRM-to-ad-platform routes are in measurement
   first-party-data-stack.md.
 
-### community-manager
+### social-media-manager
 
 - link industry-playbooks lead-platforms.md for the portal-lead speed
   rule.
 - WhatsApp service and AI-reply file: service replies are charged
   again from 1 Oct 2026 after 1,000 a month per number; the cost
-  model is in crm-email-specialist frameworks/whatsapp-cost-model.md.
+  model is in cro-specialist frameworks/whatsapp-cost-model.md.
 
 ### marketing-strategist
 
@@ -166,16 +165,17 @@ app-marketing:
   promotion, read ../app-marketing/SKILL.md."
 - seo-specialist: "For store listings, keywords and Arabic store
   search, read ../app-marketing/SKILL.md."
-- crm-email-specialist: "For push, in-app messages, deep links and
+- cro-specialist (crm-email): "For push, in-app messages, deep links and
   retention, read ../app-marketing/SKILL.md."
 - cro-specialist: "For product page variants, store tests and
   onboarding drop-off, read ../app-marketing/SKILL.md."
 
 social-listening:
 
-- trend-analyst: "Before quoting any listening volume or sentiment,
+- social-media-manager (trends): "Before quoting any listening volume or
+  sentiment,
   test the query and the tool as in the social-listening pack."
-- community-manager: "Set crisis alerts and judge spikes with the
+- social-media-manager (community): "Set crisis alerts and judge spikes with the
   thresholds in the social-listening pack (crisis-thresholds.md)."
 - marketing-strategist: "Treat tool sentiment as untested until it
   passes the 200-post Gulf test in the social-listening pack."
@@ -229,7 +229,7 @@ out-of-home:
   notes are in app-marketing uae-app-sectors.md.
 - ai-search crawlers-and-access: for reading AI crawlers in server
   logs, see the seo-specialist log-file analysis playbook.
-- community-manager or social pack: YouTube titles, chapters and
+- social-media-manager or social pack: YouTube titles, chapters and
   captions for findability are in seo-specialist YouTube and video
   SEO.
 - ecommerce store SEO: templated filter and listing pages at scale
@@ -245,7 +245,7 @@ out-of-home:
   sentiment-test-design.md.
 - social-media-manager tools.md, listening tools: query and sentiment
   testing are in the social-listening pack.
-- community-manager tools.md: crisis alert thresholds are in
+- social-media-manager tools.md: crisis alert thresholds are in
   social-listening crisis-thresholds.md.
 - uae-market languages.md: Arabic spellings and Franco-Arabic for
   queries are in social-listening arabic-query-variants.md.

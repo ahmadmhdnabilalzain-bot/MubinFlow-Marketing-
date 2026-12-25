@@ -11,8 +11,9 @@ A site search for an Arabic phrase returns nothing. What do you try, in
 what order, and what do you write into the headline?
 
 ## Scenario A18-3
-Before a Ramadan SMS goes out the account manager says the vendor's
-test number was fine. What is still to be done?
+Before the client's own Ramadan SMS goes out, the client says the
+vendor's test number was fine. We send none; what do you advise is still
+to be done?
 
 ## Scenario A18-4
 Who submits the app listing you wrote, and which roles may?

@@ -11,6 +11,9 @@ import { chromium, mainText, makeRun, pickTierForOrder, signInAs,
   startApp, type Server } from "./kit";
 
 type Page = import("playwright").Page;
+// frozen test prices (5ca: the real table holds none yet)
+const PRICES = path.resolve(import.meta.dirname, "..", "..", "..", "..",
+  "packages", "engine", "tests", "marketing", "frozen-prices.json");
 const WEB = path.resolve(import.meta.dirname, "../..");
 const PORT = 3140;
 const RETURNED = "00000000-0000-4000-8000-000000b00003";
@@ -28,7 +31,7 @@ beforeAll(async () => {
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
   app = await startApp(folder, PORT, { MARKETING_AUTH: "scripted",
     MARKETING_CONNECT: "scripted", MARKETING_SIGNUP: "scripted",
-    MARKETING_SIGNUP_DEMO_TIERS: "1",
+    MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_PRICES_FILE: PRICES,
     MARKETING_OPERATOR_EMAILS: "ops@example.test",
     APP_ORIGIN: `http://localhost:${PORT}` });
   browser = await chromium.launch();

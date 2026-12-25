@@ -176,7 +176,7 @@ test('a new site needs no study, strategy, brand or direction', () => {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = 'lab/w-claude-only/fixtures/review.md';
 const order = { approvals: [{ kind: 'approval', artifact:
-  'website-concept', seat: 'creative-director' }],
+  'website-concept', seat: 'managing-director' }],
   signed: CHAIN, orderVersion: 1, job: 'client',
   // LEDGER 4re: concept steps are asked on a paid order
   orderId: 'o-1', payments: [{ order: 'o-1', paid: true }],
@@ -217,8 +217,10 @@ test('an approval by a role other than the director needs it too', () => {
 const doc = (over = {}) => ({ body: { landingConcepts: eight(),
   conceptComments: [], sourcesRead: CITED.map((source) => ({ source })),
   conceptReview: { job: 'client', shownToClient: false }, ...over } });
+// the maker never signs its own concept: the managing director does
 const flow = (d, r = {}) => refusals(order, rec({ kind: 'sign-off',
-  reviewFile: GOOD, ...r }), d, [], 'creative-director');
+  role: 'managing-director', reviewFile: GOOD, ...r }), d, [],
+'creative-director');
 
 test('the clean set is signed through the flow tool', () => {
   assert.deepEqual(flow(doc()), []);

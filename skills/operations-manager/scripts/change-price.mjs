@@ -3,8 +3,8 @@
 // the owner's price for them, the margin and the half-price flag.
 // usage: node change-price.mjs --rate AED --in H --over H --out H
 //          --price AED [--extras AED] [--over-extras AED]
-// PARKED (4qq, 4qy): pricing is parked and there are no new orders.
-// A cost-method record only; its output is never shown to a client.
+// PARKED (4qq, 4qy): pricing is parked. A cost-method record only;
+// its output is never shown to a client.
 // There is no discount option.
 import { fileURLToPath } from "node:url";
 

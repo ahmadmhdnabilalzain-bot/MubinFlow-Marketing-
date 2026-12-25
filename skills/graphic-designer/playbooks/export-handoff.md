@@ -21,8 +21,8 @@ compression framework.
    pixel size, format, profile, weight cap. Done when every row has a
    target from `platform-specs` or the print spec.
 3. Export from source with a script where more than ten files are
-   needed (see tools): Figma images API, Canva export job, or a sharp
-   or ImageMagick batch.
+   needed (see tools): a sharp or ImageMagick batch from the source
+   files.
 4. Colour profile: sRGB embedded for screen; CMYK per the printer for
    print (formats and print frameworks).
 5. Compress to the targets in the formats framework; verify with
@@ -39,7 +39,7 @@ compression framework.
 10. Deliver: send to the Creative Director with the deliverable and
     the manifest; after the Director signs off, hand the files to the
     consumers of `design-deliverable` (Social Media Manager, PPC
-    Specialist, CRM Specialist, Web Developer).
+    Specialist, Conversion Specialist, Web Developer).
 
 ## Decision points
 

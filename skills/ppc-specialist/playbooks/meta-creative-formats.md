@@ -59,8 +59,9 @@ A swipe file of 409 live ads sorted into 21 formats shows what advertisers
 choose to run, not what converts; the Ad Library shows no results or spend
 [S171][judgment]. Use the list as input to test, never as evidence:
 
-- To camera: a creator or customer filmed vertically, opening on the
-  problem, one moment shown, captions burned in. Brief 3 to 5 creators.
+- To camera: the client's own people filmed by the client, vertical,
+  opening on the problem, captions burned in. We do no shoots, and
+  creators are not sold until talent signs up.
 - Comment reply or podcast clip: answer a real comment on screen, or
   clip about 20 seconds of a real conversation with the speaker named.
 - Point-of-view, skit or captioned moment: write the caption first, one
@@ -145,7 +146,7 @@ Do not make, and reject in review:
 
 ## The test order
 
-1. Format first: cheap statics, memes and a creator clip to find which
+1. Format first: cheap statics, memes and a short own-footage clip to find which
    shape the audience stops for.
 2. Angle second: the problem, the proof and the offer in the winning
    format.

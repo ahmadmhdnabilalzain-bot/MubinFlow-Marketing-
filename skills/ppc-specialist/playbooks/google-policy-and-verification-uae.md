@@ -56,10 +56,6 @@ days [S814].
 - Licence held: the advertiser applies for the Google certification; keep
   the licence number and issuing authority in the client file.
 
-The new financial services verification through an outside partner that
-began in June 2026 covers European markets, not the UAE [S827]. Do not
-quote it to a UAE client as a UAE rule.
-
 ## Decision points
 
 - Health, medicines, alcohol, gambling, political and similar sectors:

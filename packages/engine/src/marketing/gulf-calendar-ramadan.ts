@@ -122,16 +122,17 @@ export function gulfPostingHours(input: GulfPostingInput): GulfPostingAnswer {
       + "of Ramadan: plan for both, then confirm on the announcement.");
   }
   const night = rm.state !== "out";
-  if (d.audience === "b2b") b2b(night, hours);
+  const friday = new Date(`${d.date}T00:00:00Z`).getUTCDay() === 5;
+  if (d.audience === "b2b") b2b(night, friday, hours);
   else consumer(d.iftar, night, hours);
   return { ok: true, hours };
 }
 
-function b2b(ramadan: boolean, h: GulfPostingHours) {
+function b2b(ramadan: boolean, friday: boolean, h: GulfPostingHours) {
   h.windows.push(ramadan ? { from: "10:00", to: "13:00",
     note: "Ramadan hours are shorter: late morning." }
     : { from: "09:00", to: "12:00", note: "Morning, working days." });
-  h.avoid.push({ from: "12:30", to: "14:00",
+  if (friday) h.avoid.push({ from: "12:30", to: "14:00",
     note: "Friday prayer: no time-critical send or call." });
   h.notes.push("Check the date is a working day with `gulfDay` first.");
 }

@@ -20,7 +20,8 @@ length, and the look: calm pour, big splash, fizz or steam.
 
 1. **Pick the physics.** Liquid pour, drop and splash, steam, fizz
    (secondary particles). Done when each shot has one solver.
-2. **Scale and domain.** Model in metres; fit the domain to vessel
+2. **Scale and domain.** Take a supplied, scanned or generated vessel
+   model at real scale; fit the domain to vessel
    plus splash; choose divisions so the voxel is about 2 mm for a
    cup (`b4-liquids-and-sims.md` section 2).
 3. **Liquid and effectors.** Spout or geometry flow; glass as an
@@ -36,8 +37,9 @@ length, and the look: calm pour, big splash, fizz or steam.
 
 ## FFmpeg finish
 
-- Encode from the sequence at 24 fps; the slow motion is already in the
-  solver, so no retime.
+- Encode from the sequence at the sim's frame rate (30; 24 for a
+  cinematic film); the slow motion is already in the solver, so no
+  retime.
 - Speed ramp only between two baked clips, with a short dissolve; or
   frame blend as a fallback, judged on screen.
 - Grade for warm highlights; sound: a pour and a clink from the sound
@@ -54,7 +56,7 @@ length, and the look: calm pour, big splash, fizz or steam.
 
 ## Worked example (invented business)
 
-Qahwa Hour, an invented cafe in Al Ain, wants a 6-second vertical film
+Qahwa Hour, an invented cafe in Al Ain, wants a 6-second vertical cinematic film
 of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
 - Solver: APIC, liquid inflow from the spout, glass as effector,
   time scale 0.3, 150 frames at 24 fps, 128 divisions on a 0.25 m

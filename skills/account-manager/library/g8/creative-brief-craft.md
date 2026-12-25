@@ -39,10 +39,9 @@ proposition. Find the problem first (discover, define), then the idea
 
 ## Method
 
-Interview three customers and read the reviews first; draft three
-insights; test them on five buyers; keep the one that gets "that's me".
-Write the brief on one page. Read it to the creative lead, not to a
-mirror.
+Read the reviews first and ask the client what customers say; draft three
+insights; keep the one the reviews support best [judgment].
+Write the brief on one page. Send it to the creative lead.
 
 ## Choosing
 

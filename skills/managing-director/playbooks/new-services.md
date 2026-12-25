@@ -4,8 +4,9 @@ Verified: 2026-12-10
 
 Trigger: two clients ask for the same new thing; an emerging channel
 (AI search, a new platform) shows demand; the portfolio is too dependent
-on one sector. You recommend with a costed plan; you settle spend, a licence, a
-partner contract or contact with real people, on the record. Licences and
+on one sector. You recommend with a costed plan; new spend, a licence, a
+partner contract or contact with real people needs the owner, as does a
+sixth service. Licences and
 permits: [UAE market](../../uae-market/SKILL.md).
 
 ## What a senior does and refuses
@@ -28,7 +29,7 @@ permits: [UAE market](../../uae-market/SKILL.md).
    deliverables, one review date at 90 days. Done when success is
    defined as a number (for example cost per approved piece at or below
    the 45% test, or two further paying clients).
-4. **Cost.** Ask the Costing Analyst for a sheet at pilot volume; price is
+4. **Cost.** Ask the Project Manager for a sheet at pilot volume; price is
    the owner's fixed price ([AI package pricing](ai-package-pricing.md)).
    Done when the line's delivery margin at pilot volume is written.
 5. **Decide at 90 days:** add to the catalogue, extend the pilot once,
@@ -38,8 +39,8 @@ permits: [UAE market](../../uae-market/SKILL.md).
    agents' introductions must match.
 
 Example signal: AI search visibility. Read the `ai-search` shared pack
-only if the agent is routed to it; until then, sell it as a diagnostic
-(a fixed-fee audit), not as ranking in AI answers, which nobody can
+only if the agent is routed to it; it is part of the search service,
+sold as that, not as ranking in AI answers, which nobody can
 promise.
 
 ## Work outside the UAE

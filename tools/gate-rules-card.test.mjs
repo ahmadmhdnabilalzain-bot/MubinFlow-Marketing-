@@ -13,11 +13,13 @@ import { gateFindings, gateLines, gatesOf, STEP_GATES }
   from './lib/gate-rules.mjs';
 import { CONCEPT_GATES } from './lib/gate-rules-concept.mjs';
 import { ownOrder, otherOrder } from './lib/cards-test-kit.mjs';
+import { beforeProjects } from './lib/before-projects.mjs';
 
 const cardOf = (c, i) => ({ id: `card-v-${i + 1}`, idea: c.centralIdea,
   firstScreen: c.heroTreatment, headline: c.headline, lead: c.message,
   look: c.lookAndFeel, motion: c.motion,
   sectorPattern: 'industry-led: the sectors are the idea' });
+const STUDY = 'Business and audience: buyers of electric trucks and SUVs';
 const good = (o = {}) => ({ id: 'card-g-1', idea: 'Two systems on one '
   + 'stage: {product:1} and {product:2}', firstScreen: 'The real broker '
   + 'screen fills the left; the real company overview overlaps from the '
@@ -27,7 +29,11 @@ const good = (o = {}) => ({ id: 'card-g-1', idea: 'Two systems on one '
   + 'approvals in one place, built for UAE businesses. {action:primary}.',
 look: 'Ink #10151C; headline #F4F6F8 on #10151C; action #10151C on '
   + '#F7C948; fine grain.', motion: 'The two screens slide together.',
-sectorPattern: 'suite-first: the family at once', ...o });
+sectorPattern: 'suite-first: the family at once',
+reaches: 'A real model and a directed camera.', studyLines: STUDY,
+phone: 'The same scene upright.', carries: 'film',
+headlineAr: '\u0646\u0638\u0627\u0645',
+leadAr: '\u0646\u0638\u0627\u0645', ...o });
 const run = (order, cards) => gateFindings(CARD_ART, { order,
   body: { cards } });
 const said = (r) => r.map((f) => `${f.gate}: ${f.fault}`).join('\n');
@@ -56,7 +62,8 @@ test('every card gate answers a concept gate of the long list', () => {
 });
 
 test('a clean card of slots stands every gate', () => {
-  assert.deepEqual(run(ownOrder(), [good()]), []);
+  // good() is a two-product card: the order before Projects (5bi)
+  assert.deepEqual(run(beforeProjects(ownOrder()), [good()]), []);
 });
 
 test('version 30\'s five, cut to cards, are refused for what they typed '
@@ -73,6 +80,13 @@ test('version 30\'s five, cut to cards, are refused for what they typed '
   assert.ok(by('card-coverage').some((f) => /leaves it out/.test(f)));
   assert.ok(by('card-whole-offer').length >= 2);
   assert.ok(by('card-live-only').length >= 1);
+});
+
+test('4ya: the card gate refuses a coming-soon line on a live-only '
+  + 'order', () => {
+  const soon = run(ownOrder(), [good({ motion: 'Legal coming soon.' })]);
+  assert.ok(soon.some((x) => x.gate === 'card-live-only'
+    && /\(4ya\)/.test(x.fault)), 'a later product passes');
 });
 
 test('each gate refuses on its own', () => {
@@ -127,7 +141,8 @@ test('two cards that say one thing: the later is the fault', () => {
   const a = good({ id: 'card-a-1' });
   const b = good({ id: 'card-a-2', headline: 'Another line entirely' });
   assert.match(distinctCardFaults([a, b])[0], /card card-a-2 says what card/);
-  const c = good({ id: 'card-a-3', idea: 'Claims and campaigns on a '
+  const c = good({ id: 'card-a-3', headline: 'Claims in, posts out',
+    idea: 'Claims and campaigns on a '
     + 'dark desk', firstScreen: 'A tall claims screen rises from below, '
     + 'an approvals card at its right; {product:1}, {product:2}' });
   assert.deepEqual(distinctCardFaults([a, c]), []);
@@ -158,7 +173,7 @@ test('another order\'s cards are gated by its own products and colours',
 test('artifact_check serves cards: the host gets the step\'s gates', () => {
   const set = new Map();
   const w = { gates: { set: (k, f) => set.set(k, f) } };
-  registerCardGates(w, ownOrder());
+  registerCardGates(w, beforeProjects(ownOrder()));
   const check = set.get(CARD_ART);
   assert.deepEqual(check({ cards: [good()] }), []);
   assert.ok(check({ cards: [good({ headline: 'Since 2026' })] }).length);

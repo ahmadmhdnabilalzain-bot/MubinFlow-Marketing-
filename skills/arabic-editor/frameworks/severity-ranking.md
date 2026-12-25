@@ -10,8 +10,8 @@ levels.
 
 1. **Offence**: religious, cultural, political or personal offence; a sacred
    phrase misspelt or used to sell; anything the audience would call
-   disrespectful. Blocks release; the Arabic gate (4me) and the Arabic gate
-   (4me) see it; the Creative Director is told the same day. [judgment]
+   disrespectful. Blocks release; the Arabic gate (4me)
+   sees it; the Creative Director is told the same day. [judgment]
 2. **Wrong meaning**: the Arabic says something other than the brief or
    the English, or states a claim the brief does not hold (a cure, a
    guarantee, a superlative with no proof). Blocks release; the piece

@@ -20,8 +20,8 @@ which holds the two-system method. References are ideas (4gx).
    on a clap or flash [S7100] [S7101].
 3. Build the multicam clip; hide or file the sources so you cut the
    multicam, not the pieces [S7100] [S7101].
-4. Check sync by ear before cutting: play two angles' audio together
-   and listen for a flam or echo [S7102]. Check it again at the end of
+4. Check sync before cutting by comparing the two angles' waveforms;
+   a flam or echo shows as doubled peaks [S7102]. Check it again at the end of
    a long take for drift.
 5. Cut and switch live, then trim. Keep the best sound on one track
    under the whole cut, whichever angle is on screen.
@@ -49,8 +49,8 @@ speakers in different rooms; the result looks locked and drifts.
   "Detect clips from same camera" puts several files of one camera on
   one angle, by Camera, Angle, Reel or Roll/Card number [S7100].
 - "Use source audio channels" keeps each recorded channel reachable.
-  Open in Timeline shows a stack of angles to nudge sync with , and .
-  and to grade each angle separately [S7100].
+  Open in Timeline shows a stack of angles to nudge sync (comma and
+  full-stop keys) and to grade each angle separately [S7100].
 - Edit page: choose Multicam in the Source Viewer; click an angle to
   cut and switch, Option-click to switch without a cut; keys 1 to 9
   cut. Choose audio, video or both for each switch [S7100].

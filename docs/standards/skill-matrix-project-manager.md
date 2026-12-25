@@ -116,13 +116,15 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 
 ### PM05. Risk, change and scope control
 
-- Mastery: a live risk register, change control that prices and dates
-  every change, and scope held against the signed brief.
+- Mastery: a live risk register and scope held against the signed
+  brief; extra work is a new order the client places and pays first,
+  never a change order or a hand-set price.
 - Proof task: run a change that adds a platform after kickoff and log
   it with its date and cost effect.
 - Measured by: change-control checklist; engine proposal tests.
-- Pass line: each change has a cost and a date effect before approval;
-  no work starts without a signed order; register has owners.
+- Pass line: every change has a date effect; new pages and languages are
+  accepted in the order; other extra work starts only on a new paid
+  order; register has owners.
 - Taught in: playbooks/change-control.md, frameworks/risk-register.md,
   playbooks/scope-and-acceptance.md, playbooks/consolidate-feedback.md,
   examples/sahaab-permit-chain.md; scenarios 4 and 7
@@ -131,8 +133,8 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Backed by: skills/project-manager/playbooks/change-control.md,
   skills/project-manager/frameworks/risk-register.md,
   packages/engine/tests/marketing/proposal.test.ts
-- Gap: sums proven; no live change run. `marketingChangeOrderPrice`
-  is reached by no service or tool, only by tests.
+- Gap: sums proven; no live change run. There are no change orders
+  (4qy): extra work is a new order.
 
 ### PM06. Client input chasing
 
@@ -156,8 +158,9 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 
 ### PM07. Meetings and notes
 
-- Mastery: a kickoff, a work-in-progress meeting and notes with owners
-  and dates, so nothing is lost.
+- Mastery: the agents' kickoff and work-in-progress meetings, with
+  notes, owners and dates, so nothing is lost; no meeting or call with
+  the client.
 - Proof task: write notes for the rimal meeting and check each action.
 - Measured by: notes template; second reader.
 - Pass line: every action has an owner and a date; the reader finds
@@ -173,7 +176,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Gap: no reader trial. The product's meeting is agents in two blind
   rounds and a close that writes notes and makes tasks (marketing
   mt1-meeting tests pass); the tasks carry an owner, not shown to
-  carry a date. The pack still describes a call with people.
+  carry a date.
 
 ### PM08. Pre-delivery gate and launch
 
@@ -263,6 +266,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   packages/queue/src/budget.ts,
   packages/marketing/src/marketing/services/queue-batch.ts,
   skills/project-manager/frameworks/critical-path-and-buffers.md
-- Gap: queue (34 pass, 2 skipped) passes on fakes; no run at the aim
-  of 50 new clients a day; no estimate of the day's load before it
-  starts; the schedule code does not read the queue.
+- Gap: queue (34 pass, 2 skipped) passes on fakes; no run against live
+  providers at launch size, one to two new clients a day (4wo); no
+  estimate of the day's load before it starts; the schedule code does
+  not read the queue.

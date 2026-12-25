@@ -3,13 +3,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { SceneLimits, SceneRefusal, VideoSpec } from './types';
+import { filmSizeProblem } from '../../../../org/film-sizes.mjs';
 
 export const DEFAULT_LIMITS: SceneLimits = {
   maxBytes: 64 * 1024 * 1024,
   maxFiles: 400,
   maxSeconds: 180,
   maxFrames: 10800,
-  maxSide: 3840,
+  maxSide: 1920,
   seekMs: 8000,
   jobMs: 30 * 60 * 1000,
 };
@@ -61,6 +62,8 @@ export function checkSpec(
     out.push({ code: 'limit-side', message: `canvas ${v.w}x${v.h}: the `
       + `longest side may be ${l.maxSide} pixels` });
   }
+  const big = filmSizeProblem(v.w, v.h);
+  if (big) out.push({ code: 'limit-side', message: big });
   if (v.duration > l.maxSeconds) {
     out.push({ code: 'limit-seconds', message: `duration ${v.duration} s`
       + `; the limit is ${l.maxSeconds} s` });

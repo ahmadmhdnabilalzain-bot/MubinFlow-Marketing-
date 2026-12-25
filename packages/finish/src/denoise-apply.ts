@@ -30,7 +30,7 @@ export type DenoiseAnswer = { ok: true; file: string;
 
 /** The product's bounds: at least a quarter of the grain gone and at
  * least 85 percent of the edge strength kept. */
-export const DENOISE_BOUNDS = { noiseRatio: 0.75, edgeKept: 0.85 };
+export const DENOISE_BOUNDS = { noiseRatio: 0.7, edgeKept: 0.85 };
 const WIDTH = 480;
 const FRAMES = 24;
 

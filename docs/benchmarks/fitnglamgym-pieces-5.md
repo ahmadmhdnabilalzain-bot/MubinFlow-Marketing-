@@ -52,53 +52,8 @@ characters. Captions are measured, not copied.
 - Kind reel, 2026-10-26, slides 1, likes 261, comments 13, plays 8.7K.
 - Caption: 272 characters, English, 3 hashtags, 0 mentions. Opens:
 - "HYROX Abu Dhabi, done. 💗 To every woman from our FitnGlam co"
-- Format and length: Vertical 9:16 Instagram Reel, 71 seconds long.
-- Hook (first 2 s): A man in a stylish casual outfit stands on a
-  sunlit urban bridge, looking directly at the camera while
-  energetic hip-hop music starts immediately.
-- Shots: Shot 1: Medium full shot, eye-level, tracking backward as
-  the subject walks toward the camera on a concrete bridge; Shot 2:
-  Close-up, low angle, pan up from feet to face as he steps into a
-  modern atrium; Shot 3: Medium shot, static, eye-level showing him
-  leaning against a glass railing overlooking the city skyline.
-- Light: Natural bright daylight with strong directional sun casting
-  soft shadows, complemented by ambient fill in interior locations.
-- Grade: Warm, high-contrast color grading with rich shadows,
-  vibrant skin tones, and saturated architectural blues and oranges.
-- Texture: Clean digital video render, sharp focus on subject
-  textures like cotton and denim, zero visible film grain or motion
-  blur artifacts.
-- People (as AI characters): One male model, late 20s, short dark
-  hair, clean-shaved, medium skin tone, slim athletic build, casual
-  natural movements, lip-syncing to background track, wearing a
-  beige jacket and dark trousers consistently throughout.
-- Product: Casual street fashion apparel items including jacket,
-  t-shirt, trousers, and lifestyle sneakers.
-- Set and location: Modern urban city outdoor bridge and glass-
-  walled architectural atrium space.
-- Transitions: Fast jump cuts and quick match cuts timed precisely
-  to musical beat transitions.
-- Effects: Speed ramps (slow motion into real-time speed
-  transitions) and subtle lens flares during outdoor sunlight shots.
-- Motion graphics and type: Minimalist bold sans-serif Latin font
-  featuring pop-in entry animations synced with audio cues.
-- On-screen captions: Dynamic white Latin text with black outline,
-  centered at the bottom third, timed to match key voiceover
-  phrases.
-- Music: Upbeat urban hip-hop beat, medium-fast tempo, likely
-  royalty-free/licensed track, precisely cut on major rhythm hits.
-- Voice-over: Male speaker, clear American accent, energetic and
-  confident tone, human voiceover delivering a promotional lifestyle
-  script.
-- Sound effects and mix: Subtle camera whip-whooshes and deep bass
-  risers layered beneath the main music track.
-- Edit pace: Fast-paced editing, averaging 4 to 6 cuts per 10
-  seconds.
-- Ending and CTA: Onscreen graphic displaying 'Shop the Collection
-  Now' with a link overlay graphic pointing to the profile bio.
-- Why it works: High energy music, smooth speed ramps, and crisp
-  visual aesthetics keep viewer retention high while clearly
-  showcasing the product in a real-world setting.
+- **Not seen.** The viewer got 212 input tokens, about the prompt alone:
+  the film never reached it. No field of its answer is recorded here.
 
 ## https://www.instagram.com/p/De631l5FMQy/
 
@@ -109,7 +64,7 @@ characters. Captions are measured, not copied.
   slides with audio waveform animations and a final static photo,
   running approximately 28 seconds total.
 - Hook (first 2 s): A warm, pink-toned animated graphic introduces
-  'Ludmilla, FitnGlam Coach, Breast Cancer Survivor' under the
+  '[Coach], FitnGlam Coach, Breast Cancer Survivor' under the
   series title 'WOMAN TO woman'.
 - Shots: Slide 1-5: Graphic title cards featuring dynamic audio
   waveform animations on an abstract pink/dusky background. Slide 6:

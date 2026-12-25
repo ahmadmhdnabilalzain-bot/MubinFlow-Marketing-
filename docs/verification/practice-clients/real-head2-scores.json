@@ -1,0 +1,321 @@
+{
+  "label": "real-head2",
+  "at": "2026-12-24T13:59:00.222Z",
+  "model": "claude-sonnet-5-6",
+  "watched": false,
+  "fingerprint": "3f4060ce8514d961",
+  "seconds": 847,
+  "total": {
+    "calls": 163,
+    "inputTokens": 732,
+    "outputTokens": 372589,
+    "cachedTokens": 3879418,
+    "costMicros": 12185175,
+    "ms": 418806
+  },
+  "results": [
+    {
+      "clientId": "mina-stitch-boat-upholstery-ajman",
+      "service": "organic-social",
+      "kept": true,
+      "ending": "left",
+      "score": 34,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "sadaf-line-dental-lab-rak",
+      "service": "website",
+      "kept": true,
+      "ending": "too-long",
+      "score": 48,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "saqr-falaj-school-trip-farm-fujairah",
+      "service": "paid-social",
+      "kept": true,
+      "ending": "approved",
+      "score": 58,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "uthooq-altayeb-palm-care-logo",
+      "service": "logo-identity",
+      "kept": true,
+      "ending": "broke",
+      "score": 42,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    }
+  ]
+}

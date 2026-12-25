@@ -99,8 +99,9 @@ const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 let mats = 0;
 gltf.scene.traverse((o) => { if (o.isMesh) { dissolve(o.material); mats++; } });
 scene.add(gltf.scene);
-const halo3 = new THREE.Mesh(new THREE.SphereGeometry(.42, 32, 16), halo);
-halo3.position.y = .1; halo3.scale.y = .6; scene.add(halo3);
+gltf.scene.traverse((o) => { if (o.isMesh) {
+  const rim = new THREE.Mesh(o.geometry, halo);   // the model's own shape
+  rim.scale.setScalar(1.04); o.add(rim); } });
 
 renderer.setAnimationLoop((t) => {
   uReveal.value = Math.min(1, t / 2500);       // the reveal, 2.5 s
@@ -140,6 +141,7 @@ import * as THREE from 'three/webgpu';
 import { Fn, uniform, positionLocal, normalLocal, normalView,
   positionViewDirection, time, vec3, vec4, float, mix, smoothstep,
   hash, floor, dot, pow, abs } from 'three/tsl';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Capability gate: WebGPU only if an adapter really answers.
 async function hasWebGPU() {
@@ -172,7 +174,9 @@ mat.opacityNode = float(1);
 mat.alphaTestNode = float(0.5);
 mat.maskNode = n.lessThan(uReveal.mul(1.2));           // discard above
 mat.emissiveNode = vec3(1, .55, .15).mul(fresnel());
-const mesh = new THREE.Mesh(new THREE.SphereGeometry(.6, 64, 32), mat);
+const gltf = await new GLTFLoader().loadAsync('/dish.glb');  // supplied
+const mesh = gltf.scene;
+mesh.traverse((o) => { if (o.isMesh) o.material = mat; });
 scene.add(mesh);
 renderer.setAnimationLoop((t) => { uReveal.value = Math.min(1, t / 2500);
   mesh.rotation.y = t / 3000; renderer.render(scene, cam); });
@@ -189,8 +193,8 @@ not seen. The `?webgl` path (forced WebGL 2 backend) rendered the
 glowing sphere, 30 frames a second under software GL, console clean.
 Therefore: the graph compiles and draws on WebGL 2 (checked at full
 reveal only, not mid-reveal); the WebGPU pixels are not seen.
-Look at a real GPU browser before shipping WebGPU. [judgment, measured
-here]
+Film it on a real GPU (`site_check` with `film`) before shipping
+WebGPU. [judgment, measured here]
 
 TSL traps: node names and the mask property differ between three
 versions; read the TSL page of the pinned version. The mask in the code
@@ -200,11 +204,13 @@ and 1 catches it.
 
 ## Arabic and right-to-left
 
-Shaders do not shape text. Arabic labels are HTML over the canvas, or a
+Shaders do not shape text. Arabic drawn into a canvas or 3D texture is
+allowed only when the browser shapes it (joined, right to left) and the
+same words stand as real text on the page; body text is never drawn.
+Arabic labels are HTML over the canvas, or a
 canvas texture drawn with the browser's text engine (which shapes and
-joins letters), or an MSDF atlas generated from a font that contains
-the shaped forms; troika-three-text: check its Arabic output by eye before use.
-[unverified] Mirror a horizontal
+joins letters). The browser shapes neither an MSDF atlas nor
+troika-three-text: do not use them for Arabic. [judgment] Mirror a horizontal
 wipe in RTL: reveal from the right edge by flipping the sign of the
 progress direction, driven by `document.dir`.
 

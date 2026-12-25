@@ -7,6 +7,9 @@ Map: the rule, "One post, one disclosure"; Instagram settings and API
 fields, "Instagram"; TikTok settings, "TikTok"; what the brand can do
 with each post, "Brand rights per post"; a brief checklist, "Method".
 
+Advice only: we book no creators. The client arranges and pays any
+creator.
+
 ## One post, one disclosure
 
 Every sponsored post is one published post by one creator account, and
@@ -93,8 +96,8 @@ Rules that follow from the pages:
 1. List creators and posts: one row per post, with the platform.
 2. For each row set the disclosure (Instagram `Paid partnership`;
    TikTok `Branded content`) before publishing.
-3. If the brand will boost, collect the code or switch the permission
-   on in the same session, and record the code and its date.
+3. If the brand will boost, the client collects the code or switches
+   the permission on, and we record the code and its date.
 4. Check the live post shows the label; screenshot it.
 5. Case: three Instagram creators and one TikTok creator, brand
    boosting two Instagram posts. Four posts, four disclosures, two ad

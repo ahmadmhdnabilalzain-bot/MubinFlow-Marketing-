@@ -38,7 +38,7 @@ test('an extending shot is planned as extend-video, not as a shot from '
 test('the model bills the source too: the price counts it', () => {
   const plain = priceOf(planShots(mk()));
   const ext = priceOf(planShots(mk({ extends: true })));
-  assert.equal(ext - plain, 4 * 50_000);
+  assert.equal(ext - plain, 4 * 100_000);
   assert.equal(sourceSeconds(planShots(mk())), 0);
   assert.equal(sourceSeconds(planShots({ shots: [{ scene: 'a', seconds: 3 },
     { scene: 'b', seconds: 2, extends: true }, { scene: 'c', seconds: 2,
@@ -138,7 +138,8 @@ test('a film with no extension is made as it was, and has no extension '
     'plate'), id: 'p5', dir: tmp(), d: fakePorts(log) });
   assert.equal(r.extension, undefined);
   assert.deepEqual(log.map((l) => l.name), ['animatic', 'portrait',
-    'faces', 'speech', 'seconds', 'shot', 'lastFrame', 'shot', 'lastFrame',
+    'faces', 'speech', 'seconds', 'shot', 'face', 'lastFrame', 'shot',
+    'lastFrame',
     'join', 'probe', 'sync', 'face']);
   assert.ok(!doors(log)[0].prompt.includes(ANCHOR));
 });

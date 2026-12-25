@@ -1,5 +1,6 @@
 // Shared fixtures: a composition builder and stubbed sources, so the
 // frame mathematics can be tested without media or a browser.
+import { drawnRefusal } from '../src/drawn';
 import { COMPONENT_LIST } from '../src/registry';
 import type { Composition } from '../src/schema';
 import type { Prepared } from '../src/scene';
@@ -53,7 +54,9 @@ export function prepared(c: Composition): Prepared {
 
 /** A composition holding one clip per component, from its own example. */
 export function exampleCompositions(): { id: string; raw: unknown }[] {
-  return COMPONENT_LIST.map((def) => {
+  const offered = COMPONENT_LIST.filter((def) =>
+    !drawnRefusal(def.meta.id, def.meta.example.props));
+  return offered.map((def) => {
     const ex = def.meta.example;
     const props = JSON.parse(JSON.stringify(ex.props)) as Record<string,
       unknown>;

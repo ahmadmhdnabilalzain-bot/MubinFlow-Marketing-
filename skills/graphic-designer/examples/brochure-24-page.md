@@ -18,8 +18,8 @@ A4 portrait, glued spine, 2,000 copies.
 4. Flavour: the printer's reply to question 3 is "PDF/X-4". We supply
    the flavour the printer names, so the file is X-4 with live
    transparency and the profile declared. Had the printer been
-   silent by the deadline, we would send PDF/X-1a with transparency
-   flattened by us and say so in the cover note.
+   silent by the deadline, we would send CMYK PDF/X-3 from our
+   kit and say so in the cover note.
 5. Cover note: size, 24 pages, 3 mm bleed, fonts embedded, profile
    used, X-4 as the printer named, spread loss assumption of 3 mm
    each side pending the printer's figure.

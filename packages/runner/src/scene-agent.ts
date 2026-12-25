@@ -54,6 +54,7 @@ export function runnerSceneAgent(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats = newStats()): SceneAgent {
   return async (i: SceneAgentInput) => {
     const first = ["The chat so far:", asData("chat", JSON.stringify({
+      ...(i.earlier ? { earlierTalks: i.earlier } : {}),
       transcript: i.turns, pendingRequest: i.pending ?? null,
       roundsLeft: i.roundsLeft, levers: i.levers,
       ...(i.notice ? { refusedBecause: i.notice } : {}) }, null, 1)),

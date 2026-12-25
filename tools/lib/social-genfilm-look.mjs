@@ -28,15 +28,6 @@ export const WORDS = {
   label: ['power shift', 'hidden want', 'subtext', 'dramatic function',
     'felt_intent', 'prompt_carriers'],
 };
-const WHY = {
-  filler: 'a genre word stands in for a field: name the lens, the light '
-    + 'or the one move instead',
-  booster: 'a keyword, not a fact: say what is seen instead',
-  screen: 'words on screen are laid by the renderer, never asked of the '
-    + 'model',
-  label: 'a planning word must not reach a model',
-};
-
 const has = (t, w) => new RegExp(`(^|[^\\p{L}\\p{N}])${w}($|[^\\p{L}\\p{N}])`,
   'iu').test(t);
 
@@ -47,9 +38,9 @@ export function bannedIn(scene) {
       word })));
 }
 
-/** The reasons a scene cannot be sent, in words; [] when it can. */
-export const lookRefusal = (scene) => [...bannedIn(scene).map((b) => `the `
-  + `scene holds "${b.word}": ${WHY[b.kind]}`), ...craftRefusal(scene)];
+/** The reasons a scene cannot be sent; [] when it can. A banned word is
+ * a note to the rule reader (word-notes.mjs, 5br), not a reason here. */
+export const lookRefusal = (scene) => craftRefusal(scene);
 
 export const MOVE = new RegExp(
   '\\b(push(es|ing)?[- ]in|pull(s|ing)?[- ](out|back)'

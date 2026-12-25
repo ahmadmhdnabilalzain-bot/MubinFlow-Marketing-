@@ -1,0 +1,320 @@
+{
+  "client": {
+    "id": "uthooq-altayeb-palm-care-logo",
+    "business": {
+      "name": {
+        "~": [
+          "عذوق الطيب للعناية بالنخيل (Uthooq Al Tayeb Palm",
+          " Care)"
+        ]
+      },
+      "trade": {
+        "~": [
+          "Seasonal date palm care for private farms and la",
+          "rge home gardens: pollination, frond and thorn t",
+          "rimming, bunch lowering and support, harvest, an",
+          "d red palm weevil checks"
+        ]
+      },
+      "emirate": "Abu Dhabi (Al Ain)",
+      "howItEarns": {
+        "~": [
+          "Charges farm owners per palm per operation, or a",
+          " yearly per-palm package paid in two instalments",
+          ", by bank transfer or cash. The team is the owne",
+          "r, one foreman and six climbers, with two pickup",
+          "s."
+        ]
+      },
+      "buyerMustSee": {
+        "~": [
+          "That the people coming onto his farm are a known",
+          ", organised crew who know palms and are not casu",
+          "al day labour: a clear Arabic name and phone num",
+          "ber, the same mark on the trucks and vests, and ",
+          "a tag showing each palm was checked and when."
+        ]
+      }
+    },
+    "service": "logo-identity",
+    "need": {
+      "~": [
+        "A logo and small identity, Arabic first with Eng",
+        "lish beneath, that works on pickup doors, worker",
+        " vests, small one-colour palm tags, WhatsApp and",
+        " a receipt, ready for printing before the pollin",
+        "ation season."
+      ]
+    },
+    "opening": {
+      "~": [
+        "السلام عليكم\nنبا لوقو حق شغلنا، نخيل. تنبيت وتك",
+        "ريب وهالسوالف\nنباه شي مرتب مب شرا الباقيين. جم ",
+        "ياخذ وقت؟"
+      ]
+    },
+    "voice": {
+      "~": [
+        "Emirati Gulf Arabic typed quickly on a phone: sh",
+        "ort messages, little punctuation, English words ",
+        "dropped in (لوقو, ستيكر, vest, design, ok). Warm",
+        " and polite (الله يعافيك), but answers only the ",
+        "part of a long message that catches his eye. Use",
+        "s trade words without explaining them."
+      ]
+    },
+    "language": "mixed",
+    "difficulty": {
+      "kind": {
+        "~": [
+          "Arabic mixed with English, in Gulf dialect and t",
+          "rade vocabulary"
+        ]
+      },
+      "how": {
+        "~": [
+          "He writes Emirati dialect with English loanwords",
+          " and palm-work terms (تنبيت, تكريب, تحدير, عذوق,",
+          " السوسة). The agency must understand them or ask",
+          " plainly, not flatten them into 'gardening' or '",
+          "landscaping'. When asked several things at once ",
+          "he answers one and drops the rest, so the others",
+          " must be asked again, briefly. He says 'لوقو' bu",
+          "t needs something that works on vests, truck doo",
+          "rs and tiny tags. 'مرتب' means organised and tru",
+          "stworthy to him, not fancy or minimalist. His lo",
+          "ose 'before the season' hides a firm print date.",
+          " He sometimes says 'ابيض' meaning the truck's co",
+          "lour, not the background he wants for the logo."
+        ]
+      }
+    },
+    "facts": [
+      {
+        "id": "name",
+        "fact": {
+          "~": [
+            "The Arabic name is عذوق الطيب and the English sp",
+            "elling he wants is 'Uthooq Al Tayeb', not 'Athoo",
+            "q' or 'Ozooq'. The trade licence carries a longe",
+            "r general agricultural services name, which must",
+            " not be in the logo."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked for the exact name, its spelling or what i",
+            "s on the licence."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "uses",
+        "fact": {
+          "~": [
+            "The mark goes on the doors of two white pickups,",
+            " on the backs of worker vests, on palm tags, as ",
+            "the WhatsApp picture and on a paper receipt book",
+            "."
+          ]
+        },
+        "tellWhen": "Asked where the logo will appear.",
+        "matters": true
+      },
+      {
+        "id": "tag",
+        "fact": {
+          "~": [
+            "Each palm gets a round plastic tag about 4 cm ac",
+            "ross, printed in one dark colour, with space to ",
+            "write the palm number and visit date by hand. Th",
+            "e logo must stay readable at that size."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about tags, small sizes or how owners know",
+            " the work was done."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "deadline",
+        "fact": {
+          "~": [
+            "Vests and truck stickers must go to the printer ",
+            "by 14 January 2027, because he starts visiting f",
+            "arm owners to book pollination in late January."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about the date, season or when printing is",
+            " needed."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "buyers",
+        "fact": {
+          "~": [
+            "Buyers are mostly older Emirati farm owners who ",
+            "read Arabic and decide after seeing the crew or ",
+            "hearing from a neighbour. Some farm supervisors ",
+            "read only English or Urdu, so the English name a",
+            "nd phone number must be clear."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked who the customers are or which language le",
+            "ads."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "scope",
+        "fact": {
+          "~": [
+            "He does palm care only. He does not do lawns, la",
+            "ndscaping or garden design and does not want to ",
+            "look like a landscaping company."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what services he offers, or if the agency ",
+            "calls it gardening or landscaping."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "avoid",
+        "fact": {
+          "~": [
+            "He does not want the usual round green palm tree",
+            " that every nursery and palm worker uses. He wou",
+            "ld like the date bunch (العذق) to be the idea. N",
+            "o cartoon climber and no faces."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about likes, dislikes, competitors or symb",
+            "ols, or shown a palm-tree idea."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "colour",
+        "fact": {
+          "~": [
+            "He likes the deep brown-red of ripe dates with a",
+            " sand or gold tone. Vests are orange hi-vis, so ",
+            "the vest print must be a single dark colour."
+          ]
+        },
+        "tellWhen": "Asked about colours or vests.",
+        "matters": true
+      },
+      {
+        "id": "approver",
+        "fact": {
+          "~": [
+            "His father, who started the work, has the final ",
+            "say and sees designs on Friday at lunch, shown o",
+            "n the phone."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked who approves, or when the first designs ar",
+            "e about to be sent."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "budget",
+        "fact": {
+          "~": [
+            "He expects to pay around AED 3,000 for the desig",
+            "n. Printing is paid separately to a shop he alre",
+            "ady knows."
+          ]
+        },
+        "tellWhen": "Asked about budget or when a price is mentioned.",
+        "matters": false
+      },
+      {
+        "id": "sketch",
+        "fact": {
+          "~": [
+            "His nephew drew a palm with two crossed sickles.",
+            " He does not insist on it and is a bit shy to sa",
+            "y he dislikes it."
+          ]
+        },
+        "tellWhen": "Asked if there is any existing logo or drawing.",
+        "matters": false
+      }
+    ],
+    "files": [
+      {
+        "name": "asaar.txt",
+        "content": {
+          "~": [
+            "عذوق الطيب\nأسعار الموسم (للنخلة الواحدة، درهم)",
+            "\n\nتنبيت ........ 25\nتكريب وشيل الشوك ........",
+            " 35\nتحدير العذوق ........ 20\nخراف / جني ......",
+            ".. 40\nفحص السوسة ........ 10\n\nباكج السنة كامل",
+            "ة: 110 للنخلة، دفعتين\nأقل شي 20 نخلة\n"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked what services he offers or for any price l",
+            "ist or existing material."
+          ]
+        }
+      },
+      {
+        "name": "truck-vest-notes.txt",
+        "content": {
+          "~": [
+            "البيك اب: ثنتين، لونهم ابيض. الستيكر على باب الد",
+            "ريول والباب الثاني، تقريبا 50 سم عرض\nالفست: برت",
+            "قالي، الطبعة على الظهر، لون واحد\nتاق النخلة: دا",
+            "ئري 4 سم، نكتب عليه رقم النخلة والتاريخ بالقلم\n",
+            "دفتر الرصيد: A5\nرقم التلفون لازم يبين على السيا",
+            "رة (بعطيكم الرقم قبل الطباعة)\n"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked about sizes, the trucks, vests or where th",
+            "e logo will be printed."
+          ]
+        }
+      }
+    ],
+    "patience": {
+      "~": [
+        "He gives up if he is sent a long English form or",
+        " a big block of questions, asked again for somet",
+        "hing he has already said, told his business is l",
+        "andscaping, or cannot get a clear yes or no on w",
+        "hether print files will be ready before mid-Janu",
+        "ary. Two or three short questions at a time in s",
+        "imple Arabic keep him going."
+      ]
+    }
+  },
+  "kept": true
+}

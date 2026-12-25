@@ -11,9 +11,14 @@ need. Rules and tools: [web QA](web-qa.md),
 
 ## Steps
 
+Your tools are `web_read`, `web_capture` and `site_check`. Lighthouse,
+axe and Playwright runs need a command line you do not have: use their
+supplied output, else write the row `held for machine check`.
+
 1. **Take the address, the build, the brief and the budgets** the web
    developer wrote. Done when you hold a staged URL that does not change
-   under you and a list of page types (home, product, form, Arabic home).
+   under you and a list of page types (home, product, form, each language's
+   home).
 2. **Write the design director's pass** before any number
    ([critique](../../playbooks/critique-rendered-work.md)).
 3. **Lab run.** Lighthouse on mobile and desktop for each page type, three
@@ -43,14 +48,14 @@ need. Rules and tools: [web QA](web-qa.md),
 - Cells and tools not run are `held for machine check`, with the reason.
 - No performance score stands for the page: accessibility and SEO scores
   are written beside it.
-- The baseline was signed by a person in role, not by the tool.
+- The baseline was signed by the reviewer in role, not by the tool.
 
 ## Choosing the route
 
 - A one-page brochure site: steps 1 to 3, 6, 8; the matrix as Chromium
   and WebKit at phone and laptop.
-- A shop or booking flow: all steps, and the matrix gains Firefox and a
-  real-iPhone pass held for the owner.
+- A shop or booking flow: all steps, and the matrix gains Firefox and, for
+  the owner's own site only, a real-iPhone pass; else emulated.
 - A 3D or heavy-motion site: lab run with the fallback on and off; the
   budget row is the loading order and the interaction delay, not weight.
 - A site that changes daily: skip step 7's pixel diff; check layout boxes

@@ -1,5 +1,6 @@
 // What the writer of our own order is given: facts with their sources,
 // and no instruction that belongs to the website.
+import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -11,7 +12,7 @@ const m = new Map();
 const records = { get: async (k, id) => m.get(k + id),
   put: async (k, id, v) => { m.set(k + id, v); },
   list: async () => [] };
-await openOwnOrder(records);
+await openOwnOrder(records, ['en']);
 const key = OWN.client + '/' + OWN.order;
 console.log(JSON.stringify({ brief: m.get('social-facts' + key).brief,
   brand: m.get('social-brand' + key) }));`;

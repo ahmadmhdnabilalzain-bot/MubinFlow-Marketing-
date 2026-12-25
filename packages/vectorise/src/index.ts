@@ -84,3 +84,7 @@ export function countNodes(svg: string): number {
 export { parsePath, writePath } from "./geometry";
 export type { Kind } from "./trace";
 export { WEB_BLOCKS } from "./web-blocks";
+export * from "./mask";
+export * from "./master";
+export * from "./master-check";
+export * from "./rival";

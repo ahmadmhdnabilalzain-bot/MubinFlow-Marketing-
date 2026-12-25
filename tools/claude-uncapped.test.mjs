@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // LEDGER 4ui: Claude runs with no money cap and no cost ceiling, ever;
 // Google (Gemini) stays capped; spend is metered and a call over its
 // expected cost is flagged. These fail if a Claude call path takes a
@@ -28,7 +28,7 @@ const rig = () => {
   return { r, dir, as: (fn) => withUsage({ job: 'INT-test', step: 's',
     role: 'copywriter', root: r }, fn) };
 };
-const claude = { provider: 'anthropic', model: 'claude-opus-5-5',
+const claude = { provider: 'anthropic', model: 'claude-opus-5-6',
   estimateUsd: 5 };
 const gemini = { provider: 'google', model: 'gemini-4-neon',
   estimateUsd: 0.4 };

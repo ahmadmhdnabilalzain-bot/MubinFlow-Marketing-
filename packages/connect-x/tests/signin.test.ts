@@ -149,6 +149,17 @@ describe("renewal", () => {
       const me = r.seen.filter((x) => x.url.includes("2/users/me"));
       expect(me.at(-1)!.headers.authorization).toMatch(/^Bearer ACC-2-/);
     });
+  // the two hours are the token's, not the grant's: an end date that
+  // moved at each renewal raised a new "access ends" alarm every day
+  it("a renewed link holds no end date for the grant", async () => {
+    const { go, r } = await build();
+    await (await go()).finish();
+    r.host.test.clock.advance(100 * 60_000);
+    await r.signIn.renew(r.host.capabilities.link, CLIENT);
+    const c: any = await r.host.ports.store.get(CLIENT, "connection", "x");
+    expect(c.record.state).toBe("linked");
+    expect(c.record.lapsesOn).toBeUndefined();
+  });
   it("calls at once share one exchange: the token is single-use",
     async () => {
       const { go, r, forms } = await build();

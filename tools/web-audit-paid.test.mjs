@@ -48,7 +48,8 @@ test('a held picture is paid for once, however often the step runs',
     assert.match(first.message, /held/);
     assert.match(again.message, /held/);
     assert.equal(count(log, 'ask'), 1);
-    assert.equal(count(log, 'image'), 1);
+    // turned (24 December): a held sheet buys no picture at all
+    assert.equal(count(log, 'image'), 0);
   });
 
 test('a picture model that failed once does not cost the draft twice',
@@ -63,7 +64,10 @@ test('a picture model that failed once does not cost the draft twice',
     assert.equal(count(log, 'ask'), 1);
   });
 
-test('a finished picture is not replayed to a later make', async () => {
+// turned (24 December, the lead): what was paid for is taken from file and
+// never bought again while the task, model and references are the same
+test('a finished picture is taken, not bought again, by a later make',
+  async () => {
   const log = [];
   const f = put();
   const made = await call(seams(log, false), 'website-concept-pictures', f);
@@ -72,7 +76,7 @@ test('a finished picture is not replayed to a later make', async () => {
   fs.writeFileSync(f, JSON.stringify({ ...order,
     records: [...order.records, ...made.records] }));
   await call(seams(log, false), 'website-concept-pictures', f);
-  assert.equal(count(log, 'image'), before * 2);
+  assert.equal(count(log, 'image'), before);
 });
 
 test('a held page draft is paid for once', async () => {

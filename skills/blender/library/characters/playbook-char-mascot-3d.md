@@ -4,8 +4,8 @@ Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
 Read in full 2026-12-14: arithmetic re-done (270 x 480 to 1080 x 1920 is 16
-times the pixels, so about 11 s a frame from 0.7 s; 10,800 s is 3.0 h, USD
-3.27, USD 3.92 with 20 per cent, AED 14.4) and the mux line re-run on FFmpeg
+times the pixels, so about 11 s a frame from 0.7 s; 13,500 s is 3.75 h, USD
+4.09, USD 4.91 with 20 per cent, AED 18) and the mux line re-run on FFmpeg
 6.1.1; the playbook still has not been run end to end.
 
 Read for: a short film starring an invented 3D mascot (hops, waves,
@@ -14,6 +14,9 @@ points, reacts) for a Reel, Story or web banner. Files used:
 [rigging](character-rigging-skinning.md),
 [looks](character-looks-photoreal.md), cost in
 [render-engines-and-cost.md](../../render-engines-and-cost.md).
+
+The mascot body is a generated, scanned or supplied model, never built
+from basic shapes for a client piece (`LEDGER.md` 5bd).
 
 ## Choosing
 
@@ -38,7 +41,7 @@ person without consent.
 1. **Design sheet.** Front, side, three expressions, a colour palette,
    a size compared with a product. Done when the line-up check passes
    (the mascot beside the product and the logo) [S735].
-2. **Model.** Simple shapes, sculpt, retopology only if the body bends
+2. **Model.** Take the generated or supplied model; retopology only if it bends
    [S735]. Apply scale; save open-edge report.
 3. **Rig.** A ball or bean body: three bones, a lattice for squash and
    stretch, shape keys for eyes and mouth [S735][S707]. A humanoid:
@@ -52,7 +55,7 @@ person without consent.
 6. **Three test frames.** First, hardest, last. Time them; estimate.
 7. **Render** a PNG sequence on the rented machine; stop the machine.
 8. **FFmpeg finish.** Encode, add sound and the end card:
-   `ffmpeg -framerate 24 -i %05d.png -i mix.wav -c:v libx264 -crf 16
+   `ffmpeg -framerate 30 -i %05d.png -i mix.wav -c:v libx264 -crf 16
    -pix_fmt yuv420p -c:a aac -shortest out.mp4`; captions and the end
    card as in
    [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
@@ -71,8 +74,7 @@ the card's time must still be measured on three frames.
   [render-engines-and-cost.md](../../render-engines-and-cost.md)).
 - Rig or shape keys only: if the mascot never moves its body,
   shape keys alone.
-- On ones or on twos: bouncy squash and stretch reads best on ones;
-  stiff talk on twos.
+- Every frame: no twos; 30 to 60 new frames a second (5ai).
 
 ## Quality gate
 
@@ -86,12 +88,12 @@ the claim matches the product truth; no real brand or person copied.
 An invented 15-second Reel for Rimal Roastery (fixture client): a
 round roasted-bean mascot named Habba hops out of a drip bag, tips an
 imaginary hat, and points to the subscription offer.
-- Size 1080 x 1920, 24 fps, 360 frames. Rig: three bones, a lattice,
+- Size 1080 x 1920, 30 fps, 450 frames. Rig: three bones, a lattice,
   nine shape keys for the eyes and mouth. Look: soft matt brown with a
   warm rim; Arabic and English end card from the motion-design pack.
-- Cost: Cycles at an example 30 seconds a frame is 10,800 s, 3.0
-  hours; on an L40S at USD 1.09 an hour that is USD 3.27, plus 20 per
-  cent USD 3.92, about AED 15 after rounding up (3.6725 per dollar).
+- Cost: Cycles at an example 30 seconds a frame is 13,500 s, 3.75
+  hours; on an L40S at USD 1.09 an hour that is USD 4.09, plus 20 per
+  cent USD 4.91, about AED 19 after rounding up (3.6725 per dollar).
   These are example timings; measure three frames first.
 - Offer claim ("save on every bag") comes only from the client's
   confirmed subscription terms; no discount figure is invented.

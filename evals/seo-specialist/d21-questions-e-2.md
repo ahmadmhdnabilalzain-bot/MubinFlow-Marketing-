@@ -102,7 +102,7 @@ File: seo-specialist/tools.md
 ### Q14 (expert)
 Which UAE internet figure is quoted and from when?
 
-Expected: 11.3 million users, 99.0 per cent, end of 2025 (DataReportal).
+Expected: 11.5 million users, 99 per cent, October 2026 (DataReportal).
 
 File: seo-specialist/uae.md
 

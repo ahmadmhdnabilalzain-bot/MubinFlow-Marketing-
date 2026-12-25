@@ -2,7 +2,7 @@
 
 Read when designing the last card of any piece, and when mandatory
 lines (an offer condition, a promise, terms) must be on it. The hold
-length for a plain call to action (1 to 1.5 s), reading time per word
+for a plain call to action (reading time plus 1 s, never under 2 s),
 and the bilingual shared hold are at home in video-editing
 (`motion-and-titles.md`, `rhythm-by-format.md`, `arabic-titles.md`);
 the contents of legal lines are the compliance pack's. This file adds
@@ -98,7 +98,8 @@ shorten a mandatory line yourself.
 
 1. **Fewer words.** Ask the copy owner for a shorter approved form of
    each line. A promise cut from 9 to 5 words in each language removes
-   4 x 0.25 s = 1.0 s in English and 1.2 s in Arabic. The case: W_en
+   4 x 0.25 s = 1.0 s in English; an Arabic cut from 8 to 5 words
+   removes 0.9 s. The case: W_en
    11, W_ar 11: `R_ar = 3.6 s`; needed = 0.8 + 3.6 + 0.5 = 4.9 s =
    147 frames. Shortfall 57.
 2. **A longer card**, taking the frames from the shots before it, while the

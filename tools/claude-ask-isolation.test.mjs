@@ -14,8 +14,9 @@ const fake = (seen) => (cmd, args) => { seen.push(args);
 
 test('every spawn through spawnClaude carries the isolation flags', () => {
   const seen = [];
-  spawnClaude(['-p', '--model', 'haiku'], {}, fake(seen));
-  spawnClaude(['-p', '--setting-sources', 'local'], {}, fake(seen));
+  spawnClaude(['-p', '--model', 'claude-sonnet-5-6'], {}, fake(seen));
+  spawnClaude(['-p', '--model', 'claude-sonnet-5-6', '--setting-sources',
+    'local'], {}, fake(seen));
   for (const a of seen) {
     for (const f of FLAGS) assert.ok(a.includes(f), f);
     assert.equal(a[a.indexOf('--setting-sources') + 1], 'local');

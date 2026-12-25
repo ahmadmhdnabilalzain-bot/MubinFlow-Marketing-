@@ -2,11 +2,12 @@
 
 Read when the client, an expert or a team member speaks to camera.
 The agent writes the talking points, the script if wanted and the
-direction notes; the person speaks and a person films.
+direction notes; the person speaks and the client films (we sell no
+shoot).
 
 ## Choose the format
 
-- **Piece to camera**: one person, one idea, 20 to 45 seconds. Use
+- **Piece to camera**: one person, one idea, 30 to 45 seconds. Use
   for trust: founders, doctors, advisers.
 - **Interview or Q and A**: a question text card, then the answer.
   Use when the person speaks better to a human than a lens.

@@ -10,7 +10,7 @@ Run on 2026-12-21, free: file reads, the repository's own checkers.
   cap, so it holds none).
 - operations: risk-assessment (Apache-2.0, same source), held by
   operations-manager, project-manager, quality-reviewer,
-  costing-analyst.
+  costing.
 - performance: cro (MIT, coreyhaines31/marketingskills), held by
   cro-specialist, performance-lead, ppc-specialist.
 

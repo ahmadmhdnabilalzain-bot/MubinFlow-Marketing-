@@ -11,7 +11,7 @@
 // enforced, as for the sizing.
 import {
   MARKETING_NO_PRICE_TEXT, marketingCostFault, marketingFilsToMoney,
-  marketingFixedPriceFils, marketingMoneyToFils,
+  marketingFixedPriceFils, marketingMoneyToFils, marketingPriceHeld,
 } from "@payroll/engine/marketing";
 import {
   MARKETING_LIFECYCLE, marketingClientWordIn,
@@ -80,6 +80,8 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
       + "is the sum of its lines";
   }
   for (const s of t.services ?? []) {
+    // the words for a held price are always allowed
+    if (s.priceForPeriod === "price not set yet") continue;
     const item = SERVICE_ITEM[s.service];
     const fixed = item === undefined ? null : marketingFixedPriceFils(item);
     if (!fixed?.ok) {
@@ -90,6 +92,21 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
       return `the ${t.tier} tier prices ${s.service} at AED `
         + `${s.priceForPeriod} a month; the owner's price is AED `
         + money(fixed.fils);
+    }
+  }
+  return null;
+}
+
+/** The refusal for a tier that prices a held service (4ro), or null. */
+function heldIn(tiers: readonly PricedTier[]): string | null {
+  for (const t of tiers) {
+    for (const s of t.services ?? []) {
+      // the words for a held price are always allowed
+      if (s.priceForPeriod === "price not set yet") continue;
+      if (marketingPriceHeld(SERVICE_ITEM[s.service] ?? "")) {
+        return `the ${t.tier} tier prices ${s.service}: its price is `
+          + 'held; write "price not set yet"';
+      }
     }
   }
   return null;
@@ -107,9 +124,11 @@ export async function marketingPriceCheck(env: MarketingToolEnv,
   const table = l.ok ? l.records.map((r) => r.record)
     .sort((a, b) => b.version - a.version)[0] : undefined;
   const prof = await tx.get(env.run.client, "profile", env.run.client);
+  const sample = prof.ok && prof.record.sample === true;
+  const held = sample ? null : heldIn(tiers);
+  if (held) return held;
   if (!p || !table) return null;
-  const c: Ctx = { table, today: p.rate.date,
-    sample: prof.ok && prof.record.sample === true,
+  const c: Ctx = { table, today: p.rate.date, sample,
     owner: p.ownerPriceFils ?? {} };
   for (const t of tiers) {
     const fault = faultOf(t, c);

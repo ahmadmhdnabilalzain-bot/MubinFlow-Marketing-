@@ -117,9 +117,9 @@ equals the number of other assets, counted before the audit starts.
 
 - **Hours 0 to 48: no promotion.** Paid paused; scheduled posts held;
   only service and safety notices run.
-- **Hours 48 to 72: rebuild.** Real store and staff photography with
-  consent; no generated religious setting; all Arabic type set by
-  hand; each piece signed with the Arabic gate record (4me).
+- **Hours 48 to 72: rebuild.** The client's own store and staff
+  photographs, with consent; no generated religious setting; all Arabic type set
+  in code; each piece signed with the Arabic gate record (4me).
 - Honest labels stay; do not strip content credentials.
 - Re-launch only with the client's written go and the audit closed.
 - The skipped check is recorded internally, never published.

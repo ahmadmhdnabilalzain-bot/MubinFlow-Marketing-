@@ -1,0 +1,33 @@
+W-MADE-3D: a website's "3D made in advance" files its own model.
+
+Live free run (dry run of the website motion step, made-3d order, real
+Blender 5.3.0 clean and 24-view render, real usage gate and price table).
+The picture, image-to-3D and writer answers are stand-ins: no paid call.
+The mesh is Blender's test monkey, standing in for the service's answer.
+
+model bytes 24568 problems []
+record gateway-picture+image-to-3d+blender-clean | fal-
+  ai/hunyuan-3d/v3.1/pro/image-to-3d | licence https://fal.ai/terms | sha
+  9d3c8a61f1d9
+usage website-motion claude-sonnet-5-6 USD 0.01
+usage website-motion google/nano-banana-3 USD 0.077046
+usage website-motion fal-ai/hunyuan-3d/v3.1/pro/image-to-3d USD 0.375
+usage website-motion claude-opus-5-6 USD 0.01
+usage website-motion claude-sonnet-5-6 USD 0.01
+usage website-motion google/nano-banana-3 USD 0.077046
+usage website-motion fal-ai/hunyuan-3d/v3.1/pro/image-to-3d USD 0.375
+step cost USD 0.9541
+file INT-made3d-hero-site.mp4 77612
+file INT-made3d-hero-site-phone.mp4 15123
+file INT-made3d-hero-site-still.jpg 8771
+build check problems []
+
+Not run: any paid call; a real picture or mesh. While the review hold
+(4ts, org/gen-loop.json) is on, a real order stops with "no model is
+filed": the loop makes no final. Two faults that would have stopped a
+real run are mended: the picture and mesh calls named no plan call (4tz)
+and carried no guideline checklist.
+
+Limits: the loop asks the picture and the mesh twice (draft, final), about
+USD 0.90 a model. One model per order. A record written by hand with the
+right checksum and madeBy would pass the check.

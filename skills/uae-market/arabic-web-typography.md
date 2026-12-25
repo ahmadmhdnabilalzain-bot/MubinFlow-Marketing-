@@ -51,6 +51,9 @@ failed choice.
 
 ## Choosing the family
 
+- Default: Inter with IBM Plex Sans Arabic; a client's own brand fonts
+  are kept. Two families at most. The list below is for a brief that
+  calls for something else.
 - UI, dashboards, mobile apps: Noto Sans Arabic or IBM Plex Sans Arabic
   fit dense screens and numerals; not a fit for a warm, Gulf-boutique
   brand voice.

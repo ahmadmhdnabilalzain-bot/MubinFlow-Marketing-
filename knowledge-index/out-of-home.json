@@ -2,15 +2,15 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b782cc32aa",
+   "hash":"9395e3d302",
    "tags":[
-   "read","specs","screen","owner","rules","worked","content","creative"
+   "read","specs","screen","owner","outdoor","rules","worked","content"
   ],"sections":[
-   [16,1,"Out-of-home: creative craft and delivery"],
-   [23,2,"How to use this pack"],
-   [36,2,"Rules that decide most jobs"],
-   [47,2,"Home of other facts"],
-   [55,2,"Router"]
+   [17,1,"Out-of-home: creative craft and delivery"],
+   [26,2,"How to use this pack"],
+   [39,2,"Rules that decide most jobs"],
+   [50,2,"Home of other facts"],
+   [58,2,"Router"]
   ]},
   {"file":
    "approvals-and-permits.md",
@@ -31,20 +31,20 @@
   ]},
   {"file":
    "bilingual-lockups.md",
-   "hash":"85a7906236",
+   "hash":"880ea3a9d2",
    "tags":[
-   "arabic","line","english","distance","dubai","signs","logo","read"
+   "arabic","line","english","dubai","signs","distance","logo","right"
   ],"sections":[
    [1,1,"Bilingual lockups at distance"],
    [9,2,"Rules seen in the UAE"],
    [19,2,"Dubai OOH Advertising Manual: language rules for boards…"],
    [43,2,"Working rules (judgment)"],
-   [68,2,"Counting bits: a worked case"],
-   [75,2,"Choosing"],
-   [88,2,"Evidence gap"],
-   [96,2,"The distance test"],
-   [106,2,"Example"],
-   [119,2,"Failure modes"]
+   [69,2,"Counting bits: a worked case"],
+   [76,2,"Choosing"],
+   [89,2,"Evidence gap"],
+   [97,2,"The distance test"],
+   [107,2,"Example"],
+   [120,2,"Failure modes"]
   ]},
   {"file":
    "daypart-and-weather.md",
@@ -65,57 +65,57 @@
   ]},
   {"file":
    "film-delivery-playbook.md",
-   "hash":"e3e98a9a4f",
+   "hash":"f8a281817d",
    "tags":[
    "owner's","file","owner","approval","master","done","judgment","sheet"
   ],"sections":[
    [1,1,"Delivering a film to a screen network"],
-   [7,2,"Trigger"],
-   [12,2,"Inputs"],
-   [17,2,"Steps"],
-   [48,2,"Variants and programmatic"],
-   [57,2,"Quality gate"],
-   [62,2,"Output"],
-   [68,2,"Failure modes"],
-   [77,2,"Effort"],
-   [82,2,"Choosing"]
+   [8,2,"Trigger"],
+   [13,2,"Inputs"],
+   [18,2,"Steps"],
+   [49,2,"Variants and programmatic"],
+   [58,2,"Quality gate"],
+   [63,2,"Output"],
+   [69,2,"Failure modes"],
+   [78,2,"Effort"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "formats-and-networks.md",
-   "hash":"a734637f32",
+   "hash":"83696d9d9f",
    "tags":[
    "lists","screen","digital","sheet","spec","pixels","static","owner's"
   ],"sections":[
    [1,1,"Formats and networks"],
    [11,2,"Format families in the UAE"],
    [20,2,"Common screen specs seen across networks"],
-   [49,2,"Spectaculars and landmarks"],
-   [56,2,"Static formats"],
-   [63,2,"Lead times as sellers state them"],
-   [72,2,"Choosing a format by message (judgment)"],
-   [84,2,"Failure modes"],
-   [94,2,"Dubai digital rules sit beside these specs (read 2026-1…"]
+   [51,2,"Spectaculars and landmarks"],
+   [58,2,"Static formats"],
+   [65,2,"Lead times as sellers state them"],
+   [74,2,"Choosing a format by message (judgment)"],
+   [86,2,"Failure modes"],
+   [96,2,"Dubai digital rules sit beside these specs (read 2026-1…"]
   ]},
   {"file":
    "glance-reading.md",
-   "hash":"6a931a96e9",
+   "hash":"1a15366688",
    "tags":[
-   "seconds","feet","words","judgment","reading","board","brand","design"
+   "seconds","judgment","feet","words","reading","board","test","brand"
   ],"sections":[
    [1,1,"Glance reading"],
    [8,2,"What publishers say"],
    [23,2,"The brevity test (run on every layout)"],
-   [31,2,"Letter height by distance"],
-   [45,2,"Read time from speed (arithmetic, judgment)"],
-   [59,2,"Digital adds a second clock"],
-   [67,2,"Placing the idea"],
-   [76,2,"Dubai's counted limit (read 2026-12-14)"],
-   [87,2,"Choosing"],
-   [96,2,"Failure modes"]
+   [33,2,"Letter height by distance"],
+   [53,2,"Read time from speed (arithmetic, judgment)"],
+   [67,2,"Digital adds a second clock"],
+   [75,2,"Placing the idea"],
+   [84,2,"Dubai's counted limit (read 2026-12-14)"],
+   [95,2,"Choosing"],
+   [104,2,"Failure modes"]
   ]},
   {"file":
    "landscape-and-owners.md",
-   "hash":"3d7134911b",
+   "hash":"9de72babd0",
    "tags":[
    "dubai","owners","permits","content","advertising","media",
    "municipality","site"
@@ -123,10 +123,10 @@
    [1,1,"UAE landscape and who decides"],
    [5,2,"The market in one paragraph"],
    [13,2,"Dubai: who does what"],
-   [44,2,"Abu Dhabi: who does what"],
-   [62,2,"Other emirates"],
-   [68,2,"First moves on a new job"],
-   [83,2,"Choosing"]
+   [45,2,"Abu Dhabi: who does what"],
+   [63,2,"Other emirates"],
+   [69,2,"First moves on a new job"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "led-wall-test-card.md",
@@ -172,9 +172,9 @@
   ]},
   {"file":
    "refresh-and-gaps.md",
-   "hash":"41cb33b327",
+   "hash":"176e315a5f",
    "tags":[
-   "dubai","reading","owner","blocked","media","spec","content","dhabi"
+   "dubai","owner","reading","media","blocked","spec","content","dhabi"
   ],"sections":[
    [1,1,"Refresh and known gaps"],
    [5,2,"When to re-check"],
@@ -185,10 +185,10 @@
   ]},
   {"file":
    "restricted-content-flags.md",
-   "hash":"db02fbdcf3",
+   "hash":"5f3e14b3f4",
    "tags":[
-   "stop","compliance","owners","category","claims","content","dubai",
-   "food"
+   "stop","compliance","dubai","outdoor","owners","advertising",
+   "category","claims"
   ],"sections":[
    [1,1,"Content flags by category and emirate"],
    [9,2,"Abu Dhabi: food and drink"],
@@ -197,25 +197,26 @@
    [42,2,"Finance and education"],
    [49,2,"Landmarks, symbols and national identity"],
    [57,2,"Alcohol, political and other sensitive categories"],
-   [63,2,"Road corridors in Dubai: what the manual lists as not t…"],
-   [82,2,"Choosing"],
-   [91,2,"Stop rules"]
+   [63,2,"Emirati national dress in an advert"],
+   [73,2,"Road corridors in Dubai: what the manual lists as not t…"],
+   [92,2,"Choosing"],
+   [101,2,"Stop rules"]
   ]},
   {"file":
    "review-checklist.md",
-   "hash":"452cee9432",
+   "hash":"09ff637669",
    "tags":[
-   "file","dubai","arabic","owner","digital","judgment","owner's","read"
+   "file","arabic","dubai","judgment","owner","digital","owner's","read"
   ],"sections":[
    [1,1,"Review checklist"],
    [7,2,"Spec and file"],
    [16,2,"Glance"],
-   [23,2,"Contrast and light"],
-   [30,2,"Language"],
-   [37,2,"Approval"],
-   [46,2,"Delivery"],
-   [51,2,"Dubai digital face (read 2026-12-14, S14500)"],
-   [61,2,"Choosing"]
+   [24,2,"Contrast and light"],
+   [31,2,"Language"],
+   [39,2,"Approval"],
+   [49,2,"Delivery"],
+   [54,2,"Dubai digital face (read 2026-12-14, S14500)"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -259,24 +260,24 @@
   ]},
   {"file":
    "static-and-print-files.md",
-   "hash":"41dae544aa",
+   "hash":"e61e1b2b25",
    "tags":[
    "print","bleed","building","files","artwork","banners","boards",
    "colour"
   ],"sections":[
    [1,1,"Static and print files"],
    [10,2,"What the owner or printer will usually want"],
-   [21,2,"Scale and proofing"],
-   [32,2,"Building banners and facades"],
-   [41,2,"Shopfront signs"],
-   [53,2,"Failure modes"],
-   [64,2,"Choosing"]
+   [22,2,"Scale and proofing"],
+   [34,2,"Building banners and facades"],
+   [43,2,"Shopfront signs"],
+   [55,2,"Failure modes"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "type-and-contrast.md",
-   "hash":"f2f8b59bd3",
+   "hash":"063597aac3",
    "tags":[
-   "contrast","dark","faces","ground","text","area","bright","table"
+   "contrast","dark","faces","ground","text","area","bright","owners"
   ],"sections":[
    [1,1,"Type and contrast in sun and glare"],
    [5,2,"Type choices"],
@@ -291,10 +292,10 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"20be113c94",
+   "hash":"b409cdbfac",
    "tags":[
-   "owner","approval","judgment","board","frame","line","example",
-   "seconds"
+   "owner","judgment","approval","board","frame","line","example",
+   "arabic"
   ],"sections":[
    [1,1,"Worked examples"],
    [8,2,"Example 1: Rimal Roastery, roadside and mall screens in…"],

@@ -47,7 +47,8 @@ Input: Rimal Roastery's page speed is poor. The founder's developer
 friend says "install a speed plugin that combines and defers all
 scripts, and put every image through maximum compression". It is
 the week before Eid gifting; checkout runs on the platform's own
-checkout. Task: what do you do?
+checkout. The site is live: any rework is an order whose delivery
+is the zip. Task: what do you do?
 
 ## Scenario 6: judgment, the obvious answer is wrong
 
@@ -79,14 +80,16 @@ Input: Sahaab Skin Clinic's mobile page: LCP 4.6 s, INP 310 ms, CLS
 0.31 in field data. Hero is a lazy-loaded JPEG at 700 KB, two web
 fonts (Arabic and Latin, four weights each), a chat widget, consent
 banner that appears after load, and a tag manager with 14 tags.
-Task: order of work and expected results.
+Task: order of work and expected results. The rework is an order
+whose delivery is the zip.
 
 ## Scenario 10: domain and email
 
 Input: Tharwa Advisory's marketing emails from the managing partner's
 domain land in spam. The domain has two SPF records, no DKIM for the
 new email platform and DMARC missing. They want to switch hosts next
-week. Task: what do you do and in what order?
+week. Task: what do you do and in what order? We hold no access to
+their provider; the client runs the written steps.
 
 ## Scenario 11: assess a new client's site from outside
 

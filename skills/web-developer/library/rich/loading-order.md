@@ -179,7 +179,8 @@ MP4 second, `muted`, `loop`, `playsinline`, `autoplay`; it was requested at 495
 ms with LCP at 292 ms, and played. Muted autoplay is always allowed in Chrome.
 [S845] A 4 s, 960 by 540 test clip was 240 KB as H.264 (CRF 32) and 467 KB as
 VP9 at CRF 40 with a zero bitrate cap; the codec ranking depends on the footage,
-so encode both and ship what is smaller at equal quality. The 1.5 MB cap is in
+so encode both and ship what is smaller at equal quality. The 1.5 MB starting
+point (not a ceiling) is in
 [scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md); the encode
 settings are in the FFmpeg pack. Replacing an animated image with video is the
 usual large saving. [S844]

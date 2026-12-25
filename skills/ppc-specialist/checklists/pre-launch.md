@@ -24,12 +24,13 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] The campaigns package only: the profile and its settings were
       checked and set, and the client's aim, post or reel, and
       destination (booking link or WhatsApp from intake) are written.
-- [ ] Two-factor sign-in is on for everyone with ad access.
+- [ ] Two-factor sign-in is on for every account we hold; for the client's
+      own it is advised, never a blocker.
 - [ ] Domain verified, or a reason for skipping is written.
 - [ ] Account spending limit set to the agreed cap itself, no margin
       added; reset date diarised.
 - [ ] Bid strategy and budget type chosen and reasoned in the build.
-- [ ] Meta builds: `node skills/ppc-specialist/scripts/check-meta-build.mjs
+- [ ] Meta builds: `skills/ppc-specialist/scripts/check-meta-build.mjs
       build.json` was run; no ERROR remains and each WARN is justified in
       the build (output attached).
 - [ ] TikTok, Snapchat and Google builds: `node skills/ppc-specialist/scripts/
@@ -45,7 +46,8 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] Server and browser events de-duplicate (test result attached).
 - [ ] Phone, WhatsApp and form results all reach a counted action.
 - [ ] Attribution settings recorded and equal to the plan.
-- [ ] Landing page loads in under 3 seconds on mobile data [judgment].
+- [ ] Landing page main content paints in 2.5 s or less on mobile data
+      ([message match](../frameworks/message-match.md)).
 - [ ] Message match: each ad's offer, price and wording repeats on its
       page.
 - [ ] Meta ads uploaded a working day early for review.

@@ -9,7 +9,8 @@ feel; for a one-page story use the
 
 Trigger: a brief for a portfolio, a menu with many dishes on their own
 pages, or a project gallery.
-Inputs: the list of projects with images and copy in both languages,
+Inputs: the list of projects with images and copy in the languages the client
+chose,
 the brand, the build choice
 ([headless and SPA](../../frameworks/headless-and-spa.md)).
 Output: the build, the transition spec, a `qa-report`.
@@ -84,8 +85,8 @@ the transition on that route. [judgment]
 
 Mirror the layout, the slide direction and the "next project"
 arrow; use logical properties; check the transition in RTL with the
-type reveals moving by word. Done when the Arabic site's forward
-transition moves right to left.
+type reveals moving by word. Done when the Arabic site's forward transition
+moves left to right.
 
 ## Choosing
 
@@ -129,5 +130,4 @@ the reading direction (left in English, right in Arabic mirrored);
 the audio toggle uses `transition:persist`; the cursor is a dot on
 fine pointers only. Prefetch the next case on hover and focus. Under
 reduce: instant swap. Gate targets: first frame of the next page under
-400 ms; LCP 2.2 s on the index; audit clean. The agency's own site
-would follow the same plan.
+400 ms; LCP 2.2 s on the index; audit clean.

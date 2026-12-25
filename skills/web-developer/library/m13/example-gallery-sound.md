@@ -7,7 +7,8 @@ Brief: "A quiet, elegant exhibition page, with a soft sound when a
 work opens, readable on every phone, in English and Arabic."
 
 - Type: the fluid-type sum for 28 to 56 px over 320 to 1440 for the display
-  headings (ratio 2, passes); Arabic headings 15 percent larger; body
+  headings (ratio 2, passes); Arabic headings matched alef to Latin cap
+  height, then 5 to 10 percent larger if they still look smaller; body
   fixed 17 px. Display face `optional` with a preload; body `swap` with
   a matched fallback. Measured: no font-caused layout shift.
 - Sound: a toggle, off by default, remembered. One `AudioContext`,

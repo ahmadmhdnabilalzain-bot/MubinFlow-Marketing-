@@ -30,9 +30,10 @@ const tags = (html, name) => [...html.matchAll(
 
 function flowOf(html) {
   const out = [];
-  const re = /<(h[1-6]|p|li|dt|dd|summary)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  const re = /<(h[1-6]|p|li|dt|dd|summary)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
   for (const m of html.matchAll(re)) {
-    out.push({ tag: m[1].toLowerCase(), text: textOf(m[2]), at: m.index });
+    out.push({ tag: m[1].toLowerCase(), text: textOf(m[3]), at: m.index,
+      lang: attrs(`<x ${m[2]}>`).lang });
   }
   return out;
 }

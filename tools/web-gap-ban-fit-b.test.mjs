@@ -1,7 +1,6 @@
-// lanyard (CP10) and path-scrub (CP03) reach an order (LEDGER 4vy):
-// both are placeable, the maker is told of them, the page passes the
-// design bans as they stand (4sf), and the lanyard no longer carries a
-// physics engine, so the page runtime stays under its 450 KB cap.
+// path-scrub (CP03) reaches an order (LEDGER 4vy): it is placeable,
+// the maker is told of it and the page passes the design bans as they
+// stand (4sf). The lanyard (CP10) is a badge drawn in code: refused.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +14,7 @@ import { SETS } from './live/web-orders/sets.mjs';
 import { mountOf, pageOf } from './live/web-capc-wire/mounts.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wgb-'));
-const IDS = ['lanyard', 'path-scrub'];
+const IDS = ['path-scrub'];
 const build = async (html) => {
   const dir = tmp();
   const r = await assemble(html, { dir, files: [] });
@@ -64,16 +63,10 @@ test('an <svg> the maker draws inside the block is still a breach',
     assert.match(JSON.stringify(found), /4sf|svg/i);
   });
 
-test('the lanyard page carries no physics engine and fits the cap',
-  async () => {
-    const { r, dir } = await build(pageOf(['lanyard']));
-    assert.equal(r.ok, true, JSON.stringify(r.faults));
-    const js = fs.readFileSync(path.join(dir, RUNTIME), 'utf8');
-    assert.ok(!/rapier/i.test(js), 'a physics engine is bundled');
-    assert.ok(!/WebAssembly\.(instantiate|compile)/.test(js),
-      'a WebAssembly build is bundled');
-    assert.ok(r.runtime.gzip < LIMITS.runtime,
-      `${r.runtime.gzip} gzip bytes`);
-    assert.ok(r.runtime.gzip < 100000, `${r.runtime.gzip} gzip bytes`);
-    assert.ok(!r.html.includes('wasm-unsafe-eval'), 'wasm is allowed');
-  });
+test('the lanyard is refused: a badge drawn in code', async () => {
+  const { r, dir } = await build(pageOf(['lanyard']));
+  assert.equal(r.ok, false);
+  assert.match(String(r.faults), /lanyard: refused.*never drawn in code/);
+  assert.ok(!fs.existsSync(path.join(dir, RUNTIME)));
+  assert.ok(!placeable().some((d) => d.id === 'lanyard'));
+});

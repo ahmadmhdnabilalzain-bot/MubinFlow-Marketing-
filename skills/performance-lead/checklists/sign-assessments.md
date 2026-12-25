@@ -69,8 +69,8 @@ evidence in the document.
   and no send to the existing list is proposed.
 - [ ] (M) Consent is judged from what is seen, or listed in
   `notAssessed`; no list value, open rate or reputation is stated.
-- [ ] The first lifecycle stage to build is named, and why it comes
-  first for this client.
+- [ ] The first lifecycle stage for the client's own team to build is
+  named, and why it comes first for this client.
 
 ## Decision
 

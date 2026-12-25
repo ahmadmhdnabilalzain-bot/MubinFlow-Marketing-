@@ -30,6 +30,10 @@ const PRODUCTION = rows("production", [
 ]);
 
 const HOST = rows("optional", [
+  ["MARKETING_DISK_CLEAN", "`on` removes old temporary files of the job "
+    + "folders", "the disk clean only reports what it would remove"],
+  ["ELEVENLABS_API_KEY", "the ElevenLabs key; turns the weekly voice check "
+    + "on", "the voice check is off"],
   ["MARKETING_HOST_CONFIG", "the host's configuration file (absolute)",
     "give the file as the command's argument instead"],
   ["MARKETING_APP_COMMAND", "command that runs the web app as a child",
@@ -59,8 +63,8 @@ const HOST = rows("optional", [
     "the makers use each order's own"],
   ["MARKETING_MOTION_MAKER", "the motion maker to join",
     "motion is not offered"],
-  ["MARKETING_SOCIAL_MODEL", "model of the social content order",
-    "social orders are not made"],
+  ["MARKETING_SOCIAL", "`on` runs the social content order",
+    "off"],
   ["MARKETING_SOCIAL_DIR", "folder of the social pictures",
     "social orders are not made"],
   ["MARKETING_SEARCH_OUT", "folder of the search order's reports",
@@ -169,8 +173,10 @@ const WEB = rows("optional", [
     "the real sign-in"],
   ["MARKETING_DEV_SIGNIN", "development sign-in, refused in production",
     "off"],
-  ["MARKETING_CHAT_MODEL", "model of the intake chat", "the default"],
+  ["MARKETING_CHAT", "`on` lets the agents hold the chats", "off"],
   ["MARKETING_CHAT_STANDIN", "stand-in chat (development)", "off"],
+  ["MARKETING_CHAT_STANDIN_SECONDS", "stand-in reply delay (development)", "0"],
+  ["MARKETING_CHAT_STANDIN_HANG", "stand-in hung turns (development)", "0"],
   ["MARKETING_SCENE_STANDIN", "stand-in scene (development)", "off"],
   ["MARKETING_ADS_FIXTURE", "recorded ads door, refused in production",
     "off"],
@@ -186,10 +192,6 @@ const WEB = rows("optional", [
   ["MARKETING_PREVIEW_KEY", "key that signs preview links", "no previews"],
   ["MARKETING_MODEL_FOLDER", "folder of 3D models shown", "none shown"],
   ["MARKETING_TUNE_FOLDER", "folder of tuning pages", "none shown"],
-  ["MARKETING_ASSISTED_SHOTS", "folder of assisted set-up shots",
-    "a default"],
-  ["MARKETING_CHROMIUM", "Chromium of the assisted set-up",
-    "Playwright's own"],
   ["MARKETING_SITE_HOST_IP", "address of the site host", "not named"],
   ["MARKETING_SITE_HOST_CNAME", "name of the site host", "not named"],
   ["MARKETING_INVOICE_CONTACT", "contact printed on invoices",

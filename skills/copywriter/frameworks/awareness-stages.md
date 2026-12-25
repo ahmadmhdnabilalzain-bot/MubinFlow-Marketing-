@@ -40,7 +40,7 @@ a practitioner model, not a law [S37].
   be the offer in five words; an unaware one often needs a sentence
   [judgment].
 - One page serves one stage. A page fed by two traffic types needs two
-  openings or two pages; hand the split to the CRO Specialist.
+  openings or two pages; hand the split to the Conversion Specialist.
 - Move the reader one stage at a time. A cold ad should not ask for a
   booking; it should earn the click that a landing page converts.
 
@@ -96,15 +96,15 @@ price, place or service word gives 3, otherwise 2) was run on five
 invented Daleel queries and matched my expected stage on all five; the
 last ("best AC service") matched only because it contains "service", so
 a comparison query without that word would print 2: add "best", "top"
-and "vs" to the stage 3 list. A rule classifies the batch; a human reads the
-first twenty.
+and "vs" to the stage 3 list. A rule classifies the batch; the writer reads
+the first twenty.
 
 ## Methods
 1. **Stage from traffic, then from the query.** Source gives the first
    guess; the query or audience gives the second; write both and the
    final stage in the header.
 2. **Two openings for two stages.** A page fed by two stages gets two
-   hero blocks or two pages; the CRO specialist decides.
+   hero blocks or two pages; the Conversion Specialist decides.
 3. **Sophistication check.** Find three rivals' headlines; if all claim
    the same result, move from the claim to the mechanism or proof.
 4. **Test by stage.** Stage 2 copy tested on stage 5 traffic is a

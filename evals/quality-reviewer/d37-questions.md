@@ -54,10 +54,10 @@ File: frameworks/blind-comparison.md Rules
 
 ### Q7 (selection)
 The comparison is within one point. Another run of the same judge, or a
-second judge family or a human?
+second judge family?
 
-Expected: Second judge family or a human by role; the same judge adds
-  no information.
+Expected: A second judge family; the same judge adds no information and
+  no human judge is used.
 
 File: frameworks/blind-comparison.md Choosing
 

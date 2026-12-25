@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MARKETING_EFFECT_NAMES, PRESET_NAMES }
+import { MARKETING_EFFECT_NAMES, MARKETING_OFFERED_EFFECTS, PRESET_NAMES }
   from "@payroll/marketing-site-shaders";
 import { marketingBuildCatalogue, marketingCounts } from "../src";
 import { EFFECT_META } from "../src/effect-meta";
@@ -11,7 +11,7 @@ describe("catalogue", () => {
   it("holds every effect, preset, web entry and sound note", () => {
     const n = marketingCounts(cat);
     expect(n.effect).toBe(PRESET_NAMES.length
-      + MARKETING_EFFECT_NAMES.length);
+      + MARKETING_OFFERED_EFFECTS.length);
     expect(n.library).toBeGreaterThan(250);
     expect(n.sound).toBeGreaterThan(10);
     expect(n.design).toBe(2);

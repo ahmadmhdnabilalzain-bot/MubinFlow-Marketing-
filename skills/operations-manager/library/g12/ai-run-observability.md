@@ -54,6 +54,6 @@ excerpts; keep raw text only in the client workspace.
 - Self-hosted trace tool: fits 3 or more agents and a person who can
   run it. Not for one agent. Why not a hosted tracing service for
   client data: data leaves the agency; hosted plans need the owner.
-- Plain structured logs: fit one or two agents. Why not later:
+- Plain structured logs: fit one or two agents. Why not beyond that:
   no cost views or search.
 - Uptime checks: fit every workflow with an external trigger.

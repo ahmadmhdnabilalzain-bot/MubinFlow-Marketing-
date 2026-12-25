@@ -148,8 +148,8 @@ Rules that follow, all [judgment] built on the evidence below:
   5. A recurring device is a distinctive asset; log it
      ([distinctive assets](distinctive-assets.md)).
 - **Failure:** episodes that need the previous one. Detect: show
-  episode four cold to someone who saw none; if they ask "who is
-  that?", rebuild the catch-up line.
+  episode four cold to a blind reader agent that saw none; if it asks
+  "who is that?", rebuild the catch-up line.
 - The social calendar's `series` field links here.
 
 ## Rules for short formats

@@ -5,7 +5,7 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## gfx-stroke
 
-Use for: A line, outline or path drawn from nothing along its length, or a
+Use for: A line or one of our marks drawn from nothing along its length, or a
 segment that travels along it, with echoes that follow at an offset. Arabic
 lines draw from the right.
 Never for: A traced raster logo (the edges wobble); a fill with no stroke; a
@@ -14,13 +14,11 @@ Languages: en and ar.
 
 Properties:
 
-- `shape` (one of underline | swash | circle | box | path, default
-  "underline"): underline, swash (a gentle brush curve), circle (an ellipse in
-  the box), box (rounded) or path (your drawing).
+- `shape` (one of underline | swash | circle | box, default "underline"):
+  underline, swash (a gentle brush curve), circle (an ellipse in the box) or
+  box (rounded).
 - `taper` (number, 0 to 0.5, default 0): Share of the path at each end that
   narrows to a point (0 is an even stroke).
-- `path` (text, optional): For shape path: absolute commands M L H V C Q Z,
-  any units; fitted into the box.
 - `x` (number, 0 to 1, default 0.1): Box left in the safe zone, 0 to 1.
 - `y` (number, 0 to 1, default 0.5): Box top in the safe zone, 0 to 1.
 - `w` (number, 0.01 to 1, default 0.8): Box width, share of the safe width.
@@ -95,8 +93,8 @@ Properties:
 - `layout` (one of rows | columns, default "rows"): Bars: rows (portrait) or
   columns.
 - `values` (text, required): Numbers separated by commas, one per label.
-- `labels` (list of text {text, lang}, 1 or 2, required): One label per value,
-  in the order shown.
+- `labels` (list of text {text, lang}, 1 or more, required): One label per
+  value, in the order shown.
 - `max` (number, 0.0001 to 1000000000, optional): Top of the bar scale; the
   largest value when left out. Never below the data.
 - `highlight` (whole number, -1 to 5, default -1): Index of the mark in the

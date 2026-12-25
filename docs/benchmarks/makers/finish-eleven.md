@@ -116,7 +116,7 @@ were read for comparison; this file adds, it does not edit them.
   times languages (never less than one language), refuse above three
   jobs in flight, refuse a source over 3 GB.
 - For Arabic dubs aimed at Gulf viewers, plan a native listen before
-  delivery: the tag list has Egyptian only. Lip-sync after the dub is a
-  separate Sync job (see `finish-sync.md`).
+  delivery: the tag list has Egyptian only. No lip-sync tool is run on the
+  finished film (see `finish-sync.md`).
 - Voice change: send speech mode with `remove_background_noise` for
   field recordings; never promise a Gulf accent.

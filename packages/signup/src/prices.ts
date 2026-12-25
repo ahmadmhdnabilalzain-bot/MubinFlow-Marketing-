@@ -1,9 +1,8 @@
 // The price table (LEDGER 4qq, 4qs, 4qy): the full price of each
-// service, in whole fils, set by the owner and nowhere else. Today it
-// holds the two social content packages and nothing more (4vf, the one
-// lift of 4ro: texts/prices.json); every other service has no price
-// and cannot be paid. There is no deposit and no manual adjustment: an
-// order is for the price here.
+// service, in whole fils, set by the owner in org/prices.json and
+// nowhere else (5ca). A held row, or a price of 0 (not set yet), is no
+// price: it cannot be paid. There is no deposit and no manual
+// adjustment: an order is for the price here.
 import { readFileSync } from "node:fs";
 import { toFils, type Fils } from "./money";
 
@@ -20,12 +19,31 @@ Fils | null {
   return typeof f === "number" && Number.isInteger(f) && f > 0 ? f : null;
 }
 
-/** Reads the owner's file: `{ "website": "1234.00" }`. A price that
- * is not an amount is left out, so it reads as no price. */
+/** org/prices.json as `{ service: "1234.00" }`: the rows a live order
+ * may pay. The content packages are priced as `organic-social-n`.
+ * `held` is a second lock on purpose, not a leftover: it is lifted with
+ * the price when the owner names one. */
+function rowsOf(items: unknown[]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const x of items) {
+    const r = x as { id?: unknown; price?: unknown; held?: unknown };
+    if (typeof r?.id !== "string" || typeof r.price !== "number"
+      || r.held === true) continue;
+    out[r.id.replace(/^social-package-/, "organic-social-")] =
+      r.price.toFixed(2);
+  }
+  return out;
+}
+
+/** Reads a price file: org/prices.json, or `{ "website": "1234.00" }`
+ * as an override or a test gives it. A price that is not an amount
+ * above zero is left out, so it reads as no price. */
 export function marketingPriceTableOf(json: unknown): PriceTable {
   const out: Record<string, Fils> = {};
   if (json === null || typeof json !== "object") return out;
-  for (const [k, v] of Object.entries(json)) {
+  const items = (json as { items?: unknown }).items;
+  const flat = Array.isArray(items) ? rowsOf(items) : json;
+  for (const [k, v] of Object.entries(flat)) {
     const f = typeof v === "string" ? toFils(v) : null;
     if (f !== null && f > 0) out[k] = f;
   }
@@ -55,4 +73,18 @@ export function priceKeyOf(o: { service?: string | undefined;
   if (o.service !== SOCIAL_CONTENT_SERVICE) return o.service;
   return o.package === 1 || o.package === 2
     ? `${SOCIAL_CONTENT_SERVICE}-${o.package}` : null;
+}
+
+/** Whether an order's figures may stand on a page: never a 0, and no
+ * figure for one whose price is not set (5ca): the reader is told the
+ * price is shown before they pay. A study fee is the operator's own. */
+export function marketingPriceShown(t: PriceTable, o: {
+  service?: string | undefined; package?: number | undefined;
+  tier?: string | undefined; state?: string | undefined;
+  grossFils: number }): boolean {
+  if (o.grossFils === 0) return false;
+  if (o.state === "paid" || o.tier === "study") return true;
+  const key = priceKeyOf(o);
+  return key === null ? Object.keys(t).length > 0
+    : marketingPriceOf(t, key) !== null;
 }

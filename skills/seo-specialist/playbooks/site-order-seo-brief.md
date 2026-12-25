@@ -27,7 +27,7 @@ before any page is designed, and say what search needs from each.
   design also follows [SEO for 3D and scroll sites](
   ../frameworks/seo-for-3d-and-scroll-sites.md).
 
-## 3. URL plan, both languages
+## 3. URL plan, each chosen language (5bf)
 
 - One URL per language version, and each version names the others with
   hreflang that points back; `x-default` goes on a selector or fallback
@@ -53,7 +53,7 @@ before any page is designed, and say what search needs from each.
 ## 4. Templates per page type
 
 For each page type (home, service or product, solution, integration,
-article, contact) write, in both languages:
+article, contact) write, in each language the order chose (5bf):
 
 - title and description patterns with the primary query and brand,
   within display limits ([titles and media](../frameworks/titles-media.md));
@@ -99,18 +99,19 @@ attested-usage check; you supply queries and constraints, not Arabic copy.
 - Run [change-set review](../checklists/change-set-review.md) on staging
   and again on production within an hour of launch: robots, canonical,
   hreflang pairs, sitemap, titles, redirects, structured data.
-- Day 1: submit sitemaps; inspect the home page, one product page and
-  one Arabic page with URL Inspection.
+- Day 1: the client's team submits sitemaps and inspects the home page,
+  one product page and one Arabic page with URL Inspection.
 - Week 1: coverage, errors, hreflang errors, sitemap read.
 - Day 30: queries, pages, language split, demos or enquiries from search.
   The plan in [first 90 days](first-90-days.md).
 
 ## 8. Owner decisions
 
-Domain or subdomain structure, public pricing, comparison pages naming
-other companies, and any claim, certification or customer name are the
-client's or owner's calls. Bring a recommendation.
+Domain or subdomain structure, public pricing, and any claim,
+certification or customer name are the client's or owner's calls. Bring a
+recommendation. A comparison page names categories, never another company
+(4yb, 4zf).
 
 Done when: keyword map, URL plan, templates, indexing plan and launch
-gates exist in both languages, and the web-developer has the
+gates exist in each chosen language, and the web-developer has the
 `seo-change-set` before the build starts.

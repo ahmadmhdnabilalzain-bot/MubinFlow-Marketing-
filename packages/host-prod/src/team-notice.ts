@@ -5,24 +5,36 @@ import { marketingKeyedId } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 
-export const TOLD_KINDS = ["triage", "schedule-config-fault"];
+/** Every kind on the queue is told, unless it is named here. */
+export const NOT_TOLD: readonly string[] = [];
 const TOLD = "team-told";
 
-type Matter = { client: string; kind: string; status?: string };
+type Matter = { client: string; kind: string; status?: string;
+  at?: string };
 
 export async function tellTeam(records: ServiceRecords,
   notify: ProdHost["ports"]["notify"], at: string): Promise<number> {
   let told = 0;
   for (const { key, value: m } of
     await records.list<Matter>("senior-queue")) {
-    if (!TOLD_KINDS.includes(m.kind) || (m.status ?? "open") !== "open"
-      || await records.get(TOLD, key)) continue;
+    if (NOT_TOLD.includes(m.kind) || (m.status ?? "open") !== "open") {
+      continue;
+    }
+    // once for each opening: a matter filed again carries a new time
+    const was = await records.get<{ of?: string }>(TOLD, key);
+    if (was && was.of === (m.at ?? "")) continue;
+    // a record from before openings were told apart: it was announced
+    if (was && was.of === undefined) {
+      await records.put(TOLD, key, { at, of: m.at ?? "" });
+      continue;
+    }
     const sent = await notify.put(m.client, { to: { kind: "operator" },
       kind: "to-read", refersTo: ["team-queue", m.kind],
-      idempotencyKey: marketingKeyedId("team-matter", m.client, key) });
+      idempotencyKey: marketingKeyedId("team-matter", m.client,
+        `${key}/${m.at ?? ""}`) });
     // not sent: asked again at the next turn
     if (!sent.ok) continue;
-    await records.put(TOLD, key, { at });
+    await records.put(TOLD, key, { at, of: m.at ?? "" });
     told++;
   }
   return told;

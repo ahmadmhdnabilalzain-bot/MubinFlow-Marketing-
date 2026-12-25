@@ -35,7 +35,8 @@ File: `space/grids-and-widths.md`
 
 ### Q6 (expert)
 Which comes first, container width or measure, and what is the measure?
-Expected answer: Measure first, 45 to 90 characters; the container follows it.
+Expected answer: Measure first, 60 to 75 characters (Arabic 40 to 70, never
+above 75); the container follows it.
 File: `space/grids-and-widths.md`
 
 ### Q7 (selection)
@@ -95,14 +96,14 @@ File: `phone/thumb-zones-and-targets.md`
 
 ### Q16 (selection)
 A 12-page site with one service: deep menu or flat?
-Expected answer: Flat, one level, 5 to 7 items; two levels and search only
-past about 30 pages or a catalogue.
+Expected answer: Flat, one level, 3 or 4 header links and 1 main action; two
+levels and search only past about 30 pages or a catalogue.
 File: `experience/architecture-and-flows.md`
 
 ### Q17 (selection)
 A booking with 10 fields and a branch: one page or steps?
 Expected answer: Steps, with progress, a way back that keeps entries, and ask
-identity last; single page under about 7 fields.
+identity last; single page up to 7 fields.
 File: `experience/architecture-and-flows.md`
 
 ### Q18 (expert)

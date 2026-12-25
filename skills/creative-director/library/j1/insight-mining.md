@@ -13,6 +13,10 @@ the creative director mines it and fills the gaps.
 
 ## Method
 
+We run no interviews, diaries or visits: where a brief needs them the client
+runs them and hands over the notes. Our agents mine those notes, the data
+the client gives and public sources.
+
 An insight is a true, specific tension in how people live, said so
 that the work can answer it. Not a fact ("people shop online"), not a
 need ("people want value"). Form: "[Who], when [situation], want
@@ -22,7 +26,8 @@ need ("people want value"). Form: "[Who], when [situation], want
    surveys), do (search, sales, behaviour), buy (category data) and
    feel in a place (visits, diaries). They disagree; the gap is the
    lead, because what users say and what they do differ [S7709].
-2. **Interview the situation, not the opinion.** Ask for the last
+2. **Read the client's interviews by situation, not opinion.** Look
+   for the last
    time, in order: what happened, what they tried, what they did
    instead. Avoid "would you". Five to eight interviews per segment
    surface the main patterns [judgment].
@@ -47,11 +52,11 @@ need ("people want value"). Form: "[Who], when [situation], want
 
 Sample the audience as it is: nationals, long-term residents and
 newer arrivals differ in family, language and routine
-([uae-market](../../../uae-market/SKILL.md)). Run interviews in the
-participant's language; the Arabic editor reads the notes. Get the
-UAE fact on the day.
+([uae-market](../../../uae-market/SKILL.md)). Ask the client to run
+interviews in the participant's language; the Arabic editor reads the
+notes. Get the UAE fact on the day.
 
-## Starting points
+## Starting points for the client's own research
 
 - Interview 30 to 45 minutes; record with consent; two people, one
   asks and one notes.
@@ -63,8 +68,8 @@ UAE fact on the day.
 ## Run here
 
 No interviews, diaries or data pulls were run; the worked example's
-quotes and counts are invented. Fieldwork needs the managing-director
-agent's go-ahead and real participants.
+quotes and counts are invented. Fieldwork is the client's own to run,
+with real participants.
 
 ## Trap
 

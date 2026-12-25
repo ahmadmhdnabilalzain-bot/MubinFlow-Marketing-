@@ -22,24 +22,24 @@ card).
 ## Steps
 
 1. List the marks the page needs and who draws each: logo lockups come
-   from the Logo Designer; you build the small, flat and web versions.
+   from the Brand Identity Designer; you build the small, flat and web versions.
    Done when each slot names a file.
 2. Logo lockups for the web, each an SVG: horizontal, stacked, symbol
    only; light and dark. The English and Arabic wordmarks are separate
    files, each set in its own script, never one mirrored. The symbol
    alone is what goes below about 24 px; cut detail that vanishes at 16
    px from the small version, do not shrink it.
-3. The favicon set is small; six files serve most needs [S33603]:
-   - `favicon.ico`, one 32 x 32 image, at the site root, linked with
-     `sizes="32x32"` (some tools ask the root and look nowhere else);
-   - `icon.svg`, square, with a dark-theme rule inside it (a
+3. The favicon set is the code's seven files [S33603]:
+   - `favicon.ico` (the head says `sizes="48x48"`), at the site root;
+   - `favicon.svg`, square, with a dark-theme rule inside it (a
      `prefers-color-scheme: dark` media query in the SVG's own style);
-   - `apple-touch-icon.png`, 180 x 180, the mark scaled inside with
-     padding and a solid background;
+   - `apple-touch-icon-180.png`, the mark scaled inside with padding
+     and a solid background;
    - `icon-192.png` and `icon-512.png` for the web app manifest;
-   - `icon-mask.png`, 512 x 512, marked `purpose: "maskable"`, the mark
+   - `icon-maskable-512.png`, marked `purpose: "maskable"`, the mark
      inside a central circle of 409 px, because a launcher crops the
-     rest [S33603] [S33604].
+     rest [S33603] [S33604];
+   - `site.webmanifest`.
    A supplied logo that is a baked tile (rounded corners, transparent
    edges) is not reused for the touch icon or the maskable file: rebuild
    it as the mark on a full-bleed solid square, opaque, because the
@@ -61,9 +61,9 @@ card).
    is hidden from a screen reader (the developer's markup, your note
    per icon).
 6. Contrast and size: a meaningful icon, a control's outline and a chart
-   mark need 3 to 1 against what is next to them [S33606]; a target is
-   at least 24 by 24 CSS pixels (WCAG 2.5.8; design to 44 for thumbs,
-   see [WCAG 2.2 design](../frameworks/wcag-22-design.md)).
+   mark need 3 to 1 against what is next to them [S33606]; a target
+   tapped on a phone is at least 44 by 44 CSS pixels (WCAG AA asks less,
+   2.5.8; see [WCAG 2.2 design](../frameworks/wcag-22-design.md)).
 7. Right to left: an icon that points or shows progress (an arrow,
    back, forward, a list marker, a progress bar) is mirrored in the
    Arabic edition by the developer's logical rules [S33607]; a clock, a

@@ -183,7 +183,7 @@ describe("the scheduling starts with the paid content order (4ul)", () => {
   const paid = { client: "demo-bakery", order: "s1",
     at: "2026-12-07T09:00:00Z" };
   it("paid, the record is written once with the content order's id, and "
-    + "the client is told in both languages; waiting if no connector",
+    + "the payment is not said again; waiting if no connector",
   async () => {
     const { openScheduling } = await import(
       "@payroll/marketing-worker-service");
@@ -198,9 +198,7 @@ describe("the scheduling starts with the paid content order (4ul)", () => {
     expect((await recs.list(SCHEDULE_ORDERS)).map((x) => x.key))
       .toEqual(["demo-bakery/s1"]);
     const msgs = await queuedMessages(recs, "demo-bakery");
-    expect(msgs).toHaveLength(1);
-    expect(msgs[0]!.en.length).toBeGreaterThan(20);
-    expect(/[؀-ۿ]/.test(msgs[0]!.ar)).toBe(true);
+    expect(msgs).toEqual([]);
   }, 60_000);
   it("an ads (paid-social) payment does not start any scheduling",
     async () => {

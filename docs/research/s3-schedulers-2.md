@@ -1,5 +1,8 @@
 # Scout: scheduling platforms, part 2 (Blotato, Metricool, Publer)
 
+Since ruled: the product publishes through Zernio only (4ws). The other
+schedulers here are not used and no plan here is to be bought.
+
 Read 2026-12-06. Summary table and "Not found" are in
 `s3-schedulers.md`. Vendor pages are self-description.
 

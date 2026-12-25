@@ -20,8 +20,8 @@ used: [alert rules](alert-rules.md),
   rebuilt last month.
 - DELIVERY: warn below 30 per cent of usual spend.
 Reader: the performance lead's daily check at 18:00 on complete days.
-Actor: the PPC specialist, who pauses the ad set on an order of one
-working hour; the Account Manager is told.
+Actor: the PPC specialist, who pauses the ad set on an order within one
+hour; the Account Manager is told.
 
 ## The dry run
 

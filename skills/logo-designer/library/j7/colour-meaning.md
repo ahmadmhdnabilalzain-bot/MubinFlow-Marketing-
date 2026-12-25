@@ -46,8 +46,9 @@ material.
 
 ## Starting point and when to depart
 
-Starting point: a brand colour, a deep neutral, a light neutral, one
-accent, each tested above. Depart to a two-colour palette for a small
+Starting point: a palette of a brand colour, a deep neutral, a light
+neutral, one accent, each tested above; one mark or card face uses
+two. Depart to a two-colour palette for a small
 sign or a stamp; to a single colour for engraving or foil. Depart from
 the sector's colours only when the brand wants to be seen apart and
 the contrast tests still pass.

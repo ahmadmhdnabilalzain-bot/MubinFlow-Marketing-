@@ -8,7 +8,7 @@ import type { Http, HttpRequest } from "../src/http";
 import { fakeCloudflare } from "./fake-cloudflare";
 import { approvalOf, build, ORIGIN, STAGING_ENV, store, tools }
   from "./launch-site";
-import { CLIENT, opts } from "./kit";
+import { CLIENT, opts, OWN } from "./kit";
 
 const first = build(), second = build("Second words"),
   third = build("Third words");
@@ -31,6 +31,7 @@ async function launched() {
   const input = (site: Site, stamp: string): LiveInput => ({ site, stamp,
     tools: kit, options, host: { client: CLIENT,
       ref: "secret:site-host:abcd1234", accountId: "theirs" },
+    own: OWN,
     domain: "demo.example", registrar: "Demo Names",
     inbox: "inbox@demo.example", mailSending: true,
     approved: approvalOf(site), gates: "build record 1 filed",
@@ -98,9 +99,10 @@ describe("a launch that fails half way", () => {
       h.cf.fail.on = (r) => r.url === `${ORIGIN}/ar/contact/`;
       await h.go(second, "2");
       await goLiveSite(h.input(second, "2"));
+      await goLiveSite(h.input(second, "2"));
       const before = h.cf.calls.length;
       expect(await goLiveSite(h.input(second, "2")))
-        .toMatchObject({ ok: false, code: "rolled-back" });
+        .toMatchObject({ ok: false, code: "held" });
       expect(h.cf.calls).toHaveLength(before);
       // another build is not held back by it
       h.cf.fail.on = undefined;

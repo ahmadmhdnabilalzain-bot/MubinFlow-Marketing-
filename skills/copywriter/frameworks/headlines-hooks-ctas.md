@@ -22,6 +22,9 @@ no promise of reach.
 
 ## Page headline forms, with the condition for each
 
+A website headline aims for 2 to 4 words; words the client or the owner
+approved stand as they are.
+
 The full hook list (including the video forms) and the count rule are
 in [hooks](verbal-hooks-retention.md); the forms below are the ones a
 page, email or search ad uses. Treat every form as a hypothesis: a
@@ -84,8 +87,10 @@ on a description to finish the claim.
 1. One action per piece. If two buttons exist, the second is visually
    lower in rank and a different verb.
 2. Start with a verb that names the outcome: "Book a consultation",
-   "Get my quote", not "Submit" or "Learn more" when a better verb is
-   available. Button text guidance: UX writing standards say to be
+   "Get my quote". Never "Learn more", "Click here", "Read more",
+   "Submit" or their Arabic forms in words we write; where a platform
+   offers only preset buttons, pick the most specific one. Button text
+   guidance: UX writing standards say to be
  specific and predictable [S31].
 3. Add the cost of the action when it is low: "Free, takes 2 minutes"
    only if true.
@@ -114,8 +119,8 @@ on a description to finish the claim.
 
 ## Worked mini-example
 
-Daleel Home Care search ad, stage 4: weak "Professional AC Service in
-Abu Dhabi". Stronger "AC Repair Abu Dhabi: Same-Day Visit" with the
+Daleel Home Care search ad, stage 4: weak "AC Service in Abu Dhabi".
+Stronger "Same-Day AC Visit: Call by 2pm" (30 characters) with the
 description "Technician calls first. 2-hour arrival window. Book in 60
 seconds on WhatsApp." The second names the mechanism the reviews
 praised and the single action.
@@ -166,9 +171,7 @@ praised and the single action.
    "Learn more" has poor information scent, leaves screen-reader users
    with a list of identical links, and hides whether the link goes to
    a page, a hub or an app store [S14101]. Name the object: "See
-   villa service prices". Depart: where the paragraph above makes the
-   object obvious and the link is tertiary, a short label is a
-   tolerable choice, not a good one [S14101].
+   villa service prices". No exception for a tertiary link.
 7. **Teaser test.** If the line withholds the answer to force the
    click, ask what the reader finds on arrival; a page that does not
    deliver costs the next open and the next click [S14100].
@@ -201,9 +204,8 @@ praised and the single action.
 - Clever or pun line: fits a campaign where the visual does the
   explaining and recall matters; not microcontent seen alone in search
   or an inbox [S14100].
-- Descriptive link label over "Learn more": fits every secondary link;
-  the short form is a near alternative only where context is
-  unambiguous, and it still fails a screen-reader list [S14101].
+- Descriptive link labels: every link, secondary ones included; "Learn
+  more" fails a screen-reader list [S14101] and we do not write it.
 Choose by where the line is read (alone or in context), the stage, and
 whether the proof exists, not by the form that won last time.
 

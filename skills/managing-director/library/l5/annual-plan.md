@@ -27,7 +27,7 @@ calendar ([portfolio management](../../playbooks/portfolio-management.md)).
    a realistic rate), probable (pipeline weighted by the stage
    conversion in the scorecard), and new (the gap, with the sales
    actions that fill it). Never plan above the pipeline's history.
-5. Cost plan: fixed cost, model and tool cost, media float, tax and
+5. Cost plan: fixed cost, model and tool cost, tax and
    VAT cash, hiring.
 6. Gates: each hire or investment gets a trigger that must be true
    first: "hire the second paid-media lead when two clients are
@@ -43,8 +43,8 @@ calendar ([portfolio management](../../playbooks/portfolio-management.md)).
    ([monthly review](../../playbooks/monthly-agency-review.md));
    quarterly: grade OKRs, reset next quarter, review the gates,
    prune [S9412]; annual: this plan.
-10. Approval: spending the plan commits, public brand changes and
-    new money outside the budget follow the
+10. Approval: public brand changes and new paid spend outside the
+    budget need the owner; other commitments follow the
     [strategy approval](../../playbooks/strategy-approval.md) route.
 
 ## Template (the plan on four pages)

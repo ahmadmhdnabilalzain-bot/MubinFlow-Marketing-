@@ -11,10 +11,10 @@ and no regulator acceptance.
 
 ## Map
 
-- Where a word may come from, line 18; menu and navigation words, 34.
-- Buttons, forms and system words, 59; software terms, 89.
-- Insurance words, 99; terms a broker site meets, 126; open items, 142.
-- Traps, 149.
+- Where a word may come from, line 19; menu and navigation words, 35.
+- Buttons, forms and system words, 60; software terms, 90.
+- Insurance words, 100; terms a broker site meets, 127; open items, 143.
+- Traps, 150.
 
 ## Where a word may come from
 
@@ -117,7 +117,7 @@ Rules:
    policy schedule. Common forms (`التغطية`, `الاستثناءات`, `التجديد`,
    `المطالبة`, `مبلغ التحمل`) are [unverified] until the schedule shows them;
    an excess word that differs from the schedule is a wrong-meaning finding.
-4. **Promises.** Words like `مضمون` (guaranteed) and `شامل` (all- inclusive)
+4. **Promises.** Words like `مضمون` (guaranteed) and `شامل` (all-inclusive)
    are claims: pair with the policy rule or leave out
    ([sector copy review](../library/g4/review-sector-copy.md)).
 5. **Figures.** A premium needs its period (per month, per year) and whether

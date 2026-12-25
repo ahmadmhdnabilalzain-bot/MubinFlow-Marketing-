@@ -1,5 +1,8 @@
 # Unit F1 library: image craft, layout craft, tools without Adobe
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Each file gives rules, starting points, when to depart, traps and a
 Choosing part: which brief it fits and which it does not. They are ideas
 for a brief, not defaults. The script `../../scripts/asset-spec-check.mjs`

@@ -208,8 +208,9 @@ export const activeCaption = defineComponent<Props>({
       ['pill', 'colour', 'underline', 'scale'], 'pill'),
     p.num('radius', 'Pill corner as a share of its height, up to 0.5.',
       { def: 0.35, min: 0.2, max: 0.5 }),
-    p.int('lead', 'Frames the accent comes before the word.',
-      { def: 2, min: 0, max: 6 }),
+    p.int('lead', 'Frames the accent starts before the word; 2 lights it on '
+      + 'the word, never after.',
+      { def: 2, min: 2, max: 6 }),
     p.int('keep', 'Frames the accent stays after the word.',
       { def: 3, min: 0, max: 10 }),
   ],

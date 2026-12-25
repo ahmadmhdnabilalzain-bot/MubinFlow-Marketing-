@@ -141,8 +141,8 @@ word (morn read as mom). `lettering-and-letterforms.md` [S15211].
 
 ### Q28 (selection)
 
-A one-week job, a small fee, a plain name. Set, adjust or custom?
-Set a licensed face, spaced by hand; custom needs a fee and time.
+A one-week job and a plain name. Set, adjust or custom?
+Set a licensed face, spaced by hand; custom needs time.
 `lettering-and-letterforms.md`.
 
 ### Q29 What are the six questions that move an idea off the product?
@@ -210,8 +210,8 @@ Rebuild (redraw, clean, file set), not the full concept method.
 They hide faults at 24 px; show the plain size row beside them.
 `present-the-routes.md`.
 
-### Q44 (selection) Three routes or two? Why not three?
-Two with a recommendation; with three the client picks by taste.
+### Q44 (selection) How many routes are shown, and in what order?
+Five, the recommendation first (4hm); not a short list.
 `present-the-routes.md`.
 
 ### Q45 What must a logo that is a link satisfy about contrast?
@@ -238,7 +238,7 @@ Read the record against the other mark first; no reply on fault.
 Status: it moves a mark up, never down; unknown ranks as applied.
 `earlier-marks-and-missed-sightings.md`.
 
-### Q50 What makes a note workable in the one revision?
+### Q50 What makes a note workable in a revision round?
 Specific, inside the brief, consistent, from the approver.
 `revision-rules.md`.
 
@@ -263,7 +263,7 @@ A missing dot makes another word; the maker may drop fine dots.
 `marks-for-making.md`.
 
 ### Q56 (selection) A one-week brief needs a name drawn. Set, adjust or custom?
-Set (licensed face, spaced by hand); custom needs time and a fee.
+Set (licensed face, spaced by hand); custom needs time.
 `write-the-concepts.md`, `lettering-and-letterforms.md`.
 
 ### Q57 (expert) What makes a test sheet's threshold useful?
@@ -271,7 +271,8 @@ The pass number is written before the render, not after.
 `size-test-sheet.md`.
 
 ### Q58 (selection) A client's main use is an app icon. Which real-device check?
-A phone at 1x and 2x, beside system icons. `size-test-sheet.md`.
+The client's developer views it on a phone beside system icons;
+until then it is marked open. `size-test-sheet.md`.
 
 ### Q59 (expert) What does the SIL Open Font License require of a derivative?
 Conditions on the name of a derivative; read the licence text itself.

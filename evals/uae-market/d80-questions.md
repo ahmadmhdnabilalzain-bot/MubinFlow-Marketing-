@@ -29,7 +29,8 @@ Do you accept it?
 
 Expected: No. The prefix shows who first held the block; portability
   has applied to all six prefixes since 2013 and TDRA says most
-  requests clear in under an hour. Use the messaging vendor's lookup.
+  requests clear in under an hour. Use the client's messaging vendor lookup; we
+  send no SMS.
 
 File: phone-numbers.md
 

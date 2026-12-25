@@ -60,7 +60,7 @@ test('second pass: Choosing in more files and new tables', () => {
 });
 
 test('every catalogue kind names a near alternative', () => {
-  let kinds = 0, alts = 0;
+  let kinds = 0, alts = 0, out = 0;
   for (const n of ['canvas-and-3d-1', 'canvas-and-3d-2',
     'interface-controls-1', 'interface-controls-2', 'routes-and-lists-1',
     'routes-and-lists-2', 'scroll-1', 'scroll-2', 'scroll-3', 'type-1',
@@ -68,9 +68,12 @@ test('every catalogue kind names a near alternative', () => {
     const t = rd(MD + 'catalogue/' + n + '.md');
     kinds += (t.match(/^## \d+\. /gm) || []).length;
     alts += (t.match(/^- Near alternative:/gm) || []).length;
+    out += (t.match(/^Not used: GSAP is never used/gm) || []).length;
   }
   assert.equal(kinds, 87);
-  assert.equal(alts, 87);
+  // 4ep: three GSAP kinds are kept only as "not used" notes
+  assert.equal(out, 3);
+  assert.equal(alts, 84);
 });
 
 test('second pass evals exist', () => {

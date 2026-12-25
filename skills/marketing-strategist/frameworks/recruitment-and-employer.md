@@ -30,10 +30,10 @@ line, and is never hidden inside customer metrics.
 1. **Define the role need with the client**: roles, numbers, dates,
    location, must-haves. Done when the hiring manager has signed the
    list and an owner on the client side answers candidates.
-2. **Find what candidates ask**: pay and hours, growth, working
-   conditions, management, whether the work is real. Sources: reviews
-   by staff, interviews with recent hires (8 to 12 with consent), the
-   questions asked at interviews.
+2. **Find what candidates ask**: pay and hours, growth, working conditions,
+   management, whether the work is real. Sources: reviews by staff, the client's
+   interviews with recent hires (8 to 12 with consent), the questions asked at
+   interviews.
 3. **Pick proof that is true and showable**: people at work, the
    process, the training, a day in the job. Documentary content is the
    core ([content planning](content-planning.md)).
@@ -98,8 +98,8 @@ against the hires made by the end of March.
 
 - Many roles, steady hiring: structured careers pages, job markup and a
   referral line; paid social only for scarce roles.
-- One or two urgent roles: direct outreach, a short paid push to a named
-  audience, a clear apply route in Arabic and English.
+- One or two urgent roles: the client's own direct outreach, a short paid push
+  to a named audience, a clear apply route in Arabic and English.
 - Weak employer brand: reviews, day-in-the-life content and honest pay
   ranges before spend.
 - Hiring is the growth limit (technicians, drivers): make recruitment its

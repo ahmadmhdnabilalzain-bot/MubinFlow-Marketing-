@@ -23,7 +23,7 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 - Gender: women as a suggestion only [S176] (the ads and photos speak to
   women; a hard limit is not needed).
 - Age: 18+ (65 max is fixed) [S176] (open).
-- Language: open; Arabic first, English second ad (bilingual).
+- Language: open; the brief asks for both; Arabic first ad.
 - Placements: Advantage+; 9:16 transformation reel, 4:5 (3 ratios).
 - Pixel: pixel and Conversions API on the booking page (event once [S12]).
 - UTM: campaign name = utm_campaign (site analytics).

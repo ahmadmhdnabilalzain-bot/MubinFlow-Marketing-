@@ -1,5 +1,7 @@
 # Presenting and pitching in person
 
+Advice only: we hold no meetings or calls; clients get written updates.
+
 Use before a pitch meeting, a proposal walkthrough, a quarterly review
 or a public talk. Do not use it for written proposals; see [anatomy](
 proposal-and-sow-anatomy.md).
@@ -50,7 +52,7 @@ access is in place." Pause. Do not fill the silence.
   media-money-and-transparency.md)).
 - "Guarantee the result": "We can commit to the method, the reporting
   date and a target range with its assumptions, not to your sales."
-- "Give us a free strategy first": offer the paid diagnostic (see
+- "Give us a free strategy first": decline; offer a smaller order (see
   [pitch qualification](pitch-qualification.md)).
 
 ## In the room

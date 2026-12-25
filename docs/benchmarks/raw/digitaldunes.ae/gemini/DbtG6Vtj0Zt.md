@@ -27,6 +27,7 @@ Answer, unedited apart from line wrapping:
   placement with the surrounding gloved hands. Slide 2 man (@mosseri) must hold
   glasses, a green button-down shirt, and a seated posture inside the phone
   frame.
+  (their answer; we never recreate a real person)
 - product_shots: Phone mockups displaying Instagram Insights (Follower active
   times bar chart) in Slide 3 and the Schedule Post recommended times UI in
   Slide 4.

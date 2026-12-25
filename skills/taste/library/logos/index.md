@@ -5,6 +5,12 @@ and phone captures of the public page) on 2026-12-11 and written
 up in our own words. Use them to learn why a mark works and sells;
 never copy a design. Long links are in [sources](sources.md).
 
+Where a study says commission, shoot or direct photography: we sell no
+shoots or talent, so use what the client supplies or what we make.
+
+Where a study plans an Arabic side, name, label or mark, or a second
+script: only when the client chose that language (5bf).
+
 Kinds: S symbol, W wordmark, M monogram or emblem, B bilingual
 Arabic and Latin, N a mark that avoids the obvious picture.
 

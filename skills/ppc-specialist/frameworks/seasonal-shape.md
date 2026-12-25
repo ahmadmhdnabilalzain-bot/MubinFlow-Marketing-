@@ -109,7 +109,8 @@ During the event, a fixed check rhythm [judgment]:
 - Hourly in trading hours, UAE time: spend against the hourly share of
   the day's plan; platform results against store or CRM orders;
   impression share lost to budget; disapprovals; stock.
-- Alert at spend above 130% of the day's plan by mid-day, platform
+- Alert (a look, not a pause) at spend above 130% of the day's plan by
+  mid-day, platform
   results above 1.5 times orders (a doubled tag), a rolling 3-hour
   delivered return under break-even, or any disapproval on a hero ad.
 - Do not read cost per result before 30 conversions or 3 hours of

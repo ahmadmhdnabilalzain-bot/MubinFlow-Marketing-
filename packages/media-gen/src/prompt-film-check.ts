@@ -89,7 +89,11 @@ function shape(spec: FilmSpec, r: Issue[]): void {
     r.push(issue("seconds", `${spec.family} offers ${secondsText(
       spec.family)} seconds; got ${spec.seconds}`));
   }
-  if (f.aspects !== undefined && !f.aspects.includes(spec.aspect)) {
+  // Happy Wan's edit and extend take no shape: they follow the source
+  const follows = spec.family === "happy-wan"
+    && (spec.mode === "edit" || spec.mode === "extend");
+  if (!follows && f.aspects !== undefined
+    && !f.aspects.includes(spec.aspect)) {
     r.push(issue("aspect", `${spec.family} takes ${f.aspects.join(
       " and ")} only; got ${spec.aspect}`));
   }

@@ -11,9 +11,14 @@ export function moveSounds(c: Obj, wins: LineWindow[], fps: number,
   const refusals: string[] = [];
   const seconds = newFrames / fps;
   list.forEach((e, i) => {
-    if (!isObj(e) || typeof e.at !== "number") return;
-    const id = `soundEvents[${i}] (${String(e.event)})`;
+    if (!isObj(e)) return;
     const w = wins.find((k) => k.line === e.line);
+    // a sound tied to a clip moves with it; its end is still a time
+    if (isObj(e.at) && w && typeof e.to === "number") {
+      e.to = shift(w, e.to, fps);
+    }
+    if (typeof e.at !== "number") return;
+    const id = `soundEvents[${i}] (${String(e.event)})`;
     const at = w ? shift(w, e.at, fps) : e.at;
     if (w && typeof e.to === "number") e.to = shift(w, e.to, fps);
     if (at < 0 || at >= seconds) {

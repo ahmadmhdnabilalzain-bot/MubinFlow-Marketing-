@@ -14,9 +14,8 @@ default and the rule check is the second pass [judgment].
 
 ## What they actually say
 
-Read from the live pages on 2026-12-20 (the site reader was down in
-this checkout, so plain page text was fetched). Words change weekly;
-open the page again before you quote one in client work.
+Read from the live pages on 2026-12-20. Words change weekly; open the
+page again before you quote one in client work.
 
 - Stripe: "Financial infrastructure to grow your revenue." Lead: accept
   payments, handle business banking, "and implement custom revenue
@@ -34,9 +33,8 @@ open the page again before you quote one in client work.
 - Tabby: "Spend, send, save and boss money around with Tabby." Then:
   "Money now answers to you." and "Put money right under your thumb."
 
-Not read live: Careem and Emirates blocked the fetch or returned an
-empty page. Treat anything said about them below as [unverified] and
-reopen their pages in a browser before citing a line.
+Careem and Emirates gave us no page text. What is said about them below
+is our judgement: borrow the move and quote no line of theirs.
 
 ## Eight moves
 
@@ -73,7 +71,7 @@ the hotel group's page has more rooms in it, and that is all [4rb].
 
 ## Gulf leaders
 
-Craft observations, each [unverified] until the page is reopened.
+Craft observations, our judgement.
 
 - Careem: one app, many daily jobs; the line is the job done ("get
   there", "get it", "pay"), the city is assumed.

@@ -183,7 +183,7 @@ A flow does not exist yet and traffic is thin. What does the pack use and
 what did the re-read confirm about Figma?
 
 Expected answer: A prototype test in Figma with an unmoderated tool or
-moderated call; Figma prototypes play on all plans, the design must sit in
+task-visitor runs; Figma prototypes play on all plans, the design must sit in
 a frame; spend on paid panels goes to the managing-director agent.
 File: `library/m14/prototype-tests.md`
 

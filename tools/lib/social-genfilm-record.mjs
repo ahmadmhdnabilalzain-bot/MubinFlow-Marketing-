@@ -32,10 +32,7 @@ export const recordFaults = (text, banned) => banned.filter((b) => text
 
 const edits = (m, fin) => [
   ...(fin?.grade?.some((g) => g.id === m.id && g.applied)
-    ? ['colour matched to the first shot by measure'] : []),
-  ...(m.original ? [m.retimed === false
-    ? 'dubbed into another language, mouth not re-timed'
-    : 'dubbed into another language, mouth re-timed'] : [])];
+    ? ['colour matched to the first shot by measure'] : [])];
 
 /** The input of one record of a made file. `prompt` only becomes a
  * hash. */
@@ -64,13 +61,13 @@ const promptOf = (m, film, take) => {
   const scene = film.shots[+m.id.slice(1) - 1].scene;
   const fix = take > 1 ? ` ${FIXES[m.takes[0].flaws[0]] ?? ''}` : '';
   return shotPrompt({ ...m, scene: `${scene}${fix}` },
-    film.speaker?.look ?? '');
+    film.speaker?.look ?? '', film.shape);
 };
 
 /** The records of one shot: the shot file as shipped, and, when it was
  * made twice, each take. `put(name, input, note)` writes one. */
 function shotRecords({ m, film, id, dir, fin, at, d, put }) {
-  const base = { id, kind: 'video', model: 'happy_wan', at, d };
+  const base = { id, kind: 'video', model: m.model ?? 'happy_wan', at, d };
   const kept = m.takes?.find((t) => t.kept);
   put(`${path.basename(m.file, '.mp4')}.record.json`, inputOf({ ...base,
     file: m.file, step: `${id}-${m.id}`, cost: m.costUsd,
@@ -99,11 +96,14 @@ export function filmRecords({ made, film, id, dir, out, fin, spend, d,
   for (const m of made) {
     shotRecords({ m, film, id, dir, fin, at, d, put });
   }
-  put(`${id}.record.json`, inputOf({ id, kind: 'video', model: 'happy_wan',
-    at, d, file: out, step: id, cost: spend, prompt: made.map((m) => m.id)
-      .join() }), { assembled: made.map((m) => m.id), edits: [
+  put(`${id}.record.json`, inputOf({ id, kind: 'video',
+    model: made[0]?.model ?? 'happy_wan', at, d, file: out, step: id,
+    cost: spend, prompt: made.map((m) => m.id).join() }),
+    { assembled: made.map((m) => m.id), edits: [
     'shots joined', ...(fin?.loudness?.normalised ? ['loudness set']
-      : []), ...(fin?.score?.verdict === 'laid' ? ['music bed laid']
+      : []), ...(fin?.score?.verdict === 'laid' || fin?.bed?.verdict === 'laid'
+      ? ['music bed laid']
+      : []), ...(fin?.effects?.verdict === 'laid' ? ['sound effects laid']
       : [])] });
   return { files, ...(error ? { error } : {}) };
 }

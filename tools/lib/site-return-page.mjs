@@ -7,15 +7,19 @@ import {
   pageRow, stepOf,
 } from './site-copy-page.mjs';
 import { listed } from './site-copy-points.mjs';
+import { ctaKey } from './site-cta.mjs';
+import { fieldsOf } from './site-page-text.mjs';
 
 /** The row of the document as the writer's own fields. */
 export function answerOf(row) {
-  const [one, two] = row.callsToAction.map((c) => c.label);
-  const { titleEn, descriptionEn, titleAr, descriptionAr } = row.seo;
-  return { heading: row.heading, english: row.english,
-    ctaLabel: one?.en, ...(two ? { ctaLabel2: two.en } : {}),
-    titleEn, descriptionEn, arabic: row.arabic, ctaLabelAr: one?.ar,
-    ...(two ? { ctaLabel2Ar: two.ar } : {}), titleAr, descriptionAr };
+  const labels = row.callsToAction.map((c) => c.label);
+  const keys = (end) => Object.fromEntries(labels.map((l, i) =>
+    [`${ctaKey(i)}${end ? 'Ar' : ''}`, l?.[end ? 'ar' : 'en']]));
+  const { english, arabic, titleEn, descriptionEn, titleAr, descriptionAr }
+    = fieldsOf(row);
+  return { heading: row.heading, english, ...keys(false),
+    titleEn, descriptionEn, arabic, ...keys(true),
+    titleAr, descriptionAr };
 }
 
 const AGAIN = 'This page was returned by its reviewers. Change only what '

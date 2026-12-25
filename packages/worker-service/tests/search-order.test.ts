@@ -41,7 +41,8 @@ const approved = async (o: SearchOrder, p = ports()) => {
   return tick(o, p, "2026-12-20", rules);
 };
 const paidOrder = (monthly = false): SearchOrder => {
-  const o = newOrder("S-1", "c1", "https://client.example/", monthly);
+  const o = newOrder("S-1", "c1", "https://client.example/", monthly,
+    undefined, ["en", "ar"]);
   expect(clientStep(o, "brief").ok).toBe(true);
   expect(clientStep(o, "readback", "typed yes").ok).toBe(true);
   expect(clientStep(o, "payment", "evt-1").ok).toBe(true);
@@ -67,7 +68,8 @@ describe("the search order", () => {
       "local", "onpage", "technical"]);
   });
   it("stops at the client's steps", async () => {
-    const o = newOrder("S-2", "c1", "https://client.example/", false);
+    const o = newOrder("S-2", "c1", "https://client.example/", false,
+      undefined, ["en", "ar"]);
     expect((await tick(o, ports(), "d", rules)).waitingFor).toBe("brief");
   });
   it("runs the monthly report only when it was sold", async () => {
@@ -80,7 +82,8 @@ describe("the search order", () => {
 
 describe("planted faults", () => {
   it("no audit before payment (pay first)", async () => {
-    const o = newOrder("S-3", "c1", "https://client.example/", false);
+    const o = newOrder("S-3", "c1", "https://client.example/", false,
+      undefined, ["en", "ar"]);
     o.done.push("brief", "readback", "payment");
     const before = seen.length;
     const r = await tick(o, ports(), "d", rules);
@@ -89,7 +92,8 @@ describe("planted faults", () => {
     expect(o.log[0]).toMatch(/pay first/);
   });
   it("a client step out of order, or without proof, is refused", () => {
-    const o = newOrder("S-4", "c1", "https://client.example/", false);
+    const o = newOrder("S-4", "c1", "https://client.example/", false,
+      undefined, ["en", "ar"]);
     expect(clientStep(o, "payment", "x").ok).toBe(false);
     expect(clientStep(o, "brief").ok).toBe(true);
     expect(clientStep(o, "readback").ok).toBe(false);

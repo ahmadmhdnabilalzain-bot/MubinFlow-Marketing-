@@ -51,7 +51,7 @@ export function split(t: Timeline, id: string, at: number): Timeline {
  * the clip runs to `at` (`<id>-a`), holds that frame (`<id>-freeze`,
  * silent), then runs on (`<id>-b`). Constant speed, no ramp or hold. */
 export function freeze(t: Timeline, id: string, at: number,
-  seconds: number): Timeline {
+  seconds: number, effect: string): Timeline {
   const c = find(t, id);
   if (c.ramp || c.hold !== undefined || c.reverse) {
     throw new Error("a clip with a ramp, a hold or reverse is not "
@@ -65,7 +65,7 @@ export function freeze(t: Timeline, id: string, at: number,
   const a: Clip = { ...rest, id: `${id}-a`, out: mid,
     ...(join ? { join } : {}), ...(pos !== undefined ? { at: pos } : {}) };
   const hold: Clip = { ...rest, id: `${id}-freeze`, in: mid,
-    out: mid + 0.1, speed: 100, hold: seconds,
+    out: mid + 0.1, speed: 100, hold: seconds, effect,
     audio: { ...c.audio, mute: true, fadeIn: 0, fadeOut: 0 } };
   const b: Clip = { ...rest, id: `${id}-b`, in: mid };
   return withClips(t, (cs) => cs.flatMap((x) => (x.id === id

@@ -1,5 +1,7 @@
 # Live video
 
+Advice only: live streaming is not one of our services.
+
 Read when planning or running a live stream for a client. The agent
 plans, writes the run sheet and prepares assets; a person goes live
 and moderates.

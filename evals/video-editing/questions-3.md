@@ -3,7 +3,7 @@
 ### Q43
 What total and what single-line floor does a cut need to go to sign-off?
 
-Expected answer: A total of at least 85 of 110, no line below 6, no line
+Expected answer: A total of at least 99 of 110, no line below 6, no line
 `not scored` or still provisional. [judgment]
 File: `scoring-sheet.md`
 
@@ -121,9 +121,9 @@ Who confirms a judgement that needs ears or moving picture, and what
 is always machine-checked?
 
 Expected answer: The viewer's report (input 14) when one is given and
-sure about that item; otherwise a measured check (`viewer-or-check`). Arabic
-lettering (shaped and spelt) and the final listen on real speakers before
-a paid broadcast delivery always are machine-checked. [judgment]
+sure about that item; otherwise a measured check (`viewer-or-check`).
+Arabic lettering (shaped and spelt) and a paid broadcast spot's script
+read-back always are machine-checked. [judgment]
 File: `inputs.md`
 
 ### Q58

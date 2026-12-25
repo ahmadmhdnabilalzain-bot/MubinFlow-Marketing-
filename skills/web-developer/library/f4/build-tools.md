@@ -63,7 +63,7 @@ from "Dependencies"; size from "Bundle size"; the choice from "Choosing".
   changes the tree, so review the diff. [S5421]
 - Starting point: pin the Node version (`.nvmrc` or `engines`),
   update dependencies on a schedule (monthly) in one pull request, not
-  with every feature.
+  with every feature (our own site; a client's is theirs, 4rz).
 - Trap: a plain install in CI quietly updates the lock and builds
   something nobody reviewed. Use the clean install.
 - Rule: every added package gets one line in the build note: why it

@@ -90,7 +90,7 @@ missing. Never write a number the tool did not give, or a guarantee.
 ## Decision points
 
 - Marginal return of the best channel above allowable and spare
-  demand exists: move up to 25 per cent of the weakest channel's
+  demand exists: move up to 20 per cent of the weakest channel's
   budget per month toward it.
 - Two channels within 15 per cent on marginal return: hold shares
   ([marginal returns](../frameworks/marginal-returns.md)).
@@ -116,7 +116,7 @@ VAT and currency basis are stated.
 
 - New budget, no history: a test share (about 10 to 20 per cent
   [judgment]) across two channels, floors on capture.
-- Steady accounts: shift by marginal return in 15 to 25 per cent steps.
+- Steady accounts: shift by marginal return in steps of up to 20 per cent.
 - Peak month: follow the seasonality file, with a reserve held back.
 - Client with a hard cap: allocate by the channel whose marginal return
   is highest and cut the one under break-even first.

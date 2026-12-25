@@ -11,11 +11,15 @@ import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
 import { passes, type Filter, type Meta }
   from "../../../tools/lib/knowledge-meta.mjs";
 import { corpusLookup } from "../../../tools/lib/retrieval-corpus.mjs";
-import type { RerankInfo } from "../../../tools/lib/rerank-client.mjs";
+import { restartReranker, type RerankInfo }
+  from "../../../tools/lib/rerank-client.mjs";
+import { degradation } from "../../../tools/lib/search-gate.mjs";
 import { denseKit, type DenseInfo } from "../../../tools/lib/hybrid.mjs";
 import { WEAK_LINE, agenticSearch, type StepContext }
   from "../../../tools/lib/search-loop.mjs";
+import { meaningFind } from "../../../tools/lib/meaning-pick.mjs";
 import type { AgentPack } from "./definition";
+import type { AskModel } from "./sorter";
 
 /** The pack that holds the agent's own role file. */
 export const ROLE_PACK = "my-role";
@@ -128,6 +132,9 @@ export class Knowledge {
   dense: DenseInfo | undefined;
   private readonly root: string;
   private ctx: StepContext = {};
+  private stopRun: ((why: string) => void) | undefined;
+
+  private reader: AskModel | undefined;
 
   constructor(root: string, packs: AgentPack[], roleBody: string,
     rerankCache: Map<string, number> = new Map()) {
@@ -172,6 +179,40 @@ export class Knowledge {
   sectionsHit(): { id: string; sha: string }[] {
     return [...this.secs].map(([id, sha]) => ({ id, sha }))
       .sort((a, b) => (a.id < b.id ? -1 : 1));
+  }
+
+  /** From now a search that runs weaker than full stops the run, after
+   * one retry (a passing fault is mended by it). */
+  requireFull(stopRun: (why: string) => void): void {
+    this.stopRun = stopRun;
+  }
+
+  /** From now the best sections are chosen by meaning: `ask` words the
+   * query other ways and reads the wide net's index. */
+  readWith(ask: AskModel): void { this.reader = ask; }
+
+  // one retry; then the run stops, or goes on with the plain order and
+  // says so on the record
+  private async byMeaning(query: string, o: Parameters<typeof
+    meaningFind>[1], plain: { doc: Section }[]):
+    Promise<{ doc: Section }[]> {
+    if (!this.reader) return plain;
+    let why = "";
+    for (let go = 0; go < 2; go += 1) {
+      try {
+        return await meaningFind(query, o, this.reader);
+      } catch (e) {
+        why = `meaning reader not used: ${e instanceof Error ? e.message
+          : String(e)}`;
+      }
+    }
+    if (this.stopRun) {
+      this.stopRun(why);
+      throw new KnowledgeRefusal(`the search cannot run in full: ${why}`);
+    }
+    console.warn(`[retrieval] ${why}`);
+    this.dense = { used: this.dense?.used ?? false, warning: why };
+    return plain;
   }
 
   /** Limits every search to the sections that pass the filter the
@@ -243,12 +284,23 @@ export class Knowledge {
     if (pack && where.length === 0) {
       throw new KnowledgeRefusal(`no such skill: ${pack}`);
     }
-    const r = await agenticSearch(query, { docs: where,
-      bm: pack ? new Bm25(where) : this.bm, keep: this.keep,
-      kit: denseKit(this.root), cache: this.cache, ctx: this.ctx });
+    const net = { docs: where, bm: pack ? new Bm25(where) : this.bm,
+      keep: this.keep, kit: denseKit(this.root), cache: this.cache };
+    const once = () => agenticSearch(query, { ...net, ctx: this.ctx });
+    let r = await once();
+    if (this.stopRun && degradation(r.dense, r.rerank)) {
+      restartReranker();
+      r = await once();
+      const why = degradation(r.dense, r.rerank);
+      if (why) {
+        this.stopRun(why);
+        throw new KnowledgeRefusal(`the search cannot run in full: ${why}`);
+      }
+    }
     this.dense = r.dense;
     this.rerank = r.rerank;
-    const text = this.render(r.hits.slice(0, n));
+    const hits = await this.byMeaning(query, net, r.hits);
+    const text = this.render(hits.slice(0, n));
     return r.weak ? `${text}\n\n${WEAK_LINE}` : text;
   }
 }

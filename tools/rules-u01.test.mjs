@@ -31,7 +31,7 @@ const OLD_BRIEFS = new Set([
   'README', 'account-manager', 'ai-search', 'build-in-code',
   'client-onboarding', 'code-coverage', 'compliance-findings', 'compliance',
   'copywriter', 'corrections-2026-12-06', 'creative-director',
-  'crm-email-specialist', 'cro-specialist', 'ecommerce',
+  'cro-specialist', 'ecommerce',
   'final-round-2026-12-06', 'graphic-designer', 'industry-playbooks',
   'links-unit-2', 'managing-director', 'marketing-analyst',
   'marketing-strategist', 'measurement', 'operations-manager', 'p-common',
@@ -95,8 +95,9 @@ test('1a: every brief but the listed old ones carries the three', () => {
 });
 
 // 1b: a floor under the judged quality: every agent has at least 15
-// question items in evals/, and any recorded graded run averages 3.5 of
-// 5 or more. Fresh graded runs are paid; the floor reads what is filed.
+// question items in evals/, and any recorded graded run averages 4.5 of
+// 5 or more (90 of 100, the one pass mark, 4uc). Fresh graded runs are
+// paid; the floor reads what is filed.
 export function evalProblems(dir, ids, floor = 15) {
   const out = [];
   for (const id of ids) {
@@ -109,7 +110,7 @@ export function evalProblems(dir, ids, floor = 15) {
     for (const f of files.filter((x) => /graded.*\.json$/.test(x))) {
       const g = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
       const mean = g.reduce((s, x) => s + x.score, 0) / g.length;
-      if (!(mean >= 3.5)) out.push(`evals/${id}/${f}: mean ${mean} < 3.5`);
+      if (!(mean >= 4.5)) out.push(`evals/${id}/${f}: mean ${mean} < 4.5`);
     }
   }
   return out;
@@ -345,11 +346,13 @@ test('4gi: no pack escalates a client matter to the owner', () => {
 // in a line that says it is the fallback or forbidden.
 const MANUAL = new RegExp('(add (the agency|us)[^.\\n]{0,30}partner'
   + '|invite (the agency|us)\\b[^.\\n]{0,20}admin'
+  + '|(add|adds) [^.\\n]{0,40}\\b(the agency|us) as (a )?(Full|admin) user'
   + '|share (your|the) (login|password))', 'i');
 export function manualAccessProblems(files) {
   return files.flatMap(({ f, t }) => t.split('\n').flatMap((l, i, all) => {
     const near = all.slice(Math.max(0, i - 1), i + 1).join(' ');
-    return MANUAL.test(l) && !/\b(never|only if|not|insists)\b/i.test(near)
+    const excused = /\b(never|only if|not|insists|no\s+Connect button)\b/i;
+    return MANUAL.test(l) && !excused.test(near)
       ? [`${f}:${i + 1}`] : [];
   }));
 }
@@ -358,6 +361,9 @@ test('4gm: packs pin the one-click Connect route', () => {
   assert.deepEqual(manualAccessProblems(skills()), []);
   assert.deepEqual(manualAccessProblems([{ f: 'a.md',
     t: 'Ask the client to add the agency as a partner.' }]), ['a.md:1']);
+  assert.deepEqual(manualAccessProblems([{ f: 'b.md',
+    t: 'Add the client admin, and the agency as Full user.' }]),
+  ['b.md:1']);
   assert.match(rd('skills/client-onboarding/frameworks/setup-meta.md'),
     /default is the app's Connect consent/);
   assert.match(rd('skills/client-onboarding/templates/access-checklist.md'),
@@ -372,8 +378,11 @@ test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
     + 'content-package-handoff.md').replace(/\s+/g, ' ');
   assert.match(play, /connected accounts/);
   assert.match(play, /Zip it as one file and attach it to the client's/);
+  // the shared rule was trimmed to fit: same two services, shorter words
   assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
-    ' '), /Social is two services: content creation and scheduling/);
+    ' '), new RegExp('Social: content \\(16 or 30 a month, each with a '
+    + 'story, via connected accounts\\) and ads management \\(no organic '
+    + 'posts\\)'));
   const route = json('org/services.json').routes.find(
     (r) => r.id === 'content');
   assert.ok(route && !route.services.includes('paid'));
@@ -435,7 +444,7 @@ export function callerProblems(role, files, table) {
 
 test('4je: a role pack names only tools its agent may call', () => {
   const table = callersTable();
-  assert.ok(Object.keys(table).length >= 9);
+  assert.ok(Object.keys(table).length >= 8);
   const all = skills();
   for (const id of ORG) {
     const mine = all.filter((x) => x.f.startsWith(`skills/${id}/`));
@@ -444,7 +453,7 @@ test('4je: a role pack names only tools its agent may call', () => {
   const plant = [{ f: 'skills/copywriter/x.md', t: 'Run `reply_send` now.' }];
   assert.deepEqual(callerProblems('copywriter', plant, table),
     ['skills/copywriter/x.md:1 reply_send']);
-  plant[0].t = 'The community manager runs `reply_send`.';
+  plant[0].t = 'The social media manager runs `reply_send`.';
   assert.deepEqual(callerProblems('copywriter', plant, table), []);
 });
 

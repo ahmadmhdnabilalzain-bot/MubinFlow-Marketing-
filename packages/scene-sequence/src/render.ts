@@ -75,7 +75,9 @@ export async function renderStill(spec: StillSpec, out: string,
   const [width, height] = sizeOf(spec.width, spec.aspect);
   let shot = spec.shot, local = spec.at;
   if (spec.sequence) {
-    const seq = { ...spec.sequence, width: Math.max(320, spec.sequence.width) };
+    // Only the timing is read here; a still may be larger than a film.
+    const { aspect: _shape, ...timing } = spec.sequence;
+    const seq = { ...timing, width: 320 };
     const c = checkSpec(seq, opt);
     if (!c.ok) throw new SequenceRefused(c.reasons);
     const at = locate(c.plan, spec.at);

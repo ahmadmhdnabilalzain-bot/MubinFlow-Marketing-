@@ -71,7 +71,8 @@ corrected fact or a visit.
    fits come first; wrong facts come before link requests.
 3. Alert setup: a saved search for the brand in both scripts and
    misspellings, checked weekly.
-4. Link request wording: one line from a named staff member, with the
+4. Link request wording: one line from a named person at the client, with
+   the
    page and the reader benefit; no gift or payment.
 5. Brand-demand trend: monthly brand impressions and clicks with the
    campaign calendar beside them.

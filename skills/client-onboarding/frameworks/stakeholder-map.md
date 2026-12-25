@@ -56,12 +56,13 @@ role" [judgment].
 3. Name the approver of work and the claims approver separately. In a
    clinic they are different people (owner and medical director); in a
    restaurant group they may be one. Done when each has a turnaround
-   in working hours and what silence means (nothing goes out).
+   in working hours and what silence means: a social piece is approved
+   after 48 hours, never for a regulated client; nothing else is ever.
 4. Ask the single question, once, through the account manager: "Who
    else will want to see this before we start, and who do we copy on
    the budget?" Record the answer as the approver chain.
-5. Record for each person: language (Arabic, English, both), channel
-   (WhatsApp, email, phone), best hours in UAE time, Friday pattern.
+5. Record for each person: language (Arabic, English, both), who passes
+   our inbox and email notes on, best hours in UAE time, Friday pattern.
 6. Mark each decision to its owner: scope, budget, brand, claims,
    timing, permits. Done when no decision type has two owners or none.
 7. Score the map's risks and add them to Open items (below).
@@ -71,7 +72,7 @@ role" [judgment].
 | Name | Role(s) | Decides | Language | Channel | Turnaround | Label |
 |---|---|---|---|---|---|---|
 | Dr Reem | Claims approver | Medical claims | EN, AR | Email | 24 h | stated |
-| Faisal | Day-to-day | Timing, assets | EN | WhatsApp | 4 h | stated |
+| Faisal | Day-to-day | Timing, assets | EN | Inbox | 4 h | stated |
 
 Label each row stated, observed or assumed; add the date of the label
 and the replace-by date for an assumed row.
@@ -150,8 +151,8 @@ claim waits for her. Open item: deputy for Dr Reem during leave.
 ## Choosing
 
 - One person is every role: say so and map hats.
-- A signatory who is not the day-to-day contact: add both to the
-  kickoff.
+- A signatory who is not the day-to-day contact: send both the kick-off
+  note.
 - A family buyer reached only through relatives: use the
   account-manager's stakeholder-mapping method.
 

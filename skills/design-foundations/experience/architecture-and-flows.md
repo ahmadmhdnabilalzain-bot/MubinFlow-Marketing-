@@ -11,17 +11,19 @@ Verified: 2026-12-14
 ## Architecture
 
 - Organise by the visitor's task, not by the company's departments.
-  Card-sort the page list by the words customers use: an open sort
-  needs at least 15 people, a counted one 30 to 50; test the result
-  with a tree test, not a closed sort [S17803].
+  Name pages by the words customers use. A card sort with real people
+  (15 for an open sort, 30 to 50 counted, then a tree test [S17803]) is
+  the client's step: the agent never recruits anyone.
 - Depth: at most 3 levels; a page reachable in 3 taps from the home
-  page. Breadth: 5 to 7 top-level items [judgment].
+  page. Breadth: the header shows 3 or 4 links and 1 main action.
 - One page, one job. A service page answers: what, for whom, how much,
   how to book, why trust you.
-- URLs and labels in both languages: `/ar/` and `/en/` mirrors with
-  hreflang links to each other; one concept, one label per language.
-- Navigation stays visible on a desktop; a hamburger is for phones
-  [S17804].
+- URLs and labels in every chosen language: for Arabic and English,
+  `/ar/` and `/en/` mirrors with hreflang links to each other; one concept, one
+  label per language.
+- Booking, buying and paid landing pages show a full bar from 1200 px
+  [S17804]; brand and experience pages may use a menu button with a
+  full-screen drawer at every width. The main action stays visible.
 - Home page: value statement, two or three paths (by task), proof, a
   contact. It is a directory, not a brochure.
 - Search for sites with more than about 30 pages or any catalogue.
@@ -73,19 +75,18 @@ Remove it where it costs, keep it where it protects.
 
 ## Decision rules
 
-- Navigation structure: flat (one level, 5 to 7 items) when the offer
-  is one service with a few pages; two levels with a mega menu or a
-  sheet when there are over 30 pages or a catalogue; add search at the
-  same point. Hamburger menu only on phones; on desktop show the
-  items. [judgment]
+- Navigation structure: flat (one level, 3 or 4 header links and 1 main
+  action) when the offer is one service with a few pages; two levels with
+  a mega menu or a sheet when there are over 30 pages or a catalogue; add
+  search at the same point. Phones always get a menu button. [judgment]
 - Flow length: count fields and taps, then cut the step that no
   decision needs. A booking is done at 3 steps or fewer; a purchase
   needs a guest path. Where the order needs identity, ask for it last.
-- Single page flow against multi-step: one page when under about 7
-  fields; steps when there are 8 or more fields or a branch, with a
+- Single page flow against multi-step: one page up to 7 fields; steps
+  from 8 fields or at a branch, with a
   progress cue that shows steps left and a way back that keeps entries.
-- Language switch: a link on every page to the same page in the other
-  language, never to the home page; both URLs in `hreflang`.
+- Language switch, on a site in two languages: a link on every page to the same
+  page in the other language, never to the home page; both URLs in `hreflang`.
 
 ## Traps
 
@@ -104,10 +105,9 @@ Remove it where it costs, keep it where it protects.
 
 ## Choosing
 
-- Card sort, then tree test (open card sort for a new site; tree test
-  to check an existing menu): fits a site with 20 or more pages and
-  mixed audiences. Does not fit a five-page site; one walk-through
-  with real task wording is enough.
+- Card sort, then tree test: a client step, for a site with 20 or more
+  pages and mixed audiences. Otherwise one walk-through with real task
+  wording by the reviewer seats.
 - Funnel numbers and recordings, then fix: fits a live flow with
   traffic. Does not fit a launch week with no data; use a task walk
   by the reviewer seats, and fix the stalls you see.

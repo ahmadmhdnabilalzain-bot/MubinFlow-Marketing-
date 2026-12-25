@@ -11,8 +11,8 @@ media that came from an AAF, and a path-only clip has no mob id. Ask the
 NLE for its own AAF.
 `film-editor/library/h9/interchange-reference.md` [S14901]
 
-### D2 (selection) A colourist needs picture only, a mixer needs Pro Tools,
-  a compositor needs a range. Which format each, and why not one for all?
+### D2 (selection) A grade needs picture only, a mixer needs Pro Tools,
+  compositing needs a range. Which format each, and why not one for all?
 EDL plus a reference render; the NLE's own AAF; an image sequence or clip
 with a frame list. One format cannot serve all: EDL drops audio, OTIO does
 not reach Pro Tools, AAF drops effects.
@@ -47,10 +47,10 @@ script with a free pace. A noisy recording is re-recorded first.
 
 ### D8 (selection) Fifty clips need the same lower third with new names.
   Timeline or code?
-Code (Remotion or HyperFrames) when the layout is fixed and versions
+Code (HyperFrames) when the layout is fixed and versions
 exceed about ten; a timeline when footage is chosen by eye or versions are
 few. Judgment, not measured.
-`film-editor/frameworks/code-rendered-video.md` [S14906][S14907]
+`film-editor/frameworks/code-rendered-video.md` [S14906]
 
 ### D9 (expert) A code-rendered animation drifts between two renders. Cause?
 It is driven by wall-clock time, not the frame number; drive every
@@ -98,8 +98,8 @@ children, 5/6 s minimum and 7 s maximum.
 
 ### D17 (selection) A short vertical Arabic film: use the 20 characters a
   second ceiling?
-No: it is a television ceiling. Hold at 14 characters a second or less
-for a phone with sound off.
+No: it is a television ceiling. On a phone aim at 14 characters a
+second and never pass 17.
 `film-editor/frameworks/reading-time.md` [S12701]
 
 ### D18 (expert) A crop of a generated clip made at 720 pixels, delivered at
@@ -116,8 +116,8 @@ director's sign-off for a stylised film.
 
 ### D20 (selection) Two takes tie; one has a better look, one has the longer
   window and matches the grade. Which?
-The one that matches the grade and has the longer window; ask the
-colourist before spending an attempt.
+The one that matches the grade and has the longer window; test it
+in the grade before spending an attempt.
 `film-editor/playbooks/choose-takes.md`
 
 ### D21 Why is thinning every shot by a few frames rejected when a cut is 20
@@ -190,12 +190,14 @@ consent first; cut nothing until the answer.
 `film-editor/frameworks/picture-side-of-a-dub.md`
 
 ### D33 (selection) A visible mouth in a dubbed cut: what order of fixes?
-Hide the mouth, match key mouth shapes, then ask for a lip-sync pass.
+Hide the mouth, match key mouth shapes, then ask for the shot to be made
+again with the speech in it. No lip-sync tool moves a mouth on a clip.
 `film-editor/frameworks/picture-side-of-a-dub.md`
 
 ### D34 (selection) Who builds a custom logo reveal, and what comes back?
-A person with an After Effects seat (the agency has none); the agent
-writes the spec; a render with alpha, named and probed, returns.
+Our agents, from the `motion-design` pack's numbers; the agency has no
+After Effects seat and no step waits for a person. A render with alpha,
+named and probed.
 `film-editor/frameworks/after-effects-and-capcut-routes.md`
 
 ### D35 (expert) A generated clip arrives with no attempt number. Take it in?

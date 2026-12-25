@@ -43,7 +43,9 @@ describe("the hold is wired into each order type", () => {
     const h = await aHost();
     await openLogoOrder(pgRecords(h.db, h.time.iso), { client: CLIENT,
       order: "l1", at: h.time.iso(), regulated: false });
-    const port = logoWiring(h, () => ({}) as never, "t").jobs.logoOrders!;
+    // real makers given, so only the tool hold is in question
+    const port = logoWiring(h, () => ({}) as never, "t", {} as never)
+      .jobs.logoOrders!;
     need(false);
     expect(await port.orders(CLIENT)).toEqual(["l1"]);
     need(true);

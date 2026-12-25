@@ -1,0 +1,11 @@
+Live run, shared stock-word list, 2026-12-24.
+
+copy-lint CLI on: Unlock the flavour. Our holistic menu is a game changer.
+warning | ai-tell-1 | 1:1 | "Unlock"
+warning | ai-tell-1 | 1:25 | "holistic"
+warning | ai-tell-1 | 1:44 | "game changer"
+verdict: fail a sign in the first line of a caption; more than one sign per 50 words
+
+Judge buzzword count on: A bespoke, vibrant café. Unlock your morning. قهوة سلسة، سلسلة محلات
+[ 'bespoke', 'vibrant', 'unlock', 'سلسة' ]
+(سلسلة, a chain of shops, is rightly not counted.)

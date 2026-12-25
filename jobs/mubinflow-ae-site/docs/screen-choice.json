@@ -1,0 +1,136 @@
+{
+  "at": "2026-12-24T12:10:41.101Z",
+  "products": [
+    {
+      "product": "MubinFlow - Insurance Brokers",
+      "views": [
+        "broker-home",
+        "broker-quotes",
+        "view-claim-broker"
+      ],
+      "rounds": [
+        {
+          "views": [],
+          "why": "Shown in this order, the three views tell a stranger what the system does: it runs a whole insurance brokerage, and the brokerage's clients use it too. 1) broker-home is the lead, and the one to keep if only one is used. It names an insurance broker and shows the day's work in plain words: 8 renewals due in 15 days, 6 clients overdue on premium, 87 policies in force, renewals at 15, 30 and 45 days, and claims past the insurer follow-up target. The side rail shows insurance, people, operations, pay and reports in one place. 2) view-claim-broker shows the work being done. Claim CLM-2026-0035 has a dated timeline from submitted to under review, a passed target and the next step, Send follow-up. 3) client-home shows the other side of the same record. Faisal Barakat sees that same claim as Being reviewed, his payment due, and actions to start a claim, pay or get a quote. The shared claim number shows one system with a view for each party. All three are nearly whole: only the lower edge runs on, and no main block is lost. Not chosen: broker-quotes has two rows and an empty lower half; broker-insurance is one invoice table; broker-renewals is strong but repeats what broker-home already says; client-claims is mostly empty; the company screens show only the corporate client's side; the phone screens are single steps or cropped parts. For use: the data is fictional, so keep the demo bar on the two broker views and label client-home as example data, since it has no such bar. The AED amounts are sample premiums and claims, not product prices, so no caption should present them as prices or results.",
+          "verdict": "wrong",
+          "says": "",
+          "reason": "no screen on file was chosen"
+        },
+        {
+          "views": [
+            "broker-home",
+            "broker-quotes",
+            "view-claim-broker"
+          ],
+          "why": "Shown in turn, these three broker-side screens say what the system does without a caption. broker-home leads: it is nearly whole, names an insurance brokerage at the top, and shows the book in one look (policies in force, annual premium in force, renewals due in 15, 30 and 45 days, overdue premiums), with the rail showing insurance, people, operations, pay and reports in one system. broker-quotes is the most complete screen on file, its list ending inside the frame: named clients, the motor line, status, validity date and recommended total, with campaigns, renewals, leads and pipeline in the tabs above, so it reads as the selling side. view-claim-broker shows work under way: one medical claim with its dated timeline from submitted to administrator reviewing, the amount claimed, the target that has passed and the follow-up button; only the lower side panel is cut. Together they read as run the book, sell the cover, handle the claim. Left out: broker-insurance and broker-renewals, because both run off the frame and repeat money and renewal facts already on broker-home; the client and company portal screens, because alone they look like a policyholder's app and not the broker's system; the phone flow screens, because each shows one form step. All three carry fictional demo data: keep the demo line or a caption saying so, and never present the names or AED amounts as real clients, results or our prices.",
+          "says": "This is a back-office system for insurance brokerages, apparently in the UAE (amounts are in AED and there is an Arabic language switch). The home screen shows the broker's book: policies and premium in force, renewals due in 15, 30 and 45 days, overdue premiums, late insurer follow-ups, mismatches awaiting sign-off and expiring client documents. Staff can also prepare quotations, share them with clients and track their status, and work leads, a sales pipeline, campaigns and follow-ups. A claims desk records each step of a claim, sets a target time and prompts the handler to chase when it passes. The menu also has sections for people, operations, pay and reports, which these screens do not show. It is for the staff and managers of an insurance broker: salespeople, claims handlers and whoever watches premiums and renewals. The data shown is marked as fictional demo data.",
+          "verdict": "right",
+          "reason": "The description is specific and matches the product: a system for UAE insurance brokerages covering premiums, renewals, quotations, sales, claims, and people and pay. It is incomplete, not wrong. The product source also has a personal client app, a company portal for HR and fleet, and online quote-to-policy sales, none of which the stranger mentions. Calling it a 'back-office system' for staff and managers therefore understates a complete system for the brokerage and its clients. Site copy and picture choice should show those client-facing parts and not reuse 'back-office'. I judged this from the stranger's words, the brief and the product brochure; I have not seen the screens."
+        }
+      ],
+      "files": [
+        {
+          "id": "broker-home",
+          "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-home.webp",
+          "narrow": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-home-phone.webp",
+          "sha256": "6dbaef8785dfd2266628be2cdf52207102f995e6c4f19d2a85ff186af0310489"
+        },
+        {
+          "id": "broker-quotes",
+          "file": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes.webp",
+          "narrow": "docs/briefs/site-v3-client/screens/insurance-brokers/broker-quotes-phone.webp",
+          "sha256": "951eca8afca3f597e92fe229c59d9b9471d0a7373ed9ff4d564e81fd92e223d1"
+        },
+        {
+          "id": "view-claim-broker",
+          "file": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker.webp",
+          "narrow": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker.webp",
+          "sha256": "580570b4b7b14d8076239081d8a3c77275f651d8ce6c407f2d441d4eb4b46cc0"
+        }
+      ]
+    },
+    {
+      "product": "MubinFlow - Marketing",
+      "views": [
+        "marketing-month",
+        "marketing-ideas",
+        "marketing-results"
+      ],
+      "rounds": [
+        {
+          "views": [
+            "marketing-month",
+            "marketing-ideas",
+            "marketing-results"
+          ],
+          "answer": "{\"views\":[\"marketing-month.webp\",\"marketing-ideas.webp\",\"marketing-results.png\"],\"why\":\"Shown in this order, the three views let a stranger say: it plans and makes my marketing, designs my website, and shows me how it is doing. marketing-month leads because it explains the system on its own: a full four-week calendar with Instagram and Facebook days marked, then four finished posts, each with its picture, English and Arabic captions, date, time and an Approved mark. marketing-ideas is whole and shows a second kind of work: five website directions for the same tea house under 'Choose your direction', so the product reads as more than a post scheduler. marketing-results is whole and closes the story: reach and profile visits charted against the targets the client chose, with 'A target, not a promise' on screen. Keep that line legible and present the figures as example data, never as a client result. Not chosen: marketing-approvals and marketing-content-calendar show the same post cards as the month view without the calendar, and the content calendar is cut at top and bottom; marketing-concepts is a cropped version of marketing-ideas; marketing-dashboard is mostly menu tiles, with a zero count and 0 / 6 set-up steps, and is cut at the foot; marketing-order-timeline shows order progress, not marketing work, and its site preview is cut off.\"}",
+          "why": "Shown in this order, the three views let a stranger say: it plans and makes my marketing, designs my website, and shows me how it is doing. marketing-month leads because it explains the system on its own: a full four-week calendar with Instagram and Facebook days marked, then four finished posts, each with its picture, English and Arabic captions, date, time and an Approved mark. marketing-ideas is whole and shows a second kind of work: five website directions for the same tea house under 'Choose your direction', so the product reads as more than a post scheduler. marketing-results is whole and closes the story: reach and profile visits charted against the targets the client chose, with 'A target, not a promise' on screen. Keep that line legible and present the figures as example data, never as a client result. Not chosen: marketing-approvals and marketing-content-calendar show the same post cards as the month view without the calendar, and the content calendar is cut at top and bottom; marketing-concepts is a cropped version of marketing-ideas; marketing-dashboard is mostly menu tiles, with a zero count and 0 / 6 set-up steps, and is cut at the foot; marketing-order-timeline shows order progress, not marketing work, and its site preview is cut off.",
+          "says": "It is a marketing service that a business uses to see, choose and follow the work done to promote it; the example here is a tea house in Dubai. It lays out a calendar of Instagram and Facebook posts with pictures, English and Arabic captions, dates and times, each marked Approved and also shared as a story. It offers five website design directions to choose from. It tracks chosen targets, such as Instagram reach and profile visits, against an expected path, and says these are targets, not promises. It is for business owners who want their social media and website handled and want to see what is going out and how it is doing, without needing to be marketers themselves.",
+          "verdict": "right",
+          "reason": "The stranger got the core: a marketing service where a business sees, chooses and approves the work done to promote it, and follows how it is doing. That matches the brief: the client approves every piece of work and starts in the client app. The details given (post calendar, English and Arabic captions, approval marks, website design directions, targets that are not promises) are concrete, not vague. The one gap is scope. The reading stops at social media and website, while the brief says MubinFlow - Marketing covers everything a company's marketing needs. Nothing about logo and brand, search or paid ads came through. The screens shown should carry that breadth if the page is meant to say it. The stranger's 'tea house in Dubai' is an example on the screens and must not be read as a real client."
+        }
+      ],
+      "files": [
+        {
+          "id": "marketing-month",
+          "file": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
+          "narrow": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
+          "sha256": "5de804c8979c96bf4ddc756dca8957a99d0af51bdfe9e9c1d2215bedd88b6fe2"
+        },
+        {
+          "id": "marketing-ideas",
+          "file": "docs/briefs/site-v3-client/screens/marketing/marketing-ideas.webp",
+          "narrow": "docs/briefs/site-v3-client/screens/marketing/marketing-ideas.webp",
+          "sha256": "d5b735c54b7ec1befb6e11affcfcc94efa362e59470377279655abfd378eb6f0"
+        },
+        {
+          "id": "marketing-results",
+          "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png",
+          "narrow": "docs/briefs/site-v3-client/screens/marketing/marketing-results-phone.png",
+          "sha256": "99f9ce9cacf8ffaaf945f098769574f9d18eb9f6bab686b7f87d3eebe550df92"
+        }
+      ]
+    },
+    {
+      "product": "MubinFlow - Projects",
+      "views": [
+        "projects-project-home",
+        "projects-review",
+        "projects-drawings"
+      ],
+      "rounds": [
+        {
+          "views": [
+            "projects-project-home",
+            "projects-review",
+            "projects-drawings"
+          ],
+          "why": "Project home leads. In one look it names a tower, its stage from design to handover, certified progress against plan, days to contract completion and the submittals waiting for a decision, so a stranger reads 'this runs a construction project'. It also carries the brand yellow and is the strongest composition; its lower lists are cut at the fold, but everything above them is whole. Review comes second because it shows the work being done: a real drawing sheet, the approval route from company to company with whose turn it is and how late, the A to D decision codes and a comment on the drawing. Only the comments below the fold are cut. Drawings comes third for depth: a full register across architecture, structure, mechanical, electrical, plumbing and fire protection, each sheet with its revision and status. Together they say where the project stands, who must decide, and which drawing is current. Left out: contracts and submittals are mostly empty screen; the signature view is a dialog over a dimmed page; the drawing sheet repeats the drawing already in review; My work, meeting, RFI, organisation and weather each show one narrow part and do not explain the system alone. Notes for whoever places them: all names and figures are demo data, so label the screens as example data and never present them as a client or a result. On project home the demo user's company, Gulf Build, has the role 'Developer', while the organisation screen lists it as main contractor; have the client correct this or keep that line out of close crops.",
+          "says": "It is a construction project management system for the companies delivering a building project together, here a developer, a contractor (apparently Gulf Build) and a design consultant (apparently Gulf Design). It shows where a project stands, from design through tender and construction to handover, including certified progress against plan, days to contract completion, and what is waiting on you or late with others. Submittals such as shop drawings move from company to company for review: a reviewer reads the file on screen, adds marks and comments, and records a decision (approved, approved with comments, revise and resubmit, or rejected). It also keeps a drawing register with numbers, disciplines, revisions and statuses, has menu sections for contracts and meetings, and offers English and Arabic.",
+          "verdict": "right",
+          "reason": "It matches the signed brief's account of MubinFlow - Projects: one shared record for developer, consultant and main contractor, covering drawings and approvals from design to handover, in English and Arabic. It is a little narrow, because it barely reflects the site, quality, people and money side the brief also names. The screen-level details (on-screen mark-up, the four review decisions, the contracts and meetings menus) could not be checked, since I was given no Projects screens. 'Gulf Build' and 'Gulf Design' must be treated as example data and never shown on the site as real companies or clients."
+        }
+      ],
+      "files": [
+        {
+          "id": "projects-project-home",
+          "file": "docs/briefs/site-v3-client/screens/projects/projects-project-home.png",
+          "narrow": "docs/briefs/site-v3-client/screens/projects/projects-project-home-phone.png",
+          "sha256": "42401212b0d95073c88e84f19de7e7b9ed2f2d3c0e7f4e4975b91698ac4dbd9a"
+        },
+        {
+          "id": "projects-review",
+          "file": "docs/briefs/site-v3-client/screens/projects/projects-review.png",
+          "narrow": "docs/briefs/site-v3-client/screens/projects/projects-review-phone.png",
+          "sha256": "20967c82463e8dc3116a744553dd869599322560d2f7c5814d2b94b64d15d132"
+        },
+        {
+          "id": "projects-drawings",
+          "file": "docs/briefs/site-v3-client/screens/projects/projects-drawings.png",
+          "narrow": "docs/briefs/site-v3-client/screens/projects/projects-drawings-phone.png",
+          "sha256": "38562d50009f77ff1a9a15af6c8144cbae9c3d82f7801b4e93975a6cff1cfc8e"
+        }
+      ]
+    }
+  ]
+}

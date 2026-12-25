@@ -1,4 +1,5 @@
 // The composition: a video described as data.
+import { MAKER_FPS } from '../../../tools/lib/frame-rate.mjs';
 import { z } from 'zod';
 
 const id = z.string().regex(/^[a-z][a-z0-9-]{0,39}$/,
@@ -9,7 +10,7 @@ const px = z.number().int().min(0).max(4096);
 export const canvasSchema = z.strictObject({
   width: z.number().int().min(64).max(4096),
   height: z.number().int().min(64).max(4096),
-  fps: z.number().int().min(1).max(120),
+  fps: z.number().int().min(MAKER_FPS.min).max(MAKER_FPS.max),
   frames: z.number().int().min(1).max(14400),
 });
 

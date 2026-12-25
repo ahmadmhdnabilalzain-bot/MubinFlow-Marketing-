@@ -18,7 +18,7 @@ script from "Run it"; choice from "Choosing".
 
 Five roles, one person each; a person may hold two in a small client.
 - Owner of the words: the Account Manager drafts and sends.
-- Fact keeper: the specialist closest to the matter (Community Manager,
+- Fact keeper: the specialist closest to the matter (Social Media Manager,
   Performance Lead) gives times, counts and screenshots.
 - Client approver: named in writing before any crisis, with a
   deputy. Only this person can say yes for the client.
@@ -34,19 +34,21 @@ Starting points [judgment]; the client's own rules win.
 - 0 to 15 minutes: acknowledge internally, freeze scheduled posts and
   paid ads on the matter, open the log.
 - 15 to 45 minutes: facts confirmed, draft one holding line (see
-  the Community Manager pack's holding lines).
+  the community pack's holding lines).
 - By 60 minutes: approver's yes or a recorded decision to wait, with
   the time the next decision is due.
 - Every 60 minutes after: a short update to the approver, even if
   nothing changed.
-- Out of hours: the named deputy is called first, then the client's
+- Out of hours: the named deputy is messaged first, then the client's
   second contact; if neither answers in 30 minutes, the line stays
   the holding line and nothing new is posted [judgment].
 
 ## Rules
 
 1. The approver's yes is a message with the exact words and a time. A
-   nod on a call is followed by the words in writing before posting.
+   yes given any other way is followed by the words in writing before posting.
+   An urgent level 3 or 4 comment: app alert and email every 15 minutes,
+   replies and next posts wait, no phone call.
 2. A statement under adviser gate waits for the adviser; say so to the
    approver with the time it is waiting since.
 3. One channel of record: the project tool or one thread; nothing
@@ -60,7 +62,7 @@ Starting points [judgment]; the client's own rules win.
 
 ## Run it
 
-`node skills/account-manager/scripts/approval-clock.mjs` takes the time
+`skills/account-manager/scripts/approval-clock.mjs` takes the time
 the matter started and the log of approvals, and prints each overdue
 step. It checks the clock; it decides nothing.
 
@@ -73,7 +75,7 @@ step. It checks the clock; it decides nothing.
   factual error; does not fit anything under adviser gate.
 - Wait and watch: fits a matter with under a handful of mentions and no
   press; does not fit a post that is spreading by the hour.
-- Near alternative: the Managing Director takes the call; it fits
+- Near alternative: the Managing Director takes it over; it fits
   agency liability, not the client's voice.
 
 ## Failure modes

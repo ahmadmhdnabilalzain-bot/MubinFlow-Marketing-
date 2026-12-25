@@ -37,6 +37,8 @@ Usage: 5851 in, 1556 out, 2530 thought tokens
   00:30-00:34); gala crowd (00:14-00:22). AI would need to preserve Benzema's
   likeness, beard, watch continuity, natural pen-grip, and realistic
   handshake/hug physics.
+  (their answer; we never generate Emirati dress)
+  (their answer; we never recreate a real person)
 - product_or_property_shots: 00:16 black Mercedes-AMG driving in; 00:20 silver
   Mercedes-Benz sports car revealed; 00:21 and 00:25-00:26 white architectural
   scale model of the towers; 00:35-00:38 CGI aerial view of Mercedes-Benz

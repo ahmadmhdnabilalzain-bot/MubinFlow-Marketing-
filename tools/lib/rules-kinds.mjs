@@ -9,19 +9,19 @@ const ROLE = {
   'website-guide': ['website'], 'cro-specialist': ['website'],
   'seo-specialist': ['seo-geo'], 'ai-search': ['seo-geo'],
   'logo-designer': ['logo-and-identity'],
-  'business-kit-designer': ['logo-and-identity'],
+  'business-kit': ['logo-and-identity'],
   'social-media-manager': ['social-content'],
-  'community-manager': ['social-content', 'social-campaigns'],
+  'community': ['social-content', 'social-campaigns'],
   'social-listening': ['social-content', 'social-campaigns'],
   'ppc-specialist': ['social-campaigns'],
   'performance-lead': ['social-campaigns'],
-  'crm-email-specialist': ['social-campaigns'],
+  'crm-email': ['social-campaigns'],
   'uae-media-buying': ['social-campaigns'], zernio: ['social-campaigns'],
   'out-of-home': ['social-campaigns'],
   'film-editor': ['ugc-photo-video'], 'film-producer': ['ugc-photo-video'],
-  'motion-design': ['ugc-photo-video'], 'sound-designer':
+  'motion-design': ['ugc-photo-video'], 'sound-design':
     ['ugc-photo-video'], blender: ['ugc-photo-video'],
-  compositor: ['ugc-photo-video'], colourist: ['ugc-photo-video'],
+  compositing: ['ugc-photo-video'], 'colour-grading': ['ugc-photo-video'],
   'video-editing': ['ugc-photo-video'], 'video-production':
     ['ugc-photo-video'],
   elevenlabs: ['ugc-photo-video'], 'generation-specialist':

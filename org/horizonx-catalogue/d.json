@@ -2680,8 +2680,7 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/scene-kit/src/render/mesh.ts",
-   "packages/scene-kit/src/render/product.ts"
+   "packages/scene-kit/src/render/mesh.ts"
   ],
   "gap": {
    "reason": [
@@ -2748,9 +2747,7 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [
-   "packages/scene-kit/src/render/product.ts"
-  ],
+  "ours": [],
   "gap": {
    "reason": [
     "not judged (4op): the earlier judging is void (lose, round 1, ours",
@@ -2831,8 +2828,7 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/scene-kit/src/render/mesh.ts",
-   "packages/scene-kit/src/render/product.ts"
+   "packages/scene-kit/src/render/mesh.ts"
   ],
   "gap": {
    "reason": [
@@ -2975,8 +2971,7 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/scene-kit/src/render/mesh.ts",
-   "packages/scene-kit/src/render/product.ts"
+   "packages/scene-kit/src/render/mesh.ts"
   ],
   "gap": {
    "reason": [
@@ -3140,8 +3135,7 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/scene-kit/src/render/mesh.ts",
-   "packages/scene-kit/src/render/product.ts"
+   "packages/scene-kit/src/render/mesh.ts"
   ],
   "gap": {
    "reason": [
@@ -3367,8 +3361,7 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/scene-kit/src/render/mesh.ts",
-   "packages/scene-kit/src/render/product.ts"
+   "packages/scene-kit/src/render/mesh.ts"
   ],
   "gap": {
    "reason": [
@@ -3671,9 +3664,7 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [
-   "packages/scene-kit/src/render/product.ts"
-  ],
+  "ours": [],
   "gap": {
    "reason": [
     "rival capture blank, recapture pending (the held editor",
@@ -3749,8 +3740,7 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/scene-kit/src/render/mesh.ts",
-   "packages/scene-kit/src/render/product.ts"
+   "packages/scene-kit/src/render/mesh.ts"
   ],
   "gap": {
    "reason": [

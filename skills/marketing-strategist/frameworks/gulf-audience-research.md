@@ -74,8 +74,8 @@ use sources 1 to 4 plus interviews. [judgment]
   [judgment]
 - Languages: English and Modern Standard Arabic as a minimum; add
   Urdu or Hindi only where the audience needs it (Daleel). Have the
-  translation back-translated by the three-reader panel
-  (`packages/reader-panel`) and tested by the client with
+  translation back-translated blind by a second agent, passed
+  by the automated Arabic check, and tested by the client with
   five people. Show the respondent's language choice on the first
   screen; do not auto-switch by browser.
 - Screeners: residency in the emirate, age band, category use in the
@@ -144,11 +144,10 @@ strategy. Findings that change nothing are cut. See
 
 ## Worked mini-example: Daleel Home Care (fictional)
 
-Question: why do Al Ain households book later than Abu Dhabi ones?
-Budget AED 6,000. Method: 12 phone interviews (6 Arabic, 4 English,
-2 Urdu) with past quote requesters who gave consent to the client's
-follow-up, plus a 5-question WhatsApp poll to the client's own opted-in
-list of 600 (client sends; the agency drafts). Read: poll n of about
-90 is indicative; interviews give reasons ("I wait for the quote
-form to ask for a villa number"). Change: shorter form for Al Ain.
-Result: to measure in the first real job.
+Question: why do Al Ain households book later than Abu Dhabi ones? Budget AED
+6,000. Method: 12 phone interviews the client's team runs (6 Arabic, 4 English,
+2 Urdu) with past quote requesters who gave consent to the client's follow-up,
+plus a 5-question WhatsApp poll to the client's own opted-in list of 600 (client
+sends; the agency drafts). Read: poll n of about 90 is indicative; interviews
+give reasons ("I wait for the quote form to ask for a villa number"). Change:
+shorter form for Al Ain. Result: to measure in the first real job.

@@ -6,7 +6,7 @@
 - Status: signed off
 - Built from: `client-brief` v1, `assessment-website` v1, `brand-guidelines`
   v1
-- Sign-off: `creative-director`, 2026-12-18
+- Sign-off: `managing-director`, 2026-12-18
 - Client approval: Not known: Hadi, owner, due 2027-01-08; proof will be
   his written reply in the account folder
 - Release: Not known: the client releases after its own approval (release
@@ -104,7 +104,7 @@ One set was turned down; the new five differ from it.
 ## Tone and Arabic
 
 - Tone: warm, exact, unhurried; say the roast date, never "the best".
-- Arabic note: Modern Standard Arabic, no dialect, written by the
+- Arabic note: Modern Standard Arabic (no dialect asked), written by the
   copywriter and checked by the arabic-editor; Arabic is the first view
   for Arabic browsers; layouts mirror, numbers stay Western.
 - Never: superlatives without a fact, health claims, discount shouting.
@@ -112,12 +112,15 @@ One set was turned down; the new five differ from it.
 ## Visual and 3D direction
 
 - Direction: close, warm, tactile images of beans, steam and the drum.
-- 3D: Not applicable: no 3D model is made for the page; the Home hero
-  comes from `website-concept-pictures`, and Blender only where the
+- Depth: film. A short muted loop of beans turning in the drum behind the
+  Home hero, generated from the client's own photographs of the drum and
+  beans. Why: the idea is one bean followed through roasting, and a roastery
+  is chosen for the sight of the roast; a still cannot show it turning.
+- 3D: Not applicable: the depth is the film; Blender only where the
   client's own bag must keep its exact shape.
-- Fallback: Not applicable: no 3D on the page.
-- Weight limit: Home stays under 1.5 MB on first load, pictures
-  included.
+- Fallback: the film's first frame as a still, also under reduced motion.
+- Weight: before the first words and picture show, under 1.5 MB, the
+  concept's own budget; the film loads after them.
 
 ## Concept review
 

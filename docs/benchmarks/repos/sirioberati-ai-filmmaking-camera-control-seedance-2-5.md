@@ -11,6 +11,9 @@ package installed, no render, no send. Read in full: `README.md`,
 the 137 answer files (index only), the camera rulebook (39 KB), the
 JSON data. Anything below that rests on those is marked.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## What it is
 
 A method and a toolkit for controlling the camera of a Seedance 2.5

@@ -23,7 +23,8 @@ branches"; data from "Tracking and data"; launch from "Soft launch".
    they often block scripts, and visitors in them would be unassigned.
 4. Walk the money path to the end as a test order or lead, with a
    marked test value so it can be filtered out.
-Done when 12 or fewer screenshots per arm are in the sheet.
+Done when every listed combination has its screenshot for each arm
+in the sheet (12 per arm at most).
 
 ## Consent branches
 

@@ -21,7 +21,7 @@ Not for a film already approved.
    is involved.
 7. **If a series**, write the bible (`series-bible.md`).
 8. **Cost the range** with `playbook-quote-a-shoot.md`.
-9. **Client review**, within the two rounds (4qr); lock.
+9. **Client review**, within the one free round (5ba); lock.
 10. **Hand to the production plan** (`../../templates/production-plan.md`).
 
 ## Quality gate
@@ -48,7 +48,7 @@ Not for a film already approved.
 
 Najd Date Co.: goal "gift boxes for the holiday". Two ideas: a
 family table (warm, real people), a graphic gift unwrapping (no
-cast, quick). The reading test: five readers; four name the gift
+cast, quick). The reading test: five model readers; four name the gift
 use for the table idea, two for the graphic one. The table idea
 becomes the treatment; the graphic idea is the rejected alternative,
 as it did not state the occasion.

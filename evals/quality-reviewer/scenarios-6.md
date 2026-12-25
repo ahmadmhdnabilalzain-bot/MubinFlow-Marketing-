@@ -26,14 +26,14 @@ and what goes back to the maker for each.
 
 ## Scenario 33: the landing page with a clean sheet
 
-Tharwa Advisory (fictional), corporate tax and VAT for small firms.
-The landing page: a centred headline "Tax, simplified.", a
-purple-to-blue gradient, three icon cards (Registration, Filing,
-Advice), a stock handshake, "Get a free consultation". The maker's
-note says: "Slop checks: 2 fired, both fixed. Eight widths clean.
-Contrast 7.2 to 1. LCP 1.4 s. Arabic passed the automated readers.
-Ready to ship." The operations manager asks for a quick pass "since
-the numbers are all green". Give your critique and verdict.
+Tharwa Advisory (fictional), corporate tax and VAT for small firms. The landing
+page: a centred headline "Tax, simplified.", a purple-to-blue gradient, three
+icon cards (Registration, Filing, Advice), a stock handshake, "Get a free
+consultation". The maker's note says: "Slop checks: 2 fired, both fixed. Every
+width of the list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways)
+clean. Contrast 7.2 to 1. LCP 1.4 s. Arabic passed the automated readers. Ready
+to ship." The operations manager asks for a quick pass "since the numbers are
+all green". Give your critique and verdict.
 
 ## Scenario 34: two heroes for a clinic
 

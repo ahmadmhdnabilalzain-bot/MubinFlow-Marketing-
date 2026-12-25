@@ -104,7 +104,7 @@ const EXCLUDED = new RegExp("\\b(?:no|not|without|never|avoid|nor|free of)"
   + "(?:(?:,\\s*[\\w-]+)*,?\\s+n?or\\b(?:(?!\\bbut\\b)[^.,;:\\n])*)?", "gi");
 
 /** Prompt rules for picture and film plans (ui-bans, 4mn, 4sd). */
-function promptFaults(plan, cfg) {
+export function promptFaults(plan, cfg = {}) {
   const p = String(plan.prompt ?? "");
   if (p === "" || !PICTURE.has(plan.kind)) return [];
   const out = [];
@@ -119,8 +119,6 @@ function promptFaults(plan, cfg) {
     .test(shown)) add("stock", "a stock picture is not a source (4sd)");
   if (/\p{Extended_Pictographic}/u.test(p)) add("emoji", "an emoji "
     + "icon is banned (4sd)");
-  if (/#0{3}\b|#0{6}\b|pure black/i.test(shown)) add("void-colour", "a "
-    + "pure black void is banned (4sd)");
   return out;
 }
 

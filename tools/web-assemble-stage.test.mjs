@@ -11,10 +11,12 @@ import { assemble, summaryOf } from './lib/web-assemble.mjs';
 import { ADAPTERS, PICTURE_HOST } from './lib/web-runtime/registry.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 
-const STAGE = ['cloth-layer', 'depth-relight', 'sdf-solid',
-  'blur-lens-effects', 'distort-effects', 'distort-feedback', 'env-scene',
+const STAGE = ['cloth-layer', 'depth-relight',
+  'blur-lens-effects', 'distort-effects', 'distort-feedback',
   'scene-events', 'scene-variables'];
 const FILES = ['media/shop.png'];
+const { DRAWN_BLOCKS } = await import('./lib/drawn-objects.mjs');
+
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ws-'));
 const IMG = '<img src="media/shop.png" alt="The shop front">';
 const mount = (id, props, inner = `${IMG}<p>Readable text.</p>`) =>
@@ -29,17 +31,17 @@ test('every stage block has an adapter and is placed from its mount',
   async () => {
     for (const id of STAGE) assert.ok(ADAPTERS[id], `${id}: no adapter`);
     const a = await run(page(...['cloth-layer', 'depth-relight',
-      'sdf-solid', 'blur-lens-effects', 'distort-effects',
+      'blur-lens-effects', 'distort-effects',
       'distort-feedback'].map((id) => mount(id))));
     assert.equal(a.ok, true, JSON.stringify(a.faults));
-    assert.equal(a.blocks.length, 6);
+    assert.equal(a.blocks.length, 5);
     assert.match(a.html, /data-mf-block="cloth-layer"[^>]*\s+data-mf-at/);
-    const b = await run(page(mount('env-scene', '{"family":"coast"}',
-      '<p>Text</p>'), mount('scene-events', null, '<p>Text</p>'),
-    mount('scene-variables', null, '<p>Text</p>')));
+    const b = await run(page(mount('scene-events', null, '<p>Text</p>'),
+      mount('scene-variables', null, '<p>Text</p>')));
     assert.equal(b.ok, true, JSON.stringify(b.faults));
-    assert.match(b.html, /"family":"coast"/);
     assert.ok(b.runtime.gzip < 450000, `runtime ${b.runtime.gzip}`);
+    assert.match(await say(mount('env-scene', null, '<p>Text</p>')),
+      /env-scene: refused.*in code/);
   });
 
 test('the runtime holds only the blocks the page uses', async () => {
@@ -60,9 +62,9 @@ test('a bad prop is refused in words', async () => {
   assert.match(await say(mount('distort-feedback', '{"colour":"red"}')),
     /colour/);
   assert.match(await say(mount('sdf-solid', '{"shape":"cube"}')),
-    /not one of the listed values/);
-  assert.match(await say(mount('env-scene', '{"family":"moon"}')),
-    /not one of the listed values/);
+    /sdf-solid: refused.*objects are never drawn in code/);
+  assert.match(await say(mount('env-scene', '{"family":"coast"}')),
+    /env-scene: refused.*in code/);
   assert.match(await say(mount('depth-relight', '{"bump":9}')), /bump/);
 });
 
@@ -70,7 +72,7 @@ test('a picture that is not a file of the order is refused', async () => {
   const other = '<img src="/media/other.png" alt="x"><p>Text</p>';
   assert.match(await say(mount('cloth-layer', null, other)),
     /"media\/other.png" is not a file of this order/);
-  assert.match(await say(mount('sdf-solid', null, 'Just words')),
+  assert.match(await say(mount('depth-relight', null, 'Just words')),
     /must hold an <img> of a file of this order/);
   const web = '<img src="https://x.test/a.png" alt="x"><p>Text</p>';
   assert.match(await say(mount('distort-effects', null, web)),
@@ -108,6 +110,11 @@ test('page parameters must be names a style sheet can read', async () => {
 
 test('the maker is told which blocks need a picture of the order', () => {
   const s = summaryOf(catalogue());
-  for (const id of STAGE) assert.match(s, new RegExp(`- ${id}:`));
+  for (const id of STAGE.filter((x) => !DRAWN_BLOCKS[x])) {
+    assert.match(s, new RegExp(`- ${id}:`));
+  }
+  for (const id of ['sdf-solid', 'env-scene']) {
+    assert.doesNotMatch(s, new RegExp(`- ${id}:`), id);
+  }
   assert.match(s, /- cloth-layer: .*<img src=\(a file of the order\)/);
 });

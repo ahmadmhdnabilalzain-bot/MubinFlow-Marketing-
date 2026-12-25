@@ -50,6 +50,7 @@ it("4qt: live scenario: a stubbed client with no host gets a zip and "
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: files(copy),
     reports: reportsFor(), rights: RIGHTS,
+    pageRate: async () => [],
     keep: (n, b) => { writeFileSync(path.join(out, n), b);
       return path.join("delivered", n); } });
   expect(d.ok ? "" : d.message).toBe("");

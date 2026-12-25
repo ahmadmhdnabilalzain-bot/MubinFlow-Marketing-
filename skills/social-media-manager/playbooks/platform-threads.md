@@ -38,7 +38,8 @@ Instagram and one other platform run well [judgment].
 
 1. Post two to three times a week: opinions, questions, short
    behind-the-scenes lines. Done when scheduled.
-2. Ask one question per post; reply to replies for 30 minutes.
+2. Ask one question per post; replies are the ads management service's
+   work (4uo) or the client's own.
 3. Set reply controls for sensitive topics.
 4. Log.
 

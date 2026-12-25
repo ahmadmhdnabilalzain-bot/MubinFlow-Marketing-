@@ -67,7 +67,8 @@ Map: each tool has a section; the choice is at the end.
 
 ## Generation tools
 
-Pictures are made with Nano Banana 3 through fal only (4ud, 4pc, 4qi);
+Pictures are made through fal only, with Nano Banana 3, Flux 3.1 or
+Muse Image 2 chosen by kind of picture (4ud, 4pc, 4qi);
 this file teaches no other generator. See [AI images](
 ../../playbooks/ai-images.md).
 

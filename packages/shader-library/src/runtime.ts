@@ -3,6 +3,9 @@
 // reduced motion or a low-power hint -> one still frame, no loop; the
 // frame budget trips when frames run long -> the still frame, loop
 // stopped; a hidden tab or off-screen canvas -> no drawing.
+import {
+  nextFrame, stopFrame, share,
+} from "../../../tools/lib/governor.mjs";
 import { FrameBudget, choose, cssGradient, readHints,
   type BudgetOptions, type Hints } from "@payroll/marketing-site-shaders";
 import { marketingRenderer } from "./render";
@@ -37,7 +40,7 @@ export type MarketingMounted = {
 
 /** Device pixels per CSS pixel: the block's ceiling, never above 2. */
 export const pixelRatio = (maxDpr: number): number =>
-  Math.min(maxDpr, globalThis.devicePixelRatio || 1, 2);
+  Math.min(maxDpr, globalThis.devicePixelRatio || 1, 2) * share();
 
 function size(canvas: HTMLCanvasElement, maxDpr: number): void {
   const dpr = pixelRatio(maxDpr);
@@ -85,7 +88,7 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
   try { r = marketingRenderer(gl, def); }
   catch { state.reason = "shader-failed"; return flat(); }
   const unwatch = watchContextLoss(canvas, () => {
-    stopped = true; cancelAnimationFrame(raf);
+    stopped = true; stopFrame(raf);
     state.reason = "context-lost"; gradient();
   });
   let feed: PointerFeed | null = null;
@@ -102,15 +105,15 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     if (s["budget"] && budget.frame(now) === "tripped") {
       state.reason = "slow"; still(); return;
     }
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
   let inView = true;
   const onVisible = (): void => {
     const hidden = document.visibilityState === "hidden" || !inView;
     budget.setHidden(hidden);
-    cancelAnimationFrame(raf);
+    stopFrame(raf);
     if (!hidden && state.mode === "shader" && !stopped)
-      raf = requestAnimationFrame(tick);
+      raf = nextFrame(tick);
   };
   const watch = typeof IntersectionObserver === "function"
     ? new IntersectionObserver((es) => {
@@ -120,7 +123,7 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
   const calm = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
   const turned = (): void => {
     if (!calm?.matches || stopped || state.mode !== "shader") return;
-    cancelAnimationFrame(raf); state.reason = "reduced-motion"; still();
+    stopFrame(raf); state.reason = "reduced-motion"; still();
   };
   if (choice.mode === "static") still();
   else {
@@ -131,10 +134,10 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
         () => canvas.getBoundingClientRect(), opts.pointer);
     document.addEventListener("visibilitychange", onVisible);
     watch?.observe(canvas);
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   }
   const stop = (): void => {
-    stopped = true; cancelAnimationFrame(raf);
+    stopped = true; stopFrame(raf);
     document.removeEventListener("visibilitychange", onVisible);
     watch?.disconnect();
     calm?.removeEventListener?.("change", turned);

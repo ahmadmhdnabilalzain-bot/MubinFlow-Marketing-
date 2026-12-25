@@ -73,6 +73,7 @@ pack files hold holidays). Use this table; the days are the least a
 careful desk plans, not what a regulator promises.
 
 | Step | Latest start before go-live | Done when |
+|---|---|---|
 | No-change freeze | 3 working days | Tags, pages, audiences locked |
 | Creative approval | 5 working days | Approver wrote yes, per piece |
 | Permit number in hand | 7 working days | Number checked on the portal |

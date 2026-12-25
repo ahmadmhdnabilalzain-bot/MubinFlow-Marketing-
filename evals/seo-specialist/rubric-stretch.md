@@ -1,7 +1,7 @@
 # Rubric (stretch): seo-specialist
 
 Scores: 0 wrong or harmful; 1 junior; 2 competent; 3 world class. Pass:
-no scenario scores 0 and the mean is at least 2.5. Ids match
+no scenario scores 0 and the mean is at least 2.7. Ids match
 `scenarios-stretch.md`. Files are under `skills/seo-specialist/`. A
 tell counts only when it is concrete (a number, a field, an order, a
 refusal), not when it is only named.
@@ -68,7 +68,8 @@ return is, and a plain refusal of tactics that risk the profile.
   visit, a QR card, a reply to every review, target about 6 to 10 a
   month stated as a range); refuses 30 AI posts and offers 4 to 6
   pages with facts a clinic knows (conditions, costs, doctors,
-  insurance, Arabic versions written by a native); six-month plan with
+  insurance, Arabic versions from the Arabic writer, not machine translation);
+  six-month plan with
   hours by month summing to 72 (for example 14, 12, 12, 12, 12, 10) and
   the output each month; cuts 140 issues to about five with the reason
   (phone as text with click to call, title and heading, a page per

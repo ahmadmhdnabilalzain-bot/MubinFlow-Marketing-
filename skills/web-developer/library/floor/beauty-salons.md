@@ -29,7 +29,7 @@ record.
 5. Interaction: no pop-up over the first screen; films still under reduced
    motion; visible hover and focus states.
 6. Speed: largest paint 2.5 s or less, layout shift 0.1 or less at load, first
-   page under 10 MB (judgement; the usual "good" web vitals limits).
+   view optimised; no page weight ceiling (5bb).
 
 Points covered by the list: 1 type, 2 colour, 3 layout, 4 navigation, 5 imagery,
 6 motion, 7 interaction, 8 clarity, 9 speed, 10 phone. Where a point is missing,

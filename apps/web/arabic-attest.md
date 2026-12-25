@@ -14,11 +14,9 @@ Standard wording; nothing tells a client a native speaker read them.
 
 ## Added by w-grant-wire, awaiting the Arabic record gate (4me)
 
-- `me.job.token.*` (the secret field's label, hint, hours, send and
-  done lines): plain Modern Standard wording, no record yet.
-- The advice that says where to delete the Cloudflare token
-  (`marketingCfDeleteAdvice`) and the "could not make a change" lines
-  are served in English only until they have an Arabic record.
+- The "could not make a change" lines are served in English only until
+  they have an Arabic record. The token field and its delete advice are
+  gone with the grant (4rz).
 
 ## Added by w-app-visual-2, awaiting the attested-usage check (4cx)
 
@@ -115,3 +113,23 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
   its answers and the domain steps. Plain Modern Standard wording, no
   native reader yet, no gate record. Product names and the permission
   names stay in English as Cloudflare shows them.
+
+## Client order and piece lines, awaiting the gate
+
+- `client.order.step.hosting` and `client.piece.preview` were taken out
+  after their groups' gate run; every line still shown is the approved
+  one (4wa). The next run of `order` and `piece` drops them.
+
+## Checkout lines held in English, awaiting the gate
+
+- `signup.checkoutHeld.*` (start day, number of days, the new-order tier
+  name, the service question): added or reworded after the checkout's
+  gate run. On the next run they move back into `signup.checkout`.
+- The records of `me.job` and `signup.checkout` are the gate's own
+  files again; a line taken out since a run leaves them standing.
+
+## Added by w-host-sites, awaiting the Arabic record gate (4me)
+
+- `payFirst.form-not-filled`, `payFirst.arabic-logo-not-ready` and
+  `payFirst.dialect-held`: the Arabic file held the English. Plain
+  Modern Standard wording; no record yet.

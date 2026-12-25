@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: consultancy
 
@@ -40,6 +40,6 @@ A changed study file makes this stale: rerun the step. Study hash:
   sub-lists, and its search and Contact entry are reachable without scrolling.
   Gate: picture. Sites: kearney.com, ideo.com.
 
-- **cons-speed-phone** (speed): Largest paint is 1 s or less on desktop and on
+- **cons-speed-phone** (speed): Largest paint is 2.5 s or less on desktop and on
   the phone size, with layout shift at 0.1 or less.
   Gate: measure. Sites: ideo.com, bcg.com.

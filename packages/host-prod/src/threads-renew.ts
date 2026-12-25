@@ -1,5 +1,5 @@
-// Keeping the Threads and Google Ads sign-ins alive: once a day each
-// linked one that is near its end (or whose end is not known) is put on
+// Keeping the clients' sign-ins alive: once a day each linked one
+// that is near its end (or whose end is not known) is put on
 // the queue for renewal. A sign-in that can no longer be renewed is
 // marked lapsed, the client is asked once to connect again, and it is
 // not tried again until they do.
@@ -10,19 +10,25 @@ import {
 import type { MarketingConnectorCode, MarketingStore }
   from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { OWNER } from "./registry";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 
-export const RENEWED = ["threads", "google-ads"] as const;
-type Renewed = (typeof RENEWED)[number];
+/** Every platform a client signs in to on this host can be renewed. */
+export const RENEWED = Object.keys(OWNER);
 const AHEAD = 10 * 86_400_000;
 
-export const isRenewed = (p: unknown): p is Renewed =>
-  (RENEWED as readonly string[]).includes(String(p));
+export const isRenewed = (p: unknown): p is string =>
+  RENEWED.includes(String(p));
 
 /** The name a client knows each one by. */
-const NAMES: Record<Renewed, string> = {
-  threads: "Threads", "google-ads": "Google Ads" };
+const NAMES: Record<string, string> = { instagram: "Instagram",
+  facebook: "Facebook", "meta-ads": "Meta ads", tiktok: "TikTok",
+  "tiktok-ads": "TikTok ads", youtube: "YouTube", linkedin: "LinkedIn",
+  "linkedin-ads": "LinkedIn ads", x: "X", snapchat: "Snapchat",
+  "snapchat-ads": "Snapchat ads", threads: "Threads",
+  "google-ads": "Google Ads",
+  "google-business-profile": "Google Business Profile" };
 
 /** Puts the day's renewals on the queue and tells each client whose
  * sign-in has lapsed, once. */
@@ -40,7 +46,7 @@ export async function renewPass(h: ProdHost, now = h.time.ms()) {
         await queueClientMessage({ host: serviceHost(h), records }, {
           client, key: `reconnect/${platform}/${c.record.updatedAt}`,
           ...marketingClientLine("connection.lapsed",
-            { platform: NAMES[platform] }) } as never);
+            { platform: NAMES[platform] ?? platform }) } as never);
         continue;
       }
       const end = c.record.lapsesOn;

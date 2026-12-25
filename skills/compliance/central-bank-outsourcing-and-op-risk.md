@@ -138,8 +138,9 @@ At onboarding of a bank, insurer or broker client, ask in writing:
    regulator's right of visit, sub-contractor limits, breach notice,
    data return and destruction? Accept the regulator's access clause
    as written.
-4. Breach and incident routes: who at the agency calls whom within
-   what hours. A client with a 4-hour notice duty needs the agency's
+4. Breach and incident routes: who at the agency alerts whom (app and
+   e-mail) within what hours. A client with a 4-hour notice duty needs the
+   agency's
    report earlier than that; offer one hour from discovery.
 5. Change notice: a new platform, a new data flow or a change of
    subcontractor needs the client's written approval before it goes

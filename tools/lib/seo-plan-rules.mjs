@@ -1,6 +1,7 @@
 // SEO and GEO rules for a PLAN, checked before anything is made (LEDGER
 // 4tc rulings 5 and 6, 4tp): no invented fact, no price unless released,
-// no compliance claim, nothing posted off-site without approval. Pure
+// nothing posted off-site without approval; a claim word is a note for
+// the rule read of the piece, not a refusal here (5br). Pure
 // code, no model. The pre-make gate (tools/lib/pre-make.mjs, W-T) calls
 // `seoPlanFaults(plan)`. Proposed plan fields, to be agreed with the
 // lead:
@@ -8,8 +9,6 @@
 //     prices: [{ amount, currency, releasedBy }],
 //     offSite: [{ action, approvedBy }] }
 // `source` is one of SOURCES; `releasedBy` is 'client' or 'owner'.
-import { CLAIM } from './seo-geo-g-extra.mjs';
-
 export const SOURCES = ['client-file', 'order', 'intake', 'measured',
   'owner-release'];
 const RELEASERS = ['client', 'owner'];
@@ -31,9 +30,6 @@ export function seoPlanFaults(plan) {
       if (x.currency && x.currency !== 'AED') out.push(`${at}: price in `
         + `${x.currency}, UAE only: AED (4fq)`);
     }
-    const m = CLAIM.exec(String(p.text ?? ''));
-    if (m) out.push(`${at}: a compliance, certification or guarantee `
-      + `claim "${m[0]}" (ruling 5)`);
     for (const o of list(p.offSite)) {
       if (!o.approvedBy) out.push(`${at}: off-site action "${o.action}" `
         + 'has no approval from the client in the app (ruling 4)');

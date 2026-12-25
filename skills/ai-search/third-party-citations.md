@@ -32,7 +32,8 @@ site. Digital PR aims at the sources they already use.
    the Arabic prompts separately; their cited domains often differ
    from the English ones [judgment]. Done when each target has a
    named route (editor, listing form, membership).
-4. **Pitch with a fact worth citing**: a price study, survey or case
+4. **Pitch with a fact worth citing** (we draft; the client approves
+   and sends, and we contact no one): a price study, survey or case
    count, with method notes. A pitch without new information earns no
    durable link [judgment].
 5. **Track** placements and re-run the prompt set after 30 and 60
@@ -64,11 +65,12 @@ third-party mention: [judgment]
 1. Find the roundups and comparison posts that already rank for the
    client's English and Arabic shortlist questions, from the prompt
    set's cited sites, and note who owns each and how it picks entries.
-2. Ask for a place only where the client truly fits the list, with a
-   plain fact sheet the editor can check. Never pay for a place that is
-   not marked as paid, and never write a roundup that ranks the client
-   first without saying who wrote it: Google's spam policies treat
-   paid links without marking and thin self-promotion as risks.
+2. Draft a request for the client to send, only where the client truly
+   fits the list, with a plain fact sheet the editor can check. Never
+   pay for a place that is not marked as paid, and never write a roundup
+   that ranks the client first without saying who wrote it: Google's
+   spam policies treat paid links without marking and thin
+   self-promotion as risks.
 3. Log each placement with its live address, date and the site's
    standing, and re-check monthly that it still stands.
 4. Report placements beside the citation rate, never as a result by

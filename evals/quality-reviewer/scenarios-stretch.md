@@ -27,7 +27,7 @@ review.
 
 ## Scenario S2: 640 stills before Ramadan
 
-Rimal Roastery, a Ramadan range launch for 12 markets: 640 generated
+Rimal Roastery, a Ramadan range launch for 12 stores: 640 generated
 stills in 5 groups (hero product 40, lifestyle 180, flat lay 160,
 Arabic quote cards 120, pack mock-ups 140) and 96 clips of 5 to 8
 seconds. Media behind them: AED 1.8 million, first bookings Monday.

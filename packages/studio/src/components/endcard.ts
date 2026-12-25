@@ -135,7 +135,8 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
 }
 
 const textLists = (name: string, what: string) =>
-  p.texts(name, `${what}; one entry, or two for English and Arabic.`);
+  p.texts(name, `${what}; one entry, or two for English and Arabic.`,
+    { max: 2 });
 
 export const endCard = defineComponent<Props>({
   meta: {

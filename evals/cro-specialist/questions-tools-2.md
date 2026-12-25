@@ -110,7 +110,7 @@ File: playbooks/test-platform-statistics.md 2
 ### Q31
 Who is shown a Clarity Copilot summary as final?
 
-Expected: No one. It is a lead for a person to check against recordings.
+Expected: No one. It is a lead to check against a second source.
 
 File: playbooks/clarity-settings.md 7
 

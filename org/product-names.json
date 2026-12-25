@@ -6,7 +6,7 @@
  "products": [
   "Insurance Brokers",
   "Marketing",
-  "Projects Management",
+  "Projects",
   "Legal",
   "F&B",
   "Event Management",
@@ -16,8 +16,9 @@
  "arabicForms": [
   "وسطاء التأمين",
   "التسويق",
-  "إدارة المشاريع",
-  "القانونية",
+  "المشاريع",
+  "القانون",
+  "الأغذية والمشروبات",
   "إدارة الفعاليات",
   "إدارة المرافق",
   "المصانع"
@@ -25,12 +26,14 @@
  "arabicNames": {
   "وسطاء التأمين": "Insurance Brokers",
   "التسويق": "Marketing",
-  "إدارة المشاريع": "Projects Management",
-  "القانونية": "Legal",
+  "المشاريع": "Projects",
+  "القانون": "Legal",
+  "الأغذية والمشروبات": "F&B",
   "إدارة الفعاليات": "Event Management",
   "إدارة المرافق": "Facilities Management",
   "المصانع": "Factories"
  },
+ "forArabicGate": ["القانون"],
  "scan": [
   "apps/web/src/messages/*.json",
   "org/client-*/*.json",

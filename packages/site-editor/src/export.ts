@@ -25,7 +25,7 @@ function options(schema: MarketingEditorSchema,
   const o: MarketingExportOptions = { budget: v["budget"] === true };
   if (typeof v["scrollRate"] === "number") o.scrollRate = v["scrollRate"];
   if (typeof v["maxDpr"] === "number") o.maxDpr = v["maxDpr"];
-  if (schema.atlas && v["atlas"] === true) o.atlas = schema.atlas;
+  if (schema.atlas) o.atlas = schema.atlas;
   return o;
 }
 
@@ -34,13 +34,11 @@ function sectionSpec(schema: MarketingEditorSchema,
   const base = MARKETING_DEMOS.find((d) => d.name === schema.name);
   if (!base) throw new Error(`no section for ${schema.name}`);
   const { env: _env, atlas: _atlas, ...rest } = base;
-  const keep = v["atlas"] === true;
   return { ...rest, hexes: marketingEditorHexes(schema, v),
     dark: v["dark"] === true,
     layout: v["layout"] as MarketingDemoSpec["layout"],
     title: esc(String(v["title"])), lead: esc(String(v["lead"])),
-    ...(keep && base.env ? { env: base.env } : {}),
-    ...(keep && base.atlas ? { atlas: true } : {}) };
+    ...(base.atlas ? { atlas: true } : {}) };
 }
 
 /** The page for a section's live preview and export. */

@@ -1,5 +1,10 @@
 # S4 scout SE: film at a studio trailer's level (rankings, gap, limits)
 
+Since ruled (history below, not an order): films use Muse Video 2 or
+Happy Wan only, with no generation upscaler and nothing past 1080p;
+pictures are Nano Banana 3, Flux 3.1 and Muse Image 2 via fal; no
+generated music in client pieces yet; no native reader checks Arabic.
+
 Read on 2026-12-06 from public pages; every address is given. Prices
 are US dollars, list prices that day, unless another currency is
 named. "Not found" means the page did not say or could not be read;

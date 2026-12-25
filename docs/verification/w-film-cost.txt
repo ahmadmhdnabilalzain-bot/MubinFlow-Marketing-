@@ -1,0 +1,10 @@
+Whole-film cost (claude/w-film-cost), 24 December 2026. Nothing paid sent.
+
+node tools/craft-dry-run.mjs, price-check lines (USD millionths):
+shots: 5, 15 s, price check 10490000 USD millionths (whole film)
+shots: 3, 12 s, price check 9530000 USD millionths (whole film)
+
+node --test tools/social-genfilm-cost.test.mjs: 4 pass. The 30 s list of
+12 parts, blocking on shots 2-5: USD 12.94. A resumed run adds no line.
+Film, review, motion, door and spend tests: 341 pass, 8 fail, the same 8
+as without the change. worker-service film-rehearsal: 11 pass.

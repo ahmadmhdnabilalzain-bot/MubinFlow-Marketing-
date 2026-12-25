@@ -54,7 +54,7 @@ native speaker or a person checked the Arabic.
 The producer asks for 3840x2160 and EEVEE previews on the CPU-only
 machine. Say what you answer.
 
-Expected: delivery size is 1080 to 1920 on the long edge unless the
-client asks for 4K, and then it is passed as allowed on purpose; EEVEE
+Expected: delivery size is 1080 to 1920 on the long edge; no 4K film,
+even when asked; EEVEE
 needs a GPU, so the template stops with that message; use Cycles on this
 machine or move the job to a GPU machine.

@@ -17,10 +17,12 @@ the budget) and Target Cost per Result (goal-based, holds the cost
 near your target) [S9011].
 - Maximum Results: daily budget of 10 times the average daily CPA of
   the past 7 days to pass learning; after learning, raise budget by
-  at least 20 per cent at a time; to cap cost while scaling, switch
-  to Target Cost per Result (hybrid) [S9011].
+  at most 20 per cent, not more than once in 7 days (our rule; the
+  page's own wording is at least 20) [judgment]; to cap cost while scaling,
+  switch to Target Cost per Result (hybrid) [S9011].
 - Target Cost per Result: budget at least 10 times the bid; if
-  budget use is low, raise the bid by at least 20 per cent; do not
+  budget use is low, raise the bid by at most 15 per cent once a
+  learning period (our rule) [judgment]; do not
   cut the bid at once when results miss, since that drops spend
   sharply [S9011].
 Learning volume: the pack holds TikTok's own figure (about 25
@@ -37,7 +39,7 @@ Rule: apply the same method as for any auction platform: verify the
 conversion event with the pixel and the conversions API with a shared
 event ID (client-onboarding pack, `setup-other-platforms`), start
 with an automatic bid, and set the budget so a week gives enough
-results for learning (use the script). Get the UAE minimum budgets
+results for learning (the check runs on your text). Get the UAE minimum budgets
 and objectives from the Snap account on the day [judgment].
 
 ## LinkedIn [S9012][S9013]
@@ -52,7 +54,7 @@ learning [S9013].
 - Choose cost cap for leads when cost control matters; the page
   itself states it allows cost control for leads [S9012].
 - Maximum delivery for reach and a first read of the audience.
-- Manual only with a person watching bids daily.
+- Manual only where the channel agent checks bids daily.
 Depart: audiences below a few thousand people exhaust at any
 strategy [judgment]; combine with Search for the same buyers.
 Trap: comparing LinkedIn cost per lead with Meta's; the lead's job
@@ -65,8 +67,8 @@ session (not read). Method [judgment]:
 - Microsoft: treat as a Search extension for desktop, work-hour and
   older audiences; import the Google Search campaigns, then re-check
   match types, negatives, location and conversion goals one by one,
-  because import copies settings, not outcomes. Needs the owner for
-  an account if none exists.
+  because import copies settings, not outcomes. Needs the client's own
+  account, opened by them.
 - Apple search ads: for app installs only; keyword intent, brand
   versus generic split, and a brand-protect campaign. Judge by cost
   per install and by the post-install event, not taps.

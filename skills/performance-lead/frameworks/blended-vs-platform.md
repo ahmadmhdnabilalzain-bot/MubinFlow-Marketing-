@@ -14,8 +14,9 @@ Each platform counts the conversions it can attribute to itself. The
 sum of platform claims therefore exceeds real orders.
 
 - **Overlapping credit.** A buyer who saw a Meta ad, clicked a Google
-  ad and then bought is claimed by both. Meta's default counts a
-  click within 7 days or a view within 1 day [S13]; Google's default
+  ad and then bought is claimed by both. Meta offers a
+  7-day click and a 1-day view window [S13]: read what the ad set has,
+  do not assume; Google's default
   attribution model is data-driven across its own touchpoints [S7].
 - **View-through credit.** A view-through claim counts people who did
   not click. A click-only window is more conservative than the default

@@ -1,9 +1,11 @@
 # Discovery workshop method: agenda, exercises and outputs
 
+Advice only: not a service we sell. We hold no meetings or calls.
+
 Use when one interview is not enough: several decision makers, a
-brand with no agreed story, or goals that disagree. Run by the agent
-as a facilitated session with the client's team (online or in the
-room). The playbook is
+brand with no agreed story, or goals that disagree. Run by the client
+with its own team (online or in the room); the agent only advises.
+The playbook is
 [discovery workshop](discovery-workshop.md).
 
 Decision rule: a workshop earns its time only if it ends with a

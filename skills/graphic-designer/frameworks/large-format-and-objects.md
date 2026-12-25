@@ -7,7 +7,8 @@ Verified: 2026-12-11
 One artwork that must live at very different sizes and on things, not
 only paper: a roadside bulletin, a facade, a vehicle, an aircraft tail,
 a uniform, a boarding pass. Print numbers for paper are in `print.md`;
-outdoor media and permits are in the out-of-home pack.
+outdoor media and permits are in the out-of-home pack. Outdoor adverts
+are advice only (4vi); an outdoor size is drawn inside an identity order.
 
 ## The method: size by sight, then check by sum
 
@@ -17,7 +18,9 @@ outdoor media and permits are in the out-of-home pack.
    seven words or fewer [S110].
 2. Letter height from distance. Sign-industry rule of thumb: 1 inch of
    letter height per 30 feet of legibility distance [S114]. In metric,
-   25.4 mm per 9.144 m is 2.78 mm of cap height per metre.
+   25.4 mm per 9.144 m is 2.78 mm of cap height per metre. This
+   is for billboards (about 3 mm); shop, site and vehicle signs take
+   25 mm per 3 m.
    - 150 m: 150 x 2.78 = 417 mm.
    - 180 m: 180 x 2.78 = 500 mm, so capitals of about 50 cm.
    - Arabic has finer joins and dots: add 20 per cent, so 600 mm
@@ -132,8 +135,8 @@ asked, registration and flag zones left empty and labelled.
 - Roadside bulletin or facade: size by distance and speed, seven
   words, floor figure then the media owner's table. Misfit: a
   pedestrian shelter read at 2 m, which allows more words.
-- Pedestrian poster or shelter: size from 2 to 3 m and allow 15 to 25
-  words [judgment]. Misfit: a driver's view.
+- Pedestrian poster or shelter: size from 2 to 3 m; the headline stays
+  at 7 words at most. Misfit: a driver's view.
 - Painted object: vector at scale, spot list, signed drawdown. Misfit:
   a printed wrap, which is a film job (see sign arithmetic in the
   business-kit pack and "One brand colour for vinyl" in print basics).

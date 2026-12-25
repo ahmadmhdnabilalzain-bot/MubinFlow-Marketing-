@@ -31,14 +31,14 @@
   the client.
 
 ## Platform choice
-- LinkedIn: role social; 58%; AED 7,000 a month; roles and company
+- LinkedIn: role social; 57%; AED 6,800 a month; roles and company
   size are targetable.
 - Google Search: role search; 33%; AED 4,000 a month; intent terms
   (corporate tax, VAT registration).
 - Left out: Meta, TikTok and display (no role targeting at this budget).
 
 ## Options rejected
-- Meta: why not: no role or company-size targeting at AED 11,000 a
+- Meta: why not: no role or company-size targeting at AED 10,800 a
   month, so most spend would reach people outside the buyer group
   [judgment]; reverse when a customer list of 1,000 matched contacts
   exists for lookalikes; review 2027-03-31.
@@ -51,7 +51,7 @@
 
 ## Structure
 - `thw_uae_lgn_li_ct-filing_202701`: leads; maximum delivery, cost cap
-  after 30 leads [S61]; English; UAE; AED 230 a day; 6 qualified
+  after 30 leads [S61]; English; UAE; AED 224 a day; 6 qualified
   leads a month; learning volume: far below it; accepted.
 - `thw_uae_lgn_goog_vat-ct_always`: leads; Maximise conversions;
   English; UAE; AED 130 a day; 4 qualified leads a month;
@@ -86,7 +86,7 @@
 - Monthly AED 12,000; weekly AED 2,770; daily AED 395.
 - Seasonal shape: filing deadlines raise demand; Ramadan about
   2027-02-08 to 2027-03-09 (estimate) slows B2B.
-- Test reserve: 8%; AED 1,000 a month.
+- Test reserve: 10%; AED 1,200 a month.
 
 ## Forecast
 - Low: spend AED 12,000; clicks 280; results 6 qualified leads; AED
@@ -128,7 +128,7 @@
   a day.
 - Largest single change: budget 20% and bid 15%, once per learning
   period each; no raise before 30 leads and a CRM check.
-- Above them the performance lead signs off and a person releases;
+- Above them the performance lead signs off and the client releases;
   stop and report if more than 40% of 50 leads are junk [judgment].
 
 ## Test plan

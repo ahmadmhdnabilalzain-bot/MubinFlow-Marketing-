@@ -18,7 +18,9 @@ const LIST = `${DIR}/assets.json`;
 test('every screen is labelled as fictional demo data', () => {
   for (const r of read(`${DIR}/screens.json`)) {
     assert.equal(r.label, 'Example: demo with fictional data', r.id);
-    assert.equal(r.file, `${r.id}.png`);
+    // a tall page is filed as webp; the name is still the id
+    assert.ok([`${r.id}.png`, `${r.id}.webp`].includes(r.file), r.id);
+    assert.ok(fs.existsSync(`${DIR}/${r.file}`), r.file);
   }
 });
 

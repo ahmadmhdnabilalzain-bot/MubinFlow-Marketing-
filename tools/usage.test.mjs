@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // The usage gateway (LEDGER 4la): refusals, records, the cap.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -19,7 +19,7 @@ const call = (body = { contents: [{ parts: [{ text: "hello" }] }],
   generationConfig: { maxOutputTokens: 2000 } }) =>
   gatedFetch(URL_G, { method: "POST", body: JSON.stringify(body) });
 const as = (fn, over = {}) => withUsage({ job: "INT-test", step: "review",
-  role: "ai-visibility", root, ...over }, fn);
+  role: "marketing-analyst", use: "engine-measure", root, ...over }, fn);
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "usage-"));

@@ -24,7 +24,7 @@ When you need X, read from the line of Y:
 
 Rule: CRF unless something states a number. If a platform states a
 ceiling, capped CRF. If a file size is contractual (a TV spot upload
-with a size cap, an email limit), two-pass.
+with a size cap, an upload limit), two-pass.
 
 Default: CRF 20, preset medium (encoding-h264.md).
 

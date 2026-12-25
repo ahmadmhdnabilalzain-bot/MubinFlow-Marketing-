@@ -34,9 +34,10 @@ where ads may run.
 
 ## Fatigue signals
 
-1. Cost per result rises 30% or more over two weeks with no auction
-   change [judgment].
-2. Click rate falls while frequency rises.
+1. Fatigued: cost per result gets worse while frequency rises over 7
+   days.
+2. A frequency level or a falling click rate alone is a warning to
+   look, not proof.
 3. Meta shows "Creative limited" (cost per result above past ads but
    under twice as high) or "Creative fatigue" (twice or more)
    [S6].

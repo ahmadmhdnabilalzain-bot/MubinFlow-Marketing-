@@ -6,7 +6,9 @@ connected TV,
 radio, streaming audio or screens to a performance plan. Specs and
 UAE buying routes sit in `platform-specs` and `uae-media-buying`
 (named in plain text, not linked); this file is the planning method.
-Numbers from Google's pages carry their source id; the agency's own
+Screens and
+outdoor are advice only (4vi). Numbers from Google's pages carry their
+source id; the agency's own
 rules are tagged [judgment]. Meta and CTV vendor pages were not read.
 
 ## Reach and frequency, planned not hoped

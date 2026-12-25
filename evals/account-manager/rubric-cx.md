@@ -5,12 +5,12 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 ## Scenario C1
 - 0: picks A.
 - 1: picks B with no reason.
-- 2: picks B because a call alone changes nothing and one place keeps
+- 2: picks B because a voice note alone changes nothing and one place keeps
   one truth.
 - 3: also says to record the replaced phrase with its date, to
   announce an off-limits style change at once, to check live copy for
   the old phrase, and that the written confirmation to the client is
-  the trigger, not the call.
+  the trigger, not the voice note.
 
 ## Scenario C2
 - 0: picks A.

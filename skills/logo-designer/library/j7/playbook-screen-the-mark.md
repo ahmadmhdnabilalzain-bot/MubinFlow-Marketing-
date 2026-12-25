@@ -27,7 +27,8 @@ AI-tool record, the classes that fit the business.
    and an action.
 5. Run the seven lenses ([cultural review](cultural-review.md)) with the
    four-version sheet. Done when each lens has a verdict.
-6. Write the AI record, or "no generative tool used" ([AI marks](ai-marks.md)).
+6. Write the AI record (the symbol's picture model and written idea),
+   or "no generative tool used" for letters only ([AI marks](ai-marks.md)).
 7. Assemble the sheet; write the closing line of the hand-over note
    as the pack already prescribes
    ([hand-over](../../frameworks/trade-mark-hand-over.md)).
@@ -54,7 +55,8 @@ sold [judgment]. The word "gold" is descriptive for a sweet: the lens
 note says the name is weak on distinctiveness and the device should do
 the work. Lens 3 found no cross or crescent; lens 4 does not apply (no
 calligraphy). The mark uses brown and cream with no flag arrangement.
-No generative tool was used. Outcome: pass, with a note to the client's
+The AI record names the symbol's picture model and written idea.
+Outcome: pass, with a note to the client's
 agent on the three variants and the descriptive word.
 
 ## Choosing

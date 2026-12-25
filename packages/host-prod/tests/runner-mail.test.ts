@@ -1,3 +1,4 @@
+import os from "node:os";
 import { describe, expect, it } from "vitest";
 import {
   drainOutbox, hashOf, httpsMailTransport, mailTransportOf,
@@ -109,6 +110,19 @@ describe("the mail sender drains the outbox", () => {
     await wiringOf(w.a, {});
     expect(JSON.stringify(w.a.report())).toContain("MARKETING_ORDERS_DIR "
       + "is not set");
+  });
+
+  it("says at start whether made 3D can be rendered here", async () => {
+    const dir = os.tmpdir();
+    const env = { MARKETING_ORDERS_DIR: dir, MF_JOBS_ROOT: dir,
+      MARKETING_MOTION_MAKER: "on" };
+    for (const [found, note] of [
+      [undefined, "made 3D is not offered: no Blender was found"],
+      ["/stand-in/python", "made 3D can be rendered here"]] as const) {
+      const w = await world();
+      await wiringOf(w.a, env, { website: { findBpy: () => found } });
+      expect(JSON.stringify(w.a.report())).toContain(note);
+    }
   });
 
   it("holds all but a live site in the quiet hours", async () => {

@@ -31,6 +31,9 @@ const GUARD = (service: MarketingIntakeService) => ({
   benchmarks: [{ url: "https://example.com/", like: "calm" }],
   assets: { copy: true, photos: false, logo: false },
   deliverables: [`Your ${service}, as agreed`] });
+const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
+  why: "the page says it", without: "it is guessed", must: true,
+  way: "known" as const, status: "met" as const }];
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   return [...f.required, ...f.optional].map((field) => ({ field,
@@ -44,7 +47,7 @@ const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   agent: (async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
-      ready: true, floor: floorOf(service),
+      ready: true, floor: floorOf(service), needs: NEEDS,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" }, ...GUARD(service) }) as
     MarketingIntakeAgent };

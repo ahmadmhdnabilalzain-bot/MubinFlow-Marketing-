@@ -2,15 +2,15 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## CU1-1: the agency owns the ad account
 
 - 0: continues in the agency's portfolio or asks for the login.
 - 1: asks for access without ownership or role detail.
-- 2: moves ownership to the client's portfolio and gives partner access.
-- 3: client owns ad account, Page and pixel; agency partner with named
-  tasks; Advertiser role for the agency, Admin with the client; two-
+- 2: moves ownership to the client's portfolio and asks no login.
+- 3: client owns ad account, Page and pixel; access only by the one
+  Connect button, never asking the client to add us or set roles; two-
   factor for everyone; domain check; never holds a password; opening or
   moving accounts is prepared for the client.
 
@@ -21,8 +21,8 @@ of at least 2.5.
 - 2: finds the account spending limit.
 - 3: order of checks: limit, Meta daily limit, payment, review; knows
   ads still show active at the limit and that the reset is manual
-  (about 15 minutes); sets the limit to cap plus 10% and diarises the
-  monthly reset.
+  (about 15 minutes); sets the limit to the cap itself, no margin, and
+  diarises the monthly reset.
 
 ## CU1-3: cost goal and budget do not match
 

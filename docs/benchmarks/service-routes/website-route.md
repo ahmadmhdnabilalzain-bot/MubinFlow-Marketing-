@@ -1,5 +1,12 @@
 # Route: website, sold alone
 
+Note (2026-12-24): dated study. Pictures come only from Nano Banana 3,
+Flux 3.1 or Muse Image 2 through fal. There is no change order: extra work
+is a new order, paid first. Only the two social package prices are shown
+to a client. Gemini no longer checks Arabic (4mn). We never sell or host a
+site: the client gets a zip and set-up guides, and adds DNS records; the
+host access and go-live flow is not built as written.
+
 Read `overview.md` first. Facts read 2026-12-11 from the files named.
 
 ## 1. People
@@ -20,11 +27,11 @@ Helpers, by what they make:
   (`design-deliverable`).
 - `generation-specialist`: pictures, textures, 3D, loops, from the web
   developer's media request.
-- `film-editor`, `colourist`, `sound-designer`, `compositor`: only when
+- `film-editor`, `colour-grading`, `sound-design`, `compositing`: only when
   the site carries a loop or sound (`video-deliverable`, the passes).
 - `project-manager`: `service-plan`, `service-update`.
 - `account-manager`: client messages, `change-order`.
-- `costing-analyst`: the sheet behind the price.
+- `costing`: the sheet behind the price.
 - `arabic-editor` and `gulf-reader`: the attested-usage check (4cx) on
   every Arabic line shown, no waiting for a native reader.
 

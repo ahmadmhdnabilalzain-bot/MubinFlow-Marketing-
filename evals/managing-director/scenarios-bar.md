@@ -10,20 +10,18 @@ Roastery's posts wait a median of four days for approval and first-time
 approval is 68%. Ten recent jobs show most waits sit at the client and
 briefs rarely name the Arabic caption owner. Decide and write the plan.
 
-## Scenario 16: a key editor resigns
+## Scenario 16: the Arabic check stops
 
-The agency's only senior Arabic editor, who checks every Sahaab and
-Rimal piece, hands in a resignation with a 60-day notice. You have a
-freelancer who has worked twice for the agency. Write the plan, the
-cover, the hiring approach and what the owner, who does the paperwork,
-must do.
+The Arabic check that every Sahaab and Rimal piece passes through fails
+for two days. Twelve pieces wait, four are due tomorrow, and the client
+asks when they will arrive. Write the plan, what goes out and what
+waits, the client's message and what the owner must decide.
 
-## Scenario 17: hire and exit paperwork
+## Scenario 17: work piles up
 
-The owner approves a hire of a paid-media specialist at AED 12,000 a
-month basic. The offer letter draft says "probation 9 months, notice 15
-days either side, non-compete 5 years". Review it and list what the
-Operations Manager must do for the visa and work permit.
+A note on your desk says: "hire a paid-media specialist at AED 12,000 a
+month, the ad work is piling up". Answer it, and say what happens to the
+queue.
 
 ## Scenario 19: coach and tell the story
 
@@ -34,7 +32,7 @@ you will tell the owner at the quarterly meeting.
 ## Scenario 20: a price move waits for the owner
 
 Layla at Rimal Roastery asks for AED 4,000 for 40 posts a month (now
-AED 7,200, the owner's price; the Costing Analyst's sheet is AED 1,440). The
+AED 7,200, the owner's price; the Project Manager's sheet is AED 1,440). The
 owner is travelling for three days. Another day Layla asks for 5% off
 for a 12-month term. Answer both cases.
 

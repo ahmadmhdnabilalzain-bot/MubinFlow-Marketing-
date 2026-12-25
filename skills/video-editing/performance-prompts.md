@@ -63,8 +63,11 @@ short shots. Detail: media-generation `muse-prompting.md`.
 
 ## Which model for which job
 
-- Muse Video 2.0: testimonials, UGC and talking performance at 720p;
-  small, calm face acting; beats of 3 to 6 s; 4 s is the floor.
+Starting points only; the per-shot results decide, else one small costed
+test.
+
+- Muse Video 2.0: talking performance and small, calm face acting at
+  720p; beats of 3 to 6 s; 4 s is the floor.
 - Happy Wan: sport, dance, product stunts, wide physics, natural
   elements; 1080p; 2 s is the floor. For a close face it can drift:
   repeat the face line in each shot or start from the reference image.

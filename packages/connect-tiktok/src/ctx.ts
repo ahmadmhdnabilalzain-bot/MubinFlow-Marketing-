@@ -53,6 +53,7 @@ export type TikTokOptions = {
 /** What a checker is asked, and answers. `profile` is the delivery
  * profile's id for the file. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "tiktok"; kind: string; profile: string;
   file: string; bytes?: Uint8Array;
   /** A film is checked where it lies on disk, never held whole. */

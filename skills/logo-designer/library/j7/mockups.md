@@ -25,18 +25,15 @@ follows rules that stop it from flattering the mark.
 
 ## How to make one without a paid set
 
-Starting point: build the scene from parts you may use.
-- A flat plate, a box or a cup modelled in Blender, rendered
-  with the mark as a texture. Free, and the licence of the model is yours
-  to read.
+Starting point: the scene is a picture or a model that already exists.
 - A photograph you took or that the client holds, with the mark placed
   by perspective warp in Inkscape or GIMP (both free).
-- A free mock-up set from a site: read its licence before use; many
-  forbid use in client work or require a link back, and the licence
-  can change after download. Keep the licence page with the file
-  [judgment]. Run here: the licence page of one free mock-up site was
-  fetched and returned a not-found page, so no licence could be
-  confirmed; the set was not used.
+- A generated picture of the surface, asked from the picture seat,
+  with the mark set in afterwards.
+- A supplied 3D model with a record, rendered with the mark as its
+  texture through `media_render` route `shot`.
+- No downloaded mock-up set: a ready-made scene is a stock picture and
+  a template (4sg); make the surface with one of the routes above.
 Depart to a paid set (needs the owner) only when a scene the client
 must see cannot be built any other way.
 Trap: a mock-up with photographs of real brands or real people puts
@@ -58,12 +55,12 @@ brightness and view at a distance, or a sign at dusk.
   deciding a sign or a pack, since it hides scale.
 - Photographic scene (a real shopfront photo): fits a client who cannot
   imagine the sign; fails if the photo has other marks in it.
-- 3D render: fits a pack, a bottle, a cup; costs a day to set up and
-  fails a one-hour turnaround.
+- 3D render of a supplied model: fits a pack, a bottle, a cup; needs
+  the model, and fails when none is supplied.
 - A real printed sample: fits the final mark before a big run; fails a
   first round, because it spends money and time on a mark that may
   change.
 Why not the nearest alternative (4gx): the paid set; it looks more
 finished and teaches the client to judge polish, not the mark.
 Run here: the three scene types were not rendered here; the licence
-fetch above was. The Blender route is in the blender pack.
+fetch above was.

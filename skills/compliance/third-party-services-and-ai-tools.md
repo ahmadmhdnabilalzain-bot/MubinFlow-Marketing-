@@ -51,7 +51,7 @@ Four classes. Decide the class of each file or prompt first.
   health records, anything about a child, a ruler or a national symbol
   for generation (see [AI-generated content](ai-generated-content.md)),
   and content the client has told you is under legal hold. Stop and ask
-  a person.
+  the client.
 
 Rule: when unsure between two classes, take the higher one. [judgment]
 
@@ -170,8 +170,8 @@ Approval: who, when, proof ref
 ```
 
 No record, no upload. Approval from the data owner does not replace
-the people's own consent where the law or the contract needs it, and a
-client member cannot approve for a client owner's data. The client
+the people's own consent where the law or the contract needs it, and no
+agent can approve in the data owner's place. The client
 releases anything public made with the data (release level, LEDGER 4a).
 
 ## 7. Failure modes

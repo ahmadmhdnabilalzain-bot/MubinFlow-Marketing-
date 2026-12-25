@@ -136,6 +136,8 @@ the idea is taken. Speed, Phone and Arabic lines are advice.
 - Use for: before and after, product colour change
 
 ### Observer-driven layout step (github.com/codrops/ContentLayoutTransition)
+- Studied only: it captures the scroll to play a step. Start the same
+  move from a press or from native scroll position.
 - Source: https://github.com/codrops/ContentLayoutTransition, licence
   MIT (adapt with credit; needs GSAP Observer and Flip, so rebuild)
 - Sector: studio

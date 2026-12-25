@@ -1,7 +1,7 @@
 # Example: Rawda Bakery, which rung (fictional)
 
 Verified: 2026-12-14. Rawda Bakery is a fictional home bakery in
-Sharjah with a media budget of AED 3,000 a month. It takes about 45
+Sharjah with a media budget of AED 3,000 a month. It takes about 44
 orders a week and wants "ads like the big bakeries" and a creator
 campaign.
 

@@ -35,7 +35,7 @@ annotate in HTML. Never shrink a 1440 px screen into a 343 px column.
 ```css
 .big { width: min(100% - 24px, 1392px); margin-inline: auto; }
 ```
-Break out of the 1224 container to 1392: scale rises from 0.85 to 0.97.
+Break out of the 1200 container to 1392: scale rises from 0.83 to 0.97.
 On phone `<picture>` swaps to a mobile-shaped screen (art direction).
 
 ## Crop

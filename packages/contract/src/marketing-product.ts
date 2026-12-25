@@ -84,9 +84,7 @@ export const MARKETING_SERVICES = [
       "content-calendar",
       "video-brief",
       "trend-watch",
-      "community-rules",
       "publishing-log",
-      "engagement-log",
       "social-report",
     ],
   },
@@ -99,6 +97,8 @@ export const MARKETING_SERVICES = [
       "paid-media-plan",
       "campaign-build",
       "paid-report",
+      "community-rules",
+      "engagement-log",
     ],
   },
   {
@@ -147,12 +147,7 @@ export const MARKETING_SERVICES = [
     id: "email-and-messaging",
     name: "Email and messaging",
     available: false,
-    artifacts: [
-      "assessment-lifecycle",
-      "lifecycle-map",
-      "email-campaign",
-      "lifecycle-report",
-    ],
+    artifacts: ["assessment-lifecycle", "lifecycle-map", "lifecycle-report"],
   },
   {
     id: "conversion",
@@ -300,7 +295,7 @@ export const MARKETING_ROUTES = [
       },
       signers: { "brand-guidelines": "creative-director" },
     },
-    rounds: 1,
+    rounds: 2,
   },
   {
     id: "website",
@@ -348,7 +343,7 @@ export const MARKETING_ROUTES = [
       "video-deliverable",
     ],
     roles: { producers: { "creative-brief": "web-developer" }, signers: {} },
-    rounds: 1,
+    rounds: 2,
   },
   {
     id: "profile",
@@ -397,7 +392,7 @@ export const MARKETING_ROUTES = [
       "generation-plan",
     ],
     roles: { producers: {}, signers: {} },
-    rounds: 1,
+    rounds: 2,
   },
   {
     id: "content",
@@ -550,7 +545,6 @@ export const MARKETING_SCREENS = {
     ],
     standing: [
       "released-content-calendar",
-      "approved-message-flow",
       "reply-rules",
       "budget-and-bid-limits",
       "budget-move-limits",
@@ -590,7 +584,6 @@ export const MARKETING_SCREENS = {
     person: "named-on-grant",
     gesture: "Make a standing release no plan document creates.",
     grants: [
-      { standing: "maintenance-mandate", person: "client" },
       { standing: "test-programme", person: "client" },
       { standing: "research-pull-rules", person: "client" },
       { standing: "template-reexport-rules", person: "client" },
@@ -599,8 +592,8 @@ export const MARKETING_SCREENS = {
   },
   change: {
     person: "client",
-    verb: "approve",
-    gesture: "Approve a change to scope, price or dates.",
+    verb: "confirm",
+    gesture: "See work outside the order; add it as a new order.",
     documents: [{ artifact: "request-routing", when: "always" }],
   },
   library: {
@@ -620,11 +613,6 @@ export const MARKETING_SCREENS = {
     gesture: "Link a platform; stores the consents the platform asks.",
     stores: "platform-consents",
   },
-  "top-up": {
-    person: "client",
-    charges: "top-up",
-    gesture: "Add to the content creating budget; the card is charged.",
-  },
   switch: {
     person: "client",
     on: 1,
@@ -639,7 +627,7 @@ export const MARKETING_SCREENS = {
     after: "terms",
     starts: "after-charge",
     refund: "none",
-    gesture: "Approve plan and price; pay before work.",
+    gesture: "Pay the full price after intake, before any concept.",
     note: "No cancellation and no refund of work in progress (LEDGER 4ea).",
     documents: [{ artifact: "service-plan", when: "in-scope" }],
   },
@@ -658,7 +646,7 @@ export const MARKETING_SCREENS = {
   },
   status: {
     person: "client",
-    gesture: "Read the weekly update on a paid order.",
+    gesture: "Read the written update on a paid order.",
     shows: ["service-update"],
   },
 } as const;

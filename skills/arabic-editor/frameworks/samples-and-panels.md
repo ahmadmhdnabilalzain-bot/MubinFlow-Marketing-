@@ -2,8 +2,6 @@
 
 Verified: 2026-12-14
 
-Verified: 2026-12-13
-
 ## When to use it
 
 Use it when only part of the material was checked and someone wants a
@@ -23,7 +21,7 @@ read, is declined, never judged or averaged in
 ## Map
 
 - The rule, line 26; a partial matrix, 56; generated speech, 86;
-  a small panel, 122; two readers, 153; what to write, 211.
+  a small panel, 123; two readers, 154; what to write, 212.
 
 ## The rule
 
@@ -118,8 +116,9 @@ number lines, 22 names, 14 legal, 334 other. Listening capacity 40: 40
 of the 66 risky lines go first, chosen by price and legal before
 names; the other 26 risky lines are text-checked, "sound
 unconfirmed", and said to be unconfirmed in the report; no random
-draw is possible. The report says so, and asks for the listener's
-hours for the rest.
+draw is possible. The report says so and lists the rest as
+text-checked, sound unconfirmed. No agency step waits for a person to
+listen; the client may check names by ear if it wants to.
 
 ## A small panel: a signal, not a verdict
 

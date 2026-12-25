@@ -22,6 +22,8 @@ gate. Sources are S7800 to S7809 in the [sources](../../sources.md).
 
 ## Creator money
 
+Advice only: we sell no creator work until talent signs up (4so).
+
 - [Creator contracts](creator-contracts.md): read for clauses, usage rights
   and ad access.
 - [Rate cards](rate-cards.md): read to build or test a creator fee.
@@ -46,7 +48,7 @@ gate. Sources are S7800 to S7809 in the [sources](../../sources.md).
 ## Script and questions
 
 `scripts/creator-roi.mjs` has three commands: `roi`, `split` and
-`rate`; run `node skills/social-media-manager/scripts/creator-roi.mjs
+`rate`; apply by reading `skills/social-media-manager/scripts/creator-roi.mjs
 roi --fee 5500 --ad 3000 --views 52000 --engaged 14000 --results 9`. Its test
 sits beside it. Questions with keys are in
 `evals/social-media-manager/j2-questions.md` and `j2-questions-2.md`.

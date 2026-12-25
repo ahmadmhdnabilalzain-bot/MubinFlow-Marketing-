@@ -1,5 +1,8 @@
 # bmwmiddleeast DfryrahDTcb: Gemini answer, unedited
 
+**Do not use this answer:** data.json lists a carousel; the answer describes a
+9-second video, and which was sent is not recorded.
+
 Model gemini-4-hydrogen, low media resolution, 1 call.
 Tokens in 1287, out 1538, USD 0.0135.
 
@@ -51,7 +54,7 @@ not visible (driver is obscured behind tinted/reflective glass).
 ## product
 
 Matte dark grey BMW M5 sedan with black wheels, illuminated headlights, and
-European-style front license plates ('BMW M5' and 'M CI 798E').
+European-style front license plates ('BMW M5' and '[plate]').
 
 ## set_location
 
@@ -102,5 +105,5 @@ blue 'What email?' bubble still on screen; no explicit CTA.
 ## ai_generation_notes
 
 An AI generator would struggle to maintain exact BMW M5 grille, badge, and
-license plate ('M CI 798E') consistency across rapid cuts; requires the real
+license plate ('[plate]') consistency across rapid cuts; requires the real
 vehicle and a closed racetrack.

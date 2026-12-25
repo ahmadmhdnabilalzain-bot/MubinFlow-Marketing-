@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10
 
-Follows [positioning and catalogue](../playbooks/positioning-and-
-catalogue.md) on an illustrative twelve months. The agency's own
+Follows [positioning and catalogue](
+../playbooks/positioning-and-catalogue.md) on an illustrative twelve months.
+The agency's own
 figures below are invented for the exercise; the four clients are the
 fixture clients. Replace every figure with the scorecard's when real.
 
@@ -48,39 +49,19 @@ appointment" as the measure.
 
 ## Catalogue
 
-Three tiers: a paid diagnostic (AED 6,000 to 9,000, two weeks), a core
-package (paid media, tracking, monthly report) and a growth package
-(core plus search content, Arabic and English social, email). Projects
-only for repeatable work: tracking set-up and a landing-page sprint.
+Five services, each at the owner's price: website, logo and brand kit,
+social content (scheduling inside it), SEO and GEO, and paid
+ads with replies. Email and CRM is not sold: advice only. Social
+content is sold as the two packages (16 or 30 pieces, no VAT charged),
+one free round per piece. No diagnostic, bundle or tier. No price is set
+yet (5ca): ask the owner and state no figure.
 
-Brand identity is no standalone line (2 clients, 28%, quality not
-shown to buyers); it is sold only inside the package all in one plus
-full rework, itemised on its own fixed price. Removals: website builds
-move to a fixed-scope landing-page sprint priced from a new sheet,
-so full site builds are declined or partnered; social content is
-sold as the two fixed-price packages (16 pieces AED 5,000, 30 pieces
-AED 8,000, no VAT charged), with two rounds; other AI-assisted
-packages are costed where the approval rate supports it ([AI package
-pricing](../playbooks/ai-package-pricing.md)).
-
-Check: every item has counts, price, hours and an owner; capacity
-covers twice the core package's volume; the Account Manager explains
-each in two sentences. Twelve priced items for 14 clients is at the
-limit; cut to nine.
-
-The catalogue also lists scheduling as its own service (posting-only
-Connect, UAE peak times, The owner's fixed price) and two packages: all in one
-(SEO, website, scheduling, content, campaigns) and all in one plus full
-rework (adds logo and brand identity). Each is the sum of its services
-at their own fixed prices, no bundle discount. Campaign work (audit,
-build, launch, optimise, report) is paid ads management at AED
-3,000; ad spend is the
-client's own, never on our invoice.
+Check: every item has counts, hours and an owner; capacity covers
+twice the expected volume; the Account Manager explains each in two
+sentences.
 
 ## What the record says
 
-Your decision, recorded in four lines: the position, the removals, the
-new sheets, the cost of saying no (about AED 90,000 brand revenue and a
-loss-making build line), the date to review the loss pattern again, and
-the trigger to reverse (two paying clients asking for brand work with
-a margin above 45%).
+Your decision, recorded in four lines: the position; Email and CRM kept as
+advice only (about AED 120,000 of last year's fees); new cost sheets for
+the lines below the 45% test; the date to read the loss pattern again.

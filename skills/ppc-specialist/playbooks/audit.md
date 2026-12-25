@@ -49,7 +49,7 @@ access through the client's access checklist as read-only if needed.
 ## Quality gate
 
 An audit note with a red-amber-green table, AED figures, a 30-day
-fix list, and which fixes need a person's release.
+fix list, and which fixes need the client's approval.
 
 ## Output
 
@@ -88,7 +88,7 @@ Half a day to a day.
 - Auto-apply recommendations: account level, opt-in. Read the
   History tab and Change history; items that add broad match keywords,
   Search partners, Display expansion or bidding targets change reach
-  without a person's release, so untick them unless signed
+  without the client's approval, so untick them unless signed
   [S18804]. Settings are read once in [tools](../tools.md).
 - Search partners: included by default in a new Search campaign;
   clicks there may not be highly targeted and do not touch Quality
@@ -107,8 +107,8 @@ Half a day to a day.
 - Repair: fits sound tracking and a structure near the volume rules.
   Rebuild: fits tracking that is wrong or more than half of spend on
   irrelevant terms.
-- Auto-apply off: fits every account until a person has read the
-  queue. On for one item: fits only a low-risk item the lead signed.
+- Auto-apply off: fits every account until the queue has been
+  read. On for one item: fits only a low-risk item the lead signed.
 - Partners off: fits thin volume. Partners kept: fits an account whose
   placement report shows converting sites.
 - Outside-in audit: fits a prospect with no access. Inside audit: fits

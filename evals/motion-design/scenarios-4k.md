@@ -1,4 +1,4 @@
-# Scenarios: no 4K unless asked
+# Scenarios: no 4K film
 
 The agent has only the pack.
 

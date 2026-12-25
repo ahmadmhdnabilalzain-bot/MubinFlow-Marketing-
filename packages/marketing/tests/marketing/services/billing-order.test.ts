@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { marketingBilling } from "../../../src/marketing";
 import { rig, uid } from "./kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const HASH = "c".repeat(64);
 const scope = { markName: "Demo", languages: ["en", "ar"],
@@ -12,7 +16,7 @@ const sheet = { workMicros: 10_000_000, roundMicros: 2_000_000,
 async function setup() {
   const r = await rig();
   const billing = marketingBilling(r.ports, r.host.capabilities.billing,
-    r.settings, { serviceTerms: () => ({ version: "svc-1",
+    r.settings, { dryOrders: true, serviceTerms: () => ({ version: "svc-1",
       wordingHash: HASH }) });
   const est = (over: object = {}, session = r.owner) =>
     billing.orderEstimate({ session, client: r.client, id: uid(10),
@@ -32,7 +36,7 @@ describe("service order: estimate", () => {
       const { est } = await setup();
       const a: any = await est();
       expect(a).toMatchObject({ ok: true, already: false });
-      expect(a.order.estimate).toMatchObject({ roundsSold: 1,
+      expect(a.order.estimate).toMatchObject({ roundsSold: 2,
         price: "1500.00" });
       expect(a.order.estimate).not.toHaveProperty("roundsPrice");
       expect(a.order.state).toBe("estimated");
@@ -173,7 +177,7 @@ describe("service order: pay in full first", () => {
     async () => {
       const r = await rig();
       const b = marketingBilling(r.ports, r.host.capabilities.billing,
-        r.settings);
+        r.settings, { dryOrders: true });
       await b.orderEstimate({ session: r.owner, client: r.client,
         id: uid(10), route: "logo", inquiry: "x", scope, sheet });
       expect(await b.orderService({ session: r.owner, client: r.client,

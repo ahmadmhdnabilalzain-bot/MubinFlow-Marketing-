@@ -14,7 +14,7 @@ import { marketingOrderExport, marketingOrderNormalise,
 
 const TOKENS = ["#10151c", "#c8553d", "#f4efe6"];
 const ORDER: MarketingOrderTune = { client: "al-noor-cafe", job: "J-007",
-  preset: "orb", tokens: TOKENS };
+  preset: "beams", tokens: TOKENS };
 const BASE = "/marketing/client/tune/J-007";
 
 function folderWith(client: string, job: string, rec: unknown): string {
@@ -24,7 +24,7 @@ function folderWith(client: string, job: string, rec: unknown): string {
     typeof rec === "string" ? rec : JSON.stringify(rec));
   return dir;
 }
-const rec = { preset: "orb", tokens: TOKENS };
+const rec = { preset: "beams", tokens: TOKENS };
 const q = (o: Record<string, string>) => new URLSearchParams(o);
 
 describe("reading the order's record", () => {
@@ -47,9 +47,9 @@ describe("reading the order's record", () => {
     });
   it("refuses a record that does not hold", async () => {
     for (const bad of ["not json", { preset: "nope", tokens: TOKENS },
-      { preset: "orb", tokens: ["#10151c"] },
-      { preset: "orb", tokens: ["#10151c", "red"] },
-      { preset: "orb" }, "null"]) {
+      { preset: "beams", tokens: ["#10151c"] },
+      { preset: "beams", tokens: ["#10151c", "red"] },
+      { preset: "beams" }, "null"]) {
       const d = folderWith("al-noor-cafe", "J-007", bad);
       expect(await marketingOrderTuneRead(d, "al-noor-cafe", "J-007"))
         .toBeNull();
@@ -110,8 +110,8 @@ describe("the export is the client's own piece, never a pack", () => {
     const out = marketingOrderExport(ORDER, {});
     expect(out.pack).toBe(false);
     expect(out.own).toEqual({ client: "al-noor-cafe", job: "J-007",
-      preset: "orb" });
-    expect(out.file).toBe("al-noor-cafe-J-007-orb.html");
+      preset: "beams" });
+    expect(out.file).toBe("al-noor-cafe-J-007-beams.html");
     expect(out.html).toContain("not for resale");
     expect(out.bytes).toBe(new TextEncoder().encode(out.html).length);
   });
@@ -147,7 +147,7 @@ describe("the page and its interfaces", () => {
     const get = (o: Record<string, string>) =>
       marketingOrderServe(ORDER, q(o), BASE);
     const schema = JSON.parse(String((await get({ api: "schema" })).body));
-    expect(schema.name).toBe("orb");
+    expect(schema.name).toBe("beams");
     expect(JSON.parse(String((await get({ api: "preset" })).body))
       .fragment).toContain("void main");
     const ex = JSON.parse(String((await get({ api: "export",

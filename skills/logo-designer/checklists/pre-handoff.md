@@ -14,7 +14,7 @@ Each item passes or fails on evidence. Record the evidence beside it.
 
 - [ ] The default is written down, with the reason it was left or
       kept, taken from this client.
-- [ ] The concept list holds 8 to 12 lines; three were built.
+- [ ] The concept list holds 8 to 12 lines; five were built (4hm).
 - [ ] Each shown route states its idea in one line and names the
       studied piece it was held against.
 
@@ -48,7 +48,9 @@ Each item passes or fails on evidence. Record the evidence beside it.
 - [ ] What could not be seen or heard (a print proof, a spoken
       name) is written "not checked", not passed.
 - [ ] Every face has a licence line that allows logo use.
-- [ ] No generated picture or traced bitmap is in the mark.
+- [ ] Letters are drawn by code; a symbol came from a picture model
+      and its clean vector master was checked against the picture; no
+      raw trace or embedded bitmap is in the mark (5bd, 5be).
 - [ ] No sheet claims the mark is registrable, available or unique.
 
 ## After signing

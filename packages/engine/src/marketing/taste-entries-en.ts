@@ -1,9 +1,16 @@
 // English stock phrasing, from skills/taste/slop-english.md (read
 // 2026-12-10). Each entry says why it is a tell and what to do.
+import stock from "../../../../org/stock-words.json";
 import { tasteEn } from "./taste-entry";
 import type { MarketingTasteEntry } from "./taste-entry";
 
 const W = { weight: "weak" } as const;
+
+// The shared stock-word list; the verbs keep their own reason.
+const VERB = /^(?:elevat|unlock|leverag|empower(?!ment)|delv)/;
+const source = (w: string) => w.replace(/'/g, "(?:'|\\u2019)");
+const VERBS = stock.en.filter((w) => VERB.test(w)).map(source).join("|");
+const OTHERS = stock.en.filter((w) => !VERB.test(w)).map(source).join("|");
 
 export const MARKETING_TASTE_ENGLISH: readonly MarketingTasteEntry[] = [
   tasteEn("en-not-just",
@@ -20,16 +27,10 @@ export const MARKETING_TASTE_ENGLISH: readonly MarketingTasteEntry[] = [
     "\\b(?:here(?:'|\u2019)?s the thing|let(?:'|\u2019)?s be honest|" +
     "the truth is|let(?:'|\u2019)?s face it)\\b",
     "A run-up before the point.", "Start at the point."),
-  tasteEn("en-stock-verb",
-    "\\b(?:elevat(?:e|es|ed|ing)|unlock(?:s|ed|ing)?|" +
-    "leverag(?:e|es|ed|ing)|empower(?:s|ed|ing)?|" +
-    "delv(?:e|es|ed|ing))\\b",
+  tasteEn("en-stock-verb", `\\b(?:${VERBS})\\b`,
     "Stock vocabulary that stands for no particular thing.",
     "Name the thing it stands for."),
-  tasteEn("en-stock-adjective",
-    "\\b(?:seamless(?:ly)?|vibrant|bespoke|curated|cutting-edge|" +
-    "world-class|state-of-the-art|unparalleled|game-?chang(?:er|ing)|" +
-    "next-level|ever-evolving|rich tapestry|tapestry)\\b",
+  tasteEn("en-stock-adjective", `\\b(?:${OTHERS})\\b`,
     "Stock vocabulary; a rival could print the same word.",
     "Give the size, date, count or material instead."),
   tasteEn("en-journey",

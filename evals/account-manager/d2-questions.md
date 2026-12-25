@@ -99,6 +99,6 @@ File: library/g8/renewal.md
 How do you weight a renewal in the forecast and what lowers it?
 
 Expected: Health-based: green 80, amber 50, red 20 per cent [judgment]. No
-  meeting in 90 days makes it amber at best.
+  written contact in 90 days makes it amber at best.
 
 File: library/g8/renewal.md

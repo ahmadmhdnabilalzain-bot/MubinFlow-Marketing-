@@ -109,7 +109,8 @@ describe("published through the site deploy", () => {
     async () => {
       const { r, host } = await run(posts(), true, false);
       expect(r).toMatchObject({ ok: false, code: "rolled-back" });
-      expect(host.seen.some((q) => q.url.includes("/promote/"))).toBe(true);
+      expect(host.seen.some((q) => q.url.includes("/rollback/dpl_old")))
+        .toBe(true);
     });
   it("the built pages are what the live check reads", async () => {
     const dir = path.join(mkdtempSync(path.join(tmpdir(), "blog-")));
@@ -122,5 +123,16 @@ describe("published through the site deploy", () => {
     const built = readBuildOf({ root: dir, name: "demo-bakery" });
     expect(built.map((b) => b.path)).toContain("/blog/awqat-ramadan/");
     expect(writeBuild).toBeTypeOf("function");
+  });
+});
+
+describe("a client's blog", () => {
+  it("is never put live by us; nothing is sent to their host", async () => {
+    const host = scripted(true);
+    const { own: _ours, ...theirs } = live(plan(posts()).planHash);
+    const r = await publishBlog(options(host.http), { site: SITE,
+      posts: posts(), siteFiles: SITE_FILES, live: theirs });
+    expect(r).toMatchObject({ ok: false, code: "client-site" });
+    expect(host.seen).toHaveLength(0);
   });
 });

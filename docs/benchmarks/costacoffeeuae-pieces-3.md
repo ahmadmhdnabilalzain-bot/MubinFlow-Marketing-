@@ -28,7 +28,7 @@ https://www.instagram.com/reel/DgNUrAdTmFT/
 - Grade: Clean, natural digital grade with slightly warm indoor tones.
 - Texture: Smooth, sharp digital video with clean, modern surfaces.
 - People as AI characters: Man: beard, glasses, backwards cap, white tee, beige
-  shorts, watch, consistent lip-sync. Woman (Hind): ponytail, black jumpsuit,
+  shorts, watch, consistent lip-sync. Woman ([guest]): ponytail, black jumpsuit,
   sneakers, consistent face, body, and lip-sync. Instructor: dark hair, white
   wrap top, olive leggings.
 - Product: Close-up of two green Costa Coffee Protein Iced Matcha cans on a
@@ -38,7 +38,7 @@ https://www.instagram.com/reel/DgNUrAdTmFT/
 - Transitions: Straight cuts throughout, with one whip pan at 1:14.
 - Effects: None, aside from simple 2D animated doodles.
 - Graphics and type: White hand-drawn style text and arrows: 'COSTA FITNESS
-  CHALLENGE EPISODE 03', 'MEET HIND', location pin, fire icon, 'PROTEIN ICED
+  CHALLENGE EPISODE 03', 'MEET [GUEST]', location pin, fire icon, 'PROTEIN ICED
   MATCHA', '22G+ PROTEIN'.
 - Captions: None.
 - Music: Upbeat, cheerful pop/funky background track at low volume under
@@ -214,7 +214,8 @@ https://www.instagram.com/reel/Df7dhFPIJPf/
   tracking shot inside; 00:07-00:09 medium shot at counter; 00:09-00:10 close-up
   of barista holding drinks; 00:10-00:14 medium shot picking up drinks;
   00:14-00:16 medium tracking shot exiting; 00:16-00:22 wide two-shot seated
-  outside; 00:22-00:24 medium close-up of Dareen; 00:24-00:25 medium close-up of
+  outside; 00:22-00:24 medium close-up of [guest]; 00:24-00:25 medium close-up
+  of
   man; 00:25-00:27 wide two-shot; 00:27-00:30 close-up of Costa cans;
   00:30-00:33 wide two-shot; 00:33-00:39 medium tracking shot into padel shop;
   00:39-00:42 medium shot tossing racket; 00:42-00:52 wide two-shot on court;
@@ -230,7 +231,8 @@ https://www.instagram.com/reel/Df7dhFPIJPf/
   and court surfaces.
 - People as AI characters: Man with beard, glasses, backwards black cap, blue
   t-shirt, and white shorts must hold consistent facial features, hand gestures,
-  and lip-sync. Dareen, a woman in a white top, black skirt, and prosthetic left
+  and lip-sync. [guest], a woman in a white top, black skirt, and prosthetic
+  left
   leg, must hold consistent facial features, prosthetic leg mechanics, racket
   handling, and lip-sync.
 - Product: Close-up of barista holding Costa Protein Iced Matcha and Protein
@@ -243,7 +245,7 @@ https://www.instagram.com/reel/Df7dhFPIJPf/
 - Effects: Hand-drawn style arrows, animated stickers (phone game, grip socks,
   trampoline), and a screen recording overlay of the Costa Club app.
 - Graphics and type: White handwritten-style and bold sans-serif text (COSTA
-  FITNESS CHALLENGE EPISODE 02, MEET DAREEN, 22g+ PROTEIN, PADEL EDITION) with
+  FITNESS CHALLENGE EPISODE 02, MEET [GUEST], 22g+ PROTEIN, PADEL EDITION) with
   animated white arrows.
 - Captions: No burned-in subtitles or captions for dialogue.
 - Music: Upbeat, light electronic pop background track at a medium tempo,

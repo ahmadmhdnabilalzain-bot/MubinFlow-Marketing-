@@ -143,7 +143,8 @@ File: organic/pinterest-threads.md
 What conflict was found on X video limits?
 
 Expected: Developer docs say 20 minutes and 512 MB by default; the help page
-  said 140 seconds; use the docs and check the account.
+  said 140 seconds. The docs figure is the API; the free app cap stays
+  140 seconds; keep our films under it.
 
 File: organic/x.md
 

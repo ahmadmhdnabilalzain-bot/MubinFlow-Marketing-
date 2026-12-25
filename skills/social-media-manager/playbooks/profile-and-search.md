@@ -34,21 +34,21 @@ language, the link-in-bio destinations, tracking rules.
 8. Google Business Profile: category, hours, services, photos, posts
    cadence ([GBP playbook](platform-gbp.md)).
 9. Check Instagram Account Status for eligibility. [S60]
-10. Run the clarity test: show the profile to three people in the
-    audience for five seconds; each must say what the account is, who
-    for and what to do next. Fewer than three right: rewrite the
+10. Run the clarity test: a second agent reads the profile cold (the
+    client may also show it to three people in the audience for five
+    seconds); each reader must say what the account is, who
+    for and what to do next. Any reader wrong: rewrite the
     bio line and the first three Highlights. Add the values and
     desired-feeling word lists from the client's brand guidelines to
     the brief for the bio [judgment].
 11. Link in bio: Instagram allows up to five links on a profile; put
     the booking or WhatsApp link first. [S168]
-12. Profile to email: where the client has a useful free resource (a
-    guide, a checklist), put it behind one link, ask for the minimum
-    fields, state consent and purpose in plain words (the UAE
-    personal data law needs a lawful basis; see
-    [compliance](../../compliance/SKILL.md) and [S171]), and hand the
-    leads to the CRM and Email Specialist. Do not gate with a like
-    or follow; see [rejected tactics](../frameworks/rejected-tactics.md).
+12. Profile to email: advice only, not a service we sell; we send no
+    email campaign. If the client's own free resource collects
+    addresses, it asks the minimum fields and states consent and purpose
+    (see [compliance](../../compliance/SKILL.md) and [S171]). Never gate
+    with a like or follow; see
+    [rejected tactics](../frameworks/rejected-tactics.md).
 13. Re-audit quarterly.
 
 ## Decision points
@@ -86,8 +86,9 @@ Half a day per client, plus a quarterly check.
 
 ## Advanced method: the five-second test log
 
-Run the clarity test on three people who are in the audience, not
-colleagues. Record what each says the account is, who it is for and
+The clarity test on three people in the audience is a step the client
+may run; the agent recruits nobody. Without it, a second agent reads the
+profile cold. Record what each says the account is, who it is for and
 what to do next, in their words, in each language of the profile. The
 log is kept; rewrite until all three answer correctly. Keep their
 phrasing for the bio: it is the audience's search language.

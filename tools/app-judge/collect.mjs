@@ -2,7 +2,7 @@
 // every judgement is made outside, in checks.mjs, so it can be tested
 // without a browser. Passed to page.evaluate as a function.
 
-export function collectInPage() {
+export function collectInPage(asked) {
   const vis = (el) => {
     const r = el.getBoundingClientRect();
     const c = getComputedStyle(el);
@@ -24,9 +24,8 @@ export function collectInPage() {
     return stack.reverse();
   };
   const out = { texts: [], controls: [], images: [], fields: [] };
-  const vw = window.innerWidth;
   const root = document.documentElement;
-  out.page = { vw, scrollW: root.scrollWidth, lang: root.lang,
+  out.page = { vw: asked, scrollW: root.scrollWidth, lang: root.lang,
     dir: root.dir || getComputedStyle(root).direction,
     h1s: document.querySelectorAll('h1').length,
     main: document.querySelectorAll('main,[role=main]').length,
@@ -36,7 +35,7 @@ export function collectInPage() {
     if (!vis(el)) continue;
     const r = el.getBoundingClientRect();
     const c = getComputedStyle(el);
-    if ((r.right > vw + 1 || r.left < -1) && c.position !== 'fixed'
+    if ((r.right > asked + 1 || r.left < -1) && c.position !== 'fixed'
       && !el.closest('[class*=overflow-x],[data-scroll]')) {
       out.overflow.push({ sel: sel(el), left: Math.round(r.left),
         right: Math.round(r.right) });

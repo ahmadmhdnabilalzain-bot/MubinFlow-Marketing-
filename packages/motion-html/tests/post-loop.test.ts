@@ -136,6 +136,24 @@ describe("a rendered loop", () => {
     expect(head).toBe("gif");
   });
 
+  it("never goes under 30 frames a second, however tight the cap", () => {
+    const loose = makeGif(mp4, join(dir, "r1.gif"), { width: 540 });
+    const tight = makeGif(mp4, join(dir, "r2.gif"),
+      { width: 540, maxBytes: Math.floor(loose.bytes / 2) });
+    expect([loose.fps, tight.fps]).toEqual([30, 30]);
+    expect(() => makeGif(mp4, join(dir, "r3.gif"), { fps: 20 }))
+      .toThrow(/30 to 60/);
+  });
+
+  it("refuses a source under 30: no frame is repeated to reach it", () => {
+    const slow = join(dir, "slow.mp4");
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i",
+      "testsrc=size=320x320:rate=15:duration=1", "-pix_fmt", "yuv420p",
+      slow]);
+    expect(() => makeGif(slow, join(dir, "slow.gif")))
+      .toThrow(/15 frames a second.*never repeated/);
+  });
+
   it("narrows the GIF until it fits, and refuses when none does", () => {
     const loose = makeGif(mp4, join(dir, "a.gif"), { width: 540 });
     const tight = makeGif(mp4, join(dir, "b.gif"),

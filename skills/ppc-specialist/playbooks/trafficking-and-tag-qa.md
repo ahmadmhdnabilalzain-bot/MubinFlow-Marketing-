@@ -27,7 +27,8 @@ Signed IO, approved creative, click-through URLs, tracking plan,
    [direct buys](direct-publisher-buys.md)).
 4. Check the creative files: size, weight, formats, a visible border or
    background so the ad does not blend into the page, required URL or
-   legal text, Arabic and English versions, no placeholder text.
+   legal text, a version in each language the client chose (5bf), no
+   placeholder text.
    Video: VAST-compliant, correct duration and aspect ratio; interactive
    units use SIMID, because the older interactive standard (VPAID)
    is deprecated [S312].
@@ -38,7 +39,7 @@ Signed IO, approved creative, click-through URLs, tracking plan,
 6. Add verification: viewability and invalid-traffic measurement
    through an Open Measurement SDK compliant vendor for apps and
    video, and check the vendor tag is in the same creative
-   [S313].
+   [S313]. A paid vendor we do not have needs the owner first.
 7. Test (tag QA):
    1. Open a test page and implement the tag.
    2. Confirm the creative loads at the right size.
@@ -46,7 +47,7 @@ Signed IO, approved creative, click-through URLs, tracking plan,
    4. Click: the right landing page opens, with parameters intact
       ([UTM convention](../../measurement/SKILL.md)).
    5. Repeat on Chrome, Safari and a UAE-common Android in-app browser,
-      desktop and mobile, Arabic and English pages.
+      desktop and mobile, pages in each language of the order.
    6. For action campaigns, run a test conversion and confirm it
       records ([tracking check](tracking-check.md)).
    7. Confirm impressions, clicks and the conversion show in the
@@ -69,8 +70,9 @@ Signed IO, approved creative, click-through URLs, tracking plan,
   ask for a fix inside one business day, claim the days lost
   ([make-goods](../frameworks/make-goods.md)).
 - Tag built by a vendor and unfixable: return it for replacement.
-- Wrong message live: screenshot, call, then pause; the wrong ad in
-  front of the public is a brand risk, not a footnote.
+- Wrong message live: screenshot, pause, then tell the account lead and
+  client in writing; the wrong ad in front of the public is a brand
+  risk, not a footnote.
 - Video through a publisher: check the player supports the VAST
   version in use; CTV units may need the newer CTV additions [S312].
 

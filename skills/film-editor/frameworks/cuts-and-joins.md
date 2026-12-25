@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read to choose how one shot meets the next and to know when the join is
 wrong. Definitions of the usual cuts are in the cutting craft file of the
 [video-editing](../../video-editing/SKILL.md) pack and in film-editing
@@ -85,7 +89,7 @@ smashes are cuts plus speed, graphics or sound; say so in the
 At each join look at the last frame out and the first frame in, side
 by side (the suite's `lookAt` at the two times):
 
-- Light and colour direction the same? If not, ask the `colourist`.
+- Light and colour direction the same? If not, mend it in the grade.
 - Subject position within 10 per cent of the frame width, or a match.
 - No frame where both shots show a fault.
 - Sound continuous, or a planned break.
@@ -94,9 +98,8 @@ More than one visible effect in 10 seconds reads as noise. [judgment]
 
 ## Settings by seat (what to set, not how to click)
 
-Read in the NLE's own manual for the version in use; the vendor pages for
-these were not re-read here, so treat them as the usual defaults
-[unverified].
+These are our own working defaults [judgment]; read the NLE's manual for
+the version in use before relying on one.
 
 - A default dissolve is about one second in most editors; set it to the
   length in frames from this file at the project rate, never by eye.

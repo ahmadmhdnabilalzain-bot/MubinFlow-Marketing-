@@ -1,5 +1,9 @@
 # Worked decisions
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Ten decisions in the form a senior media director makes them: the
 situation as the agent holds it, the options, the senior choice and
 why, and what a junior would have done. All clients are fictional.
@@ -65,9 +69,10 @@ Junior: tries two wordings and spends both attempts on one cause.
 
 Situation: five shots in one scene, 15 seconds, vertical.
 Options: five clips; one multi-shot call; template slideshow.
-Senior: plan the shots on paper; one multi-shot call from one start
-image is two steps (four calls at worst) against ten steps for five
-clips. Judge it as one clip; continuity is confirmed by the viewer if
+Senior: plan the shots on paper; each shot is its own call. One
+multi-shot call (two steps, four calls at worst, against ten) only when
+the shot list plans it and kept results show the model holds the order.
+Judge a multi-shot call as one clip; continuity is confirmed by the viewer if
 sure, otherwise a measured check (video-from-image.md).
 Junior: five clips, twenty calls at worst, and a jumpy sequence.
 
@@ -87,9 +92,10 @@ Situation: the client's brand name is heard as a different word; the
 transcript, primed with the brand's terms, shows it spelt correctly.
 Options: trust the transcript; add IPA or a dictionary entry; reword.
 Senior: a primed transcript proves nothing about sound. Ask for the
-viewer's report on that name; if it says the name is wrong, or is
-unsure, the speech-to-text read-back decides. Then the one change is a
-dictionary entry or IPA for that word (voice-arabic.md).
+viewer's report on that name and the reader panel's judgement, on an
+unprimed transcript; unsure holds the piece. If the name is wrong, the
+one change is a dictionary entry or IPA for that word
+(voice-arabic.md).
 Junior: accepts because the transcript matches.
 
 ## 9. A clone without consent
@@ -97,10 +103,8 @@ Junior: accepts because the transcript matches.
 Situation: the client wants the founder's voice, from a public
 interview clip.
 Options: clone from the clip; ask the founder; use a library voice.
-Senior: do not clone. A public clip is not consent; the consent forms
-are in the video-production pack and cloning is a paid step. Use a
-library voice chosen from free previews and ask the founder for
-consent in writing.
+Senior: do not clone. No real person's voice is cloned, consent or not.
+Use a library voice.
 Junior: clones and spends an attempt.
 
 ## 10. The third attempt

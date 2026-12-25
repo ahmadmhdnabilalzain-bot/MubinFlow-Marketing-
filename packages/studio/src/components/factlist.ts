@@ -96,7 +96,7 @@ export const factList = defineComponent<Props>({
   },
   props: [
     p.texts('items', 'The facts, top to bottom, one language each '
-      + '(1 to 5).'),
+      + '(1 to 5).', { max: 5 }),
     p.num('size', 'Pixels at the Latin scale; shrunk to fit the safe '
       + 'width.', { def: 84, min: 44, max: 200 }),
     p.num('y', 'Vertical centre of the stack in the safe zone, 0 to 1.',

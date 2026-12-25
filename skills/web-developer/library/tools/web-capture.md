@@ -17,8 +17,8 @@ keeping every file as a client file; it gives no measured facts.
   brief. A host outside these is refused with how to add it. Private
   and local addresses are refused.
 - Default: desktop and phone size. `phoneOnly: true`: the phone size
-  only. `widths`: pictures at these widths of the eight (320, 375, 414,
-  768, 1024, 1280, 1440, 1920) in place of the two sizes. Not both
+  only. `widths`: pictures at these widths of the list (320, 390,
+  768, 844 sideways, 1024, 1440, 1920) in place of the two sizes. Not both
   `widths` and `phoneOnly`.
 - `video: true`: a scroll recording, off unless asked for.
 - `glance: true`: one page load, one picture and the visible text of
@@ -28,7 +28,7 @@ keeping every file as a client file; it gives no measured facts.
 ## Limits
 
 12 calls a task, a failed call counted (a glance too); 90 seconds a
-capture. Capture the widths you need, not all eight each time.
+capture. Capture the widths you need, not every one each time.
 
 ## What the answer means
 

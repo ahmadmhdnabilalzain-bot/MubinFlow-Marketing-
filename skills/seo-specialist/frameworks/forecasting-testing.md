@@ -60,9 +60,9 @@ Procedure:
 5. Record the result either way, including inconclusive.
 
 Do not test during a core update rollout; wait until it ends plus a week.
-[S32] The December 2026 core update was pre-announced on 24 November
-and not yet released on 2026-12-10, so check the dashboard first. [S123]
-See [the December note](google-updates-december-2026.md).
+[S32] A January 2027 core update is preannounced (checked 2026-12-24),
+so check the dashboard first. [S123] See [the update
+note](google-updates-december-2026.md).
 
 
 ## Settings read 2026-12-14
@@ -78,6 +78,9 @@ See [the December note](google-updates-december-2026.md).
   before trusting an interval [S14032].
 
 ## Advanced methods
+
+Agents run no code: the estimates below need output supplied to the
+task; without it, say `not measured`.
 
 1. Matched-pair split. Rank pages by pre-period clicks, pair neighbours,
    and assign one of each pair to variant at random; this balances

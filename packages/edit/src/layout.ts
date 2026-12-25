@@ -42,3 +42,18 @@ export function layout(t: Timeline): Placed[] {
 /** Frames in the whole film: the end of the last clip. */
 export const totalFrames = (t: Timeline): number =>
   Math.max(1, ...layout(t).map((p) => p.start + p.frames));
+
+/** The named stills of the film, in seconds: each held clip, and each
+ * still a clip names inside its source. The frame-rate check takes them
+ * as planned (rule 5ai). */
+export const timelineHolds = (t: Timeline):
+  { from: number; to: number; name: string }[] => layout(t).flatMap((p) => {
+  const at = p.start / t.canvas.fps;
+  if (p.clip.hold !== undefined) {
+    return [{ from: at, to: at + p.frames / t.canvas.fps,
+      name: p.clip.effect! }];
+  }
+  const on = (s: number) => at + (s - p.clip.in) * 100 / p.clip.speed;
+  return (p.clip.stills ?? []).map((x) =>
+    ({ from: on(x.from), to: on(x.to), name: x.name }));
+});

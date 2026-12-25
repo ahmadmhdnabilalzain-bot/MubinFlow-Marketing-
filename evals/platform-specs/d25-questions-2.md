@@ -20,7 +20,8 @@ File: ads/meta-ads.md
 ### Q39 (expert)
 Reels ad text and size.
 
-Expected: Primary text 44; 1440 x 2560; up to 15 minutes; 4 GB; minimum width
+Expected: Primary text 44; page names 1440 x 2560, we make 1080 x 1920; up to
+  15 minutes; 4 GB; minimum width
   250 px under 30 seconds and 500 px from 30.
 
 File: ads/meta-ads.md
@@ -230,7 +231,8 @@ File: ads/broadcast-cinema-and-anghami.md
 ### Q68 (selection)
 Cinema in malls: format?
 
-Expected: DCP through a mastering house with the sales house meter named.
+Expected: DCP through a mastering house the client books, with the sales
+  house meter named.
 
 File: ads/broadcast-cinema-and-anghami.md
 

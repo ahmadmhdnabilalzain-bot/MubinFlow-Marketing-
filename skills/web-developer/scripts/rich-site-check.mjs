@@ -3,6 +3,8 @@
 //   node rich-site-check.mjs page.html [a.js b.js]
 //                       checks the HTML (and the scripts it loads)
 //   node rich-site-check.mjs scene.json    checks a scene manifest
+// Tier figures are starting points. A manifest's "budget" object holds
+// the concept's written budget and replaces them.
 // Exit code 1 when any finding has level "fail". Nothing is sent
 // anywhere; it only reads the file it is given.
 import fs from 'node:fs';
@@ -146,8 +148,13 @@ export function textureMB(list = []) {
 }
 
 export function checkSceneBudget(m) {
-  const t = TIERS[m.tier];
-  if (!t) throw new Error('tier must be mid or flagship');
+  if (!TIERS[m.tier]) throw new Error('tier must be mid or flagship');
+  for (const [key, value] of Object.entries(m.budget || {})) {
+    if (!(key in TIERS[m.tier]) || typeof value !== 'number') {
+      throw new Error(`unknown budget key or not a number: ${key}`);
+    }
+  }
+  const t = { ...TIERS[m.tier], ...m.budget };
   const mb = textureMB(m.textures);
   const out = [];
   const over = (id, have, max, what) => have > max &&

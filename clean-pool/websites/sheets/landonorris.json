@@ -1,0 +1,170 @@
+{
+ "site": "landonorris",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 2,
+   "width": 998,
+   "stills": [
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 3
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 6.3
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 45
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 73
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 92
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 128
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 163
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 195
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 230
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 258
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 298
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 345
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 3
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 4.5
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 6
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 6.9
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 7.05
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 7.3
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 7.5
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 8.1
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 8.7
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 9.3
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 9.9
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 10.5
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 274.6
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 275
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 275.4
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 276.6
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 277.6
+    },
+    {
+     "video": "20261223-135806-study-a-rec-001-desktop.mp4",
+     "t": 278.4
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 3,
+   "width": 520,
+   "stills": [
+    {
+     "video": "20261223-144511-study-a-rec-001-phone.mp4",
+     "t": 6
+    },
+    {
+     "video": "20261223-144511-study-a-rec-001-phone.mp4",
+     "t": 8
+    },
+    {
+     "video": "20261223-144511-study-a-rec-001-phone.mp4",
+     "t": 20
+    },
+    {
+     "video": "20261223-144511-study-a-rec-001-phone.mp4",
+     "t": 26
+    },
+    {
+     "video": "20261223-144511-study-a-rec-001-phone.mp4",
+     "t": 32
+    },
+    {
+     "video": "20261223-144511-study-a-rec-001-phone.mp4",
+     "t": 66
+    }
+   ]
+  }
+ ]
+}

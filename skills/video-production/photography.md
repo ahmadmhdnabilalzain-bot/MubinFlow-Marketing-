@@ -1,5 +1,7 @@
 # Photography direction by subject
 
+Advice only: shoots are not a service we sell.
+
 Read when directing photos of products, food, interiors, people or
 services in action. The agent writes the shot brief, the styling list
 and the selection and edit notes; a person photographs.
@@ -62,7 +64,7 @@ frame.
 
 **Healthcare and regulated services.** Treatments, patients and
 outcome claims are restricted; route to
-[compliance](../compliance/SKILL.md) and get the doctor's client approval of
+[compliance](../compliance/SKILL.md) and get the client doctor's approval of
 the set. No before-and-after of treatment results without regulator
 approval and patient consent.
 

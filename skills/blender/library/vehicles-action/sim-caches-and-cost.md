@@ -104,17 +104,17 @@ time your own three frames.
    hour on 2026-12-10, from the cost page); add 20% for boot and
    retries.
 3. Add the render: volumes add time per frame (see the cost page).
-- Worked example (a 5 s, 24 fps explosion, 120 frames, divisions 128
-  without noise): 161 s for 24 frames is 6.7 s a frame; 120 frames is
-  805 s, 0.22 h, USD 0.24 on an L40S machine, plus 20 per cent is
-  USD 0.29, about AED 1.1, rounded up to AED 2. That counts the bake
+- Worked example (a 5 s, 30 fps explosion, 150 frames, divisions 128
+  without noise): 161 s for 24 frames is 6.7 s a frame; 150 frames is
+  1,005 s, 0.28 h, USD 0.30 on an L40S machine, plus 20 per cent is
+  USD 0.36, about AED 1.3, rounded up to AED 2. That counts the bake
   only if the pod has four cores; the processor count of the pod
   sets the time, not the card [S621]. [judgment]
 - Same scene at 256 divisions: about ten times the bake, 1,610 s for
-  24 frames, 67 s a frame; 120 frames is 8,050 s, 2.2 h, USD 2.4, plus
-  20% USD 2.9, about AED 11. Noise on top adds 3 to 4 times the time.
+  24 frames, 67 s a frame; 150 frames is 10,050 s, 2.8 h, USD 3.04, plus
+  20% USD 3.65, about AED 14. Noise on top adds 3 to 4 times the time.
   [judgment]
-- Disk: 17.6 MB a frame at 128 [S621]; 120 frames is about 2.1 GB.
+- Disk: 17.6 MB a frame at 128 [S621]; 150 frames is about 2.6 GB.
   Keep the cache on a network volume if the pod will be stopped.
 
 ## Cache hygiene

@@ -37,10 +37,6 @@ const POINTS = [
   + ' document with no signer stays `draft`. A body the task gives is'
   + ' submitted exactly as given: never fill a shape with placeholder'
   + ' figures such as zeros or "TBC" (section 4).',
-  'Start with `task_update` (`started`), read every input with'
-  + ' `artifact_read`, and check what your role needs first. Never start'
-  + ' on a guess: when blocked say so, then `escalate` (section 2).'
-  + ' Finish with `task_update` (`done`) and the artifact you made.',
   'Review and sign-off are separate acts by separate roles; you never'
   + ' sign off your own work (section 5). Work the quality reviewer'
   + ' reviewed and asked to change goes back to its maker, not to a'
@@ -58,8 +54,6 @@ const POINTS = [
   + ' the reply and in the task note; prepare nothing. Escalate only when'
   + ' the requester insists or the alternative needs a decision: to your'
   + ' manager, reason `outside-policy`, not urgent.',
-  'Only the account manager speaks to the client. One client\'s facts'
-  + ' never appear in another client\'s work (section 11).',
   'Write British spelling. Never promise a result, an uplift or a rank.'
   + ' Say what is not known and how it will be found (section 12).',
   'Right first time: check every need of an asset is confirmed before'

@@ -21,7 +21,8 @@ When you need X, read from the line of Y:
   batch conversion.
 - Neither is a layout tool; type is for captions and effects, not
   paragraphs (`long-documents.md`).
-- Paid replacement: Adobe Photoshop, Affinity Photo: needs the owner.
+- Paid replacement: Adobe Photoshop: needs the owner. Affinity is free
+  (needs a free Canva account).
 
 ## Colour
 
@@ -79,7 +80,8 @@ Traps:
 
 - Retouching a product or portrait on a free stack: GIMP, with the
   method in `retouching.md`.
-- Illustration, painted textures, a mascot: Krita.
+- Illustration, painted textures, a mascot: our picture models make
+  them (5bd); Krita is for a client's own artist.
 - 200 product images to resize and convert: a script (ImageMagick
   or GIMP batch), not an interface.
 - A cut-out from a hard-to-select subject (hair, glass): paid tools

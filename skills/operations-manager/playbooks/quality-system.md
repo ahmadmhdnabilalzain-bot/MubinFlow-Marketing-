@@ -43,8 +43,8 @@ chance-corrected agreement before trusting the count:
    other. Done when both lists cover the same items.
 2. Raw agreement = matches over items. Expected by chance = sum, over
    causes, of the two coders' shares of that cause multiplied.
-   Kappa = (raw - chance) / (1 - chance). Run
-   `node skills/operations-manager/scripts/agreement-kappa.mjs <file>`
+   Kappa = (raw - chance) / (1 - chance). Apply by reading
+   `skills/operations-manager/scripts/agreement-kappa.mjs <file>`
    (two columns of codes).
 3. Read kappa, not raw agreement: below about 0.6 the cause codes are
    not yet reliable; do not rank causes or act on the ranking.
@@ -76,8 +76,8 @@ escape rate under 10 per cent [judgment].
 
 ## Decision points
 
-- Repeated error from one person: coach privately; a process fix will
-  not help.
+- Repeated error from one person: check the process first (step 2),
+  then coach privately.
 - Repeated error from an agent: change its instructions or tests, and
   demote its autonomy until the test passes.
 - Tight deadline: do not skip a gate; reduce scope or move the date.

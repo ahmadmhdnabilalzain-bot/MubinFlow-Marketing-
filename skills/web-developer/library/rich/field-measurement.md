@@ -7,6 +7,9 @@ the lab-against-field rule) and [scroll and frame
 budgets](../../frameworks/scroll-and-frame-budgets.md) (reading a trace); it
 adds what a page with a canvas needs on top.
 
+After delivery we keep no watch (4rz): the readings here are for our own
+site; on a client's they reach the client's analytics and are theirs.
+
 Decision rule: a rich page ships with a field beacon that reports, per
 visit, the three Core Web Vitals with their blame, the long frames, the
 frame rate while the scene ran, and which rung of the ladder the
@@ -25,7 +28,7 @@ touched a real visitor; the pages were local test pages.
 import { onLCP, onINP, onCLS }
   from '/nm/web-vitals/dist/web-vitals.attribution.js';
 const out = { rung: document.documentElement.dataset.tier, m: {},
-  loaf: [] };
+  loaf: [], taps: [] };
 const keep = (m) => { const a = m.attribution || {};
   out.m[m.name] = { v: Math.round(m.value * 1000) / 1000, r: m.rating,
     el: a.interactionTarget || a.target || a.largestShiftTarget,
@@ -119,7 +122,7 @@ a canvas with no tap targets (an ambient loop) needs neither.
   visits under 30 means one device class is failing; split by
   `deviceMemory` and `hardwareConcurrency` where the browser gives
   them (Chromium only; absent means unknown, never "low"). [S821]
-- - **Long frames**: group `loaf[].s` by script URL. The top script is the next
+- **Long frames**: group `loaf[].s` by script URL. The top script is the next
   fix. A vendor script on top is a [vendor
   control](../../playbooks/vendor-control-slow-interaction.md) case.
 - **Who got what**: the share on each rung is a result in itself. A
@@ -180,8 +183,8 @@ configurator; compile the visible set and the first likely change.
 ## Fits and does not fit
 
 - **Own beacon** fits a site with consent for measurement and a
-  collector the agency runs; **CrUX and Lighthouse only** fit a low-traffic
-  site where a beacon yields too few visits to read.
+  collector on the client's own host; **CrUX and Lighthouse only** fit a
+  low-traffic site where a beacon yields too few visits to read.
 - **Tap-to-frame number** fits a canvas that takes taps; an ambient loop
   needs only INP and the frame rate.
 - **`compileAsync`** fits a scene with several materials; for one

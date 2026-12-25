@@ -977,7 +977,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: 2026-05
 - retrieved: 2026-12-06
 - tier: P
-- supports: DMARC syntax, obsoletes RFC 7489. (RFC 9989 read to character
+- supports: DMARC syntax, obsoletes RFC 7489
 ## S114
 - title: Understanding the Risk Scale: 6-month SSL/TLS validity starts
 - publisher: Sectigo
@@ -985,7 +985,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: SC-081v3 schedule. Also opened: https://cabforum.org/working-
+- supports: SC-081v3 schedule
 ## S115
 - title: FAQ
 - publisher: Let's Encrypt
@@ -1017,7 +1017,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: TTL definition. Also
+- supports: TTL definition
 ## S119
 - title: AWS service endpoints
 - publisher: Amazon Web Services
@@ -7367,22 +7367,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Pin; motion/react entry, useSpring and useMotionValue
-## S39606
-- title: npm registry: opentype.js 1.3.4 and @types/opentype.js
-- publisher: npm, Inc.
-- url: https://www.npmjs.com/package/opentype.js
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Pin; parse of woff and ttf, getPath command shapes
-## S39607
-- title: npm registry: @fontsource/playfair-display 5.3.1
-- publisher: Fontsource
-- url: https://www.npmjs.com/package/@fontsource/playfair-display
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Display font files (woff, woff2) and the OFL 1.1 licence text
 ## S39608
 - title: npm registry: @fontsource-variable/noto-kufi-arabic 5.3.1
 - publisher: Fontsource

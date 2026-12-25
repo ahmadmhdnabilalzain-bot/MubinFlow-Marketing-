@@ -40,7 +40,7 @@ function rig(answer, bad = 1) {
     door: (_s, _r, _c, _o, fn) => fn(), gated: async (_c, _o, w) => w,
     agents: { repair: async (_b, w) => answer(w) }, jobOf: () => 'INT-x',
     clientFiles: async () => [], catFor: async () => '',
-    briefOf: async () => ({}), langsOf: async () => ['en'],
+    briefOf: async () => ({ languages: ['en'] }), langsOf: async () => ['en'],
     mem: { guards: () => ({}) },
     keep: async (_c, _o, _id, w) => { seen.kept.push(w); } };
   return { seen, dir, doors: vettingDoors(k) };
@@ -82,7 +82,8 @@ test('an edited script is checked against the client\'s own files',
   async () => {
     let given;
     const w = piece('One team.');
-    const seams = scriptSeams({ written: () => w, briefOf: async () => ({}),
+    const seams = scriptSeams({ written: () => w,
+      briefOf: async () => ({ languages: ['en'] }),
       door: (_s, _r, _c, _o, fn) => fn(), agents: { revise: async () => w },
       motion: { refusal: async (_m, files) => { given = files; return []; } },
       clientFiles: async () => ['clip-1'], keep: async () => {} });
@@ -106,7 +107,8 @@ test('a senior rework is checked against the client\'s own files',
       agents: { seat, repair: async () => w }, names: org.agents
         .map((a) => a.id), matrix: loadApprovals(`${root}/`),
       door: (_s, _r, _c, _o, fn) => fn(), dir: () => jobs,
-      written: () => w, briefOf: async () => ({}), langsOf: async () => ['en'],
+      written: () => w,
+      briefOf: async () => ({ languages: ['en'] }), langsOf: async () => ['en'],
       gated: async (_c, _o, x) => x, asWritten: async (_c, _o, _w, p) => p,
       seenBy: async (_c, _o, x) => x, designed: async (_c, _o, x) => x,
       keep: async () => {}, redesign: async (_c, _o, _i, _w, _was, p) => p });

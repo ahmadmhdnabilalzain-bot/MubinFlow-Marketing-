@@ -52,7 +52,8 @@ test('F2 safe names, frame-rate loop choice, weak shot line', () => {
   const f = 'playbooks/versions-and-cover.md';
   has(f, 'safe name rule', 'the F2 step');
   has(f, 'safe-names.mjs', 'the script');
-  has(f, 'frame blending or optical flow', 'loop choice (a)');
+  // 5ai: in-between frames come from optical flow, never blending
+  has(f, 'optical flow, never blended or', 'loop choice (a)');
   has(f, 'priced regeneration', 'loop choice (c) and weak shot');
   has(f, 'Worked example: safe name rule', 'the juice bar example');
   routerLine('playbooks/versions-and-cover.md',
@@ -138,8 +139,8 @@ test('corrected lines say the new rule', () => {
   has('playbooks/split-a-two-language-brief.md',
     '`compliance` and the Creative Director', 'the two-language ask');
   has('playbooks/review-and-brief-another-editor.md',
-    'two revision rounds per piece', 'the revision rule');
-  has('playbooks/change-after-lock.md', 'two revision rounds',
+    'one free round', 'the revision rule (5ba)');
+  has('playbooks/change-after-lock.md', 'one free round',
     'the revision rule');
   has('playbooks/versions-and-cover.md', 'safe form', 'the naming line');
 });

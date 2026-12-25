@@ -138,20 +138,26 @@ async function sheetOf(id: Identity, art: Uint8Array, name: string,
     await htmlPrintCheck(name, pdf, html, size), ...checks] };
 }
 
-/** Card faces: front in one language, back in the other with the QR. */
-export async function htmlCards(id: Identity, front: View, back: View,
+/** Card faces: in two languages, one each with the QR on the back; in
+ *  one, a single face in it. */
+export async function htmlCards(id: Identity, front: View,
+  back: View | undefined,
   plan: QrPlan | null, held: string[], date: string): Promise<Made[]> {
   const out: Made[] = [];
   const qr = plan ? { svg: plan.svg.bytes.toString("utf8"),
     sideMm: plan.sideMm } : undefined;
   const [w, h] = CARD_MM;
   for (let i = 0; i < front.people.length; i++) {
-    for (const [v, side, q] of [[front, "front", undefined],
-      [back, "back", qr]] as const) {
-      const name = `card-${i + 1}-${side}-${v.lang}`;
+    const faces: [View, "front" | "back", typeof qr][] = back
+      ? [[front, "front", undefined], [back, "back", qr]]
+      : [[front, "back", qr]];
+    for (const [v, side, q] of faces) {
+      const name = back ? `card-${i + 1}-${side}-${v.lang}`
+        : `card-${i + 1}-${v.lang}`;
       const html = cardHtml(id, v, i, q, side);
       out.push(await sheetOf(id, await cardPdf(id, v, i, q, side), name,
-        `${v.people[i]!.name} card ${side}`, v.name, date, [w, h],
+        `${v.people[i]!.name} card ${back ? side : ""}`.trim(), v.name,
+        date, [w, h],
         html, await htmlChecks(id, name, html, held, w, h)));
     }
   }

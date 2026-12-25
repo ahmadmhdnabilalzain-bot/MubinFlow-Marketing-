@@ -17,8 +17,8 @@ tools are in [Amazon Ads](amazon-ads.md) and [noon ads](noon-ads.md).
 - **Careem**: in-app advertising across ride-hailing, food delivery,
   grocery and payments, extended to delivery-bike screens through a
   partnership with Flyby. [S53] We found no page describing sponsored
-  listings inside Careem Quik; ask the Careem ads team before planning
-  them. [unverified]
+  listings inside Careem Quik; have the client confirm with Careem
+  before planning them. [unverified]
 - **Carrefour (Majid Al Futtaim)**: its retail media arm, Precision
   Media, works with more than 300 brand partners across 10 markets and
   draws on more than 420 stores, 14 million loyalty members and
@@ -39,10 +39,10 @@ rate card or console was found again.
 
 ## How to approach a network with no public console
 
-1. Ask for the ad products, the buying model (fixed fee, cost per
-   click, cost per thousand, per viewed impression), the minimum
+1. Have the client ask for the ad products, the buying model (fixed fee, cost
+   per click, cost per thousand, per viewed impression), the minimum
    commitment, and who reports. Done when you hold these in writing.
-2. Ask five measurement questions and record the answers:
+2. Have the client ask five measurement questions and record the answers:
    - Is attribution at SKU level, with exposed and unexposed groups?
    - Which window, and does it count views or clicks?
    - Can sales be split into new and existing customers of the brand?

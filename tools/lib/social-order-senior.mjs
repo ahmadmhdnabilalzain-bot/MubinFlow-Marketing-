@@ -12,12 +12,13 @@ import {
 } from './plan-trace-seams.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { asImages, socialLook } from './seat-eyes.mjs';
-import { MOTION_ROLE } from './motion-gemini.mjs';
+import { MOTION_ROLE, MOTION_USE } from './motion-gemini.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
 import { piecePictures, usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { sameScript } from './social-order-script.mjs';
 import { SCRIPT_KEPT, DESIGNED, roundOf } from './social-order-kept.mjs';
+import { inRuleStep } from './rule-binding.mjs';
 
 export function seniorSeam(k) {
   const {
@@ -26,7 +27,10 @@ export function seniorSeam(k) {
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
     madeFilm, clientFiles,
   } = k;
-  return {
+  // a post's review is part of its design; a film's is not (4vc)
+  const bounded = (c, o, p, fn) => inRuleStep(
+    isFilm(written(c, o, p.id)) ? 'film' : 'social-design', fn);
+  const seams = {
     async senior(c, o, p) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
@@ -47,7 +51,8 @@ export function seniorSeam(k) {
         // measured, never frames (fix-seat-film, LEDGER 4or)
         const facts = await seatFacts(dir(c, o), film, (file) => describe(
           file, { usage: { job: jobOf(o), step: 'social-describe',
-            role: MOTION_ROLE, order: o, service: 'social-content',
+            role: MOTION_ROLE, use: MOTION_USE,
+              order: o, service: 'social-content',
             root: jobsRoot } }), cur);
         sheet = fileSheet(dir(c, o), p.id, facts) ?? sheet;
         // a shot of the plan the film does not show returns the piece
@@ -102,7 +107,10 @@ export function seniorSeam(k) {
         }
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
-        agents: names, ask, rework });
+        agents: names, ask, rework, secondRead: k.secondRead, body: cur,
+        brief: JSON.stringify(b), job: jobOf(o), root: k.root });
+      if (r.why) return { ok: false, reasons: [r.why] };
+      if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
       // a piece whose calls opened no guide is not shown (4zt): it goes
       // back to be made again through the flow
       const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
@@ -116,4 +124,6 @@ export function seniorSeam(k) {
         : { ok: false, reasons };
     },
   };
+  return { senior: (c, o, p) => bounded(c, o, p,
+    () => seams.senior(c, o, p)) };
 }

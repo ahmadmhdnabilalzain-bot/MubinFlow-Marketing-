@@ -11,7 +11,7 @@ import type { SchedulePorts } from "./schedule-core";
 const SENDING = "schedule-post-sending";
 
 export const externalIdOf = (client: string, order: string,
-  body: PostPayload) =>
+  body: Pick<PostPayload, "piece" | "accountId">) =>
   `${client}:${order}:${body.piece}:${body.accountId}`;
 
 export type Part = { name: string; went: boolean };

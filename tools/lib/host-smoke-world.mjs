@@ -11,8 +11,16 @@ import { cardOrder } from './card-steps-testkit.mjs';
 import { gatedFetch } from './usage.mjs';
 
 export const REPO = path.resolve(import.meta.dirname, '../..');
-const PG = process.env.PG_BIN ?? '/usr/lib/postgresql/16/bin';
+const PG = process.env.PG_BIN ?? newestPg();
 const TOOLS = process.env.ARABIC_TOOLS_DIR ?? '/opt/arabic-tools';
+
+/** The newest PostgreSQL installed: machines carry different versions. */
+export function newestPg(root = '/usr/lib/postgresql') {
+  const found = (fs.existsSync(root) ? fs.readdirSync(root) : [])
+    .filter((v) => fs.existsSync(path.join(root, v, 'bin/initdb')))
+    .sort((a, b) => Number(b) - Number(a));
+  return path.join(root, found[0] ?? 'none-installed', 'bin');
+}
 
 export const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -22,6 +30,12 @@ export const freePort = () => new Promise((done) => {
     s.close(() => done(port));
   });
 });
+
+/** Lets others pass through `dir`; only ever adds bits (sticky kept). */
+export function addPassage(dir) {
+  const mode = fs.statSync(dir).mode & 0o7777;
+  if (!(mode & 0o001)) fs.chmodSync(dir, mode | 0o011);
+}
 
 /** Runs a PostgreSQL program; it refuses to run as root. */
 function pg(args, opts = {}) {
@@ -34,6 +48,10 @@ export async function startPostgres(base) {
   const dir = path.join(base, 'pg');
   fs.mkdirSync(dir);
   fs.chmodSync(base, 0o711);
+  // tools/tmp.mjs makes a private TMPDIR: postgres must pass through it
+  if (process.getuid() === 0 && path.dirname(base) === os.tmpdir()) {
+    addPassage(os.tmpdir());
+  }
   if (process.getuid() === 0) execFileSync('chown', ['postgres', dir]);
   const port = await freePort();
   const data = path.join(dir, 'data');

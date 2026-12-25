@@ -179,52 +179,8 @@ characters. Captions are measured, not copied.
 - Kind reel, 2026-11-16, slides 1, likes 50.1K, comments 771, plays 13.3M.
 - Caption: 53 characters, English, 0 hashtags, 0 mentions. Opens:
 - "The last great idea is just the start of what’s next."
-- Format and length: 9:16 vertical video, 2 minutes and 37 seconds.
-- Hook (first 2 s): A woman speaks directly to the camera indoors,
-  pointing and gesturing enthusiastically as text captions appear
-  below her.
-- Shots: Shot 1: Medium shot, eye level, static camera, woman
-  speaking to camera; Shot 2: Close-up insert shot, static camera,
-  showing hands preparing a recipe or product; Shot 3: Medium shot,
-  eye level, slight camera drift, woman continuing her talking-head
-  presentation.
-- Light: Soft, diffused natural daylight combined with warm indoor
-  ambient light.
-- Grade: Natural color palette with balanced contrast, true-to-life
-  skin tones, and neutral saturation.
-- Texture: Clean digital video with high resolution, minimal noise,
-  and smooth textures.
-- People (as AI characters): One female speaker with fair skin, dark
-  hair, expressive facial movements, clear hand gestures, wearing
-  casual clothing, maintaining direct eye contact and precise lip-
-  sync throughout.
-- Product: Kitchen ingredient packaging and prepared food items
-  shown during cooking demonstration segments.
-- Set and location: Modern domestic kitchen interior with
-  countertops, cabinets, and appliances in the background.
-- Transitions: Direct hard cuts between the talking-head framing and
-  the close-up demonstration shots.
-- Effects: Not visible.
-- Motion graphics and type: Clean sans-serif Latin font, white text
-  with dark outline overlay, pop-in word-by-word animation.
-- On-screen captions: Dynamic animated subtitles centered at the
-  bottom third of the frame, synchronized tightly with the
-  voiceover.
-- Music: Upbeat, low-volume background pop/acoustic track playing
-  consistently behind the voiceover.
-- Voice-over: Female, natural American accent, energetic and
-  friendly tone, human voiceover detailing a personal story and
-  recipe instructions.
-- Sound effects and mix: Soft kitchen ambient sounds mixed quietly
-  under the voiceover and music background.
-- Edit pace: Fast edit pace, averaging approximately 4 to 6 cuts per
-  10 seconds.
-- Ending and CTA: The speaker delivers a verbal call-to-action
-  encouraging viewers to read the caption and try the recipe.
-- Why it works: The engaging direct-to-camera delivery combined with
-  rapid, dynamic captions keeps viewer attention high, while visual
-  cutaways maintain clarity and interest throughout the longer
-  format.
+- **Not seen.** The viewer got 213 input tokens, about the prompt alone:
+  the film never reached it. No field of its answer is recorded here.
 
 ## https://www.instagram.com/p/Dfz16cXJVbj/
 

@@ -6,7 +6,7 @@ a modal and a full page, or when a layout breaks between sizes.
 Map: breakpoints from "Breakpoints"; container queries from
 "Containers"; limits from "Floors"; method from "Method".
 
-Verified: 2026-12-14. Read today: MDN container queries, where `inline-size`
+Verified: 2026-12-14. Read that day: MDN container queries, where `inline-size`
 applies layout, style and inline-size containment [S16]; WCAG reflow at 320 px
 [S7].
 
@@ -26,7 +26,9 @@ device. Resize slowly from 320 px to 1600 px and note each width where
 a line wraps badly, a card is under 256 px or a gap collapses; those are
 the breakpoints. Defaults are for the first pass.
 
-Test widths: 320, 360, 390, 430, 768, 1024, 1280, 1440. Check heights
+Test widths: 320, 360, 390, 430, 768, 1024, 1280, 1440, 1920. The release
+check always covers 320, 390, 768, 1024, 1440, 1920 and a phone held
+sideways. Check heights
 256 and 700 for landscape phones and short windows [S7].
 
 ## Containers
@@ -58,7 +60,8 @@ not the card.
 ## Floors
 
 - 320 CSS px width must work without horizontal scroll or loss [S7].
-- Interactive controls 24 px minimum, 44 px target [S4][S5].
+- On phones 44 px is the minimum for anything tapped; 24 px is only the
+  WCAG floor for desktop-only controls [S4][S5].
 - Respect the user's pointer: fine pointer allows hover and 24 px
   controls; coarse pointer gets 44 px and no hover-only content
   [S77][S78].

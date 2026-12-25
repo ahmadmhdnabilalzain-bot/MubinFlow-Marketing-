@@ -55,7 +55,20 @@ export function opened(root) {
     [...(a.guides ?? []), ...(a.judgeGuides ?? [])]);
   const theirs = [...Object.values(craft.works),
     ...Object.values(craft.people), ...craft.makers.map(([, r]) => r)].flat();
-  return new Set([...rows, ...theirs].map((r) => r[0]));
+  const bar = Object.values(map.actions).some((a) => a.sectorBar)
+    ? barFiles(root) : [];
+  return new Set([...[...rows, ...theirs].map((r) => r[0]), ...bar]);
+}
+
+/** What the sector-bar door opens for an action marked `sectorBar`:
+ * every guide and reference study org/sector-bar.json names. */
+export function barFiles(root) {
+  const bar = JSON.parse(fs.readFileSync(path.join(root, "org",
+    "sector-bar.json"), "utf8"));
+  const studies = bar.sectors.flatMap((s) => [s.guide,
+    ...s.references.flatMap((r) => [r.study, ...(r.moreStudies ?? [])])]);
+  const any = "skills/taste/library/sector-bars/any-site.md";
+  return [...new Set([any, ...studies].filter(Boolean))];
 }
 
 /** The unopened guides in each group of org/actions-unread.json (the

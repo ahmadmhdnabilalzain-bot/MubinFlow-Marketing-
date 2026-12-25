@@ -1,6 +1,9 @@
 // Scroll-driven frame loop with a budget. Callbacks run at most once a
 // frame; when they average over the budget the loop reports "degraded"
 // and blocks do less (fewer frames, no stagger) until it recovers.
+import {
+  nextFrame,
+} from "../../../../tools/lib/governor.mjs";
 export class Budget {
   private samples: number[] = [];
   constructor(readonly limitMs = 6, readonly window = 30) {}
@@ -33,7 +36,7 @@ export function onScrollFrame(win: Window,
   const ask = () => {
     if (queued || dead) return;
     queued = true;
-    win.requestAnimationFrame(run);
+    nextFrame(run, win);
   };
   win.addEventListener("scroll", ask, { passive: true });
   win.addEventListener("resize", ask, { passive: true });

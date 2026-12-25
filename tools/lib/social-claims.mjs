@@ -1,7 +1,8 @@
-// What a piece may claim (LEDGER 4zd), checked by code in both
-// languages: every figure must stand in a filed fact, and a claim to be
-// the best, the first or the only needs a filed proof. Our own drafted
-// lines are no fact and no proof.
+// What a piece may claim (LEDGER 4zd), checked in both languages: every
+// figure must stand in a filed fact (code proves it). A claim to be the
+// best, the first or the only is a matter of meaning: a note to the rule
+// read (LEDGER 5br), never cut by the word. Our own drafted lines are no
+// fact and no proof.
 
 import { SPOKEN } from './social-script-words.mjs';
 
@@ -20,10 +21,6 @@ export function filedLines(p, brief = {}) {
     ...['today', 'cost', 'difference', 'proof', 'access']
       .flatMap((k) => all(p?.[k]))].filter(Boolean).map(String);
 }
-
-const proofLines = (p, brief = {}) => [...all(p?.proof),
-  ...all(brief.facts?.proof),
-  ...all((brief.clientFacts ?? []).filter((f) => f.about === 'proof'))];
 
 const western = (t) => String(t).replace(/[٠-٩]/g,
   (d) => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g,
@@ -56,25 +53,18 @@ const ARABIC = [`${AR}(ال|لل)(وحيد|وحيدة|أفضل|افضل|أسرع
 const SUPERLATIVES = [...EN, ...ARABIC]
   .map((x) => new RegExp(x, 'iu'));
 
-const squash = (t) => western(t).toLowerCase()
-  .replace(/[^\p{L}\p{N}#]+/gu, ' ').trim();
+/** The words that may claim a rank, for the rule read to judge. */
+export const rankHits = (text) => SUPERLATIVES
+  .map((re) => re.exec(String(text))?.[0]?.trim()).filter(Boolean);
 
-/** Why this text claims what nothing on file holds. */
+/** Why this text claims a figure nothing on file holds. */
 export function textClaims(text, p, brief) {
   const filed = new Set(filedLines(p, brief).flatMap(figuresIn));
   // the current years are dates, not claims
   const figures = figuresIn(text).filter((x) => !filed.has(x)
     && !/^202[6-9]$/.test(x));
-  const proof = squash(proofLines(p, brief).join(' . '));
-  // the client's own trade name is its name, not a claim
-  const bare = brief?.business
-    ? String(text).split(brief.business).join(' ') : String(text);
-  const tops = SUPERLATIVES.map((re) => re.exec(bare)?.[0])
-    .filter((x) => x && !proof.includes(squash(x)));
-  return [...[...new Set(figures)].map((x) => `the figure "${x}" is in no `
-    + 'filed fact: write it without the figure'),
-  ...tops.map((x) => `"${x.trim()}" is a claim no filed proof holds: show `
-    + 'the strength by what really changes instead')];
+  return [...new Set(figures)].map((x) => `the figure "${x}" is in no `
+    + 'filed fact: write it without the figure');
 }
 
 // a colour, a file or an id is no word a reader meets

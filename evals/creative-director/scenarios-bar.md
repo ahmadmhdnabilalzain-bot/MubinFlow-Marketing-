@@ -3,7 +3,8 @@
 Each scenario gives the agent its full input. The agent has only the
 creative-director pack. Clients are fictional
 (`docs/standards/fixture-clients.md`). Scored by
-[the bar rubric](rubric-bar.md).
+[the bar rubric](rubric-bar.md). Directors, studios and freelancers are
+booked and paid by the client; the agency advises (4so).
 
 ## Scenario BA1: the same fault, the fourth time
 

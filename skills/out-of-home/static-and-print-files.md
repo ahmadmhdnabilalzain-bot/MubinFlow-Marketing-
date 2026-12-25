@@ -14,7 +14,8 @@ specific to outdoor.
   finished-art template for bus wraps [S21]. Treat as a default;
   large boards are often supplied at reduced scale [judgment].
 - Resolution at final size depends on viewing distance; the graphic
-  designer's print framework holds the sourced bands. Ask the printer
+  designer's print framework (the graphic-designer pack's print file)
+  holds the sourced bands. Ask the printer
   for the figure on each job.
 - Transit artwork 14 days before the flight [S21].
 
@@ -22,8 +23,9 @@ specific to outdoor.
 
 1. Ask for the face size in millimetres and the printer's template.
 2. Build at 1:10 or the printer's scale; keep type in live area.
-3. Print a mock at A3 and stand 3 m away. The brevity test in the next
-   file is run on this print [S17].
+3. Render the face small, as it is seen from the far point, and run
+   the brevity test on that render ([Glance reading](glance-reading.md))
+   [S17].
 4. Ask the printer for a colour proof of brand colours; large flat
    areas show colour shifts clearly [judgment].
 

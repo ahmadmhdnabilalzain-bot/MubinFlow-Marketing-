@@ -1,0 +1,146 @@
+{
+ "site": "kombu",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "d.mp4",
+     "t": 3
+    },
+    {
+     "video": "d.mp4",
+     "t": 12
+    },
+    {
+     "video": "d.mp4",
+     "t": 20
+    },
+    {
+     "video": "d.mp4",
+     "t": 30
+    },
+    {
+     "video": "d.mp4",
+     "t": 61
+    },
+    {
+     "video": "d.mp4",
+     "t": 63.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 64.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 65.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 66
+    },
+    {
+     "video": "d.mp4",
+     "t": 111.6
+    },
+    {
+     "video": "d.mp4",
+     "t": 112
+    },
+    {
+     "video": "d.mp4",
+     "t": 117
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "d.mp4",
+     "t": 7.0
+    },
+    {
+     "video": "d.mp4",
+     "t": 7.3
+    },
+    {
+     "video": "d.mp4",
+     "t": 7.6
+    },
+    {
+     "video": "d.mp4",
+     "t": 8.0
+    },
+    {
+     "video": "d.mp4",
+     "t": 8.3
+    },
+    {
+     "video": "d.mp4",
+     "t": 9.2
+    },
+    {
+     "video": "d.mp4",
+     "t": 57.8
+    },
+    {
+     "video": "d.mp4",
+     "t": 58.1
+    },
+    {
+     "video": "d.mp4",
+     "t": 58.6
+    },
+    {
+     "video": "d.mp4",
+     "t": 59.3
+    },
+    {
+     "video": "d.mp4",
+     "t": 59.6
+    },
+    {
+     "video": "d.mp4",
+     "t": 60.3
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 6,
+   "width": 328,
+   "stills": [
+    {
+     "video": "p.mp4",
+     "t": 3
+    },
+    {
+     "video": "p.mp4",
+     "t": 8.2
+    },
+    {
+     "video": "p.mp4",
+     "t": 8.8
+    },
+    {
+     "video": "p.mp4",
+     "t": 12
+    },
+    {
+     "video": "p.mp4",
+     "t": 22.9
+    },
+    {
+     "video": "p.mp4",
+     "t": 24.5
+    }
+   ]
+  }
+ ]
+}

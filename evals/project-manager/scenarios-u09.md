@@ -58,9 +58,10 @@ must be true before wave two?"
 
 ### U09-A8 part-time shared resource
 
-Producer: "Our Arabic editor works for us on Sundays and Tuesdays only;
-she shares with another agency. Asana shows her free Monday to Thursday.
-The Eid campaign needs nine Arabic copy reviews by the 18th. Plan it."
+Producer: "The client's Arabic approver answers on Sundays and Tuesdays
+only; they also run another brand. Asana shows them free Monday to
+Thursday. The Eid campaign needs nine Arabic copy approvals by the 18th.
+Plan it."
 
 ## Set B (written after the fix)
 

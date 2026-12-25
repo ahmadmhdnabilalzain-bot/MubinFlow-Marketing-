@@ -27,8 +27,8 @@ whenever a requester asks for a tactic that feels manipulative.
   meta-analysis of 131 studies [S69], but that is lab intention and
   only holds when it is true.
 - Transparent price framing: show the total, state what is included,
-  and show the final payable price including VAT, the agency's working
-  rule [judgment]; the law's own position is in the
+  and show the final payable price including VAT where charged, the
+  agency's working rule [judgment]; the law's own position is in the
   [compliance pack](../../compliance/SKILL.md) (consumer protection
   file) and [uae.md](../uae.md).
 
@@ -123,11 +123,12 @@ High-ticket launch pages draw the sharpest requests. The rules:
 Offer timing and live-price rules sit in the strategist's
 offer-timing-and-live-pricing framework (marketing-strategist pack).
 
-For a free-to-paid page or prompt: show the price in AED incl. VAT,
+For a free-to-paid page or prompt: show the price in AED (VAT included
+where charged),
 the renewal rule and the cancel route on the same screen; trigger the
 prompt from real use, not from the page load; allow "not now" without
-a guilt line. Email and WhatsApp side of the flow: the lifecycle
-specialist's upgrade-flow playbook. [judgment]
+a guilt line. Any email or WhatsApp
+flow is the client's own: not a service we sell. [judgment]
 
 ## When asked to do one
 

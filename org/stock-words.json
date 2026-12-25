@@ -1,0 +1,32 @@
+{
+  "about": "Stock words refused in client copy (org/settled, 4sh).",
+  "en": [
+    "elevate", "elevates", "elevated", "elevating", "unlock", "unlocks",
+    "unlocked", "unlocking", "leverage", "leverages", "leveraged",
+    "leveraging", "empower", "empowers", "empowered", "empowering",
+    "empowerment", "delve", "delves", "delved", "delving", "seamless",
+    "seamlessly", "effortless", "effortlessly", "vibrant", "bespoke",
+    "curated", "cutting-edge", "cutting edge", "world-class", "world class",
+    "state-of-the-art", "state of the art", "best in class", "next-level",
+    "next level", "next generation", "ever-evolving", "unparalleled",
+    "game-changer", "game changer", "game-changing", "game changing",
+    "gamechanger", "innovative", "innovatively", "innovation",
+    "revolutionary", "revolutionise", "revolutionises", "revolutionised",
+    "revolutionize", "revolutionizes", "revolutionized", "supercharge",
+    "supercharges", "supercharged", "synergy", "synergies", "holistic",
+    "turnkey", "pivotal", "redefine", "redefines", "redefined", "redefining",
+    "a testament to", "testament to our", "tapestry", "harness the power",
+    "navigate the landscape", "in today's fast-paced world",
+    "look no further"
+  ],
+  "ar": [
+    "مبتكر", "مبتكرة", "مبتكرين", "ابتكاري", "ابتكارية", "ابتكار",
+    "ابتكارات", "سلس", "سلسة", "سلاسة", "تمكين", "تمكينية", "متطور",
+    "متطورة", "رائد في", "رائدة في", "احدث التقنيات", "احدث التكنولوجيا",
+    "تسخير", "الاستفادة القصوى", "تآزر", "تضافر", "سينرجي", "ثوري", "ثورية",
+    "عالمي المستوى", "شامل ومتكامل", "نقلة نوعية", "فريدة من نوعها",
+    "فريد من نوعه", "تجربة استثنائية", "رحلة استثنائية", "يعد من أبرز",
+    "تعد من أبرز", "في عالمنا المتسارع", "الارتقاء بأعمالك",
+    "لا تبحث بعيدًا"
+  ]
+}

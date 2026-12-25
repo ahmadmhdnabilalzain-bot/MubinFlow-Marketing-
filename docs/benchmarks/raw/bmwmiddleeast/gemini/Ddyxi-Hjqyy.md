@@ -49,7 +49,7 @@ Not visible; no people appear in the video.
 ## product
 
 Dark grey BMW E36 3 Series Touring (station wagon) with M-contour alloy
-wheels, M side molding badge, and Dubai plate 'DD 20146'.
+wheels, M side molding badge, and Dubai plate '[plate]'.
 
 ## set_location
 
@@ -96,5 +96,5 @@ Close-up of the rear taillight fading to black; no on-screen CTA.
 ## ai_generation_notes
 
 AI would struggle to keep exact continuity of the specific BMW E36 Touring,
-M-contour wheels, interior dash, and Dubai plate 'DD 20146' across angles;
+M-contour wheels, interior dash, and Dubai plate '[plate]' across angles;
 requires the real vehicle.

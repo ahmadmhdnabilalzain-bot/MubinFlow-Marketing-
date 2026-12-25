@@ -1,5 +1,8 @@
 # Capability gaps (1 of 2): what the 25 accounts need, by pieces
 
+Note: five of the 827 records were invented (the viewer never got the
+film; listed in `standard.md`). A count here may be high by up to five.
+
 One deduplicated list of every capability the 25 reference accounts
 need (LEDGER 4cp), merged from the five unit summaries and the 827 piece
 records. Ordered by how many pieces depend on it. Part 2 is
@@ -20,9 +23,12 @@ The standard is `standard.md`; the proof tests run in the order in
   Where units differed, the stricter verdict stands, except where unit
   BM4 named the item Can today (captions, cards, English narration).
 - Proof: what to generate, at what length and resolution, the pass bar
-  and the cost. Costs use Seedance 2.5 at the retail credit price of
-  about USD 0.343 a second at 720p (35 credits for 5 s at USD 0.049),
-  with the attempts shown in `launch-gate.md`; Nano Banana stills at
+  and the cost. Film models are Muse Video 2 or Happy Wan, chosen per
+  shot. The film estimates were worked at USD 0.343 a second for a model
+  we no longer use; fal listed Muse Video 2.0 at USD 0.08 and Happy Wan
+  1080p at USD 0.20 on 2026-12-18 (`skills/costing/frameworks/
+  rate-card.md`), so work each estimate again before a run. The
+  attempts are in `launch-gate.md`; Nano Banana 3 stills at
   USD 0.05 (2K); ElevenLabs speech USD 0.08 per 1,000 characters, music
   USD 0.15 a minute, effects USD 0.12 a minute; Blender on a RunPod L40S
   at USD 1.09 an hour (`skills/gemini/prices-and-quotas.md`,
@@ -38,25 +44,26 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/DgKpBYDBd2_/
   https://www.instagram.com/reel/DdTOcOCq4-A/
   https://www.instagram.com/reel/De1ALQmIVxz/
-- Agent and tool: generation-specialist on Higgsfield Seedance 2.5 (reference-
-  to-video); compositor; quality-reviewer.
+- Agent and tool: generation-specialist on Muse Video 2 or Happy Wan with the
+  client's photographs; compositing; quality-reviewer.
 - Verdict: Gap.
-- Closes with: Reference-to-video from the client's own photographs, the
-  packshot pasted in the compositor, and a frame-by-frame compare to the
-  plate. A generated product is a claim about the thing sold.
+- Closes with: The real product held from the client's photograph and the
+  scene generated round it, the packshot pasted in the film editor, and a
+  frame-by-frame compare. A generated product is a claim about the thing
+  sold.
 - Proof PT06: From 4 stand-in product photos (our own, not a client) make 8
-  stills (2K) and 4 clips of 8 s at 720p, 9:16, by reference-to-video. Pass:
+  stills (2K) and 4 clips of 8 s at 720p, 9:16, from the photos. Pass:
   quality-reviewer compares each frame to the plate: shape, logo, stones or
   badge exact in 4 of 4 clips; no redrawn detail. Estimate USD 22.35.
 
 ## G02. Cards, carousels, end cards and date or price stamps
 
 - Pieces: 561 of 827, 24 of 25 accounts. Most: bmwmiddleeast 35,
-  digitaldunes.ae 35, nike 33, advocatesabdullaalawadi 32.
+  digitaldunes.ae 35, nike 33, uae-law-firm-a 32.
 - Piece links: https://www.instagram.com/reel/Dd_mF2ogJFd/
   https://www.instagram.com/reel/DeY1nlHP9U1/
   https://www.instagram.com/reel/De0HqGihUYv/
-- Agent and tool: graphic-designer; copywriter; compositor.
+- Agent and tool: graphic-designer; copywriter; compositing.
 - Verdict: Can today.
 - Closes with: Layouts from supplied photographs, locked templates and
   bilingual copy. Confirm 2 languages and 5-slide sets in one test.
@@ -72,10 +79,11 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/DfPMFfoOpVj/
   https://www.instagram.com/reel/DgP_mj6IMcG/
   https://www.instagram.com/reel/DgNumBoKI4d/
-- Agent and tool: sound-designer on ElevenLabs music; film-editor.
+- Agent and tool: sound-design on ElevenLabs music; film-editor.
 - Verdict: Close.
 - Closes with: One generated 30 s score, grid-synced to a cut and measured;
-  original music only, a cleared-music list for anything else.
+  original music only, and none in a client piece until the ElevenLabs
+  plan covering agency use is in place.
 - Proof PT05: Make 3 music beds of 30 s (orchestral-electronic at 120 BPM,
   trap with vocals, soft piano), 900 characters of English narration and 10
   effects of 2 s. Grid-sync one bed to a supplied cut. Pass: cut points within
@@ -93,8 +101,8 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/DgsQouyTZY4/
   https://www.instagram.com/reel/DewcraeI6Tf/
   https://www.instagram.com/reel/Dc_KNu2IXaX/
-- Agent and tool: generation-specialist (character sheet, Soul, Seedance 2.5
-  reference-to-video); quality-reviewer.
+- Agent and tool: generation-specialist (character sheet on Nano Banana 3, then
+  Muse Video 2 or Happy Wan); quality-reviewer.
 - Verdict: Close.
 - Closes with: One character sheet reused as the start image of 8 s shots, a
   continuity check by quality-reviewer on face, hands and outfit. Close for
@@ -123,11 +131,11 @@ The standard is `standard.md`; the proof tests run in the order in
 ## G06. Edit craft on the beat (whip, ramp, glitch, split, match cut)
 
 - Pieces: 308 of 827, 24 of 25 accounts. Most: binghatti 24, emaardubai 21,
-  melissaortarealtor 20, adidasuae 18.
+  reference-realtor 20, adidasuae 18.
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/DdGtXTdobF8/
   https://www.instagram.com/reel/DgFi6OFBHuV/
-- Agent and tool: film-editor; compositor; colourist.
+- Agent and tool: film-editor; compositing; colour-grading.
 - Verdict: Close.
 - Closes with: Edit supplied or generated clips on a grid-synced bed; every
   effect has a pack recipe, none has been run on a clip here.
@@ -143,10 +151,10 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/Df4gXI9grzx/
   https://www.instagram.com/reel/Dc_KNu2IXaX/
   https://www.instagram.com/reel/De0HqGihUYv/
-- Agent and tool: generation-specialist; colourist; quality-reviewer.
+- Agent and tool: generation-specialist; colour-grading; quality-reviewer.
 - Verdict: Close.
-- Closes with: Plates from the client's photographs, Seedance 2.5 for the
-  pour, pull or glint, a physics and fidelity check on every shot.
+- Closes with: Plates from the client's photographs, Muse Video 2 or Happy
+  Wan for the pour, pull or glint, a physics and fidelity check on every shot.
 - Proof PT11: Make 6 macro clips of 5 s at 720p, 9:16 (pour, cheese pull,
   steam, stone glint, ring turn) from supplied plates. Pass: 4 of 6 pass the
   quality-reviewer check for physics and fidelity; stone count and setting
@@ -154,17 +162,17 @@ The standard is `standard.md`; the proof tests run in the order in
 
 ## G08. Talking head with lip-sync (English first)
 
-- Pieces: 194 of 827, 24 of 25 accounts. Most: melissaortarealtor 17,
-  zouhair_benghano 13, damasjewellery 12, costacoffeeuae 11.
+- Pieces: 194 of 827, 24 of 25 accounts. Most: reference-realtor 17,
+  reference-filmmaker 13, damasjewellery 12, costacoffeeuae 11.
 - Piece links: https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/DQUyVjhjg8E/
   https://www.instagram.com/reel/Df7a8aFsMt4/
-- Agent and tool: generation-specialist; sound-designer on ElevenLabs; lip-
+- Agent and tool: generation-specialist; sound-design on ElevenLabs; lip-
   sync as a separate step.
 - Verdict: Gap.
 - Closes with: Test 8 s clips from a fixed face, then 3-shot chains. The pack
-  says speech to camera fails most at first attempt; film a real person or use
-  a cut-away when it fails.
+  says speech to camera fails most at first attempt; when it fails use the
+  client's own footage or a cut-away. We book no shoot.
 - Proof PT08: Make 3 clips of 8 s, 9:16, 720p, one character, speaking 40
   words each; then a 3-shot chain of 24 s. Lip-sync as its own step. Pass:
   mouth matches audio on 3 of 3 clips (reviewer 4 of 5 or more); no teeth or
@@ -172,12 +180,12 @@ The standard is `standard.md`; the proof tests run in the order in
 
 ## G09. English voice-over
 
-- Pieces: 192 of 827, 22 of 25 accounts. Most: melissaortarealtor 23,
+- Pieces: 192 of 827, 22 of 25 accounts. Most: reference-realtor 23,
   papajohnsuae 18, ufcmena 18, nike 17.
 - Piece links: https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/DfPMFfoOpVj/
   https://www.instagram.com/reel/DgpRdA8N6YP/
-- Agent and tool: sound-designer on ElevenLabs speech; arabic-editor not
+- Agent and tool: sound-design on ElevenLabs speech; arabic-editor not
   needed.
 - Verdict: Can today.
 - Closes with: Eleven v4 narration at USD 0.08 per 1,000 characters; an
@@ -191,15 +199,15 @@ The standard is `standard.md`; the proof tests run in the order in
 ## G10. CGI, 3D, towers and animated looks
 
 - Pieces: 189 of 827, 23 of 25 accounts. Most: binghatti 24, papajohnsuae 20,
-  drivenproperties 18, melissaortarealtor 18.
+  drivenproperties 18, reference-realtor 18.
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/Df16pJruZ9P/
   https://www.instagram.com/reel/DgupqsGMj2x/
-- Agent and tool: motion-design; Blender 5.3 on RunPod; compositor.
+- Agent and tool: motion-design; Blender 5.3 on RunPod; compositing.
 - Verdict: Close.
 - Closes with: A Blender scene from the developer's model or renders, rendered
   on an L40S; mascots need a character sheet and a rig (see the mascot gap).
-- Proof PT13: Render a 15 s, 25 fps, 1080p tower reveal with wireframe, glow
+- Proof PT13: Render a 15 s, 24 fps, 1080p tower reveal with wireframe, glow
   and particles on RunPod L40S, Cycles; one Eevee proof first. Pass: camera
-  path smooth; 375 frames, no flicker; the reveal matches the storyboard; cost
+  path smooth; 360 frames, no flicker; the reveal matches the storyboard; cost
   within 20 per cent of estimate. Estimate USD 12.20.

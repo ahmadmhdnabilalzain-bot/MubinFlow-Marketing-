@@ -1,0 +1,91 @@
+// The web developer's own module: read by code, tried in a real browser,
+// reviewed, and filed only when it passes. Stubbed model, temp catalogue.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { interactionFaults } from './lib/interaction-check.mjs';
+import { bundle, catalogue, sourceFaults } from './lib/own-module.mjs';
+import { checkWithModules } from './lib/own-module-step.mjs';
+import { loopConfig } from './lib/gen-loop-config.mjs';
+import { entries } from './lib/interaction-index.mjs';
+
+const GOOD = `export default function mount() {
+  const b = document.querySelector('#s');
+  b.addEventListener('click', () => { b.style.background = '#f7c948'; });
+}`;
+const PLAN = { plan: { weightKb: 900 }, needsModule: [{ what: 'a lamp' }],
+  behaviours: [{ id: 'o', trigger: 'press', target: '#s',
+    expect: 'change' }] };
+const config = (held = false) => {
+  const c = loopConfig();
+  return { ...c, reviewHold: { ...c.reviewHold, held, lifts: [] } };
+};
+const page = (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'own-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'index.html');
+  fs.writeFileSync(file, '<!doctype html><html lang="en" dir="ltr"><head>'
+    + '<title>x</title></head><body><button id="s" style="width:300px;'
+    + 'height:200px;background:#123">lamp</button></body></html>');
+  return { dir, file };
+};
+const run = (t, code, score = 95) => {
+  const { dir, file } = page(t);
+  const asked = [];
+  const ask = async (c) => { asked.push(c.model);
+    return { costUsd: 0, text: JSON.stringify(c.step === 'review'
+      ? { score, adjustments: score >= 90 ? [] : [{ what:
+        'sharper', where: 'the lamp', rule: 'contrast' }] } : { code }) }; };
+  const deps = { ask, loop: config(), interact: interactionFaults,
+    catalogueRoot: dir, jobsRoot: dir };
+  return { dir, asked, go: () => checkWithModules({ jobNumber: 'INT-own',
+    order: {} }, deps, PLAN, file, dir) };
+};
+
+test('a module that works is tried, reviewed and filed', async (t) => {
+  const r = run(t, GOOD);
+  assert.deepEqual(await r.go(), []);
+  assert.deepEqual(r.asked, ['claude-sonnet-5-6', 'claude-opus-5-6']);
+  assert.equal(catalogue(r.dir)[0].id, 'a-lamp');
+  assert.ok(fs.existsSync(path.join(r.dir, catalogue(r.dir)[0].source)));
+});
+
+test('planted: a module that does nothing is tried twice, not filed',
+  async (t) => {
+    const r = run(t, 'export default function mount() {}');
+    assert.match((await r.go()).join(), /a press that does nothing/);
+    assert.equal(r.asked.length, 2);
+    assert.deepEqual(catalogue(r.dir), []);
+  });
+
+test('planted: a review under 90 keeps it out of the catalogue',
+  async (t) => {
+    const r = run(t, GOOD, 60);
+    assert.match((await r.go()).join(), /reviewer scored 60/);
+    assert.deepEqual(catalogue(r.dir), []);
+  });
+
+test('planted: outside address, storage, eval and stray imports', async () => {
+  const say = (x) => sourceFaults(`export default function mount() {${x}}`);
+  assert.ok(say("fetch('a')").length);
+  assert.ok(say("new Image().src = 'https://a.example/x'").length);
+  assert.ok(say('localStorage.a = 1').length);
+  assert.ok(say("eval('1')").length);
+  assert.ok(sourceFaults('const a = 1;').length);
+  const got = await bundle("import fs from 'node:fs';\n"
+    + 'export default function mount() { fs; }');
+  assert.match(got.bad.join(), /not allowed/);
+});
+
+test('planted: held review writes nothing', async (t) => {
+  const { dir, file } = page(t);
+  const out = await checkWithModules({ order: {} }, { loop: config(true),
+    ask: () => assert.fail('no call') }, PLAN, file, dir);
+  assert.match(out.join(), /held/);
+});
+
+test('the walk-in is in the index as a proven module', () => {
+  assert.ok(entries().some((e) => e.id === 'module:walk-in'));
+});

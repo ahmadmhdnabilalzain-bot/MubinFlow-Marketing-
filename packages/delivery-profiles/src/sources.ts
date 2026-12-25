@@ -27,7 +27,8 @@ export const SOURCES: Record<string, Source> = {
     "https://creators.instagram.com/blog/best-camera-settings-"
     + "instagram-reels"),
   "ig-api": row("IG User Media", FBD + "instagram-platform/"
-    + "instagram-graph-api/reference/ig-user/media"),
+    + "instagram-graph-api/reference/ig-user/media", "platform",
+    "2026-12-23"),
   "fb-export": row("Settings for an edited video on Facebook",
     FBH + "1041366099316573"),
   "fb-photos": row("Photos and videos on Facebook",
@@ -65,6 +66,8 @@ export const SOURCES: Record<string, Source> = {
     LI + "linkedin/answer/a427022"),
   "li-ad-doc": row("Document ads specifications",
     LI + "lms/answer/a493903"),
+  "x-help": row("About videos on X",
+    "https://help.x.com/en/using-x/x-videos", "platform", "2026-12-23"),
   "x-docs": row("Media upload best practices",
     "https://docs.x.com/x-api/media/quickstart/best-practices"),
   "snap-ads": row("Snapchat ad formats and specs",

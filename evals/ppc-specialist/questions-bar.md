@@ -85,11 +85,10 @@ asset).
 File: frameworks/arabic-ad-copy.md
 
 ### Q10
-Who attends a platform rep meeting, and what does the agent produce?
+A platform rep asks to meet. What does the agent do and produce?
 
-Expected: a person from the agency attends; the agent writes the brief
-beforehand and the log afterwards, with claim, source, test, exposure
-and read date.
+Expected: nobody of ours meets or calls; written questions only, then a
+log with claim, source, test, exposure and read date.
 
 File: checklists/rep-meeting-brief.md
 
@@ -136,7 +135,8 @@ File: frameworks/regulated-ads-routing.md
 Where do marketplace ad set-up and outdoor buying live, and what does
 the PPC agent own?
 
-Expected: ecommerce pack and the UAE media buying pack; the agent owns
+Expected: ecommerce pack and, for outdoor (advice only, not a service of
+ours), the UAE media buying pack; the agent owns
 the pairing: one break-even sheet, brand-term overlap, tagged routes,
 the read.
 

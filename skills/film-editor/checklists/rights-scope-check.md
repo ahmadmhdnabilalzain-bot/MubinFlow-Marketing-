@@ -27,12 +27,13 @@ client's authorised user releases.
    January the next year; an event on 14 February is inside it.
 4. R4 Edits. The row permits cutting, looping or shortening the track.
    If it does not, the film uses the track whole or the licence is
-   asked for in writing. The `sound-designer` cuts to whole bars.
+   asked for in writing. The sound pass cuts to whole bars.
 5. R5 Paid and organic. A licence for organic use may not cover paid
    boosts; check both.
 6. R6 Footage. Generated assets: the maker's terms for commercial use,
    and the client's use; assets made from a client's own image carry the
-   client's release. Stock: the licence's medium and term.
+   client's release. Stock video or photograph: none; a stock file is
+   replaced.
 7. R7 People and likeness. Real faces, voices and names need a written
    release of a named person with the medium named; a generated person
    resembling a real one is checked by `compliance`.

@@ -10,9 +10,10 @@ the h4 and h9 libraries; this file is the decision rule by kind of brief
 Choose the route that gives the least change between the brief's need
 and the tool's strength, in this order of questions:
 
-1. Does a person need to judge it by eye and ear, frame by frame?
-   Yes: an editor seat (Resolve, free edition first; Blender VSE; a
-   person with Premiere or Final Cut, which needs the owner).
+1. Does it need judgment frame by frame? Yes: the house engine or an
+   editor seat (Blender VSE; Resolve free edition held in reserve). A
+   person's Premiere or Final Cut is an optional hand-over the client
+   takes; nothing waits for it.
 2. Is it many versions from one master, by rule? Yes: FFmpeg or a
    scripted cut ([scripted editing](../h9/scripted-editing.md)).
 3. Does it start from a transcript or a shot list? Yes: auto-assembly
@@ -22,8 +23,8 @@ and the tool's strength, in this order of questions:
 
 ## By brief
 
-- 30 s hero film in three sizes: Resolve edit page, then FFmpeg for the
-  sizes. Not a scripted cut: it cannot judge rhythm.
+- 30 s hero film in three sizes: the house engine (Blender with FFmpeg),
+  then FFmpeg for the sizes. Not a scripted cut: it cannot judge rhythm.
 - 40 versions of one spot: FFmpeg or MoviePy by list. Not a seat: it
   repeats the clicks 40 times.
 - Interview film: a transcript paper edit, then a seat. Not
@@ -49,5 +50,5 @@ a favourite tool is not a reason.
   a film whose beats move.
 - **Auto-assembly** fits a first pass from a long source; does not fit
   a short film where each shot is chosen.
-- **A person** fits a hero film or any step the agent cannot judge;
-  the route to them is the hand-over note.
+- **A person's own seat** fits a client who asks to edit; the route is
+  the hand-over note, and no agency step waits for them.

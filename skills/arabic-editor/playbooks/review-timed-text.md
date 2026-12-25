@@ -7,11 +7,13 @@ ready to ship or to be burned in. For a title or price card, and for
 the worked reading-speed arithmetic, open the
 [lettering playbook](review-lettering-and-subtitles-in-motion.md).
 
-## Limits (read today, Netflix Arabic guide) [S32200]
+## Limits (Netflix Arabic guide, read 2026-12-14) [S32200]
 
 - Reading speed: adult programmes up to 20 characters per second;
   children's programmes up to 17. For the deaf and hard of hearing
   (SDH): 23 adult, 20 children's. Count spaces [judgment].
+- These are streaming limits; a phone-first social film is at most 17
+  a second, aim at 14.
 - Line length: 42 characters per line. Two lines at most; avoid one
   word alone on the second line; bottom-heavy pyramid preferred.
 - Do not break a line inside: verb and subject, preposition and its
@@ -87,7 +89,8 @@ text: see [mixed lines](../frameworks/mixed-direction-lines.md).
 Event, 2.0 seconds: `سيبدأ العرض في تمام الساعة 7 مساءً` is 34
 characters with spaces: 17 per second. Adult: passes. Children's:
 at the limit; passes. SDH children's: passes. The same event at 1.6
-seconds is 21.25: over every limit; ask for 1.7 seconds or more, or a
+seconds is 21.25: over the adult, children's and SDH children's limits
+(under the SDH adult 23); ask for 1.7 seconds or more for adults, or a
 shorter line (`يبدأ العرض في السابعة مساءً`: 27 characters, 16.9).
 
 ## Failure modes

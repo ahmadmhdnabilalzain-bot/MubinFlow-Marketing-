@@ -111,9 +111,9 @@ Do not shoot a second hook for a generated piece; choose one.
 Length changes the job. Use the row for the length, then the
 questions.
 
-Word budgets at 130 to 160 English words a minute, after cutting ten
+Word budgets at 130 to 150 English words a minute, after cutting ten
 per cent ([preproduction.md](preproduction.md)); Arabic is slower,
-so use 110 to 150. [judgment]
+so use 110 to 130. [judgment]
 
 - **6 seconds (bumper, a loop):** about 10 to 14 words. One image,
   one idea, no story arc: a hook and its pay-off in one shot. Good:
@@ -243,8 +243,8 @@ Ask for each 3 to 5 second block:
    gets replays; a cliff after the call to action does not hurt.
 8. **Is anything confusing?** A viewer who must work out what they
    saw has left. At plan stage, check that each frame has one action
-   and the on-screen text restates the claim. At the cut stage, a
-   person or the viewer's report checks it with the sound off
+   and the on-screen text restates the claim. At the cut stage, the
+   viewer's report checks it with the sound off
    (`viewer-or-check`).
 
 A small number of other drivers worth checking: the cover and caption

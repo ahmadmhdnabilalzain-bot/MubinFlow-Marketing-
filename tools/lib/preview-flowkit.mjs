@@ -4,7 +4,10 @@
 // from a table. Nothing is paid and no image is made.
 import fs from 'node:fs';
 import path from 'node:path';
+import { recordMade } from './picture-record.mjs';
 import { run } from './concept-flow-kit.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 /** A previewOne that answers `outcomes[concept id]` ('passed' by
  * default), with the paths a real run records. */
@@ -16,6 +19,10 @@ export const fakeOne = (outcomes = {}) => async (c, i) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'prompt.txt'), '=== round 1, attempt 1 '
     + `===\nThe page of ${c.id}.\n`);
+  if (passed) {
+    fs.writeFileSync(path.join(dir, 'preview.png'), `stand-in ${c.id}`);
+    recordMade(path.join(dir, 'preview.png'), { model: 'stand-in seat' });
+  }
   return { concept: c.id, headline: c.headline,
     ...(passed ? { image: `${at}/preview.png` } : {}),
     prompt: `${at}/prompt.txt`, verdict: `${at}/verdict.json`,
@@ -26,5 +33,5 @@ export const fakeOne = (outcomes = {}) => async (c, i) => {
 
 /** `make concept-preview` on a prepared order, through the real command. */
 export const previewed = (w, outcomes, deps = {}) => run('make', w.file,
-  'concept-preview', { ...w.o, model: 'claude-sonnet-5-6' },
+  'concept-preview', { ...w.o, model: SONNET },
   { previewOne: fakeOne(outcomes), wordmark: '/x/wordmark.png', ...deps });

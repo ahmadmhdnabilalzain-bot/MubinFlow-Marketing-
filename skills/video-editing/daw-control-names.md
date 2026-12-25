@@ -42,8 +42,8 @@ check the menu in the version on the desk, then correct this file.
   destination ([loudness standards](loudness-standards.md)); measure
   the bounced file again with a separate BS.1770 meter before sending
   [judgment].
-- Do not write a step for a control you have not seen; ask the person
-  at the desk for a screenshot of the menu.
+- Do not write a step for a control you have not seen; give the
+  destination's numbers and let the control's own help name it.
 
 ## Choosing
 
@@ -54,5 +54,4 @@ check the menu in the version on the desk, then correct this file.
   there.
 - The target and true-peak limit come from the destination, never from
   the tool's preset; measure the bounce again with a second meter.
-- Never write a step for a control nobody has seen: ask for a
-  screenshot of the menu.
+- Never write a step for a control nobody has seen: give the numbers.

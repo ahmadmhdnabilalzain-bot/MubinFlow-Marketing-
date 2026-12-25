@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10 (film study added)
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 A real product must stay true, a character must be the same in several
@@ -78,7 +82,8 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
 - Chain from the last frame: two or three shots, then reset from a
   fresh approved still.
 - First and last frame fixed: where the end state is known.
-- Trained identity: a recurring mascot or person (see [mascot across
+- Accepted reference views on every shot: a recurring mascot or person;
+  no listed model trains an identity (see [mascot across
   clips](mascot-held-across-clips.md)).
 Near alternative: a longer prompt; it repairs the tail only and is not
 a consistency method.
@@ -106,7 +111,7 @@ One sheet per film, in the `generation-plan`, before any shot. Blocks:
   once from the client's pictures or the design, like a character sheet.
 - Light: hour, direction, colour temperature, per scene.
 - Lens: focal-length family and aperture, per scene.
-- Grade: palette and contrast, per scene; the `colourist` holds it.
+- Grade: palette and contrast, per scene; the `film-editor` holds it.
 
 Done when every shot row's entities are on the sheet. Each reference
 carries its role ([reference roles](../frameworks/reference-roles.md)).
@@ -139,8 +144,8 @@ fewest that cover the shot.
 
 ### Canonical references and accepted continuity
 
-Two kinds, never mixed up: canonical references (the sheet, the identity
-id, the client's picture) hold what never changes; the accepted last
+Two kinds, never mixed up: canonical references (the sheet, the reference
+views, the client's picture) hold what never changes; the accepted last
 frame of the previous shot holds only where the next shot opens (pose,
 light, position). A chained shot is written from what the accepted shot
 really ended on, not from what the plan expected; record the observed
@@ -155,7 +160,7 @@ ending in the row. For a hard change, name one carrier that stays fixed
 - Change them only at a scene change, and write the change in the row.
 - A face changes with the lens and the light: a different one reads as
   a different person.
-- Give the `colourist` the sheet; the grade is matched across the film
+- Give the `film-editor` the sheet; the grade is matched across the film
   after, never used to hide a mismatch.
 
 ### Limits

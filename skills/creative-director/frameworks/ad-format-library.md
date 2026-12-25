@@ -47,9 +47,9 @@ Each entry: what it is; why it works [judgment]; make your own.
 
 1. **Creator or customer to camera.** One person talks to the phone.
    Works because it looks like content, not an ad. Make: film vertical,
-   open on the problem, show one moment of use, burn in captions;
-   brief three to five creators so the angle gets several voices. For
-   the paid brief see [creator brief](../playbooks/brief-a-creator.md).
+   open on the problem, show one moment of use, burn in captions.
+   Creator voices are advice only: we sell no creators or UGC. For the
+   paid brief see [creator brief](../playbooks/brief-a-creator.md).
 2. **Founder note.** A plain letter from a named owner. Works because
    a candid reason makes an offer believable. Make: 80 to 120 words,
    plain words, a real signatory, near-bare design. The reason must be
@@ -64,14 +64,14 @@ Each entry: what it is; why it works [judgment]; make your own.
    the viewer sees themselves. Make: write the caption first, act one
    take, show the product only in the last two seconds.
 5. **Native look-alikes.** Chat, post, search or order-email styles.
-   Works because it borrows trusted layouts. Make: copy the interface
-   faithfully, keep it short with a twist, and let the product be the
+   Works because it borrows trusted layouts. Make: build a look of our own in
+   that style, keep it short with a twist, and let the product be the
    answer. Flag: a faked screenshot must never imply a real person
    said it ([rejections](ad-rejections.md)).
 6. **Handwritten notes and signs.** One line in thick marker on or
    near the product, shot on a phone in daylight. Works because it
-   looks human and is cheap to test. Arabic notes: write by a real
-   hand or a checked font; pass the Arabic editor's 4er checks.
+   looks human and is cheap to test. Arabic notes: code draws the
+   words in a checked font; pass the Arabic editor's 4er checks.
 7. **Memes.** A template the buyer already knows with the buyer's pain
    swapped in. Works for angle tests because it costs little. Make:
    keep the brand small; skip any meme that mocks religion, nationality

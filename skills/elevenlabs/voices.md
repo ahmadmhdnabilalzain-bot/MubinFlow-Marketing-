@@ -1,10 +1,17 @@
 # Voices
 
-Verified: 2026-12-10
+Verified: 2026-12-24
 
 A voice is chosen by the automated listening check (`packages/audio-check`,
 captions read-back, reader panel), then recorded as an id. The product's adapter
 takes a voice id; it cannot list, audition or create voices today.
+
+## Default voices end on 2026-12-31
+
+The vendor's Default voices expire on 31 December 2026 and cannot be
+used after it [S17440]. Never name one for a new job: use a Voice
+Library voice (an Infinity voice has an unlimited notice period) or the
+client's own [S17440].
 
 ## Kinds of voice
 
@@ -64,22 +71,20 @@ either [S10]. This governs Arabic: see
    `packages/audio-check` and a captions read-back.
 3. Generate the same 15-second excerpt on each, same model and seed;
    include one line with a number, one with a brand name and one in
-   Arabic if Arabic is needed [judgment].
+   Arabic if Arabic is needed; each excerpt is a declared step in the
+   estimate [judgment].
 4. Score each 1 to 5 on: naturalness, fit to brand, clarity on
    numbers and names, steadiness over 30 seconds [judgment].
-5. Check the winner against the longest line in the script (free
-   preview and transcript) before approval; the first paid line is the
-   delivery line.
+5. Before release, check the winner's delivery take against the longest
+   line in the script by transcript.
 6. Record the voice id, name, model and settings in the job notes. Check
    that the voice's licence allows commercial use for this client; where
    the library page says nothing, refuse the voice [unverified].
 
-## Consent file for a cloned voice
+## No clone of a real person
 
-A consent record holds: the speaker's name, the client, the exact uses
-and channels, languages, a term, how to withdraw, signature and date,
-and the original sample files. Without it, no clone is made [S14]
-[judgment].
+The product clones no real person's voice, consent or not. The vendor's
+clone features above are recorded as facts only [S14].
 
 ## Things the voice cannot fix
 

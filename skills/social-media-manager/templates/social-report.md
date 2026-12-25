@@ -1,7 +1,8 @@
 # Template: social-report
 
-Produced by you weekly; no sign-off step. It goes to the Account
-Manager, who prepares any client version for release. Metric names
+Produced by you weekly as the internal read; no sign-off step. It
+goes to the Account Manager. The client gets one content report a
+period, 48 hours after it ends. Metric names
 and formulas come from the shared measurement pack; restate none.
 Build it with the [weekly report playbook](../playbooks/weekly-report.md).
 The Marketing Analyst reads Numbers and Conversion path.
@@ -14,8 +15,9 @@ The Marketing Analyst reads Numbers and Conversion path.
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Built from (only sources used): `publishing-log` v<n>,
-  `engagement-log` v<n>, `content-calendar` v<n>
+  `engagement-log` v<n> (ads service orders only), `content-calendar` v<n>
 
 ## Verdict
 
@@ -27,7 +29,8 @@ The Marketing Analyst reads Numbers and Conversion path.
 - Posts published against planned, with each miss and its cause.
 - Top three and bottom three posts by the metric of their job, each
   with one sentence of reason.
-- Community: volume, share answered inside window, escalations.
+- Community (ads service orders only): volume, share answered inside
+  window, escalations.
 
 ## Numbers
 

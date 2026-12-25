@@ -17,6 +17,7 @@ import { loadFixture } from
 import { keepZip } from "../src/server/zip-store";
 import { chatAct, noChatReviewer } from "../src/server/chat-run";
 import { CLIENT, jobWorld } from "./job-world";
+import { payOrder } from "./concept-seed";
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 export const ZIP_SITE = [{ path: "index.html",
@@ -41,6 +42,14 @@ export async function seedThread(w: W, o: { build?: boolean } = {}) {
     sha256: createHash("sha256").update(bytes).digest("hex"),
     bytes: bytes.length, files: [{ path: "index.html", bytes: 23 }], at };
   await s.create(CLIENT, "job-delivery", d);
+  // the zip leaves only once approved by the client and paid (4kv)
+  await payOrder(w.kit, w.orderId);
+  for (const version of [1, 2]) {
+    await s.create(CLIENT, "job-approval", { client: CLIENT,
+      jobNumber: w.job, version, at,
+      approvedBy: { name: "Noor Owner", role: "client-owner" },
+      proof: "the approve button on the job page" });
+  }
   await s.create(CLIENT, "client-message", { id: `${w.job}/delivery-v1`,
     client: CLIENT, jobNumber: w.job, direction: "out", state: "queued",
     reason: "delivery", text: marketingDeliveryText("Kestrel Bakery"),

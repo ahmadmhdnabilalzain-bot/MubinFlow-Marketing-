@@ -106,7 +106,8 @@ File: `library/g4/islamic-calendar-tone.md`
 
 ### Q35
 Type: selection
-Brief: a captions draft written before the shoot. Which reading approach?
+Brief: a captions draft written before the pictures exist. Which reading
+approach?
 Expected answer: Text-only read with the image flagged as unseen. The pair
 read cannot be done yet; the verdict cannot clear the image.
 File: `library/g4/values-and-imagery.md`

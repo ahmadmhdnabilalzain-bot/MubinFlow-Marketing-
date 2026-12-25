@@ -75,8 +75,8 @@ governs.
   guide's fee table did not extract as text [S184]. The service page,
   re-read 2026-12-14, gives Article 5 (fees from year four) and lets
   under-18s use a guardian's licence [S18410].
-- Decision time: 3 working days [S171]. The guide treats an application
-  with no decision after 15 working days as rejected [S172].
+- Decision time: 3 working days [S171]; no decision in 15 working days
+  is a rejection [S172]. Plan 21 working days [judgment].
 - Holder duties [S171][S172]: follow the content standards; show the
   permit number on the account; advertise only from the registered
   account; let nobody else use it; check that advertisers are real, not

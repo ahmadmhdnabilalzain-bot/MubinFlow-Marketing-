@@ -131,7 +131,7 @@ use a phoneme where the sounds matter more than the spelling [S8].
 
 ## Choosing
 
-Read 2026-12-14 [S17407][S17405]: normalisation is on by default; a
+Read 2026-12-14 [S17407][S17405]: the default is `auto`; a
 larger model reads "$1,000,000" as one million dollars, a Flash
 model as "one thousand thousand".
 

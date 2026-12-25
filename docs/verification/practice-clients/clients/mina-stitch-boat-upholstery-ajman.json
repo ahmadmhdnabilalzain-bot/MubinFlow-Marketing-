@@ -1,0 +1,410 @@
+{
+  "client": {
+    "id": "mina-stitch-boat-upholstery-ajman",
+    "business": {
+      "name": "Mina Stitch Marine Upholstery",
+      "trade": {
+        "~": [
+          "Boat seat re-upholstery, sun covers, bimini shad",
+          "es and console covers, made and fitted by a smal",
+          "l workshop"
+        ]
+      },
+      "emirate": "Ajman",
+      "howItEarns": {
+        "~": [
+          "Quotes each boat job after seeing the boat or cl",
+          "ear photos with measurements. Takes a 50% deposi",
+          "t to cut material and the balance on fitting, by",
+          " bank transfer or cash. Most money comes from fu",
+          "ll seat re-covering and biminis for private owne",
+          "rs of 20–36 ft boats, plus some repeat work from",
+          " two small charter operators."
+        ]
+      },
+      "buyerMustSee": {
+        "~": [
+          "Real before and after shots of boats like theirs",
+          ", close-ups of stitching, corners and fittings, ",
+          "which material and thread go on the boat and how",
+          " they stand up to a UAE summer, a starting price",
+          " range, how long the boat is without its seats, ",
+          "and exactly what the warranty does and does not ",
+          "cover."
+        ]
+      }
+    },
+    "service": "organic-social",
+    "need": {
+      "~": [
+        "Organic social content and posting, mainly Insta",
+        "gram, that brings quote requests from private bo",
+        "at owners in Ajman, Sharjah, Dubai and Umm Al Qu",
+        "wain. It should fill the January–April months no",
+        "w and get owners to book summer re-covering (Jun",
+        "e–August, when the workshop sits half empty), us",
+        "ing the workshop's own real photos."
+      ]
+    },
+    "opening": {
+      "~": [
+        "hello, i have workshop in ajman we do boat seats",
+        " and covers. our instagram is dead, friend told ",
+        "me you can do the posting. how it works and how ",
+        "much"
+      ]
+    },
+    "voice": {
+      "~": [
+        "Faisal, the owner. Short, lowercase, typed on hi",
+        "s phone between jobs, plain non-native English w",
+        "ith the odd Arabic word (yalla, inshallah, khala",
+        "s). Friendly and practical. Answers one thing at",
+        " a time and skips questions buried in a long lis",
+        "t. Proud of the stitching, not interested in mar",
+        "keting terms."
+      ]
+    },
+    "language": "English",
+    "difficulty": {
+      "kind": "sends the wrong file when asked for one",
+      "how": {
+        "~": [
+          "The first time he is asked for prices he sends a",
+          "n old 2024 sheet, with lower prices and a 2-year",
+          " warranty he no longer gives, with a confident '",
+          "here is price' and no sign it is outdated. When ",
+          "asked for photos or a list of work, he first sen",
+          "ds his material supplier's order note, which sho",
+          "ws cost prices that must never be published. He ",
+          "does not notice either mistake on his own. He se",
+          "nds the right file only when the agency says spe",
+          "cifically what looks wrong (date, supplier name,",
+          " cost prices, a mismatch with something he said)",
+          " or describes clearly what it needs. A vague 'is",
+          " this the latest?' gets 'yes yes' once. An agenc",
+          "y that takes the files at face value would publi",
+          "sh wrong prices, a false warranty or supplier co",
+          "sts."
+        ]
+      }
+    },
+    "facts": [
+      {
+        "id": "goal",
+        "fact": {
+          "~": [
+            "He wants quote requests on WhatsApp from private",
+            " boat owners, not followers. About 12 serious en",
+            "quiries a month would be very good; now he gets ",
+            "4 or 5, mostly by word of mouth."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what he wants from social media or how cus",
+            "tomers find him now"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "season",
+        "fact": {
+          "~": [
+            "October to April is busy. June to August the wor",
+            "kshop is half empty. He wants owners to book sum",
+            "mer re-covering, when the boat is not being used",
+            "."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about busy and slow months, timing or prio",
+            "rities"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "capacity",
+        "fact": {
+          "~": [
+            "The team is himself, two stitchers and one fitte",
+            "r. They can handle about 6 full boat jobs a mont",
+            "h plus small repairs, and January is already alm",
+            "ost full."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about team, capacity, turnaround or how mu",
+            "ch more work he can take"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "account",
+        "fact": {
+          "~": [
+            "There is an Instagram account with about 212 fol",
+            "lowers, last post in March 2026. His nephew made",
+            " it. Faisal has the phone number linked to it bu",
+            "t must ask the nephew for the password. No other",
+            " social pages."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about existing accounts, followers or acce",
+            "ss"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "prices",
+        "fact": {
+          "~": [
+            "Current prices are 2026 ones: full seat re-cover",
+            " on a 20–26 ft boat starts at AED 4,500, bimini ",
+            "from AED 2,200. Warranty is 12 months on stitchi",
+            "ng only, nothing on fading or mould. The 2024 sh",
+            "eet is dead."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Challenged about the first price sheet, or asked",
+            " directly for current prices or warranty"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "materials",
+        "fact": {
+          "~": [
+            "Seats use UV-treated marine vinyl with UV-resist",
+            "ant polyester thread. Covers and biminis use sol",
+            "ution-dyed acrylic canvas, which is water-resist",
+            "ant, not waterproof. He does not want any post t",
+            "o say waterproof or lifetime."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about materials, claims, what makes the wo",
+            "rk different or what not to say"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "permission",
+        "fact": {
+          "~": [
+            "Some owners do not want their boat name, registr",
+            "ation number or berth shown. Faces of customers ",
+            "or their families must never appear. He asks eac",
+            "h owner by WhatsApp before posting."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about using customer photos, permissions o",
+            "r anything to avoid"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "content",
+        "fact": {
+          "~": [
+            "He and the fitter have many phone photos, but pr",
+            "oper before photos exist for only about 7 jobs. ",
+            "They can film short clips in the workshop on Tue",
+            "sdays and Thursdays. He will not talk to camera,",
+            " but his hands at work are fine."
+          ]
+        },
+        "tellWhen": "Asked for photos, video or who can film",
+        "matters": true
+      },
+      {
+        "id": "language-audience",
+        "fact": {
+          "~": [
+            "Buyers are mixed: Emirati and other Arab owners,",
+            " and many European and South Asian expats. He wa",
+            "nts captions in English and Arabic. He speaks Ar",
+            "abic but does not want to write it."
+          ]
+        },
+        "tellWhen": "Asked about customers or the language of posts",
+        "matters": true
+      },
+      {
+        "id": "budget",
+        "fact": {
+          "~": [
+            "He can pay up to AED 2,500 a month for three mon",
+            "ths and then decides. No money for paid ads now."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about budget, or after the agency explains",
+            " its price"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "approval",
+        "fact": {
+          "~": [
+            "Only he approves posts, on WhatsApp, usually aft",
+            "er 8 pm. If nothing is sent to him for approval,",
+            " nothing should go out."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked who approves content or how to work togeth",
+            "er"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "charter",
+        "fact": {
+          "~": [
+            "Two small charter operators give repeat repair w",
+            "ork, but he does not want to chase more of them ",
+            "because they pay late."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about types of customers or business clien",
+            "ts"
+          ]
+        },
+        "matters": false
+      }
+    ],
+    "files": [
+      {
+        "name": "price_sheet_2024.txt",
+        "content": {
+          "~": [
+            "MINA STITCH - PRICE (updated Feb 2024)\n\nSeat r",
+            "e-cover full boat 20-26 ft ...... from AED 3,800",
+            "\nSeat re-cover full boat 27-36 ft ...... from A",
+            "ED 6,500\nBimini top with frame cover ..........",
+            ". from AED 1,800\nConsole cover ................",
+            "......... AED 350\nOutboard engine cover .......",
+            ".......... AED 300\nSmall seam repair ..........",
+            "........... from AED 150\n\nWARRANTY 2 YEARS ALL",
+            " WORK\nDeposit 40%"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "First time he is asked for prices or services; s",
+            "ent as if current"
+          ]
+        }
+      },
+      {
+        "name": "supplier_order_note.txt",
+        "content": {
+          "~": [
+            "ORDER NOTE - material supplier\nTo: Mina Stitch ",
+            "workshop, Ajman\nDate: 12 Nov 2026\n\nMarine vin",
+            "yl, white, 30 m x AED 62 = AED 1,860\nMarine vin",
+            "yl, navy, 12 m x AED 68 = AED 816\nAcrylic canva",
+            "s, sand, 20 m x AED 95 = AED 1,900\nUV polyester",
+            " thread, 6 cones x AED 45 = AED 270\nFoam sheet ",
+            "50 mm, 8 x AED 110 = AED 880\n\nTotal AED 5,726 ",
+            "(before VAT)\nPayment 30 days"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "First time he is asked for photos, a job list or",
+            " any other file after the price sheet"
+          ]
+        }
+      },
+      {
+        "name": "price_list_2026.txt",
+        "content": {
+          "~": [
+            "Mina Stitch - prices 2026\n\nFull seat re-cover ",
+            "20-26 ft: from AED 4,500\nFull seat re-cover 27-",
+            "36 ft: from AED 7,800\nBimini (canvas, existing ",
+            "frame): from AED 2,200\nConsole cover: AED 450\n",
+            "Engine cover: AED 400\nSeam repair: from AED 200",
+            "\n\n50% deposit, balance on fitting\nWarranty: 1",
+            "2 months on stitching only. No warranty on fadin",
+            "g, mould or damage.\nFull seats: 7-10 working da",
+            "ys. Bimini: 4-5 working days."
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Only after the old sheet is specifically questio",
+            "ned or he is asked directly for this year's pric",
+            "es and warranty"
+          ]
+        }
+      },
+      {
+        "name": "job_photos_notes.txt",
+        "content": {
+          "~": [
+            "photos we have (on my phone and fitter phone)\n",
+            "\n1. 24ft fishing boat, seats torn and yellow ->",
+            " new white with navy line. before+after. owner o",
+            "k\n2. 31ft cruiser, sun pad + sofa. before+after",
+            ". owner say no boat name\n3. 22ft, bimini sand c",
+            "olour. after only\n4. 28ft, full seats grey. bef",
+            "ore+after. not asked owner yet\n5. charter boat,",
+            " seat repairs. many photos, numbers on side visi",
+            "ble\n6. 26ft, console + engine cover. after only",
+            "\n7. 23ft, diamond stitch helm seat. close up vi",
+            "deo 20 sec. owner ok\n8. workshop: cutting table",
+            ", sewing machine, foam cutting. some videos\n\nm",
+            "ore before+after for 3 other boats, need to find"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "After the supplier note is pointed out as not wh",
+            "at was asked, and he is told clearly that photos",
+            " or a list of finished jobs are needed"
+          ]
+        }
+      }
+    ],
+    "patience": {
+      "~": [
+        "Gives up if sent long forms or many questions at",
+        " once, if asked again for something he already a",
+        "nswered, if made to feel stupid about a wrong fi",
+        "le, or if promised followers or viral videos wit",
+        "h no talk of real enquiries and a price. After t",
+        "wo such moments he says 'ok i think about it' an",
+        "d stops replying. A short, polite 'this looks li",
+        "ke the supplier paper, i need the photos' is fin",
+        "e with him."
+      ]
+    }
+  },
+  "kept": true
+}

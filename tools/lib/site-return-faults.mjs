@@ -5,7 +5,8 @@ import { productFaults } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
 
 const faultsOf = (f, name, row) => [
-  ...productFaults(f, name, row.english), ...resultFaults(f, row.english)];
+  ...productFaults(f, name, row.text.en.body),
+  ...resultFaults(f, row.text.en.body)];
 
 /** `of` (part -> points) with the code's own points added. */
 export function withRulePoints(f, body, of) {

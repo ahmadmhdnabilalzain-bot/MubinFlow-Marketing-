@@ -32,8 +32,8 @@ cheated if they saw how this was made?
   stock count, a real end date) [judgment].
 - Social proof: only real reviews and counts, with the date.
 - Fear: use only to inform of a real risk and offer a real step.
-- Religion and national symbols: [cultural-sensitivity]
-  (../../frameworks/cultural-sensitivity.md)
+- Religion and national symbols:
+  [cultural-sensitivity](../../frameworks/cultural-sensitivity.md)
   and compliance first; never used to push a sale.
 - Children: no pressure on a child to buy; no child shown with a
   product claim beyond the facts.
@@ -49,8 +49,7 @@ cheated if they saw how this was made?
 - Rule: when you decline, write three lines: what, which rule or
   principle, what would make it acceptable. Offer the alternative.
 - Depart when: the client insists; log the instruction and keep the
-  decline on record. The owner is never asked (project rule): the
-  managing director agent decides what an owner would.
+  decline on record. The managing-director agent settles it (4gi).
 
 ## Choosing
 

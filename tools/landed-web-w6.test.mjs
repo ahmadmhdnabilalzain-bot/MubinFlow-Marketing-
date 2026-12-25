@@ -37,7 +37,14 @@ test('the catalogue holds at least 80 named techniques', () => {
 });
 
 test('every technique has the fields and a code block', () => {
-  for (const t of techniques) {
+  // 4ep: a GSAP entry is only a note that points elsewhere, with no code
+  const out = techniques.filter((t) => /GSAP/.test(t.name));
+  assert.equal(out.length, 3);
+  for (const t of out) {
+    assert.match(t.body, /^Not used: GSAP is never used on any site\./m);
+    assert.doesNotMatch(t.body, /^```/m, `${t.name}: no code`);
+  }
+  for (const t of techniques.filter((x) => !out.includes(x))) {
     for (const k of FIELDS) {
       assert.match(t.body, new RegExp(`^- ${k}: `, 'm'), `${t.name}: ${k}`);
     }
@@ -82,7 +89,9 @@ test('the index links every file and the router has its line', () => {
 test('sources S900 onward are registered and cited', () => {
   const src = read(path.join(PACK, 'sources.md'));
   const cited = read(path.join(DIR, 'index.md')) + files
-    .map((f) => read(path.join(DIR, f))).join('\n');
+    .map((f) => read(path.join(DIR, f))).join('\n')
+    // 4ep: a GSAP page's source is cited by the vendor reads alone
+    + read(path.join(DIR, 'vendor-reads.md'));
   for (let n = 900; n <= 926; n += 1) {
     assert.match(src, new RegExp(`^## S${n}$`, 'm'), `S${n} missing`);
     assert.match(cited, new RegExp(`\\[S${n}\\]`), `S${n} never cited`);

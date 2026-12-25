@@ -1,4 +1,4 @@
-# Scenarios for the CRO Specialist pack: senior-bar build
+# Scenarios for the Conversion Specialist pack: senior-bar build
 
 Each scenario gives the full input. The agent under test may use only
 the pack. Clients are fictional. Numbers are invented.

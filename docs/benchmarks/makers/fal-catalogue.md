@@ -9,6 +9,12 @@ Topaz models are left out (owner decision, `LEDGER.md` 4do). Removed and
 deprecated entries, training endpoints, 3D, text and vision models are
 out of scope here.
 
+Record only: being listed here does not mean we use it. Our pictures are
+Nano Banana 3, Flux 3.1 or Muse Image 2; our films Muse Video 2 or Happy
+Wan (not Prime); our voice Eleven v4. No lip-sync tool on a finished clip,
+no generation upscaler, nothing past 1080p, and no generated music in a
+client piece until the agency plan (`org/settled/README.md`).
+
 Line key: `id`, title, then the price text, then inputs (`*` required)
 with the limits the OpenAPI states. Limits not stated by the endpoint are
 not guessed.

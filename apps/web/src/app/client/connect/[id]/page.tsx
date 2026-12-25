@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { withBase } from "../../../../lib/base-path";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -11,6 +11,7 @@ import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
 import { Button } from "../../../../components/ui/button";
+import { appLine } from "../../../../lib/app-lines";
 import { pageTitle } from "../../../../lib/page-title";
 import { ADS_PLATFORMS } from "@payroll/contract";
 import { loadServer } from "../../../../server/load";
@@ -69,9 +70,10 @@ export const generateMetadata = pageTitle("clientConnectId");
 
 export default async function Connect({ params, searchParams }:
   { params: Promise<{ id: string }>;
-    searchParams?: Promise<{ order?: string }> }) {
+    searchParams?: Promise<{ order?: string; e?: string }> }) {
   const raw = (await params).id;
-  const order = (await searchParams)?.order;
+  const q = await searchParams;
+  const order = q?.order;
   // an ads platform of the ads order's form: its own page, one button
   if ((ADS_PLATFORMS as readonly string[]).includes(raw)) {
     return adsPage(raw, order);
@@ -79,6 +81,7 @@ export default async function Connect({ params, searchParams }:
   const platform = platformParam(raw);
   const seat = await requireClientPerson();
   const t = await getTranslations("me.connect");
+  const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
   const p = await getTranslations("me.setup.platform");
   const r = await setupOf(seat, seat.client);
   const v = r.ok ? r.value : null;
@@ -109,6 +112,12 @@ export default async function Connect({ params, searchParams }:
       <p className="mt-3 text-sm" data-testid="consent">
         {t("consent", { p: name })}</p>
     </Card>
+    {platform === "google-ads" && (q?.e === "pause" || q?.e === "unlink")
+      ? <p role="alert" dir="auto" data-testid={q.e === "pause"
+        ? "not-paused" : "not-disconnected"}
+      className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
+      {appLine("ads-app", q.e === "pause" ? "notPaused"
+        : "notDisconnected", lang)}</p> : null}
     {lapsed ? <p role="alert" data-testid="lapsed"
       className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
       {t("ended", { p: name })}</p> : null}

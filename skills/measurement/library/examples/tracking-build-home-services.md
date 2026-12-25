@@ -24,7 +24,8 @@ the main lead; most customers are on mobile and on Google Search ads.
 ## Choices and why
 
 - Server container proposed and declined: spend too low.
-- Consent mode advanced; update on return visit tested.
+- Consent mode advanced (the client's lawyer accepted cookieless pings in
+  writing; until then, basic); update on return visit tested.
 - Sector lookback 30 days.
 - Weekly check: calls logged by the office against `phone_call` events.
 
@@ -51,7 +52,7 @@ the main lead; most customers are on mobile and on Google Search ads.
 
 ## Plan and checker
 
-Run `node skills/measurement/scripts/check-tracking-plan.mjs plan.json`.
+The check runs on your text (`scripts/check-tracking-plan.mjs`).
 Expected: `PASS: no flags`.
 
 ```json

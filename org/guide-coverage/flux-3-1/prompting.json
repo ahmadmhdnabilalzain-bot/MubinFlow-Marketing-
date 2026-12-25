@@ -1,0 +1,457 @@
+{
+ "pages": [
+  {
+   "url": "bfl:guides/prompting_summary.md",
+   "read": "2026-12-24",
+   "sha256": "853d691d37381b589a33f5f537fbeab7c37e515509866ba10520ce0be78570c7",
+   "advice": [
+    {
+     "say": "start pages",
+     "leftOut": "index or overview; the advice is on the pages it lists"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_basics.md",
+   "read": "2026-12-24",
+   "sha256": "af1e67a58f40b81031fe6a3fb8d08615ba045a693c2ceac4aed92a39dcf4d89b",
+   "advice": [
+    {
+     "say": "finished picture, short to long",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "sentences for relations",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "one change at a time",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "quote words and place them",
+     "in": "picture-flux-3-1.md#Text in pictures"
+    },
+    {
+     "say": "refer to images by position",
+     "in": "picture-flux-3-1.md#References"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_building.md",
+   "read": "2026-12-24",
+   "sha256": "fd28b842e508e15b628ee1b58c83fc23ed70f380f06060ecdf61ea74be9dd543",
+   "advice": [
+    {
+     "say": "structure and word order",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "no quality tags",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "several subjects and relations",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "framing first",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "style and effects",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "camera language and light",
+     "in": "picture-flux-3-1.md#Realistic photographs"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_style.md",
+   "read": "2026-12-24",
+   "sha256": "3e3acfeff63fdf2477b59c18fe3bdb4e80a9d6e24affbd674cf7e07ad1ba1490",
+   "advice": [
+    {
+     "say": "era, camera, film stock and look",
+     "in": "picture-flux-3-1.md#Realistic photographs"
+    },
+    {
+     "say": "name the light and what it does",
+     "in": "picture-flux-3-1.md#Realistic photographs"
+    },
+    {
+     "say": "hex colours",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "words, place, type, boxes, proofread",
+     "in": "picture-flux-3-1.md#Text in pictures"
+    },
+    {
+     "say": "style picture",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "art style cards",
+     "leftOut": "art-style lists are our own craft packs’ job"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_technical.md",
+   "read": "2026-12-24",
+   "sha256": "7255ac71170e32f4b9af00c84f758be0be57e125ae639c4e89a35bb0051ccd05",
+   "advice": [
+    {
+     "say": "ratio agrees with prompt",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "positive phrasing",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "ratios and sizes",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_layout.md",
+   "read": "2026-12-24",
+   "sha256": "6002fd5d70a9f8e2e52126172f730c94b013e1820ae53764bb9bcbf5e8ee3b00",
+   "advice": [
+    {
+     "say": "caption, ids, sizes, positions",
+     "in": "picture-flux-3-1.md#Layout boxes"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_reference.md",
+   "read": "2026-12-24",
+   "sha256": "06b23ac2cb37e3b5a4701aa9ff6a5625749b7ffa9a7063d3f62477046efd3fe4",
+   "advice": [
+    {
+     "say": "camera and lighting cheat sheets",
+     "in": "picture-flux-3-1.md#Realistic photographs"
+    },
+    {
+     "say": "no negative field",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "FLUX.2 and Kontext notes",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_usecases.md",
+   "read": "2026-12-24",
+   "sha256": "6a75eb473857e5b912b256e82b999fd0e111a730a866ddd31c1414c7c5575762",
+   "advice": [
+    {
+     "say": "use case list",
+     "leftOut": "index or overview; the advice is on the pages it lists"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_editing_overview.md",
+   "read": "2026-12-24",
+   "sha256": "2f00383e0afa70cf821519267addf2855914274c2e4ed3b8aae5bffd8b7b00a8",
+   "advice": [
+    {
+     "say": "instruction and positions",
+     "in": "picture-flux-3-1.md#Editing"
+    },
+    {
+     "say": "boxes when several match",
+     "in": "picture-flux-3-1.md#Editing"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_editing_single_reference.md",
+   "read": "2026-12-24",
+   "sha256": "514181197cc2745febfb08386cd0eb7be089f54e822361dfe318a4ab36a83650",
+   "advice": [
+    {
+     "say": "target, change, what stays",
+     "in": "picture-flux-3-1.md#Editing"
+    },
+    {
+     "say": "edit record",
+     "in": "picture-flux-3-1.md#Editing"
+    },
+    {
+     "say": "hex and quoted text",
+     "in": "picture-flux-3-1.md#Editing"
+    },
+    {
+     "say": "background and pose",
+     "in": "picture-flux-3-1.md#Editing"
+    },
+    {
+     "say": "the edit-type examples from FLUX.2",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_editing_multi_reference.md",
+   "read": "2026-12-24",
+   "sha256": "3a600b4ca387a37329842f3823b2e2ac3e5c71abc9a8c6cf87df87bf19d29fab",
+   "advice": [
+    {
+     "say": "roles, order, relations",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "boxes across images",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "the FLUX.2 use cases",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_character_consistency.md",
+   "read": "2026-12-24",
+   "sha256": "da24fa0562004dcc59f2f9e8187eb427a9161bf8e2745dccb4fa1ace07573903",
+   "advice": [
+    {
+     "say": "keep subject by references; check details",
+     "in": "picture-flux-3-1.md#Series and film frames"
+    },
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_clothing_tryon.md",
+   "read": "2026-12-24",
+   "sha256": "57d165d8de9ed2c0b241ce9f3ca8a987d2922e2ae7c5eb5b6483d261f1aaaf25",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_controlnets.md",
+   "read": "2026-12-24",
+   "sha256": "681be1d1d6c9b118951bb3bbace9b24a40912625fb11d1b3dd02d81b68013e86",
+   "advice": [
+    {
+     "say": "name which picture gives the pose",
+     "in": "picture-flux-3-1.md#Editing"
+    },
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_drawing_rendering.md",
+   "read": "2026-12-24",
+   "sha256": "01c4d81b22c255aa7b7cf216be5ffd7bdc50fde3f60c4942b083112ea06cf43d",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_interior_design.md",
+   "read": "2026-12-24",
+   "sha256": "7c3f3cf63821a3b2e2d4af34e5d41869f757258a6280fcfb4ad814051e6061a2",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_lighting_weather.md",
+   "read": "2026-12-24",
+   "sha256": "539dbb0d9020a6e2f800fdf4571886802493d0a483e66e9cef82fff073d0b9c8",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_multi_image_compositing.md",
+   "read": "2026-12-24",
+   "sha256": "42cff3f095a2db3206f40758ec705ae033b7e527fb7f74979b0b034aa517e2da",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_object_removal.md",
+   "read": "2026-12-24",
+   "sha256": "dd450f1cd17d321635df9b5107585ed698c633ba20d9cccd9aa9d136aedcfb22",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_person_in_scene.md",
+   "read": "2026-12-24",
+   "sha256": "6343d84015a97729b358957e6cf1c8d4f90db646bcab881072549ca28eb207e2",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_product_consistency.md",
+   "read": "2026-12-24",
+   "sha256": "948d68b279b437b8b27f0acda1640c0b5ac3ecce089014e76e16abebf4f2f4e4",
+   "advice": [
+    {
+     "say": "keep subject by references; check details",
+     "in": "picture-flux-3-1.md#Series and film frames"
+    },
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_style_transfer.md",
+   "read": "2026-12-24",
+   "sha256": "7f07b176e0cfa95b7778b47b0719e5994c0be1fe7eaa9214da04860eabc5ec5f",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_hex_color_prompting.md",
+   "read": "2026-12-24",
+   "sha256": "03ee936e51c9dddef9be2b4e4d7b0f37f845dfccb2bd9a431615360cb90993b8",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_infographics.md",
+   "read": "2026-12-24",
+   "sha256": "2cc88b93ae787f6edefddc576c20ae3a686367ccef76982fb7a395683f0fa402",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_json_prompting.md",
+   "read": "2026-12-24",
+   "sha256": "9d2cf3d10dc955871b215f5b9a6e82eb3e584dbd5da086e96c292392cfcafd15",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_multi_language.md",
+   "read": "2026-12-24",
+   "sha256": "7acae01c610d967cb159343f97788c9b6e2aa1366a05198590ef54073ef03027",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_photorealistic.md",
+   "read": "2026-12-24",
+   "sha256": "53df14a6c6ab8bdb6462b2283dea03184cfe82c5c6588c38b33fc82b730abb72",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_product_mockups.md",
+   "read": "2026-12-24",
+   "sha256": "cc5e5eb4874553b2c790eb38d4694233988935d6e8ced0d6ece621460d82547b",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_typography_design.md",
+   "read": "2026-12-24",
+   "sha256": "9c0bdf7741620767f519d482aac3212abeb0df154aaa4c56f5fad7f4ed3fae5b",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_ui_mockups.md",
+   "read": "2026-12-24",
+   "sha256": "a8bffa5668609746c6c62062c51f1dd31174351a3a64ef10846c5041f1d12646",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_world_knowledge.md",
+   "read": "2026-12-24",
+   "sha256": "eee58bb5befa3629df2df659bad3e0c8d19833708a11b12ac94b351e08bdcf7e",
+   "advice": [
+    {
+     "say": "FLUX.2 use case page",
+     "leftOut": "examples and limits are FLUX.2, another model"
+    }
+   ]
+  }
+ ]
+}

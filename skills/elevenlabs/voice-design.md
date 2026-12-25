@@ -1,6 +1,6 @@
 # Voice design and remix
 
-Verified: 2026-12-14
+Verified: 2026-12-24
 
 Voice Design makes a new voice from a written description. It is a provider-app
 tool: choose by the automated listening check, then record the id (see
@@ -12,8 +12,10 @@ Returns a list of previews, each with a `generated_voice_id` and a base64
 mp3 sample [S41].
 
 - `voice_description` (required): the description.
-- `model_id`: `eleven_multilingual_ttv_v2` (default) or `eleven_ttv_v3`
-  [S41].
+- `model_id`: `eleven_multilingual_ttv_v2` (default), `eleven_ttv_v3`
+  or `eleven_ttv_v4`; name `eleven_ttv_v4` for a voice used on v4
+  [S17442]. On it `loudness` is not taken (describe it in words) and
+  `guidance_scale` runs 2.5 to 7.5 [S17442].
 - `text`: 100 to 1,000 characters; or `auto_generate_text` (default
   false) to write a fitting sample [S41].
 - `loudness`: -1 to 1, default 0.5; 0 is about -24 LUFS [S41].
@@ -25,8 +27,8 @@ mp3 sample [S41].
 - `quality`: higher is better output but less variety [S41].
 - `stream_previews` (default false): return ids only; stream each preview
   from the stream endpoint [S41][S48].
-- `reference_audio_base64` and `prompt_strength`: only with
-  `eleven_ttv_v3`; 0 is almost no prompt influence, 1 almost no
+- `reference_audio_base64` and `prompt_strength`: not on
+  `eleven_multilingual_ttv_v2`; 0 is almost no prompt influence, 1 almost no
   reference influence [S41].
 - `remixing_session_id`, `remixing_session_iteration_id`: group
   previews in one session [S41].
@@ -55,6 +57,9 @@ description and seed with it.
 
 ## Use
 
+The adapter cannot make these calls: plan design as a change request, or
+ask the client for a voice id they designed in their own account.
+
 1. Write the description as a casting note: age feel, register, accent,
    pace, warmth, setting ("calm Gulf Arabic woman in her thirties,
    unhurried, clear consonants") [judgment].
@@ -68,6 +73,10 @@ description and seed with it.
    imitate a real person; the policy forbids impersonation [S14].
 5. For an accent, judge it by the reader panel (Arabic editor and Gulf reader):
    no page promises a Gulf accent from a description [judgment].
+
+Name the language and regional variant in the first sentence; say
+intonation when you mean intonation, since "accent" can shift the
+dialect; leave effect words such as reverb or phone out [S17443].
 
 ## Traps
 
@@ -87,7 +96,7 @@ description and seed with it.
   seed recorded; the description is the brief.
 - A voice that is nearly right: Remix at its lower default guidance
   of 2, one change at a time, not a fresh design.
-- A founder's own voice for their own channel: not design; a clone
-  with written consent ([voices](voices.md)).
+- A founder's own voice: their own recording, never a clone
+  ([voices](voices.md)).
 - A library voice that already fits: use it; design only when
   casting by listening has failed twice.

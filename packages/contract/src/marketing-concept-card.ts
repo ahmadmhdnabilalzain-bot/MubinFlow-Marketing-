@@ -59,8 +59,11 @@ export const MarketingConceptCard = z.strictObject({
   lead: Field(260),
   /** Colour roles from the kept palette, type, material. */
   look: Field(320),
-  /** One signature movement. */
-  motion: Field(200),
+  /** The four moments of the opening, one short line each (5cd). */
+  motion: Field(700),
+  /** How the movement is made; the pick chooses it. A card filed
+   * before this field has none. */
+  suits: z.enum(["live-3d", "film", "made-3d"]).optional(),
   /** One of the sheet's list, and why it fits. */
   sectorPattern: Field(200),
 });

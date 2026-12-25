@@ -104,7 +104,7 @@ File: seo-specialist/playbooks/monitoring-report.md
 ### Q14
 Cadence for a small one-language client?
 
-Expected: Monthly report with a light weekly alert check.
+Expected: Monthly report; the client's own team watches its alerts.
 
 File: seo-specialist/playbooks/monitoring-report.md
 

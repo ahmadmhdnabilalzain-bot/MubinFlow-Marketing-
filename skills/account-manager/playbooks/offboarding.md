@@ -1,5 +1,8 @@
 # Playbook: pause, cancel and offboard a client
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 ## Trigger
 
 A client says they are leaving, pauses the package, or the paid term
@@ -32,10 +35,9 @@ onboarding, and the licence record for assets
 
 ## Who decides
 
-- The managing-director agent settles anything that changes what the public sees
-  under
-  a brand, spends money, contacts people, or deletes live
-  data or accounts. You prepare the proposal with a recommendation.
+- The owner decides anything that changes what the public sees under a
+  brand, spends money, contacts real people, or deletes live data or
+  accounts. You send the proposal with a recommendation.
 - The client decides what they take back, when, and in what format.
 - No refund, credit or waived fee exists to offer.
 
@@ -52,8 +54,8 @@ onboarding, and the licence record for assets
    status: finished, finishing before the end date, stopped. For each
    stopped piece say what is owed and what the client keeps. Done when
    no item is "in progress" without a decision.
-4. **Settle the month.** Take the month position: fees invoiced, paid,
-   part-paid, media spend, hours used against the pool. State the
+4. **Settle the month.** Take the month position: fees invoiced and paid,
+   media spend, hours used against the pool. State the
    amount due or owed in AED (no VAT is charged), and
    the due date. Done when the figures match the ledger and the
    owner has the proposal for any write-off.
@@ -75,8 +77,7 @@ onboarding, and the licence record for assets
    personal data: return or erase them as the contract and the
    [data protection file](../../compliance/data-protection.md) say,
    and keep only what the law or the contract requires, for the stated
-   period [S33] [judgment]. The managing-director agent approves any deletion of
-   live
+   period [S33] [judgment]. The owner approves any deletion of live
    data, and the client confirms what is theirs. Done when each data set shows
    "returned" or "erased" with a
    date and the retained items state the reason and period.
@@ -105,11 +106,11 @@ onboarding, and the licence record for assets
 ## Decision points
 
 - The client asks to leave mid-month with work in flight: finish what
-  is nearly done, stop the rest in writing, and settle pro rata only
-  if the contract says so [judgment].
-- Payment is overdue: follow the late-payment steps in
-  [commercial basics](../frameworks/commercial-basics.md); never hold
-  access, files or data back as leverage.
+  is nearly done and stop the rest in writing; no refund or pro-rata sum
+  is offered.
+- An unpaid order simply does not start ([commercial basics](
+  ../frameworks/commercial-basics.md)); never hold access, files or data
+  back as leverage.
 - The client wants the agency to keep running the ads for a short
   period: that is a new order, not part of the close.
 
@@ -136,7 +137,6 @@ wait for the owner.
 - Pause of one to three months: freeze scope, keep access, agree a
   restart date.
 - Term ends and client leaves: full close pack and the final report.
-- Client leaving with an unpaid invoice: close pack proceeds; the debt
-  follows the [chase](../library/g8/chase-payment.md) path.
+- Client leaving with an unpaid order: it never started; close the case.
 - Client wants a data deletion: the client confirms what is theirs;
-  the managing-director agent approves the deletion of live data.
+  the owner approves the deletion of live data.

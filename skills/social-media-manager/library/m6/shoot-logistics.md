@@ -6,6 +6,9 @@ The [permits checklist](../../checklists/creator-and-shoot-permits.md)
 holds permits. This file holds the day: call sheet, location rules, kit,
 people and the plan B.
 
+**Advice only: not a service we sell.** We do no shoots; this is for a
+client who runs its own.
+
 ## When to use, and when not
 
 Use for any shoot with a crew, a creator, talent or a public location.

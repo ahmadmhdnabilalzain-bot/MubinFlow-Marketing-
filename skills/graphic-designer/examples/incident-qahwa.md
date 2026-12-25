@@ -7,8 +7,8 @@ Playbook: `playbooks/incident-response.md`.
 14:10, the account lead: the Arabic headline on a web banner has gaps
 between the letters. The client's authorised user is in a meeting until
 16:30. The files out: 6 stories, 6 feed posts, 5 web banners, 3 roadside
-screens (8-second slots), 6 WhatsApp images, and 2 A5 flyer batches
-already at the printer: 28 assets for a launch week.
+screen files the client runs (8-second slots), 6 WhatsApp images, and 2 A5
+flyer batches already at the printer: 28 assets for a launch week.
 
 ## Cause (14:25)
 
@@ -35,9 +35,9 @@ report.
 1. 14:35 first, the hold request for queued files, sent to each channel
    owner as an urgent `stop-rule` escalation. Then the price claim
    error and the missing licence line to `compliance` and the account
-   lead, in writing, with the files listed. The printer is told by the
-   account lead to hold the flyer batches; the designer does not call
-   the printer's press.
+   lead, in writing, with the files listed. The account lead asks the
+   client to have the printer hold the flyer batches; nobody of ours
+   calls the printer.
 2. 14:45 to 15:45 relink price, licence line and copy from the deck by
    token; remove the tracking; embed the licensed face; new versions v4;
    old files marked SUPERSEDED.

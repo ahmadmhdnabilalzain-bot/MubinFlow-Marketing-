@@ -57,7 +57,7 @@ the rows for your unit first (`CC1*.md`, `cc2*.md`, `cc3*.md`, `cc4*.md`).
   with counts and span shown, the two-source rule before a trend is
   called, and a sensitivity screen with red gates (religion, royals,
   politics, tragedy, other brands' crises) in English and Arabic.
-  Read `skills/trend-analyst` first.
+  Read `skills/trends` first.
 - **CB16 Gulf Arabic lexicon.** New files
   `packages/engine/src/marketing/lexicon-*.ts` with tests: Gulf and
   Saudi usage by country,

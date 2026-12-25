@@ -131,8 +131,8 @@ an excuse. The sentences are in the common results-wording playbook.
 
 ## 6. The results note
 
-One page, in the client's language (English or Modern Standard Arabic;
-both when the client's voice file says so). In order:
+One page, in the language or languages the client asked for (Arabic is
+Modern Standard unless the client asks for a dialect). In order:
 
 1. **The question** as the client asked it, and which of the four kinds
    it is.

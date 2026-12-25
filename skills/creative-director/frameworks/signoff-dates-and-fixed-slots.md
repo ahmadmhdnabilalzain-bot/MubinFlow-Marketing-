@@ -28,9 +28,9 @@ full, read the negotiation checklist and buying procedure in
    start) carries a flexible slot of three days either side
    ([2027 planner](../../uae-market/planner-2027.md)); count the
    worst case of the range.
-3. **List three working patterns:** the client approver's, the
-   seller's and your own producer's. A private firm picks its own
-   week, so ask the approver, never assume
+3. **List two working patterns:** the client approver's and the
+   seller's (our own work is queued runs). A private firm picks its
+   own week, so ask the approver, never assume
    ([working week](../../uae-market/working-week.md)).
 4. **Walk back from the live date** with each step on its owner's
    calendar: live date, seller's material deadline (in working days
@@ -99,15 +99,14 @@ stay with the client's release
 
 When a client or vendor states the hours it works ("Sunday to Thursday,
 10 to 14"), the schedule is built from those windows, not from days.
-Run `node skills/creative-director/scripts/hours-fit.mjs <plan.json>`
+Apply by reading `skills/creative-director/scripts/hours-fit.mjs <plan.json>`
 for the earliest finish or the fail.
 
 1. **List each party's windows:** day, open, close.
 2. **Place every step,** QC and export included, only inside a
    window; sum the hours needed against the hours open. Done when the
    table shows each step in a window.
-3. **If it does not fit,** name the honest date or the overtime, with
-   its cost on the cost sheet.
+3. **If it does not fit,** name the honest date.
 4. **The message to the client must match the table line for line.**
 
 Worked case (invented, Najm Pools): the approver is open Mon 1 March
@@ -115,7 +114,7 @@ Worked case (invented, Najm Pools): the approver is open Mon 1 March
 hours, QC and export 1. Hours open from Mon 09:00: 6; needed: 4. Edit
 Mon 10:00 to 12:00 (2 hours), the last edit hour and QC and export
 Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
-1 hour short: say so, with the next window or the overtime price.
+1 hour short: say so, with the next window.
 
 ## Failure modes
 
@@ -131,7 +130,7 @@ Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
 - Ask the seller for swap rights on a fixed slot: fits OOH, cinema and
   broadcast slots; get the swap in writing before booking.
 - Stated hours inside a day (prayer, school, iftar): fits any
-  schedule that touches an on-site shoot or a launch moment.
+  schedule that touches the client's own filming or a launch moment.
 - Two versions staged for a date set by announcement (Ramadan start,
   Eid): fits all seasonal work; release on the announcement.
 - Add a review lap per approver: fits government and regulated work.

@@ -1,6 +1,8 @@
 # Copy deliverable (`copy-deliverable`)
 
 - Client: Rasid Pay (fictional)
+- Note: app-store listings are not on our list of services; the listing
+  here shows the method only.
 - Version: v1, 2026-12-11
 - Author: `copywriter`
 - Status: in review

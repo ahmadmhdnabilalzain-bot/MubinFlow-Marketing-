@@ -1,5 +1,9 @@
 # Aerial, drone and time-lapse
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used.
+
 Verdict: **Route with a limit**
 
 Gap code: G16 (`capability-gaps-2.md`). No media was generated for this note:

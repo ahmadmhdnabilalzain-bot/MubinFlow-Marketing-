@@ -35,7 +35,7 @@ Verified: 2026-12-10
 3. **Say what and why in two lines** in plain English and Arabic; link
    to the privacy page and to the choices.
 4. **Place it so it does not break the page.** On phones, a bottom
-   sheet of at most 40% of the viewport that never covers the focused
+   sheet of at most a third of the screen that never covers the focused
    control (2.4.11); focus moves to it, `Esc` closes to "reject".
    [S10][judgment]
 5. **Store and replay the choice** and give a footer link to change it

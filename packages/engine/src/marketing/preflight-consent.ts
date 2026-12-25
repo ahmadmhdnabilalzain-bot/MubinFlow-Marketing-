@@ -17,6 +17,7 @@ import type {
 
 const EM = "skills/compliance/electronic-marketing.md";
 const TDRA = "S35 TDRA FAQs (SMS window)";
+const CALLS = "Cabinet Resolution 56 of 2024, art 5(3)";
 const Channel = z.enum(["email", "sms", "whatsapp", "push", "call",
   "other"]);
 const Input = z.strictObject({
@@ -35,6 +36,9 @@ const Input = z.strictObject({
   }).optional(),
   withdrawnRemoved: z.boolean().optional(),
   unsubscribeInPiece: z.boolean().optional(),
+  /** The client confirmed a window wider than 09:00 to 18:00 in
+   * writing; it still never passes 07:00 to 21:00. */
+  widerWindowConfirmed: z.boolean().optional(),
   /** Gulf clock time of the send, "HH:MM". */
   sendTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
 });
@@ -77,6 +81,24 @@ function basisHolds(f: z.infer<typeof Input>, hold: Hold): void {
     `The consent was given for ${given}, not for ${f.channel}.`);
 }
 
+/** Calls, SMS and WhatsApp promotion: the agency default 09:00 to
+ * 18:00; the TDRA outer limit 07:00 to 21:00 is open to messages only,
+ * and only when the client confirmed it in writing
+ * (org/settled/uae.json). */
+function sendWindow(f: z.infer<typeof Input>, hold: Hold): void {
+  if (!["sms", "whatsapp", "call"].includes(f.channel)) return;
+  const call = f.channel === "call";
+  const [from, to] = f.widerWindowConfirmed && !call
+    ? ["07:00", "21:00"] : ["09:00", "18:00"];
+  const source = call ? CALLS : TDRA;
+  if (f.sendTime === undefined) {
+    hold("send-time-missing", call ? "No time is given for the call."
+      : "No send time is given for the message.", source);
+  } else if (f.sendTime < from! || f.sendTime >= to!) hold(
+    "outside-send-window", `${f.sendTime} is outside ${from} to ${to}.`,
+    source);
+}
+
 /** Checks a send against the list's basis and the channel's rules. */
 export function marketingPreflightConsent(input: unknown):
   MarketingGateResult | MarketingPreflightRefusal {
@@ -92,12 +114,6 @@ export function marketingPreflightConsent(input: unknown):
   if (["email", "sms", "whatsapp"].includes(f.channel)
     && f.unsubscribeInPiece !== true) hold("no-unsubscribe",
     "The message has no way to unsubscribe.");
-  if (f.channel === "sms") {
-    if (f.sendTime === undefined) hold("send-time-missing",
-      "No send time is given for the SMS.", TDRA);
-    else if (f.sendTime < "07:00" || f.sendTime >= "21:00") hold(
-      "outside-sms-window", `${f.sendTime} is outside 07:00 to 21:00.`,
-      TDRA);
-  }
+  sendWindow(f, hold);
   return marketingPreflightResult("consent", holds);
 }

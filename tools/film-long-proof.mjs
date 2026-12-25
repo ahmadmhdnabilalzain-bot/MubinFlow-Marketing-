@@ -29,10 +29,12 @@ const hue = (n) => ((n * 2654435) % 0xffffff).toString(16)
   .padStart(6, '0');
 let n = 0; const log = [];
 const doors = { // stand-in shots: a lavfi colour clip, 9:16, per shot
-  budget: async () => ({ capUsd: 3, spentUsd: 0, dubMicros: () => 0 }),
+  budget: async () => ({ capUsd: 3, spentUsd: 0 }),
   animatic: async (shots, out) => { fs.writeFileSync(out, 'animatic');
     return { seconds: shots.reduce((a, s) => a + s.seconds, 0) }; },
   seconds: async () => 3, portrait: async () => ({ bytes: standInPng() }),
+  castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
+    reason: 'fits the character' }),
   faces: async () => 1, speech: async () => ({ bytes: Buffer.from('x') }),
   shot: async (a) => { log.push(`${a.fn} ${a.seconds} s`);
     const f = path.join(tmp, `stand-in-${++n}.mp4`);
@@ -81,7 +83,7 @@ const est = estimate(e.film);
 say(`estimated spend before making: $${(est.micros / 1e6).toFixed(2)} for `
   + `${est.seconds} s (${est.class})`);
 for (const cap of [2.5, 3]) {
-  const why = spendRefusal(e.film, { capUsd: cap, spentUsd: 0 });
+  const why = spendRefusal(e.film);
   say(`cap $${cap.toFixed(2)}: ${why.length ? `REFUSED: ${why[0]}`
     : 'inside the cap, may be made'}`);
 }

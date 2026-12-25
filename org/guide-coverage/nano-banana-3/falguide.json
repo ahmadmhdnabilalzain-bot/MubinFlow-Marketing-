@@ -1,0 +1,31 @@
+{
+ "pages": [
+  {
+   "url": "fallearn:how-to-use-nano-banana-3",
+   "read": "2026-12-24",
+   "sha256": "44d3e3211e787008bc19646b58c0a53f7d38b109b53956034db86eeb903e341b",
+   "advice": [
+    {
+     "say": "no quality tags; change then keep",
+     "in": "picture-nano-banana-3.md#Writing"
+    },
+    {
+     "say": "no surface words",
+     "in": "picture-nano-banana-3-road.md#Transparency, layers and cutouts"
+    },
+    {
+     "say": "endpoint inputs",
+     "in": "picture-nano-banana-3-road.md#Fields on fal"
+    },
+    {
+     "say": "link expiry and price",
+     "in": "picture-nano-banana-3-road.md#Safety and limits"
+    },
+    {
+     "say": "webhooks, MCP, Seedance pairing",
+     "leftOut": "fal’s queue and catalogue tooling is the adapter’s job"
+    }
+   ]
+  }
+ ]
+}

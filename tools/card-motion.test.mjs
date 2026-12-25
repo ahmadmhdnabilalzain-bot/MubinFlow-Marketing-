@@ -18,10 +18,10 @@ test('after the design comes the build, with nobody asked', () => {
 });
 
 test('a film the client asked for is still made first', () => {
-  const film = { ...picked, motion: { motion: 'animated' } };
+  const film = { ...picked, motion: { motion: 'film' } };
   assert.equal(cardNext(film).step, 'website-motion');
   assert.ok(cardSequence(film).includes('website-motion'));
-  assert.equal(cardNext({ ...picked, motion: { motion: 'static' } }).step,
+  assert.equal(cardNext({ ...picked, motion: { motion: 'live-3d' } }).step,
     'website-build');
 });
 

@@ -13,13 +13,17 @@ Rules and numbers: [measured QC](measured-qc.md),
 
 ## Steps
 
+You have no command line: these commands are run by the
+host or by someone with the tools. Ask for their output; with none,
+the row is `held for machine check`, never a pass.
+
 1. **Take the inputs.** The file as delivered, the brief, the platform
    list, the client's contract lines on loudness and captions, the cut
    sheet, the master (for a re-encode), the subtitle files. Done when each
    is named; a missing one is `held: <input>`, never assumed.
 2. **Write the eye pass.** Level, idea, weakest thing, from frames and
    the viewer's report. Done when it is on the record before any command.
-3. **Probe.** Run ffprobe into `scripts/probe-report.mjs` with the
+3. **Probe.** No gate probes files: read `scripts/probe-report.mjs` for the
    platform's spec. Done when each line reads pass, fail or held and the
    colour tags are named. A fail here goes back before step 4: measuring a
    wrong-rate file wastes the run.
@@ -65,7 +69,7 @@ A measured run is accepted into the verdict only if all hold:
   the detectors cannot see a morphed hand.
 - A broadcast or cinema delivery: sync against R37, loudness against the
   broadcaster's number, and hold the rows this pack cannot run (HDR,
-  IMF, DCP) for the colourist or the owner.
+  IMF, DCP) for the film editor or the owner.
 - A rush: steps 3, 4 and the loudness line are the floor; name the rest
   `held` ([under a deadline](../../playbooks/review-under-deadline.md)).
 
@@ -79,7 +83,7 @@ an SRT, 25 fps. Probe against `{"width":1080,"height":1920,"fps":25,
 planned fade; `freezedetect` clear; loudness I -15 LUFS against the
 client's -14 target: within the stated tolerance. Sync: 40 ms late on the
 voice-over, edit rule one frame at 25 fps: pass at the limit, noted.
-Timed text: 2 of 9 cues over 20 characters a second; fix list names cue
+Timed text: 2 of 9 cues over 17 characters a second; fix list names cue
 numbers 4 and 7. Verdict: return for tags and two cues; chosen route
 "floor plus text", rejected a VMAF run because Instagram re-encodes, and
 rejected the broadcast sync window because the file never airs.

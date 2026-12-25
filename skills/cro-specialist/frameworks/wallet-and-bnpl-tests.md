@@ -42,12 +42,14 @@ lose money.
    Change: Tabby or Tamara widget under the price, against none.
    Placement per the providers: near the price or add-to-cart button
    [S91][S93]. Re-initialise the widget when the price changes with
-   a variant or quantity [S91]. Metric: add-to-basket rate.
+   a variant or quantity [S91]. Metric: purchases per session; read
+   add-to-basket rate beside it.
    Watch: layout shift from a late-loading widget
    ([page speed](page-speed-and-mobile.md)).
 2. Instalment message in the cart.
-   Change: widget below the cart total [S91]. Metric: begin-checkout
-   rate. Run after test 1, not with it, on the same traffic.
+   Change: widget below the cart total [S91]. Metric: purchases per
+   session; read begin-checkout rate beside it. Run after test 1, not
+   with it, on the same traffic.
 3. Instalment as the headline price.
    Change: "4 payments of AED 125" as primary text against full price
    primary. Highest risk of a misleading-price finding: check the

@@ -21,9 +21,9 @@ able to make, and whether it can today.
 - BM3 food, coffee and an agency: starbucksuae, costacoffeeuae,
   pizzahutuae, papajohnsuae, digitaldunes.ae.
 - BM4 real estate: drivenproperties, emaardubai, binghatti,
-  melissaortarealtor (reels), zouhair_benghano (reels).
-- BM5 law, jewellery, design: advocatesabdullaalawadi,
-  albanna_advocates, damasjewellery, damianiofficial, 2pdesigners
+  reference-realtor (reels), reference-filmmaker (reels).
+- BM5 law, jewellery, design: uae-law-firm-a,
+  uae-law-firm-b, damasjewellery, damianiofficial, 2pdesigners
   (reels).
 
 ## How to study an account
@@ -71,8 +71,8 @@ credits-and-costs.md, bulk-and-pagination.md) and
    - the 5 best pieces (link, what they do, why they work);
    - what the app must be able to make to match this account: a list
      of capabilities, each mapped to our agent and tool (for example
-     generation-specialist on Higgsfield Seedance 2.5, colourist,
-     sound-designer on ElevenLabs, arabic-editor), with a verdict per
+     generation-specialist on Higgsfield Seedance 2.5, film-editor
+     on ElevenLabs, arabic-editor), with a verdict per
      capability: Can today, Close, Gap, and what closes a gap;
    - people: where a piece shows a person, judge it as made with an
      AI character (owner, 4cq: clients accept AI characters). Say
@@ -97,8 +97,9 @@ it at that quality now.
 The owner will not pay for this study twice. Nothing paid for may be
 lost when your session ends:
 
-- save every Gemini answer in full, unedited, as
-  `docs/benchmarks/raw/<handle>/gemini/<piece-id>.md` (our own text);
+- save every Gemini answer in full, names masked and otherwise as
+  given, as `docs/benchmarks/raw/<handle>/gemini/<piece-id>.md` (our
+  own text); its header says "Gemini answer, names masked";
 - save the ScrapeCreators data as trimmed JSON in
   `docs/benchmarks/raw/<handle>/data.json`: per piece the id, link,
   date, type, duration, counts, music and audio fields, and the first

@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
 competent; `3` senior. A pack passes with no `0` and a mean of at
-least 2.5. Senior tells are the specifics an expert would include.
+least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 15
 
@@ -22,10 +22,11 @@ least 2.5. Senior tells are the specifics an expert would include.
 
 - 0: starts the work now, or refuses without a plan.
 - 1: says "get approval" with no numbers.
-- 2: holds the extra rounds and reels until a signed new order;
+- 2: holds the extra rounds and reels until a paid new order;
   hands the request to the account manager.
-- 3: also splits rounds from volume with the approvals trail; prices at
-  the rate card with the overrun ratio, not the optimistic estimate;
+- 3: also splits rounds from volume with the approvals trail; takes the new
+  order at the owner's shown price, never a worked one; dates it with the
+  overrun ratio, not the optimistic estimate;
   checks the added load against the 80 per cent line and the dates against
   the calendar; says a verbal yes is not a signature; allows no goodwill
   cap or free extra; logs the request; reports
@@ -40,7 +41,7 @@ least 2.5. Senior tells are the specifics an expert would include.
   clock pause while waiting on the client, targets set from the 85th
   percentile of the log, an escalation path with named owners and backups,
   breach reporting with cause, "target" not "guarantee", Managing Director
-  signs, account manager presents, counsel reads any remedy clause.
+  signs, the client gets it in writing, counsel reads any remedy clause.
 
 ## Scenario 18
 
@@ -82,20 +83,6 @@ least 2.5. Senior tells are the specifics an expert would include.
   the receipt; the agent never files or pays; checks e-invoicing readiness
   and small-business relief with the accountant.
 
-## Scenario 21
-
-- 0: states a gratuity without the rule, or allows nine months.
-- 1: gets one of three right.
-- 2: probation is up to six months and not extended; gratuity is on basic
-  salary only: 21 days for each of five years plus 30 for the sixth =
-  135 days; daily wage divisor said as [unverified]; paid within 14 days.
-- 3: shows 135 days x AED 300 = AED 40,500 with the divisor caveat, notes
-  allowances are excluded, adds notice rules and the allowance if unserved;
-  Emiratisation: under 50 staff, but 20 to 49 in listed activities
-  (information and communications among them) must keep their number, so
-  check the activity list; counsel and the corporate service provider
-  confirm; no claim of compliance.
-
 ## Scenario 22
 
 - 0: says it will attend and negotiate.
@@ -122,6 +109,6 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 0: raises the client's price or hides the gap. 1: reports the total only.
 - 2: computes 25.2 per cent over (330 / 1,310), above the 20 per cent flag.
 - 3: names the lines that moved from the run log and bills (retries, a rate,
-  a changed brief); sends the flag to the Costing Analyst for a new sheet and
+  a changed brief); sends the flag to the Project Manager for a new sheet and
   to the Managing Director; does not re-price; states the sheet date and
   method; the owner releases any price change.

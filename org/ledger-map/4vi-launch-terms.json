@@ -109,7 +109,7 @@
   "evidence": [
    "tools/ledger-map.test.mjs"
   ],
-  "why": "invoice made by the business-kit designer, W-INVOICE-DESIGN"
+  "why": "invoice made by the logo designer, W-INVOICE-DESIGN"
  },
  {
   "id": "4vt",
@@ -1315,11 +1315,810 @@
  },
  {
   "id": "5ap",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/three-video-sources.test.mjs"
+  ]
+ },
+ {
+  "id": "5aq",
   "class": "fact",
   "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-three-video-sources.md"
+   "docs/history/chat-lead2-2026-12-23.md"
   ],
-  "why": "a one-time order, given out as one brief; its test follows"
+  "why": "a one-time order: the record holds the comparison again"
+ },
+ {
+  "id": "5ar",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/film-bar.test.mjs",
+   "docs/verification/film-debts.md"
+  ],
+  "why": "no film leaves uncompared; no real film compared yet"
+ },
+ {
+  "id": "5as",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/social-genfilm-takes.test.mjs",
+   "tools/social-genfilm-people.test.mjs"
+  ],
+  "why": "a wrong face is retaken once, then held; no real film yet"
+ },
+ {
+  "id": "5at",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-genfilm-prepared.test.mjs",
+   "packages/marketing/tests/marketing/services/mk-make.test.ts"
+  ],
+  "why": "each missing part refuses the film before anything is paid"
+ },
+ {
+  "id": "5au",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/film-watch-hold.test.mjs"
+  ],
+  "why": "every shot and cut is audited; the first is shown before more"
+ },
+ {
+  "id": "5av",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/social-genfilm-prepared.test.mjs"
+  ],
+  "why": "no shot is paid without a kept result or a test of both makers"
+ },
+ {
+  "id": "5aw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/lib/guide-coverage.mjs",
+   "tools/guide-coverage.test.mjs",
+   "tools/lib/guide-gate.mjs",
+   "tools/review-guide-gate.test.mjs",
+   "packages/media-gen/tests/review-guide-door.test.ts"
+  ],
+  "why": "a paid make is refused without a full, fresh guide record"
+ },
+ {
+  "id": "5ax",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/social-genfilm-rules.test.mjs",
+   "tools/social-genfilm-shape.test.mjs",
+   "tools/social-genfilm-title.test.mjs"
+  ],
+  "why": "shape and title built; writer asks for no title, kit part wired"
+ },
+ {
+  "id": "5ay",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/film-sizes.mjs",
+   "tools/film-sizes.test.mjs",
+   "packages/media-gen/tests/film-sizes.test.ts",
+   "packages/edit/tests/film-sizes.test.ts"
+  ]
+ },
+ {
+  "id": "5az",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-pool-conflicts.md"
+  ],
+  "why": "the audit by topic is briefed and begun"
+ },
+ {
+  "id": "5ba",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the social agents; the order code is briefed"
+ },
+ {
+  "id": "5bb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs",
+   "tools/site-bar-check.test.mjs",
+   "tools/rich-media-record.test.mjs",
+   "tools/site-optimise.test.mjs",
+   "tools/order-wiring.test.mjs",
+   "tools/sector-bar.test.mjs"
+  ],
+  "why": "black, one of three in the order, speed reported: in code"
+ },
+ {
+  "id": "5bc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the list and its blocks are briefed"
+ },
+ {
+  "id": "5bd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the blocks are briefed in w-every-no"
+ },
+ {
+  "id": "5be",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the logo agents; the road is briefed in w-logo-symbol"
+ },
+ {
+  "id": "5bf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the gates are briefed"
+ },
+ {
+  "id": "5bg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/line-audit.mjs",
+   "tools/line-audit.test.mjs"
+  ],
+  "why": "the check refuses a missing row; the reading is under way"
+ },
+ {
+  "id": "5bh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/settled/README.md",
+   "tools/line-audit.mjs"
+  ],
+  "why": "the tie rule is filed; the audit and the later steps are under way"
+ },
+ {
+  "id": "5bi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/site-v3-client/projects.md"
+  ],
+  "why": "the product is written down; the signed brief is not amended yet"
+ },
+ {
+  "id": "5bj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "the brief carries the limits; the order's go is not recorded yet"
+ },
+ {
+  "id": "5bk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "his words are filed; the amendment and its test are being made"
+ },
+ {
+  "id": "5bl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/gen-loop.json",
+   "tools/generation-lift.test.mjs"
+  ]
+ },
+ {
+  "id": "5bm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/model-ids.test.mjs"
+  ],
+  "why": "5.5 is refused; the app default and one check are being moved"
+ },
+ {
+  "id": "5bn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/runtime.json",
+   "tools/runtime-models.test.mjs"
+  ]
+ },
+ {
+  "id": "5bo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "his words are filed; the signature and new round are being made"
+ },
+ {
+  "id": "5bp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "his words are filed; the pick and the read of the round are under way"
+ },
+ {
+  "id": "5bq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/card-preview.mjs",
+   "tools/prompt-door.test.mjs",
+   "packages/media-gen/tests/written-prompt.test.ts",
+    "tools/prompt-set.test.mjs",
+   "docs/verification/prompt-door.md"
+  ],
+  "why": "no exact reviewed words, no payment; media_make and art scripts wait"
+ },
+ {
+  "id": "5br",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "code still drops a card by a word; the reader is not built"
+ },
+ {
+  "id": "5bs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "the screen choice and the walk-in are being built"
+ },
+ {
+  "id": "5bt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "why": "the opening is being built on its own branch"
+ },
+ {
+  "id": "5bu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/card-path.mjs"
+  ],
+  "why": "the planning step and the unaided run are being built"
+ },
+ {
+  "id": "5bv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-screens.mjs"
+  ],
+  "why": "screens can be filed on an order; the asking is being built"
+ },
+ {
+  "id": "5bw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "why": "the method and the missing tools are being built"
+ },
+ {
+  "id": "5bx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "why": "a reviewer reads the brief; practice clients are being built"
+ },
+ {
+  "id": "5by",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "why": "an agent leads the talk; the stages in code are coming out"
+ },
+ {
+  "id": "5bz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "why": "the chat is kept; the live signs are being built"
+ },
+ {
+  "id": "5ca",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/prices.json"
+  ],
+  "why": "one price file; setting it to 0 and its blocks are being built"
+ },
+ {
+  "id": "5cb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "why": "the walk still ends on a summary; full pages are being joined"
+ },
+ {
+  "id": "5cc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/build-match.mjs"
+  ],
+  "why": "the build is matched to the pick; the folio is being remade"
+ },
+ {
+  "id": "5cd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "the concept step asks for motion; all four moments are not yet held"
+ },
+ {
+  "id": "5ce",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "why": "the new home and the examples of several trades are being made"
+ },
+ {
+  "id": "5ci",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "why": "told to the makers of the screens; the check is being built"
+ },
+ {
+  "id": "5cl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the audit is still open; the app look follows it"
+ },
+ {
+  "id": "5cn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-cases.md",
+   "docs/briefs/w-clean-pool-rules.md"
+  ],
+  "why": "the website part is being written; no agent reads it yet"
+ },
+ {
+  "id": "5cr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the technical and hosting pages are being written"
+ },
+ {
+  "id": "5db",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the order of work; the lead's own conduct"
+ },
+ {
+  "id": "5dc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the lead's own conduct when it answers"
+ },
+ {
+  "id": "5dd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "deleted on 25 December; nothing is left to follow"
+ },
+ {
+  "id": "5de",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/org-23.test.mjs",
+   "tools/find-gone.mjs"
+  ],
+  "why": "the test reads every file; built on the branch"
+ },
+ {
+  "id": "5di",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-services-only-five.md"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5dj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/packages.json"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5dk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/service-chats.json"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5dx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's own plan; holds until the owner asks"
+ },
+ {
+  "id": "5dw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/pay-first.test.mjs"
+  ],
+  "why": "website held; an old study road still makes work unpaid"
+ },
+ {
+  "id": "5dv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-client-references.md"
+  ],
+  "why": "asked today, but as a must, and no maker is shown it"
+ },
+ {
+  "id": "5du",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-role-duties.md"
+  ],
+  "why": "compared on paper first; nothing of it is in the code"
+ },
+ {
+  "id": "5dt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-old-pool-cut.md"
+  ],
+  "why": "the cut and its test are being built"
+ },
+ {
+  "id": "5ds",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the list stands; its points are not confirmed yet"
+ },
+ {
+  "id": "5dr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-old-ways.md"
+  ],
+  "why": "the rows and their test are being built"
+ },
+ {
+  "id": "5dq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-intake-study.md",
+   "docs/briefs/attachments/intake-checklist.md"
+  ],
+  "why": "the list stands; the code is being built"
+ },
+ {
+  "id": "5dp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-full-talks.md"
+  ],
+  "why": "being built in three units; a test over every site comes"
+ },
+ {
+  "id": "5do",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "why": "running beside the three tasks; its test comes with it"
+ },
+ {
+  "id": "5dn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the tests the owner directs start after the fifth task"
+ },
+ {
+  "id": "5dm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the fifth task; it starts after the fourth is on main"
+ },
+ {
+  "id": "5dl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the fourth task of the night; built after the first three"
+ },
+ {
+  "id": "5dh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/runtime.json"
+  ],
+  "why": "on its worker's branch with the test; joins with the 23 agents"
+ },
+ {
+  "id": "5dg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-open-talks.md"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5df",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-closed-loop.md"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5da",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the step that refuses without his yes is on its worker's branch"
+ },
+ {
+  "id": "5cz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "told to the page's writer; no product page is made with it yet"
+ },
+ {
+  "id": "5cy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-ban-attack.md"
+  ],
+  "why": "the attempts are being prepared; the audit follows the build"
+ },
+ {
+  "id": "5cx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "why": "the list of what was left behind and its check are being made"
+ },
+ {
+  "id": "5cw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-open-talk.md"
+  ],
+  "why": "the staged questions are coming out; the briefing is being made"
+ },
+ {
+  "id": "5cv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-one-picture-maker.md"
+  ],
+  "why": "the one maker, its layers and the refusal are being made"
+ },
+ {
+  "id": "5cu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-font-choice.md"
+  ],
+  "why": "the choice, the build and its check are being made"
+ },
+ {
+  "id": "5ct",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-shape.md"
+  ],
+  "why": "the folders and their check are being made"
+ },
+ {
+  "id": "5cs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-entry.md"
+  ],
+  "why": "the entry check is being built"
+ },
+ {
+  "id": "5cq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the guides and the raising are being written"
+ },
+ {
+  "id": "5cp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the three guides are being written; the door will serve them"
+ },
+ {
+  "id": "5co",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-cheap.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "why": "the list, its block and the door are being built"
+ },
+ {
+  "id": "5cm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "why": "no code holds generation yet and no reason is asked for"
+ },
+ {
+  "id": "5ck",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "why": "the picture's writer still gets no idea, study or example"
+ },
+ {
+  "id": "5cj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "why": "told to the page's writer; its page still names no language"
+ },
+ {
+  "id": "5cf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "why": "the first page is being made; the whole app follows later"
+ },
+ {
+  "id": "5cg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/standards/app-look.md"
+  ],
+  "why": "the standard is filed; the first page is being made to it"
+ },
+ {
+  "id": "5ch",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/standards/app-look-2.md"
+  ],
+  "why": "the standard is filed; the first page is being made to it"
  }
 ]

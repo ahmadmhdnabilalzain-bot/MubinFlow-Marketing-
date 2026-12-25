@@ -2,7 +2,7 @@
 
 Verified: 2026-12-13
 
-Read before a first strategy meeting with a client in a sector you do
+Read before the first strategy note for a client in a sector you do
 not know. A senior account manager can say where the client makes and
 loses money, so the marketing is aimed at the lever that matters.
 

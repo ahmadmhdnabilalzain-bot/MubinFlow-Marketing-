@@ -105,7 +105,7 @@ a cure, saving or result in the answer block.
   sentence, numbers as words people say ("from two hundred dirhams").
   [judgment]
 - Whether a given phone or speaker uses a page cannot be known from the
-  site; say "not measured" and test a few spoken queries by hand.
+  site; say "not measured": no agent tool speaks a query.
 
 ## Arabic and English
 
@@ -126,7 +126,8 @@ a cure, saving or result in the answer block.
   impressions per page, before and after the block ships; compare the
   same weeks one change at a time ([test designs](seo-test-designs.md)).
 - Live check: the results page for each target query, from a UAE
-  location, weekly; record owner of the box, if any, and the date.
+  location, weekly; record owner of the box, if any, and the date
+  (where the tool cannot set the location, say so in the record).
   A rank tracker with snippet data may do this; the agent reads it.
 - Report line: "pages holding an answer block" and "queries where the
   client owns the box", as counts with the dates. Never "we won the

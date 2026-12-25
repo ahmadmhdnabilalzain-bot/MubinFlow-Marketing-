@@ -25,28 +25,29 @@ What is cut is not lost: the detail goes in your task note.
 ## Worked example (invented business)
 
 A colleague asks whether Khalij Joinery may have a third round of
-changes on its brochure without charge.
+changes on its website without charge.
 
-Long draft, 896 characters: "The question is whether Khalij Joinery can
-have a third round of changes on its brochure at no cost. The contract
+Long draft: "The question is whether Khalij Joinery can
+have a third round of changes on its website at no cost. The contract
 gives two rounds and the client has already had it. In my view we
 should hold the line because the scope was clear, but I understand the
 account manager wants to keep the relationship warm, and the client has
 been with us for two years and pays on time, so a one-off goodwill
 gesture might be reasonable. The risk is that it becomes the norm, and
 other clients hear of it. Our margin on this account is thin this month
-and the designer is already over hours. Perhaps offer a paid round at
+and the designer is already over hours. Perhaps sell a new order at
 the owner's price, or allow one extra small fix if it is
 under thirty minutes. Please check the contract wording on revisions
 before replying, and make sure the client is told in writing, kindly,
-with the price shown, and that the decision is recorded in the account
+with the price shown if it is told, and that the decision is recorded in the
+account
 plan."
 
-Cut answer, 355 characters: "Decision: no third free round; offer one
-paid round at the owner's price, shown on the change screen.
+Cut answer: "Decision: no third round, free or paid; offer a new order
+at the owner's price, paid first.
 Reason: the contract gives two rounds and it is used; a gift
 becomes the norm and the designer is over hours. Next owner: account
-manager sends the paid-round offer to the client by 17:00 Thursday
+manager sends the new-order offer to the client by 17:00 Thursday
 and logs the decision in the account plan."
 
 The cut keeps the decision, one reason (the other two sit in the task

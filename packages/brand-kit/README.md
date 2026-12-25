@@ -53,6 +53,8 @@ and checked by code. `buildKit(decision)` returns the kit or throws
   for a printer's proof, never exact.
 - Fonts: `fonts/registry.json`, read 2026-12-07; Inter 4.0 and Noto
   Sans Arabic 2.013, both SIL OFL 1.1, licence text beside each file.
+  IBM Plex Sans Arabic Bold 1.1.0 (© IBM Corp., SIL OFL 1.1), the
+  logo kit's Arabic face: source, release and checksums in the registry.
 - `pnpm --filter @payroll/marketing-brand-kit proof <dir>` builds a
   made-up brand's kit and its contact sheets.
 - More logo files: `buildKitFull` (async) adds EPS (own writer, flat

@@ -69,7 +69,7 @@ File: `playbooks/low-traffic-pages.md`
 ### D38-Q81 (core)
 What mistake do surveys of friends cause in user research?
 
-Expected answer: Biased samples; recruit the target segment.
+Expected answer: Biased samples; we recruit no one, so use the client's records.
 File: `playbooks/user-research.md`
 
 ### D38-Q82 (expert)
@@ -79,10 +79,10 @@ Expected answer: It is deceptive and breaks the pack's no-pretext rule.
 File: `playbooks/user-research.md`
 
 ### D38-Q83 (core)
-How many people for a moderated qualitative round?
+How many task-visitor runs for a qualitative round?
 
-Expected answer: Five per segment is the working rule from NN/g, labelled a
-pilot if fewer.
+Expected answer: Five per segment (NN/g's working rule for people), as
+model runs that are leads until a second source agrees; a pilot if fewer.
 File: `playbooks/usability-tests-and-interviews.md`
 
 ### D38-Q84 (expert)

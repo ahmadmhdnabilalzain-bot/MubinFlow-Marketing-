@@ -1,5 +1,8 @@
 # Scout: routes (unified social APIs and token handling)
 
+Since ruled: the product publishes through Zernio only (4ws). The other
+schedulers here are not used and no plan here is to be bought.
+
 Read on 2026-12-06 through a page-reading tool. Facts are `verified`
 (page named, read that date), `reported`, or `not found`. No
 recommendation is made. Vendor pages are self-description.

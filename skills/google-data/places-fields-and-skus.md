@@ -105,7 +105,7 @@ Three fields were missing here and are now added:
   Details, Pro on Text Search and Nearby Search.
 - `googleMapsTypeLabel`: Pro on all three endpoints.
 The page lists 82 fields; a new field may appear at any time, so
-re-run the comparison before a quote.
+re-run the comparison before a costly run.
 
 ## Choosing
 

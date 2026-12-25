@@ -24,13 +24,15 @@ as scenery.
 4. Only exact wording was compared; message, headline, layout and
    palette were never compared, so five concepts could be one.
 5. A suite was narrowed to one feature: MubinFlow is a suite whose
-   live and coming products must show on the landing page (4lk).
+   live products must show on the landing page (4lk; live only, 4ya).
 
 ## What is checked at the idea stage
 
 Fixed facts only: true product names and status, UAE only, no claim
-of compliance, certification or results, and no "AI" in copy (smart
-software instead). Five different headlines, five different messages,
+of compliance, certification or results, and "smart" rather than "AI"
+(AI only where a product page states an AI integration or a line names a
+search engine's AI answers, never as the headline or selling point).
+Five different headlines, five different messages,
 no product screen in more than two of the five, at least three strategy
 statements between them. A software business shows its real product
 or real output in at least three of the five.

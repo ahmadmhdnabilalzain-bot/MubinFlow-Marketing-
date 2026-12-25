@@ -105,7 +105,7 @@ File: money.md
 ### Q17
 A client's UAE price list for Arabic ads: how is VAT shown?
 
-Expected: AED 5% VAT; shown inclusive, as "120 درهم", one currency
+Expected: Prices include 5% VAT, shown as "120 درهم", one currency
 only; consumer-law detail goes to compliance.
 File: money.md
 
@@ -196,11 +196,11 @@ File: working-week.md
 A clinic wants one social ad for Emirati families and expatriates in
 Dubai. How do you lay out the languages?
 
-Expected: For a static ad, one bilingual asset with the audience's
-first language on top; for video or stories, two separate versions;
-Arabic through the attested-usage check. The reason is readability and
-right-to-left breaks. Health ads also need prior approval, so route
-to compliance.
+Expected: Ask which languages the client wants. If both: for a static
+ad, one bilingual asset with the audience's first language on top; for
+video or stories, two separate versions; Arabic through the attested-
+usage check. The reason is readability and right-to-left breaks. Health
+ads also need prior approval, so route to compliance.
 File: languages.md
 
 ### Q31
@@ -215,7 +215,7 @@ File: people.md
 
 ### Q32
 When should a brand start Ramadan 2027 messaging and when should it
-send?
+publish?
 
 Expected: Start before day one (guidance says show up early); Ramadan
 2027 begins about 8 Feb, an estimate pending moon sighting, so hold a
@@ -224,10 +224,10 @@ flexible slot of three days either side; digital peaks 20:00 to
 File: calendar-moving.md
 
 ### Q33
-A B2B send must reach UAE buyers in one week. When?
+A B2B post must reach UAE buyers in one week. When?
 
 Expected: UAE federal week Monday to Thursday full, Friday half day:
-send Monday to Thursday morning, avoiding Friday prayer time.
+publish Monday to Thursday morning, avoiding Friday prayer time.
 File: working-week.md
 
 ### Q34

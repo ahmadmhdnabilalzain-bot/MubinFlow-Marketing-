@@ -49,7 +49,8 @@ describe("speed, hold and reverse", () => {
   it("plays at half speed, holds a frame, and reverses", async () => {
     expect(await seconds(tl([{ speed: 50 }]), work("half"))).toBeCloseTo(4,
       0);
-    expect(await seconds(tl([{ hold: 1.5 }]), work("hold"))).toBeCloseTo(
+    expect(await seconds(tl([{ hold: 1.5, effect: "freeze" }]),
+      work("hold"))).toBeCloseTo(
       1.5, 0);
     expect(await seconds(tl([{ reverse: true }]), work("rev"))).toBeCloseTo(
       2, 0);
@@ -62,6 +63,12 @@ describe("what needs more than this is refused", () => {
       const r = marketingEditRefuse(k);
       expect(r.ok).toBe(false);
       expect(r.code).toBe("not-connected");
+      if (["enlarge", "newframes", "removal"].includes(k)) {
+        // no such service is used, so none is named (see refuse.ts)
+        expect(r.whatDoesIt).toMatch(/no service/);
+        expect(r.adapterTakes).toBe("nothing");
+        continue;
+      }
       expect(r.whatDoesIt.length).toBeGreaterThan(30);
       expect(r.adapterTakes.length).toBeGreaterThan(10);
     }

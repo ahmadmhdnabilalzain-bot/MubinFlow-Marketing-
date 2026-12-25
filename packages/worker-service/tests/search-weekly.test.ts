@@ -37,7 +37,8 @@ describe("the weeks", () => {
       to: "2027-01-17" });
   });
   it("are due only when their seven days are over", () => {
-    const o = newOrder("S1", "c1", "https://x.example/", true);
+    const o = newOrder("S1", "c1", "https://x.example/", true, undefined,
+      ["en", "ar"]);
     expect(weeksDue(o, "2026-12-30")).toEqual([]);
     startWeekly(o, "2026-12-21T09:00:00Z");
     expect(weeksDue(o, "2026-12-27T23:00:00Z")).toEqual([]);
@@ -46,7 +47,8 @@ describe("the weeks", () => {
     expect(WEEKS).toBe(4);
   });
   it("belong to monthly orders only", () => {
-    const o = newOrder("S1", "c1", "https://x.example/", false);
+    const o = newOrder("S1", "c1", "https://x.example/", false, undefined,
+      ["en", "ar"]);
     startWeekly(o, "2026-12-21");
     expect(o.weekly).toBeUndefined();
     expect(weeksDue(o, "2027-03-01")).toEqual([]);
@@ -115,7 +117,7 @@ function rig(week?: SearchJobPorts["week"]) {
 }
 async function delivered(r: ReturnType<typeof rig>, monthly: boolean) {
   await startSearchOrder(r.records, "c1", "S1", "https://x.example/",
-    monthly);
+    monthly, undefined, ["en", "ar"]);
   await r.tick("2026-12-21T08:00:00Z");
   for (const [s, p] of [["brief"], ["readback", "yes"], ["payment",
     "evt"]] as const) await recordClientStep(r.records, "c1", "S1", s, p);

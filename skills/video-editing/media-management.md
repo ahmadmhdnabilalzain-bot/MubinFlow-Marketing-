@@ -55,13 +55,13 @@ file lands in its place.
   client code, creative id, format, ratio, language, version, for
   example `rim_c0142_vid_9x16_ar_v2.mp4`. One id per concept; a new
   version per change.
-- Versions: `v01`, `v02`; never `final`, `final2`. A version is saved
+- Versions: `v1`, `v2`; never `final`, `final2`. A version is saved
   when a client sees it or the cut changes by more than a trim.
   Record changes in the version log.
 - A finished file's name also carries a status and a date, after the
   creative id: `<client>_<id>_<format>_<ratio>_<lang>_<version>_<status>_
   <date>` (joined with no space), for example
-  `rim_c0142_vid_9x16_ar_v03_review_2026-12-06.mp4`.
+  `rim_c0142_vid_9x16_ar_v3_review_2026-12-06.mp4`.
   Status is one of `draft`, `review`, `approved`, `delivered`,
   `superseded`; the date is ISO (year-month-day), the day the file was
   made.
@@ -127,7 +127,7 @@ date read before acting.
 
 ## Licence records
 
-A licence record exists for every music track, stock clip, font, template,
+A licence record exists for every music track, font, template,
 logo and archive clip, and for every person's likeness or voice. Fields:
 - `id`; `asset` (file and what it is); `licensor` or owner;
 - `scope` (what use is allowed); `territory`; `duration` (start and end

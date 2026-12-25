@@ -39,7 +39,8 @@ claim of compliance.
 - Keep it in the client's repository root next to the site, so any
   later agent finds it first.
 - Review the diff of the file, not just the site: a colour that
-  entered the file is a brand decision and goes to the owner [judgment].
+  entered the file is a brand decision: trace it to the identity
+  decision or remove it [judgment].
 
 ## What a good one is not
 

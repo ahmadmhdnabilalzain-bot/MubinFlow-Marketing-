@@ -1,12 +1,14 @@
 # Framework: packaging direction
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-14
 
 ## When to use
 
 Use it when a product needs a pack, a label, a carton or a shipper and
 you must direct structure, graphics and proofs. It sits beside the
-print craft of the business kit designer (paper, finishes and
+print craft of the business-kit pack (paper, finishes and
 proofs) and the
 sector notes in [luxury](../../frameworks/sector-luxury.md). The
 packaging printer's dieline and the product's legal text override
@@ -59,7 +61,7 @@ this file.
 
 No pack was printed or built here. `scripts/crop-check.mjs` tests
 whether a front-panel crop survives a delivery size. Press proofs and
-white dummies need the managing-director agent and a printer.
+white dummies are the client's to order from a printer.
 
 ## Trap
 

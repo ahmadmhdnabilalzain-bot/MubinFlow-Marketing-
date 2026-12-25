@@ -196,7 +196,7 @@ skills/video-editing/sources.md), read 2026-12-14.
 - level: basic
 
 ### Q32. Mixed 24, 25, 30 and 60 sources: how to conform?
-- answer: Pick the delivery rate; convert others once; blend only slow motion.
+- answer: Pick the delivery rate; convert others once by true in-between frames.
 - file: skills/video-editing/conform-and-interchange.md
 - level: expert
 - kind: selection

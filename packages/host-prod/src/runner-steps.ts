@@ -4,8 +4,8 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import { readBackStep, type ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
-import { marketingSweepLogins } from "@payroll/marketing-domain-connect";
 import {
   readBuildOf, runScheduler, systemResolver, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
@@ -14,7 +14,7 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  exportMonthly, insightsFromSchedule, runJobs, serviceSettings, type JobPorts,
+  exportMonthly, runJobs, serviceSettings, type JobPorts,
   type SchedulePorts,
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
@@ -26,12 +26,16 @@ import {
   type OrderDeps,
 } from "./runner-orders";
 import { pgRecords } from "./kv";
+import { teamDecideStep, type TeamSeat } from "./team-decide-step";
 import { tellTeam } from "./team-notice";
+import { hostBackupStore } from "./sealed-backups";
+import { watchService } from "./service-watch";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { commerceSweep } from "./commerce-shop";
 import { tidyForms } from "./form-tidy";
-import { serviceHost, serviceJobs } from "./service-host";
+import { jobPorts } from "./job-ports";
+import { serviceHost } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
 import { paymentsStep } from "./runner-payments";
@@ -52,6 +56,10 @@ export type RunnerWiring = {
   orders?: OrderWatch;
   /** Watches of the other machines' orders (LEDGER 4sy). */
   watches?: OrderWatch[];
+  /** The senior seats that decide the team's waiting matters. */
+  teamSeat?: TeamSeat;
+  /** Writes each paid order's read-back page. */
+  readBack?: ReadBack;
   /** Parts of the jobs table the host has joined (website orders). */
   jobs?: Partial<JobPorts>;
   /** Steps that other work registers (a seat's replies, ...). */
@@ -132,11 +140,6 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
         body: new Uint8Array(await res.arrayBuffer()) };
     },
     resolver: systemResolver, ...orderWatchOf(h, w),
-    // a saved hosting login is destroyed once it has run out (4np)
-    sweepLogins: (client) => marketingSweepLogins({
-      env: { store: h.ports.store, now: h.time.iso },
-      secrets: h.ports.secrets, adapter: h.pg.capabilities.adapter,
-      now: new Date(h.time.ms()) }, client),
   }) };
 }
 
@@ -153,26 +156,22 @@ Pick<JobPorts, "tellOperations"> {
 
 /** How much the client has said and done on their jobs: a stopped paid
  * step is tried again when this has moved. */
-const clientAnswers = (h: ProdHost): Pick<JobPorts, "clientAnswered"> => ({
+export const clientAnswers = (h: ProdHost):
+Pick<JobPorts, "clientAnswered"> => ({
   clientAnswered: async (client) => {
     const r = await h.ports.store.list(client, "job-history",
       (e) => e.by.kind === "client");
     const acts = await socialActRecords(h).list("social-acts",
       `${client}/`);
-    return `${r.ok ? r.records.length : ""}+${acts.length}`;
+    const wrote = await h.ports.store.list(client, "support-entry",
+      (e) => e.signedIn);
+    return `${r.ok ? r.records.length : ""}+${acts.length}+${
+      wrote.ok ? wrote.records.length : ""}`;
   } });
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
-  const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
-    w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
-    rules: w.search.rules } } : {}),
-  ...(w.schedule ? { scheduleOrders: w.schedule,
-    insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
-    ports: { ...serviceJobs(h, w.social), ...orders, ...operationsMail(h),
-      ...clientAnswers(h),
-      ...w.jobs } as JobPorts,
-    settings: serviceSettings(), owner };
+    ports: jobPorts(h, w), settings: serviceSettings(), owner };
 }
 
 /** One client's jobs. A job that threw is kept by the table for the
@@ -274,11 +273,21 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
     jobsStep(h, w, owner), toolWaitStep(h, w, owner),
+    ...(w.readBack ? [readBackStep(h, w.readBack)] : []),
+    ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
+      w.teamSeat)] : []),
     lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h),
+    // kept copies past their 30 days are deleted; apart from the
+    // notices, so that neither's fault silences the other
+    { id: "backup-sweep", everyMs: 60 * MIN, run: async () =>
+      hostBackupStore(h, process.env,
+        h.config.database.secretsKeyEnv)?.sweep() },
+    { id: "service-watch", everyMs: 5 * MIN, run: () =>
+      watchService(pgRecords(h.db, h.time.iso), h.time.iso()) },
     { id: "notify-watch", everyMs: 5 * MIN, run: async () => {
       // the team hears of each new job matter on its queue, once
       await tellTeam(pgRecords(h.db, h.time.iso), h.ports.notify,

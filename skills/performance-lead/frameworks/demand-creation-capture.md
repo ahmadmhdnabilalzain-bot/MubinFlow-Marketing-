@@ -11,8 +11,9 @@ deciding whether to cut brand or retargeting spend.
   marketplace listings, brand search, retargeting. It converts well
   and is capped by how many people search.
 - **Creation** makes people want the category or the brand before
-  they search: short video, social, creators, outdoor, PR. It converts
-  poorly in-platform and is where growth comes from.
+  they search: short video and social (creators, outdoor and PR are
+  advice only, not sold). It converts poorly in-platform and is where
+  growth comes from.
 
 Capture harvests what creation planted. Cut creation and capture
 shrinks with a lag of weeks; cut capture and nothing is harvested at
@@ -23,8 +24,8 @@ once. Judge each by its own measure.
 - Social prospecting raises branded search volume and direct visits
   within days. Read branded search impressions and direct sessions
   as lead indicators of creation spend [judgment].
-- Search captures the demand that email, WhatsApp broadcasts and
-  organic posts create; credit goes to the last click unless you
+- Search captures the demand that the client's own emails and organic
+  posts create; credit goes to the last click unless you
   look at the paths.
 - Retargeting mostly converts people who would have returned. Its
   incremental share is often small; test it with a holdout before
@@ -109,7 +110,7 @@ search. Record the test in the change log.
 
 ## Choosing
 
-- Early brand, no search demand: creation first (short video, creators);
+- Early brand, no search demand: creation first (short video);
   Performance Max only after at least 30 conversions a month and with
   brand exclusions on [judgment].
 - Mature brand with strong search: brand search on exact match, non-brand

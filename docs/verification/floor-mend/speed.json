@@ -1,0 +1,108 @@
+{
+ "settled": [
+  "main content within 2.5 s, layout shift 0.1 at most,",
+  "blocking 200 ms at most, smooth scroll on an ordinary laptop",
+  "and phone; whatever is heavy is optimised as far as it goes"
+ ],
+ "study": [
+  {
+   "file": "skills/web-developer/library/floor/consumer.md",
+   "line": 40,
+   "old": "4 s on",
+   "new": "2.5 s on"
+  },
+  {
+   "file": "skills/web-developer/library/floor/hardware.md",
+   "line": 37,
+   "old": "3.0 s or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "file": "skills/web-developer/library/floor/software.md",
+   "line": 52,
+   "old": "3.0 s or less",
+   "new": "2.5 s or less"
+  }
+ ],
+ "guidelines": [
+  {
+   "id": "speed-layout-shift",
+   "old": "a scroll of the whole page.",
+   "new": [
+    "a scroll of the whole page, and scripts block for 200 ms at",
+    "most."
+   ]
+  },
+  {
+   "id": "speed-page-weight",
+   "old": [
+    "weighs under 2 MB on the phone size, measured on the same",
+    "unthrottled test link."
+   ],
+   "new": [
+    "on the phone size is optimised as far as it goes; 2 MB is",
+    "the aim and passing it alone fails nothing."
+   ]
+  },
+  {
+   "id": "cons-speed-phone",
+   "old": "1 s or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "software-first-screen-no-wait",
+   "old": "1 s or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "con-speed-two-seconds",
+   "old": "2 seconds or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "speed-lcp-two",
+   "old": "2 seconds or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "speed-lcp-two",
+   "old": "0.02 or less",
+   "new": "0.1 or less"
+  },
+  {
+   "id": "speed-lcp-two-finance",
+   "old": "2 seconds or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "fd-speed-hero-weight",
+   "old": "is under 2 s",
+   "new": "is 2.5 s or less"
+  },
+  {
+   "id": "hw-speed-heavy-media",
+   "old": "2 s or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "ind-lcp-two",
+   "old": "2.0 s or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "arch-lcp-two",
+   "old": "2.0 s or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "logi-lcp-both-sizes",
+   "old": "2 s or less",
+   "new": "2.5 s or less"
+  },
+  {
+   "id": "property-film-weight",
+   "old": "the first paint stays under 1.5 s",
+   "new": "the main content shows within 2.5 s"
+  }
+ ]
+}

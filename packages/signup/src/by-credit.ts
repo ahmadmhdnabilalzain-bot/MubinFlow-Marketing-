@@ -13,13 +13,18 @@ export const settleCovered = (d: FlowDeps) =>
     const o = await d.book.order(client, id);
     if (!o) return refuse("no-order", "No such order.");
     // asked here, where paid is written, and not only by the caller
-    if (!(o.grossFils > 0) || o.creditFils !== o.grossFils) {
+    // at 0 there is nothing to cover: only a practice order (5ca)
+    const free = o.grossFils === 0
+      && (await d.practice?.(client)) === true;
+    if (!free && (!(o.grossFils > 0) || o.creditFils !== o.grossFils)) {
       return refuse("not-covered", "The credit does not cover this order.");
     }
     const at = d.now().toISOString();
     const paid: Order = { ...o, state: "paid", paidAt: at };
     await d.book.settle({ id: `credit-${id}`, client, order: id,
       kind: "paid", amountFils: o.creditFils, at }, paid);
+    // nothing was charged, so there is no invoice to show
+    if (free) return { ok: true, invoice: "" };
     const inv = await ensureInvoice({ book: d.book,
       supplier: d.supplier, order: paid, at });
     if (!inv) return refuse("no-invoice", "No invoice number yet.");

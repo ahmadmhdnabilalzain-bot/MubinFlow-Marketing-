@@ -89,6 +89,37 @@ async function filed(records, client, older) {
   }
 }
 
+// the services' own records that hold an approval of the client's
+const APPROVING = new Set(['social-order', 'logo-order-events',
+  'search-order', 'ads-order']);
+
+/** `records` with each approval filed in `profile` in the same step as
+ * the service writes it (4zq): a failed profile write stops the step. */
+export function filingApprovals(records, profile) {
+  const file = async (kind, key, value) => {
+    if (!APPROVING.has(kind)) return;
+    const client = kind === 'search-order' ? value?.client
+      : String(key).split('/')[0];
+    if (!client) return;
+    const taken = await approvalsOf(records, client);
+    const at = new Date().toISOString();
+    if (taken.length) {
+      await changeDossier(profile, client,
+        (now) => withApprovals(now, taken, at));
+    }
+  };
+  return { ...records,
+    put: async (kind, key, value) => {
+      await records.put(kind, key, value);
+      await file(kind, key, value);
+    },
+    ...(records.change ? { change: async (kind, key, fn) => {
+      const next = await records.change(kind, key, fn);
+      await file(kind, key, next);
+      return next;
+    } } : {}) };
+}
+
 /** The client's profile. On its first read it is filled from what
  * earlier orders already hold (chats, forms, old comment books), so a
  * client who came before the profile loses nothing. `older` reads the

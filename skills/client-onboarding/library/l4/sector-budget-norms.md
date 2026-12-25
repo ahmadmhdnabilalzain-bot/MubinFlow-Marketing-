@@ -29,10 +29,10 @@ same close rate for a walk-in clinic and a website checkout.
    count and window, read on the day by the performance agent.
 2. Test floor: below the budget that gives about 100 conversions
    in a test window, a split test gives direction only [judgment].
-3. Minimum meaningful month: below it, do organic, local listings and
-   email first and say so. Do not sell media that cannot work.
-4. Fee-to-spend ratio: if fees exceed media spend, warn the client
-   before signing and show the cost per result.
+3. Minimum meaningful month: below it, do organic content and local
+   listings first and say so. Do not sell media that cannot work.
+4. Ads price is told nowhere; show the client the cost per result on
+   their own media budget.
 
 ## Sector shape (what drives the sum, not the number)
 
@@ -57,8 +57,8 @@ records the date; this file gives none.
 - Share-of-market sizing: a new brand with no history; set spend to
   reach a share of category searches (see
   [competitor baseline](competitor-baseline.md)).
-- Fixed pilot: the client will not discuss money; sell a capped
-  8-week pilot with a stop rule. Not for goals needing 6 months.
+- Client will not discuss money: state the budget is "Not known:" and
+  ask once. No pilot package is sold.
 - Decline: the minimum is over five times the budget [judgment] and
   no organic route exists; name the nearest option (a smaller
   standalone service, or a later start).

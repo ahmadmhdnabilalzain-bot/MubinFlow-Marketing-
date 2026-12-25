@@ -1,0 +1,115 @@
+== call: draft, 32115 characters
+craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
+  skills/generation-specialist/playbooks/picture-prompt.md
+  skills/generation-specialist/frameworks/picture-lessons.md
+  docs/benchmarks/makers/picture-nano-banana-3.md
+  docs/benchmarks/makers/picture-nano-banana-3-road.md
+  skills/media-generation/still-requests.md
+  skills/generation-specialist/frameworks/makers-picture-nano-banana.md
+  skills/media-generation/still-requests.md
+  docs/standards/ui-bans-2.md
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+== call: review, 29061 characters
+craft pages: docs/benchmarks/makers/picture-nano-banana-3.md
+  docs/benchmarks/makers/picture-nano-banana-3-road.md
+  skills/media-generation/still-requests.md
+  skills/generation-specialist/frameworks/makers-picture-nano-banana.md
+  skills/media-generation/judging.md
+  docs/standards/ui-bans-2.md
+  skills/taste/slop-picture-film.md
+  skills/generation-specialist/frameworks/fault-causes-pictures.md
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+== call: adjust, 32217 characters
+craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
+  skills/generation-specialist/playbooks/picture-prompt.md
+  skills/generation-specialist/frameworks/picture-lessons.md
+  docs/benchmarks/makers/picture-nano-banana-3.md
+  docs/benchmarks/makers/picture-nano-banana-3-road.md
+  skills/media-generation/still-requests.md
+  skills/generation-specialist/frameworks/makers-picture-nano-banana.md
+  skills/media-generation/still-requests.md
+  docs/standards/ui-bans-2.md
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+== start of the guide as the writer receives it
+# Nano Banana 3 (Google): the maker's guide, pictures
+
+Read 2026-12-24 (5aw). Own words only. Sources: Google's prompting
+guide, Gemini image generation docs and model page, and fal's guide,
+listed in org/guide-coverage/nano-banana-3.
+
+## The owner's word first
+
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Nano Banana for words in a
+  piece we make: leave a clean zone and lay the words on, though the
+  maker renders text and editable SVG.
+- Owner: 5ay: no 4K or 8K for a screen piece, though the maker offers
+  them; larger only where print needs it.
+- Owner: upscaling: we use no generation upscaler.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a cli
+== the same job as an edit
+== call: draft, 24560 characters
+craft pages: skills/media-generation/still-requests.md
+  docs/benchmarks/makers/picture-nano-banana-3.md
+  docs/benchmarks/makers/picture-nano-banana-3-road.md
+  skills/media-generation/still-requests.md
+  skills/generation-specialist/frameworks/makers-picture-nano-banana.md
+  skills/media-generation/photographed-people.md
+  skills/graphic-designer/playbooks/ai-images.md
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+== call: review, 29061 characters
+craft pages: docs/benchmarks/makers/picture-nano-banana-3.md
+  docs/benchmarks/makers/picture-nano-banana-3-road.md
+  skills/media-generation/still-requests.md
+  skills/generation-specialist/frameworks/makers-picture-nano-banana.md
+  skills/media-generation/judging.md
+  docs/standards/ui-bans-2.md
+  skills/taste/slop-picture-film.md
+  skills/generation-specialist/frameworks/fault-causes-pictures.md
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+== call: adjust, 24662 characters
+craft pages: skills/media-generation/still-requests.md
+  docs/benchmarks/makers/picture-nano-banana-3.md
+  docs/benchmarks/makers/picture-nano-banana-3-road.md
+  skills/media-generation/still-requests.md
+  skills/generation-specialist/frameworks/makers-picture-nano-banana.md
+  skills/media-generation/photographed-people.md
+  skills/graphic-designer/playbooks/ai-images.md
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+== start of the guide as the writer receives it
+# Nano Banana 3 (Google): the maker's guide, pictures
+
+Read 2026-12-24 (5aw). Own words only. Sources: Google's prompting
+guide, Gemini image generation docs and model page, and fal's guide,
+listed in org/guide-coverage/nano-banana-3.
+
+## The owner's word first
+
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Nano Banana for words in a
+  piece we make: leave a clean zone and lay the words on, though the
+  maker renders text and editable SVG.
+- Owner: 5ay: no 4K or 8K for a screen piece, though the maker offers
+  them; larger only where print needs it.
+- Owner: upscaling: we use no generation upscaler.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a cli
+== builder prompt: Create a product photograph for a feed advertisement: a plain tin, centred in the lower half, it stands on a pale stone counter in a small bakery. Lit by soft window light from the left. Natural photographic detail on clean, unmarked surfaces.
+== builder fields {"aspect_ratio":"4:5"}
+== fal plan {"endpoint":"google/nano-banana-3","model":"nano_banana_3","fn":"generate","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5"},"cost":57181,"uploads":[]}
+== fal plan {"endpoint":"google/nano-banana-3/edit","model":"nano_banana_3","fn":"edit","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5","image_urls":["https://example.com/a.png"]},"cost":59157,"uploads":[]}

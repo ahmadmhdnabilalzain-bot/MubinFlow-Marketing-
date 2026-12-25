@@ -10,9 +10,10 @@ Verified: 2026-12-13
 
 ## Measure
 
-- Body line length: 60 to 75 characters including spaces, in both
-  languages [judgment]; the wider 45 to 90 of the source [S34] is not
-  our range. Default `max-inline-size: 65ch`. For websites the web
+- Screen body line length: Latin 60 to 75 characters including spaces,
+  Arabic 40 to 70 (narrow phone 40 to 60), never above 75; print 45 to
+  75 [judgment]; the wider 45 to 90 of the source [S34] is not our
+  range. Default `max-inline-size: 65ch`. For websites the web
   developer's master guide (G15) says the same: never above 75ch.
 - `ch` is the width of "0" in the current face, so it differs by face.
   At 16 px, 1ch measured: Inter 10.09 px, Manrope 9.25, Noto Sans
@@ -59,23 +60,24 @@ the test).
   shape; in Chromium a 0.1 em test kept the joins but widened the gaps
   at letter and word breaks (built and run), and other engines differ.
   Reset it on `[lang=ar]` so a Latin tracking rule never leaks in.
-- Leading: add about 0.2 to the Latin value: 1.7 to 1.9 for body,
-  1.3 to 1.5 for headings. Marks above and below the line, and tall
-  letters, collide at 1.4 [judgment]. Line box of the face: see the
-  catalogue (Cairo 1.87 em, Noto Sans Arabic 2.11 em).
+- Leading: 1.6 to 1.8 for screen body text (print 1.5 to 1.8), 1.3 to
+  1.5 for headings, about 1.1 to 1.3 for display lines. Marks above and
+  below the line, and tall letters, collide at 1.4 [judgment]. Line box
+  of the face: see the catalogue (Cairo 1.87 em, Noto Sans Arabic 2.11
+  em).
 - Justified Arabic stretches joins (kashida) as well as spaces [S57];
   browsers do not do this well, so align to the start edge by default.
   [judgment]
-- Measure: set 60 to 75 characters. Arabic words are longer so a line of
-  the same width holds fewer, and the ch of Arabic faces is narrower
-  (see above). [judgment]
+- Measure: aim for 40 to 70 characters, never above 75. Arabic words are
+  longer so a line of the same width holds fewer, and the ch of Arabic
+  faces is narrower (see above). [judgment]
 - Headings: no `text-transform`; Arabic has no case.
 
 ```css
 [lang="ar"] { letter-spacing: 0; line-height: 1.8; text-transform: none; }
 ```
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 - WCAG 2.2 criterion 1.4.12 (AA): content must survive line height 1.5
   times the font size, paragraph spacing 2 times, letter spacing 0.12
@@ -93,7 +95,7 @@ the test).
 - `balance` or `pretty`: `balance` for headings and short quotes;
   `pretty` for body paragraphs; neither for a long block where balance
   would be ignored anyway.
-- Leading by script: 1.5 Latin body; 1.7 to 1.9 Arabic body; headings
+- Leading by script: 1.5 Latin body; 1.6 to 1.8 Arabic body; headings
   tighter, but never below the face's line box for Arabic.
 - Tracking by case: 0 for lowercase and Arabic; negative only for
   large Latin display; positive for capitals and eyebrow labels.

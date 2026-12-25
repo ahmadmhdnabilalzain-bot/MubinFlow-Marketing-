@@ -116,8 +116,8 @@ props.src is a .glb of the order (Draco and meshopt are unpacked by the build;
 KTX2 textures are refused), props.poster a picture; it adds about 200 KB gzip,
 so place few other 3D blocks. The mount's words must not speak of AR: its button
 shows only where the device has AR. Budget: 5.0 KB gzip. RTL: yes.
-- atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero. props:
-fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget: 9.0 KB gzip.
+- atmos-hero: Height fog and light shafts over the model of a 3D hero. props:
+fog:boolean=true, rays:boolean=true, ribbons:boolean=false. Budget: 9.0 KB gzip.
 RTL: yes.
 - audio-bed: Sound that waits for a visible toggle: cues on scroll, hover and
 click over an ambient bed. props: lang:en|ar="en", bed:string="",
@@ -128,23 +128,14 @@ enter|leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
 scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
 - bento-grid: A feature grid of unequal cards: the first is large, the last row
 is always full; one column on a phone, two on a tablet, four on a desktop.
-props: three or more children, each one card; the first is the large one; give
-the cards no width of their own. Budget: 1.4 KB gzip. RTL: yes.
-- bg-liquid: A slow liquid background behind the words: metaballs, a ferrofluid,
-or metal paint that fills the mount's own words. props:
-kind:metaballs|ferro|metal="metaballs", seed:integer=7 draws behind the words;
-give the mount a min-height and keep the words short. Budget: 7.0 KB gzip. RTL:
-yes.
-- bg-retro: A retro screen behind the words: CRT glass, a radar scope, grey
-glyph columns or a dithered field that loops without a seam. props:
-kind:crt|radar|glyphs|dither="crt", intensity:number=0.8, cell:integer=3 draws
-behind the words; give the mount a min-height. Budget: 5.5 KB gzip. RTL: yes.
+props: none three or more children, each one card; the first is the large one;
+give the cards no width of their own. Budget: 1.4 KB gzip. RTL: yes.
 - blur-lens-effects: Nine blur, glow and lens effects a layer of the stack may
 carry. props: <2 props in skills/web-blocks/enums.md#blur-lens-effects> the
 mount holds <img src=(a file of the order) alt=...>: that is its picture.
 Budget: 6.0 KB gzip. RTL: yes.
 - card-rail: Cards in a row that swipes and snaps, with previous and next
-buttons named in the page's language. props: two or more children, each one
+buttons named in the page's language. props: none two or more children, each one
 card. Budget: 1.4 KB gzip. RTL: yes.
 - clip-reveal: Clip reveal. props: kind:up|start|circle="up". Budget: 1.5 KB
 gzip. RTL: yes.
@@ -156,31 +147,31 @@ the wind and folds under the pointer. props: <6 props in
 skills/web-blocks/enums.md#cloth-layer> the mount holds <img src=(a file of the
 order) alt=...>: that is its picture. Budget: 6.0 KB gzip. RTL: yes.
 - compare-slider: Before and after: two pictures of the order under one handle,
-moved by pointer, touch or keys. props: exactly two <img src alt width height>
-of the order, before then after, taken from the same view. Budget: 1.2 KB gzip.
-RTL: yes.
+moved by pointer, touch or keys. props: none exactly two <img src alt width
+height> of the order, before then after, taken from the same view. Budget: 1.2
+KB gzip. RTL: yes.
 - compare-table: Options set against each other row by row; the first column
 stays in view when a phone scrolls the table sideways. Use it when the buyer
-chooses between two or more packages or ways of doing something. props: a
+chooses between two or more packages or ways of doing something. props: none a
 <table> with a <caption> naming what is compared, a <thead> of the options and
 <tbody> rows that start with <th>; any amount in it must be a filed price;
 compare the client's own options, never a named rival. Budget: 0.9 KB gzip. RTL:
 yes.
 - contact-bar: The call, WhatsApp and directions links in a bar at the foot of a
-phone; in place on wider screens. props: one to three <a> links the client gave:
-tel:, https://wa.me/, mailto: or a map link; short link words; place it once,
-high in the page. Budget: 0.9 KB gzip. RTL: yes.
+phone; in place on wider screens. props: none one to three <a> links the client
+gave: tel:, https://wa.me/, mailto: or a map link; short link words; place it
+once, high in the page. Budget: 0.9 KB gzip. RTL: yes.
 - contact-location: Where the business is, beside the ways to reach it. Use it
 when visitors come to a shop, clinic or office, or need the address to trust it.
-props: a <div> with a heading and <address> as the client gave it, then a <div>
-of tel:, mailto:, https://wa.me/ or map <a> links; never a made-up address or
-number. Budget: 0.9 KB gzip. RTL: yes.
+props: none a <div> with a heading and <address> as the client gave it, then a
+<div> of tel:, mailto:, https://wa.me/ or map <a> links; never a made-up address
+or number. Budget: 0.9 KB gzip. RTL: yes.
 - cursor-image: The mount's own pictures follow the pointer as a trail, or one
 picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 41 slugs in
+- cursor-piece: A cursor. props: cursor:<one of the 26 slugs in
 skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
@@ -197,56 +188,38 @@ file of the order) alt=...>: that is its picture. Budget: 5.0 KB gzip. RTL: yes.
 props: <6 props in skills/web-blocks/enums.md#distort-feedback> the mount holds
 <img src=(a file of the order) alt=...>: that is its picture. Budget: 7.5 KB
 gzip. RTL: yes.
-- electric: A hairline bolt of light that strikes now and then behind the words,
-or a hairline border that ripples round the mount. One thin stroke, no glow.
-props: kind:bolt|border="bolt", seed:integer=7, amp:integer=3, radius:integer=16
-drawn behind the words in their own grey or paper colour; give the mount a
-min-height. Budget: 3.5 KB gzip. RTL: yes.
-- embed-target: One shader file of the order written for each target the target
-prop names, kept in the build's handoff folder for the client's developer; the
-page lists them. props: <9 props in skills/web-blocks/enums.md#embed-target>.
-Budget: 3.0 KB gzip. RTL: yes.
-- env-scene: A real-time three.js world behind text, lit by a chosen rig and
-finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
-mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
 each with a label and an optional outline. props: <7 props in
 skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
 - faq: Questions that open to their answers. Use it for what buyers ask before
-they decide: price basis, time, place, what to bring. props: a heading, then two
-or more <details>, each <summary>the question</summary> and <p>the answer</p>;
-answers only from what the client told us. Budget: 0.9 KB gzip. RTL: yes.
+they decide: price basis, time, place, what to bring. props: none a heading,
+then two or more <details>, each <summary>the question</summary> and <p>the
+answer</p>; answers only from what the client told us. Budget: 0.9 KB gzip. RTL:
+yes.
 - feature-story: A long scroll of features, each with its own picture beside its
 words; two to eight features, every picture a file of the order. props:
 reveal:scroll|none="scroll" children are <section data-feature=id> with <div
 class=fs-words> and <figure data-slot=id> holding one <img src alt width height>
 of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
-- fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
-sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
-force:number=1. Budget: 8.0 KB gzip. RTL: yes.
-- fx-piece: A 3D piece. props: name:<one of the 9 slugs in
-skills/web-blocks/enums.md#fx-piece>="blob", colours:array=[]. Budget: 20.0 KB
-gzip. RTL: yes.
+- fx-piece: The order's pictures on moving cards. props:
+name:tunnel|helix|tilt="tunnel", colours:array=[]. Budget: 20.0 KB gzip. RTL:
+yes.
 - gallery-fx: A gallery from the mount's own children: a masonry that reflows,
 pictures that open large, or accordion panels. props: <6 props in
 skills/web-blocks/enums.md#gallery-fx> masonry: children each hold <img width
 height alt>; expand: children each hold <img alt> and a <figcaption>; panels:
 children are <div class=fx-panel> with a <button> and a <div class=fx-body>.
 Budget: 3.5 KB gzip. RTL: yes.
-- globe: A slow globe of the UAE with the seven emirates pinned and arcs drawn
-out of Dubai, behind a caption. props: <6 props in
-skills/web-blocks/enums.md#globe> behind a caption; give the mount a min-height.
-Budget: 21.0 KB gzip. RTL: yes.
 - glow-surfaces: A soft spotlight or a glare band that follows the pointer over
 a card; its strength is capped so the text stays legible. props: <5 props in
 skills/web-blocks/enums.md#glow-surfaces>. Budget: 2.5 KB gzip. RTL: yes.
 - hero: The opening of a page: the headline, one line of support, the actions,
 and a picture of the order beside them when there is one. Use it once, at the
 very top of the page, to say what the business does and what to do next. props:
-one h1 or h2 (h2 when the page already has its h1), a short line in <p>, one to
-three <a> actions the client gave, and if wanted one <img alt width height> of a
-file of the order; place it first; no claim or figure the client did not give.
-Budget: 0.9 KB gzip. RTL: yes.
+none one h1 or h2 (h2 when the page already has its h1), a short line in <p>,
+one to three <a> actions the client gave, and if wanted one <img alt width
+height> of a file of the order; place it first; no claim or figure the client
+did not give. Budget: 0.9 KB gzip. RTL: yes.
 - hls-film: An adaptive muted looping film that pauses off screen and keeps its
 poster as the floor. props: <5 props in skills/web-blocks/enums.md#hls-film>.
 Budget: 3.0 KB gzip. RTL: yes.
@@ -266,20 +239,14 @@ props.anchors: {name: 0..1} shared by all tracks. Budget: 4.0 KB gzip. RTL: yes.
 KTX2 textures fall back to the plain copy. props:
 url:string="/models/product.glb",
 fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
-- lanyard: A name badge hanging on a rope; the visitor can grab it, throw it and
-watch it swing to rest. props: links:integer=6, length:number=1.2 the first
-three children are name, role and company; min-height 420px or more. Budget: 9.0
-KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, 3D scene, text or colour laid over one
-canvas with blend modes, masks and effect passes. props: <3 props in
+- layer-stack: Layers of picture, video, text or colour laid over one canvas
+with blend modes, masks and effect passes. props: <3 props in
 skills/web-blocks/enums.md#layer-stack> FALLBACK: one <img src="an order file"
 alt="..."> per image layer, one <video src="an order clip"> per video layer, one
-<p> per text layer (the client's words), in layer order; a scene layer (scene
-sdf-solid or env-scene, with family, or shape and material) needs no markup but
-adds the 3D weight when env-scene; a layer may name an effect id (gaussian-blur,
-bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
-shape, material and effect: no src, its picture is the next <img> of the mount.
-Budget: 9.0 KB gzip. RTL: yes.
+<p> per text layer (the client's words), in layer order; no scene layer: a world
+is never drawn in code; a layer may name an effect id (gaussian-blur, bloom...);
+a layer has only id, kind, colour, blend, opacity and effect: no src, its
+picture is the next <img> of the mount. Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
 rings that glide; no storage, off until the order turns it on. props:
 on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
@@ -292,23 +259,12 @@ skills/web-blocks/enums.md#mark-3d> FALLBACK: the client's mark as <img src="an
 SVG file of the order" alt="client words">; props.svg is that same file (filled
 shapes only: no text, gradients, masks or filters); the page gets the mark as a
 model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL: yes.
-- marquee: Looping strip. props: . Budget: 1.5 KB gzip. RTL: yes.
+- marquee: Looping strip. props: none. Budget: 1.5 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button, a slide-to-confirm track, a squish
 switch over the mount's checkbox or a scrub control over its range; the mount's
 text is the label. props: mode:hold|slide|squish|scrub="hold", ms:integer=1500,
 lang:en="en", href:string="" the mount's text is the button's label; href is a
 page of this order that a confirmed press opens. Budget: 4.0 KB gzip. RTL: yes.
-- mockup-screen-clip: A screen recording played on the screen of a posed, lit
-device and written as an MP4. props: device:string="phone-duo",
-recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p> caption
-in the client's words; "recording" must be an order video file; the page gets a
-clip. Budget: 1.0 KB gzip. RTL: yes.
-- mockup-still: The client's own picture printed on a posed, lit mockup (a box,
-a bag, a phone, a shirt and 42 more) and written as a PNG. props: <5 props in
-skills/web-blocks/enums.md#mockup-still> FALLBACK: a <p> in the client's own
-words, used as the alt text; "design" must be an order picture (png, jpg or
-webp), "recipe" one of the 46 and "pose" one that recipe offers; the page gets a
-PNG of the mockup. Budget: 1.0 KB gzip. RTL: yes.
 - msdf-text: Sharp text and numbers drawn inside a 3D scene from a
 signed-distance atlas. props: <7 props in skills/web-blocks/enums.md#msdf-text>
 the mount's words as real HTML are drawn from a font atlas made from the brand
@@ -319,9 +275,9 @@ pointer, rows that flow, or a gooey pill. props: mode:dock|flowing|gooey="dock",
 max:number=1.7, radius:number=140, repeat:integer=4, blur:number=9 the mount is
 the <nav>; its <a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
 - open-hours: Says whether the business is open now, by the clock in Dubai, and
-marks today in the client's own table of hours. props: one element a day with
-data-day="sun".."sat", data-open and data-close as HH:MM (or data-closed), and
-one <p data-state data-open-word="Open now until {time}"
+marks today in the client's own table of hours. props: none one element a day
+with data-day="sun".."sat", data-open and data-close as HH:MM (or data-closed),
+and one <p data-state data-open-word="Open now until {time}"
 data-closed-word="Closed now"> in the page's language; hours as the client gave
 them. Budget: 0.9 KB gzip. RTL: yes.
 - paper-fx: A card that flips between two faces, a card with a perforated stub
@@ -330,12 +286,12 @@ skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
 data-face=back; tear: the mount is the card with a stub on its start edge;
 corner: the mount is the sticker whose corner peels; props.flap is a grey or
 brand colour for its back, never beige. Budget: 3.5 KB gzip. RTL: yes.
-- particle-form: Particles that form a word or an SVG path (shaped at build
-time; a set path wins over the word), scatter from the pointer and flow home.
-props: <9 props in skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB
-gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only to
-form the brand's own word or mark (the `word` prop) or the content; particles
-never fill a section as a field (owner ban 4se).
+- particle-form: Particles that form a word (lettering only, shaped at build
+time), scatter from the pointer and flow home. props: <8 props in
+skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB gzip. RTL: yes. Rule:
+Place it only when the concept asks for it, and only to form the brand's own
+word or mark (the `word` prop) or the content; particles never fill a section as
+a field (owner ban 4se).
 - path-scrub: A line drawn down the page through its milestones as the visitor
 scrolls, with a marker carried along it. props: colour:string="#b8892e",
 weight:number=2 the children are the milestones, top to bottom; draw no <svg> of
@@ -348,24 +304,21 @@ post chain on a scene. props: <5 props in
 skills/web-blocks/enums.md#post-grade>. Budget: 9.0 KB gzip. RTL: yes.
 - price-table: The client's own prices as plans side by side. Use it only when
 the client gave the prices to be shown; with none on file it is refused, so
-leave it off the page. props: only the client's filed prices, word for word: a
-heading, then <ul> of <li data-plan> with <h3>item as filed</h3> and <p
+leave it off the page. props: none only the client's filed prices, word for
+word: a heading, then <ul> of <li data-plan> with <h3>item as filed</h3> and <p
 data-price>price as filed</p>, and if wanted one <a> action; no other amount
 anywhere in it. Budget: 0.9 KB gzip. RTL: yes.
 - process-steps: How the work runs, as numbered steps, side by side when wide.
 Use it when the buyer needs to know what happens after they get in touch. props:
-a heading, then <ol> of two or more <li>, each with a short <h3> and one <p>;
-only steps the business really takes; no promised time the client did not give.
-Budget: 0.9 KB gzip. RTL: yes.
+none a heading, then <ol> of two or more <li>, each with a short <h3> and one
+<p>; only steps the business really takes; no promised time the client did not
+give. Budget: 0.9 KB gzip. RTL: yes.
 - scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints and
 a pointer-scrubbed sequence to a scene's parameters. props:
 specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
 "duration":400}] writes --mf-<param> on the mount (a number from "from" to
 "to"); style the mount's children with it, e.g.
 style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
-- scene-sequence: Two to four shader looks joined by a transition, their speed
-eased, baked into one H.264 MP4 clip the page plays. props: <6 props in
-skills/web-blocks/enums.md#scene-sequence>. Budget: 82.5 KB gzip. RTL: yes.
 - scene-variables: Named number, colour and switch variables with variants that
 drive a shader block from a page control, a clock or the microphone. props: <8
 props in skills/web-blocks/enums.md#scene-variables> writes --mf-v-<name> on the
@@ -374,47 +327,22 @@ var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
-- scroll-hscroll: Sideways track. props: . Budget: 1.5 KB gzip. RTL: yes.
+- scroll-film: A product that turns as the page scrolls, from the order's own
+rendered frame set: a phone set and two desktop sets. props:
+folder:string="assets/seq", alt:string="Product". Budget: 3.0 KB gzip. RTL: yes.
+- scroll-hscroll: Sideways track. props: none. Budget: 1.5 KB gzip. RTL: yes.
 - scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
 RTL: yes.
-- sdf-solid: A raymarched 3D solid drawn in one WebGL2 shader over the page
-picture. props: <19 props in skills/web-blocks/enums.md#sdf-solid> the mount
-holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 6.0
-KB gzip. RTL: yes.
-- shader-author-loop: A shader written from the client's brief, compile-checked
-and drawn as a 12 second seamless loop baked into an H.264 MP4 the page plays;
-its GLSL source is kept in the build. props: brief:string="Warm light moving
-across desert dunes at dusk", colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
-- shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits,
-a pulsing border and faceted smoke. props: <7 props in
-skills/web-blocks/enums.md#shader-extra>. Budget: 36.5 KB gzip. RTL: yes.
-- shader-fabric: A full-frame WebGL2 fabric shader. props: <8 props in
-skills/web-blocks/enums.md#shader-fabric>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-light: A full-frame WebGL2 light shader. props: <8 props in
-skills/web-blocks/enums.md#shader-light>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-lines: A full-frame WebGL2 lines shader. props: <9 props in
-skills/web-blocks/enums.md#shader-lines>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-particles: A full-frame WebGL2 particles shader. props: <9 props in
-skills/web-blocks/enums.md#shader-particles>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-pattern: A full-frame WebGL2 pattern shader. props: <8 props in
-skills/web-blocks/enums.md#shader-pattern>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-ripples: A full-frame WebGL2 ripples shader. props: <9 props in
 skills/web-blocks/enums.md#shader-ripples>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-sky: A full-frame WebGL2 sky shader. props: <8 props in
-skills/web-blocks/enums.md#shader-sky>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-solid: A full-frame WebGL2 solid shader. props: <8 props in
-skills/web-blocks/enums.md#shader-solid>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-vortex: A full-frame WebGL2 vortex shader. props: <8 props in
-skills/web-blocks/enums.md#shader-vortex>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-water: A full-frame WebGL2 water shader. props: <8 props in
-skills/web-blocks/enums.md#shader-water>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-waves: A full-frame WebGL2 waves shader. props: <9 props in
-skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
+- site-film: The order's own film with a desk file and a phone file, shown as
+its still until it is near and on screen. props: <3 props in
+skills/web-blocks/enums.md#site-film>. Budget: 1.5 KB gzip. RTL: yes.
 - site-footer: The foot of the page: a note about the business, its links and
-the legal line, in columns when wide. Use it once, last on the page. props:
+the legal line, in columns when wide. Use it once, last on the page. props: none
 place it on a <footer>, once and last: a <div> with a short note, a <nav> of <a>
 links that exist on the site, and the legal line; a licence number only as the
 client gave it. Budget: 0.8 KB gzip. RTL: yes.
@@ -429,11 +357,8 @@ squircle: the mount's text is the label; hide: the mount is the <header>; share:
 its text is the label; keys: its text names the shortcuts (J down, K up, /
 search). Budget: 2.5 KB gzip. RTL: yes.
 - stat-count: Numbers count up once when seen and end exactly as written, in
-Latin or Arabic digits. props: put data-count on the element that holds each
-number; only numbers the client gave. Budget: 1.0 KB gzip. RTL: yes.
-- strands-hair: Hair or fur strands on a dome or plane that sway with wind and
-bend away from the pointer. props: <7 props in
-skills/web-blocks/enums.md#strands-hair>. Budget: 9.0 KB gzip. RTL: yes.
+Latin or Arabic digits. props: none put data-count on the element that holds
+each number; only numbers the client gave. Budget: 1.0 KB gzip. RTL: yes.
 - style-system: A whole style for the site: type, colour, spacing, motion and
 icon stroke, 11 to pick from. props: style:<one of the 11 slugs in
 skills/web-blocks/enums.md#style-system>="gulf-editorial" the mount wraps the
@@ -446,11 +371,11 @@ as <img src="an order file" alt="client words">; the page gets the stylised
 picture. Budget: 64.5 KB gzip. RTL: yes.
 - testimonials: What the client's own customers said, as cards with their names.
 Use it only when the client filed testimonials and the person agreed; with none
-on file it is refused, so leave it off the page. props: only the client's filed
-testimonials, word for word: a heading with no figure in it, then one <figure>
-each with <blockquote><p>the words</p></blockquote> and <figcaption><cite>the
-name as filed</cite></figcaption>; nothing else in the mount. Budget: 0.9 KB
-gzip. RTL: yes.
+on file it is refused, so leave it off the page. props: none only the client's
+filed testimonials, word for word: a heading with no figure in it, then one
+<figure> each with <blockquote><p>the words</p></blockquote> and
+<figcaption><cite>the name as filed</cite></figcaption>; nothing else in the
+mount. Budget: 0.9 KB gzip. RTL: yes.
 - text-cycle: The mount's own words settle from scrambled letters into the real
 text, once. props: duration:integer=900, order:start|random="start" the mount's
 own words settle from scrambled letters. Budget: 2.8 KB gzip. RTL: yes.

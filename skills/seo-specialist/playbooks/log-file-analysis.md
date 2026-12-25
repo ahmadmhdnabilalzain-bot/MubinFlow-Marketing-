@@ -33,6 +33,9 @@ problem" claim.
 
 ## Steps
 
+You run no command: the web-developer runs steps 2 to 9 from your written
+spec and sends you the counts.
+
 1. **Ask for the logs.** Request 30 days at least, from the edge or CDN
    and from the origin, with: time and zone, host, full URL with query,
    status, bytes, response time, user agent, IP, cache result. Hand the
@@ -66,7 +69,7 @@ problem" claim.
    share of Googlebot requests.
 7. **Measure the coverage.** For the money templates, list every URL
    in the sitemap and mark the last Googlebot fetch date. Compare with the
-   crawl made by your own crawler: URLs in the logs but not the crawl are
+   web-developer's crawl: URLs in the logs but not the crawl are
    orphans or legacy; URLs in the crawl but not in logs are unreached.
    Done when you can say "N of M important pages have not been fetched in
    30 days".

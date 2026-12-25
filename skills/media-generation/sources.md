@@ -376,3 +376,64 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-21
 - tier: S
 - supports: cloth moves by weight, gravity and pinned points
+
+
+## S21114
+- title: Higgsfield: realism in three steps (film, transcript)
+- publisher: Higgsfield
+- url: https://www.youtube.com/watch?v=1BzzdY-nK9A
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: story and realism practice; a claim,
+  as read by the lead
+
+## S21115
+- title: Higgsfield: a fashion commercial (film, transcript)
+- publisher: Higgsfield
+- url: https://www.youtube.com/watch?v=oqtXc0yI1S8
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: casting, clothes and places for a fashion film; a claim,
+  as read by the lead
+
+## S21116
+- title: Higgsfield: a Muse Video 2 film (film, transcript)
+- publisher: Higgsfield
+- url: https://www.youtube.com/watch?v=s2-LIwEI2cQ
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: look rules, four blocks, acting, shadow side, test takes; a claim,
+  as read by the lead
+
+## S21117
+- title: Artlist: why AI video looks fake (film, transcript)
+- publisher: Artlist
+- url: https://www.youtube.com/watch?v=VHEWQVyA1f0
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: detail budget, storyboard for framing only, grain; a claim,
+  as read by the lead
+
+## S21118
+- title: An independent maker's film method (transcript)
+- publisher: independent film maker
+- url: https://www.youtube.com/watch?v=DKgJlhdmwAw
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: outdoor sheet, 3D preview, screens laid on after; a claim,
+  as read by the lead
+
+## S21119
+- title: An independent maker's Muse Video 2 workflow (transcript)
+- publisher: independent film maker
+- url: https://www.youtube.com/watch?v=VNbNPngTN_I
+- published: n.d.
+- retrieved: 2026-12-23
+- tier: X
+- supports: Muse Video 2 workflow; a claim,
+  as read by the lead

@@ -35,6 +35,8 @@ export const KEY = /\bmonth\s*:|\.month\b/;
 
 // Reviewed lines that are about a calendar month, not our plan.
 export const CALENDAR = {
+  'packages/host-prod/src/job-temp-files.ts':
+    'the month a left-over work file was last touched, for the clean-up',
   'packages/road/src/scripts.ts':
     'the sample calendar\'s slot ids and dates move to the month the '
     + 'period starts in (a test package; no plan or price is keyed)',
@@ -189,19 +191,19 @@ export const PACKS = [
   'skills/account-manager/examples/agency-recommendation-rimal.md',
   'skills/managing-director/playbooks/pricing-and-packaging.md',
   'skills/managing-director/frameworks/ai-agency-pricing.md',
-  'skills/costing-analyst/frameworks/price-rule.md',
-  'skills/costing-analyst/frameworks/discount-ladder.md',
-  'skills/costing-analyst/examples/package-twice-a-week.md',
-  'skills/costing-analyst/examples/package-four-times-a-week.md',
-  'skills/costing-analyst/examples/package-daily.md',
-  'skills/costing-analyst/examples/tamar-cost-model.md',
-  'skills/costing-analyst/examples/scheduling-four-times-a-week.md',
-  'skills/costing-analyst/examples/price-study-gulf-clinic.md',
-  'skills/costing-analyst/examples/three-months-gym.md',
-  'skills/costing-analyst/playbooks/cost-a-multi-month-package.md',
-  'skills/costing-analyst/playbooks/estimate-a-package.md',
-  'skills/costing-analyst/playbooks/run-a-price-study.md',
-  'skills/costing-analyst/SKILL.md',
+  'skills/costing/frameworks/price-rule.md',
+  'skills/costing/frameworks/discount-ladder.md',
+  'skills/costing/examples/package-twice-a-week.md',
+  'skills/costing/examples/package-four-times-a-week.md',
+  'skills/costing/examples/package-daily.md',
+  'skills/costing/examples/tamar-cost-model.md',
+  'skills/costing/examples/scheduling-four-times-a-week.md',
+  'skills/costing/examples/price-study-gulf-clinic.md',
+  'skills/costing/examples/three-months-gym.md',
+  'skills/costing/playbooks/cost-a-multi-month-package.md',
+  'skills/costing/playbooks/estimate-a-package.md',
+  'skills/costing/playbooks/run-a-price-study.md',
+  'skills/costing/SKILL.md',
 ];
 export const PACK_BAD = new RegExp('\\b(a|per|each|every) month\\b|'
   + '\\bmonthly (plan|package|price|prices|run|programme|retainer|'
@@ -209,6 +211,8 @@ export const PACK_BAD = new RegExp('\\b(a|per|each|every) month\\b|'
 export const PACK_OK = [
   ['weeks not months', 'a task word: a vendor fee on a project of weeks'],
   ['three-months-gym', 'the name of a worked example file, kept as is'],
+  ['pieces a month', 'the two content packages are monthly (4uk, 4vf)'],
+  ['AED 3,000 a month', 'the agreed ads figure (4hq)'],
 ];
 
 /** The lines of a pack's text that offer or size a plan by month. */

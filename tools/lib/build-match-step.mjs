@@ -64,7 +64,7 @@ async function compare(file, jobNumber, deps) {
 
 /** The builder is told the differences and builds again; the last good
  * build stays on disk when the new one is refused. */
-const repair = (ctx, note) => oneBuild(ctx.file,
+export const repair = (ctx, note) => oneBuild(ctx.file,
   () => repaired(ctx, note));
 
 async function repaired(ctx, note) {

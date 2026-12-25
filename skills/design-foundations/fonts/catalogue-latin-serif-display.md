@@ -239,6 +239,9 @@ Pick the family by the brief, then confirm on a phone. [judgment]
   ../type/variable-fonts-and-loading.md)).
 - A family marked Reserved Font Name: if you will subset it, rename it
   or keep its bytes, per [licences](licences-in-practice.md).
+- Own work and sites with no brand font use the ruled faces (Inter and
+  IBM Plex Sans Arabic); these families serve a client brand or a new
+  identity ([by register](choose-by-register.md)).
 - Fits and Fails lines are judgment from rendering, not a promise:
   render the client's own price, phone and longest word before
   committing.

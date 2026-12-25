@@ -8,6 +8,8 @@
 // request-stitching.md (the `request-id` answer header names a part;
 // `character-cost` is the figure billed). The models, languages and
 // limits are `eleven-models.ts`; the price is by table.
+import { emiratiVoiceFault }
+  from "../../../tools/lib/national-dress.mjs";
 import { charged, refuse } from "./answer";
 import { asAudio, elevenSend } from "./eleven-call";
 import type { Chosen } from "./eleven-formats";
@@ -36,6 +38,8 @@ export function checkSpeak(a: SpeakArgs): Failure | null {
   if (m.limit === null) return refuse(`the request limit of ${a.model}`
     + " is not found on elevenlabs' pages: refused");
   if (!a.voiceId) return refuse("a spoken line names its voice");
+  const dialect = emiratiVoiceFault(a.text);
+  if (dialect) return refuse(`refused: ${dialect}`);
   if (!(a.language in m.languages)) return refuse(`${a.model} is asked `
     + `for ${Object.values(m.languages).join(" or ")} only`);
   if (a.text.length === 0 || a.text.length > m.limit) return refuse(

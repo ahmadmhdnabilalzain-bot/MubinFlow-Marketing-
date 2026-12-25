@@ -36,7 +36,9 @@ Rank them by what they prove [judgment]:
 6. Paid search terms report, where ads run: real queries with counts.
 
 Rule: no single source is the list; the overlap of two or more is the
-core, and the client's own words decide the heading.
+core, and the client's own words decide the heading. You see no
+autocomplete or "People also ask" box: ask the client's team to copy
+them from a phone in the UAE, or leave that source out and say so.
 
 ## Pull at scale
 

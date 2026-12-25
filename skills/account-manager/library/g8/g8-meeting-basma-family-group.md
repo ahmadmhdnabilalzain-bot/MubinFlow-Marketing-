@@ -1,5 +1,8 @@
 # Example: a first meeting with a family group (Basma Home)
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Invented client, invented figures. Basma Home is a family-owned home
 furnishing group in Sharjah with three brands. Uses
 [meeting protocol](gulf-meeting-protocol.md),
@@ -35,8 +38,9 @@ a gift, because the proposal is still open.
 ## After
 
 Within two hours: an English recap with three decisions, owners and
-dates, and a short Arabic version checked by a reviewer. A WhatsApp
-thank-you to the host. The group map shows: budget holder, brand lead,
+dates, and a short Arabic version passed by the Arabic checks. A
+short thank-you to the host by email. The group map shows: budget holder, brand
+lead,
 signatory (the chairman), finance contact.
 
 ## What the example shows

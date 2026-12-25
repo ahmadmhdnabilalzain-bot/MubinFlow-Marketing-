@@ -1,0 +1,206 @@
+{
+ "anduril": {
+             "scene": ["Camera to a part"],
+             "text": ["Headline typing", "Fact text"]
+            },
+ "anima-wellness": {
+                    "loader": ["Loader"],
+                    "text": ["Headline, text", "New words in"],
+                    "menu": ["Phone menu drop"]
+                   },
+ "artis-milky-way": {
+                     "loader": ["First scenes loading"],
+                     "scene": ["Fall into the star", "Glow cools"],
+                     "text": ["Text change fade"], "menu": ["Menu columns in"]
+                    },
+ "autopilot": {
+               "loader": ["Loader ring"], "page": ["Page to inner page"],
+               "scene": [
+                         "Portrait to the phone", "Car to the",
+                         "Scene to rounded"
+                        ],
+               "menu": ["Menu panel"]
+              },
+ "bbf": {
+         "loader": ["White loader"],
+         "page": ["Menu link to page", "Card to page"], "menu": ["Menu panel"]
+        },
+ "bennos-light": {
+                  "scene": ["Picture to picture", "Panel into chapter"],
+                  "hover": ["Button fill"], "text": ["Title words rise"]
+                 },
+ "cartier-le-choeur-des-pierres": {
+                                   "scene": [
+                                             "Chapter I to II",
+                                             "Dive to necklace"
+                                            ],
+                                   "hover": ["Stone halo"],
+                                   "text": ["Titles leave"]
+                                  },
+ "cartier-watches-and-wonders": {
+                                 "loader": ["Loader count"],
+                                 "scene": ["Hall to first", "Room to room"],
+                                 "text": ["Room names"]
+                                },
+ "casa-momo": {"page": ["Card page change"], "text": ["Text on new"]},
+ "chartogne-taillet": {
+                       "scene": ["Camera to straight", "Drawing fades"],
+                       "menu": ["Menu assembles"]
+                      },
+ "dior-dioriviera": {
+                     "scene": ["Room to room"], "hover": ["Print on giraffe"],
+                     "text": ["Name rising"]
+                    },
+ "dior-rouge-dior": {"scene": ["Red cloud"], "text": ["\"68 shades\""]},
+ "esa-eclipse-trio": {"menu": ["Menu rows rise", "Menu close"]},
+ "everswap": {
+              "loader": ["Loader percent"],
+              "scene": ["Blur to lilac", "Diamond wipe"],
+              "text": ["Name outline"]
+             },
+ "explore-primland": {
+                      "scene": ["Clouds part", "Level wipe"],
+                      "text": ["Headline letters"]
+                     },
+ "floema": {
+            "page": ["Home to products", "Product page"],
+            "scene": ["Material change"]
+           },
+ "forge-automotive": {
+                      "page": ["Page from menu"],
+                      "scene": ["Next photo", "Flare wipe"],
+                      "hover": ["Menu word rolls"],
+                      "text": ["Home words arrive"], "menu": ["Menu opens"]
+                     },
+ "general-fusion": {
+                    "scene": ["Plant to city", "Blueprint flip"],
+                    "text": ["Headline words"]
+                   },
+ "good-meat": {
+               "page": ["Page change"], "hover": ["Menu word turns"],
+               "menu": ["Menu open"]
+              },
+ "google-cloud-healthcare": {
+                             "scene": ["Fade between"],
+                             "text": ["Headline leaves"]
+                            },
+ "gucci-dive": {"scene": ["New cave ring"]},
+ "hanwha-ocean": {
+                  "loader": ["Loader"], "scene": ["Ship tab change"],
+                  "text": ["Headline rise"]
+                 },
+ "hubtown": {
+             "scene": ["Tile swap of"], "hover": ["List row", "Button hover"],
+             "text": ["Headline decodes"], "menu": ["Menu: dim", "Menu close"]
+            },
+ "igloo-inc": {
+               "loader": ["Loader characters"], "page": ["Crystal to its"],
+               "scene": [
+                         "Igloo to crystal", "Crystal to crystal",
+                         "Crystal to ring", "Ring to room"
+                        ],
+               "hover": ["Letters;"], "text": ["Dome, snow"]
+              },
+ "kombu": {
+           "page": ["Colour page arrives"], "scene": ["Flavour change"],
+           "hover": ["Button fill"], "text": ["Words out"],
+           "menu": ["Cart panel", "Menu drops"]
+          },
+ "kpr": {"loader": ["Whole load", "Load, later"], "scene": ["Hero to grid"]},
+ "kriss-ai": {
+              "loader": ["Percentage"], "scene": ["Dive between"],
+              "hover": ["Bracket closes"], "text": ["Greeting types"]
+             },
+ "landonorris": {
+                 "loader": ["Loader"], "page": ["Page change"],
+                 "hover": ["Mask under", "Square button"],
+                 "menu": ["Menu sheet", "Menu names"]
+                },
+ "lightship": {
+               "page": ["Page change"],
+               "scene": ["Camp to Road", "Interior cross"],
+               "hover": ["Buttons on hover"], "text": ["Hero words"],
+               "menu": ["Menu sheet"]
+              },
+ "m2-clinic": {
+               "scene": ["Field change", "Braces to clear"],
+               "text": ["Words and tooth"]
+              },
+ "messenger-abeto": {"scene": ["Slanted sheet"], "text": ["Letters tumble"]},
+ "moncler-mondogenius": {"scene": ["Slanted wipe"]},
+ "monet-100": {
+               "scene": ["Push to film", "Walk to painting"],
+               "text": ["Texts sharpen", "Statement builds"]
+              },
+ "montfort": {
+              "loader": ["Blank to picture"],
+              "scene": ["White wipe", "Cloud to globe"],
+              "hover": ["Text button"], "text": ["Title types"],
+              "menu": ["Menu fully"]
+             },
+ "navigate": {"scene": ["Leap to landing"], "text": ["Claim fade"]},
+ "on-energy": {
+               "page": ["Page to black"],
+               "text": ["Headline wipe", "Statement darkens"],
+               "menu": ["Menu items"], "scene": ["Yellow sheet rises"]
+              },
+ "oryzo": {"scene": ["Film card wipe"], "hover": ["Link hover"]},
+ "pebble": {"hover": ["Header pill", "Card widens"], "text": ["Words fade"]},
+ "pendereckis-garden": {
+                        "scene": ["Scene forms", "Salon builds"],
+                        "text": ["Story text"], "menu": ["Menu to Park"]
+                       },
+ "polestar": {
+              "hover": ["Large row words"],
+              "menu": ["Menu panel", "Phone menu"]
+             },
+ "rivian": {
+            "scene": ["Slide wipe", "Car turns", "R2 windows"],
+            "text": ["Name fades"], "menu": ["Menu panel", "Phone menu"]
+           },
+ "rspca-animal-futures": {
+                          "scene": ["Island flip", "Into world view"],
+                          "hover": ["Arrow discs"]
+                         },
+ "santioni-spirits": {"scene": ["Jump to bottle"], "text": ["Caption types"]},
+ "sea-shepherd-no-fishing-net": {
+                                 "scene": ["Globe arrives"],
+                                 "hover": ["Button fills"]
+                                },
+ "seed": {"menu": ["Menu panel"]},
+ "siena-film": {
+                "loader": ["Shutter bars"], "page": ["Page change"],
+                "scene": ["Enter to reel"], "text": ["Title slices"]
+               },
+ "springs": {
+             "scene": ["Water change"],
+             "text": ["Headline rise", "Paragraph writes"]
+            },
+ "star-atlas": {
+                "scene": ["Planet appears", "Station nears"],
+                "text": ["Title sharpens", "Scene words"],
+                "menu": ["Menu disc"]
+               },
+ "terminal-industries": {
+                         "page": ["Page change"], "scene": ["Fast rewind"],
+                         "menu": ["Menu panel"], "text": ["Name grows"]
+                        },
+ "tracing-art": {
+                 "loader": ["Wordmark"], "scene": ["Rings regroup"],
+                 "text": ["Sentence change"]
+                },
+ "umami-land": {"scene": ["Land to land"]},
+ "vibrant-wellness": {
+                      "loader": ["Loader"],
+                      "scene": ["Next area", "Head to whole"],
+                      "text": ["Headline letters"]
+                     },
+ "zentry": {
+            "loader": ["Mark holds"], "page": ["Page change"],
+            "text": ["Statement"]
+           },
+ "zettajoule": {
+                "loader": ["Arrival sheet"], "page": ["Page wipe"],
+                "text": ["Link letters", "Headline fade"]
+               }
+}

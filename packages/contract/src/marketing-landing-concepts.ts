@@ -13,6 +13,7 @@ import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import { marketingConceptBrandProblems } from "./marketing-brand-source";
 import type { MarketingBrandKept } from "./marketing-brand-source";
 import { boundedText } from "./marketing-bounds";
+import { marketingConceptScenes } from "./marketing-concept-scenes";
 
 /** Five approved concepts for the landing page (LEDGER 4ku). */
 export const MARKETING_CONCEPT_COUNT = 5;
@@ -96,7 +97,7 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   statement: z.string().regex(/^S\d{1,2}$/),
   lookAndFeel: text(1, 400),
   type: z.strictObject({ families: text(1, 200), scale: text(1, 200) }),
-  heroTreatment: text(1, 400),
+  heroTreatment: text(1, 1200),
   /** The library family and mood the makers draw elements from
    * (LIB-11); checked against the catalogues by the concept gates. */
   elementFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
@@ -125,6 +126,8 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   sectorPattern: marketingProse(120).optional(),
   /** How it differs from the other four (LEDGER 4rf). */
   distinct: MarketingConceptDistinct.optional(),
+  /** Scene lines and the sector points met (LEDGER 5af). */
+  ...marketingConceptScenes,
 });
 export type MarketingWrittenConcept = z.infer<typeof MarketingWrittenConcept>;
 

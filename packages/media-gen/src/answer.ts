@@ -25,6 +25,15 @@ export const charged = (message: string, cost: number,
 export const unknownCharge = (message: string): Failure =>
   ({ ok: false, code: "render-refused", message, chargeUnknown: true });
 
+/** Our own gate threw before anything left (the spend cap, the age
+ * check): it stays a refusal, and is not counted as an ask. Null for any
+ * other error. */
+export function notSent(who: string, e: unknown): Failure | null {
+  const x = e as Error | undefined;
+  return /usage refused|AgeRefused/.test(`${x?.name} ${x?.message}`)
+    ? providerWords(`${who}: nothing was sent (${x?.message})`) : null;
+}
+
 /** Removes a key's value from a sentence. */
 export const scrub = (s: string, key: string): string =>
   key ? s.split(key).join("[key]") : s;

@@ -57,5 +57,6 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **real_product_or_venue_needed**: Real Damiani rings (or exact replicas) and a
   simple studio tabletop.
+  (their answer; we hold the client's own photograph)
 
 **confidence**: 0.95

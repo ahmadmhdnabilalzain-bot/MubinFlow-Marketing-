@@ -13,13 +13,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
-import { open as openSegment, poolRecord, mapAt, PoolRefusal,
+import { carriedOf } from "./door-carried.mjs";
+import { SKILL_REF, open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
-import { retrieve, passageBlock } from "./pool-retrieve.mjs";
-import { isLean, leanRules } from "./rule-binding.mjs";
-import { forCall, judging } from "./actions.mjs";
-import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
+import { packOf, retrieve, passageBlock } from "./pool-retrieve.mjs";
+import { isLean, leanRules, stepBlocks, stepKeeps }
+  from "./rule-binding.mjs";
+import { isTalk, talkPrefix } from "./talk-core.mjs";
+import { baseOf } from "./action-steps.mjs";
+import { forCall, judging, actionContext } from "./actions.mjs";
+import { cacheMark, cacheMarkProblems, messageOf, stableOf, systemWith }
+  from "./prompt-cache.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
@@ -61,7 +66,7 @@ export function packIds(root, agent) {
   if (at < 0) return [];
   const ids = [];
   for (const l of head.slice(at + 1)) {
-    const m = /^\s+-\s+"?\.\.\/\.\.\/skills\/([\w-]+)"?\s*$/.exec(l);
+    const m = SKILL_REF.exec(l);
     if (!m) break;
     ids.push(m[1]);
   }
@@ -96,11 +101,10 @@ export function packHash(root, id) {
 
 /** The roster agent a role names, or a refusal. */
 export function agentOf(role, root = REPO) {
-  const reg = registry(root);
-  const id = reg.aliases?.[role] ?? role;
+  const id = role;
   if (!id || !fs.existsSync(path.join(root, "agents", id, "agent.md"))) {
     throw new DoorRefusal(`role "${role ?? "none"}" is not a roster `
-      + "agent and has no alias in org/model-door.json");
+      + "agent");
   }
   return id;
 }
@@ -268,23 +272,30 @@ export function assemble(role, root = REPO, opts = {}) {
     .join("")}${files.map((f) => f.sha).join("")}`).slice(0, 12);
   const rules = { version, services,
     modules: mods.map((x) => ({ id: x.m.id,
-      sha256: x.hash.slice(0, 12) })) };
+      sha256: x.hash.slice(0, 12) })),
+    ...(isTalk(opts.step) ? { sent: "talk-core" } : {}) };
   const pool = poolRecord(services, { root });
   // The stable part first, so a call can cache it: the rules (the same
   // for every agent, in the registry's order), then the order's brief
   // (the same for every agent on the order); the agent's own pack list
   // comes last (LEDGER 4sk, W-T6).
-  const act = actionsOf(opts, root);
+  // a reply in a client talk carries a small core (talk-core.mjs)
+  const talk = isTalk(opts.step);
+  const act = talk ? { ids: [], block: "", gaps: [], record: {} }
+    : actionsOf(opts, root);
   // a film or picture maker is sent the rules that bind its action; the
   // reviewer and everything else get all of them (4zn)
   const lean = !judging(opts) && isLean(act.ids, root);
   const blocks = [...files.map((f) => [f.path, f.text]),
     ...mods.filter((x) => x.text && !x.dup).map((x) => [x.m.id, x.text])];
   const notice = poolNotice(services, root);
-  const prefix = lean ? leanRules(blocks, act.ids, opts.actionText
+  // a flow step with its own row (the concept) is sent that step's rules
+  const bound = stepBlocks(blocks, ruleStepOf(opts), root);
+  const prefix = talk ? talkPrefix(root)
+    : lean ? leanRules(blocks, act.ids, opts.actionText
     ?? opts.query ?? "", root)
     : ["## Rules that bind you on every call", "",
-      ...blocks.flatMap(([name, body]) => [`### ${name}`, body, ""]),
+      ...bound.flatMap(([name, body]) => [`### ${name}`, body, ""]),
       notice, ""].join("\n");
   // the order's brief comes after the role's own words (stable first:
   // the service's pool, the role, the order, the message; W-CACHE)
@@ -294,33 +305,47 @@ export function assemble(role, root = REPO, opts = {}) {
   // the guides of the call's actions (4zn); retrieval by words is only
   // an addition, and never repeats a file the guides already carry
   const had = new Set((act.record.opened ?? []).map((x) => x.file));
-  const passages = opts.query && !lean ? retrieve({ services, role: agent,
-    kind: opts.stepKind, query: opts.query, root,
-    // other crafts' pages only when the call's actions open them
-    ...(had.size ? { opened: { actions: act.ids,
-      packs: new Set([...had].map(packOfFile)) } } : {}) })
-    .filter((p) => !had.has(p.path)) : [];
+  // what a task's passages are chosen for; other crafts' pages only
+  // when the call's actions open them
+  const wants = opts.query && !lean && !talk ? { services, role: agent,
+    kind: opts.stepKind, ...(had.size ? { opened: { actions: act.ids,
+      packs: new Set([...had].map(packOf)) } } : {}) } : undefined;
+  // `picked`: chosen by meaning before the door (lib/picked-pages.mjs)
+  // a run of several calls (`queries`) is given what any of them would
+  // retrieve, in one order, so every call carries the same passages
+  const found = () => (opts.queries ? [...new Map(opts.queries
+    .flatMap((query) => retrieve({ ...wants, query, root }))
+    .map((p) => [p.id, p])).values()]
+    : opts.picked ?? retrieve({ ...wants, query: opts.query, root }));
+  const passages = (wants ? found() : []).filter((p) => !had.has(p.path));
   pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
+  pool.carried = carriedOf({ root, files, mods, lean, passages,
+    opened: act.record.opened });
   // the system text (prefix, the call's own system, this tail) must be
   // the same bytes on every call of a role, or the API's cache misses
   // all of it: the per-call passages go in the MESSAGE (`withPassages`)
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
     `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
-  return { agent, packs, rules, pool, prefix, tail, order, passages,
+  return { agent, packs, rules, pool, prefix, tail, order, passages, wants,
     gate: opts.gate, guides: act.block, gaps: act.gaps,
+    ...(opts.byStep ? { stepGuides: true } : {}),
+    ...(opts.queries ? { shared: true } : {}),
     passageBlock: passageBlock(passages),
     text: `${prefix}\n${tail}${order ? `\n${order}` : ""}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
         amendments: brief.amendments } } : {}),
-    checks: (reg.uncheckedSeats ?? []).includes(role) ? []
+    checks: opts.blind === true ? []
       : mods.filter((x) => x.m.check && (!x.m.checkRoles
         || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
-const packOfFile = (f) => /^skills\/([\w-]+)\//.exec(f)?.[1];
+
+/** The step whose row bounds a call: the flow's, else the call's own. */
+const ruleStepOf = (opts) => actionContext().ruleStep
+  ?? baseOf(opts.step ?? "");
 
 function actionsOf(opts, root) {
   // a planted test repository with no action list declares nothing
@@ -332,6 +357,7 @@ function actionsOf(opts, root) {
   const got = forCall({ declared: opts.actions, kind: opts.kind,
     text: opts.actionText ?? opts.query ?? "", model: opts.renderModel,
     review: opts.stepKind === "review", root,
+    keep: stepKeeps(ruleStepOf(opts), root),
     // a step row has already said whether it judges
     ...(s ? { only: ["arabic-wording"] } : { step: opts.step }) });
   return s?.gap ? { ...got, gaps: [s.gap, ...got.gaps] } : got;
@@ -343,14 +369,13 @@ export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
   briefHash: k.brief?.sha256 ?? null,
   ...(k.brief ? { brief: k.brief } : {}) });
 
-/** The message with this call's passages and then its action's guides in
- * front of it: the guides stand next to the task (4zn), and the cached
- * system text stays the same bytes for every task (LEDGER 4tz). */
-export const withPassages = (text, k) => [k.passageBlock, k.guides, text]
-  .filter(Boolean).join("\n\n");
+/** The message with this call's passages in front. The guides are in
+ * the cached system text (`withKnowledge`), not here. */
+export const withPassages = (text, k) => messageOf(text, k);
 
-/** The system prompt with the door's text appended. */
-export const withKnowledge = (system, k) => systemWith(k, system);
+/** The system prompt with the door's text appended; `own` is the
+ * caller's guides that are the same on every call of its step. */
+export const withKnowledge = (system, k, own) => systemWith(k, system, own);
 
 /** Judges an output against the rules the call carried: the faults,
  * [] when it passes. The checks are existing gate functions. */
@@ -367,27 +392,32 @@ export async function checkOutput(k, text, root = REPO) {
 const IMAGE_MODEL = /banana|image|imagen|veo|video/i;
 
 /** The anthropic system part of one request's params, the door's
- * text around the request's own. */
+ * text around the request's own: rules, then the step's guides, then
+ * the rest, with a mark at the end of each stable part. */
 function anthropicSystem(params, k) {
-  // the stable prefix is a block of its own, marked for the cache
   const own = params.system === undefined ? []
     : Array.isArray(params.system) ? params.system : [{ type: "text",
       text: params.system }];
   const mark = (b) => ({ ...b, cache_control: cacheMark() });
+  const guides = stableOf(k);
+  // four marks at most: with guides, the role's words take none
+  const words = own.map((b, i) => !guides && i === own.length - 1
+    ? mark(b) : b);
+  const rest = [...words, { type: "text", text: k.tail },
+    ...(k.order ? [{ type: "text", text: k.order }] : [])];
+  if (guides || k.order) rest.push(mark(rest.pop()));
   return [mark({ type: "text", text: k.prefix }),
-    ...own.map((b, i) => i === own.length - 1 ? mark(b) : b),
-    { type: "text", text: k.tail },
-    ...(k.order ? [mark({ type: "text", text: k.order })] : [])];
+    ...(guides ? [mark({ type: "text", text: guides })] : []), ...rest];
 }
 
-/** The action's guides, once, in the first user message: a later turn
- * of a tool loop must open with its tool results. */
-function beforeTask(messages, key, block, guides) {
+/** Guides picked from the task's words, once, in the first user
+ * message: a later turn of a tool loop opens with its tool results. */
+function beforeTask(messages, key, block, k) {
   const last = messages?.find?.((x) => (x.role ?? "user") === "user");
-  if (!guides || !last) return;
+  if (!k.guides || k.stepGuides || !last) return;
   const own = typeof last[key] === "string" ? [block(last[key])]
     : last[key] ?? [];
-  last[key] = [block(guides), ...own];
+  last[key] = [block(k.guides), ...own];
 }
 
 /** Puts the door's text into the system part of a model request body
@@ -420,7 +450,7 @@ export function inject(provider, body, k) {
     } else j.system = anthropicSystem(j, k);
     for (const x of j.requests?.map((r) => r.params) ?? [j]) {
       beforeTask(x.messages, "content", (t) => ({ type: "text", text: t }),
-        k.guides);
+        k);
     }
     const bad = cacheMarkProblems(j);
     if (bad.length) return { body, delivered: false, why: bad[0] };
@@ -430,9 +460,11 @@ export function inject(provider, body, k) {
     const cur = j[key];
     const own = typeof cur === "string" ? [{ text: cur }]
       : cur?.parts ?? [];
-    j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail },
+    const guides = stableOf(k);
+    j[key] = { parts: [{ text: k.prefix },
+      ...(guides ? [{ text: guides }] : []), ...own, { text: k.tail },
       ...(k.order ? [{ text: k.order }] : [])] };
-    beforeTask(j.contents, "parts", (t) => ({ text: t }), k.guides);
+    beforeTask(j.contents, "parts", (t) => ({ text: t }), k);
   } else return { body, delivered: false,
     why: `no way to carry the pool in a ${provider} request` };
   return { body: JSON.stringify(j), delivered: true };

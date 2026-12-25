@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { tellTeam } from "../src/team-notice";
 
 describe("the team is told of a job's matter once", () => {
-  it("tells triage and config faults only, once each", async () => {
+  it("tells each open matter, once each", async () => {
     const records = memoryRecords();
     const put = (k: string, kind: string, status = "open") =>
       records.put("senior-queue", k, { client: "cafe", kind, status });
@@ -21,8 +21,29 @@ describe("the team is told of a job's matter once", () => {
     } } as never;
     expect(await tellTeam(records, notify, "t")).toBe(0);
     up = true;
-    expect(await tellTeam(records, notify, "t")).toBe(2);
+    expect(await tellTeam(records, notify, "t")).toBe(3);
     expect(await tellTeam(records, notify, "t")).toBe(0);
-    expect(sent.sort()).toEqual(["schedule-config-fault", "triage"]);
+    expect(sent.sort()).toEqual(
+      ["piece-held", "schedule-config-fault", "triage"]);
+  });
+  it("tells again for a new opening, and every kind unless named",
+    async () => {
+      const records = memoryRecords();
+      const put = (at: string) => records.put("senior-queue", "k",
+        { client: "cafe", kind: "form-flood", status: "open", at });
+      const notify = { put: async () => ({ ok: true }) } as never;
+      await put("1");
+      expect(await tellTeam(records, notify, "t")).toBe(1);
+      expect(await tellTeam(records, notify, "t")).toBe(0);
+      await put("2");
+      expect(await tellTeam(records, notify, "t")).toBe(1);
+    });
+  it("does not announce again what was told before", async () => {
+    const records = memoryRecords();
+    await records.put("senior-queue", "k", { client: "cafe",
+      kind: "triage", status: "open", at: "1" });
+    await records.put("team-told", "k", { at: "0" });
+    const notify = { put: async () => ({ ok: true }) } as never;
+    expect(await tellTeam(records, notify, "t")).toBe(0);
   });
 });

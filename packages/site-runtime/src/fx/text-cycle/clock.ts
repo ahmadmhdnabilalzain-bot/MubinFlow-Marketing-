@@ -1,5 +1,8 @@
 // One timed run. Reduced motion skips the animation: the final text
 // is written at once and no frame is ever drawn.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 export interface Clock {
   now(): number;
   raf(cb: () => void): number;
@@ -13,8 +16,8 @@ export interface RunEnv { reducedMotion: boolean }
 
 export const realClock: Clock = {
   now: () => performance.now(),
-  raf: (cb) => requestAnimationFrame(() => cb()),
-  cancel: (id) => cancelAnimationFrame(id),
+  raf: (cb) => nextFrame(() => cb()),
+  cancel: (id) => stopFrame(id),
 };
 
 // step gets elapsed milliseconds while running; finish writes the

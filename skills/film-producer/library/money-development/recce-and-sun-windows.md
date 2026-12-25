@@ -1,5 +1,7 @@
 # Playbook: the recce and the sun window
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T37. A recce is a visit to a location, before
 the shoot, by the people who must work in it. Sun times by
 `scripts/sun-times.mjs` (NOAA solar method [S7303]); the NOAA page
@@ -35,7 +37,7 @@ accepts. [judgment]
 
 ## The sun window
 
-1. Run `scripts/sun-times.mjs <date> dubai` or `abu-dhabi`, or give
+1. Apply by reading `scripts/sun-times.mjs <date> dubai` or `abu-dhabi`, or give
    `lat,lon` for a place.
 2. Read sunrise, end of the morning golden window, start of the
    evening one, sunset, and civil dawn and dusk.
@@ -81,5 +83,5 @@ report notes generator noise from next door.
 
 ## Run here
 
-`scripts/sun-times.mjs` was run for the 15th of each month (table in
+`scripts/sun-times.mjs` was run for the 15th of five months (table in
 `uae-shoot-windows.md`). No site was visited.

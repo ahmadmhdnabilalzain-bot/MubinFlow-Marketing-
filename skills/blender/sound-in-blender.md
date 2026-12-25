@@ -36,7 +36,7 @@ Not for: mixing craft and loudness targets, which are in video-editing
   re-wrapped without re-encoding the picture. Targets are the
   destination's, from `loudness-standards.md`. [judgment]
 - Dialogue repair (noise, de-ess, room tone), music editing and
-  sound design beyond fades and ducking: the sound designer's tools,
+  sound design beyond fades and ducking: the sound pass's tools,
   not the sequencer's.
 - Spoken-word timing from transcripts: take it from the transcript
   and place strips by frame.
@@ -60,17 +60,17 @@ swapped. That saves the whole render bill.
   before placing them, else drift appears over long files.
 - A speed change on picture needs the same change on linked sound or
   a separate sound plan (engine-support.md).
-- Frame rate: a 29.97 source in a 25 fps film drifts if retimed
+- Frame rate: a 29.97 source in a 30 fps film drifts if retimed
   wrongly; set the project rate first (vse-proxies-sync-framerates.md).
 - Waveform sync between cameras: line up the clap or a loud
   transient; confirm on a second transient 30 seconds later [S15].
 
 ## Ducking
 
-Decide numbers by the playbook: music under dialogue by 10 to 14 dB
-with an attack of 80 to 150 ms and release of 400 to 800 ms for
-speech; less for a music-led film. [judgment] The engine takes
-`by`, `db`, `attack` and `release` as gain keys.
+Decide numbers by the playbook: music under speech by 12 to 18 dB (never under
+12) with an attack of 80 to 150 ms and release of 400 to 800 ms for speech;
+less for a music-led film. [judgment] The engine takes `by`, `db`, `attack`
+and `release` as gain keys.
 
 ## Checks the agent can run
 
@@ -79,8 +79,8 @@ speech; less for a music-led film. [judgment] The engine takes
 - Silence check: no unintended gaps over 200 ms.
 - Sync check: transient in audio against its picture frame at the
   start, middle and end.
-- Whether it sounds right is `viewer-or-check`: the agent never
-  claims it listened.
+- Whether it sounds right: the listening tool hears the file; cite
+  its report. The agent never claims it listened itself.
 
 ## Failure modes
 

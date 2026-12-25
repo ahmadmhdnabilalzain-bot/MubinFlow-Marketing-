@@ -31,8 +31,9 @@ and capabilities launch on Interactions first [S6].
 - `stream`: true returns server-sent events; errors arrive as events
   with `event_type: "error"` [S14].
 - `cache_control`: request-level prefix caching control [S17].
-- Header `api-revision`: the product's image adapter sends a dated
-  revision; the pages read here do not document it [unverified].
+- Header `api-revision`: our code sends none; the pages read here do
+  not document it [unverified]. The video note tool calls
+  `generateContent` through the relay (`tools/lib/motion-gemini.mjs`).
 
 ## The answer
 

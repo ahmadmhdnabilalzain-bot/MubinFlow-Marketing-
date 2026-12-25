@@ -37,7 +37,7 @@ File: `sound-in-blender.md`
 ### E102
 (S) A dialogue-heavy film?
 
-Expected answer: A DAW and a sound designer; Blender is not a mixing console.
+Expected answer: A DAW and the sound pass; Blender is not a mixing console.
 File: `sound-in-blender.md`
 
 ### E103
@@ -87,8 +87,8 @@ File: `judging-a-finish.md`
 ### E110
 (E) What can the agent not judge?
 
-Expected answer: Taste; a person decides the look; the agent has cheap tells
-and the area table.
+Expected answer: Taste; the viewer (a Claude agent) decides the look; the
+agent has cheap tells and the area table.
 File: `judging-a-finish.md`
 
 ### E111

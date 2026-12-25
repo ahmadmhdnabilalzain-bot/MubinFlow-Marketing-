@@ -1,0 +1,37 @@
+# A stuck launch decided by a seat, 2026-12-24. The seat's answer is
+# an in-session agent's reading of the printed prompt. No paid call.
+--- what the seat was asked
+SEAT account-manager
+A matter is waiting on the agency's queue and no person will look at it: you decide and it is done. Choose one act of: retry, tell-client, hold, owner, unsettled. "retry" tries the launch again. "tell-client" sends the client the plain message you write in "en" and "ar": the truth, what happens next, never a promise of money, no ids. "hold" leaves it, when the cause clears by itself. "owner" only for money or a legal matter, with "about": "money" or "legal". "unsettled" passes it up. Answer with JSON only: {"act":"","why":"","en":"","ar":"","about":""}
+
+{"client":"demo-cafe","order":"J1","kind":"launch-stuck","since":"2026-12-24T10:00:00.000Z","recorded":["the host refused the upload three times: connection timed out"]}
+--- the answer and what was done
+retry asked for demo-cafe J1
+{
+ "id": "demo-cafe/launch/J1",
+ "client": "demo-cafe",
+ "order": "J1",
+ "piece": null,
+ "kind": "launch-stuck",
+ "at": "2026-12-24T10:00:00.000Z",
+ "reasons": [
+  "the host refused the upload three times: connection timed out"
+ ],
+ "state": "taken",
+ "takenBy": {
+  "id": "account-manager",
+  "name": "Account manager",
+  "at": "2026-12-24T10:00:00.000Z"
+ },
+ "done": null,
+ "log": [
+  {
+   "at": "2026-12-24T10:00:00.000Z",
+   "by": "account-manager",
+   "name": "Account manager",
+   "act": "taken",
+   "note": "the launch is tried again: The only recorded cause is a connection timeout during upload, which is usually temporary. Another launch attempt is safe and involves no money or legal matter."
+  }
+ ]
+}
+[]

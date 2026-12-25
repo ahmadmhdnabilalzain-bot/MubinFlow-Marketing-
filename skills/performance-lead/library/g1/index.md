@@ -27,7 +27,8 @@ playbooks.
 ## Playbook
 
 - [Alert rules](alert-rules.md): read to set spend and tracking alerts
-  from brief to hand-in; run `../../scripts/alert-check.mjs`.
+  from brief to hand-in; the check runs on your text
+  (`../../scripts/alert-check.mjs`).
 
 ## Worked examples (fictional clients)
 

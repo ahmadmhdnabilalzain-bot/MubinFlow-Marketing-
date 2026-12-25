@@ -7,25 +7,26 @@ Verified: 2026-12-14
 Use it before any picture, clip, sound or generated asset enters a job,
 and when a reference board is built. The pack's rule is that no stock
 or free-library photograph is ever used (4sg); pictures are made by
-Nano Banana 3 through fal (4ud) and nothing else. See
+Nano Banana 3, Flux 3.1 or Muse Image 2, by kind of picture, and no
+other model. See
 [rights](../../playbooks/rights-clearance.md),
 [tools](../../tools.md) and the pack's
 [smart assets](../../frameworks/ai-asset-direction.md) file.
 
 ## The method
 
-Rule: no asset enters a job without a four-field record.
-1. Record: where it came from (the client's own file or our own
-   generated asset), the release status (people, property, trade
-   marks), what limits its use, and the date.
+Rule: no asset enters a job without a five-field record.
+1. Record: source (the client's own file or our own generated
+   asset), licence or plan it comes under, limit on use, release status
+   (people, property, trade marks), and the date read.
 2. No stock, no free-library photograph, no marketplace asset (4sg).
    A client who offers one is told plainly that we make the picture.
 3. Check the release for any person, any landmark and any logo in the
    frame, whatever the source says.
 4. For a generated asset, record the tool, version, prompt and edits
    ([smart assets](../../frameworks/ai-asset-direction.md)). No image
-   model draws a logo, letters or Arabic (4r, 4qg); the renderer lays
-   them.
+   model draws letters or Arabic (4r, 4qg); a logo's symbol is generated
+   without letters (5be) and the renderer lays the letters.
 5. Boards: a board is a working note. Five references and two
    anti-references with source and date
    ([references](../../frameworks/reference-analysis.md)); nothing from

@@ -21,8 +21,7 @@ export const COPY = {
     budget: { 5000: 'AED 5,000', 10000: 'AED 10,000',
       20000: 'AED 20,000 or more' },
     channel: { search: 'Search ads', social: 'Social ads',
-      content: 'Content and video', chat: 'WhatsApp and email',
-      creators: 'Creators', shop: 'Shopping ads' },
+      content: 'Content and video', shop: 'Shopping ads' },
   },
   ar: {
     greet: 'مرحباً. أنا مخطط تجريبي بردود ثابتة. سأطرح ثلاثة '
@@ -44,7 +43,6 @@ export const COPY = {
     budget: { 5000: '5,000 درهم', 10000: '10,000 درهم',
       20000: '20,000 درهم أو أكثر' },
     channel: { search: 'إعلانات البحث', social: 'إعلانات التواصل',
-      content: 'المحتوى والفيديو', chat: 'واتساب والبريد',
-      creators: 'صنّاع المحتوى', shop: 'إعلانات التسوق' },
+      content: 'المحتوى والفيديو', shop: 'إعلانات التسوق' },
   },
 };

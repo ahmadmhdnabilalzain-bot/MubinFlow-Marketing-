@@ -1,5 +1,7 @@
 # Event and activation delivery
 
+Advice only: not a service we sell (shoots and events).
+
 Verified: 2026-12-13
 
 ## Trigger

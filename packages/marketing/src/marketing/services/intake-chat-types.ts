@@ -3,7 +3,8 @@
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
 import type {
-  MarketingIntakeChatState, MarketingIntakeService, MarketingSiteFinding,
+  MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
+  MarketingSiteFinding, MarketingUploadLook,
 } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
 import type { MarketingDossierPort } from "./intake-chat-profile";
@@ -15,7 +16,14 @@ import type {
 import type { MarketingPositioningResearcher }
   from "./intake-chat-positioning";
 import type { MarketingIntakeReader } from "./intake-types";
+import type { MarketingIntakeRelease } from "./intake-release";
 import type { SurveyOptions } from "./survey";
+import type { MarketingWatch } from "./intake-chat-watch";
+
+/** An agent's eyes on one picture. */
+export type MarketingIntakeLooker = (i: { bytes: Uint8Array;
+  extension: string; name: string; needs: MarketingNeed[] }) =>
+  Promise<MarketingUploadLook>;
 
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
@@ -61,6 +69,8 @@ export type MarketingIntakeReviewerInput = {
   directionPicked: string | undefined;
   assetsMissing: MarketingIntakeChatState["assetsMissing"];
   deliverables: string[];
+  needs?: MarketingNeed[];
+  materials?: MarketingIntakeChatState["materials"];
   positioning?: MarketingIntakeChatState["positioning"];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
@@ -69,20 +79,35 @@ export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
 export type MarketingIntakeReviewer =
   (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;
 
+export type MarketingTurnStep = "studying" | "reading-site"
+  | "reading-files" | "researching" | "checking-brief";
+
 export type ChatPorts = Pick<MarketingPorts, "store" | "files"
   | "clock" | "site" | "publicFigures">;
 export type MarketingIntakeChatDeps = { ports: ChatPorts;
   agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** Looks at a picture the client hands over (runnerIntakeLooker). */
+  looker?: MarketingIntakeLooker;
   /** The social form record's answers; organic-social is gated by the
    * social topics only when it is given (the host wiring passes it). */
   social?: MarketingSocialPort;
+  /** What the client typed into the order's own forms, as sentences: a
+   * sum found there is the client's (5ca). */
+  form?: ((client: string, order: string) => Promise<string[]>) | undefined;
   /** Reads the client's pages and the market before the brief is
    * written (4ze); without it the chat writes from the client alone. */
   research?: MarketingPositioningResearcher;
   /** The client's one profile (4zq): read at the start, filed after. */
   profile?: MarketingDossierPort | undefined;
+  /** Told what the turn is truly doing now, as it starts (5bz). */
+  step?: ((s: MarketingTurnStep) => void) | undefined;
+  /** Reads every reply before the client does (see the watch file). */
+  /** Refuses a paying client while no practice round stands. A host
+   * that serves clients must give it. */
+  release?: MarketingIntakeRelease | undefined;
+  watch?: MarketingWatch | undefined;
   /** Tries the agent gets for one reply before it is refused. */
   tries?: number };
 

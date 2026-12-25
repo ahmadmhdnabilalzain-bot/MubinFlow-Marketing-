@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read for: a product shown as a hero, in macro detail and in use, with
 3D packshots, filmed product or both. Example client: Rimal Roastery,
 a 20-second film for a new capsule pack, 16:9 and 9:16.
@@ -14,8 +18,9 @@ Not for: a newer product film brief; b4-playbook-product.md holds the method.
 ## Trigger
 
 Pack artwork and dimensions, the brand colour sheet, a hero
-message, and either filmed product footage or the approval to build the
-product in 3D.
+message, and either filmed product footage or a 3D model of the
+product. A client piece's model is supplied, scanned or generated from
+the client's own photographs, never built by script (`LEDGER.md` 5bd).
 
 ## Engine today
 
@@ -44,7 +49,7 @@ product in 3D.
    each), 1 benefit or use shot, 1 end frame with pack and logo (2 to
    3 s). [judgment]
 5. **Retime**: ramp a pour or a splash from 100% to 40% and back
-   over 12 to 20 frames; film at 50 fps or more for a clean 50%
+   over 12 to 20 frames; film at 60 fps or more for a clean 50%
    ([vse-cutting.md](vse-cutting.md)); silent clips only.
 6. **Joins**: `light-leak` for warmth across a change of scene, `luma`
    for a reveal along a light edge, cuts on action elsewhere.
@@ -55,7 +60,7 @@ product in 3D.
    depth of field (pass), grain over all layers at the end, bloom only
    on real highlights (lens-and-finish-effects.md).
 9. **Sound**: material sounds (pour, click, crisp seal) designed by
-   the sound designer; music supports; no sound on the end card except
+   the sound pass; music supports; no sound on the end card except
    a tail.
 10. **End card**: pack, name, call to action as layers; price and
     claim only if the claims log allows (compliance).

@@ -19,8 +19,8 @@ look-alike lists, any pictures the client already owns.
    ([voice](verbal-identity.md)). Done when four numbers exist.
 2. Score the three moments; write three "we are, we are not" pairs
    and run the opposite test. Done when each trait has a sane opposite.
-3. Write five sample lines; make two Arabic-first. Run the machine
-   Arabic check and label it as a machine read.
+3. Write five sample lines in the languages the client chose (5bf).
+   For Arabic, run the machine check and label it as a machine read.
 4. Sort the pictures into those that inform and those that decorate;
    write five "shows" and five "never shows"
    ([imagery](imagery-direction.md)).
@@ -48,8 +48,8 @@ chatty", "exact, not clever", "warm, not casual". Sample line for an
 error: a short, active sentence that names the next step. The imagery
 rule: real staff and real rooms only; no smile-on-white stock; hard
 pictures include a white coat (the mark's pale variant fails there, so
-the dark variant is set) and a gold-lit waiting room (the mark gets a
-panel). Claims such as "painless" are on the never-say list.
+the dark variant is set) and a gold-lit waiting room (the mark moves
+to a calmer area). Claims such as "painless" are on the never-say list.
 
 ## Choosing
 

@@ -6,13 +6,13 @@ runs. Rule (`CLAUDE.md`, 4gw): a pack depends on none of them; the reviewer
 writes the number and the command, and says `held for machine check` when
 the tool is missing. Verified: 2026-12-14. Licence column: [run here]
 means read from the installed package's own metadata; [read] means
-read today from the project's own licence file or page [S18616][S18617];
+read that day from the project's own licence file or page [S18616][S18617];
 [recalled] means from memory and must be confirmed before a client
 delivery that ships the tool.
 
 Verdicts: **Use** (free, runs here or on any host), **Study only** (read
-the method, do not run), **Paid** (paid or needs a person's sign-in; the
-managing-director agent settles), **Reject**.
+the method, do not run), **Paid** (paid or needs a person's sign-in; a
+new paid tool needs the owner), **Reject**.
 
 ## Film
 
@@ -75,7 +75,7 @@ managing-director agent settles), **Reject**.
   [S18616]; the MPL-2 dual
   option is from [S6823]. Not for PDF/X.
 - **Acrobat preflight, Enfocus PitStop, a device farm, a hosted visual
-  service.** The managing-director agent settles. The reviewer names the row
+  service.** A new paid one needs the owner. The reviewer names the row
   and holds it.
 
 ## Traps
@@ -96,8 +96,8 @@ managing-director agent settles), **Reject**.
 - A free tool the host already has: use it and say so.
 - A free tool the host lacks and the row is critical: ask the host once;
   if refused, `held for machine check`.
-- A paid suite: the managing-director agent settles under the standing
-  rules; the reviewer names the row and holds it.
+- A paid suite: it needs the owner; the reviewer names the row and
+  holds it.
 - A licence that is [recalled]: confirm it before any client delivery
   that ships the tool.
 

@@ -54,8 +54,8 @@ log (below).
    first. Done when the next note starts with "fixed: ..." for what
    improved.
 9. **Decide the route** if a fault returns three times: a short
-   exercise (below), a pairing session with a person, or a
-   conversation with the Creative Director about fit. You do not
+   exercise (below) or a
+   note to the Creative Director about fit. You do not
    judge a person; you report the pattern and the pieces.
 
 ## Translators and transcreators

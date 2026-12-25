@@ -39,15 +39,13 @@ fashionable one.
 
 ## Worked mini-example: Daleel Home Care
 
-Funnel view: 380 booked jobs a month; 31% of first-time customers
-book again within twelve months, so if 380 jobs were all first-time,
-about 118 would return within a year. Flywheel link: each Abu Dhabi job leaves
-a Google
-review at about 6% (assumed) and ratings of 4.6 with 540 reviews
-convert better than Al Ain's 4.1 with 73. The weakest link is review
-velocity in Al Ain: plan a post-job message asking for a review and track
-reviews per month. Annual contracts (average AED 1,450) turn the
-31% repeat rate into planned demand.
+Funnel view: 380 booked jobs a month; 31% of first-time customers book again
+within twelve months, so if 380 jobs were all first-time, about 118 would return
+within a year. Flywheel link: each Abu Dhabi job leaves a Google review at about
+6% (assumed) and ratings of 4.6 with 540 reviews convert better than Al Ain's
+4.1 with 73. The weakest link is review velocity in Al Ain: advise the client's
+own post-job message asking for a review, and track reviews per month. Annual
+contracts (average AED 1,450) turn the 31% repeat rate into planned demand.
 
 ## Choosing
 

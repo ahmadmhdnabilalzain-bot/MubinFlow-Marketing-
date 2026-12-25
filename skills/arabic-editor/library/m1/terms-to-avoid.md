@@ -25,9 +25,8 @@ Checks:
    descriptive phrase, not a coined noun.
 2. A noun that makes a person the condition (`معاق`) is replaced by the
    official phrase for people with a disability, which the UAE
-   government uses (`أصحاب الهمم`); the agent confirms on the
-   government's page on the day, as its page could not be reached
-   today.
+   government uses (`أصحاب الهمم`, with `ذوي الإعاقة` in brackets)
+   [S5928].
 3. A word for residents by passport (`أجانب`) is replaced by the
    audience's own name (`المقيمين`, `العملاء`, `الزوار`).
 4. A person's name or nickname used as a joke is a finding at level 1

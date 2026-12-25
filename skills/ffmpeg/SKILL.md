@@ -20,7 +20,7 @@ description: >-
 
 FFmpeg cuts, joins, mixes, captions, checks and encodes every film
 and asset the agency hands over (`LEDGER.md` 4gs). Held by the film
-editor, colourist, compositor, sound designer, generation specialist,
+editor, generation specialist,
 quality reviewer, creative director, graphic designer and social media
 manager. Every command was run on `ffmpeg 6.1.1` against generated
 sources ([test bench](test-bench.md)); the one thing the build lacks
@@ -33,7 +33,7 @@ when** (the conditions that make the default wrong) and the **Trap**
 (the failure that looks like success).
 
 Pointed to, never restated: loudness targets and mixing
-([video-editing](../video-editing/SKILL.md), and the sound designer's
+([video-editing](../video-editing/SKILL.md), and the film editor's
 levels sheet); platform ceilings
 ([platform-specs](../platform-specs/SKILL.md)); the editly render
 route ([motion-design](../motion-design/SKILL.md)); Blender finishing
@@ -56,7 +56,7 @@ route ([motion-design](../motion-design/SKILL.md)); Blender finishing
    say primaries, transfer, matrix and range on every file
    (colour-tags-and-range.md).
 6. Measure loudness on the exported file with `loudnorm` two-pass and
-   `ebur128`, and read the target from the sound designer's sheet
+   `ebur128`, and read the target from the film editor's sheet
    (audio-loudness.md).
 7. Arabic captions go through `subtitles` or `ass` and libass, not
    `drawtext`, which needs a build with HarfBuzz and FriBidi to shape
@@ -66,8 +66,15 @@ route ([motion-design](../motion-design/SKILL.md)); Blender finishing
    frame-rate.md).
 9. Fail loudly: `-v warning`, check the exit code, keep the log and
    the exact command with the output (headless-at-scale.md).
-10. The agent reports measures and names what a viewer or listener
-    must still judge (judging-an-ffmpeg-output.md).
+10. The agent reports measures and names what a reviewing agent must
+    still judge; no step waits for a person
+    (judging-an-ffmpeg-output.md). "A viewer" in this pack means a
+    reviewing agent.
+11. House film rules [judgment]: films are 1080p or 720p, nothing past
+    1920 wide, no generation upscaler (a plain resize of 720p to 1080p
+    is allowed); 24 fps for a cinematic film, 30 to 60 new frames a
+    second for all other movement; no broadcast or cinema master is
+    made. Client footage may be larger to crop from.
 
 ## Definition of done
 
@@ -81,7 +88,7 @@ every area with its evidence.
 ## Escalation
 
 Creative questions go to the creative director; a loudness or mix
-question to the sound designer; a colour question to the colourist; a
+or colour question to the film editor; a
 platform spec that looks wrong to the quality reviewer with the probe
 output. A client file with rights or consent gaps goes to the
 compliance owner before it is processed.

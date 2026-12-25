@@ -1,8 +1,11 @@
 # Push notifications and in-app messages
 
+Advice only: not a service we sell. No agent offers, plans or sends
+messages for a client; this is knowledge for advice (LEDGER 4uf, 5az).
+
 Verified: 2026-12-14.
 
-Use when planning, writing or auditing messages to installed users.
+Use when advising a client on messages to installed users.
 Email and WhatsApp flows are in the CRM pack; consent law is in
 [compliance](../compliance/SKILL.md).
 
@@ -68,7 +71,7 @@ notification but not the permission.
   UAE is Saturday and Sunday ([uae-market](../uae-market/SKILL.md)
   working-week file). Send times for food and delivery cluster around
   meal times. [judgment]
-- Write Arabic and English as separate copy; send by the language set
+- Write each chosen language (5bf) as separate copy; send by the language set
   in the app, not the phone region. [judgment]
 
 ## Test plan
@@ -100,9 +103,8 @@ date read before acting.
   slot.
 - Android 13+ install: ask after the first success with your own
   pre-prompt; a flat system denial can be final on older targets.
-- Win-back of lapsed users: email or WhatsApp with consent
-  (the CRM pack); push
-  reaches only those who kept it on.
+- Win-back of lapsed users: push reaches only those who kept it on;
+  any email or message is the client's own task, not ours.
 
 ## Traps
 - Asking at first launch, then seeing a 20 percent opt-in.

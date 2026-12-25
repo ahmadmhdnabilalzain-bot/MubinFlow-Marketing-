@@ -20,11 +20,11 @@ template in the same pack, filled for that example. Run
 
 ## Units
 
-- D11 (S13000+): colourist. Also add a "Rejected alternatives" field
+- D11 (S13000+): film-editor. Also add a "Rejected alternatives" field
   to `templates/grade-pass.md` and point
   `library/m8/alternatives-rejected.md` at it instead of the "Look"
   block.
-- D12 (S13100+): compositor and generation-specialist. Also add the
+- D12 (S13100+): film-editor and generation-specialist. Also add the
   rejected-alternatives block (see `library/m9/alternatives-rejected.md`
   and `library/m9/alternatives-in-the-plan.md`) to
   `templates/composite-pass.md` and `templates/generation-plan.md`.
@@ -32,7 +32,7 @@ template in the same pack, filled for that example. Run
   other non-UAE dialect wording with UAE wording, keeping what each
   question tests. A non-Gulf dialect named as an error to avoid may
   stay.
-- D13 (S13200+): graphic-designer and business-kit-designer (print,
+- D13 (S13200+): graphic-designer and logo-designer (print,
   signage, brand guidelines, kit items, Arabic in office tools).
 - D14 (S13300+): ppc-specialist. Also add an "Options rejected"
   section to `templates/paid-media-plan.md`, fill it in every example

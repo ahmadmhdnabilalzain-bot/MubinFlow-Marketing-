@@ -33,7 +33,8 @@ route. Each line gives the file, then what the other option fails at.
   Not claims without approval.
 - Shop, online store: [retail](sector-codes-retail.md).
   Not a brand film as a price ad.
-- Need a hire: [hiring](hiring-and-culture.md). Not a CV alone.
+- Client hiring a maker (advice only):
+  [hiring](hiring-and-culture.md). Not a CV alone.
 - Work does not fit: [capacity](studio-capacity.md).
   Not saying yes to everything.
 
@@ -41,7 +42,7 @@ route. Each line gives the file, then what the other option fails at.
 
 1. If the claim could cost the client a fine or trust, the claim file
    (green, sector, ethics) is read before the idea file.
-2. If the budget is under AED 25,000, read
+2. If the budget is under AED 25,000 [judgment], read
    [small budgets](../../frameworks/small-budget-ideas.md) first.
 3. If two files pull in opposite directions, the stricter rule wins and
    the conflict is logged.

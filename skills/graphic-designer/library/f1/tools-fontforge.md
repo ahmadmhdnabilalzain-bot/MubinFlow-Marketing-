@@ -71,13 +71,13 @@ brand wordmark alphabet, a small display font, or a symbol font.
   and deliver as a vector logo; not a font (`logo-identity.md`).
 - Custom numerals or symbols that sit inside running text: a small
   symbol font from FontForge. Not for body text.
-- A full brand text typeface in Latin and Arabic: hire a type designer
-  (a cost and time of months); not an in-house build.
+- A full brand text typeface in Latin and Arabic: the client hires a
+  type designer (a cost and time of months); we do not build it.
 - A missing glyph (for example a currency sign) in a licensed font:
   only if the licence allows modification; otherwise ask the foundry
   or use a fallback font (`font-governance.md`).
 - Web delivery: convert to WOFF2 with a standard tool and subset to
-  the characters used (`../web-library/SKILL.md`).
+  the characters used (`../../../web-library/SKILL.md`).
 
 ## Traps
 

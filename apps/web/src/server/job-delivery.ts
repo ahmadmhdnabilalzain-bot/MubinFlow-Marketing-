@@ -18,14 +18,14 @@ import {
   type LiveNotice,
 } from "@payroll/marketing-site-deploy";
 import {
-  marketingCfDeleteAdvice, marketingConnectCloudflare,
+
   marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
-  marketingHostingPaths, marketingPlainProblems, marketingSiteCheck,
+  marketingPlainProblems, marketingSiteCheck,
   type HostingDeps, type HostingNext, type Lang, dohLookup,
   marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
 import {
-  marketingDayPeriodKey, type MarketingHostGrant,
+  marketingDayPeriodKey,
   type MarketingJobRequestRouting,
 } from "@payroll/contract";
 import { clockOf } from "../lib/job-clock";
@@ -77,14 +77,16 @@ async function nextOf(k: HostKit, h: { host: HostingAnswer["host"];
   domain?: string | undefined; registrar: string;
   dnsHolder: HostingAnswer["dnsHolder"] } | null, job: string,
 deps: HostingDeps | null | undefined, lang: Lang):
-Promise<HostingNext | null> {
+Promise<(HostingNext & { records?: HostingDeps["records"];
+  domain?: string }) | null> {
   if (!h || h.host === "none-yet" || !h.domain) return null;
   const provider = h.registrar || h.host;
   const base = deps === undefined ? hostingDeps(job, lang)
     : deps && { ...deps, lang };
   const d = base && { ...base, kept: await marketingKeptGuides(envOf(k),
     operatorClient()) };
-  return d ? marketingConnectNext(h.domain, provider, d)
+  return d ? { ...await marketingConnectNext(h.domain, provider, d),
+    records: d.records, domain: h.domain }
     : { kind: "connect", provider, route: null, guide: { ready: false,
       text: "the site host's records are not set",
       servedBy: marketingStepAgent("guide") },
@@ -147,12 +149,11 @@ export async function jobView(k: HostKit, client: string, job: string,
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);
-  const [h, rounds, ap, lc, gr, chat] = await Promise.all([
+  const [h, rounds, ap, lc, chat] = await Promise.all([
     s.get(client, "job-hosting", job),
     s.list(client, "job-adjustment", (x) => x.jobNumber === job),
     s.list(client, "job-approval", (x) => x.jobNumber === job),
     s.list(client, "job-live-check", (x) => x.jobNumber === job),
-    s.list(client, "job-grant", (x) => x.jobNumber === job),
     s.get(client, "adjust-chat", job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
   const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
@@ -177,7 +178,6 @@ export async function jobView(k: HostKit, client: string, job: string,
     x.version - y.version || x.at.localeCompare(y.at)).at(-1) ?? null : null,
   shown: (await shownLaunch(client, job))?.fingerprint ?? null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
-  grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
@@ -187,9 +187,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
     ar: x.ar })),
   delivery: await zipOf(s, client, job),
-  next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state,
-    offers: t.offers })),
-  paths: marketingHostingPaths(next, { asked: false, tickets }) };
+  next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state })) };
 }
 
 /** The zip handed over for this job, if any (LEDGER 4qt). */
@@ -198,16 +196,6 @@ async function zipOf(s: HostKit["ports"]["store"], client: string,
   const r = await s.list(client, "job-delivery", (x) => x.jobNumber === job);
   const d = r.ok ? r.records.at(-1)?.record : undefined;
   return d ? { name: d.name, bytes: d.bytes, at: d.at } : null;
-}
-
-/** The client's grant as the page shows it: never the token's
- * reference, and the way to delete the token once we are done. */
-function grantView(g: MarketingHostGrant | null | undefined) {
-  if (!g) return null;
-  return { domain: g.domain, provider: g.provider,
-    state: g.revokedAt ? "ended" as const : "held" as const,
-    openEnded: g.openEnded, expiresAt: g.expiresAt ?? null,
-    advice: g.revokedAt ? marketingCfDeleteAdvice() : null };
 }
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -346,31 +334,17 @@ export async function checkConnected(k: HostKit, client: string,
       marketingPlainProblems(r, e, lang).join(" ").slice(0, 400) };
 }
 
-const CF_API: Http = withTimeout(fetchHttp, 15_000);
-const hoursOf = (f: FormData) => text(f, "hours") === "open" ? undefined
-  : Math.min(24 * 30, Math.max(1, Number(text(f, "hours")) || 24));
-
-/** The client gives the Cloudflare token back, in the secret field of
- * the job page (never the chat). It is sealed at once, used by the
- * web developer agent through the grant gate, and destroyed when the
- * site is connected (LEDGER 4mb). The answer never carries the token. */
-export async function connectCloudflare(k: HostKit, seat: Seat,
-  client: string, job: string, f: FormData, deps?: HostingDeps | null,
-  api: Http = CF_API) {
+/** We never write a client's DNS and hold no access to it (4rz): a
+ * token is refused unread and the client adds the listed records. */
+export async function connectCloudflare(k: HostKit, _seat: Seat,
+  client: string, job: string, _f: FormData, deps?: HostingDeps | null) {
   const h = await k.ports.store.get(client, "job-hosting", job);
   const d = deps === undefined ? hostingDeps(job, "en") : deps;
   if (!h.ok || !h.record.domain) return { ok: false as const,
     code: "no-hosting", message: "name the domain first" };
   if (!d) return { ok: false as const, code: "no-records",
     message: "the site host's records are not set" };
-  const r = await marketingConnectCloudflare({ env: envOf(k),
-    secrets: k.ports.secrets, adapter: k.capabilities.adapter, api,
-    http: d.http, lookup: d.lookup, records: d.records, now: d.now,
-    lang: d.lang }, { client, job, domain: h.record.domain,
-    token: text(f, "token") || undefined, validForHours: hoursOf(f) });
-  if (!r.ok) return { ok: false as const, code: r.code,
-    message: r.message.slice(0, 300) };
-  return r.done ? { ok: true as const } : { ok: false as const,
-    code: "not-ready", message: [...r.problems, ...r.clientAdvice]
-      .join(" ").slice(0, 400) };
+  return { ok: false as const, code: "client-dns", message: "We do not "
+    + "change your domain: add an A record for " + h.record.domain
+    + ` with ${d.records.ip} and a CNAME for www with ${d.records.cname}.` };
 }

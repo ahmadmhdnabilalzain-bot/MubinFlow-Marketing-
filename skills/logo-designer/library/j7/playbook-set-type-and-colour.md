@@ -18,14 +18,15 @@ languages, the tools available.
 1. Decide the type job: lettering of the name, adapted licensed face,
    custom display font, or licensed face as is
    ([custom typeface](custom-typeface.md)).
-   Done when the choice states why and what it costs.
+   Done when the choice states why and what it takes.
 2. Pick or build the type in the tools named ([tools](tools-open-vector.md)).
    For a font: build, run `validate()`, correct, generate, read back.
 3. Pair Arabic and Latin for weight and height
    ([pairing](../../frameworks/arabic-latin-pairing.md)). Done when a
    test line in the brand's real words is set in both.
-4. Palette: a brand colour, a deep neutral, a light neutral and one
-   accent. Run `mark-checks.mjs contrast` on each pair. Done when each
+4. Palette: a brand colour, a deep neutral, a light neutral and one accent
+   (one mark or card face uses two of them). Run `mark-checks.mjs contrast`
+   on each pair. Done when each
    text pair passes 4.5:1 and each graphic pair 3:1, or is marked
    "shape only".
 5. Luminance step and one-colour version for any pair that carries
@@ -37,7 +38,7 @@ languages, the tools available.
 
 ## Quality gate
 
-- The type job is chosen with its cost and its reason.
+- The type job is chosen with its reason.
 - Every font file passes `validate()` with 0x0, or the open flags are
   named.
 - Every text pair has a ratio at or above 4.5:1 or is not used for text.
@@ -48,7 +49,7 @@ languages, the tools available.
 ## Worked example (invented)
 
 Marsa Physio, a physiotherapy clinic in Fujairah (invented). Type job:
-the name is five Latin letters and three Arabic ones, so custom
+the name is five Latin letters and four Arabic ones, so custom
 lettering, not a font; the face for copy is a licensed open one
 (under the SIL Open Font License [S8314]) chosen to match the lettering's
 stroke. Palette, run here: deep teal `#0f5257` on warm white `#f4ecdc`

@@ -1,5 +1,8 @@
 # Example: a wrong broadcast at 17:40 on a Thursday
 
+Advice only: not a service we sell. We send no broadcasts; read this for the
+incident method on a client's own send.
+
 Invented client: Qamra Optics (fictional eyewear shop), release level
 2: the client's authorised user releases each broadcast and its list.
 

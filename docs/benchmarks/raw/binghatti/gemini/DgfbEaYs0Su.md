@@ -35,6 +35,7 @@ Usage: 4381 in, 1174 out, 1079 thought tokens
   grip on blowing fabric. Man (00:01, 00:20, 00:23): non-speaking, seen from
   behind and wide side profile; requires natural walking gait and consistent
   dark curly hair.
+  (their answer; we never generate Emirati dress)
 - product_or_property_shots: Modern sandstone-colored buildings with vertical
   wooden slats, shaded colonnades, courtyard greenery, and outdoor art
   installations (00:00-00:01, 00:08-00:09, 00:15-00:25).

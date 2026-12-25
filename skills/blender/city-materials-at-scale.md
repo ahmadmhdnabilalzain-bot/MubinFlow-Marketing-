@@ -41,7 +41,7 @@ general PBR rules are in three-d-materials.md.
   stone, cladding panel, curtain-wall frame, roof membrane), UV
   mapped by the generator to strips of the sheet. Tiling textures for
   ground. [judgment]
-- Free sources of scanned, tileable materials: Poly Haven and ambientCG
+- We use no free-library material; for the record, Poly Haven and ambientCG
   assets are CC0 [S417][S425]. Read each asset's page for its
   scan resolution before choosing a size.
 - **Default**: 2K for hero buildings, 1K for the mid-ground, 512 for

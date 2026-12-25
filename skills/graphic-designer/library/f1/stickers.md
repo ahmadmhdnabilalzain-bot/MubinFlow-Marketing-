@@ -13,8 +13,8 @@ When you need X, read from the line of Y:
 Use when a brand makes stickers for WhatsApp or other messengers,
 custom emoji for a community, GIF reactions or branded reaction
 assets. Social posts are in `playbooks/social-carousel.md`; community
-use is the community manager's; consent and brand tone are in
-`../compliance/SKILL.md`.
+use is the social media manager's; consent and brand tone are in
+`../../../compliance/SKILL.md`.
 
 ## Specification
 
@@ -26,7 +26,7 @@ WhatsApp sticker packs [S5115]:
 - Stickers show on white, black, coloured and patterned chat
   backgrounds, so an edge must survive all of them.
 Other messengers have their own limits; read the platform's page on
-the day and add it to `../platform-specs/SKILL.md` (not verified here).
+the day and add it to `../../../platform-specs/SKILL.md` (not verified here).
 
 ## Design
 
@@ -41,10 +41,10 @@ the day and add it to `../platform-specs/SKILL.md` (not verified here).
 5. Text in a sticker: short (one to three words), large, one
    language per sticker; check shaping and joining of Arabic letters
    (`arabic-type.md`) and write the phrase in the dialect the audience
-   speaks (Gulf for a UAE audience).
+   speaks (formal Arabic; a dialect only when the client asks).
 6. Religious phrases (a blessing, "mashallah") are used with care;
    never on a sticker that could be sent as mockery or in a sale
-   context [judgment] (`../uae-market/SKILL.md`).
+   context [judgment] (`../../../uae-market/SKILL.md`).
 7. Faces and likeness: only people with a written release
    (`photo-release.md`).
 8. Export with transparency: WebP; check on the sizes and plain chat
@@ -53,13 +53,13 @@ the day and add it to `../platform-specs/SKILL.md` (not verified here).
 
 ## Animated
 
-- Rule: fewer frames, fewer colours. A looping 1 to 2 second
-  animation at 8 to 12 frames per second is a start [judgment].
+- Rule: fewer colours, short loops. A looping 1 second animation at
+  30 frames a second (5ai) is a start [judgment].
 - Start: design on 512 px, a limited palette, no gradients that band,
   no full-frame motion; export WebP and check weight; if over 500 KB
-  cut frames or colours before cutting size.
+  cut length or colours before cutting size; never the rate.
 - Depart when: the animation carries a joke that needs timing; then
-  accept more frames and shorten the loop.
+  accept a longer loop and fewer colours.
 - Trap: motion that never settles; the loop must end where it began.
 - Reduced-motion users cannot be reached in a chat app; keep
   flashing to zero (`accessibility.md`).
@@ -80,7 +80,7 @@ the day and add it to `../platform-specs/SKILL.md` (not verified here).
 
 ## Checks
 
-- Run `scripts/asset-spec-check.mjs` for the size and weight limits.
+- Read `scripts/asset-spec-check.mjs` for the size and weight limits.
 - Sizes, weights, outline on a white and a black background, text
   spelled and shaped, release for any face, no third-party character or
   brand, a name and an author for the pack.

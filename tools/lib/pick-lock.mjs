@@ -1,6 +1,6 @@
-// The client's own pick reaches the order file only once it is locked
-// (LEDGER 4rn): for five minutes after the first pick the client may
-// change it in the app, and no work on the concept starts before then.
+// The client's own pick reaches the order file once its lock time has
+// come. A new record locks at the moment of the pick (LEDGER 4yc: no
+// change window), so work starts at once.
 // The app files the pick as a `concept-pick` record (packages/contract
 // marketing-concept-pick); the flow reads `order.picks`. This is the
 // one bridge: at `lockedAt` the record is put on the order through the
@@ -15,6 +15,7 @@ import { pickProblems } from './step-loop.mjs';
 import { onCardPath } from './card-path.mjs';
 import { takeCardPick } from './card-pick.mjs';
 import { CLIENT_WORDS } from './card-expand-live.mjs';
+import { keepOrderFile } from './order-profile.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -63,7 +64,8 @@ export function takeLockedPick(file, rec, now) {
   const kept = keepShown({ ...card.order,
     picks: [...list(order.picks), p] },
     'website-concept-pictures', p.order, p.pick, p.at);
-  writeAtomic(file, JSON.stringify(kept, null, 2) + '\n');
+  writeAtomic(file, JSON.stringify(keepOrderFile(file, kept), null, 2)
+    + '\n');
   return { status: 'taken' };
 }
 
@@ -93,19 +95,6 @@ const newer = (a, was) => !was || a.version > was.version
  * from its hosting record unless it says "no host yet" (that order
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
-/** The client's host access, as a pointer and an account: given,
- * replaced or removed on their page. No record leaves the order. */
-function joinAccess(next, access) {
-  if (!access) return;
-  if (access.secretRef) {
-    // a record with no host type is a Cloudflare one
-    next.hostAccess = { ref: access.secretRef,
-      ...(access.accountId ? { accountId: access.accountId } : {}),
-      ...(access.hostType ? { hostType: access.hostType,
-        facts: access.facts } : {}) };
-  } else delete next.hostAccess;
-}
-
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const fresh = acts.approval && newer(acts.approval, order.approved);
@@ -121,11 +110,10 @@ export function takeClientActs(file, acts) {
       dnsHolder: h.dnsHolder,
       ...(h.domain ? { domain: h.domain } : {}) };
   }
-  joinAccess(next, acts.access);
-  if (next.approved === order.approved && next.hosting === order.hosting
-    && JSON.stringify(next.hostAccess)
-      === JSON.stringify(order.hostAccess)) return false;
-  writeAtomic(file, JSON.stringify(next, null, 2) + '\n');
+  if (next.approved === order.approved
+    && next.hosting === order.hosting) return false;
+  writeAtomic(file, JSON.stringify(keepOrderFile(file, next), null, 2)
+    + '\n');
   return true;
 }
 
@@ -157,12 +145,18 @@ export const storePicks = (store, now) => ({
     const top = a.ok ? a.records.map((x) => x.record)
       .sort((x, y) => y.version - x.version
         || y.at.localeCompare(x.at))[0] : undefined;
-    const x = await store.get(client, 'job-host-access', jobNumber);
     return { approval: top ?? null,
-      hosting: h.ok ? h.record : null, access: x.ok ? x.record : null };
+      hosting: h.ok ? h.record : null };
   },
   report: (client, jobNumber, view) => keepDomain(store, client,
     { client, jobNumber, ...view }),
+  // what a signed-in client wrote to support: the answer to a question
+  // the senior seat asked them (4er)
+  words: async (client) => {
+    const l = await store.list(client, 'support-entry', (r) => r.signedIn
+      && r.topic !== 'complaint' && r.topic !== 'payment');
+    return l.ok ? l.records.map((x) => x.record) : [];
+  },
   changeAsks: async (client, jobNumber) => {
     const l = await store.list(client, 'job-adjustment',
       (r) => r.jobNumber === jobNumber);

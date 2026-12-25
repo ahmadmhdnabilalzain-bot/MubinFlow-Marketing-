@@ -25,8 +25,8 @@ Numbers marked `[judgment]` are rules of thumb, not platform limits.
 
 Read these first; each overrides a number further down.
 
-- Pure black is banned: the dark void is #08080A, inside #070709 to
-  #0D0D11. Never use #000 or #050505 as a page ground.
+- Pure black is allowed (5bb). A near-black such as #08080A is a good
+  default ground where surfaces must stay apart. [judgment]
 - Gradient text is banned, so a metallic or sweeping gradient on a
   headline word is out. Emphasis comes from italic, weight or colour.
 - Typewriter and scramble headlines are banned. A headline appears
@@ -96,7 +96,7 @@ Read these first; each overrides a number further down.
   cent of the ink over a picture. Hairlines are 6 to 20 per cent.
 - The page ground equals the picture's edge colour, so a picture
   needs no overlay and the page never flashes white.
-- Near-black grounds sit in the void band of section 1; light grounds
+- Dark grounds follow section 1; light grounds
   are warm off-whites such as #F0F0EE or #F7F5F0, never pure white.
 - Theme the text-selection colour to the brand.
 - Define colours as tokens so an opacity step is a token change.

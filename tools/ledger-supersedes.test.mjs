@@ -94,7 +94,7 @@ test("a clause a row replaced is known as replaced", () => {
 
 test("the real map is seeded with the 4K rule (4dc by 4vz and 4wf)", () => {
   const row = loadSupersedes(REPO)["4dc"];
-  assert.deepEqual(row.by, ["4vz", "4wf"]);
+  assert.deepEqual(row.by, ["4vz", "4wf", "5ay"]);
   assert.ok(row.gone.length > 0);
 });
 
@@ -113,4 +113,31 @@ test("the real 4K card, planted back as it once was, fails", () => {
   const f = supersededFaults(dir);
   assert.equal(f.length, 1);
   assert.match(f[0], /^website: the card of 4dc states what 4vz, 4wf/);
+});
+
+// Cards as they stood before later entries replaced them, planted back
+// against the real ledger and map: each must fail.
+const OLD = {
+  "4pc": "Plan pictures only for Nano Banana 3; there is no other one.",
+  "4wi": "Spend stays capped per order and shown before making.",
+  "4bq": "Ask the client only the five set questions.",
+  "4ft": "Treat silence on a preview as approval.",
+  "4jh": "Write copy like a director (2-4 word headlines, always).",
+  "4uk": "Package 1 is four pieces a week (1 static post, 2 reels).",
+  "4ht": "Give three card drafts inside the AED 1,500 logo package.",
+  "4fz": "Without footage, if not, offer a shoot.",
+};
+
+test("the real replaced cards, planted back, fail", () => {
+  const ledger = fs.readFileSync(path.join(REPO, "LEDGER.md"), "utf8");
+  const sup = loadSupersedes(REPO);
+  const later = Object.keys(OLD).flatMap((id) => sup[id]?.by ?? []);
+  const ids = [...Object.keys(OLD), ...later];
+  const scope = Object.fromEntries(ids.map((id) => [id, "all"]));
+  const card = Object.fromEntries(ids.map((id) => [id, OLD[id] ?? "New."]));
+  const root = fixtureRoot({ ledger, scope, card, supersedes: sup });
+  const faults = supersededFaults(root).join("\n");
+  for (const id of Object.keys(OLD)) {
+    assert.match(faults, new RegExp(`the card of ${id} `), id);
+  }
 });

@@ -124,8 +124,8 @@ reads in [tools](../tools.md)). More on intervals and tests:
    it down; do not escalate it to a person, and do not claim a person
    read the mark. The words are "checked by automated readers".
 
-Worked case (Najma Tea, fictional; Arabic name نجمة, dots on the
-first and last letters). Question: does the name misread at 24 px
+Worked case (Najma Tea, fictional; Arabic name نجمة, dots on three
+of its four letters). Question: does the name misread at 24 px
 often enough to matter? Threshold, written first: misreads of 5 per
 cent or fewer. Defect that matters: one render variant in ten, so
 n = 29; 40 reads are run, ten renders of each of four grounds and
@@ -147,9 +147,9 @@ dots, then re-run. It would flip to a pass at 4 or fewer misreads in
 - Lost on the shelf but strong alone: change form or colour away
   from the nearest rival, both if it is well known.
 - The usage list has a sign or a print smaller than 20 mm: also
-  view a print at true size, and ask the maker for the minimum
-  line; about 0.25 pt is a common floor for a positive line
-  [judgment].
+  view a printer's proof at true size, and ask the maker for the
+  minimum line; no stroke or gap of the mark under 1.5 pt at card
+  size, other lines not under 0.25 pt [judgment].
 
 ## Quality gate
 
@@ -183,7 +183,8 @@ should.
   shelf find the faults that sizes do not.
 - True-size print proof: fits a stamp, a card and any use under 20 mm.
   Not needed for a sign read at distance; use the distance test.
-- Real-device check: fits an app icon; view on a phone at 1x and 2x.
+- Real-device check: fits an app icon; the client's developer views
+  it on a phone. Until then write "device check open".
 - A threshold test: write the pass number before the render, as the
   section above says; a test with no threshold is a look.
 

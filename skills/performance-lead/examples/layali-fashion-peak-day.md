@@ -62,4 +62,6 @@ credit is a discount, not profit. Revisit after two clean days.
 
 Delivered orders by hour from the store, refusal adjustment, platform
 count beside the store count. Message: "No to the raise. The sale has
-paid 2.54 against 2.5. We cut pace until the fix. Decision: none."
+paid 2.54 against 2.5. We cut pace until the fix; we look at the raise again
+after two
+clean days."

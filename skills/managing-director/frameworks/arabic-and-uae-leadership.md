@@ -17,18 +17,18 @@ is outside its scope and goes to the Account Manager.
 - Runs the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`) on every Arabic
   client-facing text; the agent never approves its own Arabic.
-- Refuses to schedule a decision meeting at prayer time, on the
-  last days of Ramadan or the first days of Eid.
+- Holds no meetings or calls with clients: written updates only. When
+  advising on a client's own meetings, avoids prayer time, the last
+  days of Ramadan and the first days of Eid.
 - Refuses to copy a tone from a text written for another country: every
   Arabic text is checked for the UAE audience it is for.
 
 ## Steps
 
-1. **Set the language policy per client**: Arabic first, English
-   first or both, who writes, which automated readers check it, and whether the
-   client wants its own look (the client's option). Record it in the client's
-   `arabic-brand-sheet`. Done when
-   each channel has a register named.
+1. **Ask the languages on every order** (5bf), no default: who writes, which
+   automated readers check it, and whether the client wants its own look
+   (the client's option). Record it in the client's `arabic-brand-sheet`.
+   Done when each channel has a register named.
 2. **Staff for it.** Run the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) on every Arabic piece; no
    step waits for a native reader: use the `arabic-check` package (OCR
@@ -42,11 +42,10 @@ is outside its scope and goes to the Account Manager.
    (`../../gulf-reader/frameworks/attested-usage.md`); do not post
    machine-translated Arabic. Done when the filed sheet and the releasing
    person's name are on the file.
-4. **Meetings.** Expect a slow, personal start; ask after people before
-   business; address the most senior person first; accept coffee;
-   plan for the decision to come after a second meeting and for an
-   unseen decision-maker ([presenting](presenting-and-pitching.md)).
-   Do not rush to the price.
+4. **The client's own meetings** (advice only; the agency attends
+   none). A slow, personal start is usual; the most senior person is
+   addressed first; a decision often takes a second meeting and an
+   unseen decision-maker.
 5. **Rhythm.** Ramadan hours and evening peaks, Eid closures, the
    National Day weeks and summer slowdowns shape proposal and review
    dates; read the calendar files (working week (uae-market pack, working-
@@ -75,12 +74,12 @@ Form, in order:
 4. **The substance, in short paragraphs**: what the agency can and
    cannot do, in plain formal Modern Standard Arabic, with a
    formal register (no colloquial, no dialect borrowed from elsewhere).
-5. **The next step and its date**: a meeting, a call, or a paper.
+5. **The next step and its date**: a written paper or reply.
 6. **Close**: "وتفضلوا بقبول فائق الاحترام والتقدير،" then the name and
    title of the sender.
 
 Rules: address the most senior person first; one request per
-paragraph; no figures that have not been priced from the sheet; no
+paragraph; no price beyond the two content packages; no
 claim of work the agency does not have; no discussion of any
 payment to a third party in the letter beyond the neutral line in
 [anti-bribery](anti-bribery-and-intermediaries.md). Send a plain
@@ -109,6 +108,6 @@ Tharwa Advisory's founder Hessa will meet a Sharjah family-business
 owner introduced by a partner. The MD prepares a bilingual one-page
 brief and an Arabic greeting line that has passed the gulf-reader's
 attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`),
-schedules the meeting after Eid, plans a second meeting before a price, and
+advises her to hold it after Eid and allow a second meeting, and
 writes into the plan that all Arabic wording is attested before any post
 runs.

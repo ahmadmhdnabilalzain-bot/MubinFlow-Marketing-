@@ -6,6 +6,8 @@ the method.
 - Client: online home goods shop, Abu Dhabi, Arabic and English, about
   4,000 products, a CDN in front.
 - Route: [technical recipes brief](technical-recipes-brief.md).
+- Who: you have no shell, DevTools or phone. The web-developer runs the
+  script, traces and crawls; the client's team tests the shares.
 
 ## Findings (invented)
 

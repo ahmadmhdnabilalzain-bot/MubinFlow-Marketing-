@@ -81,7 +81,7 @@ model made no image [S14].
   402 and 403.
 - Same input again after a block: never; change the input, since a
   blocked reason repeats for the same input.
-- A paid film call lost on the wire: read the stored interaction by id
+- A paid note call lost on the wire: read the stored interaction by id
   before anything else; a resend can be a second charge.
 - A free-tier project refused: billing, not a new key.
 - Not suited: retrying inside a loop without a maximum; two failed

@@ -13,7 +13,9 @@ When you need X, read from the line of Y:
 Use when the work is screens, social templates, slide masters or a
 shared kit in Figma. The tool pages (what Figma is for the agency)
 are in `tools.md`; the design system rules are in `tokens.md` and
-`design-system-governance.md`; developer hand-off is `dev-handoff.md`.
+`design-system-governance.md`; developer hand-off is `dev-handoff.md`. The
+agents hold no Figma connection: this page is advice for a client's own Figma
+work.
 
 ## Plans
 
@@ -23,7 +25,8 @@ are in `tools.md`; the design system rules are in `tokens.md` and
   advanced sharing controls sit on paid plans: needs the owner [S5114].
 - Rule: do not build the agency's only copy of a client kit in a
   free file you may have to delete to stay within limits; keep an
-  export of the kit (tokens as JSON, assets as SVG) in the repository.
+  export of the kit (tokens as JSON, assets as SVG) in the client's
+  own project folder, never a public repository.
 
 ## Variables
 

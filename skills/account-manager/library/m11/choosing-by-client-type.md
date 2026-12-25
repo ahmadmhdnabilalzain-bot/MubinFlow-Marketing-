@@ -1,6 +1,6 @@
 # Choosing how to present or escalate by client type
 
-Use before a presentation, a bad-news call or an escalation: pick the
+Use before a presentation, a bad-news message or an escalation: pick the
 route that fits the client. Not for the content of the talk (see
 [escalation talks](../../playbooks/escalation-talks.md) and
 [present strategy](../../playbooks/present-strategy.md)).
@@ -16,14 +16,14 @@ the escalation steps from "Escalating".
 
 1. Who decides, and does that person decide alone or after a family or
    board talk?
-2. Does the decider read, listen or want to see a sample first?
+2. Does the decider want the short answer or a sample first?
 3. What does a bad surprise cost this client (money, face, a regulator)?
 
 ## Table
 
-- Owner-run small business: present live, short, one option and a
-  recommendation; follow up by phone with the client owner the same day; does
-  not fit a long deck.
+- Owner-run small business: a short written note in the app, one option
+  and a recommendation; follow up in writing the same day; does not fit a
+  long deck.
 - Family group or group company: present to the head first, then the
   team; allow time for the decision to move (see
   [group clients](../g8/group-clients.md)); does not fit a same-day
@@ -35,8 +35,8 @@ the escalation steps from "Escalating".
 - Regulated sector (clinic, pharmacy, finance): include the client's
   compliance reader in the loop before the senior; does not fit an
   agency judgment on law.
-- Marketing-led client with a team: workshop style, options with
-  trade-offs, a shared board; does not fit a client who wants one
+- Marketing-led client with a team: written options with
+  trade-offs for the team; does not fit a client who wants one
   answer.
 - Sceptical or hostile client: facts and dates first, a named senior
   from the agency, a short written recap (see
@@ -46,8 +46,8 @@ the escalation steps from "Escalating".
 
 Starting point: the Account Manager first, the Managing Director when
 money, a regulator, public harm or a request to remove a person is in
-play. When to depart: the client's senior calls the agency's senior
-first; take the call, then recap in writing. Trap: escalating to the
+play. When to depart: the client's senior writes to the agency's senior
+first; answer in writing. Trap: escalating to the
 client's senior before the client's own contact knows.
 
 ## Choosing between the choices

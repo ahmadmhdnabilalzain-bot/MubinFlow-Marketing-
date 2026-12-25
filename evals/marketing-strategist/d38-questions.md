@@ -158,8 +158,8 @@ File: `frameworks/content-inventory-and-authorship.md`
 ### D38-Q24 (expert)
 What must an AI-assisted draft have before publication?
 
-Expected answer: A named human who checks facts and adds what the client alone
-knows.
+Expected answer: The client, who checks facts and adds what only they
+know.
 File: `frameworks/content-inventory-and-authorship.md`
 
 ### D38-Q25 (core)

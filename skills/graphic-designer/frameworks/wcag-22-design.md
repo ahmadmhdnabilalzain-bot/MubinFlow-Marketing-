@@ -23,9 +23,10 @@ All criteria below are in the W3C text of 5 October 2023, republished
 - 2.5.7 Dragging Movements, AA: anything done by dragging also works
   with a single tap or click (a slider needs plus and minus buttons; a
   carousel needs arrows, not swipe only).
-- 2.5.8 Target Size (Minimum), AA: pointer targets at least 24 x 24 CSS
+- 2.5.8 Target Size (Minimum), AA: pointer targets of 24 x 24 CSS
   px, or spaced so a 24 px circle on each touches no other target
-  [S19707]. 2.5.5 (AAA) asks 44 x 44 [S94].
+  [S19707]. 2.5.5 (AAA) asks 44 x 44 [S94]. Our line on a phone is 44, not
+  the AA figure.
 - 3.2.6 Consistent Help, A: contact or help in the same place across
   pages of a set [S1].
 - 3.3.7 Redundant Entry, A: do not make people retype what they gave
@@ -49,7 +50,7 @@ All criteria below are in the W3C text of 5 October 2023, republished
    (`accessibility.md` rule 7).
 4. Targets: apply `responsive-layout.md`; check the spacing rule.
 5. Focus: draw a visible focus style with 3:1 contrast against its
-   neighbours and a 2 px minimum thickness for the outline
+   neighbours; draw a 3 px outline with 2 px offset
    [judgment, based on 2.4.13 which is AAA]; draw it for every
    interactive part, not left to the browser's default on a dark card.
 6. Reading order: the order in the file is the order read aloud. For
@@ -105,8 +106,8 @@ Sticky amber bar with the label "Book a call" covers the focused field at
 red text only; add an icon and the words "Phone number needs 9 digits"
 in Arabic and English. The range slider for budget gets two buttons. The
 Arabic block has `lang="ar"` and `dir="rtl"`; the order in the file
-runs right to left by content. Contrast pairs recorded; the audit by a
-person is listed as open.
+runs right to left by content. Contrast pairs recorded; the client's
+own full audit is listed as open.
 
 ## Failure modes
 

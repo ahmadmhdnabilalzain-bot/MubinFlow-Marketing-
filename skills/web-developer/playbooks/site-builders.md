@@ -154,8 +154,8 @@ Each block is "what you can rely on", then "what to check".
   plan; a move mid-campaign is not allowed
   ([build choice](../frameworks/build-choice.md)).
 - Builder sites rarely let you edit server headers or caching. Where
-  a header is needed (security, caching), put a CDN or proxy in front
-  only with the operations-manager's approval. [judgment]
+  a header is needed (security, caching), the guide gives the client the
+  CDN or proxy steps to apply themselves (4rz). [judgment]
 - Page weight comes from the builder's runtime script as much as
   from images. Measure first; if the runtime alone breaks the
   [budget](../frameworks/performance-budget.md), say so.

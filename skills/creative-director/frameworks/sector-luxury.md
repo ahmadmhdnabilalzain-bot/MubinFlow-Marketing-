@@ -53,7 +53,8 @@ as a costume [S67][S68].
    retail, concierge and digital, and boutiques run private events.
    Dates move; use the uae-market calendar and treat them as
    estimates until announced.
-6. **Creators and celebrities.** Choose for fit and for restraint:
+6. **Creators and celebrities** (advice only: we sell no influencer
+   work). Choose for fit and for restraint:
    a figure who would not be seen with a discount. Written licence,
    approved wardrobe and product use, and the platform's paid-
    partnership label; no ruler or royal likeness. A creator's
@@ -65,7 +66,8 @@ as a costume [S67][S68].
    so it does not slide into discount. A true luxury house should not
    copy its tactics; a mass-premium brand should not copy luxury's
    silence, because it has not earned the awareness [judgment].
-8. **Boutique and packaging** are media: the bag, the box and the
+8. **Boutique and packaging** (advice only: we sell no packaging) are
+   media: the bag, the box and the
    display are the campaign in the hand. Brief them in the same
    system ([campaign systems](campaign-systems.md)).
 
@@ -73,8 +75,8 @@ as a costume [S67][S68].
 
 - The Gulf luxury buyer is often bilingual and fluent in global
   luxury codes; Arabic is not decoration. Give it a proper line, set
-  by an Arabic typographer, with calligraphy used only when a maker
-  and a reason exist ([Arabic and Latin type](typography-arabic-latin.md)).
+  by code, with a calligraphic face only where a reason exists
+  ([Arabic and Latin type](typography-arabic-latin.md)).
 - Audiences differ: Emirati and Gulf families (gifting, occasion
   dressing, modesty), expatriate professionals, tourists. Check
   dress, skin and gesture against the cultural review.

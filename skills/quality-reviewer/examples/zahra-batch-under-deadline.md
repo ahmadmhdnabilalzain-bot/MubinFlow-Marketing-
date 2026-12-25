@@ -1,6 +1,6 @@
 # Example: Zahra Linens, 480 stills and 72 clips, four hours
 
-Invented client. Eid range for 6 markets. Media behind the lot: AED
+Invented client. Eid range for 6 UAE areas. Media behind the lot: AED
 2.1 million. First bookings Sunday; it is Thursday 10:00. The request:
 "a sample of 30 and a pass". First-attempt share so far 0.71.
 Groups: hero 30, lifestyle 140, flat lay 110, Arabic cards 90, pack

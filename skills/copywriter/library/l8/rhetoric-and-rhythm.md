@@ -40,7 +40,7 @@ These are working devices [judgment]; each has a trap.
   heavy syllables and keep them from clustering.
 - Keep consonant noise on purpose: repeated hard sounds read as
   force, repeated sibilants as softness; stacked ones in a tagline
-  read as a tongue-twister, which a voice-over artist will flag.
+  read as a tongue-twister, which the read-aloud check must catch.
 - Write for the ear when the medium is the ear: short words, one idea
   per sentence, a repeated key phrase
   ([verbal hooks](../../frameworks/verbal-hooks-retention.md)).
@@ -69,7 +69,7 @@ notices pulls attention off the offer; use one per line.
 
 ## Quality gate
 
-- Read aloud by a second person; breath points clean.
+- Read aloud (the listening tool) passes; breath points clean.
 - One device per line, named in the notes.
 - Every claim inside the device still checks against the claims log.
 

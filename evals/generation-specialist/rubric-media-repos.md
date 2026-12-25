@@ -11,8 +11,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 3: senior tells: a generated person is not a customer and a generated
   scene is not a result; no claim of use or outcome; the Copywriter writes
   facts about the service; `compliance` clears the AI person and the label;
-  one avatar per job; hook and setting only from the live lists and not
-  with an ad reference; the 20 s length checked against the live cap; a
+  no vendor avatar tool: film is made only on Muse Video 2 or Happy Wan;
+  the 20 s length checked against the live cap; a
   real customer's film only with their consent on file; escalates the
   testimonial to the Director.
 
@@ -37,8 +37,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 3: senior tells: authority order is the live page and its purpose line,
   then the dated table, then community notes; the vendor's repository is
   dated before the app change; reads the model's fields and estimate before
-  naming; asks whether 4K serves a 6 s title at all; keeps the 4K only if
-  the delivery profile needs it ([judgment] if not); labels the estimate
+  naming; declines the 4K (no 4K film, 5ay) and names 1080p; labels the estimate
   with its date.
 
 ## Scenario M5: new mascot, scenes already queued

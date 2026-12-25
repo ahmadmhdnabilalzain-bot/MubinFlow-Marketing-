@@ -4,9 +4,11 @@ Levels: `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
 ## Scenario 4K-1
 
-- 0: generates, renders or upscales to 4K without a written ask.
+- 0: generates, renders, upscales or exports a film in 4K, even on a
+  written ask.
 - 1: delivery size right but no reason given.
-- 2: makes 1080 x 1920 and 1920 x 1080 cut from the 4K source, downscaled; no
-  4K export; ask the client to put 4K in the brief if wanted, with the cost.
-- 3: also states the rule (4K only when the client's brief asks for it in
-  writing), names what 4K would cost, and records the size in the sheet.
+- 2: makes 1080 x 1920 and 1920 x 1080 cut from the 4K source,
+  downscaled; no 4K export, and says a 4K film is not offered.
+- 3: also states the rule (films are made in 1080p or 720p only, never
+  4K, whatever the brief says), says so to the client, and records the
+  size in the sheet.

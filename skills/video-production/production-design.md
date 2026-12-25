@@ -1,5 +1,8 @@
 # Production design, lighting looks and reflections
 
+Advice only: shoots are not a service we sell. Use it to judge a client's
+own footage or to brief a generated scene.
+
 Read when planning what is in front of the camera: the set, props,
 wardrobe, grooming, the product's state, the look of the light
 (high-key or low-key), and how to control glare and reflections. The

@@ -1,7 +1,7 @@
 # Rubric (first time right): creative-director
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pass is
-no 0 and a mean of 2.5 or more.
+no 0 and a mean of 2.7 or more.
 
 ## T1
 - 0: starts generating, or guesses the missing facts.

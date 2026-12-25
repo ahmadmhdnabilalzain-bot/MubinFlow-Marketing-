@@ -32,7 +32,7 @@ little to beat habit (an easy first step, a transfer done for them).
 
 ### From interviews to angles
 
-1. Run five to eight switch interviews
+1. The client runs five to eight switch interviews
    ([objection mining](objection-mining.md) has the script).
 2. Write each as a timeline: first thought, looking, deciding, buying.
 3. Mark the four forces with quotes.
@@ -87,7 +87,7 @@ log ([claim research](../../frameworks/claim-research.md)).
   interviews.
 - Crowded category, every ad claims "best": the ladder first.
 - Tight timeline, no access to buyers: use reviews and call notes for a
-  provisional job, label it provisional, and book the interviews.
+  provisional job, label it provisional, and ask the client to interview.
 
 Why not personas alone: they describe who, not what they are trying to
 get done, and they do not tell you which words to write.

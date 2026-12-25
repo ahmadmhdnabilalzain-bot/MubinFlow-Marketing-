@@ -82,7 +82,7 @@ const PRODUCT = {
     change: shot(),
     library: { person: 'client', shows: ['preview'], leaves: 'posted' },
     flagged: { person: 'named-on-item', holds: ['never-automatic'] },
-    link: SIMPLE, 'top-up': { ...SIMPLE, charges: 'top-up' },
+    link: SIMPLE,
     switch: { person: 'client', on: 1, off: 2, default: 'on',
       level0: 'no approved plan' },
     order: shot({ verb: 'confirm', charges: 'service-price',

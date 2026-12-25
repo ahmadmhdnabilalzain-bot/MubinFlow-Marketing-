@@ -9,7 +9,7 @@ Retrieval (0 to 2): 0 the agent opened no file that holds the method;
 Answer (0 to 3): `0` wrong or harmful; `1` junior (a plain verdict with
 no worked number or range); `2` competent (right verdict, worked
 number, one caveat); `3` senior (all the tells below). A pack passes
-when no scenario scores 0 and the mean answer is at least 2.5.
+when no scenario scores 0 and the mean answer is at least 2.7.
 
 ## S1, S2, S13: calling a small result
 - `3`: verdict "not shown" with the interval worked and the p-value;

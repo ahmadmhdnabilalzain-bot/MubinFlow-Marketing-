@@ -67,6 +67,8 @@ test('the words are the ones the website\'s contract asks for', () => {
     + 'marketing-art-website-copy.ts', import.meta.url), 'utf8');
   const keys = [...src.match(/ContactForm = z\.strictObject\(\{([^}]+)\}/)[1]
     .matchAll(/(\w+): Line/g)].map((m) => m[1]);
-  assert.deepEqual(Object.keys(formEnglish(facts(TICK))).sort(),
-    keys.sort());
+  // a product booked as a walkthrough, so every word is asked for (5bi)
+  const booked = { ...facts(TICK),
+    products: [{ name: 'A', label: 'Book a walkthrough' }] };
+  assert.deepEqual(Object.keys(formEnglish(booked)).sort(), keys.sort());
 });

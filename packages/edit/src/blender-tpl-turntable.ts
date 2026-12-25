@@ -1,8 +1,7 @@
-// Product turntable: a client model (GLB, OBJ, FBX) or a simple model
-// lathed from the client's side picture. One whole turn, a seamless
-// loop. A model made from a picture is a stand-in the client must
-// approve; it is never presented as the product's exact shape.
-import { checkSize, refuse, runTemplate, type Common, type Refused,
+// Product turntable: a client model (GLB, OBJ, FBX). One whole turn, a
+// seamless loop. A model lathed from a picture is refused: it is an
+// object drawn in code.
+import { checkSize, DRAWN, refuse, runTemplate, type Common, type Refused,
   type TplRun } from "./blender-tpl-common";
 
 export type TurntableIn = Common & { seconds: number;
@@ -23,6 +22,8 @@ export function turntableJob(p: TurntableIn):
   const bad = checkSize(p);
   if (!!p.model === !!p.picture) bad.push({ where: "source", message:
     "give exactly one of a client model or a side picture" });
+  if (p.picture) bad.push({ where: "picture", message: "a model lathed "
+    + "from a picture is " + DRAWN });
   if (p.picture && !(p.heightM && p.heightM > 0)) bad.push({
     where: "heightM", message: "the picture route needs the real "
     + "height in metres" });

@@ -29,7 +29,8 @@ a judgement, and an unranked row hands the work back to them.
    that row. The studied case pages sell a change the same way, by
    showing what was there and why it was left (`mastercard.md`,
    `slack.md`). Done when the client can see what was avoided.
-3. Show each route plain first: black on white, both scripts, then
+3. Show each route plain first: black on white, each script the
+   brand name has (4pu), then
    the small sizes from the test sheet at true size. Done when the
    mark has been seen without colour or scene.
 4. Then in colour and in the client's own hardest placements from
@@ -61,7 +62,8 @@ a judgement, and an unranked row hands the work back to them.
   shown because it is sound. Take the choice, and refine that
   route with the same care.
 - Scenes may use pictures; the mark in them is always the finished
-  drawn vector, composited. No image model touches the mark (4r).
+  vector master, composited; a picture model designs a symbol (5be),
+  never re-renders the finished mark in a scene.
 - Asked "is it unique?" or "can we register it?": we looked at the
   field to avoid copying; the register has not been searched and
   that step is the client's
@@ -70,7 +72,8 @@ a judgement, and an unranked row hands the work back to them.
 ## Quality gate
 
 Recommendation first; all five routes; each seen plain, small,
-in colour and in place; both scripts on every sheet but the icon;
+in colour and in place; each script of the name on every sheet but
+the icon;
 weakest points stated; the trade mark line present; no claim of
 availability; no line says a person checked anything.
 
@@ -95,9 +98,8 @@ Routes go to the client as soon as they are made.
 
 - Five routes, recommendation first: fits every logo order (4hm).
   Near alternative, a short list: why not, the order is five.
-- Live walk-through: fits a client whose approver decides in the
-  meeting. Sent pack with a short voice note: fits an approver in
-  another city; the same sheets, the same single question.
+- Sent pages with the single question: fits every client. We hold no
+  meeting and no call; updates go in writing in the app and email.
 - Scenes in place (card, sign, app icon, avatar): fits a client who
   cannot judge a mark on white. A plain-only sheet: fits a client who
   will be misled by a pretty scene.

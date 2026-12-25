@@ -1,0 +1,213 @@
+{
+  "mode": "paid",
+  "rounds": 1,
+  "seats": [
+    {
+      "lens": "product-led",
+      "model": "claude-opus-5-6",
+      "costUsd": 0.2078696,
+      "round": 1,
+      "cards": 4
+    },
+    {
+      "lens": "sector-led",
+      "model": "claude-sonnet-5-6",
+      "costUsd": 0.09108659999999999,
+      "round": 1,
+      "cards": 4
+    },
+    {
+      "lens": "brand-led",
+      "model": "claude-sonnet-5-6",
+      "costUsd": 0.0891499,
+      "round": 1,
+      "cards": 4
+    }
+  ],
+  "drafted": 12,
+  "gateDropped": [
+    {
+      "id": "card-p-1",
+      "faults": [
+        "card card-p-1 has 251 words; a card is about 150 (190 at most)"
+      ]
+    },
+    {
+      "id": "card-p-2",
+      "faults": [
+        "card card-p-2 has 249 words; a card is about 150 (190 at most)"
+      ]
+    },
+    {
+      "id": "card-p-3",
+      "faults": [
+        "card card-p-3 has 243 words; a card is about 150 (190 at most)"
+      ]
+    },
+    {
+      "id": "card-p-4",
+      "faults": [
+        "card card-p-4 has 231 words; a card is about 150 (190 at most)"
+      ]
+    }
+  ],
+  "readerDropped": [],
+  "costUsd": 0.6177,
+  "sheetBytes": 5855,
+  "status": "ready",
+  "reasons": [],
+  "kept": [
+    {
+      "id": "card-s-3",
+      "lens": "sector-led",
+      "total": 23,
+      "scores": {
+        "reads": 5,
+        "hero": 5,
+        "whole": 5,
+        "differs": 4,
+        "builds": 4,
+        "why": "Four real screens at flagship scale make the software the hero and the headline says what it is; the view risks crowding and Marketing shows no product screen."
+      },
+      "filled": {
+        "id": "card-s-3",
+        "lens": "sector-led",
+        "idea": "The Working Proof: the software itself is the architecture, shown at flagship scale before any promise is made.",
+        "firstScreen": "Real broker home, company fleet, company medical and client claims screens rise in layered depth, labelled MubinFlow - Insurance Brokers, Live, with Book a demo. Across from them, at equal height, a finished photoreal campaign installation carries the placed mark for MubinFlow - Marketing, Live, with Start Marketing. The headline sits on open space between them.",
+        "headline": "See complete business systems built for the work you do.",
+        "lead": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place.",
+        "look": "Deep night studio: #F4F6F8 on #10151C headline, #AEB7C4 on #10151C lead, #F7C948 on #10151C status words, #10151C on #F4F6F8 screen captions. Inter Display, IBM Plex Sans Arabic at relaxed line height. Polished dark floor reflecting each screen.",
+        "motion": "Scroll draws the camera along the screens: company overview, fleet, then claims come forward in turn and settle sharply for reading.",
+        "sectorPattern": "proof-wall: buyers of business software trust what they can see, so real screens and made work lead."
+      }
+    },
+    {
+      "id": "card-s-4",
+      "lens": "sector-led",
+      "total": 21,
+      "scores": {
+        "reads": 4,
+        "hero": 4,
+        "whole": 5,
+        "differs": 4,
+        "builds": 4,
+        "why": "Assembled blocks make the 'complete system' claim visible with real screens on their faces; screens on block sides may be hard to read."
+      },
+      "filled": {
+        "id": "card-s-4",
+        "lens": "sector-led",
+        "idea": "Made Whole: loose departments of work lock into one solid system, one for each product.",
+        "firstScreen": "Two large sculptural blocks sit side by side as a living catalogue. The MubinFlow - Insurance Brokers block, Live, carries the real company overview and client cover screens on its faces, with Book a demo. The MubinFlow - Marketing block, Live, shows finished rendered campaign pieces seated into one form, with Start Marketing. The placed MubinFlow wordmark crowns both.",
+        "headline": "Every part of the work, assembled into one complete system.",
+        "lead": "MubinFlow - Insurance Brokers is shaped around the whole insurance brokerage. MubinFlow - Marketing is shaped around everything a company's marketing needs. Choose yours.",
+        "look": "Bright material studio: #10151C on #F4F6F8 headline, #5B6471 on #F4F6F8 lead, #F4F6F8 on #434C59 block labels, #10151C on #F7C948 action. Inter Display with IBM Plex Sans Arabic, airy Arabic lines. Satin mineral and anodised metal.",
+        "motion": "On arrival, the separated slabs glide together and click flush, one amber seam travelling once around each block; reduced motion shows them assembled.",
+        "sectorPattern": "product-catalogue: each product is a distinct object with its own screen or made work and its own action."
+      }
+    },
+    {
+      "id": "card-b-3",
+      "lens": "brand-led",
+      "total": 21,
+      "scores": {
+        "reads": 4,
+        "hero": 4,
+        "whole": 5,
+        "differs": 4,
+        "builds": 4,
+        "why": "The lens over real screens is a light, distinct image tied to clarity; the headline could suit an analytics tool and soft focus delays reading."
+      },
+      "filled": {
+        "id": "card-b-3",
+        "lens": "brand-led",
+        "idea": "Made Clear: a pane of optical glass brings a whole business into focus, sector by sector.",
+        "firstScreen": "A broad glass lens rests over the real company medical and broker insurance screens, labelled MubinFlow - Insurance Brokers, Live, with Book a demo. Beside them, MubinFlow - Marketing, Live, is a sharp studio still of unlettered brand materials under the same light, with Start Marketing. MubinFlow wordmark above.",
+        "headline": "See your whole business clearly",
+        "lead": "Complete sector systems from MubinFlow: MubinFlow - Insurance Brokers for everything in insurance broking, MubinFlow - Marketing for everything in marketing, built for UAE companies of every size.",
+        "look": "Headline #10151C on #F4F6F8; lead #434C59 on #F4F6F8; primary button #10151C on #F7C948; secondary #F4F6F8 on #232B36. Inter Display, Inter; IBM Plex Sans Arabic, line height 1.7, untracked. Cool paper, refracting glass, generous space.",
+        "motion": "The lens glides across as you scroll, taking each product from soft depth into crisp focus. Reduced motion shows both sharp.",
+        "sectorPattern": "industry-led: each sector served is brought into focus and named before any feature detail."
+      }
+    },
+    {
+      "id": "card-s-1",
+      "lens": "sector-led",
+      "total": 20,
+      "scores": {
+        "reads": 5,
+        "hero": 4,
+        "whole": 5,
+        "differs": 3,
+        "builds": 3,
+        "why": "The strongest headline, setting the whole system against separate modules, with real screens as lit walls; the hall idea is shared with H and heavy to build well."
+      },
+      "filled": {
+        "id": "card-s-1",
+        "lens": "sector-led",
+        "idea": "Two Sector Halls: each field of work gets a complete system, presented like a flagship headquarters you walk into.",
+        "firstScreen": "Two full-height architectural halls share the screen under the placed MubinFlow wordmark. One hall holds MubinFlow - Insurance Brokers, Live, with the real broker home and company medical screens standing as lit glass walls and Book a demo. The other holds MubinFlow - Marketing, Live, with a finished studio-rendered brand campaign object, no interface, and Start Marketing.",
+        "headline": "Your sector deserves the whole system, not separate modules.",
+        "lead": "MubinFlow builds complete business systems for UAE companies of every size: MubinFlow - Insurance Brokers for the entire brokerage, MubinFlow - Marketing for all your marketing.",
+        "look": "Obsidian halls: #F4F6F8 on #10151C headlines, #AEB7C4 on #232B36 detail, #10151C on #F7C948 primary action. Inter Display with IBM Plex Sans Arabic, Arabic line height 1.7. Honed stone and clear glass.",
+        "motion": "The hall you approach opens wider on a soft spring while its light rises; Arabic mirrors the walk, and reduced motion holds both halls open.",
+        "sectorPattern": "industry-led: a business buyer finds their own field of work first, then meets the complete system made for it."
+      }
+    },
+    {
+      "id": "card-s-2",
+      "lens": "sector-led",
+      "total": 19,
+      "scores": {
+        "reads": 4,
+        "hero": 3,
+        "whole": 5,
+        "differs": 3,
+        "builds": 4,
+        "why": "Both products are named as equal doors with clear actions, but the wordmark outranks the product and the prism swap hides one world at a time."
+      },
+      "filled": {
+        "id": "card-s-2",
+        "lens": "sector-led",
+        "idea": "One Name, Whole Fields: the shared MubinFlow mark stands still while the complete system after it changes.",
+        "firstScreen": "A monumental placed MubinFlow wordmark spans the centre, with both full names set as equal doors beneath. MubinFlow - Insurance Brokers, Live, opens onto real broker insurance and client home screens in deep perspective, with Book a demo. MubinFlow - Marketing, Live, opens onto a finished three-dimensional campaign still, with Start Marketing.",
+        "headline": "One name. A complete system for your field.",
+        "lead": "Choose MubinFlow - Insurance Brokers to run the whole brokerage, or MubinFlow - Marketing to cover everything your company's marketing needs, in Arabic and English.",
+        "look": "Gallery daylight: #10151C on #F4F6F8 headlines, #434C59 on #F4F6F8 lead, #F4F6F8 on #10151C screen plinths, #10151C on #F7C948 action. Inter Display and IBM Plex Sans Arabic, generous Arabic leading. Machined metal edges, open space.",
+        "motion": "A single precise turn of a solid prism swaps the world behind the wordmark from one product to the other; both names and actions never leave view.",
+        "sectorPattern": "suite-first: the whole family appears at once, each product with its full name, status and action."
+      }
+    },
+    {
+      "id": "card-b-1",
+      "lens": "brand-led",
+      "total": 19,
+      "scores": {
+        "reads": 3,
+        "hero": 3,
+        "whole": 5,
+        "differs": 3,
+        "builds": 5,
+        "why": "Easy to build and shows both products, but the headline is vague and a thread of light is a familiar device that leads over the product."
+      },
+      "filled": {
+        "id": "card-b-1",
+        "lens": "brand-led",
+        "idea": "The Gold Current: one fine line of light carries the MubinFlow name through every sector it runs.",
+        "firstScreen": "MubinFlow wordmark top. A thread of light splits into two calm stages: MubinFlow - Insurance Brokers, Live, showing the real broker home screen with Book a demo; MubinFlow - Marketing, Live, a studio-lit still of unlettered campaign pieces with Start Marketing. Both are visible at once.",
+        "headline": "Your whole sector, flowing as one",
+        "lead": "MubinFlow builds complete business systems, sector by sector: MubinFlow - Insurance Brokers for the whole brokerage, MubinFlow - Marketing for all of your company's marketing.",
+        "look": "Headline #F4F6F8 on #10151C; lead #AEB7C4 on #10151C; primary button #10151C on #F7C948; secondary #F4F6F8 on #232B36. Inter Display, Inter; IBM Plex Sans Arabic, line height 1.7, untracked. Obsidian, fine grain, 0.5px hairlines.",
+        "motion": "On scroll, the thread draws itself from the headline into each stage, lighting that product as it arrives. Reduced motion shows it already drawn.",
+        "sectorPattern": "suite-first: the whole family appears at once, joined by one brand line, each product with its own action."
+      }
+    }
+  ],
+  "shown": [
+    "card-s-3",
+    "card-s-4",
+    "card-b-3",
+    "card-s-1",
+    "card-s-2"
+  ],
+  "spare": "card-b-1"
+}

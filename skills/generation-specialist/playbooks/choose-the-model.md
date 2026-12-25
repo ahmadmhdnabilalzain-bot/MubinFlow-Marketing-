@@ -20,7 +20,7 @@ whose cause is the model (see [after a refusal](after-a-refusal.md)).
 1. Write the job in one sentence with its inputs and its output: "a 9:16
    still of the real tin on a stone counter, from the client's photo" is a
    job; "a nice coffee picture" is not [judgment]. Done when the sentence names
-   the kind (picture, film from a still, film from words), the inputs you
+   the kind (picture, film from a still), the inputs you
    hold and the destination's shape.
    Also ask whether a bigger size serves the piece at all: a 6 s title
    on a phone gains nothing from 4K. Write the question and the answer
@@ -45,22 +45,29 @@ whose cause is the model (see [after a refusal](after-a-refusal.md)).
 
 ## Choosing
 
-Rule (`LEDGER.md` 4ud, 4pc, 4pa): pictures are Nano Banana 3 through fal;
-film is Muse Video 2.0 or Happy Wan. No other model is named in any plan.
+Rule (`LEDGER.md` 4zm, 4pa): pictures are Nano Banana 3, Flux 3.1 or
+Muse Image 2 through fal, by the kind of picture; film is Muse Video 2.0
+or Happy Wan. No other model is named in any plan.
 
-- Photographic still, edit, series, transparent piece, layered piece:
-  Nano Banana 3 through fal, at delivery size. Edits use a reference or
-  the hard mask; a real product comes in as a reference or a composite.
-- Size: never generate or upscale to 4K unless the client's brief asks for
-  it in writing (`LEDGER.md` 4dc). Default output is the platform's
+- Layered piece (parts lifted out): Nano Banana 3 through fal. Other
+  photographic stills, edits, series and transparent pieces: whichever
+  of the three suits the kind of picture, at delivery size. Edits use a
+  reference or the hard mask; a real product comes in as a reference or a
+  composite.
+- Size: a film is 1080p or 720p only, never generated or upscaled to
+  4K (`LEDGER.md` 5ay). Default output is the platform's
   delivery size, e.g. 1080x1920 for Reels. Take the smallest tier that
   reaches the delivery size [judgment].
-- Film where live action, UGC or a cinematic feel at 720p serves, with
-  reference pictures, videos or audio: Muse Video 2.0.
-- Film that needs a start or end frame, 1080p, or more than 30 s: Happy
-  Wan.
-- A clip from an accepted still: Happy Wan image to video, with the end
-  frame when the ending is fixed.
+- A film shot: chosen for that shot from kept results
+  (`org/film-model-results.json`), else one small test of both; no model
+  is fixed to a kind of shot. Where a person's realism is not in question
+  Muse Video 2 is the default ([film method](
+  ../../media-generation/film-method.md)).
+- Film that needs an end frame, 1080p, or more than 30 s: Happy Wan.
+- A clip from an accepted still: image to video on the shot's model
+  (Happy Wan when the ending is fixed by a second still).
+- A model without its complete guide record makes no paid film or
+  picture (5aw): write the record first or use one that has it.
 - A fix to an accepted clip: video edit on the same model, with the scope
   and the content to keep.
 - Vector or interface motion, walkthroughs, exact CGI: not a model; our

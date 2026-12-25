@@ -155,7 +155,7 @@ high-frame-rate looks in [format-and-look](format-and-look.md).
 
 ## Worked case: a 2-second action at 24 fps playback
 
-Brief: 8 seconds of slow motion at 24 fps from a 4K 16:9 frame, shot
+Brief: 10 seconds of slow motion at 24 fps from a 4K 16:9 frame, shot
 in a 38 C car park. Ask for 120 fps (5x slower).
 1. Format and codec: ProRes 4K 16:9 in UHD: 120 fps on either drive
    [S38800]. In a 4K container the ceiling is 100 [S38800].

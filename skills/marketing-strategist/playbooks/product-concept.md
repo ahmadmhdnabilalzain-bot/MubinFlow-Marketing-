@@ -41,7 +41,7 @@ purpose checked, see [UAE](../uae.md)). Cost to serve from the client.
 
 - All concepts tie on the test: pick the one with the lowest cost to
   serve and the clearest wrapper; do not average them.
-- Customer language is thin (new category): run six interviews first
+- Customer language is thin (new category): the client runs six interviews
   ([jobs to be done](../frameworks/jobs-to-be-done.md)).
 - A concept needs a health, finance or other regulated claim: hold it
   until the compliance owner has the claims register.

@@ -2,6 +2,7 @@
 // record the job keeps of an order, and the doors it needs of the rest
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
+import type { CaptionRules } from "./social-caption-gate";
 import type { Words } from "./social-order-lines";
 import type { Best, Mix } from "./social-calendar";
 import type { Making } from "./social-window";
@@ -12,7 +13,9 @@ export type { Words };
  * contact sheet are, what was measured, or why it was not made. */
 export type PieceFilm = { file?: string; contactSheet?: string;
   lengthMs?: number; frames?: number; width?: number; height?: number;
-  frameTimesMs?: number[]; error?: string };
+  frameTimesMs?: number[]; error?: string;
+  /** Held for parts or a take, not failed: no seat judges it. */
+  unprepared?: boolean };
 
 /** What the design step did to a post (cap map group social-static):
  * the family and size, the look on the picture, the overlay layers as
@@ -79,7 +82,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   /** Where the first set's check stands: not yet judged, passed, or
    * returned by the senior seat (held, with its reasons). A piece is
    * kept as it is made, so a crash and a retry never remake it. */
-  check?: "todo" | "passed" | "returned" | "script";
+  check?: "todo" | "passed" | "returned" | "script"
+    | "unprepared";
   reasons?: string[]; checkedAt?: string;
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
@@ -99,6 +103,8 @@ export type ScriptState = { text: Words;
   returned?: string[];
   /** The video was asked for and kept (one paid making, never two). */
   made?: boolean;
+  /** The passed test takes the video was last made again for. */
+  resumed?: number;
   /** When the owner was alerted that the video is still not made. */
   alerted?: string };
 
@@ -197,7 +203,11 @@ export interface SocialOrderPorts {
    * refused in words, else kept with the order and named by an id the
    * writer's reels use. Absent where the host keeps no files. */
   attachFile?(client: string, order: string, file: { name: string;
-    bytes: Uint8Array }): Promise<{ ok: true; file: SocialAttached }
+    bytes: Uint8Array;
+    /** What a photograph shows; a person's needs their consent. */
+    of?: "product" | "place" | "person";
+    consent?: { name: string; bytes: Uint8Array } }): Promise<
+  | { ok: true; file: SocialAttached }
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
@@ -225,18 +235,25 @@ export interface SocialOrderPorts {
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,
     script: Words): Promise<SocialPiece>;
+  /** How many test takes of the piece's film are judged once its last
+   * has passed, else 0: a film held for its take is then made. */
+  filmPassed?(client: string, order: string, p: SocialPiece):
+    Promise<number>;
   /** The writer's own checks on a script the client edited, before it
    * is approved; no unchecked client text reaches a prompt (4xa). */
   checkScript?(client: string, order: string, p: SocialPiece,
     text: string): Promise<{ ok: true; script: Words }
     | { ok: false; reasons: string[] }>;
+  /** What a caption is checked against before the seat reads it. */
+  captionRules?(client: string, order: string):
+  Promise<CaptionRules | undefined>;
   /** The senior seat's decision on a piece before the client sees it. */
   senior(client: string, order: string, p: SocialPiece):
   Promise<SeniorAnswer>;
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;
-  /** The revision the client asked for (two rounds, 4qr). */
+  /** The revision the client asked for (one round, 5ba). */
   revise(client: string, order: string, p: SocialPiece, request: string):
   Promise<SocialPiece & {
     /** A video whose words or scenes changed: not rendered; the client

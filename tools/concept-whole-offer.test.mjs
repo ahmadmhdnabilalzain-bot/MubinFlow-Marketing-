@@ -52,12 +52,9 @@ test('hero notes and proof from one product, unnamed, are refused', () => {
     + 'compares quotations from several insurers.' }), []);
 });
 
-test('the first screen accounts for every coming product', () => {
-  const f = run({ heroTreatment: 'A core with eight rings; Legal coming '
-    + 'soon.' });
-  assert.match(f.join(' '), /coming/);
-  assert.deepEqual(run({ heroTreatment: 'Core, rings, and +2 coming soon '
-    + 'beside Legal.' }), []);
+// LEDGER 5bk: only ready products are shown; no "+N coming soon" is asked
+test('the first screen owes nothing to coming products', () => {
+  assert.deepEqual(run({ heroTreatment: 'A core with eight rings.' }), []);
 });
 
 test('a one-product family has no whole-offer rule', () => {

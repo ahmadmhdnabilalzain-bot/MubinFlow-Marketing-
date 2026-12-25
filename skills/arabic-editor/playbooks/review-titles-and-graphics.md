@@ -37,9 +37,9 @@ graphic's text layer.
    each as "machine check pending", with the row id.
 5a. **Joining and stretching.** Where the layout asks for stretched
    names or forced joins, apply the "Joining and stretching" method
-   (punctuation-and-marks framework) and run `scripts/joining-scan.mjs`
-   on the rows. Done when each row has a scan line and no raw name was
-   rewritten.
+   (punctuation-and-marks framework); the joining check runs on your
+   text (`scripts/joining-scan.mjs`). Done when each row has a scan
+   line or "scan not seen", and no raw name was rewritten.
 6. **Rank and write**, row by row.
 
 ## Decisions

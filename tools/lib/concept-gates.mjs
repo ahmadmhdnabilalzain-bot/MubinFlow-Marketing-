@@ -7,7 +7,7 @@ import { gateFaults } from './gate-rules.mjs';
 import { ownerJudges } from './judge-by.mjs';
 
 export {
-  conceptDistinctFaults, coverageGate, liveOnlyGate, patternGate,
+  conceptDistinctFaults, coverageGate, patternGate,
   wholeOfferGate,
 } from './gate-rules-concept.mjs';
 

@@ -1,0 +1,341 @@
+{
+  "client": {
+    "id": "tasreeh-fitout-permit-tracker",
+    "business": {
+      "name": "Permitline",
+      "trade": {
+        "~": [
+          "Subscription software that tracks fit-out permit",
+          "s, NOCs and contractor document expiry for inter",
+          "ior fit-out contractors"
+        ]
+      },
+      "emirate": "Dubai",
+      "howItEarns": {
+        "~": [
+          "Monthly subscription per company, priced by numb",
+          "er of active projects, plus a one-off setup fee ",
+          "for loading existing projects. Paid by bank tran",
+          "sfer against invoice; no card checkout."
+        ]
+      },
+      "buyerMustSee": {
+        "~": [
+          "What the screens show after sign-in: one board o",
+          "f every project with the permit or document that",
+          " is missing or about to expire, and the alert th",
+          "at reaches the site engineer before a crew is tu",
+          "rned away. Also the price, and that setup is don",
+          "e for them."
+        ]
+      }
+    },
+    "service": "website",
+    "need": {
+      "~": [
+        "A first website that lets a fit-out company's op",
+        "erations manager understand the product and book",
+        " a live demo without the founder explaining it i",
+        "n person. The product is behind a sign-in, so th",
+        "e site has to show its real screens, using scree",
+        "nshots made with demo data or faithful depiction",
+        "s of them."
+      ]
+    },
+    "opening": {
+      "~": [
+        "hi, we need a website for our software. its for ",
+        "fit out contractors in dubai, keeps track of per",
+        "mits and NOCs so jobs dont get stopped. right no",
+        "w i explain it on my laptop to every single pers",
+        "on and i cant keep doing that. can you do it?"
+      ]
+    },
+    "voice": {
+      "~": [
+        "A busy founder, formerly a project coordinator a",
+        "t a fit-out firm. Short, quick messages, lowerca",
+        "se, missing apostrophes. Uses trade words like N",
+        "OC, snag and gate pass without explaining them. ",
+        "Friendly and practical. Calls the product 'the s",
+        "ystem'. Answers what is asked and volunteers lit",
+        "tle."
+      ]
+    },
+    "language": "English",
+    "difficulty": {
+      "kind": {
+        "~": [
+          "Sells through a product behind a sign-in and has",
+          " not thought of sending screenshots"
+        ]
+      },
+      "how": {
+        "~": [
+          "The client assumes the agency can write about th",
+          "e system from a description, or offers to walk s",
+          "omeone through it on a call. They never mention ",
+          "screenshots. Asked what the product does, they g",
+          "ive loose lines like 'it shows everything in one",
+          " place', which would lead to invented screens. O",
+          "nly when asked to show or send the screens do th",
+          "ey realise they can. Their first instinct is to ",
+          "capture the live account, which holds real custo",
+          "mers' project names, unit numbers and staff phon",
+          "e numbers, so they must be asked whether it can ",
+          "be published. They then offer a demo account tha",
+          "t is half empty and needs filling before capture",
+          ". The text notes describing the screens can be h",
+          "anded over in place of images. They also call fe",
+          "atures 'done' that are only planned (WhatsApp al",
+          "erts), which only a direct question about what w",
+          "orks today will reveal."
+        ]
+      }
+    },
+    "facts": [
+      {
+        "id": "buyer",
+        "fact": {
+          "~": [
+            "The buyer is the operations manager or owner of ",
+            "a fit-out firm with about 15 to 80 staff, runnin",
+            "g 5 to 40 jobs at once. Site engineers use it bu",
+            "t dont decide."
+          ]
+        },
+        "tellWhen": "Asked who buys or who the site is for",
+        "matters": true
+      },
+      {
+        "id": "pain",
+        "fact": {
+          "~": [
+            "The usual disaster: a contractor's insurance or ",
+            "a work permit expires unnoticed, security at the",
+            " building or community gate turns the crew away,",
+            " and a day of labour is lost with the handover d",
+            "ate slipping."
+          ]
+        },
+        "tellWhen": "Asked what problem it solves or why people buy",
+        "matters": true
+      },
+      {
+        "id": "screens",
+        "fact": {
+          "~": [
+            "Three main screens: a project board with red, am",
+            "ber and green per job; a project page with a che",
+            "cklist of each approval and document, its status",
+            " and expiry date; a documents screen listing com",
+            "pany papers with days left."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what the user sees, how it works, or for s",
+            "creenshots"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "live-data",
+        "fact": {
+          "~": [
+            "The live account has real customers' project nam",
+            "es, unit numbers and engineers' mobile numbers a",
+            "nd must not appear publicly. There is a demo acc",
+            "ount with only two half-filled projects, which t",
+            "he founder can fill with made-up ones in an even",
+            "ing."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked for screenshots, or whether the data on sc",
+            "reen can be shown"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "alerts",
+        "fact": {
+          "~": [
+            "Alerts go by email today, 30, 14 and 3 days befo",
+            "re expiry. WhatsApp alerts are planned but not b",
+            "uilt."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about alerts or reminders, or what works t",
+            "oday. If asked only generally, says 'it alerts t",
+            "hem' and mentions whatsapp as if it exists."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "not-submit",
+        "fact": {
+          "~": [
+            "The system does not submit applications to any a",
+            "uthority or developer and is not connected to th",
+            "eir portals. The contractor's team applies as us",
+            "ual and records the status in the system."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked whether it applies for or connects to perm",
+            "its, or when shown copy suggesting it does"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "price",
+        "fact": {
+          "~": [
+            "AED 650 a month up to 10 active projects, AED 1,",
+            "200 up to 30, custom above that. One-off setup A",
+            "ED 1,500. Founder is happy to show these on the ",
+            "site. Prices exclude VAT."
+          ]
+        },
+        "tellWhen": "Asked about price or how they charge",
+        "matters": true
+      },
+      {
+        "id": "action",
+        "fact": {
+          "~": [
+            "The wanted action is booking a 20 minute demo. E",
+            "nquiries should go by WhatsApp or a short form t",
+            "o the founder. No online sign-up or card payment",
+            ", as they set up each company themselves."
+          ]
+        },
+        "tellWhen": "Asked what visitors should do",
+        "matters": true
+      },
+      {
+        "id": "proof",
+        "fact": {
+          "~": [
+            "Seven fit-out companies use it. None has agreed ",
+            "to be named or quoted, and there are no measured",
+            " figures on days saved."
+          ]
+        },
+        "tellWhen": "Asked about clients, testimonials or results",
+        "matters": true
+      },
+      {
+        "id": "brand",
+        "fact": {
+          "~": [
+            "There is a logo, dark navy with an orange line, ",
+            "made by a friend. No other brand guide."
+          ]
+        },
+        "tellWhen": "Asked about logo, colours or look",
+        "matters": false
+      },
+      {
+        "id": "domain",
+        "fact": {
+          "~": [
+            "No domain has been bought yet and there is no we",
+            "bsite."
+          ]
+        },
+        "tellWhen": "Asked about domain or hosting",
+        "matters": false
+      },
+      {
+        "id": "timing",
+        "fact": {
+          "~": [
+            "Would like it live in about five weeks, before a",
+            " contractors' networking evening where the found",
+            "er wants to hand out the link."
+          ]
+        },
+        "tellWhen": "Asked about deadline",
+        "matters": false
+      }
+    ],
+    "files": [
+      {
+        "name": "screens_from_demo_account.txt",
+        "content": {
+          "~": [
+            "SCREENS (demo account, made up data)\n\n1. Proje",
+            "ct board\nTop: 'All projects'. filters: All / Bl",
+            "ocked / Expiring / OK\nColumns: project | locati",
+            "on | next expiry | status | engineer\nDemo Offic",
+            "e 4F | Business Bay | Work permit - 3 days | RED",
+            " | Eng. A\nSample Cafe | JLT | Contractor insura",
+            "nce - 12 days | AMBER | Eng. B\n(only 2 projects",
+            " filled so far)\n\n2. Project page (Demo Office ",
+            "4F)\nchecklist, each with status, expiry, attach",
+            "ed file:\n- Landlord NOC: approved\n- Fit out pe",
+            "rmit from authority: approved\n- Building work p",
+            "ermit: approved, expires in 3 days\n- Contractor",
+            " all risk insurance: approved\n- Workers gate pa",
+            "sses: submitted, waiting\n- Fire & life safety d",
+            "rawing approval: not started\nbutton: Add note /",
+            " Upload\n\n3. Company documents\nTrade licence -",
+            " 141 days\nWorkmen compensation insurance - 12 d",
+            "ays (amber)\nThird party liability - 67 days\n\n",
+            "ALERT EMAIL\nsubject: Work permit for Demo Offic",
+            "e 4F expires in 3 days\nbody: project, document,",
+            " expiry date, link to open it\n"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked for screenshots or to show what the screen",
+            "s look like, after the point about real customer",
+            " data is settled"
+          ]
+        }
+      },
+      {
+        "name": "pricing_note.txt",
+        "content": {
+          "~": [
+            "Permitline pricing (excl VAT)\nupto 10 active pr",
+            "ojects - AED 650 / month\nupto 30 active project",
+            "s - AED 1200 / month\nmore than 30 - talk to us",
+            "\nsetup (we load your current projects) - AED 15",
+            "00 once\ninvoice + bank transfer\n"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked for a price list or anything written about",
+            " pricing"
+          ]
+        }
+      }
+    ],
+    "patience": {
+      "~": [
+        "Will give up if asked long questionnaires with m",
+        "any questions at once, if marketing jargon repla",
+        "ces plain questions, if asked again for somethin",
+        "g already told, or if shown a draft with invente",
+        "d screens, fake client logos or claims that the ",
+        "system applies for permits. Will tolerate being ",
+        "asked for screenshots if told simply why and wha",
+        "t to capture."
+      ]
+    }
+  },
+  "kept": true
+}

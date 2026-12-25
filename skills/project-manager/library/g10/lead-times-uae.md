@@ -68,7 +68,7 @@ lead time; mark it so.
    later than the back-planned date, and a named owner who is the
    permit holder, not the agency, where the licence is the client's.
 3. Back-plan from the due date with the weekend and holiday calendar:
-   `node scripts/back-plan.mjs`. Example: a launch due
+   `scripts/back-plan.mjs`. Example: a launch due
    Monday 12 April 2027 and a 16-day road permit must be filed by
    Friday 19 March 2027; with the 24-day margin and an Eid
    closure estimated 9 to 12 March, by Wednesday 3 March (computed with

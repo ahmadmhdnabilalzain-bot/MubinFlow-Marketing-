@@ -56,18 +56,20 @@ AI characters the client accepts (4cq).
    scenes are a Gap until a bench test passes. Close it with a
    character still reused as the start image in 8 to 12 second shots.
 2. Trend audio and licensed music: reels ride trend songs the app
-   cannot clear. Close it with an original-music rule from ElevenLabs
-   and a timed list of what can be cleared.
+   cannot clear. Close it with original music from ElevenLabs, only
+   once the plan that covers agency use is in place, and a timed list of
+   what can be cleared.
 3. A mascot that stays the same across clips (Papa John's 3D cast, the
-   three best reels at 0.9 to 2.8m plays). Seedance 2.5 drifts after
-   about 15 seconds. Close it with one character sheet, short shots and
-   a Blender 5.3 rig.
+   three best reels at 0.9 to 2.8m plays). Long takes drift past about
+   15 seconds (makers' reports). Close it with one character sheet, short shots
+   and a Blender 5.3 rig.
 4. Real-food and real-object fidelity: cream, cheese pull, dips,
    eating, Arabic names on held cups. Close it with the client's clean
    packshots, compositing the real product, Arabic type in a real
    font, and a quality-reviewer pass on every food shot.
 5. Speed on a meme or a dated moment (a game parody, National Day,
-   a seasonal drink). Close it with a trend-analyst feed into a ready
+   a seasonal drink). Close it with the social media manager's
+   trend feed into a ready
    template set so a 4:5 meme or a 9:16 offer ships in hours.
 
 ## Run record

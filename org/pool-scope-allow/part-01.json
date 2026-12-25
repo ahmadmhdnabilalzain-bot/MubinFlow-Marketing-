@@ -42,29 +42,14 @@
     },
     {
       "dir": "docs/standards",
-      "file": "skill-matrix-community-manager.md",
+      "file": "skill-matrix-community.md",
       "text": [
-        "# Skill matrix: the community manager",
+        "# Skill matrix: the social media manager",
         "- Mastery: knows what is not the community m",
         "- Measured by: the connector tests: connect-"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
-    },
-    {
-      "dir": "docs/standards",
-      "file": "skill-matrix-project-manager.md",
-      "text": [
-        "starts; the schedule code does not read the"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-campaigns",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "unrelated: feed, playlist, code or calendar schedule"
     },
     {
       "dir": "skills/account-manager/playbooks",
@@ -82,37 +67,6 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/account-manager/playbooks",
-      "file": "recommend-after-assessment.md",
-      "text": [
-        "a month with daily replies to comments and d"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-content",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "states the 4uo split: replies are the ads service's"
-    },
-    {
-      "dir": "skills/account-manager/playbooks",
-      "file": "standalone-service-orders.md",
-      "text": [
-        "business kit, each on its own; social media",
-        "our invoice. Scheduling posts the client's c"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-campaigns",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "names the service in the catalogue or onboarding"
-    },
-    {
       "dir": "skills/arabic-editor/playbooks",
       "file": "review-replies-and-community.md",
       "text": [
@@ -128,7 +82,7 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/business-kit-designer/frameworks",
+      "dir": "skills/business-kit/frameworks",
       "file": "brochure-library-built-environment.md",
       "text": [
         "- Grid: A4 to A3 spread, one hero image acro"
@@ -167,57 +121,12 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/client-onboarding/frameworks",
-      "file": "scope-and-rounds.md",
-      "text": [
-        "(4 or 7 pieces a week, each also a story, sc"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-campaigns",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "names the service in the catalogue or onboarding"
-    },
-    {
-      "dir": "skills/client-onboarding/frameworks",
-      "file": "scope-and-rounds.md",
-      "text": [
-        "platform; it runs the campaigns and answers"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-content",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "states the 4uo split: replies are the ads service's"
-    },
-    {
       "dir": "skills/client-onboarding/playbooks",
       "file": "collect-access-assets.md",
       "text": [
-        "The ads management service includes daily re"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-content",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "states the 4uo split: replies are the ads service's"
-    },
-    {
-      "dir": "skills/client-onboarding/playbooks",
-      "file": "collect-access-assets.md",
-      "text": [
-        "community manager works inside. One question",
+        "social media manager works inside. One quest",
         "1. Their yes: \"May we reply to comments and",
-        "community manager. Meta Connect then asks fo"
+        "social media manager. Meta Connect then asks"
       ],
       "services": [
         "logo-and-identity",
@@ -229,7 +138,7 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/community-manager/frameworks",
+      "dir": "skills/community/frameworks",
       "file": "incident-run-sheet.md",
       "text": [
         "- +10 (Action: Social Media Manager: hold ev",
@@ -239,7 +148,7 @@
       "reason": "stop rule: hold scheduled posts in a crisis"
     },
     {
-      "dir": "skills/community-manager/frameworks",
+      "dir": "skills/community/frameworks",
       "file": "incident-run-sheet.md",
       "text": [
         "- The scheduled post goes out at 22:00 into"

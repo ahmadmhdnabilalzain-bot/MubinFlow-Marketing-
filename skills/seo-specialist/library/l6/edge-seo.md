@@ -66,6 +66,8 @@ From MDN [S9511]:
 
 ## Run
 
+You have no shell: ask the web-developer to run these.
+
 ```
 curl -sI https://example.com/ | head -20
 curl -sI -H 'If-None-Match: "<etag>"' https://example.com/

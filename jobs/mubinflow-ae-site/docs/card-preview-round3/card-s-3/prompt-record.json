@@ -1,0 +1,101 @@
+{
+  "seat": "generation-specialist",
+  "model": "claude-opus-5-6",
+  "writerCallId": "2df4de3a-b579-4084-bb62-413e40722de6",
+  "reviewCallId": "d0af3f9c-a6ee-4f68-8ca5-53b3a938bdbc",
+  "guides": [
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3.md",
+      "sha256": "8fd9a8972f087a23ba07b59dea1063186893677f20b4257f6d8653ff571b9a36"
+    },
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3-road.md",
+      "sha256": "354c2f70442d7e63579a43531f630e8bd4a5158ce9fc9d7850dddefd84123ecc"
+    },
+    {
+      "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+      "sha256": "05d37d5f440d72ce7fdcfc722f0a66a816bc458ed74537fe44b139974b277431"
+    },
+    {
+      "file": "skills/media-generation/still-requests.md",
+      "sha256": "1017b4600d75db948d7d9839385d7669b3c58882258aa9235a9557ba955d71df"
+    },
+    {
+      "file": "skills/website-guide/minimum-bar.md",
+      "sha256": "3bc255b7e7e987c3d15f945f85310912b8303ed25a2b837ebdbd03cab4924a48"
+    },
+    {
+      "file": "skills/website-guide/owner-guide.md",
+      "sha256": "145c414cabdfada346cea28f83e8b5858de6f30bb54a5501c05b477479c4dae1"
+    },
+    {
+      "file": "skills/website-guide/owner-guide-2.md",
+      "sha256": "fc08e6a42e3ddcb02b9675f4dd49914939f5b152db9ee2e873468b3c373b420e"
+    }
+  ],
+  "followed": [
+    "Official: say which part of the frame stays empty, and its colour.",
+    "Owner: 41: name lens and depth of field.",
+    "Owner: 1: no strings of praise words.",
+    "Name a light's direction and source [S17631] (official)."
+  ],
+  "adjustments": [
+    "G3 (item 8) and G6: the phone was tall enough to leave about half of its screen blank under the chips, because the claims crop is nearly square. Its top edge now sits a third of the way down, the crop fills the screen's width and only a short strip of ground is left below, so the real words are larger.",
+    "G6 (room for the words) and the card: the text column grows from under half to half of the frame, and the longest answer runs almost its full width, so the three answers can be very large as the card asks.",
+    "The card: the chosen answer now sits level with the lit phone, so the choice and the screen it opens read as one thing.",
+    "G5: pale lines on pale drawing paper would vanish or turn into a blueprint; they are now fine graphite lines.",
+    "G6: the project tablet is placed in the open space above and right of the phone, with a clear gap, so the shorter phone leaves no hole and no device overlaps another.",
+    "Crops checked against the three screens and kept: both chips are whole, the Arabic caption is left out, and the full stage ring and stage row are inside."
+  ],
+  "crops": [
+    {
+      "screen": "client-claims",
+      "box": [
+        0.2413,
+        0.1508,
+        0.1682,
+        0.2421
+      ],
+      "words": [
+        "Claims",
+        "Start a claim and follow it here.",
+        "Start a claim",
+        "What happened?",
+        "Motor accident",
+        "Medical bill"
+      ]
+    },
+    {
+      "screen": "marketing-approvals",
+      "box": [
+        0.0326,
+        0.0246,
+        0.4457,
+        0.5405
+      ],
+      "words": [
+        "Instagram",
+        "Waiting for you",
+        "18 Jan 2027 at 10:00",
+        "Ask us how to brew it at home."
+      ]
+    },
+    {
+      "screen": "projects-project-home",
+      "box": [
+        0.6702,
+        0.1058,
+        0.2992,
+        0.377
+      ],
+      "words": [
+        "Where the project is",
+        "Construction",
+        "Design",
+        "Tender",
+        "Handover"
+      ]
+    }
+  ],
+  "promptSha": "9ca93b0d1b30626ec7a6c4f762c0fcd82b93c929d7831afc12093eaad790ce0e"
+}

@@ -1,6 +1,7 @@
 # Ad and video script craft
 
-Use when a reel, ad, UGC video or film needs a spoken script. Explainer
+Use when a reel, ad or film needs a spoken script (UGC orders are held,
+4so: advice only). Explainer
 and launch shapes: [script shapes](../library/l8/ad-script-shapes.md). The
 fields the script step must return are in the
 [script fields](ad-script-fields.md); the hook bank is
@@ -75,9 +76,11 @@ Sort every claim before the hook is written [G]:
   consent on file first. A "personal result" in a UGC script is the
   creator's own and true, with a time frame [R].
 
-## 4. The hook (about 1.5 seconds)
+## 4. The hook (landed by 2 seconds)
 
-A hook is two things at once, and they must differ [G]:
+The line and subject are in frame one and have landed by 2 s; the hook
+is measured at 3 s. Other surfaces read their own row of the Creative
+Director's table. A hook is two things at once, and they must differ [G]:
 
 - the **spoken line** (what is said);
 - the **visual** (what is shown, a different thing from the words);
@@ -165,8 +168,9 @@ exact wording to the creator [R] (see
 ## 8. A picture for every line
 
 - **Every spoken line has a picture** and you know where each picture
-  comes from: **own** footage, **licensed**, or **built** (made for the
-  order) [G]. The checker refuses any other source.
+  comes from: **own** (the client's footage), **licensed** (material the
+  client supplies with its licence, never stock), or **built** (made for
+  the order) [G]. The checker refuses any other source.
 - **No celebrity photos, no film stills** in a paid ad [G].
 - Change the picture often enough that the eye is never idle: a new
   shot or text change about every 5 to 8 seconds for a creator piece
@@ -187,7 +191,8 @@ exact wording to the creator [R] (see
   copy, it is rewritten [R].
 - **Arabic** (craft only; the Arabic text itself is held to the Arabic
   gate): write the Arabic script as an original, not a word-for-word
-  translation, and read it aloud in the dialect the viewer uses; a
+  translation, in formal MSA unless the client asked for a dialect, and
+  read it aloud; a
   sentence that is long in English is usually long in Arabic too, so the
   18-word rule is a ceiling to check by ear [K][G]. Numbers, prices and
   hours stay as spoken, in the form the client confirmed.
@@ -196,13 +201,14 @@ exact wording to the creator [R] (see
 
 - Delivery has pitch, pace, volume, face and **pauses: one after the
   hook and one before the turn** [G].
-- Plan at about **150 words a minute (2.5 a second)**; fast energetic
-  reads reach 180, a calm read sits near 120 [G][B]. Sources give
+- Plan English at about **150 words a minute (2.5 a second)** and Arabic
+  at about 2 a second; fast energetic reads reach 180, a calm read sits near
+  120 [G][B]. Sources give
   different word counts for the same length, so time a real read
   instead of trusting a table [B][K][X].
 - Planning bands, spoken words with room for pauses and the end card
-  [B][K][X]: 6 s about 8 to 12; 15 s about 25 to 38; 30 s about 60 to
-  80; 60 s about 120 to 150.
+  [B][K][X]: 6 s about 8 to 12; 15 s about 25 to 37; 30 s about 60 to
+  75; 60 s about 120 to 150.
 - A 15-second reel with no more than one loop is enough; do not stretch
   a short idea to fill a long slot [G][Z].
 
@@ -218,7 +224,8 @@ exact wording to the creator [R] (see
 
 ## 12. After the tap: the booking call
 
-When the ask is a booking call or a visit, the call has its own script
+When the ask is a booking call or a visit, the call (made by the
+client's own people) has its own script
 [G]: **connect** (a warm opening), **situation** (where they are),
 **problem** (what is in the way), **solution** (the offer in their
 words), **consequence** (what happens if they wait), **commit** (a

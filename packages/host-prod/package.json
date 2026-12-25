@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./team-queue": "./src/team-queue.ts"
+    "./team-queue": "./src/team-queue.ts",
+    "./publish-gate": "./src/publish-gate.ts"
   },
   "bin": {
     "marketing-host": "./src/cli.ts"

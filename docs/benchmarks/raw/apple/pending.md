@@ -1,4 +1,4 @@
 # apple: pieces not yet viewed
 
-Retry when Gemini calls succeed again; large files via Files API.
+None: all 30 pieces were viewed (cost.md lists each one).
 

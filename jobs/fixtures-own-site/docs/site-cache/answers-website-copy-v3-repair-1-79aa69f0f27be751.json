@@ -1,0 +1,92 @@
+{
+  "answers": [
+    {
+      "point": "ar-two-leads",
+      "done": "The first screen and the Home page now use the same Arabic lead, with «يجمع … في صورة واحدة» for Insurance Brokers followed by the same Marketing sentence."
+    },
+    {
+      "point": "ar2-home-singular",
+      "done": "The Arabic Marketing line on Home now uses the plural throughout: منشوراتكم, إعلاناتكم, شعاراتكم, مواقعكم and تعتمدون."
+    },
+    {
+      "point": "ar2-ai-wording",
+      "done": "The Home line, Marketing page and claim c15 now say “Our smart system” and “smart assistants' answers”, and the Arabic says «نظامنا الذكي» and «المساعدات الذكية»."
+    },
+    {
+      "point": "ar2-marketing-mismatch",
+      "done": "The Marketing page now names the same doer in both languages: “Our smart system prepares” and «يتولى نظامنا الذكي إعداد»."
+    },
+    {
+      "point": "ar2-faq-approve",
+      "done": "The Arabic of Marketing FAQ 2 now opens «نعم. تعتمدون كل عمل قبل استخدامه» and states that clients see what was done and its cost, without the «قطعة من العمل» calque."
+    },
+    {
+      "point": "ar2-button-names",
+      "done": "The Marketing buttons and the text quoting them now use one label, “Start MubinFlow - Marketing” and «ابدؤوا استخدام MubinFlow - Marketing»."
+    },
+    {
+      "point": "gr2-ai-people",
+      "done": "No line now refers to AI specialists: Home, the Marketing page and claim c15 say a smart system prepares the client's posts and other work."
+    },
+    {
+      "point": "s2-1",
+      "done": "'AI specialists', 'AI answers' and «الذكاء الاصطناعي» are gone from the Home line, Marketing page and claim c15, which now name our smart system and smart assistants."
+    },
+    {
+      "point": "s2-2",
+      "done": "The Arabic Marketing line on Home is plural throughout and writes “Google”, and the other non-legal Arabic in the document also addresses readers in the plural."
+    },
+    {
+      "point": "s2-3",
+      "done": "“Start MubinFlow - Marketing” / «ابدؤوا استخدام MubinFlow - Marketing» is now the label on the buttons and in the Home, Marketing, FAQ 3 and Contact text, and Contact has this button."
+    },
+    {
+      "point": "s2-4",
+      "done": "The Arabic lead on both the first screen and the Home page now ends with the same Marketing sentence, the one worded as the point asked."
+    },
+    {
+      "point": "s2-5",
+      "done": "The Arabic answer to Marketing FAQ 2 now reads as the wording given in the point."
+    },
+    {
+      "point": "s2-6",
+      "done": "The form record lists no options, but the web-developer hand-off names both products for the field and says a product's own button opens the form with that product chosen."
+    },
+    {
+      "point": "s2-7",
+      "done": "About and Contact now have linked claim rows (c16–c24) and no row cites a product section of the brief, but none names ib-brochure, Amendment 12 or the two Marketing screens."
+    },
+    {
+      "point": "s2-8",
+      "done": "Not changed to the proposed wording: the Arabic line reads «MubinFlow من صنع QuotesDone Technologies…», the document records no source.js origin for it and gives no reason."
+    },
+    {
+      "point": "s2-9",
+      "done": "Not changed: both legal page titles still end “| QuotesDone Technologies” without the proposed wording, and no reason is given; the Arabic page is called «إشعار الخصوصية»."
+    },
+    {
+      "point": "s2-10",
+      "done": "Not changed: the Arabic Privacy heading is still «حقوقك» and legalChanges has no edit for it; the document gives no reason."
+    },
+    {
+      "point": "s2-11",
+      "done": "home.about now says who we are and what we build in both languages, but it still makes the separate-modules point, so Home makes that point twice."
+    },
+    {
+      "point": "s2-12",
+      "done": "The body and FAQ now use «المهل المحددة لكل خدمة», WhatsApp, «التأمين الطبي الجماعي» and «كشف بأعضاء المجموعة», and Broker FAQ 1 opens «يُعد MubinFlow - Insurance Brokers»."
+    },
+    {
+      "point": "s2-13",
+      "done": "About now says «تُباع معظم برمجيات الأعمال في صورة وحدات منفصلة», and the Home closing says «استعينوا بأنظمتنا في إدارة أعمالكم»."
+    },
+    {
+      "point": "s2-14",
+      "done": "The five written pages carry glosses that follow their Arabic, including the quoted button words, and the brief records the Arabic gate as passed with its record numbers."
+    },
+    {
+      "point": "s2-15",
+      "done": "Not changed in the site words: the contact-details and Terms-services questions sit as separate open items, not one message, because they need the client's answer."
+    }
+  ]
+}

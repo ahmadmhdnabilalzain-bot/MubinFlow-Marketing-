@@ -93,8 +93,9 @@ Expected answer: Ten usability heuristics [S91]; each issue rated 0 to 4
 ### Q13
 What can the agent not do in a usability test, and what must it say?
 
-Expected answer: Recruit, run or watch sessions; it says 'heuristic review
-only' when no people were tested. File: `usability-check.md`
+Expected answer: Recruit or watch real people. It runs blind model visitors,
+says models ran it, never that people tested it, and writes 'heuristic review
+only' when no run was made. File: `usability-check.md`
 
 ### Q14
 What is the order of evidence before a layout is redrawn for conversion?
@@ -242,7 +243,8 @@ plan [judgment]. File: `scope-and-estimate-design.md`
 What multipliers does the pack add for Arabic and for a regulated sector?
 
 Expected answer: Plus 30 to 50 per cent on layout for a designed Arabic
-version plus a reader's review; the sector adds compliance review and waiting
+version plus the automated Arabic meaning check; the sector adds compliance
+review and waiting
 of 1 to 3 working days [judgment]. File: `scope-and-estimate-design.md`
 
 ### Q36

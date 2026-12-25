@@ -16,15 +16,17 @@ numbers you can design to.
 - A business name must be present: image, copy line, business name
   are the three elements [S17].
 
-Rule for the pack: seven words or fewer, counting the brand name only
-when it is set as words [judgment]. Over seven needs a reason in the
-hand-off (a dwell location, a list that is the idea).
+Rule for the pack: a headline of seven words at most, counting the
+brand name only when it is set as words [judgment]. A dwell place may
+carry short supporting copy below the headline, not a longer headline.
 
 ## The brevity test (run on every layout)
 
-Print the design on A4. Hold it up for 5 seconds, at 6 feet (about
-1.8 m), to someone who has not seen it. Cover it and ask what they
-recall [S17]. Pass: they name the offer and the brand. If only the
+The source's test: show an A4 print for 5 seconds at 6 feet (about
+1.8 m), cover it and ask what was recalled [S17]. We recruit no one:
+render the layout at about the size it is seen, give only that picture
+to a fresh automated reader, and ask what it says and for whom
+[judgment]. Pass: it names the offer and the brand. If only the
 brand is recalled, the design is not finished; if the recalled part
 does not relate to the advertiser, rethink [S17].
 
@@ -39,8 +41,14 @@ Two published vendor tables, in feet and inches; convert to metres.
 
 In metres: 100 to 200 feet is 30 to 61 m, needing 10 to 20 cm letters;
 500 to 600 feet is 152 to 183 m, needing 51 to 61 cm [S17][judgment:
-conversion]. These are minimums for Latin capitals in a bold sans; for
-Arabic, add a margin ([Bilingual lockups](bilingual-lockups.md)).
+conversion]. These are minimums for Latin capitals in a bold sans.
+
+Working floor [judgment, on published tables]; the media owner's or sign
+maker's own table wins:
+- roadside billboard: about 3 mm of cap height per metre of distance;
+- shop, site and vehicle sign: 25 mm per 3 m (about 8 mm per metre);
+- Arabic: about 20 per cent more than the Latin figure
+  ([Bilingual lockups](bilingual-lockups.md)).
 
 ## Read time from speed (arithmetic, judgment)
 
@@ -87,8 +95,8 @@ and that the font size suits traffic speed; it sets no letter-height table.
 ## Choosing
 
 - Roadside, driver reads: count bits; six or fewer per language.
-- Walking and dwell places: the brevity test with nine words as the top
-  figure, then confirm with the owner.
+- Walking and dwell places: headline still seven words at most; run the
+  brevity test on the whole frame, then confirm with the owner.
 - Digital with a 10-second hold: design for the first 2 seconds; the bit
   count still applies in Dubai.
 - If the idea needs 8 bits: it is two boards, not one; split it.

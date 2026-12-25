@@ -41,14 +41,13 @@ These are judgment numbers for a UAE mobile audience on shared
 or capped data; confirm with the web developer's performance
 budget [judgment].
 
-- Lottie JSON for a hero or loader: 100 KB or less after
-  minify; an icon or button animation 30 KB or less; above
-  250 KB, move it to video or a sprite sheet and keep the
-  poster as the first paint.
+- Lottie JSON for a hero or loader: aim 100 KB after minify; an icon or button
+  animation, aim 30 KB; far above that (about 250 KB), try video or a sprite
+  sheet and keep the poster as the first paint.
 - dotLottie (zipped container) usually saves a large share of
   the JSON size; measure both and ship the smaller [unverified].
 - Layers: keep under about 50 shapes visible at once, no raster
-  images inside the file unless they are under 20 KB, no
+  images inside the file unless they are small (aim 20 KB), no
   expressions the target player does not run, no merge-path
   chains. Count frames at 60 fps only when the design needs it;
   30 fps halves the keyframes [judgment].

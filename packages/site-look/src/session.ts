@@ -3,6 +3,7 @@
 import {
   MARKETING_SITE_LIMITS, type MarketingSiteView,
 } from "@payroll/contract";
+import { DESK, PHONE } from "../../contract/src/site-widths.mjs";
 import type { MarketingFiles } from "@payroll/marketing/marketing";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { findChromium } from "./chromium";
@@ -38,8 +39,8 @@ export const lock = (door: string) => ["--no-sandbox", "--hide-scrollbars",
   "--webrtc-ip-handling-policy=disable_non_proxied_udp"];
 
 export const VIEWS = {
-  desktop: { viewport: { width: 1366, height: 850 }, mobile: false },
-  mobile: { viewport: { width: 390, height: 844 }, mobile: true },
+  desktop: { viewport: { width: DESK, height: 850 }, mobile: false },
+  mobile: { viewport: { width: PHONE, height: 844 }, mobile: true },
 } as const;
 
 export class Refused extends Error {}

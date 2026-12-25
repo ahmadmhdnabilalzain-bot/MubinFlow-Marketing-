@@ -60,9 +60,9 @@ windows and uploads: performance-lead `conversion-setup-by-platform`.
 ## D. Consent and privacy
 
 - [ ] A consent banner exists and tags respect it: in a test session
-  with consent denied, no ad tag sets a cookie before consent (basic
-  mode) or only sends cookieless pings (advanced mode). Evidence:
-  network and cookie view.
+  with consent denied, no tag loads before a yes (basic mode, the
+  default). Advanced mode (cookieless pings) only once the client's
+  lawyer has accepted it in writing. Evidence: network and cookie view.
 - [ ] Consent defaults are set before tags load. Evidence: the tag
   order in the container.
 - [ ] The privacy notice names the tools and the purposes in the

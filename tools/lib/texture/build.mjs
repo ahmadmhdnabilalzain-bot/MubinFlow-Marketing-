@@ -1,5 +1,6 @@
 // Build one material: maps at each size, seam scores, zips, and the
 // preview picture and 12 second loop. Writes files, returns a row.
+import { CLASSES } from '../frame-rate.mjs';
 import { rgbTo709 } from '../rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,7 @@ import { LICENCE, readme } from './pack.mjs';
 import { buildTex, renderFrame } from './render.mjs';
 
 export const SIZES = [1024, 2048];
-export const LOOP = { seconds: 12, fps: 15, S: 256 };
+export const LOOP = { seconds: 12, fps: CLASSES.animation.deliver, S: 256 };
 export const COVER_S = 512;
 const COVER_PHASE = 0.04;
 

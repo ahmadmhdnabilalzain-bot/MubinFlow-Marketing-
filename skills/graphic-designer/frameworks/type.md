@@ -15,7 +15,7 @@ framework for any Arabic or mixed-script setting.
    UAE government design system uses 1.333 from a 16 px base [S29].
 2. Sizes on a 1080 px canvas: headline 72 to 120; sub-headline 48 to
    64; body 36 to 44; caption at least 28; legal at least 24. On web:
-   body 16 to 18 px, line length 45 to 75 characters.
+   body 16 to 18 px, line length 60 to 75 characters.
 3. Weights: two weights per family on a post (regular and bold),
    three at most; a UAE government system recommends at most three
    weights too [S29].

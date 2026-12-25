@@ -39,10 +39,11 @@ an area means connecting again [S2].
 - Consequence 1: no first comment. A link the client wants under a
   post goes in the caption or the link field. Write that in the
   month grid, not as a surprise [S2].
-- Consequence 2: no analytics, so no own-hours method after four
-  weeks. Ask for `scopes=posting,analytics` when the client has
-  said yes to the monthly check; analytics is read-only data and
-  does not widen posting [judgment].
+- Consequence 2: no analytics, so no own-hours method (from 40
+  posts) and no before-and-after in the period report. So ask for
+  `scopes=posting,analytics` at the first connect and drop to
+  posting alone only if the client refuses; analytics is read-only
+  data and does not widen posting [judgment].
 - Consequence 3: no comment or message replies on this service, ever.
   They belong to the ads management service (LEDGER 4uo), whose link
   adds `comments` and `messaging`.

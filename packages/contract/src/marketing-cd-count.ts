@@ -5,6 +5,7 @@
 // counts and may not change them.
 
 import rubric from "../../../org/cd-rubric.json";
+import stock from "../../../org/stock-words.json";
 
 /** A headline of this many words or more fails the piece. */
 export const MARKETING_CD_HEADLINE_FAIL: number = rubric.headlineFail;
@@ -22,18 +23,6 @@ export const marketingCdNorm = (s: string): string => s.normalize("NFKC")
   .toLowerCase().replace(MARKS, "").replace(/[أإآٱ]/g, "ا")
   .replace(/ى/g, "ي").replace(/[-\u2010-\u2015]/g, " ");
 
-const BUZZ_EN = ["innovative", "innovatively", "innovation", "seamless",
-  "seamlessly", "empower", "empowers", "empowered", "empowering",
-  "empowerment", "cutting edge", "leverage", "leverages", "leveraged",
-  "leveraging", "synergy", "synergies", "revolutionary", "game changing",
-  "game changer", "next generation", "world class", "state of the art",
-  "best in class", "holistic", "turnkey"];
-const BUZZ_AR = ["مبتكر", "مبتكرة", "مبتكرين", "ابتكاري", "ابتكارية",
-  "ابتكار", "ابتكارات", "سلس", "سلسة", "سلاسة", "تمكين", "تمكينية",
-  "متطور", "متطورة", "رائد في", "رائدة في", "احدث التقنيات",
-  "احدث التكنولوجيا", "تسخير", "الاستفادة القصوى", "تآزر", "تضافر",
-  "سينرجي", "ثوري", "ثورية", "عالمي المستوى", "شامل ومتكامل"];
-
 const PASSIVE_EN = ["learn more", "submit", "click here", "read more",
   "find out more", "see more", "view more", "more info", "more "
   + "information", "tap here", "here", "go", "send", "details"];
@@ -46,7 +35,7 @@ const PREFIX = "(?:[وبلكف]?(?:ال)?)";
 const bound = (words: string[]) => new RegExp(`(?<![\\p{L}])${PREFIX}(?:`
   + `${words.map((w) => esc(marketingCdNorm(w))).join("|")})`
   + "(?![\\p{L}])", "gu");
-const BUZZ = bound([...BUZZ_EN, ...BUZZ_AR]);
+const BUZZ = bound([...stock.en, ...stock.ar]);
 
 /** The buzzwords in a text, as written, in order. */
 export function marketingCdBuzzwords(text: string): string[] {
@@ -95,9 +84,9 @@ export type MarketingCdView = { viewport: { w: number; h: number };
 export type MarketingCdFocal = { count: number; headline: number;
   pictures: number; action: number };
 
-/** The focal points above the fold of a capture's view: the headline
- * (one), each picture filling a tenth of the screen or more, and the
- * action (one, however many buttons). */
+/** The focal points above the fold of a capture's view: the headline,
+ * the action and the first picture filling a tenth of the screen or more
+ * are one composition; each further such picture is one more. */
 export function marketingCdFocal(view: MarketingCdView): MarketingCdFocal {
   const { w, h } = view.viewport;
   const above = view.sections.filter((s) => s.box.y < h);
@@ -108,6 +97,7 @@ export function marketingCdFocal(view: MarketingCdView): MarketingCdFocal {
     shown(i.box) >= MARKETING_CD_FOCAL_SHARE * w * h).length;
   const headline = above.some((s) => s.heading.trim() !== "") ? 1 : 0;
   const action = above.some((s) => s.buttons.length > 0) ? 1 : 0;
-  return { count: headline + pictures + action, headline, pictures,
-    action };
+  const composition = headline + pictures + action > 0 ? 1 : 0;
+  const count = composition + Math.max(0, pictures - 1);
+  return { count, headline, pictures, action };
 }

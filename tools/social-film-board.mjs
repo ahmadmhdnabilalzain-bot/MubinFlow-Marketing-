@@ -105,7 +105,7 @@ async function rewrite(still, why) {
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const { loopConfig, loopModels } = await import(
     './lib/gen-loop-config.mjs');
-  return (await metered('rescene', 'media-generation', () => claudeAsk({
+  return (await metered('rescene', 'generation-specialist', () => claudeAsk({
     step: 'adjust',
     model: loopModels(loopConfig()).draft, system: '', files: [],
     task: `This first frame was refused: ${why}. Write it again without `

@@ -15,6 +15,7 @@ export const MARKETING_MAKE_WEB_ARTIFACTS = ["landing-page-build"] as const;
  * who accepts what was made. */
 export const MARKETING_MAKE_CALLERS = {
   make: ["generation-specialist", "web-developer"],
+  film: ["generation-specialist"],
   judge: ["quality-reviewer"],
 } as const;
 
@@ -59,6 +60,15 @@ function checkMake(v: Make, ctx: Ctx) {
   }
 }
 
+/** Filing a flow's film names only the asset: all else is journalled. */
+function checkFilm(v: Make, ctx: Ctx) {
+  if (v.key === undefined) fail(ctx, "key", "a filing has a key");
+  for (const k of ["attempt", "verdict", "note", "cause", "promptData",
+    "references", "redo"] as const) {
+    if (v[k] !== undefined) fail(ctx, k, "a filing carries none");
+  }
+}
+
 function checkJudge(v: Make, ctx: Ctx) {
   if (v.key !== undefined) fail(ctx, "key", "only a making has a key");
   for (const k of ["promptData", "references", "redo"] as const) {
@@ -75,7 +85,7 @@ function checkJudge(v: Make, ctx: Ctx) {
  * it and keeps the attempt; or records the reviewer's verdict on one. */
 export const MarketingMediaMakeInput = z.strictObject({
   client: text(1, 120),
-  act: z.enum(["make", "judge"]),
+  act: z.enum(["make", "film", "judge"]),
   piece: MarketingPieceKey,
   plan: MarketingRef,
   asset: MarketingStepId,
@@ -97,7 +107,9 @@ export const MarketingMediaMakeInput = z.strictObject({
   /** What a refusal of a paid attempt is put down to (waste log). */
   cause: MarketingWasteCause.optional(),
 }).superRefine((v, ctx) => {
-  if (v.act === "make") checkMake(v, ctx); else checkJudge(v, ctx);
+  if (v.act === "make") checkMake(v, ctx);
+  else if (v.act === "film") checkFilm(v, ctx);
+  else checkJudge(v, ctx);
 });
 export type MarketingMediaMakeInput =
   z.infer<typeof MarketingMediaMakeInput>;

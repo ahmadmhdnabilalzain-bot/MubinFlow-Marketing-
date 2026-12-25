@@ -18,7 +18,7 @@ const AR = 'نخبز لكم كل صباح.';
 const reel = (day, film) => ({ kind: 'reel', platform: 'instagram', day,
   picture: 'Loaves on marble in morning light',
   caption: { en: 'Bread, ready by 3 pm.', ar: AR }, film });
-const brief = async () => ({ business: 'K',
+const brief = async () => ({ languages: ['en'], business: 'K',
   offer: 'from 7 am to 3 pm', sector: 'bakery',
   goals: 'orders', tone: 'warm' });
 
@@ -31,7 +31,7 @@ function rig(name, writes, fix) {
       return { ok: true }; },
     revise: async (_b, p) => p };
   const pictures = async (o) => { log.picture.push(o.ratio);
-    return { bytes: standInPng(), standIn: true }; };
+    return { bytes: standInPng(65), standIn: true }; };
   const seams = socialSeams({ arabicGate: standInArabic,
   agents, pictures, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
@@ -83,7 +83,7 @@ const AT = '2026-12-21T08:00:00Z';
     revise: async (_b, p) => p };
   const s = socialSeams({ arabicGate: standInArabic,
   agents, pictures: async () => ({
-    bytes: standInPng(), standIn: true }), base, platform: 'instagram',
+    bytes: standInPng(65), standIn: true }), base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-fail',
   briefOf: brief, catalogue: 'CAT', ...bad });
   const set = await s.makeSet('c1', 'o-fail', 1, AT);
@@ -120,7 +120,7 @@ const AT = '2026-12-21T08:00:00Z';
     '2026-12-25', { ...SPOKEN, retry: true })], repair: async (_b, p) => p,
   seat: async (_b, _p, _w, film) => { r.log.seat.push(film);
     return { ok: true }; }, revise: async (_b, p) => p },
-  pictures: async () => ({ bytes: standInPng(), standIn: true }), base,
+  pictures: async () => ({ bytes: standInPng(65), standIn: true }), base,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
   job: 'INT-social-retry', briefOf: brief, catalogue: 'CAT',
   describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
@@ -150,7 +150,7 @@ const AT = '2026-12-21T08:00:00Z';
     repair: async (_b, p) => p, seat: async (_b, _p, _w, film) => {
       r.log.seat.push(film); return { ok: true }; },
     revise: async (_b, p) => p }, pictures: async () => ({ bytes:
-    standInPng(), standIn: true }), base, platform: 'instagram',
+    standInPng(65), standIn: true }), base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-finish', briefOf:
     brief, catalogue: 'CAT', describe: async () => ({ text: 'WRITTEN '
     + 'DESCRIPTION' }), genPorts: async () => doors });
@@ -171,7 +171,7 @@ const AT = '2026-12-21T08:00:00Z';
   agents: { write: async () => [reel(
     '2026-12-25', SPOKEN)], repair: async (_b, p) => p, seat: async () => ({
     ok: true }), revise: async (_b, p) => p }, pictures: async () => ({
-    bytes: standInPng(), standIn: true }), base, platform: 'instagram',
+    bytes: standInPng(65), standIn: true }), base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-record', briefOf:
     brief, catalogue: 'CAT', describe: async () => ({ text: 'D' }),
   genPorts: async () => doors });
@@ -180,10 +180,15 @@ const AT = '2026-12-21T08:00:00Z';
   const sen = await seams.senior('c1', 'o-record', p);
   const z = await seams.deliver('c1', 'o-record', [sen.piece]);
   out.record = { ok: set.ok, message: set.message, files: p?.files,
-    records: p?.film?.records, delivered: z.ok, inZip: z.ok
-      && Buffer.from((await import(new URL('../../apps/web/src/server/'
-        + 'zip-store.ts', import.meta.url).href)).readZip('c1', z.ref))
-        .includes('p1-s1.record.json') };
+    records: p?.film?.records, delivered: z.ok, inZip: await inZip(z) };
+}
+// what the client's zip holds of the piece: the film, no made record
+async function inZip(z) {
+  const { readZip } = await import(new URL(
+    '../../apps/web/src/server/zip-store.ts', import.meta.url).href);
+  const bytes = z.ok && Buffer.from(readZip('c1', z.ref));
+  return { film: !!bytes && bytes.includes('p1.mp4'),
+    records: !!bytes && bytes.includes('record.json') };
 }
 { // 9. f-grammar: the order's shots carry a completed camera, the
   // word lists are the media-gen ones, the real lint reads the scene
@@ -198,7 +203,7 @@ const AT = '2026-12-21T08:00:00Z';
   agents: { write: async () => [reel('2026-12-25',
     SPOKEN)], repair: async (_b, p) => p, seat: async () => ({ ok: true }),
   revise: async (_b, p) => p }, pictures: async () => ({
-    bytes: standInPng(), standIn: true }), base, platform: 'instagram',
+    bytes: standInPng(65), standIn: true }), base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-look',
   briefOf: brief, catalogue: 'CAT', describe: async () => ({
     text: 'WRITTEN DESCRIPTION' }), genPorts: async () => ({
@@ -227,8 +232,8 @@ const AT = '2026-12-21T08:00:00Z';
   const bible = await src('storyboard-bible.ts');
   const lim = await src('prompt-limits.ts');
   const film = { ...SPOKEN, place: 'the counter and its marble top',
-    guest: { look: 'A man in his forties in a plain kandura',
-      bible: { wardrobe: 'white kandura' } },
+    guest: { look: 'A man in his forties in a plain shirt',
+      bible: { wardrobe: 'white shirt' } },
     shots: [{ ...SPOKEN.shots[0] }, { scene: 'The guest at the counter, '
       + 'locked-off, window light', seconds: 3, with: ['place', 'guest'] },
     { scene: 'A tray in window light, locked-off', seconds: 3,
@@ -238,7 +243,7 @@ const AT = '2026-12-21T08:00:00Z';
   const calls = r.log.calls.filter((c) => c.name === 'shot')
     .map((c) => c.arg);
   const CK = { check: { notes: [], sections: [] } };
-  const png = (n) => Buffer.concat([standInPng(), Buffer.from([n])]);
+  const png = (n) => Buffer.concat([standInPng(65), Buffer.from([n])]);
   const plan = (a) => { const o = planShotOp(mg, CK.check, a);
     return o.ok === false ? { refused: o.message } : { endpoint: o.endpoint,
       fields: Object.keys(o.body).sort(), uploads: o.uploads.map((u) =>
@@ -277,7 +282,7 @@ const AT = '2026-12-21T08:00:00Z';
   agents: { write: async () => [reel(
     '2026-12-25', film)], repair: async (_b, p) => p, seat: async () => ({
     ok: true }), revise: async (_b, p) => p }, pictures: async () => ({
-    bytes: standInPng(), standIn: true }), base, platform: 'instagram',
+    bytes: standInPng(65), standIn: true }), base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-ext', briefOf: brief,
   catalogue: 'CAT', describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
   genPorts: async () => ({ ...fakePorts(calls), seconds: secs }) });
@@ -290,7 +295,7 @@ const AT = '2026-12-21T08:00:00Z';
   sourceSeconds: 4 });
   const bad = planShotOp(mg, { notes: [], sections: [] }, { fn:
     'extend-video', prompt: 'p', seconds: 3, source: mp4,
-  sourceSeconds: 4, start: standInPng() });
+  sourceSeconds: 4, start: standInPng(65) });
   const mode = rules.RULES_TABLE.find((m) => m.id === 'happy_wan').modes
     .video_extend;
   out.ext = { ok: set.ok, shots: f?.shots?.map((x) => [x.fn, x.start,

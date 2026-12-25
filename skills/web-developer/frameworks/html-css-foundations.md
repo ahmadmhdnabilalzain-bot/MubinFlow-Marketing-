@@ -101,7 +101,7 @@ page builders and failure modes last.
 
 ```css
 :root { --step: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); }
-body { font: var(--step)/1.6 system-ui, sans-serif; margin: 0; }
+body { font: var(--step)/1.6 Inter, system-ui; margin: 0; }
 .cta { display: inline-block; min-block-size: 3rem;
   padding-inline: 1.5rem; margin-inline-end: 0.75rem; }
 .hero { padding-block: 2rem; text-align: start; }

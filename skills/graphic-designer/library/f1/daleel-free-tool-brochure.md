@@ -35,7 +35,7 @@ route](free-tool-route.md).
   contract is a reference piece read at a kitchen table; moderate
   density, a price table on page 12 with decimal-aligned dirham figures;
   three emphasis levels.
-- Icons: twelve service icons, 24 px grid, 2 px stroke, one cap and
+- Icons: twelve service icons, 24 px grid, 1.25 px stroke, one cap and
   corner, drawn in Inkscape; the ten-hard-first rule starts with
   settings, water drop, bolt, snowflake and calendar. Exported as plain
   SVG, `--export-plain-svg`, and PDF with text outlined.
@@ -58,9 +58,9 @@ route](free-tool-route.md).
 
 ## Open items
 
-- The printer returns a proof and a preflight result; a person
+- The printer returns a proof and a preflight result; the client
   approves the final file.
-- The annual price is checked by the owner before print.
+- The client confirms the annual price before print.
 - Paid route: if Scribus fails the Arabic shaping test, the layout
   moves to a paid tool, which needs the owner.
 

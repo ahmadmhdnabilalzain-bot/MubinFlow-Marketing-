@@ -1,5 +1,8 @@
 # G03. Original music bed cut on the beat
 
+Note (2026-12-24): dated study. No generated music goes into a client piece
+until the plan that covers agency use is in place.
+
 Dated 2026-12-10. Free reads only; nothing was generated.
 
 ## Route

@@ -19,9 +19,9 @@ advice; the agency's counsel and broker confirm duties and cover.
    lose at most 24 hours and are back in 8; ad-account access is
    back in 4 [judgment]. Operations proves these in a drill; see
    the restore and recovery drill in the operations library.
-3. The spend: security and continuity at 1 to 3% of revenue for a
-   small agency, raised after an incident or when handling
-   sensitive client data [judgment].
+3. The spend (a new paid service needs the owner): security and continuity
+   at 1 to 3% of revenue for a small agency, raised after an incident or
+   when handling sensitive client data [judgment].
 4. Sign-off: a yearly continuity review and a note in the monthly
    review; any failed drill is a risk-register item.
 
@@ -56,12 +56,12 @@ must be told. [unverified] Use the
   and statutory medical cover; directors' cover; property and
   equipment. Which are legally required varies by emirate and
   licence; the broker and the licence authority confirm. [unverified]
-- Starting point: professional indemnity and cyber are the two the
-  agency needs first. Set the sum insured at the largest client fee in
-  a year times 2, or the contract's liability cap, whichever is
-  higher [judgment]. Match client contract caps (see
-  [contract terms](../../uae.md)) to cover, so the agency never
-  agrees a cap above its cover.
+- Starting point: professional indemnity and cyber are the two the agency
+  needs first. Set the sum insured at the largest client fee in a year times
+  2, or the contract's liability cap, whichever is higher [judgment]. Match
+  client contract caps (see
+  [liability](../../frameworks/liability-and-insurance.md)) to cover, so the
+  agency never agrees a cap above its cover.
 - Read: exclusions (AI-generated content, prior acts, war and
   terrorism), retroactive date, claims-made basis, excess, who
   controls the defence, territory.

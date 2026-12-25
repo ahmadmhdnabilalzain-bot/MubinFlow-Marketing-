@@ -7,6 +7,10 @@ pages do not state is "not found". The full list of options inside
 `options` and `dubParams.targetLang` sits behind collapsed parts of the
 reference page and was not read; the rows below say so.
 
+Record only. We run no lip-sync tool on a finished clip: speech is made in
+the shot by Muse Video 2 or Happy Wan with a recorded voice, or stays off
+screen.
+
 ## What it does
 
 - Takes a video (or, on sync-3 only, one still face) plus audio or
@@ -31,8 +35,7 @@ reference page and was not read; the rows below say so.
   languages; USD 0.107 to 0.133 a second.
 - lipsync-1.9.0-beta: USD 0.02 to 0.025 a second.
 - The range in each price is the plan: the lower figure is the larger
-  plan. Our `lipsync-models.ts` holds USD 0.12 for sync-3, the middle
-  of the range; keep it as an estimate and check the estimate call.
+  plan.
 
 ## Request, `POST https://api.sync.so/v2/generate`
 
@@ -40,7 +43,6 @@ reference page and was not read; the rows below say so.
   of letters, digits and `. _ ~ -`): a retry with the same key and
   payload returns the first job; kept 7 days; a retry after FAILED or
   REJECTED starts a new job. This is the safe-retry tool.
-  REJECTED starts a new job.
 - `input` (required, at most 102): one video or image plus one audio
   or text input; each by `url` or `assetId`. Image is sync-3 only (JPEG,
   PNG, WebP). Text input means built-in speech (a voice and `script`).
@@ -115,8 +117,8 @@ reference page and was not read; the rows below say so.
 - Refuse before the call when: the input has no moving mouth for
   lipsync-2 or -pro; more than one face with no speaker choice; more
   than the plan's length; the language is outside the dub list.
-- Arabic: sync-3 lists 95 or more languages and our file holds Arabic
-  as listed, but no page read shows an Arabic sample. Treat Gulf
+- Arabic: sync-3 lists 95 or more languages, but no page read shows an
+  Arabic sample. Treat Gulf
   speech as untested and judge mouth, teeth and timing on a real clip.
 
 ## Billing detail (SY1)
@@ -137,7 +139,7 @@ and `developer-guides/sync-mode`. No sign-up, no paid call.
   unchanged video as output) until 17 December 2026; from that date
   they end as `NO_OP`. Whether such a COMPLETED-but-unchanged job is
   billed before that date: not stated. Read `Get Generation Costs` on
-  it (ask support@sync.so to switch earlier).
+  it (ask [email] to switch earlier).
   Retry with the same `Idempotency-Key` returns the same NO_OP job;
   fix the input and send a new key.
 - FAILED: not charged. A job that came out wrong is credited back to

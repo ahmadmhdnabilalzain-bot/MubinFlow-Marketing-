@@ -20,8 +20,8 @@ shared people is optimistic in the same way each time [judgment].
 ## The method
 
 1. Fix capacity per person per week: working days in the week, minus
-   holidays and leave, times a focus factor. Start at 0.8 for people
-   with meetings and messages; 1.0 for an agent that only takes
+   holidays and leave, times a focus factor. Start at 0.8 for a
+   client's or supplier's person; 1.0 for an agent that only takes
    queued tasks [judgment].
 2. Put every task on the week or day it would start if unlimited,
    with its effort in days.
@@ -29,8 +29,8 @@ shared people is optimistic in the same way each time [judgment].
 4. Move work in this order, stopping when no week is over:
    a. delay a task that has float, by no more than its float;
    b. split a task that can be split into two parts with a gap;
-   c. swap the person (an agent for a human, another designer);
-   d. add capacity (a second agent run, a freelancer; money);
+   c. swap the agent or reorder its queue;
+   d. add capacity (a second agent run; new paid help needs the owner);
    e. move the date, and tell the client why (last resort).
 5. Recompute the critical path. Levelling can create a new one.
 6. Write the result back as dates on the plan, with the line

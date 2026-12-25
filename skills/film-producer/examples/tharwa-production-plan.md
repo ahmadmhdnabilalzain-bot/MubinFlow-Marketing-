@@ -92,23 +92,31 @@ Not applicable: nothing is filmed; no shoot is booked.
 - Gate 0: passed. One change is named: more discovery calls booked
   before the filing date; a motion piece beats a text post because the
   countdown shows urgency in two seconds.
+- History: first scored 8.0 and returned. The lines below are the score
+  after the changes they quote.
 - Lines:
-  - hook, 8. Evidence: frame one shows the number of days in large
-    numerals. Raise it: write a second hook for the Reel.
-  - story, 7. Evidence: the number falls from first to last frame; the
-    turn is the call to action at second 15. Raise it: mark the turn.
-  - message, 8. Evidence: one message and one call, book a call before
-    the date. Raise it: none.
-  - brand, 8. Evidence: the typeface and the palette of the guidelines
-    appear in every frame. Raise it: none.
-  - platform, 8. Evidence: three files from one motion sheet, each
-    layout built for its shape; silent. Raise it: none.
-  - cost, 9. Evidence: no paid call; the only cost is the editor's
-    time. Raise it: none.
-  - risk, 8. Evidence: the date is data confirmed by the client before
-    render; no outcome is promised. Raise it: name who re-checks the
-    date on the day.
-- Average: 8.0
+  - hook, 9. Evidence: three hooks: A the days left in large numerals
+    (chosen: read in one glance), B "Is your VAT return ready?", C the
+    filing date on a calendar. B is tested on D3 by 3-second hold.
+  - story, 9. Evidence: D1 and D2: second 0 the days left; 5 the date; 10
+    what is at stake, filing on time; 15 the turn, "Book a call"; 20 hold.
+    D3 turns at second 5. First frame: a count; pay-off: the booked day.
+  - message, 9. Evidence: "Book a call before the filing date" is the
+    pay-off line in both languages; no other claim on screen or caption.
+  - brand, 9. Evidence: Tharwa's typeface, palette and name from frame 1
+    of all three files, from `brand-guidelines` v1; the date is the one
+    Hessa confirms in writing.
+  - platform, 9. Evidence: D1 square English master, D2 square Arabic
+    mirrored for Arabic readers, D3 9:16 loop with its own layout; safe
+    zones checked; silent by design.
+  - cost, 9. Evidence: estimate 0, no paid call, so nothing to pay back;
+    return tracked as calls booked; a text post was the cheaper option
+    and was rejected at gate 0. The layout is reused next quarter.
+  - risk, 9. Evidence, with owner, signal, fallback and date: wrong date
+    (Hessa; not confirmed in writing by 04-08; no render, publish nothing);
+    Arabic layout error (`arabic-editor`; a note on proof; publish D1 and
+    D3 alone, 04-09). Minimum cut: D1.
+- Average: 9.0
 - Verdict: to sign-off
 
 ## Open items

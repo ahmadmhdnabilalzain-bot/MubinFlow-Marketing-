@@ -69,21 +69,21 @@ Not applicable: no test.
 
 ## Design specification
 
-- Canvas and grid: 1080 x 1350, margin 80, 6 columns of 160, gutters 20.
+- Canvas and grid: 1080 x 1350, margin 80, 6 columns of 135, gutters 22.
 - Type: Inter 600 eyebrow 28; headline Inter 700 72/80 white; figure
   Inter 700 240; explanation Inter 400 40/56; source line 26 px. Arabic
   Noto Kufi Arabic, figure "24 من 40" kept as one unit.
 - Colour: navy #0B2545, amber #E8A33D, white, bar remainder #5B7DB1.
   Amber on navy = 7.1:1; white on navy = 15.4:1; #5B7DB1 on navy =
   3.7:1, above the 3:1 needed for a graphic [S1].
-- Imagery: none; a bar 960 x 56 at y = 760, filled 576 px amber (60%)
+- Imagery: none; a bar 920 x 56 at y = 760, filled 552 px amber (60%)
   starting at zero; the bar fills from the right in Arabic.
 - Spacing and motion: eyebrow y = 80, headline y = 150, figure y = 420,
   explanation under the bar, source line y = 1240; no motion. Template
   fields: eyebrow 24 characters, headline 60 over 2 lines, figure 9,
   bar value 0 to 100, labels 24 each, explanation 90, source 80.
-- Arabic: headline "3 من كل 5 عملاء جدد لم يسجلوا بعد" (3 of every 5
-  new clients had not registered yet); Western digits; source line
+- Arabic: headline "3 من 5 عملاء جدد لم يسجلوا" (3 of 5 new
+  clients had not registered); Western digits; source line
   "المصدر: ملاحظات استقبال ثروة، يناير إلى نوفمبر 2026، العدد 40".
 
 ## Rights
@@ -108,8 +108,8 @@ Not applicable: no test.
 - Pre-handoff checklist: passed; the template was tested with the
   longest Arabic strings.
 - Claims cleared: claims log v1 of the `copy-deliverable` covers the
-  figure and its source line; the tax-rule statement in the caption is
-  dated and checked by Hessa, managing partner.
+  figure and its source line; the tax-rule statement in the caption is to
+  be dated and confirmed by Hessa, managing partner (open below).
 - Spec pages read: `platform-specs` organic LinkedIn file, 2026-12-06;
   no page read live.
 

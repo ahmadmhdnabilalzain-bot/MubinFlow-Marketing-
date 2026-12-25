@@ -13,8 +13,8 @@ library/g12/restore-and-recovery-drill.md.
 ### QG2 [core]
 Q: What does restic's README warn about the repository password?
 Key: Losing the password means the data is irrecoverably lost; keep it in the
-vault and with a second person. File: library/g12/restore-and-recovery-
-drill.md.
+vault and in a second, separate secret store. File:
+library/g12/restore-and-recovery- drill.md.
 
 ### QG3 [core]
 Q: Which restic command reads every stored block, and how often is it run?
@@ -137,7 +137,8 @@ production failure becomes a case. File: library/g12/prompt-and-eval-ops.md.
 Q: A model grader agrees with people on 70 per cent of 20 calibration cases.
 Use it?
 Key: No: below 80 per cent agreement do not trust it; use exact or rule checks
-and keep person review. File: library/g12/prompt-and-eval-ops.md.
+instead; no person review is added to a client step. File:
+library/g12/prompt-and-eval-ops.md.
 
 ### QG24 [expert]
 Q: What is the gate for a new prompt version?
@@ -168,20 +169,11 @@ Q: What licence does Langfuse use?
 Key: MIT except its ee folders; self-host by Docker Compose or Helm. File:
 library/g12/ai-run-observability.md.
 
-### QG29 [core]
-Q: By what day must Wage Protection System salaries be due and what share on
-time?
-Key: Previous month's salaries are due on the first day of each Gregorian
-month and at least 85 per cent of wages due must be paid on time. File:
-library/g12/uae-hr-admin.md.
-
 ### QG30 [selection]
-Q: A freelancer works only for the agency on its schedule. Employee or
-freelancer?
-Key: Treat as an employee-like relationship: continuous work under direction
-suggests employment; freelancers fit bounded deliverables. Counsel confirms.
-Why not freelancer: status follows reality, not the contract. File:
-library/g12/uae-hr-admin.md.
+Q: A vendor offers to put one of its people on a client order. Accept?
+Key: No. A vendor supplies a tool or a service; no person works on an order
+and nobody is hired. Why not accept: agents do the order work. File:
+playbooks/vendors.md.
 
 ### QG31 [core]
 Q: Within how many working days is the month closed, and what is never done to
@@ -196,6 +188,7 @@ last month. File: library/g12/month-end-close.md.
 
 ### QG33 [expert]
 Q: How is a supplier's changed bank detail handled?
-Key: Only after a callback to a known number, approved by a second person; it
-is the usual fraud route. File: library/g12/procure-to-pay.md.
+Key: Only after the owner confirms it with the supplier on a known number
+and approves it; it is the usual fraud route. File:
+library/g12/procure-to-pay.md.
 

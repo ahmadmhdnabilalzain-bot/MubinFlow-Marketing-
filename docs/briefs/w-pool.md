@@ -31,7 +31,7 @@ guidelines and the same brief.
      too big to inline (skills/ is 62 MB), so it is a pool every agent
      can search and read, by any agent, for any task.
 2. Selection is by KIND OF WORK, not by role. A logo job gives the
-   logo designer, the creative director, the colourist, the copywriter
+   logo designer, the creative director, the film editor, the copywriter
    and the quality reviewer the SAME rules set and the SAME pool
    starting slice. Kinds: logo, card, business kit, website, app,
    social, campaign, video, picture, copy, SEO/GEO, report. Map each

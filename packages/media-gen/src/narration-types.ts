@@ -15,7 +15,7 @@ export const TAIL_SECONDS = 3;
 export const Line = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
-  pace: z.union([z.enum(["slow", "standard", "fast"]),
+  pace: z.union([z.enum(["slow", "standard"]),
     z.number().positive()]).default("standard"),
 }).strict();
 export type Line = z.infer<typeof Line>;

@@ -140,7 +140,7 @@ On the other points of the ten (LEDGER 4mi):
      marketed is the client's matter and we claim nothing.
   2. Strength, size and tasting notes visible before add to cart.
   3. A recipe or serve idea with ingredients and steps.
-  4. Hero picture under 400 KB per view; page under 10 MB.
+  4. Hero picture under 400 KB per view; no page ceiling (5bb).
   5. Add to cart reachable in two taps from the home page.
 - Never take: its bottle pictures, name, the compressed display
   face with the monospace pairing, the queendom wording.

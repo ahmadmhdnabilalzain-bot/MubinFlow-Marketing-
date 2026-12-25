@@ -19,13 +19,13 @@ const LIFT = real.reviewHold.lifts[0];
 
 test('the one named step opens, on the owner\'s quoted words', () => {
   assert.equal(real.reviewHold.held, true, 'the hold itself stands');
-  // 4yq: the owner allows every review of this one order, an entry each
+  // 4yq, 5bl: the owner allows every review of this order, an entry each
   const site = real.reviewHold.lifts.filter((e) => !e.pieces
     && !e.artifacts);
   for (const e of site) {
     assert.equal(e.order, 'mubinflow-ae-site');
     assert.equal(e.lifted_by, 'owner');
-    assert.ok(['4ym', '4yq'].includes(e.ledger), e.ledger);
+    assert.ok(['4ym', '4yq', '5bl'].includes(e.ledger), e.ledger);
     assert.deepEqual(liftFor(real, step({ ...e, kind: 'sign-off' })),
       { ledger: e.ledger, words: e.words });
   }
@@ -37,7 +37,7 @@ test('every other order, document, version, seat and step stays held',
   () => {
     for (const other of [{ jobNumber: 'INT-another-order' },
       { jobNumber: 'C-0001-J001' }, { artifact: 'website-concept' },
-      { version: 10 }, { version: 8 }, { agent: 'creative-director' },
+      { version: 15 }, { version: 8 }, { agent: 'creative-director' },
       { kind: 'start' }, { kind: 'submit' }]) {
       assert.equal(liftFor(real, step(other)), null, JSON.stringify(other));
     }
@@ -72,7 +72,7 @@ test('the loop holds the sign-off unless lifted, and records the lift',
     assert.equal(rec.ownerLift.words, LIFT.words);
     assert.equal(rec.docVersion, 9);
     assert.equal(at(step({ artifact: 'website-concept' })).held, true);
-    assert.equal(at(step({ version: 10 })).held, true);
+    assert.equal(at(step({ version: 15 })).held, true);
   });
 
 test('a caller that names no run folder or job stays held', () => {

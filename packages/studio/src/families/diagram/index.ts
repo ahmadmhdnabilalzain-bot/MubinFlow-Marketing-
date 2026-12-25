@@ -169,7 +169,7 @@ export const flowDiagram = defineComponent<Props>({
   },
   props: [
     p.texts('steps', `One label for each step, ${MIN_STEPS} or `
-      + `more, same language; \\n for a second line.`),
+      + `more, same language; \\n for a second line.`, { min: MIN_STEPS }),
     p.int('cols', 'Boxes in a row (1 for a column, 2 for a snake).',
       { def: 2, min: 1, max: 4 }),
     p.num('y', 'Vertical centre of the diagram in the safe zone, 0 to 1.',

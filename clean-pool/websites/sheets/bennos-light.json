@@ -1,0 +1,170 @@
+{
+ "site": "bennos-light",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 2,
+   "width": 998,
+   "stills": [
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 4
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 22
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 47
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 55
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 71
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 121
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 127
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 139.5
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 146
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 156
+    },
+    {
+     "video": "rec-20261223-210945-r19-030-desktop.mp4",
+     "t": 256
+    },
+    {
+     "video": "rec-20261223-210945-r19-030-desktop.mp4",
+     "t": 396
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 12.9
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 13.2
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 13.8
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 14.3
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 15
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 16
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 42.2
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 42.8
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 43.4
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 44.2
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 45
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 46.2
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 49
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 49.7
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 50.4
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 52.7
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 53.2
+    },
+    {
+     "video": "bennos-light-desktop.mp4",
+     "t": 54
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 3,
+   "width": 520,
+   "stills": [
+    {
+     "video": "rec-20261223-211713-r19-049-phone.mp4",
+     "t": 8
+    },
+    {
+     "video": "rec-20261223-211713-r19-049-phone.mp4",
+     "t": 28
+    },
+    {
+     "video": "rec-20261223-211713-r19-049-phone.mp4",
+     "t": 48
+    },
+    {
+     "video": "rec-20261223-211713-r19-049-phone.mp4",
+     "t": 58
+    },
+    {
+     "video": "rec-20261223-211713-r19-049-phone.mp4",
+     "t": 68
+    },
+    {
+     "video": "rec-20261223-211713-r19-049-phone.mp4",
+     "t": 86
+    }
+   ]
+  }
+ ]
+}

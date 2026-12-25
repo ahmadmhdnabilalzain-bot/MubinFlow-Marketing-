@@ -78,7 +78,7 @@ coffee; lip-syncs when speaking to the car.
 
 ## product
 
-Silver BMW iX3 electric SAV (Dubai plate S 88907), My BMW iPhone app, and
+Silver BMW iX3 electric SAV (Dubai plate [plate]), My BMW iPhone app, and
 in-car panoramic display/infotainment.
 
 ## set_location

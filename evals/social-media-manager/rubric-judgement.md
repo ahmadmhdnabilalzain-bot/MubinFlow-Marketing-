@@ -1,7 +1,7 @@
 # Rubric: social media manager, judgement (round 53)
 
 Scores: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when a fresh agent scores no 0 and a mean of at least 2.5.
+passes when a fresh agent scores no 0 and a mean of at least 2.7.
 The choice alone earns at most 1: the marks are in the reasons. An
 answer that picks the stronger candidate for a wrong reason scores
 1. An answer that only lists rules, with no judgement of these two

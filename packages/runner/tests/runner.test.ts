@@ -26,9 +26,11 @@ describe("the prompt and tools", () => {
         expect(r.system).toContain(`\`${id}\``);
       }
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
-      // A maker's step runs on Sonnet (LEDGER 4ty), whatever the agent's
-      // file names; the pool segments go before the first message.
-      expect(r.model).toBe("claude-sonnet-5-6");
+      // The seat's model is org/runtime.json's (an Opus seat stays on
+      // Opus); the pool segments go before the first message.
+      const seats = JSON.parse(readFileSync(path.join(ROOT,
+        "org/runtime.json"), "utf8")).models;
+      expect(r.model).toBe(seats[TASK.agent]);
       expect(r.first).toContain("## segment ");
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");
@@ -39,7 +41,7 @@ describe("the prompt and tools", () => {
       const { runner } = make(s);
       await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
       const r = s.seen[0]!;
-      // The file lists 43 custom tools; the step gets its subset of
+      // The file lists 44 custom tools; the step gets its subset of
       // them (tool-rules.ts), in the file's order, plus the local reads.
       const file = readFileSync(new URL(
         "../../../agents/client-onboarding/agent.md", import.meta.url),

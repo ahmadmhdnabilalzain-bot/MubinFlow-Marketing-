@@ -46,8 +46,7 @@ the next step starts on the result.
   [judgment]
 - **Hiss and broadband noise**: sample 0.5 to 1 s of pure noise,
   reduce 6 to 12 dB. More than 15 dB leaves processing artefacts; stay
-  at 12 dB or less and `viewer-or-check` by ear that none are
-  audible.
+  at 12 dB or less and `viewer-or-check` that none are audible.
   Noise reduction last in the chain, never on the loud music bed.
 - **Reverb**: do not remove heavy room echo by processing; cover it
   with a close-mic take, a light room tone bed, or text
@@ -66,17 +65,17 @@ the next step starts on the result.
   high-pass on that syllable, 6 to 12 dB.
 - Sibilance ("s"): where a band reading shows 5 to 8 kHz more than
   6 dB above 1 to 3 kHz during speech, reduce 5 to 8 kHz by 3 to 6 dB;
-  without a band reading, `viewer-or-check` by ear.
+  without a band reading, `viewer-or-check`.
 - Breaths: lower 6 to 10 dB rather than delete; a deleted breath
   makes the voice sound edited. Delete only where they collide with
   the next word or in a hook. [judgment]
 - Lip smacks: remove singly where the click detector flags them
-  (input 5); `viewer-or-check` by ear that any left are acceptable.
+  (input 5); `viewer-or-check` that any left are acceptable.
 
 ## Room tone and edits inside words
 
 - Capture 5 or more seconds of room tone from the same scene (ask the
-  person to record it on the shoot; brief it in
+  client to record it with the footage; brief it in
   [video-production](../video-production/SKILL.md)). Place it under
   every dialogue edit so the noise floor never drops to digital
   silence. If none exists, take the quietest 1 s from the clip.
@@ -138,7 +137,7 @@ without written consent (video-production ai-video.md).
   hollow. Prefer a cut at the exact frequency, narrow, and check.
 - Normalising before cleaning: noise rises with the gain.
 - Judging by the waveform only: the viewer's report or speech-to-text read-back
-  confirms and on a phone speaker.
+  confirms, on a phone-band fold too.
 
 ## Filter settings read from the vendor (2026-12-14)
 

@@ -10,16 +10,24 @@ const ok = (r: unknown) => expect(r, JSON.stringify(r))
   .toMatchObject({ ok: true });
 
 describe("vercel", () => {
-  const deps = reply(200, { deployments: [{ uid: "dpl_old" }] });
-  const routes = [on("GET", "/v2/user", reply(200, {})),
-    on("GET", "/v9/projects/demo-bakery", reply(200, { id: "prj" })),
-    on("GET", "/v6/deployments", deps),
+    const sends = [on("GET", "/v2/user", reply(200, {})),
+    on("POST", "/v2/files", reply(200, {})),
+    on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
+    on("GET", "/v7/deployments", reply(200, { deployments: [] })),
     on("POST", "/v13/deployments", reply(200,
       { id: "dpl_new", url: "demo.vercel.example" })),
-    on("POST", "/promote/", reply(200, {}))];
+    on("POST", "/v1/projects/prj/rollback/", reply(201, {}))];
   it("probes, backs up, deploys to preview and live, rolls back",
     async () => {
-      const { http, seen } = scripted(...routes);
+      // the production deploy becomes the project's current one
+      let live = "dpl_old";
+      const { http, seen } = scripted((r) => {
+        if (r.method === "POST" && r.url.includes("/v13/")
+          && String(r.body).includes("production")) live = "dpl_new";
+        if (r.url.includes("/rollback/dpl_old")) live = "dpl_old";
+        return r.url.includes("/v9/projects/") ? reply(200, { id: "prj",
+          targets: { production: { id: live } } }) : undefined;
+      }, ...sends);
       const o = opts(http); const h = hostRef("vercel");
       const r = await withHost(o, h, async (a) => {
         const p = await a.probe(); const b = await a.backup();
@@ -29,48 +37,64 @@ describe("vercel", () => {
         return { p, b, s, l };
       });
       ok(r);
-      const posts = seen.filter((x) => x.url.includes("/v13/"));
+      const posts = seen.filter((x) => x.url.includes("/v13/")
+        && x.method === "POST");
       expect(JSON.parse(String(posts[0]?.body))["target"]).toBeUndefined();
       expect(JSON.parse(String(posts[1]?.body))["target"])
         .toBe("production");
-      expect(seen.at(-1)?.url).toContain("/promote/dpl_old");
+      expect(seen.some((x) => x.url.includes("/rollback/dpl_old")))
+        .toBe(true);
     });
   it("refuses a rollback on a first launch, naming the baseline",
     async () => {
-      const { http } = scripted(...routes.slice(0, 2),
-        on("GET", "/v6/deployments", reply(200, { deployments: [] })));
+      // nothing was live; then ours is
+      let asked = 0;
+      const { http } = scripted((r) => r.url.includes("/v9/projects/")
+        ? reply(200, { id: "prj", targets: asked++
+          ? { production: { id: "x" } } : {} }) : undefined, ...sends);
       const r = await withHost(opts(http), hostRef("vercel"), async (a) => {
         const b = await a.backup();
         await a.rollback({ deployed: { id: "x", url: "", target: "live",
           created: [] }, backup: b });
         return {};
       });
-      expect(r).toMatchObject({ ok: false, next: "second-route" });
+      expect(r).toMatchObject({ ok: false, code: "no-earlier-version",
+        next: "triage" });
     });
 });
 
 describe("netlify", () => {
   it("uploads only the files it is asked for, as a draft first", async () => {
+    let published = "d_old";
     const { http, seen } = scripted(
-      on("GET", "/sites/site-demo",
-        reply(200, { published_deploy: { id: "d_old" } })),
-      on("POST", "/restore", reply(200, {})),
-      on("POST", "/sites/site-demo/deploys", (r) => reply(200, {
-        id: "d_new", deploy_ssl_url: "https://d--demo.example",
-        required: [Object.values(JSON.parse(String(r.body))["files"])[0]],
-      })),
+      on("GET", "/sites/site-demo/deploys", reply(200, [])),
+      on("GET", "/sites/site-demo", () =>
+        reply(200, { published_deploy: { id: published } })),
+      on("POST", "/restore", () => {
+        published = "d_old";
+        return reply(200, {});
+      }),
+      on("POST", "/sites/site-demo/deploys", (r) => {
+        const b = JSON.parse(String(r.body));
+        if (!b["draft"]) published = "d_new";
+        return reply(200, { id: "d_new",
+          deploy_ssl_url: "https://d--demo.example",
+          required: [Object.values(b["files"])[0]] });
+      }),
       on("PUT", "/deploys/d_new/files/", reply(200, {})));
     const r = await withHost(opts(http), hostRef("netlify"), async (a) => {
       const b = await a.backup();
       const d = await a.deploy([file("index.html", "hi")], "staging");
-      await a.rollback({ deployed: d, backup: b });
+      const l = await a.deploy([file("index.html", "hi")], "live");
+      await a.rollback({ deployed: l, backup: b });
       return { d, b };
     });
     ok(r);
     const create = seen.find((x) => x.method === "POST");
     expect(JSON.parse(String(create?.body))["draft"]).toBe(true);
     expect(seen.some((x) => x.method === "PUT")).toBe(true);
-    expect(seen.at(-1)?.url).toContain("/deploys/d_old/restore");
+    expect(seen.some((x) => x.url.includes("/deploys/d_old/restore")))
+      .toBe(true);
   });
 });
 
@@ -82,8 +106,8 @@ describe("cloudflare", () => {
           { success: true, result: { status: "active" } })),
         on("GET", "/pages/projects/demo-bakery/deployments",
           reply(200, { success: true, result: [{ id: "dep1" }] })),
-        on("GET", "/pages/projects/demo-bakery",
-          reply(200, { success: true, result: {} })));
+        on("GET", "/pages/projects/demo-bakery", reply(200, { success: true,
+          result: { canonical_deployment: { id: "dep1" } } })));
       const r = await withHost(opts(http), hostRef("cloudflare"),
         async (a) => ({ p: await a.probe(), b: await a.backup() }));
       expect(r).toMatchObject({ ok: true, p: { state: "ok" },
@@ -176,46 +200,25 @@ function memorySftp(initial: Record<string, string>) {
 }
 
 describe("sftp", () => {
-  it("backs up, writes staging apart behind a password, rolls back",
-    async () => {
-      const m = memorySftp({ "/site/index.html": "old",
-        "/site/css/a.css": "a{}" });
-      const o = opts(scripted().http, { sftp: () => m.c });
-      const r = await withHost(o, hostRef("sftp"), async (a) => {
-        const b = await a.backup();
-        const s = await a.deploy([file("index.html", "new")], "staging");
-        const l = await a.deploy([file("index.html", "new")], "live");
-        const mid = m.files.get("/site/index.html");
-        await a.rollback({ deployed: l, backup: b });
-        return { b, s, mid };
-      });
-      ok(r);
-      if (!r.ok) return;
-      expect(r.b.files.map((f) => f.path).sort())
-        .toEqual(["css/a.css", "index.html"]);
-      expect(r.mid).toBe("new");
-      expect(m.files.get("/site/index.html")).toBe("old");
-      expect(m.files.get("/site/_staging/index.html")).toBe("new");
-      expect(m.files.get("/site/_staging/.htaccess"))
-        .toContain("noindex");
-      expect(m.files.get("/site/_staging/.htpasswd"))
-        .toMatch(/^reviewer:\{SHA\}/);
-    });
+  it("backs up, and never writes over their files", async () => {
+    const m = memorySftp({ "/site/index.html": "old",
+      "/site/css/a.css": "a{}" });
+    const o = opts(scripted().http, { sftp: () => m.c });
+    const r = await withHost(o, hostRef("sftp"), async (a) => ({
+      b: await a.backup() }));
+    ok(r);
+    if (!r.ok) return;
+    expect(r.b.files.map((f) => f.path).sort())
+      .toEqual(["css/a.css", "index.html"]);
+    expect(await withHost(o, hostRef("sftp"), (a) => a.deploy(
+      [file("index.html", "new")], "live"))).toMatchObject({ ok: false,
+      code: "refused-by-host" });
+    expect(m.files.get("/site/index.html")).toBe("old");
+  });
   it("offers a second route when no SFTP client is connected", async () => {
     const r = await withHost(opts(scripted().http), hostRef("sftp"),
       (a) => a.probe());
     expect(r).toMatchObject({ ok: false, next: "second-route" });
-  });
-  it("removes a file the deploy created, keeps none it did not", async () => {
-    const m = memorySftp({ "/site/index.html": "old" });
-    const o = opts(scripted().http, { sftp: () => m.c });
-    await withHost(o, hostRef("sftp"), async (a) => {
-      const b = await a.backup();
-      const l = await a.deploy([file("new.html", "n")], "live");
-      await a.rollback({ deployed: l, backup: b });
-      return {};
-    });
-    expect([...m.files.keys()]).toEqual(["/site/index.html"]);
   });
 });
 
@@ -229,27 +232,32 @@ describe("cpanel", () => {
           type: "file" }])),
         on("GET", "Fileman/get_file_content", reply(200,
           { status: 1, data: { content: "old" } })),
-        on("POST", "Fileman/save_file_content", reply(200, { status: 1 })));
+        on("POST", "Fileman/upload_files", reply(200, { status: 1,
+          data: { succeeded: 1, failed: 0 } })));
       const r = await withHost(opts(http), hostRef("cpanel"), async (a) => {
         const b = await a.backup();
-        await a.deploy([file("index.html", "new")], "live");
+        await a.files!.ops.write("/home/bakery/public_html/index.html",
+          new TextEncoder().encode("new"));
         return { b };
       });
       ok(r);
       expect(seen[0]?.headers["authorization"])
         .toBe(`cpanel bakery:${KEY}`);
-      expect(String(seen.at(-1)?.body)).toContain("content=new");
+      const sent = (seen.at(-1)?.body as FormData).get("file-0") as File;
+      expect(await sent.text()).toBe("new");
       expect(seen.every((x) => !x.url.includes(KEY))).toBe(true);
     });
   // round trip over real HTTP: cpanel-binary.test.ts
-  it("sends a binary file as an upload, not as text", async () => {
+  it("sends a binary file as an upload, as it is", async () => {
     const { http, seen } = scripted(on("GET", "Fileman/list_files",
       reply(200, { status: 1, data: [] })),
     on("POST", "Fileman/upload_files",
       reply(200, { status: 1, data: { succeeded: 1, failed: 0 } })));
-    const r = await withHost(opts(http), hostRef("cpanel"), (a) =>
-      a.deploy([{ path: "a.png", bytes: new Uint8Array([0xff, 0xfe, 0x00]) }],
-        "live"));
+    const r = await withHost(opts(http), hostRef("cpanel"), async (a) => {
+      await a.files!.ops.write("/home/bakery/public_html/a.png",
+        new Uint8Array([0xff, 0xfe, 0x00]));
+      return {};
+    });
     ok(r);
     expect(seen.at(-1)?.body).toBeInstanceOf(FormData);
   });

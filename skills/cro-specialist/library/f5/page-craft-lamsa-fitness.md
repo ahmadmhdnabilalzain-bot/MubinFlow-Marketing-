@@ -19,12 +19,13 @@ WhatsApp referrals (10 percent). Three monthly plans.
 
 ## Headline and value proposition
 
-Interviews (6 members): push: "uncomfortable in mixed gyms"; anxiety:
+Member notes (6, the studio's records): push: "uncomfortable in mixed gyms";
+anxiety:
 "will I be locked into a year". Line 3 outcome: "Train in a women-only
-space; leave any month." Headline: "Women-only gym, no contract" (7
+space; leave any month." Headline: "Women-only gym, no contract" (4
 words). Proof line: "412 members; trainers certified" only after the
 client shows the member count and certificates. Five-second test (50
-people): 41 named the purpose and audience; pass.
+task-visitor runs): 41 named the purpose and audience; pass.
 
 ## Price and plan
 

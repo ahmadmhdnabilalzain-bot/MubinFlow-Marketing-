@@ -27,11 +27,11 @@ Pick the lightest option that carries the idea. [judgment]
 
 - **Rendered object turns as you scroll.** Blender image sequence on a
   canvas, or an AV1 loop scrubbed by `currentTime`. Done when it is 60
-  frames or fewer, under 1.5 MB, and the still is right with script off.
+  frames or fewer (aim 1.5 MB), and the still is right with script off.
 - **Product in a clean room.** Blender render, loop, poster. Done when
   the poster is the LCP and tells the story alone.
 - **Object behind big type.** R3F, one small glb, DOM text moved by
-  Motion. Done when the hero is under 1 MB before the lazy scene.
+  Motion. Done when the hero shows at once, before the lazy scene (aim 1 MB).
 - **Exploded view.** R3F, named nodes in the glb, Motion values. Done
   when each part has a label in HTML text.
 - **A world you move through.** R3F, a Theatre.js camera path, native
@@ -40,16 +40,17 @@ Pick the lightest option that carries the idea. [judgment]
   when reduced motion shows the end state.
 - **Try it on a surface.** Canvas 2D or an R3F plane with a texture.
   Done when the tool works with one finger.
-- **Particle or shader field.** three.js points and one fragment
-  shader. Done when frame time is under 16 ms on the test phone, or the
-  fallback shows.
+- **Particles or light over a picture.** three.js points and one
+  fragment shader over a real picture, never forming it. Done when the
+  test phone holds 30 frames a second or better
+  (33 ms a frame), or the fallback shows.
 
 ## 3. Offline render, light delivery
 
 - Blender renders the realism; the browser only plays it. [S236]
 - Routes: AV1 and H.264 loops with poster; scrubbed image sequence;
-  dotLottie for flat artwork. [judgment]
-- A loop is 1.5 MB or less and muted with `playsinline`
+  film-model loops for artwork (5bd). [judgment]
+- A loop is compressed (aim 1.5 MB) and muted with `playsinline`
   ([fallbacks](scene-fallbacks-and-rtl.md)). Done when the loop starts
   on a throttled phone profile without a blank frame.
 
@@ -81,16 +82,18 @@ Pick the lightest option that carries the idea. [judgment]
 - Smooth scroll: not used (native). Text split: our splitter.
 - Path draw and morph: anime.js 4, or CSS `stroke-dashoffset`.
 - 3D: three.js, R3F and drei; sequencing with Theatre.js core.
-- Flat animation: dotLottie, Rive. [S212]
+- Moving artwork: film-model loops (5bd); dotLottie and Rive only for
+  lettering and menu icons. [S212]
 - Full map: [GSAP to open tools](gsap-to-open-map.md).
 
 ## 5. Loading and performance
 
 - **Poster first, scene later.** The LCP element is a real image.
   Done when the scene starts after the first paint. [judgment]
-- **A budget in the build file**: hero 1 MB, page 3 MB, the lazy scene
-  its own number. Zajno's own home loaded 65 MB, 57 MB of it video:
-  that is the failure. [S233] Done when the numbers are measured.
+- **A budget in the build file**: first view only, hero 1 MB and first
+  load 3 MB; the lazy scene its own number. Zajno's own home loaded
+  65 MB, 57 MB of it video: that is the failure. [S233] Done when the numbers
+  are measured.
 - **Static shell, one island.** The page is HTML; the scene is one
   lazy island. [S233] Done when the shell works with script off.
 - **Compress**: Draco or meshopt on geometry, KTX2 on textures,
@@ -98,9 +101,9 @@ Pick the lightest option that carries the idea. [judgment]
 - **Spend frames only on view**: pause the loop off screen with an
   `IntersectionObserver`; `frameloop="demand"` for still scenes.
 - **Cap pixel ratio** at 1.5 on a mid phone, 2 on a flagship.
-- **No preloader as decoration.** A preloader waits for shaders and
-  fonts, ends inside the 2.5 s LCP budget, and is skipped on a repeat
-  visit ([G36](../checklists/master-guide-2.md)). [judgment]
+- **No preloader.** Shaders and fonts resolve behind the poster; only
+  a short opening that can be skipped and holds nothing back is
+  allowed ([G36](../checklists/master-guide-2.md)). [judgment]
 - Done when the throttled phone profile hits the targets in the
   [performance budget](performance-budget.md).
 
@@ -234,18 +237,20 @@ Generation work is the generation-specialist's; you judge and ask.
      reject; ask for a regeneration with the same prompt, a fixed
      seed where the tool allows it, and less motion.
    - A fault under 1 s outside a hero beat: trim or cut around it.
-   - Two failed regenerations: ask for a rebuild by a motion
-     designer, as a render from the 3D model.
+   - Two failed regenerations: ask the generation-specialist for a
+     render from the 3D model instead.
 4. **Send the defect note, not a verdict**: the table of faults, the
    frames, the accepted range, and what the next take must do.
-5. **Deliver at page size, not source size.** A 52 MB 4K clip is a
-   source. A phone loop is 720 by 1280, 6 s, about 2 Mbps: 1.5 MB.
+5. **Deliver at page size, not source size.** A large clip is a
+   source (films are made at 1080p or 720p, never 4K). A phone loop is
+   720 by 1280, 6 s, about 2 Mbps: 1.5 MB.
    Arithmetic: 2 Mbps x 6 s = 12 Mbit = 1.5 MB. Poster from the best
-   frame. 4K is never shipped to a page.
+   frame. 4K is never made or shipped.
 6. **Model and textures**: a 1.4 million polygon model is a source;
-   retopologise or decimate under 100,000 triangles, Draco or meshopt
-   compression, KTX2 textures at 1024 or 2048 ([3D rules](3d-asset-rules.md)).
-   Aim for about 1.5 MB. Done when the lazy scene is measured.
+   retopologise or decimate, starting from 100,000 triangles and about
+   1.5 MB, with Draco or meshopt and KTX2 textures at 1024 or 2048
+   ([3D rules](3d-asset-rules.md)). Done when the lazy scene is measured
+   against its written budget.
 
 ## 14. A lazy WebGL island in a Shopify theme
 
@@ -265,7 +270,7 @@ only when it is wanted. Steps, in order. [judgment]
    `import()` fetch the scene code and the model.
 4. Host the model and textures where the store serves files with
    long cache headers (the theme assets or the store's files), as one
-   compressed model of 1.5 MB or less.
+   compressed model (aim 1.5 MB).
 5. On any failed gate, or an error, leave the poster and the stack of
    stills; never show a spinner over the hero.
 6. Unmount on leave; dispose geometry and textures.

@@ -124,10 +124,10 @@ Pick the one the client can defend in public and repeat yearly.
 ## Tools and how this agent gets the result
 
 - Backlink and mention tools (Ahrefs, Semrush, a media monitor): the
-  client's or the agency's licence; a person exports; the agent
-  analyses. [tools](../tools.md)
-- Media database or journalist-request services: a person with the
-  account; the agent supplies the pitch and list. Not available to the
+  client's licence, or one the owner approves; the client's team
+  exports; the agent analyses. [tools](../tools.md)
+- Media database or journalist-request services: the client's account,
+  run by its team; the agent supplies the pitch and list. Not available to the
   agent directly.
 - `web_search` and `web_fetch`: read public coverage and outlets' pages
   to build the list; no login pages.
@@ -152,8 +152,8 @@ Pick the one the client can defend in public and repeat yearly.
 2. Data sources: the client's own anonymised data, public statistics from
    the issuing body, and surveys with stated sample size; no figures
    from outside the UAE for UAE claims.
-3. Angle test. Write three headlines; test them on two editors before
-   the study is built.
+3. Angle test. Write three headlines; the client may try them on two
+   editors before the study is built.
 4. Asset kit: one page, chart images with alt text in both languages,
    downloadable data, a quote, a named spokesperson.
 5. Outreach list by beat, with language and the last three pieces each

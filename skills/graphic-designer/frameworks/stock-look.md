@@ -47,7 +47,7 @@ fidelity rules.
 
 ## Choosing
 
-- A brief for a place with a real venue: shoot or commission the real
+- A brief for a place with a real venue: ask the client for a photo of the real
   venue. Not a stock "cafe interior", which fails the swap test.
 - A brief with no budget for a shoot: use the client's own phone
   photographs at the best light they can get, with a shot list (see
@@ -56,9 +56,9 @@ fidelity rules.
   the client. Not a padlock or an arrow, which are the stock look.
 - Seasonal greeting: the client's own place at that season. Not the
   crescent and lantern with a logo.
-- Near alternative: licensed stock chosen by the three tests; it
-  costs search time and still carries the risk of the same photograph
-  appearing for a rival (see licensing).
+- No stock or free-library photograph is used: the client's own
+  photograph, a generated picture within the fidelity rules,
+  illustration or type.
 
 ## More traps
 

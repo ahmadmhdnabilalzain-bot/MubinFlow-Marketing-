@@ -46,24 +46,13 @@ vec3 ground(vec2 p){return mix(u_c[0]*1.02,u_c[0]*.93,smoothstep(.2,1.8,
 length(p*vec2(.6,1.))));}`;
 
 // Narrow frames (a tile, a phone) get an S-curve ribbon instead of
-// the fan: pictures and flat type plates ride a wave that swells and
-// recedes, every card bending with the curve.
+// the fan: pictures and plain colour cards (5bd: code draws no picture)
+// ride a wave that swells and recedes, every card bending with the curve.
 const RIBBON = `
 vec3 plate(vec2 uv,float id){
 float k=mod(floor(id/3.),3.);
 vec3 c=k<.5?pal(2.):k<1.5?pal(1.):pal(4.);
-vec3 ink=k<1.5?pal(4.):pal(1.);
-vec3 col=c;
-vec2 q=uv-vec2(.5,.5);
-float dot1=length(q-vec2(.18,.26))-.1;
-col=mix(col,ink,(1.-smoothstep(-.01,.01,dot1)));
-float by=abs(q.y+.12)-.035;float bx=abs(q.x+.05)-.3;
-col=mix(col,ink,(1.-smoothstep(-.01,.01,max(bx,by)))*.95);
-float b2=max(abs(q.x+.15)-.2,abs(q.y+.27)-.02);
-col=mix(col,ink,(1.-smoothstep(-.01,.01,b2))*.8);
-float b3=max(abs(q.x+.2)-.12,abs(q.y+.35)-.02);
-col=mix(col,ink,(1.-smoothstep(-.01,.01,b3))*.8);
-return col*(.92+.12*uv.y);}
+return c*(.92+.12*uv.y);}
 vec3 ribbon(vec2 p,vec3 g){
 float ph=p.x*2.1+.5;
 float yc=.3*sin(ph),sl=.63*cos(ph),dp=cos(ph);

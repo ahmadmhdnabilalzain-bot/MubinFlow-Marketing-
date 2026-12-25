@@ -1,8 +1,8 @@
 # Canvas 2D, SVG and WebGL with GLSL: drawing frames by hand
 
 Read when a piece, or part of one, is drawn with the browser's own
-drawing APIs: particles and paths in Canvas 2D, strokes and filters in
-SVG, a full-screen shader background or a shader transition in WebGL.
+drawing APIs: paths in Canvas 2D, strokes and filters in
+SVG, or a shader that bends or joins real pictures in WebGL.
 They need no library and no licence; they need a clock they do not own.
 
 Verified: 2026-12-06, in Chromium with software graphics, seeked by
@@ -10,11 +10,16 @@ HyperFrames 0.10.15 (latest 0.10.42, read 2026-12-14 [S17800]) and
 by a 30-line capture loop of my own [S52][S65]
 
 Fits: a piece, or part of one, drawn with the browser's own drawing APIs:
-Canvas 2D particles and paths, SVG strokes and filters, a WebGL shader
-background or transition.
+Canvas 2D paths, SVG strokes and filters, a WebGL transition, for
+lettering and figures, plus plain colour fields, gradients, wipes and
+particles that move over a real picture and never form one. Backgrounds
+made as pictures and objects are never drawn by code.
 
-Not for: a piece built in HyperFrames or Remotion, which have their own files
-(tool-hyperframes.md, tool-remotion.md).
+Not for: how a HyperFrames page is built (tool-hyperframes.md).
+Remotion is not used.
+
+**No picture is drawn by code** (5bc): a shader here bends or joins real
+pictures; particles move only over a real picture; a ground is plain.
 
 ## The one rule
 
@@ -30,7 +35,7 @@ loop calls it itself.
 One page, four bands, 4 s, 1080 x 1920: a Canvas 2D band (80 seeded
 particles drifting, a sine path), an SVG band (a path drawing itself,
 a dot riding it by `getPointAtLength`, a blur filter breathing), a GLSL
-background (domain-warped noise colour, `u_time`), and a GLSL transition
+noise field (kept as a proof only, not used), and a GLSL transition
 (photograph to a card, warp, mix and grain, `p` from 0 to 1).
 
 - HyperFrames: 19 s for 120 frames; two renders had the same bytes.
@@ -72,7 +77,7 @@ Do not use SMIL (`<animate>`), CSS `@keyframes` on SVG, or
 `element.animate` without a host that seeks them: they run on the
 page's clock.
 
-## WebGL with GLSL: a helper, a background, a transition
+## WebGL with GLSL: a helper and a transition
 
 A full-screen triangle, one program, uniforms from `t`:
 
@@ -116,21 +121,9 @@ function gl(id, frag, textures) {
 }
 ```
 
-Background fragment shader (colour from two noise octaves, a little
-grain; `u_time` is the seek time):
-
-```
-precision highp float; varying vec2 uv; uniform float u_time;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
- return mix(mix(h(i),h(i+vec2(1,0)),f.x),
-            mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-void main(){vec2 p=uv*vec2(2.25,1.)*3.;
- float a=n(p+vec2(u_time*.4,0.)); float b=n(p*1.7+a*2.+u_time*.3);
- vec3 c=mix(vec3(.06,.10,.18),vec3(.95,.62,.10),smoothstep(.25,.85,b));
- c+=.06*(h(uv*900.+u_time)-.5);
- gl_FragColor=vec4(c,1.);}
-```
+No shader here draws a ground of its own: the ground is a generated or
+real picture or film, or one plain colour. Feed the helper that picture
+as `t0`.
 
 Transition fragment shader (two textures `t0`, `t1`; `p` is progress):
 
@@ -255,23 +248,22 @@ Arabic joined and ordered; two renders compared by checksum.
 
 ## Choosing
 
-- Canvas 2D, SVG or WebGL: SVG for a few shapes that need crisp edges,
-  masks and path draws; Canvas 2D for hundreds of particles or a
-  procedural texture; WebGL with GLSL for a full-frame background,
-  a displacement or a shader transition. Do not reach for WebGL for
+- Canvas 2D, SVG or WebGL: SVG for lettering and bars that need crisp
+  edges, masks and path draws; Canvas 2D for particles over a real
+  picture; WebGL with GLSL for a displacement
+  of a real picture or a shader transition; a plain ground is CSS. Do
+  not reach for WebGL for
   something an SVG filter does in ten lines.
 - Hand-drawn or library: a hand-written `renderAt(t)` when determinism
   matters and the effect is small; three or PixiJS ([tool-motion-
   libraries.md](tool-motion-libraries.md)) when the scene needs
-  models, lights or hundreds of sprites.
+  lights on 3D lettering or hundreds of particles.
 - Live page or render: on a live page the same drawing needs a frame
   budget (about 16 ms at 60 fps) and a pause when off screen and under
   reduced motion; in a render the only budget is time to finish.
   [judgment]
-- Shader background or video loop: a shader stays sharp at any size and
-  weighs a few kilobytes; a video loop of the same look is simpler to
-  guarantee on old phones. Choose the shader when the audience is on
-  recent devices and the look is abstract.
+- A moving ground: a generated or supplied video loop. Code makes no
+  abstract picture; a plain ground is one or two colours in CSS.
 
 Traps: `requestAnimationFrame` left in; random numbers without a seed;
 a shader that compiles on one GPU and not another; filters on large

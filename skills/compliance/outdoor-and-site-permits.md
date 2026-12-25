@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Outdoor adverts are not on our list of services (4vi): this file is
+advice for the client's own buy.
+
 Read before any billboard, screen, transit, mall or shopfront buy, and
 before approving creative for one. The site permit (the structure and
 the right to display) is a different document from content approval and

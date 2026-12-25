@@ -2,24 +2,24 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"dd6042e473",
+   "hash":"baa211f254",
    "tags":[
-   "read","playbooks","client","frameworks","tool","examples","dates",
-   "levels"
+   "read","playbooks","client","frameworks","tool","examples","reviewing",
+   "dates"
   ],"sections":[
    [16,1,"Operations Manager"],
    [28,2,"Operating principles"],
    [52,2,"Acting alone"],
-   [89,2,"Definition of done"],
-   [94,2,"Escalate to / hand to"],
-   [103,2,"Router"]
+   [87,2,"Definition of done"],
+   [92,2,"Escalate to / hand to"],
+   [101,2,"Router"]
   ]},
   {"file":
    "g12-index.md",
-   "hash":"a9bea3d626",
+   "hash":"90676626c0",
    "tags":[
-   "library","operations","security","admin","administration","controls",
-   "drill","restore"
+   "library","operations","security","administration","controls","drill",
+   "restore","admin"
   ],"sections":[
    [1,1,"Security, AI operations and administration (unit G12)"],
    [9,2,"Security and continuity"],
@@ -28,9 +28,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c659391b1a",
+   "hash":"ec4d0a6226",
    "tags":[
-   "supports","tier","https","published","publisher","retrieved","title",
+   "supports","tier","title","https","published","publisher","retrieved",
    "google"
   ],"sections":[
    [1,1,"Sources"],
@@ -62,137 +62,131 @@
    [202,2,"S26"],
    [210,2,"S27"],
    [218,2,"S32"],
-   [231,2,"S33"],
-   [239,2,"S34"],
-   [247,2,"S35"],
-   [255,2,"S36"],
-   [271,2,"S37"],
-   [285,2,"S38"],
-   [293,2,"S39"],
-   [301,2,"S40"],
-   [309,2,"S41"],
-   [317,2,"S42"],
-   [325,2,"S43"],
-   [333,2,"S44"],
-   [341,2,"S45"],
-   [349,2,"S46"],
-   [357,2,"S47"],
-   [365,2,"S48"],
-   [373,2,"S49"],
-   [381,2,"S50"],
-   [389,2,"S51"],
-   [397,2,"S52"],
-   [405,2,"S53"],
-   [413,2,"S54"],
-   [421,2,"S55"],
-   [429,2,"S56"],
-   [437,2,"S57"],
-   [445,2,"S58"],
-   [453,2,"S60"],
-   [461,2,"S61"],
-   [474,2,"S62"],
-   [488,2,"S65"],
-   [496,2,"S66"],
-   [504,2,"S67"],
-   [512,2,"S68"],
-   [520,2,"S69"],
-   [528,2,"S70"],
-   [536,2,"S71"],
-   [544,2,"S72"],
-   [552,2,"S73"],
-   [560,2,"S74"],
-   [568,2,"S75"],
-   [576,2,"S76"],
-   [584,2,"S77"],
-   [592,2,"S78"],
-   [600,2,"S79"],
-   [608,2,"S80"],
-   [616,2,"S81"],
-   [624,2,"S82"],
-   [632,2,"S83"],
-   [640,2,"S84"],
-   [648,2,"S85"],
-   [656,2,"S86"],
-   [664,2,"S87"],
-   [672,2,"S88"],
-   [680,2,"S89"],
-   [688,2,"S90"],
-   [696,2,"S91"],
-   [704,2,"S6702"],
-   [714,2,"S6703"],
-   [723,2,"S6704"],
-   [732,2,"S6705"],
-   [740,2,"S6706"],
-   [749,2,"S6707"],
-   [758,2,"S6708"],
-   [766,2,"S6709"],
-   [774,2,"S6710"],
-   [782,2,"S6711"],
-   [790,2,"S6714"],
-   [800,2,"S9400"],
-   [809,2,"S9401"],
-   [817,2,"S9402"],
-   [826,2,"S9403"],
-   [835,2,"S9404"],
-   [844,2,"S9405"],
-   [853,2,"S9406"],
-   [863,2,"S9407"],
-   [872,2,"S9408"],
-   [881,2,"S9409"],
-   [889,2,"S9410"],
-   [898,2,"S9411"],
-   [908,2,"S9412"],
-   [917,2,"S9413"],
-   [925,2,"S10360"],
-   [933,2,"S10361"],
-   [941,2,"S10362"],
-   [949,2,"S10363"],
-   [957,2,"S10364"],
-   [965,2,"S10365"],
-   [974,2,"S10366"],
-   [982,2,"S10367"],
-   [990,2,"S10368"],
-   [999,2,"S10369"],
-   [1007,2,"S10370"],
-   [1015,2,"S10371"],
-   [1023,2,"S10372"],
-   [1031,2,"S10373"],
-   [1040,2,"S10374"],
-   [1048,2,"S10375"],
-   [1057,2,"S10376"],
-   [1065,2,"S10377"],
-   [1073,2,"S13620"],
-   [1081,2,"S13621"],
-   [1089,2,"S13640"],
-   [1098,2,"S15512"],
-   [1107,2,"S15513"],
-   [1116,2,"S15514"],
-   [1125,2,"S15515"],
-   [1134,2,"S15516"],
-   [1143,2,"S15517"],
-   [1152,2,"S16900"],
-   [1164,2,"S16901"],
-   [1176,2,"S16902"],
-   [1188,2,"S16903"],
-   [1198,2,"S33800"],
-   [1216,2,"S33801"],
-   [1230,2,"S33802"],
-   [1241,2,"S33803"],
-   [1254,2,"S33804"],
-   [1267,2,"S38600"],
-   [1283,2,"S38601"],
-   [1297,2,"S38602"],
-   [1309,2,"S38603"],
-   [1322,2,"S38604"],
-   [1333,2,"S38605"],
-   [1344,2,"S38606"],
-   [1356,2,"S38607"]
+   [231,2,"S34"],
+   [239,2,"S35"],
+   [247,2,"S36"],
+   [263,2,"S37"],
+   [277,2,"S38"],
+   [285,2,"S39"],
+   [293,2,"S40"],
+   [301,2,"S41"],
+   [309,2,"S42"],
+   [317,2,"S43"],
+   [325,2,"S44"],
+   [333,2,"S45"],
+   [341,2,"S46"],
+   [349,2,"S47"],
+   [357,2,"S48"],
+   [365,2,"S49"],
+   [373,2,"S50"],
+   [381,2,"S51"],
+   [389,2,"S52"],
+   [397,2,"S53"],
+   [405,2,"S54"],
+   [413,2,"S55"],
+   [421,2,"S56"],
+   [429,2,"S57"],
+   [437,2,"S58"],
+   [445,2,"S61"],
+   [458,2,"S65"],
+   [466,2,"S66"],
+   [474,2,"S67"],
+   [482,2,"S68"],
+   [490,2,"S69"],
+   [498,2,"S70"],
+   [506,2,"S71"],
+   [514,2,"S73"],
+   [522,2,"S74"],
+   [530,2,"S75"],
+   [538,2,"S76"],
+   [546,2,"S78"],
+   [554,2,"S79"],
+   [562,2,"S80"],
+   [570,2,"S81"],
+   [578,2,"S82"],
+   [586,2,"S83"],
+   [594,2,"S84"],
+   [602,2,"S85"],
+   [610,2,"S86"],
+   [618,2,"S87"],
+   [626,2,"S88"],
+   [634,2,"S89"],
+   [642,2,"S90"],
+   [650,2,"S91"],
+   [658,2,"S6703"],
+   [667,2,"S6704"],
+   [676,2,"S6705"],
+   [684,2,"S6706"],
+   [693,2,"S6707"],
+   [702,2,"S6708"],
+   [710,2,"S6709"],
+   [718,2,"S6710"],
+   [726,2,"S6711"],
+   [734,2,"S6714"],
+   [744,2,"S9400"],
+   [753,2,"S9401"],
+   [761,2,"S9402"],
+   [770,2,"S9403"],
+   [779,2,"S9404"],
+   [788,2,"S9405"],
+   [797,2,"S9406"],
+   [807,2,"S9407"],
+   [816,2,"S9408"],
+   [825,2,"S9409"],
+   [833,2,"S9410"],
+   [842,2,"S9411"],
+   [852,2,"S9412"],
+   [861,2,"S9413"],
+   [869,2,"S10360"],
+   [877,2,"S10361"],
+   [885,2,"S10362"],
+   [893,2,"S10363"],
+   [901,2,"S10364"],
+   [909,2,"S10365"],
+   [918,2,"S10366"],
+   [926,2,"S10367"],
+   [934,2,"S10368"],
+   [943,2,"S10369"],
+   [951,2,"S10370"],
+   [959,2,"S10371"],
+   [967,2,"S10372"],
+   [975,2,"S10373"],
+   [984,2,"S10374"],
+   [992,2,"S10375"],
+   [1001,2,"S10376"],
+   [1009,2,"S10377"],
+   [1017,2,"S13620"],
+   [1025,2,"S13621"],
+   [1033,2,"S13640"],
+   [1042,2,"S15512"],
+   [1051,2,"S15513"],
+   [1060,2,"S15514"],
+   [1069,2,"S15515"],
+   [1078,2,"S15516"],
+   [1087,2,"S15517"],
+   [1096,2,"S16900"],
+   [1108,2,"S16901"],
+   [1120,2,"S16902"],
+   [1132,2,"S16903"],
+   [1142,2,"S33800"],
+   [1160,2,"S33801"],
+   [1174,2,"S33802"],
+   [1185,2,"S33803"],
+   [1198,2,"S33804"],
+   [1211,2,"S38600"],
+   [1227,2,"S38601"],
+   [1241,2,"S38602"],
+   [1253,2,"S38603"],
+   [1266,2,"S38604"],
+   [1277,2,"S38605"],
+   [1288,2,"S38606"],
+   [1300,2,"S38607"]
   ]},
   {"file":
    "tools.md",
-   "hash":"9b6488f236",
+   "hash":"bc704a13c0",
    "tags":[
-   "limits","tokens","accounts","cost","pitfalls","service","task","time"
+   "limits","tokens","accounts","pitfalls","service","cost","task","time"
   ],"sections":[
    [1,1,"Tools the Operations Manager runs"],
    [10,2,"Project tools"],
@@ -203,22 +197,21 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"3aced05fb6",
+   "hash":"cc4c0ec9e4",
    "tags":[
-   "client","work","data","tools","dates","invoices","name","permit"
+   "client","data","tools","dates","work","compliance","name","calendar"
   ],"sections":[
    [1,1,"The UAE and the operations role"],
    [9,2,"Working week and calendar"],
-   [30,2,"Freelancers and contractors"],
-   [51,2,"Vendor payment customs"],
-   [87,2,"Data protection and tool choice"],
-   [110,2,"Dates, labour terms and filings"]
+   [30,2,"Vendor payment customs"],
+   [63,2,"Data protection and tool choice"],
+   [86,2,"Dates and filings"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "access-review.md",
-   "hash":"8d23f3bbe3",
+   "hash":"56c4a7b22f",
    "tags":[
    "admin","asset","account","client","date","access","agent","business"
   ],"sections":[
@@ -244,9 +237,9 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"91624866fd",
+   "hash":"75d6e72d50",
    "tags":[
-   "client","plan","change","document","holds","names","signs","access"
+   "client","package","plan","change","document","holds","names","signs"
   ],"sections":[
    [1,1,"Checklist: the operations-manager's consult on agency-r…"]
   ]},
@@ -268,9 +261,9 @@
   ]},
   {"file":
    "signoff-project-plan.md",
-   "hash":"0e3288cb18",
+   "hash":"ccd358f4cf",
    "tags":[
-   "tasks","every","days","named","owner","review","week","working"
+   "tasks","every","client","days","named","owner","review","week"
   ],"sections":[
    [1,1,"Checklist: sign off a project-plan"]
   ]},
@@ -284,9 +277,9 @@
   ]},
   {"file":
    "signoff-website-launch.md",
-   "hash":"e3cc752020",
+   "hash":"79c63c52bc",
    "tags":[
-   "every","arabic","both","date","owner","steps","fail","launch"
+   "every","date","steps","client","fail","launch","link","owner"
   ],"sections":[
    [1,1,"Checklist: sign off a website-launch"]
   ]}
@@ -294,9 +287,9 @@
  {"dir":"examples","files":[
   {"file":
    "answers-daleel.md",
-   "hash":"72cd9d40ff",
+   "hash":"2cf89f78de",
    "tags":[
-   "data","contact","owner","tools","operations-manager","read","known",
+   "data","contact","owner","operations-manager","read","known","tools",
    "contract"
   ],"sections":[
    [1,1,"Security questionnaire answers: Daleel (security-questi…"],
@@ -313,7 +306,7 @@
   ]},
   {"file":
    "bottleneck-tharwa.md",
-   "hash":"3bae9681cd",
+   "hash":"56ad9f2787",
    "tags":[
    "weekly","review","drafts","output","queue","stage","agent","dates"
   ],"sections":[
@@ -322,12 +315,12 @@
    [13,2,"2. The line, measured"],
    [35,2,"3. Why the queue exists"],
    [53,2,"4. The five steps, applied [S3]"],
-   [73,2,"5. What not to do"],
-   [85,2,"6. Measures and review"]
+   [72,2,"5. What not to do"],
+   [84,2,"6. Measures and review"]
   ]},
   {"file":
    "capacity-bias-abu-dhabi.md",
-   "hash":"77108a1ed8",
+   "hash":"97e0d5d7aa",
    "tags":[
    "hours","cent","load","estimate","mean","planning","ratios","step"
   ],"sections":[
@@ -340,30 +333,29 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"666f2ac9e5",
+   "hash":"342c38aba0",
    "tags":[
-   "cost","hours","price","orders","scope","owner's","out-of-scope",
-   "client"
+   "cost","price","hours","scope","orders","owner's","client","posts"
   ],"sections":[
    [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
    [13,2,"Step 1. Label every hour against the signed scope"],
    [24,2,"Step 2. Cost sheet and the owner's price"],
    [31,2,"Step 3. Over-volume hours, costed the same way"],
    [37,2,"The script's output"],
-   [50,2,"What goes to the account manager"]
+   [49,2,"What goes to the account manager"]
   ]},
   {"file":
    "incident-wrong-post-sahaab.md",
-   "hash":"f26a52f73b",
+   "hash":"a0d36ff13c",
    "tags":[
-   "list","sending","same","broadcast","client's","message","opt-out",
+   "list","send","broadcast","client's","same","message","opt-out",
    "account"
   ],"sections":[
    [1,1,"Example: a wrong broadcast at 17:40 on a Thursday"]
   ]},
   {"file":
    "kappa-dubai-agency.md",
-   "hash":"0828630ccf",
+   "hash":"51aa3ff507",
    "tags":[
    "brief","copy","items","publish","build","codes","data","design"
   ],"sections":[
@@ -375,21 +367,21 @@
   ]},
   {"file":
    "margin-memo-ajman.md",
-   "hash":"215dd86e69",
+   "hash":"6a922b5d37",
    "tags":[
-   "line","orders","reels","memo","monthly","price","client","cost"
+   "line","memo","monthly","orders","reels","check","sadaf","shooter"
   ],"sections":[
    [1,1,"Worked example: a margin memo with a check row (Ajman f…"],
-   [12,2,"The model, by line and by client"],
-   [25,2,"Step 7. Check row in the model"],
-   [34,2,"Step 8. Dependency risk"],
-   [41,2,"Step 9. One request-routing trigger"],
-   [47,2,"Step 10. Order limit"],
-   [57,2,"Memo to the Managing Director (summary)"]
+   [15,2,"The model, by line and by client"],
+   [28,2,"Step 7. Check row in the model"],
+   [37,2,"Step 8. Dependency risk"],
+   [44,2,"Step 9. One request-routing trigger"],
+   [50,2,"Step 10. Order limit"],
+   [60,2,"Memo to the Managing Director (summary)"]
   ]},
   {"file":
    "ops-review-rimal.md",
-   "hash":"5f7e0f408b",
+   "hash":"0263996b78",
    "tags":[
    "items","days","review","cent","rework","time","agent","brand"
   ],"sections":[
@@ -408,9 +400,9 @@
   ]},
   {"file":
    "questionnaire-tharwa.md",
-   "hash":"153b3db8da",
+   "hash":"c9660f148e",
    "tags":[
-   "client","owner","tool","operations-manager","evidence","access",
+   "client","owner","operations-manager","evidence","tool","access",
    "confirm","contact"
   ],"sections":[
    [1,1,"Security questionnaire answers"],
@@ -427,19 +419,18 @@
   ]},
   {"file":
    "replay-dubai-clinic.md",
-   "hash":"533cb7f2b4",
+   "hash":"21f690a7d6",
    "tags":[
-   "replay","appointment","time","valid","items","nudges","hand",
-   "minutes"
+   "replay","appointment","nudges","time","valid","items","tool","hand"
   ],"sections":[
    [1,1,"Worked example: replay classification (a Dubai clinic's…"],
-   [11,2,"Steps 1 and 2. Freeze, list, label"],
-   [32,2,"Step 3. The exact count"],
-   [39,2,"Step 4. Manual route against the fix"]
+   [14,2,"Steps 1 and 2. Freeze, list, label"],
+   [35,2,"Step 3. The exact count"],
+   [42,2,"Step 4. Manual route against the fix"]
   ]},
   {"file":
    "resource-confirmation-sahaab.md",
-   "hash":"b759c1da05",
+   "hash":"9f0f04d084",
    "tags":[
    "month","client","account-manager","director","project-manager",
    "tools","agent","hours"
@@ -448,27 +439,27 @@
    [10,2,"People"],
    [29,2,"Hours"],
    [49,2,"Tools"],
-   [85,2,"Start date"],
-   [94,2,"Open items"],
-   [101,2,"Hand-off"]
+   [84,2,"Start date"],
+   [93,2,"Open items"],
+   [100,2,"Hand-off"]
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"27efbe2831",
+   "hash":"481e5d48a7",
    "tags":[
-   "cent","hour","target","tier","credit","days","level","arabic"
+   "cent","hour","target","tier","credit","days","level","miss"
   ],"sections":[
    [1,1,"Example: service-level sheet for Manar Utilities Company"],
-   [7,2,"Sheet (to the Managing Director to sign; the account ma…"],
-   [31,2,"What the sheet will not say, and why"],
-   [40,2,"What we refuse to offer, priced from the log"]
+   [8,2,"Sheet (to the Managing Director to sign; the account ma…"],
+   [33,2,"What the sheet will not say, and why"],
+   [42,2,"What we refuse to offer, priced from the log"]
   ]},
   {"file":
    "signoff-draw-video.md",
-   "hash":"12e5a96d84",
+   "hash":"cf876b379a",
    "tags":[
-   "hours","sign-off","draw","freelance","step","agent-drafted","cent",
-   "colourist"
+   "hours","sign-off","draw","mixes","sound","step","agent-drafted",
+   "cent"
   ],"sections":[
    [1,1,"Worked example: the sign-off draw (a video line in Duba…"],
    [12,2,"Step 1. Count each approval step a week"],
@@ -477,7 +468,7 @@
   ]},
   {"file":
    "sop-daleel.md",
-   "hash":"7bd1571420",
+   "hash":"606dbc554a",
    "tags":[
    "budgets","capacity","campaigns","stop","change","done","hours",
    "steps"
@@ -502,9 +493,10 @@
   ]},
   {"file":
    "usage-report-nakhla.md",
-   "hash":"911d397359",
+   "hash":"ea7ad9837e",
    "tags":[
-   "calls","cost","unknown","step","google","name","provider","spend"
+   "calls","cost","unknown","google","name","provider","step",
+   "website-copy"
   ],"sections":[
    [1,1,"Usage report: what a job's paid calls cost (usage-repor…"],
    [10,2,"Scope"],
@@ -523,23 +515,23 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-management.md",
-   "hash":"7b2424e3e5",
+   "hash":"64e277878b",
    "tags":[
-   "access","accounts","admins","client","owner","assets","person",
+   "access","admins","accounts","client","owner","assets","person",
    "tokens"
   ],"sections":[
    [1,1,"Access management"],
    [9,2,"Principles"],
    [23,2,"Role model for client assets"],
-   [47,2,"Joiners, movers, leavers"],
-   [75,2,"Two-factor"],
-   [84,2,"AI agents and access"],
-   [92,2,"Monthly review"],
-   [96,2,"Urgent recovery after an unplanned exit"]
+   [49,2,"Joiners, movers, leavers"],
+   [77,2,"Two-factor"],
+   [86,2,"AI agents and access"],
+   [94,2,"Monthly review"],
+   [98,2,"Urgent recovery after an unplanned exit"]
   ]},
   {"file":
    "ad-account-risk.md",
-   "hash":"a053a3a854",
+   "hash":"9e78b0aaa8",
    "tags":[
    "account","appeal","client","review","done","page","payment","through"
   ],"sections":[
@@ -552,29 +544,29 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"442ff9b1d1",
+   "hash":"561cab7b3c",
    "tags":[
-   "margin","hours","client","costing","fees","monthly","cent","delivery"
+   "margin","hours","client","fees","cost","monthly","cent","delivery"
   ],"sections":[
    [1,1,"Agency financials: P&L, margin, realisation, forecast"],
    [17,2,"What a senior owns"],
    [30,2,"Sources of numbers, and who gets them"],
    [54,2,"Actual spend against the cost sheet"],
-   [71,2,"Definitions the page prints"],
-   [95,2,"Method, step by step"],
-   [125,2,"The forecast"],
-   [145,2,"The board page: six numbers"],
-   [155,2,"Worked example (Rimal Roastery content package, Novembe…"],
-   [176,2,"Reconcile a requested margin, and answer for the bank"],
-   [202,2,"Checks before praise or alarm"],
-   [221,2,"Pricing a remedy clause from the service log"],
-   [229,2,"Worked month: four clients, forecast and error"],
-   [272,2,"Failure modes and how to catch them"],
-   [285,2,"Related"]
+   [72,2,"Definitions the page prints"],
+   [96,2,"Method, step by step"],
+   [127,2,"The forecast"],
+   [146,2,"The board page: six numbers"],
+   [156,2,"Worked example (Rimal Roastery content package, Novembe…"],
+   [174,2,"Reconcile a requested margin, and answer for the bank"],
+   [200,2,"Checks before praise or alarm"],
+   [219,2,"Pricing a remedy clause from the service log"],
+   [227,2,"Worked month: four clients, forecast and error"],
+   [270,2,"Failure modes and how to catch them"],
+   [283,2,"Related"]
   ]},
   {"file":
    "ai-agent-operations.md",
-   "hash":"9a62d7a6ce",
+   "hash":"94370e733b",
    "tags":[
    "agents","levels","retries","spend","client","release","limits",
    "stopping"
@@ -586,12 +578,12 @@
    [59,2,"When a cap is crossed: the arithmetic"],
    [80,3,"Account-level cap"],
    [98,2,"Send steps: idempotency and delivery checks"],
-   [120,2,"Controls that stop a run"],
-   [134,2,"Before an agent may change spend"],
-   [165,2,"Release queue"],
-   [180,2,"Release levels"],
-   [206,2,"Audit trail"],
-   [218,2,"Failure modes and detection"]
+   [123,2,"Controls that stop a run"],
+   [138,2,"Before an agent may change spend"],
+   [169,2,"Release queue"],
+   [184,2,"Release levels"],
+   [212,2,"Audit trail"],
+   [224,2,"Failure modes and detection"]
   ]},
   {"file":
    "api-limits-and-errors.md",
@@ -610,24 +602,24 @@
   ]},
   {"file":
    "auto-adjust-ladder.md",
-   "hash":"dca8495820",
+   "hash":"3908521e4f",
    "tags":[
-   "release","rung","date","manager","client","move","change","owner"
+   "manager","release","rung","client","date","owner","change","work"
   ],"sections":[
    [1,1,"Auto-adjust ladder"],
    [9,2,"Rung 1: alone, then log"],
    [35,2,"Rung 2: inside a standing release, then report"],
-   [50,2,"Rung 3: prepared for the Managing Director's or client'…"],
-   [72,2,"Rung 4: never"],
-   [80,2,"Rule for every adjustment"],
-   [90,2,"Worked mini-example"],
-   [99,2,"When the standard move is wrong"],
-   [105,2,"Choosing"],
-   [120,2,"Traps"]
+   [48,2,"Rung 3: prepared for the Managing Director's or client'…"],
+   [69,2,"Rung 4: never"],
+   [77,2,"Rule for every adjustment"],
+   [87,2,"Worked mini-example"],
+   [95,2,"When the standard move is wrong"],
+   [101,2,"Choosing"],
+   [116,2,"Traps"]
   ]},
   {"file":
    "business-continuity.md",
-   "hash":"4ecfc24c74",
+   "hash":"ea81b3f155",
    "tags":[
    "admins","client","recovery","owner","asset","account","backup",
    "manager"
@@ -671,22 +663,22 @@
   ]},
   {"file":
    "corporate-admin-calendar.md",
-   "hash":"98aeb210ba",
+   "hash":"a34dc84ccc",
    "tags":[
-   "date","calendar","accountant","monthly","corporate","days","january",
-   "inputs"
+   "date","accountant","calendar","monthly","corporate","january",
+   "agency","days"
   ],"sections":[
    [1,1,"UAE corporate administration calendar"],
    [13,2,"What a senior owns"],
    [26,2,"The calendar"],
-   [31,3,"Monthly"],
+   [34,3,"Monthly"],
    [43,3,"Registrations to hold"],
    [51,3,"Quarterly (or monthly above the size limit)"],
    [65,3,"Yearly"],
-   [101,3,"E-invoicing readiness"],
-   [112,2,"Roles and tools"],
-   [128,2,"Worked example (the agency's January)"],
-   [141,2,"Failure modes"]
+   [95,3,"E-invoicing readiness"],
+   [106,2,"Roles and tools"],
+   [122,2,"Worked example (the agency's January)"],
+   [135,2,"Failure modes"]
   ]},
   {"file":
    "flow-metrics.md",
@@ -718,21 +710,21 @@
   ]},
   {"file":
    "resource-models.md",
-   "hash":"a287a5e3f5",
+   "hash":"1b0c678403",
    "tags":[
-   "agent","hours","costs","review","work","accepted","drafts","item"
+   "work","agents","cost","client's","review","accepted","drafts","item"
   ],"sections":[
    [1,1,"Resource models"],
-   [6,2,"What each is good at [judgment]"],
-   [20,2,"Cost and review load per accepted item [judgment]"],
-   [39,2,"Choosing"],
+   [9,2,"What agents do well, and where they fail [judgment]"],
+   [16,2,"When work piles up"],
+   [25,2,"Cost and review load per accepted item [judgment]"],
+   [38,2,"Choosing"],
    [53,2,"Cost comparison"],
-   [61,2,"Worked mini-example"],
-   [69,2,"When the standard move is wrong"]
+   [61,2,"When the standard move is wrong"]
   ]},
   {"file":
    "theory-of-constraints.md",
-   "hash":"c31313575c",
+   "hash":"12bb72e3f9",
    "tags":[
    "constraints","stage","queue","working","design","review","client",
    "done"
@@ -741,9 +733,9 @@
    [10,2,"The five focusing steps"],
    [36,2,"Finding the constraint in a creative workflow"],
    [48,2,"Typical agency constraints and exploit moves"],
-   [61,2,"Worked mini-example"],
-   [70,2,"When the standard move is wrong"],
-   [80,2,"Choosing"]
+   [62,2,"Worked mini-example"],
+   [71,2,"When the standard move is wrong"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "tool-selection.md",
@@ -763,7 +755,7 @@
   ]},
   {"file":
    "utilisation-queues.md",
-   "hash":"95f6329483",
+   "hash":"c07db6e1b2",
    "tags":[
    "hours","cent","work","loaded","planned","queue","capacity","person"
   ],"sections":[
@@ -780,7 +772,7 @@
  {"dir":"library/g12","files":[
   {"file":
    "ai-run-observability.md",
-   "hash":"1df1eaf27e",
+   "hash":"8bd7d760a7",
    "tags":[
    "cost","agent","client","data","every","logs","tool","time"
   ],"sections":[
@@ -794,43 +786,43 @@
   ]},
   {"file":
    "g12-example-restore.md",
-   "hash":"9d8a6a124e",
+   "hash":"0119da5c8d",
    "tags":[
-   "drill","restore","backups","minutes","passing","runbook","same",
-   "director"
+   "drill","restore","backups","last","minutes","passing","runbook",
+   "same"
   ],"sections":[
    [1,1,"Example: a restore drill log for Najma Studio"],
    [10,2,"Log (log.json, as read by scripts/restore-check.mjs)"],
-   [21,2,"The same log 13 weeks later with no new drill"],
+   [21,2,"The same log 13 weeks after the last drill"],
    [28,2,"What the operations manager does"]
   ]},
   {"file":
    "index.md",
-   "hash":"36db45696d",
+   "hash":"21868fc2bc",
    "tags":[
-   "files","administration","drill","g12-index","operations","restore",
-   "security","unit"
+   "files","drill","g12-index","operations","restore","security","unit",
+   "administration"
   ],"sections":[
    [1,1,"Security, AI operations and administration: files (unit…"]
   ]},
   {"file":
    "month-end-close.md",
-   "hash":"0cc2807afa",
+   "hash":"27097ffcf3",
    "tags":[
    "month","bank","balance","bill","close","working","client","days"
   ],"sections":[
    [1,1,"Month-end close and reporting"],
    [9,2,"Rule"],
    [15,2,"Steps"],
-   [39,2,"Quality gate"],
-   [48,2,"Choosing"]
+   [40,2,"Quality gate"],
+   [49,2,"Choosing"]
   ]},
   {"file":
    "procure-to-pay.md",
-   "hash":"2eb8321b87",
+   "hash":"339d72a813",
    "tags":[
-   "invoice","payment","request","approved","client","match","owner",
-   "purchase"
+   "approved","client","invoice","payment","request","match","needs",
+   "order"
   ],"sections":[
    [1,1,"Procure to pay: purchase approval, payables and receiva…"],
    [9,2,"Rule"],
@@ -842,7 +834,7 @@
   ]},
   {"file":
    "prompt-and-eval-ops.md",
-   "hash":"3e13791c35",
+   "hash":"90df74b260",
    "tags":[
    "model","cases","test","prompt","against","change","changes","check"
   ],"sections":[
@@ -856,7 +848,7 @@
   ]},
   {"file":
    "restore-and-recovery-drill.md",
-   "hash":"535d612327",
+   "hash":"7211247dc6",
    "tags":[
    "restic","backups","restore","copy","drill","password","repository",
    "check"
@@ -886,7 +878,7 @@
   ]},
   {"file":
    "security-controls.md",
-   "hash":"cc59088f9d",
+   "hash":"32b2c0afd1",
    "tags":[
    "client","control","list","data","evidence","rules","test","check"
   ],"sections":[
@@ -898,21 +890,6 @@
    [100,2,"Penetration test intake"],
    [110,2,"Evidence"],
    [118,2,"Choosing"]
-  ]},
-  {"file":
-   "uae-hr-admin.md",
-   "hash":"b2815bfaca",
-   "tags":[
-   "date","work","confirms","licence","permits","step","unverified",
-   "freelancers"
-  ],"sections":[
-   [1,1,"UAE HR and company administration"],
-   [12,2,"Wages: the Wage Protection System"],
-   [25,2,"People steps (confirm each with the PRO or the ministry)"],
-   [39,2,"Freelancers and contractors"],
-   [49,2,"Company filings (calendar owner: operations)"],
-   [61,2,"Facilities and equipment"],
-   [68,2,"Choosing"]
   ]},
   {"file":
    "vendor-risk-register.md",
@@ -971,7 +948,7 @@
   ]},
   {"file":
    "l5-example-spc.md",
-   "hash":"f393f577a4",
+   "hash":"337997c9bc",
    "tags":[
    "hours","weekly","limit","data","inside","json","promise","baseline"
   ],"sections":[
@@ -1024,7 +1001,7 @@
   ]},
   {"file":
    "spc.md",
-   "hash":"4ea46184f5",
+   "hash":"f982923089",
    "tags":[
    "limits","charts","point","week","measure","baseline","means","cause"
   ],"sections":[
@@ -1065,7 +1042,7 @@
   ]},
   {"file":
    "m4-example-backup-status.md",
-   "hash":"4218b07a25",
+   "hash":"845d9a1052",
    "tags":[
    "backup","drill","status","client","inside","minutes","restore",
    "server"
@@ -1090,25 +1067,25 @@
   ]},
   {"file":
    "workflow-open-source.md",
-   "hash":"d354757201",
+   "hash":"5825d87e1b",
    "tags":[
-   "clients","licence","needs","read","automation","file","server",
-   "activepieces"
+   "clients","licence","needs","read","automation","file","service",
+   "flow"
   ],"sections":[
    [1,1,"Workflow automation: Activepieces and n8n, read for lic…"],
    [12,2,"Is it open source"],
    [29,2,"Activepieces: self-host needs and settings"],
    [62,2,"Playbook: choose a workflow tool for a client service"],
-   [79,2,"Trap"],
-   [84,2,"Choosing"]
+   [82,2,"Trap"],
+   [87,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "automation-management.md",
-   "hash":"87917153d4",
+   "hash":"5558eaa6e4",
    "tags":[
-   "automations","steps","failure","tool","change","done","runs","spends"
+   "automations","steps","failure","runs","tool","change","done","sends"
   ],"sections":[
    [1,1,"Manage automations"],
    [12,2,"What to automate"],
@@ -1116,12 +1093,12 @@
    [46,2,"Before activation"],
    [56,2,"Monitoring thresholds [judgment]"],
    [65,2,"Sends: duplicates and the repeat check"],
-   [79,2,"Decision points"],
-   [87,2,"Failure modes"]
+   [81,2,"Decision points"],
+   [89,2,"Failure modes"]
   ]},
   {"file":
    "bottleneck.md",
-   "hash":"745641fe3f",
+   "hash":"49d678a021",
    "tags":[
    "queue","constraint","stage","done","week","capacity","draw","items"
   ],"sections":[
@@ -1133,7 +1110,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"359f6f9570",
+   "hash":"046a0bdeed",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1143,16 +1120,16 @@
    [85,2,"Decision points"],
    [96,2,"Demand above capacity"],
    [144,2,"Smoothing, worked weekly (never a period average)"],
-   [185,2,"When the client's releaser or approver is away"],
-   [203,2,"Quality gate"],
-   [208,2,"Failure modes"],
-   [218,2,"Choosing"]
+   [182,2,"When the client's releaser or approver is away"],
+   [200,2,"Quality gate"],
+   [205,2,"Failure modes"],
+   [215,2,"Choosing"]
   ]},
   {"file":
    "client-offboarding.md",
-   "hash":"125788cc2e",
+   "hash":"56efe1fd0a",
    "tags":[
-   "client","agency","account","data","assets","list","client's","record"
+   "client","agency","account","data","assets","client's","list","record"
   ],"sections":[
    [1,1,"Client offboarding and handback"],
    [27,2,"What a senior does, in order"],
@@ -1162,30 +1139,30 @@
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"9f7dbe5fdf",
+   "hash":"1fbde8eb68",
    "tags":[
-   "tiers","cent","monthly","hours","client","service","days","working"
+   "tiers","cent","hours","monthly","client","days","service","targets"
   ],"sections":[
    [1,1,"Client service levels, triage and escalation"],
    [22,2,"What an SLA is"],
    [30,2,"Build the sheet, step by step"],
-   [83,2,"Measure and report breaches honestly"],
+   [84,2,"Measure and report breaches honestly"],
    [106,2,"Set each target from the log, and name its attainment"],
    [128,2,"Hours, the overlap and out-of-hours tier 1"],
    [146,2,"What we refuse to offer: a credit clause, and the cost …"],
-   [177,2,"Worked example (Sahaab Skin Clinic)"],
-   [191,2,"Failure modes"]
+   [174,2,"Worked example (Sahaab Skin Clinic)"],
+   [189,2,"Failure modes"]
   ]},
   {"file":
    "confirm-resources.md",
-   "hash":"91785cefb8",
+   "hash":"d7b5cd8d45",
    "tags":[
    "client","date","confirm","manager","start","tool","done","client's"
   ],"sections":[
    [1,1,"Confirm resources for a new client"],
    [20,2,"Steps"],
    [53,2,"Kick-off tasks, the operations side"],
-   [78,2,"A launch ask on a holiday, and a conditional yes"],
+   [79,2,"A launch ask on a holiday, and a conditional yes"],
    [115,2,"Decision points"],
    [126,2,"Failure modes"],
    [135,2,"Choosing"],
@@ -1193,46 +1170,31 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"927b05ac11",
+   "hash":"22a047e99f",
    "tags":[
    "client","cost","model","spend","monthly","tool","cent","margin"
   ],"sections":[
    [1,1,"Cost control"],
    [11,2,"Cost per client"],
    [19,2,"Steps"],
-   [53,2,"Prices and caps"],
-   [62,2,"Decision points"],
-   [71,2,"Failure modes"]
+   [51,2,"Prices and caps"],
+   [60,2,"Decision points"],
+   [69,2,"Failure modes"]
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"3f2a44a2ed",
+   "hash":"b1a7403455",
    "tags":[
-   "cost","message","marketing","monthly","rate","service","approved",
-   "done"
+   "cost","message","service","marketing","monthly","rate","free",
+   "approved"
   ],"sections":[
    [1,1,"Cost per approved piece, and WhatsApp message cost"],
    [10,2,"Cost per approved piece"],
    [32,2,"WhatsApp message cost"]
   ]},
   {"file":
-   "hiring-onboarding.md",
-   "hash":"a8ac770ff7",
-   "tags":[
-   "access","contracts","days","months","hire","permit","role","work"
-  ],"sections":[
-   [1,1,"Hiring and onboarding support"],
-   [12,2,"Decide whether to hire"],
-   [21,2,"Role request"],
-   [38,2,"Onboarding plan"],
-   [57,2,"Moving and leaving"],
-   [65,2,"Decision points"],
-   [72,2,"Failure modes"],
-   [79,2,"UAE hiring administration"]
-  ]},
-  {"file":
    "incident-response.md",
-   "hash":"403cd64e0a",
+   "hash":"02aa24a751",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1253,7 +1215,7 @@
   ]},
   {"file":
    "meeting-retro.md",
-   "hash":"58b60107af",
+   "hash":"8ac986a1e1",
    "tags":[
    "cause","change","facts","three","changes","client","project","first"
   ],"sections":[
@@ -1276,7 +1238,7 @@
   ]},
   {"file":
    "ops-review.md",
-   "hash":"d2248d0000",
+   "hash":"fce01866f9",
    "tags":[
    "metrics","done","line","client","review","changes","frameworks",
    "item"
@@ -1291,9 +1253,9 @@
   ]},
   {"file":
    "quality-system.md",
-   "hash":"ef3b5c388d",
+   "hash":"4f97928588",
    "tags":[
-   "error","cause","client","gates","review","items","code","action"
+   "error","cause","client","gates","review","items","check","code"
   ],"sections":[
    [1,1,"Quality system"],
    [12,2,"Review gates"],
@@ -1305,9 +1267,9 @@
   ]},
   {"file":
    "retention-schedule.md",
-   "hash":"b1344cc0ea",
+   "hash":"93ec143036",
    "tags":[
-   "data","deletion","list","client","record","tool","schedule",
+   "data","deletion","client","list","record","tool","schedule",
    "contract"
   ],"sections":[
    [1,1,"Retention schedule for client data and files"],
@@ -1321,37 +1283,37 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"a141b06abe",
+   "hash":"c2374f1537",
    "tags":[
-   "decision","numbers","cost","reviews","client","first","hours",
-   "meeting"
+   "decision","numbers","client","meeting","owner","reviews","cost",
+   "first"
   ],"sections":[
    [1,1,"Leadership and client reviews in the room"],
-   [27,2,"What a senior does, in order"],
-   [39,2,"Build the pack, step by step"],
-   [64,2,"Defend a call with data"],
-   [91,2,"Hard-questions sheet"],
-   [100,2,"Lead standards by influence"],
-   [121,2,"After the meeting"],
-   [128,2,"Worked example (the new-client capacity call)"],
-   [150,2,"Failure modes"]
+   [29,2,"What a senior does, in order"],
+   [41,2,"Build the pack, step by step"],
+   [66,2,"Defend a call with data"],
+   [93,2,"Hard-questions sheet"],
+   [102,2,"Lead standards by influence"],
+   [123,2,"After the meeting"],
+   [130,2,"Worked example (the new-client capacity call)"],
+   [151,2,"Failure modes"]
   ]},
   {"file":
    "scope-and-new-orders.md",
-   "hash":"69af2c19b2",
+   "hash":"b484dc6103",
    "tags":[
-   "hours","client","rounds","orders","scope","work","change","price"
+   "hours","client","order","rounds","work","scope","change","free"
   ],"sections":[
    [1,1,"Scope control and scope changes (the operations side)"],
-   [37,2,"What a senior does, in order"],
-   [48,2,"Detect from hours and approvals"],
-   [74,2,"Measure the change (hours and calendar, no price)"],
-   [93,2,"Hold and release"],
-   [108,2,"Report to the Managing Director"],
-   [115,2,"Worked example (Daleel Home Care, one month)"],
-   [135,2,"The memo to the Managing Director"],
-   [188,2,"Failure modes"],
-   [200,2,"Choosing"]
+   [39,2,"What a senior does, in order"],
+   [50,2,"Detect from hours and approvals"],
+   [76,2,"Measure the change (hours and calendar, no price)"],
+   [95,2,"Hold and release"],
+   [110,2,"Report to the Managing Director"],
+   [117,2,"Worked example (Daleel Home Care, one month)"],
+   [139,2,"The memo to the Managing Director"],
+   [192,2,"Failure modes"],
+   [204,2,"Choosing"]
   ]},
   {"file":
    "service-levels-arabic.md",
@@ -1368,22 +1330,22 @@
   ]},
   {"file":
    "sign-off-gates.md",
-   "hash":"c1671d8b89",
+   "hash":"b1787ded7b",
    "tags":[
-   "checklist","checks","signs","sign-off","gates","dates","manager",
+   "checklist","checks","sign-off","signs","gates","dates","manager",
    "failed"
   ],"sections":[
    [1,1,"Sign-off gates"],
    [14,2,"Who signs what (per org/artifacts.json)"],
-   [28,2,"project-plan"],
-   [44,2,"landing-page-build"],
-   [57,2,"qa-report"],
-   [66,2,"ops-review and sop (before the Managing Director signs …"],
-   [76,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [92,2,"Failure modes"],
-   [103,2,"Choosing"],
-   [118,2,"Traps"]
+   [26,2,"project-plan"],
+   [42,2,"landing-page-build"],
+   [55,2,"qa-report"],
+   [64,2,"ops-review and sop (before the Managing Director signs …"],
+   [74,2,"Decision points"],
+   [85,2,"Quality gate"],
+   [90,2,"Failure modes"],
+   [101,2,"Choosing"],
+   [116,2,"Traps"]
   ]},
   {"file":
    "sop-writing.md",
@@ -1402,22 +1364,22 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"c6902f3ab2",
+   "hash":"50e0d44d1c",
    "tags":[
    "plan","covers","cent","report","date","manager","managing",
    "objectives"
   ],"sections":[
    [1,1,"Team leadership and performance management"],
-   [24,2,"What a senior does, in order"],
-   [36,2,"Set objectives"],
-   [63,2,"Cadence"],
-   [79,2,"Coach: how, not what"],
-   [95,2,"When performance slips"],
-   [114,3,"The UAE rules that bound the formal steps"],
-   [141,2,"Succession and cover"],
-   [156,2,"Load, hours and wellbeing"],
-   [164,2,"Worked example (the project manager, Q4)"],
-   [182,2,"Failure modes"]
+   [23,2,"What a senior does, in order"],
+   [35,2,"Set objectives"],
+   [62,2,"Cadence"],
+   [78,2,"Coach: how, not what"],
+   [94,2,"When performance slips"],
+   [113,3,"The UAE rules that bound the formal steps"],
+   [139,2,"Succession and cover"],
+   [154,2,"Load, hours and wellbeing"],
+   [162,2,"Worked example (the project manager, Q4)"],
+   [180,2,"Failure modes"]
   ]},
   {"file":
    "tool-governance.md",
@@ -1434,7 +1396,7 @@
   ]},
   {"file":
    "usage-recording.md",
-   "hash":"f5cd0a7259",
+   "hash":"be8a908085",
    "tags":[
    "call","step","file","usage","shows","cost","delivery","provider"
   ],"sections":[
@@ -1447,25 +1409,24 @@
    [75,2,"Effort"]
   ]},
   {"file":
-   "vendors-freelancers.md",
-   "hash":"c86d99c3ff",
+   "vendors.md",
+   "hash":"11f3a4536b",
    "tags":[
-   "vendors","payment","brief","bank","contracts","rates","clients",
-   "data"
+   "vendors","payment","brief","needed","tool","bank","contracts","files"
   ],"sections":[
-   [1,1,"Vendors and freelancers"],
-   [16,2,"Steps"],
-   [53,2,"Rates"],
-   [60,2,"Decision points"],
-   [68,2,"Quality gate"],
-   [73,2,"Failure modes"],
-   [82,2,"Choosing"]
+   [1,1,"Vendors"],
+   [19,2,"Steps"],
+   [58,2,"Rates"],
+   [64,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [74,2,"Failure modes"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "watch-rules.md",
-   "hash":"1834906574",
+   "hash":"3275dbe983",
    "tags":[
-   "rules","alerts","budget","client","watch","cause","queue","spend"
+   "alerts","rules","budget","client","watch","cause","queue","spend"
   ],"sections":[
    [1,1,"Watch rules: what is watched, when it alerts, who is to…"],
    [16,2,"What this is built on"],
@@ -1478,16 +1439,16 @@
   ]},
   {"file":
    "website-launch-signoff.md",
-   "hash":"afbb90c133",
+   "hash":"13137ad126",
    "tags":[
-   "records","site","step","page","data","launch","consent","order"
+   "records","site","step","page","data","order","launch","client"
   ],"sections":[
    [1,1,"Playbook: sign off a website launch"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [25,2,"Steps"],
-   [85,2,"Failure modes"],
-   [94,2,"Effort"]
+   [84,2,"Failure modes"],
+   [93,2,"Effort"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1501,7 +1462,7 @@
   ]},
   {"file":
    "resource-confirmation.md",
-   "hash":"d3ba755337",
+   "hash":"bc80c6e357",
    "tags":[
    "date","agents","client","hours","month","person","role","tools"
   ],"sections":[
@@ -1526,9 +1487,9 @@
   ]},
   {"file":
    "usage-report.md",
-   "hash":"4c7e966b8d",
+   "hash":"87ea8e28e3",
    "tags":[
-   "call","cost","providers","unknown","yyyy-mm-dd","step","totals",
+   "call","providers","unknown","cost","yyyy-mm-dd","step","totals",
    "name"
   ],"sections":[
    [1,1,"Template: usage-report"]

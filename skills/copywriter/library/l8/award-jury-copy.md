@@ -14,10 +14,10 @@ matter, they are checked on the awarding body's own page on the day.
   strategy, 50 per cent impact and results [S9704]. Eligibility
   depends on earlier wins or shortlists and changes by year; read the
   current rules.
-- Effie: four sections, challenge and objectives, insights and
-  strategy, bringing the idea to life, results; results carry the
-  largest share. The weights above were read in a search summary of the
-  entry guide, not in the guide itself; check the guide [S9705].
+- Effie: four sections, challenge and objectives, insights and strategy,
+  bringing the idea to life, results; results carry the largest share. The
+  weights above were read in a search summary of the entry guide, not in the
+  guide itself; check the guide [S9705] [unverified].
 - Craft awards (D&AD, Cannes craft): judge the quality of the words and
   how they lift the idea. The criteria pages were not readable here;
   read the current entry kit before entering [judgment].

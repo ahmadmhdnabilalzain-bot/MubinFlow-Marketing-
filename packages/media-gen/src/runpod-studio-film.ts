@@ -9,6 +9,7 @@
 // The endpoint id and the key are the host's; nothing here reads the
 // environment. Costs are not computed here: the host's money check
 // runs before this is called.
+import { limited } from "./ask-limit";
 import {
   claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
   scope, unknownWords, type Claim,
@@ -172,7 +173,11 @@ async function submit(deps: FilmDeps, key: string, base: string,
       headers: head(key), body: JSON.stringify({ input,
         policy: { executionTimeout: 600_000, ttl: 1_800_000 } }) });
   } catch (e) {
-    if (!mayHaveBeenTaken(e)) open.drop();
+    if (!mayHaveBeenTaken(e)) {
+      open.drop();
+      return no("failed", scrub("runpod film: nothing was sent ("
+        + `${(e as Error)?.message ?? e})`, key));
+    }
     return no("failed", scrub("runpod film: the submit went out and no "
       + `answer came; it may have been accepted (${
         (e as Error)?.message ?? e})`, key));
@@ -191,6 +196,23 @@ async function submit(deps: FilmDeps, key: string, base: string,
   return { id: String(j.id) };
 }
 
+/** The sent job, waited for and read. */
+async function made(d: Parameters<typeof waitFor>[0], key: string,
+  base: string, sent: { id: string }, open: Claim): Promise<FilmAnswer> {
+  const done = await waitFor(d, key, base, sent.id);
+  // unreadable is left open; an end or a cancel closes the record
+  if ("ok" in done) {
+    if (done.ok || !/status unreadable/.test(done.message)) open.drop();
+    return done;
+  }
+  const out = answerOf(done, sent.id, key);
+  bookEnd(sent.id, { ok: out.ok,
+    ...(out.ok ? {} : { reason: out.message }) });
+  if (out.ok) return { ...out, stored: () => open.drop() };
+  open.drop();
+  return out;
+}
+
 /** Films a built site or a public page on the GPU studio. A film
  * already sent for this ask is collected, not bought again. */
 export async function filmSite(ask: FilmAsk, deps: FilmDeps):
@@ -204,6 +226,7 @@ Promise<FilmAnswer> {
   const jobs = deps.jobs
     ?? (deps.http === fetchHttp ? paidJobsDir() : undefined);
   const base = `${BASE}/${deps.endpointId}`;
+  const secret = deps.key;
   const input = filmInput(ask);
   const key = jobs ? jobKey("film", scope(deps.client), deps.endpointId,
     input) : "";
@@ -213,21 +236,14 @@ Promise<FilmAnswer> {
     if (heldUnknown(open.rec)) {
       return no("failed", `runpod film: ${unknownWords(jobs!, key)}`);
     }
-    const sent = open.rec?.id ? { id: open.rec.id }
-      : await submit(d, deps.key, base, input, open);
-    if ("ok" in sent) return sent;
-    const done = await waitFor(d, deps.key, base, sent.id);
-    // unreadable is left open; an end or a cancel closes the record
-    if ("ok" in done) {
-      if (done.ok || !/status unreadable/.test(done.message)) open.drop();
-      return done;
-    }
-    const out = answerOf(done, sent.id, deps.key);
-    bookEnd(sent.id, { ok: out.ok,
-      ...(out.ok ? {} : { reason: out.message }) });
-    if (out.ok) return { ...out, stored: () => open.drop() };
-    open.drop();
-    return out;
+    // a new film is asked twice at most for the order (ask-limit.ts)
+    if (open.rec?.id) return await made(d, secret, base,
+      { id: open.rec.id }, open);
+    return await limited({ jobs, client: deps.client, url: base,
+      body: input }, async () => {
+      const sent = await submit(d, secret, base, input, open);
+      return "ok" in sent ? sent : made(d, secret, base, sent, open);
+    }, (why) => no("refused", `runpod film: ${why}`));
   } finally {
     open.done();
   }

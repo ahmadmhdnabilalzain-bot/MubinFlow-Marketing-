@@ -7,8 +7,7 @@ AED 380 a person and a six-week course at AED 1,650. Site: 520
 sessions a month (70 per cent phone, a small Arabic share). GA4 sees 9
 WhatsApp taps, 3 calls and 2 forms a month: 14. Hind's inbox shows 27
 new chats last month, many from Instagram. Three bookings: two
-workshops and one course. Agency budget AED 1,200 per period for 3
-periods.
+workshops and one course. The order is one round of work over 90 days.
 
 Hind asks for: (a) an A/B test of button colour, headline, hero photo
 and price display, with winners by month end; (b) heatmaps and
@@ -71,10 +70,10 @@ one bundle, and measure before and after.
 
 Method: small and cheap, graded B only when two methods agree.
 
-- A first-click check: eight people from past workshops, on a phone,
+- A first-click check: eight blind task-visitor runs on a phone page,
   one task, "Where would you tap to book the six-week course?". Write
   the pass line before: at least 6 of 8 first taps on the right
-  button. Their consent, no names stored; a AED 30 voucher each.
+  button. Model runs: a lead until a second source agrees.
 - Twenty recordings from the two pages below, to see where readers
   stop. Questions first: "where do people stop on the course page?".
 - Hind's own words: read 15 chat starts for the first question asked
@@ -88,8 +87,8 @@ retention.
 - Pages: the home page and the six-week course page only. Two weeks;
   then switch off. Not "every page".
 - Strict masking on the booking form page; inputs masked everywhere;
-  no payment page, no Arabic-only page without a reader; notice text
-  to the client's named signer; retention at the tool's shortest
+  no payment page; recording starts only after the visitor opts in;
+  notice text to the client's named signer; retention at the tool's shortest
   (up to 30 days for Clarity [S33]). No clips exported.
 - At 520 sessions, two weeks gives about 240 sessions: sample 20, in
   one segment (phone), record what was seen, stop.
@@ -110,32 +109,29 @@ Method: for each request, name the reason, then the replacement.
   what the visitor needs first (price, date, place, proof), keep
   those principles, and use Hind's own photographs and words.
 
-## 7. The 90-day budget line (AED 3,600)
+## 7. The 90-day work list
 
-Method: lines that sum to the budget, with a 10 per cent reserve.
+Method: the work in order, with no price figure (5ca).
 
-- Counting set-up and the hand log: 450.
-- First-click check with eight people, vouchers 240 included: 590.
-- Two-page recording and review: 400.
-- Bundled first-screen and page fixes: 1,200.
-- Reserve (10 per cent): 360.
-- Three monthly read-outs at 200: 600.
-- Sum: 450 + 590 + 400 + 1,200 + 360 + 600 = 3,600.
+- Counting set-up and the hand log.
+- First-click check with eight task-visitor runs.
+- Two-page recording and review.
+- Bundled first-screen and page fixes.
+- Read-outs inside the order's 90 days.
 
 ## 8. The guarantee clause, and the reply
 
-Do not sign; people sign, not the agent. Send to the performance-lead
-and account manager. Proposal that can be kept: baseline counted by
-day 14; page fixes live by day 30; one review call a quarter;
+Do not sign, and add no clause to the order (4qy). The account manager
+answers in writing. Proposal that can be kept: baseline counted by
+day 14; page fixes live by day 30;
 enquiries read against the baseline with the method stated; "no
 multiple or result is promised". The ceiling is traffic, 520 sessions
 a month, and the owner's reply time.
 
 Reply to Hind: "I will not run four tests: this site would need over
 a year to read them. I will count your enquiries properly, fix what
-is plainly wrong, and check it with eight of your past students. A
+is plainly wrong, and check it with blind task runs. A
 chatbot would answer in your name without anyone reading it, so I
 propose quick replies instead. I will not copy another studio's
 layout, but I will copy what visitors need first. I can't sign a
-double-or-refund clause; I can commit to dated work and a quarterly
-review."
+double-or-refund clause; I can commit to dated work."

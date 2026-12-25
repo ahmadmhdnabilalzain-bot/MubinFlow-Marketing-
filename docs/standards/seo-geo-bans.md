@@ -293,12 +293,13 @@ instruction.
    we measured; no compliance, certification or regulator claims.
 6. Pricing (26, 49): show the pricing model; figures appear only
    where the client (or, for our site, the owner) has released them.
-   Our own prices are parked (4qq): no figure of ours appears.
+   Of our own prices only the two content packages are told (4ro, 4vf).
 7. Item 15 reads: never opt pages out of search or AI features with
    nosnippet or similar unless the client asks.
 8. Item 9 thresholds are Google's floor and the gate's budget on the
-   lab run. Our own bar is LCP within 1 s unthrottled and pages under
-   2 MB (judge floor); field data is a named gap until a real-user
+   lab run. Our pass line is the same 2.5 s on a throttled phone; 1 s
+   unthrottled is a target for text and poster, and no whole-page weight
+   ceiling is fixed (5bb). Field data is a named gap until a real-user
    source exists.
 9. The stricter rule wins where two overlap (4se).
 

@@ -85,7 +85,8 @@ const walk = (lang: Lang) => async () => {
   // 2. the search form: site, sector, areas in the UAE, goals
   expect(appHasRoute(APP, "/start/seo")).toBe(true);
   const form = { site: site.url, sector: "food",
-    areas: ["dubai", "sharjah"], goals: ["enquiries", "ai-answers"] };
+    areas: ["dubai", "sharjah"], goals: ["enquiries", "ai-answers"],
+    languages: ["en", "ar"] };
   for (const [why, i] of [["a private address", form],
     ["no sector", { ...form, sector: "" }],
     ["an area outside the UAE", { ...form, areas: ["london"] }],

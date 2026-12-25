@@ -18,6 +18,7 @@ Answer, unedited apart from line wrapping:
 - people_as_ai_characters_what_they_must_hold: A bearded man in a white thobe;
   AI must hold consistent facial identity, natural hand-to-object interactions
   when rejecting items, and smooth eating and thumbs-up motions.
+  (their answer; we never generate Emirati dress)
 - product_shots: A small plated pastry with caramel drizzle on a white saucer,
   held and eaten by the man from 00:07 to 00:14.
 - set_and_location: Indoor cafe or lounge, seated against a beige tiled wall

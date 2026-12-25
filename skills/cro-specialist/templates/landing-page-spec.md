@@ -6,7 +6,7 @@ Artifact id `landing-page-spec`. Producer: `cro-specialist`. Sign-off:
 approval line is for claims, prices and legal wording on the page; the
 page goes live only when the client releases it (release level,
 LEDGER 4a), after the automated gates pass (`site-judge`, the
-accessibility walk, the machine Arabic check and reader panel). The
+accessibility walk, the Arabic gate). The
 header `Release` line records who released. A field with
 nothing to say reads "Not known:" and how it will be found, or "Not
 applicable:" and why.
@@ -25,7 +25,8 @@ applicable:" and why.
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 - Release: the client's authorised user, YYYY-MM-DD, level <n> |
   standing release name
-- Cold-build read: n blocking questions, YYYY-MM-DD (must be 0)
+- Cold-build read: n blocking questions, YYYY-MM-DD (must be 0;
+  add "self-read" when no separate cold reader ran)
 
 ## Purpose
 - Offer: one line.
@@ -72,9 +73,9 @@ applicable:" and why.
 - WhatsApp route with prefilled text in each language.
 - Call route: tel link and hours.
 - Booking widget: name, or "Not applicable:" and why.
-- Validation and error text in both languages.
+- Validation and error text in every chosen language.
 - Reply promise: who answers and within how many minutes.
-- Thank-you behaviour in both languages.
+- Thank-you behaviour in every chosen language.
 - Consent line under the form: wording and link.
 
 ## Bilingual and RTL

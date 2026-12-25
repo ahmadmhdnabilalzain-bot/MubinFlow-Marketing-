@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // A paid call made by the Claude command line goes through the gateway
 // too (LEDGER 4mn): cap checked first, a line in usage.jsonl either way.
 import assert from "node:assert/strict";
@@ -9,12 +9,13 @@ import { beforeEach, test } from "node:test";
 import {
   gatedCommand, readUsage, readUsageRaw, UsageRefusal, withUsage, writeCap,
 } from "./lib/usage.mjs";
+import { ANSWERS } from "./lib/answer-keep.mjs";
 import { aliasOf, parse } from "./claude-seat.mjs";
 
 let root, dir;
 const as = (fn) => withUsage({ job: "INT-test", step: "gate-1",
-  role: "arabic-seat", root }, fn);
-const spec = { provider: "anthropic", model: "claude-opus-5-5",
+  role: "arabic-editor", root }, fn);
+const spec = { provider: "anthropic", model: "claude-opus-5-6",
   estimateUsd: 0.4 };
 
 beforeEach(() => {
@@ -29,7 +30,7 @@ test("a call is recorded with its model and the cost reported", async () => {
     units: { tokensIn: 10, tokensOut: 5 }, requestId: "s1" })));
   const [l] = readUsage(dir);
   assert.equal(l.provider, "anthropic");
-  assert.equal(l.model, "claude-opus-5-5");
+  assert.equal(l.model, "claude-opus-5-6");
   assert.equal(l.costUsd, 0.1234);
   assert.equal(l.kind, "models");
   assert.equal(l.outcome, "ok");
@@ -65,8 +66,8 @@ test("a call with no job is refused", async () => {
 });
 
 test("the seat tool reads its arguments and maps a model to an alias", () => {
-  assert.equal(aliasOf("claude-opus-5-5"), "opus");
-  assert.equal(aliasOf("claude-sonnet-5-5"), "sonnet");
+  assert.equal(aliasOf("claude-opus-5-6"), "opus");
+  assert.equal(aliasOf("claude-sonnet-5-6"), "sonnet");
   assert.throws(() => parse(["--model", "m"]), /bad argument|required/);
   assert.equal(parse(["--model", "m", "--task", "t", "--out", "o", "--job",
     "INT-x", "--step", "s"]).job, "INT-x");
@@ -95,4 +96,13 @@ test("a stopped run leaves its pending line behind (4mm)", async () => {
   const left = readUsage(dir);
   assert.equal(left.length, 1);
   assert.equal(left[0].outcome, "pending");
+});
+
+test("the answer and the files carried are kept with the call", async () => {
+  await as(() => gatedCommand(spec, async () => ({ costUsd: 0.01,
+    text: "a written answer" })));
+  const l = readUsage(dir).at(-1);
+  assert.equal(fs.readFileSync(path.join(dir, ANSWERS,
+    `${l.callId}.txt`), "utf8"), "a written answer");
+  assert.ok(l.pool.carried.whole.length > 0);
 });

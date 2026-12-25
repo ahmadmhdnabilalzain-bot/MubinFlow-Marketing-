@@ -19,6 +19,7 @@ Answer, unedited apart from line wrapping:
 - people_as_ai_characters_what_they_must_hold: Only a right hand and forearm in
   a white sleeve are visible. An AI character must hold natural five-fingered
   grip anatomy around the cup, consistent skin tone, and crisp sleeve folds.
+  (their answer; we never generate Emirati dress)
 - product_shots: Central close-up hero shot of a small red Costa Coffee takeaway
   cup with a white lid.
 - set_and_location: Outdoor Dubai skyline with the Burj Khalifa blurred in the

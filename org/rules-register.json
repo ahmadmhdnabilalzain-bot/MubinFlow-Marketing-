@@ -238,7 +238,8 @@
     "for English and `IBM Plex Sans Arabic` for Arabic, both ",
     "self-hosted as WOFF2. `SF Pro` and `SF Arabic` are reached ",
     "only through the system stack (`-apple-system`, ",
-    "`system-ui`), never shipped as files."
+    "`system-ui`), never shipped as files. A client brand's own ",
+    "font is kept (4lu)."
    ],
    "applies": [
     "page",
@@ -519,7 +520,8 @@
    "words": [
     "Dividers: 4sd wins. Hairlines are 0.5 px at about 6 per ",
     "cent. Focus rings are not dividers: they stay clearly ",
-    "visible (2 px, accessible contrast) on every control."
+    "visible (a 3 px outline offset 2 px, 3:1 against control ",
+    "and page) on every control."
    ],
    "applies": [
     "page",
@@ -543,7 +545,7 @@
     "Shadows: 4sd wins. A floating layer (dialog, menu, sheet) ",
     "gets its depth from a lighter surface, a top-edge specular ",
     "catch and a very soft ambient occlusion: large blur, at ",
-    "most 8 per cent, tinted with the page's ink, never black."
+    "most 8 per cent, tinted with the page's ink."
    ],
    "applies": [
     "page",
@@ -619,8 +621,9 @@
     "above; Inter (text cut, or the variable font's optical ",
     "size) for body and labels, because Display is drawn for ",
     "large sizes and reads worse small. Arabic: IBM Plex Sans ",
-    "Arabic. Roboto only when a government client must follow ",
-    "the UAE government design system."
+    "Arabic. A client brand's own font is kept (4lu). Roboto ",
+    "only when a government client must follow the UAE ",
+    "government design system."
    ],
    "applies": [
     "page",
@@ -740,13 +743,16 @@
     "group": "Type and hierarchy"
    },
    "words": [
-    "Display headings tracked tight (about -1 to -2 per cent); ",
-    "never letter-spaced lowercase. Body lines 60 to 75 ",
-    "characters. No centred body text longer than three lines."
+    "Display headings tracked tight (-0.02 to -0.04 em from 40 ",
+    "px, -0.01 to -0.02 em from 20 to 40 px); never ",
+    "letter-spaced lowercase, never tracked Arabic. Body lines ",
+    "60 to 75 characters. No centred body text longer than ",
+    "three lines."
    ],
    "applies": [
     "page",
-    "picture"
+    "picture",
+    "arabic"
    ],
    "check": "code",
    "gate": [
@@ -861,7 +867,8 @@
    },
    "words": [
     "Neutrals are tinted with the brand hue; never flat grey ",
-    "such as #888, never pure black #000 or pure white."
+    "such as #888, never pure white. Pure black is free to use ",
+    "(5bb)."
    ],
    "applies": [
     "page",
@@ -872,10 +879,6 @@
    "reason": [
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
-   ],
-   "also": [
-    "pure-black",
-    "white-on-black"
    ],
    "kinds": "website social-content social-campaigns ugc-photo-video"
   },
@@ -1419,12 +1422,14 @@
     "next level, harness the power, navigate the landscape, ",
     "delve, tapestry, testament, journey (for a purchase), \"in ",
     "today's fast-paced world\", \"look no further\", \"whether ",
-    "you're X or Y\", \"it's not just X, it's Y\"."
+    "you're X or Y\", \"it's not just X, it's Y\". The one shared ",
+    "list, both languages: `org/stock-words.json`."
    ],
    "applies": [
     "page",
     "picture",
-    "arabic"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "gate": [
@@ -1541,9 +1546,9 @@
    },
    "words": [
     "Hand-coded inline SVG drawing scenes, objects, products, ",
-    "arches, bottles, people or abstract shapes. Inline SVG is ",
-    "only for 16 to 24 px one-colour UI icons at a 1.25 px ",
-    "stroke."
+    "arches, bottles, people or abstract shapes. Code draws ",
+    "only lettering (5bd), small one-colour UI icons (16 to 24 ",
+    "px, 1.25 px stroke) and bars or lines of real figures."
    ],
    "applies": [
     "page",
@@ -1637,8 +1642,9 @@
     "\"Content approval\"): studio-lit editorial photographs or ",
     "photoreal 3D renders (real glass with caustic refraction, ",
     "architectural shadow, tactile paper and stone), always ",
-    "made with Nano Banana 3 (4sg). No stock or free-library ",
-    "photographs. Never CSS or SVG drawings."
+    "made with our picture models (Nano Banana 3, Flux 3.1 or ",
+    "Muse Image 2, by kind of picture). No stock or ",
+    "free-library photographs. Never CSS or SVG drawings."
    ],
    "applies": [
     "page",
@@ -1713,7 +1719,8 @@
     "group": "Self-audit"
    },
    "words": [
-    "Any <svg> larger than 28 px fails: replace it with a ",
+    "Any <svg> larger than 28 px that is not lettering (5bd) or ",
+    "bars and lines of real figures fails: replace it with a ",
     "photoreal image or a 3D canvas."
    ],
    "applies": [
@@ -1761,11 +1768,11 @@
    },
    "words": [
     "Any flat light-mode card layout in our app or an in-app ",
-    "preview fails: it becomes dark obsidian glass (#08080A ",
-    "void, heavy backdrop blur, 0.5 px hairlines). A client's ",
-    "own site keeps the palette of the concept the client ",
-    "chose, but never flat template cards. #08080A is the ",
-    "deepest void; the brand inks sit above it."
+    "preview fails: it becomes dark obsidian glass (heavy ",
+    "backdrop blur, 0.5 px hairlines). A client's own site ",
+    "keeps the palette of the concept the client chose, but ",
+    "never flat template cards. Pure black is free to use ",
+    "(5bb)."
    ],
    "applies": [
     "page",
@@ -2254,27 +2261,6 @@
    "kinds": "website"
   },
   {
-   "id": "ui3-023",
-   "source": {
-    "ledger": "4sh",
-    "file": "docs/standards/ui-bans-3.md",
-    "n": 23,
-    "group": "Typography and readability"
-   },
-   "words": [
-    "Never use pure #FFFFFF text on pure #000000 backgrounds ",
-    "(causes visual halation/eye strain)."
-   ],
-   "applies": [
-    "page"
-   ],
-   "check": "code",
-   "gate": [
-    "white-on-black"
-   ],
-   "kinds": "website"
-  },
-  {
    "id": "ui3-024",
    "source": {
     "ledger": "4sh",
@@ -2702,27 +2688,6 @@
    "kinds": "website"
   },
   {
-   "id": "ui3-044",
-   "source": {
-    "ledger": "4sh",
-    "file": "docs/standards/ui-bans-3.md",
-    "n": 44,
-    "group": "Color, surfaces and lighting"
-   },
-   "words": [
-    "Never use pure #000000 void backgrounds without subtle ",
-    "tonal elevation (#070709, #0D0D11)."
-   ],
-   "applies": [
-    "page"
-   ],
-   "check": "code",
-   "gate": [
-    "pure-black"
-   ],
-   "kinds": "website"
-  },
-  {
    "id": "ui3-045",
    "source": {
     "ledger": "4sh",
@@ -2862,8 +2827,8 @@
    },
    "words": [
     "Never invert colors lazily for dark mode (dark mode ",
-    "requires re-tuned elevation and contrast, not #FFFFFF -> ",
-    "#000000)."
+    "requires re-tuned elevation and contrast, not a straight ",
+    "#FFFFFF -> #000000 swap)."
    ],
    "applies": [
     "page"
@@ -11686,9 +11651,7 @@
     "card"
    ],
    "check": "code",
-   "gate": [
-    "card:text"
-   ],
+   "planned": "card-gates",
    "kinds": "logo-and-identity"
   },
   {
@@ -15140,8 +15103,8 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-3.md`. Two ",
-    "rulings stand:"
+    "`docs/history/chat-owner-2026-12-06-3.md`. Two rulings ",
+    "stand:"
    ],
    "applies": [
     "copy"
@@ -15163,8 +15126,8 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-4.md`. The ",
-    "client chooses what content is made, one of two ways:"
+    "`docs/history/chat-owner-2026-12-06-4.md`. The client ",
+    "chooses what content is made, one of two ways:"
    ],
    "applies": [
     "copy"
@@ -15184,7 +15147,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-5.md`."
+    "`docs/history/chat-owner-2026-12-06-5.md`."
    ],
    "applies": [
     "copy"
@@ -15205,9 +15168,8 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-6.md`: nine ",
-    "skills of a video editor that the content agents must ",
-    "hold."
+    "`docs/history/chat-owner-2026-12-06-6.md`: nine skills of ",
+    "a video editor that the content agents must hold."
    ],
    "applies": [
     "flow",
@@ -15227,7 +15189,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-7.md`."
+    "`docs/history/chat-owner-2026-12-06-7.md`."
    ],
    "applies": [
     "copy"
@@ -15249,7 +15211,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-9.md`."
+    "`docs/history/chat-owner-2026-12-06-9.md`."
    ],
    "applies": [
     "copy"
@@ -15269,10 +15231,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-10.md`. A piece ",
-    "is made at the size its destinations will really show, ",
-    "never above: a larger render costs more to make and is ",
-    "squeezed by the platform anyway."
+    "`docs/history/chat-owner-2026-12-06-10.md`. A piece is ",
+    "made at the size its destinations will really show, never ",
+    "above: a larger render costs more to make and is squeezed ",
+    "by the platform anyway."
    ],
    "applies": [
     "picture",
@@ -15294,7 +15256,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-11.md`."
+    "`docs/history/chat-owner-2026-12-06-11.md`."
    ],
    "applies": [
     "copy"
@@ -15315,7 +15277,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-12.md`."
+    "`docs/history/chat-owner-2026-12-06-12.md`."
    ],
    "applies": [
     "copy"
@@ -15336,10 +15298,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-13.md`. Each ",
+    "`docs/history/chat-owner-2026-12-06-13.md`. Each ",
     "platform's own interface stays the first route (4b). A ",
     "scheduling platform, a service that already holds the ",
-    "platforms' approvals and offers one interface to m"
+    "platforms' approvals and offers one interface to many of"
    ],
    "applies": [
     "copy"
@@ -15358,10 +15320,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-14.md`. Every ",
-    "platform on the client's screen has a box where the client ",
-    "can enter the credentials of its own developer application ",
-    "for that platform (a key, a key and secr"
+    "`docs/history/chat-owner-2026-12-06-14.md`. Every platform ",
+    "on the client's screen has a box where the client can ",
+    "enter the credentials of its own developer application for ",
+    "that platform (a key, a key and secret, or"
    ],
    "applies": [
     "copy"
@@ -15382,10 +15344,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-15.md`. The ",
-    "agents must be able to do on a platform what a senior ",
-    "specialist does in its advertising manager: choose the ",
-    "type of campaign, set every parameter, build and ch"
+    "`docs/history/chat-owner-2026-12-06-15.md`. The agents ",
+    "must be able to do on a platform what a senior specialist ",
+    "does in its advertising manager: choose the type of ",
+    "campaign, set every parameter, build and choose au"
    ],
    "applies": [
     "flow",
@@ -15409,10 +15371,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-16.md`. The ",
-    "measure of access is what a marketing agency asks of a ",
-    "client it takes on. The packs already hold that list as a ",
-    "document, the access checklist (`skills/client-"
+    "`docs/history/chat-owner-2026-12-06-16.md`. The measure of ",
+    "access is what a marketing agency asks of a client it ",
+    "takes on. The packs already hold that list as a document, ",
+    "the access checklist (`skills/client-onboard"
    ],
    "applies": [
     "copy"
@@ -15432,8 +15394,8 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-17.md`. It is ",
-    "the client's own setting, separate from the review switch:"
+    "`docs/history/chat-owner-2026-12-06-17.md`. It is the ",
+    "client's own setting, separate from the review switch:"
    ],
    "applies": [
     "copy"
@@ -15452,7 +15414,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-18.md`."
+    "`docs/history/chat-owner-2026-12-06-18.md`."
    ],
    "applies": [
     "copy"
@@ -15471,10 +15433,9 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-19.md`. The ",
-    "operator has no Arabic reviewer, so the product may not ",
-    "depend on one. The lead's way of managing it, in three ",
-    "layers:"
+    "`docs/history/chat-owner-2026-12-06-19.md`. The operator ",
+    "has no Arabic reviewer, so the product may not depend on ",
+    "one. The lead's way of managing it, in three layers:"
    ],
    "applies": [
     "arabic",
@@ -15496,9 +15457,9 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-20.md`: ",
-    "knowledge, judgement and workflow of a senior editor and ",
-    "creator. Where each part lives, and what is added:"
+    "`docs/history/chat-owner-2026-12-06-20.md`: knowledge, ",
+    "judgement and workflow of a senior editor and creator. ",
+    "Where each part lives, and what is added:"
    ],
    "applies": [
     "flow",
@@ -15519,10 +15480,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-21.md`. ",
-    "Knowledge in a pack is not the test. The test is the work: ",
-    "content that stands beside what the six agencies the owner ",
-    "named publish, and is better."
+    "`docs/history/chat-owner-2026-12-06-21.md`. Knowledge in a ",
+    "pack is not the test. The test is the work: content that ",
+    "stands beside what the six agencies the owner named ",
+    "publish, and is better."
    ],
    "applies": [
     "copy"
@@ -15548,10 +15509,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-22.md`. The ",
-    "agents judge from measurements and still frames; what ",
-    "needs eyes on moving picture or ears was marked for a ",
-    "person. The owner's ruling: find a tool that watches"
+    "`docs/history/chat-owner-2026-12-06-22.md`. The agents ",
+    "judge from measurements and still frames; what needs eyes ",
+    "on moving picture or ears was marked for a person. The ",
+    "owner's ruling: find a tool that watches and li"
    ],
    "applies": [
     "picture",
@@ -15574,9 +15535,9 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-24.md`. Every ",
-    "piece of media the module has approved can be seen and ",
-    "played inside the app."
+    "`docs/history/chat-owner-2026-12-06-24.md`. Every piece of ",
+    "media the module has approved can be seen and played ",
+    "inside the app."
    ],
    "applies": [
     "copy"
@@ -15603,9 +15564,8 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-26.md`. The ",
-    "agency gains an eighteenth role, the Arabic language ",
-    "editor."
+    "`docs/history/chat-owner-2026-12-06-26.md`. The agency ",
+    "gains an eighteenth role, the Arabic language editor."
    ],
    "applies": [
     "arabic",
@@ -15629,8 +15589,8 @@
     "The owner attached a thirty-one section specification of a ",
     "professional media content creator and editor agent and ",
     "asked whether we have all of it ",
-    "(`docs/direction/2026-12-06-owner-direction-27.md`, with ",
-    "the document beside it). The lead re"
+    "(`docs/history/chat-owner-2026-12-06-27.md`, with the ",
+    "document beside it). The lead reads it"
    ],
    "applies": [
     "flow"
@@ -15710,7 +15670,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-30.md`."
+    "`docs/history/chat-owner-2026-12-06-30.md`."
    ],
    "applies": [
     "copy"
@@ -15773,8 +15733,8 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-32.md`. A lead ",
-    "on another account takes over on the integration branch."
+    "`docs/history/chat-owner-2026-12-06-32.md`. A lead on ",
+    "another account takes over on the integration branch."
    ],
    "applies": [
     "copy"
@@ -15834,10 +15794,10 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-33.md`. He gave ",
-    "the client's address again (kept outside the repository), ",
-    "said he had seen no generated piece, sent six public links ",
-    "to skills and tools for motion graphics"
+    "`docs/history/chat-owner-2026-12-06-33.md`. He gave the ",
+    "client's address again (kept outside the repository), said ",
+    "he had seen no generated piece, sent six public links to ",
+    "skills and tools for motion graphics, and a"
    ],
    "applies": [
     "flow",
@@ -15919,7 +15879,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-36.md`."
+    "`docs/history/chat-owner-2026-12-06-36.md`."
    ],
    "applies": [
     "copy"
@@ -15940,7 +15900,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-37.md`."
+    "`docs/history/chat-owner-2026-12-06-37.md`."
    ],
    "applies": [
     "copy"
@@ -16007,7 +15967,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-38.md`."
+    "`docs/history/chat-owner-2026-12-06-38.md`."
    ],
    "applies": [
     "copy"
@@ -16026,7 +15986,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-39.md`."
+    "`docs/history/chat-owner-2026-12-06-39.md`."
    ],
    "applies": [
     "copy"
@@ -16046,7 +16006,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-40.md`."
+    "`docs/history/chat-owner-2026-12-06-40.md`."
    ],
    "applies": [
     "copy"
@@ -16067,7 +16027,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-42.md`."
+    "`docs/history/chat-owner-2026-12-06-42.md`."
    ],
    "applies": [
     "copy"
@@ -16106,7 +16066,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-44.md`."
+    "`docs/history/chat-owner-2026-12-06-44.md`."
    ],
    "applies": [
     "copy"
@@ -16127,9 +16087,9 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-45.md`. He ",
-    "restates earlier rulings (the checkboxes, the two budgets, ",
-    "the set-up screen of 4o) and corrects the lead:"
+    "`docs/history/chat-owner-2026-12-06-45.md`. He restates ",
+    "earlier rulings (the checkboxes, the two budgets, the ",
+    "set-up screen of 4o) and corrects the lead:"
    ],
    "applies": [
     "copy"
@@ -16148,7 +16108,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-46.md`."
+    "`docs/history/chat-owner-2026-12-06-46.md`."
    ],
    "applies": [
     "copy"
@@ -16169,7 +16129,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-47.md`."
+    "`docs/history/chat-owner-2026-12-06-47.md`."
    ],
    "applies": [
     "copy"
@@ -16189,7 +16149,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-06-owner-direction-48.md`."
+    "`docs/history/chat-owner-2026-12-06-48.md`."
    ],
    "applies": [
     "copy"
@@ -16308,7 +16268,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-07-owner-direction-51.md`."
+    "`docs/history/chat-owner-2026-12-07-51.md`."
    ],
    "applies": [
     "copy"
@@ -16328,7 +16288,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-07-owner-direction-52.md`."
+    "`docs/history/chat-owner-2026-12-07-52.md`."
    ],
    "applies": [
     "copy"
@@ -16377,9 +16337,9 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-07-owner-direction-53.md`. Phase ",
-    "1's confirmation of 2026-12-07 is withdrawn until these ",
-    "hold on the example client."
+    "`docs/history/chat-owner-2026-12-07-53.md`. Phase 1's ",
+    "confirmation of 2026-12-07 is withdrawn until these hold ",
+    "on the example client."
    ],
    "applies": [
     "copy"
@@ -16399,7 +16359,7 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-07-owner-direction-54.md`."
+    "`docs/history/chat-owner-2026-12-07-54.md`."
    ],
    "applies": [
     "arabic",
@@ -16484,8 +16444,8 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-07-owner-direction-56.md`. This ",
-    "replaces the last point of 4bp: figures the client holds ",
+    "`docs/history/chat-owner-2026-12-07-56.md`. This replaces ",
+    "the last point of 4bp: figures the client holds ",
     "(enquiries, capacity, reply times) are not asked."
    ],
    "applies": [
@@ -16526,9 +16486,9 @@
    },
    "words": [
     "The owner's words are in ",
-    "`docs/direction/2026-12-07-owner-direction-57.md`. - **The ",
-    "owner is shown the interface**: screens are sent to him, ",
-    "not described."
+    "`docs/history/chat-owner-2026-12-07-57.md`. - **The owner ",
+    "is shown the interface**: screens are sent to him, not ",
+    "described."
    ],
    "applies": [
     "copy"
@@ -18690,7 +18650,7 @@
    "check": "code",
    "evidence": [
     "tools/rules-u08b.test.mjs",
-    "skills/costing-analyst/scripts/field-work-quote.test.mjs"
+    "skills/costing/scripts/field-work-quote.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -21727,7 +21687,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/site-rule.test.ts"
+    "packages/domain-connect/tests/route.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -22406,9 +22366,9 @@
    "words": [
     "Owner handed over a benchmark of horizonx.so and a ",
     "blueprint for beating it, filed as ",
-    "`docs/direction/horizonx-blueprint.md`. The lead's ",
-    "reading: it is direction under 4ng and 4nh, not a spec to ",
-    "copy. Its scorecard (section 12: thirteen cap"
+    "`docs/history/chat-owner-horizonx-blueprint.md`. The ",
+    "lead's reading: it is direction under 4ng and 4nh, not a ",
+    "spec to copy. Its scorecard (section 12: thi"
    ],
    "applies": [
     "copy"
@@ -22527,11 +22487,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/assisted-login.test.ts",
-    "packages/domain-connect/tests/assisted-run.test.ts",
-    "packages/domain-connect/tests/assisted-path.test.ts",
-    "packages/domain-connect/tests/assisted-mock.test.ts",
-    "apps/web/tests/help-assisted.test.ts"
+    "apps/web/tests/help-assisted.test.ts",
+    "tools/no-client-password.test.mjs"
    ],
    "kinds": "all"
   },
@@ -22612,6 +22569,9 @@
     "also thinking like beginners\""
    ],
    "applies": [
+    "picture",
+    "logo",
+    "seo",
     "flow"
    ],
    "check": "code",
@@ -22625,7 +22585,7 @@
     "packages/piece-make/tests/social.test.ts",
     "tools/floor-social.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4nu",
@@ -23209,7 +23169,8 @@
     "literally everything\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23269,7 +23230,8 @@
     "or opus are not wasting tokens by splitting into frames\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23290,7 +23252,10 @@
     "\"actually this way better even\""
    ],
    "applies": [
-    "picture"
+    "arabic",
+    "picture",
+    "flow",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -25632,8 +25597,11 @@
     "services breakdown\""
    ],
    "applies": [
+    "picture",
     "logo",
-    "card"
+    "card",
+    "seo",
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -25642,7 +25610,7 @@
     "tools/knowledge-pool.test.mjs",
     "tools/knowledge-pool.test.mjs"
    ],
-   "kinds": "logo-and-identity"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4tx",
@@ -25679,6 +25647,7 @@
     "whatever\""
    ],
    "applies": [
+    "picture",
     "flow"
    ],
    "check": "code",
@@ -25687,7 +25656,7 @@
     "tools/gen-loop-scan.test.mjs",
     "tools/gen-loop-live.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4tz",
@@ -28979,7 +28948,9 @@
    "check": "code",
    "evidence": [
     "tools/client-profile.test.mjs",
-    "packages/host-prod/tests/client-profile.test.ts"
+    "tools/client-profile-order.test.mjs",
+    "packages/host-prod/tests/client-profile.test.ts",
+    "packages/host-prod/tests/profile-kept.test.ts"
    ],
    "kinds": "all"
   },
@@ -29558,13 +29529,2110 @@
     "\"fine install what is needed only and skip the rest\""
    ],
    "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/three-video-sources.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5aq",
+   "source": {
+    "ledger": "5aq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont take anyone out. till we finish\""
+   ],
+   "applies": [
     "process"
    ],
    "check": "n/a",
    "reasonKey": "fact",
    "reason": [
-    "fact (ledger map): a one-time order, given out as one ",
-    "brief; its test follows"
+    "fact (ledger map): a one-time order: the record holds the ",
+    "comparison again"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ar",
+   "source": {
+    "ledger": "5ar",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"are basically the standards for us in terms of the ",
+    "quality, editing, vfx, sfx\""
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Guides made from the 21 films reach the film makers, the ",
+    "film making gaps are closed, and each finished film is ",
+    "compared with the bar."
+   ],
+   "also": [
+    "tools/film-bar.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5as",
+   "source": {
+    "ledger": "5as",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"this is not about 480p or 4k. this is about how people ",
+    "are generated in a very realistic way also\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A cast held through every shot, directed acting, a person ",
+    "check of each shot, and a film the owner takes for real ",
+    "beside his examples."
+   ],
+   "also": [
+    "tools/social-genfilm-takes.test.mjs",
+    "tools/social-genfilm-people.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5at",
+   "source": {
+    "ledger": "5at",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea so you need to figure out how to generate realistic ",
+    "stuff. search and find the exact steps\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-genfilm-prepared.test.mjs",
+    "packages/marketing/tests/marketing/services/mk-make.test.ts"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5au",
+   "source": {
+    "ledger": "5au",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i dont want my credits wasted for nothing. unless he is ",
+    "literally auditing and explaining every single aspect of ",
+    "every video then there is no point\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/film-watch-hold.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5av",
+   "source": {
+    "ledger": "5av",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"exactly. its happy wan\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/social-genfilm-prepared.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5aw",
+   "source": {
+    "ledger": "5aw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so confirm first that the pool contains the exact ",
+    "guidelines for every model fully\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/guide-coverage.test.mjs",
+    "tools/review-guide-gate.test.mjs",
+    "packages/media-gen/tests/review-guide-door.test.ts"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ax",
+   "source": {
+    "ledger": "5ax",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"maybe these guidelines for cinematic movies would help\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The guide reaches every film agent's call, the shape set ",
+    "by platform; Blender blocking, title kit and finishing ",
+    "steps, each with a check."
+   ],
+   "also": [
+    "tools/social-genfilm-rules.test.mjs",
+    "tools/social-genfilm-shape.test.mjs",
+    "tools/social-genfilm-title.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ay",
+   "source": {
+    "ledger": "5ay",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea no 4k. 1080p and 720p\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/film-sizes.test.mjs",
+    "packages/media-gen/tests/film-sizes.test.ts",
+    "packages/edit/tests/film-sizes.test.ts"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5az",
+   "source": {
+    "ledger": "5az",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"seems like we have to audit the pool. clearly there are ",
+    "many issues\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One settled answer per question, filed by topic with its ",
+    "authority; a check fails when a pack line says otherwise ",
+    "again."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ba",
+   "source": {
+    "ledger": "5ba",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked how many free rounds of changes a client gets ",
+    "on each social post, one or two: \"1\". Rule: each social ",
+    "piece carries one free round of changes; a website or a ",
+    "logo keeps two (4qr). Silence still approves a social ",
+    "piece after 48"
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order flow counts one round on a social piece, two on ",
+    "a website or a logo; tests on each."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5bb",
+   "source": {
+    "ledger": "5bb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"black is not a rule. relax for 3d but eventually he need ",
+    "to pick one of the 3 options. live 3d, film or 3d made in ",
+    "advance. doesnt have to be exact but cant be slow so we ",
+    "optimize as much as possible\""
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-ui-bans.test.mjs",
+    "tools/site-bar-check.test.mjs",
+    "tools/rich-media-record.test.mjs",
+    "tools/site-optimise.test.mjs",
+    "tools/order-wiring.test.mjs",
+    "tools/sector-bar.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bc",
+   "source": {
+    "ledger": "5bc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"when i say no to something then it should be enforced so ",
+    "no agent can use it\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The list, its blocks and the check are in ",
+    "(org/owner-noes). The noes listed there as gaps still want ",
+    "a block by their dates."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bd",
+   "source": {
+    "ledger": "5bd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"when its a text like a logo for example i dont mind doing ",
+    "it by code but it has to be extremely done well with ",
+    "advanced code language. but objects or anything else is a ",
+    "no\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "logo",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Code-drawn pictures and logo symbols refused on every ",
+    "road; lettering passes only through the craft gate."
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5be",
+   "source": {
+    "ledger": "5be",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"generate the symbol\""
+   ],
+   "applies": [
+    "picture",
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The logo order generates its symbol, makes the clean ",
+    "master and checks it; guides and refusals follow."
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bf",
+   "source": {
+    "ledger": "5bf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"language is always a question asked to the client. ",
+    "whatever he decides will apply\""
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "No order starts without the client's language answer; ",
+    "every gate reads that answer instead of a default."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bg",
+   "source": {
+    "ledger": "5bg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so you didnt audit the pool basically\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every pool file and exam read whole by a second reader, a ",
+    "row each; tools/line-audit.mjs fails while a file has no ",
+    "row."
+   ],
+   "also": [
+    "tools/line-audit.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bh",
+   "source": {
+    "ledger": "5bh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Finish the full audit of the pool, remove conflicts by ",
+    "picking the higher standards specially in visuals. Then ",
+    "start injecting the study of websites we did, double check ",
+    "conflicts again for websites after adding them. Confirm ",
+    "agents are having full access and utilizing the pool ",
+    "perfectly, then start upgrading my website \\\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Audit, conflicts, website studies, conflicts again, proof ",
+    "that the agents use the pool, then mubinflow.ae."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bi",
+   "source": {
+    "ledger": "5bi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i am adding one more product to it. I have attached a ",
+    "reference so the agents know everything about the ",
+    "product.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order's own amendment adds the third product to the ",
+    "signed brief; a test fails when a page set of the site ",
+    "leaves it out."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bj",
+   "source": {
+    "ledger": "5bj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I am granting you approval to generate pictures with nano ",
+    "banana 3 for my website\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Record the go on the order through its own path, for ",
+    "pictures by Nano Banana 3 only; a film or another model ",
+    "stays refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bk",
+   "source": {
+    "ledger": "5bk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the brief is fine. just i think there is no point of ",
+    "mentioning \""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Amend the order with his words; a test fails when a ",
+    "product of this site is marked live or coming soon in its ",
+    "brief, copy or page."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bl",
+   "source": {
+    "ledger": "5bl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you allow our agents' reviews to run at every step of ",
+    "the mubinflow.ae order?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/generation-lift.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bm",
+   "source": {
+    "ledger": "5bm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"make sure its sonnet 5.6 and opus 5.6. no one should be ",
+    "used any old versions\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Move the app default and the guide check to the pair; a ",
+    "call to any other name is refused before it is paid, with ",
+    "a test."
+   ],
+   "also": [
+    "tools/model-ids.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bn",
+   "source": {
+    "ledger": "5bn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"account manager should be sonnet 5.6\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/runtime-models.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bo",
+   "source": {
+    "ledger": "5bo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you confirm version 11 of the mubinflow.ae brief, so ",
+    "the concepts can start?\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Sign version 11 with his words and open the new round; a ",
+    "test fails when Projects or Insurance Brokers does not ",
+    "lead to the form."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bp",
+   "source": {
+    "ledger": "5bp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Which concept should we build the opening from?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "File the pick with his words; a round of concepts cannot ",
+    "be shown until a reader's check against the rules is on ",
+    "record."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bq",
+   "source": {
+    "ledger": "5bq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I will not consider the current pictures as files that I ",
+    "saw. I want that fixed and then regenerate the 5 concepts ",
+    "again. Visually, I'm not talking about what they are. I ",
+    "mean, I want to see the new prompts, like the old prompts ",
+    "against the new prompts, and the old pictures versus the ",
+    "new pictures.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An agent writes each prompt from the guide, a review ",
+    "adjusts it; a picture call without that record is refused ",
+    "by a test."
+   ],
+   "also": [
+    "tools/prompt-door.test.mjs",
+    "packages/media-gen/tests/written-prompt.test.ts",
+    "tools/prompt-set.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5br",
+   "source": {
+    "ledger": "5br",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It doesn't have to be that sharp. It has to be by ",
+    "meaning. So just because the word live is there, that is ",
+    "not an enough excuse to exclude a full section. So I said ",
+    "I don't want this to go by code straight away. We already ",
+    "splitted the pool as per what you confirmed to me earlier ",
+    "by services ... even if the agent will actually go through ",
+    "whatever is in there as a whole section and read it line ",
+    "by line, it would be better than just excluding stuff from ",
+    "a single word\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An agent reads the whole section and judges by meaning; a ",
+    "test fails when a word alone drops a draft."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bs",
+   "source": {
+    "ledger": "5bs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I like concept one. Still, it's my favorite concept out ",
+    "of them all.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An agent picks each screen by what it tells a stranger; ",
+    "the opening's panels are pressed and entered; tests on ",
+    "each."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bt",
+   "source": {
+    "ledger": "5bt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked which of the three depths of 5bb mubinflow.ae ",
+    "uses, with the difference explained: \"live 3d\". Rule: the ",
+    "opening of mubinflow.ae is live 3D, its light made in ",
+    "advance, with a lighter version for weak phones; the owner ",
+    "tries it o"
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "File the choice on the order; the build refuses another ",
+    "depth for it; the owner tries the opening on laptop and ",
+    "phone."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bu",
+   "source": {
+    "ledger": "5bu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I was the one who told you about the 3D. Customers will ",
+    "not be chatting with you that far because at that part ",
+    "already you would have taken the payments from them, and ",
+    "then the agents will continue the rest of the process till ",
+    "they deliver the website ... they have collected all the ",
+    "information they want, they showed the concept, the client ",
+    "selected. So after that, it's purely the agents working ",
+    "with each other. So definitely, this has to be thought of ",
+    "and programmed properly with the right ste"
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The depth is chosen with the pick; a test fails on a step ",
+    "after the pick that asks the client; blind runs prove the ",
+    "plan alone."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bv",
+   "source": {
+    "ledger": "5bv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Are you sure the agent would have asked him for actual ",
+    "screenshots of the app itself? If he doesn't, would the ",
+    "agent be able to access his app and take screenshots? As I ",
+    "said, the agents need to know what to ask and how to act ",
+    "and everything because I'm not gonna be there. It's fully ",
+    "automated.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The interview asks by kind of business, files what comes ",
+    "and captures public pages; concepts wait for it; tests on ",
+    "each."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bw",
+   "source": {
+    "ledger": "5bw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's not only about a tech company. You have to ",
+    "generalize. I cannot keep on giving you example by example ",
+    "... Every client will be different. Every business will be ",
+    "different. So how would the agent actually figure out what ",
+    "he needs to ask? And how will he react? How he will take ",
+    "actions? What tools he has to actually go and take ",
+    "screenshots and stuff like that? Is there any missing ",
+    "tool? These are stuff you really need to confirm. And if ",
+    "they're not there, you need to build them.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A needs list worked backwards and a stranger's check; a ",
+    "table of steps and tools that fails on a step with no ",
+    "reachable tool."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bx",
+   "source": {
+    "ledger": "5bx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It depends on the business ... imagine now we run the ",
+    "app, everything is fine. Next day, a customer comes in and ",
+    "he starts using the service, and the agent is messing up ",
+    "the whole conversation, and we use the order. So we need ",
+    "to make sure that he is acting like a real human in terms ",
+    "of the logic, reasoning, and what to ask, what is missing. ",
+    "Uh, it needs to plan properly because there's no coming ",
+    "back after the client pays.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Practice clients, blind judges, a release gate on the last ",
+    "round, and a second reader on each reply; the stranger ",
+    "before payment."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5by",
+   "source": {
+    "ledger": "5by",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"if his app requires a sign in, then we'll ask him for ",
+    "screenshots ... It's not a rule, yes or no. It's a ",
+    "conversation, open ended questions.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Take the stages, fixed order and set wordings out of the ",
+    "interview in every service; the agent ends it, a second ",
+    "check agrees."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bz",
+   "source": {
+    "ledger": "5bz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"just make sure that there is a sign of a loader or ",
+    "something in the conversation, or the agent will tell the ",
+    "customer, can you hold up with me for some time? ... such ",
+    "things should happen in maximum 2-3 minutes ... never, ",
+    "never, ever a chat gets refreshed or gone or something. It ",
+    "stays even for 1 day ... The moment he texts, it carries ",
+    "on straight away ... The agent will tell him, yes, I'm ",
+    "still with you ... It has to be programmed ... all those ",
+    "need to be archived in his profile properly. So t"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Words kept at once, the turn runs behind, live signs, a ",
+    "word within 3 minutes, one history; a check that no code ",
+    "resets a chat."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ca",
+   "source": {
+    "ledger": "5ca",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i cant finalize prices because i dont have the actual ",
+    "costing.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every price 0 in the one price file; a live order stops ",
+    "before payment, a practice order runs through; no figure ",
+    "is shown."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cb",
+   "source": {
+    "ledger": "5cb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea but the walk in leads where now? i am afraid it ",
+    "doesnt take to the product page where it explains about ",
+    "what is the app about.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every panel of an entered opening leads to a full product ",
+    "page; a build whose opening ends elsewhere is refused by a ",
+    "test."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cc",
+   "source": {
+    "ledger": "5cc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"but it looks extremely outaed. i saw it in the sub ",
+    "session and didnt like it all\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The folio is modelled in Blender and put beside the picked ",
+    "picture; a test refuses an opening shown without that ",
+    "comparison on file."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cd",
+   "source": {
+    "ledger": "5cd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"why didnt the agent think of any of these?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The concept and the build input carry the four moments of ",
+    "the opening; a test refuses a concept or a build that ",
+    "lacks one."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ce",
+   "source": {
+    "ledger": "5ce",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"why the screenshot from app looks very cheap. just a ",
+    "normal card with a picture inside and its all about f&b.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The app's home is remade, examples of several trades ",
+    "filed; a test refuses a screen set of our own whose ",
+    "examples are one trade."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cf",
+   "source": {
+    "ledger": "5cf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"anyway the whole app visuals will be changed later cause ",
+    "the existing ones are way too far from my standard.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page and its look sheet are filed; the whole app ",
+    "is then its own job, started when the owner says so."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cg",
+   "source": {
+    "ledger": "5cg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"these stuff need to be considered in the app\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page is checked against each point marked first; ",
+    "a check fails when a point is missing without its reason."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ch",
+   "source": {
+    "ledger": "5ch",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, with a second list, on how pictures and films load, ",
+    "open, play, compare and are approved, kept whole in ",
+    "`docs/standards/app-look-owner-2.md`: \"these too\". Rule: ",
+    "the app's new look is held to it as to the first list ",
+    "(5cg), as set out"
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page is checked against each point marked first; ",
+    "a check fails when a point is missing without its reason."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5ci",
+   "source": {
+    "ledger": "5ci",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"keep all screens in english in terms of app screenshot\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The site's panels and product pages take their screens ",
+    "from one list of files; a test refuses an Arabic screen of ",
+    "our apps in it."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cj",
+   "source": {
+    "ledger": "5cj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all apps have arabic and english but most people in UAE ",
+    "use english for business\""
+   ],
+   "applies": [
+    "arabic",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order holds his words as an amendment; the Insurance ",
+    "Brokers page states both languages; the page review reads ",
+    "it against them."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ck",
+   "source": {
+    "ledger": "5ck",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all the pictures you generated for the furniture and ",
+    "whatever are rejected. This is definitely not how I'm ",
+    "expecting our visuals. And clearly the agents or whatever ",
+    "are not actually using the standards.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A picture call without a filed direction and its studies ",
+    "is refused; the takes are judged beside the studies; ",
+    "planted cases for both."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cl",
+   "source": {
+    "ledger": "5cl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"What I need from you now is not to focus on anything else ",
+    "apart from the audit, the fixes, and then the app visuals, ",
+    "so that the website will look good, because you're using ",
+    "the app visuals in the website, so it doesn't make sense ",
+    "that you finish the website and then you update the ",
+    "visuals of the app and then you replace the images.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The audit's proof sample passes, its fixes are on main, ",
+    "then the app's look, then the website with the new ",
+    "screens."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cm",
+   "source": {
+    "ledger": "5cm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"in terms of the pictures generation and everything, I ",
+    "don't want anything to be done unless the audit is done ",
+    "first, because clearly all what is being generated is ",
+    "useless content.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The gateway refuses every paid picture and film while the ",
+    "audit is open, and after it any piece without its filed ",
+    "reason; planted cases."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cn",
+   "source": {
+    "ledger": "5cn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"we will create another knowledge pool that's clean, ",
+    "totally clean. And what we will do in it is literally just ",
+    "picking the top most important stuff and the definitely no ",
+    "guidelines that the avoid list, basically the blacklist ",
+    "that the agents need to avoid. So what you're gonna do ",
+    "now, you will start with the website knowledge. That ",
+    "website knowledge, you will start with the 52 cases that I ",
+    "gave you.\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A report with pictures for each website case, the top ",
+    "rules and the blacklist; then the website seats read only ",
+    "these."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5co",
+   "source": {
+    "ledger": "5co",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"that it's organized, it's done properly, and in all cases ",
+    "there is no way the agent will not use it\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The whole list of cheap looks, stopped by code or by a ",
+    "reviewer who sees the picture; and the door that makes ",
+    "website seats read the pool."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cp",
+   "source": {
+    "ledger": "5cp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Did the pool include all the 3D languages that we need, ",
+    "like 3.js and stuff like that? Because these tools are a ",
+    "must ... And I don't know if Blender is part of the ",
+    "website or it's just for the social media content. But ",
+    "these tools you definitely need to include with the guide ",
+    "how to use them properly.\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Full guides for live 3D, Blender and Nano Banana 3 in the ",
+    "clean pool, served by the door to the seats that make 3D, ",
+    "films and pictures."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cq",
+   "source": {
+    "ledger": "5cq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I don't mind if you open one sub-session, that is Fable ",
+    "5.2, and you ask it to actually upgrade the existing pool ",
+    "with some stuff to maintain the top quality standards. And ",
+    "once you're done with those, then you're gonna make also ",
+    "another guide that is related to security standards that ",
+    "we need in any website, and the content copywriting skills ",
+    "that make sure that it's humanizer and no AI slope ... let ",
+    "the Fable session look at the knowledge pool and add stuff ",
+    "that would lead into a better outpu"
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Security and copywriting guides, and the pool raised by ",
+    "one session, served by the door to the seats that build ",
+    "and that write."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cr",
+   "source": {
+    "ledger": "5cr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"On the stuff that are technical, like the loading time, ",
+    "buffer, caching, these stuff that are the standards for ",
+    "high-end. Like, think of websites like Apple, Nike, ",
+    "Microsoft, Stripe ... what settings in terms of the ",
+    "technical data that they will make sure it's there, and ",
+    "the security, you need to consider it as well.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The technical standard, measured and checked by code, and ",
+    "the hosting guide for every company a client may use, in ",
+    "the clean pool."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cs",
+   "source": {
+    "ledger": "5cs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"make sure it's a rule ... nothing goes in until it's ",
+    "tested and it's used and it's written in the right way. We ",
+    "don't want to keep on adding stuff, then auditing and ",
+    "finding errors, and the loop keeps on going.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A check that refuses a clean pool file without its record: ",
+    "tried, used, read by a second reader, unchanged since."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ct",
+   "source": {
+    "ledger": "5ct",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"even the website part of the pool itself is splitted into ",
+    "smaller files that are organized. So that when the agent, ",
+    "let's say he want to check the blacklist, he will go into ",
+    "a specific area ... He wants stuff related to 3D, he will ",
+    "directly go there. This makes things much faster and ",
+    "easier to audit and easier to apply ... So you make sure ",
+    "that nothing is mixed. It's very organized.\""
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One folder a subject, small files, one map, nothing twice, ",
+    "and a check that refuses anything else."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cu",
+   "source": {
+    "ledger": "5cu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"The agent picks the best font for the client\""
+   ],
+   "applies": [
+    "arabic",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The agent's picked pair is a filed choice; the build ships ",
+    "it and the check refuses any face that was not picked."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cv",
+   "source": {
+    "ledger": "5cv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Is the rule of image generation that it's always has to ",
+    "be with Nano Banana 3 for website arts, website pictures ",
+    "in general? ... I don't want images generated by code ... ",
+    "since Nano Banana has the advantage of actually generating ",
+    "the pictures in layers, so it's easy to edit them, then we ",
+    "gotta use that all the time. So for the websites, no ",
+    "images by code, no matter what.\""
+   ],
+   "applies": [
+    "3D",
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A website order's picture goes to Nano Banana 3 only; any ",
+    "other maker is refused; parts come as layers; a drawn ",
+    "picture stops."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cw",
+   "source": {
+    "ledger": "5cw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for the website, images by code will be in the blacklist ",
+    "... So the agent never think of it. And as a brief for the ",
+    "agent ... for every service, the brief should be ",
+    "open-ended. So you're gonna brief the agent that you're ",
+    "gonna keep asking questions until you are sure that you ",
+    "have enough so that you can design the website. Since ",
+    "there's no talking after that. Once you raise the payment ",
+    "for the client, that's how it's done. There's no ",
+    "conversation after that.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every service: no stages in code, the agent briefed that ",
+    "nothing is asked after payment, and a payment page shut ",
+    "until it is sure."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cx",
+   "source": {
+    "ledger": "5cx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you add rules, but you don't remove the old part that is ",
+    "not applicable anymore. For me, when we replace something, ",
+    "we change it, the old thing should be deleted totally from ",
+    "the code, not in the history. Like I don't want it ",
+    "anywhere. There's no point of keeping junk, you know?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "List what was replaced and still stands, delete it area by ",
+    "area, and a check that refuses a replacement whose old ",
+    "part is still there."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cy",
+   "source": {
+    "ledger": "5cy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"make sure you do an audit once we are done from the pool ",
+    "of the websites for 2 parts. First part is that it has ",
+    "been splitted exactly how it should be, and once the split ",
+    "is over, then you're gonna make sure that everything in ",
+    "the blacklist is not just a text. It is actually a ban on ",
+    "using those things. So there's no way the agent will go ",
+    "around it and use them.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Part one: the split, file by file. Part two: each ",
+    "blacklist line broken on purpose at each road, with the ",
+    "refusal filed."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cz",
+   "source": {
+    "ledger": "5cz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"any product page\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The five questions tried on the Insurance Brokers page."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5da",
+   "source": {
+    "ledger": "5da",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Before you generate i wanna see the prompts\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The page plan step holds each prompt for his yes and ",
+    "refuses a picture without it or with a changed prompt."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5db",
+   "source": {
+    "ledger": "5db",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I dont want random stuff going on in the sub sessions. We ",
+    "finish step by step.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Kept by the lead at each start of a session."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dc",
+   "source": {
+    "ledger": "5dc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"So i want confirmed answers only from now on which are ",
+    "100% accurate.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Kept by the lead in each answer to the owner."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dd",
+   "source": {
+    "ledger": "5dd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"English only for now\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Nothing is left to build; the map row is closed."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5de",
+   "source": {
+    "ledger": "5de",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"apply this new organization chart and merge it.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The 23 agents everywhere, and the test over every file."
+   ],
+   "also": [
+    "tools/org-23.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5df",
+   "source": {
+    "ledger": "5df",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"make sure the communication between agents is a loop and ",
+    "not a one way line. there shouldnt be a single case where ",
+    "they dont finish their conversation without a final ",
+    "confirmation on any matter they talk to each other with\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One talk record, its gate and the list of channels."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dg",
+   "source": {
+    "ledger": "5dg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Why shall we put a limit on the type of conversation? Why ",
+    "cant it be open ended like real human company team?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Open talk in the app and the tools; the one-way call ",
+    "refused."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dh",
+   "source": {
+    "ledger": "5dh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yes do the switch to opus\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The two agents on Opus, and a test that holds the eight by ",
+    "name."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5di",
+   "source": {
+    "ledger": "5di",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Letterhead, presentation need to be added to service 2\""
+   ],
+   "applies": [
+    "logo",
+    "card"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Only the five services left in the code, and the test for ",
+    "it."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5dj",
+   "source": {
+    "ledger": "5dj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Social media packages will become 12 and 24 a month\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The two packages at 12 and 24, everywhere they are read."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dk",
+   "source": {
+    "ledger": "5dk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Service 5 is \""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The name, the platforms, a writer for each; no Pinterest."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dl",
+   "source": {
+    "ledger": "5dl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"leave you to finish the current 4 tasks: 1- 23 agents 2- ",
+    "closed loops 3- company services. All three has to be ",
+    "tested with proof before and after merge on main. And Not ",
+    "a single line in code goes against them.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every task with one agent, and the test over the whole ",
+    "list."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dm",
+   "source": {
+    "ledger": "5dm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea task 5 will be clean up. Just dont delete apps ",
+    "screenshots you did already for my products and the 53 ",
+    "website study as well. Anything else is fine to be ",
+    "removed\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A test that holds the kept screenshots and the study by ",
+    "name. Then the old reports, studies and unused tools are ",
+    "deleted."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dn",
+   "source": {
+    "ledger": "5dn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the previous walkthroughs, they were already having a lot ",
+    "of issues, so I don't think they are really a good ",
+    "references\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The clean-up takes the old runs out as references. Then ",
+    "one test at a time, run twice, by the owner's direction."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5do",
+   "source": {
+    "ledger": "5do",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"can the clean up run in parallel since you are already ",
+    "facing it so that on spot you delete stuff?\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The test that holds the kept things, then the deletions ",
+    "beside. Joined after the three tasks are on main."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5dp",
+   "source": {
+    "ledger": "5dp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"a staff cannot disagree with his manager\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Full words, the manager shown everything, no refusal of a ",
+    "ruling. No payment while a must from the client is ",
+    "missing."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5dq",
+   "source": {
+    "ledger": "5dq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Of course, we will not connect to the client unless he ",
+    "paid.\""
+   ],
+   "applies": [
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One full checklist a service, proved from the later steps. ",
+    "The first chat studies with its own browser, then asks the ",
+    "rest. Payment only when every line is closed."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5dr",
+   "source": {
+    "ledger": "5dr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you will have to apply it 100% in code after you inspect ",
+    "what is there. And whatever that is not aligning with what ",
+    "I'm saying has to be removed totally, because I don't want ",
+    "to end up with mix-up stuff\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One row an order: the old thing, its search, its test."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ds",
+   "source": {
+    "ledger": "5ds",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's not only you do it, you have to confirm and prove it ",
+    "to me\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every point of the owner confirmed by the lead, with its ",
+    "proof."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dt",
+   "source": {
+    "ledger": "5dt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Part of the cleanup would be also a confirmation that ",
+    "there isn't a single agent or anywhere in the code where ",
+    "those agents are linked to the old pool. So the old pool ",
+    "is gone totally. We took what we need from it and the rest ",
+    "is done. So we don't delete it now yet, but there ",
+    "shouldn't be any agent connected to it now. It's not a ",
+    "reliable source\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every road from an agent to the old pool goes, with a ",
+    "test."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5du",
+   "source": {
+    "ledger": "5du",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"is this document applied with us, or what we have is ",
+    "better?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Each line compared; a decision per line, nothing built."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dv",
+   "source": {
+    "ledger": "5dv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"One of the questions that we should add into the client ",
+    "is actually providing a reference ... it's not mandatory. ",
+    "Like if he shares it, that's good, makes our job easier. ",
+    "If he doesn't, then we have to improvise\""
+   ],
+   "applies": [
+    "logo",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Asked in all five, read, and handed to the makers. Every ",
+    "line a must: early answers count, partial ones go deeper."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5dw",
+   "source": {
+    "ledger": "5dw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the payment will be done once the full checklist is ",
+    "covered\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The unpaid study road is deleted. One test: every door, ",
+    "five services, unpaid, zero calls."
+   ],
+   "also": [
+    "tools/pay-first.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5dx",
+   "source": {
+    "ledger": "5dx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Don't worry about the costing now because we're not done. ",
+    "We'll do the costing later, so I don't want you to spend ",
+    "time or sub-sessions just to check the costing.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every cost job stopped; costing waits for the owner's ",
+    "word."
    ],
    "kinds": "all"
   },

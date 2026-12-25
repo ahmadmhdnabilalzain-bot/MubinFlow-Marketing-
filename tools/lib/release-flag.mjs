@@ -1,6 +1,7 @@
 // Checks the `release` flag of org/lifecycle rows against the templates:
 // a document is released only where its template header has a Release
 // line (hand-offs standard, section 3).
+import { templatePack } from './held-packs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fencedBlocks, splitLines } from './util.mjs';
@@ -33,7 +34,8 @@ export function checkReleaseFlag(root, arts, lifecycle, packs = {}) {
   for (const a of arts) {
     const row = lifecycle.artifacts?.[a.id];
     if (!row) continue;
-    const rel = `skills/${a.producer}/templates/${a.id}.md`;
+    const pack = templatePack(root, packs, a.producer, a.id);
+    const rel = `skills/${pack}/templates/${a.id}.md`;
     const at = `artifact ${a.id}`;
     const file = path.join(root, rel);
     const exists = fs.existsSync(file);

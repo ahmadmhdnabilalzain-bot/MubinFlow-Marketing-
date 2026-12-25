@@ -8,18 +8,18 @@ import { redirect } from "next/navigation";
 import { allow } from "../../../server/api-tokens";
 import { fileSocialForm } from "../../../server/data/social-form-write";
 import { requireSeat } from "../../../server/seat";
-import { POSTING } from "../../../lib/platforms";
+import { SOCIAL } from "../../../lib/platforms";
 import { chooseFirstDay, chooseSplit } from "../../../server/social-view";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const MIN = 60_000;
 
 const ASKED: Record<string, string[] | undefined> = {
-  ar: ["ar"], both: ["en", "ar"] };
+  en: ["en"], ar: ["ar"], both: ["en", "ar"] };
 
 /** What the page's form sent, as the host's checks take it. */
 function readForm(f: FormData) {
-  const platforms = POSTING.filter((p) => f.get(`on-${p}`) !== null)
+  const platforms = SOCIAL.filter((p) => f.get(`on-${p}`) !== null)
     .map((p) => ({ platform: p as string, handle: text(f, `handle-${p}`) }));
   const day = text(f, "firstDay");
   const pkg = Number(text(f, "package"));
@@ -28,10 +28,12 @@ function readForm(f: FormData) {
   const split = pkg === 2 && (motion !== "" || film !== "")
     ? { videoSplit: { motion: Number(motion === "" ? 8 : motion),
       cinematic: Number(film === "" ? 8 : film) } } : {};
-  // English is the default: only a choice of Arabic is filed (4yz)
+  // 5bf: whatever the client chose is filed; nothing is assumed
   const asked = ASKED[text(f, "languages")];
+  const dialect = text(f, "dialect");
   return { platforms, goal: text(f, "goal"), package: pkg,
     ...(asked ? { languages: asked } : {}),
+    ...(dialect ? { dialect } : {}),
     ...(day ? { firstDay: day } : {}), ...split };
 }
 

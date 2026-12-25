@@ -92,6 +92,13 @@ export const MarketingHash = z.string().regex(/^[0-9a-f]{64}$/);
 export const MarketingSecretRef = z.string()
   .regex(/^secret:[a-z0-9-]{1,40}:[A-Za-z0-9_-]{4,80}$/);
 
+/** A named still of a film, in seconds: what the frame-rate rule reads
+ * as planned and not as a freeze. */
+export const MarketingHolds = z.array(z.strictObject({
+  from: z.number().min(0).max(3600), to: z.number().min(0).max(3600),
+  // bound: guard: a timeline holds at most 200 clips
+  name: z.string().min(1).max(80) })).max(200);
+
 /** A stored file: a relative path from a safe set, never an address. */
 // bound: path
 export const MarketingFileRef = z.string().max(300)

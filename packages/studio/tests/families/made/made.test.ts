@@ -42,23 +42,30 @@ describe('the made family is in the catalogue', () => {
   });
 });
 
+// Liquid is never drawn by code (5bc, 5bd): the component plays a plate
+// the order holds, or it is refused. This turns the old `look` answer.
 describe('liquid-flow', () => {
-  it('takes a look of the list and refuses any other in words', () => {
+  const clip = [{ id: 'layer', kind: 'footage', path: 'l.mp4' }];
+  it('plays a plate of the order and refuses a shader look', () => {
+    expect(refusals('liquid-flow', { file: 'ink-plate', source: 'layer' },
+      clip)).toEqual([]);
+    expect(refusals('liquid-flow', { source: 'layer' }, clip).join(' '))
+      .toMatch(/file/);
     expect(refusals('liquid-flow', { look: 'ink-marble', source: 'layer' },
-      layer)).toEqual([]);
-    expect(refusals('liquid-flow', { look: 'sky', source: 'layer' },
-      layer).join(' ')).toMatch(/look must be one of: mercury-pool, oil-film/);
+      clip).join(' ')).toMatch(/unknown property look/);
+    expect(liquidFlow.meta.purpose).toMatch(
+      /Blender render or a generated plate/);
+    expect(liquidFlow.meta.purpose).not.toMatch(/shader/);
   });
   it('plays the frame it is given, the next frame another file', () => {
     const at = (f: number) => JSON.stringify(liquidFlow.render(
-      props(liquidFlow, { look: 'oil-film' }), ctxAt(f)));
+      props(liquidFlow, { file: 'ink-plate' }), ctxAt(f)));
     expect(at(0)).toContain('frames/layer/00001.jpg');
     expect(at(30)).toContain('frames/layer/00031.jpg');
-    expect(at(0)).not.toBe(at(30));
   });
   it('uses the blend it was asked for', () => {
     const n = JSON.stringify(liquidFlow.render(props(liquidFlow,
-      { look: 'oil-film', blend: 'multiply' }), ctxAt(0)));
+      { file: 'ink-plate', blend: 'multiply' }), ctxAt(0)));
     expect(n).toContain('"mixBlendMode":"multiply"');
   });
 });
@@ -72,21 +79,21 @@ describe('scene-3d', () => {
       .join(' ')).toMatch(/at most 24 letters/);
     expect(refusals('scene-3d', { ...p, text: 'Dubai' }, layer)).toEqual([]);
   });
-  it('takes text only for type, and names its flights', () => {
-    expect(refusals('scene-3d', { subject: 'bottle', text: 'hi',
-      source: 'layer' }, layer).join(' ')).toMatch(/only subject "text"/);
-    expect(refusals('scene-3d', { subject: 'bottle', flight: 'zoom',
-      source: 'layer' }, layer).join(' ')).toMatch(
+  it('refuses a subject made from shapes, and names its flights', () => {
+    for (const subject of ['bottle', 'sculpture', 'block']) {
+      expect(refusals('scene-3d', { subject, source: 'layer' }, layer)
+        .join(' ')).toMatch(/built from shapes/);
+    }
+    expect(refusals('scene-3d', { subject: 'text', text: 'Dubai',
+      flight: 'zoom', source: 'layer' }, layer).join(' ')).toMatch(
       /flight must be one of: orbit, push, spline, still/);
-    expect(refusals('scene-3d', { subject: 'bottle', flight: 'spline',
-      source: 'layer' }, layer)).toEqual([]);
   });
   it('takes the client\'s own model as subject file, by its id', () => {
     expect(refusals('scene-3d', { subject: 'file', file: 'my-bottle',
       source: 'layer' }, layer)).toEqual([]);
     expect(refusals('scene-3d', { subject: 'file', source: 'layer' },
       layer).join(' ')).toMatch(/subject "file" needs the id/);
-    expect(refusals('scene-3d', { subject: 'bottle', file: 'x',
+    expect(refusals('scene-3d', { subject: 'text', text: 'Dubai', file: 'x',
       source: 'layer' }, layer).join(' ')).toMatch(/only subject "file"/);
   });
   it('plays its sequence', () => {
@@ -153,8 +160,8 @@ describe('puppet-figure', () => {
     expect(at('wave', 30)).not.toBe(at('still', 30));
     expect(at('wave', 30)).not.toBe(at('wave', 0));
   });
-  it('refuses a motion it does not know, in words', () => {
-    expect(refusals('puppet-figure', { motion: 'dance' }).join(' ')).toMatch(
-      /motion must be one of: wave, nod, wave-nod, still/);
+  it('is off every film road, by name', () => {
+    expect(refusals('puppet-figure', { motion: 'wave' }).join(' '))
+      .toMatch(/puppet-figure: refused, it draws a person in code/);
   });
 });

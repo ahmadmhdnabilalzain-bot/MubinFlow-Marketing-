@@ -39,9 +39,16 @@ export async function tokenCall(ctx: SnapCtx, client: string,
     method: "POST", url: `${ACCOUNTS}/login/oauth2/access_token`,
     form: { ...fields, client_id: app.id, client_secret: app.secret } },
   [app.secret, ...secrets]);
-  if (!r.ok) return fields.grant_type === "refresh_token"
-    && /^Snapchat said: HTTP 400\b/.test(r.message)
-    ? marketingRefuse("token-lapsed", r.message) : r;
+  if (!r.ok) {
+    // only a refusal of the grant ends a link; our application being
+    // wrong (401, invalid_client) or a fault is tried again
+    const ours = r.code === "token-lapsed"
+      || /invalid_client|unauthorized_client/.test(r.message);
+    if (ours) return marketingRefuse("platform-error", r.message);
+    return fields.grant_type === "refresh_token"
+      && /^Snapchat said: HTTP 400\b/.test(r.message)
+      ? marketingRefuse("token-lapsed", r.message) : r;
+  }
   const { access_token: a, refresh_token: f, expires_in: s } = r.json;
   if (!ok(a, 8)) return marketingRefuse("platform-error",
     "Snapchat gave no usable token");

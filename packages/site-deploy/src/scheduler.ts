@@ -48,16 +48,13 @@ export type SchedulerDeps = {
   http: Http; resolver: Resolver;
   /** The orders that wait on the client (4rg, 4rm); absent: none. */
   orders?: OrderWatch;
-  /** Destroys the client's saved hosting logins that have run out
-   * (4np); gives the jobs it ended. Absent: the host keeps none. */
-  sweepLogins?(client: string): Promise<string[]>;
 };
 
 /** What one run did, for a log line. */
 export type SchedulerReport = { at: string;
   clients: { client: string; reminders: string[];
     live: { job: string; ran: boolean; passed: boolean; why?: string }[];
-    orders: string[]; cleaned: string[];
+    orders: string[];
     sent: string[]; held: string[]; problems: string[] }[] };
 
 const COLLECTION = "live-state";
@@ -156,12 +153,9 @@ export async function runScheduler(d: SchedulerDeps):
   const report: SchedulerReport = { at: d.env.now(), clients: [] };
   for (const client of await d.clients()) {
     const c: SchedulerReport["clients"][number] = { client,
-      reminders: [], live: [], orders: [], cleaned: [], sent: [],
+      reminders: [], live: [], orders: [], sent: [],
       held: [], problems: [] };
     report.clients.push(c);
-    // on its own: a fault here or later must not stop the other
-    try { c.cleaned = await d.sweepLogins?.(client) ?? []; }
-    catch (x) { c.problems.push(String((x as Error)?.message ?? x)); }
     try {
       const f = await marketingFollowUpTick(d.env, client);
       if (f.ok) c.reminders = f.queued; else c.problems.push(f.message);

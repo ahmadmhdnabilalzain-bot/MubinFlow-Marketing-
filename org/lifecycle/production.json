@@ -148,8 +148,15 @@
     },
     "website-copy": {
       "needs": [
-        { "artifact": "website-concept", "status": "signed-off" },
-        { "artifact": "arabic-brand-sheet", "status": "signed-off" }
+        { "artifact": "website-concept", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet", "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
       ],
       "cadence": "once",
       "clientApproval": "always",
@@ -193,7 +200,7 @@
           "clientApproved": true }
       ],
       "onlyWhen": {
-        "when": "the client chose 3D or animated",
+        "when": "the client chose a film or made 3D",
         "whenId": "motion-is-moving", "holdsWhen": "client"
       },
       "cadence": "once",
@@ -379,7 +386,6 @@
       "clientApproval": "unless-standing",
       "waivedBy": [
         "released-content-calendar",
-        "approved-message-flow",
         "released-paid-plan"
       ],
       "release": true,

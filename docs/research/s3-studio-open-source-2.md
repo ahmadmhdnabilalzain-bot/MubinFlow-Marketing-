@@ -1,5 +1,8 @@
 # Studio survey, part 2: data, maps, brand, frameworks, footage
 
+Since ruled: Remotion and GSAP are not used, their MIT packages too. No
+generation upscaler (such as Real-ESRGAN) is used on film.
+
 Part of `s3-studio-open-source.md`. Legend as in part 1 (Ver, Date,
 Lic, KB, HL, AR, V). Python and system tools: KB is `-`.
 

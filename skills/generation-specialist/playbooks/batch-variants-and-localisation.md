@@ -55,10 +55,11 @@ they test nothing.
 7. Language is a separate asset, not a swap. Arabic is right-to-left: the
    layout, the clean area and the voice change. The Arabic is laid by the
    renderer ([rule](../frameworks/arabic-in-images.md)). For voice, make the
-   Arabic voice-over its own asset, paced 2.5 to 3 words a second, and re-run
-   lip sync per language (the host's dubbing lists Arabic `ara`; its quality is
-   not proven here) [S31][judgment]. The Arabic passes the attested-usage voice
-   step.
+   Arabic voice-over its own asset, planned at about 2 words a second and
+   then timed. The voice
+   is laid with the mouth off screen or closed, or the shot is made again
+   with the speech in it; no lip-sync tool moves a mouth on a finished
+   clip [judgment]. The Arabic passes the attested-usage voice step.
 8. Run a sample check, not a skim. Check 100 per cent of anchors, and a
    named sample of the variants (at least one in five, and every one that
    carries a person, a product label or a price). Done when the sheet shows
@@ -71,9 +72,8 @@ they test nothing.
 
 ## Decision points
 
-- Ad Multiplier on the host regenerates a hook or a call to action on a
-  source ad [S31]. Use it for a hook swap on an accepted film; the rest
-  of the film is kept as is. It is a paid step the plan must declare.
+- Ad Multiplier on the host regenerates parts of a source ad with its own
+  model [S31]. We do not use it: a new hook is a new shot on our models.
 - Two languages and four ratios is eight assets, not two; the estimate
   says eight.
 

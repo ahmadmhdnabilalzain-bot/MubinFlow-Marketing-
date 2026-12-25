@@ -5,8 +5,9 @@ visual codes themselves are practice and tagged so).
 
 Use when: a campaign, pack or post is made for Ramadan, Eid, National
 Day, back to school, summer or another UAE season. Not for: the sector
-codes of a brand (see [sector files](../../frameworks/sector-
-hospitality.md) for hospitality); religious wording (see [UAE
+codes of a brand (see [sector files](
+../../frameworks/sector-hospitality.md) for hospitality); religious wording (see
+[UAE
 market](../../../uae-market/SKILL.md)).
 
 Map: the calendar from "Calendar"; the codes from "Codes by occasion";
@@ -84,4 +85,4 @@ These are practice, not rules [judgment]; verify against the audience.
 - Brand elements unchanged; seasonal layer documented.
 - No flag, emblem, verse or phrase used without the check above.
 - Offer price is the final price.
-- Native-reader review recorded.
+- Arabic gate result recorded.

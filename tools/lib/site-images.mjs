@@ -86,7 +86,9 @@ export async function optimisePictures(dir, html, seen = {}) {
       v.width}" height="${v.height}"`;
     tag += ` sizes="${sizes}"`;
     if (high) tag += ' fetchpriority="high" decoding="async"';
-    else if (laterCopy(rows, r) || (s.top >= s.fold && !s.mount)) tag
+    else if (laterCopy(rows, r) || (s.top >= s.fold
+      // inside a block it stays lazy where the page asked for it
+      && (!s.mount || get(r.tag, 'loading') === 'lazy'))) tag
       += ' loading="lazy" '
       + 'decoding="async"';
     else tag += ' decoding="async"';

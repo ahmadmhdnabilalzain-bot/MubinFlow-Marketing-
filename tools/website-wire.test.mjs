@@ -1,3 +1,4 @@
+import { stateOf } from './lib/website-state.mjs';
 // W-WIRE-SITE: the small rules the website order's wiring stands on.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,7 +59,7 @@ test('WL-7: a static choice skips the motion step', () => {
     files: [] }] };
   const none = nextStep(base, true, () => null);
   assert.equal(none.step, 'website-motion');
-  const still = nextStep({ ...base, motion: { motion: 'static' } }, true,
+  const still = nextStep({ ...base, motion: { motion: 'live-3d' } }, true,
     () => null);
   assert.equal(still.step, 'website-build');
 });
@@ -79,3 +80,15 @@ test('WL-8: a held pick, motion or build is refused, never thrown',
     } finally { console.log = log; process.exitCode = 0; }
     assert.ok(lines.some((l) => /^REFUSED /.test(l)), lines.join('|'));
   });
+
+test('5bb: an order that stored "static" is asked to choose again', () => {
+  const signed = ['website-concept', 'website-concept-pictures',
+    'website-visuals', 'website-design', 'website-motion-choice'];
+  const order = { brand: { kind: 'existing' }, job: 'client', signed,
+    motion: { motion: 'static' }, picks: [{ pick: 'c1' }],
+    payments: [{ order: 'o1', paid: true }], orderId: 'o1',
+    records: [{ artifact: 'council-record' },
+      { artifact: 'concept-preview' }, { artifact: 'website-concept' },
+      { artifact: 'website-concept-pictures' }] };
+  assert.equal(stateOf(order).step, 'website-motion-choice');
+});

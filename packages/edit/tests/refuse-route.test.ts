@@ -26,6 +26,18 @@ describe("routed refusals", () => {
     expect(marketingEditRouteRefusal("relight", c)).toMatchObject(
       { code: "not-connected" });
   });
+  it("offers no upscale, in-between or in-painting service", () => {
+    const all = { enlarge: "up", newframes: "rife", removal: "fill" };
+    for (const k of ["enlarge", "newframes", "removal"] as const) {
+      const r = marketingEditRouteRefusal(k, all);
+      expect(r).toMatchObject({ ok: false, code: "not-connected" });
+      const words = JSON.stringify(r);
+      expect(words).not.toMatch(/super-resolution|RIFE|inpainting model/i);
+      expect(words).not.toMatch(/interpolation model|\(repeat\)/i);
+      expect((r as { whatDoesIt: string }).whatDoesIt)
+        .toMatch(/no service/i);
+    }
+  });
   it("reaches the agent through edit_try and edit_look", async () => {
     const svc = createEditService({ work: ".", files: {
       local: async () => null, keep: async () => "x" },

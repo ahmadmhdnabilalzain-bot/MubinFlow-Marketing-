@@ -3,9 +3,7 @@ import { backUp } from "../src/backup";
 import { withHost } from "../src/credential";
 import { goLive, PRE_LAUNCH } from "../src/golive";
 import { fingerprintOf } from "../src/release";
-import { protectedStagingFiles } from "../src/staging";
-import { fileHost } from "../src/fileHost";
-import { file, hostRef, on, opts, reply, scripted } from "./kit";
+import { file, hostRef, on, opts, reply, scripted, OWN } from "./kit";
 
 type Page = { id: number; slug: string; status: string;
   content: { raw: string } };
@@ -95,25 +93,11 @@ describe("a deploy that stops part way is put back", () => {
         fileCount: 2, limits: [], rehearsal: { state: "done", ms: 1 } },
       release: { classId: "publish-page-or-site-change", by: "client-owner",
         at: "x", planHash: fingerprintOf(files, null, null) },
+      own: OWN,
       preLaunch: PASSED, stagingProved: true, now: 1,
       smoke: { base: "https://demo.example", pages: ["/"], marker: "m" } });
     expect(r).toMatchObject({ ok: false, code: "rolled-back" });
     expect(state(wp.pages)).toEqual(was);
-  });
-});
-
-describe("the staging password files", () => {
-  it("are not replaced by a file of the site", async () => {
-    const disk = new Map<string, string>();
-    const guard = protectedStagingFiles("u", "p", "/r/_staging/.htpasswd");
-    const host = fileHost({ type: "sftp", platform: "sftp", root: "/r",
-      stagingDir: "_staging", stagingGuard: guard, broad: false,
-      ops: { list: async () => [], read: async () => new Uint8Array(),
-        write: async (p, b) => {
-          disk.set(p, new TextDecoder().decode(b));
-        }, remove: async () => {} } });
-    await host.deploy([file(".htaccess", "Allow from all")], "staging");
-    expect(disk.get("/r/_staging/.htaccess")).toContain("Require valid-user");
   });
 });
 

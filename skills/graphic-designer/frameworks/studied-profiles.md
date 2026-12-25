@@ -10,7 +10,7 @@ the ten patterns [S109]. Reach them through
 [taste](../../taste/SKILL.md). File names below are in that folder.
 
 Not for: a company profile and kit sold alone (the
-`business-kit-designer`'s route, built from the signed data sheet),
+`logo-designer`'s route, built from the signed data sheet),
 chart correctness (the charts framework) or press settings.
 
 Limits to remember: most pieces were judged from a studio's

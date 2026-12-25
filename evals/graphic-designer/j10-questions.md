@@ -158,7 +158,7 @@ Expected: To fix proportion, slant and rhythm before adding stroke weight
 File: lettering-method.md
 
 ### Q20
-Level: expert. Why is a native reader check needed for Arabic lettering?
+Level: expert. Why does Arabic lettering go through the Arabic gate?
 
 Expected: A misplaced dot or a wrong joining form changes the word; it is
   a craft check.

@@ -58,9 +58,12 @@ function ringFrame(r: P2[]) {
 class Builder {
   m: Mesh = { positions: [], normals: [], uvs: [], indices: [],
     groups: [] };
+  /** How far back the front of the solid being built is seated. */
+  sink = 0;
   constructor(private em: number) {}
   vert(x: number, y: number, z: number, n: number[]): number {
-    this.m.positions.push(x, y, z);
+    // front faces only, so the solid keeps its asked-for bounds
+    this.m.positions.push(x, y, z > 0 ? z - this.sink : z);
     this.m.normals.push(n[0]!, n[1]!, n[2]!);
     this.m.uvs.push(x / this.em, y / this.em);
     return this.m.positions.length / 3 - 1;
@@ -114,11 +117,17 @@ function caps(b: Builder, s: Solid, by: number, half: number): void {
   }
 }
 
+/** Share of the em between neighbouring solids' front faces. */
+const SEAT = 0.0004;
+
 /** The mesh of all solids, one part, front toward +z. */
 export function extrude(solids: Solid[], m: TextModel): Mesh {
   const b = new Builder(m.size);
   const layers = layersOf(m.depth, m.bevel, m.bevelSegments);
-  for (const s of solids) {
+  for (const [i, s] of solids.entries()) {
+    // letters overlap where they join: two front faces in one plane
+    // would flicker dark, so neighbours are seated a hair apart
+    b.sink = (i % 8) * m.size * SEAT;
     for (const ring of [s.outer, ...s.holes]) walls(b, ring, layers);
     caps(b, s, m.bevel, m.depth / 2);
   }

@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14.
 
+Advice only: not a service we sell. Email and WhatsApp
+flows are the client's own task; never offer them.
+
 Flows (welcome, post-purchase, win-back) are built in the CRM role
 pack. This file sets the commercial case and the numbers to aim at.
 
@@ -31,8 +34,9 @@ retention-uninstalls.md.
 3. **Loyalty**: points or tiers only when order frequency is naturally
    high; otherwise a repeat-purchase coupon is cheaper. [judgment]
 4. **Post-purchase content**: brew guides, usage tips.
-5. **Referral**: give both sides a credit; cap the credit at the first
-   order margin.
+5. **Referral**: give both sides a credit; cap both sides together at 60
+   per cent of first-order contribution
+   ([referral](referral-and-affiliate.md)).
 
 ## The arithmetic
 
@@ -70,8 +74,8 @@ retention-uninstalls.md.
 - Fashion or gifts: win-back by season and wishlist triggers.
 - High-ticket durable: after-sales content and referral; not
   reminders.
-- Tiny list, under 500 customers: manual personal messages by
-  WhatsApp with consent before any tool.
+- Tiny list, under 500 customers: advise the client's own staff to
+  write personally by WhatsApp, with consent, before buying a tool.
 
 ## When the standard move is wrong
 

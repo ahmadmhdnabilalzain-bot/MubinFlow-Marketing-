@@ -56,7 +56,7 @@ feels intentional are `viewer-or-check`. Numbers are starting points.
 
 - A sound on every cut or every title: more than one transition sound per
   10 seconds in an advert reads as noise.
-- Stock whooshes on premium, health, finance or heritage brands: use
+- No stock whooshes; on premium, health, finance or heritage brands use
   none, or a bed shift. [judgment]
 - A riser with nothing to reveal.
 - The same hit twice in one piece.
@@ -128,7 +128,7 @@ writes "sounds good": it lists what must be heard.
 - Does any transition sound cheapen the piece?
 - Does the sub drop translate on a phone speaker and earphones?
 - Do the silences feel intentional?
-- Is every effect in sync by ear?
+- Is every effect in sync?
 - Is speech clear on a phone speaker over the effects?
 Mark each `viewer-or-check`.
 

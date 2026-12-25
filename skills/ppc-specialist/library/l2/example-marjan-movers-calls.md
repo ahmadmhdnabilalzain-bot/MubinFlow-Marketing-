@@ -17,7 +17,7 @@ one second counted as a conversion.
    quality scoring is limited to calls in the US or Canada, so
    Marjan uses duration: a call counts after 60 seconds [S9111]
    [judgment].
-2. Schedule: ads run 7 am to 10 pm only, so no one pays for
+2. Schedule: ads run 8 am to 10 pm only, so no one pays for
    unanswered calls [S9100].
 3. The landing page stores the `gclid` before the WhatsApp redirect;
    the sheet adds stage "quote given" and "booked" with the click ID

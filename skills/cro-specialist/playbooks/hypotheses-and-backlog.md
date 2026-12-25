@@ -1,7 +1,7 @@
 # Playbook: hypotheses and the prioritised backlog
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Trigger: an audit, research or funnel analysis produced findings.
 Output: a ranked backlog inside the `cro-audit` and test candidates
@@ -44,7 +44,7 @@ and `performance-report`.
    - Priority = (impact x confidence) / cost.
    Each score carries a one-line reason. Scores without reasons are
    rejected at sign-off.
-4. Cap work in progress: no more than two live tests per page, and no
+4. Cap work in progress: one live test per page at a time, and no
    overlapping tests on the same traffic [judgment].
 5. Sequence: big leaks first, then quick fixes in parallel with tests
    because they do not use test traffic. Done when the next 30 days
@@ -124,16 +124,17 @@ Value of a booking: 80% attend x AED 140 contribution = AED 112
   AED 12,100 a month.
 - H2. Because 142 of 1,774 leave at the mobile number (8%, grade A),
   accepting any number format for all starts will raise completion by
-  about 1.6 points (assumed: one in four of the leavers stays, about 35
-  extra, 83% submit, so about 29 bookings, about AED 3,250 a month).
+  about 1.0 point (assumed: one in four of the leavers stays, about 35
+  extra; 52% of those past this field submit, 843 of 1,632, so about
+  18 bookings, about AED 2,000 a month).
   Mechanism: it removes a blocking format error. Evidence of the error
   itself: Not known: read 20 recordings of that step, by Thursday.
 - H3. Because 130 of 1,013 leave at the time slot (13%, grade A), saying
   "we confirm by WhatsApp" beside the slot for all starts will raise
-  completion by about 1.5 points (assumed: one in four stays, 33,
-  83% submit, about 27 bookings, about AED 3,000 a month), because it
-  removes the fear of a wrong slot. Cause: Not known: check the exit
-  survey answers on that step, by next Wednesday.
+  completion by about 1.7 points (assumed: one in four stays, 33;
+  95% of those past the slot submit, 843 of 883, about 31 bookings,
+  about AED 3,500 a month), because it removes the fear of a wrong slot. Cause:
+  Not known: check the exit survey answers on that step, by next Wednesday.
 
 ## Advanced use [judgment]
 

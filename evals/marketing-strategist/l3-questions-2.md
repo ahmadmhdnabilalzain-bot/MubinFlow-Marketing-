@@ -78,7 +78,7 @@ File: library/l3/operating-model.md The method
 ### Q30 (expert)
 What is the AI-use rule for strategy outputs?
 
-Expected: A named person reads it, every figure is sourced or marked
+Expected: A second agent reads it, every figure is sourced or marked
   judgment, and no client data goes into an unapproved tool.
 
 File: library/l3/operating-model.md The method

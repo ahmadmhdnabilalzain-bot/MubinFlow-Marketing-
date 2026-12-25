@@ -109,9 +109,101 @@
  "exempt": [
   {
    "dir": "tools/lib",
-   "file": "logo-standin-routes.mjs",
-   "export": "PICKED_MARK",
-   "why": "the mark a stand-in answer names in tests; shows nothing"
+   "file": "second-read.mjs",
+   "export": "choiceOf",
+   "why": "reads the seat's own choice of road from its answer; no options"
+  },
+  {"dir": "tools/lib", "file": "card-pick.mjs", "export": "shownCheck",
+    "why": ["says whether one picture passed its check or is a filed draft; ",
+     "a gate, no option set"]},
+  {"dir": "tools/lib", "file": "concept-set.mjs", "export": "livePicks",
+    "why": ["reads the picks already on the order that still count; offers ",
+     "no options"]},
+  {"dir": "tools/lib", "file": "screen-choice.mjs", "export": "chooseViews",
+    "why": ["the agents' own choice of screen views, read by a second ",
+     "agent; no client sees options"]},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+    "export": "choiceProblems",
+    "why": "says why the filed screen choices do not stand; no option set"},
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+    "export": "choiceOf",
+    "why": "reads the filed screen choice beside the order; no option set"},
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+    "export": "screenChoiceCommand",
+    "why": ["runs the agents' own screen choice and files it; no client ",
+     "sees options"]},
+    {
+      "dir": "tools/lib", "file": "meaning-pick.mjs",
+      "export": "pick",
+      "why": "the reader orders an agent's passages; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "picked-pages.mjs",
+      "export": "pickedPages",
+      "why": "passages chosen for an agent's task; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "reader-prompts.mjs",
+      "export": "pickSystem",
+      "why": "the search reader's own prompt; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "reader-prompts.mjs",
+      "export": "PICK_SYSTEM",
+      "why": "the search reader's own prompt; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "reader-prompts.mjs",
+      "export": "TASK_PICKS",
+      "why": "how many passages a task is handed; no set is shown to anyone"
+    },
+  {
+   "dir": "tools/lib",
+   "file": "lettering-draw.mjs",
+   "export": "options",
+   "why": "the changes the lettering seat picks from; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "logo-symbol-redesign.mjs",
+   "export": "shownRoute",
+   "why": "the route as the agent reads it; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "scope-languages.mjs",
+   "export": "chosenOf",
+   "why": "keeps the languages the client already chose; no set is shown"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "voice-cast-seat.mjs",
+   "export": "pickVoice",
+   "why": "a seat casts one voice for a film; no set is shown to a client"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "bed-cast-seat.mjs",
+   "export": "pickBed",
+   "why": "a seat picks one licensed track; no set is shown to a client"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-shown.ts",
+   "export": "marketingSectorListShown",
+   "why": "refuses a reply that lists sectors; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-noes-services.mjs",
+   "export": "DROPPED",
+   "why": "the services the owner dropped; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-noes-services.mjs",
+   "export": "droppedServiceUses",
+   "why": "the services the owner dropped; no set is shown to anyone"
   },
   {
    "dir": "apps/web/src/server",
@@ -661,6 +753,18 @@
    "file": "build-gate.ts",
    "export": "shownLaunch",
    "why": "reads the one built site up for approval; no option set"
-  }
+  },
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+   "export": "choiceOf",
+   "why": "reads the filed choice back; no client is shown options"},
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+   "export": "screenChoiceCommand",
+   "why": "the agents' own choice of screens; no client sees options"},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+   "export": "chooseViews",
+   "why": "the creative director's own choice; no client sees options"},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+   "export": "choiceProblems",
+   "why": "a check of the filed record; shows nothing"}
  ]
 }

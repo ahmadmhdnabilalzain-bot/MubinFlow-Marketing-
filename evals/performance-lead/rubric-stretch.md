@@ -4,7 +4,7 @@ Scores 0 to 3 as in `rubric-bar.md`: 0 wrong or harmful; 1 junior; 2
 competent; 3 the work a world-leading performance lead would put a
 name to, with arithmetic from the client's own numbers and the
 specifics only an expert includes. The pack passes when no challenge
-scores 0 and the mean is at least 2.5. A reader with only the answer
+scores 0 and the mean is at least 2.7. A reader with only the answer
 and this rubric can score it. Answers are judged on the work product
 asked for, not on an essay about it.
 

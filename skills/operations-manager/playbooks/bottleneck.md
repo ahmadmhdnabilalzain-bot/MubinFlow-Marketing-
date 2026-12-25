@@ -27,7 +27,7 @@ the next `ops-review`.
    Done when each step taken is logged with its metric.
 4a. **Count the sign-off draw.** Before calling a stage's load, count each
    approval step per week: items x minutes, by approver, including
-   freelancers and the agent's items awaiting a human. Add the draw
+   the client's releaser and the agent's items awaiting a human. Add the draw
    to the constraint stage's weekly hours. Run `node
    skills/operations-manager/scripts/signoff-draw.mjs --stage-hours H
    --available H --signoff "approver:items:minutes"`. Done when the

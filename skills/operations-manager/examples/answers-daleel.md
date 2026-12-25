@@ -47,8 +47,8 @@ received 2026-12-07, 6 questions. The wording is the buyer's.
 
 ## 3. What we hold, what we do not
 - Held: ad-account access, creative files, analytics reports and a
-  contact list of 1,900 people sent by Daleel for email. Seen by the
-  agents and staff on the account.
+  contact list of 1,900 people sent by Daleel for an ad audience. Seen by
+  the agents and staff on the account.
 - Not held: card data, plain-text passwords, any file Daleel did not
   send, and no health data.
 
@@ -60,7 +60,7 @@ prospects (data-protection s1, s3).
   contract; trains on inputs: not known; page read 2026-12-10.
 - Model provider B: image work; sees no contact data; country per
   contract; trains on inputs: not known; page read 2026-12-10.
-- Email tool C: email send; sees the 1,900 contacts; country to
+- Ad platform C: audience upload; sees the 1,900 contacts; country to
   confirm; trains on inputs: no; page read 2026-12-10.
 
 "Not known" on training: the account manager reads each provider's
@@ -81,7 +81,7 @@ client's named contact is told within 24 hours of confirming a leak
 customers; the agency does not.
 
 ## 7. Transfer basis and residency
-Each tool stores data in its own region. Email tool C holds the
+Each tool stores data in its own region. Ad platform C holds the
 contacts outside the UAE: that is a transfer, and the basis is a
 processing contract binding the tool to protect the data
 (data-protection s5). Not known: whether that contract meets the

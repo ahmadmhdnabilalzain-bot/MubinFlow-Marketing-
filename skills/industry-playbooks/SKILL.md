@@ -98,3 +98,6 @@ the client's numbers always win over a range printed here.
 - Unit economics first: derive the allowable cost per lead from margin
   and close rate before choosing a channel.
 - Capacity caps demand: slow spend when the client cannot serve leads.
+- We do not sell email or WhatsApp campaigns, creators, influencers,
+  UGC or shoots. Where a playbook names them they are the client's own
+  work; never offer them.

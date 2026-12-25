@@ -25,7 +25,8 @@ Each: decision; owner; cadence (weekly, monthly or quarterly).
 - Scale or cut each channel; `performance-lead`; weekly.
 - Move budget between Meta and Google; `performance-lead`; monthly.
 - Judge landing page changes; `cro-specialist`; monthly.
-- Decide on a no-show reminder flow; `crm-email-specialist`; quarterly.
+- Advise on a no-show reminder the clinic sends itself;
+  `cro-specialist`; quarterly.
 
 ## KPI map
 Each KPI of `marketing-strategy` v1: events or source; data source;
@@ -35,8 +36,8 @@ target (unit); basis. Definitions are in the shared measurement pack.
 - Cost per booked consultation (outcome): `booking_confirmed` and spend;
   ad platforms and booking log; at most AED 260; basis: client goal.
 - Leads (driver): `generate_lead`, `click_whatsapp`, `click_to_call`; GA4
-  and call tracking; target Not known: set from four weeks of data on
-  2027-02-09; basis: history.
+  and call tracking; target Not known: provisional after 4 to 6 weeks of
+  data (from 2027-02-09), full at 13 weeks; basis: history.
 - Show rate (driver): source: attendance column of the booking log;
   booking log; 72%; basis: history (the client's own record).
 - Landing page conversion (diagnostic): `generate_lead`; GA4; target Not
@@ -76,7 +77,8 @@ Each event: trigger; parameters; key event; value (AED); builder; test.
   50% of bookings `[judgment]`; four weeks of the log replace the figure.
 
 ## UTM rules
-- Allowed values: source `meta`, `google`, `tiktok`, `email`; medium
+- Allowed values: source `facebook`, `instagram`, `google`, `tiktok`, `email`;
+  medium
   `paid-social`, `cpc`, `email`; campaign follows the shared pattern, for
   example `sah_dxb_lgn_meta_laser-hair_202701`; content and term from the
   ad name and keyword.
@@ -87,12 +89,12 @@ Each event: trigger; parameters; key event; value (AED); builder; test.
 ## Data sources and joins
 Each source: account id; route (export or API); method; refresh; lag;
 owner.
-- Meta Ads: account id Not known: Faisal (operations manager) sends it on
-  2027-01-09; route API; method scheduled pull; refresh daily; lag about 1
+- Meta Ads: account id: read from the connection once the client presses
+  Connect; route API; method scheduled pull; refresh daily; lag about 1
   day; owner `marketing-analyst`.
-- Google Ads: account id Not known: same date; route API; method scheduled
+- Google Ads: account id: read from the connection; route API; method scheduled
   pull; refresh daily; lag about 1 day; owner `marketing-analyst`.
-- GA4: property id Not known: same date; route API; method Data API;
+- GA4: property id: read from the connection; route API; method Data API;
   refresh daily; lag 1 day; owner `marketing-analyst`.
 - Booking log: Faisal's sheet, id Not known: same date; route export;
   method weekly file; refresh weekly; lag 7 days; owner Faisal (operations
@@ -114,8 +116,10 @@ owner.
   before it runs; the regulator's process sits outside this plan.
 
 ## Reporting rhythm
-- Weekly `performance-report` on Monday; monthly `client-report` on day 4.
-- Alerts: spend over 120% of daily plan; zero booking events in 24 hours.
+- Internal `performance-report` on Monday; `client-report` 48 hours
+  after each content period, ads monthly.
+- Alerts: Meta day spend over 175% of daily, Google over 2 times; zero
+  booking events in 24 hours.
 - Recipients: `account-manager` and `performance-lead`.
 
 ## Build list
@@ -142,8 +146,7 @@ Each task: owner; due; verified by; how verified.
 | `web-developer` | Build and test the four events | 2027-01-12 |
 | `ppc-specialist` | Use the UTM rules; `generate_lead` primary | 2027-01-12 |
 | `seo-specialist` | Use the UTM rules and events | 2027-01-12 |
-| `crm-email-specialist` | Use the events; plan the reminder flow | 2027-01-19 |
+| `cro-specialist` | Events, test metric, reminder advice | 2027-01-19 |
 | `marketing-strategist` | Check the KPI map | 2027-01-12 |
 | `performance-lead` | Use targets and the weekly rhythm | 2027-01-12 |
-| `cro-specialist` | Use `generate_lead` as the test metric | 2027-01-19 |
 | `social-media-manager` | Use the UTM rules for bio links | 2027-01-12 |

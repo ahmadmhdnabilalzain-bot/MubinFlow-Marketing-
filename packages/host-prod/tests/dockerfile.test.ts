@@ -2,7 +2,7 @@
 // the tools look for them: without them the website build's vitals gate
 // and the QA gate cannot run in production. The test reads the file; the
 // image is not built here.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain module of the tools
 import { CHROMES } from "../../../tools/lib/build-machine.mjs";
@@ -172,5 +172,29 @@ describe("production Dockerfile, pinned and unprivileged", () => {
     }
     expect(pins("packages/host-prod/deploy/media-constraints.txt")
       .get("torch")).toMatch(/\+cpu$/);
+  });
+});
+
+// The GPU image copies single Python files, so an import of a file it
+// left behind only fails when the image is built.
+describe("GPU studio Dockerfile", () => {
+  const root = new URL("../../../", import.meta.url);
+  const read = (f: string) => readFileSync(new URL(f, root), "utf8");
+  const copied = read("engines/gpu-studio/Dockerfile")
+    .replace(/\\\n\s*/g, " ")
+    .split("\n").filter((l) => l.startsWith("COPY "))
+    .flatMap((l) => l.split(/\s+/))
+    .filter((w) => /^tools\/.+\.py$/.test(w));
+  const localImports = (file: string) => [...read(file).matchAll(
+    /^\s*(?:from\s+(\w+)[\w.]*\s+import\b|import\s+([\w., ]+))/gm)]
+    .flatMap((m) => (m[1] ?? m[2]!).split(","))
+    .map((n) => `tools/${n.trim().split(/[. ]/)[0]}.py`)
+    .filter((f) => existsSync(new URL(f, root)));
+  it("copies every local module its tools scripts import", () => {
+    expect(copied).toContain("tools/rerank.py");
+    // each copied file is checked, so imports of imports are too
+    const missing = copied.flatMap(localImports)
+      .filter((f) => !copied.includes(f));
+    expect(missing).toEqual([]);
   });
 });

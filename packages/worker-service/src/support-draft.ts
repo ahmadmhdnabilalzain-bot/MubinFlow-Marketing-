@@ -1,16 +1,17 @@
 // The seats' drafter of support replies (LEDGER 4rm, 4qp): one metered
-// call of Sonnet through the usage gateway (tools/claude-seat.mjs) for
-// the seat that holds the entry. The seat answers in both languages and
-// says whether it settles the matter; if not, the entry goes up.
+// call, on the seat's own model (5dh), through the usage gateway
+// (tools/claude-seat.mjs) for the seat that holds the entry. The seat
+// answers in both languages and says whether it settles the matter; if
+// not, the entry goes up.
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { marketingModelOf } from "@payroll/contract";
 import type {
   MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
 
-const MODEL = "claude-sonnet-5-6";
 
 /** What every seat is told; the rules of the agency in short. */
 export const SUPPORT_SYSTEM = (seat: string, matter: string,
@@ -106,7 +107,8 @@ export function claudeSeatDrafter(root: string, jobs: string,
         topic: a.topic, language: a.lang, order: a.order ?? null,
         message: a.message, round: a.round,
         passedUpFrom: a.from ?? null }));
-      const r = await run(root, ["--model", MODEL, "--system",
+      const r = await run(root, ["--model", marketingModelOf(a.seat),
+        "--system",
         path.join(dir, "system.md"), "--task", path.join(dir, "task.md"),
         "--out", path.join(dir, "out.md"), "--job", job, "--step",
         `support-${a.seat}-r${a.round}`, "--role", a.seat, "--work", "reply"],

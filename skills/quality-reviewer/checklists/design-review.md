@@ -18,8 +18,8 @@ item is a `return`; an item no automated check can answer is `hold`.
 - [ ] Nothing important sits under a platform's interface area.
 - [ ] The source log lists every image, font and generated element
   with a licence line.
-- [ ] Consent is on file for every identifiable person, generated or
-  real.
+- [ ] Consent is on file for every real, identifiable person. A
+  generated person needs none, but none may be taken for a real one.
 - [ ] A scene a viewer could take for a record is labelled as its
   kind.
 - [ ] Brand conformance: logo, colour, type and tone each checked

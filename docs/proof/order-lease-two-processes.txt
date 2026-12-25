@@ -1,0 +1,15 @@
+== round 1: both processes at once
+worker exit 0: [{"job":"ads-listen:o-1","slot":"2026-12-07","state":"done"}]
+runner exit 0: []
+reads: worker=4
+ok reads for one digest (2 brands, 2 languages): 4
+ok digests told to the client: 1
+== round 2: the holder is killed mid-step
+worker SIGKILL: 
+runner exit 0: []
+ok reads while the dead holder's lease still stands: worker=1
+runner exit 0: [{"job":"ads-listen:o-1","slot":"2026-12-07","state":"done"}]
+ok reads after the lease lapsed: runner=4 worker=1
+ok digests told to the client: 1
+worker exit 0: []
+ok digests told after one more pass: 1

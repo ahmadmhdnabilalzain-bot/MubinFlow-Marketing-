@@ -13,14 +13,14 @@ describe("service-update", () => {
   });
   it.each([
     ["a week that is words", "body.week", "February"],
-    ["two rounds used", "body.rounds.used", 2],
+    ["three rounds used", "body.rounds.used", 3],
     ["a due date that is words", "body.neededFromClient.0.due", "soon"],
     ["no done step", "body.done", []],
     ["a negative new order count", "body.requestRoutingOpen", -1],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
-  it("one round: used and left make one", () => {
+  it("two rounds: used and left make two", () => {
     expect(path("body.rounds.left", 0)).toBe("body.rounds.left");
   });
 });

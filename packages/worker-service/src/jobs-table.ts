@@ -27,6 +27,8 @@ export const JOBS: readonly JobRow[] = [
     what: "Tell the client the week's corrective steps, in plain words" },
   { id: "trend-watch", every: "week", hour: 7,
     what: "Start the weekly trend watch (Mondays)" },
+  { id: "voice-watch", every: "week", hour: 6,
+    what: "Name any voice a live order holds that is about to go" },
   { id: "rival-study", every: "quarter", hour: 5,
     what: "Refresh the study of the rivals, each quarter" },
   { id: "website-order", every: "order", hour: 0,

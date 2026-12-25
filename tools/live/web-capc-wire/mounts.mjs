@@ -3,6 +3,8 @@
 // pictures are files of the order. `bad` is a prop the assembler must
 // refuse in words. The words are a fictional UAE roastery's, not a
 // client's.
+import { DRAWN_BLOCKS } from '../../lib/drawn-objects.mjs';
+
 export const FILES = ['media/shop.png', 'media/roast.png',
   'media/cup.png'];
 const IMG = (f, alt) => `<img src="${f}" alt="${alt}" width="600" `
@@ -86,7 +88,8 @@ export const MOUNTS = {
       + '<p>Friday.</p></section><section style="min-height:180px">'
       + '<h3>Brew</h3><p>Saturday.</p></section>' },
 };
-export const IDS = Object.keys(MOUNTS);
+// drawn blocks keep their mount for the refusal test; no page takes them
+export const IDS = Object.keys(MOUNTS).filter((id) => !DRAWN_BLOCKS[id]);
 
 const attr = (o) => JSON.stringify(o).replace(/'/g, '&#39;');
 export const mountOf = (id, over = {}) => {

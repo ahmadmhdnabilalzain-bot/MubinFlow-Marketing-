@@ -36,6 +36,10 @@ back-translation and two dated UAE sources are on the sheet.
 
 ## Routes
 
+Shapes that are not letters are drawn by a picture model from the written
+idea, without letters, then turned into a clean vector master (5be); all
+lettering is made by code (5bd).
+
 - Route A, the shared vertical: the stem of the Latin T and the Arabic
   "ث" share one vertical stroke, saying "two languages, one firm".
   Construction: one shared stem on a plain grid. Arabic and Latin:

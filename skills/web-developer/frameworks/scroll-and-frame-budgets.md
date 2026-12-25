@@ -130,7 +130,8 @@ and the weights in [frontend feasibility](frontend-feasibility.md).
    reduced motion. Done when each trigger has a test that forces it.
 3. **Hold a gate day** ([scope and estimate](
    ../playbooks/scope-and-estimate.md)): on the phone, pass or ship the
-   rung below. A feature that fails twice goes to a later release.
+   rung below. A feature that fails twice is made cheaper; the depth stays
+   (5bb).
 4. **Show the client the cheapest rung first.** If the poster and loop
    sell the same idea, the scene must earn its extra weeks.
 5. **Record the rung each visitor got** as an event, so the field

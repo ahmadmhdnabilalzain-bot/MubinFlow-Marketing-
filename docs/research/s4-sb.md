@@ -1,5 +1,10 @@
 # S4 scout SB: made pictures, film, voice and music
 
+Since ruled (history below, not an order): pictures are Nano Banana 3,
+Flux 3.1 and Muse Image 2 via fal; film is Muse Video 2 or Happy Wan; no
+generated music in client pieces yet; no person or native reader checks
+Arabic.
+
 Read on 2026-12-06 from each service's own public pages and from the
 Artificial Analysis public arenas (human-vote Elo, run by a third
 party; it is independent of the vendors). Prices are in US dollars

@@ -8,8 +8,8 @@
 import { fileURLToPath } from 'node:url';
 
 export const STEPS = [
-  [120, 'health check'], [90, 'sponsor call and draft proposal'],
-  [75, 'review meeting'], [60, 'send proposal'],
+  [120, 'health check'], [90, 'sponsor letter and draft proposal'],
+  [75, 'written review'], [60, 'send proposal'],
   [30, 'signature or written extension'],
 ];
 

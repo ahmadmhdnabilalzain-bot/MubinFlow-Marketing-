@@ -16,11 +16,13 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rev-run-'));
 
 test('a card with no valid score is never kept', async () => {
   const cards = ['a', 'b', 'c'].map((id) => ({ id, idea: id }));
-  const s = { reads: 4, hero: 4, whole: 4, differs: 4, builds: 4 };
+  const s = { reads: 5, hero: 5, whole: 5, differs: 5, builds: 5 };
   for (const scores of [{}, { '[A]': s }, { A: s, B: { reads: 90 } }]) {
     const got = await rankCards(otherOrder(), cards, '', { job: 'INT-t',
       models: MODELS, jobsRoot: tmp(),
-      ask: async () => ({ text: JSON.stringify({ scores }) }) });
+      ask: async () => ({ text: JSON.stringify({ scores, pairs: [['A', 'B'],
+        ['A', 'C'], ['B', 'C']].map(([a, b]) => ({ a, b,
+        same: false })) }) }) });
     assert.equal(got.kept.length, scores.A ? 1 : 0);
   }
 });

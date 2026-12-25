@@ -15,7 +15,7 @@ name means. Method rules are the agency's [judgment].
 - Lines 20-56: the exact values (windows, delays, limits).
 - Lines 58-129: error names and what they mean.
 - Lines 130-164: job status and the diagnostics report.
-- Lines 165-178: checks and a worked case.
+- Lines 165-180: checks and a worked case.
 
 ## Exact values
 
@@ -175,4 +175,6 @@ Worked case: a Dubai car showroom uploads 120 closed deals through
 Data Manager at 09:00. At 09:30 the first status call returns
 PROCESSING for the one destination; at 10:09 it returns
 PARTIAL_SUCCESS with 118 records and `DUPLICATE_TRANSACTION_ID` for
+the other 2. The job reads `errorInfo`, checks the two records and
+resends only those that are different deals under a corrected id.
 

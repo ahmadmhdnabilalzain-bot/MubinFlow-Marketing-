@@ -6,6 +6,7 @@
 import {
   marketingOk, marketingRefuse,
 } from "@payroll/marketing/marketing";
+import { filmSizeNameProblem } from "../../../org/film-sizes.mjs";
 import gateFile from "../../../org/gate.json" with { type: "json" };
 import clearanceFile from "../../../org/provider-clearance.json"
   with { type: "json" };
@@ -46,24 +47,38 @@ export type RouteUse = {
   row?: string;
   /** The size asked for, such as `720p`, `1080p`, `2K` or `4K`. */
   size?: string;
+  /** A film: held to 1080p and 720p, with no ask to lift it (5ay). */
+  film?: boolean;
 };
 
 const BARRED = /(^|[^a-z0-9])(flash|lite|mini|draft)([^a-z0-9]|$)/i;
 const SIZE_480 = /(^|[^0-9])480p?([^0-9]|$)/i;
-const SIZE_4K = /(^|[^a-z0-9])4k([^a-z0-9]|$)/i;
+const SIZE_4K = /(^|[^a-z0-9])(4k|8k|uhd)([^a-z0-9]|$)/i;
+const PIXELS = /(\d{3,5})\s*[x*\u00d7]\s*(\d{3,5})/i;
+
+/** 4K by name, or by a pixel size whose long side reaches it. */
+function is4k(text: string): boolean {
+  const px = PIXELS.exec(text);
+  return SIZE_4K.test(text)
+    || (px !== null && Math.max(Number(px[1]), Number(px[2])) >= 3840);
+}
 
 /** Refuses Flash, Lite, Mini, draft and 480p rows for client work
- * (ledger 4db), and any 4K size without the client's written ask
- * (4dc). Pure: it spends nothing and reads no key. */
-export function clientWorkGuard(u: RouteUse, writtenAsk4k = false) {
+ * (ledger 4db), a film in any size but 1080p or 720p (5ay), and any 4K
+ * at all: none is made until the owner says so (4vz, 4wf; the written
+ * ask of 4dc no longer lifts it). Pure: spends nothing, reads no key. */
+export function clientWorkGuard(u: RouteUse) {
   const text = [u.model, u.row ?? "", u.size ?? ""].join(" ");
   const bar = BARRED.exec(text);
   if (bar) return refuse(`"${bar[2]}" rows are not used for client work: `
     + `${u.model}`);
   if (SIZE_480.test(text)) return refuse(
     `480p is not used for client work: ${u.model}`);
-  if (SIZE_4K.test(text) && !writtenAsk4k) return refuse(
-    `4K needs the client's written ask first: ${u.model}`);
+  const why = u.film ? filmSizeNameProblem(u.size ?? "")
+    ?? (is4k(text) ? filmSizeNameProblem("4K") : null) : null;
+  if (why) return refuse(`${why}: ${u.model}`);
+  if (is4k(text)) return refuse(
+    `4K is not made until the owner says so (5ay, 4vz): ${u.model}`);
   return undefined;
 }
 

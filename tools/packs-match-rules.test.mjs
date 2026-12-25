@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RULES as HOSTING } from './no-hosting-scan.mjs';
+import { socialOneRound } from './lib/social-round.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -24,7 +25,7 @@ export const ALLOW = {
   ['skills/marketing-strategist/examples/'
     + 'creator-programme-rimal-roastery.md']:
     'a creator\'s payment terms, a supplier cost, not our fee',
-  'skills/community-manager/':
+  'skills/community/':
     'holding lines said in the client brand\'s voice by the client\'s own'
     + ' staff, never ours',
   'skills/social-media-manager/playbooks/crisis.md':
@@ -42,7 +43,7 @@ export const ALLOW = {
     'a talent\'s deposit terms, a supplier cost, not our fee',
   'skills/social-media-manager/library/j2/creator-deal-hayat-clinic.md':
     'a creator\'s deposit terms, a supplier cost, not our fee',
-  'skills/costing-analyst/frameworks/service-costs-2.md':
+  'skills/costing/frameworks/service-costs-2.md':
     'hosting costs kept as history under a "withdrawn" heading (4qt)',
   'skills/operations-manager/examples/change-price-sharjah.md':
     'parked cost-method example, marked parked (4qq, 4qy)',
@@ -126,6 +127,8 @@ export function hits(file, text, rules) {
       const near = p.text.slice(Math.max(0, m.index - 60),
         m.index + m[0].length + 60);
       if (DENIAL.test(near) && !/free revision/i.test(m[0])) continue;
+      if (rule === 'single-round' && !/revision$/i.test(m[0])
+        && socialOneRound(p.text, m.index, m[0])) continue;
       found.push({ file, line: p.line, rule, text: m[0] });
     }
   }
@@ -184,6 +187,10 @@ test('4qp 4qr 4qt 4qx: planted violations are caught (the scan can fail)',
       RULESETS['4qr']).length, 0);
     assert.equal(hits('x', 'A third round: a one\nfree revision is gone.',
       RULESETS['4qr']).length, 1);
+    const count = (t) => hits('x', t, RULESETS['4qr']).length;
+    assert.equal(count('Each social post has one round of changes.'), 0);
+    assert.equal(count('A website has one round of changes.'), 1);
+    assert.equal(count('One round of changes on the logo post.'), 1);
   });
 
 test('4qp: the allow list holds only files that exist, each with a reason',
@@ -201,11 +208,12 @@ export const TEACH = {
     /new pages and extra languages\*{0,2} are accepted inside the order/i,
     /link to that service's own chat/i, /locked/i, /5 minutes/,
     /No third set/i, /senior salesperson/i, /never use a round/i,
-    /EN and AR are always included/i, /No reply is drafted per case/i,
+    /languages are the ones the client chose for the order \(5bf\)/i,
+    /No reply is drafted per case/i,
   ],
   'skills/copywriter/frameworks/site-text-we-write.md': [
     /We write every word/i, /existing text is raw material/i,
-    /English and Arabic are always included/i,
+    /The client says which languages\*{0,2} \(5bf\)/i,
   ],
 };
 export const missing = (texts) => Object.entries(TEACH).flatMap(

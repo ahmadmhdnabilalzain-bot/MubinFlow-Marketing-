@@ -1,0 +1,31 @@
+Bed ducking, library by mood, track measures: live runs, 24 December 2026
+
+1. The bed alone on two real library tracks, under a real voice file
+(espeak, -20.7 LUFS). Gain puts it 15 dB under the voice.
+komiku-fetch-dance gain -14.1 dB; over the under-speech level: under speech 
+(0.5-1.5 s) -0 dB, between (6-9 s) 9 dB
+lfm-sugar-and-coffee gain -18.3 dB; over the under-speech level: under 
+speech (0.5-1.5 s) -0.1 dB, between (6-9 s) 9 dB
+speech spans [[0,1.81819],[2.26327,4.00599],[4.40005,4.466939]] voice LUFS 
+-20.7
+
+2. Whole films: BED_ID=<track> node --import tsx
+   tools/genfilm-sound-proof.mjs small
+Real: ffmpeg, beat grid, grade, loudness, ducking, captions, prepared
+gate. Stood in: every paid door, the seat that picks the bed.
+
+== komiku-fetch-dance
+file: I: -14.9 LUFS,Peak: -1.1 dBFS
+the mix measures -14.9 LUFS (aim -14), true peak -1.1 dBTP.
+
+== lfm-sugar-and-coffee
+file: I: -14.9 LUFS,Peak: -1.0 dBFS
+the mix measures -14.9 LUFS (aim -14), true peak -1 dBTP.
+
+The whole mix is normalised to -14 LUFS last, peak held at -1 dBTP.
+These films speak for about 4 of 18 seconds and stop at -14.9: the peak
+is kept and the reading filed.
+That last pass lifts the speech about 1.8 dB and the bed about 3.7 dB
+(RMS, lfm-sugar-and-coffee: speech -16.4 to -14.7, bed alone -22.1 to
+-18.4), so the bed sits about 13 dB under speech in the finished film and
+about 4 dB under it between.

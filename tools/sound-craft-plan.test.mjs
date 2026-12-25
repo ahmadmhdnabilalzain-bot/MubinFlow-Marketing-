@@ -93,7 +93,7 @@ test('5: the plan obeys the lines it cites', () => {
     assert.ok(Math.abs(sp.bed.offFrames) <= 1, 'MUS4 whole beats');
     assert.ok(Number.isInteger(sp.bed.beatFrames), 'MUS2 whole frames');
     for (const c of sp.cues.filter((x) => x.kind === 'impact')) {
-      const hit = Math.round(c.at * 30);
+      const hit = Math.round(c.at * 24);
       assert.ok(hit - c.frame >= 1 && hit - c.frame <= 2, 'SFX17 early');
     }
     assert.equal(sp.mix.loudness.targetLufs, -14);
@@ -124,7 +124,7 @@ test('7: ten paraphrased questions reach the craft files in the top '
   + 'three', () => {
   const mine = new Set([...CRAFT_FILES, REVIEW_BAR]);
   for (const [kind, service, query] of Q) {
-    const got = retrieve({ services: [service], role: 'sound-designer',
+    const got = retrieve({ services: [service], role: 'film-editor',
       kind, query, limit: 3 });
     const top = [...new Set(got.map((p) => p.path))].slice(0, 3);
     assert.ok(top.some((p) => mine.has(p)), `${query}\n  got ${top}`);

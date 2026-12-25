@@ -74,8 +74,9 @@ describe("arabic-brand-sheet", () => {
     expect(path(p, v)).toBe("");
   });
   it.each([
-    ["a register outside the list", "body.register.channels.0.register",
-      "levantine"],
+    // 4um: any asked dialect stands; only a white dialect is refused
+    ["a white dialect", "body.register.channels.0.register",
+      "white dialect"],
     ["a first entry that is not the brand", "body.namesAndTerms.0.kind",
       "product"],
     ["a confirmation with no date", "body.namesAndTerms.0.confirmation",

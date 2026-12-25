@@ -212,6 +212,20 @@
      ]
     },
     {
+     "id": "language",
+     "field": "language",
+     "required": true,
+     "source": "ppc-specialist/playbooks/google-search.md",
+     "en": [
+      "Which language or languages should the ads be in: English,",
+      "Arabic or both? Arabic is formal Arabic unless you want a",
+      "dialect, and say which. UAE consumer law (Federal Law 15 of",
+      "2020, article 26) asks for Arabic in adverts to consumers,",
+      "with other languages beside it. This is not legal advice.",
+      "The choice is yours."
+     ]
+    },
+    {
      "id": "deliverables",
      "records": "deliverables",
      "required": true,

@@ -279,7 +279,7 @@ export const MARKETING_JOB_COLLECTIONS = [
   "order-file", "service-order", "task", "agent-run", "document", "media-asset",
   "cost-entry", "step-record", "job-review", "job-test",
   "job-hosting", "job-adjustment", "job-approval", "job-live-check",
-  "job-site-bar", "job-grant", "job-dns-change", "job-floor",
+  "job-site-bar", "job-floor",
   "job-host-access", "job-launch-domain",
   "adjust-chat", "scene-chat", "guide-task", "job-request-routing",
   "concept-chat",

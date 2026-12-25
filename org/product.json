@@ -118,7 +118,6 @@
       ],
       "standing": [
         "released-content-calendar",
-        "approved-message-flow",
         "reply-rules",
         "budget-and-bid-limits",
         "budget-move-limits",
@@ -178,10 +177,6 @@
       "gesture": "Make a standing release no plan document creates.",
       "grants": [
         {
-          "standing": "maintenance-mandate",
-          "person": "client"
-        },
-        {
           "standing": "test-programme",
           "person": "client"
         },
@@ -201,8 +196,8 @@
     },
     "change": {
       "person": "client",
-      "verb": "approve",
-      "gesture": "Approve a change to scope, price or dates.",
+      "verb": "confirm",
+      "gesture": "See work outside the order; add it as a new order.",
       "documents": [
         {
           "artifact": "request-routing",
@@ -239,11 +234,6 @@
       "gesture": "Link a platform; stores the consents the platform asks.",
       "stores": "platform-consents"
     },
-    "top-up": {
-      "person": "client",
-      "charges": "top-up",
-      "gesture": "Add to the content creating budget; the card is charged."
-    },
     "switch": {
       "person": "client",
       "on": 1,
@@ -258,7 +248,7 @@
       "after": "terms",
       "starts": "after-charge",
       "refund": "none",
-      "gesture": "Approve plan and price; pay before work.",
+      "gesture": "Pay the full price after intake, before any concept.",
       "note": "No cancellation and no refund of work in progress (LEDGER 4ea).",
       "documents": [
         {
@@ -295,7 +285,7 @@
     },
     "status": {
       "person": "client",
-      "gesture": "Read the weekly update on a paid order.",
+      "gesture": "Read the written update on a paid order.",
       "shows": [
         "service-update"
       ]

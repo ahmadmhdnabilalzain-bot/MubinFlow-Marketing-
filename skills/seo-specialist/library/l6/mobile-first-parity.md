@@ -46,6 +46,9 @@ annotate both versions and check every point above on the `m.` host.
 
 ## Test
 
+The web-developer runs tests 1 to 3 for you; you have `site_look` (mobile
+and desktop) for a first look.
+
 1. Fetch the page with a phone user agent and view source: is the main
    text there? (See [DevTools workflow](devtools-rich-results-workflow.md).)
 2. URL Inspection, live test, rendered HTML: does it show the text, links

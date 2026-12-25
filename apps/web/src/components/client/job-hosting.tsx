@@ -6,9 +6,8 @@ import type { JobView } from "../../server/data/mine-job";
 import { Badge, Card, CardHeader, Field, Input, Status } from "../app";
 import { Select } from "./select";
 import { Submit } from "./submit";
-import { AssistedPaths } from "./assisted-paths";
 import type { Typed } from "../../server/job-typed";
-import { checkConnected, connectCloudflare, saveHosting } from
+import { checkConnected, saveHosting } from
   "../../app/client/job/[job]/actions";
 
 const HOSTS = ["cloudflare", "uae-registrar", "godaddy", "other",
@@ -17,10 +16,8 @@ const Hidden = ({ job }: { job: string }) =>
   <input type="hidden" name="job" value={job} />;
 const list = "app-t-body m-0 mt-2 grid gap-1.5 ps-5";
 
-/** `launched`: the launch screens below take the access and give the
- * domain steps, so the older connect block is not shown beside them. */
-export async function JobHosting({ v, job, launched, typed }: {
-  v: JobView; job: string; launched?: boolean;
+export async function JobHosting({ v, job, typed }: {
+  v: JobView; job: string;
   typed?: Typed | undefined }) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
@@ -45,9 +42,8 @@ export async function JobHosting({ v, job, launched, typed }: {
       {v.steps.map((s) => <li key={s.id}>{lang === "ar" ? s.ar : s.en}
         {s.id === "zip" && v.delivery ? ` (${v.delivery.name})` : ""}</li>)}
     </ol> : null}
-    {next && !launched
-      ? <Connect user={typed?.user} v={v} job={job} next={next}
-        lang={lang} /> : null}
+    {next
+      ? <Connect v={v} job={job} next={next} lang={lang} /> : null}
     <form action={saveHosting} className="mt-4 grid gap-4"
       key={JSON.stringify(typed ?? {})}>
       <Hidden job={job} />
@@ -68,8 +64,16 @@ export async function JobHosting({ v, job, launched, typed }: {
   </Card>;
 }
 
-async function Connect({ v, job, next, lang, user }: { v: JobView;
-  job: string; user?: string | undefined;
+function Records({ next }: { next: Extract<NonNullable<JobView["next"]>,
+  { kind: "connect" }> }) {
+  if (!next.records || !next.domain) return null;
+  return <ol data-testid="records" dir="ltr" className={list}>
+    <li>A {next.domain} {next.records.ip}</li>
+    <li>CNAME www.{next.domain} {next.records.cname}</li></ol>;
+}
+
+async function Connect({ v, job, next, lang }: { v: JobView;
+  job: string;
   next: Extract<NonNullable<JobView["next"]>, { kind: "connect" }>;
   lang: "en" | "ar" }) {
   const t = await getTranslations("me.job");
@@ -88,29 +92,16 @@ async function Connect({ v, job, next, lang, user }: { v: JobView;
           {t("connect.picture")}</span></li>)}</ol>
       : <p data-testid="guide" className="app-t-small mt-2">
         {t("connect.guideNeeded", { provider: next.provider })}</p>}
-    {route?.url ? <a href={route.url} dir="ltr" data-testid="grant-link"
-      target="_blank" rel="noopener noreferrer" className={
-        "app-focus app-t-label mt-2 flex min-h-11 items-center gap-1.5 "
-        + "underline underline-offset-4"}>
-      {t("connect.link")}<ExternalLink size={14} aria-hidden /></a> : null}
-    <ol dir="auto" className={`${list} list-decimal`}>
-      {(route?.steps ?? []).map((x) => <li key={x}>{x}</li>)}</ol>
-    {route?.agentActs && route.method === "scoped-token"
-      && v.grant?.state !== "ended" ? <form action={connectCloudflare}
-        data-testid="token-form" className="mt-4 grid gap-4">
-      <Hidden job={job} />
-      <Field id="token" label={t("token.label")} hint={t("token.hint")}>
-        <Input name="token" type="password" dir="ltr" required
-          autoComplete="off" /></Field>
-      <Field id="hours" label={t("token.hours")}>
-        <Select name="hours"><option value="24">{t("token.h24")}</option>
-          <option value="open">{t("token.open")}</option></Select></Field>
-      <Submit className="w-full sm:w-auto sm:justify-self-start">
-        {t("token.send")}</Submit></form> : null}
-    {v.grant?.state === "ended" ? <p data-testid="token-delete"
-      className="app-t-small mt-3">{t("token.deleted")}
-      {" "}{v.grant.advice}</p> : null}
-    <AssistedPaths v={v} job={job} user={user} />
+    {/* the client adds the records; we hold no access (4rz) */}
+    <Records next={next} />
+    {route?.agentActs ? null : <>{route?.url ? <a href={route.url}
+        dir="ltr" data-testid="grant-link"
+        target="_blank" rel="noopener noreferrer" className={
+          "app-focus app-t-label mt-2 flex min-h-11 items-center gap-1.5 "
+          + "underline underline-offset-4"}>
+        {t("connect.link")}<ExternalLink size={14} aria-hidden /></a> : null}
+      <ol dir="auto" className={`${list} list-decimal`}>
+        {(route?.steps ?? []).map((x) => <li key={x}>{x}</li>)}</ol></>}
     <form action={checkConnected} className="mt-4">
       <Hidden job={job} />
       <input type="hidden" name="lang" value={lang} />

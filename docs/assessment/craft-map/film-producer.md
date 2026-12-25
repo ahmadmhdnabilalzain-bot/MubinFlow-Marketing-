@@ -123,7 +123,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   video-production/capture-sound-and-voice.md; casting lives in the sound pack,
   not loaded here.
   Now: film-producer/library/m10/voice-casting.md.
-- T27 Running several vendors and desks at once: HELD. compositor pack has
+- T27 Running several vendors and desks at once: HELD. compositing pack has
   Now: library/money-development/crew-and-vendors.md.
   it; not loaded by the producer.
 ### Pre-production

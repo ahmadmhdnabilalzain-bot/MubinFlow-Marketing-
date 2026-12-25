@@ -10,5 +10,7 @@
  "company-fleet-phone": {"text": 12, "scale": 3},
  "company-medical-phone": {"text": 13, "scale": 3},
  "company-fleet": {"text": 12, "scale": 2},
- "company-medical": {"text": 12, "scale": 2}
+ "company-medical": {"text": 12, "scale": 2},
+  "view-claim-broker-phone": {"text": 13, "scale": 3},
+  "view-claim-broker": {"text": 12, "scale": 2}
 }

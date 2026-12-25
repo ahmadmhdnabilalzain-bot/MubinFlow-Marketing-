@@ -18,7 +18,7 @@ Columns: word; meaning; who says it (age, group); register
 expiry date; verdict (safe, only to youth, avoid).
 
 Rules:
-1. **No row without two dated links** from Gulf public use (the
+1. **No row without two dated links** from UAE public use (the
    attested-usage check wants two). A word seen once is a "watch".
 2. **Expiry is set when the row is written:** a slang row expires 6
    months after its last attested date [judgment]; a marker already
@@ -70,7 +70,7 @@ Read youth humour by platform: what the format is (a reply, a meme
 template, a trend sound), whether the joke needs the format to land,
 and whether an older or resident reader would read it as mockery.
 Rule: a joke that needs a trend to be funny gets the trend's date
-(the trend-analyst pack holds the trend calendar; not copied here). Trap:
+(the trends pack holds the trend calendar; not copied here). Trap:
 reading the text only and missing that the format is the joke.
 
 ## Choosing

@@ -1,0 +1,211 @@
+Pack lane web-3: every file of the lane, read first line to last.
+Files: 104 of 104 read whole. "+a -b" = lines changed.
+
+web-blocks/SKILL.md
+  whole; generated, not edited
+web-blocks/background.md
+  whole; generated, not edited
+web-blocks/camera.md
+  whole; generated, not edited
+web-blocks/embed.md
+  whole; generated, not edited
+web-blocks/enums.md
+  whole; generated, not edited
+web-blocks/form.md
+  whole; generated, not edited
+web-blocks/interact.md
+  whole; generated, not edited
+web-blocks/layers.md
+  whole; generated, not edited
+web-blocks/media.md
+  whole; generated, not edited
+web-blocks/navigation.md
+  whole; generated, not edited
+web-blocks/pictures.md
+  whole; generated, not edited
+web-blocks/placeable.md
+  whole; generated, not edited
+web-blocks/scene.md
+  whole; generated, not edited
+web-blocks/scroll.md
+  whole; generated, not edited
+web-blocks/section.md
+  whole; generated, not edited
+web-blocks/shaders.md
+  whole; generated, not edited
+web-blocks/style.md
+  whole; generated, not edited
+web-blocks/text.md
+  whole; generated, not edited
+web-blocks/type.md
+  whole; generated, not edited
+web-blocks/ui.md
+  whole; generated, not edited
+web-blocks/utility.md
+  whole; generated, not edited
+web-developer/library/bar/atlas-eleken-2.md
+  whole; no change
+web-developer/library/bar/atlas-eleken.md
+  whole; no change
+web-developer/library/bar/atlas-findings.md
+  whole; +2 -1: 320 px fit with no sideways scroll
+web-developer/library/bar/atlas-lapa-2.md
+  whole; no change
+web-developer/library/bar/atlas-lapa-3.md
+  whole; no change
+web-developer/library/bar/atlas-lapa.md
+  whole; no change
+web-developer/library/bar/index.md
+  whole; +2 -2: atlas entry ranges corrected
+web-developer/library/bar/showcase-study.md
+  whole; no change
+web-developer/library/f4/ai-features.md
+  whole; no change
+web-developer/library/f4/api-and-webhooks.md
+  whole; no change
+web-developer/library/f4/astro-and-svelte.md
+  whole; no change
+web-developer/library/f4/auth.md
+  whole; +2 -2: review by a second agent, not a person
+web-developer/library/f4/build-tools.md
+  whole; no change
+web-developer/library/f4/email-templates.md
+  whole; +7 -5: campaigns advice only; DNS by client; labelled
+web-developer/library/f4/engineering-build-to-handoff.md
+  whole; +3 -2: release by agent sign-off or code gate
+web-developer/library/f4/file-upload.md
+  whole; no change
+web-developer/library/f4/headless-cms-modelling.md
+  whole; no change
+web-developer/library/f4/index.md
+  whole; no change
+web-developer/library/f4/modern-css.md
+  whole; no change
+web-developer/library/f4/pwa-and-offline.md
+  whole; no change
+web-developer/library/f4/react-and-nextjs.md
+  whole; no change
+web-developer/library/f4/rimal-order-webhook-email.md
+  whole; no change
+web-developer/library/f4/safina-booking-app-engineering.md
+  whole; no change
+web-developer/library/f4/serverless-and-databases.md
+  whole; no change
+web-developer/library/f4/shopify-liquid-hydrogen.md
+  whole; +3 -2: theme release by agent sign-off or code gate
+web-developer/library/f4/testing-and-ci.md
+  whole; +2 -1: release gate, no person of ours
+web-developer/library/f4/typescript-for-sites.md
+  whole; no change
+web-developer/library/f4/wordpress-theme-code.md
+  whole; no change
+web-developer/library/rich/accessibility-3d-motion.md
+  whole; +3 -3: no step waits for a person
+web-developer/library/rich/field-measurement.md
+  whole; +3 -3: collector on client's host; typo
+web-developer/library/rich/fonts-arabic-english.md
+  whole; +2 -2: unverified points labelled judgement
+web-developer/library/rich/index.md
+  whole; no change
+web-developer/library/rich/loading-order.md
+  whole; +2 -1: 1.5 MB a starting point
+web-developer/library/rich/playbook-3d-configurator.md
+  whole; +10 -8: budgets starting points; VAT; numbering
+web-developer/library/rich/playbook-3d-menu.md
+  whole; +10 -9: no shoots; budgets; numbering
+web-developer/library/rich/playbook-scroll-story.md
+  whole; +4 -4: no GSAP or smooth scroll; numbering
+web-developer/library/rich/search-visibility.md
+  whole; +1 -1: numbering
+web-developer/library/rich/threads-and-budgets.md
+  whole; +1 -1: numbering
+web-developer/library/w1/3d-camera-and-picking.md
+  whole; no change
+web-developer/library/w1/3d-compression-2026.md
+  whole; no change
+web-developer/library/w1/3d-configurator-site.md
+  whole; +4 -2: budgets and settled answers
+web-developer/library/w1/3d-engine-choice.md
+  whole; +3 -2: Spline prototypes only until settled
+web-developer/library/w1/3d-gltf-pipeline.md
+  whole; +3 -2: budgets as starting points
+web-developer/library/w1/3d-menu-site.md
+  whole; +7 -5: no shoots; budgets
+web-developer/library/w1/3d-post-and-budgets.md
+  whole; no change
+web-developer/library/w1/3d-r3f-patterns.md
+  whole; no change
+web-developer/library/w1/3d-shaders-glsl-tsl.md
+  whole; +1 -1: unverified point labelled judgement
+web-developer/library/w1/3d-three-core.md
+  whole; no change
+web-developer/library/w1/index.md
+  whole; no change
+web-developer/library/w1/our-effects-library.md
+  whole; no change
+web-developer/library/w1/repos-w1.md
+  whole; +5 -3: unverified points labelled; GSAP rulings
+web-developer/library/w1/shadcn-base-layer.md
+  whole; no change
+web-developer/library/w2/css-scroll-vt.md
+  whole; no change
+web-developer/library/w2/cursor-micro.md
+  whole; +39 -25: GSAP cursor code replaced (run in Chromium); focus ring
+web-developer/library/w2/gsap-core.md
+  whole; +12 -18: GSAP is study only
+web-developer/library/w2/gsap-plugins.md
+  whole; +4 -4: GSAP is study only
+web-developer/library/w2/index.md
+  whole; +1 -1: GSAP, smooth scroll and settled answers
+web-developer/library/w2/open-twins.md
+  whole; +5 -6: GSAP, smooth scroll and settled answers
+web-developer/library/w2/page-transitions.md
+  whole; +2 -2: GSAP, smooth scroll and settled answers
+web-developer/library/w2/playbook-case-study.md
+  whole; no change
+web-developer/library/w2/playbook-story-scroll.md
+  whole; +5 -6: GSAP, smooth scroll and settled answers
+web-developer/library/w2/repos-w2.md
+  whole; +6 -5: GSAP, smooth scroll and settled answers
+web-developer/library/w2/rive-lottie.md
+  whole; no change
+web-developer/library/w2/scroll-recipes.md
+  whole; +8 -4: GSAP, smooth scroll and settled answers
+web-developer/library/w2/scroll-sequence.md
+  whole; +1 -2: GSAP, smooth scroll and settled answers
+web-developer/library/w2/smooth-scroll.md
+  whole; no change
+web-developer/library/w2/timing-easing.md
+  whole; no change
+web-developer/library/w2/type-and-arabic.md
+  whole; +4 -1: GSAP, smooth scroll and settled answers
+web-developer/library/w3/bilingual-and-crawlable-rich-sites.md
+  whole; +5 -3: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/first-frame-and-gates.md
+  whole; +20 -20: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/food-and-hospitality-3d.md
+  whole; +5 -4: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/idea-patterns-from-the-best.md
+  whole; +5 -2: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/index.md
+  whole; no change
+web-developer/library/w3/playbook-3d-launch-or-story-site.md
+  whole; +8 -8: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/playbook-restaurant-3d-menu-site.md
+  whole; +3 -3: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/playbook-showroom-configurator-site.md
+  whole; +5 -3: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/playbook-studio-showcase-site.md
+  whole; +6 -3: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/playbook-tech-product-page.md
+  whole; no change
+web-developer/library/w3/probe-a-site.md
+  whole; no change
+web-developer/library/w3/recurring-stacks-by-site-kind.md
+  whole; +2 -4: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/repos-w3.md
+  whole; +8 -7: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/showroom-and-configurator-choices.md
+  whole; +2 -1: gates, shoots, budgets, calls, hreflang
+web-developer/library/w3/weight-ledger-from-teardowns.md
+  whole; +3 -2: gates, shoots, budgets, calls, hreflang

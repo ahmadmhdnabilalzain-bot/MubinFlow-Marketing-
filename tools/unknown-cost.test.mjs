@@ -17,7 +17,7 @@ const JOB = 'INT-unknown-cost';
 async function lineOf(answer) {
   fs.mkdirSync(path.join(root, 'internal', JOB), { recursive: true });
   await withUsage({ job: JOB, step: 'guide-gap', role: 'copywriter',
-    service: 'website', root },
+    service: 'seo-geo', root },
     () => gatedCommand({ provider: 'anthropic', model: 'claude-sonnet-5-6',
       query: 'x', estimateUsd: 0.2 }, async () => answer));
   return readUsage(path.join(root, 'internal', JOB)).at(-1);
@@ -42,7 +42,7 @@ test('a reported cost, also nought, is recorded as reported', async () => {
 
 const row = (callId, costUsd) => ({ at: '2026-12-23T10:00:00+04:00',
   callId, job: JOB, provider: 'anthropic', model: 'm', outcome: 'ok',
-  costUsd, estimateUsd: 0.2, units: {}, service: 'website' });
+  costUsd, estimateUsd: 0.2, units: {}, service: 'seo-geo' });
 
 test('both totals say that some cost is not known', () => {
   const rows = [row('a', 0.1), row('b', 'unknown')];

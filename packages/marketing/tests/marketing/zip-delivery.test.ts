@@ -28,7 +28,8 @@ const keep = (store: Map<string, Buffer>) =>
 const deliver = (w: W, kept = new Map<string, Buffer>()) =>
   marketingDeliverZip(w.env, agent, { client: C, job: w.job,
     version: 1, name: "Rimal Cafe", files: SITE,
-    reports: reportsFor(), rights: RIGHTS, keep: keep(kept) });
+    reports: reportsFor(), rights: RIGHTS, pageRate: async () => [],
+    keep: keep(kept) });
 const none = (w: W) => marketingRecordHosting(w.env, { client: C,
   jobNumber: w.job, host: "none-yet",
     domain: "demo-bakery.ae",

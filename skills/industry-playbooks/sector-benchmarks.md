@@ -19,6 +19,8 @@ Verified: 2026-12-06. Read before quoting any number to a client.
 - A cost per lead tells nothing without close rate and margin: derive
   the allowable cost from the client's own unit economics first.
 - Replace every range with the client's own data by day 45 to 60.
+- Global and agency lists are a sanity check only, never a target or a
+  figure quoted to a client.
 
 ## Search ads by sector [S1]
 

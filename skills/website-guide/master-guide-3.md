@@ -9,11 +9,13 @@ item binds. Copy items hold in English and Arabic alike.
 ## Copy and microcopy
 
 ### G43. Short headlines, human subtext
-- Do: write like an editorial director. Headlines of 2 to 4 words,
+- Do: write like an editorial director. Aim at headlines of 2 to 4
+  words (a line the client or owner approved stands word for word),
   each with one crisp, human line of subtext that says something
   concrete and specific to this client.
-- Check: read every headline in the built text (`site_workspace`):
-  more than 4 words fails (a 9-word headline fails), in both languages.
+- Check: read every headline in the built text (`site_workspace`), both
+  languages: past 4 words ask for a shorter line; no word count alone
+  refuses one.
 
 ### G44. No generic fluff
 - Do: none of "Revolutionize your workflow", "Seamless digital
@@ -59,7 +61,7 @@ item binds. Copy items hold in English and Arabic alike.
   difference` or an adaptive glass blur so it never blocks the 3D
   canvas. A difference-blend header still meets 4.5 to 1 (3 to 1 large)
   over every frame it crosses.
-- Check: count header links in the markup: 7 links fails;
+- Check: count header links in the markup: 5 or more fails;
   compute the contrast over the lightest and darkest sections.
 
 ### G49. Progress or chapter indicator
@@ -71,6 +73,10 @@ item binds. Copy items hold in English and Arabic alike.
   its text names chapters, not build terms.
 
 ### G50. Full-screen menu drawer
+- Where: booking, buying and paid landing pages show a full bar from
+  1200 px; brand and experience pages may use a menu button and drawer at
+  every width; phones always have a menu button. The main action stays
+  visible.
 - Do: a choreographed full-screen drawer, not a cramped dropdown:
   staggered kinetic links, preview thumbnails on hover (not on touch),
   smooth backdrop blur. It traps focus, closes on Escape, returns focus
@@ -84,8 +90,8 @@ item binds. Copy items hold in English and Arabic alike.
 ### G51. One grade across all media
 - Do: every image, video loop and 3D model shares one colour grade,
   contrast and lighting mood; state the grade in the build notes
-  (black and white points, tint, contrast, light direction). One bright
-  unedited stock photo on a dark WebGL page fails. Media made with
+  (black and white points, tint, contrast, light direction). No stock
+  photograph is used; a bright picture off the grade fails. Media made with
   `media_make` and `media_render` follows the same grade.
 - Check: pictures of the page and each asset side by side; the notes
   name the grade; any asset off it is regraded or cut (I2, I7).

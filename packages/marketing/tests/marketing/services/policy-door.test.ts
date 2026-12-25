@@ -24,7 +24,6 @@ describe("the policy gate at the outward doors", () => {
   it("asks only where words reach people", () => {
     expect(marketingPolicyApplies("publish-post-in-released-calendar"))
       .toBe(true);
-    expect(marketingPolicyApplies("send-one-off-campaign")).toBe(true);
     expect(marketingPolicyApplies("launch-or-unpause-campaign")).toBe(true);
     expect(marketingPolicyApplies("send-strategy-to-client")).toBe(false);
     expect(marketingPolicyApplies("pay-for-service")).toBe(false);

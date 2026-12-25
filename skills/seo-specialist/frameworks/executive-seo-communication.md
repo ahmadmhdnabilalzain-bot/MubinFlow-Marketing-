@@ -63,10 +63,10 @@ do; when we will know. Examples (figures illustrative):
 
 1. State the outcome the work earns and its range (see [revenue
    attribution](../playbooks/revenue-attribution-forecast.md)).
-2. State cost in hours and money, and the cost of not doing it (what
-   leaks).
-3. Offer three options: minimum, recommended, full; say which one you
-   recommend and why.
+2. State cost in hours and the cost of not doing it (what leaks); never
+   quote our own price (parked, 4qq).
+3. Offer only what is sold: a package or a single job (4qy); say which
+   fits and why.
 4. Name the decision date and what happens after it.
 5. Show the proof plan: leading indicators at 30, 60 and 90 days.
 
@@ -80,16 +80,15 @@ this agent proposes and does not edit it.
 
 ## Update communications
 
-When Google announces an update or a spam update: within a working day,
-send a three-line note to account holders: what Google announced, that
-we are watching, when we will report (after the rollout plus a week).
-Silence reads as unawareness; panic reads as unprofessional. [judgment]
+When Google announces an update or a spam update: send nothing
+unprompted: the only mail is the order service mail (4uf). A client who
+asks in the chat gets three lines: what Google announced and when it can
+be read (after the rollout plus a week). [judgment]
 
 ## UAE notes
 
-- Owners often prefer a short WhatsApp summary with a link to the report; keep
-  it in plain language, in the client's language, and prepared for the client's
-  release (release level, LEDGER 4a) when it goes out under the agency's name.
+- Updates are answered in writing in the client's chat: no meetings or
+  calls. Keep them plain, in the client's language.
 - Arabic reports pass the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`) for tone and numerals.
 - Regulated clients (medical, tax): never promise outcomes; the
@@ -114,14 +113,14 @@ Silence reads as unawareness; panic reads as unprofessional. [judgment]
 
 1. Pyramid. Lead with the decision needed, then the number with its
    range, then the cause, then the next step; detail in an appendix.
-2. Pre-read. Send a short pre-read 24 hours before the meeting with
-   the one chart and the ask; use the meeting for the decision.
+2. Pre-read. Send the one chart and the ask in writing 24 hours before
+   the decision is needed; there is no meeting.
 3. Range language. Every forecast is "between X and Y if A and B hold";
    state what would prove it wrong.
 4. Cost of delay. Put the monthly money at risk beside each ask, as a
    labelled estimate.
 5. Decision log. Record each decision, owner, date and the metric to
-   review; open it at the next meeting.
+   review; open it in the next report.
 6. Bad-news rule: same day, facts first, then what is known and not,
    then the plan; no adjectives.
 

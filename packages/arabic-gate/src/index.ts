@@ -18,6 +18,7 @@ export { marketingClaudeSeat, marketingRuntimeSeats } from "./seats-live";
 export type { SeatCall, SeatOptions } from "./seats-live";
 export { marketingArabicRecordJson, marketingArabicRecordPasses,
   marketingArabicRecordProblems, marketingArabicTextHash,
+  marketingArabicRecordCovers,
   MarketingArabicRecord, MARKETING_ARABIC_REQUIRED_TOOLS }
   from "./record";
 export type { MarketingArabicLine, MarketingArabicFinding,

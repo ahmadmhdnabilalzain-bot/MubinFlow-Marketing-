@@ -90,8 +90,8 @@
         "movingElements": 0
       },
       {
-        "page": "whitening",
-        "slot": "product",
+        "page": "home",
+        "slot": "product, live 3D",
         "assets": [
           "kit-packshot"
         ],
@@ -270,7 +270,7 @@
       },
       {
         "id": "kit-packshot",
-        "page": "whitening",
+        "page": "home",
         "kind": "scene-3d",
         "maker": "blender",
         "route": "blender-exact-shape",
@@ -298,7 +298,13 @@
               "label"
             ]
           },
-          "GLB under 1.5 MB and the poster under 120 KB"
+          "GLB under 1.5 MB and the poster under 120 KB",
+          {
+            "$lines": [
+              "the Home page's depth (`LEDGER.md` 5bb): live 3D; the flat",
+              "hero layers are not depth on their own"
+            ]
+          }
         ],
         "licence": {
           "$lines": [

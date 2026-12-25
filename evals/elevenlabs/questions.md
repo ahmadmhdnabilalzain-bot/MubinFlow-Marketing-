@@ -233,7 +233,7 @@ File: `adapter-and-gaps.md`
 ### Q30
 Name five things the adapter cannot do for speech today.
 
-Expected answer: any of: voice settings, previous/next text or request
-ids, pronunciation dictionaries, text normalisation control, audio
-effects, other formats, Gulf form, Turbo, dialogue, cloning, isolation.
+Expected answer: any of: `eleven_v4_turbo`, Flash or Multilingual v2,
+`eleven_v3`, a Gulf form, a language beyond en, ar, hi and ur,
+`apply_text_normalization`, `audio_effects`, character timing.
 File: `adapter-and-gaps.md`

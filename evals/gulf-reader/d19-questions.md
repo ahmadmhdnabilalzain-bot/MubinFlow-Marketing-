@@ -122,7 +122,8 @@ File: frameworks/register-by-audience-and-channel.md What a senior hears
 ### Q14 (selection)
 A complaint reply and a voice-over: which register and route?
 
-Expected: Reply: warm white dialect, apology in plain words. Voice-
+Expected: Reply: formal but warm Modern Standard unless the client
+  asked for a dialect, apology in plain words. Voice-
   over: `unsure`, sent to the voice step.
 
 File: frameworks/register-by-audience-and-channel.md Choosing

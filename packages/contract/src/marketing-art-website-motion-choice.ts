@@ -4,15 +4,16 @@ import { marketingProse, marketingSection } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 
-/** What the client may choose (LEDGER 4lo): the page stays still, has 3D
- * parts, or is animated. Only the last two make a `website-motion`. */
+/** What the client picks one of (LEDGER 5bb): live 3D, film, or 3D made
+ * in advance. A film or made 3D is a `website-motion`; live 3D is made in
+ * the build. */
 export const MARKETING_MOTION_CHOICES =
-  ["static", "3d", "animated"] as const;
+  ["live-3d", "film", "made-3d"] as const;
 export type MarketingMotionChoice = (typeof MARKETING_MOTION_CHOICES)[number];
 
-/** True when the choice has motion to make: not static. */
+/** True when the choice has motion to make apart from the build. */
 export const marketingMotionIsMoving = (c: MarketingMotionChoice) =>
-  c !== "static";
+  c !== "live-3d";
 
 const Choice = marketingSection({
   motion: z.enum(MARKETING_MOTION_CHOICES),

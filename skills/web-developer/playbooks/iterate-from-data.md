@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10
 
-**Trigger**: monthly review, a drop in leads or sales, a launch that
-needs a first-month read, or a result from an experiment.
+**Trigger**: our own site's monthly review, or a client's new order
+about a drop, a first-month read or an experiment result, on exports
+they send; no watch on a delivered site (4qt, 4rz).
 **Inputs**: `measurement-plan`, analytics export or linked-platform
 read, `site_speed` readings, session tools if installed, the previous
 `qa-report`.
@@ -67,7 +68,7 @@ why. Do not change a design on a heatmap alone. [judgment]
 - **Recording rule (the one rule; others point here).** On any page
   with health, payment or identity fields, never record: no session
   recording, and no heatmap that captures field content. Use
-  tester-run sessions with consent, funnel data and the form's own
+  blind model runs on test data, funnel data and the form's own
   error counts instead. On every other page, record with all inputs
   masked by default and unmask nothing. The 20-session sample applies
   only to pages that pass this rule.
@@ -94,8 +95,9 @@ why. Do not change a design on a heatmap alone. [judgment]
 ## Worked example: Sahaab Skin Clinic
 
 Month two: bookings flat. Funnel: 3,400 visits, 410 form starts, 61
-submits. Segments: phone Arabic starts 80 and submits 4. Recordings
-of 20 sessions show the Arabic page's mobile number field opening a
+submits. Segments: phone Arabic starts 80 and submits 4. The field error
+counts and a blind run on test data show the Arabic page's mobile number field
+opening a
 text keyboard and rejecting `05` with a space. Fix: `type="tel"`, accept
 spaces, test again in Arabic; follow with two weeks of data.
 
@@ -112,4 +114,5 @@ spaces, test again in Arabic; follow with two weeks of data.
   behaviour tools to explain it, and only with privacy rules in place.
 - **How long**: at least two weeks, one business cycle, before a win.
 - **Does not fit**: a page with too few visits to read a change; use
-  user testing instead ([user research](user-research-and-usability.md)).
+  blind model runs and the client's enquiry log instead, recruiting no
+  real people ([user research](user-research-and-usability.md)).

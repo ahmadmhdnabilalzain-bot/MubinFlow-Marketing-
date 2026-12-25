@@ -88,8 +88,8 @@ Hand-off: "Brief asks for wording for another country; outside UAE
 scope; no Arabic work done; the UAE sheet goes on." The UAE sheet is
 finished; no entry or sample line serves the other country.
 
-Figures. The same brief gives the channel mix: Instagram 40, WhatsApp
-30, email 15, site 10: it adds to 95 per cent. Its weekend-hours line
+Figures. The same brief gives the channel mix: Instagram 40, TikTok
+30, Snapchat 15, site 10: it adds to 95 per cent. Its weekend-hours line
 is blank. Both go in the conflict table before any entry:
 
 | Figure | Fault | Assumption | Owner |
@@ -137,8 +137,8 @@ Verified: 2026-12-14.
    so send the names and terms list before the registers are written.
 3. **One sample line per channel, never a claim** in it; samples
    become copy by habit.
-4. **Write the why-not beside each choice** so the next editor does
-   not reopen it (digits, register, address).
+4. **Record the rejected forms** under Words not used, with the
+   reason, so the next editor does not reopen them.
 5. **Version the sheet**: a change of entry makes a new version with
    the date and who confirmed.
 

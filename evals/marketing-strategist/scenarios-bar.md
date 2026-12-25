@@ -22,7 +22,7 @@ and the request to the person who has the tool.
 
 Input: 1,900 contacts never emailed, no consent record, average client
 AED 30,000 a year, clients stay 3.4 years. Task: write the lifecycle
-strategy and the brief for the CRM specialist.
+strategy and the brief for the Conversion Specialist.
 
 ## Scenario B4: where does demand leak (Sahaab Skin Clinic)
 
@@ -54,8 +54,8 @@ person who negotiates and say how you test the claim.
 ## Scenario B8: a founder rejects the plan (Sahaab Skin Clinic)
 
 Input: Dr Reem rejects the educational lead and wants an offer-led
-message with before-and-after photos. Task: prepare the Account Manager
-for the meeting and the follow-up.
+message with before-and-after photos. Task: prepare the Account Manager's
+written reply and the follow-up.
 
 ## Scenario B9: coaching a junior (Daleel Home Care)
 

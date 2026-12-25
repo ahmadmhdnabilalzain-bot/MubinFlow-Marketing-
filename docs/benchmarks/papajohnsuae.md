@@ -81,31 +81,35 @@ public Instagram plays and likes, not reach, saves or shares.
 - Chat, search-history and text-message mock-up stills and reels. Agent and
   tool: graphic-designer, motion-design. Verdict: Can today.
 - On-screen game text, news ticker, evidence boxes, order-now end-card. Agent
-  and tool: motion-design, compositor. Verdict: Can today.
+  and tool: motion-design, compositing. Verdict: Can today.
 - Meme and silhouette teaser stills with real food photo. Agent and tool:
-  graphic-designer with the real pizza photo, compositor. Verdict: Can today.
+  graphic-designer with the real pizza photo, compositing. Verdict: Can today.
 - Mascot dialogue with distinct voices, evil laugh, effects. Agent and tool:
-  sound-designer on ElevenLabs voices and effects. Verdict: Can today.
-- Orchestral adventure score and synthwave bed. Agent and tool: sound-designer
+  sound-design on ElevenLabs voices and effects. Verdict: Can today.
+- Orchestral adventure score and synthwave bed. Agent and tool: sound-design
   on ElevenLabs music. Verdict: Close (original music; the mood is easy, a hit
-  score is not).
+  score is not; none goes in a client piece until the covering plan is in
+  place).
 - Recurring 3D mascot cast (pepper, garlic cup, pizza slice) held identical
   across clips. Agent and tool: generation-specialist: one character sheet,
-  Seedance 2.5 with references in short shots; Blender 5.3 rig for a fixed
+  Muse Video 2 or Happy Wan with references in short shots; Blender 5.3 rig
+  for a fixed
   cast. Verdict: Close (identity drifts past about 15 seconds; the 3D look is
   within reach).
 - Cinematic 3D scene: warehouse, treasure chest, adventure light. Agent and
-  tool: generation-specialist on Seedance 2.5; Blender 5.3 for a fixed set.
+  tool: generation-specialist on Muse Video 2 or Happy Wan; Blender 5.3 for a
+  fixed set.
   Verdict: Close.
 - ASMR bite and cheese pull on real food in a car. Agent and tool:
-  generation-specialist with an invented woman, sound-designer for crunch.
+  generation-specialist with an invented woman, sound-design for crunch.
   Verdict: Gap (eating motion, cheese physics and ASMR sound are not proven).
 - Franchise-style parodies of films and games. Agent and tool:
   creative-director, compliance. Verdict: Close (an IP check comes before any
   use).
 - Arabic version of the mascot films (the account has none). Agent and tool:
-  arabic-editor, ElevenLabs Gulf voice, copywriter. Verdict: Close (Arabic
-  speech needs a native review).
+  arabic-editor, ElevenLabs Arabic voice (formal Arabic unless the client asks
+  a dialect), copywriter. Verdict: Close (the Arabic gate and the listening
+  tool check it).
 
 ## People as AI characters (owner, 4cq)
 

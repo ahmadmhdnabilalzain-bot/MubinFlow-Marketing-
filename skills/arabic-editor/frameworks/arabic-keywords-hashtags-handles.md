@@ -48,9 +48,11 @@ keyword variant, a match type); the page, caption and tag stay correct.
 - **Singular, plural, broken plural**: كتاب and كتب are one idea in
   two strings. Ask for both where the product has both. [judgment]
 - **Register of the query**: a person searches in msa for a service
-  (مركز صيانة مكيفات) and in Gulf speech on social and in maps (وش
-  أفضل محمصة). A keyword in the wrong register for its channel is a
-  level 4 finding; the register framework decides.
+  (مركز صيانة مكيفات) and often in Gulf speech on social and in maps (وش
+  أفضل محمصة). Gulf forms may be listed as search variants; visible
+  tags and copy stay MSA unless the client asked for a dialect (4rh). A
+  word in visible copy in the wrong register is a level 4 finding; the
+  register framework decides.
 - **Latin-letter Arabic ("Arabizi")**: people type "mahal qahwa".
   It is a variant to list, never visible copy. [judgment]
 - **Brand and name forms**: the Arabic and Latin forms of the brand

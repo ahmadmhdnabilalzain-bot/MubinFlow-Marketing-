@@ -72,6 +72,60 @@ test('another address, a missing point and a missing look are found', () => {
   assert.match(faults(ref, study().split('## Second')[0])[0], /Second look/);
 });
 
+const stands = (text) => study({ body: `## Where this stands\n\n${text}` });
+
+test('5aj: what "Where this stands" lists as open is refused', () => {
+  for (const text of ['- Still open (visit): inner pages and keys.',
+    'Open for the second look: phone sheets.',
+    '- Open: every point about motion.', 'Open, from\nthe lead: one errand.',
+    'Counted. Open (tools/site-study-pass.mjs): frame rate.',
+    'Desktop 9 of 9. Still unseen: Careers, Press.',
+    '- Still to film: hovers and keys.', '- Owed to a visit: the tablet.',
+    '- Not yet second-looked: nothing was checked.',
+    'Not ready for the lead.',
+    'Most sheets of this site are still to be opened.']) {
+    const why = faults(ref, stands(text));
+    assert.equal(why.length, 1, text);
+    assert.match(why[0], /^still open: /);
+  }
+});
+
+test('each open item of the list is named', () => {
+  const text = '- Open: the menu.\n- Sheets: 3.\n- Still open: the keys.';
+  assert.equal(faults(ref, stands(text)).length, 2);
+});
+
+test('"Unseen: ..., because ..." is a closed statement', () => {
+  for (const text of ['Unseen: careers, because the site refuses visitors.',
+    'Unseen:\n\n- Checkout, because nothing is bought.\n- The sound: no'
+    + ' listener.',
+    'Nothing else is open.\n\n`studied` stays null.',
+    'Nothing is open beyond the "Unseen" line above. Not marked studied.',
+    'Open: nothing. Not marked; the lead does that.',
+    'Ready for the lead. Not yet marked studied. Next step: none.']) {
+    assert.deepEqual(faults(ref, stands(text)), [], text);
+  }
+});
+
+test('a section that only lists what a visit owes is refused', () => {
+  for (const head of ['Still to be seen on a visit', 'Still owed to a visit',
+    'Only a visit can answer', 'Open points', 'Still open']) {
+    const body = `## ${head}\n\nThe tablet; keys.`;
+    const why = faults(ref, study({ body }));
+    assert.equal(why.length, 1, head);
+    assert.match(why[0], /tablet; keys/);
+    for (const closed of ['Nothing.', 'Unseen: keys, because none.']) {
+      const done = study({ body: `## ${head}\n\n${closed}` });
+      assert.deepEqual(faults(ref, done), [], `${head}: ${closed}`);
+    }
+  }
+});
+
+test('the same words outside such a section are a plain finding', () => {
+  const body = 'The menu stays open: it has no close button. Open: daily.';
+  assert.deepEqual(faults(ref, study({ body })), []);
+});
+
 test('a mark needs its study on file', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'study-pass-'));
   const bar = (r) => ({ sectors: [{ references: [r] }] });

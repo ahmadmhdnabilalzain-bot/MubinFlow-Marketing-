@@ -6,6 +6,12 @@ the Seedream 4.0 to 4.5 prompt guide and the pricing page
 (/modelark/model-pricing). A fact the pages do not state is marked "not
 found". Nothing was generated; no account was opened.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
+Seedream is not one of ours.
+
 ## Model and call
 
 - `POST https://ark.ap-southeast.bytepluses.com/api/v3/images/generations`
@@ -86,9 +92,3 @@ found". Nothing was generated; no account was opened.
   (1.5K): 0.020; up to about 4.62 million (2K): 0.035; up to 8,294,400:
   0.079. The 2K default therefore costs 0.035 plus 0.008 per reference.
 - Free tier or batch discount: not found.
-
-## What our system lacks
-
-No BytePlus adapter exists yet; UT1 builds it. Higgsfield's route
-(`seedream_5_5`) offers 1k to 4k tiers, ratios to 21:9, ten references
-and `background`, but not the layer, size or watermark fields above.

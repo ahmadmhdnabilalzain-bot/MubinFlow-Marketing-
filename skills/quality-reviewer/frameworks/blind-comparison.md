@@ -147,8 +147,9 @@ that judge's rank is `unstable` and counts as no result.
 
 - Logo, social post: five pieces, swapped order twice. Film or
   website: three to five by time; why: a judge tires.
-- Close call (within one point): add a second judge family or a
-  human reviewer by role; not another run of the same judge.
+- Close call (within one point): add a judge of the second model; two
+  judges are always two different models. Not another run of the same
+  judge.
 - Clear win or clear loss in both orders: stop; further runs add
   cost, not information.
 - No suitable references in the set: hold the comparison and say so;

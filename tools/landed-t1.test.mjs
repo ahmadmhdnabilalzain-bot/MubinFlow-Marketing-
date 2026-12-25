@@ -21,7 +21,7 @@ const TOPICS = [
   'playbook-schedule-a-month', 'examples-cafe-clinic',
   'examples-b2b-gym',
 ].map((n) => `${n}.md`);
-const HOLDERS = ['social-media-manager', 'community-manager',
+const HOLDERS = ['social-media-manager', 'community',
   'account-manager'];
 
 test('every topic file exists, is dated and is in the router', () => {
@@ -83,7 +83,10 @@ test('owner rules are in the pack', () => {
   for (const w of ['4ul', '4uo', '4uk', 'Asia/Dubai', 'posting only']) {
     assert.ok(all.toLowerCase().includes(w.toLowerCase()), w);
   }
-  assert.match(read('pricing-and-cost.md'), /AED 5,000/);
+  // 5ca: the page tells no figure
+  assert.match(read('pricing-and-cost.md').replace(/[>\s]+/g, ' '),
+    /No price figure is told/);
+  assert.doesNotMatch(read('pricing-and-cost.md'), /AED ?[58],000/);
 });
 
 // LEDGER 4gq: the scheduling service connects for posting rights only.

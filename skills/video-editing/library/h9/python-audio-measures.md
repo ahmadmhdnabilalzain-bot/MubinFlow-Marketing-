@@ -68,6 +68,6 @@ Trap: music with swing or a tempo change; the one number lies.
 - FFmpeg `ebur128`: fits one file, true peak, loudness range; why not for
   500 files in a table: a script around it is more work than Python.
 - librosa tempo: fits a rough check of a supplied track; why not for
-  cutting to the beat: placing cuts needs onsets confirmed by ear.
+  cutting to the beat: placing cuts needs onsets checked by `audio-check`.
 - A DAW's meter: fits the mixer's own work; why not for a repeatable
   record: a number in a CSV can be re-run.

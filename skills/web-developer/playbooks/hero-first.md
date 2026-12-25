@@ -7,7 +7,7 @@ rescued.
 [material sheet](../frameworks/style-materials.md), the real headline
 in both languages, the one action, and whatever real proof the client
 supplied. For a paid landing page, the `landing-page-spec`.
-**Output**: a rendered hero in both languages with a cold review on
+**Output**: a rendered hero in each chosen language with a cold review on
 file; recorded in the build file (for a landing page, in
 [`landing-page-build`](../templates/landing-page-build.md)).
 
@@ -26,12 +26,13 @@ ten sections. [judgment]
 
 ## Premium brand heroes
 
-A brand or sales site builds the hero as a real WebGL scene over a
-designed poster, with the headline as text that paints first
+A brand or sales site builds the hero with depth (live 3D over a
+designed poster, film, or 3D made in advance), with the headline as text
+that paints first
 ([premium brand sites](../frameworks/premium-brand-sites.md)). Build
 two or three candidate heroes, review them cold, keep the best. The
 poster, the scene and the Arabic hero are each reviewed. Restraint
-heroes are for content-heavy, form-heavy or very-low-budget work.
+heroes are for content-heavy or form-heavy pages only.
 
 ## Steps
 
@@ -39,7 +40,7 @@ heroes are for content-heavy, form-heavy or very-low-budget work.
    or image, the action, the proof if the idea wants it there, and
    the header. Real words, real pictures or a marked stand-in; no
    navigation destinations yet. Done when it renders on staging at
-   390 and 1440 px in both languages.
+   390 and 1440 px in each chosen language.
 2. **Hold it against the studied openings.** The top pieces fit in a
    sentence and the screen performs it: an ingot and "scroll to
    forge" (`ironflow.md`), a headline across the courts
@@ -55,7 +56,7 @@ heroes are for content-heavy, form-heavy or very-low-budget work.
    poster, the headline and the action alone still say the idea.
 4. **Request a cold review, then stop.** You cannot start a fresh
    agent. The flow assigns a reviewer seat (4qp); hand over the pictures
-   (phone and desktop, both languages) with the five questions; do
+   (phone and desktop, each language) with the five questions; do
    not start a second section until the answers come back. The
    reviewer has no brief, no notes and no material sheet, is given
    only the rendered pictures, and answers five questions:

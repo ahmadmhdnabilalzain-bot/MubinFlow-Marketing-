@@ -43,7 +43,8 @@ From the quota calculator [S12]:
 - 5: `liveChatMessages.list`. 50: `captions.list`,
   `liveChatModerators.list`. 200: `captions.download`.
 - Writes cost 50 or more (insert, update, delete, rate); the
-  product does not write.
+  public-figures pulls here do not write (publishing and replies on a
+  client's own channel are `packages/connect-youtube`).
 - `search.list` and `videos.insert`: 100 calls a day each [S12].
 
 ## Planning arithmetic
@@ -71,10 +72,11 @@ From the quota calculator [S12]:
   public playlists, public comment threads) works with an API key
   [S17][S18][S20][S21].
 - OAuth is required for `mine`, private data, held-for-review
-  comments, and owner-only parts [S17][S18][S21]. The product has
-  no OAuth path: say so when asked for a client's own analytics
-  (impressions, watch time, revenue are Analytics API data, behind
-  the owner's consent).
+  comments, and owner-only parts [S17][S18][S21]. A client's own
+  analytics need their sign-in: `packages/connect-youtube` reads daily
+  views, watch time, average view duration, likes, comments, shares
+  and subscribers (`figures.ts`); impressions, click-through and
+  revenue were not found there.
 
 ## Quota extension and audits
 
@@ -118,8 +120,8 @@ insert or channel update cost 50. The page does not mention
   `videos.batchGetStats` where it fits (own bucket).
 - Comment study of 3 videos: `commentThreads.list` at 100 per page;
   cost is small, the limit is the terms (youtube-terms-errors.md).
-- Client's own watch time or revenue: not this API; needs the owner's
-  OAuth and the Analytics API, which the product lacks.
+- Client's own watch time: the Analytics API with the owner's
+  sign-in (`packages/connect-youtube`); revenue is not read.
 - Need more than 10,000 a day: shrink the job first, then the quota
   extension form; never spread keys across projects to get round it.
 

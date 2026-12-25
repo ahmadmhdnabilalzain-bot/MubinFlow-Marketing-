@@ -45,14 +45,14 @@ person, a place or a habit that proves we know the work.
     first." `[P]`
 18. "We show the price before we start. Always. Here is a real quote."
     `[P]`
-19. "Here is the checklist our cleaners follow in every villa."
+19. "Here is the checklist our cleaners follow in every villa." `[P]`
 20. "Watch us take the old unit out. Nothing is hidden."
 21. "This is the receipt, and this is the part we replaced."
 22. "Our technician lives in {area}. He is eleven minutes away."
     `[P]`
 23. "You can message the person who will do the job. Here is how."
 24. "We tell you when you do not need us. Example inside."
-25. "Same team, same uniform, same time slot. No surprises."
+25. "Same team, same uniform, same time slot. No surprises." `[P]`
 26. "Here is exactly what happens in your first fifteen minutes."
 27. "Meet the person who will open your door on Saturday."
 28. "A kitchen fit-out has twelve steps. Here is the order."
@@ -89,10 +89,10 @@ and the next step, or answers an objection.
 46. "Still deciding? Compare both plans in thirty seconds."
 47. "WhatsApp us a photo. We reply with a price."
 48. "Ramadan hours start {date}. Book your evening slot now." `[P]`
-49. "Summer deep-clean slots open this week. Pick yours."
+49. "Summer deep-clean slots open this week. Pick yours." `[P]`
 50. "Ask what is in the price. Everything is on screen."
 51. "Pay on the day, after you check the work."
-52. "Last week's customers booked this. Here is the link."
+52. "Last week's customers booked this. Here is the link." `[P]`
 
 ## Wrong-footers and no-word openers (any stage)
 

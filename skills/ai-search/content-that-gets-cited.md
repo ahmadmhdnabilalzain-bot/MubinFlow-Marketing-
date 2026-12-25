@@ -28,9 +28,9 @@ Verified: 2026-12-14. Evidence level is marked on every tactic: firm
   keyword stuffing showed no gain [S17005]. Academic, 2023-24, a
   simulated engine plus Perplexity; not a guarantee on today's
   products.
-- Pew found Wikipedia, YouTube and Reddit were the most cited sources in
-  both AI summaries and standard results, 15 per cent of sources in
-  summaries [S17002]. Be where those platforms discuss the brand.
+- Pew (a non-UAE sample) found Wikipedia, YouTube and Reddit were the
+  most cited sources in both AI summaries and standard results
+  [S17002]. Be where those platforms discuss the brand.
 
 ## Writing rules for a citable page
 
@@ -78,10 +78,6 @@ features [S12201]. Do not bill the client for them as "AI SEO".
 - To appear in AI features a page must also be indexed and snippet
   eligible, and the site must be included in the generative AI
   features setting in Search Console [S12201].
-
-Other products are separate: every site publishes `llms.txt` and
-`llms-full.txt`, curated and dated, for the tools that read them
-(4tc); claim no gain.
 
 ## Choosing
 

@@ -11,8 +11,8 @@ a decision to the files worth opening.
 
 Map: how to read a study, 20; by kind of client, 32; UAE and Arabic,
 69; the ten patterns, 89; worked example, 131; by decision (hero,
-navigation, responsive, accessibility), 145; technique, 194;
-choosing, 202.
+navigation, responsive, accessibility), 145; technique, 195;
+choosing, 203.
 
 The designs belong to their makers. Take the judgement and the
 technique; never a composition, artwork, film, model or wording.
@@ -114,9 +114,9 @@ decision it asks of you, the piece to open, and when to leave it.
 7. **One action, always in the same place.** Decide the action and
    its fixed seat; a second path only if it is the cheaper yes. Open
    `cat-labs.md`, `weflash-studio.md`.
-8. **Real and specific beats stock.** Decide what can be
-   photographed or filmed at the client's own place this month. Open
-   `made-good.md`, `breakpoint-club.md`.
+8. **Real and specific beats stock.** Decide what real pictures or
+   film the client can supply from their own place; we shoot nothing.
+   Open `made-good.md`, `breakpoint-club.md`.
 9. **The hero lives inside a frame.** Decide frame or full bleed.
    Open `factura.md`, `nether.md`.
 10. **Voice and honesty reach the small print.** Decide the voice of
@@ -175,8 +175,9 @@ before leaning on it.
 - A different hero for the phone: `made-good.md`, `atlas-motion.md`.
 - Call, WhatsApp and appointment in one fixed bar: `gulf-ccad.md`.
 - A phone first screen that drew only the header: `motive-one.md`.
-- Method: [eight widths](../playbooks/eight-widths.md) and
-  [responsive layout](responsive-layout.md).
+- Method: [every width of the list](../playbooks/eight-widths.md) (320, 390,
+  768, 1024, 1440, 1920 px and a phone held sideways) and [responsive
+  layout](responsive-layout.md).
 
 **By accessibility lesson**
 - Colour pairs that fail contrast: `content-software.md`.
@@ -208,8 +209,8 @@ this file and the studies answer "whether" and "why".
 - **Open the weak-version paragraph first**: when a draft already
   exists. Open "what you see" first only at the start, for materials.
 - **Pattern 2 (a 3D object with a job), or a picture**: 3D only when
-  the object selects, explains or builds; otherwise a picture or a
-  short loop is lighter and loads faster on UAE mobile networks.
+  the object selects, explains or builds; otherwise film or 3D made in
+  advance (5bb) is lighter and loads faster on UAE mobile networks.
 - **Pattern 6 (designed waiting), or none**: none, always; no
   preloader on any site we build. Make the heavy part cheaper.
 - **Studies versus UAE evidence**: until a `gulf-*` study shows the

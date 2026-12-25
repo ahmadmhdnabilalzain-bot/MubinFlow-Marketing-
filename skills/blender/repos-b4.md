@@ -108,10 +108,12 @@ add-on that is shipped.
 
 ## Free libraries (assets, not code)
 
-- **Poly Haven**: HDRIs, textures and models, all CC0, commercial use
+- **Poly Haven** (facts only, not used in client work): HDRIs, textures and
+  models, all CC0, commercial use
   allowed [S814][S815]. Starting point for studio and sky HDRIs and for
   surface textures. Record each asset's name and URL in the job note.
-- **ambientCG**: PBR textures, HDRIs and models, CC0 [S816]. Starting point
+- **ambientCG** (facts only, not used in client work): PBR textures, HDRIs and
+  models, CC0 [S816]. Starting point
   for tileable materials (fabric, concrete, metal, wood).
 - Rule: take CC0 only; check the licence line on the asset page on the
   day, because libraries add mixed-licence items. [judgment]
@@ -134,7 +136,7 @@ again today through the GitHub search API [S13922]; none differed
 from the verdicts above (repos-and-add-ons.md lists the check and
 the `NOASSERTION` meaning).
 
-- A GPL add-on that runs as a tool in a job (FLIP Fluids): use it;
+- A GPL add-on that runs as a tool in a job (LoopNoise): use it;
   never copy or ship its code (the rule above).
 - A repository with no licence on its record: study the method and
   write our own; not a copy.

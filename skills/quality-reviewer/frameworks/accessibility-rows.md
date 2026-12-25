@@ -52,7 +52,7 @@ passed, with the evidence. Shared method: the
   upload), not a conversion you made: the general-flash and the
   red-flash tests, counting flashes in any one-second window with
   `scripts/flash-window.mjs <fps> <frames...>`; over three fails.
-  The thresholds and test method are in the colourist pack file
+  The thresholds and test method are in the colour-grading pack file
   `frameworks/photosensitivity-flash-tests.md` (plain text).
   No test upload possible: `not checked: platform re-encode`, hold
   ([audit a film](../playbooks/audit-finished-film.md)).
@@ -72,7 +72,7 @@ passed, with the evidence. Shared method: the
 ## Row 4: reading order
 - Visual reading order equals the order a screen reader or keyboard
   user gets [S31][S33]. For a still, the order is the alt text and the
-  caption; for a web page or HTML email it is the document order.
+  caption; for a web page it is the document order.
 - Arabic pages are right to left: the first item sits on the right and
   the order runs right to left, with Latin brand names and digits
   inside the line in the right order
@@ -150,10 +150,9 @@ Arabic. The medical claims are a separate row (see
 - Reflow: no two-way scroll at 320 CSS pixels wide, which is a
   1280-wide viewport at 400 per cent zoom [S13811]. Fixed-width
   banners and tables fail it; a data table may be excepted.
-- Touch targets: 24 by 24 CSS pixels, or smaller with spacing so a
-  24-pixel circle on each does not touch another; inline links in a
-  sentence are excepted [S13803]. This is the floor; the thumb sizes
-  agencies design to are larger.
+- Touch targets: 44 by 44 CSS px or more for anything tapped on a phone, 48
+  for the main action; only a link inside a running sentence is exempt. WCAG
+  AA asks less [S13803]; that is not our line.
 
 ## What a checklist misses
 
@@ -173,7 +172,7 @@ Arabic. The medical claims are a separate row (see
 - A social still or reel for a client's feed: rows 1, 2, 3 and 5; the
   platform controls the player, so skip pause controls.
   Near alternative, a full WCAG pass: it needs code you do not see.
-- The client's own landing page or HTML email: all rows plus reflow,
+- The client's own landing page: all rows plus reflow,
   text spacing and target size, measured in a browser, because the
   page is theirs to fix.
 - A paid banner with one fixed size: contrast, colour alone, flash and

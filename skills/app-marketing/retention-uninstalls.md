@@ -40,6 +40,8 @@ why users leave.
 
 ## Levers (judgment)
 
+Product and message levers are advice to the client; we sell neither.
+
 - Shorten time to first value; remove registration before value where
   the sector allows.
 - Lifecycle messages at days 1, 3, 7 aimed at the first habit.

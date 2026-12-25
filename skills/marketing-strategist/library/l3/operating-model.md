@@ -38,8 +38,8 @@ scale; and write the choice with its cost.
    tools file. Trap: buying a platform before the process exists.
 7. **Rhythm.** Weekly stand-up, monthly report, quarterly review, an
    annual plan ([annual plan](../../playbooks/annual-plan-360.md)).
-8. **AI-use rule.** Rule: any strategy output made with AI is read by
-   a named person, every figure is traced to a source or marked
+8. **AI-use rule.** Rule: any strategy output made with AI is checked by
+   a second agent, every figure is traced to a source or marked
    [judgment], and no client data is pasted into a tool the client has
    not approved
    ([AI in strategy work](../../frameworks/ai-in-strategy-work.md)).

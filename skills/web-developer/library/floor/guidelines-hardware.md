@@ -5,13 +5,13 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: hardware
 
 - **hw-type-signature-voice** (type): Set headlines in one display face at 60 px
   or more and labels, buttons and data in a mono face, so the brand is
-  recognisable with the logo covered.
+  recognisable with the logo covered; two families in all.
   Gate: picture. Sites: nothing.tech, shift5.io, seasats.com.
 
 - **hw-colour-signal-base** (colour): Use a near-monochrome base with one signal
@@ -24,9 +24,9 @@ A changed study file makes this stale: rerun the step. Study hash:
   product-family band.
   Gate: page-capture. Sites: daylightcomputer.com, seasats.com.
 
-- **hw-nav-bar-and-label** (navigation): A consumer page has a fixed bar of at
-  most six items with cart and account icons. A business page may drop the bar
-  only if it shows a large MENU label.
+- **hw-nav-bar-and-label** (navigation): A consumer page has a fixed bar of
+  three or four links with cart and account icons. A business page may drop the
+  bar only if it shows a large MENU label.
   Gate: page-capture. Sites: nothing.tech, shift5.io.
 
 - **hw-imagery-product-edge** (imagery): The product, as a studio render or a
@@ -44,8 +44,8 @@ A changed study file makes this stale: rerun the step. Study hash:
   by customer type.
   Gate: page-capture. Sites: shift5.io, seasats.com.
 
-- **hw-speed-heavy-media** (speed): Largest paint is 2 s or less on desktop even
-  when the page moves 3 to 6 MB.
+- **hw-speed-heavy-media** (speed): Largest paint is 2.5 s or less on desktop
+  even when the page moves 3 to 6 MB.
   Gate: measure. Sites: daylightcomputer.com, seasats.com.
 
 - **hw-phone-order-bar** (phone): On the phone, body text is 16 px or more, the

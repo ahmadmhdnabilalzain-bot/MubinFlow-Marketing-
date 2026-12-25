@@ -1,5 +1,6 @@
 // The shared timeline: frame counts per shot, where each shot starts in
 // the output, and which shot a given moment belongs to.
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { checkAspect, checkBudget, checkJoin, checkShot, checkWidth, LIMITS,
   sizeOf }
   from "./limits";
@@ -34,6 +35,8 @@ export function checkSpec(o: SequenceSpec,
       "limit");
   checkWidth(o.width, out);
   checkAspect(o.aspect, o.width, out);
+  const big = filmSizeProblem(...sizeOf(o.width, o.aspect));
+  if (big) out.push(big);
   o.shots.forEach((s, i) => { checkShot(s, i, out, opt.hasLook);
     checkJoin(o.shots, i, out); });
   const frames = o.shots.length ? planSequence(o).totalFrames : 0;

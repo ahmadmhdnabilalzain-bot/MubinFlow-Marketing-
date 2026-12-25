@@ -21,8 +21,9 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
    graphic-designer) and wait. Never fill a gap with your own claim:
    regulated sectors (a clinic) need the approver's text.
 2. **Choose the stack.** Use [build choice](../frameworks/build-choice.md).
-   A landing page defaults to static HTML on a CDN host, or a clean
-   template on the client's existing platform when the page must sit
+   A landing page defaults to static HTML on a CDN host, or a page
+   designed for them (4tj) on the client's existing platform when the page must
+   sit
    under their domain. Done when the choice and its reason are written.
 3. **Set the budget.** Copy the numbers from the
    [performance budget](../frameworks/performance-budget.md) into the
@@ -55,15 +56,16 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
     re-run the failed items and the tracking test.
 14. **Write the hand-over notes**: [hand-over notes](handover-notes.md).
 15. **Submit the build** to the operations-manager with the
-    `qa-report` for sign-off. When the client has released it (or a
-    standing release covers it), smoke test, watch for 60 minutes,
-    and tell the ppc-specialist the URL is live.
+    `qa-report` for sign-off. Hand over the zip and
+    guide; the client puts it live (4rz). Tell the ppc-specialist the URL
+    once the client reports it.
 
 ## Decision points
 
 - **Spec asks for a feature outside budget** (video background, three
   chat tools): show the milliseconds it costs and ask the cro-specialist
-  to choose; default to dropping it.
+  to choose; keep the film and optimise it, and drop third-party extras
+  first (4xp).
 - **Client wants the landing page inside their WordPress site**: use
   a lightweight template or a custom page template; disable the theme's
   global scripts for that page where the plugin allows; measure.

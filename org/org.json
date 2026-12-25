@@ -1,5 +1,5 @@
 {
-  "source": "docs/direction/2026-12-06-owner-direction.md",
+  "source": "LEDGER.md 5de and 5di; org/services.json",
   "note": "placedBy lead = the owner's lists did not place it.",
   "agents": [
     {
@@ -13,7 +13,6 @@
         "creative-director",
         "performance-lead"
       ],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -25,11 +24,8 @@
         "client-onboarding",
         "marketing-strategist",
         "marketing-analyst",
-        "social-media-manager",
-        "trend-analyst",
-        "community-manager"
+        "social-media-manager"
       ],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -38,7 +34,6 @@
       "group": "leadership",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Client Intake & Onboarding Agent",
       "placedBy": "lead"
     },
     {
@@ -47,7 +42,6 @@
       "group": "leadership",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Strategy Agent",
       "placedBy": "owner"
     },
     {
@@ -56,7 +50,6 @@
       "group": "operations",
       "reportsTo": "operations-manager",
       "manages": [],
-      "pipelineAgent": "Project Manager Agent",
       "placedBy": "owner"
     },
     {
@@ -67,10 +60,8 @@
       "manages": [
         "project-manager",
         "web-developer",
-        "quality-reviewer",
-        "costing-analyst"
+        "quality-reviewer"
       ],
-      "pipelineAgent": "Operations Agent",
       "placedBy": "owner"
     },
     {
@@ -86,13 +77,8 @@
         "generation-specialist",
         "film-producer",
         "film-editor",
-        "colourist",
-        "sound-designer",
-        "compositor",
-        "logo-designer",
-        "business-kit-designer"
+        "logo-designer"
       ],
-      "pipelineAgent": "Creative Director Agent",
       "placedBy": "owner"
     },
     {
@@ -101,7 +87,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": "Copywriter Agent",
       "placedBy": "owner"
     },
     {
@@ -110,7 +95,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": "Graphic Designer Agent",
       "placedBy": "owner"
     },
     {
@@ -119,7 +103,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -128,16 +111,14 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
       "id": "social-media-manager",
-      "title": "Social Media Manager and Content Creator",
+      "title": "Social Media Manager",
       "group": "creative",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Social Media Manager Agent",
       "placedBy": "owner"
     },
     {
@@ -148,10 +129,8 @@
       "manages": [
         "seo-specialist",
         "ppc-specialist",
-        "cro-specialist",
-        "crm-email-specialist"
+        "cro-specialist"
       ],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -160,7 +139,6 @@
       "group": "performance",
       "reportsTo": "performance-lead",
       "manages": [],
-      "pipelineAgent": "SEO Specialist Agent",
       "placedBy": "owner"
     },
     {
@@ -169,35 +147,15 @@
       "group": "performance",
       "reportsTo": "performance-lead",
       "manages": [],
-      "pipelineAgent": "PPC Specialist Agent",
       "placedBy": "owner"
     },
     {
       "id": "cro-specialist",
-      "title": "CRO Specialist",
+      "title": "Conversion Specialist",
       "group": "performance",
       "reportsTo": "performance-lead",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
-    },
-    {
-      "id": "crm-email-specialist",
-      "title": "Email, CRM and Automation Specialist",
-      "group": "performance",
-      "reportsTo": "performance-lead",
-      "manages": [],
-      "pipelineAgent": "Email/CRM Agent",
-      "placedBy": "lead"
-    },
-    {
-      "id": "costing-analyst",
-      "title": "Costing Analyst",
-      "group": "operations",
-      "reportsTo": "operations-manager",
-      "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "owner"
     },
     {
       "id": "web-developer",
@@ -205,7 +163,6 @@
       "group": "operations",
       "reportsTo": "operations-manager",
       "manages": [],
-      "pipelineAgent": "Web Developer Agent",
       "placedBy": "owner"
     },
     {
@@ -214,7 +171,6 @@
       "group": "operations",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Analytics Agent",
       "placedBy": "owner"
     },
     {
@@ -223,7 +179,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     },
     {
@@ -232,7 +187,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     },
     {
@@ -241,53 +195,15 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "lead"
-    },
-    {
-      "id": "colourist",
-      "title": "Colourist",
-      "group": "creative",
-      "reportsTo": "creative-director",
-      "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "lead"
-    },
-    {
-      "id": "sound-designer",
-      "title": "Sound Designer and Mixer",
-      "group": "creative",
-      "reportsTo": "creative-director",
-      "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "lead"
-    },
-    {
-      "id": "compositor",
-      "title": "Compositor",
-      "group": "creative",
-      "reportsTo": "creative-director",
-      "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     },
     {
       "id": "logo-designer",
-      "title": "Logo and Identity Designer",
+      "title": "Brand Identity Designer",
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "owner"
-    },
-    {
-      "id": "business-kit-designer",
-      "title": "Business Kit Designer",
-      "group": "creative",
-      "reportsTo": "creative-director",
-      "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "lead"
     },
     {
       "id": "quality-reviewer",
@@ -295,25 +211,6 @@
       "group": "operations",
       "reportsTo": "operations-manager",
       "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "lead"
-    },
-    {
-      "id": "trend-analyst",
-      "title": "Trend and Culture Analyst",
-      "group": "operations",
-      "reportsTo": "account-manager",
-      "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "lead"
-    },
-    {
-      "id": "community-manager",
-      "title": "Community Manager",
-      "group": "creative",
-      "reportsTo": "account-manager",
-      "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     }
   ],
@@ -327,7 +224,7 @@
     "social-media-manager",
     "seo-specialist",
     "ppc-specialist",
-    "crm-email-specialist",
+    "cro-specialist",
     "web-developer",
     "marketing-analyst",
     "operations-manager"
@@ -340,7 +237,7 @@
         "client-onboarding produces the onboarding pack",
         "marketing-strategist and marketing-analyst review the data",
         "project-manager sets the timeline from the pack in the project plan",
-        "costing-analyst prices the package and its field work in the model",
+        "project-manager prices the package and its field work in the model",
         "operations-manager reviews the cost model and confirms resources",
         "managing-director signs the cost model"
       ]
@@ -370,12 +267,12 @@
         "copywriter writes content",
         "arabic-editor and gulf-reader review the Arabic copy",
         "graphic-designer creates visuals",
-        "business-kit-designer makes the business kit",
+        "logo-designer makes the business kit",
         "creative-director signs off or declines",
         "generation-specialist plans each generated asset",
         "quality-reviewer accepts or refuses each generated asset",
         "film-editor cuts the rough cut and locks the picture",
-        "colourist, sound-designer and compositor finish the film in passes",
+        "film-editor finishes the film in grade, sound and composite passes",
         "quality-reviewer reviews the finished film",
         "social-media-manager schedules posts"
       ]
@@ -386,10 +283,10 @@
         "ppc-specialist launches ads",
         "seo-specialist optimises the website",
         "web-developer builds landing pages",
-        "crm-email-specialist builds flows",
+        "cro-specialist builds flows",
         "performance-lead oversees everything",
-        "trend-analyst writes the weekly trend watch",
-        "community-manager answers the audience under the community rules"
+        "social-media-manager writes the weekly trend watch",
+        "social-media-manager answers the audience under the community rules"
       ]
     },
     {

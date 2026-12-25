@@ -28,7 +28,7 @@ async function order(extraProps = {}, n = 12) {
   const files = fs.readdirSync(dir, { recursive: true }).filter((f) =>
     fs.statSync(path.join(dir, f)).isFile());
   const props = { alt: 'A gold ring', poster: 'media/poster.svg', webm: '',
-    mov: '', frames: 'media/ring', fps: 12, ...extraProps };
+    mov: '', frames: 'media/ring', fps: 30, ...extraProps };
   const html = '<!doctype html><html lang="en" dir="ltr"><head>'
     + '<title>T</title></head><body><h1>Hi</h1>'
     + `<div data-mf-block="alpha-loop" data-mf-props='${

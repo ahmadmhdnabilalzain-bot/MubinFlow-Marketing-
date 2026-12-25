@@ -1,0 +1,3 @@
+{"at":"2026-12-20T10:38:44.539+04:00","job":"INT-mubinflow-ae-site","step":"client-talk","role":"quality-reviewer","why":"door refused: order mubinflow-ae-site: the client brief (2026-12-18) is older than its latest amendment (2026-12-20)"}
+{"at":"2026-12-20T10:47:47.168+04:00","job":"INT-mubinflow-ae-site","step":"client-talk","role":"quality-reviewer","why":"door refused: order mubinflow-ae-site: the client brief is not signed"}
+{"at":"2026-12-20T12:34:01.244+04:00","job":"INT-mubinflow-ae-site","step":"client-talk","role":"arabic-editor","why":"door refused: order mubinflow-ae-site: the client brief is not signed"}

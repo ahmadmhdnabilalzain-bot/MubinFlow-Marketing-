@@ -44,29 +44,26 @@ the owner's and the manager's asks.
      hand (or written contractor confirmation with days remaining).
    - Gate B: booking or ordering engine live, rates loaded, payment
      tested. No conversion spend is dated before B.
-   - Gate C: go or no-go on the public event about four weeks out,
-     with the fallback chosen in advance.
-   Done when each gate has owner, date, evidence and what it releases.
-   Method: write each gate as a calendar date, not a stage name: the
-   builder's three dates plus the authority's lead time in working
-   days (skip weekends and the Eid break). Then check each date
-   against Ramadan and Eid; a gate inside the fasting month is fine
-   for internal work, but the spend it releases moves to the first
-   working day after the Eid break. Worked: three completion dates
-   inside Ramadan give licence dates 19 February, 5 March and 25
-   March; conversion starts 15 March at the earliest.
-   Method for the range (read 2026-12-14): do not rely on the builder's
-   own view alone. Flyvbjerg calls that the inside view, prone to
-   optimism bias and, where money is at stake, to strategic
-   misrepresentation; the outside view takes the record of comparable
-   projects [S19607]. Three steps: choose a reference class of similar
-   past projects, broad enough to count and narrow enough to compare;
-   get the spread of outcomes for it; place this project in that spread
-   [S19607]. For a small client the class is the builder's and the
-   authority's last five handovers, taken from the client's own files;
-   with fewer than five say so, and widen the range [judgment]. Ask
-   two people who do not gain from the date to write their dates before
-   they see the builder's [S19606].
+   - Gate C: go or no-go on the public event about four weeks out, with the
+     fallback chosen in advance. Done when each gate has owner, date, evidence
+     and what it releases. Method: write each gate as a calendar date, not a
+     stage name: the builder's three dates plus the authority's lead time in
+     working days (skip weekends and the Eid break). Then check each date
+     against Ramadan and Eid; a gate inside the fasting month is fine for
+     internal work, but the spend it releases moves to the first working day
+     after the Eid break. Worked example: completion dates of 7 February, 21
+     February and 7 March give licence dates 19 February, 5 March and 25 March;
+     conversion starts 15 March at the earliest. Method for the range (read
+     2026-12-14): do not rely on the builder's own view alone. Flyvbjerg calls
+     that the inside view, prone to optimism bias and, where money is at stake,
+     to strategic misrepresentation; the outside view takes the record of
+     comparable projects [S19607]. Three steps: choose a reference class of
+     similar past projects, broad enough to count and narrow enough to compare;
+     get the spread of outcomes for it; place this project in that spread
+     [S19607]. For a small client the class is the builder's and the authority's
+     last five handovers, taken from the client's own files; with fewer than
+     five say so, and widen the range [judgment]. Ask two people who do not gain
+     from the date to write their dates before they see the builder's [S19606].
 4. **Write the fallback ladder.** A table of slip size against action:
    what moves (event, first-sale date, offers), what is held, what is
    cancelled and at what cost. Always: no sale of stays or orders
@@ -86,8 +83,8 @@ the owner's and the manager's asks.
    inside Ramadan; push after Eid al-Fitr. Done when no push is dated
    inside the fasting month or inside the latest-date range.
 7. **Handle the list.** A sign-up list with no consent wording or no
-   timestamp is held. The only message allowed is a one-line consent
-   re-ask, after the Compliance owner confirms the basis
+   timestamp is held. The only message the client may send it is a
+   one-line consent re-ask, after the Compliance owner confirms the basis
    ([electronic marketing](../../compliance/electronic-marketing.md)).
    Done when the owner and the date for the consent answer are named.
 8. **Unit economics for a direct booking.** Contribution of a stay =

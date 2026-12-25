@@ -4,7 +4,7 @@
 
 An Arabic voice script passes the
 [voice script review](review-voice-script.md) and goes to a speech
-engine or a studio. Step 5 of that review lists the names; this
+engine. Step 5 of that review lists the names; this
 playbook turns the list into a lexicon and checks the text.
 
 ## Lexicon format (W3C PLS 1.0, Recommendation 14 October 2008) [S32204]
@@ -43,7 +43,7 @@ playbook turns the list into a lexicon and checks the text.
    [S32200].
 5. Run the normalisation checks below on the whole script, then on the
    lexicon file.
-6. Test: generate one short take per lexeme and have the Arabic gate (4me)
+6. Test: generate one short take per lexeme and have the listening tool
    and the client's confirmer check them. Record as "automated check"
    until the client confirms.
 

@@ -1,0 +1,153 @@
+Lane web-2 pack read, 2026-12-24
+
+Packs: skills/web-developer/library legal, tools, j10, m13, craft, floor.
+Files: 141; read whole: 141; mended: 20.
+
+Not edited on purpose: floor/guidelines-*.md are generated from the floor
+study files by the floor-guidelines step; the study files are not edited,
+as any change makes the generated set stale.
+
+file | read | mended
+legal/cookies.md | whole | none
+legal/index.md | whole | none
+legal/privacy.md | whole | none
+legal/terms.md | whole | none
+tools/index.md | whole | none
+tools/install-allowlist.md | whole | none
+tools/media-make.md | whole | none
+tools/media-render.md | whole | none
+tools/shot-source.md | whole | film width and frame rate limits
+tools/site-check.md | whole | standard widths; 390 and sideways
+tools/site-look.md | whole | none
+tools/site-speed.md | whole | none
+tools/site-survey.md | whole | none
+tools/site-workspace.md | whole | none
+tools/web-capture.md | whole | none
+tools/web-read.md | whole | none
+j10/award-jury-model.md | whole | none
+j10/csp-and-hardening.md | whole | none
+j10/edge-caching.md | whole | none
+j10/index.md | whole | none
+j10/nakheel-gallery-entry.md | whole | intro skippable, delays nothing
+j10/screen-reader-tests.md | whole | none
+j10/secrets-and-config.md | whole | none
+j10/souq-launch-hardening.md | whole | none
+j10/web-quality-to-handoff.md | whole | none
+m13/ar-and-model-viewer.md | whole | none
+m13/example-gallery-sound.md | whole | Arabic size by cap height
+m13/example-showroom-ar.md | whole | none
+m13/fluid-type-and-fonts.md | whole | none
+m13/index.md | whole | none
+m13/js-modules-and-client-data.md | whole | none
+m13/physics-on-the-web.md | whole | none
+m13/playbook-interactive-feature-to-handoff.md | whole | none
+m13/technique-choice.md | whole | no GSAP
+m13/web-audio.md | whole | sound only after a press on a sound control
+craft/3d-gaussian-splats.md | whole | none
+craft/3d-gltf-animation.md | whole | none
+craft/3d-gltf-assets.md | whole | none
+craft/3d-materials.md | whole | none
+craft/3d-object-craft.md | whole | none
+craft/3d-performance-tier.md | whole | none
+craft/3d-portrait-fit.md | whole | none
+craft/3d-poster-fallback.md | whole | none
+craft/3d-postprocessing.md | whole | none
+craft/3d-product-screens.md | whole | none
+craft/3d-scroll-scene.md | whole | none
+craft/3d-showcase-patterns.md | whole | none
+craft/3d-studio-look.md | whole | none
+craft/art-ordering.md | whole |
+  three picture models; own photo for a real person or logo
+craft/cap-a11y.md | whole | focus ring offset 2px
+craft/cap-aiux.md | whole | none
+craft/cap-blender-export.md | whole | none
+craft/cap-blender-model.md | whole | none
+craft/cap-camera.md | whole | none
+craft/cap-depth.md | whole | none
+craft/cap-domgl.md | whole | never set or take over scroll
+craft/cap-gpgpu-assemble.md | whole | none
+craft/cap-gpgpu-field.md | whole | none
+craft/cap-gpgpu.md | whole | noise licence read
+craft/cap-imagery.md | whole | generated people rule; casting
+craft/cap-kinetic.md | whole | none
+craft/cap-layoutsys.md | whole | opening skippable
+craft/cap-micro.md | whole | support line marked our judgement
+craft/cap-perf.md | whole | none
+craft/cap-physics.md | whole | none
+craft/cap-scrollseq-webcodecs.md | whole | none
+craft/cap-scrollseq.md | whole | none
+craft/cap-shaders.md | whole | none
+craft/cap-transitions-routers.md | whole | none
+craft/cap-transitions.md | whole | none
+craft/css-anchor-positioning.md | whole | none
+craft/css-sizing-text.md | whole | none
+craft/gpu-studio.md | whole |
+  three picture models; real likeness; Blender licence read
+craft/index.md | whole | none
+craft/layout-beats.md | whole | none
+craft/layout-bidi.md | whole | none
+craft/layout-motion.md | whole | none
+craft/layout-phone.md | whole | none
+craft/layout-screens.md | whole | container 1200 px
+craft/layout-states.md | whole | focus ring 3px, offset 2px
+craft/layout-techniques.md | whole | none
+craft/layout-tokens.md | whole | container 1200 px
+craft/layout-type-signature.md | whole | none
+craft/licence-traps.md | whole | picture and film models
+craft/review-loop.md | whole | none
+craft/spatial-starter.md | whole | none
+craft/study-set-3d.md | whole | none
+craft/study-set-art.md | whole | no shoots or commissions
+craft/study-set-type.md | whole | no shoots
+craft/study-set.md | whole | none
+craft/svg-for-sites.md | whole | none
+floor/automotive.md | whole | none
+floor/beauty-salons.md | whole | none
+floor/construction.md | whole | none
+floor/consultancy.md | whole | none
+floor/consumer-2.md | whole | none
+floor/consumer.md | whole | none
+floor/education.md | whole | none
+floor/events.md | whole | none
+floor/fashion-jewellery.md | whole | none
+floor/finance.md | whole | none
+floor/fitness-wellness.md | whole | none
+floor/food-drink.md | whole | none
+floor/guidelines-automotive.md | whole | none
+floor/guidelines-beauty-salons.md | whole | none
+floor/guidelines-construction.md | whole | none
+floor/guidelines-consultancy.md | whole | none
+floor/guidelines-consumer.md | whole | none
+floor/guidelines-education.md | whole | none
+floor/guidelines-events.md | whole | none
+floor/guidelines-fashion-jewellery.md | whole | none
+floor/guidelines-finance.md | whole | none
+floor/guidelines-fitness-wellness.md | whole | none
+floor/guidelines-food-drink.md | whole | none
+floor/guidelines-general.md | whole | none
+floor/guidelines-hardware.md | whole | none
+floor/guidelines-health.md | whole | none
+floor/guidelines-home-services.md | whole | none
+floor/guidelines-hotels-hospitality.md | whole | none
+floor/guidelines-industrial.md | whole | none
+floor/guidelines-interiors-architecture.md | whole | none
+floor/guidelines-law.md | whole | none
+floor/guidelines-logistics.md | whole | none
+floor/guidelines-property.md | whole | none
+floor/guidelines-software.md | whole | none
+floor/guidelines-travel-tourism.md | whole | none
+floor/hardware.md | whole | none
+floor/health.md | whole | none
+floor/home-services.md | whole | none
+floor/hotels-hospitality.md | whole | none
+floor/index.md | whole | none
+floor/industrial.md | whole | none
+floor/interiors-architecture.md | whole | none
+floor/law.md | whole | none
+floor/logistics.md | whole | none
+floor/property.md | whole | none
+floor/software-2.md | whole | none
+floor/software-3.md | whole | none
+floor/software-4.md | whole | none
+floor/software.md | whole | none
+floor/travel-tourism.md | whole | none

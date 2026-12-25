@@ -16,7 +16,15 @@ describe("the Arabic variety of a client", () => {
     expect(marketingArabicVariety()).toBe("msa");
     expect(marketingArabicVariety({})).toBe("msa");
     expect(marketingArabicVariety({ arabicVariety: "gulf" })).toBe("gulf");
-    expect(MarketingArabicVariety.options).toEqual(["msa", "gulf"]);
+  });
+  it("is one list: any dialect the client asks, never a white one", () => {
+    const ok = (v: string) => MarketingArabicVariety.safeParse(v).success;
+    for (const v of ["msa", "gulf", "khaleeji", "egyptian", "najdi"]) {
+      expect(ok(v), v).toBe(true);
+    }
+    for (const v of ["white dialect", "Gulf White", "لهجة بيضاء", ""]) {
+      expect(ok(v), v).toBe(false);
+    }
   });
   it("makes a spoken word a fault by default", () => {
     const f = marketingArabicChatFaults(DIALECT);
@@ -26,6 +34,9 @@ describe("the Arabic variety of a client", () => {
   });
   it("lets the dialect stand once the client asked for it", () => {
     expect(marketingArabicChatFaults(DIALECT, "gulf")).toEqual([]);
+  });
+  it("lets any asked dialect stand, not only Gulf", () => {
+    expect(marketingArabicChatFaults(DIALECT, "egyptian")).toEqual([]);
   });
   it("still holds the punctuation rule for a dialect", () => {
     const r = marketingArabicRules([{ id: "x", ar: `${DIALECT},` }],

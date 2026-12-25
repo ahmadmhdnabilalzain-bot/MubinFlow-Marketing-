@@ -6,6 +6,7 @@
 // response address; `X-Fal-No-Retry: 1` stops a second run; `X-Fal-
 // Store-IO: 0` keeps the payloads unstored. A failure is COMPLETED
 // with an error. The cost is by table: fal's answer carries none.
+import { paidRefusal } from "../../../tools/lib/guide-gate.mjs";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { noPlan } from "./answer";
 import { planFal } from "./fal-plan";
@@ -55,6 +56,10 @@ export const falAdapter: MediaAdapter = {
   async generate(c, r, sheet) {
     const unplanned = noPlan(c.planId);
     if (unplanned) return unplanned;
+    const unrecorded = paidRefusal(genModelOf(r.kind === "image"
+      ? "picture" : "video", r.model) ?? r.model);
+    if (unrecorded) return { ok: false, code: "render-refused",
+      message: unrecorded };
     const p = planFal(r, sheet, c.references,
       c.references.map((x) => x.role));
     if (!("cost" in p)) return p;

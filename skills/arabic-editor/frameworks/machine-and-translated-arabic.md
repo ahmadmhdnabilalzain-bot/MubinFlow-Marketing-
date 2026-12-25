@@ -160,10 +160,10 @@ on every promotional line that reads fluent but translated.
 3. **Check the two tells the list lacks:** tell 14 (copied
    intensifier) and tell 15 (copied purpose clause). Done when each is
    found or ruled out line by line.
-4. **Run the script, fix, run again.**
-   `node skills/arabic-editor/scripts/translated-tells.mjs <file>`
-   counts the listed tells per 100 words and prints each with its
-   line. Done when the second run shows the count you expect.
+4. **Read the count, fix, ask again.** The check runs on your text
+   (`scripts/translated-tells.mjs`): listed tells per 100 words, each
+   with its line. Done when the count after the fix is what you
+   expect, or you have counted the listed tells yourself and said so.
 
 Worked example (Marsa Bakehouse, fictional; a launch caption of five
 lines, every one grammatical). The script finds six tells in 30 words
@@ -216,24 +216,24 @@ of the output (platform-specs ads/meta-advantage-creative.md).
 
 ## Machine translation settings that change Arabic output
 
-Verified: 2026-12-14, from the vendors' own documentation, read through
-search summaries. [S13714][S13715] Recheck the live endpoint before a
-client depends on any line.
-- **DeepL:** Arabic is a source and a target for text translation and
-  for glossaries. Formality is checked on the target language only; a
-  `formality` of `more` or `less` fails for a target without support,
-  while `prefer_more` and `prefer_less` fall back. The launch post
-  said formality would come later, and no source read today confirms
-  it for Arabic: ask the `/v3/languages` response, its features
-  object, not memory. Document translation for Arabic is stated two
-  ways (changelog against launch post): test one file.
-- **Google Cloud Translation Advanced:** Arabic (ar and ar-SA) is
-  covered by the translation LLM and adaptive translation, which
-  takes a few example pairs to set style at request time; glossaries
-  work with adaptive requests, and the LLM-enhanced glossary needs
-  `contextual_translation_enabled` set in the glossary config. A
-  glossary input file may not exceed 10,485,760 UTF-8 bytes. Custom
-  models list only the Arabic and English pair.
+Verified: 2026-12-24 on the vendors' own pages for Arabic in DeepL's list and
+for Google's glossary rules [S13714][S13715]. The rest was not on those pages
+and is [unverified]: check the live endpoint.
+- **DeepL** (formality lines [unverified]): Arabic is a source and a target
+  for text translation and for glossaries. Formality is checked on the target
+  language only; a `formality` of `more` or `less` fails for a target without
+  support, while `prefer_more` and `prefer_less` fall back. The launch post
+  said formality would come later, and no source read today confirms it for
+  Arabic: ask the `/v3/languages` response, its features object, not memory.
+  Document translation for Arabic is stated two ways (changelog against launch
+  post): test one file.
+- **Google Cloud Translation Advanced:** Arabic (ar and ar-SA) is [unverified]
+  covered by the translation LLM and adaptive translation, which takes a few
+  example pairs to set style at request time; glossaries work with adaptive
+  requests, and the LLM-enhanced glossary needs
+  `contextual_translation_enabled` set in the glossary config. A glossary
+  input file may not exceed 10,485,760 UTF-8 bytes. Custom models list only
+  the Arabic and English pair [unverified].
 - **What none of them set:** Gulf register, gender of address, the
   client's digits. A glossary fixes terms, not tone. [judgment]
 
@@ -261,5 +261,6 @@ client depends on any line.
 - Tone off but meaning right: adaptive examples or a style prompt
   with three sheet-approved lines. Why not a formality flag alone:
   Arabic support for it is unconfirmed.
-- Marketing headline: transcreate by a person. Why not any MT: a
-  headline is a rewrite, not a translation.
+- Marketing headline: write it fresh (the Fresh-write test) and run the
+  Arabic gate (4me). Why not any MT: a headline is a rewrite, not a
+  translation.

@@ -4,9 +4,10 @@
 // gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number
 // and a step, is refused past the job's cap, and adds a line to the
 // job's usage.jsonl with the model and the cost the command reports.
-//   node tools/claude-seat.mjs --model claude-opus-5-6 --system s.md
+//   node tools/claude-seat.mjs --model <id> --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
+import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };
 import fs from "node:fs";
 import path from "node:path";
@@ -49,16 +50,16 @@ export function parse(argv) {
 }
 
 /** The command's arguments for one call. */
-export function claudeArgs(alias, system) {
-  const args = ["-p", "--model", alias, "--output-format", "json",
+export function claudeArgs(model, system) {
+  const args = ["-p", "--model", model, "--output-format", "json",
     "--tools", "", "--no-session-persistence"];
   if (system) args.push("--system-prompt", system);
   return args;
 }
 
-function claude(alias, system, task) {
+function claude(model, system, task) {
   return new Promise((resolve, reject) => {
-    const args = claudeArgs(alias, system);
+    const args = claudeArgs(model, system);
     const p = spawnClaude(args);
     let out = ""; let err = "";
     p.stdout.on("data", (d) => (out += d));
@@ -83,7 +84,7 @@ async function oneCall(a, { model, system, task, step }) {
   const alias = aliasOf(model);
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: step ?? a.step,
-    role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
+    role: a.role ?? "arabic-editor", service: a.service }, () => gatedCommand({
     provider: "anthropic", model, query: task, answers,
     stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
@@ -92,13 +93,12 @@ async function oneCall(a, { model, system, task, step }) {
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
-    const j = JSON.parse(await claude(alias, full,
+    const j = JSON.parse(await claude(model, full,
       withPassages(task, k)));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
-    const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
-    if (!at) throw new Error(`asked for ${model}, served by ${served}`);
+    const at = takenFrom(model, served);
     return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
       units: { tokensIn: j.usage?.input_tokens
         + (j.usage?.cache_creation_input_tokens ?? 0)
@@ -131,9 +131,10 @@ async function generated(a, system, task, d = {}) {
 
 /** Why a seat's draft may not be shown, or null. A reply is client-
  * facing: it must keep the owner terms (tools/lib/owner-terms-gate.mjs). */
-export function draftRefusal(work, text) {
+export function draftRefusal(work, text, given = []) {
   if (work !== "reply") return null;
-  try { gateClientText(text, "reply"); return null; } catch (e) {
+  // what the call was given is where the client's own sums are (5ca)
+  try { gateClientText(text, "reply", given); return null; } catch (e) {
     if (e instanceof OwnerTermsRefusal) return e.message;
     throw e;
   }
@@ -142,7 +143,9 @@ export function draftRefusal(work, text) {
 /** Writes a draft to `--out`; a refused draft is never written: the
  * out file is removed and only the refusal is kept beside it. */
 export function showDraft(a, text) {
-  const why = draftRefusal(a.work, text);
+  const given = a.task && fs.existsSync(a.task)
+    ? [fs.readFileSync(a.task, "utf8")] : [];
+  const why = draftRefusal(a.work, text, given);
   if (!why) { fs.writeFileSync(a.out, text); return; }
   fs.rmSync(a.out, { force: true });
   fs.writeFileSync(`${a.out}.refused.txt`, `${why}\n`);

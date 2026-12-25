@@ -132,13 +132,13 @@ measures. Every threshold is my proposal, not a published standard.
    tied to a business goal. Measure: blind panel of 20 people retell
    the idea after one viewing; 80 per cent right counts as passed. Also
    an independent judge's mark against the sector's best current posts.
-2. Arabic and tone. Strongest: Gulf voice, not translated English.
-   Measure: native reader's fault count per 100 words, Gulf and
-   standard; target zero faults on a sample the reader chooses.
+2. Arabic and tone. Strongest: written as Arabic, not translated
+   English. Measure: the Arabic gate's fault count per 100 words;
+   target zero faults on every piece.
 3. Craft: image, film, sound. Strongest: finish that survives a phone
    in sound-off and sound-on. Measure: blind pairing against recent
-   sector posts; proportion preferred; plus a listening check by a
-   person on a sample.
+   sector posts; proportion preferred; plus a check by the listening
+   tool.
 4. Speed. Strongest: a week of content in days. Measure: clock times
    from signed brief to approved set, read from the run's record.
 5. Volume and variety. Strongest: several routes tried for one slot.
@@ -176,8 +176,9 @@ each figure is.
 2. Build the plan's "library of the strongest work" from this note's
    twenty pieces plus the Dubai Lynx and Effie lists, described only,
    with source and date on each entry; refresh quarterly.
-3. Price against the 6,000 to 15,000 AED a month tier first; it is
-   where most small and mid clients are and where speed and volume win.
+3. Since ruled: prices are the two content packages (AED 5,000 for 16
+   pieces, AED 8,000 for 30). Compare them with the 6,000 to 15,000
+   AED tier.
 4. Prove results with a business metric per client, not views alone;
    the winners that carry numbers carry orders or donations.
 5. Treat the Effies as the results bar and Dubai Lynx as the ideas bar.

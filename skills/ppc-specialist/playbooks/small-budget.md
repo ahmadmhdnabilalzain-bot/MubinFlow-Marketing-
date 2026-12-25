@@ -35,9 +35,9 @@ release.
 ## 3. Build
 
 Search only. Location: radius around the client's own service area
-(Rakan's was Ajman and Umm Al Quwain), not whole emirates. Arabic and
-English as two ad groups. Phrase and exact match; negatives from day
-one. A call asset set to the owner's answering hours (9 to 6)
+(Rakan's was Ajman and Umm Al Quwain), not whole emirates. One ad group
+per language the client chose (5bf). Phrase and exact match; negatives from day
+one. A call asset set to the owner's answering hours
 and a WhatsApp click, both counted as conversions. Never Performance Max, Smart
 campaigns or Advantage+ at this size: "AED 100 a day" is the whole budget, and
 automation with no history learns from your first waste.

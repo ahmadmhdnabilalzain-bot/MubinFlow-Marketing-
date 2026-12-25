@@ -22,8 +22,8 @@ it. Older files stay in [SKILL.md](../../SKILL.md). Own runs are dated
 
 ## Reporting for UAE readers (N4)
 
-- [Arabic and bilingual reports](../g7/arabic-reporting.md): held already,
-  linked and not repeated.
+- [Arabic and bilingual reports](../g7/arabic-reporting.md): read for
+  numbers, direction and charts in Arabic.
 - [Data protection in reports](report-data-protection.md): read before a
   report holds person-level data.
 - [Ecommerce reporting pack](ecommerce-reporting-pack.md): read for a shop's

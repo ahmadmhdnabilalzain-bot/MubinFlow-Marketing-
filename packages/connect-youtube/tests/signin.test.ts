@@ -115,6 +115,14 @@ describe("sign-in return", () => {
     expect(await finish()).toMatchObject({ ok: false,
       code: "invalid-input" });
   });
+  it("a wrong application of ours is not a lapsed grant", async () => {
+    const r = await rig([channels(), at("POST", "oauth2.googleapis.com",
+      "/token", () => json(401, { error: "invalid_client" }))]);
+    const a: any = await r.signIn.address(CLIENT, { redirectUri: REDIRECT });
+    expect(await r.signIn.complete(r.host.capabilities.link, CLIENT,
+      { state: a.state, code: CODE, accountLabelData: "Bakery", consents }))
+      .toMatchObject({ ok: false, code: "platform-error" });
+  });
   it("Google's words never carry the secret or the code", async () => {
     const { go } = await build(3599, true);
     const { finish } = await go();

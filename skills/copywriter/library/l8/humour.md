@@ -51,8 +51,8 @@ Before a joke ships, run all five:
 - Does the Arabic carry the same joke, or a different one, and is the
   Arabic one safe? Never translate a joke; write it again.
 
-A second reader who is not on the account gives the verdict; the writer
-cannot judge their own joke.
+A fresh reader agent with no account history gives the verdict; the
+writer cannot judge their own joke.
 
 ## Choosing
 
@@ -78,8 +78,8 @@ than the upside in this market.
 
 ## Quality gate
 
-- Five gate questions answered in the notes; second reader sign-off.
-- Arabic written fresh, checked by a second Arabic reader.
+- Five gate questions answered in the notes; fresh reader agent passes.
+- Arabic written fresh and passed by the Arabic gate (4me).
 - No humour in a moment of harm or religious observance.
 
 Guidance for marketers, not legal advice; confirm with the regulator or

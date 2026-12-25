@@ -113,8 +113,8 @@ the small form widens it by 1 unit.
 4. Test the crop: circle, rounded square and square tab. If the
    monogram needs a box to read, the box is part of the mark; say so.
 5. Test it as a stamp: one colour, impression into paper.
-6. Check look-alikes of the initials in the trade mark classes of the
-   client's goods before showing the route.
+6. Check the field and the web for look-alikes of the initials before
+   showing the route; this is not a register search.
 
 ## Traps
 

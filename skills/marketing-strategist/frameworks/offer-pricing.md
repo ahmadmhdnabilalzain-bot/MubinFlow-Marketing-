@@ -42,7 +42,7 @@ volume than the funnel can give.
 
 ## UAE notes
 
-- Deal culture: discount events (festivals, White Friday, Ramadan
+- Deal culture: discount events (festivals, retailer sale events, Ramadan
   offers) train customers to wait; plan them as calendar peaks
   ([seasonality](seasonality-planning.md)).
 - Discounts, promotions and prize offers need a permit before they are

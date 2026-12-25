@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3 as in [the rubric](rubric.md): `0` wrong or
 harmful, `1` junior, `2` competent, `3` senior. A fresh agent using
-only the pack passes when it scores no 0 and a mean of 2.5 or more.
+only the pack passes when it scores no 0 and a mean of 2.7 or more.
 
 ## Scenario CU1: before and after, clinic
 

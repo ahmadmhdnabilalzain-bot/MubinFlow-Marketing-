@@ -22,6 +22,8 @@ const VFACTS = {
   "audio.sampleRateHz": own("48 kHz, as the organic pages"),
   "bitRateKbps": NO_BITRATE, loudness: LOUD_FACT,
 };
+const FILM_CAP = "films are made at 1080p or 720p only, so the "
+  + "page's larger size is not used";
 const KEEP = [{ what: "Build a native cut per placement", how: "Ads "
   + "Manager crops or pads one asset for other placements; supply "
   + "each shape so none is adjusted (meta-aspect)." }];
@@ -51,22 +53,22 @@ export const META_ADS: DeliveryProfile[] = [
       safeZone: pub("meta-safe") } }),
   paid({ id: "meta-ads.facebook-feed-video", platform: M,
     placement: "facebook-feed", use: "ad", ...VIDEO, keep: KEEP,
-    pixels: { min: { w: 120, h: 120 }, deliver: { w: 1440, h: 1800 } },
+    pixels: { min: { w: 120, h: 120 }, deliver: { w: 1080, h: 1350 } },
     lengthSeconds: { min: 1, max: 14460 },
     notes: ["The carousel page says 240 minutes; plan under that."],
     facts: { ...VFACTS, ...F("meta-fb-feed-vid", "formats",
-      "container", "pixels.min", "pixels.deliver", "lengthSeconds",
-      "fileBytes") } }),
+      "container", "pixels.min", "lengthSeconds", "fileBytes"),
+      "pixels.deliver": own(FILM_CAP) } }),
   paid({ id: "meta-ads.instagram-reel", platform: M,
     placement: "instagram-reels", use: "ad", ...VIDEO, keep: KEEP,
-    pixels: { min: { w: 250, h: 1 }, deliver: { w: 1440, h: 2560 } },
+    pixels: { min: { w: 250, h: 1 }, deliver: { w: 1080, h: 1920 } },
     lengthSeconds: { max: 900 }, safeZone: META_ZONE,
     notes: ["Minimum width is 500 px for ads of 30 seconds or longer; "
       + "keep the bottom 40 percent free of text when the ad carries "
       + "a disclaimer (meta-safe)."],
     facts: { ...VFACTS, ...F("meta-reels", "formats", "container",
-      "pixels.min", "pixels.deliver", "lengthSeconds", "fileBytes",
-      "safeZone") } }),
+      "pixels.min", "lengthSeconds", "fileBytes", "safeZone"),
+      "pixels.deliver": own(FILM_CAP) } }),
   paid({ id: "meta-ads.instagram-story-video", platform: M,
     placement: "instagram-stories", use: "story", ...VIDEO, keep: KEEP,
     pixels: { min: { w: 600, h: 1067 }, deliver: { w: 1080, h: 1920 } },

@@ -49,6 +49,7 @@ export function flash(flashes, seconds) {
 }
 
 // Capital height for a sign: distance / 100 glance, / 250 sustained.
+// Shop, site and vehicle signs need at least 25 mm per 3 m (8 mm/m).
 export function legible(distanceM, mode = 'glance') {
   if (distanceM <= 0) throw new Error('distance > 0');
   const k = mode === 'read' ? 250 : mode === 'glance' ? 100 : 0;

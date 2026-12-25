@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: interiors-architecture
 
@@ -22,15 +22,15 @@ A changed study file makes this stale: rerun the step. Study hash:
   kept light and small, so the pictures carry the scale of the page.
   Gate: picture. Sites: big.dk, hba.com.
 
-- **arch-short-menu** (navigation): The top menu is short, with no more than six
-  entries besides search.
+- **arch-short-menu** (navigation): The top menu is short, with three or four
+  links besides search.
   Gate: page-capture. Sites: big.dk, hba.com.
 
 - **arch-phone-panel** (phone): The phone menu opens from one icon or word and
   lists the main entries.
   Gate: page-capture. Sites: hba.com, gensler.com.
 
-- **arch-lcp-two** (speed): Largest paint is 2.0 s or less on desktop and on the
+- **arch-lcp-two** (speed): Largest paint is 2.5 s or less on desktop and on the
   phone size, and heavy film is allowed only if the first paint does not wait
   for it.
   Gate: measure. Sites: big.dk, hba.com, gensler.com.

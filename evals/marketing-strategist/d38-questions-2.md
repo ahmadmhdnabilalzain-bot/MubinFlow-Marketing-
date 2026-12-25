@@ -146,7 +146,7 @@ File: `playbooks/audience-segmentation.md`
 What must a name be screened in?
 
 Expected answer: Arabic and English, said aloud, with trademark and domain
-checks by a named person.
+checks the client makes.
 File: `playbooks/naming.md`
 
 ### D38-Q59 (expert)

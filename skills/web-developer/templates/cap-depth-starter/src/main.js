@@ -6,7 +6,7 @@ const t = tier();
 const poster = document.querySelector('.poster');
 poster.replaceChildren(...PLATES.map((p) => {
   const img = new Image();
-  img.src = `/art/${p.name}.webp`;
+  img.src = `${import.meta.env.BASE_URL}art/${p.name}.webp`;
   img.alt = '';
   return img;
 }));

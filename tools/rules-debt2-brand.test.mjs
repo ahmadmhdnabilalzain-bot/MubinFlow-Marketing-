@@ -15,7 +15,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const tracked = (dir) => execFileSync('git', ['ls-files', '-z', dir],
   { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0')
   .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
-const SITE = 'jobs/mubinflow-ae-site';
+const SITE = 'jobs/fixtures-own-site';
 
 const SMALL = new RegExp('small[- ]and[- ](mid|medium)|small(,| or) mid'
   + '|small[- ]to[- ]mid|\\bSMEs?\\b|small[- ]business|mid[- ]sized only',

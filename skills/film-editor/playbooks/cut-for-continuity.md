@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 A film of several generated shots in which the same person, product or
@@ -56,7 +60,7 @@ lens, grade), the shot list by entity with each shot's start still and
    character in a row, then every shot of the product. Drift shows in
    a row when it hides in the story. Done when each entity plays
    as one person, one pack, one place.
-10. Pass the cut to the `colourist` with the sheet's skin and product
+10. Pass the cut to the grade pass with the sheet's skin and product
     values; the grade is matched across the film after the cut, never
     used to cover a mismatch. Re-run the strip after the grade.
 11. Write the result in each shot row's `why`: the entity, the check,
@@ -105,7 +109,7 @@ returned shot has frames and a sheet row. Nothing hidden is unreported.
 
 Continuity strips, notes in the `rough-cut` rows, returns to the
 `generation-specialist` through the Director, a request to the
-`colourist` with the sheet values.
+grade pass with the sheet values.
 
 ## Failure modes
 

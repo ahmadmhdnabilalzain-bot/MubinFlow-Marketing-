@@ -357,7 +357,7 @@
     "packages/contract/src/marketing-client-arabic.ts:",
     "marketingClientLine"
    ],
-   "test": "tests/journeys/website-launch.test.ts:website launch journey",
+   "test": "tests/journeys/website-launch-walk.ts:website launch journey",
    "live": "docs/verification/w-arabic-gate.txt",
    "unit": "W-M2",
    "status": "proven",
@@ -800,12 +800,12 @@
   {
    "id": "SOC-12",
    "journey": "social-content",
-   "step": "two revision rounds",
+   "step": "one free revision round",
    "code": "packages/host-prod/src/social-ports.ts:socialBookPorts",
    "test": [
     "packages/host-prod/tests/social-ports.test.ts:",
-    "approve and comment come from the app's act source; two revision ",
-    "rounds run on real comments, a third is refused"
+    "approve and comment come from the app's act source; one free ",
+    "round runs on real comments, a second is refused (5ba)"
    ],
    "live": "docs/verification/w-socprod-run.txt",
    "unit": "W-SOCPROD",
@@ -1636,8 +1636,8 @@
    "gap": [
     "the pool has one segment, social-campaigns, \"scheduling and",
     "campaign management\"; 4un makes two services. Ads knowledge is",
-    "spread over ppc-specialist, platform-specs and community-",
-    "manager and must be tagged to the ads service, and scheduling",
+    "spread over ppc-specialist, platform-specs and the community",
+    "pack and must be tagged to the ads service, and scheduling",
     "knowledge to the content service, through ingest"
    ]
   },

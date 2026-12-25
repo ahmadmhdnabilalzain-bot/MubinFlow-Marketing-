@@ -23,8 +23,9 @@ import {
 } from "../../packages/contract/src";
 import { readZip } from "../../apps/web/src/server/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
-import { payAndStart, signUp, world, type World } from "./world";
-import { withPositioning } from
+import { confirmLogoBrief, payAndStart, signUp, world, type World }
+  from "./world";
+import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
@@ -67,8 +68,8 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
     sector: SECTOR, directionPick: "refined-wordmark", ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => withPositioning(
-      turns[Math.min(n++, turns.length - 1)] as never, {}, false),
+    agent: async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
@@ -106,7 +107,7 @@ const walk = (lang: Lang) => async () => {
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
   process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
     os.tmpdir(), "ll-zips-"));
-  const w = await world();
+  const w = await world({ madeLogos: true });
   const rec = pgRecords(w.db, w.h.time.iso);
   // 1. sign-up by e-mail code, then the logo-and-identity service
   const up = await signUp(w, "logo-identity");
@@ -161,6 +162,8 @@ const walk = (lang: Lang) => async () => {
     say(`+${min} min ${label}: ${ran.map((r) => `${r.slot.split(":")
       .pop()}:${r.state}`).join(", ")}`);
   };
+  await confirmLogoBrief(w, client, order.id);
+  say("the client confirmed the logo brief");
   // 4. the concepts shown, each mailed with its page
   const work = await logoWorkOf(rec, client, order.id);
   expect(work.sets[0]!.concepts).toHaveLength(5);

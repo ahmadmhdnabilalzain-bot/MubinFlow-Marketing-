@@ -12,7 +12,6 @@ Licence column is the npm `license` field [npm] unless noted.
 | @react-three/fiber (R3F) | 9.8.2 | MIT | free |
 | @react-three/drei | 10.7.9 | MIT | free |
 | @react-three/postprocessing | 3.2.2 | MIT | free |
-| lenis | 1.3.30 | MIT | free |
 | lottie-web | 5.13.0 | MIT | free |
 | @lottiefiles/dotlottie-web | 0.83.2 | MIT | free |
 | @rive-app/canvas, webgl2 | 2.59.0 | MIT | free |
@@ -36,17 +35,18 @@ Licence column is the npm `license` field [npm] unless noted.
 A free licence is not a free build: an engineer's hours and API cost
 are what the price (API cost times five, 4ch) is built on.
 
-## Not usable without an owner decision
+## Not used, or not without an owner decision
 
 | Tool | Licence read | If chosen |
 |------|--------------|-----------|
-| gsap 3.15.1, @gsap/react 2.1.2 | custom "no charge" | see below |
+| gsap 3.15.1, @gsap/react 2.1.2 | custom "no charge" | not used |
+| lenis 1.3.30 | MIT | not used: no smooth-scroll library |
 | postprocessing 6.39.6 | Zlib (permissive, unlisted) | $0; owner to allow |
 | ogl 1.0.11 | Unlicense (public domain) | $0; owner to allow |
 | @splinetool/runtime 2.0.242 and react-spline | none [npm] | see below |
 | @theatre/studio 0.7.2 | AGPL-3.0-only | dev-time tool only |
 | @pmndrs/assets 1.7.0 | CC0-1.0 (assets) | $0; owner to allow |
-| locomotive-scroll 5.1.2 | MIT | not wanted: Lenis does it |
+| locomotive-scroll 5.1.2 | MIT | not used: no smooth-scroll library |
 
 ### GSAP (re-read of the licence page, 2026-12-11)
 
@@ -61,14 +61,10 @@ are what the price (API cost times five, 4ch) is built on.
   compete with Webflow. Webflow may end the licence at its discretion.
   Source: https://gsap.com/community/standard-license/ , 2026-12-11.
 - The two texts on one page differ, and the licence is not on the
-  allowed list. So: OWNER DECISION. Cost if adopted: $0 today, with
-  the risk that terms change. The agency's service sells sites for a
-  one-off fee and does not build an animation-builder tool, which fits
-  the legal text as read [judgment]; counsel should confirm.
-- Zero-risk alternative on the allowed list: Motion (MIT), CSS
-  scroll-driven animation and View Transitions, plus Lenis and Theatre
-  core. They cover most needs; ScrollTrigger pinning and SplitText are
-  the things lost [judgment].
+  allowed list. Settled since: the owner said no GSAP on any site.
+- What we use instead: Motion (MIT), CSS scroll-driven animation,
+  View Transitions and Theatre core. ScrollTrigger pinning and
+  SplitText are the things lost [judgment].
 
 ### Spline (re-read, search summaries)
 
@@ -111,9 +107,8 @@ are what the price (API cost times five, 4ch) is built on.
   `tool-canvas-svg-webgl.md`); three's TSL compiles to WGSL or GLSL.
   Post-processing (bloom, depth of field, grain) is the costly part
   on phones: off below the mid tier.
-- **Lenis** smooths scroll while keeping the native scroll position;
-  from 1.3.26 it honours reduced motion by default (re-read). Pair
-  with ScrollTrigger or Motion by feeding its scroll event.
+- **Lenis** smooths scroll while keeping the native scroll position
+  (re-read). Not used: native scroll is read, never taken over.
 - **Lottie** (small 2D loops), **Rive** (state-driven, interactive),
   **Spline** (designer-made 3D; paid), **Theatre.js** (timeline
   editor for three scenes; keyframes saved as JSON).

@@ -9,7 +9,7 @@ be checked against a loudness spec before they ship.
 
 Write first: the loudness target and tolerance
 ([loudness standards](../../loudness-standards.md)); the true-peak limit;
-the file list; who listens to the failures.
+the file list; the listening tool that reads the failures.
 
 ## Steps
 
@@ -22,7 +22,7 @@ the file list; who listens to the failures.
    has a peak limit.
 4. Flag: outside tolerance, peak over the limit, shorter than 0.4 s,
    `-inf` (silent), mono where stereo was asked.
-5. A person listens to every flagged file and to a sample of five passes.
+5. `audio-check` reads every flagged file and a sample of five passes.
 Hand-in: the CSV, the flag list, the listening note.
 
 ## Quality gate
@@ -30,7 +30,7 @@ Hand-in: the CSV, the flag list, the listening note.
 - Every file has a row; none was skipped silently.
 - The standard (BS.1770-4 as implemented, -5 as in force) is named.
 - True peak was measured by a tool that has it, not by pyloudnorm.
-- A person heard every flagged file and five unflagged ones.
+- Every flagged file and five unflagged ones went to `audio-check`.
 
 ## Choosing
 
@@ -45,6 +45,6 @@ Hand-in: the CSV, the flag list, the listening note.
 Desert Rose Kids Clinic, a Dubai paediatric group, ships 24 short films
 (English and Arabic) to its own screens. The target is -16 LUFS +/- 1
 for the screens; the script found 3 files at -19 to -20, 1 silent track
-(a failed export) and 2 with the true peak above -1 dBTP. A person
-listened to those six and five others; the silent export was re-made and
+(a failed export) and 2 with the true peak above -1 dBTP.
+`audio-check` read those six and five others; the silent export was re-made and
 the three quiet ones got gain, with a limiter for the two peaks.

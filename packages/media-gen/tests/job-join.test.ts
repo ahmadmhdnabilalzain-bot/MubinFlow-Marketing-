@@ -1,12 +1,16 @@
 // The callback, fault and retention parts joined into a queued film.
 // Stand-ins only: scripted queue, made-up secret, no network.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { jobGuard } from "../src";
 import { memoryHookStore } from "../src/hook-receive";
 import { signHook } from "../src/hook-verify";
 import {
   CLIENT, json, MP4, request, rig, scripted, sheet, sha,
 } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const M = "happy_wan";
 const Q = "https://queue.fal.run/requests-base";

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { judgedPortrait } from './lib/social-genfilm-portrait.mjs';
 
-const brief = { business: 'Kestrel Bakery', order: 'o1' };
+const brief = { languages: ['en'], business: 'Kestrel Bakery', order: 'o1' };
 const fake = (log, faceless = false) => ({
   pictureModel: () => 'm',
   personOf: async (_o, c, look) => log.push(['cast', c.id, look]),

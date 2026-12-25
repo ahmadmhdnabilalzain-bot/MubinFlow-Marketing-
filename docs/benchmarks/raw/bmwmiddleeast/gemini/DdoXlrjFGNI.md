@@ -55,7 +55,7 @@ body visible playing tennis; no lip-sync; continuous outfit.
 
 ## product
 
-Grey BMW 3 Series sedan (license plate M PH 3537) and BMW-branded yellow
+Grey BMW 3 Series sedan (license plate [plate]) and BMW-branded yellow
 tennis balls.
 
 ## set_location

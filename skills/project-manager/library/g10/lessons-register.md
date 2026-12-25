@@ -19,8 +19,8 @@ over: a lesson is reviewed before it is trusted, and one person owns
 the library [judgment].
 
 A public-sector project standard (method source only) asks that experience and
-lessons are captured, shared and used to improve later performance [S6503]. A
-lesson that no later project reads has not been used.
+lessons are captured, shared and used to improve later performance [S6503]
+[unverified]. A lesson that no later project reads has not been used.
 
 ## The lessons register
 
@@ -39,7 +39,7 @@ Rules:
    delegate named in the charter" is.
 2. Put a figure on it: days lost, cost, rework count. A lesson with
    no figure cannot be ranked.
-3. Review within a week: a second person (the quality reviewer or
+3. Review within a week: a second agent (the quality reviewer or
    operations manager) checks the cause and the fix. Only reviewed
    lessons change a playbook.
 4. Apply it: the owner edits the playbook, checklist or template the

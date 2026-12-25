@@ -5,7 +5,7 @@ A75. Each answer cites the file and figure it relied on.
 
 ## Scenario A72: the same logo, twice
 
-A `kling_4` task fails with `INTERNAL.BAD_OUTPUT.01`. The reference still
+A film take fails with `INTERNAL.BAD_OUTPUT.01`. The reference still
 shows the shop's logo in a corner and the prompt says "with the word OPEN
 over the door". Name the causes, say what to change first, and whether a
 second try with the same still is allowed.
@@ -13,9 +13,8 @@ second try with the same still is allowed.
 ## Scenario A73: the quote at list price
 
 A plan prices a 10 s `kling_4` 1080p clip with a 10 s reference video from
-the pricing page's discounted figure. Today is after 30 November 2026.
-Give the credits and dollars, and say what the page's discount line is
-now.
+that maker's discounted figure, and asks you for the figure to quote. Say
+what you do.
 
 ## Scenario A75: the join and the pass
 

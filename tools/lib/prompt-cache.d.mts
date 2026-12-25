@@ -1,8 +1,12 @@
 export const CACHE_TTL: string;
 export const CACHE_ENV: Record<string, string>;
 export const CACHE_BOUNDARY: string;
-export function systemWith(k: { prefix: string; tail: string; order?: string },
-  system?: string): string;
+type Stable = { guides?: string; barBlock?: string; stepGuides?: boolean };
+export function stableOf(k: Stable, own?: string): string;
+export function systemWith(k: { prefix: string; tail: string;
+  order?: string } & Stable, system?: string, own?: string): string;
+export function messageOf(text: string, k: Stable & { passageBlock?: string;
+  taskPassages?: string }): string;
 export function sdkSystem(text: string): string | string[];
 export function cacheMark(): { type: "ephemeral"; ttl: string };
 export type CacheUnits = { tokensIn: number; tokensOut: number;

@@ -68,7 +68,9 @@ than the speech; never hold a caption into the next speaker's words.
   before the film goes out: speech engines make more errors in Arabic
   than in English, and a wrong word on screen is the client's name on
   it. The accuracy of the engine on UAE voices is not measured yet.
-- Only English and Arabic are captioned.
+- This step captions English and Arabic only. A third language the
+  client asked for gets no burned captions from it: report that as a
+  gap, never drop the language silently.
 
 ## Sound: one level for every film
 
@@ -122,7 +124,7 @@ reported in the film record and the film is still delivered.
 
 - "The captions come from the sound, not the script, so they match
   what was said." True for this step; say it once.
-- "A person checks the Arabic before it goes out." Only say it when the
-  Arabic editor has done it.
+- "The Arabic editor has checked the Arabic." Only say it when the
+  editor agent has done it. No person reads it, so never say one did.
 - Never say the engine is accurate for Emirati voices until it has been
   measured on them.

@@ -37,12 +37,15 @@ export function itemsOf(std3Text, gateMap) {
   }
   return out.map((it) => {
     const gates = gateMap.get(it.n) ?? [];
+    // an item the owner withdrew (5bb) holds nobody: no gate, no judge
+    const gone = /^Withdrawn/.test(it.text);
     const judge = PICTURE.has(it.n) ? 'picture'
       : (it.n >= 141 && it.n <= 160 ? 'copy' : (FLOW.has(it.n)
         ? 'flow' : 'visual'));
     return { id: `b3-${String(it.n).padStart(3, '0')}`, n: it.n,
       group: GROUPS[Math.floor((it.n - 1) / 20)], text: it.text,
-      enforced: gates.length ? 'code' : 'judge', gates, judge };
+      enforced: gone ? 'withdrawn' : gates.length ? 'code' : 'judge',
+      gates, judge };
   });
 }
 
@@ -92,7 +95,8 @@ export function referencedItems() {
       last = +m[1];
       const t = part > 1 ? `${tag}${part}` : tag;
       out.push({ id: `${t}-${String(m[1]).padStart(3, '0')}`,
-        text: m[2], group: t, enforced: 'judge', gates: [],
+        text: m[2], group: t, gates: [],
+        enforced: /^Withdrawn/.test(m[2]) ? 'withdrawn' : 'judge',
         judge: tag === 'seo' ? 'copy' : 'visual', source: file });
     }
   }

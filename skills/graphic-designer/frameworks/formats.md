@@ -23,8 +23,8 @@ and restate nothing from it.
   fallback via `<picture>`. Do not upload AVIF to social platforms.
 - SVG: logos, icons, diagrams; scales without loss [S9]. Strip metadata
   and outline text if fonts are not guaranteed.
-- GIF: simple animation only; MDN prefers WebP, AVIF or APNG [S9].
-  Banners that must be GIF (ad-network rule) stay under the network's
+- GIF: we make none; MDN prefers WebP, AVIF or APNG [S9].
+  A network that takes only GIF is not served; other banners stay under
   weight and loop limits (see banners playbook).
 - PDF: print and documents; PDF/X for print (see print basics).
 - TIFF: a wrapper for raster data, used for print vendors and archival

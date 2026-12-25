@@ -30,8 +30,8 @@ checkout. Payment options are in [payments](payments.md).
    if offered; show pay-later instalment amounts. [judgment]
 6. **Trust**: visible payment logos, return policy link, support
    contact, and the delivery date promised.
-7. **Bilingual**: Arabic checkout in right-to-left, with numerals and
-   the address fields tested.
+7. **Languages**: every language the client chose; Arabic checkout in
+   right-to-left, with numerals and the address fields tested.
 8. **Speed**: LCP within 2.5 seconds on checkout pages. [S12]
 9. Done when a test order in each language, each device and each
    payment method completes without a validation error.
@@ -74,10 +74,13 @@ payment method. Definitions: [measurement](../measurement/SKILL.md).
 
 ## Cart and checkout recovery
 
-- Recovery is a CRM flow (see the CRM role pack); here, set the
-  sources: abandoned checkout with phone or email captured.
-- Send the first message within one hour, the second at 24 hours; do
-  not discount in the first message. [judgment]
+Advice only: not a service we sell. A client's own recovery
+messages are the client's task; nothing sends an agent to build them.
+
+- Recovery is the client's own CRM flow (see the CRM role pack); its
+  source is an abandoned checkout with phone or email captured.
+- Advice for that flow: first message within one hour, second at 24
+  hours, no discount in the first. [judgment]
 - WhatsApp and SMS messages need prior consent and compliance with the
   rules in [compliance](../compliance/SKILL.md).
 

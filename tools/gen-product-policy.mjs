@@ -9,7 +9,6 @@ import { render } from './lib/policy-doc.mjs';
 
 export const DIR = 'docs/standards';
 const STALE = /^product-policy(-\d+)?\.md$/;
-
 function readDir(root, dir) {
   const full = path.join(root, 'org', dir);
   return fs.readdirSync(full).filter((f) => f.endsWith('.json')).sort()

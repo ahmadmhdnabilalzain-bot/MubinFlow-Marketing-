@@ -4,6 +4,7 @@ Verified: 2026-12-14. Read when a store has many carts with no order.
 Recovery by email and WhatsApp is in
 [ecommerce retention](../../../ecommerce/retention.md);
 checkout design is in [store conversion](../../playbooks/store-conversion.md).
+Recovery messages are the client's own: we send no email or WhatsApp.
 This file is what the site itself does before the visitor leaves.
 
 Decision rule: fix the causes of leaving before adding recovery

@@ -2,7 +2,7 @@
 
 Same marks as the web-developer rubric: File, Line, Complete, then a
 level 0 to 3. A pack passes when no scenario scores 0 and the mean is
-at least 2.5. Good answers from general knowledge that skipped the file
+at least 2.7. Good answers from general knowledge that skipped the file
 do not score 3.
 
 ## U05-C1, F5: audit

@@ -32,4 +32,4 @@ it. Older files stay in [SKILL.md](../../SKILL.md). Own runs are dated
 the faults a senior looks for before a forecast: under 24 months,
 missing months, zero or negative values, a single month far above the
 rest, and a series ending with a partial month. Its tests are beside
-it.
+it. You have no shell: the web-developer runs it on your series.

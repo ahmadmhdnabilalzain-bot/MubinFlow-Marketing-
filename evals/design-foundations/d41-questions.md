@@ -29,7 +29,7 @@ matching input type to require data.
 File: `phone/forms-and-keyboards.md`
 
 ### Q5 (selection)
-A UK-style quote with six fields against a local AC repair client.
+A six-field quote form proposed for a local AC repair client.
 Form or button?
 Expected answer: A call and WhatsApp button first for fast-answering
 local service; a short form second.

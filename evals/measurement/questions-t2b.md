@@ -58,7 +58,7 @@ pixel?
 What does url_passthrough need, and what is its trade-off?
 - Answer: The Conversion Linker tag with Enable linking on all page URLs (or the
   parameter set before the snippet). It keeps click ids in URLs when cookies are
-  denied, so URLs carry gclid; the client's adviser decides.
+  denied, so URLs carry gclid; the client's lawyer decides.
 - Level: expert
 - File: gtm-consent-mode.md
 

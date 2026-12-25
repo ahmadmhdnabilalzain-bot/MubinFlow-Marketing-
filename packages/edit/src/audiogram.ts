@@ -2,6 +2,7 @@
 // (FFmpeg's showwaves) over a solid colour or a still image. The sound
 // is carried through; its loudness is measured before and after and
 // the video's length is measured against the sound's.
+import { CLASSES, assertRate } from '../../../tools/lib/frame-rate.mjs';
 import { rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { ffmpeg } from "./ff";
 import { loudnessOf, probeSource } from "./probe";
@@ -69,7 +70,8 @@ function graph(o: AudiogramOptions, seconds: number, fps: number) {
  * loudness or length is off. */
 export async function makeAudiogram(sound: string, output: string,
   o: AudiogramOptions): Promise<AudiogramResult> {
-  const fps = o.fps ?? 25;
+  const fps = o.fps ?? CLASSES.animation.deliver;
+  assertRate("animation", fps);
   const src = await probeSource(sound);
   if (!src.audio || !src.loudness) {
     throw new Error(`${sound} has no sound that can be measured`);

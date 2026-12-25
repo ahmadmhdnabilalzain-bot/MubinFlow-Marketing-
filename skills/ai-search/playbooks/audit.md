@@ -5,9 +5,10 @@ drop in AI-sourced traffic. Effort: 1 to 2 days.
 
 ## Inputs
 
-Site access, Search Console and Bing Webmaster Tools access, analytics,
-log or CDN access, list of the client's top 10 products or services, and
-three named competitors.
+The public site; Search Console, Bing Webmaster Tools, analytics and
+log exports the client sends in the chat (no login is taken, 4rz); list
+of the client's top 10 products or services, and three named
+competitors.
 
 ## Steps
 
@@ -55,6 +56,8 @@ three named competitors.
 - Eligibility for step 3: Google needs the page indexed, snippet
   eligible, and the site included in generative AI features in
   Search Console [S14056].
+The host or web-developer runs these commands; without a shell you
+read their output and never say you ran them [judgment].
 - Step 1 command, run on a public test host today: curl with
   `-s -o /dev/null -w "%{http_code}"` and an `-A` string such as
   "Mozilla/5.0 (compatible; OAI-SearchBot/1.4)". Four bot names

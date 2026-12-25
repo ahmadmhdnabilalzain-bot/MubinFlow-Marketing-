@@ -17,7 +17,8 @@ Map: the brief from "The brief"; planning from "Plan"; graphics from
 - Rule: a stand has one job, in order of weight: meetings, leads,
   brand presence, product demonstration. Pick the first and design for
   it. [judgment]
-- Ask: stand size and open sides (island, corner, linear), the
+- Find in the venue manual and brief, and ask only what is missing:
+  stand size and open sides (island, corner, linear), the
   hall's height and fascia limits, what the venue supplies, who builds,
   delivery and set-up days, the audience (buyers, public, officials).
 - Rule: the venue's exhibitor manual rules. Height limits, structure
@@ -65,7 +66,8 @@ Map: the brief from "The brief"; planning from "Plan"; graphics from
   light plan, power, delivery and set-up times, what the venue supplies.
 - Dummy build: a full-scale print of one panel or a 1:20 model before
   fabrication, so the client signs what they will see.
-- Check list on site day: every graphic fitted, lights aimed, screens
+- Check list the client or builder runs on site day: every graphic
+  fitted, lights aimed, screens
   looped, brochures stocked, a spare of anything that tears.
 
 ## Ran here

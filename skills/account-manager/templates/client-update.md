@@ -24,8 +24,7 @@ phone, add the first line in both languages: [bilingual memo](
 ../frameworks/bilingual-memo.md), "First line for a phone".
 
 ## Meeting
-Date (YYYY-MM-DD) and length in minutes; attendees as agent ids or named
-people with roles; next meeting date (YYYY-MM-DD) and time (HH:MM).
+None: we hold no meetings; this update is written only.
 
 ## Decisions made
 One bullet per decision, each naming: what; who decided (name and role);
@@ -37,6 +36,9 @@ Each `roadmap-90d` milestone: status (done | on track | at risk | late) from
 week, each with a date (YYYY-MM-DD).
 
 ## Results this week
+Only when a report is due: the content package gets one a period, 48 hours
+after it ends, against the period before the start; ads management gets the
+written monthly report and the dashboard (4wz). Otherwise leave this out.
 Three to five numbers, each naming: value (one number with its unit); target;
 window (YYYY-MM-DD to YYYY-MM-DD); one-line meaning. State data lags.
 

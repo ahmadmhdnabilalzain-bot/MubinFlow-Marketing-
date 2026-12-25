@@ -68,10 +68,10 @@ is shown.
 4. Stop the account from harvesting the burst for free. A Performance
    Max campaign with no brand exclusion will take credit for the extra
    brand searches; set the exclusion first [S803].
-5. Marketplace retail media: ask the rep for new-to-brand and
-   incremental sales figures, and compare the marketplace's sales
-   against the same weeks of last year, not against the week before
-   [judgment].
+5. Marketplace retail media: ask the rep in writing for
+   new-to-brand and incremental sales figures, and compare the
+   marketplace's sales against the same weeks of last year, not against
+   the week before [judgment].
 6. Close the test with one line in the change log: control, dates,
    gap, range, decision.
 

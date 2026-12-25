@@ -1,0 +1,38 @@
+{
+ "name": "marketing-what-you-get",
+ "why": "It describes screens of the app, not what the buyer gets. Say what the business gets and what changes for it. Keep the owner's positioning: one marketing manager with our app in place of a full team.",
+ "from": {
+  "en": "## Content calendar and creative concepts\n\nThe MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.",
+  "ar": "## تقويم المحتوى والتصورات الإبداعية\n\nتشمل شاشات MubinFlow - Marketing تقويمًا للمحتوى وقسمًا للتصورات الإبداعية. يعرض التقويم المحتوى المخطط له، ويضم قسم التصورات الأفكار الإبداعية الخاصة بشركتكم. وكلاهما موجود ضمن النظام نفسه، ولذلك يبقى التخطيط والعمل الإبداعي معًا في مكان واحد بدلًا من توزّعهما على أدوات منفصلة."
+ },
+ "words": [
+  30,
+  65
+ ],
+ "facts": {
+  "product": "MubinFlow - Marketing",
+  "positioning": "One marketing manager with our app does the work that otherwise needs a full marketing team.",
+  "does": [
+   "The app prepares social posts, ads, logos, websites and SEO and GEO content.",
+   "Planned content is set out in a calendar.",
+   "Creative ideas are put forward for the company to choose from.",
+   "The client approves every piece before it is used.",
+   "The client sees what was done and its cost."
+  ],
+  "notYet": [
+   "no claim of results, savings figures or guaranteed reach"
+  ]
+ },
+ "never": [
+  "screen",
+  "view",
+  "شاشة",
+  "شاشات",
+  "agency",
+  "guarantee",
+  "AI\\b"
+ ],
+ "by": "MubinFlow owner",
+ "said": "A passage that describes screens is mended to say what the buyer gets (23 December 2026)",
+ "brand": "MubinFlow"
+}

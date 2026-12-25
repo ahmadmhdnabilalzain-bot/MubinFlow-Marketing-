@@ -45,6 +45,8 @@ export type PictureDialect = {
   kinds: PictureKind[]; sep: string;
   clauses: (s: PictureSpec) => Clause[];
   fields: (s: PictureSpec) => Fields;
+  /** What this family alone refuses. */
+  check?: (s: PictureSpec) => Issue[];
 };
 
 export type Dialect = FilmDialect | PictureDialect;

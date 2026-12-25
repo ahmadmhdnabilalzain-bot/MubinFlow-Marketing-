@@ -7,9 +7,11 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MARKETING_REVISION_ROUNDS } from "./marketing-product-job";
 
 // The routes sold alone; the marketing route has its project plan.
 import { MarketingServiceRoute } from "./marketing-product-service-order";
+import { MarketingLangCode } from "./marketing-order-languages";
 
 const Deliverable = z.strictObject({
   kind: text(1, 120),
@@ -40,10 +42,10 @@ const Apart = z.strictObject({
 const AD_SPEND = /\b(ad|ads|advertising|boost\w*)\b.*\bspend\b|\bad spend\b/i;
 
 const Scope = marketingSection({
-  // bound: standard: the two languages, ar and en
-  languages: z.array(z.enum(["ar", "en"])).min(1).max(2),
+  // bound: standard: the client's chosen languages (4rk, 5bf)
+  languages: z.array(MarketingLangCode).min(1).max(10),
   deliverables: marketingTable(Deliverable, { min: 1 }),
-  roundsSold: z.literal(1),
+  roundsSold: z.literal(MARKETING_REVISION_ROUNDS),
   exclusions: marketingProse(1200),
 });
 

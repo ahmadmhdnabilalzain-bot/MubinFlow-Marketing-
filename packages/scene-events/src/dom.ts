@@ -1,6 +1,9 @@
 // Mounts a scene's events on a real element: reads the visitor's
 // reduced-motion and touch settings, listens for the real events each
 // binding needs, and runs one frame loop that sleeps when nothing moves.
+import {
+  nextFrame, stopFrame,
+} from "../../../tools/lib/governor.mjs";
 import type { SceneTarget } from "./ease";
 import { createHub, type Hub } from "./hub";
 import type { Appear } from "./appear";
@@ -41,15 +44,15 @@ function frameLoop(hub: Hub, win: Window) {
     raf = 0;
     const dt = Math.min(100, Math.max(0, now - last));
     last = now;
-    if (hub.tick(dt)) raf = win.requestAnimationFrame(frame);
+    if (hub.tick(dt)) raf = nextFrame(frame, win);
   };
   return {
     kick() {
       if (raf) return;
       last = win.performance.now();
-      raf = win.requestAnimationFrame(frame);
+      raf = nextFrame(frame, win);
     },
-    stop() { if (raf) win.cancelAnimationFrame(raf); raf = 0; },
+    stop() { if (raf) stopFrame(raf); raf = 0; },
   };
 }
 

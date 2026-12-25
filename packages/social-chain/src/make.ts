@@ -26,7 +26,7 @@ export async function makePlan(b: BarsOutput, topics: string[],
   try {
     const stories = i.stories ?? 0;
     const specs = await planPackage(i.pkg, s.writer, findings, topics,
-      ["en"], stories);
+      i.languages, stories);
     if (specs.length !== total(mix) + stories) return stop("plan",
       `the plan holds ${specs.length} pieces, the mix ${total(mix)}`
       + ` and ${stories} stories`);

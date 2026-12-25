@@ -13,9 +13,9 @@ phases.md`.
 
 ### Q163 (expert)
 
-Why ask for the pre-contingency total first?
+Why is the reserve a visible line in the plan?
 
-The total may already include contingency; apply it to open lines only.
+It is released on the producer's written note, not spent by default.
 `production-quotes.md`.
 
 ### Q164 (selection)
@@ -48,7 +48,8 @@ talent.md`.
 
 When does a brief change after round 1 count as?
 
-A new round agreed with the account manager. `creative-operations.md`.
+Not a round: extra work is a new order the client places and pays first.
+`creative-operations.md`.
 
 ### Q169 (expert)
 

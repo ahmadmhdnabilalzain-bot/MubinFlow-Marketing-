@@ -48,7 +48,7 @@ clinic or tutoring client needs the pilot gate, not prototypes.
    complaints. Without a line, every result gets called a win.
 5. Capacity: serve the pilot with the planned staff, or the numbers do
    not carry.
-Use `node scripts/sample-size.mjs` when the pilot reads a share [S6400].
+Apply by reading `scripts/sample-size.mjs` when the pilot reads a share [S6400].
 Trap: a pilot of 12 people read as a percentage.
 
 ## Launch readiness

@@ -5,6 +5,10 @@ https://www.instagram.com/reel/DgvR-9PtB-6/
 Model gemini-3.6-flash; tokens in 212, out 561.
 Response id nQoba8aSA5OqkdUPsuyL2Ao.
 
+**Do not use this answer.** 212 tokens went in, about the size of the prompt
+alone: the model did not receive the 54 s reel, so what follows is invented,
+not seen.
+
 {
   "format_length": "9:16 vertical video, 53 seconds.",
   "hook_first_2s": "A creator opens a glowing cosmetic jar in front of

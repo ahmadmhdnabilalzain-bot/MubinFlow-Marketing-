@@ -56,14 +56,14 @@ the strategy depends on. File: frameworks/handling-client-notes.md.
 Fact, strategy, craft, taste, risk; each has a move. File:
 frameworks/handling-client-notes.md.
 
-### Q12: how is creative priced so a client accepts it?
-Fee separate from production; scope and rounds stated; rights priced;
-remove scope instead of discounting. File:
+### Q12: a client says the creative costs too much. What moves?
+No price is stated; state the scope and rounds, and remove scope instead
+of discounting. File:
 playbooks/pitch-and-defend-an-idea.md.
 
 ### Q13: how is AI-made work shown to a client?
 Disclosed on the first slide, human decisions shown, labelled a concept
-frame until rights and review pass, final cost stated. File:
+frame until rights and review pass, what it cannot show, no price. File:
 playbooks/pitch-and-defend-an-idea.md.
 
 ### Q14: what question does a tissue session ask?

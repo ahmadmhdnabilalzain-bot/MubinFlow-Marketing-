@@ -7,7 +7,7 @@ import {
   PRE_LAUNCH,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
-import { file, hostRef, opts, scripted } from "./kit";
+import { file, hostRef, opts, scripted, OWN } from "./kit";
 
 const NOW = Date.parse("2026-12-12T21:00:00Z");
 const files = [file("index.html", "<h1>Demo</h1>"),
@@ -21,6 +21,7 @@ const input = (over: Partial<GoLiveInput> = {}): GoLiveInput => ({
     limits: [], rehearsal: { state: "platform-rollback" } },
   release: { classId: "publish-page-or-site-change", by: "client-owner",
     at: "t", planHash: fingerprintOf(files, null) },
+  own: OWN,
   preLaunch: Object.fromEntries(PRE_LAUNCH.map((c) =>
     [c, { pass: true, evidence: "e" }])) as PreLaunch,
   smoke: { base: "https://demo.example", pages: ["/"], marker: "Demo" },
@@ -58,5 +59,17 @@ describe("review-host-backup: files the route cannot copy", () => {
       uncopied: ["img/logo.png"] };
     expect(freeChecks(input({ hostBackups: kept, backup: more })).ok)
       .toBe(false);
+  });
+  it("counts no confirmation for another folder or publish", async () => {
+    const store = marketingMemoryStore();
+    const given = { host, now: NOW, files: ["img/Logo.png"],
+      by: { kind: "person", id: "sara" }, attempt: "another" };
+    const other = { ...host, facts: { ...host.facts, docroot: "/shop" } };
+    await confirmHostBackup(store, { ...given, host: other });
+    expect(await hostBackups(store, host)).toEqual([]);
+    await confirmHostBackup(store, given);
+    const hostBackupsKept = await hostBackups(store, host);
+    expect(freeChecks(input({ hostBackups: hostBackupsKept,
+      attempt: "this-one" })).ok).toBe(false);
   });
 });

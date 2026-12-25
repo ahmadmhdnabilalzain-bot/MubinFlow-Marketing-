@@ -16,7 +16,8 @@ Search Console is silent"; for a full map, read the steps.
 1. Collect demand language from four places: the client's customers
    (sales calls, WhatsApp enquiries, reviews), Search Console queries,
    competitors' page titles and menus, and autocomplete and "People also
-   ask". Done when you hold at least 100 raw phrases per language.
+   ask" (copied for you by the client's team; you cannot see them). Done
+   when you hold at least 100 raw phrases per language.
 2. Research Arabic and English separately. Arabic needs variant
    expansion: Gulf and Modern Standard forms, spelling variants
    (hamza and alef forms, ta marbuta), Arabic typed in Latin letters

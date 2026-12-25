@@ -37,8 +37,9 @@ fails on evidence; items marked (M) must pass.
   bidding only where the volume rules in
   [automation governance](../frameworks/automation-governance.md)
   are met.
-- [!] Budget per campaign can fund at least 10 times target CPA a day
-  for automated strategies [judgment].
+- [!] Budget per campaign can fund, per day, about 7.1 times target
+  cost on Meta and 10 times on TikTok or Google for automated
+  strategies [judgment].
 - [ ] No shared budget across campaigns with different roles.
 - [ ] Learning-phase plan: no scheduled edits for 7 days after
   launch.

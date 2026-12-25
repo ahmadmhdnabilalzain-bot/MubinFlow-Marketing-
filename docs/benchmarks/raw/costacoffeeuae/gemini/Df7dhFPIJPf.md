@@ -13,7 +13,7 @@ Answer, unedited apart from line wrapping:
   cafe; 00:02-00:07 medium tracking shot inside; 00:07-00:09 medium shot at
   counter; 00:09-00:10 close-up of barista holding drinks; 00:10-00:14 medium
   shot picking up drinks; 00:14-00:16 medium tracking shot exiting; 00:16-00:22
-  wide two-shot seated outside; 00:22-00:24 medium close-up of Dareen;
+  wide two-shot seated outside; 00:22-00:24 medium close-up of [guest];
   00:24-00:25 medium close-up of man; 00:25-00:27 wide two-shot; 00:27-00:30
   close-up of Costa cans; 00:30-00:33 wide two-shot; 00:33-00:39 medium tracking
   shot into padel shop; 00:39-00:42 medium shot tossing racket; 00:42-00:52 wide
@@ -30,9 +30,10 @@ Answer, unedited apart from line wrapping:
   and court surfaces.
 - people_as_ai_characters_what_they_must_hold: Man with beard, glasses,
   backwards black cap, blue t-shirt, and white shorts must hold consistent
-  facial features, hand gestures, and lip-sync. Dareen, a woman in a white top,
+  facial features, hand gestures, and lip-sync. [guest], a woman in a white top,
   black skirt, and prosthetic left leg, must hold consistent facial features,
   prosthetic leg mechanics, racket handling, and lip-sync.
+  (their answer; we never recreate a real person)
 - product_shots: Close-up of barista holding Costa Protein Iced Matcha and
   Protein Iced Latte cans; close-up of both cans on an outdoor table with Burj
   Al Arab behind.
@@ -43,7 +44,7 @@ Answer, unedited apart from line wrapping:
 - effects: Hand-drawn style arrows, animated stickers (phone game, grip socks,
   trampoline), and a screen recording overlay of the Costa Club app.
 - motion_graphics_and_onscreen_type: White handwritten-style and bold sans-serif
-  text (COSTA FITNESS CHALLENGE EPISODE 02, MEET DAREEN, 22g+ PROTEIN, PADEL
+  text (COSTA FITNESS CHALLENGE EPISODE 02, MEET [GUEST], 22g+ PROTEIN, PADEL
   EDITION) with animated white arrows.
 - captions_and_subtitles: No burned-in subtitles or captions for dialogue.
 - music_genre_tempo_beat_sync: Upbeat, light electronic pop background track at

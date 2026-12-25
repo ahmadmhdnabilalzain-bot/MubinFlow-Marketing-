@@ -12,6 +12,8 @@ export type FinishRequest = {
   client: string; piece: string; act: FinishAct;
   pass: MarketingFinishingAct["pass"]; engine: FinishEngineId;
   timeline: string; profile?: string; times?: number[];
+  /** `export`: the film's frame-rate class (rule 5ai); none is refused. */
+  rateClass?: "animation" | "cinematic" | "film";
   /** `export-picture`: the placements, and what the host read of the
    * signed plan and design: the ratios designed, the brand colours. */
   profiles?: string[]; designedRatios?: string[];
@@ -29,6 +31,8 @@ export type FinishOutput = {
   measures: Record<string, unknown>; device: string; machineMs: number;
   /** The delivery profile the file passed, for an export. */
   delivered?: string;
+  /** The named stills of the exported timeline. */
+  holds?: { from: number; to: number; name: string }[];
   /** The files of a picture export, each through its own profile. */
   pictures?: FinishPicture[];
 };

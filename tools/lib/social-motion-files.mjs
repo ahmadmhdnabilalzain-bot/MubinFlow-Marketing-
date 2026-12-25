@@ -1,6 +1,8 @@
 // The files a client attaches to a social order (LEDGER 4vy, capability
 // reach pu-file-door and f-restyle): a 3D model (GLB), a Lottie, a Rive
-// file, or a clip of their own film. The kind is read from the first
+// file, a clip of their own film, or a photograph of their product, place
+// or a real person (only with that person's written consent, kept with
+// it). The kind is read from the first
 // bytes, never from the name; the size, the triangles, the weight and
 // the length are held to the limits the studio and the film models
 // take; anything else is refused in words before any render or spend.
@@ -13,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { sizeOf } from './social-genfilm-rules.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
@@ -20,14 +23,17 @@ const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 /** What each kind may weigh, and what a GLB or a clip may hold. */
 export const FILE_LIMITS = { glbBytes: 20 * 1024 * 1024,
   glbTriangles: 500_000, lottieBytes: 500_000, lottieFrames: 450,
-  riveBytes: 5 * 1024 * 1024, clipBytes: 100e6, clipMin: 4, clipMax: 30 };
-export const FILE_KINDS = ['glb', 'lottie', 'rive', 'clip'];
+  riveBytes: 5 * 1024 * 1024, clipBytes: 100e6, clipMin: 4, clipMax: 30,
+  photoBytes: 20 * 1024 * 1024 };
+export const FILE_KINDS = ['glb', 'lottie', 'rive', 'clip', 'photo'];
+export const PHOTO_OF = ['product', 'place', 'person'];
 const at = (b, i, s) => [...s].every((c, k) => b[i + k] === c.charCodeAt(0));
 
 /** The kind of a file from its first bytes, or undefined. */
 export function kindOfBytes(b) {
   if (at(b, 0, 'glTF')) return 'glb';
   if (at(b, 0, 'RIVE')) return 'rive';
+  if (sizeOf(Buffer.from(b.subarray(0, 65536)))) return 'photo';
   if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) {
     return 'clip';
   }
@@ -98,6 +104,13 @@ function riveFacts(bytes) {
     : { facts: { bytes: bytes.length } };
 }
 
+function photoFacts(bytes) {
+  if (bytes.length > FILE_LIMITS.photoBytes) return { why: [capWords(
+    bytes.length, 'photograph', FILE_LIMITS.photoBytes)] };
+  const s = sizeOf(bytes);
+  return { facts: { width: s.w, height: s.h, bytes: bytes.length } };
+}
+
 function clipFacts(bytes) {
   if (bytes.length > FILE_LIMITS.clipBytes) return { why: [capWords(
     bytes.length, 'clip', FILE_LIMITS.clipBytes)] };
@@ -124,9 +137,10 @@ export async function checkFile({ name, bytes }) {
   const b = Buffer.from(bytes);
   const kind = kindOfBytes(b);
   if (!kind) return { ok: false, reasons: [`${name}: the file is none of `
-    + 'a GLB model, a Lottie, a Rive file or a film (mp4, mov, webm)'] };
+    + 'a GLB model, a Lottie, a Rive file, a film (mp4, mov, webm) or a '
+    + 'photograph (PNG, JPEG)'] };
   const got = await { glb: glbFacts, lottie: lottieFacts, rive: riveFacts,
-    clip: clipFacts }[kind](b);
+    clip: clipFacts, photo: photoFacts }[kind](b);
   return got.why ? { ok: false, kind, reasons: got.why.map((w) =>
     `${name}: ${w}`) } : { ok: true, kind, facts: got.facts };
 }
@@ -140,14 +154,30 @@ const dirOf = (base, c, o) => {
     + 'not a plain id');
   return path.join(base, 'files', c, o);
 };
-const EXT = { glb: 'glb', lottie: 'json', rive: 'riv', clip: 'mp4' };
+const EXT = { glb: 'glb', lottie: 'json', rive: 'riv', clip: 'mp4',
+  photo: 'img' };
+
+/** Why a photograph cannot be taken: it says what it shows, and a real
+ * person's comes with their written consent (PDF or a scanned page). */
+function photoRefusal(of, consent) {
+  if (!PHOTO_OF.includes(of)) return 'say what the photograph shows: a '
+    + 'product, a place or a person';
+  if (of !== 'person') return undefined;
+  const b = Buffer.from(consent?.bytes ?? []);
+  return at(b, 0, '%PDF') || sizeOf(b) ? undefined : 'a real person\'s '
+    + 'photograph is used only with their written consent: attach it (PDF, '
+    + 'PNG or JPEG) with the photograph';
+}
 
 /** Keeps a client's file for an order (the order form's door): refused
  * in words, or `{ ok: true, file }` with the record the writer and the
  * steps read. The same name given twice keeps the later file. */
-export async function attachFile(base, c, o, { name, bytes }) {
+export async function attachFile(base, c, o, { name, bytes, of,
+  consent }) {
   const got = await checkFile({ name, bytes });
   if (!got.ok) return got;
+  const why = got.kind === 'photo' && photoRefusal(of, consent);
+  if (why) return { ok: false, reasons: [`${name}: ${why}`] };
   const id = idOf(name);
   if (!id) return { ok: false, reasons: [`${name}: the name holds no `
     + 'letters or digits'] };
@@ -166,7 +196,13 @@ export async function attachFile(base, c, o, { name, bytes }) {
   }
   const file = { id, kind: got.kind, name, stored, bytes: b.length,
     sha256: createHash('sha256').update(b).digest('hex'),
-    facts: got.facts, rights: rightsLine() };
+    facts: got.facts, rights: rightsLine(),
+    ...(got.kind === 'photo' ? { of } : {}) };
+  if (of === 'person') {
+    file.consent = `${id}-consent`;
+    fs.writeFileSync(path.join(dir, file.consent),
+      Buffer.from(consent.bytes));
+  }
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(
     [...index.filter((x) => x.id !== id), file]));
   return { ok: true, file };
@@ -192,7 +228,8 @@ export function filesText(files) {
   const use = { glb: 'a 3D subject: { subject: "file", file: <id> }',
     lottie: 'motion.lottie: { file: <id> }',
     rive: 'motion.rive: { file: <id>, inputs }',
-    clip: 'film: { from: <id>, mode: "restyle" | "motion", scene }' };
+    clip: 'film: { from: <id>, mode: "restyle" | "motion", scene }',
+    photo: 'the client\'s own photograph, for the film\'s prepared list' };
   return '\n### The client\'s own files (use by id; never invent one)\n'
     + list.map((f) => `- ${f.id}: ${f.kind} (${use[f.kind]})`).join('\n');
 }

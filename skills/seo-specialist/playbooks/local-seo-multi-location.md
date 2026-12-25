@@ -3,7 +3,8 @@
 Trigger: a client with three or more real locations, a franchise or
 branch network, a clinic group with several sites, or a service
 business adding cities. Inputs: `client-brief`, `access-checklist`
-(Business Profile and Search Console access), the location master list,
+(Business Profile and Search Console exports), the location master
+list,
 `keyword-map`. Output: a location data sheet, a location-page template
 in a `seo-change-set`, a monthly per-location section in the
 `ranking-report`. Read [local SEO](local-seo.md) first; this file adds
@@ -53,8 +54,8 @@ keywords to a profile name. [S14041]
    profile. [S63][entity graph](../frameworks/structured-data-entity-graph.md)
 5. Link the profile's website field to the location page, not the home
    page, for multi-location brands [judgment].
-6. Arabic pages: each location in both languages with the same facts,
-   native copy ([multilingual](multilingual-seo.md)).
+6. Arabic chosen (5bf): each location in Arabic too, with the same
+   facts, native copy ([multilingual](multilingual-seo.md)).
 
 ## Step 4: profile management at scale
 
@@ -81,7 +82,7 @@ keywords to a profile name. [S14041]
 ## Step 5: reviews at scale
 
 1. Per-location goals: volume, recency, rating, reply time. Set the
-   goal from the weakest nearby competitor, not an industry average.
+   goal from the leader in the local pack, not an industry average.
 2. One consistent, honest ask after the real visit (SMS or WhatsApp
    link, QR code at the desk); same ask for everyone; no gating, no
    incentives: Google removes reviews paid for in cash or kind, and any
@@ -123,12 +124,12 @@ sector are in [UAE](../uae.md).
 
 ## Tools and how this agent gets the result
 
-- Business Profile Manager and API: the person who holds access edits
-  or releases; the agent prepares the sheet and the change list and
-  checks results; edits to live profiles are prepared for a person.
+- Business Profile Manager and API: the client's team, which holds
+  access, edits or releases; you prepare the sheet and the change list
+  and check results.
   [tools](../tools.md)
 - Geo-grid rank trackers (for example Local Falcon, BrightLocal): the
-  client's licence; a person exports; not available to the agent.
+  client's licence; the client's team exports; not available to you.
 - Location-page template and markup: a `seo-change-set` for the
   web-developer.
 

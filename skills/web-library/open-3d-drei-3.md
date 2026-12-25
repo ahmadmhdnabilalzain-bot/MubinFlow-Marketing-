@@ -3,8 +3,8 @@
 Written from the source of pmndrs/drei, whose licence file is MIT, so
 code can be adapted with credit. Each entry is one component read for
 the technique it uses. drei needs React; a vanilla port of several
-pieces exists in pmndrs/drei-vanilla (also MIT) for sites without
-React. Not seen running: read from source only.
+pieces exists in pmndrs/drei-vanilla (also MIT, not on the install
+allowlist: adapt its code). Not seen running: read from source only.
 
 ### KTX2 textures (https://github.com/pmndrs/drei)
 - Sector: any 3D site

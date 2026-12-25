@@ -17,9 +17,11 @@ A crop shows fewer pixels; blown up to the delivery size it softens.
   of 125 per cent at exactly 1.0; a source 2160 wide allows 200 per cent.
 - A generated clip is often made smaller than the delivery size. Ask the
   plan's `settings`: if a shot is made at 720 pixels wide and delivered
-  at 1080, every crop is an upscale. Plan for it: enlargement is a
-  service not yet connected [S19]; plan the shot size from the start or
-  keep crops to 100 per cent.
+  at 1080, every crop is an upscale. Plan for it: no generation upscaler
+  is used (5ay), so plan the shot size from the start or keep crops to 100
+  per cent. A 720p clip may sit in a 1080p film, enlarged
+  by a plain resize only, with no generation upscaler and nothing past
+  1080p (5ay).
 - Sharpness is measured, not guessed: the suite's `lookAt` returns
   sharpness per shot [S19]. A punch-in that loses more than a fifth of
   the shot's measured sharpness is too far. [judgment]
@@ -67,16 +69,18 @@ routes, in order:
 
 1. Make it tall: ask for shots in 9:16 through the Director, with the
    frames and the fault ([shot request](../frameworks/shot-request.md)).
-   Done when each shot is at 1080 x 1920 or larger.
+   Done when each shot is at 1080 x 1920 (720 x 1280 where asked); no
+   film is requested above that (5ay).
 2. Letterbox: set the whole 16:9 picture across the width, 1080 x 608
    (1080 x 9 / 16), centred in the 1080 x 1920 frame. The 1312 rows left
    (1920 - 608) are two bands of 656 for the title, the line and the
    cover; keep captions and the date out of the platform's lower unsafe
    zone, in the band above the picture. Make the bands from the film's
    own palette, never from a blurred copy of the picture. [judgment]
-3. A pixel-safe crop: a source made at 2160 x 3840 or a 4K 16:9 clip
-   (3840 x 2160) gives a 1215-wide window at 3840 x 2160, which is above
-   1080, so the crop is safe (1215 / 1080 = 1.125). Check each source.
+3. A pixel-safe crop, only from the client's own footage shot larger than
+   1080p (a 3840 x 2160 clip gives a 1215-wide window, above 1080:
+   1215 / 1080 = 1.125). No generated clip is requested at that size. The
+   export is still 1080p or 720p. Check each source.
 
 A film cut from a trailer or a wide piece is re-cut for the tall frame:
 fewer shots, larger subjects, one idea in the first two seconds, titles
@@ -99,10 +103,10 @@ safe zone and the right-hand buttons come from
   by one grade if they differ by 1.25 times or more; closer than that is
   a jump cut ([cuts and joins](cuts-and-joins.md)).
 - **Auto-reframe tools** (the editors' own smart reframe) follow a
-  subject and pick a crop; use them for a first pass and check every
-  shot, since they do not know a product or Arabic lettering that must
-  stay whole. Their settings were not re-read from the vendors today
-  [unverified].
+  subject and pick a crop; we have no seat with one, so a person who has
+  one may use it for a first pass and check every shot, since these tools
+  do not know a product or Arabic lettering that must stay whole. That
+  they cannot know those is our judgement [judgment].
 
 ## Traps
 
@@ -121,5 +125,5 @@ safe zone and the right-hand buttons come from
   still subject and a clean frame.
 - **Auto reframe** fits a talking head; it does not fit product shots.
 - **A new generation** fits any shot whose crop would cost more than a
-  fifth of its measured sharpness; the near alternative, enlargement,
-  is not connected [S19].
+  fifth of its measured sharpness; the near alternative, a generation
+  upscaler, is ruled out (5ay).

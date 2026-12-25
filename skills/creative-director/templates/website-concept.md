@@ -1,17 +1,16 @@
 # Template: website-concept
 
-The concept of a whole website: five landing-page designs, then, from
-the chosen one, the page map, the look, the tone and the 3D direction.
-Each landing concept is a whole page design (`LEDGER.md` 4lj, 4ll): it
-is written from the signed strategy and brand, before any route is
-fixed. The marketing strategist reads it for the fit to the client's
-business; the creative director signs it off; the client approves the
-idea, page map and tone before copy starts; the picture look is the
-creative director's choice in `website-concept-pictures`, not the
-client's. Length: three to five
-pages. Each field line says what a senior fills in; write "Not known:"
-and how it will be found where a fact is missing, or "Not applicable:"
-and why.
+The concept of a whole website: five landing-page designs, then, from the
+chosen one, the page map, the look, the tone and the 3D direction. Each
+landing concept is a whole page design (`LEDGER.md` 4lj, 4ll): it is written
+from the client brief and the current-site study, before any route. The
+marketing strategist reads it for the fit to the client's business; the
+creative
+director signs it off; the client never sees or approves it, and picks among
+the pictures made from it (4ld). The picture look is the creative director's
+choice in `website-concept-pictures`, not the client's. Length: three to five
+pages. Each field line says what a senior fills in; write "Not known:" and
+how it will be found where a fact is missing, or "Not applicable:" and why.
 
 ```
 # Website concept (`website-concept`)
@@ -23,8 +22,8 @@ and why.
   superseded
 - Built from: `client-brief` v<n>, `assessment-website` v<n> (the
   strategy and brand sheet too, when they exist)
-- Sign-off: `creative-director`, YYYY-MM-DD
-- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Sign-off: `managing-director`, YYYY-MM-DD
+- Client approval: Not applicable: the client picks pictures (4ld)
 - Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## The idea
@@ -59,23 +58,24 @@ approve it, and the rejected concept stays in the record.
 ## Landing concepts
 At least eight written once the set is whole, reviewed one by one, until
 five are approved (`LEDGER.md` 4kz). A stored round may hold fewer than
-five approved; five are needed before the set is shown to the client. Each
-concept
+five approved; five are needed before pictures are made. Each concept
 is a whole page design: id; status (approved | rejected | dropped); the
 central idea; the message (what it says about the business); the
 headline; the lead belief; the strategy statement it carries (S1 ...);
 the look and feel; the layout and section order (a list); the type
 (families and scale); the palette (HEX); the hero treatment; how the
-suite is shown (the live products and the coming ones, by name, and how);
+suite is shown (live products by name, and how; ours shows no coming
+ones, 4ya);
 how the product and our real work are shown, and the screens it uses; what
 moves; and one picture prompt aimed at the full landing page. No two
 approved share a headline, message, lead belief or hero treatment (nor say
 them in other words), nor the same layout order with the same palette; no
 screen is in more than two; the five carry at least three statements.
 Fit is signed by `creative-director`. At this stage only fixed facts are
-checked (true product names and status, UAE only, no claims, no "AI" in
-page copy) and the suite; build rules (a real screen, the swap test,
-stock looks, a sector file's hero judgement) are run on the chosen design
+checked (true product names and status, UAE only, no claims; "AI" only
+where the page states an AI integration, never a headline) and the suite; build
+rules (a real screen, the swap test, stock looks, a sector file's hero
+judgement) are run on the chosen design
 and its pictures, not on the idea. For a rejected concept, why. A rejected
 concept stays in the record. The `generation-specialist` makes pictures
 only after five are approved.
@@ -94,8 +94,8 @@ must differ from it. Empty otherwise.
 Written from the chosen concept, after it is chosen.
 | Page | Purpose | Main sections | Languages | Visitor action |
 |---|---|---|---|---|
-One row per page; languages: en, ar or both; the action is the one thing
-the visitor does there.
+One row per page; languages: those the client chose (5bf); the action is the
+one thing the visitor does there.
 
 ## Look and motion
 Typography: families and use, Arabic and Latin.
@@ -106,15 +106,20 @@ movement is chosen later in `website-motion`, after the pictures.
 
 ## Tone and Arabic
 Tone: how the site speaks, in three words and a rule.
-Arabic note: Modern Standard Arabic, no dialect; where Arabic leads.
+Arabic note: Modern Standard Arabic unless the client asks for a
+dialect; where Arabic leads.
 Never: what the voice never does.
 
 ## Visual and 3D direction
 Direction: the limits the pictures must meet (subjects, no-go
 imagery); the look is chosen in `website-concept-pictures`.
-3D: "Not applicable:" unless a real object must keep its exact shape.
-Fallback: what shows where 3D cannot load, or "Not applicable:".
-Weight limit: the page weight the visuals must stay within.
+Depth: one of three (`LEDGER.md` 5bb): live 3D, film, or 3D made in advance
+(stills or a sequence rendered from real models). Name it and why it suits this
+business. Never none, and never a flat page. The client picks it (5af).
+3D: the real objects that must keep their exact shape, or "Not applicable:".
+Fallback: the still that shows where the depth cannot load or play.
+Weight: no fixed whole-page ceiling; the budget for what arrives
+before the first words and picture, and for each scene.
 
 ## Concept review
 Who sees the five approved concepts (`LEDGER.md` 4ld).

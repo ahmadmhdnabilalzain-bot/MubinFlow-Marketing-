@@ -30,6 +30,7 @@ Answer, unedited apart from line wrapping:
   dark hair, goatee, and dark collared shirt. AI must hold his facial likeness,
   hand-to-object grip on shakers/atomizers/tweezers, and consistent attire
   across shots.
+  (their answer; we never recreate a real person)
 - product_shots: Multiple close-ups of colorful craft cocktails (pink, blue with
   brown foam, smoked amber, and orange) in coupe, rocks, and stemmed glasses.
 - set_and_location: Upscale, dimly lit cocktail bar or nightclub with backlit

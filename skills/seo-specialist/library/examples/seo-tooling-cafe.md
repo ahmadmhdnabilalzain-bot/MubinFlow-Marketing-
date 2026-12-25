@@ -27,8 +27,9 @@ Verified: 2026-12-13
 
 - One host and one language folder: a URL-prefix property is enough
   [S4207]; DNS verification is requested later for a Domain property.
-- 60 pages: the free crawl or `tools/web.mjs crawl` is enough; threads
-  held at 3 on shared hosting [S4214].
+- 60 pages: a free desktop crawl run by the client's developer is
+  enough (`web_read` reads ten pages at most); threads held at 3 on
+  shared hosting [S4214].
 - Local demand comes from Places and Search Console queries, not from
   Keyword Planner bands, which hide small terms [S4217].
 - Bing: sitemap and IndexNow only; the work stops there [S4215].

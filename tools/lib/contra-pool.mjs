@@ -83,8 +83,8 @@ const PIC_RE = new RegExp('gpt[- ]?image|\\bimagen\\b|midjourney|ideogram'
 export const REF_BANNER = /Reference only\. Not a route/;
 // Not a route: a licence or label fact, not a picture to order.
 export const PIC_KEPT = {
-  'skills/compositor/library/m9/comfyui-repair.md': 'licence of weights',
-  'skills/compositor/library/h5/clean-plates-and-beauty.md':
+  'skills/compositing/library/m9/comfyui-repair.md': 'licence of weights',
+  'skills/compositing/library/h5/clean-plates-and-beauty.md':
     'licence of a model not to be used',
   'skills/graphic-designer/library/d78/vendor-reads.md':
     'platform labelling of generated pixels (a reading, not a route)',
@@ -101,16 +101,23 @@ export function pictureRouteFaults(text, file = '') {
 export const vatFaults = (t) => lines(t).filter(
   (l) => ownerTermsFaults(l, ['4ru']).length > 0);
 
-// 4qr: every client order includes two revision rounds. "One free
-// revision" or "one free change" is the old rule, unless it sits inside
-// a verbatim owner quote (between quote marks), with the rule beside it.
+// 4qr, 5ba: a website or logo includes two revision rounds; a social
+// piece one free round. "One free revision" or "one free change" said
+// of anything else is the old rule, unless it sits inside a verbatim
+// owner quote (between quote marks), with the rule beside it.
+const SOCIAL_RE = /\b5ba\b|social (?:post )?piece/i;
+const WEB_ONE = new RegExp('(?:website|logo)s? (?:has|have|gets?|includes?|'
+  + 'carr(?:y|ies)) one free round|one free round (?:on|for|of) (?:a|the|'
+  + 'each) (?:website|logo)', 'i');
 const FREE_RE = new RegExp('\\bone free (?:change|revision|round)|\\b'
   + '(?:your|its|the) free (?:change|revision)|free revision (?:is|of)'
   + '|one minor revision|only one revision', 'gi');
 const quoted = (l, at) => (l.slice(0, at).match(/"/g) ?? []).length % 2 === 1;
 export function oneFreeFaults(text) {
   return lines(text).filter((l) => [...l.matchAll(FREE_RE)]
-    .some((m) => !quoted(l, m.index)));
+    .some((m) => !quoted(l, m.index)
+      && !SOCIAL_RE.test(l)
+      && !(/free round/i.test(m[0]) && !WEB_ONE.test(l))));
 }
 
 /** The source of the packages and the web app, as [path, text]. */

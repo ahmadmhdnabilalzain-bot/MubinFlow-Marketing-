@@ -144,6 +144,6 @@ owner and a date for each; prevention without an owner is a wish.
 - **A late critical (found after the client saw it):** the escape question
   and the three actions, with the client's own words quoted exactly.
 - **A pattern across clients:** the escape table over a quarter; this goes
-  to the lead for a rule change, not to a single maker.
+  to the operations manager for a rule change, not to a single maker.
 - Rejected here: ranking defects by who made them. Counting by person
   hides process causes and teaches people to hide faults.

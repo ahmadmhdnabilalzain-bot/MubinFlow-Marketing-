@@ -250,8 +250,8 @@ profiles of 15 posts). Arithmetic mine, from the makers' pages.
     the client's words, search and maps; the client confirms.
 13. Why a rival's ad or post worked: reach and spend are not
     public. The note says what was shown, no more.
-14. A rival's Arabic and Gulf register: the Arabic pack reads; a
-    person confirms.
+14. A rival's Arabic and Gulf register: the Arabic pack reads and
+    judges it; no person confirms (ruled).
 
 ## 7. The smallest lawful set for a weekly rival note
 

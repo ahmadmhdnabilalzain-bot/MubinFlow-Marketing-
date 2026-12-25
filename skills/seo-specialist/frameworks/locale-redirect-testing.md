@@ -32,9 +32,11 @@ crawler reach every version at its own URL.
 
 Vantage points: a UAE mobile network, UAE Wi-Fi, a visitor abroad
 (for example a resident travelling, or a crawler address abroad),
-and a crawler. Use a real device on a UAE network, or a test service
-with UAE locations; a plain VPN does not always give a local mobile
-address [judgment]. Done when each vantage point has a log row.
+and a crawler. The agent has no device: ask the client's team to open
+the pages on a real device on a UAE network and send what they saw (a
+test service with UAE locations needs the owner first); a plain VPN does
+not always give a local mobile address [judgment]. Done when each
+vantage point has a log row.
 
 For each vantage point, repeat with and without cookies, and with the
 browser language set to Arabic, English and one other language:

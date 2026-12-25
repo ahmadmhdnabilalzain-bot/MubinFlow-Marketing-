@@ -21,13 +21,13 @@ missing: the maps were made from file lists and searches.
 - G2 (S5700+): m2 C1 and C2 offer, proof, price, strategy inputs.
   Packs: copywriter.
 - G3 (S5800+): m1 M1-04 contracts, pricing, negotiation.
-  Packs: managing-director, costing-analyst.
+  Packs: managing-director, project-manager.
 - G4 (S5900+): m2 A1 and G1 Arabic sector terms and readings.
   Packs: arabic-editor, gulf-reader.
 - G5 (S6000+): m1 M1-05 production and licence costing.
-  Packs: costing-analyst.
+  Packs: project-manager.
 - G6 (S6100+): m2 E1 and E2 email build, deliverability, CRM platforms.
-  Packs: crm-email-specialist.
+  Packs: cro-specialist.
 - G7 (S6200+): m2 N1 statistics core, N2 customer analytics.
   Packs: marketing-analyst.
 - G8 (S6300+): m1 M1-03 and M1-08 Gulf client craft, renewal and money talk.
@@ -37,7 +37,7 @@ missing: the maps were made from file lists and searches.
 - G10 (S6500+): m1 M1-07 project planning toolkit.
   Packs: project-manager.
 - G11 (S6600+): m2 T1 and G2 UAE culture map and values.
-  Packs: trend-analyst, gulf-reader.
+  Packs: social-media-manager, gulf-reader.
 - G12 (S6700+): m1 M1-09, M1-10 agency finance, security, AI operations.
   Packs: managing-director, operations-manager.
 

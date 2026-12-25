@@ -1,0 +1,35 @@
+{
+  "topic": "more-ppc",
+  "checked": "2026-12-24",
+  "entries": [
+    {
+      "id": "platform-rep-calls",
+      "kind": "open",
+      "question": [
+        "Who attends a call with a platform representative?"
+      ],
+      "answer": [
+        "Open. Not mended."
+      ],
+      "condition": [
+        "One side: \"A person from the agency (the performance lead",
+        "or account manager) attends\". Other side: \"No person of ours.",
+        "Agent sign-off or code does it\" (service S12, on releasing work);",
+        "4wz rules out meetings with the client, not with a platform."
+      ],
+      "authority": [
+        "skills/ppc-specialist/checklists/rep-meeting-brief.md",
+        "org/settled/service.json S12"
+      ],
+      "date": "2026-12-24",
+      "needsOwner": false,
+      "places": [
+        {
+          "at": "skills/ppc-specialist/checklists/rep-meeting-brief.md:7",
+          "says": "a person from the agency attends",
+          "becomes": "keeps until ruled"
+        }
+      ]
+    }
+  ]
+}

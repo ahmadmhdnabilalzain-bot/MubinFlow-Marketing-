@@ -2,6 +2,7 @@
 // agency is the client, named pieces of one product, one at a time, for
 // brand awareness, with no payment and no publisher account. The waiting
 // for each approval: packages/worker-service/tests/social-one-by-one.
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -11,7 +12,7 @@ import { memoryRecords } from '../packages/worker-service/src/records.ts';
 test('4yu: the order opens through the flow with its named pieces',
   async () => {
     const records = memoryRecords(), key = `${OWN.client}/${OWN.order}`;
-    await openOwnOrder(records);
+    await openOwnOrder(records, ['en']);
     const f = await records.get('social-facts', key);
     assert.equal(f.oneByOne, true);
     assert.equal(f.ownOrder, true);

@@ -4,9 +4,8 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 (2026-12-20) and the ElevenLabs pages in skills/media-generation/sources.md.
 
 ### Q1. Muse Video 2.0 for a 1080 x 1920 master: usable?
-- answer: No: it makes 720p only, so it cannot reach the master; use it only
-  for a draft the brief allows, never upscale to rescue it; Happy Wan reaches
-  1080p.
+- answer: Yes: its 720p shot may be enlarged to 1080p by a plain resize,
+  never a generation upscaler (5ay); Happy Wan reaches 1080p at generation.
 - file: skills/media-generation/model-parameters.md
 - level: expert
 - kind: selection
@@ -57,8 +56,8 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 - level: basic
 
 ### Q9. Why is 4K never chosen by default?
-- answer: It is chosen only when the brief asks in writing; a larger file adds
-  cost, not detail, past the destination ceiling.
+- answer: A film is never 4K; a still is larger only when print needs it. A
+  larger file adds cost, not detail, past the destination ceiling.
 - file: skills/media-generation/choosing-models.md
 - level: basic
 
@@ -86,9 +85,8 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 - file: skills/media-generation/product-fidelity.md
 - level: basic
 
-### Q14. Grok Image 2.0 reference limits?
-- answer: Up to 10 image references, one image returned, quality low or
-  medium, 1k or 2k.
+### Q14. Nano Banana 3 reference limits?
+- answer: Up to 14 references with an optional hard mask.
 - file: skills/media-generation/references-consistency.md
 - level: basic
 
@@ -131,6 +129,7 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 ### Q21. A 20 s bed under speech: route and fields?
 - answer: Prompt route, model music_v2_5, music_length_ms 20,000,
   force_instrumental true; force_instrumental works only with a prompt.
+  No client piece until the plan covering agency use is in place.
 - file: skills/media-generation/sound-and-music.md
 - level: expert
 - kind: selection

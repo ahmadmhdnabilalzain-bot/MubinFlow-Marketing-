@@ -35,7 +35,8 @@ platform and length; budget in AED; compliance and safety notes
    are fixed.
 2. Previz with proxies: boxes and a plane in the rigid body world,
    EEVEE, 10 frames of smoke. Done when timing reads.
-3. Fracture the hero model ([destruction.md](destruction.md)): piece count
+3. Fracture the hero model (supplied, scanned or generated, 5bd;
+   [destruction.md](destruction.md)): piece count
    30 to 80; apply scale; mass from density; glue as breakable
    constraints. Done when frame 1 is still and stable.
 4. Gas: a 10-frame bake test in the full Blender binary
@@ -61,12 +62,12 @@ platform and length; budget in AED; compliance and safety notes
 - Engine: Cycles for the volumes in hero shots; EEVEE for debris and
   distant smoke.
 - Sound: a blast reaches the viewer after the picture (delay
-  about 7 frames per 100 m at 24 fps).
+  about 9 frames per 100 m at 30 fps).
 
 ## FFmpeg finish
 
 ```
-ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 17 \
+ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -crf 17 \
   -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
 Use 16-bit PNG frames for the MP4: Blender applies the scene's view
@@ -113,7 +114,7 @@ of machine time. [judgment]
 ## Worked example (invented client)
 
 Khalij Demolition and Recycling, a fictional Ras Al Khaimah contractor.
-Brief: a 12 s vertical film, 1080 x 1920, 25 fps, for LinkedIn and
+Brief: a 12 s vertical film, 1080 x 1920, 30 fps, for LinkedIn and
 Instagram: a mechanical demolition of an invented concrete block with
 a controlled dust cloud, then a tidy site and the logo.
 - Beats: 0 to 3 s build (slow dolly), 3 to 5 s the arm strikes, 5 to 8 s
@@ -125,9 +126,9 @@ a controlled dust cloud, then a tidy site and the logo.
   inside the 10 to 20 cm band for a plume), 5 s. An earlier line said
   10 cm cells: that is 200 divisions, slower than the cost below.
 - Cost (example numbers): rigid body bake 3 s; dust bake 6.7 s a frame
-  at 128 divisions, 125 frames = 14 min; Cycles 18 s a frame, 300
-  frames = 1.5 h; total about 1.8 h, USD 2.0, plus 20% = USD 2.4, about
-  AED 9. [judgment]
+  at 128 divisions, 150 frames = 17 min; Cycles 18 s a frame, 360
+  frames = 1.8 h; total about 2.1 h, USD 2.3, plus 20% = USD 2.7, about
+  AED 10. [judgment]
 - Why this fits: the strike must land on a beat, so pre-fracture with
   glue and an animated striker fits; a free collapse could not be timed,
   and a full gas explosion would misstate a mechanical demolition.

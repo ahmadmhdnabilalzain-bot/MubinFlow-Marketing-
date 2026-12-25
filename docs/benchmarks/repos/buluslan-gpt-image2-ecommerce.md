@@ -4,6 +4,9 @@ Read on 2026-12-11 from a shallow clone of the default branch and the
 GitHub repository record. Nothing was run, installed or generated.
 The skill text is mostly Chinese; English is ours.
 
+Note (2026-12-24): some pack files named below are gone. Check the pack
+before acting on a proposal here.
+
 ## Facts
 
 - What it is: an agent skill (`ecom-image2`) for shop pictures: 39

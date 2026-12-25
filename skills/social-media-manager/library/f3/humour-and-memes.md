@@ -57,8 +57,8 @@ One "no" means do not post. Log the answers in the
   [pre-publish check](../../checklists/pre-publish.md).
 
 **Comment-thread banter**
-- Rule: reply in voice only to friendly comments; a person on the
-  team signs, no auto-replies.
+- Rule: reply in voice only to friendly comments, by the ads
+  management service (4uo) or the client; never an auto-reply.
 - Trap: banter with a critic on a public thread. Route to the
   [inbox playbook](../../playbooks/inbox-and-dms.md).
 

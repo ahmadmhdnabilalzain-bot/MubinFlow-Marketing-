@@ -3,6 +3,7 @@
 // that would not mirror in Arabic.
 import fs from 'node:fs';
 import { scanText } from '../../check-ui-bans.mjs';
+import { MESH_CSS } from '../code-look.mjs';
 import { arabicCss } from './arabic-css.mjs';
 import { oneScale } from './corners.mjs';
 import { hiddenWords } from './css-hide.mjs';
@@ -31,6 +32,10 @@ const BANNED = [
   [new RegExp(['(^|[\\s;{])((margin|padding|border)-)?(left|right)\\s*:',
     '(^|[\\s;{])float\\s*:', 'text-align\\s*:\\s*(left|right)'].join('|'), 'i'),
     'use logical properties (inline-start, start) so Arabic mirrors'],
+  [MESH_CSS, 'a mesh of colour blobs is a picture drawn by code: use a '
+    + 'picture of the order, or one plain ground'],
+  [/(conic|repeating-(linear|radial|conic))-gradient\s*\(/i,
+    'a swept or repeating gradient is a pattern drawn by code'],
   [/position\s*:\s*fixed/i, 'a fixed box would cover controls'],
   [/font-family\s*:|(^|[\s;{])font\s*:/i, 'the two site fonts are set'],
 ];

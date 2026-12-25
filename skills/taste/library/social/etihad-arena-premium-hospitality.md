@@ -58,7 +58,7 @@ A paragraph of "world-class" adjectives and a contact form.
   tier with a change of colour mood.
 - Add a quiet tone-on-tone pattern to large dark areas.
 - Name benefits with nouns the buyer would search for.
-- Commission proper interior photography; a strong layout does
+- Ask the client for good interior photographs; a strong layout does
   not rescue flat pictures.
 
 ## Suits and does not suit

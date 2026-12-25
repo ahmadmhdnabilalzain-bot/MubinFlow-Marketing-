@@ -9,7 +9,7 @@ Report to the lead (the session named in your kickoff message).
 
 Read first, all parts: `CLAUDE.md` (Worker, Everyone);
 `LEDGER.md` 4o, 4ab, 4al, 4an, 4ao, 4ap, 4at;
-`docs/direction/2026-12-06-owner-direction-39.md`; this brief
+`docs/history/chat-owner-2026-12-06-39.md`; this brief
 whole (the parts depend on the names fixed here); then what your
 part names.
 
@@ -41,7 +41,7 @@ client brief, with no reviewers and one signer:
 | `assessment-search` | seo-specialist | performance-lead |
 | `assessment-paid` | ppc-specialist | performance-lead |
 | `assessment-conversion` | cro-specialist | performance-lead |
-| `assessment-lifecycle` | crm-email-specialist | performance-lead |
+| `assessment-lifecycle` | cro-specialist | performance-lead |
 | `assessment-website` | web-developer | operations-manager |
 
 One body for all nine (`MarketingAssessmentBody`):
@@ -188,7 +188,7 @@ claims without access. The opportunities are the three the
 client would feel first.
 
 - **AS3a** (`claude/s4-as3a`, 120 min): `seo-specialist`,
-  `ppc-specialist`, `cro-specialist`, `crm-email-specialist`;
+  `ppc-specialist`, `cro-specialist`;
   and in `performance-lead` a checklist for signing its team's
   four assessments and its position as a reviewer of the
   recommendation.

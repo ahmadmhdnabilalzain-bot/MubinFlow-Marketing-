@@ -26,8 +26,8 @@ record for music.
    breath against the brief; tone and warmth from `voice-tone`.
 4. **Voice in Arabic**: the language, dialect (Gulf or standard) and
    the pronunciation of names are as the brand sheet says; where the
-   sheet is silent, an Arabic name's pronunciation and dialect are a
-   person's item.
+   sheet is silent, ask the client how an Arabic name is said, then
+   run the speech check (`audio-check`).
 5. **Effects**: each effect sits where the plan puts it, is the kind
    asked, has no stray words, starts and ends clean. A bed with no
    layers where the plan lists layers is `LAYER-MISSING`.
@@ -52,7 +52,9 @@ the budget. Do it on the exact export.
 1. **Papers.** The generator's terms for commercial and advertising
    use, with date and plan, are on file; the prompt named no artist,
    song or lyric, and no reference audio was supplied [judgment]. Missing
-   papers stop the spend; no test replaces them.
+   papers stop the spend; no test replaces them. An ElevenLabs bed goes
+   in no client piece until the Scale plan is held (a new plan needs
+   the owner).
 2. **Match test on the platform that will carry it.**
    - YouTube: upload the export unlisted or private with Checks on;
      the Copyright check searches for copyrighted content and shows
@@ -98,9 +100,9 @@ track or a music bed. Use for any request with "call to prayer" or
      it. This is the default when no licence is on file by the time
      of release. Done when the re-export has no sacred audio.
 3. **Name the owner of each route by role and what the hold blocks.**
-   Licensed route: the film producer finds the licence; the sound
-   designer places it; the creative director signs the choice. Removal
-   route: the film editor cuts it and the sound designer re-mixes.
+   Licensed route: the film producer finds the licence; the film
+   editor places it; the creative director signs the choice. Removal
+   route: the film editor cuts it and re-mixes.
    The hold blocks the grade lock, the read-back and the release.
    Compliance gets the consent and respect question through the
    creative director
@@ -109,10 +111,10 @@ track or a music bed. Use for any request with "call to prayer" or
 Worked (invented): a brand film for an Abu Dhabi dates grower, "Liwa
 Gold", 45 s, has a generated call to prayer under a dawn shot of the
 grove at 00:03 to 00:11. Step 1: held, because the generator made the
-words and no person on the team can check them. Step 2: no licence is
+words and no check can confirm a generated recitation. Step 2: no licence is
 on file and release is Thursday. Default route: removal. Step 3:
-film editor lifts the audio from the dawn shot; sound designer
-re-mixes a wind and bird bed. The hold blocks the read-back and the
+film editor lifts the audio from the dawn shot and re-mixes a wind
+and bird bed. The hold blocks the read-back and the
 release; the re-export is re-measured whole. Output line: `held:
 sacred audio route; removal; film editor; blocks release`.
 
@@ -140,8 +142,8 @@ sacred audio route; removal; film editor; blocks release`.
   rewritten script is attempt 2 of the same step, not a new step.
 - A track that is only too loud or too quiet is not refused: level is
   set in the mix. A track that clips is refused.
-- Cloned or likeness voices need consent on file; none on file stops
-  the asset.
+- A cloned or likeness voice of a real person stops the asset, consent
+  or not.
 - Sound with no viewer that can hear: the items are
   `viewer-or-check`; the measures still decide clipping and length.
 

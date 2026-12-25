@@ -30,14 +30,12 @@ what may be uploaded to a tool is in
   rule from approval; fits a one-off shoot, not a campaign that will
   re-cut the footage within a year (hold the selects with the release).
 - Orders, invoices, proof of play and approvals that back a tax
-  figure: seven years on the corporate tax statement above, or the
+  figure: seven years on the corporate tax statement below, or the
   accountant's longer period; never shorten for storage cost.
 - Releases and consent: while the content is live plus 12 months, the
   house rule; longer if the release grants a longer term.
 - A claim, complaint or regulator letter arrives: stop deletion for
   every related item and keep until the client's lawyer releases it.
- advice. On a matter of law the system
-leaves the claim out until the client's lawyer answers in writing.
 
 Read 2026-12-14: the one retention period the UAE does fix for
 business records. The Federal Tax Authority says taxable and exempt
@@ -93,7 +91,7 @@ Rules:
   frame of an unreleased product is the product revealed.
 - Embargo: record the embargo date and time on the item. Nothing
   public, no teaser, no creator seeding and no press copy before it.
-  Done when the embargo is on the schedule the person released.
+  Done when the embargo is on the schedule the client released.
 - A leak: stop, do not delete or edit, preserve what you hold, tell the
   client now (see [stop rules](stop-rules.md) rule 1 for
   regulator contact; the same preserve-first habit applies).
@@ -200,7 +198,7 @@ keep a client's customer data "for reference".
 ## 9. Worked example (fictional)
 
 Rimal Roastery is shooting a Ramadan range for release on a set date
-under embargo. Layla wants her cousin, a freelance colourist, to see
+under embargo. Layla wants her cousin, a freelance grading artist, to see
 the cut.
 1. Level 2 item. The cousin gets a written confidentiality term for the
    range and the period, then a named review link, a watermarked proxy
@@ -210,7 +208,7 @@ the cut.
    its preview stay as long as the operator's setting says; the three
    releases, the licence rows, the claims log and the check report stay
    for the content's live period plus 12 months.
-3. The colourist is removed on delivery day and the link is switched
+3. The grading artist is removed on delivery day and the link is switched
    off. Omar signs the close-out list.
 
 Guidance for marketers, not legal advice. On a matter of law the system

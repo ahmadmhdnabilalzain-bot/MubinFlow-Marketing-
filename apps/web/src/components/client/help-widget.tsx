@@ -13,7 +13,7 @@ import { WordGuard }
 
 export type HelpLabels = { open: string; title: string; stuck: string;
   complaint: string; words: string; send: string; sent: string;
-  assisted: string; failed: string; card: string;
+  failed: string; card: string;
   lang: "en" | "ar" };
 
 function Ask({ kind, label, l, page }: { kind: "stuck" | "complaint";
@@ -42,8 +42,7 @@ export function HelpWidget({ labels }: { labels: HelpLabels }) {
       "app-t-label mb-2 rounded-app-control bg-app-surface px-4 py-3 "
       + "shadow-app-float"}>
       {note === "failed" ? labels.failed : note === "card" ? labels.card
-        : note === "assisted"
-        ? `${labels.sent} ${labels.assisted}` : labels.sent}</p> : null}
+        : labels.sent}</p> : null}
     <details className="rounded-[1.375rem] bg-app-surface shadow-app-float">
       <summary className={"app-focus flex min-h-11 cursor-pointer "
         + "list-none items-center gap-2 rounded-full px-4 app-t-label "

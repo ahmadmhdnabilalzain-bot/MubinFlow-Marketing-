@@ -126,7 +126,8 @@ test('4qh: the estimate gives the one-pass base the team notice '
   const t = readPrices(path.join(ROOT, 'tools', 'lib', 'usage-prices.json'));
   const e = estimate(t, { writer: 'claude-sonnet-5-5', judge:
     'claude-sonnet-5-5', n: 5 });
-  assert.equal(e.base, 5 * (e.writer + e.image + e.judge));
+  assert.equal(e.base, 5 * (e.writer + e.reading + e.image
+    + e.judge));
 });
 
 test('4qf: the summary counts calls and cost, names every held '

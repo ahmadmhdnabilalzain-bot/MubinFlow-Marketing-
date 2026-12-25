@@ -6,6 +6,7 @@ on:
       - engines/gpu-studio/**
       - tools/rerank.py
       - tools/rerank-requirements.txt
+      - tools/model_pins.py
       - packages/studio/three-d/engines/blender/**
       - packages/studio/three-d/assets/**
       - packages/scene-kit/src/render/blender/**

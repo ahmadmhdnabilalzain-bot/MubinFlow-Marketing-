@@ -68,6 +68,7 @@ describe("the host's delivery", () => {
         by: { kind: "client", id: "u-1" } });
       const k = { ports: { store: w.store } } as unknown as HostKit;
       const i = { client: C, job: w.job, version: 1, name: "Rimal Cafe",
+        pageRate: async () => [],
         files: SITE, reports: { scan: "x".repeat(200),
           audit: "y".repeat(200) } };
       for (const n of [1, 2]) {
@@ -90,6 +91,7 @@ describe("the host's delivery", () => {
       const k = { ports: { store: w.store } } as unknown as HostKit;
       const d = await deliverSiteZip(k, { client: C, job: w.job,
         version: 1, name: "Rimal Cafe", files: SITE,
+        pageRate: async () => [],
         reports: { scan: "x".repeat(200), audit: "y".repeat(200) } });
       expect(!d.ok && d.code).toBe("origin-invalid");
       const sent = await w.store.list(C, "client-message");
@@ -115,6 +117,7 @@ describe("the host's delivery", () => {
       const k = { ports: { store: w.store } } as unknown as HostKit;
       const d = await deliverSiteZip(k, { client: C, job: w.job,
         version: 1, name: "Rimal Cafe", files: SITE_OK,
+        pageRate: async () => [],
         reports: { scan: "x".repeat(200), audit: "y".repeat(200) } });
       expect(d.ok ? "" : d.message).toBe("");
       if (!d.ok) return;

@@ -23,7 +23,7 @@ general facts and keep only their role-specific consequences.
 
 0. If the brief names another country, read [scope](scope.md) first.
 1. Find the topic in the router and read that file, not the whole pack.
-2. Treat every tagged fact as dated: `[unverified]` points to `sources.md`,
+2. Treat every tagged fact as dated: an `[S..]` tag points to `sources.md`,
    where the retrieval date is. Re-check anything marked `Verified:`
    older than six months before it drives spend.
 3. Where a file says `[judgment]`, it is an agency rule of thumb, not a
@@ -73,7 +73,7 @@ general facts and keep only their role-specific consequences.
 - [2027 planner](planner-2027.md): read when drafting an annual or
   quarterly plan for 2027.
 - [Working week](working-week.md): read when scheduling posts, calls,
-  launches, shoots or deliveries, or when Ramadan hours matter.
+  launches or deliveries, or when Ramadan hours matter.
 - [Media and platforms](media-platforms.md): read when choosing
   channels or judging a Western playbook against UAE use.
 - [Retail and delivery platforms](retail-and-delivery-platforms.md):
@@ -100,7 +100,7 @@ general facts and keep only their role-specific consequences.
 - [Phone numbers](phone-numbers.md): read when a form, list or import
   holds UAE phone numbers.
 - [Tone and imagery](tone-imagery.md): read when writing or reviewing
-  copy, visuals, video or influencer briefs, with right and wrong
+  copy, visuals or video, with right and wrong
   examples.
 - [Sources](sources.md): read when a client asks where a fact comes
   from or when a fact needs re-checking.

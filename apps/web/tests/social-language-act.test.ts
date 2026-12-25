@@ -1,5 +1,5 @@
 // LEDGER 4yz: the form's choice of language reaches the form's checks;
-// English, the default, files nothing.
+// every choice is filed, English too (LEDGER 5bf).
 import { describe, expect, it, vi } from "vitest";
 
 const filed = vi.hoisted(() => [] as { languages?: string[] }[]);
@@ -24,8 +24,8 @@ const send = async (choice: string) => {
 };
 
 describe("4yz: the language choice sent", () => {
-  it("files Arabic or both, and nothing for English", async () => {
-    expect(await send("en")).toBeUndefined();
+  it("files whichever the client chose (5bf)", async () => {
+    expect(await send("en")).toEqual(["en"]);
     expect(await send("ar")).toEqual(["ar"]);
     expect(await send("both")).toEqual(["en", "ar"]);
   });

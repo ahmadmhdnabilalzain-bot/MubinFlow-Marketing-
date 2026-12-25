@@ -40,7 +40,7 @@ product shipped in unrecyclable plastic.
 Cause marketing links sales to a cause; cause-related marketing is the
 subset where a business and a non-profit work together [S6413].
 1. Choose a cause the staff and customers already care about; test by
-   asking five customers to name the business's link to it.
+   having the client ask five customers to name the business's link to it.
 2. Partner only with a body that is licensed in the UAE for the
    purpose, and ask the client's adviser to confirm any fund-raising
    permission before an appeal is run. The agency never collects money.

@@ -4,8 +4,8 @@ import { OUTWARD } from './release.mjs';
 
 export const SCREEN_IDS = ['intake', 'recommendation', 'setup', 'terms',
   'strategy', 'plan', 'batch', 'campaign', 'queue', 'grant', 'change',
-  'library', 'flagged', 'link', 'top-up', 'switch', 'order', 'concepts',
-  'handover', 'status'];
+  'library', 'flagged', 'link', 'switch', 'order', 'concepts', 'handover',
+  'status'];
 // A read-only screen shows things; it asks for and creates nothing.
 const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
   'charges', 'persons'];
@@ -259,9 +259,6 @@ function screenProblems(screens, ctx) {
   if (screens.order) out.push(...orderProblems(screens.order));
   if (screens.status) out.push(...statusProblems(screens.status, ctx));
   if (screens.library) out.push(...libraryProblems(screens.library));
-  if (screens['top-up']?.charges !== 'top-up') {
-    out.push('top-up: charges is not "top-up"');
-  }
   return [...out, ...reachProblems(screens, ctx, planIds)];
 }
 

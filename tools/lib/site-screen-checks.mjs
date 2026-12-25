@@ -9,7 +9,7 @@ const list = (v) => (Array.isArray(v) ? v : []);
 
 /** [name, the line's {en,ar}, the signed English] of every line. */
 const linesOf = (s, en) => [['headline', s.headline, en.headline],
-  ['lead', s.lead, en.lead], ['liveMark', s.liveMark, en.liveMark],
+  ['lead', s.lead, en.lead],
   ...(en.demoLabel || s.demoLabel
     ? [['demoLabel', s.demoLabel, en.demoLabel]] : []),
   ...en.actions.map((a, i) => [`action-${i + 1}`,
@@ -28,7 +28,8 @@ const arabicFaults = (f, en, name, ar, said) => (!/[\u0600-\u06FF]/
   ...copyFaults({ [name]: ar }, f).map((x) => `${name}: ar: ${x.fault}`)]);
 
 const homeH1 = (body) => /^# (.+)$/m.exec(list(body.pages)
-  .find((p) => p.path === '/')?.arabic ?? '')?.[1];
+  .find((p) => p.path === '/')?.text?.ar?.body
+    ?? '')?.[1];
 
 /** The line shown at each turn of the scroll meets the same bans. */
 export const turnFaults = (f, body) => list(body.turns).flatMap((t, i) =>

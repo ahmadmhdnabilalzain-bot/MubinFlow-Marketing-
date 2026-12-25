@@ -50,7 +50,7 @@ function pieceBound(env: MarketingToolEnv): MarketingRenderLeft {
 
 // A model is its own kind.
 const KIND_OF = { stills: "image", draft: "video", final: "video",
-  model: "model" } as const;
+  model: "model", frames: "video" } as const;
 
 /** The job as the meter starts it: queued, before the service is
  * asked. It is made at the right size of its destinations (4i). */
@@ -206,7 +206,7 @@ async function left(tx: MarketingStoreOps, env: MarketingToolEnv,
   pieceBound(env)[m]
     - rows.filter((j) => isMode(j.stepId, m)).length));
   return { stills: n("stills"), draft: n("draft"), final: n("final"),
-    model: n("model") };
+    model: n("model"), frames: n("frames") };
 }
 
 /** Points the job at the stored source. */

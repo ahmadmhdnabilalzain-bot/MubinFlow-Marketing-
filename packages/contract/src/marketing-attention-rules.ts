@@ -5,6 +5,7 @@ import {
   marketingReachPromises,
   marketingSameText,
 } from "./marketing-attention-lists";
+import { marketingLanguageCodes } from "./marketing-order-languages";
 
 type Ctx = z.RefinementCtx;
 type Path = (string | number)[];
@@ -95,7 +96,7 @@ export function checkCues(hooks: Record<string, string | undefined>,
 /** The hooks the piece's language asks for. */
 export function checkHookLanguage(hooks: { en?: string | undefined;
   ar?: string | undefined }, language: string, ctx: Ctx, path: Path) {
-  const need = language === "both" ? ["en", "ar"] : [language];
+  const need = marketingLanguageCodes(language);
   for (const l of need) {
     if (!(hooks as Record<string, string | undefined>)[l]) {
       fail(ctx, [...path, l], `the piece is in ${language}: a hook in ${l}`);

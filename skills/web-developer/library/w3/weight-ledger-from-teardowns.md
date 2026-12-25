@@ -40,15 +40,16 @@ media, font, fetch for models) and a phone column.
   the poster. Default: inside the flat-page budget of 500 KB total
   transfer in [performance budget](../../frameworks/performance-budget.md).
 - **Stage 1, the scene**: loaded after idle, before the first
-  interaction. Default: 5 MB or less on desktop and 3 MB or less on a
-  phone; the asset rules allow a 1.5 MB model and 4 MB of textures, so
-  textures are shared or trimmed to fit. [judgment]
+  interaction. Aim: 5 MB on desktop and 3 MB on a phone; the asset rules start
+  from a 1.5 MB model and 4 MB of textures,
+  so textures are shared or trimmed to fit. These are starting budgets,
+  not a whole-page ceiling. [judgment]
 - **Stage 2, later scenes**: each loads when the visitor is one screen
   away, and each fits the stage-1 limit. Done when no scene is fetched
   before it can be seen.
-- **Depart when**: the idea is the entrance and the client signs a
-  written cost line (weight, what waits, what the visitor sees while it
-  loads). **Trap**: counting stage 0 only; one story site's loader screen sat
+- **Depart when**: the idea is the entrance and it can be skipped
+  and holds nothing back: never a screen that makes the visitor wait. **Trap**:
+  counting stage 0 only; one story site's loader screen sat
   on a 67 MB total on the phone profile.
 
 ## 3. What the best sites actually weighed
@@ -70,10 +71,10 @@ The lesson is where the megabytes sat, and each has a rule.
   scene, simplify and compress in the build with glTF Transform [S715],
   and keep the stage limits above.
 - **Photographs**: a restaurant site sent three JPEGs of 7.5, 6.1 and
-  3.0 MB; a video-AI site one 11.7 MB WebP. Rule: a hero photo is 150 KB
-  or less at the size shown (flat-page budget); art-direct per width.
+  3.0 MB; a video-AI site one 11.7 MB WebP. Rule: aim a hero photo at 150 KB
+  at the size shown (flat-page budget); art-direct per width.
 - **Video**: hero films of 6.8 to 11 MB were common on car and hotel pages.
-  Rule: hero loop 1.5 MB or less as in
+  Rule: hero loop aim 1.5 MB as in
   [video-led pages](../../frameworks/video-led-pages.md); long films play on a
   tap, in segments.
 
@@ -82,8 +83,9 @@ The lesson is where the megabytes sat, and each has a rule.
 Median phone bytes were 0.97 of desktop: 19 of 41 sites sent the phone
 at least 10 per cent less, 12 the same, 10 more (one went from 5.9 to
 67.0 MB). [S724] Rule: write a phone column in the ledger and a smaller
-asset set chosen by `matchMedia` and device tier; test on the phone
-profile or a real phone. **Trap**: assuming responsive CSS lightens
+asset set chosen by `matchMedia` and device tier; test on the
+emulated phone profile and say it is emulated.
+**Trap**: assuming responsive CSS lightens
 assets; it does not.
 
 ## 5. Decoders and runtimes are ours to host
@@ -127,6 +129,7 @@ mode). [S724]
 ## Fits and does not fit
 
 Stages fit scene-heavy pages; a flat landing page uses the flat budget alone. A
-phone column fits every build; it does not replace a real handset check.
+phone column fits every build; it does not stand for a real handset,
+which we cannot test.
 Self-hosting fits any build with decoders or wasm; it does not fit a client page
 already on a managed host that forbids it, which is escalated instead.

@@ -22,10 +22,36 @@ function copyOf() {
   return d;
 }
 
+// Lines taken out since their group's gate run, awaiting the next one
+// (4wa: no paid run before launch). Every line still shown must be the
+// approved one, so any other difference fails.
+const AWAITING = ['client.order.step.hosting', 'client.piece.preview'];
+
+async function awaitingProblems(dir, group) {
+  const gate = await import('../packages/arabic-gate/src/index.ts');
+  const st = await import(
+    '../packages/contract/src/marketing-client-arabic.ts');
+  const now = st.marketingClientArabicLines(group);
+  return ['', '.tools'].flatMap((tier) => {
+    const rec = JSON.parse(fs.readFileSync(
+      path.join(dir, 'records', `client_${group}${tier}.json`), 'utf8'));
+    // a record keeps a long string in pieces
+    const join = (v) => Array.isArray(v) ? v.join('') : v;
+    const was = rec.lines.map((l) => Object.fromEntries(
+      Object.entries(l).map(([k, v]) => [k, join(v)])));
+    const text = (list) => list.map((l) => `${l.id} ${l.ar} ${l.en}`).sort();
+    assert.deepEqual(text(was.filter((l) => !AWAITING.includes(l.id))),
+      text(now), `${group}${tier}: a line not named`);
+    return gate.marketingArabicRecordProblems(rec, was);
+  });
+}
+
 test('both tiers: the real records pass the groups they are for',
   async () => {
-    const g = await passingGroups(copyOf());
-    assert.ok(g.includes('ads') && g.includes('order'));
+    assert.ok((await passingGroups(copyOf())).includes('ads'));
+    for (const g of ['order', 'piece']) {
+      assert.deepEqual(await awaitingProblems(copyOf(), g), [], g);
+    }
   });
 
 test('both tiers: a tools record in the seat file is not a seat record',

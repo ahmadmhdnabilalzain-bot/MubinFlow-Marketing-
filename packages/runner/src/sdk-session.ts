@@ -8,11 +8,14 @@ import path from "node:path";
 import {
   query, type Options, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
+import { onStop, turnBeat } from "../../../tools/lib/turn-stop.mjs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   CallToolRequestSchema, ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { CACHE_ENV, sdkSystem } from "../../../tools/lib/prompt-cache.mjs";
+import { PIN_ENV, pinned }
+  from "../../../tools/lib/claude-pair.mjs";
 import { cleanEnv } from "./env";
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
@@ -92,6 +95,8 @@ function options(r: SessionRequest, seen: string[]): Options {
     instance: toolServer(r, seen) };
   const ctl = new AbortController();
   r.signal.addEventListener("abort", () => ctl.abort());
+  // a chat turn given up on ends the model's process too (5bz)
+  onStop(() => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
   return { model: r.model, systemPrompt: sdkSystem(r.system), cwd: mkdtempSync(
     path.join(tmpdir(), "runner-")), tools: nat,
@@ -202,19 +207,26 @@ export class Follow {
 export function sdkSession(exe?: string,
   extraEnv: Record<string, string> = {}): ModelSession {
   return { async run(r: SessionRequest): Promise<SessionEnd> {
+    pinned(r.model);
     const seen: string[] = [];
     const f = new Follow(r, seen);
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
-      CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv });
+      CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv,
+      ...PIN_ENV });
     const o = options(r, seen);
     const q = query({ prompt: promptOf(r), options: {
       ...o, env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
+    const beat = turnBeat();
     try {
       for await (const m of q) {
+        beat();
         const t = (m as Msg)["type"];
-        if (t === "assistant") f.assistant(m as Msg);
+        if (t === "assistant") {
+          r.started?.();
+          f.assistant(m as Msg);
+        }
         else if (t === "user") f.user(m as Msg);
         else if (t === "result") f.result(m as Msg);
         else if (t === "system" && (m as Msg)["subtype"] === "init") {

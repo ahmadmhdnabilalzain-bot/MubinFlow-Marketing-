@@ -2,13 +2,17 @@
 
 Verified: 2026-12-10
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Use when a piece is animated (a cartoon, an illustration, paper or ink,
 2D, 3D) or is motion graphics (type, callouts, collage, product motion,
 logo build), whether it is made in code or asked of a film model, and you
 want the bar the owner set. Evidence and rows: the
 animation and motion-graphics sample benchmarks in `docs/benchmarks/`. For
-real-camera film patterns see
-`skills/generation-specialist/frameworks/sample-patterns.md`.
+cuts in real-camera film see
+`skills/generation-specialist/frameworks/cut-cues-and-carry-over.md`.
 
 Fits: an animated piece (cartoon, illustration, paper or ink, 2D, 3D) or
 motion graphics, made in code or asked of a film model, held to the bar the
@@ -72,7 +76,7 @@ Seen in the better of 125 animated samples [S81]:
 - **Sound in the same line as the picture** (engine noise fading to a
   crowd). Of 83 clips with a prompt shown, those that named sound scored 5.6 on
   sound and those that did not, 3.4 [S81].
-- **A studio name in a prompt is a style cue only.** Describe the look in
+- **No studio's or artist's name goes in a prompt** (5ap). Describe the look in
   words (flat vectors, rounded shapes, golden hour) and do not imply a
   studio or artist made or approves the work.
 
@@ -118,7 +122,7 @@ product-motion templates) [S81][S82]:
 3. Time the sound with the picture before the render; leave one beat of
    silence on purpose.
 4. Check the first and last frame of each beat against the design block;
-   check every word; play once with the picture off.
+   check every word; have the listening tool hear the sound alone.
 5. Redo one beat, not the whole piece.
 
 ## Choosing

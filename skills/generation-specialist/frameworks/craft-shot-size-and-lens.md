@@ -70,7 +70,7 @@ Rules of the lines (ids CAM-LN):
 
 ## Prompt patterns per model
 
-Muse Video 2.0 (4 to 30 s, 720p, no start or end frame) [S31]:
+Muse Video 2.0 (4 to 30 s, 720p, no end frame) [S31]:
 
 - One shot per clip. Order: subject, action, setting, size and lens
   look, light, move, end state (see [method](prompt-method.md)).

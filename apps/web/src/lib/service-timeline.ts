@@ -15,8 +15,10 @@ export const OMITTED = {
   // videos are made one by one from approved scripts; a revision only
   // follows a change; the campaign ideas are chosen on the month page
   social: ["video", "revise", "direction"],
-  logo: ["intake", "routes-more", "adjust", "fix", "revise",
-    "kit-gates", "approval"],
+  // the logo brief is sent and confirmed on the thread, and has no line
+  // of its own yet
+  logo: ["intake", "brief", "brief-approval", "routes-more", "adjust",
+    "fix", "revise", "kit-gates", "approval"],
   ads: ["running"],
 };
 
@@ -192,8 +194,9 @@ export function siteView(r: TimelineRecords): Omit<ServiceView, "facts"> {
   const approved = latest((r.approvals ?? []).map((a) => a.at));
   return {
     passed: [...when(filed("website-design"), "design-filed"),
-      ...when(motion, "motion-chosen"),
-      ...when(motion && motion !== "static", "motion-applies"),
+      ...when(["live-3d", "film", "made-3d"].includes(motion ?? ""),
+        "motion-chosen"),
+      ...when(motion === "film" || motion === "made-3d", "motion-applies"),
       ...when(filed("website-motion"), "motion-filed"),
       ...when(asked && approved < asked, "approval-stale")],
     withUs: asked > "" && rebuilt <= asked && approved < asked,

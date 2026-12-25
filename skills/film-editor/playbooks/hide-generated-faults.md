@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 A shot has a fault from the [catalogue](../frameworks/generated-faults.md)
@@ -46,7 +50,7 @@ one. The question is: cut it, hide it, show it on purpose, or return it.
   with the frames.
 - A fault that touches the real product's appearance: return it, always.
 - Do not mend a face or a hand with a clone or a blur; that is the
-  compositor's work and must be asked for, with the frames.
+  composite pass's work and must be asked for, with the frames.
 
 ## Quality gate
 
@@ -57,7 +61,7 @@ hidden is unreported.
 
 Notes in the `rough-cut` rows; a request to the `generation-specialist`
 (through the Director) with frames, when a shot is returned; a request to
-the `compositor` where clean-up is planned.
+the composite pass where clean-up is planned.
 
 ## Failure modes
 
@@ -77,6 +81,6 @@ the `compositor` where clean-up is planned.
   fits a fault on the real product or a face or hand.
 - **A title that belongs** may cover a fault; a title added to cover one
   is a quiet lie and is rejected.
-- **A clone or blur on a face or hand** is the compositor's, asked for
+- **A clone or blur on a face or hand** is composite work, asked for
   with frames; never done in the cut.
 - **Say the cost of a return** (an attempt and a delay) with the frames.

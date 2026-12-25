@@ -1,8 +1,8 @@
 {
  "version": 1,
  "studyHash": [
-  "6ead06e80f241ef022bd6ce56344dfa5",
-  "73e15a1bf51d7b6772b8bcfed56c6801"
+  "fe174168860865a0eaee81e9d687e259",
+  "7ca810fea1922d8d5bb002686b9f7a6f"
  ],
  "date": "2026-12-17",
  "writer": {
@@ -480,9 +480,9 @@
    "id": "layout-container-width",
    "point": "layout",
    "sentence": [
-    "Page content sits in a container between 1100 and 1420 px",
-    "wide on desktop, with generous margins and no text line",
-    "running edge to edge."
+    "Page content sits in a container of 1200 px at most on",
+    "desktop, with a side margin of 32 px or more and no text",
+    "line running edge to edge."
    ],
    "sites": [
     "rivian.com",
@@ -554,9 +554,9 @@
    "id": "nav-short-menu",
    "point": "navigation",
    "sentence": [
-    "The main menu lists no more than seven entries, on desktop",
-    "and on the phone, so a visitor can scan it at a glance and",
-    "find the main action."
+    "A header shows three or four links; a longer menu sits",
+    "behind a menu button, on desktop and on the phone, and the",
+    "main action stays visible."
    ],
    "sites": [
     "rivian.com",
@@ -582,9 +582,9 @@
    "id": "img-own-art",
    "point": "imagery",
    "sentence": [
-    "Pictures are the client's own product, place or people, not",
-    "stock or unedited generated images, and real people are",
-    "shown only with the client's approval."
+    "A real product, place or person is shown from the client's",
+    "own photograph, with approval for people; other scenes may",
+    "be generated and checked, never stock."
    ],
    "sites": [
     "blindbarber.com",
@@ -769,8 +769,9 @@
    "id": "speed-lcp",
    "point": "speed",
    "sentence": [
-    "Largest paint is 1 s or less on desktop and on the phone",
-    "size, measured on an unthrottled test link."
+    "Largest paint is 2.5 s or less on desktop and on the phone",
+    "size, measured on an unthrottled test link; 1 s is the aim",
+    "and missing it alone fails nothing."
    ],
    "sites": [
     "rivian.com",
@@ -785,7 +786,8 @@
    "point": "speed",
    "sentence": [
     "Layout shift stays at 0.1 or less at load and through a",
-    "scroll of the whole page."
+    "scroll of the whole page, and scripts block for 200 ms at",
+    "most."
    ],
    "sites": [
     "visitdubai.com",
@@ -799,8 +801,9 @@
    "id": "speed-page-weight",
    "point": "speed",
    "sentence": [
-    "The first page weighs under 2 MB on the phone size, measured",
-    "on the same unthrottled test link."
+    "The first view, before any scroll, on the phone size is",
+    "optimised as far as it goes; 2 MB is the aim and passing it",
+    "alone fails nothing."
    ],
    "sites": [
     "remedyplace.com",
@@ -1207,9 +1210,9 @@
      "id": "con-speed-two-seconds",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 seconds or less on desktop and on the",
-      "phone size, with layout shift at 0.1 or less, even with a",
-      "hero film or a photograph carousel."
+      "Largest paint is 2.5 s or less on desktop and on the phone",
+      "size, with layout shift at 0.1 or less, even with a hero",
+      "film or a photograph carousel."
      ],
      "sites": [
       "arup.com",
@@ -1321,7 +1324,7 @@
      "id": "cons-speed-phone",
      "point": "speed",
      "sentence": [
-      "Largest paint is 1 s or less on desktop and on the phone",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
       "size, with layout shift at 0.1 or less."
      ],
      "sites": [
@@ -1367,8 +1370,9 @@
      "id": "nav-family-helper",
      "point": "navigation",
      "sentence": [
-      "The top menu lists no more than seven product families, with",
-      "search and a cart control always visible."
+      "The top menu has three or four links, with any further",
+      "product families behind a menu button, with search and a",
+      "cart control always visible."
      ],
      "sites": [
       "arcteryx.com",
@@ -1537,9 +1541,9 @@
      "id": "edu-imagery-real-learners",
      "point": "imagery",
      "sentence": [
-      "Photographs show the institution's own students, staff and",
-      "rooms, shot for the page, and never stock; real people",
-      "appear only with their approval."
+      "Students, staff and rooms shown as the institution's own",
+      "come from its photographs, with approval; a generated scene",
+      "is never presented as theirs; never stock."
      ],
      "sites": [
       "nyuad.nyu.edu",
@@ -1680,9 +1684,9 @@
      "id": "evt-colour-accent-not-text",
      "point": "colour",
      "sentence": [
-      "Text is white on a near-black or deep navy ground at 17:1 or",
-      "better; an accent colour is used for the mark only and never",
-      "for text."
+      "Text is white on a black, near-black or deep navy ground at",
+      "17:1 or better; an accent colour is used for the mark only",
+      "and never for text."
      ],
      "sites": [
       "c2montreal.com",
@@ -1782,8 +1786,8 @@
      "id": "speed-lcp-two",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 seconds or less on desktop and on the",
-      "phone size. Layout shift is 0.02 or less when the banner and",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
+      "size. Layout shift is 0.1 or less when the banner and",
       "product cards load."
      ],
      "sites": [
@@ -1859,9 +1863,9 @@
      "id": "imagery-working-product",
      "point": "imagery",
      "sentence": [
-      "The product is shown on the page as a calculator, card, form",
-      "or interface drawing, real enough to understand without",
-      "reading."
+      "The product is shown on the page as a working calculator or",
+      "form, or a supplied card or screen capture, real enough to",
+      "understand without reading."
      ],
      "sites": [
       "wise.com",
@@ -1901,7 +1905,7 @@
      "id": "speed-lcp-two-finance",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 seconds or less on desktop and the phone",
+      "Largest paint is 2.5 s or less on desktop and the phone",
       "size, and nothing jumps when fonts, rates or prices load."
      ],
      "sites": [
@@ -2098,8 +2102,8 @@
      "id": "fd-speed-hero-weight",
      "point": "speed",
      "sentence": [
-      "Largest paint on the home page is under 2 s on desktop, even",
-      "when films or many pictures are loaded."
+      "Largest paint on the home page is 2.5 s or less on desktop,",
+      "even when films or many pictures are loaded."
      ],
      "sites": [
       "deltacafes.com",
@@ -2119,7 +2123,7 @@
      "sentence": [
       "Set headlines in one display face at 60 px or more and",
       "labels, buttons and data in a mono face, so the brand is",
-      "recognisable with the logo covered."
+      "recognisable with the logo covered; two families in all."
      ],
      "sites": [
       "nothing.tech",
@@ -2161,7 +2165,7 @@
      "id": "hw-nav-bar-and-label",
      "point": "navigation",
      "sentence": [
-      "A consumer page has a fixed bar of at most six items with",
+      "A consumer page has a fixed bar of three or four links with",
       "cart and account icons. A business page may drop the bar",
       "only if it shows a large MENU label."
      ],
@@ -2219,7 +2223,7 @@
      "id": "hw-speed-heavy-media",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 s or less on desktop even when the page",
+      "Largest paint is 2.5 s or less on desktop even when the page",
       "moves 3 to 6 MB."
      ],
      "sites": [
@@ -2350,8 +2354,9 @@
      "id": "health-popup-delayed-closable",
      "point": "interaction",
      "sentence": [
-      "Any strip, pop-up or panel on the page has a visible close",
-      "or decline mark."
+      "No pop-up, chat window or banner over the first screen; any",
+      "strip or panel further down has a visible close or decline",
+      "mark."
      ],
      "sites": [
       "mavenclinic.com",
@@ -2411,8 +2416,8 @@
      "id": "home-zip-first-control",
      "point": "interaction",
      "sentence": [
-      "A ZIP, area or price-check control sits in the first screen,",
-      "so the visitor can start without opening a menu."
+      "An area or price-check control sits in the first screen, so",
+      "the visitor can start without opening a menu."
      ],
      "sites": [
       "orkin.com",
@@ -2451,9 +2456,9 @@
      "id": "home-real-staff-photos",
      "point": "imagery",
      "sentence": [
-      "Pictures show the client's own staff, in uniform and on real",
-      "jobs, with their vehicles where relevant, not stock people",
-      "or unedited generated images."
+      "Staff and vehicles shown as the client's own come from the",
+      "client's photographs; a generated scene may show the work",
+      "but never poses as their people; no stock."
      ],
      "sites": [
       "orkin.com",
@@ -2582,9 +2587,9 @@
      "id": "hotel-language-arabic",
      "point": "interaction",
      "sentence": [
-      "A language selector sits in the header and phone menu, and",
-      "the Arabic page is built and checked right to left before",
-      "launch."
+      "A language selector sits in the header and phone menu when",
+      "the client asked for more than one language, and each page",
+      "in a language the client asked for is checked before launch."
      ],
      "sites": [
       "jumeirah.com",
@@ -2681,7 +2686,7 @@
      "id": "ind-lcp-two",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2.0 s or less on both desktop and the phone",
+      "Largest paint is 2.5 s or less on both desktop and the phone",
       "size, and a hero film never blocks that first paint."
      ],
      "sites": [
@@ -2755,7 +2760,7 @@
      "id": "arch-short-menu",
      "point": "navigation",
      "sentence": [
-      "The top menu is short, with no more than six entries besides",
+      "The top menu is short, with three or four links besides",
       "search."
      ],
      "sites": [
@@ -2781,7 +2786,7 @@
      "id": "arch-lcp-two",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2.0 s or less on desktop and on the phone",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
       "size, and heavy film is allowed only if the first paint does",
       "not wait for it."
      ],
@@ -2884,8 +2889,9 @@
      "id": "law-practice-areas-set",
      "point": "layout",
      "sentence": [
-      "Practice areas appear as a scannable set of six cards or",
-      "fewer, each with a one-line answer and a link to its page."
+      "Practice areas appear as a scannable set of six or fewer,",
+      "each with a one-line answer and a link to its page, set as",
+      "type, not rows of equal cards."
      ],
      "sites": [
       "podhurst.com",
@@ -2910,9 +2916,9 @@
      "id": "law-decline-popup",
      "point": "interaction",
      "sentence": [
-      "Any intake pop-up or video widget has a visible close and a",
-      "plain no-thanks link, and it never covers the headline on",
-      "the phone."
+      "No pop-up, chat window or banner over the first screen; a",
+      "consent box may, if small, even-handed and clear of the",
+      "headline and the main action."
      ],
      "sites": [
       "alhlaw.com"
@@ -3052,8 +3058,9 @@
      "id": "logi-service-cards",
      "point": "layout",
      "sentence": [
-      "Services appear as six photo cards or fewer in one grid,",
-      "each with a one-line description and a link."
+      "Services appear as six or fewer, each a photo with a",
+      "one-line description and a link, sized by weight, never a",
+      "row of equal cards."
      ],
      "sites": [
       "dpworld.com"
@@ -3064,7 +3071,7 @@
      "id": "logi-lcp-both-sizes",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 s or less on desktop and on the phone",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
       "size, with layout shift under 0.1, even when the page holds",
       "heavy photographs or maps."
      ],
@@ -3182,8 +3189,8 @@
      "point": "speed",
      "sentence": [
       "A property film loads after the first picture appears, and",
-      "the first paint stays under 1.5 s with no jump of the first",
-      "picture."
+      "the main content shows within 2.5 s with no jump of the",
+      "first picture."
      ],
      "sites": [
       "bbf.com",
@@ -3202,7 +3209,8 @@
      "sentence": [
       "The first screen shows the real product with believable",
       "sample content, cropped so it still reads on a phone, or a",
-      "drawn mechanism with figures on it."
+      "generated or supplied picture of the mechanism with real",
+      "figures set on it."
      ],
      "sites": [
       "granola.ai",
@@ -3259,9 +3267,8 @@
      "id": "software-face-jobs",
      "point": "type",
      "sentence": [
-      "At most three faces appear, each with one job: display for",
-      "headlines, a plain face for text, and a mono face only for",
-      "labels, commands or quotes."
+      "At most two font families appear; a mono face for labels,",
+      "commands or quotes is one of the two, never a third."
      ],
      "sites": [
       "dust.tt",
@@ -3318,7 +3325,7 @@
      "id": "software-first-screen-no-wait",
      "point": "speed",
      "sentence": [
-      "Largest paint is 1 s or less on desktop, with layout shift",
+      "Largest paint is 2.5 s or less on desktop, with layout shift",
       "at 0.1 or less."
      ],
      "sites": [
@@ -3367,8 +3374,8 @@
      "id": "layout-portrait-destination-cards",
      "point": "layout",
      "sentence": [
-      "Destination or trip cards sit in a rail or grid of equal",
-      "cards, with arrows or a swipe to move along the rail."
+      "Destinations or trips sit in a rail of pictures that differ",
+      "in size, never a row of equal cards, with arrows or a swipe."
      ],
      "sites": [
       "abercrombiekent.com",
@@ -3388,6 +3395,441 @@
       "intrepidtravel.com"
      ],
      "check": "picture"
+    }
+   ]
+  }
+ ],
+ "mends": [
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "main content within 2.5 s, layout shift 0.1 at most,",
+    "blocking 200 ms at most, smooth scroll on an ordinary laptop",
+    "and phone; whatever is heavy is optimised as far as it goes"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/consumer.md:40",
+     "old": [
+      "4 s on"
+     ],
+     "new": [
+      "2.5 s on"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hardware.md:37",
+     "old": [
+      "3.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:52",
+     "old": [
+      "3.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "speed-layout-shift",
+     "old": [
+      "a scroll of the whole page."
+     ],
+     "new": [
+      "a scroll of the whole page, and scripts block for 200 ms at",
+      "most."
+     ]
+    },
+    {
+     "at": "speed-page-weight",
+     "old": [
+      "weighs under 2 MB on the phone size, measured on the same",
+      "unthrottled test link."
+     ],
+     "new": [
+      "on the phone size is optimised as far as it goes; 2 MB is",
+      "the aim and passing it alone fails nothing."
+     ]
+    },
+    {
+     "at": "cons-speed-phone",
+     "old": [
+      "1 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "software-first-screen-no-wait",
+     "old": [
+      "1 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "con-speed-two-seconds",
+     "old": [
+      "2 seconds or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "speed-lcp-two",
+     "old": [
+      "2 seconds or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "speed-lcp-two",
+     "old": [
+      "0.02 or less"
+     ],
+     "new": [
+      "0.1 or less"
+     ]
+    },
+    {
+     "at": "speed-lcp-two-finance",
+     "old": [
+      "2 seconds or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "fd-speed-hero-weight",
+     "old": [
+      "is under 2 s"
+     ],
+     "new": [
+      "is 2.5 s or less"
+     ]
+    },
+    {
+     "at": "hw-speed-heavy-media",
+     "old": [
+      "2 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "ind-lcp-two",
+     "old": [
+      "2.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "arch-lcp-two",
+     "old": [
+      "2.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "logi-lcp-both-sizes",
+     "old": [
+      "2 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "property-film-weight",
+     "old": [
+      "the first paint stays under 1.5 s"
+     ],
+     "new": [
+      "the main content shows within 2.5 s"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "about UAE only. Ignore any other country"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:29",
+     "old": [
+      "a postcode field"
+     ],
+     "new": [
+      "an area search"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:176",
+     "old": [
+      "a postcode field"
+     ],
+     "new": [
+      "an area search"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:21",
+     "old": [
+      "a ZIP, area or service"
+     ],
+     "new": [
+      "an area or service"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:76",
+     "old": [
+      "location or ZIP field"
+     ],
+     "new": [
+      "location or area field"
+     ]
+    },
+    {
+     "at": "home-zip-first-control",
+     "old": [
+      "A ZIP, area or price-check"
+     ],
+     "new": [
+      "An area or price-check"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "two fonts, no captured scroll"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/software.md:34",
+     "old": [
+      "Type: at most three faces, each with one job (display, text,",
+      "mono labels or"
+     ],
+     "new": [
+      "Type: at most two families; mono labels or quotes are one of",
+      "the two"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:35",
+     "old": [
+      "quotes); headline"
+     ],
+     "new": [
+      "(4sh); headline"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:143",
+     "old": [
+      "page under 10 MB."
+     ],
+     "new": [
+      "no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/beauty-salons.md:32",
+     "old": [
+      "page under 10 MB (judgement; the usual \"good\" web vitals",
+      "limits)."
+     ],
+     "new": [
+      "view optimised; no page weight ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:29",
+     "old": [
+      "first page under 10 MB."
+     ],
+     "new": [
+      "no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:29",
+     "old": [
+      "Media budget: first load under 30 MB (44 MB is a fault)."
+     ],
+     "new": [
+      "Media: films load after first view; no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:26",
+     "old": [
+      "under 5 MB."
+     ],
+     "new": [
+      "light; no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:130",
+     "old": [
+      "Page weight under 2 MB with at most 20 pictures."
+     ],
+     "new": [
+      "Light page (theirs under 2 MB); no ceiling of ours (5bb)."
+     ]
+    },
+    {
+     "at": "software-face-jobs",
+     "old": [
+      "At most three faces appear, each with one job: display for",
+      "headlines, a plain face for text, and a mono face only for",
+      "labels, commands or quotes."
+     ],
+     "new": [
+      "At most two font families appear; a mono face for labels,",
+      "commands or quotes is one of the two, never a third."
+     ]
+    },
+    {
+     "at": "hw-type-signature-voice",
+     "old": [
+      "labels, buttons and data in a mono face, so the brand is",
+      "recognisable with the logo covered."
+     ],
+     "new": [
+      "labels, buttons and data in a mono face, so the brand is",
+      "recognisable with the logo covered; two families in all."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "three or four links in a header, no rows of equal cards"
+   ],
+   "changes": [
+    {
+     "at": "law-practice-areas-set",
+     "old": [
+      "a scannable set of six cards or fewer, each with a one-line",
+      "answer and a link to its page."
+     ],
+     "new": [
+      "a scannable set of six or fewer, each with a one-line answer",
+      "and a link to its page, set as type, not rows of equal",
+      "cards."
+     ]
+    },
+    {
+     "at": "logi-service-cards",
+     "old": [
+      "six photo cards or fewer in one grid, each with a one-line",
+      "description and a link."
+     ],
+     "new": [
+      "six or fewer, each a photo with a one-line description and a",
+      "link, sized by weight, never a row of equal cards."
+     ]
+    },
+    {
+     "at": "layout-portrait-destination-cards",
+     "old": [
+      "Destination or trip cards sit in a rail or grid of equal",
+      "cards, with arrows or a swipe to move along the rail."
+     ],
+     "new": [
+      "Destinations or trips sit in a rail of pictures that differ",
+      "in size, never a row of equal cards, with arrows or a swipe."
+     ]
+    },
+    {
+     "at": "hw-nav-bar-and-label",
+     "old": [
+      "a fixed bar of at most six items with cart and account",
+      "icons."
+     ],
+     "new": [
+      "a fixed bar of three or four links with cart and account",
+      "icons."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "three or four links in a header"
+   ],
+   "changes": [
+    {
+     "at": "arch-short-menu",
+     "old": [
+      "with no more than six entries besides search"
+     ],
+     "new": [
+      "with three or four links besides search"
+     ]
+    },
+    {
+     "at": "nav-family-helper",
+     "old": [
+      "The top menu lists no more than seven product families,"
+     ],
+     "new": [
+      "The top menu has three or four links, with any further",
+      "product families behind a menu button,"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "What code may draw"
+   ],
+   "changes": [
+    {
+     "at": "software-product-in-first-screen",
+     "old": [
+      "or a drawn mechanism with figures on it"
+     ],
+     "new": [
+      "or a generated or supplied picture of the mechanism with",
+      "real figures set on it"
+     ]
+    },
+    {
+     "at": "imagery-working-product",
+     "old": [
+      "as a calculator, card, form or interface drawing"
+     ],
+     "new": [
+      "as a working calculator or form, or a supplied card or",
+      "screen capture"
+     ]
     }
    ]
   }

@@ -27,9 +27,10 @@ test('a price nobody released, or not in AED, fails', () => {
   assert.match(plant((p) => { p.prices[0].currency = 'USD'; })[0], /AED/);
 });
 
-test('a compliance claim fails', () => {
-  assert.match(plant((p) => { p.text = 'ISO 27001 certified team'; })[0],
-    /claim/);
+// 5br: a claim word is a note for the rule read of the written piece
+test('a claim word is not a plan refusal', () => {
+  assert.deepEqual(plant((p) => { p.text = 'ISO 27001 certified team'; }),
+    []);
 });
 
 test('an off-site action without approval fails', () => {

@@ -8,11 +8,11 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - view transition cross-fade: line 17
-- shared element morph: line 48
-- curtain wipe: line 79
-- slide push: line 109
-- flip list reorder: line 144
-- grid filter (gsap flip): line 178
+- shared element morph: line 50
+- curtain wipe: line 83
+- slide push: line 115
+- flip list reorder: line 151
+- not used (GSAP): line 186
 
 ## 16. View Transition cross-fade
 
@@ -185,34 +185,5 @@ if(!d||red)return;k.animate([{transform:'translateY('+d+'px)'},
 
 ## 21. Grid filter (GSAP Flip)
 
-- Looks: Tiles that stay slide to new cells, the rest fade out.
-- Fits: Portfolio or menu grids with category filters.
-- Not for: Grids that re-fetch data (animate after data lands).
-- Near alternative: FLIP list reorder (20) in plain JS, with no library.
-  [judgment]
-- Numbers: Duration 300 to 600 ms (default 450); easing out-expo
-  cubic-bezier(.16,1,.3,1). [judgment][S917][S906][S907]
-- Reduced motion: Apply the filter with no motion. [S903][S904]
-- Phone cost: Flip measures once; keep under 40 tiles. [judgment]
-- RTL: Direction-neutral; set the travel sign from the page direction.
-- Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
-  mid-state read, reduced state still, RTL overflow 0 px.
-
-```html
-<div class="gr"><b class="a">1</b><b class="b">2</b>
-<b class="a">3</b><b class="b">4</b></div>
-```
-```css
-.gr{display:grid;grid-template-columns:repeat(2,100px);gap:10px}
-.gr b{display:grid;place-items:center;height:70px;border-radius:12px;
-background:#2a333c}.gr .b{background:#c4572e}.gr .h{display:none}
-```
-```js
-gsap.registerPlugin(Flip);
-window.go=()=>{const q=gsap.utils.toArray('.gr b');
-const s=Flip.getState(q);document.querySelectorAll('.gr .b')
-.forEach(n=>n.classList.add('h'));
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-Flip.from(s,{duration:.45,ease:'expo.out',absolute:true,
-onLeave:e=>gsap.to(e,{opacity:0,duration:.2})})}
-```
+Not used: GSAP is never used on any site. Use the FLIP list reorder (20)
+in plain JavaScript: read rects, filter, then animate the difference.

@@ -23,9 +23,10 @@ handling (colour-ocio-aces.md); a client's own product is shown as it is.
 1. **Get the truth**: dimensions, finish, colour values from the
    brand sheet, label artwork at 300 dpi or vector, a reference
    photo. Done when every material has a named reference.
-2. **Model at real scale** in metres; bevel every edge a little (a
-   0.2 to 0.5 mm bevel catches light); real products have no
-   perfectly sharp edge. [judgment]
+2. **Set the model to real scale** in metres (supplied, scanned or
+   generated, never built from shapes: 5bd); bevel hard edges a little
+   (0.2 to 0.5 mm catches light); real products have no perfectly
+   sharp edge. [judgment]
 3. **Materials**: Principled BSDF; set roughness from the reference,
    not from taste. Glass: transmission with real thickness; a gem or
    thick glass can use dispersion (5.3) [S7].

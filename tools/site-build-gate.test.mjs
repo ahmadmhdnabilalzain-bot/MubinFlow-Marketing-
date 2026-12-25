@@ -1,4 +1,5 @@
 // The site is built only from documents the client has approved.
+import './lib/own-site-fixture.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

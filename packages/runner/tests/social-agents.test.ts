@@ -24,7 +24,7 @@ function agentsOf(answer: (r: SessionRequest) => Promise<void>,
     return { reason: "finished", turns: 1, costMicros: 5_000,
       usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
   } };
-  return runnerSocialAgents({ root: ROOT, session, model: "m",
+  return runnerSocialAgents({ root: ROOT, session,
     limits: LIMITS }, newStats());
 }
 
@@ -161,8 +161,8 @@ const MOTION = { family: "type-in-motion", component: "headline",
   props: { text: { text: "Bread by 3 pm.", lang: "en" }, size: 150 } };
 const REEL = { ...POST, kind: "reel" as const, motion: MOTION };
 
-const FILM = { speaker: { look: "A woman in a plain abaya at a counter",
-  voice: { id: "v-1", language: "en" as const } },
+const FILM = { speaker: { look: "A woman in a plain blouse at a counter",
+  voice: { language: "en" as const } },
 shots: [{ scene: "She greets the camera", seconds: 4,
   line: "Come by at seven." }, { scene: "Loaves on the tray",
   seconds: 3 }] };
@@ -203,9 +203,13 @@ describe("a reel may ask for a generated film instead (soc-film)", () => {
     + "and a film with an unknown voice language are not "
     + "accepted", async () => {
     const odd = { ...FILM, speaker: { ...FILM.speaker, voice: {
-      id: "v", language: "fr" } } };
+      language: "fr" } } };
+    // no fixed voice: it is cast for each film
+    const fixed = { ...FILM, speaker: { ...FILM.speaker, voice: {
+      id: "v", language: "en" } } };
     for (const piece of [{ ...REEL, film: FILM },
       { ...POST, film: FILM },
+      { ...POST, kind: "reel", film: fixed },
       { ...POST, kind: "reel", film: odd }]) {
       const a = agentsOf(async (r) => { await r.dispatch("pieces",
         { pieces: [piece] }); });

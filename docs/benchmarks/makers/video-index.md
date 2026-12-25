@@ -4,6 +4,10 @@ Dated 2026-12-11. One file per maker, read from the maker's own pages.
 Higgsfield's pages are the other side: `../higgsfield/video-*.md`. A
 fact nobody states is marked "not found"; resellers are named as such.
 
+Record only. Our films are made with Muse Video 2 or Happy Wan (not Prime),
+at 720p or 1080p, never 4K.
+The other makers here are records only.
+
 ## Files
 
 - `video-google.md`: Veo 3.1 and Gemini Omni Flash.
@@ -16,8 +20,7 @@ fact nobody states is marked "not found"; resellers are named as such.
 ## What changed against our earlier notes
 
 1. Veo 3.1 is gone from the Gemini API (shut down 22 October 2026). It
-   lives on Google's enterprise platform only. Our Omni route in
-   `google-film.ts` is the right Gemini API route.
+   lives on Google's enterprise platform only.
 2. Happy Wan costs 0.05 to 0.28 USD a second at the maker, by tier and
    resolution, not "from 0.050" at every setting.
 3. Wan 3.0 has no `enable_thinking` on the maker page.

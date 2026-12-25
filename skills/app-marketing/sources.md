@@ -322,7 +322,7 @@
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: campaign limits on iOS, eight AEM events
+- supports: campaign limits on iOS
 
 ## S37
 - title: Uninstall and reinstall measurement

@@ -72,7 +72,7 @@ pack), never invents a result, and never says the piece "performed".
 - Reading the English page's data for the Arabic edition.
 - A launch with no report of visitors' figures and no date to read it.
 
-## Read today (2026-12-14)
+## Read on 2026-12-14
 
 The public field dataset reflects real Chrome users, is the dataset of
 the Web Vitals programme, and does not hold every origin or page:

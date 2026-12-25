@@ -59,7 +59,8 @@ in each font's cmap [S3]).
   September 2026, per two third-party tracking pages [S72][S73].
 - None of the 108 font files measured for this pack (every catalogue
   family and more) contains U+20C3 (cmap checked, 2026-12-13) [S3].
-- Default: write "AED 1,250" or "١٬٢٥٠ د.إ" in text. Use the symbol only
+- Default: write "AED 1,250" in English and "1,250 درهم" in Arabic
+  ([money](../../uae-market/money.md)). Use the symbol only
   as an SVG with an accessible name, or a font that carries it.
   Trap: an unstyled U+20C3 shows as a missing-glyph box on most devices.
 - The Central Bank's rules for the symbol (left of the number, same
@@ -114,7 +115,7 @@ at the same size, not by the nominal size. [judgment]
   and compare, as the 1111 over 8888 test does. A missing feature falls
   back silently.
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 `font-variant-numeric` accepts `tabular-nums`, `lining-nums`,
 `oldstyle-nums`, `slashed-zero`, `ordinal` and fraction values [S16009].
@@ -128,8 +129,9 @@ ragged.
   dates, tables and forms, the default in UAE commerce; Arabic-Indic for
   editorial, poster, heritage or a brand that has chosen them. One set
   per page; never inside one number.
-- Dirham: write "AED 1,250" or "د.إ" in running text; the new sign only
-  as an SVG with an accessible name, until the fonts in use carry it.
+- Dirham: "AED 1,250" in English running text, "1,250 درهم" in Arabic;
+  the new sign only as an SVG with an accessible name, until the fonts in use
+  carry it.
 - Levels: two levels for a card; three for a page; a fourth only for a
   reason the reader can name.
 - Cue pair: size plus weight for headings; colour plus weight for

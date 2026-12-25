@@ -6,7 +6,7 @@
 // without that login, the part says which secret is missing, and the
 // tools that need a host say "not connected" (no dead end, 4ea).
 import {
-  fetchHttp, HOST_PURPOSE, type DeployOptions,
+  fetchHttp, HOST_PURPOSE, withTimeout, type DeployOptions,
 } from "@payroll/marketing-site-deploy";
 import type { MarketingAdapterCapability, MarketingPorts }
   from "@payroll/marketing/marketing";
@@ -33,7 +33,7 @@ export type SiteDeps = { config: HostConfig; parts: PartBook;
 export async function siteOf(d: SiteDeps): Promise<SiteWiring> {
   const c = d.config.site;
   const purposes = { host: HOST_PURPOSE, integration: INTEGRATION_PURPOSE };
-  d.parts.on("site-runtime", "open tools only (Motion, Lenis, Three.js; "
+  d.parts.on("site-runtime", "open tools only (Motion, Three.js; "
     + "no GSAP); it ships inside each built site, nothing runs here");
   if (!c.on) {
     d.parts.off("site-host"); d.parts.off("site-integration");
@@ -61,6 +61,7 @@ export async function siteOf(d: SiteDeps): Promise<SiteWiring> {
   d.parts.on("site-integration", "sealed by the client's secure form, "
     + `purpose ${INTEGRATION_PURPOSE}, opened for one call`);
   return { purposes, deploy: { secrets: d.ports.secrets,
-    adapter: d.adapter, http: d.http ?? fetchHttp,
+    // no call to a client's host is left to hang
+    adapter: d.adapter, http: d.http ?? withTimeout(fetchHttp, 120_000),
     review: { user, pass }, ...(d.sftp ? { sftp: d.sftp } : {}) } };
 }

@@ -29,10 +29,12 @@ so a real screen is taller):
 | iPad Mini         | 768 x 1024     | 2     |
 | iPad Pro 11       | 834 x 1194     | 2     |
 
-Use these as test widths: 320, 360, 390, 430, 768, 834, 1024. The pack's
-design widths are 360 and 1440 ([breakpoints](breakpoints-and-containers.md)).
-The list is a snapshot of one library, not a market share; which phones
-a client's UAE audience holds comes from their own analytics. [judgment]
+Use these as test widths: 320, 360, 390, 430, 768, 834, 1024; the
+release check covers 320, 390, 768, 1024, 1440, 1920 and a phone held
+sideways. The pack's design widths are 360 and 1440
+([breakpoints](breakpoints-and-containers.md)). The list is a snapshot
+of one library, not a market share; which phones a client's UAE audience
+holds comes from their own analytics. [judgment]
 
 Android's own classes, read 2026-12-14 [S17800]: compact below 600 dp
 (99.96 percent of phones in portrait), medium 600 to 839, expanded 840
@@ -78,8 +80,8 @@ Common `srcset` widths: 480, 800, 1200, 1600, 2400. Reserve the box with
 
 ## Choosing
 
-- Test widths: use the nine above for a new site; for a template with one
-  client, 360, 390 and 1440 are enough.
+- Test widths: for a new site or a release, the release set above; a gate
+  may run a subset such as 390 and 1440.
 - Container 1200 against 1440 against 1020: brand site 1200; photographic
   or creative lead 1440; forms and text 1020. Beyond 1440 stop growing.
 - Image set: 3 widths (480, 800, 1200) for a text site; 5 widths for a

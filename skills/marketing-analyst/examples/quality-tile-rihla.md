@@ -23,7 +23,7 @@ data-quality checklist and passed to the script as arguments.
 
 ## The test list, one case per rule
 Each case: trigger, expected result, script. `P` is
-`node skills/marketing-analyst/scripts/pull-checks.mjs`.
+`skills/marketing-analyst/scripts/pull-checks.mjs`.
 1. **Cancellation window.** Trigger: bookings pulled on the day and
    again once the 24-hour free cancellation has passed. Expected:
    dates older than two days unchanged. Script: `P compare --before

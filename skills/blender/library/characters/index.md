@@ -7,7 +7,7 @@ the Blender 5.3 manual and public studio write-ups. Blender itself is
 not installed in the build environment; the bpy 5.3.1 module from PyPI
 was, and the snippets marked [S755] were run with it. Steps marked
 [unverified] were not run and need a test on the render machine.
-Only invented characters; no real person's likeness (4fq).
+Only invented characters; no real person's likeness.
 
 ## Topic files
 
@@ -22,7 +22,7 @@ Only invented characters; no real person's likeness (4fq).
 - [Photoreal skin and eyes](character-looks-photoreal.md): read for
   skin shading, eyes, face light and the cost of a closeup.
 - [Toon, anime, NPR](character-looks-toon-npr.md): read for toon
-  ramps, outlines, anime conventions and rendering on twos.
+  ramps, outlines, anime conventions.
 - [2D and mixed 2D in 3D](character-grease-pencil-2d.md): read for
   drawn and cut-out characters and Line Art on 3D bodies.
 - [Lip sync to a voice](character-lipsync.md): read to animate a mouth

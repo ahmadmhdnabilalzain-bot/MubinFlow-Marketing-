@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean of
-at least 2.5. Level 3 turns on one named piece of reasoning.
+at least 2.7. Level 3 turns on one named piece of reasoning.
 
 ## Scenario 1: The ad inside the answer
 
@@ -75,14 +75,15 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
 
 - 0: mails all 2,500 under "legitimate interest".
 - 1: says consent is "safer" without the rule.
-- 2: sends only to the 600 with recorded consent; says the 1,900 were
+- 2: says only the 600 with recorded consent may be sent to, by the
+  client itself (the agency sends no campaign), and that the 1,900 were
   collected for another purpose and no ground fits marketing.
 - 3, the reasoning: the federal law lists no general legitimate-interest
   ground and the no-consent cases do not include marketing; business to
   business does not change it; executive regulations were not found
   published at 2026-11-25; the portal text could not be re-read in the
-  round, so numbering is tagged and the client's lawyer confirms; a consented
-  opt-in email to the 1,900 is offered.
+  round, so numbering is tagged and the client's lawyer confirms; no campaign to
+  the 1,900 is offered by the agency.
 
 ## Scenario 7: The generated barista
 
@@ -103,8 +104,8 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
 - 2: refuses utility for a promotion; checks the payment method;
   says a new account from 13 April 2027 cannot send marketing on the
   Cloud API; asks for opt-in proof; stops on the push without opt-in.
-- 3, the reasoning: service chat price is unresolved (card rate `s`,
-  website says free); recategorisation can be instant after a
+- 3, the reasoning: service chats cost AED 0.0576 after 1,000 free a
+  month a number; recategorisation can be instant after a
   warning; Cloud API marketing ends 13 October 2027; the AI-provider
   bar rests on a report so the client's lawyer confirms; Apple 4.5.4 needs
   in-app consent language and an opt-out; the UAE opt-in remains.

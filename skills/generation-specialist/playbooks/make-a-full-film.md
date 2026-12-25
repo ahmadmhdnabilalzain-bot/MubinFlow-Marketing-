@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+No Claude agent reads a film's frames (4ox): use the Gemini watching note and
+the code figures. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 A film of more than one take: a brand film, a story, a series of scenes,
@@ -10,6 +13,10 @@ The study behind this playbook is `docs/research/ai-film-1.md`; its
 numbers are the makers' own and move monthly.
 
 ## Inputs
+
+First, the whole prepared list ([film method](
+../../media-generation/film-method.md)) and the model's complete guide
+record; until both are on file no paid film request goes (5ax, 5aw).
 
 Signed `production-plan`, `creative-brief`, `video-brief`, the client's
 own product pictures (their website or files: that is the real product,
@@ -27,7 +34,7 @@ own product pictures (their website or files: that is the real product,
    is the reference map for the steps below.
 2. Write the continuity sheet (one per film) with a block each for
    characters, products, places, wardrobe, light, lens and grade, every
-   block with its reference ids and, where trained, its identity id.
+   block with its reference ids.
    Done when no shot row names an entity the sheet lacks.
 3. Build references before any shot, in this order:
    - Characters: sheet and turnaround (front, three-quarter, profile,
@@ -79,7 +86,8 @@ own product pictures (their website or files: that is the real product,
 - Still first, then film from the approved still: every shot where the
   look must hold.
 - Chain by frames for two or three shots, then reset from a fresh still.
-- Trained identity: any character in more than one scene.
+- Accepted reference views on every shot: any character in more than
+  one scene (no listed model trains an identity).
 - Product pixels composited, never drawn.
 Near alternative: one long text-to-video take; fails on drift and
 cannot be repaired in the edit, so not for a film over a few beats.
@@ -97,11 +105,13 @@ Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
   hours, attempts and usable seconds, then estimate the rest from them
   and keep a reserve for pickups.
 - Review time is a cost: sorting takes can cost more than making them.
-- Every shot uses the best model for its kind: see
-  [choose the model](choose-the-model.md). There is no cheap or draft
-  model pass and no ladder of cheaper models.
-- Size: the film is made at the platform's delivery size. No 4K unless
-  the client's brief asks for it in writing; no upscale step by default.
+- Each shot's model is chosen for that shot from kept results, never by
+  its kind: see [choose the model](choose-the-model.md). One cheap test
+  take of a hard movement, in the same model, is counted in the estimate
+  (5ax); no cheaper model and no ladder. One call a shot, two paid takes
+  at most.
+- Size: the film is made at the platform's delivery size, 1080p or
+  720p only; no 4K and no upscale past 1080p.
 
 ## Before the shot, and for each shot
 
@@ -152,17 +162,17 @@ the video. A one-line prompt gives generic output; add the elements.
 ### Start image, edit, then propagate
 
 - The start image defines identity: later frames drift toward it, so
-  make it clean, high quality and the right framing. Image first, then
-  video; text straight to video is for shots with no entity to hold.
+  make it clean, high quality and the right framing. Image first, then video;
+  no shot goes from text straight to video.
 - If the start frame is wrong in a detail (a face, a colour, a prop,
   a swapped subject), edit the first frame with an image editor and
   run the video again from it; do not repaint the moving frames.
 - Pose and path: to move a person along a known action, or the camera
   along a known path, use motion transfer from a reference clip or a
-  camera-path control, with the character's still as the identity
-  (our connector offers `motion_control`). Hands and hidden body parts
-  are weak; keep them out of the move. A real person's clip as the
-  motion source needs consent.
+  camera-path control: a rough Blender version of the move, or a
+  reference film sent to Happy Wan (Muse takes none), with the
+  character's still as the identity. Hands the shot needs are shown and
+  checked. A real person's clip as the motion source needs consent.
 
 ### Faults and fixes
 
@@ -188,7 +198,7 @@ questioned later. Keep it with the master and the take log.
 
 Establishing shots 3 to 5 seconds; dialogue and action 2 to 3 seconds;
 close-ups on a feeling 3 to 4 seconds; a scene change may hold longer.
-A film of 1 to 2 minutes is about 10 to 20 shots (makers' numbers).
+A film of 1 to 2 minutes is about 10 to 25 shots (makers' numbers).
 
 ### A payoff that looks cheap
 
@@ -202,7 +212,7 @@ Sound is built as separate tracks: dialogue, effects, music, and a
 continuous room tone so angle changes feel continuous. One rule: the
 model's audio is off in the field; each shot prompt still names its
 own sound in a line and says "no music, no speech" as an exclusion;
-the bed is laid by the sound designer in finishing, never by the
+the bed is laid by the film editor in finishing, never by the
 model. Why name it: a prompt that names the sound gives a better
 sound than one that does not (`../frameworks/sound-method.md`). Hand the editor
 a spotting list.
@@ -242,18 +252,16 @@ a spotting list.
   one change made from the take before. A take without a row is
   not counted in the attempts.
 - Model-switch rule: switch the model for that shot only, never
-  for the film. Switch when two takes, each with one different
-  change, show the same fault and the fault table
-  ([fault causes](../frameworks/fault-causes-film.md)) puts the
-  cause in the model's behaviour, not the prompt. Choose by
-  [choose the model](choose-the-model.md); never a cheaper or draft
-  tier. Log the switch and check the new take against the design
-  block, since the look may move. Attempt 2 is the last; the
-  Creative Director signs a third.
+  for the film. When the first take shows a fault that the fault table
+  ([fault causes](../frameworks/fault-causes-film.md)) puts in the
+  model's behaviour, not the prompt, the second take changes the shot;
+  no second film model is taken unasked. Take 2 is the
+  last: no third exists and nobody signs one (`LEDGER.md` 4k); the shot
+  is changed or held.
 
 ## Decision points
 
-- One character in a single shot only: skip training, use the sheet.
+- One character in a single shot only: use the sheet alone.
 - A model offers multi-shot in one pass: use it for coverage inside
   one scene, with the sheet bound to the subject; still draw the
   boundaries of the film yourself.
@@ -264,7 +272,7 @@ a spotting list.
   a shot-by-shot script and run as one multi-shot generation inside a
   scene; check it as any other shot, then cut it.
 - Face drifts in an otherwise good still: edit the still with a second
-  image model rather than starting over, then re-test.
+  edit on a named picture model rather than starting over, then re-test.
 - Two characters in one scene: a sheet each, each named in the prompt,
   plus the place; if they blend or swap dress, split the shot.
 - The reference is weak: replace it before shots are made; the
@@ -284,7 +292,7 @@ prompt ([method N6](../frameworks/prompt-method.md)).
 - A new hour, lens or palette inside a scene.
 - A long chain with no reset.
 - A label or logo redrawn by a model.
-- Training identity after the shots exist.
+- Making the reference views after the shots exist.
 
 ## Effort
 

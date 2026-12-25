@@ -228,17 +228,26 @@ describe("the consent gate", () => {
       unsubscribeInPiece: false, withdrawnRemoved: undefined });
     expect(rules(r)).toEqual(["withdrawn-not-removed", "no-unsubscribe"]);
   });
-  it("holds an SMS outside 07:00 to 21:00 Gulf time", () => {
-    const sms = { ...ok, channel: "sms" };
-    expect(outcome(marketingPreflightConsent({ ...sms,
-      sendTime: "21:00" }))).toBe("hold");
-    expect(outcome(marketingPreflightConsent({ ...sms,
-      sendTime: "06:59" }))).toBe("hold");
-    expect(outcome(marketingPreflightConsent({ ...sms,
-      sendTime: "07:00" }))).toBe("pass");
-    expect(rules(marketingPreflightConsent(sms))).toContain(
-      "send-time-missing");
+  it("holds an SMS or WhatsApp send outside 09:00 to 18:00", () => {
+    for (const channel of ["sms", "whatsapp"]) {
+      const at = (sendTime: string) => outcome(
+        marketingPreflightConsent({ ...ok, channel, sendTime,
+          record: { ...record, channel } }));
+      expect([at("08:59"), at("09:00"), at("17:59"), at("18:00")])
+        .toEqual(["hold", "pass", "pass", "hold"]);
+    }
+    expect(rules(marketingPreflightConsent({ ...ok, channel: "sms",
+      record: { ...record, channel: "sms" } })))
+      .toContain("send-time-missing");
   });
+  it("widens to 07:00 to 21:00, never beyond, confirmed in writing",
+    () => {
+      const at = (sendTime: string) => outcome(marketingPreflightConsent({
+        ...ok, channel: "sms", record: { ...record, channel: "sms" },
+        sendTime, widerWindowConfirmed: true }));
+      expect([at("06:59"), at("07:00"), at("20:59"), at("21:00")])
+        .toEqual(["hold", "pass", "pass", "hold"]);
+    });
   it("holds customers and event contacts until the record is on file", () => {
     expect(outcome(marketingPreflightConsent({ ...ok,
       basis: "existing-customer" }))).toBe("hold");

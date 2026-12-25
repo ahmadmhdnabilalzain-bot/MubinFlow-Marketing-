@@ -52,7 +52,7 @@ caps line 1 at 2 [judgment]; the method is the creative
 director's "distinctive assets" test.
 
 Slop checks that fired go under line 2 or 6 with what each saw;
-overflow or clipped text at any of the eight widths goes under line 10.
+overflow or clipped text at any width of the list goes under line 10.
 
 ## Totals
 

@@ -75,6 +75,8 @@ multilingual medium here: language is the first targeting choice.
 
 ## How a senior buys radio
 
+Advice only (4vi): the client buys radio; we draft and advise.
+
 1. Choose stations by language and daypart.
 2. Ask for the station's rate card by daypart and the audience source
    with date [S18].

@@ -10,9 +10,9 @@ revenue.
 
 ## 1. The project budget
 
-Lines [judgment]: (a) fees: days times rate by role; (b) pass-through:
-media, permits and fees, production, print, creators, suppliers; (c)
-contingency; (d) tools. Planned (the baseline) is locked at plan
+Lines [judgment]: (a) fees: days times rate by role; (b) paid by the
+client: media (on the client's card), permits, fees and printing;
+suppliers; (c) contingency; (d) tools. Planned (the baseline) is locked at plan
 sign-off; a change is a re-baseline through
 [change control](../playbooks/change-control.md), never an edit.
 
@@ -27,8 +27,8 @@ against it [S24]. Time-phase every line by week, so a slip moves cost.
    ([supplier booking](../playbooks/supplier-booking.md)).
    Done when every purchase order and every timesheet entry is
    attached to a deliverable.
-   An overseas supplier invoice not yet received is still cost; its
-   VAT: [reverse charge](../../compliance/vat-filing-and-reverse-charge.md).
+   An overseas supplier invoice not yet received is still cost. The
+   agency is not VAT registered: the billed amount is the cost.
 2. Committed cost: orders placed and not invoiced. Report it, since it
    is spent in effect.
 3. Earned value (optional, for large projects): planned value is
@@ -66,11 +66,9 @@ pack's 2 per cent tolerance; name it, do not re-derive it.
 
 - Time recorded daily per task in the `task-log`; the unit is the
   half day [judgment]. Unrecorded time is invisible cost.
-- Billing milestones are written in the proposal. You keep a billing
-  schedule: milestone, trigger (acceptance recorded), amount, invoice
-  date, payment term, owner. When acceptance is recorded, tell the
-  Account Manager the milestone has triggered; the invoice is a
-  person's.
+- Orders are paid in full up front, once intake is complete and before
+  any concept, through the payment provider. There are no billing
+  milestones, deposits or later invoices to chase.
 - A UAE tax invoice shows the supplier's tax registration number and
   must be accurate; the Federal Tax Authority runs a TRN verification
   service [S28].
@@ -84,10 +82,6 @@ pack's 2 per cent tolerance; name it, do not re-derive it.
   sent or stored in the system" with the finance owner as owner. A
   late or missed e-invoice is a cost risk to the agency, never to the
   client's budget line.
-- Payment terms: chase with the Account Manager at due date plus 3
-  working days [judgment]; escalate to the Operations Manager at 14
-  days late; pausing work for non-payment is the Managing Director's
-  decision.
 
 ## 6. Revenue recognition: what you hand over
 
@@ -99,9 +93,9 @@ point in time or over time, using a measure of progress for
 over-time obligations [S25]. For an agency, a package is usually
 over time; a one-off build or a report
 may be at a point in time. The accountant decides which. You provide:
-the deliverables list with acceptance dates, percentage complete by
-deliverable on a stated method (days spent over days forecast, or
-milestones accepted), and any variable element (a bonus on results).
+the deliverables list with acceptance dates, and percentage complete
+by deliverable on a stated method (days spent over days forecast, or
+milestones accepted).
 Say clearly: the method is the accountant's; this is a fact pack.
 Show the progress figure with its method and tie it to the choice:
 15 of 40 forecast days is 37.5 per cent on a days method; the
@@ -187,17 +181,16 @@ line (here the AED 46,000 arch).
   work done.
 - Forecast equals budget until the end, then a surprise: weekly ETC.
 - Pass-through hidden in fees; contingency used silently.
-- Billing late because acceptance was never recorded.
+- Revenue recognised late because acceptance was never recorded.
 
 ## Worked example (Sahaab Skin Clinic)
 
 Launch project: fee budget 38 days, contingency 15 per cent, pass-
-through: health ad licence fee (client's), photographer day (supplier),
+through: health ad licence fee (client's), print (supplier),
 media AED 25,000 for the month. Week 3: actual 15 days against 14
 planned; ETC 25 days remaining; forecast 40 against baseline 38 (5.3
 per cent: amber). Cause: Dr Reem's claim review took 4 days instead of
 3. Action: owner Account Manager; trade-off options in change control;
-the extra day is client-caused, so a change request, not absorbed.
+the extra day is client-caused, so the date moves; no price change.
 Media: day 10 of 28; 36 per cent spent against 36 per cent elapsed:
-paced. Billing: milestone 2 triggers when acceptance of the Arabic
-landing page is recorded.
+paced. Billing: nothing to trigger; the order was paid in full up front.

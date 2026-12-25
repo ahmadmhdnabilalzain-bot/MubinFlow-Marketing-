@@ -52,7 +52,7 @@ counsel decides (the client's own approval).
 - AI-generated or altered media: label per `ai-generated-content.md`
   in the compliance pack; draw it as a small fixed tag; do not strip
   Content Credentials (`licensing.md`).
-- Footnotes: not under 12 px at 1080 wide in a static; for a price or
+- Footnotes: not under 24 px at 1080 wide in a static; for a price or
   claim, the condition sits within one line of the claim, not in a
   distant footer.
 - Licence, permit and approval numbers: a fixed place in the layout
@@ -100,8 +100,8 @@ counsel decides (the client's own approval).
   the app gives the agent none; the web-developer pack installs one. The
   agent supplies the visual specification and the Arabic copy; the
   copywriter and the Arabic editor review the words.
-- Figma or Canva for the drawing: a person builds from the spec; the
-  agent writes the table.
+- Figma or Canva for the drawing: the agent writes the table; the
+  client or its developer builds from it.
 
 ## Worked example (Sahaab Skin Clinic)
 

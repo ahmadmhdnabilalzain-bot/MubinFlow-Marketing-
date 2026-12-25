@@ -5,22 +5,20 @@ import { Refusal } from "../../../../components/refusal";
 import { Button } from "../../../../components/app";
 import { jobOf } from "../../../../server/data/mine-job";
 import { motionCard } from "../../../../server/data/mine-motion";
+import { scriptCard } from "../../../../server/data/mine-film";
+import { JobFilmScript }
+  from "../../../../components/client/job-film-script";
+import { approveScriptAction, changeScriptAction } from "./actions";
 import { requireClientPerson } from "../../../../server/seat";
 import { paymentsOn } from "../../../../server/flags";
 import { typedOf } from "../../../../server/job-typed";
+import { desk, placed } from "../../../../server/chat-desk-host";
 import { JobProgress } from "../../../../components/client/job-progress";
 import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
 import { JobHosting } from "../../../../components/client/job-hosting";
 import { JobApproval, JobChanges, JobMotion, JobPay } from
   "../../../../components/client/job-cards";
-import { HostAccess } from "../../../../components/client/host-access";
-import { HostBackup } from "../../../../components/client/host-backup";
-import { backupCard } from "../../../../server/data/mine-backup";
-import { DomainSteps } from
-  "../../../../components/client/domain-steps";
-import { launchOf, launchOn } from
-  "../../../../server/data/mine-launch";
 import { JobScene } from "../../../../components/client/job-scene";
 import { sceneCard } from "../../../../server/data/mine-scene";
 import { pageTitle } from "../../../../lib/page-title";
@@ -54,17 +52,15 @@ export default async function JobPage({ params, searchParams }: {
   const typed = q.e || q.la ? await typedOf(seat.signer.userId, job) : {};
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
+  const script = await scriptCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
-  const backup = await backupCard(seat, seat.client, job);
-  // closed for no reply: nothing of it goes live, so nothing is asked
+  const sceneTurns = scene.ok
+    ? await placed(seat.client, `scene:${job}`, scene.value.turns) : [];
+  // read only where the chat shows
+  const sceneLive = scene.ok && scene.value.open
+    ? await (await desk()).view(seat.client, `scene:${job}`) : undefined;
+  // closed for no reply: nothing of it is handed over, nothing is asked
   const shut = v.ended === "closed";
-  const canLaunch = !shut && launchOn() && v.hosting !== null
-    && v.hosting !== undefined && v.hosting.host !== "none-yet"
-    && Boolean(v.hosting.domain);
-  const launch = canLaunch ? await launchOf(seat, seat.client, job) : null;
-  const onCloudflare = canLaunch && v.hosting?.host === "cloudflare"
-    && (!launch?.ok || (launch.value.hostType ?? "cloudflare")
-      === "cloudflare");
   return <div className="app-rise grid gap-5">
     <Button asChild variant="quiet" size="sm" className="-ms-3 w-fit">
       <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
@@ -82,24 +78,17 @@ export default async function JobPage({ params, searchParams }: {
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />
       : null}
     {motion.ok ? <JobMotion job={job} card={motion.value} /> : null}
+    {script.ok && script.value ? <JobFilmScript job={job} lang={lang}
+      card={script.value} approve={approveScriptAction}
+      edit={changeScriptAction} /> : null}
     <JobQuality checks={v.quality} />
     {pay ? <JobPay {...p} /> : null}
     <JobChanges {...p} typed={typed} />
-    {scene.ok ? <JobScene job={job} card={scene.value} lang={lang}
+    {scene.ok ? <JobScene job={job} card={{ ...scene.value,
+      turns: sceneTurns }} lang={lang}
+      live={sceneLive}
       typed={typed} /> : null}
-    {backup.ok && backup.value ? <HostBackup card={backup.value} job={job}
-      outcome={q.hb} /> : null}
     <JobApproval {...p} />
-    {shut ? null : <JobHosting v={v} job={job} launched={onCloudflare}
-      typed={typed} />}
-    {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
-      owner={seat.signer.role === "client-owner"} outcome={q.la}
-      rights={q.rights} typed={typed} picked={q.on} kept={
-        launch.value.hostType} named={v.hosting?.host ?? ""}
-      liveAt={!onCloudflare && launch.value.domain?.state === "live"
-        ? launch.value.domain.host : undefined} />
-    {onCloudflare ? <DomainSteps view={launch.value}
-      approved={v.approval !== null}
-      registrar={v.hosting?.registrar ?? ""} /> : null}</> : null}
+    {shut ? null : <JobHosting v={v} job={job} typed={typed} />}
   </div>;
 }

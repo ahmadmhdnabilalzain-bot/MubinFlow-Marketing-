@@ -121,7 +121,7 @@ to left: vercel.com 295 rules, notion.com 726, stripe.com 144.
 
 tabby.ai (Arabic) sets `lang="ar" dir="rtl"`, uses IBM Plex Sans Arabic
 beside its Latin face, and 20 px as its most common Arabic size where
-Latin is 14 to 16. That backs the repo rule (design-foundations) of
-setting Arabic about 10 percent larger with leading near 1.8, in its
-own face, and not mirroring the Latin layout letter for letter:
+Latin is 14 to 16. That backs setting Arabic larger than Latin with
+open leading (near 1.8 in `app-design.md`), in its own face, and not
+mirroring the Latin layout letter for letter:
 numerals, codes and Latin names stay left to right inside an isolate.

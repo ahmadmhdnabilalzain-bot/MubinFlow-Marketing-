@@ -2,7 +2,7 @@
 
 Trigger: a new client of a service other than social media, whose
 research dossier and chosen assessments are signed off. A social-media
-client has no win plan: the strategy, made before the quote, covers it.
+client has no win plan: the strategy, made after payment, covers it.
 Output: the [win plan](../templates/win-plan.md),
 an internal paper that the Account Manager turns into the agency's
 recommendation. It is never shown to a client, and no leader is named
@@ -40,8 +40,8 @@ library's note on whether the choice widened.
    never entered, a tone that does not suit the client, anything a
    rule forbids. Done when each has a reason a reader can check.
 6. Submit for review by the Creative Director, the Social Media
-   Manager, the Performance Lead and the Trend Analyst. The Managing
-   Director signs. Done when all four reviews are in.
+   Manager and the Performance Lead. The Managing Director signs. Done
+   when all three reviews are in.
 
 ## Never
 

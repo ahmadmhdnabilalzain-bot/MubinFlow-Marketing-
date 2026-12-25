@@ -16,12 +16,12 @@ describe("shadcn-compatible registry", () => {
   });
   it("keeps contents out of the index and in the item file", () => {
     const idx = marketingRegistryIndex(cat, "https://x.test");
-    const orb = idx.items.find((i) => i.name === "effect-orb")!;
-    expect(orb.files.every((f) => f.content === undefined)).toBe(true);
-    const full = marketingRegistryFind(cat, "effect-orb")!;
-    const html = full.files.find((f) => f.path === "effects/orb.html")!;
-    expect(html.content).toContain("mf-fx-orb");
-    expect(html.target).toBe("public/marketing/orb.html");
+    const beams = idx.items.find((i) => i.name === "effect-beams")!;
+    expect(beams.files.every((f) => f.content === undefined)).toBe(true);
+    const full = marketingRegistryFind(cat, "effect-beams")!;
+    const html = full.files.find((f) => f.path === "effects/beams.html")!;
+    expect(html.content).toContain("mf-fx-beams");
+    expect(html.target).toBe("public/marketing/beams.html");
   });
   it("installs a text entry as a markdown note", () => {
     const f = marketingRegistryFind(cat, "design-design-md-guide")!;
@@ -30,10 +30,10 @@ describe("shadcn-compatible registry", () => {
     expect(f.files[0]!.content!.length).toBeGreaterThan(200);
   });
   it("tells how to use each item and what it depends on", () => {
-    const orb = marketingRegistryFind(cat, "effect-orb")!;
-    expect(orb.dependencies).toEqual([]);
-    expect(orb.docs).toContain("width and a height");
-    expect(orb.meta).toMatchObject({ kind: "effect", weight: "rich",
+    const beams = marketingRegistryFind(cat, "effect-beams")!;
+    expect(beams.dependencies).toEqual([]);
+    expect(beams.docs).toContain("width and a height");
+    expect(beams.meta).toMatchObject({ kind: "effect", weight: "standard",
       needsPictures: false });
     const g = marketingRegistryFind(cat, "effect-gallery")!;
     expect(g.docs).toContain("picture atlas");
@@ -48,6 +48,6 @@ describe("shadcn-compatible registry", () => {
   });
   it("returns null for a name that is not an item", () => {
     expect(marketingRegistryFind(cat, "effect-nope")).toBeNull();
-    expect(marketingRegistryName("effect/orb")).toBe("effect-orb");
+    expect(marketingRegistryName("effect/beams")).toBe("effect-beams");
   });
 });

@@ -5,6 +5,7 @@ import {
 } from "../../src/marketing/arabic";
 import { marketingRegulatedFromLicence } from "../../src/marketing/regulated";
 import { guard as timed } from "../../../contract/tests/support/speed";
+import { largestCompare } from "./support-largest-compare";
 
 const LETTERS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
 const FILLER = Array.from({ length: 100 }, (_, i) => {
@@ -182,18 +183,15 @@ describe("time", () => {
       () => marketingArabicNormalise(mixed(30_000)), 4.2);
   });
   it("compares the largest text it allows", () => {
+    // The work is counted in arabic-compare-work. Here only a loose clock
+    // check, for work the count cannot see (inside a native call): 4 times
+    // the words is at most 16 times the table, and half as much again.
     const run = (n: number) => {
-      const words = Array.from({ length: n }, (_, i) =>
-        "كلمة" + LETTERS[i % 28] + LETTERS[Math.floor(i / 28) % 28])
-        .join(" ");
-      const terms = Array.from({ length: n / 4 }, (_, i) => `مصطلح${i}`
-        .replace(/\d/g, (d) => LETTERS[Number(d)]!));
-      const never = Array.from({ length: n }, (_, i) => `ممنوع${i}`
-        .replace(/\d/g, (d) => LETTERS[Number(d)]!));
-      return () => cmp(words, words, { protectedTerms: terms,
-        neverDiffer: never });
+      const input = largestCompare(n);
+      return () => cmp(input.script, input.transcript, input);
     };
-    guard(run(500), run(2000), 9.7);
+    const m = timed(run(500), run(2000), 16);
+    expect(m.ratio).toBeLessThan(m.limit);
     // Both texts are over the largest word count (2000) but under the
     // largest size in characters (200 000), so the refusal is reached
     // after the words are split: work that grows with the text, which a

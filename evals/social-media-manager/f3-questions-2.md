@@ -4,7 +4,7 @@ Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).
 
 ### F3-Q22 (selection)
-A community manager must reply as the Page on Facebook. Business tools only,
+A social media manager must reply as the Page on Facebook. Business tools only,
 partial with Facebook, or full control, and why not the others?
 
 Expected: Partial access (business tools and Facebook): replying as the Page
@@ -59,8 +59,8 @@ File: library/f3/humour-and-memes.md
 What cut rhythm keeps a muted viewer reading, and what reading speed is used for
 on-screen text?
 
-Expected: A new image or text card every 1.5 to 3 seconds; about 3 words a
-second.
+Expected: A new image or text card every 1.5 to 3 seconds; about 2.5 words a
+second in English, 2 in Arabic.
 
 File: library/f3/pacing-models.md
 

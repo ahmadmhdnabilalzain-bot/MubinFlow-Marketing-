@@ -31,7 +31,9 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
 - The agent produces: concept, script, shot list, storyboard, call
   sheet, creator brief, edit list, captions, on-screen text,
   generated footage and voice, renders, thumbnails, sign-off checks.
-- A person on the shoot must: film, direct talent, collect consent
+- We sell no shoot: footage comes from the client or is generated. Where
+  the client shoots, the person on their side must: film, direct talent,
+  collect consent
   forms, hold permits, fly drones and give consent for AI likeness.
   The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
@@ -46,7 +48,8 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
 3. Plan sound before picture: bad audio loses viewers faster than
    soft focus (phone-shooting.md).
 4. Burn in or attach captions for every video, in the language
-   spoken, and check Arabic shaping by eye (captions.md).
+   spoken, and check Arabic shaping with the automated
+   Arabic checks (captions.md).
 5. Use only music cleared for the account type and the use, paid
    included; if unsure, use no music (music-and-sound.md).
 6. Disclose AI use where a platform or the law needs it, and never
@@ -87,7 +90,7 @@ public, paid or sent to people waits for the client's release.
 - Prepared for the client's release: finished edits, posts outside any
   calendar, creator messages, paid versions, live streams, anything on
   a regulated-sector account.
-- Never: clone a real person's face or voice without written consent,
+- Never: clone a real person's face or voice, consent or not,
   use unlicensed music, film or fly without the permit, state that a
   video is compliant or cleared, answer a complaint or a medical,
   legal or financial question in a live chat.
@@ -113,7 +116,7 @@ public, paid or sent to people waits for the client's release.
   English captions or subtitle files.
 - [Music and sound](music-and-sound.md): read when choosing music,
   voice-over or sound effects. When a new voice-over replaces one and
-  the film must re-time, the sound-designer pack's voice-led timing
+  the film must re-time, the sound-design pack's voice-led timing
   framework holds the rules.
 - [AI video, voice and avatars](ai-video.md): read when generating or
   cloning video, voice or presenters.

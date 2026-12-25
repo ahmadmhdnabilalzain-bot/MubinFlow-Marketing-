@@ -66,23 +66,22 @@ each fault the cut hides or shows, with its frames.
   `draft: true` where the draft engine made it.
 
 ## Open issues
-One list item per fault that stays or need not connected: the shot, what
-is open and who it went to; or "Not applicable:" and why.
+One list item per fault that stays, or need that is not connected: the
+shot, what is open and who it went to; or "Not applicable:" and why.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
 Open issues, each one row: a fault that stays, a need that is not
-connected, a pass that waits, a decision still open. Owner is an agent
-id, `client` or a named person with their role; due is YYYY-MM-DD or a
-dash.
+connected, a pass that waits, a decision still open, and your own grade,
+sound and composite passes. Owner is an agent id, `client` or a named
+person with their role; due is YYYY-MM-DD or a dash.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-One row per consumer: `colourist`, `sound-designer`, `compositor`,
-`quality-reviewer`; give the timeline and the lock list; no condition
-inside a row; by is YYYY-MM-DD or a dash.
+One row per consumer (`quality-reviewer`); give the timeline and the
+lock list; no condition inside a row; by is YYYY-MM-DD or a dash.
 ```
 
 ## Choosing the depth of a rough cut

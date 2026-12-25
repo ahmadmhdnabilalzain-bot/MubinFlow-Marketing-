@@ -37,8 +37,9 @@ File: playbooks/tiktok-campaign-build.md
 Why did a Target Cost per Result ad group under-spend, and what are the two
 fixes?
 
-Expected: The CPA bid is too low for the auction. Raise the bid by at least
-20%, or move to Maximum Results, which needs no bid.
+Expected: The CPA bid is too low for the auction. Raise the bid by at most
+15% once a learning period (house rule), or move to Maximum Results, which
+needs no bid.
 
 File: playbooks/tiktok-campaign-build.md
 
@@ -114,7 +115,7 @@ pack say?
 
 Expected: Lead ads need a privacy policy and must not collect sensitive or ID
 data without TikTok's written consent. Ask name and phone only; a named client
-person replies inside 5 minutes (the agency never answers DMs, 4gj).
+person calls the lead inside 5 minutes.
 
 File: playbooks/tiktok-campaign-build.md
 

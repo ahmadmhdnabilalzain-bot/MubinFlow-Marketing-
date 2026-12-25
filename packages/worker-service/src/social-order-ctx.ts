@@ -98,6 +98,7 @@ export const previewOf = (c: Ctx, p: PieceState) =>
 
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 export async function show(c: Ctx, p: PieceState, line?: Line) {
+  if (p.standIn) return;
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
   delete p.told;
   delete p.from;

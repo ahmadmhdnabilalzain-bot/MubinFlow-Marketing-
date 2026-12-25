@@ -1,5 +1,9 @@
 # Creator-style handheld, selfie and POV footage
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used.
+
 Verdict: **Route with a limit**
 
 Gap code: G11 (`capability-gaps-2.md`). No media was generated for this note:
@@ -20,7 +24,7 @@ characters, never a named real person (LEDGER 4cq).
 camera, natural window light, no stabilisation", one action per 8 s.
 3. Make 3 attempts at 480p draft, finalise the best at 720p; deflicker with
 the catalogue tool `video_deflicker` if the grain pulses.
-4. Add phone grain and a light shake in the compositor, not in the prompt, so
+4. Add phone grain and a light shake in the film editor, not in the prompt, so
 every clip matches.
 - Limit, said plainly: hands holding a phone, and the phone screen itself, are
   the weak point. Keep the phone out of shot (the camera is the phone), show

@@ -282,7 +282,12 @@ const ORDER = "o1", PLAN = "/ads-preview/o1/o1-plan1";
 const AR_WORDS = ["خطة إعلاناتكم", "الموافقة على هذا الإعلان",
   "اطلبوا تعديلاً"];
 type Kept = { rows: Record<string, Record<string, { kind: string;
-  by: string; totalAed?: number; creative?: string }>>; log: string[] };
+  by: string; totalAed?: number; creative?: string }>>; log: string[];
+  sent: Record<string, string[]> };
+type Ads = { creatives: Record<string, { status: string; how?: string;
+  creative: { text: { en: string; ar: string } } }> };
+const OWN = { en: "Our own words: the cake is ready at nine.",
+  ar: "كلماتنا: الكيك جاهز الساعة التاسعة." };
 
 describe("the ads plan page the client is mailed to (phone screen, "
   + "recorded platforms)", () => {
@@ -330,13 +335,35 @@ describe("the ads plan page the client is mailed to (phone screen, "
       .toContain("Your account cannot do this");
     await m.ctx.close();
     await p.goto(`${app!.url}${PLAN}`);
-    await p.locator("[data-testid=ad-cr-meta] textarea")
+    await p.locator("[data-testid=note-cr-meta]")
       .fill("Show the cake on a blue plate.");
     await ad(p, "cr-meta", "Ask for a change").click();
     expect(await said(p)).toContain("We have your note");
     expect(await mainText(p)).toContain("Changes left for this ad: 1.");
     const anon = await fetch(`${app!.url}${PLAN}`, { redirect: "manual" });
     expect([302, 303, 307, 308]).toContain(anon.status);
+    await ctx.close();
+  }, 180_000);
+
+  it("takes the client's own words for an ad, in a form of their own "
+    + "that is closed until asked for", async () => {
+    const { p, ctx } = await as("owner");
+    await opened(p, PLAN);
+    const form = p.locator("[data-testid=ad-cr-meta] details");
+    const note = p.locator("[data-testid=note-cr-meta]");
+    expect(await form.locator("textarea").first().isVisible()).toBe(false);
+    expect(await note.isVisible()).toBe(true);
+    await shot(p, "ads-words-closed-en");
+    await p.click("[data-testid=edit-cr-meta]");
+    await form.locator("textarea[name=en]").fill(OWN.en);
+    await form.locator("textarea[name=ar]").fill(OWN.ar);
+    expect(await fits(p)).toBe(true);
+    await shot(p, "ads-words-open-en");
+    await form.locator("button[type=submit]").click();
+    expect(await said(p)).toContain("Saved. Please approve them.");
+    const card = await p.locator("[data-testid=ad-cr-meta]").innerText();
+    expect(card).toContain(OWN.en);
+    expect(card).toContain(OWN.ar);
     await ctx.close();
   }, 180_000);
 
@@ -349,7 +376,7 @@ describe("the ads plan page the client is mailed to (phone screen, "
     for (const w of AR_WORDS) expect(text).toContain(w);
     expect(await fits(p)).toBe(true);
     await shot(p, "ads-plan-ar");
-    await p.locator("[data-testid=ad-cr-tiktok] textarea")
+    await p.locator("[data-testid=note-cr-tiktok]")
       .fill("أضيفوا صورة الخبز الطازج.");
     await ad(p, "cr-tiktok", "اطلبوا تعديلاً").click();
     expect(await said(p)).toContain("وصلتنا ملاحظتكم");
@@ -388,8 +415,16 @@ describe("the ads plan page the client is mailed to (phone screen, "
     process.stdout.write(`ads acts: ${JSON.stringify(acts.map((a) =>
       `${a.kind}:${a.by}`))} log: ${kept.log.join(",")}\n`);
     // the member's refused tap wrote nothing: two approvals, two changes
+    // and the client's own words once
     expect(acts.map((a) => a.kind).sort()).toEqual(["approve-creative",
-      "approve-creative", "approve-money", "revise", "revise"]);
+      "approve-creative", "approve-money", "edit", "revise", "revise"]);
+    // the client's own words are what was approved and what was sent
+    const held = kept.rows["ads-order"]!["demo-bakery/o1"] as never as Ads;
+    const own = held.creatives["cr-meta"]!;
+    expect(own.creative.text).toEqual(OWN);
+    expect(own).toMatchObject({ status: "approved",
+      how: "client-signed-in" });
+    expect(kept.sent["meta"]).toEqual([OWN.en]);
     expect(acts.filter((a) => a.kind === "approve-money")).toHaveLength(1);
     expect(acts.find((a) => a.kind === "approve-money")?.totalAed)
       .toBe(12000);

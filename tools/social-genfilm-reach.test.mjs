@@ -19,7 +19,7 @@ test('a reel that asks for film reaches the film flow', () => {
   assert.equal(x.ok, true, x.message);
   assert.deepEqual(x.calls, ['animatic', 'portrait', 'faces', 'speech',
     'seconds',
-    'shot', 'lastFrame', 'shot', 'lastFrame', 'join', 'probe', 'sync',
+    'shot', 'face', 'lastFrame', 'shot', 'lastFrame', 'join', 'probe', 'sync',
     'face']);
   assert.deepEqual(x.film, { file: 'p1.mp4', route: 'generated',
     shots: 2, voice: 'en' });
@@ -63,14 +63,14 @@ test('the catalogue row the film is made with can do what the flow '
   assert.equal(c.lip, false);
 });
 test('a reel that asks for retry: a shot that fails its measure is '
-  + 'made again once by the ladder, both takes ride in the zip files and '
-  + 'the seat is told', () => {
+  + 'made again once by the ladder, the takes stay with us and the seat '
+  + 'is told', () => {
   const x = got.retry;
   assert.equal(x.ok, true);
   assert.equal(x.shots, 3);
   assert.deepEqual(x.takes, [[1, false], [2, true]]);
-  assert.deepEqual(x.files, ['p1.mp4', 'p1-s1-take1.mp4',
-    'p1-s1-take2.mp4', 'p1.png']);
+  // ruled 24 December: no retake is handed to the client
+  assert.deepEqual(x.files, ['p1.mp4', 'p1.png']);
   assert.match(x.seat, /Retakes: s1 made twice \(face\), take 2 kept/);
 });
 test('a reel that asks for a score: the order lays it, brings the shots '
@@ -145,7 +145,7 @@ test('f-extend: the real planner takes extend-video with its source, '
   assert.equal(x.op.endpoint, 'alibaba/happy-wan/extend-video');
   assert.deepEqual(x.op.uploads, ['video_url']);
   assert.ok(!x.op.fields.includes('aspect_ratio'));
-  assert.equal(x.op.cost, (3 + 4) * 50_000);
+  assert.equal(x.op.cost, (3 + 4) * 100_000);
   assert.match(x.refused, /extend-video has no field start_image_url/);
   assert.deepEqual(x.drift, { anchor: true, limits: true });
 });

@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const DAY = 86400000;
 export const STEPS = [[60, 'counsel letter'], [30, 'formal letter'],
-  [21, 'sponsor call'], [14, 'statement'], [7, 'call'], [1, 'reminder'],
+  [21, 'sponsor letter'], [14, 'statement'], [7, 'second reminder'],
+  [1, 'reminder'],
   [0, 'due today']];
 
 // The UAE is UTC+4 all year.

@@ -1,6 +1,7 @@
 {
  "reasons": {
   "d": "system or provider error text, not client or agent words",
+    "l": "system error text; and a lease owner id held under the store's 80",
   "s": "picks a set number of items or a short naming quote",
   "i": "an identifier, slug or code",
   "m": "above the maximum of what receives it",
@@ -10,13 +11,20 @@
   "x": "a model answer quoted back for repair; whole on the run"
  },
  "files": {
+  "packages/marketing/src/marketing/services/intake-chat-history.ts":
+    [1, "s"],
+  "apps/web/src/server/earlier-lines.ts": [1, "s"],
+  "packages/worker-service/src/order-read-back.ts": [1, "s"],
+  "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
     "packages/signup/src/flow-parts.ts": [1, "i"],
+    "packages/marketing/src/marketing/services/toolhost-docs-pictures.ts":
+     [1, "t"],
     "packages/marketing/src/marketing/services/intake-chat-positioning.ts":
       [3, "m"],
     "packages/runner/src/positioning-seat.ts": [4, "m"],
     "apps/web/src/components/client/profile-line.tsx": [1, "v"],
-  "apps/web/src/app/client/job/[job]/actions.ts": [2, "d"],
+  "apps/web/src/app/client/job/[job]/actions.ts": [3, "d"],
   "apps/web/src/components/client/figures-body.tsx": [1, "s"],
   "apps/web/src/components/client/month-view.tsx": [1, "v"],
   "apps/web/src/components/client/order-timeline.tsx": [1, "s"],
@@ -24,6 +32,8 @@
   "apps/web/src/owner/records.ts": [2, "t"],
   "apps/web/src/server/assisted.ts": [1, "d"],
   "apps/web/src/server/connect.ts": [5, "i"],
+    "apps/web/src/server/data/mine-film.ts": [1, "d"],
+    "apps/web/src/server/open-question.ts": [1, "i"],
   "apps/web/src/server/data/figures-load.ts": [1, "v"],
   "apps/web/src/server/data/mine-motion.ts": [1, "d"],
   "apps/web/src/server/directory.ts": [3, "i"],
@@ -39,7 +49,6 @@
   "packages/host-prod/src/health.ts": [2, "d"],
   "packages/host-prod/src/kit-part.ts": [3, "d"],
   "packages/host-prod/src/mail-transport.ts": [2, "d"],
-  "packages/host-prod/src/messages-part.ts": [1, "i"],
   "packages/host-prod/src/operator.ts": [2, "d"],
   "packages/host-prod/src/runner-lease.ts": [1, "m"],
   "packages/host-prod/src/runner-mail.ts": [1, "d"],
@@ -132,7 +141,7 @@
   "packages/worker-service/src/disk-clean.ts": [1, "d"],
   "packages/worker-service/src/error-log.ts": [1, "i"],
   "packages/worker-service/src/figures-jobs.ts": [7, "d"],
-  "packages/worker-service/src/jobs.ts": [3, "d"],
+  "packages/worker-service/src/jobs.ts": [4, "l"],
   "packages/worker-service/src/logo-standin.ts": [1, "d"],
   "packages/worker-service/src/result-lessons-job.ts": [1, "d"],
   "packages/worker-service/src/schedule-post-handler.ts": [1, "d"],

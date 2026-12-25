@@ -197,4 +197,5 @@ the goal is AED 260 per booked consultation or less (see
 - Slots not synced with the clinic's own diary: double bookings.
 - Reviews on the platform and on Google contradicting each other.
 - Treating the platform as a replacement for a booking line that
-  answers WhatsApp within 5 minutes.
+  answers WhatsApp within 5 minutes
+  (the client's own line; we do not answer WhatsApp chats).

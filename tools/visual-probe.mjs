@@ -115,7 +115,7 @@ async function phoneWidths(l, facts) {
   for (const w of [390, 360]) {
     const sc = await openAt(l, `w${w}`);
     try {
-      facts.phoneWidths.push(await sc.page.evaluate(readPhone));
+      facts.phoneWidths.push(await sc.page.evaluate(readPhone, w));
       await shot(sc.page, `phone-${w}-first.png`);
     } finally { await sc.context.close().catch(() => undefined); }
   }

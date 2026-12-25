@@ -133,13 +133,13 @@ test('4ru: no kept file is stale, and the named files are clean', () => {
   const stale = Object.values(VAT_KEPT).flatMap((g) => Object.keys(g))
     .filter((f) => !have.has(f));
   assert.deepEqual(stale, []);
-  for (const f of ['business-kit-designer/playbooks/plan-the-book-print',
-    'business-kit-designer/playbooks/plan-large-format-and-fleet',
-    'business-kit-designer/examples/hadaf-book-plan',
-    'business-kit-designer/examples/wahat-fleet-and-facade-sizing',
+  for (const f of ['business-kit/playbooks/plan-the-book-print',
+    'business-kit/playbooks/plan-large-format-and-fleet',
+    'business-kit/examples/hadaf-book-plan',
+    'business-kit/examples/wahat-fleet-and-facade-sizing',
     'managing-director/playbooks/pricing-and-packaging',
     'film-producer/library/money-development/budget-lines',
-    'costing-analyst/examples/package-daily']) {
+    'costing/examples/package-daily']) {
     assert.deepEqual(vatFaults(read(`skills/${f}.md`)), [], f);
   }
 });
@@ -197,6 +197,10 @@ test('4qr: the free-revision check sees the old rule, not a quote', () => {
   assert.deepEqual(oneFreeFaults('the owner: "a one free revision" and '
     + 'the rule beside it: two rounds (4qr)'), []);
   assert.deepEqual(oneFreeFaults('two revision rounds (4qr)'), []);
+  // 5ba: one free round is the rule for a social piece, and only there
+  assert.deepEqual(oneFreeFaults('one free round per social piece (5ba)'),
+    []);
+  assert.equal(oneFreeFaults('A website has one free round.').length, 1);
 });
 
 test('4qr: the code counts two rounds, and a third is refused', () => {

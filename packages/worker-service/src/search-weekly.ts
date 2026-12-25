@@ -77,8 +77,10 @@ function consoleLine(c: ConsoleFacts, id: "gsc" | "before"): Words {
     : text(`${id}.read`, { ...v, position: round(c.position) });
 }
 
-/** The note of week `n`, in both languages. */
-export function weeklyNote(n: number, r: WeekRange, f: WeekFacts): Words {
+/** The note of week `n` in the order's languages: with one, both sides
+ * carry it (5bf). An order filed before that answer keeps both. */
+export function weeklyNote(n: number, r: WeekRange, f: WeekFacts,
+  langs: readonly ("en" | "ar")[] = ["en", "ar"]): Words {
   const lines = [text("title", { n: String(n), weeks: String(WEEKS),
     from: r.from, to: r.to }), consoleLine(f.searchConsole, "gsc")];
   const b = f.before;
@@ -86,8 +88,9 @@ export function weeklyNote(n: number, r: WeekRange, f: WeekFacts): Words {
     lines.push(consoleLine(b, "before"));
   }
   lines.push(text("source"));
-  return { en: lines.map((l) => l.en).join("\n"),
-    ar: lines.map((l) => l.ar).join("\n") };
+  const side = (l: "en" | "ar") => lines.map((x) =>
+    x[langs.length === 1 ? langs[0]! : l]).join("\n");
+  return { en: side("en"), ar: side("ar") };
 }
 
 async function read(o: SearchOrder, p: WeeklyPorts, r: WeekRange):
@@ -110,7 +113,7 @@ export async function runWeekly(o: SearchOrder, p: WeeklyPorts,
     const r = weekRange(w.from, n);
     const f: WeekFacts = { searchConsole: await read(o, p, r) };
     if (n > 1) f.before = await read(o, p, weekRange(w.from, n - 1));
-    const note = weeklyNote(n, r, f);
+    const note = weeklyNote(n, r, f, o.languages);
     await p.tell?.(o, `search/${o.id}/weekly/${n}`, "stage", note, at);
     w.made[String(n)] = f;
     out.push(n);

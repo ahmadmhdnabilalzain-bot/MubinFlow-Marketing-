@@ -15,8 +15,8 @@ claims list the client has approved.
 
 ## Steps
 
-1. Put the lines in `id | English | Arabic` form and run
-   `node scripts/copy-lines.mjs lines.txt`. Done when the report is
+1. Put the lines in `id | English | Arabic` form and the gate runs
+   `scripts/copy-lines.mjs lines.txt`. Done when the report is
    saved.
 2. Read each line cold, aloud, without the brief
    ([copy direction](copy-direction.md)). Done when each has a one-line

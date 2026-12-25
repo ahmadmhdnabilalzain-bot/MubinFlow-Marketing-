@@ -53,7 +53,8 @@ download.
 ## Lessons for our agent
 
 - Tell a big story through one item the reader can follow.
-- Build the scene from the subject's own material.
+- Build the scene from the subject's own material, taken from a model or a
+  render, never drawn by code (5bc).
 - Keep a counter of time or distance in a corner.
 - Offer "motion off" and "sound" switches.
 - Gulf use: sand, water and glass are local subjects; this method suits them.

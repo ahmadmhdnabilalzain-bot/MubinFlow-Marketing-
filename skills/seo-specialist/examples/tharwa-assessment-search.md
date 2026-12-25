@@ -24,10 +24,10 @@
 ## Coverage
 
 - home: read 1 of 1
-- service: read 6 of 6
+- service: read 1 of 1
 - about: read 1 of 1
 - contact: read 1 of 1
-- guide: read 2 of 2
+- guide: read 1 of 1
 
 ## Findings
 - F1 (observed, high): One Services page carries VAT, corporate tax and

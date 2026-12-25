@@ -1,5 +1,2 @@
-{ "ids": ["card-s-3"], "words": "1 approved",
-  "fixes": {
-    "menu": ["Home", "Products", "Marketing", "About", "Contact"],
-    "banned": ["Pricing", "Sign in", "Contact sales"],
-    "noFigures": ["MubinFlow - Marketing"] } }
+{ "ids": ["card-b-1"],
+  "words": "yea concept 1 is good and we can proceed. and as a note that you need to check since this is also testing the system, confirm that the agents didnt break any role while designing these." }

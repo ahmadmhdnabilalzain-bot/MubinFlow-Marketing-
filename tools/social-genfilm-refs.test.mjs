@@ -15,8 +15,8 @@ import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gfr-'));
-const GUEST = { look: 'A man in his forties in a plain kandura at a '
-  + 'bakery counter', bible: { wardrobe: 'white kandura, grey watch' } };
+const GUEST = { look: 'A man in his forties in a plain shirt at a '
+  + 'bakery counter', bible: { wardrobe: 'white shirt, grey watch' } };
 const THREE = { ...SPOKEN, place: 'the bakery counter and its marble top',
   guest: GUEST, shots: [
     { scene: 'She greets the camera at the counter in morning light',
@@ -68,8 +68,8 @@ test('a reference that cannot be used is refused in words, free', () => {
   assert.equal(bad(one({}, { place: 'A long bakery counter. '
     .repeat(20) })), '');
   assert.match(bad(one({}, { place: '' })), /place is words/);
-  assert.match(bad(one({}, { place: 'A cinematic counter' })),
-    /place: the scene holds "cinematic"/);
+  // a genre word is a note to the reader, not a refusal (5br)
+  assert.equal(bad(one({}, { place: 'A cinematic counter' })), '');
 });
 test('a second character is held to the film\'s own rules', () => {
   const g = (guest) => bad({ ...SPOKEN, guest });
@@ -88,14 +88,14 @@ test('a count over the model\'s is refused', () => {
   assert.match(countFault(51), /51 reference pictures: .* at most 50/);
 });
 test('the six anchors are written once, in a fixed order', () => {
-  assert.equal(anchorParts({ wardrobe: 'white kandura', face: 'round, '
+  assert.equal(anchorParts({ wardrobe: 'white shirt', face: 'round, '
     + 'clean-shaven', zzz: 'x' }), 'face: round, clean-shaven; wardrobe: '
-    + 'white kandura');
+    + 'white shirt');
   assert.equal(personText({ look: 'A man at a counter.' }),
     'A man at a counter.');
   assert.equal(personText(GUEST), 'A man in his forties in a plain '
-    + 'kandura at a bakery counter. Held anchors: wardrobe: white '
-    + 'kandura, grey watch.');
+    + 'shirt at a bakery counter. Held anchors: wardrobe: white '
+    + 'shirt, grey watch.');
 });
 
 test('the film is made with its tagged pictures, its end frame and '
@@ -105,7 +105,8 @@ test('the film is made with its tagged pictures, its end frame and '
     'plate'), id: 'p8', dir, d: fakePorts(log) });
   assert.equal(r.error, undefined);
   assert.deepEqual(log.map((l) => l.name), ['animatic', 'portrait',
-    'faces', 'portrait', 'faces', 'speech', 'seconds', 'shot', 'lastFrame',
+    'faces', 'portrait', 'faces', 'speech', 'seconds', 'shot', 'face',
+    'lastFrame',
     'shot', 'lastFrame', 'shot', 'lastFrame', 'join', 'probe', 'sync',
     'face']);
   const [a, b, c] = shots(log);

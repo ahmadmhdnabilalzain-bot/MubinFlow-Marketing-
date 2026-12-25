@@ -5,6 +5,8 @@ Method: [small budget](../../playbooks/small-budget.md).
 Invented figures: AED 2,500 a month, one van, job AED 220, contribution
 AED 90, 30% rebook, 36 jobs a month already come without ads.
 
+The client chose Arabic and English for this order (5bf).
+
 ## The plan
 
 AED 1,100 on one Search campaign (about AED 37 a day); AED 1,400 in
@@ -38,8 +40,9 @@ same.
 
 ## Needed from you
 
-Your own account and payment, Business Profile link, prices, areas, hours,
-WhatsApp number, a how-did-you-find-us log, the monthly cap in writing.
+Your own account and payment, a how-did-you-find-us log and the monthly
+cap in writing. We read your profile, prices, areas, hours and number
+from your public pages and ask only where they differ or are missing.
 
 ## Traps in this case
 

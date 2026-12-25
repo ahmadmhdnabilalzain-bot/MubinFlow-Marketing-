@@ -90,7 +90,6 @@ export function marketingWhatWaits(field: string,
 
 /** The fields the set-up screen already holds (`LEDGER.md` 4br). */
 export const MARKETING_SETUP_FIELDS: readonly string[] = [
-  "settings.offers", "settings.leads", "settings.focus",
   "settings.messages", "settings.comments", "settings.considerArabic",
 ];
 

@@ -79,9 +79,9 @@ Each: what looks open, what the text says, what to do.
    building capabilities." and "Webflow may terminate this GSAP
    License and revoke your access in its discretion if you fail to
    comply with any of these terms and conditions". The summary
-   and the agreement differ on fees. The product is paid: this is the
-   owner's and counsel's call. Action: do not depend on it; use
-   anime.js (proof 2).
+   and the agreement differ on fees. The product is paid, and the
+   owner ruled no GSAP. Action: do not depend on it; use anime.js
+   (proof 2).
 2. **Remotion.** "Individuals and small companies are allowed to use
    Remotion to create videos for free (even commercial), while a
    company license is required for for-profit organizations of a
@@ -190,7 +190,7 @@ public behaviour:
   Generate procedurally; make own LUTs with colour-science.
 - **Finish.** Page motion blur exists in HyperFrames (a render option
   in `--help`); true shutter-accurate blur on footage and a
-  colourist-grade pipeline were not found.
+  film-editor-grade pipeline were not found.
 - **Data.** Broadcast-grade animated charts and chart races are
   products; the open libraries give charts, not direction. No chart
   library was found with right-to-left mirroring tested.

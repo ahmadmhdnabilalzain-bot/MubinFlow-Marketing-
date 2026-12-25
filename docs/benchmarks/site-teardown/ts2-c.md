@@ -221,7 +221,7 @@ Rule: only MIT, ISC, BSD or Apache-2.0 may become a dependency.
   Seen on: shopify
   Licence: MIT (1.3.30)
   Price: free
-  Verdict: may use
+  Verdict: not used (no smooth-scroll library; native scroll is read)
 - motion (framer-motion)
   Seen on: vercel style
   Licence: MIT (15.0.2)
@@ -251,7 +251,7 @@ Rule: only MIT, ISC, BSD or Apache-2.0 may become a dependency.
   Seen on: not found on these 7
   Licence: "Standard no charge" licence (3.15.1)
   Price: $0
-  Verdict: owner decision
+  Verdict: not used (owner: no GSAP on any site)
 - ogl
   Seen on: not seen
   Licence: Unlicense (1.0.11)
@@ -267,9 +267,8 @@ Rule: only MIT, ISC, BSD or Apache-2.0 may become a dependency.
   Licence: hosted service
   Price: paid plans
   Verdict: owner decision, not a dependency
-GSAP's licence is the only one a visitor-facing build would plausibly
-want that is outside the rule; its price is $0 but the licence limits
-use in tools that compete with Webflow, so it is the owner's call.
+GSAP is not used: the owner's no covers every site. Its price is $0,
+but its licence also limits use in tools that compete with Webflow.
 [judgment, verify at gsap.com/standard-license]
 Not licensable here and so not listed: the commercial type families
 seen (Sohne, Suisse, Cardinal Fruit, Atlas Grotesk, Dropbox Sharp,

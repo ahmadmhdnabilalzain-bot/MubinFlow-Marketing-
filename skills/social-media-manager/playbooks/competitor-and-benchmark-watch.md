@@ -52,11 +52,11 @@ read" [unverified].
 
 For a new plan, the [social study](social-study.md) replaces the
 twelve-post sample with a full read: five UAE rivals in the same line
-of business, every post read, every video watched through the host's
+of business, every post read, every video read through the host's
 reader, stills kept, and the client's own account read the same way.
 Report faults, gaps, repetition and dullness for each, and set a bar
 for each content type that the new work must beat, not equal. A video
-that was not read is written "not watched".
+that was not read is written "not read".
 
 ## A rival moved this week
 

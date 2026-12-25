@@ -31,17 +31,17 @@ criteria (LEDGER 4mg).
 4. Proof inside two screens: 12 or more named customer logos, or a count with a
    named quote (name, role, firm), or a third-party rating with its source.
    Later: cases and a review or quote band.
-5. Type: at most three faces, each with one job (display, text, mono labels or
-   quotes); headline at least four times the body size, usually 56 to 100 px on
+5. Type: at most two families; mono labels or quotes are one of the two
+   (4sh); headline at least four times the body size, usually 56 to 100 px on
    desktop; body 16 px or more on a phone [judgment].
 6. Colour: one neutral ground, one action colour, at most one dark band and one
    art colour; the first screen never needs more than that.
 7. Rhythm: 8 to 20 bands, each one headline, one picture and at most two
    sentences; a closing band that repeats the first action; FAQ or pricing
    before the footer.
-8. Imagery matches what we can make: product UI, a drawn mechanism or a mascot
-   are weekend-grade; authored 3D (Clay) and a shot film (Sierra) are
-   agency-scale and only with the assets.
+8. Imagery matches what we can make: product UI from the client's capture, a
+   generated mechanism or mascot are weekend-grade; authored 3D (Clay) and a
+   shot film (Sierra) are agency-scale and only with the assets.
 9. Overlays: no consent panel, pop-up or store switch covers the headline or
    action on either size, and consent offers refuse and accept with equal weight
    (Glean and Clay offer no refuse in view; Gorgias covers half of the first
@@ -49,7 +49,7 @@ criteria (LEDGER 4mg).
 10. Motion never carries meaning; reduced motion is honoured with real style
    rules and no video plays under it (Clay, Glean, Granola and Raycast still ran
    animation or video).
-11. Speed on the same test: largest paint 3.0 s or less, load 4.5 s or less,
+11. Speed on the same test: largest paint 2.5 s or less, load 4.5 s or less,
    layout shift 0.1 or less. Of 17 sites the median load was 1.8 s and the
    slowest paint 2.9 s; two loaded in over 4 s [judgment from measured set].
 12. Colour pairs: headline and body text at 4.5 to 1 or better on their ground

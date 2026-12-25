@@ -21,6 +21,7 @@ Answer, unedited apart from line wrapping:
   short beard and slicked-back hair in a white thobe. An AI version must hold
   consistent facial features, exaggerated sad expressions, natural
   hand-to-pastry interactions, and smooth motion as he stands and exits.
+  (their answer; we never generate Emirati dress)
 - product_shots: Four items lined up on the foreground table: one layered coffee
   in a glass on the left, and three mini bundt cakes in clear cups.
 - set_and_location: Indoor cafe booth with a grey fabric bench, white tiled

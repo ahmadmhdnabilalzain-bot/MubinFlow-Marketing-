@@ -12,6 +12,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 import { currentWords } from './site-current.mjs';
 import { needSentences, shortOf, sourceOf } from './site-source.mjs';
 import { legalOf } from './site-legal.mjs';
+import { usableUploads } from './client-pictures.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { proofOf } from './site-proof.mjs';
 import { hostOf } from './host-settings.mjs';
@@ -22,6 +23,7 @@ import { withoutGone } from './client-dossier-gone.mjs';
 import {
   marketingDossierFor,
 } from '../../packages/contract/src/marketing-dossier-read.ts';
+import { answeredLanguages, wants } from './scope-languages.mjs';
 
 const PROFILE_ROOM = 12_000;
 
@@ -80,7 +82,7 @@ function sourced(order, intake, brief, live, concept) {
   const src = sourceOf({ brief, order, live,
     deliverables: list(intake?.deliverables?.list) });
   const products = src.products.map((p) => {
-    const screens = screensIn(src, p.name, list(intake?.uploads),
+    const screens = screensIn(src, p.name, usableUploads(intake?.uploads),
       order.screenAssets);
     return { ...p, screens, used: usedIn(concept, screens) };
   });
@@ -134,6 +136,12 @@ export function factsOf(order) {
   return withoutGone(dossierOfOrder(order), signedFacts(order));
 }
 
+/** Named only when the client chose one: facts without it are two. */
+const oneLanguage = (order) => {
+  const said = answeredLanguages(order);
+  return said.length === 1 ? { languages: said } : {};
+};
+
 function signedFacts(order) {
   const intake = intakeFile(order);
   const brief = docFrom(order, 'client-brief')?.body ?? null;
@@ -144,7 +152,11 @@ function signedFacts(order) {
   const now = currentWords(brief, val(intake, 'offer'), { notLive });
   const positioning = positioningOf(order, brief);
   const src = sourced(order, intake, brief, list(suite?.live), concept);
-  return { ...src, client: brandName(order, list(suite?.live)),
+  return { ...src, ...oneLanguage(order),
+    // parts of a product that exist only as example pages (5cb)
+    ...(order.unbuilt ? { unbuilt: order.unbuilt } : {}),
+    ...(order.productFacts ? { productFacts: order.productFacts } : {}),
+    client: brandName(order, list(suite?.live)),
     legal: legalOf(order), versions: versionsOf(order),
     names: order.names, sector: order.sector,
     live: list(suite?.live),
@@ -159,7 +171,8 @@ function signedFacts(order) {
     // our own brand: its words are checked, its products told (4zf, 4zg)
     ...(order.ownSite ? { ownBrand: true, productPositioning: {
       'Insurance Brokers': OWN_POSITIONING['Insurance Brokers'],
-      Marketing: OWN_POSITIONING.Marketing } } : {}),
+      Marketing: OWN_POSITIONING.Marketing,
+      Projects: OWN_POSITIONING.Projects } } : {}),
     tools: val(intake, 'tools'), language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),
     enquiries: val(intake, 'enquiries'),
@@ -177,7 +190,9 @@ function signedFacts(order) {
     sourced: mentionedIn(sourceText(order)),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
-    amendments: list(order.amendments).map((a) => a.said),
+    // movement is for the design, not for the words
+    amendments: list(order.amendments).filter((a) => !a.changes?.every((c) =>
+      c.kind === 'opening')).map((a) => a.said),
     host: hostOf(order),
     concept: concept ? { id: concept.id,
       headline: headlineOf(withWording(concept, order)),
@@ -186,6 +201,11 @@ function signedFacts(order) {
       motion: concept.motion, sectorPattern: concept.sectorPattern,
       lookAndFeel: concept.lookAndFeel } : null };
 }
+
+/** An Arabic-only site publishes no notice: the client sends the text. */
+const arabicAsks = (f) => (wants(f, 'en') ? [] : f.pages
+  .filter((p) => LEGAL.test(p) && !f.legal?.[slugOf(p).slice(1)]?.ar)
+  .map((p) => `site-facts: send the Arabic text of the ${p} page`));
 
 /** Why the facts cannot carry the documents; [] when they can. */
 export function factsProblems(f) {
@@ -197,6 +217,7 @@ export function factsProblems(f) {
   if (!f.concept) out.push('site-facts: no picked concept');
   if (f.stocked && f.live.length === 0) out.push('site-facts: no live product');
   if (!f.action) out.push('site-facts: the brief holds no action');
+  out.push(...arabicAsks(f));
   // the client's legal text has its own, higher bound
   // the profile is chosen to its own room, and says what it left out
   const { legal: _own, clientProfile: _held, ...said } = f;

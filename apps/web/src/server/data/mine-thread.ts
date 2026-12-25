@@ -5,28 +5,34 @@ import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
   from "@payroll/contract";
 import {
-  marketingAdjustmentRefusal, marketingKeyedId,
+  marketingAdjustmentRefusal, marketingIntakeSet, marketingIsConfirmWord,
+  marketingKeyedId,
 } from "@payroll/marketing/marketing";
-import { runChat } from "../chat";
+import { sayNow } from "../chat-desk-post";
+import { answerQuestion } from "../open-question";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
-import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
+import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
 import {
-  logoDelivery, socialDeliveries, serviceMessages, socialDelivery,
+  logoDelivery, replyReadBack, socialDeliveries, serviceMessages,
+  socialDelivery, waitingReadBack,
 }
   from "../social-view";
+import { releaseFacts, releaseTool } from "../release-load";
+import { orderOfJob } from "./mine-concepts";
 import { readZip } from "../zip-store";
 import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
-import { jobAct } from "./mine-job";
 
 const OWN = ["client-owner", "client-member"] as const;
 type To = { kind: "user"; userId: string;
   role: "client-owner" | "client-member" };
 type Mark = { to: To; id: string };
 export type ReplyTarget = { chat: "intake"; job: null }
-  | { chat: "adjust"; job: string };
+  | { chat: "adjust"; job: string }
+  /** The page that reads a paid order back waits for the client. */
+  | { chat: "readback"; job: string };
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
     notice: string | null } | null };
@@ -137,15 +143,24 @@ async function gather(k: HostKit, seat: Seat, client: string,
 
 /** The client's thread, newest last, with where a reply may go. */
 export async function threadOf(seat: Seat, client: string,
-  service = "website"): Promise<Result<Thread>> {
+  service = "website", asidesOf: (talk: string) => Promise<{
+    base: number; text: string }[]> = async () => []):
+  Promise<Result<Thread>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
   const g = await gather(s.value, seat, client, service);
-  const entries = buildThread(g.input);
+  const intake = g.input.intake;
+  const entries = buildThread({ ...g.input,
+    intake: intake && { ...intake,
+      turns: withAsides(intake.turns, await asidesOf(service)) },
+    adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
+      turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
+  const page = await waitingReadBack(client, s.value.records);
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
-    : job ? { chat: "adjust", job } : null;
+    : page ? { chat: "readback", job: page }
+      : job ? { chat: "adjust", job } : null;
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null } : null });
@@ -164,23 +179,38 @@ Promise<Result<{ marked: number }>> {
 
 const NOT_HERE = "that chat is not open to a reply now";
 
+/** The client's own reply to the read-back page: a confirming word
+ * starts the order, anything else is kept as a correction. */
+async function confirmPage(seat: Seat, client: string,
+  text: string): Promise<Result<true>> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return s;
+  const set = marketingIntakeSet("website");
+  const said = await replyReadBack(client, { text,
+    by: seat.signer.userId, at: new Date().toISOString(),
+    isWord: (t) => marketingIsConfirmWord(set, t) }, s.value.ports,
+  s.value.records);
+  return said ? yes(true) : no("not-open", NOT_HERE);
+}
+
 /** The client answers in a chat where an answer is allowed. */
 export async function threadSay(seat: Seat, client: string,
-  to: { chat: "intake" | "adjust"; job?: string | undefined },
+  to: { chat: ReplyTarget["chat"] | "facts";
+    job?: string | undefined },
   text: string, service = "website"): Promise<Result<true>> {
+  // a question is answered beside a chat that is open, never through it
+  if (to.chat === "facts") {
+    const code = await answerQuestion(seat, client, to.job ?? "", text);
+    return code === "ok" ? yes(true) : no(code, "that was not accepted");
+  }
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  if (!r || r.chat !== to.chat || (r.chat === "adjust"
+  if (!r || r.chat !== to.chat || (r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
-  if (r.chat === "intake") {
-    const d = await runChat({ kind: "reply", client, text, service });
-    return d.ok ? yes(true) : no(d.code ?? "refused",
-      d.message ?? "that was not accepted");
-  }
-  const f = new FormData();
-  f.set("words", text);
-  const d = await jobAct(seat, client, r.job, "adjustSay", f);
+  if (r.chat === "readback") return confirmPage(seat, client, text);
+  const d = await sayNow({ ...seat, client }, r.chat === "intake"
+    ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",
     d.message ?? "that was not accepted");
 }
@@ -214,6 +244,17 @@ export async function zipOf(seat: Seat, client: string, job: string,
       && await releaseGate(s.value, client, job)) {
       return no("final-check", "our final checks are not finished");
     }
+  }
+  // a zip cannot be marked: it leaves only once approved and paid (4kv)
+  const store = s.value.ports.store;
+  const { jobFacts, packageFacts } = await releaseFacts();
+  const facts = d.ok
+    ? await jobFacts(store, client, job,
+      await orderOfJob(seat, client, job), version)
+    : await packageFacts(store, client, job);
+  if (!(await releaseTool()).mayGoClean(facts)) {
+    return no("not-released", "the download opens once you have approved "
+      + "the work and it is paid for");
   }
   const bytes = readZip(client, mine.ref);
   if (!bytes) return no("not-found", "the file is not kept any more");

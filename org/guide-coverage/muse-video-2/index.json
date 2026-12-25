@@ -1,0 +1,37 @@
+{
+ "model": "muse_video_2_0",
+ "name": "Muse Video 2",
+ "match": "muse.?video",
+ "bases": {
+  "meta": "https://dev.meta.ai/",
+  "fal": "https://fal.ai/models/"
+ },
+ "index": "meta:llms.txt",
+ "guide": [
+  "docs/benchmarks/makers/video-muse.md",
+  "docs/benchmarks/makers/video-muse-road.md",
+  "docs/benchmarks/makers/video-muse-owner.md"
+ ],
+ "listed": [
+  "fal:meta/muse-video-2/continue-video/llms.txt",
+  "fal:meta/muse-video-2/image-to-video/llms.txt",
+  "fal:meta/muse-video-2/reference-to-video/llms.txt",
+  "fal:meta/muse-video-2/text-to-video/llms.txt",
+  "fal:meta/muse-video-2/video-to-video/llms.txt",
+  "meta:docs/api-reference/videos.md",
+  "meta:docs/api-reference/videos/create-video.md",
+  "meta:docs/cookbook/animate-an-explainer.md",
+  "meta:docs/cookbook/keep-characters-on-model.md",
+  "meta:docs/cookbook/muse-code-image-video-tools.md",
+  "meta:docs/cookbook/muse-image-video.md",
+  "meta:docs/cookbook/single-image-product-ad.md",
+  "meta:docs/media-generation.md",
+  "meta:docs/models.md",
+  "meta:docs/muse-code/video-generation.md",
+  "meta:docs/muse-image.md",
+  "meta:docs/muse-video.md",
+  "meta:docs/overview.md",
+  "meta:docs/pricing-rate-limits.md",
+  "meta:docs/skills/muse-video-2-guide.md"
+ ]
+}

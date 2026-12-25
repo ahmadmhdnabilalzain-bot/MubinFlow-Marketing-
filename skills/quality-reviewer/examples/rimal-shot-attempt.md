@@ -9,8 +9,8 @@
 
 ## Inputs used
 The clip (5.0 s, 9:16, 24 fps); its still, A2 (accepted); difference
-scores at full rate; shot boundaries (none inside); first, middle and
-last sampled frames; the frames viewer's report; the reference sheet.
+scores at full rate; shot boundaries (none inside); the Gemini note on
+the start, middle and end; the reference sheet.
 Not checked: sound (the clip has none, as planned: `not applicable:
 no audio stream`).
 

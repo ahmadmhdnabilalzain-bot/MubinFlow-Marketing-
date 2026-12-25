@@ -1,9 +1,10 @@
 // Earned value from items. Usage: node earned-value.mjs items.json
 // items.json: {pv, ac, bac, etc?, rule: {conditional: 0.9, preview: 0},
-//   items: [{name, weight, state, hoursSince?, final?, regulated?}]}
+//   items: [{name, weight, state, service?, hoursSince?, regulated?}]}
 // state: accepted | conditional | preview | notstarted.
-// A preview unanswered 48 hours (final preview 24) counts as approved
-// from that hour. A regulated review has no silence rule.
+// A social piece's preview unanswered 48 hours, final or not, counts as
+// approved from that hour (service "social", 4ry). A website or a logo
+// is never approved by silence (4rm), nor is a regulated review.
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -15,8 +16,9 @@ export function credit(item, rule = {}) {
     return { c: rule.conditional ?? 0.9, why: "conditional" };
   }
   if (item.state !== "preview") return { c: 0, why: item.state };
-  const limit = item.final ? 24 : 48;
-  const silent = !item.regulated && item.hoursSince >= limit;
+  const limit = 48;
+  const silent = item.service === "social" && !item.regulated
+    && item.hoursSince >= limit;
   if (silent) {
     const at = item.hoursSince - limit;
     return { c: 1, why: `silence: sent hour 0, counted hour ${limit}`

@@ -114,7 +114,7 @@ new customers, AED 300 each. Records show 90 had bought before. Spend
 split: AED 70,000 prospecting, AED 20,000 win-back. New CAC = 70,000 /
 210 = AED 333; reactivation cost = 20,000 / 90 = AED 222. With no
 split, the range is AED 300 to AED 429 (90,000 / 210). Payback at AED
-132 a month: 2.5 to 3.2 months.
+132 a month: 2.3 to 3.2 months.
 
 ## Average against marginal cost
 

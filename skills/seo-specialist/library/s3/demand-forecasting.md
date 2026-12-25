@@ -38,7 +38,8 @@ for. Never mix the two in one table without saying which is which.
 ## Method
 
 Starting point: a classical ratio-to-moving-average index, because it
-can be done in a sheet and checked by eye.
+can be done in a sheet and checked by eye. You run no code: the
+marketing-analyst runs it from your series and settings.
 1. Put months in a row: sum clicks or impressions per month for the
    non-brand group, one series per cluster. Brand terms have their own
    rhythm (campaigns); keep them out.
@@ -140,7 +141,7 @@ range).
 ## Advanced methods
 
 1. Multiplicative decomposition on three years of monthly data to get
-   a seasonal index; hold out the last 6 months as a backtest.
+   a seasonal index; hold out the last 12 months as a backtest.
 2. Error band: use the backtest percentage error as the width of the
    range, and widen it when a moving holiday sits inside the window.
 3. Hijri alignment: index by days to Eid and Ramadan start as well as

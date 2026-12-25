@@ -16,7 +16,7 @@ with other channels; buying is released by the client.
 2. Glance design: idea "Cold. Slow. Yours." (4 words), bundle image
    filling the frame, brand lower right, price omitted from the
    roadside board (too many words) and shown on the mall frame.
-   Brevity test passed by two colleagues in 5 seconds [S17].
+   Brevity test passed by two automated readers [S17][judgment].
 3. Type: white headline on deep brown, contrast above 12:1 (floor 4.5
    [S23]); no thin gold line.
 4. Bilingual: Arabic line first, same weight, English second; copy by
@@ -61,8 +61,8 @@ women 24 to 45 and growing male interest.
    change to "Laser care by licensed doctors" after Dr Reem's review
    [judgment].
 3. Lockup: Arabic line first, English second, licence line inside the
-   live area at 8 pt minimum at final scale; check legibility at the
-   viewing distance [S17].
+   live area at the size the regulator asks and no smaller than the
+   viewing distance allows [S17].
 4. Print: file as a print-ready PDF in CMYK with the printer's
    template; proof signed by Faisal and Dr Reem [S21].
 5. Approval path: regulator, Dubai content guidelines read from the

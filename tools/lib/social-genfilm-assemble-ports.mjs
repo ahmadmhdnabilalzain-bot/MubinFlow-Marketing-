@@ -4,12 +4,14 @@
 // faster-whisper words -> pysubs2 ASS -> burned in by ffmpeg, the film's
 // own sound copied). `o.words` replaces the transcription by a saved
 // word list (tests and offline proofs only). Run under tsx.
+import { FPS } from './social-genfilm-rules.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { readBeats } from './beat-cuts.mjs';
 import { DEFAULT_MODEL } from './captions-spec.mjs';
+import { scriptWords } from './captions-script.mjs';
 import { groupWords, readingFaults } from './captions-cues.mjs';
 import { pythonOf, sizeOf, writeSubtitles } from './captions-run.mjs';
 import { FONTS_DIR, RATIOS, ratioOf } from './captions-spec.mjs';
@@ -50,15 +52,23 @@ function burnOn({ film, ass, out }) {
     out]);
 }
 
+const lengthOf = (file) => Number(spawnSync('ffprobe', ['-v', 'error',
+  '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of',
+  'csv=p=0', file], { encoding: 'utf8' }).stdout.trim());
+
 /** `o`: { words?, model? }. */
 export function assemblePorts(o = {}) {
   return {
     beats: (file) => readBeats(file),
-    /** The shot made exactly `secs` long: its last frame is held when it
-     * is short, its end dropped when it is long; sound padded or cut. */
-    async fitShot(file, out, secs) {
-      ffmpeg(['-i', file, '-vf',
-        chain('tpad=stop_mode=clone:stop_duration=2', END_709),
+    /** The shot made exactly `secs` long from `from`: its end is dropped
+     * when it is long, sound padded or cut. A short shot is refused: a frame is
+     * never held to fill the time. */
+    async fitShot(file, out, secs, from = 0) {
+      const has = lengthOf(file);
+      if (!(has - from >= secs - 1 / FPS)) throw new Error('the shot is '
+        + `${has} s, shorter than the ${from + secs} s asked: its last `
+        + 'frame is never held; make it again at that length');
+      ffmpeg(['-ss', String(from), '-i', file, '-vf', chain(END_709),
         '-af', 'apad=pad_dur=2', '-t', String(secs), '-c:v', 'libx264',
         '-pix_fmt', 'yuv420p', '-c:a', 'aac', out]);
     },
@@ -66,20 +76,24 @@ export function assemblePorts(o = {}) {
     async cutTimes(file) {
       const ed = await import(new URL('packages/edit/src/beat-check.ts',
         root).href);
-      return (await ed.cutFrames(file, 30)).map((f) => f / 30);
+      return (await ed.cutFrames(file, FPS)).map((f) => f / FPS);
     },
-    async captions({ source, start, lang, film, out, dir, id }) {
+    async captions(a) {
+      const { source, start, lang, film, out, dir, id, script } = a;
       const got = await wordsOf({ source, lang, o, dir });
       if (!got.words.length) throw new Error('no speech was heard in the '
         + 'spoken shot; the captions would be empty');
-      const cues = groupWords(shifted(got.words, start));
+      // the words are the approved script's; the voice gives the timing
+      const said = scriptWords(script, got.words);
+      const cues = groupWords(shifted(said.words, start));
       const ratio = ratioOf(...Object.values(sizeOf(film))) ?? '9:16';
       const base = path.join(dir, `${id}-captions`);
       const sub = writeSubtitles({ cues, lang, ratio, srt: `${base}.srt`,
         ass: `${base}.ass`, tmp: dir });
       burnOn({ film, ass: `${base}.ass`, out });
-      return { engine: got.engine, words: got.words.length,
-        captions: cues.length, ratio: RATIOS[ratio] ? ratio : '9:16',
+      return { engine: got.engine, words: said.words.length,
+        findings: said.findings, captions: cues.length,
+        ratio: RATIOS[ratio] ? ratio : '9:16',
         readingFaults: readingFaults(cues),
         subtitleWriter: `pysubs2 ${sub.pysubs2}`,
         files: [`${id}-captions.srt`, `${id}-captions.ass`] };

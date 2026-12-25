@@ -130,8 +130,9 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 
 ### AE05. Registers and Gulf dialect by placement
 
-- Mastery: the right register for the place: formal for official, Gulf for chat
-  and spoken, plain for the web, one per piece.
+- Mastery: formal Modern Standard Arabic by default, plain for the web; a
+  Gulf or other dialect only where the client asks (4rh, 4um); one register
+  per piece.
 - Proof task: read twelve lines across web, voice, WhatsApp and print and name
   any that break their register.
 - Measured by: the registers framework and lexicon attestation.
@@ -196,7 +197,7 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 - Measured by: arabic compare and the bilingual checklist.
 - Pass line: every protected term is exact; every added or dropped claim is
   listed with its place; the verdict is never a pass on a difference. Reference:
-  the translation-quality framework MQM (ISO 5060).
+  the MQM translation-quality framework.
 - State: built
 - Taught in: playbooks/review-bilingual-equivalence.md,
   playbooks/review-transcreated-advert.md, checklists/review-bilingual.md,

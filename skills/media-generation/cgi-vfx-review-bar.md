@@ -81,13 +81,9 @@ in the motion-design pack for the method).
 
 ## Routes when a model is the cause
 
-If the same fault returns on the second attempt, the model is the
-cause, not the wording (second-attempt.md): change the model or the
-route. Examples: label melts in Happy Wan, try Muse Video 2.0 from the
-same still, or composite the cut-out (M3); liquid flickers in Happy
-Wan, try Muse Video 2.0 or a shorter shot; Muse Video 2.0 cannot hold
-a first and last frame, use Happy Wan with a last frame when a clean
-reveal is needed (choosing-models.md).
+If the same fault returns on the second attempt, do not fall back to
+a second film model that nobody asked for. The coded road: one remake,
+two rewrites, then another shot, or composite the cut-out (M3).
 
 ## The line plan: what a plan names
 
@@ -110,19 +106,21 @@ These are not built here. A plan avoids shots that need them, or names
 them as held for a human or a later tool.
 
 1. **Full 3D scene render of a product** (turntable, studio light, real
-   reflections): the survey of 3D routes sits in the 3D unit; until it
-   is available, product CGI uses the client's photographs (M1 to M3).
-2. **Fluid and smoke simulation** for video: no solver. Liquids and
-   smoke come from film models or plates (S-section).
+   reflections): needs a supplied, scanned or generated model (M4; the
+   blender pack). Without one, the client's photographs (M1 to M3).
+2. **Fluid and smoke simulation** for video: none in the finishing
+   engine. Liquids and smoke come from film models or plates
+   (S-section); bakes are described in the `blender` pack,
+   `b4-liquids-and-sims.md`.
 3. **Video object removal and inpainting** (a clean plate for moving
    footage): only still-based clean plates (C14 to C19).
 4. **3D camera solve** (match moving in free space): only a point or
    planar tracker (C27 to C29).
 5. **Depth for video**: depth-relight works on stills and web layers,
    not on a clip with a moving camera.
-6. **Particle system for video**: a code layer exists for web and
-   motion pieces (particle-form); for a film it is an overlay plate,
-   with limits.
+6. **Particle system for video**: a code layer exists for web and motion
+   pieces (particle-form, words only, 5bd); for a film it is an overlay
+   plate, with limits.
 7. **A measured flicker score on a masked region** is built from
    frame differences by hand: no ready check (S27).
 8. **Cloth and body simulation** for a person in motion: no route;

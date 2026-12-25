@@ -14,7 +14,8 @@ Read them first; the licence of the facility decides the rulebook.
 What the client buys: bookings and trust.
 
 - Rule 1: the doctor, not the brand, is the proof; show real
-  licensed staff with their approved titles.
+  licensed staff with their approved titles, from the client's own
+  photographs with consent, never a generated face.
 - Rule 2: no promise of cure; no before and after for treatments the
   rules do not allow; no superlatives (best, number one) without
   approved proof.

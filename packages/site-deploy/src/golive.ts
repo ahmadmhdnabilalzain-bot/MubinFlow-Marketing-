@@ -1,6 +1,7 @@
 // Go-live (steps 8 to 10). Every free check runs first; a refusal
 // names what is missing and nothing is written. Then: deploy, smoke
 // test, watch, and a rollback the moment a check fails.
+import { clientSite, type OwnSite } from "./own-site";
 import { type Answer, ok, refuse } from "./answer";
 import {
   type Backup, type Deployed, type HostAdapter, HostError, PartialDeploy,
@@ -67,9 +68,15 @@ export type GoLiveInput = {
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
   now: number;
+  /** Given only for our own site; a client's never goes live. */
+  own?: OwnSite;
   /** People's confirmations of the host's own backup, needed when the
    * publish overwrites files the restore point could not copy. */
   hostBackups?: BackupConfirm[];
+  /** Told the host's id for the new release as soon as it has one. */
+  created?: (id: string) => void;
+  /** The publish the confirmations must be for. */
+  attempt?: string;
   /** Where the site's server part answers before the switch; needed
    * when the build has a form. */
   formServer?: string;
@@ -138,12 +145,16 @@ async function watchLive(i: GoLiveInput, http: Http): Promise<string[]> {
 async function putBack(
   a: HostAdapter, i: GoLiveInput, d: Deployed, bad: string[],
 ): Promise<never> {
-  let tail = "";
   try { await a.rollback({ deployed: d, backup: i.backup }); } catch (e) {
-    tail = `; the rollback itself failed (${e instanceof Error
-      ? e.message : "fault"}): the triage seat restores from the backup`;
+    const why = e instanceof Error ? e.message : "fault";
+    if (e instanceof HostError && e.code === "no-earlier-version") {
+      throw new HostError("no-earlier-version", bad.join("; "));
+    }
+    throw new HostError("not-restored", `${bad.join("; ")}; the rollback `
+      + `itself failed (${why}): the triage seat restores from the backup`,
+    e instanceof HostError ? e.files : undefined);
   }
-  throw new HostError("rolled-back", `${bad.join("; ")}${tail}`);
+  throw new HostError("rolled-back", bad.join("; "));
 }
 
 /** A site with a form is not switched until its own handler answers. */
@@ -161,6 +172,8 @@ async function formCheck(http: Http, i: GoLiveInput, forms: string[]):
 export async function goLive(
   o: DeployOptions, i: GoLiveInput,
 ): Promise<Answer<Live>> {
+  const theirs = clientSite(i.own);
+  if (theirs) return theirs;
   const free = freeChecks(i);
   if (!free.ok) return free;
   const forms = formActions(i.files);
@@ -168,7 +181,10 @@ export async function goLive(
   if (!served.ok) return served;
   return withHost(o, i.host, async (a) => {
     let d: Deployed;
-    try { d = await a.deploy(i.files, "live"); } catch (e) {
+    try {
+      d = await a.deploy(i.files, "live", i.created, i.backup.mark,
+        i.backup.seenRef ?? i.backup.liveRef);
+    } catch (e) {
       if (!(e instanceof PartialDeploy)) throw e;
       return putBack(a, i, e.deployed,
         [`the deploy stopped part way: ${e.message}`]);

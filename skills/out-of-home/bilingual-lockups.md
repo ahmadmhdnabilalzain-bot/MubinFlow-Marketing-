@@ -49,8 +49,8 @@ Another emirate or a mall owner may differ: ask for that owner's sheet.
    above English and on the right, taking at least half the space
    [S14500]; elsewhere keep the same height and weight.
 3. Match visual weight: Arabic letters are often smaller at the same
-   point size. Set Arabic one size larger if it looks lighter, and
-   compare both at a distance.
+   point size. For distance reading give Arabic about 20 per cent more
+   letter height than the Latin [judgment], then compare both.
 4. Choose heavy, open Arabic display faces with large counters and no
    thin hairlines; avoid fine calligraphic styles at distance.
 5. Skip diacritics unless needed for meaning; they vanish at distance.
@@ -58,7 +58,8 @@ Another emirate or a mall owner may differ: ask for that owner's sheet.
    (Western 0 to 9 or Eastern). Pick the set the client's audience
    reads; confirm with the Arabic editor pack.
 7. Do not use a literal translation; write the Arabic as its own idea.
-   The copywriter owns the line, the Arabic editor checks it.
+   The copywriter owns the line; it passes the Arabic gate and the
+   Arabic editor's check.
 8. Keep the same word count in each language as far as possible; if
    Arabic is longer, shorten it, do not shrink it.
 9. Phone numbers and URLs stay left to right inside Arabic text; the
@@ -95,11 +96,11 @@ size and distance rather than trust a ratio.
 
 ## The distance test
 
-1. Print the lockup at 1:20 scale on A3; compare at the distance
-   equivalent from the letter-height table in
-   [Glance reading](glance-reading.md).
-2. Ask someone who reads Arabic and someone who reads English only to
-   say what they saw. Done when both name the brand and the offer.
+1. Render the lockup at the size it is seen from the far point, using
+   the letter-height figures in [Glance reading](glance-reading.md).
+2. Give only the picture to fresh automated readers, one asked for the
+   Arabic and one for the English. Done when both name the brand and
+   the offer [judgment].
 3. Then mirror the layout (swap the two lines) and test again;
    whichever is read first is the one to lead with [judgment].
 

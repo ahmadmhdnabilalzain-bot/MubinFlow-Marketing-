@@ -1,0 +1,222 @@
+Lane arabic: every file of skills/arabic-editor and skills/gulf-reader.
+All read whole, first line to last. Base commit ed458680, then merged
+6aa81b1f and mended for the later rulings (scripts wording).
+
+file | read | mended
+skills/arabic-editor/SKILL.md | whole | no change
+skills/arabic-editor/checklists/place-names-gender-numbers.md
+  | whole | no change
+skills/arabic-editor/checklists/pre-handoff.md | whole | no change
+skills/arabic-editor/checklists/review-bilingual.md | whole | no change
+skills/arabic-editor/checklists/review-community.md | whole | no change
+skills/arabic-editor/checklists/review-generated-speech.md | whole | no change
+skills/arabic-editor/checklists/review-titles-and-graphics.md
+  | whole | no change
+skills/arabic-editor/checklists/review-transcreated-advert.md
+  | whole | no change
+skills/arabic-editor/checklists/review-voice-script.md | whole | no change
+skills/arabic-editor/checklists/review-written-copy.md | whole | no change
+skills/arabic-editor/examples/assessment-arabic-rimal.md | whole | no change
+skills/arabic-editor/examples/crisis-recall-review.md | whole | no change
+skills/arabic-editor/examples/daleel-bilingual-advert-review.md
+  | whole | no change
+skills/arabic-editor/examples/rimal-arabic-brand-sheet.md
+  | whole | mended (+12 -12)
+skills/arabic-editor/examples/sahaab-arabic-brand-sheet.md
+  | whole | mended (+5 -5)
+skills/arabic-editor/examples/volume-review-plan.md | whole | no change
+skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md
+  | whole | mended (+5 -3)
+skills/arabic-editor/frameworks/arabic-web-typography.md
+  | whole | mended (+9 -9)
+skills/arabic-editor/frameworks/checklist-marks.md | whole | no change
+skills/arabic-editor/frameworks/diacritics.md | whole | mended (+5 -5)
+skills/arabic-editor/frameworks/gender-and-address.md | whole | mended (+9 -8)
+skills/arabic-editor/frameworks/gulf-dialect-by-placement.md
+  | whole | mended (+2 -5)
+skills/arabic-editor/frameworks/machine-and-translated-arabic.md
+  | whole | mended (+7 -6)
+skills/arabic-editor/frameworks/machine-made-phrasing.md | whole | no change
+skills/arabic-editor/frameworks/mixed-direction-lines.md
+  | whole | mended (+3 -3)
+skills/arabic-editor/frameworks/numerals-dates-currency.md | whole | no change
+skills/arabic-editor/frameworks/punctuation-and-marks.md
+  | whole | mended (+5 -4)
+skills/arabic-editor/frameworks/registers.md | whole | mended (+17 -11)
+skills/arabic-editor/frameworks/religious-and-cultural-phrases.md
+  | whole | mended (+7 -5)
+skills/arabic-editor/frameworks/samples-and-panels.md | whole | mended (+3 -4)
+skills/arabic-editor/frameworks/sector-vocabulary.md | whole | no change
+skills/arabic-editor/frameworks/severity-ranking.md | whole | mended (+2 -2)
+skills/arabic-editor/frameworks/spelling-agreement-grammar.md
+  | whole | no change
+skills/arabic-editor/frameworks/term-base.md | whole | no change
+skills/arabic-editor/frameworks/transliteration-of-names.md
+  | whole | mended (+5 -5)
+skills/arabic-editor/frameworks/uae-address-format.md | whole | no change
+skills/arabic-editor/frameworks/verse-and-poetry.md | whole | no change
+skills/arabic-editor/frameworks/web-ui-and-insurance-terms.md
+  | whole | no change
+skills/arabic-editor/frameworks/writing-for-the-ear.md | whole | mended (+3 -3)
+skills/arabic-editor/library/g4/index.md | whole | no change
+skills/arabic-editor/library/g4/legal-notice-arabic.md | whole | mended (+2 -2)
+skills/arabic-editor/library/g4/review-sector-copy.md | whole | mended (+6 -5)
+skills/arabic-editor/library/g4/sector-copy-reviews.md | whole | mended (+3 -3)
+skills/arabic-editor/library/g4/terms-finance.md | whole | no change
+skills/arabic-editor/library/g4/terms-health.md | whole | mended (+3 -2)
+skills/arabic-editor/library/g4/terms-property-retail.md
+  | whole | mended (+1 -1)
+skills/arabic-editor/library/g4/terms-technology.md | whole | no change
+skills/arabic-editor/library/m1/arabic-search-rules.md | whole | no change
+skills/arabic-editor/library/m1/back-translation.md | whole | no change
+skills/arabic-editor/library/m1/formal-case-endings.md | whole | no change
+skills/arabic-editor/library/m1/greetings-table.md | whole | mended (+5 -3)
+skills/arabic-editor/library/m1/index.md | whole | no change
+skills/arabic-editor/library/m1/m1-examples.md | whole | mended (+1 -1)
+skills/arabic-editor/library/m1/mqm-and-iso-17100.md | whole | mended (+5 -5)
+skills/arabic-editor/library/m1/name-form-choice.md | whole | no change
+skills/arabic-editor/library/m1/nlp-tools-and-corpora.md | whole | no change
+skills/arabic-editor/library/m1/official-titles.md | whole | no change
+skills/arabic-editor/library/m1/play-culture-and-name-check.md
+  | whole | no change
+skills/arabic-editor/library/m1/play-formal-copy-review.md
+  | whole | mended (+3 -3)
+skills/arabic-editor/library/m1/play-strings-and-print-proof.md
+  | whole | mended (+3 -3)
+skills/arabic-editor/library/m1/sentence-order-and-readability.md
+  | whole | no change
+skills/arabic-editor/library/m1/slang-and-youth-arabic.md
+  | whole | mended (+7 -5)
+skills/arabic-editor/library/m1/speech-phoneme-hints.md | whole | no change
+skills/arabic-editor/library/m1/terms-to-avoid.md | whole | mended (+2 -3)
+skills/arabic-editor/library/m1/translation-memory-and-cat.md
+  | whole | no change
+skills/arabic-editor/library/m1/ui-strings-and-print-proof.md
+  | whole | no change
+skills/arabic-editor/library/m1/verbs-and-prepositions.md | whole | no change
+skills/arabic-editor/playbooks/assess-new-client.md | whole | no change
+skills/arabic-editor/playbooks/build-arabic-brand-sheet.md | whole | no change
+skills/arabic-editor/playbooks/coach-authors-on-recurring-faults.md
+  | whole | no change
+skills/arabic-editor/playbooks/handle-disagreement-with-author.md
+  | whole | no change
+skills/arabic-editor/playbooks/maintain-term-base.md | whole | no change
+skills/arabic-editor/playbooks/review-at-volume.md | whole | no change
+skills/arabic-editor/playbooks/review-bilingual-equivalence.md
+  | whole | mended (+7 -7)
+skills/arabic-editor/playbooks/review-crisis-statement.md
+  | whole | mended (+1 -1)
+skills/arabic-editor/playbooks/review-generated-speech.md
+  | whole | mended (+2 -2)
+skills/arabic-editor/playbooks/review-lettering-and-subtitles-in-motion.md
+  | whole | mended (+1 -1)
+skills/arabic-editor/playbooks/review-replies-and-community.md
+  | whole | mended (+2 -1)
+skills/arabic-editor/playbooks/review-timed-text.md | whole | no change
+skills/arabic-editor/playbooks/review-titles-and-graphics.md
+  | whole | mended (+3 -3)
+skills/arabic-editor/playbooks/review-transcreated-advert.md
+  | whole | mended (+3 -2)
+skills/arabic-editor/playbooks/review-voice-script.md | whole | no change
+skills/arabic-editor/playbooks/review-website-arabic.md | whole | no change
+skills/arabic-editor/playbooks/review-written-copy.md | whole | mended (+4 -4)
+skills/arabic-editor/playbooks/run-the-arabic-gate.md | whole | mended (+9 -3)
+skills/arabic-editor/playbooks/site-audit-fix-list.md | whole | no change
+skills/arabic-editor/playbooks/voice-lexicon-and-normalisation.md
+  | whole | no change
+skills/arabic-editor/scripts/audit-markers.test.mjs | whole | no change
+skills/arabic-editor/scripts/bidi-class.mjs | whole | no change
+skills/arabic-editor/scripts/bidi-class.test.mjs | whole | no change
+skills/arabic-editor/scripts/dialect-markers.mjs | whole | no change
+skills/arabic-editor/scripts/dialect-markers.test.mjs | whole | no change
+skills/arabic-editor/scripts/joining-scan.mjs | whole | no change
+skills/arabic-editor/scripts/joining-scan.test.mjs | whole | no change
+skills/arabic-editor/scripts/mqm-score.mjs | whole | no change
+skills/arabic-editor/scripts/mqm-score.test.mjs | whole | no change
+skills/arabic-editor/scripts/rate-periods.mjs | whole | no change
+skills/arabic-editor/scripts/rate-periods.test.mjs | whole | no change
+skills/arabic-editor/scripts/search-key.mjs | whole | no change
+skills/arabic-editor/scripts/search-key.test.mjs | whole | no change
+skills/arabic-editor/scripts/sector-claims-scan.mjs | whole | no change
+skills/arabic-editor/scripts/sector-claims-scan.test.mjs | whole | no change
+skills/arabic-editor/scripts/strip-marks.mjs | whole | no change
+skills/arabic-editor/scripts/strip-marks.test.mjs | whole | no change
+skills/arabic-editor/scripts/text-hygiene.mjs | whole | no change
+skills/arabic-editor/scripts/text-hygiene.test.mjs | whole | no change
+skills/arabic-editor/scripts/translated-tells.mjs | whole | no change
+skills/arabic-editor/scripts/translated-tells.test.mjs | whole | no change
+skills/arabic-editor/sources.md | whole | mended (+20 -0)
+skills/arabic-editor/templates/arabic-brand-sheet.md | whole | mended (+2 -2)
+skills/arabic-editor/templates/assessment-arabic.md | whole | no change
+skills/arabic-editor/tools.md | whole | mended (+2 -2)
+skills/arabic-editor/uae.md | whole | mended (+15 -11)
+skills/gulf-reader/SKILL.md | whole | no change
+skills/gulf-reader/checklists/gulf-read-before-release.md
+  | whole | mended (+4 -2)
+skills/gulf-reader/checklists/read-checklist.md | whole | mended (+2 -2)
+skills/gulf-reader/examples/anbar-award-entry-read.md | whole | mended (+4 -4)
+skills/gulf-reader/examples/daleel-reel-read.md | whole | mended (+1 -1)
+skills/gulf-reader/examples/hayyak-double-charge-reply-read.md
+  | whole | mended (+2 -1)
+skills/gulf-reader/examples/rimal-caption-read.md | whole | mended (+2 -1)
+skills/gulf-reader/frameworks/address-and-honorifics.md
+  | whole | mended (+10 -8)
+skills/gulf-reader/frameworks/attested-usage.md | whole | mended (+7 -2)
+skills/gulf-reader/frameworks/dialect-markers-by-country.md | whole | no change
+skills/gulf-reader/frameworks/emirati-markers.md | whole | mended (+4 -2)
+skills/gulf-reader/frameworks/humour-and-wordplay.md | whole | mended (+5 -4)
+skills/gulf-reader/frameworks/locale-data-and-nlp-releases.md
+  | whole | no change
+skills/gulf-reader/frameworks/names-and-transliteration.md | whole | no change
+skills/gulf-reader/frameworks/numerals-and-dates.md | whole | no change
+skills/gulf-reader/frameworks/ramadan-and-eid-tone.md | whole | mended (+7 -7)
+skills/gulf-reader/frameworks/register-by-audience-and-channel.md
+  | whole | mended (+24 -20)
+skills/gulf-reader/frameworks/sector-readings.md | whole | mended (+2 -1)
+skills/gulf-reader/frameworks/sensitivities.md | whole | mended (+24 -25)
+skills/gulf-reader/frameworks/website-culture-and-trust-cues.md
+  | whole | no change
+skills/gulf-reader/frameworks/words-that-shift-meaning.md
+  | whole | mended (+7 -5)
+skills/gulf-reader/library/g11/example-read-nakhla-eid-adha.md
+  | whole | no change
+skills/gulf-reader/library/g11/index.md | whole | no change
+skills/gulf-reader/library/g11/playbook-read-a-culture-line.md
+  | whole | no change
+skills/gulf-reader/library/g4/heritage-and-identity.md | whole | no change
+skills/gulf-reader/library/g4/index.md | whole | no change
+skills/gulf-reader/library/g4/islamic-calendar-tone.md | whole | mended (+6 -5)
+skills/gulf-reader/library/g4/read-a-sector-line.md | whole | no change
+skills/gulf-reader/library/g4/sector-and-culture-reads.md | whole | no change
+skills/gulf-reader/library/g4/sector-word-lists-1.md | whole | no change
+skills/gulf-reader/library/g4/sector-word-lists-2.md | whole | no change
+skills/gulf-reader/library/g4/values-and-imagery.md | whole | mended (+3 -2)
+skills/gulf-reader/library/l10/index.md | whole | no change
+skills/gulf-reader/library/l10/panel-and-split-verdicts.md
+  | whole | mended (+4 -4)
+skills/gulf-reader/library/l10/read-a-voice-over.md | whole | mended (+1 -1)
+skills/gulf-reader/library/l10/read-hashtags-and-handles.md | whole | no change
+skills/gulf-reader/library/l10/slang-table.md | whole | no change
+skills/gulf-reader/library/l10/translated-and-light-fixes.md | whole | no change
+skills/gulf-reader/library/l10/usage-check-recipes.md | whole | no change
+skills/gulf-reader/library/l10/worked-reads.md | whole | no change
+skills/gulf-reader/playbooks/mark-findings-and-unsure.md | whole | no change
+skills/gulf-reader/playbooks/read-a-business-website.md | whole | no change
+skills/gulf-reader/playbooks/read-a-crisis-reply-set.md | whole | mended (+9 -8)
+skills/gulf-reader/playbooks/read-a-piece.md | whole | mended (+4 -2)
+skills/gulf-reader/playbooks/read-what-a-gulf-audience-says.md
+  | whole | no change
+skills/gulf-reader/playbooks/work-with-the-editor.md | whole | no change
+skills/gulf-reader/scripts/panel-verdict.mjs | whole | no change
+skills/gulf-reader/scripts/panel-verdict.test.mjs | whole | no change
+skills/gulf-reader/sources.md | whole | mended (+40 -0)
+skills/gulf-reader/templates/review-attested-usage-sheet.md | whole | no change
+skills/gulf-reader/templates/review-read-report.md | whole | no change
+skills/gulf-reader/tools.md | whole | no change
+skills/gulf-reader/uae.md | whole | mended (+2 -1)
+
+Exam files mended (old answers):
+evals/arabic-editor/questions-bar.md
+evals/arabic-editor/website-questions.md
+evals/gulf-reader/d19-questions.md
+evals/gulf-reader/d37-questions.md

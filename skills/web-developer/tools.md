@@ -17,7 +17,9 @@ program can do, pitfalls.
   workspaces, tags, triggers, variables, folders, clients, container
   versions, environments and permissions; it has quotas. [S62] An
   agent may create a workspace and a version; publishing is a Tier 2
-  action under [auto-fix limits](frameworks/auto-fix-limits.md).
+  action under [auto-fix limits](frameworks/auto-fix-limits.md), on our own
+  site; on
+  a client's, the client publishes (4rz).
 - API quota, read 2026-12-14: 10,000 requests per project per day and
   0.25 queries per second per project; an over-quota call returns 403.
   Batch a container change into one workspace, and back off on 403
@@ -84,10 +86,16 @@ program can do, pitfalls.
 - Security scanner: the MDN HTTP Observatory. [S128]
 - Structured data: Rich Results Test. [S36]
 - Program access: PageSpeed Insights and Lighthouse can run from the
-  command line or an API; Search Console has an API. Use for scheduled
-  checks; do not hammer production. [unverified]
+  command line or an API; Search Console has an API. Use for checks
+  before hand-over (after it we watch nothing); do not hammer
+  production. [unverified]
 
 ## WordPress
+
+These commands run on our own site or a copy the client gives us, never
+on a client's live site (4rz); the same holds for Shopify below.
+
+
 
 - Admin plus WP-CLI: `wp core update`, `wp plugin update --all
   --dry-run`, `wp db export`, `wp search-replace --dry-run`. [S24][S25]
@@ -163,8 +171,8 @@ and the `preview` of `site_check`.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address`, `view` (`desktop` or `mobile`) and, if wanted,
-  `widths` (any of the eight: 320, 375, 414, 768, 1024, 1280, 1440,
-  1920), each adding a picture and a sideways-scroll flag.
+  `widths` (any width of the list: 320, 390, 768, 844 sideways, 1024,
+  1440, 1920), each adding a picture and a sideways-scroll flag.
 - Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, your
@@ -187,8 +195,8 @@ fetch, and artifacts.
 - Use: design files, variables as tokens, components, prototypes; Dev
   Mode gives developers measurements, code and ready statuses. [S196]
   [S197][S198] Figma also lists Make (prompt to code) and Sites.
-- Agent: the client's or agency designer works the file from the
-  agent's token table, wireframe outline and component specs; the
+- Agent: the client's designer or the `graphic-designer` works from
+  the agent's token table, wireframe outline and component specs; the
   agent reviews exported screens. See
   [design system](frameworks/design-system-and-tokens.md).
 
@@ -203,8 +211,9 @@ fetch, and artifacts.
 ### Lottie, dotLottie, Rive, CSS and View Transitions
 - Use: motion at small weight; Rive adds a runtime to weigh. [S204]
   [S205][S193]
-- Agent: writes the motion spec and weight cap; a motion designer
-  makes the file; the agent checks load effect with `site_speed`.
+- Agent: writes the motion spec and weight cap; the file is supplied
+  by the client or made as film by the film models; the agent checks load effect
+  with `site_speed`.
 
 ### Heatmaps and session recordings (Microsoft Clarity and similar)
 - Use: where clicks, scrolls and rage clicks fall; recordings of
@@ -271,8 +280,9 @@ walk and blind task visitors (`docs/standards/automated-review.md`).
 - **Prefer what exists**: use an existing tool or platform feature;
   add another only with a written reason: the job, and why the
   current tools fail it. [judgment]
-- **Free first**: use free tiers and open tools; a paid tool is named
-  and settled by the managing-director agent before use.
+- **Free first**: use free tiers and open tools; a new paid tool or
+  plan is named with its cost; buying it is the owner's decision, never
+  a step of an order.
 - **Lab or field**: lab tools find causes; field data decides whether
   there is a problem.
 - **Does not fit**: logged-in or paid-media accounts the agent cannot

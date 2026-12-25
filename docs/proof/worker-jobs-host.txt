@@ -1,0 +1,50 @@
+The real serveWorker, stand-in doors, one made-up client, Monday 28 Dec 2026 10:00 Gulf.
+
+== health report, one line a job
+job:read-day: on: joined
+job:read-post: on: joined
+job:pacing-watch: on: joined
+job:pacing-week: on: joined
+job:trend-watch: on: joined
+job:voice-watch: not-connected: the job cannot run: no watchVoices is joined
+job:rival-study: on: joined
+job:website-order: not-connected: the job cannot run: no websiteOrders is joined
+job:logo-order: on: joined
+job:search-order: not-connected: the job cannot run: no searchOrders is joined
+job:social-order: on: joined
+job:social-insights: not-connected: the job cannot run: no insightsSync is joined
+job:schedule-order: not-connected: the job cannot run: no scheduleOrders is joined
+job:ads-order: on: joined
+job:ads-run: on: joined
+job:ads-close: on: joined
+job:ads-report: on: joined
+job:ads-figures: on: joined
+job:ads-listen: not-connected: the job cannot run: no adsListen is joined
+job:ads-commerce: not-connected: the job cannot run: no adsCommerce is joined
+job:ads-crisis: on: joined
+job:disk-clean: not-connected: the job cannot run: no cleanDisk is joined
+job:actions-due: on: joined
+
+== ports the jobs called
+adsOrders
+logoClient
+logoOrders
+pacing
+platforms
+posts
+refreshRivals
+socialOrders
+startTrendWatch
+
+== job states kept by the clock jobs
+-/actions-due: done
+-/support-answer: done
+demo-bakery/disk-clean: not-connected (not connected: the pod's disk has no storage connected)
+demo-bakery/pacing-watch: done
+demo-bakery/pacing-week: done
+demo-bakery/read-day: not-connected (not connected: no platform is linked)
+demo-bakery/rival-study: retrying (the client's kind or city is not fixed from its profile)
+demo-bakery/trend-watch: done
+demo-bakery/voice-watch: not-connected (not connected: the voice check is off: this host has no ElevenLabs key)
+
+== worker log

@@ -29,7 +29,8 @@ a significant edit [S4004].
    to leave learning [S4004]. Divide the weekly budget by the cost
    per result and write which cost it is (goal, estimate or last
    month's actual); if the answer is under 50, merge ad sets until it is
-   not (use `../../scripts/learning-feasibility.mjs`).
+   not; the check runs on your text
+   (`../../scripts/learning-feasibility.mjs`).
 2. Separate by money, not by mood: prospecting and existing-customer
    work are separate where the definitions are given (custom
    audiences), because one blended number hides which is paying.

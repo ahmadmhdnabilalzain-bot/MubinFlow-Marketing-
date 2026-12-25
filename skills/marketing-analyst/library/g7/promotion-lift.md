@@ -46,7 +46,7 @@ margin; report profit lift in AED, not unit lift.
 ## Own run on 2026-12-13
 statsmodels 0.15, 200 invented weekly points, true elasticity -1.8:
 log-log OLS gave -1.73, interval -1.85 to -1.61, so a 10 percent cut
-would lift units about 17 percent in range. Margin and halo were not
+would lift units about 20 percent in range. Margin and halo were not
 modelled.
 
 Sources: [S6207], [S6206].

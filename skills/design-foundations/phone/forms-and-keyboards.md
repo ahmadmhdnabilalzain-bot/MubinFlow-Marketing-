@@ -77,9 +77,9 @@ Ask for the right keyboard with `type`, `inputmode` and `enterkeyhint`:
 
 ## UAE
 
-- Phone: accept +971 and local formats; mobile numbers start 05x; show a
-  hint "050 123 4567"; store in one canonical form. Wrap displayed numbers
-  in `dir="ltr"`.
+- Phone: accept +971, any other country code and local formats; UAE
+  mobile numbers start 05x; show a hint "050 123 4567"; store in one canonical
+  form. Wrap displayed numbers in `dir="ltr"`.
 - Emirates ID and address fields: ask only when the law or the service
   needs it; the address needs area, building and a map pin more than a
   postcode (the UAE has none in common use). [judgment]
@@ -88,17 +88,18 @@ Ask for the right keyboard with `type`, `inputmode` and `enterkeyhint`:
 - Two languages: the form switches direction with the page; keep the
   same fields and error codes in both.
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 - `inputmode` is baseline since December 2021. Values: `none`, `text`
   (default), `decimal`, `numeric` (digits 0 to 9 only), `tel`,
   `search`, `email`, `url`. It only picks the keyboard and enforces no
   validity; to require a data type use the matching `<input>` type
   [S16002].
-- WCAG 2.2 criterion 2.5.8 (AA): a pointer target is at least 24 by 24
+- WCAG 2.2 criterion 2.5.8 (AA): a pointer target measures 24 by 24
   CSS pixels, unless spacing leaves a 24 px circle around it free of
   other targets, or it is inline text or equivalent to another control
-  [S16006]. The pack's 44 and 48 px are judgment above that line.
+  [S16006]. Ours is higher: 44 px for anything tapped on a
+  phone, 48 for the main action.
 
 ## Choosing
 
@@ -112,8 +113,9 @@ Ask for the right keyboard with `type`, `inputmode` and `enterkeyhint`:
 - Form or button: a call or WhatsApp button for a local service that
   answers fast; a form for a quote that needs details; both, with the
   button first, when the client wants calls.
-- One page or steps: one page up to six fields; steps with a progress
-  line beyond that, one decision per screen.
+- One page or steps: one page up to 7 fields; steps with a progress
+  line from 8, one decision per screen. A first enquiry form asks 3 to 5
+  fields unless each extra answer changes what happens next.
 - Select, radio or text: radio buttons up to seven fixed options; a
   select above that; free text when the list cannot be complete.
 

@@ -1,5 +1,7 @@
 # Store listing: fields, limits and assets
 
+Advice only: app store work is not a service we sell (4vi).
+
 Verified: 2026-12-14. Limits change with each console release; open the
 cited page before a listing goes to a client.
 
@@ -38,8 +40,8 @@ variants and tests are in
   inner display). The page says screenshots become required from
   April 2027 for apps built with the iOS 27.1 SDK or later; plan the
   capture before then and do not promise it to a client as final.
-- Images cannot carry an alpha channel or transparency. Flatten the
-  PNG from Figma before upload or the console rejects it.
+- Images cannot carry an alpha channel or transparency. Flatten the PNG
+  before upload or the console rejects it.
 - An app preview is a video of up to 30 seconds, captured on device;
   up to three per product page; it autoplays muted, so the first
   seconds must work without sound. [S10]
@@ -62,12 +64,12 @@ variants and tests are in
 
 ## Decisions
 
-1. **Which locale first.** Build English and Arabic listings together.
-   Each store indexes a localisation as its own text [judgment], so an
-   Arabic listing is a second chance to rank, not a translation of the
-   first. Write the Arabic from the user's search words
-   ([aso-keywords](aso-keywords.md)), not from the English title.
-   [judgment]
+1. **Which locale first.** Build a listing for each language the client
+   chose (5bf). Each store indexes a localisation as its own text
+   [judgment], so an Arabic listing, where chosen, is a second chance to
+   rank, not a translation of the first. Write the Arabic from the
+   user's search words ([aso-keywords](aso-keywords.md)), not from the
+   English title. [judgment]
 2. **Screenshots tell a story in the first three frames.** On Apple
    search results the first screenshots show beside the name; judge the
    first three as one ad. [judgment]
@@ -85,8 +87,8 @@ variants and tests are in
 - A rejected update because screenshots show features the build does
   not have. Check against the build before submitting.
 - Listing in Arabic that is a machine translation of the English
-  title: run it through `packages/arabic-check` and the reader panel
-  (`packages/reader-panel`), checked by automated readers
+  title: run it through the Arabic gate (`packages/arabic-check`, with
+  its second model check)
   ([uae-market](../uae-market/SKILL.md) languages file).
 - A new device size missing, so screenshots look scaled. Re-read S1.
 
@@ -136,7 +138,7 @@ date read before acting.
   in Store settings restricts that.
 
 ## Choosing
-- Arabic-first utility app for UAE residents: Arabic and English
+- Arabic-first utility app, both languages chosen: Arabic and English
   listings from the start; screenshots from the Arabic build. Not a
   single English listing with Arabic text in the first screenshot.
 - Subscription app with a launch offer: put the offer in promotional

@@ -1,5 +1,9 @@
 # Addition (LEDGER 4dw): inquiry, estimate, pay first, change orders
 
+Note (2026-12-24): dated study. There is no change order: extra work is a
+new order, paid first. Only the two social package prices are shown to a
+client.
+
 Lead's message to SV3, 2026-12-11. Applies to website, logo and
 profile. Billing facts read 2026-12-11 from `packages/marketing/src/
 marketing/services/billing*.ts`, `packages/engine/src/marketing/
@@ -11,7 +15,7 @@ billing-rules.ts`, `packages/pay-stripe/README.md`.
    short brief, chosen colours, optional reference links (read by
    Firecrawl, as data). Stored as the first part of `client-brief`
    (a new `inquiry` section, no new artifact). Nothing is paid.
-2. **Automatic estimate**: the Costing Analyst builds the sheet from
+2. **Automatic estimate**: the Project Manager builds the sheet from
    the inquiry's scope variables (route files, "Costed"); price =
    total x 5, rounded up to AED 10, plus the sold rounds as their own
    line. Shown as `service-plan` in counts, never cost or multiplier
@@ -27,12 +31,8 @@ billing-rules.ts`, `packages/pay-stripe/README.md`.
 4. **Beyond the estimate**: a `change-order` (kept in every route),
    costed and x 5 the same way, shown to the client; a second charge
    by the same path; work on it starts when it succeeds.
-5. **Refunds**: the existing rules, unchanged: the operator's alone,
-   never above what is left of the charge, with a reason and a credit
-   note (`billing-refund.ts`). Whether unused rounds or a cancelled
-   route are refundable is a policy for the owner [judgment]: lean,
-   refund the part not yet worked, by the operator, with the work
-   done kept by us.
+5. **Refunds**: none. We give no refund and no credit; a provider's
+   own reversal is a notice only (4no).
 
 ## 2. What billing does today (so the change is small)
 
@@ -96,7 +96,7 @@ billing-rules.ts`, `packages/pay-stripe/README.md`.
 
 ## 4. Costing pack and artifacts
 
-- `skills/costing-analyst/`: a playbook "estimate from an inquiry"
+- `skills/costing/`: a playbook "estimate from an inquiry"
   (scope variables from thin input, the question list, when to refuse
   to estimate); the sheet template gains an "order" header (route,
   rounds sold, apart lines); a variance rule: work that trends past

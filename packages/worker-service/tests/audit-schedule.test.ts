@@ -140,16 +140,18 @@ describe("publishing an approved post", () => {
     expect((await t.state())!.attempts["a"]).toBe(1);
   });
 
-  it("stops after three refusals and says so to operations", async () => {
+  it("retries once, then hands the post to the client", async () => {
     const t = await started({ post: "refuse" });
     let ran = await t.tick();
     for (let i = 0; i < 6; i++) {
       if (t.units[i]) await t.run(t.p, i);
       ran = await t.tick();
     }
-    expect(t.units).toHaveLength(3);
+    expect(t.units).toHaveLength(2);
     expect((await t.msgs()).filter((k) => k.includes("held/a/")))
-      .toHaveLength(3);
+      .toHaveLength(1);
+    expect((await t.msgs()).filter((k) => k.includes("yourself/a")))
+      .toHaveLength(1);
     expect(ran[0]).toMatchObject({ state: "gave-up" });
   });
 

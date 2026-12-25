@@ -1,7 +1,7 @@
 # Rubric (fix wave 4, W4): design-foundations
 
 Marks: File, Line, Complete, then a level 0 to 3. A pack passes when no
-scenario scores 0 and the mean is at least 2.5.
+scenario scores 0 and the mean is at least 2.7.
 
 ## W4-1: component fill
 - File: interface/uae-design-system.md, section component colour.

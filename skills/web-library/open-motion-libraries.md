@@ -37,7 +37,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Built with: Motion stagger()
 - Speed: pure arithmetic; cached per list length
 - Phone: pass the real column count so the ripple matches the layout
-- Arabic: from "last" in the DOM becomes the visual start in rtl
+- Arabic: in rtl "first" starts at the right, "last" at the left
 - Use for: grid reveals, menu and card entrances
 
 ### Inertia scroll and its switches (github.com/darkroomengineering/lenis)
@@ -58,7 +58,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: one frame loop for the whole page, shared with other tweens
 - Phone: leave touch native; smoothing on touch fights browsers
 - Arabic: horizontal mode must be given the right-to-left origin
-- Use for: every site that scrolls with effects
+- Use for: reference only; our builds keep native scroll
 
 ### Spring easing from a plain CSS function (github.com/argyleink/open-props)
 - Source: https://github.com/argyleink/open-props, licence MIT

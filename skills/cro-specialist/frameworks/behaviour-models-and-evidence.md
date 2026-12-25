@@ -41,7 +41,7 @@ is a candidate for a test or user research, not a plain fix.
   Use for tap targets and thumb reach; it is physics, not marketing
   psychology. Targets: see [page speed and mobile](page-speed-and-mobile.md).
 - Peak-end rule: people judge an experience by its peak and its end
-  (the cold-water study; about 80% chose to repeat the trial with the
+  (the cold-water study; most chose to repeat the trial with the
   milder ending) [judgment on transfer to web pages; the NN/g article
   gives no web test data]. Use: make the confirmation step and the
   first message after enquiry excellent, because it is the "end" the

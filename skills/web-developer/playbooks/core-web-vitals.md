@@ -9,7 +9,8 @@ the render order, "Critical path in four lines".
 **Trigger**: a field report shows a vital outside "good", a client
 complains of slowness (Sahaab's mobile site), or an ad page's bounce is high.
 **Inputs**: URL list, analytics, field data (Search Console, PageSpeed
-Insights), hosting access (`access-checklist`), the latest
+Insights), the client's host settings as they report them (we take no
+hosting access, 4qt), the latest
 `optimisation-plan` when it names pages to speed up, `cro-audit`
 when a page's conversion is the reason.
 **Output**: before and after measurements and a change list, in the
@@ -19,8 +20,9 @@ when a page's conversion is the reason.
 
 LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
 percentile of real visits, mobile and desktop separately. [S1][S2] That
-is Google's floor. Our bar is LCP within 1 s unthrottled and pages under
-2 MB (judge floor). [judgment] Search
+is Google's floor and our throttled pass line; our target is LCP within
+1 s unthrottled. No whole-page weight ceiling: plain booking and buying
+pages without 3D keep the landing and store budgets. [judgment] Search
 Console's report uses real-user data and lets you start a 28-day
 validation after a fix. [S145]
 
@@ -51,8 +53,9 @@ Runtime upkeep (listeners, re-renders, layers) is in
 3. **Pick the weakest vital** and use its decision list below. Do one
    change at a time; re-measure each. Done when the change moves the
    lab number.
-4. **Ship, then wait.** Field data lags 28 days; check Search Console's
-   validation. Done when the report reaches "good" or you have a reason.
+4. **Ship, then wait.** Field data lags 28 days; on our own site check
+   Search Console's validation, on a client's tell them to (4rz). Done when the
+   report reaches "good" or you have a reason.
 
 ## Field gaps
 
@@ -100,7 +103,7 @@ sub-parts by share and act on the largest:
 Invented case: origin LCP 3.0 s = first byte 1.2, load delay 0.2, load
 time 1.0, render delay 0.6. First byte is 40%: first fix is edge caching
 of the HTML with a Dubai location, measured by first byte under 0.6 s
-from a UAE phone. Second: ask for page-level data for the three
+in field data from UAE visitors. Second: ask for page-level data for the three
 templates. Third in rank: load time, an image-size pass.
 
 ## LCP
@@ -139,7 +142,7 @@ write yours).
 
 The 96 KB is for the whole first load of the hero's dependencies
 after the round trip, so aim for a hero of about 60 KB (AVIF, sized
-to the slot), two font files of 30 KB at most, and inline critical
+to the slot), two subsetted font files (aim 30 KB each), and inline critical
 CSS. If a part misses, move the saving to it from another part and
 re-test. Done when the lab run shows the four parts and the sum is
 1.2 s or less on three runs; field data comes later. [judgment]

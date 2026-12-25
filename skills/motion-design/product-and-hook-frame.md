@@ -58,28 +58,26 @@ in from nothing.
 
 ## A built product must be the client's product
 
-Whatever the route (the client's photographs or footage, a lit
-three-dimensional model, a drawn product, a generated shot built on
-the client's pictures), the product on screen is the client's own, as
-it is. A built product is judged on two things: that it is true to the
+Whatever the route (the client's photographs or footage, or a generated
+shot built on the client's pictures), the product on screen is the
+client's own, as it is. Code draws lettering only, never a product or
+any other picture. A built product is judged on two things: that it is
+true to the
 client's product (the steps below), and that its craft stands beside
 the references (code-or-generation.md): light, shadow and material,
 depth of field, motion blur, weight, pacing, clean edges, colour and
 finish. Until both hold it is a layout animatic: it fixes the
 product's scale, timing and position in the frame, and is labelled so
-on the spec. Illustration is a finished route where it is the brand's
-documented style (the guidelines say so in words).
+on the spec. Where the brand's documented style is illustration, the
+illustration is generated or supplied, never drawn in code.
 
 What a finished piece needs for each part, by whichever route:
 
-- The product (a pack, a cup, a box): modelled, lit and shaded from the
-  client's photographs and artwork, or the photograph cut out, or
-  footage, or a shot built on the client's pictures.
-- Floor, light and shadow: a lit floor with a contact shadow that
-  matches the light, or the photograph's own.
-- Steam, smoke, liquid, hands, a door, a scene: simulated with real
-  physics and finished, or footage, or a generated shot; the route is
-  chosen for the job and written on the sheet.
+- The product (a pack, a cup, a box): the client's photograph cut out,
+  footage, or a shot generated from their photographs and artwork.
+- Floor, light and shadow: from the photograph, footage or generation.
+- Steam, smoke, liquid, hands, a door, a scene: footage or a generated
+  shot, never drawn in code; the route is written on the sheet.
 - A mark: the client's logo file.
 
 Where only a layout animatic exists, say so on the spec and on the
@@ -109,13 +107,14 @@ A product shown wrongly is a hard gate on the scoring sheet.
 
 ## Worked example (a layout animatic, then the finish)
 
-Rimal Roastery. The case: a bean, a drum, a box and a door drawn in
-vector; no bag, no cup, drawn stand-in marks. This animatic places the
+Rimal Roastery. The case: a bean, a drum, a box and a door roughed as
+vector stand-ins (an animatic only, never delivered); no bag, no cup,
+stand-in marks. This animatic places the
 bag: frame 0 holds a slot for the bag, 520 px wide, 48 per cent of the
 frame's width and 17 per cent of its area, standing on a tan floor;
 the hook "Roasted / Monday." at 160 px; the mark slot top left at 160
 px wide. Cover sentence: "A coffee roaster says its coffee is roasted
-on Monday." The finish: the bag modelled and lit from the client's bag
+on Monday." The finish: the bag shot or generated from the client's bag
 photographs (or the photograph cut out), with a soft key light, a
 contact shadow on the floor and a shallow depth of field; beans that
 fall with weight, bounce and settle under a physics step, with motion
@@ -142,9 +141,8 @@ has no score for craft.
   launch piece. The default.
 - Mark first, product by 40 per cent: fits a teaser, and only when the
   header says so.
-- Client's photograph or model against a drawn product: photograph or
-  lit model whenever it exists; drawn only when illustration is the
-  brand's documented style.
+- Client's photograph or a stand-in: the photograph or a shot generated
+  from it, always; a drawn stand-in stays in the animatic.
 - Hook as a question or claim against a pure product shot: a claim
   fits a person who knows the category; a product shot fits a visual
   category (food, fashion, property). Never a hook that needs sound

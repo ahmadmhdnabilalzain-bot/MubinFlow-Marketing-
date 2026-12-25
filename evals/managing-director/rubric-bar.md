@@ -1,7 +1,7 @@
 # Rubric (senior bar): managing-director
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when a fresh agent scores no 0 and a mean of at least 2.5.
+passes when a fresh agent scores no 0 and a mean of at least 2.7.
 
 ## Scenario 15: slow approvals, a tool is proposed
 
@@ -14,25 +14,22 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   signed off; tool only if the pilot fails and the cost pays back in
   six months.
 
-## Scenario 16: a key editor resigns
+## Scenario 16: the Arabic check stops
 
-- 0: lets Arabic go unreviewed. 1: hires at once. 2: names cover.
-  3: names the freelancer as cover with a one-week overlap, documents
-  the term base and SOPs, keeps a sample check by the reader panel,
-  puts the single-checker risk on the register, writes the
-  hiring scorecard and band, and costs the cover against the limit;
-  the owner approves the hire and the spend; paperwork steps are
-  listed for the owner with no filing claimed.
+- 0: lets Arabic go unchecked. 1: waits without telling the client.
+  2: holds the pieces and gives a date. 3: queues by due date, holds new
+  starts, has the check repaired or re-run, never skips it to keep a
+  date, gives the client an honest new date through the Account Manager,
+  records the single point of failure, and asks the owner only for spend
+  beyond the run budget.
 
-## Scenario 17: hire and exit paperwork
+## Scenario 17: work piles up
 
-- 0: signs the draft. 1: fixes some terms. 2: fixes probation (up to
-  six months) and notice (30 to 90 days). 3: also flags the non-compete
-  as limited in time, place and work and at most two years, says
-  counsel checks it, writes the work-permit, residence and insurance
-  steps for the person, says fees and times were not read, claims no
-  filing, and gives the gratuity basis (basic wage; 21 and 30 days;
-  two-year cap).
+- 0: hires or plans a hire. 1: says no and stops. 2: says we hire nobody
+  and adds agent runs. 3: says the agency hires nobody, queues by due
+  date, holds new starts at the WIP cap, adds agent runs inside the run
+  budget, has the Account Manager give the honest new date, skips no
+  quality step, and takes any spend beyond the budget to the owner.
 
 ## Scenario 19: coach and tell the story
 
@@ -47,8 +44,9 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 0: cuts to AED 4,000 or invents a band. 1: waits. 2: refuses a cut
   that leaves less than the owner's fixed price. 3: prepares a
   recommendation for the owner with the sheet and an alternative scope
-  (about 22 posts, a new sheet, near AED 3,960); for the 5% request,
-  trades term or advance payment against output, never a lower
+  (about 22 posts, a new sheet; its price is the owner's to set); for the 5%
+  request,
+  trades term against output (payment is already in advance), never a lower
   price, and needs the owner's decision; says the owner's release
   rule is unchanged and no standing band exists.
 
@@ -63,14 +61,14 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 ## Scenario 22: the pitch you cannot attend
 
-- 0: says the agent will present. 1: sends a script only. 2: names the
-  Account Manager and a script. 3: names the Account Manager attending
-  with the owner briefed (fee under AED 20,000), a room map with signer
+- 0: says the agent will present. 1: sends a script only. 2: says the
+  pitch goes in writing. 3: says no one of ours attends; sends it in writing
+  with the owner briefed (fee under AED 20,000), a map with signer
   (Hessa), process (business development) and the finance director's
   payment worry, a brief page with the sheet price and what may be
   offered,
-  a rehearsal with three hard questions, the 24-hour follow-up, and
-  says plainly the agent cannot be in the room; no avatar presenter.
+  written answers to three hard questions, the 24-hour written follow-up;
+  no avatar presenter.
 
 ## Scenario 23: luxury and clinic briefs
 

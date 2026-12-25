@@ -1,4 +1,5 @@
 // What each mode promises: size, rate, blur, encoder settings.
+import { CLASSES } from '../../../../tools/lib/frame-rate.mjs';
 import type { CaptureSpec } from './capture';
 import type { EncodeSpec } from './encode';
 import type { SceneMode, SceneOptions, VideoSpec } from './types';
@@ -11,13 +12,17 @@ export interface Plan {
   encode: EncodeSpec;
 }
 
-/** Frame rate: draft is 30; final is the asked 30 or 60, else the
- * page's own rate when that is 30 or 60, else 30. */
+/** The rates a final may be written at; 24 is the cinematic film's. */
+export const isFinalFps = (n: number | undefined): n is 24 | 30 | 60 =>
+  n === CLASSES.cinematic.deliver || n === 30 || n === 60;
+
+/** Frame rate: draft is 30; final is the asked 24, 30 or 60, else the
+ * page's own rate when that is one of them, else 30. */
 export function fpsFor(mode: SceneMode, o: SceneOptions, v: VideoSpec)
   : number {
   if (mode !== 'final') return 30;
-  if (o.fps === 30 || o.fps === 60) return o.fps;
-  return v.fps === 60 ? 60 : 30;
+  if (isFinalFps(o.fps)) return o.fps;
+  return isFinalFps(v.fps) ? v.fps : 30;
 }
 
 export const scaleFor = (mode: SceneMode): number =>

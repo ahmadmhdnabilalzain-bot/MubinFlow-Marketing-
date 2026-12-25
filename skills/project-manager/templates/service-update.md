@@ -12,6 +12,7 @@ never a cost, model or price.
 - Author: `project-manager`
 - Status: draft | in review | signed off | released
 - Built from: `service-plan` v<n>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Release: who, YYYY-MM-DD, level <n>, standing release name when one
 
 - Route: logo, website or profile
@@ -34,7 +35,8 @@ never a cost, model or price.
 - Document and who approves
 
 ## Rounds
-- Used and left, which together make the two rounds included
+- Used and left, which together make the rounds included (website or
+  logo 2, social piece 1)
 
 ## New orders
 - How many are open, a whole number

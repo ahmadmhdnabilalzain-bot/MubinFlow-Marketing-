@@ -1,5 +1,7 @@
 # Offline plan: Daleel Home Care (fictional)
 
+Advice only: not a service we sell.
+
 Worked output of the
 [offline and earned media](../frameworks/offline-and-earned-media.md)
 framework. Prepared for the client to buy; the agent books nothing.
@@ -29,5 +31,5 @@ results.
 ## Risks
 
 Boards cannot slow down if technicians are full; the plan has a
-pause clause. Capacity is checked each Sunday with Mariam.
+pause clause. Capacity is read each Sunday from Mariam's job figures.
 Result: to measure in the first real job.

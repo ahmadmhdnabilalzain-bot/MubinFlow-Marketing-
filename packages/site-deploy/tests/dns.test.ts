@@ -4,6 +4,9 @@ import {
   planChanges, planPartHash, registrarSteps, snapshot,
   type Change, type DnsProvider, type DnsRecord, type ReleaseRecord,
 } from "../src";
+
+// our own site, with the owner's yes: the one DNS we write
+const OWN = { order: "mubinflow-ae-site", ownerYes: "t" };
 import { on, reply, scripted } from "./kit";
 
 const r = (type: string, name: string, content: string, id: string,
@@ -76,23 +79,23 @@ describe("applying a plan", () => {
   }
   it("changes nothing without the client owner's release", async () => {
     const { m, snap, plan } = await setup();
-    const a = await applyPlan(m.p, { plan, snap, at: "t" });
+    const a = await applyPlan(m.p, { own: OWN, plan, snap, at: "t" });
     expect(a).toMatchObject({ ok: false, code: "release-missing" });
     expect(m.rows()[0]?.content).toBe("192.0.2.10");
   });
   it("refuses a release for another plan or another class", async () => {
     const { m, snap, plan } = await setup();
-    const stale = await applyPlan(m.p, { plan, snap, at: "t",
+    const stale = await applyPlan(m.p, { own: OWN, plan, snap, at: "t",
       webRelease: rel(hashOf("another plan")) });
     expect(stale).toMatchObject({ ok: false, code: "release-stale" });
-    const wrong = await applyPlan(m.p, { plan, snap, at: "t",
+    const wrong = await applyPlan(m.p, { own: OWN, plan, snap, at: "t",
       webRelease: { ...rel(planPartHash(plan, "web")),
         classId: "publish-page-or-site-change" } });
     expect(wrong).toMatchObject({ ok: false, code: "release-wrong" });
   });
   it("applies the released web change and leaves mail alone", async () => {
     const { m, snap, plan } = await setup();
-    const a = await applyPlan(m.p, { plan, snap, at: "t",
+    const a = await applyPlan(m.p, { own: OWN, plan, snap, at: "t",
       webRelease: rel(planPartHash(plan, "web")) });
     expect(a).toMatchObject({ ok: true, applied: 1 });
     expect(m.rows()[0]?.content).toBe("198.51.100.7");
@@ -103,10 +106,10 @@ describe("applying a plan", () => {
     const mail: Change[] = [{ op: "update", id: "m1",
       record: r("MX", "demobakery.example", "mx2.mail.example", "m1") }];
     const { m, snap, plan } = await setup(false, [...WEB, ...mail]);
-    const webOnly = await applyPlan(m.p, { plan, snap, at: "t",
+    const webOnly = await applyPlan(m.p, { own: OWN, plan, snap, at: "t",
       webRelease: rel(planPartHash(plan, "web")) });
     expect(webOnly).toMatchObject({ ok: false, code: "release-missing" });
-    const both = await applyPlan(m.p, { plan, snap, at: "t",
+    const both = await applyPlan(m.p, { own: OWN, plan, snap, at: "t",
       webRelease: rel(planPartHash(plan, "web")),
       mailRelease: rel(planPartHash(plan, "mail")) });
     expect(both).toMatchObject({ ok: true, applied: 2 });
@@ -114,7 +117,7 @@ describe("applying a plan", () => {
   it("puts the zone back when a mail record is lost by surprise",
     async () => {
       const { m, snap, plan } = await setup(true);
-      const a = await applyPlan(m.p, { plan, snap, at: "t",
+      const a = await applyPlan(m.p, { own: OWN, plan, snap, at: "t",
         webRelease: rel(planPartHash(plan, "web")) });
       expect(a).toMatchObject({ ok: false, code: "mail-records-broke",
         next: "triage" });
@@ -125,7 +128,7 @@ describe("applying a plan", () => {
   it("refuses when the zone moved since the copy", async () => {
     const { m, snap, plan } = await setup();
     await m.p.create("z", r("TXT", "x.demobakery.example", "hi", ""));
-    const a = await applyPlan(m.p, { plan, snap, at: "t",
+    const a = await applyPlan(m.p, { own: OWN, plan, snap, at: "t",
       webRelease: rel(planPartHash(plan, "web")) });
     expect(a).toMatchObject({ ok: false, code: "zone-changed-since-copy",
       next: "retry" });

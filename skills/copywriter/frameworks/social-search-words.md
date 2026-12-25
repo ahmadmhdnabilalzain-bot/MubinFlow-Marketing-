@@ -18,8 +18,10 @@ Media Manager owns the plan and the posting.
   first lines of the description show before "more" [S83].
 - **Google**: a video watch page needs a title and description unique
   to that video, and a stable thumbnail [S100].
-- **Instagram**: its caption limit is 2,200 characters, up to 30
-  hashtags, and alt text up to 1,000 characters [S38]. That
+- **Instagram**: its caption limit is 2,200 characters, at most 5
+  hashtags (the app help page; the publishing API page still states 30,
+  see [platform specs](../../platform-specs/SKILL.md)) and alt text up to
+  1,000 characters. That
   Instagram search reads caption words and alt text more than
   hashtags is widely reported by practitioners; no Instagram page I
   could read states the ranking inputs [unverified]. The help pages
@@ -56,8 +58,9 @@ Media Manager owns the plan and the posting.
    states the plain answer or the promise to answer, then the proof.
    No keyword list pasted under the post.
 5. **Hashtags**: three to five that a person searching would type;
-   mix one broad, two specific, one place (Jumeirah, Al Quoz), one
-   Arabic. Number and format per the platform file in
+   mix one broad, two specific, one place (Jumeirah, Al Quoz), and
+   one Arabic tag where the order includes Arabic. Number and format per the
+   platform file in
    [platform specs](../../platform-specs/SKILL.md); do not restate
    limits here. Done when no tag repeats the caption's lead phrase
    word for word and none has a second meaning
@@ -91,7 +94,7 @@ Media Manager owns the plan and the posting.
   search target" in the deliverable.
 - **A trend sound or hashtag outranks the topic phrase**: keep the
   topic phrase first; use the trend only where the post truly fits it.
-- **Bilingual audience**: two posts, each with its own lead phrase;
+- **Arabic chosen too**: two captions, each with its own lead phrase;
   a caption holding both languages halves each phrase's weight
   [judgment].
 - **Claim in the lead phrase** ("best", "cheapest", "painless"): the

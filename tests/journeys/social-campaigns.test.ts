@@ -84,7 +84,8 @@ describe("scheduling that exists", () => {
   };
   it("schedules a paid, approved piece at its Gulf time, and confirms",
     async () => {
-      const [spec] = await planPackage("twice-a-week", writer);
+      const [spec] = await planPackage("twice-a-week", writer, {},
+        ["x"], ["en", "ar"]);
       const p = pieceOf(spec!, "instagram");
       const { c, seams, log } = rig();
       const slot = periodSlots(PERIOD, 1)[0]!;
@@ -95,7 +96,8 @@ describe("scheduling that exists", () => {
       void confirmPublished;
     });
   it("refuses an unpaid period and an unapproved file", async () => {
-    const [spec] = await planPackage("twice-a-week", writer);
+    const [spec] = await planPackage("twice-a-week", writer, {},
+        ["x"], ["en", "ar"]);
     const p = pieceOf(spec!, "instagram");
     const slot = periodSlots(PERIOD, 1)[0]!;
     const unpaid = rig({ periodPaid: async () => false });
@@ -118,8 +120,12 @@ describe("ads management: sign-up to the first month's report", () => {
       const p = recordedPlatform();
       const w = await world({ ads: p.seams });
       const c = await paidAdsClient(w, new Trail("ads", "en", "CAM-AR"));
+      // the payment is on record; the client is told of it once, by the
+      // start door (order-received), not again by the ads order
+      expect(await c.records.get("ads-order-config",
+        `${c.client}/${c.order}`)).toMatchObject({ paid: true });
       expect(await c.keys()).toEqual(expect.arrayContaining([
-        `ads/${c.order}/paid`,
+        `order/${c.order}/received`,
         `ads-preview/${c.order}/${c.order}-plan1/shown`]));
       expect(p.log).toEqual([]);
       const ask = (min: number, note: string) => c.act(min, {

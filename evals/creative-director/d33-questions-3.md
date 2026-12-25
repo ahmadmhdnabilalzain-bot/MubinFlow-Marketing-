@@ -190,10 +190,10 @@ order. `brief-a-creator.md`.
 
 ### Q108
 
-How is creative priced?
+What does a creative proposal say about price?
 
-The owner's fixed price; never a lower fee for a longer term.
-`pitch-and-defend-an- idea.md`.
+Nothing: no price, fee or rate card, and no discount.
+`pitch-and-defend-an-idea.md`.
 
 ### Q109 (expert)
 
@@ -204,9 +204,10 @@ an-idea.md`.
 
 ### Q110 (selection)
 
-A new-client chemistry meeting. Show routes?
+A new client asks for a first meeting. What goes, and with routes?
 
-No; credentials and a point of view. `pitch-and-defend-an-idea.md`.
+No meeting is held: send credentials and a point of view in writing, no
+routes. `pitch-and-defend-an-idea.md`.
 
 ### Q111
 

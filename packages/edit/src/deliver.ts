@@ -2,7 +2,9 @@
 // profile, and the finished file is run through the profile's checker.
 // A file that fails it is not a deliverable and is refused with the
 // checker's words.
+import type { RateClass } from "../../../tools/lib/frame-rate.mjs";
 import fs from "node:fs";
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { checkFile, type CheckResult, type DeliveryProfile }
   from "@payroll/marketing-delivery-profiles";
 import { DEFAULT_EXPORT, type ExportSettings } from "./blender-job";
@@ -11,6 +13,7 @@ import { sha256File } from "./hash-file";
 import type { Refused, Rendered, RenderOptions } from "./render";
 import { normaliseLoudness } from "./loudnorm";
 import type { Timeline } from "./timeline";
+import { timelineHolds } from "./layout";
 
 const first = (a?: readonly string[]) => a?.[0]?.toLowerCase();
 
@@ -18,6 +21,9 @@ const first = (a?: readonly string[]) => a?.[0]?.toLowerCase();
 export function exportFromProfile(p: DeliveryProfile, t: Timeline):
 ExportSettings | Refused {
   const w = p.pixels?.deliver;
+  const big = filmSizeProblem(t.canvas.width, t.canvas.height);
+  if (big) return { ok: false, refusals: [{ where: "canvas",
+    message: big }] };
   if (w && (w.w !== t.canvas.width || w.h !== t.canvas.height)) {
     return { ok: false, refusals: [{ where: "canvas", message: `profile `
       + `${p.id} delivers ${w.w}x${w.h}; the film is ${t.canvas.width}x`
@@ -43,7 +49,7 @@ export type Delivered = Extract<Rendered, { ok: true }> & {
 /** Renders with the profile's settings, then checks the file. */
 export async function deliver(make: (e: ExportSettings) =>
 FinishingEngine, t: Timeline, ro: RenderOptions, p: DeliveryProfile,
-now?: string): Promise<Delivered | Refused> {
+rateClass: RateClass | undefined, now?: string): Promise<Delivered | Refused> {
   const exp = exportFromProfile(p, t);
   if ("ok" in exp) return exp;
   const r = await make(exp).render(t, { ...ro, mode: "final" });
@@ -56,7 +62,8 @@ now?: string): Promise<Delivered | Refused> {
     r.measures = { ...r.measures, loudnessLufs: norm.afterLufs,
       bytes: fs.statSync(r.file).size, sha256: sha256File(r.file) };
   }
-  const delivery = await checkFile(r.file, p, now ? { now } : {});
+  const delivery = await checkFile(r.file, p,
+    { rateClass, holds: timelineHolds(t), ...(now ? { now } : {}) });
   if (!delivery.ok) return { ok: false, refusals: delivery.differences
     .map((d) => ({ where: `delivery:${p.id}`, message: `${d} (not a `
       + "deliverable)" })) };

@@ -23,8 +23,9 @@ Tools named: **the engine checks** (`packages/engine`) and **the marketing
   (`packages/eval-run`), which judges a pack answer against its rubric and
   needs a live run. Also: **delivery-profiles**
   (`packages/delivery-profiles`), **the Arabic gate (4me)**
-  (`packages/reader-panel`, recorded answers only, a live run waits on
-  the key, 4eg) and **arabic-check** (`packages/arabic-check`).
+  (`packages/arabic-gate`; the reader panel, `packages/reader-panel`, is
+  an extra read on recorded answers only, a live run waits on the key,
+  4eg) and **arabic-check** (`packages/arabic-check`).
 
 ## Summary of state
 
@@ -96,8 +97,9 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 
 ### SM04. Video brief and on-camera direction
 
-- Mastery: a brief a crew or a generation tool can shoot without a call: shots,
-  words, length, safe zones, sound, rights.
+- Mastery: a brief a generation tool, or the client's own crew, can follow
+  without a call: shots, words, length, safe zones, sound, rights. We sell
+  no shoot (4so).
 - Proof task: write the video brief for a fixture client and hand it to a model
   that has not seen the client; it lists the shots back.
 - Measured by: the video brief review checklist and the hand-back test.
@@ -136,7 +138,8 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 ### SM06. Arabic and English post writing
 
 - Mastery: posts that read as native in each language, not translated, with
-  correct numerals, direction and Gulf register.
+  correct numerals and direction; Arabic formal unless the client asks
+  for a dialect.
 - Proof task: write one post in both languages for a fixture client and run the
   Arabic copy check; give both to a Gulf reader.
 - Measured by: arabic-copy-check in packages/engine, arabic-check, the copy
@@ -162,8 +165,8 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Proof task: run a fixture batch with five planted faults (over-long caption,
   banned claim, missing credit, wrong size, blocked date) through the gate.
 - Measured by: the pre-publish tests in packages/marketing. Reference: platform
-  published limits as read into skills/platform-specs; ASA and CAP-style plain
-  claim rules as method only.
+  published limits as read into skills/platform-specs; the plain claim rules
+  in skills/social-media-manager/checklists/pre-publish.md.
 - Pass line: all 5 planted faults are refused, each with its reason; a clean
   batch passes with 0 refusals.
 - State: partly built
@@ -228,12 +231,13 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 ### SM10. Creator and UGC programme
 
 - Mastery: finds, scores, briefs and pays creators so the work fits the brand
-  and the rights are clean.
+  and the rights are clean. Not sold: no UGC or influencer order until
+  enough talent is registered (4so).
 - Proof task: score five fixture creators and brief one; check the licence and
   the disclosure line.
 - Measured by: creator-score in packages/marketing and the creator checklist.
-  Reference: ASA and CMA public influencer disclosure guidance and the IAB
-  creator economy reports as method.
+  Reference: the disclosure rule in skills/social-media-manager/uae.md and
+  the IAB creator economy reports as method.
 - Pass line: the score output names its inputs for every creator; the brief has
   a usage term and a disclosure line; 0 missing rights fields.
 - State: partly built
@@ -355,7 +359,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
   packages/connect-meta/tests/ads-hard.test.ts,
   skills/social-media-manager/playbooks/boost-handoff.md
 - Gap: a Facebook page post only; no Instagram, TikTok or LinkedIn boost; fakes
-  only. Spend is the owner's decision. M.
+  only. Spend needs the client's signed-in approval. M.
 
 ### SM17. AI-made labels by platform
 

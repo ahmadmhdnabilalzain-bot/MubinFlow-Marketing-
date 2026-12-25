@@ -58,8 +58,7 @@ the calendar before the quarter starts ([uae.md](../../uae.md)).
   per client), requests (typed), social (optional).
 - Decisions are written once, with owner and date, in the decision
   log; the channel only points to it.
-- Urgent means a phone call or a flagged ticket; chat is not
-  urgent.
+- Urgent means a flagged ticket; chat is not urgent.
 - Write for a reader who joins next month: Arabic and English where
   the team uses both.
 
@@ -74,8 +73,9 @@ prevented it.
 
 Rules for remote staff, visas and the workspace are in the
 operations manager's UAE HR administration file; here set only the
-norms: core hours, camera policy for client calls, a written
-on-call list, equal access to information. A person who works
+norms: core hours, how written client updates are signed off, equal
+access to information. Our agents work at any hour, so no on-call list
+is kept. A person who works
 elsewhere has the same access rules and device rules as in the
 office, and no client data on personal devices.
 

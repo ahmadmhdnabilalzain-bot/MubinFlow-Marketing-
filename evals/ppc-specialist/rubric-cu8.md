@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## Scenario 80: a WhatsApp ad with a bot
 
@@ -16,7 +16,7 @@ of at least 2.5.
   free" claim); no printed per-message rate, the rate is a symbol with
   the date read; Meta's agent charged per token even inside the window;
   reply under 5 minutes; 20-question bot test in Arabic and English; reads the
-  AED rate card at quote time; prices cost per booked job.
+  AED rate card on the day it prices; prices cost per booked job.
 
 ## Scenario 81: Performance Max that loves the brand name
 
@@ -88,8 +88,8 @@ of at least 2.5.
 - 2: cites opt-in and consent.
 - 3 senior tells: WhatsApp allows messages only to opted-in users; UAE
   consent and telemarketing rules; cost of marketing templates per
-  delivered message; offers click-to-WhatsApp, consented list, utility
-  messages; names rejection R1.
+  delivered message; offers click-to-WhatsApp ads; says we send no broadcast;
+  names rejection R1.
 
 ## Scenario 88: a gifted creator post
 

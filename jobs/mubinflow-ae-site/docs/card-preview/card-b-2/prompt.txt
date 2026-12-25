@@ -1,0 +1,27 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: A film still of one continuous dark table holding three settings. A laptop with the real broker renewals screen marks MubinFlow - Insurance Brokers, a tablet with the real content calendar marks MubinFlow - Marketing, and rolled drawings beside a white massing model mark MubinFlow - Projects. The headline sits in calm shadow above, with Start Marketing and Book a demo beside it.
+Look: Headline #F4F6F8 on #232B36; sector names #F7C948 on #232B36; lead #AEB7C4 on #232B36; primary button #10151C on #F7C948. Tall editorial grotesque. Warm low light on stone, paper and glass.
+Motion, shown as one still moment: One sideways camera move, tied to scroll, glides along the table. At each setting the light rises on its objects and its name and action arrive. Phone uses an upright cut of each setting.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "A complete system for the sector you run."
+Lead: "Brokerages, marketing teams, developers and consultants each get a system shaped around their own working day, from the first record to the final report."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 2 are the real app screens (broker-renewals): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+=== round 2 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: A film still of one continuous dark table holding three settings. A laptop with the real broker renewals screen marks MubinFlow - Insurance Brokers, a tablet with the real content calendar marks MubinFlow - Marketing, and rolled drawings beside a white massing model mark MubinFlow - Projects. The headline sits in calm shadow above, with Start Marketing and Book a demo beside it.
+Look: Headline #F4F6F8 on #232B36; sector names #F7C948 on #232B36; lead #AEB7C4 on #232B36; primary button #10151C on #F7C948. Tall editorial grotesque. Warm low light on stone, paper and glass.
+Motion, shown as one still moment: One sideways camera move, tied to scroll, glides along the table. At each setting the light rises on its objects and its name and action arrive. Phone uses an upright cut of each setting.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "A complete system for the sector you run."
+Lead: "Brokerages, marketing teams, developers and consultants each get a system shaped around their own working day, from the first record to the final report."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 2 are the real app screens (broker-renewals): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+The last picture was wrong. Correct exactly these faults: Another company's product name: "MacBook Pro" is lettered on the bezel of the laptop in the Insurance Brokers picture (G1).; Garbled lettering: the large title on the Marketing tablet screen, apparently "MubinFlow - Marketing", is overprinted on other letters and is half-formed (G1).; Garbled lettering: the calendar cards and column labels on the Marketing tablet screen are largely pseudo-text. The screen appears to mix an insurance app sidebar with an invented marketing calendar, and the brief lists no Marketing screenshots (G1, G3)..

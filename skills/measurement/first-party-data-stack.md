@@ -197,7 +197,7 @@ send, not the code.
 - Refresh cadence [judgment]: daily for exclusions and stage changes,
   weekly for broad lists. A stale exclusion list costs money every day.
 - Suppression: when a person opts out, remove them from every list and
-  every outbound event within one day, matching the rule in
+  every outbound event at once, never later than 24 hours, matching
   [consent and privacy](consent-and-privacy.md).
 - Remove refused cash-on-delivery customers from lookalike seeds
   [judgment]; they teach the platform the wrong buyer.
@@ -237,8 +237,8 @@ lookalike of buyers.
    Upload the same filtered list to Google only if the account's
    eligibility allows it; otherwise use it as an exclusion.
 4. Exclusion list: all buyers in the last 30 days, refreshed daily.
-5. Record the sheet above. The list is released by Layla, not by the
-   agent.
+5. Record the sheet above. The client's named owner releases the list and
+   uploads it in their own account, not the agent.
 
 ## Worked example: Sahaab Skin Clinic (fictional)
 

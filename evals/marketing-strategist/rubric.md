@@ -2,7 +2,10 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean of
-at least 2.5. Senior tells are specifics only an expert includes.
+at least 2.7. Senior tells are specifics only an expert includes.
+
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
 
 ## Scenario 1: Daleel diagnosis
 - 0: jumps to channels or says "increase brand awareness".
@@ -110,8 +113,9 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 0: pillars named after services with no tie to buyers.
 - 1: generic pillars and post ideas.
 - 2: pillars with segments and KPIs.
-- 3: pillars from entry points; dated tax content rule; CRM email to
-  1,900 contacts with consent check; anonymised cases; each campaign
+- 3: pillars from entry points; dated tax content rule; the email to
+  1,900 contacts named as the client's own task, consent checked; anonymised
+  cases; each campaign
   has KPI, window and approval risk; small-volume caveat for 13 leads.
 
 ## Scenario 11: April competitor watch
@@ -166,7 +170,7 @@ at least 2.5. Senior tells are specifics only an expert includes.
   outcome claims, and the reason supports in proof; per place: feed
   hook in the first seconds, booking page continues the same promise,
   reception screen one line with no sound and the doctor's name and QR,
-  e-mail subject line and an image-off version with a link; every claim
+  e-mail left as the client's own task in one line; every claim
   through Dr Reem and the regulator's rules; the 3,900 consent
   checked; does not reuse a patient's image without consent or any
   before-and-after.

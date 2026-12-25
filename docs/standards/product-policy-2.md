@@ -1,13 +1,6 @@
 # The product policy map, part 2
 
-Part 2 of 9.
-
-#### `change-strategy-or-roadmap`
-Change the strategy or the roadmap
-Agent: marketing-strategist. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
+Part 2 of 8.
 
 ### project-manager
 
@@ -62,13 +55,6 @@ Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: managing director (host queue `operator`).
 
-#### `move-work-to-freelancer`
-Move work to a freelancer
-Agent: operations-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: freelancer-roster.
-Person: managing director (host queue `operator`).
-
 #### `buy-or-change-tool`
 Buy, upgrade or cancel a tool
 Agent: operations-manager. Kind: paid. In product: no.
@@ -86,13 +72,6 @@ Person: managing director (host queue `operator`).
 #### `release-automation-that-writes-or-spends`
 Release an automation that writes, posts, emails or spends
 Agent: operations-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: managing director (host queue `operator`).
-
-#### `hire-or-exit`
-Hire, engage or exit a person
-Agent: operations-manager. Kind: paid. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: managing director (host queue `operator`).
@@ -141,13 +120,6 @@ Copy that matches a signed-off calendar
 Agent: copywriter. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-content-calendar.
-Person: client.
-
-#### `write-copy-inside-approved-flow`
-Copy that matches an approved message flow
-Agent: copywriter. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: approved-message-flow.
 Person: client.
 
 #### `write-copy-inside-released-paid-plan`
@@ -224,6 +196,34 @@ Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
+#### `pause-own-replies`
+Pause own replies and moderation when a stop rule trips
+Agent: social-media-manager. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none.
+Person: none.
+
+#### `send-reply-in-listed-classes`
+Send a reply of a listed class
+Agent: social-media-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules.
+Person: client.
+
+#### `send-reply-outside-listed-classes`
+Send a reply outside the classes
+Agent: social-media-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
+Person: client.
+
+#### `moderate-comment-in-listed-classes`
+Hide or delete a comment of a class the rules list
+Agent: social-media-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules.
+Person: client.
+
 ### performance-lead
 
 #### `order-safe-stop`
@@ -257,7 +257,7 @@ Person: client.
 ### seo-specialist
 
 #### `edit-live-site-for-seo`
-Edit a live site for SEO
+Edit our own site for SEO
 Agent: seo-specialist. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.

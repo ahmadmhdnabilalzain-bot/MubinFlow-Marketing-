@@ -15,6 +15,8 @@ import "../../tools/lib/gate-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { standInGate } from "../../tools/lib/arabic-headlines.mjs";
 // @ts-expect-error plain module of the flow's tools
+import { planningSaid } from
+  "../../tools/lib/interaction-journey-seat.mjs";
 import { confirmedReadBack } from "../../tools/lib/readback-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { conceptFingerprint } from "../../tools/lib/step-loop.mjs";
@@ -26,6 +28,7 @@ import {
 import { stateOf } from "../../tools/lib/website-state.mjs";
 import type { Trail, Lang } from "./kit";
 import { cardSeams, designSaid, matchSeat } from "./website-cards";
+import { barCompareSeams } from "./website-bar";
 import { after } from "./website-after";
 import { payAndStart, type World } from "./world";
 
@@ -68,6 +71,24 @@ const docIn = (f: string, name: string, body: object) => {
 function filed(f: string, cmd: string, step?: string) {
   const o = readOrder(f);
   const add = (r: object) => { o.records = [...(o.records ?? []), r]; };
+  // 5bb: live 3D shows a real model; the client's product model is a
+  // model of the starters, filed on the order as their own
+  if (!o.productModel) {
+    // as the client's uploads, so each has its licence record
+    const uploads = path.join(path.dirname(f), "uploads");
+    fs.mkdirSync(uploads, { recursive: true });
+    const model = path.join(uploads, "product.glb");
+    fs.copyFileSync(path.resolve("skills/web-developer/templates/"
+      + "blender-products-starter/public/models/bottle.glb"), model);
+    o.productModel = { file: model };
+    // the model's poster: the client's own picture of the product
+    const shot = path.join(uploads, "product-shot.jpg");
+    fs.copyFileSync(path.resolve("skills/web-developer/templates/"
+      + "blender-products-starter/public/posters/bottle.jpg"), shot);
+    o.screenAssets = [{ id: "product-shot", product: "Demo cake",
+      file: shot }];
+    writeOrder(f, o);
+  }
   if (cmd === "council") {
     add(stamp({ artifact: "council-record" }));
     // the strategy chain's sign-offs the build needs: their seats are
@@ -138,6 +159,12 @@ const PAGE = [`<!doctype html>`,
   ...SECTIONS.map(([h, t]) => `<h2>${h}</h2>\n<p>${t}</p>\n<p>${MORE}</p>`),
   `</main><footer>Demo Bakery, Dubai</footer></body></html>`].join("\n");
 
+/** The design seat's recorded answer to which depth the site carries
+ * (5bb): live 3D, which its design unit then asks the build for. */
+const RICH = JSON.stringify({ routes: [{ kind: "live-3d",
+  why: "the product is a shape the visitor turns" }],
+  references: ["https://example.com/"] });
+
 /** What a tick threw while the walk went on, kept for the story. */
 export const thrown: string[] = [];
 /** What the flow's own `step` and `build` refused: none now (WL-5). */
@@ -161,17 +188,24 @@ export function websiteSeams(card?: { order(): string;
   // the Arabic editor's gate is a recorded stand-in here (4sm, 4mn):
   // the host wires the real seats, which a test must never reach
   return { ...(card ? { cards: cardSeams(card.order),
-    matchAsk: matchSeat(card.seen) } : {}),
+    matchAsk: matchSeat(card.seen),
+    ...barCompareSeams(card.order) } : {}),
     wordmark: wm, loop: loopOf(false), name: "Demo Bakery",
     arabicGate: standInGate,
     // a whole site's design units are answered by the build's own
     // recorded stand-in; other calls by the recorded page or prompt
     ask: stepAsk(async (r: { system: string; unit?: string;
-      task: string }) => (r.unit ? designSaid({ unit: r.unit, task: r.task,
-      model: "claude-sonnet-5-6" }) : {
-        text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
+      task: string }) => planningSaid(r) ?? (r.unit ? designSaid({
+      unit: r.unit, task: r.task, model: "claude-sonnet-5-6" }) : {
+        text: /"routes"/.test(r.task) ? RICH
+          : /Web Developer/.test(r.system) ? PAGE : "a prompt",
         costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
+    // the planning agent answers as a real one; the browser tries of the
+    // recorded page (not a design) are stood in, as its page checks are
+    studiesAsk: async (r: { task: string }) => planningSaid(r)!,
+    interact: async () => [], trial: async () => [],
+    momentsCheck: async () => [],
     image: async () => ({ png, costUsd: 0 }) };
 }
 
@@ -322,10 +356,25 @@ export function seats(w: World, c: Ctx) {
       for (let i = 0; i < max; i++) {
         // a tick that throws (a client line the owner terms refuse) is
         // kept for the story; the order file still says where it stands
-        await this.tick(1).catch((e: Error) => {
+        const began = performance.now();
+        const ran = await this.tick(1).catch((e: Error) => {
           thrown.push(e.message);
           return [];
         });
+        // each tick's time, so a slow run's log names the slow step
+        const at = stateOf(readOrder(file)) as { step: string; of?: string };
+        console.log(`tick ${i}: ${Math.round((performance.now() - began)
+          / 1000)}s, now at ${at.of ?? at.step}`);
+        // why a step stopped is part of the story, not only of the record
+        for (const r of ran) {
+          if (r.why) console.log(`${r.job} ${r.state}: ${r.why}`);
+        }
+        // past its limit of tries nothing runs it again: the walk stops
+        if (ran.some((r) => r.state === "gave-up")) {
+          const at = stateOf(readOrder(file)) as { step: string };
+          steps.push(at.step);
+          return { steps, st: at };
+        }
         const st = stateOf(readOrder(file)) as { step: string;
           of?: string; done?: boolean };
         steps.push(st.of ?? st.step);

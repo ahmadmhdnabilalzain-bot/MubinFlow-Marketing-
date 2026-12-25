@@ -21,7 +21,7 @@ Mean ratio 1.21, 85th percentile 1.40, n = 10. Both are written down.
 ## Step 2. Three loads (the script's output)
 
 ```
-node scripts/capacity-check.mjs --available 320 --planned 236 \
+scripts/capacity-check.mjs --available 320 --planned 236 \
   --pairs 6:8,4:5.5,8:9,5:7,3:3,10:11,4:5,6:8.5,5:5,7:7.5
 n 10  mean ratio 1.21  85th percentile 1.4
 estimate: 236 h, load 73.75%, gap to 80%: -20 h, wait factor 2.81
@@ -49,9 +49,9 @@ per cent.
 
 ## Cover, priced as the pack prices it
 
-The gap on the mean ratio is 29.6 hours. An approved freelancer at
-AED 190 an hour for 30 hours is AED 5,700 of cost, not a price; the
-lead reviews 15 per cent of it, 4.5 hours. The new client's own work is
+The gap on the mean ratio is 29.6 hours. About 30 hours of drafting go
+to more agent runs, at model cost only [judgment]; the lead reviews
+15 per cent of it, 4.5 hours. The new client's own work is
 priced at the owner's fixed price (4ml), with no discount. The Managing
 Director settles the spend. Without cover, say the new date and do not
 sign the proposal.

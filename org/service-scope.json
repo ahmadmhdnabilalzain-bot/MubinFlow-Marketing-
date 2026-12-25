@@ -77,14 +77,6 @@
       ]
     },
     {
-      "id": "hosting",
-      "source": "service-costs-2.md",
-      "heading": "Hosting: withdrawn (LEDGER 4qt); the old figures are history",
-      "lines": [
-        "Cloudflare Workers Paid, a year"
-      ]
-    },
-    {
       "id": "extra-card-name",
       "source": "service-costs.md",
       "heading": "3. Logo and identity, a project",

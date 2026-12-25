@@ -2,6 +2,7 @@
 // a View for one language: only what may be printed. Anything that is
 // `to-confirm` or `not-shown` stays out and is listed in `held`.
 // Nothing is guessed: a missing Arabic line refuses the edition.
+import { called } from "./called";
 import { type DataSheet, type Lang, type Person, KitRefused,
   type Credential } from "./types";
 
@@ -21,14 +22,14 @@ export type View = {
   cover?: string; work?: string[];
 };
 
-type Both = { en: string; ar?: string | undefined };
+type Both = { en?: string | undefined; ar?: string | undefined };
 
 function pick(b: Both, lang: Lang, what: string,
   miss: string[]): string {
-  if (lang === "en") return b.en;
-  if (b.ar) return b.ar;
-  miss.push(`${what} has no Arabic line`);
-  return b.en;
+  const said = b[lang];
+  if (said) return said;
+  miss.push(`${what} has no ${lang === "ar" ? "Arabic" : "English"} line`);
+  return b.en ?? b.ar ?? "";
 }
 
 /** The refusals that need no language: signature, wording, contact. */
@@ -45,8 +46,8 @@ const live = (st: string) => st === "confirmed";
 
 function who(p: Person, lang: Lang, miss: string[]) {
   const o: View["people"][number] = {
-    name: pick(p.name, lang, `person ${p.name.en}`, miss),
-    title: pick(p.title, lang, `title of ${p.name.en}`, miss) };
+    name: pick(p.name, lang, `person ${called(p.name)}`, miss),
+    title: pick(p.title, lang, `title of ${called(p.name)}`, miss) };
   if (p.phone) o.phone = p.phone;
   if (p.email) o.email = p.email;
   if (p.photo) o.photo = p.photo;
@@ -58,7 +59,7 @@ function who(p: Person, lang: Lang, miss: string[]) {
 function creds(cs: Credential[], lang: Lang, miss: string[]) {
   return cs.filter((c) => live(c.status)).map((c) => {
     const o: View["credentials"][number] = { kind: c.kind,
-      name: pick(c.name, lang, `${c.kind} ${c.name.en}`, miss),
+      name: pick(c.name, lang, `${c.kind} ${called(c.name)}`, miss),
       body: c.body };
     if (c.number) o.number = c.number;
     return o;
@@ -78,8 +79,8 @@ function heldList(s: DataSheet): string[] {
   if (s.trn) add("TRN", s.trn.status);
   add("registered address", s.address.status);
   if (s.bank) add("bank details", s.bank.iban.status);
-  s.people.forEach((p) => add(`person ${p.name.en}`, p.status));
-  s.credentials.forEach((c) => add(`${c.kind} ${c.name.en}`, c.status));
+  s.people.forEach((p) => add(`person ${called(p.name)}`, p.status));
+  s.credentials.forEach((c) => add(`${c.kind} ${called(c.name)}`, c.status));
   return h;
 }
 
@@ -98,7 +99,7 @@ export function viewOf(s: DataSheet, lang: Lang): View {
     name: p(s.legalName, "legal name"), phones: s.phones,
     email: s.email, social: s.social, sector: s.sector,
     about: p(s.about, "about text"),
-    services: s.services.map((x) => p(x, `service ${x.en}`)),
+    services: s.services.map((x) => p(x, `service ${called(x)}`)),
     people: s.people.filter((x) => live(x.status))
       .map((x) => who(x, lang, miss)),
     credentials: creds(s.credentials, lang, miss),

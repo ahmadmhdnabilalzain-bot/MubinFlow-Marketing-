@@ -51,10 +51,10 @@ plus the data half of 5, 11, 12 and 17 as decided below. U15a owns
   account manager and align the org chart's step.
 - **Effectiveness case (7).** The managing director signs it.
 - **Roles with no work (8, 42).** Add `business-kit`: made by the
-  business kit designer, reviewed and signed by the creative director,
+  brand identity designer, reviewed and signed by the creative director,
   client approval as for design, in production, needing the signed
   brand guidelines and the signed logo. Add `cost-model`: made by the
-  costing analyst, reviewed by the operations manager, signed by the
+  project manager, reviewed by the operations manager, signed by the
   managing director, never released, consumed by the account manager,
   the managing director and the project manager, in onboarding, and
   feeding whichever document carries the price (proposal or
@@ -98,7 +98,7 @@ plus the data half of 5, 11, 12 and 17 as decided below. U15a owns
   the dossier only when `logo-sold-alone` does not hold.
 - **Social report (34).** The engagement-log need holds only when the
   agency handles replies.
-- **Community manager (38).** Give it a protective class for replies
+- **Social Media Manager (38).** Give it a protective class for replies
   like the social media manager's, and the complaint never item.
 - **Standing records (41).** Each rests on the released document that
   authorises its act. Where no released document can, remove the
@@ -116,8 +116,8 @@ plus the data half of 5, 11, 12 and 17 as decided below. U15a owns
 - **Consent (54).** A regulated advert needs its own approval record;
   the paid plan's approval does not count. The CRO specialist's
   `send-survey-or-message` covers on-site surveys only and never
-  reaches anyone who opted out; email and message sends stay the CRM
-  specialist's.
+  reaches anyone who opted out; email and message sends stay the Conversion
+  Specialist's.
 
 
 ## Files you own

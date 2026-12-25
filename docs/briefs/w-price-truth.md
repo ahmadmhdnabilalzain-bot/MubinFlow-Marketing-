@@ -66,7 +66,7 @@ price (4hj, 4ho), never to set a price.
    in packages/*/src or tools exports a price multiplier or computes a
    price from cost times a constant, and if packs/agents/org text says
    price is cost times a number. Plant each, see it fail, remove it.
-5. Live proof, same day: the real costing analyst and account manager
+5. Live proof, same day: the real project manager and account manager
    quote one realistic case (a salon: website plus logo plus social
    package 1) end to end through the coded flow; the quote shows the
    fixed prices, cost and margin, and no multiplier. File it under

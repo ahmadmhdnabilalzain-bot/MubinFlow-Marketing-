@@ -9,7 +9,8 @@ Verified: 2026-12-14. A method file: no vendor setting governs it.
 **Inputs.** The artifact, the `budget-allocation`, the channel's
 guardrails, the checklist for the family.
 **Output.** A decision: signed off, signed off with changes, or returned,
-with the reasons.
+with the reasons. An `email-campaign` is advice for the client's own
+sending; we send nothing.
 
 ## Steps
 

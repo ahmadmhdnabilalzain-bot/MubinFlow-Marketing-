@@ -7,17 +7,17 @@ import { approvedCopy, withLegalChanges } from
 
 const FROM = 'We sell adverts and websites.';
 const copy = (changes) => ({ legalChanges: changes, pages: [
-  { path: '/terms', english: `# Terms\n\n${FROM}`,
-    arabic: `# الشروط\n\n${FROM}` }] });
+  { path: '/terms', text: { en: { body: `# Terms\n\n${FROM}` },
+    ar: { body: `# الشروط\n\n${FROM}` } } }] });
 const cut = (language) => ({ page: 'terms', language, from: FROM,
   to: 'We sell websites.', names: ['adverts'] });
-const both = () => copy([cut('english'), cut('arabic')]);
+const both = () => copy([cut('en'), cut('ar')]);
 
 test('an approved change is built in both languages', () => {
   const r = withLegalChanges(both(), true);
   assert.deepEqual(r.faults, []);
-  assert.match(r.copy.pages[0].english, /We sell websites\./);
-  assert.match(r.copy.pages[0].arabic, /We sell websites\./);
+  assert.match(r.copy.pages[0].text.en.body, /We sell websites\./);
+  assert.match(r.copy.pages[0].text.ar.body, /We sell websites\./);
 });
 
 test('before approval the filed text is built as it stands', () => {
@@ -28,10 +28,10 @@ test('before approval the filed text is built as it stands', () => {
 });
 
 test('a sentence no longer in the filed text is refused by name', () => {
-  const stale = { ...cut('english'), from: 'A sentence since removed.' };
+  const stale = { ...cut('en'), from: 'A sentence since removed.' };
   for (const approved of [true, false]) {
     const [fault] = withLegalChanges(copy([stale]), approved).faults;
-    assert.match(fault, /terms \(english\).*A sentence since removed\./);
+    assert.match(fault, /terms \(en\).*A sentence since removed\./);
   }
 });
 

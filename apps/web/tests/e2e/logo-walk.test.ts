@@ -96,9 +96,10 @@ describe("a logo order, from the ideas to the files", () => {
       .getAttribute("src");
     const pic = await page.request.get(`${app.url}${src}`);
     expect([pic.status(), pic.headers()["content-type"]])
-      .toEqual([200, "image/png"]);
+      // an idea shown before approval is a marked JPEG preview (4kv)
+      .toEqual([200, "image/jpeg"]);
     expect(await page.locator("[data-testid=idea] img").first()
-      .evaluate((i: { naturalWidth: number }) => i.naturalWidth)).toBe(96);
+      .evaluate((i: { naturalWidth: number }) => i.naturalWidth)).toBe(1600);
     await page.getByRole("button", { name: "Pick this one" }).nth(1)
       .click();
     await page.getByText("Saved. We have it.").waitFor();

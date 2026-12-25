@@ -1,0 +1,39 @@
+{
+  "card": "card-b-1",
+  "headline": "Complete business systems built for the work you do.",
+  "outcome": "held",
+  "reasons": [
+    "the screen broker-home differs from its file: User name drawn \"Yousaf At Hammadi\"; the file has \"Yousef Al Hammadi\"",
+    "the screen broker-home differs from its file: First renewals card label drawn \"Is 15 days\"; the file has \"In 15 days\"",
+    "the screen broker-home differs from its file: Second renewals card label drawn \"30 days\"; the file has \"In 30 days\" (\"In\" is missing)",
+    "the screen broker-home differs from its file: Subline drawn \"every figure is worked from the sample book\"; the file has \"every figure is worked out from the sample book\" (\"out\" is missing)",
+    "the screen broker-home differs from its file: \"Net of VAT, all insurers\" is drawn with a malformed last word, like \"insurors\"",
+    "the screen broker-home differs from its file: The home icon on the open tab is drawn as a small round mark, not a house",
+    "the screen marketing-month differs from its file: The Instagram tea picture is cropped shorter; the steam and most of the space above the glass rim are missing",
+    "the screen marketing-month differs from its file: The Facebook cup picture is cropped shorter than in the file",
+    "the screen marketing-month differs from its file: The Arabic caption under the Instagram post has a changed letter: \"مهل\" reads like \"عهل\"",
+    "the screen marketing-month differs from its file: The first hashtag reads like \"#MajiisTeaHouse\"; the file has \"#MajlisTeaHouse\"",
+    "the screen marketing-month differs from its file: The Arabic caption under the Facebook post is drawn heavier than in the file",
+    "the screen projects-project-home differs from its file: The lettering is drawn narrower than in the file, most visibly in \"Marina Tower\", \"46.5%\" and \"555\"; words and figures are unchanged",
+    "Broker screen: the user name is misspelled \"Yousaf At Hammadi\" (file: \"Yousef Al Hammadi\")",
+    "Broker screen: the first renewals card reads \"Is 15 days\" (file: \"In 15 days\")",
+    "Broker screen: \"all insurers\" under the annual premium is malformed and reads like \"all insurors\"",
+    "Broker screen: very small lettering is half-formed in the black demo bar (\"fictional\") and in \"Hide amounts\"",
+    "Marketing screen: the small Arabic caption under the Instagram post is not cleanly formed; \"مهل\" reads like \"عهل\"",
+    "Marketing screen: the first hashtag is not cleanly formed and reads like \"#MajiisTeaHouse\" (file: \"#MajlisTeaHouse\")"
+  ],
+  "rounds": 2,
+  "costUsd": 5.1434,
+  "seconds": 356,
+  "linesRead": [
+    "MubinFlow",
+    "Complete business systems built for the work you do.",
+    "One family for insurance brokerages, marketing teams, and developers with their consultants. Each system covers the work of its sector, in English and Arabic.",
+    "MubinFlow - Insurance Brokers",
+    "Book a demo",
+    "MubinFlow - Marketing",
+    "Start Marketing",
+    "MubinFlow - Projects",
+    "Book a walkthrough"
+  ]
+}

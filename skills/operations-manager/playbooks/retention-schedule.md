@@ -36,7 +36,7 @@ the proof of removal. A deletion list for each client that leaves.
 | Data class | Clock starts | Keep for |
 |---|---|---|
 | Briefs, drafts, working files | client accepts delivery | 90 days |
-| Raw footage with identifiable people | final export accepted | 90 days |
+| Client footage with identifiable people | export accepted | 90 days |
 | Review copies and proxies | approval | 30 days at most |
 | Prompts, outputs, no personal data | with the asset | as the asset |
 | Prompts, outputs, personal data | run ends | 30 days, delete |
@@ -54,7 +54,7 @@ never assumed here.
 
 1. **Make the list from the tool inventory**, not from memory: every
    place a client's data can sit, including chat, drives, vault and
-   freelancer machines. Done when each tool has a storage region.
+   supplier systems. Done when each tool has a storage region.
 2. **Give each class a purpose.** No purpose, no retention: delete at
    once. Done when every row names why it is kept.
 3. **Set the clock and the trigger**, then write the removal date on the
@@ -114,5 +114,5 @@ or hold overrides it.
   copy of the final.
 - Backups that keep what the schedule removed; list them.
 - A hold with no end date.
-- Keeping raw footage of identifiable people "just in case".
+- Keeping footage of identifiable people "just in case".
 - No proof of removal; log the person, date and tool.

@@ -1,5 +1,9 @@
 # References and moodboards: analyse, then borrow a principle
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## When to use it
 
 Use it when a brief names references, when a client sends "make it like
@@ -53,8 +57,9 @@ sense when the viewer thinks of the reference, you copied a signature.
 
 Checks before a reference becomes a brief line:
 
-- **Recognition test**: show the route's key frame to someone who has not
-  seen the reference. Would they name it? If yes, change it.
+- **Recognition test**: give the route's key frame to a blind reader
+  agent that has not seen the reference. Would it name it? If yes,
+  change it.
 - **Change-three test**: change at least three of subject, composition,
   palette, setting, device and line. Fewer, and it is a copy with a
   different logo [judgment].
@@ -101,7 +106,7 @@ The Ad Library lists the active ads of any Page, plus branded content
 with a paid-partnership label [S76]. It shows no results, spend or
 reach for commercial ads [S76]. So:
 
-1. Ask the trend analyst for a teardown (playbook `read-ad-library`),
+1. Ask the social media manager for a teardown (playbook `read-ad-library`),
    not a pile of screenshots.
 2. Treat a long-running ad, or many near-copies of one ad, as a
    possible winner to test, never as proof [judgment].

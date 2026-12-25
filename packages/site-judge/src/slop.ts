@@ -1,4 +1,5 @@
 import type { Browser, Page } from "playwright-core";
+import { DESK } from "../../contract/src/site-widths.mjs";
 import { open } from "./browser";
 import { pageUrl } from "./run";
 import { SLOP_SCRIPT } from "./slop-page";
@@ -49,7 +50,7 @@ export async function slopOn(p: Page): Promise<ReturnType<typeof slopScore>> {
 /** Load one page at desktop width and look for the generic AI look. */
 export async function slopRun(b: Browser, base: string, page: string,
   l: Locale, o: { param: string; arPath?: string }): Promise<SlopReport> {
-  const v = { name: "desktop" as const, width: 1440, height: 900,
+  const v = { name: "desktop" as const, width: DESK, height: 900,
     mobile: false };
   const op = await open(b, v, l, {});
   await op.page.goto(pageUrl(base, page, l, o));

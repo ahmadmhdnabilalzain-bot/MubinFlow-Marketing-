@@ -32,11 +32,12 @@ export const LIMITS_WIDE: Record<CaptionLanguage, CaptionLimits> = {
 };
 
 const tall = (w: CaptionLimits): CaptionLimits => ({ ...w,
-  charsPerLine: 32, maxSeconds: 5,
+  charsPerLine: 32, maxSeconds: 5, maxCharsPerSecond: 17,
   basis: { status: "product", src: w.basis.src, on: "2026-12-10",
     note: "the platform's page states no caption limit; 32 characters "
       + "a line keeps two lines inside an upright phone's safe width; "
-      + "the reading speed is the published adult figure" } });
+      + "17 characters a second for phone-first social film, our own "
+      + "choice (films.json caption-reading-speed)" } });
 
 /** Upright phone placements: the product's narrower choice. */
 export const LIMITS_TALL: Record<CaptionLanguage, CaptionLimits> = {

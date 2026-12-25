@@ -7,8 +7,8 @@ The shape is that of `skill-matrix-web.md`: eight fields per row
 could be run today with the tool named and its pass line read from
 the output. Knowledge in a pack alone is at most `partly built`.
 
-Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
-docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+Re-marked in round 49 (2026-12-11, audit of every row against its proof). The
+engine suite was run (129 files, 2,568
 tests, all passing) and each pass line was read against the test names. A row
 that waits on a native reader has no machine replacement yet (LEDGER 4er)
 and stays at most partly built; "read" below means checked by automated
@@ -29,6 +29,9 @@ Tools named here:
 The agent counts as built only when every row has passed against the
 work of a leading agency and the owner has seen the proof work (4en).
 Today no row has had that last step.
+
+Strategy is work inside an order, not sold alone. Naming, meetings, outdoor
+adverts (4vi) and creator campaigns (4so) are not sold: advice only.
 
 ## Summary of state
 
@@ -221,7 +224,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 
 ### MS09. Strategy document and roadmap
 
-- Mastery: a strategy a client signs and a team runs: choice, reason,
+- Mastery: a strategy a client approves and a team runs: choice, reason,
   what is not done, ninety days, and the first measure.
 - Proof task: write the strategy and ninety-day roadmap for sahaab.
 - Measured by: review checks; evals rubric.
@@ -263,7 +266,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 
 ### MS11. Arabic and Gulf audience insight
 
-- Mastery: reads Gulf audiences as they are: language by channel,
+- Mastery: reads UAE audiences as they are: language by channel,
   family and season, trust and the role of the majlis and word of mouth.
 - Proof task: write the audience note for an Arabic-speaking family
   buyer, checked by automated readers.
@@ -437,9 +440,10 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
   skills/marketing-strategist/playbooks/naming.md
 - Gap: No customer data is read; no scored run.
 
-### MS20. B2B, hiring and meeting craft
+### MS20. B2B, hiring and written craft
 
-- Mastery: adapts strategy to buying groups, employer brand and hard rooms.
+- Mastery: adapts strategy to buying groups, employer brand and hard written
+  objections; no meeting or call with the client.
 - Proof task: write the tharwa B2B plan with a buying-group map.
 - Measured by: the eval sheets and review checks, scored by automated readers.
 - Pass line: roles in the buying group are named; no figure appears that the

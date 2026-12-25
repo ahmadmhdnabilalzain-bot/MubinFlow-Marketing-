@@ -1,0 +1,206 @@
+Pack lane: creative (2026-12-24)
+Base merged again for rulings 5bb, 5bc and the dress answers.
+
+file | read | mended (lines added/removed)
+
+creative-director/SKILL.md | whole | 9/9
+creative-director/ambition-index.md | whole | no change needed
+creative-director/checklists/cultural-review.md | whole | 2/0
+creative-director/checklists/pre-handoff.md | whole | 2/1
+creative-director/checklists/review-agency-recommendation.md
+  | whole | no change needed
+creative-director/checklists/review-bar.md | whole | no change needed
+creative-director/checklists/script-review.md | whole | no change needed
+creative-director/checklists/sign-assessments.md | whole | no change needed
+creative-director/checklists/signoff-review.md | whole | no change needed
+creative-director/checklists/vendor-and-craft-checks.md
+  | whole | no change needed
+creative-director/examples/daleel-review-decision.md | whole | no change needed
+creative-director/examples/jazeera-tiles-brief.md | whole | no change needed
+creative-director/examples/najma-council-record.md
+  | whole | no change needed; clash kept (vendors)
+creative-director/examples/qahwa-hadi-website-concept.md | whole | 3/3
+creative-director/examples/rimal-brand-guidelines.md | whole | 10/9
+creative-director/examples/rimal-review-decision.md | whole | 5/6
+creative-director/examples/sahaab-creative-direction.md | whole | 7/9
+creative-director/examples/tharwa-creative-brief.md | whole | no change needed
+creative-director/examples/wadi-home-crisis.md | whole | 1/1
+creative-director/examples/zahra-concept-cards.md | whole | 4/1
+creative-director/frameworks/accessibility-evaluation.md
+  | whole | no change needed
+creative-director/frameworks/ad-format-library-2.md | whole | 7/4
+creative-director/frameworks/ad-format-library.md | whole | 3/3
+creative-director/frameworks/ad-rejections.md | whole | 6/5
+creative-director/frameworks/ai-asset-direction.md | whole | 24/20
+creative-director/frameworks/brand-architecture-naming.md | whole | 2/0
+creative-director/frameworks/campaign-systems.md | whole | 15/13
+creative-director/frameworks/cg-render-critique.md | whole | no change needed
+creative-director/frameworks/coaching-makers.md | whole | no change needed
+creative-director/frameworks/colour-accessibility.md | whole | 1/1
+creative-director/frameworks/concept-routes.md | whole | 3/4
+creative-director/frameworks/craft-standards-awards.md | whole | 1/1
+creative-director/frameworks/creative-operations.md | whole | 9/8
+creative-director/frameworks/critique-method.md | whole | 3/2
+creative-director/frameworks/cultural-sensitivity.md | whole | 9/8
+creative-director/frameworks/distinctive-assets.md | whole | no change needed
+creative-director/frameworks/first-time-right.md | whole | 8/6
+creative-director/frameworks/freelancers-studios-talent.md | whole | 3/0
+creative-director/frameworks/handling-client-notes.md | whole | 11/11
+creative-director/frameworks/hero-film-craft.md | whole | 10/13
+creative-director/frameworks/honest-picture.md | whole | 3/3
+creative-director/frameworks/idea-evaluation.md | whole | 2/1
+creative-director/frameworks/imagery-motion.md | whole | 11/9
+creative-director/frameworks/logo-identity.md | whole | 4/1
+creative-director/frameworks/long-and-short.md | whole | no change needed
+creative-director/frameworks/minimum-line-widths.md | whole | 2/1
+creative-director/frameworks/ownable-idea-and-hero-story.md
+  | whole | no change needed
+creative-director/frameworks/platform-native-creative.md | whole | 7/6
+creative-director/frameworks/pre-testing.md | whole | 7/5
+creative-director/frameworks/production-budgets.md | whole | 8/4
+creative-director/frameworks/production-quotes.md | whole | 10/10
+creative-director/frameworks/ramadan-copy.md | whole | 3/1
+creative-director/frameworks/ramadan-image.md | whole | 9/8
+creative-director/frameworks/ramadan-phases.md | whole | 1/1
+creative-director/frameworks/ramadan-sound.md | whole | 15/12
+creative-director/frameworks/reference-analysis.md | whole | no change needed
+creative-director/frameworks/render-plan-review.md | whole | 3/0
+creative-director/frameworks/scope-and-automated-review.md | whole | 2/3
+creative-director/frameworks/sector-fmcg.md | whole | 5/2
+creative-director/frameworks/sector-government.md | whole | 6/5
+creative-director/frameworks/sector-hospitality.md | whole | 4/2
+creative-director/frameworks/sector-luxury.md | whole | 4/2
+creative-director/frameworks/sector-technology.md | whole | no change needed
+creative-director/frameworks/short-form-loudness.md | whole | no change needed
+creative-director/frameworks/signoff-dates-and-fixed-slots.md | whole | 2/3
+creative-director/frameworks/single-minded-proposition.md
+  | whole | no change needed
+creative-director/frameworks/small-budget-ideas.md | whole | 10/9
+creative-director/frameworks/story-structures.md | whole | no change needed
+creative-director/frameworks/typography-arabic-latin.md | whole | 4/3
+creative-director/frameworks/web-hero-direction.md | whole | 4/2
+creative-director/library/ambition/before-after-ideas.md | whole | 3/1
+creative-director/library/ambition/direction-self-check.md | whole | 2/1
+creative-director/library/ambition/how-the-best-direct.md
+  | whole | no change needed
+creative-director/library/ambition/index.md | whole | no change needed
+creative-director/library/ambition/make-big-then-check.md
+  | whole | no change needed
+creative-director/library/j1/brief-a-craft-direction.md | whole | 8/6
+creative-director/library/j1/cgi-vfx-direction.md | whole | 5/3
+creative-director/library/j1/effectiveness-case.md | whole | no change needed
+creative-director/library/j1/index.md | whole | no change needed
+creative-director/library/j1/insight-mining.md | whole | no change needed
+creative-director/library/j1/motion-direction.md | whole | 7/5
+creative-director/library/j1/packaging-direction.md | whole | 2/0
+creative-director/library/j1/photo-direction.md | whole | 15/11
+creative-director/library/j1/positioning-and-platform.md | whole | 2/2
+creative-director/library/j1/retail-environment-direction.md | whole | 5/3
+creative-director/library/j1/set-and-suite-practice.md | whole | 3/0
+creative-director/library/j1/sonic-direction.md | whole | 12/9
+creative-director/library/j9/choosing.md | whole | no change needed
+creative-director/library/j9/creative-ethics.md | whole | no change needed
+creative-director/library/j9/creative-technology.md | whole | 3/0
+creative-director/library/j9/dynamic-creative.md | whole | no change needed
+creative-director/library/j9/email-web-app-direction.md | whole | 7/3
+creative-director/library/j9/experiential-ideas.md | whole | 2/0
+creative-director/library/j9/green-claims.md | whole | no change needed
+creative-director/library/j9/hiring-and-culture.md | whole | no change needed
+creative-director/library/j9/index.md | whole | no change needed
+creative-director/library/j9/media-neutral-ideation.md
+  | whole | no change needed
+creative-director/library/j9/ooh-cinema-direction.md | whole | no change needed
+creative-director/library/j9/partnership-ideas.md | whole | 2/0
+creative-director/library/j9/playbook-platform-brief.md | whole | 1/1
+creative-director/library/j9/representation.md | whole | 7/5
+creative-director/library/j9/sector-codes-health-finance.md | whole | 2/1
+creative-director/library/j9/sector-codes-property-auto.md | whole | 2/2
+creative-director/library/j9/sector-codes-retail.md | whole | 3/3
+creative-director/library/j9/studio-capacity.md | whole | no change needed
+creative-director/library/j9/uae-season-codes.md | whole | 7/5
+creative-director/library/m15/asset-libraries-and-ai.md | whole | 6/5
+creative-director/library/m15/copy-direction.md | whole | 5/1
+creative-director/library/m15/design-and-whiteboard-tools.md | whole | 3/2
+creative-director/library/m15/index.md | whole | no change needed
+creative-director/library/m15/playbook-line-review.md | whole | no change needed
+creative-director/library/m15/playbook-route-for-brief.md | whole | 8/8
+creative-director/library/m15/playbook-tools-and-asset-record.md | whole | 6/6
+creative-director/library/m15/review-and-annotation.md | whole | 3/3
+creative-director/library/m15/route-choice.md | whole | 14/14
+creative-director/playbooks/brand-guidelines.md | whole | 9/7
+creative-director/playbooks/brand-voice-messaging.md | whole | no change needed
+creative-director/playbooks/brief-a-creator.md | whole | 3/0
+creative-director/playbooks/client-presentation.md | whole | 6/6
+creative-director/playbooks/consistency-governance.md | whole | no change needed
+creative-director/playbooks/creative-brief.md | whole | no change needed
+creative-director/playbooks/creative-crisis.md | whole | 3/3
+creative-director/playbooks/creative-direction.md | whole | no change needed
+creative-director/playbooks/creative-testing.md | whole | 1/1
+creative-director/playbooks/meeting-creative-review.md
+  | whole | no change needed
+creative-director/playbooks/meeting-ideas.md | whole | no change needed
+creative-director/playbooks/pitch-and-defend-an-idea.md | whole | 14/7
+creative-director/playbooks/production-direction.md | whole | 16/8
+creative-director/playbooks/ramadan-and-eid-creative.md | whole | 2/1
+creative-director/playbooks/review-decision.md
+  | whole | no change needed; clash kept (sound by ear)
+creative-director/playbooks/rights-clearance.md | whole | 13/10
+creative-director/playbooks/strategy-brand-review.md | whole | no change needed
+creative-director/playbooks/the-ambition-bar.md | whole | no change needed
+creative-director/playbooks/website-concept-pictures.md
+  | whole | no change needed
+creative-director/review-kits.md | whole | no change needed
+creative-director/scripts/budget-gap.mjs | whole | no change needed
+creative-director/scripts/contrast.mjs | whole | no change needed
+creative-director/scripts/copy-lines.mjs | whole | 1/1
+creative-director/scripts/copy-lines.test.mjs | whole | no change needed
+creative-director/scripts/craft-checks.mjs | whole | 1/0
+creative-director/scripts/craft-checks.test.mjs | whole | no change needed
+creative-director/scripts/crop-check.mjs | whole | no change needed
+creative-director/scripts/hours-fit.mjs | whole | no change needed
+creative-director/scripts/rework-plan.mjs | whole | no change needed
+creative-director/scripts/studio-capacity.mjs | whole | no change needed
+creative-director/scripts/studio-capacity.test.mjs | whole | no change needed
+creative-director/sources.md | whole | no change needed
+creative-director/templates/brand-guidelines.md | whole | 10/6
+creative-director/templates/concept-cards.md | whole | no change needed
+creative-director/templates/council-record.md
+  | whole | no change needed; clash kept (vendors)
+creative-director/templates/creative-brief.md | whole | 3/2
+creative-director/templates/creative-direction.md | whole | no change needed
+creative-director/templates/review-decision.md | whole | no change needed
+creative-director/templates/website-concept.md | whole | 10/7
+creative-director/tools.md | whole | 13/7
+creative-director/uae.md | whole | 15/5
+uae-market/SKILL.md | whole | 2/2
+uae-market/arabic-address-forms.md | whole | no change needed
+uae-market/arabic-web-typography.md | whole | 3/0
+uae-market/business-landscape.md | whole | 2/2
+uae-market/buying-behaviour.md | whole | 2/2
+uae-market/calendar-fixed.md | whole | 1/1
+uae-market/calendar-moving.md | whole | 3/2
+uae-market/calendar-sport-culture.md | whole | no change needed
+uae-market/culture.md | whole | 3/0
+uae-market/dates-phones-print.md | whole | no change needed
+uae-market/digits-and-bidi.md | whole | no change needed
+uae-market/dirham-sign.md | whole | no change needed
+uae-market/geography.md | whole | no change needed
+uae-market/languages.md | whole | 17/5
+uae-market/media-platforms.md | whole | 2/0
+uae-market/money.md | whole | 1/1
+uae-market/people.md | whole | no change needed
+uae-market/phone-numbers.md | whole | no change needed
+uae-market/planner-2027.md | whole | no change needed
+uae-market/retail-and-delivery-platforms.md | whole | no change needed
+uae-market/scope.md | whole | no change needed
+uae-market/sources.md | whole | no change needed
+uae-market/tone-imagery.md | whole | 6/5
+uae-market/working-week.md | whole | 9/7
+
+Exams (searched for old answers, not read whole):
+evals/creative-director/d33-questions-4.md | searched | 2/2
+evals/creative-director/m15-questions.md | searched | 3/2
+evals/creative-director/questions-bar.md | searched | 3/3
+evals/creative-director/rubric-stretch.md | searched | 3/2
+evals/creative-director/rubric.md | searched | 3/3
+evals/uae-market/d23-questions.md | searched | 7/5

@@ -1,5 +1,9 @@
 # Website: the host access flow
 
+Note (2026-12-24): dated study. We never sell or host a site: the client
+gets a zip and set-up guides, and adds DNS records; the host access and
+go-live flow is not built as written.
+
 Owner direction (`LEDGER.md` 4dv): the agent asks the client for access
 to the host through the app's secure form (never chat or email),
 uploads and sets the site up fully, staging first, live only after the

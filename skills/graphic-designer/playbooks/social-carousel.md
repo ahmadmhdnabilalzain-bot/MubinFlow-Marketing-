@@ -8,10 +8,10 @@ limits not readable today, [unverified]; slide counts are
 
 The Creative Director or Social Media Manager asks for a feed post,
 story, reel cover or carousel in a `content-calendar` slot. For a new
-social-media client the carousels are planned before the quote, and
-their final image prompts written then
-([before the quote](image-prompts-before-the-quote.md)); the build
-itself runs after the client accepts.
+social-media client the carousels are planned after payment and intake,
+and their final image prompts written then
+([image prompts](image-prompts-after-intake.md)); the build itself
+runs once the plan is approved. We send no quote.
 
 ## Inputs
 
@@ -60,11 +60,11 @@ filter](../frameworks/make-then-filter.md).
    slides reverse. Number the slides, place cues (arrow, dots, "2/7")
    so they read correctly in Arabic, and design the set to work
    either way (slide 1 stands alone, each slide ends on a clear next
-   cue). Verify on a device: open a test post in the Arabic account
-   and check which edge slide 1 starts on, which way the swipe
-   moves, and where the dots sit. Done when the note states the
+   cue). Ask the client to open a test post in the Arabic account and
+   report which edge slide 1 starts on, which way the swipe moves and
+   where the dots sit. Done when the note states the
    direction seen, or "direction not checked".
-10. Make the Arabic beside the English, composed and not mirrored
+10. Where both are chosen (5bf), compose the Arabic, never mirrored
    (bilingual playbook). Done when both exist and were looked at
    together.
 11. Reframe the piece to each placement from `platform-specs`: one
@@ -99,9 +99,8 @@ filter](../frameworks/make-then-filter.md).
   wide, as sRGB JPEG, within its byte limit; Instagram itself keeps
   photos up to 1080 px wide at 1.91:1 to 3:4 and sizes larger ones
   down [S18707]. A larger file is
-  compressed back down, so it only adds weight. 4K only on the
-  client's written request, for a network that keeps it (in practice
-  YouTube); never for LinkedIn or Instagram.
+  compressed back down, so it only adds weight. No 4K still for a screen: 4K
+  only for print or a crop that truly needs it, the reason on the job.
 - Before building, put the client's last posts and the five nearest
   rivals' posts of the same type beside your three first frames (the
   studies in `skills/taste/library/` are the third reference). Each
@@ -135,7 +134,7 @@ changelog.
   of the brand's own colours and one prop.
 - Text on the last slide under the platform's interface overlay.
 - Arabic carousel built left to right, or reversed on an assumption:
-  see step 9; check the device, never assume the order.
+  see step 9; have the client check, never assume the order.
 
 ## Effort
 
@@ -148,7 +147,7 @@ One post with routes and three first frames: 2 to 3 hours. A
   swipes the idea does not need.
 - A sequence, a range of products or steps (3 to 10): a carousel with
   one grid and one variable per slide. Near alternative: a short video
-  when the steps are motion; it costs a shoot.
+  when the steps are motion; it costs a video order.
 - A time-boxed offer or event: story frames with a countdown cue. Not
   a feed post that lives for weeks beyond the offer.
 - A bilingual audience: two sibling sets, one per language, or one

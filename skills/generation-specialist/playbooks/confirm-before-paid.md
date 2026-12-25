@@ -23,8 +23,9 @@ What each word promises, and the evidence you hold for it:
 - colours: the palette is the brand's, as hex and words in the prompt.
   Evidence: the `brand-guidelines` version.
 - words: none asked of the model ([rule](../frameworks/arabic-in-images.md)); a
-  website picture may carry a decorative word, listed and spelling-
-  checked. Evidence: the renderer lays the words, or the word list.
+  client pack's own print is held from their photograph. Evidence:
+  the renderer lays the words; a redrawn label is checked letter by
+  letter.
 - sizes: the shape, size or length is the platform's. Evidence: the
   `size` or `seconds` setting.
 - rights: every face, voice, product and place has a licence or
@@ -32,7 +33,7 @@ What each word promises, and the evidence you hold for it:
 
 ## Which needs each kind carries
 
-- picture, film from a still, film from words: all five.
+- picture, film from a still: all five.
 - voice: brief, words, rights.
 - music and effects: brief, sizes, rights.
 
@@ -42,6 +43,9 @@ then names it, and you fix the plan rather than guess.
 ## Also required before the call
 
 - A prompt: `promptData` is not empty.
+- A complete guide record for the model (5aw); for a film, the prepared
+  list, and a passed movement test before any other paid shot ([film
+  method](../../media-generation/film-method.md)).
 - A size: every kind but voice states `size` (a picture) or `seconds`
   (a film, music, effects) as its own settings pair. A ratio alone is
   not a size.

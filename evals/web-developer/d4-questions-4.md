@@ -60,8 +60,8 @@ File: playbooks/scope-and-estimate.md
 A change request inside the acceptance list costing under contingency: absorb
 or price?
 
-Expected: Absorb; price anything outside the list and ask the operations-
-  manager.
+Expected: Absorb; anything outside the list is a new order at the owner's
+  shown price.
 File: playbooks/scope-and-estimate.md
 
 ### Q77 [Selection]
@@ -107,8 +107,8 @@ File: playbooks/brief-to-build.md
 ### Q83 [Selection]
 Client budget is small and the site need not stand out. Route?
 
-Expected: Template or builder with custom code, keeping the hero review, and
-  say so.
+Expected: A simple custom build from the kit, keeping the hero review;
+  never a template.
 File: playbooks/brief-to-build.md
 
 ### Q84 [Expert]
@@ -136,7 +136,7 @@ File: frameworks/frontend-feasibility.md
 Why is virtual scroll refused by default?
 
 Expected: It breaks find, anchors, the keyboard and zoom; native scroll with a
-  sticky stage, Lenis only on a camera-led page and off under reduce.
+  sticky stage; a camera-led page reads it and takes nothing over.
 File: frameworks/scene-craft-techniques.md
 
 ### Q88 [Selection]

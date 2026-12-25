@@ -38,6 +38,9 @@ export type SttContext = {
   key: string; http: Http;
   /** The Gemini relay base: when set, no key is sent for Gemini. */
   relay?: string;
+  /** The paid jobs folder and whose call it is: with it, one ask is
+   * sent twice at most (ask-limit.ts). */
+  jobs?: string; client?: string;
 };
 
 /** What a call may ask. */

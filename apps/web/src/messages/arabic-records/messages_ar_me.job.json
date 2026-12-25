@@ -286,7 +286,7 @@
   {
    "id": "me.job.change.title",
    "ar": "أمر التغيير {n}",
-   "en": "New order {n}"
+   "en": "Change order {n}"
   },
   {
    "id": "me.job.change.awaiting-quote",

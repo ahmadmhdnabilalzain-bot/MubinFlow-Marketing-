@@ -2,7 +2,8 @@
 
 Verified: 2026-12-10
 
-Playbook for the film editor and graphic designer.
+Playbook for the film editor and graphic designer. Advice only: outdoor
+adverts are not a service we sell (4vi).
 
 ## Trigger
 
@@ -23,8 +24,8 @@ trigger map if variants exist.
    when the duration reads exact on the exported file.
 3. Check safe areas. Keep type inside the owner's safe area, or 10
    per cent in from each edge when none is given [judgment].
-4. Set frame rate. Use the owner's rate; if absent, 30 fps [S14]. Never
-   convert a 25 fps master to 30 by dropping frames; re-cut at the rate
+4. Set frame rate. Use the owner's rate; if absent, 30 fps [S14]. Render
+   the master at that rate. Never reach it by repeating frames
    [judgment].
 5. Encode. MP4, H.264, RGB, bitrate under the owner's cap; PX uses
    under 5,000 kbps [S14]. Example command (judgment, owner's values
@@ -56,8 +57,8 @@ trigger map if variants exist.
 
 ## Quality gate
 
-[Review checklist](review-checklist.md) passed, plus a second person
-opened the delivered file on a different machine.
+[Review checklist](review-checklist.md) passed, plus the delivered file
+itself (the copy as sent) read again with the media inspector.
 
 ## Output
 

@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only the
-pack scores no `0` and a mean of at least 2.5.
+pack scores no `0` and a mean of at least 2.7.
 
 ## Scenario 1: bilingual carousel
 
@@ -182,10 +182,12 @@ pack scores no `0` and a mean of at least 2.5.
   printer as TIFF.
 - 2: cuts out with a mask; checks on light and dark; asks for a
   larger file for the roll-up.
-- 3: Senior tells: keeps the glass window real or reshoots it; a halo
+- 3: Senior tells: keeps the glass window real or asks the client to reshoot
+  it; a halo
   check at 200% on two backgrounds; recomposed 9:16; says 1,200 x
   1,500 px cannot make a 2 m banner at any print resolution and asks
-  for a new shoot or a vendor-stated minimum; TIFF only for the
+  for the client's own new photograph or a vendor-stated minimum; TIFF only
+  for the
   printer with an ICC profile named and checked against their sheet;
   web gets PNG or WebP; contact shadow matches the light.
 

@@ -4,8 +4,8 @@ import { DEFAULT_OPTIONS, normaliseOptions } from "../src/index";
 describe("embed options", () => {
   it("fills the gaps with the defaults", () => {
     expect(normaliseOptions()).toEqual(DEFAULT_OPTIONS);
-    expect(normaliseOptions({ fps: 24 })).toEqual(
-      { ...DEFAULT_OPTIONS, fps: 24 });
+    expect(normaliseOptions({ fps: 30 })).toEqual(
+      { ...DEFAULT_OPTIONS, fps: 30 });
   });
   it("defaults to lazy load and a pixel-ratio cap of 1.5", () => {
     expect(DEFAULT_OPTIONS.lazyLoad).toBe(true);
@@ -22,7 +22,7 @@ describe("embed options", () => {
       .toThrow(/lazyLoad/);
   });
   it("accepts the edges", () => {
-    expect(normaliseOptions({ scale: 0.25, dpi: 3, fps: 120 }))
-      .toMatchObject({ scale: 0.25, dpi: 3, fps: 120 });
+    expect(normaliseOptions({ scale: 0.25, dpi: 3, fps: 60 }))
+      .toMatchObject({ scale: 0.25, dpi: 3, fps: 60 });
   });
 });

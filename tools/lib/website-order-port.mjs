@@ -8,7 +8,11 @@ import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
 import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { answerFrom, askSenior } from './second-read.mjs';
+import { writeOrderFile } from './hand-edit.mjs';
+import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
+import { withOrderFile } from './sector-bar-door.mjs';
 import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
@@ -17,6 +21,7 @@ import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
+import { BAR, barCompareStep } from './sector-bar-step.mjs';
 import { CARDS } from './card-deps.mjs';
 import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
 import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
@@ -143,6 +148,14 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
     await takeAdjustments(files[id], list, locked);
   };
+  /** The answer to a question the senior seat asked joins the order. */
+  const takeWords = async (c, id) => {
+    if (!picks?.words) return;
+    const order = readJson(files[id]);
+    if (answerFrom(order, await picks.words(c))) {
+      writeOrderFile(files[id], order);
+    }
+  };
   /** The client's approval and hosting choice join the order file
    * (WL-10), once the build stands. */
   const takeActs = async (c, id) => {
@@ -156,11 +169,12 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const view = launchView(readJson(files[id]));
     if (view) await picks?.report?.(c, jobNumberOf(files[id], id), view);
   };
-  return {
+  const port = {
     orders: async () => Object.keys(files),
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
+      await takeWords(c, id);
       await takeActs(c, id);
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
@@ -172,7 +186,9 @@ export function websiteOrderPort(client, files, flow, dry = false,
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
       : judgeStep({ file: files[id], step, flow,
-        deps: makers[JUDGE] && { ...makers[JUDGE], make: makers[step] },
+        deps: makers[JUDGE] && { secondRead: askSenior,
+          root: path.resolve(import.meta.dirname, '../..'), ...makers[JUDGE],
+          make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
@@ -192,6 +208,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
         return buildMatchStep({ file: files[id], flow, jobNumber,
           deps: makers[MATCH], maker: makers['website-build'] });
       }
+      // the finished site blind beside the sector's references (5af)
+      if (step === BAR) {
+        return barCompareStep({ file: files[id], flow, jobNumber,
+          deps: makers[BAR], maker: makers['website-build'] });
+      }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council
       // (WL-5), the signed website documents before the design (WL-16)
@@ -208,4 +229,19 @@ export function websiteOrderPort(client, files, flow, dry = false,
         message: `${step} was refused by the flow` } : { ok: true };
     },
   };
+  return barred(port, files);
+}
+
+/** Every model call of an order's state, judge and run carries its
+ * sector bar (5af). Judging and running also name the job, so the flow's
+ * own `step` finds the order and the owner's lift of it (4oj). */
+function barred(port, files) {
+  const wrap = (fn) => (c, id, step) => withOrderFile(files[id],
+    () => fn(c, id, step));
+  const jobbed = (fn) => (c, id, step) => withUsage({
+    job: jobNumberOf(files[id], id), service: 'website',
+    root: process.env.MF_JOBS_ROOT },
+  () => wrap(fn)(c, id, step));
+  return { ...port, state: wrap(port.state), judge: jobbed(port.judge),
+    run: jobbed(port.run) };
 }

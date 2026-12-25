@@ -25,3 +25,22 @@ test('a pinned picture is read from the top of the page', async () => {
     assert.deepEqual(pictureFaults([{ ...seen, src: 'a.gif' }]), []);
   } finally { await browser.close(); }
 });
+
+// a product page's opening picture is the page's first paint: on a
+// sideways phone the words push it down, and it still loads at once
+const OPENING = '<body style="margin:0"><section class="pp-hero">'
+  + '<div style="height:900px">words</div>'
+  + `<img src="${DOT}" width="200" height="200" alt="" `
+  + 'fetchpriority="high"></section></body>';
+
+test('a product page\'s opening picture is not asked to wait', async () => {
+  const browser = await chromium.launch({ args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 844,
+      height: 390 } });
+    await page.setContent(OPENING);
+    const [seen] = await page.evaluate(readPictures);
+    assert.ok(seen.top >= seen.fold * 1.2, `top ${seen.top}`);
+    assert.deepEqual(pictureFaults([{ ...seen, src: 'a.gif' }]), []);
+  } finally { await browser.close(); }
+});

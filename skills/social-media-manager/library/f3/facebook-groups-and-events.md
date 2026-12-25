@@ -4,6 +4,9 @@ Verified: 2026-12-13
 
 ## When to use, and when not
 
+**Advice only: not a service we sell.** Running or moderating a Group is the
+client's; our content service does not reply.
+
 Use for a client whose customers talk to each other (a residents'
 club, a hobby brand, a school parents' circle, a franchise network)
 or who runs dated gatherings (a tasting, a workshop, an open day).
@@ -59,11 +62,11 @@ upgraded there can be seen and deleted but not edited on Facebook.
 ## The Group operating model
 
 - **Roles**: one admin who owns rules (the client), two moderators
-  (the agency and a trusted member), a written rota for hours.
+  (the client's own person and a trusted member), a written rota.
 - **Rules**: five or fewer, in Arabic and English, pinned, ticked at
   join. No rule the team will not enforce.
-- **Posting rhythm**: one prompt a day from the team for the first
-  month (a question, a poll, a show-and-tell), then three a week.
+- **Posting rhythm**: one prompt a day from the client's team for
+  the first month (a question, a poll, a show-and-tell), then three a week.
   [judgment: rhythm is a starting point; read the Group's own
   insights and cut what gets no replies in two weeks]
 - **Escalation**: a member complaint about the client goes to the

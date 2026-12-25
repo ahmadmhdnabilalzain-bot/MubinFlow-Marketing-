@@ -62,7 +62,7 @@ overlaps neighbours by 0.5 of a section so weights sum to 1 or more
 ## Test
 
 Check 41 scroll positions through `scrollTo` (instant) at
-1440 and 375 with `site_check`; fail if the panel weights sum under
+1440 and 390 with `site_check`; fail if the panel weights sum under
 0.99. Expected: both widths pass, no blank position.
 
 ## Failure it prevents

@@ -73,8 +73,8 @@ automated cross-channel campaign.
   themes into asset groups, not campaigns [S806]. Change rules are in
   [Google scaling rules](../frameworks/google-scaling-rules.md).
 - Auto-generated video: if you supply no video, PMax may generate one
-  under the client's name; upload your own, or ask the Google
-  representative to opt out for feed-only campaigns [S804]. Check
+  under the client's name; upload your own, or ask Google in
+  writing to opt out for feed-only campaigns [S804]. Check
   generated assets weekly against the claims file.
 - Ad Strength: Google reports 6% more conversions on average at
   Excellent, and 12% with at least one video [S804][S806]; these are

@@ -114,3 +114,21 @@ One to two days for a campaign.
 - A direction that is a look with no idea.
 - Routes that differ only in colour.
 - A direction not tied to the strategy line it serves.
+
+## Three lenses before you start: higher, deeper, wider
+
+Faster is the floor, not the aim. After Felix Rieseberg, "How to be
+more ambitious" (October 2026), read in a text the owner sent; the
+page itself was not opened. [judgment]
+
+1. **Higher.** Name the outcome the task serves and for whom, and
+   whether the request is the best road there.
+2. **Deeper.** Name the expert for the job and open the real material
+   (the account, figures, product, footage), not a summary of it. Ask
+   how the expert's answer differs from the usual one.
+3. **Wider.** Turn the task into verbs ("a report" is persuading a
+   busy owner of a cause), then borrow one method from a field that
+   already does that well.
+
+Do what was asked first; fold in what costs little and offer what
+costs much in one sentence.

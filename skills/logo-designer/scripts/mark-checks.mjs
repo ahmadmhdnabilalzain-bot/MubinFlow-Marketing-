@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Five checks a senior mark designer makes before a mark leaves.
 //   contrast <hex> <hex>            WCAG 2.2 ratio and what it passes
-//   letter <metres> [--mm-per-m 4]  letter height to read at a distance
+//   letter <metres> [--use shop|site|vehicle|billboard] [--arabic]
+//                                   letter height to read at a distance
 //   glance <kmh> [--seconds 3]      distance covered in one glance
 //   similar <nameA> <nameB>         look-alike screen, Latin or Arabic
 //   nice <class | word>             Nice class heading, or classes to try
@@ -31,10 +32,20 @@ export function contrast(a, b) {
   };
 }
 
-// Letter height in mm for a viewing distance; the factor is judgment.
-export function letter(metres, mmPerM = 4) {
-  if (!(metres > 0) || !(mmPerM > 0)) throw new Error('positive numbers');
-  return { heightMm: Math.round(metres * mmPerM * 10) / 10, mmPerM };
+// Letter height by viewing distance: 25 mm per 3 m for a shop, site or
+// vehicle, 3 mm per metre for a billboard; Arabic a fifth larger.
+const MM_PER_M = { shop: 25 / 3, site: 25 / 3, vehicle: 25 / 3,
+  billboard: 3 };
+
+export function letter(metres, { use = 'shop', arabic = false,
+  mmPerM = MM_PER_M[use] } = {}) {
+  if (!(metres > 0) || !(mmPerM > 0)) {
+    throw new Error('positive numbers, and a use of '
+      + Object.keys(MM_PER_M).join(', '));
+  }
+  const height = metres * mmPerM * (arabic ? 1.2 : 1);
+  return { heightMm: Math.round(height * 10) / 10, use, arabic,
+    mmPerM: Math.round(mmPerM * 100) / 100 };
 }
 
 export function glance(kmh, seconds = 3) {
@@ -102,6 +113,7 @@ function flags(args) {
   const rest = [];
   for (let i = 0; i < args.length; i++) {
     if (!args[i].startsWith('--')) { rest.push(args[i]); continue; }
+    if (args[i] === '--arabic') { o.arabic = true; continue; }
     o[args[i].slice(2)] = args[++i];
   }
   return { o, rest };
@@ -112,7 +124,8 @@ export function run(argv) {
   const { o, rest } = flags(args);
   if (cmd === 'contrast') return contrast(rest[0], rest[1]);
   if (cmd === 'letter') {
-    return letter(Number(rest[0]), Number(o['mm-per-m'] ?? 4));
+    return letter(Number(rest[0]), { use: o.use, arabic: o.arabic,
+      mmPerM: o['mm-per-m'] && Number(o['mm-per-m']) });
   }
   if (cmd === 'glance') return glance(Number(rest[0]), Number(o.seconds ?? 3));
   if (cmd === 'similar') return similar(rest[0], rest[1]);

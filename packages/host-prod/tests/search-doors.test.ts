@@ -58,7 +58,8 @@ describe("the search order over its production doors", () => {
       const out = mkdtempSync(path.join(tmpdir(), "sd-"));
       const ports = searchDoors({ ask, out, maxPages: 4, gapMs: 0,
         allowLocal: true });
-      const o = newSearchOrder("S-1", "c1", site, false);
+      const o = newSearchOrder("S-1", "c1", site, false,
+        undefined, ["en", "ar"]);
       for (const [step, proof] of [["brief", undefined],
         ["readback", "chat"], ["payment", "evt_1"]] as const) {
         o.done.push(step);
@@ -112,7 +113,8 @@ describe("the search order over its production doors", () => {
     const out = mkdtempSync(path.join(tmpdir(), "sd2-"));
     const ports = searchDoors({ ask, out, maxPages: 3, gapMs: 0,
       allowLocal: true });
-    const o = newSearchOrder("S-2", "c1", site, false);
+    const o = newSearchOrder("S-2", "c1", site, false,
+      undefined, ["en", "ar"]);
     o.done.push("brief", "readback", "payment"); o.paid = true;
     await tickSearchOrder(o, ports, "2026-12-20", rules);
     expect(o.done).not.toContain("approval");

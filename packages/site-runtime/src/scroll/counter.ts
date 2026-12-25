@@ -2,6 +2,9 @@
 // holds the final figure, so no script means the right number. Western
 // digits by default; the figure is isolated so right-to-left text
 // around it cannot reorder it.
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 import { nameAs } from "../name";
 import type { Env } from "../capabilities";
 import { chooseForm, type Block } from "./form";
@@ -34,14 +37,14 @@ export function mountCounter(el: HTMLElement, env: Env,
     const tick = (now: number) => {
       const t = Math.min(1, (now - t0) / ms);
       el.textContent = text(counterValue(t, o.from ?? 0, o.to, dec));
-      if (t < 1) raf = win.requestAnimationFrame(tick);
+      if (t < 1) raf = nextFrame(tick, win);
     };
     el.textContent = text(o.from ?? 0);
-    raf = win.requestAnimationFrame(tick);
+    raf = nextFrame(tick, win);
   }, { threshold: 0.6 });
   io.observe(el);
   return { form, dispose: () => {
-    io.disconnect(); win.cancelAnimationFrame(raf);
+    io.disconnect(); stopFrame(raf);
     el.textContent = text(o.to);
   } };
 }

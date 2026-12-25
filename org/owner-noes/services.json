@@ -1,0 +1,118 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4bu",
+   "no": "4bu",
+   "words": [
+    "Apify is cancelled entirely"
+   ],
+   "instead": [
+    "ScrapeCreators"
+   ],
+   "block": {
+    "file": "tools/lib/owner-noes-services.mjs",
+    "fn": "droppedServiceUses"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4bu:"
+   }
+  },
+  {
+   "id": "4do",
+   "no": "4do",
+   "words": [
+    "Topaz is useless i tried it before ignore it"
+   ],
+   "instead": [
+    "our own upscaling"
+   ],
+   "block": {
+    "file": "tools/lib/owner-noes-services.mjs",
+    "fn": "droppedServiceUses"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4do:"
+   }
+  },
+  {
+   "id": "4ws",
+   "no": "4ws",
+   "words": [
+    "Postiz is not built into the product"
+   ],
+   "instead": [
+    "Zernio"
+   ],
+   "block": {
+    "file": "tools/lib/owner-noes-services.mjs",
+    "fn": "droppedServiceUses"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4ws:"
+   }
+  },
+  {
+   "id": "4eh",
+   "no": "4eh",
+   "words": [
+    "No need for envato elements. we build what we need"
+   ],
+   "instead": [
+    "build our own"
+   ],
+   "block": {
+    "file": "packages/web-read/src/deny.ts",
+    "fn": "shutOut"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4eh:"
+   }
+  },
+  {
+   "id": "4rj",
+   "no": "4rj",
+   "words": [
+    "telr? who said telr? we use stripe only"
+   ],
+   "instead": [
+    "Stripe"
+   ],
+   "block": {
+    "file": "apps/web/tests/stripe-only.test.ts",
+    "fn": "naming"
+   },
+   "attempt": {
+    "file": "apps/web/tests/stripe-only.test.ts",
+    "test": "planted: a file that names another"
+   }
+  },
+  {
+   "id": "4ti",
+   "no": "4ti",
+   "words": [
+    "figma is a competitor, we wont connect to it, nor chat gpt"
+   ],
+   "instead": [
+    "our own tools"
+   ],
+   "block": {
+    "file": "tools/lib/owner-noes-services.mjs",
+    "fn": "droppedServiceUses"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4ti:"
+   }
+  }
+ ]
+}

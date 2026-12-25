@@ -43,3 +43,22 @@ test('a hover is cut thirty pictures a second, close up', () => {
   assert.equal(r.seconds, 2);
   assert.equal(r.sheets, 3);
 });
+
+test('no sheet passes 2000 px a side, desktop or phone, and tiles stay '
+  + 'readable', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-size-'));
+  for (const [size, least] of [['1440x900', 480], ['390x844', 390],
+    ['844x390', 480]]) {
+    const file = path.join(dir, `${size}.mp4`);
+    execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i',
+      `testsrc=size=${size}:rate=10:duration=3`, '-pix_fmt', 'yuv420p',
+      file]);
+    const got = shots(file, { out: path.join(dir, size) });
+    const [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries',
+      'stream=width,height', '-of', 'csv=p=0', path.join(got.dir,
+        'sheet-001.jpg')], { encoding: 'utf8' }).trim().split(',')
+      .map(Number);
+    assert.ok(w <= 2000 && h <= 2000, `${size}: ${w}x${h}`);
+    assert.ok(w / 4 >= least, `${size}: tiles ${w / 4} px wide`);
+  }
+});

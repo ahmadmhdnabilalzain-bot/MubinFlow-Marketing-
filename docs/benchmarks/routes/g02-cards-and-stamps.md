@@ -1,10 +1,15 @@
 # G02. Cards, carousels, end cards and date or price stamps
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used. Gemini no longer checks
+Arabic (4mn).
+
 Dated 2026-12-10. Free reads only; nothing was generated.
 
 ## Route
 
-- Tool and model: graphic-designer and compositor from locked
+- Tool and model: graphic-designer and compositing from locked
   templates; type set by code, not by an image model. Image models
   only for the photographic plate behind the type (GPT Image 2.6 or
   Nano Banana Pro, both strong at text per the catalogue tags).

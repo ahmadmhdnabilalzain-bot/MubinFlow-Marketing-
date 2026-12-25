@@ -115,7 +115,7 @@ will be found. The automated UX check report is the last section.
 - Rollback steps.
 - Rollback time in minutes.
 - Tested: yes or no.
-- Tested where: staging or live.
+- Tested where: staging or live (live: our own site only).
 
 ## Defects
 Columns: Id, Severity (blocker, major or minor), Where (page), Evidence

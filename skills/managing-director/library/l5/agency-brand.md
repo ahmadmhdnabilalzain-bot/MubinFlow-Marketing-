@@ -22,7 +22,8 @@ or three strong cases rather than twenty names.
    tools ([positioning](../../playbooks/positioning-and-catalogue.md)).
 3. Three to five case studies (see below).
 4. Method pages: how onboarding, reporting and quality work, in
-   plain words, with the human review and AI-use policy
+   plain words, with the automated checks (no person reviews) and AI-use
+   policy
    ([client AI policy](../../frameworks/client-ai-policy-template.md)).
 5. Arabic and English pages, written by the language desk and not
    translated by tool alone.
@@ -44,8 +45,8 @@ Choose cases by what the next client needs to believe.
    holdout, before-and-after) and its limits. An effect claim without
    a method does not go in; see
    [client honesty](../../frameworks/client-honesty.md).
-4. AI work stated as it is: what an agent made, what a person
-   checked; awards have their own rules
+4. AI work stated as it is: what an agent made, what the automated
+   checks confirmed; awards have their own rules
    ([awards](../../frameworks/synthetic-media-and-awards.md)).
 5. No other client's data, assets or figures in the page.
 6. Review the case at 12 months: still true? still allowed?
@@ -56,7 +57,7 @@ Expertise-led selling: publish what you know to the people who buy.
 - One useful piece a month in the niche: a UAE benchmark you can
   support, a checklist, a worked example with permission.
 - Talks and panels, once a quarter, at events of your niche.
-- Referral rule: ask three clients at the quarterly review, offer a
+- Referral rule: ask three clients in a written update, offer a
   written thank-you only if the rules of that client's own contract
   and ethics allow it; never pay for a review. Gifts and
   intermediaries follow

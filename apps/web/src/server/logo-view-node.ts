@@ -3,7 +3,7 @@
 // stay in logo-view.ts, which only hands in the seat's own client.
 import {
   logoAct, logoEvents, logoEventsOver, logoState, logoWorkOf, mayAsk,
-  pickState, type LogoAct, type LogoEvent,
+  openFact, pickState, type LogoAct, type LogoEvent,
 } from "@payroll/marketing-worker-service";
 import { serviceRecords, logoDelivery } from "./social-view-node";
 
@@ -24,6 +24,8 @@ export type LogoScreen = { step: string; done: boolean;
   canPick: boolean; canMore: boolean; canFeedback: boolean;
   canChange: boolean; canAccept: boolean; files: string[];
   zip: boolean;
+  /** The logo brief, while it waits for the client's yes. */
+  brief?: string;
   /** What the client asked for, in their own words, oldest first. */
   asked: string[] };
 
@@ -48,7 +50,10 @@ Promise<LogoScreen | null> {
   const made = list.some((e) => e.kind === "kit");
   const over = st.done === true
     || list.some((e) => e.kind === "accepted" && !made);
-  return { step: st.step, done: st.done === true, ideas,
+  const brief = st.step === "brief-approval" ? list.flatMap((e) =>
+    (e.kind === "brief-written" ? [e.text] : [])).at(-1) : undefined;
+  return { ...(brief ? { brief } : {}),
+    step: st.step, done: st.done === true, ideas,
     picked: pick.picked, pickSecondsLeft: pick.secondsLeft,
     canPick: !over && !made && may("pick"),
     canMore: !over && !made && may("more"),
@@ -69,6 +74,12 @@ export async function pictureOfIdea(client: string, order: string,
   const work = await logoWorkOf(r, client, order) as Kept;
   return work.sets.flatMap((s) => s.concepts).find((c) => c.id === id)
     ?.picture;
+}
+
+/** Whether the order waits for a fact only the client has. */
+export async function waitsForFact(client: string, order: string) {
+  if (!serviceRecords()) return false;
+  return openFact((await eventsOf(client, order)).list) !== undefined;
 }
 
 /** One act of the client on their own logo order. */

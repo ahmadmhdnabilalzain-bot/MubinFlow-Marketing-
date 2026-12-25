@@ -1,0 +1,79 @@
+{
+  "envelope": {
+    "artifact": "website-concept-pictures",
+    "client": "mubinflow-ae-site",
+    "version": 1,
+    "date": "2026-12-22",
+    "author": "generation-specialist",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "website-concept",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [],
+    "handOff": []
+  },
+  "body": {
+    "concepts": [
+      {
+        "id": "card-s-3",
+        "centralIdea": "The Working Proof: the software itself is the architecture, shown at flagship scale before any promise is made.",
+        "headline": "See complete business systems built for the work you do. / شاهد أنظمة أعمال متكاملة مبنية للعمل الذي تؤديه.",
+        "layout": [
+          "Header: mubinflow-wordmark-paper.svg, five menu words, language switch",
+          "Menu leads: Home; Products to the Home row; Marketing page; About; Contact",
+          "First screen: three equal columns, headline in four lines between the groups",
+          "Both products' screens carry Example: demo with fictional data beside them",
+          "What MubinFlow is: each product a complete system for its sector",
+          "MubinFlow - Insurance Brokers tour: four listed screens, Live mark",
+          "Book a MubinFlow - Insurance Brokers demo opens Contact with it chosen",
+          "MubinFlow - Marketing tour: two listed screens, Live mark",
+          "Start MubinFlow - Marketing opens the client app",
+          "Products row: each product's name, Live mark and own action, card to its page",
+          "Closing: Book a MubinFlow - Insurance Brokers demo; Start MubinFlow - Marketing",
+          "Footer: maker, licence, copyright, Privacy, Terms, language switch",
+          "Arabic first screen: mirrored; Insurance Brokers right, Marketing left, MSA",
+          "Phone: headline, actions, Insurance Brokers screen, then Marketing screen"
+        ],
+        "palette": [
+          "10151C",
+          "232B36",
+          "F4F6F8",
+          "434C59",
+          "5B6471",
+          "AEB7C4",
+          "F7C948"
+        ],
+        "logo": "mubinflow-wordmark-ink.svg"
+      }
+    ],
+    "cardPick": {
+      "id": "card-s-3",
+      "picture": {
+        "file": "jobs/fixtures-own-site/docs/card-preview/card-s-3/preview.png",
+        "sha256": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
+        "readerOutcome": "held",
+        "fixes": {
+          "menu": [
+            "Home",
+            "Products",
+            "Marketing",
+            "About",
+            "Contact"
+          ],
+          "banned": [
+            "Pricing",
+            "Sign in",
+            "Contact sales"
+          ],
+          "noFigures": [
+            "MubinFlow - Marketing"
+          ]
+        }
+      }
+    }
+  }
+}

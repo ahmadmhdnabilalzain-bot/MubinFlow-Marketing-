@@ -31,11 +31,34 @@ export function masterKey(v: string | undefined): Buffer | null {
   return b.length === 32 ? b : null;
 }
 
+/** One sealing for all that is kept of a client's: AES-256-GCM under a
+ * key derived from the master key and the client. */
+export function sealing(master: Buffer) {
+  const key = (client: string) =>
+    createHmac("sha256", master).update(client).digest();
+  return {
+    seal(client: string, value: string) {
+      const iv = randomBytes(12);
+      const c = createCipheriv("aes-256-gcm", key(client), iv);
+      const data = Buffer.concat([c.update(value, "utf8"), c.final()]);
+      return { iv: iv.toString("base64"),
+        tag: c.getAuthTag().toString("base64"),
+        data: data.toString("base64") };
+    },
+    open(client: string, s: { iv: string; tag: string; data: string }) {
+      const d = createDecipheriv("aes-256-gcm", key(client),
+        Buffer.from(s.iv, "base64"));
+      d.setAuthTag(Buffer.from(s.tag, "base64"));
+      return Buffer.concat([d.update(Buffer.from(s.data, "base64")),
+        d.final()]).toString("utf8");
+    },
+  };
+}
+
 /** Sealed secrets in the database. */
 export function pgSecrets(db: SqlRunner, master: Buffer,
   now: () => string): MarketingSecrets {
-  const key = (client: string) =>
-    createHmac("sha256", master).update(client).digest();
+  const sealed = sealing(master);
   const denied = () => marketingRefuse("not-permitted",
     "no capability for it");
   const gone = (c: "not-found" | "client-mismatch") => marketingRefuse(c,
@@ -60,26 +83,20 @@ export function pgSecrets(db: SqlRunner, master: Buffer,
         || value.length < 1 || value.length > 4096) {
         return marketingRefuse("invalid-input", "purpose or value");
       }
-      const iv = randomBytes(12);
-      const c = createCipheriv("aes-256-gcm", key(client), iv);
-      const data = Buffer.concat([c.update(value, "utf8"), c.final()]);
+      const s = sealed.seal(client, value);
       const ref = `secret:${purpose}:${randomBytes(12).toString("base64url")}`;
       if (!MarketingSecretRef.safeParse(ref).success) {
         return marketingRefuse("invalid-input", "purpose");
       }
       await db.query("insert into host_secrets values ($1,$2,$3,$4,$5,$6,"
-        + "$7)", [ref, client, purpose, iv.toString("base64"),
-        c.getAuthTag().toString("base64"), data.toString("base64"), now()]);
+        + "$7)", [ref, client, purpose, s.iv, s.tag, s.data, now()]);
       return marketingOk({ ref });
     },
     open: async (client, ref, cap) => {
       const { no, s } = await check(client, ref, cap);
       if (no || !s) return no!;
-      const d = createDecipheriv("aes-256-gcm", key(client),
-        Buffer.from(s.iv!, "base64"));
-      d.setAuthTag(Buffer.from(s.tag!, "base64"));
-      const value = Buffer.concat([d.update(Buffer.from(s.data!, "base64")),
-        d.final()]).toString("utf8");
+      const value = sealed.open(client,
+        { iv: s.iv!, tag: s.tag!, data: s.data! });
       return marketingOk({ value });
     },
     forget: async (client, ref, cap) => {

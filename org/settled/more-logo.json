@@ -1,0 +1,186 @@
+{
+ "topic": "more-logo",
+ "checked": "2026-12-24",
+ "entries": [
+  {
+   "id": "consumer-ad-arabic",
+   "kind": "conflict",
+   "question": [
+    "Must an ad to UAE consumers carry Arabic when the brief",
+    "does not ask for it?"
+   ],
+   "status": "open",
+   "answer": [
+    "Two lines of the README differ."
+   ],
+   "condition": [],
+   "authority": [
+    "org/settled/README.md"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "org/settled/README.md",
+     "line": 24,
+     "says": [
+      "Social pieces and ads are in English unless the",
+      "brief asks for Arabic (4yz)"
+     ],
+     "becomes": [
+      "Social pieces; adverts follow article 26."
+     ]
+    },
+    {
+     "file": "org/settled/README.md",
+     "line": 95,
+     "says": [
+      "article 26, says adverts to consumers are in",
+      "Arabic, with other languages beside it"
+     ],
+     "becomes": [
+      "Keep."
+     ]
+    }
+   ],
+   "recommendation": [
+    "Put Arabic in every paid and outdoor advert to consumers."
+   ]
+  },
+  {
+   "id": "social-rounds",
+   "kind": "conflict",
+   "question": [
+    "How many revision rounds does a social piece get?"
+   ],
+   "status": "open",
+   "answer": [
+    "README: one (5ba). Generated owner terms: two."
+   ],
+   "condition": [],
+   "authority": [
+    "org/settled/README.md"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/logo-designer/owner-terms.md",
+     "line": 21,
+     "says": "social included, get two revision rounds per piece",
+     "becomes": "one round on each social piece (5ba)"
+    }
+   ],
+   "recommendation": [
+    "Fix OWNER_TERMS in tools/lib/build-role.mjs and regenerate."
+   ]
+  },
+  {
+   "id": "aso-sold",
+   "kind": "conflict",
+   "question": [
+    "Is app-store listing work part of search and AI search?"
+   ],
+   "status": "open",
+   "answer": [
+    "Not said."
+   ],
+   "condition": [],
+   "authority": [
+    "org/settled/README.md"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/app-marketing/SKILL.md",
+     "line": 5,
+     "says": "and Google Play listings and keywords, custom prod",
+     "becomes": "sold, or marked advice only"
+    }
+   ],
+   "recommendation": [
+    "Count it only when the brief names an app."
+   ]
+  },
+  {
+   "id": "ooh-sold",
+   "kind": "conflict",
+   "question": [
+    "Is outdoor advertising creative part of a sold service?"
+   ],
+   "status": "open",
+   "answer": [
+    "Not said: the sold list does not name it."
+   ],
+   "condition": [],
+   "authority": [
+    "org/settled/README.md"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/out-of-home/SKILL.md",
+     "line": 4,
+     "says": "Creative craft and file delivery for outdoor and s",
+     "becomes": "sold, or marked advice only"
+    }
+   ],
+   "recommendation": [
+    "Sell it under paid ads only if the owner says so."
+   ]
+  },
+  {
+   "id": "arabic-face",
+   "kind": "conflict",
+   "question": [
+    "Which Arabic face does the logo kit set?"
+   ],
+   "status": "open",
+   "answer": [
+    "Kit registry: Noto Sans Arabic. Settled default differs."
+   ],
+   "condition": [],
+   "authority": [
+    "org/settled/README.md"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/logo-designer/frameworks/rights-and-fonts.md",
+     "line": 15,
+     "says": "Noto Sans Arabic cleared",
+     "becomes": "the settled default once cleared"
+    }
+   ],
+   "recommendation": [
+    "Add IBM Plex Sans Arabic to the kit registry after a licence",
+    "read."
+   ]
+  },
+  {
+   "id": "drawn-by-code",
+   "kind": "conflict",
+   "question": [
+    "May a mascot, icon set or pattern be drawn by code (5bd)?"
+   ],
+   "status": "open",
+   "answer": [
+    "Not said for these; the symbol is from a picture model."
+   ],
+   "condition": [],
+   "authority": [
+    "org/settled/README.md"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/logo-designer/library/j6/mascots.md",
+     "line": 16,
+     "says": "A mascot is a system, not a drawing: one master ch",
+     "becomes": "say who draws them"
+    }
+   ],
+   "recommendation": [
+    "Rule it with the logo-symbol unit."
+   ]
+  }
+ ]
+}

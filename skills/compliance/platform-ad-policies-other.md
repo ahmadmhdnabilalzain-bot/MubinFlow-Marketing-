@@ -80,8 +80,8 @@ Alcohol and gambling
   lists no UAE entry [unverified for the UAE].
 - Gambling page (December 2026): allowed only in specified markets
   with TikTok certification; the market table was not on the text read.
-  UAE position: [unverified]. Treat as not allowed until the client in writing
-  confirms with TikTok in writing.
+  UAE position: [unverified]. Treat as not allowed until the client
+  confirms in writing what TikTok told them.
 - UAE law restricts both; see the alcohol and gaming files.
 
 Branded content and disclosure
@@ -116,7 +116,9 @@ so its currency is unknown [S105].
   advertiser must be identified in the ad [S105].
 - Ads may not state or imply knowledge of personal data, and may not
   collect sensitive data such as health or financial status [S105].
-- The app is 13+; ads aimed at under-13s are rejected [S105].
+- The app is 13+; ads aimed at under-13s are rejected [S105]. In the
+  UAE a social account needs age 15 (Resolution 106): target 18+
+  where the category needs it, never under 15 [judgment].
 
 UAE-specific entries found [S105]
 - Alcohol: Snap does not permit targeting alcohol ads to the UAE.

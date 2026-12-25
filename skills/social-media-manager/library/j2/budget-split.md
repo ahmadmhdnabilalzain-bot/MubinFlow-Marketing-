@@ -31,7 +31,8 @@ lift tests or holdouts in the UAE audience (see
   creators both need owned content to amplify.
 - **Paid amplification**: boosts, partnership or Spark ads, always-on
   retargeting.
-- **Creators**: fees, gifted product, usage rights.
+- **Creators**: fees, gifted product, usage rights; only where the
+  client arranges creators itself (we sell none yet, 4so).
 
 Starting splits by job (organic / paid / creators):
 

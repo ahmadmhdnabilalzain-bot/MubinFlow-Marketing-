@@ -1,6 +1,7 @@
 // Two faults of the paid council run of order mubinflow-ae-site: its
 // seats' calls never reached the order's usage log (LEDGER 4la), and
 // its Opus draft was stopped by a limit that did not fit the work.
+import { barLines } from "./with-order";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync }
   from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,23 +12,29 @@ import type { SessionRequest } from "../src/types";
 import { ROOT } from "./kit";
 
 const seen: SessionRequest[] = [];
+// every string of a request, its line breaks real again
+const flat = (v: unknown) => JSON.stringify(v).replaceAll("\\n", "\n")
+  .replaceAll("\"", "\n");
 let hangs = false;
 vi.mock("../src/sdk-session", () => ({ sdkSession: () => ({
   run: async (r: SessionRequest) => {
     seen.push(r);
-    r.emit({ kind: "message", text: "{\"ok\": true}" });
+    r.emit({ kind: "message",
+      text: `{"ok": true}${barLines(flat(r))}` });
     return { reason: "finished", turns: 1, costMicros: 20_000,
       usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
   } }) }));
 vi.mock("@anthropic-ai/claude-agent-sdk", () => ({
-  query: (o: { options: { abortController: AbortController } }) =>
+  query: (o: { options: { abortController: AbortController;
+    model: string; systemPrompt?: unknown } }) =>
     (async function* () {
       if (hangs) {
         await new Promise((_, no) => o.options.abortController.signal
           .addEventListener("abort", () => no(new Error("aborted"))));
       }
-      yield { type: "result", subtype: "success", result: "{\"v\":1}",
-        total_cost_usd: 0.01 };
+      yield { type: "result", subtype: "success",
+        result: `{"v":1}${barLines(flat(o.options.systemPrompt))}`,
+        total_cost_usd: 0.01, modelUsage: { [o.options.model]: {} } };
     })() }));
 
 const JOB = "INT-meter-test";
@@ -76,7 +83,7 @@ describe("METERING: every council call is in the order's usage log", () => {
     const roles = new Set(got.map((l) => `${l.role}/${l.model}`));
     expect([...roles].sort()).toEqual([
       "creative-director/claude-opus-5-6",
-      "marketing-strategist/claude-sonnet-5-6",
+      "marketing-strategist/claude-opus-5-6",
       "web-developer/claude-sonnet-5-6"]);
   }, 60_000);
   it("logs a failed ask too, never silently", async () => {
@@ -106,7 +113,9 @@ describe("TIMING: a limit fits the phase and the model", () => {
       // the paid run: an Opus draft was at 70 s and 17 tool calls
       expect(by(0).maxSeconds).toBeGreaterThan(150);
       expect(by(0).maxTurns).toBeGreaterThan(40);
-      expect(by(1).maxSeconds).toBeLessThan(by(0).maxSeconds);
+      // the strategist sits on Opus too (5dh) and gets the same room
+      expect(by(1)).toEqual(by(0));
+      expect(by(2).maxSeconds).toBeLessThan(by(0).maxSeconds);
     }, 60_000);
   it("keeps every limit inside the council's own five minutes",
     async () => {

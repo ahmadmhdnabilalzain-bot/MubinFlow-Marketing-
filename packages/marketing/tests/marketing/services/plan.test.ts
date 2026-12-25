@@ -99,7 +99,7 @@ describe("settling an approved plan", () => {
     for (const n of PLAN_DOCS) expect(await status(r, n)).toBe("released");
     const recs = await list(r, "standing-release");
     expect(recs.map((x: any) => x.kind).sort()).toEqual(
-      ["approved-message-flow", "budget-and-bid-limits",
+      ["budget-and-bid-limits",
         "budget-move-limits", "released-content-calendar"]);
     const use = await list(r, "standing-usage");
     expect(use).toHaveLength(recs.length);
@@ -142,7 +142,7 @@ describe("settling an approved plan", () => {
       (_, i) => (i % 2 ? other : r.plan.raw).settle(cap, SET)));
     expect(outs.every((o) => o.ok)).toBe(true);
     expect(outs.filter((o) => !o.already)).toHaveLength(1);
-    expect(await list(r, "standing-release")).toHaveLength(4);
+    expect(await list(r, "standing-release")).toHaveLength(3);
     const t: any = await r.host.ports.audit.list(r.client);
     expect(t.entries.filter((e: any) => e.kind === "release"))
       .toHaveLength(1);

@@ -74,7 +74,7 @@ const AMEND = JSON.stringify([{ changes: [{ kind: 'page', name:
   'All site copy is rewritten and upgraded by the copy agents, never '
   + 'carried over; Privacy and Terms keep their legal substance but are '
   + 're-edited' }] }]);
-const SEVEN = 'Insurance Brokers, Projects Management, Legal, F&B, Event '
+const SEVEN = 'Insurance Brokers, Projects, Legal, F&B, Event '
   + 'Management, Facilities Management, Factories';
 const EN2 = `${EN.replace('Privacy and Terms carried over unchanged. ',
   'Privacy and Terms are re-edited, legal substance kept. ')}\nProducts: `

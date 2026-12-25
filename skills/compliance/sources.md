@@ -4,7 +4,8 @@ Every source used in this pack. Tags such as [S12] point here.
 
 ## S1
 - title: Federal Decree by Law No. (55) of 2023 Concerning Media Regulation
-- publisher: UAE Government (official text as hosted by Dubai Development Author
+- publisher: UAE Government (official text as hosted by Dubai Development
+  Authority)
 - url: https://dda.gov.ae/-/media/FC851090038F4C97B352FBB5F0BD929F.pdf
 - published: 2023-10-02
 - retrieved: 2026-12-06
@@ -83,7 +84,8 @@ Every source used in this pack. Tags such as [S12] point here.
 - published: 2025-09-30
 - retrieved: 2026-12-06
 - tier: P
-- supports: NMA decree-law 11/2025 issued 30 Sep 2025, effective 1 Jan 2026, act
+- supports: NMA decree-law 11/2025 issued 30 Sep 2025, effective 1 Jan
+  2026
 
 ## S11
 - title: Federal Law No. 15 of 2020 on Consumer Protection

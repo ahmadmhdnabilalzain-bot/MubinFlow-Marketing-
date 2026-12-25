@@ -1,7 +1,7 @@
 # Rubric (bar): marketing-analyst
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## B1: size the prize
 - 0: copies the goal as the prize; revenue not contribution.

@@ -26,8 +26,9 @@ the Gulf reader and [uae-market](../uae-market/SKILL.md).
   proves the claim.
 - Generic expatriate model casting. Does: cast faces from the
   audience; vary nationality and age with care.
-- Formal Arabic voice-over on a youth product. Does: the dialect the brief
-  names, passing the gulf-reader's attested-usage check
+- Stiff press-notice Arabic on a youth product. Does: the dialect the
+  client asked for; with none asked, plain spoken-sounding Modern
+  Standard. Either passes the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`).
 
 ## When a cliché is right
@@ -42,6 +43,10 @@ reader signs it. Record the reasons. [judgment]
   [compliance](../compliance/SKILL.md) and the brief's care list.
 - Heritage is not used as a costume for a product with no tie to it.
 - Avoid portraying any nationality by a single stereotype.
+- No generated person wears the kandura, ghutra and agal or the
+  Emirati abaya and shayla, or is presented as Emirati, and no
+  generated voice speaks Emirati dialect in an ad. A client may
+  supply their own Emirati people.
 
 ## Failure modes
 
@@ -56,8 +61,8 @@ reader signs it. Record the reasons. [judgment]
 - A Ramadan campaign: lanterns and crescents are the season and can
   be right when the idea is the season; check them against the
   three-part test above.
-- A youth brand: the dialect the brief names; formal voice-over only
-  if the idea is the contrast.
+- A youth brand: the dialect the client asked for; with none asked,
+  Modern Standard written plain.
 - A heritage brand with a real tie to dhows or coffee: the cliché
   image earns its place; show the real craft, not a prop.
 

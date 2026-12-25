@@ -12,14 +12,18 @@ import {
 import {
   checkLockfile, checkManifest, checkPackage, withPackages, type Pkg,
 } from "./allowlist";
-import {
-  folderName, resolveIn, WorkspaceRefusal, type RefusalCode,
-} from "./confine";
+import { folderName, resolveIn, segmentsOf, WorkspaceRefusal, type RefusalCode }
+  from "./confine";
 import {
   DEFAULT_IMPORTS, JOB_SECONDS, WORKSPACE_LIMITS, type TaskLimits,
 } from "./limits";
+import { lookBeforeBuild, record, shaOf } from "./look";
+import { missingFor } from "./needs";
 import { packSite, type PackReply } from "./pack-preview";
 import type { PreviewStore } from "./previews";
+import { readBuilt, type BuiltFile } from "./built-files";
+import { FRAME_SHAPE, frameFiles, weightsOf,
+  type FrameShape } from "./frame-set";
 import { tail, type BuildRunner } from "./runner";
 import { seed, type PackSource } from "./seed";
 import { WorkspaceTree } from "./tree";
@@ -30,7 +34,8 @@ export type Reply =
   | { ok: false; n: number; code: RefusalCode; message: string };
 
 export type ServiceDeps = { root: string; runner: BuildRunner;
-  previews: PreviewStore; packs: PackSource; limits: TaskLimits };
+  previews: PreviewStore; packs: PackSource; limits: TaskLimits;
+  frameShape?: FrameShape };
 
 type Used = { calls: number; builds: number; installs: number;
   previews: number; imports: number };
@@ -82,7 +87,35 @@ export class SiteWorkspace {
           + `imported: ${MARKETING_IMPORT_EXTENSIONS.join(" ")}`);
       }
       tree.writeBytes(rel, bytes);
+      record(path.dirname(tree.root), [shaOf(bytes)]);
       return { imported: rel, bytes: bytes.length, held: tree.usage() };
+    });
+  }
+
+  /** The text files of the last build, for the host's page checks. */
+  builtFiles(c: Ctx): BuiltFile[] {
+    return readBuilt(path.join(this.home(c), "files", "dist"));
+  }
+
+  /** Makes a scroll sequence from one frame set into `dir`, counted as
+   * one import. `held` answers whether the set's source is a file the
+   * client has. */
+  putFrames(c: Ctx, dir: string, bytes: Uint8Array,
+    held: (source: string) => Promise<boolean>): Promise<Reply> {
+    return this.serial(c, "import", async (tree) => {
+      const at = segmentsOf(dir).join("/");
+      const set = await frameFiles(Buffer.from(bytes),
+        this.d.frameShape ?? FRAME_SHAPE);
+      if (!await held(set.source)) {
+        throw new WorkspaceRefusal("refused", "the frame set's source is "
+          + `not a file of this client: ${set.source}`);
+      }
+      const rows = set.files.map((f) => ({ path: `${at}/${f.path}`,
+        data: f.data }));
+      tree.writeSeed(rows);
+      record(path.dirname(tree.root), rows.map((r) => shaOf(r.data)));
+      return { imported: at, source: set.source, files: rows.length,
+        weights: weightsOf(set.files), held: tree.usage() };
     });
   }
 
@@ -163,14 +196,24 @@ export class SiteWorkspace {
       case "remove":
         tree.remove(call.path);
         return { removed: call.path, held: tree.usage() };
-      case "seed": return { ...seed(tree, this.d.packs, call.from,
-        call.to), held: tree.usage() };
+      case "seed": return this.seeded(tree, call.from, call.to);
       case "install": return this.install(c, tree, call.packages);
       case "import": throw new WorkspaceRefusal("bad-input", "an import "
         + "goes through putBytes");
       case "build": return this.build(c, tree);
       case "preview": return this.preview(c, tree);
     }
+  }
+
+  private seeded(tree: WorkspaceTree, from: string, to?: string) {
+    const got = seed(tree, this.d.packs, from, to);
+    record(path.dirname(tree.root), got.copied.map((p) =>
+      shaOf(readFileSync(path.join(tree.root, p)))),
+    { from, to: to?.replace(/\/+$/, "") ?? "" });
+    const needs = missingFor(tree.root,
+      { from, to: to?.replace(/\/+$/, "") ?? "" });
+    return { ...got, ...(needs.length ? { needs } : {}),
+      held: tree.usage() };
   }
 
   private async job(c: Ctx, tree: WorkspaceTree,
@@ -217,6 +260,7 @@ export class SiteWorkspace {
       throw new WorkspaceRefusal("not-ready", "vite is not installed: "
         + "install it first");
     }
+    lookBeforeBuild(tree, path.dirname(tree.root));
     const r = await this.job(c, tree, "build");
     const made = existsSync(path.join(tree.root, "dist", "index.html"));
     return { status: r.ok && made ? "built" : "failed",

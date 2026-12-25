@@ -47,7 +47,7 @@ for (const seed of [7, 99]) {
     + 'sentence on why the top three win and one on why the bottom '
     + 'three lose.';
   const r = await withUsage({ job: 'INT-mubinflow-ae-site',
-    step: 'bar-judge', role: 'blind-judge',
+    step: 'bar-judge', role: 'creative-director',
     root: process.env.MF_JOBS_ROOT }, () => claudeAsk({
     model: 'claude-sonnet-5-5', system: SYSTEM, task }));
   const rank = /RANK:\s*([A-J ,>-]+)/.exec(r.text)?.[1].match(/[A-J]/g);

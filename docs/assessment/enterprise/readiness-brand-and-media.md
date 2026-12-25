@@ -101,7 +101,7 @@ global brand asks), **Not yet** (absent). Cost bands are rough
   `packages/edit-remote` (Blender on rented GPUs),
   `packages/finish`, `packages/delivery-profiles` (each
   placement's file rules), `packages/media-gen`,
-  `skills/video-editing`, `skills/sound-designer` agent.
+  `skills/video-editing`, `skills/sound-design` agent.
 - Gap: no live render yet; the global master film must come from the
   brand; a new live-action shoot is a person's job.
 - Closes it: a first live render on the GPU gateway (US$ tens);
@@ -208,7 +208,7 @@ global brand asks), **Not yet** (absent). Cost bands are rough
 #### B9. Listening and crisis watch in near real time
 **Partly**
 - Evidence: `skills/social-listening` (Arabic query variants,
-  crisis thresholds, record sheet); `agents/trend-analyst`;
+  crisis thresholds, record sheet); `agents/social-media-manager`;
   `packages/watch` raises alerts on the machine's own health, not
   on social signals; ScrapeCreators is on free credits.
 - Gap: no always-on feed of mentions; the worker runs in ticks.
@@ -236,7 +236,7 @@ global brand asks), **Not yet** (absent). Cost bands are rough
 
 #### B12. CRM journeys for app members (CRM, push, in app)
 **Not yet**
-- Evidence: `agents/crm-email-specialist` and the `lifecycle-map`
+- Evidence: `agents/cro-specialist` and the `lifecycle-map`
   document are written; sending is Mailgun for email
   (`packages/connect-email`) and WhatsApp templates
   (`packages/connect-whatsapp`), each only to people with consent

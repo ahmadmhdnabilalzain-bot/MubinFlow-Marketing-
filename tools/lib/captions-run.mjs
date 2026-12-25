@@ -9,7 +9,7 @@ import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { DEFAULT_MODEL, FONTS, FONTS_DIR, RATIOS, ratioOf,
+import { DEFAULT_MODEL, FONTS_DIR, RATIOS, ratioOf, fontOf,
   captionsRefusal } from './captions-spec.mjs';
 import { groupWords, readingFaults } from './captions-cues.mjs';
 import { normalise } from './captions-loudness.mjs';
@@ -38,7 +38,8 @@ export function sizeOf(file) {
  * writer said. */
 export function writeSubtitles({ cues, lang, ratio, srt, ass, tmp }) {
   const r = RATIOS[ratio];
-  const f = FONTS[lang];
+  const f = fontOf(lang);
+  if (!f) throw new Error(`no caption font for "${lang}"`);
   const job = { cues, lang, width: r.width, height: r.height,
     fontFamily: f.family, fontPx: Math.round(r.fontPx * f.scale),
     encoding: f.encoding, safe: r.safe, srt, ass };

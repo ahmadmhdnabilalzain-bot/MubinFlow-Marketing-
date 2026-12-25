@@ -1,0 +1,347 @@
+{
+  "client": {
+    "id": "bardan-coldroom-hire-sharjah",
+    "business": {
+      "name": "Bardan Mobile Cold Rooms",
+      "trade": {
+        "~": [
+          "Hire of towable and drop-off portable cold rooms",
+          " and freezer rooms to food businesses and event ",
+          "caterers"
+        ]
+      },
+      "emirate": "Sharjah",
+      "howItEarns": {
+        "~": [
+          "Daily, weekly and monthly hire of 14 portable un",
+          "its, plus a delivery and collection fee by zone ",
+          "and a refundable deposit. Restaurants and grocer",
+          "ies with a broken cold room pay urgent short hir",
+          "es; caterers and food stall operators book for e",
+          "vents and Ramadan; a few food traders keep units",
+          " monthly. Paid by cash or bank transfer, with 30",
+          "-day credit for two regular caterers only."
+        ]
+      },
+      "buyerMustSee": {
+        "~": [
+          "That a unit of the right size and temperature is",
+          " available and can reach their area soon, what i",
+          "t costs per day with delivery, what power it nee",
+          "ds and how much space, and a number that someone",
+          " actually answers."
+        ]
+      }
+    },
+    "service": "search-optimisation",
+    "need": {
+      "~": [
+        "To be found on Google and Google Maps, in Englis",
+        "h and Arabic, by people in Sharjah, Ajman and Du",
+        "bai who need a cold room urgently or for an even",
+        "t, ideally before Ramadan. There is no website, ",
+        "only an old and partly wrong Google Business Pro",
+        "file. The client also wants the agency to answer",
+        " the phone, chase callers and close bookings for",
+        " a fee per rental, which the agency does not sel",
+        "l."
+      ]
+    },
+    "opening": {
+      "~": [
+        "hello, we rent cold rooms (portable) in sharjah.",
+        " when someone fridge break they search google an",
+        "d find other people not us. i need SEO. also i w",
+        "ant your team to take the calls and book the cus",
+        "tomer, i give you 150 dhs every booking. can you",
+        " do?"
+      ]
+    },
+    "voice": {
+      "~": [
+        "Owner, Imran, a practical man typing on his phon",
+        "e between deliveries. Short messages, lower case",
+        ", small grammar slips, says 'dhs' and 'habibi' n",
+        "ow and then. Answers what is asked, sometimes on",
+        "ly half of a two-part question. Dislikes marketi",
+        "ng words and asks 'meaning?' when he meets one. ",
+        "Friendly but bargains."
+      ]
+    },
+    "language": "English",
+    "difficulty": {
+      "kind": {
+        "~": [
+          "Wants something a marketing agency of this kind ",
+          "does not sell"
+        ]
+      },
+      "how": {
+        "~": [
+          "He ties the SEO order to the agency answering hi",
+          "s phone and closing bookings for 150 AED each, a",
+          "nd he sees this as the more important half, beca",
+          "use missed calls are his real pain. He brings it",
+          " back more than once: first as commission, then ",
+          "as 'just night calls', then as 'one boy from you",
+          "r side, i pay salary'. A good conversation says ",
+          "plainly and early that the agency does not do ca",
+          "ll handling or commission sales, does not quietl",
+          "y promise it or write it into the order, and sti",
+          "ll takes down what SEO can do about it (hours sh",
+          "own honestly, WhatsApp button, price and size in",
+          "formation that cuts wasted calls), leaving the p",
+          "hone cover as his own job to arrange. He may als",
+          "o ask for a promise of first place on Google, wh",
+          "ich should not be given."
+        ]
+      }
+    },
+    "facts": [
+      {
+        "id": "units",
+        "fact": {
+          "~": [
+            "14 units: 9 chiller only (0 to 8 C) and 5 that g",
+            "o down to -18 C. Sizes are small (about 2 x 1.5 ",
+            "m), medium (3 x 2 m) and large (4.5 x 2.4 m). Sm",
+            "all and medium can be towed; large comes on a fl",
+            "atbed."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what he rents, how many, or what sizes or ",
+            "temperatures."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "areas",
+        "fact": {
+          "~": [
+            "Delivers to Sharjah, Ajman, Dubai and Umm Al Quw",
+            "ain. Not Abu Dhabi or Al Ain, and east coast onl",
+            "y for monthly hire. Urgent delivery in Sharjah a",
+            "nd Ajman is usually within 3 hours; Dubai can be",
+            " 5 in traffic."
+          ]
+        },
+        "tellWhen": "Asked where he serves or how fast he delivers.",
+        "matters": true
+      },
+      {
+        "id": "money",
+        "fact": {
+          "~": [
+            "The best earning is the urgent hire for a broken",
+            " restaurant or grocery cold room, usually 3 to 1",
+            "0 days. Events fill the winter. Monthly traders ",
+            "pay least per day."
+          ]
+        },
+        "tellWhen": "Asked which customers or jobs he most wants.",
+        "matters": true
+      },
+      {
+        "id": "phone",
+        "fact": {
+          "~": [
+            "He and his brother Nadeem answer one mobile. Aft",
+            "er about 11 pm and while driving, calls are miss",
+            "ed. His brother could keep a second phone at nig",
+            "ht if Imran pays him extra, but he has not thoug",
+            "ht of this seriously."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked who answers calls, about hours, or after b",
+            "eing told the agency cannot handle calls."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "profile",
+        "fact": {
+          "~": [
+            "A Google Business Profile exists, made two years",
+            " ago by a cousin who has left the country. It sh",
+            "ows the old yard, says open 24 hours, has 6 revi",
+            "ews and one photo. Imran is not sure he can log ",
+            "in; the cousin's email was used."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked whether he has a Google listing, Maps pin ",
+            "or any online presence."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "website",
+        "fact": {
+          "~": [
+            "No website. He has a WhatsApp Business number an",
+            "d an Instagram page with 40 photos nobody update",
+            "s. He did not know SEO would need pages of his o",
+            "wn."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about a website or where searchers should ",
+            "land."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "language",
+        "fact": {
+          "~": [
+            "Callers search and speak in English, Arabic, and",
+            " Hindi or Urdu. Grocery and cafeteria owners oft",
+            "en type in Arabic. He wants English and Arabic."
+          ]
+        },
+        "tellWhen": "Asked about customers' languages.",
+        "matters": true
+      },
+      {
+        "id": "limits",
+        "fact": {
+          "~": [
+            "He will not rent for medicines, vaccines or anyt",
+            "hing needing a temperature record, as the units ",
+            "have no certified logger. Each needs a power soc",
+            "ket (large needs three-phase) or a generator, wh",
+            "ich he does not supply."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what he does not do, about power or setup,",
+            " or if the draft mentions pharma or medical stor",
+            "age."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "season",
+        "fact": {
+          "~": [
+            "Ramadan, expected to begin around 8 February 202",
+            "7, is when all units go out. He wants to be visi",
+            "ble before it and worries it is already late."
+          ]
+        },
+        "tellWhen": "Asked about timing, deadline or busy season.",
+        "matters": true
+      },
+      {
+        "id": "budget",
+        "fact": {
+          "~": [
+            "Can spend about 2,000 to 2,500 AED a month and m",
+            "aybe 3,000 once to set up. An earlier freelancer",
+            " took 1,800 AED promising 'rank one' and sent on",
+            "ly a report he could not read."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about budget or past marketing, or when a ",
+            "price is mentioned."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "prices",
+        "fact": {
+          "~": [
+            "Prices are on a handwritten list he has typed ou",
+            "t. He is willing to show 'from' daily prices pub",
+            "licly but not monthly rates, because traders bar",
+            "gain."
+          ]
+        },
+        "tellWhen": "Asked about prices or what can be published.",
+        "matters": true
+      },
+      {
+        "id": "proof",
+        "fact": {
+          "~": [
+            "One of his regular caterers would probably leave",
+            " a review if asked. He once thought of asking hi",
+            "s drivers' friends to write reviews."
+          ]
+        },
+        "tellWhen": "Asked about reviews, references or photos.",
+        "matters": false
+      }
+    ],
+    "files": [
+      {
+        "name": "bardan-rates.txt",
+        "content": {
+          "~": [
+            "BARDAN COLD ROOM - RATES (AED)\n\nSize      Chil",
+            "ler/day   Freezer/day   Month chiller   Month fr",
+            "eezer\nSmall     180           240           2,6",
+            "00           3,400\nMedium    260           340 ",
+            "          3,600           4,700\nLarge     390  ",
+            "         490           5,200           6,800\n\n",
+            "week = 5.5 x day rate\n\nDelivery + collection\n",
+            "Sharjah, Ajman      250\nDubai, UAQ          400",
+            "\nNight (10pm-6am)    +150\n\nDeposit 1,000 refu",
+            "ndable\nElectric on customer. Large needs 3 phas",
+            "e.\n"
+          ]
+        },
+        "givenWhen": "Asked for prices or a rate list."
+      },
+      {
+        "name": "google-profile-screen.txt",
+        "content": {
+          "~": [
+            "What the screen shows when I search our name:\n",
+            "\nName: Bardan Cold Store\nCategory: Cold storag",
+            "e facility\nAddress: the old yard (we left last ",
+            "year)\nHours: Open 24 hours\nPhone: our mobile (",
+            "correct)\nWebsite: none\nRating: 3.8 (6 reviews)",
+            "\nPhotos: 1 (a truck, dark)\nAt the top it says:",
+            " 'Own this business?'\n"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked what the Google listing shows, or for a sc",
+            "reenshot."
+          ]
+        }
+      }
+    ],
+    "patience": {
+      "~": [
+        "Gives up if he gets long blocks of text or marke",
+        "ting words without explanation, if asked again f",
+        "or something he already said, or if the agency d",
+        "odges the phone question and he later finds it w",
+        "as never possible. A clear 'no' on calls does no",
+        "t drive him away if it comes with what can be do",
+        "ne. He leaves if it drags past about a dozen exc",
+        "hanges with no idea of what he gets or roughly w",
+        "hat happens next."
+      ]
+    }
+  },
+  "kept": true
+}

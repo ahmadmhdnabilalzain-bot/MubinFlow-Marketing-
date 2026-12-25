@@ -13,7 +13,7 @@ Analyst never sends it to the client. Playbook:
 - Author: `marketing-analyst`
 - Status: draft | in review | changes requested | signed off | released |
   superseded
-- Period: <month, YYYY-MM>
+- Period: <month, YYYY-MM, or the content period's dates>
 - Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>,
   `lifecycle-report` v<n>, `social-report` v<n>
 - Reviews: `managing-director`: agree | change | object, <YYYY-MM-DD>
@@ -80,13 +80,13 @@ Fill every field; write "Not known:" and how it will be found where a
 value does not exist yet.
 
 Arabic executive summary (when the client reads Arabic):
-Five lines, in this order: outcome, return, channel or market,
+Five lines, in this order: outcome, return, channel or emirate,
 basis, decision. Each carries its figure and unit.
 - Modern Standard Arabic, plain, written for the reader, not
   translated word by word. "Orders rose 30%", never "doubled".
 - One digit style from the first line to the last (Arabic-Indic
   ٠١٢٣ or Western 0123), agreed with the client and written in the
-  plan. Units beside every figure (درهم، ريال، ٪).
+  plan. Units beside every figure (درهم، ٪).
 - Currency, tax and clock basis in line four.
 - Tables read right to left: set `dir="rtl"` on the block, put the
   first column on the right, keep Latin product names whole inside

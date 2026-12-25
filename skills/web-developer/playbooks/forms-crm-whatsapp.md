@@ -6,7 +6,7 @@ Verified: 2026-12-14
 without source data.
 **Inputs**: `landing-page-spec` (fields, thank-you state),
 `measurement-plan` (UTM rules, events), CRM name and access from the
-crm-email-specialist, the client's WhatsApp number.
+cro-specialist, the client's WhatsApp number.
 **Output**: working form and button, test log, field map, spam
 controls. Goes into the `landing-page-build` and `qa-report`.
 
@@ -44,10 +44,12 @@ controls. Goes into the `landing-page-build` and `qa-report`.
    Status text sits in a polite live region (`role="status"`) or takes
    focus; on failure the message names the retry. [S45400] Beside the
    submit button put a one-line privacy notice with a link, worded by
-   the compliance pack. Done when a screen reader announces success
-   and failure.
+   the compliance pack. Done when success and failure show in the
+   accessibility tree (no screen reader is run).
 9. **Failure path.** If the CRM call fails, store the submission in a
-   queue and retry; alert the operations-manager after three failures.
+   queue and retry; alert the client's named address after three failures (our
+   own site:
+   the operations-manager).
    Done when a forced CRM failure still stores the lead.
 10. **Test** with mobile, desktop, Arabic and English, consent
     denied, and a deliberate duplicate. Record in the QA report.
@@ -72,7 +74,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
   prefer WhatsApp for emergency or service trades, where people expect
   chat (Daleel Home Care).
 - Business API integrations (CRM to WhatsApp) belong to the
-  crm-email-specialist; do not wire them without their request.
+  cro-specialist; do not wire them without their request.
 
 ## CRM routes
 
@@ -90,7 +92,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
   opened; check the live docs before building. [unverified]
 - Zoho Insert Records: `POST /crm/{version}/Leads`; duplicate checks
   are available; the `trigger` key controls workflows (do not trigger
-  email automations you have not agreed with the crm-email-specialist).
+  email automations you have not agreed with the cro-specialist).
   [S35]
 - A Bitrix24 webhook URL contains a secret: keep it on the server,
   prefer POST. [S97]

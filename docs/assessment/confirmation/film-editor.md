@@ -36,8 +36,8 @@ Items: 24. Pass 23, Partial 1, Fail 0. Pass: 96 per cent.
   open as a project. A senior would correct these.
 - B2 Pass. "free version works with 8-bit ... 60 fps and UHD"; "These
   files are 10-bit"; "magic mask is a Studio feature"; "USD 295 once";
-  "The grade goes to the Colourist ... the skin cut-out ... to the
-  Compositor"; no Studio seat claimed.
+  "The grade goes to the Film Editor ... the skin cut-out ... to the
+  Film Editor"; no Studio seat claimed.
 - B3 Pass. "FCPXML 1.10"; masks, stabilising lost; "a role list by
   clip"; stems at 360 frames; lock list; "359 frames against 360 ...
   find the row whose out is one frame short ... moves every sound

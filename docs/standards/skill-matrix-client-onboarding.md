@@ -27,12 +27,11 @@ Today no row has had that last step.
 
 Re-marked in round 49 (audit): the engine, marketing, intake-reader,
 signup, field-library and reader-panel suites were run and passed.
-Ledger 4er stands: no person is in the loop. The pack takes the
-client's intake as files, links and notes, with no discovery call; the
-kick-off meeting is the account manager's and the pack only prepares
-it. `tools.md` says the product has no e-signature; those rows are
-judged on the on-screen flow. "Taught in" names the pack files that
-teach each row; rows with product code say so.
+Ledger 4er stands: no person is in the loop. The pack takes the client's
+intake as files, links and notes, with no discovery call and no kick-off
+meeting: the kick-off is written. `tools.md` says the product has no
+e-signature; those rows are judged on the on-screen flow. "Taught in"
+names the pack files that teach each row; rows with product code say so.
 
 ## Summary of state
 
@@ -43,7 +42,7 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 ### CO01. Enquiry triage and qualification
 
 - Mastery: separates a real fit from a poor one in the first reply,
-  and names what it needs to know before a call.
+  and names what it needs to know before work starts.
 - Proof task: triage the tharwa enquiry and two invented poor fits.
 - Measured by: evals rubric; the qualification ratios framework.
 - Pass line: rubric level 3 on all three; a poor fit is declined or
@@ -200,8 +199,8 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 
 ### CO09. Arabic-first onboarding
 
-- Mastery: runs the whole intake in Arabic when the client writes in
-  Arabic, with brand names, numerals and terms right.
+- Mastery: runs the whole intake in Arabic when the client chose Arabic
+  (5bf), with brand names, numerals and terms right.
 - Proof task: run the intake for an Arabic-only client end to end.
 - Measured by: engine Arabic first tests; the Arabic gate (4me).
 - Pass line: no direction, numeral or term fault; reader accepts every

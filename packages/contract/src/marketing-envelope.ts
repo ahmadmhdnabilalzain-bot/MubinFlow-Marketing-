@@ -74,7 +74,7 @@ const Fix = z.strictObject({
   point: MarketingPointId,
 });
 
-/** The passes of the colourist, the sound designer and the compositor:
+/** The grade, sound and composite passes of the film editor:
  * from its second version, one is a fix and names what it answers. */
 export const MARKETING_FIX_PASSES = ["grade-pass", "sound-pass",
   "composite-pass"] as const;

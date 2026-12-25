@@ -14,11 +14,14 @@ import {
 } from "../../../../../tools/check-picture-plan.mjs";
 import type { MarketingMediaRequest } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
-import { marketingMakeRoute, type MakeRoute } from "./make-routes";
+import {
+  marketingMakeRoute, marketingPictureRoute, type MakeRoute,
+} from "./make-routes";
 import {
   marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
 } from "./make-sheet";
 import type { MakeAttempt } from "./make-attempts";
+import { marketingToolFilm } from "./toolhost-make-film";
 import { marketingToolJudge } from "./toolhost-make-judge";
 import {
   firstShotGate, proposeCause, recordShot, secondAttemptGate, settleShot,
@@ -60,9 +63,14 @@ export async function marketingToolMake(env: MarketingToolEnv,
   if (early) return early;
   const plan = await loadPlan(env, i);
   if (!("view" in plan)) return plan;
+  if (i.act === "film") return marketingToolFilm(env, i, plan.view);
   return i.act === "judge" ? marketingToolJudge(env, i)
     : make(env, i, plan.view);
 }
+
+const FILM_ELSEWHERE = "a film is made in the film flow, with its "
+  + "prepared list (cast, places, shot list, judged test take), not here; "
+  + "then file it with act film";
 
 async function make(env: MarketingToolEnv, i: Input,
   view: MarketingGenerationPlanView): Promise<MarketingToolAnswer> {
@@ -79,11 +87,20 @@ async function make(env: MarketingToolEnv, i: Input,
     return marketingToolNo("plan-refused", "not-in-plan: the plan has "
       + "no such asset");
   }
-  const route = marketingMakeRoute(routes, asset.kind,
-    settingOf(asset, "need") ?? "any");
-  if (!route) {
+  // one road for films: the film flow checks the prepared list first
+  if (asset.kind.startsWith("film-")) {
+    return marketingToolNo("plan-refused", FILM_ELSEWHERE);
+  }
+  const need = settingOf(asset, "need") ?? "any";
+  const row = marketingMakeRoute(routes, asset.kind, need);
+  if (!row) {
     return marketingToolNo("not-connected", `no route is set for a `
       + `${asset.kind}`, "unavailable");
+  }
+  const route = asset.kind === "picture"
+    ? marketingPictureRoute(row, asset.model, need, asset.why) : row;
+  if (typeof route === "string") {
+    return marketingToolNo("plan-refused", route);
   }
   const bad = siteCheck(asset, i);
   if (bad) return bad;

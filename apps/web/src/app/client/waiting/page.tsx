@@ -4,7 +4,7 @@ import { ChevronRight, PartyPopper } from "lucide-react";
 import { paymentsOn } from "../../../server/flags";
 import { DocView } from "../../../components/doc-view";
 import {
-  ApproveDoc, ApprovePiece, DeclineSend, NoBox,
+  ApproveDoc, ApprovePiece, NoBox,
 } from "../../../components/client/decide";
 import { Notice } from "../../../components/client/notice";
 import { Versions } from "../../../components/client/versions";
@@ -57,20 +57,6 @@ export default async function Waiting({ searchParams }: {
         }>{t("open")}<ChevronRight size={16} aria-hidden
           className="rtl:rotate-180" /></Link>
       </div></Card>;
-    if (a.type === "send") return <Card key={a.action}>
-      <Badge tone="warn">{a.channel === "email" ? t("sendEmail")
-        : t("sendWhatsapp")}</Badge>
-      <p className="mt-2 font-medium">{t("sendPeople", { n: a.people })}</p>
-      {a.subject ? <p className="mt-2 text-sm font-medium" dir="auto">
-        {a.subject}</p> : null}
-      <p className="mt-2 whitespace-pre-wrap text-sm" dir="auto">
-        {a.words}</p>
-      {a.failed ? <p className="mt-3 text-sm font-medium" dir="auto">
-        {t("sendFailed", { why: a.failed })}</p>
-        : <div className="mt-3"><ApprovePiece action={a.action}
-          hash={a.hash} to="/client/waiting" />
-          <DeclineSend action={a.action} to="/client/waiting" /></div>}
-    </Card>;
     if (a.type === "other") return <Card key={a.action}>
       <Badge>{t("action")}</Badge>
       <p className="mt-2 font-medium">{t("otherTitle")}</p>

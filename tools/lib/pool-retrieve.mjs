@@ -5,7 +5,8 @@
 // has an id (path, lines, sha) that goes on the call's pool record.
 import fs from "node:fs";
 import path from "node:path";
-import { open, loadPool, REPO, sha16, PoolRefusal } from "./knowledge-pool.mjs";
+import { open, loadPool, noteFor, REPO, sha16, PoolRefusal }
+  from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 
 const STOP = new Set(("about above after again also been being could "
@@ -104,7 +105,8 @@ export function passagesOf(text, size = 1400) {
 
 const hits = (hay, w) => hay.split(w).length - 1;
 
-const packOf = (p) => /^skills\/([\w-]+)\//.exec(p)?.[1];
+export const packOf = (p) =>
+  /^skills\/((?:external\/)?[\w-]+)\//.exec(p)?.[1];
 
 const HEADS = new Map();
 /** What a file says about itself: its path, title and summary and the
@@ -154,23 +156,41 @@ function fileScore(f, q, own, kind, wt, root) {
   // the role's own pack is always read: its titles may not say it
   if (n === 0 && !own.has(packOf(f.path))) return 0;
   if (q.excluded.some((w) => hits(f.path.toLowerCase(), w))) return 0;
-  return n + bonusOf(f, own, kind);
+  return n + bonusOf(f, own, kind, q.terms);
 }
 
-/** What a file's place adds, whatever the task says. */
-function bonusOf(f, own, kind) {
+// the film editor owns the sound pack too: its pages get the own-pack
+// weight only for a task that speaks of sound, or they crowd out picture
+const SOUND = new RegExp("sound|audio|voice|music|loud|sonic|duck|mix|"
+  + "whoosh|riser|foley|sfx");
+const ownWeight = (f, own, terms) => (!own.has(packOf(f.path))
+  || (packOf(f.path) === "sound-design" && !terms.some((w) => SOUND.test(w)))
+  ? 0 : 14);
+
+/** What a file's place adds. */
+function bonusOf(f, own, kind, terms) {
   const k = f.services?.length ?? 6;
-  return (own.has(packOf(f.path)) ? 14 : 0) + (k <= 1 ? 5 : k <= 3 ? 3 : 0)
+  return ownWeight(f, own, terms) + (k <= 1 ? 5 : k <= 3 ? 3 : 0)
     + (DIRS[kind]?.test(f.path) ? 6 : 0);
 }
 
-function ownedPacks(root, role) {
+export function ownedPacks(root, role) {
   const owners = loadPool(root).owners ?? {};
   return new Set(Object.keys(owners).filter((p) => owners[p].includes(role)));
 }
 
+/** The packs that are a seat's own craft: its name's, and those it owns
+ * that not every seat owns (a pack of all is no one craft's). */
+export function craftPacks(root, role) {
+  const owners = loadPool(root).owners ?? {};
+  const seats = new Set(Object.values(owners).flat()).size;
+  return new Set([role, ...[...ownedPacks(root, role)]
+    .filter((p) => owners[p].length < seats)]);
+}
+
 // packs every craft may read from, beside those of the opened guides
-const SHARED = ["compliance", "uae-market", "industry-playbooks", "taste"];
+export const SHARED = ["compliance", "uae-market", "industry-playbooks",
+  "taste"];
 // pages of one craft inside a pack of many: the actions that need them
 const CRAFTS = [
   [/(^|[-/])(voice|sound|music|sonic)/,
@@ -180,16 +200,38 @@ const CRAFTS = [
 const otherCraft = (file, actions) => CRAFTS.some(([page, needs]) =>
   page.test(file) && !actions.some((a) => needs.test(a)));
 
+/** Pages about what we do not sell (4uf, 4vi): in the pool, sent to no
+ * call. */
+export const NOT_SOLD = ["skills/platform-specs/email.md",
+  "skills/platform-specs/sms-segments.md",
+  "skills/platform-specs/ads/dooh.md"];
 /** A list of links teaches a maker or a judge nothing; with `opened`
  * (the call's actions and the packs of the guides they opened) another
- * craft's page is out. The seat's own pack (skills/<seat>/) is never
- * another craft: a question its own page answers must reach it. */
-function wanted(file, kind, opened, seat) {
+ * craft's page is out. The seat's own pack (skills/<seat>/) is not
+ * another craft, though its pages of a craft the call does not do stay
+ * out. `mine`
+ * is the seat's craft packs (craftPacks), or the seat's name. */
+export function wanted(file, kind, opened, mine) {
+  if (NOT_SOLD.includes(file)) return false;
   if (kind !== "study" && /(^|\/)sources\.md$/.test(file)) return false;
   if (!opened) return true;
   const pack = packOf(file);
-  return (!pack || pack === seat || opened.packs.has(pack)
+  const own = typeof mine === "string" ? pack === mine : mine?.has(pack);
+  return (!pack || own || opened.packs.has(pack)
     || SHARED.includes(pack)) && !otherCraft(file, opened.actions);
+}
+
+/** The pool's files a task of this role and step kind may be given
+ * passages from, by path. { services, role, kind, opened, root }. */
+export function allowedFiles(o) {
+  const root = o.root ?? REPO, kind = o.kind ?? "make";
+  const segs = loadMap(root)?.retrieve?.[kind];
+  if (!segs) throw new PoolRefusal(`unknown step kind "${kind}"`);
+  const mine = craftPacks(root, o.role);
+  return new Map([].concat(o.services).flatMap((s) => segs.flatMap((g) =>
+    open(s, g, { root }).files.map((f) => [f.path, { ...f,
+      seg: `${s}/${g}` }])))
+    .filter(([p]) => wanted(p, kind, o.opened, mine)));
 }
 
 /** The top passages for a task in the segments the step kind reads.
@@ -199,17 +241,14 @@ function wanted(file, kind, opened, seat) {
  * than a filler. */
 export function retrieve(o) {
   const root = o.root ?? REPO, kind = o.kind ?? "make";
-  const segs = loadMap(root)?.retrieve?.[kind];
-  if (!segs) throw new PoolRefusal(`unknown step kind "${kind}"`);
+  const allowed = allowedFiles({ ...o, root, kind });
   const q0 = queryOf(o.query ?? "");
   if (q0.terms.length === 0) return [];
   // matched by stem, so "leads" finds "lead flows"
   const q = { ...q0, terms: [...new Set(q0.terms.map(stem))],
     excluded: [...new Set(q0.excluded.map(stem))] };
   const own = ownedPacks(root, o.role);
-  const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
-    open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))))
-    .filter((f) => wanted(f.path, kind, o.opened, o.role));
+  const files = [...allowed.values()];
   const wt = weights(files, q, root);
   const ranked = files.map((f) => ({ f,
     s: fileScore(f, q, own, kind, wt, root) }))
@@ -217,7 +256,7 @@ export function retrieve(o) {
   const need = q.terms.length > 2 ? 2 : 1;
   const all = ranked.flatMap(({ f, s }) => passagesOf(
     pageOf(root, f.path)).map((p) => scorePassage(p, f, s, q,
-    need, wt, bonusOf(f, own, kind)))).filter(Boolean)
+    need, wt, bonusOf(f, own, kind, q.terms)))).filter(Boolean)
     .sort((a, b) => b.score - a.score);
   // the floor judges what the task's words found, not where the file sits
   const floor = Math.max(...all.map((p) => p.ev), 0) / 3;
@@ -275,6 +314,7 @@ function pick(scored, limit, maxChars, lead = [], per = 2, spare = 3) {
 export function passageBlock(passages) {
   if (passages.length === 0) return "";
   return ["## Passages of your service's pool for this task", "",
-    ...passages.flatMap((p) => [`### ${p.id} (${p.sha})`, p.text, ""]),
+    ...passages.flatMap((p) => [`### ${p.id} (${p.sha})`,
+      noteFor(p.path) + p.text, ""]),
   ].join("\n");
 }

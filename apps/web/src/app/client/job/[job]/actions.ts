@@ -5,6 +5,8 @@
 import { redirect, unstable_rethrow } from "next/navigation";
 import { jobAct } from "../../../../server/data/mine-job";
 import { chooseMotion } from "../../../../server/data/mine-motion";
+import { approveScript, changeScript }
+  from "../../../../server/data/mine-film";
 import { forgetTyped, noteTyped } from "../../../../server/job-typed";
 import { requireClientPerson } from "../../../../server/seat";
 
@@ -49,13 +51,6 @@ export const payChange = async (f: FormData) =>
   act(String(f.get("job")), "payChange", f);
 export const startChange = async (f: FormData) =>
   act(String(f.get("job")), "startChange", f);
-export const keepLogin = async (f: FormData) =>
-  act(String(f.get("job")), "keepLogin", f);
-export const startAssisted = async (f: FormData) =>
-  act(String(f.get("job")), "startAssisted", f);
-export const sendCode = async (f: FormData) =>
-  act(String(f.get("job")), "sendCode", f);
-
 /** The client's choice of motion, written to the order file (WL-6). */
 export async function chooseMotionAction(f: FormData) {
   const seat = await requireClientPerson();
@@ -65,4 +60,25 @@ export async function chooseMotionAction(f: FormData) {
   const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code,
     m: r.message.slice(0, 200) });
   redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
+}
+
+const said = (job: string, r: { ok: true } | { ok: false; code: string;
+  message: string }) => redirect(`/client/job/${encodeURIComponent(job)}?${
+  new URLSearchParams(r.ok ? { r: "ok" }
+    : { e: r.code, m: r.message.slice(0, 200) })}`);
+
+/** 4xa: the client approves the film script on their screen (its version
+ * travels in the form's `piece`), or asks for a change. */
+export async function approveScriptAction(f: FormData) {
+  const seat = await requireClientPerson();
+  const job = String(f.get("order") ?? "");
+  said(job, await approveScript(seat, seat.client, job,
+    Number(f.get("piece"))));
+}
+
+export async function changeScriptAction(f: FormData) {
+  const seat = await requireClientPerson();
+  const job = String(f.get("order") ?? "");
+  said(job, await changeScript(seat, seat.client, job,
+    String(f.get("text") ?? "")));
 }

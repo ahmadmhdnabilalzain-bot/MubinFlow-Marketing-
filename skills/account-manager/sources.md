@@ -606,8 +606,8 @@ Every source used in this pack, retrieved on the date shown.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: X
-- supports: QBR elements: ROI, wins, challenges, next steps (read as a search
-  excerpt; the page blocked direct fetch)
+- supports: QBR elements: return on investment, wins, challenges, next steps;
+  reviews and renewal; opened again 2026-12-24
 ## S6329
 - title: In brief: limiting contractual liability in the UAE
 - publisher: Lexology
@@ -615,8 +615,9 @@ Every source used in this pack, retrieved on the date shown.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: liability cannot be limited for fraud or gross negligence, old Civil
-  Transactions Law article 383 (read as a search excerpt)
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: liability cannot be limited for fraud or gross
+  negligence, old Civil Transactions Law article 383
 
 ## S8806
 - title: UAE Civil Transactions Law: what changes for contracts

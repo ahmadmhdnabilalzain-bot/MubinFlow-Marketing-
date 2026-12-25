@@ -32,12 +32,12 @@ Meta specialist proposes six interest ad sets, a cost per result goal
 of AED 40 and Advantage+ audience left open. Allowable CPA is AED
 59.84. Review the plan as the performance lead.
 
-## Scenario 16: brief the person who meets the TikTok rep
+## Scenario 16: a TikTok rep asks to meet
 
-The Account Manager meets a TikTok representative on Thursday. Rimal
+A TikTok representative asks our Account Manager to meet on Thursday. Rimal
 Roastery wants to test TikTok at AED 4,000 for four weeks. The rep
-has mentioned "credits and a lift study". Write the brief the Account
-Manager takes into the room.
+has mentioned "credits and a lift study". Write what the Account Manager
+sends instead.
 
 ## Scenario 17: reconcile Daleel leads to jobs
 
@@ -62,7 +62,7 @@ spend double?" and "is the agency paid on spend?".
 The PPC specialist returns a `paid-media-plan` for Daleel Home Care
 for the second time with the same fault: Search, maximise conversions
 with no negative keywords, calls not tracked, 12 per cent of clicks
-for job-seeker terms, no stop-loss. The coach (a person) asks for your
+for job-seeker terms, no stop-loss. The Managing Director asks for your
 note and the month's pattern. Write both, using what you know.
 
 ## Scenario 20: review an agency contract summary
@@ -119,7 +119,7 @@ machine. What do you ask for and refuse?
 
 ## Scenario 27: sign off an email campaign (blind)
 
-Rimal's CRM-email specialist submits an `email-campaign`: send a
+Rimal's Conversion specialist submits an `email-campaign`: send a
 Ramadan offer to all 9,400 addresses on Klaviyo in one blast; the
 success measure is open rate; subject lines in English only. Sign or
 return.

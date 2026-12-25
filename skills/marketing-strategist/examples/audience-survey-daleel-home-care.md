@@ -22,8 +22,8 @@ Mariam. Gap: why people stop on the villa-details field.
   past quote requesters who agreed to follow-up in the client's
   original consent line. The client makes the calls with the agency's
   script; the agent prepares, the client releases (LEDGER 4a).
-- 5-question WhatsApp poll to the client's opted-in list (about 600;
-  indicative at about 90 replies). Arabic and English versions
+- 5-question WhatsApp poll to the client's opted-in list, sent by the client
+  (about 600; indicative at about 90 replies). Arabic and English versions
   back-translated.
 
 ## Instrument sample (Arabic with gloss)

@@ -29,8 +29,9 @@ and stem levels (4, 12), scopes (7). Numbers are starting points. [judgment]
   (rhythm-by-format.md).
 - Order chapters so each one needs the previous: the viewer's next question
   is the next chapter's opening.
-- Chapter titles on screen for 2 s or less; chapter markers also written
-  into the file or the platform's chapter list (a delivery item).
+- Chapter titles hold their reading time (rhythm-by-format.md), so keep
+  them short; chapter markers also written into the file or the
+  platform's chapter list (a delivery item).
 - A recap before a long section, a preview before a turn: one sentence
   each.
 

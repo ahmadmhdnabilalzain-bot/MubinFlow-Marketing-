@@ -22,10 +22,10 @@
 
 ## Red and amber items
 
-- T31 Arabic email flow copy: owner `copywriter`; colour red; cause
+- T31 Arabic social caption set: owner `copywriter`; colour red; cause
   missing input; detail: voice approval from the client 3 working days
-  late, send slot 2027-03-03 at risk; impact 2 days; action: the
-  `account-manager` calls Layla on 2027-03-01, decision 1 below;
+  late, post slot 2027-03-03 at risk; impact 2 days; action: the
+  `account-manager` writes to Layla on 2027-03-01, decision 1 below;
   escalation level reached 2.
 - T26 gift-box product page: owner `web-developer`; colour amber;
   cause missing input; detail: product photos arrived 2 working days
@@ -47,7 +47,7 @@
   3.5 days; design, 4 items, too few.
 - Oldest item in progress: T31, 6 days.
 - Next three milestones: 2027-03-02 T26 live; 2027-03-03 paid campaign
-  live; 2027-03-03 gift flow scheduled. Holidays in the window: Eid
+  live; 2027-03-03 gift posts scheduled. Holidays in the window: Eid
   al-Fitr, estimated 2027-03-09 or 2027-03-10.
 - Capacity: None above 90 per cent.
 - Alerts sent: 2027-02-22 09:30 digest, T26 photos overdue, photos came
@@ -68,5 +68,5 @@
 
 | To | What they do next | By |
 |----|-------------------|----|
-| `account-manager` | Edit the client version; call Layla | 2027-03-01 |
+| `account-manager` | Edit the client version; write to Layla | 2027-03-01 |
 | `operations-manager` | Take decisions 1 and 2 | 2027-03-01 |

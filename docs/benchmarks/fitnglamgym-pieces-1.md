@@ -36,7 +36,7 @@ characters. Captions are measured, not copied.
   enhancing approachable, organic visuals.
 - Texture: Clean high-definition video with polished indoor
   aesthetic and smooth gym environment depth.
-- People (as AI characters): Virginia (Gina): Female personal
+- People (as AI characters): [Trainer]: Female personal
   trainer, dark hair tied back, wearing a black FitnGlam jacket and
   name tag, expressive face and gentle hand gestures; lip-sync
   matches voiceover perfectly throughout. Client/Presenter

@@ -3,7 +3,7 @@
 // rules (the meter), the call, the stored file, the actual cost, the
 // record. The steps the meter and the store take here are the ones a
 // tool must take for the agent; see the report for what is missing.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   addPiece, rig as meterRig, uid,
 } from "../../marketing/tests/marketing/services/kit";
@@ -14,6 +14,11 @@ import { createGeneratingMedia } from "../src";
 import {
   CLIENT, falQueue, openGate, request, scripted, sheet, sha, dec,
 } from "./kit";
+import { injectGate, openGate as openMake }
+  from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openMake()));
 
 const STEP = "shot-1-gen";
 

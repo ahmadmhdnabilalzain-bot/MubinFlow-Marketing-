@@ -9,12 +9,12 @@ missing what the client asked for.
       days, 800 reviews).
 - [ ] Each line points to a plan or deliverable in the set. A post or
       a single creator brief does not stand for a programme.
-- [ ] Influencer programme: tiers, counts, fee basis, contract, permit
-      proof, pause clause.
+- [ ] Influencer programme: not sold until talent signs up; say so in one
+      line and offer nothing.
 - [ ] Local search and maps: every store, review plan with a count,
       reply rules.
-- [ ] Launch event: dated run of show, owner, permits, and the posts
-      around it in the content calendar.
+- [ ] Launch event: not a service we sell; only the posts around it go in
+      the content calendar.
 - [ ] Anything not there is returned to its owner, or shown to the
       client as a dated line: who writes it, by when. It is never
       signed over in silence.

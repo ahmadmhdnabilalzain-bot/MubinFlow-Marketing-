@@ -1,9 +1,9 @@
 // Taste score sheet: computes the total, the mean and the verdict from
 // the scored lines, and refuses a sheet the maker scored. Rules:
-// skills/taste/score-sheet.md (read 2026-12-10). The pass marks (2.0
-// for a hand-off, 2.5 for a pitch or flagship piece) are the pack's own
-// judgement, not an outside standard. The agent's written figures are
-// never trusted: `written` is compared with what the lines give.
+// skills/taste/score-sheet.md. There is one pass mark, 90 of 100
+// (LEDGER 4uc): on lines scored 0 to 3, a mean of 2.7 for a hand-off
+// and a pitch alike. The agent's written figures are never trusted:
+// `written` is compared with what the lines give.
 import { TASTE_LINES, TasteScoreSheet } from "@payroll/contract";
 import type { TasteLineId } from "@payroll/contract";
 import { z } from "zod";
@@ -11,7 +11,7 @@ import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 
 export const MARKETING_TASTE_PASS_MARKS = {
-  handoff: 2.0, pitch: 2.5 } as const;
+  handoff: 2.7, pitch: 2.7 } as const;
 /** Lines 1 to 3 each need at least this score. */
 export const MARKETING_TASTE_CORE_MIN = 2;
 const CORE: readonly TasteLineId[] = ["idea", "ownable", "beats-benchmark"];

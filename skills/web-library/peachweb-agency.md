@@ -1,7 +1,8 @@
 # PeachWeb: agency and studio sites
 
 Read from page text, asset lists and published scene settings; the
-effects are inferred, not seen running. Technique only.
+effects are inferred, not seen running. Technique only. Where a source
+uses Lenis it is studied only: our builds keep native scroll.
 
 ### Horizon Studio (https://horizon.peachworlds.com/)
 - Sector: studio
@@ -44,8 +45,8 @@ effects are inferred, not seen running. Technique only.
   the visitor scrolls around
 - Techniques: 3d-hero, glb-model, webgl-image, preloader, sound
 - Built with: Three.js, textured planes, a counted preloader (likely)
-- Speed: a single screen model; a percentage preloader hides texture
-  loads
+- Speed: a single screen model; the source hides texture loads behind
+  a percentage preloader, ours shows the list at once
 - Phone: the curve flattens to a vertical list
 - Arabic: mirror the list order and the curve direction
 - Use for: visual and render studios with a campaign portfolio
@@ -65,11 +66,11 @@ effects are inferred, not seen running. Technique only.
 - Sector: studio
 - Idea: listed by the builder as an agency portfolio in 3D
 - Techniques: 3d-hero
-- Built with: not read: the host was unreachable from the sandbox
+- Built with: not read: the host name did not resolve on 2026-12-24
 - Speed: not read
 - Phone: not read
 - Arabic: not read
-- Use for: reference only; revisit when the host can be read
+- Use for: nothing; no technique is taken from a page not seen
 
 ### PeachWeb home (https://peachweb.io/)
 - Sector: product

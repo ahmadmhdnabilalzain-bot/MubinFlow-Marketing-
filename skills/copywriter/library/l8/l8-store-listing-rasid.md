@@ -20,8 +20,8 @@ and the app name and company name are already searchable, so do not
 repeat them; other apps' names are not allowed.
 
 - Promotional text (170 max): "Split Ramadan bills into four payments.
-  See every cost before you confirm. Pay in two taps." (about 80
-  characters; counted by the script)
+  See every cost before you confirm. Pay in two taps." (91
+  characters)
 - Keywords (100 bytes max), first draft:
   `instalments,bills,split,budget,rasid,pay`
 
@@ -29,7 +29,7 @@ repeat them; other apps' names are not allowed.
 
 Run on 2026-12-14 with the app name "Rasid Wallet":
 
-    $ node scripts/store-copy-check.mjs apple fields.json "Rasid Wallet"
+    $ scripts/store-copy-check.mjs apple fields.json "Rasid Wallet"
     keyword repeats the app name: "rasid"
     exit 1
 
@@ -49,7 +49,7 @@ fields risk suspension, so no stuffing.
 - Short description (80 max): "Split any bill into 2 to 4 payments.
   See every cost before you confirm." (71 characters)
 
-    $ node scripts/store-copy-check.mjs play fields.json
+    $ scripts/store-copy-check.mjs play fields.json
     OK
 
 ## Why not the first draft

@@ -35,14 +35,15 @@ describe("the kit step with the real maker joined", () => {
       for (const d of REAL_KIT_FOLDERS) {
         expect(paths.some((p) => p.startsWith(d))).toBe(true);
       }
-      expect(paths).toContain("logo/mockups/sidra-card.png");
+      // no drawn mock-up scene is written (5ad, 4sf, 4tn)
+      expect(paths.filter((p) => /mockups\/.*\.png$/.test(p))).toEqual([]);
       expect(paths).toContain("logo/signage/sidra-fascia.pdf");
       expect(paths.filter((p) => /packaging/.test(p))).toEqual([]);
       expect(Object.keys(w.kit ?? {})).not.toContain("logo/logo.txt");
       expect(await m.gates("c", "o")).toMatchObject({ ok: true });
       expect(await m.deliver("c", "o")).toMatchObject({ ok: true });
       const z = (await logoWorkOf(r, "c", "o")).zip!;
-      expect(z.paths).toContain("logo/mockups/sidra-card.png");
+      expect(z.paths).toContain("logo/signage/sidra-fascia.pdf");
       expect(z.paths.filter((p) => /packaging|strategy/.test(p)))
         .toEqual([]);
     }, 240_000);

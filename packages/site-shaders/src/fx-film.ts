@@ -31,22 +31,6 @@ float d=i<.5?floor(mod(v,1000.)/100.):i<1.5?floor(mod(v,100.)/10.)
 return seg(vec2(u.x*1.9,u.y*1.9),mask(d));}
 vec2 rot(vec2 q,float a){float c=cos(a),s=sin(a);
 return vec2(c*q.x-s*q.y,s*q.x+c*q.y);}
-float hill(vec2 uv,float id,float k){
-float x=uv.x*2.6+id*7.+k*13.;
-return .56-k*.15+.13*fbm(vec2(x,k*4.))-.05*k;}
-vec3 still(vec2 uv,float id){
-vec3 sky=mix(pal(id+1.)*1.1,pal(id)*.9,smoothstep(.15,1.,uv.y));
-vec2 sp=vec2(.25+.5*h1(id),.55+.16*h1(id+4.));
-float d=length((uv-sp)*vec2(1.5,1.));
-sky=mix(sky,vec3(1.),(1.-smoothstep(.135,.15,d))*.95);
-sky+=pal(id+2.)*.5*exp(-d*3.);
-vec3 col=sky;
-for(int i=0;i<3;i++){float k=float(i);
-float y=hill(uv,id,k);
-vec3 hc=mix(pal(id+2.+k)*.9,u_c[0],.2+.22*k);
-hc=mix(hc,sky,.28*(2.-k)*smoothstep(.0,.6,uv.y));
-col=mix(col,hc,(1.-smoothstep(.0,.012,uv.y-y)));}
-return col;}
 vec4 strip(vec2 p,float yc,float speed,float seed,float a,float sc){
 float w=1.05,e=exp(-p.x*p.x/(w*w));
 float u=p.x*(1.-a*e)/sc;
@@ -71,8 +55,7 @@ float rim=exp(-abs(sdf)*110.);
 vec2 uv=(fq/(half2*2.*(1.+.07*near)))+.5;
 uv=(uv-.5)/(1.+.07*step(.01,a)*(.5+.5*sin(u_time*.8+id)))+.5;
 vec3 col=mix(u_c[0],pal(1.),.5)*.6+vec3(.02);
-vec3 st=(u_hasTex>.5?face(vec2(uv.x,.2+uv.y*.5),id+seed*5.)
-:still(uv,id+seed*5.))*(1.05+.4*near);
+vec3 st=face(vec2(uv.x,.2+uv.y*.5),id+seed*5.)*(1.05+.4*near);
 col=mix(col,st,fm);
 col+=mix(pal(2.),vec3(1.),.4)*rim*(.3+.55*near);
 float vig=1.-.4*length(uv-.5);col=mix(col,col*vig,fm);

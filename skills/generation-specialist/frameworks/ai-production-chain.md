@@ -11,7 +11,7 @@ judge it. Read it before writing the `production-plan`'s generated parts.
 ## The chain, step by step
 
 Order matters: content, then identity, then audio, then format, then
-upscale last [judgment]. Each row: the step, who owns it, the smart tool the
+enlarging last [judgment]. Each row: the step, who owns it, the smart tool the
 host
 offers, the check, and who confirms.
 
@@ -29,11 +29,12 @@ offers, the check, and who confirms.
    person for motion. B-roll is generated only where no true product,
    place or person is needed (`video-production`, `ai-video.md`).
 4. Voice-over and dubbing: you for the voice asset (ElevenLabs, the host's
-   dubbing for Arabic `ara`) [S31]; the Sound Designer owns the mix. Check:
+   dubbing for Arabic `ara`) [S31]; the Film Editor owns the mix. Check:
    transcript diff against the approved script; the attested-usage voice step
-   for Arabic (Sound Designer's attested-usage sheet).
-5. Speech to camera: you, with native sound or a voice laid after it is
-   accepted ([speech to camera](../playbooks/speech-to-camera.md)). Check:
+   for Arabic (Film Editor's attested-usage sheet).
+5. Speech to camera: you; the film model speaks in the shot with the
+   recorded voice, or the voice is off screen; no lip-sync tool
+   ([speech to camera](../playbooks/speech-to-camera.md)). Check:
    mouth against the audio at 3 points; no second face moving.
 6. Rough cut and assembly: the Film Editor. A model may propose a rough cut or
    find selects in long footage; the editor decides. You deliver clips
@@ -46,13 +47,15 @@ offers, the check, and who confirms.
    Social Media Manager's hooks (`video-production`, `repurposing.md`:
    3 to 8 clips from 30 minutes). A model picks candidate moments; `viewer-av`
    checks that each clip stands alone and is true to the speaker.
-9. Grade, composite, relight: Colourist and Compositor. You supply
+9. Grade, composite, relight: Film Editor. You supply
    plates and a note of light direction; you do not grade.
-10. Sound and music: Sound Designer (ElevenLabs sound effects and music).
-11. Format, reframe, upscale: you or the editor; upscale is last
-    [judgment][S31]. Check: provenance mark still present (step 13).
+10. Sound and music: Film Editor (ElevenLabs sound effects and music).
+11. Format and reframe: you or the editor. A 720p film goes to 1080p by
+    plain resize only, no generation upscaler, nothing past 1080p (5ay);
+    stills may be upsampled for print. Check: provenance mark still
+    present (step 13).
 12. Review and release: Quality Reviewer, then the Creative Director; a
-    person releases anything public (SKILL.md, "Acting alone").
+    client releases anything public (SKILL.md, "Acting alone").
 13. Provenance and disclosure record: you write the line per piece
     (`compliance`, `ai-generated-content.md`); check C2PA, IPTC
     DigitalSourceType and SynthID survive each step [S39][S40].
@@ -67,17 +70,18 @@ named, the step is not in the plan [judgment].
 
 ## What the agent cannot do in the chain
 
-It cannot watch motion or listen: it reads sampled frames, a transcript
-and loudness, and a viewer report (`tools.md`). It does not cut, grade,
+It cannot watch motion or listen: it reads code measures, a transcript,
+loudness and the watching note where one was allowed, never frames
+(`tools.md`). It does not cut, grade,
 mix or caption finally. It does not speak to a client.
 
 ## Worked example: Rimal Roastery, 15-second Reel
 
 One launch film, three shots, Arabic voice-over. Chain as planned: copy
 (Copywriter) → three stills (you) → three clips
-(you, 4 s each, Muse Video 2.0 at delivery size) → voice (you, 6 s) → cut and
-captions (Film Editor; Arabic Editor checks the caption) → mix (Sound
-Designer) → review → release by the owner. The plan lists nine rows, one
+(you, 4 s each, Muse Video 2.0 at 720p, plain resize) → voice (you, 6 s)
+→ cut and captions (Film Editor; Arabic Editor checks the caption) → mix (Film
+Editor) → review → release by the client. The plan lists nine rows, one
 per step, each with its role and check. The `generation-plan` holds only
 rows 2 to 5; the rest are named so a reviewer can see the whole.
 
@@ -85,7 +89,8 @@ rows 2 to 5; the rest are named so a reviewer can see the whole.
 
 - A generated step with no named owner downstream.
 - Treating auto-captions or a smart rough cut as final.
-- Upscaling before lip sync, and losing the credential on re-export.
+- Using a generation upscaler on film, or losing the credential on
+  re-export.
 - Passing the cut to the editor with no still, so nothing can be re-made.
 
 ## Choosing

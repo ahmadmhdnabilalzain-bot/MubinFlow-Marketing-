@@ -42,14 +42,17 @@ export type MarketingSocialGuide = { topics: string[];
   answers: MarketingSocialAnswers; open: string[];
   dialects: readonly string[] };
 
+// The voices we generate. No Emirati one: no generated voice speaks
+// Emirati dialect in an advertisement (ruling of 24 December).
 export const MARKETING_SOCIAL_DIALECTS: readonly string[] = [
-  "Emirati Arabic", "Modern Standard Arabic", "English"];
+  "Modern Standard Arabic", "English"];
 
 const TOPICS = [
   "the client's own photos and material: which, or none",
   "music: none, no lyrics, calm, or what the client says instead",
-  "voiceover: a male or a female voice, the language and, for Arabic, "
-  + "Emirati Arabic or Modern Standard Arabic; or none",
+  "voiceover: a male or a female voice and the language; Arabic is "
+  + "spoken in Modern Standard Arabic, never a generated Emirati voice; "
+  + "or none",
   "anything the list does not cover that the client needs us to know "
   + "(beliefs to respect, a limit on budget or on kinds of post)"];
 
@@ -91,17 +94,21 @@ const text = (v: unknown) => typeof v === "string"
 
 const DIALECT_ONLY = `only ${MARKETING_SOCIAL_DIALECTS.join(", ")} can `
   + "be made: offer the client those";
+const NO_EMIRATI = "no generated voice speaks Emirati dialect in an "
+  + `advertisement; ${DIALECT_ONLY}`;
 
 function dialectOf(v: unknown, language: string):
 { ok: true; dialect?: string } | { ok: false; why: string } {
   const d = text(v);
   const ar = /arab|عرب/i.test(language);
+  if (EMIRATI.test(d) || EMIRATI.test(language)) {
+    return { ok: false, why: NO_EMIRATI };
+  }
   if (OTHER_DIALECT.test(d) || OTHER_DIALECT.test(language)) {
     return { ok: false, why: DIALECT_ONLY };
   }
   if (d === "") return { ok: true };
-  const named = EMIRATI.test(d) ? "Emirati Arabic"
-    : MSA.test(d) ? "Modern Standard Arabic" : null;
+  const named = MSA.test(d) ? "Modern Standard Arabic" : null;
   if (named === null) {
     return /english/i.test(d) ? { ok: true }
       : { ok: false, why: `"${d}" is not a dialect we make` };

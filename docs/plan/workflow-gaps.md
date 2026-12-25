@@ -120,7 +120,7 @@ All journeys: 22 open, 104 proven.
 - **WEB-AR** client lines in Arabic: proven, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
-  - test: tests/journeys/website-launch.test.ts:website launch journey
+  - test: tests/journeys/website-launch-walk.ts:website launch journey
   - live: docs/verification/w-arabic-gate.txt
 
 ## Logo, cards, signatures, stamps (logo): 2 open, 15 proven
@@ -279,11 +279,11 @@ All journeys: 22 open, 104 proven.
   - test: packages/host-prod/tests/social-ports.test.ts:silence approves at
     48 hours, not before, for a client that is not regulated
   - live: docs/verification/w-socprod-run.txt
-- **SOC-12** two revision rounds: proven, unit W-SOCPROD
+- **SOC-12** one free revision round: proven, unit W-SOCPROD
   - code: packages/host-prod/src/social-ports.ts:socialBookPorts
   - test: packages/host-prod/tests/social-ports.test.ts:approve and comment
-    come from the app's act source; two revision rounds run on real comments,
-    a third is refused
+    come from the app's act source; one free round runs on real comments, a
+    second is refused (5ba)
   - live: docs/verification/w-socprod-run.txt
 - **SOC-13** delivery and the zip with guides: proven, unit W-SOCPROD
   - code: apps/web/src/server/data/mine-thread.ts:zipOf
@@ -602,7 +602,7 @@ All journeys: 22 open, 104 proven.
   - test: none found
   - gap: the pool has one segment, social-campaigns, "scheduling and
     campaign management"; 4un makes two services. Ads knowledge is spread over
-    ppc-specialist, platform-specs and community- manager and must be tagged
+    ppc-specialist, platform-specs and the community pack and must be tagged
     to the ads service, and scheduling knowledge to the content service,
     through ingest
 - **CAM-25** packages and prices of the ads service: open, unit owner (4ro)

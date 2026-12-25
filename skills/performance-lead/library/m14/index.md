@@ -41,8 +41,8 @@ files; tracking and alerts in the G1 files.
 
 ## Script
 
-- `../../scripts/multiple-tests.mjs`: read to adjust a family of
-  p-values (Holm and Benjamini-Hochberg); its test sits beside it.
+- `../../scripts/multiple-tests.mjs`: adjusts a family of p-values
+  (Holm and Benjamini-Hochberg); it runs on your text.
 
 ## Worked examples (fictional clients)
 

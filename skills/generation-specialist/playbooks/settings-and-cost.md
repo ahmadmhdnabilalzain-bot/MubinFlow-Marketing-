@@ -22,8 +22,8 @@ rules: [media-generation](../../media-generation/SKILL.md).
 1. Take the shape from the destination: the aspect ratio, the smallest
    resolution that reaches the master, the length the edit needs plus a
    half second of margin each end. Never generate large to scale down.
-   Ask whether 4K serves the piece at all; it does only where the client's
-   brief asks in writing (`LEDGER.md` 4dc). Done when each is written with
+   Films are 1080p or 720p only; 4K serves only a still that print or a
+   crop needs (`LEDGER.md` 5ay). Done when each is written with
    the ceiling it comes from.
 2. Set every field that costs money, even where the default would do. A
    default left unset is a decision made by someone else and billed to the
@@ -43,9 +43,10 @@ rules: [media-generation](../../media-generation/SKILL.md).
    estimate (`LEDGER.md` 4k). The estimate of an asset is its worst case:
    the single-attempt estimate times its attempts [judgment]. A failed or
    moderated request is not charged; do not plan on that either.
-5. No cheap tests inside the estimate: no draft tier, no small-size trial
-   on client work (`LEDGER.md` 4db). Each attempt is the chosen model at
-   the delivery size [judgment].
+5. A film's one short test of a hard movement, in the same model at its
+   smallest size, is counted in the estimate and never delivered (5ax);
+   no cheaper model, draft or Flash tier (`LEDGER.md` 4db). Each attempt
+   is the chosen model at the delivery size [judgment].
 6. Sum the assets into `total` and compare with the reserve. Done when
    total is at or under it; if over, remove an asset, cut a setting to the
    delivery size or ask the Creative Director. The model never steps down.
@@ -57,7 +58,7 @@ rules: [media-generation](../../media-generation/SKILL.md).
 ## What each setting changes, in direction [judgment unless tagged]
 
 - Resolution: the largest lever on film. Set the delivery size and no
-  more; 4K only when the client asks in writing (`LEDGER.md` 4dc).
+  more; films 1080p or 720p only, never 4K (`LEDGER.md` 5ay).
 - Duration: cost is linear in seconds, so cut the clip to the beats.
 - Audio: native sound is on; switch it off when a bed or a voice will be
   laid, so no stray sound has to be removed [S31].
@@ -73,13 +74,14 @@ Set the lever by what the brief fixes, largest saving first:
 - Duration: cut the clip to the beats.
 - Audio: off when a bed or voice will be laid on top.
 - Attempts: 1 for a safe route, 2 where the plan names a risk.
-Near alternative: a cheap draft tier to test; not inside the estimate,
-since a draft is not the delivery model.
+Near alternative: a cheap draft tier or another model to test; never,
+since neither is the delivery model (the movement test uses it).
 
 ## Decision points
 
-- No proof clip is costed: the first paid call is the delivery clip. A
-  second attempt is its own line, with a named cause and fix (4eb).
+- Only the movement test is costed as a proof (5ax); the next paid call
+  is the delivery clip. A second attempt is its own line, with a named
+  cause and fix (4eb).
 - The estimate exceeds the reserve by under 10 per cent: trim a duration
   before asking for more [judgment].
 - Over by more, with every film at the needed tier, the levers in order of

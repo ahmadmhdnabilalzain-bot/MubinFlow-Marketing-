@@ -402,7 +402,7 @@ test('the idea stage checks the fixed facts only', () => {
 
 test('our own site shows the suite as the site has it', () => {
   const live = ['Marketing', 'Insurance Brokers'];
-  const coming = ['Projects Management', 'Legal', 'F&B', 'Event Management',
+  const coming = ['Projects', 'Legal', 'F&B', 'Event Management',
     'Facilities Management', 'Factories'];
   const good = written(8, { suite: { live, coming, how: 'a wall' } });
   assert.deepEqual(conceptLoopProblems(loop(good), { job: 'agency-only' }),

@@ -8,13 +8,14 @@
 import type { ServiceRecords } from "./records";
 
 /** Seed minutes per step. After the concept is picked, the website's
- * own steps total 38, inside the 30 to 60 minute target. */
+ * own steps total 41, inside the 30 to 60 minute target. */
 export const SEED_MINUTES: Readonly<Record<string, number>> = {
   "floor-guidelines": 3, "council-record": 4, "website-concept": 8,
   "concept-preview": 3, "website-concept-pictures": 6,
   "concept-cards": 4, "card-preview": 3,
   "website-visuals": 8, "website-design": 10, "website-motion": 5,
   "website-build": 15, "build-match": 3,
+  "bar-compare": 3,
   // the logo order's machine steps
   "naming": 5, "routes": 8, "routes-more": 8, "adjust": 5,
   "revise": 5, "kit": 10, "delivery": 2,

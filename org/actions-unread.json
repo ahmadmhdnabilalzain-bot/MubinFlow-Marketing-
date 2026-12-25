@@ -6,6 +6,9 @@
   "Out-of-date pages have not been looked for."
  ],
  "groups": [
+  {"match": "docs/standards/maker-refusals.md",
+   "why": "read whole by a set's rule reading (tools/lib/set-rules.mjs)",
+   "count": 1},
   {
    "why": "worked examples: reached by retrieval, not a rule to follow",
    "match": "/examples/|/worked/",
@@ -22,9 +25,26 @@
    "count": 54
   },
   {
+   "why": "for the later remake of our own app (5cf-5ch): no order reads it",
+   "match": "^docs/standards/app-look",
+   "count": 4
+  },
+  { "match": "^docs/standards/talk-rules\\.md$", "count": 1,
+    "why": "read whole on every client talk reply (tools/lib/talk-core.mjs)" },
+  {
    "why": "standards: the door carries rules; the rest build standards",
    "match": "^docs/standards/",
-   "count": 60
+   "count": 59
+  },
+  {
+   "why": "replaced by Happy Wan's whole guide (5aw)",
+   "match": "^docs/benchmarks/makers/video-alibaba\\.md$",
+   "count": 1
+  },
+  {
+   "why": "for reading: writers are handed the whole Muse guide (5aw)",
+   "match": "^skills/media-generation/muse-prompting\\.md$",
+   "count": 1
   },
   {
    "why": "maker indexes and study pages: no guide to one action",
@@ -41,7 +61,7 @@
    "match": {
     "join": [
      "^skills/(account-manager|operations-manager|proj",
-     "ect-manager|managing-director|costing-analyst|qu",
+     "ect-manager|managing-director|costing|qu",
      "ality-reviewer|compliance|client-onboarding|indu",
      "stry-playbooks|judge-standards)/"
     ]
@@ -52,13 +72,13 @@
    "why": "media craft with no call site yet, or planning first",
    "match": {
     "join": [
-     "^skills/(blender|compositor|colourist|ffmpeg|vid",
+     "^skills/(blender|compositing|colour-grading|ffmpeg|vid",
      "eo-editing|video-production|film-editor|film-pro",
      "ducer|motion-design|media-generation|generation-",
-     "specialist|sound-designer|elevenlabs|gemini)/"
+     "specialist|sound-design|elevenlabs|gemini)/"
     ]
    },
-   "count": 629
+   "count": 630
   },
   {
    "why": "platform, tool, market facts: reached by retrieval",
@@ -71,6 +91,11 @@
     ]
    },
    "count": 336
+  },
+  {
+   "why": "campaign advice: we send none (4uf), no action opens it",
+   "match": "^skills/crm-email/playbooks/email-campaign\\.md$",
+   "count": 1
   },
   {
    "why": "not yet tied to an action: retrieval only today",

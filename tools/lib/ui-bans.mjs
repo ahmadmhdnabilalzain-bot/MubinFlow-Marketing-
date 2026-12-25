@@ -3,7 +3,7 @@
 // in this module fails the file) or "judge" (a visual, picture or copy
 // judge carries it). Docs: docs/standards/ui-bans*.md.
 import {
-  neonGlow, neonGradient, offBandVoid, pureBlack, svgArt,
+  neonGlow, neonGradient, svgArt,
 } from './ui-bans-look.mjs';
 import {
   arabicBody, arabicTracking, bannedFonts,
@@ -28,14 +28,10 @@ const CODE = ['.html', '.css', '.tsx', '.ts', '.mjs', '.js'];
 export const GATES = [
   { id: 'svg-art', items: [61, 62], ledger: '4sf',
     exts: ['.html', '.tsx', '.svg', '.js'],
-    text: 'No hand-drawn SVG illustration: an <svg> over 28 px fails.',
+    text: 'No hand-drawn SVG illustration: an <svg> over 28 px fails, unless '
+      + 'it is lettering (5bd): data-lettering="the words it spells", paths '
+      + 'only, never text typed in a font.',
     detect: svgArt },
-  { id: 'pure-black', items: [23, 44], ledger: '4sh-44', exts: MARKUP,
-    text: 'No pure #000000 background; the void is #08080A.',
-    detect: pureBlack },
-  { id: 'off-band-void', items: [44], ledger: '4sf', exts: MARKUP,
-    text: 'Dark voids sit in #070709-#0D0D11; #08080A is the void.',
-    detect: offBandVoid },
   { id: 'neon-gradient', items: [41], ledger: '4sh-41', exts: MARKUP,
     text: 'No purple-to-cyan or rainbow gradients.', detect: neonGradient },
   { id: 'neon-glow', items: [41], ledger: '4sh-41', exts: MARKUP,
@@ -96,8 +92,8 @@ for (const g of GATES) {
 }
 
 // ui-bans-2 B, C and E bullets that code can see: [pattern, gate]
-const PART2 = [[/pure black/i, 'pure-black'], [/emoji as icons/i,
-  'emoji-icons'], [/At most two families/i, 'fonts-max-two'],
+const PART2 = [[/emoji as icons/i, 'emoji-icons'],
+  [/At most two families/i, 'fonts-max-two'],
   [/Purple-blue gradient blobs/i, 'neon-gradient'],
   [/Gradient text/i, 'gradient-text'], [/Unlock, elevate/i,
   'machine-words'],

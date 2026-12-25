@@ -35,9 +35,10 @@ change it.
 - **Interviews**: find why and how; do not count. 8 to 12 per
   segment usually exhausts the main themes; stop when two consecutive
   interviews add nothing new. [judgment]
-- **Mystery shopping**: of the client's own sites and staff, for speed
-  to answer, price handling and sales script. Never of a rival: that
-  is pretext ([competitor watch](../playbooks/competitor-watch.md)).
+- **Mystery shopping**: of the client's own sites and staff, for speed to
+  answer, price handling and sales script; the client places any call or
+  message. Never of a rival: that is pretext ([competitor
+  watch](../playbooks/competitor-watch.md)).
 - **Experiments**: the only method that shows cause; see
   [test and learn](test-and-learn.md).
 
@@ -73,7 +74,8 @@ three sources of different kinds, none of them alone.
 - Need a number for a decision: survey or the client's own data.
 - Need a reason: interviews, review mining.
 - Need a cause: experiment.
-- No budget for research: interview five customers and mine reviews;
+- No budget for research: the client interviews five customers, you
+  mine reviews;
   that beats an unfocused survey.
 
 ## Failure modes

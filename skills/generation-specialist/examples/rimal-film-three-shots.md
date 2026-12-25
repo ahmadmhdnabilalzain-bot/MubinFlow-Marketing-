@@ -14,6 +14,11 @@ the example, in USD micros, and stand for the host's own estimate calls.
 
 ## Assets
 
+The films' prepared lists, story to test take, are filed before any film
+request (`LEDGER.md` 5at) and are not shown here. The music bed
+(rr-music-1) is not made: generated music is closed for clients
+(`org/settled/README.md`); until then the film runs without music.
+
 ### Asset rr-still-1
 - id: rr-still-1
 - purpose: S1 start frame, the real Ramadan box on a stone counter at dusk
@@ -81,7 +86,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - promptData:
   - Create a vertical photograph of a woman seen from behind, standing at
     a tall window at dusk, holding a small finjan cup in both hands.
-    She wears a plain closed black abaya and a plain black shayla. The
+    She wears a plain long-sleeved dark dress and a plain headscarf. The
     room is a modern living room with a low table; the city lights are
     soft and out of focus. Soft side light, shallow depth of field,
     natural colour, editorial style. Her face is not visible.
@@ -197,14 +202,14 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - id: rr-voice-1
 - purpose: V1, the Arabic line over S3
 - kind: voice
-- model: ElevenLabs speech, Gulf register as the `arabic-brand-sheet` says
+- model: ElevenLabs speech, formal MSA as the `arabic-brand-sheet` says
 - why: voice stays with ElevenLabs; Arabic speech is made as its own
   asset (Route A) and accepted by its transcript
 - promptData: the line from `copy-deliverable` v2, as written there; names
   and numbers as the brand sheet spells them
 - references: the brand voice reference id from the `arabic-brand-sheet`
-- settings: format as the host's list; stability and speed as the sound
-  designer's voice note
+- settings: format as the host's list; stability and speed as the film
+  editor's voice note
 - after: none
 - estimate: 80000 (2 attempts of 40000, 2027-03-02)
 - accept:
@@ -219,7 +224,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - kind: music
 - model: ElevenLabs music
 - why: music stays with ElevenLabs; instrumental only; rights as the
-  provider's terms say, checked by the sound designer
+  provider's terms say, checked by the film editor
 - promptData: a warm instrumental with oud and soft percussion, slow, no
   vocals, no words, 15 seconds, a gentle ending
 - references: none
@@ -236,7 +241,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - rr-s1, rr-s3, box label drift in motion: trigger, the label differs from
   the photograph at the last frame; fall-back, composite the real box
   photograph over the clip (the `composite-pass` already planned for S1 and
-  S3), cost 600000 in the compositor's time, outside this total.
+  S3), cost 600000 in the film editor's time, outside this total.
 - rr-still-2, the dress or the setting reads wrongly: trigger, a refusal on
   the dress row; fall-back, change the shot to hands and cup only at the
   window, no figure.

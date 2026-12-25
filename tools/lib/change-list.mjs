@@ -33,7 +33,9 @@ function says(text, name) {
  * amendments', one mark per kind and name (the latest wins). */
 export function changeListOf(order, intake = {}) {
   const all = [...list(intake?.changeList),
-    ...amendmentsOf(order).flatMap((a) => list(a.changes))];
+    // the opening's moments are movement, not items of the site
+    ...amendmentsOf(order).flatMap((a) => list(a.changes))
+      .filter((c) => c.kind !== 'opening')];
   const by = new Map();
   for (const c of all) by.set(`${c.kind}:${norm(c.name)}`, c);
   return [...by.values()];

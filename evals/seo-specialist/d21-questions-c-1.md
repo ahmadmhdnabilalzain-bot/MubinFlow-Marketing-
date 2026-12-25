@@ -147,7 +147,8 @@ File: seo-specialist/playbooks/governance-and-training.md
 ### Q20 (selection)
 Agency holds Owner on a client property.
 
-Expected: Move it to Full user; the client stays owner.
+Expected: Remove our own Owner access; the client stays owner, and we work
+  through the Connect button or screenshots.
 
 File: seo-specialist/playbooks/governance-and-training.md
 

@@ -18,8 +18,8 @@ Answer from the pack alone. Each answer names its file.
 - file: skills/out-of-home/glance-reading.md
 
 ### Q4. Describe the brevity test.
-- answer: Print the design on A4, hold it up for 5 seconds at 6 feet to a
-  viewer, cover it, and ask what they recall.
+- answer: The source shows an A4 print 5 seconds at 6 feet and asks recall; we
+  give a small render to a fresh automated reader and ask what and who.
 - file: skills/out-of-home/glance-reading.md
 
 ### Q5. Text height for a 100 to 200 feet viewing distance?
@@ -105,14 +105,15 @@ Answer from the pack alone. Each answer names its file.
 - answer: Static, subtle motion, full motion.
 - file: skills/out-of-home/loops-and-motion.md
 
-### Q23. What does the UK roadside code say about change timing between ads?
-- answer: Static images change no faster than every 5 seconds (8 to 12 is
-  usual) and transitions take no longer than 1 second. UK reference only.
+### Q23. What hold and transition does Dubai's manual give a static digital
+sign?
+- answer: At least 10 seconds a message; one table says a 1-second
+  transition and another says instantaneous, so the owner states which.
 - file: skills/out-of-home/loops-and-motion.md
 
-### Q24. What night luminance limits does the UK code give? UAE law?
-- answer: 300 cd/m2 for displays over 10 sq m and 600 for 10 sq m and below,
-  sunset to sunrise. They are a UK code, not UAE law.
+### Q24. What night luminance limit does Dubai's manual set?
+- answer: At most one quarter of the daytime value for the face's area and
+  ambient light; never brighter than a traffic signal.
 - file: skills/out-of-home/type-and-contrast.md
 
 ### Q25. Do UAE networks usually allow audio on digital screens?
@@ -135,8 +136,8 @@ Answer from the pack alone. Each answer names its file.
 - file: skills/out-of-home/approvals-and-permits.md
 
 ### Q29. How long and what fee does DDA state for its advertising permit?
-- answer: 4 working days; for example AED 5,000 a year for a unipole or
-  hoarding, plus AED 20 in two AED 10 fees per transaction.
+- answer: 4 working days; fees per sign type plus an AED 20 charge per
+  transaction.
 - file: skills/out-of-home/approvals-and-permits.md
 
 ### Q30. When an owner's spec differs from a figure in the pack?
@@ -151,7 +152,7 @@ Answer from the pack alone. Each answer names its file.
 - answer: About 6.25 MB; a 15-second spot about 9.4 MB.
 - file: skills/out-of-home/reading-a-spec-sheet.md
 
-### Q33. What did the Swedish list show about network variation?
+### Q33. What did the non-UAE list show about network variation?
 - answer: Owners differ: 5 to 20 second spots, 2 Mbit/s caps, 15 MB cap,
   no audio. Never carry one owner's ceiling to another.
 - file: skills/out-of-home/formats-and-networks.md

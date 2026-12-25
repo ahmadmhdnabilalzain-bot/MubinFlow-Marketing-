@@ -36,7 +36,7 @@ copy in the contract.
 
 ## Rules for the work
 
-1. Fix a "name card" per contact on first meeting: how they sign, how
+1. Fix a "name card" per contact on the first message: how they sign, how
    they are addressed in speech, how it is written in Arabic.
 2. Keep one spelling in Latin letters; ask how they spell it. Arabic
    transliteration varies (Mohammed, Muhammad, Mohamed).

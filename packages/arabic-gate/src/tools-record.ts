@@ -3,6 +3,7 @@
 // (by hash), each tool with its version and what it found, and the
 // findings a named reason clears. Pure: it reads a record, runs no tool.
 import { z } from "zod";
+import { judgedProblems } from "./judged-lines";
 import { marketingArabicTextHash } from "./text-hash";
 import type { MarketingArabicLine } from "./types";
 
@@ -44,9 +45,8 @@ export function marketingToolsRecordProblems(
   const p = MarketingToolsRecord.safeParse(raw);
   if (!p.success) return ["the record is not readable"];
   const r = p.data;
-  const out: string[] = [];
-  const hash = marketingArabicTextHash(lines);
-  if (r.textHash !== hash || marketingArabicTextHash(r.lines) !== hash) {
+  const out = judgedProblems(r.lines, lines);
+  if (r.textHash !== marketingArabicTextHash(r.lines)) {
     out.push("the record is for another text");
   }
   for (const t of MARKETING_TOOLS_TIER) {

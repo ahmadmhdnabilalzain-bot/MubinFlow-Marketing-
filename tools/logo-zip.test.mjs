@@ -7,7 +7,7 @@ const kit = [{ path: 'logo/logo.svg', bytes: Buffer.from('<svg/>') },
   { path: 'stamp/stamp-round-blue.svg', bytes: Buffer.from('<svg/>') }];
 
 test('the zip holds the kit, both guides and a README', () => {
-  const z = buildLogoZip('Zaytoon Cafe', kit);
+  const z = buildLogoZip('Zaytoon Cafe', kit, ['en', 'ar']);
   const paths = z.listing.map((f) => f.path);
   for (const p of ['logo/logo.svg', 'guide/index.html',
     'guide/ar/index.html', 'README.txt']) assert.ok(paths.includes(p), p);
@@ -30,12 +30,13 @@ test('the guide claims no compliance or approval', () => {
 });
 test('a kit with its own guide or README is refused', () => {
   assert.throws(() => buildLogoZip('x', [...kit, { path: 'README.txt',
-    bytes: Buffer.from('x') }]), /README/);
+    bytes: Buffer.from('x') }], ['en', 'ar']), /README/);
   assert.throws(() => buildLogoZip('x', [...kit, { path: 'guide/index.html',
-    bytes: Buffer.from('x') }]), /guide/);
+    bytes: Buffer.from('x') }], ['en', 'ar']), /guide/);
 });
 test('the zip is the same twice (a fixed time)', () => {
-  assert.deepEqual(buildLogoZip('x', kit).bytes, buildLogoZip('x', kit).bytes);
+  assert.deepEqual(buildLogoZip('x', kit, ['en']).bytes,
+    buildLogoZip('x', kit, ['en']).bytes);
 });
 test('the product is named MubinFlow - Marketing, in both languages', () => {
   for (const l of ['en', 'ar']) {

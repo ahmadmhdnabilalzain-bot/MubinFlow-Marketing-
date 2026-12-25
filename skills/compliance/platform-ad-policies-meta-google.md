@@ -243,9 +243,9 @@ or older [S91]. Escalate (stop rules).
 - WhatsApp Commerce Policy: the page was not opened (redirect then
   404) [unverified]. Do not state its rules.
 - Rimal Roastery example: a broadcast to the 9,400 email list
-  members with their numbers is not opted in. Only message people
-  who agreed to WhatsApp messages; UAE telemarketing and
-  data-consent law is in the electronic marketing file.
+  members with their numbers is not opted in. We send to no list; only
+  people who agreed to WhatsApp messages may get them from the client.
+  UAE consent law is in the electronic marketing file.
 
 ## 11. Ad review and appeal
 

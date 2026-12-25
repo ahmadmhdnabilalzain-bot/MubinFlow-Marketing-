@@ -43,8 +43,9 @@ export async function serviceNotes(now = new Date().toISOString(),
       state: b.state, lost: b.state !== "stopped"
         && heartbeatLost(b, now) })),
     clients: (await all<{ client: string; at: string; state: string;
-      why?: string }>(r, "client-status")).map((x) => x.value)
-      .filter((c) => c.state !== "walked")
+      why?: string; open?: number }>(r, "client-status")).map((x) => x.value)
+      // "walked" with steps still open is a client being waited on
+      .filter((c) => c.state !== "walked" || (c.open ?? 0) > 0)
       .map((c) => ({ client: c.client, at: c.at, state: c.state,
         why: c.why ?? "" })),
     closed: (await all<{ client: string; order: string; at: string;

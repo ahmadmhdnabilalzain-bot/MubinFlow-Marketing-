@@ -28,8 +28,8 @@ Findings:
 3. `سندات`: level 2; the line has no sukuk, and the word is wrong in
    this trade; the sentence has no meaning for the product. Remove.
 
-Fix: `تمويل سيارة بالمرابحة بهامش ربح تنافسي. اطلب عرضك اليوم.`
-Gloss: "Car financing by murabaha at a competitive profit margin. Ask
+Fix: `تمويل سيارة بالمرابحة بهامش ربح متفق عليه. اطلب عرضك اليوم.`
+Gloss: "Car financing by murabaha at an agreed profit margin. Ask
 for your offer today." Choice record: used the document's contract
 word; the gloss form rejected, the caption holds one line; the plain
 form rejected, it drops the contract. Claim question to the client's
@@ -79,9 +79,9 @@ Gloss: "Off-plan projects with a registered escrow account. Ask for
 the payment schedule." The permit number position comes from the
 client's adviser [S5906].
 
-## 4. Raseef Retail: weekend sale email
+## 4. Raseef Retail: weekend sale post
 
-Piece, customer email, English: "Weekend sale. Up to 50% off
+Piece, social post, English: "Weekend sale. Up to 50% off
 selected items. Offer ends 15 December. Terms apply."
 
 `إنذار أخير! خصم حتى 50% على كل شيء، ضمان مدى الحياة، حتى نفاد
@@ -101,7 +101,7 @@ check); `إنذار` on a sale (level 4); no end date (level 3).
 Fix: `تنبيه: خصم حتى 50% على منتجات مختارة حتى 15 ديسمبر. تطبق الشروط
 والأحكام.` Gloss: "Reminder: up to 50% off selected items until 15
 December. Terms apply." Choice record: plain formal chosen; law-style
-rejected for an email; the layered form rejected, no terms page yet.
+rejected for a post; the layered form rejected, no terms page yet.
 
 ## What the four show
 

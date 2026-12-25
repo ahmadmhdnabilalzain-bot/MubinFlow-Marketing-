@@ -60,7 +60,7 @@ banner across the model's face and heavy gold gradients.
 
 ## Lessons for our agent
 
-- Direct the model's gaze to the product.
+- In a picture with a person, turn their gaze to the product.
 - Give a campaign one physical prop that can appear in every
   frame (ribbon, box, thread).
 - For fine goods use thin type and underlines, not filled

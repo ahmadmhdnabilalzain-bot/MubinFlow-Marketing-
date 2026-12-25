@@ -1,5 +1,7 @@
 # Playbook: build a PR and comms plan
 
+Advice only: not a service we sell.
+
 Trigger: a client wants coverage for a launch, a statement or a year
 of comms. Hand-in: a PR plan, the press kit, a spokesperson sheet and
 an AMEC-style measurement page. Time: three days plus approvals.
@@ -17,7 +19,8 @@ Decision rule: no outlet list before the publics and the story.
 3. Test the story: news, person, number or conflict. If none, build
    a data point or choose another channel.
 4. Draft the press kit in Arabic and English; the client approves.
-5. Name two spokespeople per topic; run a 30-minute mock Q and A.
+5. Name two spokespeople per topic; write the questions for the
+   client's 30-minute mock Q and A.
 6. Build the outlet and pitch list from the beats; the client's team
    sends.
 7. Check the calendar, the content standards and any permit for those

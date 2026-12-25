@@ -56,8 +56,8 @@ Depth: expert
 Pick the lip sync route for a 6 second English mascot line and for a 25 second
 Arabic hero line.
 Expected answer: English short line: Rhubarb with pocketSphinx. Arabic hero
-line: alignment cues with the letter table, edited and checked by a native
-reader; Rhubarb phonetic is only the generic route.
+line: alignment cues with the letter table, edited and checked against the
+cue times; no native reader; Rhubarb phonetic is only the generic route.
 File: `library/characters/character-lipsync.md`
 
 ### Q-B3-49
@@ -65,7 +65,7 @@ Depth: expert
 A mascot appears in 12 shots and speaks in most. Frame by frame or cut-out,
 and why not the other?
 Expected answer: Cut-out with mouth swaps from cues. Frame by frame would need
-12 drawings a second in every shot and sinks a daily schedule.
+30 drawings a second in every shot and sinks a daily schedule.
 File: `library/characters/character-grease-pencil-2d.md`
 
 ### Q-B3-50

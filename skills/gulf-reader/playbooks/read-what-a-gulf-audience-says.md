@@ -19,7 +19,7 @@ listening report quotes a sentiment label on Arabic posts.
   the dialect files, not from fluency.
 - **ORCA** [S18]: a public benchmark that treats Arabic as a set of
   varieties. Why it works: it separates varieties instead of averaging
-  them, as the six-market read does.
+  them, as this read does.
 - **Arabizi detection** [S20]: Latin-script Arabic mixed with English
   is common and must be converted before it is read. Why it works: it
   names the first failure of any comment read.

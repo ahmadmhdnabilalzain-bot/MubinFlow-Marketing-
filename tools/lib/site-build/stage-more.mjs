@@ -21,7 +21,7 @@ const spread = (nodes, shape, n, parts) => `<section class="st-what st-${
   shape}" id="m${n}">\n${tagOf(nodes[0])}\n<div class="st-two">\n${parts
   .join('\n')}\n</div>\n</section>`;
 
-/** A row per product: its name and live mark (the way to its page) and
+/** A row per product: its name (the way to its page) and
  * the copy's sentences about it. Each paragraph stays one paragraph; the
  * styles stand its runs in their rows. The buttons are the closing's:
  * each stands once in the page's last scene. */

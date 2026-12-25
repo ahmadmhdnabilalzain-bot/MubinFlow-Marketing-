@@ -6,7 +6,7 @@ loading, or something fails.
 Map: dialogs from "Dialogs"; empty from "Empty"; loading from
 "Loading"; errors from "Errors"; toasts from "Feedback".
 
-Verified: 2026-12-14. Read today: NN/g modal dialogs [S39], skeleton screens
+Verified: 2026-12-14. Read that day: NN/g modal dialogs [S39], skeleton screens
 [S40], error guidelines (inline validation first) [S42], response limits
 [S44]; MDN dialog (`showModal()`, `autofocus` on the first-use control) [S80].
 

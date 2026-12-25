@@ -173,7 +173,7 @@ https://www.instagram.com/reel/DcMBfczPt_D/
 - Edit pace: Very fast, averaging 10 to 12 cuts or major visual shifts per 10
   seconds.
 - Ending and CTA: Black end card with 'WE HELP YOU build hype AROUND YOUR
-  BRAND', email 'connect@thedigitalnuts.com', and Instagram '@digitaldunes.ae'.
+  BRAND', email '[email]', and Instagram '@digitaldunes.ae'.
 - Aspect: 9:16 vertical
 - Language: English
 - Cuts: about 28.

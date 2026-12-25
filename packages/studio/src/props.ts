@@ -77,7 +77,10 @@ function base(s: PropSpec): z.ZodType {
       return z.string().regex(/^#[0-9a-fA-F]{6}$/,
         `${s.name} must be a colour like #1a2b3c`);
     case 'text': return textValue;
-    case 'texts': return z.array(textValue).min(1);
+    case 'texts': {
+      const list = z.array(textValue).min(s.min ?? 1);
+      return s.max === undefined ? list : list.max(s.max);
+    }
     case 'words': return z.array(timedWord).min(1);
     case 'enum': case 'ease':
       return z.enum(s.options as [string, ...string[]], {

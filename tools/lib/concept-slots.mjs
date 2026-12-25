@@ -10,7 +10,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const shortOf = (p) => String(p).replace(/^.*? - /, '').trim();
+export const shortOf = (p) => String(p).replace(/^.*? - /, '').trim();
 const STATUS = { live: 'Live', next: 'Next', coming: 'Coming soon' };
 
 /** The labels of the brief's actions, from the order's own record
@@ -24,7 +24,10 @@ export function actionLabels(order) {
   const start = /MubinFlow - (\w[\w ]*?) Start opens/.exec(said);
   const demo = /\(book a demo\)/i.test(said) ? 'Book a demo' : null;
   const primary = start ? `Start ${start[1]}` : demo ?? 'Contact';
-  return { primary, secondary: demo ?? primary };
+  // a further product with its own way in (5bi: Projects' walkthrough)
+  const walk = /book a walkthrough/i.test(said);
+  return { primary, secondary: demo ?? primary,
+    ...(walk ? { third: 'Book a walkthrough' } : {}) };
 }
 
 /** The slot table of an order: products in the brief's order (the only
@@ -40,15 +43,17 @@ export function slotTable(order) {
     ...[...raw.matchAll(/Licen[cs]e No\.?\s*(\d{5,})/gi)].map((m) => m[1]),
     ...[...raw.matchAll(/\b([a-z0-9-]+\.ae)\b/gi)].map((m) => m[1]),
     ...[...raw.matchAll(/\u00a9\s*(\d{4})/g)].map((m) => m[1])])];
-  return { products: names.map((name) => ({ name, mark: mark(name) })),
+  // 5bk: a product of our own site carries no readiness mark
+  return { products: names.map((name) => ({ name,
+    mark: order?.ownSite ? null : mark(name) })),
     actions: actionLabels(order), brand: order?.names?.en ?? '', facts };
 }
 
 /** Where a slot points and what it says, one line each: the sheet's
  * list, so a writer sees what `{product:1}` stands for. */
 export const slotLines = (t) => [
-  ...t.products.map((p, i) => `{product:${i + 1}} = ${p.name}; `
-    + `{status:${i + 1}} = ${p.mark}`),
+  ...t.products.map((p, i) => `{product:${i + 1}} = ${p.name}`
+    + (p.mark ? `; {status:${i + 1}} = ${p.mark}` : '')),
   `{action:primary} = ${t.actions.primary}`,
   `{action:secondary} = ${t.actions.secondary}`,
   ...(t.brand ? [`{brand} = ${t.brand}`] : [])];
@@ -87,7 +92,10 @@ export function slotFaults(card, t) {
   const out = [];
   const typed = [...t.products.flatMap((p) => [p.name, shortOf(p.name)]
     .filter((n) => n.includes(' ') || n === p.name)), t.brand,
-    ...Object.values(t.actions), ...Object.values(STATUS), ...t.facts]
+    ...Object.values(t.actions),
+    // with no mark on the order, "live" is an ordinary word (5bk)
+    ...(t.products.some((p) => p.mark) ? Object.values(STATUS) : []),
+    ...t.facts]
     .filter(Boolean);
   for (const f of FIELDS) {
     const v = String(card[f] ?? '');

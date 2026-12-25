@@ -20,9 +20,8 @@ A mark that scales is a small family [judgment]:
 | Embroidery, engraving | one colour, thicker | minimum line set by maker |
 
 An optical size drawn for small use (heavier, more open spacing)
-beats a scaled copy. The build can store a "small" mark shape in the
-decision; today the package has one mark shape [judgment: add a
-second shape for sizes under 24 px].
+beats a scaled copy. The kit takes small-size masters for this
+(`packages/brand-kit/src/masters.ts`).
 
 ## Favicon and web icons (what current guidance converges on)
 
@@ -34,8 +33,8 @@ or 16, 32 and 48) and are blogs, not specifications
 (re-read). Dark mode for an SVG favicon is done with a CSS media
 query inside the SVG (same search, re-read).
 Compare with what we write: ICO 16, 32, 48, PNGs 16, 32, 48, 180,
-192, 512, maskable 512. Missing: SVG favicon, `site.webmanifest`
-and the HTML link lines. Add them (own code, no licence cost).
+192, 512, maskable 512, an SVG favicon, `site.webmanifest` and the
+head lines (`favicon.ts`).
 
 ## App icons
 
@@ -46,8 +45,8 @@ and the HTML link lines. Add them (own code, no licence cost).
   [S4]
   (re-read; the 72 dp figure came from a Google Design article
   [S5]).
-  We write only a flat maskable PNG; the build should write the
-  foreground, background and monochrome layers as separate files.
+  The kit writes the foreground, background and monochrome layers as
+  separate files (`app-icons.ts`).
 - **Apple.** Icons are a background layer plus foreground layers
   assembled in Icon Composer (ships with Xcode, needs a recent macOS);
   supply square unmasked layers, SVG preferred, PNG for effects SVG

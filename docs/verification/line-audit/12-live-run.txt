@@ -1,0 +1,14 @@
+Unit 12 follow-up, real run, 2026-12-24.
+1. monthly report over Ramadan and Eid 2027, invented reach
+Likely cause: these dates touch Ramadan (21 of the days, an estimate until the 
+official UAE announcement) and Eid (1 of the days, an estimate until the 
+official UAE announcement), which may have played a part.
+2. register before (HEAD) and after, new checks
+before: [
+  'am-11: no agent called web-designer',
+  'am-28: fix file tools/lib/preview-preflight.mjs listed twice'
+]
+after: []
+3. reference line the copywriter matrix now gives
+Reference: the official UAE announcement of each moving date; until then the 
+date is an estimate, marked so.

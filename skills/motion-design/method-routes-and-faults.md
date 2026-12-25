@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when deciding who draws what in a motion piece, or when a render
 shows a fault and you must find the layer that caused it. Spine:
 [method.md](method.md). The route ladder is in
@@ -25,12 +29,13 @@ for each one. The test is "exact or natural".
 - Arabic lettering: **code**, and the machine Arabic check confirms the shaping.
 - Logo and guarded marks: the **client's file**, composited, never
   redrawn.
-- Chart, counter, screen: **code** with demo data; it must not mislead.
-- Shapes, grids, patterns: **code**; repeatable at every size.
-- Abstract particles and light: **code** with a seed; same every render.
+- Chart, counter: **code** from real figures; it must not mislead.
+- App screen: the **client's own capture** or recording.
+- Lettering and bars of real figures: **code**; repeatable at every size.
+- Shapes, patterns, light: **generation** or a supplied file; code
+  draws no picture; its particles only move over a real one.
 - Product as sold: the **client's photo or file**, shown as it is.
-- Hands, faces, cloth, crowds: **footage**, or generation; code finds
-  these hard.
+- Hands, faces, cloth, crowds: **footage**, or generation; never code.
 - Paper, ink or stop-motion look: **generation**, then check; the
   medium hides small timing faults.
 
@@ -67,7 +72,8 @@ Each row: fault, where seen, likely cause layer, fix.
 - Layer: **spec** and **grammar**. The movement had no fixed amplitude,
   so the model re-drew the edge each frame.
 - Fix: give the model fewer moving things; one action per beat, large,
-  with a clear start and end. Draw edges in code where they must hold.
+  with a clear start and end. Composite the supplied picture where edges must
+  hold.
   Keep a craft look (paper, stop-motion) that hides small jitter.
 
 ### Sliding flat overlay over a still, reading as dead

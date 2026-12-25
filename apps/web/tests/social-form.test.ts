@@ -17,7 +17,7 @@ import {
   checkSocialForm, piecesForPackage, readSocialForm, SOCIAL_GOALS,
   SOCIAL_PLATFORMS, writeSocialForm,
 } from "../../../packages/host-prod/src/social-form";
-import { POSTING } from "../src/lib/platforms";
+import { SOCIAL } from "../src/lib/platforms";
 import { CLIENT, jobWorld } from "./job-world";
 
 const FOLDER = fs.mkdtempSync(path.join(os.tmpdir(), "sform-"));
@@ -63,7 +63,7 @@ package: 1 };
 
 describe("the checks", () => {
   it("offers the platforms of the page, and presets for the goal", () => {
-    expect([...SOCIAL_PLATFORMS]).toEqual([...POSTING]);
+    expect([...SOCIAL_PLATFORMS]).toEqual([...SOCIAL]);
     expect(SOCIAL_GOALS.length).toBeGreaterThan(3);
   });
   it("takes platforms with handles, a preset goal and package 1 or 2",
@@ -203,7 +203,7 @@ describe("the page", () => {
     + "and both packages", async () => {
     fresh();
     const h = await html();
-    for (const p of POSTING) {
+    for (const p of SOCIAL) {
       expect(h).toContain(`data-logo="${p}"`);
       expect(h).toContain(`name="handle-${p}"`);
       expect(h).toContain(`name="on-${p}"`);
@@ -278,7 +278,7 @@ describe("the page", () => {
 });
 
 describe("4yz: the page's one choice of language", () => {
-  it("offers English, Arabic and both, English chosen", async () => {
+  it("offers English, Arabic and both, none chosen for him (5bf)", async () => {
     const res = await prerender(await Page({
       searchParams: Promise.resolve({ order: social }) }));
     const html = await new Response(res.prelude).text();
@@ -286,8 +286,17 @@ describe("4yz: the page's one choice of language", () => {
       .map((m) => m[0]);
     expect(radios.map((r) => /value="(\w+)"/.exec(r)![1]))
       .toEqual(["en", "ar", "both"]);
-    expect(radios.filter((r) => r.includes("checked"))).toHaveLength(1);
-    expect(radios[0]).toContain("checked");
+    expect(radios.filter((r) => r.includes("checked"))).toHaveLength(0);
+    expect(radios[0]).toContain("required");
+  });
+  it("asks which Arabic dialect, if any (4rh)", async () => {
+    const res = await prerender(await Page({
+      searchParams: Promise.resolve({ order: social }) }));
+    const html = await new Response(res.prelude).text();
+    const box = /<input[^>]*name="dialect"[^>]*>/.exec(html)?.[0];
+    expect(box).toBeDefined();
+    expect(box).not.toContain("required");
+    expect(html).toContain("Arabic dialect, if you want one");
   });
 });
 
@@ -305,4 +314,24 @@ describe("words put in the address", () => {
     expect(plain(await html({ e: "bad-split" })))
       .toContain("They must add up to 16");
   });
+});
+
+// 5bf: the language is asked again on every order; a repeat order shows
+// the client's last answer for them to confirm or change.
+describe("a repeat order", () => {
+  it("shows the last language answer, still to be saved", async () => {
+    fresh();
+    expect((await fileSocialForm(w.owner, social,
+      { ...ok, languages: ["ar"] })).ok).toBe(true);
+    const start = new Date(Date.now() + 180 * 86_400_000).toISOString()
+      .slice(0, 10);
+    const next = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+      "organic-social");
+    if (!next.ok) throw new Error(next.message);
+    const h = await html({ order: next.order.id });
+    const ticked = [...h.matchAll(/<input[^>]*name="languages"[^>]*>/g)]
+      .map((m) => m[0]).filter((t) => t.includes("checked"));
+    expect(ticked.map((t) => /value="(\w+)"/.exec(t)?.[1])).toEqual(["ar"]);
+    expect(h).toContain('type="submit"');
+  }, 60_000);
 });

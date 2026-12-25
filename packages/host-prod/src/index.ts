@@ -5,6 +5,7 @@ export {
   type ConnectorId, type HostConfig, type HostConfigInput,
 } from "./config";
 export { ledgerService, type PlatformLedger } from "./ledger";
+export { flowFilmReader } from "./flow-film";
 export { migrateAll, type Migrated } from "./migrate";
 export { partBook, type Part, type PartReport, type PartState }
   from "./parts";
@@ -43,6 +44,7 @@ export { httpsMailTransport, mailTransportOf, microsoftTransport,
   recorderTransport, type MailTransport,
   type MailMessage, type MailResult } from "./mail-transport";
 export { wiringOf, type WiringSeams } from "./runner-wiring";
+export { jobPorts, reportJobs } from "./job-ports";
 export { claim as claimRunnerSlot, slotOf } from "./runner-lease";
 export { pgRecords } from "./kv";
 export { profileRecords } from "./client-profile";

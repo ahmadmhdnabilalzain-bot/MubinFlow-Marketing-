@@ -182,8 +182,9 @@ Cycles add-on and appear only when it is enabled [S13921].
 - A hero frame with glass, caustics or reflections of what is off
   screen: Cycles; not EEVEE.
 - Layout, blocking and a far layer: EEVEE on a machine with a GPU
-  context; not on a container without one, which aborted with exit
-  134 (the notes above).
+  context, or in software once the Mesa packages are installed
+  (headless-troubleshooting.md, far slower); without either it
+  aborted with exit 134.
 - A pass you may need later (shadow catcher, volume direct,
   cryptomatte): turn it on at the first render; not a re-render.
 - Near alternative: the Workbench engine for a layout preview with

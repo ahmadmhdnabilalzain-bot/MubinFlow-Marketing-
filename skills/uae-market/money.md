@@ -51,7 +51,7 @@ Read when showing prices, VAT or currency.
 Mutilating currency in public is an offence under the Central Bank
 law; insulting the state or its flag under the Penal Code, up to five
 years and AED 500,000, as the portal states [S14200]. Marketing use:
-never tear, burn or deface notes in a shoot; use props marked as such.
+never show notes torn, burnt or defaced; use props marked as such.
 
 ## Choosing
 

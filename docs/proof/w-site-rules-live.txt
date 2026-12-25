@@ -1,0 +1,22 @@
+W-SITE-RULES live run: built page, black ground, one film (ffmpeg poster).
+Lighthouse is not installed here: the speed score was not read.
+
+site-bar-check built page (black ground, film)
+FAIL  voids             largest empty 42.2% at 375px, scroll y=0 (limit 33.3%)
+PASS  font sizes        375px: 2 sizes [18, 64]; 1440px: 2 sizes [18, 64]; max 7
+INFO  type ratio        375px: display 64 / body 18 = 3.56; 1440px: display 64 / body 18 = 3.56; below the 4:1 guide (info only)
+PASS  overflow          no sideways scroll in 3 stops
+PASS  states            all 0 tested of 0 change on hover and focus
+PASS  covered controls  0 controls reachable at their centre point
+PASS  placeholders      no placeholder text
+PASS  first frame       panel cover 375px: 0%; 1440px: 0%; limit 15%
+INFO  timing            LCP 68 ms; CLS 0
+PASS  rich media        carries film
+PASS  static fallback   reduced motion stops the scene; a still shows
+PASS  pure white        no opaque pure white
+PASS  preloader         no curtain over the page at 1000 ms
+PASS  cursor            native pointer kept on touch and reduced motion
+result: FAIL (11 pass, 1 fail)
+optimise: {"problems":[],"done":["1 film(s) with a still first, loaded late","0 KB of script with the page, none blocking"]}
+ui-bans: ["heading-wrap"]
+without the plan: {"id":"rich media","status":"FAIL","evidence":"no rich-media.json; a brand site names live-3d, film or made-3d and why (5bb)"}

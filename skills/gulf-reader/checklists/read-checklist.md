@@ -9,7 +9,7 @@ Each item passes or fails on evidence in the report.
 3. Author and reviewer differ, and no line is one you wrote or fixed.
 4. Every line was read once for meaning and once for sound.
 5. Every marker is tabled Emirati, in the sheet, or untabled with a
-   named check; an Emirati marker against a white-dialect sheet is a
+   named check; an Emirati marker against the sheet's register is a
    finding.
 6. Every everyday word that is not Modern Standard was tested against
    each reader group in the audience.
@@ -20,7 +20,7 @@ Each item passes or fails on evidence in the report.
 9. Ramadan, Eid and national-day lines were checked for season, tone
    and the UAE calendar; no Hijri date is written from memory.
 10. Each joke, pun or proverb was judged or marked `unsure` with a
-    named person.
+    named check or a plain line.
 11. Names, figures and dates match the sheet and the English.
 12. Every finding has all six fields; none is a taste point at level
     4; none lacks a reason.

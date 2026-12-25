@@ -55,9 +55,11 @@ treat it as a hint; the sample is thinner at that level. [judgment]
 
 Starting points that fit the UAE [judgment]:
 - Variant test: group A "المكيف" against group B "التكييف" with an
-  anchor; the leader gets the title, the other goes in the body.
+  anchor; the leader gets the title, the other goes in the body, both in
+  Modern Standard Arabic (4ke).
 - Gulf wording against Modern Standard: the same method; the result
-  says which phrase a page should lead with, not which is correct.
+  says which phrase is searched more, not which is correct. Page copy
+  stays Modern Standard Arabic unless the client asks for dialect (4ke).
 - Season: 5 years for the term; overlay the Ramadan weeks from
   `uae-market` and mark them.
 - Rising queries: the "related queries" list for a head term shows
@@ -85,8 +87,8 @@ long-tail work lives below it.
 
 Not run here: the Trends site needs a browser session and the pages
 read today (the help pages, [S10202] to [S10204]) were read as text.
-The agent should open the tool, set the UAE and 5-year window and
-record the settings on the day.
+You cannot drive the Trends page: ask the client's team to set the UAE
+and 5-year window, send the CSV and say the settings and date.
 
 ## Choosing
 

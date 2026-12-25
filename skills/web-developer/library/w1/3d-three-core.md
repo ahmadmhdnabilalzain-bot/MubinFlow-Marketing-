@@ -109,7 +109,7 @@ refraction). [judgment, measured here]
 import * as THREE from 'three';
 import { RoomEnvironment }
   from 'three/addons/environments/RoomEnvironment.js';
-
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.NeutralToneMapping;
@@ -128,15 +128,16 @@ const M = {                                 // the three material families
   glass: new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1,
     thickness: 0.4, ior: 1.5, roughness: 0.05, metalness: 0 }),
 };
-const geo = new THREE.SphereGeometry(0.6, 64, 32);
+const gltf = await new GLTFLoader().loadAsync('/dish.glb'); // supplied
 const balls = Object.values(M).map((m, i) => {
-  const b = new THREE.Mesh(geo, m); b.position.set(i * 1.5 - 1.5, 0.6, 0);
-  scene.add(b); return b; });
+  const b = gltf.scene.clone();
+  b.traverse((o) => { if (o.isMesh) o.material = m; });
+  b.position.set(i * 1.5 - 1.5, 0.6, 0); scene.add(b); return b; });
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
   new THREE.MeshStandardMaterial({ color: 0x3a3228, roughness: 0.8 }));
 floor.rotation.x = -Math.PI / 2; scene.add(floor);
 
-// Cost of each family: one sphere filling the frame, frames counted.
+// Cost of each family: one model filling the frame, frames counted.
 const keys = Object.keys(M);
 async function cost(name, ms = 1500) {
   balls.forEach((b, i) => { b.visible = keys[i] === name;
@@ -219,7 +220,7 @@ sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera, { left: -1, right: 1, top: 1, bottom: -1,
   near: 0.5, far: 6 });                  // fit the frustum to the dish
 sun.shadow.bias = -0.0005; scene.add(sun);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 48),
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6),
   new THREE.ShadowMaterial({ opacity: 0.35 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -0.1;
 floor.receiveShadow = true; scene.add(floor);

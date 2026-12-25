@@ -1,0 +1,83 @@
+{
+ "pages": [
+  {
+   "url": "bfl:flux_3/flux3_image_overview.md",
+   "read": "2026-12-24",
+   "sha256": "310f4218fe50b71150421ccaaca05ea76baf1c374d2c6230c0bd421242b85b8a",
+   "advice": [
+    {
+     "say": "capabilities",
+     "leftOut": "index or overview; the advice is on the pages it lists"
+    }
+   ]
+  },
+  {
+   "url": "bfl:flux_3/flux3_image_generate.md",
+   "read": "2026-12-24",
+   "sha256": "8ab3c3b9a9310cbd3c3a3b67cda084bb9173978c07d1e66719cf811b3c1c521a",
+   "advice": [
+    {
+     "say": "describe subject, setting, light, framing",
+     "in": "picture-flux-3-1.md#Writing"
+    },
+    {
+     "say": "moderation and links",
+     "in": "picture-flux-3-1-road.md#Safety and keeping"
+    },
+    {
+     "say": "submit and poll",
+     "leftOut": "API code is the adapter’s job, not prompt advice"
+    }
+   ]
+  },
+  {
+   "url": "bfl:flux_3_1/flux31_image_overview.md",
+   "read": "2026-12-24",
+   "sha256": "cccfae585704bfb5f567370d4379b430b632d0020d4b696b168a29603e8a8f3b",
+   "advice": [
+    {
+     "say": "sizes and formats",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "grounding and modes not on fal",
+     "in": "picture-flux-3-1-road.md#Safety and keeping"
+    }
+   ]
+  },
+  {
+   "url": "bfl:flux_3_1/flux31_image_edit.md",
+   "read": "2026-12-24",
+   "sha256": "05f39e7771cee89e1019a73ef96806e4400670aa86739f1b542998d944be4e8e",
+   "advice": [
+    {
+     "say": "name what changes and stays",
+     "in": "picture-flux-3-1.md#Editing"
+    },
+    {
+     "say": "main scene first",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "masks not on fal",
+     "in": "picture-flux-3-1-road.md#Safety and keeping"
+    }
+   ]
+  },
+  {
+   "url": "bfl:flux_3_1/flux31_image_bounding_boxes.md",
+   "read": "2026-12-24",
+   "sha256": "6e8fa35367c5dcf7da9172f0f48fcd92b63d5406fa09c299e523e74cd5059cb1",
+   "advice": [
+    {
+     "say": "rough boxes, one per line of text",
+     "in": "picture-flux-3-1.md#Layout boxes"
+    },
+    {
+     "say": "box coordinates",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    }
+   ]
+  }
+ ]
+}

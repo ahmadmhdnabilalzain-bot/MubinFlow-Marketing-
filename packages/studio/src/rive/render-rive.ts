@@ -1,6 +1,7 @@
 // A Rive file to an alpha PNG sequence: open it, pick the state
 // machine, set its inputs by name, step the clock by hand and write
 // one PNG a frame. The background stays transparent.
+import { CLASSES, MAKER_FPS } from '../../../../tools/lib/frame-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
@@ -149,7 +150,8 @@ export async function renderRive(
   const width = intIn('width', o.width ?? 512, 16, 4096);
   const height = intIn('height', o.height ?? 512, 16, 4096);
   const frames = intIn('frames', o.frames ?? 60, 1, 1800);
-  const fps = intIn('fps', o.fps ?? 30, 1, 120);
+  const fps = intIn('fps', o.fps ?? CLASSES.animation.deliver,
+    MAKER_FPS.min, MAKER_FPS.max);
   const total = width * height * frames;
   if (total > MAX_TOTAL_PIXELS) {
     throw new Error(`${frames} frames of ${width}x${height} draw `

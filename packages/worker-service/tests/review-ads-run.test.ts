@@ -92,6 +92,12 @@ describe("an order started in part", () => {
     s.step = "launch";
     delete s.launched.tiktok;
     await r.records.put("ads-order", KEY, s);
+    // and the platform says it is still paused
+    const held = await r.records.get<object>("ads-switch",
+      `${KEY}/tiktok-c1`);
+    await r.records.put("ads-switch", `${KEY}/tiktok-c1`,
+      { ...held, observed: "paused", starting: undefined, ran: undefined,
+        approval: undefined });
     r.t.spend = 6000;
     await r.run(at(24));
     expect(r.calls).toEqual(["pause:meta:meta-c1"]);

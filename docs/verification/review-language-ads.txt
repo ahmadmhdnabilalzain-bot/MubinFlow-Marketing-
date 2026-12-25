@@ -1,0 +1,29 @@
+Review of the language question (5bf): ads path. Run 2026-12-24.
+
+Mended (what it was, what it is now):
+1. An Arabic-only order filed nothing in client memory at launch, as
+   only the English was read. Now the Arabic is kept.
+2. An instant form for Meta took the English words only. Now it takes
+   every language chosen.
+3. With both languages chosen and words too long, only the English was
+   sent. Now nothing is dropped: the writer is told the limit and
+   refused, and a build over it is held as too long.
+
+Tests: full vitest host-prod 692 passed, 4 skipped; worker-service
+1061 passed, 2 skipped. After a line wrap in ads-doors: tsc, line
+length and the ads wire and review tests re-run.
+
+Live proof (real doors, stored model answers, no paid call):
+tsc ok
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+PROOF {"languages":["english"],"shown":{"en":"Fresh bread, baked at dawn in Duba
+i","ar":""}}
+PROOF {"languages":["modern-standard-arabic"],"shown":{"en":"","ar":"خبز طازج يُ
+خبز كل فجر في دبي"}}
+PROOF {"languages":["english","modern-standard-arabic"],"shown":{"en":"Fresh bre
+ad, baked at dawn in Dubai","ar":"خبز طازج يُخبز كل فجر في دبي"}}
+      Tests  1 passed | 21 skipped (22)

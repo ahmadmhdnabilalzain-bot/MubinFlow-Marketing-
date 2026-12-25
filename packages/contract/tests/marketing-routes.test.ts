@@ -18,10 +18,10 @@ describe("routes", () => {
     expect(route("marketing").available).toBe(true);
     expect(route("marketing").skips).toEqual([]);
   });
-  it("the logo route sells one revision round and skips no marketing "
+  it("the logo route sells two revision rounds and skips no marketing "
     + "strategy step it needs", () => {
     const logo = route("logo");
-    expect(logo.rounds).toBe(1);
+    expect(logo.rounds).toBe(2);
     expect(logo.services).toContain("standalone");
     expect(logo.skips).toContain("marketing-strategy");
     expect(logo.skips).not.toContain("design-deliverable");

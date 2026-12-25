@@ -10,7 +10,8 @@ import { marketingRecordAsset } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
 import { releaseHeld, tellHeld } from "./release-hold";
-import { websiteOrders, type OrderDeps } from "./runner-orders";
+import { websiteOrders, type OrderDeps, writeAtomic } from "./runner-orders";
+import { underOrderFile } from "./order-file-lock";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
 import { linkCommerce } from "./commerce-site";
@@ -43,6 +44,17 @@ async function fileHeroAsset(h: ProdHost, client: string, job: string,
     path: hero.path, origin: "made", model: r.model, route: r.route,
     loop: made.loop.job, sha256: createHash("sha256")
       .update(hero.bytes).digest("hex"), at: h.time.iso() } as never);
+}
+
+/** The order file says the files are with the client, so the order is
+ * done: we never host or launch a client's site. */
+export function markDelivered(h: ProdHost, client: string, file: string,
+  at: string): Promise<void> {
+  return underOrderFile(h.db, client, () => {
+    const order = JSON.parse(fs.readFileSync(file, "utf8")) as object;
+    writeAtomic(file, `${JSON.stringify({ ...order,
+      delivered: { at } }, null, 2)}\n`);
+  });
 }
 
 type Due = OrderDeps & { deliver: Deliver; builds: string };
@@ -97,6 +109,7 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   }
   await h.db.query("insert into host_kv values ('runner-done', $1, "
     + "'1', $2) on conflict (area, key) do nothing", [key, h.time.iso()]);
+  await markDelivered(h, c, file, h.time.iso());
   return job;
 }
 

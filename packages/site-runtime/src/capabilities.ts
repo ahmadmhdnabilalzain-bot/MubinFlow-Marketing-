@@ -1,5 +1,8 @@
 // What this browser can do, and what the page should therefore do.
 // Decisions are pure functions so that tests can prove each one.
+import {
+  share,
+} from "../../../tools/lib/governor.mjs";
 export interface Env {
   reducedMotion: boolean;
   coarsePointer: boolean;
@@ -57,16 +60,10 @@ export function chooseTier(env: Env, hasVideo: boolean): TierChoice {
   return { tier: "scene", reason: "full" };
 }
 
-// Smooth scroll is off for reduced motion and for touch screens,
-// where the native feel is already smooth.
-export function smoothScrollAllowed(env: Env): boolean {
-  return !env.reducedMotion && !env.coarsePointer;
-}
-
 // The pixel ratio is the biggest single saving on a phone.
 export function pixelRatioCap(env: Env): number {
   const phone = env.coarsePointer || env.width < 700;
-  return Math.min(env.dpr, phone ? 1.5 : 2);
+  return Math.min(env.dpr, phone ? 1.5 : 2) * share();
 }
 
 export const isRtl = (el: Element = document.documentElement): boolean =>

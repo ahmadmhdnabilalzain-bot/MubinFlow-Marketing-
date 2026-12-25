@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 ## Trigger
 
-Another designer, a junior, a freelancer or another agent has produced
+A client's designer or freelancer, or another agent, has produced
 work you must review and improve, or you must set the direction before
 they start. The Creative Director owns the standard of the agency and
 the sign-off, coaching of makers and freelancer management
@@ -95,9 +95,8 @@ before any later note is sent.
 ## Escalate
 
 Style changes, impossible briefs and repeated faults that the log does
-not fix go to the Creative Director with the examples; staffing,
-freelancer terms and hiring go to the Creative Director, who passes
-them to the managing director.
+not fix go to the Creative Director with the examples. We hire
+no one; a client's own staffing and hiring questions are theirs.
 
 ## Worked example (Daleel Home Care banners)
 
@@ -107,7 +106,7 @@ phone number compete (both 28 px). Layer 4: the pale yellow on cream is
 price the first read; should reduce to two sizes of type; could move
 the logo. Praise: the technician photo crop is strong. The Arabic set
 goes through the automated Arabic chain
-(run `skills/arabic-editor/scripts/text-hygiene.mjs`
+(the gate runs `skills/arabic-editor/scripts/text-hygiene.mjs`
 and `dialect-markers.mjs`; steps in
 `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
 . The junior fixes; the log

@@ -19,9 +19,9 @@ not a finding. The eye pass names the fault, the measure confirms it.
   text over a photograph is measured on the lightest patch behind it, not
   the average.
 - Size: body text on a phone at least 16 CSS px; below it, iOS zooms a
-  form field on focus [judgment]. In print, body at 8 pt or more for
-  English and 9 pt or more for Arabic, which needs more height for the
-  same legibility [judgment].
+  form field on focus [judgment]. In print, body at 9 pt or more in
+  every language (10 to 12 pt for long running text); Arabic needs more
+  height than Latin for the same legibility [judgment].
 - Line length: 45 to 75 characters for running text; 30 to 40 for a
   narrow column; over 90 loses the reader's return [judgment]. Count the
   longest line.
@@ -71,10 +71,10 @@ Measure with a ruler tool or a script, not by eye:
 - Safe areas: nothing important inside the platform's overlay zones
   (the caption, button and profile overlays of a vertical feed); see
   [platform specs](../../../platform-specs/SKILL.md).
-- Touch targets: 24 by 24 CSS px at least, or spaced so a 24 px circle
-  centred on each does not overlap another target [S6824]; 44 by 44 is the
-  level AAA figure of
-  2.5.5 [S18618], a comfortable thumb size [judgment].
+- Touch targets: anything tapped on a phone is 44 by 44 CSS px or more, 48
+  for the main action; only a link inside a running sentence is exempt.
+  WCAG's own AA figure is lower [S6824] and is not our pass line; 44 is its
+  AAA figure [S18618].
 - Image treatment: same crop ratio, same grade, same edge treatment
   across a set ([set consistency](../../checklists/set-consistency.md)).
 
@@ -102,8 +102,8 @@ A preflight reads a file's technical facts before a printer does. A
 supplier's own preflight is authoritative; this one is a first check so a
 bad file never reaches them. Tools: `pdfinfo`, `pdffonts`, `pdfimages` and
 pypdf, all free; veraPDF checks PDF/A and PDF/UA, not PDF/X [S6823], so
-a PDF/X pass needs the printer's preflight or Acrobat's (paid tools; the
-managing-director agent settles).
+a PDF/X pass needs the printer's preflight or Acrobat's (a paid tool
+we do not have needs the owner).
 
 Commands, run on a one-page test PDF made by ImageMagick [run here]:
 
@@ -130,16 +130,18 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
 - Fonts: every font embedded, or converted to outlines. A missing font
   substitutes and re-flows the text, which for Arabic breaks the shaping.
 - Colour: CMYK for offset print with the printer's profile; spot colours
-  named; no RGB images unless the printer converts them. FOGRA39 is the
-  usual coated-paper reference characterisation for European offset print
-  [S6827] [unverified: the page did not load]; ask the printer which
-  profile their press uses. A total ink limit near 300 per cent
-  for coated stock is a common rule [judgment, recalled; confirm with the
-  printer].
+  named; no RGB images unless the printer converts them. Ask the printer which
+  profile the press uses; when none is named, PSO Coated v3 (FOGRA51)
+  for coated and PSO Uncoated v3 (FOGRA52) for uncoated (FOGRA39 is the
+  older coated reference [S6827] [unverified: the page did not load]). A total
+  ink limit near 300 per cent for coated stock is a common rule [judgment,
+  recalled; confirm with the printer]; 280 for uncoated, 240 when the stock is
+  unknown [judgment].
 - Image resolution: 300 ppi at the final size for a card or a brochure;
   lower for a large-format board, as the viewing distance allows
   ([glance reading](../../../out-of-home/glance-reading.md)).
-- Line weight: no hairlines under 0.25 pt in print; text knocked out of
+- Line weight: no printed rule under 0.25 pt, and a logo mark keeps
+  1.5 pt at card size; text knocked out of
   a dark ground at 8 pt or more with no thin serifs [judgment].
 - Rich black and small text: text in four-colour black mis-registers; use
   pure K for small type [judgment].
@@ -160,16 +162,17 @@ only for screens: none of this, check the pixel size and colour space.
 
 - Reel or post for a phone: the touch row does not apply to a picture;
   apply the safe-area row.
-- A web page or app screen: 24 by 24 is the pass line [S6824]; 44 by 44
-  is the target for primary actions [S18618].
+- A web page or app screen on a phone: 44 by 44 is the pass line, 48 for the
+  main action [S18618].
 - A print job: the printer's profile and bleed win over any figure here;
-  FOGRA39 is a reference, not a rule [S6827] [unverified: the page
-  returned 404 on 2026-12-14].
+  with none named, use the profile in section 4; FOGRA39 is the older
+  reference [S6827] [unverified: the page returned 404 on 2026-12-14].
 - A set of pieces: compare the set, not each piece alone.
 
 ## Traps
 
-- Reading 44 by 44 as the AA rule: it is AAA; 24 by 24 is AA.
+- Passing a phone target under 44 by 44 because WCAG AA allows less: our
+  line is 44.
 - Judging contrast by eye; compute it ([S1]).
 - Quoting the 300 per cent ink limit as a standard: it is recalled and
   held until the printer confirms [judgment].
@@ -183,7 +186,7 @@ Method: grab the final at actual aspect ratio, shrink to the size it
 appears from the nearest viewing distance, hold five seconds, and write
 what a person new to it would recall. The reviewer does not claim that a
 person did this; the row says "checked by the squint and brevity
-method" and holds `held for reader panel` where a person is required
+method" and holds `held for reader panel` where a panel is required
 ([viewer](../../frameworks/reading-the-viewer.md)).
 
 Choosing between the tests: squint for hierarchy of a card or a post;

@@ -110,6 +110,7 @@ def studio_world():
 
 def main():
     j = U.job()
+    U.shapes_only_for_a_test(j)
     sc = U.start(j, "CYCLES")
     sc.cycles.caustics_reflective = False
     sc.cycles.caustics_refractive = False

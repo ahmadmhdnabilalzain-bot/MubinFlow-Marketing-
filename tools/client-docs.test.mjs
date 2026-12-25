@@ -1,5 +1,6 @@
 // 4zd: a document a client gave reaches every seat as filed facts with
 // its source, or the service turns red naming it.
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';

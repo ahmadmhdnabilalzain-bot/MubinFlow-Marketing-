@@ -36,9 +36,9 @@ Referral Bonus described for US seller brand owners only.
   brand ads in a plan. [S57]
 - **Display, video and DVA+**: self-service and managed options; the
   FAQ says the managed option typically needs USD 50,000 minimum
-  spend. That page is not marketplace-specific, so ask Amazon Ads for
-  the UAE figure before quoting it [unverified]; see performance-lead
-  frameworks/platform-rep-advice.md. [S57]
+  spend. That page is not marketplace-specific, so quote a
+  UAE figure only when the client's account shows one [unverified]; see
+  performance-lead frameworks/platform-rep-advice.md. [S57]
 
 ## Sponsored Brands
 
@@ -68,7 +68,7 @@ Referral Bonus described for US seller brand owners only.
   internet, using Amazon-generated or your own creative. [S35]
 - Self-serve display is for retargeting product viewers and defending
   detail pages. DVA+ and managed buying are for brand reach and need a
-  budget that justifies a person's time. [judgment]
+  budget big enough to repay the managed minimum. [judgment]
 - Never move budget from Sponsored Products into display to "grow
   reach" while your own listings lose the featured offer or stock;
   fix the listing first ([marketplace listings](marketplace-listings.md)).

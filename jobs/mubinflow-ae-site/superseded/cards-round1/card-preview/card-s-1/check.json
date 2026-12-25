@@ -1,0 +1,22 @@
+{
+  "card": "card-s-1",
+  "headline": "Your sector deserves the whole system, not separate modules.",
+  "outcome": "held",
+  "reasons": [
+    "Inside the rear app screenshot (left panel, the Group medical screen), some of the small lettering is half-formed and unreadable, including parts of the tab row and the description lines under the heading."
+  ],
+  "rounds": 2,
+  "costUsd": 0.3704,
+  "seconds": 72,
+  "linesRead": [
+    "MubinFlow",
+    "Your sector deserves the whole system, not separate modules.",
+    "MubinFlow builds complete business systems for UAE companies of every size: MubinFlow - Insurance Brokers for the entire brokerage, MubinFlow - Marketing for all your marketing.",
+    "MubinFlow - Insurance Brokers",
+    "Live",
+    "Book a demo",
+    "MubinFlow - Marketing",
+    "Live",
+    "Start Marketing"
+  ]
+}

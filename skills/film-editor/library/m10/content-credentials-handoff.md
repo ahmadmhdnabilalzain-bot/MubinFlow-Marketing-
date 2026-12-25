@@ -1,7 +1,7 @@
 # Content credentials: the editor's hand-off steps
 
 Verified: 2026-12-14. Topic T68. What a manifest is and the disclosure
-law are in the compositor pack (content-credentials framework) and the
+law are in the compositing pack (content-credentials framework) and the
 compliance pack (`ai-generated-content.md`). This file gives the steps
 an editor takes so provenance is neither lost nor faked in the cut.
 
@@ -36,7 +36,7 @@ specification's own example does [S10904].
 
 ## What was run here (14 Dec 2026)
 
-`node skills/quality-reviewer/scripts/c2pa-sniff.mjs` on an FFmpeg-made
+`skills/quality-reviewer/scripts/c2pa-sniff.mjs` on an FFmpeg-made
 MP4 gave `no-marks` and the line "not validated: signature, hashes and
 trust list unread". The script finds container marks only; it does not
 validate. A manifest-bearing file and a validating reader were not at

@@ -1,5 +1,9 @@
 # Stage 3 scout, media (part 1): ElevenLabs
 
+Since ruled: the video, image and dubbing models listed here are not
+used (films: Muse Video 2 or Happy Wan; pictures: three models via fal).
+No Eleven Music in client pieces until the agency-use plan is in place.
+
 Prefix D: = https://elevenlabs.io/docs/
 Prefix AR: = https://elevenlabs.io/docs/api-reference/
 Prefix OV: = https://elevenlabs.io/docs/overview/

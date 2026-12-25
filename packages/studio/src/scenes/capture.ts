@@ -16,6 +16,8 @@ export interface CaptureSpec {
   maxSamples: number;
   /** Shutter as a share of the frame interval. */
   shutter: number;
+  /** Keep the frames' transparency (the session must be transparent). */
+  alpha?: boolean;
   seconds: number;
   /** Time the whole job must end by (ms since epoch). */
   deadline: number;
@@ -58,7 +60,7 @@ async function oneFrame(
   if (c.samples !== 'auto') {
     const shots = await take(s, p, f, c.samples, c);
     return shots.length === 1 ? shots[0] as Buffer
-      : averagePngs(shots, null);
+      : averagePngs(shots, null, c.alpha);
   }
   const first = await take(s, p, f, 4, c);
   const step = Math.max(...await stepDifferences(first));

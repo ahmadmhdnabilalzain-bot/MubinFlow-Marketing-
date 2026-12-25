@@ -25,7 +25,8 @@ const noHost = (w: W) => marketingRecordHosting(w.env, { client: C,
 
 const deliver = (w: W) => marketingDeliverZip(w.env, agent, { client: C,
   job: w.job, version: V, name: "Rimal Cafe", files: SITE,
-  reports: reportsFor(), rights: RIGHTS, keep: (n) => `deliveries/${n}` });
+  reports: reportsFor(), rights: RIGHTS, pageRate: async () => [],
+    keep: (n) => `deliveries/${n}` });
 
 async function approved(stands: () => string) {
   const w = await world();

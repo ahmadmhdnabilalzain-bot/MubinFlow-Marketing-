@@ -5,13 +5,14 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: software
 
 - **software-product-in-first-screen** (imagery): The first screen shows the
   real product with believable sample content, cropped so it still reads on a
-  phone, or a drawn mechanism with figures on it.
+  phone, or a generated or supplied picture of the mechanism with real figures
+  set on it.
   Gate: picture. Sites: granola.ai, baseten.co, linear.app.
 
 - **software-working-action** (interaction): The first action does some work: a
@@ -28,9 +29,8 @@ A changed study file makes this stale: rerun the step. Study hash:
   name, role and company.
   Gate: page-capture. Sites: decagon.ai, dust.tt.
 
-- **software-face-jobs** (type): At most three faces appear, each with one job:
-  display for headlines, a plain face for text, and a mono face only for labels,
-  commands or quotes.
+- **software-face-jobs** (type): At most two font families appear; a mono face
+  for labels, commands or quotes is one of the two, never a third.
   Gate: page-capture. Sites: dust.tt, baseten.co, langchain.com, gorgias.com.
 
 - **software-accent-not-text** (colour): A bright accent that fails 4.5:1 on its
@@ -47,7 +47,7 @@ A changed study file makes this stale: rerun the step. Study hash:
   only where it earns its place.
   Gate: page-capture. Sites: voiceflow.com, sierra.ai, attio.com, langchain.com.
 
-- **software-first-screen-no-wait** (speed): Largest paint is 1 s or less on
+- **software-first-screen-no-wait** (speed): Largest paint is 2.5 s or less on
   desktop, with layout shift at 0.1 or less.
   Gate: measure. Sites: relevanceai.com, baseten.co, cal.com, voiceflow.com.
 

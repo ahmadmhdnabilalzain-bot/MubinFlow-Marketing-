@@ -84,7 +84,7 @@ Method:
 
 Worked count: a 10 working-day review (Eid al-Adha estimated Mon
 2027-05-17 to Wed 2027-05-19, moon sighting decides).
-- Complete submission Tue 2027-05-04 gives Fri 2027-05-21 (Fri
+- Complete submission Tue 2027-05-04 gives Fri 2027-05-21 (Tue
   2027-05-18 if there were no holiday).
 - Fri 2027-05-07 gives Wed 2027-05-26.
 - Mon 2027-05-10 gives Thu 2027-05-27.
@@ -97,7 +97,7 @@ query, the review ends on 21 May, after the holiday days. A query
 stops the clock. We cannot give an approval date; the regulator
 gives it." A date for
 approval is never promised, and never repeated as a promise by the
-sponsor in the room.
+sponsor in a message.
 
 ## Wave table (example shape)
 
@@ -121,7 +121,7 @@ asset can be built, scheduled and held.
   stays held, not moved onto unapproved assets. State the held sum
   per week and in total; the client re-plans it.
 
-## Faces in the room
+## Who says what
 
 - **The sponsor** says "do it all, the date is fixed": agree the date
   for what is approved; show the dated wave for the rest; one page.

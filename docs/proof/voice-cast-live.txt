@@ -1,0 +1,10 @@
+Live free reads, 2026-12-24: the listing filtered by the code rules, and the
+weekly check on one saved library voice and one premade voice.
+ar young female gulf listed 100, allowed 100: Misk - Warm, Clear | Lama - 
+Soft Emotional | Salma - Poised and Serene | Noura - Soft and Polished
+en middle_aged male british listed 100, allowed 100: Alfonce - Warm, Clear 
+Teacher | Silas - Dark British Mystery Narrator | Omar Shariff - Mature | JM 
+- Kind, Calm & Thoughtful
+going: 
+[{"order":"premade","voiceId":"EXAVITQu4vr4xnSDxMaL","name":"Sarah","why":"a 
+premade voice is being withdrawn"}]

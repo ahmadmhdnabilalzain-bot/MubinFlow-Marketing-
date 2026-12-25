@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
+import { MARKETING_CARD_EFFECTS } from "../src/offered";
 import { MARKETING_EFFECT_NAMES } from "../src/effects";
 import { MARKETING_DEMOS, marketingAtlasFile, marketingDemoPage }
   from "../src/demo";
@@ -109,8 +110,13 @@ describe.skipIf(!has)("the shaders draw", () => {
       expect(d / a.rgba.length).toBeGreaterThan(4);
     }, 120_000);
     it(`${name}: moves with time`, async () => {
-      const a = (await renderFrame(name, BRAND, { w: 96, h: 60 }, 1))!;
-      const b = (await renderFrame(name, BRAND, { w: 96, h: 60 }, 4))!;
+      // a card effect is only given out with pictures: move with them
+      const view = MARKETING_CARD_EFFECTS.includes(name) ? { atlas:
+        "data:image/jpeg;base64," + readFileSync(path.join(demo,
+          "atlas.jpg")).toString("base64") } : {};
+      const [a, b] = [(await renderFrame(name, BRAND, { w: 96, h: 60 }, 1,
+        view))!, (await renderFrame(name, BRAND, { w: 96, h: 60 }, 4,
+        view))!];
       let d = 0;
       for (let i = 0; i < a.rgba.length; i++) d += Math.abs(
         a.rgba[i]! - b.rgba[i]!);

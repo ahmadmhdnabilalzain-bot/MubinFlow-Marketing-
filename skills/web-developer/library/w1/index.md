@@ -68,8 +68,8 @@ with `site_workspace` (`act` = write); the agent does not run it, and
 folder, opens it in Playwright's Chromium at 1280 by 720, device scale factor 1,
 times `requestAnimationFrame` for three
 seconds, lists console warnings and errors, and saves a screenshot.
-Run on a real GPU browser too before any launch: software GL shows
-logic and ratios, not phone speed.
+Film it on a real GPU too (`site_check` with `film`) before any launch:
+software GL shows logic and ratios, not phone speed.
 
 ```js reference
 // check-page.mjs <dir> [query]  -> fps, console problems, screenshot
@@ -126,9 +126,9 @@ await browser.close(); server.close();
 
 ## Known gaps
 
-- WebGPU output was not seen (headless canvas capture blank); look on a
-  real GPU browser before shipping a WebGPU path.
+- WebGPU output was not seen (headless canvas capture blank); film it on
+  a real GPU (`site_check` with `film`) before shipping a WebGPU path.
 - Phone frame rates are not measured here: the budgets are judgment
-  until a real device run is added to a project's build log.
+  (no real-device tool exists): say a phone run is emulated.
 - Arabic shaping inside the canvas (troika, MSDF) is untested; labels
   stay HTML.

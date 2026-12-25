@@ -212,7 +212,7 @@
    "id": "am-11",
    "seen": "2026-12-18",
    "order": "mubinflow-ae-site",
-   "agent": "creative-director, marketing-strategist, web-designer",
+   "agent": "creative-director, marketing-strategist, web-developer",
    "what": [
     "Wrote fixed facts or broke shape limits in drafted concepts: a ",
     "suite name over 60 characters, a suite with fewer than 2 live ",
@@ -556,7 +556,6 @@
     "families, longest first, and the report names what it found."
    ],
    "fix": [
-    "tools/lib/preview-preflight.mjs",
     "tools/lib/preview-preflight.mjs",
     "tools/lib/browser-fn-probe.mjs",
     "tools/lib/make-preview.mjs"

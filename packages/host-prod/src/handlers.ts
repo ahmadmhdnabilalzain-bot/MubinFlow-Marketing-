@@ -2,8 +2,9 @@
 // is data (config.ts); this file is only the handlers, one for each
 // kind. A handler that finds a part not connected ends the unit as
 // done with that note: a part that is off is a state, not a failure.
+import { deliveryGate } from "./publish-gate";
 import {
-  marketingSendPass, marketingWorker, type FinishJob, type FinishPayload,
+  marketingWorker, type FinishJob, type FinishPayload,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import type { MarketingTask } from "@payroll/contract";
@@ -20,8 +21,6 @@ export type Work = {
   ports: MarketingPorts; cap: MarketingCapabilities;
   figures: FigureDeps; now: () => string;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
-  /** Carries out the sends a person released. */
-  sends: ReturnType<typeof marketingSendPass>;
   /** The runner that really runs an agent, and its plan. */
   agent: Handler;
   /** Runs a queued act of finishing (`film_finish`); absent where the
@@ -74,12 +73,12 @@ export function finishHandler(act?: (p: FinishPayload) =>
 /** The handlers of every kind. */
 export function kindHandlers(w: Work): Record<string, Handler> {
   const jobs = figuresJobs(w.figures);
-  const worker = marketingWorker({ ...w.ports }, w.cap.worker);
+  const worker = marketingWorker({ ...w.ports,
+    connector: deliveryGate(w.ports.connector, w.ports.store) }, w.cap.worker);
   return {
     "agent-run": w.agent,
     "due-action": job(async (u) => {
       const r = await worker.runClient({ client: u.client });
-      await w.sends.runClient(u.client);
       return r.ok ? { ok: true, result: { ran: r.results.length } }
         : { ok: false, retryable: true, cause: `worker: ${r.code}` };
     }),

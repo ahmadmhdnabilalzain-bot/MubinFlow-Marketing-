@@ -39,8 +39,8 @@ are not shown to be there.
 
 ## Not done
 
-No survey of fame and uniqueness: it needs a paid panel, which the
-managing-director agent approves.
+No survey of fame and uniqueness: it needs a paid panel, a new paid
+service that needs the owner.
 
 ## Notes on the example
 

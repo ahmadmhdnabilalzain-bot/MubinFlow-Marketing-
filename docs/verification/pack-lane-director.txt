@@ -1,0 +1,186 @@
+# Lane director: every pack file read whole, and what was mended
+# file | read whole | mended
+skills/managing-director/SKILL.md | whole | yes
+skills/managing-director/checklists/monthly-review-checks.md | whole | no change
+skills/managing-director/checklists/msa-review.md | whole | yes
+skills/managing-director/checklists/plan-and-field-work-checks.md | whole | yes
+skills/managing-director/checklists/proposal-checks.md | whole | yes
+skills/managing-director/checklists/proposal-pre-release.md | whole | yes
+skills/managing-director/checklists/sign-off-checks.md | whole | no change
+skills/managing-director/checklists/signoff-recommendation.md | whole | no change
+skills/managing-director/checklists/strategy-approval-checks.md | whole | no change
+skills/managing-director/checklists/uae-hiring-and-exit-steps.md | whole | no change
+skills/managing-director/examples/decline-note-sahaab.md | whole | yes
+skills/managing-director/examples/draft-tharwa.md | whole | yes
+skills/managing-director/examples/field-work-signoff-case.md | whole | no change
+skills/managing-director/examples/msa-negotiation-case.md | whole | no change
+skills/managing-director/examples/positioning-and-catalogue-case.md | whole | yes
+skills/managing-director/examples/proposal-tharwa-advisory.md | whole | yes
+skills/managing-director/examples/scorecard-example.md | whole | no change
+skills/managing-director/examples/tender-response-bahar.md | whole | no change
+skills/managing-director/frameworks/agency-economics.md | whole | no change
+skills/managing-director/frameworks/ai-agency-pricing.md | whole | yes
+skills/managing-director/frameworks/ai-operated-agency.md | whole | no change
+skills/managing-director/frameworks/anti-bribery-and-intermediaries.md | whole | no change
+skills/managing-director/frameworks/arabic-and-uae-leadership.md | whole | no change
+skills/managing-director/frameworks/client-ai-policy-template.md | whole | yes
+skills/managing-director/frameworks/client-honesty.md | whole | no change
+skills/managing-director/frameworks/collections-and-disputes.md | whole | no change
+skills/managing-director/frameworks/consult-answer.md | whole | yes
+skills/managing-director/frameworks/contract-terms.md | whole | yes
+skills/managing-director/frameworks/data-and-confidentiality.md | whole | no change
+skills/managing-director/frameworks/decision-rights.md | whole | yes
+skills/managing-director/frameworks/holding-statement.md | whole | no change
+skills/managing-director/frameworks/ip-and-ai-output-rights.md | whole | no change
+skills/managing-director/frameworks/liability-and-insurance.md | whole | no change
+skills/managing-director/frameworks/margin-and-risk-budgets.md | whole | no change
+skills/managing-director/frameworks/media-money-and-transparency.md | whole | no change
+skills/managing-director/frameworks/negotiation.md | whole | yes
+skills/managing-director/frameworks/pipeline-and-cash-flow.md | whole | yes
+skills/managing-director/frameworks/pitch-qualification.md | whole | yes
+skills/managing-director/frameworks/presenting-and-pitching.md | whole | yes
+skills/managing-director/frameworks/pricing-models.md | whole | no change
+skills/managing-director/frameworks/pricing-under-pressure.md | whole | no change
+skills/managing-director/frameworks/procurement-and-spec-work.md | whole | yes
+skills/managing-director/frameworks/proposal-and-sow-anatomy.md | whole | yes
+skills/managing-director/frameworks/quality-governance.md | whole | no change
+skills/managing-director/frameworks/risk-register.md | whole | no change
+skills/managing-director/frameworks/sector-choice-and-advice.md | whole | yes
+skills/managing-director/frameworks/senior-method.md | whole | no change
+skills/managing-director/frameworks/synthetic-media-and-awards.md | whole | no change
+skills/managing-director/frameworks/value-pricing-and-rises.md | whole | yes
+skills/managing-director/g12-index.md | whole | no change
+skills/managing-director/g3-index.md | whole | no change
+skills/managing-director/library/g12/banking-and-credit.md | whole | no change
+skills/managing-director/library/g12/cash-model.md | whole | no change
+skills/managing-director/library/g12/client-due-diligence.md | whole | no change
+skills/managing-director/library/g12/client-profitability.md | whole | no change
+skills/managing-director/library/g12/continuity-and-security.md | whole | no change
+skills/managing-director/library/g12/g12-example-cash.md | whole | no change
+skills/managing-director/library/g12/index.md | whole | no change
+skills/managing-director/library/g12/uae-agency-tax.md | whole | no change
+skills/managing-director/library/g12/valuation-and-exit.md | whole | no change
+skills/managing-director/library/l5/agency-brand.md | whole | yes
+skills/managing-director/library/l5/annual-plan.md | whole | no change
+skills/managing-director/library/l5/culture.md | whole | no change
+skills/managing-director/library/l5/index.md | whole | no change
+skills/managing-director/library/l5/l5-example-scenarios.md | whole | no change
+skills/managing-director/library/l5/pay-and-incentives.md | whole | no change
+skills/managing-director/library/l5/rival-watch.md | whole | no change
+skills/managing-director/library/l5/scenarios.md | whole | no change
+skills/managing-director/library/l5/strategy-test.md | whole | no change
+skills/managing-director/library/m4/accounting-erp.md | whole | no change
+skills/managing-director/library/m4/crm-open-source.md | whole | no change
+skills/managing-director/library/m4/e-signature-open-source.md | whole | no change
+skills/managing-director/library/m4/index.md | whole | no change
+skills/managing-director/library/m4/licence-and-hosting.md | whole | no change
+skills/managing-director/library/m4/m4-example-licence.md | whole | no change
+skills/managing-director/library/m4/stack-choice.md | whole | no change
+skills/managing-director/playbooks/ai-package-pricing.md | whole | yes
+skills/managing-director/playbooks/client-report-review.md | whole | yes
+skills/managing-director/playbooks/coaching-and-storytelling.md | whole | no change
+skills/managing-director/playbooks/contract-negotiation.md | whole | no change
+skills/managing-director/playbooks/escalation-handling.md | whole | yes
+skills/managing-director/playbooks/inherited-account-and-billing.md | whole | no change
+skills/managing-director/playbooks/lead-senior-team.md | whole | yes
+skills/managing-director/playbooks/monthly-agency-review.md | whole | no change
+skills/managing-director/playbooks/new-services.md | whole | yes
+skills/managing-director/playbooks/org-design-and-succession.md | whole | no change
+skills/managing-director/playbooks/partnerships-and-representation.md | whole | no change
+skills/managing-director/playbooks/portfolio-management.md | whole | yes
+skills/managing-director/playbooks/positioning-and-catalogue.md | whole | yes
+skills/managing-director/playbooks/pricing-and-packaging.md | whole | yes
+skills/managing-director/playbooks/process-and-tooling.md | whole | no change
+skills/managing-director/playbooks/resources-and-capacity.md | whole | no change
+skills/managing-director/playbooks/rooms-and-representation.md | whole | yes
+skills/managing-director/playbooks/strategy-approval.md | whole | yes
+skills/managing-director/playbooks/tender-response.md | whole | yes
+skills/managing-director/playbooks/win-new-business.md | whole | yes
+skills/managing-director/scripts/agency-sums.mjs | whole | no change
+skills/managing-director/scripts/agency-sums.test.mjs | whole | no change
+skills/managing-director/scripts/cash-13-week.mjs | whole | no change
+skills/managing-director/scripts/cash-13-week.test.mjs | whole | no change
+skills/managing-director/scripts/scenario-stress.mjs | whole | no change
+skills/managing-director/scripts/scenario-stress.test.mjs | whole | no change
+skills/managing-director/scripts/tool-fit.mjs | whole | no change
+skills/managing-director/scripts/tool-fit.test.mjs | whole | no change
+skills/managing-director/sources.md | whole | no change
+skills/managing-director/templates/agency-scorecard.md | whole | no change
+skills/managing-director/templates/proposal-draft.md | whole | no change
+skills/managing-director/templates/proposal.md | whole | yes
+skills/managing-director/tools.md | whole | no change
+skills/managing-director/uae.md | whole | yes
+skills/film-producer/SKILL.md | whole | yes
+skills/film-producer/checklists/plan-check.md | whole | yes
+skills/film-producer/examples/daleel-production-plan.md | whole | yes
+skills/film-producer/examples/rimal-production-plan.md | whole | yes
+skills/film-producer/examples/tharwa-production-plan.md | whole | no change
+skills/film-producer/frameworks/angle-and-meaning.md | whole | yes
+skills/film-producer/frameworks/camera-and-lens-language.md | whole | yes
+skills/film-producer/frameworks/camera-specs-and-flicker.md | whole | no change
+skills/film-producer/frameworks/durations-and-versions.md | whole | yes
+skills/film-producer/frameworks/flicker-and-tlci.md | whole | no change
+skills/film-producer/frameworks/format-and-look.md | whole | yes
+skills/film-producer/frameworks/frame-rate-arithmetic.md | whole | yes
+skills/film-producer/frameworks/light-design.md | whole | no change
+skills/film-producer/frameworks/short-film-concepts.md | whole | no change
+skills/film-producer/frameworks/studio-standards.md | whole | yes
+skills/film-producer/frameworks/takes-and-attempt-budget.md | whole | yes
+skills/film-producer/library/m10/animation-planning.md | whole | no change
+skills/film-producer/library/m10/chain-of-title.md | whole | no change
+skills/film-producer/library/m10/clearance-log.md | whole | no change
+skills/film-producer/library/m10/dcp-delivery.md | whole | yes
+skills/film-producer/library/m10/event-and-documentary-plan.md | whole | yes
+skills/film-producer/library/m10/hybrid-plan.md | whole | yes
+skills/film-producer/library/m10/index.md | whole | no change
+skills/film-producer/library/m10/playbook-event-and-animation-brief.md | whole | no change
+skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md | whole | yes
+skills/film-producer/library/m10/sector-plans.md | whole | no change
+skills/film-producer/library/m10/uae-rates-and-drones-today.md | whole | no change
+skills/film-producer/library/m10/voice-casting.md | whole | no change
+skills/film-producer/library/money-development/budget-lines.md | whole | yes
+skills/film-producer/library/money-development/concept-pitch-and-test.md | whole | no change
+skills/film-producer/library/money-development/contingency-and-insurance.md | whole | yes
+skills/film-producer/library/money-development/crew-and-vendors.md | whole | yes
+skills/film-producer/library/money-development/drone-and-permit-lead-times.md | whole | yes
+skills/film-producer/library/money-development/index.md | whole | no change
+skills/film-producer/library/money-development/look-book.md | whole | no change
+skills/film-producer/library/money-development/playbook-develop-a-concept.md | whole | no change
+skills/film-producer/library/money-development/playbook-quote-a-shoot.md | whole | yes
+skills/film-producer/library/money-development/recce-and-sun-windows.md | whole | yes
+skills/film-producer/library/money-development/schedule-and-float.md | whole | no change
+skills/film-producer/library/money-development/series-bible.md | whole | no change
+skills/film-producer/library/money-development/set-safety-and-offload.md | whole | yes
+skills/film-producer/library/money-development/stripboard-and-call-sheet.md | whole | yes
+skills/film-producer/library/money-development/talent-and-buyout-terms.md | whole | yes
+skills/film-producer/library/money-development/treatment.md | whole | no change
+skills/film-producer/library/money-development/uae-rate-table.md | whole | yes
+skills/film-producer/library/money-development/uae-shoot-windows.md | whole | yes
+skills/film-producer/playbooks/clear-a-track.md | whole | no change
+skills/film-producer/playbooks/compress-the-chain.md | whole | no change
+skills/film-producer/playbooks/design-coverage.md | whole | yes
+skills/film-producer/playbooks/dialogue-and-action-coverage.md | whole | no change
+skills/film-producer/playbooks/plan-a-cinema-trailer.md | whole | yes
+skills/film-producer/playbooks/plan-a-hero-film.md | whole | yes
+skills/film-producer/playbooks/plan-a-multi-shot-action-film.md | whole | no change
+skills/film-producer/playbooks/plan-the-deliverables.md | whole | no change
+skills/film-producer/playbooks/previs-and-storyboard.md | whole | no change
+skills/film-producer/playbooks/qc-time-and-technical-rejection.md | whole | yes
+skills/film-producer/playbooks/review-gates.md | whole | yes
+skills/film-producer/playbooks/scope-a-brief-to-the-estimate.md | whole | yes
+skills/film-producer/playbooks/storage-and-disclosure.md | whole | no change
+skills/film-producer/playbooks/write-the-production-plan.md | whole | no change
+skills/film-producer/scripts/clearance-log-check.mjs | whole | no change
+skills/film-producer/scripts/clearance-log-check.test.mjs | whole | no change
+skills/film-producer/scripts/price-lines.mjs | whole | no change
+skills/film-producer/scripts/price-lines.test.mjs | whole | no change
+skills/film-producer/scripts/qc-minutes.mjs | whole | no change
+skills/film-producer/scripts/qc-minutes.test.mjs | whole | no change
+skills/film-producer/scripts/sun-times.mjs | whole | no change
+skills/film-producer/scripts/sun-times.test.mjs | whole | no change
+skills/film-producer/scripts/trigger-date.mjs | whole | no change
+skills/film-producer/scripts/trigger-date.test.mjs | whole | no change
+skills/film-producer/sources.md | whole | no change
+skills/film-producer/templates/production-plan.md | whole | yes
+skills/film-producer/tools.md | whole | yes
+skills/film-producer/uae.md | whole | yes

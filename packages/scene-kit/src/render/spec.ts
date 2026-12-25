@@ -1,6 +1,5 @@
 // The scene spec: one JSON document that says what to render.
 import type { V3 } from "./vec";
-import type { ProductSpec } from "./product";
 
 export type PassName = "beauty" | "depth" | "mask" | "normal";
 
@@ -17,11 +16,10 @@ export interface Transform {
   scale?: number;
 }
 
-/** One thing in the scene. Exactly one of model or product is set. */
+/** One thing in the scene: a model file, never a shape made by code. */
 export interface ObjectSpec {
   id: string;
-  model?: string; // path to .glb .gltf .obj .stl .ply
-  product?: ProductSpec;
+  model: string; // path to .glb .gltf .obj .stl .ply
   material?: MaterialSpec;
   transform?: Transform;
   /** Rests on the floor: its lowest point is moved to z = 0. */

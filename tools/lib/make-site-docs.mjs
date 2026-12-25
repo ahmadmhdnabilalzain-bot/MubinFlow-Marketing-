@@ -9,7 +9,8 @@ import { oneRowPerMatter } from './site-matters.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { recordMet } from './need-sources.mjs';
-import { factsOf, factsProblems } from './site-facts.mjs';
+import { factsOf, factsProblems, versionsOf } from './site-facts.mjs';
+import { builtFromOlder } from './brief-reopen.mjs';
 import { websiteBrief } from './site-brief-doc.mjs';
 import { measurementPlan } from './site-plan-doc.mjs';
 import { arabicSheet } from './site-sheet-doc.mjs';
@@ -23,6 +24,8 @@ import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
 import { dirOf, docOf, refuse, uae } from './make-util.mjs';
+import { modelOfAgent }
+  from './seat-model.mjs';
 
 export const SITE_DOCS = ['website-brief', 'measurement-plan',
   'arabic-brand-sheet', 'website-copy'];
@@ -33,7 +36,7 @@ const BUILDERS = { 'website-brief': websiteBrief,
   'measurement-plan': measurementPlan, 'arabic-brand-sheet': arabicSheet,
   'website-copy': websiteCopy };
 
-const seatContext = (order, base, deps) => ({ order, jobNumber: base.job,
+export const seatContext = (order, base, deps) => ({ order, jobNumber: base.job,
   jobsRoot: deps.jobsRoot, ask: deps.ask, seat: deps.seat,
   loop: deps.loop, cacheDir: path.join(dirOf(deps.file), 'docs',
     'site-cache'),
@@ -54,7 +57,9 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   // returned by a review, by the client or by us: code builds it again
   const e = had?.record.envelope;
   const back = e?.status === 'changes-requested' ? e : null;
-  if (had && !back) return { doc: had };
+  // built from a brief the client has since replaced: built afresh
+  const old = !back && builtFromOlder(had, versionsOf(order));
+  if (had && !back && !old) return { doc: had };
   let facts = factsOf(order);
   const bad = factsProblems(facts);
   if (bad.length > 0) return { bad };
@@ -67,11 +72,12 @@ async function ensureBuilt(w, order, artifact, base, deps) {
     : await BUILDERS[artifact](order, facts, ctx);
   if (back) built = await revised(ctx, facts, back, built);
   built = { ...built, document: clientWords(built.document) };
+  if (old) built.document.envelope.version = e.version + 1;
   const left = guardFaults(order, artifact, built.document,
     facts.pages.filter((p) => missingLegal(facts, p)));
   if (left.length > 0) return { bad: left };
   const { faults } = await submitBuilt(w, artifact, built.document, base,
-    back?.version);
+    back?.version, old ? e.version : 0);
   if (faults.length > 0) return { bad: faults.map((f) =>
     `make-check: ${f}`) };
   return { doc: await docOf(w, artifact) };
@@ -109,7 +115,7 @@ async function reopened(w, fileName, order, wait, deps, loop) {
 }
 
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
-  model: artifact === 'website-copy' ? 'claude-sonnet-5-6' : 'code',
+  model: artifact === 'website-copy' ? modelOfAgent('copywriter') : 'code',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
     endedAt: new Date().toISOString() } });
 

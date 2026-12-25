@@ -124,6 +124,13 @@ describe('phrase-stack', () => {
 });
 
 describe('active-caption', () => {
+  // words in time with speech enter before the word or on it, never after
+  it('refuses a lead that would light a word after it is spoken', () => {
+    const late = refusal('active-caption', { words, lead: 1 });
+    expect(late).toMatch(/lead/);
+    expect(refusal('active-caption', { words, lead: 2 }))
+      .not.toMatch(/lead/);
+  });
   const words = ['Fresh', 'every', 'single'].map((text, i) => ({ text,
     lang: 'en' as const, from: 10 + i * 10, to: 18 + i * 10 }));
   const pr = { words, group: 3, size: 80, lead: 2, keep: 3, style: 'pill',

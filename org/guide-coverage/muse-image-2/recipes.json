@@ -1,0 +1,79 @@
+{
+ "pages": [
+  {
+   "url": "meta:docs/cookbook/muse-image-video.md",
+   "read": "2026-12-24",
+   "sha256": "d4c5683abd4d2e361068cac612430136a942caa5918f1ee3dfddc4deaca85bc6",
+   "advice": [
+    {
+     "say": "build the look as pictures first",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "the video steps",
+     "leftOut": "Muse Video 2 advice; it is in that model’s own record"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/animate-an-explainer.md",
+   "read": "2026-12-24",
+   "sha256": "f29241d28bb5d2bdb6787c02af054592c231d0868d21f74c3e0c33f2410ae336",
+   "advice": [
+    {
+     "say": "one change per stage; labels quoted",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "the video steps",
+     "leftOut": "Muse Video 2 advice; it is in that model’s own record"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/keep-characters-on-model.md",
+   "read": "2026-12-24",
+   "sha256": "b560213c403b91e946a5c956dc393294de8284a11617aaac2ab431e3da655c80",
+   "advice": [
+    {
+     "say": "character sheets on plain ground",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "the video steps",
+     "leftOut": "Muse Video 2 advice; it is in that model’s own record"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/single-image-product-ad.md",
+   "read": "2026-12-24",
+   "sha256": "8d8d9eab87935ddd4a1b163b39fce03847a12f0f446da02a9e280df16dbf982b",
+   "advice": [
+    {
+     "say": "product sheet and keyframes from one photo",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "the video steps",
+     "leftOut": "Muse Video 2 advice; it is in that model’s own record"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/muse-code-image-video-tools.md",
+   "read": "2026-12-24",
+   "sha256": "12596c5bd13a9493697131ff36a36d5879576a06a24ccb79fd9a9ce368d251e3",
+   "advice": [
+    {
+     "say": "a set of pictures from one set of sheets",
+     "in": "picture-muse-image-2.md#Series and film frames"
+    },
+    {
+     "say": "the video steps",
+     "leftOut": "Muse Video 2 advice; it is in that model’s own record"
+    }
+   ]
+  }
+ ]
+}

@@ -57,20 +57,21 @@ test('a returned copy makes its legal rows again', async () => {
   const v1 = (await websiteCopy(ORDER, f, ctxOf(tmp()))).document;
   const old = returned(v1, (body) => {
     const row = body.pages.find((p) => p.path === '/privacy');
-    row.seo.descriptionEn = 'The Privacy page.';
+    row.text.en.seoDescription = 'The Privacy page.';
     return body;
   });
   const v2 = (await returnedCopy(ORDER, f, old, ctxOf(tmp()))).document;
   const row = v2.body.pages.find((p) => p.path === '/privacy');
-  assert.match(row.seo.descriptionEn, /^What we collect/);
-  assert.equal(row.arabic, legal.privacy.ar);
+  assert.match(row.text.en.seoDescription, /^What we collect/);
+  assert.equal(row.text.ar.body, legal.privacy.ar);
 });
 
 test('the gloss is of the Arabic with the filed footer', async () => {
   const plain = { ...OURS, footer: undefined };
   const v1 = (await websiteCopy(ORDER, plain, ctxOf(tmp()))).document;
   const old = returned(v1, (body) => {
-    body.pages[0].arabic = body.pages[0].arabic.split('\n---\n')[0]
+    body.pages[0].text.ar.body = body.pages[0].text.ar.body
+      .split('\n---\n')[0]
       + '\n---\nالمنتجان من إنتاج الشركة 1633275 ©';
     return body;
   });

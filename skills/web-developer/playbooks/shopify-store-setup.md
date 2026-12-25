@@ -74,7 +74,9 @@ Read from Shopify's own pages on 2026-12-14.
    reading stands [unverified] [S17707]); add pay-later
    and COD per UAE commerce.
    Done when each method completes a test order.
-3. **Theme.** Start from a maintained theme; duplicate the live theme
+3. **Theme.** A maintained theme is plumbing only: design layout,
+   type, colour and story for this client, none of its stock look
+   (4tj). Start from a maintained theme; duplicate the live theme
    before editing; work in a development theme via the CLI:
    `shopify theme dev` to preview, `shopify theme check` to lint, and
    `shopify theme push` only to a development theme (it can overwrite
@@ -122,7 +124,7 @@ Read from Shopify's own pages on 2026-12-14.
   small feature, write the feature in the theme (Tier 2 change).
 - **Subscriptions** (Rimal Roastery's subscription is 18% of revenue):
   use a maintained subscription app and test renewals and the pause flow;
-  tell the crm-email-specialist the event names.
+  tell the cro-specialist the event names.
 
 ## Failure modes
 
@@ -135,7 +137,8 @@ Read from Shopify's own pages on 2026-12-14.
 ## Effort
 
 New store, 30 products: three to five days. Theme change with Arabic:
-three to six days. Monthly care: two hours. [judgment]
+three to six days. The client's own monthly care: about two hours; we sell
+no care plan (4qt). [judgment]
 
 ## Choosing
 

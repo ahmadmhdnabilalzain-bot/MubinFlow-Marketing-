@@ -4,6 +4,9 @@ Read 2026-12-11 from the repository on GitHub (README, both skill
 bodies, the dramaturgy, retention, de-slop, text-rendering, Veo and
 Kling reference files). Nothing was run or installed.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## What it is
 
 Two Claude-format skills, `video` and `image`, plus a plugin manifest.

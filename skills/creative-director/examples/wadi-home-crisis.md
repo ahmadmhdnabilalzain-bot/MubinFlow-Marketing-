@@ -58,7 +58,7 @@ English (60 words): "A gift tag in our Eid image carried an Arabic
 greeting with misplaced dots, so it read as a coarse word. That was
 our mistake, and we apologise. We have removed the image and checked
 everything else we published this season. From now on, no design with
-Arabic text goes live until an Arabic editor has read and signed it."
+Arabic text goes live until its Arabic is checked letter by letter."
 
 Arabic, written natively by the Arabic editor, 45 words or fewer;
 count it before release. Drafted by the agent only as a marked draft
@@ -82,7 +82,7 @@ scheduled Eid reminder with no Arabic gate record).
 Method: hours 0 to 48 silent, 48 to 72 rebuild, both written down.
 
 Hours 0 to 48 no promotion, service notices only. Hours 48 to 72:
-real showroom and staff photography with consent forms, all Arabic
+the client's own showroom and staff photographs with consent forms, all Arabic
 set by hand, each piece with the Arabic gate record (4me). Labels
 and content credentials stay. The skipped check is recorded
 internally only.

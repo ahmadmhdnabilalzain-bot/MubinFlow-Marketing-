@@ -15,8 +15,8 @@ Thursday 11 March 2027. Two paths join on the opening day.
    artwork. Nothing else is shared: the permit goes through the
    landlord, the film through the studio.
    Done: shared list = one approver.
-2. **Joint chance.** Run
-   `node scripts/joint-chance.mjs 0.85 0.7 --shared --buffer-days 2`:
+2. **Joint chance.** Apply by reading
+   `scripts/joint-chance.mjs 0.85 0.7 --shared --buffer-days 2`:
    - product 59.5%; lower of the two 70%.
    - Shared approver, so the joint chance lies between 59.5% and 70%.
 3. **Promise.** Promise Tuesday 2 March at 59.5% confidence, not at

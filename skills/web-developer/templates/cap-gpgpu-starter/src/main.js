@@ -1,5 +1,5 @@
-// Starter: points morph between an orb and a word. Edit SHAPES to
-// change them; everything else is the reusable particle system.
+// Starter: points gather into a word and scatter again. Particles may
+// form lettering only, never an object or a picture. Edit WORD; everything else is the reusable particle system.
 import { detectTier } from './lib/tier.js';
 import { makeStage } from './lib/stage.js';
 import { makeParticles } from './lib/particles.js';
@@ -22,7 +22,7 @@ async function main() {
   const stage = makeStage(canvas, tier);
   const n = tier.size * tier.size;
   const word = await T.text(n, [WORD], 6.4);
-  const raw = [T.sphere(n, 1.5), word.data, T.cloud(n, 9, 6, 5)];
+  const raw = [word.data, T.cloud(n, 9, 6, 5), T.cloud(n, 9, 6, 5, 4)];
   const tex = raw.map((d) => floatTexture(d, tier.size, tier.size));
   const sys = makeParticles(stage.renderer, { size: tier.size,
     half: tier.half, from: raw[2], to: raw[2], start: raw[2],

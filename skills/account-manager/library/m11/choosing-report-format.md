@@ -32,7 +32,6 @@ Map: readers from "Readers"; shapes from "Shapes"; choice from
    [dashboard review](../../checklists/dashboard-review.md)).
 4. Spend-and-results table only.
 5. Quarterly review deck (see [QBR](../g8/qbr.md)).
-6. Short spoken update with a written recap.
 
 ## Choosing
 
@@ -45,10 +44,8 @@ Map: readers from "Readers"; shapes from "Shapes"; choice from
   not fit a client that compares numbers that moved since (send a
   dated PDF too).
 - Table only: fits finance; does not fit anyone asking why.
-- Quarterly deck: fits a renewal or strategy talk; does not fit
+- Quarterly deck: fits a renewal or strategy note; does not fit
   routine.
-- Spoken update: fits a very small client; does not fit anything with
-  a number someone will quote later (recap in writing).
 
 ## Rules
 

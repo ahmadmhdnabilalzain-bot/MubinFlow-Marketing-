@@ -68,7 +68,7 @@ study, with its limits; **Plausible** reasoning without direct proof;
 
 1. Claim ledger. For each client claim log the source, its tier, the
    study sample and who sells the product; no claim enters a
-   proposal without a row.
+   recommendation without a row.
 2. Replication test. A "lift" claim becomes a test on the client's
    pages: two matched page sets, one change, 8 weeks, a control.
 3. Method audit. Ask: what was measured, in which engine, which

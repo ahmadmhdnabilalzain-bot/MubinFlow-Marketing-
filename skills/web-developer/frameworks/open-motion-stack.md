@@ -5,7 +5,7 @@ Use when a site needs scroll stories, page transitions, timelines,
 or Apache-2.0), pinned, with the licence read from the package's own
 file. GSAP is not in it: see [GSAP to open map](gsap-to-open-map.md).
 
-Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
+Verified: 2026-12-11; Baseline lines re-read 2026-12-14
 
 ## Pinned versions (read from the npm registry on 2026-12-11)
 
@@ -57,8 +57,8 @@ Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
 7. **Theatre.js core** to sequence a camera and objects on a timeline,
    authored once, shipped as JSON keyframes. Use it when a designer
    needs to tune a 3D sequence by eye. [S212]
-8. **Rive** for state-driven, interactive 2D (a button that reacts, a
-   mascot); **Lottie** (dotLottie player) for small one-way loops.
+8. **Rive** for state-driven, interactive 2D (a button that reacts); **Lottie**
+   (dotLottie player) for small one-way loops.
    Weight lines: 100 KB hero, 30 KB icon, 250 KB move to video, from
    the motion-design pack. [judgment]
 
@@ -79,19 +79,20 @@ Rules for the choice:
 
 Brief: a six-section story from palm to box, English and Arabic. Route:
 sections 1 to 4 on CSS scroll-driven reveals and one anime.js SVG path
-draw (the palm trunk); section 5 a lazy three.js box turn driven by
-scroll with Lenis on; section 6 plain HTML with the order form. Weight:
+draw of the headline lettering (5bd); section 5 a lazy three.js box turn driven
+by
+scroll (native scroll read); section 6 plain HTML with the order form. Weight:
 poster 180 KB, page shell 90 KB script, scene 380 KB code plus a
-1.1 MB model, loaded after the poster. Under reduce: Lenis not created, six
+1.1 MB model, loaded after the poster. Under reduce: six
 stills each with its words. No GSAP anywhere.
 
 ## Choosing
 
 - **Brand or sales site**: the top of the stack is the start (scene,
-  Lenis, a timeline), per [premium brand sites](premium-brand-sites.md).
+  native scroll, a timeline), per [premium brand sites](premium-brand-sites.md).
 - **Other work: the lightest tool that does the effect**: CSS scroll-driven
   animation, then View Transitions, then Motion, then anime.js, then
-  Lenis, then a scene. Each step up costs weight and INP; step up only
+  a scene. Each step up costs weight and INP; step up only
   when the lighter one cannot do the job.
 - **Motion, or anime.js**: Motion for components, gestures, layout and
   springs (React or plain); anime.js for SVG path draw and morph in a

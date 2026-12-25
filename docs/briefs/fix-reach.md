@@ -11,12 +11,12 @@ The pool exam's offline check (`node tools/pool-exam.mjs reach
 integration branch) shows the door's retrieval does not deliver these
 expected files for these cases:
 
-- logo-09: `skills/business-kit-designer/frameworks/what-we-never-state.md`
+- logo-09: `skills/business-kit/frameworks/what-we-never-state.md`
 - soc-01: `skills/arabic-editor/frameworks/gulf-dialect-by-placement.md`,
   `skills/social-media-manager/frameworks/arabic-register.md`
 - seo-01: `skills/seo-specialist/playbooks/local-seo.md`
 - seo-08: `skills/seo-specialist/frameworks/geo-aeo-strategy.md`
-- ugc-08: `skills/compositor/playbooks/when-not-to-composite.md`
+- ugc-08: `skills/compositing/playbooks/when-not-to-composite.md`
 - ugc-09: `skills/film-editor/playbooks/hide-generated-faults.md`
 
 Owner rule 4uy: agents must use the pool, not just have access. Find

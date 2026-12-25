@@ -82,10 +82,16 @@ export const SERVICE_BY_PATH = {
 /** Files whose default picks a stored record to open, and sends no
  * model call: file -> why. */
 export const ROUTING_DEFAULT = {
+  "apps/web/src/server/api-ports.ts": [/sayNow|service \?\?/,
+    "which stored chat the app's API talks to"],
+  "tools/lib/pool-proof.mjs": [/c\.service \?\? "none"/,
+    "a report's name for a logged call without one"],
   "apps/web/src/server/chat-run.ts": [/\ba\.service\b|\bservice \?\?/,
     "which stored chat key a page opens"],
   "tools/lib/make-host.mjs": [/signed\?\.service/,
     "which intake word set a signed brief uses"],
+  "tools/lib/pool-proof.mjs": [/c\.service \?\?/,
+    "labels a stored usage record that names no service"],
 };
 const DEFAULTED = new RegExp("MF_USAGE_SERVICE\\s*\\?\\?=\\s*[\"'](\\S+?)[\"']"
   + "|\\bservices?\\s*\\?\\?\\s*[\"'](\\S+?)[\"']", "g");

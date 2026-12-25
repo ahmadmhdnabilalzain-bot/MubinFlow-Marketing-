@@ -1,0 +1,14 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: A monumental placed MubinFlow wordmark spans the centre, with both full names set as equal doors beneath. MubinFlow - Insurance Brokers, Live, opens onto real broker insurance and client home screens in deep perspective, with Book a demo. MubinFlow - Marketing, Live, opens onto a finished three-dimensional campaign still, with Start Marketing.
+Look: Gallery daylight: #10151C on #F4F6F8 headlines, #434C59 on #F4F6F8 lead, #F4F6F8 on #10151C screen plinths, #10151C on #F7C948 action. Machined metal edges, open space.
+Motion, shown as one still moment: A single precise turn of a solid prism swaps the world behind the wordmark from one product to the other; both names and actions never leave view.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "One name. A complete system for your field."
+Lead: "Choose MubinFlow - Insurance Brokers to run the whole brokerage, or MubinFlow - Marketing to cover everything your company's marketing needs, in Arabic and English."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing"
+Status marks: "Live"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-insurance, client-home): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.

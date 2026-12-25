@@ -61,8 +61,9 @@ inside the agency, so there is no client approval or release line.
 
 ## UAE and bilingual checks
 - Markdown table with columns Check, Result, Reason; Result is pass |
-  fail. One row each for: Arabic version, right-to-left layout, language
-  switch, phone formats, WhatsApp, payment methods, VAT display, local
+  fail. Arabic rows read "Not applicable:" unless the client chose
+  Arabic. One row each for: Arabic version, right-to-left layout,
+  language switch, phone formats, WhatsApp, payment methods, VAT display, local
   trust signals.
 
 ## Plan

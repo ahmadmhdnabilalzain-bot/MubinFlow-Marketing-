@@ -1,0 +1,166 @@
+{
+ "site": "zentry",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 2,
+   "width": 998,
+   "stills": [
+    {
+     "video": "desktop-walk.mp4",
+     "t": 12.5
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 39.5
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 66
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 104
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 130
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 143
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 170
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 182
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 197
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 214
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 455
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "desktop-walk.mp4",
+     "t": 2.6
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 3.0
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 8.4
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 8.8
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 9.2
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 9.75
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 52
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 58
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 64
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 68
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 72
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 78
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 446.0
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 446.4
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 448.0
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 448.7
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 449.3
+    },
+    {
+     "video": "desktop-walk.mp4",
+     "t": 450.3
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 3,
+   "width": 520,
+   "stills": [
+    {
+     "video": "phone-walk.mp4",
+     "t": 1.7
+    },
+    {
+     "video": "phone-walk.mp4",
+     "t": 5
+    },
+    {
+     "video": "phone-walk.mp4",
+     "t": 20
+    },
+    {
+     "video": "phone-walk.mp4",
+     "t": 25
+    },
+    {
+     "video": "phone-walk.mp4",
+     "t": 30
+    },
+    {
+     "video": "phone-walk.mp4",
+     "t": 41
+    }
+   ]
+  }
+ ]
+}

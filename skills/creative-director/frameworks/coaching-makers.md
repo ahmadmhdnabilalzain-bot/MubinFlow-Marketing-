@@ -3,7 +3,7 @@
 ## When to use it
 
 Use it when the same fault returns in a maker's work, when a new maker
-(an agent role or a freelancer) starts on a client, when two makers
+(an agent role) starts on a client, when two makers
 send different quality for the same brief, or when the whole team's
 work has drifted below what you would sign. Skip it for a one-off
 slip: fix it in the `review-decision` and move on.
@@ -11,19 +11,19 @@ slip: fix it in the `review-decision` and move on.
 ## Who your makers are here
 
 - Agent makers you manage: graphic designer, copywriter, Arabic editor,
-  generation specialist, film editor, colourist, sound designer,
-  compositor. They read their own pack and your brief; they do not
+  generation specialist, film editor. They read their own pack and your
+  brief; they do not
   remember the last round unless the record carries it.
-- Human makers you brief: freelancers, studios, creators and talent
+- Human makers you advise a client on: freelancers, studios, creators
+  and talent, advice only
   ([vendors and talent](freelancers-studios-talent.md)).
 - You cannot edit another role's pack or its tools. You coach through
   what you can write: the brief, the standard, the exemplar, the
   `review-decision` and the fault log below. A fault that survives
   three rounds of coaching goes to the managing director as a pack or
   capacity gap, with the log attached. [judgment]
-- Hiring and firing humans belong to the managing director (resources
-  and capacity, senior team); you give a view on craft, not the
-  decision.
+- The agency hires and fires no people. A client's own hiring is the
+  client's; you give a view on craft only if asked.
 
 ## Set the standard before you coach
 
@@ -191,8 +191,8 @@ gains named fault 2: "weight match across scripts".
 - Redirect the work: fits a fault that survives rung 3 twice; log why.
 - Fault log: fits a team with more than three makers; track repeats by
   maker, criterion and cause.
-- One-to-one coaching session: fits a new maker; a written note fits a
-  senior maker with a one-off fault.
+- A longer written coaching note: fits a new maker; a short note fits
+  a senior maker with a one-off fault.
 
 ## What the sources add, read 14 Dec 2026
 

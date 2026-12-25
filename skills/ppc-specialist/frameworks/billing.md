@@ -22,7 +22,7 @@ handle card numbers ([guardrails](guardrails.md)).
   of the last twelve months; Google reviews credit history and sets
   payment terms and a credit line [S114]. The page gives no
   country list, so UAE eligibility is decided on application [S114];
-  ask the Google representative.
+  ask Google in writing.
 - A failed payment suspends ads. Use two payment methods where the
   platform allows, and a calendar reminder for card expiry.
 
@@ -74,10 +74,10 @@ date read before acting.
 
 ## Credit lines and agency billing
 
-- Do not front client spend on the agency's card without a written
-  agreement; credit exposure is a managing-director decision.
-- Prefer the client's own card or invoicing arrangement on their own
-  ad account, with the agency as an authorised user.
+- Ad spend is the client's budget, never part of our price: it stays on
+  the client's card or invoicing on their own ad account, with the
+  agency connected by the client's Connect button. Never put it on the agency's
+  card.
 
 ## Direct publisher buys
 
@@ -86,9 +86,10 @@ account ([order terms](insertion-order.md)).
 
 1. The invoice must match the signed order: parties, reference, units,
    rate, tax line and currency ([media maths](media-maths.md)).
-2. Payment terms come from the order. The industry standard model sets
-   an invoice within 30 days of the first month or the campaign end,
-   all invoices within 90 days, and payment 30 days after receipt
+2. Payment terms come from the order. The IAB and 4A's model terms (a
+   model contract, not UAE law) set an
+   invoice within 30 days of the first month or the campaign end, all
+   invoices within 90 days, and payment 30 days after receipt
    [S308]. A UAE publisher may differ; the order governs.
 3. A foreign publisher billing a UAE business: the buyer may have to
    account for the VAT by reverse charge; a UAE publisher shows VAT on
@@ -98,8 +99,8 @@ account ([order terms](insertion-order.md)).
    before payment ([make-goods](make-goods.md)).
 5. Prepayment: ask for a refund clause for under-delivery
    [S308]; never prepay a new publisher in full.
-6. The agency's commission or fee is disclosed to the client in
-   writing and not hidden inside a media rate.
+6. We take no commission or fee from a media buy; a rate with one
+   inside it is refused.
 7. Done when payment is approved only after delivery report,
    reconciliation and invoice agree.
 

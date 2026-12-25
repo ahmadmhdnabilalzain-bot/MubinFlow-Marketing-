@@ -1,0 +1,53 @@
+{
+ "site": "monet-100",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "a.mp4", "t": 8.1},
+   {"video": "a.mp4", "t": 21.6},
+   {"video": "a.mp4", "t": 35},
+   {"video": "a.mp4", "t": 48.6},
+   {"video": "a.mp4", "t": 64.8},
+   {"video": "a.mp4", "t": 83.7},
+   {"video": "a.mp4", "t": 124.2},
+   {"video": "a.mp4", "t": 156.6},
+   {"video": "a.mp4", "t": 164.7},
+   {"video": "a.mp4", "t": 183.6},
+   {"video": "r.mp4", "t": 195},
+   {"video": "r.mp4", "t": 205}
+  ]},
+  {"name": "motion", "cols": 4, "width": 497, "stills": [
+   {"video": "a.mp4", "t": 15.3},
+   {"video": "a.mp4", "t": 15.6},
+   {"video": "a.mp4", "t": 16},
+   {"video": "a.mp4", "t": 16.3},
+   {"video": "a.mp4", "t": 16.7},
+   {"video": "a.mp4", "t": 17.1},
+   {"video": "a.mp4", "t": 17.6},
+   {"video": "a.mp4", "t": 18.4},
+   {"video": "a.mp4", "t": 75.6},
+   {"video": "a.mp4", "t": 76.2},
+   {"video": "a.mp4", "t": 76.8},
+   {"video": "a.mp4", "t": 77.4},
+   {"video": "a.mp4", "t": 78},
+   {"video": "a.mp4", "t": 89.4},
+   {"video": "a.mp4", "t": 89.9},
+   {"video": "a.mp4", "t": 90.4},
+   {"video": "a.mp4", "t": 119.4},
+   {"video": "a.mp4", "t": 119.8},
+   {"video": "a.mp4", "t": 120.3},
+   {"video": "a.mp4", "t": 120.8},
+   {"video": "a.mp4", "t": 121.3},
+   {"video": "a.mp4", "t": 121.6},
+   {"video": "a.mp4", "t": 122},
+   {"video": "a.mp4", "t": 122.4}
+  ]},
+  {"name": "phone", "cols": 3, "width": 662, "stills": [
+   {"video": "p.mp4", "t": 1.4},
+   {"video": "p.mp4", "t": 4.2},
+   {"video": "p.mp4", "t": 9.8},
+   {"video": "p.mp4", "t": 15.4},
+   {"video": "p.mp4", "t": 22.4},
+   {"video": "p.mp4", "t": 28}
+  ]}
+ ]
+}

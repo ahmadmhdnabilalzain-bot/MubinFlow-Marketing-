@@ -1,10 +1,13 @@
 # Proposal draft (`proposal-draft`)
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 - Client: Tharwa Advisory (fictional fixture client), Dubai free zone
 - Version: v1, 2026-11-18
 - Author: `managing-director`
 - Status: draft
-- Built from: discovery call notes with Hessa and Arjun
+- Built from: intake notes from Hessa and Arjun
 
 ## Situation
 Goal: 25 qualified leads a month (a company with turnover of at least
@@ -20,14 +23,14 @@ dated; no promise of a tax outcome; client names confidential.
 
 ## Approach
 Moves: 1. Fix the lead definition and tracking (measure: leads counted).
-2. Email the 1,900 contacts a dated, reviewed tax-update series
-(measure: calls booked from email). 3. Run LinkedIn lead-generation ads
-to finance managers and founders above the turnover line (measure: cost
-per qualified lead). 4. Turn Hessa's monthly posts into a reviewed
-twice-weekly series (measure: inbound calls). 5. Publish two anonymised
-case notes with consent (measure: calls citing them).
-Why this: the sector has few buyers and search keywords are costly, so
-a search test in month three decides whether to add it.
+2. The client emails its 1,900 contacts a dated tax update itself (not sold
+   by us) (measure: calls booked from email). 3. Run LinkedIn
+   lead-generation ads to finance managers and founders above the turnover
+   line (measure: cost per qualified lead). 4. Turn Hessa's monthly posts
+   into a reviewed twice-weekly series (measure: inbound calls). 5. Publish
+   two anonymised case notes with consent (measure: calls citing them). Why
+   this: the sector has few buyers and search keywords are costly, so a
+   search test in month three decides whether to add it.
 
 ## Scope of work
 Deliverables:
@@ -35,13 +38,11 @@ Deliverables:
 |---|---|---|---|
 | LinkedIn posts, managing partner | 8 | monthly | text and image |
 | Company page posts | 4 | monthly | text and image |
-| Emails to the CRM | 2 | monthly | HTML email |
 | LinkedIn lead-generation campaign | 1 | monthly | managed campaign |
-| Landing page update | 1 | monthly | live page |
+| Landing page update | 1 | monthly | zip and set-up guide |
 | Report | 1 | monthly | PDF, 5 pages |
-Diagnostic or phase 0: set-up in weeks 1 to 3 including: tracking
-plan, CRM clean-up, lead definition, landing page.
-Languages: English; Arabic only on request, checked by the
+Set-up in weeks 1 to 3: tracking plan, lead definition, landing page.
+Languages: asked on the order; English chosen. Arabic is checked by the
 gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
 
@@ -49,11 +50,11 @@ gulf-reader's attested-usage check
 Access and assets: LinkedIn, CRM and website access within five working
 days of signature.
 Approvals: Hessa, for the client, approves tax content within two
-working days; two rounds of changes included.
+working days; one free round per social piece.
 Third parties: LinkedIn ad policies and costs as at signature.
 
 ## Exclusions
-Media spend; stock photography licences; website rebuild; Arabic
+Media spend; website rebuild; Arabic
 translation; event attendance; any tax advice; any promise of a number
 of leads in a given month.
 

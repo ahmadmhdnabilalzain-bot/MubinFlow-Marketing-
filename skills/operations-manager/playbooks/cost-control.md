@@ -3,15 +3,15 @@
 **Trigger:** monthly close; a spend alert; a price change by a vendor
 or model provider; per-client margin below target; a new client.
 
-**Inputs:** run logs with token cost, tool inventory, freelancer
+**Inputs:** run logs with token cost, tool inventory, supplier
 invoices, time entries, packages per client.
 
 **Output:** a cost section in the `ops-review` and any decision note.
 
 ## Cost per client
 
-`cost = allocated tools + model spend + freelancers + staff hours x
-rate`. Allocate shared tools by active seats or by task count, and
+`cost = allocated tools + model spend + staff hours x rate`. Allocate shared
+tools by active seats or by task count, and
 say which. Margin = package minus cost. Done when each client has a
 line and the method is stated. Do not publish client figures outside
 the agency.
@@ -35,13 +35,11 @@ the agency.
 4. Apply levers in order: remove waste (retry loops, duplicate runs);
    use cheaper models for simple steps; cache repeated prompt prefix;
    batch non-urgent work at the batch discount [S13]; trim context;
-   only then reduce scope or price.
+   only then reduce scope. Nobody changes a price by hand.
 5. Subscriptions: seats unused in 60 days, duplicate tools, annual vs
    monthly, renewals (see
    [tool governance](tool-governance.md)).
-6. Freelancers: compare cost per accepted item with an agent or staff
-   (see [resource models](../frameworks/resource-models.md)).
-7. Report: total, per client, per category, trend, three actions
+6. Report: total, per client, per category, trend, three actions
    with expected saving and risk.
 
 Agency-level margin, realisation and the forecast:
@@ -62,8 +60,8 @@ model that fails more often is dearer per accepted item.
 ## Decision points
 
 - Margin below target on a client: first check scope creep; then
-  workflow waste; then price at renewal; the Managing
-  Director decides.
+  workflow waste; then tell the Managing Director. The owner alone sets
+  prices.
 - A saving that cuts quality: reject unless first-pass yield holds.
 - Currency: provider prices are in US dollars; convert at the
   month's rate and note it [judgment].

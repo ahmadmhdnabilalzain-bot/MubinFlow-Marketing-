@@ -32,7 +32,7 @@ specification, and the font and asset list (`font-governance.md`).
      [FontForge](tools-fontforge.md)
    - Screens, kits, templates:
      [Figma](tools-figma-depth.md) or
-     [Canva](tools-canva-depth.md)
+     [Canva](tools-canva-depth.md), only if the client builds them
    - Batch resize and colour conversion: ImageMagick (`tools.md`)
    Done when no step names a paid tool without "needs the owner".
 3. Install and version-check each tool before use
@@ -51,7 +51,7 @@ specification, and the font and asset list (`font-governance.md`).
    proof is pending.
 6. Export and test: fonts embedded, links intact, bleed present,
    PDF opens in two viewers, files named per `naming.md`.
-7. Run `scripts/asset-spec-check.mjs` on any asset with a published
+7. Apply by reading `scripts/asset-spec-check.mjs` on any asset with a published
    limit. Done when it exits 0.
 8. Hand in the files, the tool versions, and what the free route
    cannot do (for the Creative Director and the owner).

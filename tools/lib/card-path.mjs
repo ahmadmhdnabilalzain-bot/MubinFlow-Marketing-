@@ -4,7 +4,7 @@
 // council and the five-wide concept preview. The concept pictures step
 // stays and code fills it with the card's own picture. An order without
 // the mark or a card keeps the old path untouched.
-import { cardPickOf, pickedIdOf } from './concept-set.mjs';
+import { cardPickOf, livePicks, pickedIdOf } from './concept-set.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 
 export const CARD_MARK = 'cards';
@@ -16,7 +16,7 @@ export const onCardPath = (order) => order?.conceptPath === CARD_MARK
 /** A film is made only where the client asked for one (`3d`, `animated`).
  * A card states its own motion, which the build writes in code, so the
  * pick is that choice: nobody is asked again and nothing waits (4xm). */
-export const filmAsked = (order) => ['3d', 'animated']
+export const filmAsked = (order) => ['film', 'made-3d']
   .includes(order?.motion?.motion);
 const FILM = ['website-motion-choice', 'website-motion'];
 
@@ -29,7 +29,8 @@ export const CARD_SEQUENCE = ['brief-confirm', 'payment', 'concept-cards',
   'card-preview', 'pick', 'website-concept',
   'website-concept-pictures', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion',
-  'website-build', 'build-match', 'approve', 'hosting', 'launch'];
+  'website-build', 'build-match', 'bar-compare',
+  'approve', 'hosting', 'launch'];
 
 const AFTER = ['website-concept-pictures', 'website-visuals',
   'website-design', 'website-motion'];
@@ -50,7 +51,7 @@ export function cardNext(order) {
   if (!pickedIdOf(order)) {
     const open = CARD_STEPS.find((s) => !signed.includes(s));
     if (open) return step(open);
-    if (list(order.picks).length === 0) return step('pick');
+    if (livePicks(order).length === 0) return step('pick');
   }
   if (!signed.includes('website-concept')) return step('website-concept');
   return step(AFTER.find((s) => !signed.includes(s)

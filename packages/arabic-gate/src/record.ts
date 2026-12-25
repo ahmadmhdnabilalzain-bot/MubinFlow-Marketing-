@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { marketingToolsRecordProblems } from "./tools-record";
 import type { MarketingToolsRecord } from "./tools-record";
+import { judgedProblems } from "./judged-lines";
 import { marketingArabicTextHash } from "./text-hash";
 import type { MarketingArabicLine } from "./types";
 
@@ -110,11 +111,10 @@ export function marketingArabicRecordProblems(
   const p = MarketingArabicRecord.safeParse(un);
   if (!p.success) return ["the record is not readable"];
   const r = p.data;
-  const out: string[] = [];
-  const hash = marketingArabicTextHash(lines);
-  if (r.textHash !== hash || marketingArabicTextHash(r.lines) !== hash) {
-    out.push("the record is for another text");
-  }
+  const out = judgedProblems(r.lines, lines);
+  // the hashes prove the judged lines are the record's own
+  const hash = marketingArabicTextHash(r.lines);
+  if (r.textHash !== hash) out.push("the record is for another text");
   if (r.verdict !== "approved") out.push("the record is held");
   const last = r.rounds[r.rounds.length - 1]!;
   if (last.textHash !== hash) out.push("the last round is of another text");
@@ -146,7 +146,24 @@ export function marketingArabicRecordProblems(
 }
 
 /** True when the record passes for this text. */
+
 export const marketingArabicRecordPasses = (
   raw: unknown, lines: readonly MarketingArabicLine[],
 ): boolean => marketingArabicRecordProblems(raw, lines).length === 0;
+
+/** Whether a record still covers the lines shown now: it passes for its
+ * own lines and each shown line is one of them, unchanged. A line taken
+ * out since the run unapproves nothing; an edit or an addition does. */
+export function marketingArabicRecordCovers(
+  raw: unknown, lines: readonly MarketingArabicLine[],
+): boolean {
+  const own = (unwrap(raw) as { lines?: MarketingArabicLine[] } | null
+    | undefined)?.lines;
+  if (!own || lines.length === 0) return false;
+  const key = (l: MarketingArabicLine) =>
+    JSON.stringify([l.id, l.ar, l.en ?? null]);
+  const approved = new Set(own.map(key));
+  return lines.every((l) => approved.has(key(l)))
+    && marketingArabicRecordPasses(raw, own);
+}
 export type { MarketingArabicLine } from "./types";

@@ -18,7 +18,7 @@ import { livePayOnly } from "@payroll/marketing-pay-stripe";
 // one switch for the host and the web server
 import { paymentsOn } from "../../../apps/web/src/server/flags";
 import type { ProdHost } from "./build";
-import { adsFormGate } from "./ads-checkout";
+import { checkoutHolds } from "./checkout-holds";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -40,8 +40,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
     "signup", "texts"));
   const prices = loadPriceTable(o.pricesFile ?? process.env[
-    "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "packages", "signup",
-    "texts", "prices.json"));
+    "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "org", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
     briefConfirmed: storeBriefConfirmed(h.ports.store),
@@ -50,7 +49,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       return l.ok ? l.records.map((r) => r.record).sort((a, b) =>
         b.enteredAt.localeCompare(a.enteredAt))[0]?.period : undefined;
     },
-    ...adsFormGate(h),
+    ...checkoutHolds(h.ports.store, h),
     paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
     onPaid: (order) => onPaid(order),
     tiers: storeTiers(h.ports.store, now) });

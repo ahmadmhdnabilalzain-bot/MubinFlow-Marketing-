@@ -137,10 +137,16 @@ function ledgerItems(ctx) {
 const own = (p) => p.replace(/^(skills|docs)\//, "");
 const slug = (p) => own(p).toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
+/** A maker's guide belongs to a model, whichever service uses it (5aw):
+ * its path's words name no service. */
+export const isModelGuide = (source) =>
+  source.startsWith("docs/benchmarks/makers/");
+
 /** Craft files whose path names another service's work only. */
 function craftItems(ctx) {
   const out = [];
-  for (const e of ctx.entries.filter((x) => x.segment === "craft")) {
+  for (const e of ctx.entries.filter((x) => x.segment === "craft"
+    && !isModelGuide(x.source))) {
     const t = ` ${slug(e.source)} `.replace(/-/g, " ");
     const named = Object.keys(CRAFT_WORDS).filter((s) =>
       CRAFT_WORDS[s].test(t));

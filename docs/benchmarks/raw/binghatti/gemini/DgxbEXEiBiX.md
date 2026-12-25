@@ -24,6 +24,7 @@ Usage: 1911 in, 532 out, 1011 thought tokens
   kandura, black abaya) and Western smart-casual attire, an older man in a
   suit reading, diners, and tourists posing; AI characters would need to hold
   a book, dining utensils, or smartphones.
+  (their answer; we never generate Emirati dress)
 - product_or_property_shots: Mixed-use luxury tower with ribbed podium, red-
   awning retail promenade, outdoor terraces, and a dark luxury sedan in the
   foreground.

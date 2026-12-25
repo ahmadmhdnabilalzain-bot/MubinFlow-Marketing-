@@ -22,7 +22,7 @@ requirements.
    for small print and 6 mm for large format unless the printer
    says otherwise [judgment].
 3. Safe margin: keep text and logos at least 5 mm inside trim [S17]
-   [S18]; much more on banners with hems [S15] [S16].
+   [S18] (6 mm on a business card); much more on banners with hems [S15] [S16].
 4. Colour: CMYK. UAE printers convert RGB and spot colours to CMYK
    themselves, so colours shift [S18]. Convert yourself with the
    printer's profile and check.
@@ -33,9 +33,9 @@ requirements.
    transparency; PDF/X-4 allows transparency and colour-managed
    data [S13]. Rule: supply the flavour the printer names [judgment].
    Decision rule: ask the printer first; when the printer is silent
-   by the deadline, send PDF/X-1a with the transparency flattened by
-   you, with the printer's profile and the values on this page, and
-   say so in the cover note. Send X-4 only when the printer asks.
+   by the deadline, send CMYK PDF/X-3 from our kit, fonts embedded,
+   printer's profile, and say so in the cover note. X-4 or X-1a only
+   when the printer asks.
    Failure sign: muddy or fuzzy small text, which points to
    RGB-to-CMYK conversion or transparency flattening done by the RIP.
 8. Proof: ask for a digital proof for any colour-critical brand job.
@@ -66,16 +66,16 @@ uae-media-buying `public-space-rules.md`.
 - Total ink limit: keep below the profile's total area coverage (300%
   is a common ceiling for coated stock [S8]); rich black as
   60/40/40/100 is a common working value [judgment].
-Ask the printer which profile before converting. If no answer comes,
-use the profile for the paper type (coated or uncoated) and note it.
+Ask which profile. No answer: PSO Coated v3 (FOGRA51) coated, PSO
+Uncoated v3 (FOGRA52); laminated: matching set; unknown: unconverted, 240%.
 
 ## Worked mini-example
 
 Sahaab A5 clinic flyer (fictional). Trim 148 x 210 mm; document 154 x
 216 mm (3 mm bleed). Safe zone 5 mm: live area 138 x 200 mm. Photo 300
 dpi at size = 1,748 x 2,480 px. Text black K100 for body, avoid 4-colour
-black for text under 12 pt. Exported PDF/X-1a, transparency flattened by
-us, fonts embedded, CMYK profile as per printer. Licence number and
+black for text under 12 pt. Exported CMYK PDF/X-3 from our kit, fonts
+embedded, CMYK profile as per printer. Licence number and
 regulator approval line inside the safe area, 8 pt minimum.
 
 ## Failure modes
@@ -103,8 +103,8 @@ is a problem, because the extra pages become a loose 2-page leaf
   left, page 1 is where an English reader expects the last page. A
   bilingual book with Arabic first is bound this way and the English
   section reads from the other end, or sits in its own order, stated
-  in the spec. Test on a blank dummy cut from the stock: fold it, then
-  turn the pages and read the folios aloud before any file is built.
+  in the spec. Check the page order and folios on a folded imposition
+  proof of the files before release.
 - Inner margin: add 5 to 8 mm to the inner side for a glued spine so
   text is not lost in the gutter [judgment]; sewn books need less. Add
   it on the spine edge of every page, which for Arabic is the right.
@@ -205,7 +205,7 @@ specify it [judgment].
 1. Choose the film from the maker's range, by maker, series and colour
    number (for example a named series and a number from its chart),
    not by Pantone or hex.
-2. Order a physical swatch of that film and put it beside the
+2. Have the client order a swatch of that film and compare it with the
    offset or screen master, in daylight and under shop light.
 3. If the colour must be printed on a wrap film instead (a van wrap),
    print the spot on that film and get a printed swatch from the wrap

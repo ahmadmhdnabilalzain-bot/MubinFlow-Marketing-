@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MarketingConceptCardsBody } from "../src";
+// @ts-expect-error a plain module of the tools, without types
+import { ARABIC_FIELDS, EXTRA } from "../../../tools/lib/card-text-rules.mjs";
 
 // The card step files how often each part was asked afresh
 // (tools/lib/card-held.mjs). The record must take it, or no card
@@ -16,5 +18,17 @@ describe("audit-finish: the concept cards record", () => {
       { ...body, asked: { "writer-1": 2 } });
     expect(got.success ? got.data.asked : got.error.message)
       .toEqual({ "writer-1": 2 });
+  });
+
+  it("takes every field a card writer files", () => {
+    const words = Object.fromEntries([...EXTRA, ...ARABIC_FIELDS]
+      .map((f: string) => [f, "Words"]));
+    const card = { id: "card-1", lens: "a", total: 90, scores: {},
+      filled: { id: "card-1", lens: "a", idea: "a", firstScreen: "a",
+        headline: "a", lead: "a", look: "a", motion: "a",
+        sectorPattern: "a", ...words, suits: "live-3d" } };
+    const got = MarketingConceptCardsBody.safeParse(
+      { ...body, kept: [card] });
+    expect(got.success ? "taken" : got.error.message).toBe("taken");
   });
 });

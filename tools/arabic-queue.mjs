@@ -68,7 +68,7 @@ function storeSection() {
 }
 
 const GATED = ['signup.checkout', 'signup.hosted', 'me.job',
-  'signup.terms', 'me.help', 'me.assisted'];
+  'signup.terms', 'me.help'];
 const LISTED = ['me.jobProgress', 'me.figures.posts',
   'me.questions.groups', 'me.money.line', 'me.waiting.otherTitle',
   'titles', 'me.plan.yours', 'me.plan.perPackage', 'me.chat.agent',

@@ -1,10 +1,10 @@
 // Owner rule 4wk: this period beside the previous one, the pacing
-// watch and the report's causes. Fixture figures are invented.
+// watch and the moving dates. Fixture figures are invented.
 import { describe, expect, it } from "vitest";
 import {
   COMPARE_MIN_DAYS, marketingChangeTone, marketingChangeWords,
   marketingComparePeriods, marketingCorrectivePlan, marketingPeriodPacing,
-  marketingPeriodReport, marketingSeasonsOver, marketingWeeklyPacingText,
+  marketingSeasonsOver, marketingWeeklyPacingText,
   PACING_MARGIN,
 } from "../../src/marketing";
 
@@ -104,22 +104,22 @@ describe("the report names seasons only when they apply", () => {
     expect(r.map((s) => s.id)).toEqual(expect.arrayContaining(["ramadan",
       "eid"]));
   });
-  const fell = marketingComparePeriods([...days("2026-09-01", 30, 100),
-    ...days("2026-10-01", 30, 80)], "reach", "2026-10-30", 30);
-  it("never invents a cause", () => {
-    const [l] = marketingPeriodReport([{ platform: "instagram",
-      compare: fell }]);
-    expect(l!.cause).toBe("Cause: not known from our records; we do not "
-      + "guess.");
+  it("marks Ramadan and Eid as estimates until announced", () => {
+    const r = marketingSeasonsOver("2027-02-01", "2027-03-14");
+    const by = (id: string) => r.find((s) => s.id === id)!;
+    expect(by("ramadan").estimate).toBe(true);
+    expect(by("eid").estimate).toBe(true);
+    expect(marketingSeasonsOver("2026-07-01", "2026-07-30")[0]!.estimate)
+      .toBe(false);
   });
-  it("uses a known fact and an applying season, nothing else", () => {
-    const sum = marketingComparePeriods([...days("2026-06-01", 30, 100),
-      ...days("2026-07-01", 30, 80)], "reach", "2026-07-30", 30);
-    const [l] = marketingPeriodReport([{ platform: "instagram",
-      compare: sum }], [{ figure: "reach",
-      words: "the best post of last period was not repeated" }]);
-    expect(l!.cause).toContain("the best post of last period");
-    expect(l!.cause).toContain("the summer months");
-    expect(l!.direction).toBe("fell");
+  it("drops the mark once the UAE announcement is recorded", () => {
+    const said = (event: "ramadan-start" | "eid-al-fitr", date: string) => ({
+      country: "ae" as const, event, hijriYear: 1448, date,
+      source: "invented announcement", announcedOn: "2027-02-07" });
+    const r = marketingSeasonsOver("2027-02-01", "2027-03-14", [
+      said("ramadan-start", "2027-02-08"),
+      { ...said("eid-al-fitr", "2027-03-09"), announcedOn: "2027-03-08" }]);
+    expect(r.filter((s) => s.id === "ramadan" || s.id === "eid")
+      .map((s) => s.estimate)).toEqual([false, false]);
   });
 });

@@ -57,7 +57,8 @@ person to hand to.
 
 ## Failure modes
 
-- Replying in standard Arabic to a short Gulf message: it reads cold.
+- Replying in stiff, legal-sounding Arabic to a short message: it
+  reads cold. Warm Modern Standard unless the client asked for Gulf.
 - Answering a complaint in Arabic because the template was approved.
 - Reading sarcasm literally.
 

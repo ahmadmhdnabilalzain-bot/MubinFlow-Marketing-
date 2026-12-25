@@ -115,6 +115,10 @@ background:var(--mf-ar-bg,#10141c);color:var(--mf-ar-fg,#f3f1ec);
 font:600 14px/1.2 system-ui,sans-serif;text-decoration:none}
 .mf-ar__btn[hidden]{display:none}
 .mf-ar__btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.mf-ar__note{margin:8px 0 0;font:500 13px/1.3 system-ui,sans-serif}`;
+.mf-ar__note{margin:8px 0 0;font:500 13px/1.3 system-ui,sans-serif}
+.mf-ar model-viewer~.mf-ar__note{position:absolute;z-index:1;margin:0;
+inset-block-start:8px;inset-inline-start:12px;padding:4px 8px;
+background:var(--mf-ar-bg,#10141c);color:var(--mf-ar-fg,#f3f1ec)}
+.mf-ar__note:empty{display:none}`;
 
 export { claimsAr };

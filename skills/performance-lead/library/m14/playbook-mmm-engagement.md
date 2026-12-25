@@ -30,7 +30,7 @@ document the client's finance lead can read.
 5. Out-of-sample check on the last 8 to 12 weeks; record the error.
 6. Scenarios: current plan, shift of 10 per cent, shift of 20 per cent,
    with a range for each.
-7. Write the readout; a second person reruns the numbers.
+7. Write the readout; a second agent checks the numbers.
 
 ## Hand-in: `mmm-readout`
 
@@ -50,7 +50,7 @@ cannot say. No single ROI per channel without its range.
 - [ ] Out-of-sample error is shown.
 - [ ] Every channel with no test has a wide range and a planned test.
 - [ ] Recommendations stay inside the spend range seen in the data.
-- [ ] A second person reran it; the client's finance lead has read
+- [ ] A second agent checked it; the client's finance lead has read
       the data section.
 - [ ] No compliance or accuracy claim beyond the checks shown.
 

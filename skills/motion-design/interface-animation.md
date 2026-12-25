@@ -1,5 +1,9 @@
 # Interface and app walkthrough animation
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when animating a walkthrough of an app, a site or a dashboard:
 the cursor, taps, typing, scrolling, zooms and the moves between
 screens. Device frames and screen replacement are in
@@ -28,7 +32,7 @@ production `software-demos.md`).
    keys, tokens, passwords, session addresses, card and account
    numbers, national identity numbers, phone numbers, email addresses,
    addresses and real faces in avatars. Remove it at the source:
-   rebuild the screen or recapture with demo data. A blur or box laid
+   recapture with demo data (in a film, never rebuild). A blur or box laid
    over a secret in a render is only acceptable when the flattened
    file contains no readable pixels there, which the agent verifies on
    sampled frames; a blind model viewer checks every frame of a capture that
@@ -49,6 +53,8 @@ production `software-demos.md`).
 - **Capture** is true to the product but carries every pixel of the
   live session; use only demo accounts. Zoom is limited by the
   capture's resolution: capture at the density of the device.
+- In a film, app screens are the client's own recording or capture (5bd),
+  never rebuilt; the rebuild below is for interfaces that are not a film.
 - **Rebuild in code** (vector screens, real fonts) stays sharp at any
   zoom, changes by prop (names, figures, language), and is the
   default for any zoom over 1.5 times. It carries the burden of staying
@@ -118,7 +124,8 @@ out in 6. Never on top of the element being demonstrated.
 
 ## Checks
 
-From sampled frames (one at every state, plus first and last), and
+From code measures and the watching note (one at every state, plus first and
+last), and
 the spec:
 
 1. Every label equals the parity list.
@@ -133,8 +140,8 @@ the spec:
 
 Tharwa Advisory portal, 16:9, 30 fps, rebuilt. Demo company "Sample
 Trading LLC", invoice "INV-1001", amount "AED 12,400.00". Cursor from
-(1480, 820) to the Submit button at (760, 540): distance 640 px, so 12
-+ 21 = 33 frames, arc offset 10 per cent. Hover 6, press 6, ripple
+(1480, 820) to the Submit button at (760, 540): distance 772 px, so 12
++ 26 = 38, capped at 36 frames, arc offset 10 per cent. Hover 6, press 6, ripple
 12. Then a push to the confirmation screen, 12 frames, hold 54.
 
 ## Failure modes

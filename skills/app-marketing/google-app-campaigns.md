@@ -62,7 +62,7 @@ adjustment instead of cycling bids. [S25]
    another for in-app actions; Arabic apart from English, since cost
    and creative differ.
    [judgment]
-3. **Languages.** Supply Arabic and English text and Arabic video;
+3. **Languages.** Supply text and video in each language the client chose (5bf);
    Google mixes assets, so every combination must read well. [S24]
 4. **Creative refresh.** Replace the weakest asset by report rating
    each month; leave top assets alone during learning. [S25][judgment]
@@ -92,8 +92,8 @@ date read before acting.
 1. **Bid target from payback, not from a guess.** Set the target cost
    per action at no more than the margin per customer divided by the
    share who convert later; start 20 percent above the target and
-   step down only after 100 conversions [judgment, from the learning
-   rule in S25].
+   step down, at most 15 percent once per learning period, only after
+   100 conversions [judgment, from the learning rule in S25].
 2. **Asset rotation by role.** Keep a stable set of three headlines
    that carry the offer, and rotate only two slots each month, so a
    bad month is traceable to the slot changed [judgment].

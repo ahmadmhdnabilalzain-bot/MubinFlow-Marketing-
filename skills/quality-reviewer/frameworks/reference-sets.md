@@ -53,8 +53,8 @@ It also gives the owner a reason: "level with these" can be checked.
 
 - The set holds records, not copies. The judge is shown the piece
   live, from its public address or the licence holder's library, in
-  a capture made for that session (`node --import tsx tools/capture.mjs
-  <url>`), and the capture is deleted when the session ends.
+  a `web_capture` made for that session, and the capture is deleted
+  when the session ends.
 - Store no image, no text, no code, no thumbnail of a reference, in
   the repository or the client's files. Where a licence allows
   storage, the record says so in writing, with the clause.

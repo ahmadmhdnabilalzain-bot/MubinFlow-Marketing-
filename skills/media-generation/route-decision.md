@@ -20,8 +20,8 @@ a reason of the job.
 - `must_show`: what the piece must show (a product, food, a place, a
   person, software, a service, an offer, an announcement, a figure).
 - `exists`: the client's product photographs (count, sharpness,
-  light), client footage, a brand book (name its page or file),
-  licensed stock the host holds. Measured by the analysis, not guessed.
+  light), client footage, a brand book (name its page or file).
+  Measured by the analysis, not guessed. No stock.
 - `route`: one of the five below.
 - `why`: one line, a reason of the job.
 - `ceiling_note`: what this route cannot reach.
@@ -46,18 +46,17 @@ and dress any route; which tool fits is chosen from
    Good at: shots no one filmed, in the product's likeness. Poor at:
    a printed pack or label, text, exact repeats. It is the riskiest
    route for a printed pack, so it comes after 1 and 2 there.
-4. **Filmed stock.** Good at: context with no client product (a
-   street, a sky, a kitchen, a crowd, hands at a task). Poor at:
-   the client's own pack or label. Licensed stock the host holds,
-   with the rules below; a generated plate where none suits.
+4. **Generated context shots.** Good at: context with no client product
+   (a street, a sky, a kitchen, a crowd, hands at a task). Poor at: the
+   client's own pack or label. No stock footage or photograph is used.
 5. **Code.** The studio, Canvas, SVG, Three.js, WebGL and GLSL,
-   HyperFrames, Blender, from the client's files. Good at: exact
-   things (words, prices, figures, logos), software, offers,
-   lit and shaded three-dimensional scenes, physics simulation (things
-   that fall, pour, collide, settle), repeats in many sizes. Poor at:
-   natural human motion, faces, animals, anything with no simulation
-   or rig built for it. At the level of the references when the craft
-   list above is met, and expected to be.
+   HyperFrames, Blender. Code draws lettering only (3D and moving type
+   too), bars and lines of real figures, small menu icons and plain
+   colour fields; it sets, lights and moves supplied or generated
+   pictures and 3D models, simulations on those models included, and
+   makes repeats in many sizes. No object or other picture is drawn by
+   code. Poor at: natural human motion, faces and animals. At the level
+   of the references when the craft list above is met.
 
 Rules that apply to the table:
 
@@ -70,11 +69,11 @@ Rules that apply to the table:
 - Routes 2 and 3 never start from a description of the product: they
   start from a picture the client supplied.
 
-## Filmed stock: the rules
+## Clips the client supplies: the rules
 
-A licence is read and recorded for every clip before it is used. The
-host holds the stock; the agent never fetches or buys it. Record on
-the sheet, per clip, in the licence's own words where possible:
+No stock clip is used. A clip the client supplies has its licence read
+and recorded before it is used. Record on the sheet, per clip, in the
+licence's own words where possible:
 
 1. Commercial use is allowed for this client's piece and the
    destinations (paid and organic, platforms, territories, period).
@@ -82,34 +81,33 @@ the sheet, per clip, in the licence's own words where possible:
    places in it endorse the client.
 3. People and property releases exist for anyone or anything
    identifiable; without them the clip is not used.
-4. No resale or redistribution of the clip as a file; the finished
-   film is allowed, the raw clip is not passed on.
+4. No resale or redistribution of the clip as a file.
 5. Attribution, restrictions (sensitive uses, regulated sectors) and
    expiry, where the licence states them.
 6. The source, the clip id and the date, so the record can be
    traced.
-Licence wording is the provider's own; if the host gives none, the
-clip is not used. Consent for likeness rules are the video-production
-pack's. Guidance for marketers, not legal advice; check the primary source and
-note the date read before acting.
+If the client gives no licence wording or consent, the clip is not used.
+Consent for likeness rules are the video-production pack's. Guidance for
+marketers, not legal advice; check the primary source and note the date
+read before acting.
 
 Rules for use:
 
-- A stock shot never stands in for the client's own product where the
+- A supplied clip never stands in for the client's own product where the
   pack or label must be seen: that needs the client's photograph
-  (product-fidelity.md). Stock shows context, not the product.
-- Matching stock and generated or client shots in light and colour:
+  (product-fidelity.md).
+- Matching supplied footage and generated shots in light and colour:
   [judgment]
-  - choose stock with the same light direction and quality as the
-    other shots (side window light with side window light);
+  - write the generated shot with the same light direction and quality
+    as the supplied one (side window light with side window light);
   - match colour temperature first (warm against cool), then
     contrast, then grain;
   - set one grade across all shots in editing, not per clip, and
     leave the product's colour to the client photograph;
   - match depth of field and lens look (a macro beside a wide);
   - the analysis measures colour and exposure per shot; whether they
-    feel like one film is for the viewer if sure, otherwise a
-    person.
+    feel like one film is for the viewer if sure, otherwise the
+    reader panel.
 
 ## No usable picture of the client's product: the piece is not made
 
@@ -157,7 +155,7 @@ pictures of the product. Here is exactly what to take on a phone."
 - Choosing a route to avoid asking the client for pictures.
 - Delivering a render that lacks the craft list, whatever its route.
 - Generating a product from a description "to start".
-- Treating stock as a route for the client's own product.
+- Using any stock clip or stock photograph.
 
 ## Choosing
 
@@ -167,9 +165,10 @@ Read the brief's first line, then the route:
   (routes 1 and 2); generation is last.
 - "A scene nobody filmed, product in its likeness": route 3, only with
   client pictures as references, and never for a printed pack.
-- "A street, sky or kitchen with no client product": filmed stock (route
-  4) with a licence read.
-- "Words, prices, a figure, a logo, software, a simulation": code (route 5).
+- "A street, sky or kitchen with no client product": a generated shot
+  (route 4).
+- "Words, prices, a figure": code (route 5); a logo and an app screen
+  come from their own files.
 - Two routes fit: take the one with the lowest risk to the product's truth,
   then the lowest cost.
 - Doubt about the client's pictures: stop and ask for them; the piece is

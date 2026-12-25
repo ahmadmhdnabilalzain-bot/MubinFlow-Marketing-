@@ -160,8 +160,8 @@ test("media: pre-make runs before any render, final renders the plan",
       premakeConfig: openGate() });
     const a = await generate(media, { config: config(false),
       model: fakeModel(), render: fakeRender(renders) });
-    assert.deepEqual(renders.map((r) => r.stage), ["draft", "final"]);
-    assert.equal(renders[1].plan, "draft v2");
+    assert.deepEqual(renders.map((r) => r.stage), ["final"]);
+    assert.equal(renders[0].plan, "draft v2");
     assert.equal(a.content, "render of draft v2");
     const paused = job({ kind: "picture", madeBy: "gateway",
       premakeConfig: { ...media.premakeConfig,

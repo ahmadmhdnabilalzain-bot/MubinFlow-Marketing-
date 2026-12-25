@@ -37,6 +37,7 @@ people or a schedule need it.
 ## Own run on 2026-12-14
 DuckDB 2.0.1 ran SQL over invented in-memory tables, including a nested
 list unnest and a join; results matched hand counts. Reading a CSV file
-from disk: not run here. Documentation page: not read (see S9615).
+from disk: not run here. DuckDB's import page says CSV, Parquet and
+JSON files load by file name (read 2026-12-24) [S9615].
 
 Sources: [S9615].

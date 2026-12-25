@@ -1,8 +1,8 @@
 # Cost per approved piece, and WhatsApp message cost
 
 **Trigger:** monthly close; a new package is priced; a client asks
-what output costs; a WhatsApp programme starts or changes.
-**Inputs:** run logs, time entries, tool inventory, freelancer
+what output costs or what its own WhatsApp sends cost.
+**Inputs:** run logs, time entries, tool inventory, supplier
 invoices, the message volumes from the platform.
 **Output:** two lines in the cost section of the `ops-review`
 (see [cost control](cost-control.md)).
@@ -10,26 +10,29 @@ invoices, the message volumes from the platform.
 ## Cost per approved piece
 
 `cost per approved piece = (model spend + allocated tools +
-freelancer fees + staff review hours x rate) / pieces approved by a
-person in the month`.
+staff review hours x rate) / pieces approved by the
+client in the month`.
 
-1. List pieces by type (post, ad set, email, report). Count only
+1. List pieces by type (post, ad set, report). Count only
    pieces the client released; rejected or abandoned runs are cost, not
    output. Done when counts match the approvals log.
 2. Sum all cost for the same scope, including the review time of the
-   person who approved. Done when each cost line is in AED and the
+   person who reviewed. Done when each cost line is in AED and the
    dollar rate is stated.
 3. Divide. Report per type, with n. Under 10 pieces a month, report
    the range, not the mean [judgment].
-4. Compare with the three-month trend and with the same type done by
-   a freelancer. Done when the gap has a driver named.
+4. Compare with the three-month trend for the same type. Done when the gap has
+   a driver named.
 
 Decision points: a cost per piece falling while rework rises is not a
 saving; check first-pass yield (see
-[flow metrics](../frameworks/flow-metrics.md)). The managing director
-uses this figure for pricing; hand it over, do not price.
+[flow metrics](../frameworks/flow-metrics.md)). The figure may be read
+when the owner sets prices (4qq); hand it over, do not price.
 
 ## WhatsApp message cost
+
+Advice only: not a service we sell. We run no WhatsApp campaigns; use this
+only to tell a client what its own sends cost.
 
 Verified: 2026-12-14
 

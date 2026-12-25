@@ -1,7 +1,7 @@
 # Motion, scroll and transitions: the W2 index
 
-Use when a site needs motion beyond a fade: a scroll story, smooth
-scroll, a page transition, animated type (English or Arabic), Rive or
+Use when a site needs motion beyond a fade: a scroll story, a page
+transition, animated type (English or Arabic), Rive or
 Lottie, a custom cursor, or when a duration or an ease must be set.
 This is the entry to the unit; read the file for the job, not all of
 them.
@@ -13,6 +13,9 @@ console checked, frame rate timed with `requestAnimationFrame`, motion
 allowed and reduced). Each file says what was measured.
 
 ## By job
+
+We build with no GSAP (4dx): the two GSAP files are for studying a
+reference that uses it. Build with the open twins.
 
 - A reveal, a pin, a Flip, a licence question about GSAP:
   [GSAP core](library/w2/gsap-core.md).
@@ -62,15 +65,3 @@ allowed and reduced). Each file says what was measured.
   design](frameworks/motion-design.md),
 [scene fallbacks and RTL](frameworks/scene-fallbacks-and-rtl.md),
 [scroll and frame budgets](frameworks/scroll-and-frame-budgets.md).
-
-## Corrections to earlier files (not made here)
-
-- The [open motion stack](frameworks/open-motion-stack.md) keeps native
-  scroll only; no smooth-scroll library is used.
-- The same file lists the support of CSS scroll-driven animations as
-  Chrome 115, Firefox 159 and Safari 26. MDN now marks
-  `animation-timeline` Baseline 2026, newly available.
-- [GSAP to open map](frameworks/gsap-to-open-map.md) says the GSAP
-  licence lets the licensor end it at its discretion: it can, if the
-  terms are broken, and the licence also lets a user keep earlier
-  versions; see [GSAP core](library/w2/gsap-core.md).

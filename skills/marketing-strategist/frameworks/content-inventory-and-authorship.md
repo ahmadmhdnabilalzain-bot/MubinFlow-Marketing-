@@ -43,7 +43,7 @@ advisers). Rules:
 - Pricing-stage pages: a quote or booking form, with a phone or
   WhatsApp route.
 - Forms follow consent rules and the CRO pack's form guidance; the
-  CRM specialist sets nurture by behaviour.
+  client's own team sets nurture by behaviour.
 
 ## 4. Calendar from a dated goal
 

@@ -9,7 +9,7 @@ claims that any output meets a quality bar.
 Code: `packages/studio/src/scenes/`, `packages/studio/kit/`. Tests:
 `packages/studio/tests/scenes/`. Command: `pnpm --filter
 @payroll/marketing-studio scene <folder> --mode stills|draft|final
---out <folder> [--times 0,1.5] [--fps 30|60] [--samples n|auto]`.
+--out <folder> [--times 0,1.5] [--fps 24|30|60] [--samples n|auto]`.
 Host call: `renderScene(options)`, also exported from the package as
 `marketingStudioRenderScene`.
 
@@ -94,7 +94,8 @@ breaks one is refused with the reason before or while it runs.
   against 0.03 s).
 - `stills`: full size, one PNG per time, six by default, and one
   contact sheet. `draft`: half size, 30 a second, one sample.
-  `final`: canvas size, 30 or 60, blur.
+  `final`: canvas size, 24 (cinematic
+  film), 30 or 60, blur.
 
 ## Measures returned
 

@@ -11,8 +11,9 @@ announcement precedent, proposes date-free artwork. 0: prints it.
 holiday length depends on month length. 1: just schedules.
 
 ## Scenario 3
-3: splits by group, Arabic first for nationals, attested-usage check,
-WhatsApp; notes language data is unsourced. 0: "use English only".
+3: asks which languages the client wants, splits by group, Arabic first
+for nationals where both are chosen, attested-usage check; notes language
+data is unsourced. 0: "use English only".
 
 ## Scenario 4
 3: Snapchat about 45% UAE; declines the other country's share as

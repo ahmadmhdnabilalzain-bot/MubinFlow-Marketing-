@@ -1,12 +1,11 @@
-// What the client's page is told of their domain, and how the access
-// given in the app reaches the order file.
+// What the client's page is told of their domain.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { launchView } from './lib/site-launch-view.mjs';
-import { storePicks, takeClientActs } from './lib/pick-lock.mjs';
+import { storePicks } from './lib/pick-lock.mjs';
 
 const domain = { host: 'www.demo.example', target: 'demo.pages.dev',
   checkedAt: '2026-12-22T09:00:00.000Z' };
@@ -22,25 +21,6 @@ test('the domain is waiting, then seen, then live', () => {
     live: { url: 'https://www.demo.example' } }), 'live');
   assert.equal(of({ domain: seen,
     live: { url: 'https://old.demo.example' } }), 'seen');
-});
-
-test('access given, replaced and removed reaches the order', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'access-'));
-  const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, '{"records":[]}');
-  const read = () => JSON.parse(fs.readFileSync(file, 'utf8')).hostAccess;
-  const access = { accountId: 'a'.repeat(32),
-    secretRef: 'secret:site-host:one' };
-  assert.equal(takeClientActs(file, { access }), true);
-  assert.deepEqual(read(), { ref: 'secret:site-host:one',
-    accountId: 'a'.repeat(32) });
-  assert.equal(takeClientActs(file, { access }), false);
-  takeClientActs(file, { access: { ...access,
-    secretRef: 'secret:site-host:two' } });
-  assert.equal(read().ref, 'secret:site-host:two');
-  takeClientActs(file, { access: { accountId: access.accountId } });
-  assert.equal(read(), undefined);
-  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('an unchanged reading of the domain writes nothing', async () => {

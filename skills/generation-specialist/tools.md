@@ -8,7 +8,8 @@ file records what sits behind them so a plan fits it.
 
 ## fal: the picture route
 
-Pictures are made by Nano Banana 3 through fal (`LEDGER.md` 4ud, 4pc, 4qi).
+Pictures are made through fal by Nano Banana 3, Flux 3.1 or Muse Image 2,
+chosen by the kind of picture (`LEDGER.md` 4zm, 4qi).
 The code sends every request through the usage gateway, which checks it,
 prices it and caps it; no key is ever in a plan or a note [S31].
 
@@ -28,13 +29,13 @@ prices it and caps it; no key is ever in a plan or a note [S31].
 
 ## The film route
 
-Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa), held for now
-(4so). The same gateway, the same estimate rule, the same attempt cap
+Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa).
+The same gateway, the same estimate rule, the same attempt cap
 [S31]. Neither draws legible text or Arabic.
 
 ## The host's analysis
 
-The product gives the reviewer sampled frames, shot boundaries, technical
+The product gives the reviewer shot boundaries, technical
 data, a timed transcript of speech and measured loudness, and a Gemini
 Flash note on the finished file (`LEDGER.md` 4or). Your accept rows ask
 only for what these can show. You never state that you watched or heard a
@@ -43,8 +44,8 @@ result: write "not checked" for what cannot be seen or heard.
 ## ElevenLabs: voice, sound effects, music
 
 Voice, sound effects and music stay with ElevenLabs (`LEDGER.md` 4be); the
-craft is in [media-generation](../media-generation/SKILL.md) and the Sound
-Designer's pack. For speech to camera the voice is made first (Route A).
+craft is in [media-generation](../media-generation/SKILL.md) and the
+sound-design pack. For speech to camera the voice is made first (Route A).
 
 ## What no tool here does
 
@@ -57,8 +58,9 @@ Designer's pack. For speech to camera the voice is made first (Route A).
 
 Pick the tool by the asset and the job:
 
-- A picture: Nano Banana 3 through fal; a film: Muse Video 2.0 or Happy
-  Wan; the model comes from [choose the model](playbooks/choose-the-model.md).
+- A picture: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal; a film: Muse
+  Video 2.0 or Happy Wan; the model comes from [choose the
+  model](playbooks/choose-the-model.md).
 - A voice, a sound effect or a music bed: ElevenLabs, tested on the exact
   line first.
 - A check of a result (frames, boundaries, transcript, loudness): the
@@ -66,8 +68,9 @@ Pick the tool by the asset and the job:
 - A finish (cut-out, relight, colour): the named role's pack; not a
   generation.
 - Animated vector for a page: Lottie (`library/d35/vector-animation-
-  lottie.md`); exact text variants by code
-  (`library/d35/code-rendered-video-remotion.md`).
+  lottie.md`); exact text variants by code, in HyperFrames
+  (the film editor's `frameworks/code-rendered-video.md`); Remotion
+  is not used.
 
 ## Decision rule
 

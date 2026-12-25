@@ -11,6 +11,9 @@
 
 ## Assets
 
+The film's prepared list, story to test take, is filed before any film
+request (`LEDGER.md` 5at) and is not shown here.
+
 ### Asset dl-plate-1
 - id: dl-plate-1
 - purpose: A1, an empty villa doorway at 4 pm, the plate for the real
@@ -40,9 +43,10 @@
 ### Asset dl-est
 - id: dl-est
 - purpose: A2, the street at 4 pm, the heat visible
-- kind: film-from-words
-- model: Happy Wan, text to video
-- why: no still of the client holds this street; no person, one slow
+- kind: film-from-still
+- model: Happy Wan, from a first picture made and checked first
+- why: no picture of the client holds this street, so one is made first; no
+  person, one slow
   move, so the risk is low [judgment]
 - promptData:
   - shot: locked camera, a wide shot of a quiet villa street
@@ -65,7 +69,7 @@
 ## Risks
 - dl-est, a car number plate appears: trigger, a plate row refused;
   fall-back, a closer shot of the shimmer on the road, no vehicles.
-- The composite of Ahmed: trigger, the compositor finds the plate's light
+- The composite of Ahmed: trigger, the film editor finds the plate's light
   does not match his photograph; fall-back, regenerate the plate once with
   his photograph's light direction written in.
 

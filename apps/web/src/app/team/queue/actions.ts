@@ -3,7 +3,8 @@
 // answer goes back to the page as a code.
 import { redirect } from "next/navigation";
 import { requireTeam } from "../../../server/team/access";
-import { teamMove, type Move } from "../../../server/team/queue";
+import { teamMove, teamRetryLaunch, type Move }
+  from "../../../server/team/queue";
 
 const MOVES: readonly string[] = ["take", "give-back", "done"];
 
@@ -12,9 +13,19 @@ export async function move(f: FormData) {
   const id = String(f.get("id") ?? "");
   const what = String(f.get("move") ?? "");
   const r = MOVES.includes(what) ? await teamMove(seat, id,
-    what as Move, String(f.get("note") ?? ""))
+    what as Move, String(f.get("note") ?? ""), undefined,
+    String(f.get("at") ?? ""))
     : { ok: false as const, code: "failed" };
   const to = f.get("from") === "item"
     ? `/team/queue/item?id=${encodeURIComponent(id)}&` : "/team/queue?";
   redirect(r.ok ? `${to}r=ok` : `${to}e=${r.code}`);
+}
+
+export async function retryLaunch(f: FormData) {
+  const seat = await requireTeam();
+  const id = String(f.get("id") ?? "");
+  const done = await teamRetryLaunch(seat, String(f.get("client") ?? ""),
+    String(f.get("order") ?? ""));
+  redirect(`/team/queue/item?id=${encodeURIComponent(id)}&${
+    done ? "r=ok" : "e=failed"}`);
 }

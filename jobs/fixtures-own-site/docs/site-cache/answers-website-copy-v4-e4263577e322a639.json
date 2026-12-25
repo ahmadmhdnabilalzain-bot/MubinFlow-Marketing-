@@ -1,0 +1,40 @@
+{
+  "answers": [
+    {
+      "point": "ar3-rights-heading",
+      "done": "legalChanges now holds a Privacy (Arabic) row changing «حقوقك» to «حقوقكم», filed once under s3-1 for the client's approval, while the page text still reads «حقوقك» as filed."
+    },
+    {
+      "point": "s3-1",
+      "done": "legalChanges now ends with one row: page privacy, Arabic, from «حقوقك» to «حقوقكم», names 'plural address', why 'language'."
+    },
+    {
+      "point": "s3-2",
+      "done": "home.about EN keeps its first sentence and replaces the rest with the requested sentence on what MubinFlow - Insurance Brokers runs and MubinFlow - Marketing covers, in Arabic and English."
+    },
+    {
+      "point": "s3-3",
+      "done": "home.about AR keeps its first sentence and replaces the rest with the requested Arabic sentence on both products, and the records list a passed Arabic gate for the edited text."
+    },
+    {
+      "point": "s3-4",
+      "done": "Not changed: all four proposed titles write 'MubinFlow' on its own, which our rule refuses outside the client's own footer line, so the current Privacy and Terms titles stay."
+    },
+    {
+      "point": "s3-5",
+      "done": "claimsList evidence now names ib-brochure, the two Marketing screens, or in words the client's signed answers and source-file line, because our rule refuses amendment numbers in this document."
+    },
+    {
+      "point": "s3-6",
+      "done": "Contact now says 'button on this page or on the Marketing page' in English and «في هذه الصفحة أو في صفحة التسويق» in Arabic, with the gloss and c22 updated to match."
+    },
+    {
+      "point": "s3-7",
+      "done": "Home body AR now reads «تقويم المحتوى والتصورات الإبداعية والموافقات», the send button reads 'Send your request' / «أرسلوا طلبكم», and the gloss and Arabic gate records cover the edits."
+    },
+    {
+      "point": "s3-8",
+      "done": "Not changed: only the client can answer, so openItems holds the question on phone, address or hours and whether they offer the wage protection, end-of-service pay and e-invoicing their Terms name."
+    }
+  ]
+}

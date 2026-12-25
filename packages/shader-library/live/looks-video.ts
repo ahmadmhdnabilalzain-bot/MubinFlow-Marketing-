@@ -12,7 +12,7 @@ import { openLooks } from "./looks-bundle";
 import looks from "../src/looks/looks.json" with { type: "json" };
 import type { MarketingLookRow } from "../src/looks/types";
 
-export const SIZES = [480, 720, 1080, 1440, 2160];
+export const SIZES = [720, 1080];
 export const FPS = [12, 15, 24, 30, 60];
 export const SECONDS = [5, 10, 15];
 

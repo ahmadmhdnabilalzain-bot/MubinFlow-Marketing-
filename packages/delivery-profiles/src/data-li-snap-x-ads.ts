@@ -24,7 +24,7 @@ const LVID = (id: string, w: number, h: number, min: [number, number],
   formats: ["mp4"], container: ["mp4"], videoCodec: ["h264", "vp8"],
   pixels: { min: { w: min[0], h: min[1] }, max: { w: max[0], h: max[1] },
     deliver: { w, h } }, ratio: ratio(w, h, w, h, label),
-  frameRate: { max: 29.97, deliver: 25 },
+  frameRate: { max: 29.97, deliver: 29.97 },
   lengthSeconds: { min: 3, max: 1800 },
   fileBytes: { min: 75_000, max: 500_000_000 },
   audio: { codec: ["aac"], bitRateKbps: { deliver: 128 },
@@ -37,8 +37,8 @@ const LVID = (id: string, w: number, h: number, min: [number, number],
     "pixels.max", "pixels.deliver", "ratio", "frameRate.max",
     "lengthSeconds", "fileBytes", "audio.codec"),
     container: pub("li-ad-vid"),
-    "frameRate.deliver": own("25 keeps under the published ceiling "
-      + "of 30; a file at 30 would break it"),
+    "frameRate.deliver": own("29.97 is the highest under the published "
+      + "ceiling of 30; a cinematic film keeps 24"),
     "audio.bitRateKbps": NO_AUDIO, "audio.sampleRateHz": NO_AUDIO,
     loudness: LOUD_FACT } });
 

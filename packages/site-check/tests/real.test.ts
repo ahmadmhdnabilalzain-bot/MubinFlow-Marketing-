@@ -7,6 +7,7 @@ import { findChromium } from "@payroll/marketing-site-look";
 import { runSiteCheck } from "../src";
 
 const GOOD = `<!doctype html><html lang="en"><head><title>Cafe</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0;font:16px Arial;color:#222}
 h1{font:700 48px Georgia;margin:0;padding:40px}
 p{padding:0 40px}a{color:#036}a:hover,a:focus{text-decoration:underline;
@@ -34,7 +35,7 @@ const d = findChromium() !== null ? describe : describe.skip;
 
 d("runSiteCheck in a real browser", () => {
   const go = (path: string) => runSiteCheck({ url: base + path,
-    lang: "en", widths: [375, 1440], allowLocal: true, seconds: 120 });
+    lang: "en", widths: [390, 1440], allowLocal: true, seconds: 120 });
 
   it("passes a plain page, with a picture at each width", async () => {
     const r = await go("/");
@@ -46,7 +47,7 @@ d("runSiteCheck in a real browser", () => {
     expect(by.overflow).toMatchObject({ status: "PASS", never: ["L8"] });
     expect(by.placeholders).toMatchObject({ status: "PASS" });
     expect(by["type ratio"]!.status).toBe("INFO");
-    expect(r.pictures.map((p) => p.width)).toEqual([375, 1440]);
+    expect(r.pictures.map((p) => p.width)).toEqual([390, 1440]);
     expect(r.pictures[0]!.bytes.length).toBeGreaterThan(100);
     expect(r.frames.length).toBeGreaterThan(0);
   }, 150000);
@@ -63,6 +64,6 @@ d("runSiteCheck in a real browser", () => {
   it("will not open a local address unless it was told it may",
     async () => {
       await expect(runSiteCheck({ url: base + "/", lang: "en",
-        widths: [375], seconds: 60 })).rejects.toThrow();
+        widths: [390], seconds: 60 })).rejects.toThrow();
     }, 90000);
 });

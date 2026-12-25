@@ -40,8 +40,8 @@ check three things:
    index; not needed for a symbol if the budget carries the learning.
 2. Convention risk: a symbol only works inside a code the audience
    shares. Colour, animals, hand gestures and numbers carry different
-   codes for different readers; test with the real reader, not the
-   room [judgment].
+   codes for different readers; test with automated readers prompted
+   as that audience, not the room [judgment].
 3. Ownability: could a rival draw the same sign? An icon of the
    product fails this by definition; an index or a symbol of the
    idea passes more often.
@@ -76,8 +76,8 @@ check three things:
 Reading the sign from the designer's culture. A hand, a bird, a colour
 or a star can mean welcome to one reader and an insult or a claim to
 another. Another trap: "everyone will get it" for a symbol the design
-team got from a brief. Ask three people outside the team to say what
-it means before it goes in a route; use the machine stranger test in
+team got from a brief. Ask three cold automated readers what it
+means before it goes in a route; use the machine stranger test in
 [pre-hand-off](../../checklists/pre-handoff.md) only as a first screen.
 
 ## Choosing

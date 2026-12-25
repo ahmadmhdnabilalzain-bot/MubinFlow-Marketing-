@@ -1,6 +1,9 @@
 // A gradient and noise background drawn by one fragment shader. The CSS
 // gradient is set first, so the same colours show if WebGL is missing,
 // motion is reduced or the page is still loading.
+import {
+  nextFrame, stopFrame,
+} from "../../../tools/lib/governor.mjs";
 import { pixelRatioCap, type Env } from "./capabilities";
 import { pauseButton } from "../../site-shaders/src/pause-button";
 import { hexToRgb } from "../../brand-kit/src/colour";
@@ -95,31 +98,31 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
     frames++;
     raf = 0;
     if (visible && !paused && !env.reducedMotion) {
-      raf = requestAnimationFrame(draw);
+      raf = nextFrame(draw);
     }
   };
   const io = new IntersectionObserver((es) => {
     visible = es.some((e) => e.isIntersecting);
-    if (visible && !raf) raf = requestAnimationFrame(draw);
+    if (visible && !raf) raf = nextFrame(draw);
   });
   io.observe(host);
   // a resting picture is painted again when the box changes size
   const ro = new ResizeObserver(() => {
-    if (visible && !raf) raf = requestAnimationFrame(draw);
+    if (visible && !raf) raf = nextFrame(draw);
   });
   ro.observe(host);
   // it drifts with no end, so the visitor can stop it
   const unpress = env.reducedMotion ? () => undefined
     : pauseButton(host, (on) => {
       paused = on;
-      if (!on && visible && !raf) raf = requestAnimationFrame(draw);
+      if (!on && visible && !raf) raf = nextFrame(draw);
     });
   let gone = false;
   const stop = () => {
     if (gone) return;
     gone = true;
     visible = false;
-    cancelAnimationFrame(raf);
+    stopFrame(raf);
     io.disconnect();
     ro.disconnect();
     unpress();

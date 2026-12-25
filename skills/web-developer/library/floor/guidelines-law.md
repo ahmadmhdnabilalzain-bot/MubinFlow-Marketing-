@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: law
 
@@ -34,16 +34,17 @@ A changed study file makes this stale: rerun the step. Study hash:
   Gate: page-capture. Sites: podhurst.com, bicklawllp.com.
 
 - **law-practice-areas-set** (layout): Practice areas appear as a scannable set
-  of six cards or fewer, each with a one-line answer and a link to its page.
+  of six or fewer, each with a one-line answer and a link to its page, set as
+  type, not rows of equal cards.
   Gate: page-capture. Sites: podhurst.com, bicklawllp.com.
 
 - **law-call-in-header** (navigation): A phone number or call button sits in the
   desktop header, so the firm can be called without scrolling.
   Gate: page-capture. Sites: podhurst.com, alhlaw.com.
 
-- **law-decline-popup** (interaction): Any intake pop-up or video widget has a
-  visible close and a plain no-thanks link, and it never covers the headline on
-  the phone.
+- **law-decline-popup** (interaction): No pop-up, chat window or banner over the
+  first screen; a consent box may, if small, even-handed and clear of the
+  headline and the main action.
   Gate: page-capture. Sites: alhlaw.com.
 
 - **law-slider-pause-reduced** (motion): Every slider or founder video has a

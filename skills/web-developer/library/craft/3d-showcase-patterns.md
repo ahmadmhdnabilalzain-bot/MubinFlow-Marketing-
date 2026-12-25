@@ -24,7 +24,7 @@ cards.forEach((c, i) => {
 });
 ```
 
-Cards are `roundedPlane` meshes with emissive canvas textures. Phone:
+Cards are `roundedPlane` meshes with emissive picture textures. Phone:
 2.35 spread becomes 1.4 and cards drop to three.
 
 ## 2. Spring-rotated bevelled books (Stripe Press), demo 12
@@ -42,6 +42,9 @@ Stiffness 70, damping 11 settles in about 0.6 s without overshoot
 no pointer, so tilt on `deviceorientation` with consent or on tap.
 
 ## 3. Generative wireframe sphere (Fabric), demo 13
+
+Not buildable today: the build refuses lines built from data in code
+(5ad). The notes below are the record of the lab.
 
 ```js
 // 40 meridians + 26 parallels as short segments on a unit sphere,
@@ -69,16 +72,17 @@ Light field on the canvas, glass in CSS:
 .g2 { transform: translate3d(-34px,-30px,-60px) rotateY(-14deg); }
 ```
 
-Glows are additive planes with a radial-gradient texture at opacity
-0.55; flat emissive spheres looked like discs. Blur needs content
+Code draws no glow or light field (5bc): the light behind the glass is
+a generated or rendered picture. Blur needs content
 behind it: keep the canvas moving. Phone: one stack, blur 14 px.
 
 ## 5. Clay stills (Teenage Engineering), demo 15
 
 Render the stills offline (`media_render`): matte `MeshStandardMaterial`
 (`#efeee9`, roughness 0.88), environment 0.45, key 2.8, black ground,
-no floor mirror. Ship six 640 px jpg files in a strict CSS grid with
-lower-case mono labels. No WebGL on the page, so the page costs
+no floor mirror. Ship six 640 px jpg files in a CSS grid with one
+lead picture larger (no rows of equal cards) and lower-case mono labels. No
+WebGL on the page, so the page costs
 images only. Desktop: size each image to `(100svh - 168px) / 2` with
 `object-fit: contain`, so all six tiles fit one 1440x900 viewport.
 Phone: two columns.

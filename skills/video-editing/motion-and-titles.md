@@ -35,24 +35,26 @@ and names. Proof-read by the machine Arabic check and the reader panel.
 
 - Support the audio; do not repeat it word for word (captions are the
   exception; see video-production captions.md).
-- Hold time: the reading-time formula in rhythm-by-format.md, minimum
-  1 s. [judgment]
+- Hold time: at least 1.5 s plus 0.3 s a word (rhythm-by-format.md).
 - Size: for a 1080-pixel-wide frame, body text no smaller than 44
   pixels; hooks 64 to 96 pixels. [judgment]
 - Contrast and stroke numbers: motion-numbers.md. Do not place text
   over a busy moving area.
 - Lines: 2 lines at most. Characters per line is about the box width
   divided by half the font size: 936 / (0.5 x 44) is 42 at body size,
-  and 936 / (0.5 x 64) is 29 at hook size. Captions in video-production
-  captions.md run 37 to 42 characters because they are set at the body
-  size; larger text takes fewer. [judgment]
+  and 936 / (0.5 x 64) is 29 at hook size. A subtitle line is 42
+  characters at most on a wide frame and 32 upright, so upright captions
+  take fewer than the box allows (video-production captions.md);
+  larger text takes fewer again. [judgment]
 - Numbers, prices and legal lines are copied from the approved copy
   and checked word for word at the end (final-check.md).
 
 ## Simple animation and easing
 
-- Animate in 6 to 12 frames and out in 4 to 8 frames at 24 to 30
-  fps. [judgment] The out is shorter than the in.
+- Animate in 6 to 12 frames and out in 4 to 8 frames, counted at 24
+  to 30 fps; at 60 fps double the counts. A cinematic film runs at 24,
+  all other movement at 30 to 60. [judgment] The out is shorter than
+  the in.
 - Motion should accelerate out of rest and slow into rest. Use
   ease-out for entrances and ease-in for exits; linear looks
   mechanical.
@@ -86,7 +88,8 @@ and names. Proof-read by the machine Arabic check and the reader panel.
 
 - Logo on screen by the end of the first value moment; sting no
   longer than 1 s in adverts and 2 s in long videos. [judgment]
-- A final end card holds 1 to 1.5 s for a call to action (structure.md).
+- A final end card holds the reading time of everything on it plus 1 s,
+  never under 2 s (structure.md).
 - Use the logo files as supplied; do not redraw or recolour. A
   brand file holds the clear space and the minimum size; if none
   exists, ask the client.

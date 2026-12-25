@@ -16,8 +16,9 @@ see [uae-market media](../uae-market/SKILL.md).
   press, podcasts.
 - Arabic-first video reach: MBC Shahid and YouTube on the
   living-room screen.
-- Local trade area, small budget: lampposts, mall screens, community
-  radio stations, sponsored listings. Anything above AED 150,000 for
+- Local trade area, small budget: mall screens, community radio
+  stations, sponsored listings (lampposts only above the lowest band
+  below). Anything above AED 150,000 for
   one route needs a control cell to be judged [judgment].
 
 ## Who sells what

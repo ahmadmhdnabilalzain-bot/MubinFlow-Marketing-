@@ -57,7 +57,7 @@ as a win while orders per visitor fall; measure per visitor.
 2. A cut-off time ("order by 2 pm") works only if it is true; check
    with the warehouse and do not show it on days off or Friday if
    the rule changes.
-3. Same-day: show only for postcodes or areas served; state the fee.
+3. Same-day: show only for areas served; state the fee.
 4. Cash on delivery: state any fee and limit on the same line ([wallet
    tests](../../frameworks/wallet-and-bnpl-tests.md)).
 5. Returns and collection point: a short line beside the button.

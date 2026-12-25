@@ -64,8 +64,8 @@ cut-outs in a plain grid.
 
 - Set the offer as the artwork, in the brand's own heavy type.
 - Use one unexpected typeface for one word or date only.
-- Shoot or generate at least one tile in a recognisable local
-  landscape.
+- Generate (or use the client's) at least one tile in a recognisable
+  local landscape.
 - Offer "under AED x" entry points drawn as tickets.
 - Never let a pop-up cover the first phone screen of a campaign.
 

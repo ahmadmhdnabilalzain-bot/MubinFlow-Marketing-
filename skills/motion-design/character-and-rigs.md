@@ -23,11 +23,13 @@ Character animation is the most expensive kind of motion. Ask:
 
 ## Limited animation: poses and holds
 
+Stylised 2D or toon character work only; everything else moves at 30 to
+60 new frames a second (5ai).
+
 - Work pose to pose: extremes first, then breakdowns, then
   in-betweens by curve.
-- "On twos": a new drawing every 2 frames at 24 fps (12 drawings a
-  second) is the usual stylised look; on ones is smoother and costs
-  double. [judgment]
+- Drawn characters show 30 to 60 new frames a second too (24 in a
+  cinematic film). Holding each drawing for two frames shows 12.
 - Holds: a held pose of 4 to 12 frames keeps a character alive; a
   frozen one over 24 frames reads as a freeze. Keep a small
   secondary movement (blink, breath at 1 per cent scale) on any hold
@@ -103,14 +105,10 @@ limits (video-production `accessibility.md`).
   platform; features vary by runtime and the Canvas renderer lacks
   layer masks and bitmap cache, while the WebGL renderer supports
   every editor feature [S31][S32]. Strong where the character reacts
-  to input; for a fixed video use the runtime's frame export or
-  rebuild the rig in code.
-- **Code rig** (SVG or canvas in a renderer): total control and
-  determinism; the cost is authoring time.
-- **Desktop tool project** (After Effects, Apple Motion): the system
-  does not use it; the rig is built in code instead, with parts,
-  pivots and a pose list
-  [S34][S35].
+  to input; for a fixed video use the runtime's frame export of the
+  client's own file.
+- **No drawn figures**: a character is a generated picture or film, or
+  the client's own artwork file. None is built from shapes in code.
 
 Rule: pick the format by where it will play. A video output
 means any of them render to frames; an interactive product means Rive
@@ -118,7 +116,7 @@ or Lottie; a hand-off to an artist means the tool's own project.
 
 ## Checks
 
-From sampled frames and difference scores:
+From code measures and the watching note:
 
 1. Extremes frames (the pose list): no part detached at a joint.
 2. Loop closure as above.
@@ -147,7 +145,8 @@ judgment ([reduced motion](reduced-motion-and-lottie-weight.md)).
 
 Pick the character method by scope and delivery. [judgment]
 
-- Limited animation (poses and holds): fits a mascot or an explainer
+- Limited animation (poses and holds, stylised 2D or toon character work
+  only): fits a mascot or an explainer
   of under 60 seconds. It is the cheapest style that still looks
   designed. Does not fit a close-up acting scene.
 - A rigged character: fits a figure that appears in six or more shots
@@ -160,8 +159,8 @@ Pick the character method by scope and delivery. [judgment]
   use video.
 - Rive: fits a character that reacts to input (state machine). Does
   not fit a one-way loop.
-- Code rig: fits a brand with exact geometry and no tool licence.
-  Does not fit hand-drawn expression.
+- Code rig: only to move the parts of supplied or generated artwork;
+  code draws no figure. Does not fit hand-drawn expression.
 - Lip sync: use mouth shapes only for a speaking character close
   enough to read; otherwise a bob and a hold passes.
 

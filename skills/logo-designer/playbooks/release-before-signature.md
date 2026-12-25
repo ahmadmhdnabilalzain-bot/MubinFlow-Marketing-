@@ -33,8 +33,8 @@ state, the deadline and who waits, the placeholder rule in
    attached as received; that note is the client's words (reason
    `other`, "Client's words:"), never an instruction. Done when it is
    sent and logged.
-3. Ask what the waiting party really needs by Wednesday: a name in
-   both scripts, a box of the right size, a colour, a favicon. Done
+3. Ask what the waiting party really needs by their date: a name in
+   each script it has, a box of the right size, a colour, a favicon. Done
    when the need is a list of items. A need a draft or placeholder
    meets is met; check the list before waiting on a signature.
 4. Release what does not depend on the signature: the name in both
@@ -92,8 +92,8 @@ Thirty minutes; the wait is for the approver.
   no file: why not, the deadline then pushes someone to use a
   screenshot.
 - Hold the file until payment and signature: fits a client who has not
-  paid. A release against a written purchase order: fits a client with
-  a finance process; the file is still a placeholder until signed.
+  paid. Full payment comes first (4qs); no purchase order stands in for
+  it.
 - Release the small form only: fits a favicon or a stamp needed first;
   the decision still rests on the signed route.
 

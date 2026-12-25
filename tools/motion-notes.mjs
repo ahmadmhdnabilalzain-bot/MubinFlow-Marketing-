@@ -14,11 +14,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  addVoice, describeVideo, MOTION_JOB, MOTION_ROLE,
+  addVoice, describeVideo, MOTION_JOB, MOTION_ROLE, MOTION_USE,
 } from './lib/motion-gemini.mjs';
 import { measureVideo } from './lib/motion-measure.mjs';
 import { hashOf, noteProblems, readNote } from './lib/motion-notes.mjs';
 import { jobDir, nowUae, readCap, writeCap } from './lib/usage.mjs';
+import { assertStudyWatch } from './lib/film-watch-hold.mjs';
 import { ensureSectorNotes, refusal } from './lib/sector-notes.mjs';
 
 const VALUE = new Set(['--cap', '--jobs-root', '--sector']);
@@ -50,6 +51,7 @@ function prepare(a, env) {
   if (a.cap !== undefined) writeCap(dir, Number(a.cap));
   if (readCap(dir) === null) throw new Error('no cap: give --cap usd');
   return { job: MOTION_JOB, step: 'describe', role: MOTION_ROLE,
+    use: MOTION_USE,
     service: 'ugc-photo-video', root };
 }
 
@@ -59,6 +61,7 @@ async function one(file, a, usage) {
   if (have && !a.redo && noteProblems(have).length === 0) {
     return { file, hash, status: 'kept', words: have.words };
   }
+  assertStudyWatch();
   const r = await describeVideo(file, { usage, date: nowUae() });
   if (r.note) {
     return { file, hash, status: 'written', words: r.note.words,

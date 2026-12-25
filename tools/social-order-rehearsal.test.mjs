@@ -1,6 +1,7 @@
 // Our own social order, opened by its intake and run to delivery on
 // stand-ins (nothing spent): three named pieces one at a time, one
 // comment, one changed script, no payment or publisher needed.
+import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,7 +27,7 @@ test('the writer is told the colours, the offer and the rules', async () => {
     '../packages/worker-service/src/records.ts');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-'));
   const records = fileRecords(dir);
-  await openOwnOrder(records);
+  await openOwnOrder(records, ['en']);
   const { brief } = await records.get('social-facts',
     'mubinflow-social-1/mubinflow-social-1');
   assert.match(brief.offer, /MubinFlow - Insurance Brokers covers everything/);
@@ -54,8 +55,8 @@ test('planted: a second real run at the same time spends nothing', () => {
   fs.writeFileSync(path.join(home, 'work', 'next.lock'), 'held');
   const r = spawnSync(process.execPath, ['--import', 'tsx',
     'tools/social-order-run.mjs', 'next', '--spend'], { cwd: root,
-    encoding: 'utf8', env: { ...process.env, MARKETING_SOCIAL_DIR: home,
-      MARKETING_SOCIAL_MODEL: 'stand-in' }, timeout: 200_000 });
+    encoding: 'utf8', timeout: 200_000,
+    env: { ...process.env, MARKETING_SOCIAL_DIR: home } });
   assert.equal(r.status, 2, r.stdout + r.stderr);
   assert.match(r.stderr, /already running/);
 });
@@ -63,7 +64,8 @@ test('planted: a second real run at the same time spends nothing', () => {
 test('planted: the real run spends nothing unless told to', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'run-'));
   const run = (...a) => spawnSync(process.execPath, ['--import', 'tsx',
-    'tools/social-order-run.mjs', ...a], { cwd: root, encoding: 'utf8',
+    'tools/social-order-run.mjs', ...a, '--languages', 'en'], { cwd: root,
+        encoding: 'utf8',
     env: { ...process.env, MARKETING_SOCIAL_DIR: home }, timeout: 200_000 });
   assert.equal(run('next').status, 2);
   assert.equal(run('comment', 'p1').status, 2);

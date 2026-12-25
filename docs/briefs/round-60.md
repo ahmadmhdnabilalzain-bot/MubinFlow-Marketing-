@@ -133,10 +133,10 @@ PM08: the cross-document read becomes an
 automated reader; teach it. Person lines: uae.md:139 (the client's
 approval stays the client's), playbooks/supplier-booking.md:11.
 
-### trend-analyst
+### social-media-manager
 
 Number the scenarios in
-evals/trend-analyst/scenarios.md once (11 to 13 appear twice). The
+evals/trends/scenarios.md once (11 to 13 appear twice). The
 lines that have "a person reads" the Ad Library, trending hashtags
 and platform search (tools.md, frameworks/sources-and-limits.md)
 become the tool reads that exist (`../scrapecreators/SKILL.md`, the
@@ -149,7 +149,7 @@ frameworks/arabic-ad-copy.md:151,
 frameworks/meta-retargeting-ladder.md:61,
 frameworks/meta-lead-routes.md:11.
 
-### sound-designer
+### film-editor
 
 Person lines: SKILL.md 31, 65; tools.md:80;
 checklists/voice-session-brief.md:33; playbooks/repair-dialogue.md
@@ -211,7 +211,7 @@ count of lines changed and kept, and why each kept line stays.
 - sweep-quality-reviewer: `quality-reviewer`.
 - sweep-social-media-manager: `social-media-manager`.
 - sweep-video-production: `video-production`.
-- sweep-crm-email-specialist: `crm-email-specialist`.
+- sweep-cro-specialist: `cro-specialist`.
 - sweep-graphic-designer: `graphic-designer`.
 - sweep-web-developer: `web-developer`.
 - sweep-document-shapes: `document-shapes`.
@@ -220,7 +220,7 @@ count of lines changed and kept, and why each kept line stays.
   (other units are writing there).
 - sweep-generation-tools: `media-generation`, `elevenlabs`, `higgsfield`,
   `gemini`, `blender`.
-- sweep-brand-makers: `logo-designer`, `business-kit-designer`,
+- sweep-brand-makers: `logo-designer`,
   `motion-design`.
 - sweep-research-packs: `scrapecreators`, `social-listening`,
   `uae-media-buying`, `out-of-home`, `industry-playbooks`, `ai-search`.

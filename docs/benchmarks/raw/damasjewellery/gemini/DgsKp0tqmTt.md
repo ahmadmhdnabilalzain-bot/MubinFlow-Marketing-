@@ -31,6 +31,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **people_as_ai_character_needs**: One woman: consistent face, manicured hands
   with long nails, ombre abaya and grey hijab, graceful slow movements, no
   lip-sync, continuous outfit.
+  (their answer; we never generate Emirati dress)
 
 **product_shots**: Macro and close-up shots of Roberto Coin flower-motif
   necklaces, earrings, rings, and bangles in cases and worn.

@@ -1,0 +1,81 @@
+Search orders in the chosen language (LEDGER 5bf), live dry run, 24 December.
+Real form, order machine and site audit on a local demo site; the
+approving seat's answer is stored (no paid call).
+
+## English only
+form: filed, languages en
+done: 
+brief,readback,payment,audit-technical,audit-onpage,audit-local,audit-geo,themes
+,change-set,approval,preview,client-approval,handover,monthly-report,fix-proposa
+l waiting: null 
+  README.md: 96 chars, Arabic false
+  change-set.en.md: 4673 chars, Arabic false
+  change-set.json: 11473 chars, Arabic false
+  guide.en.md: 2167 chars, Arabic false
+  themes.en.md: 1350 chars, Arabic false
+  themes.json: 4700 chars, Arabic false
+zip guide pages: 0 Arabic, 16 English
+change-set.ar/en first lines:
+# Your search and smart-answer visibility change set
+
+Each change below is written for your site, ranked by impact, with where it was 
+seen.
+
+http://demo.local/ · 2026-12-24
+
+## Technical health
+
+
+## Arabic only
+form: {
+  ok: false,
+  code: 'arabic-not-ready',
+  message: 'Arabic only is not ready yet: some findings have no checked Arabic 
+words. Choose English and Arabic, or wait',
+  field: 'languages'
+}
+
+## both
+form: filed, languages en,ar
+done: 
+brief,readback,payment,audit-technical,audit-onpage,audit-local,audit-geo,themes
+,change-set,approval,preview,client-approval,handover,monthly-report,fix-proposa
+l waiting: null 
+  README.md: 162 chars, Arabic true
+  change-set.ar.md: 4332 chars, Arabic true
+  change-set.en.md: 4673 chars, Arabic false
+  change-set.json: 14345 chars, Arabic true
+  guide.ar.md: 1817 chars, Arabic true
+  guide.en.md: 2167 chars, Arabic false
+  themes.ar.md: 1451 chars, Arabic true
+  themes.en.md: 1543 chars, Arabic true
+  themes.json: 6030 chars, Arabic true
+zip guide pages: 16 Arabic, 16 English
+change-set.ar/en first lines:
+# مجموعة تغييرات البحث والظهور في الإجابات 
+الذكية
+
+كل تغيير أدناه مكتوب لموقعك ومرتّب حسب 
+الأثر، مع موضع ظهوره.
+
+http://demo.local/ · 2026-12-24
+
+## سلامة الموقع التقنية
+
+# Your search and smart-answer visibility change set
+
+Each change below is written for your site, ranked by impact, with where it was 
+seen.
+
+http://demo.local/ · 2026-12-24
+
+## Technical health
+
+
+## no answer
+ {
+  ok: false,
+  code: 'no-language',
+  message: 'choose the language of the work',
+  field: 'languages'
+}

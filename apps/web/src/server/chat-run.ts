@@ -27,6 +27,7 @@ export type ChatAct =
     files: { name: string; bytes: Uint8Array }[] } & Of)
   | ({ kind: "confirm"; text: string } & Of)
   | ({ kind: "approve" } & Of)
+  | ({ kind: "resume" } & Of)
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);
 export type ChatSaid = { ok: boolean; code?: string; message?: string;
@@ -46,13 +47,23 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 /** Who holds a chat: the agent, the reviewer, the file reader. */
 export type ChatPeople = { agent: MarketingIntakeAgent;
   reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  /** Looks at the pictures a client hands over. */
+  looker?: NonNullable<MarketingIntakeChatDeps["looker"]>;
   /** The service's records: the search order is filed here. */
   records?: ServiceRecords;
   /** The social form record's answers (the content order's chat is
    * gated by its topics only when the host gives this). */
   social?: NonNullable<MarketingIntakeChatDeps["social"]>;
+  /** Keeps a paying client out while no practice round stands. */
+  release?: MarketingIntakeChatDeps["release"];
+  /** What the client typed into the order's forms (5ca). */
+  form?: MarketingIntakeChatDeps["form"];
+  /** Reads each reply before it goes; the app may not run without. */
+  watch?: MarketingIntakeChatDeps["watch"];
   /** The client's one profile (4zq). */
-  profile?: MarketingIntakeChatDeps["profile"] };
+  profile?: MarketingIntakeChatDeps["profile"];
+  /** Told what a turn is doing, as it starts. */
+  step?: MarketingIntakeChatDeps["step"] };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {
@@ -64,6 +75,7 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
     case "upload": return chat.upload(ref, a.files, a.text);
     case "confirm": return chat.confirm(ref, a.text);
     case "approve": return chat.approve(ref);
+    case "resume": return chat.resume(ref);
     case "reopen": return chat.reopen(ref, a.text);
     default: return chat.handOver(ref);
   }

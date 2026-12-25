@@ -146,14 +146,14 @@ File: library/m6/live-launch-bayt-fitness.md
 ### D31d-Q20 (expert)
 What was done at 87 per cent load?
 
-Expected: Flagged and a second person added.
+Expected: Flagged and more agent runs queued; nobody is hired.
 
 File: library/m6/live-launch-bayt-fitness.md
 
 ### D31d-Q21 (selection)
 A load above 85 per cent: add hours or a person?
 
-Expected: A person.
+Expected: More agent runs or a later date; we hire nobody.
 
 File: library/m6/live-launch-bayt-fitness.md
 

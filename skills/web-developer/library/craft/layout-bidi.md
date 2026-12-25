@@ -5,8 +5,8 @@ Verified: 2026-12-14
 ## Technique
 
 Wrap every Latin run (brand, acronym, price, phone number) in an
-isolate, and set direction on the document, not on pieces. Build
-every page so it also loads in Arabic (`?lang=ar` is a handy switch).
+isolate, and set direction on the document, not on pieces. Where
+the client chose Arabic, the page loads in it (`?lang=ar` is a handy switch).
 
 ## The failure
 
@@ -62,7 +62,7 @@ joins; arrows that point away from the action.
 ## Phone
 
 Check at 375 with `?lang=ar`: Arabic lines run 10 to 20 percent taller;
-re-run `site_check` at 375 with the Arabic page.
+re-run `site_check` at 390 with the Arabic page.
 
 ## Sources
 

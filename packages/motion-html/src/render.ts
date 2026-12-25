@@ -1,3 +1,6 @@
+import {
+  assertRate, CLASSES,
+} from "../../../tools/lib/frame-rate.mjs";
 import { spawn } from "node:child_process";
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -59,7 +62,8 @@ export async function renderPiece(
   o: RenderOptions,
 ): Promise<RenderResult> {
   const format = o.format ?? "16:9";
-  const fps = o.fps ?? 30;
+  const fps = assertRate("animation",
+    o.fps ?? CLASSES.animation.deliver);
   const work = o.work ?? `${o.out}.work`;
   writeProject(piece, brand, work, format, fps);
   mkdirSync(dirname(o.out), { recursive: true });

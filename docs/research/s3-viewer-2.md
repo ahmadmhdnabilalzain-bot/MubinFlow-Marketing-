@@ -1,5 +1,8 @@
 # Scout report: viewer, part 2 of 2
 
+Since then: the model that watches our films is Google's Gemini; the
+other makers' models here are not used.
+
 Sections 3 to 5. Index in s3-viewer.md.
 
 Short names: O = https://platform.openai.com/docs

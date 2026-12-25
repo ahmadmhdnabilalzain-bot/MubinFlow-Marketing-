@@ -44,56 +44,13 @@ the tracks):
 }
 ```
 
-## liquid (join)
-
-Use for: The next picture spills over the frame through a soft liquid edge,
-like paint or water running in, while both pictures bend slightly. A luxury,
-hospitality or beauty change of scene that wants softness with motion.
-Never for: Text over the edge (hold text off screen through the window), a
-brand that wants hard geometry (use shape-wipe), or windows shorter than 14
-frames.
-
-Properties:
-
-- `seed` (whole number, 0 to 9999, default 11): Seed of the spill: the same
-  seed is the same shape.
-- `softness` (number, 0.04 to 0.3, default 0.1): Width of the liquid edge,
-  0.04 to 0.3.
-- `blobs` (number, 0.5 to 3, default 1): Size of the spill against the frame:
-  higher is more, smaller blobs.
-- `warp` (number, 0 to 80, default 36): Bend of the pictures in pixels at the
-  peak.
-- `ease` (one of standard | sineInOut | linear, default "standard"): Curve of
-  the spill.
-
-Worked entry, in the composition's "joins" (clips "clip-a" and "clip-b" are on
-the tracks):
-
-```json
-{
-  "id": "example",
-  "kind": "liquid",
-  "out": "clip-a",
-  "in": "clip-b",
-  "at": 90,
-  "frames": 20,
-  "props": {
-    "seed": 11,
-    "softness": 0.1,
-    "blobs": 1,
-    "warp": 36,
-    "ease": "standard"
-  }
-}
-```
-
 ## slices (join)
 
 Use for: The next picture is drawn in through bars that open in turn, one from
 each side, like blinds: a quick, graphic change that suits a list, a menu, a
 set of units or a run of products. Hard edges, no blur.
-Never for: A soft or luxury feel (use dissolve or liquid), or text over the
-bars; hold text off screen through the window.
+Never for: A soft or luxury feel (use dissolve), or text over the bars; hold
+text off screen through the window.
 
 Properties:
 

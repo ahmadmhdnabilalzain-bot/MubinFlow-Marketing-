@@ -81,8 +81,8 @@ cd/m2 by illuminated area and by the ambient light of the surroundings
 
 - Digital files are RGB; static print is CMYK [S14][S21]. Check
   brand colours on a screen proof, not on paper [judgment].
-- Test on a real screen with a phone camera at distance before
-  approving; a phone camera exaggerates flicker and banding, so use it
+- Before approval ask the owner for a test play and a photo of it at
+  distance. A camera exaggerates flicker and banding, so use the photo
   to find problems, not to judge brightness [judgment].
 
 ## Worked decision

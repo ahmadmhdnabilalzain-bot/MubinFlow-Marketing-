@@ -13,7 +13,7 @@ import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
 const order = () => JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  'jobs/fixtures-own-site/order.json', 'utf8'));
 const asked = (task) => JSON.parse(task.slice(task.lastIndexOf('\n[') + 1));
 
 function ctxOf({ en = (l) => l, ar = (l) => l } = {}) {

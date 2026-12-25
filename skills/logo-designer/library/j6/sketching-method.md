@@ -8,8 +8,7 @@ Use it between the concept one-liners and the vector build, to turn
 8 to 12 ideas into five routes without losing the odd one. It
 follows the double diamond: first diverge, then converge, twice
 [S8218]. The agent cannot hold a pencil; the same method runs as
-described below with the vector kit as the page, or with a person's
-sketch scans read in.
+described below with the vector kit as the page.
 
 ## Rule
 
@@ -61,16 +60,14 @@ which hides what fails small.
 
 ## Choosing
 
-- Paper thumbnails by a person: fits any job with a human at the
-  desk; does not fit an unattended agent. Why not on-screen only:
-  hand drawing finds forms vector tools do not.
-- Vector thumbnails: fits geometric marks, monograms and wordmarks;
-  poor for figurative or character work, where the line has life.
-- Scanned sketches into vector: fits when a person drew them; trace
-  by hand, never by auto-trace for a final mark
-  (the pack rule on traced bitmaps).
-- Generated pictures as stimulus: never. No image model touches a
-  logo, not even as sketch input (4r, 4k, 4qg).
+- Paper thumbnails: why not: no person sketches for us.
+- Vector thumbnails: fits lettering, monograms and wordmarks (5bd);
+  a symbol, figure or character idea is written and sent to a picture
+  model (5be).
+- Scanned sketches into vector: fits when a person drew them; redraw
+  letters by hand, never deliver a raw trace.
+- A generated symbol: made from our written idea, without letters,
+  then cleaned to a vector master (5be).
 
 ## Worked example (invented)
 

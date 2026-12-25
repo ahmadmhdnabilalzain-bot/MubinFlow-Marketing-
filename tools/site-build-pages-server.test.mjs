@@ -7,7 +7,7 @@ import { consentLine } from '../packages/site-forms/src/consent.ts';
 import { serverConfig } from './lib/site-build/pages/server.mjs';
 
 const line = { en: 'I agree as written on the page.', ar: 'أوافق' };
-const ctx = { formKey: 'contact', brand: 'MubinFlow',
+const ctx = { languages: ['en', 'ar'], formKey: 'contact', brand: 'MubinFlow',
   contactForm: { consent: line },
   pages: [{ key: 'contact', copy: {} }], first: { groups: [
     { product: { en: 'MubinFlow - Insurance Brokers' } }] },

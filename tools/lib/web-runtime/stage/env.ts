@@ -1,6 +1,9 @@
 // env-scene: a three.js world behind the mount's text. The camera
 // travels as the page scrolls; under reduced motion the first view
 // is drawn once.
+import {
+  ratio,
+} from "../../governor.mjs";
 import * as T from "three";
 import { envRenderer } from "@src/env-scenes/src/render";
 import { layer, type Adapter } from "../core";
@@ -19,7 +22,7 @@ export const envScene: Adapter = (host, p, env) => {
       finish: p.finish, rtl: rtlOf(host),
       form: env.reducedMotion ? "still" : phone ? "phone" : "desktop" });
     r.resize(Math.max(1, b.width), Math.max(1, b.height),
-      Math.min(devicePixelRatio || 1, 2));
+      ratio(2));
     if (env.reducedMotion) {
       r.frame(0, 0);
       return { dispose() { r.dispose(); releaseGl(cv); } };

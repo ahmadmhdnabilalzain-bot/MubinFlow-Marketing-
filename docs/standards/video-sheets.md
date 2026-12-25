@@ -10,8 +10,8 @@ kind of video.
    palette), an optional end frame, and 1–3 style and texture
    references (lighting, material finish, mood).
 2. Canvas and delivery: aspect ratio (16:9, 9:16, 1:1); safe zones
-   that keep the critical action in the centre 70%; duration and
-   tempo.
+   of the platform (Meta 9:16: top 14%, bottom 35% and 6% each side
+   stay clear); duration and tempo.
 3. Locked art direction: background, surface and one accent colour
    (no more than 3); material and lighting physics; environment
    (studio void, infinite gradient, minimal architecture).
@@ -20,9 +20,9 @@ kind of video.
    (snappy ease-out, weighted drop, elastic bounce, liquid morph).
 5. Virtual camera: the rig (locked-off or moving: dolly, orbit,
    whip-pan), kept apart from object motion; lens and depth.
-6. Typography: 1–3 words at most baked into the picture; for longer
-   copy, clean negative space is left for a vector overlay added
-   afterwards. Exact words go in quotes, with entry and exit.
+6. Typography: no words baked into a generated film; clean negative
+   space is left for lettering that code adds afterwards. Exact words
+   go in quotes, with entry and exit.
 7. Audio: impact cues with timestamps; music bed tempo (BPM) and
    instruments, or foley only.
 

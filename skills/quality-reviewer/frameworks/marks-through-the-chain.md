@@ -95,7 +95,7 @@ Per piece, per hop, write four answers (the record's section 1):
   assumed?
 
 Hops to list, in order: each generator; any stock or camera original;
-the designer or compositor export; the editor export; the colour and
+the design or composite export; the editor export; the colour and
 sound passes; the delivery encode for each platform. A hop whose
 answer is "assumed" is written `assumed`, never `kept`.
 
@@ -117,8 +117,8 @@ store.
    (kept, dropped, rewritten), visible label (intact, cropped,
    lost), date, reviewer. Result of the first run: to measure.
 
-If a hop drops the credentials, write it once in `tools.md` for the
-host and tell the operations manager; do not stop the piece.
+If a hop drops the credentials, note it once in the review record
+and tell the operations manager; do not stop the piece.
 
 ## 6. Mini-example
 

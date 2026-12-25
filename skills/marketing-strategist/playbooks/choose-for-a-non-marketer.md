@@ -17,8 +17,7 @@ framework, and the budget tick.
    piece has a format and a first network.
 4. Set the mix for the package count. Done when it sums to N.
 5. Settle the media source per piece. Done when each piece has one of
-   the client's own, AI-made, or a shoot, with the shoot first in the
-   calendar.
+   the client's own or AI-made (we sell no shoots).
 6. Write the one line. Done when it is under 40 words.
 7. If the client named a format, test it: a clear request wins, the plan
    is rebuilt inside it. Done when the line says what it leaves out.

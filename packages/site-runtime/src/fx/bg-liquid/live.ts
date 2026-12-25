@@ -1,5 +1,8 @@
 // The live loop: sets each look's uniforms, follows the pointer, and
 // draws only while the host is on screen and the tab is visible.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import { pixelRatioCap, type Env } from "../../capabilities";
 import { hexToRgb } from "../../../../brand-kit/src/colour";
 import { easeStrength } from "./ferro";
@@ -84,7 +87,7 @@ export function startLive(a: LiveArgs): Live {
   };
   const schedule = () => {
     if (st.on && st.vis && !st.raf && !a.host.ownerDocument.hidden) {
-      st.raf = requestAnimationFrame(draw);
+      st.raf = nextFrame(draw);
     }
   };
   const io = new IntersectionObserver((es) => {
@@ -94,7 +97,7 @@ export function startLive(a: LiveArgs): Live {
   const doc = a.host.ownerDocument;
   const seen = () => schedule();   // a hidden tab stops the loop; wake it
   const lost = (e: Event) => {
-    e.preventDefault(); st.on = false; cancelAnimationFrame(st.raf);
+    e.preventDefault(); st.on = false; stopFrame(st.raf);
     st.raf = 0; a.onLost?.();
   };
   doc.addEventListener("visibilitychange", seen);
@@ -103,7 +106,7 @@ export function startLive(a: LiveArgs): Live {
   a.host.addEventListener("pointerleave", leave);
   schedule();
   return { frames: () => st.frames, stop: () => {
-    st.on = false; io.disconnect(); cancelAnimationFrame(st.raf);
+    st.on = false; io.disconnect(); stopFrame(st.raf);
     doc.removeEventListener("visibilitychange", seen);
     a.canvas.removeEventListener("webglcontextlost", lost);
     a.host.removeEventListener("pointermove", move);

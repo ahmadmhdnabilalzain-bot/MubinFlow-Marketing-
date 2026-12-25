@@ -2,6 +2,7 @@
 // code, and the copy held to the same points.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { copyWordHits } from './lib/site-copy-gates.mjs';
 import { arabicSheet, smartLeads } from './lib/site-sheet-doc.mjs';
 import { sheetFaults } from './lib/site-sheet-checks.mjs';
 import { copyFaults } from './lib/site-copy-gates.mjs';
@@ -68,6 +69,7 @@ test('the free check refuses the first version\'s faults', async () => {
 test('copy is held to the same points', () => {
   const faults = (t) => copyFaults({ x: t }, {}).map((f) => f.fault).join();
   assert.match(faults('From 10/12/2026.'), /numeric date/);
-  assert.match(faults('إدارة علاقات العملاء'), /CRM or ERP/);
-  assert.match(faults('تخطيط موارد المؤسسات'), /CRM or ERP/);
+  for (const t of ['إدارة علاقات العملاء', 'تخطيط موارد المؤسسات']) {
+    assert.match(copyWordHits(t).map((h) => h.why).join(), /CRM or ERP/);
+  }
 });

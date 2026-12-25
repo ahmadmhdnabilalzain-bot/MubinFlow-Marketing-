@@ -1,0 +1,7 @@
+{
+  "preview.png": {
+    "sha256": "4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09",
+    "model": "google/nano-banana-3/edit",
+    "backfilled": "from the job's cards-preview spend rows, 2026-12-24"
+  }
+}

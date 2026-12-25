@@ -1,6 +1,11 @@
 # Photosensitivity: the flash measure in the edit
 
 Verified: 2026-12-14. Topic T76. The accessibility rules for captions
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 and contrast are in `video-production/accessibility.md`. The quality
 reviewer holds `flash-window.mjs`, which counts flashes you supply.
 This file adds how to get the numbers from a cut, the definition they
@@ -29,7 +34,7 @@ on the same hazard; its text was not read here, only its record [S10903].
    "movie=cut.mp4,signalstats" -show_entries
    frame_tags=lavfi.signalstats.YAVG -of csv=p=0` (the `signalstats`
    filter reports a frame's mean luma).
-3. Run `node scripts/flash-measure.mjs <fps> <file> --yavg`. It turns
+3. Apply by reading `scripts/flash-measure.mjs <fps> <file> --yavg`. It turns
    luma to a rough relative luminance, finds the peaks and valleys,
    counts transitions of 0.10 or more with the darker side below 0.80,
    and reports the worst second.

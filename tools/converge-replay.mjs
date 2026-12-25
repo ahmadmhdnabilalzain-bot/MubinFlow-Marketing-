@@ -137,12 +137,14 @@ export async function replay(fixture = FIXTURE) {
  * a two-field patch (4xx): the two headlines of the concepts the
  * council's words were lost in take the kept concepts' own. The bytes
  * sent by the patch against the whole document, and whether the
- * patched draft is clean. */
-export async function replayPatch(fixture = FIXTURE) {
-  return inFixture(fixture, async ({ w, kept }) => {
+ * patched draft is clean. `amend(body, order)` adds what a rule later
+ * than the recording asks of every concept (5af). */
+export async function replayPatch(fixture = FIXTURE, { amend } = {}) {
+  return inFixture(fixture, async ({ w, kept, order }) => {
     const subs = lines(path.join('submissions', 'attempt-12.jsonl'))
       .map(JSON.parse);
     const last = subs.at(-1);
+    amend?.(last.input.document.body, order);
     const tools = await toolsFor(w, last);
     const first = await tools.call('artifact_check', last.input);
     const ids = ['council-4', 'council-5'];

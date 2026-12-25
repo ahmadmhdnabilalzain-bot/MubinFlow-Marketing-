@@ -1,5 +1,9 @@
 # G07. Macro product, food and jewellery shots
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used.
+
 Dated 2026-12-10. Free reads only; nothing was generated.
 
 ## Route
@@ -82,7 +86,7 @@ client bar. What closes it is the proof below, on a real cut stone model.
 - Limit that stays: the stone is a 12-facet stand-in. A real round
   brilliant (57 facets) or the client's CAD stone is needed for fire that
   passes a jeweller. Macro depth of field at 0.1 m is physical; focus
-  stack in the compositor if the whole shank must be sharp.
+  stack in the film editor if the whole shank must be sharp.
 - Renders are not committed.
 
 ## Proof still needed

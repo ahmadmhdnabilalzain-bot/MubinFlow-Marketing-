@@ -2,7 +2,7 @@
 
 Unit CK1, round 29. Read 2026-12-11. This page is not legal advice and
 claims no compliance, certification or regulator acceptance. It lists
-what the kit agent must ask the client to confirm, and who confirms.
+what the logo designer must ask the client to confirm, and who confirms.
 The rules themselves live in `skills/compliance/` (permits in
 `advertiser-and-creator-permits.md`, wording in `skills/copywriter/
 frameworks/policy-safe-wording.md` and `regulated-wording-by-
@@ -13,7 +13,7 @@ regulator.md`) and in `skills/managing-director/uae.md` (VAT).
 1. The data sheet (see `kit-items.md`) has a slot for each item with a
    status: `confirmed by client`, `to confirm`, or `not shown`.
 2. Anything `to confirm` stays out of print files and public pages. The
-   kit agent never fills a slot from a guess or from a web page.
+   logo designer never fills a slot from a guess or from a web page.
 3. The client signs the data sheet. The signer is the client's owner or
    an authorised person they name; the agency does not decide.
 4. A regulated sector sends wording to `compliance` before the
@@ -38,11 +38,10 @@ regulator.md`) and in `skills/managing-director/uae.md` (VAT).
   registered address; a branch or free-zone address may differ; who confirms:
   client.
 - TRN on invoices and quotations: why it needs confirming: Required
-  particulars on a tax invoice (Article 59, `managing-director/uae.md` line
-  39); client must be registered; who confirms: client's tax adviser or
-  accountant.
+  particulars on a tax invoice (Article 59, `managing-director/uae.md`); client
+  must be registered; who confirms: client's tax adviser or accountant.
 - E-invoicing fit: why it needs confirming: Dates and provider rules are in
-  `managing-director/uae.md` lines 51 to 58 `[re-read]`; a template is only a
+  `managing-director/uae.md` `[re-read]`; a template is only a
   human-readable view; who confirms: client's tax adviser.
 - Payment and bank details printed: why it needs confirming: Wrong details
   cause real loss; a printed IBAN is permanent `[judgment]`; who confirms:
@@ -81,7 +80,8 @@ regulator.md`) and in `skills/managing-director/uae.md` (VAT).
 - Personal data on a card or site: why it needs confirming: Staff phone and
   email are personal data; staff should agree; who confirms: client.
 - Photographs and fonts bought elsewhere: why it needs confirming: Need a
-  licence line each (`licensing.md`); who confirms: kit agent records, client
+  licence line each (`licensing.md`); who confirms: logo designer records,
+  client
   holds the licence.
 - QR destination: why it needs confirming: The client controls the link; if
   the site moves, printed QR breaks; who confirms: client.
@@ -101,7 +101,7 @@ regulator.md`) and in `skills/managing-director/uae.md` (VAT).
   advertising; a private company profile sent to buyers is still a
   commercial communication, so claims need the same care `[judgment]`.
 
-## What the kit agent must never do
+## What the logo designer must never do on a kit
 
 - State or imply the client is compliant, certified, approved or
   accepted by any authority.

@@ -90,8 +90,8 @@ before drafting [S77]. Entry fees are the classic trap: "AED 10 for a chance" is
 a lottery in all but name [judgment].
 
 Competition and raffle permits sit with the emirate's economic
-department and are covered elsewhere in the pack (topic 14). I did not
-open them here [unverified].
+department: see [promotions and
+competitions](promotions-and-competitions.md).
 
 Prizes may not include tobacco or related goods [S72]. Alcohol as a
 prize is promotion of alcohol [S73].

@@ -154,7 +154,7 @@ over about 125 KB is cut in its longest text; fetch by id [S14604].
   `externalId`; several only to split staging from live by
   `profileIds`, because every URL shares one 429 pause.
 - Webhook or polling: webhook for post, account, comment and
-  message events; poll only where a platform delivers by polling (X
-  comments are not delivered at all) and run it every 5 minutes at
-  most [judgment].
+  message events; poll only where no event is sure (X comments, see
+  [comments](comments-api.md)) and run it every 5 minutes at most
+  [judgment].
 - Not suited: a slow database call before the 2xx; queue first.

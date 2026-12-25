@@ -24,7 +24,8 @@ the objective does not offer is stopped on day one.
    report and pause by rule ([placements](frequency-placements.md)).
 2. **Cap against audience size.** A cap of 3 a day on a small radius
    exhausts the audience inside the week. Write the potential reach
-   first; cap = reach target / potential reach, spread over the days.
+   first; cap = impressions wanted / potential reach, spread over the
+   days.
 3. **Dayparting.** Ad scheduling needs a lifetime budget
    [unverified]; a daily budget cannot be scheduled by hour. Choose
    the budget type before you promise dayparting.
@@ -38,8 +39,8 @@ the objective does not offer is stopped on day one.
 
 ## Refresh calendar
 
-About twenty ads over thirty nights tire by week two. Write a weekly
-count of new concepts, and the date each set is reviewed
+About twenty ads over thirty nights tire by week two [judgment]. Write a
+weekly count of new concepts, and the date each set is reviewed
 ([fatigue](frequency-placements.md)).
 
 ## Done when

@@ -4,8 +4,9 @@ Verified: 2026-12-11
 
 Tools: `meeting_call`, `meeting_contribute`, `meeting_close`. You chair
 kind `kickoff`. Only the chair may call and close it. This meeting is
-the team's own start. The client's kickoff is the Account Manager's;
-you never contact the client.
+the team's own start. No kickoff meeting is held with the client:
+questions go in writing through the Account Manager. You never contact
+the client.
 
 ## Trigger
 
@@ -25,11 +26,12 @@ five, swapped by scope:
 - `account-manager`: holds what the client said, decides and expects.
 - `marketing-strategist`: owns the logic the plan must keep.
 - `creative-director`: sizes the creative load and review slots.
-- `performance-lead`: any paid, search or email work, and tracking.
+- `performance-lead`: any paid or search work, and tracking.
 - `social-media-manager`: owns the channels, the calendar, the gaps.
 
-Swap in `web-developer` for a site, `costing-analyst` for a vendor or
-paid-heavy scope, `operations-manager` when capacity is the doubt. The
+Swap in `web-developer` for a site and `operations-manager` when
+capacity is the doubt. For a vendor or paid-heavy scope, bring your own
+cost sheet ([costing](../../costing/SKILL.md)). The
 `operations-manager` signs the plan later; do not seat them to
 pre-approve it. Leave out anyone with no task in the first 30 days.
 
@@ -140,8 +142,8 @@ a house method [judgment].
 - Restart after a two-week pause: a short one, the risks and dates
   only.
 - Capacity in doubt: seat the Operations Manager; never to pre-sign.
-- A client kickoff is needed: that is the Account Manager's meeting;
-  yours stays internal.
+- The client asks for a kickoff: none is held; the Account Manager
+  answers in writing and yours stays internal.
 
 ## Traps
 

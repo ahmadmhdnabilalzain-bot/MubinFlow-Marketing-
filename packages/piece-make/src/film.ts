@@ -71,7 +71,9 @@ async function settle(file: string, p: DeliveryProfile, log: Log) {
   if (norm) log.add("loudness", `film ${norm.beforeLufs} to `
     + `${norm.afterLufs} LUFS, true peak ${norm.afterTruePeakDb} dB in `
     + `${norm.passes.length} pass(es)`);
-  const ck = await checkFile(file, p);
+  // a piece made here is a reel or an ad: a plain film
+  const ck = await checkFile(file, p, { rateClass: "film" });
+  for (const w of ck.warnings ?? []) log.add("limits", w);
   if (!ck.ok) throw new Error(`the profile ${p.id} refuses the file: `
     + ck.differences.join("; "));
 }

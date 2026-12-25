@@ -62,9 +62,8 @@ eases down into a slow hero moment (with a slight push-in) and eases back out.
 Rates move on smooth ramps; the frame shown is the exact integral of the rate,
 so nothing repeats or skips outside the ramp.
 Never for: A photograph (it needs frames); slowing footage below 25 per cent
-unless it was shot at a high frame rate (blend smears, nearest stutters); a
-ramp on every shot; sound (the audio is not re-timed here: cue a hit on the
-slow-in frame).
+unless it was shot at a high frame rate (blend smears); a ramp on every shot;
+sound (the audio is not re-timed here: cue a hit on the slow-in frame).
 Languages: en and ar.
 
 Properties:
@@ -80,9 +79,8 @@ Properties:
 - `ramp` (whole number, 6 to 15, default 9): Frames of each ramp (6 to 15).
 - `slow` (whole number, 6 to 90, default 30): Frames held in the slow part (12
   to 45).
-- `blend` (one of nearest | blend, default "blend"): nearest repeats the
-  closest source frame; blend mixes two neighbours (smoother below 100 per
-  cent).
+- `blend` (one of blend, default "blend"): Frames between two source frames
+  are mixed, so none repeats.
 - `startFrame` (number, 0 to 100000, default 0): Source frame the clip starts
   at.
 - `slowZoom` (number, 1 to 1.2, default 1.06): Scale reached in the slow part;

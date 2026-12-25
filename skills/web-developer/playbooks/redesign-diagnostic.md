@@ -35,7 +35,7 @@ fresh build. [judgment]
 3. **Try the repair first.** For each "no" in step 1, name the smaller
    fix: add tracking, add an editor role, rewrite the form, fix the
    speed budget ([performance budget](../frameworks/performance-budget.md)).
-   Done when each fix carries a cost and a week count.
+   Done when each fix carries its effort and a week count.
 4. **Baseline the existing build before touching anything.** If a
    repository is supplied, follow step 0 of [engineering build](
    ../library/f4/engineering-build-to-handoff.md): `git status`, run

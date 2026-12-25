@@ -36,8 +36,9 @@ the choice from "Choosing".
   media [S13200]. A file with no TrimBox cannot be imposed.
 - Forms, signatures, comments, sound and video are not allowed;
   annotations outside the BleedBox may pass [S13200].
-- Rule: supply the flavour the printer names. Starting point: X-1a
-  when the printer is silent (see print basics), X-4 when the job has
+- Rule: supply the flavour the printer names. Starting point: CMYK
+  PDF/X-3 from our kit when the printer is silent (see print
+  basics), X-4 when the job has
   live transparency or managed colour and the printer's RIP is known
   to take it. When to depart: a printer that asks for "PDF/X-4" by
   name gets X-4, whatever this pack prefers.
@@ -53,12 +54,10 @@ the choice from "Choosing".
   K alone. A typical mix is 100K with 50 of each other ink; a cool
   black is about 70C 35M 40Y 100K and a warm black about 35C 60M 60Y
   100K [S13202].
-- Ink limit: a rule of thumb is no more than 240 per cent coverage on
-  normal paper, less on thin or picking paper [S13202]. Coated
-  profiles often allow 300 per cent (see print basics). The printer's
-  written figure for the stock wins over both; the difference is a
-  trap, not a contradiction: 300 is the ceiling a profile permits,
-  240 is the safe working figure when nobody has told you [judgment].
+- Ink limit: the printer's written figure for the stock wins. Without
+  one: 300 per cent coated, 280 uncoated, 240 when the paper is
+  unknown (see print basics). A rule of thumb gives 240 or less on thin
+  or picking paper [S13202].
 - Black text under 12 pt stays 100K alone; a rich black on small type
   puts four plates in register and fringes it (see print basics).
 - Rich black earns its cost on large solids and backlit panels, where
@@ -109,10 +108,11 @@ the choice from "Choosing".
 
 ## Choosing
 
-- X-1a, flattened by you: a flyer, card or poster with a plain
+- CMYK PDF/X-3 from our kit: a flyer, card or poster with a plain
   CMYK workflow and a printer who does not name a flavour. Misfit: a
   file with transparency effects you have not checked after
-  flattening; use X-4 if the printer takes it.
+  flattening; use X-4 if the printer asks for it. X-1a only when the
+  printer asks.
 - X-4: a printer that asks for it, or a file where transparency and
   managed colour matter. Misfit: an unknown RIP; ask first.
 - Rich black: a large dark solid on coated stock, backlit prints.

@@ -7,6 +7,9 @@ playbook says a written agreement is needed. This file lists the clauses. It
 is practice, not legal advice: the client's lawyer signs off a contract; the
 agent drafts the commercial terms.
 
+**Advice only: not a service we sell** (no influencer or creator
+work until talent signs up, 4so).
+
 ## When to use, and when not
 
 Use at every paid or gifted deal. Do not use for a creator who is only tagged

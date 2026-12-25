@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+**Packaging and in-store sampling are advice only: not a service we
+sell.**
+
 Load for packaged food, drink, household and personal-care brands sold
 through shelves, marketplaces and quick commerce. Rules live in
 compliance and industry-playbooks.
@@ -36,11 +39,11 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
    shape, device and sound; the campaign must show them in the first
    two seconds and on every frame of a still. A seasonal pack
    changes one cue, never the whole (the lead asset stays).
-2. **Pack and shelf.** Design the pack to be read at three metres
-   in a crowded fixture: one dominant colour block, one claim,
-   the brand name, and the variant name big. Arabic and English
-   share the front only if each stays legible. Test a mock pack on a
-   real shelf before sign-off ([production budgets](production-budgets.md)).
+2. **Pack and shelf.** Design the pack to be read at three metres in a crowded
+   fixture: one dominant colour block, one claim, the brand name, and the
+   variant name big. Arabic and English share the front only if each stays
+   legible. Test a mock pack on a real shelf before sign-off (the client's
+   team) ([production budgets](production-budgets.md)).
 3. **Retail-media creative** (marketplace, supermarket and quick-
    commerce sponsored slots): the thumbnail is the ad. Product large,
    brand clear, one reason to buy, no clutter. Keep the same asset
@@ -75,13 +78,13 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
 - The buyer is often the household shopper, not the consumer:
   a mother buying for children, a domestic helper buying from a list,
   a young adult buying in a dark store. Pick who the ad speaks to.
-- Arabic on pack is read first by many; set it by an Arabic
-  typographer, with the product name and variant clear
+- Arabic on pack is read first by many; code sets it, checked letter
+  by letter, with the product name and variant clear
   ([Arabic and Latin type](typography-arabic-latin.md)).
 - Halal status, ingredients and origin are decision information;
   state them only when held and verified.
-- Dialect: Gulf Arabic for warmth in social and radio; Modern
-  Standard Arabic on pack and for formal media.
+- Arabic is formal Modern Standard by default; a dialect only when the
+  client asks for it (4rh).
 
 ## What goes wrong
 

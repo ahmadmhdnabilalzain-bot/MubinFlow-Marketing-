@@ -33,7 +33,7 @@ lights for clean, professional visibility.",
 contrast, enhancing approachable, organic visuals.",
   "texture": "Clean high-definition video with polished indoor
 aesthetic and smooth gym environment depth.",
-  "people": "Virginia (Gina): Female personal trainer, dark hair tied
+  "people": "[Trainer]: Female personal trainer, dark hair tied
 back, wearing a black FitnGlam jacket and name tag, expressive face
 and gentle hand gestures; lip-sync matches voiceover perfectly
 throughout. Client/Presenter appearance in photo overlays.",

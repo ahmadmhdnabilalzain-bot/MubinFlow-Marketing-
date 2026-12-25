@@ -74,11 +74,10 @@ Do not ask "is 3D good". Ask one of the three, one at a time.
 
 ## When traffic is too low to test
 
-- Five-second and first-click tests on the scene and poster versions
-  with task-oriented people from the audience, if the client can bring
-  them (the pack does no recruiting); ask what the company does and
+- Five-second and first-click task-visitor runs on the scene and
+  poster versions (no recruiting); ask what the company does and
   where they would click to ask for a quote or demo.
-- Moderated tasks on a phone: "find out whether this fits a company of
+- Task-visitor runs on a phone: "find out whether this fits a company of
   your size and ask for a call". Watch for hesitation at the scroll
   section and for the person who reaches for the sticky navigation.
 - Session replay (with consent and masking) on a sample, looking for
@@ -93,7 +92,8 @@ Do not ask "is 3D good". Ask one of the three, one at a time.
 - Report enquiries by tier, not only the average.
 - Never write "3D raises conversion". Write what the arm showed, its
   interval, the guardrails, and what was not tested.
-- A hero decision belongs to the owner when it changes what the public
-  sees under the brand; bring the evidence and a recommendation.
+- A hero decision belongs to the client's authorised user when it
+  changes what the public sees under their brand; bring the evidence and
+  a recommendation.
 
 Sources hold the studies; none is a UAE test.

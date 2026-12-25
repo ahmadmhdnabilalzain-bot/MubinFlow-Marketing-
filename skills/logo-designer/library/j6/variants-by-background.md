@@ -55,8 +55,8 @@ follows the page's setting, so also set a class for a manual toggle.
 - Do not invert: invert turns a green into a pink and a shadow into
   a glow. Pick the light brand colour for dark.
 - Gradients: flatten to one stop or move to the light end.
-- Photograph grounds: place the mark on a calm area, or on a plain
-  panel; never over a busy face or text.
+- Photograph grounds: place the mark on a calm area in the white or
+  one-colour variant; never over a busy face or text, on no plate.
 - Mid grounds (grey 40 to 60 per cent luminance) fail both black and
   white; use a panel or the brand's dark.
 
@@ -80,8 +80,8 @@ in the browser's own dark mode.
   fit email (clients strip styles) or print. Why not two files:
   fewer files, one source.
 - Two files by name: fits email, social, print; more to keep.
-- Panel behind a full-colour mark: fits photographs and mid grounds;
-  a crude fix, loses elegance. Nearest alternative: a white variant.
+- White or one-colour variant: fits photographs and mid grounds; no
+  floating plate behind the mark (4ai).
 
 ## Worked example (invented)
 

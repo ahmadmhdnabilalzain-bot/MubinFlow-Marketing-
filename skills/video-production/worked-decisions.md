@@ -122,14 +122,14 @@ smooth: `viewer-or-check`.
 
 Situation: the hero shot is a pour; the editor wants slow motion for
 its last seconds. The packing room has LED lights; the project rate
-is 25 fps.
+is 30 fps.
 
-Options: pour at 25 fps; pour at 60 fps; pour at 120 fps as a separate
+Options: pour at 30 fps; pour at 60 fps; pour at 120 fps as a separate
 slow-motion clip.
 
-Senior choice: the talking beats at 25 fps, 1/50 shutter, lamps on;
-the pour as its own clip at 60 fps, shutter 1/100, conformed to 25
-fps in the edit for about 2.4 times slower motion. Not 120 fps indoors
+Senior choice: the talking beats at 30 fps, 1/100 shutter, lamps on;
+the pour as its own clip at 60 fps, shutter 1/100, conformed to 30
+fps in the edit for 2 times slower motion. Not 120 fps indoors
 under LED.
 
 Why: under 50 Hz mains the lamps pulse at 100 per second, so the
@@ -151,8 +151,8 @@ date readable.
 Options: generate the orbit from the photograph; generate a slow push
 only; shoot a locked clip of the bag with the roast date.
 
-Senior choice: shoot it (a 10 minute set-up, locked phone, window
-light). If a generated clip is wanted, a slow push inside the
+Senior choice: ask the client to film it (a 10 minute set-up, locked
+phone, window light). If a generated clip is wanted, a slow push inside the
 photograph is the only move it supports.
 
 Why: an orbit from one photograph is invention: the model must supply
@@ -189,8 +189,9 @@ Ain; Khalid asks for an apology video from him, posted today.
 Options: a founder apology video; a reply in the comments; a private
 call; a statement post.
 
-Senior choice: no video now. A person calls the customer, fixes the
-visit, and replies in the comments with a short, factual line. Make
+Senior choice: no video now. Khalid's own person contacts the customer
+and fixes the visit, and replies in the comments with a short, factual line.
+Make
 no video until the facts are known and Khalid has decided; later, a
 process video may help.
 
@@ -218,7 +219,7 @@ hold. A second, Arabic-voice cut is made only if the Arabic segment
 performs apart from the English one.
 
 Why: two cuts add an edit and a review per language, and each needs its
-own word count (Arabic 110 to 150 words a minute, not the English
+own word count (Arabic 110 to 130 words a minute, not the English
 figure). With little speech one cut costs less and the Arabic line is
 not a translation but written for the viewer ([captions.md](captions.md),
 [uae-market](../uae-market/SKILL.md)). The machine Arabic check and the reader

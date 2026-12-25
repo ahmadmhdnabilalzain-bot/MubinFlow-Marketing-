@@ -1,6 +1,7 @@
 // The words of a post: the released copy, whole. Never cut and never
 // taken from a copy that is not released; longer than the platform
 // takes, the piece waits for new words.
+import { marketingLanguageCodes } from "@payroll/contract";
 import { checkCopyFor } from "@payroll/marketing-delivery-profiles";
 
 type Body = Record<string, any>;
@@ -22,7 +23,7 @@ export function wordsOf(copy: Copy | undefined, planned: boolean,
     return planned ? NOT_YET : { words: String(said.hook ?? "") };
   }
   if (copy.envelope.status !== "released") return NOT_YET;
-  const want = said.language === "both" ? ["en", "ar"] : [said.language];
+  const want = marketingLanguageCodes(String(said.language));
   const assets: Body[] = copy.body.assets ?? [];
   const lines = want.map((lang) => {
     const a = assets.find((x) => x.language === lang);

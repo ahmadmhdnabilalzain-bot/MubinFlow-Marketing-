@@ -83,6 +83,8 @@ export type SessionRequest = {
   runKey?: string;
   dispatch(name: string, input: unknown): Promise<ToolReply>;
   emit(e: SessionEvent): void;
+  /** Called once when the answer begins (the cache can then be read). */
+  started?: () => void;
 };
 
 /** How a session ended. */

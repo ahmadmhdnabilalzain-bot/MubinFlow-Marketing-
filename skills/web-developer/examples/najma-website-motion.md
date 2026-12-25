@@ -33,6 +33,10 @@
 
 ## Choice
 - Winner: both-depth
+- Depth: live 3D; the clinic's own whitening kit box (`kit-packshot`) turns
+  on the Home page, from the model the clinic supplied. Why: a patient can
+  see the real box they would take home, which the drifting layers alone
+  cannot show.
 - Why: it gives the hero depth on the approved pictures without hiding
   the booking button.
 - Approved by: `creative-director`, 2027-06-23

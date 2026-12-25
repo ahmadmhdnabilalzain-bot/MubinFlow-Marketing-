@@ -4,6 +4,7 @@
 // themselves, through the package runner against a product store kept
 // beside the order file, and filed on the order the way `step` files a
 // record. The client's approval is only ever a typed confirming word.
+import { withOrderFile } from './sector-bar-door.mjs';
 import { onCardPath } from './card-path.mjs';
 import { reportBarFaults } from './client-memory-hooks.mjs';
 import fs from 'node:fs';
@@ -33,9 +34,11 @@ import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
+import { secondRead } from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { documentMark, trailOf } from './approval-gate.mjs';
+import { inRuleStep } from './rule-binding.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -122,6 +125,7 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let life = { ...first, artifact };
   let revised = false;
   let returns = 0;
+  let limit = MAX_RUNS;
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
@@ -150,8 +154,18 @@ export async function makeDoc(w, artifact, first, base, deps) {
           version: doc.record.envelope.version };
       }
     }
-    if (!next || runs.length >= MAX_RUNS) {
-      return stood(artifact, at, life, runs);
+    if (!next || runs.length >= limit) {
+      if (at !== 'changes-requested' || !deps.secondRead) {
+        return stood(artifact, at, life, runs);
+      }
+      const { back: why } = returnedOf(doc.record.envelope, life.signer);
+      const read = await secondRead({ artifact, life, doc, base, deps,
+        reasons: [...why.notes, ...why.blocking] });
+      if (read.why) return { runs, why: read.why };
+      // one remake and one reading by the same signer, at the same bar
+      next = read.next;
+      limit = runs.length + 2;
+      returns = 0;
     }
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
@@ -338,8 +352,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   if (artifact === 'website-concept-pictures' && onCardPath(order)) {
     return makeCardPictures(fileName);
   }
+  // every seat of the step is sent the step's rules (4vc)
+  const asStep = (fn) => inRuleStep(artifact, fn);
   const council = artifact === 'website-concept'
-    ? await councilOf(order, opts) : undefined;
+    ? await asStep(() => councilOf(order, opts)) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
     jobFolder: folder, opts, file: fileName, signed: council?.signed
@@ -364,14 +380,15 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {
-      return await makeConcept(w, fileName, order, life, base, d, council);
+      return await asStep(() => makeConcept(w, fileName, order, life, base,
+        d, council));
     }
     if (artifact === 'concept-preview') {
       return await makePreview(w, fileName, order, life, { ...d, opts });
     }
     if (SITE_DOCS.includes(artifact)) {
-      return await makeSiteDoc(w, fileName, order, { ...life, artifact },
-        base, d, { makeDoc, file, supersede });
+      return await asStep(() => makeSiteDoc(w, fileName, order, { ...life,
+        artifact }, base, d, { makeDoc, file, supersede }));
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
@@ -387,7 +404,8 @@ async function makeCardPictures(file) {
     + 'card, USD 0');
 }
 
-/** The dispatch of `make` and `signoff` from the flow tool. */
+/** The dispatch of `make` and `signoff` from the flow tool; every
+ * website call of either carries the order's sector bar (5af). */
 export const makeDispatch = (cmd, fileName, artifact, opts, deps) =>
-  (cmd === 'signoff' ? signoffCommand : makeCommand)(fileName, artifact,
-    opts, deps);
+  withOrderFile(fileName, () => (cmd === 'signoff' ? signoffCommand
+    : makeCommand)(fileName, artifact, opts, deps));

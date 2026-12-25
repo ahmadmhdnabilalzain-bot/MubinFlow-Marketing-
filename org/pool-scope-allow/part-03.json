@@ -4,7 +4,6 @@
       "dir": "skills/marketing-strategist/frameworks",
       "file": "crisis-and-complaint-response.md",
       "text": [
-        "client contact on the phone, all scheduled p",
         "1. Pause every scheduled post and every live",
         "type, stop scheduled posts, hold paid ads on"
       ],
@@ -58,7 +57,7 @@
       "text": [
         "- Google Business Profile posts can be sched"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -68,7 +67,7 @@
         "- Posts can be scheduled and repeated weekly",
         "- Weekly offer: Offer post with title, dates"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -79,7 +78,7 @@
         "- A scheduler that sends PNG fails the feed",
         "bytes go there, not to the media endpoint. A"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -88,7 +87,7 @@
       "text": [
         "and posts can be scheduled from the composer"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -97,7 +96,7 @@
       "text": [
         "- Daily scheduling: Threads cap is 250 posts"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -107,7 +106,7 @@
         "- The scheduler says \"posted\" while the post",
         "hand. Not worth promising scheduled public p"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -116,7 +115,7 @@
       "text": [
         "publish, schedule or upload by API, or for f"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -125,7 +124,7 @@
       "text": [
         "2. Pausing a campaign but not its scheduled"
       ],
-      "services": ["seo-geo","social-campaigns"],
+      "services": ["seo-geo", "social-campaigns"],
       "reason": "stop rule: hold scheduled posts in a crisis"
     },
     {
@@ -165,8 +164,8 @@
       "dir": "skills/scrapecreators",
       "file": "recipes-community.md",
       "text": [
-        "For the community manager. Public comments o",
-        "community manager's queue. Prefer the platfo"
+        "For community work by the social media manag",
+        "social media manager's queue. Prefer the pla"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -185,9 +184,9 @@
       "dir": "skills/social-listening",
       "file": "crisis-thresholds.md",
       "text": [
-        "community manager's crisis playbook; this fi",
-        "claim). Tell the community manager and the a",
-        "community manager pauses scheduled posts, th"
+        "community pack's crisis playbook; this file ",
+        "claim). Tell the social media manager and th",
+        "social media manager pauses scheduled posts,"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -196,7 +195,7 @@
       "dir": "skills/social-listening",
       "file": "privacy-and-terms.md",
       "text": [
-        "community manager; do not publish them in a"
+        "social media manager; do not publish them in"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -216,15 +215,6 @@
       "text": [
         "return; in-feed video ranked first for comme",
         "reach and shares; video for comments and DMs"
-      ],
-      "services": ["social-content"],
-      "reason": "hand-off to another role, no how-to taught"
-    },
-    {
-      "dir": "skills/social-media-manager/frameworks",
-      "file": "launch-sequence.md",
-      "text": [
-        "- Seats: the lead (you), a community manager"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -253,15 +243,6 @@
       "text": [
         "`engagement-log` with topic tags, DM and com",
         "- Comments and DMs are logged by the communi"
-      ],
-      "services": ["social-content"],
-      "reason": "hand-off to another role, no how-to taught"
-    },
-    {
-      "dir": "skills/social-media-manager/playbooks",
-      "file": "live-and-event-coverage.md",
-      "text": [
-        "- Community manager's extra evening hours ="
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"

@@ -184,29 +184,31 @@ set against the baseline. [judgment]
 | Enquiries (form, call) | analytics | under 60% for 7 days |
 | Robots, noindex | fetch every 15 min | any live block on a template |
 
-A single trigger hit means the owner stops and decides within an
-hour: fix forward if the cause is a rule, roll back if it is not
-understood. A rollback keeps the new site built and puts the redirects
-and DNS back.
+A single trigger hit means the client's named rollback owner stops
+and decides within an hour: fix forward if the cause is a rule, roll
+back if it is not understood. A rollback keeps the new site built and
+puts the redirects and DNS back.
 
 ## Launch runbook by clock time
 
 Use the client's local time (UAE is UTC+4). Pick a low-traffic day and
 a morning start, so the team works in daylight with the vendor awake.
+Rows marked SEO are yours to specify and read; the client's admin or the
+web-developer runs the property, sitemap and URL actions.
 
 | Time | Step | Owner | Done when |
 | --- | --- | --- | --- |
-| T-7 days | Lower DNS TTL to 300 s; freeze content | Developer | TTL live |
+| T-7 days | Lower DNS TTL to 300 s; freeze content | Client admin | TTL live |
 | T-1 day | Full crawl of staging; rehearsal logged | SEO | thresholds green |
 | 06:00 | Code freeze; backups; rollback tested | Developer | restore proved |
 | 07:00 | Verify new property in Search Console | SEO | verified |
-| 08:00 | Switch DNS or edge; redirects on | Developer | rules live |
+| 08:00 | Switch DNS or edge; redirects on | Client admin | rules live |
 | 08:30 | Sample 500 old URLs: one hop to 200 | SEO | 100% pass |
 | 09:00 | Fetch robots, check canonicals, hreflang, noindex | SEO | no block |
 | 09:30 | Submit sitemaps, split by template | SEO | accepted |
 | 10:00 | Analytics, forms and calls tested live | Developer | firing |
 | 12:00 | First log read: 5xx, 404, redirects | SEO | under triggers |
-| 17:00 | Go-on or rollback call | Owner | decision logged |
+| 17:00 | Go-on or rollback call | Client | decision logged |
 | Day 2 to 3 | Change of Address if domain move, proven | SEO | submitted |
 | Day 3, 7, 14 | Crawl Stats, clicks, enquiries vs triggers | SEO | sent |
 

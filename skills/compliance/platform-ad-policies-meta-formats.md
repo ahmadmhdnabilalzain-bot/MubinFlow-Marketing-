@@ -68,8 +68,8 @@ names influencer marketing and AI use as core areas [S170].
   [judgment]. Counts are dated
   ([endorsements](comparative-and-endorsements.md)). No review written
   by the advertiser as a customer.
-- **Us versus them.** Check: every row provable; the comparative file
-  for any named rival; no invented "others".
+- **Us versus them.** Check: every row provable; name no rival, name
+  the category; no invented "others".
 - **Offers, bundles, price anchors.** Check: the "was" price was
   charged; dates and conditions shown; prices in AED; discount permit
   where required ([consumer protection](consumer-protection.md)).

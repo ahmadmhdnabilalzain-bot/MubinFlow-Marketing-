@@ -7,7 +7,7 @@
 // history through the store, as `signoff` logs an approval. Everything
 // that reads the suite (`suiteRecordOf`) applies the amendments over
 // the signed brief. Refused input changes nothing.
-import { DEFAULT_LANGUAGES, inScope } from './scope-languages.mjs';
+import { inScope } from './scope-languages.mjs';
 import fs from 'node:fs';
 import {
   logEvent, openMakeHost, refuse, uae,
@@ -17,7 +17,9 @@ import {
 } from './concept-more.mjs';
 
 export const KINDS = ['product', 'page', 'service', 'launch-date',
-  'language', 'brand', SET_KIND, ADJUST_KIND];
+  'language', 'brand', 'opening', SET_KIND, ADJUST_KIND];
+/** The four moments of an opening (LEDGER 5cd). */
+export const OPENING = ['arrival', 'pointer', 'hover-focus', 'press'];
 export const LANGUAGES = ['en', 'ar', 'ur', 'hi', 'ru', 'zh'];
 export const BRAND_ITEMS = ['name', 'logo', 'colours', 'fonts', 'tone',
   'tagline', 'guidelines'];
@@ -67,6 +69,19 @@ function widerProblems(c, at) {
   return out;
 }
 
+/** A moment of the opening is one of four, in the client's own words:
+ * a part of what they said, never ours. */
+function openingProblems(c, at, said) {
+  if (c.kind !== 'opening') return [];
+  const which = `${at}: opening "${c.name}"`;
+  return [
+    ...(OPENING.includes(c.name) ? []
+      : [`${which}: moment must be one of ${OPENING.join(', ')}`]),
+    ...(word(c.to) && String(said).includes(c.to.trim()) ? []
+      : [`${which}: "to" is not in --said word for word`]),
+  ];
+}
+
 /** Why one change is refused; [] when it stands. */
 export function changeProblems(c, n) {
   const at = `change ${n}`;
@@ -105,7 +120,8 @@ export function amendProblems(said, by, changes, order) {
   if (changes.filter((c) => c?.kind === 'launch-date').length > 1) {
     out.push('one amendment carries one launch date');
   }
-  changes.forEach((c, i) => out.push(...changeProblems(c, i + 1)));
+  changes.forEach((c, i) => out.push(...changeProblems(c, i + 1),
+    ...openingProblems(c ?? {}, `change ${i + 1}`, said)));
   out.push(...moreSetProblems(order, changes), ...adjustProblems(changes));
   return out;
 }
@@ -140,19 +156,20 @@ const describe = (c) => `${c.action} ${c.kind} "${c.name}"${c.was
 const changesOfKind = (order, kind) => amendmentsOf(order).flatMap((a) =>
   a.changes).filter((c) => c.kind === kind);
 
+/** The client's latest words for each moment of the opening. */
+export const openingOf = (order) => Object.fromEntries(
+  changesOfKind(order, 'opening').map((c) => [c.name, c.to]));
+
 /** The launch date the client last set by amendment, or undefined. */
 export const launchDateOf = (order) => changesOfKind(order, 'launch-date')
   .at(-1)?.to;
 
 /** The languages after the amendments over `base` (the brief's). */
-export function languagesOf(order, base = ['en', 'ar']) {
+export function languagesOf(order, base = []) {
   const set = new Set(base);
   for (const c of changesOfKind(order, 'language')) {
     if (c.action === 'add') set.add(c.name);
-    // LEDGER 4rs: English and Arabic are never taken out of scope
-    if (c.action === 'remove' && !DEFAULT_LANGUAGES.includes(c.name)) {
-      set.delete(c.name);
-    }
+    if (c.action === 'remove') set.delete(c.name);
   }
   return inScope([...set]);
 }

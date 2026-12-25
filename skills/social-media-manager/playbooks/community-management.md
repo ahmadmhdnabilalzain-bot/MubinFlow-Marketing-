@@ -3,6 +3,8 @@
 ## Trigger
 
 Onboarding a channel, a quarterly review, or a new incident type.
+Replies belong to the ads management service (4uo); the content service
+sends none, and these rules then serve the client's own team.
 Output: `community-rules`, signed off by the Account Manager, and
 `engagement-log` entries every shift.
 
@@ -20,11 +22,10 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
 2. Write the voice in four lines: tone, three words to use, three to
    avoid, Arabic register. Done when the Copywriter confirms.
 3. Fill the response matrix: types, handler level, window, pattern.
-   Windows: start from the consumer expectation that about
-   three-quarters want a reply within a day [S13][S14], then set
-   tighter windows for service businesses (see the matrix) because the
-   expectation is a floor [judgment]. Done when every type has a window
-   and an owner.
+   Windows: the ads management service answers comments and DMs within
+   15 minutes, any hour, from the client's reply sheet (Meta channels,
+   not WhatsApp); a platform's own 24-hour window still applies to late
+   messages. Done when every type has a window and an owner.
 4. Write moderation rules: hide, delete, block, report; keyword lists
    in Arabic, English and transliterated forms; set the platform filters
    ([S45] for YouTube, [S91] for TikTok ad comments). Done when the

@@ -5,7 +5,7 @@
 - Author: `account-manager`
 - Status: released
 - Built from: `status-report` v6, `performance-report` v5, `client-update` v5
-- Release: the agency's duty person, 2026-06-09, level 1
+- Release: shown in the client's app inbox, 2026-06-09
 
 ## Headline
 
@@ -20,8 +20,7 @@ Reem: we need your approval of three medical statements by Thursday 2026-06-11,
 
 ## Meeting
 
-2026-06-08, 30 minutes. Attendees: Faisal, operations manager;
-`account-manager`; `performance-lead`. Next meeting: 2026-06-15, 10:00.
+None: we hold no meetings; this update is written only.
 
 ## Decisions made
 

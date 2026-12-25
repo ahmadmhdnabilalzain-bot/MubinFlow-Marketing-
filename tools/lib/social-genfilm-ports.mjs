@@ -1,16 +1,24 @@
 // The real doors of the generated film (social-genfilm.mjs): Nano Banana
 // 3 for the speaker's picture, fal speech for the voice, Happy Wan for
 // the shots, ffmpeg for the join, video-tools for the animatic, the
-// last frame and the mouth and face measures, the dub route for `dub`.
+// last frame and the mouth and face measures.
 // Every paid call is metered by the usage gateway under the order's job
 // and names a plan call that carried the pool (the order's own writer
 // call, LEDGER 4tz). `via: 'loop'` runs each shot through the
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { directDoor } from './social-genfilm-mend.mjs';
+import { compareBarDoor } from './film-bar-door.mjs';
+import { titlePorts } from './social-genfilm-title-ports.mjs';
+import { REEL } from './social-genfilm-shape.mjs';
+import { distinctFrames, measureRate } from './frame-measure.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
+import { FPS } from './social-genfilm-rules.mjs';
+import { partsPorts } from './social-genfilm-parts-ports.mjs';
+import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
@@ -41,11 +49,6 @@ export function planIdOf(jobsRoot, job) {
   return hit?.callId;
 }
 
-const ffmpeg = (args) => {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
-    { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
-};
 const probe = (file) => {
   const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames',
     '-select_streams', 'v:0', '-show_entries', 'stream=width,height,'
@@ -57,12 +60,30 @@ const probe = (file) => {
     width: s.width, height: s.height, frames: Number(s.nb_read_frames) };
 };
 
+const rateOf = (file) => {
+  const [num, den] = spawnSync('ffprobe', ['-v', 'error', '-select_streams',
+    'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'csv=p=0',
+    file], { encoding: 'utf8' }).stdout.trim().split('/').map(Number);
+  return Math.round((num / den) * 1000) / 1000;
+};
+
+/** The last frame shown before `at` seconds, as a picture. */
+const frameAt = (file, at, out) => ffmpeg(['-ss', String(at - 1 / FPS),
+  '-i', file, '-frames:v', '1', out]);
+
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
- * given a silent track, every shot scaled to 1080 x 1920 at 30 fps. */
-export function joinShots(files, out) {
+ * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
+ * shot under 24 is refused: no frame is repeated to reach the rate. */
+export function joinShots(files, out, { width: w, height: h } = REEL) {
+  for (const f of files) {
+    const rate = rateOf(f);
+    if (!(rate >= FPS - 0.05)) throw new Error(`${path.basename(f)} has `
+      + `${rate} frames a second, under ${FPS}: a frame is never repeated `
+      + 'to reach the rate; make the shot again');
+  }
   const inputs = files.flatMap((f) => ['-i', f]);
-  const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
-    + `original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1[v${i}]`
+  const parts = files.map((_f, i) => `[${i}:v]scale=${w}:${h}:force_`
+    + `original_aspect_ratio=increase,crop=${w}:${h},fps=${FPS},setsar=1[v${i}]`
     + `;[${i}:a]aresample=44100,aformat=channel_layouts=stereo[a${i}]`);
   const cat = files.map((_f, i) => `[v${i}][a${i}]`).join('')
     + `concat=n=${files.length}:v=1:a=1[v][a]`;
@@ -90,31 +111,44 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
   '-show_entries', 'format=duration', '-of', 'csv=p=0', file],
 { encoding: 'utf8' }).stdout.trim() * 1;
 
+/** The words every plate prompt holds (given to its writer). */
+const PLATE = 'Editorial photograph, natural light, no text, no letters, '
+  + 'no logos, no people\'s faces.';
+
 /** The fal operation of one shot, planned and priced, nothing sent:
  * the start frame, the end frame, the tagged pictures and the voice go
  * in as uploads and are checked against the endpoint's schema (`m` is
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
-  end, refs, audio, source, sourceSeconds }) {
+  end, refs, audio, source, sourceSeconds, size = '720p',
+  model = 'happy_wan', video, ratio = '9:16' }) {
+  const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
     const u = m.makeUpload(field, label, bytes);
     if (u.ok === false) throw new Error(u.message);
     ups.push(u);
   };
-  if (start) add('start_image_url', 'start', start);
+  if (start) add(muse ? 'image_url' : 'start_image_url', 'start', start);
   if (end) add('end_image_url', 'end', end);
   for (const [i, r] of (refs ?? []).entries()) add(
     'reference_image_urls', `reference-${i + 1}`, r);
   if (audio) add('reference_audio_urls', 'voice', audio);
   if (source) add('video_url', 'source', source);
+  // the blocking clip: Muse's video-to-video, Happy Wan's video reference
+  if (video) add(muse ? 'video_urls' : 'reference_video_urls', 'blocking',
+    video);
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
-  return m.planFalOp('happy_wan', fn, { prompt, duration: secs,
-    resolution: '480p', ...(ext ? {} : { aspect_ratio: '9:16' }),
-    audio: true }, { check, uploads: ups,
-    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
+  // Muse makes 720p only (a 1080p film enlarges it by a plain resize), has
+  // no sound switch and calls an extension continue-video
+  return m.planFalOp(model, muse && ext ? 'continue-video' : fn, { prompt,
+    duration: secs, resolution: muse ? '720p' : size,
+    ...(ext ? {} : { aspect_ratio: ratio }),
+    ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
+    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : video
+      ? { facts: { inputSeconds: secs } } : {}) });
 }
 
 /** The real ports. `o`: { job, jobsRoot, dir, brief ({ business,
@@ -128,13 +162,15 @@ export async function genFilmPorts(o) {
     'packages/host-prod/src/note-source.ts');
   const check = await motionNoteCheck()('agency');
   if (!check) throw new Error('the reference notes are not on disk');
-  const ctx = () => ({ client: 'agency', key: 'x', http: gatedHttp,
+  // `o.http` stands in for the providers in a run that must send nothing
+  const ctx = () => ({ client: 'agency', key: 'x',
+    http: o.http ?? gatedHttp,
     timeoutMs: 900_000, filmDelivery: 'inline', ceilings: {},
     checklist: CHECKLIST, references: [], planId: planIdOf(o.jobsRoot,
       o.job), sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     jobs: paidJobsDir() });
   const metered = (step, fn) => withUsage({ job: o.job, step,
-    role: 'media-generation', service: 'social-content',
+    role: 'generation-specialist', service: 'social-content',
     root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
   const send = async (step, op, run = m.runFalOp) => {
     const got = await metered(step, () => run(ctx(), op));
@@ -148,7 +184,7 @@ export async function genFilmPorts(o) {
     const { generateWith } = await import('./gen-loop-ports.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     const ask = o.ask ?? ((c) => withUsage({ job: o.job,
-      step: `social-film-${c.step}`, role: 'media-generation',
+      step: `social-film-${c.step}`, role: 'generation-specialist',
       service: 'social-content', root: o.jobsRoot },
     () => claudeAsk(c)));
     const r = await generateWith({ actions: ACTIONS,
@@ -161,37 +197,60 @@ export async function genFilmPorts(o) {
     return { bytes: r.content, costUsd: r.costUsd };
   };
   return {
-    /** A dub's price by seconds, for the film's recorded estimate. */
-    budget: async () => ({
-      dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
-    animatic: (shots, out) => vt.animatic(shots, out,
-      { width: 540, height: 960 }),
+    parts: partsPorts(o),
+    ...titlePorts(),
+    brief: o.brief,
+    animatic: (shots, out, s = REEL) => vt.animatic(shots, out,
+      { width: s.width / 2, height: Math.round(s.height / 4) * 2 }),
     seconds: async (f) => seconds(f),
     lastFrame: (f, out) => vt.lastFrame(f, out),
-    join: async (files, out) => joinShots(files.map(withSound), out),
+    frameAt: async (f, at, out) => frameAt(f, at, out),
+    join: async (files, out, s) => joinShots(files.map(withSound), out, s),
     probe: async (f) => probe(f),
+    rate: (f, holds) => measureRate('cinematic', f, holds),
+    distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
+    direct: directDoor(filmJudges(o)),
+    compareBar: compareBarDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
     async picture({ prompt, ratio = '9:16' }) {
-      const op = planned(m.planFalEndpoint(NB3, { prompt: `${prompt} `
-        + 'Editorial photograph, natural light, no text, no letters, no '
-        + 'logos, no people\'s faces.', aspect_ratio: ratio,
-      resolution: '2K', num_images: 1, output_format: 'png' },
-      { check, uploads: [] }));
-      const got = await send('social-film-plate', op);
-      return { bytes: Buffer.from(got.files[0]), standIn: false,
-        costUsd: got.cost / 1e6 };
+      const made = await loop('picture', prompt, async (text) => {
+        const op = planned(m.planFalEndpoint(NB3, { prompt: text,
+          aspect_ratio: ratio, resolution: '2K', num_images: 1,
+          output_format: 'png' }, { check, uploads: [] }));
+        const got = await send('social-film-plate', op);
+        const bytes = Buffer.from(got.files[0]);
+        return { content: bytes, bytes, files: [{ name: 'plate.png',
+          bytes }], note: 'the plate', costUsd: got.cost / 1e6 };
+      }, { model: 'nano_banana_3', fixed: [PLATE] });
+      return { bytes: made.bytes, standIn: false, costUsd: made.costUsd };
     },
     /** The speaker or the guest: a cast and judged person, on every
      * door (4zi). */
-    portrait: ({ look }) => metered('social-film-speaker', () =>
-      judgedPortrait({ look, brief: o.brief, job: o.job, dir: o.dir,
+    portrait: ({ look, shape }) => metered('social-film-speaker', () =>
+      judgedPortrait({ look, shape, brief: o.brief, job: o.job, dir: o.dir,
         tail: ONE_FACE })),
-    async speech({ text, voice, language }) {
-      const op = planned(m.planFalSpeech({ text, voice, language }));
-      const got = await send('social-film-voice', op, m.runFalSpeech);
-      return { bytes: Buffer.from(got.bytes), costUsd: got.cost / 1e6 };
+    /** The voice seat casts one voice from the live list (free reads),
+     * for the character in the prepared list, and says why. */
+    async castVoice({ film, list }) {
+      const { castVoice, voicePlan, wantOf } = await import(
+        './voice-cast.mjs');
+      await voicePlan({ read: o.account });
+      const { pickVoice } = await import('./voice-cast-seat.mjs');
+      return castVoice({ want: wantOf(film, list), list: o.voiceList,
+        pick: (rows, want) => pickVoice({ o, rows, want }) });
+    },
+    /** The film-editor seat picks the bed from the licensed library. */
+    async castBed({ film, rows }) {
+      const { pickBed } = await import('./bed-cast-seat.mjs');
+      return pickBed({ o, film, rows });
+    },
+    async speech(line) {
+      const { voicePlan } = await import('./voice-cast.mjs');
+      await voicePlan({ read: o.account });
+      const { speakFilm } = await import('./social-genfilm-speech.mjs');
+      return speakFilm(line, { o, ctx, metered, loop });
     },
     /** take-check of the made voice: its length against the words and
      * the words read back by Scribe on fal. A measure, not a verdict
@@ -211,13 +270,14 @@ export async function genFilmPorts(o) {
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
     async shot(a) {
+      const filmModel = a.model ?? 'happy_wan';
       return loop('film', a.prompt, async (text) => {
         const op = planned(planShotOp(m, check, { ...a, prompt: text }));
         const got = await send('social-film-shot', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      });
+      }, { model: filmModel });
     },
     /** A client's clip made again (f-restyle): Muse video-to-video for
      * a new look, Happy Wan with the clip as motion reference. */
@@ -228,7 +288,7 @@ export async function genFilmPorts(o) {
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the clip made again', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      });
+      }, { model: a.mode === 'restyle' ? 'muse_video_2_0' : 'happy_wan' });
     },
     /** The retry ladder (takes-ladder): the next step for a shot's
      * takes; the ceiling per shot is one dollar of takes. */
@@ -238,7 +298,9 @@ export async function genFilmPorts(o) {
     readAt: (await mod('packages/media-gen/src/fal-ops.ts')).FAL_READ_ON,
     secrets: () => [process.env.FAL_KEY, process.env.FAL_API_KEY,
       process.env.ELEVENLABS_API_KEY, o.brief?.business].filter(Boolean),
-    ...(await finishPorts({ async music({ prompt, seconds: secs }) {
+    ...(await finishPorts({ musicPlanInPlace: o.musicPlanInPlace,
+      brief: o.brief,
+      async music({ prompt, seconds: secs }) {
       const { elevenMusic } = await mod(
         'packages/media-gen/src/eleven-music.ts');
       const { MUSIC_MODELS } = await mod(
@@ -249,13 +311,24 @@ export async function genFilmPorts(o) {
         component: 'film', kind: 'music', provider: 'elevenlabs',
         model: MUSIC_MODELS[0], requestSheet: '', asked: { format: 'mp3',
           lengthSeconds: Math.max(3, Math.ceil(secs)) } };
-      const sheet = { sheet: 1, kind: 'music', instrumental: true,
-        prompt: `${prompt} Instrumental only, no voice.` };
-      const got = await metered('social-film-score', () => elevenMusic
-        .generate({ ...ctx(), key }, req, sheet));
-      if (got.ok === false) throw new Error(got.message);
-      return { bytes: Buffer.from(got.made.bytes),
-        costUsd: got.made.cost / 1e6 };
+      // every take the loop renders is paid for, so all are counted
+      let spent = 0;
+      const made = async (text) => {
+        const sheet = { sheet: 1, kind: 'music', instrumental: true,
+          prompt: text };
+        const got = await metered('social-film-score', () => elevenMusic
+          .generate({ ...ctx(), key }, req, sheet));
+        if (got.ok === false) throw new Error(got.message);
+        spent += got.made.cost / 1e6;
+        const bytes = Buffer.from(got.made.bytes);
+        return { content: bytes, bytes, files: [], note: 'the music bed' };
+      };
+      // the music producer's seat writes the prompt, the maker's guide
+      // before it and before its judge (5aw)
+      const bed = await loop('sound', prompt, made, {
+        model: MUSIC_MODELS[0], actions: ['music-sound'],
+        fixed: ['Instrumental only, no voice.'] });
+      return { bytes: bed.bytes, costUsd: spent };
     } })),
     /** The completed scene read through the media-gen film lint (free,
      * local): a refusal stops the film before any call is paid for;
@@ -277,53 +350,7 @@ export async function genFilmPorts(o) {
       fs.writeFileSync(png, ref);
       return vt.faceHold(png, files, { python: o.python });
     },
-    async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
-      const c = () => ctx();
-      // a film the re-timing model cannot take is refused before the dub
-      // is paid for, not after (media-gen relipFilmCheck)
-      const bad = m.relipFilmCheck(secs);
-      if (bad) throw new Error(bad.message);
-      let held;
-      const r = await loop('film', m.RELIP_PROMPT, async () => {
-        const dub = await metered('social-film-dub', () => m.dubAudio(c(),
-          { film, seconds: secs, language, sourceLanguage, via: 'fal' }));
-        if (dub.ok === false) throw new Error(dub.message);
-        keptThenLetGo(o.jobsRoot && paidJobsDir(), dub);
-        // the dub is paid for: if the re-timing call fails, keep it and
-        // lay it under the shot (a free local join), said as such
-        try {
-          const op = planned(m.planRelip({ film, seconds: secs,
-            dub: dub.audio, check }));
-          const got = await send('social-film-relip', op);
-          return { content: Buffer.from(got.files[0]), files: [],
-            note: 'the dubbed shot', costUsd: (got.cost + dub.estimate)
-              / 1e6, bytes: Buffer.from(got.files[0]) };
-        } catch (e) {
-          held = String(e?.message ?? e);
-          const bytes = layDub(film, dub.audio, o.dir);
-          return { content: bytes, files: [], bytes,
-            note: 'the dubbed shot, mouth not re-timed',
-            costUsd: dub.estimate / 1e6 };
-        }
-      });
-      return held ? { ...r, retimed: false, reason: held } : r;
-    },
+    faceCast: (sheets, file) => vt.faceHoldCast(sheets, file,
+      { python: o.python }),
   };
-}
-
-/** The dub laid under the shot's picture by ffmpeg (free, local): the
- * picture is copied, the sound is the dub's. The mouth is NOT re-timed
- * by this. Returns the file's bytes. */
-export function layDub(film, dub, dir) {
-  const tmp = fs.mkdtempSync(path.join(dir ?? '.', 'lay-'));
-  try {
-    const a = path.join(tmp, 'film.mp4');
-    const b = path.join(tmp, 'dub.audio');
-    const out = path.join(tmp, 'out.mp4');
-    fs.writeFileSync(a, film);
-    fs.writeFileSync(b, dub);
-    ffmpeg(['-i', a, '-i', b, '-map', '0:v:0', '-map', '1:a:0',
-      '-c:v', 'copy', '-c:a', 'aac', '-shortest', out]);
-    return fs.readFileSync(out);
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }

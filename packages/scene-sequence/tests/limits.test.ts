@@ -25,27 +25,25 @@ describe("a valid sequence", () => {
     expect(r.plan.shots.map((s) => s.startFrame)).toEqual([0, 72, 144]);
   });
 
-  it("accepts the widest frame, 3840 wide, at 24 fps", () => {
-    const r = checkSpec(base({ width: 3840 }));
-    expect(r.ok).toBe(true);
-    if (r.ok) expect([r.plan.width, r.plan.height]).toEqual([3840, 2160]);
+  it("refuses a film 3840 wide: 1080p or 720p only (5ay)", () => {
+    expect(refusal(base({ width: 3840 }))).toMatch(/1080p or 720p/);
   });
 
-  it("accepts 3840x2160 at 120 fps for the longest sequence, 10 s", () => {
-    const r = checkSpec(base({ fps: 120, width: 3840, shots: [
+  it("accepts 1920x1080 at 60 fps for the longest sequence, 10 s", () => {
+    const r = checkSpec(base({ fps: 60, width: 1920, shots: [
       { look: "look-0", seconds: 5 },
       { look: "look-1", seconds: 5 }] }));
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect([r.plan.width, r.plan.height]).toEqual([3840, 2160]);
+    expect([r.plan.width, r.plan.height]).toEqual([1920, 1080]);
     expect(r.plan.seconds).toBe(10);
-    expect(r.plan.totalFrames).toBe(1200);
+    expect(r.plan.totalFrames).toBe(600);
   });
 
-  it("accepts a 120 fps option at 1920 wide", () => {
-    const r = checkSpec(base({ fps: 120, width: 1920 }));
+  it("accepts a 60 fps option at 1920 wide", () => {
+    const r = checkSpec(base({ fps: 60, width: 1920 }));
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.plan.totalFrames).toBe(1200);
+    if (r.ok) expect(r.plan.totalFrames).toBe(600);
   });
 
   it("rounds a phone-shaped aspect to even sizes", () => {
@@ -62,16 +60,18 @@ describe("limits refuse with a reason", () => {
     expect(refusal(base({ width: 200 }))).toMatch(/width 200/);
   });
   it("a frame rate not on the list", () => {
-    expect(refusal(base({ fps: 90 }))).toMatch(/fps 90.*120/);
+    expect(refusal(base({ fps: 90 }))).toMatch(/fps 90.*60/);
+    expect(refusal(base({ fps: 120 }))).toMatch(/fps 120 is not offered/);
   });
-  it("a ceiling stays above 4K at 120 fps: a square 3840 is refused", () => {
-    expect(refusal(base({ width: 3840, fps: 120, aspect: [1, 1] })))
-      .toMatch(/3840x3840 at 120 fps is over the pixel budget.*1000/);
+  it("a ceiling stays above 4K at 60 fps: a square 3840 is refused", () => {
+    expect(refusal(base({ width: 3840, fps: 60, aspect: [1, 1] })))
+      .toMatch(/3840x3840 at 60 fps is over the pixel budget.*500/);
   });
-  it("4K at 120 fps over the frame limit is refused for its frames", () => {
-    const long = base({ width: 3840, fps: 120, shots: [
+  it("4K at 60 fps over the frame limit is refused for its frames", () => {
+    const long = base({ width: 3840, fps: 60, shots: [
       { look: "look-0", seconds: 15 }, { look: "look-1", seconds: 15 },
-      { look: "look-2", seconds: 15 }] });
+      { look: "look-2", seconds: 15 }, { look: "look-3", seconds: 15 },
+      { look: "look-4", seconds: 15 }] });
     expect(refusal(long)).toMatch(/3600 frame limit/);
   });
   it("no shots", () => {

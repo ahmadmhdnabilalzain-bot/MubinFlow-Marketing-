@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "name": "hero",
+    "canvas": {
+        "width": 1280,
+        "height": 720
+    },
+    "floor": {
+        "color": "#2a2118"
+    },
+    "background": {
+        "color": "#101010"
+    },
+    "lights": "studio",
+    "objects": [
+        {
+            "id": "perfume-bottle",
+            "product": {
+                "kind": "bottle",
+                "heightMm": 132,
+                "bodyDiameterMm": 62,
+                "neckDiameterMm": 18,
+                "neckHeightMm": 10,
+                "shoulderHeightMm": 22,
+                "capHeightMm": 30
+            },
+            "material": {
+                "color": "#c9a46a",
+                "roughness": 0.08,
+                "metallic": 0
+            },
+            "grounded": true,
+            "transform": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ]
+            }
+        }
+    ],
+    "camera": {
+        "views": [
+            {
+                "type": "orbit",
+                "count": 24,
+                "elevationDeg": 12
+            }
+        ]
+    },
+    "samples": 16,
+    "passes": [
+        "beauty"
+    ]
+}

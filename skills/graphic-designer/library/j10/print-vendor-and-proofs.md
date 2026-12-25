@@ -44,8 +44,8 @@ reading a proof from "Reading a proof"; the choice from "Choosing".
   and packaging jobs with brand colour. Misfit: a flyer. [judgment]
 - Wet proof or press proof: the real press, paper and ink. Fit: the
   highest stakes (a luxury pack). Misfit: cost for ordinary jobs.
-- Press check: you attend the press and approve sheets. Fit: large
-  runs. Misfit: small runs.
+- Press check: the client attends the press and approves sheets; we
+  attend none. Fit: large runs. Misfit: small runs.
 - Sample on the real stock: for sign, vinyl and fabric, a printed
   sample of the file, cut and fixed. [judgment]
 
@@ -61,7 +61,7 @@ reading a proof from "Reading a proof"; the choice from "Choosing".
    its target; small values are imperceptible to most people, and the
    tolerance for the job is agreed with the vendor in writing. [S8648]
 6. Fold, trim, finish: shown on a dummy.
-- Sign it only after steps 1 to 6; note date and name. The signature
+- The client signs it only after steps 1 to 6; note date and name. The signature
   moves responsibility for colour and text, so do not sign under time
   pressure. [judgment]
 - Trap: judging colour on a phone or under shop lights; look at it in

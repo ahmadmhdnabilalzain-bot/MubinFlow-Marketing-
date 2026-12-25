@@ -22,9 +22,9 @@ firm may publish, the publication's rules, and the approval route.
 1. Establish the view first. A thought-leadership piece needs a
    position someone could disagree with. Done when one sentence states
    it and one sentence states the strongest objection.
-2. Interview for 40 to 60 minutes: ask for stories, numbers, regrets and
-   what they would say to a peer. Record with consent. Done when you
-   hold three stories only this person can tell.
+2. Ask in writing (we hold no calls), or take the client's own recording:
+   stories, numbers, regrets and what they would say to a peer. Done when
+   you hold three stories only this person can tell.
 3. Write in the executive's voice: their sentence length, their
    words, the phrases they use aloud. Cut what they would never say.
 4. Build the piece: a claim in the opening lines, the evidence (their
@@ -43,7 +43,8 @@ firm may publish, the publication's rules, and the approval route.
 8. Check the publication's rules (length, exclusivity, disclosure of
    the firm's interest) and the client's rules (what may be said about
    competitors, regulators, clients, faith or government).
-9. Plan the second life: an Arabic version written by a native editor
+9. Plan the second life: where the client chose Arabic, an Arabic
+   version checked by the Arabic editor,
    with the executive's approval, an excerpt for social, a speaking
    note.
 10. Keep a voice file: phrases, stances, taboo subjects, so the next
@@ -76,7 +77,7 @@ brochure.
 - One-sentence view and its strongest objection written.
 - Three stories in the voice; every figure sourced.
 - Executive's written approval of the final text.
-- Disclosure and publication rules checked; Arabic native-edited.
+- Disclosure and publication rules checked; Arabic editor checked.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

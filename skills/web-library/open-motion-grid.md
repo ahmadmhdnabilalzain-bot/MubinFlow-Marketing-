@@ -99,7 +99,7 @@ Speed, Phone and Arabic lines are advice for our build.
   each built from a flip of that item, with staggered starts and
   three different eases in, through and out
 - Built with: Motion layout animation, View Transitions
-- Speed: doubles as a preloader once the images are decoded
+- Speed: decode the images early; the page is never held for them
 - Phone: fewer items in the flow
 - Arabic: flow ends at the right edge
 - Use for: portfolio intros, lookbook loads
@@ -144,7 +144,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Techniques: scroll-scrub, view-transition, editorial
 - Key code idea: a flip recorded between card and article layouts,
   scrubbed on scroll; the inner image scales from the top edge
-- Built with: Motion, CSS view transitions, Lenis
+- Built with: Motion, CSS view transitions
 - Speed: one image, one transform
 - Phone: article layout only
 - Arabic: article text blocks flow right to left

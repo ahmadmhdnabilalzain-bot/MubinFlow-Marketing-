@@ -40,7 +40,7 @@ object has no attribute 'setConst'` from the generated solver script
 [S620]. The same scene baked in the official Blender 5.3.1 Linux
 binary run with `-b` [S621]. Rule: bake gas and liquid with the
 full Blender binary, not the module. Test one 10-frame bake first on
-every new image or machine. The lead's engine owner should know. [S620]
+every new image or machine. [S620]
 
 ## Set up the domain
 
@@ -119,7 +119,7 @@ distortion [S627]):
 6. Shock wave: an expanding thin sphere or ring, shown as distortion in
    the compositor (Displace), not as a visible shell. [judgment]
 7. Camera shake and sound delayed by distance: sound travels about 343
-   m/s, so 100 m is 0.29 s, 7 frames at 24 fps. The picture comes first.
+   m/s, so 100 m is 0.29 s, 9 frames at 30 fps. The picture comes first.
    [judgment]
 - Scale rule: velocities grow with the square root of size (Froude
   similarity, the scaling BlastFX uses [S627]). A 20 m fireball

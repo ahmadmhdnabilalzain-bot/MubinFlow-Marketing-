@@ -9,14 +9,14 @@ description: >-
   prices and free caps, quotas, error recovery, storage and attribution
   terms, how to read the answers, UAE recipes, and what the product's
   Google adapter does and does not call. Load before planning, running
-  or interpreting any Google data pull, or quoting its cost.
+  or interpreting any Google data pull, or estimating its cost.
 ---
 
 # Google data
 
 ## What this pack is for
 
-Used by the marketing analyst, the SEO specialist, the trend analyst
+Used by the marketing analyst, the SEO specialist, the social media manager
 and client onboarding. Three services, one rule: every call has a
 price, a quota and terms, so decide the question first, then the
 cheapest call that answers it.

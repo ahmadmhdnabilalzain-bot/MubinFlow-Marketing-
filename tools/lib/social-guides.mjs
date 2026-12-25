@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { HOOK, IDEA } from './social-idea.mjs';
 import { languagesOf, namesOf } from './social-languages.mjs';
+import { TITLED, noTitleAsked } from './social-genfilm-title.mjs';
 
 const FILM_GUIDE = new URL('../../skills/social-media-manager/playbooks/'
   + 'generated-film-for-reels.md', import.meta.url);
@@ -22,7 +23,7 @@ const LAID = 'Our own designer lays the piece out from your words, '
 
 const PEOPLE = 'A scene may show a person: then set `design.people` to '
   + '{"who","sex","age","dress"} of the main person: sex man or woman, age '
-  + '21 or more, dress one of smart-modest, casual-modest, abaya, kandura, '
+  + '21 or more, dress one of smart-modest, casual-modest, headscarf, '
   + 'apron. A slide about another main person carries its own `people` '
   + 'with the same fields; other people are described in the scene. They '
   + 'are invented, adult, never named or like anyone real; '
@@ -115,12 +116,25 @@ const POSITIONED = 'The brief field `positioning` says who buys, what '
 const MUST_NOT = 'The brief field `mustNotSay` is what the client has '
   + 'forbidden: none of it in any caption, picture, script or design.';
 
-// the film guide as an English order reads it: one language, no dub
+// what the writer is told of the title (5ax): the asked field and which
+// film kind calls for it, or that the client wants none
+const titleGuide = (brief) => noTitleAsked(brief)
+  ? 'The client asks for no title: write no `title` in `film`.'
+  : 'A film may carry `film.title` = { words (32 characters at most), sub?, '
+    + 'style: "trajan", "futura", "helvetica" or "univers", brand: { '
+    + 'primary, accent } (the client\'s colours, #RRGGBB), mark?: { words, '
+    + 'sub? }, cards?: [{ shot (2 or later), words, sub? }], closing?: { '
+    + 'words, sub? } }. A film whose beat sheet is '
+    + `${TITLED.join(' or ')} must carry it; a social film need not. The `
+    + 'title is drawn over the film\'s last seconds in the shape of its '
+    + 'platform, with a deep hit where it lands, so leave that time calm; '
+    + 'pieces never overlap.';
+
+// the film guide as an English order reads it: one language
 const englishOnly = (text) => text
   .replace('"en" or "ar": the line is written in that language.',
     '"en": the line is written in English.')
-  .replace('; each speaks English or Arabic.', '.')
-  .replace(/^- `dub`:.*\n(?: {2}.*\n)*/m, '');
+  .replace('; each speaks English or Arabic.', '.');
 
 const filmGuide = (langs) => {
   const text = fs.readFileSync(FILM_GUIDE, 'utf8');
@@ -148,6 +162,6 @@ export function guidesFor(forms, brief) {
   if (/`motion`/i.test(all)) out.push(motion(langs), examples('moving'));
   if (/carousel/i.test(all)) out.push(carousel(langs), examples('set'));
   if (/film/i.test(all)) out.push(FILM, examples('filmed'),
-    filmGuide(langs));
+    filmGuide(langs), titleGuide(brief));
   return out.length ? `\n\n${out.join('\n\n')}` : '';
 }

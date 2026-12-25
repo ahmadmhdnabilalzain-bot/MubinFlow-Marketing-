@@ -1,11 +1,14 @@
 # Playbook: gear, vendors and production budget
 
+Advice only: not a service we sell. We hire no crew and run no shoot
+(4so); our pieces are generated or edited from the client's material.
+
 ## Trigger
 
 A production needs a crew, equipment, props, a studio or location, or
 the client asks "what will this cost?". The agent plans and checks;
-it does not hire, pay or sign. The client or the agency's finance
-role contracts and pays; spending is the client's release.
+it does not hire, pay or sign. The client contracts and pays; spending
+is the client's release.
 
 ## Steps
 
@@ -60,7 +63,7 @@ Daleel Home Care, one shoot day for 8 reels in Abu Dhabi: a
 two-person crew and a phone-and-mic kit for the technicians, a
 freelance editor on a per-video rate with two revisions, one location
 (the client's depot, owner's consent), contingency 10 per cent. The
-Account Manager approves the total before booking.
+client approves the total before booking.
 
 ## Advanced method: the quote grid
 

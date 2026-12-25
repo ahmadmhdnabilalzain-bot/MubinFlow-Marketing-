@@ -50,7 +50,7 @@ Never let a unit run twice. 120 minutes. Branch `claude/r48-qc1`.
 ## REG1. Regulatory holds without a person
 
 Files: `skills/compliance/**`, `skills/uae-media-buying/**`,
-`skills/crm-email-specialist/**`, `skills/community-manager/**`,
+`skills/crm-email/**`, `skills/community/**`,
 `docs/standards/automated-review.md` (one short section).
 Where these packs say "stop and ask a person" for a permit, a
 complaint to a regulator, a legal letter or a matter of law, write

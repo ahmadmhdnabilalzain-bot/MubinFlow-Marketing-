@@ -7,6 +7,8 @@
 // passed or is held and why, and what it cost. A held concept never
 // stops the run (LEDGER 4mq), and no money figure does (4ys): spend is
 // metered and reported.
+import { guidesText } from './prompt-write.mjs';
+import { ENDPOINT } from './preview-image.mjs';
 import { ownerPickedIds } from './owner-pick.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -131,7 +133,8 @@ const judgeOf = () => JSON.parse(fs.readFileSync(path.join(root, 'org',
 function costOf(five, i) {
   const chars = Math.max(...five.map((c) => i.system.length + writerTask({
     concept: c, shared: i.shared, context: i.context, refs: [], limit:
-      i.limit, fix: [] }).length));
+      i.limit, fix: [] }).length))
+    + guidesText(ENDPOINT).length;
   return estimate(readPrices(path.join(root, 'tools', 'lib',
     'usage-prices.json')), { writer: i.model, judge: i.judge, n:
     five.length, writerChars: chars });

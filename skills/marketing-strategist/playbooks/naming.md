@@ -1,5 +1,7 @@
 # Playbook: naming a brand, product or service
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14 (method file; the Choosing and traps sections added
 today are the agency's own judgment, no vendor page governs it).
 
@@ -31,7 +33,8 @@ statement ([positioning](positioning-messaging.md)).
    keep Arabic-first, English-first and bilingual lanes. Done when each
    lane has at least ten.
 4. **Screen** each with the rules below. Done when 5 to 8 survive.
-5. **Test** with six to ten people from the target group (not staff):
+5. **Test.** The client tests with six to ten people from the target
+   group (not staff):
    say it aloud, spell it from hearing it, say what it sells. Done when
    a pass line (set first) picks two or three.
 6. **Stop and ask.** Trade-mark search, domain and handle checks,

@@ -1722,8 +1722,9 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: P
-- supports: stayed to watch is the share who viewed rather than swiped away;
-  excerpt only, page not read in full
+- supports: nothing confirmed: on 2026-12-24 the address opened a help home
+  page, not the article. Lines cite it as [unverified] for: stayed to watch is
+  the share who viewed rather than swiped away, page not read in full
 
 ## S180
 - title: Ad Library API: Ads Archive reference (v27.0)
@@ -1850,11 +1851,11 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: excerpts only (the page refused a full read): TikTok's page speaks
-  of checking UAE registration in Seller Center, a third-party list says
-  Seller Center is not open in the UAE. The two disagree, so the pack states
-  no availability and tells the agent to check the Seller Center region list
-  on the day
+- supports: : TikTok's page speaks of checking UAE registration in Seller
+  Center, a third-party list says Seller Center is not open in the UAE. The two
+  disagree, so the pack states no availability and tells the agent to check the
+  Seller Center region list on the day; page opened 2026-12-24 and its terms
+  found
 
 ## S5304
 - title: LinkedIn Page admin roles and permissions
@@ -2017,8 +2018,8 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: per-post permission for partnership ads; page fetched, long
-  navigation, ad-code detail read as search excerpt
+- supports: post-level permission for creators to approve partnership ads;
+  opened again 2026-12-24
 
 ## S7806
 - title: Distinctive Brand Assets Framework (Ehrenberg-Bass)
@@ -2027,8 +2028,9 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X
-- supports: method only: fame and uniqueness grid; read as search excerpt,
-  not the book; no study figure is taken
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: method only: fame and uniqueness grid; no study
+  figure is taken
 
 ## S7807
 - title: Ehrenberg-Bass Institute for Marketing Science
@@ -2057,9 +2059,8 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: ad code entered at ad level; turning code off blocks new ads,
-  running ads continue; archiving does not remove access; read as search
-  excerpt
+- supports: an ad code is entered at the ad level of a partnership ad; turning
+  a code off was not in the text read; opened again 2026-12-24
 
 ## S10500
 - title: Choose live encoder settings, bitrates, and resolutions

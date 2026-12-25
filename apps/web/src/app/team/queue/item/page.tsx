@@ -1,11 +1,13 @@
 import Link from "next/link";
+import { Submit } from "../../../../components/client/submit";
 import { Item } from "../../../../components/team/item";
 import { Button, EmptyState } from "../../../../components/app";
 import { REFUSED, WORDS } from "../../../../lib/team-words";
 import { say, type Lang } from "../../../../owner/model";
 import { screenLang } from "../../../../server/owner/page";
 import { personOf, requireTeam } from "../../../../server/team/access";
-import { teamItem, type QueueDetail } from
+import { retryLaunch } from "../actions";
+import { teamItem, teamLaunchHeld, teamHeldWhy, type QueueDetail } from
   "../../../../server/team/queue";
 
 function About({ d, lang }: { d: QueueDetail; lang: Lang }) {
@@ -32,6 +34,11 @@ export default async function TeamItem({ searchParams }:
   const lang = await screenLang();
   const me = personOf(seat);
   const d = await teamItem(seat, q["id"] ?? "");
+  const held = d && d !== "failed" && d.item.kind === "launch-stuck"
+    && d.item.order
+    ? await teamLaunchHeld(seat, d.item.client, d.item.order) : false;
+  const why = held && d && d !== "failed" && d.item.order
+    ? await teamHeldWhy(seat, d.item.client, d.item.order) : null;
   return <>
     <Button asChild variant="quiet" size="sm" className="-ms-3 mb-3">
       <Link href="/team/queue">{say(WORDS.back, lang)}</Link></Button>
@@ -39,8 +46,20 @@ export default async function TeamItem({ searchParams }:
     {q["e"] && REFUSED[q["e"]] ? <p role="alert"
       className="app-t-small mb-3 text-app-bad">
       {say(REFUSED[q["e"]]!, lang)}</p> : null}
-    {d ? <Item i={d.item} me={me} lang={lang} from="item" open>
+    {d === "failed" ? <p role="alert" data-testid="item-failed"
+      className="app-t-body text-app-bad">{say(WORDS.failed, lang)}</p>
+      : d ? <Item i={d.item} me={me} lang={lang} from="item" open>
       <About d={d} lang={lang} />
+      {held ? <form action={retryLaunch} className="mt-3"
+        data-testid="retry-launch">
+        <input type="hidden" name="id" value={d.item.id} />
+        <input type="hidden" name="client" value={d.item.client} />
+        <input type="hidden" name="order" value={d.item.order!} />
+        {why ? <p className="app-t-small mb-2" lang="en" dir="ltr">
+          {why}</p> : <p className="app-t-small mb-2">
+          {say(WORDS.retryLaunchWhy, lang)}</p>}
+        <Submit variant="secondary">{say(WORDS.retryLaunch, lang)}
+        </Submit></form> : null}
       {me.owner && d.item.order ? <Button asChild variant="quiet"
         size="sm" className="-ms-3 mt-2"><Link
           href={`/owner/orders/${encodeURIComponent(d.item.order)}`}>

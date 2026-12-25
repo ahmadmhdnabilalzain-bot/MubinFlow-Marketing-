@@ -68,11 +68,6 @@ export const DOOH_PROFILES: readonly DoohProfile[] = [
     ["iab-primer"], "indoor"),
   video("dooh.video.720x1280", "Portrait 720p video", 720, 1280,
     ["iab-primer"], "indoor"),
-  video("dooh.video.3840x2160", "Landscape UHD video", 3840, 2160,
-    ["iab-primer"], "street", ["UHD is listed as common; no bit-rate "
-    + "cap for it is published, so the 5,000 kbps line is the HD one."]),
-  video("dooh.video.2160x3840", "Portrait UHD video", 2160, 3840,
-    ["iab-primer"], "street"),
   {
     ...video("dooh.video.airport", "Airport screen video (size by "
       + "screen)", 1920, 1080, ["px-one-sheet"], "indoor",

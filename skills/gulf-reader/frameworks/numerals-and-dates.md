@@ -21,8 +21,8 @@ table or calendar app ("Tuesday"), because the moon decides the day
    announcement, then publish the second version.
 Case: `عيد الفطر يوم الثلاثاء` a week before the announcement is
 level 3: the weekday is a table day. Fix: `عيد الفطر 1 شوال`, or "Eid
-Al Fitr, expected around 20 March", with the announced version
-ready. See also [locale data](locale-data-and-nlp-releases.md).
+Al Fitr, expected around [the expected date]", with the announced
+version ready. See also [locale data](locale-data-and-nlp-releases.md).
 
 ## What the reader notices
 

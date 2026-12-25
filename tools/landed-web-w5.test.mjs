@@ -66,14 +66,14 @@ test('the evals hold 40 or more questions, a third at expert depth', () => {
 test('the checker flags a bad stylesheet and passes a good one', () => {
   const bad = 'input { font-size: 13px; } .btn { height: 30px; margin: 13px; }';
   assert.deepEqual(checkCss(bad).map((x) => x.rule).sort(),
-    ['input-zoom', 'space-off-scale', 'target-small', 'type-off-scale']);
+    ['input-zoom', 'space-off-scale', 'target-fail', 'type-off-scale']);
   assert.deepEqual(checkCss('.btn { min-height: 44px; margin: 16px; }'), []);
   assert.ok(fs.existsSync(`${PACK}/scripts/check-scale.test.mjs`));
 });
 
 test('every holder links the pack from its SKILL.md', () => {
   const holders = ['web-developer', 'graphic-designer', 'creative-director',
-    'logo-designer', 'business-kit-designer', 'cro-specialist'];
+    'logo-designer', 'business-kit', 'cro-specialist'];
   for (const h of holders) {
     const text = read(`skills/${h}/SKILL.md`);
     assert.match(text, /\.\.\/design-foundations\/SKILL\.md/, h);

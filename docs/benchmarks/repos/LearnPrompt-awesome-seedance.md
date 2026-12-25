@@ -4,6 +4,9 @@ Read: 2026-12-11, by unit RP1. Source: the repository on GitHub
 (README, licence, data files, templates, the production-workflow skill
 and its references). No script was run and no package installed.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## What it is
 
 A public library of Seedance 2.5 and 2.0 prompts. It lists 1,152 cases

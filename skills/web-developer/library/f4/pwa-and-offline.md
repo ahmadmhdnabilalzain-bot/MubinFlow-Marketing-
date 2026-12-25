@@ -106,8 +106,8 @@ safety from "Update and escape hatches"; the choice from "Choosing".
 - Ship a kill switch: a worker version that unregisters itself and
   clears caches, ready before launch. A broken worker can lock a site
   into an old version until it is replaced. [judgment]
-- Monitor: record the worker version in an analytics event, so you can
-  see old versions leave after a release.
+- Monitor: record the worker version in an analytics event, so the
+  site owner can see old versions leave after a release (4rz).
 - Test: Application panel in Chrome DevTools, throttle to offline, and
   a Playwright test that toggles `context.setOffline(true)`.
 

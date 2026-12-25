@@ -40,7 +40,7 @@ describe("the logo order's stand-in machine", () => {
     expect(await markLogoPaid(r, "c", "o", pay)).toBe(false);
     const ev = await logoEvents(r).list("c", "o");
     expect(ev.filter((e) => e.kind === "paid")).toHaveLength(1);
-    expect(logoState(ev, AT).step).toBe("routes");
+    expect(logoState(ev, AT).step).toBe("brief");
   });
   it("labels every concept and file as a stand-in and zips the guides",
     async () => {

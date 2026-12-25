@@ -1,5 +1,6 @@
 // The real order seams on the stand-ins, for the language tests: our
 // own order in the languages given, `tweak` changing a stand-in first.
+import './own-site-fixture.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

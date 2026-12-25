@@ -26,8 +26,9 @@ where only the agent reviews, say so and label the list "one reviewer".
    error, the cart can be edited, an overlay closes.
 4. Consistency and standards: a button looks like a button; the same
    action has the same label across pages and across Arabic and English.
-5. Error prevention: input masks for phone, a postcode or area picker,
-   a confirm step before a paid action, no destructive default.
+5. Error prevention: input masks for phone, an area picker (the
+   UAE has no postcodes), a confirm step before a paid action, no
+   destructive default.
 6. Recognition rather than recall: show the options; a hidden menu
    costs recall, but on a phone it is often the right trade [S13522].
 7. Flexibility and efficiency: saved addresses, wallet pay, autofill,
@@ -90,7 +91,7 @@ A heuristic names a risk, not a law. The vendor's own example: a hidden
 (hamburger) menu breaks "recognition rather than recall", yet on a
 phone it is often the sensible trade [S13522]. Rule: when a design
 breaks a heuristic knowingly, write the reason beside it and test the
-choice with users before keeping it. "You should not bet that your
+choice with task-visitor runs before keeping it. "You should not bet that your
 design is one of the few exceptions" [S13522].
 
 ## What to look at first on a UAE page
@@ -136,9 +137,10 @@ design is one of the few exceptions" [S13522].
 - Live shop with a leaking checkout and data. Fits: the funnel read
   first, review of the worst step. Does not fit: a full-site review.
   Near alternative: session replay of that step: shows how, not why.
-- Redesign proposal to a client who wants proof. Fits: usability
-  tests with real users: five qualitative users find most problems, and
-  a number needs 20 or more [S13523]. Does not fit: a review alone.
+- Redesign proposal to a client who wants proof. Fits:
+  task-visitor runs (no recruiting): five users find most problems in
+  research with people, and a number needs 20 or
+  more [S13523]. Does not fit: a review alone.
   Near alternative: this review plus a prototype test.
 - Mixed Arabic and English page. Fits: this review with the Arabic
   rows, one reviewer per language. Does not fit: a translation check

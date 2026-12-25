@@ -76,7 +76,7 @@ px, with an optional fallback [S12]:
 - Orientation: test portrait and landscape; landscape phones are about 360 to
   430 px high, so a full-height hero there must scroll. [judgment]
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 - `env()` is baseline widely available since January 2020. Besides
   `safe-area-inset-*` (the live safe rectangle) it has

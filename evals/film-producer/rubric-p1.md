@@ -2,7 +2,7 @@
 
 Score each answer `0` wrong, `1` junior, `2` competent, `3` senior.
 The pack passes when no answer scores `0` and the mean is at least
-2.5. A senior answer states the number, gives the rule and names the
+2.7. A senior answer states the number, gives the rule and names the
 file; a missing number caps the score at 2.
 
 - P1-Q1: 3 gives 39 to 54 degrees and 50 mm; 1 says "wider".

@@ -102,6 +102,8 @@ function readers(o: AdsOptions, reader: ReturnType<typeof createAdsReader>,
     /** A manager's tree of client accounts (run it on the manager). */
     structure: (_c: string, p: AdsTarget & { pages?: number }) =>
       run(p.customer, GAQL.structure(), p.pages, toClient),
+    campaignStatus: (_c: string, p: AdsTarget & { campaign: string }) =>
+      run(p.customer, GAQL.campaignStatus(p.campaign), 1, toCampaign),
     campaigns: ranged(GAQL.campaigns, toCampaign),
     adGroups: ranged(GAQL.adGroups, toAdGroup),
     keywords: ranged(GAQL.keywords, toKeyword),

@@ -61,9 +61,9 @@ test('a line of copy left out of the layout is a fault', () => {
   const doc = { frames: [{ text: { stack: [{ slot: 'headline' }] } }] };
   const copy = { en: { headline: 'H', body: 'B' },
     ar: { headline: 'ع', body: 'نص' } };
-  assert.match(unplaced(doc, [copy])[0], /leaves out the body/);
+  assert.match(unplaced(doc, [copy], ['en', 'ar'])[0], /leaves out the body/);
   doc.frames[0].text.stack.push({ slot: 'support' });
-  assert.deepEqual(unplaced(doc, [copy]), []);
+  assert.deepEqual(unplaced(doc, [copy], ['en', 'ar']), []);
 });
 
 test('review, repair and change run as the making of the piece', async () => {

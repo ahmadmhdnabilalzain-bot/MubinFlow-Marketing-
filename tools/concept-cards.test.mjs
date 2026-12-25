@@ -13,6 +13,9 @@ import { MODELS, otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
 import { usageContext } from './lib/usage.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 
+const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
+  + 'Hover: nothing, phone same. Press: nothing, phone same.';
+
 const deps = (order, ask) => ({ ask: ask ?? standInAsk(order),
   models: MODELS, job: 'J1', jobsRoot: 'jobs' });
 
@@ -88,7 +91,7 @@ test('a writer that fails does not stop the others', async () => {
 test('a reply is four cards of seven string fields, or it is refused',
   () => {
     const c = { idea: 'a', firstScreen: 'b', headline: 'c', lead: 'd',
-      look: 'e', motion: 'f', sectorPattern: 'g' };
+      look: 'e', motion: MOVES, suits: 'film', sectorPattern: 'g' };
     assert.equal(parseCards(JSON.stringify({ cards: [c, c, c, c] }))
       .length, 4);
     assert.throws(() => parseCards(JSON.stringify({ cards: [c] })),
@@ -96,18 +99,21 @@ test('a reply is four cards of seven string fields, or it is refused',
     assert.throws(() => parseCards(JSON.stringify({ cards: [c, c, c,
       { ...c, lead: '' }] })), /lacks lead/);
     assert.deepEqual(Object.keys(parseCards(JSON.stringify({ cards: [{
-      ...c, extra: 'x' }, c, c, c] }))[0]), Object.keys(c));
+      ...c, extra: 'x' }, c, c, c] }))[0]), [...Object.keys(c),
+    'carries']);
+    assert.equal(parseCards(JSON.stringify({ cards: [c, c, c, c] }))[0]
+      .carries, 'film', 'the same answer in both words');
   });
 
-test('the gates drop a card, a stock look, a twin: none is repaired',
+test('the gates drop a typed fact; a twin and a stock look go back',
   async () => {
     const o = ownOrder();
     const r = await draftCards(o, deps(o));
     const g = gateCards(o, r.cards);
-    assert.equal(g.kept.length, 9);
-    assert.deepEqual(g.dropped.map((x) => x.id).sort(), ['card-b-4',
-      'card-p-4', 'card-s-4']);
+    assert.equal(g.kept.length, 11);
+    assert.deepEqual(g.dropped.map((x) => x.id), ['card-p-4']);
+    assert.ok(g.kept.some((c) => c.id === 'card-s-4'), '5br: a note');
     assert.ok(g.kept.every((c) => !g.dropped.some((x) => x.id === c.id)));
-    assert.match(g.dropped.find((x) => x.id === 'card-b-4').faults[0],
+    assert.match(g.again.find((x) => x.id === 'card-b-4').faults[0],
       /says what card card-b-1 says/);
   });

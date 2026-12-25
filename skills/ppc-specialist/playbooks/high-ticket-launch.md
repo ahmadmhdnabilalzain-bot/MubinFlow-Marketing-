@@ -55,7 +55,8 @@ rates when phase 1 holds them; Search usually qualifies higher):
 Meta costs 179k / 58 = AED 3,100 an enrolment; Search 124k / 22 = AED
 5,600, over the cap alone. The blend holds at AED 3,800; Search stays only
 with a read date and a cut if it is still over after a stated number of
-qualified leads. Low and high scale every cell by 0.7 and 1.3.
+qualified leads. Low and high scale every count by 0.7 and 1.3 at the
+same spend.
 
 ## 4. A fast proxy for a long lag
 

@@ -63,9 +63,10 @@ agent environment), 2026-12-06.
   `poster` image sized as the LCP candidate. [judgment]
 - Load the video file only after interaction or when scrolled into view
   unless it is the hero; use `preload="none"` otherwise.
-- Prefer a short MP4 (H.264) under 1 MB for a looping background; ask
-  the graphic-designer for a poster and a still fallback for
-  reduced motion (`prefers-reduced-motion`).
+- Keep a looping background to a short MP4 (H.264) within the loop
+  weight lines in [video-led pages](video-led-pages.md); ask the
+  graphic-designer for a poster and a still fallback for reduced
+  motion (`prefers-reduced-motion`).
 - Give `video` `width` and `height` (or an `aspect-ratio`) so the box
   is reserved, and a `poster` that is a real frame of the video. [S45520]
 - Captions for every prerecorded video with speech, in each language
@@ -124,7 +125,7 @@ agent environment), 2026-12-06.
   Naskh Arabic first [unverified]; see the
   [RTL playbook](../playbooks/bilingual-rtl-pages.md).
 - Two families and up to three weights: regular (400), medium (500)
-  and bold (600 or 700). Every extra weight spends the 150 KB cap.
+  and bold (600 or 700). Every extra weight spends the 150 KB aim.
 - Self-host Inter and IBM Plex Sans Arabic. SF Pro and SF Arabic are
   reached only through the system stack, never shipped as files.
 - Self-host the font files (fewer origins) with long `Cache-Control`

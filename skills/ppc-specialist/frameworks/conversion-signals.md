@@ -76,8 +76,9 @@ deepest event that still happens often enough for the volumes in
   ad_personalization, analytics_storage); Google's pages are
   written around another region's rules, and modelling begins
   after about 7 days of data [S35][S36]. For a UAE
-  audience it is optional; say so rather than assuming it applies
-  [judgment].
+  client use basic consent mode (no tag loads before a yes) until the
+  client's lawyer accepts the cookieless pings in writing; visitors opt
+  in before analytics, ads and recording tags [judgment].
 
 ## Other platforms
 

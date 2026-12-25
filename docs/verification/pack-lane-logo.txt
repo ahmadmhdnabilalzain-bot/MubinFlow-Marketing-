@@ -1,0 +1,215 @@
+Lane logo: every file, read whole, and what was mended.
+Columns: file | read whole | lines changed or added.
+What was mended, by pack, is below the table.
+
+evals/logo-designer/d15-questions.md | yes | 1
+evals/logo-designer/d33-questions.md | yes | 8
+evals/logo-designer/d54-questions.md | yes | none
+evals/logo-designer/d72-questions.md | yes | none
+evals/logo-designer/d86-questions.md | yes | none
+evals/logo-designer/j6-questions.md | yes | 7
+evals/logo-designer/j7-questions.md | yes | 4
+evals/logo-designer/m15-questions.md | yes | 4
+evals/logo-designer/rubric-resit.md | yes | 5
+evals/logo-designer/rubric-stretch.md | yes | 15
+evals/logo-designer/rubric.md | yes | 10
+evals/logo-designer/scenarios-resit.md | yes | 5
+evals/logo-designer/scenarios-stretch.md | yes | 10
+evals/logo-designer/scenarios.md | yes | 3
+skills/logo-designer/SKILL.md | yes | none
+skills/logo-designer/checklists/pre-handoff.md | yes | 1
+skills/logo-designer/checklists/review-check.md | yes | none
+skills/logo-designer/examples/hasad-challenge.md | yes | none
+skills/logo-designer/examples/rimal-logo-routes.md | yes | 3
+skills/logo-designer/examples/tamar-logo-brief.md | yes | none
+skills/logo-designer/examples/tamar-logo-routes.md | yes | none
+skills/logo-designer/examples/tharwa-logo-routes.md | yes | none
+skills/logo-designer/frameworks/app-icon-spec.md | yes | none
+skills/logo-designer/frameworks/arabic-calligraphic-styles.md | yes | none
+skills/logo-designer/frameworks/arabic-latin-matching.md | yes | none
+skills/logo-designer/frameworks/arabic-latin-pairing.md | yes | 1
+skills/logo-designer/frameworks/arabic-lettering.md | yes | 2
+skills/logo-designer/frameworks/beyond-the-literal.md | yes | none
+skills/logo-designer/frameworks/bilingual-lockup-small.md | yes | 6
+skills/logo-designer/frameworks/brand-architecture.md | yes | none
+skills/logo-designer/frameworks/brief-and-routes-fields.md | yes | none
+skills/logo-designer/frameworks/check-plan.md | yes | 1
+skills/logo-designer/frameworks/colour-and-print.md | yes | none
+skills/logo-designer/frameworks/construction-and-grids.md | yes | none
+skills/logo-designer/frameworks/earlier-marks-and-missed-sightings.md |
+  yes | none
+skills/logo-designer/frameworks/file-matrix.md | yes | 2
+skills/logo-designer/frameworks/judging-a-mark.md | yes | none
+skills/logo-designer/frameworks/lettering-and-letterforms.md | yes | 3
+skills/logo-designer/frameworks/logo-system.md | yes | 2
+skills/logo-designer/frameworks/marks-for-making.md | yes | none
+skills/logo-designer/frameworks/marks-that-scale.md | yes | 5
+skills/logo-designer/frameworks/monograms.md | yes | none
+skills/logo-designer/frameworks/motion-hand-off.md | yes | 4
+skills/logo-designer/frameworks/optical-correction.md | yes | none
+skills/logo-designer/frameworks/revision-rules.md | yes | none
+skills/logo-designer/frameworks/rights-and-fonts.md | yes | none
+skills/logo-designer/frameworks/stakeholders-and-sponsors.md | yes | none
+skills/logo-designer/frameworks/trade-mark-hand-over.md | yes | none
+skills/logo-designer/frameworks/what-the-library-teaches.md | yes | none
+skills/logo-designer/library/j6/brand-elements.md | yes | 2
+skills/logo-designer/library/j6/build-a-responsive-family.md | yes | none
+skills/logo-designer/library/j6/case-studies.md | yes | none
+skills/logo-designer/library/j6/choose-and-sketch-routes.md | yes | none
+skills/logo-designer/library/j6/co-brand-marks.md | yes | none
+skills/logo-designer/library/j6/fees.md | yes | none
+skills/logo-designer/library/j6/index.md | yes | none
+skills/logo-designer/library/j6/mark-types.md | yes | none
+skills/logo-designer/library/j6/mascots.md | yes | 1
+skills/logo-designer/library/j6/positioning-for-designers.md | yes | 2
+skills/logo-designer/library/j6/refresh-or-replace.md | yes | 8
+skills/logo-designer/library/j6/responsive-families.md | yes | none
+skills/logo-designer/library/j6/run-a-refresh-audit.md | yes | 2
+skills/logo-designer/library/j6/semiotics.md | yes | 2
+skills/logo-designer/library/j6/sketching-method.md | yes | 2
+skills/logo-designer/library/j6/variants-by-background.md | yes | none
+skills/logo-designer/library/j7/ai-marks.md | yes | none
+skills/logo-designer/library/j7/colour-meaning.md | yes | 3
+skills/logo-designer/library/j7/cultural-review.md | yes | none
+skills/logo-designer/library/j7/custom-typeface.md | yes | none
+skills/logo-designer/library/j7/index.md | yes | none
+skills/logo-designer/library/j7/mockups.md | yes | 1
+skills/logo-designer/library/j7/naming-and-tagline-lockups.md | yes | 1
+skills/logo-designer/library/j7/playbook-apply-the-mark.md | yes | 5
+skills/logo-designer/library/j7/playbook-screen-the-mark.md | yes | none
+skills/logo-designer/library/j7/playbook-set-type-and-colour.md | yes | 3
+skills/logo-designer/library/j7/signage-and-livery.md | yes | 7
+skills/logo-designer/library/j7/sonic-logo.md | yes | 2
+skills/logo-designer/library/j7/tools-open-vector.md | yes | none
+skills/logo-designer/library/j7/trade-mark-search.md | yes | none
+skills/logo-designer/library/m15/editable-masters-and-tools.md | yes | 2
+skills/logo-designer/library/m15/gulf-identity-cases.md | yes | none
+skills/logo-designer/library/m15/identity-history.md | yes | none
+skills/logo-designer/library/m15/imagery-direction.md | yes | 2
+skills/logo-designer/library/m15/index.md | yes | none
+skills/logo-designer/library/m15/playbook-edit-ready-master.md | yes | 5
+skills/logo-designer/library/m15/playbook-voice-and-image-rules.md | yes | none
+skills/logo-designer/library/m15/verbal-identity.md | yes | 1
+skills/logo-designer/owner-terms.md | yes | none
+skills/logo-designer/playbooks/accept-and-build.md | yes | none
+skills/logo-designer/playbooks/build-the-routes.md | yes | none
+skills/logo-designer/playbooks/hand-over.md | yes | 3
+skills/logo-designer/playbooks/logo-method.md | yes | 1
+skills/logo-designer/playbooks/open-the-job.md | yes | 4
+skills/logo-designer/playbooks/present-the-routes.md | yes | 2
+skills/logo-designer/playbooks/read-the-field.md | yes | none
+skills/logo-designer/playbooks/release-before-signature.md | yes | none
+skills/logo-designer/playbooks/run-the-revision-rounds.md | yes | 2
+skills/logo-designer/playbooks/short-guidelines.md | yes | none
+skills/logo-designer/playbooks/size-test-sheet.md | yes | 5
+skills/logo-designer/playbooks/when-a-mark-is-challenged.md | yes | 2
+skills/logo-designer/playbooks/when-a-step-fails.md | yes | none
+skills/logo-designer/playbooks/write-the-concepts.md | yes | 2
+skills/logo-designer/scripts/logo-checks.mjs | yes | none
+skills/logo-designer/scripts/logo-checks.test.mjs | yes | none
+skills/logo-designer/scripts/mark-checks.mjs | yes | none
+skills/logo-designer/scripts/mark-checks.test.mjs | yes | none
+skills/logo-designer/scripts/master-check.mjs | yes | none
+skills/logo-designer/scripts/master-check.test.mjs | yes | none
+skills/logo-designer/scripts/nice-data.mjs | yes | none
+skills/logo-designer/sources.md | yes | none
+skills/logo-designer/templates/logo-brief.md | yes | none
+skills/logo-designer/templates/logo-routes.md | yes | none
+skills/logo-designer/templates/review-logo-test-sheet.md | yes | none
+skills/logo-designer/tools.md | yes | none
+skills/logo-designer/uae.md | yes | 1
+evals/out-of-home/d26-questions-2.md | yes | none
+evals/out-of-home/d26-questions.md | yes | 1
+evals/out-of-home/questions-gaps.md | yes | none
+evals/out-of-home/questions.md | yes | 11
+skills/out-of-home/SKILL.md | yes | none
+skills/out-of-home/approvals-and-permits.md | yes | none
+skills/out-of-home/bilingual-lockups.md | yes | 9
+skills/out-of-home/daypart-and-weather.md | yes | none
+skills/out-of-home/film-delivery-playbook.md | yes | 4
+skills/out-of-home/formats-and-networks.md | yes | 2
+skills/out-of-home/glance-reading.md | yes | 18
+skills/out-of-home/landscape-and-owners.md | yes | 3
+skills/out-of-home/led-wall-test-card.md | yes | none
+skills/out-of-home/loops-and-motion.md | yes | none
+skills/out-of-home/reading-a-spec-sheet.md | yes | none
+skills/out-of-home/refresh-and-gaps.md | yes | 2
+skills/out-of-home/restricted-content-flags.md | yes | 10
+skills/out-of-home/review-checklist.md | yes | 6
+skills/out-of-home/sources.md | yes | none
+skills/out-of-home/static-and-print-files.md | yes | 3
+skills/out-of-home/type-and-contrast.md | yes | 2
+skills/out-of-home/worked-examples.md | yes | 3
+evals/app-marketing/d25-questions-2.md | yes | none
+evals/app-marketing/d25-questions.md | yes | 5
+evals/app-marketing/d47-questions.md | yes | none
+evals/app-marketing/d81-questions.md | yes | none
+evals/app-marketing/d89-questions.md | yes | none
+evals/app-marketing/questions.md | yes | 7
+evals/app-marketing/rubric-4k.md | yes | 6
+evals/app-marketing/scenarios-4k.md | yes | 1
+skills/app-marketing/SKILL.md | yes | 11
+skills/app-marketing/apple-ads.md | yes | 4
+skills/app-marketing/aso-keywords.md | yes | none
+skills/app-marketing/attribution-partners.md | yes | none
+skills/app-marketing/deep-links.md | yes | none
+skills/app-marketing/google-app-campaigns.md | yes | 2
+skills/app-marketing/in-app-events.md | yes | 7
+skills/app-marketing/launch-and-audit-playbook.md | yes | 5
+skills/app-marketing/meta-app-promotion.md | yes | 1
+skills/app-marketing/paywalls-and-upgrade-screens.md | yes | 3
+skills/app-marketing/product-page-variants.md | yes | 9
+skills/app-marketing/push-and-in-app-messages.md | yes | 5
+skills/app-marketing/retention-uninstalls.md | yes | 2
+skills/app-marketing/skan-adattributionkit.md | yes | none
+skills/app-marketing/sources.md | yes | none
+skills/app-marketing/store-listing.md | yes | 2
+skills/app-marketing/store-review-privacy.md | yes | none
+skills/app-marketing/uae-app-sectors.md | yes | 2
+evals/elevenlabs/d27-questions-2.md | yes | none
+evals/elevenlabs/d27-questions.md | yes | none
+evals/elevenlabs/d55-questions.md | yes | 7
+evals/elevenlabs/questions-2.md | yes | none
+evals/elevenlabs/questions-gaps.md | yes | none
+evals/elevenlabs/questions.md | yes | none
+skills/elevenlabs/SKILL.md | yes | none
+skills/elevenlabs/adapter-and-gaps.md | yes | none
+skills/elevenlabs/arabic-and-gulf.md | yes | 13
+skills/elevenlabs/audio-isolation-and-effects.md | yes | 2
+skills/elevenlabs/dialogue.md | yes | none
+skills/elevenlabs/dubbing.md | yes | 3
+skills/elevenlabs/errors-and-recovery.md | yes | none
+skills/elevenlabs/judging-output.md | yes | 10
+skills/elevenlabs/models-and-limits.md | yes | 7
+skills/elevenlabs/music-api.md | yes | none
+skills/elevenlabs/music-craft.md | yes | 5
+skills/elevenlabs/normalisation-and-pronunciation.md | yes | none
+skills/elevenlabs/pricing-and-quotas.md | yes | 13
+skills/elevenlabs/prompting-and-audio-tags.md | yes | none
+skills/elevenlabs/recipes.md | yes | 12
+skills/elevenlabs/sound-effects.md | yes | 5
+skills/elevenlabs/sources.md | yes | none
+skills/elevenlabs/speech-request.md | yes | none
+skills/elevenlabs/studio-and-agents.md | yes | 3
+skills/elevenlabs/terms-and-rights.md | yes | 4
+skills/elevenlabs/transcription-and-alignment.md | yes | none
+skills/elevenlabs/voice-design.md | yes | none
+skills/elevenlabs/voice-job-router.md | yes | 7
+skills/elevenlabs/voice-settings.md | yes | none
+skills/elevenlabs/voices.md | yes | none
+skills/elevenlabs/worked-examples.md | yes | 18
+
+Total: 195 files read whole of 195; 92 mended.
+
+logo-designer: five routes; two colours in a new mark; thinnest stroke
+1.5 pt; lockup never under 80 px (kit 96); letter heights by surface;
+no price, fee, quote or VAT; no refund; no meeting or call; no person
+recruited; no mood reference picture; unsold work (sonic, naming, audit,
+shoots, motion) marked or removed; EPS in the file set.
+Left to claude/w-logo-symbol: the image-model and tracing lines.
+out-of-home: Emirati national dress; seven-word headline; letter floor;
+cold automated reader; film never repeats frames; fees removed.
+app-marketing: message and paywall playbooks marked advice only; Arabic
+gate; dead source replaced by judgment; publishing waits for release.
+elevenlabs: music plan; music 12-18 dB under speech; one take; formal
+Arabic; true peak and loudness; no human listener; adapter model; costs.

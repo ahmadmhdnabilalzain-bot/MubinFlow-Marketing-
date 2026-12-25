@@ -57,7 +57,8 @@ async function withRead(name) {
   const file = openOrder(w.dir, { uploads: sends() });
   const o = { 'job-number': w.job, ...NAME };
   const r = await run('make', file, 'business-read', o, inOrder(
-    writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+    writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
   assert.equal(r.code, 0, r.out);
   return { ...w, file, o };
 }
@@ -110,7 +111,8 @@ test('am-7: the read is made again while unused, the old one kept',
   const w = await withRead('am7remake');
   const old = fs.readFileSync(read(w.file).businessRead.file, 'utf8');
   const again = await run('make', w.file, 'business-read', w.o, inOrder(
-    writesRead(readText(6)), says('VERDICT: approved\nGrounded.')));
+    writesRead(readText(6)), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
   assert.equal(again.code, 0, again.out);
   const order = read(w.file);
   assert.match(fs.readFileSync(order.businessRead.file, 'utf8'), /^S6 /m);
@@ -148,7 +150,7 @@ test('am-7: bold statement labels are revised once, then accepted',
   const spy = (s) => ({ run: (r) => { seen.push(r.first); return s.run(r); } });
   const ok = await run('make', file, 'business-read', o, inOrder(
     spy(writesRead(bold)), spy(writesRead(readText())),
-    says('VERDICT: approved\nGrounded.')));
+    says('VERDICT: approved\nSCORE: 95/100\nGrounded.')));
   assert.equal(ok.code, 0, ok.out);
   assert.match(seen[1], /make-read-shape: 0 statements/);
   assert.match(fs.readFileSync(read(file).businessRead.file, 'utf8'),

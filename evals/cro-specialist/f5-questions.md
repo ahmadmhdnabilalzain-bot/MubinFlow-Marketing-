@@ -14,8 +14,8 @@ Expected: Push plus pull must exceed anxiety plus habit for a switch. Pages
 File: library/f5/jtbd-and-language-mining.md The model
 
 ### Q2
-How many recent buyers does a switch interview round start with, and when do
-  you stop?
+A client's own switch interviews: how many buyers do its notes start with,
+  and when does coding stop?
 
 Expected: Five for a narrow offer, eight for a wide one; stop after the eighth
   or when two in a row add no new push or anxiety.

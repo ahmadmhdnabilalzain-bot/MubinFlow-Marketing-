@@ -47,7 +47,7 @@ to push back"; the choice from "Choosing".
   percent") needs the evidence behind it supplied by the client;
   decline to typeset an unevidenced superlative. [judgment]
 - This file gives design practice, not a legal opinion; do not claim
-  compliance. Legal questions go to the legal skill.
+  compliance. Legal questions go to `compliance`.
 
 ## Representation
 

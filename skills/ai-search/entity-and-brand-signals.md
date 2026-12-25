@@ -36,8 +36,8 @@ agreeing sources.
 ## Off-site signals
 
 - Claim and complete: Google Business Profile [S12201] and ChatGPT Business Hub
-  [S17048]; the equivalent Bing and
-  Apple map profiles are [judgment].
+  [S17048]; claiming the Bing and
+  Apple map profiles too is [judgment].
 - Knowledge bases: a Wikipedia or Wikidata entry needs independent
   notability; do not create or edit one for a client you represent
   without following the project's conflict-of-interest rules

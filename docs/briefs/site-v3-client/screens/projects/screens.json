@@ -1,0 +1,170 @@
+[
+  {
+    "id": "projects-project-home",
+    "file": "projects-project-home.png",
+    "title": "Project home",
+    "shows": "Project home: what waits, progress, stage.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-project-home-ar",
+    "file": "projects-project-home-ar.png",
+    "title": "Project home",
+    "shows": "Project home: what waits, progress, stage.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-review",
+    "file": "projects-review.png",
+    "title": "Review",
+    "shows": "Review: the sheet beside the A to D decision.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-review-ar",
+    "file": "projects-review-ar.png",
+    "title": "Review",
+    "shows": "Review: the sheet beside the A to D decision.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-drawing-sheet",
+    "file": "projects-drawing-sheet.png",
+    "title": "A drawing sheet with its revisions.",
+    "shows": "A drawing sheet with its revisions.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-drawing-sheet-ar",
+    "file": "projects-drawing-sheet-ar.png",
+    "title": "A drawing sheet with its revisions.",
+    "shows": "A drawing sheet with its revisions.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-signature",
+    "file": "projects-signature.png",
+    "title": "Signing the decision with a drawn mark.",
+    "shows": "Signing the decision with a drawn mark.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-signature-ar",
+    "file": "projects-signature-ar.png",
+    "title": "Signing the decision with a drawn mark.",
+    "shows": "Signing the decision with a drawn mark.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-rfi",
+    "file": "projects-rfi.png",
+    "title": "A request for information, answered.",
+    "shows": "A request for information, answered.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-rfi-ar",
+    "file": "projects-rfi-ar.png",
+    "title": "A request for information, answered.",
+    "shows": "A request for information, answered.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-submittals",
+    "file": "projects-submittals.png",
+    "title": "Submittals, who holds each and since when.",
+    "shows": "Submittals, who holds each and since when.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-submittals-ar",
+    "file": "projects-submittals-ar.png",
+    "title": "Submittals, who holds each and since when.",
+    "shows": "Submittals, who holds each and since when.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-drawings",
+    "file": "projects-drawings.png",
+    "title": "Drawing register with revision and status.",
+    "shows": "Drawing register with revision and status.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-drawings-ar",
+    "file": "projects-drawings-ar.png",
+    "title": "Drawing register with revision and status.",
+    "shows": "Drawing register with revision and status.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-meeting-record",
+    "file": "projects-meeting-record.png",
+    "title": "A meeting",
+    "shows": "A meeting: agenda and attendance.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-meeting-record-ar",
+    "file": "projects-meeting-record-ar.png",
+    "title": "A meeting",
+    "shows": "A meeting: agenda and attendance.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-my-work",
+    "file": "projects-my-work.png",
+    "title": "Everything waiting for one person, overdue first.",
+    "shows": "Everything waiting for one person, overdue first.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-my-work-ar",
+    "file": "projects-my-work-ar.png",
+    "title": "Everything waiting for one person, overdue first.",
+    "shows": "Everything waiting for one person, overdue first.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-contracts",
+    "file": "projects-contracts.png",
+    "title": "The contract register as a tree.",
+    "shows": "The contract register as a tree.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-contracts-ar",
+    "file": "projects-contracts-ar.png",
+    "title": "The contract register as a tree.",
+    "shows": "The contract register as a tree.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-organisation",
+    "file": "projects-organisation.png",
+    "title": "Organisation chart",
+    "shows": "Organisation chart: companies, seats, holders.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-organisation-ar",
+    "file": "projects-organisation-ar.png",
+    "title": "Organisation chart",
+    "shows": "Organisation chart: companies, seats, holders.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-site-weather",
+    "file": "projects-site-weather.png",
+    "title": "Site weather and the days that reached a limit.",
+    "shows": "Site weather and the days that reached a limit.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "projects-site-weather-ar",
+    "file": "projects-site-weather-ar.png",
+    "title": "Site weather and the days that reached a limit.",
+    "shows": "Site weather and the days that reached a limit.",
+    "label": "Example: demo with fictional data"
+  }
+]

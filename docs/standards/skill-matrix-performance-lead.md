@@ -5,8 +5,8 @@ measured proof per skill) and 4eo (websites only for web work). The
 same shape and the same meaning of `built` as `skill-matrix-web.md`
 and `skill-matrix-logo.md`.
 
-Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
-docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+Re-marked in round 49 (2026-12-11, audit of every row against its proof). The
+engine suite was run (129 files, 2,568
 tests, all passing), then the package tests the rows name, and each pass line
 was read against the test names. A clause that no test or run shows keeps a row
 at partly built. A step that waits on a second reader or a person is
@@ -37,6 +37,10 @@ Tools named: **the engine checks** (`packages/engine`), run as their test
   files; **the connectors**, tested on fakes; **an automated reader**, a checker
   that reads the
   work against the pack; none is built for the rows that name it.
+
+Ad clients get a monthly report and a live dashboard (4wz); a board page is
+the client's to present. No meeting with the client or a platform rep is
+planned here.
 
 ## Summary of state
 
@@ -243,7 +247,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 
 - Mastery: one page that a board reads in two minutes and acts on, with true
   numbers and a clear ask.
-- Proof task: write the one-page report for a fixture quarter and give it to
+- Proof task: write the one-page report for a fixture month and give it to
   three automated readers with a question each.
 - Measured by: automated readers answering a question each (none built).
   Reference: the published board-report method in

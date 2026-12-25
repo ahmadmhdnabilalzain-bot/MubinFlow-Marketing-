@@ -61,7 +61,7 @@ File: `playbook-3d-routes.md`
 ### E70
 (S) Creator punch-in beyond 110% on 1080p?
 
-Expected answer: Shoot again at 4K; not a bigger zoom.
+Expected answer: Ask for a larger re-take; not a bigger zoom.
 File: `playbook-creator.md`
 
 ### E71
@@ -121,9 +121,9 @@ Expected answer: Two timelines of one structure, the Arabic mirrored.
 File: `playbook-motion-led.md`
 
 ### E80
-(E) A motion spec at 25 fps?
+(E) The frame rate of motion graphics?
 
-Expected answer: Stays 25 fps through the finish; no retime.
+Expected answer: 30 to 60 fps (24 only for cinematic film); no retime.
 File: `playbook-motion-led.md`
 
 ### E81

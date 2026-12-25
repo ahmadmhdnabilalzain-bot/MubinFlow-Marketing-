@@ -21,11 +21,11 @@ test('clamp checks its ends; var, calc and percent are skipped', () => {
   assert.match(found[0].message, /22\.4px/);
 });
 
-test('targets: 20px fails, 40px warns, 44px passes, links are exempt', () => {
+test('targets: 20px and 40px fail, 44px passes, links are exempt', () => {
   const css = '.btn { min-height: 20px; } button { height: 40px; }'
     + ' .icon-button { min-block-size: 44px; } a { height: 12px; }';
   const found = checkCss(css);
-  assert.deepEqual(found.map((x) => x.rule), ['target-fail', 'target-small']);
+  assert.deepEqual(found.map((x) => x.rule), ['target-fail', 'target-fail']);
 });
 
 test('inputs under 16px zoom iOS and text under 12px is an error', () => {

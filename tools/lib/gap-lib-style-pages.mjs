@@ -12,7 +12,7 @@ export const NEW_SHADER_FAMILIES = ['particles', 'lines', 'ripples', 'waves'];
 export const SCENE_FAMILIES = choice('env-scene', 'family');
 /** The pages also shot with reduced motion: the story and one scene (a
  * family of the catalogue, or the proof asks for a page never built). */
-export const REDUCED_PAGES = ['story', 'scene-skyline'];
+export const REDUCED_PAGES = ['story', 'scene-dunes'];
 export const STYLES = choice('style-system', 'style');
 /** The shaders and looks a family block offers. */
 export const shadersOf = (family) => choice(`shader-${family}`, 'shader');

@@ -4,9 +4,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { OWN_POSITIONING } from './positioning-own.mjs';
+import { byLanguage } from './site-page-text.mjs';
+import { ownSite } from './own-site.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const SITE = 'jobs/mubinflow-ae-site';
 const SHOTS = 'docs/briefs/site-v3-client/screens';
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 
@@ -60,12 +61,13 @@ export function setOf(product) {
 /** What the product does: each paragraph of its page in the signed
  * website copy, as a fact with its source. */
 export function pageFacts(product) {
+  const SITE = ownSite();
   const doc = read(`${SITE}/docs/website-copy.json`);
-  const page = (doc.body ?? doc).pages
+  const page = byLanguage('website-copy', doc.body ?? doc).pages
     .find((p) => p.path === SETS[product].page);
   if (!page) throw new Error(`the signed copy has no page of ${product}`);
   // what their documents say comes from the profile, never from here
-  return page.english.split(/\n\s*-{3,}/)[0].split(/\n+/)
+  return page.text.en.body.split(/\n\s*-{3,}/)[0].split(/\n+/)
     .filter((l) => l.trim() && !l.startsWith('#') && !/^Book /.test(l))
     .map((say) => ({ say, source: `${SITE}/docs/website-copy.json, ${
       SETS[product].page}` }));

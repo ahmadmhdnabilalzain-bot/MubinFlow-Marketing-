@@ -27,7 +27,9 @@ export async function exchange(ctx: XCtx, client: string,
   now: number): Ans<Granted> {
   const r = await send(ctx, { client }, "", { method: "POST",
     path: "2/oauth2/token", form, basic: app }, [app.secret]);
-  if (!r.ok) return r;
+  // a 401 at the token address is our application, not the client's grant
+  if (!r.ok) return r.code === "token-lapsed"
+    ? marketingRefuse("platform-error", r.message) : r;
   const t = r.json.access_token, f = r.json.refresh_token;
   if (typeof t !== "string" || t.length < 8 || t.length > 4096) {
     return marketingRefuse("platform-error", "X gave no usable token");

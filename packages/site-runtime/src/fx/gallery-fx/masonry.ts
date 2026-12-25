@@ -4,6 +4,9 @@
 // DOM order never changes (focus and reading order stay put); items
 // only move by transform. Right-to-left puts the first column on the
 // right.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import { markReady, reserve, unmark } from "./reserve";
 
 export interface MasonryOptions {
@@ -78,12 +81,12 @@ export function mountMasonry(root: HTMLElement, env: { reducedMotion: boolean },
   markReady(root);
   let frame = 0;
   const ro = new ResizeObserver(() => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(place);
+    stopFrame(frame);
+    frame = nextFrame(place);
   });
   ro.observe(root);
   return { relayout: place, layout: () => last, dispose() {
-    ro.disconnect(); cancelAnimationFrame(frame);
+    ro.disconnect(); stopFrame(frame);
     for (const el of items) {   // only what this mount set
       for (const k of APPLIED) el.style.removeProperty(k);
     }

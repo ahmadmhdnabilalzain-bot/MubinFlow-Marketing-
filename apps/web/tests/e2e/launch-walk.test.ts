@@ -72,6 +72,8 @@ async function fileSocialForm(p: Page) {
   await p.fill("input[name=handle-instagram]", "walkcafe");
   await p.check("input[name=goal][value=enquiries]");
   await p.check("input[name=package][value='1']");
+  // 5bf: the client chooses the language of the posts
+  await p.check("input[name=languages][value=both]");
   // 4wm: the client picks the first publishing day, no sooner than the
   // earliest day the page offers
   const earliest = await p.getAttribute("input[name=firstDay]", "min");

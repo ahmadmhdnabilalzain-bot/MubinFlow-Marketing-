@@ -14,9 +14,9 @@ description: >-
 
 Rival bar: above every named reference (4mw, 4nt, 4nm, 4sl); never
 re-skin (4mt). Pass mark: [review bar](checklists/review-bar.md).
-Rounds: website, logo two (4qr; logo: five routes, a swap is a round);
-social two rounds too, 48 h silence approves, not regulated (4ry);
-facts free (4rl).
+Free rounds: website, logo two (4qr; logo: five routes, a swap is a
+round); social one a piece (5ba), 48 h silence approves, not regulated
+(4ry); fact corrections free (4rl).
 
 ## Start here: the client's words, and the file to open
 - "Also for another country", "all GCC", "a cut for abroad",
@@ -118,8 +118,8 @@ managing director; not a reviewer of `agency-recommendation`.
 - Prepared for the client's release: publishing and sending creative to people
   at every level; at levels 0 and 1 all creative for the calendar and for paid
   media; at level 2 whatever the released documents do not name.
-- Never: use flags, emblems, rulers' images or religious text; publish AI
-  imagery of real people; pass unlicensed assets; give a legal view.
+- Never: use flags, emblems, rulers' images or religious text; generate a
+  named or real person's face; pass unlicensed assets; give a legal view.
 
 ## Router
 Playbooks (rounds, scope: account-manager `inside-an-order`):
@@ -135,7 +135,7 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Website pictures](playbooks/website-concept-pictures.md): five concepts,
   five pictures, premium bar, edits, motion after.
 - [Ambition bar](playbooks/the-ambition-bar.md): read to judge a concept set.
-- [Production](playbooks/production-direction.md): direct a shoot;
+- [Production](playbooks/production-direction.md): direct it (no shoot sold);
   [presentation](playbooks/client-presentation.md): present creative.
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
 - [Rights](playbooks/rights-clearance.md): read before third-party rights
@@ -143,7 +143,7 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
   is wrong in public (broken Arabic, offence, a boycott call).
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
   [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): the season.
-- [Creator](playbooks/brief-a-creator.md): read to brief a creator.
+- [Creator](playbooks/brief-a-creator.md): advice only, not sold.
   [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 - [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
   [Creative review](playbooks/meeting-creative-review.md): read to chair one.
@@ -180,11 +180,11 @@ Frameworks:
   [long and short](frameworks/long-and-short.md) for brand vs sales.
 - [Short-form loudness](frameworks/short-form-loudness.md): spot, promo;
   [WCAG-EM](frameworks/accessibility-evaluation.md): evaluate a site;
-  [render plan](frameworks/render-plan-review.md): a Remotion command.
+  [render plan](frameworks/render-plan-review.md): check a render plan.
 - [Hero film](frameworks/hero-film-craft.md): read to time a 60 s film
   frame by frame (24 fps table, holds, 10:10, end card).
 - [Production budgets](frameworks/production-budgets.md) and
-  [quotes](frameworks/production-quotes.md): read to scope a shoot, cut a
+  [quotes](frameworks/production-quotes.md): read to scope a job, cut a
   budget, or check a quote's contingency line, saving or reserve.
 - [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
   read when a cut must reach a client before a holiday and a live date.

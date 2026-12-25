@@ -5,11 +5,11 @@ Verified: 2026-12-11
 Use when generated speech, a dub or a song carries Arabic, or an English
 line is aimed at a Gulf listener. It sets how the generation plan makes
 and tests the voice. The register, the rules for spoken Arabic and the
-casting are in the sound-designer's and the ElevenLabs files, which this
+casting are in the sound-design and ElevenLabs files, which this
 file links and does not repeat:
 `../../elevenlabs/arabic-and-gulf.md`,
-`../../sound-designer/frameworks/gulf-and-standard-arabic.md`,
-`../../sound-designer/frameworks/gulf-voice-shortlist.md` (a dated list,
+`../../sound-design/frameworks/gulf-and-standard-arabic.md`,
+`../../sound-design/frameworks/gulf-voice-shortlist.md` (a dated list,
 re-read before casting) and
 `../../gulf-reader/frameworks/attested-usage.md`. Method:
 [sound method](sound-method.md). Timing: [beats and
@@ -44,10 +44,10 @@ our own test, never a promise.
    `../../elevenlabs/adapter-and-gaps.md`.
 3. An existing film into Arabic: ElevenLabs dubbing (`ar`), then a read-back
    by the `audio-check` package and the Arabic gate; see
-   `../../sound-designer/playbooks/dub-an-arabic-film.md` and
+   `../../sound-design/playbooks/dub-an-arabic-film.md` and
    `../../elevenlabs/dubbing.md`.
-4. A spokesperson whose lips must match: make the voice first and keep the
-   mouth out of frame or closed on the cut ([speech to
+4. A spokesperson whose lips must match: make the voice first; Muse Video 2
+   or Happy Wan speaks it in the shot, or the mouth is out of frame ([speech to
    camera](../playbooks/speech-to-camera.md)). Lip-sync to Arabic phonemes
    is not stated by any page [not found]; read the delivery clip's mouth
    on the long vowels, the emphatic consonants and the pharyngeal sounds
@@ -86,7 +86,7 @@ A voice that sounds right on English demo text proves nothing.
    and compare with the script: wrong, dropped, added words.
 3. No model rates the accent (Gemini never touches Arabic, 4mn): write
    "accent not verified" on the sheet and use Modern Standard (voice
-   test: `../../sound-designer/playbooks/native-listener-test.md`). No
+   test: `../../sound-design/playbooks/native-listener-test.md`). No
    person listens (ledger 4er); the agent never marks an Arabic
    delivery "approved" itself.
 4. Check the cheap tells: digits or English read out where Arabic was
@@ -97,7 +97,7 @@ A voice that sounds right on English demo text proves nothing.
 6. Remake one change at a time (script, then voice, then model).
 
 Done when the proof has a transcript with zero wrong numbers and names,
-an accent rating for the market, and the reviewer's name on it; the full
+the accent written "not verified", and the reviewer's name on it; the full
 run starts only then.
 
 ## Gulf and national settings in sound
@@ -121,9 +121,9 @@ run starts only then.
 ## Voices, rights and labels
 
 - A voice needs a recorded right: consent, licence of the library voice
-  for commercial use, and no clone of a real person without their
-  written consent
-  (`../../sound-designer/frameworks/sound-rights-and-consent.md`).
+  for commercial use, and no clone
+  of a real person, consent or not
+  (`../../sound-design/frameworks/sound-rights-and-consent.md`).
 - Library voices can be withdrawn by their owners after a notice period
   [shortlist file]: pin the voice id and log the notice days.
 - Label generated voice and music where the rules or the platform ask;
@@ -139,14 +139,13 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
   Arabic or Gulf accent target and nobody records a line for it.
   A segment is at most 5 minutes; a file with copyrighted music is
   refused (`400 copyrighted_material_detected`).
-- A cloned brand voice stays in the client's own ElevenLabs account and
-  is called direct [judgment].
+- No real person's voice is cloned, consent or not.
 - Cloning strength (dubbing, 0 to 10, default 7): higher keeps more of
   the speaker and can carry the source accent into the new language, so
-  an English accent can ride into the Arabic. Lower it, then listen.
+  an English accent can ride into the Arabic. Lower it and check again.
 - Dubbing tags: v1 lists `ar` only; v2 lists `ar` and `ar-EG`
-  (a non-Gulf locale). No Gulf tag exists; a Gulf dub is untested until a native
-  listener passes it.
+  (a non-Gulf locale). No Gulf tag exists; a Gulf dub is untested until the
+  Arabic gate (4me) passes it.
 
 ## When the standard method is wrong
 
@@ -174,7 +173,7 @@ Mini-example: a 12 s Ramadan evening piece for a coffee brand. Route:
 separate voice, formal Arabic;
 price spoken as words after a test of one price; a 76 bpm instrumental
 bed with oud and soft percussion, set 16 dB under the voice; proof of 12
-s checked by transcript and accent rating; the Arabic editor attests the
+s checked by transcript, accent noted unverified; the Arabic editor attests the
 line; the film goes to the client for release (LEDGER 4a) only after the
 automated readers have listened.
 

@@ -3,8 +3,8 @@
 Verified: 2026-12-13
 
 Read when you set up or audit account notes in the agency's CRM. Free
-CRMs (HubSpot's free tier, Odoo, SuiteCRM) can hold this; paid plans
-need the managing-director agent. Logged activity (calls, meetings, emails,
+CRMs (HubSpot's free tier, Odoo, SuiteCRM) can hold this; a paid
+plan needs the owner. Logged activity (calls, meetings, emails,
 notes) on a
 record builds the timeline others rely on [S6320].
 
@@ -15,13 +15,13 @@ record builds the timeline others rely on [S6320].
    role, authority (decides, influences, signs, pays), language,
    channel, best time, relationship owner, last contact.
 2. Decision log, one row a decision: date, who decided, what, by which
-   channel, the evidence (email or minute link), what it replaced.
+   channel, the evidence (app message or email link), what it replaced.
 3. Commitment log, one row a promise either way: who, what, due date,
    status, linked deliverable. Review weekly.
 
 ## Rules
 
-- Log the same day: a call note in five lines (decisions, asks, mood,
+- Log the same day: a note in five lines (decisions, asks, mood,
   next step, who).
 - Facts, not opinions of individuals; the client can ask to see
   records about them.

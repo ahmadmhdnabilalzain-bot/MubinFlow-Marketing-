@@ -15,7 +15,8 @@ Verified: 2026-12-13
 1. Name three roles in the hand-over notes [judgment]: who signs brand
    values (the graphic-designer), who maintains the semantic and
    component tokens (you), who approves a change (the client's
-   authorised user). Done when each role has one named person.
+   authorised user). Done when each role has one named owner: an agent or a
+   client contact.
 2. The design file may propose; the token file decides. Keep the
    design tool's variables and the code tokens as one list, moved by
    an exchange file (`.tokens.json`, a Community Group draft [S195]) or
@@ -37,7 +38,8 @@ shows no pair below 4.5 to 1 (3 to 1 for large text and controls).
 
 - Count: more than 12 greys, 8 sizes or 3 button looks is drift (see
   the audit in the design system file).
-- Compare: weekly, a script reads the computed colours, sizes and
+- Compare: before each handover (weekly on our own site), a script reads the
+  computed colours, sizes and
   spacing on one page per template, per language, per theme, and lists
   any value not in the token file with its page and selector [judgment].
   Done when the list is empty or each item has a ticket.

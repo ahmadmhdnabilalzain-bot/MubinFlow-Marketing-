@@ -30,6 +30,9 @@
 - Finish: grain over the dark ground; the saucer has a soft shadow; the phone
   puts the cup under the name instead of inside it.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## The idea
 
 One cup carries you through the day: the product is the guide and the mascot.
@@ -61,8 +64,8 @@ A template with a stock flat-lay of beans, a PDF menu and a map embed.
 - Use one 3D product model as the guide down the page, turning to show each
   side.
 - Take every colour from the product.
-- One italic word per line softens a bold headline; this works in Arabic too
-  with a contrasting calligraphic word.
+- One italic word per line softens a bold headline; in Arabic, stay inside
+  the two families.
 
 ## Suits and does not suit
 

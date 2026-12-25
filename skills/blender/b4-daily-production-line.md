@@ -1,6 +1,11 @@
 # The daily production line: a new Blender film every day
 
 Verified: 2026-12-14 (read in full; Blender 5.3 manual pages S809, S810
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 and the Poly Haven pages S814, S815 re-read; the overwrite and placeholder
 behaviour and the sampling
 defaults run on bpy 5.3.1 the same day; the line is a design, to be
@@ -53,8 +58,8 @@ variant, a check and a post.
    `Blender-NodeKit` groups are GPL (`repos-b4.md`) [S832].
 3. **Presets**: render, colour and encode presets as JSON files, named
    by format and tier (draft, final).
-4. **Libraries**: CC0 HDRIs, textures and models only [S814][S815];
-   each use recorded (`repos-b4.md`).
+4. **Libraries**: our own materials, skies and models; no
+   free-library HDRI, texture or model.
 5. **Variant file**: a JSON per film: format, object or text, palette
    (hex), camera preset, length, loop yes or no, music file, tier.
 6. **Scripts**: `build_variant.py` (open template, apply variant),
@@ -128,7 +133,8 @@ All ordered by effect per cost [judgment unless cited]:
 - Keep a log; never repeat the same pair of axes within 10 days.
 - Series for UAE brands: local objects and places only in invented
   forms (a dallah-shaped vessel, mashrabiya patterns, a skyline of
-  invented towers), no real tower or brand copied
+  invented towers), no real tower or brand copied, as
+  generated or supplied models; no object is built by code
   (`arabic-and-uae.md`).
 
 ## 6. Batch rendering and recovery
@@ -155,7 +161,7 @@ All ordered by effect per cost [judgment unless cited]:
 3. Brand colour and logo exact, if any (`b4-logo-and-type-3d.md`).
 4. No fireflies, banding or shimmer at 100% and in the phone crop.
 5. Safe areas for the platform; text legible on a phone.
-6. Sound licensed or generated with a record
+6. Sound licensed with a record (no generated music in client pieces yet)
    (`../elevenlabs/music-craft.md`); loudness set in the finish.
 7. No claim of approval, licence or result; generated parts disclosed
    as the compliance pack requires.

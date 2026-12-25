@@ -25,6 +25,9 @@
 - Finish: hairline borders, no filled buttons; the phone stacks ring,
   headline, text, field.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## The idea
 
 Talk to me: the hero is a question box, not a brochure.

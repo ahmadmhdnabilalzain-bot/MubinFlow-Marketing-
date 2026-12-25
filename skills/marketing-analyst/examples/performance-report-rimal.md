@@ -4,6 +4,7 @@
 - Version: v1, 2026-11-30
 - Author: `marketing-analyst`
 - Status: draft
+- Sign-off: `account-manager`, not yet given
 - Period: 2026-W48
 - Built from: `paid-report` v1, `social-report` v1, `lifecycle-report` v1,
   `publishing-log` v1; Shopify net revenue as the anchor
@@ -87,7 +88,7 @@ confidence; due; signal (how we will know it worked).
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `account-manager` | Use the verdict in the weekly client call | 2026-11-30 |
+| `account-manager` | Use the verdict; nothing is sent | 2026-11-30 |
 | `performance-lead` | Decide the Meta and retargeting actions | 2026-12-02 |
 | `marketing-strategist` | Check the sale lift against strategy | 2026-12-04 |
 | `cro-specialist` | Use basket and conversion findings | 2026-12-04 |

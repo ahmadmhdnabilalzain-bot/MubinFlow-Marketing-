@@ -28,8 +28,8 @@ the promised window.
 
 ## Trigger and inputs
 
-Trigger: Mariam (dispatcher) posts the capacity status in the
-shared channel, or the daily backlog report shows jobs booked more
+Trigger: Mariam (dispatcher) sends the capacity status through the
+app inbox, or the daily backlog report shows jobs booked more
 than 48 hours out [judgment]. Inputs: `paid-media-plan`, the
 dispatch spreadsheet, the campaign list with daily budgets.
 
@@ -47,7 +47,7 @@ dispatch spreadsheet, the campaign list with daily budgets.
 ## Tools and access
 
 Google Ads (standard access for the PPC specialist agent; admin stays
-with Khalid and the second agency admin), the shared channel, the
+with Khalid and the second agency admin), the app inbox, the
 dispatch spreadsheet (read-only), the capacity log.
 
 ## Steps
@@ -66,7 +66,7 @@ dispatch spreadsheet (read-only), the capacity log.
    stop) and cuts emergency campaigns by 50 per cent; call extensions
    stay on. *Done when the
    campaign list shows the states and the log lists them.*
-5. Post the change in the shared channel with the time and the
+5. Record the change in the app inbox with the time and the
    restart rule. *Done when Mariam reacts or replies.*
 6. Check the platform the same day at 16:00 for budget spent and
    conversions, and next morning at 09:00. *Done when both checks are

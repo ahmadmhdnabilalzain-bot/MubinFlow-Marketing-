@@ -11,7 +11,7 @@ import {
 import {
   marketingEditBlenderEngine, marketingEditCheckLayers,
   marketingEditDeliver, marketingEditDraftEngine, marketingEditRead,
-  marketingEditSafeOf, marketingEditStudioLayers,
+  marketingEditSafeOf, marketingEditStudioLayers, marketingEditHolds,
   type MarketingEditEngine,
 } from "@payroll/marketing-edit";
 import { pictureAct, type LayoutRender } from "./picture-runner";
@@ -150,6 +150,11 @@ export function finishRunner(o: FinishRunnerOptions): FinishRunner {
   };
 }
 
+const held = (t: Parameters<typeof marketingEditHolds>[0]) => {
+  const holds = marketingEditHolds(t);
+  return holds.length ? { holds } : {};
+};
+
 async function run(o: FinishRunnerOptions, q: FinishRequest,
   whole: Parameters<MarketingEditEngine["render"]>[0], dir: string):
   Promise<FinishAnswer> {
@@ -169,7 +174,7 @@ async function run(o: FinishRunnerOptions, q: FinishRequest,
   let r: Rendering | Awaited<ReturnType<typeof marketingEditDeliver>>;
   if (p) {
     r = await marketingEditDeliver((x) => engineOf(o, q, x, w.layers) as
-      MarketingEditEngine, t, { ...ro, mode: "final" }, p);
+      MarketingEditEngine, t, { ...ro, mode: "final" }, p, q.rateClass);
   } else {
     r = await e.render(t, { ...ro, mode: q.times ? "stills" : "draft",
       ...(q.times ? { times: q.times } : {}) });
@@ -179,5 +184,5 @@ async function run(o: FinishRunnerOptions, q: FinishRequest,
   if (typeof out === "string") return no("failed", out);
   const ms = (o.now ?? Date.now)() - began;
   return { ok: true, out: { ...out, machineMs: ms, ...(q.act === "export"
-    && q.profile ? { delivered: q.profile } : {}) } };
+    && q.profile ? { delivered: q.profile, ...held(t) } : {}) } };
 }

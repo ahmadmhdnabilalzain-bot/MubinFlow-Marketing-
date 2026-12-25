@@ -54,7 +54,7 @@ benchmark ranges, capacity, seasonality index.
       flips the decision.
    5. Say which case the budget survives: the cases whose output
       meets the target.
-   Run it: `node scripts/sensitivity.mjs model.json` (formula,
+   Apply by reading: `scripts/sensitivity.mjs model.json` (formula,
    inputs, target; prints the cases, the ranked swings and what
    survives). Done when the three cases and the ranked table sit
    side by side and the top two inputs are named. Low, base, high

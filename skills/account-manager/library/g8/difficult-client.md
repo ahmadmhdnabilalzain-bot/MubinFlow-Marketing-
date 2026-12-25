@@ -21,12 +21,13 @@ reached for a decision.
      in one line and ask what has changed
      ([scope change](../../playbooks/scope-change.md)).
    - Bullying on scope: "it was always included". Method: quote the
-     scope clause or the approved estimate; offer a new order with
-     two priced options. Do not do the work first "to be nice".
-   - Payment pressure: Method: separate the dispute from the invoice;
-     pay what is undisputed; see [chase payment](chase-payment.md).
+     scope clause or the approved estimate; offer a new order,
+     placed and paid first. Do not do the work first "to be nice".
+   - Payment pressure: keep the dispute apart from payment; no part payment,
+     and nothing starts unpaid ([commercial basics](
+     ../../frameworks/commercial-basics.md)).
    - Abuse: shouting, insults, threats, late-night demands. Method:
-     name it once, calmly; end the call; send a written note; escalate.
+     name it once, calmly; answer in writing only; escalate.
 2. Stay level with calibrated questions: "How am I meant to do that
    with this timeline?" [S6305]. Label the feeling ("it sounds like the
    launch date is putting you under pressure") before you answer the
@@ -35,11 +36,11 @@ reached for a decision.
    paid, an unsafe demand or abuse means you pause or end work
    ([negotiation moves](negotiation-moves.md)).
 4. Escalate by a clock: first notice in writing at once; the account
-   lead's call within one working day; the managing director agent's
-   letter at seven days of unpaid undisputed fees or at the first threat.
+   lead's written message within one working day; the managing director
+   agent's letter at the first threat.
 5. Protect staff: no one handles abuse alone; the account manager takes
-   the contact; a specialist is never left on a call with an abusive
-   client. Employment law protects workers at work; the managing
+   the contact; we take no calls. Employment law protects workers at work;
+   the managing
    director agent confirms the agency's duty.
 6. Keep the record: date, who, what was said, what was agreed; send a
    same-day recap that says "my understanding is...".
@@ -47,7 +48,7 @@ reached for a decision.
 
 ## Quality gate
 
-The record holds the last signed scope, every change with a price, every
+The record holds the last signed scope, every change asked, every
 payment promise with a date, and a note of each abusive contact.
 
 ## Choosing
@@ -55,7 +56,7 @@ payment promise with a date, and a note of each abusive contact.
 | Behaviour | Response | Why not the others |
 | --- | --- | --- |
 | Shifting | Restate and re-baseline | Absorbing teaches it |
-| Scope bullying | Priced options | Refusal alone escalates |
+| Scope bullying | A new order | Refusal alone escalates |
 | Payment pressure | Split the dispute | Stopping all work breaches |
 | Abuse | Boundary then escalate | Staying silent harms staff |
 | Silence | Dated decision request | Chasing nightly fails |

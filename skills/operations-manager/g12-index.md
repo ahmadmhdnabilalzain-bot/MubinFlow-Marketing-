@@ -25,7 +25,6 @@ trap and a "Choosing" part.
 
 ## Administration
 
-- [UAE HR and company admin](library/g12/uae-hr-admin.md)
 - [Month-end close](library/g12/month-end-close.md)
 - [Procure to pay](library/g12/procure-to-pay.md)
 - [Example: restore drill log](library/g12/g12-example-restore.md)

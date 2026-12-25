@@ -28,7 +28,6 @@ export const SHARED = {
   71: (e) => { detail(e, 'web').text = '1446 AH'; },
   72: (e, a) => { detail(a, 'web').text = 'brand.ae \u0645\u0648'; },
   80: (e) => e.hexes.push('#0000FF'),
-  93: (e) => e.hexes.push('#000000'),
 };
 SHARED[79] = SHARED[52];
 SHARED[88] = SHARED[52];

@@ -164,14 +164,12 @@ export async function savePeople(f: FormData) {
   back(to, await s.setup.saveSilence({ ...base, hours }));
 }
 
-/** The five choices and the Arabic box, ticked on the set-up screen
+/** The choices and the Arabic box, ticked on the set-up screen
  * (`LEDGER.md` 4br). A choice not ticked stays as it was. */
 export async function saveChoices(f: FormData) {
   const { s, base } = await seatOf();
   const pick = (k: string) => text(f, k) || undefined;
-  const c = { offers: pick("offers"), leads: pick("leads"),
-    focus: pick("focus"), messages: pick("messages"),
-    comments: pick("comments") };
+  const c = { messages: pick("messages"), comments: pick("comments") };
   const set = Object.fromEntries(Object.entries(c)
     .filter(([, v]) => v !== undefined));
   back("/client/setup", await s.setup.saveChoices({ ...base, ...set,
@@ -247,12 +245,8 @@ export async function approvePiece(f: FormData) {
       hash: text(f, "hash") }] }));
 }
 
-/** No to a held message: it is not sent. */
-export async function declineSend(f: FormData) {
-  const { s, base } = await seatOf();
-  back(text(f, "to") || "/client/waiting", await s.queue.decline({
-    ...base, action: text(f, "action") }));
-}
+/** How the connector's not-paused refusal opens (its NOT_PAUSED). */
+const NOT_PAUSED_STARTS = "We could not stop your Google Ads campaigns";
 
 /** Ends a platform's link: the connector forgets the credential. */
 export async function disconnectPlatform(f: FormData) {
@@ -266,6 +260,13 @@ export async function disconnectPlatform(f: FormData) {
   }
   const r = await (await kit()).connect.unlink({ client: seat.client,
     platform });
+  // a campaign that would not pause keeps the link: say what to press.
+  // Any other failure says only that nothing was disconnected.
+  if (!r.ok && platform === "google-ads") {
+    const running = r.message.startsWith(NOT_PAUSED_STARTS);
+    redirect(`/client/connect/google-ads?e=${running ? "pause"
+      : "unlink"}`);
+  }
   back(to, r.ok ? { ok: true } : r);
 }
 
@@ -278,7 +279,7 @@ export async function sendHelp(f: FormData) {
   const r = await helpRaise(seat, seat.client, f);
   const to = page.startsWith("/client") ? page : "/client";
   const u = new URL(to, "http://x");
-  u.searchParams.set("help", r.ok ? (r.value.offers ? "assisted" : "sent")
+  u.searchParams.set("help", r.ok ? "sent"
     : r.code === "card-number-refused" ? "card" : "failed");
   redirect(local(u));
 }

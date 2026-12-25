@@ -17,6 +17,8 @@ import { benchProblems } from './concept-bench.mjs';
 import { readText } from './read-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { gateBrief } from './gate-rules.mjs';
+import { estimateSeatTokens } from './seat-cost.mjs';
+import { DRAFT_TOKENS_MAX } from './concept-cards.mjs';
 import { keptProblems } from './make-concept-kept.mjs';
 import { groundFacts } from './concept-facts-ground.mjs';
 import { countsOf, expandShared } from './concept-expand.mjs';
@@ -138,8 +140,9 @@ export const DESIGN_NOTE = 'Design rules, for every client: '
   + '`pagePicture.prompt` describes every layout row down to the footer, '
   + 'gives the footer lines word for word, and places each named screen '
   + 'file as supplied; it never asks the image model to draw an '
-  + 'interface. A Live mark always names its product ("Live · '
-  + '<product>"). Name every text colour with the ground it sits on, '
+  + 'interface. No product carries a readiness mark of any kind: '
+  + 'a named product is ready. Name every text '
+  + 'colour with the ground it sits on, '
   + 'written `#RRGGBB on #RRGGBB`, and meet WCAG AA contrast (4.5:1). '
   + 'Arabic display type has line height at least 1.2 and no negative '
   + 'tracking. Name the type families, Latin and Arabic, in '
@@ -162,9 +165,8 @@ const KEEP_NOTE = 'Website concept task. The five landing concepts of '
   + 'layout items, hero and picture treatment, names, motion, type, '
   + 'cites) you MUST correct where it breaks a rule or a signed fact: '
   + 'product names exactly as the suite record gives them; '
-  + 'an honest status on every product (S2); every product the record has '
-  + 'as live shows a Live mark and no other does (as each coming one shows '
-  + 'Coming soon), said in `suite.how`; no unnamed empty rows beside '
+  + 'no product carries a readiness mark (no "live", no "coming soon"); '
+  + 'no unnamed empty rows beside '
   + 'a real product; no action the brief does not hold; the footer holds '
   + 'the maker, the licence as given, copyright, Privacy and Terms (S7); '
   + 'colour only from the kept brand, yellow on the action only; and the '
@@ -177,8 +179,7 @@ const KEEP_NOTE = 'Website concept task. The five landing concepts of '
   + 'lists. The headline, `centralIdea` and `message` speak for the '
   + 'family, never for one product; a feature of one product (such as '
   + 'reading documents) is never credited to all; each hero note and '
-  + 'proof line names the product it comes from; the first screen names '
-  + 'every coming-soon product or shows "+N coming soon". Every concept '
+  + 'proof line names the product it comes from. Every concept '
   + 'carries every item the brief lists (4xs): a brief priority sets '
   + 'emphasis, never scope; concepts differ by angle, look and '
   + 'structure, never by leaving an item out. Each concept names its '
@@ -257,7 +258,8 @@ const REVIEW_TASK = 'You are the creative director. Review the website '
   + 'minor, and never write that something "does" or "doesn\'t" '
   + '"need" a thing: say "the council stands" or "no re-sit is asked". '
   + 'Your reply starts with `VERDICT: approved` or '
-  + '`VERDICT: changes-asked`, then your '
+  + '`VERDICT: changes-asked`; the second line is `SCORE: n/100`, your '
+  + 'mark for the concept (approval needs 90 or more); then your '
   + 'reasons.\n\n';
 
 /** The card path's review: one concept, the owner's pick (4yg). */
@@ -282,7 +284,9 @@ const CARD_REVIEW_TASK = 'You are the creative director. Review the '
   + 'breakpoints, section copy and per-screen states belong to the site '
   + 'copy and the page design, made and reviewed after this concept: '
   + 'never ask for them here. Your reply starts with `VERDICT: approved` '
-  + 'or `VERDICT: changes-asked`, then your reasons.\n\n';
+  + 'or `VERDICT: changes-asked`; the second line is `SCORE: n/100`, your '
+  + 'mark for the concept (approval needs 90 or more); then your '
+  + 'reasons.\n\n';
 
 /** The review's whole task: its instruction, the signed facts (the
  * order's suite record and kept brand), the order context and the
@@ -309,6 +313,18 @@ const screenLines = (order) => {
     + `fictional data]\n${rows.map((a) => `${a.id}: ${a.product}`)
       .join('\n')}\n[END DATA]`;
 };
+
+/** Our own part of the maker's start (task and gates) in tokens: the
+ * order's words are taken out first, and never cut. */
+export function ownTokens(shared, words) {
+  const own = words.reduce((s, w) => s.replace(w, ''), shared);
+  const tokens = estimateSeatTokens(own, '');
+  if (tokens > DRAFT_TOKENS_MAX) {
+    throw new Error(`the concept maker's task and gates are ${tokens} `
+      + `tokens, over the ${DRAFT_TOKENS_MAX} cap; nothing was sent`);
+  }
+  return tokens;
+}
 
 /** What the maker's start carries: the order's shared material, the
  * order context (brief, deliverables, website study, business read) and

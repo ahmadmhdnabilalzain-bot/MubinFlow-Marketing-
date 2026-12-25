@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 The film has few shots, or one long generated clip, and needs the
@@ -26,7 +30,7 @@ angles and must join as one place.
 5. Angles from several clips of one place: choose the shared element
    (the cup, the hand, the light) and cut on it; look at the light
    direction and the colour balance of each with `edit_look`
-   [S19]. Done when each pair matches or is marked for the `colourist`.
+   [S19]. Done when each pair matches or is marked for the grade pass.
 6. Multi-camera alignment: where real footage from several cameras is
    supplied (a client's film), align by sound with the suite's
    `align` (the clap's onset; confidence above about 5 is a clear match
@@ -39,8 +43,9 @@ angles and must join as one place.
 
 ## Decision points
 
-- A crop that would be an upscale: refuse it; use the shot's own scale,
-  or ask for an enlarged version once the service is connected [S19].
+- A crop that would be an upscale: refuse it and use the shot's own scale.
+  No generation upscaler is used and nothing is requested past 1080p
+  (5ay); only a plain 720p to 1080p resize is allowed.
 - A person's face from two angles generated separately: the face will
   not match; never cut between them. Keep one person to one angle per
   scene, or use a character reference in the plan.
@@ -70,8 +75,7 @@ asked-for shot.
 ## Choosing
 
 - **Crop at the shot's own scale** fits a source at or above delivery
-  size; **ask for an enlarged version** fits a crop that would upscale,
-  when the service is connected [S19].
+  size; a crop that would upscale is refused.
 - **One person, one angle per scene** fits a face; cutting between two
   separately generated angles of a face is never chosen.
 - **A true long take** fits a "long take" feel; cutting to hide drift is

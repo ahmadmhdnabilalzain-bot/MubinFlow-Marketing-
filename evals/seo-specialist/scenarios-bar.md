@@ -97,8 +97,8 @@ up and how you review the junior's audit.
 ## Scenario 37: which tools can you actually run? (tools route)
 
 Client: any. A client asks: "Run Screaming Frog, check the logs and put
-it in Looker Studio." State what the agent does itself, what a person
-does from its spec, and what is not available.
+it in Looker Studio." State what the agent does itself, what the client's
+team does from its spec, and what is not available.
 
 ## Scenario 38: a launch inside an update (update watch)
 

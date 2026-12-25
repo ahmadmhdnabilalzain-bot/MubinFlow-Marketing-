@@ -79,6 +79,9 @@ export type CompareCard = {
   now: number | null; previous: number | null; change: number | null;
   changePct: number | null; daysNow: number; daysPrevious: number;
   minDays: number;
+  /** The seasons the dates touch; a moon-sighted one is an estimate. */
+  seasons: { id: "ramadan" | "eid" | "summer" | "national-day";
+    days: number; estimate: boolean }[];
 };
 
 /** A corrective step added to the plan because a figure was behind the

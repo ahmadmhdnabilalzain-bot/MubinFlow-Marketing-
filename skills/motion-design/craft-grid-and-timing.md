@@ -104,8 +104,8 @@ Frames at 30 fps: 1 s is 30, 2 s is 60, 3 s is 90.
 - Stagger: 3 frames a step, 18 frames across the group at most
   ([MG-E5](craft-lines.md)). A list of four items takes 9 frames to
   start all four, and each then rests 24 frames or more.
-- Hold the end card: logo hit plus 30 frames minimum, and the reading
-  time of the action line if it is longer.
+- Hold the end card: logo hit plus 30 frames minimum, the card itself at
+  least 2 s, and the action line's reading time plus 1 s if longer.
 
 ## Worked layouts
 

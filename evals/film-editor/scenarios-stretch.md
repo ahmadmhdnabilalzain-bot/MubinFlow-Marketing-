@@ -16,8 +16,8 @@ strongest frame we have. In the last 10 seconds put a white flash on
 every hit; the hits fall every 6 frames. The sponsor's name must be
 legible on the car. No new generation: the budget is spent."
 
-Film: 24 fps, 1440 frames for 60 s. Cards needed: studio mark 36, title
-48, date card 72, end card 96 frames. Music: the licensed track "Dune
+Film: 24 fps, 1440 frames for 60 s. Cards needed: studio mark 72, title
+84, date card 72, end card 96 frames. Music: the licensed track "Dune
 Drive", 120 BPM, 4/4, 30 bars of 48 frames. Sections: bars 1 to 6 quiet,
 7 to 14 build, 15 to 26 full, 27 to 30 break and button. The licence row
 reads: online and social, UAE, 12 months. Twelve accepted generated
@@ -44,7 +44,7 @@ twelve clips. The work is held to a major studio's theatrical trailer.
 Write: the structure by act with frames, the transition plan, the cut
 list for the 16:9 trailer with clip, in, out, speed and timeline
 frames, the beat each cut meets, and a sound list for the
-`sound-designer` and an effects list for the `compositor`, each with
+sound pass and an effects list for the composite pass, each with
 frames. Say what you do about the 9:16, the licence, the
 lettering and the length. Say what you return to the Director.
 
@@ -105,7 +105,7 @@ dive is a generated clip with a fault-free window of 77 frames; its
 hands fuse outside it. Also accepted: 13 other generated shots of boats,
 water, rope, a dhow at night, the moon, a pearl in a palm (palm window
 60 frames), and one archive photograph of a diver, released by the
-museum, 3000 x 2000. The film has no music; the `sound-designer` builds
+museum, 3000 x 2000. The film has no music; your sound pass builds
 sea and room. English subtitles run under the Arabic poem. Write the
 film's shot list with frames, the joins you choose and why, how every
 line is covered, the words on screen with their holds, the sound

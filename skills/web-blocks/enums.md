@@ -58,13 +58,11 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (41): aero-arrow, custom-pointer, y2k-arrow,
-  y2k-heart-arrow, bit-arrow, bit-pencil, bit-heart, y2k-star, y2k-bunny,
-  y2k-cherry, kitty, peepers, ghost, silky, swirl, stardust, pixel-trail,
-  dot-trail, text-flag, click-burst, shockwave, flashlight, particle-web, rope,
-  spring-chain, squish, cloth, fluid-smoke, ink-fluid, ascii-field,
+- cursor:string="silky", one of (26): aero-arrow, custom-pointer, bit-arrow,
+  ghost, silky, swirl, stardust, pixel-trail, dot-trail, text-flag,
+  click-burst, shockwave, flashlight, particle-web, rope, squish, ascii-field,
   magnet-lines, dot-grid-warp, crosshair, dot-ring, figma, magnetic,
-  liquid-glass, liquid-glass-trail, variable-type, butterfly, eyes
+  liquid-glass, liquid-glass-trail, variable-type
 
 ## depth-relight
 
@@ -95,28 +93,6 @@ takes. A value outside a list is refused.
 - colour:string="#ffffff"
 - radius:number=0.05
 
-## embed-target
-
-- target:html | react | next | vue | svelte | framer | webflow | json="html"
-- scale:number=1
-- dpi:number=2
-- fps:number=60
-- lazyLoad:boolean=true
-- production:boolean=true
-- fragment:string="scene.frag"
-- fallback:string="#e9d3a6"
-- loop:number=8
-
-## env-scene
-
-- family:string="sky", one of (13): sky, coast, terrain, interior, abstract,
-  dunes, skyline, studio, arcade, oasis, creek, fort, gallery
-- time:dawn|noon|dusk|night="noon"
-- accent:string="#2b3fff"
-- rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight"
-- finish:matte|satin|gloss|chrome|frosted|brushed="satin"
-- seed:number=1
-
 ## explode-product
 
 - glbUrl:string="/models/product.glb"
@@ -127,11 +103,6 @@ takes. A value outside a list is refused.
 - stagger:number=0.5
 - mode:pin|pass="pin"
 
-## fx-piece
-
-- name:string="blob", one of (9): tunnel, helix, tilt, blob, glass, sculpt,
-  star, beams, orb
-
 ## gallery-fx
 
 - mode:masonry|expand|panels="masonry"
@@ -140,15 +111,6 @@ takes. A value outside a list is refused.
 - maxColumns:integer=4
 - duration:integer=320
 - single:boolean=true
-
-## globe
-
-- lang:en="en"
-- labels:boolean=true
-- zoom:number=1
-- tilt:number=14
-- sway:number=4
-- period:integer=24000
 
 ## glow-surfaces
 
@@ -203,23 +165,6 @@ takes. A value outside a list is refused.
 - pose:upright|flat="upright"
 - stage:post-grade|atmos-hero="post-grade"
 
-## mockup-still
-
-- recipe:string="device", one of (46): device, phone-duo, rock-phone, hand,
-  fold, wide-fold, laptop, night-laptop, slim-laptop, rock-laptop, tablet,
-  rock-tablet, slate-tablet, daylight, desktop, home-display, smart-display,
-  watch, credit-card, card, dune-card, id-badge, lanyard, glass-tile, cube-box,
-  ajar-box, open-box, gable-box, matchbox, shipping-box, carrier, mailer,
-  chips-bag, coffee-bag, coffee-pouch, coffee-bean-bed, tote-bag, t-shirt, cap,
-  billboard, signboard, banner, stage, vial, lighter, chopsticks
-- design:string="design.png"
-- pose:string="standing", one of (28): hero, front, angled, side, back, top,
-  overhead, high, low, standing, leaning, tilt, table, tabletop, flat, studio,
-  turned, held, cover, lifted, corner, above, close-up, wide, photo, full, cap,
-  patch
-- frame:4:5|1:1|9:16|16:9="4:5"
-- longEdge:number=1000
-
 ## msdf-text
 
 - text:string="Dubai"
@@ -242,7 +187,6 @@ takes. A value outside a list is refused.
 ## particle-form
 
 - word:string="دبي"
-- path:string=""
 - colour:string="#ffffff"
 - size:number=1.5
 - radius:number=60
@@ -267,15 +211,6 @@ takes. A value outside a list is refused.
 - bloom:boolean=true
 - dof:boolean=false
 
-## scene-sequence
-
-- looks:array=["jade-flute-glass-001", "ember-rays-011"]
-- shotSeconds:number=3
-- join:fade | dissolve | fadeblack | wipeleft | slideleft | zoomin="fade"
-- joinSeconds:number=0.8
-- ease:linear|in|out|inOut|outCubic|outBack="inOut"
-- width:number=640
-
 ## scene-variables
 
 - variant:string=""
@@ -297,102 +232,6 @@ takes. A value outside a list is refused.
 - poster:string="/media/screen.png"
 - sway:number=0
 
-## sdf-solid
-
-- shape:sphere|torus|gem|blob|star|link|ribbon="sphere"
-- material:clay|lacquer|metal|glass|matcap="clay"
-- colour0:string="#111111"
-- colour1:string="#2b3fff"
-- colour2:string="#7d8cff"
-- colour3:string="#f7c948"
-- colour4:string="#f4f6f8"
-- size:number=1
-- spin:number=0.4
-- tilt:number=0.3
-- twist:number=0
-- bend:number=0
-- taper:number=0
-- light:number=0.6
-- ior:number=1.45
-- dispersion:number=0.03
-- steps:number=48
-- maxDpr:number=1.5
-- transparent:boolean=false
-
-## shader-extra
-
-- shader:melt-metaballs | slide-colour-panels | grid-dot-orbit |
-  frame-pulsing-border | facet-gem-smoke="melt-metaballs"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- colour1:string="#2b3fff"
-- colour2:string="#7d8cff"
-
-## shader-fabric
-
-- shader:satin-silk | folded-silk | shell-nacre | brushed-disc="satin-silk"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-light
-
-- shader:searchlight-sweep | louver-laser | solar-flare |
-  ember-plume="searchlight-sweep"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-lines
-
-- shader:contour-flow|thread-field|hatch-drift="contour-flow"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-- look:string="", one of (10): , contour-flow-lagoon, contour-flow-dune,
-  contour-flow-night, thread-field-cool, thread-field-rose, thread-field-dune,
-  hatch-drift-dune, hatch-drift-night, hatch-drift-lagoon
-
-## shader-particles
-
-- shader:ember-rise|star-drift|dust-motes="ember-rise"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-- look:string="", one of (10): , ember-rise-dune, ember-rise-rose,
-  ember-rise-night, star-drift-night, star-drift-cool, star-drift-lagoon,
-  dust-motes-rose, dust-motes-dune, dust-motes-lagoon
-
-## shader-pattern
-
-- shader:topo-contours | rosette-halftone | chladni-plate |
-  lissajous-scope="topo-contours"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
 ## shader-ripples
 
 - shader:pond-rings|rain-glass|heat-shimmer="pond-rings"
@@ -407,66 +246,11 @@ takes. A value outside a list is refused.
   pond-rings-rose, rain-glass-night, rain-glass-lagoon, rain-glass-warm,
   heat-shimmer-dune, heat-shimmer-warm, heat-shimmer-rose
 
-## shader-sky
+## site-film
 
-- shader:dawn-sky | stellar-sky | mist-horizon | arc-horizon="dawn-sky"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-solid
-
-- shader:crystal-hopper | origami-fold | fresnel-lens |
-  frost-glaze="crystal-hopper"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-vortex
-
-- shader:spiral-vortex | bloom-vortex | kelvin-shear |
-  hyperdrive-tunnel="spiral-vortex"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-water
-
-- shader:caustic-lagoon | depth-lagoon | wave-tank | ribbon-wave |
-  mercury-pool | oil-film | lava-lamp | ink-marble="caustic-lagoon"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-waves
-
-- shader:swell-layers|dune-bands|cymatic-plate="swell-layers"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-- look:string="", one of (10): , swell-layers-rose, swell-layers-lagoon,
-  swell-layers-dune, dune-bands-dune, dune-bands-rose, dune-bands-night,
-  cymatic-plate-cool, cymatic-plate-lagoon, cymatic-plate-dune
+- desk:string="assets/site-desktop.mp4"
+- phone:string="assets/site-phone.mp4"
+- still:string="assets/site-still.webp"
 
 ## site-utils
 
@@ -474,16 +258,6 @@ takes. A value outside a list is refused.
 - colour:string="currentColor"
 - height:integer=3
 - radius:integer=28
-
-## strands-hair
-
-- count:integer=2000
-- points:integer=8
-- length:number=1
-- width:number=0.01
-- root:string="#3a2a20"
-- tip:string="#c9a27a"
-- seed:integer=1
 
 ## style-system
 

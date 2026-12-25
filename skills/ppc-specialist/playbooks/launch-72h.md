@@ -37,16 +37,17 @@ stops, export access to platform reports.
 
 ## Decision points (what is an emergency)
 
-- Spend above 130% of the daily cap, or any spend on a paused item:
-  pause and escalate.
-- Meta daily spend can reach 175% of the daily budget on a good day by
-  design [S152]: do not call 130% an emergency on Meta; escalate when the
-  week passes 7 times the daily budget or the account approaches its
-  spending limit ([bids and budgets](../frameworks/meta-bid-and-budget.md))
+- Spend above the platform maximum (a Meta day 175% of the daily budget
+  [S152], its week 7 times; a Google day 2 times, its month 30.4 times)
+  or above the client's hard cap, or any spend on a paused item: pause
+  and escalate.
+- Spend above 130% of the daily budget but inside that maximum is a
+  check, not a pause. Escalate when the account approaches its spending
+  limit ([bids and budgets](../frameworks/meta-bid-and-budget.md))
   [judgment].
-- Zero conversions after spend of 3 times target CPA with tracking
-  confirmed firing: do not panic; check the funnel (page, form, reply)
-  before touching bids [judgment].
+- No conversion after spend of 2 times target CPA: alert, then check
+  tracking and the funnel (page, form, reply). At 3 times (and 7 days
+  for an ad), with tracking confirmed firing, pause.
 - Disapproval: go to [disapproval](disapproval.md).
 - Click-through very high with no sessions: check final URLs and invalid
   traffic.

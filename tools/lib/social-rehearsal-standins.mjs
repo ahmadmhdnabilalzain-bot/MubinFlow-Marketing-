@@ -19,9 +19,8 @@ const CAROUSEL = { copy: COVER, slides: [
 const MOTION = { family: 'type-in-motion', component: 'headline', props: {
   text: { text: 'One team.', lang: 'en' }, size: 150, build: 'word',
   y: 0.4 } };
-const FILM = { speaker: { look: 'A woman in her thirties in a plain abaya '
-  + 'at an office desk', voice: { id: 'EXAVITQu4vr4xnSDxMaL',
-  language: 'en' } }, shots: [
+const FILM = { speaker: { look: 'A woman in her thirties in a plain long '
+  + 'blouse at an office desk', voice: { language: 'en' } }, shots: [
   { scene: 'She looks up from her desk in morning light', seconds: 4,
     line: 'One team for all of it.' },
   { scene: 'Her screen shows one calm, finished page', seconds: 3 }] };
@@ -86,7 +85,8 @@ export function standIns() {
   };
   return { log, agents, film: gen, designer,
     motion: { refusal: REAL.refusal, render },
+    // these play the made work: a piece marked a stand-in is never shown
     pictures: async () => { log.push({ call: 'picture' });
-      return { bytes: standInPng(1080), standIn: true }; },
+      return { bytes: standInPng(1080), standIn: false }; },
     describe: async () => ({ text: 'A stand-in description.' }) };
 }

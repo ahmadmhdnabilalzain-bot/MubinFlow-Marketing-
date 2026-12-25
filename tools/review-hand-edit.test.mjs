@@ -71,7 +71,7 @@ test('4qh: the owner\'s answers on the preview are not a hand edit',
     fs.writeFileSync(brief, '# brief');
     spawnSync(process.execPath, ['--import', 'tsx', TOOL, 'init', file,
       '--job', 'agency-only', '--stand-in', brief, '--sector',
-      'consultancy', '--client', 'ownsite']);
+      'consultancy', '--client', 'ownsite', '--languages', 'en,ar']);
     write(file, { ...read(file), judgeBy: 'owner',
       records: [{ artifact: 'concept-preview', kind: 'make', role: 'r',
         files: [doc] }] });

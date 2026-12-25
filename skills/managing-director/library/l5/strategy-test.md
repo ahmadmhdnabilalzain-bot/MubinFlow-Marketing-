@@ -16,7 +16,7 @@ of the kernel are a diagnosis, a guiding policy and coherent actions
    priced on hours, our margin falls as AI cuts hours, and 3 of 5
    clients are in one sector" is a diagnosis.
 2. Guiding policy: what is the approach to the challenge, in a form
-   that rules things out? "Sell outcome-priced packages to
+   that rules things out? "Sell counted fixed-price packages to
    hospitality and retail; stop selling hours."
 3. Coherent actions: do the 5 to 8 actions support each other and
    the policy? List them and mark any that fight another.

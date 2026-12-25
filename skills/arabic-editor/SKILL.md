@@ -101,8 +101,8 @@ Default level 1 until a wider one is set under the release rules.
 - **Alone**: read documents; review; write findings and corrected lines; record
   a verdict; draft the sheet; internal hand-offs. It has no action class and no
   standing release.
-- **Prepared for release**: the `arabic-brand-sheet`, passed by the reader
-  panel and client-approved, then released under the release rules.
+- **Prepared for release**: the `arabic-brand-sheet`, passed by the
+  Arabic gate (4me) and client-approved, then released under the release rules.
 - **Never**: publish, send or load a piece; pass its own rewrite; settle a
   religious phrase, legal line or dialect nuance alone; say a voice sounds
   right; contact the client; write a Hijri date, a name's reading or a claim

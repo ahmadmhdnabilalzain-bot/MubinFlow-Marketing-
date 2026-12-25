@@ -16,18 +16,24 @@ const matrix = loadApprovals(root);
 const life = loadLifecycle(root, org).data;
 const agents = org.agents.map((a) => a.id);
 const ORDER = ['client-brief', 'brand-guidelines', 'council-record',
-  'website-concept'];
+  'website-concept', 'concept-preview', 'website-concept-pictures'];
 const say = (s) => console.log(s);
 
 const answers = {
-  'review:creative-director:website-concept': [
+  'review:managing-director:website-concept': [
     { verdict: 'return', reasons: ['one idea, not a list of features'] },
+    { verdict: 'consult', consult: { seat: 'quality-reviewer',
+      question: 'does the headline claim hold up?' } },
+    { verdict: 'approve', reasons: ['the story now carries'] }],
+  'consult:quality-reviewer:website-concept': [
+    { stance: 'approve', reasons: ['the claim is shown by its proof'] }],
+  'review:creative-director:website-concept-pictures': [
     { verdict: 'consult', consult: { seat: 'copywriter',
       question: 'does the headline claim hold in formal Arabic?' } },
     { verdict: 'approve', reasons: ['the story now carries'] }],
-  'consult:copywriter:website-concept': [
+  'consult:copywriter:website-concept-pictures': [
     { stance: 'return', reasons: ['the claim is stronger than the proof'] }],
-  'review:managing-director:website-concept': [
+  'review:managing-director:website-concept-pictures': [
     { verdict: 'approve', reasons: ['claim softened; idea stands'] }],
 };
 const ask = async (i) => {

@@ -32,7 +32,7 @@ gl.bindTexture(3553,gl.createTexture());
 gl.texImage2D(3553,0,6408,6408,5121,im);
 [[10241,9729],[10240,9729],[10242,33071],[10243,33071]]
 .forEach(function(k){gl.texParameteri(3553,k[0],k[1]);});
-gl.uniform1i(U.u_tex,0);gl.uniform1f(U.u_hasTex,V.atlas?1:0);};
+gl.uniform1i(U.u_tex,0);gl.uniform1f(U.u_hasTex,1);};
 im.src="/atlas/"+file;}
 function cols(){var out=[];S.controls.forEach(function(c){
 if(c.kind==="colour")out.push(hex2rgb(V[c.key]));});return out;}
@@ -51,7 +51,6 @@ gl.uniform1f(U.u_time,clock+(V.time||0));
 gl.uniform2f(U.u_mouse,V.pointerX==null?.5:V.pointerX,
 V.pointerY==null?.5:V.pointerY);
 gl.uniform1f(U.u_scroll,0);
-if(U.u_hasTex)gl.uniform1f(U.u_hasTex,V.atlas?1:0);
 gl.drawArrays(5,0,4);document.body.dataset.frames=
 String((+document.body.dataset.frames||0)+1);}
 function loop(){draw();raf=requestAnimationFrame(loop);}

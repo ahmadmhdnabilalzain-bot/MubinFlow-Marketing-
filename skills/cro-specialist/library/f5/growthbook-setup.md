@@ -67,7 +67,8 @@ percent exposure for a day, same 50/50 split.
 - GrowthBook self-hosted: fits a client with a developer and a
   warehouse; it needs hosting and upkeep.
 - GrowthBook cloud, PostHog, Statsig free tiers: fit a small start;
-  the managing-director agent settles the data location and any spend.
+  the managing-director agent settles the data location; a paid plan
+  needs the owner.
 - A visual-editor tool: fits no-developer copy tests ([test
   engineering](test-engineering.md)).
 Not run here: no warehouse or SDK key was available; the steps are from

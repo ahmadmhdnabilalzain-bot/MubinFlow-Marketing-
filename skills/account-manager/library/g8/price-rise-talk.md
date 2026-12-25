@@ -1,5 +1,9 @@
 # The price-rise conversation
 
+Advice only: clients pay in full before work, and no agent offers or negotiates
+a price.
+Never sent by an agent: the owner sets and announces any price change.
+
 Verified: 2026-12-13
 
 Read when fees must rise at renewal, after scope growth, or because of
@@ -9,8 +13,8 @@ this file is how to say it.
 
 ## Method
 
-1. Decide the number with the managing director agent before any
-   client talk: the new rate, the floor, and what you trade.
+1. The owner decides the number before any client is told: the new rate
+   and what may be traded.
 2. Check the contract: a fixed price binds for its term; a mid-term
    rise needs the client's agreement, unless the contract sets an
    indexation clause. Courts may adjust a contract for exceptional,
@@ -30,12 +34,12 @@ this file is how to say it.
    ([negotiation moves](negotiation-moves.md)).
 8. Put the agreement in writing: new rate, start date, term.
 
-## Script (fictional Tharwa Advisory, package AED 18,000)
+## Script (fictional Tharwa Advisory; no price is set yet, 5ca)
 
 "Since March the package has delivered 41 qualified enquiries a month
 against a target of 30. Costs for the specialist team have risen, so from
-1 February the package is AED 19,800 (+10%). To keep your budget, option
-B holds AED 18,000 with five fewer social posts a week. Which fits better?"
+1 February the package rises by 10%. To keep your budget, option
+B holds the old price with five fewer social posts a week. Which fits better?"
 
 ## Choosing
 

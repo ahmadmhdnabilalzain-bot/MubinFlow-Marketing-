@@ -23,8 +23,8 @@ associations with enough orders and a margin case.
 - Starting point: minimum support 0.5 to 1 percent of orders (at least
   30 orders), lift above 1.2 to be interesting; below 1 means the items
   repel.
-- Depart: for few orders (under 2,000 a quarter) look at top pairs by
-  hand.
+- Depart: for few orders (under 2,000 a quarter) list the top pairs and
+  read each one.
 - Traps: a bestseller appears with everything (high confidence, lift
   near 1); a rule from 8 orders; stock-outs create false "never
   together"; promotions create pairs that vanish at full price.

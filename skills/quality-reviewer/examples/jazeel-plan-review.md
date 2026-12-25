@@ -79,7 +79,7 @@ Target 0.9 for a plan. At risk: A6, and A2 once its stop is cured.
 Not a reason to allow a third attempt.
 
 ## Held in advance
-- A6: the Arabic label if it is shown, a reader to confirm.
+- A6: the Arabic label if it is shown, the machine Arabic check to pass.
 - A8: the licence record, an automated check that the invoice exists.
 
 ## Fix list

@@ -1,6 +1,7 @@
 // A composition that names sounds by event and time. `soundEvents`
-// is a list of { event, at } (seconds); each becomes a WAV from the
-// made kit and a cue of the composition, placed so the sound's peak
+// is a list of { event, at } (seconds or a clip, see `tied`); each
+// becomes a WAV from the made kit and a cue of the composition, placed
+// so the sound's peak
 // lands on the event. The composition schema stays as it is: the list
 // is taken out and ordinary sources and cues put in its place.
 // `soundPack` (calm, crisp, warm, bold) is the one place a film picks
@@ -71,6 +72,38 @@ function cueOf(m: MadeEvent, id: string, fps: number, frames: number,
     fadeOutFrames: bed ? 30 : 0 };
 }
 
+/** `at` may name a clip: { clip, plus } is the clip's first frame plus
+ * `plus` seconds, so a moved clip takes its own sound with it. */
+function tied(e: unknown, i: number, clips: Map<string, number>,
+  fps: number): { e: unknown; fault?: string } {
+  if (!isObj(e) || !isObj(e.at)) return { e };
+  const { clip, plus = 0 } = e.at;
+  const from = typeof clip === 'string' ? clips.get(clip) : undefined;
+  const w = `soundEvents[${i}]`;
+  const odd = Object.keys(e.at).find((k) => k !== 'clip' && k !== 'plus');
+  if (odd !== undefined) {
+    return { e, fault: `${w}: "at" does not know "${odd}" (clip, plus)` };
+  }
+  if (from === undefined) {
+    return { e, fault: `${w}: the film has no clip "${String(clip)}"` };
+  }
+  if (typeof plus !== 'number') {
+    return { e, fault: `${w}: "plus" is a number of seconds` };
+  }
+  return { e: { ...e, at: from / fps + plus } };
+}
+
+function clipStarts(tracks: unknown): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const t of Array.isArray(tracks) ? tracks : []) {
+    for (const c of isObj(t) && Array.isArray(t.clips) ? t.clips : []) {
+      if (isObj(c) && typeof c.id === 'string'
+        && typeof c.from === 'number') out.set(c.id, c.from);
+    }
+  }
+  return out;
+}
+
 /** Takes `soundEvents` out of a composition and adds their sources and
  * cues. WAV files are written into `dir`. Throws Error with the words
  * of the refusal when an event is wrong. */
@@ -88,13 +121,16 @@ export function composeSoundEvents(raw: Raw, dir: string): Composed {
     throw new Error('soundEvents must be a list of at most '
       + `${MAX_SOUND_EVENTS} events, in a composition with a canvas`);
   }
-  const bad = list.map((e, i) => check(e, i, frames / fps, pack))
+  const clips = clipStarts(rest.tracks);
+  const placed = list.map((e, i) => tied(e, i, clips, fps));
+  const bad = placed.map((p, i) => p.fault
+    ?? check(p.e, i, frames / fps, pack))
     .filter((m): m is string => m !== null);
   if (bad.length > 0) throw new Error(bad.join('; '));
   fs.mkdirSync(dir, { recursive: true });
   const out = { sources: [] as unknown[], cues: [] as unknown[],
     landings: [] as Landing[], warnings: [] as string[] };
-  (list as KitEvent[]).forEach((e, i) => {
+  (placed.map((p) => p.e) as KitEvent[]).forEach((e, i) => {
     const m = renderEvent(e, fps, frames / fps, pack) as MadeEvent;
     const id = `ev${i}-${m.name ?? (m.kind === 'riser' ? 'rise' : m.kind)}`;
     if (m.startFrame < 0) {

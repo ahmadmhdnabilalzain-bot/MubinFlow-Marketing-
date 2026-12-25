@@ -26,8 +26,8 @@ Version A, shipped (price in the descriptions, condition beside it):
   بابك" (21).
 - Description (71 of 90): "Cars from AED 69 a day on 30-day hire.
   Deposit AED 1,000. 250 km a day."
-- Arabic description (73 of 90): "سيارات من 69 درهماً في اليوم لإيجار
-  30 يوماً أو أكثر. التأمين 1,000 درهم."
+- Arabic description (76 of 90): "سيارات من 69 درهماً يومياً لإيجار
+  30 يوماً. تأمين 1,000 درهم. 250 كم يومياً."
 - Landing page: the price with the legal line in the first screen.
 
 Version B, held for the lawyer: headline "Car Hire from AED 69 a Day"

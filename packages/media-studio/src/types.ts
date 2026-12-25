@@ -27,6 +27,12 @@ export type StudioMediaOptions = {
   /** The caller says Blender is installed; only then may a shot ask
    * for it. */
   blenderInstalled?: boolean;
+  /** The sizes of a frame set, in place of the delivered ones: for a
+   * stand-in engine. */
+  frameShape?: import("@payroll/marketing-site-workspace").FrameShape;
+  /** A folder of supplied models and fonts used in place of the studio's
+   * own; the order's files are read through `files` as well. */
+  shotAssets?: string;
   /** The shot engine; "blender" is honoured only when installed, and
    * "runpod-blender" only when the host gives `runpodBlender`. */
   shotEngine?: "three" | "blender" | "runpod-blender";
@@ -49,6 +55,8 @@ export type RouteMade = {
   frames: { path: string; atMs: number }[];
   /** The file, for a draft or a final. */
   film?: string;
+  /** A scroll sequence's frame set, as one tar. */
+  tar?: string;
   /** A GLB, for a model; its facts and size ride with it. */
   model?: { file: string; facts: MarketingModelFacts };
   /** Requests the page made that were refused, in words. */
@@ -63,9 +71,11 @@ export type RouteRefused = { ok: false; message: string };
 /** The common input of the three routes. */
 export type RouteInput = {
   work: string;
+  /** Whose order files the route may read. */
+  client: string;
   source: string;
   files: { path: string; text: string }[];
-  mode: "stills" | "draft" | "final" | "model";
+  mode: "stills" | "draft" | "final" | "model" | "frames";
   times: number[];
   opts: StudioMediaOptions;
   limits: Required<StudioLimits>;

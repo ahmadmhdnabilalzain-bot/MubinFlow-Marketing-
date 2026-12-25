@@ -89,11 +89,17 @@ export async function measureLoudness(file: string): Promise<Loudness> {
  * from sub-frames and the downsample of a supersampled frame. */
 export async function averagePngs(
   pngs: Buffer[], size: { w: number; h: number } | null,
+  alpha = false,
 ): Promise<Buffer> {
   const n = pngs.length;
   const mix = n > 1 ? [`tmix=frames=${n}`, `select=eq(n\\,${n - 1})`] : [];
   const fit = size ? [`scale=${size.w}:${size.h}:flags=lanczos`] : [];
-  const vf = [...mix, ...fit, 'format=rgb24'].join(',');
+  // colour is weighted by alpha while averaged, or edges over nothing
+  // darken towards the black of empty pixels
+  const vf = alpha
+    ? ['format=gbrap', 'premultiply=inplace=1', ...mix, ...fit,
+      'unpremultiply=inplace=1', 'format=rgba'].join(',')
+    : [...mix, ...fit, 'format=rgb24'].join(',');
   return new Promise((resolve, reject) => {
     const p = spawn('ffmpeg', ['-v', 'error', '-f', 'image2pipe',
       '-framerate', '30', '-i', '-', '-vf', vf, '-frames:v', '1', '-f',

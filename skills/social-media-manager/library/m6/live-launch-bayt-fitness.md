@@ -10,8 +10,12 @@ live with the coach and a Q and A.
   YouTube [S10500]; second phone as backup; cable to the router.
 - Capacity: live 6 hours, three reels 15 hours, inbox 60 messages for
   3 hours, report 2: 26 hours, one person at 87 per cent, flagged; a
-  second person added for the week.
+  second person added for the week. Planning and meetings are left out
+  of this sum; count them in a real one.
 - Result record: panel terms and windows noted; replay posted day two.
+
+**Advice only: not a service we sell.** Live streaming and event
+coverage are the client's.
 
 ## Notes on the example
 

@@ -15,13 +15,14 @@ function moment(g, i, p, home) {
   const story = p.stories[g.product.en];
   const line = home.products.find((x) => x.product === g.product.en)?.line;
   const ids = story?.cover.more ?? [];
-  if (!ids.length) return '';
   return `<section class="sty-sec sty-warm sty-moment">\n<div class=`
     + `"sty-words">\n<a href="${esc(p.about[i])}">${productName(g, p.lang,
       'h2')}</a>\n<div><p>${esc(line?.[p.lang] ?? '')}</p>${
       actionLink(g, p, i, 'btn alt')}</div>\n</div>\n`
-    + `${wall(ids, story, p, altOf(g, p.lang))}\n`
-    + `<p class="sty-note">${esc(g.note?.[p.lang] ?? '')}</p>\n</section>`;
+    // a product with no story keeps its name, line and way in
+    + (ids.length ? `${wall(ids, story, p, altOf(g, p.lang))}\n`
+      + `<p class="sty-note">${esc(g.note?.[p.lang] ?? '')}</p>\n` : '')
+    + '</section>';
 }
 
 /** The last scene: the closing heading and each product's way in. */

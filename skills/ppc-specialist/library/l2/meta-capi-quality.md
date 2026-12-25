@@ -86,7 +86,7 @@ redirect, as for [Google click IDs](offline-conversion-import.md).
 - Partner integration (platform plugin): fits Shopify and Woo; check
   EMQ afterwards because defaults omit keys.
 - Direct server (GTM server container or own code): fits custom shops
-  and CRMs; needs a developer and hosting [judgment].
+  and CRMs; needs the client's developer and hosting [judgment].
 - Offline events: fit leads sold by phone; need a stored click or
   contact key.
 

@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 **This sheet scores motion work only. It is not a score of the piece.**
 A finished piece is judged against reference pieces from the five leading
 companies of the client's field by blind model viewers that did not make it
@@ -225,6 +229,6 @@ reviewer agent who did not make it, with the reference comparison.
 - Score feel separately: it is not scored here; write it as a note so
   a high total cannot hide a flat piece.
 
-Traps: scoring your own piece alone (use two readers, or the
-two-candidate method); rounding half points up; reading the total
+Traps: scoring your own piece alone (use two blind model viewers,
+  or the two-candidate method); rounding half points up; reading the total
 before the gates.

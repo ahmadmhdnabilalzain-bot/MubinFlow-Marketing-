@@ -8,6 +8,10 @@ sound. Code alone does not make that. Read this before the first
 section of any page that needs a picture, a loop, a texture, a model
 or a sound, and again whenever a slot is still empty.
 
+A thing a visitor would name is a generated picture or film, the
+client's own picture, or a 3D model that is generated, scanned or
+supplied. Ask the picture seat for it.
+
 ## The rule
 
 Placeholder art is banned (owner, 4iy): no CSS or SVG blobs, arches,
@@ -26,22 +30,22 @@ A slot that needs art gets one of four things, in this order:
   `make`; lands as png or webp.
 - A short loop or a seamless texture: `media_make` act `make`; lands
   as mp4, webm or png.
-- A modelled object, lit and rendered: the Blender starter and
-  `media_render`; lands as png or mp4. Only where a real object must
-  keep its exact shape; a website order's heroes come from the chosen
-  concept picture, not from a Blender layout.
-- A real object the visitor turns by hand: the Blender starter, glb
-  export; lands as glb or gltf. Not a live scene built for the look.
+- An object, lit and rendered: a generated picture or film from the
+  picture seat. A supplied model may be rendered with `media_render`.
+- A real object the visitor turns by hand: a supplied, scanned or
+  generated glb or gltf. Not a live scene built for the look.
 - Clicks, whooshes, an ambient bed: Web Audio synthesis in code; no
   file.
-- Recorded or composed sound: the sound designer, via the plan; ogg,
+- Recorded or composed sound: the film editor, via the plan; ogg,
   mp3 or wav.
-- A diagram, chart, icon, logo or words: HTML, SVG or the client's
-  file; nothing is ordered.
+- A chart of real figures, a small menu icon or words: HTML, SVG or the
+  client's file; nothing is ordered. A logo is the client's file, or a
+  picture model's symbol made into a vector master (5be).
 
 A real person's likeness or a real brand's logo is never ordered:
-ask the account manager. Generated art is called "made", never
-"photographed" (see [GPU studio](gpu-studio.md), "Licence notes").
+use the client's own photograph or file (ask the account manager).
+Generated art is called "made", never "photographed" (see
+[GPU studio](gpu-studio.md), "Licence notes").
 
 ## Pictures, loops and textures: `media_make`
 
@@ -51,7 +55,7 @@ Everything here sits under your landing page build task, as
 Generated pictures need a signed generation plan. For a web page that
 plan is opened when the signed landing page spec declares
 `piece-is-generated` on its first screen. If the spec lacks it, ask
-the CRO specialist for a revised spec; do not order the pictures.
+the Conversion Specialist for a revised spec; do not order the pictures.
 
 Which picture goes to which model, by case:
 
@@ -59,30 +63,31 @@ Which picture goes to which model, by case:
 | --- | --- | --- |
 | Photos, products, interiors | `need: site-imagery` | Nano Banana 3 |
 | Hero and mood pictures | `need: site-imagery` | Nano Banana 3 |
-| Pictures that carry words | `need: site-imagery` | Nano Banana 3 |
 | People and faces | `need: people` | Nano Banana 3 |
 
-Every picture is Nano Banana 3 (owner, 4pc). There is no fallback
-model: if the adapter is off, the call is refused and you report it.
+Picture models are Nano Banana 3, Flux 3.1 and Muse Image 2, chosen
+by kind (4zm); site pictures, whose layers are lifted out, go to Nano
+Banana 3. If the adapter is off, the call is refused: report it.
 
 1. List every art slot of the page first: name, size, wide and phone
    crop, light direction, palette, what sits over it. One list, all
    slots, before any call.
-2. The generation specialist writes and signs the generation plan.
+2. The generation specialist writes the generation plan and the
+   Creative Director signs it.
    Each site picture is an asset with the setting
    `need: site-imagery`; that setting sends it to Nano Banana 3, as
-   does `need: people`. No other picture model exists and there is no
-   fallback: a plan that names another model is refused. You do not
+   does `need: people`. The site setting has no fallback: a plan that
+   names another model for a site picture is refused. You do not
    write the plan. If a slot is missing from it, ask for an
    amended plan; never ask the tool for what the plan does not name.
 3. Write each prompt with the rules in
    [GPU studio](gpu-studio.md), "Prompt rules for Nano Banana 3 site
    pictures": plain sentences, material, light, lens, palette from the
    client's brand, no words or logos in the picture.
-4. Before the plan goes to the lead or the owner, run the picture plan
-   through `check-picture-plan.mjs` and the
-   generation specialist's `checklists/plan-review.md`; a failing plan
-   is not sent.
+4. Before the plan goes to be signed, it passes
+   `check-picture-plan.mjs` (without commands, the check runs on its
+   text) and the generation specialist's
+   `checklists/plan-review.md`; a failing plan is not sent.
 5. Call `media_make` with `act: make`, one asset of the plan at a
    time, for your own piece only. Make the phone crop as its own
    asset, not a crop of the wide one.
@@ -94,24 +99,17 @@ model: if the adapter is off, the call is refused and you report it.
    If the plan can only make stills, say so; never fake a loop with CSS
    or move a still with a filter to pass as film.
 
-## Modelled 3D: Blender starter and `media_render`
+## Modelled 3D: supplied models only
 
-Authored 3D is the one art kind only real files can give, so it is
-also what decides the page's grade ([grading](study-set.md)).
+A 3D model is supplied by the client, scanned, or generated by the
+picture seat, and has a record of its source and licence.
 
-1. Seed `templates/blender-products-starter` with `site_workspace`
-   act `seed`; write one script per object as
-   [Blender modelling](cap-blender-model.md) says.
-2. Render stills with `media_render` route `shot`, mode `stills`
-   first, then `draft`, then `final`. A render that is a film goes in
-   as a muted looping video with a poster.
-3. To get the glb itself, call `media_render` route `shot` with mode
-   `model`: it exports an authored .glb, the way you make an
-   agency-scale 3D asset. Then optimise it as
-   [Blender export](cap-blender-export.md) says:
-   meshopt, webp textures, a weight you wrote down. A model that
-   turns on the page is a glb or gltf; a render is not one.
-4. Keep the glb path: the build record's `grade.authored3d` names it
+1. Render a supplied model with `media_render` route `shot`: the only
+   subjects it takes are a supplied GLB and extruded type.
+2. Optimise a model that turns on the page as
+   [Blender export](cap-blender-export.md) says: meshopt, webp
+   textures, a weight you wrote down.
+3. Keep the glb path: the build record's `grade.authored3d` names it
    (see "Honest grade" in the [study set](study-set.md)).
 
 ## Sound
@@ -123,8 +121,8 @@ also what decides the page's grade ([grading](study-set.md)).
   no licence, no weight. The first screen stays silent; sound starts
   on a click and has a visible off switch.
 - When the idea needs recorded or composed sound (a field recording,
-  a music bed), ask for it through the generation plan: the sound
-  designer makes it and the quality reviewer accepts it. Order it by
+  a music bed), ask for it through the generation plan: the film
+  editor makes it and the quality reviewer accepts it. Order it by
   the same steps as a picture. No outside sound library is added.
 - A sound that cannot be switched off, or plays on load, fails the
   never list (M5).

@@ -207,13 +207,6 @@
  "packages/domain-connect/tests/arabic-gate.test.ts": [
   "every:a342dad86c"
  ],
- "packages/domain-connect/tests/assisted-run.test.ts": [
-  "every:f5f75715f5"
- ],
- "packages/domain-connect/tests/connect-cloudflare.test.ts": [
-  "every:b3dc0fd9a0",
-  "every:028554fbf7"
- ],
  "packages/domain-connect/tests/discover.test.ts": [
   "every:da72adf415"
  ],
@@ -899,7 +892,6 @@
  ],
  "packages/ui-library/tests/style-systems.test.ts": [
   "loop-only:d9023e1900",
-  "loop-only:9b9e8b5ee8",
   "loop-only:c9d162bb5b",
   "loop-only:4f7d29bb43",
   "loop-only:50b1002a62",
@@ -1136,9 +1128,6 @@
  "tools/element-library.test.mjs": [
   "loop-only:ce51ab1576"
  ],
- "tools/env-scene-library.test.mjs": [
-  "source-search:f0707eb94e"
- ],
  "tools/floor-added.test.mjs": [
   "loop-only:f96981bb6b"
  ],
@@ -1187,7 +1176,7 @@
  "tools/landed-arabic-editor.test.mjs": [
   "loop-only:a33c3cc9ef"
  ],
- "tools/landed-community-manager.test.mjs": [
+ "tools/landed-community.test.mjs": [
   "loop-only:4d9be779e4"
  ],
  "tools/landed-copywriter.test.mjs": [
@@ -1257,9 +1246,6 @@
   "loop-only:61600b7938",
   "every:f74b453bd0"
  ],
- "tools/landed-web-w6.test.mjs": [
-  "loop-only:1d95f5e3ed"
- ],
  "tools/launch-services.test.mjs": [
   "source-search:3b02d8dfc8",
   "source-search:b100a3d0c5"
@@ -1317,9 +1303,6 @@
  ],
  "tools/pool-map-3b.test.mjs": [
   "every:80e026fa05"
- ],
- "tools/pool-reach.test.mjs": [
-  "loop-only:14efbd9814"
  ],
  "tools/pool-report.test.mjs": [
   "every:8a1f545371"
@@ -1406,9 +1389,6 @@
  ],
  "tools/runtime-models.test.mjs": [
   "loop-only:7c658b6459"
- ],
- "tools/scope-rules.test.mjs": [
-  "source-search:ab9bf93643"
  ],
  "tools/seat-sees.test.mjs": [
   "every:dedfb93463"

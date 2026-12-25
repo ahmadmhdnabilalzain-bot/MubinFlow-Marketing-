@@ -71,6 +71,9 @@ says which level to ask for, this file says what can block it.
 
 ## Shopify collaborator access [S36205]
 
+For study: we connect a store by the Connect button (4gm). This route is
+used only where Connect cannot cover the job, and the client is told why.
+
 1. The agency needs the 4-digit collaborator request code from the
    store (Settings, Users, Security). Without a code the limits below
    bite; with a code they do not.
@@ -133,4 +136,4 @@ it; the pending-request limits do not apply to a request with a code.
 ## Elsewhere
 
 Email authentication files (SPF, DKIM, DMARC) are the CRM email pack's:
-`skills/crm-email-specialist/SKILL.md`, email authentication.
+`skills/crm-email/SKILL.md`, email authentication.

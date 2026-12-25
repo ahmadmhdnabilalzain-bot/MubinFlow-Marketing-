@@ -112,9 +112,9 @@ surprises will not fit. First move: re-sequence one due date, then cut
 scope, then a vetted freelancer, then decline.
 File: studio-capacity.md
 
-### Q39 [expert]: a fixed-price retainer hides a known unknown. How is it
-priced?
-Expected answer: From hourly cost (cost per year over sellable hours) plus
-margin and a rework allowance, with a stated round limit and a separate
-contingency line for the known unknown.
+### Q39 [expert]: a fixed scope carries a known unknown. How is it
+sized?
+Expected answer: No price is set (parked); size from forecast hours at the
+team's real pace with a stated round limit and a reserve line for the known
+unknown.
 File: studio-capacity.md

@@ -24,7 +24,7 @@ describe("a card number typed in a chat", () => {
   it("is refused in a help ticket, with nothing filed", async () => {
     const t = await opened();
     const r = await marketingRaiseTicket({ store: t.r.ports.store,
-      notify: t.r.ports.notify, now: () => "2026-12-07T00:00:00.000Z" },
+      now: () => "2026-12-07T00:00:00.000Z" },
     CLIENT, { kind: "stuck", page: "/client", words: CARD, lang: "en" });
     expect(!r.ok && r.code).toBe("card-number-refused");
     const l = await t.r.ports.store.list(CLIENT, "help-ticket");

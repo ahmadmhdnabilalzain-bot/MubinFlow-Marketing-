@@ -47,8 +47,8 @@ floor: cash must stay above 1.5 months of fixed cost and model cost
    [13-week cash model](../g12/cash-model.md) when a case is serious.
 5. For each case below the floor: one response with a date. For
    example: "if client A gives notice, freeze the two open hires the
-   same day, ask three others for early renewal, draw on the
-   overdraft" [judgment].
+   same day, ask three others for early renewal, draw on an
+   overdraft the owner has opened" [judgment].
 6. Decide the early warning: a monthly line in the
    [agency scorecard](../../templates/agency-scorecard.md) showing
    top-client share and receivables over 45 days.
@@ -60,7 +60,7 @@ floor: cash must stay above 1.5 months of fixed cost and model cost
   over-insure.
 - A case that breaches after month 9: watch the trigger.
 - Breach inside month 6: act now (cut concentration, raise cash
-  reserve, change payment terms).
+  reserve, cut cost).
 - One case with no response: not finished.
 
 See [the example](l5-example-scenarios.md).

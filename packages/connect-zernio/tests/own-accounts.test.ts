@@ -92,7 +92,8 @@ describe("a campaign is the client's, as approved", () => {
     });
   it("sends nothing when the plan is refused", async () => {
     const f = fakeZernio(A);
-    const z = createZernio({ apiKey: "k", http: f.http });
+    const z = createZernio({ apiKey: "k", http: f.http,
+      now: () => "2026-12-20T00:00:00Z" });
     await expect(z.startCampaign({ ...PLAN, dailyAed: 80 }, OK, A))
       .rejects.toThrow(/refused/);
     expect(f.calls).toHaveLength(0);
@@ -109,7 +110,8 @@ describe("a campaign is the client's, as approved", () => {
 describe("the fake address and the figures", () => {
   it("lists only the client's profile and replays a key as 200", async () => {
     const f = fakeZernio(A);
-    const z = createZernio({ apiKey: "k", http: f.http });
+    const z = createZernio({ apiKey: "k", http: f.http,
+      now: () => "2026-12-20T00:00:00Z" });
     expect((await z.accounts("p1")).map((a) => a.accountId))
       .toEqual(["ig1", "ad1"]);
     const post = { content: "Fresh bread", idempotencyKey: "k1",

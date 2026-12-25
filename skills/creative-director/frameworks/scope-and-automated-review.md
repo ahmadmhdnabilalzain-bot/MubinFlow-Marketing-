@@ -43,9 +43,8 @@ Worked cases (all invented):
    survey of shoppers abroad. Use the UAE rows. Say "outside scope,
    passed on" about the rest; do not average it into a finding.
 3. **Quote with uplifts.** A film quote lists uplift lines for three
-   other territories. Keep the UAE rights line, priced. Write "not
-   priced, passed to the account manager" against the others and
-   leave them out of every total.
+   other territories. Keep the UAE rights line. Write "not priced, passed to the
+   account manager" against the others and leave them out of every total.
 4. **A pun in a foreign dialect.** A tagline pun reads differently in
    another country's Arabic. Test it as read in the UAE only; do not
    test, soften or rewrite it for the other dialect.
@@ -68,16 +67,15 @@ a. **The second signature** on a piece that needs maker and signer
    look-alikes). Record tool, date and result in the
    [review-decision](../playbooks/review-decision.md). A named person
    is never the second signature; neither is "human readers".
-b. **Raise the risk of no human signer** in writing to the managing
-   director only (4gi). Give the two other routes: hold the piece, or
-   a time-limited exception the managing director records. Do not
-   wait for the answer to run the automated check.
+b. **Seek no human signer.** No piece is held, and no exception is
+   made, for want of a person (4er, 4qp): the automated second check
+   is the signature.
 c. **Keep maker and signer different roles** in the schedule and in
    the rework policy: the role that made the piece does not sign it,
    and a reworked piece goes back through the same signer role.
 
 Done when the review-decision shows the check's tool, date and
-result, and the risk note is filed.
+result.
 
 ## 3 A disputed Arabic line
 
@@ -101,10 +99,10 @@ reader says it is fine. No person is the judge.
 5. **Tell the client honestly** what was checked and what was not:
    "read by machine readers, an OCR round trip and a back-translation;
    not read by a person".
-6. **A demand for a human read** goes to the managing director in
-   writing, with the reason, the cost, the date it would hold and a
-   way forward: the line that passed the readers (4gi). A reader
-   from another country is out of scope (section 1).
+6. **A demand for a human read** is answered at once: we have no
+   Arabic reviewer (4vi). State the checks done and offer a line that
+   passed them (4gi); the client may have their own person read it.
+   A reader from another country is out of scope (section 1).
 7. **Say you may be wrong, and where:** the register of one word, a
    regional shade the readers cannot see.
 

@@ -14,7 +14,7 @@ courses still teach these; the platform rules and UAE law do not.
    platform's rules on inauthentic activity [judgment]. Meta's
    Inauthentic Behavior page names fake assets used to deceive about an
    audience's origin, not pods by name [S18219]. Ask for real
-   comment prompts, creator replies and community care instead.
+   comment prompts and community care instead.
 2. **Follow and unfollow loops, and bought followers, likes or
    views.** Same fault: counts rise, buyers do not. A bought audience
    also drags down every rate that uses reach as its base. Report
@@ -70,17 +70,17 @@ courses still teach these; the platform rules and UAE law do not.
 ## Creators and consent
 
 12. **A creator posting an ad with no advertiser permit and no clear
-    advertising label.** The National Media Authority's Advertiser
-    Permit covers individuals who advertise on social media, paid or
-    unpaid (NMA pages, read 11 Dec 2026) [S45]. No enforcement date
-    was found on an official page; press reports differ [S46] and the
-    1 Feb 2026 date is unverified. Ask each creator for the permit
-    number before a paid post, and for the label; Article 33(7)
-    requires clear disclosure of any financial return. Log both.
-13. **Emailing, texting or WhatsApping a list with no recorded consent,
-    or uploading customer data to a platform without it.** The
-    personal data law rests direct marketing on consent and gives
-    people a way to object [S48]. Confirm with the compliance pack.
+    advertising label.** The National Media Authority's Advertiser Permit
+    covers individuals who advertise on social media, paid or unpaid (NMA
+    pages, read 11 Dec 2026) [S45]. No enforcement date was found on an
+    official page; a law firm calls it a requirement and gives no date [S46],
+    so treat it as required now. Ask each creator for the permit number before
+    a paid post, and for the label; Article 33(7) requires clear disclosure of
+    any financial return. Log both.
+13. **Emailing, texting or WhatsApping a list with no recorded consent, or
+    uploading customer data to a platform without it.** The personal data law
+    asks for consent to process personal data [S48]; give people a way to
+    object [judgment]. Confirm with the compliance pack.
 
 ## Choosing
 
@@ -90,8 +90,8 @@ courses still teach these; the platform rules and UAE law do not.
   pricing): refuse, offer the replacement above, log it.
 - A shortcut that breaks UAE law (consent, permits, misleading claims):
   refuse and send it to the compliance pack the same day.
-- A client who insists: the managing-director agent settles under the
-  standing rules; the answer stays no for the first two kinds.
+- A client who insists: the managing-director agent settles under the standing
+  rules; the answer stays no where a platform rule or UAE law is broken.
 
 ## How to say no
 

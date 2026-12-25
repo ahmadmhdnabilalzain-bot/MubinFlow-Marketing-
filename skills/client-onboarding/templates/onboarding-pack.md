@@ -1,8 +1,7 @@
 Producer: client-onboarding. Sign-off: account-manager. Readers:
 account-manager, project-manager, operations-manager. Six parts, sent
-in this order. The product has no kick-off screen (a live kick-off is
-the account
-manager's, prepared by the kick-off playbook): Part B is the
+in this order. There is no kick-off meeting or call (the kick-off is a
+written note): Part B is the
 set-up walk-through, the client's path through the intake, terms, set-up
 and link screens, and the set-up walk-through fields of Part A name
 the set-up date and the screen link. The part titles keep their names so the
@@ -34,8 +33,8 @@ it will be found.
 - Who from the client's side takes part in the set-up: names with
   roles.
 - Access request list link, with the one-line reason for each item.
-- Named contacts: account manager, onboarding agent, escalation, each
-  an agent id or a named person with role.
+- Named contacts: account manager and onboarding agent, each an agent
+  id; no person of ours releases work.
 - What we will not ask for: passwords, card numbers, customer data
   before its purpose is recorded.
 
@@ -51,15 +50,15 @@ it will be found.
 - Agents' workspace name and folder tree, naming convention applied;
   there are no shared folders.
 - Dashboard requests: dashboard, owner (agent id), date.
-- Communication channels (the client's inbox, and any chosen
-  messaging channel) and who may use them.
-- Approval rules: who approves what, in working days, and what
-  silence means.
+- Communication channels: the client's inbox and the sign-up email.
+- Approval rules: social 48 h silence approves (reminder at 24), video
+  script 2 UAE working days, regulated client and everything else never
+  by silence.
 
 ## Part D. Agreed response times
 | Direction | Channel | Urgency | Response time | Cover hours |
 One row per case. Direction: agency to client | client to agency.
-Channel: email | WhatsApp | phone | any. Urgency: normal | urgent.
+Channel: inbox | email. Urgency: normal | urgent.
 Response time is one figure with its unit; cover hours are days and
 HH:MM to HH:MM in UAE time.
 - The client's working days and hours, and Friday hours.
@@ -80,7 +79,7 @@ or a named person with role). The last row is the first visible value.
 
 ## Hand-off
 | To | What they do next | By |
-| `account-manager` | Answer the client's questions; chase | YYYY-MM-DD |
+| `account-manager` | Answer the client's questions; remind | YYYY-MM-DD |
 | `project-manager` | Build the project plan from Part E | YYYY-MM-DD |
 | `operations-manager` | Confirm resources for Parts C to F | YYYY-MM-DD |
 ```

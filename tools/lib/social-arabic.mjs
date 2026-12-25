@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { refuseDialect } from './social-dialect.mjs';
 
 const ARABIC = /[\u0621-\u064A]/u;
 const SKIP = new Set(['retrieved']);
@@ -71,6 +72,8 @@ const readHash = (file) => {
  * Returns `pass(w, { dir, id, ... })`, which corrects `w` in place. */
 export const arabicPass = (gate) => async (w, ctx) => {
   const lines = arabicLines(w);
+  // never gated as formal Arabic when a dialect was asked (5bf)
+  if (lines.length) refuseDialect(ctx.dialect, ['ar']);
   const file = path.join(ctx.dir, `${ctx.id}.arabic.json`);
   if (lines.length === 0 || readHash(file) === hashOf(lines)) return;
   const r = await gate(lines, ctx);

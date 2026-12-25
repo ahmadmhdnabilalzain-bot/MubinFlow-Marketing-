@@ -15,15 +15,17 @@ cannot be concluded. Quota costs are in youtube-quota.md.
 2. Pull the uploads in the window you need: for a 90-day view,
    page the uploads playlist newest first until `publishedAt`
    passes the window, then `videos.list` the ids (3 to 9 units).
-3. Compute on the films, not on the channel total:
+3. Compute on the films, not on the channel total, in a working note
+   only: derived figures never go to a client [S14337]:
    - films published in the window, and per month;
    - median views, 25th and 75th percentile views;
    - median likes per 1,000 views and comments per 1,000 views;
    - share of films above 2x the median ("breakouts");
    - median duration and the views of the shortest third against
      the longest third.
-4. Report with the read date and the count of films used. Under
-   10 films, say the sample is too small for percentiles. [judgment]
+4. Report the raw returned figures with the read date and the count
+   of films used. Under 10 films, say the sample is too small for percentiles.
+   [judgment]
 
 Why medians: one viral film can carry a channel total and a mean
 by itself; the median shows the typical film.
@@ -35,9 +37,10 @@ by itself; the median shows the typical film.
 2. Use the same window for each channel and the same statistic.
 3. Normalise: views per film in the window, not channel views or
    subscribers. `subscriberCount` is rounded to three significant
-   figures [S29] and a channel's lifetime views mix years.
-4. Show a table with the sample size per channel; flag a channel
-   with fewer than 5 films in the window.
+   figures [S29] and a channel's lifetime views mix years. This is a
+   derived figure: working note only [S14337].
+4. The client table shows the returned counts and the sample size per
+   channel; flag a channel with fewer than 5 films in the window.
 5. Do not write "market share" or a ranking of "the best channel":
    public figures cannot say that. The "no aggregation" rule
    (youtube-terms-errors.md) applies to a published league table.
@@ -81,15 +84,19 @@ by itself; the median shows the typical film.
 
 ## 7. The client's own channel
 
-Ask for a Studio export (last 90 days: impressions, CTR, average
-view duration, traffic sources, audience geography). Combine it
-with the public snapshot. Say which figures came from where.
+Where the client has connected the channel, the product reads daily
+views, watch time and average view duration itself
+(`packages/connect-youtube`). Ask for a Studio export for the rest
+(last 90 days: impressions, CTR, traffic sources, audience
+geography). Combine it with the public snapshot. Say which figures came from
+where.
 
 ## Failure modes
 
 - Ranking channels by subscribers: rounded, and not engagement.
-- Calling a ratio like comments per view "engagement rate" without
-  saying how it is defined; give the formula in the report.
+- Putting a ratio such as comments per view, or "engagement rate",
+  from API data in a client report: derived metrics stay in the
+  working note [S14337].
 - Mixing Shorts and long films in a median.
 - Writing a trend from two reads taken a week apart.
 - Quoting dislikes: not public [S30].

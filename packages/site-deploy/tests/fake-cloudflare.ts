@@ -34,6 +34,8 @@ export function fakeCloudflare() {
   const versions = new Map<string, Script>();
   const crons = new Set<string>();
   const projects = new Map<string, Project>();
+  const notes = new Map<string, string>();
+  const previews = new Set<string>();
   const assets = new Map<string, Uint8Array>();
   const dns = new Set<string>();
   const fail: { on?: ((r: HttpRequest) => boolean) | undefined } = {};
@@ -160,7 +162,9 @@ export function fakeCloudflare() {
       if (r.method === "PATCH") for (const [k, v] of Object.entries<any>(
         JSON.parse(r.body as string).deployment_configs.production
           .services)) p.services[k] = v.service;
-      return good({ subdomain: `${name}.pages.dev` });
+      return good({ subdomain: `${name}.pages.dev`,
+        canonical_deployment: p.live ? { id: p.live, deployment_trigger:
+          { metadata: { commit_message: notes.get(p.live) } } } : null });
     }
     if (tail === "upload-token") return good({ jwt: "upload-jwt" });
     if (tail === "domains") {
@@ -170,7 +174,10 @@ export function fakeCloudflare() {
         status: dns.has(d) ? "active" : "pending" })));
     }
     if (verb === "rollback") { p.live = dep; return good({ id: dep }); }
-    if (r.method === "GET") return good(p.live ? [{ id: p.live }] : []);
+    if (r.method === "GET") return good([...p.deployments.keys()]
+      .filter((d) => !previews.has(d)).reverse().map((id) => ({ id,
+        environment: "production", deployment_trigger:
+          { metadata: { commit_message: notes.get(id) } } })));
     const form = r.body as FormData;
     const files = new Map<string, Uint8Array>();
     for (const [at, key] of Object.entries<string>(
@@ -182,6 +189,8 @@ export function fakeCloudflare() {
     }
     const d = id("dep");
     p.deployments.set(d, files);
+    notes.set(d, String(form.get("commit_message") ?? ""));
+    if (form.get("branch") === "staging") previews.add(d);
     p.live = d;
     return good({ id: d, url: `https://${d}.${name}.pages.dev` });
   }
@@ -246,5 +255,13 @@ export function fakeCloudflare() {
       await workerOf(s).scheduled({}, envOf(s));
     }
   };
-  return { http, calls, mailed, dns, deny, fail, tick, scripts, projects, dbs };
+  /** A release the client publishes to their own project. */
+  const byClient = (project: string, words: string) => {
+    const p = projects.get(project)!, d = id("dep");
+    p.deployments.set(d, new Map([["index.html", enc(words)]]));
+    p.live = d;
+    return d;
+  };
+  return { byClient, http, calls, mailed,
+    dns, deny, fail, tick, scripts, projects, dbs };
 }

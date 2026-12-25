@@ -34,21 +34,21 @@ look; see `../../frameworks/format-and-look.md`.
 ## Method: building it
 
 1. Read the brief and the brand's own material.
-2. Gather references: the client's own pictures first, then
-   public-domain or licensed images; log each source and licence.
+2. Gather references: the client's own pictures first, then pictures we
+   generate; no picture from anyone else.
 3. Pick three words for the feeling; every frame must serve one.
 4. Build the palette from the references; check it against the
    brand colours and a skin tone.
 5. For a generated film, make test frames with the real tool and
    keep the prompt and seed with each; see `media-generation`.
 6. Show the client the book before any shoot or batch; take notes
-   (a counted round of the two, 4qr).
+   (the one free round, 5ba).
 7. Lock the book. A change after lock is a change note.
 
 ## Rules
 
-1. **Own-image rule.** Reference frames are the client's or
-   licensed; a frame lifted from another film is a mood note only and
+1. **Own-image rule.** Reference frames are the client's or ones we generate;
+   a frame lifted from another film is a mood note only and
    is never reproduced. Likeness and copyright are the `compliance`
    pack's.
 2. **Measurable rule.** Use values a grade can match: hex, colour
@@ -56,7 +56,7 @@ look; see `../../frameworks/format-and-look.md`.
 3. **Language rule.** A word is only in the book with a frame beside
    it.
 4. **Delivery rule.** The book travels to every maker; the
-   colourist and the generation tool get the same page.
+   film editor and the generation tool get the same page.
 
 ## Trap
 

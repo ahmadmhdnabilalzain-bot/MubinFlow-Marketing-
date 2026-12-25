@@ -1,6 +1,6 @@
-# `media_render`: 3D shots as frames, film or a model
+# `media_render`: 3D shots as stills, film, model or frame set
 
-Verified: 2026-12-15 against the contract and the tool host.
+Verified: 2026-12-24 against the contract and the tool host.
 
 Use it to render a 3D shot for your landing page build. In a
 `landing-page-build` task only the route `shot` is allowed; the other
@@ -22,6 +22,13 @@ published or sent. The shot text is on the
   - `draft`: the whole shot as a film at half size, lightly sampled.
   - `final`: the whole shot as a film at full size.
   - `model`: a GLB file for the page, with `shot` only and no `times`.
+  - `frames`: a scroll sequence's frame set, with `shot` only and no
+    `times`. The shot runs at least 120 frames (5 s at 24 or more). It
+    is rendered at the desk size and the phone's; `file` is one tar.
+    Put it in the site with `workspace_import`, into `public/seq`, on
+    the `cap-scrollseq-starter`. `frames` shows three to judge. A set
+    where a floor edge or the subject reaches the top or a side is
+    refused: frame it loosely on one plain ground.
 - `times` with any mode but `stills` is refused.
 
 A shot may run 60 seconds at most; the service also caps frames. A
@@ -35,6 +42,7 @@ longer one is refused in words naming the limit.
 | `draft` | 3 | 12 |
 | `final` | 2 | 6 |
 | `model` | 3 | 9 |
+| `frames` | 1 | 3 |
 
 Six failed renders end a task's renders: the answer says to escalate
 with reason `other` and not to ask again. A refused render uses one of

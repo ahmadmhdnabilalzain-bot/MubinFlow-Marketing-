@@ -1,7 +1,7 @@
 # Taste rubric
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A fresh
-agent using only the pack passes with no 0 and a mean of 2.5.
+agent using only the pack passes with no 0 and a mean of 2.7.
 
 ## Pair items (Q1 to Q8)
 

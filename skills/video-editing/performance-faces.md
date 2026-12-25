@@ -145,9 +145,10 @@ inside a clip shorter than 3 seconds.
 
 ## Modest dress and the UAE
 
-Faces are the performance, so frame so that the face carries it: head
-covering, abaya, kandura and ghutra are part of the look and stay as
-the client's reference shows them; do not remove them to show a feeling.
+We generate no person in Emirati national dress or presented as Emirati
+(a client may supply its own Emirati people). Faces are the performance,
+so frame so that the face carries it: a head covering the reference shows
+stays; do not remove it to show a feeling.
 The same cues work: eyes, brow, cheek, breath. No close embrace between
 people who are not family; no touching across the sexes unless the
 client's reference shows it.

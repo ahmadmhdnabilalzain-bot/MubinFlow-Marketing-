@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
-import { verdictOf } from './make-rules.mjs';
+import { passedReview, scoreOf, verdictOf }
+  from './make-rules.mjs';
 import { liftFor } from './review-lift.mjs';
 
 /** The sign-off step a lift must name, at its version. */
@@ -14,13 +15,25 @@ export const signStep = (order, runsDir, version) => ({ kind: 'sign-off',
 
 const LOOP_FILE = 'website-concept-creative-director-sign-off.loop.json';
 
+/** The owner's blanket entry (`artifacts`, ledger 5bl: every version,
+ * one filed use a review) as the one-step entry for `version`, so it is
+ * checked and spent exactly as a one-step lift is. */
+const forVersion = (e, version) => (Array.isArray(e.artifacts)
+  && e.artifacts.includes('website-concept')
+  ? { ...e, artifact: 'website-concept', version,
+    agent: 'creative-director' } : e);
+
 /** The unspent lift for this order, or null; `version`: only one that
  * names that version. */
-const lifted = (cfg, order, runsDir, version) => (cfg.reviewHold?.lifts
-  ?? []).filter((e) => e.artifact === 'website-concept'
-  && (version === undefined || e.version === version))
-  .map((e) => liftFor(cfg, signStep(order, runsDir, e.version)))
-  .find(Boolean) ?? null;
+function lifted(cfg, order, runsDir, version) {
+  const lifts = (cfg.reviewHold?.lifts ?? [])
+    .map((e) => forVersion(e, version));
+  const asCfg = { ...cfg, reviewHold: { ...cfg.reviewHold, lifts } };
+  return lifts.filter((e) => e.artifact === 'website-concept'
+    && (version === undefined || e.version === version))
+    .map((e) => liftFor(asCfg, signStep(order, runsDir, e.version)))
+    .find(Boolean) ?? null;
+}
 
 /** Marks the lift for `version` spent: one lift, one review. */
 export function spendLift(order, runsDir, version, cfg = loopConfig(),
@@ -52,9 +65,14 @@ export function reviewsOf(runsDir, version, first) {
     fs.readFileSync(f, 'utf8').split('\n---\n\nFiles sent')[0].trim() }));
   const verdict = verdictOf(reviews.at(-1).text);
   const same = rec.docVersion === version;
-  const asked = verdict === 'changes-asked';
-  const approved = same && verdict === 'approved';
-  return asked || approved ? { reviews, of: rec.docVersion,
+  const last = reviews.at(-1).text;
+  // under 90 is sent back; an approval with no number is reviewed again
+  const asked = verdict === 'changes-asked'
+    || (verdict === 'approved' && scoreOf(last) !== null
+      && !passedReview(last));
+  const approved = same && passedReview(last);
+  const known = asked || (same && verdict === 'approved');
+  return known ? { reviews, of: rec.docVersion,
     sentBack: same && asked, approved } : none;
 }
 

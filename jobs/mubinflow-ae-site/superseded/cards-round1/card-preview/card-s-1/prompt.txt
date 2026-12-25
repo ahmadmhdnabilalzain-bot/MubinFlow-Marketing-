@@ -1,0 +1,29 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Two full-height architectural halls share the screen under the placed MubinFlow wordmark. One hall holds MubinFlow - Insurance Brokers, Live, with the real broker home and company medical screens standing as lit glass walls and Book a demo. The other holds MubinFlow - Marketing, Live, with a finished studio-rendered brand campaign object, no interface, and Start Marketing.
+Look: Obsidian halls: #F4F6F8 on #10151C headlines, #AEB7C4 on #232B36 detail, #10151C on #F7C948 primary action. Honed stone and clear glass.
+Motion, shown as one still moment: 
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "Your sector deserves the whole system, not separate modules."
+Lead: "MubinFlow builds complete business systems for UAE companies of every size: MubinFlow - Insurance Brokers for the entire brokerage, MubinFlow - Marketing for all your marketing."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing"
+Status marks: "Live"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-home, company-medical): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+=== round 2 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Two full-height architectural halls share the screen under the placed MubinFlow wordmark. One hall holds MubinFlow - Insurance Brokers, Live, with the real broker home and company medical screens standing as lit glass walls and Book a demo. The other holds MubinFlow - Marketing, Live, with a finished studio-rendered brand campaign object, no interface, and Start Marketing.
+Look: Obsidian halls: #F4F6F8 on #10151C headlines, #AEB7C4 on #232B36 detail, #10151C on #F7C948 primary action. Honed stone and clear glass.
+Motion, shown as one still moment: 
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "Your sector deserves the whole system, not separate modules."
+Lead: "MubinFlow builds complete business systems for UAE companies of every size: MubinFlow - Insurance Brokers for the entire brokerage, MubinFlow - Marketing for all your marketing."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing"
+Status marks: "Live"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-home, company-medical): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+The last picture was wrong. Correct exactly these faults: Garbled, half-formed small lettering inside the left app screenshot, notably in the 'Needs your attention' cards (the third card's title and caption) and the clipped, malformed card title at the bottom edge of that screen..

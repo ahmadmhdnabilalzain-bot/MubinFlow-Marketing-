@@ -12,6 +12,7 @@
 // six anchors of the character bible, written into every prompt the
 // person is in. Free: nothing here sends a call; the guest's picture is
 // made through the `portrait` door of the film.
+import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { sceneFaults } from './social-people.mjs';
@@ -169,7 +170,8 @@ export function callOf({ s, film, start, speaker, guest, plate, prompt }) {
  * before any shot is paid for; `undefined` when the film has no guest. */
 export async function guestOf({ film, id, dir, d }) {
   if (!film.guest) return undefined;
-  const p = await d.portrait({ look: film.guest.look });
+  const p = await d.portrait({ look: film.guest.look,
+    shape: shapeOfFilm(film) });
   const file = path.join(dir, `${id}-guest.png`);
   fs.writeFileSync(file, p.bytes);
   const faces = await d.faces(file);

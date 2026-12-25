@@ -10,6 +10,10 @@ wheels, steering and body motion, and which add-ons are safe to use.
 Driving the rig is in vehicle-motion-paths.md; paint and glass in
 vehicle-materials-lighting.md.
 
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
+
 ## Choosing
 
 Kind of brief: what fits, what does not, and why. Say in the job note
@@ -56,7 +60,8 @@ from "Steering and body". For add-ons, read from "Add-ons".
   with a white-strip light before it gets paint, never in flat light.
 - Invented designs only. Do not copy a real maker's grille, badge,
   silhouette or livery; the brief and the licence rules forbid it.
-- Free parts: Poly Haven models, textures and HDRIs are CC0, any use
+- We take no free-library part; build what we need. For the record,
+  Poly Haven models, textures and HDRIs are CC0, any use
   including commercial, no credit needed [S615]; ambientCG assets are
   CC0 [S616]. Check each asset's own page before use. Cars on those
   sites may be real makes: use them for props, not as the hero.
@@ -80,7 +85,7 @@ from "Steering and body". For add-ons, read from "Add-ons".
   expression; 5% error is visible as a slide at 100 km/h. [judgment]
 - Trap: motion blur of fast-spinning wheels. Wheels at highway speed
   turn about 12 revolutions a second (90 km/h on a 0.34 m wheel is
-  11.7 turns a second); a 180 degree shutter at 24 fps smears each
+  11.7 turns a second); a 180 degree shutter at 30 fps smears each
   spoke into a disc, which is correct. Do not "fix" it; see
   speed-cues-and-camera.md for the wagon-wheel trap.
 

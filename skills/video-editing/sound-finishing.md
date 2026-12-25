@@ -2,8 +2,8 @@
  Read when de-essing, setting side-chain ducking, converting sample rate,
 matching two microphones, or making stems and a music-and-effects version.
 Clean-up comes first (dialogue-cleanup.md); levels and loudness are in
-mixing-and-loudness.md and loudness-standards.md. A the viewer's report or a
-person confirms by ear (`viewer-or-check`). Numbers are starting points.
+mixing-and-loudness.md and loudness-standards.md. The viewer's report or
+`audio-check` confirms (`viewer-or-check`). Numbers are starting points.
 [judgment]
 
 ## De-esser

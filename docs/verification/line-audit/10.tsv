@@ -1,0 +1,80 @@
+docs/research/local-reads.md	342	bc0b04584381	-	0	Record of 11 Dec official reads: permits, Meta, VAT, WhatsApp rates
+docs/research/media-repos-build.md	182	fc73e586a7cf	68c15219f045	2	Build backlog for media adapter from twelve public repositories
+docs/research/media-repos.md	257	af8c35b2821d	2c070d503b5a	5	Verdicts on twelve media repositories, learn or build or skip
+docs/research/s3-benchmark-1.md	273	7c50b2db4a5c	-	0	Record: what Udjat, NinjaPromo, Kleosa publish, sell and price
+docs/research/s3-benchmark-2.md	300	d6e33ef5310a	-	0	Record: Digital Orks, Nexa, Chain Reaction pages and service table
+docs/research/s3-benchmark-3.md	293	d18c1e2b79d8	-	0	Record: six agencies' work viewed in a browser, films described
+docs/research/s3-benchmark.md	51	42c333c4ab82	-	0	Index and reading rules for the six-agency benchmark
+docs/research/s3-billing-2.md	159	af109d4e2eb4	-	0	Record: LinkedIn, Snapchat, X billing API facts and gaps
+docs/research/s3-billing.md	210	306742f67803	-	0	Record: Meta, TikTok, Google billing, budgets and boosting APIs
+docs/research/s3-formats-1.md	124	6f9f85a5943e	-	0	Record: what Instagram, Facebook, TikTok APIs let apps publish
+docs/research/s3-formats-2.md	118	c357955058a9	-	0	Record: publish abilities on X, YouTube, LinkedIn, Snapchat, GBP
+docs/research/s3-formats.md	121	c0ca6ab919f8	-	0	Table of twelve content kinds across eight platforms
+docs/research/s3-media-1.md	201	ed84a3ff03d6	a4b8f5faf71a	1	Record: ElevenLabs capabilities, costs, terms, keys, UAE
+docs/research/s3-media-2.md	208	ba7db92a7358	997cdf3b356f	1	Record: Higgsfield API catalogue, jobs, costs, terms
+docs/research/s3-media-3.md	281	1edf73104166	4de58c619f48	1	Record: render, edit, speech, music and cutout tool options
+docs/research/s3-media.md	31	325a1433a8a9	abe8a482b63d	1	Contents page for the media provider scout
+docs/research/s3-meta-1.md	146	3d3e3c2937aa	-	0	Record: Instagram and Facebook Pages API abilities, approval
+docs/research/s3-meta-2.md	109	6c44892a1b5d	-	0	Record: Threads and WhatsApp API abilities, pricing, rules
+docs/research/s3-meta-3.md	96	d60ea149634b	-	0	Record: Marketing API ads abilities, gaps and contradictions
+docs/research/s3-others-1.md	139	c2775ca1150e	-	0	Record: Google Ads, Business Profile and YouTube API facts
+docs/research/s3-others-2.md	118	cb0936c977e5	-	0	Record: TikTok and LinkedIn API abilities and approval
+docs/research/s3-others-3.md	113	06e9de93a439	-	0	Record: Snapchat and X API abilities and costs
+docs/research/s3-others.md	43	6a85545b6a67	-	0	Index, gaps and contradictions for platform connections
+docs/research/s3-pay-1.md	160	0d73930984a7	-	0	Record: Stripe, Checkout.com, N-Genius payment capabilities
+docs/research/s3-pay-2.md	129	2545649c6dc3	-	0	Record: Tap, Telr, PayTabs capabilities and gaps
+docs/research/s3-reference-coffee-2.md	272	dfe677f32681	-	0	Coffee video study: notes per piece and closing lists
+docs/research/s3-reference-coffee.md	255	c8731b3c144d	-	0	Coffee video study: method, index and observation tables
+docs/research/s3-reference-marketplaces-2.md	184	bcb038b9f852	-	0	Marketplace study tables: who, how product shown, people
+docs/research/s3-reference-marketplaces-3.md	202	a64cd549cf85	-	0	Marketplace study tables: numbers, lettering, end cards, colour
+docs/research/s3-reference-marketplaces-4.md	146	1b70b2e9cd1d	-	0	Marketplace study notes: marketplace and procurement pieces
+docs/research/s3-reference-marketplaces-5.md	133	53bfda32a949	-	0	Marketplace study notes: software company pieces
+docs/research/s3-reference-marketplaces-6.md	158	a15ca39deaf2	f19993c80166	1	Marketplace study closing lists and shot types
+docs/research/s3-reference-marketplaces.md	240	94f7460a5ef2	-	0	Marketplace study method, access, evidence and address index
+docs/research/s3-reference-sheet-form.md	159	ba1f4423a692	-	0	Blank form an agent fills from published reference videos
+docs/research/s3-routes.md	223	d3491c2abb1d	3d4938b7ac12	1	Record: unified social APIs and platform token custody rules
+docs/research/s3-scene-route.md	197	b82b8e0ae61f	8b595235d1be	2	How the scene render route works, limits, and what to add
+docs/research/s3-schedulers-1.md	171	7c887d76719f	232b38e7d469	1	Record: Ayrshare, Zernio, bundle.social capabilities
+docs/research/s3-schedulers-2.md	192	e077b0e52b8f	284c15f7b31e	1	Record: Blotato, Metricool, Publer capabilities
+docs/research/s3-schedulers.md	144	4bb0a8d7f12d	467d4c1bae1b	1	Scheduler comparison table and monthly price shape
+docs/research/s3-sound.md	231	cadc00cb14f3	6d149ac22284	1	Built sound engine: cues, mix, beat finder, measured only
+docs/research/s3-studio-effects-1-type.md	178	23cebcd7fa8d	49b777d4fc48	1	specifies type-in-motion components and their frame tests
+docs/research/s3-studio-effects-2-joins.md	169	c9d3e68f46e3	3058620a956a	1	specifies scene joins, their timing and frame tests
+docs/research/s3-studio-effects-3-camera.md	176	a8e28ac56847	6e30a303334c	1	specifies camera, depth and 3D move components
+docs/research/s3-studio-effects-4-picture.md	169	065253017534	b54ccb2a404a	1	specifies picture, mask and time-remap components
+docs/research/s3-studio-effects-5-finish.md	161	219d81884355	-	0	specifies grade, grain, bloom, optics and blur finish
+docs/research/s3-studio-effects-6-graphics.md	176	d552d6ebe75f	6bcbda58dd6c	1	specifies data, callout and brand element components
+docs/research/s3-studio-effects-7-core-sound.md	171	0e67e19bf18c	d4f8341b9901	1	specifies motion curves, beat grid and sound cues
+docs/research/s3-studio-effects-8-bar-and-questions.md	113	43c92ad4d5b4	b0ff87d0c9bf	1	lists the quality bar and unanswered viewing questions
+docs/research/s3-studio-effects.md	289	aa5099390d9c	cc3eac4474f2	2	ranks studio effects to build and flags licences
+docs/research/s3-studio-open-source-1.md	254	490de0380882	977534a62f7d	1	surveys open renderer, type, transition, 3D and effect libraries
+docs/research/s3-studio-open-source-2.md	208	f7523be65d43	f3fdec47750a	1	surveys chart, map, player, framework and footage tools
+docs/research/s3-studio-open-source-3.md	245	46b5cf9eb4c0	c511a9945635	1	surveys captions, audio, sound libraries, fonts, agent skills
+docs/research/s3-studio-open-source-4.md	261	e7658f37dfc7	233dc1b90161	1	records proofs run, licence traps and service needs
+docs/research/s3-studio-open-source.md	180	e9945df57a36	883f0c9260eb	2	shortlists open code to build into the studio
+docs/research/s3-three-d-2.md	224	0f612ecea585	faf4f9478eef	1	records 3D renderer look rounds and timings
+docs/research/s3-three-d.md	297	10007af8292f	f65d643250fe	1	compares Blender and Three.js 3D shot engines
+docs/research/s3-toolbox.md	275	33065a251cbb	5df835c8c688	1	records motion tools installed, rendered and their failures
+docs/research/s3-viewer-1.md	198	1bbad62ef5f5	-	0	records model video and audio inputs, prices, terms
+docs/research/s3-viewer-2.md	204	9d64944bea15	d5769eb6426f	1	records other viewer models, measuring tools, known failures
+docs/research/s3-viewer.md	66	f3a8c49beea8	d46ffcda618d	1	indexes viewer scout; lists gaps and contradictions
+docs/research/s4-sa-automation-tools.md	260	ffa2923f33a9	be1c142d35e3	1	weighs workflow-automation tools behind the connector port
+docs/research/s4-sa.md	318	ea0d13c65e5f	067f7eb95228	1	compares routes to publish, read results and run adverts
+docs/research/s4-sb-leaders.md	274	71b686b7fb2f	49ac907daf92	1	ranks picture, film and voice model leaders by quality
+docs/research/s4-sb.md	316	f360273cd201	9266d8cc3eaf	1	surveys picture, film, voice and music generation services
+docs/research/s4-sc-calendar-and-port.md	149	bc3efcf4a869	afa218888252	1	lists missing calendar dates and trend port design
+docs/research/s4-sc.md	299	03a7667c5488	86d6174ca402	1	surveys trend and rival data sources and terms
+docs/research/s4-sd-pieces.md	204	8c44716446d2	da95af2d8c77	1	describes twenty attention-earning pieces with sources
+docs/research/s4-sd.md	229	06ead2dfdbbf	92c76b58184f	3	proposes score sheet against leading Dubai agencies
+docs/research/s4-se-film.md	312	9e46b952e22a	9b359fd1a6d4	1	ranks film models and states the studio-trailer gap
+docs/research/s4-se-pipeline.md	265	264cf5c86449	4981d02a2a04	1	records made-film cases and proposes a costed pipeline
+docs/research/s4-sf-editing-software.md	333	e461d3901760	-	0	surveys editing software an agent can drive headless
+docs/research/s4-sg-five-leaders.md	159	567f0abf9c3a	bd2955914c8d	1	proposes signals to rank five field leaders
+docs/research/s4-sg-rival-study.md	349	d7e23a5f3f35	300308ca915b	1	sorts rival-study steps by lawful machine access
+docs/research/s4-sg-tools.md	118	6f6769504b46	1421d4a716da	1	details six data tools' prices and terms
+docs/research/taste-and-anti-slop.md	148	b8c8fd0547c2	31e696d79f69	1	records anti-slop sources and what was taken
+docs/standards/ambition-copy.md	78	b57e4a741501	-	0	requires ambitious vision; names refused small-framing wording
+docs/standards/app-design-study.md	127	ea1f6ecd80ce	cda9cfa358fc	1	records measured type, shape and motion of leading products
+docs/standards/app-design.md	85	4fa01aa0ab9d	313f042eda87	1	sets the client app's colour, type, motion and components
+docs/standards/automated-review.md	214	ceadd1e28a60	2b4c5fa7f74a	1	defines machine checks replacing people and safe defaults
+docs/standards/card-bans.md	294	ed05125281d2	-	2	bans 100 card layout faults with lead's rulings

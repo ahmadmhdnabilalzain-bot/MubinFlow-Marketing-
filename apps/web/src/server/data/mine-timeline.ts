@@ -179,7 +179,7 @@ async function serviceView(service: Service | undefined, client: string,
 function motionOf(client: string, job: Job): string[] {
   const m = job ? chosenMotion(client, job.number) : null;
   if (!m) return [];
-  return m === "static" ? ["motion-chosen"]
+  return m === "live-3d" ? ["motion-chosen"]
     : ["motion-chosen", "motion-applies"];
 }
 

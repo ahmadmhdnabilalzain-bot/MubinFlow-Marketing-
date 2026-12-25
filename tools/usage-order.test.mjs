@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // A metered call carries its order id (LEDGER 4la, 4lt): a job belongs
 // to one order, a kind says what the call was for.
 import assert from "node:assert/strict";
@@ -22,7 +22,7 @@ const call = () => gatedFetch(URL_G, { method: "POST",
   body: JSON.stringify({ contents: [{ parts: [{ text: "hi" }] }],
     generationConfig: { maxOutputTokens: 1000 } }) });
 const as = (fn, over = {}) => withUsage({ job: "INT-test", step: "review",
-  role: "ai-visibility", root, ...over }, fn);
+  role: "marketing-analyst", use: "engine-measure", root, ...over }, fn);
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "usage-order-"));

@@ -25,6 +25,8 @@ function world(clients: string[], page: (c: string) => string) {
   const h = { time: { iso: () => "" }, db: { query: async (q: string,
     p: string[]) => {
     if (q.startsWith("select")) return { rows: [] };
+    // the order's lock: always free here
+    if (p[0]!.startsWith("svc/")) return { rows: [{}] };
     const rows = keys.has(p[0]!) ? [] : [{}];
     keys.add(p[0]!);
     return { rows };
@@ -55,4 +57,12 @@ describe("a delivery that cannot go out", () => {
       expect(sent).toEqual(["J-b"]);
       expect(w.told).toEqual(["a"]);
     });
+  it("says on the order file that the files were handed over", async () => {
+    const w = world(["a"], () => "index.html");
+    await deliverDue(w.h, { ...w.d, builds: w.builds,
+      deliver: async () => ({ ok: true }) });
+    const file = w.d.files("a")["a"]!;
+    expect(JSON.parse(fs.readFileSync(file, "utf8")).delivered)
+      .toEqual({ at: "" });
+  });
 });

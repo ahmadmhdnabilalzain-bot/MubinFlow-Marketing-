@@ -19,10 +19,11 @@ fix and verify the Arabic).
 File: `ai-production-chain.md`
 
 ### QB5
-In what order are upscale, lip sync, reframe and audio done?
+In what order are content, voice, sound and format done?
 
-Expected answer: content, identity, audio (re-voice, lip sync), format,
-upscale last [S23].
+Expected answer: content and identity, then voice (made in the shot or off
+screen, no lip-sync tool), sound, format; a film is enlarged only by plain
+resize to 1080p, never a generation upscaler (5ay).
 File: `ai-production-chain.md`
 
 ### QB6
@@ -69,8 +70,8 @@ File: `tools-outside-the-route.md`
 Which matching steps apply to a generated shot placed among live shots?
 
 Expected answer: read frame rate and key side first; put them in the
-prompt; audio off; neutral grade, no baked look, no grain added; the editor
-conforms the rate, the Colourist grades, the Sound Designer adds room
+prompt; audio off; neutral grade, no baked look, no grain added; the Film Editor
+conforms the rate, grades and adds room
 tone; `viewer-frames` looks at it in the cut.
 File: `match-generated-to-live.md`
 
@@ -84,7 +85,7 @@ refused row, fault and cause; "nine in ten" is a target.
 File: `audit-first-attempt.md`
 
 ### QB15
-What three lines does the person in the client meeting never move?
+What three lines does the person who faces the client never move?
 
 Expected answer: cost outside the signed estimate, consent for any face or
 voice, truth about the product and results.

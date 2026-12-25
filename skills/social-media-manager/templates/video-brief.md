@@ -64,7 +64,8 @@ it and adds only its own part. No promise of reach.
 - Cut-down derivation: per cut-down, the beats lifted from the master
   and what is re-cut or re-recorded.
 - Deliverables: master, cut-downs, cover frame, caption files.
-- Dates: shoot, first cut, review, publication (YYYY-MM-DD HH:MM).
+- Dates: client filming (if any), first cut, review, publication
+  (YYYY-MM-DD HH:MM).
 
 ## Script
 
@@ -78,7 +79,7 @@ it and adds only its own part. No promise of reach.
 Beat 1 is the hook. One idea per beat. Time as start-end in seconds.
 
 - Voice-over: word count counted from the lines above, seconds of
-  speech, and words per second (a fit of about 2 to 3). [judgment]
+  speech, and words per second (a fit of about 2 to 2.5). [judgment]
 - On-screen text: every line as written, with its start-end seconds.
 - Logo position: corner or centre, and the seconds it shows.
 - End card: start time, length, and what it carries.

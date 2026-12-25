@@ -104,8 +104,8 @@ So a fluid bake is a **success that is a failure**: check the
 cache folder for files after every bake, and treat zero files as a
 failed job. The pip `bpy` module cannot bake Mantaflow; run the
 fluid bake in the full Blender application on the rented machine and
-read the file count [S40]. That route was not tested here
-[unverified].
+read the file count [S40]. The official 5.3.1 Linux build does bake:
+timed 2026-12-14 [S621].
 
 ```python
 import bpy, bmesh, os, sys
@@ -146,7 +146,8 @@ What the manual says [S48]:
   so avoid it at high resolution.
 - Bake All is not pausable or resumable; Esc aborts.
 
-Cost method for fluids (not measured here) [judgment]: bake 10 frames at
+Cost method for fluids (measured cases are in
+library/vehicles-action/sim-caches-and-cost.md) [judgment]: bake 10 frames at
 a quarter of the final resolution, record seconds and cache megabytes,
 then scale both by 64 (resolution cubed) and by the frame count over
 10. If the estimate passes the approved budget, shrink the domain to

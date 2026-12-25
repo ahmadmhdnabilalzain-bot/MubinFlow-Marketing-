@@ -131,14 +131,15 @@ export async function JobApproval({ v, job }: P) {
   </Card>;
 }
 
-/** The choice of motion (WL-6, WL-7): static, always; 3D and animated
- * only where a motion maker is joined, else the page says so. */
+/** The choice of what the site carries (WL-6, WL-7, 5bb): live 3D,
+ * always; film and made 3D only where a maker is joined, else the page
+ * says so. */
 export async function JobMotion({ job, card }: { job: string;
   card: import("../../server/data/mine-motion").MotionCard }) {
   const a = await getTranslations("app.job");
   if (!card.open && card.chosen === null) return null;
-  const label = { static: a("motionStatic"), "3d": a("motion3d"),
-    animated: a("motionAnimated") };
+  const label = { "live-3d": a("motionLive3d"), film: a("motionFilm"),
+    "made-3d": a("motionMade3d") };
   return <Card data-testid="motion">
     <CardHeader level={2} title={a("motionTitle")}
       {...(card.chosen ? {} : { hint: a("motionLead") })} />

@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read to name a fault you see in a generated shot and to decide whether
 the edit can hide it, must expose it as a choice, or must ask for the shot
 again. The faults are those seen in generated film at the level of the
@@ -18,9 +22,10 @@ Each item: how it looks, when it shows, the edit's answer.
   the shot under the length where the first change appears; never cut
   between two shots whose subject differs.
 - **Hands and fingers.** Extra, fused or sliding fingers. Shows when
-  the hand holds the frame. Edit: keep the hand in frame for no more
-  than 12 frames, or cut to a close on the object; ask for the shot again
-  only if the hand is the story.
+  the hand holds the frame. Edit: show the hand whenever the shot needs it
+  and check its count, joints and contact; only after failed takes keep it
+  to 12 frames or cut to a close on the object; ask for the shot again if
+  the hand is the story.
 - **Words and numbers on screen.** Garbled lettering, wrong Arabic
   shapes. Shows always. Edit: never keep generated lettering; cover with a
   real title or crop it out. The plan never asks a model for words
@@ -29,8 +34,8 @@ Each item: how it looks, when it shows, the edit's answer.
   loops. Shows in slow shots. Edit: shorten, speed up 110 to 120 per
   cent, cut on the action before the fault.
 - **Flicker and shimmer.** Fine patterns (a thobe's weave, a mosaic, a
-  keyboard) crawl. Shows on a phone more than on a monitor. Edit: ask the
-  `colourist` for a temporal denoise; hide behind a graphic or a
+  keyboard) crawl. Shows on a phone more than on a monitor. Edit: run a
+  temporal denoise in the grade pass; hide behind a graphic or a
   scale change; do not hold.
 - **Foot slide and floaty movement.** The body glides. Shows in a walk.
   Edit: cut to a close or to the face; hide with a match cut.
@@ -38,16 +43,17 @@ Each item: how it looks, when it shows, the edit's answer.
   Shows in close-ups. Edit: cut before the first blink; avoid a hold on
   an eye; a glance away reads as natural.
 - **Lip movement.** The mouth does not match the voice. Shows when the
-  person speaks to the camera. Edit: do not use speech to camera from a
-  film-from-words model unless it is a speech-to-camera model; cut
-  to a cutaway while the voice runs.
+  person speaks to the camera. Edit: cut to a cutaway while the voice
+  runs, or ask for the shot again with the speech made in it by Muse Video
+  2 or Happy Wan with the recorded voice; else the voice is off screen. No
+  lip-sync tool moves a mouth on a finished clip.
 - **Crowds and background faces.** Faces melt behind the subject.
   Shows in a wide. Edit: reframe tighter (a crop of up to 125 per cent
   within the pixels), or cut to a close.
 - **Looping and repetition.** The clip repeats its own movement. Shows
   past 4 to 6 seconds. Edit: use one pass of the loop only.
 - **Banding and blocks.** Gradients step; dark areas block. Shows in sky
-  and skin. Edit: ask the `colourist`; never crush the blacks to hide.
+  and skin. Edit: treat it in the grade pass; never crush the blacks to hide.
 - **Start and end artefacts.** The first 4 to 8 frames settle; the last
   12 to 24 frames drift or dissolve. Edit: cut in after the settle and
   out before the drift. [judgment]
@@ -125,7 +131,7 @@ footage: denoise the generated clip lightly, then lay one grain over
 the whole merge, the real and the generated together. Do not add grain
 to both clips: two grains stack, show at the join and read as a
 filter. Done when the join shows no change of texture at full size.
-The grain is the `colourist`'s pass; ask for it in the `grade-pass`
+The grain belongs to the grade; write it into the `grade-pass`
 request, naming one grain over the merge.
 
 ## Evidence for a disputed fault

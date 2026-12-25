@@ -18,10 +18,18 @@ describe("the fx-piece block", () => {
   });
   it("refuses an unknown name, a stray prop and a bad colour", () => {
     expect(validateValue(d.props, { name: "teapot" })).not.toEqual([]);
-    expect(validateValue(d.props, { name: "blob", on: 1 })).not.toEqual([]);
-    expect(validateValue(d.props, { name: "blob", colours: ["red"] }))
+    expect(validateValue(d.props, { name: "tilt", on: 1 })).not.toEqual([]);
+    expect(validateValue(d.props, { name: "tilt", colours: ["red"] }))
       .not.toEqual([]);
-    expect(validateValue(d.props, { name: "blob",
+    expect(validateValue(d.props, { name: "tilt",
       colours: ["#10151c", "#2b3fff"] })).toEqual([]);
+  });
+  it("refuses the light beams, which are drawn by code", () => {
+    expect(validateValue(d.props, { name: "beams" })).not.toEqual([]);
+  });
+  it("refuses every piece that draws a solid object", () => {
+    for (const name of ["blob", "glass", "sculpt", "star", "orb"]) {
+      expect(validateValue(d.props, { name })).not.toEqual([]);
+    }
   });
 });

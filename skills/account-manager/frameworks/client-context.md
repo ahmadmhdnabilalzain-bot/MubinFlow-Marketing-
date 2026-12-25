@@ -1,5 +1,8 @@
 # One client context: the file every agent reads first
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 Verified: 2026-12-11.
 
 ## When to use
@@ -20,7 +23,7 @@ made in one place. You own it; others read it and propose changes.
 ## What it holds
 
 Six sections, in the client's words where possible, after a public
-MIT method [S38]..
+MIT method [S38].
 
 - **Product**: what is sold, to whom, at what price, how it is
   delivered. Reason: copy and plans drift when the offer is vague.
@@ -35,7 +38,7 @@ MIT method [S38]..
   and partners the client or a regulator has ruled out.
 
 Each fact carries a date and a source: client message, signed brief,
-call note, or measured data. Grade it as the strategist does:
+or measured data. Grade it as the strategist does:
 measured, benchmarked, inferred or assumed. Assumed facts are shown
 as such.
 
@@ -45,7 +48,7 @@ as such.
    within the first week. Done when every section has an entry or
    the word "unknown" with a question and an owner.
 2. Add a fact the day a decision is confirmed in writing (principle
-   6 of the pack). A call alone does not change the file.
+   6 of the pack). A voice note alone does not change the file.
 3. Review it monthly with the account health check, and before every
    campaign brief. Done when each fact older than 90 days is
    re-confirmed or marked stale.

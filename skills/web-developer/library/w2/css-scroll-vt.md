@@ -36,7 +36,7 @@ line 155; failures, line
   [S613]
 - Cross-document transitions (`@view-transition`) list Chrome and
   Edge 126, Safari and iPhone 18.2 and Firefox 162 (released 8
-  December 2026). Firefox is a week old: build them as an enhancement and a
+  December 2026). Firefox is new: build them as an enhancement and a
   plain link must still work. [S618][S612]
 - Newly available means visitors on older phones lack it. The page
   must read correctly with the property ignored. [judgment]

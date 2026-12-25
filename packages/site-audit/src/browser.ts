@@ -89,7 +89,7 @@ async function runOne(b: Browser, url: string, kind: Measured["kind"],
       driven);
     const meta = await op.page.evaluate(`({ rtl: getComputedStyle(
       document.documentElement).direction === "rtl", over:
-      document.documentElement.scrollWidth > innerWidth + 1,
+      document.documentElement.scrollWidth > ${v.width} + 1,
       mirror: ${PROBE} })`) as { rtl: boolean; over: boolean;
       mirror: boolean | null };
     return { id: `${kind}-${locale}`, page: url, kind, locale, numbers,

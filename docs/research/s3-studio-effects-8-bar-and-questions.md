@@ -89,7 +89,7 @@ timecodes:
    wipes, whips, per ten seconds? (Our 60 per cent plain cuts is an
    inference.)
 3. Q3. Is Arabic lettering in a bilingual lockup balanced against the
-   Latin line (size ratio, baseline, rhythm)? Needs a native reader.
+   Latin line (size ratio, baseline, rhythm)? The Arabic editor judges.
 4. Q4. Do reveals through masks, text mattes and parallax look
    premium at 270 x 480 on a phone, or only at full size?
 5. Q5. Does a speed ramp feel smooth, and where does the hit sound

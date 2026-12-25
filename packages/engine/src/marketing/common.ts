@@ -38,7 +38,7 @@ export type MarketingLifecycleRow = {
   /** Inputs cited when they exist and never required (LEDGER 4lm). */
   cites?: readonly MarketingNeed[];
   /** The document is made only where this condition holds; else it is
-   * skipped by rule (the static website has no motion). */
+   * skipped by rule (live 3D is made in the build). */
   onlyWhen?: { when: string; whenId: string;
     holdsWhen: string | readonly string[] };
   /** The order is paid before the document starts (LEDGER 4lo); a

@@ -22,9 +22,9 @@ const RUN: SiteCheckRun = {
   checks: [{ id: "overflow", status: "PASS", evidence: "none", never:
     ["L8"] }, { id: "type ratio", status: "INFO", evidence: "x",
     never: ["S5"] }],
-  pictures: [{ width: 375, bytes: PNG, extension: "png" },
+  pictures: [{ width: 390, bytes: PNG, extension: "png" },
     { width: 1440, bytes: PNG, extension: "png" }],
-  frames: [{ width: 375, fromTop: 400, bytes: PNG, extension: "png" }],
+  frames: [{ width: 390, fromTop: 400, bytes: PNG, extension: "png" }],
   notes: [] };
 
 async function rig(agent: string, host: MarketingCheckHost,
@@ -59,7 +59,7 @@ const preview = (log: SiteCheckOptions[] = []): MarketingCheckHost => ({
   run: async (o) => { log.push(o); return RUN; } });
 
 describe("site_check on a preview", () => {
-  it("checks the preview at all eight widths and keeps the pictures",
+  it("checks the preview at all settled widths and keeps the pictures",
     async () => {
       const log: SiteCheckOptions[] = [];
       const { r, env } = await rig("web-developer", preview(log));
@@ -68,7 +68,7 @@ describe("site_check on a preview", () => {
       expect(a.ok).toBe(true);
       expect(log[0]).toMatchObject({ url: "http://127.0.0.1:4100/about",
         allowLocal: true, lang: "en",
-        widths: [320, 375, 414, 768, 1024, 1280, 1440, 1920] });
+        widths: [320, 390, 768, 844, 1024, 1440, 1920] });
       expect(a.output.asData).toBe(true);
       expect(a.output.address).toBe("pv_abc1/about");
       expect(a.output.checks.map((c: { id: string }) => c.id))
@@ -82,9 +82,9 @@ describe("site_check on a preview", () => {
     const log: SiteCheckOptions[] = [];
     const { env } = await rig("quality-reviewer", preview(log));
     const a = ask(await marketingToolCheck(env, { preview: "pv_abc1",
-      lang: "ar", widths: [1440, 375] }));
+      lang: "ar", widths: [1440, 390] }));
     expect(a.ok).toBe(true);
-    expect(log[0]).toMatchObject({ lang: "ar", widths: [375, 1440] });
+    expect(log[0]).toMatchObject({ lang: "ar", widths: [390, 1440] });
   });
 
   it("refuses a role that is not the builder or the reviewer",

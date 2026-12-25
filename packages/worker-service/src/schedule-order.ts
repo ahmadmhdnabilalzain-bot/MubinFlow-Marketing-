@@ -7,6 +7,7 @@
 // the order as far as it goes: link, calendar, approve, post, campaign,
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
+import { withOrderLock } from "./order-lock";
 import { clearMatter, fileMatter } from "./team-matter";
 import {
   freeInstants, STARTING_SLOTS, targetFault, periodBefore, periodRange,
@@ -16,11 +17,13 @@ import { postUnitOf, type PostPayload } from "@payroll/marketing-queue";
 import type { JobEnv, JobRan } from "./jobs";
 import { campaign, monitor, report } from "./schedule-campaign";
 import {
-  COLL, fresh, gateCtx, gateOf, gulf, HOUR, MAX_TRIES, tell, windowHours,
+  COLL, fresh, gateCtx, gateOf, gulf, HOUR, MAX_TRIES, POST_TRIES, spent,
+  tell, windowHours,
   type Run, type ScheduleConfig, type ScheduleState, type SchedulePorts,
-  type Step,
+  type Step, scheduleLock,
 } from "./schedule-core";
 import { syncPosts } from "./schedule-send";
+import { confirmPosts } from "./schedule-post-confirm";
 import { askTiktok } from "./schedule-post-tiktok";
 import { heldBeforeQueue } from "./schedule-post-holds";
 import * as say from "./schedule-order-texts";
@@ -67,12 +70,21 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
   for (const x of pieces) r.s.shown[x.id] ??= x.fingerprint;
   const gone = (id: string) => !r.s.sent[id] && Date.parse(
     r.s.planned[id]!.publishAt) <= Date.parse(r.at);
-  for (const x of pieces) if (r.s.planned[x.id] && gone(x.id)) {
+  // a slot the month's calendar has since moved is taken up again
+  const moved = (x: (typeof pieces)[number]) => !r.s.sent[x.id]
+    && x.publishAt !== undefined
+    && Date.parse(x.publishAt) > Date.parse(r.at)
+    && Math.abs(Date.parse(x.publishAt)
+      - Date.parse(r.s.planned[x.id]!.publishAt)) > 15 * 60_000;
+  for (const x of pieces) if (r.s.planned[x.id]
+    && (gone(x.id) || moved(x))) {
+    (r.s.was ??= {})[x.id] = r.s.planned[x.id]!.publishAt;
     delete r.s.planned[x.id];
   }
   const taken = Object.values(r.s.planned).map((x) => new Date(x.publishAt));
   let made = 0;
-  for (const x of pieces.filter((y) => !r.s.planned[y.id])) {
+  for (const x of pieces.filter((y) => !r.s.planned[y.id]
+    && !spent(r.s, y.id))) {
     const mine = r.s.linked.filter((a) => a.platform === x.platform);
     const want = r.cfg.handles[x.platform];
     const acc = mine.find((a) => want !== undefined && a.username
@@ -89,6 +101,12 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
     r.s.planned[x.id] = { accountId: acc.accountId,
       publishAt: t.toISOString() };
     made++;
+    const was = r.s.was?.[x.id];
+    if (was !== undefined && was !== t.toISOString()) {
+      delete r.s.was![x.id];
+      await tell(r, `moved/${x.id}/${t.toISOString()}`,
+        say.slotMoved(x.id, gulf(t.toISOString())));
+    }
   }
   if (made > 0) {
     const times = Object.values(r.s.planned).map((x) => x.publishAt).sort();
@@ -118,14 +136,11 @@ async function approve(r: Run): Promise<"next" | "wait"> {
   return "next";
 }
 
-const spent = (s: ScheduleState, id: string) =>
-  (s.attempts[id] ?? 0) - (s.freed?.[id] ?? 0) >= MAX_TRIES;
-
 /** Clears each approved piece through the gate, then puts one unit in
  * the queue for it; a piece held waits, with its reasons. */
 async function post(r: Run): Promise<"next" | "wait"> {
   const pieces = await r.p.content(r.client, r.order);
-  // a post refused three times stays held: no fourth send, no new mail
+  // a post with no try left stays held: no further send, no new mail
   const ready = pieces.filter((x) => r.s.planned[x.id]
     && r.s.approvals[x.id] && !r.s.sent[x.id] && !spent(r.s, x.id));
   if (ready.length === 0) return "next";
@@ -198,6 +213,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   let waiting: Step | "" = "";
   try {
     await syncPosts(r);
+    await confirmPosts(r);
     for (const [name, fn] of STEPS) {
       s.step = name;
       const got = await fn(r);
@@ -223,7 +239,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   const stuck = Object.keys(s.attempts).find((id) =>
     spent(s, id) && !s.sent[id]);
   if (stuck) return { job, slot: `post:${stuck}`, state: "gave-up",
-    why: `post ${stuck} not sent after ${MAX_TRIES} tries: ${
+    why: `post ${stuck} not sent after ${POST_TRIES} tries: ${
       (s.held[stuck] ?? []).join(", ")}` };
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"
     : waiting === "calendar" ? "waiting-time" : "waiting-client" };
@@ -234,7 +250,9 @@ export async function scheduleOrderJobs(e: JobEnv, p: SchedulePorts,
   client: string, at: string): Promise<JobRan[]> {
   const out: JobRan[] = [];
   for (const order of await p.orders(client)) {
-    const ran = await one(e, p, client, order, at);
+    // the worker and the runner both come here: one at a time
+    const ran = await withOrderLock(e.records,
+      scheduleLock(client, order), () => one(e, p, client, order, at));
     if (ran) out.push(ran);
   }
   return out;

@@ -16,7 +16,7 @@ import { approveFinal, chooseMotionAction } from
   "../src/app/client/job/[job]/actions";
 
 const form = (job: string) => {
-  const f = new FormData(); f.set("job", job); f.set("motion", "static");
+  const f = new FormData(); f.set("job", job); f.set("motion", "live-3d");
   return f;
 };
 const BAD = "J-1/../../admin?x=1#y";

@@ -23,10 +23,10 @@ record.
 3. Enquiry as a dialog: six fields or fewer, the club chosen, consent clear, and
    a direct alternative (book a tour).
 4. People in real rooms, art-directed, 18 to 25 pictures a page; first page
-   under 5 MB.
+   light; no page ceiling (5bb).
 5. Hero films have a pause control and are paused under reduced motion.
 6. Phone menu full screen with sub-items open in place; a club finder with a map
-   and a postcode field.
+   and an area search.
 
 Points covered by the list: 1 type, 2 colour, 3 layout, 4 navigation, 5 imagery,
 6 motion, 7 interaction, 8 clarity, 9 speed, 10 phone. Where a point is missing,
@@ -127,7 +127,7 @@ no kept site gave a reason to set a limit.
   2. Warm black ground, one metallic accent, one saturated image.
   3. Sentence-case light headlines, caps labels tracked wide.
   4. Phone menu: full screen, sub-items open in place, close mark.
-  5. Page weight under 2 MB with at most 20 pictures.
+  5. Light page (theirs under 2 MB); no ceiling of ours (5bb).
 - Never take: The wordmark, the club concept wording, pictures, quotes.
 - Honest grade: At the owner's level on type, colour and speed; the fastest site
   in its sector.
@@ -173,7 +173,7 @@ no kept site gave a reason to set a limit.
   1. Enquiry form as a dialog: few fields, club chosen, consent clear, a direct
      alternative (book a tour) in the same dialog.
   2. Serif display with a sans body; one italic word.
-  3. Club finder with a map and a postcode field.
+  3. Club finder with a map and an area search.
   4. A pill call to action in the header.
 - Never take: The name, the film, the pictures, the copy.
 - Honest grade: At the median on type and imagery; slower than its peers

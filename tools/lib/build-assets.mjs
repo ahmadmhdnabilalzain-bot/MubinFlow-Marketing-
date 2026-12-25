@@ -2,9 +2,12 @@
 // any seat is paid: the order's kept wordmark and the picked concept's
 // supplied screens (LEDGER 4qe, 4if), and the machine's speed-run tools
 // (LEDGER 4tc). A gap is refused here, not after the model's work.
+import path from 'node:path';
 import { missingTools } from './build-machine.mjs';
 import { keptLogos, wordmarkFile } from './preview-image.mjs';
 import { screensOf } from './preview-screens.mjs';
+import { designRich, frameRecord, motionFiles }
+  from './rich-media-record.mjs';
 
 /** { files, note } for the build, or { refusal } with the reason.
  * `deps`: { assets (a test's or a caller's own list), brandDir, ask,
@@ -30,7 +33,24 @@ export function buildInputs(order, concept, deps = {}) {
   }
   const files = [...(mark ? [mark] : []), ...screens.found.map((s) =>
     s.file)];
-  const uses = [mark && 'the header shows the wordmark file as an image',
+  const made = motionFiles(order);
+  const frames = frameRecord(order) ? made[0] : null;
+  const films = frames ? [] : made;
+  const pages = ['the opening page', ...(designRich(order)?.pages ?? [])]
+    .join(', ');
+  files.push(...made);
+  const seq = frames && `assets/${path.basename(frames)}`;
+  const still = frames && `assets/${path.basename(made[1])}`;
+  const uses = [frames && `the product's frame set stands on ${pages}, and `
+    + `no other: one scroll-film block, <div data-mf-block="scroll-film" `
+    + `data-mf-props='{"folder":"${seq}","alt":"…"}'> holding `
+    + `<img loading="lazy" src="${still}" alt="…">, `
+    + 'and no video',
+  films.length && `the motion files stand on ${pages}, `
+    + 'and no other: one <video> with the still as its poster, preload="none", '
+    + 'controls, never autoplay, and a data-src <source> each for the phone '
+    + 'file (media="(max-width: 767px)") and the desktop file',
+  mark && 'the header shows the wordmark file as an image',
     screens.found.length && 'the screen files are real screenshots of the '
       + 'product, shown where the concept names them, each with a '
       + 'descriptive alt'].filter(Boolean);

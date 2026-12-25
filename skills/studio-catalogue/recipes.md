@@ -103,7 +103,7 @@ Worked example (frames 0 to 89):
 
 ## recipe-offer-badge
 
-Use for: Recipe O1: an offer in a burst that pops in 9 frames and then stays
+Use for: Recipe O1: an offer in a circle that pops in 9 frames and then stays
 still, three per cent overshoot.
 Never for: A badge without a real, dated offer behind it; two badges in one
 frame.
@@ -145,7 +145,7 @@ Languages: en and ar.
 
 Properties:
 
-- `items` (list of text {text, lang}, 1 or 2, required): The facts, one
+- `items` (list of text {text, lang}, 1 to 4, required): The facts, one
   language each (1 to 4).
 - `y` (number, 0 to 1, default 0.45): Vertical centre in the safe zone, 0 to
   1.

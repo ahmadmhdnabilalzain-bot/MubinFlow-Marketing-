@@ -12,7 +12,7 @@ import { COSTING_MICROS_PER_S, planShots } from "./shots";
 
 export const USD_AED = 3.6725;
 /** Picture model for slides, stills and covers: the dearer of the two
- * picture models, at 4K (3,780 image tokens), LEDGER 4hi. */
+ * picture models, at 2K (1,680 image tokens), LEDGER 4hi. */
 export const PICTURE_MODEL = "Nano Banana 3";
 export const PICTURE_ROW = "google/nano-banana-3:out-image";
 /** Seconds of sound effect cut for each beat. */
@@ -36,7 +36,7 @@ export interface Settings {
   rate: number;
   /** Delivery profile id the piece goes to, e.g. `instagram.reel`. */
   network: string;
-  /** The client asked for 4K in writing; honoured on YouTube only. */
+  /** The client asked for 4K: refused, films are 1080p or 720p (5ay). */
   clientAsked4k?: boolean;
 }
 
@@ -48,9 +48,6 @@ const media = (key: string, label: string, qty: number, unit: string,
  * the film kept (LEDGER 4de, 4fx). */
 function filmLines(spec: PieceSpec, rate: number, out: Output):
 Line[] {
-  if (out.fourK && spec.kind === "reel") throw new Error("a 4K film is "
-    + "not made: Happy Wan makes 1080p at most and Muse Video 2.0 720p "
-    + "(LEDGER 4pa); cost the reel at its delivered size");
   return planShots(spec, Math.min(out.width, out.height)).map((s) => {
     const c = coverShot(s, rate);
     const gen = Math.min(c.generatedS,
@@ -101,9 +98,9 @@ export function pictureCount(spec: PieceSpec): number {
 
 function pictureLines(spec: PieceSpec, rate: number): Line[] {
   const n = pictureCount(spec);
-  return [media("pictures", `pictures (${PICTURE_MODEL} 4K)`, n,
+  return [media("pictures", `pictures (${PICTURE_MODEL} 2K)`, n,
     "picture", priceOf(FAL_PRICES, PICTURE_ROW,
-      n * FAL_IMAGE_TOKENS["4K"]!) / rate)];
+      n * FAL_IMAGE_TOKENS["2K"]!) / rate)];
 }
 
 const EDIT_BASE = { reel: 3, motion: 2, carousel: 0.5, picture: 0.5,

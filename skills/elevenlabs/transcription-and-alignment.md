@@ -98,10 +98,9 @@ Break lines at 32 to 42 characters for English and 28 to 36 for Arabic
 
 - Check a line made here: scribe_v3 with the right `language_code`,
   names and numbers as the bar; no diarisation, no surcharges.
-- Captions for a spot made here: speech with timing, since the
-  alignment arrives with the audio (see [speech request](speech-request.md)).
-- Captions for client footage with a known script: forced alignment;
-  without a script: Scribe with `timestamps_granularity: word`.
+- Captions for a spot made here, or for client footage: Scribe with
+  `timestamps_granularity: word`, set against the script. Speech with
+  timing and forced alignment need a change request.
 - An interview with several speakers: Scribe with `diarize` and the
   number of speakers if known; roles only if the client wants them.
 - Gulf Arabic captions: transcribe with and without the language code,

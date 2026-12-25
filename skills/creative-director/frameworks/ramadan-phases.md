@@ -51,7 +51,7 @@ The phase names are this pack's working frame, not a platform's
 
 Rimal Roastery (fictional): before, a "prepare your suhoor
 ritual" gift guide; first ten days, the launch film "The first
-pour after sunset"; middle, creator iftar-table stories; last ten
+pour after sunset"; middle, iftar-table stories; last ten
 nights, a quiet gratitude post, offer in the caption; Eid, a
 "visiting-gift" box greeting staged for the announcement evening.
 

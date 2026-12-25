@@ -45,7 +45,7 @@ distort cost per lead.
   numbers failing UAE format, many leads from one device in minutes.
 - Treat: flag, exclude from lead quality and cost per qualified lead,
   keep the raw row. Report the share; above 5 per cent of form fills
-  send the CRO specialist a form-friction finding
+  send the Conversion Specialist a form-friction finding
   [judgment].
 
 ## De-duplicating leads and locking the source
@@ -53,8 +53,8 @@ distort cost per lead.
 The same person arrives from a portal, a referral, an ad form and a
 walk-in. Counting each row inflates leads and credits the wrong
 source.
-1. **Key:** a hash of the normalised phone number (digits only, +971
-   or +966 country code, no leading zero), made inside the CRM. Email
+1. **Key:** a hash of the normalised phone number (digits only, with
+   the country code, +971 for UAE, no leading zero), made in the CRM. Email
    hash is the second key. Never put the phone itself in a report.
 2. **Rules:** same key within 90 days is one lead. Keep the earliest
    row as the master; link the later rows to it.

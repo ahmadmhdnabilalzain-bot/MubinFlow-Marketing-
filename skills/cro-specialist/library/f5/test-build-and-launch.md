@@ -25,7 +25,7 @@ QA](experiment-qa.md), [multivariate and bandits](multivariate-and-bandits.md).
    when the route is written with its flicker plan.
 3. Fill the build record as JSON: route, cells, required per cell,
    visits available, consent rule, flicker settings, cache, exposure
-   point, planned split. Run `scripts/check-test-build.mjs`. Done
+   point, planned split. Apply by reading `scripts/check-test-build.mjs`. Done
    when there are no errors.
 4. Build the variants. One change per arm unless the plan bundles on
    purpose and says so.
@@ -49,7 +49,9 @@ QA](experiment-qa.md), [multivariate and bandits](multivariate-and-bandits.md).
 - Consent excludes over 40 percent: continue only if the read-out says
   who the result speaks for.
 - Traffic short of the size: change to sequential reading or a bolder
-  change; do not run longer than 4 weeks [judgment]: seasonality grows.
+  change; run past 4 weeks only as [test
+  statistics](../../frameworks/test-statistics.md) step 2 allows:
+  seasonality grows.
 
 ## Quality gate
 
@@ -57,7 +59,7 @@ QA](experiment-qa.md), [multivariate and bandits](multivariate-and-bandits.md).
 - Screenshots for every arm in each matrix combination.
 - The plan's stopping rule written before launch and not changed.
 - Test orders and staff filtered out of the data.
-- A named person can switch the test off in a minute.
+- A named person of the client can switch the test off in a minute.
 
 ## Hand-in
 

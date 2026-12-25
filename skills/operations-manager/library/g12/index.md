@@ -10,7 +10,6 @@ The files of unit G12 for the operations manager. The index with
 - [Prompt, model and evaluation ops](prompt-and-eval-ops.md)
 - [Agent observability and cost](ai-run-observability.md)
 - [Workflow tool settings (n8n)](workflow-n8n-settings.md)
-- [UAE HR and company administration](uae-hr-admin.md)
 - [Month-end close](month-end-close.md)
 - [Procure to pay](procure-to-pay.md)
 - [Example: restore drill log](g12-example-restore.md)

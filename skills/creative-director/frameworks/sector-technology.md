@@ -4,8 +4,9 @@ Verified: 2026-12-16
 
 Load for software, AI products, platforms and apps sold to UAE
 businesses or consumers. Business facts (buyers, funnel, claims) live
-in [technology and software](
-../../industry-playbooks/technology-and-software.md); this file is
+in
+[technology and software](../../industry-playbooks/technology-and-software.md);
+this file is
 how the product is pictured and how a hero is judged.
 
 ## What the client buys
@@ -66,8 +67,8 @@ future" [S41003]. In review, name the tell and the fix:
 - Tell: "revolutionary AI" over any of the above. Fix: the task named.
 
 A cliché is acceptable only when the product really is that thing and
-the idea needs it; record the reason ([Gulf clichés](
-../../taste/gulf-cliches.md) uses the same three-part test).
+the idea needs it; record the reason
+([Gulf clichés](../../taste/gulf-cliches.md) uses the same three-part test).
 
 ## Judging a software hero
 
@@ -87,16 +88,16 @@ step 1 and 6:
    today, never a result ([honest picture](honest-picture.md)).
 3. **Legible at phone size.** Read the screen's key text at 390 px
    wide. If a screen is too dense, crop to one panel or one result
-   rather than shrink the lot ([design-foundations](
-   ../../design-foundations/SKILL.md)).
+   rather than shrink the lot
+   ([design-foundations](../../design-foundations/SKILL.md)).
 4. **Swap test.** Put a rival's logo on it. If the picture still works,
    it says nothing about this product.
 5. **One focus.** The eye lands on the product or the result, then the
    headline, then the button. A glow or a gradient must not win.
 6. **Proof within one scroll.** A checkable figure, a named customer
    only with written permission, a security or data statement in plain
-   words ([technology playbook](
-   ../../industry-playbooks/technology-and-software.md)).
+   words
+   ([technology playbook](../../industry-playbooks/technology-and-software.md)).
 7. **Arabic.** Where Arabic is sold, show the Arabic interface, mirrored
    properly, not an English screen under an Arabic headline
    ([Arabic and Latin type](typography-arabic-latin.md)).

@@ -57,6 +57,7 @@ describe("4rx: the guide is a fixed part of every website zip", () => {
       const d = await marketingDeliverZip(w.env, agent, { client: C,
         job: w.job, version: 1, name: "Rimal Cafe", files: SITE,
         reports: reportsFor(), rights: RIGHTS,
+        pageRate: async () => [],
         keep: (n, b) => { kept.set(n, b); return `d/${n}`; } });
       expect(d.ok ? "" : d.message).toBe("");
       const zip = readZip(kept.get(`${w.job}-v1.zip`) as Buffer);

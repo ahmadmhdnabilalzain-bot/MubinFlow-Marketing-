@@ -73,12 +73,14 @@ not give financial advice and you never say a product is compliant.
    default, error, empty, loading, success, disabled reason; a plural
    key for each count ("1 payment left", "2 payments left" and the
    Arabic forms zero, one, two, few, many, other [S143]).
-7. **Write the Arabic natively**: the product words in Arabic
+7. **Where the client chose Arabic (5bf), write it natively**: the
+   product words in Arabic
    ("ادفع لاحقاً", "قسّط مشترياتك" style), the brand name in Latin.
    State the address once (a noun or neutral form for a mixed
    audience). Check each string for direction and digits
    ([bidi](../frameworks/ux-writing-and-content-design.md)). Gloss.
-8. **Write the hero and the store listing.** The hero says the plan
+8. **Write the hero and the store listing** (the listing is advice
+   only: not a service we sell). The hero says the plan
    and the cost in one line; the listing is written to the store's
    limit (30 words in the brief; Apple's and Google's field limits
    are in [platform specs](../../platform-specs/SKILL.md)). Done when

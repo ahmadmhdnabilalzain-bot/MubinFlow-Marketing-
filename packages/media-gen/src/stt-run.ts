@@ -2,6 +2,7 @@
 // the Secrets port for one call (keys.ts) and the Gemini call goes
 // through the relay when one is set. Each call is bounded in time and
 // never repeated; a timeout is "money may have been taken".
+import { paidJobsDir } from "../../../tools/lib/paid-jobs.mjs";
 import {
   hasArabicScript, isArabicCode, NO_ARABIC_TRANSCRIBER,
 } from "./arabic-guard";
@@ -23,6 +24,10 @@ export type SttRun = {
   geminiRelay?: string;
 };
 
+/** Where a real call's asks are counted (ask-limit.ts). */
+const counted = (r: SttRun) => ({ client: r.client,
+  ...(r.http ? {} : { jobs: paidJobsDir() }) });
+
 /** The main reading: Scribe. */
 export async function speechToText(r: SttRun, audio: SttAudio,
   o: SttOptions = {}): Promise<SttResult> {
@@ -32,7 +37,7 @@ export async function speechToText(r: SttRun, audio: SttAudio,
   const k = await openKey(r.keys, "elevenlabs");
   if (!k.ok) return { ok: false, code: "not-connected",
     message: k.message };
-  return scribeTranscribe({ key: k.key,
+  return scribeTranscribe({ key: k.key, ...counted(r),
     http: withTimeout(r.http ?? fetchHttp, r.timeoutMs ?? 600_000) },
   audio, o);
 }
@@ -57,7 +62,7 @@ export async function speechToTextChecked(r: SttRun, audio: SttAudio,
     if (!k.ok) return { ...main, checkFailed: k.message };
     key = k.key;
   }
-  const second = await geminiTranscribe({ key,
+  const second = await geminiTranscribe({ key, ...counted(r),
     http: withTimeout(r.http ?? fetchHttp, r.timeoutMs ?? 600_000),
     ...(r.geminiRelay === undefined ? {} : { relay: r.geminiRelay }) },
   audio, o);

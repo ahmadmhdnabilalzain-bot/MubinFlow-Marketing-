@@ -50,8 +50,8 @@ price); this file says what to ask and what it costs.
 90+ languages; v2 accepts a region tag only where a dialect is listed. Arabic
 has one dialect tag, `ar-EG`; English `en-AU`, `en-CA`, `en-GB`, `en-US`; Hindi
 `hi` and Urdu `ur` are listed [S44]. No Gulf dialect tag exists: Arabic dubbing
-is `ar` or `ar-EG`, and the attested-usage voice step decides whether it suits a
-UAE audience [S44][judgment].
+is `ar` (`ar-EG` only if the client asks for Egyptian), and the attested-usage
+voice step decides whether it suits a UAE audience [S44][judgment].
 
 ## Limits and behaviour
 
@@ -80,8 +80,9 @@ without; Dubbing Studio USD 0.50 and legacy [S11].
 
 ## When to use it
 
-- A finished ad or explainer needs the same voices in another language: yes,
-  with consent for every cloned voice and the attested-usage check [S14].
+- A finished ad or explainer needs the same voices in another language: only
+  where the
+  source voices are designed or library ones; a real voice is never cloned.
 - A voice-over made here only needs another language: re-generate from a
   translated script instead; it is cheaper and gives script control
   [judgment].
@@ -110,14 +111,13 @@ without; Dubbing Studio USD 0.50 and legacy [S11].
 
 ## Choosing
 
-- One 30-second spot into Hindi and Urdu with the same actors: dub,
-  after consent for each cloned voice, then a native review per
-  language (Q: cost is minutes times languages).
+- One 30-second spot into Hindi and Urdu with the same actors: do not
+  dub their voices (a clone); record them again, or subtitle.
 - One voice-over made here, needing English and Arabic: re-generate
   from two scripts; dubbing adds a transcription and a cost for no
   gain.
 - A 90-minute interview in three languages: split by language and
   check the 3-concurrent-job limit; ask the owner before the spend.
 - A film that needs line-by-line control: not this tool on a plan;
-  Enterprise or a human dubbing studio.
+  Enterprise only; on a plan, re-generate from a corrected script.
 - Free tier: watermarked; never for client work.

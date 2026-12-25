@@ -16,9 +16,9 @@ describe("export formats follow the shader package", () => {
   });
   it("returns each format's own text for the same brand colours", () => {
     const col = ["#101820", "#2d6bff", "#ffee2d"];
-    const html = marketingExportAs("html", "orb", col)!;
-    const react = marketingExportAs("react", "orb", col)!;
-    const svelte = marketingExportAs("svelte", "orb", col)!;
+    const html = marketingExportAs("html", "beams", col)!;
+    const react = marketingExportAs("react", "beams", col)!;
+    const svelte = marketingExportAs("svelte", "beams", col)!;
     expect(html).toContain("<script>");
     expect(react).toMatch(/import .*react/i);
     expect(svelte).toContain("<script");
@@ -48,7 +48,7 @@ describe("export formats follow the shader package", () => {
       const cat = m.marketingBuildCatalogue();
       const col = ["#101820", "#2d6bff"];
       const r = m.marketingExport(cat, { id: "effect/tunnel",
-        colours: col, scrollRate: 2.5, maxDpr: 2 });
+        colours: col, atlas: "a.jpg", scrollRate: 2.5, maxDpr: 2 });
       if (!r.ok) throw new Error(r.error.message);
       expect(r.text).toContain("scrollRate:2.5,");
       expect(r.text).toContain("maxDpr:2,");

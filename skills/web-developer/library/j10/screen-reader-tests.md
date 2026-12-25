@@ -11,6 +11,10 @@ is custom. Not for: the standard itself (see [accessibility AA](
 ../../frameworks/accessibility-aa.md)); 3D and motion cases (see
 [accessibility 3D motion](../rich/accessibility-3d-motion.md)).
 
+Our agents run no screen reader and claim no pass (see [accessibility
+AA](../../frameworks/accessibility-aa.md)): they do "Before a device"
+below. The reader script judges a client's own report.
+
 Map: which readers from "Which readers"; the script from "The script";
 Arabic and mixed pages from "Arabic pages"; cheap checks from "Before
 a device"; the choice from "Choosing".
@@ -35,9 +39,9 @@ a device"; the choice from "Choosing".
   mix is not published. The Middle East figure above is the nearest
   evidence. Tag [judgment] and ask the client for the audience's
   devices on the day.
-- Rule: test with NVDA and Chrome on Windows (free), VoiceOver and
-  Safari on macOS and on iPhone. Add JAWS (paid, settled by the
-  managing-director agent) when a contract names it, or when the
+- Rule: a reader pass is best on NVDA and Chrome on Windows (free) and
+  VoiceOver and Safari on macOS and iPhone. JAWS (paid, a new licence
+  needs the owner) matters when a contract names it, or when the
   client's audience is mostly North American or enterprise, where the
   survey puts it first. [S20625][S8611][S8612]
 
@@ -116,8 +120,8 @@ Run it per template, not per page. Turn the screen off or look away.
 
 ## Quality gate
 
-- Each template has a record against the script with reader, browser
-  and result.
+- Each template has a tree print and keyboard record; a reader pass is
+  claimed only from a record naming reader, browser and result.
 - No unnamed control or image in the tree print.
 - Dialogs, forms and menus pass steps 4 to 8.
-- Gaps (a reader not run) are listed in the handover.
+- Readers not run are listed in the handover.

@@ -33,7 +33,7 @@ Two extensions for design work, flagged to the measurement owner:
 - A slide or page number joins the format field without an
   underscore: `car01`, `car02`.
 - A display banner puts its pixel size in the ratio field:
-  `dal_c0420_img_300x250_ar_v1.gif`.
+  `dal_c0420_vid_300x250_ar_v1.mp4`.
 
 ## Variants
 

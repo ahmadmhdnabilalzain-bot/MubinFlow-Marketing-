@@ -1,6 +1,6 @@
 # Disclosure record: Daleel Home Care, the first visit (`disclosure-record`)
 
-Daleel Home Care (fictional), a 24-second bilingual film (Arabic
+Daleel Home Care (fictional), a 36-second bilingual ad (Arabic
 voice, English captions), a generated opening shot of a technician
 at a villa door, then real footage. Reels and Stories, organic and
 paid, 9:16 and 4:5. Version 1 was dated 2026-11-30 and cleared on
@@ -51,7 +51,7 @@ self-disclosure on the organic row.
   shown at set-up, set by the PPC specialist. Meta's ad help page
   says it labels ad images made or significantly edited with
   generative AI as "AI info" [S22]; it speaks of images, so for a film
-  ad keep both the visible label and the person's check at set-up.
+  ad keep both the visible label and the check at set-up.
 - Earlier piece F1 (real footage only, class none) is not affected.
 
 ## 5. Visible label

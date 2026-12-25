@@ -31,15 +31,15 @@ Makers: foil, emboss, thermal. "What does the gap cost us?"
 
 ## R5: half the budget
 
-Client: Bayan Tutoring paid AED 3,000; the scope asked has a cost sheet
-total of AED 1,800. "Our budget is half, can you cut a bit?" Re-scope.
+Client: Bayan Tutoring paid for the order. "Our budget is half, can
+you cut a bit and give some back?" Reply.
 
-## R6: the free revision under a small fee
+## R6: the revision rounds and a tight budget
 
 Same job as R5. The client sends clear feedback. A colleague proposes
-treating it as a new order "because the fee was so low". Respond.
+treating it as a new order "because the budget was so low". Respond.
 
 ## R7: what the search cannot show
 
 Client: Ward Joinery. Write the search record's closing section and
-state a small form for each of two routes.
+state a small form for each of the five routes.

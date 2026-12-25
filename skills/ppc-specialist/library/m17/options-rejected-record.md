@@ -33,7 +33,7 @@ Rules:
 
 1. List every option the brief or client named, and the nearest
    alternative to the chosen one, even if rejected in a minute.
-2. Why not must be checkable: "under the 50 conversions a month the
+2. Why not must be checkable: "under the 30 conversions a month the
    bidding framework asks for" is checkable; "too small" is not.
 3. Reverse when must be an event: spend above AED X, tracking live,
    policy approval, a test result.

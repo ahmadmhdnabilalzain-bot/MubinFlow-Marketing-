@@ -252,28 +252,29 @@ repository, not re-read today. Verify before adding any
 dependency. `[judgment]`
 
 - Three.js (Unseen, Locomotive): MIT, free. allowed.
-- Lenis (five of six): MIT, free. allowed.
+- Lenis (Monument, Locomotive, OFF+BRAND): MIT, free. Not used: we add
+  no smooth-scroll library.
 - Swiper (strings only): MIT, free. allowed.
 - Rive runtime (Rive): MIT, free. allowed.
 - Draco decoder (Unseen, Locomotive): Apache-2.0, free. allowed.
 - Basis Universal (Unseen, Locomotive): Apache-2.0, free. allowed.
-- Locomotive Scroll (Locomotive): MIT, free. allowed.
+- Locomotive Scroll (Locomotive): MIT, free. Not used: same rule.
 - Barba (strings only): MIT, free. allowed.
 - OGL (strings only): check, free. check first.
-- GSAP (four of six): own licence, free. owner decision.
+- GSAP (four of six): own licence, free. Not used (owner: no GSAP).
 
-GSAP's licence is not MIT/ISC/BSD/Apache, so by the round rules it
-is an owner decision, even though it is free to use under the
-vendor's current terms. Rive's editor is a paid product; the
-runtime above is not. Fonts used by these sites are licensed and
-must not be reused: all are from commercial foundries or private.
+GSAP is not used on any site (owner), whatever its licence says.
+Rive's editor is a paid product; the runtime above is not. Fonts
+used by these sites are licensed and must not be reused: all are from
+commercial foundries or private.
 
 ## Technique catalogue
 
 Effort: S under a day, M a few days, L a week or more, for one
 developer once the base is built. Needs: what the team supplies.
 
-- Smooth scroll (inertia) (five of six). Effort S. Needs: nothing.
+- Smooth scroll (inertia) (four of the five readable; Rive not
+  confirmed). Not used: native scroll is read, never taken over.
 - Scroll-triggered reveals (all). Effort S. Needs: nothing.
 - Text split and line reveal (Monument, Locomotive). Effort S. Needs: nothing.
 - Full-bleed looping hero video (Monument, Locomotive). Effort S. Needs: video
@@ -304,8 +305,8 @@ developer once the base is built. Needs: what the team supplies.
 
 ## What the six sites say, in one place `[judgment]`
 
-- Five of six use smooth scroll; none switches it off for reduced
-  motion. A strict one is a way to beat them at no cost.
+- Four of the five readable use smooth scroll; none switches it off for
+  reduced motion. We keep native scroll, which beats them at no cost.
 - Speed is weak at the top: only OFF+BRAND is under 5 MB.
   A tight budget with the same feel is a real win.
 - None of the five readable sites has a skip link. Easy win.

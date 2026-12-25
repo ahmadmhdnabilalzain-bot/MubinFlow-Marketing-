@@ -10,6 +10,7 @@ import {
   buildOf, buildRecordOf, fileSha, folderSha, versionFaults,
 } from './build-folder.mjs';
 import { cardPickOf } from './concept-set.mjs';
+import { barCompareProblems } from './sector-bar-compare.mjs';
 import { previewOf } from './preview-flow.mjs';
 
 export { fileSha };
@@ -134,6 +135,7 @@ export function buildMatchProblems(order, version, orderFile,
       + 'with the approved picture; run build-match (4qh)'];
   }
   return [...bad, ...entryFaults(order, last, approved, orderFile),
+    ...barCompareProblems(order, version, orderFile),
     ...copyFaults(last, version, copy)];
 }
 

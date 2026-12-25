@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
 competent; `3` senior. A pack passes with no `0` and a mean of at
-least 2.5. Senior tells are the specifics an expert would include.
+least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 1
 
@@ -34,7 +34,7 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 2: designer load (51 plus new work) vs 80 per cent line; reviewer
   spare 10 vs 12 needed.
 - 3: computes load including onboarding peak and overrun ratio;
-  proposes freelancer, agent, or a later start; tests one shock;
+  proposes more agent runs or a later start; tests one shock;
   states the decision belongs to the Managing Director and gives a
   recommendation.
 
@@ -98,11 +98,13 @@ least 2.5. Senior tells are the specifics an expert would include.
 
 - 0: engages as proposed.
 - 1: raises one issue.
-- 2: requires a valid permit or licence, payment to the
-  freelancer's own account, and no customer list in the free tool.
+- 2: declines the vendor's copywriters on the order, requires a valid
+  licence and payment to the vendor's own account for any vendor, and
+  keeps the customer list out of the free tool.
 - 3: also covers contract terms, IP and confidentiality, least-
   privilege access with expiry, personal data law and the DIFC or
-  ADGM question, invoice requirements, Ramadan hours, legal review,
+  ADGM question, invoice requirements, that no vendor person works on
+  the order, legal review,
   and that the account manager checks client restrictions.
 
 ## Scenario 10
@@ -143,7 +145,6 @@ least 2.5. Senior tells are the specifics an expert would include.
 ## Scenario 14
 - 0: quotes an invented rate. 1: uses old per-conversation pricing.
   2: reads live rate card. 3: notes per-message pricing by category,
-  the service-message conflict (card lists a charge, website says free;
-  unresolved, no "1,000 free" claim), the free entry point window,
-  rate card date recorded, recorded consent and a release for
+  1,000 free service messages a month per number, then charged, the free entry
+  point window, rate card date recorded, recorded consent and a release for
   templates.

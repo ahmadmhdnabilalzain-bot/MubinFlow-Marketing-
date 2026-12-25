@@ -16,9 +16,12 @@
   "grade": "enforced",
   "evidence": [
    "tools/client-profile.test.mjs",
-   "packages/host-prod/tests/client-profile.test.ts"
+   "tools/client-profile-order.test.mjs",
+   "packages/host-prod/tests/client-profile.test.ts",
+   "packages/host-prod/tests/profile-kept.test.ts",
+   "docs/verification/profile-kept.md"
   ],
   "fix": "None needed",
-  "why": "one profile per client, kept once, read by every service"
+  "why": "one profile per client, filed with each order write and gated"
  }
 ]

@@ -66,7 +66,7 @@ function vowels(text: string): MarketingTasteHabit[] {
 
 function shouting(text: string): MarketingTasteHabit[] {
   const hits = [...text.matchAll(EXCLAIM)];
-  if (hits.length < 4) return [];
+  if (hits.length < 2) return [];
   return [{ id: "any-exclamations", lang: marketingCarriesArabic(text)
     ? "ar" : "en", weight: "weak", start: hits[0]!.index!,
     end: hits[hits.length - 1]!.index! + 1,

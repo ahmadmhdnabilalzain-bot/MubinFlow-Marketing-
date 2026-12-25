@@ -97,8 +97,7 @@ ingredient order identical in every language.
 compliance `food-supplements-cosmetics.md` (labels, claims, halal
 marks), `consumer-protection.md`, `promotions-and-competitions.md`,
 `free-delivery-and-dated-claims.md`; industry-playbooks
-`retail-and-online-stores.md` and `food-and-delivery.md`. There is no
-FMCG file in industry-playbooks at the time of writing.
+`fmcg.md`, `retail-and-online-stores.md` and `food-and-delivery.md`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

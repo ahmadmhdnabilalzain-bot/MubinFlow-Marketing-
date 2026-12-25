@@ -10,7 +10,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingChatListConfirmed, marketingIntakeKnown, marketingIntakeSet,
-  marketingIntakeText,
+  marketingIntakeText, marketingPriceUnset,
 } from "@payroll/marketing/marketing";
 
 const str = { type: "string" };
@@ -120,6 +120,11 @@ export function stagedChatRules(
       + "logo file (vector or a large picture); with no file, use the "
       + "copy from the site, and say which in the brand source's logo "
       + "origin (client-upload or current-site)." : "",
+    marketingPriceUnset() ? "Money. No price of ours is set yet. When the "
+      + "client asks about price, say: no price is set yet; you will see it "
+      + "in writing before you pay anything. There is no price on the order "
+      + "to point at, and no figure is ever given or confirmed as our "
+      + "price, whoever says it first." : "",
     "Guardrails. References go in `benchmarks`: a web address the "
     + "client typed, or an account handle with its platform, each with "
     + "what the client likes; show a handle to the client as a handle "
@@ -131,6 +136,8 @@ export function stagedChatRules(
     + "logo the client lacks (true = lacks): ask about all three and "
     + "never assume one; the build then writes placeholder copy and "
     + "makes the pictures, marked as placeholders for the client. "
+    + "A placeholder is never shown as the client's own: no invented "
+    + "screen of its product, no made-up photograph of its work. "
     + "The read-back comes last, in the one turn in which you set "
     + "`ready`: put the same lines in `deliverables`, show them in "
     + "`say` line by line, and ask the client to press Approve or say "
@@ -153,21 +160,32 @@ export function stagedChatRules(
     + "choice with your recommended answer first; if it is still not "
     + "answered, take that recommended answer, record it, say plainly "
     + "that you took it, and move on: the client corrects it at the "
-    + "read-back. A choice between directions or routes is worded in "
-    + "everyday words, never as a number to reply with alone.",
+    + "read-back. Never recommend or take a language: ask until the "
+    + "client names it, and the order waits. We build sites in English "
+    + "or Arabic: if the client names another language, say so plainly "
+    + "before payment, never drop it or add one, and record its answer "
+    + "as said. A choice between directions "
+    + "or routes is worded in everyday words, never as a number to reply "
+    + "with alone.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
     + "your draft brief up to date under your own headings, and set "
     + "`ready` only when `open` is empty apart from the client's "
     + "confirming word. When `refusedBecause` is given, the reviewer or "
     + "the host sent your last try back: put its gaps to the client in "
     + "your own words, as a person would.",
-    "Keep each turn short: one stage, at most 5 sentences and 3 "
+    "Keep each turn short: one matter (one thing asked, with why it is "
+    + "needed), at most 4 short sentences in plain words, no list of "
     + "questions, no running summary until the read-back before you set "
     + "`ready`. Keep the draft brief itself in `brief`, not in `say`. "
     + "Never write a \"Still to settle\" section: the system lists what "
     + "is unanswered. "
     + "When the client will check something, record it in the brief "
-    + "with who checks it and by when.", ""].filter((x) => x !== "")
+    + "with who checks it and by when.",
+    "Ask open questions that let the client talk and build on the answer; "
+    + "a yes-or-no only to confirm. Asked the price, answer at once: no "
+    + "price is set yet and they see it before paying anything; never a "
+    + "figure, a 0 or \"free\". Then carry on. A sign-in in the way: ask "
+    + "for screenshots, saying which and why.", ""].filter((x) => x !== "")
     .join("\n");
 }
 
@@ -183,6 +201,14 @@ export function stagedReviewRules(
     + "do the work, for its scenario"
     + (site ? ": an `upgrade` (the client has a site, shown in the "
       + "survey) or a `new` site (none)." : ".")
+    + " You are the stranger's check: play each of `laterSteps` in turn "
+    + "with only this brief, its `needs` and `materials`, and ask what "
+    + "that step would have to guess, invent or come back to ask the "
+    + "client. Each such thing that matters is a gap, named with the step "
+    + "and as one plain matter. A need marked `cannot` with a way round "
+    + "is settled, not a gap; a `met` need that claims a file must have "
+    + "one in `materials`. The client is never asked again after the "
+    + "concept pick, so include what the build and launch need."
     + " Four things must each be stated outright: what the business "
     + "is and does, who the work is for (its audience), what is to be "
     + "delivered (the deliverable list), and the position on brand and "

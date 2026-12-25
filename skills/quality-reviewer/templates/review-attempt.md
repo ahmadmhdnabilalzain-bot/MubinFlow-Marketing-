@@ -16,7 +16,7 @@ One review for each attempt of each asset of a signed
   host's `verdict` is `accept` or `refuse`; a range goes in `note`)
 
 ## Inputs used
-List each input with what it was: picture; sampled frames (which);
+List each input with what it was: picture; Gemini note (film);
 difference scores; shot boundaries; measured sound; timed
 transcript; viewer report (which viewer, hash of the file); reference
 sheet. Name every input missing as `not checked: <input>`.

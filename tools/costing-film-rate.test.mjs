@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIR = path.join(ROOT, 'skills/costing-analyst');
+const DIR = path.join(ROOT, 'skills/costing');
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(
   (e) => e.isDirectory() ? walk(path.join(d, e.name))
@@ -59,8 +59,11 @@ test('a USD rate a second in the costing pack is on the card', () => {
 test('the cinematic reel adds up at the card rate', () => {
   const t = FILES.find(([f]) => f.endsWith('two-part-costing.md'))[1];
   assert.match(t, /120 s generated, x 0\.20 = 24\.00/);
-  assert.ok(Math.abs(24 + 3.051 + 1.05 + 0.654 - 28.755) < 1e-9);
-  assert.match(t, /Cinematic reel, 45 s \| 28\.76 \|/);
-  assert.match(t, /= 28\.755\./);
+  const stills = JSON.parse(fs.readFileSync(path.join(ROOT,
+    'org/packages.json'), 'utf8')).costBasis.picture.usd * 27;
+  const total = 24 + stills + 1.05 + 0.654;
+  assert.ok(Math.abs(total - 27.297) < 1e-9);
+  assert.match(t, /Cinematic reel, 45 s \| 27\.30 \|/);
+  assert.match(t, /= 27\.297\./);
   assert.ok(!/124\.75|1,169\.40|\bx 1 = 120/.test(t), 'old figure');
 });

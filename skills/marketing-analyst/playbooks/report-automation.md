@@ -20,8 +20,9 @@ tool](../frameworks/dashboard-tool.md), credentials list,
 4. **Add gates.** Run the quick quality tests
    ([data quality](../frameworks/data-quality-checks.md)); on a fail,
    stop and message the Analyst, not the client.
-5. **Schedule after the data settles:** Monday morning GST for weekly
-   data; month day 3 to 5 for monthly (lagged outcomes).
+5. **Schedule after the data settles:** Monday morning GST for the
+   internal weekly read; 48 hours after a content period ends; monthly
+   for the ads report.
 6. **Deliver to the Account Manager only.** The scheduled email or file
    goes to the agency's Account Manager address; nothing goes to a
    client address. Done when recipients are checked.
@@ -89,8 +90,8 @@ not a personal account.
 2. Recipients are the internal address only; checked on every change.
 3. A failed gate stops the send; the message goes to the analyst.
 4. Service accounts with minimum scope; the rotating owner is named.
-5. Schedule after the data settles: Monday morning GST for weekly;
-   month day 3 to 5 for monthly.
+5. Schedule after the data settles (step 5); the weekly read is not
+   sent to a client.
 
 ## Traps
 - A script near the 6-minute limit that fails only on busy days:

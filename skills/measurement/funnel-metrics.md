@@ -61,7 +61,7 @@ Formulas for each metric are in the KPI files:
   qualification signal exists. Cost per lead is a leading proxy only.
 - E-commerce sales: contribution-based return (see
   [unit economics](unit-economics.md)) and blended efficiency.
-- Retention: repeat rate and revenue per email, against a holdout.
+- Retention: repeat rate and revenue per customer, against a holdout.
 
 ## Failure modes
 

@@ -78,9 +78,9 @@ Work these steps before building and again before the notes go out.
    evidence, and `compliance` reads it for what to ask. Done when
    each claim pair is marked equal or entered in the register.
 4. Season check. Read the offer window and each hand-off date, then
-   the ranges from `../uae-market/calendar-moving.md`,
-   `calendar-fixed.md` and `working-week.md`, and run
-   `node skills/graphic-designer/scripts/window-clash.mjs <start> <end>
+   the ranges from `../../uae-market/calendar-moving.md`,
+   `calendar-fixed.md` and `working-week.md`, and apply by reading
+   `skills/graphic-designer/scripts/window-clash.mjs <start> <end>
    <name:start:end>...`. A range sharing one day counts. For every
    overlap list the consequences with the dates: the opening-hours
    line, daytime eating or drinking pictures in the fasting month, a
@@ -92,10 +92,10 @@ Work these steps before building and again before the notes go out.
 6. List each unavailable brand font and the stand-in used.
 7. A client change to an approved claim. Hold the files. Question the
    supplied figure against the client's own document. Offer the
-   unchanged signed claim. Price the change as a new order, paid
-   first (4qr). Ask the client's authorised user for written
-   confirmation that the client holds whatever approval the claim
-   needs. The agency neither holds nor judges that approval;
+   unchanged signed claim. The change uses the free round if unused,
+   else is a new order, paid first (4qr); state no figure. Ask the client's
+   authorised user for written confirmation that the client holds whatever
+   approval the claim needs. The agency neither holds nor judges that approval;
    compliance is read for what to ask. A matter the protocol sends
    upward is settled by the managing director, never sent to the
    owner (4gi). Done when the held files, the offer, the request-routing

@@ -8,7 +8,8 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi }
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it,
+  vi }
   from "vitest";
 import { chromiumPath }
   from "../../../packages/site-shaders/src/index";
@@ -19,6 +20,14 @@ vi.mock("../src/server/seat", () => ({
     if (!seat.client) throw new Error("redirect /sign-in");
     return { client: seat.client };
   } }));
+// the client's yes and the payment (4kv); each test sets what it needs
+const facts = vi.hoisted(() => ({ approved: true, paid: true }));
+vi.mock("../src/server/host", () => ({
+  kit: async () => ({ ports: { store: {} } }) }));
+vi.mock("../src/server/release-facts", () => ({
+  jobFacts: async () => ({ ...facts }) }));
+vi.mock("../src/server/data/mine-concepts", () => ({
+  orderOfJob: async () => "o1" }));
 
 import { GET } from "../src/app/client/tune/[job]/route";
 
@@ -26,7 +35,7 @@ const TOKENS = ["#10151c", "#c8553d", "#f4efe6"];
 let folder = "";
 const ROUTE = "http://app.local/marketing/client/tune";
 
-function keep(client: string, job: string, preset = "orb"): void {
+function keep(client: string, job: string, preset = "mesh"): void {
   const dir = path.join(folder, client, job);
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "tune.json"),
@@ -42,6 +51,16 @@ beforeEach(() => {
   seat.client = "al-noor-cafe";
   keep("al-noor-cafe", "J-007");
   keep("gulf-tiles", "J-900");
+});
+
+describe("before the client's yes and the payment (4kv)", () => {
+  beforeEach(() => { facts.approved = false; });
+  afterEach(() => { facts.approved = true; });
+  it("marks the page and does not give the export", async () => {
+    const page = await (await call("J-007")).text();
+    expect(page).toContain('data-mark="4kv"');
+    expect((await call("J-007", "?api=export")).status).toBe(403);
+  });
 });
 
 describe("who may open the tuner", () => {
@@ -138,7 +157,7 @@ run("in a headless browser", () => {
       const fx = await test.locator(".mf-fx").getAttribute("data-fx");
       expect(fx).not.toBeNull();
       console.log("PROOF " + JSON.stringify({ job: "J-007",
-        preset: "orb", exportBytes: code.length, exportedRuns: fx,
+        preset: "mesh", exportBytes: code.length, exportedRuns: fx,
         colourSet: "#c8553d" }));
     } finally { await browser.close(); }
   }, 90_000);

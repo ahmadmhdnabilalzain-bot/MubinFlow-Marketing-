@@ -37,7 +37,7 @@ in one line is not a pillar).
 - Trust: behind-the-scenes, team and doctor or technician faces,
   customer story with consent, process in 20 seconds, FAQ answered.
 - Action: offer post with an expiry, booking walkthrough, proof plus
-  link, story with link sticker, broadcast message.
+  link, story with link sticker (added by hand).
 
 ## Format by KPI
 
@@ -48,8 +48,8 @@ Format choice by job and the promotion ceiling are in
 
 Rimal Roastery, 22,400 Instagram followers, goal AED 400,000 a month.
 Pillars: brewing craft (reach), the roastery (trust), the
-subscription (action). Mix 50/30/20 over 12 posts in the order: 6 craft,
-4 roastery, 2 subscription. Series: "60-second brew" on Tuesdays
+subscription (action). Mix 50/30/20 over the 16-piece package: 8
+craft, 5 roastery, 3 subscription. Series: "60-second brew" on Tuesdays
 (reel, first line "Your V60 is bitter because...") and "Roast day" on
 the first Thursday (carousel with the batch number and roast date,
 which supports the freshness promise). After four weeks, "60-second
@@ -95,7 +95,7 @@ them. Three posts is the floor; one post is a story, not a result.
 
 - Under 10,000 followers: three pillars, one new format an order. Not
   five pillars.
-- A team that films once per order: batch two pillars from one shoot.
+- A client who films once per order: batch two pillars from that day.
   Not weekly new formats.
 - A trust-heavy purchase: shift to trust cells early. Not 50 per cent
   reach by default.

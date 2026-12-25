@@ -24,8 +24,9 @@ the sheet with the licence record (see
      (clinic, property, finance, food, education). Number on file.
    - Where it is recorded: the client file, and the licence record.
 2. Agency
-   - The agency's own trade licence names media or advertising
-     activity [S2]. Number and expiry on file.
+   - The agency's own licence activities are settled by the owner
+     (LEDGER 4vm): hold no job on them. Number and expiry stay on
+     file [S2].
    - Where it is recorded: the agency record held by the account
      manager.
 3. Each creator or poster

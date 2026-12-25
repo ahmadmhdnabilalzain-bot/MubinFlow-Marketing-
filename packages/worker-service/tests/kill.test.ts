@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import type { MarketingClock } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { fileRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
@@ -8,15 +9,30 @@ import { heartbeatLost, type Heartbeat } from "../src/status";
 import {
   ROOT, addClient, fakeJobs, held, open, tempRun, tickUntilQuiet,
 } from "./kit";
+import { pinnedClock } from "../../pilot/tests/kit";
 
 const CLIENT = "demo-bakery";
 
+// A real run lease, never a short one: a walk whose lease lapses stops
+// early, and a busy machine let a few seconds pass between renewals.
+const LEASE = 60;
+
+/** The same clock, `ms` later: past a dead process's lease at once. */
+function later(ms: number): MarketingClock {
+  const c = pinnedClock();
+  return { localDate: c.localDate, now: async () => {
+    const t = await c.now();
+    return t.ok ? { ok: true, instant: new Date(Date.parse(t.instant)
+      + ms).toISOString() } : t;
+  } };
+}
+
 async function serve(folder: string) {
-  const p = await open({ folder, leaseSeconds: 3, parallel: 4 });
+  const p = await open({ folder, leaseSeconds: LEASE, parallel: 4 });
   await addClient(p, CLIENT);
   const rec = fileRecords(path.join(folder, "service"));
   const s = createService({ host: pilotHost(p), jobs: fakeJobs().ports,
-    records: rec, settings: { leaseSeconds: 3, perClient: 4 } });
+    records: rec, settings: { leaseSeconds: LEASE, perClient: 4 } });
   return { p, rec, s };
 }
 
@@ -34,7 +50,9 @@ describe("a service killed in the middle of a step", () => {
           import.meta.dirname, "child.ts"), dir, String(at)],
         { cwd: ROOT, encoding: "utf8", timeout: 100_000 });
         if (child.signal !== "SIGKILL") continue;
-        const p = await open({ folder: dir, leaseSeconds: 3, parallel: 4 });
+        // the dead holder's leases have lapsed for whoever comes next
+        const p = await open({ folder: dir, leaseSeconds: LEASE,
+          parallel: 4, clock: later(2 * LEASE * 1000) });
         const t = await p.ports.store.list(CLIENT, "task");
         const open1 = t.ok ? t.records.filter((r) =>
           r.record.state === "running").map((r) => r.record.id) : [];
@@ -43,10 +61,9 @@ describe("a service killed in the middle of a step", () => {
         const rec = fileRecords(path.join(dir, "service"));
         const dead = (await rec.list<Heartbeat>("heartbeat"))[0]!.value;
         expect(dead.state).toBe("working");
-        // the dead holder's leases lapse; a second service takes over
-        await new Promise((x) => setTimeout(x, 3500));
+        // a second service takes over
         const s = createService({ host: pilotHost(p), jobs: fakeJobs()
-          .ports, records: rec, settings: { leaseSeconds: 3,
+          .ports, records: rec, settings: { leaseSeconds: LEASE,
             perClient: 4 } });
         await tickUntilQuiet(s);
         const got = await held(p, CLIENT);

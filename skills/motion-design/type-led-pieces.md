@@ -19,7 +19,8 @@ rounding (7 per cent of 1920 is 134.4: 134 px is 6.98 per cent and
 fails, 135 passes). [judgment]
 
 - **Hook**: 7 to 10 per cent, 135 to 192 px. The first words the viewer
-  reads. The case's hook was 5.2 to 5.7 per cent and read as a caption.
+  reads. In the case ([vertical-composition.md](vertical-composition.md))
+  a hook at 5.2 to 5.7 per cent read as a caption.
 - **Hero line** (the promise or claim): 4.5 to 6.5 per cent, 87 to 125 px.
 - **Supporting line**: 2.8 to 3.6 per cent, 54 to 69 px.
 - **Small and legal**: not below 44 px (2.3 per cent), the floor in

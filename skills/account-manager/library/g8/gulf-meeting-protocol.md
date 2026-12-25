@@ -1,14 +1,20 @@
 # Gulf meeting protocol
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+Read this only to understand the client's culture; never arrange or run a
+meeting, call or WhatsApp.
+
 Verified: 2026-12-13
 
-Read before any first or high-stakes meeting with a UAE client, in
-person or on a call. It turns the culture notes in
-[UAE considerations](../../uae.md) into a run sheet. The framework
-behind it is the culture-map scales: trust, disagreeing, deciding and
-scheduling differ by culture [S6300], and Hofstede's country tool lets
-you compare the UAE with the client team's home culture [S6302].
-Treat both as starting hypotheses about a person, never a verdict.
+We hold no call or meeting with a client (4wd); keep this for reading how a
+client writes and decides. Read before any first or high-stakes written exchange
+with a UAE client. It turns the culture notes in [UAE
+considerations](../../uae.md) into a run sheet. The framework behind it is the
+culture-map scales: trust, disagreeing, deciding and scheduling differ by
+culture [S6300], and Hofstede's country tool lets you compare the UAE with the
+client team's home culture [S6302]. Treat both as starting hypotheses about a
+person, never a verdict.
 
 ## The run sheet
 
@@ -37,7 +43,7 @@ Treat both as starting hypotheses about a person, never a verdict.
    ([approvals](../../frameworks/approvals-trail.md)).
 7. After: send the written recap in English and, if the client uses it
    day to day, Arabic ([bilingual memo](../../frameworks/bilingual-memo.md))
-   within hours, not days. Thank the host on WhatsApp.
+   within hours, not days. Thank the host by email.
 
 ## Departures
 

@@ -93,7 +93,9 @@ media [S39218][S39219][S39220]. Decide live or baked first.
 
 Each recipe below comes with a code starter in
 `skills/web-developer/templates/`. Seed it with `site_workspace`,
-then replace every copy string and image slot before building.
+then replace every copy string and image slot before building. A
+starter is engineering only, never a ready-made site (4tj): design its
+layout, type, colour and story anew for this client (4rf).
 
 - [Camera choreography](cap-camera.md): read when a 3D object should
   be shown by a moving camera on scroll; starter `cap-camera-starter`.
@@ -103,25 +105,22 @@ then replace every copy string and image slot before building.
   or must react to scroll and pointer; starter `kinetic-starter`.
 - [Microinteractions](cap-micro.md): read for button, form, filter
   and route states that give feedback; starter `micro-starter`.
-- [Custom shaders](cap-shaders.md): read for a live shader backdrop,
-  hover reveal or cursor fluid; starter `cap-shaders-starter`.
+- [Custom shaders](cap-shaders.md): read for a hover reveal or a
+  transition over a real picture; no shader draws a ground.
 - [Art-directed imagery](cap-imagery.md): read when site images must
   share one grade and crop; starter `imagery-starter`.
 - [Spatial hero](spatial-starter.md): read for a 3D spatial hero in
-  React Three Fiber with a scroll camera rail; starter
-  `spatial-starter`.
+  React Three Fiber with a scroll camera rail; starter `spatial-starter`.
 - [Glass hero](cap-layoutsys.md): read for a refractive glass glyph
-  hero with an edge-to-edge headline that fits every width; starter
-  `hero-glass-starter`.
+  hero with an edge-to-edge headline that fits every width. No starter:
+  seed `spatial-starter` and supply the letter as a model.
 - [Page transitions](cap-transitions.md): read when a page change
   should be a camera move through one world, not a blink; starter
   `cap-transitions-starter`.
-- [Blender models](cap-blender-model.md): read when a product must
-  be a real modelled 3D object built by script; starter
-  `blender-products-starter`.
+- [Blender models](cap-blender-model.md): read to finish and check a
+  supplied 3D model. No model is built by script.
 - [Blender to the web](cap-blender-export.md): read to bake, export,
-  compress and load those models on a page; starter
-  `blender-products-starter`.
+  compress and load supplied models on a page.
 - [Real depth](cap-depth.md): read for layered plates, a camera in Z
   and moving light; starter `cap-depth-starter`.
 - [Performance and loading](cap-perf.md): read when a heavy WebGL
@@ -149,7 +148,7 @@ then replace every copy string and image slot before building.
 - [Instanced field](cap-gpgpu-field.md): read for thousands of lit
   objects with a spring in a texture; part of GPU particles, no own
   starter.
-- [Assemble from particles](cap-gpgpu-assemble.md): read to reveal a
-  product screen out of particles on scroll; part of GPU particles.
+- [Particles leaving a picture](cap-gpgpu-assemble.md): read to move
+  particles off a real picture that stays; part of GPU particles.
 - [Transition routers](cap-transitions-routers.md): read for the code
   of the four router variants; part of page transitions.

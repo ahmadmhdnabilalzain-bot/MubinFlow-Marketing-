@@ -8,6 +8,8 @@ export type HttpRequest = {
   body?: Uint8Array | string | FormData;
   signal?: AbortSignal;
   maxBytes?: number;
+  /** Hand a redirect back to the caller instead of failing on it. */
+  manual?: boolean;
 };
 /** Status, lower-case headers and the raw bytes. */
 export type HttpResponse = {
@@ -41,7 +43,8 @@ async function readCapped(res: Response, max: number): Promise<Uint8Array> {
 /** The real seam. */
 export const fetchHttp: Http = async (r) => {
   const res = await fetch(r.url, { method: r.method, headers: r.headers,
-    redirect: "error", ...(r.signal ? { signal: r.signal } : {}),
+    redirect: r.manual ? "manual" : "error",
+    ...(r.signal ? { signal: r.signal } : {}),
     ...(r.body !== undefined ? { body: r.body as BodyInit } : {}) });
   const headers: Record<string, string> = {};
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });

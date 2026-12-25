@@ -2,7 +2,9 @@
 // Checks a .glb against the 3D asset budget before it reaches a page.
 // No dependencies: it reads the GLB header, the JSON chunk and the
 // first bytes of each embedded image. Usage:
-//   node check-glb-budget.mjs model.glb [--json]
+//   node check-glb-budget.mjs model.glb [--json] [--budget scene.json]
+// BUDGET holds starting figures for one mid-phone hero object, not a
+// ceiling: pass the concept's written scene budget with --budget.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -10,6 +12,14 @@ export const BUDGET = { fileBytes: 1.5 * 1024 * 1024,
   textureBytes: 4 * 1024 * 1024, triangles: 100000, drawCalls: 30,
   gpuBytes: 150 * 1024 * 1024, maxSide: 2048 };
 const MAGIC = 0x46546c67;
+
+export function sceneBudget(written) {
+  for (const [key, value] of Object.entries(written)) {
+    if (!(key in BUDGET)) throw new Error(`unknown budget key: ${key}`);
+    if (typeof value !== 'number') throw new Error(`${key} must be a number`);
+  }
+  return { ...BUDGET, ...written };
+}
 
 export function parseGlb(buf) {
   if (buf.length < 20 || buf.readUInt32LE(0) !== MAGIC) {
@@ -154,13 +164,17 @@ export function checkGlb(buf, budget = BUDGET) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [file, flag] = process.argv.slice(2);
-  if (!file) {
-    console.error('usage: check-glb-budget.mjs model.glb [--json]');
+  const [file, ...flags] = process.argv.slice(2);
+  const at = flags.indexOf('--budget');
+  if (!file || (at >= 0 && !flags[at + 1])) {
+    console.error('usage: check-glb-budget.mjs model.glb [--json] '
+      + '[--budget scene.json]');
     process.exit(2);
   }
-  const r = checkGlb(fs.readFileSync(file));
-  if (flag === '--json') console.log(JSON.stringify(r, null, 2));
+  const written = at < 0 ? {}
+    : JSON.parse(fs.readFileSync(flags[at + 1], 'utf8'));
+  const r = checkGlb(fs.readFileSync(file), sceneBudget(written));
+  if (flags.includes('--json')) console.log(JSON.stringify(r, null, 2));
   else {
     const s = r.stats;
     console.log(`${r.pass ? 'PASS' : 'FAIL'} ${file}: ${s.fileBytes} B, `

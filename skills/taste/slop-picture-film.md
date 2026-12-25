@@ -10,8 +10,8 @@ rules are in [compliance](../compliance/SKILL.md).
 ## Stills
 
 - Tell: plastic skin, no pores or flyaways, same sheen everywhere.
-  Fix: regenerate with a real-skin brief or retouch for texture;
-  keep light uneven.
+  Fix: regenerate, writing skin as that model's maker page says
+  (some ask for no skin detail), or retouch; keep light uneven.
 - Tell: over-smooth, even light with no source. Fix: name the
   light (window, tube, sun at 4 pm) and keep one deep shadow.
 - Tell: perfect symmetry; centred subject; matched left and right.
@@ -19,12 +19,14 @@ rules are in [compliance](../compliance/SKILL.md).
 - Tell: dead eyes, two different catchlights, unfocused stare.
   Fix: crop in at 100%; fix the eyes or the frame.
 - Tell: warped hands, extra or fused fingers, hand through object.
-  Fix: reframe so hands rest; retouch; or choose another take.
+  Fix: choose another take or retouch; rest or hide the hands only
+  after takes have failed.
 - Tell: garbled, mirrored or wrong-language lettering on signs,
   labels, packs, screens. Fix: do not generate readable text; add
   type in post and check Arabic shaping and direction. [S9]
 - Tell: generic faces, same model look across a set. Fix: vary age,
-  build, hair and clothing on purpose; use cast or licensed people.
+  build, hair and clothing on purpose; a real person only by their
+  own photograph, with consent.
 - Tell: product shape drifts (logo, buttons, cap). Fix: use the
   product reference or a real photograph of it.
 - Tell: backgrounds melt (lines bend, crowds blur into one shape).
@@ -55,10 +57,13 @@ rules are in [compliance](../compliance/SKILL.md).
 
 ## Review method
 
-1. Scrub at one-second steps, then at every cut. [judgment]
-2. Look at 100% on faces, hands, text and edges.
-3. Mute and watch; then listen with eyes shut.
-4. A second agent repeats on different frames.
+1. A film: read its full written watch and the code-measured figures,
+   second by second and at every cut. No frames are cut for a Claude
+   seat (4ox). [judgment]
+2. A picture: look at 100% on faces, hands, text and edges.
+3. A film: judge the sound notes without the picture notes, then the
+   picture notes without the sound.
+4. A second agent repeats without seeing the first log.
 5. Log each tell, the fix and who confirmed it.
 
 Done when the log has no open item.

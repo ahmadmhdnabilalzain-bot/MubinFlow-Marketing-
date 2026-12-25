@@ -94,7 +94,7 @@ from the job record.
   composition.
 - Judging against taste, not the references. Detect: the ranking names
   no reference.
-- Showing the owner or the client the five to choose. Detect: a
+- Showing the owner or the client the five concepts to choose. Detect: a
   `clientApproval` on the document; the contract refuses it.
 - Signing a picture step you made. Detect: the producer signs; the flow
   refuses it.

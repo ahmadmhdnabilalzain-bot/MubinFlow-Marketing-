@@ -135,11 +135,10 @@ change, because the specks were single pixels. `editable-masters-and-tools.md`
 Illustrator and Glyphs (paid). `editable-masters-and-tools.md`.
 
 ### M33 (selection) A client wants a strapline and button text beside the new
-mark, with a small fee. Voice card, full verbal identity or tagline only?
-The one-page voice card: it fixes how the brand speaks at modest cost. Not a
-full verbal identity (needs research the fee does not hold); not tagline only
-(no apology or button voice). `verbal-identity.md`.
-
+mark in a logo order. Voice card, full verbal identity or tagline only?
+The one-page voice card: it fixes how the brand speaks. Not a
+full verbal identity (needs research the order does not include); not
+tagline only (no apology or button voice). `verbal-identity.md`.
 ### M34 (selection) A client with an existing brand guide asks for a voice
 review. Score on four spectrums or check against the guide?
 Check against the guide; scoring is for clients who cannot say how they sound.

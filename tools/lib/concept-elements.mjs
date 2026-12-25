@@ -8,12 +8,10 @@ const ids = (order) => (Array.isArray(order?.blocks) ? order.blocks : [])
   .map((b) => (typeof b === 'string' ? b : b?.id));
 
 /** The fields an order's concepts must name: the element family and mood
- * always; the style family where the order places a style system; the
- * look family where it places a shader (`order.blocks`, block ids). */
+ * always; the style family where the order places a style system
+ * (`order.blocks`, block ids). Shader looks are refused (5bc). */
 export const neededFields = (order) => ['elementFamily', 'elementMood',
-  ...(ids(order).includes('style-system') ? ['styleFamily'] : []),
-  ...(ids(order).some((b) => /^shader-|^scene-variables$/.test(b ?? ''))
-    ? ['lookFamily'] : [])];
+  ...(ids(order).includes('style-system') ? ['styleFamily'] : [])];
 
 /** Faults of the approved concepts' families and mood: a missing or an
  * unknown value is refused in words. */

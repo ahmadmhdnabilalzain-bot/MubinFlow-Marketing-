@@ -29,7 +29,7 @@ retail-and-delivery-platforms.md.
 ## Re-read 2026-12-14 [S14456]
 
 Amazon.ae's pricing page still gives referral fees mostly 4.5 to 15 per
-cent. New today: Professional accounts are offered with no monthly
+cent. New that day: Professional accounts are offered with no monthly
 subscription fee for a limited time, and FBA's New Selection programme
 offers free inbound shipping to a fulfilment centre, free monthly
 storage, removals and returns processing for eligible products
@@ -53,7 +53,7 @@ brand and product-type exceptions in a downloadable sheet.
 3. **Attributes**: fill every attribute the category offers; empty
    attributes remove a listing from filters and search facets.
 4. **Bullets and description**: benefits first, then specifications;
-   keep Arabic and English versions where supported.
+   keep a version in each language the client chose, where supported.
 5. **Enhanced content** (brand registry, A+ style modules): use for
    brand-owned products after the basics are right.
 6. **Barcodes**: use real GTINs; they are required for catalogue

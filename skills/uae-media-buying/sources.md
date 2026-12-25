@@ -1,6 +1,6 @@
 # Sources
 
-Retrieved 2026-12-10. Quotes are at most 25 words.
+Each block gives its own retrieval date. Quotes are at most 25 words.
 
 ## S1
 - title: Advertising content guidelines launched
@@ -405,7 +405,7 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - published: 2025-08-19
 - retrieved: 2026-12-14
 - tier: S
-- supports: Ads Manager available to advertisers in the UAE and eleven other
+- supports: Ads Manager available to advertisers in the UAE and eleven
   other regional markets from August 2025, with Aleph as partner
 
 ## S19907

@@ -26,8 +26,8 @@ deadline third, and never write a sentence of law.
 > same idea, and the idea is what the letter is about. I would not
 > sell it as a fix.
 >
-> Three. For 10:00, I will prepare the print file so the name is final
-> in both scripts and the logo sits in a fixed box. Which mark goes
+> Three. For 10:00, your logo files carry the name final in both
+> scripts, sized to a fixed box for your printer's carton file. Which mark goes
 > into the box is decided by you, with counsel, before then.
 
 ## The facts from the record
@@ -62,11 +62,10 @@ Hasad ends in d: the same sound, two scripts. The idea: one rounded
 stroke that is both the bowl of the Arabic د and the bowl of the
 Latin d, holding a single grain. One part, one grain, no ear.
 
-Plan: draw on the module, correct the overshoot, then the test sheet:
-16 px favicon, one colour, reversed on dark green, blur, the shelf
-beside Sunbula and the four nearest rivals, and a carton side at
-220 mm seen from 3 m. Offered as a new route, a new order paid
-first.
+Plan, once a new order is paid: draw on the module, correct the overshoot, then
+the test sheet: 16 px favicon, one colour, reversed on dark green, blur, the
+shelf beside Sunbula and the four nearest rivals, and a carton side at 220 mm
+seen from 3 m. It is offered to the client as a new route.
 
 ## Before 10:00
 

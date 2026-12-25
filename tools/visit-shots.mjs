@@ -3,7 +3,8 @@
 // second for a hover, a click or a page change. No model watches for us.
 //   node tools/visit-shots.mjs <recording.mp4> [--out dir] [--from s]
 //     [--to s] [--rate 10] [--crop w:h:x:y] [--wide 480]
-// Writes sheet-001.jpg ... (20 pictures each, the time on every one) and
+// Writes sheet-001.jpg ... (20 pictures each, 8 of an upright recording,
+// the time on every one) and
 // sound.png with sound.txt: what the ear hears, drawn and timed.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -17,20 +18,25 @@ const CROP = /^\d+:\d+:\d+:\d+$/;
 /** The filter that keeps `rate` pictures a second while things move and
  * at least one a second when they do not, each with its own time. */
 export function shotFilter({ rate = RATE, from = 0, crop = '',
-  wide = 480 } = {}) {
+  wide = 480, tall = false } = {}) {
   if (!(rate >= RATE && rate <= 60)) {
     throw new Error(`--rate is ${RATE} to 60 pictures a second`);
   }
   if (crop && !CROP.test(crop)) throw new Error('--crop is w:h:x:y');
   return [`fps=${rate}`, crop && `crop=${crop}`,
-    `mpdecimate=max=${rate - 1}`, `scale=${wide}:-2`,
+    // no sheet side passes 2000 px: a model call of many pictures
+    // refuses or shrinks a larger one
+    `mpdecimate=max=${rate - 1}`,
+    `scale='min(${wide},trunc(iw*${tall ? 1000 : 400}/ih/2)*2)':-2`,
     `setpts=PTS+${from}/TB`,
     "drawtext=text='%{pts\\:hms}':fontcolor=yellow:box=1:boxcolor=black"
-      + ':fontsize=20:x=4:y=4', 'tile=4x5'].filter(Boolean).join(',');
+      + ':fontsize=20:x=4:y=4', tall ? 'tile=4x2' : 'tile=4x5']
+    .filter(Boolean).join(',');
 }
 
 const probe = (file) => JSON.parse(execFileSync('ffprobe', ['-v', 'error',
-  '-show_entries', 'format=duration:stream=codec_type', '-of', 'json',
+  '-show_entries', 'format=duration:stream=codec_type,width,height',
+  '-of', 'json',
   file], { encoding: 'utf8' }));
 
 /** When sound starts and stops, in the recording's own time. */
@@ -57,7 +63,11 @@ export function shots(file, o = {}) {
   const info = probe(file), end = Number(info.format.duration);
   const from = Number(o.from ?? 0), to = Math.min(end, Number(o.to ?? end));
   if (!(from >= 0 && to > from)) throw new Error('--from is before --to');
-  const vf = shotFilter({ ...o, from });
+  // an upright recording gets two rows of large tiles, not five
+  const picture = info.streams.find((s) => s.codec_type === 'video');
+  const [w, h] = o.crop ? o.crop.split(':').map(Number)
+    : [picture.width, picture.height];
+  const vf = shotFilter({ ...o, from, tall: h > w });
   const dir = o.out ?? `${file.replace(/\.mp4$/, '')}-shots`;
   fs.mkdirSync(dir, { recursive: true });
   const cut = ['-ss', String(from), '-t', String(to - from)];

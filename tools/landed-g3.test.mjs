@@ -13,7 +13,7 @@ const OWN =
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8');
 const MD = ['skills', 'managing-director'];
-const CA = ['skills', 'costing-analyst'];
+const CA = ['skills', 'costing'];
 
 const MD_METHODS = ['contract-terms', 'ip-and-ai-output-rights',
   'data-and-confidentiality', 'liability-and-insurance',
@@ -94,7 +94,7 @@ test('6 the script and its test run and pass', () => {
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT;
   const out = execFileSync('node', ['--test',
-    'skills/costing-analyst/scripts/price-research.test.mjs'],
+    'skills/costing/scripts/price-research.test.mjs'],
   { cwd: ROOT, encoding: 'utf8', env });
   assert.ok(/# fail 0/.test(out));
   const n = [...rd(...CA, 'scripts', 'price-research.test.mjs')
@@ -104,7 +104,7 @@ test('6 the script and its test run and pass', () => {
 
 test('7 at least 30 questions, a third expert, six selection', () => {
   const files = [['evals', 'managing-director', 'g3-questions.md'],
-    ['evals', 'costing-analyst', 'g3-questions.md']];
+    ['evals', 'costing', 'g3-questions.md']];
   let total = 0, expert = 0, selection = 0;
   for (const f of files) {
     const t = rd(...f);
@@ -153,7 +153,7 @@ test('10 craft maps mark the filled topics held with their file', () => {
     'HELD: Dispute resolution, arbitration and mediation']) {
     assert.ok(md.includes(w), w);
   }
-  const ca = rd('docs', 'assessment', 'craft-map', 'costing-analyst.md');
+  const ca = rd('docs', 'assessment', 'craft-map', 'costing.md');
   for (const w of ['HELD: Price research', 'HELD: Discount design',
     'HELD: Customer profitability']) assert.ok(ca.includes(w), w);
 });

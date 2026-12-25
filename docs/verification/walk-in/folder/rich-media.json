@@ -1,0 +1,8 @@
+{
+ "routes": [
+  {
+   "kind": "live-3d",
+   "why": "Each product is entered through its own screen."
+  }
+ ]
+}

@@ -5,10 +5,12 @@ Verified: 2026-12-06
 ## When to use
 
 Use when filling calendar slots. Do not use a published "best times"
-chart as the plan; treat it as a starting hypothesis for the first two
-weeks only.
+chart: the agency uses no world table (4wm). With under 40 posts use
+the UAE overlays below and state low confidence.
 
 ## What the studies say, and their limits
+
+Background only: no slot is taken from these figures (4wm).
 
 - Sprout Social's 2026 study (about 307,000 profiles, late
   November 2025 to late February 2026) found the strongest times
@@ -42,7 +44,8 @@ weeks only.
 
 - Weekday lunch break and early evening for office audiences; late
   evenings for leisure; Ramadan shifts to after iftar and late night.
-- Friday late morning is quiet for B2B.
+- Friday late morning is quiet for B2B; keep Friday 12:30 to 14:00
+  clear (prayer at 12:45 since 2 January 2026).
 - Resident and visitor audiences differ: tourists browse in evenings.
 
 ## One more weak prior
@@ -50,15 +53,15 @@ weeks only.
 A 2026 survey of marketers outside the Gulf names Friday, Saturday and
 Sunday as best days and evenings (6 to 9 pm) as high, and its authors
 tell readers to use the account's own most-active panel. [S173]
-Re-map to the UAE week: the weekend is Saturday and Sunday (Friday is
-a half day). Use it only as a hypothesis for the first two weeks, then
-replace it with the account's own data.
+Published hour tables [S190] are world figures, so no slot is taken
+from them (4wm). The UAE
+weekend is Saturday and Sunday (Friday is a half day).
 
 ## Posting for a client
 
 The content service ([scheduling](../playbooks/scheduling-service.md)) uses
-these as its starting hours (add S190, Buffer 2026, read 2026-12-13)
-until the account has four weeks of its own insights.
+the UAE overlays as its starting hours until the account has 40 posts
+of its own insights.
 
 ## How many posts a slot needs (run 2026-12-14)
 

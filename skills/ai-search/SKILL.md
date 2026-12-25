@@ -48,10 +48,10 @@ page before telling a client to act on it.
 
 A change to robots.txt, firewall or CDN rules, a product feed, a
 business listing or a live page is prepared for the client's
-release (release level, LEDGER 4a). A
-maintenance mandate is the standing release that can cover routine site
-fixes inside its limits. Nothing public happens without one or the
-other. Reading, testing prompts, analysing logs and drafting need no
+release (release level, LEDGER 4a). No
+maintenance mandate is offered: after delivery we hold no access to a
+client's website. Nothing public happens without the release. Reading,
+testing prompts, analysing logs and drafting need no
 release. Legal questions go to the [compliance](../compliance/SKILL.md)
 pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
 

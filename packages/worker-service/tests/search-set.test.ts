@@ -24,7 +24,7 @@ describe("the change set", () => {
     const s = changeSetOf("https://client.example/", "2026-12-20", [
       f("title-length", "low", 9), f("title-missing", "high", 2),
       f("desc-missing", "medium", 5), f("title-missing", "high", 2),
-      f("h1-missing", "medium", 5)]);
+      f("h1-missing", "medium", 5)], undefined, ["en", "ar"]);
     expect(s.items.map((i) => i.id)).toEqual(["title-missing",
       "desc-missing", "h1-missing", "title-length"]);
     expect(setProblems(s)).toEqual([]);
@@ -32,7 +32,8 @@ describe("the change set", () => {
   it("sorts the four sections in the pack, English and Arabic", () => {
     const s = changeSetOf("https://client.example/", "2026-12-20",
       [f("redirect-chain"), f("title-missing", "high"),
-        f("hreflang-missing"), { ...f("ai-no-jsonld"), evidence: [] }]);
+        f("hreflang-missing"), { ...f("ai-no-jsonld"), evidence: [] }],
+          undefined, ["en", "ar"]);
     const files = packFiles(s);
     expect(Object.keys(files).sort()).toEqual(["README.md",
       "change-set.ar.md", "change-set.en.md", "change-set.json",
@@ -52,7 +53,7 @@ describe("the change set", () => {
   it("shows the Arabic line once the group has a passing gate record "
     + "(LEDGER 4me)", () => {
     const s = changeSetOf("https://client.example/", "2026-12-20",
-      [f("title-missing", "high")]);
+      [f("title-missing", "high")], undefined, ["en", "ar"]);
     expect(s.arabicShown).toBe(true);
     expect(s.items[0]!.title.ar).toBe("صفحات بلا عنوان");
     expect(s.items[0]!.title.ar).not.toBe(s.items[0]!.title.en);
@@ -66,7 +67,7 @@ describe("the change set", () => {
 
 describe("planted faults are refused", () => {
   const good = (): ChangeSet => changeSetOf("https://client.example/",
-    "2026-12-20", [f("title-missing", "high")]);
+    "2026-12-20", [f("title-missing", "high")], undefined, ["en", "ar"]);
   it("an empty set", () => {
     expect(setProblems({ ...good(), items: [] })[0]).toMatch(/no change/);
   });
@@ -109,20 +110,21 @@ describe("pages to write (SEO-L2)", () => {
   it("is in the change set beside the fixes, and alone on a clean "
     + "site", () => {
     const s = changeSetOf(site, "2026-12-20", [f("title-missing", "high")],
-      brief);
+      brief, ["en", "ar"]);
     expect(s.pages).toHaveLength(4);
     expect(setProblems(s)).toEqual([]);
-    const clean = changeSetOf(site, "2026-12-20", [], brief);
+    const clean = changeSetOf(site, "2026-12-20", [], brief, ["en", "ar"]);
     expect(clean.items).toEqual([]);
     expect(setProblems(clean)).toEqual([]);
   });
   it("is absent with no brief (the chat path)", () => {
-    const s = changeSetOf(site, "2026-12-20", [f("title-missing", "high")]);
+    const s = changeSetOf(site, "2026-12-20", [f("title-missing", "high")],
+      undefined, ["en", "ar"]);
     expect(s.pages ?? []).toEqual([]);
   });
   it("is written in the pack, English and Arabic", () => {
     const files = packFiles(changeSetOf(site, "2026-12-20",
-      [f("title-missing", "high")], brief));
+      [f("title-missing", "high")], brief, ["en", "ar"]));
     const words = { en: ["Pages to write", "Food and drink in Dubai",
       "A questions and answers page"], ar: ["صفحات للكتابة",
       "الأغذية والمشروبات في دبي", "صفحة أسئلة وأجوبة"] };
@@ -135,7 +137,7 @@ describe("pages to write (SEO-L2)", () => {
   });
   it("is refused when a page has no Arabic words in the store", () => {
     const s = changeSetOf(site, "2026-12-20", [f("title-missing", "high")],
-      brief);
+      brief, ["en", "ar"]);
     s.pages![0]!.needs.push("pages.nowhere.title");
     expect(setProblems(s).join()).toContain("area-dubai");
   });

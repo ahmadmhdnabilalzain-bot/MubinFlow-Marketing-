@@ -136,17 +136,16 @@ describe("revisions of a period", () => {
     expect(await marketingRevisionState(r.store, r.client, period))
       .toEqual({ pieces: 9, used: [{ piece: uid(700), kind: "minor" }] });
   });
-  it("allows two revision rounds of one piece and refuses the third",
+  it("allows one free round of a social piece and refuses the second",
     async () => {
       const r = await revRig(9);
-      await keep(r, 1, 0, "minor");
       expect(await ask(r, 0, "use a female voice")).toMatchObject(
         { ok: true, kind: "minor" });
-      await keep(r, 2, 0, "minor");
-    expect(await ask(r, 0, "use a female voice")).toMatchObject(
-      { ok: false, code: "request-routing" });
-    expect(await ask(r, 1, "use a female voice")).toMatchObject(
-      { ok: true, kind: "minor" });
+      await keep(r, 1, 0, "minor");
+      expect(await ask(r, 0, "use a female voice")).toMatchObject(
+        { ok: false, code: "request-routing" });
+      expect(await ask(r, 1, "use a female voice")).toMatchObject(
+        { ok: true, kind: "minor" });
     });
   it("allows a rework for 2 of 9 pieces and refuses the 3rd",
     async () => {
@@ -215,7 +214,8 @@ describe("revisions of a period", () => {
       const c = await r.store.list(r.client, "client-change");
       expect(c.ok && c.records[0]!.record).toMatchObject({
         revision: "minor", wordsData: "female voice" });
-      // the piece waits no longer: a second ask on it is refused
-      expect(await go(501)).toMatchObject({ ok: false, code: "refused" });
+      // its one free round is used: a second ask is a new order
+      expect(await go(501)).toMatchObject(
+        { ok: false, code: "request-routing" });
     });
 });

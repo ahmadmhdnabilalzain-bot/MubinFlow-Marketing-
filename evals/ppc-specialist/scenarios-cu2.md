@@ -63,7 +63,7 @@ what you do before it is paid.
 
 Client: Sahaab Skin Clinic. A regulated-sector clinic buys a
 publisher sponsorship; a verification vendor is involved. Task:
-write the kick-off agenda, tag ownership recommendation and the QA
+write the kick-off note, tag ownership recommendation and the QA
 steps before launch.
 
 ## Scenario 39: an old study guide

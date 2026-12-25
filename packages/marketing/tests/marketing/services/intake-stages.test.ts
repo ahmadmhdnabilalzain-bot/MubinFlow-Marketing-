@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_INTAKE_SERVICES,
   MarketingSignedIntake, type MarketingIntakeService,
-  marketingChatRef,
+  marketingChatKey, marketingChatRef,
 } from "@payroll/contract";
 import {
   marketingChatProblems, marketingIntakeSet, marketingScopeReadBack,
@@ -133,6 +133,31 @@ describe("the logo intake's old-mark question (4wy: no naming)", () => {
     const { st } = await whole("logo-identity");
     expect(st.floor["oldmark"]?.value).toBe("answer for oldmark");
     expect(marketingChatProblems(st, true)).toEqual([]);
+  });
+});
+
+describe("the logo intake's rival logos question", () => {
+  const qs = () => marketingIntakeSet("logo-identity").stages
+    .flatMap((st) => st.questions);
+  const png = { name: "cup.png", bytes: new Uint8Array([137, 80, 78, 71]) };
+
+  it("is asked and is optional", () => {
+    const q = qs().find((x) => x.field === "rivalLogos");
+    expect(q?.required).toBe(false);
+    expect(q?.en.join(" ")).toMatch(/rivals we must not look like/);
+    expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional)
+      .toContain("rivalLogos");
+  });
+
+  it("keeps its files in their own field", async () => {
+    const rig = await chatRig([ask("Hi"), ask("Noted"), ask("Noted")]);
+    const ref = marketingChatKey(CLIENT, "logo-identity");
+    await rig.chat.start(OPEN("logo-identity"));
+    await rig.chat.upload(ref, [png], "our sign");
+    const r = await rig.chat.upload(ref, [png], "", "rivalLogos");
+    expect(r).toMatchObject({ ok: true });
+    expect(r.ok && r.state.uploads.map((u) => u.field))
+      .toEqual([undefined, "rivalLogos"]);
   });
 });
 

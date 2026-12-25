@@ -972,5 +972,1091 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5ar",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "Guides made from the 21 films reach the film makers, the film making",
+   "gaps are closed, and each finished film is compared with the bar."
+  ],
+  "files": [
+   "docs/briefs/lead-notes.md"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5as",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "A cast held through every shot, directed acting, a person check of",
+   "each shot, and a film the owner takes for real beside his examples."
+  ],
+  "files": [
+   "tools/lib/social-genfilm-people.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5ax",
+  "grade": "partial",
+  "unit": "w-film-standard",
+  "plan": [
+   "The guide reaches every film agent's call, the shape set by platform;",
+   "Blender blocking, title kit and finishing steps, each with a check."
+  ],
+  "files": [
+   "tools/lib/social-genfilm.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5az",
+  "grade": "partial",
+  "unit": "w-pool-conflicts",
+  "plan": [
+   "One settled answer per question, filed by topic with its authority;",
+   "a check fails when a pack line says otherwise again."
+  ],
+  "files": [
+   "org/knowledge-map.json"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5ba",
+  "grade": "partial",
+  "unit": "w-settled-code",
+  "plan": [
+   "The order flow counts one round on a social piece, two on a website",
+   "or a logo; tests on each."
+  ],
+  "files": [
+   "org/services.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bb",
+  "grade": "partial",
+  "unit": "w-site-rules",
+  "plan": [
+   "No check fails for black; one of three depths on a brand site;",
+   "score reported, loading limits kept; tests on each."
+  ],
+  "files": [
+   "tools/lib/site-vitals.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bc",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "The list, its blocks and the check are in (org/owner-noes). The",
+   "noes listed there as gaps still want a block by their dates."
+  ],
+  "files": [
+   "org/owner-noes",
+   "tools/check-owner-noes.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bd",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "Code-drawn pictures and logo symbols refused on every road;",
+   "lettering passes only through the craft gate."
+  ],
+  "files": [
+   "tools/lib"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5be",
+  "grade": "partial",
+  "unit": "w-logo-symbol",
+  "plan": [
+   "The logo order generates its symbol, makes the clean master and",
+   "checks it; guides and refusals follow."
+  ],
+  "files": [
+   "packages/vectorise"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bf",
+  "grade": "partial",
+  "unit": "w-language-asked",
+  "plan": [
+   "No order starts without the client's language answer;",
+   "every gate reads that answer instead of a default."
+  ],
+  "files": [
+   "org/intake"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bg",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Every pool file and exam read whole by a second reader, a row each;",
+   "tools/line-audit.mjs fails while a file has no row."
+  ],
+  "files": [
+   "org/knowledge-pool.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bh",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Audit, conflicts, website studies, conflicts again, proof that the",
+   "agents use the pool, then mubinflow.ae."
+  ],
+  "files": [
+   "org/settled/README.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bi",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "The order's own amendment adds the third product to the signed brief;",
+   "a test fails when a page set of the site leaves it out."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bj",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "Record the go on the order through its own path, for pictures by",
+   "Nano Banana 3 only; a film or another model stays refused."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bk",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "Amend the order with his words; a test fails when a product of this",
+   "site is marked live or coming soon in its brief, copy or page."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bm",
+  "grade": "partial",
+  "unit": "w-models-5-6",
+  "plan": [
+   "Move the app default and the guide check to the pair; a call to any",
+   "other name is refused before it is paid, with a test."
+  ],
+  "files": [
+   "packages/host-prod/src/config.ts",
+   "tools/lib/action-gaps.mjs",
+   "tools/model-ids.test.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bo",
+  "grade": "partial",
+  "unit": "w-own-site-go",
+  "plan": [
+   "Sign version 11 with his words and open the new round; a test fails",
+   "when Projects or Insurance Brokers does not lead to the form."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bp",
+  "grade": "partial",
+  "unit": "w-own-site-go",
+  "plan": [
+   "File the pick with his words; a round of concepts cannot be",
+   "shown until a reader's check against the rules is on record."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bq",
+  "grade": "partial",
+  "unit": "w-concept-gates",
+  "plan": [
+   "An agent writes each prompt from the guide, a review adjusts it;",
+   "a picture call without that record is refused by a test."
+  ],
+  "files": [
+   "tools/lib/card-preview.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5br",
+  "grade": "partial",
+  "unit": "w-meaning-check",
+  "plan": [
+   "An agent reads the whole section and judges by meaning;",
+   "a test fails when a word alone drops a draft."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bs",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "An agent picks each screen by what it tells a stranger; the",
+   "opening's panels are pressed and entered; tests on each."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bt",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "File the choice on the order; the build refuses another depth",
+   "for it; the owner tries the opening on laptop and phone."
+  ],
+  "files": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bu",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The depth is chosen with the pick; a test fails on a step after",
+   "the pick that asks the client; blind runs prove the plan alone."
+  ],
+  "files": [
+   "tools/lib/card-path.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bv",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "The interview asks by kind of business, files what comes and",
+   "captures public pages; concepts wait for it; tests on each."
+  ],
+  "files": [
+   "org/intake/website.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bw",
+  "grade": "partial",
+  "unit": "w-agent-tools",
+  "plan": [
+   "A needs list worked backwards and a stranger's check; a table of",
+   "steps and tools that fails on a step with no reachable tool."
+  ],
+  "files": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bx",
+  "grade": "partial",
+  "unit": "w-practice-clients",
+  "plan": [
+   "Practice clients, blind judges, a release gate on the last round,",
+   "and a second reader on each reply; the stranger before payment."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5by",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "Take the stages, fixed order and set wordings out of the interview",
+   "in every service; the agent ends it, a second check agrees."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bz",
+  "grade": "partial",
+  "unit": "w-live-chat",
+  "plan": [
+   "Words kept at once, the turn runs behind, live signs, a word within",
+   "3 minutes, one history; a check that no code resets a chat."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ca",
+  "grade": "partial",
+  "unit": "w-review-today",
+  "plan": [
+   "Every price 0 in the one price file; a live order stops before",
+   "payment, a practice order runs through; no figure is shown."
+  ],
+  "files": [
+   "org/prices.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cb",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "Every panel of an entered opening leads to a full product page;",
+   "a build whose opening ends elsewhere is refused by a test."
+  ],
+  "files": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cc",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "The folio is modelled in Blender and put beside the picked picture;",
+   "a test refuses an opening shown without that comparison on file."
+  ],
+  "files": [
+   "tools/lib/build-match.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cd",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The concept and the build input carry the four moments of the",
+   "opening; a test refuses a concept or a build that lacks one."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ce",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The app's home is remade, examples of several trades filed; a test",
+   "refuses a screen set of our own whose examples are one trade."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cf",
+  "grade": "partial",
+  "unit": "app-new-look",
+  "plan": [
+   "The first page and its look sheet are filed; the whole app",
+   "is then its own job, started when the owner says so."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cg",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The first page is checked against each point marked first;",
+   "a check fails when a point is missing without its reason."
+  ],
+  "files": [
+   "docs/standards/app-look.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ch",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The first page is checked against each point marked first;",
+   "a check fails when a point is missing without its reason."
+  ],
+  "files": [
+   "docs/standards/app-look-2.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ci",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "The site's panels and product pages take their screens from one list",
+   "of files; a test refuses an Arabic screen of our apps in it."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cj",
+  "grade": "partial",
+  "unit": "w-own-site-go",
+  "plan": [
+   "The order holds his words as an amendment; the Insurance Brokers page",
+   "states both languages; the page review reads it against them."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cn",
+  "grade": "partial",
+  "unit": "w-clean-pool-cases",
+  "plan": [
+   "A report with pictures for each website case, the top rules and the",
+   "blacklist; then the website seats read only these."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-cases.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cr",
+  "grade": "partial",
+  "unit": "w-clean-pool-making",
+  "plan": [
+   "The technical standard, measured and checked by code, and the hosting",
+   "guide for every company a client may use, in the clean pool."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-making.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5db",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Kept by the lead at each start of a session."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dc",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Kept by the lead in each answer to the owner."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dd",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Nothing is left to build; the map row is closed."
+  ],
+  "files": [
+   "LEDGER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5de",
+  "grade": "partial",
+  "unit": "w-org-23",
+  "plan": [
+   "The 23 agents everywhere, and the test over every file."
+  ],
+  "files": [
+   "tools/org-23.test.mjs",
+   "tools/find-gone.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5di",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "Only the five services left in the code, and the test for it."
+  ],
+  "files": [
+   "org/services.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dj",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The two packages at 12 and 24, everywhere they are read."
+  ],
+  "files": [
+   "org/packages.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dk",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The name, the platforms, a writer for each; no Pinterest."
+  ],
+  "files": [
+   "org/service-chats.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dx",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Every cost job stopped; costing waits for the owner's word."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dw",
+  "grade": "partial",
+  "unit": "w-payment-door",
+  "plan": [
+   "The unpaid study road is deleted.",
+   "One test: every door, five services, unpaid, zero calls."
+  ],
+  "files": [
+   "tools/pay-first.test.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dv",
+  "grade": "partial",
+  "unit": "w-client-references",
+  "plan": [
+   "Asked in all five, read, and handed to the makers.",
+   "Every line a must: early answers count, partial ones go deeper."
+  ],
+  "files": [
+   "docs/briefs/w-client-references.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5du",
+  "grade": "partial",
+  "unit": "w-role-duties",
+  "plan": [
+   "Each line compared; a decision per line, nothing built."
+  ],
+  "files": [
+   "docs/briefs/w-role-duties.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dt",
+  "grade": "partial",
+  "unit": "w-old-pool-cut",
+  "plan": [
+   "Every road from an agent to the old pool goes, with a test."
+  ],
+  "files": [
+   "docs/briefs/w-old-pool-cut.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5ds",
+  "grade": "partial",
+  "unit": "w-old-ways",
+  "plan": [
+   "Every point of the owner confirmed by the lead, with its proof."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dr",
+  "grade": "partial",
+  "unit": "w-old-ways",
+  "plan": [
+   "One row an order: the old thing, its search, its test."
+  ],
+  "files": [
+   "docs/briefs/w-old-ways.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dq",
+  "grade": "partial",
+  "unit": "w-intake-study",
+  "plan": [
+   "One full checklist a service, proved from the later steps.",
+   "The first chat studies with its own browser, then asks the rest.",
+   "Payment only when every line is closed."
+  ],
+  "files": [
+   "docs/briefs/w-intake-study.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dp",
+  "grade": "partial",
+  "unit": "w-full-talks",
+  "plan": [
+   "Full words, the manager shown everything, no refusal of a ruling.",
+   "No payment while a must from the client is missing."
+  ],
+  "files": [
+   "docs/briefs/w-full-talks.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5do",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "The test that holds the kept things, then the deletions beside.",
+   "Joined after the three tasks are on main."
+  ],
+  "files": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dn",
+  "grade": "partial",
+  "unit": "w-directed-tests",
+  "plan": [
+   "The clean-up takes the old runs out as references.",
+   "Then one test at a time, run twice, by the owner's direction."
+  ],
+  "files": [
+   "LEDGER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dm",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "A test that holds the kept screenshots and the study by name.",
+   "Then the old reports, studies and unused tools are deleted."
+  ],
+  "files": [
+   "org/sector-bar.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dl",
+  "grade": "partial",
+  "unit": "w-task-owners",
+  "plan": [
+   "Every task with one agent, and the test over the whole list."
+  ],
+  "files": [
+   "org/lifecycle/production.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dh",
+  "grade": "partial",
+  "unit": "w-org-23",
+  "plan": [
+   "The two agents on Opus, and a test that holds the eight by name."
+  ],
+  "files": [
+   "org/runtime.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dg",
+  "grade": "partial",
+  "unit": "w-open-talks",
+  "plan": [
+   "Open talk in the app and the tools; the one-way call refused."
+  ],
+  "files": [
+   "org/agent-talks.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5df",
+  "grade": "partial",
+  "unit": "w-closed-loop",
+  "plan": [
+   "One talk record, its gate and the list of channels."
+  ],
+  "files": [
+   "org/agent-talks.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5da",
+  "grade": "partial",
+  "unit": "w-page-plan",
+  "plan": [
+   "The page plan step holds each prompt for his yes and refuses a",
+   "picture without it or with a changed prompt."
+  ],
+  "files": [
+   "tools/visual-flow.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5cz",
+  "grade": "partial",
+  "unit": "w-page-plan",
+  "plan": [
+   "The five questions tried on the Insurance Brokers page."
+  ],
+  "files": [
+   "org/ledger-scope.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5cy",
+  "grade": "partial",
+  "unit": "w-ban-attack",
+  "plan": [
+   "Part one: the split, file by file. Part two: each blacklist line",
+   "broken on purpose at each road, with the refusal filed."
+  ],
+  "files": [
+   "docs/briefs/w-ban-attack.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cx",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "List what was replaced and still stands, delete it area by area, and",
+   "a check that refuses a replacement whose old part is still there."
+  ],
+  "files": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cw",
+  "grade": "partial",
+  "unit": "w-open-talk",
+  "plan": [
+   "Every service: no stages in code, the agent briefed that nothing is",
+   "asked after payment, and a payment page shut until it is sure."
+  ],
+  "files": [
+   "docs/briefs/w-open-talk.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cv",
+  "grade": "partial",
+  "unit": "w-site-one-picture-maker",
+  "plan": [
+   "A website order's picture goes to Nano Banana 3 only; any other",
+   "maker is refused; parts come as layers; a drawn picture stops."
+  ],
+  "files": [
+   "docs/briefs/w-site-one-picture-maker.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cu",
+  "grade": "partial",
+  "unit": "w-site-font-choice",
+  "plan": [
+   "The agent's picked pair is a filed choice; the build ships it",
+   "and the check refuses any face that was not picked."
+  ],
+  "files": [
+   "docs/briefs/w-site-font-choice.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ct",
+  "grade": "partial",
+  "unit": "w-clean-pool-shape",
+  "plan": [
+   "One folder a subject, small files, one map, nothing twice,",
+   "and a check that refuses anything else."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-shape.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cs",
+  "grade": "partial",
+  "unit": "w-clean-pool-entry",
+  "plan": [
+   "A check that refuses a clean pool file without its record: tried, used,",
+   "read by a second reader, unchanged since."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-entry.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cq",
+  "grade": "partial",
+  "unit": "w-clean-pool-making",
+  "plan": [
+   "Security and copywriting guides, and the pool raised by one session,",
+   "served by the door to the seats that build and that write."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-making.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cp",
+  "grade": "partial",
+  "unit": "w-clean-pool-making",
+  "plan": [
+   "Full guides for live 3D, Blender and Nano Banana 3 in the clean pool,",
+   "served by the door to the seats that make 3D, films and pictures."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-making.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5co",
+  "grade": "partial",
+  "unit": "w-clean-pool-cheap",
+  "plan": [
+   "The whole list of cheap looks, stopped by code or by a reviewer who",
+   "sees the picture; and the door that makes website seats read the pool."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-cheap.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cm",
+  "grade": "partial",
+  "unit": "w-picture-direction",
+  "plan": [
+   "The gateway refuses every paid picture and film while the audit is",
+   "open, and after it any piece without its filed reason; planted cases."
+  ],
+  "files": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cl",
+  "grade": "partial",
+  "unit": "app-new-look",
+  "plan": [
+   "The audit's proof sample passes, its fixes are on main, then the",
+   "app's look, then the website with the new screens."
+  ],
+  "files": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ck",
+  "grade": "partial",
+  "unit": "w-picture-direction",
+  "plan": [
+   "A picture call without a filed direction and its studies is refused;",
+   "the takes are judged beside the studies; planted cases for both."
+  ],
+  "files": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

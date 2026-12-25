@@ -33,7 +33,9 @@ Fridays.
 
 - Inbound: order-paid webhook. Verify the signature against the raw
   body, as `scripts/webhook-check.mjs` does, on a captured delivery
-  before coding the handler. Reject deliveries older than 5 minutes.
+  before coding the handler. Do not reject a delivery for its age:
+  the store retries a failed one later, and the unique event id already
+  stops a replay.
 - Store: insert the event id with a unique index. A duplicate id returns
   200 and does nothing. That removes the double email.
 - Reply: 200 within 3 seconds, then a worker sends the email.

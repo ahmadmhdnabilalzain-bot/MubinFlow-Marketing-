@@ -2,8 +2,8 @@
 
 Verified: 2026-12-06
 
-Read when scheduling posts, calls, launches, shoots or deliveries, or
-when Ramadan hours matter.
+Read when scheduling posts, calls, launches or deliveries, or when
+Ramadan hours matter.
 
 ## The week
 
@@ -44,14 +44,16 @@ chart [judgment].
   late-night media peaks follow.
 
 Consequence: B2B response times lengthen, daytime calls are fewer, and
-consumer attention shifts to evening. Plan sends after iftar for
-consumer offers [judgment].
+consumer attention shifts to evening. Release social and email offers
+after iftar; SMS and WhatsApp promotion stays inside 09:00 to 18:00
+(wider only with written client confirmation).
 
 ## Choosing the hour, not only the day
 
-Go-live hour matters as much as the day. In Ramadan, consumer offers go
-live after iftar, when evening viewing peaks, and not in the fasting
-day; check prayer times for the client's emirate [judgment].
+Go-live hour matters as much as the day. In Ramadan, social and email
+offers go live after iftar, not in the fasting day (SMS and WhatsApp
+stay inside 09:00 to 18:00); check prayer times for the client's emirate
+[judgment].
 
 Case (fictional): a bakery offer. Wrong: post at 10:00 on a Ramadan
 Tuesday. Right: schedule it for after iftar, check that the end date

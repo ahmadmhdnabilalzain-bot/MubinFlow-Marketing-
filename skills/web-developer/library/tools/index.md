@@ -73,7 +73,7 @@ meets each need with a written spec or a client-supplied export.
 - **Design and prototyping**: Figma, FigJam, token tools. The agent
   reviews exported screens and writes the spec; no prototype or
   comment tool. See [tools](../../tools.md).
-- **Media**: image search, generation, editing, vectors, video,
+- **Media**: generation, editing, video,
   transcoding: `media_make`, `media_render`. Record rights and source;
   never present a generated asset as photography.
 - **Development**: repository, build, install, type check, lint:

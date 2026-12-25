@@ -26,6 +26,9 @@ export function runtimeProblems(runtime) {
     if (!/^claude-/.test(model)) {
       out.push(`${seat} is ${model}: every seat is Claude (4na, 4nb)`);
     }
+    if (/claude-(sonnet|opus)-5-5/.test(model)) {
+      out.push(`${seat} is ${model}: 5.5 takes no new run (4yr)`);
+    }
     if (HAIKU.test(model) && !mech.includes(seat)) {
       out.push(`${seat} is ${model}: Haiku sits only on a mechanical `
         + 'seat named in mechanicalSeats (4nc)');

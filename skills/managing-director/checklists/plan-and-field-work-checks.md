@@ -2,7 +2,9 @@
 
 Run before signing a package or a quotation for a client who is not a
 marketer, or whose plan holds a shoot or another real-world service
-(LEDGER 4fy, 4fz, 4gc). Each item passes or fails on evidence. A fail
+(LEDGER 4fy, 4fz, 4gc). Shoot and field-work lines are advice only:
+not a service we sell until talent signs up. Each item passes or fails on
+evidence. A fail
 is a row under Open items with owner and date; the work is returned.
 
 ## Fit to the business
@@ -22,7 +24,7 @@ is a row under Open items with owner and date; the work is returned.
       material, or a shoot.
 - [ ] A shoot is booked before the first piece that needs it, with a
       date; the preview dates still hold.
-- [ ] The two rounds are stated as never including a reshoot.
+- [ ] The free rounds are stated as never including a reshoot.
 
 ## Field-work lines (the rules set)
 - [ ] A shoot is the shooter's price + 20%, never cost times a number; before
@@ -35,9 +37,9 @@ is a row under Open items with owner and date; the work is returned.
       permits, travel, extra hours, a second location, items beyond the
       set, licences, printing) are each their own line at the higher
       end of three named, dated UAE sources: no cost times a number, no margin.
-- [ ] Influencer fees are at cost; ad spend is the client's own, on
-      no line or total; outside talent is their
-      price x 1.2, flat (LEDGER 4hp).
+- [ ] Ad spend is the client's own, on no line or total; outside
+      talent, creators and influencers included, is their price x 1.2,
+      flat (LEDGER 4hp).
 - [ ] A price that could not be read leaves the quotation waiting and
       names what is missing; nothing is guessed.
 - [ ] A reshoot is a new order, paid first.

@@ -4,6 +4,9 @@ Read on 2026-12-11 from a shallow clone of the default branch and the
 GitHub repository record. Nothing was run, installed or generated; no
 account was opened.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## Facts
 
 - What it is: a workflow guide for making a still with GPT Image 2,

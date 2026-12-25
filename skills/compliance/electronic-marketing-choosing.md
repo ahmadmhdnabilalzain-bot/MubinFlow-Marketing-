@@ -2,6 +2,8 @@ Verified: 2026-12-14
 
 # Electronic marketing: choosing the channel and the send
 
+Advice only: not a service we sell.
+
 Read with [electronic-marketing.md](electronic-marketing.md), which holds
 the rules, sources and worked example. This file picks, by the brief,
 what to send, where and when. Each pick rests on a rule there; the
@@ -36,7 +38,7 @@ widest; the lost evening slot costs less than a blocked sender ID.
 
 WhatsApp price and category changes (service messages charged after
 1,000 a month from 1 October 2026, a new category, new rates from
-1 January 2027) are priced in the crm-email-specialist cost model, not
+1 January 2027) are priced in the crm-email pack's cost model, not
 here; check it before quoting any send cost.
 
 ## Traps

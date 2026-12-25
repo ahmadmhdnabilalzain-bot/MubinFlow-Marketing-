@@ -116,8 +116,8 @@ Clarity has three ways to mask, and they stack [S15707]:
   form): 20 sessions of one segment, then switch recording off. Does
   not fit: leaving it on to "see what turns up".
 - A client who wants "to watch everything": decline recording of
-  logged-in areas, offer an event funnel and a moderated test with a
-  consenting participant instead.
+  logged-in areas, offer an event funnel and blind `task-visitor`
+  runs instead.
 
 ## More traps
 

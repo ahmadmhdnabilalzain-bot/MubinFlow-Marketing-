@@ -1,5 +1,9 @@
 # Revideo and Motion Canvas: generator-style canvas scenes
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when a piece is written as a sequence of awaited animations on a
 2D scene graph (Revideo 0.11.0, Motion Canvas 3.17.2, both MIT), or
 when a quick draft is wanted. For Arabic lettering or alpha-heavy
@@ -280,7 +284,7 @@ uncut), and two renders compared by checksum.
   Revideo (a Motion Canvas fork) fits a render pipeline with variables
   and server-side export; Motion Canvas fits an editor-assisted draft
   where the author watches the scene while writing it. If the piece
-  carries Arabic lettering or alpha, use HyperFrames or Remotion
+  carries Arabic lettering or alpha, use HyperFrames
   instead, or apply the padding rule above.
 - Canvas framework or HTML page: the framework when the story reads
   naturally as "this, then that" in awaited steps (a diagram that

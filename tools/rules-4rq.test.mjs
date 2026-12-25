@@ -96,7 +96,8 @@ test('4rq: through the flow, on a scratch order: second set, a refused '
   const file = path.join(dir, 'o', 'order.json');
   fs.mkdirSync(path.dirname(file));
   const r0 = flow('init', file, '--job', 'agency-only', '--stand-in-brief',
-    put('# a written brief'), '--sector', 'consultancy');
+    put('# a written brief'), '--sector', 'consultancy',
+    '--languages', 'en,ar');
   assert.equal(r0.status, 0, r0.stdout + r0.stderr);
   const amend = (said, c) => flow('amend', file, '--said', said, '--by',
     'Client', '--changes', put({ changes: [c] }));

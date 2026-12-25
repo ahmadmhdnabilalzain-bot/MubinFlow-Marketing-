@@ -5,8 +5,8 @@
 // the endpoint's schema and prices it, sending nothing; `runFalOp` sends
 // it through the queue and returns every file made. The caller supplies
 // the seconds of any input film, which fal bills (fal-cost.ts).
-import { premake, type Plan } from "../../../tools/lib/pre-make.mjs";
-import { refuseYoung } from "./adults";
+import { paidRefusal } from "../../../tools/lib/guide-gate.mjs";
+import { refuseEmirati, refuseYoung } from "./adults";
 import { noPlan, refuse } from "./answer";
 import { falSpec } from "./adapter-fal";
 import {
@@ -57,10 +57,15 @@ export function planFalOp(model: string, fn: string,
   const young = refuseYoung(promptsOf(input),
     uploads.length > 0 || (Array.isArray(given) && given.length > 0));
   if (young) return young;
+  const emirati = refuseEmirati(promptsOf(input));
+  if (emirati) return emirati;
   const put = applyUploads(endpoint, input, uploads);
   if ("ok" in put) return put as Failure;
   const v = validateFal(endpoint, put);
   if (!v.ok) return refuse(v.message);
+  const { resolution } = v.body as { resolution?: unknown };
+  if (/^(4k|8k)$/i.test(String(resolution ?? ""))) return refuse(
+    `4K is not made until the owner says so (4vz): ${id} ${fn}`);
   const cost = falCost(endpoint, v.body, facts);
   return typeof cost === "number" ? { endpoint, model: id, fn,
     body: v.body, cost, uploads: uploadRecords(uploads) } : refuse(cost);
@@ -77,12 +82,6 @@ export function planFalEndpoint<E extends keyof FalInputs & string>(
   return planFalOp(ep.model, ep.fn, input as Record<string, unknown>, o);
 }
 
-/** The pre-make gate's refusals as words, or null (4tp). */
-function premakeRefusals(plan: Plan, config: unknown): string | null {
-  const r = premake(plan, config === undefined ? {} : { config });
-  return r.length ? r.map((x) => x.why).join("; ") : null;
-}
-
 const noun = (model: string) => genModelOf("picture", model) ? "picture"
   : "film";
 
@@ -95,16 +94,12 @@ Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
 | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
-  // the pre-make gate (LEDGER 4tp, 4tr): before any call, nothing spent
-  const refused = premakeRefusals({ kind: noun(op.model) === "picture"
-    ? "pictures" : "video", madeBy: "gateway", inputs: [],
-  prompt: String((op.body as { prompt?: string }).prompt ?? ""),
-  checklist: (c as { checklist?: string[] }).checklist },
-  (c as { premake?: unknown }).premake);
-  if (refused) return { ok: false, code: "render-refused",
-    message: refused };
-  const got = await runQueued(c, falSpec(op.endpoint, op.body,
-    noun(op.model)), "fal");
+  const unrecorded = paidRefusal(op.model);
+  if (unrecorded) return { ok: false, code: "render-refused",
+    message: unrecorded };
+  const got = await runQueued({ ...c, inputs: [...c.inputs ?? [],
+    ...op.uploads.map((u) => ({ source: u.label }))] },
+  falSpec(op.endpoint, op.body, noun(op.model)), "fal");
   if (!got.ok) return got;
   return { ok: true, files: [got.got.bytes, ...(got.got.more ?? [])],
     id: got.got.id, cost: op.cost, uploads: op.uploads,

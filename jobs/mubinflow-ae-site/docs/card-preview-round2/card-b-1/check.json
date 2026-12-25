@@ -1,0 +1,33 @@
+{
+  "card": "card-b-1",
+  "headline": "Complete business systems built for the work you do.",
+  "outcome": "held",
+  "reasons": [
+    "Projects panel, site plan: 'SITE PLNE' is garbled or misspelt, beside 'SITE LINE'.",
+    "Projects panel, site plan: 'CRXI' is not a word.",
+    "Projects panel, site plan: the label at the bottom right reads like 'SURVEY CAV / ENTREE', which is garbled.",
+    "Projects panel, site plan: several other small labels and dimension figures are half-formed and can't be read reliably.",
+    "Insurance Brokers screen (app screenshot, left out of lines): 'Mismatchs wathing for sign-off' appears misspelt.",
+    "Insurance Brokers screen (app screenshot, left out of lines): the top-right control reads like 'Hide aonmmadi', which is garbled."
+  ],
+  "rounds": 2,
+  "costUsd": 0.8145,
+  "seconds": 89,
+  "linesRead": [
+    "MubinFlow",
+    "Complete business systems built for the work you do.",
+    "One family for insurance brokerages, marketing teams, and developers with their consultants.",
+    "Each system covers the work of its sector, in English and Arabic.",
+    "Start Marketing",
+    "Book a demo",
+    "MubinFlow - Insurance Brokers",
+    "MubinFlow - Marketing",
+    "MubinFlow - Projects",
+    "SITE LINE",
+    "SITE PLNE",
+    "BUILDING",
+    "CRXI",
+    "SURVEY CAV",
+    "ENTREE"
+  ]
+}

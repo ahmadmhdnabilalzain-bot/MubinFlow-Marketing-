@@ -1,5 +1,8 @@
 # Playbook: a live selling show, sold on the client's own checkout
 
+Advice only: not a service we sell. The client hosts and runs the
+show; we send no crew or creator (4so) and answer no WhatsApp orders.
+
 ## Trigger
 
 A client wants to sell on camera: a launch, a stock clearance, an
@@ -33,8 +36,8 @@ or counsel before acting.
 The offer and stock count (client contact), the price list in AED
 with VAT as the client shows it, the checkout link or WhatsApp number
 chosen at intake, the host, the approved claims list, the
-[live settings](live-and-event-coverage.md), a moderator from the
-community-manager pack.
+[live settings](live-and-event-coverage.md), the client's own
+moderator, working to the community pack's rules.
 
 ## Steps
 
@@ -56,7 +59,7 @@ community-manager pack.
    host has read it aloud once.
 5. Brief the host and the moderator. The moderator answers price and
    stock questions from the sheet, hides abuse by the
-   community-manager moderation ladder
+   community pack's moderation ladder
    and passes anything not on the sheet to the client at once.
 6. Announce twice: seven days and the day before, with the time in
    Gulf time and the products shown. Done when both posts are
@@ -64,9 +67,9 @@ community-manager pack.
 7. Run the show. Stop selling a product the moment its stock number
    reaches zero and say so on screen. Never state a price, stock or
    delivery promise that is not on the sheet.
-8. Within an hour: post the replay or clip, reply to every question,
-   send every WhatsApp order to the client with the order text, and
-   log orders by source code.
+8. Within an hour the client posts the replay or clip, replies to
+   every question and takes the WhatsApp orders; log orders by source
+   code.
 9. Report within two working days: viewers at peak, orders by code,
    revenue, items sold out, questions we could not answer, and what
    changes for the next show.

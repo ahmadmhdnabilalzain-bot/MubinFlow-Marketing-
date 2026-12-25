@@ -79,7 +79,7 @@ are public Instagram plays and likes, not reach, saves or shares.
 ## What the app must be able to make
 
 - Seasonal still: cup inside an ornament, glow, bokeh, real cup composited.
-  Agent and tool: graphic-designer with the real cup packshot, compositor.
+  Agent and tool: graphic-designer with the real cup packshot, compositing.
   Verdict: Can today.
 - Offer post (55 per cent off, free drink) with price, terms and app call to
   action. Agent and tool: graphic-designer, copywriter, arabic-editor for the
@@ -87,20 +87,22 @@ are public Instagram plays and likes, not reach, saves or shares.
 - Pure-graphic meme (error message beside a latte). Agent and tool:
   graphic-designer, copywriter. Verdict: Can today.
 - Logo end-card and kinetic lyric text in a real font. Agent and tool:
-  motion-design, compositor. Verdict: Can today.
+  motion-design, compositing. Verdict: Can today.
 - Bilingual caption pair and Costa Club app call to action. Agent and tool:
   copywriter, arabic-editor. Verdict: Can today.
 - Hero drink macro with cream pour, 5 to 8 seconds. Agent and tool:
-  generation-specialist on Seedance 2.5 image-to-video from the real drink
-  still; colourist. Verdict: Close (food physics and cream detail need a
+  generation-specialist on Muse Video 2 or Happy Wan from the real drink
+  still; colour-grading. Verdict: Close (food physics and cream detail need a
   review pass).
 - Black-and-white to colour reveal on a product. Agent and tool: film-editor,
-  colourist on generated or supplied footage. Verdict: Close (the grade is a
+  colour-grading on generated or supplied footage. Verdict: Close (the grade is
+  a
   finishing step; the shot comes from generation).
-- Instagram interface composited into a scene. Agent and tool: compositor,
+- Instagram interface composited into a scene. Agent and tool: compositing,
   Blender compositor. Verdict: Close (needs a clean plate or a generated one).
-- Music bed in place of the trending pop song. Agent and tool: sound-designer
-  on ElevenLabs music. Verdict: Close (trend sounds are not ours to clear; a
+- Music bed in place of the trending pop song. Agent and tool: sound-design
+  on ElevenLabs music, in a client piece only once the plan covering agency
+  use is in place. Verdict: Close (trend sounds are not ours to clear; an
   original bed lacks the trend pull).
 - Staff-led films: dance, taste test with spoken banter, POV store walk. Agent
   and tool: generation-specialist with invented barista characters, ElevenLabs
@@ -121,11 +123,12 @@ are judged as made with AI characters.
 - Hands: cups, whipped cream, protein cans, phone, bag. The most
   exposed point; keep drinks in wide or composited shots.
 - Body and motion: hand dance to a trend song, running, pilates, a
-  walk through a store. Seedance 2.5 handles fluid motion; exact
-  beat-sync to a licensed song is a finishing job.
+  walk through a store. Muse Video 2 or Happy Wan makes the motion;
+  review each take. Exact beat-sync to a licensed song is a finishing job.
 - Lip-sync: the taste test and the fitness host speak on camera. The
   speech-to-camera playbook calls this the job that fails most often.
-  English first; Arabic speech is unreliable.
+  The order sets the language; Arabic speech is formal unless the client
+  asks, and passes the Arabic gate.
 - Continuity: uniform logo, cup branding and the store set across a
   20 to 30 second single take (past about 15 seconds identity drifts;
   build from short shots).

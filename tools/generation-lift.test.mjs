@@ -50,7 +50,7 @@ test('planted: another order, piece or step stays held', () => {
 
 test('planted: wrong words, seat or hand stay held', () => {
   for (const bad of [{ words: 'Do anything' }, { ledger: '4zy' },
-    { agent: 'media-generation' }, { lifted_by: 'lead' }, { date: '' }]) {
+    { agent: 'generation-specialist' }, { lifted_by: 'lead' }, { date: '' }]) {
     assert.equal(rig(bad).ask(), null, JSON.stringify(bad));
   }
 });
@@ -64,7 +64,7 @@ test('an unreadable record counts as used', () => {
 });
 
 test('the second shot of a film is its own step', () => {
-  const r = rig({ step: 'film-2', agent: 'media-generation' });
+  const r = rig({ step: 'film-2', agent: 'generation-specialist' });
   const got = inPiece({ order: 'demo-social-1', piece: 'p1',
     runsDir: path.join(r.dir, 'lifts') }, () => [1, 2, 3].map(() =>
     claimGeneration(r.cfg, { kind: 'film' }, r.dir)));
@@ -129,10 +129,14 @@ test('an order whose own folder is the job\'s claims once, not twice',
       runsDir }, () => claimGeneration(r.cfg, { kind: 'picture' }, r.dir)));
   });
 
-test('the real lift by step is our own site\'s, on "allow all"', () => {
+test('the real lift by step is our own site\'s, on his words', () => {
   const real = JSON.parse(fs.readFileSync(new URL('../org/gen-loop.json',
     import.meta.url), 'utf8'));
   assert.deepEqual(real.reviewHold.lifts.filter((e) => e.artifacts)
     .map((e) => [e.order, e.ledger, e.words]),
-  [['mubinflow-ae-site', '4yq', 'allow all']]);
+  [['mubinflow-ae-site', '4yq', 'allow all'],
+    ['mubinflow-ae-site', '5bl', 'Allow all site reviews']]);
+  assert.ok(real.reviewHold.held, 'every other order stays held');
+  assert.ok(real.reviewHold.lifts.filter((e) => e.ledger === '5bl')
+    .every((e) => e.order === 'mubinflow-ae-site'));
 });

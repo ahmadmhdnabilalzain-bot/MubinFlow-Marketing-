@@ -17,17 +17,22 @@ tracking](cookies-and-tracking.md); for photos and releases see
   per class [S200].
 - Children under 15 may not create, use or operate personal accounts
   on social media platforms [S200]. The portal lists Cabinet
-  Resolution No. 106 of 2026 on children's access to social media;
-  it is in Arabic only and was not opened [S200][unverified].
+  Resolution No. 106 of 2026 on children's access to social media.
+  Its official English text was read 2026-12-24: ages 15 to under 16
+  get special restrictions, parental consent is no exception, and it
+  runs 12 months from entry into force (day after Gazette publication;
+  date not read) [S200].
+- No behavioural or profile-based advertising to anyone under 18:
+  contextual ads only [judgment].
 - Collecting or using the personal data of a child under 13 is
   prohibited unless strict conditions are met [S200]. The conditions
   were not read: treat under-13 data as not collectable.
 - The personal data law (Decree-Law 45 of 2021) and the DIFC law
   were read earlier and hold no child-specific article or age
   threshold [S21][S23]. The child-safety law is the age source.
-- Start and grace dates for platforms: reported, not read in the
-  Gazette; see [minors and the age rules](minors-capacity-and-age-rules.md)
-  section 4 for the reported dates and the new legal age of 18.
+- Dates and the new legal age of 18: see
+  [minors and the age rules](minors-capacity-and-age-rules.md)
+  section 4.
 
 ## The under-13 conditions, read 2026-12-14
 
@@ -42,11 +47,9 @@ tracking](cookies-and-tracking.md); for photos and releases see
   condition rules out a lead list, an audience upload or a
   retargeting pool of under-13s. The earlier advice stands: collect
   nothing from under-13s for marketing.
-- The law is in force from 1 January 2026, with a year's grace for
-  platforms to 1 January 2027 on a law-firm reading [S14210]
-  [unverified]. Re-read the dated text before a launch.
-- Cabinet Resolution 106 of 2026 on children's access to social media
-  is listed on the portal; its text was not opened [S14209].
+- Federal Decree-Law 26 of 2025 is in force from 1 January 2026, with
+  one year to comply, so by 1 January 2027 [S14210]. Re-read the dated
+  text before a launch.
 
 ## Rules to apply
 

@@ -32,6 +32,8 @@ Usage: 6587 in, 1137 out, 929 thought tokens
   host (suit), two violinists (black attire), and gala guests; AI would need
   consistent facial likeness, natural handshakes, pen-grip continuity, and
   cloth-drape physics.
+  (their answer; we never generate Emirati dress)
+  (their answer; we never recreate a real person)
 - product_or_property_shots: 00:04-00:05, 00:24-00:26, 00:31: illuminated
   white architectural scale model of skyscraper cluster; 00:26-00:32: silver
   Mercedes-Benz SLR McLaren with butterfly doors open.

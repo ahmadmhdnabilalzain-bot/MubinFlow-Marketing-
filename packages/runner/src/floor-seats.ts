@@ -9,11 +9,12 @@ import { gatedCommand, withUsage } from "../../../tools/lib/usage.mjs";
 import { claudeUnits } from "../../../tools/lib/prompt-cache.mjs";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import {
-  MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
+  MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_CHECKER_MODEL,
+  MARKETING_FLOOR_WRITER, MARKETING_FLOOR_WRITER_MODEL,
   marketingFloorSeatsRefusal, marketingTestClock,
 } from "@payroll/marketing/marketing";
 import { marketingClaudeCouncilMember } from "./council-member";
-import { knowledgeSystem } from "./door-session";
+import { knowledgeMessage, knowledgeSystem } from "./door-session";
 
 // what these calls make or judge, for the guides (4zn)
 // by the phase, not the seat: every member both writes and reviews
@@ -50,11 +51,11 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
         stepKind: a.phase === "review" ? "review" : "make",
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
           ?? c.estimateUsd }, async (k) => {
-        // the door's knowledge and rules go into the seat's system
+        // the door's knowledge, rules and sector bar go into the seat's
+        // system: a council question holds 2,000 characters
         const answer = await inner.ask({ ...a,
           system: [knowledgeSystem(a.system, k),
-            (k as { guides?: string }).guides].filter(Boolean)
-            .join("\n\n") });
+            knowledgeMessage("", k)].filter(Boolean).join("\n\n") });
         return { costUsd: answer.costUsd, requestId: randomUUID(), answer,
           units: (answer as { units?: object }).units ?? claudeUnits({}) };
       }));
@@ -67,21 +68,22 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
  * a cheap model). */
 export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
   { writer: MarketingCouncilMember; checker: MarketingCouncilMember } {
-  const seat = (id: string, agent: "creative-director" | "web-developer",
-    model: string, usd: number) => marketingClaudeCouncilMember({ id,
-    agent, model, root: c.root, client: "mubinflow-floor",
+  const seat = (agent: typeof MARKETING_FLOOR_WRITER
+    | typeof MARKETING_FLOOR_CHECKER, model: string, usd: number) =>
+    marketingClaudeCouncilMember({ id: agent, agent, model, root: c.root,
+    client: "mubinflow-floor",
     clock: marketingTestClock().port, ids: () => randomUUID(),
     maxTurns: 60, maxCostUsd: usd, maxSeconds: 900 });
-  const writer = seat("claude-creative-director", "creative-director",
+  const writer = seat(MARKETING_FLOOR_WRITER,
     MARKETING_FLOOR_WRITER_MODEL, c.writerCallUsd);
-  const checker = seat("claude-web-developer", "web-developer",
+  const checker = seat(MARKETING_FLOOR_CHECKER,
     MARKETING_FLOOR_CHECKER_MODEL, c.checkerCallUsd);
   const bad = marketingFloorSeatsRefusal(writer, checker);
   if (bad !== null) throw new Error(`floor seats: ${bad}`);
   return { writer: marketingMeteredSeat(writer, { job,
-    step: "floor-write", role: "creative-director", service: "website",
+    step: "floor-write", role: MARKETING_FLOOR_WRITER, service: "website",
     estimateUsd: c.writerCallUsd }),
   checker: marketingMeteredSeat(checker, { job,
-    step: "floor-check", role: "web-developer", service: "website",
+    step: "floor-check", role: MARKETING_FLOOR_CHECKER, service: "website",
     estimateUsd: c.checkerCallUsd }) };
 }

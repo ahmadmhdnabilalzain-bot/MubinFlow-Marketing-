@@ -6,8 +6,8 @@ Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill). The shape is the one in
 `skill-matrix-web.md`; read its "How to read it".
 
-Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
-docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+Re-marked in round 49 (2026-12-11, audit of every row against its proof). The
+engine suite was run (129 files, 2,568
 tests, all passing), then the package tests the rows name, and each pass line
 was read against the test names. A clause that no test or run shows keeps a row
 at partly built. A step that waits on a second reader or a person has no machine
@@ -38,6 +38,10 @@ The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step. The
 engine and connector tests were read, not run, in the sandbox that
 wrote this file (no dependencies installed); the lead re-runs them.
+
+Reports go out once per content period, 48 hours after it ends; ads get a
+monthly report and a live dashboard (4wz). We run no email or WhatsApp
+campaign service (4uf): list rows are advice only.
 
 ## Summary of state
 
@@ -295,8 +299,8 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
 
 ### M13. Targets against actuals, daily
 
-- Mastery: shows the client every day how the chosen target is doing against the
-  path, from their own figures.
+- Mastery: keeps the live ads dashboard showing each day how the chosen target
+  is doing against the path, from the client's own figures.
 - Proof task: draw the path of a chosen target and read fixture days with gaps
   through the engine.
 - Measured by: engine figures tests.
@@ -354,7 +358,7 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
 - Measured by: packages/arabic-check on the rendered page; the Gulf calendar
   tests.
 - Pass line: 0 shaping or direction faults on the rendered page; the weekend is
-  the country's own; every figure keeps its base and currency.
+  the UAE's; every figure keeps its base and currency.
 - State: partly built
 - Backed by: packages/arabic-check/src/check.ts,
   packages/arabic-check/tests/page.test.ts,

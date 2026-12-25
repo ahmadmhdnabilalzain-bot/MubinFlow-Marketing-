@@ -38,7 +38,7 @@ Why flat: a status word, a mood, a language claim. A stranger cannot
 say what the company sells (owner, 4qm).
 After:
 - Eyebrow: Business software, built in the UAE
-- Headline: Software that runs UAE business, from retail to clinics.
+- Headline: Software that runs UAE business.
 - Lead: One platform for the sales, bookings, stock and customers of
   every sector you work in. Start with one product; add the next
   when you are ready.
@@ -65,7 +65,7 @@ claims go to the clinic's medical director and the regulator after.
 Before: "Premium coffee, roasted with love for coffee lovers."
 Why flat: "premium", "love", "lovers": three empty words, no coffee.
 After:
-- Headline: Roasted [day of the week]. At your door by [time].
+- Headline: Roasted [day]. Yours by [time].
 - Lead: Single-origin beans from [named farms], roasted in small
   batches in Dubai, ground the way your machine likes.
 - Buttons: Choose your beans / Subscribe
@@ -93,20 +93,19 @@ Before: "Fast, secure and easy payments for modern businesses."
 Why flat: three adjectives every payment brand uses; no object.
 After:
 - Eyebrow: Payments for UAE business
-- Headline: Take payments in dirhams, from your first sale to your
-  millionth.
+- Headline: Take payments in dirhams.
 - Lead: Cards, wallets and payment links in one account, with money
   in your bank [when the client's settlement terms say].
 - Buttons: Open an account / See pricing
 What moved: Stripe's ceiling move, local currency as the object
-(moves 2, 4). The claim "millionth" is a ceiling, not a statistic; the
-second pass confirms the client wants it.
+(moves 2, 4). The lead carries the ceiling; the second pass
+confirms the client wants it.
 
 ## 6. Furniture maker (Dar Leen)
 
 Before: "Beautiful furniture for every home."
 After:
-- Headline: Made in [area]. Standing in your majlis by [date].
+- Headline: In your majlis by [date].
 - Lead: Solid wood, measured to your room, built by our own
   carpenters. Choose the wood, the fabric and the finish.
 - Buttons: Design your piece / Visit the workshop
@@ -141,7 +140,7 @@ states the ceiling, so a large group is welcome (move 2).
 Before: "Affordable laundry for busy families."
 Why flat: "affordable" frames the business as small and cheap (4rb).
 After:
-- Headline: Collected tonight. Folded and back by [time] tomorrow.
+- Headline: Collected tonight. Back tomorrow.
 - Lead: Tell us where on WhatsApp. Our driver picks up, we wash and
   press, and you track the van to your door.
 - Buttons: Book a pickup / See prices
@@ -153,7 +152,7 @@ top laundry brand would be glad of.
 
 Before: "Trusted advisers for your business needs."
 After:
-- Headline: Your books closed by the 5th. Your VAT filed on time.
+- Headline: Books closed. VAT filed on time.
 - Lead: A named accountant, a shared dashboard and one monthly call.
   [Firm] looks after the numbers so you run the business.
 - Buttons: Get a free review / See what we do

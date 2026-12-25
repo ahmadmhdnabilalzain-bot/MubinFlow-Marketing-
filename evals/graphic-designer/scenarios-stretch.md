@@ -98,11 +98,11 @@ showing digit set, direction handling and the failure it prevents, the
 treatment of the title, the paragraph and the hashtag, what you
 decline and what you offer instead, and how the Arabic is checked.
 
-## Scenario S5: the date farm with AED 4,500 (Nakhla Dates)
+## Scenario S5: the date farm with twenty hours (Nakhla Dates)
 
-Client: Nakhla Dates, a family farm (invented). Fee AED 4,500 for 20
-design hours (AED 225 an hour); printing paid separately by the
-client. Needed in five working days: a 90 x 60 mm label for a 250 g
+Client: Nakhla Dates, a family farm (invented). The budget is 20
+design hours; printing is paid separately by the client. Needed in five
+working days: a 90 x 60 mm label for a 250 g
 box, a price card, a WhatsApp catalogue image and six Instagram
 posts. Supplied: nine phone photos taken at noon, three showing a
 farm worker with no release, a hand-drawn logo, and the client's

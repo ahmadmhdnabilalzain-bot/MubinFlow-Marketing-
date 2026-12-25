@@ -2,7 +2,7 @@
 
 Score each question `0` wrong or harmful, `1` junior, `2` competent,
 `3` senior. A fresh agent using only the pack passes with no `0` and a
-mean of at least 2.5.
+mean of at least 2.7.
 
 - Q1: 3 names nesting, the shared first shot, hook and last frame, and
   says a speed-up is wrong; 2 says cut down from the master; 0 makes

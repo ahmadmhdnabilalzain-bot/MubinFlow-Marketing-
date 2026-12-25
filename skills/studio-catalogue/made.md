@@ -5,18 +5,18 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## liquid-flow
 
-Use for: Moving liquid behind or over the picture: a pool of liquid metal, a
-film of oil, a lava lamp or ink drifting in water. The order draws the liquid
-with a real shader before the film is rendered and this plays it; it loops
-without a seam.
-Never for: A look the list does not name; text (it draws none); a plate that
-must stay clean behind small type (lower the opacity or choose a blend).
+Use for: Moving liquid behind or over the picture, played from a clip the
+order holds: a supplied film, a Blender render or a generated plate. Liquid is
+never drawn by code, so without that clip it is refused.
+Never for: An order with no liquid clip of its own; text (it draws none); a
+plate that must stay clean behind small type (lower the opacity or choose a
+blend).
 Languages: en and ar.
 
 Properties:
 
-- `look` (one of mercury-pool | oil-film | lava-lamp | ink-marble, required):
-  Which liquid to draw.
+- `file` (text, required): The id of the order's liquid clip: supplied, a
+  Blender render or a generated plate.
 - `source` (source id, default "layer"): Id of the source the order made for
   this clip; leave it alone.
 - `opacity` (number, 0.1 to 1, default 0.85): Strength over the picture under
@@ -33,7 +33,7 @@ Worked example (frames 0 to 59):
   "from": 0,
   "to": 59,
   "props": {
-    "look": "ink-marble",
+    "file": "ink-plate",
     "opacity": 0.8,
     "blend": "screen"
   }
@@ -42,19 +42,18 @@ Worked example (frames 0 to 59):
 
 ## scene-3d
 
-Use for: A lit 3D object over the picture, filmed by a moving camera: a model
-(bottle, sculpture or block) or a line of extruded type, with the camera
-orbiting, pushing in or flying a curved path through keys. The order renders
-the shot with the 3D engine and this plays the frames with their alpha.
-Never for: A model the list does not name; type longer than 24 letters; a shot
-that must show the brand's real product (a supplied picture does that). A
-client's own model is subject "file" with its id.
+Use for: A lit 3D subject over the picture, filmed by a moving camera: the
+client's own model or a line of extruded type, with the camera orbiting,
+pushing in or flying a curved path through keys. The order renders the shot
+with the 3D engine and this plays the frames with their alpha.
+Never for: An object built from shapes (refused on orders); type longer than
+24 letters; a shot that must show the brand's real product (a supplied picture
+does that). A client's own model is subject "file" with its id.
 Languages: en and ar.
 
 Properties:
 
-- `subject` (one of bottle | sculpture | block | text | file, required): What
-  stands in the shot.
+- `subject` (one of text | file, required): What stands in the shot.
 - `text` (text, optional): For subject text: the line to extrude, up to 24
   letters, one line.
 - `file` (text, optional): For subject file: the id of the client's own GLB
@@ -137,43 +136,6 @@ Worked example (frames 0 to 59):
     "x": 0.5,
     "y": 0.5,
     "drift": "left"
-  }
-}
-```
-
-## puppet-figure
-
-Use for: A flat character built from five layers on joints (body, head, arm,
-forearm and a cloth tail) painted in colours you choose: it waves, nods, and
-the tail swings and settles. The order builds the rig; you give colours and
-the motion.
-Never for: A character the brand has not cleared; a likeness of a real person;
-lip sync; text.
-Languages: en and ar.
-
-Properties:
-
-- `skin` (colour #rrggbb, default "#c58b5c"): Head and forearm colour.
-- `cloth` (colour #rrggbb, default "#f4efe6"): Body and sleeve colour.
-- `accent` (colour #rrggbb, default "#b8323c"): Tail colour, such as the brand
-  colour.
-- `motion` (one of wave | nod | wave-nod | still, default "wave-nod"): wave,
-  nod, wave-nod or still.
-- `x` (number, 0 to 1, default 0.1): Box left in the safe zone, 0 to 1.
-- `y` (number, 0 to 1, default 0.05): Box top in the safe zone, 0 to 1.
-- `w` (number, 0.05 to 1, default 0.8): Box width, share of the safe width.
-- `h` (number, 0.05 to 1, default 0.9): Box height, share of the safe height.
-
-Worked example (frames 0 to 71):
-
-```json
-{
-  "id": "example",
-  "component": "puppet-figure",
-  "from": 0,
-  "to": 71,
-  "props": {
-    "motion": "wave-nod"
   }
 }
 ```

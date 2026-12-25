@@ -1,0 +1,46 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="base.css"><style>
+.js .in{opacity:0;transform:translateY(.4em);
+  transition:opacity .6s,transform .6s cubic-bezier(.2,.7,0,1)}
+.js .in.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .in{transform:none;
+  transition:opacity .2s}}
+section{min-height:100vh;padding:6vw}
+video{width:100%}
+.grid{display:grid;gap:24px;padding-inline:5vw;max-width:1350px;
+  margin-inline:auto;grid-template-columns:repeat(12,minmax(0,1fr))}
+.lead{grid-column:2/span 6}
+@media (max-width:600px){.grid{gap:16px;
+  grid-template-columns:repeat(4,minmax(0,1fr))}.lead{grid-column:1/-1}}
+.scrub{height:300vh}
+.scrub video{position:sticky;top:0;height:100svh;object-fit:cover}</style>
+<script>document.documentElement.className='js'</script>
+<section><h1 class="in">First words</h1></section>
+<section><h2 class="in">Later words</h2></section>
+<div class="grid"><p class="lead">On the grid</p></div>
+<div class="scrub"><video muted playsinline preload="auto"
+  src="scrub.mp4"></video></div>
+<script>
+const seen=new IntersectionObserver(list=>{for(const x of list)
+  if(x.isIntersecting){x.target.classList.add('on');
+    seen.unobserve(x.target);}},{threshold:.4});
+document.querySelectorAll('.in').forEach(e=>seen.observe(e));
+const box=document.querySelector('.scrub'),v=box.firstElementChild;
+let queued=false;
+function seek(){queued=false;const r=box.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(r.height-v.offsetHeight)));
+  if(v.duration&&!v.seeking)v.currentTime=p*(v.duration-.05);}
+function ask(){if(!queued){queued=true;requestAnimationFrame(seek);}}
+addEventListener('scroll',ask,{passive:true});
+v.addEventListener('seeked',ask,{once:true});
+// the hand turns a filmed object: drag moves the time
+let held=null;v.style.touchAction='pan-y';
+v.addEventListener('pointerdown',e=>{held=e.clientX;
+  v.setPointerCapture(e.pointerId);});
+v.addEventListener('pointermove',e=>{if(held===null||v.seeking)return;
+  const d=e.clientX-held;held=e.clientX;
+  v.currentTime=Math.min(v.duration-.05,Math.max(0,
+    v.currentTime+d/innerWidth*v.duration));});
+v.addEventListener('pointerup',()=>{held=null;});
+</script>

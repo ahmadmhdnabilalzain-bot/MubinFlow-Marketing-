@@ -127,10 +127,10 @@ original system. [judgment]
   for its job from [media and fonts](media-and-fonts.md).
 - Copy, slogans, product names or claims.
 
-The site must be the client's own. A client asking "make it look
-exactly like" a named brand is told this plainly, and the lead is
-told. Borrowing trade dress is refused. If a page would pass as
-the reference at a glance, it fails review, whatever the client says.
+The site must be the client's own. A client asking "make it look exactly
+like" a named brand is told this plainly, and the account-manager is
+told. Borrowing trade dress is refused. If a page would pass as the
+reference at a glance, it fails review, whatever the client says.
 
 ## Combining with the pack's own files
 

@@ -14,7 +14,7 @@ sound and image measures for the video-editing pack are in
 - [Interchange reference](interchange-reference.md): EDL, FCP 7 XML,
   AAF and OTIO field by field, and what a round trip loses (measured).
 - [Code-rendered video](../../frameworks/code-rendered-video.md):
-  Remotion and HyperFrames against a timeline edit.
+  HyperFrames against a timeline edit; Remotion is not used.
 - [OTIO scripting](otio-scripting.md): install, adapters, build, read,
   the rate and range traps.
 - [Scene and shot detection](scene-and-shot-detection.md): five

@@ -47,7 +47,7 @@ function parts(d) {
 export function propsText(d) {
   const { text, moved } = parts(d);
   return moved ? `<${entries(d).length} props in ${enumsRef(d.id)}>`
-    : text;
+    : text || 'none';
 }
 
 /** Whether a block has a section in the file. */

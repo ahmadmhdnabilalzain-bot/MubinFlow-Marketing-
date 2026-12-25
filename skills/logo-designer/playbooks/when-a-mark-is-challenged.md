@@ -171,8 +171,8 @@ its plan. The client's counsel sets the rest.
   the main element.
 - Counsel: the client's agent or lawyer advises on legal risk; we
   supply the record. We say so once, kindly.
-- Refund or credit: a decision of the Managing Director, reached
-  through the Creative Director; never offered in the first reply.
+- Refund or credit: never offered; payment in advance is final (4qs,
+  owner-terms).
 
 ## What the issuing bodies say, read 14 Dec 2026
 

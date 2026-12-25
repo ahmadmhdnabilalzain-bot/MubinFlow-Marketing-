@@ -8,7 +8,8 @@ rules read [S20904]; the cadence, 10 per cent, 15 per cent, 3-day and
 the weekend is complete; Sunday evening is wrong because Friday and
 Saturday conversions are still arriving).
 **Inputs.** `performance-report` and `performance-dashboard` from the analyst,
-`lifecycle-report` from the CRM specialist, `paid-report`, `ranking-report`,
+`lifecycle-report` from the Conversion Specialist, `paid-report`,
+`ranking-report`,
 specialists' notes, the change log, `budget-allocation`, the lead-quality
 feed.
 **Output.** `optimisation-plan`
@@ -88,8 +89,8 @@ feed.
    should move and the read date. More than three changes make the
    next review unreadable.
 7. **Decide spend moves** with the scale rules
-   ([scale decision](scale-decision.md)): steps of 15 to 25 per cent,
-   never inside a learning period.
+   ([scale decision](scale-decision.md)): steps of up to 20 per cent once in 7
+   days, never inside a learning period.
 8. **Write what you are not changing and why** (a channel in
    learning, a test still reading). Respect the edit window: no
    second budget edit on the same campaign inside 3 days of the first

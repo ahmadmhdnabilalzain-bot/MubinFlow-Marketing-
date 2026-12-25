@@ -6,7 +6,7 @@ import type { Seat } from "./seat";
 import { sharedKv } from "./shared-kv";
 
 const AREA = "job-typed";
-const KEEP = ["request", "words", "host", "registrar", "domain", "user",
+const KEEP = ["request", "words", "host", "registrar", "domain",
   "accountId", "h_host", "h_cpanelUser", "h_docroot", "h_siteId",
   "h_teamId", "h_projectName"];
 const LONGEST = 20_000;

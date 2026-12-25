@@ -25,7 +25,7 @@ import { acceptView, bibleOf, bibleText, personOnFile } from
   './lib/people-cast.mjs';
 
 const who = { ...characterOf({ business: 'Kestrel Bakery', order: 'o1' })
-  .character, sex: 'woman', age: 38, dress: 'abaya' };
+  .character, sex: 'woman', age: 38, dress: 'headscarf' };
 const small = async () => ({ text: '{"people":true,"under21":false}' });
 
 test('the words are a photographer\'s, the safety rules stay', () => {
@@ -170,7 +170,8 @@ test('under age is refused in words or numbers, before any call',
     assert.deepEqual(sizes, []);
   });
 
-test('cast, views, file, scene: drafts small, finals 2K, kept',
+// turned (24 December): no small draft is bought, only the 2K make
+test('cast, views, file, scene: one 2K make each, kept',
   async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
     const sizes = [];
@@ -185,7 +186,7 @@ test('cast, views, file, scene: drafts small, finals 2K, kept',
     await door.person(who);
     assert.equal(sizes.length, renders, 'the person on file is reused');
     const got = await make();
-    assert.deepEqual(sizes.slice(-2), ['1K', '2K']);
+    assert.deepEqual(sizes.slice(renders), ['2K']);
     const kept = JSON.parse(fs.readFileSync(path.join(dir, 'people',
       `${got.record.id}.json`)));
     assert.equal(kept.size, '2K');

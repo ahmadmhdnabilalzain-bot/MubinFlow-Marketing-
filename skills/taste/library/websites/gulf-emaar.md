@@ -68,7 +68,8 @@ the English layout with text pasted in.
 
 - Put the search or filter on the first screen of a hotel-group site.
 - Print place, bedrooms and from-price on the picture itself.
-- Draw the Arabic wordmark as a mark, in the weight of the Latin one.
+- Where the client already uses an Arabic name, draw it as a mark in the
+  weight of the Latin one.
 - Choose the Arabic face on purpose; a system fallback changes the weight of
   the whole page.
 - Never let the consent bar cover the main action on a phone, and offer a

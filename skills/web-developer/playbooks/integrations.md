@@ -78,7 +78,7 @@ Part two: [gateways, messaging and the rest](integrations-more.md).
    metaobjects, metafields, the menu and customers need a token. A
    public token (header `X-Shopify-Storefront-Access-Token`) may sit
    in the browser; anything with a customer, a private metafield or a
-   bulk sync runs on our server with the private token (header
+   bulk sync runs on the client's server with the private token (header
    `Shopify-Storefront-Private-Token`), kept secret and scoped
    narrowly. Apps can hold 100 active storefront tokens per shop.
    [S219][S20641]

@@ -3,6 +3,9 @@
 Fictional client. Follows the [creator deal playbook](run-a-creator-deal.md).
 Dated 2027-02-10. Every figure is invented.
 
+**Advice only: not a service we sell** (no influencer or creator
+work until talent signs up, 4so).
+
 ## Brief
 
 Hayat Clinic, a Sharjah family dental practice. Job: 40 new-patient bookings

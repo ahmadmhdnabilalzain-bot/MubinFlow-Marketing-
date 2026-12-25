@@ -48,7 +48,7 @@ Usage: 4381 in, 981 out, 1191 thought tokens
 - cuts_per_10_seconds: 7
 - ending_and_call_to_action: Parked taxis outside the Knightsbridge showroom
   (00:25-00:28) cut to the Binghatti logo end card (00:28-00:29); taxi wraps
-  display '+44 207 222 2222' and 'VISIT OUR SHOWROOM IN KNIGHTSBRIDGE'.
+  display '[phone]' and 'VISIT OUR SHOWROOM IN KNIGHTSBRIDGE'.
 - real_filming_or_real_product_needed: Real London locations, physical
   Binghatti-wrapped taxis, and the actual Knightsbridge storefront.
 - why_it_works: Pairs iconic London scenery with luxury branding to establish

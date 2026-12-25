@@ -21,12 +21,19 @@ export const MARKETING_DOSSIER_SOURCES = ["chat", "form", "document",
   "link", "comment", "client-page", "brief", "owner",
   "research"] as const;
 
+export const MARKETING_DOSSIER_SEATS =
+  ["account-manager", "client-onboarding"] as const;
+
 export const MarketingDossierSource = z.strictObject({
   kind: z.enum(MARKETING_DOSSIER_SOURCES),
   /** The chat, form, document or page it came from, in words. */
   ref: text(1, 300),
   /** The page of a document, when it has pages. */
   page: text(1, 40).optional(),
+  /** The seat of ours that filed it. */
+  seat: z.enum(MARKETING_DOSSIER_SEATS).optional(),
+  /** The client's own words, where the line was made from them. */
+  words: text(1, 4000).optional(),
 });
 export type MarketingDossierSource =
   z.infer<typeof MarketingDossierSource>;
@@ -108,6 +115,7 @@ export const MarketingDossierPiece = z.strictObject({
   service: text(1, 60), order: text(0, 120), say: text(1, 4000),
   /** Absent: approved. */
   kind: z.enum(["approved", "chosen"]).optional(),
+  seat: z.enum(MARKETING_DOSSIER_SEATS).optional(),
   at: Timestamp,
 });
 export type MarketingDossierPiece = z.infer<typeof MarketingDossierPiece>;

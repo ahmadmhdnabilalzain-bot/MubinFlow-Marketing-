@@ -6,6 +6,7 @@
 // caller keeps the filtered BM25 order and writes the reason on the
 // step record: never a silent fallback.
 import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashOf } from './knowledge-search.mjs';
@@ -16,9 +17,14 @@ export const CANDIDATES = 30;
 const FIRST_MS = 120_000;
 const NEXT_MS = 60_000;
 
-/** The Python that has the runtime: RERANK_PYTHON (a venv, in the
- * production image) or python3. */
-const python = () => process.env.RERANK_PYTHON || 'python3';
+/** The venv that `npm run search:setup` makes. */
+export const VENV_PYTHON = path.join(HERE, '..', '..', '.cache',
+  'search-venv', 'bin', 'python');
+
+/** The Python that has the runtime: RERANK_PYTHON (the production
+ * image), else the setup's venv, else python3. */
+export const python = () => process.env.RERANK_PYTHON
+  || (fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : 'python3');
 
 let probed;
 /** Whether the runtime is there: { ok } or { ok: false, why }. */
@@ -133,6 +139,9 @@ export function sharedReranker() {
   shared ??= new Reranker();
   return { reranker: shared, why: '' };
 }
+
+/** Stops the shared reranker: the next search loads the models again. */
+export const restartReranker = () => shared?.stop();
 
 /** The text a section is judged by: heading and the start of its body. */
 export const textOf = (doc) => (doc.ctx ? `${doc.ctx}

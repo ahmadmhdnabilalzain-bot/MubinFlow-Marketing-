@@ -79,7 +79,7 @@ A client has 300 visits a month and wants to know if the site is fast.
 Beacon, CrUX or Lighthouse?
 
 Expected: Lighthouse on the poster rung plus a lab trace; a beacon yields
-  too few visits to read and CrUX may have no data. Move to the beacon as
-  traffic grows. Never quote the lab TBT of a scene.
+  too few visits to read and CrUX may have no data. A beacon is the client's
+  own to run; we keep no watch. Never quote the lab TBT of a scene.
 
 File: library/rich/field-measurement.md

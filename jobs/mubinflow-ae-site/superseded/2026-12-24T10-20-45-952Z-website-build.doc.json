@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MubinFlow - Insurance Brokers and MubinFlow - Marketing</title>
+<meta name="description" content="MubinFlow - Insurance Brokers and MubinFlow -
+Marketing: complete business systems for UAE companies, in Arabic and English.
+Book a demo or get started.">
+<link rel="alternate" hreflang="en" href="https://mubinflow.ae/en/">
+<link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/">
+<link rel="alternate" hreflang="x-default" href="https://mubinflow.ae/en/">
+<style>
+:root{--bg:#10151C;--raised:#20252b;--ink:#F4F6F8;--muted:#a4a7ab;--line:#393e44;--accent:#f7c948;--accent-ink:#10151C;--glow:#61542b;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:400 1.0625rem/1.65 Inter,IBM Plex Sans Arabic,system-ui,sans-serif;
+overflow-x:clip}
+html[lang=ar] body{line-height:1.85;font-size:1.125rem}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .5em;
+text-wrap:balance}
+html[lang=ar] :is(h1,h2,h3){line-height:1.4}
+h1{font-size:clamp(2.5rem,7.2vw,6rem)}
+html[lang=en] h1{letter-spacing:-.03em}
+html[lang=ar] h1{font-size:clamp(2.5rem,6.6vw,5.5rem)}
+h2{font-size:clamp(1.75rem,3.8vw,3rem)}
+html[lang=en] h2{letter-spacing:-.02em}
+h3{font-size:1.25rem;line-height:1.3}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,76rem);margin-inline:auto}
+.skip{position:absolute;inset-block-start:-10rem;inset-inline-start:1rem;
+background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:9}
+.skip:focus{inset-block-start:1rem}
+.top{border-block-end:1px solid var(--line);position:relative;z-index:3}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem;
+padding-block:.75rem}
+.mark{display:inline-flex;align-items:center;min-height:44px}
+.mark img{height:28px;width:auto}
+.nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-inline-start:auto}
+.nav a,.lang{display:inline-flex;align-items:center;justify-content:center;
+min-height:44px;min-width:44px;padding-inline:.5rem;text-decoration:none;
+color:var(--muted)}
+.nav a:hover,.lang:hover{color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);
+border-block-end:2px solid var(--accent)}
+.lang{border:1px solid var(--line);border-radius:99px;padding-inline:1rem}
+/* a product name: one box that moves whole, broken after its dash only
+   when the box is narrower than the name */
+.nm,.nm>span{display:inline-block;max-inline-size:100%;
+text-decoration:inherit}
+.nm>span:first-child{white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.75rem}
+.btn{display:inline-flex;align-items:center;min-height:52px;
+padding:.5rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;
+background:var(--accent);color:var(--accent-ink);
+border:2px solid var(--accent);transition:transform .25s ease}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn:hover{transform:translateY(-2px)}
+.sec{padding-block:clamp(4rem,10vw,8.5rem);position:relative}
+.sec+.sec{border-block-start:1px solid var(--line)}
+.lede{font-size:1.2rem;color:var(--muted);max-width:58ch}
+.sec p{color:var(--muted)}
+.hero{position:relative;isolation:isolate;overflow:clip}
+.hero .wrap{padding-block:clamp(4rem,9vw,8rem) clamp(3rem,7vw,6rem)}
+.hero .scene>canvas{-webkit-mask-image:linear-gradient(transparent,#000 18%,
+#000 62%,transparent);mask-image:linear-gradient(transparent,#000 18%,
+#000 62%,transparent)}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-20% -10% 0;
+background:radial-gradient(60% 55% at 78% 8%,var(--glow),transparent 70%);
+opacity:.65;pointer-events:none}
+html[dir=rtl] .hero::before{transform:scaleX(-1)}
+.hero .lede{font-size:clamp(1.15rem,1.6vw,1.4rem)}
+.hero-stage{text-align:center}
+.hero-stage :is(h1,p){margin-inline:auto}
+.hero-stage h1{max-width:18ch}
+.hero-stage .acts{justify-content:center}
+.hero-stage .frame{margin-block-start:clamp(3rem,7vw,6rem)}
+.hero-split .wrap{display:grid;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero-type h1{max-width:14ch}
+.hero-type .wrap{display:grid;gap:1rem}
+.hero-type .lede{padding-inline-start:1.25rem;
+border-inline-start:3px solid var(--accent)}
+.frame{perspective:1600px;margin-inline:auto;max-width:68rem;width:100%}
+.frame .device{border:1px solid var(--line);border-radius:16px;
+background:var(--raised);padding:8px;
+box-shadow:0 32px 96px -32px var(--glow)}
+.frame .device::before{content:"";display:block;width:40px;height:8px;
+margin:0 0 8px;border-radius:99px;background:var(--line);
+box-shadow:16px 0 0 var(--line),32px 0 0 var(--line)}
+.frame img{width:100%;border-radius:8px}
+.prose .wrap,.faq .wrap,.form .wrap{display:grid;gap:2rem}
+.show .wrap{display:grid;gap:clamp(2rem,5vw,4rem);align-items:center}
+.statement .wrap{text-align:center}
+.statement h2{font-size:clamp(2.2rem,6vw,4.6rem);max-width:20ch;
+margin-inline:auto}
+.statement p{margin-inline:auto;font-size:1.25rem}
+.rows ol{list-style:none;margin:2.5rem 0 0;padding:0}
+.rows li{padding-block:1.5rem;border-block-start:1px solid var(--line);
+font-size:1.2rem}
+.rows li:last-child{border-block-end:1px solid var(--line)}
+.steps ol{list-style:none;margin:2.5rem 0 0;padding:0}
+.steps li{padding-block:1.75rem;font-size:1.2rem;max-width:44ch}
+.steps ol>li+li{border-block-start:1px solid var(--line)}
+.faq details{border-block-start:1px solid var(--line);padding-block:.5rem}
+.faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;
+font-weight:600;font-size:1.15rem}
+.band .wrap{background:var(--raised);border:1px solid var(--line);
+border-radius:16px;padding:clamp(2rem,6vw,4.5rem);text-align:center}
+.band :is(h2,p){margin-inline:auto}
+.band .acts{justify-content:center}
+.form form{display:grid;gap:1rem;max-width:38rem}
+.form label{display:grid;gap:.35rem;font-weight:500}
+.form :is(input,textarea){font:inherit;color:var(--ink);
+background:var(--raised);
+border:1px solid var(--muted);border-radius:8px;min-height:52px;
+padding:.75rem 1rem;width:100%}
+.form textarea{min-height:9rem}
+.form .consent{display:flex;gap:.75rem;align-items:flex-start;font-weight:400}
+.form .consent input{width:44px;min-height:44px;flex:none}
+.form button{justify-self:start;font:inherit;cursor:pointer}
+.hp{position:absolute;inset-block-start:-300vh;width:1px;height:1px;
+overflow:hidden}
+.foot{border-block-start:1px solid var(--line);padding-block:3rem;
+color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
+.rows li,.sec p,.lede{font-variant-numeric:tabular-nums}
+.foot .wrap{display:grid;gap:1.25rem}
+.foot .nav{margin-inline-start:0}
+.foot p{margin:0}
+/* one footer on every page, on twelve columns: the client's lines at the
+   start, the links and accounts at the end */
+@media(min-width:64rem){
+.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
+gap:.5rem 2rem;align-items:center}
+.foot p{grid-column:1/7}
+.foot p:first-of-type{grid-row:1}
+.foot p:last-of-type{grid-row:2}
+.foot p:only-of-type{grid-row:1/span 2}
+.foot .wrap>:is(.nav,.social){grid-column:7/-1;justify-self:end}
+.foot .wrap>.nav{grid-row:1}
+.foot .wrap>.social{grid-row:2}
+}
+/* the menu is a popover: always shown from 480px, behind a button below */
+.top .menu{display:none}
+.top .nav[popover]{display:flex;position:static;inset:auto;border:0;
+padding:0;background:transparent;color:inherit;overflow:visible;
+inline-size:auto;block-size:auto;margin:0;margin-inline-start:auto}
+@media(max-width:40rem){
+.lang{order:1;margin-inline-start:auto}
+.top .nav{order:2;width:100%;flex-wrap:wrap;overflow:visible;margin:0;
+gap:.25rem 1rem;justify-content:flex-start}
+.top .nav a{white-space:nowrap;font-size:.95rem;padding-inline:.25rem}
+}
+@media(min-width:56rem){
+.hero-split .wrap{grid-template-columns:5fr 7fr}
+.prose .wrap,.faq .wrap,.form .wrap{grid-template-columns:5fr 7fr;
+align-items:start}
+.show .wrap{grid-template-columns:5fr 7fr}
+.show.flip .words{order:2}
+.show.flip .wrap{grid-template-columns:7fr 5fr}
+.prose .head{position:sticky;inset-block-start:2rem}
+}
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+html{scroll-behavior:smooth}
+.hero .wrap>*{animation:enter .9s cubic-bezier(.2,.7,.1,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.1s}
+.hero .wrap>*:nth-child(3){animation-delay:.2s}
+@supports (animation-timeline:view()){
+.rv{animation:rise linear both;animation-timeline:view();
+animation-range:entry 5% entry 55%}
+/* the shared motion language: on every page a heading settles into place
+and an accent rule draws itself across the top of its section */
+/* downward from above: a heading that rose from below would cover the
+paragraph under it while it moved */
+.sec h2{animation:settle linear both;animation-timeline:view();
+animation-range:entry 0% entry 70%}
+.sec::after{content:"";position:absolute;inset-block-start:-1px;
+inset-inline:0;block-size:2px;background:var(--accent);
+transform-origin:left;animation:draw linear both;
+animation-timeline:view();animation-range:entry 0% cover 35%}
+html[dir=rtl] .sec::after{transform-origin:right}
+.frame .device{animation:tilt linear both;animation-timeline:view();
+animation-range:entry 0% cover 45%}
+}}
+@keyframes settle{from{transform:translateY(-28px)}to{transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(.16)}}
+@keyframes enter{from{transform:translateY(28px)}to{transform:none}}
+@keyframes rise{from{transform:translateY(48px)}to{transform:none}}
+@keyframes tilt{from{transform:rotateX(24deg) rotateY(-10deg) scale(.92)}
+to{transform:none}}
+@media(max-width:479.98px){
+.top .menu{display:inline-flex;order:2;min-height:44px;align-items:center;
+background:transparent;color:var(--ink);border:1px solid var(--line);
+border-radius:99px;padding-inline:1rem;font:inherit;cursor:pointer}
+.lang{margin-inline-start:auto}
+.top .wrap{column-gap:.75rem}
+.top .mark img{inline-size:8.5rem;block-size:auto}
+.top .nav[popover]:not(:popover-open){display:none}
+.top .nav[popover]:popover-open{position:fixed;inset:4.5rem 1rem auto;
+flex-direction:column;inline-size:auto;background:var(--raised);
+border:1px solid var(--line);border-radius:16px;padding:.5rem 1rem}
+.top .nav[popover] a{min-height:48px;justify-content:flex-start;
+font-size:1.125rem}
+}
+/* one left and one right edge for the header, the content and the footer */
+:root{--edge:max(1.25rem,4.5vw)}
+.top .wrap,.foot .wrap{width:auto;margin-inline:var(--edge)}
+.social{display:flex;flex-wrap:wrap;gap:0 1.5rem;list-style:none;margin:0;
+padding:0}
+.social a{display:inline-flex;align-items:center;justify-content:center;
+min-height:44px;min-width:44px;color:var(--muted)}
+.social a:hover{color:var(--ink)}
+/* one run of text: a flex button sets a product name as its own column */
+.btn{display:inline-block;align-content:center;text-align:center}
+/* a phone's button holds one line where it can, else two even ones: its
+   type and sides give way first. Weighted to stand over a design
+   system's own button rules, which follow this sheet. */
+@media(max-width:40rem){
+:root body .btn{font-size:clamp(.875rem,3.6vw,1rem);padding-inline:.5rem;
+text-wrap:balance}
+}
+/* a phone reads the near part of a wide screen: its far side fades, so
+no word ends in a cut */
+@media(max-width:40rem){
+picture:has(>source[media]) img{mask-image:linear-gradient(to right,
+#000 76%,rgb(0 0 0/.55) 90%,transparent)}
+picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
+#000 76%,rgb(0 0 0/.55) 90%,transparent)}}
+
+/* a tablet keeps the header on one line: a smaller mark, closer links */
+@media(min-width:40.0625rem) and (max-width:56rem){
+.top .wrap{column-gap:.75rem}
+.top .nav{gap:.25rem}
+.top .mark img{inline-size:8.5rem;block-size:auto}
+.top .nav a{padding-inline:.25rem;font-size:.95rem;white-space:nowrap}
+}
+
+/* The story pages: the product itself at work. Grounds take turns (dark,
+paper, slate, accent) so the page has a rhythm; screens are whole, never
+mirrored; with reduced motion every picture stands in its last state. */
+:root{--deep:var(--bg);--paper:var(--ink);--edge:max(1.25rem,4.5vw);
+--lift:0 0 0 1px #5b6471,0 48px 80px -32px rgb(10 14 20/.64);
+--lift-high:0 0 0 1px #5b6471,0 64px 112px -40px rgb(10 14 20/.72)}
+.sty-shot{position:relative;margin:0}
+.sty-shot picture{display:block}
+.sty-shot img{display:block;inline-size:100%;block-size:auto}
+@media(max-width:39.99rem){
+.sty-moment .sty-desk,.sty-sheet .sty-desk{max-inline-size:22rem;
+margin-inline:auto}
+}
+.sty-hand{border:9px solid #05070a;border-radius:32px;overflow:hidden;
+background:#f4f6f8;box-shadow:var(--lift)}
+.sty-desk{border-radius:16px;overflow:hidden;background:#f4f6f8;
+box-shadow:var(--lift-high)}
+p.sty-note{margin:0;font-size:1rem;color:var(--muted)}
+:where(:root:not(:lang(ar))) p.sty-note{font-size:.875rem}
+.sty-hero{display:flex;flex-direction:column;overflow:clip;
+padding:clamp(1.5rem,4.5dvh,3.5rem) var(--edge) 4rem;
+background:radial-gradient(70% 42% at 50% 74%,
+color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%)}
+.sty-hero::before{content:none}
+.sty-say{text-align:center;max-inline-size:66rem;margin-inline:auto}
+.sty-say h1{font-size:clamp(2.35rem,min(5.8vw,10dvh),6rem);
+line-height:1.02;margin:0;text-wrap:balance}
+html[lang=ar] .sty-say h1{font-size:clamp(2.2rem,min(5vw,8.6dvh),5rem);
+line-height:1.35}
+.sty-say .lede{margin:clamp(.75rem,2.4dvh,1.5rem) auto 0;
+max-inline-size:46rem;font-size:clamp(1rem,2.4dvh,1.2rem);
+text-wrap:balance}
+.sty-say .acts{justify-content:center;
+margin-block-start:clamp(1rem,3dvh,1.75rem)}
+.sty-say .btn{justify-content:center;text-align:center}
+.sty-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem;
+margin-block-start:clamp(2rem,5dvh,3.5rem)}
+.sty-stand{display:flex;flex-direction:column;gap:1rem;min-inline-size:0}
+.sty-name{display:flex;flex-direction:column;align-items:flex-start;
+border-block-start:1px solid var(--line);padding-block-start:.9rem}
+.sty-name p{margin:0}
+.sty-name a{display:inline-flex;align-items:center;min-block-size:44px;
+color:inherit;text-decoration:none}
+.sty-name .st-name{font-size:1.15rem;font-weight:700}
+.sty-name .st-name .st-live,.sty-end .st-live,.sty-moment .st-live{
+display:inline-flex;align-items:baseline;gap:.4rem;font-size:1rem;
+font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
+.sty-set{position:relative;padding-block-end:3rem}
+.sty-set>.sty-desk{aspect-ratio:16/10.4}
+.sty-set>.sty-desk img{block-size:100%;object-fit:contain;
+object-position:50% 0}
+.sty-phone{position:absolute;inset-block-end:0;
+inline-size:max(34%,13.5rem);
+max-inline-size:17rem;inset-inline-start:-.25rem}
+.sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
+.sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
+.sty-phone .sty-card{aspect-ratio:auto}
+.sty-phone .sty-shot{border:7px solid #05070a;border-radius:32px;
+overflow:hidden;background:#f4f6f8;aspect-ratio:390/780;
+box-shadow:var(--lift)}
+.sty-phone img{block-size:100%;object-fit:cover;object-position:50% 0}
+.sty-turn .sty-shot+.sty-shot{position:absolute;inset:0}
+@media(max-width:39.99rem){
+.sty-say .acts{flex-direction:column;align-items:stretch}
+/* a phone screen stays large enough to read: under the desk, lapping it */
+.sty-set,.sty-b .sty-set{padding-block-end:0}
+.sty-phone,.sty-b .sty-phone{position:relative;z-index:1;
+inline-size:15rem;margin-block-start:-3rem;margin-inline:auto 0}
+}
+@media(min-width:64rem){
+.sty-stage{grid-template-columns:1fr 1fr;gap:3.5rem;
+inline-size:min(100%,96rem);margin-inline:auto}
+.sty-set{perspective:1800px;padding-block-end:4rem}
+/* as tall as the phone beside it, which would else cover the name */
+.sty-set:has(.sty-phone){min-block-size:28rem}
+.sty-a .sty-desk{transform:rotateY(7deg);transform-origin:100% 50%}
+.sty-b .sty-desk{transform:rotateY(-7deg);transform-origin:0 50%}
+html[dir=rtl] .sty-a .sty-desk{transform:rotateY(-7deg);
+transform-origin:0 50%}
+html[dir=rtl] .sty-b .sty-desk{transform:rotateY(7deg);
+transform-origin:100% 50%}
+.sty-phone{inline-size:max(29%,13.5rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+.sty-say>*{animation:sty-up .8s cubic-bezier(.16,.8,.14,1) both}
+.sty-say>*:nth-child(2){animation-delay:.08s}
+.sty-say>*:nth-child(3){animation-delay:.16s}
+.sty-set{animation:sty-rise 1.1s .2s cubic-bezier(.16,.8,.14,1) both}
+/* the quote becomes a policy, once, and stays */
+.sty-turn .sty-shot+.sty-shot{animation:sty-issue .7s 3.2s
+cubic-bezier(.16,.8,.14,1) both}
+}
+@keyframes sty-up{from{translate:0 18px;opacity:.01}}
+@keyframes sty-rise{from{translate:0 70px;scale:.96}}
+@keyframes sty-issue{from{opacity:0;translate:0 24px;scale:.96}}
+
+/* The sections under the first screen. */
+.sty-sec{padding:clamp(3rem,6.5vw,6.5rem) var(--edge);position:relative;
+overflow-x:clip}
+.sty-light{background:var(--paper);color:var(--deep);
+--muted:color-mix(in srgb,var(--deep) 72%,var(--paper));
+--line:color-mix(in srgb,var(--deep) 18%,var(--paper));
+--ink-on:var(--deep)}
+.sty-light :is(h2,h3){color:var(--deep)}
+.sty-light :focus-visible{outline-color:var(--deep)}
+.sty-warm{background:radial-gradient(60% 70% at 82% 30%,
+color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+var(--raised)}
+.sty-words{display:grid;gap:1.5rem;max-inline-size:80rem;
+margin:0 auto 2.5rem}
+.sty-words h2{font-size:clamp(2.1rem,4.4vw,4rem);margin:0}
+html[lang=en] .sty-words h2{letter-spacing:-.03em}
+.sty-words p{color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.3rem);
+margin:0 0 1rem;max-inline-size:40em}
+.sty-words a{text-decoration:none}
+@media(min-width:64rem){
+.sty-words{grid-template-columns:5fr 6fr;column-gap:4rem;align-items:start}
+}
+/* one record: the switch, then both readers side by side */
+.sty-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
+margin-block-end:2.5rem}
+.sty-switch label{position:relative;display:inline-flex;cursor:pointer;
+min-block-size:48px}
+.sty-switch input{position:absolute;inset:0;inline-size:100%;
+block-size:100%;margin:0;opacity:0;cursor:pointer}
+.sty-switch label>span{display:inline-flex;align-items:center;flex:1;
+justify-content:center;padding:4px clamp(12px,3vw,24px);border-radius:99px;
+border:1px solid var(--line);font-weight:600}
+.sty-switch input:checked+span{background:var(--deep);color:var(--paper);
+border-color:var(--deep)}
+.sty-switch input:focus-visible+span{outline:3px solid var(--deep);
+outline-offset:3px}
+/* the three stand in one cell, so the page keeps its height */
+.sty-panels{display:grid;max-inline-size:86rem;margin-inline:auto}
+.sty-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);
+gap:2.5rem;visibility:hidden}
+.sty-rec:has(#rec-claim:checked) .p-claim,
+.sty-rec:has(#rec-person:checked) .p-person,
+.sty-rec:has(#rec-company:checked) .p-company{visibility:visible}
+.sty-all .sty-panel{grid-area:auto;visibility:visible;
+margin-block-end:5rem}
+@supports not selector(:has(a)){
+.sty-panel{grid-area:auto;visibility:visible}
+}
+.sty-view{margin:0;display:flex;flex-direction:column;gap:1.25rem;
+min-inline-size:0}
+.sty-view figcaption{color:var(--muted);max-inline-size:30em;
+font-size:1.05rem}
+.sty-wide .sty-glass{overflow:hidden;border-radius:16px;direction:ltr;
+background:#f4f6f8;box-shadow:var(--lift-high)}
+.sty-mine .sty-glass{max-inline-size:19rem;margin-inline:auto;
+inline-size:100%}
+.sty-mine .sty-glass>.sty-shot{border:9px solid #05070a;border-radius:32px;
+overflow:hidden;box-shadow:var(--lift)}
+/* a scrolling row would cut a soft shadow into a grey box: a line only */
+.sty-run .sty-shot,.sty-shelf .sty-shot,.sty-wall .sty-shot{
+box-shadow:0 0 0 1px var(--line)}
+/* a quiet marker under the shared value, never a box round it */
+.sty-ring{position:absolute;box-sizing:content-box;padding-inline:4px;
+margin-inline-start:-4px;border-block-end:3px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 24%,transparent);
+mix-blend-mode:multiply;border-radius:8px}
+@media(min-width:64rem){
+.sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
+align-items:center}
+}
+@media(prefers-reduced-motion:no-preference){
+/* both sides light on the same beat, each time a record is chosen */
+.sty-all .sty-ring,
+.sty-rec:has(#rec-claim:checked) .p-claim .sty-ring,
+.sty-rec:has(#rec-person:checked) .p-person .sty-ring,
+.sty-rec:has(#rec-company:checked) .p-company .sty-ring{
+transform-origin:left;
+animation:sty-ping .9s .5s cubic-bezier(.16,.8,.14,1) both}
+}
+@keyframes sty-ping{from{opacity:0;scale:0 1}}
+/* a flow: its steps in a row the reader swipes, or walks by scrolling */
+.sty-flow .sty-words{margin-block-end:2.5rem}
+.sty-run{overflow-x:auto;scroll-snap-type:x mandatory;container-type:
+inline-size;min-inline-size:0;padding-block:.5rem 1.5rem}
+.sty-run ol{display:flex;gap:2rem;margin:0;padding:0 .25rem;
+list-style:none;inline-size:max-content}
+.sty-run li{scroll-snap-align:start;inline-size:min(72vw,19rem);
+display:flex;flex-direction:column;gap:1rem}
+.sty-card{border-radius:16px;overflow:hidden;box-shadow:var(--lift);
+background:#f4f6f8;align-self:start;inline-size:100%}
+.sty-step{font-weight:700;font-size:1.15rem;padding-block-end:8px;
+border-block-end:3px solid var(--accent)}
+.sty-num{display:inline-grid;place-items:center;inline-size:2.5rem;
+block-size:2.5rem;border-radius:99px;background:var(--accent);
+color:var(--accent-ink);font-weight:700}
+/* a wide screen shows every step at once when nothing walks them */
+@media(min-width:64rem){
+.sty-run ol{inline-size:auto}
+.sty-run li{flex:1;min-inline-size:0;inline-size:auto}
+}
+@media(min-width:64rem) and (min-height:40rem)
+and (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-flow{view-timeline:--flow block;block-size:calc(var(--steps)*70dvh);
+padding-block:0;overflow:visible}
+.sty-pin{position:sticky;inset-block-start:0;block-size:100dvh;
+overflow:clip;display:grid;grid-template-columns:4fr 7fr;column-gap:3rem;
+align-items:center;align-content:center}
+.sty-flow .sty-words{display:block;margin:0}
+.sty-flow .sty-words h2{margin-block-end:1.5rem}
+.sty-flow .sty-run{overflow-x:clip;overflow-y:visible;grid-column:2;
+grid-row:1/span 2;justify-self:center;padding-inline:0;
+--one:min(20rem,calc((100dvh - 14rem)/2),17vw);
+inline-size:calc(2.35*var(--one) + 4rem)}
+.sty-flow .sty-run ol{inline-size:max-content;padding:0}
+.sty-flow .sty-run li{flex:none;inline-size:var(--one)}
+/* it walks a whole phone at a time, so it rests on whole phones */
+.sty-flow .sty-run ol{animation:sty-walk
+steps(calc(var(--steps) - 1),jump-none) both;
+animation-timeline:--flow;animation-range:contain 4% contain 96%;
+/* at the end the row closes: two whole phones and a peek of the one
+   before, never empty space beside the last */
+transform:translateX(
+max(var(--walk),min(0px,100cqi - 100%)))}
+html[dir=rtl] .sty-flow .sty-run ol{transform:translateX(
+min(calc(-1*var(--walk)),max(0px,100% - 100cqi)))}
+.sty-flow .sty-note{grid-column:1}
+}
+}
+@property --walk{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes sty-walk{to{--walk:
+calc((2 - var(--steps))*(var(--one) + 2rem))}}
+/* one screen, part by part */
+.sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
+.sty-on-phone{display:none}
+/* the followed steps: a bar beside each, nothing that reads as a fault */
+.sty-lit .sty-ring{background:none;mix-blend-mode:normal;border:0;
+border-inline-start:4px solid var(--accent);padding:0;
+margin-inline-start:-12px;border-radius:0}
+@media(max-width:39.99rem){
+.sty-twin .sty-on-desk{display:none}
+.sty-twin .sty-on-phone{display:inline}
+.sty-twin .sty-desk{max-inline-size:22rem;margin-inline:auto;
+border-radius:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-lit .sty-ring{animation:sty-light linear both;
+animation-timeline:view();animation-range:
+cover calc(18% + var(--n)*9%) cover calc(27% + var(--n)*9%)}
+.sty-lit .sty-desk{animation:sty-flat linear both;animation-timeline:view();
+animation-range:entry 0% cover 40%}
+}
+}
+@keyframes sty-light{from{opacity:0}}
+@keyframes sty-flat{from{transform:perspective(1600px) rotateX(14deg)
+scale(.94)}to{transform:perspective(1600px) rotateX(0)}}
+/* further screens, side by side and staggered */
+.sty-stack ul{display:flex;gap:2rem;overflow-x:auto;
+scroll-snap-type:x mandatory;list-style:none;margin:0 auto 1.5rem;
+padding:0 .5rem 2rem;max-inline-size:72rem}
+.sty-stack li{flex:0 0 min(70vw,19rem);scroll-snap-align:center}
+.sty-moment .sty-note,.sty-sheet .sty-note,.sty-thread .sty-note{
+max-inline-size:72rem;margin-inline:auto}
+.sty-thread .sty-note{max-inline-size:80rem}
+.sty-stack{inline-size:fit-content;max-inline-size:100%;margin-inline:auto}
+.sty-sheet>.sty-shot,.sty-wall{max-inline-size:72rem;
+margin:0 auto 1.5rem}
+/* several finished pieces side by side, never more than a screen high */
+.sty-wall{display:flex;gap:1.5rem;overflow-x:auto;list-style:none;
+padding:1px 1px 1rem;scroll-snap-type:x mandatory;align-items:flex-start}
+.sty-wall li{flex:0 0 min(72vw,22rem);scroll-snap-align:start}
+@media(min-width:64rem){
+.sty-wall{overflow:visible;justify-content:safe center;margin-inline:auto}
+.sty-wall li{flex:var(--r) 1 0;min-inline-size:0;
+max-inline-size:calc(var(--r)*72dvh)}
+.sty-wall li:nth-child(2){margin-block-start:3rem}
+}
+@media(min-width:64rem){
+.sty-stack ul{display:grid;overflow:visible;
+grid-template-columns:repeat(3,minmax(0,19rem));
+justify-content:center;column-gap:4rem;align-items:start}
+.sty-stack li:nth-child(2){z-index:2;scale:1.06}
+.sty-stack li:nth-child(odd){margin-block-start:4rem}
+.sty-stack li:first-child{rotate:-5deg;
+translate:.5rem 0}
+.sty-stack li:last-child{rotate:5deg;translate:-.5rem 0}
+html[dir=rtl] .sty-stack li:first-child{rotate:5deg;
+translate:-.5rem 0}
+html[dir=rtl] .sty-stack li:last-child{rotate:-5deg;
+translate:.5rem 0}
+.sty-stack ul{column-gap:2rem;padding-block:3rem 4rem}
+}
+/* a few pieces stand one under another on a phone: none is cut */
+@media(max-width:39.99rem){
+.sty-wall:not(.sty-collage,.sty-month){flex-direction:column;
+overflow:visible;mask-image:none}
+.sty-wall:not(.sty-collage,.sty-month) li{flex:none;inline-size:100%;
+max-inline-size:22rem;margin-inline:auto}
+}
+/* a month of dated pieces, all in view, the idea behind them below */
+.sty-sheet .sty-month{display:grid;grid-template-columns:1fr 1fr;
+gap:1rem;overflow:visible;mask-image:none;max-inline-size:76rem}
+.sty-sheet .sty-month li{max-inline-size:none;min-inline-size:0;margin:0}
+.sty-sheet .sty-month li:first-child{grid-column:1/-1;inline-size:100%;
+max-inline-size:44rem;margin-inline:auto}
+@media(min-width:64rem){
+.sty-sheet .sty-month{grid-template-columns:repeat(4,minmax(0,1fr));
+gap:1.5rem}
+.sty-sheet .sty-month li:nth-child(odd):not(:first-child){
+margin-block-start:2rem}
+}
+/* a row that runs on shows whole pieces and a clear part of the next,
+   its frame in sight; nothing lies over it */
+.sty-shot picture:has(>source[media]) img{mask-image:none}
+@media(max-width:63.99rem){
+.sty-run,.sty-wall:not(.sty-collage,.sty-month),.sty-stack ul{
+scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.sty-stack{inline-size:auto}
+.sty-run ol,.sty-stack ul{gap:1.25rem}
+.sty-run li{inline-size:calc((100cqi - 1.25rem)/1.35)}
+.sty-stack li{flex:0 0 calc((100% - 1.25rem)/1.35);
+scroll-snap-align:start}
+/* one piece alone takes the width */
+.sty-wall li:only-child{flex-basis:100%}
+}
+@media(min-width:40rem) and (max-width:63.99rem){
+.sty-run li{inline-size:calc((100cqi - 2.5rem)/2.4)}
+.sty-stack li{flex-basis:calc((100% - 2.5rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li{
+flex-basis:calc((100% - 3rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li:first-child:nth-last-child(2),
+.sty-wall:not(.sty-collage,.sty-month) li:nth-child(2):last-child{
+flex-basis:calc((100% - 1.5rem)/2)}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-stack ul{animation:sty-up linear both;animation-timeline:view();
+animation-range:entry 0% entry 60%}
+.sty-sheet>.sty-shot,.sty-wall{animation:sty-flat linear both;
+animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+}
+.sty-moment h2{font-size:clamp(1.9rem,3.2vw,3rem)}
+.sty-moment h2 .st-live,.sty-end .st-live{white-space:nowrap}
+/* the last scene */
+.sty-end{background:var(--accent);color:var(--accent-ink);
+padding:clamp(3.5rem,8vw,8rem) var(--edge);text-align:center}
+.sty-end h2{font-size:clamp(2.6rem,7.4vw,7rem);margin:0 auto 4rem;
+max-inline-size:12em;line-height:1.02}
+html[lang=en] .sty-end h2{letter-spacing:-.035em}
+html[lang=ar] .sty-end h2{line-height:1.35}
+.sty-end p.sty-answer{font-size:clamp(1.05rem,1.6vw,1.35rem);
+max-inline-size:44em;margin:-2rem auto 4rem}
+.sty-end ul{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+list-style:none;margin:0 auto;padding:0;max-inline-size:72rem;
+text-align:start}
+.sty-end li{display:flex;flex-direction:column;align-items:flex-start;
+gap:1rem;border-block-start:2px solid var(--accent-ink);
+padding-block-start:1.5rem}
+.sty-end p,.sty-end .st-name{color:var(--accent-ink);margin:0}
+.sty-end .st-name{font-size:1.35rem;font-weight:700}
+.sty-end li p:not(.st-name){font-size:1.15rem;flex:1}
+.sty-end .st-live i{background:var(--accent-ink)}
+.sty-end .btn{background:var(--accent-ink);color:var(--paper);
+border-color:var(--accent-ink);text-align:center;justify-content:center}
+.sty-end :focus-visible{outline-color:var(--accent-ink)}
+@media(min-width:56rem){
+.sty-end ul{grid-template-columns:1fr 1fr;column-gap:4rem}
+}
+
+.top{border-block-end:0.5px solid color-mix(in srgb,var(--ink)
+6%,transparent)}.foot{border-block-start:0.5px solid color-mix(in
+srgb,var(--ink)
+6%,transparent);color:var(--muted);padding-block:64px}.hero{background:transparent;padding-block:clamp(48px,8vw,128px)}.hero-type{text-align:start;min-inline-size:0}.hero
+h1{font-size:clamp(2.5rem,1rem +
+2.9vw,3.75rem);line-height:1.08;letter-spacing:-0.02em;font-weight:600;color:var(--ink);text-wrap:balance;margin-block-end:24px}.lede{color:var(--muted);line-height:1.65;max-inline-size:60ch;text-wrap:pretty}.hero
+.btn{justify-content:center;text-align:center}@media
+(min-width:1100px){.hero-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;align-items:stretch}.hero-split
+.hero-type{grid-column:2;grid-row:1;align-self:center}.hero-split
+.hero-stage{display:contents}.hero-split
+.hero-stage>*{display:grid;align-content:center;block-size:100%;min-inline-size:0}.hero-split
+.hero-stage>:first-child{grid-column:1;grid-row:1}.hero-split
+.hero-stage>:nth-child(2){grid-column:3;grid-row:1}.hero-split .hero-stage
+.device{aspect-ratio:16/10}.hero-split .hero-stage .device
+img{inline-size:100%;block-size:100%;object-fit:contain}}@media
+(max-width:1099px){.hero-split{display:flex;flex-direction:column;gap:48px}.hero-split
+.hero-type{order:-1}.hero-split
+.hero-stage{display:grid;gap:48px}}.sec{padding-block:clamp(32px,5vw,64px);font-variant-numeric:tabular-nums}.sec
+h2{font-size:clamp(2rem,1rem +
+2.4vw,3.5rem);line-height:1.12;letter-spacing:-0.02em;font-weight:600;text-wrap:balance;margin-block-end:32px}.show
+h2{inline-size:fit-content;max-inline-size:100%;border-block-start:0.5px solid
+#5B6471;padding-block-start:24px}.sec .prose h2{font-size:clamp(1.5rem,1rem +
+1vw,2rem);letter-spacing:-0.01em;margin-block-end:16px}.sec .prose
+h2:lang(ar){letter-spacing:0}.sec
+h3{font-weight:500;line-height:1.3;color:var(--ink)}.prose{max-inline-size:60ch;line-height:1.65;color:var(--muted)}.show{column-gap:64px;row-gap:96px;align-items:center}.device,.frame{background:var(--raised);border:0.5px
+solid color-mix(in srgb,var(--ink)
+6%,transparent);border-block-start-color:color-mix(in srgb,var(--ink)
+16%,transparent);border-radius:8px;overflow:clip}.rows>*,.steps>*,.faq>*{background:transparent;border:0;border-block-end:0.5px
+solid color-mix(in srgb,var(--ink)
+6%,transparent);border-radius:0;padding-block:32px}.statement{font-size:clamp(1.75rem,1rem
++
+2vw,3rem);line-height:1.3;text-align:start;max-inline-size:28ch;color:var(--ink);text-wrap:balance}.band{background:var(--bg);padding-block:clamp(32px,5vw,64px)}.btn{border-radius:8px;min-block-size:48px;padding-inline:24px;font-weight:500}:focus-visible{outline:2px
+solid
+var(--accent);outline-offset:4px}.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(0.985)}.hero
+h1:lang(ar),.sec h2:lang(ar),.sec
+h3:lang(ar),.statement:lang(ar){letter-spacing:0;line-height:1.45}.lede:lang(ar),.prose:lang(ar){line-height:1.7}@media
+(prefers-reduced-motion:no-preference){.btn{transition:filter 150ms
+ease-out,transform 150ms ease-out}@supports (animation-timeline:view()){.show
+.device{animation:mf-rise linear
+both;animation-timeline:view();animation-range:entry 0% cover 36%}@keyframes
+mf-rise{from{transform:perspective(1400px) rotateX(8deg)
+translateY(32px)}to{transform:perspective(1400px) rotateX(0deg)
+translateY(0)}}}}
+</style>
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src
+'sha256-5xnR5fRmEFAB8L/5D2bBrQ7Od/07Wl2LsRSc1M7tZxg='
+'sha256-cbnVj2TaQ6gsg1vfT1saUFoAjqvUNiXxq7hjQKsBuSQ='; style-src
+'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
+'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src
+'self'; base-uri 'none'; form-action 'self'">
+<script src="/mf-en-index.js" defer
+ integrity="sha256-cbnVj2TaQ6gsg1vfT1saUFoAjqvUNiXxq7hjQKsBuSQ="></script>
+<script src="/mf-menu.js" defer
+ integrity="sha256-5xnR5fRmEFAB8L/5D2bBrQ7Od/07Wl2LsRSc1M7tZxg="></script>
+<link rel="canonical" href="https://mubinflow.ae/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MubinFlow">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://mubinflow.ae/en/">
+<meta property="og:title" content="MubinFlow - Insurance Brokers and MubinFlow -
+Marketing">
+<meta property="og:description" content="MubinFlow - Insurance Brokers brings
+every side of a brokerage into view. MubinFlow - Marketing covers your company's
+marketing needs from one place. Each product is a complete system for one
+sector, covering everything a business in it needs. Built for UAE businesses of
+every size, in Arabic and English.">
+<meta property="og:image"
+content="https://mubinflow.ae/assets/share-en-home.jpg">
+<meta property="og:image:alt" content="MubinFlow: Complete business systems
+built for the work you do.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MubinFlow - Insurance Brokers and MubinFlow
+- Marketing">
+<meta name="twitter:description" content="MubinFlow - Insurance Brokers brings
+every side of a brokerage into view. MubinFlow - Marketing covers your company's
+marketing needs from one place. Each product is a complete system for one
+sector, covering everything a business in it needs. Built for UAE businesses of
+every size, in Arabic and English.">
+<meta name="twitter:image"
+content="https://mubinflow.ae/assets/share-en-home.jpg">
+<script
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/#webpage","url":"https://mubinflow.ae/en/","name":"MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020and\u0020MubinFlow\u0020-\u0020Marketing","description":"MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020brings\u0020every\u0020side\u0020of\u0020a\u0020brokerage\u0020into\u0020view.\u0020MubinFlow\u0020-\u0020Marketing\u0020covers\u0020your\u0020company's\u0020marketing\u0020needs\u0020from\u0020one\u0020place.\u0020Each\u0020product\u0020is\u0020a\u0020complete\u0020system\u0020for\u0020one\u0020sector,\u0020covering\u0020everything\u0020a\u0020business\u0020in\u0020it\u0020needs.\u0020Built\u0020for\u0020UAE\u0020businesses\u0020of\u0020every\u0020size,\u0020in\u0020Arabic\u0020and\u0020English.","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}}]}</script>
+<!-- mf-harden:start -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#10151c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400.8974b3c6.woff2"
+as="font" type="font/woff2" crossorigin>
+<style data-mf-harden>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-400.8909904a.woff2)
+format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-500.f3779f1e.woff2)
+format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;font-synthesis:none;src:url(/fonts/inter-latin-600.f9a06e79.woff2)
+format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:IBM Plex Sans
+Arabic;font-style:normal;font-weight:400;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-400.8974b3c6.woff2)
+format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:IBM Plex Sans
+Arabic;font-style:normal;font-weight:500;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-500.b08a6feb.woff2)
+format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:IBM Plex Sans
+Arabic;font-style:normal;font-weight:600;font-display:swap;font-synthesis:none;src:url(/fonts/ibm-plex-sans-arabic-arabic-600.1587ea03.woff2)
+format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
+div:nth-child(1) > div:nth-child(2) > p:nth-child(1){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
+div:nth-child(3) > div:nth-child(1) > figure:nth-child(1) >
+figcaption:nth-child(2){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
+div:nth-child(3) > div:nth-child(1) > figure:nth-child(2) >
+figcaption:nth-child(2){color:#6b6f74 !important}
+</style>
+<!-- mf-harden:end -->
+</head>
+<body class="p-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="/en/"><img src="/assets/mubinflow-wordmark-paper.svg"
+width="5739" height="795" alt="MubinFlow" fetchpriority="high"></a>
+<button type="button" class="menu" popovertarget="site-menu">Menu</button>
+<nav class="nav" id="site-menu" popover aria-label="Pages">
+<a href="/en/">Home</a>
+<a href="/en/#products">Products</a>
+<a href="/en/marketing.html">Marketing</a>
+<a href="/en/about.html">About</a>
+<a href="/en/contact.html">Contact</a>
+</nav>
+<a class="lang" lang="ar" hreflang="ar" href="/ar/">العربية</a>
+</div></header>
+<main id="main">
+<section class="hero st sty-hero">
+<div class="sty-say">
+<h1>Complete business systems built for the work you do.</h1>
+<p class="lede"><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Insurance Brokers</span></span> brings every side of a brokerage into
+view. <span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span> covers your company's marketing needs from one
+place.</p>
+<div class="acts"><a class="btn"
+href="/en/contact.html?product=insurance-brokers#contact">Book a <span
+class="nm" dir="ltr"><span>MubinFlow -</span> <span>Insurance
+Brokers</span></span> demo</a><a class="btn alt"
+href="https://mubinflow-marketing-staging.onrender.com" data-mf-block="count"
+data-count="marketing_start_clicked" data-lang="en">Start <span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Marketing</span></span></a></div>
+</div>
+<div class="sty-stage">
+<div class="sty-stand sty-a">
+<div class="sty-name"><a href="/en/insurance-brokers.html"><span
+class="st-name"><span dir="ltr"><span class="nm" dir="ltr"><span>MubinFlow
+-</span> <span>Insurance Brokers</span></span></span> <span
+class="st-live"><i></i>Live</span></span></a><p class="sty-note">Example: demo
+with fictional data</p></div>
+<div class="sty-set"><div class="sty-shot sty-desk" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-broker-home-half.webp 1440w,
+/assets/sty-broker-home.webp 2880w" sizes="(min-width: 64rem) 46vw,
+100vw"></source><img src="/assets/sty-broker-home.webp" width="2880"
+height="1800" alt="MubinFlow - Insurance Brokers, Example: demo with fictional
+data" fetchpriority="high"></picture></div><div class="sty-phone sty-turn"><div
+class="sty-shot " dir="ltr"><picture><source type="image/webp"
+srcset="/assets/sty-home-pay-half.webp 585w, /assets/sty-home-pay.webp 1170w"
+sizes="(min-width: 64rem) 13vw, 40vw"></source><img
+src="/assets/sty-home-pay.webp" width="1170" height="2340" alt="MubinFlow -
+Insurance Brokers, Example: demo with fictional data"
+fetchpriority="high"></picture></div><div class="sty-shot "
+dir="ltr"><picture><source type="image/webp"
+srcset="/assets/sty-home-company-pay-half.webp 585w,
+/assets/sty-home-company-pay.webp 1170w" sizes="(min-width: 64rem) 13vw,
+40vw"></source><img src="/assets/sty-home-company-pay.webp" width="1170"
+height="2340" alt="MubinFlow - Insurance Brokers, Example: demo with fictional
+data" fetchpriority="high"></picture></div></div></div>
+</div>
+<div class="sty-stand sty-b">
+<div class="sty-name"><a href="/en/marketing.html"><span class="st-name"><span
+dir="ltr"><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></span> <span
+class="st-live"><i></i>Live</span></span></a><p class="sty-note">Example: demo
+with fictional data</p></div>
+<div class="sty-set"><div class="sty-shot sty-desk" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-marketing-concepts-half.webp 800w,
+/assets/sty-marketing-concepts.webp 1600w" sizes="(min-width: 64rem) 46vw,
+100vw"></source><img src="/assets/sty-marketing-concepts.webp" width="1600"
+height="824" alt="MubinFlow - Marketing, Example: demo with fictional data"
+fetchpriority="high"></picture></div><div class="sty-phone"><div class="sty-shot
+" dir="ltr"><picture><source type="image/webp"
+srcset="/assets/sty-marketing-concepts-phone-half.webp 537w,
+/assets/sty-marketing-concepts-phone.webp 1074w" sizes="(min-width: 64rem) 13vw,
+40vw"></source><img src="/assets/sty-marketing-concepts-phone.webp" width="1074"
+height="1376" alt="MubinFlow - Marketing, Example: demo with fictional data"
+fetchpriority="high"></picture></div></div></div>
+</div>
+</div>
+</section>
+<section class="sty-sec sty-light sty-rec">
+<div class="sty-words">
+<h2>What makes our products different?</h2>
+<div><p>We build all-in-one business solutions. Most business software sells
+separate modules, such as sales or accounts. Each of our products instead covers
+the whole of a business in its sector, bringing workflow and reporting into one
+smart system, with less paperwork and less manual work.</p></div>
+</div>
+<div class="sty-switch"><label><input type="radio" name="sty-rec" id="rec-claim"
+checked><span>A claim</span></label><label><input type="radio" name="sty-rec"
+id="rec-person"><span>A client</span></label><label><input type="radio"
+name="sty-rec" id="rec-company"><span>A company</span></label></div>
+<div class="sty-panels">
+<div class="sty-panel p-claim"><figure class="sty-view sty-wide"><div
+class="sty-glass"><div class="sty-shot " dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-view-claim-broker-half.webp 1280w,
+/assets/sty-view-claim-broker.webp 2560w" sizes="(min-width: 64rem) 62vw,
+100vw"></source><img src="/assets/sty-view-claim-broker.webp" width="2560"
+height="1640" alt="Gives your brokerage team a shared home for sales, service,
+claims and finance work." loading="lazy"></picture><i class="sty-ring"
+aria-hidden="true"
+style="inset-inline-start:18.75%;inset-block-start:12.35%;inline-size:7.68%;block-size:2.38%;--n:0"></i><i
+class="sty-ring" aria-hidden="true"
+style="inset-inline-start:76.36%;inset-block-start:46.95%;inline-size:4.66%;block-size:3.54%;--n:1"></i></div></div><figcaption>Gives
+your brokerage team a shared home for sales, service, claims and finance
+work.</figcaption></figure>
+<figure class="sty-view sty-mine"><div class="sty-glass"><div class="sty-shot "
+dir="ltr"><picture><source type="image/webp"
+srcset="/assets/sty-view-claim-client-half.webp 585w,
+/assets/sty-view-claim-client.webp 1170w" sizes="(min-width: 64rem) 20vw,
+80vw"></source><img src="/assets/sty-view-claim-client.webp" width="1170"
+height="1755" alt="Lets your customers start an insurance claim and follow its
+progress from their own app." loading="lazy"></picture><i class="sty-ring"
+aria-hidden="true"
+style="inset-inline-start:8.46%;inset-block-start:71.96%;inline-size:83.08%;block-size:4.36%;--n:0"></i><i
+class="sty-ring" aria-hidden="true"
+style="inset-inline-start:29.23%;inset-block-start:90.43%;inline-size:16.68%;block-size:4.36%;--n:1"></i></div></div><figcaption>Lets
+your customers start an insurance claim and follow its progress from their own
+app.</figcaption></figure></div>
+<div class="sty-panel p-person"><figure class="sty-view sty-wide"><div
+class="sty-glass"><div class="sty-shot " dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-view-person-broker-half.webp 1280w,
+/assets/sty-view-person-broker.webp 2560w" sizes="(min-width: 64rem) 62vw,
+100vw"></source><img src="/assets/sty-view-person-broker.webp" width="2560"
+height="1640" alt="Gives your brokerage team a shared home for sales, service,
+claims and finance work." loading="lazy"></picture><i class="sty-ring"
+aria-hidden="true"
+style="inset-inline-start:23.65%;inset-block-start:35.61%;inline-size:5.37%;block-size:2.74%;--n:0"></i></div></div><figcaption>Gives
+your brokerage team a shared home for sales, service, claims and finance
+work.</figcaption></figure>
+<figure class="sty-view sty-mine"><div class="sty-glass"><div class="sty-shot "
+dir="ltr"><picture><source type="image/webp"
+srcset="/assets/sty-view-person-client-half.webp 585w,
+/assets/sty-view-person-client.webp 1170w" sizes="(min-width: 64rem) 20vw,
+80vw"></source><img src="/assets/sty-view-person-client.webp" width="1170"
+height="2340" alt="Lets your customers start an insurance claim and follow its
+progress from their own app." loading="lazy"></picture><i class="sty-ring"
+aria-hidden="true"
+style="inset-inline-start:18.55%;inset-block-start:14.10%;inline-size:24.53%;block-size:4.23%;--n:0"></i><i
+class="sty-ring" aria-hidden="true"
+style="inset-inline-start:8.46%;inset-block-start:31.03%;inline-size:83.08%;block-size:3.27%;--n:1"></i></div></div><figcaption>Lets
+your customers start an insurance claim and follow its progress from their own
+app.</figcaption></figure></div>
+<div class="sty-panel p-company"><figure class="sty-view sty-wide"><div
+class="sty-glass"><div class="sty-shot " dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-view-company-broker-half.webp 1280w,
+/assets/sty-view-company-broker.webp 2560w" sizes="(min-width: 64rem) 62vw,
+100vw"></source><img src="/assets/sty-view-company-broker.webp" width="2560"
+height="1640" alt="Gives your brokerage team a shared home for sales, service,
+claims and finance work." loading="lazy"></picture><i class="sty-ring"
+aria-hidden="true"
+style="inset-inline-start:21.33%;inset-block-start:42.32%;inline-size:68.43%;block-size:5.37%;--n:0"></i><i
+class="sty-ring" aria-hidden="true"
+style="inset-inline-start:21.33%;inset-block-start:50.61%;inline-size:64.62%;block-size:5.37%;--n:1"></i></div></div><figcaption>Gives
+your brokerage team a shared home for sales, service, claims and finance
+work.</figcaption></figure>
+<figure class="sty-view sty-mine"><div class="sty-glass"><div class="sty-shot "
+dir="ltr"><picture><source type="image/webp"
+srcset="/assets/sty-view-company-portal-half.webp 585w,
+/assets/sty-view-company-portal.webp 1170w" sizes="(min-width: 64rem) 20vw,
+80vw"></source><img src="/assets/sty-view-company-portal.webp" width="1170"
+height="2340" alt="Lets your corporate clients view their vehicle fleet and send
+vehicle changes to their account handler." loading="lazy"></picture><i
+class="sty-ring" aria-hidden="true"
+style="inset-inline-start:4.10%;inset-block-start:39.17%;inline-size:91.79%;block-size:6.54%;--n:0"></i></div></div><figcaption>Lets
+your corporate clients view their vehicle fleet and send vehicle changes to
+their account handler.</figcaption></figure></div>
+</div>
+</section>
+<section class="sty-sec sty-warm sty-moment">
+<div class="sty-words">
+<a href="/en/marketing.html"><h2 class="st-name"><span dir="ltr"><span
+class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></span> <span
+class="st-live"><i></i>Live</span></h2></a>
+<div><p>Our smart system prepares your social posts, ads, logos, websites and
+SEO and GEO content (written for Google search and for smart assistants). You
+approve every piece before it is used.</p><a class="btn alt"
+href="https://mubinflow-marketing-staging.onrender.com" data-mf-block="count"
+data-count="marketing_start_clicked" data-lang="en">Start <span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Marketing</span></span></a></div>
+</div>
+<ul class="sty-wall" tabindex="0" aria-label="MubinFlow - Marketing, Example:
+demo with fictional data">
+<li style="--r:0.940"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-idea-4-half.webp 249w,
+/assets/sty-idea-4.webp 498w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-idea-4.webp" width="498" height="530"
+alt="MubinFlow - Marketing, Example: demo with fictional data"
+loading="lazy"></picture></div></li>
+<li style="--r:0.871"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-idea-5-half.webp 249w,
+/assets/sty-idea-5.webp 498w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-idea-5.webp" width="498" height="572"
+alt="MubinFlow - Marketing, Example: demo with fictional data"
+loading="lazy"></picture></div></li>
+</ul>
+<p class="sty-note">Example: demo with fictional data</p>
+</section>
+<section class="sty-end" id="start">
+<h2>Use our systems to run your business</h2>
+<p class="sty-answer">Each product is a complete system for one sector, covering
+everything a business in it needs. Built for UAE businesses of every size, in
+Arabic and English.</p>
+<ul>
+<li><p class="st-name"><span dir="ltr"><span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Insurance Brokers</span></span></span>
+<span class="st-live"><i></i>Live</span></p><p>Book a <span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Insurance Brokers</span></span> demo to
+see the system set up around your lines of business.</p><a class="btn"
+href="/en/contact.html?product=insurance-brokers#contact">Book a <span
+class="nm" dir="ltr"><span>MubinFlow -</span> <span>Insurance
+Brokers</span></span> demo</a></li>
+<li><p class="st-name"><span dir="ltr"><span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Marketing</span></span></span> <span
+class="st-live"><i></i>Live</span></p><p>For your company's marketing, press
+Start <span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span> to open the app. You approve every piece of work
+and see what was done and its cost.</p><a class="btn"
+href="https://mubinflow-marketing-staging.onrender.com" data-mf-block="count"
+data-count="marketing_start_clicked" data-lang="en">Start <span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Marketing</span></span></a></li>
+</ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<nav class="nav"><a href="/en/privacy.html">Privacy</a>
+<a href="/en/terms.html">Terms</a><a class="lang" lang="ar" hreflang="ar"
+href="/ar/">العربية</a></nav>
+<!-- Icons: Font Awesome Free 6.7.2, fontawesome.com/license/free, CC BY 4.0 -->
+<ul class="social"><li><a
+href="https://www.instagram.com/quotesdone.technologies" rel="me noopener"
+lang="en" aria-label="Instagram"><svg viewBox="0 0 448 512" width="22"
+height="22" fill="currentColor" aria-hidden="true"><path d="M224.1 141c-63.6
+0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141
+224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5
+74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9
+0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1
+27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9
+0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7
+35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7
+67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8
+388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7
+2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7
+9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1
+9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9
+132.1z"/></svg></a></li><li><a
+href="https://www.linkedin.com/company/quotesdone/" rel="me noopener" lang="en"
+aria-label="LinkedIn"><svg viewBox="0 0 448 512" width="22" height="22"
+fill="currentColor" aria-hidden="true"><path d="M100.28
+448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1
+107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9
+448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69
+76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28
+61.9 111.28 142.3V448z"/></svg></a></li><li><a
+href="https://www.tiktok.com/@quotesdone.technologies" rel="me noopener"
+lang="en" aria-label="TikTok"><svg viewBox="0 0 448 512" width="22" height="22"
+fill="currentColor" aria-hidden="true"><path
+d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></li><li><a
+href="https://youtube.com/@quotesdone.technologies" rel="me noopener" lang="en"
+aria-label="YouTube"><svg viewBox="0 0 576 512" width="22" height="22"
+fill="currentColor" aria-hidden="true"><path d="M549.655
+124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22
+64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412
+132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284
+47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321
+42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305
+11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739
+81.205-142.739 81.201z"/></svg></a></li><li><a
+href="https://www.facebook.com/share/1Bm84ttJGy/" rel="me noopener" lang="en"
+aria-label="Facebook"><svg viewBox="0 0 512 512" width="22" height="22"
+fill="currentColor" aria-hidden="true"><path d="M512 256C512 114.6 397.4 0 256
+0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1
+39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2
+15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512
+256h0z"/></svg></a></li></ul>
+<p>MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.
+DET Dubai Trader Licence No. 1633275 © 2026 QuotesDone Technologies</p>
+</div></footer>
+</body>
+</html>
+

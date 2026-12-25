@@ -8,7 +8,7 @@ compliance is claimed. Each read ends with its why-not field.
 
 ## 1. Sahab Mobile: a 20-second voice-over with subtitles
 
-Piece: reel voice-over, Arabic voice `ar-AE-HamdanNeural` [S9907],
+Piece: reel voice-over, a generated Arabic voice,
 adult audience in the UAE. Script line 3: `احصل على ٥٠ جيجا بـ ٩٩ درهماً`
 ("get 50 GB for 99 dirhams"). Subtitle for line 3:
 `احصل على ٥٠ جيجابايت مقابل ٩٩ درهماً فقط` (40 characters with spaces).
@@ -21,7 +21,8 @@ Reading by method ([read a voice-over](read-a-voice-over.md)):
    one by one); ask for the read-back. `جيجا` against `جيجابايت`: the
    subtitle and the voice differ in length, not in meaning.
 4. Subtitle: 40 characters is under the 42 a line [S9900]. At 2.5
-   seconds that is 16 characters a second, under 20 [S9900]. Pass.
+   seconds that is 16 characters a second, within the 17 for a
+   phone-first film. Pass.
 5. Lockup: the Arabic name sits right of the Latin on screen; the
    brief names Arabic as lead. Finding F1, level 3, order.
 6. Telecom claim `فقط` and the price: route to the editor for the

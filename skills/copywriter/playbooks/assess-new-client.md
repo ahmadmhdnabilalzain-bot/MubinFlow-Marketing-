@@ -132,8 +132,9 @@ than every service page.
 
 ## Choosing
 
-- Five looks or fewer for the whole task: home, the goal page, one
-  service page, about, then the second-language page, in that order.
+- Few looks: the task gives the count (at most twelve at the client's
+  pages); spend them on home, the goal page, one service page, about,
+  then the second-language page, in that order.
 - A site behind a sign-in or a booking wall: write "not seen" for it;
   never grade from memory.
 - A regulated sector: grade the claims first; the wording of the
@@ -173,4 +174,4 @@ Each of these passes on evidence:
 
 ## Effort expected
 
-Up to five looks and a dozen reads; an assessment of two to four pages.
+The looks the task gives and a dozen reads; an assessment of two to four pages.

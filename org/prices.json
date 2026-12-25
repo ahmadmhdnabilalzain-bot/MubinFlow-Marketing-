@@ -1,8 +1,12 @@
 {
   "note": [
-    "Fixed selling prices, plain AED, no VAT (4io). Engine mirrors it.",
+    "Fixed selling prices, plain AED, no VAT (4io). The one place that",
+    "holds one: the engine and the checkout read this file. A price of",
+    "0 means not set yet, never free (5ca): a live order stops before",
+    "payment, a practice order runs through at 0.",
     "Scheduling is inside the content packages (4ul); the ads management",
-    "service has no price here: it is quoted (4un, 4uo)."
+    "service has no price yet. A row marked held waits for its measured",
+    "cost (4ro): dry runs may use it, a live order never."
   ],
   "currency": "AED",
   "vat": "none",
@@ -10,7 +14,7 @@
     {
       "id": "social-package-1",
       "name": "Social media package 1",
-      "price": 5000,
+      "price": 0,
       "per": "package",
       "ledger": [
         "4hj"
@@ -19,7 +23,7 @@
     {
       "id": "social-package-2",
       "name": "Social media package 2",
-      "price": 8000,
+      "price": 0,
       "per": "package",
       "ledger": [
         "4hj"
@@ -27,8 +31,9 @@
     },
     {
       "id": "seo-geo",
+      "held": true,
       "name": "SEO, GEO, AEO, AIO and SXO",
-      "price": 1500,
+      "price": 0,
       "per": "package",
       "ledger": [
         "4ho",
@@ -37,8 +42,9 @@
     },
     {
       "id": "logo-identity",
+      "held": true,
       "name": "Logo and full identity",
-      "price": 1500,
+      "price": 0,
       "per": "once",
       "ledger": [
         "4ho"
@@ -46,26 +52,19 @@
     },
     {
       "id": "website",
+      "held": true,
       "name": "Website",
-      "price": 2000,
+      "price": 0,
       "per": "once",
       "ledger": [
         "4ho"
       ]
     },
     {
-      "id": "hosting",
-      "name": "Hosting on Cloudflare, lean plan",
-      "price": 500,
-      "per": "year",
-      "ledger": [
-        "4hs"
-      ]
-    },
-    {
       "id": "extra-card-name",
+      "held": true,
       "name": "Extra business card name",
-      "price": 10,
+      "price": 0,
       "per": "name",
       "ledger": [
         "4hz"

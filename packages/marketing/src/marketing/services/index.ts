@@ -14,6 +14,7 @@ export * from "./make-attempts";
 export * from "./make-attempts-store";
 export * from "./make-routes";
 export * from "./finish-types";
+export { marketingRunPackGates } from "./toolhost-pack-gates";
 export { marketingFinishAct } from "./toolhost-finish";
 export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";
@@ -26,15 +27,20 @@ export * from "./orchestrator-steps";
 export * from "./worker";
 export * from "./intake";
 export * from "./intake-chat";
+export * from "./intake-chat-history";
 export * from "./intake-chat-apply";
 export * from "./intake-chat-facts";
 export * from "./intake-chat-fields";
 export * from "./intake-chat-positioning";
 export * from "./intake-chat-profile";
 export * from "./intake-chat-sign";
+export * from "./intake-chat-watch";
+export * from "./intake-release";
 export * from "./intake-chat-sets";
 export * from "./intake-chat-scope";
 export * from "./intake-chat-study";
+export * from "./intake-needs";
+export * from "./intake-scrub";
 export * from "./intake-chat-social";
 export * from "./setup";
 export * from "./changes";
@@ -79,7 +85,6 @@ export type { GatePiece, GatePorts, GateResult }
 export * from "./prepublish";
 export * from "./prepublish-rules";
 export * from "./prepublish-schedule";
-export * from "./send-pass";
 export * from "./intake-guard-secrets";
 export * from "./intake-guard-hold";
 export * from "./intake-guard-cost";
@@ -173,7 +178,8 @@ export type {
 } from "./floor-guide";
 export {
   marketingFloorNamedBrand, marketingFloorSeatsRefusal,
-  MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
+  MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_CHECKER_MODEL,
+  MARKETING_FLOOR_WRITER, MARKETING_FLOOR_WRITER_MODEL,
 } from "./floor-guide-seats";
 export {
   CLAUDE_UNCAPPED_DURING_BUILD as MARKETING_CLAUDE_UNCAPPED_DURING_BUILD,

@@ -21,13 +21,14 @@ test('a title line of its own is the heading, printed once', () => {
 });
 
 test('English-only legal text makes no Arabic page', () => {
-  const seo = { titleEn: 'a', titleAr: 'ب' };
-  const two = (h) => ({ english: `# ${h}\n\nx`, arabic: `# ${h}\n\nx` });
+  const words = (body, ar = body) => ({ en: { body, seoTitle: 'a' },
+    ar: { body: ar, seoTitle: 'ب' } });
+  const two = (h) => ({ text: words(`# ${h}\n\nx`) });
   const plan = sitePlanOf({ pages: [{ name: 'Home' }, { name: 'Privacy' }],
     languages: { languages: ['English', 'Arabic'] } },
-  { pages: [{ path: '/', heading: 'Home', seo, ...two('Home') },
-    { path: '/privacy', heading: 'Privacy', seo, englishOnly: true,
-      english: TEXT, arabic: 'notice' }] });
+  { pages: [{ path: '/', heading: 'Home', ...two('Home') },
+    { path: '/privacy', heading: 'Privacy', englishOnly: true,
+      text: words(TEXT, 'notice') }] });
   assert.deepEqual(plan.faults, []);
   assert.deepEqual(targets(plan).map((t) => t.file),
     ['en/index.html', 'ar/index.html', 'en/privacy.html']);
@@ -45,7 +46,8 @@ test('no answer block is asked of a legal page', () => {
 
 test('the maker\'s name in a legal title is no part of the heading', () => {
   const page = (path, titleAr, english, arabic) => ({ path, heading: 'Terms',
-    seo: { titleEn: 'Terms | Quill Works', titleAr }, english, arabic });
+    text: { en: { body: english, seoTitle: 'Terms | Quill Works' },
+      ar: { body: arabic, seoTitle: titleAr } } });
   const plan = sitePlanOf({ pages: [{ name: 'Home' }, { name: 'Terms' }],
     languages: { languages: ['English', 'Arabic'] } }, { pages: [
     { ...page('/', 'ب', '# Home\n\nx', '# ب\n\nx'), heading: 'Home' },

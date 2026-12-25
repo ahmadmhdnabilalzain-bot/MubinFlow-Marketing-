@@ -5,6 +5,7 @@
 // has an encoder for it (hevc_videotoolbox, macOS only). Where there is
 // none the .mov is left out and the reason is carried to the page; the
 // WebM and the sequence are the floor. Nothing is faked.
+import { CLASSES, rateFault } from './frame-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -29,9 +30,9 @@ export async function alphaBuild(props, inner, ctx) {
     + `${list.length}`], extra: {} };
   if (list.length > FRAMES_MAX) return { faults: [`${at} holds ${
     list.length} frames; at most ${FRAMES_MAX}`], extra: {} };
-  const fps = Number(props.fps ?? 24);
-  if (!(fps >= 1 && fps <= 60)) return { faults: [`alpha-loop: "fps" is `
-    + 'a number from 1 to 60'], extra: {} };
+  const fps = Number(props.fps ?? CLASSES.animation.deliver);
+  if (rateFault('animation', fps)) return { faults: [`alpha-loop: "fps" `
+    + rateFault('animation', fps)], extra: {} };
   const tag = crypto.createHash('sha256').update(list.join('|'))
     .digest('hex').slice(0, 8);
   const out = path.join('media', `alpha-${tag}`);

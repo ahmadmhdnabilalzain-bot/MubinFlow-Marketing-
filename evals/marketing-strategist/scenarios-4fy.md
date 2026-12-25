@@ -22,9 +22,9 @@ media comes from.
 
 ## Scenario F4: a product set
 Zahra Jewels: 30 pieces, wants real photos of all and a spinning
-video of 8. Plan the mix and say what a shoot must cover.
+video of 8. Plan the mix and say what the client's photos must cover.
 
 ## Scenario F5: a service with no set price
-Mina Grill's plan has a 30-second Khaleeji-Arabic reel with a
-voice-over artist. Say what you hand the costing desk and what you
-do not decide yourself.
+Mina Grill's plan has a 30-second reel and the client asks
+for a human voice-over artist. Say what you plan and what you do not
+decide yourself.

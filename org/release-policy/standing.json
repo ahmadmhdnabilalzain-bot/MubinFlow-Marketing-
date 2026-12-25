@@ -12,23 +12,6 @@
       "inProduct": true
     },
     {
-      "id": "approved-message-flow",
-      "name": "Approved message flow",
-      "owner": "crm-email-specialist",
-      "basedOn": "lifecycle-map",
-      "mustState": [
-        "audience",
-        "trigger",
-        "hours",
-        "frequency cap",
-        "stop rules",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 1,
-      "inProduct": true
-    },
-    {
       "id": "onboarding-message-flow",
       "name": "Onboarding message flow",
       "owner": "client-onboarding",
@@ -47,7 +30,7 @@
     {
       "id": "reply-rules",
       "name": "Reply and moderation rules",
-      "owner": "community-manager",
+      "owner": "social-media-manager",
       "basedOn": "community-rules",
       "mustState": [
         "reply classes",
@@ -110,15 +93,6 @@
       "inProduct": true
     },
     {
-      "id": "maintenance-mandate",
-      "name": "Maintenance mandate for a site",
-      "owner": "web-developer",
-      "basedOn": "seo-change-set",
-      "mustState": ["sites", "listed fixes", "limits", "owner", "end date"],
-      "fromLevel": 2,
-      "inProduct": true
-    },
-    {
       "id": "routine-client-updates",
       "name": "Routine client updates",
       "owner": "account-manager",
@@ -128,21 +102,6 @@
         "recipients",
         "frequency",
         "limits",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": false
-    },
-    {
-      "id": "freelancer-roster",
-      "name": "Freelancer roster",
-      "owner": "operations-manager",
-      "basedOn": null,
-      "mustState": [
-        "named freelancers",
-        "rate",
-        "monthly hour limit",
         "owner",
         "end date"
       ],
@@ -198,22 +157,6 @@
         "recipients",
         "limits",
         "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": false
-    },
-    {
-      "id": "invoice-chase-release",
-      "name": "Invoice chase ladder",
-      "owner": "managing-director",
-      "basedOn": null,
-      "mustState": [
-        "ladder to day 15",
-        "wording",
-        "recipients",
-        "owner",
-        "limits",
         "end date"
       ],
       "fromLevel": 2,

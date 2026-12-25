@@ -26,20 +26,23 @@ async function queued<T>(records: ServiceRecords, key: string,
   try { return await fn(); } finally { done(); }
 }
 
+/** Null when `wait` is false and another holds it. */
 async function leased<T>(records: ServiceRecords, key: string,
-  fn: () => Promise<T>, ttlMs: number): Promise<T> {
+  fn: () => Promise<T>, ttlMs: number, wait: boolean):
+Promise<{ value: T } | null> {
   // a store that cannot change a record in one step has one process
-  if (!records.change) return fn();
+  if (!records.change) return { value: await fn() };
   const owner = randomUUID();
   const take = () => records.change!<Lease>(LOCKS, key, (held) =>
     held && held.owner !== owner && held.until > Date.now() ? undefined
       : { owner, until: Date.now() + ttlMs });
   while ((await take())?.owner !== owner) {
+    if (!wait) return null;
     await new Promise((f) => setTimeout(f, 10));
   }
   const beat = setInterval(() => { void take().catch(() => undefined); },
     ttlMs / 3);
-  try { return await fn(); } finally {
+  try { return { value: await fn() }; } finally {
     clearInterval(beat);
     await records.change<Lease>(LOCKS, key, (held) =>
       held?.owner === owner ? { owner: "", until: 0 } : undefined);
@@ -48,6 +51,14 @@ async function leased<T>(records: ServiceRecords, key: string,
 
 export function withOrderLock<T>(records: ServiceRecords, key: string,
   fn: () => Promise<T>, o: LockOptions = {}): Promise<T> {
-  const run = () => leased(records, key, fn, o.ttlMs ?? 30_000);
+  const run = async () =>
+    (await leased(records, key, fn, o.ttlMs ?? 30_000, true))!.value;
   return o.local === false ? run() : queued(records, key, run);
+}
+
+/** Runs `fn` only if no one holds the key now, without waiting. */
+export function tryOrderLock<T>(records: ServiceRecords, key: string,
+  fn: () => Promise<T>, o: LockOptions = {}):
+Promise<{ value: T } | null> {
+  return leased(records, key, fn, o.ttlMs ?? 30_000, false);
 }

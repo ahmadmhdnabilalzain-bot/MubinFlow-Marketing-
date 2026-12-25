@@ -1,6 +1,7 @@
 # Template: logo-brief
 
-Artifact id `logo-brief`. Producer: Logo Designer. Sign-off: `creative-
+Artifact id `logo-brief`. Producer: Brand Identity Designer. Sign-off:
+`creative-
 director`. The discovery answers for the logo package.
 
 ```
@@ -41,8 +42,8 @@ director`. The discovery answers for the logo package.
 ## Check plan
 - A table: check, how, against which file, pass line, when; one row
   for each use above and each file to be built; rows not yet runnable
-  say which step builds the file ([check plan](../frameworks/
-  check-plan.md))
+  say which step builds the file ([check plan](
+  ../frameworks/check-plan.md))
 
 ## Trade mark note
 - The search is the client's own step, not ours; the statement is in

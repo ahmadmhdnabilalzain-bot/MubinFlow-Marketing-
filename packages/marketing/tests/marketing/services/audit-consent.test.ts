@@ -49,7 +49,7 @@ describe("the scope after a set-up step", () => {
       client: r.client, route: "website", state: "paid", inquiry: "brief-1",
       roundsUsed: 0, changes: [], openedAt: "2026-12-06T06:00:00Z",
       estimate: { sheetDate: "2026-12-01", rateDate: "2026-12-06",
-        price: "1500.00", roundsSold: 1,
+        price: "1500.00", roundsSold: 2,
         lines: [{ label: "pages", count: 3 }] },
       charge: uid(55), paidAt: "2026-12-06T06:00:00Z",
       terms: { version: "svc-1", wordingHash: "a".repeat(64),

@@ -11,7 +11,10 @@ const root = path.resolve(import.meta.dirname, '..');
 const dir = process.argv[2]
   ?? path.join(root, 'jobs', OWN.order, 'records');
 const records = fileRecords(dir);
-await openOwnOrder(records);
+// the owner's language answer is given on the command line (5bf)
+const asked = process.argv.indexOf('--languages');
+await openOwnOrder(records, asked < 0 ? undefined
+  : process.argv[asked + 1].split(','));
 const facts = await records.get('social-facts',
   `${OWN.client}/${OWN.order}`);
 console.log(`order ${OWN.order}: ${Object.keys(facts.perPeriod).join(', ')}`

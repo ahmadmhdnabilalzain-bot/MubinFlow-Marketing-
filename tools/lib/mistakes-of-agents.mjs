@@ -12,6 +12,10 @@ const read = (root, p) => {
   catch { return null; }
 };
 
+/** Whether a name is an agent: the lead, or a pack of skills/. */
+const isAgent = (root, name) => name === 'lead'
+  || fs.existsSync(path.join(root, 'skills', name));
+
 /** What is wrong with the list, as words; empty when it is sound. */
 export function mistakeProblems(list, root) {
   const out = [];
@@ -24,6 +28,9 @@ export function mistakeProblems(list, root) {
     for (const k of ['order', 'agent', 'what']) {
       if (!text(m[k])) at(`no ${k}`);
     }
+    for (const a of text(m.agent) ? join(m.agent).split(',') : []) {
+      if (!isAgent(root, a.trim())) at(`no agent called ${a.trim()}`);
+    }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(m.seen ?? '')) at('seen is not a date');
     if (text(m.what) && /\n/.test(join(m.what))) at('what is not one line');
     if (m.kind === 'client-correction') {
@@ -32,7 +39,8 @@ export function mistakeProblems(list, root) {
     }
     if (m.kind !== undefined) at(`unknown kind ${m.kind}`);
     if (!Array.isArray(m.fix) || m.fix.length === 0) at('no fix');
-    for (const f of m.fix ?? []) {
+    for (const [i, f] of (m.fix ?? []).entries()) {
+      if (m.fix.indexOf(f) !== i) at(`fix file ${f} listed twice`);
       if (read(root, f) === null) at(`fix file ${f} does not exist`);
     }
     const t = m.test;

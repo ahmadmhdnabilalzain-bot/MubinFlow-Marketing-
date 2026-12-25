@@ -1,0 +1,62 @@
+W-SITE-RULES: one order through the real step loop (design, motion,
+build), stand-in model, picture and film seams, no paid call.
+Script: docs/proof/w-site-rules-order-run.mjs (2026-12-24).
+The film is an ffmpeg gradient standing in for a made film.
+
+== RUN=ok
+website-design (order stood at website-design): ok
+website-motion (order stood at website-motion): ok
+website-build (order stood at website-build): ok
+record website-design {"routes":[{"kind":"film","why":"the offer is a process; a short film shows it"}],"references":["https://example.com/"]}
+record website-motion ["film.webm"]
+record website-build ["build/index.html"]
+stands at approve
+{
+ "routes": [
+  {
+   "kind": "film",
+   "why": "the offer is a process; a short film shows it",
+   "from": "website-motion record of this order, spend 0 USD",
+   "files": [
+    "assets/film.webm"
+   ]
+  }
+ ],
+ "references": [
+  "https://example.com/"
+ ]
+}
+
+== RUN=none
+website-design (order stood at website-design): failed website-design: it names none of live-3d, film or made-3d (5bb)
+stands at website-design
+
+== RUN=differs
+website-design (order stood at website-design): ok
+website-motion (order stood at website-motion): ok
+website-build (order stood at website-build): failed website-build: the design says film and no film file made for this order is in the build
+record website-design {"routes":[{"kind":"film","why":"the offer is a process; a short film shows it"}],"references":["https://example.com/"]}
+record website-motion []
+stands at website-build
+
+== site check on the order-built site
+site-bar-check http://localhost:4788/
+PASS  voids             largest empty 27.8% at 1440px, scroll y=0 (limit 33.3%)
+PASS  font sizes        375px: 3 sizes [18, 27, 36]; 1440px: 3 sizes [18, 27, 36]; max 7
+INFO  type ratio        375px: display 36 / body 18 = 2; 1440px: display 18 / body 18 = 1; below the 4:1 guide (info only)
+PASS  overflow          no sideways scroll in 6 stops
+PASS  states            all 0 tested of 0 change on hover and focus
+PASS  covered controls  0 controls reachable at their centre point
+PASS  placeholders      no placeholder text
+PASS  first frame       panel cover 375px: 0%; 1440px: 0%; limit 15%
+INFO  timing            LCP 60 ms; CLS 0
+PASS  rich media        carries film
+PASS  static fallback   reduced motion stops the scene; a still shows
+PASS  pure white        no opaque pure white
+PASS  preloader         no curtain over the page at 1000 ms
+PASS  cursor            native pointer kept on touch and reduced motion
+result: PASS (12 pass, 0 fail)
+
+== Lighthouse 13.9.1, served locally (not a public host)
+phone: speed 100 seo 100 accessibility 100 | LCP 0.6 s TBT 0 ms CLS 0 Total size was 60 KiB
+laptop: speed 100 seo 100 accessibility 100 | LCP 0.2 s TBT 0 ms CLS 0 Total size was 60 KiB

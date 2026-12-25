@@ -15,7 +15,8 @@ const OWN = [...PACKS,
   'docs/standards/skill-matrix-generation-specialist.md'];
 
 const OTHER_MODELS = new RegExp([
-  'higgsfield', '\\bkling\\b', 'seedance', 'runway', '\\bflux\\b', 'midjourney',
+  'higgsfield', '\\bkling\\b', 'seedance', 'runway',
+  '\\bflux\\b(?! 3\\.1)', 'midjourney',
   'firefly', 'hunyuan', '\\bltx\\b', '\\bgrok\\b', '\\bsoul id\\b',
   'seedream', 'gpt[ -]?image', 'recraft', 'nano banana (2|pro)',
   'gemini[- ]omni', 'omni flash', '\\bveo\\b', '\\bsora\\b', 'stable diffusion',
@@ -24,7 +25,8 @@ const OTHER_MODELS = new RegExp([
 const STALE = [
   [OTHER_MODELS, 'another generator is taught'],
   [/\bAI\b(?! (answer|Studio))/, 'the word AI for our own work (R7)'],
-  [/\bAED\b|price list|price sheet|unit prices/i, 'a price is taught (R2)'],
+  [/\bAED\b(?!\s+[58],000)|price list|price sheet|unit prices/i,
+    'a price is taught (R2)'],
   [/every (shot|plate|still)(?: and still)? (made )?twice/i,
     'every shot made twice (4k)'],
   [/reader panel|\[4cx pending\]|native reader/i, 'a person-in-the-loop check'],

@@ -23,8 +23,9 @@ The plan is written twice (order of work in the hand-offs standard).
    (outcome, drivers, diagnostics); add none. Done when every KPI has
    events, a source and a target.
 3. **Set targets with a basis.** Use the client goal for the outcome.
-   For drivers use last 90 days of data if it exists, otherwise a
-   benchmark tagged `[judgment]`. Done when each target shows its basis.
+   For drivers use last 90 days of data if it exists; an outside
+   benchmark (source, period and sample named) is a sanity check only,
+   never the target. Done when each target shows its basis.
 4. **Map outcomes to events.** For each outcome list where it is first
    recorded. Phone, WhatsApp, walk-in and CRM outcomes need a capture
    route (see decision rule below). Done when no outcome is "tracked
@@ -108,8 +109,9 @@ and judge standing against `low`, never against `high`.
   parameter first; web events alone will mislead.
 - **Too many KPIs.** More than 12 KPIs on the map means no one will
   read it. Merge or demote to diagnostics.
-- **No history.** Set a four-week learning period, mark targets
-  provisional and re-baseline after it.
+- **No history.** Set a learning period of 4 to 6 weeks, mark targets
+  provisional, re-baseline after it and take the full baseline at 13
+  weeks.
 - **Low volume.** If the outcome event fires fewer than about 30 times a
   month `[judgment]`, use a higher-volume proxy as the optimisation
   signal and keep the true outcome as the reporting KPI.

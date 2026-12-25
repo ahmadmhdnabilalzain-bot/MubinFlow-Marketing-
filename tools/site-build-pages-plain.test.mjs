@@ -9,7 +9,8 @@ import { composedFaults } from './lib/site-build/pages/index.mjs';
 import { legalPageBody } from './lib/site-build/pages/legal-page.mjs';
 
 const about = (english) => ({ name: 'About', key: 'about',
-  copy: { english, arabic: '' }, doc: { en: { sections: [[], []] } } });
+  copy: { text: { en: { body: english } } },
+  doc: { en: { sections: [[], []] } } });
 
 test('the Vision is worded as an aim, never as a fact', () => {
   assert.deepEqual(aboutFaults(about('We aim to be the strongest.')), []);

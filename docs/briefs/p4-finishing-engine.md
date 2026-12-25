@@ -39,7 +39,7 @@ proof the day a GPU machine and a licence exist.
    several angles; joins (cut, dissolve, dip to a colour, push,
    slide, wipe, zoom and whip with motion blur, a light leak or
    luma fade: say which you built and show each); the grade from
-   the suite's CDL and LUT in the compositor; picture and film
+   the suite's CDL and LUT in the film editor; picture and film
    layers with transparency over the film (titles and graphics
    come from the studio as files); sound on several tracks with
    levels, fades and ducking as the suite's mix plan gives them;

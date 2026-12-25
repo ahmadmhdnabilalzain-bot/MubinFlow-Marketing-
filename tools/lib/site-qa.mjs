@@ -1,6 +1,6 @@
 // The site QA gate (fix-site-qa): a built page must work, not only look
 // right. The page folder is served on this machine and opened in
-// headless Chromium at 390 and 1440 px, as a visitor would. Faults:
+// headless Chromium at each settled width, as a visitor would. Faults:
 // an uncaught or console error; a same-site request that fails or
 // answers 4xx/5xx; a control that is under 44 by 44 px, within 8 px of
 // another, covered, a dead link or throws when clicked; a form with no
@@ -14,15 +14,22 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { pageHeight, SITE_WIDTHS }
+  from '../../packages/contract/src/site-widths.mjs';
 import { CONTROLS, a11yRead, clickAll, focusProbe, readControls,
   readForms, readTraits } from './site-qa-dom.mjs';
 import { serve } from './site-qa-serve.mjs';
-import { readLoader, readPictures, readText } from './site-qa-read.mjs';
+import { readEdges, readLoader, readPictures, readText }
+  from './site-qa-read.mjs';
 import { contrastFaults, gapFaults, loaderFaults, motionFaults,
   pictureFaults } from './site-qa-more.mjs';
+import { requestWatch } from './site-qa-requests.mjs';
 import { motionRead } from './site-qa-motion.mjs';
 
-export const QA_WIDTHS = [390, 1440];
+export const QA_WIDTHS = SITE_WIDTHS;
+/** A phone held sideways is 844 wide and only 390 high. */
+export const viewportOf = (width) => ({ width,
+  height: pageHeight(width, 900) });
 export const MIN_TARGET = 44;
 const CHROMIUM = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
@@ -119,25 +126,39 @@ function watch(page, base, icons = []) {
       && !isOwnIconBlock(m.text(), icons))
       out.push(`console error: ${m.text()}`);
   });
-  page.on('requestfailed', (r) => here(r.url()) && out.push(
-    `request failed: ${r.url().slice(base.length)} `
-    + `(${r.failure()?.errorText})`));
   page.on('response', (r) => here(r.url()) && r.status() >= 400
     && out.push(`request failed: ${r.url().slice(base.length)} `
     + `answers ${r.status()}`));
-  return out;
+  return { out, settle: requestWatch(page, base, out) };
+}
+
+/** From this width the page's grid is narrower than the window, so
+ * nothing stands closer to a side than its margin, or WIDE_GUTTER. */
+const WIDE = 1440;
+const WIDE_GUTTER = 48;
+
+export function gutterFaults({ grid, out }, width) {
+  if (width < WIDE) return [];
+  const least = Math.min(grid, WIDE_GUTTER);
+  return out.filter((e) => e.gap < least).map((e) => `layout: `
+    + `${e.what} stands ${e.gap} px from the edge; keep the page's grid `
+    + 'margin');
 }
 
 /** One width: every check on the page as a visitor meets it. */
 async function checkWidth(browser, base, file, width, d, hrefs) {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 },
+  const ctx = await browser.newContext({ viewport: viewportOf(width),
     ...(width < 500 ? { isMobile: true } : {}) });
   try {
     const page = await ctx.newPage();
-    const out = watch(page, base, ownIcons(fs.readFileSync(file, 'utf8')));
     // `d.root` is the site folder of a page that sits in a subfolder
     const at = path.relative(d.root ?? path.dirname(path.resolve(file)),
       path.resolve(file)).split(path.sep).join('/');
+    // the motion read opens pages of its own: it runs beside the rest
+    const moved = motionRead(browser, base, at, width);
+    moved.catch(() => {}); // thrown where it is awaited, below
+    const { out, settle } = watch(page, base,
+      ownIcons(fs.readFileSync(file, 'utf8')));
     await page.goto(`${base}/${at}`,
       { waitUntil: 'domcontentloaded' });
     const early = await page.evaluate(readLoader);
@@ -153,15 +174,21 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
       ...await linkFaults(ctx, base, controls, hrefs),
       ...await tabFaults(page, controls),
       ...(await page.evaluate(a11yRead)).map((x) => `accessibility: ${x}`)];
+    // the page is measured at rest: nothing focused by the keyboard walk
+    await page.evaluate(() => { document.activeElement?.blur();
+      document.getAnimations().forEach((a) => {
+        try { a.finish(); } catch { /* an endless animation stays */ } }); });
     const more = [...loaderFaults([...new Set([...early,
       ...await page.evaluate(readLoader)])]),
     ...contrastFaults(await page.evaluate(readText)),
+    ...gutterFaults(await page.evaluate(readEdges), width),
     ...pictureFaults(await page.evaluate(readPictures))];
     await page.evaluate(clickAll);
     await page.waitForTimeout(100);
-    const m = await motionRead(browser, base, at, width);
+    const m = await moved;
     more.push(...motionFaults(m.normal),
       ...(m.reduced ? motionFaults(m.reduced) : []));
+    await settle(ctx);
     return [...out, ...rest, ...more].map((f) => `${width} px: ${f}`);
   } finally { await ctx.close(); }
 }

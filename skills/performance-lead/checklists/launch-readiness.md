@@ -37,14 +37,16 @@ Blocking: ranks 1 to 3. Ranks 4 and 5 are notes and never hold launch.
   client's own business; billing is the client's; access came from
   the client's Connect and yes, never a partner add, admin invite or
   shared login.
-- [ ] Two-factor sign-in is on for every admin; roles are least
-  privilege; the domain is verified.
-- [ ] The optimisation event is the deepest one that fires often
-  enough. Do not rank eight website events: Meta's help page, read 11
-  Dec 2026, says that ranking is gone [S38].
-- [ ] Server events carry the customer parameters the platform asks
-  for and an event ID for de-duplication; the match-quality score is
-  read from the dataset overview and sits at or above 6 [S39][S40].
+- [ ] Roles are least privilege; two-factor sign-in is advised, never a
+  blocker; the domain is verified, or the reason it is not is written.
+- [ ] The optimisation event is the deepest one that fires often enough.
+  Meta's developer page still names a limit of eight prioritised events [S38];
+  a help page read 11 Dec 2026 said web events are no longer ranked, so see
+  what Events Manager offers.
+- [ ] Server events carry the customer parameters the platform asks for and an
+  event ID for de-duplication; the match-quality score is read (out of 10) and
+  improved where it is low [S39][S40]; no target score was found on either
+  page.
 - [ ] Ads are uploaded early enough for review (allow a day or more)
   and the start is scheduled after approval.
 

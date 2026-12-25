@@ -1,0 +1,18 @@
+== voice eleven_v4, call: draft, 14033 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== voice eleven_v4, call: review, 14086 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== voice eleven_v4, call: adjust, 14135 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sound eleven_text_to_sound_v3, call: draft, 14047 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sound eleven_text_to_sound_v3, call: review, 14100 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sound eleven_text_to_sound_v3, call: adjust, 14149 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sound music_v2_5, call: draft, 14034 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sound music_v2_5, call: review, 14087 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sound music_v2_5, call: adjust, 14136 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes

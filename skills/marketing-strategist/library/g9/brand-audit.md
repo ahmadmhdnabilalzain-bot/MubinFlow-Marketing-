@@ -16,8 +16,8 @@ itself, and end with at most five actions.
 4. Promise and proof: write the promise as the buyer would; list the
    proof present and absent.
 5. Voice: read twenty lines against [voice strategy](voice-strategy.md).
-6. Buyers: eight to ten interviews ([method](interview-method.md))
-   and a read of reviews in Arabic and English.
+6. Buyers: eight to ten interviews the client runs
+   ([method](interview-method.md)) and a read of reviews in Arabic and English.
 7. Rivals: three rivals, same inventory, lighter.
 8. Health: use [brand tracking](brand-tracking.md) measures where a
    sample exists; otherwise state what is unknown.

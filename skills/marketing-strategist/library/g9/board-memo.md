@@ -36,8 +36,7 @@ Arabic. Name the assumption that would change the answer.
 - Each figure has a source and a date.
 - The memo says what we do not know.
 - A reader outside the project can restate the ask.
-- The Creative Director and Performance Lead reviews are in the header
-  before sign-off.
+- The Creative Director's review is in the header before sign-off.
 
 ## Failure modes
 
@@ -47,5 +46,5 @@ cost; a favourable range with no low case.
 ## Choosing
 
 - Two-page memo: fits a decision with money attached.
-- Slide deck: fits a live presentation; send the memo first.
+- Slide deck: fits the client's own presentation; send the memo first.
 - One-page note: fits a small spend under a pre-agreed limit.

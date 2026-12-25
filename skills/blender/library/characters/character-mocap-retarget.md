@@ -1,5 +1,9 @@
 # Characters: motion capture, retargeting and cycles
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read: 2026-12-13 from the Blender 5.3 manual, MediaPipe and the
 repositories' own files; read again in full 2026-12-14. Re-read that day: the
 LICENSE files of FreeMoCap (AGPL-3.0), MediaPipe (Apache-2.0), Retarget and
@@ -152,9 +156,9 @@ Traps:
 
 ## Cycles: walk, run, idle
 
-Rules of thumb at 24 fps [judgment]:
-- Walk: one full cycle (two steps) in 24 to 32 frames; run: 16 to
-  20 frames; a calm idle: 120 to 240 frames, with breathing.
+Rules of thumb at 30 fps [judgment]:
+- Walk: one full cycle (two steps) in 30 to 40 frames; run: 20 to
+  25 frames; a calm idle: 150 to 300 frames, with breathing.
 - Key the four poses: contact, down, passing, up, then offset
   arms against legs and the head against the hips.
 - Make the loop seamless: first and last frame equal, and a Cycles

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const at = (f) => JSON.parse(fs.readFileSync(new URL(
-  `../jobs/mubinflow-ae-site/${f}`, import.meta.url), 'utf8'));
+  `../jobs/fixtures-own-site/${f}`, import.meta.url), 'utf8'));
 
 export function briefFaults(brief, order) {
   const b = brief.body;

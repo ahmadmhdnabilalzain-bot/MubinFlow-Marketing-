@@ -89,7 +89,7 @@ use it to hold Al Ain budget while Abu Dhabi, whose technicians are
 
 ## Example opening
 
-"Daleel is on track for 540 to 590 booked jobs in August against 600
+"Daleel is slightly behind: 540 to 590 booked jobs in August against 600
 (AED 36 per booked job, ceiling AED 45). We are cutting Abu Dhabi
 search by 30 per cent this week because technicians are 94 per cent
 booked, and we need Mariam to confirm the Al Ain diary by Thursday."

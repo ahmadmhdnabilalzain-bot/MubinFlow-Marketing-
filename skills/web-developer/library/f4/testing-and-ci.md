@@ -95,8 +95,9 @@ pipeline from "GitHub Actions"; the choice from "Choosing".
 - Trap: updating snapshots blindly (`--update-snapshots`) turns the
   test into a rubber stamp. Review the image diff in the pull request.
 - Depart when: the design is changing weekly (baselines churn) or the page is
-  mostly motion; check by eye at the
-  [eight widths](../../playbooks/eight-widths.md) instead.
+  mostly motion; check by eye at [every width of the
+  list](../../playbooks/eight-widths.md) (320, 390, 768, 1024, 1440, 1920 px and
+  a phone held sideways) instead.
 
 ## GitHub Actions
 
@@ -117,7 +118,9 @@ pipeline from "GitHub Actions"; the choice from "Choosing".
   Playwright `globalTimeout` so Playwright stops first and the
   report is written. [S5427][S18923]
 - Deploys: preview per pull request on the host's own integration; production
-  only from the main branch, behind an environment with a required reviewer (see
+  only from the main branch, behind a release gate on our own site; a client
+  releases
+  their own (4rz) (see
   [staging and rollback](../../frameworks/staging-and-rollback.md)).
 - Trap: caching `node_modules` instead of the npm cache hides lock
   drift. Cache `~/.npm` and still do the clean install.
@@ -143,7 +146,7 @@ npx tsc --noEmit
   many templates. Misfit: a campaign page live for six weeks.
 - No automated tests: fits a static brochure edited by the client in a
   builder. Say so in the hand-over and rely on the pre-launch QA
-  checklist and monitoring.
+  checklist; the guide tells the client what to watch (4rz).
 
 ## Quality gate
 

@@ -32,6 +32,10 @@ export async function fileAllowed(seat: Seat, client: string,
   return clientMayOpen(seat, client, ref);
 }
 
+export const typeOf = (ref: string) =>
+  TYPES[ref.split(".").pop()?.toLowerCase() ?? ""]
+  ?? "application/octet-stream";
+
 export async function readFile(client: string, ref: string) {
   const k = await kit();
   const g = await k.ports.files.read(client, ref);

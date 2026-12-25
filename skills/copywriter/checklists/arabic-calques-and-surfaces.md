@@ -24,7 +24,8 @@ use them, and use the fix.
 - مقهى: plain and common in Gulf print; no restriction. كافيه and the
   brand's own word are also fine.
 - قم بـ، يتم، توجد: newsreader verbs. Use the plain verb.
-- تسوّق الآن: a command with no gender. Write تسوّقي/تسوّقوا من التطبيق.
+- تسوّق الآن: a masculine command to everyone. Write تسوّقي (women) or
+  تسوّقوا (mixed) من التطبيق.
 
 Add every new calque the Arabic Editor or the Gulf reader finds to
 your own list in the deliverable.

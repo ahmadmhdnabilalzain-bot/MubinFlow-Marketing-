@@ -8,7 +8,10 @@ out why a page does not rank. Do this before writing or optimising.
 1. Search the term in the target market: set country to the UAE, device
    to mobile, language to the one the audience uses; use a clean browser
    profile. Search in Arabic and in English separately. Done when you
-   have saved the page top to bottom.
+   have saved the page top to bottom. `web_search` returns links only,
+   with no device view, map pack or AI answer: for those ask the
+   client's team to search on a phone in the UAE and send screenshots,
+   or write "not seen".
 2. Record the features: map pack, shopping results, video carousel,
    "People also ask", AI answer, featured snippet, forums, news.
 3. Record the top 10 organic results by page type: category page,

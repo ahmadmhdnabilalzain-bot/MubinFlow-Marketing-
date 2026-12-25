@@ -82,10 +82,14 @@ describe("posting hours", () => {
       { from: "10:00", to: "13:00" });
   });
   it("gives a morning B2B window outside Ramadan, and the prayer gap", () => {
-    const h = hours({ audience: "b2b", date: "2026-12-14" });
+    const h = hours({ audience: "b2b", date: "2026-12-18" });
     expect(h.ramadan).toBe("out");
     expect(h.windows[0]).toMatchObject({ from: "09:00", to: "12:00" });
     expect(h.avoid[0]).toMatchObject({ from: "12:30", to: "14:00" });
+  });
+  it("keeps the prayer gap to Fridays", () => {
+    expect(hours({ audience: "b2b", date: "2026-12-14" }).avoid)
+      .toEqual([]);
   });
   it("invents no consumer window outside Ramadan", () => {
     const h = hours({ date: "2026-12-14" });

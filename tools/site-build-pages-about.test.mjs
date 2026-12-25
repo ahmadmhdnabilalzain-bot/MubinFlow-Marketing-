@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { aboutBody } from './lib/site-build/pages/about.mjs';
+import { storyFamily } from './lib/site-build/story/about.mjs';
 import { scenePair } from './lib/site-build/pages/product-facts.mjs';
 import { appWindow } from './lib/site-build/pages/opening.mjs';
 
@@ -53,3 +54,16 @@ test('each language pairs the screens by its own captures\' shapes', () => {
   assert.deepEqual(scenePair(two, 'en').map((p) => p.id), ['b1', 'm1']);
   assert.deepEqual(scenePair(two, 'ar').map((p) => p.id), ['b2', 'm1']);
 });
+
+test('a product with no filed story does not undo the others\' pictures',
+  () => {
+    const told = { cover: { about: 'a' }, pictures: { a: { en: {
+      src: 'img/told-about.png', w: 1600, h: 1000 } } } };
+    const two = { first: { groups: ['Brokers', 'Marketing', 'Projects']
+      .map((n) => group(n, [])) },
+    stories: { Brokers: told, Marketing: told } };
+    const html = storyFamily(two, 'en', 'About');
+    assert.equal(html.match(/class="ab-one"/g).length, 2);
+    assert.equal(storyFamily({ ...two, stories: { Brokers: told } }, 'en',
+      'About'), null);
+  });

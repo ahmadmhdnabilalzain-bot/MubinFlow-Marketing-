@@ -20,8 +20,7 @@ each item: a screenshot or export, dated.
       move).
 - [ ] Agent tokens are scoped to one client or function, expire, and
       were rotated within 90 days.
-- [ ] Freelancer accounts have an expiry date in the future and a
-      live contract.
+- [ ] Time-limited accounts have an expiry date in the future.
 - [ ] Break-glass credentials exist, are held by two people and were
       tested this quarter.
 - [ ] New external users or sharing links in the last month were

@@ -34,7 +34,8 @@ Allowed (permissive list):
 - @theatre/core 0.7.2, Apache-2.0. Not seen (its studio editor was not
   checked).
 
-Owner decision (not on the permissive list):
+Owner decision (not on the permissive list). GSAP has since been
+ruled out: it is not used on any site.
 
 - gsap 3.15.1 with ScrollTrigger and SplitText: "Standard no charge"
   licence. Seen: Lando (3.13.0), Igloo (3.12.5), Abeto (3.11.5), Zentry

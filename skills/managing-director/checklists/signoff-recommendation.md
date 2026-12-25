@@ -66,7 +66,7 @@ date, and the recommendation is returned to the account manager.
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
 - [ ] A social-media client has two packages (16 and 30 pieces) at the
-      fixed prices of AED 5,000 and 8,000, the signed `cost-model`
+      price the table holds (none yet, 5ca: no figure), the signed `cost-model`
       checked for margin, and the recommendation says the plans are
       made and, after the choice, the agency generates.
 
@@ -77,8 +77,8 @@ with a reason.
 ## Signing the `win-plan`
 
 It is the agency's own paper and goes to no client. Sign it only when
-the four reviews are in (creative director, social media manager,
-performance lead, trend analyst).
+the three reviews are in (creative director, social media manager,
+performance lead).
 
 - [!] Every figure in it rests on a reading the host holds; none is the
   maker's own arithmetic.

@@ -1,5 +1,10 @@
 # Hybrid plan: a shoot and generation in one film
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. Topic T53. The decision to generate, shoot or
 composite one shot is in `video-production/ai-video.md` and in the
 generation specialist pack (composite-or-generate). This file is the

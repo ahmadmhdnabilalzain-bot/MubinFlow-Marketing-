@@ -20,10 +20,11 @@ runtime dependencies, about 20 kB of script).
    data in `src/mock/script.js`. Keep `src/mock/` for tests only once a
    real route exists.
 3. `site_workspace` act `build`, then `preview`. Check the page with
-   `site_check` (eight widths) and `site_look` or `web_capture` at 375
-   and 1440, in English and Arabic (`?lang=ar`), with reduced motion on
-   and off. Add `?open` to land straight in the conversation, and
-   `?speed=8` to replay replies eight times faster.
+   `site_check` (every width of the list: 320, 390, 768, 1024, 1440, 1920 px and
+   a phone held sideways) and `site_look` or `web_capture` at 390 and 1440, in
+   English and Arabic (`?lang=ar`), with reduced motion on and off. Add `?open`
+   to land straight in the conversation, and `?speed=8` to replay replies eight
+   times faster.
 4. For a live model, add the server route described below; the page
    needs no change.
 
@@ -255,8 +256,8 @@ information.
 6. Browser test tools refuse to click `aria-disabled` buttons; force the
    click to test the fallback message.
 7. This sandbox has no Arabic font but DejaVu Sans, which shapes Arabic
-   correctly yet looks plain. Judge Arabic type on a device with Noto
-   Naskh or Noto Sans Arabic.
+   correctly yet looks plain. Load IBM Plex Sans Arabic (or the
+   brand's face) before judging Arabic type.
 8. A composer fixed to the foot hides the options of the newest turn
    unless the scroll accounts for its height.
 9. The first design (side panel, rounded cards, pills) broke the owner's

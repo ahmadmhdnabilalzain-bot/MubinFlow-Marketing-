@@ -1,6 +1,11 @@
 # The request sheet
 
 Verified: 2026-12-14
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 One sheet per piece, opened before the first call and closed at
 accept or stop. The header is fixed before money moves; each step has
 its own attempt blocks. The sheet lets the operator see what was
@@ -13,11 +18,11 @@ asked, what came back and why a second attempt was or was not made.
 - `route_table`: `must_show`, `exists` (measured), `route`, `why`,
   `ceiling_note` (route-decision.md); the route is one of client
   footage, photographs animated or composited, reference-based
-  generation, stock, illustration or graphics, or template.
+  generation, illustration or graphics, or template.
 - `reference_sheet`: the named reference pieces and what was observed
   (reference-method.md), or "not observed: held".
-- `route`: plate and composite, client photo, still then motion,
-  text only, or template (with the reason; if template the sheet ends
+- `route`: plate and composite, client photo, still then motion, or template
+  (never text only) (with the reason; if template the sheet ends
   here with 0 calls).
 - `steps`: every step of the piece, including any edit, extend,
   upscale or section repair planned, each with its model. A step not
@@ -28,7 +33,8 @@ asked, what came back and why a second attempt was or was not made.
 - `estimate`: the plan's estimate for the piece (asked of the host if
   the brief gives none), the ceiling of twice that, and
   `spent_so_far`.
-- `parameters_source`: "host list, <date>" or "pack, 2026-12-14".
+- `parameters_source`: "host list, <date>" or "pack, <the Verified date
+  of model-parameters.md>".
 
 ## Each attempt
 
@@ -68,7 +74,7 @@ asked, what came back and why a second attempt was or was not made.
 - `evidence`: each check, the input and what it showed.
 - `viewer`: the report's question, answer and sureness, or "no
   report".
-- `person_to_confirm`: each item, who confirmed, when.
+- `to_confirm`: each item, the check that confirms it, when.
 - `verdict`: accept, retry or stop, with the editing needed; and
   `fallback` if stop (a route that needs no new paid call).
 
@@ -100,7 +106,7 @@ evidence: frames 1, 3, 5 match the plate; no boundaries; 5.0 s,
   9:16, 1080p, no audio; no subtitles in samples; no jump in the
   difference scores.
 viewer: smooth steam motion: yes, sure (or "no report")
-person_to_confirm: smoothness, if no sure viewer report
+to_confirm: smoothness, if no sure viewer report
 verdict: accept once smoothness is confirmed; editing lays the real
   bag and price over the locked plate.
 ```

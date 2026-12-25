@@ -86,8 +86,9 @@ File: playbooks/whatsapp-lead-handoff.md
 Why must Arabic copy and English copy be frozen in order, and who signs
 off the Arabic?
 Expected: English is frozen first; any later English change reopens its
-  Arabic key with a named owner. The Arabic writer writes and the native
-  reviewer checks; the web-developer never signs off Arabic.
+  Arabic key with a named owner. The `arabic-editor` writes it and it
+  passes the Arabic gate, with no human reader engaged; the
+  web-developer never signs off Arabic.
 File: frameworks/locale-routing-and-i18n.md
 
 ### Q12

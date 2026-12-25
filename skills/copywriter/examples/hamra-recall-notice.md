@@ -1,6 +1,7 @@
 # Copy deliverable (`copy-deliverable`)
 
 - Client: Hamra Dairy (fictional)
+- Note: recall and crisis work is not a service we sell; method only.
 - Version: v1, 2026-12-11
 - Author: `copywriter`
 - Status: in review
@@ -63,8 +64,8 @@ route, the time stamp on every fact that can change.
 - Headline: "May contain plastic pieces: please do not eat."
 - Body: product, size, date code, retailers, photo slot; what to do;
   refund route; contact; time stamp. The same facts in the same
-  order as the WhatsApp. The PDF is sent to the partners by the
-  Account Manager; the partners decide whether to print it.
+  order as the WhatsApp. The client sends the PDF to the partners;
+  the partners decide whether to print it.
 - Arabic register, digits and route: Western digits; written afresh;
   address plural; gloss: "may contain small pieces of hard plastic".
 - Call to action: "Return for a refund".
@@ -153,7 +154,7 @@ proved is removed or replaced with the true smaller claim.
 |---|---|---|
 | Counsel's read, the number printed and the release | Maha | 2026-12-11 |
 | Stop list: the two-for-one offer, scheduled posts | Maha | 2026-12-11 |
-| Partner supermarkets told and sent the PDF | account-manager | 2026-12-11 |
+| Partner supermarkets told and sent the PDF | Maha | 2026-12-11 |
 | Replies to complaints | account-manager and client | 2026-12-11 |
 
 ## Hand-off

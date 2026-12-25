@@ -5,6 +5,10 @@ Read 2026-12-11 from `docs.bfl.ml` (overview, video page, pricing) and
 FLUX 3.1 Video is a newer line with references (its page was not read in
 full; prices below come from the pricing page).
 
+Record only. Our films are made with Muse Video 2 or Happy Wan (not Prime),
+at 720p or 1080p, never 4K.
+FLUX video is not one of ours.
+
 ## FLUX 3 Video: `POST https://api.bfl.ai/v1/flux-3-video`
 
 - Header `x-key`. Async: the reply carries `id` and a `polling_url`;

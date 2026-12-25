@@ -201,8 +201,8 @@ describe("6. kinds that state no platform or no item", () => {
         }
       }
     });
-  it("sent-to-people and live-change keep today's behaviour", () => {
-    for (const kd of ["sent-to-people", "live-change"]) {
+  it("live-change keeps today's behaviour", () => {
+    for (const kd of ["live-change"]) {
       const c = classBy((x) => x.kind === kd && x.level2 === "standing"
         && !/reply|moderate/.test(x.id));
       expect(codeOf(marketingDecideAction(request(c)))).not.toBe(

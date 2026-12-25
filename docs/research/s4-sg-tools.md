@@ -1,5 +1,8 @@
 # S4 scout SG: the six tools, in detail
 
+Since ruled: Apify is dropped (4bu). The facts below are the record of
+the day, not a choice to make.
+
 Companion to `s4-sg-rival-study.md` (read 2026-12-06). Same marks:
 **[read]** page opened; **[search]** search summary only;
 **[not found]**. Quotations are fragments from a summariser; re-read

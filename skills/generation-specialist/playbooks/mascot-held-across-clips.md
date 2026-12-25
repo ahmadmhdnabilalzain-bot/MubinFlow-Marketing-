@@ -33,7 +33,7 @@ signs it before work. If the artwork is a person's likeness, see
      still of the scene as the start; for a mascot that recurs in many
      clips, reset from the sheet every third clip.
    - Sheet references only, for one or two clips.
-   Done when the identity id or the reference list is on the sheet and
+   Done when the reference list is on the sheet and
    three test stills agree with the sheet.
 4. Write the descriptor once: one fixed block with the name, the
    silhouette, the colour codes and the markers. Paste it whole into
@@ -61,13 +61,15 @@ signs it before work. If the artwork is a person's likeness, see
    mascot as a rig in Blender and render it; the character is then the
    same every frame. Check one proof frame against the sheet first.
 7. Voice: design one voice in ElevenLabs, save it once and reuse it for
-   every line. Where the mouth shows, fit lip movement with the lip-sync
-   tool on the finished clip, then check mouth against sound.
+   every line. No lip-sync tool moves a mouth on a finished clip: where
+   the mouth shows, Muse Video 2 or Happy Wan makes the speech in the
+   shot with that recorded voice; else the voice is off screen. Check
+   mouth against sound.
 8. Return shots with the sheet and the drift rows to the editor.
 
 ## Decision points
 
-- The mascot has no mouth or face: lip-sync is not needed; move it by
+- The mascot has no mouth or face: no speaking shot is needed; move it by
   body, and keep the voice as an off-screen line.
 - A clip over about 15 seconds: cut into shots; makers report drift in
   colour and proportion after that.
@@ -89,7 +91,7 @@ signs it before work. If the artwork is a person's likeness, see
 
 ## Output
 
-The mascot sheet, the model sheet, the identity id, shot rows with
+The mascot sheet, the model sheet, the reference list, shot rows with
 start stills, drift rows, and the voice id.
 
 ## Failure modes

@@ -34,6 +34,29 @@ export const unchanged = async (e: JobEnv, client: string,
 
 export type Stop = { order: string; step: string; why: string; at: string };
 
+/** A second stop after the senior seat's fresh read is an alarm to the
+ * owner (LEDGER 4er); any other stop is for the record only. */
+const mailOf = (client: string, s: Stop) => {
+  const alarm = s.why.includes("make-second-stop");
+  return { subject: `${alarm ? "ALARM, second stop" : "A step stopped"}: `
+    + `${s.order} ${s.step}`,
+  text: `${client}, order ${s.order}, step ${s.step}: ${s.why}. `
+    + (alarm ? "The senior seat's second read did not settle it. Nothing "
+      + "has been sent to the client."
+      : "For the record only: nothing waits for an answer.") };
+};
+
+/** The question only the client can answer, sent to them as the senior
+ * seat wrote it, once. */
+async function askClient(e: JobEnv, client: string, key: string,
+  s: Stop): Promise<void> {
+  const asked = /make-asks-client: (\{.*?\})/.exec(s.why)?.[1];
+  if (!asked) return;
+  const q = JSON.parse(asked) as { en: string; ar: string };
+  await queueClientMessage(e, { client, key: `ask/${key}`, kind: "question",
+    at: s.at, en: q.en, ar: q.ar });
+}
+
 /** Keeps the stop once for `key` and queues the operations mail. */
 export async function recordStop(e: JobEnv, client: string, key: string,
   s: Stop): Promise<void> {
@@ -41,13 +64,12 @@ export async function recordStop(e: JobEnv, client: string, key: string,
   if (await e.records.get("gave-up-told", rk)) return;
   console.warn(`gave up: ${client} ${s.order} ${s.step}: ${s.why}`);
   try {
+    await askClient(e, client, key, s);
     await e.ports.tellOperations?.({ id: `stop/${rk}`,
-      subject: `A step stopped: ${s.order} ${s.step}`,
-      text: `${client}, order ${s.order}, step ${s.step}: ${s.why}. `
-        + "For the record only: nothing waits for an answer." });
+      ...mailOf(client, s) });
   } catch (x) {
-    // no record yet, so the mail is queued on a later pass
-    console.warn(`operations mail not queued: ${String(x)}`);
+    // no record yet, so both are queued on a later pass
+    console.warn(`stop not told: ${String(x)}`);
     return;
   }
   await e.records.put("gave-up-told", rk, s);

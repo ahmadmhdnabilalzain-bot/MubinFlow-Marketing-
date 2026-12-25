@@ -1,0 +1,32 @@
+{
+  "card": "card-p-4",
+  "headline": "The whole working day, in one system",
+  "outcome": "held",
+  "reasons": [
+    "Projects drawing (G1): the red note beside the elevation is garbled, a malformed 'ELEVATIONS' over a second non-word that reads about as 'EFLATIONS'.",
+    "Projects drawing (G1): the title block under and beside 'CONSTRUCTION PLAN' is filled with half-formed pseudo-lettering, and many dimension figures are malformed.",
+    "Projects drawing (G1): a cut-off 'AN' shows on the lower sheet at the right edge.",
+    "Insurance Brokers screen (G1): the screen has been redrawn. The dark top bar reads as garbled text, and several small labels and lines are half-formed.",
+    "Marketing screen (G1): the language switch shows English followed by two Arabic labels, one of them malformed.",
+    "Phone screen (G1): the small chart labels and the footnote at the bottom are garbled."
+  ],
+  "rounds": 2,
+  "costUsd": 0.7471,
+  "seconds": 99,
+  "linesRead": [
+    "MubinFlow",
+    "The whole working day, in one system",
+    "From the first renewal to the last site record, MubinFlow runs the work of your sector: insurance broking, marketing, or building projects through to handover.",
+    "Start Marketing",
+    "Book a demo",
+    "MubinFlow - Insurance Brokers",
+    "MubinFlow - Marketing",
+    "MubinFlow - Projects",
+    "ELEVATIONS",
+    "EFLATIONS",
+    "CONSTRUCTION PLAN",
+    "DATE",
+    "SCALE",
+    "AN"
+  ]
+}

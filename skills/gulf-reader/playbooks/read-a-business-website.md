@@ -19,8 +19,8 @@ or reel use [read a piece](read-a-piece.md).
 ## What this read is
 
 A website is written in Modern Standard Arabic as an Arabic newspaper writes
-it: no dialect, no accent (ledger 4ke). Dialect belongs to a client's social
-media, decided per client. So the website read is not a dialect read. It asks
+it: no dialect, no accent (ledger 4ke), unless the client asked for a dialect
+(4rh). So the website read is not a dialect read. It asks
 four other questions of a UAE reader:
 
 1. Does this page treat Arabic as a first-class language?
@@ -52,17 +52,17 @@ uses it as the nearest official statement, not as a rule for private firms
 
 1. **Fix the reader and the page job.** Per page: who arrives, from where, to
    do what. Done when each page has a reader line.
-2. **Register check, one pass.** Any dialect marker, any accent spelling, any
-   chatty social-media phrasing on a site page is a finding at level 4: the
-   line is not wrong Arabic, it is the wrong register for this channel. Give no
-   dialect advice and offer no dialect fix; the fix is the standard word. Done
-   when each page is marked clean or has its findings.
-3. **Arabic parity.** Is there an Arabic page for every English page, with the
-   same claims, figures, prices and calls to action, and a language switcher on
-   every page that names each language in its own script? Is the Arabic
-   reachable as easily as the English? A site whose Arabic is thinner, later or
-   buried reads as an afterthought to an Arabic reader [judgment]. Done when
-   parity is stated per page.
+2. **Register check, one pass.** Any unasked dialect marker, any accent
+   spelling, any chatty social-media phrasing on a site page is a finding at
+   level 4: the line is not wrong Arabic, it is the wrong register for this
+   channel. Give no dialect advice and offer no dialect fix; the fix is the
+   standard word. Done when each page is marked clean or has its findings.
+3. **Arabic parity**, where the client chose both languages. Is there an Arabic
+   page for every English page, with the same claims, figures, prices and calls
+   to action, and a language switcher on every page that names each language in
+   its own script? Is the Arabic reachable as easily as the English? A site
+   whose Arabic is thinner, later or buried reads as an afterthought to an
+   Arabic reader [judgment]. Done when parity is stated per page.
 4. **Navigation and first screen.** Navigation words are at one level of
    formality across the menu, and the first screen speaks to the reader in
    respectful standard Arabic
@@ -102,7 +102,7 @@ uses it as the nearest official statement, not as a rule for private firms
 
 ## What you do not judge
 
-- Dialect or accent: there is none on a site; a marker is a register finding
+- Dialect or accent: none on a site unless asked; a marker is a finding
   (step 2), not a style opinion.
 - Spelling, grammar, numerals: the Arabic editor's job; you raise a doubt, they
   settle it.
@@ -161,7 +161,8 @@ Account Manager for the client's licence text.
 - Treating a government's preferred word list as law for a private firm, or
   ignoring it: use it as the respectful default and say which.
 - Giving a dialect rewrite when asked "make it more Emirati" on a site: decline
-  in one line, point to social media decisions per client.
+  in one line unless the client asked for that dialect. A dialect asked
+  for is written only; no generated voice speaks Emirati.
 
 Guidance for marketers, not legal advice; confirm with the regulator or counsel
 before acting.

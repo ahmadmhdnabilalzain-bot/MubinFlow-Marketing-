@@ -120,7 +120,9 @@ export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
     raf = requestAnimationFrame(tick);
   }
   function tick(now: number) {
-    raf = 0; size(); mx += (tx - mx) * .08; my += (ty - my) * .08;
+    raf = 0;
+    if (last && now - last < 14.7) { go(); return; }
+    size(); mx += (tx - mx) * .08; my += (ty - my) * .08;
     gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(uR, cv.width, cv.height);
     gl.uniform1f(uT, (now - t0) / 1000); gl.uniform2f(uM, mx, my);

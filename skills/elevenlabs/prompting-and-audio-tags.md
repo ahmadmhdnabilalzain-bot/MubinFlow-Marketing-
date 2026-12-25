@@ -111,11 +111,10 @@ of the whole page [S8][judgment]:
 
 - v4 or v3 delivery: tags and ellipses, no break tags; test each tag on
   the actual voice.
-- Multilingual v2 or Flash: `<break>` for pauses up to 3 s, at most
-  one per sentence; no audio tags.
-- A pause of an exact length (a 1.2 s beat before a price): a break
-  tag on a v2 model, or cut the silence in the edit on v4; do not
-  stack ellipses and hope.
+- Multilingual v2 or Flash (the adapter offers neither): `<break>` for
+  pauses up to 3 s, at most one per sentence; no audio tags.
+- A pause of an exact length (a 1.2 s beat before a price): cut the
+  silence in the edit; do not stack ellipses and hope.
 - Emphasis: one capitalised word per sentence, or re-order the
   sentence so the word falls last; italics and bold do nothing in
   speech.

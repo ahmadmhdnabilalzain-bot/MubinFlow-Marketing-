@@ -72,8 +72,8 @@ https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 
 - Source markets shape language: UAE residents and Arab visitors (Arabic
   first, family rooms, privacy) and other visitors each have habits;
-  set the language list from the property's booking data, not a guess
-  [judgment].
+  the languages are the client's answer on the order (5bf), advised
+  from the property's booking data, not a guess [judgment].
 - Arabic menus and room copy are written, not translated; names of
   dishes keep their Arabic and a clear English line. See copywriter
   sector file.
@@ -91,7 +91,8 @@ https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 - "From AED x" with no dates, taxes or fees stated; see compliance.
 - Family and nightlife creative served to the same audience.
 - Over-edited food that does not match the plate; detect by a
-  reviewer ordering the dish.
+  check against the client's photo of
+  the dish.
 - Discounting that wrecks rate integrity in peak weeks.
 
 ## Rules to check
@@ -113,7 +114,8 @@ date read before acting.
   offer copy.
 - graphic-designer `frameworks/sector-hospitality.md`: menus
   and room imagery.
-- video-production: food and room shoots; fasting-hour crew briefing.
+- video-production: food and room films from the client's own photos;
+  no shoot of ours.
 - compliance: alcohol, price and permit checks.
 - ppc-specialist and social-media-manager: booking-path campaigns.
 

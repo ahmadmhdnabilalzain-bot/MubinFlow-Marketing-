@@ -6,7 +6,7 @@ import { goLiveSite, rollbackSite, stageSite, type LiveInput, type Site }
 import { fakeCloudflare } from "./fake-cloudflare";
 import { approvalOf, build, ORIGIN, STAGING_ENV, store, tools }
   from "./launch-site";
-import { CLIENT, KEY, opts } from "./kit";
+import { CLIENT, KEY, opts, OWN } from "./kit";
 
 const cf = fakeCloudflare();
 const kit = tools();
@@ -17,7 +17,8 @@ const stage = (site: Site, stamp: string) => stageSite({ http: cf.http,
 const input = (site: Site, stamp: string,
   over: Partial<LiveInput> = {}): LiveInput => ({ site, stamp, tools: kit,
   options, host: { client: CLIENT, ref: "secret:site-host:abcd1234",
-    accountId: "theirs" }, domain: "demo.example", registrar: "Demo Names",
+    accountId: "theirs" }, own: OWN, domain: "demo.example",
+  registrar: "Demo Names",
   inbox: "inbox@demo.example", mailSending: true,
   approved: approvalOf(site), gates: "build record 1 filed",
   state: box.state, save: (s) => { box.state = s; }, ...over });

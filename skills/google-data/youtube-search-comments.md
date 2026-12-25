@@ -81,7 +81,7 @@ for themes; do not store comment text beyond the refresh limits
 (youtube-terms-errors.md), and never put a commenter's name or
 handle in a client deck.
 
-## Parts of the API the product cannot use
+## Parts outside the public-figures adapter
 
 - `captions.list` costs 50 units and `captions.download` 200
   [S12]; download needs the video owner's OAuth. Do not plan a
@@ -89,8 +89,9 @@ handle in a client deck.
   owner or from the file.
 - Analytics and Reporting APIs (impressions, watch time, revenue,
   audience geography) are separate services behind the owner's
-  consent [S24 treats them as Authorized Data]. Ask the client
-  to export from Studio.
+  consent [S24 treats them as Authorized Data]. A connected channel's
+  daily figures come from `packages/connect-youtube`; ask for a Studio
+  export for what it does not read.
 - `activities.list`, `subscriptions.list`, `playlists.list`,
   `videoCategories.list`, `i18nRegions.list`, `i18nLanguages.list`
   cost 1 unit each [S12].

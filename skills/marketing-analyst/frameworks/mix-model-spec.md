@@ -130,7 +130,7 @@ model), no holdout, `enable_aks` False [S14124].
 
 ## Choosing
 - Meridian: fits a geo panel, or a national series with test priors and
-  a team that can run Python; it needs the owner's compute and review.
+  a team that can run Python; its compute spend needs the owner's yes.
 - Robyn: fits an analyst who prefers its workflow; check that its
   version and docs are re-read before use.
 - No model, a test ladder instead: fits an account with under about

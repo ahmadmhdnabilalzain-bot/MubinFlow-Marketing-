@@ -32,7 +32,8 @@ export const MARKETING_ASPECT_DEFINITIONS: Record<MarketingFloorAspect,
     + "action",
   interaction: "buttons, links, forms and their states",
   forms: "fields, labels, errors and their states",
-  arabic: "right-to-left text set well, in the same quality as English",
+  arabic: "right-to-left text set well, in the same quality as English; "
+    + "scored only when the order holds Arabic",
   speed: "how fast it loads, from the measured figures",
   phone: "the phone experience as a whole",
 };
@@ -69,12 +70,20 @@ export type MarketingStandardsIn = {
   blind?: boolean;
 };
 
+/** Floor checks that only a web page can meet or fail: a post, a logo
+ * or an email is never marked on them. */
+const WEB_ONLY = new RegExp("^((nav|interact|speed|phone|layout|motion)-|"
+  + "(type-body-size|type-size-jump|colour-one-action|colour-pictures-carry|"
+  + "content-proof-near-offer|content-price-terms)$)");
+const WEB_KINDS: readonly string[] = ["page", "card-page", "concept"];
+
 /** The one block of standards for a kind of piece. Maker, reviewer and
  * judge prompts all carry exactly this text. */
 export function marketingStandardsBlock(i: MarketingStandardsIn): string {
   const aspects = marketingAspectsOf(i.kind).map((a) =>
     `- ${a}: ${MARKETING_ASPECT_DEFINITIONS[a]}`);
-  const guides = (i.guidelines ?? []).map((g) =>
+  const guides = (i.guidelines ?? []).filter((g) =>
+    WEB_KINDS.includes(i.kind) || !WEB_ONLY.test(g.id)).map((g) =>
     `- ${g.id}: ${g.sentence}`);
   const refs = marketingReferencesOf(i.kind).map((r) => r.id);
   return [`STANDARDS for a piece of kind ${i.kind}: the judge scores it `

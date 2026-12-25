@@ -50,7 +50,7 @@ break and Eid breaks drive family travel and leisure offers.
 ## Summer
 
 - Outdoor midday work is banned 15 Jun to 15 Sep, 12:30 to 15:00 [S16].
-  Relevant to delivery, field activation and shoot schedules.
+  Relevant to delivery, field activation and filming.
 - Dubai government ran a flexible summer pattern 29 Jun to 10 Sep 2026
   [S14]; expect slower B2B response in July and August [judgment].
 - Many residents travel in July and August [unverified]; test local
@@ -69,15 +69,13 @@ break and Eid breaks drive family travel and leisure offers.
 - Great Online Sale, 3-Day Super Sale, Great Dubai Summer Sale and the
   fashion seasons exist without published dates [S17].
 
-Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market
-2027, 3 May start [S19]; its 2026 edition moved to
-14 to 17 Sep, so confirm each year [S19]. Dubai Airshow 2027 is
-15 to 19 Nov [S72];
-Art Dubai Fair 2027 is 7 to 11 Apr [S73]. GITEX GLOBAL 2027 is
-announced by its organiser for 6 to 9 December 2027 at Dubai
-Exhibition Centre, Expo City [S19911]. The organiser's about page,
-opened 2026-12-14, still shows only 7 to 11 Dec 2026, so quote the
-2027 dates as announced and re-check before booking [S19911].
+Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market 2027, 3
+May start [S19]; its 2026 edition moved to 14 to 17 Sep, so confirm each year
+[S19]. Dubai Airshow 2027 is 15 to 19 Nov [S72]; Art Dubai Fair 2027 is 7 to
+11 Apr [S73]. GITEX GLOBAL 2027 is announced by its organiser for 6 to 9
+December 2027 at Dubai Exhibition Centre, Expo City [S19911]. The organiser's
+about page, opened 2026-12-14, still shows only 7 to 11 Dec 2026, so quote the
+2027 dates as announced and re-check before booking [S19911] [unverified].
 
 White Friday 2026: offers began 27 Nov 2026 beside Dubai's 3 Day Super
 Sale, 27 to 29 Nov [S93]. 2027 dates are not announced; retailers set
@@ -101,7 +99,7 @@ Pick the plan date by the kind of day, not by the habit of last year
 - Festival or retail season: the Dubai 2027 calendar [S17]; a season
   with no published date (White Friday, 3-Day Super Sale) is a task,
   not a date.
-- Trade show: the organiser's page; GITEX 2027 is unconfirmed.
+- Trade show: the organiser's page; GITEX 2027 is announced, re-check it.
 - Outdoor, delivery or field work in summer: midday ban 15 June to
   15 September, 12:30 to 15:00 [S16].
 

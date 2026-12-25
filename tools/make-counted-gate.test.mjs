@@ -77,7 +77,8 @@ test('am-13: make sends a counted brief back, then files the named',
     const file = openOrder(w.dir, {}, { job: 'client' });
     const o = { 'job-number': w.job, ...NAME };
     await run('make', file, 'business-read', o, inOrder(
-      writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+      writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
     const mk = (line, v) => {
       const i = briefInput(read(file), 'for-review', v, []);
       i.document.body.snapshot.serviceLines = [line];
@@ -102,7 +103,8 @@ test('am-13: a counted brief that stays counted files nothing',
     const file = openOrder(w.dir, {}, { job: 'client' });
     const o = { 'job-number': w.job, ...NAME };
     await run('make', file, 'business-read', o, inOrder(
-      writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+      writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
     const mk = (v) => {
       const i = briefInput(read(file), 'for-review', v, []);
       i.document.body.snapshot.serviceLines = [COUNTED];

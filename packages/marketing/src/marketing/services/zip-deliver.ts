@@ -41,7 +41,10 @@ export type MarketingZipInput = { client: string; job: string;
   reports: { scan: string; audit: string };
   /** The config and font licence files the licence lines are read with. */
   rights: AssetRightsContext;
-  keep: (fileName: string, bytes: Buffer) => string };
+  keep: (fileName: string, bytes: Buffer) => string;
+  /** The page frame-rate check of the site's files (rule 5ai): what
+   * stops the delivery; [] when the pages were measured and pass. */
+  pageRate: (files: readonly ZipEntry[]) => Promise<string[]> };
 
 /** The zip of a built site: its files, the set-up guide every website
  * zip carries (LEDGER 4rx), the reports when given, and the README. A
@@ -100,6 +103,8 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
     MarketingJobDelivery; message: MarketingClientMessage }> {
   const ok = await mayDeliver(env, i);
   if (!ok.ok) return ok;
+  const slow = await i.pageRate(i.files);
+  if (slow.length) return marketingRefuse("page-rate", slow.join("; "));
   const got = await marketingAssetLines(env.store, i.client, i.job,
     i.files, i.rights);
   if (got.problems.length) {

@@ -1,0 +1,77 @@
+W-GATES-REACH live proof, 2026-12-24: stored real orders through their
+gates. Real gate scripts; no model and no paid call. Lines are folded
+at 80 characters.
+
+Orders stored in jobs/: the website order and the social order. No ads
+or logo order is stored; the app look order holds no gated document. The
+social order's captions are run here as copy.
+
+Period comparison (tools/period-watch-dry-run.mjs, invented figures):
+July: Down 600 (20%): 2400, 3000 before. dates: the summer months
+October: Down 900 (30%): 2100, 3000 before. dates: no season
+National Day: Down 300 (10%): 2700, 3000 before.
+dates: the National Day period
+
+== website order: website-copy
+{
+ "faults": [],
+ "advice": [
+  "pages[7] arabic: tatweel misused: repeated, at a word edge or after a
+non-joining letter [S2] (at \"ـ\")",
+  "pages[7] arabic: tatweel misused: repeated, at a word edge or after a
+non-joining letter [S2] (at \"ـ\")",
+  "pages[7] arabic: tatweel misused: repeated, at a word edge or after a
+non-joining letter [S2] (at \"ـ\")",
+  "pages[1] arabic: reads as translated: والذي / والتي chain",
+  "pages[2] faq[2] answer ar: reads as translated: والذي / والتي
+chain",
+  "pages[2] faq[4] question ar: reads as translated: من خلال for \"by\"
+(connector)",
+  "pages[3] faq[1] answer ar: reads as translated: والذي / والتي
+chain",
+  "pages[4] arabic: reads as translated: والذي / والتي chain",
+  "pages[5] arabic: reads as translated: والذي / والتي chain",
+  "pages[6] arabic: reads as translated: والذي / والتي chain",
+  "pages[6] arabic: reads as translated: والذي / والتي chain",
+  "pages[6] arabic: reads as translated: والذي / والتي chain",
+  "pages[6] arabic: reads as translated: والذي / والتي chain",
+  "pages[6] arabic: reads as translated: والذي / والتي chain",
+  "pages[6] arabic: reads as translated: والذي / والتي chain",
+  "pages[7] arabic: reads as translated: والذي / والتي chain",
+  "pages[7] seo descriptionAr: reads as translated: والذي / والتي
+chain",
+  "firstScreen headline ar: reads as translated: والذي / والتي
+chain",
+  "contactForm question ar: reads as translated: والذي / والتي
+chain",
+  "pages[7] arabic: absolute promise \"دائمً\": say only what can be
+kept",
+  "pages[7] english: absolute promise \"always\": say only what can be kept",
+  "first screen headline: English has 10 words",
+  "first screen headline: aim for 2 to 4 words, unless these words were
+approved"
+ ]
+}
+== website order: measurement-plan
+{
+ "faults": [],
+ "advice": [
+  "retention: Retention is 12; standard maximum is 14. Set event data
+retention to 14 months on day one."
+ ]
+}
+== website order: built site, 24 files
+{
+ "faults": [],
+ "advice": [
+  "404.html: no-description: no meta description",
+  "404.html: no-jsonld: no JSON-LD structured data",
+  "security policy: no nonce or hash: allowlist only",
+  "security policy: no reporting endpoint"
+ ]
+}
+== social order: 2 captions as copy
+{
+ "faults": [],
+ "advice": []
+}

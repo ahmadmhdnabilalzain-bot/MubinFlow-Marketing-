@@ -1,6 +1,9 @@
 // One mount function for every scene block. It owns the canvas, the
 // renderer, the loop, visibility, resize, context loss and disposal;
 // a block only says what to build and how to draw one frame.
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 import type * as T from "three";
 import { isRtl, type Env } from "../capabilities";
 
@@ -44,6 +47,8 @@ export function mountBlock<O>(el: HTMLElement, env: Env, o: O,
     st.reason = why;
     el.dataset.form = "static";
     el.dataset.why = why;
+    // the page hides its poster while this is set
+    delete el.dataset.ready;
   };
   const ready = st.form === "static" ? Promise.resolve() :
     boot(el, env, o, build, st, q, meter, () => fallBack("slow")).then(
@@ -116,11 +121,11 @@ function run(ctx: Ctx, b: Built, st: St, meter: FrameMeter,
       renderer.setPixelRatio(st.dpr);
       fit();
     }
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const stop = () => { stopFrame(raf); raf = 0; };
   const go = () => { if (!raf && st.form !== "still") {
-    last = performance.now(); raf = requestAnimationFrame(tick); } };
+    last = performance.now(); raf = nextFrame(tick); } };
   const io = new IntersectionObserver((es) => {
     st.visible = es.some((e) => e.isIntersecting);
     if (st.visible) go(); else stop();
@@ -130,7 +135,8 @@ function run(ctx: Ctx, b: Built, st: St, meter: FrameMeter,
   const vis = () => (doc.hidden ? stop() : st.visible && go());
   doc.addEventListener("visibilitychange", vis);
   const lost = (e: Event) => { e.preventDefault(); stop();
-    ctx.el.dataset.form = "static"; st.form = "static"; };
+    ctx.el.dataset.form = "static"; st.form = "static";
+    delete ctx.el.dataset.ready; };
   ctx.canvas.addEventListener("webglcontextlost", lost);
   ctx.el.dataset.ready = "true";
   return () => {

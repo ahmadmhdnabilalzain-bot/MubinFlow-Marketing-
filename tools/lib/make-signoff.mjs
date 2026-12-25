@@ -7,6 +7,7 @@ import { conceptDocFaults } from './concept-set.mjs';
 import { signoffProblems } from './make-rules.mjs';
 import { returnSiteDoc } from './site-return.mjs';
 import { overName } from './client-bounds.mjs';
+import { approvedBefore, reopenForNewBrief } from './brief-reopen.mjs';
 import { SITE_APPROVAL, siteApproval, staleShown }
   from './site-approval.mjs';
 import { readText } from './read-text.mjs';
@@ -17,12 +18,14 @@ import {
 
 /** What the client's approval puts on the order: the record, the
  * document file with its approval, the order's lists. */
-function signOrder(fileName, order, artifact, who, typed, doc) {
+function signOrder(fileName, order, artifact, who, typed, doc, said) {
   const mark = order.awaiting.find((a) => a.artifact === artifact);
   fs.writeFileSync(waitFile(fileName, order, mark.doc), json({
     envelope: doc.envelope, body: doc.body }));
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
+    // the whole sentence the word was in, with the question and date
+    ...(said ? { said } : {}),
     round: 1, done: true,
     at: uae(Date.now()), files: [mark.doc], findings: 0, points: [],
     returns: 0, decidedBy: null, costUsd: 0,
@@ -93,7 +96,11 @@ async function signOne(fileName, artifact, opts, deps) {
     const done = await approveDoc(w, artifact, at.version ?? 1, who);
     if (!done.ok) return refuse([`signoff-store: ${done.message}`]);
     const doc = (await docOf(w, artifact, at.version ?? 1)).record;
-    signOrder(fileName, order, artifact, who, String(opts.typed), doc);
+    const amends = artifact === 'client-brief'
+      && await approvedBefore(w, at.version ?? 1);
+    signOrder(fileName, order, artifact, who, String(opts.typed), doc,
+      opts.said);
+    if (amends) await reopenForNewBrief(w, fileName, order);
     await logEvent(w, { kind: 'client', id: who.name }, 'client-approval',
       artifact, `${artifact}-v${at.version ?? 1}`, `${who.name} typed `
       + `the confirming word and approved ${artifact}`);

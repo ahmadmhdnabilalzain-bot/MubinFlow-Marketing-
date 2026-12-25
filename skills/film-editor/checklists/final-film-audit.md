@@ -1,5 +1,9 @@
 # Checklist: final film audit
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Before a `video-deliverable` goes to review, and for a reviewer who
 audits one. Items A1 to A14 are for a generated film; they sit beside the
 final check of the [video-editing](../../video-editing/SKILL.md) pack. Each
@@ -24,7 +28,8 @@ machine check, automated check, not applicable. A pass needs evidence.
 8. A8 Sound. The voice reads the approved words; loudness and true peak
    are measured on the master before the encode and on each export.
    Evidence: strings and numbers ([tools](../tools.md), loudness).
-9. A9 End. One call to action, held at least 24 frames. Evidence: frames.
+9. A9 End. One call to action; an end card holds its reading time plus
+   1 s, never under 2 s (price or terms: the longer sum). Evidence: frames.
 10. A10 Cover. Read at 120 pixels wide and at the grid crop; no claim on
     it that the film lacks. Evidence: the shrunk stills.
 11. A11 Versions. Each version holds the master's claims and no new one.

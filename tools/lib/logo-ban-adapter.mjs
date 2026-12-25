@@ -67,9 +67,13 @@ export function kitDelivery(files, route, sheet, slug) {
     guide: { en: guideText(guidePage('en', sheet.tradeName.en)),
       ar: guideText(guidePage('ar', sheet.tradeName.en)) },
     mark: { id: route.mark,
-      tags: LIB.marketingLogo(route.mark).tags },
+      tags: route.symbol ? [] : LIB.marketingLogo(route.mark).tags },
     route: { sector: sheet.sector }, client: sheet.tradeName.en,
-    spec: { origin: 'library-start', cut: route.cut, weight: 700 },
+    spec: { weight: 700, ...(route.symbol
+      // designed for this brand from its own written idea (5be)
+      ? { origin: 'generated', cut: { kind: 'generated-symbol',
+        note: route.symbol.idea.why } }
+      : { origin: 'library-start', cut: route.cut }) },
     library: [], delivered: [] };
 }
 

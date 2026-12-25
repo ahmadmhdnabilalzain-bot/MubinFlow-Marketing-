@@ -47,7 +47,7 @@ camera that rides or flies, read from "Camera cars and drones".
   location and rotation first (Alt-G, Alt-R); this is the documented
   cause of a car appearing off the road [S612].
 - Speed in kilometres an hour to metres a second: divide by 3.6.
-  90 km/h is 25 m/s; at 24 fps that is 1.04 m a frame.
+  90 km/h is 25 m/s; at 30 fps that is 0.83 m a frame.
 - Curve length: `spline.calc_length()` gave 169.19 m on the test road,
   equal to the sum of the evaluated polyline (169.2 m); the script uses
   it. Scale the result by the object's scale. [S620]

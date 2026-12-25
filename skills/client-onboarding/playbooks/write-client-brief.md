@@ -33,8 +33,9 @@ Output: `client-brief` using
    an unlabelled claim.
 2. Read every paper the client attached through `intake_read`: the
    trade licence, the company profile, brochures, price lists. Take
-   the legal name, address, licence number, issuing authority and TRN
-   from the licence, for the invoice only, and the stated services,
+   the legal name, address, licence number, issuing authority from the
+   licence, and the TRN from the licence or VAT certificate,
+   for the invoice only, and the stated services,
    places and contacts from the profile, as "stated by the client"
    with the paper and page they came from; never as "checked". A part
    marked unreadable, or a file left out, stays "Not known:" with the

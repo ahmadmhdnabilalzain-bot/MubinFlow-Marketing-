@@ -4,7 +4,7 @@ import {
 } from 'three';
 import { ROUTES, STATIONS } from './config.js';
 import { pickTier } from './tier.js';
-import { lightRig, loadHdri, loadStations, makeFloor } from './world.js';
+import { lightRig, loadHdri, loadStations, makeAir } from './world.js';
 
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 
@@ -28,7 +28,7 @@ export function createScene(canvas, opts = {}) {
   const scene = new Scene();
   const cam = new PerspectiveCamera(32, 1, 0.1, 80);
   const sun = lightRig(scene, r);
-  const ground = makeFloor(scene);
+  const ground = makeAir(scene);
   const models = [];
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const aim = { u: 0, bg: new Color(), focus: new Vector3() };
@@ -65,7 +65,6 @@ export function createScene(canvas, opts = {}) {
     pathAim.getPoint(u, aim.focus);
     cam.lookAt(aim.focus);
     ground.fogColor.lerp(aim.bg, 1 - Math.exp(-2 * dt));
-    ground.floorColor.copy(ground.fogColor);
     r.setClearColor(ground.fogColor);
     sun.target.position.copy(aim.focus).setY(0);
     sun.position.copy(sun.target.position).add(new Vector3(4, 7, 5));

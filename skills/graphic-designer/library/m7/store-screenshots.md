@@ -3,6 +3,8 @@
 Verified: 2026-12-14 (Apple and Google Play help pages read today; the
 size check ran here).
 
+Advice only: app-store listings are not a service we sell.
+
 Use when: an app, a booking tool or a game needs store listing
 screenshots. Not for: icons and share images (see [share image matrix](
 ../f1/share-image-matrix.md), [iconography](../f1/iconography.md));
@@ -60,8 +62,8 @@ and listing language"; check from "Ran here"; choice from "Choosing".
 
 ## Arabic and listing language
 
-- Make an Arabic set and an English set; the listing language sets the
-  text, and the screen inside shows the same language if the app has
+- Make a set in each language the client chose; the listing language
+  sets the text, and the screen inside shows the same language if the app has
   it. Mirror the layout for the Arabic set; the app's own screen
   mirrors only if the app does.
 - Arabic headline: longer by about 20 to 30 per cent in some lines

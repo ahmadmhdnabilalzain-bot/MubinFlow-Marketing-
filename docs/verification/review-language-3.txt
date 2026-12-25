@@ -1,0 +1,20 @@
+Review of 01802ad19c and of TikTok in two languages (5bf), 2026-12-24.
+
+Mended (what it was, what it is now):
+1. A TikTok ad carried both languages in one text. Now there is one ad
+   per language, on one campaign, one budget and one ad group
+   (docs.zernio.com/v2/ads/create-ad-account-ad, `adSetId`; read
+   2026-12-24).
+2. A post kept an earlier language after a newer release in English or
+   Arabic. Now it carries only the newer release's language.
+3. A post could take a picture tagged for a language it is not in,
+   other than Arabic or English. Now such a picture is left out.
+
+Proof (scripted vendor answers, no paid call and no live ad account):
+tests/review-ads-tiktok.test.ts (host-prod) records the two creates.
+The vendor's job result for the second ad has not been seen live.
+
+Tests (full vitest, tsc clean in each): contract 3951 passed;
+worker-service 1072 passed, 2 skipped, with generated files
+regenerated locally; marketing 3158 passed, 1 failed; host-prod 707
+passed, 1 failed, 4 skipped. Neither failure is in files changed here.

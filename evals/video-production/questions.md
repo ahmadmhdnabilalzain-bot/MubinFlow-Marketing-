@@ -108,7 +108,7 @@ What does EBU R 128 set as the broadcast programme loudness target and maximum
 true peak?
 
 Expected answer: -23 LUFS and -1 dBTP; short-form content has its own
-supplement (R 128 s1). [S13]
+supplement (R 128 s1). Social films are -14 LUFS, -1 dBTP. [S13]
 File: `editing.md` (points to `video-editing/loudness-standards.md`)
 
 ### Q14

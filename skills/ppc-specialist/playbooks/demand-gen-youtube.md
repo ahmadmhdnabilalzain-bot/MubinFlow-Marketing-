@@ -63,8 +63,8 @@ wants to replace Display campaigns.
   not budget; 50 conversions an arm; 50/50 split [S826]. When volume is
   short, test on a shallow goal such as add to cart [S826].
 - Measurement: brand, search and conversion lift exist for Demand Gen and
-  YouTube; Brand Lift in Demand Gen is on an allowlist [S808]. Ask the
-  Google representative before promising a study to a client.
+  YouTube; Brand Lift in Demand Gen is on an allowlist [S808]. Ask Google
+  in writing before promising a study to a client.
 - Creator videos: the creator partnerships hub in Google Ads manages
   sponsored creator video discovery and reporting for linked videos
   [S809]; permits and paid-use clauses still apply

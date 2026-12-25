@@ -2,7 +2,7 @@
 
 The second attempt of a step changes exactly one thing, chosen from
 the table below, and says what and why on the sheet. If the cause is
-the model, change the model, not the wording. If the cause cannot be
+the model, change the shot, not to a second model. If the cause cannot be
 named, or fits no single change, do not retry: take the fallback.
 Every row of the table is craft practice, not a provider statement
 [judgment] unless a source is tagged.
@@ -69,7 +69,8 @@ Voice [judgment]:
 
 - A number, date or price misread in the transcript. Cause: digits
   or the model's number reading. Change: write the figure as words;
-  if already words, change the model to Multilingual v2.
+  if already words, split it or add a pronunciation dictionary entry
+  and stay on v4 (the adapter offers no Multilingual v2).
 - A word wrong in the transcript, once the sound is confirmed (the
   transcriber may be the one in error). Cause: script or voice.
   Change: rewrite that sentence: attempt 2 of the same step, never a
@@ -124,8 +125,8 @@ The agent cannot detect these. They arrive in the viewer's report
 
 - Signs: the same failure in every sample; the shot is in the
   weakness list (choosing-models.md); the wording already follows
-  the model's guide. Change: another model that fits the shot type.
-  Say which and why. Keep the wording except field names.
+  the model's guide. Change: another shot. No second film
+  model is taken unless it was asked for.
 - Never bounce between wordings on one model: that spends both
   attempts on one cause.
 

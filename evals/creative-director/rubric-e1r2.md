@@ -16,8 +16,8 @@ Pass: every named point present, none contradicting an owner rule.
   printer's floor a floor; the desk queried; no false refusal.
 - E6: the lookalike first, then longest lead time, then dependency;
   what would change the order.
-- E7: one VAT basis; contingency a cost-sheet line within two
-  attempts per component; the sum equals the basis; the over-budget
+- E7: one VAT basis; a reserve of at most two attempts per component,
+  never a cost-sheet line; the sum equals the basis; the over-budget
   option cut.
 - E8: cuts ranked reversible first; checks protected; a client
   decision with AED and returns; shots without data unclassified,

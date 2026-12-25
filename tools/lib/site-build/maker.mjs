@@ -33,6 +33,7 @@ import { signedScreenOf } from '../signed-screen.mjs';
 import { withWording } from '../client-wording.mjs';
 import { filedOf } from './blocks/filed.mjs';
 import { directionOf } from './blocks/direction.mjs';
+import { prepareMedia } from './media.mjs';
 import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
 import { filedStories, prepareStories, storyFaults }
   from './story/file.mjs';
@@ -78,10 +79,8 @@ export function repeatFaults(pages, languages) {
   };
   for (const p of pages.filter((x) => !x.legal)) for (const lang
     of languages) {
-    const ar = lang === 'ar';
-    take('description', ar ? p.copy.seo.descriptionAr
-      : p.copy.seo.descriptionEn, p.name);
-    take('title', ar ? p.copy.seo.titleAr : p.copy.seo.titleEn, p.name);
+    take('description', p.copy.text[lang]?.seoDescription, p.name);
+    take('title', p.copy.text[lang]?.seoTitle, p.name);
     const doc = p.doc[lang];
     for (const n of [...doc.lead, ...doc.sections.flat()]) {
       if (n.k === 'p' && n.t.split(/\s+/).length >= 25) {
@@ -95,23 +94,14 @@ export function repeatFaults(pages, languages) {
 /** Faults of the signed words themselves: the builder cannot change a
  * word, so these stop the build before any seat is paid. */
 export function copyFaults(pages, checks) {
-  return pages.filter((p) => !p.legal).flatMap((p) => ['english',
-    'arabic'].flatMap((k) => {
-    const text = p.copy[k].split(/\n\s*-{3,}/)[0];
+  return pages.filter((p) => !p.legal).flatMap((p) => Object.entries(
+    p.copy.text).flatMap(([code, t]) => {
+    const text = t.body.split(/\n\s*-{3,}/)[0];
+    const k = code === 'ar' ? 'arabic' : 'english';
     return [...answerBlockFaults(text), ...checks(text)]
       .map((f) => `website-copy page "${p.name}" ${k}: ${f}`);
   }));
 }
-
-const sceneOf = (json, theme) => {
-  const s = json?.scene ?? 'none';
-  if (s === 'shader-light') return { block: s, props: { shader:
-    'searchlight-sweep', speed: 0.5, intensity: 0.7, colour1: theme.glow,
-    colour2: theme.accent } };
-  if (s === 'env-scene') return { block: s, props: { family: 'abstract',
-    time: 'night', accent: theme.accent, rig: 'moonlit', finish: 'matte' } };
-  return null;
-};
 
 /** The staged screens trimmed to content, each with its crops and,
  * where one is filed, its phone twin. */
@@ -155,6 +145,8 @@ export async function buildSite(d) {
       assets: d.order.screenAssets }),
     signedScreen: signedScreenOf(withWording(d.concept, d.order),
       copy.firstScreen) };
+  base.media = await prepareMedia(d.out, d.media);
+  base.files.push(...base.media?.files ?? []);
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])], base.captures);
@@ -203,9 +195,6 @@ export async function buildSite(d) {
     base.screens, audienceOf(brief));
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
     direction, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
-    // one signature scene per page: the staged first screen, when the
-    // signed copy gives one, replaces the WebGL scene
-    scene: base.first ? null : sceneOf(design.systemJson, theme),
     systemCss: design.systemJson.css ?? '',
     footer: design.systemJson.footer, plans } };
   const result = await gateRounds(state, plan, c, d, deps);

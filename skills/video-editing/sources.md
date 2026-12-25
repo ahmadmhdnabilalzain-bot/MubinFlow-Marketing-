@@ -91,15 +91,6 @@
 - tier: P
 - supports: regional targets table; no common online target; AES ranges
 
-## S11
-- title: ATSC A/85: Techniques for establishing and maintaining audio loudness
-- publisher: ATSC
-- url: https://www.atsc.org/atsc-documents/a85-techniques-for-establishing-and-maintaining-audio-loudness-for-digital-television/
-- published: 2026-07
-- retrieved: 2026-12-06
-- tier: P
-- supports: North American loudness practice; revised July 2026
-
 ## S12
 - title: ITU-R BT.709: Parameter values for HDTV standards
 - publisher: ITU

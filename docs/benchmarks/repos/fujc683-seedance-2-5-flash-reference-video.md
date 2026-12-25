@@ -3,6 +3,9 @@
 Read: 2026-12-11 (README, LICENSE and git log of a shallow clone; no
 script run, nothing installed). Unit RP2, `docs/briefs/round-12.md`.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## What it is
 
 A one-page README on two ways to steer Seedance 2.5 Flash: a first

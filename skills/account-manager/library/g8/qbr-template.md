@@ -1,5 +1,8 @@
 # QBR template
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Quarterly business review pack, produced by the Account Manager and
 signed off by the Managing Director agent before it goes to the client.
 Ten to twelve slides or one document; the first page is the decision list.

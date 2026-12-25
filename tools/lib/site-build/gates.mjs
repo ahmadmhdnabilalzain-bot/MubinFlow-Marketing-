@@ -1,6 +1,10 @@
 // The browser reads the site QA gate does not do, on every page: no
-// sideways scroll from 320 to 1440 px, and the paint and layout-shift
+// sideways scroll from 320 to 1920 px, and the paint and layout-shift
 // budget (LEDGER 4tc) on a phone width. Free: no model.
+import { PHONE, SIDEWAYS, SITE_WIDTHS, pageHeight, someWidths }
+  from '../../../packages/contract/src/site-widths.mjs';
+import { sideways }
+  from '../../../packages/contract/src/site-overflow.mjs';
 import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
 import { serve } from '../site-qa-serve.mjs';
@@ -8,12 +12,12 @@ import { smallType, TYPE_FLOOR } from './pages/type-size.mjs';
 import { readText, textFaults } from './pages/unseen.mjs';
 import { pageScreens, repeatFaults } from './screen-gates.mjs';
 
-export const WIDTHS = [320, 390, 768, 1024, 1440];
+export const WIDTHS = SITE_WIDTHS.filter((w) => w !== SIDEWAYS);
 export const BUDGET = { lcp: 2500, cls: 0.1 };
 // where product text in a picture is measured
-export const TYPE_WIDTHS = [768, 1440];
+export const TYPE_WIDTHS = someWidths(768, 1440);
 // where every word is looked for: a phone and a computer
-export const TEXT_WIDTHS = [390, 1440];
+export const TEXT_WIDTHS = someWidths(390, 1440);
 
 const WATCH = `window.__lcp=0;window.__cls=0;try{new PerformanceObserver(
 (l)=>{for(const e of l.getEntries())window.__lcp=e.startTime}).observe(
@@ -23,28 +27,28 @@ e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}`;
 
 /** How far the page scrolls sideways, and the innermost elements that
  * reach past its edge: a fault that names its cause can be mended. */
-async function overflowOf(page, width) {
-  await page.setViewportSize({ width, height: 900 });
+async function overflowOf(page, width, height = 900) {
+  await page.setViewportSize({ width, height });
   await page.waitForTimeout(80);
-  return page.evaluate(() => {
+  const { by: over } = await page.evaluate(sideways, width);
+  return page.evaluate(({ over, width }) => {
     const root = document.documentElement;
-    const over = root.scrollWidth - root.clientWidth;
     if (over <= 1) return { over, by: [] };
     const rtl = getComputedStyle(root).direction === 'rtl';
     const past = [...document.querySelectorAll('body *')].filter((e) => {
       const b = e.getBoundingClientRect();
       return b.width && (rtl ? b.left < -1 - scrollX
-        : b.right > root.clientWidth + 1 - scrollX);
+        : b.right > width + 1 - scrollX);
     });
     const inner = past.filter((e) => !past.some((x) => x !== e
       && e.contains(x)));
     return { over, by: inner.slice(0, 3).map((e) =>
       `${e.localName}.${e.getAttribute('class') ?? ''}`) };
-  });
+  }, { over, width });
 }
 
 async function readPage(browser, url, known) {
-  const ctx = await browser.newContext({ viewport: { width: 390,
+  const ctx = await browser.newContext({ viewport: { width: PHONE,
     height: 844 }, isMobile: true });
   try {
     const page = await ctx.newPage();
@@ -70,6 +74,10 @@ async function readPage(browser, url, known) {
         faults.push(...small.map((s) => `${w} px: ${s}`));
       }
     }
+    const side = await overflowOf(page, SIDEWAYS,
+      pageHeight(SIDEWAYS, 900));
+    if (side.over > 1) faults.push(`sideways phone: scrolls sideways by ${
+      side.over} px (${side.by.join(', ')})`);
     const screens = await pageScreens(page, known);
     return { lab, faults: [...faults, ...screens.faults], ids: screens.ids };
   } finally { await ctx.close(); }

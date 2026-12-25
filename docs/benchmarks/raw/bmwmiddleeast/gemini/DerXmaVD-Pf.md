@@ -97,6 +97,6 @@ end card.
 
 ## ai_generation_notes
 
-Exact BMW X7 M60i grille, M badge, split headlights, and license plate ('7
-67078') require the real vehicle; authentic dust physics and camel
+Exact BMW X7 M60i grille, M badge, split headlights, and license plate
+('[plate]') require the real vehicle; authentic dust physics and camel
 interactions are hard to match.

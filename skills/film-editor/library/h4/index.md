@@ -57,8 +57,8 @@ to manual depth for a hand-over.
   S7105); EBU R 103 read (S7106).
 - D48 (2026-12-14): Adobe Premiere help read through a browser reader
   (S16703 to S16709); Resolve 21 manual (S16710); Final Cut (S16711);
-  Avid KB and 2019 guide (S16712, S16713); Frame.io (S16714); Remotion
-  licence (S16700 to S16702).
+  Avid KB and 2019 guide (S16712, S16713); Frame.io (S16714). Remotion is
+  not used (5az).
 - Not read: After Effects help, Avid's product and Media Composer help
   pages (403), the books by the editors named in the montage file.
   Nothing was bought.

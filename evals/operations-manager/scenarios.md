@@ -55,8 +55,8 @@ month. Decide what to do and produce what is needed.
 ## Scenario 5: tool renewal and access
 
 The agency pays for three project tools (A, B, C). A has 14 active
-users and an API. B has 3 users and overlaps A. C is used by one
-freelancer. Renewal of B is in 40 days (annual, auto-renew, 30 days'
+users and an API. B has 3 users and overlaps A. C has one
+user. Renewal of B is in 40 days (annual, auto-renew, 30 days'
 notice). The Meta business portfolio for Rimal Roastery has one
 person with full control: the agency's media buyer, who gives notice
 tomorrow. Plan the next two weeks.
@@ -88,8 +88,8 @@ tracks page views only. Respond.
 
 ## Scenario 9: a UAE fact
 
-For Ramadan the agency needs a freelance Arabic copywriter. A
-candidate offers a low rate, no trade licence or permit, payment to
+For Ramadan the agency needs more Arabic drafting. A vendor offers
+a low rate for its copywriters, has no trade licence, asks payment to
 a relative's account, and wants to use a free AI tool with the
 client's customer list to speed up work. Brief the Managing Director
 on what to do and not do, including payment and tools.

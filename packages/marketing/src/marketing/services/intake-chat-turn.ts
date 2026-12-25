@@ -4,6 +4,7 @@
 import {
   MARKETING_SECTORS, type MarketingIntakeChatState,
 } from "@payroll/contract";
+import type { MarketingFigureSources } from "./intake-chat-watch";
 import { marketingOwnerTermProblem } from "../owner-terms-gate";
 import {
   marketingChatMissing, marketingChatProblems, marketingChatScenario,
@@ -20,12 +21,27 @@ import type {
  * the client reads (`say`) and the brief the agent keeps, each at its
  * place; null when the turn keeps them. */
 export function termsOf(t: { say: string; brief?: { heading: string;
-  text: string }[] | undefined }): string | null {
-  const found = [marketingOwnerTermProblem(t.say, "reply"),
+  text: string }[] | undefined }, theirs: readonly string[] = []):
+  string | null {
+  const found = [marketingOwnerTermProblem(t.say, "reply", theirs),
     ...(t.brief ?? []).map((b) => marketingOwnerTermProblem(
-      `${b.heading}\n${b.text}`, "brief"))];
+      `${b.heading}\n${b.text}`, "brief", theirs))];
   return found.find((x) => x !== null) ?? null;
 }
+
+/** What the client itself gave, by where it came from: a sum found
+ * in any of these is the client's own (5ca). */
+export const sourcesOf = (st: MarketingIntakeChatState,
+  form: readonly string[] = []): MarketingFigureSources => ({
+  form: [...form, ...Object.keys(st.prefilled ?? {})
+    .map((f) => st.floor[f]?.value ?? "")],
+  message: st.turns.filter((t) => t.from === "client").map((t) => t.text),
+  file: [...st.uploads.map((u) => u.summary),
+    JSON.stringify(st.study ?? {})],
+});
+export const theirsOf = (st: MarketingIntakeChatState,
+  form: readonly string[] = []): string[] =>
+  Object.values(sourcesOf(st, form)).flat();
 
 export const stamp = async (p: ChatPorts) => {
   const n = await p.clock.now();
@@ -54,6 +70,8 @@ MarketingIntakeReviewerInput {
     benchmarks: st.benchmarks, directionPicked: st.directionPicked,
     assetsMissing: st.assetsMissing,
     deliverables: st.deliverables?.list ?? [],
+    ...(st.needs ? { needs: st.needs } : {}),
+    ...(st.materials ? { materials: st.materials } : {}),
     positioning: st.positioning,
     floor: Object.fromEntries(Object.entries(st.floor).map(([k, v]) =>
       [k, v.value])), brief: st.brief, study: st.study,

@@ -41,7 +41,7 @@ praise line.
    [kernel](../frameworks/strategy-kernel.md).
 2. Pick the one habit with the largest effect on the client's money.
 3. Write the note in plain words, in the Account Manager's name field
-   as "prepared for"; the Account Manager delivers it in person.
+   as "prepared for"; it goes in writing to the client's own lead.
 4. Record the pattern in the learning log so the next review checks
    whether it recurred.
 

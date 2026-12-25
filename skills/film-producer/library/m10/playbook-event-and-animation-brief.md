@@ -38,7 +38,7 @@ A clinic open day: three cameras (wide, speaker, detail), a house feed
 plus a backup recorder, a clap at the start and end of every recording,
 a same-day 60 s cut and a longer film in a week. An animated 20 s
 explainer is planned by stages with the animatic locked after the
-client's notes (two rounds at most, 4qr).
+client's one free round (5ba).
 
 Failure modes: one camera per person and none wide; no sync plan;
 animation built before the animatic is locked; a health claim implied

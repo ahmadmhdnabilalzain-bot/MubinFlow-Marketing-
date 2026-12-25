@@ -33,7 +33,8 @@ updates, roadmap, the KPI tree with targets.
    - Capacity and speed to lead: were enquiries answered fast?
    - Offer and landing page: did conversion fall?
    - Audience and message: did click rate or frequency shift?
-   - Creative fatigue: frequency and falling click rate over weeks;
+   - Creative fatigue: cost per result worse and
+     frequency rising over 7 days [judgment];
      the refresh rule is in
      [sequencing and refresh](../frameworks/sequencing-and-refresh.md).
    - Bids, budget, structure: last, not first.
@@ -61,7 +62,7 @@ updates, roadmap, the KPI tree with targets.
    6. Write the stop rule before work goes on: the day count past
       which the item falls below the next best.
    7. Tell the client what moved, what it costs and the new date.
-   Run it: `node scripts/replan.mjs plan.json` (items, days left;
+   Apply by reading: `scripts/replan.mjs plan.json` (items, days left;
    prints rates, order, fit and overrun). Done when the ranked table,
    the stop rule and the client line exist. Worked case:
    [Lamsa Pilates replan](../examples/replan-lamsa-pilates.md).

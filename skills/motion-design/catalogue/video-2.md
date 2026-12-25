@@ -6,13 +6,16 @@ Lottie and FFmpeg pieces.
 Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
+Remotion is not used: its snippets here show timing only; build them in
+HyperFrames.
+
 When you need one of these, read from its line:
-- price pop with spring: line 17
-- stat count card: line 46
-- ken burns push-in: line 77
-- slide transition between clips: line 101
-- seamless looping gradient: line 125
-- lottie pop-in on view: line 148
+- price pop with spring: line 20
+- stat count card: line 50
+- ken burns push-in: line 82
+- slide transition between clips: line 108
+- seamless looping gradient: line 133
+- lottie pop-in on view: line 158
 
 ## 82. Price pop with spring
 
@@ -142,12 +145,12 @@ xf.mp4
   [judgment]
 - RTL: Place the lock-up for the reading direction; Arabic reads right to
   left.
-- Checked: 2026-12-13: ffmpeg 6.1.1 wrote 96 frames at 360x640; middle frame
-  read; first and last frames identical (loop closes).
+- Checked: 2026-12-13 at 24 fps: ffmpeg 6.1.1 wrote 96 frames at 360x640;
+  first and last frames identical (loop closes). Render at 30 or more.
 - Tool: FFmpeg; terms and options in [S911].
 
 ```sh
-ffmpeg -y -f lavfi -i color=c=black:s=360x640:d=4:r=24 -vf \
+ffmpeg -y -f lavfi -i color=c=black:s=360x640:d=4:r=30 -vf \
 "geq=r='60+40*sin(2*PI*(X/W+T/4))':g='50+30*sin(2*PI*(Y/H+T/4))':
 b='90+50*sin(2*PI*(X/W+Y/H+T/4))',noise=alls=4,format=yuv420p" lp.mp4
 ```

@@ -1,5 +1,8 @@
 # Checklist: review lifecycle and email work
 
+Advice only: not a service we sell. Use it only to read a client's own
+sends; never offer the work.
+
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
 figure with no basis, harm to the client, or your own department

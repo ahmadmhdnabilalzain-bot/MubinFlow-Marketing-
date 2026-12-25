@@ -1,5 +1,10 @@
 # S4 scout SB: the quality leaders for pictures, film and voice
 
+Since ruled (history below, not an order): pictures are Nano Banana 3,
+Flux 3.1 and Muse Image 2 via fal; film is Muse Video 2 or Happy Wan; no
+generated music in client pieces yet; no person or native reader checks
+Arabic.
+
 Rule from the lead: quality first; price only breaks a tie; terms can
 rule a model out. This note follows `docs/research/s4-sb.md`, whose
 first choices weighed price and terms with quality, and revises them.

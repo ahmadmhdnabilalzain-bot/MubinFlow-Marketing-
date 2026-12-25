@@ -47,7 +47,7 @@ viewer disagree, the measure wins and the report says so.
    three show a question or the event carries risk (a spring, a large
    move, moving text).
 5. **Crops at 100 per cent**: edges of keys, logos, small text.
-6. **Person**: what is left.
+6. **Viewer**: a blind model viewer judges what is left.
 
 ## Measures from the difference series
 

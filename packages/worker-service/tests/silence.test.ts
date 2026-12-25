@@ -177,7 +177,8 @@ describe("silence approves a piece", () => {
       expect(first.length).toBeGreaterThan(0);
       expect(first.every((m) => m.kind === "preview"
         && m.link?.startsWith("/preview/"))).toBe(true);
-      expect(first[0]!.en).toContain("two revision rounds");
+      // a social piece carries one free round (org/settled, S01)
+      expect(first[0]!.en).toContain("one free round of changes");
       c.hours(23);
       await s.tick();
       expect((await mails()).filter((m) => m.kind === "reminder"))

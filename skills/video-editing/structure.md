@@ -1,5 +1,9 @@
 # Structure
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read when building a narrative from selects, writing a paper edit, or
 rescuing a script that did not survive the shoot. Output: a paper edit
 ([artifacts-picture.md](artifacts-picture.md)).
@@ -37,8 +41,8 @@ rescuing a script that did not survive the shoot. Output: a paper edit
 
 - End on the result or the call to action, not on a fade to black.
 - The last spoken word and the last frame of action fall within 0.5
-  second of each other; leave 1 second of end frame for the action
-  text. [judgment]
+  second of each other; the end frame holds the reading time of all its
+  text plus 1 s, never under 2 s. [judgment]
 - One call to action. Two compete and both lose. [judgment]
 - A weak ending is almost always a missing line: look in the rejects
   for a better last sentence before adding music or effects.
@@ -86,7 +90,7 @@ Craft practice [judgment]; confirm against the brief.
   then cut.
 - A script that did not survive: re-order by the story sentence (the
   storytelling file), not by the shoot order.
-- An opening: the strongest image or claim in 3 seconds for social; a
+- An opening: the strongest image or claim in 2 seconds for social; a
   slower open only where the brand's tone and the platform allow.
 - An ending: the call to action on the last frame for adverts; a held
   image for films; never both.

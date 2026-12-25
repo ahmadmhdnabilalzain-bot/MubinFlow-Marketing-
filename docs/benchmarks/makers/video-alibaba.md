@@ -4,6 +4,10 @@ Read 2026-12-11 from Alibaba Cloud Model Studio's own pages: the Wan3.0
 API reference (updated 2026-12-07), the HappyWan API reference (updated
 2026-12-10) and the model prices page. Nothing generated.
 
+Record only. Our films are made with Muse Video 2 or Happy Wan (not Prime),
+at 720p or 1080p, never 4K.
+Wan 3.0 and the Prime tiers are not ours.
+
 ## Shared call shape
 
 - Asynchronous only. `POST https://{WorkspaceId}.{region}.maas.aliyuncs.com

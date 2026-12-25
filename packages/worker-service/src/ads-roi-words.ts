@@ -41,7 +41,15 @@ function recorded(b: Block, l: "en" | "ar"): string {
   return ` ${head}${value}${other}`;
 }
 
+function unreadWords(b: Block, l: "en" | "ar"): string {
+  if (!b.unread?.length) return "";
+  const list = b.unread.map((p) => place(p, l)).join(", ");
+  return ` ${say("unread", { list })[l]}`;
+}
+
 function sources(b: Block, l: "en" | "ar"): string {
+  // no platform read: there is no count of theirs to set beside ours
+  if (b.unread?.length && b.platforms.length === 0) return "";
   const vars = { shown: n(b.platformResults),
     counted: n(b.purchases + b.enquiries) };
   return ` ${say(b.platformResults === 1 ? "sourcesOne" : "sourcesMany",
@@ -99,13 +107,13 @@ function creditWords(b: Block, l: "en" | "ar"): string {
 export function roiWords(b: Block): Words {
   return both((l) => {
     if (b.state === "none") return ` ${say("none",
-      { from: b.recordFrom })[l]}${costWords(b, l)}`;
+      { from: b.recordFrom })[l]}${costWords(b, l)}${unreadWords(b, l)}`;
     const few = b.state === "few" ? ` ${say("fewResults")[l]}` : "";
     const left = b.left === 0 ? ""
       : ` ${say(b.left === 1 ? "leftOne" : "leftMany",
         { n: n(b.left) })[l]}`;
     return recorded(b, l) + sources(b, l) + shareWords(b, l)
-      + costWords(b, l) + creditWords(b, l) + few
+      + costWords(b, l) + unreadWords(b, l) + creditWords(b, l) + few
       + ` ${say("cannotSay")[l]}` + left;
   });
 }

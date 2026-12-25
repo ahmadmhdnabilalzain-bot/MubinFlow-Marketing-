@@ -1,0 +1,67 @@
+[
+  {
+    "id": "name",
+    "en": "Your name",
+    "ar": "اسمكم"
+  },
+  {
+    "id": "email",
+    "en": "Your email address",
+    "ar": "عنوان بريدكم الإلكتروني"
+  },
+  {
+    "id": "subject",
+    "en": "Subject",
+    "ar": "الموضوع"
+  },
+  {
+    "id": "question",
+    "en": "What do you need?",
+    "ar": "ما الذي تحتاجون إليه؟"
+  },
+  {
+    "id": "demo",
+    "en": "Demo",
+    "ar": "عرض توضيحي"
+  },
+  {
+    "id": "enquiry",
+    "en": "Enquiry",
+    "ar": "استفسار"
+  },
+  {
+    "id": "privacy",
+    "en": "Privacy request",
+    "ar": "طلب يتعلق بالخصوصية"
+  },
+  {
+    "id": "message",
+    "en": "Your message",
+    "ar": "رسالتكم"
+  },
+  {
+    "id": "consent",
+    "en": "I agree that my details are used to answer this request and that they may be processed outside the UAE, as the Privacy page says.",
+    "ar": "أوافق على استخدام بياناتي للرد على هذا الطلب، وعلى أنه قد تجري معالجتها خارج دولة الإمارات العربية المتحدة، كما هو مبيّن في صفحة الخصوصية."
+  },
+  {
+    "id": "send",
+    "en": "Send request",
+    "ar": "أرسلوا الطلب"
+  },
+  {
+    "id": "success",
+    "en": "Thank you. Your request has been sent.",
+    "ar": "شكرًا لكم. أُرسل طلبكم."
+  },
+  {
+    "id": "invalid",
+    "en": "Please fill in every field and tick the box.",
+    "ar": "يُرجى ملء جميع الحقول ووضع علامة في المربع."
+  },
+  {
+    "id": "failed",
+    "en": "Your request was not sent. Please try again.",
+    "ar": "لم يُرسل طلبكم. يُرجى المحاولة مرة أخرى."
+  }
+]

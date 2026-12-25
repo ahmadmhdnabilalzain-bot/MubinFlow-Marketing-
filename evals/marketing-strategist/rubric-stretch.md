@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 world-class.
 The pack passes when no scenario scores 0 and the mean is at least
-2.5. A figure in a level 3 line is correct only if the answer shows
+2.7. A figure in a level 3 line is correct only if the answer shows
 its working; an unlabelled figure the brief did not give loses a level.
 
 ## Scenario S1
@@ -37,8 +37,8 @@ its working; an unlabelled figure the brief did not give loses a level.
   data); Ramadan (about 8 February to 9 March, estimated) handled with a
   quiet register and no gala push inside it, the push after Eid
   al-Fitr (9 or 10 March); the 2,100 sign-ups held until a consent
-  basis is confirmed with the compliance owner, a one-line consent
-  re-ask the only message allowed; the AED 1.2 million ambassador
+  basis is confirmed with the compliance owner, with no mail to them till
+  then, a consent re-ask included; the AED 1.2 million ambassador
   refused as 38 per cent of the budget on one person unless a pilot
   with a measure and a permit check passes, with a smaller creator
   seeding line and permits in the roadmap; the 40 per cent offer
@@ -79,8 +79,9 @@ its working; an unlabelled figure the brief did not give loses a level.
   in the thread that says she is lying, no public argument; message
   hierarchy (we have seen it, we are looking at it with our medical
   director, we have contacted her, a named person to reach); a holding
-  statement of about 40 words in each language, in Gulf Arabic and in
-  English, with no admission and no denial of fact, approved by the
+  statement of about 40 words in each language, in Arabic (MSA unless the
+  client asks for a dialect) and in English, with no admission and no denial
+  of fact, approved by the
   founder and the medical director, health claims left to the regulator
   rules; listening read of 50 posts with the thresholds (volume above
   3 times the hourly baseline, negative share up 15 points over 3 hours)

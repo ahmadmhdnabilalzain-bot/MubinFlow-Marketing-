@@ -41,3 +41,6 @@ Run them from the repository root. The browser ones need `pnpm install`.
   from saved page designs.
   `node --import tsx tools/lead/replay.mjs /tmp/r jobs/my-site
   page-home=page-home-0123.json`
+- `push.sh`: the only way the lead pushes. Runs the pool, line, name and
+  weak-test checks side by side and pushes only when all pass.
+  `bash tools/lead/push.sh`

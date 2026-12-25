@@ -5,8 +5,9 @@
 // digitalsamba/agent-video-toolkit (word budgets, pace tiers, sync of
 // scene length to the measured voice); written by us, no code copied.
 
-/** Words per minute for each pace; the middle of each band. */
-export const PACE = { slow: 125, standard: 150, fast: 170 } as const;
+/** Words per minute for each pace. A script for a set length is planned
+ * at "standard", 2.5 words a second; no faster pace is offered. */
+export const PACE = { slow: 125, standard: 150 } as const;
 export type Pace = keyof typeof PACE;
 
 /** Words read as words even when written in capitals. */
@@ -94,6 +95,8 @@ export function speechSeconds(text: string, pace: Pace | number =
 export function wordBudget(seconds: number, pauseSeconds = 0,
   pace: Pace | number = "standard"): number {
   const wpm = typeof pace === "number" ? pace : PACE[pace];
+  if (wpm > PACE.standard) throw new RangeError("a script for a set "
+    + `length is planned at 2.5 words a second, not ${wpm / 60}`);
   return Math.max(0, Math.floor((seconds - pauseSeconds) * wpm / 60));
 }
 

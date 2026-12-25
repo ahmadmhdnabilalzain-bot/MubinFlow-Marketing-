@@ -64,8 +64,9 @@ cut it.
   and find two "final" files. Fix: keep one, archive the other.
 - Rotting plan: tracker dates differ from the document by more than
   two days. Regenerate.
-- Verbal agreements: a client "yes" in a call with no record. Send a
-  summary the same day; treat the reply or silence as written.
+- Loose agreements: a client "yes" outside the app with no record.
+  Ask for it in writing the same day; silence approves only a social
+  post (48 hours), never a website, logo, brief or payment.
 - Sensitive files in open folders: access lists and credentials never
   go into the plan or the tracker text.
 

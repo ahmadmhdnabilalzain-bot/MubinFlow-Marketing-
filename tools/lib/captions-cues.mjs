@@ -1,6 +1,6 @@
 // Words with times -> captions grouped to reading speed (W-CAPTIONS).
 // A caption holds at most two lines of 32 characters, stays up at
-// least 5/6 s and at most 5 s, and is read at no more than 20
+// least 5/6 s and at most 5 s, and is read at no more than 17
 // characters a second (READING in captions-spec.mjs). Nothing here
 // invents timing: a caption starts at its first word and ends with its
 // last, held a little longer only when the next caption allows it.

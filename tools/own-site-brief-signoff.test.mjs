@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const order = new URL('../jobs/mubinflow-ae-site/order.json',
+const order = new URL('../jobs/fixtures-own-site/order.json',
   import.meta.url);
 
 export const ownerSigned = (o) => (o.records ?? []).some((r) =>

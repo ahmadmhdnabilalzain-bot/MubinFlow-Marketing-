@@ -123,7 +123,7 @@ English order.
   page. Does not fit: a headline. Why: brackets cost space and need
   a direction check.
 
-Record the choice and why not the others in the sheet.
+Record the choice in the sheet; a rejected form goes under Words not used.
 
 ## Worked mini-example
 

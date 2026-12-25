@@ -15,6 +15,8 @@ export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
 export type { JobState } from "./jobs";
 export { unjoinedJobs } from "./unjoined";
+export { JOB_NEEDS, missingPorts } from "./job-needs";
+export { tryOrderLock, withOrderLock } from "./order-lock";
 export { figuresJobs } from "./figures-jobs";
 export {
   decideLesson, exportMonthly, lessonsNote, resultLessonsStep,
@@ -80,6 +82,7 @@ export {
 } from "./search-jobs";
 export { queuedMessages } from "./client-messages";
 export { searchPreviewLink } from "./search-client";
+export { arabicAloneReady } from "./search-set";
 export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
   from "./search-weekly";
 export type { WeekFacts, WeeklyPorts, WeeklyState } from "./search-weekly";
@@ -117,6 +120,7 @@ export { openScheduling } from "./schedule-machine";
 export {
   adsOrderJobs, openAdsOrder,
 } from "./ads-order";
+export { relinked, unlinking } from "./ads-switch";
 export { adsRunJobs, RUN as ADS_RUN, type RunState as AdsRunState }
   from "./ads-run";
 export { adsReportJobs, REPORT as ADS_REPORT, type MonthReport as
@@ -139,7 +143,7 @@ export {
   adviceFor, preflightMaker, type PanelRead, type PreflightAdvice,
 } from "./ads-preflight";
 export {
-  ACTS as ADS_ACTS, adsPreviewLink, adsPreviewOver, recordAdsAct,
+  ACTS as ADS_ACTS, adsPreviewLink, adsActsOf, adsPreviewOver, recordAdsAct,
   SHOWN as ADS_SHOWN, standInCreatives, type CreativeMaker,
 } from "./ads-preview";
 export {
@@ -147,7 +151,13 @@ export {
   type ReplyModel, type RepliesRun,
 } from "./ads-replies";
 export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
-export { queueClientMessage } from "./client-messages";
+export {
+  marketingUseMailReader, plainProblems, queueClientMessage,
+  type MarketingMailReader,
+} from "./client-messages";
+export { answerOpenReadBack, answerReadBack, openOrderReadBack,
+  ORDER_READ_BACK,
+  type OrderReadBack } from "./order-read-back";
 export { rulesOf } from "./silence";
 export {
   adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,
@@ -165,16 +175,28 @@ export { MONTH_MAX_RUNS, maxRunsFor, expectedRuns, worstRuns, PACKAGE_2_PIECES }
   from "./month-runs";
 export { cleanDisk, diskCleanJob, planClean, CLEAN_DEFAULTS }
   from "./disk-clean";
+export type { DiskPorts, WorkFile } from "./disk-clean";
 export {
   correlationOf, currentCorrelation, errorLine, idFrom, logError,
   newCorrelationId, withCorrelation, type LogLine,
 } from "./error-log";
 export { orderClockOf, type OrderClock } from "./order-clock";
 export type { LogoEvent } from "./logo-order";
-export { logoState, mayAsk, pickState } from "./logo-order";
+export { logoState, mayAsk, openFact, pickState } from "./logo-order";
 export type { AdsStep } from "./ads-core";
 export {
   storeApprovedPosts, type ApprovedPost,
 } from "./approved-posts";
+// A start refused for a reason the client is told (the writers).
+export { AnswerLost, StartRefused } from "./ads-ports";
+export { adActRefusal } from "./ads-act-gate";
+export { adChanging, adMark } from "./ads-mark";
+export type { AdsMend } from "./ads-ports";
+export type { AdsSearchWords, AdsSeen } from "./ads-ports";
+export { adWordsWhy } from "./ads-words-gate";
+export type { AdWords, ClaimProof } from "./ads-words-gate";
+export { GATE } from "./ads-preflight";
+export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
+  from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";

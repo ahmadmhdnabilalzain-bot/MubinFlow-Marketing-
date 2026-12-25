@@ -28,8 +28,8 @@ export interface SceneOptions {
   out: string;
   /** Stills: the times to capture, in seconds. */
   times?: number[];
-  /** Final: 30 or 60; the page's own fps is the default. */
-  fps?: 30 | 60;
+  /** Final: 24, 30 or 60; the page's own fps is the default. */
+  fps?: 24 | 30 | 60;
   /** Sub-frames per frame in final: a number (default 4), or 'auto':
    * four, and more where the picture moves far (see capture.ts). */
   samples?: number | 'auto';
@@ -48,7 +48,8 @@ export type RefusalCode =
   | 'no-index' | 'no-video' | 'no-seek' | 'bad-video' | 'not-pure'
   | 'blocked-request' | 'page-error' | 'ink-cut' | 'limit-size'
   | 'limit-files' | 'limit-seconds' | 'limit-frames' | 'limit-side'
-  | 'limit-seek' | 'limit-job' | 'bad-sound' | 'bad-request';
+  | 'limit-seek' | 'limit-job' | 'bad-sound' | 'bad-request'
+  | 'drawn-object';
 
 export interface SceneRefusal {
   code: RefusalCode;

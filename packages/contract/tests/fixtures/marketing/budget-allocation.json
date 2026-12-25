@@ -104,7 +104,7 @@
         "by": "2027-02-01"
       },
       {
-        "to": "crm-email-specialist",
+        "to": "cro-specialist",
         "next": {
           "$lines": [
             "Plans two gifting sends to its row"
@@ -367,7 +367,7 @@
           "$lines": [
             "Gifting sends on 2027-03-01 and",
             "2027-03-05 for the",
-            "`crm-email-specialist`."
+            "`cro-specialist`."
           ]
         },
         "fees": {

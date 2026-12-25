@@ -440,7 +440,6 @@
           "website-build",
           "website-launch",
           "lifecycle-map",
-          "email-campaign",
           "optimisation-plan",
           "learning-log",
           "performance-dashboard",
@@ -486,21 +485,13 @@
           "seo-specialist",
           "ppc-specialist",
           "cro-specialist",
-          "crm-email-specialist",
-          "costing-analyst",
           "web-developer",
           "marketing-analyst",
           "generation-specialist",
           "film-producer",
           "film-editor",
-          "colourist",
-          "sound-designer",
-          "compositor",
           "logo-designer",
-          "business-kit-designer",
-          "quality-reviewer",
-          "trend-analyst",
-          "community-manager"
+          "quality-reviewer"
         ]
       },
       "__schema4": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
@@ -595,7 +586,7 @@
         "properties": {
           "languages": {
             "minItems": 1,
-            "maxItems": 2,
+            "maxItems": 10,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema20"}
           },
@@ -604,7 +595,7 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema21"}
           },
-          "roundsSold": {"type": "number", "const": 1},
+          "roundsSold": {"type": "number", "const": 2},
           "exclusions": {
             "type": "string",
             "minLength": 1,
@@ -615,7 +606,7 @@
         "required": ["languages", "deliverables", "roundsSold", "exclusions"],
         "additionalProperties": false
       },
-      "__schema20": {"type": "string", "enum": ["ar", "en"]},
+      "__schema20": {"type": "string", "pattern": "^[a-z]{2}$"},
       "__schema21": {
         "type": "object",
         "properties": {

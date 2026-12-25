@@ -29,8 +29,8 @@ data: spend without tracking is lost learning.
    Manager confirms (healthcare and finance carry extra rules in the
    shared compliance pack). Done when approvals are recorded by date.
 4. **Creative and languages.** Enough angles live (at least three per
-   channel), formats fit the placements, Arabic and English variants
-   are correct, final URLs resolve with UTM parameters
+   channel), formats fit the placements, variants in every language the
+   order names are correct, final URLs resolve with UTM parameters
    ([measurement pack](../../measurement/SKILL.md)).
 5. **Landing page and follow-up.** The page loads fast on mobile and
    the form or WhatsApp link works; a named human responds within the
@@ -80,8 +80,8 @@ with an owner and a date. The full order is in the
 - Never launch where the client cannot answer the leads inside the
   stated time.
 - Never launch a restricted claim without approval on record.
-- Launch days: avoid Friday afternoon and the day before Eid; no one
-  is there to react to alerts.
+- Launch days: avoid Friday afternoon and the day before Eid when the
+  client's people are not there to answer leads.
 
 ## Failure modes
 

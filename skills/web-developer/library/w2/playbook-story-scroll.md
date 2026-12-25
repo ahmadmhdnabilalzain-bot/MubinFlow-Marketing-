@@ -7,8 +7,8 @@ page whose job is a form or a price list: a story slows those.
 
 Trigger: a brief naming a launch or a hero product, with a story that
 has a beginning, a middle and a thing to buy or book.
-Inputs: the brief, brand files from the `graphic-designer`, Arabic and
-English copy, product images or a 3D model, the call to action and
+Inputs: the brief, brand files from the `graphic-designer`, copy in the
+chosen languages, product images or a 3D model, the call to action and
 its destination, the reports in
 [scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md).
 Output: a `landing-page-build`, a `qa-report`, and the motion spec.
@@ -29,7 +29,7 @@ stories with plain content between. [judgment]
 
 ## 2. Content first, in HTML, in order
 
-Write the page as plain sections with real text, Arabic and English,
+Write the page as plain sections with real text, in each chosen language,
 before any motion. Done when the page, with CSS and script off, reads
 as a complete page and every claim, price, phone and button is text.
 The scene is never the only carrier of a fact. See
@@ -39,10 +39,10 @@ The scene is never the only carrier of a fact. See
 
 - Reveals: CSS `view()` timeline ([CSS file](css-scroll-vt.md)).
 - The pinned sequence: sticky wrapper plus Motion `scroll()`
-  ([open twins](open-twins.md)); ScrollTrigger
-  only for a client who holds GSAP or when beats overlap with labels.
+  ([open twins](open-twins.md)); never ScrollTrigger (4dx).
 - Headline reveal: the splitter ([type motion](type-and-arabic.md)).
-- Smooth scroll: only if a scene is scroll-driven; else native.
+- Scroll: native; a scroll-driven scene smooths its own number
+  ([smooth scroll](smooth-scroll.md)).
 - A 3D object: a lazy scene after first paint; the scene work is the
   3D units' ([award techniques](../../frameworks/award-techniques.md)).
 Done when each part has one named tool and the page has one animation
@@ -55,12 +55,13 @@ Blender pack). These are the reduced-motion page, the no-script page
 and the poster. Done when six stills or fewer exist, each under
 150 KB as AVIF or WebP.
 
-## 5. Build the static layout at eight widths
+## 5. Build the static layout at every width
 
-Build every beat as stacked sections that look right with no motion,
-at the eight widths in [eight widths](../../playbooks/eight-widths.md), Arabic
-mirrored. Done when the stacked page passes the design review before
-a line of motion is written. The CSS default is the end state.
+Build every beat as stacked sections that look right with no motion, at [every
+width of the list](../../playbooks/eight-widths.md) (320, 390, 768, 1024, 1440,
+1920 px and a phone held sideways), Arabic mirrored. Done when the stacked page
+passes the design review before a line of motion is written. The CSS default is
+the end state.
 
 ## 6. Add motion in layers
 
@@ -69,7 +70,7 @@ a line of motion is written. The CSS default is the end state.
    not under reduced motion; phones get stacked beats, each with its
    own reveal.
 3. Type reveals; Arabic by word.
-4. Smooth scroll last, if at all.
+4. The scene last; no smooth-scroll library.
 Durations from [timing and easing](timing-easing.md): story beats 0.7 to 1.0 s
 of
 scroll each. Pin length at most four screens.
@@ -87,9 +88,10 @@ into the `qa-report`.
 
 Read [the motion audit](../../scripts/motion-audit.mjs) for what it
 flags, and check the page's CSS and JS against those rules. Fix
-every finding or write why it stays. Then record a trace on a mid
-phone, or a 4x CPU slowdown labelled as such, while scrolling the
-whole story. Done when no scroll frame has a task over 50 ms. [S1][S2]
+every finding or write why it stays. Then record a trace on an
+emulated mid phone with a 4x CPU slowdown, labelled as such, while
+scrolling the whole story. Done when no scroll frame has a task over
+50 ms. [S1][S2]
 
 ## 9. Arabic and keyboard pass
 
@@ -123,8 +125,7 @@ The page ships only if every row holds. [judgment unless a source]
 
 - LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
   percentile; the LCP element is not hidden by an animation. [S1][S2]
-- Script on the page at most 100 KB gzipped before the lazy scene
-  (GSAP with ScrollTrigger is 44.5 KB gzipped by itself).
+- Script on the page before the lazy scene: aim 100 KB gzipped.
 - No long task over 50 ms in the scroll trace.
 - Reduced motion: every beat visible, no movement, no smooth scroll.
 - No script: the page reads in full.
@@ -145,7 +146,7 @@ hive; the comb; the jar; the taste; the order.
 Route: reveals by CSS timelines; the pinned story is a 500 vh sticky
 wrapper with Motion `scroll()` (four screens of travel); headlines
 by the splitter (Arabic by word); native scroll; no 3D object (the
-jar is a rendered image sequence of 24 frames under 1.2 MB, switched
+jar is a rendered image sequence of 24 frames (aim 1.2 MB), switched
 by scroll progress). Weight: shell 38 KB script, Motion 32 KB gzipped,
 images AVIF. Stills: six, 90 to 130 KB each. Under reduce: six
 stills in order with finished headlines.

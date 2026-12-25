@@ -39,7 +39,7 @@ Layout
 - The identity manual is the layout. Take logo lockup, clear space,
   grid and template from it; a designer's job is to apply it, not to
   improve it. A proposed change goes to the Creative Director, who
-  takes it to the entity's brand office.
+  puts it to the client to take to the entity's brand office.
 - Co-branding: place the partner's mark only where the manual allows
   it; never combine the entity's logo with another logo inside one
   shape [S79].
@@ -107,8 +107,8 @@ style; a UAE-wide default is not assumed [unverified].
 
 compliance `media-content-standards.md` (respect for government and
 emblems), `ip-and-likeness.md`, `people-consent-in-media.md`,
-`map-of-regulators.md`. industry-playbooks has no government file at
-the time of writing; ask the lead before assuming a rule.
+`map-of-regulators.md`; industry-playbooks `government.md`. Where no
+file states a rule, say so to the Creative Director; assume none.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

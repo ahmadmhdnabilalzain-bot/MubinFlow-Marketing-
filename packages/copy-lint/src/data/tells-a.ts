@@ -1,3 +1,4 @@
+import stock from "../../../../org/stock-words.json";
 import type { RuleSpec } from "../types";
 import { arTerms, arx, enTerms, enx, pat } from "../words";
 
@@ -5,15 +6,8 @@ const W = "[\\p{L}\\p{M}]";
 
 export const tellsA: RuleSpec[] = [
   { id: "ai-tell-1", family: 1, severity: "warning", patterns: [
-    pat(enTerms(["a testament to", "testament to our", "redefine",
-      "redefines", "redefining", "pivotal", "seamless", "seamlessly",
-      "game-changer", "game-changing", "cutting-edge", "tapestry",
-      "delve", "delves", "delving"]),
-    "family 1, importance with nothing behind it"),
-    pat(arTerms(["نقلة نوعية", "فريدة من نوعها", "فريد من نوعه",
-      "حلول مبتكرة", "تجربة استثنائية", "رحلة استثنائية",
-      "يعد من أبرز", "تعد من أبرز"]),
-    "family 1، أهمية بلا مضمون"),
+    pat(enTerms(stock.en), "family 1, importance with nothing behind it"),
+    pat(arTerms(stock.ar), "family 1، أهمية بلا مضمون"),
   ] },
   { id: "ai-tell-2", family: 2, severity: "warning", patterns: [
     pat(enx("(?:it's|it is) not (?:just|only|merely) [^.!?]{1,40}"

@@ -1,6 +1,7 @@
 // Shared set-up of the card path's tests: the stored own-site order and
 // a made-up order of another business (the path is never special to one
 // order), both read from files, never invented inline.
+import './sector-bar-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

@@ -36,6 +36,9 @@ export const OUTSIDE_TOOLS = [
     probe: () => ['git', ['--version']] },
   { tool: 'ghostscript', waits: ['brand-kit'], programs: ['gs'],
     probe: () => ['gs', ['--version']] },
+  // the finished card's QR is read from the page it draws
+  { tool: 'poppler', waits: ['brand-kit'], programs: ['pdftoppm'],
+    probe: () => ['pdftoppm', ['-v']] },
   { tool: 'blender', waits: ['video'], probe: (env) => py(env,
     'MARKETING_BPY_PYTHON', 'bpy') },
   { tool: 'reframe', waits: ['video'], probe: (env) => py(env,

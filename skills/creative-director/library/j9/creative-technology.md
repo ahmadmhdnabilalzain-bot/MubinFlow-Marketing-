@@ -1,5 +1,8 @@
 # Creative technology, interactive and installation
 
+**Advice only: not a service we sell.**
+The parts on motion and flash limits also bind the websites we build.
+
 Verified: 2026-12-14
 
 Read when the idea needs code, sensors, screens, AR or an installation.

@@ -58,9 +58,10 @@ reviews, discount history.
    COD x 14% refused = about 3.9% of all orders lost at the door; the
    fixture puts the cost at AED 5.45 on every order placed. Measure
    net revenue after refusals and returns, not orders.
-6. Email and subscription capture: offer at a point that does not
-   block purchase; the subscription option shown as a clear
-   choice with the price per delivery.
+6. Subscription and sign-up capture: never block purchase; the
+   subscription option shown as a clear choice with the price per
+   delivery. Email to the sign-ups is the client's own task; we send
+   no campaigns.
 7. Tests: shortlist two to three, based on traffic
    ([experiment plan](experiment-plan.md)); fixes ship directly.
 8. Platform: Shopify Rollouts can schedule and A/B test whole themes

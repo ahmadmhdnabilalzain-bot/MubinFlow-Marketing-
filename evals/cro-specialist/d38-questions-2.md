@@ -126,10 +126,10 @@ Expected answer: A random-sample survey or a test; never five interviews.
 File: `playbooks/user-research.md`
 
 ### D38-Q55 (selection)
-Arabic flow usability test: how moderated?
+Arabic flow usability test: how is it run?
 
-Expected answer: In Arabic by a native moderator, not a translated English
-script.
+Expected answer: Blind task-visitor runs with the script written in Arabic,
+not translated English; no person is recruited.
 File: `playbooks/usability-tests-and-interviews.md`
 
 ### D38-Q56 (expert)

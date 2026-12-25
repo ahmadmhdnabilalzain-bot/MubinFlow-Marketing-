@@ -101,7 +101,7 @@ sliders, and 33 single pieces with their own.
   Copy prompt, HTML / React / Svelte export).
 - `pnpm video <lookId> out.mp4 --size 720 --fps 30 --seconds 5`: the
   MP4 export, every frame from the real renderer, encoded by ffmpeg.
-  Sizes 480 / 720 / 1080 / 1440 / 2160, 12 to 60 fps, 5 / 10 / 15 s.
+  Sizes 720 / 1080 (5ay), 12 to 60 fps, 5 / 10 / 15 s.
 - A loop is 8 s at speed 1 and closes with no seam (a test checks it).
 
 The beat check against the held captures is `tools/shaders-beat.mjs`;

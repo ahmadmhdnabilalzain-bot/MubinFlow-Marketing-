@@ -1,5 +1,8 @@
 // Lightning, electric border and electric outline on a 2D canvas.
 // Two tiers: live, and still (one frozen frame, no timer at all).
+import {
+  nextFrame, stopFrame, ratio,
+} from "../../../../../tools/lib/governor.mjs";
 import { detectEnv } from "../../capabilities";
 import { watchSize } from "../../interact/resize";
 import { makeBolt, type Pt, type Seg } from "./bolt";
@@ -52,7 +55,7 @@ export function electricTier(env: Env): ElectricTier {
 }
 
 const browserDeps = (): Deps => ({ now: () => performance.now(),
-  raf: (f) => requestAnimationFrame(f), caf: (i) => cancelAnimationFrame(i) });
+  raf: (f) => nextFrame(f), caf: (i) => stopFrame(i) });
 
 /** The brand's paper, the only light the strokes take by default. */
 export const PAPER = "#F4F6F8";
@@ -173,7 +176,7 @@ export function createElectric(ctx: Ctx2, size: Size, opts: ElectricOpts,
 
 // The backing store at the screen's density, drawn in CSS pixels.
 function fit(canvas: HTMLCanvasElement, size: Size): CanvasRenderingContext2D {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = ratio(2);
   canvas.width = Math.round(size.width * dpr);
   canvas.height = Math.round(size.height * dpr);
   const ctx = canvas.getContext("2d")!;

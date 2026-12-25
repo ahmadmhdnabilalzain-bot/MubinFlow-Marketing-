@@ -59,7 +59,7 @@ A ramp step advances by "Hold for" a time, "Hold for approval" by a
 teammate (always the last gate, after any time or sample conditions),
 or "Hold for min. sample" (monitored steps only) [S33001]. Use approval
 on the step that exposes the payment or price change; the client's
-authorised user is the approver (CLAUDE.md release rules).
+authorised user is the approver.
 
 ## Ramp retry and catch-up
 
@@ -91,7 +91,7 @@ five days; approval needed before 100%.
    setting) [S33008], so no banner appears; this pack's rule (0.001
    to 0.01: provisional, name a cause) still holds. Pause the ramp
    by hand, find the cause, do not read guardrails.
-2. Cause found: the rollout button fires its exposure event after a
+2. Cause found: the control button fires its exposure event after a
    script that fails for 6% of visitors. Fix, new ramp.
 3. Re-run clean. Day 5: no failing guardrail, status Ready to ship.
    Approver releases to 100%. Log it as a safe release: no lift is

@@ -125,10 +125,10 @@ The Attribute node's Instancer type reads geometry nodes instance attributes.
 File: `city-materials-at-scale.md`
 
 ### Q112
-Cost a 15 s city flythrough at 25 fps on the L40S when a frame takes 90 s.
+Cost a 15 s city flythrough at 30 fps on the L40S when a frame takes 90 s.
 
-Expected answer: 375 frames times 90 s is 9.38 hours at USD 1.09, USD 10.22;
-plus 20 per cent is USD 12.26, which is AED 46 at 3.6725 rounded up. The
+Expected answer: 450 frames times 90 s is 11.25 hours at USD 1.09, USD 12.26;
+plus 20 per cent is USD 14.72, which is AED 55 at 3.6725 rounded up. The
 seconds per frame is an assumption until three test frames are timed on the
 card.
 File: `city-render-cost.md`

@@ -24,10 +24,10 @@ a returned place is.
   only, never combined with any other type [S11].
 - Table A values in a response appear only if the mask holds
   `places.types` or `places.primaryType` [S11].
-- The page marks some Table A types with an asterisk; the legend
-  was not in the capture read. Not settled by a call: when filtering
-  on a starred type, test it on one free IDs-only query and check
-  that results are not empty [judgment].
+- The page marks some Table A types with an asterisk and, as read on
+  2026-12-24, shows no legend for it. Our judgement: when filtering on a
+  starred type, test it on one free IDs-only query and check that results
+  are not empty [judgment].
 
 ## Single primary type versus many types
 

@@ -37,8 +37,8 @@ not a reason.
 - TikTok and Snapchat auto-bid: fit a launch with enough budget
   to pass learning (TikTok: volatility falls after about 25 results or
   7 days [S18213]; Meta: about 50 results in the week after an edit
-  [S18201]); misfit under the learning budget (check with
-  the script `../../scripts/learning-feasibility.mjs`).
+  [S18201]); misfit under the learning budget (the check
+  runs on your text: `../../scripts/learning-feasibility.mjs`).
 - LinkedIn: auto-bid with cost cap fits when the audience is large
   enough; misfit under a small matched audience.
 - Programmatic: automated bidding fits only with verified supply
@@ -67,7 +67,7 @@ client's category rules need review per ad.
 - Law firm, 15 leads a month. Fits: Maximize Conversions after
   tracking is verified; manual before. Does not fit: Target CPA
   (too little data). Near alternative: manual CPC, slower to learn.
-- Clinic with strict claims. Fits: manual placements, human ad
+- Clinic with strict claims. Fits: manual placements, client ad
   approval. Does not fit: full Advantage+ creative generation.
   Near alternative: Advantage+ audience with fixed creative.
 

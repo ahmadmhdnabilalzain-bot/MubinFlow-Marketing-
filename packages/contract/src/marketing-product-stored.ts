@@ -7,6 +7,8 @@ import { MarketingPeriod, MarketingWeek } from "./marketing-fields";
 import { MARKETING_LIFECYCLE } from "./marketing-lifecycle";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
+import { marketingCopyByLanguage }
+  from "./marketing-website-copy-languages";
 
 type Path = (string | number)[];
 
@@ -97,7 +99,10 @@ export const MarketingStoredDocument = z.strictObject({
     fail(["envelope", "artifact"], "no schema exists yet for it");
     return;
   }
-  const r = schema.safeParse({ envelope: d.envelope, body: d.body });
+  // an old website copy is checked as read; the record stays as filed
+  const body = d.envelope.artifact === "website-copy"
+    ? marketingCopyByLanguage(d.body) : d.body;
+  const r = schema.safeParse({ envelope: d.envelope, body });
   if (r.success) return;
   for (const i of r.error.issues) {
     fail(i.path.map((p) => typeof p === "symbol" ? String(p) : p),

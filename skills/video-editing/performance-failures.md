@@ -2,6 +2,10 @@
 
 Verified: 2026-12-21
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 The maker of a shot and the reviewer of a clip read this same file
 (LEDGER 4vc). Each sign names what is seen, the frame check that shows
 it, and the one change to try. A sampled still can show some signs; the
@@ -72,6 +76,8 @@ report; write `not checked: <missing input>`.
 
 - Dress, head covering and distance match the client's reference and
   the pack's norms (`uae-market`); no one is undressed by the model.
+- No generated person wears Emirati national dress or is presented as
+  Emirati.
 - No blood, wound, weapon aimed at a person, or an impact on a person.
 - A person shown is real or a generated adult; the release or the
   generated-footage rule of the pack applies (never a likeness of a

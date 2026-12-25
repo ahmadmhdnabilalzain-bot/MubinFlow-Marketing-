@@ -6,7 +6,7 @@ import {
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
-  marketingJobRule, marketingOk, marketingRefuse,
+  marketingJobRule, marketingOk, marketingRefuse, marketingUpgradeStored,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
 } from "../ports";
@@ -117,7 +117,8 @@ export function marketingStoreOps(
       const bad = guard(client) ?? lower(key); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
-      return e ? marketingOk({ record: marketingCopy(e.record) as never,
+      return e ? marketingOk({ record: marketingCopy(
+        marketingUpgradeStored(c, e.record)) as never,
         version: e.version }) : no("not-found", "no such record");
     },
     list: async (client, c, filter) => {
@@ -128,7 +129,8 @@ export function marketingStoreOps(
       }
       const rows = [...(data(client).get(c) ?? [])]
         .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-        .map(([, e]) => ({ record: marketingCopy(e.record) as never,
+        .map(([, e]) => ({ record: marketingCopy(
+        marketingUpgradeStored(c, e.record)) as never,
           version: e.version }))
         .filter((x) => !filter || filter(x.record));
       return marketingOk({ records: rows });
@@ -142,7 +144,8 @@ export function marketingStoreOps(
         .filter(([k]) => k >= q.from && k <= q.to)
         .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
         .slice(0, q.limit)
-        .map(([, e]) => ({ record: marketingCopy(e.record) as never,
+        .map(([, e]) => ({ record: marketingCopy(
+        marketingUpgradeStored(c, e.record)) as never,
           version: e.version }));
       return marketingOk({ records: rows });
     },

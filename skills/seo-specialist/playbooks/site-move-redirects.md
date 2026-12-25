@@ -28,7 +28,8 @@ grade.
    inbound links; the pages holding strong links get the closest
    one-to-one match ([migration](migration-protection.md) step 2).
    Done when the top URLs are marked and the list is dated.
-2. Run the mapper on the full old list: `pnpm --filter
+2. Ask the web-developer to run the mapper (you have no shell) on the
+   full old list: `pnpm --filter
    ./packages/site-audit audit move <old-url> <new-url>` prints each
    old address, its new address, band and confidence. Keep the first
    match, the band, the confidence, its `why` and the `alternatives`.
@@ -74,8 +75,9 @@ Source: Google's site-move guide [S12207].
   subdomain change (example.com to example.net, a.x to b.x). It is
   not for HTTP to HTTPS, www to non-www or path changes. Submit it
   for every verified variant of the old domain, even unused ones.
-- Set crawl rate to "Let Googlebot determine" on old and new; re-upload
-  the disavow file on the new property.
+- Re-upload the disavow file on the new property. Search Console has
+  no crawl-rate setting (removed 8 January 2024, Google Search
+  Central blog, 24 November 2023).
 - After redirects go live, update `rel="canonical"` to the new URLs
   and remove any staging `noindex`; a leftover `noindex` is the
   commonest launch-day loss.
@@ -189,8 +191,8 @@ by rule, per listing, from data the site holds:
 - Never redirect to the home page, and never redirect expired listings
   to a different area or type.
 - Keep a count: how many fall to each branch, and review the share
-  monthly. A rising 410 share is normal, because 55 per cent of live
-  listings can leave within 30 days.
+  monthly. A rising 410 share is normal where listings expire fast
+  [judgment].
 - Expired listings that earned links get an exception row.
 
 Arithmetic for the crawl: URLs to refetch divided by Googlebot

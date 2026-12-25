@@ -1,5 +1,9 @@
 # B2B professional services
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-06. Worked case: Tharwa Advisory (fictional), an
 accounting, VAT and corporate tax firm in a Dubai free zone.
 
@@ -189,8 +193,8 @@ economics) [judgment].
 - Business-licence authority and advertising rules for the firm's own
   emirate and zone: see [compliance](../compliance/SKILL.md), file
   `map-of-regulators.md`. Tax advice is not a prior-approval sector
-  there; whether another authority covers it was not found. Ask a
-  person.
+  there; whether another authority covers it was not found. Ask the
+  client.
 - Cold email, calls and WhatsApp to the CRM: file
   `electronic-marketing.md` in the same pack; the 1,900-contact list
   needs opt-in evidence first.

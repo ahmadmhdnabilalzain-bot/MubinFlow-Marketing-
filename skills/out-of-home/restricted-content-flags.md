@@ -60,6 +60,16 @@ Owners may add restrictions for alcohol, cannabis and political
 messaging [S14]. Decline outdoor political or religious messaging in a
 brand job and escalate.
 
+## Emirati national dress in an advert
+
+Dubai Municipality's outdoor advertising manual 1.08, 2.2.6.1, keeps the
+dress for Emirati citizens; the National Media Authority's
+Secretary-General said the same for advertising (Khaleej Times, 18 May
+2026). No generated person wears the kandura, ghutra and agal, or the
+Emirati abaya and shayla, or is presented as Emirati, on any face. A
+client may supply their own Emirati people. No text found covers
+generated people: the strict reading is ours. Apply it in every emirate.
+
 ## Road corridors in Dubai: what the manual lists as not to show
 
 From Table 42 of Dubai's OOH Advertising Manual, Edition No. 2, 2024,

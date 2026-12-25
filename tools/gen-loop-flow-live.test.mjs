@@ -1,5 +1,6 @@
 // LEDGER 4ty, 4kg, 4ua: the lifecycle loop on the real make command
 // (scripted model). Output filed: docs/verification/w-loop-flow.txt.
+import './lib/order-testkit.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";

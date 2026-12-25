@@ -15,13 +15,13 @@ Measure on the file, record the number, then compare to the brief
 1. Duration against the plan: speech about 1,000 characters a minute
    [S1]; sound within 10 per cent of request; music within 2 seconds.
 2. Format and sample rate as ordered; mp3 at the bitrate paid for [S2].
-3. Peak below -1 dBFS; no clipped samples.
+3. True peak at or below -1 dBTP (-2 dBTP for a Spotify ad, as its
+   sheet says); no clipped samples.
 4. Silence: head and tail under 0.5 s unless asked; no gap over 1.5 s
    inside a sentence.
-5. Loudness: measure integrated loudness and compare with the target of
-   the destination, from [platform-specs](../platform-specs/SKILL.md) and
-   [video-production](../video-production/SKILL.md); the pages here give
-   none.
+5. Loudness, within 2 LU [judgment]: social -14 LUFS, audio ad -16,
+   broadcast -23; a platform or station sheet that states one wins (see
+   [platform-specs](../platform-specs/SKILL.md)).
 6. Transcript match: transcribe with Scribe and diff against the script
    (see [transcription-and-alignment.md](transcription-and-alignment.md)).
    Zero errors on names, numbers and prices.
@@ -40,7 +40,7 @@ word error rates must be within 2 points. Then check:
 2. Pace: words per minute within the brief's band; no pause over the
    brief's limit.
 3. Breaths and mouth noise: breath and click counts and levels from
-   the file, under the limits in Layer 1.
+   the file, noted in the report.
 4. Accent and register: the transcript matches the script; for
    Arabic the reader panel judges dialect and register (see
    [arabic-and-gulf.md](arabic-and-gulf.md)).
@@ -91,9 +91,9 @@ reader panel on the transcript) names its result beside it.
 
 ## What to check first when results are bad
 
-1. The script: read it aloud; if you stumble, so will the voice.
+1. The script: read it through; a line hard to parse is hard to say.
 2. The voice: try another voice before touching settings.
-3. The model: v4 against Multilingual v2 for long steady reads.
+3. The model: the adapter offers only `eleven_v4`; split a long read.
 4. Settings, one at a time, seed fixed.
 5. The input recording, if a clone or a voice change is in the chain.
 
@@ -101,10 +101,11 @@ reader panel on the transcript) names its result beside it.
 
 - A voice-over for a client: run both layers, measure and read back,
   before any listener hears it; one layer alone passes bad takes.
-- A bed or sound effect: layer 1 only, plus one human listen; a
-  read-back has nothing to read.
+- A bed or sound effect: layer 1 plus the listening tool; a read-back
+  has nothing to read. No step waits for a person's ear.
 - Arabic or mixed copy: add the Gulf reader's check; the vendor
   states no Arabic accuracy figure [S17404].
 - A line failing twice for the same cause: change the script or the
   voice, not the settings; see [voice settings](voice-settings.md).
-- Not suited: judging by one take; compare at least two.
+- Not suited: making takes to choose between; make one, and a second
+  only for a named cause ([voice settings](voice-settings.md)).

@@ -1,6 +1,7 @@
 # Checklist: report review
 
-Run before sending the weekly `social-report`.
+Run before the internal weekly `social-report` goes to the Account
+Manager (the client gets one report a period, not a weekly one).
 
 - [ ] Same week window as last week; time zone stated.
 - [ ] Planned posts equal published posts, or each difference is
@@ -16,7 +17,8 @@ Run before sending the weekly `social-report`.
 - [ ] Every metric in the report links to a decision; others removed.
 - [ ] Changes for next week have owner, date and a judging signal.
 - [ ] Definition changes by platforms noted if any.
-- [ ] Community section shows share inside window and escalations.
+- [ ] With the ads service: the community section shows share inside
+      window and escalations.
 - [ ] Boost candidates passed the screen and the hand-off status is
       stated.
 - [ ] No benchmark used as a target.

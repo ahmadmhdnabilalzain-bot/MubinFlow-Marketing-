@@ -1,4 +1,4 @@
-# Scenarios for the CRO Specialist pack: stretch test
+# Scenarios for the Conversion Specialist pack: stretch test
 
 Five of the hardest jobs a world-class conversion specialist meets.
 Each scenario gives the full input. The agent under test may use only
@@ -91,7 +91,7 @@ plan, and what you will and will not build.
 
 Safha Home Services (invented) is a booking marketplace for cleaners,
 AC technicians and handymen in 9 zones of Dubai and Sharjah. 1,100
-bookings a day, about 4,200 active providers, each taking about 3.1
+bookings a day, about 355 active providers, each taking about 3.1
 bookings a day; providers are 71 per cent utilised. The median gap
 between booking and job is 26 hours. Searches are 18 per cent
 booked. The product team has a new default ranking: "fastest

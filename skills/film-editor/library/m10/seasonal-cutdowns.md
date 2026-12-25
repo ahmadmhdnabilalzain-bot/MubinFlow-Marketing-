@@ -28,7 +28,7 @@ version, with new title cards, a changed opening or a changed pace.
 4. **Change the music, not the film.** Swap the bed for a calmer one
    and lower the voice; see [music fitting](music-fitting.md) for fit.
 5. **New end card and title cards** come from the graphic designer;
-   Arabic lines go through the gulf-reader check before release.
+   Arabic lines go through the Arabic gate (4me) before release.
 6. **Name versions** by season and language so a late-announced date
    never means a re-export of the wrong file (see
    `playbooks/versions-and-cover.md`).

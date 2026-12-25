@@ -1,6 +1,10 @@
 # The series bible: episodes, cast, cadence and continuity
 
 Verified: 2026-12-14. T09. For a branded series, a recurring social
+
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 format or a multi-episode film. Cadence and platform lengths are in
 `../../frameworks/durations-and-versions.md`.
 

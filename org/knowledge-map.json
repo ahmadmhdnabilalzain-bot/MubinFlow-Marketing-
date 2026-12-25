@@ -277,7 +277,7 @@
   ],
   "except": [],
   "crossing": {
-   "skills/community-manager": "order-steps"
+   "skills/community": "order-steps"
   }
  },
  "steps": {
@@ -307,7 +307,8 @@
   "make": [
    "craft",
    "taste",
-   "studies"
+   "studies",
+   "order-steps"
   ],
   "review": [
    "review-bar",
@@ -1038,7 +1039,7 @@
    "why": "our app and previews"
   },
   {
-   "file": "skills/costing-analyst/SKILL.md",
+   "file": "skills/costing/SKILL.md",
    "item": "- \"schedule\", \"post it for us\"",
    "services": [
     "social-content"
@@ -1046,7 +1047,7 @@
    "why": "scheduling requests: the content service's (4un)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/deliverable-to-service-map.md",
+   "file": "skills/costing/frameworks/deliverable-to-service-map.md",
    "item": "## Every post, any type",
    "services": [
     "social-content"
@@ -1054,7 +1055,7 @@
    "why": "scheduling posts is the content service's (4un)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/deliverable-to-service-map.md",
+   "file": "skills/costing/frameworks/deliverable-to-service-map.md",
    "item": "Claude runs by the post's agen",
    "services": [
     "social-content"
@@ -1062,7 +1063,7 @@
    "why": "the post's agents include scheduling (4un)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- **Service (LEDGER 4un, 4uo)**:",
    "services": [
     "social-campaigns"
@@ -1070,7 +1071,7 @@
    "why": "the ads service's price, with its replies (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "## 5. Community management, co",
    "services": [
     "social-campaigns"
@@ -1078,7 +1079,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "Monthly, community (task: agen",
    "services": [
     "social-campaigns"
@@ -1086,7 +1087,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Shift triage, daily, 30 days",
    "services": [
     "social-campaigns"
@@ -1094,7 +1095,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- English reply drafts, daily*",
    "services": [
     "social-campaigns"
@@ -1102,15 +1103,15 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "item": "- Gulf Arabic reply drafts, da",
+   "file": "skills/costing/frameworks/service-costs-2.md",
+   "item": "- Arabic reply drafts, daily",
    "services": [
     "social-campaigns"
    ],
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Gulf read of sensitive items",
    "services": [
     "social-campaigns"
@@ -1118,7 +1119,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Escalation: creative directo",
    "services": [
     "social-campaigns"
@@ -1126,7 +1127,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Escalation: account manager:",
    "services": [
     "social-campaigns"
@@ -1134,7 +1135,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Complaint and review handlin",
    "services": [
     "social-campaigns"
@@ -1142,7 +1143,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Log and measure, weekly: ana",
    "services": [
     "social-campaigns"
@@ -1150,7 +1151,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Monthly report: analyst S, 1",
    "services": [
     "social-campaigns"
@@ -1158,7 +1159,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Monthly base: Fable 49.98; m",
    "services": [
     "social-campaigns"
@@ -1166,7 +1167,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 1",
    "services": [
     "social-campaigns"
@@ -1174,7 +1175,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Zernio inbox meter: 10,000 o",
    "services": [
     "social-campaigns"
@@ -1182,7 +1183,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Monthly Claude with rework: Fable 6",
    "services": [
     "social-campaigns"
@@ -1190,7 +1191,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "One-off, community (task: agen",
    "services": [
     "social-campaigns"
@@ -1198,7 +1199,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Community rules and reply se",
    "services": [
     "social-campaigns"
@@ -1206,7 +1207,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Arabic edit of reply sets*: ",
    "services": [
     "social-campaigns"
@@ -1214,7 +1215,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Filter test and set-up*: qua",
    "services": [
     "social-campaigns"
@@ -1222,7 +1223,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- One-off base: Fable 3.81; mi",
    "services": [
     "social-campaigns"
@@ -1230,7 +1231,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- One-off rework, x1.5 runs on the * tasks [estimate]: Fable 1",
    "services": [
     "social-campaigns"
@@ -1238,7 +1239,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- One-off Claude with rework: Fable 5",
    "services": [
     "social-campaigns"
@@ -1246,7 +1247,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- **Monthly total**: Fable worst case USD 6",
    "services": [
     "social-campaigns"
@@ -1254,7 +1255,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- **One-off**: Fable USD 5.71;",
    "services": [
     "social-campaigns"
@@ -1262,7 +1263,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Sold only inside the ads man",
    "services": [
     "social-campaigns"
@@ -1270,7 +1271,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Not in either content packag",
    "services": [
     "social-campaigns"
@@ -1278,7 +1279,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs-2.md",
+   "file": "skills/costing/frameworks/service-costs-2.md",
    "item": "- Zernio Inbox: 10,000 outboun",
    "services": [
     "social-campaigns"
@@ -1286,7 +1287,7 @@
    "why": "community costs: replies are the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs.md",
+   "file": "skills/costing/frameworks/service-costs.md",
    "item": "- Social manager, schedule 0.4",
    "services": [
     "social-content"
@@ -1294,7 +1295,7 @@
    "why": "scheduling runs: the content service's (4un)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/service-costs.md",
+   "file": "skills/costing/frameworks/service-costs.md",
    "item": "- Ads with replies (4hq) is se",
    "services": [
     "social-campaigns"
@@ -1302,7 +1303,7 @@
    "why": "ads with its replies: the ads service's (4uo)"
   },
   {
-   "file": "skills/costing-analyst/frameworks/token-budgets.md",
+   "file": "skills/costing/frameworks/token-budgets.md",
    "item": "- Social Media Manager, schedu",
    "services": [
     "social-content"
@@ -1439,70 +1440,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3a:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3b:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3c:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3i:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3l:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3o:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3s:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4a:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4r:",
    "services": [
     "lead"
@@ -1527,67 +1464,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ag:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ah:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4aj:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4an:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4az:",
    "services": [
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4bb:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4be:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4bg:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2191,22 +2072,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4oc:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4oe:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4of:",
    "services": [
     "lead"
@@ -2487,7 +2352,7 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4tw:",
+   "item": "- 4ty:",
    "services": [
     "lead"
    ],
@@ -2575,14 +2440,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4uy:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4uz:",
    "services": [
     "lead"
@@ -2647,22 +2504,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4vv:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4vw:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4vx:",
    "services": [
     "lead"
@@ -2676,14 +2517,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4we:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2720,14 +2553,6 @@
   {
    "file": "docs/ledger/rules-in-force.md",
    "item": "- 4wu:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4xd:",
    "services": [
     "lead"
    ],
@@ -2775,14 +2600,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4xw:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4xy:",
    "services": [
     "lead"
@@ -2800,14 +2617,6 @@
   {
    "file": "docs/ledger/rules-in-force.md",
    "item": "- 4yd:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ye:",
    "services": [
     "lead"
    ],
@@ -2923,7 +2732,119 @@
    "services": [
     "lead"
    ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5aq:",
+   "services": [
+    "lead"
+   ],
    "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5bm:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5bn:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5cq:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5cy:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5db:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dc:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5de:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dh:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dj:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dl:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5dm:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5do:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5ds:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
   },
   {
    "file": "docs/standards/product-policy-2.md",
@@ -2984,6 +2905,38 @@
   {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `take-down-own-post`",
+   "services": [
+    "social-content"
+   ],
+   "why": "social-media-manager's action: its pack serves these only (4on)"
+  },
+  {
+   "file": "docs/standards/product-policy-2.md",
+   "item": "#### `pause-own-replies`",
+   "services": [
+    "social-content"
+   ],
+   "why": "social-media-manager's action: its pack serves these only (4on)"
+  },
+  {
+   "file": "docs/standards/product-policy-2.md",
+   "item": "#### `send-reply-in-listed-classes`",
+   "services": [
+    "social-content"
+   ],
+   "why": "social-media-manager's action: its pack serves these only (4on)"
+  },
+  {
+   "file": "docs/standards/product-policy-2.md",
+   "item": "#### `send-reply-outside-listed-classes`",
+   "services": [
+    "social-content"
+   ],
+   "why": "social-media-manager's action: its pack serves these only (4on)"
+  },
+  {
+   "file": "docs/standards/product-policy-2.md",
+   "item": "#### `moderate-comment-in-listed-classes`",
    "services": [
     "social-content"
    ],
@@ -3171,81 +3124,33 @@
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `build-flows-and-segments-in-draft`",
    "services": [
-    "social-campaigns"
+    "website"
    ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
+   "why": "cro-specialist's action: its pack serves these only (4on)"
   },
   {
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `pause-own-sends`",
    "services": [
-    "social-campaigns"
+    "website"
    ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
+   "why": "cro-specialist's action: its pack serves these only (4on)"
   },
   {
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `process-unsubscribes-and-suppression`",
    "services": [
-    "social-campaigns"
+    "website"
    ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `send-in-approved-flow`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `send-one-off-campaign`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `go-live-flow`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `send-above-release-gate`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `restart-sends-or-flows`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `use-new-segment-for-send`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
+   "why": "cro-specialist's action: its pack serves these only (4on)"
   },
   {
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `upload-audience-or-outcomes-to-ad-platform`",
    "services": [
-    "social-campaigns"
+    "website"
    ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
+   "why": "cro-specialist's action: its pack serves these only (4on)"
   },
   {
    "file": "docs/standards/product-policy-3.md",
@@ -3258,14 +3163,6 @@
   {
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `stop-own-broken-page-or-form`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `apply-low-risk-site-fixes`",
    "services": [
     "website"
    ],
@@ -3321,23 +3218,7 @@
   },
   {
    "file": "docs/standards/product-policy-3.md",
-   "item": "#### `read-and-back-up-client-host`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
    "item": "#### `change-dns-and-mail-records`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `delete-stored-host-access`",
    "services": [
     "website"
    ],
@@ -3365,42 +3246,10 @@
    "services": [
     "logo-and-identity"
    ],
-   "why": "business-kit-designer's action: its pack serves these only (4on)"
+   "why": "logo-designer's action: its pack serves these only (4on)"
   },
   {
    "file": "docs/standards/product-policy-3.md",
-   "item": "#### `pause-own-replies`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "community-manager's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `send-reply-in-listed-classes`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "community-manager's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `send-reply-outside-listed-classes`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "community-manager's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `moderate-comment-in-listed-classes`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "community-manager's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
    "item": "#### `released-content-calendar`",
    "services": [
     "social-content"
@@ -3408,23 +3257,15 @@
    "why": "social-media-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `approved-message-flow`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `reply-rules`",
    "services": [
-    "social-campaigns"
+    "social-content"
    ],
-   "why": "community-manager's action: its pack serves these only (4on)"
+   "why": "social-media-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `budget-and-bid-limits`",
    "services": [
     "seo-geo",
@@ -3433,7 +3274,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `budget-move-limits`",
    "services": [
     "social-campaigns"
@@ -3441,7 +3282,7 @@
    "why": "performance-lead's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `released-paid-plan`",
    "services": [
     "seo-geo",
@@ -3450,15 +3291,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `maintenance-mandate`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `test-programme`",
    "services": [
     "website"
@@ -3467,6 +3300,22 @@
   }
  ],
  "leftOut": [
+  {
+   "match": "org/deliverable-rubrics.json",
+   "why": "source of the reviewers' rubric page, which the pool carries"
+  },
+  {
+   "match": "org/film-audits.json",
+   "why": "the list of studied films paid for: data a gate reads"
+  },
+  {
+   "match": "org/film-bar.json",
+   "why": "the bar a finished film is compared with: read by the flow"
+  },
+  {
+   "match": "org/own-modules.json",
+   "why": "the list of our own page parts: read by the design step"
+  },
   {
    "match": "org/sector-bar.json",
    "why": "the list of sector references; its guides are pool files (5af)"
@@ -3482,6 +3331,10 @@
   {
    "match": "org/binding-lines.json",
    "why": "a copy of lines of pool files, checked by test"
+  },
+  {
+   "match": "org/step-needs.json",
+   "why": "what each step asks of a tool, read by tools/step-tools.mjs"
   },
   {
    "match": "org/actions.json",
@@ -3508,8 +3361,16 @@
    "why": "the map of craft guides by work, not guidance"
   },
   {
+   "match": "org/film-model-results.json",
+   "why": "a kept record of model comparisons: data the film gate reads"
+  },
+  {
    "match": "org/research-sources.json",
    "why": "addresses the research step may read"
+  },
+  {
+   "match": "org/stock-words.json",
+   "why": "the one list of worn-out words the copy gates read"
   },
   {
    "match": "org/web-blocks.json",
@@ -3556,12 +3417,20 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/line-audit-generated.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
    "match": "org/judged-runs.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
    "match": "org/seat-work.json",
    "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/pack-script-gates.json",
+   "why": "which gate runs each pack script: code data"
   },
   {
    "match": "org/gate.json",
@@ -3864,6 +3733,10 @@
    "why": "a gate's own data; the rule is in docs/standards"
   },
   {
+   "match": "org/rejected-pieces.json",
+   "why": "a gate's own data; the rule is in the ledger"
+  },
+  {
    "match": "org/option-sites.json",
    "why": "a gate's own data; the rule is in docs/standards"
   },
@@ -3910,10 +3783,6 @@
   {
    "match": "HANDOVER.md",
    "why": "the lead's hand-over file, not guidance for making"
-  },
-  {
-   "match": "docs/direction/",
-   "why": "the owner's plans: read by the lead, quoted in the ledger"
   },
   {
    "match": "docs/owner/",
@@ -3979,7 +3848,7 @@
    ]
   },
   {
-   "match": "skills/business-kit-designer",
+   "match": "skills/business-kit",
    "services": [
     "logo-and-identity"
    ]
@@ -3989,7 +3858,7 @@
    "services": "all"
   },
   {
-   "match": "skills/colourist",
+   "match": "skills/colour-grading",
    "services": [
     "website",
     "social-content",
@@ -3998,7 +3867,7 @@
    ]
   },
   {
-   "match": "skills/community-manager",
+   "match": "skills/community",
    "services": [
     "social-campaigns"
    ]
@@ -4008,7 +3877,7 @@
    "services": "all"
   },
   {
-   "match": "skills/compositor",
+   "match": "skills/compositing",
    "services": [
     "website",
     "social-content",
@@ -4021,7 +3890,7 @@
    "services": "all"
   },
   {
-   "match": "skills/costing-analyst",
+   "match": "skills/costing",
    "services": "all"
   },
   {
@@ -4029,7 +3898,7 @@
    "services": "all"
   },
   {
-   "match": "skills/crm-email-specialist",
+   "match": "skills/crm-email",
    "services": [
     "social-campaigns"
    ]
@@ -4051,7 +3920,8 @@
   {
    "match": "skills/ecommerce",
    "services": [
-    "website"
+    "website",
+    "social-campaigns"
    ]
   },
   {
@@ -4169,7 +4039,8 @@
   },
   {
    "match": "skills/gulf-reader",
-   "services": "all"
+   "services": "all",
+   "segment": "review-bar"
   },
   {
    "match": "skills/higgsfield",
@@ -4314,7 +4185,7 @@
    ]
   },
   {
-   "match": "skills/sound-designer",
+   "match": "skills/sound-design",
    "services": [
     "website",
     "social-content",
@@ -4367,7 +4238,7 @@
    "services": "all"
   },
   {
-   "match": "skills/trend-analyst",
+   "match": "skills/trends",
    "services": [
     "social-content"
    ]
@@ -4669,7 +4540,7 @@
    ]
   },
   {
-   "match": "skills/business-kit-designer",
+   "match": "skills/business-kit",
    "pattern": [
     "(^|/)SKILL\\.md$|/playbooks/",
     "[^/]*(open|kickoff|brief|present|",
@@ -5424,6 +5295,13 @@
    "segment": "rules"
   },
   {
+   "match": "docs/standards/app-look",
+   "services": [
+    "website"
+   ],
+   "segment": "studies"
+  },
+  {
    "match": "docs/standards/app-design",
    "services": [
     "website"
@@ -5462,7 +5340,7 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-business-kit-designer",
+   "match": "docs/standards/skill-matrix-business-kit",
    "services": [
     "logo-and-identity"
    ],
@@ -5500,7 +5378,7 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-community-manager",
+   "match": "docs/standards/skill-matrix-community",
    "services": [
     "social-content",
     "social-campaigns"
@@ -5515,7 +5393,7 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-sound-designer",
+   "match": "docs/standards/skill-matrix-sound-design",
    "services": [
     "ugc-photo-video"
    ],
@@ -5532,7 +5410,7 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-compositor",
+   "match": "docs/standards/skill-matrix-compositing",
    "services": [
     "social-content",
     "ugc-photo-video"
@@ -5540,7 +5418,7 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-colourist",
+   "match": "docs/standards/skill-matrix-colour-grading",
    "services": [
     "website",
     "logo-and-identity",
@@ -5590,14 +5468,14 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-crm-email-specialist",
+   "match": "docs/standards/skill-matrix-crm-email",
    "services": [
     "social-campaigns"
    ],
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-trend-analyst",
+   "match": "docs/standards/skill-matrix-trends",
    "services": [
     "social-content",
     "social-campaigns"
@@ -5644,7 +5522,7 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-costing-analyst",
+   "match": "docs/standards/skill-matrix-costing",
    "services": "all",
    "segment": "craft"
   },
@@ -5724,7 +5602,7 @@
    "segment": "studies"
   },
   {
-   "match": "docs/standards/skill-matrix-community-manager.md",
+   "match": "docs/standards/skill-matrix-community.md",
    "services": [
     "social-content"
    ],
@@ -6164,9 +6042,22 @@
    "byName": true
   },
   {
+   "match": "skills/business-kit/templates/business-kit.md",
+   "services": [
+    "logo-and-identity"
+   ],
+   "byName": true,
+   "in": {
+    "logo-and-identity": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
    "match": [
-    "skills/business-kit-designer/templates/business-ki",
-    "t.md"
+    "skills/business-kit/templates/review-client-data-s",
+    "heet.md"
    ],
    "services": [
     "logo-and-identity"
@@ -6181,24 +6072,8 @@
   },
   {
    "match": [
-    "skills/business-kit-designer/templates/review-clie",
-    "nt-data-sheet.md"
-   ],
-   "services": [
-    "logo-and-identity"
-   ],
-   "byName": true,
-   "in": {
-    "logo-and-identity": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/business-kit-designer/templates/review-kit-",
-    "item-proof.md"
+    "skills/business-kit/templates/review-kit-item-proo",
+    "f.md"
    ],
    "services": [
     "logo-and-identity"
@@ -6255,8 +6130,8 @@
   },
   {
    "match": [
-    "skills/colourist/frameworks/generated-footage-faul",
-    "ts.md"
+    "skills/colour-grading/frameworks/generated-footage",
+    "-faults.md"
    ],
    "services": [
     "ugc-photo-video"
@@ -6264,7 +6139,7 @@
    "byName": true
   },
   {
-   "match": "skills/colourist/playbooks/grade-a-film.md",
+   "match": "skills/colour-grading/playbooks/grade-a-film.md",
    "services": [
     "ugc-photo-video"
    ],
@@ -6272,8 +6147,8 @@
   },
   {
    "match": [
-    "skills/colourist/playbooks/grade-generated-footage",
-    ".md"
+    "skills/colour-grading/playbooks/grade-generated-fo",
+    "otage.md"
    ],
    "services": [
     "ugc-photo-video"
@@ -6281,14 +6156,14 @@
    "byName": true
   },
   {
-   "match": "skills/colourist/templates/grade-pass.md",
+   "match": "skills/colour-grading/templates/grade-pass.md",
    "services": [
     "website"
    ],
    "byName": true
   },
   {
-   "match": "skills/community-manager/SKILL.md",
+   "match": "skills/community/SKILL.md",
    "services": [
     "social-campaigns"
    ],
@@ -6302,24 +6177,8 @@
   },
   {
    "match": [
-    "skills/community-manager/frameworks/affected-famil",
-    "ies-script.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/arabic-english",
-    "-mixed.md"
+    "skills/community/frameworks/affected-families-scri",
+    "pt.md"
    ],
    "services": [
     "social-campaigns"
@@ -6334,359 +6193,7 @@
   },
   {
    "match": [
-    "skills/community-manager/frameworks/building-a-bra",
-    "nd-community.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/clinic-review-",
-    "replies.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/collab-and-liv",
-    "e-comments.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/contact-hours-",
-    "matrix-and-cover-gap.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/cover-budget-a",
-    "nd-honest-figure.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/escalation-spe",
-    "ed.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/holding-lines.",
-    "md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/holding-statem",
-    "ent.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/idempotency-an",
-    "d-retries.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/impersonators-",
-    "and-fraud-accounts.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/incident-run-s",
-    "heet.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/instagram-cont",
-    "rols-and-spam-folder.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/intent-classes",
-    ".md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/matters-of-law",
-    ".md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/measuring-answ",
-    "ers.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/messaging-outs",
-    "ide-the-window.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/moderation-lad",
-    "der.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/out-of-hours-a",
-    "nd-night-cover.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/patient-enquir",
-    "ies-and-privacy.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/personal-data-",
-    "in-a-crisis.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/platform-reply",
-    "-rules.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/religion-and-o",
-    "ur-own-error.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/reply-faults.m",
+    "skills/community/frameworks/arabic-english-mixed.m",
     "d"
    ],
    "services": [
@@ -6702,8 +6209,8 @@
   },
   {
    "match": [
-    "skills/community-manager/frameworks/response-windo",
-    "ws.md"
+    "skills/community/frameworks/building-a-brand-commu",
+    "nity.md"
    ],
    "services": [
     "social-campaigns"
@@ -6718,8 +6225,8 @@
   },
   {
    "match": [
-    "skills/community-manager/frameworks/review-attacks",
-    "-and-extortion.md"
+    "skills/community/frameworks/clinic-review-replies.",
+    "md"
    ],
    "services": [
     "social-campaigns"
@@ -6734,84 +6241,7 @@
   },
   {
    "match": [
-    "skills/community-manager/frameworks/voice-by-brand",
-    ".md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/whatsapp-econo",
-    "mics-and-policy.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/frameworks/whatsapp-messa",
-    "ge-count-design.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": "skills/community-manager/owner-terms.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/playbooks/answer-question",
-    "s.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/playbooks/handle-complain",
+    "skills/community/frameworks/collab-and-live-commen",
     "ts.md"
    ],
    "services": [
@@ -6827,8 +6257,8 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/handle-praise-a",
-    "nd-mentions.md"
+    "skills/community/frameworks/contact-hours-matrix-a",
+    "nd-cover-gap.md"
    ],
    "services": [
     "social-campaigns"
@@ -6843,8 +6273,8 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/log-and-measure",
-    ".md"
+    "skills/community/frameworks/cover-budget-and-hones",
+    "t-figure.md"
    ],
    "services": [
     "social-campaigns"
@@ -6858,10 +6288,33 @@
    }
   },
   {
-   "match": [
-    "skills/community-manager/playbooks/moderate-spam-a",
-    "nd-abuse.md"
+   "match": "skills/community/frameworks/escalation-speed.md",
+   "services": [
+    "social-campaigns"
    ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/holding-lines.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/holding-statement.md",
    "services": [
     "social-campaigns"
    ],
@@ -6875,23 +6328,7 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/pass-a-matter-u",
-    "p.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/playbooks/reply-to-review",
+    "skills/community/frameworks/idempotency-and-retrie",
     "s.md"
    ],
    "services": [
@@ -6907,8 +6344,121 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/run-a-comment-c",
-    "risis.md"
+    "skills/community/frameworks/impersonators-and-frau",
+    "d-accounts.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/incident-run-sheet.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/frameworks/instagram-controls-and",
+    "-spam-folder.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/intent-classes.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/matters-of-law.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/measuring-answers.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/frameworks/messaging-outside-the-",
+    "window.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/moderation-ladder.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/frameworks/out-of-hours-and-night",
+    "-cover.md"
    ],
    "services": [
     "social-campaigns"
@@ -6923,8 +6473,8 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/run-an-advocate",
-    "-programme.md"
+    "skills/community/frameworks/patient-enquiries-and-",
+    "privacy.md"
    ],
    "services": [
     "social-campaigns"
@@ -6939,8 +6489,8 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/run-dm-funnels-",
-    "and-shop-questions.md"
+    "skills/community/frameworks/personal-data-in-a-cri",
+    "sis.md"
    ],
    "services": [
     "social-campaigns"
@@ -6955,8 +6505,8 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/source-and-brie",
-    "f-ugc-creators.md"
+    "skills/community/frameworks/platform-reply-rules.m",
+    "d"
    ],
    "services": [
     "social-campaigns"
@@ -6971,8 +6521,79 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/test-a-keyword-",
-    "filter.md"
+    "skills/community/frameworks/religion-and-our-own-e",
+    "rror.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/reply-faults.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/response-windows.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/frameworks/review-attacks-and-ext",
+    "ortion.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/frameworks/voice-by-brand.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/frameworks/whatsapp-economics-and",
+    "-policy.md"
    ],
    "services": [
     "social-campaigns"
@@ -6987,8 +6608,8 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/triage-the-shif",
-    "t.md"
+    "skills/community/frameworks/whatsapp-message-count",
+    "-design.md"
    ],
    "services": [
     "social-campaigns"
@@ -7002,10 +6623,33 @@
    }
   },
   {
-   "match": [
-    "skills/community-manager/playbooks/turn-comments-i",
-    "nto-ideas.md"
+   "match": "skills/community/owner-terms.md",
+   "services": [
+    "social-campaigns"
    ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/playbooks/answer-questions.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/playbooks/handle-complaints.md",
    "services": [
     "social-campaigns"
    ],
@@ -7019,8 +6663,8 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/turn-messages-i",
-    "nto-leads.md"
+    "skills/community/playbooks/handle-praise-and-menti",
+    "ons.md"
    ],
    "services": [
     "social-campaigns"
@@ -7034,10 +6678,7 @@
    }
   },
   {
-   "match": [
-    "skills/community-manager/playbooks/warm-up-and-fol",
-    "low-through.md"
-   ],
+   "match": "skills/community/playbooks/log-and-measure.md",
    "services": [
     "social-campaigns"
    ],
@@ -7051,39 +6692,7 @@
   },
   {
    "match": [
-    "skills/community-manager/playbooks/write-community",
-    "-rules.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/playbooks/write-reply-set",
-    "s-and-holding-line.md"
-   ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/community-manager/templates/community-rules",
+    "skills/community/playbooks/moderate-spam-and-abuse",
     ".md"
    ],
    "services": [
@@ -7098,9 +6707,48 @@
    }
   },
   {
+   "match": "skills/community/playbooks/pass-a-matter-up.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/playbooks/reply-to-reviews.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/playbooks/run-a-comment-crisis.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
    "match": [
-    "skills/community-manager/templates/engagement-log.",
-    "md"
+    "skills/community/playbooks/run-an-advocate-program",
+    "me.md"
    ],
    "services": [
     "social-campaigns"
@@ -7114,7 +6762,10 @@
    }
   },
   {
-   "match": "skills/community-manager/tools.md",
+   "match": [
+    "skills/community/playbooks/run-dm-funnels-and-shop",
+    "-questions.md"
+   ],
    "services": [
     "social-campaigns"
    ],
@@ -7127,7 +6778,171 @@
    }
   },
   {
-   "match": "skills/community-manager/uae.md",
+   "match": [
+    "skills/community/playbooks/source-and-brief-ugc-cr",
+    "eators.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/playbooks/test-a-keyword-filter.m",
+    "d"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/playbooks/triage-the-shift.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/playbooks/turn-comments-into-idea",
+    "s.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/playbooks/turn-messages-into-lead",
+    "s.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/playbooks/warm-up-and-follow-thro",
+    "ugh.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/playbooks/write-community-rules.m",
+    "d"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/community/playbooks/write-reply-sets-and-ho",
+    "lding-line.md"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/templates/community-rules.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/templates/engagement-log.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/tools.md",
+   "services": [
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/community/uae.md",
    "services": [
     "social-campaigns"
    ],
@@ -7192,8 +7007,8 @@
   },
   {
    "match": [
-    "skills/compositor/frameworks/crop-arithmetic-phone",
-    "-footage.md"
+    "skills/compositing/frameworks/crop-arithmetic-phon",
+    "e-footage.md"
    ],
    "services": [
     "ugc-photo-video"
@@ -7202,8 +7017,8 @@
   },
   {
    "match": [
-    "skills/compositor/playbooks/glass-caustics-and-her",
-    "o-finish.md"
+    "skills/compositing/playbooks/glass-caustics-and-he",
+    "ro-finish.md"
    ],
    "services": [
     "website"
@@ -7211,14 +7026,14 @@
    "byName": true
   },
   {
-   "match": "skills/compositor/playbooks/graphics-over-film.md",
+   "match": "skills/compositing/playbooks/graphics-over-film.md",
    "services": [
     "ugc-photo-video"
    ],
    "byName": true
   },
   {
-   "match": "skills/compositor/templates/composite-pass.md",
+   "match": "skills/compositing/templates/composite-pass.md",
    "services": [
     "website"
    ],
@@ -7329,8 +7144,8 @@
   },
   {
    "match": [
-    "skills/costing-analyst/frameworks/coverage-and-fil",
-    "m-seconds.md"
+    "skills/costing/frameworks/coverage-and-film-second",
+    "s.md"
    ],
    "services": [
     "ugc-photo-video"
@@ -7338,10 +7153,7 @@
    "byName": true
   },
   {
-   "match": [
-    "skills/costing-analyst/frameworks/field-work-card.",
-    "md"
-   ],
+   "match": "skills/costing/frameworks/field-work-card.md",
    "services": [
     "logo-and-identity"
    ],
@@ -7349,8 +7161,8 @@
   },
   {
    "match": [
-    "skills/costing-analyst/frameworks/hybrid-shoot-and",
-    "-quotes.md"
+    "skills/costing/frameworks/hybrid-shoot-and-quotes.",
+    "md"
    ],
    "services": [
     "ugc-photo-video"
@@ -7358,47 +7170,35 @@
    "byName": true
   },
   {
-   "match": [
-    "skills/costing-analyst/playbooks/cost-a-hybrid-sho",
-    "ot.md"
-   ],
+   "match": "skills/costing/playbooks/cost-a-hybrid-shoot.md",
    "services": [
     "ugc-photo-video"
    ],
    "byName": true
   },
   {
-   "match": [
-    "skills/costing-analyst/playbooks/cost-the-post-mix",
-    ".md"
-   ],
+   "match": "skills/costing/playbooks/cost-the-post-mix.md",
    "services": [
     "social-content"
    ],
    "byName": true
   },
   {
-   "match": [
-    "skills/costing-analyst/playbooks/refresh-rate-card",
-    ".md"
-   ],
+   "match": "skills/costing/playbooks/refresh-rate-card.md",
    "services": [
     "logo-and-identity"
    ],
    "byName": true
   },
   {
-   "match": "skills/costing-analyst/templates/cost-model.md",
+   "match": "skills/costing/templates/cost-model.md",
    "services": [
     "website"
    ],
    "byName": true
   },
   {
-   "match": [
-    "skills/costing-analyst/templates/review-cost-sheet",
-    ".md"
-   ],
+   "match": "skills/costing/templates/review-cost-sheet.md",
    "services": [
     "website"
    ],
@@ -7567,10 +7367,7 @@
    "byName": true
   },
   {
-   "match": [
-    "skills/crm-email-specialist/templates/assessment-l",
-    "ifecycle.md"
-   ],
+   "match": "skills/crm-email/templates/assessment-lifecycle.md",
    "services": [
     "social-campaigns"
    ],
@@ -7583,10 +7380,7 @@
    }
   },
   {
-   "match": [
-    "skills/crm-email-specialist/templates/lifecycle-ma",
-    "p.md"
-   ],
+   "match": "skills/crm-email/templates/lifecycle-map.md",
    "services": [
     "social-campaigns"
    ],
@@ -7599,10 +7393,7 @@
    }
   },
   {
-   "match": [
-    "skills/crm-email-specialist/templates/lifecycle-re",
-    "port.md"
-   ],
+   "match": "skills/crm-email/templates/lifecycle-report.md",
    "services": [
     "social-campaigns"
    ],
@@ -7629,7 +7420,13 @@
     "skills/design-foundations/interface/navigation-car",
     "ds-tables.md"
    ],
-   "services": [],
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
    "byName": true
   },
   {
@@ -11014,8 +10811,8 @@
   },
   {
    "match": [
-    "skills/sound-designer/playbooks/dub-an-arabic-film",
-    ".md"
+    "skills/sound-design/playbooks/dub-an-arabic-film.m",
+    "d"
    ],
    "services": [
     "ugc-photo-video"
@@ -11023,17 +10820,14 @@
    "byName": true
   },
   {
-   "match": "skills/sound-designer/templates/sound-pass.md",
+   "match": "skills/sound-design/templates/sound-pass.md",
    "services": [
     "website"
    ],
    "byName": true
   },
   {
-   "match": [
-    "skills/trend-analyst/frameworks/language-and-searc",
-    "h.md"
-   ],
+   "match": "skills/trends/frameworks/language-and-search.md",
    "services": [
     "social-content"
    ],
@@ -11046,10 +10840,7 @@
    }
   },
   {
-   "match": [
-    "skills/trend-analyst/playbooks/brief-sites-72-hour",
-    "s.md"
-   ],
+   "match": "skills/trends/playbooks/brief-sites-72-hours.md",
    "services": [
     "social-content"
    ],
@@ -11062,7 +10853,7 @@
    }
   },
   {
-   "match": "skills/trend-analyst/playbooks/read-ad-library.md",
+   "match": "skills/trends/playbooks/read-ad-library.md",
    "services": [
     "social-content"
    ],
@@ -11075,10 +10866,7 @@
    }
   },
   {
-   "match": [
-    "skills/trend-analyst/playbooks/read-search-interes",
-    "t.md"
-   ],
+   "match": "skills/trends/playbooks/read-search-interest.md",
    "services": [
     "social-content"
    ],
@@ -11091,7 +10879,7 @@
    }
   },
   {
-   "match": "skills/trend-analyst/templates/trend-watch.md",
+   "match": "skills/trends/templates/trend-watch.md",
    "services": [
     "social-content"
    ],
@@ -11716,7 +11504,9 @@
   },
   {
    "match": "skills/zernio/scheduling-and-queues.md",
-   "services": [],
+   "services": [
+    "social-content"
+   ],
    "byName": true
   },
   {
@@ -11967,14 +11757,9 @@
     "skills/social-media-manager/playbooks/platform-ins",
     "tagram.md"
    ],
-   "services": []
-  },
-  {
-   "match": [
-    "skills/social-media-manager/playbooks/social-comme",
-    "rce-and-dm-funnels.md"
-   ],
-   "services": []
+   "services": [
+    "social-content"
+   ]
   },
   {
    "match": "skills/zernio/SKILL.md",
@@ -12156,18 +11941,6 @@
      "inline": false
     }
    }
-  },
-  {
-   "match": "org/gen-models.json",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "segment": "rules",
-   "inline": false
   },
   {
    "match": "skills/social-design/SKILL.md",
@@ -12786,8 +12559,8 @@
   },
   {
    "match": [
-    "skills/sound-designer/frameworks/ad-mix-recipes-an",
-    "d-ducking.md"
+    "skills/sound-design/frameworks/ad-mix-recipes-and-",
+    "ducking.md"
    ],
    "services": [
     "social-campaigns",
@@ -12868,7 +12641,7 @@
    }
   },
   {
-   "match": "skills/costing-analyst/frameworks/rate-card.md",
+   "match": "skills/costing/frameworks/rate-card.md",
    "services": [
     "website",
     "logo-and-identity",
@@ -12930,8 +12703,8 @@
   },
   {
    "match": [
-    "skills/business-kit-designer/playbooks/make-social",
-    "-and-whatsapp-kit.md"
+    "skills/business-kit/playbooks/make-social-and-what",
+    "sapp-kit.md"
    ],
    "services": [
     "logo-and-identity",
@@ -12988,6 +12761,16 @@
      "segment": "rules"
     }
    }
+  },
+  {
+   "match": "docs/standards/maker-refusals.md",
+   "services": "all",
+   "segment": "rules"
+  },
+  {
+   "match": "docs/standards/talk-rules.md",
+   "services": "all",
+   "segment": "rules"
   },
   {
    "match": "skills/media-generation/references-consistency.md",
@@ -13124,6 +12907,889 @@
    "match": "docs/standards/knowledge-pack.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/depth-and-mate",
+    "rial.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/drawn-and-pape",
+    "r.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/flat-and-line.",
+    "md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/motion-design/library/styles/index.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/motion-design/library/styles/information.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/type-and-scree",
+    "n.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/sound-design/playbooks/tie-sound-to-picture",
+    ".md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/film-editor/playbooks/read-a-films-style.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/sound-design/SKILL.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "org/gen-models.json",
+   "services": "all",
+   "segment": "rules"
+  },
+  {
+   "match": "skills/taste/library/websites/anduril.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/anima-wellness.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/artis-milky-way.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/autopilot.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/bbf.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/bennos-light.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/cartier-le-choeur-de",
+    "s-pierres.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/cartier-watches-and-",
+    "wonders.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/casa-momo.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/chartogne-taillet.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/dior-dioriviera.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/dior-rouge-dior.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/esa-eclipse-trio.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/everswap.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/explore-primland.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/floema.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/forge-automotive.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/general-fusion.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/good-meat.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/google-cloud-healthc",
+    "are.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/gucci-dive.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/hanwha-ocean.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/hubtown.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/igloo-inc.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/kombu.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/kpr.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/kriss-ai.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/lightship.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/m2-clinic.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/messenger-abeto.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/moncler-mondogenius.",
+    "md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/monet-100.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/montfort.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/navigate.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/on-energy.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/landonorris.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/umami-land.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/oryzo.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/pebble.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/pendereckis-garden.m",
+    "d"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/polestar.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/rivian.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/rspca-animal-futures",
+    ".md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/santioni-spirits.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/sea-shepherd-no-fish",
+    "ing-net.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/seed.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/siena-film.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/springs.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/star-atlas.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/websites/terminal-industries.",
+    "md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/tracing-art.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/vibrant-wellness.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/zentry.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/zettajoule.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/automotive-mobili",
+    "ty.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/climate-sustainab",
+    "ility-non-profit.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/food-beverage-cul",
+    "inary.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/gaming-sports-ent",
+    "ertainment.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/museums-culture-e",
+    "ducation.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/healthcare-biotec",
+    "h-wellness.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/luxury-fashion-wa",
+    "tchmaking.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/real-estate-archi",
+    "tecture-hospitality.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/SKILL.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/any-site.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/energy-industrial",
+    "-engineering.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/finance-commoditi",
+    "es-web3.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/tech-ai-saas.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/index.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/websites/index.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }

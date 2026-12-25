@@ -1,0 +1,1289 @@
+{
+ "client": "mubinflow",
+ "version": 1,
+ "products": [
+  "Insurance Brokers",
+  "Marketing"
+ ],
+ "facts": [
+  {
+   "id": "f1-mxz56k7y",
+   "area": "business",
+   "product": "Insurance Brokers",
+   "say": "The product is an edition of one live system made for insurance brokers.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f2-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Sales, service, claims, finance and payroll sit in one place.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f3-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The system includes a client app, a company portal and online quotes.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f4-mxz56k7y",
+   "area": "buyer",
+   "product": "Insurance Brokers",
+   "say": "The buyer is an insurance brokerage in the UAE.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f5-mxz56k7y",
+   "area": "buyer",
+   "product": "Insurance Brokers",
+   "say": "Three user groups each get their own view of the same live data: individual customers, corporate clients and the brokerage team.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f6-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Individuals get a personal insurance app.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f7-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The individual app explains motor, health and home cover in plain words.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f8-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The individual app lists hospital and garage networks by emirate and specialty.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f9-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Individuals can pay premiums in full or by instalment.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f10-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Individuals can start and follow claims.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f11-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Individuals can accept quotes and download documents in the app.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f12-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Companies get a portal aimed at HR and fleet users.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f13-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The company portal shows group medical members and their electronic cards.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f14-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Companies send requests to add members, remove leavers and cover newborns through the portal.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f15-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The company portal handles fleet certificates and vehicle changes.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f16-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The company portal shows property cover for every site.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f17-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The company portal holds invoices, statements and documents.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f18-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Company requests go to the account handler.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f19-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The brokerage team manages leads, a sales pipeline and quotations from several insurers.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f20-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "A single client view shows every policy, claim and message.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f21-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Renewals are flagged 45, 30 and 15 days ahead, with quotes prepared.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1-2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f22-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "A claims desk runs service timers, sends claims to insurers and shows live status.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1-2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f23-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Emirates IDs, vehicle registration cards and trade licences are read automatically on upload.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f24-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Census files, vehicle lists and property title deeds are also read on upload.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f25-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "A problem found in a document, such as an expired ID, is noted without blocking the user.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1-2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f26-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Customers can ask an assistant about their cover, for example which hospitals in an emirate they can use.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f27-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Companies can ask the assistant about their members.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f28-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Brokerage staff can ask the assistant about renewals and overdue premiums.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f29-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The sales manager assigns accounts by specialty and shares new leads fairly.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f30-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Each salesperson sees only their own accounts, measured against a target.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f31-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The team can send a prospect a personal quote link by WhatsApp, SMS or email as part of a campaign.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f32-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "A prospect fills in a short form without creating an account.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f33-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The prospect compares quotes from several insurers, listed cheapest first.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f34-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The prospect chooses and pays online by card or payment link.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f35-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The policy is issued online at once and the client app is ready for the buyer.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f36-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The brokerage sees each online sale with its premium and margin at once.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f37-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Individuals and families can buy online.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f38-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Companies start a quote from a vehicle list, staff census or site schedule, with surveys.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f39-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Motor and fleet insurance has instant quotes and pro-rata vehicle changes.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f40-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Health and group medical has plan comparison, member census and endorsements.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f41-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Home insurance covers owners and tenants, for building, contents and liability.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f42-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Commercial property insurance covers offices, shops, factories and warehouses.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f43-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The back office keeps the premium book and receipts and follows up overdue payments.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f44-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Payments to insurers need approval by two people.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f45-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Cancellations are handled with refunds and commission clawback.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f46-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Insurer commission statements are reconciled line by line.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f47-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Commission can be split between producer and account handler.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f48-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The system handles VAT on commission and keeps ledger journals.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f49-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "HR functions cover leave, attendance and staff documents.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f50-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Payroll produces a salary file in one run, with producer commission paid through it.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f51-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Every user has role-based access.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f52-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Client consent is handled for every communication channel.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f53-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "The system keeps a full audit trail.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f54-mxz56k7y",
+   "area": "product",
+   "product": "Insurance Brokers",
+   "say": "Money amounts can be hidden on screen with one click.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f55-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "The main promise is that the whole brokerage runs on one live system.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f56-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "Financial figures are meant to match all the way from insurer statement to payslip.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f57-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "The stated benefit for growth is selling online at any hour, measured in premium.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f58-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "The stated benefit for keeping clients is timely renewals, cross-sell prompts and a client app.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f59-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "The stated benefit for workload is that documents are read automatically and requests arrive ready to handle.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f60-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "The stated benefit for oversight is sales, service, finance and people on one dashboard.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f61-mxz56k7y",
+   "area": "link",
+   "product": "Insurance Brokers",
+   "say": "The call to action is to book a live walkthrough of the customer, company and brokerage views, set up around the broker's lines of business.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f62-mxz56k7y",
+   "area": "brand",
+   "product": "Insurance Brokers",
+   "say": "The document presents the product under the label Insurance Broker Edition, with a headline about one live system for the whole brokerage.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "1"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f63-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "Online buying is promised as going from the first click to an issued policy with no paperwork.",
+   "source": {
+    "kind": "document",
+    "ref": "doc-5a98d60be33c51ba",
+    "page": "2"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f64-mxz56k7y",
+   "area": "buyer",
+   "key": "positioning-buyer",
+   "say": "The owner or manager of a UAE business in a sector we build for; decides: The owner or the manager; wants: Everything their trade needs covered, with less documentation and manual work",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f65-mxz56k7y",
+   "area": "today",
+   "say": "Different systems for different parts of the same work",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f66-mxz56k7y",
+   "area": "cost",
+   "say": "Documentation and manual work that eat the team's time",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f67-mxz56k7y",
+   "area": "difference",
+   "say": "A complete solution built for one sector, instead of separate modules to join up",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f68-mxz56k7y",
+   "area": "difference",
+   "say": "We study the sector's requirements first, so one system covers them and there are no different systems to keep",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f69-mxz56k7y",
+   "area": "difference",
+   "say": "Less documentation and manual work, because more is automated",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f70-mxz56k7y",
+   "area": "not-yet",
+   "say": "Name no rival, and never say the only or the first",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f71-mxz56k7y",
+   "area": "buyer",
+   "product": "Insurance Brokers",
+   "key": "positioning-buyer",
+   "say": "The owner or manager of a UAE insurance brokerage; decides: The owner or the manager; wants: To run the whole brokerage with less paperwork and less manual work",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f72-mxz56k7y",
+   "area": "today",
+   "product": "Insurance Brokers",
+   "say": "Many brokerages run a separate quotation system, a CRM and an ERP that are not linked",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f73-mxz56k7y",
+   "area": "today",
+   "product": "Insurance Brokers",
+   "say": "Their clients usually have no app: only the company has a system",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f74-mxz56k7y",
+   "area": "cost",
+   "product": "Insurance Brokers",
+   "say": "Paperwork and manual work to carry the same work between systems that are not linked",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f75-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "Quotations, CRM, finance and HR in one system with different access, instead of separate systems to join up",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f76-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "Less paperwork and less manual work, because more of it is automated",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f77-mxz56k7y",
+   "area": "difference",
+   "product": "Insurance Brokers",
+   "say": "The brokerage's customers get their own separate app, unlike today when only the company has a system: individuals with their family, companies with their fleet",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f78-mxz56k7y",
+   "area": "not-yet",
+   "product": "Insurance Brokers",
+   "say": "The customer app is not on an app store",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f79-mxz56k7y",
+   "area": "not-yet",
+   "product": "Insurance Brokers",
+   "say": "Say many brokerages, never a number and never a named rival",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f80-mxz56k7y",
+   "area": "product",
+   "product": "Marketing",
+   "say": "MubinFlow - Marketing is a complete system for a company's marketing work, from social posts and ads to logos, websites and search content. Built for UAE businesses of every size, the system works in Arabic and English. Its screens bring planned content and creative ideas into one place.",
+   "source": {
+    "kind": "brief",
+    "ref": "jobs/fixtures-own-site/docs/website-copy.json, /marketing"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f81-mxz56k7y",
+   "area": "product",
+   "product": "Marketing",
+   "say": "The MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.",
+   "source": {
+    "kind": "brief",
+    "ref": "jobs/fixtures-own-site/docs/website-copy.json, /marketing"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f82-mxz56k7y",
+   "area": "product",
+   "product": "Marketing",
+   "say": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in smart assistants' answers). You approve every piece before it is used. You also see what was done and its cost. Press Start MubinFlow - Marketing to open the app and begin working on your company's marketing.",
+   "source": {
+    "kind": "brief",
+    "ref": "jobs/fixtures-own-site/docs/website-copy.json, /marketing"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f83-mxz56k7y",
+   "area": "brand",
+   "key": "tone",
+   "say": "Amendment 2: a big, ambitious, international technology company; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart', never as the emphasis (Amendment 12).",
+   "source": {
+    "kind": "brief",
+    "ref": "the signed client brief"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f84-mxz56k7y",
+   "area": "refusal",
+   "say": "No claim of compliance, certification or regulator acceptance.",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER, rule for everyone"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f85-mxz56k7y",
+   "area": "refusal",
+   "say": "Never mix the two products in one piece.",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4yy"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f86-mxz56k7y",
+   "area": "link",
+   "say": "mubinflow.ae",
+   "source": {
+    "kind": "owner",
+    "ref": "the site order"
+   },
+   "at": "2026-12-22T20:14:07.582Z"
+  },
+  {
+   "id": "f87-my02yyo0",
+   "area": "difference",
+   "say": "One complete system built for insurance brokers, instead of a separate quotation system, CRM and ERP that are not linked",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zd/4zf"
+   },
+   "product": "Insurance Brokers"
+  },
+  {
+   "id": "f88-my02yyo0",
+   "area": "buyer",
+   "say": "A UAE company of any sector that would otherwise need a full marketing team",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f89-my02yyo0",
+   "area": "today",
+   "say": "A company's marketing needs a full team of its own",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f90-my02yyo0",
+   "area": "cost",
+   "say": "A full marketing team to build and keep",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f91-my02yyo0",
+   "area": "difference",
+   "say": "One marketing manager is enough, instead of a full marketing team in the company",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f92-my02yyo0",
+   "area": "difference",
+   "say": "A company of any sector uses it directly",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f93-my02yyo0",
+   "area": "not-yet",
+   "say": "Say the need for a team, never a promise about anyone's job",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f94-my02yyo0",
+   "area": "not-yet",
+   "say": "Never sell it by a demo: a company opens it and uses it",
+   "at": "2026-12-23T12:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 4zg"
+   },
+   "product": "Marketing"
+  },
+  {
+   "id": "f87-mxzs95s0",
+   "area": "business",
+   "say": "QuotesDone Technologies",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.name"
+  },
+  {
+   "id": "f88-mxzs95s0",
+   "area": "business",
+   "say": "https://quotesdone-technologies.ae/",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.url"
+  },
+  {
+   "id": "f89-mxzs95s0",
+   "area": "business",
+   "say": "Ahmad Alzain",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founder"
+  },
+  {
+   "id": "f90-mxzs95s0",
+   "area": "business",
+   "say": "أحمد الزين",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founder-ar"
+  },
+  {
+   "id": "f91-mxzs95s0",
+   "area": "business",
+   "say": "Founder, QuotesDone Technologies",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founder-title"
+  },
+  {
+   "id": "f92-mxzs95s0",
+   "area": "business",
+   "say": "2026-06-25",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.founding-date"
+  },
+  {
+   "id": "f93-mxzs95s0",
+   "area": "business",
+   "say": "1633275",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.licence"
+  },
+  {
+   "id": "f94-mxzs95s0",
+   "area": "business",
+   "say": "Sole Establishment in Dubai, licensed by the Dubai Department of Economy and Tourism",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.form"
+  },
+  {
+   "id": "f95-mxzs95s0",
+   "area": "business",
+   "say": "Dubai",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.locality"
+  },
+  {
+   "id": "f96-mxzs95s0",
+   "area": "business",
+   "say": "https://quotesdone-technologies.ae/apple-touch-icon.png",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.logo"
+  },
+  {
+   "id": "f97-mxzs95s0",
+   "area": "business",
+   "say": "https://www.instagram.com/quotesdone.technologies https://www.linkedin.com/company/quotesdone/ https://www.tiktok.com/@quotesdone.technologies https://youtube.com/@quotesdone.technologies https://www.facebook.com/share/1Bm84ttJGy/",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.same-as"
+  },
+  {
+   "id": "f98-mxzs95s0",
+   "area": "business",
+   "say": "Ahmad Alzain founded QuotesDone Technologies and leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in the UAE and the wider Middle East in systems engineering, technical sales and procurement.",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "founder-background"
+  },
+  {
+   "id": "f99-mxzs95s0",
+   "area": "business",
+   "say": "MubinFlow is a software product that belongs to QuotesDone Technologies; it is not a separate company.",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "the owner, 23 December 2026"
+   },
+   "key": "org.brand-of"
+  },
+  {
+   "id": "f108-mxzs95s0",
+   "area": "business",
+   "say": "https://quotesdone-technologies.ae/company/",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.founder-page"
+  }
+ ],
+ "documents": [
+  {
+   "id": "doc-5a98d60be33c51ba",
+   "name": "Broker edition capabilities overview (PDF, not committed)",
+   "kind": "file",
+   "ref": "not committed: the owner's own file",
+   "sha256": "5a98d60be33c51ba9b45bd38bf7347944995a21ce9f842e33e7a584cc4fddc7d",
+   "product": "Insurance Brokers",
+   "at": "2026-12-22T20:14:07.582Z",
+   "order": "",
+   "service": "command-line",
+   "sheet": {
+    "at": "2026-12-22T20:14:07.582Z",
+    "writer": "client-onboarding",
+    "checker": "account-manager",
+    "facts": 63,
+    "added": 1,
+    "leftOut": [
+     "Contact email, phone and website: page 2 has only an unfilled placeholder, so there are no real contacts or links.",
+     "Product name: the pages say only 'Insurance Broker Edition'. The file name carries 'MubinFlow'. The client should confirm the public product name before it is used in copy.",
+     "Price, plans, contract terms and buying steps beyond booking a walkthrough are not in the document.",
+     "What brokers use today and named competitors are not in the document.",
+     "Proof such as customers, results, testimonials or usage figures is not in the document.",
+     "Interface and content languages, including Arabic support, are not stated.",
+     "Logo, colours, fonts and other visual identity details are not described in the extracted text.",
+     "Readiness of each function is not stated. The document marks nothing as unavailable or coming later, which does not confirm that everything is live.",
+     "Names of insurers, payment providers and other integrations are not given.",
+     "No compliance or certification claim was found. The consent, audit and VAT items are recorded only as product functions.",
+     "No personal details or demo names and figures were copied. The extracted text contained none.",
+     "Page 2: the contact email, phone and website appear only as a bracketed placeholder, so no real contact details or link address could be taken.",
+     "Pages 1-2: the page text names the product only as Insurance Broker Edition. The company name MubinFlow appears only in the file name."
+    ]
+   }
+  }
+ ],
+ "approved": []
+}

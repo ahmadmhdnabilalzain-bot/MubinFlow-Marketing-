@@ -44,10 +44,11 @@ file [S33][S34].
   double in headlines and ads is accepted if consistent within the
   piece.
 - No Oxford comma unless it prevents ambiguity.
-- En dash with spaces for a pause - or use a full stop. Do not
-  stack dashes; one per paragraph at most.
-- Exclamation marks: at most one per piece, and none in medical,
-  financial or tax copy.
+- Dashes: none in a piece under 150 words; longer pieces, at most one
+  in 150 words. Prefer a full stop. A Latin dash inside an Arabic line
+  is always a fault.
+- Exclamation marks: at most one per piece; none on medical, financial,
+  tax, complaint or safety lines, or in a Google ad headline.
 - Hyphenate compound modifiers ("doctor-led programme") but not
   adverb-led ones ("newly roasted beans").
 - Capitalise sentence-style in headings and buttons. Capitals for

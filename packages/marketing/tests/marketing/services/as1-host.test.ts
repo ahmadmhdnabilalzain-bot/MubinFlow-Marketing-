@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingTaskId,
   marketingTodoOf, marketingToolHost,
@@ -13,6 +13,10 @@ import {
 import { marketingRecommendCheck }
   from "../../../src/marketing/services/toolhost-recommend";
 import { calendarBody } from "./w1-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
@@ -181,7 +185,7 @@ describe("the host and the recommendation", () => {
     async () => {
       const r = await rig("50000.00");
       const submit = async (edit: (b: any) => void) => {
-        const host = await r.run("costing-analyst", "cost-model");
+        const host = await r.run("project-manager", "cost-model");
         const sub: any = submission("cost-model", 1, "draft");
         edit(sub.document.body);
         return said(ask(await host.call("artifact_submit", sub)));

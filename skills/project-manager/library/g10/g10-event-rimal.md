@@ -1,5 +1,7 @@
 # Example: Rimal tasting event, delivery extract
 
+Advice only: not a service we sell (shoots and events).
+
 Verified: 2026-12-13
 
 Invented client: Rimal Roastery, a tasting evening for 600 guests at

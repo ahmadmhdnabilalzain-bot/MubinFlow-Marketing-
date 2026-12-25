@@ -167,6 +167,9 @@ function pictures(s: AdScript): ScriptFault[] {
   for (const [where, l] of allLines(s)) {
     if (blank(l.picture)) out.push({ rule: "no-picture", where,
       why: "every line has a picture" });
+    else if (/\bstock\b/i.test(l.picture ?? "")) out.push({
+      rule: "bad-picture-source", where, why: "a stock picture is not "
+        + "taken as licensed: the picture is the client's own or built" });
     else if (!PIC.includes(l.from ?? "")) out.push({
       rule: "bad-picture-source", where, why: "the picture is own, "
         + `licensed or built, not "${l.from ?? "unknown"}" (no celebrity `
@@ -192,7 +195,7 @@ function screen(s: AdScript): ScriptFault[] {
 
 /** Every fault of a script, in the order the rules are listed above. */
 export function checkScript(s: AdScript): ScriptFault[] {
-  return [...missing(s), ...proofs(s), 
+  return [...missing(s), ...proofs(s),
     ...asks(s), ...pictures(s), ...screen(s), ...shapeFaults(s)];
 }
 

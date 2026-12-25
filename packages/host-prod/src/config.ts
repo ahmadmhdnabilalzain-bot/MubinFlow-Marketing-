@@ -4,7 +4,12 @@
 // them. A value of a secret is never in it. `parseConfig` checks it;
 // `buildHost` (build.ts) turns it into the host.
 import { z } from "zod";
+
+/** The models the app may run on: the agents' own pair. */
+const PAIR = [SONNET, OPUS] as const;
 import { WorkspaceConfigSchema } from "./workspace-config";
+import { SONNET, OPUS }
+  from "../../../tools/lib/claude-pair.mjs";
 
 /** The seven platform connectors, by the name of their package. */
 export const CONNECTORS = ["meta", "tiktok", "youtube", "gbp",
@@ -85,10 +90,13 @@ export const HostConfigSchema = z.strictObject({
   vendors: z.strictObject({
     /** The agents' model: the metered interface when its key opens. */
     model: Vendor.extend({ tier: z.enum(["start", "build", "scale"])
-      .default("start"), name: z.string().default("claude-fable-5-2") })
-      .default({ on: false, tier: "start", name: "claude-fable-5-2" }),
+      .default("start"), name: z.enum(PAIR).default(SONNET) })
+      .default({ on: false, tier: "start", name: SONNET }),
     media: z.strictObject({ google: Vendor.optional(),
-      fal: Vendor.optional(), elevenlabs: Vendor.optional(),
+      fal: Vendor.optional(),
+      /** `musicPlanInPlace`: the plan covers client music. */
+      elevenlabs: Vendor.extend({ musicPlanInPlace: z.boolean()
+        .optional() }).optional(),
       /** Our own RunPod studio worker: site films and Blender shots.
        * The endpoint id is the operator's, not the repository's. */
       runpod: Vendor.extend({
@@ -116,7 +124,7 @@ export const HostConfigSchema = z.strictObject({
       agencyAccountIds: z.array(z.string().min(1)).default([]) })
       .default({ on: false, live: false, agencyAccountIds: [] }),
   }).default({ model: { on: false, tier: "start",
-    name: "claude-fable-5-2" }, media: {},
+    name: SONNET }, media: {},
   publicProvider: { on: false }, google: { on: false },
   stripe: { on: false },
   zernio: { on: false, live: false, agencyAccountIds: [] } }),

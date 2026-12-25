@@ -1,12 +1,17 @@
 # Route: company profile and business kit, sold alone
 
+Note (2026-12-24): dated study. Pictures come only from Nano Banana 3,
+Flux 3.1 or Muse Image 2 through fal. There is no change order: extra work
+is a new order, paid first. Only the two social package prices are shown
+to a client. Gemini no longer checks Arabic (4mn).
+
 Read `overview.md` first. Facts read 2026-12-11 from the files named.
 Content of a profile and kit is study CK1
 (`docs/benchmarks/business-kit/`); this file is only the route.
 
 ## 1. People
 
-- **Lead**: `business-kit-designer` (new agent, owner 4dv; working
+- **Lead**: `business-kit` (new agent, owner 4dv; working
   name [judgment]), reporting to the `creative-director`.
 - **Signer**: `creative-director` for `design-deliverable` (as now);
   `copywriter` drafts, `creative-director` signs
@@ -18,7 +23,7 @@ Content of a profile and kit is study CK1
 - **Helpers**: `copywriter` (profile text, both languages);
   `graphic-designer` (layouts, icons); `generation-specialist`
   (imagery when the client has none, with a disclosure record);
-  `account-manager`; `project-manager`; `costing-analyst`.
+  `account-manager`; `project-manager`; `costing`.
 
 ## 2. Shortest set of artifacts
 
@@ -85,14 +90,14 @@ confirmed the wording from their own document.
 
 ## 5. Price
 
-Costed: Claude runs (business kit designer for plan, layouts and
+Costed: Claude runs (business-kit for plan, layouts and
 export checks; copywriter and arabic runs per page and per language;
 creative director; quality reviewer; project and account manager);
 Gemini reads of page images and the Arabic read; Higgsfield pictures
 (x 1/0.9) only where the client has none; Firecrawl for sector
 reference reading. Layout files are written in code or from templates;
 no API call unless a model drafts them.
-Apart at cost: printing and finishing; stock or font licences; the
+Apart at cost: printing and finishing; font licences; the
 client's own licence fees; any translation certification the client
 needs (not sold or implied by us).
 Scope variables: profile pages and chapters, languages, sector,

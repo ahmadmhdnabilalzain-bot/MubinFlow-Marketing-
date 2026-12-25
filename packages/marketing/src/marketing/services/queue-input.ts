@@ -23,9 +23,6 @@ export const MarketingQueueIn = z.strictObject({
 /** One or more actions released, each as it was shown (by its hash). */
 export const MarketingReleaseIn = z.strictObject({
   session, client, shown: shown.min(1).max(200) });
-/** A held send a person says no to. */
-export const MarketingDeclineIn = z.strictObject({
-  session, client, action: Id });
 /** A release withdrawn. */
 export const MarketingWithdrawIn = z.strictObject({
   session, client, release: Id, action: Id });

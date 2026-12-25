@@ -104,8 +104,8 @@ still not a census, and results can vary day to day [S1].
   real rival is a hotel kiosk or home business with no listing.
 - Counting two IDs for one business as two competitors.
 - Reporting rank positions that change on the next call.
-- Charging a client for a sweep that stayed in the free cap, or
-  failing to mention it used the cap.
+- Pricing a sweep to a client (our price is the catalogue's), or
+  failing to record that it used the free cap.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

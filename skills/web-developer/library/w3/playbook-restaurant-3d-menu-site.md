@@ -15,9 +15,10 @@ Verified: 2026-12-13. Method files:
 **Trigger**: a restaurant, café, caterer or food brand asks for a 3D or
 interactive menu, or a competitor's site is the bar.
 **Inputs**: dish list with prices in AED, allergen and dietary text
-signed by the venue, photographs or a shoot slot, opening hours,
-booking or order channel, Arabic and English copy, brand files.
-**Output**: a bilingual site in the `landing-page-build`, the staged
+signed by the venue, the venue's own photographs, opening hours,
+booking or order channel, copy in the chosen languages, brand files.
+**Output**: a site in the chosen languages in the `landing-page-build`, the
+staged
 ledger, the QA report with the gate below.
 
 ## Steps
@@ -31,8 +32,8 @@ ledger, the QA report with the gate below.
    dish, its option, its asset owner and its due date.
 3. **Make the assets.** Photographs first. Turntables and models come
    from the generation specialist's Blender route, checked by the chef
-   against the real dish. Done when each model is 600 KB or less after
-   compression and KTX2 textures are 1024 on a side.
+   against the real dish. Done when each model is compressed (aim 600 KB) and
+   KTX2 textures are 1024 on a side.
 4. **Build the HTML first.** Menu text, prices, the reserve button, the
    telephone link and the language links in the server HTML; one
    consent bar at the bottom. Done when it works with script off and
@@ -41,16 +42,16 @@ ledger, the QA report with the gate below.
    `show`, the poster behind it, the pause when off-screen, the pixel
    ratio governor. Done when 30 swaps leave one geometry alive.
 6. **Mirror it.** Arabic first or equal: the dish rail, the stage side,
-   the labels as HTML. Done when the Arabic menu is checked by the Arabic
-   editor, not by machine.
+   the labels as HTML. Done when the Arabic menu is rendered, read back
+   and passes the Arabic gate.
 7. **Gate.** Every line below passes on the phone profile, or the
    failing dish drops to the next option.
 
 ## Quality gate
 
 - Booking in three taps from the first screen, JavaScript off.
-- Stage 0 weight 500 KB or less; scene stage 3 MB or less on the
-  phone; each dish model 600 KB or less. [judgment]
+- Aims: stage 0 500 KB; scene stage 3 MB on the phone; each dish model 600 KB.
+  [judgment]
 - LCP 2.5 s or less and layout shift 0.1 or less on the phone profile
   [S1]; first scene frame marked and reported.
 - Reduced motion: no auto-turn; the dish is still and selectable.
@@ -96,9 +97,9 @@ Zahrat Al Khaleej Kitchen, an invented family restaurant in Abu Dhabi,
 - **Booking channel**: WhatsApp link for a family restaurant; a booking
   tool for a venue with tables to manage. A form alone loses visitors
   who are on the phone already. Ask what the venue answers fastest.
-- **Plain list with photographs** (no 3D): a venue without a chef or
-  time to check models, or with a menu that changes weekly. A wrong
-  model sells worse than a photo.
+- **Plain list with photographs and a film** (no live 3D, 5bb): a venue
+  without a chef or time to check models, or with a menu that changes
+  weekly. A wrong model sells worse than a photo.
 - Decide by how often the menu changes and who checks the dish. [judgment]
 
 ## Fits and does not fit

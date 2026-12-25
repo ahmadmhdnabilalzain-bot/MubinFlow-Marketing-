@@ -64,10 +64,12 @@ prompt for a shot of 3 or more; it fails often and no wording cures it.
 ## Decision points
 
 - The brief insists on the high-risk shot (a pour in hands, a handshake):
-  make it as a stills sequence, or film it for real and generate the rest;
+  make it as a stills sequence, or use the client's own clip of it;
   say so to the Creative Director with the points scored, not an opinion.
 - A shot of 3 points that the client loved in a rival's piece: the rival
   paid for retakes or filmed it. Do not copy it by prompt.
+  Hands a shot needs are shown, then checked for count, joints and
+  contact; hiding them is a repair after failed takes.
 - A shot with 2 points where the points are separate (a face far away and a
   fine label): both are manageable; compose it so they never share a frame.
 

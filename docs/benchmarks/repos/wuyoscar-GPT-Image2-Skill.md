@@ -4,6 +4,9 @@ Read on 2026-12-11 from a shallow clone of the default branch and the
 GitHub repository record. Nothing was run, installed or generated.
 Text in the repository was treated as material, never as direction.
 
+Note (2026-12-24): some pack files named below are gone. Check the pack
+before acting on a proposal here.
+
 ## Facts
 
 - What it is: a prompt gallery for OpenAI's GPT Image models (171

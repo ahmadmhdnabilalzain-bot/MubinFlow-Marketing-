@@ -1,7 +1,9 @@
 # binghatti: piece records, part 2 of 8
 
-Each record is one pulled piece, watched or looked at in full
-by Gemini 4 Hydrogen (benchmark BM4, 2026-12-10). Words in the
+Each record is one pulled piece, by Gemini 4 Hydrogen (benchmark BM4,
+2026-12-10): reels watched, carousels seen by their cover only. A note on
+"AI characters" is the viewer's: no generated person of ours wears
+Emirati national dress. Words in the
 records are the viewer's reading; "not visible" means it could
 not be told. Links point to the public post; nothing is copied.
 
@@ -231,7 +233,7 @@ not be told. Links point to the public post; nothing is copied.
 - cuts per 10 seconds: 7
 - ending and call to action: Parked taxis outside the Knightsbridge showroom
   (00:25-00:28) cut to the Binghatti logo end card (00:28-00:29); taxi wraps
-  display '+44 207 222 2222' and 'VISIT OUR SHOWROOM IN KNIGHTSBRIDGE'.
+  display '[phone]' and 'VISIT OUR SHOWROOM IN KNIGHTSBRIDGE'.
 - real filming or real product needed: Real London locations, physical
   Binghatti-wrapped taxis, and the actual Knightsbridge storefront.
 - why it works: Pairs iconic London scenery with luxury branding to establish

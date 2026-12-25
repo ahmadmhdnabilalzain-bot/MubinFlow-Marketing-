@@ -144,7 +144,7 @@ test('a screen code cannot read stops the piece: it is never drawn with '
   await assert.rejects(makeLayout({ id: 'p1', w: { kind: 'post',
     picture: 'a desk', design: { copy: { en: { headline: 'One' } } } },
   art: standInPng(64), dir: path.join(dir, 'torn'), business: 'S',
-  brief: { business: 'S' }, brand: { name: 'S', colours: {
+  brief: { languages: ['en'], business: 'S' }, brand: { name: 'S', colours: {
     ground: '#10151c', ink: '#f4f6f8', accent: '#f7c948' },
   screens: [{ id: 's', file, shows: 'x' }] },
   designer: async () => JSON.stringify(doc) }), /png|read|load/i);

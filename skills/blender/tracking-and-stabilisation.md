@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10 (Blender 5.3).
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read for: the Movie Clip Editor: 2D stabilisation, point tracks,
 camera and object solves, and placing 3D or titles into live
 footage. The engine refuses `fix` (stabilising); a stabilised clip is

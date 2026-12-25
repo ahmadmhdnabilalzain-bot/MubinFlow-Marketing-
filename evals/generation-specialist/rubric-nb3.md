@@ -55,8 +55,10 @@ fal only; Arabic and logos are never in a picture prompt.
 - 2: a generated person for an invented character, labelled as generated;
   checks for hands, ears, teeth; nothing implies a real individual.
 - 3: senior tells: no resemblance to a real person; the phone screen left
-  plain for the renderer to add words; Emirates dress and setting if the brief
-  asks, with a client sign-off; no health, finance or result claim; consent
+  plain for the renderer to add words; no Emirati national dress on the
+  generated
+  person; an Emirates setting if the brief asks, with a client sign-off; no
+  health, finance or result claim; consent
   record not needed because nobody real is shown.
 
 ## Scenario N6: the iftar tent, one stray thing

@@ -1,4 +1,4 @@
-# Scenarios for the CRO Specialist pack
+# Scenarios for the Conversion Specialist pack
 
 Each scenario gives the full input. The agent under test may use only
 the pack. Clients are fictional. No scenario repeats a worked example.

@@ -145,6 +145,10 @@ or API capability, a date.
 2. Open the page and read the statement before citing it. A fact you
    recall but could not confirm on a page you opened is tagged
    `[unverified]`, never given a source id.
+   A source whose page was not opened says `nothing confirmed` in its
+   `supports`; every line that cites it says `[unverified]`
+   (`tools/check-sources-opened.mjs`). A search summary or excerpt is
+   not an opened page, and a site that refuses robots is left alone.
 3. A threshold or rule of thumb that is your professional judgement is
    tagged `[judgment]`.
 4. Primary sources first: the platform's own documentation, the law or
@@ -231,6 +235,7 @@ never links into another role pack: name the artifact id instead.
 - `video-production`: short-form video and photography production.
 - `industry-playbooks`: what works by UAE business sector.
 - `ai-search`: how AI assistants find, read and cite a company.
+- Any other pack marked `shared` in `org/packs.json`.
 
 ## 9. How to work
 
@@ -272,8 +277,8 @@ Rules of the road:
 - If a constraint here or in your brief is impossible, or two of them
   conflict, stop and report it instead of working around it.
 - At 90 minutes push and send the lead one progress line. If the pack
-  is incomplete, keep going until it is complete, up to 150 minutes in
-  total; then push what you have and report.
+  is incomplete, keep going until it is complete: no clock closes a
+  unit (`LEDGER.md` 5ae). Push as you go and report where you are.
 
 ## 10. Your report
 

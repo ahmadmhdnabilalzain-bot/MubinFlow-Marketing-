@@ -4,6 +4,7 @@
 // nothing is paid and every gate is the real one.
 import { plantBrief } from './brief-fixture.mjs';
 import './gate-testkit.mjs';
+import './sector-bar-testkit.mjs';
 import './gen-loop-open-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

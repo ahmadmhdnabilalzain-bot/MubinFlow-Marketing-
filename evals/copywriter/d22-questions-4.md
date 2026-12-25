@@ -15,7 +15,8 @@ File: playbooks/names-and-taglines.md Methods and UAE check
 ### Q66 (expert)
 Finalist name, free domain, loved by the client's team. Is it done?
 
-Expected: no: spoken test with the audience, Arabic spelling fixed,
+Expected: no: spoken test (listening tool or the client's listeners),
+  Arabic spelling fixed,
   negative readings checked, trademark search by the adviser; a free
   domain is not a free name.
 

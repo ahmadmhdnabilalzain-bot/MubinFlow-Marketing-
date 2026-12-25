@@ -6,6 +6,7 @@ import { envelopeOf, openItem, today } from './site-doc-frame.mjs';
 import { pageRows } from './site-rows.mjs';
 import { GIVEN } from './host-settings.mjs';
 import { captureFolders } from './site-proof.mjs';
+import { chosenOf, tongues, wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const notGiven = (what) => ({ notGiven:
@@ -28,8 +29,9 @@ function measureOf(goal, f) {
 
 function goalsOf(f) {
   const lead = { goal: f.lead ? `Contact requests: ${f.lead}`
-    : 'Every confirmed page live in English and Arabic.',
-  measure: f.metric || 'Confirmed pages live in both languages',
+    : `Every confirmed page live in ${tongues(f)}.`,
+  measure: f.metric || `Confirmed pages live${wants(f, 'ar')
+    && wants(f, 'en') ? ' in both languages' : ''}`,
   target: typeof f.targetValue === 'number'
     ? { value: f.targetValue, unit: 'count' } : notGiven('a target'),
   baseline: unknown, primary: true };
@@ -114,16 +116,24 @@ const personOf = (f) => (f.approver
   ? { name: 'Not known', role: f.approver }
   : { name: 'The client\'s own team', role: 'Approves on the order page' });
 
+const NAMES = { en: 'English', ar: 'Modern Standard Arabic' };
+
+/** The languages the client chose, and only those. */
+function languagesOf(f) {
+  const languages = Object.values(chosenOf(f, NAMES));
+  return { languages, defaultLanguage: languages[0],
+    ...(languages.length > 1 ? { bothOn: 'Every page is published in '
+      + 'English and in Arabic, right to left. English as the default is '
+      + 'our assumption, to be confirmed.' } : {}) };
+}
+
 export async function websiteBrief(order, f, ctx) {
   const person = personOf(f);
   const body = { goals: goalsOf(f),
     pages: pageRows(f),
     audienceAndProof: { audiences: audiencesOf(f),
       proof: list(f.proof) },
-    languages: { languages: ['English', 'Modern Standard Arabic'],
-      bothOn: 'Every page is published in English and in Arabic, right '
-        + 'to left. English as the default is our assumption, to be '
-        + 'confirmed.', defaultLanguage: 'English' },
+    languages: languagesOf(f),
     limits: limitsOf(f),
     launchAndApproval: { launchDate: launchOf(f), approver: person,
       delegate: person } };

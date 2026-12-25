@@ -120,8 +120,8 @@ File: library/f5/channel-scent.md Click to WhatsApp
 Brief: a clinic with 2,500 visits a month, owners say people cannot find
   insurance information. Which approach, and why not the others?
 
-Expected: Site-search log first (free), then five to eight buyer interviews and
-  a 30-person tree test of the current menu. Not a multivariate test or a live
+Expected: Site-search log first (free), then the client's buyer notes and
+  a 30-run tree test of the current menu. Not a multivariate test or a live
   A/B test: traffic is far too low; not a card sort alone, which does not prove
   the current labels fail.
 
@@ -160,10 +160,10 @@ File: library/f5/test-engineering.md Four delivery routes; Caching and edge
 ### Q36 (selection)
 Brief: a new site with no buyers launches in six weeks. Which research?
 
-Expected: The compressed model: heuristic review, technical checks, interviews
-  with labelled prospects, five-second and first-click tests on the first
-  screen with 5 to 15 people. No maps, no tree test of a menu with no traffic,
-  no live test.
+Expected: The compressed model: heuristic review, technical checks, the
+  client's notes labelled as prospects', five-second and first-click tests on
+  the first screen as task-visitor runs. No maps, no tree test of a menu with
+  no traffic, no live test.
 
 File: library/f5/research-led-model.md Choosing; research-sprint.md
 

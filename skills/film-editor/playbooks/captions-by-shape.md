@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 ## Trigger
 
 A locked cut ships in more than one shape (9:16, 16:9, 1:1, 4:5) with
@@ -122,7 +126,7 @@ Run: the same Arabic line, "مرحبا بكم في المتجر", burned on a
 
 - Default style: letters joined, order right to left, read correctly.
 - `force_style='Spacing=8'`: every letter detached, and the word
-  order lost in the spread. This is the failure of cause 1 below, made
+  order lost in the spread. This is the failure of cause 1 above, made
   on purpose. Never set `Spacing` on an Arabic style.
 
 Rules from the run: set `FontName` to a font with every glyph and

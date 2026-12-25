@@ -30,10 +30,10 @@ Tracking, limits and API facts per builder are in
    repeats (services, doctors, branches, products); fields named for
    editors. Done when a staff member can add an item with no layout
    knowledge.
-5. **Build mobile first, then Arabic** as a real second locale, not a
-   translated copy. Done when both pass the same `qa-report`.
-6. **Set editor roles.** Staff edit content only; design and code
-   changes go through you. Done when a test editor cannot reach theme
+5. **Build mobile first, then any second chosen language** as a real
+   locale, not a translated copy. Done when both pass the same `qa-report`.
+6. **Set editor roles.** Staff edit content only; a later design or code
+   change is a new order (4rz). Done when a test editor cannot reach theme
    or code.
 7. **Stage, test, restore point, then prepare for release.** See
    [staging and rollback](../frameworks/staging-and-rollback.md).
@@ -68,8 +68,8 @@ Tracking, limits and API facts per builder are in
 
 ## Decide: build, configure or leave it
 
-- Configure a template when 80% of the page matches an existing one
-  and staff must edit often. [judgment]
+- Reuse an existing section when it fits and staff must edit often;
+  never sell a ready-made template as the site (4tj). [judgment]
 - Build custom sections or theme code when the design system needs
   controls the template lacks, and the code is linted and walked by the
   accessibility check.
@@ -106,7 +106,7 @@ Tracking, limits and API facts per builder are in
 ## Failure modes
 
 - Design drift: staff paste colours into the editor. Catch: lock
-  global styles, audit quarterly.
+  global styles and tell the client how to check them.
 - Over-wide CMS model: 40 fields no editor understands. Catch: an
   editor completes a new item in under 10 minutes unassisted.
 - Page-builder bloat: the runtime script exceeds the budget. Catch:

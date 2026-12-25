@@ -13,14 +13,15 @@ work on a site that cannot be indexed is wasted money.
 
 ## Days 1 to 14: access, baseline, safety
 
-1. Obtain access and tracking verification. Done when Search Console
-   (domain property), analytics, tag manager and CMS are confirmed and
-   the conversion events fire (test one lead yourself).
+1. Get the data and check tracking; we take no login (4rz). Done when
+   the client has sent its Search Console and analytics exports in the
+   chat (or said it has none) and the client's team has sent one test
+   lead that fired the conversion event.
 2. Agree in writing what counts as a qualified lead (for example, for
    Tharwa: a company with at least AED 3 million turnover that booked a
    discovery call) and which analytics event records it; no reporting
    starts before this is signed off by the client. For regulated
-   content (medical, tax), name the reviewer and the date by which each
+   content (medical, tax), name the client's expert and the date by which each
    piece is checked before it is published. Done when both are in the
    change log. Then record the baseline in the scorecard before touching
    anything. Done
@@ -55,27 +56,28 @@ work on a site that cannot be indexed is wasted money.
 11. Start one link or digital PR initiative that the brand can defend in
     public ([links](link-building.md)).
 12. Send the first full `ranking-report` at day 30 and the second at day
-    60; at day 90 present results, what was learned, and the next 90
-    days. Done when the client has seen the plan and given client
+    60; at day 90 send in writing the results, what was learned, and the
+    next 90 days. Done when the client has seen the plan and given client
     approval of the effort.
 
 ## What to tell the client about timing
 
 Technical fixes can show in crawling within days and in rankings within
 weeks; new content and links usually take months to show a stable
-effect, and there is no guaranteed date [judgment]. Say this at kickoff
-and show a leading-indicator list: indexed pages, impressions on target
-clusters, crawl errors, review velocity. Do not promise a ranking.
+effect, and there is no guaranteed date [judgment]. Say this in writing at
+the start and show a leading-indicator list: indexed pages, impressions on
+target clusters, crawl errors, review velocity. Do not promise a ranking.
 
 
 ## Settings that set the pace, read 2026-12-14
 
 - Search Console shows the last 3 months by default; change the range
-  on day 1 and export, then schedule the daily bulk export to
-  BigQuery, which carries all performance data except anonymised
-  queries [S14001][S14013].
-- A Domain property needs DNS verification, so ask for DNS access in
-  week 1, not week 3 [S14011].
+  on day 1 and export, then ask about the daily bulk export to BigQuery (the
+  client's billing; needs the owner), which carries all performance data
+  except anonymised queries [S14001][S14013].
+- A Domain property needs DNS verification, so ask the client in week 1,
+  not week 3, to add the record at their provider; we take no DNS
+  login (4rz) [S14011].
 - Indexing fixes: "Validate fix" runs up to about two weeks or
   longer, so a fix shipped after day 60 may not be confirmed by day
   90. To speed one up, submit a sitemap of only the affected important
@@ -184,6 +186,6 @@ A crawl that lists 140 issues is not a plan. Reduce it in four steps.
    client sees it was weighed. Typical keep for a small service site:
    phone as text with click to call, title and heading on the main
    pages, one page per service, speed on the main page if poor, and
-   profile categories and hours (including the Friday closure).
+   profile categories and hours (Friday hours as the client gives them).
 
 Say what you did not fix and why. The 135 left are a backlog, not a debt.

@@ -113,11 +113,10 @@ slow and costs reading time of the next beat.
 Tharwa Advisory, 16:9, 30 fps. Line: "Corporate tax registration: check
 your deadline". Speech starts at frame 12 on "Corporate"; 2.8 words
 per second so per-word reveal is allowed. Words in at transcript start
-minus 2: 10, 18, 26, 34, 42. Each: fade and rise, 9 frames, y +24
-px. Last word "deadline" gets emphasis: colour to the accent in 3
-frames, held. Rest frame of the last word is 51; reading time for 6
-words from the video-editing formula starts there. Exit at frame 99,
-6 frames, together.
+minus 3 ("check your" as one): 9, 17, 25, 33, 41. Each: fade and rise, 9
+frames, y +24 px. Last word "deadline" gets emphasis: colour to the accent in 3
+frames, held. Rest frame of the last word is 50; reading time for 6 words from
+the video-editing formula starts there. Exit at frame 98, 6 frames, together.
 
 ## Failure modes
 

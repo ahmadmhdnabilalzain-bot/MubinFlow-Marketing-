@@ -60,8 +60,8 @@ is 608 x 1080 and needs 1.78x.
 
 ### D11 (selection) A UAE television spot and a vertical-only social
   job. Which format line each?
-TV: 16:9 at 25 fps. Social: shot vertical at 30 fps, 4K only if
-reframed.
+TV: 16:9 to the station's sheet (25 fps only if it asks). Social:
+vertical at 30 fps, delivered at 1080p (never 4K).
 `film-producer/frameworks/format-and-look.md`
 
 ### D12 A plan has 12 generated steps and a 10 per cent second-attempt

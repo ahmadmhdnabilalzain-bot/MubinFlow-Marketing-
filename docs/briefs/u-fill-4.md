@@ -21,11 +21,11 @@ open the file the map names as thin and confirm what is missing.
 - J2 (S7800+): m3 unit 8, social strategy layer and creator money.
   Pack: social-media-manager.
 - J3 (S7900+): m3 unit 9, document types and sectors.
-  Pack: business-kit-designer.
+  Pack: logo-designer.
 - J4 (S8000+): m3 unit 10, owned communities and moderators.
-  Pack: community-manager.
+  Pack: social-media-manager.
 - J5 (S8100+): m3 unit 11, community channels and tools.
-  Pack: community-manager.
+  Pack: social-media-manager.
 - J6 (S8200+): m3 unit 12, first half: logo-designer units 1 to 3
   (concept, mark types, sketching, mascots, elements, cases;
   positioning, refresh; responsive families and variants).

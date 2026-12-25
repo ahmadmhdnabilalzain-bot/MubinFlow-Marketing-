@@ -39,7 +39,8 @@ Kapferer's prism asks six questions: physique (what it looks and feels
 like), personality, culture (the values it comes from), relationship
 (how it treats buyers), reflection (the buyer it appears to address)
 and self-image (how buyers see themselves using it) [judgment]. Use it
-as an interview guide for the owner and ten customers; do not fill six
+as a question list: the owner answers in writing and the client
+asks ten customers; do not fill six
 boxes from imagination. Done when each box has a quote or a fact.
 
 ## The identity brief to the designer

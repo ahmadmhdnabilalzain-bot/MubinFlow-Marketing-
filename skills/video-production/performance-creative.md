@@ -9,6 +9,8 @@ file turns ideas into a batch the ad system can use and reads the
 results back. Rights for creator posts and the Arabic and screen
 cut-downs are in
 [performance-rights-and-screens.md](performance-rights-and-screens.md).
+We sell no shoot: any shoot below is the client's own; without one, the
+concepts are generated.
 
 ## What the platform asks for
 
@@ -58,7 +60,7 @@ Worked example, Rimal Roastery (fictional), one month's batch:
 - Angles (from reviews and the customer's own words): freshness
   (roast date on the bag), the morning ritual, gifting before Eid,
   the subscription (never run out), brewing at home without a machine.
-- Structures: customer in kitchen (creator voice), roaster at work
+- Structures: the client's customer in a kitchen (with consent), roaster at work
   (founder), side-by-side comparison, pack-shot and pour (no face),
   Q and A from comments.
 - Fill eight cells, not twenty-five. Choose cells that differ on two
@@ -76,8 +78,9 @@ or structure repeats more than twice [judgment].
 No platform publishes the right number, so size it by what the budget
 can read and what the team can make [judgment]:
 
-1. **Test budget**: set aside about a quarter of monthly media for new
-   concepts; the rest runs proven concepts [judgment].
+1. **Test budget**: set aside 10 to 15 per cent of monthly media (20 if
+   the account is new) for new concepts; the rest runs proven concepts
+   [judgment].
 2. **Floor per concept**: each concept needs enough spend in the test
    window to expect a readable result. Use about five times the
    target cost per result, per concept, per week [judgment]. Rank
@@ -87,12 +90,11 @@ can read and what the team can make [judgment]:
    floor, rounded down, then capped by what one shoot day can make.
 4. Done when the plan states the number, the floor and the cap.
 
-Worked example, Rimal Roastery: media AED 35,000 a month; test share
-about AED 8,750; one-week window about AED 2,020. Target cost per
+Worked example, Rimal Roastery: media AED 35,000 a month; test share 10 to 15
+per cent, about AED 5,250; one-week window about AED 1,210. Target cost per
 order with a blended return of 4 is about AED 34.50 (138 divided by 4).
-Floor per concept per week about AED 172. The budget supports eleven
-concepts; one shoot day supports six to eight, so the batch is eight.
-When the cap binds, the fix is a second shoot day or generated
+Floor per concept per week about AED 172, so the budget reads seven
+concepts and the batch is seven. When the batch cap binds, add generated
 concepts (see below), not thinner spend per concept.
 
 If the account cannot buy even three readable concepts a month, run
@@ -225,7 +227,8 @@ Deepened 2026-12-14.
 - A small test budget: fewer concepts, each above the floor (about
   five times the target cost per result per week); not many concepts
   each too thin to read.
-- A fatigued concept: a new hook and cover first; not a new film.
+- A fatigued concept: rest it and ship a new concept; not a new cut
+  of it.
 - Many variants of one film: the modular shoot and generated
   variants; not a new shoot for each.
 - Reading results: by concept, with a floor on impressions and

@@ -3,8 +3,9 @@
 // Written from https://ai.google.dev/gemini-api/docs/interactions-overview
 // and /api-reference/interactions-api, and /docs/api-errors, read on
 // 2026-12-06. One call, never repeated: a repeat is the engine's rule.
+import { limited } from "./ask-limit";
 import {
-  errorWords, keyRefused, providerWords, unknownCharge,
+  errorWords, keyRefused, providerWords, notSent, unknownCharge,
 } from "./answer";
 import { assertDoor, geminiHttp } from "./gemini-door";
 import { viaRelay } from "./relay";
@@ -43,6 +44,15 @@ export function keyHeader(c: CallContext): Record<string, string> {
 export async function createInteraction(c: CallContext, body: object,
   extra: Record<string, string> = {}):
 Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
+  return limited({ jobs: c.jobs, client: c.client, work: c.work,
+    url: "interactions", body }, () => interact(c, body, extra),
+  (why): Failure => ({ ok: false, code: "render-refused",
+    message: `google: ${why}` }));
+}
+
+async function interact(c: CallContext, body: object,
+  extra: Record<string, string>):
+Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
   let res: HttpResponse;
   const req = { method: "POST" as const,
     url: googleUrl(c, `${GOOGLE_BASE}/interactions`),
@@ -51,8 +61,9 @@ Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
   assertDoor(req);
   try {
     res = await geminiHttp(c, req);
-  } catch {
-    return unknownCharge("google: the call went out and no answer came; "
+  } catch (e) {
+    return notSent("google", e)
+      ?? unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");
   }
   if (res.status === 401 || res.status === 403) {

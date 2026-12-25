@@ -11,7 +11,10 @@ import {
 import { fetchHttp, withTimeout } from "./http";
 import { openKey } from "./keys";
 import { madeRecord } from "./provenance";
-import { prepare } from "./prepare";
+import { prepare,
+  refusedWords } from "./prepare";
+import { written } from "./written";
+export type { PromptAsk } from "./written";
 import { readReferences } from "./refs";
 import { retainAfterDelivery } from "./retain-run";
 import { deliveredOf } from "./job-retain";
@@ -38,7 +41,7 @@ export { falCost } from "./fal-cost";
 export type { CostFacts } from "./fal-cost";
 export { falAdapter, falSpec } from "./adapter-fal";
 export {
-  falVoice, planFalDub, planFalSpeech, runFalDub, runFalSpeech,
+  falVoice, planFalDub, planFalSpeech, runFalDub,
   voiceProvider, FAL_VOICE_MODEL,
 } from "./fal-speech";
 export { planFal } from "./fal-plan";
@@ -161,7 +164,11 @@ MarketingMedia {
     const p = await prepare(o, client, r);
     if (!p.ok) return p;
     if ("render" in p) return o.inner.generate(client, r);
-    return make(o, client, p);
+    const w = await written(o.ask, p.request.model, p.request.kind,
+      p.sheet);
+    if (!w.ok) return marketingRefuse("invalid-input" as const, w.message);
+    const bad = await refusedWords(o, client, p.request.kind, w);
+    return bad ?? make(o, client, { ...p, sheet: w.sheet });
   };
   return { ...o.inner, estimate, generate };
 }
@@ -322,11 +329,6 @@ export {
 export type { Upload, UploadKind, UploadRecord } from "./fal-upload";
 export { findSpeaker, lineLanguage, planVoices } from "./storyboard-voice";
 export type { VoiceJob, VoicePlan } from "./storyboard-voice";
-export {
-  dubAudio, dubThenRelip, planRelip, RELIP_PROMPT, relipFilmCheck,
-  relipLimits,
-} from "./dub-relip";
-export type { DubAudioArgs, DubRelipArgs, RelipArgs } from "./dub-relip";
 export { joinVoices } from "./film-voice-join";
 export type {
   JoinOptions, JoinOut, VoicedBoard, VoicedTake, VoiceSlice,

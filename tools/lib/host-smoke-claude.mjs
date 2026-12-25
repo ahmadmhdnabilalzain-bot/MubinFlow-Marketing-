@@ -17,8 +17,7 @@ async function answer(input) {
   const system = argv.includes('--system-prompt-file')
     ? fs.readFileSync(after('--system-prompt-file'), 'utf8')
     : after('--system-prompt');
-  const family = after('--model') || 'sonnet';
-  const model = `claude-${family}-9-9`;
+  const model = after('--model');
   const r = await standInAsk(order)({ system, model, task: textOf(input) });
   return { type: 'result', is_error: false, result: r.text,
     total_cost_usd: 0, modelUsage: { [model]: {} }, session_id: 'smoke',

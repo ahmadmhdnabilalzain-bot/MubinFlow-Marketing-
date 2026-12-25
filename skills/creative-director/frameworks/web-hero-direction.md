@@ -27,7 +27,8 @@ button has failed its job.
    direction means a different crop or image per screen, made with the
    picture element, not one wide image squeezed [S41011]. The subject
    stays in the centre third of the portrait crop
-   ([imagery and motion](imagery-motion.md), crop safety).
+   ([imagery and motion](imagery-motion.md), crop safety). Check 320,
+   390, 768, 1024, 1440 and 1920 px wide, and a phone sideways.
 3. **Arabic mirror.** In an Arabic page the layout mirrors: the words
    sit on the right, the subject on the left, the eye path runs right
    to left ([RTL mirroring](../../design-foundations/space/rtl-mirroring.md)).
@@ -69,7 +70,8 @@ button has failed its job.
 - **Weight of the scene.** Count the work the phone must do: file size,
   triangle and texture budget, and whether it drops to the poster below a
   chosen capability. Ask the web developer for numbers, not "fast".
-- **Sound.** None by default; sound starts only on the visitor's action.
+- **Sound.** None by default; sound starts only after a press on a
+  control that names sound.
 
 ## What to check in a still concept
 
@@ -79,8 +81,8 @@ button has failed its job.
 - Is it a hero, or a poster? A hero is composed for words, not for
   itself.
 - Is readable text inside the picture right and needed? Interface text
-  in a render is judged as text ([cg render critique](
-  cg-render-critique.md), counts and layout).
+  in a render is judged as text
+  ([cg render critique](cg-render-critique.md), counts and layout).
 - Do the brand's distinctive assets survive the crop?
 - Does the subject say what the page sells? See the
   [business read](../../industry-playbooks/know-the-business.md), field 6.

@@ -1,10 +1,14 @@
 // The Media form as a whole: what it sends where, what it refuses
 // before any money moves, and what it stores and records.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   b64, CLIENT, dec, enc, falQueue, json, PNG, request, rig, scripted,
   sha, sheet,
 } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const ask = (r: any, ref: string, o: object = {}) =>
   request("image", { requestSheet: ref, ...o });

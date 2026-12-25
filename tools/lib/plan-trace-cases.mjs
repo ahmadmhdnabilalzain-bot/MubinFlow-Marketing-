@@ -4,6 +4,7 @@
 // real order seams, the film's doors faked, the describer faked with a
 // description that leaves one beat out. Nothing is sent, nothing spent.
 // Prints the transcript lines, then one JSON line of the findings.
+import { ruleAnswer } from './rule-read-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,8 +26,8 @@ const note = (t) => { say.push(t); };
 const open = { ...loopConfig(), reviewHold: { held: false, rule: '4ts' } };
 const ids = (t) => [...t.matchAll(/## segment (\S+)/g)].map((m) => m[1]);
 const claim = (id, how) => [{ id, how }];
-const SPEAKER = { look: 'A woman in her thirties in a plain abaya at a '
-  + 'bakery counter', voice: { id: 'v-en-1', language: 'en' } };
+const SPEAKER = { look: 'A woman in her thirties in a plain long blouse at a '
+  + 'bakery counter', voice: { language: 'en' } };
 const SHOTS = [['She greets the camera at the counter', 3,
   'Fresh from the oven at seven, come by.'],
 ['Hands lift a warm loaf from the oven tray', 4],
@@ -53,7 +54,9 @@ const reelOf = (film) => ({ kind: 'reel', platform: 'instagram',
 
 /** A scripted ask: the draft is the pieces `make(firstId)` builds. */
 const askOf = (make) => async (c) => ({ model: c.model,
-  text: c.step === 'review' ? JSON.stringify({ adjustments: [],
+  // the loop's rule read (5br) gets the stand-in reader's answer
+  text: c.system?.includes('Rule read.') ? ruleAnswer(c.task)
+    : c.step === 'review' ? JSON.stringify({ adjustments: [],
     checked: ids(c.carried).map((s) => ({ segment: s, reason: 'read' })) })
     : JSON.stringify([make(ids(c.carried)[0])]) });
 
@@ -72,7 +75,7 @@ function rig(name, { make, fix, describe }) {
   agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
     pictures: async () => ({ bytes: standInPng(), standIn: true }),
-    briefOf: async () => ({ business: 'K', sector: 'bakery',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm',
       // every figure the pieces say is a filed fact (4zd)
       facts: { hours: ['Bread is ready by 3 pm, baked from 7'] } }),
@@ -162,7 +165,7 @@ const out = {};
       o.planCheck(t)); return { bytes: standInPng(), standIn: true }; },
     describePicture: async () => ({ text: asked.length ? 'Loaves on '
       + 'warm marble in morning light' : 'A bare marble counter, empty' }),
-    briefOf: async () => ({ business: 'K', sector: 'bakery',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm',
       facts: { hours: ['Bread is ready by 3 pm'] } }), catalogue: 'CAT' });
   const set = await seams.makeSet('c', 'o-post', 1, AT);

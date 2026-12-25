@@ -58,7 +58,7 @@ function timed(p: BeatInput): string[] {
     if (x.t >= d) bad.push(`beat ${i} starts at ${x.t}s, past ${d}s`);
     const len = end - x.t;
     if (len <= 0) return;
-    const max = Math.ceil(len * WORDS_PER_SECOND);
+    const max = Math.floor(len * WORDS_PER_SECOND);
     if (words(x.voice) > max) {
       bad.push(`beat ${i}: ${words(x.voice)} words in ${len}s `
         + `(at most ${max})`);

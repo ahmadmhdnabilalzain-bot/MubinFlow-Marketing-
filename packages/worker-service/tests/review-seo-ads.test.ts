@@ -40,7 +40,7 @@ describe("a retried audit step does not repeat its findings", () => {
   it("audit-geo whose page read failed once adds its findings once",
     async () => {
       const o = newOrder("S1", "c1", "https://x.example/", false,
-        { sector: "food", areas: ["dubai"], goals: [] });
+        { sector: "food", areas: ["dubai"], goals: [] }, ["en", "ar"]);
       o.done = ["brief", "readback", "payment", "audit-technical",
         "audit-onpage", "audit-local"];
       o.paid = true;

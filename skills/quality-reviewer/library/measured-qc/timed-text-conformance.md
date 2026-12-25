@@ -62,11 +62,12 @@ platform's own safe zones decide the position
 a ceiling, not a
 target, because a vertical frame holds fewer [judgment].
 
-## 3. A check you can run: the ten-line reader
+## 3. A check for a host with a shell: the ten-line reader
 
-Run [run here] on a three-cue SRT with deliberate faults (a 0.5 s cue,
-a cue that overlaps the next, an over-long English line, and a 53
-character-a-second Arabic cue). The checker, as run:
+You have no command line: ask the host for its output, or check the
+cues by eye against the rows below. Run [run here] on a three-cue SRT with
+deliberate faults (a 0.5 s cue, a cue that overlaps the next, an over-long
+English line, and a 53 character-a-second Arabic cue). The checker, as run:
 
     python3 srtcheck.py t.srt
     1 short 0.5
@@ -81,7 +82,7 @@ the pack):
 
 ```python
 import re, sys
-T = r"(\d+):(\d+):(\d+)[,.](../../frameworks/\d+)"
+T = r"(\d+):(\d+):(\d+)[,.](\d+)"
 def sec(m): h, mi, s, ms = map(int, m); return h*3600 + mi*60 + s + ms/1000
 cues = []
 for blk in open(sys.argv[1], encoding="utf-8").read().strip().split("\n\n"):

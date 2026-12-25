@@ -39,6 +39,9 @@ the client's production capacity.
    - YouTube: 1 long-form a month plus Shorts.
    - Google Business Profile: 1 a week.
    - Threads, Snapchat, Pinterest, WhatsApp Channels: 1 to 3 a week.
+   On a bought plan of 16 or 30 pieces a month the count is fixed and the
+   same pieces go to every ticked platform at no extra price (4df, 4uk,
+   4wn); the cadences are for planning beyond that.
    These are starting cadences [judgment]; the platform playbooks give
    the reasoning. A cadence is the number of slots on that platform:
    the same pieces fill them, each made once and fitted to the size
@@ -58,9 +61,11 @@ the client's production capacity.
 
 ## Decision points
 
-- Client wants everywhere: say no with the capacity arithmetic: a post
-  costs about three hours across brief, copy, design and publish
-  [judgment]; ten posts a week is 30 hours.
+- Client wants everywhere: on a bought plan, post the same pieces to
+  every ticked platform. Otherwise, for a client who
+  posts itself, show the capacity arithmetic: a post costs about three
+  hours across brief, copy, design and publish [judgment]; ten posts a
+  week is 30 hours.
 - Regulated clients (clinic, tax): fewer platforms, slower cadence,
   every post approved by the client's expert; LinkedIn and Instagram first.
 - Seasonal clients (Daleel): plan capacity so marketing can slow down.
@@ -88,8 +93,9 @@ Half a day with the client brief, one review meeting.
 ## Arabic and dialect: what the platform says (checked 2026-12-11)
 
 - Across the platforms (see each `platform-*.md`): none of the
-  official pages reached gives dialect advice. Dialect is our call,
-  tested per client (`testing-copy.md` in `copywriter`). WS4 gap 9.
+  official pages reached gives dialect advice. Arabic is formal unless
+  the client asks for a dialect (4rh, 4um); test copy per client
+  (`testing-copy.md` in `copywriter`). WS4 gap 9.
 
 ## Advanced method: score, then stress-test
 

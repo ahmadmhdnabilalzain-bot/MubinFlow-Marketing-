@@ -21,7 +21,8 @@ catalogues, forms and print-ready flyers.
   Arabic line, shaping, numbers and mixed text, before you commit
   (`arabic-type.md`) [judgment].
 - Weaker: a smaller template and plugin world; no cloud libraries.
-- Paid replacement: Adobe InDesign, Affinity Publisher: needs the owner.
+- Paid replacement: Adobe InDesign: needs the owner. Affinity is free
+  (needs a free Canva account).
 
 ## Set-up and export
 

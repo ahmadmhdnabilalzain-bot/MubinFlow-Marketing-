@@ -113,7 +113,8 @@ the Search Console field status says that. [judgment]
 
 ## UAE notes
 
-Visitors are mostly on mobile and on strong networks, but the test
+Visitors are mostly on mobile and on strong networks [judgment], but
+the test
 profile for lab runs should still be a mid-range phone; WhatsApp and
 call buttons loaded through scripts are a common INP cost. Hosting in
 the region lowers server response time for UAE users; see [UAE](../uae.md).

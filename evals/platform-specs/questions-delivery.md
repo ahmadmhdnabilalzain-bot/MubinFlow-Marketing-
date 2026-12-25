@@ -11,8 +11,9 @@ wider one?
 ### Q53. A piece goes to YouTube and LinkedIn as landscape video. What is the
 master and why not 4K?
 - answer: 1920 x 1080, 16:9, H.264, recorded frame rate, 8 Mbps at 30 fps, AAC
-  stereo 48 kHz. 4K only if shot in 4K and viewers use TVs; both platforms are
-  served by one master cut down, never upscaled.
+  stereo 48 kHz. No 4K film, even from a 4K source; both platforms are served
+  by one
+  master cut down, never upscaled.
 - file: skills/platform-specs/delivery-ceilings.md
 
 ### Q54. A vertical short goes to Instagram, TikTok, YouTube Shorts and
@@ -31,8 +32,8 @@ Premium?
 
 ### Q56. A Reels ad is a destination of a piece that also goes to organic Reels.
 Which size is the master?
-- answer: The paid Reels recommended size is larger than the organic 1080 x
-  1920, so the master is the paid size; organic files are cut down from it.
+- answer: 1080 x 1920: we make nothing above 1080p, though the paid Reels
+  recommended size is larger.
 - file: skills/platform-specs/ads/ceilings-ads.md
 
 ### Q57. How should a generated image or clip be requested?

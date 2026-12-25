@@ -163,8 +163,8 @@ File: `library/review-method/approach-fit.md`
 ### RM37 (selection)
 Brief: a legal line in English and Arabic for a clinic. Panel only, or what?
 
-Expected answer: Independent back-translation by a second translator with
-every line scored, plus a bilingual human read. A 0 on a price, a condition or
-a legal line is a critical return. Rejected: panel only, which cannot see a
-dropped legal condition.
-File: `library/review-method/back-translation-panel.md`
+Expected answer: Independent back-translation by a second translator or
+fresh-context system with every line scored, plus the reader panel. A 0 on a
+price, a condition or a legal line is a critical return. Rejected: panel only,
+which cannot see a dropped legal condition. File:
+`library/review-method/back-translation-panel.md`

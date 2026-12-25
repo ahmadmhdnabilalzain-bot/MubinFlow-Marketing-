@@ -170,8 +170,8 @@ test('amendments are read back as the order\'s facts', () => {
     { kind: 'language', action: 'remove', name: 'en' }, { kind: 'brand',
       action: 'change', name: 'tagline', to: 'Calm', was: 'Loud' }] }] };
   assert.equal(launchDateOf(order), '2099-03-01');
-  // LEDGER 4rs: English is never taken out of scope
-  assert.deepEqual(languagesOf(order).sort(), ['ar', 'en', 'ur']);
+  // LEDGER 5bf: what the client takes out is out
+  assert.deepEqual(languagesOf(order, ['en', 'ar']).sort(), ['ar', 'ur']);
   assert.equal(brandChangesOf(order)[0].to, 'Calm');
   assert.match(amendmentsText(order), /\(to "Calm"\)/);
 });
@@ -265,7 +265,7 @@ test('through the flow: ask holds a make, answer frees it, amend widens',
     const brief = path.join(dir, 'brief.md');
     fs.writeFileSync(brief, '# a written brief');
     const i = flow('init', file, '--job', 'agency-only', '--stand-in-brief',
-      brief, '--sector', 'consultancy');
+      brief, '--sector', 'consultancy', '--languages', 'en,ar');
     assert.equal(i.status, 0, i.stdout + i.stderr);
     const qf = path.join(dir, 'q.json');
     fs.writeFileSync(qf, JSON.stringify({ ...base, blocking: true,

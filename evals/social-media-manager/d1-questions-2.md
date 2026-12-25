@@ -67,8 +67,8 @@ File: playbooks/platform-tiktok.md
 ### D1B-Q8 (expert)
 Why must an Arabic Pin title put its promise early?
 
-Expected: On Pinterest only the first 30 characters of double-byte language
-titles show in feeds (40 otherwise).
+Expected: Only the first 30 characters of an Arabic Pin title may show
+in feeds (20 to 25 for other languages).
 
 File: playbooks/platform-pinterest.md
 
@@ -96,8 +96,8 @@ File: playbooks/platform-facebook.md
 ### D1B-Q12 (selection)
 How should an agency be given access to schedule Page posts, and why?
 
-Expected: A task role, not full Facebook access, so it can schedule without
-owning the Page and ends cleanly.
+Expected: By the one Connect button, never asking the client to add a role;
+posting tasks only, not full access, so it ends cleanly.
 
 File: playbooks/platform-facebook.md
 

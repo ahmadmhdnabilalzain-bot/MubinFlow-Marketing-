@@ -50,8 +50,9 @@ its limits and its pitfalls.
 
 ## What no tool gives the agent
 
-- Hearing: no tool lets it hear speech, so it never says how a voice
-  sounds. It reads the script, the transcript and the viewer's report.
+- Hearing: you hear nothing yourself. Sound is checked by measures from
+  code and by the listening tool, whose report is the viewer's report;
+  never say from text how a voice sounds.
 - Seeing the shaping of letters on a platform: the machine Arabic
   check renders and shapes it (`docs/standards/automated-review.md`).
 - A person reading the Arabic: none is used. The Arabic gate (4me) and
@@ -70,7 +71,7 @@ its limits and its pitfalls.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor
@@ -85,8 +86,8 @@ its limits and its pitfalls.
 
 - Use: read a client's live public site as a visitor and get ranked
   findings, each with evidence and the pack that owns the fix.
-- Command: `pnpm --filter ./packages/site-audit audit <url> --out
-  audit`. It writes `audit.md` and `audit.json`.
+- The audit runs outside your tools; you read its `audit.md` and
+  `audit.json`, or write "audit not seen".
 - Reads: public pages only, by GET and HEAD. It asks `robots.txt`
   first and obeys it, makes 1 request a second to a host and reads 30
   pages at most. It measures the home page and up to four key pages in
@@ -125,7 +126,8 @@ Verified: 2026-12-14.
   dictionary. Why not a web page about style: it is secondary.
 - Whole site coverage: `site-audit` or `site_survey`. Why not many
   looks: the look quota is small and a look is one page.
-- A letter-shape or sound question: the machine check or the reader
-  panel. Why not the agent's opinion: it cannot see or hear.
+- A letter-shape question: the rendered check; a sound question: the
+  listening tool. Why not your own opinion: you cannot see the render or
+  hear the take.
 - A level 1 or disputed finding: `escalate`. Why not `review_record`
   alone: a note is not a decision.

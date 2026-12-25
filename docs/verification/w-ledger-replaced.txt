@@ -1,0 +1,63 @@
+Rule cards handed to three service doors, before and after.
+Command: cardsFor(root, service); before = commit 74adb4d8d.
+
+== social-content: 279 cards before, 279 after
+before: 4br Offer the five set questions as tick boxes, not chat questions.
+before: 4cl Set no minimum package price; one piece of content is one post,
+   whatever it is.
+before: 4gj Reply to comments only if the client says yes, within confirmed
+   details; a general comment needs no reply.
+before: 4nr Offer no monthly plans or cheap entry plan (USD 99 a month social
+   offers): sell per job and as our packages.
+before: 4ph The order carries the sector (one of the 22) as a required field.
+after : 4br Offer set questions as tick boxes, not chat questions.
+after : 4cl One piece of content is one post, whatever it is.
+after : 4gj Only the ads service replies to comments, when the client says
+   yes, within confirmed details; a general comment needs no reply.
+after : 4nr Offer no cheap entry plan (USD 99 a month social offers): sell per
+   job and as our packages.
+after : 4ph The order carries the sector as a required field.
+
+== social-campaigns: 277 cards before, 275 after
+before: 4br Offer the five set questions as tick boxes, not chat questions.
+before: 4cl Set no minimum package price; one piece of content is one post,
+   whatever it is.
+before: 4gj Reply to comments only if the client says yes, within confirmed
+   details; a general comment needs no reply.
+before: 4gq Scheduling puts posts, ours or the client's own, at the peak
+   interaction hours for UAE audiences.
+before: 4gq Scheduling connects with limited access: posting only, no deeper
+   rights.
+before: 4nr Offer no monthly plans or cheap entry plan (USD 99 a month social
+   offers): sell per job and as our packages.
+before: 4ph The order carries the sector (one of the 22) as a required field.
+after : 4br Offer set questions as tick boxes, not chat questions.
+after : 4cl One piece of content is one post, whatever it is.
+after : 4gj Only the ads service replies to comments, when the client says
+   yes, within confirmed details; a general comment needs no reply.
+after : 4nr Offer no cheap entry plan (USD 99 a month social offers): sell per
+   job and as our packages.
+after : 4ph The order carries the sector as a required field.
+
+== website: 272 cards before, 272 after
+before: 4br Offer the five set questions as tick boxes, not chat questions.
+before: 4cl Set no minimum package price; one piece of content is one post,
+   whatever it is.
+before: 4ke Write website Arabic as authentic Modern Standard Arabic, as a
+   newspaper is written: no dialect, no accent.
+before: 4lm Follow the website job flow: sign-up, intake chat opening the
+   client's current site, concepts, build, adjust, deploy.
+before: 4lo The client asks for minor adjustments in the chat and we fix them
+   before the site goes live.
+before: 4nr Offer no monthly plans or cheap entry plan (USD 99 a month social
+   offers): sell per job and as our packages.
+after : 4br Offer set questions as tick boxes, not chat questions.
+after : 4cl One piece of content is one post, whatever it is.
+after : 4ke Write website Arabic as Modern Standard Arabic unless the client
+   asks for a dialect.
+after : 4lm Follow the website job flow: sign-up, intake opening the client's
+   site, payment, concepts, build, adjust, deliver.
+after : 4lo The client asks for minor adjustments in the chat and we fix them
+   before delivery.
+after : 4nr Offer no cheap entry plan (USD 99 a month social offers): sell per
+   job and as our packages.

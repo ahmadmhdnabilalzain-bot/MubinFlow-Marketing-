@@ -18,8 +18,7 @@ sit in the F5 and J8 groups and in the frameworks.
   a test tool and to see which pages were not readable.
 - [Consent and test branches](consent-and-test-branches.md): read
   before a test runs under a consent banner.
-- [Prototype tests](prototype-tests.md): read to test a design in
-  Figma or an unmoderated tool before build.
+- [Prototype tests](prototype-tests.md): read to test a design before build.
 - [UAE benchmarks and refresh](uae-benchmarks-refresh.md): read to
   build a sector benchmark from the agency's own accounts.
 

@@ -145,14 +145,14 @@ October.
 A matrix of audiences x languages x formats grows fast. Cut it by the
 language each audience reads.
 
-1. Produce a version per audience language only where that audience
-   reads it: an Arabic-led audience gets Arabic, an English-led
-   audience gets English. Do not keep Arabic for every audience.
+1. Within the languages the client chose, and no other, produce a version only
+   where that audience reads it: an Arabic-led audience gets Arabic, an
+   English-led audience gets English. Do not keep Arabic for every audience.
 2. Count the pieces before and after. Cutting by language makes the
    count fall by a share; it does not double.
 3. End with a return check per piece: what it earns, the cost of
-   making that version, and drop the version whose return is below
-   its cost.
+   making that version. Where the return is below the cost, propose
+   dropping it; it is dropped only on the client's answer.
 
 Worked case (made-up, a dental chain): 4 audiences (Arabic-led
 families, English-led residents, Filipino residents, Hindi-led
@@ -160,6 +160,6 @@ residents) x 3 languages x 6 formats = 72 pieces. Cut by reading
 language: Arabic-led families Arabic only, English-led English only,
 Filipino residents English, Hindi-led residents Hindi plus English:
 6 + 6 + 6 + 12 = 30 pieces, down 58 per cent. Return check: the
-English copy of the Hindi-led set returns under its cost, so that
-audience keeps Hindi only: 24 pieces. Arabic wording is
+English copy of the Hindi-led set returns under its cost, and the
+client agrees to Hindi only for that audience: 24 pieces. Arabic wording is
 checked by the automated read. [judgment]

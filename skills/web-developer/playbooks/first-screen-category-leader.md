@@ -24,13 +24,14 @@ product large [unverified].
 ## Anatomy
 
 From top to bottom, desktop first:
-1. **Header**: logo left, 4 to 6 links (Products, Sectors, About,
+1. **Header**: logo left, 3 or 4 links (Products, Sectors, About,
    Contact), a language switch, one button. Done when the whole
    header fits one line at 1280 px.
 2. **Eyebrow**: 3 to 6 words, small, above the headline. Names the
    category.
-3. **Headline**: 4 to 7 words, the largest type on the page, at most
-   three lines at 1280 px, 56 to 80 px on desktop [judgment].
+3. **Headline**: 2 to 4 words as the aim (4jh), approved words as they
+   stand (4zc), the largest type on the page, at most three lines at
+   1280 px, 56 to 80 px on desktop [judgment].
 4. **Lead**: 20 to 35 words, one size down, a line length of 45 to 75
    characters.
 5. **Two buttons**: primary solid, secondary outline or text.
@@ -38,10 +39,11 @@ From top to bottom, desktop first:
    element in this block.
 6. **Proof line**: one row of 3 to 4 short facts or logos of
    supplied partners; small type below the buttons.
-7. **Product visual**: the real screens, inside a device or window
-   frame, one hero screen and up to two supporting cards. On desktop
-   it sits right or below the text; on phone below the buttons.
-8. **Suite row**: the products as a row of cards (icon, name,
+7. **Product visual**: the real screens, full-bleed or inside a device,
+   never in a fake browser or app window frame (4jb), one hero screen
+   and up to two supporting cards. On desktop it sits right or below
+   the text; on phone below the buttons.
+8. **Suite row**: the products as cards, one lead product larger (icon, name,
    one line, status tag), visible at the bottom of the first screen
    or just below the fold on a 1280 by 800 view. Done when at least
    the first four products are visible without scrolling on
@@ -53,8 +55,8 @@ brand names are isolated runs (see [bilingual pages](bilingual-rtl-pages.md)).
 
 ## Product visual rules
 
-- Use the supplied screens. If none exist, show the interface as a
-  clean rebuilt mock-up labelled as such in the brief, never stock
+- Use the supplied screens. If none exist, ask the client for
+  screenshots and never rebuild a screen (5bd, 5bv), and use no never stock
   photos of people at laptops.
 - One focal screen; supporting cards no more than two, offset, with
   a soft shadow. Floating glass data cards beside a centrepiece are
@@ -65,7 +67,9 @@ brand names are isolated runs (see [bilingual pages](bilingual-rtl-pages.md)).
 
 ## Coming soon, without weakening the hero
 
-The hero shows what the company makes and what is live. Products
+The hero shows what the company makes and what is live. Our own site
+shows live products only, no coming-soon ones (4ya). On a client's site,
+products
 that are not live yet sit in the suite row, with a status tag:
 1. Live products first, with a "Live" tag and a link to the product
    page.
@@ -102,10 +106,10 @@ by the tag alone.
 5. Live and soon are distinguishable by tag; no dead link.
 6. Contrast, focus rings and tap targets pass
    [accessibility AA](../frameworks/accessibility-aa.md).
-7. Compared beside a category leader's page, nothing looks like a
-   template.
-Run the [hero first](hero-first.md) checks and the
-[eight widths](eight-widths.md) captures on the built page.
+7. Compared beside a category leader's page, nothing looks like a template. Run
+   the [hero first](hero-first.md) checks and the [every width of the
+   list](eight-widths.md) (320, 390, 768, 1024, 1440, 1920 px and a phone held
+   sideways) captures on the built page.
 
 ## Failure modes
 
@@ -118,9 +122,9 @@ Run the [hero first](hero-first.md) checks and the
 ## Output
 
 A first-screen layout spec and build: header, five copy lines, hero
-visual, suite row, in both languages, with captures at desktop and
-phone widths filed with the concept.
+visual, suite row, in every language of the order (5bf), with captures
+at desktop and phone widths filed with the concept.
 
 ## Effort
 
-Two to three hours to design and build both languages [judgment].
+Two to three hours to design and build two languages [judgment].

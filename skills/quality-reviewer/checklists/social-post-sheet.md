@@ -30,7 +30,7 @@ measure.
 | 5 | Words: English and Arabic, length, call to act | | |
 | 6 | Platform fit: crop, safe zones, length, ratio | | |
 | 7 | Legibility: contrast, size on phone, captions | | |
-| 8 | Arabic (N/A only if none asked) | | reader's name |
+| 8 | Arabic (N/A only if none asked) | | check and panel result |
 | 9 | Truth and rules: claims, labels, permits | | |
 | 10 | Action: one step, link or QR works | | |
 
@@ -50,8 +50,8 @@ measure.
 
 ## Totals
 
-- Scored lines: ___ Mean: ___ Pass line [judgment]: mean 3.0, no line
-  under 2.
+- Scored lines: ___ Mean: ___ Pass line (4uc, 90 of 100): mean 3.6,
+  no line under 2.
 - Floors: lines 1, 3 and 4 at 3 or more; lines 6, 7, 9 and 10 at 3
   or more; line 8 at 3 or more where it applies.
 - Stops (any one returns the post): wrong product or price; a claim

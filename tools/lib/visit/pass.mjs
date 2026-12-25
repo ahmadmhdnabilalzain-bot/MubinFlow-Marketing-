@@ -1,10 +1,11 @@
 // When a reference site counts as studied (LEDGER 5aj): its study is on
 // file, stands on the site the owner named, holds all 21 points, says
 // how many picture sheets were made and that the same number were
-// opened, and has no point left open. A mark set too early is refused
-// here, whoever set it.
+// opened, and has no point left open, in its points or in its own open
+// list. A mark set too early is refused here, whoever set it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { openList } from './open-list.mjs';
 
 export const POINTS = 21;
 const DONE = 'checked|tried|timed|measured|confirmed|verified|tested';
@@ -62,7 +63,8 @@ export function faults(ref, text) {
   for (const [opened, made] of counts ?? []) {
     if (opened !== made) out.push(`${opened} of ${made} sheets opened`);
   }
-  return [...out, ...openPoints(text).map((w) => `still open: ${w}`)];
+  const open = [...openPoints(text), ...openList(text)];
+  return [...out, ...open.map((w) => `still open: ${w}`)];
 }
 
 /** Every reference marked studied, with what is wrong with its mark. */

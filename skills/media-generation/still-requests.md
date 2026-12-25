@@ -29,10 +29,11 @@ One working order for your own sheet: type of picture, subject,
 state or action, setting, light, camera, style, composition and
 clean space, exclusions, then size and aspect set as parameters.
 Reorder to the wording the chosen model's own page or guide uses;
-the sheet records which guide. For the one picture model the operator calls:
+the sheet records which guide. For the picture models the operator calls (Nano
+Banana 3, Flux 3.1 or Muse Image 2 through fal, by the kind of picture, 4zm):
 
-- Pictures are Nano Banana 3 through fal (4pc, 4ud, 4sg). Order, as
-  both Google [S27] and fal give it: a narrative scene, not keywords:
+- Nano Banana 3 (where layers are lifted out too). Order, as both
+  Google [S27] and fal give it: a narrative scene, not keywords:
   subject, action, setting, composition, style and specs [S17630] (official);
   the product and its finish before the setting and the
   light [S17631] (official). Rules and review checks follow below.
@@ -87,8 +88,8 @@ fields; test on the first request only through judging. [judgment]
 - Edit requests say what stays: "keep the product exactly as in
   image 1: shape, colour, printed design, proportions". Nano Banana 3 takes
   up to 14 references.
-- Quality field: set it deliberately. Use `medium` unless the picture
-  is the final deliverable at large size. [judgment]
+- Fields: only those the model's own page lists
+  (`generation-specialist`, `frameworks/model-facts.md`).
 
 ### Food
 
@@ -105,14 +106,18 @@ fields; test on the first request only through judging. [judgment]
 
 ### People
 
+- Read film-method.md first: any picture of a person follows it. No
+  generated person wears Emirati national dress.
 - No likeness on file: describe role, clothing and setting, never
   resemblance to anyone. If the person must repeat across pieces,
   see references-consistency.md.
-- Keep hands out of frame or small and still; one or two people;
-  backs, silhouettes and side views hide small errors. [judgment]
+- Show hands when the shot needs them, then check count, joints and
+  contact; hiding them repairs failed takes. One or two people is
+  safest, up to five if far enough apart to read; backs, silhouettes
+  and side views hide small errors. [judgment]
 - Say plainly what is worn and where; models default to clichés.
-  Whether dress and setting are right for a UAE audience is for a
-  automated check (judging.md).
+  Whether dress and setting are right for a UAE audience is judged by
+  the reader panel's Gulf reader (judging.md).
 
 ### Abstract backgrounds
 
@@ -158,7 +163,8 @@ test it on the first request. The review checks are in judging.md,
   [S17633] (reported).
 - No source, official or reported, states how Arabic renders; the
   tests used English, Spanish and Japanese. Our rule stands (4qg): no
-  words, Arabic or English, go into a picture prompt; the renderer
+  words, Arabic or English, go into a picture prompt (a concept
+  preview apart, 4yh); the renderer
   lays them in the clean zone (`generation-specialist`,
   `frameworks/arabic-in-images.md`).
 
@@ -173,9 +179,10 @@ test it on the first request. The review checks are in judging.md,
   their place in 3 of 3 takes but small details slipped (a beanie's
   three pompoms came out as one or two); at 4 and 8 all details held
   [S17633] (reported). Fewer references did not mean better detail.
-- The older split of 10 objects and 4 characters is not in Google's
-  new guide: unconfirmed. The product's keep clause names shape,
-  colour, finish and print; the client's photograph is the reference.
+- Google's image generation page (read 2026-12-24) states up to 10
+  objects and 4 characters among the 14 [S27] (official). The product's
+  keep clause names shape, colour, finish and print; the client's
+  photograph is the reference.
 
 ### Editing and inpainting
 
@@ -188,7 +195,7 @@ test it on the first request. The review checks are in judging.md,
   marked-up image where each mark's meaning is stated and the marks
   removed; a mask where surrounding pixels must stay [S17630] (official). Mask
   the old object with its shadow and reflection, and
-  keep mask edits at 2K or under, upscaling afterwards [S17630] (official).
+  keep mask edits at 2K or under [S17630] (official).
   Mask format is in `makers-picture-nano-banana.md`.
 - One change a turn; branch from one approved master in one or two
   hops; upscale last [S17630] (official).
@@ -204,7 +211,10 @@ test it on the first request. The review checks are in judging.md,
 ### Aspect, size and resolution
 
 - Native sizes are 1K and 2K; 4K and 8K come from upscaling an
-  approved master [S17630] (official). fal exposes `resolution` up to
+  approved master [S17630] (official): these are the model's own sizes.
+  Make a still at the size needed. Upscale only a finished still, for print past
+  the model's largest size, last, inventing no detail; never a face or a film.
+  fal exposes `resolution` up to
   8K and advises drafting at 1K [S17631] (official).
 - Ratios: 14 presets (1:1, 4:5, 16:9, 9:16, 21:9, wide and tall
   banners) and custom ones such as 2:1 [S17630] (official); fal lists
@@ -231,9 +241,10 @@ test it on the first request. The review checks are in judging.md,
 
 - Ask for texture, not "perfect": visible pores, fabric weave, creases;
   avoid airbrushed skin, HDR and CGI sheen [S17630] (official).
-- Plastic or pasted people: name fine lines, pores, freckles, film
-  grain; vary pose and head angle across turns; say how the scene's
-  light falls on skin, hair and eyes [S17630] (official).
+- Plastic or pasted people (Nano Banana 3 only; a model whose maker
+  page says no skin descriptions gets none): name fine lines, pores, freckles,
+  film grain; vary pose and head angle across turns; say how the scene's light
+  falls on skin, hair and eyes [S17630] (official).
 - Packaging: describe the surface physics: cylindrical or creased
   perspective, ink finish, exposed metal rims, condensation
   [S17630] (official).

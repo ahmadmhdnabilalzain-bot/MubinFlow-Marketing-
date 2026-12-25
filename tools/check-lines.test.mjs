@@ -96,17 +96,17 @@ function cli(root) {
     { encoding: 'utf8' });
 }
 
-test('docs and protocol are checked, docs/direction is not', () => {
+test('docs and protocol are checked, owner words are not', () => {
   const root = tempRoot();
   try {
     const long = `${'a'.repeat(81)}\n`;
-    put(root, 'docs/direction/words.md', long);
+    put(root, 'docs/history/chat-owner-words.md', long);
     assert.equal(cli(root).status, 0);
     put(root, 'docs/standards/s.md', long);
     const docs = cli(root);
     assert.equal(docs.status, 1);
     assert.match(docs.stderr, /docs\/standards\/s\.md:1 exceeds/);
-    assert.doesNotMatch(docs.stderr, /direction/);
+    assert.doesNotMatch(docs.stderr, /chat-owner/);
     fs.rmSync(path.join(root, 'docs/standards'), { recursive: true });
     put(root, 'protocol/p.md', long);
     assert.match(cli(root).stderr, /protocol\/p\.md:1 exceeds/);

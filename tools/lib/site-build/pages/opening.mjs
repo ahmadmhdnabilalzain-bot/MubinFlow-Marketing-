@@ -14,9 +14,8 @@ const SHOWN = [`${WIDE} 100vw, 60vw`, `${WIDE} 60vw, 28vw`,
 // a lead longer than this would push a phone's picture out of sight
 const LONG = 220;
 
-/** Not a paragraph: a product name and its mark mix scripts in Arabic. */
-export const name = (p, lang) => `<div class="pp-name">${esc(p.name)} <span `
-  + `class="pp-live"><i></i>${esc(p.live[lang])}</span></div>`;
+/** Not a paragraph: a product name can mix scripts in Arabic. */
+export const name = (p) => `<div class="pp-name">${esc(p.name)}</div>`;
 
 /** The label every demo screen carries. */
 export const label = (p, lang) => `<p class="pp-demo">${
@@ -28,7 +27,7 @@ function opening(o, cls, stand, shots) {
   const lede = rest.find((n) => n.k === 'p');
   const long = (lede?.t.length ?? 0) > LONG ? ' pp-long' : '';
   return `<section class="pp-hero${cls}${long}">\n<div class="pp-say">\n${
-    name(o.p, o.lang)}\n${tagOf(h1)}\n${lede ? tagOf(lede, 'lede') : ''}\n`
+    name(o.p)}\n${tagOf(h1)}\n${lede ? tagOf(lede, 'lede') : ''}\n`
     + `<div class="acts">${o.acts}</div>\n</div>\n<div class="${stand}">\n${
       shots.join('\n')}\n${label(o.p, o.lang)}\n</div>\n</section>`;
 }

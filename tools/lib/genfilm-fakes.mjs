@@ -14,9 +14,17 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
   };
   const png = (n) => Buffer.concat([standInPng(), Buffer.from([n])]);
   return { log,
+    // these tests are about the flow after the gate; the gate's own
+    // tests use the real check (social-genfilm-prepared.test.mjs)
+    prepared: () => [],
+    // a stand-in for the watch of the finished film (not a logged call)
+    compareBar: async (_file, aspects) => ({ aspects: Object.fromEntries(
+      aspects.map((a) => [a.id, { pass: true, seen: 'stand-in' }])) }),
     // the order's cap and what it has spent (not a logged call)
-    budget: async () => ({ capUsd: cap, spentUsd: spent,
-      dubMicros: () => 1_400_000 }),
+    budget: async () => ({ capUsd: cap, spentUsd: spent }),
+    // a free read and the seat's pick (not a logged call)
+    castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
+      reason: 'fits the character' }),
     animatic: step('animatic', async (shots, out) => {
       fs.writeFileSync(out, 'animatic');
       return { seconds: shots.reduce((a, s) => a + s.seconds, 0) };
@@ -32,8 +40,6 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
       fs.writeFileSync(out, png(log.filter((l) => l.name === 'lastFrame')
         .length + 20));
     }),
-    dubRelip: step('dubRelip', async () => ({ bytes: Buffer.from('dub'),
-      costUsd: 1.4 })),
     join: step('join', async (files, out) => {
       fs.writeFileSync(out, 'film');
       log.at(-1).files = files;
@@ -47,8 +53,8 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
 }
 
 export const SPOKEN = { speaker: { look: 'A woman in her thirties in a '
-  + 'plain abaya at a bakery counter', voice: { id: 'v-en-1',
-  language: 'en' } }, shots: [
+  + 'plain long blouse at a bakery counter', voice: { language: 'en' } },
+  shots: [
   { scene: 'She greets the camera at the counter', seconds: 4,
     line: 'Fresh from the oven at seven, come by.' },
   { scene: 'A tray of loaves slides onto the counter', seconds: 3 }] };

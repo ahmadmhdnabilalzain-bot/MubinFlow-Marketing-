@@ -1,0 +1,53 @@
+{
+ "site": "bbf",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "bbf-desktop.mp4", "t": 2.0},
+   {"video": "bbf-desktop.mp4", "t": 4.0},
+   {"video": "bbf-desktop.mp4", "t": 12.0},
+   {"video": "bbf-desktop.mp4", "t": 40},
+   {"video": "bbf-desktop.mp4", "t": 50},
+   {"video": "bbf-desktop.mp4", "t": 68},
+   {"video": "bbf-desktop.mp4", "t": 92},
+   {"video": "bbf-desktop.mp4", "t": 104},
+   {"video": "bbf-desktop.mp4", "t": 120},
+   {"video": "bbf-desktop.mp4", "t": 132},
+   {"video": "bbf-desktop.mp4", "t": 208},
+   {"video": "bbf-desktop.mp4", "t": 294}
+  ]},
+  {"name": "motion", "cols": 4, "width": 497, "stills": [
+   {"video": "bbf-desktop.mp4", "t": 1.8},
+   {"video": "bbf-desktop.mp4", "t": 2.4},
+   {"video": "bbf-desktop.mp4", "t": 3.0},
+   {"video": "bbf-desktop.mp4", "t": 3.4},
+   {"video": "bbf-desktop.mp4", "t": 3.9},
+   {"video": "bbf-desktop.mp4", "t": 4.35},
+   {"video": "bbf-desktop.mp4", "t": 4.65},
+   {"video": "bbf-desktop.mp4", "t": 5.4},
+   {"video": "bbf-desktop.mp4", "t": 169.05},
+   {"video": "bbf-desktop.mp4", "t": 169.15},
+   {"video": "bbf-desktop.mp4", "t": 169.25},
+   {"video": "bbf-desktop.mp4", "t": 169.45},
+   {"video": "bbf-desktop.mp4", "t": 193.7},
+   {"video": "bbf-desktop.mp4", "t": 194.45},
+   {"video": "bbf-desktop.mp4", "t": 195.45},
+   {"video": "bbf-desktop.mp4", "t": 195.95},
+   {"video": "bbf-desktop.mp4", "t": 553.8},
+   {"video": "bbf-desktop.mp4", "t": 554.0},
+   {"video": "bbf-desktop.mp4", "t": 554.2},
+   {"video": "bbf-desktop.mp4", "t": 554.6},
+   {"video": "bbf-desktop.mp4", "t": 555.0},
+   {"video": "bbf-desktop.mp4", "t": 555.2},
+   {"video": "bbf-desktop.mp4", "t": 555.4},
+   {"video": "bbf-desktop.mp4", "t": 555.6}
+  ]},
+  {"name": "phone", "cols": 3, "width": 662, "stills": [
+   {"video": "bbf-phone.mp4", "t": 3.0},
+   {"video": "bbf-phone.mp4", "t": 9.0},
+   {"video": "bbf-phone.mp4", "t": 15.0},
+   {"video": "bbf-phone.mp4", "t": 27.0},
+   {"video": "bbf-phone.mp4", "t": 48.0},
+   {"video": "bbf-phone.mp4", "t": 66.0}
+  ]}
+ ]
+}

@@ -15,7 +15,8 @@ Verified: 2026-12-13
     "personalData": false,
     "formsRecorded": false,
     "projectsPerSite": 1,
-    "heatmapSessions": 2500
+    "heatmapSessions": 2500,
+    "loadsBeforeConsent": false
   },
   "test": {
     "visitsPerArm": 26000,
@@ -46,8 +47,10 @@ Verified: 2026-12-13
 - CUPED left off: most visitors are new, so there is little history
   [S4208].
 - Split check before any reading; guardrails speed and refunds.
+- The recording tag fires only after the visitor opts in.
 
 ## Non-expert version
 
 We test one change: a clear delivery promise. We decide the number
-of visitors needed first and do not stop early on a lucky day.
+of visitors needed first; we stop early only when the rule set in
+advance says so, not on a lucky day.

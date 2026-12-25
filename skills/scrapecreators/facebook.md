@@ -53,8 +53,7 @@ returns less per call than Instagram or TikTok; budget for it.
   page (page size is not fixed in the docs: measure on a first
   call [judgment]).
 - A 30-post study of one page is therefore about 10 credits for
-  posts, plus 3 for reels, plus 1 for the profile; 28 through the
-  doubling route.
+  posts, plus 3 for reels, plus 1 for the profile: about 14.
 - The post call is one credit per post: use it only for the five
   posts that matter (precise views, shares).
 

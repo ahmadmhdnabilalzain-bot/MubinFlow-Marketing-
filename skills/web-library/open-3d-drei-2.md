@@ -1,10 +1,14 @@
 # Open source: pmndrs drei building blocks (React Three Fiber) (part 2)
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Written from the source of pmndrs/drei, whose licence file is MIT, so
 code can be adapted with credit. Each entry is one component read for
 the technique it uses. drei needs React; a vanilla port of several
-pieces exists in pmndrs/drei-vanilla (also MIT) for sites without
-React. Not seen running: read from source only.
+pieces exists in pmndrs/drei-vanilla (also MIT, not on the install
+allowlist: adapt its code). Not seen running: read from source only.
 
 ### Gaussian splat scenes (https://github.com/pmndrs/drei)
 - Sector: real estate, culture

@@ -133,8 +133,8 @@ File: library/l4/time-to-value.md First value
 ### Q17
 When does a pulse check trigger action?
 
-Expected: A score under 7: call within two working days, name cause, write a
-  dated fix, tell the account manager.
+Expected: A score under 7: write within two working days, name cause,
+  send a dated fix, tell the account manager.
 
 File: library/l4/pulse-check.md Reading
 
@@ -156,7 +156,7 @@ Expected: The path, who approves what, turnaround both ways, rounds, the first
 File: library/l4/client-education.md The guide
 
 ### Q20
-What does a government client's first meeting cover?
+What do a government client's first questions cover?
 
 Expected: Procurement stages and the supplier route, not creative; no work
   without a purchase order and active supplier record.

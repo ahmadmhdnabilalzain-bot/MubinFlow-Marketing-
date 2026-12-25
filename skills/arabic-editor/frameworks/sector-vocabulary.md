@@ -1,5 +1,6 @@
 # Sector vocabulary where a wrong word is costly
- Read when a piece belongs to health, finance and tax, or food. In these sectors
+
+Read when a piece belongs to health, finance and tax, or food. In these sectors
 a near-synonym can change a legal meaning, promise a result or mislead; the
 compliance pack says what the rules are
 ([compliance](../../compliance/SKILL.md)); this framework lists the Arabic words

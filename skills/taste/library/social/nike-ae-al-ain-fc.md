@@ -62,7 +62,7 @@ and a stadium stock photo.
 
 - Suits: a club or team kit launch on people in one frame, local walls and
   light, separate vertical crop
-- Does not suit: a brand with no team or people to shoot; pride needs lens-
+- Does not suit: a brand with no team or people to picture; pride needs lens-
   facing subjects
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

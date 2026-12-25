@@ -169,17 +169,6 @@
       "costs": "Costs",
       "firstShot": "First shot",
       "changes": "Changes"
-    },
-    "requestRoutings": {
-      "title": "New orders",
-      "lead": "Each waits for your price, then the client's payment.",
-      "none": "No new order is waiting.",
-      "state": {
-        "awaiting-quote": "Waiting for your price",
-        "quoted": "Quoted: waiting for the client's payment"
-      },
-      "price": "Price in AED",
-      "set": "Set the price"
     }
   },
   "docKeys": {
@@ -407,11 +396,6 @@
       "read": "Read it",
       "open": "Open the preview",
       "otherTitle": "An approval waits for you",
-      "sendEmail": "An email to your customers",
-      "sendWhatsapp": "A WhatsApp message to your customers",
-      "sendPeople": "Named to receive it: {n}",
-      "sendFailed": "This was not sent: {why}",
-      "sendNo": "Do not send",
       "nothingLead": "Anything that needs your word shows here first."
     },
     "ask": {
@@ -583,7 +567,14 @@
         "fell": "Down {change} ({pct}%)",
         "level": "About level",
         "not-compared": "Not compared",
-        "tooFew": "Not compared: {now} and {before} days read; {min} needed."
+        "tooFew": "Not compared: {now} and {before} days read; {min} needed.",
+        "season": {
+          "ramadan": "{days} of these days fall in Ramadan.",
+          "eid": "{days} of these days fall in the Eid holiday.",
+          "summer": "{days} of these days fall in the summer months.",
+          "national-day": "{days} of these days fall around National Day."
+        },
+        "estimate": "An estimate until the official UAE announcement."
       },
       "pacing": {
         "title": "Behind the previous period: what we added"
@@ -918,31 +909,12 @@
         "done": "I have done this: check my site",
         "picture": "Picture of this screen"
       },
-      "token": {
-        "label": "Cloudflare token",
-        "hint": "Only here, never in the chat. We destroy it when done.",
-        "hours": "How long may we use it?",
-        "h24": "24 hours",
-        "open": "Until I take it away",
-        "send": "Connect my site",
-        "deleted": "Your site is connected. You can delete the token now."
-      },
       "adjust": {
         "title": "Ask for a change",
         "say": "Tell us what you would like changed",
         "send": "Send",
         "you": "You",
         "agent": "Account manager"
-      },
-      "change": {
-        "title": "New order {n}",
-        "awaiting-quote": "Waiting for the price of this change.",
-        "quoted": "The price is AED {price}. Pay it and your change starts.",
-        "paid": "Paid. Start your change below.",
-        "used": "Your change is in progress.",
-        "askPrice": "Check the price",
-        "pay": "Pay for this change",
-        "start": "I have paid: start my change"
       }
     },
     "jobProgress": {
@@ -1014,34 +986,7 @@
       "failed": "We could not send that. Please try again."
     },
     "agent": {
-      "sent": "Thank you. The help agent will answer you here.",
-      "stopped": "Stopped: the help agent is checking. Login kept 24 hours."
-    },
-    "assisted": {
-      "title": "Three ways to connect your domain",
-      "path": {
-        "grant": "Give us access from your provider, if it offers it.",
-        "guide": "Follow the picture guide yourself.",
-        "assisted": "We do it for you, with your login."
-      },
-      "ask": "I'm lost: please do it for me",
-      "askWords": "I am lost at the domain step. Please do it for me.",
-      "user": "Username or email",
-      "pass": "Password",
-      "passHint": "Only here. We do not show it again.",
-      "keep": "Keep it safely for 24 hours",
-      "start": "Connect my domain now",
-      "running": "We are adding your records. This page updates itself.",
-      "code": "Sign-in code",
-      "codeHint": "Your provider sent a code. Type it here; we keep none.",
-      "codeSend": "Send the code",
-      "done": "Done: {n} records added, site checked live, login deleted.",
-      "stopped": "We stopped; a person will look. Login kept 24 hours at most.",
-      "changePassword": "Please change your password with your provider now.",
-      "promise1": "Give your login in this form only, never in the chat.",
-      "promise2": "We lock it away for 24 hours at most.",
-      "promise3": "We delete it as soon as your site is checked live.",
-      "promise4": "We only open the pages for your domain."
+      "sent": "Thank you. The help agent will answer you here."
     },
     "account": {
       "title": "Your account",
@@ -1077,6 +1022,7 @@
       "downloadMeta": "{name}, {size}",
       "say": "Your message",
       "send": "Send",
+      "confirmPage": "Confirm",
       "sendIntake": "Reply in the chat",
       "sendAdjust": "Ask for a change to {job}",
       "noReply": "Nothing takes a reply now. We write when you are needed.",
@@ -1290,17 +1236,38 @@
     },
     "googleAds": {
       "back": "Google Ads",
-      "title": "Your Google search ad",
       "which": "Which account should the ads run from?",
-      "page": "The page people go to",
-      "keywords": "Searches to show for, one on each line",
-      "headlines": "3 headlines or more, one a line, 30 letters at most",
-      "descriptions": "2 descriptions or more, one a line, 90 letters at most",
-      "wholeUae": "My ads may show anywhere in the UAE.",
       "save": "Save",
       "saved": "Saved.",
-      "error": "Not saved. Check the page address and each line's length.",
       "none": "Connect Google Ads first."
+    },
+    "talk": {
+      "say": "Your message",
+      "send": "Send",
+      "sending": "Sending…",
+      "seen": "Seen. Writing a reply…",
+      "you": "You",
+      "us": "Us",
+      "fresh": "New",
+      "offline": "No connection. Your words are kept here; we will try again.",
+      "signedOut": "Your sign-in has run out. Your words are kept here.",
+      "signIn": "Sign in again",
+      "notSent": "That was not sent. Your words are still here.",
+      "start": "Start the chat",
+      "step": {
+        "studying": "I am studying what you told me.",
+        "reading-site": "I am reading your website.",
+        "reading-files": "I am reading the files you sent.",
+        "researching": "I am looking at your market.",
+        "checking-brief": "I am checking the brief."
+      },
+      "line": {
+        "still-here": "Yes, I am still with you.",
+        "still-working": "Still working on it. I will come back to you here.",
+        "failed": "Our fault. Your words are safe and our team knows.",
+        "refused": "I could not do that.",
+        "secret": "We left a password or secret out of your message."
+      }
     }
   },
   "services": {
@@ -1346,13 +1313,10 @@
       "invoices": "Invoices",
       "total": "Total (AED)",
       "held": "Work that spends is on hold until this package is paid.",
-      "start": "The day your plan starts",
-      "days": "How many days it runs",
       "tier": {
         "lean": "Lean",
         "standard": "Standard",
-        "ambitious": "Ambitious",
-        "change": "New order"
+        "ambitious": "Ambitious"
       },
       "line": {
         "content": "Content",
@@ -1363,11 +1327,9 @@
         "website": "I want a website: after the tier, we open a chat about it",
         "coming": {
           "search-optimisation": "Search visibility: coming soon",
-          "email-and-messaging": "Email and messaging: coming soon",
           "conversion": "Conversion: coming soon",
           "logo-identity": "Logo and identity: coming soon"
-        },
-        "pick": "Which service is this order for?"
+        }
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {
@@ -1489,6 +1451,13 @@
       "money_1": "Payments are not refunded.",
       "money_2": "We give no credits.",
       "law_1": "Where a law gives you a right, the law applies."
+    },
+    "checkoutHeld": {
+      "start": "The day your plan starts",
+      "days": "How many days it runs",
+      "tierChange": "New order",
+      "servicePick": "Which service is this order for?",
+      "priceLater": "The price is shown before you pay."
     }
   },
   "standing": {
@@ -1712,6 +1681,9 @@
     "action": "Pay the full amount",
     "waits": "Nothing after payment starts until it is paid.",
     "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "form-not-filled": "Your ads order needs its form filled in first.",
+    "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
+    "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",
     "no-price": "The price is not set yet. Your order waits here."
   },
@@ -1812,12 +1784,12 @@
       "round": "Round {n} of {total}",
       "roundsLeft": "Rounds left: {left} of {total}",
       "motionTitle": "Movement on your site",
-      "motionLead": "Choose how your site moves. Static is ready first.",
-      "motionStatic": "Static",
-      "motion3d": "3D",
-      "motionAnimated": "Animated",
+      "motionLead": "Choose what your site carries. Live 3D is ready first.",
+      "motionLive3d": "Live 3D",
+      "motionFilm": "Film",
+      "motionMade3d": "3D made in advance",
       "motionSave": "Save my choice",
-      "motionNotOffered": "Only static is offered for now.",
+      "motionNotOffered": "Only live 3D is offered for now.",
       "motionOwnerOnly": "Only the account owner chooses the motion. Ask them.",
       "motionChosen": "You chose: {motion}.",
       "roundsUsedUp": "Both rounds are used.",

@@ -56,6 +56,7 @@ export type YtOptions = {
  * profile id of the placement (`youtube.long-film`, `youtube.short`,
  * `youtube.thumbnail`, `youtube.short-thumbnail`). */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "youtube"; kind: string; profile: string;
   file: string; bytes?: Uint8Array;
   /** A film is checked where it lies on disk, never held whole. */

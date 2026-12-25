@@ -50,7 +50,10 @@ export const planBody = (b: any) => ({ ...b, assets: [
 export type MkOptions = { shotLedger?: unknown; firstShot?: unknown;
   confirmed?: string; viewer?: FakeViewerOptions;
   notConnected?: string[]; plan?: "signed-off" | "in-review" | "none";
-  actual?: (r: any, n: number) => number };
+  actual?: (r: any, n: number) => number;
+  /** The film flow's folder, as the host reads it. */
+  film?: (client: string, piece: string, asset: string) =>
+    Promise<{ bytes: Uint8Array; record: unknown } | null> };
 
 /** A rig with the plan as asked. */
 export async function mkRig(o: MkOptions = {}) {
@@ -71,7 +74,8 @@ export async function mkRig(o: MkOptions = {}) {
     classifier: marketingScriptedClassifier(() => undefined) });
   const attempts = backing.store ? marketingStoreMakeAttempts(ports.store)
     : marketingMemoryMakeAttempts();
-  const tools = marketingToolHost(ports, flagger, { make: { attempts },
+  const tools = marketingToolHost(ports, flagger, { make: { attempts,
+    ...(o.film ? { film: o.film } : {}) },
     ...(o.shotLedger ? { shotLedger: o.shotLedger as never } : {}),
     ...(o.firstShot ? { firstShot: o.firstShot as never } : {}) });
   async function run(agent: string, artifact = "generation-plan",

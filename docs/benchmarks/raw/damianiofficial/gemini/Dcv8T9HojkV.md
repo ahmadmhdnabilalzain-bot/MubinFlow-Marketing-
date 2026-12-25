@@ -27,6 +27,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   full-body and extreme close-up shots; accurate hand/finger anatomy for holding
   a racket and displaying rings; natural walking and waving motion; no lip-sync
   needed.
+  (their answer; we never recreate a real person)
 
 **product_shots**: Extreme close-ups of two diamond tennis bracelets, a diamond
   earring, three diamond rings, and two diamond necklaces.

@@ -6,6 +6,9 @@ read-only and full Higgsfield connectors. No sign-in, no paid call, no
 adapter code (`LEDGER.md` 4dh, 4cn). Where a page shows nothing, the
 row says so; a missing price is "not published", never a guess.
 
+This records what the site offers, not what we use: we use no upscaler and
+no lip-sync tool, film is Muse Video 2 or Happy Wan only, and pictures are
+Nano Banana 3, Flux 3.1 or Muse Image 2.
 How to read the columns:
 
 - Does: what the page says, in our words.

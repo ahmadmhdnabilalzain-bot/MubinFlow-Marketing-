@@ -9,7 +9,7 @@ gives a capacity model, and a way to train a client's in-house team.
 
 Use when a client asks for more posts, when a new platform is proposed,
 when a calendar slips and when a client team will take over part of the
-work. Do not use it to bill: the costing analyst prices; this file
+work. Do not use it to bill: the project manager prices; this file
 counts hours.
 
 ## Method
@@ -66,6 +66,6 @@ load under 85 per cent; hand-over material listed.
 
 ## Run here
 
-`node skills/social-media-manager/scripts/capacity.mjs --reel 2
+`skills/social-media-manager/scripts/capacity.mjs --reel 2
 --static 3 --messages 40` printed `{"total":20.5,"load":68,"flags":[]}`;
 its test passes. The hours per piece are starting guesses, not data.

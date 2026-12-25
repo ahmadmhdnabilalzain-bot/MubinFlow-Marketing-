@@ -8,7 +8,8 @@ description: >-
   glare, seven-second loops, motion and sound-free rules, day-part and
   weather-triggered content, Arabic and English lockups at distance,
   content approvals by media owner and emirate, worked examples and a
-  playbook for delivering a film to a screen network. Load when
+  playbook for delivering a film to a screen network. Advice only:
+  outdoor adverts are not a service we sell. Load when
   designing, writing, cutting or checking creative for outdoor or
   place-based screens. Buying and measurement are elsewhere.
 ---
@@ -16,9 +17,11 @@ description: >-
 # Out-of-home: creative craft and delivery
 
 The pack for work seen outdoors or on a venue screen by people who are
-moving. It holds the craft and the file rules. It does not hold buying
-routes, rates or proof of play (see the `uae-media-buying` pack, when
-merged) or campaign planning (the strategist's pack).
+moving. Advice only: outdoor adverts are not on our list of services
+(4vi); an outdoor size may be shown inside an identity order. It holds
+the craft and the file rules. It does not hold buying
+routes, rates or proof of play (see the `uae-media-buying` pack) or campaign
+planning (the strategist's pack).
 
 ## How to use this pack
 

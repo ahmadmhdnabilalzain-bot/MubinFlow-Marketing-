@@ -1,0 +1,49 @@
+{
+ "site": "montfort",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "desktop-walk.mp4", "t": 8.0},
+   {"video": "desktop-walk.mp4", "t": 52.0},
+   {"video": "desktop-walk.mp4", "t": 68.0},
+   {"video": "desktop-walk.mp4", "t": 84.0},
+   {"video": "desktop-walk.mp4", "t": 100.0},
+   {"video": "desktop-walk.mp4", "t": 128.0},
+   {"video": "desktop-walk.mp4", "t": 168.0},
+   {"video": "desktop-walk.mp4", "t": 224.0},
+   {"video": "desktop-walk.mp4", "t": 240.0},
+   {"video": "desktop-walk.mp4", "t": 292.0},
+   {"video": "desktop-menu-trading.mp4", "t": 16.0},
+   {"video": "desktop-menu-trading.mp4", "t": 36.0}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "desktop-walk.mp4", "t": 46.75},
+   {"video": "desktop-walk.mp4", "t": 47.25},
+   {"video": "desktop-walk.mp4", "t": 47.75},
+   {"video": "desktop-walk.mp4", "t": 48.25},
+   {"video": "desktop-walk.mp4", "t": 49.0},
+   {"video": "desktop-walk.mp4", "t": 50.0},
+   {"video": "desktop-walk.mp4", "t": 118.0},
+   {"video": "desktop-walk.mp4", "t": 119.0},
+   {"video": "desktop-walk.mp4", "t": 119.75},
+   {"video": "desktop-walk.mp4", "t": 120.25},
+   {"video": "desktop-walk.mp4", "t": 120.75},
+   {"video": "desktop-walk.mp4", "t": 122.0},
+   {"video": "desktop-menu-trading.mp4", "t": 30.9},
+   {"video": "desktop-menu-trading.mp4", "t": 31.2},
+   {"video": "desktop-menu-trading.mp4", "t": 31.6},
+   {"video": "desktop-menu-trading.mp4", "t": 32.0},
+   {"video": "desktop-menu-trading.mp4", "t": 32.5},
+   {"video": "desktop-menu-trading.mp4", "t": 33.2}
+  ]},
+  {"name": "phone", "cols": 4, "width": 496, "stills": [
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 0.0},
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 12.0},
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 28.0},
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 72.0},
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 92.0},
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 108.0},
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 148.0},
+   {"video": "rec-20261223-225113-r8-008-phone.mp4", "t": 164.0}
+  ]}
+ ]
+}

@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 106,
+  "count": 108,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -147,8 +147,7 @@
       "kind": "mount",
       "mount": "mountAtmos",
       "what": [
-        "Height fog, light shafts and smoke ribbons over a 3D",
-        "hero."
+        "Height fog and light shafts over the model of a 3D hero."
       ],
       "props": {
         "type": "object",
@@ -163,7 +162,7 @@
           },
           "ribbons": {
             "type": "boolean",
-            "default": true
+            "default": false
           }
         },
         "additionalProperties": false
@@ -978,16 +977,7 @@
             "enum": [
               "aero-arrow",
               "custom-pointer",
-              "y2k-arrow",
-              "y2k-heart-arrow",
               "bit-arrow",
-              "bit-pencil",
-              "bit-heart",
-              "y2k-star",
-              "y2k-bunny",
-              "y2k-cherry",
-              "kitty",
-              "peepers",
               "ghost",
               "silky",
               "swirl",
@@ -1000,11 +990,7 @@
               "flashlight",
               "particle-web",
               "rope",
-              "spring-chain",
               "squish",
-              "cloth",
-              "fluid-smoke",
-              "ink-fluid",
               "ascii-field",
               "magnet-lines",
               "dot-grid-warp",
@@ -1014,9 +1000,7 @@
               "magnetic",
               "liquid-glass",
               "liquid-glass-trail",
-              "variable-type",
-              "butterfly",
-              "eyes"
+              "variable-type"
             ]
           },
           "tune": {
@@ -1447,17 +1431,8 @@
             "enum": [
               "sky",
               "coast",
-              "terrain",
-              "interior",
-              "abstract",
               "dunes",
-              "skyline",
-              "studio",
-              "arcade",
-              "oasis",
-              "creek",
-              "fort",
-              "gallery"
+              "terrain"
             ]
           },
           "time": {
@@ -1755,7 +1730,7 @@
       "kind": "mount",
       "mount": "mount",
       "what": [
-        "A 3D piece."
+        "The order's pictures on moving cards."
       ],
       "props": {
         "type": "object",
@@ -1763,17 +1738,11 @@
         "properties": {
           "name": {
             "type": "string",
-            "default": "blob",
+            "default": "tunnel",
             "enum": [
               "tunnel",
               "helix",
-              "tilt",
-              "blob",
-              "glass",
-              "sculpt",
-              "star",
-              "beams",
-              "orb"
+              "tilt"
             ]
           },
           "colours": {
@@ -2443,9 +2412,8 @@
       "kind": "mount",
       "mount": "mountStack",
       "what": [
-        "Layers of picture, video, 3D scene, text or colour laid",
-        "over one canvas with blend modes, masks and effect",
-        "passes."
+        "Layers of picture, video, text or colour laid over one",
+        "canvas with blend modes, masks and effect passes."
       ],
       "props": {
         "type": "object",
@@ -2489,34 +2457,13 @@
                     "image",
                     "video",
                     "text",
-                    "solid",
-                    "scene"
+                    "solid"
                   ]
                 },
                 "colour": {
                   "type": "string",
                   "default": "#10151c",
                   "pattern": "^#[0-9a-fA-F]{6}$"
-                },
-                "scene": {
-                  "type": "string",
-                  "default": "sdf-solid",
-                  "enum": [
-                    "sdf-solid",
-                    "env-scene"
-                  ]
-                },
-                "family": {
-                  "type": "string",
-                  "default": "sky"
-                },
-                "shape": {
-                  "type": "string",
-                  "default": "gem"
-                },
-                "material": {
-                  "type": "string",
-                  "default": "glass"
                 },
                 "effect": {
                   "type": "string",
@@ -2876,7 +2823,7 @@
             "type": "number",
             "default": 1280,
             "minimum": 320,
-            "maximum": 3840
+            "maximum": 1920
           }
         },
         "additionalProperties": false
@@ -3310,9 +3257,8 @@
       "kind": "mount",
       "mount": "mountParticleForm",
       "what": [
-        "Particles that form a word or an SVG path (shaped at",
-        "build time; a set path wins over the word), scatter from",
-        "the pointer and flow home."
+        "Particles that form a word (lettering only, shaped at",
+        "build time), scatter from the pointer and flow home."
       ],
       "props": {
         "type": "object",
@@ -3320,11 +3266,6 @@
           "word": {
             "type": "string",
             "default": "دبي"
-          },
-          "path": {
-            "type": "string",
-            "default": "",
-            "maxLength": 6000
           },
           "colour": {
             "type": "string",
@@ -4191,6 +4132,50 @@
       ]
     },
     {
+      "id": "scroll-film",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "media",
+      "kind": "mount",
+      "mount": "mountSequence",
+      "what": [
+        "A product that turns as the page scrolls, from the",
+        "order's own rendered frame set: a phone set and two",
+        "desktop sets."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "default": "assets/seq"
+          },
+          "alt": {
+            "type": "string",
+            "default": "Product"
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3000
+      },
+      "reducedMotion": [
+        "One still; no frame follows the scroll."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is direction free."
+        ]
+      },
+      "fallback": [
+        "<img> of the folder's still/desk-0.webp in the host."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
       "id": "scroll-hscroll",
       "package": "@payroll/marketing-site-runtime",
       "family": "scroll",
@@ -4566,21 +4551,19 @@
       "kind": "mount",
       "mount": "extraMountShader",
       "what": [
-        "Full-frame WebGL2 shaders: metaballs, colour panels, dot",
-        "orbits, a pulsing border and faceted smoke."
+        "Full-frame WebGL2 shaders: colour panels, dot orbits and",
+        "a pulsing border."
       ],
       "props": {
         "type": "object",
         "properties": {
           "shader": {
             "type": "string",
-            "default": "melt-metaballs",
+            "default": "slide-colour-panels",
             "enum": [
-              "melt-metaballs",
               "slide-colour-panels",
               "grid-dot-orbit",
-              "frame-pulsing-border",
-              "facet-gem-smoke"
+              "frame-pulsing-border"
             ]
           },
           "speed": {
@@ -4749,8 +4732,7 @@
             "enum": [
               "searchlight-sweep",
               "louver-laser",
-              "solar-flare",
-              "ember-plume"
+              "solar-flare"
             ]
           },
           "speed": {
@@ -5604,10 +5586,8 @@
         "properties": {
           "shader": {
             "type": "string",
-            "default": "swell-layers",
+            "default": "cymatic-plate",
             "enum": [
-              "swell-layers",
-              "dune-bands",
               "cymatic-plate"
             ]
           },
@@ -5659,12 +5639,6 @@
             "default": "",
             "enum": [
               "",
-              "swell-layers-rose",
-              "swell-layers-lagoon",
-              "swell-layers-dune",
-              "dune-bands-dune",
-              "dune-bands-rose",
-              "dune-bands-night",
               "cymatic-plate-cool",
               "cymatic-plate-lagoon",
               "cymatic-plate-dune"
@@ -5747,6 +5721,54 @@
       ],
       "needs": [
         "model",
+        "picture"
+      ]
+    },
+    {
+      "id": "site-film",
+      "package": "tools/web-runtime",
+      "family": "media",
+      "kind": "mount",
+      "mount": "siteFilm",
+      "what": [
+        "The order's own film with a desk file and a phone file,",
+        "shown as its still until it is near and on screen."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "desk": {
+            "type": "string",
+            "default": "assets/site-desktop.mp4"
+          },
+          "phone": {
+            "type": "string",
+            "default": "assets/site-phone.mp4"
+          },
+          "still": {
+            "type": "string",
+            "default": "assets/site-still.webp"
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "The still; the film plays only when pressed."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is direction free."
+        ]
+      },
+      "fallback": [
+        "<video controls preload=none poster> in the host."
+      ],
+      "needs": [
+        "video",
         "picture"
       ]
     },

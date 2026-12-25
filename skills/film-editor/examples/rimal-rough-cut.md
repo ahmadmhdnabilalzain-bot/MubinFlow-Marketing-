@@ -29,8 +29,8 @@
 - s06: asset rim_c0171_a06, in 20, out 65. The turn: the kitchen window opens
   up wide behind the cup. The scale change from macro to wide is the reveal.
 - s07: asset rim_c0171_a07, in 6, out 78. Real box on the counter, composited
-  by the compositor from the product reference; the generated counter ends at
-  frame 78 before the steam loops. Hold 36 frames at the end.
+  in the composite pass from the product reference; the generated counter ends
+  at frame 78 before the steam loops. Hold 48 frames at the end.
 
 ## Structure
 - First two seconds: frames 0 to 48. Frame 0 is the steam over the
@@ -49,7 +49,7 @@
   - Frames 315 to 432: the turn at 315 (s06), then the end.
   The turn is the scale change from the macro of the drops to the wide
   kitchen, paying off the question the hook asks: what is the morning?
-- End: frames 396 to 432 hold the real box and the line "اطلبها اليوم"
+- End: frames 384 to 432 (2 s) hold the real box and the line "اطلبها اليوم"
   ("order it today"), one call to action.
 - Against the leaders: the five leaders of the field open on a person
   or a logo; this film opens on the steam and the cup and keeps people
@@ -67,7 +67,7 @@
 - Changes: 5.6 per 10 seconds (6 cuts and 4 title changes in 18
   seconds); the longest stretch with no change is 90 frames, s03, which
   carries a speed of 120 per cent.
-- Words: 14 spoken in 18 seconds (0.8 a second); 9 read, none under its
+- Words: 14 spoken in 18 seconds (0.8 a second); 10 read, none under its
   hold.
 - Grid: 96 beats a minute, a beat every 15 frames; all six cuts (frames
   45, 105, 195, 240, 315, 360) are on the beat; the tear in s02 starts 3
@@ -85,7 +85,7 @@
   "محمّصة قبل أيام، لا أشهر" ("roasted days ago,
   not months", frames 120 to 168, hold 48 against a needed 44: 5 words
   1.8 s = 43.2, so 44; 22 characters 1.57 s = 37.7, so 38) and the
-  call to action (frames 396 to 432).
+  call to action (frames 384 to 432).
 
 ## Draft
 - Reference: rim_c0171_review_v1.mp4 (burned timecode, never delivered);
@@ -100,14 +100,12 @@ Not applicable: nothing is open that the cut cannot hold.
 | Item | Owner | Due |
 |---|---|---|
 | Read the three Arabic lines | `arabic-editor` | 2027-03-05 |
-| Steam of s01 shimmers from 40 | `colourist` | 2027-03-08 |
-| Voice phrase 2 late by 3 frames | `sound-designer` | 2027-03-08 |
+| Steam of s01 shimmers from 40 | `film-editor` | 2027-03-08 |
+| Voice phrase 2 late by 3 frames | `film-editor` | 2027-03-08 |
+| Grade, mix, real box in s07 (f6-78) | `film-editor` | 2027-03-08 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| `colourist` | Grade per shot; match s03 to s04 | 2027-03-08 |
-| `sound-designer` | Mix to the grid and places | 2027-03-08 |
-| `compositor` | Real box in s07, frames 6 to 78 | 2027-03-08 |
 | `quality-reviewer` | Look at the draft and fault notes | 2027-03-05 |

@@ -101,7 +101,7 @@ const slugOf = (v: unknown) => {
 const sub = (b: Body, key: string) => b?.[key] as Body;
 
 /** The motion choices a client is shown (LEDGER 4lo): always these. */
-const MOTION = ["static", "3d", "animated"];
+const MOTION = ["live-3d", "film", "made-3d"];
 /** The tiers a recommendation shows (LEDGER 4kc); `none` is the client's
  * to take. */
 const TIERS = ["lean", "standard", "ambitious"];

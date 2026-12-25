@@ -10,7 +10,7 @@ of the five below). Lead: the session that started you. Time limit:
 
 The owner gave a specification of a professional media creator and
 asked whether the agents hold all of it
-(`docs/direction/2026-12-06-owner-direction-27-blueprint.md`; the
+(`docs/history/chat-owner-2026-12-06-27-blueprint.md`; the
 lead's reading is `LEDGER.md` 4x). A check of the packs found about
 two thirds held properly. Your unit closes the gaps in the packs you
 are given, to the level of a senior practitioner with long experience

@@ -24,7 +24,8 @@ Arabic line: `عيد مبارك` with a date: "Eid is Tuesday 26 May".
    a promotion tied to the prayer hour is level 4, and a time
    claim must cite the authority. Fix: drop the time.
 4. Coffee poured with the left hand: the custom is the right hand,
-   elders and guests first [S6602]. Level 3. Fix: reshoot or crop.
+   elders and guests first [S6602]. Level 3. Fix: make the
+   picture again, or crop.
 5. "Bring the whole family": family used as a hook, level 4.
 6. Greeting `عيد مبارك`: right for the religious festival. No
    finding.

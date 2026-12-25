@@ -49,6 +49,8 @@ a sold-out day) are priced higher or booked ahead.
 
 ## Step 4: the asset is the repeat customer
 
+Messages below are the owner's own to send; we send none.
+
 A customer who ordered twice is worth more than a new follower.
 Worked: 90 repeat customers place about 65 per cent of orders. Actions:
 
@@ -73,7 +75,8 @@ Worked: 90 repeat customers place about 65 per cent of orders. Actions:
   with each order.
 - A famous creator: no; a fee larger than the month's contribution for
   buyers the kitchen cannot bake for. A neighbourhood food creator
-  gifted a box, with a permit check, later, when a waitlist exists.
+  gifted a box is the owner's own act, with a permit check; we sell no
+  creator work until talent signs up.
 - A website: not yet; messages and the map listing carry the orders.
 - "Ads like the big ones": not in month 1. In month 2, a paid test of at
   most AED 500 to 900, with a pass line: cost per new customer at or

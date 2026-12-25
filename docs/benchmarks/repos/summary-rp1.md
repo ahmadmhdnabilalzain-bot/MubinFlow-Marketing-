@@ -4,6 +4,9 @@ Read: 2026-12-11. One note per repository in this folder. Facts are from
 the repositories on GitHub; no script was run, nothing installed, no
 paid call made. No prompt or code was copied.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## Verdicts
 
 - **LearnPrompt/awesome-seedance** (2,824 stars; MIT code, CC BY 4.0

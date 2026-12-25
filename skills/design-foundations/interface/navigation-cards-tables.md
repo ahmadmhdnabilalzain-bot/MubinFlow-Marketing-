@@ -7,14 +7,14 @@ Map: navigation from "Navigation"; header, announcement bar, footer,
 search and gallery from "Header, bar and footer"; cards from "Cards";
 lists from "Lists"; tables from "Tables".
 
-Verified: 2026-12-14. Read today: Miller's Law (7 plus or minus 2 as working
+Verified: 2026-12-14. Read that day: Miller's Law (7 plus or minus 2 as working
 memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
 [S77] and scroll-padding [S81]; WCAG non-text contrast [S8].
 
 ## Navigation
 
-- 5 to 7 top-level items in a site header; more means the structure is
-  wrong, not that the menu needs more room. [judgment] Miller's law
+- 3 or 4 links and 1 main action in a site header; more means the
+  structure is wrong, not that the menu needs more room. Miller's law
   (7 plus or minus 2) is a rough limit for working memory, not a design
   target [S48].
 - Names are the words the visitor uses, not internal terms; the current
@@ -28,11 +28,13 @@ memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
   carry the idea. An unconventional control is allowed only if it
   keeps its name, focus order and keyboard use, and is checked at 320
   px; if the visitor must learn it, revert it. [judgment]
-- Phone: the menu button 44 px, sheet rows 56 px, the language switch
-  inside the sheet and in the footer.
-- Desktop: show the nav links from 1024 px; a sticky header of 64 to 72
-  px that shrinks to 56 px. Add `scroll-padding-block-start` equal to the
-  sticky height so anchors and focus are not hidden [S81][S9].
+- Phone: the menu button 44 px, sheet rows 56 px; on a site in two
+  languages the switch sits inside the sheet and in the footer.
+- Desktop: booking, buying and paid landing pages show the full bar from
+  1200 px; brand pages may use a drawer at every width. A sticky header
+  of 64 to 72 px that shrinks to 56 px. Add `scroll-padding-block-start`
+  equal to the sticky height so anchors and focus are not hidden
+  [S81][S9].
 - Tabs: 2 to 5 labels, 44 px high, the selected tab with a 2 to 3 px
   bar; scroll with an edge fade when more.
 - Breadcrumbs for sites deeper than two levels; the last item is the
@@ -75,7 +77,8 @@ memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
   each says where it leads. [judgment]
 - Footer: contact block first; then groups with headings (company,
   services, areas, legal); legal list (privacy, terms, cookie choices);
-  the registration line; copyright with the year; the language switch.
+  the registration line; copyright with the year; the language switch if there
+  are two languages.
   Social links only for real profiles. A newsletter field only if the
   list exists. Do not cram: cap about 20 links; the footer is not a
   sitemap, use a sitemap page for every route. [judgment]
@@ -122,7 +125,7 @@ memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
 
 ## Choosing
 
-- Top bar with items: fits 5 to 7 destinations on desktop. A menu
+- Top bar with items: fits 3 or 4 links and 1 action on desktop. A menu
   button that opens a sheet fits phones.
 - Bottom tabs: fit an app with 3 to 5 daily sections ([thumb zones](
   ../phone/thumb-zones-and-targets.md)). Does not fit a content site.

@@ -29,7 +29,12 @@ describe("full motion on a desktop", () => {
       (window as never as { __site: { hero: { frames(): number } } })
         .__site.hero.frames() > 3);
     expect(await p.locator("#h3d img").count()).toBe(1);
-    expect(await p.locator("html").getAttribute("data-smooth")).toBe("on");
+    // the browser's own scrolling: a jump lands at once
+    expect(await p.evaluate(() => {
+      scrollTo({ top: 300, behavior: "instant" });
+      return scrollY;
+    })).toBe(300);
+    expect(await p.locator("html").getAttribute("data-smooth")).toBeNull();
     expect(errors).toEqual([]);
     await c.close();
   });

@@ -1,4 +1,4 @@
-# Questions: CRO Specialist, senior-bar build
+# Questions: Conversion Specialist, senior-bar build
 
 ### Q1: why can an SEO test not split by visitor?
 A crawler sees one version; showing it a different one is cloaking;
@@ -23,8 +23,9 @@ frameworks/accessibility-for-conversion.md.
 
 ### Q6: what is the minimum target size and what does the pack use for
 the main action?
-24 by 24 CSS px under WCAG 2.2 [S16]; 44 px or more for the main
-action. File: frameworks/accessibility-for-conversion.md.
+WCAG 2.2 AA asks 24 by 24 CSS px [S16]; ours on a phone is 44 px or more
+for anything tapped and 48 for the main action.
+File: frameworks/accessibility-for-conversion.md.
 
 ### Q7: what can a machine accessibility score not tell you?
 Whether the page is accessible; it finds only part of the problems.
@@ -65,8 +66,9 @@ The arabic-editor pass plus a filed attested-usage sheet; not a
 translator or a bilingual colleague alone. File:
 playbooks/arabic-reader-review.md.
 
-### Q16: how many audience readers add evidence to the check, and what if fewer?
-Five to six [S74][S75]; fewer is a lead, and they never replace it. File:
+### Q16: what may add evidence beyond the automated check?
+The client putting the page before its own audience, logged as
+research; it never replaces the checks. File:
 playbooks/arabic-reader-review.md.
 
 ### Q17: how is a single-period Arabic gap graded?
@@ -74,12 +76,13 @@ A lead; two matched periods or one valid test is evidence for this
 client only. File: playbooks/arabic-reader-review.md.
 
 ### Q18: who runs a usability round?
-Blind task visitors (`task-visitor`); the agent writes the plan,
-screener, script and note and contacts no one.
+Blind task visitors (`task-visitor`); the agent writes the plan, task lines
+and note and contacts no one.
 File: playbooks/usability-tests-and-interviews.md.
 
-### Q19: who is excluded by the screener?
-Staff and agency people; participants must match the audience [S103].
+### Q19: what must the task-visitor set-up match?
+The audience on device and prior knowledge, matched to the research
+goal [S103]; no person is recruited.
 File: playbooks/usability-tests-and-interviews.md.
 
 ### Q20: how many reviewers does a heuristic evaluation want?

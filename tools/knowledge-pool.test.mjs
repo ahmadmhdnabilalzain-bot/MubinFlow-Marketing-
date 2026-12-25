@@ -151,7 +151,7 @@ test("a call with no service is refused; so is an unknown one", () => {
 });
 
 test("same service, same prefix, whatever the role", () => {
-  const roles = ["logo-designer", "creative-director", "colourist",
+  const roles = ["logo-designer", "creative-director", "film-editor",
     "copywriter", "quality-reviewer"];
   const ks = roles.map((r) => assemble(r, REPO,
     { service: "logo-and-identity" }));
@@ -361,7 +361,12 @@ test("retrieval: top passages of the service for the task, with ids", () => {
   for (const p of got) {
     assert.match(p.id, /^skills\/.+#L\d+-\d+$/);
     assert.match(p.sha, /^[0-9a-f]{16}$/);
-    assert.match(p.segment, /^logo-and-identity\/(craft|taste|studies)$/);
+    // makers also search the order steps: the playbooks only
+    assert.match(p.segment,
+      /^logo-and-identity\/(craft|taste|studies|order-steps)$/);
+    if (p.segment.endsWith('/order-steps')) {
+      assert.match(p.path, /\/playbooks\//);
+    }
   }
   assert.ok(got.some((p) => p.path.startsWith("skills/logo-designer/")));
   assert.deepEqual(retrieve({ services: ["seo-geo"], role: "copywriter",

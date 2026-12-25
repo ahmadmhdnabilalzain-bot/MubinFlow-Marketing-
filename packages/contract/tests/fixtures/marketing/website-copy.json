@@ -109,20 +109,6 @@
             "costs to start."
           ]
         },
-        "english": {
-          "$lines": [
-            "Your books, in order. Bayan keeps the books for small",
-            "businesses in Dubai: one fixed monthly fee, one named",
-            "bookkeeper and a plain summary every month."
-          ]
-        },
-        "arabic": {
-          "$lines": [
-            "دفاترك مرتبة. تتولى بيان مسك الدفاتر للمنشآت الصغيرة في",
-            "دبي: رسم شهري ثابت، ومحاسب باسمه يتابع حسابك، وملخص واضح",
-            "كل شهر."
-          ]
-        },
         "gloss": {
           "$lines": [
             "Your books, in order. Bayan keeps the books for small",
@@ -140,47 +126,51 @@
             "destination": "/contact"
           }
         ],
-        "seo": {
-          "titleEn": "Bookkeeping for Small Businesses in Dubai | Bayan",
-          "descriptionEn": {
-            "$lines": [
-              "Fixed monthly bookkeeping for Dubai small businesses.",
-              "One named bookkeeper and a clear monthly summary. Book a",
-              "free call."
-            ]
-          },
-          "titleAr": "مسك الدفاتر للمنشآت الصغيرة في دبي | بيان",
-          "descriptionAr": {
-            "$lines": [
-              "مسك دفاتر برسم شهري ثابت للمنشآت الصغيرة في دبي. محاسب",
-              "مخصص وملخص شهري واضح. احجز مكالمة مجانية."
-            ]
-          }
-        },
         "evidence": [
           "c1",
           "c2",
           "c4"
-        ]
+        ],
+        "text": {
+          "en": {
+            "body": {
+              "$lines": [
+                "Your books, in order. Bayan keeps the books for small",
+                "businesses in Dubai: one fixed monthly fee, one named",
+                "bookkeeper and a plain summary every month."
+              ]
+            },
+            "seoTitle": "Bookkeeping for Small Businesses in Dubai | Bayan",
+            "seoDescription": {
+              "$lines": [
+                "Fixed monthly bookkeeping for Dubai small businesses.",
+                "One named bookkeeper and a clear monthly summary. Book a",
+                "free call."
+              ]
+            }
+          },
+          "ar": {
+            "body": {
+              "$lines": [
+                "دفاترك مرتبة. تتولى بيان مسك الدفاتر للمنشآت الصغيرة في",
+                "دبي: رسم شهري ثابت، ومحاسب باسمه يتابع حسابك، وملخص واضح",
+                "كل شهر."
+              ]
+            },
+            "seoTitle": "مسك الدفاتر للمنشآت الصغيرة في دبي | بيان",
+            "seoDescription": {
+              "$lines": [
+                "مسك دفاتر برسم شهري ثابت للمنشآت الصغيرة في دبي. محاسب",
+                "مخصص وملخص شهري واضح. احجز مكالمة مجانية."
+              ]
+            }
+          }
+        }
       },
       {
         "heading": "Services and prices",
         "path": "/services",
         "purpose": "show what the monthly fee covers and where it starts.",
-        "english": {
-          "$lines": [
-            "What we do. We record your supplier and customer invoices,",
-            "match your bank account to your records and send you a",
-            "summary each month. Fees start from AED 750 a month."
-          ]
-        },
-        "arabic": {
-          "$lines": [
-            "ما نقوم به. نسجّل فواتير الموردين والعملاء، ونطابق حسابك",
-            "البنكي مع سجلاتك، ونرسل لك ملخصاً كل شهر. تبدأ الرسوم من",
-            "750 درهماً في الشهر."
-          ]
-        },
         "gloss": {
           "$lines": [
             "What we do. We record supplier and customer invoices,",
@@ -197,40 +187,51 @@
             "destination": "/contact"
           }
         ],
-        "seo": {
-          "titleEn": "Bookkeeping Services and Prices | Bayan",
-          "descriptionEn": {
-            "$lines": [
-              "What monthly bookkeeping covers and what it costs in",
-              "Dubai, from AED 750 a month. Ask for a free 20-minute",
-              "call."
-            ]
-          },
-          "titleAr": "خدمات مسك الدفاتر وأسعارها | بيان",
-          "descriptionAr": {
-            "$lines": [
-              "ما تشمله خدمة مسك الدفاتر الشهرية وكلفتها في دبي،",
-              "ابتداءً من 750 درهماً في الشهر. اطلب مكالمة مجانية."
-            ]
-          }
-        },
         "evidence": [
           "c1",
           "c3",
           "c4"
-        ]
+        ],
+        "text": {
+          "en": {
+            "body": {
+              "$lines": [
+                "What we do. We record your supplier and customer invoices,",
+                "match your bank account to your records and send you a",
+                "summary each month. Fees start from AED 750 a month."
+              ]
+            },
+            "seoTitle": "Bookkeeping Services and Prices | Bayan",
+            "seoDescription": {
+              "$lines": [
+                "What monthly bookkeeping covers and what it costs in",
+                "Dubai, from AED 750 a month. Ask for a free 20-minute",
+                "call."
+              ]
+            }
+          },
+          "ar": {
+            "body": {
+              "$lines": [
+                "ما نقوم به. نسجّل فواتير الموردين والعملاء، ونطابق حسابك",
+                "البنكي مع سجلاتك، ونرسل لك ملخصاً كل شهر. تبدأ الرسوم من",
+                "750 درهماً في الشهر."
+              ]
+            },
+            "seoTitle": "خدمات مسك الدفاتر وأسعارها | بيان",
+            "seoDescription": {
+              "$lines": [
+                "ما تشمله خدمة مسك الدفاتر الشهرية وكلفتها في دبي،",
+                "ابتداءً من 750 درهماً في الشهر. اطلب مكالمة مجانية."
+              ]
+            }
+          }
+        }
       },
       {
         "heading": "Contact",
         "path": "/contact",
         "purpose": "let the owner ask for the call in one step.",
-        "english": {
-          "$lines": [
-            "Tell us about your business.",
-            "We reply within one working day."
-          ]
-        },
-        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
         "gloss": {
           "$lines": [
             "Tell us about your business, and we will reply within one",
@@ -246,26 +247,37 @@
             "destination": "the contact form"
           }
         ],
-        "seo": {
-          "titleEn": "Contact Bayan | Free Call",
-          "descriptionEn": {
-            "$lines": [
-              "Tell us about your business and book a free 20-minute",
-              "call. We reply within one working day."
-            ]
-          },
-          "titleAr": "تواصل مع بيان | مكالمة مجانية",
-          "descriptionAr": {
-            "$lines": [
-              "حدّثنا عن نشاطك التجاري واحجز مكالمة مجانية مدتها 20",
-              "دقيقة. نرد خلال يوم عمل واحد."
-            ]
-          }
-        },
         "evidence": [
           "c4",
           "c5"
-        ]
+        ],
+        "text": {
+          "en": {
+            "body": {
+              "$lines": [
+                "Tell us about your business.",
+                "We reply within one working day."
+              ]
+            },
+            "seoTitle": "Contact Bayan | Free Call",
+            "seoDescription": {
+              "$lines": [
+                "Tell us about your business and book a free 20-minute",
+                "call. We reply within one working day."
+              ]
+            }
+          },
+          "ar": {
+            "body": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+            "seoTitle": "تواصل مع بيان | مكالمة مجانية",
+            "seoDescription": {
+              "$lines": [
+                "حدّثنا عن نشاطك التجاري واحجز مكالمة مجانية مدتها 20",
+                "دقيقة. نرد خلال يوم عمل واحد."
+              ]
+            }
+          }
+        }
       }
     ],
     "claimsList": [

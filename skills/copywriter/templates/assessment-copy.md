@@ -91,4 +91,5 @@ Up to three opportunity ids, in order, each with one line of reason.
 ```
 
 Rows to fill in "Hand-off": the creative director (signs); the account
-manager (reads it into the recommendation).
+manager (reads it into the recommendation); the marketing strategist
+(reads it into the win plan).

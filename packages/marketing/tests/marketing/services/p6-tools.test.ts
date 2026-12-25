@@ -3,7 +3,7 @@
 // rules bind them.
 import { describe, expect, it } from "vitest";
 import {
-  marketingBrandKitScripted, marketingMessagesScripted, marketingOk,
+  marketingBrandKitScripted, marketingOk,
   marketingRefuse, marketingToolHost, type MarketingToolParts,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
@@ -14,7 +14,6 @@ import { standing } from "./worker-kit";
 const SIGNER: Record<string, string> = { "brand-guidelines":
   "account-manager", "community-rules": "account-manager",
   "paid-media-plan": "performance-lead",
-  "email-campaign": "performance-lead",
   "content-calendar": "account-manager" };
 const signed = (artifact: string) => ({ signOff: {
   by: SIGNER[artifact]!, date: "2026-12-06" } });
@@ -112,88 +111,6 @@ describe("brand_kit", () => {
   });
 });
 
-const send = (over = {}) => ({ client: CLIENT, key: KEY,
-  campaign: { artifact: "email-campaign", version: 1 }, channel: "email",
-  audience: ["ana-1", "ben-2", "cy-3"], subject: "Eid hours",
-  body: "We are open from 8 until late.", ...over });
-
-describe("message_send", () => {
-  it("is held for a person: a one-off send is not alone", async () => {
-    const m = marketingMessagesScripted();
-    const { host } = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: m }, people: true });
-    const a = ask(await host.call("message_send", send()));
-    expect(a.ok, a.message).toBe(true);
-    expect([a.output.sent, a.output.state, a.output.waitsFor])
-      .toEqual([false, "held", "a-person"]);
-    expect(m.log.length).toBe(0);
-  });
-  it("shape: whatsapp needs a template, email a subject", async () => {
-    const { host } = await rig("email-campaign", "crm-email-specialist",
-      { people: true });
-    const w = ask(await host.call("message_send",
-      send({ channel: "whatsapp", subject: undefined })));
-    expect(said(w)).toMatch(/template/);
-    expect(said(ask(await host.call("message_send",
-      send({ subject: undefined }))))).toMatch(/subject/);
-  });
-  it("refuses other roles and a plan that is not signed", async () => {
-    const o = await rig("email-campaign", "ppc-specialist",
-      { people: true });
-    expect(said(ask(await o.host.call("message_send", send()))))
-      .toMatch(/not-your-task/);
-    const r = await t9Rig();
-    await storeDoc(r, "email-campaign", 1, "in-review");
-    const run = await r.run("crm-email-specialist", "email-campaign");
-    expect(said(ask(await run.host.call("message_send", send()))))
-      .toMatch(/not-ready/);
-  });
-});
-
-describe("message_send: inside an approved flow", () => {
-  const flow = () => standing("approved-message-flow", CLIENT, { level: 1,
-    limits: undefined, states: { audience: "email-campaign-1",
-      trigger: "x", hours: "x", "frequency cap": "x", "stop rules": "x" } });
-  async function ready(m = marketingMessagesScripted()) {
-    const x = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: m }, people: true, standing: flow() });
-    return { ...x, m };
-  }
-  const go = (over = {}) => send({ flow: true, standingRelease: "rec-1",
-    ...over });
-  it("writes only to those who consented, once for a key", async () => {
-    const { host, m } = await ready();
-    const a = ask(await host.call("message_send", go()));
-    expect(a.ok, a.message).toBe(true);
-    expect(a.output.why).toBeUndefined();
-    expect([a.output.sent, a.output.count]).toEqual([true, 1]);
-    expect(a.output.excluded).toEqual({ noConsent: 1, withdrawn: 1 });
-    expect(m.log[0]!.audience).toEqual(["ana-1"]);
-    const b = ask(await host.call("message_send", go()));
-    expect(b.output.replayed).toBe(true);
-    expect(m.log.length).toBe(1);
-  });
-  it("refuses a send where no one consented, and names the part "
-    + "when people are off", async () => {
-    const { host, m } = await ready();
-    const none = ask(await host.call("message_send",
-      go({ audience: ["ben-2", "cy-3"] })));
-    expect(said(none)).toMatch(/no-consent/);
-    expect(m.log.length).toBe(0);
-    const off = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: marketingMessagesScripted() },
-        standing: flow() });
-    expect(said(ask(await off.host.call("message_send", go()))))
-      .toMatch(/not-connected/);
-  });
-  it("names the sender as not connected when none is given", async () => {
-    const x = await rig("email-campaign", "crm-email-specialist",
-      { people: true, standing: flow() });
-    expect(said(ask(await x.host.call("message_send", go()))))
-      .toMatch(/not-connected/);
-  });
-});
-
 const reply = (over = {}) => ({ client: CLIENT, conversation: uid(70),
   rules: { artifact: "community-rules", version: 1 }, words: "Thank you!",
   replyClass: "praise", ...over });
@@ -203,7 +120,7 @@ const RULES = standing("reply-rules", CLIENT, { level: 1,
   platforms: "instagram", limits: "none" } });
 
 describe("reply_send and comment_moderate", () => {
-  const mk = (agent = "community-manager") => rig("community-rules", agent,
+  const mk = (agent = "social-media-manager") => rig("community-rules", agent,
     { replies: true, standing: RULES });
   it("judges a listed class as the one that may stand alone; the "
     + "flagger still holds words no one classified", async () => {
@@ -253,7 +170,7 @@ describe("reply_send and comment_moderate", () => {
     const { host } = await mk();
     expect(said(ask(await host.call("reply_send",
       reply({ client: "other-co" }))))).toMatch(/other-client/);
-    const c = await rig("community-rules", "community-manager",
+    const c = await rig("community-rules", "social-media-manager",
       { standing: RULES });
     await c.r.ports.store.create(CLIENT, "conversation", fx("conversation",
       CLIENT, { id: uid(70), platform: "instagram" }));

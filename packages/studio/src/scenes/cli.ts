@@ -4,6 +4,7 @@
 import { parseArgs } from 'node:util';
 import { registerKitSynth } from '../sound/synth';
 import { renderScene } from './job';
+import { isFinalFps } from './plan';
 import type { SceneMode } from './types';
 
 const MODES = ['stills', 'draft', 'final'];
@@ -18,7 +19,7 @@ async function main(): Promise<void> {
   const [folder] = positionals;
   if (!folder || !values.out || !MODES.includes(values.mode ?? '')) {
     console.error('usage: scene <folder> --mode stills|draft|final '
-      + '--out <folder> [--times 0,1.5] [--fps 30|60] [--samples n|auto]');
+      + '--out <folder> [--times 0,1.5] [--fps 24|30|60] [--samples n|auto]');
     process.exit(2);
   }
   const fps = Number(values.fps);
@@ -33,7 +34,7 @@ async function main(): Promise<void> {
   const r = await renderScene({ folder, out: values.out,
     mode: values.mode as SceneMode,
     ...(values.times ? { times: values.times.split(',').map(Number) } : {}),
-    ...(fps === 30 || fps === 60 ? { fps } : {}),
+    ...(isFinalFps(fps) ? { fps } : {}),
     ...(values.samples ? { samples: values.samples === 'auto' ? 'auto'
       : Number(values.samples) } : {}),
     ...(values.workers ? { workers: Number(values.workers) } : {}) });

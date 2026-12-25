@@ -69,7 +69,7 @@
       "briefLine": {
         "$lines": [
           "Show one batch going from green bean to the cup in",
-          "22 seconds, so a new visitor sees the roast before",
+          "33 seconds, so a new visitor sees the roast before",
           "the offer."
         ]
       },
@@ -297,7 +297,7 @@
           "evidence": {
             "$lines": [
               "Frame one shows the roasted beans pouring; the",
-              "first line names the 22-second journey."
+              "first line names the 33-second journey."
             ]
           },
           "raise": "Write a second hook for the landscape cut."

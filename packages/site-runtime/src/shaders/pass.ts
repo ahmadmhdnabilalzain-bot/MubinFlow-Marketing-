@@ -3,6 +3,9 @@
 //   live      WebGL draws every frame while the host is on screen.
 //   still     reduced motion: one frame at the spec's still time.
 //   fallback  no WebGL or data saver: the CSS gradient only.
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 import { pixelRatioCap, type Env } from "../capabilities";
 import { isRtl } from "../capabilities";
 import { buildFragment, VERTEX_PASS } from "./glsl";
@@ -149,7 +152,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   const tick = (now: number) => {
     raf = 0;
     if (!visible) return;
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
     if (now - last < 1000 / TIERS[tier].fps - 2) return;
     last = now; draw();
   };
@@ -170,7 +173,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   if (still) draw();
   const io = new IntersectionObserver((es) => {
     visible = es.some((e) => e.isIntersecting);
-    if (visible && !raf && !still) raf = requestAnimationFrame(tick);
+    if (visible && !raf && !still) raf = nextFrame(tick);
   });
   io.observe(host);
   if (spec.pointer && !still) {
@@ -181,7 +184,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement, gl: GL,
   const stop = () => {
     if (gone) return;
     gone = true;
-    visible = false; cancelAnimationFrame(raf); io.disconnect();
+    visible = false; stopFrame(raf); io.disconnect();
     ro.disconnect(); canvas.remove();
     host.removeEventListener("pointermove", onMove);
     host.removeEventListener("pointerdown", onDown);

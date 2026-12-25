@@ -765,9 +765,9 @@
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: last-push dates and star counts of the repositories named in
-  repos-and-add-ons.md, read 2026-12-13 through the search API; empty results
-  for sky and atmosphere add-on queries
+- supports: the GitHub search API; last-push dates and star counts in
+  repos-and-add-ons.md were read through it on 2026-12-13; opened again
+  2026-12-24
 
 ## S428
 - title: Principled BSDF

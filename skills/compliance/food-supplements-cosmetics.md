@@ -235,7 +235,7 @@ energy booster, healthy alternative to energy drinks, halal".
 
 Safe draft: "Slow-roasted in Al Quoz. Cold-brew capsules, ready in
 a minute." Ask Layla for the halal certificate and registration
-status; send the draft to DM approval before boosting.
+status; the client sends the draft for DM approval before any boost.
 
 ## Stop rules
 

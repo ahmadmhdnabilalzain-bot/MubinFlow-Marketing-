@@ -181,7 +181,7 @@ File: checklists/design-review.md
 ### Q19
 Which overhead percentages go on an estimate?
 
-Expected: Meetings and reviews 15 to 20%, QA and fixes 20 to 25%, project
+Expected: Reviews 15 to 20%, QA and fixes 20 to 25%, project
   management 10 to 15%, contingency 15 to 25%.
 
 File: playbooks/scope-and-estimate.md

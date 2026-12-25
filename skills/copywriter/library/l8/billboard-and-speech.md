@@ -1,5 +1,7 @@
 # Playbook: billboard copy and speeches
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14
 
 ## Trigger

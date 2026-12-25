@@ -10,9 +10,9 @@ forms and CTA wording tests use [headlines](headlines-hooks-ctas.md).
 
 ## Map
 
-- Value line, line 17; first screen, 43; cards, 63.
-- Call-to-action ladder, 87; proof blocks, 106; tone by page, 117.
-- Choosing, 137; traps, 147; quality gate, 155.
+- Value line, line 17; first screen, 43; cards, 64.
+- Call-to-action ladder, 88; proof blocks, 107; tone by page, 118.
+- Choosing, 138; traps, 148; quality gate, 156.
 
 ## Value line
 
@@ -22,8 +22,8 @@ Shape: "For [reader in a situation], [firm] [does what] so [outcome],
 
 Three tests, run on every draft:
 
-1. **Stranger test.** Show it for five seconds to someone outside the
-   trade; they say what the firm does and for whom. If not, rewrite.
+1. **Stranger test.** Give it to a fresh reader agent with no brief; it says
+   what the firm does and for whom. If not, rewrite.
 2. **Swap test.** Put a competitor's name in. If it still reads true,
    the line says nothing the firm owns.
 3. **So-what chain.** Ask "so what?" after each claim until an outcome
@@ -48,7 +48,8 @@ two screenfuls in one eyetracking study, with a sharp fall after the
 fold [S40101]. So the first screen holds the case:
 
 - **Headline**: the reader's outcome or problem, in the words
-  customers use ([voice of customer](voice-of-customer.md)).
+  customers use ([voice of customer](voice-of-customer.md)). Aim for 2
+  to 4 words; a client or owner approved line stands.
 - **Sub-line**: the mechanism or who it is for, one sentence.
 - **One primary action**, labelled as in the ladder below.
 - **One trust cue** with a count and a date, or a licence line.

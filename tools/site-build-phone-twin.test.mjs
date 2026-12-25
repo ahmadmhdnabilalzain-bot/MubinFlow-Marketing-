@@ -38,7 +38,7 @@ test('each filed screen has its phone twin, listed and labelled', () => {
 test('the order lists them as the screen list does', () => {
   const order = read('jobs/mubinflow-ae-site/order.json');
   const filed = order.screenAssets.filter((a) => a.product === DESK);
-  assert.equal(screenAssetsOf({ screenAssets: filed }).length, 12);
+  assert.equal(screenAssetsOf({ screenAssets: filed }).length, 14);
   assert.deepEqual(filed.map((a) => [a.id, a.file]), read(`${DIR}/screens`
     + '.json').map((s) => [s.id, `${DIR}/${s.file}`]));
 });

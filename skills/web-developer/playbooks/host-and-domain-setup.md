@@ -33,10 +33,10 @@ registrars act on it. [S222][S223]
    have a host yet. No host yet: the order is delivered and closed on
    our side with the zip; the client record raises a follow-up and we
    help when they have one (4qt).
-2. **Write the guide for that provider** inside the delivery zip: one
-   action per step, short plain sentences, the exact button or field
-   named as the screen shows it, a picture of that screen where we have
-   one, in English and Arabic (4rx, 4nf). Screens carry none of our own
+2. **Write the guide for that provider** inside the delivery zip: one action
+   per step, short plain sentences, the exact button or field named as the
+   screen shows it, a picture of that screen where we have one, in the
+   client's chosen languages (4rx, 4nf, 5bf). Screens carry none of our own
    details (4ne). It covers every common registrar and host.
 3. **Tell the client to copy every record first**: export the full zone
    (every A, AAAA, CNAME, MX, TXT, SRV and CAA) and name the registrar,
@@ -51,7 +51,8 @@ registrars act on it. [S222][S223]
    www, old URLs to new). Do not move name servers and the web host on
    the same day.
 7. **Keep email alive**: leave MX, SPF, DKIM and DMARC as they are; after
-   the change send a message to a Gmail inbox and read the headers.
+   the change the client sends a message to a Gmail inbox and shares
+   the headers.
 8. **Test with the client**: the site from two networks, the
    certificate chain, redirects, forms and mail, Arabic and
    right-to-left, a phone. [pre-launch QA](pre-launch-qa.md) must all

@@ -4,6 +4,8 @@
 // scrolls sideways; the report always names the real-phone gap.
 //   node tools/device-run.mjs [url ...]
 import { pathToFileURL } from 'node:url';
+import { sideways }
+  from '../packages/contract/src/site-overflow.mjs';
 import { load, reportHeader } from './lib/device-profiles.mjs';
 
 /** With no URL: a small bilingual page, to prove each profile runs. */
@@ -11,18 +13,18 @@ const FIXTURE = 'data:text/html;charset=utf-8,' + encodeURIComponent(
   '<meta name="viewport" content="width=device-width,initial-scale=1">'
   + '<p dir="ltr">MubinFlow</p><p dir="rtl" lang="ar">مبين فلو</p>');
 
-const wide = () => document.documentElement.scrollWidth
-  > window.innerWidth + 1;
+
 
 async function runOne(profile, pw, urls) {
   const browser = await pw[profile.engine].launch();
   try {
     const context = await browser.newContext(pw.devices[profile.device]);
+    const asked = pw.devices[profile.device].viewport.width;
     const out = [];
     for (const url of urls) {
       const page = await context.newPage();
       await page.goto(url);
-      if (await page.evaluate(wide)) {
+      if ((await page.evaluate(sideways, asked)).over) {
         out.push(`${profile.id}: ${url} scrolls sideways`);
       }
     }

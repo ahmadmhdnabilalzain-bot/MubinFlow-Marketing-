@@ -146,8 +146,8 @@ photographs need their own tool for EXIF, which was not run here.
 - Blur or mosaic: fits a bystander's face at the edge of a street shot
   only when strong enough that no feature or text survives; never for
   text, plates or documents, where a blur can be sharpened.
-- Re-shoot: fits a frame where redaction would hide the point of the
-  shot; cheaper than a failed review.
+- Capture again on demo data, or ask the client for a new photo, where
+  redaction would hide the point of the shot.
 
 ## 5. How to redact so it holds
 

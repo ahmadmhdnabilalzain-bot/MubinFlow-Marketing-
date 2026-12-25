@@ -25,7 +25,7 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
     props: obj({
       device: str("phone-duo", "A mockup-studio device with a screen"),
       recording: str("recording.mp4", "The screen recording"),
-      longEdge: num(1280, 320, 3840, "Longest edge in pixels"),
+      longEdge: num(1280, 320, 1920, "Longest edge in pixels"),
     }),
     budget: { gzipBytes: 1000 },
     reducedMotion: "The poster frame of the device stays; no autoplay.",

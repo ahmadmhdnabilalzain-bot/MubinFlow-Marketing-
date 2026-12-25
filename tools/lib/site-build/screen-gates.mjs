@@ -1,12 +1,14 @@
 // Three owner rules about product screens, read on the built page as it
 // stands at rest: no screen stands on two pages, none is too small to
 // read, and no phone frame is cut through its screen. Free: no model.
+import { someWidths }
+  from '../../../packages/contract/src/site-widths.mjs';
 
 /** The least width a screen with no measured type is drawn at, CSS px. */
 export const MIN_SCREEN = 200;
 /** The share of a framed phone screen that must be in view. */
 export const WHOLE = 0.97;
-export const SCREEN_WIDTHS = [390, 1440];
+export const SCREEN_WIDTHS = someWidths(390, 1440);
 
 const VARIANT = /-(half|full|cut|rows|tall|detail|focus|phone|ar)$/;
 
@@ -55,6 +57,8 @@ export function readScreens() {
     // a month of finished posts is work shown, not a product screen
     if (img.closest('.sty-month')) return [];
     const [w, h] = [img.clientWidth, img.clientHeight];
+    // the fallback a model viewer tucked away: its own poster is judged
+    if (w <= 1 && img.closest('[data-mf-block="ar-viewer"]')) return [];
     const src = img.getAttribute('src') ?? '';
     if (!w || !h || !/(^|\/)assets\//.test(src) || /\.svg$/i.test(src)
       || /logo|wordmark/i.test(src)) return [];

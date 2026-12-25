@@ -5,6 +5,7 @@ import { ok } from "../answer";
 import { withAccount, type DeployOptions } from "../credential";
 import { account, restoreWorker } from "./account";
 import { namesOf } from "./names";
+import { theirsLive } from "./over";
 import { stop, type LaunchState } from "./state";
 
 export type BackInput = { options: DeployOptions; job: string;
@@ -31,6 +32,10 @@ export async function rollbackSite(i: BackInput):
       previous.workerVersion);
     return {};
   });
+  if (!done.ok && done.code === "theirs-live") {
+    theirsLive(i.state, live.fingerprint, Date.now(), done.message);
+    i.save(i.state);
+  }
   if (!done.ok) return done;
   i.state.live = previous;
   i.state.previous = live;

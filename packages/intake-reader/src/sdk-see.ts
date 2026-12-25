@@ -13,8 +13,12 @@ import { cleanEnv, knowledgeMessage, knowledgeSystem }
   from "@payroll/marketing-runner";
 import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
+import { PIN_ENV, takenFrom }
+  from "../../../tools/lib/claude-pair.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 
 type Block = Record<string, unknown>;
 
@@ -45,7 +49,7 @@ function mainModel(use: unknown, fallback: string): string {
 }
 
 /** The model that sees, over the signed-in client. */
-export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
+export function sdkSee(model: string = SONNET, exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   return (r) => gatedCommand({ provider: "anthropic", model,
@@ -71,7 +75,7 @@ export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
         abortController: abort,
         settings: { disableBundledSkills: true },
         env: cleanEnv(process.env, { HOME: home,
-          CLAUDE_CONFIG_DIR: home, ...CACHE_ENV }),
+          CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...PIN_ENV }),
         ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
       for await (const m of q) {
         const x = m as Record<string, any>;
@@ -79,6 +83,7 @@ export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
         cost = Math.round(Number(x["total_cost_usd"] ?? 0) * 1_000_000);
         used = mainModel(x["modelUsage"], model);
         if (x["subtype"] !== "success") throw new Error(x["subtype"]);
+        takenFrom(model, Object.keys(x["modelUsage"] ?? {}));
         text = String(x["result"] ?? "");
         units = claudeUnits(x["usage"]);
       }

@@ -70,8 +70,8 @@ choice from "Choosing".
   ask for static files. Misfit: a responsive site with weight changes.
 - Custom axes: a brand with a living weight or width effect. Misfit:
   a brand that never moves its type.
-- Commission a variable family: a brand with years of use. Misfit: a
-  campaign; license an existing family.
+- A commissioned variable family (the client hires the designer): a
+  brand with years of use. Misfit: a campaign; license an existing one.
 
 ## Quality gate
 

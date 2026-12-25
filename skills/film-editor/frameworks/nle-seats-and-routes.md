@@ -27,12 +27,11 @@ an application you cannot open. Control names per application are in the
 
 ## Premiere Pro
 
-- Senior use: the agency-standard editor for client hand-over; multi-
-  sequence assembly (one sequence per version), text-based and paper edits
-  from a transcript, Essential Graphics titles, Dynamic Link to After
-  Effects, a proxy workflow for heavy footage, project files a client's
-  own editor can open. Adobe's help pages refuse a plain fetch [S27];
-  they were read on
+- Senior use: the agency-standard editor for client hand-over; multi- sequence
+  assembly (one sequence per version), text-based and paper edits from a
+  transcript, Essential Graphics titles, Dynamic Link to After Effects, a
+  proxy workflow for heavy footage, project files a client's own editor can
+  open. Text-based editing was read on 2026-12-24 [S27]; other Adobe pages on
   2026-12-14 through a browser reader [S16703] to [S16709].
 - What the senior gets: speed on long timelines and a project file the
   client's team already knows.
@@ -55,8 +54,8 @@ an application you cannot open. Control names per application are in the
 - A client who "needs the Premiere project": the answer is a conformed
   package, not a promise. Offer: interchange file, media list, reference
   render with burned timecode, caption files, fonts; the person at the
-  client or a freelancer with a seat builds the project. Cost and who pay
-  go to the Creative Director.
+  client with a seat builds the project. Paying an outside seat holder is
+  an owner decision; nothing waits for one.
 - Failure: a project saved in a newer version will not open in an older
   one [judgment]; ask the person's version before sending anything that
   names one.
@@ -76,11 +75,11 @@ an application you cannot open. Control names per application are in the
   scripting is a Studio feature [S12], so no server route exists.
 - How you get the same result:
   - Cut, trim, retime: the suite.
-  - Grade: the `colourist` (its own pack and the Blender engine's limits).
-  - Fairlight sound: the `sound-designer`.
+  - Grade: your grade pass (the colour-grading pack; Blender's limits).
+  - Fairlight sound: your sound pass (the sound-design pack).
   - Magic mask, object removal, smart reframe, noise reduction: refused by
-    the suite as `not-connected` where they need a model [S19]; the
-    `compositor` takes cut-outs and clean-up; reframing is in
+    the suite as `not-connected` where they need a model [S19]; cut-outs
+    and clean-up go to your composite pass; reframing is in
     [reframing](reframing.md).
   - Scene cut detection on a long source: `edit_look` reports shot
     changes, with the dissolve caveat in [tools](../tools.md).
@@ -109,7 +108,7 @@ an application you cannot open. Control names per application are in the
   reads connected clips, not lanes; roles do not survive unless the
   package says which clip is which role.
 - How you get the same: a role list in the hand-over note (voice, music,
-  effects by clip), because the sound-designer's stems are the audio
+  effects by clip), because the sound pass's stems are the audio
   hand-off, not Final Cut's roles export.
 - Failure: FCPXML round-trips that rename clips; compare clip names and
   source ranges on return.
@@ -121,8 +120,8 @@ an application you cannot open. Control names per application are in the
 | Client's own editor must open the cut | EDL or OTIO, plus reference |
 | Mac turnaround, same day | FCPXML to a person with Final Cut |
 | Grade at UHD, 8-bit | free Resolve, person's hands |
-| Grade above that, or smart tools | Studio holder, outside the agency |
-| Titles with live templates | After Effects person (see AE file) |
+| Grade above that, or smart tools | client's own Studio holder |
+| Titles with live templates | client's After Effects editor |
 | Nothing leaves the agency | the suite and `film_finish` |
 
 ## Sources that stay unread

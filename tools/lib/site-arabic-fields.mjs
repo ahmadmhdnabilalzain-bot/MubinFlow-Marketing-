@@ -7,7 +7,8 @@ const RLM = '\u200F';
 const FIELD = /^(?:ar|arabic|\w+Ar)$/;
 
 /** The short lines of a page that go with its text. */
-export const LINES = ['ctaLabelAr', 'ctaLabel2Ar', 'titleAr',
+export const LINES = ['ctaLabelAr', 'ctaLabel2Ar', 'ctaLabel3Ar',
+  'titleAr',
   'descriptionAr'];
 
 /** The field a fault "id: words" is repaired in. */

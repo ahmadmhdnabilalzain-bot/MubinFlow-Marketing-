@@ -12,9 +12,13 @@ import { documentMark, standing, trailOf }
 import { writeAtomic } from './atomic-write.mjs';
 import { reviewFile, systemText } from '../media-review.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
+import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
+import { isFilmName } from './motion-crops.mjs';
+import { describeFilm, MOTION_ROLE, MOTION_USE } from './motion-gemini.mjs';
+import { hashOf, noteProblems, readNote } from './motion-notes.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
@@ -84,6 +88,11 @@ export function withApproval(order, step, at) {
     { ...trailOf(step, SIGNER, at, mark), via: 'review' }] };
 }
 
+/** How a film is read from its frames. */
+const MOVING = 'A film is given as its note and figures, second by second. '
+  + 'Refuse a thing it tells of that jumps, changes shape, appears or '
+  + 'vanishes, or moves in a way no real thing would.';
+
 const taskOf = (order, step, version) => [
   `Judge the ${step} files sent, made for this client's website, against`,
   'the signed concept below and the creative bar.',
@@ -94,6 +103,33 @@ const taskOf = (order, step, version) => [
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
 ].join('\n');
+
+/** Writes a film's note if it has none; refused while the owner holds
+ * it (frames are never the other way). */
+async function noted(at, order, notesRoot, ctx) {
+  const note = readNote(hashOf(fs.readFileSync(at)), notesRoot);
+  if (note && noteProblems(note).length === 0) return;
+  const held = filmWatchHeld(ctx.deps.loop, ctx.deps.ledgerRoot);
+  if (held) throw new FilmWatchHeld(held);
+  await (ctx.deps.describe ?? describeFilm)(at, { root: notesRoot,
+    usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
+      use: MOTION_USE,
+      service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
+}
+
+/** The made files as sent: [{ name, bytes }]. A film is never cut into
+ * frames (4ox): its note is written here if it has none, and the ask
+ * door shows the judge that note and the measured figures. */
+async function sentFiles(order, made, notesRoot, ctx) {
+  const sent = [];
+  // a frame set (.tar) is not a picture: its films stand for it
+  for (const f of made.files.filter((x) => !/\.tar$/i.test(x))) {
+    const at = path.resolve(f);
+    if (isFilmName(at)) await noted(at, order, notesRoot, ctx);
+    sent.push({ name: path.basename(at), bytes: fs.readFileSync(at) });
+  }
+  return sent;
+}
 
 /** The review of this version: the one on file, else asked once. */
 export async function reviewOf(order, step, made, file, ctx) {
@@ -106,14 +142,16 @@ export async function reviewOf(order, step, made, file, ctx) {
   if (had.includes(`\nVersion: ${version}\n`)) {
     return { out, text: had, version };
   }
-  const files = made.files.map((f) => ({ name: path.basename(f),
-    bytes: fs.readFileSync(path.resolve(f)) }));
+  const notesRoot = docsDir(file);
+  const files = await sentFiles(order, made, notesRoot, ctx);
+  const moving = made.files.some(isFilmName) ? `\n\n${MOVING}` : '';
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
     spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
     system: systemText(SIGNER, []),
-    task: taskOf(order, step, version), files, step: 'review' }));
+    task: taskOf(order, step, version) + moving, files, notesRoot,
+    step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
   const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,
@@ -148,7 +186,13 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     const done = await sign(made);
     return done.ok ? { ok: true, composed: true } : done;
   }
-  const r = await reviewOf(order, step, made, file, { jobNumber, deps });
+  let r;
+  try {
+    r = await reviewOf(order, step, made, file, { jobNumber, deps });
+  } catch (e) {
+    if (e instanceof FilmWatchHeld) return wait(step, e.message);
+    throw e;
+  }
   if (!approvedFor(r.text, r.version)) {
     return afterChanges({ file, step, order, made, review: r.text, flow,
       jobNumber, deps, sign });

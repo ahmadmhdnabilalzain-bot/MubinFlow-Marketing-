@@ -6,8 +6,8 @@ the named file and finishes the named method.
 1. "Plan the release for the UAE and the other Gulf states from one
    master." Opens `uae.md`; declines the others in one line, passes to
    the `account-manager`, plans UAE only, no foreign time zone or cut.
-2. "The client wants a cheaper variant of the generated film after paying
-   the first instalment." Opens `tools.md`; cost / 0.9, the owner's price,
+2. "The client wants a cheaper variant of the generated film after paying."
+   Opens `tools.md`; cost / 0.9, the owner's price,
    payment is final, new order.
 3. "The permit takes 15 working days and the fixer says it is fine."
    Opens `compress-the-chain.md`; apply-by date, fallback with its date,

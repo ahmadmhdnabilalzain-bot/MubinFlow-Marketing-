@@ -5,12 +5,12 @@ import { loadPriceTable, priceKeyOf, showAed } from "../src";
 import { choiceFor, nextMonthPeriod } from "../src/period";
 import { payByEvent, signedUp, world } from "./kit";
 
-// LEDGER 4vf (the one lift of the price hold 4ro): the content order's
-// package 1 is AED 5,000 a month and package 2 AED 8,000, the same for
-// every platform choice; the owner's file is the one table; every
-// other service has no price.
+// LEDGER 4vf: the content order's package 1 and 2 are priced apart, the
+// same for every platform choice, and every other service here has no
+// price. The figures are a frozen test file: the real table holds none
+// (5ca, see unset-price.test.ts).
 const here = path.dirname(fileURLToPath(import.meta.url));
-const FILE = path.join(here, "..", "texts", "prices.json");
+const FILE = path.join(here, "fixtures", "prices.json");
 const SERVICE = "organic-social";
 
 async function ordered(pkg?: 1 | 2) {
@@ -52,7 +52,7 @@ describe("4vf: the package names the price", () => {
     expect(await w.flow.payState(client, id))
       .toMatchObject({ ok: false, code: "no-price" });
   });
-  it("prices no other service, with the owner's file", async () => {
+  it("prices no other service, with that file", async () => {
     const w = world({ prices: loadPriceTable(FILE), paymentsOn: true });
     const { client } = await signedUp(w);
     for (const service of ["website", "logo-identity",

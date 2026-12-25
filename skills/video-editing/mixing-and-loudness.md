@@ -30,8 +30,8 @@ from input 12 (stem levels), measured while speech is present unless
 stated. [judgment]
 
 - Speech is the reference. Music under speech sits 12 to 18 dB below
-  the voice after ducking; 20 dB for a calm, wordy piece; 8 to 10 dB
-  for a music-led advert with one line of speech.
+  the voice after ducking, never under 12; near 18 for a calm, wordy
+  piece, 12 dB or more for a music-led advert with one line of speech.
 - The duck is 6 to 10 dB deep, so the unducked bed (intro, gaps, end)
   sits 2 to 12 dB below the voice; typically 6 to 8. Example: voice
   -15 LUFS, bed -23 LUFS, ducked -31 LUFS, a 16 dB gap.

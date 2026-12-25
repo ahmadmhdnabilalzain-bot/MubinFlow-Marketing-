@@ -1,0 +1,36 @@
+Live run of the clean pool tools, 25 December 2026 (GST).
+Store for this run: a local folder. Staging was not written.
+
+$ clean-pool-sheets check bbf (empty local folder store)
+{"missing":["bbf/bbf-1-visit.webp","bbf/bbf-2-motion.webp","bbf/bbf-3-phone.webp"]}
+exit 1
+$ clean-pool-sheets fill bbf
+1/3 bbf/bbf-1-visit.webp
+2/3 bbf/bbf-2-motion.webp
+3/3 bbf/bbf-3-phone.webp
+{"present":0,"put":3,"missing":[]}
+exit 0
+$ clean-pool-sheets fill bbf (again)
+{"present":3,"put":0,"missing":[]}
+$ clean-pool-sheets check bbf
+{"missing":[]}
+exit 0
+$ clean-pool-finder check
+clean pool finder ok
+$ clean-pool-pictures check
+every case passes
+
+$ node --import tsx --test (five clean pool test files)
+# tests 59
+# pass 59
+# fail 0
+
+After the notes were closed:
+$ clean-pool-finder check
+clean pool finder ok
+$ clean-pool-pictures check
+every case passes
+$ node --import tsx --test (five clean pool test files)
+# tests 62
+# pass 62
+# fail 0

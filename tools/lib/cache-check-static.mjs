@@ -74,6 +74,18 @@ export function boundaryProblems(files, root = REPO,
       + "knowledgeSystem / systemWith)"));
 }
 
+/** A call path that reads the door's guides or passages itself places
+ * them itself: they go where `withKnowledge` and `withPassages` put
+ * them, or they are written again on every call (call-cost). */
+const HAND = /(?<![\w.])(?:k|\(k as [^)]*\))\.(guides|barBlock|passageBlock)\b/;
+export const handPlacedProblems = (files) => files
+  .filter((f) => !EXEMPT[f.name] && !BUILDERS.includes(f.name)
+    && HAND.test(code(f.text)))
+  .map((f) => `${f.name}: places the door's guides or passages itself, `
+    + "not through the shared builder");
+const BUILDERS = ["tools/lib/model-door.mjs", "tools/lib/usage.mjs",
+  "packages/runner/src/door-session.ts"];
+
 /** The cache's life must be 1 hour, on the mark and in the command
  * line's environment. */
 export function ttlProblems({ ttl = CACHE_TTL, mark = cacheMark(),
@@ -167,7 +179,8 @@ export const sourceProblems = (root = REPO) => ["tools/lib/model-door.mjs",
 
 /** Every static problem, one line each; [] when the cache is wired. */
 export function staticProblems(root = REPO) {
-  return [...boundaryProblems(callPathFiles(root), root),
+  const paths = callPathFiles(root);
+  return [...boundaryProblems(paths, root), ...handPlacedProblems(paths),
     ...ttlProblems(), ...layoutProblems(), ...sourceProblems(root),
     ...doorProblems(root)];
 }

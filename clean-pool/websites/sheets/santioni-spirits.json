@@ -1,0 +1,146 @@
+{
+ "site": "santioni-spirits",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "d.mp4",
+     "t": 9
+    },
+    {
+     "video": "d.mp4",
+     "t": 48
+    },
+    {
+     "video": "d.mp4",
+     "t": 69
+    },
+    {
+     "video": "d.mp4",
+     "t": 93
+    },
+    {
+     "video": "d.mp4",
+     "t": 117
+    },
+    {
+     "video": "d.mp4",
+     "t": 153
+    },
+    {
+     "video": "d.mp4",
+     "t": 189
+    },
+    {
+     "video": "d.mp4",
+     "t": 216
+    },
+    {
+     "video": "d.mp4",
+     "t": 231
+    },
+    {
+     "video": "d.mp4",
+     "t": 261
+    },
+    {
+     "video": "d.mp4",
+     "t": 288
+    },
+    {
+     "video": "d.mp4",
+     "t": 309
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "d.mp4",
+     "t": 57
+    },
+    {
+     "video": "d.mp4",
+     "t": 58
+    },
+    {
+     "video": "d.mp4",
+     "t": 58.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 59
+    },
+    {
+     "video": "d.mp4",
+     "t": 59.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 60.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 256
+    },
+    {
+     "video": "d.mp4",
+     "t": 257
+    },
+    {
+     "video": "d.mp4",
+     "t": 257.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 258.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 259.5
+    },
+    {
+     "video": "d.mp4",
+     "t": 260.5
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 6,
+   "width": 328,
+   "stills": [
+    {
+     "video": "p.mp4",
+     "t": 5
+    },
+    {
+     "video": "p.mp4",
+     "t": 30
+    },
+    {
+     "video": "p.mp4",
+     "t": 60
+    },
+    {
+     "video": "p.mp4",
+     "t": 110
+    },
+    {
+     "video": "p.mp4",
+     "t": 145
+    },
+    {
+     "video": "p.mp4",
+     "t": 175
+    }
+   ]
+  }
+ ]
+}

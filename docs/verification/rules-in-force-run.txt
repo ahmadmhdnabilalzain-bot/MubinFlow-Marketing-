@@ -1,0 +1,14 @@
+Rules in force: live run on the real repository, 2026-12-24
+
+$ node tools/build-pool.mjs --check
+knowledge pool is current
+
+listFaults over docs/ledger/rules-in-force.md
+before: 201 faults (37 replaced, 164 no rule text), 720 entries
+after:  faults 0 replaced 0 no rule text 0
+entries after: 675
+
+$ node tools/pool.mjs audit --full (checks 6, 11, 12)
+check 6 staleness: PASS 0
+check 11 card fidelity: FAIL 8
+check 12 superseded rules: PASS 0

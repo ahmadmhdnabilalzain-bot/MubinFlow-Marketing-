@@ -36,6 +36,8 @@ date of each reach number [judgment].
 
 ## The proof-of-play clause (put it in the order)
 
+Advice only (4vi): the order is the client's; we draft the clause.
+
 1. Playout log per screen per day: screen id, timestamp, creative
    id, duration, and an uptime percentage. Delivered weekly and at
    the end, in CSV [judgment].

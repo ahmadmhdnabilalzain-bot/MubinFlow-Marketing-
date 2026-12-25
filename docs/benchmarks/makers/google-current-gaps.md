@@ -5,6 +5,9 @@ existing adapters are `google-image.ts` (Nano Banana 2.1) and
 `google-film.ts` (Gemini Omni 1.2 Flash). New code: `google-current-
 image.ts`, `google-current-veo.ts`, `prices-google-current.ts`.
 
+Record only. Veo is not a film route, and we use no upscale and no 4K. The
+`google-*` adapters named here are not in the package today.
+
 ## Veo 3.1: the route has closed
 
 - The Gemini API page says the Veo 3.1 Preview models were shut down

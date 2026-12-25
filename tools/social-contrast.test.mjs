@@ -1,6 +1,7 @@
 // 4zd: the opening piece stands on the main contrast and opens on the
 // buyer at work; what the client refused does not come back; a buyer who
 // does not see their business sends it back to the ideas.
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -106,7 +107,8 @@ test('a buyer who does not see their business sends it to the ideas',
     let reads = 0;
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p) => { calls.push('repair'); return p; },
@@ -157,7 +159,7 @@ test('a repair is told to keep the chosen idea', async () => {
   let why = [], reads = 0;
   const seams = socialSeams({ base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-    briefOf: async () => ({ business: 'K', sector: 'florist',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'florist',
       goals: 'orders', tone: 'warm', positioning: P }),
     agents: { write: async () => [post], seat: async () => ({ ok: true }),
       repair: async (_b, p, r) => { why = r; return p; } },
@@ -178,7 +180,8 @@ test('a change keeps its words, and taken up again asks no model',
     let calls = 0;
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p) => { calls++; return p; },
@@ -215,7 +218,8 @@ test('the words kept after the last repair are read by the buyer too',
     let reads = 0;
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p) => ({ ...p, caption: {
@@ -252,7 +256,7 @@ test('the idea chooser is not told an unseen draft is over', async () => {
   const passed = [];
   const seams = socialSeams({ base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-    briefOf: async () => ({ business: 'K', sector: 'florist',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'florist',
       goals: 'orders', tone: 'warm', positioning: P }),
     agents: { write: async () => [post], seat: async () => ({ ok: true }),
       repair: async (_b, p) => p, revise: async (_b, p) => p },

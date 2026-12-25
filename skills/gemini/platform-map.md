@@ -4,6 +4,8 @@ Verified: 2026-12-10. Pages: [S2][S3][S8][S9].
 
 ## How to pick a model
 
+- The video note is written by `gemini-3.8-flash`
+  (`tools/lib/motion-gemini.mjs`, 4or); change it there, not by hand.
 - A model that watches and hears a finished film: a Gemini 4 model.
   Hydrogen is the cheap default, Carbon the strongest, Neon between
   [S2][S3]. Choose by test on the client's own films, not by name
@@ -26,7 +28,7 @@ Verified: 2026-12-10. Pages: [S2][S3][S8][S9].
 - Google's guidance: Hydrogen for fast, cheap multimodal pipelines;
   Neon for deeper work with fewer tokens than Carbon; Carbon for
   long deep verification, and as the step up when Neon at high gets
-  stuck; for yes, no or score answers consider `gemini-decision-1`.
+  stuck. Gemini judges nothing here (4nb).
 - All three: 1,048,576-token window shared by input, thinking and
   output; default output cap 65,536 per foreground call; long decode to
   1,048,576 needs background or client continuation [S20][S21][S27].
@@ -43,12 +45,13 @@ Verified: 2026-12-10. Pages: [S2][S3][S8][S9].
 `gemini-3-flash-preview`. Flash-Lite is the cheap bulk reader [S3].
 `gemini-2.5-flash` and `gemini-2.5-pro` are deprecated and route to
 `3.5-flash-lite` and `3.8-flash` [S2]. Do not choose any of these for a
-new viewer without a measured reason [judgment].
+new viewer without a measured reason; the note's Flash model is the
+owner's choice (4or) [judgment].
 
 ## Generative media models
 
-- Other: `gemini-embedding-2` (text, image, video, audio, PDF in one
-  space), `gemini-decision-1` (yes/no and score answers with zero output
+- Listed, not used here: `gemini-embedding-2` (text, image, video, audio, PDF
+  in one space), `gemini-decision-1` (yes/no and score answers with zero output
   tokens, Decisions API), Deep Research agents [S2].
 
 ## Version names and aliases

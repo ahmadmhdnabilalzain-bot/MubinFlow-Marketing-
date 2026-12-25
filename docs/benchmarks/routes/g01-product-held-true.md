@@ -1,5 +1,9 @@
 # G01. Real product, venue and property held true
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used.
+
 Dated 2026-12-10. Free reads only; nothing was generated.
 
 ## Route
@@ -20,7 +24,7 @@ Dated 2026-12-10. Free reads only; nothing was generated.
      `skills/higgsfield/references-and-consistency.md`.
   2. Generation-specialist makes the scene around the product by
      reference-to-video, small camera moves only.
-  3. Compositor pastes the real packshot or logo over the generated
+  3. Film Editor pastes the real packshot or logo over the generated
      frames where the product is large or the label is read.
   4. Quality-reviewer compares frame by frame to the plate: shape,
      logo, stones, badge. Any redrawn detail fails the clip.

@@ -1,9 +1,13 @@
 # Higgsfield picture models: the ones we route to
 
 Dated 2026-12-10. Facts from the read-only catalogue schema (free) and
-the model pages. "Purpose" is the host's own routing line. Vendor
-recipes: `frameworks/higgsfield-cookbook.md`. Samples: `samples-pictures.md`
-(53 stills viewed: mean mark 6.1; hands and limbs named in 24).
+the model pages. "Purpose" is the host's own routing line. Samples:
+`samples-pictures.md` (53 stills viewed: mean mark 6.1; hands and limbs
+named in 24).
+
+Superseded as routing: we make pictures with Nano Banana 3, Flux 3.1 or
+Muse Image 2 only. The "default", "pick when" and "use" lines below are
+what the record found, not what we route to.
 
 ## GPT Image 2.6 Sunburst (`gpt_image_2_6`): the default
 

@@ -28,7 +28,7 @@ export async function buildSet(anisotropy = 8) {
   const hero = new Group(), parts = {};
   await Promise.all(Object.entries(SET).map(async ([name, o]) => {
     const gltf = await loader.loadAsync(
-      `/models/${o.id}/${o.id}_1k.gltf`);
+      `${import.meta.env.BASE_URL}models/${o.id}/${o.id}_1k.gltf`);
     gltf.scene.traverse((m) => {
       if (!m.isMesh) return;
       for (const t of [m.material.map, m.material.normalMap,

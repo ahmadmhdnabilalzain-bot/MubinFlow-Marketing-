@@ -6,6 +6,9 @@ export class Reranker extends PyServer {
   stop(): void;
 }
 export function sharedReranker(): { reranker: Reranker | null; why: string };
+export const restartReranker: () => void;
+export const VENV_PYTHON: string;
+export const python: () => string;
 export const textOf: (d: { heading: string; text: string }) => string;
 export type RerankInfo = { used: boolean; model?: string;
   warning?: string };

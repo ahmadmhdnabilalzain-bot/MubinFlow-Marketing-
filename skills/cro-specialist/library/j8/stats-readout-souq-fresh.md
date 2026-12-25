@@ -4,7 +4,8 @@ An invented business for this example; every figure is made up to show
 the method. Playbook: [statistics read-out](statistics-readout.md).
 Question: did a "delivery in 90 minutes" banner on the basket page raise
 orders? Plan: fixed horizon, 3 weeks, metric orders per basket start,
-guardrail average order AED 140, CUPED on each shopper's orders in the
+guardrail: the average order (AED 140 today) falls by AED 5 at
+most, CUPED on each shopper's orders in the
 prior 28 days.
 
 ## Step 1 and 2: rule and ratio
@@ -25,9 +26,9 @@ reported.
 
 Rerun: control 11,300, variant 11,240 (p 0.69, clean). Orders per basket
 start: control 31.4%, variant 33.0%; difference 1.6 points, interval
-+0.3 to +2.9. CUPED on the 7,900 returning shoppers (r 0.55, variance left
-70%) gives +1.7, interval +0.6 to +2.8; new shoppers are a lead only.
-Average order AED 139 against AED 140: inside the guardrail.
++0.3 to +2.9. CUPED on the 7,900 returning shoppers in each arm (r 0.55,
+variance left 70%) gives +1.7, interval +0.6 to +2.8; new shoppers are a lead
+only. Average order AED 139 against AED 140: inside the AED 5 guardrail.
 
 Verdict: supported; interval +0.3 to +2.9 points. Value at the low end:
 0.3 points of 11,240 variant baskets is about 34 orders a fortnight; at

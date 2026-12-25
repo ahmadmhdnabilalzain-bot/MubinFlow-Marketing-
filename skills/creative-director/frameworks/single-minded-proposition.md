@@ -88,7 +88,7 @@ turns them into something a maker can use:
 - Single-minded proposition (tension, insight, claim, idea, proof):
   fits brand and consideration briefs. Near alternative, a USP line:
   why not, a USP needs a real difference; many UAE categories have none
-  to claim.
+  to claim [judgment].
 - USP: fits a product with a verifiable difference (a warranty, a
   speed, a price guarantee). Not for a service sold on trust and care.
 - Positioning statement (for whom, category, benefit, reason): fits an

@@ -17,7 +17,7 @@ and on any red status; two pages. Process:
 - Sign-off: `managing-director`, YYYY-MM-DD
 
 ## Account summary
-Sector; services; start date (YYYY-MM-DD); term in months; fee (AED a month);
+Sector; services; start date (YYYY-MM-DD); term in months; fee (AED a period);
 media budget (AED a month); renewal date (YYYY-MM-DD); team as agent ids.
 One line of the client's own words.
 
@@ -36,7 +36,7 @@ Each person: role (economic buyer | day-to-day contact | approver | blocker),
 attitude (champion | neutral | sceptic), last contact (YYYY-MM-DD); gaps.
 
 ## Commercial position
-Invoiced (AED); paid (AED); overdue days; hours worked against hours on the
+Invoiced (AED); paid (AED); unpaid orders; hours worked against hours on the
 cost sheet (percent); extra hours a month (each a new order); pending
 `request-routing` ids, or "none".
 

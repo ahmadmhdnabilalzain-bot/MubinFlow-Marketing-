@@ -211,6 +211,6 @@ Deepened 2026-12-14.
   script; not a graded look that moves the hue.
 - A label: an image texture at 4K for macros; not a small texture,
   which shimmers.
-- Near alternative: a shader from a free library (Poly Haven,
-  ambientCG, CC0), when the surface is common (wood, concrete) and
+- Near alternative: a procedural shader we build (never a free library), when
+  the surface is common (wood, concrete) and
   not the brand's own.

@@ -15,9 +15,9 @@ licence lines, the file matrix framework, `packages/brand-kit`.
    exact wording of the signature. Done when it is stored with the
    mark's hash.
 2. Write the identity decision as data for the brand kit: the mark
-   shapes, the small form, wordmarks (Latin and Arabic, each in its
-   own face), clear space as x, minimum sizes, palette and pairs,
-   paper colour, one-colour colour. Done when the kit accepts it.
+   shapes, the small form, wordmarks (each script the brand name has,
+   4pu, each in its own face), clear space as x, minimum sizes, palette and
+   pairs, paper colour, one-colour colour. Done when the kit accepts it.
 3. Run the kit. Never export by hand. Done when it returns the file
    tree with `manifest.json` and hashes.
 4. Read the kit's check report: palette, AA contrast, legibility,

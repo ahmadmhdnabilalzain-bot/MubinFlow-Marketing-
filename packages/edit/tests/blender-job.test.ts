@@ -30,7 +30,7 @@ const input = (t: ReturnType<typeof film>): JobIn => ({ t, base: "/",
 describe("the Blender job", () => {
   it("turns speed, hold, reverse and reframe into plain numbers", () => {
     const t = film([{ id: "c1", source: "a", in: 1, out: 2, speed: 50 },
-      { id: "c2", source: "a", in: 1, out: 2, hold: 1,
+      { id: "c2", source: "a", in: 1, out: 2, hold: 1, effect: "freeze",
         join: { kind: "push", seconds: 0.5, props: {} } },
       { id: "c3", source: "a", in: 0, out: 2, reverse: true,
         reframe: { x: 0.7, y: 0.5, zoom: 2 } }]);

@@ -1,0 +1,21 @@
+# A dry walk of a client website order to its hand-over
+# node --import tsx tools/handover-scenario.mjs (2026-12-24)
+# No paid call. Stand-ins: intake, brief, payment, build. Real: flow
+# state, approval, delivery. Not walked: the makers and judges.
+1 a new order
+    step: intake; ahead: nothing
+2 intake and brief in (stand-in)
+    step: brief-confirm; ahead: payment, council-record, website-concept, concept-preview, website-concept-pictures, pick, website-visuals, website-design, website-motion-choice, website-motion, website-build, build-match, approve, hosting
+3 the payment recorded (stand-in for the Stripe event)
+    step: council-record; ahead: website-concept, concept-preview, website-concept-pictures, pick, website-visuals, website-design, website-motion-choice, website-motion, website-build, build-match, approve, hosting
+4 the site built (stand-in folder)
+    step: approve; ahead: hosting
+5 approved by the client (real approval code)
+    step: hosting; ahead: nothing
+6 delivery (real code): jobs sent: ["MF-DEMO-1"]
+    files in the zip: index.html
+    told to the team: 0
+7 after the hand-over
+    step: done; ahead: nothing
+    a second delivery run sends: []
+    delivered on the order: 2026-12-24T12:00:00Z

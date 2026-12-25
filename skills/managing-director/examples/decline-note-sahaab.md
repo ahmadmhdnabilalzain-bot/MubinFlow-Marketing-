@@ -14,30 +14,29 @@ process (free strategy). Doubts: authority.
 - Gate 6 risk: doubt; healthcare advertising needs regulator approval
   before it runs, and outcome claims are restricted; Dr Reem, the client,
   confirms every claim. Fine if built into the timeline.
-- Decision: reshape. Offer a paid four-week diagnostic and a phased
+- Decision: reshape. Offer a smaller first order and a phased
   target. No free strategy.
 
 ## Reply to Faisal (sent within two working days)
 
 Dear Faisal,
 
-Thank you for the brief and the time on the call. The target of 95
+Thank you for the brief. The target of 95
 consultations a month is clear and reachable. At your ceiling of AED
 260 a consultation it needs about AED 24,700 a month in media; AED
 8,000 would realistically buy about 30. We would rather tell you that
 now than promise 95.
 
-We do not prepare a client-specific strategy before an engagement, because that
-is the work our fee pays for. We suggest a four-week paid diagnostic at a fixed
-fee: tracking and booking audit, a plan by channel with the budget it needs, and
-the claims we can make under the regulator's rules, reviewed by Dr Reem. A
-package after it is a separate sheet at the owner's fixed price; the diagnostic
-fee stands.
+We do not prepare a client-specific strategy before an order, because
+that is the work our fee pays for. We suggest a smaller first order:
+paid ads management with tracking set up first, at the owner's price,
+paid in full before work starts, with claims confirmed by Dr Reem in
+writing.
 
-Could we meet Dr Reem for 30 minutes this week to confirm approvals?
+Could Dr Reem confirm in writing who approves claims?
 
 Kind regards,
 Managing Director
 
-Gloss: the reply says the goal needs a larger budget, offers a paid
-diagnostic priced at the owner's fixed price, and asks to meet the signer.
+Gloss: the reply says the goal needs a larger budget, offers a smaller
+order at the owner's price, and asks the signer to confirm in writing.

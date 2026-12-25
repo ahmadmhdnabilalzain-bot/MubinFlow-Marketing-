@@ -45,7 +45,8 @@ export async function rig(more: object = {}) {
   const settings = settingsWith(more);
   const meter = marketingMeter(ports, settings);
   const billing = marketingBilling(ports, host.capabilities.billing,
-    settings);
+    // test orders: they may use a held price
+    settings, { dryOrders: true });
   const sign = (who: object, c: string | null = client) =>
     (host.test.identity.signIn(who, c) as any).session as string;
   const cards = new Map<string, Promise<string>>();

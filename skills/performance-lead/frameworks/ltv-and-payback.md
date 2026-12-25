@@ -142,7 +142,7 @@ diary is full, more spend buys nothing.
   Refresh the values when the cohort table changes, and keep a holdout
   to check the rule.
 - **Cash view.** Payback in months is not cash: add refunds, delivery
-  failures and payment terms (a card settles in days, a invoice in 30 to
+  failures and payment terms (a card settles in days, an invoice in 30 to
   60) before telling the client when the money returns.
 
 ## Choosing

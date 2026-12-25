@@ -5,8 +5,8 @@ shots after the first are brought to the colour and light of the first
 by a measured match, and the joined film's loudness is measured and set
 to the range of a reel (about -14 LUFS). The seat is told what was done.
 
-Ask for a music bed only when the reel is better with one: add
-`score: { prompt }` to `film`, one short English phrase for the mood of an
-instrumental bed ("Calm oud, warm morning"). It is made once, laid under
-the film's own sound and set with it. Never name a song, an artist or a
-brand in it. Leave it out for a spoken film where the line must be clear.
+Do not add `score` to `film` for a client piece: no generated music goes
+into client work until a music plan that covers agency use is in place.
+For tests of our own only, `score: { prompt }` asks for an instrumental
+bed, one short English phrase for the mood, never naming a song, an
+artist or a brand.

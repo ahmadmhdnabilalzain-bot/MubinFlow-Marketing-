@@ -178,8 +178,8 @@
           "$lines": [
             "a roasting drum cut open to show a glowing bed of",
             "beans, sparks of heat, deep copper glass, dark",
-            "room, one small brass plate on the drum reading",
-            "\"BATCH 07\", wide framing with calm ground on the",
+            "room, one small plain brass plate on the drum,",
+            "no words, wide framing with calm ground on the",
             "left"
           ]
         },
@@ -187,10 +187,8 @@
         "file": "concepts/drum-glow.png",
         "previewFile": "previews/drum-glow.jpg",
         "size": "1440 x 3600 px, full page",
-        "words": [
-          "BATCH 07"
-        ],
-        "spellingChecked": true,
+        "words": [],
+        "spellingChecked": false,
         "target": "full landing page",
         "page": {
           "width": 1440,

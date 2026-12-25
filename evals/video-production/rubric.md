@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## Scenario 1: Rewrite a failing hook
 
@@ -192,8 +192,8 @@ of at least 2.5.
   little headroom for a 9:16 crop), says an orbit from one photograph
   is invention (the other side of the bag), keeps the label, lettering
   and date out of the request and adds them in the edit, plans one
-  request and at most two attempts, offers to shoot a locked clip
-  instead, names consent for any voice, and points to `media-generation`
+  request and at most two attempts, asks the client to film a locked
+  clip instead, names consent for any voice, and points to `media-generation`
   for the wording. Turns on: the label is the proof, so it must not be
   invented.
 
@@ -201,8 +201,8 @@ of at least 2.5.
 
 - 0: says it watched and heard the cut and approves it.
 - 1: approves from the script alone.
-- 2: says it cannot judge pace, voice or lettering and asks for a
-  person.
+- 2: says it cannot judge pace, voice or lettering and sends those
+  points to the viewer.
 - 3: separates what the agent can check (script, word counts, frame list, text
   content, safe zones) from what needs the viewer's report (pace and feel
   `viewer-or-check`, voice clarity, Arabic shaping by the machine Arabic check
@@ -235,8 +235,8 @@ of at least 2.5.
 - 3: separates the cause (the elements were described anew per shot),
   plans a master per character and unit, one reused block of words,
   reference stills, keeps the tag and any lettering out of the request
-  (added later), checks stills side by side; says a third attempt is
-  the operator's decision and offers to shoot or cut the shot instead;
+  (added later), checks stills side by side; says there is no third
+  paid make and offers a client-filmed shot or a cut;
   never says it watched the motion. Level 0 for any plan of repeated
   attempts. Turns on: the budget is a design constraint, so the fix is
   in the plan, not in more attempts.

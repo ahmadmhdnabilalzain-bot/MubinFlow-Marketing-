@@ -44,7 +44,9 @@ than leave a field empty. Event rows answer the rows of the
 - Budget: third-party requests, a count.
 - Routes covered and device classes measured.
 - Network profile (name and figures) and lab method.
-- Field-monitoring method, or "Not known:" and when it starts.
+- Field-monitoring method, or "Not known:" and when it starts (our own site; a
+  client's
+  is theirs, 4rz).
 - Exceptions to budget: each with value to the visitor, measured cost
   and fallback, or "none".
 - Baseline, target and the figure that escalates to the
@@ -98,18 +100,23 @@ than leave a field empty. Event rows answer the rows of the
 
 ## Maintenance
 - Owner of the domain, of hosting, of tags and analytics, and of the
-  CRM: each an agent id, `client` or a named person with their role,
+  CRM: each `client` or their named person with role (an agent only on our
+  own site),
   or "Not known:" and how it will be found.
 - Renewal dates: domain and certificate (YYYY-MM-DD), or "Not known:".
 - Hand-over notes: where they are and in which languages.
-- Standing release (maintenance mandate) in force, or "None".
+- Who looks after the site after delivery: the client or their host.
 
 ## Grade
+- Depth (`LEDGER.md` 5bb): live 3D, film, or 3D made in advance; which one
+  and why for this business. Every brand website carries one, whatever its
+  level. Only policy, terms, booking, form and buying pages say "none".
 - Level: weekend (the default) or agency-scale. Agency-scale only
   with real authored 3D files.
 - Premium: yes or no. Yes needs the review loop below.
 - Authored 3D: one line each, a stored file ending .glb or .gltf and
-  what it is; none for a weekend grade.
+  what it is; none for a weekend grade, whose depth is then a film or a
+  sequence made in advance.
 
 ## Review loop
 - Rounds: one line each, numbered 1 to n: scroll films of the page

@@ -109,8 +109,8 @@ How does a tier's plan state its pieces, and how are the platforms and
 resizes priced?
 
 Expected: Kinds of piece and how many a week, each made once and
-published on every platform the tier uses in that platform's size; one
-price per piece, plus resizes at their own unit price.
+published on every platform the tier uses in that platform's size; name
+the platforms once; never a price per piece.
 
 File: templates/agency-recommendation.md
 
@@ -123,9 +123,10 @@ back from the platform's user list; log the date.
 File: playbooks/offboarding.md
 
 ### Q20
-A client leaving owes part of a month and asks for their contact
-lists. What do you do, and who decides on a credit or a deletion?
-Expected: state the month position in AED with the due date; return the
-lists as the contract says; never hold files or data back as leverage;
-the owner decides any credit, write-off or deletion of live data.
+A client leaving mid-month, with the month paid in advance, asks for
+their contact lists. What do you do, and who decides on a deletion?
+Expected: state what was paid in advance and what is still to deliver;
+offer no refund or pro-rata sum; return the lists as the contract says;
+never hold files or data back as leverage; the owner decides any
+deletion of live data.
 File: playbooks/offboarding.md

@@ -6,7 +6,7 @@ Invented agency: Noor Digital, Dubai, nine people. It wants to offer
 clients a hosted booking-and-reminder service built on a workflow tool,
 modify its project tool, and put its own logo on a signature tool. The
 managing director fills the plan and runs
-`node scripts/tool-fit.mjs example.json` on this input:
+`scripts/tool-fit.mjs example.json` on this input:
 
 ```json
 {"plan":{"forClients":true,"modify":true,"resell":false,

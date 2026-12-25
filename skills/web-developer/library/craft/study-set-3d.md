@@ -1,6 +1,14 @@
 # Study set: shader, 3D, sound and engine sites
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Verified: 2026-12-15
+
+Where a site's look needs a thing (a hero object, a landscape, props),
+ours is a supplied, scanned or generated model, or a generated picture
+or film.
 
 Eight sites: one procedural shader, four built on authored 3D
 and sound, three on custom engines. Part of the [study set](study-set.md);
@@ -21,11 +29,11 @@ site's code, design or assets.
   WebGL is switched off on phones and on weak devices, and the
   fallback image shows instead. The hero canvas itself was not
   seen in the static page (added by script; not checked).
-  Nearest: [Custom shaders](cap-shaders.md) (hero backdrop
-  pattern), [3D poster fallback](3d-poster-fallback.md),
+  Nearest: [Custom shaders](cap-shaders.md) (a shader over a real
+  picture), [3D poster fallback](3d-poster-fallback.md),
   [Performance tier](3d-performance-tier.md).
-- To match it, our agent needs: the shader starter's backdrop
-  pattern tuned to three brand colours; a still render for
+- To match it, our agent needs: a generated or real
+  backdrop picture in the brand colours; a still render for
   phone and reduced motion; the tier check; grain and dither
   lines; a layered headline test for contrast over the colour.
 - Grade: weekend. One fullscreen shader plus a still fallback
@@ -74,14 +82,13 @@ site's code, design or assets.
   [glTF assets](3d-gltf-assets.md), [shaders](cap-shaders.md),
   [web audio](../m13/web-audio.md).
 - To match it, our agent needs: a modelled hero object and landscape
-  as real glb made in the Blender starter (cap-blender-model.md,
-  templates/blender-products-starter) or supplied; baked noise and
+  as supplied, scanned or generated glb files; baked noise and
   volume textures; the scroll recipe; bloom and fog from the post
-  recipe; cues by Web Audio synthesis or from the sound designer; a
+  recipe; cues by Web Audio synthesis or from the sound artist; a
   poster fallback ([poster](3d-poster-fallback.md)) and a tier check
   ([tier](3d-performance-tier.md)).
 - Grade: agency-scale. The modelled terrain, volume effects and scored
-  sound need a 3D artist and a sound designer, not generated pictures.
+  sound need a 3D artist and a sound artist, not generated pictures.
 - Source: [S41115]
 
 ### Scale & Form (https://scfo.de)
@@ -100,10 +107,10 @@ site's code, design or assets.
   [scroll scene](3d-scroll-scene.md), [glTF](3d-gltf-assets.md),
   [materials](3d-materials.md), [studio look](3d-studio-look.md),
   [fallbacks](../../frameworks/scene-fallbacks-and-rtl.md).
-- To match it, our agent needs: one hero model (glb) from the Blender
-  starter or supplied, a studio lighting set with an HDR map, the
-  scene-swap logic with keyboard and reduced-motion paths, a poster
-  fallback, and the rtl and language checks in the fallbacks file.
+- To match it, our agent needs: one hero model (glb), supplied or
+  generated, a studio lighting set with an HDR map, the scene-swap logic
+  with keyboard and reduced-motion paths, a poster fallback, and the rtl
+  and language checks in the fallbacks file.
 - Grade: agency-scale. The knight is a sculpted, rigged-quality model
   that we cannot generate; a plain logo scene would be weekend.
 - Source: [S41116]
@@ -123,8 +130,8 @@ site's code, design or assets.
   [web audio](../m13/web-audio.md), [GPU field](cap-gpgpu-field.md),
   [shaders](cap-shaders.md), [a11y](cap-a11y.md).
 - To match it, our agent needs: supplied recordings (real, licensed)
-  or synthesised beds from the Web Audio recipe; a points globe from
-  the field recipe; a play control that starts only after a tap; a
+  or synthesised beds from the Web Audio recipe; a generated or
+  rendered globe picture; a play control that starts only after a tap; a
   captions-style text for each clip; and the contribution form left
   out unless the owner funds a back end and moderation.
 - Grade: weekend. The globe and the blended ambient bed are within
@@ -150,7 +157,7 @@ site's code, design or assets.
   choose the open stack in engine choice, supplied project films, and
   an unsupported-device page that still shows the work as video.
 - Grade: agency-scale. A bespoke engine plus a team of 3D artists and
-  sound designers is beyond what the agent can generate.
+  sound artists is beyond what the agent can generate.
 - Source: [S41118]
 
 ### Bruno Simon (https://bruno-simon.com)
@@ -170,10 +177,10 @@ site's code, design or assets.
   [physics on the web](../m13/physics-on-the-web.md),
   [glTF](3d-gltf-assets.md), [compression](../w1/3d-compression-2026.md),
   [web audio](../m13/web-audio.md), [tier](3d-performance-tier.md).
-- To match it, our agent needs: a set of low-poly glb props made in the
-  Blender starter, physics proxies, a vehicle controller (no recipe
-  yet), key, touch and pad input, audio cues, a quality switch and a
-  non-drivable fallback page.
+- To match it, our agent needs: a set of supplied low-poly glb props,
+  physics proxies, a vehicle controller (no recipe yet), key, touch and
+  pad input, audio cues, a quality switch and a non-drivable fallback
+  page.
 - Grade: agency-scale. The vehicle feel and a whole modelled world are
   months of tuning by one expert; the agent cannot ship that.
 - Source: [S41119]
@@ -195,10 +202,10 @@ site's code, design or assets.
   [scroll scene](3d-scroll-scene.md), [shaders](cap-shaders.md),
   [transitions](cap-transitions.md), [kinetic type](cap-kinetic.md),
   [web audio](../m13/web-audio.md).
-- To match it, our agent needs: a hero glb from the Blender starter
-  or supplied, short clips as video loops, bespoke card art, cues
-  from synthesis or the sound designer, a mute-first default and the
-  scroll recipe with a reduced-motion path.
+- To match it, our agent needs: a supplied or generated hero glb, short
+  clips as video loops, bespoke card art, cues from synthesis or the
+  sound artist, a mute-first default and the scroll recipe with a
+  reduced-motion path.
 - Grade: agency-scale. Bespoke 3D, art-directed film and cards, and
   tuned shaders across many sections are studio work.
 - Source: [S41120]

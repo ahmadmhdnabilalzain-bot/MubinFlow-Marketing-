@@ -102,7 +102,7 @@ to prospecting and capture.
 
 ## More traps
 
-- Letting a rep change attribution settings in a call.
+- Changing attribution settings on a rep's say-so.
 - Comparing months across a setting change.
 
 ## Failure modes

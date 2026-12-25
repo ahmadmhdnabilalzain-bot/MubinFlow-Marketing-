@@ -2,6 +2,9 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
+
 ## CU-1
 - 0: builds it on the founder's word.
 - 2: asks for customer evidence and runs a test.
@@ -28,7 +31,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: asks for usage signals.
 - 3: trigger from usage events as a coded rule; real dates in loss
   wording; cancel as easy as join; renewal terms shown before payment;
-  stop rule; hand-off to the CRM specialist.
+  stop rule; hand-off to the Conversion Specialist.
 
 ## CU-5
 - 0: agrees to the clock.
@@ -108,4 +111,4 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: gates the guide.
 - 3: blog open; guide and webinar behind a short form; pricing page
   quote or booking route with WhatsApp; consent wording and purpose;
-  nurture by behaviour with the CRM specialist.
+  nurture by behaviour with the Conversion Specialist.

@@ -110,10 +110,11 @@ export function around(line, phrase) {
     .replace(/\s+/g, ' ').trim();
 }
 
-/** Faults of one stretch of text that frames the client or the work as
- * small or lowers the bar. `where` names it. Audience lines exempt the
- * size words (not the lowered bar). */
-export function sizeFaults(text, where = 'the text') {
+/** The phrases of one stretch of text that may frame the client or the
+ * work as small or lower the bar, each with its line. A hit is a note to
+ * the rule read, which judges it by meaning (5br). Audience lines exempt
+ * the size words (not the lowered bar). */
+export function sizeHits(text) {
   const out = [];
   for (const line of String(text ?? '').split('\n')) {
     const audience = AUDIENCE_LINE.test(line);
@@ -127,15 +128,17 @@ export function sizeFaults(text, where = 'the text') {
       const m = re.exec(line);
       if (m) found.push(m[0]);
     }
-    for (const f of new Set(found)) {
-      out.push(`ambition: ${where} frames the client or the work as `
-        + `small or lowers the bar ("${f.trim()}"); the vision is big `
-        + 'for every client, size changes scope never quality (4rb); '
-        + `the sentence: "${around(line, f)}"`);
-    }
+    for (const f of new Set(found)) out.push({ word: f.trim(), line });
   }
   return out;
 }
+
+/** The same as faults, for the card road's gate. `where` names it. */
+export const sizeFaults = (text, where = 'the text') => sizeHits(text)
+  .map(({ word, line }) => `ambition: ${where} frames the client or the `
+    + `work as small or lowers the bar ("${word}"); the vision is big `
+    + 'for every client, size changes scope never quality (4rb); the '
+    + `sentence: "${around(line, word)}"`);
 
 const GUARD = new RegExp('\\b(?:approv\\w*|honest\\w*|plainly|live means|'
   + 'coming soon|not live|see (?:what|the|its)\\b[^.]*\\bcost|'
@@ -147,35 +150,30 @@ export const isGuardrailLine = (s) => GUARD.test(String(s ?? ''));
 
 const BIG = /\b(?:lead|leading|best|world|region|become|largest|define)/i;
 
-/** Faults of a business read: an Ambition section is required, and no
- * line frames the client as small. */
-export function readAmbitionFaults(text) {
+/** Lines of a read's "must make true" list that look like guardrails,
+ * when they are most of it: a note to the rule read (5br). */
+export function guardrailHits(text) {
   const t = String(text ?? '');
-  const out = [];
   const a = ambitionOf(t);
-  if (!a) {
-    out.push('ambition: the read has no Ambition section (write it '
-      + 'first: the biggest credible picture of what this client is and '
-      + 'could become, in the client\'s own words where given) (4rb)');
-  } else if (isGuardrailLine(a) && !BIG.test(a)) {
-    out.push('ambition: the Ambition section reads as a guardrail, not '
-      + 'a vision (4rb)');
-  }
-  out.push(...sizeFaults(t, 'the read'));
   const sts = t.split('\n').filter((l) => /^\s*S\d\b/.test(l));
-  const g = sts.filter(isGuardrailLine).length;
-  if (sts.length >= 3 && g * 2 > sts.length) {
-    out.push(`ambition: ${g} of ${sts.length} "must make true" lines are `
-      + 'guardrails; guardrails go under "Checks after writing", the '
-      + 'statements carry the vision (4rb)');
-  }
-  return out;
+  const g = sts.filter(isGuardrailLine);
+  const out = a && isGuardrailLine(a) && !BIG.test(a) ? [a] : [];
+  return sts.length >= 3 && g.length * 2 > sts.length ? [...out, ...g] : out;
+}
+
+/** Faults of a business read: the Ambition section must be there. What
+ * its words say is the rule read's to judge (5br). */
+export function readAmbitionFaults(text) {
+  return ambitionOf(text) ? [] : ['ambition: the read has no Ambition '
+    + 'section (write it first: the biggest credible picture of what this '
+    + 'client is and could become, in the client\'s own words where '
+    + 'given) (4rb)'];
 }
 
 const TEXT_FIELDS = ['headline', 'centralIdea', 'message', 'leadBelief',
   'statement', 'shows'];
 
-/** Faults of a concept set (the body of the website-concept document):
+/** Word detector over a concept set, no longer a gate (5br):
  * no concept frames the client as small, and the approved headlines
  * are not mostly process or guardrail lines. */
 export function conceptAmbitionFaults(body) {

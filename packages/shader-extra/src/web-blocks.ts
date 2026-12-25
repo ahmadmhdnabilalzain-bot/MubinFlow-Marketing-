@@ -17,14 +17,16 @@ const obj = (properties: Record<string, JsonSchema>): JsonSchema =>
   ({ type: "object", properties, additionalProperties: false });
 const HEX = "^#[0-9a-fA-F]{6}$";
 import { EXTRA_SHADERS } from "./shaders";
+import { DRAWN_SHADERS } from "../../../tools/lib/own-pieces.mjs";
 
-const ids = EXTRA_SHADERS.map((s) => s.id);
+const ids = EXTRA_SHADERS.map((s) => s.id)
+  .filter((id) => !DRAWN_SHADERS.includes(id));
 
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "shader-extra", package: "@payroll/marketing-shader-extra",
     family: "shaders", kind: "mount", mount: "extraMountShader",
-    what: "Full-frame WebGL2 shaders: metaballs, colour panels, dot " +
-      "orbits, a pulsing border and faceted smoke.",
+    what: "Full-frame WebGL2 shaders: colour panels, dot orbits and a " +
+      "pulsing border.",
     props: obj({
       shader: pick(ids[0] ?? "", ids, "Which extra shader"),
       speed: num(1, 0, 4, "Animation speed"),

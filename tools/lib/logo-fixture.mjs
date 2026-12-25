@@ -11,6 +11,7 @@ export const cafeBrief = {
 };
 
 export const cafeSheet = () => ({
+  languages: ['en', 'ar'],
   sector: 'hospitality',
   legalName: { en: 'Zaytoon Cafe LLC', ar: 'مقهى زيتون ذ.م.م' },
   tradeName: { en: 'Zaytoon Cafe', ar: 'مقهى زيتون' },

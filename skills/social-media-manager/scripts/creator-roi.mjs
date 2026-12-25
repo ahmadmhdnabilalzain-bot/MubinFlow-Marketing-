@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Creator-deal arithmetic a senior would check before a report.
+// Advice only: we sell no creator work until talent signs up (4so).
 // Run: node creator-roi.mjs roi --fee 5500 --usage 1000 --ad 3000
 //        --views 52000 --engaged 14000 --results 9
 //      node creator-roi.mjs split --total 60000 --organic 35

@@ -80,6 +80,8 @@ async function deliver(k: Parameters<Parameters<typeof moveOn>[0]>[0]) {
     at: new Date().toISOString(),
     by: { kind: "client", id: "u-owner-9" } } as never);
   const d = await deliverSiteZip(k, { client: CLIENT, job: world.job,
+    // no graphics card where tests run: the page check has its own tests
+    pageRate: async () => [],
     version: 10, name: "Kestrel Bakery", files: [{ path: "index.html",
       bytes: PAGE }, { path: "share.png",
       bytes: Buffer.from([0x89, 0x50, 0x4e, 0x47]) }], qa: async () => [],

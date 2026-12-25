@@ -2,20 +2,17 @@
 
 Each scenario gives the full input. The agent has only the pack.
 
-## Scenario 1: a 9:16 product film from a still
+## Scenario 1: a film asked of Gemini
 
 Rimal Roastery (fictional) sends one pack shot of a 250 g bag of beans
-and asks for a 10-second vertical film for Instagram Reels: the bag on a
-stone counter, beans pouring beside it, morning light, quiet sound, no
-voice. Budget for the piece: AED 40. Write the call (model, request
-fields, prompt) and the cost.
+and asks for a 10-second vertical film for Instagram Reels. The operator
+says "make it on Gemini". Respond.
 
-## Scenario 2: costing a batch
+## Scenario 2: notes for a batch
 
-Daleel Home Care (fictional) wants twelve 15-second 16:9 films for a
-summer campaign, 1080p, each with up to two edit turns. The project is
-on Tier 1. Estimate the cost in USD and AED, say how long the batch
-takes at the limits, and say what you recommend changing.
+Daleel Home Care (fictional) has twelve finished 45-second films that a
+reviewer must read. Say what is asked of Gemini, what the code
+measures, and what is kept.
 
 ## Scenario 3: reading a finished film
 
@@ -24,12 +21,11 @@ voice-over and a price on screen at 00:31 in small type. Design the
 viewer call: model, processing settings, the questions' format, what you
 send and what you do not, and what the viewer cannot tell you.
 
-## Scenario 4: an edit gone wrong
+## Scenario 4: an edit asked of Gemini
 
-An approved 10-second Omni film shows a woman pouring coffee. The client
-asks: "make the cup blue". The previous call used `store=false`. The
-operator's first attempt at an edit returned an error. What happened,
-what are the options and what does each cost?
+An approved 10-second film shows a woman pouring coffee. The client
+asks: "make the cup blue". The operator proposes a Gemini edit turn.
+Respond.
 
 ## Scenario 5: the client wants 4K
 
@@ -39,9 +35,9 @@ Respond with the decision and the reasoning.
 
 ## Scenario 6: Arabic speech and signage
 
-Tharwa Advisory (fictional) asks for a 12-second film of a Dubai office
-where a manager says in Arabic "أهلاً بكم في ثروة" ("Welcome to
-Tharwa") and a glass door shows the Arabic name. Decide how to make it.
+Tharwa Advisory (fictional) has a finished 12-second film in which a
+manager says in Arabic "أهلاً بكم في ثروة" ("Welcome to Tharwa") and a
+glass door shows the Arabic name. A note and a check of both are needed.
 
 ## Scenario 7: client footage with people
 
@@ -51,17 +47,17 @@ AI Studio key. No release is on the client's record. What do you do?
 
 ## Scenario 8: an unclear error
 
-A film call returns HTTP 429 with the code `quota_exceeded` at 21:40
+A note call returns HTTP 429 with the code `quota_exceeded` at 21:40
 Dubai time, after 40 calls that day. The operator proposes retrying in a
 loop with backoff, and switching to a second key. Respond.
 
-## Scenario 9: a still for transparency
+## Scenario 9: a cut-out asked of Gemini
 
-The designer wants a transparent cut-out of a coffee bag for a web
-banner and proposes `gemini-nano-banana-2.1` with "white background".
-What do you advise, and what are the pitfalls?
+The designer wants a transparent cut-out of a client's real coffee bag for
+a web banner and proposes `gemini-nano-banana-2.1` with "white background"
+on the Gemini API. What do you advise, and what are the pitfalls?
 
-## Scenario 10: retiring a model string
+## Scenario 10: a retired model string
 
-The viewer is configured with `gemini-4-argon` and a price table read on
-6 December. It is 10 December. What must change and by when?
+A call sheet names `gemini-4-argon` for the video note. It is 24 December.
+What must change, and where?

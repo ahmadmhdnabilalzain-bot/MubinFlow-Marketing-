@@ -67,8 +67,8 @@ finished text under reduced motion and no layout shift (see
    - SVG or Lottie for small illustrated loops (icons, a success
      tick). dotLottie packs animations, themes and state machines
      into one compressed file. [S204]
-   - Rive for interactive, state-driven graphics (a product
-     configurator, a character); it ships a runtime whose size you add
+   - Rive for interactive, state-driven graphics (a product configurator dial);
+     it ships a runtime whose size you add
      to the page; read the runtime-size page for the platform. [S205]
    - Video only for real footage.
 3. **Animate only cheap properties.** `transform` and `opacity` run on
@@ -195,15 +195,15 @@ cta-press | .btn | transform: scale | 1 -> 0.97 | 120ms | ease-out |
 ## Tools and how this agent gets the result
 
 - After Effects with a Lottie exporter, LottieFiles, Rive editor,
-  Figma prototypes, Webflow interactions, Framer motion: a motion
-  designer or the client works them. The agent has none of them.
+  Figma prototypes, Webflow interactions, Framer motion: the client or
+  their designer works them. The agent has none of them.
 - The agency's `motion-design` pack covers motion graphics for film,
   not site interaction; do not confuse the two.
 - The agent writes the spec above, sets the file-size cap (for
   example, each Lottie at most 50 KB [judgment]), and checks the result
   on the live page with `site_speed` and `site_look`.
-- Not available: viewing an animation play. Read frames of the
-  page with `packages/viewer-frames` and judge frame by frame.
+- Not available: viewing an animation play. Code measures the
+  timing and frozen parts; no Claude agent reads frames of a video (4ox).
 
 ## Choosing
 
@@ -219,8 +219,8 @@ Pick by the brief's job, never by what looks current.
   layout moves, gesture and spring feel. Does not fit a page where
   one hover is the only motion; the library is more than it needs.
 - **Lottie or dotLottie**: a small illustrated loop supplied by a
-  motion designer. Does not fit anything that reacts to input: use
-  Rive. [S204][S205]
+  client or their designer. Does not fit anything that reacts to
+  input: use Rive. [S204][S205]
 - **Rive**: interactive state graphics. Does not fit a one-off
   icon; its runtime is extra weight. [S205]
 - **Video**: real footage only; a drawn effect as video is heavy and
@@ -244,7 +244,8 @@ Pick by the brief's job, never by what looks current.
 ## Worked example: Rimal Roastery
 
 The Shopify store wants a steaming-cup loop in the hero. Job: none
-beyond decoration, so it moves to the empty-cart state (feedback) as a
-30 KB dotLottie that loads on first cart open. Add-to-cart gets a
+beyond decoration, so it leaves the
+hero. The empty cart gets a short loop from the film model, never vector
+steam (5bc), loaded on first cart open. Add-to-cart gets a
 120 ms button press and a polite "Added: Ethiopia 250 g" announcement.
 Under reduced motion, both fall back to a fade.

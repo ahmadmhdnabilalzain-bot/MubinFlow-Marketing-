@@ -60,8 +60,9 @@ version. [judgment]
 
 - Dubai: the Dubai Film and TV Commission is the sole authority for
   shooting permits [S7]. Abu Dhabi: the Abu Dhabi Film Commission
-  issues permits to companies with a valid media-zone trade licence
-  [S7]. The compliance pack holds the other emirates and the drone
+  handles shooting permits; confirm its applicant licence condition
+  with it before quoting [S7]. The compliance pack holds the other emirates
+  and the drone
   rules (`ip-and-likeness-more.md`, `outdoor-and-site-permits.md`).
 - Production steps, lead times and the permit table: `video-production`
   pack, `permits-and-consent.md`. Start a public-place or drone
@@ -82,7 +83,7 @@ version. [judgment]
   prompt says "low sun, long shadows" only for a time the sun can
   make them.
 - Skin ranges widely across the UAE. Light each face for its own
-  skin and check the grade on the range (`colourist` pack, skin
+  skin and check the grade on the range (`colour-grading` pack, skin
   frameworks); do not set one exposure for all.
 - White dress (kandura, abaya, ghutra) clips in a bright frame. Expose
   for the white, not the face, and add fill [judgment]. Dress and

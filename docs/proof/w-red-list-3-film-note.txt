@@ -1,0 +1,72 @@
+Live run, 2026-12-24: a website film to its judge as a note (4ox).
+Call: reviewOf, website-motion, real doors, a 3 s ffmpeg test pattern.
+Note: gemini-3.8-flash wrote it; judge: claude-opus-5-6, sent the note
+and figures, no frames. Logged cost about USD 2.12.
+
+VERDICT: changes-asked
+Version: 78fa3d437059bea4e71a107be8b93d3eabd39ad2fd64f044dc1b1ab7140d63bb
+
+I judged hero.mp4 from the written watch and the code-measured figures, not by
+viewing it myself.
+
+**Main reason:** this is a video test pattern, not a website hero. It shows six
+ saturated colour bars, a grey bar that turns into a cross, a sweeping spectrum
+ line, drifting pixel dots and a burned-in frame counter. Nothing in it shows a
+ client, a product, a place or an offer.
+
+**Signed concept:** it came through as null, so there is nothing to check the
+ motion against. That alone prevents approval, because the build is bound to the
+ approved concept.
+
+**Against the creative bar:**
+- Hook: fails. A stranger could not name the business, the sector or the offer
+  after three seconds.
+- Arc: fails. Shapes move, but nothing is set up, shown or resolved.
+- Brand: fails. There is no mark, palette, type or subject, so any company could
+  run it.
+- Copy and proof: nothing to score. There are no words or claims in the clip.
+- Restraint: fails. The bar, beam, dots and spectrum line all move at once, with
+  no clear lead.
+
+**What holds:** the file has no dropped or repeated frames. 1280x720 is an
+ allowed size, and a silent file suits a muted hero loop. None of this rescues
+ the content.
+
+**Changes:**
+- Attach the signed website concept to this order and send it with the motion
+  files. No motion can be approved while it is null.
+- Replace hero.mp4 entirely. Do not regrade or trim it. Build the new hero from
+  the signed concept's idea, showing the client's real business, product or
+  place in the first frame (G4).
+- Remove the frame counter at top left ("00:00:00.042 1" to "00:00:02.917 70").
+  No technical text may appear in a delivered file.
+- Remove the colour bars, grey cross, pixel dots and spectrum line. They are
+  flat geometric art with no light, material or depth, and the banned patterns
+  rule them out.
+- Pick one form of depth for the hero and record it: live 3D, film, or 3D made
+  in advance from real models with real materials and light.
+- Give each moment one lead move, with support smaller and a few frames behind.
+  Here at least three elements compete from 0.0 to 1.5 s (G4).
+- Replace the constant linear moves with eased ones that prepare, act and
+  settle. The bar's rotation, the beam sweep and the dot trails all run at
+  linear speed (G4).
+- Match the frame rate to the kind of piece. This is motion graphics at 24 fps,
+  and graphics need 30 to 60 true frames a second. Keep 24 only if the new hero
+  is a cinematic film.
+- Make the ending work on a page: either a seamless loop that passes the loop
+  check, or a clean final frame that holds as a still. This clip ends mid-drift
+  and does not loop (G5).
+- Keep a calm, dark enough area for the headline and action, with text contrast
+  of at least 4.5:1. Full-strength red, green, yellow, magenta and cyan bars
+  leave no such area (G5).
+- Supply a poster still and a reduced-motion version with the new file. Neither
+  was sent.
+- Send a side-by-side of the new hero with the reference sites for the client's
+  sector, at the first frame, the main moment and the last frame.
+
+---
+
+Model: claude-opus-5-6
+Tokens: 207324 in, 1819 out, 0 thinking
+Cost: USD 1.6950
+Version: 78fa3d437059bea4e71a107be8b93d3eabd39ad2fd64f044dc1b1ab7140d63bb

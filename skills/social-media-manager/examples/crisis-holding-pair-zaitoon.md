@@ -31,8 +31,8 @@ time.
 
 ## The holding pair
 
-Arabic (the Arabic is checked by the gulf-reader's attested-usage step
-before release):
+Arabic (before release it passes the Arabic gate (4me) and the
+gulf-reader's attested-usage step):
 
 نأخذ ما نُشر على محمل الجد، ونأسف لما وصفته صاحبة المقطع. تواصلنا
 معها لنفهم ما حدث، ونراجع الأمر داخل المطبخ. سنوافيكم بتحديث قبل

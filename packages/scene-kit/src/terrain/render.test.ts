@@ -18,12 +18,12 @@ describe.skipIf(!have)("blender flyover (needs bpy)", () => {
     const tex = path.join(dir, "ground.png");
     const b = await buildPlace({ bbox: BOX, cols: 33, rows: 33, width: 192,
       height: 108, flight: { kind: "orbit", altitude: 600, seconds: 2,
-        fps: 2, clearance: 50, lookAhead: 0.1 } },
+        fps: 30, clearance: 50, lookAhead: 0.1 } },
     { fetch: fakeFetch(), osm: standInTown(BOX, 2, 4), textureOut: tex });
     writeFileSync(tex, b.texturePng);
     const files = await renderFlyover(b.scene, { outDir: dir, samples: 4,
-      engine: "cycles" });
-    expect(files).toHaveLength(4);
+      engine: "cycles", to: 2 }); // two frames: a still check
+    expect(files).toHaveLength(2);
     const png = decodePng(readFileSync(files[0]!));
     expect([png.width, png.height]).toEqual([192, 108]);
     const lum = new Set<number>();

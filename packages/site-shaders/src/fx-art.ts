@@ -1,8 +1,6 @@
-// The card faces: small lit scenes drawn in the shader in the brand
-// colours, so a gallery needs no image files: dunes, a dusk skyline,
-// glossy orbs, an inlaid rosette, silk ribbons and a UI panel. Each
-// has a light, a shadow and a grain, so the cards read as finished
-// pictures. (A client site swaps in its own photographs.)
+// The card faces. A card shows the order's own picture; with none yet
+// (or one that failed to load) it is a flat brand colour, never a drawn
+// scene. The small scenes of `art` are only for the demo plate.
 export const ART = `float rb(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;
 return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
 vec3 dunes(vec2 q,float id){
@@ -114,12 +112,14 @@ col*=.9+.2*uv.y;
 col*=1.-.35*smoothstep(.3,.75,length(uv-.5));
 col+=(h(uv*97.+id)-.5)*.03;
 return col;}
+vec3 flat_(float id){
+return mix(u_c[0],pal(1.+mod(floor(id),max(u_n-1.,1.))),.6);}
 vec3 face(vec2 uv,float id){
 if(u_hasTex>.5){float k=mod(floor(id),12.);
 vec2 c=vec2(mod(k,4.),floor(k/4.));
 vec2 w=clamp(uv,.006,.994);
 return texture2D(u_tex,vec2((c.x+w.x)/4.,(c.y+1.-w.y)/3.)).rgb;}
-return art(uv,id);}`;
+return flat_(id);}`;
 
 /** One card face alone (u_scroll is its id): used to render the plates
  * of the demo atlas. */

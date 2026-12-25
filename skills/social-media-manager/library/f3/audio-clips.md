@@ -47,7 +47,8 @@ because a clip strips the caveat that sat around the sentence.
 - **Length per slot** follows the [pacing models](pacing-models.md):
   model C for a story, model A for a quote.
 - **Platform cut**: the same clip goes to Reels, Shorts and TikTok
-  with a different first line each; see
+  with the same first line (one piece for every
+  platform); see
   [repurposing](../../frameworks/repurposing.md).
 
 ## Tools (free first)
@@ -55,8 +56,8 @@ because a clip strips the caveat that sat around the sentence.
 - A free desktop editor for the cut and reframe (the pack's
   [video tools map](../../../video-editing/tool-map.md)); a vendor clip
   tool saves time but picks lines by a score, not by judgement.
-- Paid clip generators are named: goes to the managing-director agent.
-  Nothing is bought.
+- A paid clip generator is a new paid tool: it needs the owner. Nothing
+  is bought.
 Not run here: no recording or editor in this environment.
 
 ## Choosing
@@ -76,8 +77,8 @@ State in the brief why the choice fits and why the nearest does not.
 
 ## Quality gate
 
-Speaker approval in writing; captions proofed; first line differs per
-platform; audio checked on a phone; caveat not lost in the cut.
+Speaker approval in writing; captions proofed; the same first line on
+every platform; audio checked on a phone; caveat not lost in the cut.
 
 ## Platform facts that bear on clips (read 2026-12-14)
 

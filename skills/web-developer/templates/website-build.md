@@ -29,6 +29,8 @@ answer the rows of the `measurement-plan`.
 - Round: the number, 1 to n.
 - Staging URL: address.
 - Build reference: commit or version name, and its date (YYYY-MM-DD).
+- Depth (`LEDGER.md` 5bb): live 3D, film, or 3D made in advance; which one,
+  why for this business, and the pages that carry it. Never none.
 - Pages built: one line each with the path, `lang`, `dir` and
   whether it is new, changed or unchanged this round.
 - Changed since the last round: what and why, or "Not applicable:" in

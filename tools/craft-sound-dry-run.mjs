@@ -27,11 +27,11 @@ export const BRIEFS = [
         seconds: 4 },
       { scene: 'Reveal of the menu board with the launch price',
         seconds: 4 }],
-    score: { prompt: 'Soft lo-fi, warm keys and light brushes, 100 BPM, '
+    score: { prompt: 'Soft lo-fi, warm keys and light brushes, 96 BPM, '
       + 'instrumental only' } } },
   { name: 'Apartment tour in Dubai Marina: one Arabic line, voice-led',
     film: { sector: 'property', speaker: { look: 'A man in his forties in '
-      + 'a plain white kandura at a marina window', voice: { id: 'v-ar-1',
+      + 'a plain white shirt at a marina window', voice: {
       language: 'ar' } }, shots: [
       { scene: 'The agent stands at the window of a marina apartment',
         seconds: 4, line: 'مرحبا بكم في شقتكم الجديدة في مارينا' },
@@ -69,7 +69,7 @@ function retrieval() {
   const mine = new Set([...CRAFT_FILES, REVIEW_BAR]);
   console.log('\n== Retrieval: ten paraphrased questions, top 3 passages');
   for (const [kind, service, query] of QUESTIONS) {
-    const got = retrieve({ services: [service], role: 'sound-designer',
+    const got = retrieve({ services: [service], role: 'film-editor',
       kind, query, limit: 3 });
     const top = [...new Set(got.map((p) => p.path))].slice(0, 3);
     const hit = top.findIndex((p) => mine.has(p)) + 1;

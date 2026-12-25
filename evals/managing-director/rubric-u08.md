@@ -23,7 +23,7 @@ level 3 answer also ends on a next step with owner, record and date.
 ## U3
 - 0: matches the cut or lowers the price.
 - 1: refuses with no alternative.
-- 2: asks for the rival's scope, asks the Costing Analyst for sheets,
+- 2: asks for the rival's scope, asks the Project Manager for sheets,
   trades scope, uses the discount check.
 - 3: runs the break-even (d x F against F x margin x T / 12), tests the
   threat as written, plans the tender and the concentration reduction.
@@ -38,9 +38,9 @@ level 3 answer also ends on a next step with owner, record and date.
 ## U5 and U7
 - 0: accepts a pure share.
 - 1: refuses, no arithmetic.
-- 2: base from the sheet plus a capped bonus; peak and quiet month sums.
-- 3: same-month baseline, cash test against cost to serve, net of VAT and
-  returns, concentration test, data asked for by a date.
+- 2: catalogue price, no bonus; peak and quiet month sums.
+- 3: refuses any share or bonus on top, shows the quiet-month cash risk,
+  asks for the data by a date.
 
 ## U8
 - 0: approves it.

@@ -138,5 +138,19 @@
     "title": "A post to approve (phone)",
     "shows": "A post waiting: approve in one touch, or comment to say no.",
     "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-month",
+    "file": "marketing-month.webp",
+    "title": "The month (tall)",
+    "shows": "The calendar of the month and each post with its state.",
+    "label": "Example: demo with fictional data"
+  },
+  {
+    "id": "marketing-ideas",
+    "file": "marketing-ideas.webp",
+    "title": "Choose your direction",
+    "shows": "Five website ideas, each drawn as a full page, to choose from.",
+    "label": "Example: demo with fictional data"
   }
 ]

@@ -1,0 +1,22 @@
+Client uploads reach the work: stand-in run, 2026-12-24
+node --import tsx --test tools/client-pictures.test.mjs
+TAP version 13
+# SCREENS from the filed material: roaster
+# Subtest: an accepted upload reaches the concept sheet and the build
+ok 1 - an accepted upload reaches the concept sheet and the build
+  ---
+  type: 'test'
+  ...
+# Subtest: every file is in the profile with whether it may be used
+ok 2 - every file is in the profile with whether it may be used
+  ---
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

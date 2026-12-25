@@ -18,8 +18,8 @@ contents (no date shown) [S35] and its Enhance audio page [S46]; PP also
 from Adobe's J and L cut page (updated 2 December 2026) and Trim mode page
 [S44][S45]. A name here is a topic or control the
 maker's page names. Where a page did not name a control, the line says
-`[unverified]`. Menu paths and key commands change between versions: a
-person checks the live application. Verified: 2026-12-06.
+`[unverified]`. Menu paths and key commands change between versions:
+check the live application. Verified: 2026-12-06.
 
 ## Selects, markers, logging
 

@@ -1,12 +1,18 @@
 # The final check
 
 Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R 95 and the YouTube page
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 re-read: S17661, S17656, S17650)
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
-`not checked: <missing input>`, `viewer-or-check` or `not applicable:
-<reason>`, with evidence. An item is `not applicable` only when its reason
+`not checked: <missing input>`, `viewer confirmed`, `held for machine
+check`, `automated check` or `not applicable: <reason>` (inputs.md),
+with evidence. An item is `not applicable` only when its reason
 is stated and checked from an input (for example "no audio stream",
 input 6 channel layout); an applicable item with no input is `not
 checked`. See "Which items apply" below.
@@ -19,12 +25,14 @@ starting points [judgment] unless a source is cited.
 1. **Automated, from numbers** (cheapest, run first): 7, 9, 12, 11, 14,
    13, 10, 15, 16, 17, 18, 27, 28, 19 (string compare), 2, 3, 8, 24, 23,
    30, 31, 33, 34.
-2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
+2. **From code measures and the watching note** (no Claude agent reads
+   frames of a video (4ox); only a cropped still of each on-screen
+   Arabic caption): 1, 4, 5, 6, 20,
    21, 25, 32.
 3. **Needs the viewer's report or a measured check** (ears, moving
    picture, `viewer-or-check`): 29, the sync of 25, the final file in
    24, and any such item above. The viewer is `viewer-frames`, an
-   automated read of sampled frames, never a person; no one is asked to
+   written watching note, never a person; no one is asked to
    watch or listen. Always `automated check` (OCR read-back
    and shaping by `arabic-check`, the three readers of `reader-panel`):
    the Arabic lettering in 21, the sense of 22 and 26 (law, through the creative
@@ -75,8 +83,8 @@ never delivered.
    a designed onset, not a fault (music-led-and-synthesised-sound.md).
 9. **Clipping**: no run of 4 or more full-scale samples (input 5).
    [judgment]
-10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
-    at 25 fps, 42 ms at 24 fps); over that is a fail. [judgment] Lip
+10. **Sync**: input 9 within 1 frame of the project frame rate (42 ms
+    at 24 fps, 33 ms at 30 fps); over that is a fail. [judgment] Lip
     sync by eye is `viewer-or-check`.
 11. **Loudness**: measured on the exported file against the target
     (loudness-standards.md): integrated, true peak, and for adverts
@@ -84,9 +92,9 @@ never delivered.
 12. **Silence**: head under 0.4 s and tail under 1 s unless planned
     (input 5). [judgment]
 13. **Speech over music**: the gap between voice and ducked music
-    stems while speech is present, from input 12, at least 12 dB, or
-    the 8 to 10 dB of a music-led advert recorded as such in the mix
-    sheet (mixing-and-loudness.md). [judgment] Without input 12:
+    stems while speech is present, from input 12, at least 12 dB,
+    music-led adverts too (mixing-and-loudness.md). [judgment] Without
+    input 12:
     `not checked`.
 14. **Mono**: input 8, the dual-mono fold-down M = (L + R) / 2 on
     both channels, against the stereo mix of the same file: stereo
@@ -121,7 +129,7 @@ never delivered.
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
 23. **Consent and licence ids**: every identifiable person, location,
-    music track, font and stock clip has an id on the delivery sheet.
+    music track and font has an id on the delivery sheet.
 24. **Flashing**: ITU guidance treats a sequence as harmful when over
     three flashes occur in any second and the flashing areas together
     cover over 25 per cent of the screen (re-read in BT.1702-3, 11/2023:
@@ -187,7 +195,7 @@ where the reason holds and an input shows it.
   (skin) are `not applicable: no camera footage` (or no people); item 1
   (jump cuts) is `not applicable: hard cuts by design`, replaced by cue
   frames. Item 3 follows the hold rule. Items 2, 4, 6, 7, 17 to 24 and 26
-  to 33 apply. Replacements that mean something here:
+  to 34 apply. Replacements that mean something here:
   - **Palette values at a pixel**: sample the exported frame (input 7 or
     a pixel read on a lossless frame) at the listed positions and compare
     with the brand hex values; difference per channel within 3 codes on

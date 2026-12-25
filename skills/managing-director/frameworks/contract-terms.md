@@ -3,7 +3,8 @@
 Verified: 2026-12-13. Read when drafting or reviewing a master services
 agreement (MSA), a statement of work (SOW), a new order, an exit or a
 handover. The agency's standing rules bind every option here: payment in
-advance is final, two revision rounds, fixed term and no auto-renewal
+advance is final, one free round per social piece and two on a website
+or logo, fixed term and no auto-renewal
 (4qr); price is the owner's fixed price and no discount (4ml); nothing goes
 to the owner (4gi). Where a rule below would breach one of those, the
 standing rule wins and the clause is redrafted, never dropped silently.
@@ -68,7 +69,8 @@ does. Starting point, in this order:
    proposal-and-sow-anatomy.md)). Uncounted work is unlimited.
 4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
-   approver, a single feedback round that is clear and workable (4qr).
+   approver; free rounds (1 social, 2 website or logo) on clear,
+   workable feedback (4qr, 5ba).
    Late client input moves dates one for one and does not stop fees.
 6. Intellectual property and AI output ([IP and AI output](
    ip-and-ai-output-rights.md)).
@@ -82,7 +84,8 @@ does. Starting point, in this order:
 
 When to depart: a single-service order under about AED 5,000 uses the
 one-page variant in the proposal template, with the same six
-non-negotiables: scope count, payment in advance, two revision rounds, IP
+non-negotiables: scope count, payment in advance, free rounds (1 social,
+2 website or logo), IP
 position, liability limit, forum. Trap: a long MSA signed with a small
 client who cannot read it. Under the standard-form rule a court may
 read it against the agency [S5801]; the short plain page protects more.
@@ -92,7 +95,7 @@ read it against the agency [S5801]; the short plain page protects more.
 References are ideas; the brief decides. Pick, then write why the near
 alternatives do not fit.
 
-- **One SOW, no MSA**: a one-off service (a logo, a site, a shoot).
+- **One SOW, no MSA**: a one-off service (a logo, a site).
   Fits: no repeat work expected. Misfit: any client likely to return;
   each new paper reopens every term.
 - **MSA plus SOWs**: a client buying two or more services or any
@@ -118,17 +121,17 @@ Why not the others, in one line each, goes into the deal memo.
 ## New orders
 
 Rule: any work outside the counted scope, or a change to the signed
-brief, is a new order. It is quoted from the owner's price, rounded up
-to AED 10, and paid before work starts (4ch, 4qr).
+brief, is a new order. It takes the owner's set price, never rounded or
+adjusted by hand, and is paid before work starts (4qy, 4qr).
 
 Starting point, six steps:
 
 1. Name the trigger in the client's words and quote it back: "A new
    direction for the hero film".
-2. Classify: revision inside the two rounds (clear, workable,
+2. Classify: revision inside the free rounds (clear, workable,
    inside the brief), or change (rework, new direction, new deliverable,
    new language, new platform, a deadline cut).
-3. Re-cost: the costing analyst issues a new sheet for the change only.
+3. Re-cost: the project manager issues a new sheet for the change only.
 4. Send: scope, price with no tax line, effect on dates, the payment
    instruction, a one-line "work starts on payment".
 5. Approval: the named approver replies in writing; a missing reply is not
@@ -137,10 +140,10 @@ Starting point, six steps:
    agreed.
 6. Log it; the monthly review counts new orders per client.
 
-When to depart: a change that costs less than AED 10 in sheet terms is
-absorbed and logged; say so, so it does not set a habit. Trap: the
-"quick favour" that becomes the baseline. A favour done twice is scope
-in the client's mind; the third request gets a new order.
+When to depart: a fact correction is free and logged; all other extra
+work, however small, is a new order the client places and pays first.
+Trap: the "quick favour": unpaid work becomes scope in the client's
+mind, so send the new order instead.
 
 Choosing: a **new order** fits any new output; an **amended SOW**
 fits a change of term, price basis or parties; a **new SOW** fits a new

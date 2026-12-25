@@ -29,8 +29,9 @@ the condition. File: library/l8/arabic-saj-and-wordplay.md.
 
 ### QL28 [expert]: how do you test that an English and Arabic lockup are
 equivalent?
-Two readers who have each seen only one language say what it promises; if
-answers differ, the lockup is not equivalent. File: library/l8/arabic-saj-and-
+A fresh reader agent with only the Arabic and another with only the English
+each say what it promises; if answers differ, the lockup is not equivalent.
+File: library/l8/arabic-saj-and-
 wordplay.md.
 
 ### QL29 [expert]: why is a joke still a claim?

@@ -102,8 +102,8 @@ export function writerTask(i) {
     + `one of these and answer with the whole prompt again:\n${
       i.fix.map((x, n) => `${n + 1}. ${x}`).join('\n')}` : '';
   return `Write the image prompt of one landing concept. The prompt never `
-    + 'uses the banned words, not even to forbid them: no neon, no pure '
-    + 'black or #000, no stock source, no emoji; say the wanted colour '
+    + 'uses the banned words, not even to forbid them: no neon, '
+    + 'no stock source, no emoji; say the wanted colour '
     + `and light instead.\n- ${
     rules}\n\nPalette hex values to name: ${palette}\nReference images, `
     + `in order: ${i.refs.join('; ') || 'none'}\n\n${NAMES_NOTE} `
@@ -152,7 +152,6 @@ function pseudoConcept(c, prompt) {
 export const banFaults = (p) => [
   [/\bneon\b|glow(?:ing)? (?:purple|cyan|magenta)/i, 'the word neon or a '
     + 'purple, cyan or magenta glow (4sd)'],
-  [/#0{3}\b|#0{6}\b|pure black/i, 'pure black or #000 (4sd)'],
   [/stock (?:photo|image)|shutterstock|getty|unsplash|adobe stock/i,
     'a stock picture source (4sd)'],
   [/\p{Extended_Pictographic}/u, 'an emoji (4sd)']]

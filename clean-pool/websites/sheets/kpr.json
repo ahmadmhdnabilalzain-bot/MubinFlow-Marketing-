@@ -1,0 +1,49 @@
+{
+ "site": "kpr",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "desktop-walk.mp4", "t": 8.0},
+   {"video": "desktop-walk.mp4", "t": 32.0},
+   {"video": "desktop-walk.mp4", "t": 52.0},
+   {"video": "desktop-walk.mp4", "t": 68.0},
+   {"video": "desktop-walk.mp4", "t": 88.0},
+   {"video": "desktop-walk.mp4", "t": 104.0},
+   {"video": "desktop-walk.mp4", "t": 120.0},
+   {"video": "desktop-walk.mp4", "t": 144.0},
+   {"video": "desktop-walk.mp4", "t": 176.0},
+   {"video": "desktop-walk.mp4", "t": 196.0},
+   {"video": "desktop-walk.mp4", "t": 236.0},
+   {"video": "rec-20261223-222620-r9-002-desktop.mp4", "t": 6.0}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "desktop-walk.mp4", "t": 30.75},
+   {"video": "desktop-walk.mp4", "t": 31.25},
+   {"video": "desktop-walk.mp4", "t": 31.75},
+   {"video": "desktop-walk.mp4", "t": 32.25},
+   {"video": "desktop-walk.mp4", "t": 32.75},
+   {"video": "desktop-walk.mp4", "t": 33.5},
+   {"video": "desktop-walk.mp4", "t": 61.0},
+   {"video": "desktop-walk.mp4", "t": 61.75},
+   {"video": "desktop-walk.mp4", "t": 62.25},
+   {"video": "desktop-walk.mp4", "t": 62.75},
+   {"video": "desktop-walk.mp4", "t": 63.25},
+   {"video": "desktop-walk.mp4", "t": 64.0},
+   {"video": "rec-20261223-222620-r9-002-desktop.mp4", "t": 86.75},
+   {"video": "rec-20261223-222620-r9-002-desktop.mp4", "t": 87.0},
+   {"video": "rec-20261223-222620-r9-002-desktop.mp4", "t": 87.25},
+   {"video": "rec-20261223-222620-r9-002-desktop.mp4", "t": 87.75},
+   {"video": "rec-20261223-222620-r9-002-desktop.mp4", "t": 88.75},
+   {"video": "rec-20261223-222620-r9-002-desktop.mp4", "t": 90.0}
+  ]},
+  {"name": "phone", "cols": 4, "width": 496, "stills": [
+   {"video": "phone-walk.mp4", "t": 0.0},
+   {"video": "phone-walk.mp4", "t": 2.0},
+   {"video": "phone-walk.mp4", "t": 14.0},
+   {"video": "phone-walk.mp4", "t": 24.0},
+   {"video": "phone-walk.mp4", "t": 40.0},
+   {"video": "rec-20261223-222851-r9-008-phone.mp4", "t": 44.0},
+   {"video": "rec-20261223-222851-r9-008-phone.mp4", "t": 80.0},
+   {"video": "rec-20261223-222851-r9-008-phone.mp4", "t": 112.0}
+  ]}
+ ]
+}

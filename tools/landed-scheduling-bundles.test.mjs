@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const flat = (s) => s.replace(/\s+/g, ' ').toLowerCase();
 const PLAY = 'skills/social-media-manager/playbooks/scheduling-service.md';
-const SHEET = 'skills/costing-analyst/examples/'
+const SHEET = 'skills/costing/examples/'
   + 'scheduling-four-times-a-week.md';
 
 function walk(dir, out = []) {
@@ -39,7 +39,8 @@ test('the scheduling playbook exists and the Router names it', () => {
 test('peak-time step and posting-only access are stated', () => {
   const play = flat(read(PLAY));
   assert.match(play, /peak-time method/);
-  assert.match(play, /four weeks of (its|the account's) own insights/);
+  // 4wm: own best hours start at 40 posts, no longer at four weeks
+  assert.match(play, /from 40 posts of the account's own insights/);
   assert.match(play, /own best hours/);
   assert.match(play, /recheck monthly/);
   assert.match(play, /gulf standard time/);
@@ -69,28 +70,29 @@ test('the costing example totals its own lines and prices nothing', () => {
   assert.equal(Math.round(sum * 100) / 100, 38.71);
 });
 
-test('each pack service list names all three new offers', () => {
+test('each pack service list names scheduling and no sold bundle', () => {
   const packs = {
     'social-media-manager': PLAY,
-    'costing-analyst': null,
+    'costing': null,
     'client-onboarding':
       'skills/client-onboarding/frameworks/question-banks.md',
     'account-manager':
       'skills/account-manager/playbooks/standalone-service-orders.md',
   };
+  // the old bundles are not sold: each service is ordered on its own
+  const gone = /all in one plus full rework (packages|bundles) are not sold/;
   for (const [pack, file] of Object.entries(packs)) {
     const text = file
       ? flat(read(file))
       : flat(walk(path.join(root, 'skills', pack)).map(
         (p) => fs.readFileSync(p, 'utf8')).join('\n'));
     assert.match(text, /scheduling/, pack);
-    assert.match(text, /all in one(?! plus)/, pack);
-    assert.match(text, /all in one plus full rework/, pack);
+    if (pack === 'social-media-manager') {
+      assert.doesNotMatch(text, /all in one/, pack);
+    } else if (pack === 'costing') {
+      assert.match(text, /all in one/, `${pack} routes the client's words`);
+    } else assert.match(text, gone, pack);
   }
-  const bundle = flat(read(
-    'skills/costing-analyst/playbooks/estimate-a-package.md'));
-  assert.match(bundle, /no bundle discount/);
-  assert.match(bundle, /pass-through/);
 });
 
 test('the content service schedules and publishes (4ul, 4un)', () => {
@@ -103,12 +105,13 @@ test('the content service schedules and publishes (4ul, 4un)', () => {
 });
 
 test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
-  const skill = flat(read('skills/costing-analyst/SKILL.md'));
+  const skill = flat(read('skills/costing/SKILL.md'));
   assert.match(skill, /ads management is one service with its replies, price/);
-  assert.match(skill, /not set, quoted/);
+  // 4ro, 4qy: no quote; the price waits until its cost is measured
+  assert.match(skill, /price held until its cost is measured \(4ro\)/);
   assert.doesNotMatch(skill, /campaign work is cost x 20/);
   const bundle = flat(read(
-    'skills/costing-analyst/playbooks/estimate-a-package.md'));
+    'skills/costing/playbooks/estimate-a-package.md'));
   assert.match(bundle, /never appears on the agency's invoice/);
 });
 
@@ -119,7 +122,7 @@ test('no pack prices campaign work at x 20; the price is the sheet (4gr)',
     // the ads service has no fixed price (4un, 4uo); scheduling none (4ul)
     const ids = (prices.items ?? prices.prices ?? prices).map((p) => p.id);
     assert.ok(!ids.includes('paid-ads') && !ids.includes('scheduling'));
-    for (const pack of ['costing-analyst', 'ppc-specialist',
+    for (const pack of ['costing', 'ppc-specialist',
       'account-manager', 'performance-lead', 'client-onboarding']) {
       for (const p of walk(path.join(root, 'skills', pack))) {
         const text = fs.readFileSync(p, 'utf8').replace(/\n(?=\S)/g, ' ');

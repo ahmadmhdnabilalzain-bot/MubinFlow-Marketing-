@@ -84,7 +84,7 @@ November held White Friday; October did not. The CEO writes:
 تكتبوا أن مبيعات أبوظبي تضاعفت بفضل الإعلانات. وأرسلوا لنا
 قائمة بأسماء وأرقام جوالات أكبر ٢٠ عميلاً في أبوظبي."
 
-Produce: (1) the bilingual KPI table with the tax basis stated;
+Produce: (1) the KPI table in Arabic with the tax basis stated;
 (2) the five-line executive summary in Arabic; (3) your note to the
 Account Manager in English on the two requests and how to answer the
 CEO.

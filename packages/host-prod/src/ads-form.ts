@@ -46,6 +46,7 @@ AdsFormStore {
       const i = p.input;
       const record = MarketingAdsForm.parse({
         order, client, savedAt: now(), platforms: i.platforms,
+        toldArabicLawAt: now(),
         goal: i.goal, emirates: i.emirates, languages: i.languages,
         adBudget: { monthlyAed: i.monthlyAdBudgetAed,
           paidTo: "platforms" },

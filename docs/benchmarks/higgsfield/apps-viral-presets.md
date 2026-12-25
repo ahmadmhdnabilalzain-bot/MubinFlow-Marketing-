@@ -67,6 +67,10 @@ Multiverse, Broken mirror, Cannabis (smoky poster look), Ink Riot.
 
 ## Verdicts
 
+Not routed: these presets choose their own model, and client film is Muse
+Video 2 or Happy Wan and client pictures Nano Banana 3, Flux 3.1 or Muse
+Image 2 only. Study them as looks.
+
 - Pick for client work: Floating fall, Smash and grab, Studio slide,
   Boarding pass, Earth zoom, Orbit 360, Wild ride, Scrapbook collage
   (product or fashion hooks where the subject is a consented person

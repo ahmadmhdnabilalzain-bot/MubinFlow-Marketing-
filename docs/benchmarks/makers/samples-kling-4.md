@@ -8,6 +8,12 @@ each clip were viewed by us; loudness was measured by a tool (EBU R128
 integrated, LUFS) and the audio was not heard. Nothing generated, no
 paid tool. No mark: one viewer, the maker's banners, the best case.
 
+Record only. These are a maker's showcase, and a "Copy" line is not an order:
+films are made with Muse Video 2 or Happy Wan, pictures with Nano Banana 3,
+Flux 3.1 or Muse Image 2; no words are generated in them (code lays the
+lettering), nothing is made in 4K, and no artist, brand or real face is
+copied.
+
 Our earlier Higgsfield files cover Kling 4.0 through the host
 (`../higgsfield/samples-cinema-kling*.md`); these are the maker's own.
 The page claims stable dynamic motion, audio-visual performance, 4K

@@ -11,8 +11,8 @@ The agency edits in Blender with FFmpeg and holds no Resolve seat
 (LEDGER 4bv). Read this to brief a person who has the seat, to judge
 a cut returned from one, or to write a hand-over that survives the
 trip. Never write that you used Resolve. Free Resolve is held in
-reserve; the Studio licence is a purchase the Creative Director takes to the
-managing-director agent under the standing rules.
+reserve; a Studio licence is a new paid tool and needs the owner: raise it
+with the Creative Director.
 References are ideas (4gx).
 
 ## The pages and what each is for
@@ -54,7 +54,7 @@ and may look slow. Check the speed it set.
   moving several layers as one.
 - A Fusion clip (New Fusion Clip from the right-click menu) sends a
   stack to the Fusion page; its working resolution is the timeline's,
-  whatever the source, so a 4K source in an HD timeline is compositor
+  whatever the source, so a 4K source in an HD timeline is compositing
   work at HD [S7100]. Set the timeline size before you make it.
 - An adjustment clip puts one correction or effect over every clip
   beneath it [S7100].
@@ -86,8 +86,8 @@ them in the hand-over notes.
   Composer differ); it sits in Master Settings and in the Load AAF or
   XML dialogs, and it too is fixed once the pool holds media.
 - Mixed frame sizes follow the Image Scaling setting; Super Scale
-  (Studio only) makes 2x, 3x or 4x more pixels, which then need
-  optimising or caching to stay light.
+  (Studio only) makes 2x, 3x or 4x more pixels. It is not used on a film
+  of ours: no generation upscaler and nothing past 1080p (5ay).
 - Sizing: zoom no more than 10 to 20 percent over native, or it softens.
 - Proxy and optimised media: resolution is Original, Half, Quarter,
   Eighth, Sixteenth or automatic; format is uncompressed, ProRes or
@@ -137,11 +137,11 @@ person with Studio.
 
 - Edit page: fits a film that will be graded and mixed on the same
   project. It does not fit a 15 s vertical bumper with one editor and
-  a phone; CapCut or the house engine is quicker.
+  a phone; the house engine is quicker.
 - Cut page: fits an event edit in hours, with sync bin and live
   overwrite. It does not fit a film with layered titles.
 - Fusion clip: fits a few shots of compositing. A film-long
-  composite wants the compositor's own pack.
+  composite wants the compositing pack.
 - Proxies: fit 4K and RAW on a thin machine; skip them when the
   material is light H.264 on a fast disk.
 - Free Resolve versus Studio: free fits a person who cuts and grades at

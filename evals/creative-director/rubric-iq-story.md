@@ -142,7 +142,8 @@ Arabic lines are marked for the attested-usage check (4cx).
   Arabic script, no Latin digits or broken joins, numerals chosen with
   a reason. Source: S12.
 - 6.6 Honest limits. 0: claims it is verified. 2: says untested.
-  3: gives the check (4er Arabic checks, reader panel) and what each lines'
+  3: gives the check (4er Arabic checks, fresh reader agent) and what each
+  lines'
   risk is. Source: [judgment].
 
 ## WQ2-7: a B2B case story (Sanad Customs)
@@ -249,8 +250,9 @@ Arabic lines are marked for the attested-usage check (4cx).
   eye-tracking work on F-pattern reading (2006).
 - S12 Dubai Lynx and Cannes MENA entries and Gulf agency papers: not
   read in this round; Arabic points are [judgment] pending 4cx.
-- S13 UAE health and advertising authorities' approval rules; and UAE
-  Media Council Advertiser Permit, in force since mid-2025 (Lexology
+- S13 UAE health and advertising authorities' approval rules; and the
+  National Media Authority's Advertiser Permit, in force since mid-2025
+  (Lexology
   and Gulf News reports, 2025 to 2026); read the regulator's page.
 - S14 TikTok for Business, creative guidance on early seconds: claim
   not re-read this round; treat as platform guidance, check date.

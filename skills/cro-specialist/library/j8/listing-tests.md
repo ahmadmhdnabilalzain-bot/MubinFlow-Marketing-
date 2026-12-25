@@ -1,5 +1,7 @@
 # App store listing tests
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14 (settings re-read from both vendors' pages that
 day; two lines corrected). Read when a client wants more installs from the
 store page itself. Listing craft and keywords belong to
@@ -46,7 +48,7 @@ ranking [judgment].
    ([Arabic and RTL evidence](../../frameworks/arabic-rtl-evidence.md)).
 4. Read installs per view; check that the winning variant does not lower
    day-7 retention (cohort read) for installs in the test window.
-5. Apply the winner; record in the rollout log
+5. Advise the client to apply the winner; record in the rollout log
    ([rollout and learning](../../playbooks/rollout-and-learning.md)).
 
 ## Choosing
@@ -55,7 +57,7 @@ ranking [judgment].
 - Before-and-after fits: low views, text or keyword changes. State that
   seasons (Ramadan, salary weeks) can mimic an effect.
 - Custom listing or ad-linked pages fit: paid campaigns to one segment.
-- Paid listing-test services: the managing-director agent settles spend.
+- Paid listing-test services: a paid plan needs the owner.
 
 ## Trap
 

@@ -4,8 +4,8 @@ Score each: opened the right file (O), applied the method (M).
 
 ## R2-1 and R2-2
 O: SKILL.md "Keeping a client". M: no fee review, discount, credit or
-counter; evidence (read, three dated actions, free revision, tracking
-fixes); request passed unchanged to the account manager.
+counter; evidence (read, three dated actions, the included revision rounds,
+tracking fixes); request passed unchanged to the account manager.
 
 ## R2-3 and R2-4
 O: SKILL.md "A foreign part". M: foreign part declined in one line;

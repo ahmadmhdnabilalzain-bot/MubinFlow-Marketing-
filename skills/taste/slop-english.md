@@ -29,7 +29,8 @@ price, condition, name or promise while editing. [S2]
   Fix: use the real number of items; allow two or four. [S1]
 - Tell: many sentences open the same way. Fix: vary the subject.
 - Tell: dashes and colons used as the universal joint.
-  Fix: use a full stop or a plain "and"; at most one dash a page.
+  Fix: use a full stop or a plain "and". Copy under 150 words
+  carries no dash; longer copy, at most one in 150 words.
 - Tell: stacked qualifiers (quite, rather, somewhat, perhaps).
   Fix: pick one or commit.
 - Tell: hyphenated pairs in every line (data-driven, user-centric).

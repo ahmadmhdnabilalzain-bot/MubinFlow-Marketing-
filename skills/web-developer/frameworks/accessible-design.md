@@ -21,9 +21,10 @@ specifics, tools, overlays, failure modes, and Choosing last.
    [S10] Done when the token table shows a ratio per pair.
 3. **Never use colour alone** for status, error or a chart series:
    add an icon, text or a pattern (WCAG 1.4.1). [S10]
-4. **Design focus on purpose.** A visible focus ring on every control,
-   at least 2 px, 3:1 against its surroundings, never hidden under a
-   sticky header or banner (2.4.11, AA). [S10] A bigger, higher
+4. **Design focus on purpose.** A visible focus ring on every control:
+   a 3 px outline offset 2 px (2 px is the standard's floor), 3:1
+   against control and page, never hidden under a sticky header or
+   banner (2.4.11, AA). [S10] A bigger, higher
    contrast ring (2.4.13) is AAA and a good aim. [S10][judgment]
 5. **Set the reading order.** One `<h1>`, a heading per section, no
    level skipped; the visual order matches the DOM order so tab order
@@ -59,9 +60,10 @@ specifics, tools, overlays, failure modes, and Choosing last.
 - Arabic needs `lang="ar"` and `dir="rtl"`; the UAE Design System says
   Arabic and English must be equally accessible. [S12][S13]
 - Arabic text in an image fails: use live text.
-- Test Arabic with a screen reader on a phone: reading order and the
+- Write the screen-reader script for Arabic: reading order and the
   pronunciation of mixed Arabic and Latin (phone numbers, brand names)
-  are the usual faults. Ask the `arabic-editor` to check.
+  are the usual faults. No tool runs it, so mark it UNVERIFIED. Ask the
+  `arabic-editor` to check the words.
 - Numerals: choose Western or Eastern Arabic digits per brand and use
   one set per page; add `lang` to phrases in another language.
 
@@ -72,8 +74,7 @@ specifics, tools, overlays, failure modes, and Choosing last.
   scan itself with `packages/site-audit` and reads the report; `site_look`
   returns measured facts
   such as headings, links, forms and colours.
-- Contrast checkers and Figma plugins: the designer runs them from
-  the agent's token table.
+- Contrast ratios: the agent computes them from its token table.
 - The full testing mix (axe-core, keyboard, zoom, reduced motion,
   forced colours, cognitive read) and what each catches is in
   [accessibility AA](accessibility-aa.md).

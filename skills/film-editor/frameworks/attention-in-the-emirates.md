@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
+
 Read to judge an opening, a turn or an end against local evidence, not
 taste. The scout read twenty pieces from the Emirates, 2024 to 2026
 [S20]; the figures are the brands' own and none is audited. This file
@@ -34,7 +38,7 @@ copied.
   reading. Do not state these as rules to a client.
 - Views across platforms are not comparable. Compare per-piece saves
   and shares per thousand reached on one platform.
-- A trend used a week late loses it; the `trend-analyst` gives the
+- A trend used a week late loses it; the `social-media-manager` gives the
   moment, you cut to the day.
 
 ## Rules for the cut
@@ -47,7 +51,7 @@ copied.
    product held still.
 5. A film that seems made by a studio and not a feed reads as an advert and
    is skipped: texture, a slightly handheld frame, a real sound lift it.
-   Ask the `sound-designer` for the sound; ask the `colourist` for grain;
+   Add the sound in the sound pass and grain in the grade pass;
    do not add a shake yourself.
 
 ## Using the five leaders

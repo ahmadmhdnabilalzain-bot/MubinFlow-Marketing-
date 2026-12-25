@@ -15,6 +15,8 @@ fail means do not submit.
 ## The request
 
 - [ ] The model, variant and mode equal the plan's row.
+- [ ] The model's guide record is complete (`LEDGER.md` 5aw).
+- [ ] For a film, the prepared list is on file, story to test take (5at).
 - [ ] Every costly field is set explicitly: ratio, size or resolution,
   duration, quality, bitrate, audio, output format.
 - [ ] The aspect ratio is a field, not only a word in the prompt.

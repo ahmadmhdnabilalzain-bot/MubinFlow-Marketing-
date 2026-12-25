@@ -1,0 +1,20 @@
+{
+  "note": "Features that belong to one product's brief section only (LEDGER 4xr). A concept may state them of that product by name, never of the family.",
+  "features": {
+    "MubinFlow - Insurance Brokers": [
+      "documents? (?:is |are |was |were )?read",
+      "reads? every document",
+      "insurers?",
+      "quotations?",
+      "renewals?",
+      "polic(?:y|ies)",
+      "statements? reconcil"
+    ],
+    "MubinFlow - Marketing": [
+      "campaigns?",
+      "content calendar",
+      "social posts?",
+      "approve[sd]? (?:the )?(?:piece|post|work)"
+    ]
+  }
+}

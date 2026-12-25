@@ -1,0 +1,38 @@
+W-PAID-ASKS: free live run, 24 December 2026
+
+node --import tsx tools/social-film-live.mjs --writer scripted --free
+  --requests   (a paid shot door records the ask and throws)
+
+Set for this run only and then put back: speaker.voice.id optional in
+packages/runner/src/social-agents.ts (the shape asks an id that the
+film rules refuse), and an id on the script of the live tool.
+
+final: p1:reel:held done=undefined
+p1 reel 2027-01-18 standIn=true files=p1.png
+repairs sent to the writer: 2 [["motion: the studio refused the render: paid 
+door shot: its request is printed"],["motion: the studio refused the render: 
+paid door shot: its request is printed"]]
+paid doors reached: shot, shot
+shot test1: video-to-video on muse_video_2_0, 4 s
+shot test1: reference-to-video on happy_wan, 4 s
+shot s1: video-to-video on muse_video_2_0, 5 s
+shot s1: video-to-video on muse_video_2_0, 5 s
+fal calls: 0; fal spend USD 0.0000; all usage lines, no paid call
+
+Before this change the same run reached the shot door 5 times.
+The test take is two asks, one for each model. Shot s1: two asks,
+then the third was refused and the reel held.
+
+After joining the lead head and adding the take cap, the same run:
+
+final: p1:reel:held done=undefined
+p1 reel 2027-01-18 standIn=true files=p1.png
+paid doors reached: shot, shot
+shot test1: reference-to-video on muse_video_2_0, 4 s
+shot test1: reference-to-video on happy_wan, 4 s
+shot s1: reference-to-video on muse_video_2_0, 5 s
+shot s1: reference-to-video on muse_video_2_0, 5 s
+fal calls: 0; fal spend USD 0.0000; all usage lines, no paid call
+
+The cap of three framings is proven by its test only: this run has
+one framing.

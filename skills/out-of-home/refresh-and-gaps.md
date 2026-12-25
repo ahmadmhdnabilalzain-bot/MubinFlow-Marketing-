@@ -35,8 +35,8 @@ food and drink policy (late 2025) [S10].
 
 1. Ask the owner's sales contact for the written sheet; save it with
    its date.
-2. Ask the authority's call centre for the document (Dubai Municipality:
-   800900 [S1]); save with date.
+2. Ask the client or the media owner to get the document from the
+   authority (Dubai Municipality: 800900 [S1]); save with date.
 3. Where a trade site blocks reading, try the render route of
    `packages/web-read` once; if still blocked, ask the client for the
    page and never work around the block.
@@ -53,6 +53,6 @@ UAE law. The 2019 IAB primer is older and generic [S11].
 
 Craft practice [judgment]; confirm with the media owner.
 
-- A figure older than a year: re-read the source before using it.
+- A figure older than 90 days: re-read the source before using it.
 - A source that cannot be opened: mark [unverified] and ask the owner;
   say what was not read (for example the manual's appendices).

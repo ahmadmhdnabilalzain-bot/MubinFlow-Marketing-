@@ -1,5 +1,9 @@
 # Open source: Three.js official examples (part 4)
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Written from the source of the examples in mrdoob/three.js, whose
 licence file is MIT, so code can be adapted with credit (some example
 models and textures carry their own licences, which must be checked
@@ -57,7 +61,8 @@ shows and how it ships. Not seen running: read from source only.
 - Built with: Three.js canvas texture from lottie-web
 - Speed: redraws a canvas each frame; keep it small
 - Phone: a still image
-- Arabic: Arabic text in lottie must be outlined
+- Arabic: outline Arabic text in lottie from a browser-shaped source and set
+  the same words as real text on the page
 - Use for: app promos
 - Source: https://github.com/mrdoob/three.js, file
   examples/webgl_loader_texture_lottie.html, licence MIT, code can be adapted

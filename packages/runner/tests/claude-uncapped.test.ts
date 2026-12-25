@@ -20,12 +20,12 @@ vi.mock("@anthropic-ai/claude-agent-sdk", () => ({
     queried.push(options);
     return (async function* () {
       yield { type: "result", subtype: "success", result: "ok",
-        total_cost_usd: 0.4 };
+        total_cost_usd: 0.4, modelUsage: { [String(options["model"])]: {} } };
     })();
   } }));
 
 const config = (id: string) => ({ id, agent: "creative-director" as const,
-  model: "claude-sonnet-5-5", root: ROOT, client: "demo-bakery", clock,
+  model: "claude-sonnet-5-6", root: ROOT, client: "demo-bakery", clock,
   ids: () => "00000000-0000-4000-8000-000000000001",
   maxTurns: 5, maxCostUsd: 0.01, maxSeconds: 30 });
 const signal = new AbortController().signal;
@@ -35,7 +35,7 @@ describe("a Claude seat runs with no cost ceiling (4ui)", () => {
     async () => {
       const { marketingClaudeCouncilMember } = await import(
         "../src/council-member");
-      const m = marketingClaudeCouncilMember(config("claude-sonnet"));
+      const m = marketingClaudeCouncilMember(config("marketing-strategist"));
       seen.length = 0;
       await m.ask({ phase: "draft", system: "s", signal,
         prompt: "data\n\nQuestion: say ok", maxCostUsd: 0.01 } as never);
@@ -49,7 +49,7 @@ describe("a Claude seat runs with no cost ceiling (4ui)", () => {
   it("gives a plain question (the bench) no budget", async () => {
     const { marketingClaudeCouncilMember } = await import(
       "../src/council-member");
-    const m = marketingClaudeCouncilMember(config("claude-sonnet"));
+    const m = marketingClaudeCouncilMember(config("marketing-strategist"));
     queried.length = 0;
     await m.ask({ phase: "bench", system: "s", prompt: "p", signal,
       maxCostUsd: 0.01 } as never);

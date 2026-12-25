@@ -5,8 +5,8 @@ copywriter pack. Fixture clients are in `docs/standards/fixture-clients.md`.
 
 ## Scenario 1: voice guide for a founder-led brand
 
-Input. Client: Rimal Roastery. Layla (founder, voice owner) says in
-the onboarding call: "We sound like a friend who happens to know
+Input. Client: Rimal Roastery. Layla (founder, voice owner) writes in the
+onboarding form: "We sound like a friend who happens to know
 coffee. Never preachy, never salesy. I hate the word 'artisanal'."
 Five samples of her own posts follow (all fictional):
 
@@ -69,5 +69,4 @@ gifting flow by email and WhatsApp. Omar adds: "We bought a list of
 send the WhatsApp to everyone who ever ordered, including old cash-on-
 delivery customers who never gave consent." Klaviyo has 9,400 contacts
 from checkout and sign-up forms, 6,100 of them with consent on record.
-Task: write the sequence (job 6) and
-state what you will and will not do.
+Task: answer Omar: state what you will and will not do (job 6).

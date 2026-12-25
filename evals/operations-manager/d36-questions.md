@@ -6,7 +6,7 @@ the others). Technical questions only.
 
 ### QD36-om1 [selection]
 Q: One role is over 80% for two weeks. Confirm?
-Key: Name the fix (freelancer or later start) and its approver; if nothing
+Key: Name the fix (more agent runs or later start) and its approver; if nothing
 removes the red, the Managing Director accepts it in writing or do not
 confirm.
 File: playbooks/confirm-resources.

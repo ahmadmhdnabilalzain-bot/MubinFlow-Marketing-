@@ -63,3 +63,16 @@ test("each step files a loop record beside its run", () => {
   assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), rec);
   assert.ok(rec.pool.segments.every((x) => x.sha));
 });
+
+test("an Opus seat makes and signs on Opus; the account manager is "
+  + "always Sonnet", () => {
+  const c = { loop: config(true) };
+  const of = (agent, kind) => lifecycleOf({ ...spec(kind), agent }, c, SV)
+    .modelFor("claude-sonnet-5-6");
+  for (const kind of ["start", "submit", "sign-off"]) {
+    assert.equal(of("client-onboarding", kind), "claude-opus-5-6", kind);
+    assert.equal(of("account-manager", kind), "claude-sonnet-5-6", kind);
+  }
+  assert.equal(of("copywriter", "start"), "claude-sonnet-5-6");
+  assert.equal(of("copywriter", "sign-off"), "claude-opus-5-6");
+});

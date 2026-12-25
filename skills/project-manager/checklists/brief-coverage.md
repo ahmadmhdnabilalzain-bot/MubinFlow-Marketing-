@@ -19,3 +19,5 @@ in the set, or a dated line saying who writes it and when.
       weekday pattern; any piece count promised matches the list.
 - [ ] A missing plan is a scope line in the status report with an
       owner and a date; it is never left unmentioned.
+- [ ] A service we do not sell (creators, events, shoots) is written as
+      advice marked not offered, and the Account Manager is told.

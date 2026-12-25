@@ -8,9 +8,9 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - bottom sheet slide, toast: line 15
-- tab indicator slide, skeleton shimmer: line 75
-- progress ring loader, press ripple: line 136
-- magnetic button: line 198
+- tab indicator slide, skeleton shimmer: line 78
+- progress ring loader, press ripple: line 143
+- magnetic button: line 209
 
 ## 9. Bottom sheet slide
 

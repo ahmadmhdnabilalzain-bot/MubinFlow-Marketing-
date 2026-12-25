@@ -68,8 +68,8 @@ Set by the client's reply.
 
 - Refine the chosen route: fits clear, workable notes. Near
   alternative, switch to another route: it counts as one round.
-- Ask once, consolidated: fits notes that vary in clarity. A call: fits
-  an approver who answers faster aloud; log the call as notes.
+- Ask once, consolidated, in writing: fits notes that vary in clarity.
+  We hold no calls.
 - Mix two routes: read as a revision of one, naming which parts come
   across; if the parts clash, say which, with the size test result.
 - Accept a note that breaks a size test: never; refuse with the result

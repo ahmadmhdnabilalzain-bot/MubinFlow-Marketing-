@@ -6,7 +6,9 @@ import { KINDS } from "../src/lib/team-words";
 // Every matter a job puts on the team's queue is said in words on the
 // team's screen, in both languages: never as the job's own code.
 const ROOT = path.resolve(import.meta.dirname, "../../..");
-const PUT = new RegExp('put\\(\\s*(?:"senior-queue"|QUEUE|TEAM_QUEUE)'
+// a put, a put-if-absent and a filed matter all reach the queue
+const PUT = new RegExp('(?:(?:put|putIfAbsent)\\(\\s*(?:"senior-queue"'
+  + '|QUEUE|TEAM_QUEUE)|fileMatter\\(e,)'
   + '[\\s\\S]{0,400}?\\bkind:\\s*"([a-z-]+)"', "g");
 
 const sources = (): string[] => [

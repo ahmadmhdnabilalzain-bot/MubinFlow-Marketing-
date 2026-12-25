@@ -40,8 +40,9 @@ Verified: 2026-12-14
 - Ramadan: engagement moves to the evening, content tone shifts, and
   many rivals pause promotions; compare Ramadan with Ramadan, not
   with March. The dates move about 11 days earlier each year.
-- Eid al-Fitr, Eid al-Adha, National Day (2 December), Dubai
-  Shopping Festival, summer promotions, back to school, White Friday.
+- Eid al-Fitr, Eid al-Adha, National Day (2 and 3 December), Dubai
+  Shopping Festival, summer promotions, back to school, late November
+  sales (under each retailer's own event name).
   Tag every read with the season it sits in (uae-market pack:
   [UAE market](../uae-market/SKILL.md)).
 - Weekend: Friday afternoon to Sunday in the federal week; time
@@ -83,8 +84,8 @@ Verified: 2026-12-14
 - Which `region` to try for a UAE read: `AE`, then the creator's own
   country, one at a time, kept fixed through a cursor chain; accept
   that coverage is partial and say so.
-- Which source for UAE rivals' ads: the Meta Ad Library website read
-  by a person; the API libraries do not return UAE commercial ads and
+- Which source for UAE rivals' ads: the Meta Ad Library website;
+  the API libraries do not return UAE commercial ads and
   TikTok's library does not list the UAE.
 - Which language handling: store raw text, match on normalised text,
   and have the Arabic gate (4me) check a Khaleeji sample before trusting

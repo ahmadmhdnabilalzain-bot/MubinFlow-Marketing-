@@ -1,7 +1,9 @@
 # binghatti: piece records, part 3 of 8
 
-Each record is one pulled piece, watched or looked at in full
-by Gemini 4 Hydrogen (benchmark BM4, 2026-12-10). Words in the
+Each record is one pulled piece, by Gemini 4 Hydrogen (benchmark BM4,
+2026-12-10): reels watched, carousels seen by their cover only. A note on
+"AI characters" is the viewer's: no generated person of ours wears
+Emirati national dress. Words in the
 records are the viewer's reading; "not visible" means it could
 not be told. Links point to the public post; nothing is copied.
 

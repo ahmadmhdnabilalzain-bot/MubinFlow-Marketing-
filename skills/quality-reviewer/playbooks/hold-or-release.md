@@ -68,9 +68,9 @@ Name the check, the file and the pass line, so the hold can be lifted:
   [the read-back](../checklists/final-listen.md). The spot stays
   `held: read-back` until the date and result are on record; a
   re-export needs a new read-back of the changed range, head and tail.
-- **Live test of a phone, URL or QR**: the link is opened and the QR
-  decoded in Chromium on the throttled phone profile (390 by 844,
-  touch), with the date and result
+- **Live test of a phone, URL or QR**: the link is opened on the phone
+  profile and the QR's decoded string from the export is supplied, with
+  the tool, date and result
   ([contact points](check-contact-points.md)).
 - **Arabic lettering**: the machine read-back and the reader panel,
   run by the system; no person is asked.

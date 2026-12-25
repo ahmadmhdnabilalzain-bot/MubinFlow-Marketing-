@@ -11,6 +11,8 @@ Destination: booking link on the website
 Figures are invented for teaching, not benchmarks. Method:
 [build playbook](../../playbooks/tiktok-campaign-build.md).
 
+The client chose Arabic and English for this order (5bf).
+
 ## Every setting chosen
 
 - Objective: Sales, website destination, Smart+ off (placement control

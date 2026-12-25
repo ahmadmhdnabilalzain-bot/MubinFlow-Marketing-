@@ -112,8 +112,7 @@ without a reason flips the geometry and confuses the viewer. [S-p1-10]
 A model does not know the line. When you cover a dialogue with
 models, plan the two singles from the same side, and state the
 screen direction in each prompt: "she looks to the right of frame".
-See `playbooks/dialogue-and-action-coverage.md` (being written in
-round 62).
+See `playbooks/dialogue-and-action-coverage.md`.
 
 ## Words a video model obeys
 

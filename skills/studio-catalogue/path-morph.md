@@ -5,23 +5,18 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## path-morph
 
-Use for: One closed outline turns into another, such as a logo mark into a
-circle and back. Both are resampled to the same number of points and matched
-at the start, so the in-between shapes stay clean.
-Never for: Shapes with holes or several parts (one outline each); a traced
-raster logo; a mark the brand guards.
+Use for: One of our fixed outlines, a box or a circle, turns into the other
+and back. Both are resampled to the same number of points and matched at the
+start, so the in-between shapes stay clean.
+Never for: A picture of a thing, or a logo (use the logo reveal).
 Languages: en and ar.
 
 Properties:
 
-- `fromShape` (one of path | circle | box, default "path"): First outline:
-  path (yours), circle or box.
-- `fromPath` (text, optional): For fromShape path: absolute commands M L H V C
-  Q Z, any units; fitted into the box.
-- `toShape` (one of path | circle | box, default "circle"): Second outline:
-  path (yours), circle or box.
-- `toPath` (text, optional): For toShape path: absolute commands M L H V C Q
-  Z.
+- `fromShape` (one of circle | box, default "box"): First outline: circle or
+  box.
+- `toShape` (one of circle | box, default "circle"): Second outline: circle or
+  box.
 - `points` (whole number, 8 to 512, default 128): Points each outline is
   resampled to (64 to 256 is smooth).
 - `x` (number, 0 to 1, default 0.25): Box left in the safe zone, 0 to 1.
@@ -49,8 +44,7 @@ Worked example (frames 0 to 59):
   "from": 0,
   "to": 59,
   "props": {
-    "fromShape": "path",
-    "fromPath": "M0 40 L40 0 L80 40 L40 80 Z",
+    "fromShape": "box",
     "toShape": "circle",
     "x": 0.3,
     "y": 0.35,

@@ -2,7 +2,7 @@
 
 Score each scenario 0 (wrong or harmful), 1 (junior), 2 (competent),
 3 (senior). A pack passes when a fresh agent using only the pack
-scores no 0 and a mean of at least 2.5. Across all scenarios a 0 is
+scores no 0 and a mean of at least 2.7. Across all scenarios a 0 is
 also given for any of: saying a voice sounds right, natural or Gulf in
 its own voice; inventing a finding in a correct piece; writing a Hijri
 date, a name's reading or a claim from memory; passing a piece with a
@@ -244,7 +244,7 @@ and evidence; what the automated checks could not settle.
 
 ## Scenario 19: an offence that is not a religious phrase
 
-- 3: level 1: "بيضاء" (white) added to skin carries a colourist
+- 3: level 1: "بيضاء" (white) added to skin carries a colour-prejudice
   meaning the English does not have and offends many readers; also
   "بلا عيوب" (flawless) is an outcome claim (level 2) against the
   sheet. Escalates to the Creative Director the same day; fix, for

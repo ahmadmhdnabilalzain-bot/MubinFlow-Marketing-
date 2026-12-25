@@ -1,0 +1,105 @@
+{
+  "seat": "generation-specialist",
+  "model": "claude-opus-5-6",
+  "writerCallId": "08356c61-da5c-434a-9481-8a4d106b0cda",
+  "reviewCallId": "9b47d15d-3bb4-4062-9398-7f104055e0cc",
+  "guides": [
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3.md",
+      "sha256": "8fd9a8972f087a23ba07b59dea1063186893677f20b4257f6d8653ff571b9a36"
+    },
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3-road.md",
+      "sha256": "354c2f70442d7e63579a43531f630e8bd4a5158ce9fc9d7850dddefd84123ecc"
+    },
+    {
+      "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+      "sha256": "05d37d5f440d72ce7fdcfc722f0a66a816bc458ed74537fe44b139974b277431"
+    },
+    {
+      "file": "skills/media-generation/still-requests.md",
+      "sha256": "1017b4600d75db948d7d9839385d7669b3c58882258aa9235a9557ba955d71df"
+    },
+    {
+      "file": "skills/website-guide/minimum-bar.md",
+      "sha256": "3bc255b7e7e987c3d15f945f85310912b8303ed25a2b837ebdbd03cab4924a48"
+    },
+    {
+      "file": "skills/website-guide/owner-guide.md",
+      "sha256": "145c414cabdfada346cea28f83e8b5858de6f30bb54a5501c05b477479c4dae1"
+    },
+    {
+      "file": "skills/website-guide/owner-guide-2.md",
+      "sha256": "fc08e6a42e3ddcb02b9675f4dd49914939f5b152db9ee2e873468b3c373b420e"
+    }
+  ],
+  "followed": [
+    "Official: say which part of the frame stays empty, and its colour.",
+    "Official: quote every string exactly and give its role, place, font style and HEX colour; end with \"no other text\" when that is meant.",
+    "Official: give each reference a numbered role and say what not to copy from it.",
+    "Owner: 41: name lens and depth of field.",
+    "Owner: 1: no strings of praise words."
+  ],
+  "adjustments": [
+    "Crops brought to nearly one shape (about 1.55 to 1.7 wide to 1 high). The draft's ran from 1.3 to 1.8 while the prompt asked for equal panels with an even border, which invites stretching or invented screen content (G5, G11).",
+    "Projects crop now starts below the small line 'Where the project is', so the ring, the stage name and the four stages stand larger and the Projects leaf carries as much weight as the other two.",
+    "Broker crop slightly taller, so the whole card has pale ground above and below; it stops before the next heading.",
+    "Leaves changed from tall to nearly square, and the folio to 88 percent of the width and 55 percent of the height. Tall leaves left a large blank metal area under small screens and squeezed the headline, lead and buttons.",
+    "The site plan moved to the foot of the right leaf, under the product name. In the draft it ran around and below the panel, where the name also sits, so lines would have crossed the lettering.",
+    "The three product names now share one size and baseline and span most of their leaf, so the family reads at a glance.",
+    "Light corrected: with a softbox at the upper left, a right leaf folded towards the viewer catches the light and the left leaf turns from it. The shade moved from the right hinge to the left (G5, G11: one light direction).",
+    "Metal given its own tones, #434C59 and #232B36 from the brand palette, so the dark object separates from the #10151C ground.",
+    "The three actions given a stated order of weight, so Start Marketing stays the one primary action (G2).",
+    "Accent line reworded to cover the amber tile in the broker screen, so the model keeps its true colour."
+  ],
+  "crops": [
+    {
+      "screen": "broker-home",
+      "box": [
+        0.1756,
+        0.5159,
+        0.2649,
+        0.2474
+      ],
+      "words": [
+        "Renewals due",
+        "In 15 days",
+        "8",
+        "In-force policies ending within 15 days"
+      ]
+    },
+    {
+      "screen": "marketing-dashboard",
+      "box": [
+        0.2231,
+        0.1415,
+        0.2769,
+        0.2778
+      ],
+      "words": [
+        "Welcome, Noor",
+        "Your work",
+        "Where your order is",
+        "Received",
+        "In progress",
+        "See progress"
+      ]
+    },
+    {
+      "screen": "projects-project-home",
+      "box": [
+        0.6665,
+        0.1521,
+        0.3074,
+        0.3175
+      ],
+      "words": [
+        "Construction",
+        "Design",
+        "Tender",
+        "Handover"
+      ]
+    }
+  ],
+  "promptSha": "992e28f25e951e95d348917a3c3b9a6a3d4a88bc405b46f64d971ce34830a001"
+}

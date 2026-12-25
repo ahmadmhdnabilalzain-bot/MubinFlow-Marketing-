@@ -2,7 +2,8 @@
 
 Joins several shader looks into one clip: ordered shots, transitions
 between them, and eased tracks on a shared timeline. Writes MP4 or
-WebM, at widths up to 3840, up to 120 frames a second, and stills.
+WebM, in 1080p or 720p (long side 1920 at most), up to 120 frames a
+second, and stills.
 Closes capability rows T05 (shader scene to video file) and T35
 (multi-shot sequence with transitions).
 
@@ -45,15 +46,17 @@ later track wins on the same setting while it is moving.
 
 ## Limits (each refusal lists every reason)
 
-- Width 320 to 3840 (even sizes; `aspect` default 16:9).
+- A film is 1080p or 720p: long side 1920 and short side 1080 at
+  most (even sizes; `aspect` default 16:9).
 - crf 12 to 40 (quality; default 18 for MP4, 30 for WebM).
 - fps 12, 15, 24, 30, 60 or 120.
 - 1 to 12 shots, each 0.5 to 15 s; joins up to 3 s; every shot keeps
   0.25 s showing on its own.
 - At most 3600 frames, and at most 1000 megapixels drawn a second:
-  3840 wide at 120 fps (995 of 1000) is the most a sequence may ask.
-- Stills: PNG or JPEG, width to 3840, from one shot or from a moment
-  of a sequence (inside a join the incoming shot owns the second half).
+  a film is 1920 wide at most, so only that budget bounds tall ones.
+- Stills (the film rule does not hold them): PNG or JPEG, width to
+  3840, from one shot or from a moment of a sequence (inside a join
+  the incoming shot owns the second half).
 
 Refusals throw `SequenceRefused` with `reasons`; `checkSpec` returns
 the same reasons without drawing anything.

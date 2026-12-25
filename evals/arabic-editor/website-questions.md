@@ -55,7 +55,7 @@ File: `frameworks/arabic-web-typography.md`
 
 ### QA8 [factual]
 What size and line height do the rules ask for Arabic body text?
-Expected answer: 16 pixels or larger and a line height of at least 1.5
+Expected answer: 16 pixels or larger and a line height of 1.6 to 1.8
 for body paragraphs; headings may tighten, not below 1.
 File: `frameworks/arabic-web-typography.md`
 

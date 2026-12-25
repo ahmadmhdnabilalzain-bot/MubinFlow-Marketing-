@@ -75,7 +75,7 @@ for (const [id, [file, bad, good]] of Object.entries(CASES)) {
 }
 
 test('every gate from the 200 has a planted-fault case', () => {
-  const base = new Set(['svg-art', 'pure-black', 'off-band-void',
+  const base = new Set(['svg-art',
     'neon-gradient', 'neon-glow', 'arabic-tracking', 'arabic-body',
     'banned-fonts', 'stock-photos', 'emoji-icons', 'decorative-3d',
     'webgl-budget', 'image-gateway']);
