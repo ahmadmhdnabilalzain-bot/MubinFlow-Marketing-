@@ -19,7 +19,7 @@ import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
 import {
   MARKETING_JUDGE_WORDS, marketingFloorTalk, marketingFloorTalkId,
-  marketingFloorTalkWaits, marketingJudgeWords, type MarketingJudgeTalkDeps,
+  marketingJudgeWords, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
 import { marketingStandardsFor } from "./standards";
 import {
@@ -129,16 +129,16 @@ export function marketingVisualTask(kind: string, n: number,
 type Call = { text: string; costUsd: number };
 async function ask(d: MarketingVisualJudgeDeps, task: string,
   files: MarketingFloorFile[], letters: string[],
-  extras: readonly string[], waits: boolean):
+  extras: readonly string[]):
   Promise<{ j: Record<string, Row>; cost: number; model: string;
-    words: string | undefined }> {
+    words: string }> {
   const read = (t: string) => {
     const j = marketingVisualParse(t, letters, extras);
-    const words = marketingJudgeWords(t) ?? undefined;
-    if (waits && !words) throw new Error("floor judge: no words");
+    const words = marketingJudgeWords(t);
+    if (words === null) throw new Error("floor judge: no words");
     return { j, words };
   };
-  const full = waits ? `${task}\n${MARKETING_JUDGE_WORDS}` : task;
+  const full = `${task}\n${MARKETING_JUDGE_WORDS}`;
   const r = await d.judge({ task: full, files });
   try { return { ...read(r.text), cost: r.costUsd, model: r.model }; }
   catch (e) {
@@ -179,7 +179,6 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   let ours: Row = {}; let oursOr: number | null = null;
   let cost = 0; let model = ""; let words: string | undefined;
   const id = marketingFloorTalkId("visual", i.kind, i.subject);
-  const waits = await marketingFloorTalkWaits(d, id);
   for (let at = 0; at < ids.length; at += BATCH) {
     const group = ids.slice(at, at + BATCH);
     const order = d.shuffle([{ who: "ours", files: i.ours },
@@ -192,7 +191,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
       (_, k) => `${LABELS[k]}: ${files.filter((f) => f.name.startsWith(
         `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`),
     marketingStandardsFor(i.kind, undefined, true), i.arabic === true);
-    const r = await ask(d, task, files, letters, extras, waits);
+    const r = await ask(d, task, files, letters, extras);
     cost += r.cost; model = r.model; words = r.words;
     order.forEach((e, k) => {
       const row = r.j[LABELS[k] as string]!;
