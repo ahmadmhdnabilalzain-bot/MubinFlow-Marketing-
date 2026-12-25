@@ -12,8 +12,7 @@ Per-client support tables, dark mode and the right-to-left markup are in
 Use when: a client's staff paste a signature into Gmail, Outlook or
 Apple Mail and it breaks, or a template must work in all three. Not
 for: the build steps (see [email signature](
-../../playbooks/make-the-email-signature.md)); newsletters (the
-graphic-designer pack holds email design).
+../../playbooks/make-the-email-signature.md)).
 
 Map: limits from "Limits"; clients from "Client by client"; Arabic
 from "Arabic"; the script from "Ran here"; choice from "Choosing".

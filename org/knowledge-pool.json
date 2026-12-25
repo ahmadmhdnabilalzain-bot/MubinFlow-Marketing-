@@ -666,7 +666,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2136,
-   "bytes": 10736113
+   "bytes": 10736053
   },
   "social-content/studies": {
    "files": 2386,
@@ -14625,9 +14625,9 @@
       "email-signature-clients.md": [
        "Email signatures: what each mail client does to...",
        "Verified: 2026-12-14 (Gmail and Microsoft help...",
-       "ca083a983f809e6f",
+       "183063bba0174723",
        "studies",
-       6176
+       6116
       ],
       "ghostscript-pdfx-switches.md": [
        "Ghostscript for PDF/X: switches, colour strateg...",

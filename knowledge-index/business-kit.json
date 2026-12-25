@@ -1007,20 +1007,20 @@
   ]},
   {"file":
    "email-signature-clients.md",
-   "hash":"f3b3a05ac0",
+   "hash":"b43825c934",
    "tags":[
    "outlook","client","signature","arabic","mail","microsoft","roaming",
    "signatures"
   ],"sections":[
    [1,1,"Email signatures: what each mail client does to them"],
-   [21,2,"Limits"],
-   [28,2,"Roaming and central signatures"],
-   [63,2,"Client by client"],
-   [89,2,"Arabic"],
-   [98,2,"Ran here"],
-   [105,2,"Worked example (invented)"],
-   [113,2,"Choosing"],
-   [125,2,"Quality gate"]
+   [20,2,"Limits"],
+   [27,2,"Roaming and central signatures"],
+   [62,2,"Client by client"],
+   [88,2,"Arabic"],
+   [97,2,"Ran here"],
+   [104,2,"Worked example (invented)"],
+   [112,2,"Choosing"],
+   [124,2,"Quality gate"]
   ]},
   {"file":
    "ghostscript-pdfx-switches.md",
