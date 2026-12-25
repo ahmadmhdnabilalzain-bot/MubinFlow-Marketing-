@@ -20,7 +20,8 @@ const fields = (platforms: string[]) => ({
   goal: "visits", emirates: ["dubai"], languages: ["english"],
   monthlyAdBudgetAed: 9000, tier: null,
   accounts: { "snapchat-profile": UUID, "linkedin-page": "107655573",
-    "linkedin-admin": "yes" } });
+    "linkedin-admin": "yes", "meta-page": "yes",
+    "tiktok-identity": "yes", "x-payment": "yes" } });
 const ORDER = { id: "o-1", service: "paid-social" };
 
 async function world(zernio: boolean) {
@@ -117,5 +118,27 @@ describe("the shape read from the client's own stored file", () => {
     expect(await fileShape(h)(CLIENT, put.ref)).toMatchObject({
       width: 1080, height: 1920 });
     expect(await fileShape(h)(CLIENT, "no/such/file.png")).toBeUndefined();
+  });
+});
+
+describe("a Snapchat file already given", () => {
+  const give = async (size: string) => {
+    const { h, forms } = await world(true);
+    const file = path.join(mkdtempSync(path.join(tmpdir(), "s-")), "a.png");
+    execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i",
+      `color=c=red:s=${size}`, "-frames:v", "1", file]);
+    const put = await h.ports.files.put(CLIENT, { purpose: "media",
+      extension: "png", bytes: new Uint8Array(readFileSync(file)) });
+    if (!put.ok) throw new Error(put.message);
+    vi.spyOn(h.ports.store, "get").mockImplementation((async (_c: string,
+      kind: string) => kind === "intake" ? { ok: true,
+      record: { files: [{ ref: put.ref }] } }
+      : { ok: false }) as never);
+    await forms.save(CLIENT, "o-1", fields(["snapchat"]));
+    return adsFormGate(h).readyToPay(CLIENT, ORDER);
+  };
+  it("is checked before payment", async () => {
+    expect(await give("1920x1080")).toMatch(/9:16.*untick Snapchat/);
+    expect(await give("1080x1920")).toBeUndefined();
   });
 });

@@ -3,7 +3,7 @@
 // and show only when it is ticked, and nothing asks for a pixel or app.
 import { prerender } from "react-dom/static";
 import { describe, expect, it, vi } from "vitest";
-import { ADS_NEEDS } from "@payroll/contract";
+import { ADS_MINIMUMS, ADS_NEEDS } from "@payroll/contract";
 
 const now = vi.hoisted(() => ({ lang: "en", ready: [] as string[] }));
 vi.mock("next-intl/server", () => ({
@@ -36,21 +36,29 @@ describe("the ads form page", () => {
   });
   it("asks each platform's questions beside it, hidden until ticked",
     async () => {
-      const html = await page(["snapchat", "linkedin", "reddit"]);
+      const html = await page(["meta", "tiktok", "snapchat", "linkedin",
+        "x", "reddit"]);
       for (const n of ADS_NEEDS) {
         expect(html).toContain(`name="${n.field}"`);
         expect(html).toContain(n.ask);
       }
       expect(html).toContain("group-has-[[name=platform]:checked]/p:grid");
-      expect((await page(["meta"])).includes('name="snapchat-profile"'))
+      expect((await page(["google"])).includes('name="meta-page"'))
         .toBe(false);
     });
   it("says Google's ad is a search ad that promises no sale", async () => {
     const html = await page(["google"]);
     expect(html).toContain("search ad that sends people to your page");
   });
-  it("names the daily minimums", async () => {
-    const html = await page(["snapchat", "linkedin"]);
+  it("says what Snapchat's own picture must be", async () => {
+    expect(await page(["snapchat"])).toContain("upright (9:16)");
+    expect(await page(["meta"])).not.toContain("upright (9:16)");
+  });
+  it("names every daily minimum of the table", async () => {
+    const html = await page(["snapchat", "linkedin", "tiktok"]);
+    for (const [, m] of Object.entries(ADS_MINIMUMS)) {
+      expect(html).toContain(`AED ${m.aed} a day`);
+    }
     expect(html).toContain("AED 37 a day");
     expect(html).toContain("AED 5 a day");
   });

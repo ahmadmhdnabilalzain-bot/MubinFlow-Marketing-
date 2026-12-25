@@ -18,6 +18,7 @@ afterAll(async () => { await w?.kit.close(); });
 const ticked = () => {
   const f = new FormData();
   for (const [k, v] of Object.entries({ platform: "meta",
+    "meta-page": "yes",
     goal: "awareness", emirate: "dubai", language: "english",
     budget: "5000", tier: "" })) f.append(k, v);
   return f;

@@ -15603,12 +15603,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 28,
+   "rules": 30,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
     "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: LinkedIn AED \","
+    "platform: TikTok AED 74 \","
    ],
    "check": "code",
    "evidence": [
@@ -21804,8 +21804,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-limits.test.ts",
-    "packages/contract/tests/marketing-product-ids-walk.test.ts"
+    "packages/contract/tests/marketing-ads-needs.test.ts",
+    "packages/contract/tests/marketing-limits.test.ts"
    ]
   },
   {
@@ -21820,6 +21820,22 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/review-ads-form.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-ads-needs.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// What a client must have, or answer, before we can start ",
+    "an ad on a ⏎ // platform: a client never pays for what we ",
+    "cannot start. One table,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -27804,7 +27820,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-goal-table.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/ads-needs-host.test.ts"
    ]
   },
   {
@@ -27819,7 +27836,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-goal-table.test.ts",
-    "packages/host-prod/tests/ads-new-writers.test.ts"
+    "packages/host-prod/tests/ads-needs-host.test.ts"
    ]
   },
   {

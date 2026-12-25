@@ -41,7 +41,8 @@ function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
 
 /** Snapchat shows a full screen: 9 by 16, and a picture of 5 MB at
  * most (docs.zernio.com/platforms/snapchat-ads/create-ads). */
-async function snapUnfit(d: ZernioPortDeps, client: string,
+export async function snapUnfit(d: Pick<ZernioPortDeps, "shape">,
+  client: string,
   media: NonNullable<AdsCreative["media"]>): Promise<string | undefined> {
   const s = await d.shape?.(client, media.file);
   if (!s) return "the shape of your file could not be read";

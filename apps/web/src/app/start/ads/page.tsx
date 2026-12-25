@@ -38,8 +38,10 @@ const en = {
   leadLink: "Enquiries and bookings: the page people go to (https://)",
   googleNote: "On Google your ad is a search ad that sends people to "
     + "your page. It promises no enquiry, booking or sale.",
-  minimums: "The least your budget must give each platform: LinkedIn "
-    + "AED 37 a day, Snapchat AED 5 a day.",
+  minimums: "The least your budget must give each platform: TikTok "
+    + "AED 74 a day, LinkedIn AED 37 a day, Snapchat AED 5 a day.",
+  snapFile: "If you give us your own picture or film for Snapchat, it "
+    + "must be upright (9:16); a picture at most 5 MB.",
   choose: "Choose",
   yes: "Yes",
   no: "No",
@@ -106,6 +108,10 @@ export default async function AdsForm({ searchParams }:
           {p === "google" && ready.has(p)
             ? <p className="app-t-small m-0">{w.googleNote}</p> : null}
           {ready.has(p) ? <Needs platform={p} w={w} was={was} /> : null}
+          {p === "snapchat" && ready.has(p)
+            ? <p className="app-t-small m-0 hidden
+              group-has-[[name=platform]:checked]/p:block">{w.snapFile}</p>
+            : null}
         </div>)}
       </fieldset>
       <label className="grid gap-1">{w.goal}
