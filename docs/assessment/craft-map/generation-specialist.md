@@ -137,8 +137,7 @@ it meets the bar of LEDGER 4gt.
   frameworks/accept-rows.md.
 - T41 Fault catalogue and causes: HELD. frameworks/fault-catalogue.md,
   fault-causes*.md.
-- T42 Prompt method and evidence: HELD. frameworks/prompt-method*.md,
-  prompt-method-evidence.md.
+- T42 Prompt method and evidence: HELD. frameworks/prompt-method*.md.
 - T43 Judging output and scoring: HELD. media-generation/judging.md,
   scoring-sheet.md.
 - T44 Automated checks on generated media (flicker, identity): HELD.
