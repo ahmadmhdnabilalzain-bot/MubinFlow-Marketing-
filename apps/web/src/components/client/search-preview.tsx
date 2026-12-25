@@ -1,12 +1,10 @@
 // The change set the client reads, with its two buttons (LEDGER 4ry,
 // 4sy): approve it, or send comments for a revision round. The
 // items come in the client's language; nothing here is about us.
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { approveSearch, commentSearch } from
   "../../app/client/search-actions";
-import { appLine } from "../../lib/app-lines";
-import { withBase } from "../../lib/base-path";
 import type { SearchView } from "../../server/search-doors-node";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
@@ -25,7 +23,6 @@ const MUTED = `${SM} text-ink-2`;
 export async function SearchPreview({ v }: { v: Found }) {
   const t = await getTranslations("me.messages");
   const tone = v.state === "waiting" ? "warn" : "neutral";
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
   return <div className="grid gap-4">
     <div className="flex items-center gap-2">
       <h1 className={"text-xl font-semibold leading-relaxed "
@@ -52,10 +49,6 @@ export async function SearchPreview({ v }: { v: Found }) {
       {v.approvedBy === "silence"
         ? t("approvedBySilence", { hours: v.hours })
         : t("approvedByClient")}</p> : null}
-    {v.download ? <a href={withBase(
-      `/client/messages/download/search/${v.id}`)} data-testid="search-zip"
-      className={"inline-flex min-h-11 items-center font-medium underline "
-        + SM}>{appLine("app-logo", "download", lang)}</a> : null}
     {v.state === "waiting" ? <div className="grid gap-3">
       <form action={approveSearch}>
         <input type="hidden" name="order" value={v.id} />

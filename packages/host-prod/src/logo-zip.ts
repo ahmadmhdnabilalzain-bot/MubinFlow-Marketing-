@@ -1,4 +1,4 @@
-// Where a zip the host makes is kept so the client can download it
+// Where a delivered logo kit is kept so the client can download it
 // (LEDGER 4qt): the web download reads one file for each zip, named by
 // its sha256, under MARKETING_ZIPS_DIR (or `zips` in the run folder),
 // and the reference `zips/<client>/<sha256>.zip`. The same layout as
@@ -16,7 +16,7 @@ const root = () => process.env["MARKETING_ZIPS_DIR"]
     "zips");
 
 /** Keeps the zip for the client once and answers its reference. */
-export function keepHostZip(client: string, bytes: Uint8Array): string {
+export function keepLogoZip(client: string, bytes: Uint8Array): string {
   if (!CLIENT.test(client)) throw new Error("not a client id");
   const h = createHash("sha256").update(bytes).digest("hex");
   const dir = path.join(root(), client);

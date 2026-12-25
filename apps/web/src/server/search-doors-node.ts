@@ -18,8 +18,6 @@ export type SearchView =
     state: "preparing" | "waiting" | "approved";
     approvedBy?: "client" | "silence"; canComment: boolean;
     revised: number; arabicShown: boolean; hours: number;
-    /** The delivery pack is ready to download. */
-    download?: true;
     items: { id: string; section: string; level: string; owner: string;
       title: string; fix: string; where: string[] }[];
     fix?: FixView };
@@ -65,18 +63,6 @@ export function fixViewOf(o: SearchOrder, lang: Lang): FixView | undefined {
       left: w("left", { count: f.left?.length ?? 0 }) } };
 }
 
-/** The stored pack of an order: only once it is paid and approved. */
-const packOf = (o: SearchOrder) => o.paid
-  && o.done.includes("client-approval") && o.zip?.ref
-  ? { name: o.zip.name, ref: o.zip.ref } : null;
-
-/** The pack of this client's own order, or null. */
-export async function searchPackOf(records: ServiceRecords,
-  client: string, id: string) {
-  const o = await records.get<SearchOrder>(COLLECTION, `${client}/${id}`);
-  return o && o.client === client ? packOf(o) : null;
-}
-
 /** What the client reads of their change set, in their language. */
 export async function searchViewOf(records: ServiceRecords,
   client: string, id: string, lang: Lang): Promise<SearchView> {
@@ -95,7 +81,6 @@ export async function searchViewOf(records: ServiceRecords,
       id: i.id, section: i.section, level: i.level, owner: i.owner,
       title: i.title[lang], fix: i.fix[lang],
       where: i.evidence.map((e) => e.url).slice(0, 5) })),
-    ...(packOf(o) ? { download: true as const } : {}),
     ...(fixViewOf(o, lang) ? { fix: fixViewOf(o, lang)! } : {}) };
 }
 

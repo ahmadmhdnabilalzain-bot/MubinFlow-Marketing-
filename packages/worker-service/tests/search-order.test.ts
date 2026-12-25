@@ -67,16 +67,6 @@ describe("the search order", () => {
     expect(o.set?.items.map((i) => i.section).sort()).toEqual(["geo",
       "local", "onpage", "technical"]);
   });
-  it("records where the host kept the pack the client downloads",
-    async () => {
-      const o = paidOrder();
-      await approved(o, { ...ports(),
-        storeZip: async () => "zips/c1/kept.zip" });
-      expect(o.zip?.ref).toBe("zips/c1/kept.zip");
-      const bare = paidOrder();
-      await approved(bare, ports());
-      expect(bare.zip).not.toHaveProperty("ref");
-    });
   it("stops at the client's steps", async () => {
     const o = newOrder("S-2", "c1", "https://client.example/", false,
       undefined, ["en", "ar"]);
