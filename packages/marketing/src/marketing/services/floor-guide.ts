@@ -50,6 +50,7 @@ import {
 } from "./floor-guide-limits";
 import { MARKETING_FLOOR_GATE_FIXES_MAX } from "./floor-guide-limits";
 import { marketingUncapped } from "./claude-uncapped";
+import { floorAlarmWords, floorWriterConfirms } from "./floor-guide-stops";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 
@@ -61,6 +62,8 @@ export type MarketingFloorGuidelinesIn = {
   checker: MarketingCouncilMember;
   /** The managing director's seat: rules a talk that goes up. */
   ruler: MarketingCouncilMember;
+  /** Told when the managing director has to write. */
+  alarm?: (words: string) => void;
   /** The instant now, ISO; a test sets its own. */
   now?: () => string;
   signal?: AbortSignal;
@@ -198,11 +201,11 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   study: MarketingFloorStudy, r: MarketingFloorRound,
   back: FloorBack | undefined, signal: AbortSignal,
   budget: FloorBudget, known: Map<string, string>, talks: FloorTalks,
-  last: boolean): Promise<Step> {
+  last: boolean, by = i.writer): Promise<Step> {
   const spend = (usd: number) => { r.costUsd += usd; };
-  const w: Seat = { m: i.writer, phase: "floor-guideline",
+  const w: Seat = { m: by, phase: "floor-guideline",
     system: FLOOR_WRITER_SYSTEM, signal, spend, budget,
-    ...keep(i.partsDir, i.writer.model) };
+    ...keep(i.partsDir, by.model) };
   let draft: MarketingFloorDraft;
   let said: string;
   try { ({ draft, said } = await drafted(i, study, back, w)); } catch (e) {
@@ -289,22 +292,36 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
     const r: MarketingFloorRound = { round: n, problems: [], refused: [],
       costUsd: 0, checked: false, dropped: [] };
     rounds.push(r);
+    // after its fixes the writer is relieved: the managing director writes
+    const byBoss = slips >= MARKETING_FLOOR_GATE_FIXES_MAX + 1;
+    const by = byBoss ? i.ruler : i.writer;
+    if (byBoss) i.alarm?.(floorAlarmWords(n, cost()));
     const s = await oneRound(i, study, r, back, signal, budget,
-      known, talks, sent >= MARKETING_FLOOR_ROUNDS_BACK_MAX);
+      known, talks, sent >= MARKETING_FLOOR_ROUNDS_BACK_MAX, by);
     talks.file(i.partsDir);
     if (s.next === "held") return held(s.why);
     if (s.next === "accepted") {
+      const no = byBoss ? await confirmedByWriter(i, r, s.draft, signal,
+        budget) : null;
+      if (no !== null) return held(no);
       return accept(i, study, s.draft, rounds, sent, cost(), talks);
     }
     // A draft that fails a gate was never judged: it is fixed, but it is
     // not a round back (run 11 spent one of four on a made-up site).
     if (r.checked) sent += 1; else slips += 1;
-    if (slips > MARKETING_FLOOR_GATE_FIXES_MAX) {
-      return held(`after ${MARKETING_FLOOR_GATE_FIXES_MAX} fixes the draft `
-        + `still fails the gates: ${r.problems.slice(0, 3).join("; ")}`);
-    }
     back = s.back;
   }
+}
+
+function confirmedByWriter(i: MarketingFloorGuidelinesIn,
+  r: MarketingFloorRound, draft: MarketingFloorDraft, signal: AbortSignal,
+  budget: FloorBudget): Promise<string | null> {
+  const w: Seat = { m: i.writer, phase: "floor-guideline",
+    system: FLOOR_WRITER_SYSTEM, signal, budget,
+    spend: (usd: number) => { r.costUsd += usd; },
+    ...keep(i.partsDir, i.writer.model) };
+  return floorWriterConfirms((p, shape, read) =>
+    kept(w, p, undefined, undefined, shape, read), draft);
 }
 
 function accept(i: MarketingFloorGuidelinesIn, study: MarketingFloorStudy,

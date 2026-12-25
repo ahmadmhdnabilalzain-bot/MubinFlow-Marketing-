@@ -158,7 +158,7 @@ async function live(m, { root, job, seats, o }) {
   const parts = path.resolve(o['parts-dir']
     ?? path.join(here, 'lab/w-floor-guide/parts'));
   const run = await m.marketingFloorGuidelines({ root, ...seats,
-    partsDir: parts });
+    partsDir: parts, alarm: (words) => console.log(words) });
   if (o.out) fs.writeFileSync(o.out, `${JSON.stringify(run, null, 1)}\n`);
   // the run is the five steps in its own form: file its loop record
   fs.writeFileSync(path.join(parts, 'loop.json'), JSON.stringify(

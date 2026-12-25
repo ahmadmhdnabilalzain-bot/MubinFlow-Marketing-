@@ -190,7 +190,7 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/media-gen/src/takes-rate.ts:MAX_LINE_FACTOR",
     "packages/media-gen/src/take-check.ts:WER_MAX",
   ]],
-  ["ends a paid lab run past it: waits for the lead's ruling", [
+  ["hands the work on past it: a come-back or the managing director", [
     "packages/marketing/src/marketing/services/"
       + "floor-guide-limits.ts:MARKETING_FLOOR_GATE_FIXES_MAX",
     "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_FAILURES_MAX",

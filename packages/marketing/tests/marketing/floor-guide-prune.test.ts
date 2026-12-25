@@ -158,17 +158,51 @@ describe("a draft that fails a gate is not a round back", () => {
       expect(w.calls).toHaveLength(6);
       expect(out.rounds.filter((r) => r.checked)).toHaveLength(4);
     });
-  it("holds a writer whose drafts keep failing the gates", async () => {
+  // after the fixes the draft goes to the managing director: the study
+  // does not end on a count (the lead's ruling)
+  const confirms = (ok: boolean) => JSON.stringify({ confirm: ok,
+    words: "my words" });
+  const stuck = (root: string, ok = true) => writerOn((_n, c) =>
+    c.prompt.startsWith("Confirm the draft") ? confirms(ok)
+      : JSON.stringify(stray(root)));
+  const boss = (root: string) => writerOn(() =>
+    JSON.stringify(goodDraft(studyOf(root).sites)));
+  const run = (root: string, w: ReturnType<typeof writerOn>,
+    extra: object = {}) => marketingFloorGuidelines({ root, writer: w,
+    ruler: boss(root), checker: checkerOn((_, k) => verdicts(k.prompt)),
+    now: NOW, ...extra });
+  it("has the managing director write after two fixes", async () => {
     const root = floorRoot();
-    const w = writerOn(() => JSON.stringify(stray(root)));
-    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
-      root, writer: w,
-      checker: checkerOn(() => "{}") });
+    const w = stuck(root);
+    const said: string[] = [];
+    const out = await run(root, w, { alarm: (x: string) => said.push(x) });
+    expect(out.status).toBe("accepted");
+    expect(w.calls.filter((c) => !c.prompt.startsWith("Confirm")))
+      .toHaveLength(3);
+    expect(w.calls.at(-1)!.prompt).toContain("Confirm the draft");
+    expect(said.join(" ")).toMatch(/managing director.*USD/);
+  });
+  it("holds after two asks when the writer will not confirm", async () => {
+    const root = floorRoot();
+    const w = stuck(root, false);
+    const out = await run(root, w);
     expect(out.status).toBe("held");
-    expect(w.calls).toHaveLength(3);
-    if (out.status === "held") {
-      expect(out.why).toMatch(/after 2 fixes the draft still fails/);
-    }
+    expect(out.status === "held" && out.why).toContain("not confirmed");
+    expect(w.calls.filter((c) => c.prompt.startsWith("Confirm")))
+      .toHaveLength(2);
+  });
+  it("does not end because the director's drafts fail too", async () => {
+    const root = floorRoot();
+    const w = stuck(root);
+    let n = 0;
+    const slow = writerOn(() => JSON.stringify(n++ < 4 ? stray(root)
+      : goodDraft(studyOf(root).sites)));
+    const said: string[] = [];
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      ruler: slow, checker: checkerOn((_, k) => verdicts(k.prompt)),
+      now: NOW, alarm: (x: string) => said.push(x) });
+    expect(out.status).toBe("accepted");
+    expect(said).toHaveLength(5);
   });
 });
 
