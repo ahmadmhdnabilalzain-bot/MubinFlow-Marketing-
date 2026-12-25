@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T06:34Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T06:44Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -20,16 +20,16 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    ours. Jobs with no agent, 670 files not read by line: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
    2b603736. RULE: code writes no words for an agent; missing = refused.
-   To join: c2 6828e02a, b2 25ed710a, q2 7eaf52c2, then d (c1e44b07 is
-   REFUSED: closed a talk without its opener), e, f, k, j2 (tools faults),
-   n2 (apps/web build BROKEN: tsx in tools/lib/talks.mjs, `npm run build`
-   must pass); then FROZEN. Tools reviewer reads the unread callers.
+   After a ruling a side's NO closes nothing (C and J build it). In, not
+   pushed: c2 6828e02a, j2 430dd2c8, n2 35d75fcf (app builds again), q2.
+   To join: d (next head after deb202b2), e, f, k; `npm run build` must
+   pass; then FROZEN. Tools reviewer reads the unread callers.
    Reds: H, docs/verification/loop-reds.md. P recounts on the join.
 3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` a23478bb
    (2gAiQEg8oUhH1EZipz, tools and org reds); packages and apps reds and
    landing-page-build out: 2dcDznHVwUcBBfXqFQ `w-services-reds` 72489e7e.
    To join: review-clear 054a3c0f, ads 13a94087 (upload of the client's ad
-   picture in), packages 65c8e165 (scrub going on), gone-packs 9ff0a0f8.
+   picture in), packages 1e603d3a (scrub going on), gone-packs cddace1f.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops`: trial of 790ba6dc and
 2b603736, then the frozen loops, then services; the eight names out of
