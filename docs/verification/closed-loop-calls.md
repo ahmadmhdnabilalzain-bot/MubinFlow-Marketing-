@@ -27,7 +27,7 @@ Unpaid: every seat was a stand-in and no model was called. Made by
   likely high. No talk call has been recorded live.
 - Prices are `tools/lib/usage-prices.json`.
 
-Counted at d862048dac. 60 of 60 rows ran.
+Counted at 1176b29380. 60 of 60 rows ran.
 
 ## Extra calls per order
 
@@ -40,12 +40,12 @@ too, so not in the extra.
 
 | Order | All well | Every talk 1 round | Every talk, most | Rework |
 |---|---|---|---|---|
-| website, one order | 15 ($0.41) | 68 ($4.81) | 517 ($55.42) | 4/197/539 |
-| logo, one order | 0 ($0.00) | 5 ($0.60) | 72 ($8.97) | 1/32/85 |
-| social, 12 posts | 15 ($0.67) | 79 ($7.24) | 756 ($93.72) | 0/300/825 |
-| social, 24 posts | 27 ($1.06) | 127 ($10.91) | 1188 ($143.69) | 0/468/1281 |
-| search, one month | 2 ($0.15) | 24 ($2.71) | 261 ($35.04) | 1/109/302 |
-| paid ads, one month | 3 ($0.27) | 36 ($4.16) | 390 ($52.58) | 0/160/446 |
+| website, one order | 15 ($0.68) | 68 ($5.33) | 486 ($33.19) | 4/166/570 |
+| logo, one order | 0 ($0.00) | 5 ($0.60) | 67 ($5.18) | 1/27/90 |
+| social, 12 posts | 15 ($1.10) | 79 ($8.09) | 707 ($58.50) | 0/251/874 |
+| social, 24 posts | 27 ($1.89) | 127 ($12.56) | 1115 ($91.90) | 0/395/1354 |
+| search, one month | 2 ($0.19) | 24 ($2.78) | 241 ($20.19) | 0/88/323 |
+| paid ads, one month | 3 ($0.31) | 36 ($4.22) | 360 ($30.16) | 0/130/476 |
 
 ## The app's own channels, one talk each
 
@@ -55,14 +55,14 @@ Apart from the orders. Turns, not calls; money from usage records.
 |---|---|---|---|---|
 | intake-watch | 0 ($0.00) | 2 ($0.41) | 5 ($1.02) | 0/0/0 |
 | intake-review | 0 ($0.00) | 2 ($0.39) | 9 ($1.78) | 0/0/0 |
-| consult | 0 ($0.00) | 2 ($0.28) | 8 ($1.10) | 0/0/0 |
+| consult | 0 ($0.00) | 2 ($0.38) | 8 ($1.52) | 0/0/0 |
 | meeting-decisions | 1 ($0.19) | 3 ($0.57) | 8 ($1.52) | 0/0/0 |
 | meeting-action | 0 ($0.00) | 2 ($0.39) | 9 ($1.78) | 0/0/0 |
 | council | 1 ($0.14) | 3 ($0.41) | 8 ($1.10) | 0/0/0 |
 | hand-over | 1 ($0.19) | 3 ($0.57) | 8 ($1.52) | 0/0/0 |
-| review-point | 0 ($0.00) | 2 ($0.39) | 9 ($1.78) | 0/0/0 |
-| return | 0 ($0.00) | 2 ($0.27) | 9 ($1.22) | 0/0/0 |
-| all of them | 3 ($0.52) | 21 ($3.69) | 73 ($12.81) | 0/0/0 |
+| review-point | 0 ($0.00) | 2 ($0.52) | 9 ($2.33) | 0/0/0 |
+| return | 0 ($0.00) | 2 ($0.39) | 9 ($1.78) | 0/0/0 |
+| all of them | 3 ($0.52) | 21 ($4.04) | 73 ($14.33) | 0/0/0 |
 
 ## Which rows each order passes
 
@@ -283,7 +283,7 @@ output size in the probe, r usage records, t turns only (records).
 | open-talk | ask | 0/0/1 | 0/2/7 | o |
 | loop-review | work | 1/2/6 | 0/1/3 | o |
 | rule-read | refusal | 0/0/3 | 0/2/6 | o |
-| approval-return | refusal | 0/0/4 | 0/3/6 | r |
+| approval-return | refusal | 0/0/3 | 0/2/7 | o |
 | approval-consult | ask | 0/0/3 | 0/2/5 | o |
 | second-read | refusal | 0/1/5 | 0/0/3 | r |
 | page-review | refusal | 0/0/3 | 0/2/6 | o |
@@ -296,7 +296,7 @@ output size in the probe, r usage records, t turns only (records).
 | picture-judge | refusal | 0/1/5 | 0/1/4 | o |
 | people-judge | refusal | 0/0/3 | 0/2/6 | o |
 | app-look | work | 0/0/3 | 1/3/5 | o |
-| film-seats | work | 0/0/3 | 0/2/4 | r |
+| film-seats | work | 0/0/3 | 0/2/4 | o |
 | film-bar | work | 0/0/3 | 0/1/2 | r |
 | stranger-buyer | work | 0/0/3 | 0/2/4 | r |
 | direction | work | 1/2/6 | 0/1/2 | r |
@@ -320,14 +320,14 @@ output size in the probe, r usage records, t turns only (records).
 | attempt-judge | refusal | 0/2/9 | - | t |
 | reader-panel | refusal | 0/2/9 | - | t |
 | read-back-page | refusal | 0/0/3 | 0/2/6 | r |
-| search-change-set | work | 0/0/3 | 1/3/5 | r |
+| search-change-set | refusal | 0/0/3 | 0/2/6 | r |
 | ad-reading | refusal | 0/2/9 | - | t |
 | intake-watch | refusal | 0/2/5 | - | t |
 | lesson | work | 1/3/8 | - | t |
 | build-review | refusal | 0/2/9 | - | t |
 | support | work | 1/3/8 | - | t |
 | studies-choice | work | 1/2/6 | 0/1/2 | o |
-| make-return | refusal | 0/1/5 | 0/1/2 | o |
+| make-return | refusal | 0/0/4 | 0/1/3 | o |
 | concept-edit | work | 1/2/6 | 0/1/2 | o |
 
 ## Who speaks in each row
@@ -341,7 +341,7 @@ output size in the probe, r usage records, t turns only (records).
 - meeting-decisions: cd cw md
 - meeting-action: cw cd md
 - council: a b md
-- floor-guide: cd wd md
+- floor-guide: wd cd md
 - team-queue: am om md
 - open-talk: wd cw md
 - loop-review: cw qr md
@@ -374,7 +374,7 @@ output size in the probe, r usage records, t turns only (records).
 - interaction-score: cd qr md
 - module-review: wd qr om
 - interaction-trial: wd cd md
-- media-review: cmp cd md
+- media-review: fe cd md
 - pair-judge: ld cd md
 - lettering-judge: gd cd md
 - intake-review: co am md
@@ -398,19 +398,18 @@ output size in the probe, r usage records, t turns only (records).
 - ae arabic-editor (sonnet 5.6)
 - b beta (stand-in seat)
 - co client-onboarding (opus 5.6)
-- cmp compositor (sonnet 5.6)
 - cw copywriter (sonnet 5.6)
 - cd creative-director (opus 5.6)
-- fe film-editor (sonnet 5.6)
+- fe film-editor (opus 5.6)
 - gs generation-specialist (opus 5.6)
 - gd graphic-designer (opus 5.6)
 - gr gulf-reader (sonnet 5.6)
 - ld logo-designer (sonnet 5.6)
 - md managing-director (opus 5.6)
 - ma marketing-analyst (sonnet 5.6)
-- ms marketing-strategist (sonnet 5.6)
+- ms marketing-strategist (opus 5.6)
 - om operations-manager (sonnet 5.6)
 - pl performance-lead (sonnet 5.6)
-- qr quality-reviewer (sonnet 5.6)
+- qr quality-reviewer (opus 5.6)
 - ss seo-specialist (sonnet 5.6)
 - wd web-developer (sonnet 5.6)
