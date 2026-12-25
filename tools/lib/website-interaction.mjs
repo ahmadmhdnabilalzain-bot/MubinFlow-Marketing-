@@ -18,6 +18,7 @@ import { claimGeneration } from './generation-lift.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
 import { judgeTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { talkProblems, unsettled } from './talks.mjs';
 import { intakeOf, orderContext } from './order-context.mjs';
 import { dirOf } from './make-util.mjs';
@@ -190,13 +191,14 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     // the talk holds the reviewer's own reply, never a line of ours
     return { settled: score >= P.PASS, words: review.reply };
   };
-  const remake = async () => {
+  const remake = async (ruling) => {
     const { adjustments } = record.reviews.at(-1);
     now = await gated(ask, `adjust-${record.reviews.length}`, {
       role: 'creative-director', model: ctx.models.draft, actions: [
         'opening-interaction', 'live-3d-scene'], task: `${P.ADJUST_TASK}\n\n${
         data('the plan', JSON.stringify(now))}\n\n${data('the adjustments',
-        JSON.stringify(adjustments))}\n\n${planTask(c)}` }, faults);
+        JSON.stringify(adjustments))}\n\n${planTask(c)}${ruling
+        ? `\n\n${data('the manager ruled', ruling)}` : ''}` }, faults);
     // the line is for the talk, not part of the plan
     const { answer, ...revised } = now;
     now = revised;
@@ -210,10 +212,18 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     answerer: 'creative-director',
     // the plan handed over is a fact of code, nobody's speech
     about: `The plan is handed over, to be held to ${P.PASS}.`,
-    event: 'opener', look, remake, up: talkSeats(ask),
-    save: keep });
+    event: 'opener', look, remake, save: keep,
+    // the ruling goes to the director, who makes the plan once more
+    up: { ...talkSeats(ask),
+      act: onNewWork(() => record.plan, remake) } });
   }
   if (ruledStop(talk)) {
+    if (!talk.acted) {
+      throw new Error(`talk ${talk.id}: the ruling is not acted on: the `
+        + 'plan is held');
+    }
+    // what still fails after the ruled rework stops
+    if ((await look()).settled) return now;
     throw new Error(`the plan stays under ${P.PASS} and the ruling stops it:`
       + ' it goes to our own team, never to the client');
   }
