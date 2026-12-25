@@ -218,7 +218,6 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   frameworks/writing-for-screen.md, frameworks/verbal-hooks-retention.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/video-and-reel-scripts.md,
-  skills/copywriter/playbooks/radio-copy.md,
   skills/copywriter/frameworks/writing-for-screen.md,
   packages/engine/src/marketing/arabic-compare.ts
 - Gap: no timing tool for read time against a slot. Compare needs a transcript

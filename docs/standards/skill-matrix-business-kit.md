@@ -172,7 +172,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   arabic-check or reader-panel; every Arabic line stays
   attested-usage-pending in the manifest. Size M.
 
-### K05. Slide deck
+### K06. Slide deck
 
 - Mastery: a deck with a real master and named layouts that the
   client can edit, with text that splits to fit, not shrink.
@@ -190,7 +190,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   PowerPoint or Slides (no such app on the host) and design is not scored.
   Size M.
 
-### K06. vCard and QR that scan
+### K07. vCard and QR that scan
 
 - Mastery: a contact code that reads back to the exact payload, large
   enough, dark on light, with a quiet zone.
@@ -208,7 +208,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Gap: None for the code (qr and vcard tests pass, decode equals payload). A
   phone camera read is not part of the test.
 
-### K07. Email signature
+### K08. Email signature
 
 - Mastery: a signature that survives Outlook, Gmail and Apple Mail:
   table layout, inline style, alt text, small, Arabic block right to
@@ -228,7 +228,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   no check for tracked links yet. No mail client render is recorded; the host
   has none. Size M.
 
-### K08. Editable sources
+### K09. Editable sources
 
 - Mastery: the client's designer gets files they can edit: IDML with
   named swatches and styles, fonts by name only, bleed set.
@@ -259,7 +259,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Gap: the stamp is drawn (worker-service logo-stamp.ts) and brand-kit
   social.ts makes avatars; no review sheet score yet. Size M.
 
-### K10. Print hand-off and printer sheet
+### K11. Print hand-off and printer sheet
 
 - Mastery: files named, checked and sent with the printer's own
   sheet; CMYK stated honestly as a starting point.
@@ -278,7 +278,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   PDF/X-3 files are made through Ghostscript and say no validator has passed
   them. No validator and no printer acceptance. Size M.
 
-### K11. Design craft against leading studios
+### K12. Design craft against leading studios
 
 - Mastery: the kit looks like the work of a leading studio in the
   field, not a template filled in.
@@ -297,7 +297,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   direction and a default left. The scored trial of three kits needs
   automated readers (key, 4eg) and has not run. Size L.
 
-### K12. Arabic checked by machine on every kit file
+### K13. Arabic checked by machine on every kit file
 
 - Mastery: Every Arabic line in every file is read back, shaped and read for
   meaning by the automated readers, before it is handed on.
@@ -315,7 +315,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   calls neither on every file, and rasterising a PDF page for arabic-check
   is done by hand (Ghostscript). Size M.
 
-### K13. Stock, finish and the printer request
+### K14. Stock, finish and the printer request
 
 - Mastery: Chooses paper, weight and finish (spot UV, foil, emboss) for the
   use, and writes a request the client sends a UAE printer for a price; we
@@ -331,7 +331,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   skills/business-kit/frameworks/card-library.md
 - Gap: Pack text only; no request writer in business-kit. Size M.
 
-### K14. Changes after sign-off
+### K15. Changes after sign-off
 
 - Mastery: A change to one signed fact rebuilds only the files it touches and
   shows exactly what changed.
@@ -360,7 +360,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Gap: the PDF sets text as outlines to keep Arabic joins, so it has no
   text layer; the Word file carries real styles. Size L.
 
-### K16. Regulated sectors
+### K17. Regulated sectors
 
 - Mastery: Knows what a health, real estate, finance or education client may
   not print, and holds it until the authority's wording is on file.
@@ -376,7 +376,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Gap: Health needs a compliance sign; the gate does not use the engine's
   sector rules or the permit formats for real estate or finance. Size M.
 
-### K17. Finding the idea and leaving the default
+### K18. Finding the idea and leaving the default
 
 - Mastery: states the average version of the job, writes six to ten
   one-line directions, builds two, and picks the stronger for a reason
@@ -390,7 +390,6 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   studied layout.
 - State: partly built
 - Backed by: skills/business-kit/playbooks/find-the-direction.md,
-  skills/business-kit/frameworks/studied-profiles.md,
   skills/business-kit/frameworks/studied-cards.md,
   skills/taste/defaults.md,
   evals/business-kit/scenarios.md,
@@ -398,7 +397,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Gap: Pack and evals only; no code builds a direction. The scored run needs
   the key (4eg) and has not happened. Size M.
 
-### K18. Justified Arabic by kashida
+### K19. Justified Arabic by kashida
 
 - Mastery: fills a justified Arabic column at chosen joins, never by
   stretched spaces or letter-spacing, and leaves names alone.

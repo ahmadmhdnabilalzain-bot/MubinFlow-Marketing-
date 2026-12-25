@@ -42,7 +42,7 @@ a person checked anything.
 
 The pack was rebuilt around studied work (idea sentence, make then
 filter, studied social, cards and profiles) and the choice note now
-sits in the template under Summary. Rows G18 to G20 are new and
+sits in the template under Summary. Rows G16 to G18 are new and
 teach those skills; G05 and G12 now name the judgement files they
 lean on. Where a row needs readers, they are automated readers on
 recorded answers (`LEDGER.md` 4er), so no row claims more than
@@ -50,7 +50,7 @@ recorded answers (`LEDGER.md` 4er), so no row claims more than
 
 ## Summary of state
 
-Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
+Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 
 ## Rows
 
@@ -279,22 +279,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: Hand-off rules are in packs; no automated developer or printer trial
   exists. Size M.
 
-### G14. Packaging and labels
-
-- Mastery: Lays out a pack, label or sticker with dielines, bilingual
-  mandatory text and finishing marks.
-- Proof task: Make a label for a food fixture with a dieline and Arabic and
-  English mandatory text.
-- Measured by: A dieline and label-text check (none exists).
-- Pass line: Dieline kept; both languages present; every mandatory line
-  is listed as the client's to confirm.
-- State: not built
-- Backed by: skills/graphic-designer/frameworks/packaging-and-finishing.md,
-  skills/graphic-designer/frameworks/sector-fmcg.md
-- Gap: Pack text only; no dieline or label writer. Size L. Packaging is not a
-  service we sell (settled): advice only.
-
-### G15. Editable layered sources
+### G13. Editable layered sources
 
 - Mastery: A client's own designer can open and edit the social and ad
   artwork, with live type named by font and swatches by name.
@@ -309,7 +294,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
   format. No layered social file; no design application here to open one. Size
   L.
 
-### G16. Mandatory marks and disclosures on artwork
+### G14. Mandatory marks and disclosures on artwork
 
 - Mastery: Places the permit number, licence line, advertiser mark or paid
   label the audience and channel need, large enough to read.
@@ -325,7 +310,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: The gates read copy; nothing measures a mark's size or place on the
   artwork. Size M.
 
-### G17. Batch production with automated checks
+### G15. Batch production with automated checks
 
 - Mastery: Turns one approved master into the whole weekly set for many
   clients, each checked before preview.
@@ -339,7 +324,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: Each check runs on one piece; no runner found that applies layout,
   safe-zone and contrast over a set and writes one report. Size M.
 
-### G18. One idea, routes and a reasoned pick
+### G16. One idea, routes and a reasoned pick
 
 - Mastery: every piece starts from an idea sentence a rival's name
   does not fit; the default is named and struck or kept with the
@@ -361,7 +346,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: No run on live readers yet; the key is written by hand and the
   readers see recorded answers only. Size S.
 
-### G19. Cards and small printed pieces
+### G17. Cards and small printed pieces
 
 - Mastery: a card, voucher, tag or invitation that works in a hand:
   one finish, one device, the stock and size chosen with the idea.
@@ -379,7 +364,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: Preflight reads files, not the feel in the hand; no stock
   proof. Size M.
 
-### G20. Pieces with pages
+### G18. Pieces with pages
 
 - Mastery: a presentation or deck that holds pace across
   spreads: one system, a rhythm of loud and quiet pages, read as a

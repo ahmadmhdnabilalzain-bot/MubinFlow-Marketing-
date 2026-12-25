@@ -678,27 +678,27 @@
   },
   "website/craft": {
    "files": 1604,
-   "bytes": 10360773
+   "bytes": 10360662
   },
   "logo-and-identity/craft": {
    "files": 845,
-   "bytes": 5646525
+   "bytes": 5645723
   },
   "social-content/craft": {
    "files": 1501,
-   "bytes": 9793604
+   "bytes": 9792741
   },
   "seo-geo/craft": {
    "files": 886,
-   "bytes": 6087038
+   "bytes": 6086261
   },
   "social-campaigns/craft": {
    "files": 1504,
-   "bytes": 9903127
+   "bytes": 9902334
   },
   "pictures-and-video/craft": {
    "files": 1427,
-   "bytes": 9607872
+   "bytes": 9606745
   },
   "website/order-steps": {
    "files": 56,
@@ -11787,9 +11787,9 @@
     "skill-matrix-business-kit.md": [
      "Skill matrix: the brand identity designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "7fba6f479e16391e",
+     "29463c7d0a5a7c63",
      "craft",
-     20111
+     20057
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
@@ -11815,16 +11815,16 @@
     "skill-matrix-compositing.md": [
      "Skill matrix: the film editor",
      "Version 4, 2026-12-11 (round 59: K16 and K17 ta...",
-     "94e73a09d013de46",
+     "de941861fa7f84e5",
      "craft",
-     20985
+     20915
     ],
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "25bba28e65d057fb",
+     "32a6c5ae4fc15d5e",
      "craft",
-     21550
+     21505
     ],
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
@@ -11836,9 +11836,9 @@
     "skill-matrix-creative-director.md": [
      "Skill matrix: the creative director",
      "Version 2, 2026-12-11 (round 58 finishing pass:...",
-     "86b44b73ccbb315e",
+     "7fbf5b6309a69283",
      "craft",
-     12371
+     12305
     ],
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
@@ -11850,9 +11850,9 @@
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "2c7b1876b755f6ca",
+     "191599559efe5ee4",
      "craft",
-     25999
+     25008
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
@@ -11864,9 +11864,9 @@
     "skill-matrix-graphic-designer.md": [
      "Skill matrix: the graphic designer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "05d9c17160778de9",
+     "c66d1c1b3d950073",
      "craft",
-     19056
+     18374
     ],
     "skill-matrix-gulf-reader.md": [
      "Skill matrix: the Gulf Arabic reader",
@@ -11941,9 +11941,9 @@
     "skill-matrix-seo-specialist.md": [
      "Skill matrix: the SEO specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "87909aeac4bfcd38",
+     "59604532aa2908f7",
      "craft",
-     24798
+     24132
     ],
     "skill-matrix-social-media-manager.md": [
      "Skill matrix: the social media manager",
