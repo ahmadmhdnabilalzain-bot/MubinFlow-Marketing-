@@ -60,8 +60,21 @@ talk seats stay (loop).
   no route to a model.
 - `tools/lib/talk-report.mjs`, `count-talk-calls.mjs`, the hand-over
   tables in `docs/verification/`: removed seats renamed.
+- `tools/lib/make-testkit.mjs`: the core's own join kept the call to
+  `answered` and dropped the function; restored from `be743fac15`.
 - `tools/pack-beat.mjs`, `media-review.test.mjs`, `named-calls.test.mjs`:
   new owner or role named.
+
+## Core at 8ddf66ab78
+
+- `tools/approvals-scenario.mjs` and its test: the core replaced them,
+  so they stay deleted (org had only adjusted them).
+- `packages/runner/tests/intake-watch.test.ts`: no model (org), the
+  loop's words.
+- `tools/lib/people-talk.mjs`: both imports; the judge's own model.
+- `org/monitor/line-caps.json`: org's side (the core changed no value).
+- `org/monitor/tool-bytes.json`: a measurement; take either side, then
+  `vitest run tool-subsets` in `packages/runner` writes it.
 
 ## After the merges
 
