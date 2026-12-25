@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T08:43Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T09:06Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -16,25 +16,26 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   24dee599 (GitHub run 51757036304, two reds known: talks.mjs:102 is J's,
-   p2-reviews third return the core's); next E 43f32321, H 38340093, web
-   2259b9cd, D's old records. Tools reviewer 2eyGofKkN6RMWLfFJC keeps the table
-   (accepted: casting, lettering, R4, R6, R7). SENT BACK: C w-talks-c3
-   07ea86c7 (copy review, screen choice), B w-talks-b3 82e55190, web R16. G
-   by hash only, J's talks shape. Two paid pictures a card IN ALL (4k); no
-   talk buys more makes than `main`. RULE: code writes no words for an
-   agent. Then FROZEN: Q journeys, P count of calls, R reads the join.
+   252d3a6a; next D 691a8113 (old consults read), Q f81f3182, E d0c43ca0,
+   then J (2h9orvwKfzN3Su1HbN: a no closes nothing, a ruling binds), then a
+   new GitHub run (51757036304 on 24dee599: reds given out). Tools reviewer
+   2eyGofKkN6RMWLfFJC keeps the table. OPEN: B two pictures a card IN ALL
+   (4k); C copy review; web 2cfYPrHtCimGnQSWG1: an event never answers a
+   question; core holds C and B unaccepted. G by hash only. RULE: code
+   writes no words for an agent. Then FROZEN: Q journeys, P count of
+   calls, R reads the join.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` 361f4b78 (f0405dd6 in GitHub run 51756154791). Sixteen
-   promises the code did not keep are being mended on that base: logo T
-   2gMXHuAxpNHLcRSbgh, search 2ehDAU9eN2GumQaRnf, social
-   2fJsWnxv1b2qqWE2mW, website 2dcDznHVwUcBBfXqFQ; judged by
-   2gWqNddtE8CPqP3A4U. Ads 2eRR9MBAvVreW15gMw: "Google Search" 5ce9b74a
-   done, YouTube as its own platform in work. All go to share 1 by hash.
+   `w-services-only-five` deabfc57 (run 51756154791 on f0405dd6: 13 red, all
+   given out; P 2gFGW8LK3XUjhKjAKr has the tools). grade and reviewLoop:
+   optional PAIR on website-build, builder states none. Sixteen promises
+   being mended: logo T 2gMXHuAxpNHLcRSbgh, search 2ehDAU9eN2GumQaRnf
+   e38ed65c, social 2fJsWnxv1b2qqWE2mW 326e4ec3, website 2dcDznHVwUcBBfXqFQ;
+   judge 2gWqNddtE8CPqP3A4U. Exams: L 2cfnmfnfSwqDsyZ7KA a6108810, new
+   questions 2ejzLyJih7An4ezfrB (patch file). Ads 2eRR9MBAvVreW15gMw: YouTube.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` e2757187: 23 + loops, names 0;
-.mjs scan for undeclared names on every join; last: the 17 shared files and
-w-talks-b2 0888b3ba. Then: the eight names out of this file; done briefs
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
+services tried on it, nine clashes ruled. Last: 17 shared files, w-talks-b2
+0888b3ba. Then: the eight names out of this file; done briefs
 deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held; no reply
 door for comments; old faults. HE DECIDES: ad pictures; HubSpot and Zoho;
 online payment on shops; the terms' "we check our delivery" (websites only).
@@ -93,7 +94,6 @@ Sonnet 5.6 and Opus 5.6 only (5bm). Nothing goes live before his yes.
   that page is public.
 
 TO ASK HIM with the prices: a post after its free round; working days.
-
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
