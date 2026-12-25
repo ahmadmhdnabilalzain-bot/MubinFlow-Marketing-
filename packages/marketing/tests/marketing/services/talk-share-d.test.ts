@@ -68,6 +68,13 @@ describe("floor-guide: the checker ends its own refusal", () => {
           { "general-speed": VAGUE })) });
       expect(out.status).toBe("accepted");
       expect(ruler.calls).toHaveLength(1);
+      // what it rules on: the guideline, its sector and sites, and why
+      // no client's words come into a guideline
+      for (const part of ["The signed brief, as data:", "floor guideline",
+        "sector", "sites studied", "no client's words",
+        "The work, as data:"]) {
+        expect(ruler.calls[0]!.prompt).toContain(part);
+      }
       expect(kinds(out.talks[0]!).slice(-3)).toEqual([
         "managing-director:ruling", "web-developer:confirm",
         "creative-director:confirm"]);

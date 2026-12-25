@@ -14,7 +14,7 @@ import {
   type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
-  marketingSaid,
+  marketingSaid, marketingSeenText,
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
@@ -47,6 +47,8 @@ export class FloorTalks {
   private readonly ruled = new Map<string, boolean>();
   /** What code itself found on a refusal: the ruler is told it. */
   private readonly found = new Map<string, string | undefined>();
+  /** The sector each guideline is for; "every sector" for a general one. */
+  private readonly sector = new Map<string, string>();
 
   constructor(private readonly now: () => string) {}
 
@@ -132,6 +134,9 @@ export class FloorTalks {
         FLOOR_TALK_CHECKER, marketingSaid(why), this.now(
           )));
     }
+    for (const s of draft.sectors) {
+      for (const g of s.guidelines) this.sector.set(g.id, s.sector);
+    }
     for (const [id, v] of bad) this.refuse(v, byId.get(id), last);
   }
 
@@ -182,6 +187,7 @@ export class FloorTalks {
         text: x.text })) }));
     const got = await marketingAsRuling(() => ask("ruler",
       `TALKS:\n${JSON.stringify(cases)}\n\n`
+      + `${marketingSeenText(this.seen(ids))}\n\n`
       + "Round 1: rule each: keep (the guideline stands as written) or "
       + `drop. Answer with JSON only: ${RULINGS}`, RULINGS,
     readRulings(ids)));
@@ -193,6 +199,19 @@ export class FloorTalks {
           keep));
     }
     await this.confirmRuled(ids, ask);
+  }
+
+  /** What the manager rules on beside the talks. */
+  private seen(ids: string[]) {
+    return {
+      brief: JSON.stringify({ for: "the floor guidelines every website "
+        + "page is built to", each: ids.map((id) => ({ "floor guideline": id,
+        sector: this.sector.get(id) ?? "every sector",
+        "sites studied": this.stands.get(id)?.sites ?? [] })) }),
+      client: "A floor guideline holds for every website: it is for no "
+        + "one order, so no client's words come into it.",
+      work: JSON.stringify(ids.map((id) => ({ id,
+        guideline: this.stands.get(id) ?? "already dropped" }))) };
   }
 
   /** Both sides say they have the ruling; they cannot refuse it. */
