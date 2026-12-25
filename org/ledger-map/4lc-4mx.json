@@ -798,7 +798,7 @@
    "tools/old-pool-cut.test.mjs",
    "tools/pack-services.test.mjs"
   ],
-  "why": "owner: packs follow the job's services (4on); since 5dt no agent opens one"
+  "why": "owner: packs follow the job's services (4on); 5dt: none now"
  },
  {
   "id": "4oo",
