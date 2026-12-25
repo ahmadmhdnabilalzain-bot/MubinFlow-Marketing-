@@ -31,3 +31,29 @@ export async function giveList(store: MarketingStore, client: string,
     : await store.create(client, "intake-chat", st);
   if (!w.ok) throw new Error(w.message);
 }
+
+/** The stand-in client's answers to every line of one service's list, for
+ * an order whose chat has not had the client's yes (5dp). What a chat of
+ * this order already holds stays as said; what sign-up prefilled counts
+ * as confirmed. */
+export async function completeList(store: MarketingStore, client: string,
+  order: string, service: string) {
+  const key = marketingChatKey(client, service as "website");
+  const had = await store.get(client, "intake-chat", key);
+  const mine: any = had.ok && had.record.order === order
+    ? had.record : undefined;
+  if (mine?.confirmedAt) return;
+  await giveList(store, client, order, service);
+  if (!mine) return;
+  const now = await store.get(client, "intake-chat", key);
+  if (!now.ok) throw new Error(now.message);
+  const got: any = now.record;
+  const floor = Object.fromEntries(Object.entries<object>(mine.floor)
+    .map(([f, v]) => [f, { said: "0", ...got.floor[f], ...v }]));
+  const kept = await store.replace(client, "intake-chat", { ...got,
+    ...mine, prefilled: got.prefilled, confirmedAt: got.confirmedAt,
+    deliverables: got.deliverables, assetsMissing: got.assetsMissing,
+    directionPicked: got.directionPicked,
+    floor: { ...got.floor, ...floor } }, now.version);
+  if (!kept.ok) throw new Error(kept.message);
+}
