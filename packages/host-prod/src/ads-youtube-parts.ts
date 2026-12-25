@@ -21,7 +21,7 @@ Promise<Parts> {
   }
   // the film is the approved ad's own, never a later form's
   const film = adsYoutubeId(c.film ?? "");
-  const site = form.accounts?.["youtube-site"];
+  const site = c.site;
   if (!film) return { mend: "media" as const,
     why: "the approved ad names no YouTube film" };
   if (!site) return { mend: "site" as const,

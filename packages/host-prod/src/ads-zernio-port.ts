@@ -21,6 +21,7 @@ import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
 import { partsOf } from "./ads-zernio-parts";
 import { youtubeParts } from "./ads-youtube-parts";
+import type { FilmLookup } from "./youtube-film";
 export { bodyOf } from "./ads-zernio-words";
 
 export const ZERNIO_WRITERS = ["meta", "tiktok", "youtube",
@@ -45,10 +46,14 @@ export type ZernioPortDeps = { key: string; http: Http;
   Promise<ZernioAccount | undefined>;
   /** An address the service can fetch the client's file from. */
   address(client: string, file: string): Promise<string | undefined>;
+  /** Looks at a film again before it is switched on. */
+  film?: FilmLookup;
   /** The client's own business name and website. */
   business(client: string): Promise<{ name: string; site?: string }> };
 type Record_ = { order: string; platform: AdsPlatform; endDate: string;
-  running?: boolean };
+  running?: boolean;
+  /** The YouTube film the campaign plays. */
+  film?: string };
 
 const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
   ({ ok: false, why, ...(mend ? { mend } : {}) });
@@ -226,10 +231,23 @@ Promise<AdsBuildAnswer> {
       ...(also.retry ? { retry: true } : {}) };
   }
   await d.records.put(BUILT, `${client}/${sent.id}`,
-    { order, platform: x, endDate } satisfies Record_);
+    { order, platform: x, endDate, ...(yt ? { film: (made.parts as {
+      youtubeVideoId: string }).youtubeVideoId } : {}) } satisfies Record_);
   return { ok: true, built: { platform: x, campaignId: sent.id,
     status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed,
     dailyOnly: true } };
+}
+
+/** A film can be made private or removed after the build. */
+async function filmStill(d: ZernioPortDeps, x: AdsPlatform, id: string) {
+  const seen = d.film ? await d.film(id) : "unknown";
+  if (seen === "unknown") throw new Error(`${x}: the film could not be `
+    + "looked at, so nothing is started");
+  if (seen === "gone") {
+    const link = `https://youtu.be/${id}`;
+    throw new StartRefused("film", `the film ${link} is private or `
+      + "removed", link);
+  }
 }
 
 async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
@@ -244,6 +262,7 @@ async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
   if (!made) throw new Error(`${x}: not a campaign we made`);
   if (d.today() > made.endDate) throw new StartRefused("ended",
     `the campaign's last day, ${made.endDate}, has passed`);
+  if (made.film) await filmStill(d, x, made.film);
   const r = await post(d, "campaigns/status-changes",
     `active:${built.campaignId}:${intent}`, { status: "active", campaigns: [{
       platformCampaignId: built.campaignId,

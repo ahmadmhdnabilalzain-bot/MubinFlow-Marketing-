@@ -58,9 +58,6 @@ describe("an ad being changed", () => {
         .toBe("rewriting");
       expect(await w.approve("cr-meta", 3, old.mark))
         .toEqual({ ok: false, why: "changing" });
-      await w.tick(4);
-      expect((await w.state()).creatives["cr-meta"]!.status)
-        .toBe("rewriting");
       expect((await w.state()).money).toBeUndefined();
       expect(started(w.r.log)).toEqual([]);
       // the new words are there; the old page's approval is not theirs

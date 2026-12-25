@@ -12,7 +12,7 @@ export type AdsView = { plan: { id: string; totalAed: number;
 creatives: { id: string; platform: string; text: { en: string; ar: string };
   search?: AdsSearch; media?: { kind: "image" | "video"; file: string };
   status: string; left: number; mark: string; changing: boolean;
-  film?: string }[];
+  film?: string; filmTitle?: string; site?: string }[];
 moneyAsked: boolean;
 moneyApproved: boolean };
 export type AdsSearch = { keywords: string[]; headlines: string[];

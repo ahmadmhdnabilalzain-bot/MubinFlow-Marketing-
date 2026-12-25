@@ -44,7 +44,7 @@ export type Switch = { client: string; order: string;
   unlinked?: string;
   /** One call's intent: kept only while that call has no answer. */
   intent?: { do: "live" | "paused"; id: string };
-  refused?: { mend: AdsMend; why: string };
+  refused?: { mend: AdsMend; why: string; link?: string };
   /** Since when wanted and observed have differed. */
   off?: string };
 
@@ -160,7 +160,8 @@ async function call(e: JobEnv, p: Doors, s: Switch,
   } catch (x) {
     if (x instanceof StartRefused) {
       // refused before the platform was asked: nothing is starting
-      s.refused = { mend: x.mend, why: x.message };
+      s.refused = { mend: x.mend, why: x.message,
+        ...(x.link ? { link: x.link } : {}) };
       delete s.starting;
     }
     lost = x instanceof AnswerLost;
@@ -227,7 +228,8 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   // one that ran was approved: its days passing is said as that
   const words = outside ? notRestartedWords(s.platform)
     : s.ran && s.refused?.mend === "ended" ? daysOverWords(s.platform)
-    : s.refused ? mendWords(s.platform, s.refused.mend)
+    : s.refused
+      ? mendWords(s.platform, s.refused.mend, s.refused.link)
       : goal === "live" ? notStartedWords(s.platform)
         : notPausedWords(s.platform);
   const why = outside ? "The campaign is paused in the client's own ad "

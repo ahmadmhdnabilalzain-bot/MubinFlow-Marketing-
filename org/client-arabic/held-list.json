@@ -19,6 +19,7 @@
  "keys": [
   "ads-app.adChanged",
   "ads-app.adChanging",
+  "ads-app.adLeads",
   "ads-app.arabic",
   "ads-app.descriptions",
   "ads-app.editBusy",
@@ -70,6 +71,7 @@
   "ads-mend.currency",
   "ads-mend.daysOver",
   "ads-mend.ended",
+  "ads-mend.film",
   "ads-mend.goal",
   "ads-mend.heldBack",
   "ads-mend.liftedNotAll",

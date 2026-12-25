@@ -66,7 +66,7 @@ export async function build(r: AdsRun): Promise<AdsGo> {
 
 const MENDS: AdsMend[] = ["words", "currency", "timezone",
   "refused", "unknown", "goal", "media", "site", "long", "account",
-  "other"];
+  "film", "other"];
 
 /** A hold only the client can lift is said to them once, in plain
  * words, and put on the team's queue. */

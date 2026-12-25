@@ -8,7 +8,8 @@ import type { AdsState } from "./ads-order";
 export const adMark = (c: AdsCreative, rounds: number): string =>
   createHash("sha256").update(JSON.stringify([rounds, c.text,
     c.search ?? null, c.media ?? null,
-    ...(c.film ? [c.film] : [])])).digest("hex").slice(0, 16);
+    ...(c.film ? [c.film] : []),
+    ...(c.site ? [c.site] : [])])).digest("hex").slice(0, 16);
 
 /** A change is asked for and not yet taken up, or is being written. */
 export const adChanging = (s: AdsState, acts: AdsAct[], id: string):

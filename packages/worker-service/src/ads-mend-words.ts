@@ -12,8 +12,8 @@ const line = (id: string, v: Record<string, string> = {}): Words =>
 const on = (id: string, x: AdsPlatform): Words =>
   line(id, { name: PLATFORM_NAMES[x].en });
 
-export const mendWords = (x: AdsPlatform, mend: AdsMend): Words =>
-  on(mend, x);
+export const mendWords = (x: AdsPlatform, mend: AdsMend,
+  link = ""): Words => line(mend, { name: PLATFORM_NAMES[x].en, link });
 
 /** A pause that did not go through: how the client stops it. */
 export const notPausedWords = (x: AdsPlatform): Words =>

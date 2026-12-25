@@ -28,6 +28,7 @@ import {
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
 import { askedTwice } from "./ads-ask";
+import { relinkedAds } from "./ads-relinked";
 import { acts, rewrite } from "./ads-order-acts";
 import { build, renew } from "./ads-order-build";
 import { link, plan, StrangerAccount, type AdsGo }
@@ -87,6 +88,7 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       shownAt: r.at, status: "shown", rounds: 0,
       told: adsShownKey(r.order, r.s.plan!.id) };
   }
+  await relinkedAds(r);
   await acts(r);
   await rewrite(r);
   const open = Object.values(r.s.creatives).filter((c) =>

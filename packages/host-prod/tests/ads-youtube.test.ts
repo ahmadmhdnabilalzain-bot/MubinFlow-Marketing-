@@ -24,7 +24,7 @@ const plan = { platform: "youtube" as const, accountRef: "1234567890",
 const creative = (en: string, ar = "") => [{ id: "c1",
   platform: "youtube", text: { en, ar },
   media: { kind: "image", file: "a/logo.png" },
-  film: ACCOUNTS["youtube-film"] }];
+  film: ACCOUNTS["youtube-film"], site: ACCOUNTS["youtube-site"] }];
 
 function world(o: { accounts?: object; languages?: string[] } = {}) {
   const sent: Req[] = [];

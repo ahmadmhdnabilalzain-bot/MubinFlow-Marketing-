@@ -61,9 +61,10 @@ export interface AdsAccountsPort {
 /** What only the client can put right before a campaign is made. */
 export type AdsMend = "words" | "currency" | "timezone"
   | "refused" | "unknown" | "ended" | "goal" | "media" | "site" | "long"
-  | "account" | "other";
+  | "account" | "film" | "other";
 export class StartRefused extends Error {
-  constructor(readonly mend: AdsMend, why: string) { super(why); }
+  constructor(readonly mend: AdsMend, why: string,
+    readonly link?: string) { super(why); }
 }
 /** A start or a pause whose answer never came: the platform may or may
  * not have done it, so the retry carries the same key. */
@@ -106,7 +107,9 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   /** A creative that names a shape MUST carry a script of that shape. */
   shape?: string;
   /** The link of the client's own film the ad plays. */
-  film?: string };
+  film?: string;
+  /** The film's title and the address the ad leads to, approved too. */
+  filmTitle?: string; site?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
 
 /** What the client did in the app. The act source (signed-in) fills

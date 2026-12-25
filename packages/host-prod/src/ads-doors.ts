@@ -8,7 +8,7 @@
 // An ads order without a form record is a named hold too.
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
-import { createZernio } from "@payroll/marketing-connect-zernio";
+import { fetchHttp, createZernio } from "@payroll/marketing-connect-zernio";
 import { zernioRunDoor } from "./ads-run-door";
 import { adsLine } from "../../worker-service/src/ads-lines";
 import { ADS_GOAL_DESTINATION, type MarketingAdsForm }
@@ -37,6 +37,7 @@ import { clientAssets } from "./ads-assets";
 import { editOver, type AdsEdit } from "./ads-edit";
 import { adsFormStore } from "./ads-form";
 import { adsLicence } from "./ads-licence";
+import { filmLookup } from "./youtube-film";
 import {
   causesOver, causeViewOver, fileCauseOver, type CauseInput,
 } from "./ads-cause";
@@ -256,6 +257,7 @@ Promise<CreativeMaker> {
     brief: async (c, o) => ({ ...await brief(c, o),
       licence: await adsLicence(h, c) }),
     media: assets.media,
+    film: filmLookup(s.http ?? fetchHttp),
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
   h.time.iso);
 }
@@ -444,6 +446,8 @@ export async function viewOver(rec: AdsRecords, client: string,
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
     ...(c.creative.film ? { film: c.creative.film } : {}),
+    ...(c.creative.filmTitle ? { filmTitle: c.creative.filmTitle } : {}),
+    ...(c.creative.site ? { site: c.creative.site } : {}),
     left: Math.max(0, 2 - c.rounds) })),
   // the paused campaigns an earlier plan left: kept, never deleted
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,

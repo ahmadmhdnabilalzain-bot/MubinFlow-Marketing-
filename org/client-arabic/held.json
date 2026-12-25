@@ -2234,6 +2234,11 @@
    "daysOver": [
     "{name}: the days of this campaign are over, so we did not ",
     "start it again. Our team has been told."
+   ],
+   "film": [
+    "{name}: Your film {link} is private or removed, so the ",
+    "campaign was not switched on. Make it public or unlisted",
+    " on YouTube again, or write to us with another film."
    ]
   },
   "ads-app": {
@@ -2329,6 +2334,9 @@
    "filmNotShown": [
     "The film and your logo are not shown here. Your ad plays",
     " this film, with your logo:"
+   ],
+   "adLeads": [
+    "People who click this ad go to:"
    ]
   },
   "ads-report": {

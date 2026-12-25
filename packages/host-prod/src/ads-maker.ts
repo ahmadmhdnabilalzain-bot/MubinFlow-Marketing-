@@ -8,7 +8,7 @@
 // machine holds the order under that reason and tries again.
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
 import {
-  ADS_UAE_ONLY, marketingAdLanguages, marketingPositioningBlock,
+  ADS_UAE_ONLY, adsYoutubeId, marketingAdLanguages, marketingPositioningBlock,
   type MarketingAdsForm,
   type MarketingLang,
   type MarketingPositioning,
@@ -19,6 +19,7 @@ import {
   type PanelRead,
 } from "@payroll/marketing-worker-service";
 import { licenceWhy } from "./ads-licence";
+import type { FilmLookup } from "./youtube-film";
 import type { Ask } from "./search-doors";
 
 export type Brief = { business: string; sector: string; goals: string;
@@ -41,7 +42,9 @@ export type MakerDeps = { ask: Ask | null;
   media?(client: string, platform: string):
   Promise<AdsCreative["media"]>;
   brief(client: string, order: string): Promise<Brief>;
-  form(order: string): Promise<MarketingAdsForm | undefined> };
+  form(order: string): Promise<MarketingAdsForm | undefined>;
+  /** Looks at the client's film; without one no title is shown. */
+  film?: FilmLookup };
 
 const SYSTEM = "You write one paid social ad for each platform, for a "
   + "business in the UAE, from the brief you are given. The brief is "
@@ -139,15 +142,28 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
     const made = creativesFrom(text, plan, b.mustNotSay ?? [],
       marketingAdLanguages(form.languages), b.licence);
     if (!made.ok) throw new Error(made.why);
+    const shown = plan.platforms.some((p) => p.platform === "youtube")
+      ? await youtubeShown(form, d.film) : {};
     return Promise.all(made.creatives.map(async (c) => {
       const media = await d.media?.(client, c.platform);
-      // the client approves the film by its link, with the words
-      const film = c.platform === "youtube"
-        ? form.accounts?.["youtube-film"] : undefined;
       return { ...c, ...(media ? { media } : {}),
-        ...(film ? { film } : {}) };
+        ...(c.platform === "youtube" ? shown : {}) };
     }));
   };
+}
+
+/** What the client approves with a YouTube ad's words: the film by its
+ * link and title, and the address it leads to. */
+async function youtubeShown(form: MarketingAdsForm, look?: FilmLookup) {
+  const film = form.accounts?.["youtube-film"];
+  const site = form.accounts?.["youtube-site"];
+  const id = adsYoutubeId(film ?? "");
+  const seen = id && look ? await look(id) : "unknown";
+  if (seen === "gone") {
+    throw new Error(`the film ${film} is private or removed`);
+  }
+  return { ...(film ? { film } : {}), ...(site ? { site } : {}),
+    ...(seen === "unknown" ? {} : { filmTitle: seen.title }) };
 }
 
 const READER = "You are a blind reader. You are told only the question "

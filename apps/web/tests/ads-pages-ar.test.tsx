@@ -83,6 +83,8 @@ beforeAll(async () => {
     descriptions: ["خبز"] };
   first!.creative.media = { kind: "image", file: "a.png" };
   first!.creative.film = FILM;
+  first!.creative.filmTitle = "Our bakery at dawn";
+  first!.creative.site = "https://bakery.example/menu";
   second!.status = "rewriting";
   await r.records.put(ADS_ORDER_STATE, key, s);
   await r.records.put("ads-crisis", key, { alarms: [{ key: "a/meta",
@@ -151,7 +153,7 @@ const SCREENS: [string, () => Promise<unknown>][] = [
 // the client's own words and the platforms' own names
 const DATA = ["Fresh bread every morning.", "Demo Bakery", "Google Ads",
   "Facebook", "Instagram", "TikTok", "Meta", "Google", "MubinFlow", "AED",
-  FILM];
+  FILM, "Our bakery at dawn", "https://bakery.example/menu"];
 // only pinned held lines are let through; the page's own must all show
 const PINNED = list.keys.filter((k) => k.startsWith("ads-"));
 const OWN = PINNED.filter((k) => k.startsWith("ads-app."));
@@ -208,6 +210,14 @@ describe("the ads pages in English and Arabic", () => {
     world.causes = joined;
     expect(bare).not.toContain("Something people may be commenting about");
   });
+  it("shows the film's title and the address the ad leads to",
+    async () => {
+      now.lang = "en";
+      const { prelude } = await prerender(await preview({}) as never);
+      const html = await new Response(prelude).text();
+      expect(html).toContain("Our bakery at dawn");
+      expect(html).toContain('href="https://bakery.example/menu"');
+    });
   it("names the film it does not show, with its link", async () => {
     now.lang = "en";
     const { prelude } = await prerender(await preview({}) as never);

@@ -13,6 +13,7 @@ import { pgRecords } from "./kv";
 import {
   ZERNIO_WRITERS, zernioCampaignPort, type ZernioPortDeps,
 } from "./ads-zernio-port";
+import { filmLookup } from "./youtube-film";
 
 const HOUR = 36e5;
 
@@ -55,7 +56,8 @@ Promise<Partial<Record<AdsPlatform, AdsCampaignPort>>> {
       const r = await h.ports.files.publicAddress(client, file, 24 * 3600);
       return r.ok ? r.url : undefined;
     },
-    business: (client) => assets.business(client) };
+    business: (client) => assets.business(client),
+    film: filmLookup(http) };
   return Object.fromEntries(ZERNIO_WRITERS.map((x) =>
     [x, zernioCampaignPort(d, x)]));
 }

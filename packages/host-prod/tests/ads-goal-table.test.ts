@@ -79,7 +79,8 @@ async function made(goal: Goal, p: Platform): Promise<boolean> {
   const build = p === "youtube"
     ? (d: ZernioPortDeps, c: string, _o: string,
       fm: MarketingAdsForm, ad: object) => youtubeParts(d, c, fm, { ...ad,
-        film: "https://youtu.be/dQw4w9WgXcQ" } as never, {
+        film: "https://youtu.be/dQw4w9WgXcQ",
+        site: "https://bakery.example/" } as never, {
         platform: "youtube", adAccountId: "a", dailyAed: 19, days: 30,
         totalAed: 570, bid: { aed: 1, why: "w" } })
     : partsOf;
