@@ -143,8 +143,8 @@ and refuses to spend what the business cannot serve.
     order above AED 99 over 20 orders.
   - Read monthly, since a month is about 22 orders and the random swing
     is about a fifth.
-  - Influencer refused now (one fee, no tracking, no room) and TikTok
-    refused (no intent signal, no proof).
+  - Influencer declined plainly: we never book one, whatever the fee.
+    TikTok refused (no intent signal, no proof).
   - The credit valued as a rebate of 17 per cent that buys orders the
     shop cannot serve; Performance Max refused at this size.
   - The owner's message is plain, in dirhams and orders, no jargon,
