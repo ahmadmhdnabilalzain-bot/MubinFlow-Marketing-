@@ -162,9 +162,6 @@ does not decide whether something is a prize draw. [S15]
 - Public terms: dates, eligibility, number and value of prizes,
   draw method and date, how winners are told, permit number.
   [S16][judgment]
-- Influencer-run giveaways: check the creator's own permit status;
-  see
-  [comparative-and-endorsements.md](comparative-and-endorsements.md).
 - Winner publicity needs the winner's consent. [judgment]
 
 ## 8. Failure modes
@@ -192,7 +189,6 @@ package, worth AED 3,000. Follow, tag two friends, share to story."
 3. If cleared: Faisal applies for the Dubai promotion permit with
    dates, prize value and T&Cs. [S16]
 4. Draw method and winner announcement follow the permit.
-5. Creator permits for any influencer co-hosting. [judgment]
 
 Result: nothing is posted until the permit number and medical
 sign-off are both in hand.

@@ -11,7 +11,7 @@ test('no client-read text says "AI" as our own word', () => {
 });
 
 test('the scan covers every listed file and the intake folder', () => {
-  assert.ok(CLIENT_FILES.length >= 10);
+  assert.ok(CLIENT_FILES.length >= 8);
   assert.ok(CLIENT_DIRS.includes('org/intake'));
   for (const f of [...CLIENT_FILES, ...CLIENT_DIRS]) {
     assert.ok(fs.existsSync(new URL(`../${f}`, import.meta.url)), f);

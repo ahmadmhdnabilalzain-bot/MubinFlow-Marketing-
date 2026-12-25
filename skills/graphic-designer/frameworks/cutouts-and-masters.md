@@ -82,7 +82,7 @@ background.
 
 - TIFF is a wrapper for raster images that can hold different
   compression schemes, with a 4 GB limit in the standard form [S67].
-- Use it for print vendors that ask for it and for archival masters
+- Use it for printers that ask for it and for archival masters
   with layers or 16-bit depth (print basics; photography framework).
   Do not send it to a social platform or a website: use JPEG, PNG or
   WebP (formats framework).
@@ -126,7 +126,7 @@ from the original; export PNG on transparency; check on a cream and
 a green background; halo found on the cream at 200%, edge contracted by
 1 px, re-checked. Master 4000 x 5000, crop map for 4:5, 9:16 and 1:1;
 the 9:16 version recomposed with the bag higher so it clears the
-bottom overlay. Print vendor later asks for TIFF: ICC profile named,
+bottom overlay. Printer later asks for TIFF: ICC profile named,
 LZW, layers flattened.
 
 ## Failure modes

@@ -7,7 +7,7 @@ const dir = new URL('../org/intake/', import.meta.url);
 
 test('5bf: every order form requires the language question', () => {
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
-  assert.ok(files.length >= 10);
+  assert.ok(files.length >= 8);
   for (const f of files) {
     const set = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'));
     const q = set.stages.flatMap((s) => s.questions)

@@ -208,7 +208,7 @@ date read before acting.
   third-party photos or rumour; hiding a hostile comment is normal
   practice, and replying to rumour with a calm correction is safer
   than debate. A brand's reposts of a user's content that harms
-  someone can create liability; check before resharing UGC.
+  someone can create liability; check before resharing a customer's post.
 - Report threats and illegal content to the platform; for serious
   cases the Account Manager decides with counsel.
 

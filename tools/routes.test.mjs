@@ -78,13 +78,10 @@ test('a logo-only client goes from brief to signed acceptance', () => {
     assert.ok(done.includes(id), `${id} is reached`);
     return done.indexOf(id);
   };
-  assert.ok(at('client-brief') < at('service-plan'));
   assert.ok(at('client-brief') < at('logo-brief'));
   assert.ok(at('logo-brief') < at('logo-routes'));
   assert.ok(at('logo-routes') < at('brand-guidelines'));
   assert.ok(at('brand-guidelines') < at('design-deliverable'));
-  assert.ok(at('service-plan') < at('service-update'));
-  assert.ok(at('service-plan') < at('request-routing'));
   at('review-decision');
 });
 
@@ -97,19 +94,14 @@ test('with its Arabic mark the sheet comes before the routes', () => {
   assert.ok(!done.includes('marketing-strategy'));
 });
 
-test('two rounds on a website or a logo, one on a social piece', () => {
-  for (const id of ['logo', 'website', 'profile']) {
+test('two rounds on a website or a logo', () => {
+  for (const id of ['logo', 'website']) {
     assert.equal(route(id).rounds, 2, id);
-  }
-  for (const id of ['content', 'ugc', 'scheduling']) {
-    assert.equal(route(id).rounds, 1, id);
   }
 });
 
 test('a route that is not yet built is not available', () => {
-  for (const id of ['website', 'profile']) {
-    assert.equal(route(id).available, false, id);
-  }
+  assert.equal(route('website').available, false);
 });
 
 test('the logo route is open, with a built pack behind its lead', () => {
@@ -151,9 +143,10 @@ test('a missing, repeated or unknown route fails', () => {
 
 test('a lead must be an agent; an open route needs a built pack', () => {
   has(edit('logo', (r) => { r.lead = 'ghost'; }), 'not an agent');
-  has(edit('profile', (r) => { r.available = true; }),
+  has(edit('website', (r) => { r.available = true; delete r.lead; }),
     'available with no lead');
-  has(edit('profile', (r) => { delete r.pendingLead; }), 'no pendingLead');
+  has(edit('website', (r) => { delete r.pendingLead; delete r.lead; }),
+    'no pendingLead');
 });
 
 test('skips and conditions name always documents only', () => {
@@ -184,15 +177,8 @@ test('a document that cannot be reached fails', () => {
   has(out, 'route logo: "logo-routes" cannot be reached');
 });
 
-test('a sold-alone route holds the standalone service', () => {
-  has(edit('logo', (r) => {
-    r.services = r.services.filter((s) => s !== 'standalone');
-  }), 'holds the standalone service');
-});
-
-test('the real order screen is the pay step of a standalone service', () => {
+test('the real order screen is the pay step of a website or logo order', () => {
   const o = read('product.json').screens.order;
-  assert.ok(o.documents.some((d) => d.artifact === 'service-plan'));
   assert.equal(o.charges, 'service-price');
   assert.equal(o.starts, 'after-charge');
   assert.equal(o.refund, 'none');
@@ -203,7 +189,6 @@ test('every sold route has a screen for its own document', () => {
   const shown = new Set(Object.values(screens)
     .flatMap((s) => (s.documents ?? []).map((d) => d.artifact)));
   assert.ok(shown.has('logo-routes'));
-  assert.ok(shown.has('service-plan'));
   const cls = read('release-policy/logo-designer.json').classes
     .map((c) => c.id);
   assert.ok(cls.includes('re-export-signed-off-logo'));

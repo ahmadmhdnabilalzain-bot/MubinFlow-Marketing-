@@ -96,7 +96,7 @@ Do not make, and reject in review:
 - Fake screenshots: a chat, post, search or order email that implies a
   real person said or did something they did not. A styled mock-up is
   allowed only if it is plainly the brand's own message or a true quote.
-- News, billboard or magazine mock-ups that imply press coverage or a
+- News, street-poster or magazine mock-ups that imply press coverage or a
   publisher's endorsement that does not exist.
 - Invented apology or "we messed up" letters: a founder note needs a
   true reason and a real, named signatory; 80 to 120 words is enough.

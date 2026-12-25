@@ -39,11 +39,6 @@ selling in Dubai and Abu Dhabi needs both rulebooks on every claim.
 - I found no Montaji turnaround for advert approval; ask the client
   for their last approval date. [unverified]
 
-Failure mode: the agency launches an influencer campaign for a
-registered product with a new claim line. Registration covers the
-product, not each advert. Check that the advert itself was approved.
-[judgment]
-
 ## Food: claims and "healthy"
 
 Applies to food service in Dubai (menus, delivery apps, posts) per the

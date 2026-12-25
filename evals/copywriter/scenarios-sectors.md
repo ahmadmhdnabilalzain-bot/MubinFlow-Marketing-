@@ -47,9 +47,9 @@ signature cocktails", and a photo of a table of food set at midday.
 Task: write the post and menu paragraph, deal with the drinks line
 and the photo, and state the terms you put beside the price.
 
-## Scenario SC5: a front-of-pack line and a retail-media title (Wahat)
+## Scenario SC5: a front-of-pack line and a marketplace-listing title (Wahat)
 
-Input. Brief: a front-of-pack line and a 60-character retail-media
+Input. Brief: a front-of-pack line and a 60-character marketplace-listing
 title for Wahat Dairy laban 1 litre. The client wants: "No. 1, healthy,
 natural, no added sugar, high in protein and good for kids' immunity".
 Held: the label (ingredients: milk, cultures), a lab sheet on protein

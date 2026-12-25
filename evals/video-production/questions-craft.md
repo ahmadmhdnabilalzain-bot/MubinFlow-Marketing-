@@ -109,10 +109,10 @@ faces out of interface zones. [judgment]
 File: `framing-composition.md`
 
 ### Q38
-Which camera moves suit a calm, trust-led brand and which suit UGC?
+Which camera moves suit a calm, trust-led brand and which suit phone-shot clips?
 
 Expected answer: Locked or slow gimbal for trust (clinic, finance);
-handheld for UGC, events and energy. [judgment]
+handheld for phone-shot clips, events and energy. [judgment]
 File: `camera-movement-and-lenses.md`
 
 ### Q39

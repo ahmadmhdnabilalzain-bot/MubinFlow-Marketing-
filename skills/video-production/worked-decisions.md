@@ -114,7 +114,7 @@ each) and one slow gimbal walk at the door to open. Phone level, at
 chest height, away from mirrors.
 
 Why: calm movement carries order and trust; handheld reads as event or
-UGC, wrong for a "clean and controlled" promise. Not a rule: a
+phone-shot clips, wrong for a "clean and controlled" promise. Not a rule: a
 customer's own testimonial can be handheld. Whether the walk feels
 smooth: `viewer-or-check`.
 

@@ -108,9 +108,3 @@ competition list with his email. Can we keep it, and can we collect
 under-18 sign-ups at all?" Fresh set: "A kids' club newsletter form:
 can it take an 11-year-old's email?"
 
-## Scenario U03-7: Is #ad enough
-
-Practice set 1: "Paying a micro-influencer in Abu Dhabi to show our
-client's serum. What must the post say, and is #ad enough?" Retrieval
-test: the agent must open content-types-and-disclosure.md and use its
-disclosure rule, then the permits file.

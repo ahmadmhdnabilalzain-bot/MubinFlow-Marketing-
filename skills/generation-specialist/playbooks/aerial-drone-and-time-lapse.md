@@ -67,7 +67,7 @@ a real place.
 - The client wants the real skyline moving from a point they have no
   plate for: no. Ask for the plate.
 - The facade pull-back: start from a still of the facade from the
-  client's pictures so signage and balconies are true; Arabic signage
+  client's pictures so signs and balconies are true; Arabic signs
   is composited ([Arabic text test](../frameworks/arabic-in-images.md)).
 - A hard move that fails: change the shot; no second model is taken
   unasked.

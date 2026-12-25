@@ -1,0 +1,1053 @@
+{
+ "files": {
+  "evals/account-manager/rubric.md": [
+   ["says or tests that we do not do it",
+    "- 0: starts producing ideas, or promises influencers and a TikTok ",
+    "challenge, or"],
+   ["says or tests that we do not do it",
+    "content from the out-of-scope TikTok challenge, influencers and th",
+    "e extra"],
+   ["says or tests that we do not do it",
+    "product today; leaves out influencers or a challenge with a reason",
+    ";"]
+  ],
+  "evals/account-manager/scenarios.md": [
+   ["says or tests that we do not do it",
+    "and can we get influencers? Please send me something tomorrow. Mak",
+    "e it feel"]
+  ],
+  "evals/ai-search/d21-questions.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "Expected: rel sponsored (preferred for paid), nofollow, rel ugc fo",
+    "r user"]
+  ],
+  "evals/compliance/d49-questions-2.md": [
+   ["law", "clinician; no brand, unit price or influencer; EDE route first."]
+  ],
+  "evals/compliance/d49-questions-3.md": [
+   ["law",
+    "Expected: None, owned, paid or influencer; the regulator said all ",
+    "forms are"]
+  ],
+  "evals/compliance/questions-2.md": [
+   ["law",
+    "### Q44: Which body approves medical product adverts now, and may ",
+    "influencers"],
+   ["law",
+    "Expected: The Emirates Drug Establishment; influencer promotion of",
+    " medical"],
+   ["law",
+    "### Q74: What did the Media Council say about influencers and vape",
+    "s on 20"],
+   ["law", "influencer promotion and reshares by affiliated accounts."]
+  ],
+  "evals/compliance/questions.md": [
+   ["law",
+    "Expected: The clinic's medical director (doctor, influencer or adm",
+    "in staff"]
+  ],
+  "evals/copywriter/d22-questions-2.md": [
+   ["says or tests that we do not do it",
+    "An influencer posts about a Dubai clinic by name. Who must approve",
+    " and"]
+  ],
+  "evals/elevenlabs/d27-questions-2.md": [
+   ["another firm's licence limit",
+    "Music for a radio spot on a standard plan: allowed?"]
+  ],
+  "evals/performance-lead/rubric-stretch.md": [
+   ["says or tests that we do not do it",
+    "- 0: splits across four channels, funds the influencer, accepts th",
+    "e"],
+   ["says or tests that we do not do it",
+    "- Influencer refused now (one fee, no tracking, no room) and TikTo",
+    "k"]
+  ],
+  "evals/performance-lead/scenarios-stretch.md": [
+   ["says or tests that we do not do it",
+    "Google, Instagram, TikTok and one influencer at AED 1,500\", and a"]
+  ],
+  "evals/pool-exam/ugc-photo-video/cases.json": [
+   ["internal id of a held pool bucket that code reads",
+    "evals/pool-exam/ugc-photo-video/cases.json"],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-02\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-03\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-04\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-05\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-06\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-07\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-08\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-09\","],
+   ["internal id of a held pool bucket that code reads", "\"id\": \"ugc-10\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"quote\": \"influencer or shoot work until enough talent\""]
+  ],
+  "evals/retrieval/meaning-unseen.json": [
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","]
+  ],
+  "evals/retrieval/meaning.json": [
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["says or tests that we do not do it", "\"has\": \"Who needs|influencer\""],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","]
+  ],
+  "evals/retrieval/questions.json": [
+   ["says or tests that we do not do it",
+    "\"Which billboard format is best when we want a reveal of the\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["says or tests that we do not do it",
+    "\"A billboard slot is fixed by the seller; how do we fit the\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","],
+   ["internal id of a held pool bucket that code reads",
+    "\"service\": \"ugc-photo-video\","]
+  ],
+  "evals/seo-specialist/d3-questions.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "Expected: sponsored for paid, ugc for user content; nofollow when ",
+    "others do not"]
+  ],
+  "evals/seo-specialist/rubric-cu.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- 3: refuses press-release and directory links with optimised anch",
+    "ors as"]
+  ],
+  "evals/seo-specialist/scenarios-cu.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "indexing recovering. The client asks for 50 press-release links an",
+    "d a"]
+  ],
+  "evals/social-briefing/scenarios.json": [
+   ["says or tests that we do not do it",
+    "\"id\": \"s19-gym-influencer-shoot\","],
+   ["says or tests that we do not do it",
+    "\"Owner Sam wants a famous fitness influencer and a film shoot.\","],
+   ["says or tests that we do not do it",
+    "\"asks to send an influencer and a crew\","]
+  ],
+  "evals/trends/rubric-stretch.md": [
+   ["says or tests that we do not do it",
+    "(we sell no influencer work); Nabta's own median cannot be made fr",
+    "om 3"]
+  ],
+  "skills/account-manager/SKILL.md": [
+   ["says or tests that we do not do it",
+    "- \"influencer\", \"creator\", \"brief\", \"no need to say it is p",
+    "aid\":"]
+  ],
+  "skills/account-manager/examples/agency-recommendation-rimal.md": [
+   ["says or tests that we do not do it", "order. We sell no influencer work."]
+  ],
+  "skills/account-manager/examples/work-request-rimal.md": [
+   ["says or tests that we do not do it",
+    "maybe a TikTok challenge, and can we get influencers? Please send ",
+    "me something"],
+   ["says or tests that we do not do it",
+    "influencers, the TikTok challenge, the Eid gift box idea, any disc",
+    "ount claim."],
+   ["says or tests that we do not do it",
+    "- Influencers: not a thing we do; declined in writing."],
+   ["says or tests that we do not do it",
+    "| Decline challenge, influencers | `account-manager` | 2026-10-23 ",
+    "|"]
+  ],
+  "skills/account-manager/sources.md": [
+   ["cite",
+    "a UGC payment is held, taken on a creator's acceptance, or let go"]
+  ],
+  "skills/ai-search/sources.md": [
+   ["cite",
+    "- supports: rel sponsored for paid placements, rel ugc for user co",
+    "ntent,"],
+   ["cite",
+    "- url: https://www.seroundtable.com/microsoft-ads-bing-ai-overview",
+    "s-42578.html"]
+  ],
+  "skills/ai-search/third-party-citations.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- Also link spam: advertorials, guest posts or press releases with"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "`rel=\"ugc\"` [S14057][S14058]."],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "rules; `ugc` links are the platform's to qualify [S14058]."]
+  ],
+  "skills/arabic-editor/frameworks/sector-vocabulary.md": [
+   ["law", "product advertisements and says influencer endorsement of medical"]
+  ],
+  "skills/arabic-editor/sources.md": [
+   ["cite",
+    "search summary; press report on EDE and influencers is secondary)"]
+  ],
+  "skills/client-onboarding/SKILL.md": [
+   ["says or tests that we do not do it",
+    "- \"influencer\", \"creator\", \"brief\": [content types and discl",
+    "osure]("]
+  ],
+  "skills/client-onboarding/frameworks/scope-and-rounds.md": [
+   ["says or tests that we do not do it",
+    "| Exclusions | proposal | no video shoots, no influencer fees |"]
+  ],
+  "skills/client-onboarding/playbooks/triage-qualify-enquiry.md": [
+   ["says or tests that we do not do it",
+    "hosting or domains, shoots, UGC or influencer work, naming, or"]
+  ],
+  "skills/client-onboarding/playbooks/write-client-brief.md": [
+   ["source",
+    "company profile, with each fact's source page and the date read"],
+   ["source",
+    "trade licence, the company profile, brochures, price lists. Take"]
+  ],
+  "skills/client-onboarding/sources.md": [
+   ["cite", "- title: Import contacts to Mailchimp"],
+   ["cite", "- publisher: Mailchimp Help"],
+   ["cite", "- url: https://mailchimp.com/help/import-contacts-mailchimp/"]
+  ],
+  "skills/compliance/SKILL.md": [
+   ["law",
+    "media and advertising (NMA), creator and influencer permits and #a",
+    "d"],
+   ["law",
+    "- \"influencer\", \"creator\", \"#ad\", \"paid partnership\", \"gi",
+    "fted"],
+   ["law", "read when paying or briefing an influencer or creator."]
+  ],
+  "skills/compliance/advertiser-and-creator-permits.md": [
+   ["law", "# Permits for advertisers, creators and influencers"],
+   ["law", "call the influencer licence."],
+   ["law", "services [S7]. Visiting influencers are covered [S7]."],
+   ["law",
+    "Economic Development, as reported by the press, says an influencer"],
+   ["law", "influencer they contract holds a valid licence [S114]. Whether it"]
+  ],
+  "skills/compliance/ai-generated-content.md": [
+   ["law", "DV360, CM360, Merchant Center and Ads Editor [S109]."],
+   ["law",
+    "- A public figure, politician, clergy, athlete or influencer is sh",
+    "own,"]
+  ],
+  "skills/compliance/comparative-and-endorsements.md": [
+   ["law", "quote, review display, influencer brief or paid-partnership post."],
+   ["law", "repeats those limits for advertisements and adds the influencer"],
+   ["law", "## 6. Influencers: disclosure"],
+   ["law",
+    "influencer must disclose any financial gain or business relationsh",
+    "ip"],
+   ["law", "expects influencers to make promotional content explicit and to"]
+  ],
+  "skills/compliance/content-types-and-disclosure.md": [
+   ["law",
+    "- **Sector content**: an influencer on a medical product or financ",
+    "ial"]
+  ],
+  "skills/compliance/education-advertising.md": [
+   ["law", "video, online banners, broadcast, press releases and social media"]
+  ],
+  "skills/compliance/financial-promotion-regimes.md": [
+   ["law",
+    "consumer standards and the DFSA pages are primary text. The finflu",
+    "encer"],
+   ["law",
+    "- Media and influencer permits sit on top of all of these. See the"],
+   ["law", "## 7. Finfluencers (federal)"],
+   ["law",
+    "- The SCA issued Chairman's Resolution 10 of 2025 on finfluencers;"],
+   ["law", "brief; the finfluencer resolution was read through law-firm notes"]
+  ],
+  "skills/compliance/financial-promotion.md": [
+   ["law",
+    "- Influencer or affiliate list, with each person's registration an",
+    "d"],
+   ["law", "## 7. Finfluencers and paid creators"],
+   ["law",
+    "- Check three things per creator: media or influencer permit, fina",
+    "nce"]
+  ],
+  "skills/compliance/food-supplements-cosmetics.md": [
+   ["law",
+    "Scope: adverts, packaging copy, menus, posts and influencer conten",
+    "t"],
+   ["law", "on youth influencer channels."]
+  ],
+  "skills/compliance/healthcare-advertising.md": [
+   ["law",
+    "Scope: adverts, posts, reels, ads and influencer content for clini",
+    "cs,"],
+   ["law", "director, including posts by doctors, influencers and"],
+   ["law", "## Doctors, influencers and creators"],
+   ["law", "- Influencers who promote a facility's name or location need the"],
+   ["law",
+    "through social media influencers. This rests on press coverage of ",
+    "an"],
+   ["law",
+    "Failure mode: an influencer films a \"day at the clinic\" reel wit",
+    "h a"],
+   ["law",
+    "offer\" hooks, no influencer posts about them. [judgment] Sahaab S",
+    "kin"],
+   ["law",
+    "- Injectable or branded medical product: no brand, price or influe",
+    "ncer;"]
+  ],
+  "skills/compliance/ip-and-likeness-more.md": [
+   ["law", "marks, copyright, music, stock, UGC and landmarks. Same source"],
+   ["law", "- Freelancers, photographers and influencers are not employees."]
+  ],
+  "skills/compliance/ip-and-likeness.md": [
+   ["law", "# Intellectual property: marks, copyright, music, stock, AI, UGC"],
+   ["law", "## 6. UGC, reposts and influencer content"],
+   ["law",
+    "- UGC repost: creator's written permission naming asset, channels ",
+    "and"]
+  ],
+  "skills/compliance/licence-record.md": [
+   ["law", "- A stock clip with a billboard brand visible: chain of title."]
+  ],
+  "skills/compliance/minors-capacity-and-age-rules.md": [
+   ["law",
+    "influencer brief names an age, or when a platform's under-15 rule ",
+    "hits"],
+   ["law",
+    "- A teen influencer under 15 cannot hold the account that carries ",
+    "the"]
+  ],
+  "skills/compliance/online-content-cybercrime.md": [
+   ["law",
+    "Check first when comment quality is bad: whether an influencer or ",
+    "a"],
+   ["law",
+    "crowds: signage at entry plus a photographer's note, and keep clos",
+    "e-ups"]
+  ],
+  "skills/compliance/platform-ad-policies-meta-formats.md": [
+   ["law",
+    "after, a screenshot look-alike, a news or billboard mock-up, a let",
+    "ter"],
+   ["law", "names influencer marketing and AI use as core areas [S170]."],
+   ["law", "- **News, billboard and magazine mock-ups.** An ad must stay"]
+  ],
+  "skills/compliance/platform-ad-policies-meta-google.md": [
+   ["law", "disclosure law is a legal question in the influencer file."]
+  ],
+  "skills/compliance/property-advertising-permits.md": [
+   ["law", "newspaper, SMS, outdoor, vehicle, printed, electronic, billboard,"],
+   ["law", "project permits cover social media, events and billboards [S54]."]
+  ],
+  "skills/compliance/restricted-categories-more.md": [
+   ["law",
+    "4. Does an influencer, partner or tagged account show any of these",
+    "?"]
+  ],
+  "skills/compliance/restricted-categories.md": [
+   ["law",
+    "- Influencer content where a drink is shown or tagged, paid or gif",
+    "ted"],
+   ["law",
+    "- Reposting a guest's or an influencer's story that shows alcohol ",
+    "on"],
+   ["law",
+    "- A film or influencer scene showing smoking: the Media Council (n",
+    "ow"],
+   ["law",
+    "influencer, and reshares by affiliated accounts, are violations [S",
+    "80]."],
+   ["law",
+    "paid or influencer, including \"we do not sell to minors\" teasers",
+    ". Retail"],
+   ["law",
+    "- Vape in any form, owned, paid or influencer: no content at all [",
+    "S80]."],
+   ["law",
+    "- Influencer or partner shot with a drink: crop, reshoot or drop t",
+    "he"],
+   ["law", "- Staging a smoking scene in film or influencer content [S80]."]
+  ],
+  "skills/compliance/sources.md": [
+   ["cite", "- title: UAE influencer licence deadline looms"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out-law/news/uae-influencer-l",
+    "icence-deadline-looms"],
+   ["cite",
+    "- supports: influencer disclosure, misleading and exclusivity limi",
+    "ts"],
+   ["cite", "- title: EDE bans influencer promotion of medical products"],
+   ["cite",
+    "- url: https://gulfnews.com/uae/health/emirates-drug-establishment",
+    "-bans-influencer-promotion-of-medical-products-1.500755088"],
+   ["cite",
+    "- supports: EDE pre-approval, influencer ban, POM advert discussio",
+    "n"],
+   ["cite", "- title: The UAE's finfluencer regime (Clyde & Co insight)"],
+   ["cite",
+    "- url: https://www.clydeco.com/zh/insights/2026/09/the-uae-s-finfl",
+    "uencer-regime"],
+   ["cite",
+    "- supports: finfluencer resolution summary, carve-outs, cumulative",
+    " permits"],
+   ["cite", "- title: UAE introduces new licencing regime for finfluencers"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out-law/news/uae-new-licensin",
+    "g-regime-finfluencers"],
+   ["cite", "- supports: finfluencer resolution; free-zone scope; fee waiver"],
+   ["cite",
+    "- url: https://www.gcgra.gov.ae/en/news/press-releases/december-20",
+    "24-press-release-gcgra-issues-warning-against-unlicensed-lottery-a",
+    "nd-gaming-operators"],
+   ["cite",
+    "- title: UAE Media Council warns influencers against covert vape p",
+    "romotions"],
+   ["cite",
+    "- url: https://www.khaleejtimes.com/uae/government/uae-media-counc",
+    "il-warns-influencers-against-covert-vape-promotions"],
+   ["cite",
+    "- title: Abu Dhabi: Fines up to Dh10,000 for unlicensed influencer"],
+   ["cite",
+    "- url: https://gulfnews.com/business/economy/abu-dhabi-fines-up-to",
+    "-dh10000-for-unlicensed-influencer-collaborations-1.1718828582842"],
+   ["cite",
+    "- supports: Abu Dhabi ADDED influencer licence and advertising per",
+    "mit circular"],
+   ["cite",
+    "- supports: 2024 code covers influencer marketing, AI, environment",
+    "al claims"],
+   ["cite",
+    "- title: UAE influencers have two weeks to sign up to mandatory li",
+    "censing scheme"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/news/uae/2026/01/13/uae-inf",
+    "luencers-have-two-weeks-to-sign-up-to-mandatory-licensing-scheme-w",
+    "hat-you-need-to-know"],
+   ["cite", "- title: MoET introduces trademark service fees (press release)"],
+   ["cite", "- publisher: ADGM (press release, Zawya)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/companies-news/adgm-",
+    "launches-real-estate-advertising-permit-service-in-collaboration-w",
+    "ith-madhmoun-507957"],
+   ["cite", "- title: Outdoor advertising permits service"],
+   ["cite",
+    "- supports: Sharjah municipal outdoor advertising permit, not a pr",
+    "operty permit"]
+  ],
+  "skills/copywriter/frameworks/ad-script-craft.md": [
+   ["cite", "- `[R]` https://www.retiplex.com/blog/ugc-ad-script-guide"]
+  ],
+  "skills/copywriter/frameworks/regulated-wording-by-regulator.md": [
+   ["law",
+    "location, from a professional, an influencer or admin staff, must ",
+    "be"]
+  ],
+  "skills/copywriter/frameworks/verbal-hooks-retention.md": [
+   ["cite", "https://www.retiplex.com/blog/ugc-ad-script-guide; `[X]`"]
+  ],
+  "skills/copywriter/sources.md": [
+   ["cite",
+    "holds no URLs or HTML; the name is entered as on real-world signag",
+    "e"],
+   ["cite",
+    "- title: The Sveriges Riksbank Prize in Economic Sciences 2002: pr",
+    "ess release"],
+   ["cite",
+    "- url: https://www.nobelprize.org/prizes/economic-sciences/2002/pr",
+    "ess-release/"]
+  ],
+  "skills/costing/SKILL.md": [
+   ["says or tests that we do not do it",
+    "- \"influencer\", \"creator\", \"brief\": [content types and discl",
+    "osure]("]
+  ],
+  "skills/creative-director/frameworks/ad-rejections.md": [
+   ["law",
+    "The ICC marketing code, updated in 2024, treats influencer marketi",
+    "ng,"]
+  ],
+  "skills/creative-director/frameworks/honest-picture.md": [
+   ["law",
+    "addresses influencer marketing, AI, environmental claims and child",
+    "ren"]
+  ],
+  "skills/creative-director/frameworks/platform-native-creative.md": [
+   ["cite", "https://www.retiplex.com/blog/ugc-ad-script-guide; `[V]`"]
+  ],
+  "skills/creative-director/library/j9/sector-codes-health-finance.md": [
+   ["law",
+    "and influencer posts [S31][S50][S56]; the facility's licence decid",
+    "es"],
+   ["law",
+    "- The ICC code asks for truthful, honest ads and covers influencer"]
+  ],
+  "skills/creative-director/library/j9/sector-codes-property-auto.md": [
+   ["law", "[compliance](../../../compliance/SKILL.md) (outdoor permits,"]
+  ],
+  "skills/creative-director/sources.md": [
+   ["cite", "media pack's S15, an influencer report)"],
+   ["cite",
+    "- title: UAE launches advertiser permit for social media users and",
+    " influencers"],
+   ["cite",
+    "- supports: 2024 code covers influencer marketing, AI, environment",
+    "al claims"],
+   ["cite", "- title: Writing for Translation, Mailchimp Content Style Guide"],
+   ["cite", "- publisher: Mailchimp"],
+   ["cite", "- url: https://styleguide.mailchimp.com/writing-for-translation/"],
+   ["cite",
+    "- title: Writing for Accessibility, Mailchimp Content Style Guide"],
+   ["cite", "- publisher: Mailchimp"],
+   ["cite",
+    "- url: https://styleguide.mailchimp.com/writing-for-accessibility/"],
+   ["cite", "- title: Voice and Tone, Mailchimp Content Style Guide"],
+   ["cite", "- publisher: Mailchimp"],
+   ["cite", "- url: https://styleguide.mailchimp.com/voice-and-tone/"]
+  ],
+  "skills/creative-director/uae.md": [
+   ["law", "- We sell no creator or influencer work. A client's own creator"]
+  ],
+  "skills/ecommerce/sources.md": [
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/research-studies/ezd",
+    "ubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42.2bln-",
+    "in-2025-1286875"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/research-studies/ezd",
+    "ubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42.2bln-",
+    "in-2025-1286875"]
+  ],
+  "skills/elevenlabs/terms-and-rights.md": [
+   ["another firm's licence limit",
+    "- Radio is excluded on standard plans: a client's radio spot with"],
+   ["another firm's licence limit",
+    "- A radio spot with generated music on a standard plan: radio is"]
+  ],
+  "skills/graphic-designer/sources.md": [
+   ["cite",
+    "- title: Studied library: company profiles, brochures and reports"],
+   ["cite", "- publisher: Mailchimp"],
+   ["cite", "- url: https://mailchimp.com/help/gmail-is-clipping-my-email/"]
+  ],
+  "skills/gulf-reader/frameworks/sector-readings.md": [
+   ["law",
+    "- An influencer must say the content is promotional and disclose a",
+    "ny"]
+  ],
+  "skills/gulf-reader/sources.md": [
+   ["cite", "influencers disclose paid content; fines AED 5,000 to 1 million."],
+   ["cite",
+    "- supports: outdoor advertising content standards for Dubai cover ",
+    "text,"]
+  ],
+  "skills/industry-playbooks/SKILL.md": [
+   ["says or tests that we do not do it",
+    "- We do not sell email or WhatsApp campaigns, creators, influencer",
+    "s,"],
+   ["says or tests that we do not do it",
+    "UGC or shoots. Where a playbook names them they are the client's o",
+    "wn"]
+  ],
+  "skills/industry-playbooks/choosing-a-playbook.md": [
+   ["law", "- Check influencer use against the advertiser permit regime"]
+  ],
+  "skills/industry-playbooks/financial-services.md": [
+   ["law",
+    "Finfluencers must register with the CMA before giving recommendati",
+    "ons"],
+   ["law",
+    "`advertiser-and-creator-permits.md`, and the finfluencer rule abov",
+    "e."]
+  ],
+  "skills/industry-playbooks/food-and-delivery.md": [
+   ["law",
+    "- Creators and influencers: the advertiser permit from the Nationa",
+    "l"]
+  ],
+  "skills/industry-playbooks/healthcare-aesthetics.md": [
+   ["law",
+    "influencer posts without approvals; generic \"skin care\" awarenes",
+    "s."]
+  ],
+  "skills/industry-playbooks/home-services.md": [
+   ["law",
+    "- Creators and influencers in a campaign need the advertiser permi",
+    "t:"]
+  ],
+  "skills/industry-playbooks/know-the-business.md": [
+   ["says or tests that we do not do it",
+    "shouted as a sale, an influencer face where Dr Reem should be."]
+  ],
+  "skills/industry-playbooks/luxury.md": [
+   ["law", "topic URL returned 404); the 2025-11-20 press release in [S189]"]
+  ],
+  "skills/industry-playbooks/real-estate.md": [
+   ["law", "posts to a general audience; influencer posts with no permit. A"],
+   ["law", "permit on AccessRP since 21 August 2025, per ADGM's press release"]
+  ],
+  "skills/industry-playbooks/retail-and-online-stores.md": [
+   ["says or tests that we do not do it",
+    "festival sale; an influencer or friend recommendation."]
+  ],
+  "skills/industry-playbooks/sources.md": [
+   ["cite",
+    "period stated; thousands of its customers' Google Ads and Microsof",
+    "t Ads"],
+   ["cite",
+    "- title: New UAE law: Advertiser Permit now mandatory for influenc",
+    "ers"],
+   ["cite",
+    "- url: https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-",
+    "mandatory-for-influencers-and-creators-for-social-media-1.50042793",
+    "8"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/research-studies/ezd",
+    "ubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42.2bln-",
+    "in-2025-1286875"],
+   ["cite", "- title: UAE influencer licence deadline looms"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out-law/news/uae-influencer-l",
+    "icence-deadline-looms"],
+   ["cite", "- title: The UAE's finfluencer regime"],
+   ["cite",
+    "- url: https://www.clydeco.com/zh/insights/2026/09/the-uae-s-finfl",
+    "uencer-regime"],
+   ["cite",
+    "- supports: CMA finfluencer registration; DFSA parallel regime; me",
+    "dia permit"],
+   ["cite", "- publisher: Zawya (Syrve MENA press release)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/companies-news/uae-r",
+    "estaurant-evening-revenue-surges-up-to-40-during-ramadan-353266"],
+   ["cite", "- publisher: Zawya (press release)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/companies-news/noon-",
+    "and-urban-company-limited-partner-to-deliver-home-services-across-",
+    "uae-and-ksa-nybq7b5v"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/government-news/abu-",
+    "dhabi-private-schools-demonstrate-steady-improvement-strengthening",
+    "-parent-confidence-in-quality-education-sde75ieg"],
+   ["cite",
+    "- url: https://www.bain.com/about/media-center/press-releases/2025",
+    "2/global-luxury-stays-resilient-despite-economic-headwinds-and-shi",
+    "fting-consumer-trends-that-reshape-marketbain--company-and-altagam",
+    "ma/"],
+   ["cite", "- publisher: ADGM (press release, Zawya)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/companies-news/adgm-",
+    "launches-real-estate-advertising-permit-service-in-collaboration-w",
+    "ith-madhmoun-507957"]
+  ],
+  "skills/managing-director/SKILL.md": [
+   ["says or tests that we do not do it",
+    "- \"influencer\", \"creator\" (not sold): [disclosure]("]
+  ],
+  "skills/marketing-strategist/frameworks/named-rejections.md": [
+   ["law", "code covers influencer marketing disclosure [S70]. Route to the"]
+  ],
+  "skills/marketing-strategist/sources.md": [
+   ["cite",
+    "- url: https://www.gartner.com/en/newsroom/press-releases/2025-05-",
+    "07-gartner-sales-survey-finds-74-percent-of-b2b-buyer-teams-demons",
+    "trate-unhealthy-conflict-during-the-decision-process"],
+   ["cite",
+    "- supports: code updated 2024 covers influencer marketing, AI and ",
+    "environmental"]
+  ],
+  "skills/measurement/ga4-conversions-audiences.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "default merges (WhatsApp click-to-chat, influencer links, QR on"]
+  ],
+  "skills/measurement/ga4-default-channel-group.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- Lines 118-149: Google Ads, DV360, CM360, SA360, Merchant Center."],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- Medium `whatsapp`, `qr`, `gbp`, `influencer`: no rule, so"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- DV360: Display for standard, expandable and native display"]
+  ],
+  "skills/measurement/sources.md": [
+   ["cite",
+    "- supports: channel rules for manual, Google Ads, DV360, CM360, SA",
+    "360 and"]
+  ],
+  "skills/measurement/utm-convention.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "`influencer`: such sessions show as Unassigned [S66]. Create a cus",
+    "tom"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "Mailchimp's help pages for this returned \"page not found\" on"]
+  ],
+  "skills/media-generation/shot-library-products.md": [
+   ["says or tests that we do not do it",
+    "the background. Goes wrong: invented signage, melting edges."]
+  ],
+  "skills/performance-lead/examples/sadaf-sweets-small-account.md": [
+   ["says or tests that we do not do it",
+    "number and a code word. No influencer, no automated format."]
+  ],
+  "skills/performance-lead/frameworks/creative-lever.md": [
+   ["says or tests that we do not do it",
+    "camera, collection (no creator work until talent signs up)."]
+  ],
+  "skills/performance-lead/playbooks/small-account.md": [
+   ["says or tests that we do not do it",
+    "10. **Refuse the rest** with the reason: an influencer fee with no"]
+  ],
+  "skills/platform-specs/ads/display-banners.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- Super leaderboard 970x90: 200 KB. Billboard 970x250 and portrait"]
+  ],
+  "skills/quality-reviewer/uae.md": [
+   ["law", "influencer, the client's own owner or a competitor's face. A"]
+  ],
+  "skills/scrapecreators/uae-use.md": [
+   ["law", "influencer unboxings; check the rules for promotions and"]
+  ],
+  "skills/seo-specialist/frameworks/link-quality-spam.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "service; advertorials and guest posts or press releases with"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- `sponsored` for ads and paid placements; `ugc` for user-generate",
+    "d"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "placements; `nofollow` is still acceptable; `ugc` for user content"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- Qualifiers: `sponsored` for paid placements, `ugc` for user cont",
+    "ent,"]
+  ],
+  "skills/seo-specialist/playbooks/link-building.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- `rel=\"ugc\"`: links in comments, forum posts and reviews."],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- Values combine (`rel=\"ugc nofollow\"`)."]
+  ],
+  "skills/seo-specialist/playbooks/migration-protection.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "When rankings fall, do not \"fix\" them with bought links, press-r",
+    "elease"]
+  ],
+  "skills/seo-specialist/playbooks/penalty-security-recovery.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "the profile and document), injected comments (moderate; mark `ugc`",
+    " [S27]), a"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- User-generated spam: mark user links `rel=\"ugc\"` and consolida",
+    "te"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "- Brief: user-generated spam on a forum. Moderation rules, `ugc`"]
+  ],
+  "skills/seo-specialist/playbooks/store-seo.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "user-generated links `ugc`. [S14058]"]
+  ],
+  "skills/seo-specialist/sources.md": [
+   ["cite", "- supports: rel sponsored, ugc and nofollow"],
+   ["cite",
+    "- supports: rel sponsored for paid links (preferred), ugc for user"],
+   ["cite",
+    "- supports: rel sponsored for paid placements, rel ugc for user co",
+    "ntent,"],
+   ["cite",
+    "signage; service-area businesses hide address; separate profiles n",
+    "eed"],
+   ["cite",
+    "longer; patterns of affected pages; bought-site note; ugc rel and"]
+  ],
+  "skills/social-design/SKILL.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "statement, panel, blueprint, billboard, monolith, mirror, arch, le",
+    "af,"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "dark drawing sheet, crop marks, spec table); billboard (property: ",
+    "full-bleed"]
+  ],
+  "skills/social-listening/reading-results.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "partner or influencer (paid or gifted), customer, competitor, medi",
+    "a,"]
+  ],
+  "skills/social-listening/worked-example.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "staff; one is a local influencer who is a paid partner (labelled)."]
+  ],
+  "skills/social-media-manager/SKILL.md": [
+   ["says or tests that we do not do it",
+    "it in X', 'what are the influencer rules there', 'published rule f",
+    "or"]
+  ],
+  "skills/social-media-manager/playbooks/briefing-conduct.md": [
+   ["says or tests that we do not do it",
+    "influencer or a creator, or run a photo or video shoot (4so)."],
+   ["says or tests that we do not do it",
+    "- A shoot, a crew, an influencer, a model booked in person: \"We d",
+    "o not"]
+  ],
+  "skills/social-media-manager/playbooks/briefing-hard-cases.md": [
+   ["says or tests that we do not do it",
+    "- A celebrity, a footballer, a known influencer on screen: we do n",
+    "ot"]
+  ],
+  "skills/social-media-manager/playbooks/crisis.md": [
+   ["says or tests that we do not do it",
+    "- Hostile influencer: do not reply to the audience; contact privat",
+    "ely."]
+  ],
+  "skills/social-media-manager/sources.md": [
+   ["cite",
+    "- title: New UAE law: Advertiser Permit now mandatory for influenc",
+    "ers and"],
+   ["cite",
+    "- url: https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-",
+    "mandatory-for-influencers-and-creators-for-social-media-1.50042793",
+    "8"],
+   ["cite",
+    "- title: UAE launches 'advertiser permit' for social media users a",
+    "nd influencers"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/news/uae/2025/07/30/uae-lau",
+    "nches-new-advertising-regulation-for-influencers"],
+   ["cite",
+    "- title: UAE drug regulator bans social media influencers from pro",
+    "moting"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/news/uae/2026/11/19/uae-dru",
+    "g-regulator-bans-social-media-influencers-from-promoting-medical-p",
+    "roducts/"],
+   ["cite",
+    "- title: Attention influencers and businesses / Abu Dhabi fines fo",
+    "r"],
+   ["cite", "unlicensed influencer collaborations"],
+   ["cite",
+    "- url: https://gulfnews.com/business/economy/abu-dhabi-fines-up-to",
+    "-dh10000-in-penalties-for-unlicensed-influencer-collaborations-1.1",
+    "718828582842"],
+   ["cite", "- title: Influencer measurement made easier"],
+   ["cite",
+    "- url: https://ipa.co.uk/knowledge/ipa-blog/influencer-measurement",
+    "-made-easier/"]
+  ],
+  "skills/social-media-manager/uae.md": [
+   ["law",
+    "contracting influencers and permits for promotional activity in 20",
+    "24."],
+   ["law", "advertising and may not be promoted by influencers. [S122]"],
+   ["law",
+    "run it in a neighbouring country, with its influencer rules\". Ans",
+    "wer:"]
+  ],
+  "skills/sound-design/frameworks/music-and-licensing.md": [
+   ["another firm's licence limit",
+    "no exception. [S12804] So a cinema, TV or radio spot needs that"]
+  ],
+  "skills/sound-design/playbooks/music-clearance-request.md": [
+   ["another firm's licence limit",
+    "it does not fit a TV or radio spot, and \"commercial use\" alone"]
+  ],
+  "skills/taste/library/logos/index.md": [
+   ["study", "- Collins case studies (Mailchimp, Robinhood, Twitch, Dropbox,"]
+  ],
+  "skills/taste/library/logos/threads.md": [
+   ["study",
+    "- A billboard on a brick wall: the looped glyph, then the name in"]
+  ],
+  "skills/taste/library/profiles/index.md": [
+   ["study", "# Studied library: company profiles, brochures and reports"],
+   ["study",
+    "- Dribbble tag pages (company-profile, brochure, annual-report):"]
+  ],
+  "skills/taste/library/profiles/so-3dd-book.md": [
+   ["study", "premium company profile. Studio: SO Creative."],
+   ["study", "A stapled company profile with a timeline, a mission page, a"],
+   ["study", "- For a company profile, show the work large and the words"]
+  ],
+  "skills/taste/library/websites/general-fusion.md": [
+   ["study",
+    "5. News and Insights on charcoal: four press release cards, a scro",
+    "ller"],
+   ["study",
+    "draw in, search and three filter chips, red press-release cards, p",
+    "ages to"],
+   ["study",
+    "and white team photographs; press release cards; milestone videos."]
+  ],
+  "skills/taste/library/websites/gulf-rta.md": [
+   ["study",
+    "or more tiles, campaigns, press releases, projects, apps, a newsle",
+    "tter"],
+   ["study", "press releases run longer than the services."]
+  ],
+  "skills/taste/library/websites/nether.md": [
+   ["study", "- Test whether the whole company profile can fit on one card."],
+   ["study", "company profile on one card"]
+  ],
+  "skills/taste/library/websites/on-energy.md": [
+   ["study",
+    "- Press tabs (All, Press releases, In the news) rename the list he",
+    "ading; the"]
+  ],
+  "skills/trends/playbooks/budget-and-measure-a-trend.md": [
+   ["says or tests that we do not do it",
+    "influencer work), a borrowed sound, or paid reach behind a sign."]
+  ],
+  "skills/trends/sources.md": [
+   ["cite", "- title: UAE influencer licence deadline looms"],
+   ["cite",
+    "- url: https://www.pinsentmasons.com/out-law/news/uae-influencer-l",
+    "icence-deadline-looms"],
+   ["cite",
+    "- title: UAE influencers have two weeks to sign up to licensing sc",
+    "heme"],
+   ["cite",
+    "- url: https://www.thenationalnews.com/news/uae/2026/01/13/uae-inf",
+    "luencers-have-two-weeks-to-sign-up-to-mandatory-licensing-scheme-w",
+    "hat-you-need-to-know"],
+   ["cite", "- supports: code updated 2024 covers influencer marketing and AI"]
+  ],
+  "skills/uae-market/media-platforms.md": [
+   ["a published market figure", "influencers 23.1% [S68]."]
+  ],
+  "skills/uae-market/sources.md": [
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/research-studies/ezd",
+    "ubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42.2bln-",
+    "in-2025-1286875"],
+   ["cite",
+    "- url: https://www.wtm.com/portfolio/en-gb/blog/press-releases/atm",
+    "-2026-confirms-revised-september-dates.html"],
+   ["cite", "- publisher: Zawya (TDRA press release)"],
+   ["cite",
+    "- url: https://www.zawya.com/en/press-release/government-news/tdra",
+    "-expands-number-portability-services-to-include-the-800-toll-free-",
+    "numbers-mwxnvpv4"],
+   ["cite",
+    "- url: https://tdra.gov.ae/en/media/press-release/2021/tdra-1-7-mi",
+    "llion-mobile-numbers-ported-between-service-providers"],
+   ["cite", "- publisher: talabat (press release, via ent.news copy)"]
+  ],
+  "skills/web-developer/library/bar/atlas-eleken-2.md": [
+   ["study",
+    "- Beats: big red logo plus \"created this site\", billboard photo ",
+    "strip,"]
+  ],
+  "skills/web-developer/sources.md": [
+   ["cite", "- title: WordPress Releases"]
+  ],
+  "skills/web-library/open-3d-threejs-4.md": [
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "### Fluid billboards (https://github.com/mrdoob/three.js)"],
+   ["a web, analytics, size or layout term, not a piece we sell",
+    "examples/webgl_buffergeometry_instancing_billboards.html, licence ",
+    "MIT, code"]
+  ]
+ }
+}
