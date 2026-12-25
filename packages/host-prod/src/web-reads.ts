@@ -20,9 +20,10 @@ export type WebReads = { listing?: MarketingListingFinder;
   overTotal: (client: string | undefined, micros: number) =>
     Promise<void> };
 
-/** The search source takes letters, digits and a few marks, 80 long. */
+/** The search source takes letters, digits and a few marks; longer
+ * than it takes is refused by it, never cut. */
 const term = (words: string) => words.replace(/[^\p{L}\p{N}_ .'-]+/gu,
-  " ").replace(/\s+/g, " ").trim().slice(0, 80);
+  " ").replace(/\s+/g, " ").trim();
 
 function flag(d: Deps, asked: () => string): WebReads["overTotal"] {
   return async (client, micros) => {
