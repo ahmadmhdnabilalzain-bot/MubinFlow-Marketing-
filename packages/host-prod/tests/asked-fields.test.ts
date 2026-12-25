@@ -50,7 +50,7 @@ const PROFILE = "packages/contract/src/marketing-dossier-intake.ts";
 const H = "packages/host-prod/src/";
 const FORMS: Record<string, Record<string, readonly [string, string]>> = {
   social: {
-    platforms: [`${H}social-ports.ts`, "platforms"],
+    platforms: [`${H}study-order.ts`, "form.platforms"],
     goal: [`${H}start-form-port.ts`, "f.goal"],
     package: [`${H}social-ports.ts`, "form.package"],
     firstDay: [`${H}social-ports.ts`, "firstDay"],
