@@ -1,18 +1,18 @@
-# Playbook: positioning and the brand platform
+# Playbook: positioning
 
 Verified: 2026-12-14
 
 ## Trigger
 
 A brand has no agreed position, or the strategist's draft needs
-authoring into something creative teams can use. Run it after
-[insight mining](insight-mining.md) and before the
-[creative brief](../../playbooks/creative-brief.md). Reviewing the
-strategist's draft stays in
-[strategy review](../../playbooks/strategy-brand-review.md); this
-playbook authors the position and the platform.
+authoring into something a logo, a website and social posts can use. Run
+it after [insight mining](insight-mining.md) and before the [creative
+brief](../../playbooks/creative-brief.md). Reviewing the strategist's
+draft stays in [strategy
+review](../../playbooks/strategy-brand-review.md); this playbook authors
+the position. We sell no brand platform as a piece.
 
-## Method: five components, then a platform
+## Method: five components
 
 Positioning defines how the product is different and better than the
 alternatives, for a particular set of customers [S7713]. Build it
@@ -27,19 +27,6 @@ from five components, in order [S7712]:
    by situation, not by age.
 5. **Market category.** The frame that makes the value obvious (and
    the right comparison). Chosen last, tested twice.
-
-Then the platform, one page, nine lines:
-
-- **Position** (one sentence from the five components).
-- **Insight** (the tension; from [insight mining](insight-mining.md)).
-- **Single-minded proposition**
-  ([proposition](../../frameworks/single-minded-proposition.md)).
-- **Reason to believe** (two proofs a client can show).
-- **Personality** (three traits and what each is not).
-- **Voice rules** ([voice](../../playbooks/brand-voice-messaging.md)).
-- **Distinctive assets** ([assets](../../frameworks/distinctive-assets.md)).
-- **Purpose line** only if the business acts on it (see the trap).
-- **Where it flexes** by audience, language and channel.
 
 ## Tests
 
@@ -64,7 +51,7 @@ audience uses. No other country's market is a frame.
 - Test the category frame with a rival's name in place of yours, run
   by agents; a test with real buyers is the client's own to run.
 - Keep a "what we are not" list of three lines; it protects the
-  platform later.
+  position later.
 
 ## Run here
 
@@ -74,7 +61,7 @@ no script. Research with real buyers is the client's own to run.
 ## Trap
 
 A purpose line that the business does not act on. A purpose without
-proof is the first thing a journalist, a critic or a regulator tests.
+proof is the first thing a critic or a regulator tests.
 Drop it unless two real actions back it.
 
 ## Quality gate
@@ -82,7 +69,7 @@ Drop it unless two real actions back it.
 - [ ] All five components written; category last.
 - [ ] Swap and reverse tests recorded with the result.
 - [ ] Every attribute has a proof the client can show now.
-- [ ] The platform fits one page and is bilingual.
+- [ ] The position reads in both Arabic and English.
 - [ ] The strategist's draft and this one agree, or the difference is
       listed in the Open items.
 - [ ] No compliance or superiority claim that the law forbids.
@@ -111,20 +98,20 @@ Drop it unless two real actions back it.
 Position: "Zahra Dates are the right-sized, hand-sorted gift for the
 guest who wants to honour a host without showing off."
 Swap test: a rival box would fail "right-sized, hand-sorted" unless it
-shows the grading. Reverse test passes. Platform line: "Just enough."
+shows the grading. Reverse test passes. Line: "Just enough."
 
 ## What the sources add, read 14 Dec 2026
 
 - Positioning statements and jobs to be done give two ways to author
   the position: for whom, category, benefit, reason; or the job the
   buyer hires the product for [S7712][S7713][S7711].
-- A distinctive asset grid says which parts of the platform are unique
+- A distinctive asset grid says which parts of a brand are unique
   and famous [S10][S40]; brand equity is the differential effect
   of brand knowledge on response [S20500]; ISO 10668 sets requirements
   for a money valuation, not one method [S20501].
 
 ## More traps
 
-- A platform that reads as a mission statement.
+- A position that reads as a mission statement.
 - A position that a rival can claim tomorrow.
 - A test panel unlike the audience.

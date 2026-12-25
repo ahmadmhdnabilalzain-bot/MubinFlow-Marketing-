@@ -7,7 +7,7 @@ The files of unit L8. The index with "which file for which brief" is
 - [Script shapes: explainer and launch](ad-script-shapes.md)
 - [Case study page](website-case-study.md)
 - [Decks and proposals](deck-and-proposal.md)
-- [Job ads and employer brand](job-ads.md)
+- [Careers page](careers-page.md)
 - [Story craft](story-craft.md)
 - [Rhetoric and rhythm](rhetoric-and-rhythm.md)
 - [Humour](humour.md)

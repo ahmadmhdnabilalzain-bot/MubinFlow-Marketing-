@@ -126,20 +126,20 @@ case.md`.
 What two ways author a position?
 
 A positioning statement (for whom, category, benefit, reason) or jobs to be
-done. `positioning-and-platform.md` [S7712][S7711].
+done. `positioning.md` [S7712][S7711].
 
 ### Q142 (expert)
 
 Why is brand equity not reported as a number?
 
-There is no agreed measure. `positioning-and-platform.md` [S15243].
+There is no agreed measure. `positioning.md` [S15243].
 
 ### Q143 (selection)
 
-A brand with no position. Platform or one-line proposition?
+A brand with no position. Position first or one-line proposition first?
 
-Authoring a platform after insight mining; the proposition is its output.
-`positioning-and-platform.md`.
+The position, authored after insight mining; the proposition follows it.
+`positioning.md`.
 
 ### Q144
 
