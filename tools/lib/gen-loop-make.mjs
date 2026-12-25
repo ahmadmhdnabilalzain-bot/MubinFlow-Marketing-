@@ -111,8 +111,9 @@ const remake = (ctx, shelf, at, steps) => async (points) => {
   const mended = await steps.mend(at.plan, [{ what: points,
     where: "the made thing", rule: "the make talk" }]);
   const plan = await steps.fit(mended.text);
-  const words = mended.rows.map((r) =>
-    [r.outcome, r.reason].filter(Boolean).join(": ")).join("; ");
+  // the maker's own reasons; with none, it is asked in words (made-talk)
+  const words = mended.rows.map((r) => r.reason).filter(Boolean)
+    .join("; ") || null;
   // the same sheet again would buy the same fault: the words answer
   if (plan !== at.plan) {
     Object.assign(at, { plan, made: undefined });
