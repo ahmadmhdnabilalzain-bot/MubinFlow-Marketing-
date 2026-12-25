@@ -117,14 +117,9 @@ export async function confirmHad(r, t, spec, at, file) {
   return undefined;
 }
 
-export const STOPPED = 'The ruling does not let this version stand: it is not '
-  + 'taken on as it is.';
-
 /** True where a ruling stopped the work: the talk is over and what it was
- * about is still not to be taken on. STOPPED reads a record filed before
- * `stopped` was kept on the talk. */
-export const stopped = (t) => t.stands === false && (t.stopped !== undefined
-  || t.turns.some((x) => x.text === STOPPED));
+ * about is still not to be taken on. */
+export const stopped = (t) => t.stands === false && t.stopped !== undefined;
 
 /** A maker's answer that leaves the doubt on its document standing. */
 export const AGREED = ' agrees it is wrong: ';
