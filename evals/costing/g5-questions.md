@@ -123,9 +123,8 @@ Expected: The licence text, on the day.
 File: library/g5/stock-and-font-licence-costing.md
 
 ### G5-Q36 (basic)
-Which assets may never be used in advertising, even on an extended licence?
-
-Expected: Assets marked editorial.
+To how many clients does one Adobe Stock licence transfer?
+Expected: One; a second client needs a second licence.
 
 File: library/g5/stock-and-font-licence-costing.md
 
@@ -231,10 +230,10 @@ file is not a quote.
 File: library/g5/check-a-supplier-quote.md
 
 ### G5-Q50 (selection)
-A brand wants its own voice and a paid type family, or an open font? A simple
-brief.
+A simple brief, and the client owns no brand typeface. An open-licence font
+or a paid family, and why not the other?
 
-Expected: An open-licence font fits most briefs; a paid family suits a brand
-needing a distinct voice.
+Expected: Open licence: it fits most briefs. A paid family only when the
+identity needs a distinct voice.
 
 File: library/g5/stock-and-font-licence-costing.md

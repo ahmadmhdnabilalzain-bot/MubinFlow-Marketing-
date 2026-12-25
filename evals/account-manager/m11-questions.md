@@ -4,10 +4,10 @@ Answer from the pack alone. Expert items are marked (expert), selection
 items (selection).
 
 ### Q1
-What may a client see in the shared workspace?
+A client asks to add a colleague to its Notion workspace and the add fails.
+What two causes do you check?
 
-Expected: briefs, drafts for approval, delivered files and dated
-reports; never internal costs, margins or other clients.
+Expected: the workspace's guest limit and its domain rules.
 
 File: library/m11/client-workspace.md
 

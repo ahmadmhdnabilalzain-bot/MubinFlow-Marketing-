@@ -7,8 +7,9 @@ import fs from 'node:fs';
 const STOP = new Set(('a an the is are do does you your we our of to in on '
   + 'for and or it what which how why with that this be by at as not no '
   + 'before after when who may must can say says').split(' '));
-const HEAD = new RegExp('^((?:[A-Za-z0-9]+-)?[A-Z]{0,3}\\d+[a-z]?)[.:]?\\s*'
-  + '(\\((?:basic|core|expert|selection)\\))?\\s*(.*)$');
+const HEAD = new RegExp('^((?:[A-Za-z0-9]+-)?[A-Za-z]{0,3}\\d+[a-z]?)[.:]?\\s*'
+  + '(?:[([](?:basic|core|expert|selection|senior)[^)\\]]*[)\\]])*'
+  + '[.:]?\\s*(.*)$');
 const LEVEL = /^\s*(?:- )?level: *\w+[.,]? *(?:selection[.:] *)?/gim;
 const KEY = new RegExp('^(?:- )?(?:\\*\\*)?(?:expected|key|answer)\\b|'
   + '^(?:- )?(?:file|kind):? ', 'im');
@@ -24,7 +25,7 @@ export function questions(text) {
   return text.split(/^### /m).slice(1).map((block) => {
     const [first, ...more] = block.split('\n');
     const h = first.match(HEAD);
-    const body = ((h ? `${h[3]}\n` : '') + more.join('\n'))
+    const body = ((h ? `${h[2]}\n` : '') + more.join('\n'))
       .replace(LEVEL, '');
     const q = body.split(KEY)[0];
     const key = body.slice(q.length).replace(/File:[^]*$/, '');

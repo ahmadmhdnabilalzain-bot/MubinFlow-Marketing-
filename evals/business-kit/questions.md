@@ -141,9 +141,8 @@ Print 10 to 12 pt; web 15 to 25 px. `document-typography.md` [S7909].
 At most five; 1.2 for dense documents, 1.25 to 1.333 for display.
 `document-typography.md`.
 
-### Q60 A scale from 10 pt at 1.25 gives a 6.4 pt step. What may it be used
-for?
-A footnote limit only; it is too small for text. `document-typography.md`.
+### Q60 Before a bilingual layout is final, how is every table tested?
+In both directions. `document-typography.md`.
 
 ### Q61 How are paragraphs spaced?
 Space after the paragraph, 0.5 to 1 line, never blank lines.
@@ -167,8 +166,10 @@ Numbers right with tabular figures, text left, no vertical rules.
 ### Q66 Body text on a slide read from a distance: what size at least?
 18 pt and up. `document-typography.md`.
 
-### Q67 What floor does small print on a label have?
-6.5 to 7 pt. `document-typography.md`.
+### Q67 What starting body size, leading, ratio and column does an A4
+guide use?
+10 pt on 13.5 pt, ratio 1.25, 85 mm columns, two on the page.
+`document-typography.md`.
 
 ### Q68 Which type sizes hold for English and Arabic details on a card?
 English 6.5 to 8.5 pt, Arabic 7.5 to 9.5 pt. `document-typography.md` [S7909].
@@ -218,10 +219,9 @@ and
 why not a copied Word file?
 A .dotx with styles; copied files drift apart. `office-templates.md`.
 
-### Q80 (selection) A team writes in Google Docs and Slides. Build from an
-uploaded Office file?
-No: a Slides theme and a styled Doc marked as the template, since layouts
-and fonts change on upload. `office-templates.md`.
+### Q80 (selection) A one-off proposal is due. A template first, or the
+document directly, and why?
+The document directly: a template is for repeated use. `office-templates.md`.
 
 ### Q81 (expert) A 600 px wide file is upscaled and now reports 300 ppi. Is it
 fit

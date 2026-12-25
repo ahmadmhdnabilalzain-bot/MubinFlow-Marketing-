@@ -243,20 +243,19 @@ open.
 File: dtp-tools-and-dielines.md
 
 ### Q34
-Level: basic. Does a finished PDF prove itself CMYK because inkcov printed four
-numbers?
+Level: basic. A Ghostscript CMYK conversion changes nothing in the file. Which
+setting is missing?
 
-Expected: No; inkcov gave the same numbers for the RGB and CMYK copies. Search
-  the colour operators.
+Expected: The colour conversion strategy set to CMYK; without it the conversion
+  has no effect.
 
 File: preflight-profiles.md
 
 ### Q35
-Level: senior. pdfwrite is asked to convert to CMYK and the fills stay RGB.
-What was likely missing?
+Level: senior. A finished PDF is password-protected, to stop copying. Does it
+pass the pack's preflight list?
 
-Expected: The colour conversion strategy; without it the conversion has no
-  effect.
+Expected: No; the list asks for no security or encryption.
 
 File: preflight-profiles.md
 

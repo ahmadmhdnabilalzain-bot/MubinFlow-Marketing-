@@ -158,18 +158,19 @@ microns?
 what does it not?
 Mass per square metre, not thickness. `library/f2/paper-stocks.md`.
 
-### F21 What is bulk on a stock sheet?
-Caliper divided by weight in gsm: the same weight can differ in thickness.
-`library/f2/paper-stocks.md` [S5227].
+### F21 How is a cut line drawn in the artwork?
+A spot swatch named CUT, magenta preview, 0.25 pt stroke, overprint, on its
+own layer. `library/f2/finishes-reference.md` [S5211].
 
 ### F22 Which paper condition is FOGRA52, and what does a sheet without
 brighteners print?
 Uncoated with optical brighteners; without them the white differs and the
 colour is yellower. `library/f2/paper-stocks.md` [S5204].
 
-### F23 How wide is the gap between two card trims at 3 mm bleed with no
-gutter?
-6 mm: the gap holds both bleeds. `library/f2/imposition.md`.
+### F23 What is work and turn, and what must the item fit?
+One plate prints one side, the sheet is flipped left to right and printed
+again with the same plate; the item must fit half the sheet.
+`library/f2/imposition.md`.
 
 ### F24 What two page boxes must a PDF for imposition carry, and how is it
 checked?
@@ -210,10 +211,10 @@ window light. What was missed and what is the starting sheet?
 Opacity: test a printed sample held against light; start at 100 gsm uncoated.
 `library/f2/paper-stocks.md`.
 
-### E22 (expert) Ink coverage averaged over the page reads 72 per cent. Why
-can the sheet still set off?
-An average hides the peak; read the largest channel sum on a raster and check
-it against the printer's limit. `library/f2/colour-and-proofs.md`.
+### E22 (expert) A thin card laminated on one side curls in a humid room.
+What do you ask the printer for?
+Stock kept sealed until the press, lamination on both sides or a balanced
+finish, and flat delivery in sealed packs. `library/f2/paper-stocks.md`.
 
 ### S9 (selection) 60 letterheads with a two-colour logo are needed
 next week. Which process, and why not offset?

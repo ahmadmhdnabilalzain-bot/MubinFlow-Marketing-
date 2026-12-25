@@ -246,27 +246,28 @@ Expected: One job only, so things of one colour read as one set.
 File: composition-and-proportion.md
 
 ### Q38
-Level: senior. A layout has equal spacing everywhere and feels loose. Which
-rule is broken and what starting gaps fix it?
+Level: senior. On a form, each label sits nearer the field above than its
+own field. Which rule wins and what changes?
 
-Expected: Grouping by space: 1 unit inside a group, 2 between groups, 4
-  between sections.
+Expected: Proximity beats alignment: move each label nearer
+  its own field.
 
 File: composition-and-proportion.md
 
 ### Q39
-Level: senior. A page wants a custom-axis value that the standard font
-properties do not reach. What is used and what does it override?
+Level: senior. A designer centres everything to fix a balance problem. What
+goes wrong?
 
-Expected: font-variation-settings, which overrides the standard properties.
+Expected: Centring removes the lead element.
 
-File: variable-fonts.md
+File: composition-and-proportion.md
 
 ### Q40
-Level: senior. One brand file is asked to serve 1080 by 1350, 1080 by 1920 and
-A4. Why not crop one master?
+Level: senior. Start at 16 and use a 1.25 ratio. Which sizes follow, and
+why not a golden-ratio scale?
 
-Expected: Their ratios differ (1.25, 1.778, 1.414), so compose each one again.
+Expected: 16, 20, 25, 31, 39; the golden steps (16, 26, 42,
+  68) are too steep for most interfaces.
 
 File: composition-and-proportion.md
 
@@ -280,13 +281,14 @@ Expected: Test both extremes and halfway; a form that breaks at one weight
 File: variable-fonts.md
 
 ### Q42
-Level: expert. Selection. On a form, equal alignment leaves each label
-nearer the field above than its own. Keep the alignment or depart?
+Level: expert. Selection. A site has a variable font. Which weights become
+tokens, and where is an in-between value allowed?
 
-Expected: Depart: the label goes nearer its own field; proximity beats
-  alignment.
+Expected: Named instances such as Regular, Medium and
+  Bold are the tokens; an in-between value only for one effect, such as a
+  hover.
 
-File: composition-and-proportion.md
+File: variable-fonts.md
 
 ### Q43
 Level: expert. Selection. A launch offer and a formal invitation are to be laid

@@ -3,9 +3,8 @@
 Tags: [core], [expert] (a third of the set), [selection]. Technical
 questions only. A grader scores each answer against the file named.
 
-### Q9 [core]: what is the spine and the limbs?
-Expected answer: One spine (idea line and proof) and limbs, each channel
-execution in native grammar with its own job.
+### Q9 [core]: each channel gets one job. When may that be departed from?
+Expected answer: When a single channel carries the whole budget.
 File: media-neutral-ideation.md
 
 ### Q10 [expert]: why does a one-film-cut-to-six-ratios plan fail as
@@ -83,11 +82,11 @@ Expected answer: The pull test: ask what they do next and where each limb hands
 them on; a limb that ends nowhere is a dead end.
 File: media-neutral-ideation.md
 
-### Q15 [selection]: a snack brand wants trial in Ramadan through social and
-paid. One film or a spine with limbs, and why?
-Expected answer: A spine with reach, prove and convert limbs; one film cut to
-many ratios is not integration.
-File: choosing.md
+### Q15 [selection]: brief: a small always-on budget. Many limbs or one
+channel, and why not the other?
+Expected answer: One channel with one behaviour; many limbs on a small budget
+are each too thin.
+File: media-neutral-ideation.md
 
 ### Q16 [selection]: a developer wants a site page for an off-plan launch. What
 leads it and why not a lifestyle shot alone?

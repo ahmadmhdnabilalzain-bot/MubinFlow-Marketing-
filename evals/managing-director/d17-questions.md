@@ -161,20 +161,22 @@ Key: Ask for the meaning in writing; a clause the agency cannot read is a
 clause to redraft. File: playbooks/contract-negotiation.md.
 
 ### QD17-ma43 [expert]
-Q: What travels with every clause the agency declines?
-Key: The reason in one sentence and the nearest alternative, in the same
-message. File: frameworks/procurement-and-spec-work.md.
+Q: A supplier form asks "ISO certified?" and the agency holds no
+certificate. What is written?
+Key: "No", with the nearest true statement of the controls run.
+File: frameworks/procurement-and-spec-work.md.
 
 ### QD17-ma44 [selection]
-Q: A tender requires free creative work. What do you answer, and what do you
-decline?
-Key: Answer the compliance items and decline the free creative, with the
-reason in one sentence. File: frameworks/procurement-and-spec-work.md.
+Q: A buyer's paper asks for unlimited indemnity. Accept for the account, or
+what instead?
+Key: Decline it with the reason and offer a higher cap in the same message.
+File: frameworks/procurement-and-spec-work.md.
 
 ### QD17-ma45 [expert]
-Q: Twenty enquiries are waiting. Why is that not a pipeline of twenty?
-Key: Only qualified ones count (fit, capacity, ability to pay in full), each
-failure with its reason. File: playbooks/answer-an-enquiry.md.
+Q: A buyer's paper lets them end the contract at any time for convenience.
+What is offered instead?
+Key: Decline it and offer a shorter fixed term.
+File: frameworks/procurement-and-spec-work.md.
 
 ### QD17-ma46 [expert]
 Q: An enquiry from a partner does not fit as asked. What happens to it and

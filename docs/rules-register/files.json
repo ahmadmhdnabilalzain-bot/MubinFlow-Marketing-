@@ -102,12 +102,12 @@
   },
   {
    "id": "evals/account-manager/m11-questions.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "reports; never internal costs, margins or other clients. ⏎ ",
     "A file must be restricted inside a shared Drive folder. ",
-    "Where does it go?"
+    "Where does it go? ⏎ script says refuse or cut scope, short ",
+    "by 18 h."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1080,7 +1080,7 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
@@ -3371,9 +3371,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "Which assets may never be used in advertising, even on an ",
-    "extended licence? ⏎ Expected: The platform's own page, ",
-    "read on the day; never from memory."
+    "Expected: The platform's own page, read on the day; never ",
+    "from memory. ⏎ Why must a font for a site, its packaging ",
+    "and an app be quoted as separate"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5963,7 +5963,7 @@
   },
   {
    "id": "evals/graphic-designer/m7-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Expected: Gap inside a group at most half the gap between ",
