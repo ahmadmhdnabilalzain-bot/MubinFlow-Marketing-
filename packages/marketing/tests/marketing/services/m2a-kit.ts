@@ -1,6 +1,7 @@
 // What the tool host and orchestrator tests share: a host whose agents
 // are scripted, a client with a signed-off brief and no plan, and the
 // documents the scripts submit, made from the contract's fixtures.
+import { fileInputs } from "./inputs-kit";
 import {
   MARKETING_ACTION_CLASSES, MARKETING_ARTIFACTS, MARKETING_LIFECYCLE,
   MarketingOperatorSettings,
@@ -321,6 +322,9 @@ export async function runFor(r: M2aRig, agent: string, kind: string,
     state: "running" as const,
     createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
   await r.ports.store.create(client, "task", task);
+  if (kind === "start" || kind === "submit") {
+    await fileInputs(r, artifact, client);
+  }
   return { host: r.tools.forRun({ client, agent: agent as never, task,
     step }), task, step };
 }
@@ -346,6 +350,7 @@ export async function storeDoc(r: M2aRig, artifact: string, version: number,
   const plain = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
     /[\u0600-\u06FF]/g, "a")) : s.document.body;
   const body = edit ? edit(plain) : plain;
+  await fileInputs(r, artifact, client);
   const w = await r.ports.store.create(client, "document", { client, body,
     ...ofJob(),
     ...identity(artifact), envelope: { ...s.document.envelope, status,

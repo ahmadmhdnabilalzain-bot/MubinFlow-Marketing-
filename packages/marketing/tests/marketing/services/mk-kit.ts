@@ -1,6 +1,7 @@
 // The rig of `media_make`: a client with a generation plan for the
 // piece `k1` (a still, two films and a voice priced past its
 // estimate), the tool host over a scripted Media and a fake viewer.
+import { fileInputs } from "./inputs-kit";
 import {
   marketingFlagger, marketingScriptedClassifier, marketingScriptedMedia,
   marketingMemoryMakeAttempts, marketingStoreMakeAttempts,
@@ -90,6 +91,9 @@ export async function mkRig(o: MkOptions = {}) {
       state: "running" as const,
       createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
     await ports.store.create(CLIENT, "task", task);
+    if (kind === "start" || kind === "submit") {
+      await fileInputs(r, artifact);
+    }
     return tools.forRun({ client: CLIENT, agent: agent as never, task,
       step });
   }
