@@ -4,7 +4,6 @@
 // judge seat, and Blender through packages/scene-kit. Every model call is
 // metered under the order's job, whose cap the usage gate holds.
 import { REEL } from './social-genfilm-shape.mjs';
-import { forCall } from './actions.mjs';
 import { withUsage } from './usage.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
 import { filmJudges } from './social-genfilm-people.mjs';
@@ -67,11 +66,9 @@ export function partsPorts(o, judges = filmJudges(o)) {
     price: PRICE.picture,
     talk: peopleTalks({ job: o.job, dir: o.dir, ask: o.ask }),
     async write(task) {
-      const block = forCall({ declared: ['film-prepare'] }).block;
       const r = await seat({ work: 'production-plan',
         step: 'film-prepare', model: (await models())
-        .draft, files: [], task: `${block}\n\nYou are the film producer. `
-        + task });
+        .draft, files: [], task: `You are the film producer. ${task}` });
       return r.text;
     },
     async picture({ kind, prompt, refs = [], shape = REEL }) {
@@ -102,9 +99,9 @@ export function partsPorts(o, judges = filmJudges(o)) {
         seen: await judges.watch(t.file) });
       const names = JSON.stringify(takes.map((t) => t.model));
       const r = await judges.ask({ channel: 'people-judge', step: 'judge',
-        task: `${forCall({ declared: ['film-prepare'] }).block}\n\nJudge the `
-          + 'test take against the cast sheet and place in the pictures: '
-          + 'face, light and acting. A viewer wrote what each model\'s take '
+        task: 'Judge the test take against the cast sheet and place in the '
+          + 'pictures: face, light and acting. A viewer wrote what each '
+          + 'model\'s take '
           + `shows: ${JSON.stringify(seen)}. The shot: ${JSON.stringify(shot)}.`
           + ' Answer {"pass": true|false, "judged": why, "moreReal": one of '
           + `${names}} only.`,

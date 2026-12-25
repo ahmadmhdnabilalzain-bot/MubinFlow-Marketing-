@@ -124,7 +124,7 @@ const said = (a) => (typeof a.words === 'string' ? a.words.trim() : '');
 export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   question = QUESTION, reference, age, scene }) {
   const crops = await closeLook({ bytes, ask, model: models.find, cut });
-  const craft = craftFor({ work: 'picture-judge', people: true });
+  const craft = craftFor({ work: 'picture-judge' });
   const ref = reference ? [{ name: 'accepted-person.png',
     bytes: reference.bytes }] : [];
   const a = json((await ask({ channel: 'people-judge',

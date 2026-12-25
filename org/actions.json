@@ -33,7 +33,7 @@
    "is": "the prompt or direction for a picture with a person",
    "makes": ["text", "picture", "website", "social"],
    "why": "the owner's bar: a person reads as photographed (4zi)",
-   "craft": {"work": "picture-write", "people": true},
+   "craft": {"work": "picture-write"},
    "guides": [["skills/media-generation/film-method.md"]],
    "judgeGuides": [["skills/media-generation/film-method.md"]],
    "signals": [
@@ -54,7 +54,7 @@
      ]
     }
    ],
-   "judge": {"craft": {"work": "picture-judge", "people": true}}
+   "judge": {"craft": {"work": "picture-judge"}}
   },
   "picture-place": {
    "is": "the prompt for a picture of a room, street or place",
@@ -142,18 +142,18 @@
    "is": "the prompt for one film shot",
    "makes": ["text", "film", "social"],
    "why": "movement and faces are where film reads as made",
-   "craft": {"work": "film-write", "people": true},
+   "craft": {"work": "film-write"},
    "signals": [
     "\\b(film|video) (shot|clip) prompt",
     "\\bprompt\\b[^\\n]{0,60}\\b(film shot|video clip|reel shot)"
    ],
-   "judge": {"craft": {"work": "film-judge", "people": true}}
+   "judge": {"craft": {"work": "film-judge"}}
   },
   "talking-person": {
    "is": "a person speaking to camera",
    "makes": ["text", "film", "social"],
    "why": "lips, eyes and pace give a made speaker away",
-   "craft": {"work": "film-write", "people": true},
+   "craft": {"work": "film-write"},
    "guides": [
     [
      "@gen/playbooks/speech-to-camera.md",
@@ -164,7 +164,7 @@
     ["skills/video-editing/performance-faces.md"]
    ],
    "signals": ["\\b(to camera|talking head|lip[- ]?sync|speaks on screen)\\b"],
-   "judge": {"craft": {"work": "film-judge", "people": true}}
+   "judge": {"craft": {"work": "film-judge"}}
   },
   "film-script": {
    "is": {

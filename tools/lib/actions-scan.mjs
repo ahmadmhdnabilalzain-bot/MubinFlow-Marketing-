@@ -53,7 +53,7 @@ export function opened(root) {
   const rows = Object.values(map.actions).flatMap((a) =>
     [...(a.guides ?? []), ...(a.judgeGuides ?? [])]);
   const theirs = [...Object.values(craft.works),
-    ...Object.values(craft.people), ...craft.makers.map(([, r]) => r)].flat();
+    ...craft.makers.map(([, r]) => r)].flat();
   const bar = Object.values(map.actions).some((a) => a.sectorBar)
     ? barFiles(root) : [];
   return new Set([...[...rows, ...theirs].map((r) => r[0]), ...bar]);

@@ -138,7 +138,7 @@ function craftParts(craft, model, text, root, lost) {
     .split("-")[0]];
   let got;
   try {
-    got = craftFor({ work: craft.work, model: made, people: !!craft.people,
+    got = craftFor({ work: craft.work, model: made,
       root });
   } catch (e) {
     lost(e.message);

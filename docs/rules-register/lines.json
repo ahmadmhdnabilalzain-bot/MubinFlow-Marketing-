@@ -30439,19 +30439,6 @@
    ]
   },
   {
-   "id": "org/craft-handover.json:419",
-   "file": "org/craft-handover.json",
-   "line": 419,
-   "words": [
-    "\"skills/media-generation/never-in-a-request.md\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "packages/media-gen/tests/picture-by-kind.test.ts"
-   ]
-  },
-  {
    "id": "org/deliverable-rubrics.json:58",
    "file": "org/deliverable-rubrics.json",
    "line": 58,

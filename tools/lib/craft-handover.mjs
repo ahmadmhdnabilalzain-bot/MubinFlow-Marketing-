@@ -1,8 +1,7 @@
 // The hand-over of picture and film knowledge by kind of work (LEDGER
 // 4zi): whoever writes a picture prompt, edits a picture, writes a film
-// shot or judges one is handed the sections org/craft-handover.json
-// names for that work, then the page of the maker that renders, then,
-// for people, casting, light, skin and the tells.
+// shot or judges one is handed what org/craft-handover.json names for
+// that work: the page of the maker that renders and the named bans.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +33,7 @@ export function makerRows(model, map = craftMap()) {
   return hit[1];
 }
 
-function rowsOf(work, model, people, map, missing) {
+function rowsOf(work, model, map, missing) {
   const rows = map.works[work];
   if (!rows) {
     missing.push(`no craft pages for the work "${work}"`);
@@ -49,11 +48,8 @@ function rowsOf(work, model, people, map, missing) {
   // a page written for one maker never reaches another's writers
   const fits = ([file]) => !map.notFor?.[file]
     || !new RegExp(map.notFor[file], 'i').test(model);
-  const own = rows.flatMap((r) => r[0] === 'MAKER' ? maker() : [r])
+  return rows.flatMap((r) => r[0] === 'MAKER' ? maker() : [r])
     .filter(fits);
-  if (!people) return own;
-  return [...own, ...map.people[work.endsWith('judge') ? 'judge'
-    : 'write']];
 }
 
 /** The mark that opens the hand-over: a test looks for it. */
@@ -81,11 +77,11 @@ const short = (work, missing) => work.endsWith('judge') && missing.length
 /** { files, text, missing } for one piece of work. A page that is not
  * there never stops an order: it is named in `missing`, which
  * tools/craft-handover.test.mjs holds empty. */
-export function craftFor({ work, model, people = false, root = ROOT }) {
+export function craftFor({ work, model, root = ROOT }) {
   const map = craftMap(root);
   const made = model ?? map.defaultModel[work.split('-')[0]];
   const missing = [];
-  const got = rowsOf(work, made, people, map, missing)
+  const got = rowsOf(work, made, map, missing)
     .map((r) => partOf(root, r, missing)).filter(Boolean);
   return { files: [...new Set(got.map((x) => x.file))], missing,
     text: `${markOf(work, made)}\n` + short(work, missing)
@@ -104,8 +100,7 @@ export function jobCraft(job, verb = 'write') {
   if (!kind) return null;
   const v = verb === 'write' && job.edit && kind === 'picture'
     ? 'edit' : verb;
-  return craftFor({ work: `${kind}-${v}`, model: job.model,
-    people: !!job.people && kind !== 'sound' });
+  return craftFor({ work: `${kind}-${v}`, model: job.model });
 }
 
 /** Web design bans go to web work only (LEDGER 4zi). */
