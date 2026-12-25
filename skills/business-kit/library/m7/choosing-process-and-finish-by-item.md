@@ -39,17 +39,6 @@ refusals from "Stop rules"; the choice from "Choosing".
   for thousands, digital for hundreds. Misfit: a laser-printed
   letterhead at a desk with an offset colour solid (the solid cracks or
   offsets in the printer); keep solids small or supply a Word template.
-- Envelope: print before it is made up or on the made-up envelope per
-  the printer; Misfit: full-bleed colour inside a window pocket.
-- Compliments slip, pad, form: uncoated; a numbered pad needs
-  numbering done at the press.
-- Invoice or receipt book: carbonless sets; Misfit: any design with a
-  foil or gloss.
-- ID card, badge: PVC or the card printer's own process; Misfit: paper
-  with lamination for a daily-use pass.
-- Sticker or label: label converter; check the adhesive for the
-  surface (cold, wet, fabric) [judgment]. Misfit: sheet-fed paper for
-  a wet bottle.
 
 ## Stop rules
 
@@ -63,12 +52,11 @@ refusals from "Stop rules"; the choice from "Choosing".
 
 ## Worked example (invented)
 
-Al Waha Clinic: card, letterhead, appointment card, wall sign. Card:
-digital, uncoated soft stock, 500, a spot UV logo only; not foil
-(the clinic's tone is quiet and the Arabic strokes are fine).
-Appointment card: uncoated with a writing area, no finish. Letterhead:
-digital 500, offset only when reorders pass 3,000. Sign: large-format
-vendor; permit path first.
+Al Waha Clinic: card, letterhead, stamp. Card: digital, uncoated soft
+stock, 500, a spot UV logo only; not foil (the clinic's tone is quiet
+and the Arabic strokes are fine). Letterhead: digital 500, offset only
+when reorders pass 3,000. Stamp: the maker's self-inking body at the
+size the form needs.
 
 ## Choosing
 

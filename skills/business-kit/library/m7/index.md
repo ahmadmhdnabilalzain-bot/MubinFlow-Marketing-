@@ -2,9 +2,9 @@
 
 Verified: 2026-12-14
 
-Read this first for a kit built from a signed guideline, an invoice
-template, an editable Arabic template, a signature, a PDF check or a
-DTP choice. Start with the playbook, then open the topic. Each file ends
+Read this first for a kit built from a signed guideline, an editable
+Arabic template, a signature, a PDF check or a DTP choice. Start
+with the playbook, then open the topic. Each file ends
 with a "Choosing" part: which brief the option fits, which it does not
 and why. The script `../../scripts/signature-check.mjs` checks a
 signature file.

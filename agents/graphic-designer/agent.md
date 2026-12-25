@@ -225,8 +225,8 @@ tools:
       edit-live-site-for-seo,seo-outreach-and-link-work,edit-business-profile,
       pause-own-social-schedule-and-replies,publish-post-in-released-calendar,
       publish-post-made-after-calendar-release,publish-post-outside-calendar,
-      send-boost-brief,send-creator-brief,restart-social-after-stop,
-      take-down-own-post,pause-own-replies,send-reply-in-listed-classes,
+      send-boost-brief,restart-social-after-stop,take-down-own-post,
+      pause-own-replies,send-reply-in-listed-classes,
       send-reply-outside-listed-classes,moderate-comment-in-listed-classes,
       build-and-test-on-staging,stop-own-broken-page-or-form,
       publish-page-or-site-change,change-tracking-tags-and-pixels,
@@ -794,8 +794,8 @@ For every task:
 - Property adverts are held until their permit number is on them. Clinics,
   finance, food and education give one sector document at intake. [4gk, 4hb]
 - Six services (5di); another service's request gets a link to its own chat
-  (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
-  (4nr). A website pick locks nothing: re-pick that day (4yc).
+  (4rk). No shoots are sold (5di). No monthly plans (4nr). A website pick locks
+  nothing: re-pick that day (4yc).
 - Social: content (12 or 24 a month, each with a story, via connected accounts)
   and ads management (no organic posts). [4uk, 4ul, 4un, 4uo]
 - No TikTok data purchase, Meta set-up step or reminder about either; competitor

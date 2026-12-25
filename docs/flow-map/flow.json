@@ -7427,7 +7427,7 @@
       "rules": {
         "checklists": 2,
         "frameworks": 19,
-        "playbooks": 18,
+        "playbooks": 17,
         "named": {
           "count": 2,
           "files": [
@@ -8456,7 +8456,7 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 11,
         "frameworks": 54,

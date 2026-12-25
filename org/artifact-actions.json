@@ -596,8 +596,7 @@
   "business-kit": {
    "actions": [],
    "guides": [
-    "skills/business-kit/templates/business-kit.md",
-    "skills/business-kit/playbooks/make-social-and-whatsapp-kit.md"
+    "skills/business-kit/templates/business-kit.md"
    ]
   },
   "meeting-notes": {

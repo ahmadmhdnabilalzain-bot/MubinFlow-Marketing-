@@ -193,6 +193,16 @@
   "why": "self-serve rows must be exceptions"
  },
  {
+  "id": "4wc",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Closed by 5di: the agency sells no talent or UGC work",
+  "evidence": [
+   "tools/five-services.test.mjs"
+  ],
+  "supersededBy": "5di"
+ },
+ {
   "id": "4wd",
   "class": "rule",
   "grade": "enforced",
@@ -1770,10 +1780,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/org-23.test.mjs",
-   "tools/find-gone.mjs"
+   "docs/briefs/w-org-23.md"
   ],
-  "why": "the test reads every file; built on the branch"
+  "why": "being built; the test comes with it"
  },
  {
   "id": "5di",

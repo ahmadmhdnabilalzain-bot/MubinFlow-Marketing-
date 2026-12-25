@@ -312,24 +312,6 @@
 "becomes": "cost the sheet for five routes"
 },
 {
-"file": "skills/project-manager/examples/tamar-service-plan.md",
-"line": 27,
-"says": "two routes shown",
-"becomes": "five routes shown"
-},
-{
-"file": "skills/project-manager/examples/tamar-service-plan.md",
-"line": 22,
-"says": "second revision round sold extra",
-"becomes": "two rounds included (4qr)"
-},
-{
-"file": "skills/project-manager/examples/tamar-service-update.md",
-"line": 15,
-"says": "two routes ready",
-"becomes": "five routes"
-},
-{
 "file": "skills/account-manager/library/g8/present-creative.md",
 "line": 30,
 "says": "three routes at most",
@@ -516,7 +498,7 @@
 "question": "What is the smallest body type on a printed document?",
 "answer": "9 pt floor (Arabic too); 10 to 12 pt for long running text.",
 "condition": [
-"Letterhead, brochure, profile. Cards, labels and posters have",
+"Letterhead. Cards, labels and posters have",
 "their own rows."
 ],
 "authority": "business-kit kit-spec-table and document-typography [S7909]",
@@ -923,61 +905,6 @@
 ]
 },
 {
-"question": "How large must letters be for a given reading distance?",
-"answer": [
-"Roadside billboards: about 3 mm of cap height per metre at",
-"least (published tables), Arabic about 20 per cent more. Shop,",
-"site and vehicle signs: 25 mm per 3 m (about 8 mm per metre)."
-],
-"condition": "By kind of sign; the media owner or maker table wins.",
-"authority": [
-"Sourced vendor tables [S13][S17][S114] for billboards; pack",
-"judgment for signs"
-],
-"date": "2026-12-23",
-"places": [
-{
-"file": "skills/graphic-designer/frameworks/large-format-and-objects.md",
-"line": 19,
-"says": "2.78 mm per metre",
-"becomes": "add: billboards only"
-},
-{
-"file": "skills/graphic-designer/frameworks/screens-at-distance.md",
-"line": 33,
-"says": "25 mm per 3 m for signs",
-"becomes": "add: not roadside billboards"
-},
-{
-"file": "skills/out-of-home/glance-reading.md",
-"line": 31,
-"says": "vendor tables",
-"becomes": "holds"
-},
-{
-"file": "skills/logo-designer/scripts/mark-checks.mjs",
-"line": 35,
-"says": "The letter-height check defaults to 4 mm per metre.",
-"becomes": [
-"The default follows the answer for each surface, or the",
-"surface is named."
-]
-},
-{
-"file": "skills/logo-designer/library/j7/playbook-apply-the-mark.md",
-"line": 59,
-"says": "Worked sign: 133 mm letters at 4 mm per metre.",
-"becomes": "Same as the answer for signs."
-},
-{
-"file": "skills/graphic-designer/scripts/sign-size-check.mjs",
-"line": 9,
-"says": "Script: 25 mm per 3 m, 1.5 when moving.",
-"becomes": "No change; say it is for signs."
-}
-]
-},
-{
 "question": "What is the total ink limit?",
 "answer": [
 "The printer figure wins. Without one: 300 per cent coated, 280",
@@ -1060,42 +987,6 @@
 "file": "skills/business-kit/playbooks/make-the-business-card.md",
 "line": 206,
 "says": "90 x 50",
-"becomes": "holds"
-}
-]
-},
-{
-"question": "How many pages has a short company profile?",
-"answer": [
-"8 to 12 pages when saddle stitched (multiples of 4); 6 only",
-"for a folded leaflet or a PDF."
-],
-"condition": "By binding.",
-"authority": [
-"make-brochures-and-folders (saddle stitch needs multiples of",
-"4)"
-],
-"date": "2026-12-23",
-"places": [
-]
-},
-{
-"question": "What size is a roll-up banner?",
-"answer": [
-"850 x 2,000 mm unless the stand maker gives another; bottom",
-"200 mm free of text."
-],
-"condition": [
-"The stand maker's template wins (800 or 806 wide stands",
-"exist)."
-],
-"authority": "kit-spec-table [judgment]",
-"date": "2026-12-23",
-"places": [
-{
-"file": "skills/business-kit/frameworks/kit-spec-table.md",
-"line": 28,
-"says": "850 x 2000",
 "becomes": "holds"
 }
 ]
@@ -1338,7 +1229,7 @@
 "question": "How thick is a UI icon stroke?",
 "answer": "1 to 1.25 px; 1.25 px at 16 px and below.",
 "condition": [
-"Screen interface icons. Print, signage and pictogram sets keep",
+"Screen interface icons. Print and pictogram sets keep",
 "their own heavier line."
 ],
 "authority": "Owner 4sd, ruled in ui-bans-2 item 6",
@@ -1424,12 +1315,6 @@
 "line": 22,
 "says": "Foil type 8 pt up, 7 pt the floor.",
 "becomes": "Latin only; Arabic 8 pt or more."
-},
-{
-"file": "skills/graphic-designer/frameworks/packaging-and-finishing.md",
-"line": 68,
-"says": "Foil strokes 0.25 mm or thicker.",
-"becomes": "0.3 mm or wider."
 },
 {
 "file": "skills/graphic-designer/frameworks/print.md",
@@ -1639,45 +1524,6 @@
 "line": 25,
 "says": "Bleed 3 mm and safe margin 5 mm.",
 "becomes": "No change."
-}
-]
-},
-{
-"question": "From how many pages is a book perfect bound, not stitched?",
-"answer": [
-"Stitch up to 48 pages in multiples of four; over 48 take the",
-"binding the printer sheet confirms."
-],
-"condition": [
-"A printer may stitch more; the spine script stops calling it",
-"stitchable above 64."
-],
-"authority": "Brochure library format codes",
-"date": "2026-12-11",
-"places": [
-{
-"file": "skills/business-kit/frameworks/kit-spec-table.md",
-"line": 97,
-"says": "Saddle stitch is for 4 to 12 pages; more need perfect binding.",
-"becomes": "Saddle stitch up to 48 pages."
-},
-{
-"file": "skills/business-kit/scripts/print-checks.mjs",
-"line": 55,
-"says": "Stitchable up to 64 pages.",
-"becomes": "Keep; a limit of the machine, not the default."
-},
-{
-"file": "skills/business-kit/library/f2/make-diaries.md",
-"line": 26,
-"says": "Saddle stitch up to about 64 pages.",
-"becomes": "Stitch to 48; above, as the printer confirms."
-},
-{
-"file": "skills/business-kit/library/f2/imposition.md",
-"line": 108,
-"says": "Stitching is for under about 64 pages.",
-"becomes": "Keep as the limit; 48 is our default."
 }
 ]
 },
@@ -1936,12 +1782,6 @@
 "becomes": "Not under 24 px."
 },
 {
-"file": "skills/graphic-designer/frameworks/large-format-and-objects.md",
-"line": 100,
-"says": "Story text floor 40 px.",
-"becomes": "No change; say stories."
-},
-{
 "file": "skills/graphic-designer/frameworks/small-screen.md",
 "line": 24,
 "says": "At least 24 px.",
@@ -2135,12 +1975,6 @@
 "line": 177,
 "says": "Delta E 2000 of 3 or under.",
 "becomes": "No change."
-},
-{
-"file": "skills/graphic-designer/playbooks/press-and-screen-on-site.md",
-"line": 56,
-"says": "Delta E 3 to 5.",
-"becomes": "3 or under unless agreed in writing."
 }
 ]
 },
@@ -2287,27 +2121,6 @@
 "line": 41,
 "says": "24 floor, aim 44.",
 "becomes": "On phones 44 is the minimum."
-}
-]
-},
-{
-"question": "How thick must a spine be to carry text?",
-"answer": [
-"Only what the printer confirms; with no figure, above about 5",
-"mm."
-],
-"condition": [
-"A thinner spine may carry text when the printer says so in",
-"writing."
-],
-"authority": "Brochure library, the stricter of two studio judgments",
-"date": "2026-12-24",
-"places": [
-{
-"file": "skills/business-kit/scripts/print-checks.mjs",
-"line": 56,
-"says": "Code allows text from 3 mm.",
-"becomes": "5 mm unless the printer agrees."
 }
 ]
 },

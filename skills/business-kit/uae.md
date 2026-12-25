@@ -1,4 +1,4 @@
-# The UAE angle for the profile and kit
+# The UAE angle for the kit
 
 Verified: 2026-12-11
 
@@ -32,12 +32,8 @@ the kit's own craft.
 - Western digits for phone numbers and figures unless the client's own
   style differs [judgment].
 
-## Documents and signage
+## Trade names and signs
 
-- A tax invoice has required particulars; the managing director pack's UAE
-  file holds the sourced list. Re-read it before fixing a template, and
-  leave the fields to the client's accountant. A designed template is not
-  an e-invoice.
 - Shop and street signage may need an authority's approval of trade name
   and wording before fitting; the rule differs by emirate [judgment].
   Mark it `to confirm`; the client asks its landlord and authority.

@@ -3,7 +3,7 @@
 ## Trigger
 
 A kit job is open, the identity is signed, and no layout exists yet.
-Run it once per job, before the profile, the card or any other item.
+Run it once per job, before the card or any other item.
 It ends with one chosen direction that every item then follows.
 
 ## Inputs
@@ -78,7 +78,7 @@ headings and one real paragraph in each language.
   oldest project, the tool they are known for, the question buyers
   ask first) before writing more lines.
 - The client asks for "like this one" and sends a real company's
-  profile: name what works in it as a technique, find the nearest
+  card: name what works in it as a technique, find the nearest
   study, and build your own. A studied or supplied design is never
   rebuilt.
 - A regulated sector (health, finance, legal, education):
@@ -125,8 +125,8 @@ The time comes back when thirty pages follow one sheet.
 
 ## Choosing
 
-- Six to ten written directions then two built faces: a profile or a full
-  kit. Misfit: a card alone, which builds two faces per direction and
+- Six to ten written directions then two built faces: a full kit.
+  Misfit: a card alone, which builds two faces per direction and
   skips the spread.
 - Idea from the trade or the reader: a thin identity (wordmark and one
   colour). Misfit: a rich identity, where the direction extends it.

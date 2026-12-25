@@ -6,36 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-41 commits touched the pool's map, scope, cards or door in the last day:
+49 commits touched the pool's map, scope, cards or door in the last day:
+- Cut unsold services from the protocol and standards [skip ci]
+- Prune ingest and baseline records of files that are gone [skip ci]
+- Close the talent and UGC rules under 5di; repoint three [skip ci]
+- Call the held subject pictures-and-video [skip ci]
+- Clear removed-service words from packs and exams; allow exact lines [skip
+  ci]
+- Merge w-org-23; give each tools test file a time limit [skip ci]
+- Join the clear-out review and ads heads; regenerate [skip ci]
 - Join the newer share heads; mend a comma in two form tests [skip ci]
 - Join the shares; drop the map rows of removed pack files [skip ci]
 - Bring the marketing, pilot, runner and signup tests to the five services
   [skip ci]
 - Retire rows and references of the removed knowledge files [skip ci]
 - Cut the labelled parts of the mixed knowledge files [skip ci]
-- Drop outlets outside the five and the unused show class [skip ci]
-- Keep only knowledge a service of the five uses [skip ci]
-- Take rows of removed documents and packs out of the org maps [skip ci]
-- Remove the media buying pack and routes outside the five services [skip ci]
-- Cut matrix rows and map entries of removed services [skip ci]
-- Move the paid ads terms to their own service row; regenerate [skip ci]
-- Give the Conversion Specialist one job in bar-compare [skip ci]
 
-Ingest journal: 759 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 570 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-3428 sources, 18188 KB.
+3427 sources, 18176 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 229 KB |
-| craft | 845 | 5520 KB |
+| craft | 845 | 5513 KB |
 | taste | 141 | 393 KB |
-| studies | 2137 | 10487 KB |
+| studies | 2136 | 10481 KB |
 | review-bar | 245 | 1352 KB |
-| order-steps | 31 | 208 KB |
+| order-steps | 31 | 207 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,7 +48,7 @@ Ingest journal: 759 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1660 sources (9925 KB) are common to every service and copied into this one;
-1476 (6929 KB) are shared with some services; 292 (1356 KB) are this service's
+1476 (6928 KB) are shared with some services; 291 (1346 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -60,18 +61,18 @@ own.
 The door: every call of the service carries 42 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 226 cards of 145 owner rules (21229 characters) bind this service;
+Rule cards: 226 cards of 145 owner rules (21143 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 323 KB | 82719 |
-| review | 251 KB | 64229 |
-| plan | 206 KB | 52630 |
-| study | 479 KB | 122612 |
-| all | 202 KB | 51628 |
+| make | 323 KB | 82689 |
+| review | 251 KB | 64204 |
+| plan | 205 KB | 52606 |
+| study | 479 KB | 122546 |
+| all | 202 KB | 51604 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 361845 | 90461 |
+| stable door prefix (cached) | 361442 | 90361 |
 | pack list after it | 429 | 107 |
 
-By size, 93.0 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.9 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

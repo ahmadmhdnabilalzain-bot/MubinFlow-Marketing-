@@ -72,14 +72,13 @@ the data sheet holds (licence, certificate, company number).
 | delivery plan and reserve | payment in advance |
 | items moved to digital | the price of each kept item |
 
-Worked (fictional): a tea seller's kit was planned for six items; the
-budget is now half. Kept: the card and the box sticker
-(the idea sits there). Cut: the
-printed letterheads and the second card design, moved to digital or
-later. Finish removed: no foil, no spot gloss. The two rounds
-stays, with its rule (clear, workable feedback), and a third round is refused
-plainly. Promise now: two items, two revision rounds, the
-same checks, payment in advance.
+Worked (fictional): a tea seller's kit was planned for four items; the
+budget is now half. Kept: the card and the stamp (the idea sits there).
+Cut: the printed letterheads and the second card design, moved to the
+Word template or later. Finish removed: no foil, no spot gloss. The two
+rounds stay, with their rule (clear, workable feedback), and a third
+round is refused plainly. Promise now: two items, two revision rounds,
+the same checks, payment in advance.
 
 ## Quality gate
 
@@ -108,7 +107,7 @@ date read before acting.
 
 - Cut items and finish first: a halved budget. Misfit: cutting the
   proof, the revision or the claim rules, which never move.
-- Keep the item that carries the idea: the card or box sticker. Misfit:
+- Keep the item that carries the idea: the card or stamp. Misfit:
   keeping the cheapest item that carries nothing.
 - Show the arithmetic of each and let the client choose: a client who
   insists on everything. Misfit: deciding for them.

@@ -2,5 +2,5 @@
 export const SERVICES: string[];
 export function resolve(row: string | string[], aliases?: Record<string,
   string>, ignore?: string[]): string[];
-export function packServices(root: string, ugc?: string[]):
+export function packServices(root: string, held?: string[]):
   Record<string, string[]>;

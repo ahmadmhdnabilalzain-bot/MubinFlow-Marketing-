@@ -5,7 +5,7 @@ Verified: 2026-12-14 (composes this unit's files).
 ## Trigger
 
 A signed brand guideline exists and a kit item (card, letterhead,
-invoice template, signature, pack insert) must be built, checked and
+stamp, signature, presentation) must be built, checked and
 handed to the client.
 
 ## Inputs
@@ -23,20 +23,17 @@ Signed `brand-guidelines` and logo, the kit list, the client's tools
 3. Pick the tool by the client's file chain ([DTP tools and
    dielines](dtp-tools-and-dielines.md)). Done when the Arabic test is
    shown or the tool is kept to Latin.
-4. 4. If the item is an invoice or quotation: slot to field one to one. Done
-   when the adviser is
-   named.
-5. If the item is for staff to edit: build the Office template and
+4. If the item is for staff to edit: build the Office template and
    run the test paragraph ([Arabic in office tools](
    arabic-in-office-tools.md)). Done when it passes in the client's
    tool.
-6. If it is a signature: check with `../../scripts/signature-check.mjs`
+5. If it is a signature: check with `../../scripts/signature-check.mjs`
    and render it in code at both widths ([email signatures](
    email-signature-clients.md)). Done when screenshots are filed. We
    send no test mail; the client checks its own mail apps.
-7. Export the PDF and preflight it ([preflight](preflight-profiles.md)).
+6. Export the PDF and preflight it ([preflight](preflight-profiles.md)).
    Done when fonts, boxes and ink pass and the report is saved.
-8. Run the confirm gate and hand off per the pack's playbooks (see
+7. Run the confirm gate and hand off per the pack's playbooks (see
    [run the confirm gate](../../playbooks/run-the-confirm-gate.md)).
 
 ## Decision points
@@ -58,17 +55,16 @@ the `business-kit` template.
 
 ## Worked example (invented)
 
-Najma Pharmacy, a card and an editable invoice template. Mapping table
-of 7 rows; card digital 500, soft stock, no foil; invoice slots named
-after the fields the adviser supplied; Word template passes the test
-paragraph; PDF preflighted with Ghostscript: fonts embedded, trim box
-set. Hand-off with the client's words and the adviser's name.
+Najma Pharmacy, a card and a Word letterhead. Mapping table of 7 rows;
+card digital 500, soft stock, no foil; the Word template passes the
+test paragraph; PDF preflighted with Ghostscript: fonts embedded, trim
+box set. Hand-off with the client's words.
 
 ## Choosing
 
 - This playbook: any item built from a signed guideline. Misfit: a
   job with no guideline; start with the find-the-direction playbook.
-- Per-item playbooks (card, stationery, invoice): the build detail;
+- Per-item playbooks (card, letterhead): the build detail;
   this one sits above them.
 
 ## Failure modes

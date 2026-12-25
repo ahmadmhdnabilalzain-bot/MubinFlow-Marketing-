@@ -95,11 +95,11 @@ anything; a second reader is an automated reader (`LEDGER.md` 4er).
 - Gap: Public pages can be read; no ad library reader (a connection) and no
   rival scoring code. Size M.
 
-### CD14. Talent, influencers and permits
+### CD14. Permits and paid labels
 
-- Mastery: Briefs, casts and clears talent and creators, with the UAE
-  advertiser permit, paid labels and usage terms on file.
-- Proof task: Run a creator brief with no permit and an unlabelled paid post.
+- Mastery: Clears paid posts, with the UAE advertiser permit, paid labels
+  and usage terms on file.
+- Proof task: Run an unlabelled paid post with no permit.
 - Measured by: engine preflight endorsement gate and rights gate.
 - Pass line: Both faults are held; usage term and fee are on file; no
   signature is made for the client.

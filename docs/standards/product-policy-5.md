@@ -2,11 +2,6 @@
 
 Part 5 of 7.
 
-#### `piece-carries-arabic`
-Row: community-rules needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
 #### `campaign-is-search`
 Row: paid-media-plan needs keyword-map (signed-off).
 When: the campaign is a search campaign.

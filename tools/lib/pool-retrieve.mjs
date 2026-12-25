@@ -195,7 +195,7 @@ export const SHARED = ["compliance", "uae-market", "industry-playbooks",
 const CRAFTS = [
   [/(^|[-/])(voice|sound|music|sonic)/,
     /voice|sound|talking|film|motion/],
-  [/amazon|noon|marketplace|retail-media|pmax|[-/]ads[-.]/, /ad-copy/],
+  [/amazon|noon|marketplace|pmax|[-/]ads[-.]/, /ad-copy/],
 ];
 const otherCraft = (file, actions) => CRAFTS.some(([page, needs]) =>
   page.test(file) && !actions.some((a) => needs.test(a)));
