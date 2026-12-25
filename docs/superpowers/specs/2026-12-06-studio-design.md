@@ -1,6 +1,6 @@
 # The studio: motion graphics inside the product (design)
 
-Owner's direction: `docs/direction/2026-12-06-owner-direction-28.md`
+Owner's direction: `docs/history/chat-owner-2026-12-06-28.md`
 to `-30.md`; the lead's reading: `LEDGER.md` 4ab to 4ad.
 
 ## Intent

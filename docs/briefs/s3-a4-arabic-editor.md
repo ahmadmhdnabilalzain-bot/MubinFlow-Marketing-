@@ -9,7 +9,7 @@ limit: 150 minutes. Open no pull request. Do the work yourself.
 
 The owner wants an agent that is an expert in Arabic, to review
 everything the agency writes or sets in Arabic
-(`docs/direction/2026-12-06-owner-direction-26.md`; the lead's
+(`docs/history/chat-owner-2026-12-06-26.md`; the lead's
 reading is `LEDGER.md` sections 4r and 4w). No one at the company
 that runs the product reads Arabic, so this agent is the expert
 check. Add it as the eighteenth role: its knowledge pack, built to

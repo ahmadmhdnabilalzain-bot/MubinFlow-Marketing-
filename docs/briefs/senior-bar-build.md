@@ -10,7 +10,7 @@ bar, its branch and anything special. Read `CLAUDE.md` ("Worker" and
 
 The owner set the minimum standard: for each role, a list of what a
 senior with long experience owns, in the shape of the three files in
-`docs/direction/2026-12-10-owner-direction-58.md` (LEDGER 4cc). Each
+`docs/history/chat-owner-2026-12-10-58.md` (LEDGER 4cc). Each
 agent must meet every bullet of its bar. "Meet" means the agent's pack
 holds the knowledge a senior uses to do that work, at senior depth, and
 an eval tests it.
