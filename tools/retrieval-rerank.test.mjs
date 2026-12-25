@@ -77,7 +77,7 @@ test('the step is searched once; its record and its reviewer share the '
   assert.equal(hits.length, 5);
   assert.ok(rerank.used);
   const rec = withSections({ artifact: 'social-post', role: 'maker',
-    orderFileVersion: 1, points: [] }, hits, rerank);
+    orderFileVersion: 1, points: [], talks: [] }, hits, rerank);
   assert.deepEqual(rec.rerank, { used: true });
   const asked = f.asked;
   const block = reviewerBlock(rec);
