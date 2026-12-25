@@ -6,8 +6,8 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { doorSeats, laterAnswer, settleSoFar, talksAt, versionTag }
-  from './talk-seats.mjs';
+import { doorSeats, laterAnswer, settleSoFar, talkFor, talksAt, talksUnder,
+  versionTag } from './talk-seats.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const JUDGE = 'quality-reviewer';
@@ -38,13 +38,12 @@ export function peopleTalks({ job, dir, ask }) {
     answerer: MAKER, about, save: store.save, ...seats });
   return {
     /** Why takes under these keys still hold the work. */
-    problems: (keys) => talkProblems(store.talks.filter((t) =>
-      keys.map(idOf).includes(t.id))),
+    problems: (keys) => talkProblems(keys.flatMap((k) =>
+      talksUnder(store.talks, idOf(k)))),
     async heard({ key, verdict, bytes }) {
-      const id = idOf(key);
-      const open = store.talks.some((t) => t.id === id);
-      if (verdict.believed && !open) return;
       const version = hash(bytes);
+      const { id, open } = talkFor(store.talks, idOf(key), version);
+      if (verdict.believed && !open) return;
       const said = `${versionTag(version)} ${verdict.believed ? 'Believed.'
         : verdict.change || 'refused as looking made'}`;
       await settleSoFar(store.talks, { ...spec(id, said),
@@ -52,9 +51,9 @@ export function peopleTalks({ job, dir, ask }) {
         again: laterAnswer(version) });
     },
     async replaced({ key, by }) {
-      const id = idOf(key);
-      const had = store.talks.find((t) => t.id === id);
+      const had = talksUnder(store.talks, idOf(key)).at(-1);
       if (!had || had.state === 'confirmed') return;
+      const { id } = had;
       const note = `The refused take is left out: ${by} serves in its place.`;
       await settle(store.talks, { ...spec(id, had.question),
         read: async (t) => jsonOf((await door({ model:

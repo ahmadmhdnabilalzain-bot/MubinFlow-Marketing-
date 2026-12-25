@@ -37,9 +37,13 @@ function table(state, { adjust, score }) {
   });
 }
 
-const faultsOf = (state, id) => (state.gone.has(id)
-  ? ['refused by the gates'] : state.got.below.find((x) => x.id === id)
-    ?.faults ?? []);
+/** Why a card does not pass as it stands; an unscored card does not. */
+function faultsOf(state, id) {
+  if (state.gone.has(id)) return ['refused by the gates'];
+  if (state.got.kept.some((x) => x.card.id === id)) return [];
+  return state.got.below.find((x) => x.id === id)?.faults
+    ?? ['the ranker did not score it'];
+}
 
 /** One card's talk, run to its confirmation. */
 function talkOn({ state, mend, d, talks }, id, note) {
