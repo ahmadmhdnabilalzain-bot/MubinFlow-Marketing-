@@ -23,23 +23,7 @@
       "date": "2027-02-10"
     },
     "openItems": [],
-    "handOff": [
-      {
-        "to": "colourist",
-        "next": "Grade the three shots from the locked cut",
-        "by": "2027-02-11"
-      },
-      {
-        "to": "sound-designer",
-        "next": "Mix to the beat grid in the timeline",
-        "by": "2027-02-11"
-      },
-      {
-        "to": "compositor",
-        "next": "Lay the steam plate over the filmed cup",
-        "by": "2027-02-11"
-      }
-    ]
+    "handOff": []
   },
   "body": {
     "shots": [

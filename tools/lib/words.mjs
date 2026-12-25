@@ -5,8 +5,8 @@ const TITLES = 'account manager|operations manager|creative director'
   + '|managing director|performance lead|project manager'
   + '|marketing strategist|strategist|marketing analyst|analyst'
   + '|copywriter|graphic designer|designer|social media manager'
-  + '|seo specialist|ppc specialist|cro specialist|crm specialist'
-  + '|email specialist|web developer|developer|specialist|agent';
+  + '|seo specialist|ppc specialist|cro specialist|conversion specialist'
+  + '|film editor|web developer|developer|specialist|agent';
 
 // Add a pattern here to ban another phrase.
 export const BANNED = [

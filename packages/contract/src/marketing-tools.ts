@@ -508,11 +508,13 @@ export const MARKETING_TOOLS = {
   reply_send: { input: MarketingReplySendInput,
     description: "Reply in a conversation under the client's signed "
       + "community rules: alone inside a listed class, by a person's "
-      + "release outside it. Only the community manager may." },
+      + "release outside it. Only the social "
+      + "media manager may." },
   comment_moderate: { input: MarketingCommentModerateInput,
     description: "Hide or delete a comment under the client's signed "
       + "community rules; a person releases what the rules do not "
-      + "list. Only the community manager may." },
+      + "list. Only the social "
+      + "media manager may." },
   hour_to_post: { input: MarketingHourToPostInput,
     description: "The hours to post on for a platform, computed in "
       + "Gulf time, and the route that gave them. Only the social "

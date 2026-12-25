@@ -5,7 +5,7 @@
     "client": "Rimal Roastery (fictional)",
     "version": 1,
     "date": "2027-02-11",
-    "author": "compositor",
+    "author": "film-editor",
     "status": "draft",
     "builtFrom": [
       {
@@ -17,7 +17,7 @@
     "openItems": [],
     "handOff": [
       {
-        "to": "film-editor",
+        "to": "quality-reviewer",
         "next": "Take the composited shot into the final"
       }
     ]

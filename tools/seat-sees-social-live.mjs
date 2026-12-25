@@ -45,7 +45,8 @@ const file = process.env.SEAT_FILM;
 let reel;
 if (file) {
   const { text } = await describeFilm(file, { usage: { job: 'INT-seat-film',
-    step: 'social-describe', role: MOTION_ROLE, use: MOTION_USE, service: 'social-content',
+    step: 'social-describe', role: MOTION_ROLE, use: MOTION_USE,
+      service: 'social-content',
     root: process.env.MF_JOBS_ROOT }, root: out });
   const m = measureVideo(file);
   const facts = filmFacts({ file, lengthMs: m.durationS * 1000,

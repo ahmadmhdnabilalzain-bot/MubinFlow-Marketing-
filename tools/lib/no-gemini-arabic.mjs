@@ -218,7 +218,7 @@ export function callSiteProblems(root = '.',
 }
 
 /** Packs whose roles may speak of Gemini's calls: the Gemini pack (its
- * picture and film routes) and the costing analyst's prices. */
+ * picture and film routes) and the costing pack's prices. */
 export const GEMINI_PACKS = ['gemini', 'costing'];
 const CALLS_GEMINI = new RegExp([
   'gemini[^.\\n]{0,30}(through|via) the relay',

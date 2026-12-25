@@ -112,7 +112,8 @@ async function noted(at, order, notesRoot, ctx) {
   const held = filmWatchHeld(ctx.deps.loop, ctx.deps.ledgerRoot);
   if (held) throw new FilmWatchHeld(held);
   await (ctx.deps.describe ?? describeFilm)(at, { root: notesRoot,
-    usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE, use: MOTION_USE,
+    usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
+      use: MOTION_USE,
       service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
 }
 

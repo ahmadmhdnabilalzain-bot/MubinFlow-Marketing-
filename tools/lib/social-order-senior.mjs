@@ -51,7 +51,8 @@ export function seniorSeam(k) {
         // measured, never frames (fix-seat-film, LEDGER 4or)
         const facts = await seatFacts(dir(c, o), film, (file) => describe(
           file, { usage: { job: jobOf(o), step: 'social-describe',
-            role: MOTION_ROLE, use: MOTION_USE, order: o, service: 'social-content',
+            role: MOTION_ROLE, use: MOTION_USE,
+              order: o, service: 'social-content',
             root: jobsRoot } }), cur);
         sheet = fileSheet(dir(c, o), p.id, facts) ?? sheet;
         // a shot of the plan the film does not show returns the piece

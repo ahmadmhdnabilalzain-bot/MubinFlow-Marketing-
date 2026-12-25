@@ -50,7 +50,8 @@ function prepare(a, env) {
   fs.mkdirSync(dir, { recursive: true });
   if (a.cap !== undefined) writeCap(dir, Number(a.cap));
   if (readCap(dir) === null) throw new Error('no cap: give --cap usd');
-  return { job: MOTION_JOB, step: 'describe', role: MOTION_ROLE, use: MOTION_USE,
+  return { job: MOTION_JOB, step: 'describe', role: MOTION_ROLE,
+    use: MOTION_USE,
     service: 'ugc-photo-video', root };
 }
 

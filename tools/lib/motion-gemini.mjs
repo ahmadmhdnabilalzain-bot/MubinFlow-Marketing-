@@ -153,7 +153,8 @@ export function bytesForGemini(file) {
 
 /** One call: the answer's parts and the model that served it. */
 async function ask(bytes, mime, prompt, usage) {
-  const why = geminiRefusal({ role: MOTION_ROLE, use: MOTION_USE, provider: 'google',
+  const why = geminiRefusal({ role: MOTION_ROLE, use: MOTION_USE,
+    provider: 'google',
     model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
   return withUsage(usage, async () => {

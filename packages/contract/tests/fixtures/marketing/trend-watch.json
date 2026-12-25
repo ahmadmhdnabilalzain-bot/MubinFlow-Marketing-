@@ -5,7 +5,7 @@
     "client": "Rimal Roastery (fictional)",
     "version": 1,
     "date": "2027-02-14",
-    "author": "trend-analyst",
+    "author": "social-media-manager",
     "status": "signed-off",
     "builtFrom": [
       {
@@ -26,11 +26,6 @@
     },
     "openItems": [],
     "handOff": [
-      {
-        "to": "social-media-manager",
-        "next": "Use the slot ideas in the March calendar",
-        "by": "2027-02-17"
-      },
       {
         "to": "creative-director",
         "next": "Read the risks before the calendar review",

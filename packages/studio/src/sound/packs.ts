@@ -8,7 +8,7 @@ export interface Pack {
   name: PackName;
   /** In a sentence: how it sounds. */
   character: string;
-  /** Brands it suits, for the sound designer's choice. */
+  /** Brands it suits, for the film editor's choice. */
   suits: string;
   /** Brands it does not suit. */
   notFor: string;

@@ -246,7 +246,9 @@ test('4la: no job, no call; failed call recorded; cap holds', async () => {
   globalThis.fetch = async () => { sent++; return new Response('{}',
     { status: 404 }); };
   try {
-    await assert.rejects(withUsage({ role: 'marketing-analyst', use: 'engine-measure', root },
+    await assert.rejects(withUsage({ role: 'marketing-analyst',
+      use: 'engine-measure',
+      root },
       () => gatedFetch(GEM, ASK)), UsageRefusal);
     assert.match(lastRefusal(), /needs a job number/);
     assert.equal(sent, 0);

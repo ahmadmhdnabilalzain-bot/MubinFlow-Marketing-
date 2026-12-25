@@ -5,7 +5,7 @@
     "client": "Rimal Roastery",
     "version": 1,
     "date": "2026-12-09",
-    "author": "crm-email-specialist",
+    "author": "cro-specialist",
     "status": "signed-off",
     "builtFrom": [
       {
@@ -68,10 +68,12 @@
       {
         "id": "f1",
         "finding": "The sign-up form offers no reason to join.",
-        "evidence": { "$lines": [
+        "evidence": {
+          "$lines": [
             "Seen on Sign-up form on the home page: the label",
             "reads \"Newsletter\"."
-          ] },
+          ]
+        },
         "restsOn": "Sign-up form on the home page",
         "grade": "observed",
         "weight": "high"
@@ -79,24 +81,30 @@
       {
         "id": "f2",
         "finding": "The order confirmation has no next step.",
-        "evidence": { "$lines": [
+        "evidence": {
+          "$lines": [
             "Read in Order confirmation wording: it ends with the",
             "order number."
-          ] },
+          ]
+        },
         "restsOn": "Order confirmation wording",
         "grade": "observed",
         "weight": "medium"
       },
       {
         "id": "f3",
-        "finding": { "$lines": [
+        "finding": {
+          "$lines": [
             "A list of past buyers exists but its consent record",
             "is unknown."
-          ] },
-        "evidence": { "$lines": [
+          ]
+        },
+        "evidence": {
+          "$lines": [
             "Customer list size told at intake; consent was not",
             "stated."
-          ] },
+          ]
+        },
         "grade": "assumed",
         "weight": "high"
       }
@@ -155,11 +163,31 @@
       "o3"
     ],
     "coverage": [
-      { "kind": "home", "read": 1, "of": 1 },
-      { "kind": "service", "read": 6, "of": 6 },
-      { "kind": "about", "read": 1, "of": 1 },
-      { "kind": "contact", "read": 1, "of": 1 },
-      { "kind": "guide", "read": 2, "of": 2 }
+      {
+        "kind": "home",
+        "read": 1,
+        "of": 1
+      },
+      {
+        "kind": "service",
+        "read": 6,
+        "of": 6
+      },
+      {
+        "kind": "about",
+        "read": 1,
+        "of": 1
+      },
+      {
+        "kind": "contact",
+        "read": 1,
+        "of": 1
+      },
+      {
+        "kind": "guide",
+        "read": 2,
+        "of": 2
+      }
     ]
   }
 }
