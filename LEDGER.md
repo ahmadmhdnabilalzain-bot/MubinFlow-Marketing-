@@ -3173,9 +3173,9 @@ The owner's words are in
   outside UAE i am fine as i have no plans for those. for ugc and shoots, we
   will [need] time to register enough people thats why i simply cant launch them
   at the same time".
-  Rule: the only exceptions to 4sn are selling domains or hosting (4rz), markets
-  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
-  enough talent is registered (5di).
+  Rule: the only exceptions to 4sn are selling domains or hosting (4rz) and
+  markets outside the UAE (4fq). What is outside the five services is not sold
+  (5di).
 - **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we serve all size.
   small, mid and big companies." Rule: MubinFlow's audience is UAE businesses of
   every size, small, mid-sized and large; no page, brief or pack for our own
@@ -3333,15 +3333,13 @@ The owner's words are in
   knowledge.
 - **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
   want this way. split the pool as per our services breakdown". Rule:
-  the pool's top level is the services of 5di: website; logo and
-  identity (business cards, email signatures, stamps); social media
-  content creation; SEO, GEO and related; social media scheduling and
-  campaign management; and UGC, photography and videography (later
-  launch, held). Each service section holds everything for that
-  service in the same segments: rules and bans, craft, taste, studies
-  and references, review bar, order steps. Knowledge used by more
-  than one service sits once in a shared section, and each service's
-  entry points to the shared segments it uses (links, never copies).
+  the pool's top level is the five services of 5di; its subject
+  pictures-and-video holds shared craft. Each service section holds
+  everything for that service in the same segments: rules and bans,
+  craft, taste, studies and references, review bar, order steps.
+  Knowledge used by more than one service sits once in a shared
+  section, and each service's entry points to the shared segments it uses
+  (links, never copies).
 - **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if the same
   thing applies on multiples services then you duplicate it". Rule: no shared
   section.
@@ -3705,9 +3703,9 @@ The owner's words are in
   until the owner reads the result.
 - **4vi** (2026-12-20) Owner: "we won't launch only one service. We will
   launch them all except UGC and the photo video", answering the
-  Wednesday terms. Rulings: (1) launch website, logo-and-identity,
-  social-content, social-campaigns and seo-geo; ugc-photo-video stays
-  off. (2) Prices and the Opus review are set by the owner at launch
+  Wednesday terms. Rulings: (1) launch the five services:
+  website, logo and identity, social media content, search and paid ads
+  management. (2) Prices and the Opus review are set by the owner at launch
   ("a matter of 5-10 minutes"); they do not hold the build. (3)
   Pictures are not on hold: Nano Banana is reused; the first case study
   is the upgrade of our own website (order `mubinflow-ae-site`, already
