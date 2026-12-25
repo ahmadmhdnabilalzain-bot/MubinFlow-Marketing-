@@ -2,7 +2,7 @@
 
 Invented client, a candle house opening its first shop in a Dubai mall
 on Thursday 7 October 2027 (T). Today is Monday 30 August 2027, T
-minus 38. Media AED 600,000, creators AED 90,000, goal 3,000 launch
+minus 38. Media AED 600,000, goal 3,000 launch
 list sign-ups by T minus 1. Stock: 1,500 candles of each of two scents.
 
 
@@ -30,10 +30,7 @@ before that date because the page and codes are not yet tested.
 
 ## The money
 
-Media: AED 300,000 to T minus 15; AED 300,000 held. Creators AED
-90,000: Tier A one creator AED 45,000 (AED 13,500 held until the post
-is live and labelled); Tier B eight creators at AED 4,000 = 32,000;
-Tier C gifted candles AED 13,000. 45,000 + 32,000 + 13,000 = 90,000.
+Media: AED 300,000 to T minus 15; AED 300,000 held. 
 
 ## The pace line and the second half
 
@@ -50,12 +47,6 @@ the claim misleads. Offered instead: "The first 200 candles are
 numbered by hand" (true, counted, in the log) and "Opening Thursday 7
 October."
 
-## The creator
-
-Posts at 19:00 on T minus 7 after release; labelled "Ad" or the Arabic
-word first and the platform paid label; the permit number is on file;
-the post goes through her account, never the client's.
-
 ## Launch day by the hour (extract)
 
 | Time | Item | Approver | Check |
@@ -63,7 +54,6 @@ the post goes through her account, never the client's.
 | 06:00 | Queue and links checked | SMM | 06:30 |
 | 08:00 | Opening reel (AR first) | founder | plus 30 min |
 | 10:00 | Shop doors; live stories | brand lead | plus 30 min |
-| 13:00 | Creator Tier B posts | founder | plus 30 min |
 | 19:00 | Thanks; first numbers | founder | next day |
 | 23:00 | Close; tomorrow's check | SMM | log |
 
@@ -77,5 +67,3 @@ of the day.
 - Brand lead: TikTok is kept at three posts a week for 90 days, the
   cadence the team can feed; the second half of the money is decided
   on the data on 23 September.
-- Creator's manager: the post waits for the release minute and
-  carries the label first.

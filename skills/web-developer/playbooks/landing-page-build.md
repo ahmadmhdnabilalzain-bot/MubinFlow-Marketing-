@@ -46,13 +46,13 @@ when they exist, `cro-audit`, test plan (variants to hook),
 10. **Add search basics**: title, description, canonical, `noindex` for
     paid-only pages unless told otherwise, social preview image, schema
     only if the `seo-change-set` asks.
-12. **Deploy to staging** with HTTP authentication and `noindex`.
+11. **Deploy to staging** with HTTP authentication and `noindex`.
     Done when the staging URL loads and a restore point of the
     previous live state exists. [staging](../frameworks/staging-and-rollback.md)
-13. **Run QA**: [pre-launch QA](pre-launch-qa.md). Fix what fails,
+12. **Run QA**: [pre-launch QA](pre-launch-qa.md). Fix what fails,
     re-run the failed items and the tracking test.
-14. **Write the hand-over notes**: [hand-over notes](handover-notes.md).
-15. **Submit the build** to the operations-manager with the
+13. **Write the hand-over notes**: [hand-over notes](handover-notes.md).
+14. **Submit the build** to the operations-manager with the
     `qa-report` for sign-off. Hand over the zip and
     guide; the client puts it live (4rz). Tell the ppc-specialist the URL
     once the client reports it.

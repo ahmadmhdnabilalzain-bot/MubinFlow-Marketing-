@@ -143,16 +143,5 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   nearest counted run, all **[estimate]**. The domain is the client's
   (never a line).
 
-### Hosting: withdrawn (LEDGER 4qt); the old figures are history
-We never host a client's site (4qt): no hosting is sold or costed as
-ours, and a client with no host gets a zip. The lines below are kept
-only as the record of what 4hs once assumed.
-- Cloudflare Workers Paid, USD 5 a month for the account [S9], taken whole
-  per site as the worst case: USD 5 a month, USD 60 a year.
-- Cloudflare Pro plan for the site's zone (web application firewall and bot
-  controls), if a site needs it: USD 25 a month billed monthly, USD 20
-  billed annually [S35500, read 2026-12-14] = USD 25 a month at worst.
-  Pro plus Workers: USD 30 a month, USD 360 a year.
-- Domain: Cloudflare Registrar sells at cost [S35500]; its per-name prices
-  were not readable on the page: `[unverified]`. A domain the agency
-  buys is a pass-through; the client's own domain is never a line.
+### Hosting
+We never host a client's site (4qt): none is sold or costed as ours.

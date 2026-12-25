@@ -4,8 +4,8 @@ Verified: 2026-12-11
 
 ## When to use
 
-Use when an idea is meant to be strong enough to enter in a social,
-creator or effectiveness category, and when the client wants a case
+Use when an idea is meant to be strong enough to enter in a social or
+effectiveness category, and when the client wants a case
 note a sceptic would believe. Most work is not entered; the craft is
 the same for work that is not.
 

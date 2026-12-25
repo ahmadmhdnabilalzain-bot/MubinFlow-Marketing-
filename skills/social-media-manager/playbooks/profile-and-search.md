@@ -43,7 +43,7 @@ language, the link-in-bio destinations, tracking rules.
     the brief for the bio [judgment].
 11. Link in bio: Instagram allows up to five links on a profile; put
     the booking or WhatsApp link first. [S168]
-13. Re-audit quarterly.
+12. Re-audit quarterly.
 
 ## Decision points
 
@@ -60,12 +60,11 @@ current hours.
 
 ## Cross-promotion checklist
 
-- Handle and a QR code on packaging, menus, invoices, vans and the
-  shop; each QR code points to a tracked link
+- Handle and a QR code on packaging, menus, invoices and the shop; each QR
+  code points to a tracked link
   (see the [UTM rules](../../measurement/SKILL.md)).
-- Handle in the email footer, newsletter and site footer.
+- Handle in the email footer and site footer.
 - Staff share the account's posts with supplied copy.
-- Paired creator codes: one code per creator to track sales.
 - Done when each placement has a tracked link and a monthly count.
 
 ## Failure modes

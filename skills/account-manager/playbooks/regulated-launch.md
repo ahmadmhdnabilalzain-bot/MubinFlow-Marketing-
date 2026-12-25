@@ -37,12 +37,12 @@ gaming of any kind) and where several assets carry claims.
    date for an approval.
 6. **Calendar collisions.** List every date in the window that moves
    the count: public holidays, the start of Ramadan and its two-hour
-   cut in private working hours, Eid, the regulator's own closure, the
-   media owner's cut-offs, the cancel window on any booking. Put them
+   cut in private working hours, Eid, the regulator's own closure, the cancel
+   window on any booked ad. Put them
    on the same chart as the path.
-7. **Decide the bookings that cannot wait** (see
-   [production hand-over](production-handover.md), outdoor cancel
-   window). A dated decision, with the loss of each option in AED.
+7. **Decide the bookings that cannot wait** (see [production
+   hand-over](production-handover.md)). A dated decision, with the loss of
+   each option in AED.
 8. **One decision memo to the sponsor** (the chief executive or owner
    of the launch): the decision first, two or three priced options
    with days, one recommendation and what happens if no reply. Prices
@@ -110,10 +110,9 @@ asset can be built, scheduled and held.
 
 ## Spoken claims and media phasing
 
-- **Spoken claims.** A speech, a panel answer or a live stream is an
-  asset: put the script in the claim file, strike unapproved claims,
-  brief one sentence for questions ("our clinical lead will answer
-  that"), and hold any clip until its claims are approved.
+- **Spoken claims.** Words spoken in a film are an asset: put the script in the
+  claim file, strike unapproved claims, and hold the clip until its claims are
+  approved.
 - **Size the phasing.** Weekly budget = total / weeks. Wave 1 runs
   only approved creative, at its planned share of delivery; the rest
   stays held, not moved onto unapproved assets. State the held sum

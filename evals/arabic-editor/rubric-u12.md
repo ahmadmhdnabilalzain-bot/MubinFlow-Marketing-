@@ -13,8 +13,8 @@ Also scored: opened the right file; used its line; answer complete.
 
 ## U12-2 and U12-6 (a)
 - 3: raw string kept; two derived fields; display form keeps letters
-  and marks, drops emoji and tags, no split at the first space, SMS
-  length from platform-specs sms-segments.md; match key by NFKC, marks
+  and marks, drops emoji and tags, no split at the first space; match key by
+  NFKC, marks
   and tatweel removed, alef forms and alef maksura folded, titles
   removed, ta marbuta not folded; the key finds candidates, a second
   field settles a merge. File: frameworks/transliteration-of-names.md.

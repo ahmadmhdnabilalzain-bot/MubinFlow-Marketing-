@@ -29,7 +29,7 @@ date beside each; a holiday moves the date, never the order.
    week, the sign-up call. Paid starts here, narrow, on the sign-up.
 3. Reveal and proof (T minus 14 to T minus 2): the product shown
    whole; proof the product is real (the maker, the material, the
-   place); creators post after release; the second tranche of money is
+   place); the second tranche of money is
    decided at T minus 14 against the pace line below.
 4. Open (T minus 1 to T plus 7): the countdown, the day, the first
    week. Every post answers one question: where, when, how.
@@ -43,7 +43,7 @@ Split the media cap in two halves unless the finance owner set other
 tranches. The first half runs to T minus 15. The second half is
 released by the client's finance owner only when the named signal is
 met on T minus 14; if it is not met, the second half stays unspent
-and the plan says what moves instead (organic, creators, or less).
+and the plan says what moves instead (organic, or less).
 
 The pace line turns a goal into a dated signal. For a sign-up goal G,
 use a curve that starts slowly [judgment]:
@@ -61,7 +61,6 @@ per cent) do not release; between the two, release a quarter and
 re-read in four days. Write the thresholds before launch, with the
 person who can release.
 
-Creator money is a separate line, paid on delivery of a released,
 labelled post, not on the day of signing. Hold back 30 per cent of
 each fee until the post is live and the label is checked [judgment].
 
@@ -112,8 +111,8 @@ Open a war room from T minus 1 to T plus 1.
 
 ## What you tell each person
 
-Write one line each for the founder, the brand lead, the creator's
-manager and the finance owner: what is done, what is refused and the
+Write one line each for the founder, the brand lead and the finance owner:
+what is done, what is refused and the
 reason in one clause.
 
 ## Worked example
@@ -123,36 +122,27 @@ reason in one clause.
 ## Failure modes
 
 - Spending the second half on a hope, not a signal.
-- A creator post a few hours early: the embargo had no minute.
 - A launch grid with no holiday in it.
 
 ## Platform settings that carry a launch (read 2026-12-14)
 
-- Creator posts carry the paid partnership label; on Instagram the
-  brand must approve the first tag, and until it does the label shows
-  without the brand name [S15005]. Send and approve the tag request at
-  T minus 14, not on the day.
 - Scheduling: Instagram holds up to 25 posts a day and 30 days ahead
   on a public account [S145], so the whole Open phase can be queued;
   the live items stay manual.
 - A launch Live needs a public account of 1,000 followers or more and
   can be rehearsed in Practice mode [S15008].
-- Originality: reuse of creators' footage is cleared in the contract;
-  a reshare of it without material edits is not recommended to
-  strangers [S15003].
 
 ## Advanced method: the pre-mortem
 
 At T minus 21 the team writes five sentences, each starting "It is T
 plus 3 and the launch failed because...". The two most likely become
-rows in the grid with an owner and a trigger (a late asset, a creator
-who does not post, a sold-out product, an unapproved claim). A launch
+rows in the grid with an owner and a trigger (a late asset, a sold-out
+product, an unapproved claim). A launch
 plan with no failure row is a wish.
 
 ## Traps
 
 - Paid starting at T minus 38 before tracking is checked.
-- Creator money paid at signing.
 - A countdown post that goes out after the product sells out.
 - An unapproved claim in a hero asset found at T minus 2.
 - Twelve messages for a five-phase plan.

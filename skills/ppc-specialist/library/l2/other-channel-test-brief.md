@@ -1,12 +1,11 @@
-# Playbook: pick and brief a test on a second-wave channel
+# Playbook: pick and brief a test on another channel
 
 Trigger: a client or the plan names TikTok, Snapchat, LinkedIn, DV360,
 X or Reddit, or Meta and Google have plateaued and a new
 channel is proposed. Output is a one-page test brief for the
 performance lead. Builds are in [TikTok](tiktok-ads-reference.md),
 [Snapchat](snapchat-ads-reference.md), [LinkedIn](linkedin-reference.md),
- [Pinterest, X and
-Reddit](pinterest-x-reddit.md).
+[X and Reddit](x-reddit.md).
 
 Map: steps from "Steps"; the gate from "Quality gate"; the hand-in
 from "Hand-in".

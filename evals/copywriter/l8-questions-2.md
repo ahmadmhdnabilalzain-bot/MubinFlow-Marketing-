@@ -109,10 +109,6 @@ award type and why not craft?
 An effectiveness award, since results carry the weight; a craft award needs
 outstanding words. File: library/l8/award-jury-copy.md.
 
-### QL45 [selection]: a lapsed email list needs a subject line. Curiosity gap or
-plain benefit?
-Plain benefit. A curiosity gap spends trust a cold list cannot refill and
-invites spam complaints. File: library/l8/email-craft.md.
 ### QL47 [expert]: what separates an op-ed byline from a polished
 corporate article under a personal name?
 The op-ed holds a position the person can defend and has read; the

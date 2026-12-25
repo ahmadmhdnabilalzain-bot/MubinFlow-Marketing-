@@ -89,7 +89,7 @@ after 05, for example 0501234567" and a line under the phone field:
 - Low scroll: first screen failed the stage; see
   [awareness stages](awareness-stages.md).
 - Form abandonment: count fields; every field you cannot justify with
-  a use costs completions [judgment]. Hand to the Conversion Specialist.
+  a use costs completions [judgment].
 
 ## Failure modes
 

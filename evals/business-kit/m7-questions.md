@@ -46,50 +46,6 @@ Expected: Full mapping table for the kit of five or more; a three-line check for
 
 File: guideline-to-kit.md
 
-### Q6
-Level: basic. Does a designed invoice template make an e-invoice?
-
-Expected: No; the structured file comes from the accredited service provider
-  system; the layout is the human-readable view and the adviser confirms fields.
-
-File: einvoice-layout.md
-
-### Q7
-Level: senior. What does Article 7 of Decision 243 say about fields, and what
-was not read?
-
-Expected: The invoice and credit note contain all fields the Ministry
-  prescribes; the field list itself was not in the decision text and must be got
-  on the day.
-
-File: einvoice-layout.md
-
-### Q8
-Level: senior. Why name each template slot after a field?
-
-Expected: So the accountant maps slot to field one to one; no slot holds two
-  fields.
-
-File: einvoice-layout.md
-
-### Q9
-Level: expert. Why must the totals block survive a second page?
-
-Expected: Lines grow; the table repeats its header and keeps totals on the last
-  page; test one-row and 40-row invoices.
-
-File: einvoice-layout.md
-
-### Q10
-Level: expert. Selection. A client in the phased e-invoicing group asks for a
-Word invoice template. What do you say?
-
-Expected: A Word template will not issue their invoices; offer layout only for
-  the human view or the provider's own template; the compliance pack holds the
-  dates.
-
-File: einvoice-layout.md
-
 ### Q11
 Level: basic. What is Gmail's signature limit?
 

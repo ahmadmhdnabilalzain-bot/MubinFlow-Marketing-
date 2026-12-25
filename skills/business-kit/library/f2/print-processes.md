@@ -28,17 +28,9 @@ built. The printer names the machines; this file gives the reasons.
 4. Production inkjet (sheet or roll). Wins high volume transactional
    work [S5219]; for a business kit, mainly books and mailers.
 5. Screen printing. One squeegee pass per colour, thick opaque ink on
-   almost any substrate: textiles, plastics, signs, bags, cards on dark
-   stock. Limits: no fine photographic detail, a screen per colour.
-6. Large-format inkjet (eco-solvent, latex, UV flatbed). Banners,
-   vehicle wraps, rigid boards, exhibition graphics; see
-   [large format](../../playbooks/plan-large-format-and-fleet.md).
-7. Flexo (labels, bags, cartons by the thousand). Plates and anilox
-   rollers; economic from long runs.
-8. Pad and laser engraving, sublimation, DTF and embroidery are
-   decoration processes for objects and textiles; see
-   [promo products](make-promo-products.md) and
-   [uniform marks](make-uniform-marks.md).
+   many substrates, cards on dark stock included. Limits: no fine photographic
+   detail, a screen per colour.
+
 
 ## The crossover, and why it moves
 
@@ -67,8 +59,6 @@ margin fact; get another quote.
   that large solid areas do not band and that the fold does not crack.
 - Screen: separations per colour, vector art, minimum line about 0.25
   mm [judgment]; halftone only if the printer asks.
-- Large format: resolution from viewing distance, not from size; see
-  [sign arithmetic](../../frameworks/sign-arithmetic.md).
 
 ## Choosing
 
@@ -84,8 +74,7 @@ margin fact; get another quote.
   run.
 - 60 tote bags with a one-colour logo: screen on cotton. Not digital
   toner: it does not print on fabric.
-- 40 staff polos with a two-colour crest: embroidery or screen; see
-  [uniform marks](make-uniform-marks.md). Not offset.
+
 - A 24-page catalogue, 300 copies: digital toner or Indigo, stitched.
   Not offset: plates for 300 copies are the larger share of the price.
 - A 6 m facade banner: large-format inkjet. Not any sheet process.

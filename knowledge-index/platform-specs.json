@@ -612,10 +612,10 @@
   ]},
   {"file":
    "tiktok-snap-ads.md",
-   "hash":"a05a450f27",
+   "hash":"0d44b00e4d",
    "tags":[
-   "seconds","characters","snaps","caption","post","page","sponsored",
-   "spark"
+   "seconds","characters","snaps","caption","page","sponsored","post",
+   "chat"
   ],"sections":[
    [1,1,"TikTok and Snapchat ads"],
    [5,2,"Re-read 2026-12-14 [S14410][S14473]"],
@@ -624,8 +624,8 @@
    [67,2,"When the standard move is wrong"],
    [73,2,"Advanced methods"],
    [90,2,"Choosing"],
-   [100,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
+   [98,2,"Traps"],
+   [106,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "youtube-ctv.md",
@@ -881,7 +881,7 @@
   ]},
   {"file":
    "youtube.md",
-   "hash":"1c34dcd877",
+   "hash":"aad9693eb9",
    "tags":[
    "shorts","upload","file","mbps","thumbnails","recommended","youtube",
    "audio"
@@ -891,13 +891,13 @@
    [15,2,"Recommended encoding [S44]"],
    [47,2,"Shorts [S45]"],
    [77,2,"Thumbnails [S2]"],
-   [88,2,"Upload API [S30006][S30007][S30008][S30009]"],
-   [110,2,"Channel branding [S42]"],
-   [119,2,"Failure modes"],
-   [124,2,"Reading note for 2026-12-14 [S14487]"],
-   [131,2,"Traps"],
-   [141,2,"Choosing"],
-   [154,2,"Read log 2026-12-14"]
+   [87,2,"Upload API [S30006][S30007][S30008][S30009]"],
+   [109,2,"Channel branding [S42]"],
+   [118,2,"Failure modes"],
+   [123,2,"Reading note for 2026-12-14 [S14487]"],
+   [130,2,"Traps"],
+   [140,2,"Choosing"],
+   [153,2,"Read log 2026-12-14"]
   ]}
  ]}
 ]}

@@ -59,6 +59,20 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 7. Deliver the one master, then each platform's size of it (see
    [make assets](produce-video-and-graphic.md)).
 
+## The client's person on camera
+
+Where the client films its own people, send each one this:
+
+1. Where to look: into the lens, as if to one person.
+2. One thought a take: say it in their own words; a take with a small
+   mistake beats ten stiff ones. An exact claim or price is given as an
+   exact line.
+3. Consent in writing before filming, naming where the clip runs,
+   including later paid use in ads, and for how long; a guardian's for a
+   child.
+
+Done when the consent is on file and each take holds one thought.
+
 ## Decision points
 
 - Make new, or cut what exists: if footage with the same message exists

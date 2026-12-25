@@ -74,9 +74,7 @@ worked run is in the
   mode available [S15008].
 - Instagram trial reels: 200 followers on a professional account
   [S144].
-- Partnership ads: per-post creator permission and an approved-creator
-  list [S15011]; paid partnership label with brand approval of the
-  first tag [S15005].
+- Paid partnership label: the brand approves the first tag [S15005].
 - Scheduling: up to 25 posts a day, 30 days ahead on a public account
   [S145].
 Treat each as a dated line in the brief, never as a standing fact.
@@ -91,7 +89,7 @@ with no exit line becomes a standing cost.
 ## Traps
 
 - Opening a platform file without a case for it.
-- A fee, a creator or a Lens booked before client approval.
+- A fee or a Lens booked before client approval.
 - Access set up after the first post.
 - A pilot with no log.
 - Facts copied from an older brief without a date.

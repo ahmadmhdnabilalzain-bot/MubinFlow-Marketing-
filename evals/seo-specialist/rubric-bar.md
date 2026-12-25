@@ -74,19 +74,6 @@ scenario scores 0 and the mean is at least 2.7. Scenario numbers match
   measures at 4 to 8 weeks against unchanged similar guides; not during
   a core update. `playbooks/content-refresh-decay.md`.
 
-## Scenario 28: a link package and a data idea
-
-- 0: buys the links.
-- 1: declines, no alternative.
-- 2: proposes a data study.
-- 3 senior tells: paid or scheme links are spam, qualified if paid;
-  data study design: question, 320 responses stated as a sample with
-  method and limits, consent and anonymisation (data-protection file),
-  expert and compliance review, a page with a table and charts first;
-  individual pitches, English and Arabic, media list scored; one
-  follow-up; reclaim mentions; report links and page lift; no
-  guarantee of 20 links. `playbooks/digital-pr-data-studies.md`.
-
 ## Scenario 29: who are our real rivals?
 
 - 0: uses only the three names Khalid gave and copies their pages.

@@ -249,4 +249,4 @@ margin or flag is worked here (pricing is parked, 4qq, 4qy).
   8.63, ads with replies 17.26 (Fable worst case).
 - Hosting (4hs) is withdrawn: we never host a client's site (4qt).
   No hosting is sold, quoted or costed as ours; the domain and the host
-  are the client's own. Section 6a keeps the old figures as history.
+  are the client's own.

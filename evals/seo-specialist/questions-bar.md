@@ -134,22 +134,6 @@ ends plus a week.
 
 File: playbooks/content-refresh-decay.md
 
-### Q17
-What base size makes a survey headline usable, and what below it?
-
-Expected: About 300 or more; below that call it a pulse check and do not
-extrapolate.
-
-File: playbooks/digital-pr-data-studies.md
-
-### Q18
-How many follow-ups to a journalist, and who sends outreach?
-
-Expected: One, after about a week. The client releases and sends; the
-agent drafts.
-
-File: playbooks/digital-pr-data-studies.md
-
 ### Q19
 State the content-gap rule for a keyword.
 

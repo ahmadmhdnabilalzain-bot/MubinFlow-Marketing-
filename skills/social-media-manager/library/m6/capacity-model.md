@@ -22,7 +22,7 @@ at 30 of a 40-hour week and fix them from timesheets.
 
 Starting hours per piece [judgment], to replace with the agency's own
 timesheets after four weeks: static post 1.5; carousel 3; reel 5;
-story set 1; live 6 with rehearsal; creator post 2 of management time.
+story set 1; live 6 with rehearsal.
 Inbox: 3 minutes per message. Weekly report 2. Planning 2.
 
 `scripts/capacity.mjs` does the sums and flags a load over 85 per cent
@@ -52,7 +52,7 @@ material; the client's own people deliver it.
 
 - **Agency does all** fits a client with no content staff; it does not
   fit a client wanting fast, daily, on-site content.
-- **Hybrid (client shoots, agency edits and plans)** fits retail and
+- **Hybrid (client films, agency edits and plans)** fits retail and
   events; it needs a clear approval path.
 - **Client-run with agency review** fits a mature team; it does not fit
   a regulated sector without a named approver.

@@ -28,9 +28,8 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Months are rounded once each; the package is their sum.
 - [ ] A stated budget is the ceiling as stated: no VAT is backed out
       (none is charged).
-- [ ] Each supplier quote has a date, validity and lapse date; no
-      contingency or handling fee on the sheet (contingency only in a
-      shoot budget kept apart).
+- [ ] Each supplier quote has a date, validity and lapse date; no contingency or
+  handling fee on the sheet.
 - [ ] No cheap, fast or draft model on any line.
 - [ ] Every `[unverified]` rate and every assumption is listed at the
       end; no price field holds a figure from a page that could not be
@@ -41,11 +40,9 @@ Each item passes or fails on evidence in the sheet.
       order says "price held until cost is measured" (4ro, 5ca); never
       a 0 or "free"; never AED times a number; no floor, no added
       margin, no discount.
-- [ ] Permits, licences, printing are apart, at cost; ad spend is on no
-      line (the client's own, 4gr). Each real-world service (crew,
-      talent, voice, drone, travel) is its own line at the higher end
-      of three dated UAE sources; a shoot and outside talent show the
-      client price too, that figure + 20% (4hp).
+- [ ] Permits, licences, printing are apart, at cost; ad spend is on no line
+  (the client's own, 4gr). We sell no shoots and arrange no real-world service
+  (4so, 4wc).
 - [ ] A claude run that sends tools carries the tool-use overhead; a
       server-tool run carries its search charges ([tokens](
       ../frameworks/token-budgets.md)).
@@ -53,15 +50,11 @@ Each item passes or fails on evidence in the sheet.
       the Operations Manager; the price on the sheet is unchanged.
 - [ ] A plan that cannot be costed (no mix, no counts, a format with
       no run) went back to its producer, with what is missing.
-- [ ] Each piece names its media source (client's own, AI-made, shoot);
-      the plan costed is the one the agent chose or the client asked.
-- [ ] Every other real-world service is its own line at the higher
-      end of three named, dated sources; outside talent + 20% (4hp),
-      nothing added to travel, permits, printing or licences.
+- [ ] Each piece names its media source (client's own or AI-made); the plan
+  costed is the one the agent chose or the client asked.
+- [ ] Nothing is added to permits, printing or licences.
 - [ ] A price that cannot be read leaves the quotation waiting, with
       what is missing named; no guessed figure.
-- [ ] The shoot has a booking date before the first piece that uses
-      it; a reshoot is a new order, paid first.
 - [ ] No licence line unless the client asked for one.
 - [ ] The all-pictures and all-films costs are shown.
 - [ ] No client name, figure or secret from a real client.

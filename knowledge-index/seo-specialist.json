@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"833a099ac8",
+   "hash":"8a46950d08",
    "tags":[
    "read","playbooks","frameworks","page","site","audits","indexing",
    "links"
@@ -17,11 +17,11 @@
    [109,2,"Acting alone"],
    [130,2,"Router"],
    [131,3,"Playbooks"],
-   [180,3,"Frameworks"],
-   [223,3,"Templates"],
-   [229,3,"Examples"],
-   [235,3,"Checklists"],
-   [243,3,"Reference"]
+   [179,3,"Frameworks"],
+   [222,3,"Templates"],
+   [228,3,"Examples"],
+   [234,3,"Checklists"],
+   [242,3,"Reference"]
   ]},
   {"file":
    "owner-terms.md",
@@ -751,7 +751,7 @@
   ]},
   {"file":
    "geo-aeo-strategy.md",
-   "hash":"889c3b0924",
+   "hash":"af76708d01",
    "tags":[
    "page","prompt","answers","fact","ai-search","arabic","cited","client"
   ],"sections":[
@@ -1313,9 +1313,9 @@
   ]},
   {"file":
    "brand-mentions.md",
-   "hash":"5a7be10c63",
+   "hash":"615aacb8c4",
    "tags":[
-   "link","mentions","brand","search","facts","page","fits","finding"
+   "link","mentions","brand","search","facts","page","finding","fits"
   ],"sections":[
    [1,1,"Brand mentions and unlinked mentions"],
    [15,2,"Known"],
@@ -1898,31 +1898,8 @@
    [178,2,"Effort"]
   ]},
   {"file":
-   "digital-pr-data-studies.md",
-   "hash":"a393ed563d",
-   "tags":[
-   "links","data","page","studies","client","list","method","arabic"
-  ],"sections":[
-   [1,1,"Playbook: digital PR and original data studies"],
-   [13,2,"What a senior decides"],
-   [22,2,"Step 1: decide if there is a story"],
-   [29,2,"Step 2: choose the asset type"],
-   [42,2,"Step 3: design a data study that survives scrutiny"],
-   [66,2,"Step 4: build the media list"],
-   [80,2,"Step 5: pitch and run"],
-   [93,2,"Step 6: reclaim and measure"],
-   [108,2,"UAE specifics"],
-   [124,2,"Tools and how this agent gets the result"],
-   [136,2,"Rules read from Google, 2026-12-14"],
-   [148,2,"Advanced methods"],
-   [164,2,"Choosing"],
-   [174,2,"Failure modes"],
-   [184,2,"Worked example: Tharwa Advisory (fictional)"],
-   [197,2,"Effort"]
-  ]},
-  {"file":
    "first-90-days.md",
-   "hash":"5bab08abc0",
+   "hash":"d2fae74b95",
    "tags":[
    "pages","first","client","days","done","hours","links","change"
   ],"sections":[
@@ -2038,20 +2015,20 @@
   ]},
   {"file":
    "link-building.md",
-   "hash":"6ff66ba13d",
+   "hash":"a13893f5c4",
    "tags":[
-   "link","pages","anchors","assets","sponsored","client","local","paid"
+   "link","pages","assets","anchors","client","local","paid","sponsored"
   ],"sections":[
-   [1,1,"Playbook: link building and digital PR"],
+   [1,1,"Playbook: link building"],
    [12,2,"What is allowed"],
    [25,2,"Steps"],
-   [49,2,"Link attributes: what to set and when"],
-   [65,2,"Choosing the tactic"],
-   [78,2,"UAE angle"],
-   [86,2,"Decision points"],
-   [96,2,"Quality gate"],
-   [102,2,"Failure modes"],
-   [111,2,"Effort"]
+   [48,2,"Link attributes: what to set and when"],
+   [64,2,"Choosing the tactic"],
+   [76,2,"UAE angle"],
+   [82,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [98,2,"Failure modes"],
+   [107,2,"Effort"]
   ]},
   {"file":
    "local-seo-multi-location.md",

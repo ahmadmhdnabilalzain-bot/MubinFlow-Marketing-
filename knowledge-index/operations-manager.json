@@ -1064,11 +1064,11 @@
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"e626add01f",
+   "hash":"7a9cae114a",
    "tags":[
    "cost","approved","monthly","piece","pieces","client","done","output"
   ],"sections":[
-   [1,1,"Cost per approved piece, and WhatsApp message cost"],
+   [1,1,"Cost per approved piece"],
    [10,2,"Cost per approved piece"]
   ]},
   {"file":

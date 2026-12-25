@@ -23,20 +23,8 @@ spends no money (owner decisions).
 2. Digital print shop and online printer. Short runs, one to a few
    hundred, quick turn, templates. Good for: cards, flyers, small
    booklets, proofs. Weak at: special inks, heavy foil, big runs.
-3. Large-format and signage shop. Inkjet, vinyl cutting, flatbed,
-   fabrication, installation. Good for: banners, vehicles, facades.
-   See [large format](../../playbooks/plan-large-format-and-fleet.md).
-4. Specialist finisher. Foil, emboss, die cutting, laminating, edge
+3. Specialist finisher. Foil, emboss, die cutting, laminating, edge
    painting; many commercial presses outsource to one.
-5. Labels and flexible packaging converter. Roll labels, stickers,
-   pouches, bags; plates and minimum runs.
-6. Embroidery and uniform workshop. Digitising, embroidery, heat
-   transfer, screen print on textiles.
-7. Promotional-products supplier. Imports, branding by pad print,
-   laser, sublimation or UV; long lead on imports. See
-   [promo products](make-promo-products.md).
-8. ID card and lanyard supplier. Printers, PVC stock, chips, lanyards.
-9. Exhibition contractor. Builds stands, prints graphics, installs.
 
 ## The method
 

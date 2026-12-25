@@ -1,14 +1,14 @@
 # X and Reddit ads: what each is for and how to set it up
 
 Use when a brief names X (formerly Twitter) or Reddit, or when a
-client asks whether to add them. Both are second-wave channels in the
-UAE: confirm that ads, the currency (AED) and the targeting country
-are open for the account before planning, because no source read here
-showed UAE availability.
+client asks whether to add them. Both are platforms we sell, chosen for
+the client's audience. Confirm that ads, the currency (AED) and the
+targeting country are open for the account before planning, because no
+source read here showed UAE availability.
 
-Decision rule: add one of these only when the audience is proven
-to use it and a Meta or Google test has already set a cost-per-result
-to beat; run a capped test of about a month.
+Decision rule: choose X when the audience follows live moments there,
+Reddit when it is English-speaking hobby or tech readers; run a capped
+test of about a month.
 
 Map: X from "X"; Reddit from "Reddit"; the choice from "Choosing".
 

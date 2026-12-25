@@ -115,28 +115,6 @@ Expected: No; one ticket with before, after and check.
 
 File: seo-specialist/playbooks/cross-functional-alignment.md
 
-### Q16 (expert)
-Which PR tactics are link spam?
-
-Expected: Advertorials, guest posts or releases with optimised anchors, paid
-  links without qualifiers, required links.
-
-File: seo-specialist/playbooks/digital-pr-data-studies.md
-
-### Q17 (expert)
-What must a data study publish?
-
-Expected: Question, sample, period, method, limits and the quotable number.
-
-File: seo-specialist/playbooks/digital-pr-data-studies.md
-
-### Q18 (selection)
-Client has no data. Option?
-
-Expected: Expert commentary and partner content; never invent figures.
-
-File: seo-specialist/playbooks/digital-pr-data-studies.md
-
 ### Q19 (expert)
 Which Search Console role grants permissions?
 

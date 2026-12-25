@@ -151,7 +151,6 @@ Account Manager; capacity to the Operations Manager.
 - [Inherited account](playbooks/inherited-account-and-billing.md)
 - [Capacity](playbooks/resources-and-capacity.md): capacity.
 - [Portfolio](playbooks/portfolio-management.md): concentration, key accounts.
-- [Partnerships](playbooks/partnerships-and-representation.md)
 - [Lead the senior team](playbooks/lead-senior-team.md)
 - [Process and tooling](playbooks/process-and-tooling.md)
 - [Org design and succession](playbooks/org-design-and-succession.md)

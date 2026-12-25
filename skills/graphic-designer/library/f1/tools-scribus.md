@@ -74,7 +74,7 @@ catalogues, forms and print-ready flyers.
 - Hundreds of data-driven pages: Scribus scripts or HTML to PDF.
 - Arabic-heavy long documents: test first; if the shaping is wrong
   choose a layout tool the owner pays for or a browser-based print
-  route (`long-documents.md`).
+  route.
 
 ## Traps
 

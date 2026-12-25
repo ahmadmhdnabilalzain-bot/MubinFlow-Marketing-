@@ -37,8 +37,7 @@ durations, periods); the client's plan of post types if one exists; the
    then, for one of the two social packages only, show its told price
    ([price rule](../frameworks/price-rule.md)); work no margin. Done
    when the sheet shows USD, AED and the price or "price held".
-8. List the apart lines at cost, outside talent + 20% (4hp). Done when each is
-   quoted or "none".
+8. List the apart lines at cost. Done when each is quoted or "none".
 9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
    sheet to the Managing Director and Operations Manager.
 

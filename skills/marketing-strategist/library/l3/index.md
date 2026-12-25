@@ -1,4 +1,4 @@
-# B2B, retail, PR, loyalty and public campaigns: index (unit L3)
+# B2B, retail and public campaigns: index (unit L3)
 
 Read this file to find the right method. Each entry says when to read
 it. Older files stay in [SKILL.md](../../SKILL.md).

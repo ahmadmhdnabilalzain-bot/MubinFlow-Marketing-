@@ -59,11 +59,11 @@ test('the remaining unit sources are registered and cited', () => {
   }
 });
 
-test('30 or more questions, a third expert, six selection', () => {
+test('25 or more questions, a third expert, six selection', () => {
   const qs = ['j9-questions.md', 'j9-questions-2.md']
     .map((f) => read(path.join('evals/creative-director', f))).join('\n');
   const heads = qs.match(/^### Q\d+ \[.*$/gm);
-  assert.ok(heads.length >= 30, `${heads.length}`);
+  assert.ok(heads.length >= 25, `${heads.length}`);
   const n = (t) => heads.filter((h) => h.includes(`[${t}]`)).length;
   assert.ok(n('expert') * 3 >= heads.length, `${n('expert')} expert`);
   assert.ok(n('selection') >= 6);

@@ -11,8 +11,8 @@ scale; and write the choice with its cost.
 ## The method
 
 1. **Work list.** Rule: list the 15 to 25 recurring jobs the plan
-   needs (strategy, content, paid media, CRM, analytics, web,
-   design, PR, community, reporting). Tag each by frequency (daily,
+   needs (strategy, content, paid media, analytics, web, design, community,
+   reporting). Tag each by frequency (daily,
    weekly, monthly, spiky) and by data sensitivity.
 2. **Make or buy.** Rule: score each job on four counts: frequency,
    skill rarity, speed needed, data sensitivity. High frequency plus

@@ -92,7 +92,7 @@
   ]},
   {"file":
    "payments.md",
-   "hash":"dbe376af08",
+   "hash":"cc17979c21",
    "tags":[
    "cent","order","card","payments","page","judgment","later","cost"
   ],"sections":[
@@ -100,13 +100,13 @@
    [6,2,"The menu"],
    [30,2,"Re-read 2026-12-14 [S14451]"],
    [38,2,"Pay later: use and limits"],
-   [52,2,"Cash on delivery: the true cost"],
-   [75,2,"Payment states on the page"],
-   [88,2,"Failure modes"],
-   [98,2,"Advanced method: net margin per method"],
-   [107,2,"Choosing"],
-   [118,2,"Traps"],
-   [124,2,"Read log 2026-12-14"]
+   [51,2,"Cash on delivery: the true cost"],
+   [74,2,"Payment states on the page"],
+   [87,2,"Failure modes"],
+   [97,2,"Advanced method: net margin per method"],
+   [106,2,"Choosing"],
+   [117,2,"Traps"],
+   [123,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "pricing-promotions.md",

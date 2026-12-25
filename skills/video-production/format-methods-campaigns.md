@@ -186,7 +186,6 @@ Name the treatment before the script; match the goal, the proof. [judgment]
   [software-demos.md](software-demos.md).
 - Tutorial or how-to: tutorial steps.
 - Interview or expert commentary: interview steps; talking head.
-- Event recap: event coverage.
 - Brand manifesto: a belief statement, voice-led over picture; brand
   film method with a short script ([script-formats.md](script-formats.md)).
 - Social-first talking head: [talking-head.md](talking-head.md).

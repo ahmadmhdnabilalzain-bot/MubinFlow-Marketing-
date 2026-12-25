@@ -159,15 +159,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: billing party stays liable for spend
-## S22
-- title: Google Partner and Premier Partner requirements
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/9702452?hl=en
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: partner and premier partner criteria
-
 ## S24
 - title: UAE data protection law summary
 - publisher: DLA Piper
@@ -344,22 +335,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: customer-owned and partner-owned ad accounts
-## S52
-- title: Solutions Partner tiers and benefits 2026
-- publisher: HubSpot
-- url: https://www.hubspot.com/solutions-partners-tiers-and-benefits-2026
-- published: 2026
-- retrieved: 2026-12-06
-- tier: P
-- supports: partner tiers from 15 July 2026
-## S53
-- title: About the Shopify Partner Program
-- publisher: Shopify
-- url: https://help.shopify.com/en/partners/about
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: partner tiers from 1 January 2027
 ## S54
 - title: Gen AI transparency in Meta's ads products
 - publisher: Meta
@@ -400,14 +375,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: corporate tax return due nine months after period
-## S60
-- title: Meta Business Partner programme product policies
-- publisher: Meta
-- url: https://www.facebook.com/business/marketing-partners/become-a-partner/fmp-product-policies
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: badged partner needs a verified business
 ## S61
 - title: Federal Supplier Register
 - publisher: UAE Ministry of Finance

@@ -89,27 +89,6 @@ second.
 
 File: library/g5/check-a-supplier-quote.md
 
-### D7-Q106 (expert)
-Contingency by scope class?
-
-Expected: 5% known, 10% mixed, 15% open [judgment], or the P80 range.
-
-File: library/g5/cost-a-shoot-with-licences.md
-
-### D7-Q107 (expert)
-Does the agency cost sheet carry it?
-
-Expected: No (4ch).
-
-File: library/g5/cost-a-shoot-with-licences.md
-
-### D7-Q108 (selection)
-Licence-only request?
-
-Expected: Check the quote and the chain; not this playbook.
-
-File: library/g5/cost-a-shoot-with-licences.md
-
 ### D7-Q112 (expert)
 What does the P80 range do on the agency sheet?
 

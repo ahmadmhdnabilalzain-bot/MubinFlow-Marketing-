@@ -27,16 +27,6 @@ File: playbooks/market-read-traffic.md
 Expected: More variants running, not more spend.
 File: playbooks/market-read-traffic.md
 
-### QB6: What repeat share makes the cohort and flywheel view worth
-  building?
-Expected: Above about 30 per cent of revenue from repeat or referral.
-File: frameworks/lifecycle-strategy.md
-
-### QB7: Why is open rate a poor measure for a list with many Apple Mail
-  users?
-Expected: Privacy features inflate opens; judge on clicks and orders.
-File: frameworks/lifecycle-strategy.md
-
 ### QB8: Name the five places demand leaks.
 Expected: Page speed and stability, page match, form or checkout, call
   and chat handling, follow-up and show-up.

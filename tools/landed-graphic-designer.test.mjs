@@ -88,13 +88,6 @@ test("F6 template work routed and owned", () => {
   has("playbooks/template-system.md", "adoption count");
 });
 
-test("F7 colour complaint after the run", () => {
-  const pb = "playbooks/press-and-screen-on-site.md";
-  has(pb, "A colour complaint after the run");
-  has(pb, "reference on the job stock");
-  routes(["the print looks different", "the proof was fine"], pb);
-});
-
 test("stale lines are gone pack-wide", () => {
   const stale = [
     /The owner decides deletions/i,

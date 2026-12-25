@@ -121,9 +121,9 @@
   ]},
   {"file":
    "models-and-limits.md",
-   "hash":"4486524594",
+   "hash":"2f809a93d1",
    "tags":[
-   "eleven","models","characters","page","music","sound","text","audio"
+   "eleven","models","characters","page","music","sound","text","default"
   ],"sections":[
    [1,1,"Models and limits"],
    [8,2,"Speech models"],
@@ -132,7 +132,7 @@
    [50,2,"Where the pages disagree"],
    [65,2,"What changed recently [S27]"],
    [77,2,"Choosing a model (rules)"],
-   [95,2,"Regions"]
+   [93,2,"Regions"]
   ]},
   {"file":
    "music-api.md",

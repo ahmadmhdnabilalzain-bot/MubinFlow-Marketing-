@@ -65,7 +65,7 @@ full overlay. Key facts for 2027:
 - Festival dates (Dubai Shopping Festival, Summer Surprises, Home
   Festival) are in the same pack's fixed calendar file.
 - Federal government works Monday to Friday with a short Friday [S26];
-  private firms vary. B2B outreach: Monday to Thursday. [judgment]
+  private firms vary. B2B posts and ads: Monday to Thursday. [judgment]
 - Autumn sales: use each retailer's own event name and dates; no
   authoritative dated source was found [unverified].
 - Summer: many residents travel; local services demand shifts; confirm

@@ -127,9 +127,8 @@
   site's speed for real visitors waits for the search console.
 
 ## What we advise against
-- A TikTok challenge and influencers now: the store cannot yet carry
-  new visitors to a second order, and we cannot promise what they
-  would bring.
+- A TikTok challenge now: the store cannot yet carry new visitors to a second
+  order. We sell no influencer work.
 - Any promise of freshness beyond the roast date you can keep.
 - Discounts to push cash on delivery: it adds refused parcels.
 - We will not guarantee a return, sales or ranking; we state targets

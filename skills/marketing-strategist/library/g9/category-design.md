@@ -1,8 +1,7 @@
 # Category design and blue-ocean moves
 
-Use when the market is crowded and a client cannot win on price or
-features, or sells something people have no word for. Not as a naming
-exercise.
+Use when the market is crowded and a client cannot win on price or features, or
+sells something people have no word for. We name nothing.
 
 Verified: 2026-12-14 (the authors' own tool pages read that day
 [S18308]).

@@ -1,8 +1,8 @@
 # Format methods: stories, people and events
 
 Read when the brief names a brand film, a founder or company story, a
-customer testimonial, a tutorial or training video, an interview or
-podcast, event coverage, or a corporate communication. Each section is
+customer testimonial, a tutorial or training video, or a corporate
+communication. Each section is
 a repeatable method: when it fits, the steps in order with who does
 each (`Agent` or `Person: <role>`), what is delivered, and the usual
 failure. The idea comes first
@@ -114,50 +114,6 @@ grading and checks are our agents' work.
   walking the list against the cut. Safety: a step that can hurt (electrical
   work, hot machines) carries the warning and the expert's approval.
 
-## Interview or podcast
-
-- **Fits**: an expert or guest's voice carries value and the audience
-  likes long form.
-- **Steps**: (1) Agent: guest research and a question list in three
-  parts (warm-up, core, close) with follow-ups; (2) Person:
-  guest release and consent; (3) Agent: run sheet, set-up note (two
-  or three cameras or one, microphones for each speaker,
-  [capture-sound-and-voice.md](capture-sound-and-voice.md)); (4)
-  Person: record, with a clap and room tone; (5) Agent: timed
-  transcript with speaker labels ([captions.md](captions.md)),
-  highlights list (3 to 8 candidates,
-  [repurposing.md](repurposing.md)); (6) Agent: cuts the
-  episode; (7) Agent: titles, speaker graphics text, chapters; (8)
-  Person: guest approves quotes where agreed, client releases.
-- **Delivered**: full episode, audio file, 3 to 8 clips, transcript.
-- **Usual failure**: unprepared questions, crosstalk, off-mic
-  coughs; fix: one speaker at a time, a recording check before the
-  guest arrives. Accuracy: a figure or a claim by a guest is checked
-  before release.
-
-## Event coverage
-
-- **Fits**: a launch, a talk, an opening, an iftar, a trade show,
-  where moments pass once.
-- **Steps**: (1) Agent: the event run sheet, must-have moments and
-  people, a shot list by time (arrivals, speaker, crowd, details,
-  closing); (2) Person: venue permission, a consent
-  notice for guests where required
-  ([permits-and-consent.md](permits-and-consent.md)); (3) Person:
-  camera operator and a second shooter, a sound feed; (4) Person: the client
-  films
-  with the coverage checklist (wide, medium, detail, reactions,
-  branding); (5) Agent: select the moments by the run sheet and
-  transcript, the story to tell (one line); (6) Agent: fast edit for
-  the same day; (7) Agent: captions and a photo-select list; (8)
-  Person: release.
-- **Delivered**: a recap, 3 to 6 highlight clips, photo selects.
-- **Usual failure**: footage without a story; fix: pick the one
-  moment and build around it. Rights: music at the event is not
-  cleared for the client's video; the sound feed is captured clean
-  ([music-and-sound.md](music-and-sound.md)). Culture: Ramadan and
-  Eid timing and dress ([uae-market](../uae-market/SKILL.md)).
-
 ## Corporate communication
 
 - **Fits**: an announcement, a policy, a training notice, a message
@@ -186,9 +142,5 @@ Deepened 2026-12-14.
   words; not a scripted line.
 - A tutorial: steps in order with the result shown; not a feature
   tour.
-- An interview or podcast: questions that invite a story; not a
-  list of facts.
-- Event coverage: the moments people will want to share, cleared for
-  consent; not every minute.
 - Near alternative: photography (photography.md) when a still
   carries the story better.

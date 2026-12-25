@@ -53,8 +53,8 @@ annual contracts to smooth capacity, and stop paying for jobs the
 technicians cannot serve. Actions: fix call tracking and negatives
 (weeks 1 to 2); a two-minute answer rule with WhatsApp templates;
 a Business Profile review drive for Al Ain; pre-peak contract
-offer to past customers; throttle rules by capacity. Excluded: brand
-awareness video, a new Dubai service area, Instagram influencer work.
+offer to past customers; throttle rules by capacity. Excluded: brand awareness
+video, a new Dubai service area.
 
 ## Advanced use
 

@@ -57,10 +57,6 @@ refusals from "Stop rules"; the choice from "Choosing".
 - Sticker or label: label converter; check the adhesive for the
   surface (cold, wet, fabric) [judgment]. Misfit: sheet-fed paper for
   a wet bottle.
-- Banner, sign: large-format vendor; per [large-format planning](
-  ../../playbooks/plan-large-format-and-fleet.md).
-- Fabric (a uniform, a bag): embroidery or screen; per [uniform
-  marks](../f2/make-uniform-marks.md).
 
 ## Stop rules
 

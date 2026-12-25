@@ -29,8 +29,6 @@ checks share images, stickers, icons and email weight.
   mirroring.
 - [density-and-rhythm](density-and-rhythm.md): read for whitespace, density,
   spacing scale, a page that feels wrong.
-- [long-documents](long-documents.md): read for books, reports, brochures,
-  styles, imposition, binding.
 - [slide-design](slide-design.md): read for decks, master slides, action titles,
   Arabic decks.
 - [share-image-matrix](share-image-matrix.md): read for link preview and Open

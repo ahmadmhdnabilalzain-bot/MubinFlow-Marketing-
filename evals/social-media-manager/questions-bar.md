@@ -161,14 +161,6 @@ Expected: at least 7 days; two reserve posts a month.
 
 File: playbooks/content-system-and-batching.md
 
-### Q25
-How is a creator's paid post labelled?
-
-Expected: the platform's paid-partnership tool plus "Ad" or the
-Arabic word first in the caption; never a hashtag alone.
-
-File: checklists/creator-and-shoot-permits.md
-
 ### Q26
 How is a rival's public figure reported in the social report?
 
