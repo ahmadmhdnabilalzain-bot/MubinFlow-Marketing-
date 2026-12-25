@@ -323,9 +323,7 @@
     "ignitesocialmedia"
    ],
    "ours": [
-    "packages/lift/src/index.ts",
-    "packages/mix-model/src/index.ts",
-    "packages/experiment-stats/src/index.ts"
+    "packages/lift/src/index.ts"
    ]
   },
   {
@@ -415,8 +413,7 @@
     "lyfemarketing"
    ],
    "ours": [
-    "skills/seo-specialist/SKILL.md",
-    "packages/connect-email/src/index.ts"
+    "skills/seo-specialist/SKILL.md"
    ]
   },
   {

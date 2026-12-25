@@ -139,9 +139,6 @@
  "packages/connect-tiktok/tests/ads-write.test.ts": [
   "loop-only:62b0d341c2"
  ],
- "packages/connect-whatsapp/tests/proof.test.ts": [
-  "every:9ae223a666"
- ],
  "packages/connect-wordpress/tests/rollback.test.ts": [
   "every:a48f5d5918"
  ],

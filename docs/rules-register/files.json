@@ -18118,35 +18118,6 @@
    ]
   },
   {
-   "id": "packages/clv/src/schema.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** An id from the client's shop or CRM. Never an email or ",
-    "phone. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/clv/src/words.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// cannot support. Never says more than the model shows."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/connect-crm/src/held.ts",
    "rules": 1,
    "kinds": "all",
@@ -18266,141 +18237,6 @@
    "words": [
     "// sends nothing; a lost answer is never sent again ",
     "silently."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/auth-dns.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** A DKIM selector's TXT answer: a public key must be ",
-    "present. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/domain.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// Up one label, never to a UAE registry's own name such ",
-    "as co.ae."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/ledger.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* host must give a durable one, and `claim` and ",
-    "`claimStep` must be ⏎ /** An address as the ledger knows ",
-    "it: a hash, never the address. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/connect-email/tests/review-once.test.ts"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/mailgun.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** One call, any method. Never repeated here: a write is ",
-    "sent once. ⏎ /** A path part: domain names only, never a ",
-    "free string. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/once.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// a request whose answer was lost is never sent again. ⏎ ",
-    "// A stop is never final, and nor is an answer while a ",
-    "recipient is"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/connect-email/tests/review-once.test.ts"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/rates.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// Bounces: stop at 2 per cent. Small samples do not ",
-    "trigger a stop."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/send.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// the way leaves the recipient `unknown`: never sent ",
-    "again silently."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/suppress.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** Follows `paging.next` on Mailgun's own host, at most ",
-    "`max` pages. */ ⏎ * is a refusal: a send never goes out on ",
-    "a partial list. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-email/src/unsub.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// that a withdrawal works without the agency; it must be ",
-    "HTTPS and must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20132,110 +19968,6 @@
     "// figure cannot be written as one is refused in words, ",
     "never dropped. ⏎ /** Major units as a plain decimal: at ",
     "most 6 places, no exponent. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-whatsapp/src/api.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** Sends one request. Never repeated here. */ ⏎ /** Ids ",
-    "from Meta are digits; anything else never enters an ",
-    "address. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-whatsapp/src/estimate.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// was read, and one older than `maxAgeDays` makes the ",
-    "estimate refuse."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-whatsapp/src/ledger.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// `true`. An item claimed and never finished stays ",
-    "`claimed` (a run ⏎ /** A durable host gives its own; every ",
-    "method must be atomic where"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/connect-whatsapp/tests/review-once.test.ts"
-   ]
-  },
-  {
-   "id": "packages/connect-whatsapp/src/once.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// Acts once: opens a key's entry, refuses a key used for ",
-    "something"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/connect-whatsapp/tests/review-once.test.ts"
-   ]
-  },
-  {
-   "id": "packages/connect-whatsapp/src/rules.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** 8 to 15 digits that start with the country code (never ",
-    "a 0), so"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-whatsapp/src/send.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// repeat sends nothing and an unknown outcome is never ",
-    "retried. ⏎ /** Never tried, because a limit or the token ",
-    "stopped the batch. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-whatsapp/src/templates.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** True only when Meta says `APPROVED`. */ ⏎ * first and ",
-    "is read back, never assumed approved. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -23870,66 +23602,6 @@
    ]
   },
   {
-   "id": "packages/email-build/src/check.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// They find what breaks in mail apps; they do not certify ",
-    "anything."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/email-build/src/parts.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// bulletproof button and the table wrapper. Every colour ",
-    "that must ⏎ * The tap target is at least 46 px high. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/email-build/src/premium.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* (the CSS height wins, so the picture is never ",
-    "stretched). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/email-build/src/spec.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// Must hold the merge tag the sending tool fills in. ⏎ // ",
-    "chip in dark mode so it never vanishes."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/embed-targets/src/gate.ts",
    "rules": 1,
    "kinds": "all",
@@ -26125,22 +25797,6 @@
    ]
   },
   {
-   "id": "packages/experiment-stats/src/sequential.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** Always-valid p-value: the smallest seen so far, never ",
-    "rises. */ ⏎ * favours big ones. It must be fixed before ",
-    "the test starts."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/feed-opt/src/banned.ts",
    "rules": 1,
    "kinds": "all",
@@ -26884,22 +26540,6 @@
    "evidence": [
     "packages/host-prod/tests/client-profile.test.ts",
     "packages/host-prod/tests/profile-kept.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/cas.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// change its steps, write it back only if the version ",
-    "still stands, and ⏎ // (a bounded read) and never a scan ",
-    "of the client's ledger."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -27798,8 +27438,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// made only when it is switched on and its secret is ",
-    "stored; each says"
+    "// and the payment provider. Each is made only when it is ",
+    "switched on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34214,20 +33854,6 @@
    ]
   },
   {
-   "id": "packages/mix-model/src/words.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// cannot support. Never says more than the model shows."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/mockup-screen/src/decode.ts",
    "rules": 2,
    "kinds": "all",
@@ -37024,7 +36650,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/audit-dns-form.test.ts",
     "packages/site-deploy/tests/mail-door.test.ts"
    ]
   },
@@ -37737,7 +37362,8 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "// refusal comes back as a code, never as a silent loss."
+    "// A refusal comes back as a code, never as a silent loss. ",
+    "Acting once"
    ],
    "check": "review",
    "reasonKey": "guidance",

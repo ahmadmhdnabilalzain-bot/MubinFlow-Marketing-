@@ -59,8 +59,7 @@ async function noteFor(spec: FormSpec, s: Submission, at: number,
       ...line("Message", s.message), "",
       `Consent ticked at ${new Date(at).toISOString()}; `
       + `received ${now}.`, `The line they agreed to: `
-      + consentLine(spec, s.lang), "", "Stop these notices: "
-      + "{unsubscribe}"].join("\n") };
+      + consentLine(spec, s.lang)].join("\n") };
 }
 
 async function toInbox(spec: FormSpec, d: Doors, s: Submission,

@@ -4,7 +4,6 @@ import {
   type DnsRecord,
 } from "../src/dns";
 import { answerArgs, type FormAnswer } from "../src/form";
-import { mailDoor } from "../src/adapters/cloudflare-mail";
 import { HostError } from "../src/adapter";
 
 // our own site, with the owner's yes: the one DNS we write
@@ -85,17 +84,5 @@ describe("the host access form", () => {
     for (const bad of ["10.0.0.8", "a.example/x?", "db.internal"]) {
       expect(cp(bad), bad).toBe(false);
     }
-  });
-});
-
-describe("the note mailed to the company mailbox", () => {
-  it("carries no unfilled stop-line placeholder", async () => {
-    const sent: string[] = [];
-    const door = mailDoor({ MAIL_SENDING: "on", MAIL_FROM: "a@d.example",
-      SITE_FORM_INBOX: "b@d.example",
-      EMAIL: { send: async (m) => { sent.push(m.text); return {}; } } })!;
-    await door.deliver({}, "c", { idempotencyKey: "k", to: "b@d.example",
-      subject: "s", text: "Hello\n\nStop these notices: {unsubscribe}" });
-    expect(sent).toEqual(["Hello"]);
   });
 });

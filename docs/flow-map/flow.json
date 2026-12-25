@@ -7049,7 +7049,6 @@
         "studio-catalogue",
         "taste",
         "uae-market",
-        "uae-media-buying",
         "video-editing",
         "video-production",
         "web-blocks",
@@ -7232,7 +7231,6 @@
         "social-listening",
         "taste",
         "uae-market",
-        "uae-media-buying",
         "video-production",
         "website-guide",
         "external/status-report"
@@ -7277,7 +7275,6 @@
         "platform-specs",
         "scrapecreators",
         "uae-market",
-        "uae-media-buying",
         "website-guide",
         "zernio",
         "external/risk-assessment"
@@ -7508,7 +7505,7 @@
       "id": "compliance",
       "path": "skills/compliance",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8441,12 +8438,6 @@
           "files": []
         }
       }
-    },
-    "uae-media-buying": {
-      "id": "uae-media-buying",
-      "path": "skills/uae-media-buying",
-      "exists": false,
-      "validation": "missing"
     },
     "video-editing": {
       "id": "video-editing",
