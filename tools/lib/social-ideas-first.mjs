@@ -12,7 +12,8 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
-import { settle } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { settle, unsettled } from './talks.mjs';
 import { bossTalk } from './talk-seat.mjs';
 
 const OFFER = 'Do not write any piece yet. Offer at least four truly '
@@ -137,6 +138,15 @@ async function closed(talks, id, save) {
 // buyer takes one; after three rounds the manager above both rules
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
   let { ideas: offered, a = null } = work;
+  const renew = async (ruled) => {
+    const next = await more(`\n${ruled}The buyer took none of these (${a?.why
+      ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
+      + 'Offer new ideas.');
+    if (!next.length) return;
+    offered = next;
+    // the buyer's word was on the ideas before these
+    if (ruled) a = null;
+  };
   const talk = await settle(talks, {
     id, channel: 'stranger-buyer',
     opener: 'creative-director', answerer: 'copywriter',
@@ -149,13 +159,17 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
       return { settled: n > 0, words: said() };
     },
     again: async () => {
-      const next = await more(`\nThe buyer took none of these (${a.why
-        ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
-        + 'Offer new ideas.');
-      if (next.length) offered = next;
+      await renew('');
       return JSON.stringify(offered);
     },
+    // a ruling is met by new ideas the buyer is then asked about, or not
+    act: onNewWork(() => offered, (order) => renew(`The ruling, obey it: ${
+      order}\n`)),
     ...bossTalk(say) });
+  if (unsettled(talk)) {
+    throw new Error(`talk ${id}: the buyer's ruling is not met or not `
+      + 'confirmed; no line is handed on');
+  }
   const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
   // a run taken up at the ruling has no pick yet: the buyer is asked
   return { ideas: offered, a: a ?? await pick(offered), ruling };

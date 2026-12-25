@@ -8,6 +8,7 @@ import { buyerFaults, buyerReader } from './social-buyer.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
@@ -217,6 +218,10 @@ export async function settleScript(a) {
         || `Taken: ${got.reading.offered || 'the script stands'}` };
     },
     again: (asks) => mended({ ...a, door }, asks),
+    // a ruling is met by a new script that passes its checks, or not at all
+    act: onNewWork(() => got.script, async (order) => {
+      await mended({ ...a, door }, order);
+    }),
     ...bossTalk(say) });
   return got;
 }
