@@ -69,19 +69,22 @@ const ruledWords = (t) => `--- the matter ---\n${t.question}\n\n--- what `
   + `was said ---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
     .join('\n')}`;
 
-/** `ask(agent, task)` -> the words of that agent's seat. `form` is added
- * to the manager's instruction where a channel needs a set answer. */
+/** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
+ * is added to the manager's instruction where a channel needs a set answer. */
 export const upSeats = (ask, form = '') => ({
-  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`),
+  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`,
+    t.channel),
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
-    t.answer}`),
+    t.answer}`, t.channel),
 });
 
-/** The same, over a door `({ model, system, task }) -> { text }`. */
-export const doorSeats = (door, form = '') => upSeats(async (agent, task) => {
-  const s = await agentSeat(agent);
-  return (await door({ agent, model: s.model, system: s.system, task })).text;
-}, form);
+/** The same, over a door `({ channel, model, system, task }) -> { text }`. */
+export const doorSeats = (door, form = '') => upSeats(
+  async (agent, task, channel) => {
+    const s = await agentSeat(agent);
+    return (await door({ channel, agent, model: s.model, system: s.system,
+      task })).text;
+  }, form);
 
 /** One run for the talks that ask at the same moment: `ask(item)` answers
  * with what `run(items)` returns. */
