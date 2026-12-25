@@ -1,14 +1,17 @@
 // The hand-over of a document made on the tools road: each agent that
-// reads it (org/artifacts.json) confirms the exact version it got, or
-// asks the maker back. One call a reader for all its waiting documents.
+// used it (its own work needs it) confirms the exact version, or asks
+// the maker back. One call a reader for all its waiting documents.
 // An order with a signed document not confirmed is not delivered.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeAtomic } from './atomic-write.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
 import { roleText } from './lean-door.mjs';
+import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
+import { loadLifecycle } from './split.mjs';
 import { settle, TALK_CHARS } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -35,18 +38,28 @@ function makerOf(order, doc, row) {
   return made?.role ?? row.producer;
 }
 
-/** Every (document, reader) of an order; readers are agents only. */
+/** Every (document, user) of an order: whoever made something whose
+ * lifecycle row needs the document used it, and confirms it. */
 export function handOvers(order) {
-  const agents = new Set(read('org/org.json').agents.map((a) => a.id));
+  const org = read('org/org.json');
+  const agents = new Set(org.agents.map((a) => a.id));
+  const life = loadLifecycle(ROOT, org).data.artifacts;
   const rows = read('org/artifacts.json').artifacts;
-  return signedDocs(order).flatMap((d) => {
-    const row = rows.find((a) => a.id === d.artifact);
-    if (!row) return [];
-    const maker = makerOf(order, d, row);
-    return [row.consumers ?? []].flat()
-      .filter((c) => agents.has(c) && c !== maker)
-      .map((reader) => ({ ...d, maker, reader }));
-  });
+  const docs = new Map(signedDocs(order).map((d) => [d.artifact, d]));
+  const out = new Map();
+  for (const r of order.records ?? []) {
+    if (r.kind !== 'make' || !life[r.artifact] || !agents.has(r.role)) {
+      continue;
+    }
+    for (const need of heldNeeds(life[r.artifact], order)) {
+      const d = docs.get(need);
+      if (!d) continue;
+      const row = rows.find((a) => a.id === need);
+      const h = { ...d, maker: makerOf(order, d, row ?? {}), reader: r.role };
+      if (h.maker !== h.reader) out.set(idOf(h, h.reader), h);
+    }
+  }
+  return [...out.values()];
 }
 
 /** Why hand-overs still hold the order; [] when every one is confirmed. */
@@ -126,7 +139,7 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     job: opts['job-number'], service: order.services?.[0] ?? 'website',
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
-    save: () => fs.writeFileSync(file, `${JSON.stringify(order, null, 2)}\n`) };
+    save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const done = new Set(order.talks.filter((t) => t.state === 'confirmed')
     .map((t) => t.id));
   const waiting = handOvers(order).filter((h) => !done.has(idOf(h, h.reader)));

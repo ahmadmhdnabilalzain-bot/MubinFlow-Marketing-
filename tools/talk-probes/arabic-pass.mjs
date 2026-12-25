@@ -1,10 +1,13 @@
-// Runs the real copy step (websiteCopy) for the arabic-pass channel. The
-// seats and the Arabic gate are stand-ins; the order is made up.
+// Runs the real copy step (websiteCopy) and the real return step
+// (returnedCopy) for the arabic-pass channel. The seats and the Arabic
+// gate are stand-ins; the order is made up.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { websiteCopy } from '../lib/site-copy-doc.mjs';
+import { returnedCopy } from '../lib/site-copy-return.mjs';
+import { returnSeats, returnedOf } from '../lib/site-return-testkit.mjs';
 import { AR, FACTS, ORDER, ctxOf } from '../lib/site-testkit.mjs';
 
 const LINE = 'contactForm.send.ar';
@@ -37,6 +40,16 @@ function world(said) {
   return { run: () => websiteCopy(ORDER, FACTS, ctx), talk };
 }
 
+/** A returned version is held the same way as the first. */
+async function onReturn(document) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arabic-back-'));
+  const seats = returnSeats(dir, () => {
+    throw new Error('the writer run failed');
+  });
+  await assert.rejects(returnedCopy(ORDER, FACTS, returnedOf(document),
+    seats), /writer run failed; talk arabic-pass:.*not confirmed/);
+}
+
 export default async function probe() {
   let down = true;
   const good = world((n) => {
@@ -49,6 +62,7 @@ export default async function probe() {
   down = false;
   const { document } = await good.run();
   assert.equal(document.body.contactForm.send.ar, AR);
+  await onReturn(document);
   const never = world(() => false);
   await never.run();
   return { block, confirmed: good.talk(), third: never.talk() };

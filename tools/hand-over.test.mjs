@@ -18,8 +18,9 @@ function world() {
     files: ['copy.md'] };
   fs.writeFileSync(file, JSON.stringify({ records: [
     { ...made, kind: 'make' },
+    { artifact: 'website-design', role: 'graphic-designer', kind: 'make' },
     directorSignOff({}, { ...made, role: 'creative-director' },
-      { version: 2, model: 'opus' })] }));
+      { version: 2, model: 'stand-in' })] }));
   return { file, order: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
 const usable = (c) => JSON.stringify({ 'website-copy':
@@ -28,7 +29,7 @@ const usable = (c) => JSON.stringify({ 'website-copy':
 test('each reader holds the order until it confirms', async () => {
   const w = world();
   const readers = handOvers(w.order()).map((h) => h.reader);
-  assert.ok(readers.length > 0);
+  assert.deepEqual(readers, ['graphic-designer'], 'only who used it');
   assert.equal(handOverProblems(w.order()).length, readers.length);
   assert.match(orderTalkProblems(w.order())[0], /has not confirmed/);
   const calls = [];

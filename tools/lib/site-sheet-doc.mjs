@@ -34,14 +34,15 @@ export async function headlineAr(ctx, f) {
     ar: x.arabic, en: f.concept.headline.en }], f.client)
     .map((fault) => ({ field: 'arabic', fault }))
     : [{ field: 'arabic', fault: 'holds no Arabic' }]));
-  const [line] = await gateOnce(ctx, 'headline-ar',
+  const [line] = await gateOnce({ ...ctx, confirmChanges: true },
+    'headline-ar',
     [{ id: 'arabic', ar: a.arabic, en: f.concept.headline.en }]);
   return line.ar;
 }
 
 export async function arabicSheet(order, f, ctx) {
-  const lines = await gatedLines(ctx, order.ownSite === true,
-    smartLeads(f));
+  const lines = await gatedLines({ ...ctx, confirmChanges: true },
+    order.ownSite === true, smartLeads(f));
   const names = [name('brand', f.client), ...f.live
     .filter((p) => p !== f.client).map((p) => name('product', p))];
   const body = { register: { channels: [{ channel: 'Website',

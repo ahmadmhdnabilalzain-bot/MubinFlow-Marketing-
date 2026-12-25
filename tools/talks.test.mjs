@@ -105,3 +105,13 @@ test('a record with no talks at all is a problem, not a pass', () => {
   }
   assert.deepEqual(talkProblems([]), []);
 });
+
+test('talks opened side by side each keep their own place', async () => {
+  const talks = [];
+  const open = (id) => settle(talks, { id, channel: 'cards-review',
+    opener: 'graphic-designer', answerer: 'copywriter', about: id,
+    answer: 'done', read: () => ({ settled: true, words: `ok ${id}` }) });
+  await Promise.all(['one', 'two', 'three'].map(open));
+  assert.deepEqual(talks.map((t) => [t.id, t.state]), [['one', 'confirmed'],
+    ['two', 'confirmed'], ['three', 'confirmed']]);
+});

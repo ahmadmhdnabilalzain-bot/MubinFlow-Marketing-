@@ -23,9 +23,14 @@ const makerOf = (d: MarketingStoredDocument): Agent => {
   return a.success ? a.data
     : marketingCatalogueEntry(d.envelope.artifact)!.producer;
 };
-const talkId = (client: string, ref: MarketingRef, agent: string) =>
-  marketingKeyedId("handover", client, ref.artifact, String(ref.version),
-    agent);
+/** One talk for each order that uses the version, so one order never
+ * holds another. The order is the task's, or else the document's. */
+const orderOf = (task: MarketingTask, doc: MarketingStoredDocument) =>
+  task.jobNumber ?? doc.jobNumber;
+const talkId = (task: MarketingTask, ref: MarketingRef,
+  doc: MarketingStoredDocument) =>
+  marketingKeyedId("handover", task.client, ref.artifact,
+    String(ref.version), task.agent, orderOf(task, doc) ?? "");
 const name = (r: MarketingRef) => `${r.artifact}@${r.version}`;
 const same = (a: MarketingRef, b: MarketingRef) =>
   a.artifact === b.artifact && a.version === b.version;
@@ -56,9 +61,9 @@ export async function marketingHandOverOpen(ops: MarketingStoreOps,
   for (const { ref, doc } of await usedBy(ops, task)) {
     const maker = makerOf(doc);
     const talk = { ...marketingTalkOpen({
-      id: talkId(task.client, ref, task.agent), client: task.client,
+      id: talkId(task, ref, doc), client: task.client,
       channel: "hand-over", opener: task.agent, to: maker,
-      jobNumber: task.jobNumber,
+      jobNumber: orderOf(task, doc),
       question: `Is ${name(ref)} received and usable?`,
       answered: `${maker} hands you ${name(ref)}.` }, now), ref };
     const w = await ops.create(task.client, "consult", talk);
@@ -73,7 +78,7 @@ export async function marketingHandOverTodo(ops: MarketingStoreOps,
   const used = await usedBy(ops, task);
   if (used.length === 0) return task.todo;
   const list = used.map((u) => `${name(u.ref)} (talk "${
-    talkId(task.client, u.ref, task.agent)}")`).join(", ");
+    talkId(task, u.ref, u.doc)}")`).join(", ");
   return marketingFitTodo("Handing in your work confirms you received "
     + `and could use: ${list}. To question one, ask its maker first: `
     + "`talk_close` with `settled` false. ", task.todo);
@@ -139,9 +144,8 @@ export async function marketingHandOverConfirm(ops: MarketingStoreOps,
   if (typeof got === "string") return got === "none";
   const task = got.record;
   if (!await marketingHandOverOpen(ops, task, now)) return false;
-  for (const { ref } of await usedBy(ops, task)) {
-    const t = await ops.get(task.client, "consult",
-      talkId(task.client, ref, task.agent));
+  for (const { ref, doc } of await usedBy(ops, task)) {
+    const t = await ops.get(task.client, "consult", talkId(task, ref, doc));
     if (!t.ok || !marketingTalkWaits(t.record).includes(task.agent)) {
       continue;
     }

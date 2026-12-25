@@ -8,11 +8,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeAtomic } from './atomic-write.mjs';
 import { roleText } from './lean-door.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { settle, talkRules, TALK_CHARS } from './talks.mjs';
+import { keepJson, readKept, settle, talkRules, TALK_CHARS }
+  from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -70,13 +70,11 @@ function seatOf(o) {
     file: path.join(dir, 'talks', `${name}.json`) };
 }
 
-const load = (file) => (fs.existsSync(file)
-  ? JSON.parse(fs.readFileSync(file, 'utf8')) : []);
+const load = (file) => readKept(file, []);
 
 function keep(t, talk) {
   const all = load(t.seat.file).filter((x) => x.id !== talk.id);
-  fs.mkdirSync(path.dirname(t.seat.file), { recursive: true });
-  writeAtomic(t.seat.file, `${JSON.stringify([...all, talk], null, 2)}\n`);
+  keepJson(t.seat.file, [...all, talk]);
 }
 
 const said = (talk, me) => talk.turns.map((x) =>
@@ -113,7 +111,8 @@ const ownWords = (id) => `You are the ${agents().find((a) => a.id === id)
 async function colleague(t, who, task) {
   const model = json('org/runtime.json').models[who];
   if (!model) throw new Error(`org/runtime.json has no model for ${who}`);
-  const r = await withUsage({ role: who, step: `${t.seat.step}-talk` },
+  const r = await withUsage({ role: who, step: `${t.seat.step}-talk`,
+    service: usageContext().service },
     () => openAsk({ channel: 'open-talk', model, system: ownWords(who), task,
       step: 'talk' },
       t.send, [...t.chain, t.seat.id]));

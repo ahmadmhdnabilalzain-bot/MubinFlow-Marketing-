@@ -1,7 +1,8 @@
 // The arabic-pass channel on the website copy: every Arabic line the step
 // wrote is read by the copywriter in one call. What does not say what was
 // meant goes back to the Arabic seat and through the Arabic gate, until
-// the copywriter confirms. No copy is delivered before that.
+// the copywriter confirms. No copy is delivered before that, first time
+// or on a return.
 import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
@@ -13,7 +14,7 @@ import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { settle, talkProblems } from './talks.mjs';
-import { talkSystem } from './talk-seat.mjs';
+import { talkSystem } from './talk-system.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const WRITER = 'copywriter';
@@ -42,6 +43,14 @@ function pieces(node, at = [], out = []) {
   }
   return out;
 }
+
+/** The Arabic the reader has not confirmed: all of it, or what differs
+ * from the version that came back. */
+const fresh = (body, was) => {
+  const said = (p) => JSON.stringify([p.id, p.en, p.ar]);
+  const old = new Set(pieces(was).map(said));
+  return pieces(body).filter((p) => !old.has(said(p)));
+};
 
 function put(body, id, value) {
   const keys = id.split('.');
@@ -92,9 +101,10 @@ async function mend(run, t, ruling = '') {
 }
 
 /** The writer's own reading: all lines first, then those still open. */
-async function reading({ ctx, f, body, kept }, t) {
+async function reading({ ctx, f, body, kept, first }, t) {
   const open = new Set(kept.open.map((o) => o.id));
-  const sent = pieces(body).filter((p) => !open.size || open.has(p.id));
+  const sent = pieces(body).filter((p) => (open.size ? open.has(p.id)
+    : first.some((x) => x.id === p.id)));
   const ids = sent.map((p) => p.id);
   const a = await seatRepaired(ctx, { role: WRITER,
     step: stepOf('arabic-talk-confirm', t), system: CONFIRM, facts: f,
@@ -111,8 +121,7 @@ const words = async (ctx, f, role, move, task) => (await seatRepaired(ctx,
     : [{ field: 'words', fault: 'is empty' }]))).words;
 
 function talkOf(run) {
-  const { ctx, f, kept, save } = run;
-  const lines = pieces(run.body);
+  const { ctx, f, kept, save, first: lines } = run;
   return { id: `arabic-pass:${run.key}`, channel: 'arabic-pass',
     opener: WRITER, answerer: ARABIC_SEAT,
     about: `the Arabic of ${lines.length} lines says what was meant`,
@@ -128,11 +137,14 @@ function talkOf(run) {
       `--- the ruling ---\n${t.answer}`) };
 }
 
-/** `body` with its Arabic confirmed by the writer. The talk is kept in
- * the step's cache, so a run that fails goes on where it stopped. */
-export async function confirmArabic(ctx, f, body) {
-  if (!wants(f, 'ar') || pieces(body).length === 0) return body;
-  const key = keyOf(JSON.stringify(pieces(body)));
+/** `body` with its Arabic confirmed by the writer; with `was`, the
+ * version that came back, only what differs from it is read. The talk is
+ * kept in the step's cache, so a run that fails goes on where it
+ * stopped. */
+export async function confirmArabic(ctx, f, body, was) {
+  const first = fresh(body, was);
+  if (!wants(f, 'ar') || first.length === 0) return body;
+  const key = keyOf(JSON.stringify(first));
   const file = path.join(ctx.cacheDir, `talk-arabic-${key}.json`);
   const kept = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -144,7 +156,8 @@ export async function confirmArabic(ctx, f, body) {
     writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
   };
   try {
-    await settle(kept.talks, talkOf({ ctx, f, kept, save, key, body: next }));
+    await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,
+      body: next }));
   } catch (e) {
     const held = talkProblems(kept.talks).join('; ');
     throw new Error(`${e.message}; ${held}`, { cause: e });

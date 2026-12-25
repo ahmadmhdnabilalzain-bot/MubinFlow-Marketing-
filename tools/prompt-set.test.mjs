@@ -35,6 +35,9 @@ const model = (seen, { bad = [], breaks = {}, keeps = false } = {}) =>
     return out({ prompt: keeps ? breaks[q.mend] : `${words(q.mend)} Mended.`
     });
   }
+  if (q.system?.startsWith('Talk.')) {
+    return out({ words: 'The mark stays out.' });
+  }
   if (!q.set) return out(standInRead(q, breaks));
   return out({ prompts: q.set.map((id) => ({ id,
     prompt: breaks[id] ?? words(id),
@@ -83,6 +86,8 @@ test('a prompt that breaks a rule is stopped by the reading', async () => {
   assert.deepEqual(Object.keys(got.faults), ['desk']);
   assert.match(got.faults.desk[0], /invented mark/);
   assert.deepEqual(Object.keys(got.prompts), ['sofa', 'lamp']);
+  // the stubborn matter went up to a ruling that both sides confirmed
+  assert.equal(seen.filter((q) => q.system?.startsWith('Talk.')).length, 3);
 });
 
 test('only the faulty one goes back, and is read again mended', async () => {

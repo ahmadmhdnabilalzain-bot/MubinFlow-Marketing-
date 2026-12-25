@@ -12,6 +12,8 @@ import path from "node:path";
 import { actionMap, guidesOfSafe, ROOT } from "./actions.mjs";
 import { promisify } from "node:util";
 import { checkGuide, gateGuide, renderGuide, SHAPE } from "./web-guide.mjs";
+import { received } from "./talk-seat.mjs";
+import { onRoster } from "./talks.mjs";
 
 export const CHEAP = "claude-sonnet-5-6";
 export const WRITER = "claude-sonnet-5-6";
@@ -240,10 +242,32 @@ function byAction(gaps) {
   return [...by.values()];
 }
 
+// the maker takes what the research seat found, or asks it, before its
+// own call goes out; returns the block, with any answer to the question
+async function handedOver(done, { talks, save, say, maker: named }) {
+  // a seat name that is no agent's is the generation seat's work
+  const maker = onRoster(named) ? named : "generation-specialist";
+  let block = done.map(blockOf).join("\n\n");
+  const researcher = maker === "generation-specialist" ? "quality-reviewer"
+    : "generation-specialist";
+  await asFiller(() => received(talks, { channel: "guide-research",
+    prefix: `guide-research/${done.map((x) => x.gap.action).join("+")}`,
+    maker, director: researcher, material: () => block, say, save,
+    redo: async (q) => {
+      block += `\n\n### the research seat answers: ${q}\n${await say(
+        researcher, "answer", `From these notes only, answer in a few `
+          + `lines: ${q}\n\n${block}`)}`;
+    } }));
+  return block;
+}
+
 /** { block, record } for the gaps of one call. `ports.ask` is a metered
- * seat call, `ports.read` the web reader. Never throws for a gap. */
+ * seat call, `ports.read` the web reader. Never throws for a gap. With
+ * `say` and `maker` the block is handed over in a talk, and a seat that
+ * fails there stops the call. */
 export async function fillGaps(gaps, { task = "", dir = gapDir(), ask,
-  read = readPage, root = ROOT, waitMs = 60_000 }) {
+  read = readPage, root = ROOT, waitMs = 60_000, talks = [], save, say,
+  maker }) {
   const done = [];
   for (const gap of byAction(gaps)) {
     try {
@@ -258,7 +282,10 @@ export async function fillGaps(gaps, { task = "", dir = gapDir(), ask,
         used: "nearest" });
     }
   }
-  return { block: done.map(blockOf).join("\n\n"),
+  const block = say && done.length
+    ? await handedOver(done, { talks, save, say, maker })
+    : done.map(blockOf).join("\n\n");
+  return { block,
     record: done.map((x) => ({ action: x.gap.action, why: x.gap.why,
       used: x.used, ...(x.note ? { note: x.note } : {}),
       provisional: !!x.had?.provisional })) };

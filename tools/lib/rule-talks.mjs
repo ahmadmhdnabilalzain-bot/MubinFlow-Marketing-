@@ -1,0 +1,69 @@
+// The talk of a rule read (org/talk-channels.json: rule-read): the
+// quality reviewer who reads opens it with the faults, the writer of the
+// draft answers with the corrected draft, and only the reviewer's own
+// next reading confirms it. A third unsettled reading goes to the manager
+// above both, whose ruling each side confirms in its own words.
+import { jsonOf } from './gen-loop-record.mjs';
+import { LATER, settle, talkProblems } from './talks.mjs';
+
+export const READER = 'quality-reviewer';
+/** Mends before the manager above rules: the talk's three rounds. */
+export const READ_ROUNDS = 3;
+
+const said = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): `
+  + x.text).join('\n');
+
+/** A seat of the talk, asked in its own name. */
+async function word(o, seat, task) {
+  const a = await o.ask({ system: `Talk. You are the ${seat} of a UAE `
+    + 'marketing agency. Answer one JSON object: {"words":"<one or two '
+    + 'plain sentences>"}.', task, files: [] });
+  return jsonOf(a.text, `the ${seat} words`).words;
+}
+
+const step = (o, s, over) => settle(s.talks, {
+  id: `rule-read:${s.draft.id}`, channel: 'rule-read', opener: READER,
+  answerer: s.draft.by, about: s.about, save: o.save,
+  read: async () => LATER, again: async () => LATER,
+  rule: async (t) => word(o, t.ruler, 'Two agents under you have not '
+    + `agreed after three rounds. Give your ruling.\n\n${said(t)}`),
+  have: async (who, t) => word(o, who, 'The ruling below is final. '
+    + `Confirm you have it and what you do.\n\n${said(t)}`),
+  ...over });
+
+const faultsOf = (r) => (r.findings.length ? r.findings
+  : r.answers.filter((a) => a.breaks))
+  .map((f) => `${f.why ?? f.answer}${f.fix ? ` (${f.fix})` : ''}`)
+  .join('; ');
+
+/** The reader found faults: the talk opens and waits for the writer. */
+export async function raiseRead(o, s) {
+  if (s.draft.by === READER) return;
+  s.about = faultsOf(s.last);
+  await step(o, s, {});
+}
+
+/** The writer's corrected draft is its answer. */
+export async function answerRead(o, s) {
+  if (s.talks.at(-1)?.state !== 'open') return;
+  await step(o, s, { again: async () => 'I have sent the draft as I now '
+    + 'hold it; read it again.' });
+}
+
+/** The reader's own reading of it, after the answer. */
+export async function hearRead(o, s, clear) {
+  if (s.talks.at(-1)?.state !== 'answered') return;
+  let read = false;
+  await step(o, s, { read: async () => {
+    if (read) return LATER;
+    read = true;
+    if (s.last.setAside) {
+      return { settled: true, words: s.last.setAside.reason
+        ?? 'I set it aside.' };
+    }
+    return clear ? { settled: true, words: 'I read it again: no fault '
+      + 'stands.' } : { settled: false, words: faultsOf(s.last) };
+  } });
+}
+
+export const openReads = (talks) => talkProblems(talks).length > 0;

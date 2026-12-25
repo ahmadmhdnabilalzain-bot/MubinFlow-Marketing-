@@ -11,6 +11,7 @@ const SAMPLE = 'This is stand-in text that only shows the shape of the '
 const AR_BLOCK = Array(12).fill('نرحب بكم في صفحتنا.').join(' ');
 
 /** A page text in the shape the writer is told to keep. */
+import { ARABIC_SETTLED } from './site-testkit.mjs';
 import { partSaid } from './site-standins-parts.mjs';
 import { repaired, shortened } from './site-standins-repair.mjs';
 import { richBlocks, richCopy, varied } from './site-standins-rich.mjs';
@@ -28,6 +29,7 @@ export function standInSeat(log, dieAt = null) {
     if (step === dieAt) throw new Error(`the process died at ${step}`);
     log.push(step);
     if (step === 'headline-ar') return json({ arabic: AR });
+    if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });
     if (step.startsWith('legal-fix-')) return json(cutSaid(task));

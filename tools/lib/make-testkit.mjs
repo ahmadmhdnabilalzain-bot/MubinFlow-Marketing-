@@ -149,7 +149,10 @@ export function signs(client, artifact, decision = 'pass', version = 1,
       }
     }
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      decision, openItems: decision === 'pass' ? held.map((point) => ({
+      // a return says of each earlier reason `held` whether it is settled
+      decision, ...(decision !== 'pass' && held.length
+        ? { closes: held.map((point) => ({ point, how: 'fixed' })) } : {}),
+      openItems: decision === 'pass' ? held.map((point) => ({
         item: 'Carry on after the sign-off', owner: 'client-onboarding',
         point, due: today() }))
         : [{ item: 'Say who is asked', owner: 'client-onboarding' }] });

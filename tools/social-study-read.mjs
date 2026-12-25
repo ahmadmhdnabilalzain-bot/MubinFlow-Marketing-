@@ -63,11 +63,11 @@ async function falRun(bytes, mime, prompt) {
 
 /** One film's sheet by Gemini: { note, problems }. The note is kept in
  * a temporary folder, never in the repository's store. */
-export async function watchReel(film, { askFn, root, date } = {}) {
+export async function watchReel(film, { askFn, root, date, why } = {}) {
   const store = fs.mkdtempSync(path.join(os.tmpdir(), 'study-notes-'));
   const r = await describeVideo(film, { usage: usageOf('motion-notes',
     root), date: date ?? new Date().toISOString().slice(0, 10),
-  root: store, askFn, withVoice: false });
+  root: store, askFn, withVoice: false, analystAsks: why });
   return { note: r.note, problems: r.problems ?? [] };
 }
 

@@ -21,9 +21,12 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
+import { answerRead, hearRead, openReads, raiseRead, READ_ROUNDS }
+  from "./rule-talks.mjs";
 
 export { parseRead };
 export const ROUNDS = 2;
+export { READ_ROUNDS };
 export const SYSTEM = "Rule read. You did not write this piece. Read the "
   + "numbered rule sections below line by line and judge each draft by "
   + "meaning, in context; a word alone is never a fault. Answer one JSON "
@@ -111,7 +114,9 @@ const toMend = (state) => [...state.values()].filter((s) =>
   !s.last.setAside && open(s.last));
 
 /** One mend round: the writer corrects each open draft, and only those
- * are read again, only against the batches that held their fault. */
+ * are read again, only against the batches that held their fault; what
+ * now stands clear is read whole once more, and then the reader says
+ * whether its talk is settled. */
 async function mendOnce(o, ctx, state, list) {
   const plan = new Map();
   for (const s of list) {
@@ -120,10 +125,15 @@ async function mendOnce(o, ctx, state, list) {
     s.draft = { ...s.draft, text: await o.write(s.draft.text, found,
       s.draft.id), earlier: s.last.findings };
     s.rounds += 1;
+    await answerRead(o, s);
     for (const at of s.last.hit) plan.set(at, [...plan.get(at) ?? [],
       s.draft]);
   }
   apply(state, await pass(o, ctx, plan));
+  const final = list.filter((s) => !s.last.setAside && !open(s.last))
+    .map((s) => s.draft);
+  apply(state, await pass(o, ctx, wholePlan(ctx, final)));
+  for (const s of list) await hearRead(o, s, !open(s.last));
 }
 
 function apply(state, got) {
@@ -136,9 +146,11 @@ function apply(state, got) {
 
 const recordOf = (ctx, s) => {
   const r = s.last;
-  const status = r.setAside ? "set-aside" : open(r) ? "blocked" : "clear";
+  const status = r.setAside ? "set-aside"
+    : open(r) || openReads(s.talks) ? "blocked" : "clear";
   return { reader: "rule-reader", status, rounds: s.rounds, ...ctx.meta,
     answers: r.answers, findings: r.findings, history: s.history,
+    talks: s.talks,
     ...(r.setAside ? { reason: r.setAside } : {}) };
 };
 
@@ -148,16 +160,16 @@ const recordOf = (ctx, s) => {
 export async function mendRound(o) {
   const ctx = opened(o);
   const state = new Map(o.drafts.map((d) => [d.id, { rounds: 0,
-    history: [], draft: { ...d, notes: d.notes ?? [] } }]));
+    history: [], talks: [], draft: { ...d, notes: d.notes ?? [],
+      by: d.by ?? o.role ?? "copywriter" } }]));
+  const rounds = o.rounds ?? READ_ROUNDS;
   const all = () => [...state.values()].map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
-  for (let n = 0; n < (o.rounds ?? ROUNDS) && toMend(state).length; n += 1) {
+  // a reading that mends nothing (rounds 0) opens no talk of its own
+  for (const s of rounds ? toMend(state) : []) await raiseRead(o, s);
+  for (let n = 0; n < rounds && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
-  // one last whole read of what changed and now stands as final
-  const final = [...state.values()].filter((s) => s.rounds > 0
-    && !s.last.setAside && !open(s.last)).map((s) => s.draft);
-  apply(state, await pass(o, ctx, wholePlan(ctx, final)));
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
 }
