@@ -6,7 +6,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fillGaps } from './lib/action-gaps.mjs';
-import { had, ruled as ruling } from './lib/had-testkit.mjs';
 import { matchDue, buildMatchProblems } from './lib/build-match.mjs';
 import { buildTalks, ranked } from './lib/build-talk.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
@@ -16,6 +15,7 @@ import { builder, page, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
+import { had,ruled as stands } from './lib/had-testkit.mjs';
 
 const list = entries();
 const POINT = { what: 'x', where: 'press', rule: 'way back' };
@@ -113,8 +113,8 @@ test('R9: what the manager rules changes what the maker is given',
   async () => {
     const say = async (_role, step) => (step === 'read'
       ? '{"settled":false,"words":"What pace?"}'
-      : step === 'rule' ? ruling('Read it slowly, one idea a breath.')
-        : step === 'have' ? had('Noted.') : 'Noted.');
+      : step === 'rule' ? stands('Read it slowly, one idea a breath.')
+        : had('Noted.'));
     const got = await fill({ say, ask: async () => 'YES',
       readPage: async () => null }).done;
     assert.match(got.block, /manager ruled[\s\S]*one idea a breath/);

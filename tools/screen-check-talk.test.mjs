@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import 'tsx';
 import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
@@ -28,10 +29,12 @@ function seats(from, proceed = true) {
       return { text: JSON.stringify({ why: `Reason ${round}.`,
         verdict: round >= from ? 'right' : 'vague' }) };
     }
-    if (q.task.includes('proceed')) {
-      return { text: JSON.stringify({ proceed, words: 'My ruling.' }) };
+    if (q.task.includes('--- the ruling ---')) {
+      return { text: had('I have the ruling.') };
     }
-    if (q.task.includes('"ruling"')) return { text: 'I have the ruling.' };
+    if (q.task.includes('"stands"')) {
+      return { text: ruled('My ruling.', proceed) };
+    }
     return { text: '{"settled":true,"words":"I take these views."}' };
   };
   return { seen, ask };
@@ -64,6 +67,8 @@ test('after three the manager rules to go on', async () => {
   assert.equal(t.turns.filter((x) => x.kind === 'again').length, 3);
   assert.equal(t.turns.filter((x) => x.kind === 'confirm').length, 2);
   assert.equal(t.state, 'confirmed');
+  assert.deepEqual(t.turns.slice(-2).map((x) => x.text),
+    ['I have the ruling.', 'I have the ruling.']);
   assert.equal(s.seen.filter((q) => q.seat === 'choose').length, 4);
   assert.deepEqual(got.views, ['home']);
   assert.deepEqual(choiceProblems([got], ['Projects']), []);
@@ -75,3 +80,22 @@ test('after three the manager rules to stop', async () => {
   assert.deepEqual(got.views, []);
   assert.match(choiceProblems([got], ['Projects']).join(), /stranger/);
 });
+
+test('a run that dies after the second choice does not pay it again',
+  async () => {
+    const s = seats(2);
+    const held = {};
+    let died = false;
+    held.save = () => {
+      if (!died && held.rounds.length === 2) {
+        died = true;
+        throw new Error('disk gone');
+      }
+    };
+    await assert.rejects(chooseViews(product, { held, ask: s.ask }),
+      /disk gone/);
+    const disk = JSON.parse(JSON.stringify(held));
+    const got = await chooseViews(product, { held: disk, ask: s.ask });
+    assert.equal(check(got).state, 'confirmed');
+    assert.equal(s.seen.filter((q) => q.seat === 'choose').length, 2);
+  });

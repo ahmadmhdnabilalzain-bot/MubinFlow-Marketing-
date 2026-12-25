@@ -144,7 +144,8 @@ async function moduleTalk(run, first, kept) {
   const spec = {
     base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
     opener: 'quality-reviewer', answerer: 'web-developer',
-    about: first.need.what, answer: first.code, look, save: kept.save,
+    about: `A module was handed over for: ${first.need.what}`,
+    event: 'opener', look, save: kept.save,
     remake: async () => {
       now = await remade(run, first.need, faults);
       return { words: now.words || await wordsOf(run, faults, now),

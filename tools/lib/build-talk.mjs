@@ -8,6 +8,7 @@ import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { ownerJudges } from './judge-by.mjs';
+import { RULE_FORM } from './judge-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { RULE_ASK, HAVE_ASK, settle } from './talks.mjs';
@@ -38,8 +39,7 @@ function seatsOf({ file, jobNumber, deps }) {
     spend: readOrder(file).spend }, () => deps.ask({
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
-  // no further build is made on such a ruling: the step stays held
-  return { say, act: null, rule: (t) => say(t.ruler, `${RULE}\n${shown(t)}`),
+  return { say, rule: (t) => say(t.ruler, `${RULE}${RULE_FORM}\n${shown(t)}`),
     have: (who, t) => say(who, `${HAVE}\n--- the ruling ---\n${t.answer}`) };
 }
 

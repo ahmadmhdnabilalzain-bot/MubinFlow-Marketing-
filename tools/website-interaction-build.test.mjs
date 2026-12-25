@@ -2,7 +2,7 @@
 // plan: a refused plan stops it before any call, the plan and the live
 // guides reach the builder, and a page failing the live check is not
 // kept. Stubbed model: nothing is spent.
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -114,8 +114,8 @@ const trialRun = (t, score, code) => {
       return say(JSON.stringify({ score, adjustments: [{ what: 'flat',
         where: 'press', rule: 'idea' }] }));
     }
-    if (r.task.includes('"stands"')) {
-      return say('{"stands":false,"words":"our team takes it"}');
+    if (r.task.startsWith('Rule on')) {
+      return say(ruled('our team takes it', false));
     }
     if (r.task.startsWith('Say whether you have')) {
       return say(had('I have it.'));

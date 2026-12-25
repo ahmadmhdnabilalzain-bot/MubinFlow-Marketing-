@@ -13,7 +13,8 @@ import { dirOf, fileRecord, guideFaults, lastOf, load, sha }
   from './order.mjs';
 import { readOf, workOf, worldsOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
-import { directorReview, lookSeats, pointsOf } from './review.mjs';
+import { confirmedBy, directorReview, lookSeats, pointsOf }
+  from './review.mjs';
 import { DIRECTOR, forget, MAKER } from './seat.mjs';
 
 const seen = (rows) => ({ screens: rows.map((r) => ({ ...r,
@@ -33,7 +34,7 @@ async function approved(ctx, rows) {
     === lastOf(load(ctx.file), 'app-pick').pick);
   const store = talksAt(path.join(dirOf(ctx.file), 'docs',
     'app-judging-talks.json'));
-  const returned = []; const left = [];
+  const returned = []; const left = []; const words = {};
   for (const [part, ids] of Object.entries(GROUPS)) {
     let now = rows;
     let round = 0;
@@ -58,9 +59,10 @@ async function approved(ctx, rows) {
     },
     up: lookSeats(ctx), save: store.save });
     returned.push(part);
+    words[part] = confirmedBy(talk);
     if (wasRuled(talk)) left.push(part);
   }
-  return { points: pointsOf(returned, left), talks: store.talks };
+  return { points: pointsOf(returned, left, words), talks: store.talks };
 }
 
 /** One part made again for the director's faults, then for the checks. */

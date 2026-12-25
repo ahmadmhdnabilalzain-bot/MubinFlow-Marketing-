@@ -61,6 +61,9 @@ export async function settleSoFar(talks, spec) {
 export const talkConfirmed = (talks, id) => talks
   .find((t) => t.id === id && t.state === 'confirmed');
 export { wasRuled };
+/** The manager's words on `t`, or undefined where none was needed. */
+export const rulingOf = (t) => t?.turns
+  ?.findLast((x) => x.kind === 'ruling')?.text;
 
 /** The model and instructions of an agent's own seat. */
 export async function agentSeat(agent) {
@@ -118,7 +121,7 @@ export function batched(run) {
  * an earlier confirmed talk on them was about earlier work, unless a
  * ruling ended it. */
 export async function mendTalk(talks, { id, channel, opener, answerer,
-  points, look, remake, up, save }) {
+  points, look, remake, up, save, spent }) {
   const same = talksUnder(talks, id);
   const last = same.at(-1);
   const ended = last?.state === 'confirmed';
@@ -138,7 +141,8 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
       return left.length === 0 ? up.reread(t)
         : { settled: false, words: left.join('; ') };
     },
-    again: mend, ...up, save });
+    // a fault ruled not to stand is mended once more before going on
+    again: mend, ...up, act: mend, save, spent });
 }
 
 /** The answerer's tries are spent, `fact` (code's own, an event): an open

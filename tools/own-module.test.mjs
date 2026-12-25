@@ -36,9 +36,9 @@ const run = (t, code, score = 95) => {
   const { dir, file } = page(t);
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
-    if (c.task.includes('"stands"')) return { costUsd: 0, text:
+    if (c.task.startsWith('Rule on')) return { costUsd: 0, text:
       ruled('not safe enough', false) };
-    if (c.task.includes('"confirmed"')) {
+    if (c.task.includes('you have this ruling')) {
       return { costUsd: 0, text: had('I have it.') };
     }
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
@@ -113,10 +113,10 @@ const noted = (t, rewrite, ruling = '', silent = 0) => {
   const ask = async (c) => {
     tasks.push(c.task);
     const say = (x) => ({ costUsd: 0, text: JSON.stringify(x) });
-    if (c.task.includes('"stands"')) {
-      return say({ stands: true, words: ruling });
+    if (c.task.startsWith('Rule on')) {
+      return { costUsd: 0, text: ruled(ruling || 'Keep it.') };
     }
-    if (c.task.includes('"confirmed"')) {
+    if (c.task.includes('you have this ruling')) {
       return { costUsd: 0, text: had('I have it.') };
     }
     if (c.task.startsWith('You wrote the module again')) {
@@ -166,7 +166,7 @@ test('a module written again is answered in words, the hand-over beside',
     const r = noted(t, GOOD, '', 1);
     assert.deepEqual(await r.go(), []);
     const turns = r.talks()[0].turns.map((x) => [x.kind, x.text]);
-    const at = turns.findIndex(([k]) => k === 'event');
+    const at = turns.findLastIndex(([k]) => k === 'event');
     assert.deepEqual(turns[at + 1], ['answer', 'the lamp is warmer now']);
   });
 
