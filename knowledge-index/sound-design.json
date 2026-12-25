@@ -407,24 +407,24 @@
   ]},
   {"file":
    "levels-ducking-and-bands.md",
-   "hash":"2fdb842efb",
+   "hash":"dfee67f6b4",
    "tags":[
-   "voice","loudness","music","speech","levels","ducking","peak","file"
+   "voice","loudness","music","speech","levels","ducking","peak","lufs"
   ],"sections":[
    [1,1,"Levels, ducking and bands"],
    [10,2,"Reference order"],
    [18,2,"Gaps against the voice (short-term loudness)"],
-   [28,2,"Sum before duck"],
-   [46,2,"The duck in this engine"],
-   [59,2,"Generated voice: what changes"],
-   [71,2,"Music: carve and fit"],
-   [78,2,"Targets and the export"],
-   [92,2,"Loudness range and mono fold-down"],
-   [105,2,"Which gap applies"],
-   [115,2,"When asked for louder"],
-   [124,2,"Loudness by destination, read 2026-12-14"],
-   [156,2,"Choosing"],
-   [169,2,"Failure modes"]
+   [27,2,"Sum before duck"],
+   [45,2,"The duck in this engine"],
+   [58,2,"Generated voice: what changes"],
+   [70,2,"Music: carve and fit"],
+   [77,2,"Targets and the export"],
+   [91,2,"Loudness range and mono fold-down"],
+   [104,2,"Which gap applies"],
+   [112,2,"When asked for louder"],
+   [121,2,"Loudness by destination, read 2026-12-14"],
+   [153,2,"Choosing"],
+   [166,2,"Failure modes"]
   ]},
   {"file":
    "music-and-licensing.md",

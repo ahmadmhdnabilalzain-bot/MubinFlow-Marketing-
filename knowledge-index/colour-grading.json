@@ -1056,10 +1056,10 @@
   ]},
   {"file":
    "deliver-for-platforms.md",
-   "hash":"e795802449",
+   "hash":"046bc647f2",
    "tags":[
-   "platforms","grade","check","master","range","edit","limited",
-   "exports"
+   "platforms","grade","check","master","edit","range","exports",
+   "limited"
   ],"sections":[
    [1,1,"Playbook: deliver for platforms"],
    [3,2,"Trigger"],

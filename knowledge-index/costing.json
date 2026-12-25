@@ -775,9 +775,9 @@
   ]},
   {"file":
    "music-licence-costing.md",
-   "hash":"e2bbf571dc",
+   "hash":"8b621a9b0f",
    "tags":[
-   "library","licence","rules","track","music","needs","tier","fits"
+   "library","licence","rules","track","music","needs","paid","tier"
   ],"sections":[
    [1,1,"Music licence costing"],
    [5,2,"When to use, and when not"],

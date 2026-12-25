@@ -54,8 +54,8 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
    preparation, the table at dusk, the sharing.
 5. **Many languages.** Residents shop in Arabic, English, Hindi, Urdu,
    Malayalam, Tagalog and more. Pack: Arabic and English as a rule;
-   local-language shelf talkers and social where the data shows the community
-   buys the product. Test comprehension per language by the attested-usage
+   local-language social where the data shows the community buys
+   the product. Test comprehension per language by the attested-usage
    method: two blind reads, a back-translation and two dated public sources per
    phrase.
 6. **Claims on pack and ad** ("natural", "no added sugar", "high
@@ -135,8 +135,8 @@ date read before acting.
   brand; the thumbnail is the ad.
 - Brand film: fits a category leader with a large budget; a challenger
   with a small budget builds assets and availability first.
-- Many-language shelf talkers: fit categories where data shows the
-  community buys; not as a default.
+- Many-language posts: fit categories where data shows the community
+  buys; not as a default.
 
 ## More traps
 

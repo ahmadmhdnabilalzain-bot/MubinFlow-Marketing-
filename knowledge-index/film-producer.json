@@ -240,24 +240,24 @@
   ]},
   {"file":
    "format-and-look.md",
-   "hash":"c9a02476d6",
+   "hash":"d15a808dfe",
    "tags":[
-   "look","frame","degrees","light","rate","shots","judgment","motion"
+   "look","degrees","frame","light","rate","film","judgment","motion"
   ],"sections":[
    [1,1,"Format and look"],
    [13,2,"The decision, in order"],
    [23,2,"Aspect ratios and where they live"],
-   [59,2,"Frame rate and what it says"],
-   [82,2,"Shutter angle"],
-   [100,2,"Resolution, codec and the master"],
-   [115,2,"Colour, grade and look"],
-   [133,2,"Shutter, computed 2026-12-14"],
-   [155,2,"Choosing"],
-   [168,2,"Looks by brief"],
-   [185,2,"Words a video model obeys"],
-   [196,2,"When the standard move is wrong"],
-   [205,2,"What to check first when a look will not match"],
-   [213,2,"Sources used in this file"]
+   [54,2,"Frame rate and what it says"],
+   [77,2,"Shutter angle"],
+   [95,2,"Resolution, codec and the master"],
+   [110,2,"Colour, grade and look"],
+   [128,2,"Shutter, computed 2026-12-14"],
+   [150,2,"Choosing"],
+   [163,2,"Looks by brief"],
+   [180,2,"Words a video model obeys"],
+   [191,2,"When the standard move is wrong"],
+   [200,2,"What to check first when a look will not match"],
+   [208,2,"Sources used in this file"]
   ]},
   {"file":
    "frame-rate-arithmetic.md",
@@ -308,22 +308,22 @@
   ]},
   {"file":
    "studio-standards.md",
-   "hash":"e89e515531",
+   "hash":"219c7b7b0b",
    "tags":[
-   "plan","gates","film","cinema","evidence","judgment","made","every"
+   "plan","gates","film","evidence","cinema","made","every","judgment"
   ],"sections":[
    [1,1,"Studio standards"],
    [11,2,"The eight gates"],
-   [38,2,"Running times a studio works to"],
-   [56,2,"The film's own rating"],
-   [64,2,"Picture numbers"],
-   [82,2,"Sound numbers"],
-   [91,2,"Craft ratios a studio plans to [judgment]"],
-   [105,2,"When the standard move is wrong"],
-   [117,2,"Worked mini-example"],
-   [127,2,"Failure modes"],
-   [134,2,"Choosing"],
-   [147,2,"Traps"]
+   [38,2,"Running times for our cuts"],
+   [45,2,"The film's own rating"],
+   [53,2,"Picture numbers"],
+   [71,2,"Sound numbers"],
+   [80,2,"Craft ratios a studio plans to [judgment]"],
+   [94,2,"When the standard move is wrong"],
+   [106,2,"Worked mini-example"],
+   [116,2,"Failure modes"],
+   [123,2,"Choosing"],
+   [136,2,"Traps"]
   ]},
   {"file":
    "takes-and-attempt-budget.md",
