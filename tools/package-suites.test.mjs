@@ -90,3 +90,11 @@ test('the job installs the Python a package test runs', () => {
   });
   assert.deepEqual(python, ['@payroll/marketing-image-score']);
 });
+
+test('a slow package mirror is tried again, never given more time', () => {
+  const setup = fs.readFileSync('.github/actions/checks-setup/action.yml',
+    'utf8');
+  assert.match(setup, /for try in 1 2 3; do/);
+  assert.match(setup, /timeout 150 apt-get install -y --download-only/);
+  assert.equal(LIMIT, 25);
+});
