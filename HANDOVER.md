@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T13:12Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T13:40Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -15,23 +15,22 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   3df4614d (lot 2); joining lot 3 now, all JUDGED YES: J a2659649, C
-   499e1e8a, web 85d00dc9, B a20b70c1, p1 df3853a3, alarms ff20ca1d +
-   b5d103b0, guard 2aace480. OPEN: "code speaks for a seat", "ruling
-   applied" with no change, the ruling not shown to the maker: N
-   (2dfyTdusDqehizQ4Sg), web (2cfYPrHtCimGnQSWG1), F (2g7pXfwnPEeM5j28bC);
-   Q refused on two points; E b4854a8d, one commit due; D f62d2215 and the
-   bridge that tells the account manager of a held tool run; K waits for H.
-   JUDGES: tools 2eyGofKkN6RMWLfFJC (also a test over every ruled talk),
-   app 2ejzLyJih7An4ezfrB, second 2dSUc8e1RYYRPeEGx3. Then L
-   2cfnmfnfSwqDsyZ7KA deletes the doubles. RULES: code writes no words and
-   no ruling for an agent; a silent seat is asked three times, then held.
+   532d1d66 (lot 3 in, web build passes; its red list is due). NEXT, one by
+   one, each on its judge's yes: Q 2fvRRW9QgeY1ubgwwe 56ec6c56 (YES); J
+   efe65d42; G's patch (w-talks-g 247b98b7); N 2dfyTdusDqehizQ4Sg af4f32d3,
+   owner of the helper "only new work ends a ruling" (Q's c3d4623e); web
+   2cfYPrHtCimGnQSWG1; E b4854a8d; D 2ecpFHfEvD3gRVAPpR 163c403a (way out
+   of a held talk) and the bridge; H 2eNy3j6D6s93EfmEuV (a ruled talk is
+   overwritten), then K 35c206e3; p2. JUDGES: tools 2eyGofKkN6RMWLfFJC,
+   app 2ejzLyJih7An4ezfrB, second 2dSUc8e1RYYRPeEGx3. L 2cfnmfnfSwqDsyZ7KA
+   deletes the doubles, joins last. RULES: code writes no words and no
+   ruling for an agent; two tries after a ruling over all runs, then held.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` ef686fc7: exactly five names (checked), the three
-   service commits reverted. NO ORDER IS WALKED (owner, 12:15Z). OPEN:
-   2ehDAU9eN2GumQaRnf holds 32 app lines without a record; five picks of
-   w-services-packages wait for judge 2gWqNddtE8CPqP3A4U; the suites. SET
-   ASIDE, never joined unless he asks: the rest of the service branches.
+   `w-services-only-five` 7a937179: exactly five names (checked), four picks
+   in. NO ORDER IS WALKED (owner, 12:15Z). OPEN: 2ehDAU9eN2GumQaRnf holds 32
+   app lines without a record; pick 222d71c5 waits for a mend by
+   2hLXYKhrvyYV7NYHEW, judge 2gWqNddtE8CPqP3A4U; CI 2fJsWnxv1b2qqWE2mW runs
+   main's packages on the same runner. SET ASIDE: the other branches.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm): after four is on `main`. Kept by his word: the screenshots
    of his products (docs/briefs/site-v3-client/screens) and the study of
