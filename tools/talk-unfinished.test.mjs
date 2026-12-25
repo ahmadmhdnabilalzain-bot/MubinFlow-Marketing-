@@ -8,6 +8,7 @@ import test from 'node:test';
 import './lib/ts-load.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
+import { reopen } from './lib/talk-ruling.mjs';
 import { LATER, settle } from './lib/talks.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
 
@@ -211,3 +212,27 @@ test('two released talks, a side still silent, a save that reads again: '
     have: silent }), { name: 'TalkHeld' });
   assert.equal(order.approvals.length, 2);
 });
+
+test('a run that died while asking again: the row is still releasable',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unfinished-'));
+    const file = path.join(dir, 'order.json');
+    const talks = await left();
+    const save = () => fs.writeFileSync(file, JSON.stringify({
+      ...JSON.parse(fs.readFileSync(file, 'utf8')), talks }));
+    fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks }));
+    const go = (minute, have) => unfinished({ talks, save, order: 'J1',
+      file, matter: 'p1', at: atMinute(minute), rule: rule(true), have });
+    await assert.rejects(go(0, silent), { name: 'TalkHeld' });
+    const dies = async () => { throw new Error('the run dies'); };
+    await assert.rejects(go(11, dies), /the run dies/);
+    assert.equal(openRows(file, 'J1').length, 1);
+    // the floor and the reopen command call this on the kept talk
+    assert.ok(reopen(talks[0], 'Ask again.').turns.at(-1).released);
+    await releaseRow(file, 'J1', { matter: 'copy-review:p1',
+      words: 'Ask again.', by: 'owner' }, {});
+    talks.splice(0, talks.length,
+      ...JSON.parse(fs.readFileSync(file, 'utf8')).talks);
+    assert.equal(await go(12, async () => YES), 'closed');
+    assert.deepEqual(openRows(file, 'J1'), []);
+  });
