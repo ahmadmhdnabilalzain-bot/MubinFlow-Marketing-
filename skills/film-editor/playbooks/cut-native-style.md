@@ -15,10 +15,11 @@ that do not relax.
 
 ## Trigger
 
-A `video-brief` or `creative-brief` names an "authentic", "native" or "reaction"
-style; or the client's own phone files arrive to be cut; or the plan has a generated "person" speaking to camera. Who owns what:
-the Creative Director owns the brief, the Copywriter owns the script, you own the cut, the
-Quality Reviewer owns the check.
+A `video-brief` or `creative-brief` names an "authentic", "native" or
+"reaction" style; or the client's own phone files arrive to be cut; or the
+plan has a generated "person" speaking to camera. Who owns what: the
+Creative Director owns the brief, the Copywriter owns the script, you own
+the cut, the Quality Reviewer owns the check.
 
 ## Inputs
 

@@ -94,8 +94,8 @@ No letter-spacing on Arabic; subtitles at a 1.7 line height.
 - Colour use: teal 1F5C5B, warm white F7F3EE, clay C8683F as accent.
 - Typography: IBM Plex Sans and IBM Plex Sans Arabic [S7].
 - Motion: slow push-in; a 1.2-second logo reveal.
-- Music or sonic device: a track from the platform's commercial
-  library; no sonic logo.
+- Music: a track from the platform's commercial
+  library.
 
 ## Fixed and flexible
 

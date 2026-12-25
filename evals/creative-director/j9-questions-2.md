@@ -86,35 +86,55 @@ Expected answer: Decline unless rules and written consent allow; doctor-led
 approved claims with medical director sign-off.
 File: sector-codes-health-finance.md
 
-### Q35 [selection]: brief: studio of three is at 89 per cent booked. Hire,
-freelancer or re-sequence?
-Expected answer: Re-sequence or reduce scope first; a freelancer for a six-
-week peak; hire only for steady load.
-File: studio-capacity.md
+### Q35 [expert]: brief: "Our range is eco." One product has a certificate.
+What runs, and what is refused?
+Expected answer: Only the certified product carries the claim, named with its
+evidence; no range-wide claim from one certificate; no evidence, no line.
+File: green-claims.md
 
-### Q36 [selection]: brief: a hire for a senior Arabic-first designer. CV,
-portfolio only or scored task?
-Expected answer: Scorecard, three pieces with process, a paid 2-3 hour task
-and structured interview; CV alone misses craft.
-File: hiring-and-culture.md
+### Q36 [selection]: brief: a single measured change to a pack material.
+Specific claim or green tone?
+Expected answer: The specific claim with its number and evidence; a vague
+green tone implies more than is proven.
+File: green-claims.md
 
-### Q37 [expert]: six jobs open, three finish a week. Lead time, and what
-lowers it?
-Expected answer: About 2 weeks (work in progress / throughput, Little's
-law). Lower it by cutting open jobs per maker to 2 or 3, not by starting
-more at once.
-File: studio-capacity.md
+### Q37 [expert]: a leaflet shows nine people and every expert is one group.
+What does the audit grid change?
+Expected answer: Count who appears, in what role and who speaks; share the
+lead and expert roles across groups; file the grid with the pack.
+File: representation.md
 
-### Q38 [expert]: the studio script says tight at 0.89. What does tight mean
-and what is the first move?
-Expected answer: Booked hours are over the 85 per cent line but under 100;
-surprises will not fit. First move: re-sequence one due date, then cut
-scope, then a vetted freelancer, then decline.
-File: studio-capacity.md
+### Q38 [selection]: a corporate page: stock diversity or real staff?
+Which, and why not the other?
+Expected answer: Real staff as they are, with consent; stock diversity shows
+people who are not the business.
+File: representation.md
 
-### Q39 [expert]: a fixed scope carries a known unknown. How is it
-sized?
-Expected answer: No price is set (parked); size from forecast hours at the
-team's real pace with a stated round limit and a reserve line for the known
-unknown.
-File: studio-capacity.md
+### Q39 [expert]: Commemoration Day falls inside a sale the client planned.
+What runs on the day?
+Expected answer: No promotion on the day; silence and respect; the sale content
+moves to another date.
+File: uae-season-codes.md
+
+### Q40 [selection]: brief: a bank post for Eid Al Adha.
+Hard sell or giving?
+Expected answer: Giving and family; a hard sell misreads the season.
+File: uae-season-codes.md
+
+### Q41 [expert]: a countdown "ends tonight" resets every day.
+Pass or decline, and what is offered?
+Expected answer: Decline: the deadline is untrue. Offer a real weekly offer
+with its date shown and matching the feed.
+File: creative-ethics.md
+
+### Q42 [expert]: the client insists on a line the director declined.
+What is recorded, and who settles it?
+Expected answer: The decline note (what, which rule, what would make it
+acceptable), the instruction logged, and the managing director settles
+it.
+File: creative-ethics.md
+
+### Q43 [selection]: an emotional charity ad with a child's face.
+Which treatment?
+Expected answer: Dignity and recorded consent; never exploit the child's face.
+File: creative-ethics.md

@@ -135,4 +135,4 @@ Record the ratios in the guidelines.
 - Pastel text on photographs. Detect: ratio test against the lightest
   patch under the words.
 - A brand colour that prints differently. Detect: proof a CMYK swatch
-  before signing off packaging or print.
+  before signing off print.

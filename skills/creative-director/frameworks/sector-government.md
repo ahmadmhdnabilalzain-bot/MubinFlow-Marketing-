@@ -80,7 +80,7 @@ Sign language for service videos [S38911][S38913]:
    audience, filmed by the client; a Deaf reviewer the client arranges
    approves the cut. The policy and the
    source give no minimum frame size or length: say "not stated".
-5. Packaging: allow a picture-in-picture area that stays clear of
+5. Framing: allow a picture-in-picture area that stays clear of
    captions and the logo; deliver a clean version and a signed version.
 
 Worked case: a ministry's 90-second "renew your licence" guide. The
@@ -100,12 +100,6 @@ audiences at once: the public, and a chain of senior reviewers.
 
 ## What great work looks like
 
-- The UAE Government Media Office "Warm Winter" livestream (2022):
-  a creator streamed from a glass room for 12 days while viewers
-  donated. The organisers reported more than 110,000 families helped
-  [S65]. Craft lesson: a state message carried by a
-  trusted creator and a live, countable act, not by a slogan. The
-  figures are organiser statements.
 - The National Policy for Empowering People of Determination shows
   how the state names its own programmes: the official platform uses
   the term in the policy's title [S66]. Use that wording in public
@@ -223,9 +217,6 @@ date read before acting.
 - Entity identity first, device second: fits any federal or local
   client. Near alternative, a campaign device that overrides the
   identity: why not, the guidelines forbid it.
-- Trusted creator and a countable live act: fits a behaviour or giving
-  campaign. Not a regulation notice; use plain, accessible copy and
-  the official wording.
 - Slogan-led plain notice: fits a deadline or a service change.
 - Humour: fits a gentle citizen-and-helper character on a low-risk
   topic; not on enforcement, health or loss.

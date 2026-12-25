@@ -86,8 +86,7 @@ Second pass: delivery dates from the production plan.
 ## 8. EV charging network (Wadi Charge)
 
 Before: "Power your journey."
-After: "Fifteen minutes. Long enough for a karak." Outdoor (advice
-only: we sell no outdoor) at the
+After: "Fifteen minutes. Long enough for a karak." Paid social near the
 forecourts, a cup of tea next to the charger.
 Picture: the cup and the charger in one frame.
 Second pass: charger counts and speeds from the network list.
