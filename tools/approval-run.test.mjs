@@ -65,11 +65,58 @@ test('5dg: no count limits how many times a seat may ask', async () => {
   assert.equal(r.records.filter((x) => x.kind === 'consult').length, 3);
 });
 
-test('4rd: a consult of a seat outside the matter is refused', async () => {
-  await assert.rejects(approve({ artifact: A, matrix, agents,
-    ask: script({ 'review:creative-director': [v('consult',
-      { consult: { seat: 'ppc-specialist', question: 'x' } })] }) }),
-  /may not consult/);
+test('any agent may ask any other: the matrix says who usually knows',
+  async () => {
+    const r = await approve({ artifact: A, matrix, agents, ask: script({
+      'review:creative-director': [v('consult',
+        { consult: { seat: 'ppc-specialist', question: 'x?' } }),
+      v('approve')],
+      'consult:ppc-specialist': [st('approve')] }) });
+    assert.equal(r.status, 'signed-off');
+    assert.equal(r.records.find((x) => x.kind === 'consult').seat,
+      'ppc-specialist');
+  });
+
+const askOf = (seat) => v('consult', { consult: { seat, question: 'x?' } });
+for (const [what, name] of [['itself', 'creative-director'],
+  ['a name that is no agent', 'art-guru'], ['a person', 'owner']]) {
+  test(`asking ${what} is given back as a question, never a throw`,
+    async () => {
+      const asks = [];
+      const next = script({ 'review:creative-director': [askOf(name),
+        v('approve')] });
+      const r = await approve({ artifact: A, matrix, agents,
+        ask: (i) => { asks.push(i); return next(i); } });
+      assert.equal(r.status, 'signed-off');
+      assert.deepEqual(r.records.map((x) => x.kind), ['approval']);
+      assert.match(taskOf(asks[1], 'd'), new RegExp(`"${name}" is not a `
+        + 'colleague of yours; whom do you mean'));
+      assert.doesNotMatch(taskOf(asks[1], 'd'), /gave no reason/);
+    });
+}
+
+test('a seat that names no colleague twice decides it itself', async () => {
+  const asks = [];
+  const next = script({ 'review:creative-director': [askOf('art-guru'),
+    askOf('art-guru'), v('approve')] });
+  const r = await approve({ artifact: A, matrix, agents,
+    ask: (i) => { asks.push(i); return next(i); } });
+  assert.equal(r.status, 'signed-off');
+  assert.match(taskOf(asks[2], 'd'), /decide on the piece yourself/);
+});
+
+test('the prompt names who usually knows first, then the others', async () => {
+  const asks = [];
+  const next = script({ 'review:creative-director': [v('approve')] });
+  await approve({ artifact: A, matrix, agents,
+    ask: (i) => { asks.push(i); return next(i); } });
+  const text = taskOf(asks[0], 'd');
+  const usual = Object.values(matrix.matters)
+    .find((m) => m.artifacts.includes(A)).consult;
+  assert.ok(text.includes(`usually knows this: ${usual.join(', ')}.`));
+  assert.match(text, /others may be asked too: .*ppc-specialist/);
+  const all = agents.filter((a) => a !== 'creative-director');
+  for (const a of all) assert.ok(text.includes(a), a);
 });
 
 test('4rd: a disagreement escalates to the next senior seat', async () => {

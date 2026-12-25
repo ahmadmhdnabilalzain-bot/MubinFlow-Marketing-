@@ -30,10 +30,6 @@ async function heard(run, seat, r) {
 }
 
 async function consult(run, seat, want) {
-  const m = run.matrix.matters[run.matter];
-  if (!m.consult.includes(want?.seat)) {
-    throw new Error(`approval: ${seat} may not consult ${want?.seat}`);
-  }
   assertAgent(want.seat, run.agents);
   const again = ruledOn(run, seat, want);
   if (again?.up) {
