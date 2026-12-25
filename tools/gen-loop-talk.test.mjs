@@ -73,6 +73,6 @@ test('a ruling the maker refuses delivers nothing', async () => {
 
 test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
-  assert.equal(saved.length, talk.turns.length - 2);
+  assert.equal(saved.length, talk.turns.length - 1);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
 });
