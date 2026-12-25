@@ -16,15 +16,20 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
-import { LATER, settle } from './talks.mjs';
+import { settle } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
-/** The reader's turn on a version: its own replies, as they came. With
- * none (only our checks spoke) it has not acted, and the talk waits. */
+/** The reader's turn on a version: its own replies, as they came.
+ * buyerReader has asked twice before it says unread: then a loud stop,
+ * never a talk that waits for nobody. */
 export function readerVerdict({ why, cold, heard }) {
   const said = heard.filter((a) => a && a.unread === undefined);
-  return said.length ? { settled: !why.length && !cold.length,
-    words: said.map((a) => JSON.stringify(a)).join('\n') } : LATER;
+  if (!said.length) {
+    throw new Error('social: the reader gave no readable answer, asked '
+      + 'twice: the piece is not judged and nothing is delivered');
+  }
+  return { settled: !why.length && !cold.length,
+    words: said.map((a) => JSON.stringify(a)).join('\n') };
 }
 
 export function judgingDoors(k) {
@@ -86,8 +91,9 @@ export function judgingDoors(k) {
     const tried = [];
     let noes = 0;
     // one version judged: our own checks, then, where they pass, what the
-    // stranger and the buyer (both the creative director) say of it
-    const judge = async () => {
+    // stranger and the buyer (both the creative director) say of it; in a
+    // talk the buyer reads every version the writer answers with
+    const judge = async (talking) => {
       const why = [...strayArabic(cur, langs), ...!DESIGNED.has(cur.kind)
         ? (cur.design ? ['only a post or a carousel carries `design`'] : [])
         : lay ? await layoutReasons(cur, langs,
@@ -103,10 +109,15 @@ export function judgingDoors(k) {
         b.positioning, set), ...tourFaults(cur));
       let cold = [], read = null;
       const heard = [];
-      if (!why.length) {
+      if (!why.length || talking) {
         read = await buyerLook(c, o, cur, b);
         heard.push(read);
-        cold = [...await coldLook(c, o, cur, heard), ...buyerFaults(read)];
+        // the stranger looks at a made cover: not at one our checks fault,
+        // unless there is no other reader
+        if (!why.length || !read) {
+          cold.push(...await coldLook(c, o, cur, heard));
+        }
+        cold.push(...buyerFaults(read));
         if (cold.length && buyerNo(read)) noes++;
       }
       tried.push({ w: cur, why, cold });
@@ -151,7 +162,7 @@ export function judgingDoors(k) {
           if (!(j.read?.unread !== undefined && j.cold.length === 1)) {
             await mend(j, tries++);
           }
-          j = await judge();
+          j = await judge(true);
         } });
     }
     if (!j.why.length && !j.cold.length) return cur;
@@ -169,7 +180,13 @@ export function judgingDoors(k) {
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
       read: async () => readerVerdict(view()),
-      again: async () => { await redo(); return words(); },
+      // what our checks found is a fact on the talk; the answer is the
+      // writer's mended words
+      again: async () => {
+        const found = view().why.join('; ');
+        await redo();
+        return found ? { event: found, words: words() } : words();
+      },
       ...bossTalk(talkSay(c, o)) });
   };
   // the designer and the readers of a post read one rule prefix (4vc)

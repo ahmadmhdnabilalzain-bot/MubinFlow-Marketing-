@@ -115,7 +115,7 @@ test('a buyer who does not see their business sends it to the ideas',
         revise: async (_b, p, why) => { calls.push(why);
           return { ...p, caption: { en: 'Typed once, done.' } }; } },
       stranger: async () => null,
-      buyer: async () => (reads++ ? null : { myBusiness: false }),
+      buyer: async () => ({ myBusiness: reads++ > 0 }),
       ideas: async (a) => (a.passed ? 'CHOSEN ANEW' : 'CHOSEN'),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
       standIns: true });
