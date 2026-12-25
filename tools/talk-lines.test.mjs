@@ -42,8 +42,9 @@ test('an empty or wished-for part is a missing part, and is named', () => {
 test('a value may run over lines; a second entry is checked too', () => {
   const two = `${full('change')}\nwhere:\nthe header,\nleft side\n`
     + 'wrong: better';
+  // its `where` runs over two lines and counts; `wrong` is only a wish
   assert.deepEqual(lineHoles('change', two).map((h) => /"(\w+):"/
-    .exec(h)[1]), ['wrong']);
+    .exec(h)[1]), ['wrong', 'becomes', 'how', 'stays']);
 });
 
 test('a condition without its own parts is refused', () => {
