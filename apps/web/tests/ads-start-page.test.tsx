@@ -55,6 +55,15 @@ describe("the ads form page", () => {
       expect(html).not.toContain("ads.reddit.com");
       expect(html).not.toContain("leave empty if you have none");
     });
+  it("says, beside each platform, that its ads reach the whole UAE",
+    async () => {
+      const html = await page(["meta", "google", "x"]);
+      for (const p of ["meta", "google", "x"]) {
+        expect(html).toContain(`data-testid="whole-uae-${p}"`);
+      }
+      expect(html).not.toContain('data-testid="whole-uae-tiktok"');
+      expect(html).toContain("can only reach the whole UAE");
+    });
   it("says Google's ad is a search ad that promises no sale", async () => {
     const html = await page(["google"]);
     expect(html).toContain("search ad that sends people to your page");

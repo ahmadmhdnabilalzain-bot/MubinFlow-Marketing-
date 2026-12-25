@@ -31,6 +31,8 @@ const en = {
     + "dirhams and Dubai time where asked. We send you a link to connect "
     + "it, and never ask for a password.",
   accountMake: "No account yet? Make one at",
+  wholeUae: "For now these ads can only reach the whole UAE, not only "
+    + "the emirates you tick.",
   goal: "What do you want most?",
   emirates: "Which emirates should the ads reach?",
   language: "Ad language",
@@ -126,6 +128,9 @@ export default async function AdsForm({ searchParams }:
           {ready.has(p) ? <p className="app-t-small m-0 hidden
             group-has-[[name=platform]:checked]/p:block">{w.accountMake}{" "}
             <bdi dir="ltr">{ADS_ACCOUNT_AT[p]}</bdi></p> : null}
+          {ready.has(p) ? <p className="app-t-small m-0 hidden
+            group-has-[[name=platform]:checked]/p:block"
+            data-testid={`whole-uae-${p}`}>{w.wholeUae}</p> : null}
           {p === "google" && ready.has(p)
             ? <p className="app-t-small m-0">{w.googleNote}</p> : null}
           {ready.has(p) ? <Needs platform={p} w={w} was={was} /> : null}
