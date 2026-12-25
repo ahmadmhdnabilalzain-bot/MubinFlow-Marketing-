@@ -81,3 +81,30 @@ quality-reviewer/again > operations-manager/ruling
   delivery: not delivered: 1 talk(s) not confirmed: 
 c31a0a09-6a33-4520-8a37-cae76f7a4eac (quality-reviewer with  ...
 ```
+
+## The change round on the command line (2026-12-25)
+
+`visual-flow.mjs adjust` now hands the change to the reviewer's seat;
+`marketingDoneAdjustment` refuses without that pass, whoever asks.
+
+Run: the real command, store and browser walk of the built site. The
+seats' answers were stood in, so no paid call was made and no model has
+judged a site through this road yet.
+
+```
+round 1  SEAT quality-reviewer (sees 6 pictures of the built site)
+         CHANGES ASKED round 1: Still small.
+         REFUSED the check gave no verdict: the round stays open
+         RECORDED round 1 done
+round 2  CHANGES ASKED round 2: Not there.   (more than three times)
+         RULED by operations-manager: Put it in the footer.
+         CONFIRMED by web-developer: I put it there.
+         CONFIRMED by quality-reviewer: I check the footer.
+         then a pass: the round is done
+```
+
+Also run: `lab/w-host-deploy/live-run.ts` (both rounds done by the new
+road, to its end), and `apps/web/scripts/delivery-live-run.ts` up to
+"adjustment done". The latter's later steps stop on a missing order
+file and a redirecting stand-in address; its final approval and live
+check are therefore not proven by this run.

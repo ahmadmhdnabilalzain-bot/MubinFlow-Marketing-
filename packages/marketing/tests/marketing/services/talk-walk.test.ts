@@ -10,7 +10,6 @@ const A = "marketing-strategist";
 const B = "creative-director";
 const C = "project-manager";
 
-type T = { artifact: string; agent: string; key?: string; todo: string };
 const run = (tool: string, input: object) =>
   ({ tool, input: { client: CLIENT, ...input } });
 
@@ -18,7 +17,7 @@ async function walk() {
   let first = "";
   const asked = new Set<string>();
   const once = (k: string) => !asked.has(k) && !!asked.add(k);
-  const r = await m2aRig({ script: (t: T) => {
+  const r = await m2aRig({ script: (t) => {
     const talk = /[Tt]alk "([^"]+)"/.exec(t.todo)?.[1];
     if (t.todo.startsWith("You asked")) {
       // end what you opened, then go on: a colleague still gets an answer
@@ -62,8 +61,9 @@ describe("open talk through the orchestrator", () => {
       // this script's receivers use no seeded document, so their
       // hand-overs stay open and hold: nothing else may be left
       const talks = all.filter((t) => t.channel === "consult");
-      expect(all.filter((t) => t.state !== "confirmed")
-        .every((t) => t.channel === "hand-over")).toBe(true);
+      const left = all.filter((t) => t.state !== "confirmed");
+      expect(left.length).toBeGreaterThan(0);
+      expect(left.filter((t) => t.channel !== "hand-over")).toEqual([]);
       const lines = talks.map((t) => `${t.asker} -> ${t.to} [${t.state}]`
         + `: ${(t.turns ?? []).map((x) => `${x.by} ${x.kind}`).join(", ")}`);
       if (process.env.TALK_PROOF) {
@@ -82,7 +82,7 @@ describe("open talk through the orchestrator", () => {
 
 describe("a run that ends without its answer", () => {
   it("shows the talk as stuck, by name, never lost", async () => {
-    const r = await m2aRig({ script: (t: T) => {
+    const r = await m2aRig({ script: (t) => {
       if (t.artifact === "consult") return { calls: [] } as never;
       return { calls: t.agent === "copywriter" ? [] : [run("consult",
         { to: "copywriter", question: "Warm?" })] } as never;

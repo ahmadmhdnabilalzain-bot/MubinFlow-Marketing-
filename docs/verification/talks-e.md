@@ -37,22 +37,57 @@ rule-read []
 second-read []
 ```
 
+## No cap on asking, one number of rounds (2026-12-25)
+
+`approvals.json` no longer holds `maxReturns` or `maxConsults`; the one
+number is `MARKETING_TALK_ROUNDS` (3), and `check-org` refuses either key.
+The real `approve` command, stand-in answers, no paid call.
+
+One seat asks the same colleague three times, then signs:
+
+```
+SIGNED-OFF website-design by creative-director
+model calls: review:creative-director, consult:graphic-designer,
+  review:creative-director, consult:graphic-designer,
+  review:creative-director, consult:graphic-designer, review:creative-director
+approval-consult:website-design:1 | confirmed | creative-director:ask
+  graphic-designer:answer creative-director:again graphic-designer:answer
+  creative-director:again graphic-designer:answer creative-director:confirm
+```
+
+Three returns, then the seat above signs and the matter is ruled:
+
+```
+FILED return copy-deliverable by creative-director (return)
+RETURNED copy-deliverable by creative-director
+run 1 model calls: review:creative-director
+FILED return copy-deliverable by creative-director (return)
+RETURNED copy-deliverable by creative-director
+run 2 model calls: review:creative-director
+FILED return copy-deliverable by creative-director (return)
+RETURNED copy-deliverable by creative-director
+run 3 model calls: review:creative-director
+FILED escalation copy-deliverable by creative-director (escalate)
+FILED approval copy-deliverable by managing-director (approve)
+SIGNED-OFF copy-deliverable by managing-director
+run 4 model calls: review:managing-director, review:creative-director,
+  rule:managing-director, have:creative-director, have:copywriter
+approval-return:copy-deliverable:1 | confirmed | creative-director:ask
+  copywriter:answer creative-director:again copywriter:answer
+  creative-director:again copywriter:answer creative-director:again
+  managing-director:ruling creative-director:confirm copywriter:confirm
+unconfirmed: 0
+```
+
 ## Tests
 
-Every `tools/` test file that touches these flows: 6962 tests, 6909
-pass, 40 fail. The same 40 fail on the untouched base commit (6e533d8a)
-when their files are run there; none is from this change.
-`tools/second-read.test.mjs` then gained the make-loop proof (7 of 7):
-a second read ends confirmed at the signer's next reading, and a second
-stop ends in a ruling both sides confirm.
+112 `tools/` test files that touch these flows: 747 tests, 706 pass,
+39 fail. The untouched base tip (c917221b) fails exactly the same 39.
+Contract, engine talk tests, the four SEO journeys, the web search-doors
+test and `review-seo-ads` pass, except one contract case
+(`marketing-consult`) that fails on the base too.
 
-## Not covered
-
-- `website-concept`: the creative director makes and approves it, so no
-  second agent takes part and no talk opens.
-- A named decision (concept-go, launch-live and the like) has no maker
-  agent, so a return of it opens no talk.
-- A rule read that mends nothing (`rounds: 0`, the last read of the
-  ranked cards) opens no talk: the card is dropped and its writer is not
-  told. That step belongs to the cards-review channel.
-- The picture-step second read has no test of its own.
+`visual-flow-make.test.mjs` does not load on the base (no `talkSystem`
+export), and its `signs()` helper cannot settle an earlier reason on a
+second return. With both put right in a scratch copy only, all 18 of its
+tests pass, the three-return ones included.

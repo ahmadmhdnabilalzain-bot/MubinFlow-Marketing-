@@ -378,7 +378,7 @@ function recordOf(order, runs, c, cost) {
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
     reviewFile: rel(c.reviews.at(-1).abs),
     reviewFiles: c.reviews.map((x) => rel(x.abs)),
-    ...(talksOfRun(c).length ? { talks: talksOfRun(c) } : {}) };
+    talks: talksOfRun(c) };
 }
 
 /** `make <order> website-concept`: the whole step. `council`: the

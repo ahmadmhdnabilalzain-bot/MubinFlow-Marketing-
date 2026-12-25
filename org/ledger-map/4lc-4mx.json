@@ -1491,9 +1491,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a",
-   "tools/website-flow.test.mjs: 4rd: after two returns the seat above",
-   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above"
+   "tools/approval-flow.test.mjs: 4rd: a step waits until its needs are",
+   "tools/website-flow.test.mjs: 4rd: after three returns the seat above",
+   "tools/visual-flow-make.test.mjs: 4rd: after three returns the seat above"
   ]
  },
  {

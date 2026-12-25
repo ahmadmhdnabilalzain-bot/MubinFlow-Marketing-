@@ -23,11 +23,15 @@ const taskOf = async (r: Rig, id: string) => {
 describe("who may be asked, and about what", () => {
   it("any agent, by any agent", async () => {
     const h = await open(await m2aRig());
-    for (const to of MARKETING_AGENTS.map((a) => a.id)
-      .filter((a) => a !== "copywriter")) {
+    const others = MARKETING_AGENTS.map((a) => a.id)
+      .filter((a) => a !== "copywriter");
+    const refused: string[] = [];
+    for (const to of others) {
       const a = await ask(h, to);
-      expect(a.ok, `${to}: ${a.message}`).toBe(true);
+      if (!a.ok) refused.push(`${to}: ${a.message}`);
     }
+    expect(others.length).toBeGreaterThan(20);
+    expect(refused).toEqual([]);
   });
   it("a matter the signed brief already asks the client", async () => {
     const r = await m2aRig();

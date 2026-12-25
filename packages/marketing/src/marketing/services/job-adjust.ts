@@ -5,7 +5,7 @@
 // names for the build checks it; only then is the round done and the
 // changed build back with the client.
 import {
-  MARKETING_ARTIFACTS, MARKETING_REVISION_ROUNDS,
+  MARKETING_REVISION_ROUNDS,
   MARKETING_ROUNDS_USED_MESSAGE, marketingStepRecordKey,
   type MarketingJobBy,
 } from "@payroll/contract";
@@ -16,7 +16,9 @@ import {
   marketingCloseStep, marketingReopenStep, marketingStartJobStep,
   type MarketingJobEnv, type MarketingStepKey,
 } from "./job";
-import { marketingDoneAdjustment } from "./job-launch";
+import {
+  marketingDoneAdjustment, MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
+} from "./job-launch";
 import { marketingBuildTalk, type MarketingBuildMove } from "./talks-s";
 
 /** The rounds of change an order includes: two, and no more (LEDGER
@@ -25,13 +27,6 @@ import { marketingBuildTalk, type MarketingBuildMove } from "./talks-s";
 export const MARKETING_ADJUSTMENT_ROUNDS: number =
   MARKETING_REVISION_ROUNDS;
 
-
-const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
-/** Who makes a build and who reviews it, from the roster. */
-export const MARKETING_BUILD_MAKER: string = BUILD?.producer
-  ?? "web-developer";
-export const MARKETING_BUILD_REVIEWER: string = BUILD?.reviewers[0]
-  ?? "quality-reviewer";
 
 type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
 
@@ -95,11 +90,33 @@ export async function marketingAdjustmentMade(env: MarketingJobEnv,
   if (change.trim() === "") {
     return marketingRefuse("no-change", "say what was changed");
   }
+  const started = await makeStarted(env, k, by);
+  if (!started.ok) return started;
   const made = await marketingCloseStep(env,
     key(k, "make", MARKETING_BUILD_MAKER), by, "approved");
   if (!made.ok) return made;
   const open = await reviewOpens(env, k);
   return open.ok ? told(env, k, "made", change) : open;
+}
+
+/** The maker's step of an open round, started where the ask made none;
+ * a round never asked, or already done, takes no change. */
+async function makeStarted(env: MarketingJobEnv, k: K,
+  by: MarketingJobBy): A {
+  const rounds = await env.store.list(k.client, "job-adjustment",
+    (x) => x.jobNumber === k.job && x.round === k.round);
+  if (!rounds.ok) return marketingRefuse(unread.code, unread.message);
+  const round = rounds.records[0]?.record;
+  if (!round) return marketingRefuse("no-round", "no such round");
+  if (round.done) {
+    return marketingRefuse("round-done", "that round is already done");
+  }
+  const mk = key(k, "make", MARKETING_BUILD_MAKER);
+  const had = await env.store.get(k.client, "step-record",
+    marketingStepRecordKey({ jobNumber: k.job, ...mk }));
+  if (had.ok) return marketingOk();
+  const r = await marketingStartJobStep(env, mk, by, "claude-sonnet-5-6", 1);
+  return r.ok ? marketingOk() : r;
 }
 
 /** The talk of this round's check (the closed loop). */

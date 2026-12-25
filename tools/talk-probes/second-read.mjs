@@ -1,4 +1,4 @@
-// Runs the real approval, held after two returns at the top seat, then
+// Runs the real approval, held after three returns at the top seat, then
 // the shared fresh read, for the second-read channel.
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
@@ -15,7 +15,7 @@ export default async function probe() {
   }, ask: seats({ 'managing-director': [back] }) }), /maker failed/);
   const good = [];
   await sop({ talks: good,
-    ask: seats({ 'managing-director': [back, back, ok] }) });
+    ask: seats({ 'managing-director': [back, back, back, ok] }) });
   const never = [];
   await sop({ talks: never, ask: seats({ 'managing-director': [back] }) });
   const of = (t) => t.find((x) => x.channel === 'second-read');

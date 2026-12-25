@@ -36,9 +36,11 @@ const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
 const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),
   run.now);
 
-/** The open talk of `channel` that `seat` opened, if it has one. */
+/** The open talk of `channel` that `seat` opened, if it has one; a matter
+ * handed up is the seat above's to answer and is not reused. */
 export const openOf = (run, channel, seat) => heldTalks(run.talks,
-  run.artifact).find((t) => t.channel === channel && t.asker === seat);
+  run.artifact).find((t) => t.channel === channel && t.asker === seat
+  && !t.id.includes(':up:'));
 
 /** Opens a talk `seat` waits on, or nothing when there is no other
  * agent to talk to. */
@@ -71,15 +73,20 @@ export async function judged(run, t, v) {
 const verdict = (r) => ({ settled: r.verdict === 'approve',
   words: said(r.reasons, r.verdict) });
 
-/** The opener reads the work once more. */
+/** The colleague's latest words, shown beside what else was filed. */
+const heardFrom = (t, records) => (t.channel === 'approval-consult'
+  ? [...records, { seat: t.to, kind: 'answer', reasons: [t.answer] }]
+  : records);
+
+/** The opener reads the work once more, with the answer before it. */
 async function readingOf(run, t) {
   if (t.id.startsWith('approval-consult:') && t.id.includes(':up:')) {
     return run.ask({ kind: 'confirm', seat: t.asker,
       artifact: run.artifact, question: t.question, decision: t.answer });
   }
   return verdict(await run.ask({ kind: 'review', seat: t.asker,
-    artifact: run.artifact, positions: run.records, consults: [],
-    canConsult: false }));
+    artifact: run.artifact, positions: heardFrom(t, run.records),
+    consults: [], closing: true }));
 }
 
 const answerTo = async (run, t, open) => (t.channel === 'approval-consult'
@@ -99,11 +106,12 @@ export async function handUp(run, seat, up, why) {
 }
 
 /** Ends every open talk of the artefact. A seat reads once for all its
- * points; what it is still not content with goes its rounds. */
+ * points on the document, and each colleague's answer on its own; what it
+ * is still not content with goes its rounds. */
 export async function finishTalks(run) {
   const seen = new Map();
   for (const t of heldTalks(run.talks, run.artifact)) {
-    const key = t.id.includes(':up:') ? t.id : t.asker;
+    const key = t.channel === 'approval-consult' ? t.id : t.asker;
     let first = true;
     await step(run, t, { again: (open) => answerTo(run, t, open),
       read: async () => {

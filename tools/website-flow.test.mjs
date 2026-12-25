@@ -153,13 +153,14 @@ test('a note never blocks; a closed point needs answer and reviewer', () => {
     closedHow: 'fixed' })])), []);
 });
 
-test('4rd: after two returns the seat above decides, never a person',
+test('4rd: after three returns the seat above decides, never a person',
   () => {
     assert.equal(decider('website-copy', 0), 'creative-director');
     assert.equal(decider('website-copy', 1), 'creative-director');
-    assert.equal(decider('website-copy', 2), 'managing-director');
+    assert.equal(decider('website-copy', 2), 'creative-director');
+    assert.equal(decider('website-copy', 3), 'managing-director');
     assert.equal(decider('website-copy', 9), 'managing-director');
-    assert.equal(decider('budget-allocation', 2), 'managing-director');
+    assert.equal(decider('budget-allocation', 3), 'managing-director');
   });
 
 test('a record without the order file version cannot be done', () => {
