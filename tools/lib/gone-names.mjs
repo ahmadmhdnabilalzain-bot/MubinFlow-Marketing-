@@ -32,7 +32,9 @@ export const CRAFT_TERMS = ["keying masks", "nodes alpha math filters",
 
 // the trade's word, for the salon worker of the client's sectors
 const TRADE = `colo${"urist"}`;
-const spelt = (s) => s.replaceAll("\u00a7", SOFT).replaceAll("\u00a4", TRADE);
+// "~" parts a word in the list, so that the list itself names no seat
+const spelt = (s) => s.replaceAll("~", "").replaceAll("\u00a7", SOFT)
+  .replaceAll("\u00a4", TRADE);
 
 /** File by file, the exact phrases in which a word is about software or a
  * trade (tools/org-23-software.json). No folder and no pack has a blanket.

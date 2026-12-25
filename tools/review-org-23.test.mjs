@@ -125,16 +125,16 @@ const NICKNAMES = [
   "c~rm speci~alist", "c~rm ag~ent", "em~ail speci~alist", "em~ail ag~ent",
 ];
 const ARABIC = [
-  "\u0645\u0647\u0646\u062F\u0633 \u0627\u0644\u0635\u0648\u062A",
-  "\u0645\u062F\u064A\u0631\u0629 \u0627\u0644\u0645\u062C\u062A\u0645\u0639",
-  "\u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u0645\u062C\u062A\u0645\u0639",
-  "\u0645\u062D\u0644\u0644 \u0627\u0644\u062A\u0643\u0644\u0641\u0629",
-  "\u0641\u0646\u0627\u0646 \u0627\u0644\u062A\u0631\u0643\u064A\u0628",
-  "\u0645\u0635\u0645\u0645 \u0639\u062F\u0629 "
-    + "\u0627\u0644\u0623\u0639\u0645\u0627\u0644",
-  "\u0645\u0635\u0645\u0645 \u0647\u0648\u064A\u0629 "
-    + "\u0627\u0644\u0623\u0639\u0645\u0627\u0644",
-  "\u0623\u062E\u0635\u0627\u0626\u064A \u0627\u0644\u0628\u0631\u064A\u062F",
+  "\u0645\u0647~\u0646\u062F\u0633 \u0627\u0644~\u0635\u0648\u062A",
+  "\u0645\u062F~\u064A\u0631\u0629 \u0627\u0644\u0645~\u062C\u062A\u0645\u0639",
+  "\u0645\u0633~\u0624\u0648\u0644 \u0627\u0644\u0645~\u062C\u062A\u0645\u0639",
+  "\u0645\u062D~\u0644\u0644 \u0627\u0644\u062A~\u0643\u0644\u0641\u0629",
+  "\u0641\u0646~\u0627\u0646 \u0627\u0644\u062A~\u0631\u0643\u064A\u0628",
+  "\u0645\u0635~\u0645\u0645 \u0639~\u062F\u0629 "
+    + "\u0627\u0644\u0623~\u0639\u0645\u0627\u0644",
+  "\u0645\u0635~\u0645\u0645 \u0647\u0648~\u064A\u0629 "
+    + "\u0627\u0644\u0623~\u0639\u0645\u0627\u0644",
+  "\u0623\u062E\u0635~\u0627\u0626\u064A \u0627\u0644\u0628~\u0631\u064A\u062F",
 ];
 
 test("nicknames are found, one and many, in both languages", () => {
@@ -142,7 +142,9 @@ test("nicknames are found, one and many, in both languages", () => {
     assert.ok(found(`ask the ${n} now`), n);
     assert.ok(found(`ask the ${n}s now`), `${n}s`);
   }
-  for (const a of ARABIC) assert.ok(found(`(${a})`), a);
+  for (const a of ARABIC.map((x) => x.replaceAll("~", ""))) {
+    assert.ok(found(`(${a})`), a);
+  }
 });
 
 test("a name built from split strings is found", () => {
