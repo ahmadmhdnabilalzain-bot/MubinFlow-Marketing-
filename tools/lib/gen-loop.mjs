@@ -58,7 +58,8 @@ async function ask(ctx, step, model, task, files = []) {
   // the job's actions reach the door whichever seam the site wired
   const a = await withActions({ actions: ctx.job.actions,
     kind: ctx.job.kind, model: ctx.job.model }, () => ctx.ports.model({
-    ...(step === "review" ? { channel: "loop-review" } : { work: step }),
+    ...(step === "draft" || step === "adjust"
+      ? { work: step } : { channel: "loop-review" }),
     step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
     segments: ctx.pool.segments, job: ctx.job }));
