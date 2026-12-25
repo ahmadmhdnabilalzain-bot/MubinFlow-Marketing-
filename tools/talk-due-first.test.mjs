@@ -89,3 +89,13 @@ test('a call that only opens a talk never marks its ruling as acted',
     await settle(talks, spec({ act: async () => 'Cut.' }));
     assert.ok(talks[0].acted);
   });
+
+test('a call that only opens a talk leaves a ruling still to be asked',
+  async () => {
+    const talks = [];
+    await assert.rejects(settle(talks, spec({ rule: lose })), /lost/);
+    assert.ok(talks[0].ruler);
+    await settle(talks, { id: 'k1', channel: 'x', read: async () => null,
+      opener: 'creative-director', answerer: 'copywriter' });
+    assert.equal(talks[0].turns.filter((x) => x.kind === 'ruling').length, 0);
+  });
