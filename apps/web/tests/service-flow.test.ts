@@ -127,7 +127,8 @@ describe("the signed intake starts the order machine (5di)", () => {
       const st = await chatAct(ports, p, { kind: "start",
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",
-        client: CLIENT, text: `all, I like example.com. ${STORY}`, service: s });
+        client: CLIENT, service: s,
+        text: `all, I like example.com. ${STORY}` });
       const cf = await chatAct(ports, p, { kind: "confirm",
         client: CLIENT, text: "Confirmed", service: s });
       expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
