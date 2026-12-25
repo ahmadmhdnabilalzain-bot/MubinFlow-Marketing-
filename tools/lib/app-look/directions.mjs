@@ -11,7 +11,8 @@ import { shaderLines } from './library.mjs';
 import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
 import { readOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
-import { directorReview, lookSeats, pointsOf, ROUNDS } from './review.mjs';
+import { confirmedBy, directorReview, lookSeats, pointsOf, ROUNDS }
+  from './review.mjs';
 import { askJson, askSeat, DIRECTOR, MAKER, unfence } from './seat.mjs';
 
 export const IDS = ['a', 'b', 'c'];
@@ -174,7 +175,9 @@ export async function judged(ctx, briefs, work) {
   // a ruled fault stays advisory: the owner judges by picking
   const left = returned.filter((id) => wasRuled(talks.get(id)));
   keepHeld(ctx.file, said.faults);
-  return { points: pointsOf(returned, left), talks: store.talks,
+  const words = Object.fromEntries(returned.map((id) => [id,
+    confirmedBy(talks.get(id))]));
+  return { points: pointsOf(returned, left, words), talks: store.talks,
     shown: published(briefs, returned, said.shows) };
 }
 
