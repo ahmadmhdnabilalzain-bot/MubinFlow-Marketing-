@@ -181,18 +181,18 @@ async function mended({ ask, write, brief, got, door }, asks) {
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
     + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
-    + `the rest: ${asks}`;
+    + `the rest: ${[asks, ...buyerFaults(got.reading)].join('; ')}`;
   const script = read(await write(task));
   const why = scriptChecks(script, f);
   if (why.length) {
     got.mendRefused = why;
-    return `The script stands: the mend broke ${why.join('; ')}`;
+    return { event: `the mend broke ${why.join('; ')}; the script stands` };
   }
   got.first ??= got.script;
   got.firstReading ??= got.reading;
   got.script = script;
   got.reading = await readScript({ ask, brief, script, door });
-  return `Mended script: ${JSON.stringify(script)}`;
+  return { event: `mended script: ${JSON.stringify(script)}` };
 }
 
 /** Why the script's talk still holds the frames and the page. */
@@ -207,17 +207,20 @@ export async function settleScript(a) {
   if (!got.reading) return got;
   got.talks ??= [];
   const say = seatSay(a.ask, door);
-  await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),
+  const talk = await settle(got.talks, {
+    id: nextTalkId(got.talks, 'film-script'),
     channel: 'film-seats', opener: DIRECTOR, answerer: WRITER,
-    about: 'Read the script as its buyer',
+    event: 'answerer', about: 'Read the script as its buyer',
     answer: JSON.stringify(got.script), save,
     read: async () => {
-      const faults = buyerFaults(got.reading);
-      return { settled: !faults.length, words: faults.join('; ')
-        || `Taken: ${got.reading.offered || 'the script stands'}` };
+      // the buyer's own words; what code finds goes in the writer's task
+      return { settled: !buyerFaults(got.reading).length,
+        words: got.reading.offered ?? '' };
     },
     again: (asks) => mended({ ...a, door }, asks),
     ...bossTalk(say) });
+  const [open] = talkProblems([talk]);
+  if (open) throw new Error(`the script is not settled: ${open}`);
   return got;
 }
 
