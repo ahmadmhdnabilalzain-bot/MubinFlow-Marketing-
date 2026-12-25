@@ -28,10 +28,9 @@ names has no page yet.
 - Nano Banana 3: prompts, edits, people:
   `pictures/`
 - what each kind of page owes its visitor, by page type:
-  `pages/` about article booking branches careers contact cookies faq home
-  index landing legal link not-found prices privacy product product-look
-  product-text returns sent
-  service shop team terms work
+  `pages/` about about-look about-text article booking branches careers
+  contact cookies faq home index landing legal link not-found prices privacy
+  product product-look product-text returns sent service shop team terms work
 - copywriting, English and Arabic:
   `words/`
 - tools, libraries, ready materials:
