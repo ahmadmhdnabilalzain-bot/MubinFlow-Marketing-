@@ -8,10 +8,12 @@ import {
   marketingTalkAgain, marketingTalkAsk, marketingTalkBookkeeping,
   marketingTalkConfirm,
   marketingTalkEvent,
-  marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
+  marketingTalkHanded, marketingTalkOpen, marketingTalkSilenced,
+  marketingTalkUnclear, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingToldCut } from "@payroll/marketing/marketing";
+import { marketingTalkHeldAlarm, marketingToldCut }
+  from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
@@ -29,7 +31,7 @@ export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[];
   /** The rulings the ads are already redone to: talk#number. */
   redone?: string[] };
-export type AdsTalkRun = { env: Pick<JobEnv, "records">; key: string;
+export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
   read: PanelRead; now: () => string };
 
@@ -73,6 +75,16 @@ async function rewrite(o: AdsTalkRun, old: AdsCreative, note: string) {
 
 const said = (c: AdsCreative) => cut([c.text.en, c.text.ar]
   .filter(Boolean).join(" / "));
+
+/** The account manager hears, once, of a talk that waits for a person:
+ * a silent seat, or a ruler that does not say whether the ad stands. */
+async function told(o: AdsTalkRun, t: MarketingTalk): Promise<void> {
+  if (!marketingTalkSilenced(t).length
+    && !(t.ruler && marketingTalkUnclear(t, t.ruler))) return;
+  if (!await marketingTalkHeldAlarm(o.env.host.ports.store, o.client,
+    `ads talk ${t.id}`, `order ${o.order}: the talk on one ad is held`,
+    o.now())) throw new Error(`no alarm could be raised on talk ${t.id}`);
+}
 
 /** Runs one talk from where it stands to its confirmation. */
 async function settle(o: AdsTalkRun, state: AdsTalks, i: number,
@@ -197,7 +209,10 @@ export async function talkedAds(o: AdsTalkRun,
         cut(points(first)), o.now()), handed: true }) - 1;
       await save();
     }
-    await settle(o, state, i, n, save);
+    await settle(o, state, i, n, save).catch(async (e: Error) => {
+      await told(o, state.talks[i]!);
+      throw e;
+    });
   }
   return state;
 }

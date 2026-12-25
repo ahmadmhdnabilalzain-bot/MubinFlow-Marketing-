@@ -277,6 +277,10 @@ describe("a silent seat on the ad's talk", () => {
           .toThrow();
       }
       expect(seen.asked).toBe(3);
+      // the account manager is told of the hold, once
+      const l = await stubborn.r.e.host.ports.store.list(C, "alarm");
+      expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner]))
+        .toEqual([["talk-held", "account-manager"]]);
     });
   }
 });
