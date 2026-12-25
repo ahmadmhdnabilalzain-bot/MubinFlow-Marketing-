@@ -112,6 +112,30 @@ describe("a seat that stays silent on its talk", () => {
     expect(asked).toBe(TURNS);
     await end();
   }, 90_000);
+
+  // the process dies with the task marked running and no new run placed:
+  // the spent run is taken for it, and still closes no owed talk
+  it("closes no talk on a spent run taken again", async () => {
+    asked = 0;
+    const { h, clock, walk, end } = await talking();
+    const s = h.ports.store;
+    await walk();
+    const l = await s.list(CLIENT, "task", (t) => t.artifact === "consult");
+    if (!l.ok) throw new Error(l.message);
+    const { record, version } = l.records[0]!;
+    expect([record.state, asked]).toEqual(["queued", 1]);
+    await s.replace(CLIENT, "task", { ...record, state: "running" },
+      version);
+    await walk();
+    expect((await consults(h))[0]![0]).not.toBe("done");
+    for (let i = 0; i < TURNS + 3; i++) {
+      clock.add(3_600_000);
+      await walk();
+    }
+    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(asked).toBe(TURNS);
+    await end();
+  }, 90_000);
 });
 
 // a task sent back keeps its id: once its run is on record the next ask

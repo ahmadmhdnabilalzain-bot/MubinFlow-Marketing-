@@ -167,15 +167,24 @@ async function talked(ctx, agent, source, doubt) {
   return { words: talk.turns.findLast((x) => x.by === agent).text };
 }
 
-const taskOf = (artifact, document, sources) =>
-  `You built ${artifact}; it goes out in your name. Read it beside the `
-  + 'documents it was built from. For each say in one sentence of your own '
-  + 'what you took from it, or `wrong` true and what is wrong in it. Then '
-  + 'say whether your own document says what they say. Answer one JSON '
-  + 'object: {"<name@version>":{"words":"one sentence","wrong":false},'
-  + '"own":{"wrong":false,"words":"what is wrong in yours, if true"}}.'
-  + `\n\n## your ${artifact}\n${shown(document.body)}\n\n${
-    sources.map((s) => `## ${s.at}\n${s.text}`).join('\n\n')}`;
+const BUILT = (artifact, document) => ({ head: `You built ${artifact}; `
+  + 'it goes out in your name. Read it beside the documents it was built '
+  + 'from. For each say in one sentence of your own what you took from it',
+own: ' Then say whether your own document says what they say.',
+mine: `## your ${artifact}\n${shown(document.body)}\n\n` });
+const BEFORE = (artifact) => ({ head: `You are about to build ${artifact} `
+  + 'from these drafts. For each say in one sentence of your own that you '
+  + 'have it and what you take from it', own: '', mine: '' });
+
+/** `document` null: the work is not built yet. */
+const taskOf = (artifact, document, sources) => {
+  const t = document ? BUILT(artifact, document) : BEFORE(artifact);
+  return `${t.head}, or \`wrong\` true and what is wrong in it.${t.own} `
+    + 'Answer one JSON object: {"<name@version>":{"words":"one sentence",'
+    + '"wrong":false},"own":{"wrong":false,"words":"what is wrong in yours, '
+    + `if true"}}.\n\n${t.mine}${
+      sources.map((s) => `## ${s.at}\n${s.text}`).join('\n\n')}`;
+};
 
 /** `{ rows }`, one for each source in the producer's words, or
  * `{ hold }`: why the work waits, written on the order. */

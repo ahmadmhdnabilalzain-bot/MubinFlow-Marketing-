@@ -38,6 +38,49 @@ function makerOf(order, doc, row) {
   return made?.role ?? row.producer;
 }
 
+const versionOf = (r) => r.version ?? r.round;
+
+/** The latest made, not yet signed, document of each artifact. */
+function draftDocs(order) {
+  const docs = new Map();
+  for (const r of order.records ?? []) {
+    if (r.kind !== 'make' || !r.files?.length) continue;
+    docs.set(r.artifact, { artifact: r.artifact, version: versionOf(r),
+      files: r.files });
+  }
+  return docs;
+}
+
+/** What `needs` of a row stand as for a user: the signed document, else
+ * the draft where the row works from a draft. */
+function docFor(order, row, need) {
+  const signed = signedDocs(order).find((d) => d.artifact === need);
+  const draft = (row.needs ?? []).some((n) => n.artifact === need
+    && n.status === 'draft');
+  return signed ?? (draft ? draftDocs(order).get(need) : undefined);
+}
+
+/** The drafts `agent` is about to build `artifact` from and has not yet
+ * confirmed, as sources to say something on. */
+export function draftSources(order, dir, artifact, agent) {
+  const org = read('org/org.json');
+  const row = loadLifecycle(ROOT, org).data.artifacts[artifact];
+  const rows = read('org/artifacts.json').artifacts;
+  const done = new Set((order.talks ?? [])
+    .filter((t) => t.state === 'confirmed').map((t) => t.id));
+  const signed = new Set(signedDocs(order).map((d) => d.artifact));
+  return (row?.needs ?? []).filter((n) => n.status === 'draft'
+    && !signed.has(n.artifact)).flatMap((n) => {
+    const d = draftDocs(order).get(n.artifact);
+    if (!d) return [];
+    const maker = makerOf(order, d, rows.find((a) => a.id === d.artifact)
+      ?? {});
+    const h = { ...d, at: `${d.artifact}@${d.version}`, maker };
+    return maker === agent || done.has(idOf(h, agent)) ? []
+      : [{ ...h, text: textOf(dir, d) }];
+  });
+}
+
 /** Every (document, user) of an order: whoever made something whose
  * lifecycle row needs the document used it, and confirms it. */
 export function handOvers(order) {
@@ -45,14 +88,13 @@ export function handOvers(order) {
   const agents = new Set(org.agents.map((a) => a.id));
   const life = loadLifecycle(ROOT, org).data.artifacts;
   const rows = read('org/artifacts.json').artifacts;
-  const docs = new Map(signedDocs(order).map((d) => [d.artifact, d]));
   const out = new Map();
   for (const r of order.records ?? []) {
     if (r.kind !== 'make' || !life[r.artifact] || !agents.has(r.role)) {
       continue;
     }
     for (const need of heldNeeds(life[r.artifact], order)) {
-      const d = docs.get(need);
+      const d = docFor(order, life[r.artifact], need);
       if (!d) continue;
       const row = rows.find((a) => a.id === need);
       const h = { ...d, maker: makerOf(order, d, row ?? {}), reader: r.role };

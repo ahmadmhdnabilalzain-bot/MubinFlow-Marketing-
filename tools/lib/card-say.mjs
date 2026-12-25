@@ -19,10 +19,6 @@ export function briefSource(order) {
     text: made.files.map((f) => shown(json(f))).join('\n') };
 }
 
-export const cardsSource = (file) => ({ at: 'concept-cards@1',
-  artifact: 'concept-cards', version: 1, maker: 'creative-director',
-  text: shown(json(path.join(docsDir(file), 'concept-cards.json'))) });
-
 /** Why the record may not be signed, or undefined. */
 export async function cardSay({ file, deps, jobNumber }, artifact, agent,
   body, source) {
