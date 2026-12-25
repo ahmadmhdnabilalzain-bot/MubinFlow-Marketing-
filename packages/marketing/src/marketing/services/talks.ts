@@ -54,8 +54,7 @@ export async function marketingTalkGate(ops: MarketingStore,
 }
 
 /** The answer or the ruling is still awaited. */
-const out = (t: MarketingTalk) => t.turns !== undefined
-  && t.state !== "confirmed"
+const out = (t: MarketingTalk) => t.state !== "confirmed"
   && (t.ruler === undefined ? t.state === "open" : !marketingTalkRuled(t));
 
 /** An opener ending its task while its talk is out: the task is held
@@ -68,7 +67,7 @@ async function park(store: MarketingStore, task: MarketingTask):
   const t = l.records[0]?.record;
   if (t === undefined) return null;
   await store.transaction(task.client, async (tx) => {
-    await hold(tx, t, t.turns!.at(-1)!.at);
+    await hold(tx, t, t.turns.at(-1)!.at);
     return marketingOk({});
   });
   return `waiting for consult ${t.id}: the task goes on when the `
@@ -96,8 +95,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
     : await ops.get(client, "job", job);
   const order = job === undefined ? of
     : got?.ok ? got.record.order : null;
-  const l = await ops.list(client, "consult", (c) => c.turns !== undefined
-    && c.state !== "confirmed" && !c.noHold && holds(c, job, order));
+  const l = await ops.list(client, "consult", (c) => c.state !== "confirmed" && !c.noHold && holds(c, job, order));
   if (!l.ok) return UNREAD;
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
@@ -111,7 +109,7 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
   at: { now: string; period: string },
   todo: string, built: MarketingTask["builtFrom"]):
   Promise<string | null> {
-  const version = t.turns!.length;
+  const version = t.turns.length;
   const id = marketingTaskId(t.client, { kind: "start",
     artifact: "consult" as never, version, key: t.id, by: who });
   const task: MarketingTask = { id, client: t.client, agent: who,

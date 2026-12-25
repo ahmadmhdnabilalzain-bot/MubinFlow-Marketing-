@@ -10,7 +10,6 @@ import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 
-const turnsOf = (t: MarketingTalk) => t.turns ?? [];
 const byTime = (a: { at: string }, b: { at: string }) =>
   a.at < b.at ? -1 : a.at > b.at ? 1 : 0;
 
@@ -24,7 +23,7 @@ function whole(parts: readonly MarketingTalk[]) {
     ...(first.options ? { options: first.options } : {}),
     documents: (first.refs ?? (first.ref ? [first.ref] : []))
       .map((r) => `${r.artifact}@${r.version}`),
-    turns: parts.flatMap((p) => turnsOf(p).map((x, step) =>
+    turns: parts.flatMap((p) => p.turns.map((x, step) =>
       ({ ...x, with: p.to, step })))
       // the question of a talk of several is said once
       .filter((x) => x.kind !== "ask" || x.with === first.to)
@@ -77,7 +76,7 @@ export async function marketingTalkShowMany(env: MarketingToolEnv,
     (t) => t.matter === matter);
   if (!l.ok) return;
   const talks = l.records.map((r) => r.record);
-  const turns = talks.reduce((n, t) => n + turnsOf(t).length, 0);
+  const turns = talks.reduce((n, t) => n + t.turns.length, 0);
   const marks = Math.floor(turns / MARKETING_TALK_MANY_TURNS);
   if (marks === 0) return;
   const tasks = new Set(talks.flatMap((t) => [t.askerTask, t.consultTask]));

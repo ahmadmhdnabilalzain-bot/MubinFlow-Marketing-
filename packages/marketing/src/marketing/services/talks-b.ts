@@ -70,7 +70,7 @@ function fresh(c: Ctx, p: Point, channel: "review-point" | "return" |
 async function step(c: Ctx, p: Point,
   rule: (t: MarketingTalk) => MarketingTalkMove): Promise<Fail> {
   const got = await read(c, talkId(c, p));
-  if (!got || got.record.turns === undefined) return null;
+  if (!got) return null;
   const m = rule(got.record);
   return m.ok ? save(c, m.talk, got.version) : null;
 }
@@ -99,7 +99,7 @@ async function judged(c: Ctx, move: Judging): Promise<Fail> {
     if (!p) continue;
     const words = "words" in x ? x.words : undefined;
     const got = await read(c, talkId(c, p));
-    if (!got || got.record.turns === undefined
+    if (!got
       || !rule(x.how, words ?? p.id)(got.record).ok) continue;
     if (words === undefined) { silent.push(p.id); continue; }
     const bad = await step(c, p, rule(x.how, words));
@@ -141,8 +141,7 @@ async function overridden(c: Ctx, p: Point, items: readonly Item[]):
     return w.ok ? { id: t.id } : failed(w.message);
   }
   const r = got.record;
-  if (r.state === "confirmed" || r.ruler !== undefined
-    || r.turns === undefined) return null;
+  if (r.state === "confirmed" || r.ruler !== undefined) return null;
   const m = marketingTalkAnswer({ ...r, channel: "override", to: by,
     state: "open" }, by, text, c.at.now);
   if (!m.ok) return failed(m.why);
@@ -195,7 +194,7 @@ async function taskFor(c: Ctx, talks: readonly MarketingTalk[]):
   Promise<string | null> {
   const [first] = talks;
   const who = first!.asker as MarketingTask["agent"];
-  const version = first!.turns!.length;
+  const version = first!.turns.length;
   const id = marketingTaskId(first!.client, { kind: "start",
     artifact: "consult" as never, version, key: first!.id, by: who });
   const w = await c.tx.create(first!.client, "task", { id,

@@ -118,7 +118,7 @@ export const MarketingConsult = z.strictObject({
   jobRef: boundedText(1, 120, "id").optional(),
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
-  turns: z.array(Turn),
+  turns: z.array(Turn).min(1),
   /** The job of the task that opened it; a talk with neither this nor
    * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),

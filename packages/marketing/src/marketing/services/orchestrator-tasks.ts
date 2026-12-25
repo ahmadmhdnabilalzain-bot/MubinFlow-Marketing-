@@ -117,11 +117,10 @@ export async function marketingEnsureTask(store: MarketingStore,
       // A run that ended in a consult is no failed try: each answer of a
       // talk gives the task its next run.
       const given = back.ok ? back.records.reduce((n, { record: c }) => n
-        + (c.turns ? c.turns.filter((x) => x.kind === "answer"
+        + c.turns.filter((x) => x.kind === "answer"
           || x.kind === "ruling" || x.kind === "cancel").length
-          // a hand-over's first answer is the version itself
-          - (c.channel === "hand-over" ? 1 : 0)
-          : c.state === "answered" ? 1 : 0), 0) : 0;
+        // a hand-over's first answer is the version itself
+        - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }

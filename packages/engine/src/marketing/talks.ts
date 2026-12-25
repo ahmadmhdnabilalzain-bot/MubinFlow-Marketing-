@@ -19,10 +19,9 @@ type Agent = MarketingTalk["asker"];
 
 const no = (why: string): MarketingTalkMove => ({ ok: false, why });
 const yes = (talk: MarketingTalk): MarketingTalkMove => ({ ok: true, talk });
-const turnsOf = (t: MarketingTalk) => t.turns;
 const add = (t: MarketingTalk, by: Agent, kind: MarketingTalkTurn["kind"],
   text: string, at: string): MarketingTalk => ({ ...t,
-  turns: [...turnsOf(t), { by, kind, text, at }] });
+  turns: [...t.turns, { by, kind, text, at }] });
 
 /** The lowest manager above both; the managing director where one of
  * the two is at the top. Never a person: every seat is an agent. */
@@ -72,8 +71,8 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
 
 /** The turns that count now: from the last cancellation, if any. */
 function since(t: MarketingTalk): MarketingTalkTurn[] {
-  const at = turnsOf(t).map((x) => x.kind).lastIndexOf("cancel");
-  return turnsOf(t).slice(Math.max(at, 0));
+  const at = t.turns.map((x) => x.kind).lastIndexOf("cancel");
+  return t.turns.slice(Math.max(at, 0));
 }
 
 export const marketingTalkRuled = (t: MarketingTalk) =>
@@ -146,13 +145,13 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
   }
   if (by !== t.asker) return no(`only ${t.asker} may ask again`);
   // a decision is not argued; a cancelled task may reopen the matter
-  if (t.channel === "override" && turnsOf(t).at(-1)?.kind !== "cancel") {
+  if (t.channel === "override" && t.turns.at(-1)?.kind !== "cancel") {
     return no("the signer decided: confirm having the decision");
   }
   const next: MarketingTalk = { ...add(t, t.asker, "again", text, at),
     state: "open" };
   // counted since the last ruling: cancelling never starts them over
-  const all = turnsOf(next);
+  const all = next.turns;
   const ruled = all.map((x) => x.kind).lastIndexOf("ruling");
   const rounds = all.slice(ruled + 1)
     .filter((x) => x.kind === "again").length;

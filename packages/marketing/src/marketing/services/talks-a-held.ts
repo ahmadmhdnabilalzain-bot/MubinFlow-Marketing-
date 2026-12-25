@@ -7,7 +7,7 @@ import type { MarketingStore, MarketingStoreOps } from "../ports";
 const NOTE = "waiting for hand-over ";
 
 export const marketingQuestioned = (t: MarketingTalk) =>
-  t.state !== "confirmed" && (t.turns ?? []).some((x) => x.kind === "again");
+  t.state !== "confirmed" && t.turns.some((x) => x.kind === "again");
 
 /** Blocks the task until the talks named are confirmed. */
 export async function marketingHandOverHold(ops: MarketingStoreOps,

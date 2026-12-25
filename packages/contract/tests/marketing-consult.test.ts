@@ -47,8 +47,11 @@ describe("the catalogue and the records", () => {
     const open = { id: "k1", client: "c1", asker: "copywriter",
       to: "marketing-strategist", askerTask: "t1", consultTask: "t2", n: 1,
       question: "Which tone?", state: "open", channel: "consult",
-      turns: [], askedAt: "2026-12-11T08:00:00.000Z" };
+      turns: [{ by: "copywriter", kind: "ask", text: "Which tone?",
+        at: "2026-12-11T08:00:00.000Z" }],
+      askedAt: "2026-12-11T08:00:00.000Z" };
     expect(ok(MarketingConsult, open)).toBe(true);
+    expect(ok(MarketingConsult, { ...open, turns: [] })).toBe(false);
     expect(ok(MarketingConsult, { ...open, state: "answered" })).toBe(false);
     expect(ok(MarketingConsult, { ...open, state: "answered",
       answer: "Warm.", answeredAt: "2026-12-11T08:01:00.000Z" })).toBe(true);
