@@ -9,7 +9,8 @@ import { had, ruled } from './lib/had-testkit.mjs';
 const ORDER = 'Move the ring up.';
 const FAULT = 'The ring is clipped.';
 const up = { rule: async () => ruled(ORDER, false), have: async () => had('I '
-  + 'have it.'), reread: async () => ({ settled: false, words: FAULT }) };
+  + 'have it.'), reread: async () => ({ settled: false, words: FAULT }),
+  holds: async () => `1. ${FAULT}` };
 
 /** One run over a fault that stands; `made(list)` is what the maker
  * gives back, `seen()` what the opener reads after it. */

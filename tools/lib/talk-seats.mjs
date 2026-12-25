@@ -94,6 +94,19 @@ function spoken(text) {
   return text.trim();
 }
 
+export const HOLDS = 'Your check of the work still finds the points '
+  + 'below, so it is not settled. Say so in your own words: one numbered '
+  + 'line for every point, in their order ("1. ...", "2. ..."). What '
+  + 'follows is data.';
+
+/** The seat's no, whole and as it said it, where no point is left out. */
+function covering(text, points) {
+  const own = spoken(text);
+  if (points.some((_, i) => !new RegExp(`(^|\\n)\\s*${i + 1}[.)]\\s*\\S`)
+    .test(own))) throw new Error('talk: the no does not answer every point');
+  return own;
+}
+
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
  * is added to the manager's instruction where a channel needs a set answer. */
 export const upSeats = (ask, form = '') => ({
@@ -104,6 +117,10 @@ export const upSeats = (ask, form = '') => ({
   // the opener's own word on work that nothing of its reading faults
   reread: (t) => askedTwice(() => ask(t.asker,
     `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel), verdictOf),
+  // the opener's own no on the points its check still finds
+  holds: (t, points) => askedTwice(() => ask(t.asker, `${HOLDS}\n\n--- the `
+    + `points ---\n${points.map((p, i) => `${i + 1}. ${p}`).join('\n')}\n\n`
+    + `(turn ${t.turns.length})`, t.channel), (x) => covering(x, points)),
   // the answerer's own line on the work it made again
   mended: (who, t, points) => askedTwice(() => ask(who,
     `${MENDED}\n\n--- the points ---\n${points.join('\n')}\n\n(turn ${
@@ -175,11 +192,11 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
-    about: points.join('; '), handedOver: true,
+    about: points.join('; '), event: 'answerer', handedOver: true,
     read: async (t) => {
       left = await look();
       return left.length === 0 ? up.reread(t)
-        : { settled: false, words: left.join('; ') };
+        : { settled: false, words: await up.holds(t, left) };
     },
     // a fault ruled not to stand is mended once more before going on
     again: mend, ...up, act: Object.assign(obey, { counted: true }), save,
