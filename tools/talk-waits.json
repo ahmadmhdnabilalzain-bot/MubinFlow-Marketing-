@@ -4,5 +4,8 @@
     "reason": "Both paid makes are spent: ruling-made-thing.test.mjs." },
   { "id": "page-review", "file": "tools/lib/sector-bar-step.mjs",
     "line": "await repair(ctx, mine.map((r) => r.why).join('; '));",
-    "reason": "The clock's bar-compare step repairs with the ruling." }
+    "reason": "The clock's bar-compare step repairs with the ruling." },
+  { "id": "build-compare", "file": "tools/lib/build-match-step.mjs",
+    "line": "tried(readOrder(file), 'repair').length >= REPAIRS",
+    "reason": "Both repairs spent: ruling-build-again.test.mjs." }
 ]
