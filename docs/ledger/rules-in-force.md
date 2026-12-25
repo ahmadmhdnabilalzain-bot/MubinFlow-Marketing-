@@ -2842,10 +2842,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   place, whole and unmixed; then every line of the blacklist is broken on
   purpose at every road a website can take, and each attempt is stopped. A line
   that stops nothing is not a ban: it is mended before he is told.
-- 5cz: every kind of website page has its own guide, general for any customer in
-  the UAE: its text, its pictures, its theme and its layout. A product page
-  answers the five questions above in that order, one job an image, the same
-  example person or deal across its pictures, outcomes before administration.
+- 5cz: a product page answers the five questions above in that order, one job an
+  image, the same example person or deal across its pictures, outcomes before
+  administration.
 - 5da: no picture for his own website is generated before he has read its exact
   prompt and said yes; with each prompt goes the record of who chose the
   picture, who wrote the prompt, on which model and from which guide pages. The

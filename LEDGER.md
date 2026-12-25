@@ -5546,16 +5546,10 @@ The owner's words are in
   is this, and who is it for?"; "How does this help me achieve my primary goal
   or make money?"; "How does this eliminate my most annoying daily task?";
   "Will I have full visibility and control as things scale?"; "Can I trust
-  this with my money, data, or reputation?". And: "general guidelines to
-  match for every page in any website ... make sure its about UAE and those
-  guidelines are general for any customer"; each "should include what text is
-  recommended and what pictures and what theme and layout for every page
-  separately".
-  Rule: every kind of website page has its own guide, general for any
-  customer in the UAE: its text, its pictures, its theme and its layout. A
-  product page answers the five questions above in that order, one job an
-  image, the same example person or deal across its pictures, outcomes before
-  administration.
+  this with my money, data, or reputation?".
+  Rule: a product page answers the five questions above in that order, one
+  job an image, the same example person or deal across its pictures, outcomes
+  before administration.
 - **5da** (2026-12-25) Owner, on pictures for his website: "Before you
   generate i wanna see the prompts"; "And a confirmation of how they were
   generated"; "Not only screenshots from app. And btw you already have many in

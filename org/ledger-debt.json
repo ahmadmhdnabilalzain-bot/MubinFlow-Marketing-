@@ -1554,10 +1554,9 @@
  {
   "id": "5cz",
   "grade": "partial",
-  "unit": "w-page-guides",
+  "unit": "w-page-plan",
   "plan": [
-   "One guide a page kind in the clean pool, tried blind; the five",
-   "questions tried on the Insurance Brokers page."
+   "The five questions tried on the Insurance Brokers page."
   ],
   "files": [
    "org/ledger-scope.json"
