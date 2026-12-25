@@ -36,3 +36,23 @@ approval-consult []
 rule-read []
 second-read []
 ```
+
+## Tests
+
+Every `tools/` test file that touches these flows: 6962 tests, 6909
+pass, 40 fail. The same 40 fail on the untouched base commit (6e533d8a)
+when their files are run there; none is from this change.
+`tools/second-read.test.mjs` then gained the make-loop proof (7 of 7):
+a second read ends confirmed at the signer's next reading, and a second
+stop ends in a ruling both sides confirm.
+
+## Not covered
+
+- `website-concept`: the creative director makes and approves it, so no
+  second agent takes part and no talk opens.
+- A named decision (concept-go, launch-live and the like) has no maker
+  agent, so a return of it opens no talk.
+- A rule read that mends nothing (`rounds: 0`, the last read of the
+  ranked cards) opens no talk: the card is dropped and its writer is not
+  told. That step belongs to the cards-review channel.
+- The picture-step second read has no test of its own.
