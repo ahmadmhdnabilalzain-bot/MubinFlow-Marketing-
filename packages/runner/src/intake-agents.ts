@@ -135,13 +135,13 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
-  + "no, the gaps that block when no (at most 3), and what is only "
+  + "no, every gap that blocks when no, and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
   type: "object", required: ["enough", "gaps", "words"], properties: {
     enough: { type: "boolean" }, words: { type: "string", description:
       "One sentence in your own words on this verdict; where earlier "
       + "points of yours are listed as open, say how they stand." },
-    gaps: { type: "array", maxItems: 3,
+    gaps: { type: "array",
       items: str }, later: { type: "array", items: str } } } };
 
 type Run<T> = { value?: T; error?: string };
@@ -277,7 +277,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "
       + "and begin." : "Take your next turn."].join("\n\n");
-    const r = await one(cfg, stats, "client-onboarding",
+    const r = await one(cfg, stats,
+      i.takenOver ? "account-manager" : "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
         needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}`,

@@ -34,6 +34,8 @@ export type MarketingIntakeAgentInput = {
   /** Answers already known (sign-up, the site study): ask the client
    * only to confirm or correct them, in one short line. */
   prefilled: { field: string; value: string; source: string }[];
+  /** The account manager's seat is taking this reply over. */
+  takenOver?: boolean;
   /** Everything that still stops the hand-over, in words. */
   open: string[];
   /** The sectors we hold, for the agent to resolve the client's words
