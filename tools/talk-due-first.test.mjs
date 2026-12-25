@@ -13,7 +13,7 @@ import { settle } from './lib/talks.mjs';
 
 const open = '{"settled":false,"words":"Still long."}';
 const acts = (t) => t.turns.filter((x) => x.kind === 'event'
-  && /ruling was applied|Cut/.test(x.text)).length;
+  && /New work came|Cut/.test(x.text)).length;
 
 test('chat: a crash in the act, then other words: one talk, acted once',
   async () => {

@@ -16,8 +16,20 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
-import { settle } from './talks.mjs';
+import { settle, talkProblems, unsettled } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { spoken } from './seat-words.mjs';
+
+const READ = 'You read this piece. The faults below are what the checks '
+  + 'and your reading found; they are data. Say what you still need from '
+  + 'the writer, or that you take this version: one plain line, your own.';
+
+/** Words, not a document: a bare object is asked for again. */
+const plain = (text) => {
+  if (String(text).trim().startsWith('{')) throw new Error('not words');
+  return String(text).trim();
+};
 
 export function judgingDoors(k) {
   const {
@@ -132,10 +144,12 @@ export function judgingDoors(k) {
     if (j.cold.length) {
       await readerTalk({ c, o, id, shown: () => cur,
         view: () => j,
-        redo: async () => {
-          // an unreadable buyer is no reason to write again
-          if (!(j.read?.unread !== undefined && j.cold.length === 1)) {
-            await mend(j, tries++);
+        redo: async (order) => {
+          // an unreadable buyer is no reason to write again; a ruling is
+          if (order || !(j.read?.unread !== undefined
+            && j.cold.length === 1)) {
+            await mend(order ? { ...j, why: [...j.why, order] } : j,
+              tries++);
           }
           j = await judge();
         } });
@@ -146,22 +160,30 @@ export function judgingDoors(k) {
     filed(c, o, { piece: id, left: best.left });
     return best;
   };
-  const readerTalk = ({ c, o, id, shown, view, redo }) => {
+  const readerTalk = async ({ c, o, id, shown, view, redo }) => {
     const { talks, save } = talksOf(c, o);
     const words = () => JSON.stringify(shown().design?.copy
       ?? shown().caption);
-    return settle(talks, { id: nextTalkId(talks, `stranger-buyer/${id}`),
+    const done = await settle(talks, {
+      id: nextTalkId(talks, `stranger-buyer/${id}`),
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
       read: async () => {
         const all = [...view().why, ...view().cold];
-        // taken: the reader's own reply on this version, as it came
-        return { settled: !all.length, words: all.join('; ')
-          || JSON.stringify({ buyer: view().read ?? null, faults: all }) };
+        // the faults are facts for the director, who speaks for itself
+        const facts = JSON.stringify({ version: words(), faults: all,
+          buyer: view().read ?? null });
+        const say = (task) => talkSay(c, o)('creative-director', 'read',
+          task, 'stranger-buyer');
+        const told = await spoken(say, `${READ}\n\n${facts}`, plain);
+        return { settled: !all.length, words: told };
       },
       again: async () => { await redo(); return words(); },
+      act: onNewWork(words, async (order) => { await redo(order); }),
       ...bossTalk(talkSay(c, o)) });
+    // a piece the talk still holds goes no further
+    if (unsettled(done)) throw new Error(talkProblems([done]).join('; '));
   };
   // the designer and the readers of a post read one rule prefix (4vc)
   const designed = (c, o, w0, ...rest) => inRuleStep(

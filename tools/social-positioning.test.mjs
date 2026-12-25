@@ -130,7 +130,7 @@ test('what the buyer found wrong reaches the writer before a picture',
         : { silly: ['a bride in tears'] }),
       pictures: async () => { order.push('picture');
         return { bytes: Buffer.from('x'), standIn: true }; },
-      standIns: true });
+      standIns: true, talkSeat: async () => 'Taken.' });
     const r = await seams.makeSet('c', 'o-1', 1, '2026-12-28T08:00:00Z');
     assert.equal(r.ok, true, r.message);
     assert.match(why.join(), /bride in tears/);

@@ -51,8 +51,11 @@ async function run({ takes, lost }) {
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: counted(writer), revise: counted(writer) },
-    talkSay: () => counted(async (_role, step) => (step === 'have'
-      ? had('I have the ruling.') : ruled('The second version goes.'))) });
+    talkSay: () => counted(async (_role, step) => {
+      if (step === 'read') return 'I read the second version and take it.';
+      return step === 'have' ? had('I have the ruling.')
+        : ruled('The second version goes.');
+    }) });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
   return { done, talks: () => talksOf().talks };
 }

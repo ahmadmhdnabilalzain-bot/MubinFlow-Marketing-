@@ -118,7 +118,7 @@ test('a buyer who does not see their business sends it to the ideas',
       buyer: async () => (reads++ ? null : { myBusiness: false }),
       ideas: async (a) => (a.passed ? 'CHOSEN ANEW' : 'CHOSEN'),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-      standIns: true });
+      standIns: true, talkSeat: async () => 'Taken.' });
     const r = await seams.makeSet('c', 'o-1', 1, '2026-12-28T08:00:00Z');
     assert.equal(r.ok, true, r.message);
     assert.equal(calls.length, 1);
@@ -167,7 +167,7 @@ test('a repair is told to keep the chosen idea', async () => {
     buyer: async () => (reads++ ? null : { memorable: false }),
     ideas: async () => 'CHOSEN IDEA',
     pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-    standIns: true });
+    standIns: true, talkSeat: async () => 'Taken.' });
   await seams.makeSet('c', 'o-3', 1, '2026-12-28T08:00:00Z');
   assert.match(why.join(), /Keep this idea[\s\S]*CHOSEN IDEA/);
 });
@@ -188,7 +188,7 @@ test('a change keeps its words, and taken up again asks no model',
         revise: async (_b, p) => { calls++; return p; } },
       ideas: async () => { calls++; return 'CHOSEN'; },
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-      standIns: true });
+      standIns: true, talkSeat: async () => 'Taken.' });
     const made = await seams.makeSet('c', 'o-4', 1, '2026-12-28T08:00:00Z');
     const [p] = made.pieces;
     calls = 0;
@@ -227,7 +227,7 @@ test('the words kept after the last repair are read by the buyer too',
       stranger: async () => null,
       buyer: async () => (reads++, { memorable: false }),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-      standIns: true });
+      standIns: true, talkSeat: async () => 'Taken.' });
     await seams.makeSet('c', 'o-5', 1, '2026-12-28T08:00:00Z');
     assert.ok(reads >= 3);
   });
@@ -262,7 +262,7 @@ test('the idea chooser is not told an unseen draft is over', async () => {
       repair: async (_b, p) => p, revise: async (_b, p) => p },
     ideas: async (a) => (passed.push(a.passed), ''), stranger: async () => null,
     pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-    standIns: true });
+    standIns: true, talkSeat: async () => 'Taken.' });
   const made = await seams.makeSet('c', 'o-8', 1, '2026-12-28T08:00:00Z');
   const p = { ...made.pieces[0], request: 'Shorter' };
   await seams.draft('c', 'o-8', p);
