@@ -106,3 +106,14 @@ now deep green, not beige.
 Afterwards `camera.md`, `export.md`, `faults.md`, `from-photo.md`, `when.md`
 and `MAP.md` had long lines wrapped and two table rows shortened. No script
 or figure changed. `clean-pool-shape.mjs check` run again: ok.
+
+## Still 6, the lead's four faults, 25 December
+
+Run: `place.py` with `place_light.py`, as the pages print them, 960 x 1200,
+128 samples. A first mend failed a blind reader on two points (syrup read as
+a dark disc; the window as an icon). After the second, a fresh reader given
+the still and two crops passed all four: bowl smooth; liquid with depth,
+meniscus and gloss (only just: "more like dark tea or oil"); window read in
+the shoulder (only just, at thumbnail size); grain not stretched.
+Still open in that reader's earlier list: stone, label, cap and clay are
+plainer than a photograph's. Stills 2 and 3 are deleted.

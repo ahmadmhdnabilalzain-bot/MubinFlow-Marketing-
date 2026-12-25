@@ -25,6 +25,7 @@ A row names a folder and its pages: `blacklist/` colour is
 | (more) | `blender/` from-photo turned look studio place |
 | (more) | `blender/` camera clear-ground export render |
 | (more) | `blender/` photo-test tracing faults not-yet |
+| (more) | `blender/` place-scene place-light |
 | Nano Banana 3: prompts, edits, people | `pictures/` |
 | copywriting, English and Arabic | `words/` |
 | tools, libraries, ready materials | `kit/` |

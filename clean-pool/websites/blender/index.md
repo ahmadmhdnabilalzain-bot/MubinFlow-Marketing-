@@ -13,6 +13,8 @@ worse than none.
 | light, lens, material | `blender/look.md` |
 | the render script | `blender/studio.md` |
 | the product in its own place | `blender/place.md` |
+| that place: things | `blender/place-scene.md` |
+| that place: light, camera | `blender/place-light.md` |
 | moves and loops tied to scroll | `blender/camera.md` |
 | a film over the page colour | `blender/clear-ground.md` |
 | GLB and shadow for three | `blender/export.md` |
