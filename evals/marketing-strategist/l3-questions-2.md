@@ -133,3 +133,117 @@ Expected: Hub and spoke: one hub plan, spokes adapt within a menu. Full
   local freedom breaks the brand; no local room starves weak sites.
 
 File: library/l3/multi-location.md Choosing
+
+### Q41 (expert)
+A franchise agreement gives each franchisee its own media budget. Do you
+keep 70 to 80 per cent central?
+
+Expected: No: depart from the starting split and follow the agreement.
+
+File: library/l3/multi-location.md The method
+
+### Q42
+How is the catchment of a site drawn in a spread-out emirate and in a dense
+tower area?
+
+Expected: 10 to 15 minutes by car, or five to seven minutes on foot, listing
+  what sits inside; never one radius for all.
+
+File: library/l3/multi-location.md The method
+
+### Q43 (selection)
+A corporate chain has one manager and sites with a uniform offer. Franchisee
+menu or central campaign with local tags?
+
+Expected: Central campaign with local tags; a franchisee menu does not fit
+  corporate-owned sites with one manager.
+
+File: library/l3/multi-location.md Choosing
+
+### Q44 (expert)
+A local manager adds "Best Offer" and the area to one outlet's profile name.
+What is wrong and what do you set?
+
+Expected: The name must be the real-world name with no taglines or codes;
+  set one naming rule centrally and check every profile.
+
+File: library/l3/multi-location.md Business Profile rules
+
+### Q45 (selection)
+A poster campaign is proposed for drivers who know the rule but are pushed
+by delivery schedules. What instead?
+
+Expected: Not posters: change the schedule (environmental restructuring),
+  add a safety incentive and a norm message only once the data
+  shows it true.
+
+File: library/l3/awareness-bahr-logistics.md Choice
+
+### Q46
+In a behaviour campaign, what is wrong with the target "raise awareness of
+road safety"?
+
+Expected: It has no action: name who does what, where and when in a verb a
+  person can do.
+
+File: library/l3/behaviour-change-campaigns.md The method
+
+### Q47 (expert)
+A client wants persuasion to fix a gap in capability. Why is that the wrong
+function?
+
+Expected: Persuasion targets motivation; match the intervention function to
+  the missing COM-B component.
+
+File: library/l3/behaviour-change-campaigns.md Traps from the source
+
+### Q48 (selection)
+The barrier to a public behaviour is the rule itself. Run the campaign
+playbook or something else?
+
+Expected: That is a policy change and the client's call, not a campaign.
+
+File: library/l3/public-awareness-campaign.md Choosing
+
+### Q49
+When may creative start on a public awareness plan?
+
+Expected: Only when the target behaviour is one verb and the barrier is
+  named.
+
+File: library/l3/public-awareness-campaign.md Decision rule
+
+### Q50 (expert)
+A clinic's best message is not allowed by its regulator. What do you build
+the strategy from?
+
+Expected: From the allowed claims only: education, proof by process and
+  service quality.
+
+File: library/l3/regulated-sector-routine.md The routine
+
+### Q51 (selection)
+A firm runs one campaign a year and asks to bring everything in-house.
+Agree?
+
+Expected: No: all in-house fits daily work and data; a hire for occasional
+  work sits idle.
+
+File: library/l3/operating-model.md Choosing
+
+### Q52
+Which four counts score a job as make or buy, and which pair leans in-house?
+
+Expected: Frequency, skill rarity, speed needed and data sensitivity; high
+  frequency with high sensitivity leans in-house.
+
+File: library/l3/operating-model.md The method
+
+### Q53 (selection)
+A chain has 60 near-identical sites in one emirate. Page per site, chain
+plan with site tags or cluster plans?
+
+Expected: One chain plan with site tags: a page per site fits 3 to 40 sites;
+  clusters fit a shared catchment.
+
+File: library/l3/store-plan.md Choosing

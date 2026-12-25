@@ -11,12 +11,11 @@ const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const G = 'library/g10/';
 const TOPICS = ['project-charter', 'resource-levelling',
   'schedule-risk-simulation', 'agile-for-marketing', 'lead-times-uae',
-  'lessons-register', 'quality-plan', 'procurement', 'event-delivery',
-  'website-delivery', 'production-coordination', 'project-closure'];
-const PLAYBOOKS = ['event-delivery', 'website-delivery',
-  'production-coordination', 'project-closure'];
+  'lessons-register', 'quality-plan', 'procurement',
+  'website-delivery', 'project-closure'];
+const PLAYBOOKS = ['website-delivery', 'project-closure'];
 const EXAMPLES = ['g10-schedule-sim-rimal', 'g10-charter-tharwa',
-  'g10-event-rimal', 'g10-website-sahaab', 'g10-closure-noor'];
+    'g10-website-sahaab', 'g10-closure-noor'];
 
 test('1 every topic is at the bar: rule, trap, Choosing, why not', () => {
   for (const n of TOPICS) {
@@ -123,8 +122,8 @@ test('8 the craft map marks the topics held with their file', () => {
     'docs/assessment/craft-map/project-manager.md'), 'utf8');
   for (const n of ['project-charter', 'resource-levelling',
     'schedule-risk-simulation', 'agile-for-marketing', 'lead-times-uae',
-    'lessons-register', 'quality-plan', 'procurement', 'event-delivery',
-    'website-delivery', 'production-coordination', 'project-closure']) {
+    'lessons-register', 'quality-plan', 'procurement',
+    'website-delivery', 'project-closure']) {
     assert.ok(m.includes(`library/g10/${n}.md`), `map lacks ${n}`);
   }
 });

@@ -150,3 +150,13 @@ Expected: Descriptive says what the snippet is about; interpretive says
   what it means; copy angles come from interpretive codes.
 
 File: frameworks/voice-of-customer.md Method in depth
+
+### Q20 (selection)
+A UAE service has Arabic and English readers who raise different doubts.
+One translated landing page or two separate pages?
+
+Expected: Two separate pages: doubts differ by language, so one translated
+  page does not fit; choose by the cost of a wrong decision to the reader,
+  the traffic stage and the language.
+
+File: playbooks/landing-page-copy.md Choosing

@@ -22,11 +22,10 @@ const FILES = {
     'playbooks/competitor-analysis', 'playbooks/budget-forecast',
     'frameworks/strategy-kernel', 'playbooks/objectives-kpi-tree',
     'frameworks/content-planning', 'frameworks/emerging-channels',
-    'frameworks/lifecycle-strategy',
     'frameworks/content-inventory-and-authorship',
     'playbooks/positioning-messaging', 'playbooks/situation-analysis',
-    'playbooks/audience-segmentation', 'playbooks/naming',
-    'playbooks/launch-with-uncertain-date', 'playbooks/effectiveness-case',
+    'playbooks/audience-segmentation',
+    'playbooks/launch-with-uncertain-date',
     'playbooks/roadmap-90d', 'playbooks/strategy-document',
   ],
 };

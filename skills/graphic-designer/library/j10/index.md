@@ -27,5 +27,5 @@ reading distance.
 
 ## Worked examples (fictional)
 
-- [marsa-pack-proof-and-lettering](marsa-pack-proof-and-lettering.md):
-  label lettering, wide-gamut green and a signed proof.
+- [marsa-card-proof-and-lettering](marsa-card-proof-and-lettering.md):
+  card lettering, wide-gamut green and a signed proof.

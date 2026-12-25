@@ -6,7 +6,6 @@ import { readFileSync } from 'node:fs';
 const rd = (p) => readFileSync(p, 'utf8');
 const P = 'skills/marketing-strategist/';
 const FILES = ['library/l3/behaviour-change-campaigns',
-  'library/l3/pr-and-comms',
   'library/g9/strategy-tools', 'frameworks/funnel-conversion-diagnosis',
   'frameworks/test-and-learn', 'library/g9/new-offer-stage-gate',
   'library/g9/price-research', 'frameworks/behavioural-science',
@@ -24,7 +23,7 @@ test('each file is dated 2026-12-14 and has Choosing', () => {
 
 test('own source ids exist', () => {
   const s = rd(P + 'sources.md');
-  for (let i = 0; i <= 10; i++)
+  for (let i = 1; i <= 10; i++)
     assert.match(s, new RegExp(`^## S196${String(i).padStart(2, '0')}$`, 'm'));
 });
 

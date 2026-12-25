@@ -1,0 +1,4 @@
+font packages/logo-library/fonts/Poppins-Bold.ttf
+word limit, 300 dpi
+cap height 6 mm: stem 17 px = 1.44 mm, stem/cap 0.240, word width 19.2 mm
+cap height 60 mm: stem 172 px = 14.56 mm, stem/cap 0.243, word width 191.9 mm

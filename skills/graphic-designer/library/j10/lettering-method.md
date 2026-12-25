@@ -1,7 +1,8 @@
 # Custom lettering method
 
 Verified: 2026-12-14 (Wikipedia on Arabic calligraphy read; letter
-shapes drawn from the pack's lettering notes, not run here).
+shapes drawn from the pack's lettering notes; the run below measures
+a font outline only).
 
 Use when: a logo, title or packaging needs hand-built letters in Arabic
 or Latin, not a font. Not for: choosing a font (see [type](
@@ -75,6 +76,19 @@ Map: when to letter from "When"; the steps from "Method"; Arabic from
 - Clean up points; one stroke width where intended; a light and bold
   version if the logo scales; a one-colour and a reverse version.
 - Lock the lettering as artwork and name the master file.
+
+## Ran here
+
+- Command: `node docs/verification/gd-stem-weight.mjs`. Input: the word
+  `limit` outlined from the repository's Poppins Bold, drawn at 300
+  dpi; the stem of `l` measured in pixels at half the cap height.
+- Cap height 6 mm (card): stem 17 px = 1.44 mm, stem/cap 0.240, word
+  19.2 mm wide. Cap height 60 mm: stem 172 px = 14.56 mm, stem/cap
+  0.243, word 191.9 mm wide. Output: `docs/verification/`
+  `gd-stem-weight.txt`.
+- Reading: one outline keeps its proportion at both sizes; at card size
+  one pixel is 0.08 mm, so read the small figure to about that. [judgment]
+- Not run: a printed proof, the reversed test and an Arabic word.
 
 ## Choosing
 
