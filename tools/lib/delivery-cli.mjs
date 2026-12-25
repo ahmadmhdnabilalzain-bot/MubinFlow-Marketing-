@@ -15,7 +15,7 @@ import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { barCompareProblems } from './sector-bar-compare.mjs';
 import { docOf } from './make-host.mjs';
 import { pageRateProblems } from './page-rate.mjs';
-import { orderTalkProblems } from './open-talk.mjs';
+import { orderTalkProblems } from './talk-gate.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 
@@ -98,13 +98,6 @@ function builtFolder(order, file, copy) {
   return built && path.resolve(path.dirname(file), built.dir);
 }
 
-/** An order with a talk not confirmed is not passed or launched. */
-function talksOpen(order, opts) {
-  const root = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;
-  return root && order.orderId
-    ? orderTalkProblems(root, order.orderId) : [];
-}
-
 /** The command of a delivery step; true when it was one. */
 export async function deliveryCommand(cmd, file, arg, opts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -149,7 +142,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
         : `RECORDED adjustment round ${r.round}`);
     } else if (cmd === 'approve') {
       // a concept binds the build (4qh)
-      const unmatched = [...talksOpen(order, opts),
+      const unmatched = [...orderTalkProblems(order, opts['jobs-root']),
         ...buildMatchProblems(order, Number(opts.version),
           path.resolve(file), { copy: deliveredCopy(w.job) })];
       if (unmatched.length > 0) {
@@ -171,7 +164,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await liveCheck(w, opts);
     } else if (cmd === 'launch') {
       // go-live: the folder is still the approved one (4qh)
-      const p = [...talksOpen(order, opts),
+      const p = [...orderTalkProblems(order, opts['jobs-root']),
         ...releaseProblems(order, path.resolve(file),
           { copy: deliveredCopy(w.job) }),
       ...await w.m.marketingLaunchProblems(w.store, w.client, w.job,
