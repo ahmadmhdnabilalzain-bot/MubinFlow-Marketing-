@@ -100,6 +100,33 @@ function call(n, env, seen) {
   return gives(fn).some((x) => code(x, inner, next));
 }
 
+/** The same of a reader's turn, which is the `words` of what it gives. */
+function readWords(n, env, seen) {
+  if (!n) return false;
+  const go = (x, e = env) => readWords(x, e, seen);
+  switch (n.type) {
+    case 'ObjectExpression': return n.properties.some((p) => p.key
+      && keyOf(p) === 'words' && code(p.value, env, new Set(seen)));
+    case 'ConditionalExpression':
+      return go(n.consequent) || go(n.alternate);
+    case 'LogicalExpression': return go(n.left) || go(n.right);
+    case 'AwaitExpression': return go(n.argument);
+    case 'Identifier': {
+      const to = env.get(n.name);
+      if (!to || seen.has(to) || isFn(to)) return false;
+      seen.add(to);
+      return go(to);
+    }
+    case 'CallExpression': {
+      const fn = env.get(n.callee.name);
+      if (!isFn(fn) || seen.has(fn)) return false;
+      const next = new Set(seen).add(fn);
+      return gives(fn).some((x) => readWords(x, env, next));
+    }
+    default: return false;
+  }
+}
+
 const TALKING = /\b(settle|settleSoFar|seatTalk|judgeTalk|mendTalk)$/;
 /** True where the file runs talks or takes from a module that does. */
 function talking(tree) {
@@ -123,7 +150,10 @@ export function turnsByCode(tree, names) {
       const given = p.value ?? p;
       const fn = given.type === 'Identifier' ? env.get(given.name) : given;
       if (!FUNCTIONS.includes(k) || !isFn(fn)) continue;
-      if (gives(fn).some((x) => code(x, env, new Set([fn])))) {
+      // a reader's turn is an object's words: a bare string is a flag
+      const turn = (x) => (k === 'read' ? readWords(x, env, new Set([fn]))
+        : code(x, env, new Set([fn])));
+      if (gives(fn).some(turn)) {
         out.push([p.loc.start.line, `${k} gives words the code wrote`]);
       }
     }

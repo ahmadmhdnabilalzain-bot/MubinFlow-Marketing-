@@ -218,6 +218,10 @@ test('code words filed as a turn are seen in part of a talk', () => {
   assert.equal(seen(`step(o, s, { read: async () => ({ settled: false,
     words: all.join('; ') || JSON.stringify({ buyer }) }) });`), 1);
   assert.equal(seen('step(o, s, { have: (who) => `${who} has it` });'), 1);
+  // a reader answers with an object: a bare string it passes on is a flag
+  assert.equal(seen(`const seen = (t) => (t ? null : 'ask');
+    step(o, s, { read: async (t) => { const v = seen(t);
+      return v === 'ask' ? ask(t) : v; } });`), 0);
   assert.equal(seen('step(o, s, { again: async (w) => '
     + '`Version 2: ${(await ask(w)).done}` });'), 0);
   assert.equal(seen(`step(o, s, { again: async (w) => (await mend(w)).words,
