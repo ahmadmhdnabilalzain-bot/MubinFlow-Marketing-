@@ -1,10 +1,15 @@
 // A stand-in for the model must refuse what the real call would refuse,
 // and a model other than the seat's, so that neither hides in a walk.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { loopConfig, loopModels } from './lib/gen-loop-config.mjs';
 import { refusedAsks, standIn } from './lib/stand-in-ask.mjs';
 import { withUsage } from './lib/usage.mjs';
+import { readerModel } from './lib/card-preview-command.mjs';
+import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 
 const answer = standIn(async () => 'answered');
 const as = (role, q) => withUsage({ role }, () => answer(q));
@@ -44,3 +49,23 @@ test('the loop\'s own steps run on the loop\'s models, whatever the seat',
       /gives it/);
     refusedAsks().length = 0;
   });
+
+test('a card writer\'s draft is a draft step of the loop', async () => {
+  const { draft } = loopModels(loopConfig());
+  assert.equal(await as('marketing-strategist',
+    { model: draft, cardWrite: true }), 'answered');
+  await assert.rejects(as('marketing-strategist', { model: draft }),
+    /gives it/);
+  refusedAsks().length = 0;
+});
+
+const order = () => {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kit-')),
+    'order.json');
+  fs.writeFileSync(f, JSON.stringify(cardOrder()));
+  return f;
+};
+
+test('the card kit reads pictures on the model live uses', () => {
+  assert.equal(standInDeps(order()).deps.readerModel, readerModel());
+});

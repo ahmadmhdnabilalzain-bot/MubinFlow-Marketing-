@@ -8,6 +8,7 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
 import {
   MarketingIntakeChatState, marketingChatRef, marketingChatSplit,
@@ -170,8 +171,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (!st.ready || problems.length > 0) {
         // the client is told by name what is still missing
         const owed = problems.filter((p) => p.startsWith("still needed"));
-        return marketingRefuse("not-ready",
-          [MARKETING_NOT_YET, ...owed].join(" "));
+        return marketingRefuse("not-ready", [MARKETING_NOT_YET,
+          ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,

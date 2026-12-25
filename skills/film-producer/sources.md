@@ -116,16 +116,6 @@ the files of the units that cite them.
 - supports: 24 fps with a 180-degree shutter exposes each frame for
   1/48 second
 
-## S12
-- title: Cinema United (home page)
-- publisher: Cinema United
-- url: https://www.cinemaunited.org/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: the exhibitors' trade body that issued the 2014 guideline
-  cited at S1 exists and is current; it holds no figure used here
-
 ## S13
 - title: Orphan works diligent search guidance for applicants
 - publisher: UK Intellectual Property Office, GOV.UK

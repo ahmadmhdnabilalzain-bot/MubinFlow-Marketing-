@@ -74,7 +74,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "organic-social",
-    name: "Organic social",
+    name: "Social media content creation",
     available: true,
     artifacts: [
       "content-calendar",
@@ -86,7 +86,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "paid",
-    name: "Paid media",
+    name: "Paid ads management",
     available: true,
     artifacts: [
       "assessment-paid",
@@ -113,7 +113,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "search-optimisation",
-    name: "SEO, GEO, AEO, AIO and SXO",
+    name: "SEO, GEO and related services",
     available: true,
     description: [
       ["SEO: Ranking in Google search results."],
@@ -141,7 +141,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "website",
-    name: "Website",
+    name: "Website Design & Build",
     available: true,
     artifacts: [
       "assessment-website",
@@ -165,7 +165,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "logo-identity",
-    name: "Logo and identity",
+    name: "Logo & Brand Identity",
     available: true,
     artifacts: ["logo-brief", "logo-routes", "business-kit"],
   },

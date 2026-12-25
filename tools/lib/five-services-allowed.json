@@ -75,9 +75,425 @@
   "rubric":
    "the rubric key of the recommendation document",
   "logouse":
-   "where the client will use the logo, asked"
+   "where the client will use the logo, asked",
+  "theirs":
+   "a client's or a studied business's own services, not what we sell",
+  "subset":
+   "some of the five, or of a test's own, not a count of what we sell",
+  "otherkind":
+   "a service of another kind: an API, a code module, a platform",
+  "nosixth":
+   "says that a sixth service is refused or needs the owner",
+  "exam":
+   "an exam case on the card page, to be rewritten with its exam",
+  "approved":
+   "an approved Arabic line, hidden until its set is judged again"
  },
  "files": {
+  "org/client-arabic/records/client_services.tools.json": [
+   ["approved","\"en\": \"Company Profile & Business Kit\""]
+  ],
+  "org/client-arabic/records/client_services.json": [
+   ["approved","\"en\": \"Company Profile & Business Kit\""]
+  ],
+  "org/client-arabic/records/client_service-chats.tools.json": [
+   ["approved","\"id\": \"client.service-chats.name.ugc\","],
+   ["approved","\"ar\": \"محتوى صنّاع المحتوى (UGC)\","],
+   ["approved","\"en\": \"UGC\""],
+   ["approved","\"id\": \"client.service-chats.name.videography\","],
+   ["approved","\"en\": \"Videography\""]
+  ],
+  "org/client-arabic/records/client_service-chats.json": [
+   ["approved","\"id\": \"client.service-chats.name.ugc\","],
+   ["approved","\"ar\": \"محتوى صنّاع المحتوى (UGC)\","],
+   ["approved","\"en\": \"UGC\""],
+   ["approved","\"id\": \"client.service-chats.name.videography\","],
+   ["approved","\"en\": \"Videography\""]
+  ],
+  "org/client-arabic/records/client_print-labels.tools.json": [
+   ["approved","\"en\": \"Company profile\""]
+  ],
+  "org/client-arabic/records/client_print-labels.json": [
+   ["approved","\"en\": \"Company profile\""]
+  ],
+  "org/client-arabic/records/client_brand-guide.tools.json": [
+   ["approved","\"en\": \"Cover banner\""],
+   ["approved","\"en\": \"bilingual: Bilingual signage and covers\""]
+  ],
+  "org/client-arabic/records/client_brand-guide.json": [
+   ["approved","\"en\": \"Cover banner\""],
+   ["approved","\"en\": \"bilingual: Bilingual signage and covers\""]
+  ],
+  "org/motion-notes/871a4a9aa9df54119ce82a9e70784b*": [
+   ["third",
+    "\"on the HiHello website, showcasing digi",
+    "tal business card\","],
+   ["third",
+    "\"and digital card mockup; ends settled o",
+    "n four-column sitemap\","]
+  ],
+  "packages/contract/tests/marketing-floor-all.test.ts": [
+   ["guard","it(\"4wy: the digital card page is judged by no one\", () => {"]
+  ],
+  "tools/visual-evidence.test.mjs": [
+   ["guard",
+    "const looks = (a, id = 'digital-card-page') => a.matrices.brandM.r",
+    "ows"],
+   ["guard",
+    "has(run(a, NOW), 'brand row digital-card-page: a looks row needs a",
+    "n '"],
+   ["guard","has(run(a, NOW), 'digital-card-page is about looks');"]
+  ],
+  "tools/brand-rivals.test.mjs": [
+   ["third","// 4wy: no digital card page, tag record or contact file"],
+   ["third",
+    "assert.equal(c.digitalCardPages ?? c.nfcRecords ?? c.vcards, undef",
+    "ined);"]
+  ],
+  "org/settled/RULINGS.md": [
+   ["owner",
+    "- **Does a logo order include a digital card page?** No. The logo ",
+    "service"],
+   ["owner","makes no digital cards or wallet passes."]
+  ],
+  "org/ledger-debt.json": [
+   ["record",
+    "\"editor, mock-up scenes, wallet pass, card scan, card analytics,\","]
+  ],
+  "org/client-arabic/records/client_logo-guide.tools.json": [
+   ["approved","\"ar\": \"‏card/ و vcard/: بطاقتك الرقمية\","],
+   ["approved","\"en\": \"card/ and vcard/: your digital card\""]
+  ],
+  "org/client-arabic/records/client_logo-guide.json": [
+   ["approved","\"ar\": \"‏card/ و vcard/: بطاقتك الرقمية\","],
+   ["approved","\"en\": \"card/ and vcard/: your digital card\""]
+  ],
+  "org/brand-measured.json": [
+   ["third","\"entry\": \"digital card with QR, tap, link\","],
+   ["third","\"entry\": \"digital card, QR, wallet, signature, NFC\","]
+  ],
+  "org/brand-matrix.json": [
+   ["third","\"id\": \"digital-card-page\","],
+   ["third","\"capability\": \"Shareable digital business card page\","],
+   ["third","\"order makes no digital card.\""],
+   ["third","\"order makes no digital card.\""],
+   ["third","\"order makes no digital card.\""],
+   ["third","\"id\": \"wallet-pass\","],
+   ["third","\"capability\": \"Apple and Google Wallet pass\","],
+   ["third",
+    "\"unit\": \"w-wallet-pass, after the owner approves the accounts\""]
+  ],
+  "docs/standards/logo-bans.md": [
+   ["owner",
+    "127. Never ignore how the logo renders inside Apple Wallet passes,"]
+  ],
+  "docs/pool-report/website.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
+    "]"]
+  ],
+  "docs/pool-report/social-content.md": [
+   ["record",
+    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
+    "]"]
+  ],
+  "docs/pool-report/social-campaigns.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
+    "]"]
+  ],
+  "docs/pool-report/seo-geo.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
+    "]"]
+  ],
+  "docs/pool-report/pictures-and-video.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
+    "]"]
+  ],
+  "docs/pool-report/logo-and-identity.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
+    "]"]
+  ],
+  "docs/plan/rival-units.md": [
+   ["record",
+    "logo rivals (wallet passes, CRM sync, lead capture) 2 rows; studio"]
+  ],
+  "docs/ledger/rules-in-force.md": [
+   ["record",
+    "- 4dz: Names of the three services (owner, 2026-12-11) | - **Owner",
+    "'s words**:"]
+  ],
+  "docs/ledger/readings/part-06.md": [
+   ["record","### 4dz. Names of the three services (owner, 2026-12-11)"]
+  ],
+  "docs/briefs/w-services-only-five.md": [
+   ["record","sixth service returns, begins only on the lead's word."]
+  ],
+  "docs/briefs/w-merge-soc.md": [
+   ["subset","is two services (4un: content creation and scheduling; paid ads"]
+  ],
+  "docs/briefs/w-gaps-plan.md": [
+   ["subset",
+    "two services: content and scheduling; paid ads campaign management",
+    " on"]
+  ],
+  "docs/briefs/w-e2e.md": [
+   ["subset",
+    "anything used by two services) you may read but not change: report"]
+  ],
+  "docs/briefs/s3-m6-m7-m8.md": [
+   ["subset","Three services in `packages/marketing`, each proved on"]
+  ],
+  "docs/briefs/s3-m5-meter-billing.md": [
+   ["subset","Two services in `packages/marketing` that handle the client's"]
+  ],
+  "docs/briefs/s3-m3-m4.md": [
+   ["subset",
+    "Two services in `packages/marketing` that stand between an agent's"]
+  ],
+  "docs/briefs/p5-worker-service.md": [
+   ["subset","lapses. Prove with tests: two services on one host never run"]
+  ],
+  "docs/briefs/lead-notes.md": [
+   ["subset",
+    "of the picture and film model guides in four services; copied, and",
+    " the"]
+  ],
+  "docs/briefs/fix-pool-generated.md": [
+   ["subset",
+    "these files to three services. Soon skills/web-blocks/ (generated ",
+    "by"],
+   ["subset",
+    "4. Tests: a changed family catalogue is recorded with three servic",
+    "es;"]
+  ],
+  "docs/briefs/fix-pack-text.md": [
+   ["subset",
+    "Owner rulings on scope: 4un, 4uo (social is two services: content ",
+    "and"]
+  ],
+  "docs/briefs/attachments/ci-red-1224.txt": [
+   ["record",
+    "not ok 545 - six services, 10 to 15 cases each, every one sittable"]
+  ],
+  "tools/socpack-4un.test.mjs": [
+   ["subset",
+    "// Social is two services (LEDGER 4un, 4uo): the packs must not sa",
+    "y the"]
+  ],
+  "tools/services.test.mjs": [
+   ["subset","test('an artifact in two services fails', () => {"]
+  ],
+  "tools/rules-u01.test.mjs": [
+   ["subset",
+    "// the shared rule was trimmed to fit: same two services, shorter ",
+    "words"]
+  ],
+  "tools/pool-ingest-generated.test.mjs": [
+   ["subset",
+    "/** A planted git root at its baseline, the catalogue given to 3 s",
+    "ervices. */"],
+   ["subset",
+    "test(\"a changed family catalogue is recorded with three services\","]
+  ],
+  "tools/lib/socpack-4un.mjs": [
+   ["subset",
+    "// Social is two services (LEDGER 4uk, 4ul, 4um, 4un, 4uo): (1) co",
+    "ntent"]
+  ],
+  "tools/lib/ledger-fixture.mjs": [
+   ["subset",
+    "// scope file, a knowledge map of two services and, as asked, the"]
+  ],
+  "tools/knowledge-pool.test.mjs": [
+   ["subset",
+    "test(\"a read-back carries the website rules; two services both\", (",
+    ") => {"]
+  ],
+  "tools/brief-coverage.test.mjs": [
+   ["theirs","headline: 'Four services, one plan.',"],
+   ["theirs",
+    "pagePicture: { prompt: 'The four services in a row.' }, ...change ",
+    "});"]
+  ],
+  "skills/web-developer/frameworks/brand-and-art-direction.md": [
+   ["theirs",
+    "weights per script, about 110 KB. The icon brief lists nine servic",
+    "es,"]
+  ],
+  "skills/taste/library/websites/made-good.md": [
+   ["theirs",
+    "- The drawn house explains the firm's three services in order with",
+    "out a"]
+  ],
+  "skills/taste/library/websites/m2-clinic.md": [
+   ["theirs",
+    "Offer: ten services with \"from\" prices in the list and each block;",
+    " first"]
+  ],
+  "skills/taste/library/websites/forge-automotive.md": [
+   ["theirs",
+    "**6. Six services (28 percent).** Bodystyling, Interior, Whe",
+    "els,"],
+   ["theirs",
+    "you; our approach; three principles; a sentence on detail; six ser",
+    "vices;"]
+  ],
+  "skills/sound-design/frameworks/spatial-and-delivery-formats.md": [
+   ["otherkind","## What the two services ask"]
+  ],
+  "skills/seo-specialist/frameworks/programmatic-seo-guardrails.md": [
+   ["theirs",
+    "The client asks for 90 pages: 6 services times 15 emirate ar",
+    "eas."],
+   ["theirs",
+    "- Decision: build 18 pages (6 services times 3 emirates), each wit",
+    "h its"]
+  ],
+  "skills/marketing-strategist/frameworks/derive-the-plan.md": [
+   ["theirs",
+    "- Carousels teach or compare (a menu, three services, a price list",
+    ")."]
+  ],
+  "skills/managing-director/playbooks/positioning-and-catalogue.md": [
+   ["nosixth","one client first; a sixth service needs the owner."]
+  ],
+  "skills/managing-director/library/l5/strategy-test.md": [
+   ["subset","paid-media capacity, drop two services. Score 9 of 10."]
+  ],
+  "skills/managing-director/library/g12/continuity-and-security.md": [
+   ["theirs",
+    "1. The survival list: the 5 to 10 services or assets whose loss in",
+    " a"]
+  ],
+  "skills/logo-designer/library/j7/trade-mark-search.md": [
+   ["theirs",
+    "classes 1 to 34 are goods and 35 to 45 services. The UAE is party ",
+    "to"]
+  ],
+  "skills/google-data/SKILL.md": [
+   ["otherkind",
+    "and client onboarding. Three services, one rule: every call has a"]
+  ],
+  "skills/costing/frameworks/service-route-lines.md": [
+   ["subset","Counted runs for the three services, with worked prices, are in"]
+  ],
+  "skills/costing/frameworks/discount-ladder.md": [
+   ["subset",
+    "once; cost the larger package on its own sheet. Bundle (two servic",
+    "es):"],
+   ["subset",
+    "- **Bundle**: fits a client buying two services that share set-up."]
+  ],
+  "skills/client-onboarding/library/l4/package-and-kickoff-choice.md": [
+   ["subset",
+    "month. Pick from the client's goal and capacity; if two services f",
+    "it, take"]
+  ],
+  "packages/worker-service/tests/service.test.ts": [
+   ["subset",
+    "it(\"two services on one host never run one step twice\", async () =",
+    "> {"]
+  ],
+  "packages/worker-service/src/combo-order.ts": [
+   ["subset",
+    "// one client, one concept, two services. Each service stays an or",
+    "dinary"]
+  ],
+  "packages/site-deploy/src/staging.ts": [
+   ["subset","/** The mode of the two services staging must not touch live. */"]
+  ],
+  "packages/marketing/tests/marketing/services/survey.test.ts": [
+   ["theirs",
+    "// 1 home + 9 services + about + contact + 2 guides, in 2 language",
+    "s"]
+  ],
+  "packages/marketing/tests/marketing/services/queue-release.test.ts": [
+   ["otherkind",
+    "it(\"makes one release for two services over one host\", async () =>",
+    " {"]
+  ],
+  "packages/marketing/tests/marketing/services/people-kit.ts": [
+   ["otherkind",
+    "// shapes (M2a stores the real ones), and the three services",
+    "."],
+   ["otherkind","/** The rig with the three services. */"]
+  ],
+  "packages/marketing/tests/marketing/services/people-fuzz.test.ts": [
+   ["otherkind",
+    "it(\"walks every method of the three services with arbitrary values",
+    "\","]
+  ],
+  "packages/contract/src/marketing-product-service-order.ts": [
+   ["subset","/** The two services sold alone. */"]
+  ],
+  "org/workflow-gaps.json": [
+   ["subset",
+    "\"campaign management\\\"; 4un makes two services. Ads knowledge is\","]
+  ],
+  "knowledge-index/sound-design.json": [
+   ["otherkind","[25,2,\"What the two services ask\"],"]
+  ],
+  "evals/web-developer/never-list-cases.md": [
+   ["theirs",
+    "Brief: \"Six services. Do image left and text right, then flip it, ",
+    "all the"],
+   ["theirs",
+    "Brief: \"For the six service tiles, draw simple arches, suns and wa",
+    "ves in"]
+  ],
+  "evals/web-developer/j10-questions.md": [
+   ["theirs",
+    "Level: senior. Ten services, four people, weekly rotation. Where d",
+    "o"]
+  ],
+  "evals/seo-specialist/scenarios.md": [
+   ["theirs",
+    "Client: Daleel Home Care. A vendor proposes 90 pages, six services",
+    " in"]
+  ],
+  "evals/seo-specialist/rubric.md": [
+   ["theirs",
+    "test on two sample pages; 18 pages (six services, three emirates)"]
+  ],
+  "evals/managing-director/questions-bar.md": [
+   ["nosixth","A client asks in writing for a sixth service. What happens?"],
+   ["nosixth",
+    "Expected: A sixth service needs the owner; it is not priced or pro",
+    "mised by"]
+  ],
+  "evals/logo-designer/j7-questions.md": [
+   ["theirs","1 to 34 goods, 35 to 45 services; beans 30, café 43, retail 35."]
+  ],
+  "evals/creative-director/scenarios-part-b.md": [
+   ["theirs",
+    "Input: Daleel needs 150 variants across two cities, three services",
+    " and"]
+  ],
+  "docs/plan/workflow-gaps.md": [
+   ["subset",
+    "campaign management\"; 4un makes two services. Ads knowledge is spr",
+    "ead over"]
+  ],
+  "docs/owner/keys-for-phase-1.md": [
+   ["otherkind","key. Restrict the key to those three services and save."]
+  ],
+  "clean-pool/websites/cases/m2-clinic.md": [
+   ["theirs","3. A two-column list of ten services with \"from\" prices."]
+  ],
+  "clean-pool/websites/cases/forge-automotive.md": [
+   ["theirs",
+    "- A statement fills letter by letter; six services, words left and",
+    " photo"]
+  ],
+  "apps/web/scripts/u5-services-run.ts": [
+   ["subset",
+    "// four services' hooks run on their own jobs. Nothing real is tou",
+    "ched."]
+  ],
   "packages/marketing/tests/stored-upgrade.test.ts": [
    ["guard","const old = { ...profile, cameBy: \"proposal\" };"],
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
@@ -165,7 +581,17 @@
   "docs/plan/parity/other-services.md": [
    ["record",
     "The pack `skills/uae-media-buying` has r",
-    "ates and worked examples."]
+    "ates and worked examples."],
+   ["subset",
+    "generated index. No unit was built: the audit of the four services",
+    ", the"],
+   ["record","| L22 | Digital card page, vCard, NFC | BARRED | none (4wy) |"],
+   ["record","| L23 | Apple and Google Wallet pass | BARRED | none (4wy) |"],
+   ["record",
+    "- L23: `org/brand-matrix.json` `wallet-pass` gap: a pass must be s",
+    "igned with"],
+   ["record",
+    "1. L23 wallet passes: client certificate or issuer account, spend."]
   ],
   "docs/plan/phases.md": [
    ["record",
@@ -236,36 +662,6 @@
     "a case; a reel; labs site; newsletter. S",
     "ite of the year awards."]
   ],
-  "docs/pool-report/logo-and-identity.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5",
-    "di; repoint three [skip ci]"]
-  ],
-  "docs/pool-report/pictures-and-video.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5",
-    "di; repoint three [skip ci]"]
-  ],
-  "docs/pool-report/seo-geo.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5",
-    "di; repoint three [skip ci]"]
-  ],
-  "docs/pool-report/social-campaigns.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5",
-    "di; repoint three [skip ci]"]
-  ],
-  "docs/pool-report/social-content.md": [
-   ["record",
-    "- Close the talent and UGC rules under 5",
-    "di; repoint three [skip ci]"]
-  ],
-  "docs/pool-report/website.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5",
-    "di; repoint three [skip ci]"]
-  ],
   "docs/references/website/cm-b-know.md": [
    ["clientsite",
     "Use for furniture, lighting, signage, a ",
@@ -329,7 +725,8 @@
   "docs/rules-register/lines.json": [
    ["ruling",
     "\"\\\"Show the client totals by type (say 3",
-    " UGC videos of 30 \","]
+    " UGC videos of 30 \","],
+   ["generated","\"\\\"digital cards or wallet passes; never offer them.\\\"\""]
   ],
   "docs/standards/card-bans.md": [
    ["fault",
@@ -433,16 +830,6 @@
    ["cited",
     "- 3 senior tells: reads the voice-over a",
     "loud; strips brochure words;"]
-  ],
-  "evals/copywriter/scenarios-bar.md": [
-   ["client",
-    "year's flyer\", and asks for \"Clear skin ",
-    "in 8 weeks\" and \"Dubai's best"]
-  ],
-  "evals/copywriter/scenarios-r2.md": [
-   ["client",
-    "\"Landing page for a dental clinic. The b",
-    "rochure gives the opening hours"]
   ],
   "evals/logo-designer/d33-questions.md": [
    ["cited",
@@ -581,7 +968,7 @@
   ],
   "knowledge-index/quality-reviewer.json": [
    ["generated",
-    "[80,2,\"proposal\"],"]
+    "[79,2,\"proposal\"],"]
   ],
   "knowledge-index/taste.json": [
    ["generated",
@@ -653,14 +1040,14 @@
     "oll-up\"],"]
   ],
   "org/brand-rivals.json": [
-   ["third",
-    "\"packaging design\","],
-   ["third",
-    "\"packaging design\","],
-   ["third",
-    "\"packaging design\","],
-   ["third",
-    "\"company profile\""]
+   ["third","\"packaging design\","],
+   ["third","\"packaging design\","],
+   ["third","\"packaging design\","],
+   ["third","\"company profile\""],
+   ["third","\"kind\": \"digital business card\","],
+   ["third","\"digital card shared by QR, tap, link or wallet\","],
+   ["third","\"kind\": \"digital business card\","],
+   ["third","\"digital card by QR, widget, email, SMS, WhatsApp\","]
   ],
   "org/client-arabic/groups/sectors.json": [
    ["business",
@@ -819,8 +1206,9 @@
     "\"tools/no-email-marketing.test.mjs\""]
   ],
   "org/ledger-map/5di.json": [
-   ["ruling",
-    "\"tools/no-email-marketing.test.mjs\""]
+   ["ruling","\"tools/no-email-marketing.test.mjs\""],
+   ["nosixth",
+    "\"fix\": \"None needed; the test fails when a sixth service returns\""]
   ],
   "org/ledger-scope.json": [
    ["ruling",
@@ -837,7 +1225,11 @@
     "ematic, multi-shot work; code\","],
    ["ruling",
     "\"Show the client totals by type (say 3 U",
-    "GC videos of 30 s), never model\","]
+    "GC videos of 30 s), never model\","],
+   ["owner","\"digital cards or wallet passes; never offer them.\""],
+   ["owner",
+    "\"Also excepted: logo names, strategy, packaging and digital cards;",
+    "\","]
   ],
   "org/ledger-supersedes.json": [
    ["ruling",
@@ -884,27 +1276,17 @@
     "nge livery accents\","]
   ],
   "org/owner-noes/client.json": [
-   ["owner",
-    "\"We dont have that service: email market",
-    "ing campaigns\""],
-   ["owner",
-    "\"file\": \"tools/lib/no-email-marketing.mj",
-    "s\","],
-   ["owner",
-    "\"no WhatsApp marketing for now\""],
-   ["owner",
-    "\"file\": \"tools/lib/no-whatsapp-marketing",
-    ".mjs\","],
-   ["owner",
-    "\"clients cant use ugc or shoots yet, sig",
-    "n up only\""],
-   ["owner",
-    "\"talent sign-up\""]
+   ["owner","\"We dont have that service: email market","ing campaigns\""],
+   ["owner","\"file\": \"tools/lib/no-email-marketing.mj","s\","],
+   ["owner","\"no WhatsApp marketing for now\""],
+   ["owner","\"file\": \"tools/lib/no-whatsapp-marketing",".mjs\","],
+   ["owner","\"clients cant use ugc or shoots yet, sig","n up only\""],
+   ["owner","\"talent sign-up\""],
+   ["owner","\"logo service: no names, strategy, packaging or digital cards\""]
   ],
   "org/pool-baseline.json": [
-   ["generated",
-    "\"uae-print-vendors.md\": \"005e4b99c583257",
-    "a\""]
+   ["generated","\"uae-print-vendors.md\": \"005e4b99c583257","a\""],
+   ["generated","\"digital-business-card.md\": \"ed4e7941a5eede2d\","]
   ],
   "org/pool-ingests.json": [
    ["generated",
@@ -914,12 +1296,46 @@
     "\"file\": \"skills/business-kit/library/f2/",
     "uae-print-vendors.md\","],
    ["generated",
-    "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","]
+    "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","],
+   ["generated",
+    "\"file\": \"skills/business-kit/library/m7/digital-business-card.md\","]
   ],
   "org/rival-gaps/logo.json": [
+   ["third","\"packaging, rebranding and a company pro","file\""],
+   ["third","\"a digital card by QR, tap, link or wallet, scan capture, AI\","],
    ["third",
-    "\"packaging, rebranding and a company pro",
-    "file\""]
+    "\"  AI contacts platform: digital cards, scan capture, CRM sync,\","],
+   ["third","\"digital card.\""],
+   ["third","\"Not ours: a digital card, wallet passes, CRM sync, lead\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan capture, CRM sync,\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan capture, CRM sync,\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan capture, CRM sync,\","],
+   ["third","\"No digital card.\""],
+   ["third","\"gap\": \"No digital card in any language.\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan capture, CRM sync,\","],
+   ["third",
+    "\"  AI contacts platform: digital cards, scan capture, CRM sync,\","],
+   ["third",
+    "\"ours\": \"A zip with the kit files and a guide. No digital card.\","],
+   ["third","\"gap\": \"No digital card, so no tap or wallet delivery.\","],
+   ["third",
+    "\"a digital card by QR, widget, email, SMS and WhatsApp, Appl",
+    "e\","],
+   ["third","\"digital card.\""],
+   ["third","\"Not ours: a digital card, wallet passes, CRM sync, lead\","],
+   ["third","\"No digital card.\""],
+   ["third","\"gap\": \"No digital card in any language.\","],
+   ["third",
+    "\"ours\": \"A zip with the kit files and a guide. No digital card.\","],
+   ["third","\"gap\": \"No digital card, so no tap or wallet delivery.\","],
+   ["third","\"id\": \"logo.hihello.com.cap-wallet-pass\","],
+   ["third","\"Apple and Google Wallet pass for the digital card.\""],
+   ["third","\"ours\": \"No wallet pass and no digital card.\","],
+   ["third","\"gap\": \"Not ours: wallet passes.\","]
   ],
   "org/rival-gaps/social-campaigns.json": [
    ["third",
@@ -1127,16 +1543,20 @@
     "\"tools/no-email-marketing.test.mjs\""]
   ],
   "org/settled/design.json": [
+   ["owner","\"says\": \"Brochure text 9 to 11 pt.\","],
+   ["owner","\"says\": \"A livery takes two or three fla","t colours.\","],
    ["owner",
-    "\"says\": \"Brochure text 9 to 11 pt.\","],
+    "\"question\": \"Does a logo order include a digital card page?\"",
+    ","],
    ["owner",
-    "\"says\": \"A livery takes two or three fla",
-    "t colours.\","]
+    "\"answer\": \"No. The logo service makes no digital cards or wallet p",
+    "asses.\","]
   ],
   "org/settled/owner-1.json": [
    ["owner",
     "\"Domains and hosting, outside UAE, UGC a",
-    "nd shoots until talent,\","]
+    "nd shoots until talent,\","],
+   ["owner","\"naming, strategy, packaging, digital cards, human calls, 4K\","]
   ],
   "org/settled/owner-1/entries-05.json": [
    ["owner",
@@ -1242,20 +1662,22 @@
     "al, ugc, product-\","]
   ],
   "org/visual-evidence.json": [
-   ["third",
-    "\"signage, stationery, books.\""],
+   ["third","\"signage, stationery, books.\""],
    ["third",
     "\"Header and footer links include: Brands",
     ", Influencer Marketing,\","],
-   ["third",
-    "\"right, order button and newsletter card",
-    " at the bottom.\""],
+   ["third","\"right, order button and newsletter card"," at the bottom.\""],
    ["third",
     "\"Header and footer links include: Blog, ",
     "Guides, Podcast, Safe\","],
    ["third",
     "\"Large warm portrait of a smiling patien",
-    "t behind a newsletter\","]
+    "t behind a newsletter\","],
+   ["theirs","\"Four round badges mark the four main services, one colour\","],
+   ["third",
+    "\"Hero is a large digital-card portrait in a phone-style fram",
+    "e\","],
+   ["third","\"Hero is a large digital-card portrait in a phone-style frame\","]
   ],
   "packages/brand-kit/tests/files.test.ts": [
    ["guard",
@@ -1263,12 +1685,11 @@
     "d no cover banner\", () => {"]
   ],
   "packages/business-kit/tests/kit.test.ts": [
+   ["guard","it(\"calls no presentation a company prof","ile\", () => {"],
+   ["guard","expect(body).not.toMatch(/company profil","e|ملف الشركة/i);"],
    ["guard",
-    "it(\"calls no presentation a company prof",
-    "ile\", () => {"],
-   ["guard",
-    "expect(body).not.toMatch(/company profil",
-    "e|ملف الشركة/i);"]
+    "it(\"makes no digital card: no page, tag record or contact file\", (",
+    ") => {"]
   ],
   "packages/contract/tests/fixtures/marketing/ranking-report.json": [
    ["clientown",
@@ -1562,14 +1983,6 @@
     "client's own steps (printing, stamp, sig",
     "nage approval, sending)."]
   ],
-  "skills/business-kit/frameworks/card-library-studios-and-services.md": [
-   ["web",
-    "- Layout: print card plus a QR to a live",
-    " profile page."],
-   ["web",
-    "- Says: up to date. Not for: a client wi",
-    "th no profile page."]
-  ],
   "skills/business-kit/frameworks/what-we-never-state.md": [
    ["place",
     "- Signage wording and trade name on stre",
@@ -1734,6 +2147,11 @@
     "reels or stories queued by a tool, newsl",
     "etter and WhatsApp broadcasts"]
   ],
+  "evals/compliance/questions.md": [
+   ["law",
+    "### Q17: How must an influencer disclose",
+    " a paid post (NMC Guide)?"]
+  ],
   "skills/compliance/SKILL.md": [
    ["says we do not do it",
     "- \"influencer\", \"creator\": We book no in",
@@ -1824,9 +2242,7 @@
     "ccounts, are violations [S80]."]
   ],
   "skills/compliance/sources.md": [
-   ["cite",
-    "- title: UAE influencer licence deadline",
-    " looms"],
+   ["cite","- title: UAE influencer licence deadline"," looms"],
    ["cite",
     "- url: https://www.pinsentmasons.com/out",
     "-law/news/uae-influencer-licence-deadlin",
@@ -1834,9 +2250,7 @@
    ["cite",
     "- supports: influencer disclosure, misle",
     "ading and exclusivity limits"],
-   ["cite",
-    "- title: EDE bans influencer promotion o",
-    "f medical products"],
+   ["cite","- title: EDE bans influencer promotion o","f medical products"],
    ["cite",
     "- url: https://gulfnews.com/uae/health/e",
     "mirates-drug-establishment-bans-influenc",
@@ -1845,25 +2259,21 @@
    ["cite",
     "- supports: EDE pre-approval, influencer",
     " ban, POM advert discussion"],
-   ["cite",
-    "- title: The UAE's finfluencer regime (C",
-    "lyde & Co insight)"],
+   ["cite","- title: The UAE's finfluencer regime (C","lyde & Co insight)"],
    ["cite",
     "- url: https://www.clydeco.com/zh/insigh",
     "ts/2026/09/the-uae-s-finfluencer-regime"],
    ["cite",
     "- supports: finfluencer resolution summa",
     "ry, carve-outs, cumulative permits"],
-   ["cite",
-    "- title: UAE introduces new licencing re",
-    "gime for finfluencers"],
+   ["cite","- title: UAE introduces new licencing re","gime for finfluencers"],
    ["cite",
     "- url: https://www.pinsentmasons.com/out",
     "-law/news/uae-new-licensing-regime-finfl",
     "uencers"],
    ["cite",
-    "- supports: finfluencer resolution; free",
-    "-zone scope; fee waiver"],
+    "- supports: finfluencer resolution; free-zone scope; fee wai",
+    "ver"],
    ["cite",
     "- url: https://www.gcgra.gov.ae/en/news/",
     "press-releases/december-2024-press-relea",
@@ -1899,21 +2309,21 @@
     "two-weeks-to-sign-up-to-mandatory-licens",
     "ing-scheme-what-you-need-to-know"],
    ["cite",
-    "- title: MoET introduces trademark servi",
-    "ce fees (press release)"],
-   ["cite",
-    "- publisher: ADGM (press release, Zawya)"],
+    "- title: MoET introduces trademark service fees (press relea",
+    "se)"],
+   ["cite","- publisher: ADGM (press release, Zawya)"],
    ["cite",
     "- url: https://www.zawya.com/en/press-re",
     "lease/companies-news/adgm-launches-real-",
     "estate-advertising-permit-service-in-col",
     "laboration-with-madhmoun-507957"],
-   ["cite",
-    "- title: Outdoor advertising permits ser",
-    "vice"],
+   ["cite","- title: Outdoor advertising permits ser","vice"],
    ["cite",
     "- supports: Sharjah municipal outdoor ad",
-    "vertising permit, not a property permit"]
+    "vertising permit, not a property permit"],
+   ["theirs",
+    "- supports: 28 services, per-class fees, one-day examination AED 2",
+    ",250,"]
   ],
   "skills/copywriter/SKILL.md": [
    ["brochure as a tone to avoid or a source, not a piece",
@@ -2260,7 +2670,8 @@
   "skills/industry-playbooks/home-services.md": [
    ["says we do not do it",
     "- We book no influencers; a client's own",
-    " booking is the client's."]
+    " booking is the client's."],
+   ["theirs","contract bundle (two services plus a priority slot); a landlord"]
   ],
   "skills/industry-playbooks/luxury.md": [
    ["law",
@@ -4029,7 +4440,8 @@
     "ofile, and its guide says so"],
    ["fixture",
     "const BANNED = /signage|vehicle|brochure",
-    "|invoice|quotation|profile\\/|^forms\\//i;"]
+    "|invoice|quotation|profile\\/|^forms\\//i;"],
+   ["guard","// 4wy: no digital card page, tag record or contact file"]
   ],
   "tools/logo-scope.test.mjs": [
    ["fixture",

@@ -7,6 +7,7 @@ import {
 } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { adsFormGate } from "../src/ads-checkout";
+import { youtubeParts } from "../src/ads-youtube-parts";
 import { partsOf } from "../src/ads-zernio-parts";
 import type { ZernioPortDeps } from "../src/ads-zernio-port";
 import { googlePlan } from "../src/google-ads-port";
@@ -20,8 +21,9 @@ const FOLLOW: Platform[] = ["meta", "tiktok", "snapchat", "linkedin", "x"];
 const CAN: Record<Goal, Platform[]> = {
   enquiries: ["meta", "google"], bookings: ["meta", "google"],
   sales: ["google"], installs: [],
-  followers: FOLLOW, visits: [...FOLLOW, "reddit", "google"],
-  awareness: [...ADS_PLATFORMS] };
+  followers: FOLLOW, visits: [...FOLLOW, "reddit", "google", "youtube"],
+  // YouTube bids for clicks only, so it is not sold for awareness
+  awareness: [...FOLLOW, "reddit", "google"] };
 const PAIRS = ADS_GOALS.flatMap((g) => ADS_PLATFORMS.map((p) =>
   [g, p] as const));
 const FORM_DESTINATION = { kind: "instant-form", pageId: "100200300",
@@ -34,7 +36,10 @@ const fields = (goal: Goal, platforms: Platform[]) => ({
     "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
     "linkedin-page": "107655573", "linkedin-admin": "yes",
     "reddit-pixel": "yes", "reddit-profile": "yes", "meta-page": "yes",
-    "tiktok-identity": "yes", "x-payment": "yes" },
+    "tiktok-identity": "yes", "x-payment": "yes",
+    "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
+    "youtube-own": "yes",
+    "youtube-site": "https://bakery.example/" },
   ...(goal === "enquiries" || goal === "bookings"
     ? { destination: FORM_DESTINATION } : {}) });
 
@@ -44,7 +49,10 @@ const record = (goal: Goal, p: Platform): MarketingAdsForm => ({
   emirates: ["dubai"], languages: ["english"],
   adBudget: { monthlyAed: 6000, paidTo: "platforms" },
   package: { tier: null, price: null },
-  destination: FORM_DESTINATION });
+  destination: FORM_DESTINATION,
+  accounts: { "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
+    "youtube-own": "yes",
+    "youtube-site": "https://bakery.example/" } });
 
 const deps = { business: async () => ({ name: "Demo Bakery",
   site: "https://bakery.example" }),
@@ -67,7 +75,14 @@ async function made(goal: Goal, p: Platform): Promise<boolean> {
   }
   const media = { file: "f", kind: p === "tiktok" ? "video" as const
     : "image" as const };
-  const parts = await partsOf(deps, CLIENT, "o-1", form, { id: "c",
+  const build = p === "youtube"
+    ? (d: ZernioPortDeps, c: string, _o: string,
+      fm: MarketingAdsForm, ad: object) => youtubeParts(d, c, fm, { ...ad,
+        film: "https://youtu.be/dQw4w9WgXcQ" } as never, {
+        platform: "youtube", adAccountId: "a", dailyAed: 19, days: 30,
+        totalAed: 570, bid: { aed: 1, why: "w" } })
+    : partsOf;
+  const parts = await build(deps, CLIENT, "o-1", form, { id: "c",
     platform: p, text: { en: "Fresh bread", ar: "" }, media } as never);
   return !!parts.parts;
 }

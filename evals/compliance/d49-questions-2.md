@@ -73,6 +73,14 @@ Expected: Hold the item: promotion and arranging are licensed activities; the
 
 File: financial-promotion.md
 
+### Q10 (expert)
+Does Montaji registration clear a new claim line in a supplement advert?
+
+Expected: No: the DM requires pre-approval through Montaji for any advert
+  of a registered health supplement; registration alone does not clear it.
+
+File: food-supplements-cosmetics.md
+
 ### Q11 (selection)
 A dish is marked with a leaf icon as healthy. Allowed?
 

@@ -472,7 +472,8 @@
       "platform": {
         "meta": "Facebook and Instagram",
         "tiktok": "TikTok",
-        "google": "Google",
+        "google": "Google Search",
+        "youtube": "YouTube",
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
@@ -704,7 +705,8 @@
       "name": {
         "meta": "Facebook and Instagram",
         "tiktok": "TikTok",
-        "google": "Google",
+        "google": "Google Search",
+        "youtube": "YouTube",
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
@@ -1346,7 +1348,7 @@
           "design": "Design",
           "arabic": "Arabic language",
           "search": "Search",
-          "paid": "Paid media",
+          "paid": "Paid ads management",
           "website": "Website"
         }
       },

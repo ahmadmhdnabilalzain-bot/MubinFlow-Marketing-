@@ -29,7 +29,7 @@ const REQUIRED = ['logo/favicon.svg', 'logo/app-icon.svg',
   'logo/svg/zaytoon-cafe-arabic-colour.svg',
   'logo/svg/zaytoon-cafe-bilingual-colour.svg',
   'logo/icons/favicon.ico', 'logo/app/ios/AppIcon-1024.png',
-  'signature/email-signature-1.html', 'vcard/1.vcf',
+  'signature/email-signature-1.html',
   'print/card-1-back-ar.pdf', 'stamp/stamp-round-blue.svg',
   'social/avatar.svg', 'social/avatar-round.svg'];
 

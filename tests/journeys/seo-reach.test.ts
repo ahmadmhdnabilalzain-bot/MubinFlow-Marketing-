@@ -12,7 +12,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createServer } from "node:http";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { approveSearchArabic, filedGated } from "./approved-search";
 import { runJobs, recordSearchAct, queuedMessages }
   from "../../packages/worker-service/src";
 import { searchViewOf } from "../../apps/web/src/server/search-doors-node";
@@ -31,6 +32,11 @@ import { CLIENT as CLIENT_WP, rec as wpRec, rig }
   from "../../packages/connect-wordpress/tests/kit";
 import { LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+
+// which groups' Arabic the gate approved: the walks say, never the file
+const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
+vi.mock("../../org/client-arabic/gated.json",
+  () => ({ default: { gated } }));
 
 const RULES = { seat: "performance-lead", escalateTo: "creative-director",
   maxReturns: 2 };
@@ -54,7 +60,9 @@ async function localSite() {
   return { url: `http://127.0.0.1:${port}/`, close: () => server.close() };
 }
 
-const walk = (lang: Lang) => async () => {
+const walk = (lang: Lang, approved: boolean) => async () => {
+  gated.splice(0, gated.length, ...filedGated());
+  if (approved) approveSearchArabic(gated);
   const story: string[] = [];
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
   const w = await world();
@@ -157,13 +165,19 @@ const walk = (lang: Lang) => async () => {
   }
   site.close();
   const first = lines[0]!;
-  if (lang === "ar") expect(first).toMatch(/^[\u0600-\u06FF]/);
-  else expect(first).toMatch(/^[A-Za-z]/);
+  // Arabic only where the gate approved it; else English, never Arabic
+  if (lang === "ar" && gated.includes("search")) {
+    expect(first).toMatch(/^[\u0600-\u06FF]/);
+  } else expect(first).toMatch(/^[A-Za-z]/);
   if (process.env["REACH_PROOF_FILE"]) fs.appendFileSync(
     process.env["REACH_PROOF_FILE"]!, `${story.join("\n")}\n`);
 };
 
 describe.each(LANGS)("seo order reaches the fixes (%s)", (lang: Lang) => {
-  it("from sign-up to a fix applied and rolled back", walk(lang),
+  it("from sign-up to a fix applied and rolled back", walk(lang, false),
     240_000);
+});
+
+describe("seo order with the search Arabic approved", () => {
+  it("shows the client the fixes in Arabic", walk("ar", true), 240_000);
 });

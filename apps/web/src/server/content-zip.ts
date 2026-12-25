@@ -6,7 +6,8 @@ import { createHash } from "node:crypto";
 import rejected from "../../../../org/rejected-pieces.json" with {
   type: "json" };
 import { crc32 } from "node:zlib";
-import { marketingClientArabicShown, marketingClientLine }
+import { marketingClientArabicShown, marketingClientLine,
+  marketingClientLineHeld }
   from "@payroll/contract";
 
 export type ContentPiece = {
@@ -31,20 +32,26 @@ const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
 const cell = (s: string) => `"${s.replace(/"/g, '""').replace(/\r?\n/g,
   " ")}"`;
 
+const GUIDE = ["title", "inside", "folders", "schedule", "standin",
+  "steps_title", "step1", "step2", "step3", "own", "changes"];
+/** Whether every line of the guide has Arabic to be shown. */
+const wholeArabic = () => marketingClientArabicShown("social")
+  && !GUIDE.some((k) => marketingClientLineHeld(`social.guide.${k}`));
+
 const part = (k: string, l: "en" | "ar") =>
   marketingClientLine(`social.guide.${k}`)[l];
 
 /** How to use the package, in English and then in Arabic (4rs): what
  * is inside, the steps to post one elsewhere, and what we schedule.
- * The Arabic follows once its group has its gate record (4me); until
- * then the guide is the English alone. */
+ * The Arabic follows only when every line of it may be shown (4me,
+ * 4wa); until then the guide is the English alone. */
 export function usageGuide(arabic = true): string {
   const one = (l: "en" | "ar") => [part("title", l), "",
     part("inside", l) + ":", `- ${part("folders", l)}`,
     `- ${part("schedule", l)}`, `- ${part("standin", l)}`, "",
     part("steps_title", l) + ":", part("step1", l), part("step2", l),
     part("step3", l), "", part("own", l), part("changes", l)].join("\n");
-  if (!arabic || !marketingClientArabicShown("social")) {
+  if (!arabic || !wholeArabic()) {
     return `${one("en")}\n`;
   }
   return `${one("en")}\n\n${"=".repeat(40)}\n\n${one("ar")}\n`;

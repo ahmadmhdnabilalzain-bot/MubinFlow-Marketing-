@@ -2,13 +2,13 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"h6d52dea430",
+   "hash":"h6bb317f84c",
    "tags":[
    "aspects","references","rubric","judge","piece","same","every","first"
   ],"sections":[
    [12,1,"Judge standards (generated)"],
    [19,2,"Files"],
-   [37,2,"First of all"]
+   [36,2,"First of all"]
   ]},
   {"file":
    "guidelines.md",
@@ -75,16 +75,6 @@
    [1,1,"Standards for an ad"],
    [45,2,"The creative director's rubric"],
    [77,2,"Reference sites"]
-  ]},
-  {"file":
-   "standards-card-page.md",
-   "hash":"h47bde080dd",
-   "tags":[
-   "every","button","first","phone","picture","action","show","text"
-  ],"sections":[
-   [1,1,"Standards for a card-page"],
-   [109,2,"The creative director's rubric"],
-   [141,2,"Reference sites"]
   ]},
   {"file":
    "standards-concept.md",

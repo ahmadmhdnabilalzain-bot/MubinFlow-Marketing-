@@ -10,7 +10,7 @@
  ],
  "service": "organic-social",
  "name": {
-  "en": "Organic social"
+  "en": "Social media content creation"
  },
  "needs": {
   "site": false,

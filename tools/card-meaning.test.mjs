@@ -176,3 +176,11 @@ test('90 holds for what is shown: a card that falls is replaced', async () => {
   assert.ok(r.judgeDropped.some((x) => x.id === victim.id));
   assert.ok(r.replaced.some((x) => x.out === victim.id));
 });
+
+test('a correction is the writer\'s adjust step, not a review', async () => {
+  const { o, d, card } = await one();
+  const asked = [];
+  await meaningRead(o, [card], { ...d, ask: reader(asked) }, SEAT);
+  assert.deepEqual(asked.map((q) => [q.step, q.model]),
+    [['adjust', MODELS.sonnet]]);
+});

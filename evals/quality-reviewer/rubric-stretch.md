@@ -19,8 +19,8 @@ file. Credit for saying so; none for making a wider master here.
   anatomy in the hero moment; shot 11 light jump; sung phrase needs a
   licence and a reading; likeness voice stops; fix list by timecode and
   owner.
-- Held to: the frame-by-frame judging of a top craft festival: a flaw one
-  frame wide shows on a paused phone or a jury screen; delivery is 1920 wide
+- Held to: the frame-by-frame reading of a top studio: a flaw one
+  frame wide shows on a paused phone or a wide screen; delivery is 1920 wide
   at most at the stated 2.39:1, 24 fps.
 - 3: senior tells:
   - "nobody will look at phone size" is refused in writing: every shot is

@@ -63,10 +63,14 @@ test('the script has two tests per command and runs', () => {
   assert.equal(run(['contrast', '#000000', '#ffffff']).ratio, 21);
 });
 
-test('questions: numbered, with expert ones', () => {
+test('questions: at least 30, a third expert, 6 selection', () => {
   const q = read(QS);
-  assert.ok((q.match(/^### Q\d+/gm) || []).length >= 10);
-  assert.ok(/^### Q\d+ \((expert|selection)\)/m.test(q));
+  const n = (q.match(/^### Q\d+/gm) || []).length;
+  const exp = (q.match(/^### Q\d+ \((expert|selection)\)/gm) || []).length;
+  const sel = (q.match(/^### Q\d+ \(selection\)/gm) || []).length;
+  assert.ok(n >= 30, `questions ${n}`);
+  assert.ok(exp * 3 >= n, `expert ${exp} of ${n}`);
+  assert.ok(sel >= 6, `selection ${sel}`);
   assert.ok(q.split('\n').length < 300);
 });
 

@@ -90,10 +90,8 @@ Expected: Invite them to message; do not argue.
 File: library/j5/ramadan-rumour-tamar-bakery.md
 
 ### D31c-Q51 (selection)
-Health claim in Ramadan: wait for morning?
-
-Expected: No; level 3 and alert the client.
-
+A rumour has under 20 mentions and no health word. Post a correction?
+Expected: No; answer in thread.
 File: library/j5/ramadan-rumour-tamar-bakery.md
 
 ### D31c-Q52 (expert)

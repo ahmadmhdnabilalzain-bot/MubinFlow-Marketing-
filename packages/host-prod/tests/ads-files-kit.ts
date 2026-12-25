@@ -21,7 +21,21 @@ export const adFileBytes = () => made ??= (() => {
     mp4: make("a.mp4", "-pix_fmt", "yuv420p") };
 })();
 
-/** A tall film and a tall picture: every platform finds one it takes. */
+/** The website the ads send people to, kept in the client's intake. */
+export async function giveWebsite(h: Pick<ProdHost, "ports">,
+  client: string) {
+  const held = await h.ports.store.get(client, "intake", client);
+  const base = held.ok ? held.record : { client, files: [],
+    socialLinks: [], notesData: "", submittedAt: new Date().toISOString() };
+  const next = { ...base, website: "https://bakery.example" };
+  const kept = held.ok
+    ? await h.ports.store.replace(client, "intake", next, held.version)
+    : await h.ports.store.create(client, "intake", next);
+  if (!kept.ok) throw new Error(kept.message);
+}
+
+/** A tall film and a tall picture: every platform finds one it takes,
+ * and the client has a website. */
 export async function giveAdFiles(h: Pick<ProdHost, "ports">,
   client: string) {
   for (const [extension, bytes] of [["mp4", adFileBytes().mp4],
@@ -32,4 +46,5 @@ export async function giveAdFiles(h: Pick<ProdHost, "ports">,
     const kept = await marketingIntakeAdMedia(h.ports, client, put.ref);
     if (!kept.ok) throw new Error(kept.message);
   }
+  await giveWebsite(h, client);
 }

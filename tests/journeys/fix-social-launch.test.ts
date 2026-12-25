@@ -21,6 +21,7 @@ import { whyNotShown } from "./why-shown";
 import { Trail } from "./kit";
 import { payAndStart, openAsApp, signUp, world, type World } from "./world";
 import { FORM, briefByChat, useBookBrief } from "./social-wire";
+import { approveScripts } from "./social-writer";
 
 const HOUR = 3_600_000;
 const ACCOUNTS = [
@@ -126,6 +127,8 @@ describe("SOC-L4: a send writes the post record the figures read", () => {
           w.h.time.iso());
       };
       await run(1);
+      await approveScripts(up.rec, up.client, up.order.id, w.h.time.iso(),
+        () => run(1));
       const o = (await up.rec.get<{ pieces: { id: string }[] }>(
         "social-order", `${up.client}/${up.order.id}`))!;
       for (const p of o.pieces) {

@@ -52,7 +52,42 @@ export function offeredProblems({ chats, prices, packages, intakes }) {
     ...extra('intakes', intakes)];
 }
 
+/** The catalogue row each chat sells. */
+const ROW_OF_CHAT = { website: 'website', logo: 'logo-identity',
+  'social-content': 'organic-social', 'seo-geo': 'search-optimisation',
+  'social-campaigns': 'paid' };
+
+const CHAT_OF_PACKAGE = {
+  'social-content-scheduling': 'social-content',
+  'paid-ads-management': 'social-campaigns' };
+
+/** Why the catalogue's services are not five, under one name each. A row
+ * with a `kind` is a part of a service, or always in scope: not counted. */
+export function nameProblems(catalogue, { chats, packages }) {
+  const sold = (catalogue.services ?? []).filter((s) => !s.kind);
+  const out = sold.length === 5 ? []
+    : [`${sold.length} rows are services, not five`];
+  for (const chat of chats.services) {
+    const row = sold.find((s) => s.id === ROW_OF_CHAT[chat.id]);
+    // website and logo keep their route's pinned name (LEDGER 4dz)
+    const name = (catalogue.routes ?? [])
+      .find((r) => r.id === chat.id)?.name ?? chat.name.en;
+    if (row?.name !== name) {
+      out.push(`${ROW_OF_CHAT[chat.id]} is named "${row?.name}", `
+        + `not "${name}"`);
+    }
+  }
+  for (const p of packages.services ?? []) {
+    const chat = chats.services.find((c) => c.id === CHAT_OF_PACKAGE[p.id]);
+    if (p.name !== chat?.name.en) {
+      out.push(`package service is named "${p.name}"`);
+    }
+  }
+  return out;
+}
+
 const words = (...alternatives) => new RegExp(alternatives.join('|'), 'i');
+const COUNT_RULE = 'a count of services other than five';
 const LOGO_PACKS = /^skills\/(business-kit|logo-designer)\//;
 /** A removed document by its id, quoted or in code ticks where the id is
  * also a plain English word. */
@@ -101,6 +136,14 @@ export const BANNED = [
     '\\btrade (show|stand)s?\\b', '\\bnewsletters?\\b') },
   { name: 'items off the logo list', re: words('compliment[ -]?slips?',
     'social([ -]and[ -]whatsapp)?[ -]kit', '(cover|header)[ -]banners?') },
+  { name: COUNT_RULE, re: words(
+    '\\b(two|three|four|six|seven|eight|nine|ten|eleven|twelve|[2-46-9]|' +
+      '[1-9]\\d)[ -]((client|agency|marketing|core|sold|main)[ -])?services\\b',
+    '\\bsix[ -]service\\b', '\\bsixth[ -]service\\b',
+    '(ست|ستة|سبع|سبعة|أربع|أربعة) خدمات', 'خدمة سادسة') },
+  { name: 'digital cards', re: words('digital[ -](business[ -])?cards?\\b',
+    'digital[ -]?card[ -]?page', 'wallet[ -]pass', '\\bnfc (record|tag|chip)',
+    '\\bvcard/') },
   // words the billing code and the other services use rightly
   { name: 'items off the logo list, in its packs', only: LOGO_PACKS,
     re: words('\\benvelopes?\\b', '\\binvoices?\\b', 'saddle', '\\bspine\\b',
@@ -122,7 +165,7 @@ export const HISTORY = [
   ['docs/history/', 'chat history'],
   ['docs/verification/', 'filed runs and reviews'],
   ['docs/audit/', 'dated record'],
-  ['docs/briefs/', 'briefs of finished work, and this one'],
+  ['docs/briefs/', 'briefs: a unit of work as it was given'],
   ['docs/research/', 'studies as read'],
   ['docs/benchmarks/', 'studies as read'],
   ['spend/', 'record of money paid, never edited'],
@@ -134,15 +177,25 @@ export const HISTORY = [
   ['jobs/', 'built jobs'],
 ];
 
+/** History whose lines may name a removed thing but may not miscount the
+ * services: these folders are still read as guidance. */
+export const COUNTED = ['docs/briefs/', 'docs/ledger/'];
+
+/** The rules that read one tracked file: all, the count alone, or none. */
+export function rulesFor(file) {
+  if (GUARDS.has(file)) return [];
+  if (COUNTED.some((p) => file.startsWith(p))) {
+    return BANNED.filter((b) => b.name === COUNT_RULE);
+  }
+  return HISTORY.some(([p]) => file === p || file.startsWith(p)) ? [] : BANNED;
+}
+
 /** Files that must name a removed thing to keep it out. */
 export const GUARDS = new Set(['tools/lib/five-services.mjs',
   'tools/five-services.test.mjs', 'tools/lib/no-email-marketing.mjs',
   'tools/no-email-marketing.test.mjs',
   'tools/owner-noes-product.test.mjs',
   'tools/lib/five-services-allowed.json']);
-
-const scanned = (f) => !GUARDS.has(f)
-  && !HISTORY.some(([p]) => f === p || f.startsWith(p));
 
 /** What one file holds of the removed services: [{ file, name, hit }]. */
 export function fileHits(file, text) {
@@ -157,20 +210,23 @@ const trackedFiles = (root) => execFileSync('git', ['ls-files', '-z'],
 
 /** The lines, trimmed, of one file that name a removed thing; the file's
  * own path counts as a line when it does. */
-export function hitLines(file, text) {
-  const named = (t) => BANNED.some((b) =>
+export function hitLines(file, text, rules = BANNED) {
+  const named = (t) => rules.some((b) =>
     (!b.only || b.only.test(file)) && b.re.test(t));
   return [file, ...text.split('\n').map((l) => l.trim())].filter(named);
 }
 
 /** { file: hit lines } over every tracked file not history or a guard. */
 export function treeLines(root = ROOT) {
-  return Object.fromEntries(trackedFiles(root).filter(scanned).flatMap((f) => {
+  return Object.fromEntries(trackedFiles(root).flatMap((f) => {
+    const rules = rulesFor(f);
+    if (!rules.length) return [];
     const at = path.join(root, f);
     if (!fs.existsSync(at) || !fs.statSync(at).isFile()) return [];
     const buf = fs.readFileSync(at);
     // a binary file is judged by its name alone
-    const lines = hitLines(f, buf.includes(0) ? '' : buf.toString('utf8'));
+    const text = buf.includes(0) ? '' : buf.toString('utf8');
+    const lines = hitLines(f, text, rules);
     return lines.length ? [[f, lines]] : [];
   }));
 }

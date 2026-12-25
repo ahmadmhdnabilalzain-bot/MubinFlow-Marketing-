@@ -158,8 +158,7 @@ the README settles it.
   wordmark is drawn only for an Arabic name the client already uses. (Licensed
   Arabic trade names (stamp, licence line) are copied as on the licence.)
 - **Does a logo order include a digital card page?** No. The logo service
-  makes no digital cards or wallet passes. (The business kit, ordered as its
-  own service, may write a card page.)
+  makes no digital cards or wallet passes.
 - **Which PDF standard goes to the printer?** The one the printer names. When
   silent: CMYK PDF/X-3 from our kit, fonts embedded, 3 mm bleed. X-4 or X-1a
   only when asked. (X-1a needs a tool we do not run in the kit (a Scribus user

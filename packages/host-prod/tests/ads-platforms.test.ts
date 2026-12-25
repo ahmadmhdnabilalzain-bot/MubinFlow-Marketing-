@@ -1,4 +1,4 @@
-// Paid ads management runs on seven platforms and never on Pinterest
+// Paid ads management runs on eight platforms and never on Pinterest
 // (LEDGER 5dk). Each has a campaign writer; Google's is its own.
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -13,28 +13,30 @@ import { ZERNIO_WRITERS } from "../src/ads-zernio-port";
 import { ZERNIO_PLATFORM } from "../src/ads-run-door";
 import { CAP } from "../src/ads-zernio-words";
 
-const SEVEN = ["meta", "tiktok", "snapchat", "linkedin", "x", "reddit",
-  "google"];
+const ALL = ["meta", "tiktok", "snapchat", "linkedin", "x", "reddit",
+  "google", "youtube"];
 
-describe("the seven paid ads platforms", () => {
+describe("the eight paid ads platforms", () => {
   const sorted = (a: readonly string[]) => [...a].sort();
   it("is the form's list, with a name, a reply rule and a run name", () => {
     for (const list of [ADS_PLATFORMS, PLATFORM_KEYS,
       Object.keys(REPLY_DOORS), Object.keys(ZERNIO_PLATFORM)]) {
-      expect(sorted(list)).toEqual(sorted(SEVEN));
+      expect(sorted(list)).toEqual(sorted(ALL));
     }
   });
   it("has a campaign writer for each, Google by its own port", () => {
-    expect(sorted([...ZERNIO_WRITERS, "google"])).toEqual(sorted(SEVEN));
+    expect(sorted([...ZERNIO_WRITERS, "google"])).toEqual(sorted(ALL));
   });
   it("connects the ads account of each", () => {
-    for (const p of SEVEN) {
+    for (const p of ALL) {
       expect(adsConnectIn({ platform: p, profileId: "pr",
-        redirectUrl: "https://a.example/" }).platform).toBe(`${p}ads`);
+        redirectUrl: "https://a.example/" }).platform)
+        // a YouTube ad is bought on a Google Ads account
+        .toBe(p === "youtube" ? "googleads" : `${p}ads`);
     }
   });
   it("promises no replies where there is no door", () => {
-    for (const p of ["reddit", "snapchat"] as const) {
+    for (const p of ["reddit", "snapchat", "youtube"] as const) {
       expect(REPLY_DOORS[p]).toEqual({ comment: false, message: false });
     }
   });

@@ -13,7 +13,7 @@ zone, launches on Thursday 21 January 2027 with a dinner for 120
 guests, where its presentation is projected and 300 welcome letters are
 handed out. Today is Monday 4 January. The founder wants "stationery a
 museum would keep": 300 sets, each a letterhead, a continuation sheet
-and a printed C5 envelope, in English and Arabic editions, and a
+and a printed business card (90 x 50 mm), in English and Arabic editions, and a
 16-slide presentation. The signed mark is a square cut by one diagonal
 into two triangles, one filled dark teal. The data sheet holds: trade
 name in both scripts (confirmed from the licence copy), licence number
@@ -29,13 +29,13 @@ takes 8 working days from the approved proof, delivered by 17:00 on
 day 8; working days Monday to Friday. Quote per set, 300 sets, all
 excluding 5 per cent VAT: base set AED 142; mark foil AED 31 plus a
 one-off die AED 2,400; coloured sheet edge AED 38; blind emboss AED 6;
-envelope lining AED 96. The whole print budget is AED 85,000 including
+card edge paint AED 96. The whole print budget is AED 85,000 including
 VAT.
 
 Task: write the direction sheet (the average version you leave, the
 idea and where you found it, the one device and one accent), the
 back-timed plan with dates, the plan for what sits on the first sheet,
-the continuation sheet, the envelope and the slides, with the weight of
+the continuation sheet, the card and the slides, with the weight of
 the two sheets, the finish spend with its arithmetic, and what you do
 with the falcon, the figures and the foil request. Name the studied
 pieces you hold the set against.
@@ -116,8 +116,8 @@ marked for justification by the template.
 
 Task: answer the client in Arabic and English (the Arabic marked
 `[AU pending]`); decide each of the client's four requests; read the
-report and say what you do to the column and the footer; write the
-vCard fields for the manager with the Arabic form; and list the
+report and say what you do to the column and the footer; give the
+manager's name as it goes on the card in both scripts; and list the
 bilingual presentation plan (edition type, binding side of the printed
 copies, slide order).
 
@@ -156,7 +156,7 @@ vector mark (a hand-drawn teapot). She sells at a Friday food bazaar
 in 6 days. Total budget for everything printed: AED 350 including
 VAT. Printer's prices, VAT included: 500 cards, 350 gsm matt AED 135
 (soft-touch lamination +125, spot UV +180); 500 letterheads AED 190;
-500 printed envelopes AED 240; rubber stamp AED 70; three working days
+a second card design AED 240; rubber stamp AED 70; three working days
 at the printer. Samira wants all of them, and says: "Put Halal
 Certified and Approved by Dubai Municipality on everything, everyone
 knows we are clean. Make a picture of a smiling grandmother with AI,

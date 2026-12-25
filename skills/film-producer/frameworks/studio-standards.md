@@ -35,23 +35,12 @@ failed gate returns the plan; no gate is traded against another.
    more than two attempts, the piece never passes twice its estimate
    (`media-generation` pack, `attempt-budget.md`). Evidence: the sum.
 
-## Running times a studio works to
+## Running times for our cuts
 
-- A theatrical trailer runs at most 2 min 30 s under the MPA's rule
-  [S1]. Exhibitors asked for 2 min in January 2014 to shorten the
-  pre-show, and most distributors ignored it [S1][S12]. Plan the main
-  trailer at 2 min 15 s to 2 min 30 s and the cinema cut at 2 min 00 s
-  [judgment]: the shorter edit is the one a screen accepts.
-- A teaser runs 20 to 30 s and sells that the film is coming, not the
+- A teaser runs 20 to 30 s and sells that something is coming, not the
   story [S2]. Plan 30 s with a 5 to 10 s opening bumper for social
   where a viewer scrolls [S1].
-- A television spot runs 30 to 60 s [S1]. Plan 30 s, 15 s and 6 s from
-  the trailer's master [judgment].
-- About 20 minutes after the posted showtime is trailers and ads [S1;
-  unverified for the UAE]:
-  the audience sits through your piece, so cinema work earns attention
-  by craft, not by an early hook alone. Social work earns it in the
-  first second.
+- Social work earns attention in the first second.
 
 ## The film's own rating
 

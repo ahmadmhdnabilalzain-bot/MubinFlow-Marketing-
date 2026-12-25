@@ -72,7 +72,12 @@ export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
   /** The plan's first day and the connection's own name for the ad
    * account, given to the writer at the build. */
   startDate?: string; accountRef?: string;
-  dailyAed: number; days: number; totalAed: number };
+  dailyAed: number; days: number; totalAed: number;
+  /** The most one click may cost, as the ads specialist set it for
+   * this order, and why. Only a platform that bids by the click has
+   * one, and it is not built without it. */
+  bid?: AdsBid };
+export type AdsBid = { aed: number; why: string };
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
 export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
@@ -102,7 +107,9 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   /** A search ad's words: the client sees and approves every one. */
   search?: AdsSearchWords;
   /** A creative that names a shape MUST carry a script of that shape. */
-  shape?: string };
+  shape?: string;
+  /** The link of the client's own film the ad plays. */
+  film?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
 
 /** What the client did in the app. The act source (signed-in) fills
@@ -218,6 +225,9 @@ export interface AdsPorts {
   writers: Partial<Record<AdsPlatform, AdsCampaignPort>>;
   run: AdsRunPort; replies: AdsRepliesPort;
   maySpend(client: string, order: string, step: string): Promise<AdsMoney>;
+  /** The ads specialist's click cap for one line of a plan. */
+  bid?(client: string, order: string, line: AdsPlatformPlan):
+  Promise<AdsBid>;
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }

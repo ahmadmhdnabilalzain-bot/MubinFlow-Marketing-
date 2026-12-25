@@ -68,10 +68,6 @@ Formats (see `frameworks/print.md`, `frameworks/print-finishing.md`)
 - Room-imagery sets: hero, bed, bath, view, a detail, a plan;
   portal and OTA crops differ, so keep each key point inside the
   centre of the frame.
-- Takeaway bags, tent cards, table talkers, in-room directories and
-  wayfinding: one grid, a tokens file, outlet colours.
-- Event and iftar posters: dates and prices at a glance, with the
-  booking route as a QR code tested from print.
 
 Accessibility
 - Menus and websites need readable sizes: body type 11 pt or

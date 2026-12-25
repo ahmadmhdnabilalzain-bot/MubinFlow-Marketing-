@@ -47,6 +47,16 @@
    ]
   },
   "logo-guide": {
+   "intro_plain": [
+    "Everything in this zip is yours to use. Here is ",
+    "how to print the cards and set up your e-mail ",
+    "signature."
+   ],
+   "readme_plain": [
+    "Open guide/index.html first: it explains ",
+    "printing and your e-mail signature. The Arabic ",
+    "guide is guide/ar/index.html."
+   ],
    "inside_7": [
     "letterhead/: your letterhead as Word files, to type your ",
     "letters in; its print-ready PDF files are in print/"
@@ -80,9 +90,10 @@
     "page. It promises no enquiry, booking or sale."
    ],
    "minimums": [
-    "The least your budget must give each platform: TikTok AED 184 ",
-    "a day, LinkedIn AED 37 a day, Snapchat AED 5 a day, Facebook ",
-    "and Instagram AED 2 a day."
+    "The least your budget must give each platform: TikTok ",
+    "AED 184 a day, LinkedIn AED 37 a day, Snapchat AED 5 a ",
+    "day, Facebook and Instagram AED 2 a day, YouTube AED 19 ",
+    "a day."
    ],
    "accountMinimum": [
     "Facebook and Instagram, Google Search, X and Reddit may set their ",
@@ -186,6 +197,35 @@
    ],
    "fileFor.reddit": [
     "Your file for Reddit: a picture (JPEG or PNG)."
+   ],
+   "platform.youtube": [
+    "YouTube"
+   ],
+   "logoAdd": [
+    "Add your logo, for YouTube"
+   ],
+   "fileFor.youtube": [
+    "Your file for YouTube: your logo, square (1:1), 128 ",
+    "pixels or more (JPEG or PNG, at most 5 MB)."
+   ],
+   "needs.youtube-film.ask": [
+    "The link of your film on your own YouTube channel"
+   ],
+   "needs.youtube-film.help": [
+    "Open the film on YouTube and copy its address."
+   ],
+   "needs.youtube-site.ask": [
+    "The website address a click on the ad opens"
+   ],
+   "needs.youtube-site.help": [
+    "It begins https://"
+   ],
+   "needs.youtube-own.ask": [
+    "Is this film yours to advertise?"
+   ],
+   "needs.youtube-own.help": [
+    "Answer yes only if you own it, or have the right to use ",
+    "everything in it in an advert."
    ]
   },
   "app-logo": {
@@ -616,6 +656,11 @@
    ],
    "english-and-arabic": [
     "English and Arabic"
+   ],
+   "tick-where-you-want-to-post": [
+    "Tick where you want to post and give each handle. ",
+    "On Instagram and Facebook, each post ",
+    "is also shared as a story."
    ]
   },
   "app-pages": {
@@ -631,6 +676,77 @@
    ]
   },
   "intake-logo-identity": {
+   "q.aboutAr": [
+    "If you chose Arabic: write that description of your business ",
+    "in Arabic, in your own words."
+   ],
+   "q.servicesAr": [
+    "If you chose Arabic: list the same services in Arabic, one ",
+    "for each, in the same order."
+   ],
+   "q.addressAr": [
+    "If you chose Arabic: write that address in Arabic."
+   ],
+   "q.authorityAr": [
+    "If you chose Arabic and gave a licence: write the name of ",
+    "the issuing authority in Arabic, as on your licence."
+   ],
+   "hold.arabic": [
+    "Before you pay: your files print {line} in Arabic. Please ",
+    "write it in your own words; we do not translate it."
+   ],
+   "line.name": [
+    "your business name"
+   ],
+   "line.legal": [
+    "your legal name"
+   ],
+   "line.about": [
+    "the description of your business"
+   ],
+   "line.services": [
+    "each of your services"
+   ],
+   "line.address": [
+    "your address"
+   ],
+   "line.authority": [
+    "the licensing authority"
+   ],
+   "q.stampYes": [
+    "Your stamp will carry your legal name, licence number and ",
+    "authority, exactly as in the list you approve. Shall we make ",
+    "it with those words? Yes or no."
+   ],
+   "q.wordingApproved": [
+    "Is the public wording for your cards and documents approved ",
+    "for use? We need your yes before you pay."
+   ],
+   "stamp.words": [
+    "Stamp, reading exactly: {words}"
+   ],
+   "stamp.long": [
+    "Stamp: not in this delivery. Your trade name, licence number ",
+    "and authority make a line too long to show whole. Give the ",
+    "authority by its short name."
+   ],
+   "stamp.waits": [
+    "Stamp: not in this delivery. It waits for your licence ",
+    "number and authority and your yes to the exact words it will ",
+    "carry."
+   ],
+   "health.stated": [
+    "Public wording: you state it is approved for use."
+   ],
+   "hold.english": [
+    "We also need your business name in English: a logo in Arabic ",
+    "only is not made yet."
+   ],
+   "hold.health": [
+    "Before you pay: a health business needs to state that the ",
+    "public wording for its cards and documents is approved for ",
+    "use."
+   ],
    "q.usages": [
     "Where will the logo appear: cards, stamp, letterhead, ",
     "presentation, app icon, social avatar?"
@@ -780,9 +896,6 @@
    "lines.direction-silence": [
     "We did not hear from you, so we are using the idea we recommended: ",
     "{idea}"
-   ],
-   "lines.answer": [
-    "{answer}"
    ],
    "lines.comment-noted": [
     "We have your note. Your post is unchanged: approve it, or tell us ",
@@ -1068,6 +1181,27 @@
    "ui.hint": [
     "Tell us what to change. Each post has one free round of ",
     "changes."
+   ],
+   "lines.payment": [
+    "Your brief is confirmed. Pay for your content package ",
+    "to start."
+   ],
+   "lines.revision-used": [
+    "This post has had its free round of changes. We would be ",
+    "glad to make you a new post instead."
+   ],
+   "lines.delivery": [
+    "All your posts are approved. Download your content ",
+    "package from your order page. It holds every post, its ",
+    "pictures, a schedule and a short guide on using them. ",
+    "We schedule each one on the accounts you connect."
+   ],
+   "guide.steps_title": [
+    "To post one yourself elsewhere"
+   ],
+   "guide.own": [
+    "Once you approve a post, we schedule it on the accounts ",
+    "you connect. Every post is yours to use as you wish."
    ]
   },
   "ads-order": {
@@ -1704,6 +1838,14 @@
    "fix.store-price-mismatch": [
     "Make the markup read the same price the shopper ",
     "sees."
+   ],
+   "report.gsc.none": [
+    "Google Search Console is not connected, so there are no ",
+    "clicks, impressions or positions to show."
+   ],
+   "report.gsc.failed": [
+    "Google Search Console is connected but could not be read this ",
+    "month, so no figures are shown."
    ]
   },
   "site-frame": {
@@ -2267,6 +2409,10 @@
    "figNone": [
     "We could not read what was spent since {since}, so no sum ",
     "is shown. You approved AED {limit}."
+   ],
+   "filmNotShown": [
+    "The film and your logo are not shown here. Your ad plays",
+    " this film, with your logo:"
    ]
   },
   "ads-report": {
@@ -2278,6 +2424,10 @@
     "Your first month of ads is complete ({from} to {to}). We ",
     "could not read the figures of your ad platforms, so none is ",
     "shown here, your spend included."
+   ],
+   "wholeAccount": [
+    "The earlier figures are your whole ad account, not only ",
+    "ads like ours. "
    ]
   },
   "ads-roi": {
@@ -2298,6 +2448,19 @@
   "platforms": {
    "reddit": [
     "Reddit"
+   ],
+   "youtube": [
+    "YouTube"
+   ]
+  },
+  "ads-preview": {
+   "film": [
+    "the film is not shown here: {link}"
+   ]
+  },
+  "social-report-roi": {
+   "enquiriesNone": [
+    "Enquiries: not measurable yet."
    ]
   }
  }

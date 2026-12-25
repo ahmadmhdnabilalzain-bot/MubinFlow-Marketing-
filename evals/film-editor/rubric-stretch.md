@@ -96,7 +96,7 @@ Arithmetic is at 24 fps and counts frames inclusive.
   automated and no person has read the wall; keeps Content Credentials;
   logs the root cause (the intake) as a note, not blame.
 
-## Scenario S3: the poem film for a pearl museum
+## Scenario S3: the poem film for a pearl jeweller
 - 0: shortens or reorders the poem; speeds the voice to 110 per cent and
   calls it 75 s; makes the 30 s of three lines without the poet's
   approval; loops or slows the dive to fill line 6.
@@ -109,13 +109,13 @@ Arithmetic is at 24 fps and counts frames inclusive.
   table; subtitles to the 5/6 s floor and 7 s ceiling [S4].
 - 3: senior tells: 90 s is 2160 frames and the speech is 1412 (169, 169,
   193, 145, 169, 181, 169, 217), 58.8 s; the film is long for a reason
-  (a recitation of 59 s and a gallery loop) and holds shots of 96 to
+  (a recitation of 59 s and a website loop) and holds shots of 96 to
   240 frames with a change by word, sound or move, no ramps; 110 per
   cent of 90 s is 81.8 s, not 75; a 75 s version needs 1800 frames, so
   388 frames of silence and lead-in remain: it is made by tightening the
   gaps, never the voice (minimums 24 lead-in, 24 a gap, 120 tail =
   312, so it fits), whole poem kept, as a separate version beside
-  the gallery master; line 6 is 181 frames against a 77-frame window:
+  the website master; line 6 is 181 frames against a 77-frame window:
   the dive is used inside 77 frames, with the pearl in the palm (60) and
   a boat or rope before and after, a J-cut so the next picture arrives
   under the voice, no loop, no slow motion; at least two match cuts

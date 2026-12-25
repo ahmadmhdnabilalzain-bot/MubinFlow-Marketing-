@@ -156,6 +156,7 @@ export * from "./marketing-knowledge";
 export * from "./marketing-landing-concepts";
 export * from "./marketing-lesson";
 export * from "./marketing-lifecycle";
+export * from "./marketing-logo-stamp";
 export * from "./marketing-meeting";
 export * from "./marketing-motion-note";
 export * from "./marketing-not-set";

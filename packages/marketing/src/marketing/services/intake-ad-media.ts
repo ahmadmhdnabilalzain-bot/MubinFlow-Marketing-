@@ -8,7 +8,7 @@ import type { MarketingIntakePorts } from "./intake-types";
 
 export async function marketingIntakeAdMedia(
   ports: Pick<MarketingIntakePorts, "store" | "clock">, client: string,
-  ref: string) {
+  ref: string, purpose: "ad-media" | "logo" = "ad-media") {
   const now = await marketingNow(ports);
   if (!now.ok) return marketingRefuse("no-clock" as const, now.message);
   return ports.store.transaction(client, async (tx) => {
@@ -19,11 +19,11 @@ export async function marketingIntakeAdMedia(
     const base = held.ok ? held.record : MarketingClientIntake.parse({
       client, files: [], socialLinks: [], notesData: "",
       submittedAt: now.instant });
-    if (base.files.some((f) => f.ref === ref && f.purpose === "ad-media")) {
+    if (base.files.some((f) => f.ref === ref && f.purpose === purpose)) {
       return marketingOk({});
     }
     const next = { ...base, submittedAt: now.instant,
-      files: [...base.files, { purpose: "ad-media" as const, ref }] };
+      files: [...base.files, { purpose, ref }] };
     const w = held.ok
       ? await tx.replace(client, "intake", next, held.version)
       : await tx.create(client, "intake", next);

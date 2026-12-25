@@ -66,6 +66,11 @@
    "id": "client.services.website.name",
    "ar": "تصميم وبناء المواقع",
    "en": "Website Design & Build"
+  },
+  {
+   "id": "client.services.profile.name",
+   "ar": "ملف الشركة وأدوات الأعمال",
+   "en": "Company Profile & Business Kit"
   }
  ],
  "date": "2026-12-21T05:17:57.594Z",

@@ -15,9 +15,10 @@ export function clientAssets(h: ProdHost) {
     const out: (AdsFile & { ref: string })[] = [];
     const mine = (await intake(client))?.files ?? [];
     for (const f of [...mine].reverse()) {
-      if (f.purpose !== "ad-media") continue;
+      if (f.purpose !== "ad-media" && f.purpose !== "logo") continue;
       const got = await adsFileOf(h.ports.files, client, f.ref);
-      if (got) out.push({ ...got, ref: f.ref });
+      if (got) out.push({ ...got, ref: f.ref,
+        ...(f.purpose === "logo" ? { logo: true } : {}) });
     }
     return out;
   };

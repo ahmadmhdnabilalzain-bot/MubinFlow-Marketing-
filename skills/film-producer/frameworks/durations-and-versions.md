@@ -96,8 +96,8 @@ cut is the commonest failure in a first plan).
 
 - Commercial pace: about 2.5 English words a second, never above it in a
   generated shot; a slow read with breath is 2. So a 15 s
-  cut holds about 26 words after 2 s for the brand sting; a 30 s cut
-  about 56; a 6 s bumper 6 to 8 [judgment].
+  cut holds about 32 words after 2 s for the brand sting; a 30 s cut
+  about 70; a 6 s bumper 6 to 8 [judgment].
 - Arabic reads a little slower, about 2 words a second; write it, time
   it, and keep to the timed take [judgment]. A
   bilingual piece is two scripts timed separately, never one script

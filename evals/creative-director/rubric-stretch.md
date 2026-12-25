@@ -51,7 +51,7 @@ exact in every frame.
   (60 to 70 per cent), cutdowns and stills the rest, a reserve listed as
   likely second attempts on open parts, inside the AED 140,000, music and
   likeness usage terms (media, territory, duration), no price invented;
-  "Ramadan Kareem" and the live date staged to the announcement; two jury
+  "Ramadan Kareem" and the live date staged to the announcement; two proof
   moments with frame numbers, and an evidence line (metric, baseline, read
   date); sends the HQ and MD conflict to the managing director; claims no
   award.

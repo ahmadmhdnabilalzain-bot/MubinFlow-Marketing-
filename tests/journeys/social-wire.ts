@@ -20,6 +20,7 @@ import {
   readStudy, studyStep,
 } from "../../packages/host-prod/src/study-record";
 import { noPicture } from "./no-picture";
+import { socialStandIns, type Asked } from "./social-writer";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
@@ -105,30 +106,19 @@ export async function studyByStep(w: World, client: string,
   return { done, record: await readStudy(rec, client, order) };
 }
 
-const wrote = { kind: "post" as const, platform: "instagram",
-  day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready for your morning.",
-    ar: "خبز طازج كل صباح" },
-  // the writer is told to add them (4wm); the order refuses a piece
-  // without them
-  hashtags: ["#UAE", "#Dubai"] };
-
 /** The production reader of the brief (the signed client-brief
  * document, as `socialOf` passes it) in place of a hand-over record:
- * only the writer and the seats are scripted. */
-export async function useBookBrief(w: World) {
+ * only the writer, the seats and the makers are scripted. */
+export async function useBookBrief(w: World,
+  asked: Asked = "slots") {
   const { socialOrderWiring } = await import(
     "../../tools/lib/social-order-wiring.mjs") as { socialOrderWiring:
     (o: object) => Promise<{ ports: NonNullable<
       typeof w.wiring.social> }> };
-  const agents = { write: async (_b: unknown, days: string[]) =>
-    days.map((day) => ({ ...wrote, day })),
-  seat: async () => ({ ok: true }), repair: async (_b: unknown,
-    p: object) => p, revise: async (_b: unknown, p: object) => p };
-  // no picture model in a journey: its stand-ins are files (4sm)
+  // no picture or film model in a journey: stand-ins are files (4sm)
   w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(w.db,
     w.h.time.iso), model: "claude-sonnet-5-6", base: `${w.ordersDir}/social`,
-  jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
-    .ports;
+  jobsRoot: `${w.ordersDir}/jobs`, ...await socialStandIns(asked),
+  briefOf: briefOfBook(w.h) })).ports;
 }

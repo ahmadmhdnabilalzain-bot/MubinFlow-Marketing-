@@ -50,16 +50,16 @@ No; it has not earned the awareness; keep one luxury cue and use offers.
 
 When should you not endorse?
 
-When the master name does not add credibility to the sub-brand. `brand-
-architecture-naming.md` [S15244].
+When the master name does not add credibility to the sub-brand.
+`brand-architecture.md` [S15244].
 
 ### Q48 (selection)
 
 A new coffee capsule line from a roaster. Branded house, endorsed or house of
 brands?
 
-Endorsed: trust transfers and the line needs its own personality. `brand-
-architecture-naming.md`.
+Endorsed: trust transfers and the line needs its own personality.
+`brand-architecture.md`.
 
 ### Q49
 

@@ -7,7 +7,8 @@ import type { AdsState } from "./ads-order";
 /** The mark of one ad's words, media and round of change. */
 export const adMark = (c: AdsCreative, rounds: number): string =>
   createHash("sha256").update(JSON.stringify([rounds, c.text,
-    c.search ?? null, c.media ?? null])).digest("hex").slice(0, 16);
+    c.search ?? null, c.media ?? null,
+    ...(c.film ? [c.film] : [])])).digest("hex").slice(0, 16);
 
 /** A change is asked for and not yet taken up, or is being written. */
 export const adChanging = (s: AdsState, acts: AdsAct[], id: string):

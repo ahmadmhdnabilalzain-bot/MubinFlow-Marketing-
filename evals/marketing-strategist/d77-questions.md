@@ -87,11 +87,9 @@ the time.
 File: `frameworks/test-and-learn.md`
 
 ### D77-Q16 (core)
-What four price questions does the price meter ask, in order?
-
-Expected: Too cheap to
-trust, a bargain, getting expensive, too expensive.
-
+Which pricing method finds the best mix of features, and how many
+respondents does it want?
+Expected: Conjoint, with 200 or more.
 File: `library/g9/price-research.md`
 
 ### D77-Q17 (expert)

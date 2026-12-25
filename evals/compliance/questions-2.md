@@ -10,8 +10,8 @@ File: healthcare-advertising.md
 
 ### Q44: Which body approves medical product adverts now, and may paid voices
   promote them?
-Expected: The Emirates Drug Establishment; promotion of medical
-  products is banned.
+Expected: The advert needs the Emirates Drug Establishment's approval
+  first; we book no paid voices for them.
 File: healthcare-advertising.md
 
 ### Q45: A clinic wants an offer on a named botox brand plus a patient reel.

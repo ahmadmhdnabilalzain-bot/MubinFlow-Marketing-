@@ -7,7 +7,7 @@ description: >-
   presentation, the card as an object, each edition designed in its own
   language (the order's choice) with shaped Arabic and justified Arabic by
   kashida, the client data sheet with a status per field, the confirm gate,
-  vCard and QR, letterhead, presentation, editable sources and print
+  QR, letterhead, presentation, editable sources and print
   hand-off. Load to plan, lay out, compare two directions, check or hand off
   any kit item, including the business cards, email signatures and stamp of
   the logo package.
@@ -159,12 +159,8 @@ templates, check them, and hand them to the Creative Director.
 - [Business card](playbooks/make-the-business-card.md): read for a card,
   and for which line is read first; "reading order", "which side
   first", "what do they see first", "test the card" (blind panel).
-- [vCard and QR](playbooks/make-the-vcard-and-qr.md): read for either;
-  "contacts sort wrongly", "alphabetical order", "Al before the name",
-  "passport spelling", "three spellings" (`SORT-AS`); "Arabic and
-  English name", "ALTID", "LANGUAGE".
-- [vCard registry](library/m7/vcard-property-registry.md): which property
-  or parameter; `N` has seven components; second language, address.
+- [QR code](playbooks/make-the-qr-code.md): read before a code goes on
+  print: size, quiet zone, contrast, test scan.
 - [Letterhead](playbooks/make-the-letterhead.md): sizes, Word, print PDF.
   [Email signature](playbooks/make-the-email-signature.md).
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).

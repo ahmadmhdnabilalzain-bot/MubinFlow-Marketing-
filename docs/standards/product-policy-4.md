@@ -233,12 +233,12 @@ performance-dashboard, performance-report, client-report, client-update,
 escalation, sop, usage-report, meeting-notes.
 
 #### `organic-social`
-Organic social: available.
+Social media content creation: available.
 Documents: content-calendar, video-brief, trend-watch, publishing-log,
 social-report.
 
 #### `paid`
-Paid media: available.
+Paid ads management: available.
 In scope when any part is: paid-social, paid-search.
 Documents: assessment-paid, paid-media-plan, campaign-build, paid-report,
 community-rules, engagement-log.
@@ -254,7 +254,7 @@ Part of: paid.
 Documents: none.
 
 #### `search-optimisation`
-SEO, GEO, AEO, AIO and SXO: available.
+SEO, GEO and related services: available.
 Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`
@@ -263,14 +263,14 @@ In scope when any of: search-optimisation, paid-search.
 Documents: keyword-map.
 
 #### `website`
-Website: available.
+Website Design & Build: available.
 Documents: assessment-website, qa-report, cro-audit, website-brief,
 website-concept, concept-preview, concept-cards, card-preview, council-record,
 website-concept-pictures, website-motion-choice, website-copy, website-visuals,
 website-design, website-motion, website-build, website-launch.
 
 #### `logo-identity`
-Logo and identity: available.
+Logo & Brand Identity: available.
 Documents: logo-brief, logo-routes, business-kit.
 
 ## Conditional needs

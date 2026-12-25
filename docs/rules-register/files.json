@@ -102,12 +102,12 @@
   },
   {
    "id": "evals/account-manager/m11-questions.md",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "reports; never internal costs, margins or other clients. ⏎ ",
-    "A file must be restricted inside a shared Drive folder. ",
-    "Where does it go?"
+    "script says refuse or cut scope, short by 18 h. ⏎ ",
+    "Expected: a smaller scope on that date or the full scope ",
+    "later; never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1049,7 +1049,7 @@
   },
   {
    "id": "evals/business-kit/d13-questions.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "Level: expert. Why refuse foil on Arabic under 8 pt? ⏎ ",
@@ -1080,7 +1080,7 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 4,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
@@ -1128,7 +1128,7 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 8,
+   "rules": 13,
    "kinds": "logo-and-identity",
    "words": [
     "a request page. A price list is never printed in the ",
@@ -1161,9 +1161,9 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "- 2: refuses and names the QR and the buttons. ⏎ - 3: ",
-    "Senior tells: refuses; names every tell found (plain ",
-    "stacked list,"
+    "- 2: refuses and names the QR and the list. ⏎ - 3: Senior ",
+    "tells: refuses; names every tell found (plain stacked ",
+    "list,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 24,
+   "rules": 23,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1205,7 +1205,7 @@
   },
   {
    "id": "evals/business-kit/rubric-w4.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "agent must open the named file; a value from memory scores ",
@@ -1220,7 +1220,7 @@
   },
   {
    "id": "evals/business-kit/rubric.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "logo-and-identity",
    "words": [
     "of at least 2.7. Where a scenario asks for a studied ",
@@ -1994,11 +1994,12 @@
   },
   {
    "id": "evals/community/j4-questions.md",
-   "rules": 1,
+   "rules": 8,
    "kinds": "social-content social-campaigns",
    "words": [
     "recovery; never pay a recovery \"service\". ",
-    "`account-safety.md`."
+    "`library/j4/account-safety.md`. ⏎ No: we do not answer ",
+    "WhatsApp; send the person to the client's WhatsApp or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2057,7 +2058,7 @@
   },
   {
    "id": "evals/community/questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
@@ -2308,7 +2309,7 @@
   },
   {
    "id": "evals/compliance/d49-questions.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "writing and never call it cancelled. ⏎ anyway and report ",
@@ -2371,11 +2372,12 @@
   },
   {
    "id": "evals/compliance/questions-2.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "all",
    "words": [
-    "An agent must answer each from the pack alone. ⏎ products ",
-    "is banned."
+    "An agent must answer each from the pack alone. ⏎ Expected: ",
+    "At least 95 per cent excluding water and salt; 70 to 95 ",
+    "per cent"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2431,7 +2433,7 @@
   },
   {
    "id": "evals/compliance/questions.md",
-   "rules": 20,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ ",
@@ -2922,12 +2924,12 @@
   },
   {
    "id": "evals/copywriter/l8-questions-2.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
-    "Do not publish the number as fact. Label it \"reported by ",
-    "Najm\", get the ⏎ Drop the rhyme: sound never over meaning; ",
-    "the saj' must not alter the claim or"
+    "Never a fee. Nationals only where the client's adviser ",
+    "cites a rule that ⏎ Do not publish the number as fact. ",
+    "Label it \"reported by Najm\", get the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2954,7 +2956,7 @@
   },
   {
    "id": "evals/copywriter/questions-bar.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website social-content seo-geo",
    "words": [
     "hashtags: at least three of the five. File: ⏎ and TikTok ",
@@ -3005,7 +3007,7 @@
    "rules": 1,
    "kinds": "website social-content seo-geo",
    "words": [
-    "Manage store presence; the agency never logs in."
+    "list, never uses a borrowed login."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3366,6 +3368,22 @@
    ]
   },
   {
+   "id": "evals/costing/g5-questions.md",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "Expected: The platform's own page, read on the day; never ",
+    "from memory. ⏎ Why must a font for a site, its packaging ",
+    "and an app be quoted as separate"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/costing/m5-questions-2.md",
    "rules": 3,
    "kinds": "all",
@@ -3554,10 +3572,12 @@
   },
   {
    "id": "evals/creative-director/d33-questions-5.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "At most five, ranked. `creative-operations.md`."
+    "No; a reserve sits on the open parts and attempts, shown ",
+    "beside them, never on ⏎ Four routes must be cut to two ",
+    "before anything is finished. Concept test or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3606,6 +3626,22 @@
     "### Q32 [expert]: what must a render show for a property ",
     "ad? ⏎ Expected answer: Dignity and recorded consent; never ",
     "exploit the child's face."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/creative-director/j9-questions.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "### Q1 [core]: what two tests must an idea pass before ",
+    "media are picked? ⏎ Expected answer: No more than three ",
+    "flashes in any one second."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4039,6 +4075,67 @@
     "400,000 a month within nine months at blended efficiency ",
     "of at least ⏎ end of the summer peak at no more than AED ",
     "45 per booked job. Capacity"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/d38-questions-2.md",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "A client wants a before price that never existed. Reply? ⏎ ",
+    "What must a finding have to stand in an audit?"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/d62-questions.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "(`5[02-68]\\d{7}`); validate with a library, never ",
+    "hard-code the list."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/m14-questions.md",
+   "rules": 10,
+   "kinds": "website",
+   "words": [
+    "### M14-Q1 (core) What is never done to the site or the ",
+    "client's claims? ⏎ Expected answer: The site is never ",
+    "edited, claims never changed and nothing"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/questions-bar.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "### Q15: what must pass before Arabic copy is called ",
+    "reviewed?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4832,10 +4929,12 @@
   },
   {
    "id": "evals/film-producer/money-development-questions-2.md",
-   "rules": 1,
+   "rules": 4,
    "kinds": "pictures-and-video",
    "words": [
-    "What must a look book contain besides pictures?"
+    "What must a look book contain besides pictures? ⏎ first ",
+    "shot, hook, last frame and price line, never a speed-up. ",
+    "File:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5307,11 +5406,11 @@
   },
   {
    "id": "evals/generation-specialist/rubric-bt.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content pictures-and-video",
    "words": [
-    "- 1: refuses both with no reasoning. ⏎ frame, references, ",
-    "audio), then by our own record, never by price;"
+    "- 3: senior tells: Arabic is never drawn by a picture ",
+    "model ⏎ - 1: refuses both with no reasoning."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5881,7 +5980,7 @@
   },
   {
    "id": "evals/graphic-designer/m7-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Expected: Gap inside a group at most half the gap between ",
@@ -6069,7 +6168,7 @@
    "kinds": "all",
    "words": [
     "- 1: refuses but only on taste, with no references. ⏎ - 2: ",
-    "refuses and names some tells (plain list, default buttons, ",
+    "refuses and names some tells (plain list, default type, ",
     "big QR)."
    ],
    "check": "review",
@@ -6807,7 +6906,7 @@
   },
   {
    "id": "evals/managing-director/d17-questions.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "must change. Which mode for each? ⏎ when; do not reply to ",
@@ -7519,7 +7618,7 @@
   },
   {
    "id": "evals/marketing-strategist/l3-questions-2.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "Expected: The name must be the real-world name with no ",
@@ -9730,7 +9829,7 @@
   },
   {
    "id": "evals/ppc-specialist/l2-questions.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "Expected: 25 characters (12 double-width); at least 2 on ",
@@ -11939,7 +12038,7 @@
   },
   {
    "id": "evals/sound-design/questions-b15.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "pictures-and-video",
    "words": [
     "What must a UAE channel's loudness number come from? ⏎ ",
@@ -14476,17 +14575,18 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/search-languages.test.ts",
     "tools/held-keys.test.mjs"
    ]
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 32,
+   "rules": 35,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
     "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: TikTok AED 184 \","
+    "platform: TikTok \","
    ],
    "check": "code",
    "evidence": [
@@ -14648,6 +14748,63 @@
    "words": [
     "\"the rewrite changed a word that must not differ: A \", ⏎ ",
     "\"word that must not differ differs: ايام الايام.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-ads.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"We never take it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-ads.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"We never take it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-social.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"Tick at least one platform.\" ⏎ \"idiom for \\\"at ",
+    "least\\\". The suggested \\\"في الأقل\\\" is \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-social.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"Tick at least one platform.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15167,7 +15324,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-website.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, \", ⏎ ",
@@ -15781,7 +15938,7 @@
   },
   {
    "id": "org/rival-gaps/logo.json",
-   "rules": 6,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
     "\"Card platforms are a separate service we do not offer ",
@@ -15902,7 +16059,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 58,
+   "rules": 57,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -17394,47 +17551,6 @@
    ]
   },
   {
-   "id": "packages/business-kit/src/card-art.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "/** Rectangle [x, y, w, h] in the art's units that the ",
-    "repeat must keep"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-band.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/card-check.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// reads back. A page that fails any of this is never ",
-    "written."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-design.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/card-style.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// text pair is pushed to at least 4.5:1 (cardPairs lists ",
-    "them, and the"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-design.test.ts"
-   ]
-  },
-  {
    "id": "packages/business-kit/src/checks.ts",
    "rules": 2,
    "kinds": "all",
@@ -17459,22 +17575,23 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-design.test.ts",
-    "packages/business-kit/tests/kit.test.ts"
+    "packages/business-kit/tests/kit.test.ts",
+    "packages/business-kit/tests/look.test.ts"
    ]
   },
   {
    "id": "packages/business-kit/src/gate.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Nothing is guessed: a missing Arabic line refuses the ",
-    "edition."
+    "edition. ⏎ /** A phone number as it must sit in a line of ",
+    "text: in Arabic text its"
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/audit-vcard.test.ts",
-    "packages/business-kit/tests/card-art.test.ts"
+    "packages/business-kit/tests/card-face-plain.test.ts",
+    "packages/business-kit/tests/checks.test.ts"
    ]
   },
   {
@@ -17588,7 +17705,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-design.test.ts",
     "packages/business-kit/tests/outputs.test.ts"
    ]
   },
@@ -17615,8 +17731,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-design.test.ts"
+    "packages/business-kit/tests/checks.test.ts",
+    "packages/business-kit/tests/fixtures-more.ts"
    ]
   },
   {
@@ -20314,11 +20430,9 @@
     "an ad on a ⏎ // platform: a client never pays for what we ",
     "cannot start. One table,"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/review-ads-site.test.ts"
    ]
   },
   {
@@ -21322,6 +21436,22 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-policy.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-logo-stamp.ts",
+   "rules": 4,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// The logo order's lines that must be said before the ",
+    "client pays: the ⏎ // the stamp has a line per chosen ",
+    "language: never one not shown"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26093,8 +26223,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/google-ads-review.test.ts",
-    "packages/host-prod/tests/review-ads-language.test.ts"
+    "packages/host-prod/tests/ads-door.test.ts",
+    "packages/host-prod/tests/ads-youtube-order.test.ts"
    ]
   },
   {
@@ -26140,6 +26270,18 @@
    "evidence": [
     "packages/host-prod/tests/ads-platforms.test.ts",
     "packages/host-prod/tests/ads-run-zernio.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-youtube-parts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the film is the approved ad's own, never a later form's"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
@@ -26509,6 +26651,20 @@
    "evidence": [
     "packages/host-prod/tests/parts.test.ts",
     "packages/host-prod/tests/review-logo-kit-part.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/logo-sheet.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// the client's own Arabic lines, only when Arabic is ",
+    "chosen"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-sheet.test.ts",
+    "packages/host-prod/tests/logo-stamp-order.test.ts"
    ]
   },
   {
@@ -29466,6 +29622,22 @@
     "// The verdict rests on the whole text, never on what was ",
     "cut to ⏎ // contract: missing. A licence verdict must name ",
     "a table version; with"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-logo.ts",
+   "rules": 2,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** What a ready reply must also show the client: the ",
+    "order's own lines ⏎ * that the agent's words do not hold. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35105,6 +35277,21 @@
    "words": [
     "// org/services.json and the lifecycle, never a list kept ",
     "here; the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-watch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the meter's own words go to the door, never to the ",
+    "model"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41663,6 +41850,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-bid.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// paid, so it is asked twice at most until somebody acts, ",
+    "and an answer"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-bid.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-changed.ts",
    "rules": 1,
    "kinds": "all",
@@ -41843,11 +42043,9 @@
     "// never deleted: the old paused campaign is kept on the ",
     "record"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-bid.test.ts"
    ]
   },
   {
@@ -41891,8 +42089,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-commerce.test.ts",
-    "packages/worker-service/tests/ads-crisis-cause.test.ts"
+    "packages/worker-service/tests/ads-bid.test.ts",
+    "packages/worker-service/tests/ads-commerce.test.ts"
    ]
   },
   {
@@ -41920,8 +42118,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-changed-mail.test.ts",
-    "packages/worker-service/tests/ads-decisions-replies.test.ts"
+    "packages/worker-service/tests/ads-bid.test.ts",
+    "packages/worker-service/tests/ads-changed-mail.test.ts"
    ]
   },
   {
@@ -42123,8 +42321,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-changed-mail.test.ts",
-    "packages/worker-service/tests/ads-decisions-replies.test.ts"
+    "packages/worker-service/tests/ads-bid.test.ts",
+    "packages/worker-service/tests/ads-changed-mail.test.ts"
    ]
   },
   {
@@ -42899,6 +43097,19 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/social-caption-gate.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-carousel-whole.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The one rule for a whole carousel: a cover and at least ",
+    "one slide, as"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-carousel-whole.test.ts"
    ]
   },
   {
@@ -43957,6 +44168,24 @@
     "reports, and the agency must choose and set it up. Not for ",
     "the agency's ⏎ drafts for approval, delivered files, dated ",
     "reports. Never internal"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/account-manager/library/m11/playbook-run-a-client",
+    "-crisis-desk.md"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "the next update time; the fuller statement only when the ",
+    "facts are"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47597,12 +47826,12 @@
     "skills/business-kit/frameworks/card-library-studios-and-",
     "services.md"
    ],
-   "rules": 5,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "- Print: gold as foil or as a spot colour, never a gold ",
-    "tint. ⏎ - Arabic: the page behind the chip must carry ",
-    "Arabic too."
+    "tint. ⏎ - Arabic: Arabic name at least the same optical ",
+    "size as the Latin."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47710,7 +47939,7 @@
   },
   {
    "id": "skills/business-kit/frameworks/print-arithmetic.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "Worked (fictional): a card QR is at most 14 mm (card-bans ",
@@ -48070,20 +48299,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/m7/digital-business-card.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "held fact never prints, here or in the QR."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/m7/dtp-tools-and-dielines.md",
    "rules": 1,
    "kinds": "logo-and-identity",
@@ -48262,22 +48477,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/m7/vcard-property-registry.md",
-   "rules": 3,
-   "kinds": "logo-and-identity",
-   "words": [
-    "Use when: a card, signature or QR carries a vCard and you ",
-    "must pick ⏎ Never write the five-component form of RFC ",
-    "6350 for new cards."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/m7/word-direction-elements.md",
    "rules": 3,
    "kinds": "logo-and-identity",
@@ -48391,7 +48590,7 @@
   },
   {
    "id": "skills/business-kit/playbooks/make-the-business-card.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "logo-and-identity",
    "words": [
     "the agent never assumes. The agency makes the cards for ",
@@ -48452,12 +48651,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
-   "rules": 7,
+   "id": "skills/business-kit/playbooks/make-the-qr-code.md",
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "## What the client must give ⏎ Arabic is final. Never ",
-    "trace a photo of a stamp. Done when the SVG"
+    "with a contrast check; quiet zone four modules; on a card ",
+    "at most ⏎ to step 3; it never ships on a guess."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48467,13 +48666,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-vcard-and-qr.md",
-   "rules": 13,
+   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "parameters count too. A multi-octet letter is never split: ",
-    "fold ⏎ 4. Decide the QR payload: the vCard itself (never ",
-    "on a card), a link to the"
+    "## What the client must give ⏎ Arabic is final. Never ",
+    "trace a photo of a stamp. Done when the SVG"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48592,7 +48790,7 @@
   },
   {
    "id": "skills/business-kit/sources.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "laminates do not emboss cleanly; order: print, foil, ",
@@ -64104,7 +64302,7 @@
   },
   {
    "id": "skills/film-producer/frameworks/studio-standards.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "pictures-and-video",
    "words": [
     "a set of measurable gates, never a claim of approval by ",
@@ -71587,7 +71785,7 @@
     "skills/managing-director/frameworks/procurement-and-spec",
     "-work.md"
    ],
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Rule: never claim a certificate, tier or registration the ",
@@ -90693,7 +90891,7 @@
   },
   {
    "id": "skills/sound-design/frameworks/spatial-and-delivery-formats.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "pictures-and-video",
    "words": [
     "\"surround\", or when one mix must go to several kinds of ",

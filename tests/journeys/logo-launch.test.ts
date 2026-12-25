@@ -35,6 +35,8 @@ const SAY: Record<Lang, string[]> = {
     "Shop sign, boxes and Instagram.", "Confirmed"],
   ar: ["نخبز كعكًا مخصصًا.", "دافئ وودود ومرح قليلًا.",
     "لافتة المحل والعلب وإنستغرام.", "تم التأكيد"] };
+const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
+  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
 const FLOOR = (l: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: l === "en" ? "Custom cakes for families in Dubai"
@@ -45,14 +47,18 @@ const FLOOR = (l: Lang) => [
     : "يُخبز في الصباح نفسه" },
   { field: "feel", value: l === "en" ? "warm, friendly, a little playful"
     : "دافئ وودود ومرح قليلًا" },
-  { field: "names", value: l === "en" ? "Demo Bakery" : "مخبز ديمو" },
+  { field: "names", value: "Demo Bakery / مخبز ديمو" },
   { field: "usages", value: l === "en" ? "Shop sign, boxes, Instagram"
     : "لافتة المحل والعلب وإنستغرام" },
   { field: "language", value: "English and Arabic" },
   { field: "approver", value: "Noor approves within a day" },
   { field: "files", value: "SVG and PNG" },
   { field: "launch", value: "Sunday 3 January" },
-  { field: "licence", value: "Trade licence 1234567, Dubai" }];
+  { field: "licence", value: "Trade licence 1234567, Dubai" },
+  // what both languages' files print, in the client's own words
+  { field: "services", value: "Custom cakes, Cupcakes" },
+  ...Object.entries(OWN_ARABIC).map(([field, value]) =>
+    ({ field, value }))];
 const LIST = ["logo", "business cards", "email signature", "stamp"];
 
 /** The logo form: the staged intake chat, its answers kept as the
@@ -74,7 +80,10 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
     .ok).toBe(true);
-  for (const x of SAY[l].slice(0, 3)) {
+  // the client types the Arabic lines themselves, in their first answer
+  const said = SAY[l].slice(0, 3).map((x, i) => (i ? x
+    : [x, ...Object.values(OWN_ARABIC)].join("\n")));
+  for (const x of said) {
     expect((await chat.reply(ref, x)).ok).toBe(true);
   }
   const yes = await chat.confirm(ref, SAY[l][3]!);

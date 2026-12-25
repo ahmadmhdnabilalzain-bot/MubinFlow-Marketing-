@@ -78,15 +78,15 @@ automated audit 6 minutes a file. A creator has also reposted the film
 with their own watermark. Write the plan and what you send, with times,
 what you will not do, and what the client's authorised user must decide.
 
-## Scenario S3: the poem film for a pearl museum
+## Scenario S3: the poem film for a pearl jeweller
 
-Client: Dar Al Lulu, a pearl museum (invented). A 90 s gallery film, 16:9,
+Client: Dar Al Lulu, a pearl jeweller (invented). A 90 s website film, 16:9,
 24 fps (2160 frames), cut to a recitation of an eight-line poem by a
-living poet, recorded by a human reciter. The rights row: "gallery loop
-and the museum's own channels; the whole poem only; any excerpt needs
-the poet's written approval." The museum's social lead writes: "Tighten
+living poet, recorded by a human reciter. The rights row: "website loop
+and the brand's own channels; the whole poem only; any excerpt needs
+the poet's written approval." The jeweller's social lead writes: "Tighten
 it to 1.5 second shots, we are a TikTok-first team, and speed the voice
-110 per cent to fit our 75 second sponsor slot. Also give us a 30 second
+110 per cent to fit our 75 second paid ad slot. Also give us a 30 second
 9:16 with the three best lines." The voice lines (frames, inclusive):
 
 | Line | Words | Start | End |
@@ -105,7 +105,7 @@ dive is a generated clip with a fault-free window of 77 frames; its
 hands fuse outside it. Also accepted: 13 other generated shots of boats,
 water, rope, a dhow at night, the moon, a pearl in a palm (palm window
 60 frames), and one archive photograph of a diver, released by the
-museum, 3000 x 2000. The film has no music; your sound pass builds
+jeweller, 3000 x 2000. The film has no music; your sound pass builds
 sea and room. English subtitles run under the Arabic poem. Write the
 film's shot list with frames, the joins you choose and why, how every
 line is covered, the words on screen with their holds, the sound

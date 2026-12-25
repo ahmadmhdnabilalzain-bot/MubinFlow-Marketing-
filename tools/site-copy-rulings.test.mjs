@@ -30,7 +30,7 @@ test('1 the signed headline alone may be eight words or more', () => {
 });
 
 test('5bb: on a website no word count alone refuses a headline', () => {
-  for (const kind of ['page', 'card-page']) {
+  for (const kind of ['page']) {
     assert.deepEqual(fails(`${LONG} Now.`, [], kind), [], kind);
   }
   assert.match(fails(LONG, [], 'post').join(), /headline of 10/);

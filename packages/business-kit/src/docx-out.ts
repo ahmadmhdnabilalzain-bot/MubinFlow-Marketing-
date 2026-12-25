@@ -7,6 +7,7 @@ import { AlignmentType, Document, Footer, Header, ImageRun, Packer,
 import type { Identity } from "@payroll/marketing-brand-kit";
 import { type Tokens, family, tokensOf } from "./design";
 import type { View } from "./gate";
+import { phoneRun } from "./gate";
 import { label } from "./labels";
 
 export type Logo = { bytes: Buffer; w: number; h: number };
@@ -46,7 +47,7 @@ function head(v: View, t: Tokens, logo?: Logo): Header {
 export async function letterheadDocx(id: Identity, v: View,
   logo?: Logo): Promise<Buffer> {
   const t = tokensOf(id);
-  const bits = [v.address, v.phones[0], v.email, v.web,
+  const bits = [v.address, phoneRun(v, v.phones[0]!), v.email, v.web,
     v.licence && `${label("licence", v.lang)}: ${v.licence}`,
     v.trn && `${label("trn", v.lang)}: ${v.trn}`]
     .filter((s): s is string => !!s);
