@@ -19,7 +19,7 @@ carry it.
 
 ## What the owner asked for (verbatim)
 
-`docs/direction/2026-12-06-owner-direction-6.md`. Read it; the nine
+`docs/history/chat-owner-2026-12-06-6.md`. Read it; the nine
 paragraphs there are your coverage contract. Quote none of it in the
 pack.
 
@@ -111,7 +111,7 @@ One or more files per owner skill; these twelve are the floor.
     aspect ratios and reframing one edit for several, colour and
     audio settings per destination (social, web, broadcast), a
     delivery sheet. Platform figures by link to `platform-specs`.
-    The owner's rule (`docs/direction/2026-12-06-owner-direction-10.md`):
+    The owner's rule (`docs/history/chat-owner-2026-12-06-10.md`):
     never render above what a destination really shows. Give the
     procedure: list the destinations, take each one's ceiling from
     `skills/platform-specs/delivery-ceilings.md` (another unit is

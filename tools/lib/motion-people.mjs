@@ -4,8 +4,8 @@
 import { geminiRefusal } from './gemini-role.mjs';
 import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
 import { withUsage } from './usage.mjs';
-import { bytesForGemini, MOTION_MODEL, MOTION_ROLE, relayProblem }
-  from './motion-gemini.mjs';
+import { bytesForGemini, MOTION_MODEL, MOTION_ROLE, MOTION_USE,
+  relayProblem } from './motion-gemini.mjs';
 
 export const PEOPLE_PROMPT = 'You watch a short film shot for a colleague '
   + 'who cannot watch it. Write down, in English only, what you see of '

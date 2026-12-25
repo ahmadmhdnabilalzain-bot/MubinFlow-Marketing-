@@ -1,0 +1,344 @@
+Every phrase the finder of removed seats lets stand, and why.
+Source: tools/org-23-software.json. A phrase holds only in its own file.
+"§" stands for the node-tool word (Blender, and the browser term);
+"¤" for the salon trade word; "~" only breaks a word apart here.
+Also allowed in any file: the Blender guide file names ending ".md".
+
+## The salon's hair-colour trade, a client sector. (4)
+org/client-arabic/groups/sectors.json
+  hair specialist and ¤
+org/client-arabic/records/client_sectors.json
+  hair specialist and ¤
+org/client-arabic/records/client_sectors.tools.json
+  hair specialist and ¤
+packages/field-library/src/map/health.ts
+  hair specialist and ¤
+
+## Name or web address of an outside colour trade body. (4)
+docs/assessment/assess-f-production-1.md
+  the color~ist society
+docs/assessment/bars/colour-grading.md
+  the color~ist role
+docs/assessment/bars/compositing.md
+  org color~ist society; the color~ist job
+
+## A rival's captured page: its own staff, not a seat of ours. (1)
+lab/w-social-beat/rivals/monks-social.txt
+  freeing commun~ity manag~ers to meet
+
+## Ordinary words side by side (word list, path, test data). (5)
+docs/verification/second-read-platforms.txt
+  agent commu~nity mana~ger answer
+org/horizonx-catalogue/sitemap.json
+  m~onitor k~it a~gent u~i
+org/master-plan-map.json
+  k~it p~ackages v~ector k~it a~gents
+packages/marketing/tests/marketing/services/org-23-walk.test.ts
+  p~acks c~rm e~mail a~gent l~ogo
+skills/client-onboarding/examples/visibility-baseline-worked.md
+  m~onths t~rends a~nalyst r~uns
+
+## The browser's own drawing thread or layer, a web term. (32)
+docs/assessment/confirmation/answers/web-developer-4.md
+  browser § animating
+docs/rules-register/lines.json
+  strict § only
+docs/standards/app-look-owner.md
+  browser s § thread for; strict § only
+evals/motion-design/catalogue-questions-2.md
+  transform animates § and the
+evals/motion-design/catalogue-questions.md
+  on the § but only
+evals/web-developer/d4-questions-5.md
+  library on § properties second
+evals/web-developer/d4-questions.md
+  opacity are § only and
+packages/contract/tests/marketing-art-landing-page-build.test.ts
+  to the § thread date
+packages/site-check/tests/rounds.test.ts
+  to the § thread date
+packages/site-runtime/src/fx/path-scrub/drive.ts
+  so the § runs them
+packages/site-runtime/src/scroll-timeline/scrub.ts
+  by the § with no
+packages/site-runtime/src/scroll/marquee.ts
+  on the § through the
+skills/motion-design/catalogue/canvas-and-3d-1.md
+  phone cost § transforms cheap
+skills/motion-design/catalogue/interface-controls-1.md
+  phone cost § only transform
+skills/motion-design/catalogue/routes-and-lists-1.md
+  phone cost § morph name
+skills/motion-design/catalogue/routes-and-lists-2.md
+  on the § judgment rtl
+skills/motion-design/catalogue/scroll-1.md
+  on the § thread the; phone cost § timeline cap
+skills/web-developer/frameworks/motion-design.md
+  on the § and avoid; skip layout § only ones
+skills/web-developer/frameworks/scroll-and-frame-budgets.md
+  every frame § layers each; on the § thread so; two the § handles alone s
+skills/web-developer/library/craft/cap-domgl.md
+  frame on § scroll read
+skills/web-developer/library/rich/playbook-scroll-story.md
+  on the § properties then
+skills/web-developer/sources.md
+  by the § alone s; own work § scrolling s; skip layout § only changes;
+  stick to § only properties
+skills/web-library/open-motion-libraries.md
+  on the § for transform
+skills/web-library/open-motion-platform.md
+  on the § zero java
+
+## Code that drives Blender's node tool and its render device. (68)
+engines/blender-image/runner.py
+  cpu for § in gpu; job device § cpu json; job device § § if; the gpu §
+  falls back; § if § cpu or; § if § gpu continue
+engines/blender-image/test_runner.py
+  dump device § gpu open; job device § gpu return; job device § if job
+lab/cap-scrollseq/gpu-jobs/case-film/film.py
+  nodes new § node alpha; nodes new § node composite; nodes new § node r;
+  nodes new § node rgb
+packages/edit-remote/src/remote.ts
+  out device § gpu gpus; sequencer and § on a
+packages/edit/docs/finishing-blender.md
+  cpu the § runs on; from the § light leak; from the § whip a; grade become
+  § node groups; sequencer and § without a
+packages/edit/engines/blender/finish.py
+  job device § gpus job; job device § r use; job return § job device; rgb r
+  § device job
+packages/edit/engines/blender/grade_nodes.py
+  grade as § nodes run; new grade § m node; nodes new § node color; nodes
+  new § node convert; nodes new § node rgb
+packages/edit/engines/blender/joins.py
+  new luma § m node; new name § m node; nodes new § node d; nodes new § node
+  image; nodes new § node luma; nodes new § node set
+packages/edit/engines/blender/util.py
+  an empty § group with; new name § node tree
+packages/edit/src/blender-job.ts
+  type device § cpu gpu
+packages/edit/src/blender-ocio.ts
+  blender s § goes through
+packages/edit/src/blender.ts
+  as device § gpus x; cpu if § cpu return; device § § as device; for const §
+  of want; r code § gpu gpu; sequencer and § without a; the gpu § could not;
+  used § § cpu want; want device § x gpus
+packages/edit/tests/blender-job.test.ts
+  w device § cpu gpus
+skills/external/blender-compositing/scripts/composite.py
+  a single § tree preserve; background node § node image; bas name § node
+  tree; ev node § node exposure; getattr scene § effects none; glare node §
+  node glare; hasattr scene § effects effects; hasattr scene § effects
+  group; hasattr scene § effects return; in scene § effects group; over node
+  § node alpha; sat node § node hue; scale node § node scale; source node §
+  node r
+skills/external/blender-geometry-nodes/scripts/gn_builder.py
+  geometry shader § material m; node else § node tree; nodes shader § from
+  a; t startswith § node else; tree § § node tree
+
+## Blender's node tool, or a file name of its guides. (201)
+evals/blender/b2-questions-2.md
+  streaks and § glow particles
+evals/blender/d20-questions-2.md
+  e which § node names
+evals/blender/d20-questions-3.md
+  expected answer § device cpu
+evals/blender/d20-questions-4.md
+  in the § for a; set the § device to
+evals/blender/d20-questions-5.md
+  e which § trap breaks; in the § file three
+evals/blender/questions-2.md
+  aborted with § device set; color balance § curves hue; cpu the § ran and;
+  gamma cross § multiply wipe; runs the § on a; set render § device to;
+  silently a § that is; sound the § modifier always; the cpu § file effect;
+  the default § device and; the default § device is; the gpu § trigger it;
+  where are § node settings; which blender § and sequencer
+evals/blender/questions-3.md
+  exist many § nodes were; in the § expected answer; node mix § node mix
+evals/blender/questions-6.md
+  in the § cheap adjustable
+evals/blender/questions.md
+  because the § uses an; cpu the § runs on; does the § run in; separate pass
+  § denoise node; the default § tree in
+evals/colour-grading/rubric.md
+  blender s § most likely
+knowledge-index/blender.json
+  adjustment strip § strip modifiers; frame sections § nodes input; gamma
+  sections § nodes colour; object sections § hand offs; recipe a § pass
+  blur; sequencer § modifier data; size sections § nodes keying; type
+  sections § nodes alpha; type § context
+knowledge-index/compositing.json
+  node § what
+org/knowledge-pool.json
+  color md § nodes colour; filters md § nodes alpha; handoffs md § hand
+  offs; io md § nodes input; node § verified; transform md § nodes keying
+skills/blender/SKILL.md
+  cutting the § keying masks; d to § three d; file build § and grade; in the
+  § and keep
+skills/blender/arabic-and-uae.md
+  in the § with care; or a § text node
+skills/blender/b4-abstract-loops.md
+  grain vignette § and lens
+skills/blender/b4-daily-production-line.md
+  in the § they cost; shader and § groups kept
+skills/blender/b4-generated-hybrid.md
+  in the § or f
+skills/blender/b4-playbook-loop.md
+  in the § draft at
+skills/blender/b4-product-films.md
+  in the § a near; in the § lens and
+skills/blender/city-flythrough-camera.md
+  and cars § vector blur; camera md § blur in; in the § from the; in the §
+  on a
+skills/blender/city-render-cost.md
+  in the § fits a; in the § with the; use the § node only
+skills/blender/city-sky-light-atmosphere.md
+  in the § after the; in the § mix a
+skills/blender/effect-and-modifier-reference.md
+  color balance § curves hue; its channel § runs a; modifier data § modifier
+  node; node group § effect strip; strip sequencer § modifier data; strips
+  the § modifier always; the cpu § s effect; § strip § strip node
+skills/blender/engine-support.md
+  cpu the § runs on; grade as § node groups; separate pass § denoise node
+skills/blender/headless-troubleshooting.md
+  exists afterwards § on but; node type § node mix; scene render § device
+  cpu; set the § device to; the gpu § was not; the gpu § which is; turn the
+  § off where
+skills/blender/lens-and-finish-effects.md
+  here are § effects the; in the § for a; in the § s effects; new of § node
+  film
+skills/blender/library/characters/character-grease-pencil-2d.md
+  use the § only for
+skills/blender/library/characters/character-looks-toon-npr.md
+  in the § judgment both
+skills/blender/library/vehicles-action/fire-smoke-explosions.md
+  in the § displace not; in the § or with
+skills/blender/library/vehicles-action/playbook-car-film.md
+  in the § or f
+skills/blender/library/vehicles-action/playbook-destruction-explosion.md
+  or the § quality gate
+skills/blender/library/vehicles-action/playbook-shooter-style.md
+  without the § gblur sigma
+skills/blender/library/vehicles-action/shooter-style-action.md
+  streaks and § glow fit; use the § glare node
+skills/blender/library/vehicles-action/speed-cues-and-camera.md
+  in the § vector blur
+skills/blender/library/vehicles-action/vehicle-materials-lighting.md
+  in the § add splashes
+skills/blender/playbook-live-action.md
+  and the § hand off
+skills/blender/python-headless.md
+  and rendering § cycles on; it a § strip modifier; names s § strip effects;
+  s the § uses an; sequencer or § line after; the cpu § s the; the
+  interactive § and viewport
+skills/blender/python-recipes.md
+  edit a § pass and; frame recipe § not a; new fx § node tree; nodes new §
+  node blur; recipe a § pass blur; sc render § device cpu; the group §
+  device cpu; turn the § off when
+skills/blender/render-engines-and-cost.md
+  in the § lens and
+skills/blender/render-output-settings.md
+  across frames § precision enum; bake pointer § device enum; executed use §
+  frames cache; exist s § device defaults; follow scene § denoise final;
+  gamut work § denoise device; gpu context § device cpu; including the § and
+  sequencer; intermediate result § denoise device; made the § run and;
+  missing setting § device cpu; no gpu § precision is; precision of §
+  intermediate result; runs the § and then; the interactive § across frames;
+  the § § denoise preview
+skills/blender/sources.md
+  for a § depth haze s; release notes § published retrieved; sequencer scene
+  § modifier on; title blender § publisher blender
+skills/blender/strip-reference.md
+  gamma cross § multiply wipe
+skills/blender/three-d-lighting-camera-choosing.md
+  in the § not an
+skills/blender/three-d-lighting-camera.md
+  in the § colour ocio; in the § when the
+skills/blender/three-d-§-handoffs.md
+  because many § nodes were; in the § nodes files; n new § node alpha; n new
+  § node image; n new § node r; new hand § node tree; node mix § node mix;
+  pass index § plate x; pass the § multiplies the; s the § group is; sc
+  render § device cpu; § hand offs
+skills/blender/vse-versus-resolve-premiere.md
+  blender cut § grade heavy; grades need § masks the
+skills/blender/§-keying-masks.md
+  a separate § job not; a separate § job whose
+skills/blender/§-nodes-alpha-math-filters.md
+  s render § denoise device; with the § add them; § nodes alpha
+skills/blender/§-nodes-color.md
+  their own § nodes files; § nodes colour
+skills/blender/§-nodes-io.md
+  the default § tree is; their own § nodes files; § nodes input
+skills/blender/§-nodes-matte-transform.md
+  their own § nodes files; § nodes keying
+skills/colour-grading/frameworks/cdl-and-lut-discipline.md
+  linear node § will not
+skills/colour-grading/frameworks/two-engines.md
+  the blender § a look
+skills/colour-grading/library/m8/open-colour-tools-stills.md
+  a node § for a
+skills/compositing/SKILL.md
+  md blender § nodes keying
+skills/compositing/library/h5/index.md
+  open node § tools open
+skills/compositing/library/h5/tools-natron.md
+  blender s § or as; open node § verified re; source node § under gp
+skills/compositing/library/m9/exr-aovs-cryptomatte.md
+  blender s § houdini natron
+skills/compositing/library/m9/tools-fusion-and-natron-notes.md
+  blender s § taught in; other modern §s s version; source node § library h
+skills/compositing/library/m9/tools-scripts-and-expressions.md
+  blender s § or fusion; route blender § fusion free
+skills/compositing/playbooks/hand-off-to-nuke-and-after-effects.md
+  insert blender § the pack s
+skills/compositing/sources.md
+  lv node § comparable to; release notes § and cycles
+skills/compositing/tools.md
+  md blender § the one
+skills/compositing/vendor-read-2026-12.md
+  released november § effects stack
+skills/external/blender-compositing/SKILL.md
+  for another § need different; in the § inspect scene
+skills/external/blender-core/references/api-changes-5x.md
+  fx scene § effects new; hasattr scene § effects a; in the § check the; new
+  n § node tree; new one § tree per; output items § node mix
+skills/external/blender-geometry-nodes/SKILL.md
+  shader or § for a; to a § stack diagnose
+skills/external/blender-rendering/SKILL.md
+  edge dependent § effects in; rate enabled § effects and
+skills/film-editor/frameworks/cycles-render-checks.md
+  in the § lights are
+
+## A filed study naming Blender's node tool. (29)
+docs/assessment/assess-f-production-1.md
+  blender § once
+docs/assessment/assess-f-production-2.md
+  itself blender § nodes are; route blender § nodes blender
+docs/assessment/bars/compositing.md
+  blender § and; passes § nodes
+docs/assessment/coverage/compositing.md
+  blender § and
+docs/assessment/coverage/film-editor.md
+  blender § is
+docs/assessment/craft-map/colour-grading.md
+  and § in; blender § and; md and § node references
+docs/assessment/craft-map/compositing.md
+  blender § motion; blender § nodes passes; held blender § nodes md; node §s
+  held
+docs/assessment/rating-compositing.md
+  blender § and
+docs/assessment/rating-film-editor.md
+  blender § named; blender § once
+docs/benchmarks/costacoffeeuae.md
+  blender § verdict
+docs/briefs/u-depth-7.md
+  node § what
+docs/plan/blender-ecosystem-addons.md
+  blender § gains; blender § our; layers on § nodes study
+docs/plan/blender-ecosystem.md
+  all named § nodes bar; build as § nodes md; have all § nodes with
+docs/research/s4-sf-editing-software.md
+  encode § node based keying
+docs/rules-register/files.json
+  not bloom § node film; the § off
+docs/verification/line-audit/51.tsv
+  failures § nodes

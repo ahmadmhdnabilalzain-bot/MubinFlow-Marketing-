@@ -96,7 +96,7 @@ Left out of the pool on purpose:
 - sample data, art or asset records for pages and templates (7)
 - generated from the packs: the packs are in the pool (1)
 - the lead's hand-over file, not guidance for making (1)
-- the owner's plans: read by the lead, quoted in the ledger (3)
+- the owner's plans: read by the lead, quoted in the ledger (2)
 - the ledger's side files: the ledger itself is carried (2)
 
 ## Context size

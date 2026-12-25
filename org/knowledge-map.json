@@ -3777,10 +3777,6 @@
    "why": "the lead's hand-over file, not guidance for making"
   },
   {
-   "match": "docs/direction/",
-   "why": "the owner's plans: read by the lead, quoted in the ledger"
-  },
-  {
    "match": "docs/owner/",
    "why": "the owner's plans: read by the lead, quoted in the ledger"
   },

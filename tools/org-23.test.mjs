@@ -52,6 +52,7 @@ test("the chart holds exactly these agents, one tree", () => {
 });
 
 test("no document's maker reviews, signs or approves it", () => {
+  assert.ok(artifacts.length > 0, "no documents to check");
   for (const a of artifacts) {
     const checkers = [...(a.reviewers ?? []), a.signOff, a.approval?.by];
     assert.ok(!checkers.includes(a.producer),

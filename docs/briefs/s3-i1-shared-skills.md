@@ -53,7 +53,7 @@ that path and takes the first skills through it.
    `check-org` knows the folder. Their text is kept as published
    apart from the removals below, so the line-length and spelling
    rules do not apply under `skills/external/` (as for
-   `docs/direction/`).
+   `docs/history/chat-owner-*`).
 2. **The check.** `tools/check-external-skills.mjs` (in `npm run
    check`, with tests): every file under `skills/external/` is
    listed with a matching hash and nothing is listed that is not

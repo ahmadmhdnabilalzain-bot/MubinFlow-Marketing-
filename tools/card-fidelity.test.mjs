@@ -42,7 +42,7 @@ test("a clause is kept when its words and numbers are on the card", () => {
 });
 
 test("a pointer to the owner's words holds no clause", () => {
-  assert.equal(ruleText("The owner's words are in `docs/direction/x.md`."),
+  assert.equal(ruleText("The owner's words are in `docs/history/x.md`."),
     "");
 });
 

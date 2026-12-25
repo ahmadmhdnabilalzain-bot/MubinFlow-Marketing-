@@ -10,7 +10,7 @@ request. Do the work yourself.
 
 The owner has named six marketing agencies in Dubai as the standard
 his product's work must beat
-(`docs/direction/2026-12-06-owner-direction-21.md`). The lead will
+(`docs/history/chat-owner-2026-12-06-21.md`). The lead will
 write a quality bar from what they show in public. You are a scout:
 you report what is there, with the page and the date. You judge
 nothing and recommend nothing. This repository is public and these
