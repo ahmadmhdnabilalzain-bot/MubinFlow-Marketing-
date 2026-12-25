@@ -41,7 +41,7 @@ export function standInSeat(log, dieAt = null) {
       return json(Object.fromEntries([...task.matchAll(/^## (\S+@\d+)$/gm)]
         .map(([, at]) => [at, process.env.MF_STANDIN_WRONG === at
           ? { words: `${at} names no menu we can find.`, wrong: true }
-          : { words: `I built on what ${at} states.` }])
+          : { words: `I built on what ${at} states.`, wrong: false }])
         .concat([['own', { wrong: false }]])));
     }
     if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;

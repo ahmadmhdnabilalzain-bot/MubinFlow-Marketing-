@@ -9,6 +9,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
+import { stopped } from './talk-ruling.mjs';
 import { LATER, settle, TALK_CHARS } from './talks.mjs';
 
 // the host's refusal names them; the real-host test ties the two
@@ -60,10 +61,11 @@ function read(text, names) {
   const words = (x) => String(x?.words ?? '').trim();
   const own = got?.own;
   if (typeof own?.wrong !== 'boolean' || (own.wrong && !words(own))
-    || names.some((at) => !words(got[at]))) return undefined;
+    || names.some((at) => !words(got[at])
+      || typeof got[at].wrong !== 'boolean')) return undefined;
   return { own: { wrong: own.wrong, words: words(own) },
     said: names.map((at) => ({ at, words: words(got[at]),
-      wrong: got[at].wrong === true })) };
+      wrong: got[at].wrong })) };
 }
 
 /** The producer's answer: the one kept, else asked, every asking on
@@ -135,6 +137,23 @@ async function answerOf(ctx, source, told) {
 const blocks = (answer) => String(answer).includes(AGREED)
   || String(answer).includes(UNREAD);
 
+const ruledWhy = (talk) => {
+  const ruling = talk.turns.findLast((x) => x.kind === 'ruling');
+  return `${ruling.by} ruled it must be corrected: ${ruling.text}`;
+};
+
+/** What was already said against this version of a source, whatever the
+ * producer says now: `why` a ruling holds it, for every user of it, or
+ * `doubt`, its own talk still to be ended. */
+function standing(talks, source, agent) {
+  const against = talks.find((t) =>
+    t.id.startsWith(`hand-over/${source.at}>`) && stopped(t));
+  if (against) return { why: ruledWhy(against) };
+  const base = handOver(source, agent);
+  return { doubt: talks.find((t) => t.state !== 'confirmed'
+    && (t.id === base || t.id.startsWith(`${base}#`)))?.question };
+}
+
 /** The doubt to the source's maker and back until the producer confirms
  * (three rounds, then the manager): `{ words }`, the producer's last, or
  * `{ why }` the source may not be built on. */
@@ -156,10 +175,7 @@ async function talked(ctx, agent, source, doubt) {
     act: null,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
       task)) });
-  if (talk.stands === false) {
-    const ruling = talk.turns.findLast((x) => x.kind === 'ruling');
-    return { why: `${ruling.by} ruled it must be corrected: ${ruling.text}` };
-  }
+  if (talk.stands === false) return { why: ruledWhy(talk) };
   if (talk.state !== 'confirmed') {
     return { why: blocks(talk.answer) ? talk.answer
       : 'the talk with its maker is not confirmed' };
@@ -211,12 +227,14 @@ export async function producerSays(ctx, artifact, agent, document,
   const rows = [];
   for (const [i, said] of got.said.entries()) {
     const { artifact: name, version } = sources[i];
-    const { words, why } = said.wrong
-      ? await talked(ctx, agent, sources[i], said.words)
-      : { words: said.words };
+    const before = standing(ctx.order.talks ?? [], sources[i], agent);
+    const doubt = before.doubt ?? (said.wrong ? said.words : undefined);
+    const { words, why } = before.why || !doubt
+      ? { words: said.words, why: before.why }
+      : await talked(ctx, agent, sources[i], doubt);
     if (why) {
-      return hold(ctx, artifact, `${tell} still calls ${said.at} wrong `
-        + `(${said.words}); ${why}`);
+      return hold(ctx, artifact, `${tell} may not build on ${said.at} `
+        + `(${doubt ?? said.words}); ${why}`);
     }
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });

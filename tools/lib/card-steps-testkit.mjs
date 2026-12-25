@@ -71,7 +71,8 @@ export function standInDeps(file, o = {}) {
     // the author's own sentence on what a card record was built from
     seat: async ({ task }) => JSON.stringify(Object.fromEntries(
       [...task.matchAll(/^## (\S+@\d+)$/gm)]
-        .map(([, at]) => [at, { words: `I built on what ${at} states.` }])
+        .map(([, at]) => [at, { words: `I built on what ${at} states.`,
+          wrong: false }])
         .concat([['own', { wrong: false }]]))),
     expand: async ({ card, pick }) => {
       expanded.push(pick);

@@ -9,7 +9,8 @@ import { test } from 'node:test';
 import { submitBuilt } from './lib/site-doc-file.mjs';
 
 const SAID = JSON.stringify({ 'assessment-website@1': {
-  words: 'The brief puts the menu first, as it was found hidden.' },
+  words: 'The brief puts the menu first, as it was found hidden.',
+  wrong: false },
 own: { wrong: false } });
 const cacheDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'used-'));
 const ASK = 'add to `used` your own sentence for assessment-website@1: '

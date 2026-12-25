@@ -59,7 +59,7 @@ function orderWith(needs) {
 
 const words = (task, more) => JSON.stringify(Object.fromEntries(
   [...task.matchAll(/^## (\S+@\d+)$/gm)]
-    .map(([, at]) => [at, { words: `Mine on ${at}.`, ...more }])
+    .map(([, at]) => [at, { words: `Mine on ${at}.`, wrong: false, ...more }])
     .concat([['own', { wrong: false }]])));
 const talksOf = (file) => (json(file).talks ?? [])
   .map((t) => `${t.id} ${t.state}`);

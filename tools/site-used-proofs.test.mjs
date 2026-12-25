@@ -13,7 +13,7 @@ const AT = 'assessment-website@1';
 const ASK = [`add to \`used\` your own sentence for ${AT}: what you took `
   + 'from it, or `wrong` true and what is wrong'];
 const json = (v) => JSON.stringify(v);
-const FINE = json({ [AT]: { words: 'It puts the menu first.' },
+const FINE = json({ [AT]: { words: 'It puts the menu first.', wrong: false },
   own: { wrong: false } });
 const DOUBT = json({ [AT]: { words: 'It names no menu.', wrong: true },
   own: { wrong: false } });
@@ -68,6 +68,45 @@ test('the sentence is the hand-over on the order: not asked twice',
       [['hand-over/assessment-website@1>account-manager', 'confirmed']]);
   });
 
+// only true or false is an answer on whether a source is wrong
+for (const wrong of ['true', 'yes', 1, undefined]) {
+  test(`wrong given as ${wrong} is no answer: asked again, then held`,
+    async () => {
+      let asked = 0;
+      const ctx = context(async () => {
+        asked += 1;
+        return json({ [AT]: { words: 'The price is wrong.', wrong },
+          own: { wrong: false } });
+      });
+      assert.match((await run(ctx)).hold, /3 askings/);
+      assert.equal(asked, 3);
+      assert.deepEqual(ctx.order.talks, []);
+    });
+}
+
+// a new document of the producer's own does not undo what was said
+const later = (ctx) => usedRows({ ...ctx, seat: async () => FINE }, w(),
+  'website-brief', 'account-manager', ASK, { ...BUILT, body: { aim: 2 } });
+
+test('a source ruled against stays refused on a new document',
+  async () => {
+    const say = seats([], []);
+    const ctx = context(async (s) => (s.step === 'used-rule'
+      ? json({ stands: false, words: 'Correct the source first.' })
+      : say(s)));
+    assert.ok((await run(ctx)).hold);
+    assert.match((await later(ctx)).hold, /Correct the source first/);
+  });
+
+test('a source its maker owns to be wrong stays refused likewise',
+  async () => {
+    const say = seats([], []);
+    const ctx = context(async (s) => (s.step === 'used-answer'
+      ? json({ wrong: true, words: 'You are right.' }) : say(s)));
+    assert.ok((await run(ctx)).hold);
+    assert.match((await later(ctx)).hold, /agrees it is wrong/);
+  });
+
 test('a source cut short says so in the task', async () => {
   let task = '';
   await run(context(async (s) => { task = s.task; return FINE; }),
@@ -76,7 +115,7 @@ test('a source cut short says so in the task', async () => {
 });
 
 test('a fault in its own document stops the hand-in', async () => {
-  const ctx = context(async () => json({ [AT]: { words: 'Fine.' },
+  const ctx = context(async () => json({ [AT]: { words: 'Fine.', wrong: false },
     own: { wrong: true, words: 'It states a menu nobody found.' } }));
   const got = await run(ctx);
   assert.match(got.hold, /its own website-brief is wrong.*nobody found/);
