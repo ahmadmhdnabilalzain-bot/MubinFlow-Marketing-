@@ -4,8 +4,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { compile, DATA, flatten, kept, ordersFrom, ROOT, rowFaults, rowHits,
+import { compile, DATA, due, flatten, kept, ordersFrom, ROOT, rowFaults, rowHits,
   str, treeHits, unrowed } from './lib/old-ways.mjs';
 import { fileHits } from './lib/five-services.mjs';
 
@@ -33,6 +34,20 @@ test('every row that searches here catches its planted line', () => {
     assert.ok(!kept(file), `${row.id}: planted where nothing is read`);
     assert.notDeepEqual(rowHits(row, file, text), [], row.id);
   }
+});
+
+test('a row that waits for a task fails only once it is done', () => {
+  const row = rows.find((r) => r.waits);
+  const file = str(row.waits.file);
+  const at = (text) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'old-ways-'));
+    fs.mkdirSync(path.join(root, path.dirname(file)), { recursive: true });
+    fs.writeFileSync(path.join(root, file), text);
+    return [due(row, root), rowFaults(row, root).length];
+  };
+  assert.deepEqual(at('- **7.1** Every task\n  `----` no'), [false, 0]);
+  assert.deepEqual(at('- **7.1** Every task\n  `yyy-` yes'),
+    [true, row.held.length]);
 });
 
 test('planted: the five services search catches a sixth', () => {

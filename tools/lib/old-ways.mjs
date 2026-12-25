@@ -107,11 +107,20 @@ export function ordersFrom(ledger, first) {
 export const unrowed = (orders, rows) => orders.filter((o) =>
   !rows.some((r) => r.order === o));
 
+/** A row that waits for a task is due once the file that records it
+ * marks the task done. */
+export function due(row, root = ROOT) {
+  if (!row.waits) return true;
+  const at = path.join(root, str(row.waits.file));
+  return fs.existsSync(at)
+    && new RegExp(str(row.waits.done)).test(fs.readFileSync(at, 'utf8'));
+}
+
 /** Why a row's search is not there to be run. */
 export function rowFaults(row, root = ROOT) {
   const own = row.words || row.paths;
-  const held = row.held ?? [];
-  const out = own || held.length ? [] : ['no search'];
+  const held = due(row, root) ? row.held ?? [] : [];
+  const out = own || row.held?.length ? [] : ['no search'];
   if (own && !row.plant) out.push('no planted line');
   for (const test of held) {
     if (!fs.existsSync(path.join(root, test))) {

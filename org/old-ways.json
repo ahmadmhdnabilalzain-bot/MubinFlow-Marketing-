@@ -9,6 +9,7 @@
            "names in \"held\" the test that already does. \"keep\" is [pla",
            "ce, reason,"
           ],
+          "\"waits\" holds a row back until a file marks its task done.",
           "piece of the line]. tools/old-ways.test.mjs runs it."
          ],
  "first": "5db",
@@ -307,7 +308,12 @@
            "id": "5dl",
            "order": "5dl",
            "old": "a task in the code with no agent as its owner",
-           "held": ["tools/task-owners.test.mjs"]
+           "held": ["tools/task-owners.test.mjs"],
+           "note": "waits for task 4: fails only once 7.1 is marked done",
+           "waits": {
+                     "file": "docs/owner-orders.md",
+                     "done": "\\*\\*7\\.1\\*\\*[^\\n]*\\n\\s*`[yo]"
+                    }
           },
           {
            "id": "5dm",
