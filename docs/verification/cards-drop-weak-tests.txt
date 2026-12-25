@@ -1,0 +1,13 @@
+cards-drop-talk: three tests that could not fail now assert exact
+talk ids and drops. Real card run on stand-in seats, no paid call.
+
+Plant A: the drop talk is filed on another channel, so none is found.
+ old: not ok 1 not ok 2 ok 3 ok 4 ok 5 
+ new: not ok 1 not ok 2 not ok 3 not ok 4 ok 5 
+Plant B: the dropped lists are emptied, so no card shows as dropped.
+ old: not ok 1 not ok 2 ok 3 ok 4 not ok 5 
+ new: not ok 1 not ok 2 not ok 3 not ok 4 not ok 5 
+No plant:
+ new: ok 1 ok 2 ok 3 ok 4 ok 5 
+ weak-tests: ok 1 ok 2 ok 3 not ok 4 
+Final: weak-tests 4 of 4 ok, cards-drop-talk 5 of 5 ok.

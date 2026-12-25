@@ -250,13 +250,17 @@ async function oneRound(c, i, d, k) {
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
   const j = await judge(c, i, d, k, m.png);
   spend(i, k, j.cost);
+  // the talk's turn is the judge's own reply: code never speaks for it
+  if (!j.said.trim()) {
+    throw new Error(`preview ${c.id}: the judge gave no words of its own`);
+  }
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
   const passed = j.verdict.outcome === 'pass';
   const ruling = await k.talk.heard({ bytes: fs.readFileSync(m.png),
     round: k.round,
     passed, plain: passed ? [] : plainOf(j.verdict), prompt: m.prompt,
-    judged: j.said || JSON.stringify(j.verdict) });
+    judged: j.said });
   if (passed) return { kind: 'pass' };
   keepBest(k, m.png, j.verdict);
   // a ruled concept buys no further picture

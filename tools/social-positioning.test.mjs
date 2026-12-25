@@ -2,6 +2,7 @@
 // for it before a word is written; a campaign that lands no filed
 // difference, a drama or a boast goes back; a buyer reads the whole
 // piece before a picture is paid for.
+import { toTalk } from './lib/had-testkit.mjs';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import { rankHits } from './lib/social-claims.mjs';
 import './lib/own-site-fixture.mjs';
@@ -131,7 +132,7 @@ test('what the buyer found wrong reaches the writer before a picture',
         : { silly: ['a bride in tears'] }),
       pictures: async () => { order.push('picture');
         return { bytes: Buffer.from('x'), standIn: true }; },
-      standIns: true });
+      standIns: true, talkSeat: async (task) => toTalk(task, 'Taken.') });
     const r = await seams.makeSet('c', 'o-1', 1, '2026-12-28T08:00:00Z');
     assert.equal(r.ok, true, r.message);
     assert.match(why.join(), /bride in tears/);
