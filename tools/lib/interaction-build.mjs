@@ -41,7 +41,7 @@ export async function openingFor(ctx, deps, actions) {
     const faults = await tryPage(file, root);
     return faults.length ? faults : trial(file);
   };
-  return { actions: [...actions, ...LIVE], files: model.files,
+  return { actions: [...actions, ...LIVE], files: model.files, trial,
     note: planNote(plan) + hookNote(plan) + model.note,
     costUsd: costOf(record) + model.costUsd,
     check: judged };
