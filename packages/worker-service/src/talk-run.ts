@@ -5,15 +5,15 @@
 // both, whose ruling both confirm (the engine's marketingTalkUp: a no
 // goes back to the manager, and after its rounds the talk holds with no
 // seat called). Every word is a seat's own call: an empty one is asked
-// for again and nothing is filled in; a call that fails leaves the talk
-// holding, to be taken up again.
+// for three times in all, on record, and nothing is filled in; a call
+// that fails leaves the talk holding, to be taken up again.
 import type { MarketingTalkChannel } from "@payroll/contract";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkUp, marketingTalkWaits,
-  type MarketingTalk, type MarketingTalkHave, type MarketingTalkMove,
+  marketingTalkAgain, marketingTalkAnswer, marketingTalkAsk,
+  marketingTalkConfirm, marketingTalkDue, marketingTalkOpen,
+  marketingTalkUp, marketingTalkWaits, type MarketingTalk,
+  type MarketingTalkHave, type MarketingTalkMove, type MarketingTalkRuling,
 } from "@payroll/engine/marketing";
-import { ownWords } from "./own-words";
 
 export type TalkStart = { id: string; client: string;
   channel: MarketingTalkChannel; opener: string; to: string;
@@ -43,45 +43,61 @@ export type TalkSeats = {
   read(t: MarketingTalk): Promise<{ settled: boolean; words: string }>;
   /** The other seat answers what is open and redoes the work. */
   again(open: string, t: MarketingTalk): Promise<string>;
-  /** The manager above both decides, after three rounds. */
-  rule(t: MarketingTalk): Promise<string>;
+  /** The manager above both decides, after three rounds, and says
+   * whether the work stands. */
+  rule(t: MarketingTalk): Promise<string | MarketingTalkRuling>;
   /** One side, shown the ruling, confirms having it. */
   have(who: string, t: MarketingTalk): Promise<TalkReceipt>;
 };
 
-/** The talk that still holds the record's work, if any. */
+/** The talk that still holds the record's work, if any: not confirmed,
+ * or ruled against and not yet acted on. */
 export const unconfirmed = (talks: MarketingTalk[] | undefined) =>
-  talks?.find((t) => t.state !== "confirmed");
+  talks?.find((t) => t.state !== "confirmed" || marketingTalkDue(t));
 
 const cut = (text: string, most: number) => text.trim().slice(0, most);
 
-/** One seat's sentence, asked for again while it is empty. */
-const sentence = (who: string, call: () => Promise<string>) =>
-  ownWords(call, (s) => s, who).then((s) => cut(s, 600));
+type File = (next: MarketingTalk) => Promise<void>;
+
+/** One seat asked for its own words, on the talk's one count. */
+export async function askedOf<T>(t: MarketingTalk, who: string,
+  call: () => Promise<T>, words: (got: T) => string, at: () => string,
+  file: File): Promise<{ talk: MarketingTalk; got: T }> {
+  const { talk, got } = await marketingTalkAsk(t, who, call,
+    (x) => words(x).trim() !== "", at, file);
+  if (got === null) throw new Error(`${who} gave no words of its own`);
+  return { talk, got };
+}
 
 /** The ruling and each side's word on it, through the engine's reader. */
 async function up(t: MarketingTalk, seats: TalkSeats, at: () => string,
-  file: (next: MarketingTalk) => Promise<void>): Promise<void> {
+  file: File): Promise<void> {
   const next = await marketingTalkUp(t, {
-    rule: (x) => sentence(x.ruler!, () => seats.rule(x)),
-    have: (who, x) => ownWords(() => seats.have(who, x), (r) => r.words,
-      who) }, at, file);
+    rule: async (x) => {
+      const r = await seats.rule(x);
+      return typeof r === "string" ? cut(r, 600)
+        : { ...r, words: cut(r.words, 600) };
+    },
+    have: seats.have }, at, file);
   if (next.state === "confirmed") return;
   const who = marketingTalkWaits(next)[0]!;
   const said = next.turns!.filter((x) => x.by === who).at(-1)?.text;
   throw new Error(`${who} has not confirmed the ruling: ${said}`);
 }
 
-async function move(t: MarketingTalk, seats: TalkSeats, at: string):
-  Promise<MarketingTalkMove> {
+async function move(t: MarketingTalk, seats: TalkSeats, at: () => string,
+  file: File): Promise<MarketingTalkMove> {
   if (t.state === "open") {
-    const open = t.turns!.at(-1)!.text;
-    return marketingTalkAnswer(t, t.to,
-      await sentence(t.to, () => seats.again(open, t)), at);
+    // the last thing a seat said, never a note of the record's
+    const open = t.turns!.filter((x) => x.kind !== "event").at(-1)!.text;
+    const a = await askedOf(t, t.to, () => seats.again(open, t), (s) => s,
+      at, file);
+    return marketingTalkAnswer(a.talk, t.to, cut(a.got, 600), at());
   }
-  const v = await ownWords(() => seats.read(t), (r) => r.words, t.asker);
-  return (v.settled ? marketingTalkConfirm : marketingTalkAgain)(t, t.asker,
-    cut(v.words, 600), at);
+  const v = await askedOf(t, t.asker, () => seats.read(t), (r) => r.words,
+    at, file);
+  return (v.got.settled ? marketingTalkConfirm : marketingTalkAgain)(v.talk,
+    t.asker, cut(v.got.words, 600), at());
 }
 
 /** Takes up the record's unconfirmed talk, or opens one, and runs it to
@@ -89,7 +105,7 @@ async function move(t: MarketingTalk, seats: TalkSeats, at: string):
 export async function runTalk(talks: MarketingTalk[], start: TalkStart,
   seats: TalkSeats, at: () => string,
   keep?: () => Promise<void>): Promise<MarketingTalk> {
-  let i = talks.findIndex((t) => t.state !== "confirmed");
+  let i = talks.indexOf(unconfirmed(talks)!);
   if (i < 0) {
     const question = cut(start.question, 400);
     if (!question) {
@@ -107,7 +123,7 @@ export async function runTalk(talks: MarketingTalk[], start: TalkStart,
     };
     try {
       if (t.ruler === undefined) {
-        const m = await move(t, seats, at());
+        const m = await move(t, seats, at, file);
         if (!m.ok) throw new Error(m.why);
         await file(m.talk);
       } else await up(t, seats, at, file);

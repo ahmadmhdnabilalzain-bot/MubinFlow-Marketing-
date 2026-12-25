@@ -5,7 +5,8 @@
 // lowest manager above both, whose ruling both act on. No ad reaches the
 // client while its talk is not confirmed.
 import {
-  marketingTalkAgain, marketingTalkAsk, marketingTalkConfirm,
+  marketingTalkAgain, marketingTalkAsk, marketingTalkBookkeeping,
+  marketingTalkConfirm,
   marketingTalkEvent,
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
@@ -45,7 +46,8 @@ const openWords = (r: Read) => open(r).some((x) => !x.why.trim()) ? ""
 const points = (r: Read) => open(r)
   .map((x) => `${x.criterion}: ${x.why}`).join("; ");
 const noteOf = (t: MarketingTalk) => (t.turns!.filter((x) =>
-  x.kind === "event" && x.by === t.asker).at(-1) ?? t.turns!.at(-1)!).text;
+  x.kind === "event" && x.by === t.asker && !marketingTalkBookkeeping(x))
+  .at(-1) ?? t.turns!.at(-1)!).text;
 const lost = (r: Read) => r.readings.some((x) => x.verdict === "failed");
 
 function moved(m: ReturnType<typeof marketingTalkAgain>): MarketingTalk {

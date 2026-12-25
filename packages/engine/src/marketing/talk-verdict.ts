@@ -127,7 +127,10 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
   while (!marketingTalkSilent(talk, who)) {
     const got = await call();
     if (spoken(got)) return { talk, got };
-    talk = marketingTalkUnheard(talk, who, now());
+    const next = marketingTalkUnheard(talk, who, now());
+    // a talk that takes no note cannot count: no second call on it
+    if (next === talk) break;
+    talk = next;
     await keep(talk);
   }
   return { talk, got: null };

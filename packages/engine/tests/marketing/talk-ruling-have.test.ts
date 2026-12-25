@@ -5,7 +5,9 @@ import {
   marketingTalkDue, marketingTalkForced, marketingTalkHeld,
   marketingTalkMemory, marketingTalkOpen,
   marketingTalkUp, marketingTalkWaits, type MarketingTalkSeats,
-  marketingTalkRetry, marketingTalkSilenced,
+  marketingTalkAsk, marketingTalkRetry, marketingTalkSilenced,
+  type MarketingTalk, marketingTalkBookkeeping, marketingTalkEvent,
+  marketingTalkUnheard,
 } from "../../src/marketing";
 
 const AT = "2026-12-26T09:00:00.000Z";
@@ -55,6 +57,24 @@ describe("a side after the ruling", () => {
     expect(marketingTalkSilenced(shelf.t)).toEqual([]);
     for (let n = 0; n < 4; n += 1) await run();
     expect(shelf.asked).toBe(6);
+  });
+  it("counts a maker silent on a ruling it must act on", async () => {
+    let t: MarketingTalk = { ...ask(), state: "confirmed", stands: false };
+    let asked = 0;
+    for (let n = 0; n < 10; n += 1) {
+      const a = await marketingTalkAsk(t, start.to, async () => {
+        if (++asked > 20) throw new Error("never counted");
+        return "";
+      }, (x) => x !== "", () => AT, async (x) => { t = x; });
+      expect(a.got).toBeNull();
+    }
+    expect(asked).toBe(3);
+  });
+  it("marks its own notes apart from a fact of the matter", () => {
+    const t = marketingTalkRetry(marketingTalkUnheard(marketingTalkEvent(
+      ask(), start.to, "the piece was made", AT), start.to, AT), AT);
+    expect(t.turns!.filter((x) => x.kind === "event")
+      .map(marketingTalkBookkeeping)).toEqual([false, true, true]);
   });
   it("counts a ruler that says nothing the same way", async () => {
     let t = ask(), asked = 0;

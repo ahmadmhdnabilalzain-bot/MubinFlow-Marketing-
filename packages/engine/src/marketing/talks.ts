@@ -229,13 +229,23 @@ export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
 export const marketingTalkSilenced = (t: MarketingTalk): Agent[] =>
   marketingTalkWaits(t).filter((who) => marketingTalkSilent(t, who));
 
+/** A fact of the asking itself: kept on an open talk and on one whose
+ * ruling still waits to be acted on. */
+const noted = (t: MarketingTalk, about: string, fact: string, at: string) =>
+  marketingTalkDue(t) ? add(t, about as Agent, "event", fact, at)
+    : marketingTalkEvent(t, about, fact, at);
+
 /** One asking that brought no words, on record. */
 export const marketingTalkUnheard = (t: MarketingTalk, who: string,
-  at: string) => marketingTalkEvent(t, who, `${who} ${SILENT}`, at);
+  at: string) => noted(t, who, `${who} ${SILENT}`, at);
+
+/** A note of the record's own on the asking, never a seat's matter. */
+export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
+  x.kind === "event" && (x.text === RETRY || x.text.endsWith(` ${SILENT}`));
 
 /** A person's "try again": the silent seats may be asked afresh. */
 export const marketingTalkRetry = (t: MarketingTalk, at: string) =>
-  marketingTalkEvent(t, t.asker, RETRY, at);
+  noted(t, t.asker, RETRY, at);
 
 /** A ruling that the work does not stand, not yet acted on. */
 export const marketingTalkDue = (t: MarketingTalk): boolean =>

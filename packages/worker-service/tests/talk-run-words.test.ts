@@ -32,8 +32,8 @@ describe("no word of a talk is filled in", () => {
       const talks: MarketingTalk[] = [];
       let n = 0;
       await expect(run(talks, seats({ [part]: async () => {
-        n += 1; return "  "; } }).s)).rejects.toThrow(/no words of its own/);
-      expect(n).toBe(2);
+        n += 1; return "  "; } }).s)).rejects.toThrow(/gave no words/);
+      expect(n).toBe(3);
       expect(texts(talks[0]!)).not.toContain("(no words)");
       expect(talks[0]!.state).not.toBe("confirmed");
     });
@@ -43,10 +43,19 @@ describe("no word of a talk is filled in", () => {
       { have: async () => ({ confirmed: true, words: " " }) }]) {
       const talks: MarketingTalk[] = [];
       await expect(run(talks, seats(more).s)).rejects
-        .toThrow(/no words of its own/);
+        .toThrow(/gave no words/);
       expect(talks[0]!.turns!.filter((t) => t.kind === "confirm"))
         .toEqual([]);
     }
+  });
+  it("asks a silent seat three times over ten runs", async () => {
+    const talks: MarketingTalk[] = [];
+    let n = 0;
+    const quiet = seats({ again: async () => { n += 1; return " "; } });
+    for (let i = 0; i < 10; i += 1) {
+      await expect(run(talks, quiet.s)).rejects.toThrow(/gave no words/);
+    }
+    expect(n).toBe(3);
   });
   it("opens nothing on an empty question", async () => {
     const talks: MarketingTalk[] = [];

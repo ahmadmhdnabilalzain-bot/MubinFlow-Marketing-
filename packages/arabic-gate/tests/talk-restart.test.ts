@@ -92,6 +92,10 @@ describe("a no to the gate's ruling", () => {
     await run(d);
     expect(ruler.asked).toHaveLength(2);
     expect(ruler.asked[1]).toContain("The line still reads badly.");
-    expect((await talks.get("t:editor"))!.state).toBe("confirmed");
+    const t = (await talks.get("t:editor"))!;
+    expect(t.state).toBe("confirmed");
+    // the text stayed held, and that is on record as what was done
+    expect(t.stands).toBe(false);
+    expect(t.acted).toBeDefined();
   });
 });

@@ -58,12 +58,15 @@ describe("a side's receipt of the ruling in the gate's talks", () => {
   };
   const writers = (t: { turns?: { by: string; kind: string;
     text: string }[] }) => t.turns!.filter((x) => x.by === "copywriter"
-    && !["answer"].includes(x.kind));
+    && !["answer", "event"].includes(x.kind));
 
   it("closes on a yes, in the side's words", async () => {
     const t = await given("CONFIRMED: yes\nSAID: I have it.");
     expect(writers(t).map((x) => [x.kind, x.text]))
       .toEqual([["confirm", "I have it."]]);
+    // what was done about the ruling is an event, nobody's speech
+    expect(t.turns!.at(-1)).toMatchObject({ kind: "event",
+      text: "the held text stays out of what goes out" });
   });
   for (const no of ["CONFIRMED: no\nSAID: I cannot do that.",
     "SAID: I cannot do that."]) {

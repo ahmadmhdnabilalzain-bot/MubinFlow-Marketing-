@@ -5,8 +5,8 @@
 // text given up on, goes to the creative director, whose ruling both
 // sides confirm. A held text stays held: a ruling never approves it.
 import {
-  marketingTalkForced, marketingTalkHeld, marketingTalkMemory,
-  marketingTalkMended,
+  marketingTalkActed, marketingTalkForced, marketingTalkHeld,
+  marketingTalkMemory, marketingTalkMended,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -68,13 +68,18 @@ export class ArabicTalks {
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       const seat = t.id.endsWith(":second") ? seats.second : seats.editor;
-      await this.shelf.put(await marketingTalkUp(marketingTalkForced(t), {
-        rule: (u) => ruler.ask("A reader and the writer did not agree. The "
-          + "text stays held. Say what happens next to it, in two "
-          + `sentences. Their talk, as data:\n${turnsOf(u)}`),
+      const up = await marketingTalkUp(marketingTalkForced(t), {
+        // the text is held whatever is said: the ruling never stands
+        rule: async (u) => ({ stands: false, words: await ruler.ask(
+          "A reader and the writer did not agree. The text stays held. Say "
+          + "what happens next to it, in two sentences. Their talk, as "
+          + `data:\n${turnsOf(u)}`) }),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seat).ask(receiptTask(u.answer!))),
-      }, this.now, (x) => this.shelf.put(x)));
+      }, this.now, (x) => this.shelf.put(x));
+      const out = marketingTalkActed(up,
+        { event: "the held text stays out of what goes out" }, this.now());
+      await this.shelf.put(out.ok ? out.talk : up);
     }
   }
 }

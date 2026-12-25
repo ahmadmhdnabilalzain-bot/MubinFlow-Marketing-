@@ -5,6 +5,7 @@
 // reading, or a piece given up on, goes to the manager above both,
 // whose ruling both sides confirm.
 import {
+  marketingTalkActed,
   marketingTalkForced, marketingTalkHeld, marketingTalkMended,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
@@ -88,8 +89,12 @@ export class PanelTalks {
     if (seats === undefined) return;
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
-      await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),
-        seats, now, (x) => this.shelf.put(x)));
+      const up = await marketingTalkUp(marketingTalkForced(t), seats, now,
+        (x) => this.shelf.put(x));
+      // the piece stays out: that is the act on the ruling
+      const out = marketingTalkActed(up,
+        { event: "the held piece stays out of what goes out" }, now());
+      await this.shelf.put(out.ok ? out.talk : up);
     }
   }
 }
