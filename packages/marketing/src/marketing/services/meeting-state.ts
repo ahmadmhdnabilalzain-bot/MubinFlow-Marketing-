@@ -3,6 +3,10 @@
 import type {
   MarketingMeeting, MarketingStoreOps, MarketingTask,
 } from "./meeting-types";
+import type {
+  MarketingMeetingClosed, MarketingMeetingProposed,
+} from "@payroll/contract";
+import { marketingGulfDate } from "../ports";
 import {
   MEETING_STEPS, meetingActionTodo, meetingCloseTodo, meetingRoundTodo,
   meetingTaskId,
@@ -32,8 +36,8 @@ export const closeTask = (m: MarketingMeeting, now: string) =>
 export const actionTask = (m: MarketingMeeting, id: string,
   a: { owner: string; what: string; due: string;
     ref?: { artifact: string; version: number } | undefined },
-  now: string) => meetingTask(m, id, a.owner, MEETING_STEPS.action,
-  meetingActionTodo(m, a.what, a.due), now,
+  now: string, talk?: string) => meetingTask(m, id, a.owner,
+  MEETING_STEPS.action, meetingActionTodo(m, a.what, a.due, talk), now,
   [...(a.ref ? [a.ref as never] : []),
     { artifact: "meeting-notes", version: 1 }]);
 
@@ -70,4 +74,30 @@ export async function roundIn(tx: MarketingStoreOps, m: MarketingMeeting,
     if (!runs.ok || runs.records.length <= retries) return false;
   }
   return true;
+}
+
+/** The notes of a closed meeting, a document. */
+export function meetingNotes(m: MarketingMeeting,
+  p: MarketingMeetingProposed, ids: readonly string[],
+  dissent: MarketingMeetingClosed["dissent"]) {
+  const seen = new Set<string>();
+  const refs = m.refs.filter((r) => {
+    const k = `${r.artifact}@${r.version}`;
+    const fresh = r.artifact !== "meeting-notes" && !seen.has(k);
+    seen.add(k);
+    return fresh;
+  });
+  return { client: m.client, period: m.period, key: m.id,
+    envelope: { artifact: "meeting-notes", client: m.client, version: 1,
+      date: marketingGulfDate(p.at), author: "project-manager",
+      status: "draft", builtFrom: refs, reviews: [],
+      openItems: p.actions.map((a) => ({ item: a.what, owner: a.owner,
+        due: a.due })), handOff: [] },
+    body: { meeting: { id: m.id, kind: m.kind, chair: m.chair,
+      attendees: m.attendees, agenda: m.agenda, rounds: m.rounds },
+    contributions: m.contributions.map((c) => ({ round: c.round,
+      by: c.by, text: c.text, ideas: c.ideas })),
+    decisions: p.decisions,
+    actions: p.actions.map((a, n) => ({ ...a, task: ids[n] })),
+    dissent } };
 }

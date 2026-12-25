@@ -194,7 +194,8 @@ export async function main(argv) {
   const ask = fl.checkedSeat(async ({ task, files }) => {
     const r = await usage.withUsage({ actions: ACTIONS,
       job: JOB, step: 'props-judge',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
+      role: 'creative-director' }, () => claudeAsk({ channel: 'pair-judge',
+        model: seat, system,
       task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
       + `${r.text}\n`);

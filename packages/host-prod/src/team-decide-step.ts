@@ -20,7 +20,8 @@ export async function hostTeamSeat(env: Env): Promise<TeamSeat> {
   return async (client) => {
     // a config with no switch is held
     if (c.loopConfig().reviewHold?.held !== false) return null;
-    const read = await readerOf(env, { job: `INT-team-${client}` });
+    const read = await readerOf(env,
+      { job: `INT-team-${client}`, channel: "team-queue" });
     if (!read) return null;
     const seat: Seat = async (a) => ({ text: await read({ role: a.seat,
       system: a.system, task: a.task }) });
@@ -33,7 +34,7 @@ export function teamDecideStep(h: ProdHost,
   return { id: "team-decide", everyMs: 5 * 60_000, run: () => {
     const env = envOf(), at = h.time.iso();
     return decideMatters({ records: env.records, at, seat,
-      host: env.host, retry: askRetry,
+      host: env.host, store: h.ports.store, retry: askRetry,
       owner: async (client, about) => {
         const tell = env.ports.tellOperations;
         if (!tell) throw new Error("the owner cannot be reached: no mail");

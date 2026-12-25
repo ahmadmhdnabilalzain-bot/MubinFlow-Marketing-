@@ -39,9 +39,10 @@ const answers = {
 const ask = async (i) => {
   const key = `${i.kind}:${i.seat}:${i.artifact}`;
   const next = answers[key]?.shift();
-  return next ?? (i.kind === 'consult' ? { stance: 'approve',
-    reasons: ['no objection'] } : { verdict: 'approve',
-    reasons: ['meets the brief'] });
+  return next ?? { consult: { stance: 'approve',
+    reasons: ['no objection'] },
+  confirm: { settled: true, words: 'I take the decision.' } }[i.kind]
+    ?? { verdict: 'approve', reasons: ['meets the brief'] };
 };
 
 const state = {};

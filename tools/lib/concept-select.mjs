@@ -114,7 +114,8 @@ export function rankedOf(cards, scores) {
 // the reader and the ranking judge cards: their notes are review text,
 // never client copy (stepKind review)
 const call = (d, role, step, q) => withUsage({ job: d.job, step, role,
-  service: 'website', root: d.jobsRoot }, () => d.ask({ ...q,
+  service: 'website', root: d.jobsRoot }, () => d.ask({ channel: 'cards-review',
+    ...q,
   step: 'review' }));
 
 /** The reader: the cards it could not read as the client's business
@@ -167,7 +168,7 @@ function sift(ranked, blind, same, prior) {
  * designer); of those at the
  * pass mark, no two the same, the top `KEEP`. `prior`: id to the score a
  * card already passed with. { kept: [{ card, total, scores }], below:
- * [{ id, faults }], costUsd }. */
+ * [{ id, faults }], spare: [passed, past `KEEP`], costUsd }. */
 export async function rankCards(order, cards, sheetText, d,
   prior = new Map()) {
   const t = slotTable(order);
@@ -179,6 +180,6 @@ export async function rankCards(order, cards, sheetText, d,
   // an unscored card was not chosen by anyone: it is never kept
   const got = sift(ranked.filter((x) => scored(x.scores)), blind,
     samePairs(r.text, blind.length), prior);
-  return { kept: got.kept.slice(0, KEEP), below: got.below,
-    costUsd: r.costUsd ?? 0 };
+  return { kept: got.kept.slice(0, KEEP), spare: got.kept.slice(KEEP),
+    below: got.below, costUsd: r.costUsd ?? 0 };
 }

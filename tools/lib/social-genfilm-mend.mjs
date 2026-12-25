@@ -120,6 +120,10 @@ export async function lookedShots({ plan, film, dir, d, make }) {
       const next = await step({ x, s: plan.shots.find((s) => s.id === x.id),
         now: { model: now.model, scene: cur.film.shots[
           Number(x.id.slice(1)) - 1].scene }, film, made, keys, memo, d });
+      if (next === 'replaced') {
+        await d.talk?.replaced({ key: `film ${x.id}`,
+          by: `shot ${memo.replacedBy(keys.get(x.id))}` });
+      }
       if (next === 'remake') throw held(why.text);
       again = true;
     }
@@ -137,6 +141,7 @@ export const directDoor = ({ ask, model }) => async ({ shot, scene,
     + `Shot ${shot}, model ${was}, one of ${models.join(' or ')}.\nSCENE: `
     + `${scene}\nFAULTS:\n${faults.map((f) => `- ${f}`).join('\n')}\n`
     + 'Answer with JSON only: {"scene"?:"...","model"?:"...","why":"..."}';
-  const r = await ask({ step: 'direct', model, task, files: [] });
+  const r = await ask({ channel: 'people-judge',
+    step: 'direct', model, task, files: [] });
   return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
 };

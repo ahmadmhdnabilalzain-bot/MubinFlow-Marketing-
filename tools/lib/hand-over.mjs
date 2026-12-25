@@ -1,0 +1,156 @@
+// The hand-over of a document made on the tools road: each agent that
+// used it (its own work needs it) confirms the exact version, or asks
+// the maker back. One call a reader for all its waiting documents.
+// An order with a signed document not confirmed is not delivered.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { claudeAsk } from './claude-ask.mjs';
+import { orderAsk } from './order-context.mjs';
+import { roleText } from './lean-door.mjs';
+import { heldNeeds } from './order-wiring.mjs';
+import { withOrderFile } from './sector-bar-door.mjs';
+import { loadLifecycle } from './split.mjs';
+import { settle, TALK_CHARS } from './talks.mjs';
+import { withUsage } from './usage.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..');
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+
+const idOf = (d, reader) => `hand-over/${d.artifact}@${d.version}>${reader}`;
+
+/** The documents the order holds signed, latest version of each. */
+export function signedDocs(order) {
+  const docs = new Map();
+  for (const r of order.records ?? []) {
+    if (r.kind !== 'sign-off' || r.verdict !== 'approved') continue;
+    docs.set(r.artifact, { artifact: r.artifact,
+      version: r.version ?? r.round, files: r.files ?? [] });
+  }
+  return [...docs.values()];
+}
+
+function makerOf(order, doc, row) {
+  const made = (order.records ?? []).findLast((r) => r.kind === 'make'
+    && r.artifact === doc.artifact);
+  return made?.role ?? row.producer;
+}
+
+/** Every (document, user) of an order: whoever made something whose
+ * lifecycle row needs the document used it, and confirms it. */
+export function handOvers(order) {
+  const org = read('org/org.json');
+  const agents = new Set(org.agents.map((a) => a.id));
+  const life = loadLifecycle(ROOT, org).data.artifacts;
+  const rows = read('org/artifacts.json').artifacts;
+  const docs = new Map(signedDocs(order).map((d) => [d.artifact, d]));
+  const out = new Map();
+  for (const r of order.records ?? []) {
+    if (r.kind !== 'make' || !life[r.artifact] || !agents.has(r.role)) {
+      continue;
+    }
+    for (const need of heldNeeds(life[r.artifact], order)) {
+      const d = docs.get(need);
+      if (!d) continue;
+      const row = rows.find((a) => a.id === need);
+      const h = { ...d, maker: makerOf(order, d, row ?? {}), reader: r.role };
+      if (h.maker !== h.reader) out.set(idOf(h, h.reader), h);
+    }
+  }
+  return [...out.values()];
+}
+
+/** Why hand-overs still hold the order; [] when every one is confirmed. */
+export function handOverProblems(order) {
+  const done = new Set((order.talks ?? [])
+    .filter((t) => t.state === 'confirmed').map((t) => t.id));
+  return handOvers(order).filter((h) => !done.has(idOf(h, h.reader)))
+    .map((h) => `hand-over: ${h.reader} has not confirmed ${h.artifact} `
+      + `v${h.version} (hand-overs)`);
+}
+
+/** Records name files from where the tool ran, or beside the order. */
+const found = (dir, f) => (fs.existsSync(path.resolve(f))
+  ? path.resolve(f) : path.resolve(dir, f));
+
+function textOf(dir, doc) {
+  return doc.files.map((f) =>
+    `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')
+      .slice(0, TALK_CHARS)}`).join('\n');
+}
+
+const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');
+
+/** A seat's own call, on its own model and instructions, metered. */
+function seatCall(c, agent, task) {
+  const model = read('org/runtime.json').models[agent];
+  return withUsage({ job: c.job, root: c.jobsRoot, step: 'hand-over',
+    role: agent, service: c.service }, () => withOrderFile(c.file,
+    () => c.ask({ channel: 'hand-over', model, task,
+      system: roleText(agent, null).skill }))).then((r) => r.text);
+}
+
+const askAll = (c, reader, list) => seatCall(c, reader,
+  'These documents are handed to you. For each say whether you can use '
+  + 'it for your work. Answer one JSON object: {"<name>":{"usable":true|'
+  + 'false,"words":"one line: received and usable, or your question"}}.'
+  + `\n\n${list.map((h) => `## ${h.artifact} v${h.version}\n${
+    textOf(c.dir, h)}`).join('\n\n')}`);
+
+const verdict = (got, name) => {
+  const v = got?.[name];
+  if (typeof v?.usable !== 'boolean') {
+    throw new Error(`hand-over: no verdict on ${name}`);
+  }
+  return { settled: v.usable, words: v.words };
+};
+
+/** The talk of one hand-over, from the reader's first verdict on. */
+function talkOf(c, talks, h, first) {
+  let seen = first;
+  const about = (x) => `${h.artifact} v${h.version}\n${textOf(c.dir, h)}\n\n`
+    + x.turns.map((t) => `${t.by}: ${t.text}`).join('\n');
+  return settle(talks, { id: idOf(h, h.reader), channel: 'hand-over',
+    opener: h.reader, answerer: h.maker, save: c.save,
+    about: `Is ${h.artifact} v${h.version} usable by ${h.reader}?`,
+    answer: `Here is ${h.artifact} version ${h.version}.`,
+    read: async (x) => {
+      const v = seen ?? verdict(jsonIn(await seatCall(c, h.reader,
+        `${about(x)}\n\nAnswer one JSON object: {"${h.artifact}":{"usable"`
+        + ':true|false,"words":"one line"}}.')), h.artifact);
+      seen = undefined;
+      return v;
+    },
+    again: (words, x) => seatCall(c, h.maker, `${about(x)}\n\nAnswer the `
+      + 'open question.'),
+    rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it.`),
+    have: (who, x) => seatCall(c, who, `${about(x)}\n\nSay in one line `
+      + 'that you have this ruling.') });
+}
+
+/** Runs every waiting hand-over of the order file and saves the talks.
+ * `deps.ask` stands in for the model in a test. */
+export async function runHandOvers(file, opts = {}, deps = {}) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  order.talks ??= [];
+  const c = { file, dir: path.dirname(path.resolve(file)),
+    job: opts['job-number'], service: order.services?.[0] ?? 'website',
+    jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
+    ask: deps.ask ?? orderAsk(claudeAsk, file),
+    save: () => fs.writeFileSync(file, `${JSON.stringify(order, null, 2)}\n`) };
+  const done = new Set(order.talks.filter((t) => t.state === 'confirmed')
+    .map((t) => t.id));
+  const waiting = handOvers(order).filter((h) => !done.has(idOf(h, h.reader)));
+  for (const reader of new Set(waiting.map((h) => h.reader))) {
+    const list = waiting.filter((h) => h.reader === reader);
+    const fresh = list.filter((h) => !order.talks.some((t) =>
+      t.id === idOf(h, reader)));
+    const got = fresh.length ? jsonIn(await askAll(c, reader, fresh)) : null;
+    for (const h of list) {
+      await talkOf(c, order.talks, h,
+        fresh.includes(h) ? verdict(got, h.artifact) : undefined);
+    }
+  }
+  return handOverProblems(order);
+}

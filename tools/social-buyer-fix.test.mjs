@@ -49,6 +49,7 @@ function rig({ answer = YES, sort, write, pictures } = {}) {
         campaign: /IDEA/.test(req) ? { ...p.campaign, idea: 'Your own cake' }
           : p.campaign, caption: { en: 'Baked this morning.' } })) },
     buyer: async () => (calls.buyer++, answer), stranger: async () => null,
+    talkSeat: async () => 'The best version goes on.',
     ideas: async (a) => { calls.ideas.push(a);
       const n = calls.ideas.length;
       a.onChoice?.({ idea: { line: `Line ${n}`,
@@ -152,4 +153,13 @@ test('a brief that cannot be read is kept aside, never lost', () => {
   writeBrief(root, 'o', { business: 'Nona Cakes' }, '2026-12-22');
   assert.equal(fs.readFileSync(path.join(dir,
     'client-brief.corrupt-1.json'), 'utf8'), '{broken');
+});
+
+test('an order with no talk list on file is never delivered', async () => {
+  const r = rig();
+  const pieces = await made(r.seams);
+  fs.rmSync(path.join(r.base, 'pieces', 'c', 'o', 'talks.json'));
+  const sent = await r.seams.deliver('c', 'o', pieces);
+  assert.equal(sent.ok, false);
+  assert.match(sent.message, /no talks on the record/);
 });

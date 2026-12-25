@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { liveGate } from './lib/arabic-headlines.mjs';
+import { liveGate, rewritten } from './lib/arabic-headlines.mjs';
+import { writerGate } from './lib/arabic-talk.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
 import { sentencesWith, withWording, wordingFaults }
   from './lib/client-wording.mjs';
@@ -28,9 +29,14 @@ export async function fileWording(file, change, gate) {
     id: `client-wording-${i + 1}`, ar, en: change.to.en }));
   if (!kept && !lines.length) return { ok: false, faults: ['ar: the new '
     + 'line is nowhere to be read, so nobody can approve it'] };
-  const said = kept ? { approved: true, models: [] } : await gate(lines);
+  // the copywriter, who owns the words, confirms what the gate did to them
+  const said = kept ? { approved: true, models: [] } : await writerGate(gate,
+    () => ({ dir: path.join(path.dirname(file), 'docs', 'arabic-talk') }))(
+    lines);
   if (!said.approved) return { ok: false, faults: ['the Arabic editor did '
     + `not approve the new line: ${said.heldBecause ?? 'no reason given'}`] };
+  const other = kept ? undefined : rewritten(lines, said.lines);
+  if (other) return { ok: false, faults: [other] };
   const { from, to, by, said: words } = change;
   const now = read(file);
   now.wording = [...(now.wording ?? []), { from, to, by, said: words,

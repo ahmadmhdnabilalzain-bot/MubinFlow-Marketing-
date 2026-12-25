@@ -18230,6 +18230,21 @@
    ]
   },
   {
+   "id": "packages/arabic-gate/src/talks.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// sides confirm. A held text stays held: a ruling never ",
+    "approves it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/arabic-gate/src/tool-languagetool.ts",
    "rules": 1,
    "kinds": "all",
@@ -22591,8 +22606,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// of a task, and the colleague's short answer. The ",
-    "question never ⏎ // A name, not an enum: the host refuses ",
+    "// never replaces a review, a sign-off, a release or a ",
+    "question to the ⏎ // Names, not an enum: the host refuses ",
     "a person and an unknown"
    ],
    "check": "review",
@@ -26183,11 +26198,12 @@
   },
   {
    "id": "packages/engine/src/marketing/points.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* reviewer who agreed is carried over only when no changed ",
-    "section is"
+    "/** The verdict that follows from the points; a note kept ",
+    "open never ⏎ * reviewer who agreed is carried over only ",
+    "when no changed section is"
    ],
    "check": "code",
    "evidence": [
@@ -26864,6 +26880,20 @@
    "evidence": [
     "packages/engine/tests/marketing/arabic-review.test.ts",
     "packages/engine/tests/marketing/audit-status.test.ts"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/talks.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// refuse. Silence, time or a finished task is never a ",
+    "confirmation. ⏎ * the two is at the top. Never a person: ",
+    "every seat is an agent. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/talks.test.ts"
    ]
   },
   {
@@ -28619,7 +28649,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/audit-reach.test.ts"
+    "packages/host-prod/tests/audit-reach.test.ts",
+    "packages/host-prod/tests/talk-share-p.test.ts"
    ]
   },
   {
@@ -30836,6 +30867,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/floor-guide-talks.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// talks.ts): a guideline the checker refuses is a talk ",
+    "the checker ⏎ /** Both sides say they have the ruling; ",
+    "they cannot refuse it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/floor-guide-use.ts",
    "rules": 2,
    "kinds": "all",
@@ -30869,12 +30916,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/floor-guide.ts",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// guideline, at most four rounds back to the writer, then ",
-    "held for the ⏎ * seat that fails to answer, or a draft ",
-    "that is never good enough,"
+    "* seat that fails to answer, or a draft that is never good ",
+    "enough, ⏎ // A draft that fails a gate was never judged: ",
+    "it is fixed, but it is"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31831,8 +31878,8 @@
    "evidence": [
     "packages/marketing/tests/marketing/services/m2a-return.test.ts",
     [
-     "packages/marketing/tests/marketing/services/task-sector.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/talk-share-a",
+     ".test.ts"
     ]
    ]
   },
@@ -32626,6 +32673,82 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talks-a.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** One talk for each order that uses the version, so one ",
+    "order never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks-c.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// Share C of the talk rule. A meeting closes only when ",
+    "each attendee has ⏎ // only when the chair has confirmed ",
+    "the owner's report. A council is"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks-d.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// after a ruling neither side can refuse it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks-n-judge.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* else by its hash, never cut short (two matters must not ",
+    "meet). */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/talk-share-n",
+     ".test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* refuses delivery, or null. A talk that tells no order ",
+    "holds every"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/told-cut.ts",
    "rules": 1,
    "kinds": "all",
@@ -32704,6 +32827,21 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-consult.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* task. It is never held by talks the answerer itself has ",
+    "open. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -36621,8 +36759,8 @@
    "kinds": "all",
    "words": [
     "// The panel: three blind readers, a comparing call, at ",
-    "most two ⏎ // rewrite rounds, and risk classes that are ",
-    "refused, never passed."
+    "most three ⏎ // rewrite rounds, and risk classes that are ",
+    "refused, never passed. Each"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43911,6 +44049,18 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-talk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* held. A ruling never lifts the claims gate. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-talk.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-words-gate.ts",
    "rules": 3,
    "kinds": "all",
@@ -44671,6 +44821,20 @@
    "evidence": [
     "packages/worker-service/tests/search-arabic-ready.test.ts",
     "packages/worker-service/tests/search-client.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/search-talk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* the maker. It returns only when the set is approved. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

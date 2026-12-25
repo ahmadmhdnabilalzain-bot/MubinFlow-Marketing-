@@ -15,6 +15,7 @@ import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { barCompareProblems } from './sector-bar-compare.mjs';
 import { docOf } from './make-host.mjs';
 import { pageRateProblems } from './page-rate.mjs';
+import { orderTalkProblems } from './talk-gate.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 
@@ -141,8 +142,9 @@ export async function deliveryCommand(cmd, file, arg, opts) {
         : `RECORDED adjustment round ${r.round}`);
     } else if (cmd === 'approve') {
       // a concept binds the build (4qh)
-      const unmatched = buildMatchProblems(order, Number(opts.version),
-        path.resolve(file), { copy: deliveredCopy(w.job) });
+      const unmatched = [...orderTalkProblems(order, opts['jobs-root']),
+        ...buildMatchProblems(order, Number(opts.version),
+          path.resolve(file), { copy: deliveredCopy(w.job) })];
       if (unmatched.length > 0) {
         for (const x of unmatched) console.log(`REFUSED ${x}`);
         process.exitCode = 1;
@@ -162,8 +164,9 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await liveCheck(w, opts);
     } else if (cmd === 'launch') {
       // go-live: the folder is still the approved one (4qh)
-      const p = [...releaseProblems(order, path.resolve(file),
-        { copy: deliveredCopy(w.job) }),
+      const p = [...orderTalkProblems(order, opts['jobs-root']),
+        ...releaseProblems(order, path.resolve(file),
+          { copy: deliveredCopy(w.job) }),
       ...await w.m.marketingLaunchProblems(w.store, w.client, w.job,
         { stands: await w.env.stands() }),
       ...await pageRateProblems(builtFolder(order, path.resolve(file),

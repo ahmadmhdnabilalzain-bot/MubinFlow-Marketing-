@@ -12,6 +12,7 @@ import {
   marketingLessonOnReturn, marketingLessonOnSignoff,
 } from "./toolhost-lesson";
 import { marketingThirdReturn } from "./toolhost-revision";
+import { marketingPointTalks } from "./talks-b";
 import { marketingFindDoc, marketingMoveStored } from "./toolhost-moves";
 import { refusal } from "./toolhost-refusal";
 import {
@@ -53,13 +54,15 @@ export async function marketingToolReview(env: MarketingToolEnv,
   const unread = await unreadBy(env, i.ref, [...(i.touches ?? []),
     ...(i.points ?? []).flatMap((p) => p.section ?? [])]);
   if (unread) return unread;
-  const r = await marketingMoveStored(env, i.ref, { kind: "review",
+  const move = { kind: "review" as const,
     by: env.run.agent, date: now.date,
     ...(i.verdict === undefined ? {} : { verdict: i.verdict }),
     ...(i.note === undefined ? {} : { note: i.note }),
     ...(i.points === undefined ? {} : { points: i.points }),
     ...(i.closes === undefined ? {} : { closes: i.closes }),
-    ...(i.touches === undefined ? {} : { touches: i.touches }) });
+    ...(i.touches === undefined ? {} : { touches: i.touches }) };
+  const r = await marketingMoveStored(env, i.ref, move, {},
+    marketingPointTalks(env, move, []));
   if (!r.ok) return refusal(r.code, r.message);
   const up = await marketingLessonOnReturn(env, i);
   return up ?? marketingOk({ output: { status: r.status } });
@@ -86,13 +89,15 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   if (i.kind === "release") return seatRelease(env, i, now.date);
   const move = i.decision === "return"
     ? { kind: "return" as const, by, date: now.date,
-      items: i.openItems.map((o) => o.item) }
+      items: i.openItems.map((o) => o.item),
+      ...(i.closes === undefined ? {} : { closes: i.closes }) }
     : i.kind === "sign-off"
       ? { kind: "sign-off" as const, by, date: now.date,
         recorded: i.openItems.flatMap((o) => o.point ?? []) }
       : { kind: "approve" as const, by, date: now.date };
   const r = await marketingMoveStored(env, i.ref, move,
-    { openItems: i.openItems });
+    { openItems: i.openItems }, marketingPointTalks(env, move,
+      i.openItems));
   if (!r.ok) return refusal(r.code, r.message);
   if (i.decision === "return") {
     const k = await marketingFindDoc(env.ports.store, env.run.client,

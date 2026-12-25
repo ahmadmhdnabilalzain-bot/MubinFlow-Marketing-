@@ -18,6 +18,7 @@ import { collectInstagram, collectFacebook } from
 import { askClaude, FAL_COSTS, falAsk, openJob, watchReel } from
   './social-study-read.mjs';
 import { agree, sheetText } from './social-study-agree.mjs';
+import { studyReport } from './lib/study-talk.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -52,13 +53,13 @@ export function reportTask(parts) {
 export const factsOf = (p, i) => `Post ${i + 1}: likes ${p.likes ?? '?'}; `
   + `${p.caption}; start of caption: ${p.alt}`;
 
-async function reels(dir, posts, ask, log) {
+async function reels(dir, posts, ask, log, why) {
   const parts = [];
   for (const [i, p] of posts.entries()) {
     const film = path.join(dir, `reel${i}.mp4`);
     if (!p.videoBytes || !fs.existsSync(film)) continue;
-    const [a, b] = [await watchReel(film, { askFn: ask }),
-      await watchReel(film, { askFn: ask })];
+    const [a, b] = [await watchReel(film, { askFn: ask, why }),
+      await watchReel(film, { askFn: ask, why })];
     log.push({ step: `watch reel${i}`, problems: [...a.problems,
       ...b.problems] });
     const v = agree(a.note, b.note, factsOf(p, i));
@@ -83,9 +84,11 @@ export async function main(argv, ask) {
     .map((f) => path.join(a.out, f)).filter(fs.existsSync);
   const parts = ig.posts.map((p, i) => ({ title: `Post ${i + 1} facts`,
     text: factsOf(p, i) }));
-  parts.push(...await reels(a.out, ig.posts, ask, log));
-  if (fb) parts.push({ title: 'Facebook page plugin', text: fb.text });
-  const r = await askClaude({ task: reportTask(parts), stills });
+  const after = fb
+    ? [{ title: 'Facebook page plugin', text: fb.text }] : [];
+  const r = await studyReport({ dir: a.out, stills, claude: askClaude,
+    sheets: (why) => reels(a.out, ig.posts, ask, log, why),
+    task: (sheets) => reportTask([...parts, ...sheets, ...after]) });
   log.push({ step: 'report', model: r.model, costUsd: r.costUsd },
     { step: 'gemini passes', costUsd: FAL_COSTS });
   fs.writeFileSync(path.join(a.out, 'study-report.md'), r.text);

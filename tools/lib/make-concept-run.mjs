@@ -27,6 +27,8 @@ import {
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { judgeSet } from './concept-distinct-judge.mjs';
+import { hearConcept } from './concept-talk.mjs';
+import { talksAt } from './talk-seats.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
@@ -76,7 +78,8 @@ async function ask(deps, step, job, task, system) {
   return withUsage({ actions: ACTIONS,
     job, step, role: 'creative-director',
     service: 'website', root: deps.jobsRoot }, () => call({
-    model: MODEL, system, task, step: 'review' }));
+    channel: 'concept-judge', model: MODEL, system, task,
+    step: 'review' }));
 }
 
 /** The question, asked once more when its answer broke a rule it
@@ -325,7 +328,11 @@ async function loop(w, order, life, base, deps, c) {
     if (!c.doc) return { runs, why: `make-no-document: ${ART} was not `
       + 'submitted to the product store' };
     const j = await judge(w, order, base, deps, c);
-    if (j.approved) return { runs, doc: c.doc };
+    // a matter the judge or the director raised ends on its own reading
+    const up = await hearConcept(c, j, base, deps);
+    if (j.approved || up?.accept) return { runs, doc: c.doc };
+    if (up?.reject) return { runs, why: refusalOf(base, 'make-ruled-out: '
+      + 'the ruling on the open talk refuses this document', [up.reject]) };
     const { kind, fix, whole } = j;
     if (kind === 'unscored') {
       return { runs, why: 'make-unscored: the review gave no `SCORE: '
@@ -358,6 +365,8 @@ export function runTime(runs, k) {
 }
 
 /** The record of the made concept, awaiting the director's sign-off. */
+const talksOfRun = (c) => [...(c.wireTalks ?? []), ...c.talks.talks];
+
 function recordOf(order, runs, c, cost) {
   return { artifact: ART, role: 'creative-director', kind: 'make',
     model: runs.at(-1)?.model ?? 'unknown',
@@ -368,7 +377,8 @@ function recordOf(order, runs, c, cost) {
     finished: runTime(runs, -1),
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
     reviewFile: rel(c.reviews.at(-1).abs),
-    reviewFiles: c.reviews.map((x) => rel(x.abs)) };
+    reviewFiles: c.reviews.map((x) => rel(x.abs)),
+    ...(talksOfRun(c).length ? { talks: talksOfRun(c) } : {}) };
 }
 
 /** `make <order> website-concept`: the whole step. `council`: the
@@ -379,7 +389,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   const c = { order, docFile: path.join(dir, `${ART}.json`),
     dir, reviews: [],
     benchAbs: path.join(dir, `${ART}-bench.json`),
-    distinctAbs: path.join(dir, `${ART}-distinct.json`) };
+    distinctAbs: path.join(dir, `${ART}-distinct.json`),
+    talks: talksAt(path.join(dir, `${ART}-talks.json`)) };
   c.benchRel = rel(c.benchAbs);
   c.distinctRel = rel(c.distinctAbs);
   const rule = await import('../../packages/contract/src/index.ts');
@@ -393,7 +404,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
     wire.faults.join(' | ')}`]);
   const five = applyDirections(set.five, wire);
   Object.assign(c, { ctx, directions: directionsBlock(wire,
-    cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '' });
+    cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '',
+    wireTalks: wire.talks });
   c.kept = [...five, ...set.spare];
   c.extra = set.extra;
   // the maker's `artifact_check` runs the gates `judge` runs (am-40)

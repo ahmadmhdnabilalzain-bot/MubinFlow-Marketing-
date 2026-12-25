@@ -89,7 +89,8 @@
     "tools/lib/concept-testkit.mjs",
     "tools/lib/sector-bar-live-make-testkit.mjs",
     "tools/lib/sector-bar-seats-testkit.mjs",
-    "tools/lib/motion-model-testkit.mjs"
+    "tools/lib/motion-model-testkit.mjs",
+    "tools/lib/open-talk-testkit.mjs"
    ]
   },
   {
@@ -212,6 +213,10 @@
  ],
  "notGeneration": [
   {
+   "why": "a reader confirms a document it was handed: it makes nothing",
+   "files": ["tools/lib/hand-over.mjs"]
+  },
+  {
    "why": "reads a client's chat message or earlier talk; makes nothing",
    "files": [
     "apps/web/src/server/chat-presence.ts",
@@ -328,6 +333,7 @@
     "tools/floor-gate.mjs",
     "tools/floor-social.mjs",
     "tools/interface-beat.mjs",
+    "tools/lib/judge-talk.mjs",
     "tools/logo-beat.mjs",
     "tools/media-review.mjs",
     "tools/mockup-beat.mjs",
@@ -496,6 +502,12 @@
    ]
   },
   {
+   "why": "a talk about a concept already made: metered; it makes nothing",
+   "files": [
+    "tools/lib/concept-talk.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
@@ -510,7 +522,8 @@
   {
    "why": "a live scenario script (fakes only)",
    "files": [
-    "tools/fixtures/gen-loop-more-scenario.mjs"
+    "tools/fixtures/gen-loop-more-scenario.mjs",
+    "tools/fixtures/call-name-walk.mjs"
    ]
   },
   {

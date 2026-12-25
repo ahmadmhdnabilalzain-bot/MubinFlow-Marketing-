@@ -38,7 +38,8 @@ for (const service of SERVICES) {
     for (const [i, q] of ASKS.entries()) {
       n += 1;
       const r = await withUsage({ job: JOB, step: `ask-${n}`, role,
-        service }, () => claudeAsk({ model: "claude-sonnet-5-6",
+        service }, () => claudeAsk({ work: 'live-proof',
+          model: "claude-sonnet-5-6",
         system: system(role), task: q }));
       const verdict = RULES[service][i](r.text);
       rows.push({ n, service, role, q, text: r.text, verdict });

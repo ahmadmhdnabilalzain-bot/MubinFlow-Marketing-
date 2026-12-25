@@ -4,6 +4,9 @@
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
 import {
+  marketingIntakeAsked, marketingIntakeJudged,
+} from "./talks-n";
+import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
   type MarketingIntakeReview,
 } from "@payroll/contract";
@@ -48,6 +51,7 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
+import { marketingWatchTalk } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
@@ -106,17 +110,26 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The reviewer's yes or no on the brief now, kept on the state. */
   async function review(st: State, at: string) {
     d.step?.("checking-brief");
-    const v = await d.reviewer(reviewInput(
-      await marketingWithoutRemoved(d.profile, st))).catch(asError);
+    const talk = { client: st.client, order: st.order, at };
+    const open = await marketingIntakeAsked(d.ports.store,
+      { ...talk, version: st.briefVersion });
+    const v = await d.reviewer({ ...reviewInput(
+      await marketingWithoutRemoved(d.profile, st)),
+    ...(open.length ? { open } : {}) }).catch(asError);
     if (v instanceof Error) return { error: v.message };
-    const r: MarketingIntakeReview = { enough: v.enough,
+    // the reviewer's verdict moves its talk with the onboarding agent
+    const j = await marketingIntakeJudged(d.ports.store, { ...talk,
+      enough: v.enough, gaps: v.gaps }, d.ruler).catch(asError);
+    if (j instanceof Error) return { error: j.message };
+    const r: MarketingIntakeReview = { enough: j.enough,
       gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
         .slice(0, 3), later: (v.later ?? []).map((g) =>
         marketingChatClean(g)).filter(Boolean).slice(0, 20),
       by: "account-manager",
       briefVersion: st.briefVersion,
       scenario: marketingChatScenario(st) ?? "new", at };
-    return { state: { ...st, review: r, ready: r.enough } };
+    return { state: { ...st, review: r, ready: r.enough },
+      held: j.held };
   }
 
   /** The social answers kept so far; undefined for other services. */
@@ -199,7 +212,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
-      r.cur.review!.gaps.join("; ")}`; return "again"; }
+      r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
     return "on";
   }
 
@@ -236,7 +249,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     .catch(asError);
 
   /** The watch's reading of a reply that passed every other gate. */
-  async function watched(r: Run, t: Turn): Promise<Go | "safe"> {
+  async function watched(r: Run, t: Turn, at: string):
+    Promise<Go | "safe"> {
     if (!d.watch) return "on";
     // read beside the review, on the guess that it says yes
     const v = await (r.reading && r.cur.ready ? r.reading
@@ -244,11 +258,18 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (v instanceof Error) {
       r.notice = `the watcher failed: ${v.message}`; return "stop";
     }
+    const safe = v.lost || (!v.ok && ++r.refused > 1);
+    const kept = await marketingWatchTalk(d.ports.store, r.cur, v, t.say,
+      at, safe);
+    if (kept !== null) {
+      r.notice = `the talk with the watcher was not kept: ${kept}`;
+      return "stop";
+    }
     if (v.ok && !v.lost) return "on";
     r.cur = { ...r.cur, ready: false };
     r.notice = v.lost ? v.reason
       : `your reply was not sent: ${v.reason}. Answer again.`;
-    return v.lost || ++r.refused > 1 ? "safe" : "again";
+    return safe ? "safe" : "again";
   }
 
   /** The honest line instead of the reply; kept and told. */
@@ -303,7 +324,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const passed = await gates(r, t, at, files);
       // the step is told first: the client sees it while the watch reads
       if (passed === "on" && d.watch) d.step?.("checking-brief");
-      const go = passed === "on" ? await watched(r, t) : passed;
+      const go = passed === "on" ? await watched(r, t, at) : passed;
       if (go === "safe") return safely(r, at, base);
       if (go === "refuse") return refuseFacts(r.cur, r.bad, base);
       if (go === "stop") break;

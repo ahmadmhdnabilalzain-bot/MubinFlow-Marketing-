@@ -42,8 +42,9 @@ test('an answer under either key is kept', () => {
 
 test('the comment goes to the reader as data, not instructions', async () => {
   let sent;
-  await readComment({ ask: async (o) => { sent = o; return { text: '{}' }; },
-    comment: HOSTILE, service: 'social' });
+  await readComment({ ask: async (o) => { sent = o;
+    return { text: '{"changes_piece":false}' }; },
+  comment: HOSTILE, service: 'social' });
   assert.ok(!sent.system.includes(HOSTILE));
   assert.match(sent.task, /^<data>/);
 });
@@ -101,8 +102,16 @@ test('a read comment keeps its wishes and tells the client', async () => {
   const [row] = await unreadComments(r, 'c');
   const text = JSON.stringify({ changes_piece: true,
     wishes: [{ say: 'Never use see.', ban: ['see'] }] });
-  const done = await takeComment({ records: r,
-    ask: async () => ({ text }), row });
+  const asked = [];
+  const done = await takeComment({ records: r, row, ask: async (q) => {
+    asked.push(q.role);
+    return { text: q.system.includes('Confirm or not')
+      ? '{"settled":true,"words":"I have it and use it."}' : text };
+  } });
+  // the maker who takes the reading confirms it, not code
+  assert.deepEqual(asked, ['account-manager', 'copywriter']);
+  const [held] = await r.list('client-comments', 'c/');
+  assert.equal(held.value.talks[0].state, 'confirmed');
   assert.equal(liveWishes(await readBook(r, 'c')).length, 1);
   assert.deepEqual(repliesOf(done).map((x) => x.id), ['wish-noted']);
 });
@@ -134,7 +143,8 @@ test('one idea said twice, or two ideas only, is refused', () => {
 test('a refused answer is asked once more, then given up', async () => {
   let n = 0;
   const ask = async () => ({ text: ++n === 1 ? '{}' : three(SAYS) });
-  assert.equal((await makeDirections({ ask, brief: {} })).pick, 1);
+  const say = async () => '{"settled":true,"words":"I work from it."}';
+  assert.equal((await makeDirections({ ask, brief: {}, say })).pick, 1);
   n = 0;
   await assert.rejects(makeDirections({
     ask: async () => { n++; return { text: '{}' }; }, brief: {} }));

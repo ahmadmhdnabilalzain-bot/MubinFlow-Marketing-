@@ -3,6 +3,7 @@
 // not look at, is refused only: it cannot be accepted.
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import { marketingAuditMove } from "./toolhost-moves";
+import { marketingAttemptVerdict } from "./talks-n";
 import { settleShot } from "./first-shot-make";
 import { marketingEnsureReferences } from "./references";
 import { madeAnswer, makeKit } from "./toolhost-make-view";
@@ -44,5 +45,7 @@ export async function marketingToolJudge(env: MarketingToolEnv,
     to === "accepted" ? "used" : "waste", i.cause);
   await marketingAuditMove(env.ports, env.run.client, env.run.agent,
     ["judge", i.asset, String(i.attempt), to]);
+  await marketingAttemptVerdict(env, next, to === "accepted" ? null
+    : `${i.cause}${i.note ? `: ${i.note}` : ""}`);
   return madeAnswer(next, rows.map((x) => x === a ? next : x), [], false);
 }

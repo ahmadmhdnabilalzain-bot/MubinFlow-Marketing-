@@ -16,12 +16,14 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
+import { settle } from './talks.mjs';
+import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
 export function judgingDoors(k) {
   const {
     catalogue, proof, trial, stranger, buyer, agents, door, sidecar, filed,
     written, briefOf, brandFor, gated, lay, resume, refusedIdeas, setOfPiece,
-    chooseIdea
+    chooseIdea, talksOf, talkSay
   } = k;
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
@@ -61,6 +63,9 @@ export function judgingDoors(k) {
     const had = fs.existsSync(sidecar(c, o, id))
       ? written(c, o, id).design : undefined;
     const own = (x) => lay ? leftToDesigner(x, had) : x;
+    // the order's talks are on file from its first piece read: one with
+    // none is never delivered
+    talksOf(c, o).save();
     const b = await briefOf(c, o);
     const langs = languagesOf(b);
     const { left: _l, ...first } = w0;
@@ -68,7 +73,9 @@ export function judgingDoors(k) {
       design: normaliseDesign(first.design, langs) } : first);
     const tried = [];
     let noes = 0;
-    for (let tries = 0; ; tries++) {
+    // one version judged: our own checks, then, where they pass, what the
+    // stranger and the buyer (both the creative director) say of it
+    const judge = async () => {
       const why = [...strayArabic(cur, langs), ...!DESIGNED.has(cur.kind)
         ? (cur.design ? ['only a post or a carousel carries `design`'] : [])
         : lay ? await layoutReasons(cur, langs,
@@ -82,35 +89,26 @@ export function judgingDoors(k) {
       why.push(...claimFaults(cur, b.positioning, b));
       if (stranger || buyer) why.push(...ideaFaults(cur.campaign,
         b.positioning, set), ...tourFaults(cur));
-      let anew = '';
-      let cold = [];
-      let read = null;
-      // a repair mends the piece, it does not swap the chosen idea
-      const keep0 = idea;
+      let cold = [], read = null;
       if (!why.length) {
-        // the words are sound: would a stranger understand and stop,
-        // and would the buyer see themselves and want it?
         read = await buyerLook(c, o, cur, b);
         cold = [...await coldLook(c, o, cur), ...buyerFaults(read)];
-        if (!cold.length) return cur;
-        if (buyerNo(read)) noes++;
+        if (cold.length && buyerNo(read)) noes++;
       }
       tried.push({ w: cur, why, cold });
-      // an unreadable buyer is no reason to write again
-      if (tries === VERSIONS - 1
-        || (read?.unread !== undefined && cold.length === 1)) {
-        const best = bestLeft(tried, b, { laid: Boolean(lay), langs, locked,
-          things: set.things, passed: set.passed });
-        filed(c, o, { piece: id, left: best.left });
-        return best;
-      }
-      // an idea that missed, or two noes, goes back to the ideas
-      if (!locked && (backToIdeas(read) || noes >= 2)) {
+      return { why, cold, read, set };
+    };
+    // a repair mends the piece, it does not swap the chosen idea, unless
+    // the idea itself missed or the buyer said no twice
+    const mend = async (j, tries) => {
+      const keep0 = idea;
+      let anew = '';
+      if (!locked && (backToIdeas(j.read) || noes >= 2)) {
         anew = await chooseIdea(c, o, { id, request: asked,
           kind: cur.kind, passed: cur.campaign?.idea });
         if (anew) idea = anew;
       }
-      const all = [...why, ...cold];
+      const all = [...j.why, ...j.cold];
       const to = anew ? `That idea is over (${all.join('; ')}). ${anew}`
         : [...all.map((x) => `design: ${x}`), ...(keep0 ? ['Keep this '
           + `idea, its scene and its cover line: ${keep0}`] : [])];
@@ -121,7 +119,48 @@ export function judgingDoors(k) {
           : agents.repair(b, was, to, catalogue)))));
       if (cur.design) cur = own({ ...cur,
         design: normaliseDesign(cur.design, langs) });
+    };
+    let j = await judge();
+    let tries = 0;
+    // faults of our own checks are no talk: bounded tries (4zd)
+    for (; j.why.length && tries < VERSIONS - 1; tries++) {
+      await mend(j, tries);
+      j = await judge();
     }
+    // what a reader faults is a talk with the writer, ended only by the
+    // reader taking a version or by the ruling of the manager above both
+    if (j.cold.length) {
+      await readerTalk({ c, o, id, shown: () => cur,
+        view: () => j,
+        redo: async () => {
+          // an unreadable buyer is no reason to write again
+          if (!(j.read?.unread !== undefined && j.cold.length === 1)) {
+            await mend(j, tries++);
+          }
+          j = await judge();
+        } });
+    }
+    if (!j.why.length && !j.cold.length) return cur;
+    const best = bestLeft(tried, b, { laid: Boolean(lay), langs, locked,
+      things: j.set.things, passed: j.set.passed });
+    filed(c, o, { piece: id, left: best.left });
+    return best;
+  };
+  const readerTalk = ({ c, o, id, shown, view, redo }) => {
+    const { talks, save } = talksOf(c, o);
+    const words = () => JSON.stringify(shown().design?.copy
+      ?? shown().caption);
+    return settle(talks, { id: nextTalkId(talks, `stranger-buyer/${id}`),
+      channel: 'stranger-buyer', opener: 'creative-director',
+      answerer: 'copywriter', about: 'Would the reader take this piece?',
+      answer: words(), save,
+      read: async () => {
+        const all = [...view().why, ...view().cold];
+        return { settled: !all.length,
+          words: all.join('; ') || 'Taken: I would stop for it.' };
+      },
+      again: async () => { await redo(); return words(); },
+      ...bossTalk(talkSay(c, o)) });
   };
   // the designer and the readers of a post read one rule prefix (4vc)
   const designed = (c, o, w0, ...rest) => inRuleStep(

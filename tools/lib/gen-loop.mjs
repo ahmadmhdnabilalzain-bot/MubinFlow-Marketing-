@@ -22,6 +22,7 @@ import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
 import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged } from "./gen-loop-make.mjs";
+import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
 import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
   from "./loop-record.mjs";
@@ -42,7 +43,9 @@ const FORM = {
   adjust: "Apply every adjustment. Answer one JSON object: "
     + '{"outcomes":[{"index","status":"applied|refused","reason"}],'
     + '"text":"the adjusted draft"}.',
+  ...TALK_FORM,
 };
+const MAKER_STEPS = ["draft", "adjust", "ack"];
 
 async function ask(ctx, step, model, task, files = []) {
   // the segments ride in the message, not the system argument: the
@@ -50,11 +53,13 @@ async function ask(ctx, step, model, task, files = []) {
   const seg = carried(ctx.pool.segments);
   const system = step === "review" && ctx.media ? FORM[step] + FOLLOWED
     : FORM[step];
-  const want = step === "review" ? isOpus : isSonnet;
+  const want = MAKER_STEPS.includes(step) ? isSonnet : isOpus;
   if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
   // the job's actions reach the door whichever seam the site wired
   const a = await withActions({ actions: ctx.job.actions,
     kind: ctx.job.kind, model: ctx.job.model }, () => ctx.ports.model({
+    ...(step === "draft" || step === "adjust"
+      ? { work: step } : { channel: "loop-review" }),
     step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
     segments: ctx.pool.segments, job: ctx.job }));
@@ -62,7 +67,7 @@ async function ask(ctx, step, model, task, files = []) {
     + `served by ${a.model}`);
   // a render made from this text names this call as its plan (4tz)
   // (a review writes no prompt: the draft's call stays the plan)
-  if (step !== "review") ctx.planId = a.callId;
+  if (step === "draft" || step === "adjust") ctx.planId = a.callId;
   if (step === "draft") ctx.prompt.writer = a.callId;
   if (step === "review") {
     ctx.prompt.review = a.callId;
@@ -152,8 +157,9 @@ async function adjustStep(ctx, draft, review) {
   }
   const a = await applied(ctx, draft.text, review.adjustments);
   ctx.record.adjustments = a.rows;
+  const text = await reviewTalk(ctx, review, a.text, { ask, applied, handed });
   mark(ctx.record, "adjust", "done");
-  return a.text;
+  return text;
 }
 
 /** Who rendered: the model and the route the render port names. */
@@ -190,7 +196,7 @@ async function finalStep(ctx, adjusted, media) {
 
 /** Runs the five steps of one job. `job`: { id, kind, service,
  * segments, task, madeBy?, inputs?, premakeConfig? }. `ports`:
- * { model(call), render?(call), pool?(job), config? }. Returns
+ * { model(call), render?(call), pool?(job), config?, save?(record) }. Returns
  * { content, record }; `content` is null while the review is held
  * (the draft is then in `draft`, never final). */
 export async function generate(job, ports) {
@@ -198,13 +204,14 @@ export async function generate(job, ports) {
   const models = loopModels(cfg);
   const { media } = kindInfo(cfg, job.kind);
   const pool = (ports.pool ?? ((j) => openPool(j, undefined, cfg)))(job);
-  const record = { version: 1, job: job.id, kind: job.kind,
+  const record = { version: 2, job: job.id, kind: job.kind,
     service: pool.services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
+    talks: [],
     status: "open" };
-  const ctx = { job, ports, models, pool, record, media, prompt: {} };
+  const ctx = { job, cfg, ports, models, pool, record, media, prompt: {} };
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)

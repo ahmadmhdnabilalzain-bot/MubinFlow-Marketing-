@@ -7,12 +7,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { askSenior } from './second-read.mjs';
+import { talkSeat } from './approval-seats.mjs';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
 import { buyerReader } from './social-buyer.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { orderTalks } from './talk-seat.mjs';
 import { loopWriter } from './social-loop.mjs';
 import { screenSeer } from './social-monitors.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
@@ -60,6 +62,9 @@ export async function socialOrderWiring({ records, profile = records, model,
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
+  talkSeat = given ? undefined : async (task) => (await claudeAsk({ task,
+    system: '', files: [], step: 'review',
+    model: loopModels(loopConfig()).draft })).text,
   // the parts of the buyer nobody gave: researched and drafted by the
   // marketing strategist (a test's own `positioner` stands in)
   positioner,
@@ -112,10 +117,14 @@ export async function socialOrderWiring({ records, profile = records, model,
       const job = jobName(o);
       fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
       writeBrief(jobsRoot, o, brief, new Date().toISOString().slice(0, 10));
-      return withUsage({ job, step: 'social-positioning', order: o,
-        role: 'marketing-strategist', service: 'social-content',
-        root: jobsRoot }, () => drafter({ ask: claudeAsk, research,
-        brief })(asked));
+      const under = (role, step, fn) => withUsage({ job, step, order: o,
+        role, service: 'social-content', root: jobsRoot }, fn);
+      const say = (role, step, task) => under(role, `social-talk-${step}`,
+        async () => (await claudeAsk({ task, system: '', files: [],
+          step: 'review', model })).text);
+      return under('marketing-strategist', 'social-positioning',
+        () => drafter({ ask: claudeAsk, research, brief, say,
+          ...orderTalks(base, c, o) })(asked));
     });
   // who buys is known to every seat, drafted when nobody said (4zd)
   const briefOf = async (c, o) => {
@@ -127,7 +136,8 @@ export async function socialOrderWiring({ records, profile = records, model,
     jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
-    secondRead: askSenior, root: path.resolve(import.meta.dirname, '../..'),
+    secondRead: askSenior, talkAsk: talkSeat,
+    root: path.resolve(import.meta.dirname, '../..'),
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,
     catalogue: catalogue ?? await catalogueSummary(),
@@ -144,6 +154,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     // client or the maker
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
+    ...(talkSeat ? { talkSeat } : {}),
     ...(sorter || !given ? { sorter: sorter ?? said.sort } : {}),
     ...(seeScreens ? { seeScreens } : {}),
     ...(directAsk ? { directAsk } : {}),
@@ -156,7 +167,8 @@ export async function socialOrderWiring({ records, profile = records, model,
       'social-brand', `${c}/${o}`) ?? undefined),
     performanceOf: performanceOf ?? (async (c, o) => (await records.get(
       'social-performance', `${c}/${o}`))?.rows),
-    ...(given ? {} : { wishFaults: said.wishFaults }),
+    ...(given ? {} : { wishFaults: said.wishFaults,
+      wishSay: said.wishSay }),
     watchFor: said.watchFor,
     job: jobName });
   return { ports: { ...recordsPorts(records, seams),

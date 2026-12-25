@@ -7,7 +7,7 @@
 import { quoted, writerSystem } from './maker-write.mjs';
 import { buildRecord, fileRecord, recordFaults }
   from './prompt-record.mjs';
-import { mendRound } from './rule-reader.mjs';
+import { isRuleSystem, mendRound } from './rule-reader.mjs';
 import { passedOf, textSha } from './set-marks.mjs';
 import { readingSections, rulesHeld } from './set-rules.mjs';
 import { estimateSeatUsd, PRICE } from './seat-cost.mjs';
@@ -52,7 +52,7 @@ export async function askRecords({ ask, maker, items, system }) {
     + 'guide lines it follows. Change no prompt. Answer JSON only: '
     + '{"records":[{"id":"","followed":[1]}]}\n'
     + items.map((i) => `[${i.id}] ${i.prompt}`).join('\n');
-  const r = await ask({ system, task, maker,
+  const r = await ask({ work: 'generation-plan', system, task, maker,
     record: items.map((i) => i.id) });
   const got = rows(json(r.text), 'records');
   return { followed: new Map(items.map((i) => [i.id,
@@ -67,7 +67,8 @@ const promptOf = (text) => text.slice(text.indexOf(MARK) + MARK.length)
 
 /** The writer mends one prompt the reading sent back. */
 const mender = (o, system) => async (text, found, id) => {
-  const r = await o.ask({ system, maker: o.maker, mend: id,
+  const r = await o.ask({ channel: 'rule-read',
+    system, maker: o.maker, mend: id,
     task: `${text}\n\nThe reader sent this prompt back:\n${found.map((f) =>
       `- ${f.why ?? f.answer}: ${f.fix ?? ''}`).join('\n')}\n\nMend it. `
       + 'Answer JSON only: {"prompt":""}' });
@@ -85,6 +86,8 @@ async function readSet(o, system, drafts) {
   const ask = async (q) => {
     const r = await o.ask(q);
     o.costs.push(r.costUsd ?? 0);
+    // a ruling or a confirmation of the talk is no reading of the set
+    if (!isRuleSystem(q.system)) return r;
     o.ids.reviewCallId = r.callId;
     for (const sha of passedOf(q.task, r.text)) passedBy.set(sha, r.callId);
     return r;
@@ -107,7 +110,8 @@ export async function writeSet({ ask, maker, jobs, brand = '',
       + 'each with its own id');
   }
   const system = writerSystem(maker);
-  const first = await ask({ system, maker, task: writeTask(jobs, brand),
+  const first = await ask({ work: 'generation-plan', system, maker,
+    task: writeTask(jobs, brand),
     set: jobs.map((j) => j.id) });
   const drafts = rows(json(first.text), 'prompts');
   const o = { ask, maker, jobs, brand, services, hold,

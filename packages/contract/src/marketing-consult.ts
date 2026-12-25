@@ -1,6 +1,8 @@
-// A quick question from one agent to a named colleague, in the middle
-// of a task, and the colleague's short answer. The question never
-// replaces a review, a sign-off, a release or a question to the client.
+// An open talk between agents, as in an office: any agent asks any
+// other, on any matter, in the middle of its work, as often and as long
+// as the matter needs, and whoever opened it ends it (LEDGER 5df). It
+// never replaces a review, a sign-off, a release or a question to the
+// client.
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingRef } from "./marketing-fields";
@@ -8,13 +10,13 @@ import { MarketingAgentId } from "./marketing-org";
 import { MarketingClientId } from "./marketing-product-ids";
 import { boundedText } from "./marketing-bounds";
 
-/** What a consult may hold: the most characters and options. */
-export const MARKETING_CONSULT_LIMITS = {
-  question: 400, option: 120, options: 4, answer: 600,
-  perTask: 3,
-} as const;
+/** Room for a real message: what one turn of a talk may hold. */
+export const MARKETING_TALK_TURN_CHARS = 6000;
+/** A matter with this many turns, and every so many after, is shown to
+ * the operator. Nothing is cut: the work goes on. */
+export const MARKETING_TALK_MANY_TURNS = 12;
 
-const L = MARKETING_CONSULT_LIMITS;
+const said = text(1, MARKETING_TALK_TURN_CHARS);
 const client = text(1, 120);
 /** A job a consult is booked under: `artifact@version`, or the id of a
  * work request. */
@@ -23,29 +25,73 @@ export const MarketingConsultRef = z.union([MarketingRef,
 ]);
 export type MarketingConsultRef = z.infer<typeof MarketingConsultRef>;
 
-/** `consult`: one short question to one named colleague. */
+const agent = text(1, 60);
+
+/** `consult`: an open question to one colleague, or to several in one
+ * talk. Documents go by reference. */
 export const MarketingConsultInput = z.strictObject({
   client,
-  // A name, not an enum: the host refuses a person and an unknown
+  // Names, not an enum: the host refuses a person and an unknown
   // agent in words that say what to do instead.
-  to: text(1, 60),
-  question: text(1, L.question),
-  options: z.array(text(1, L.option)).min(1).optional(),
-  ref: MarketingConsultRef.optional(),
+  to: z.union([agent, z.array(agent).min(1)]),
+  question: said,
+  options: z.array(said).min(1).optional(),
+  ref: z.union([MarketingConsultRef,
+    z.array(MarketingConsultRef).min(1)]).optional(),
 });
 export type MarketingConsultInput = z.infer<typeof MarketingConsultInput>;
 
-/** `consult_answer`: the colleague's short answer to a consult. */
+/** `consult_answer`: the colleague's answer to a consult. */
 export const MarketingConsultAnswerInput = z.strictObject({
   client,
   consult: text(1, 120),
-  answer: text(1, L.answer),
+  answer: said,
   choice: z.number().int().min(0).optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
 
-/** The record of a consult, kept from the question to the answer.
+/** `talk_close`: the opener (or, after a ruling, either side) says
+ * whether the matter is settled. `words`: what it now does, or what is
+ * still open. */
+export const MarketingTalkCloseInput = z.strictObject({
+  client,
+  talk: text(1, 120),
+  settled: z.boolean(),
+  words: said,
+});
+export type MarketingTalkCloseInput =
+  z.infer<typeof MarketingTalkCloseInput>;
+
+/** `talk_read`: one talk whole, in order; with no id, the client's
+ * talks, oldest first. */
+export const MarketingTalkReadInput = z.strictObject({
+  client,
+  talk: text(1, 120).optional(),
+});
+export type MarketingTalkReadInput = z.infer<typeof MarketingTalkReadInput>;
+
+/** The channels on which the app holds talks between agents. */
+export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
+  "hand-over", "review-point", "override", "return",
+  "meeting-decisions", "meeting-action", "council", "floor-guide",
+  "team-queue", "intake-review", "floor-judge", "arabic-approve",
+  "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
+  "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
+export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
+/** After this many answers not confirmed, the talk goes up. */
+export const MARKETING_TALK_ROUNDS = 3;
+
+const Turn = z.strictObject({
+  by: MarketingAgentId,
+  kind: z.enum(["ask", "answer", "again", "confirm", "ruling"]),
+  text: said,
+  at: Timestamp,
+});
+export type MarketingTalkTurn = z.infer<typeof Turn>;
+
+/** The record of a talk between two agents, from the question to the
+ * opener's confirmation. `asker` opened it; only the asker confirms.
  * Key: its id. */
 export const MarketingConsult = z.strictObject({
   id: boundedText(1, 120, "id"),
@@ -54,23 +100,37 @@ export const MarketingConsult = z.strictObject({
   to: MarketingAgentId,
   askerTask: text(1, 120),
   consultTask: text(1, 120),
-  // bound: guard: consults per task, so agents cannot loop
-  n: z.number().int().min(1).max(L.perTask),
-  question: text(1, L.question),
-  options: z.array(text(1, L.option)).optional(),
+  n: z.number().int().min(1),
+  question: said,
+  options: z.array(said).optional(),
   ref: MarketingRef.optional(),
+  /** Every document named, where there is more than one. */
+  refs: z.array(MarketingRef).optional(),
+  /** The id of the talk this is one colleague's part of. */
+  group: boundedText(1, 120, "id").optional(),
+  /** What the talks that grew out of one task share. */
+  matter: boundedText(1, 120, "id").optional(),
   /** The job the colleague's task is booked under, as text. */
   jobRef: boundedText(1, 120, "id").optional(),
-  state: z.enum(["open", "answered"]),
-  answer: text(1, L.answer).optional(),
+  state: z.enum(["open", "answered", "confirmed"]),
+  channel: z.enum(MARKETING_TALK_CHANNELS),
+  turns: z.array(Turn),
+  /** The job of the task that opened it; a talk without one holds
+   * every order of the client. */
+  jobNumber: text(1, 70).optional(),
+  /** The manager the talk went up to; its ruling cannot be refused. */
+  ruler: MarketingAgentId.optional(),
+  answer: said.optional(),
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
 }).superRefine((c, ctx) => {
-  const done = c.state === "answered";
-  if (done !== (c.answer !== undefined && c.answeredAt !== undefined)) {
+  const done = c.state !== "open";
+  const has = c.answer !== undefined && c.answeredAt !== undefined;
+  // a talk reopened by the opener keeps the answer it did not take
+  if (done && !has) {
     ctx.addIssue({ code: "custom", path: ["answer"],
-      message: "an answered consult holds its answer and its time" });
+      message: "an answered talk holds its answer and its time" });
   }
   if (c.choice !== undefined && (c.options === undefined
     || c.choice >= c.options.length)) {

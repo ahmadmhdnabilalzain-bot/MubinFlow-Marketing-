@@ -1,0 +1,40 @@
+// Runs the real gap filling (fillGaps): what the research seat found is
+// handed to the maker, who confirms it before its own call.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fillGaps } from '../lib/action-gaps.mjs';
+import { fileTalks } from '../lib/talk-seat.mjs';
+import { talkProblems } from '../lib/talks.mjs';
+
+const GAP = { action: 'voice-over', is: 'a voice over', why: 'no guide' };
+
+// recorded stand-ins: the research seat's yes or no on the nearest
+// guides, the maker's yes or question; `lost` fails the maker
+function run({ takes, lost }) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-talk-'));
+  const file = path.join(dir, 'talks.json');
+  let reads = 0;
+  const say = async (_role, step) => {
+    if (step !== 'read') return 'Use the pacing of the nearest guide.';
+    if (lost) throw new Error('the maker run failed');
+    return JSON.stringify(reads++ >= takes
+      ? { settled: true, words: 'I write the take from these.' }
+      : { settled: false, words: 'What pace suits it?' });
+  };
+  const done = fillGaps([GAP], { dir, say, maker: 'film-editor',
+    ask: async () => 'YES', read: async () => null, ...fileTalks(file) });
+  return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
+}
+
+export default async function probe() {
+  const cut = run({ takes: 0, lost: true });
+  await assert.rejects(cut.done, /maker run failed/);
+  const block = talkProblems(cut.talks());
+  const good = run({ takes: 1 });
+  assert.match((await good.done).block, /research seat answers/);
+  const never = run({ takes: 99 });
+  await never.done;
+  return { block, confirmed: good.talks()[0], third: never.talks()[0] };
+}

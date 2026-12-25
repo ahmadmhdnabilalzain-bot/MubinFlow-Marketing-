@@ -56,7 +56,8 @@ async function review(o, pool, models, ctx, said, cost) {
   const a = await withUsage({ actions: ACTIONS,
     ...ctx, step: `${ctx.step}-review`,
     stepKind: "review" }, () =>
-    ask({ model: models.review, system: FORM, step: "review",
+    ask({ channel: "loop-review",
+      model: models.review, system: FORM, step: "review",
       task: `${carried(pool.segments)}\n\n--- reply ---\n${said}` }));
   cost.usd += a.costUsd ?? 0;
   return parseReview(a.text, pool.segments);
@@ -74,7 +75,7 @@ async function chat(inner, r, o) {
     kind: "chat", service: services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: cfg.models.draft, reviewModel: cfg.models.review,
-    adjustments: [], status: "chat-draft" };
+    adjustments: [], talks: [], status: "chat-draft" };
   const gate = o.gate ?? ownerTerms;
   let t = await held(inner, r, first, cfg.models.draft);
   cost.micros += t.end.costMicros;
@@ -133,7 +134,8 @@ export function chatAsk(ask, o = {}) {
     const gate = o.gate ?? ownerTerms;
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
-    let r = await ask({ ...a, model: cfg.models.draft, task: base });
+    let r = await ask({ work: "draft", ...a, model: cfg.models.draft,
+      task: base });
     let paid = r.costUsd ?? 0;
     let adj = gate(r.text).map((f) => ({ what: f, where: "answer",
       rule: "owner-terms gate" }));
@@ -142,7 +144,8 @@ export function chatAsk(ask, o = {}) {
         cost)).adjustments;
     }
     if (adj.length > 0) {
-      r = await ask({ ...a, model: cfg.models.draft, task: `${base}\n\n`
+      r = await ask({ work: "adjust",
+        ...a, model: cfg.models.draft, task: `${base}\n\n`
         + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
         + `${JSON.stringify(adj)}\nAnswer again, in the same form.` });
       paid += r.costUsd ?? 0;

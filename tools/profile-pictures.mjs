@@ -113,7 +113,7 @@ export async function main() {
   const { text: system } = buildSystem('graphic-designer');
   const asked = await withUsage({ actions: ACTIONS,
     job: JOB, step: 'profile-picture-brief',
-    role: 'graphic-designer' }, () => ask({
+    role: 'graphic-designer' }, () => ask({ work: 'design-deliverable',
       model: loopModels(loopConfig()).draft,
     system, task: `${BRIEF_RULES}\nBrand route: ${JSON.stringify(
       Object.values(route)[0] ?? {})}` }));

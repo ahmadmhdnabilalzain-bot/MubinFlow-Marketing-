@@ -3293,6 +3293,18 @@
  ],
  "leftOut": [
   {
+   "match": "org/talk-channels.json",
+   "why": "the list of talk channels between agents: data a gate reads"
+  },
+  {
+   "match": "org/talk-work.json",
+   "why": "the row each agent step's result goes on by: the door reads it"
+  },
+  {
+   "match": "org/talk-unnamed.json",
+   "why": "callers yet to name their talk channel: a test reads it"
+  },
+  {
    "match": "org/deliverable-rubrics.json",
    "why": "source of the reviewers' rubric page, which the pool carries"
   },

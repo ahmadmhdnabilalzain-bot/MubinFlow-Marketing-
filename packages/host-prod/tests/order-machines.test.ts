@@ -188,8 +188,7 @@ describe("a signed paid event reaches each order machine", () => {
   it("search: the payment is recorded on the order and the first "
     + "audit runs", async () => {
     const seen: string[] = [];
-    const search = { rules: { seat: "performance-lead", escalateTo:
-      "operations-manager", maxReturns: 2 },
+    const search = { rules: { seat: "performance-lead" },
     ports: { audit: async (step: string) => { seen.push(step);
       return []; }, approve: async (_s: unknown, seat: string) => ({
       seat, verdict: "approved" as const, at: "", notes: [] }),
@@ -210,7 +209,7 @@ describe("a signed paid event reaches each order machine", () => {
   it("search: with no read-back on the order the payment waits and "
     + "nothing is audited", async () => {
     const seen: string[] = [];
-    const search = { rules: { seat: "p", escalateTo: "o", maxReturns: 2 },
+    const search = { rules: { seat: "p" },
       ports: { audit: async (s: string) => { seen.push(s); return []; },
         approve: async () => ({}), store: async () => undefined } };
     const w = await paidOther("search", { env: {}, search: search as never },

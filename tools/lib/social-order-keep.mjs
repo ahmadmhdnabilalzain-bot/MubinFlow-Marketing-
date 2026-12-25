@@ -7,6 +7,7 @@ import { filesOf } from './social-film.mjs';
 import { arabicPass } from './social-arabic.mjs';
 import { strayArabic } from './social-languages.mjs';
 import { liveArabicGate } from './social-arabic-live.mjs';
+import { writerGate } from './arabic-talk.mjs';
 import { formOfWritten } from './social-order-form.mjs';
 import { refusedOf } from './social-order-kept.mjs';
 import { kindsOf, withPiece } from './action-steps.mjs';
@@ -14,10 +15,11 @@ import { kindsOf, withPiece } from './action-steps.mjs';
 export function keepingDoors(k) {
   const {
     jobsRoot, arabicGate, ideas, sorter, jobOf, door, dir, sidecar, filed,
-    written, briefOf, langsOf, gated, designOf
+    written, briefOf, langsOf, gated, designOf, talksOf
   } = k;
-  const arabic = arabicPass(arabicGate
-    ?? liveArabicGate({ jobsRoot, jobOf }));
+  // the writer of the piece confirms what the gate changes or refuses
+  const arabic = arabicPass(writerGate(arabicGate
+    ?? liveArabicGate({ jobsRoot, jobOf }), (c) => ({ dir: c.dir })));
   // whatever rewrote it, no piece is kept with a claim nothing proves or a
   // thing the client refused (4zd)
   const held = async (c, o, id, w) => {
@@ -87,7 +89,8 @@ export function keepingDoors(k) {
         () => ideas({ ...input, onChoice: (x) => {
           idea = { line: x.idea?.line, difference: x.idea?.difference };
           filed(c, o, x);
-        }, door: (step, role, fn) => door(step, role, c, o, fn) }));
+        }, door: (step, role, fn) => door(step, role, c, o, fn),
+        ...talksOf(c, o) }));
       return { line, idea };
     };
     // words asked anew are never the filed ones

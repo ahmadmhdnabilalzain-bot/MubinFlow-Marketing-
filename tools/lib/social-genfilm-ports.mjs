@@ -9,7 +9,7 @@
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
 import { directDoor } from './social-genfilm-mend.mjs';
-import { compareBarDoor } from './film-bar-door.mjs';
+import { barSayDoor, compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
 import { distinctFrames, measureRate } from './frame-measure.mjs';
@@ -21,6 +21,7 @@ import { partsPorts } from './social-genfilm-parts-ports.mjs';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
+import { peopleTalks } from './people-talk.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -210,8 +211,10 @@ export async function genFilmPorts(o) {
     rate: (f, holds) => measureRate('cinematic', f, holds),
     distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
+    talk: peopleTalks({ job: o.job, dir: o.dir, ask: o.ask }),
     direct: directDoor(filmJudges(o)),
     compareBar: compareBarDoor(filmJudges(o)),
+    barSay: barSayDoor({ job: o.job, root: o.jobsRoot, ask: o.ask }),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
     async picture({ prompt, ratio = '9:16' }) {

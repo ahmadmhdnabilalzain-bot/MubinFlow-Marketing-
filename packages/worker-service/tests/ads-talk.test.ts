@@ -1,0 +1,113 @@
+// The ad-reading talk: a point the reader raises goes to the writer, and
+// only the reader's pass on the rewrite confirms it. Runs the real
+// preview door with stand-in seats; no paid call.
+import { describe, expect, it } from "vitest";
+import { GATE, preflightMaker, type PanelRead } from "../src/ads-preflight";
+import { ADS_TALKS, type AdsTalks } from "../src/ads-talk";
+import { adsPreviewOver } from "../src/ads-preview";
+import type { AdsCreative, AdsPlan } from "../src/ads-ports";
+import { queuedMessages } from "../src/client-messages";
+import { C, ORDER, rig, START } from "./ads-kit";
+
+const PLAN: AdsPlan = { id: `${ORDER}-plan1`, monthlyAed: 3001,
+  totalAed: 3000, startDate: "2026-12-02", platforms: [
+    { platform: "meta", adAccountId: "meta-1", dailyAed: 50, days: 30,
+      totalAed: 1500 }] };
+const ad = (en: string): AdsCreative => ({ id: "cr-meta",
+  platform: "meta", text: { en, ar: "" } });
+const BAD = "The best bread, guaranteed.", GOOD = "Fresh bread in Dubai.";
+
+/** Stops any ad that says "best" (a claim) or "stuff" (unclear);
+ * rules as `ruling`. */
+function reader(ruling: "clear" | "stop" = "stop", dead = () => false) {
+  const asked: string[] = [];
+  const read: PanelRead = async (q) => {
+    asked.push(q.question);
+    if (dead()) return { verdict: "failed", why: "no answer",
+      costMicros: 0 };
+    const stop = q.question === GATE.question ? q.material.includes("best")
+      : /stuff/i.test(q.material) && q.question.startsWith("Are the");
+    const verdict = q.question.startsWith("May the ad") ? ruling
+      : stop ? "stop" : "clear";
+    return { verdict, why: stop ? "not passed" : "plain", costMicros: 1 };
+  };
+  return { read, asked };
+}
+
+function door(versions: string[], read: PanelRead) {
+  const r = rig();
+  const notes: string[] = [];
+  const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
+    async (_c, _o, _p, change) => {
+      if (change) notes.push(`${change.from}: ${change.note}`);
+      return [ad(versions[Math.min(notes.length, versions.length - 1)]!)];
+    }, read, () => START), () => START);
+  const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
+    `${C}/${ORDER}/${PLAN.id}`))?.talks ?? [];
+  return { r, notes, preview, talks };
+}
+const turns = (t: AdsTalks["talks"][number], kind: string) =>
+  t.turns!.filter((x) => x.kind === kind);
+
+describe("the reader's point is told to the writer and confirmed", () => {
+  it("shows the rewrite only after the reader passes it", async () => {
+    const d = door([BAD, GOOD], reader().read);
+    const shown = await d.preview.show(C, ORDER, PLAN);
+    expect(shown.creatives[0]!.text.en).toBe(GOOD);
+    expect(d.notes).toEqual(["reader: claims: not passed"]);
+    const [t] = await d.talks();
+    expect(t!.state).toBe("confirmed");
+    expect(turns(t!, "confirm").map((x) => x.by))
+      .toEqual(["quality-reviewer"]);
+  });
+  it("opens no talk on an ad the reader passes", async () => {
+    const d = door([GOOD], reader().read);
+    await d.preview.show(C, ORDER, PLAN);
+    expect(d.notes).toEqual([]);
+    expect(await d.talks()).toEqual([]);
+  });
+  it("shows nothing while the talk is not confirmed, then takes it up",
+    async () => {
+      let down = false, gone = false;
+      const d = door([BAD, GOOD], reader("stop", () => down).read);
+      const first = d.r.records.put.bind(d.r.records);
+      // the reader goes away once the writer has answered
+      d.r.records.put = async (k, key, v) => {
+        await first(k, key, v);
+        if (k === ADS_TALKS && d.notes.length === 1 && !gone) {
+          down = gone = true;
+        }
+      };
+      await expect(d.preview.show(C, ORDER, PLAN)).rejects
+        .toThrow("not confirmed");
+      expect((await d.talks())[0]!.state).toBe("answered");
+      expect(await queuedMessages(d.r.records, C)).toEqual([]);
+      down = false;
+      const shown = await d.preview.show(C, ORDER, PLAN);
+      expect(shown.creatives[0]!.text.en).toBe(GOOD);
+      expect(d.notes).toHaveLength(1);
+      expect((await d.talks())[0]!.state).toBe("confirmed");
+    });
+  it("goes up after three rewrites; both act on the ruling", async () => {
+    const d = door([BAD], reader("stop").read);
+    await d.preview.show(C, ORDER, PLAN);
+    const [t] = await d.talks();
+    expect(turns(t!, "again")).toHaveLength(3);
+    expect(turns(t!, "ruling").map((x) => x.by))
+      .toEqual(["managing-director"]);
+    expect(turns(t!, "confirm").map((x) => x.by).sort())
+      .toEqual(["copywriter", "quality-reviewer"]);
+    expect(t!.state).toBe("confirmed");
+    expect(d.notes).toHaveLength(4);
+  });
+  it("lets the ruling hold an ad but never lift the claims gate", async () => {
+    for (const [text, ruling, held] of [["Stuff in Dubai.", "stop", true],
+      ["Stuff in Dubai.", "clear", false], [BAD, "clear", true]] as const) {
+      const d = door([text], reader(ruling).read);
+      await d.preview.show(C, ORDER, PLAN);
+      const advice = await d.r.records.get<{ creatives: { held: boolean }[] }>(
+        "ads-preflight", `${C}/${ORDER}/${PLAN.id}`);
+      expect(advice!.creatives[0]!.held).toBe(held);
+    }
+  });
+});

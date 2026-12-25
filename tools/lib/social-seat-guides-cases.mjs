@@ -125,6 +125,8 @@ await seat('idea choice', () => ideaChooser(async (c) => (/<ideas>/.test(
       + '3 pm', opens: { who: 'buyer', at: 'office' } })) }) }))({ brief,
   kind: 'post', opening: false, used: [],
   door: (step, role, fn) => door(step, role, fn), ...ideas }));
+// these cases are about the seats' guides: the maker takes what it is given
+const taken = async () => '{"settled":true,"words":"I work from it."}';
 await seat('buyer', () => door('social-buyer', 'creative-director',
   () => buyerReader(claudeAsk)({ w: piece('post'),
     positioning: brief.positioning })));
@@ -137,11 +139,11 @@ await seat('design post first', () => door('social-design',
   'graphic-designer', () => withPiece(['post'],
     () => designerAgent(claudeAsk)({ task: 'Lay it out.', first: true }))));
 await seat('positioning', () => door('social-positioning',
-  'marketing-strategist', () => drafter({ ask: claudeAsk, brief })(
+  'marketing-strategist', () => drafter({ ask: claudeAsk, brief, say: taken })(
     { missing: ['buyer'] })));
 await seat('direction', () => door('social-direction',
   'marketing-strategist', () => makeDirections({ ask: claudeAsk,
-    model: MODEL, brief })));
+    model: MODEL, brief, say: taken })));
 await seat('comment', () => door('comment-read', 'account-manager',
   () => readComment({ ask: claudeAsk, model: MODEL, comment: 'no', told:
     brief, service: 'social' })));
@@ -151,7 +153,8 @@ await seat('wish check', () => door('wish-check', 'creative-director',
 await seat('screens', () => door('social-monitors', 'creative-director',
   () => screenSeer(claudeAsk, MODEL)(Buffer.from('x'), 1)));
 await seat('lock', () => door('social-lock', 'creative-director',
-  () => claudeAsk({ step: 'lock-person', model: MODEL, task: 'Look.' })));
+  () => claudeAsk({ work: 'bench',
+    step: 'lock-person', model: MODEL, task: 'Look.' })));
 const film = seatsOf({ job: JOB, order: ORDER, piece: 'p3', withUsage:
   (ctx, fn) => withUsage({ ...ctx, root }, fn) });
 await seat('film script', () => film.write(claudeAsk)('Write the script.'));
@@ -160,9 +163,9 @@ await seat('film reading', () => film.door('social-script-read',
     brief.positioning, w: { picture: 'x', film: { shots: [] },
       caption: { en: 'x' } } })));
 await seat('unlisted step', () => door('social-new-thing', 'copywriter',
-  () => claudeAsk({ model: MODEL, task: 'Write one line.' })));
+  () => claudeAsk({ work: 'bench', model: MODEL, task: 'Write one line.' })));
 await seat('own declaration', () => door('social-repair', 'copywriter',
-  () => claudeAsk({ model: MODEL, task: 'Write.',
+  () => claudeAsk({ work: 'bench', model: MODEL, task: 'Write.',
     actions: ['client-message'] })));
 out.gapsFile = fs.readFileSync(path.join(root, 'gaps', 'gaps.jsonl'),
   'utf8');

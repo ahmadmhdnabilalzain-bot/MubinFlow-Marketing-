@@ -89,6 +89,7 @@ export async function shootJudged(ports) {
   const run = async (turn, make, judge = ports.judge) => {
     const t = await turnTake({ turn, make, judge, files: ports.files,
       keep: ports.keep });
+    await ports.heard?.({ verdict: t.verdict, bytes: t.bytes ?? turn });
     cost += t.paid;
     return t;
   };

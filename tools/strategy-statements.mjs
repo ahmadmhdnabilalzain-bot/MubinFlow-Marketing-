@@ -14,7 +14,7 @@ import { strategyStatements } from './lib/strategy-statements.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 
-async function seat(dir, service) {
+async function seat(dir, service, agent = 'marketing-strategist') {
   const { marketingClaudeCouncilMember } = await import(
     '../packages/runner/src/council-member.ts');
   const { marketingMeteredSeat } = await import(
@@ -22,10 +22,10 @@ async function seat(dir, service) {
   const { marketingTestClock } = await import(
     '../packages/marketing/src/marketing/index.ts');
   const { randomUUID } = await import('node:crypto');
-  const inner = marketingClaudeCouncilMember({ id: 'strategist',
-    agent: 'marketing-strategist', root,
+  const inner = marketingClaudeCouncilMember({ id: agent,
+    agent, root,
     model: JSON.parse(fs.readFileSync(path.join(root, 'org/runtime.json'),
-      'utf8')).models['marketing-strategist'],
+      'utf8')).models[agent],
     client: 'mubinflow-strategy', clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 40, maxCostUsd: 3, maxSeconds: 600,
     service,
@@ -34,7 +34,7 @@ async function seat(dir, service) {
         `${JSON.stringify(e.kind === 'start' ? { ...e, system: '[agent]' }
           : e)}\n`)) } : {}) });
   return marketingMeteredSeat(inner, { job: jobOf(), step: 'statements',
-    role: 'marketing-strategist', service, estimateUsd: 3 });
+    role: agent, service, estimateUsd: 3 });
 }
 
 const jobOf = () => process.env.MF_USAGE_JOB ?? 'INT-strategy-statements';
@@ -53,7 +53,8 @@ async function main(argv) {
   const gates = await import('../packages/marketing/src/marketing/index.ts');
   fs.mkdirSync(o.out, { recursive: true });
   const r = await strategyStatements({ brief: o.brief, facts: o.facts,
-    out: o.out, oldCopy: o['old-copy'] }, await seat(o.out, o.service), gates);
+    out: o.out, oldCopy: o['old-copy'] }, await seat(o.out, o.service), gates,
+  await seat(o.out, o.service, 'creative-director'));
   console.log(r.ok ? `FILED ${r.file} (USD ${r.record.costUsd.toFixed(2)})`
     : `REFUSED after ${r.record.attempts.length} tries: ${
       r.record.attempts.at(-1).problems.join('; ')}`);

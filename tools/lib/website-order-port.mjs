@@ -9,6 +9,7 @@ import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { answerFrom, askSenior } from './second-read.mjs';
+import { talkSeat } from './approval-seats.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
@@ -186,7 +187,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
       : judgeStep({ file: files[id], step, flow,
-        deps: makers[JUDGE] && { secondRead: askSenior,
+        deps: makers[JUDGE] && { secondRead: askSenior, talkAsk: talkSeat,
           root: path.resolve(import.meta.dirname, '../..'), ...makers[JUDGE],
           make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),

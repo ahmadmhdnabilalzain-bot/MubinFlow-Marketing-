@@ -3,6 +3,7 @@
 // refuses an artefact without a whole record.
 import crypto from "node:crypto";
 import { isOpus, isSonnet, LoopRefusal } from "./gen-loop-config.mjs";
+import { talkProblems } from "./talks.mjs";
 
 export const STEPS = ["pool", "draft", "review", "adjust", "final"];
 export const sha = (x) => crypto.createHash("sha256").update(x)
@@ -79,10 +80,20 @@ function stepProblems(r) {
   return bad.map((s) => `step ${s.name} is ${s.status}`);
 }
 
+/** A record with review points holds their talk, confirmed
+ * (org/talk-channels.json), whatever its age or version. */
+function talkGate(r) {
+  if ((r.adjustments?.length ?? 0) > 0 && !(r.talks?.length)) {
+    return ["the review's points were never confirmed"];
+  }
+  return talkProblems(r.talks);
+}
+
 /** Every reason a record is not whole; [] when it is. */
 export function recordProblems(r, content) {
   if (!r || typeof r !== "object") return ["no loop record"];
-  const out = [...stepProblems(r)];
+  const out = [...stepProblems(r), ...talkGate(r),
+    ...(r.rules?.talks ? talkProblems(r.rules.talks) : [])];
   if (!r.job) out.push("no job id");
   const segs = r.pool?.segments ?? [];
   if (segs.length === 0 || segs.some((s) => !s.id || !s.sha)) {

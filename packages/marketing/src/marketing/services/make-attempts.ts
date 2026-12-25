@@ -20,6 +20,8 @@ export type MakeAttempt = {
   /** Millionths of a dollar, as the provider charged. */
   estimate: number; cost: number; file?: string; state: MakeAttemptState;
   replaces?: number; why?: string;
+  /** The agent who made it: the one a refusal is talked with. */
+  by?: string;
   /** What the viewer made of the file; none until it looked. */
   looked?: "usable" | "problem" | "not-available";
   note?: string; at: string;

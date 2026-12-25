@@ -57,6 +57,19 @@ describe("4tc: the handover waits for the domain", () => {
     expect(filedArabic("handover.originNeeded")).toMatch(/[\u0600-\u06FF]/);
     expect(marketingClientArabicLines("handover").length).toBeGreaterThan(0);
   });
+  it("a talk between agents not confirmed holds the zip", async () => {
+    const w = await world();
+    await ready(w);
+    await none(w);
+    const at = w.now();
+    await w.store.create(C, "consult", { id: "k9", client: C,
+      channel: "consult", asker: "copywriter", to: "web-developer",
+      askerTask: "t1", consultTask: "t2", n: 1, question: "Which?",
+      state: "open", askedAt: at,
+      turns: [{ by: "copywriter", kind: "ask", text: "Which?", at }] });
+    const d = await deliver(w);
+    expect(d.ok ? "" : d.message).toContain("k9");
+  });
   it("a host of none and a domain named: the handover goes", async () => {
     const w = await world();
     await ready(w); await none(w);

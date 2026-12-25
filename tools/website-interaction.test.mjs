@@ -59,6 +59,8 @@ test('planted: stays under 90: refused, to our team', async (t) => {
   const got = await interactionStep(scratch(t).ctx, d);
   assert.equal(got.ok, false);
   assert.match(got.message, /stays under 90/);
+  assert.deepEqual(d.calls.map((c) => c.name).slice(3), ['review', 'adjust',
+    'review', 'adjust', 'review', 'rule', 'have', 'have']);
 });
 
 test('planted: the owner\'s hold keeps the plan from being final',

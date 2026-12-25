@@ -30,11 +30,12 @@ import {
 } from './make-util.mjs';
 import { gateFaults } from './gate-rules.mjs';
 import { makeConcept } from './make-concept-run.mjs';
+import { makeTalks } from './make-talk.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
-import { secondRead } from './second-read.mjs';
+import { readHeard, secondRead } from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { documentMark, trailOf } from './approval-gate.mjs';
@@ -126,13 +127,18 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let revised = false;
   let returns = 0;
   let limit = MAX_RUNS;
+  const talk = makeTalks(w, artifact, life.prod, base, deps);
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
-    if (at === 'signed-off') return { doc, runs, escalations };
+    if (at === 'signed-off') {
+      const why = await talk.end(doc);
+      return why ? { runs, why }
+        : { doc, runs, escalations, talks: talk.talks };
+    }
     let next = nextOf(doc, life);
     const up = next?.kind === 'sign-off'
       && escalation(deps.root, life, returns);
@@ -169,14 +175,31 @@ export async function makeDoc(w, artifact, first, base, deps) {
     }
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
+    if (next.kind === 'sign-off' && r.status === 'signed-off') {
+      talk.signedBy(next.agent);
+    }
+    if (next.kind === 'sign-off' && r.status === 'changes-requested') {
+      const why = await talk.returnedBy(next.agent);
+      if (why) return { runs, why };
+      // after three rounds the ruling's seat reads the next version
+      if (talk.ruler()) {
+        life = { ...life, signer: talk.ruler() };
+        returns = 0;
+        limit += 2;
+      } else returns += 1;
+    }
     // a lifted review is one review: a return is reported, not reworked
     if (r.loop?.ownerLift && r.status === 'changes-requested') {
       return { runs, why: `make-lift-spent: ${next.agent} returned `
         + `${artifact}; the owner's lift (${r.loop.ownerLift.ledger}) `
         + 'covers one review' };
     }
-    if (next.kind === 'sign-off' && r.status === 'changes-requested') {
-      returns += 1;
+    if (next.kind === 'sign-off') {
+      const heard = await readHeard(base.order, artifact, life.signer, {
+        settled: r.status === 'signed-off',
+        words: `Read again: ${r.status}.` },
+      deps.talkAsk && ((i) => deps.talkAsk(i, '')));
+      if (heard) deps.write(deps.file, base.order);
     }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
       + `${r.why}` };
@@ -197,7 +220,8 @@ function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], returns, decidedBy: sign ? r.role : null, done: true,
+      points: [], talks: [], returns, done: true,
+      decidedBy: sign ? r.role : null,
       started: timeOf(r.run?.startedAt),
       finished: timeOf(r.run?.endedAt),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,
@@ -306,6 +330,7 @@ function unguided(w, artifact, docFile, deps) {
 export async function file(w, fileName, order, artifact, made, life, deps) {
   const docFile = path.join(dirOf(fileName), 'docs', `${artifact}.json`);
   const recs = recordsOf(order, artifact, made.runs, [rel(docFile)]);
+  if (made.talks?.length) recs.at(-1).talks = made.talks;
   const bad = [...recordProblems(order, recs, deps.agents),
     ...reportBarProblems(order, artifact, made.doc.record.body),
     ...unguided(w, artifact, docFile, deps)];

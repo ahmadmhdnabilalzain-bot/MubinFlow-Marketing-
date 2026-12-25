@@ -208,6 +208,19 @@ describe("service order: moves, new orders, revision, refund", () => {
     expect(await move(p, "working")).toMatchObject({ ok: true });
     expect(await move(p, "delivered")).toMatchObject({ ok: true });
   });
+  it("an unconfirmed talk refuses delivery", async () => {
+    const p = await paidOrder();
+    expect(await move(p, "working")).toMatchObject({ ok: true });
+    const at = "2026-12-25T10:00:00Z";
+    await p.r.host.ports.store.create(p.r.client, "consult", { id: "k1",
+      client: p.r.client, channel: "consult", asker: "copywriter",
+      to: "web-developer", askerTask: "t1", consultTask: "t2", n: 1,
+      question: "Which?", state: "open", askedAt: at,
+      turns: [{ by: "copywriter", kind: "ask", text: "Which?", at }] });
+    const no: any = await move(p, "delivered");
+    expect(no).toMatchObject({ ok: false });
+    expect(no.message).toContain("k1");
+  });
   it("a new order is a second charge by the same path", async () => {
     const s = await paidOrder();
     const q: any = await s.billing.orderQuoteChange({

@@ -26,6 +26,7 @@ import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
 import { geminiRefusal } from "./gemini-role.mjs";
 import { noteWorked } from "./worked-from.mjs";
 import { keepAnswer } from "./answer-keep.mjs";
+import { fileTalks } from "./talk-seat.mjs";
 import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
 import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
@@ -363,6 +364,8 @@ function toLine(c, r, e, o) {
   return {
     at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
     role: c.role ?? "unknown",
+    // the talk this call belongs to, or the own step it is (call-name.mjs)
+    ...c.named,
     provider: r.provider, model: o.model ?? e.model,
     units: o.units ?? e.units,
     kind: kindOf({ provider: r.provider, model: o.model ?? e.model }),
@@ -434,12 +437,19 @@ async function withGapsFilled(k, c) {
   }
   const lacking = k.gaps.filter((g) => !g.undeclared);
   const got = lacking.length ? await fillGaps(lacking, {
-    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk })
+    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk,
+    maker: c.role ?? "project-manager", say: talkSeat,
+    ...fileTalks(path.join(dir, "talks", `${c.job ?? "none"}.json`)) })
     : { block: "", record: [] };
   k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
   return { ...k, guides: [k.guides, got.block].filter(Boolean)
     .join("\n\n") };
 }
+
+/** A side of the guide talk, asked under its own role. */
+const talkSeat = (role, step, task) => withUsage({ role,
+  step: `guide-talk-${step}` }, () => seatAsk({ model: "claude-sonnet-5-6",
+  system: "", task }));
 
 /** The research and check seats: metered like any call. */
 async function seatAsk(q) {
@@ -836,7 +846,7 @@ export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
-    queries: spec.queries,
+    queries: spec.queries, named: spec.named,
     barJudge: spec.barJudge,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };

@@ -1,0 +1,24 @@
+// Runs the real approval, held after two returns at the top seat, then
+// the shared fresh read, for the second-read channel.
+import assert from 'node:assert/strict';
+import { trailProblems } from '../lib/approval-gate.mjs';
+import { back, matrix, ok, run, seats } from './approval-kit.mjs';
+
+const ROW = { kind: 'sign-off', role: 'managing-director', artifact: 'sop' };
+const road = async () => ({ road: 'another-road', words: 'Cut to one page.' });
+const sop = (o) => run({ artifact: 'sop', secondRead: road, ...o });
+
+export default async function probe() {
+  const open = [];
+  await assert.rejects(sop({ talks: open, rework: async (_a, why) => {
+    if (why[0].startsWith('Second read')) throw new Error('the maker failed');
+  }, ask: seats({ 'managing-director': [back] }) }), /maker failed/);
+  const good = [];
+  await sop({ talks: good,
+    ask: seats({ 'managing-director': [back, back, ok] }) });
+  const never = [];
+  await sop({ talks: never, ask: seats({ 'managing-director': [back] }) });
+  const of = (t) => t.find((x) => x.channel === 'second-read');
+  return { block: trailProblems({ talks: open }, ROW, matrix),
+    confirmed: of(good), third: of(never) };
+}

@@ -8,6 +8,7 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
+import { buildTalks, ranked } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -76,7 +77,8 @@ function asker({ file, jobNumber, deps }) {
 
 /** Our site beside one reference, blind, in a call of its own. */
 async function duel(ask, { name, set }) {
-  const ranked = await ask({ step: 'rank', task: compareTask(set),
+  const ranked = await ask({ channel: 'build-compare',
+    step: 'rank', task: compareTask(set),
     files: set.files });
   const { order, why } = readRanking(ranked.text, set.labels);
   const won = order[1] === set.ourLabel;
@@ -90,7 +92,8 @@ async function compare(ctx, got) {
   const ask = asker(ctx);
   const duels = [];
   for (const d of got.duels) duels.push(await duel(ask, d));
-  const checked = await ask({ step: 'review', task: POINTS_TASK,
+  const checked = await ask({ channel: 'build-compare',
+    step: 'review', task: POINTS_TASK,
     files: oursAlone(got.ours) });
   const points = readPoints(checked.barAnswers, got.bar.points);
   return { version: got.rec.rec.version ?? got.rec.n,
@@ -119,6 +122,10 @@ function note(file, kind) {
 const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
   t.kind === kind && (!stamp || t.record === stamp)).length;
 
+/** The talk brought up to the latest comparison on file. */
+const heard = (ctx) => buildTalks(ctx, 'bar-compare',
+  ranked(list(readOrder(ctx.file).barCompare).at(-1)));
+
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
@@ -131,6 +138,7 @@ async function sendBack(ctx, entry) {
   note(ctx.file, 'repair');
   const again = await repair(ctx, mine.map((r) => r.why).join('; '));
   if (!again.ok) return again;
+  await heard(ctx);
   return { ok: true, rebuilt: true,
     ...(again.doc ? { doc: again.doc } : {}) };
 }
@@ -161,7 +169,10 @@ export async function barCompareStep(ctx) {
     return sendBack(ctx, { why: flat.join('; '), returns: [
       { seat: BUILD_SEATS[0], why: flat.join('; ') }] });
   }
-  if (!barDue(order, file)) return reviewed(ctx);
+  if (!barDue(order, file)) {
+    await heard(ctx);
+    return reviewed(ctx);
+  }
   const bar = barFor(order);
   if (!bar.ok) return wait(bar.why);
   const why = blocked(order, deps);
@@ -170,7 +181,10 @@ export async function barCompareStep(ctx) {
   const sha = buildOf(order, file).sha256;
   const have = list(order.barCompare).findLast((e) => e.record === stamp
     && e.build?.sha256 === sha);
-  if (have) return sendBack(ctx, have);
+  if (have) {
+    await heard(ctx);
+    return sendBack(ctx, have);
+  }
   if (tries(order, 'compare', stamp) >= COMPARES) {
     return failed(`the build could not be compared in ${COMPARES} tries`);
   }
@@ -179,6 +193,7 @@ export async function barCompareStep(ctx) {
   note(file, 'compare');
   const entry = await compare(ctx, got);
   writeOrder(file, fileCompare(readOrder(file), entry));
+  await heard(ctx);
   // the reviewer's look is the next run of this step
   return entry.weaker ? sendBack(ctx, entry) : { ok: true };
 }
