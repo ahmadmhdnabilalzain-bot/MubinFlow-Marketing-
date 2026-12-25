@@ -57,7 +57,7 @@ test('a consulted seat with no words stops the run', async () => {
     seat: 'copywriter', question: 'Is the tone right?' } },
   { stance: 'approve', reasons: [] }], talks),
   /copywriter gave no words of its own/);
-  assert.ok(talks.every((t) => t.state !== 'confirmed'));
+  assert.deepEqual(talks.map((t) => t.state), ['open']);
 });
 
 test('what is handed up is asked in the seat\'s own words', async () => {
