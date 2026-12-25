@@ -27,6 +27,9 @@ const LATER = new RegExp("^((later|maybe|perhaps|tbd|not yet|not sure|"
   + "sure|to be (decided|confirmed))\\b.*|(i|we)('ll| will) (send|tell|"
   + "share|give|check|let)\\b.*|\u0644\u0627\u062d\u0642\u0627.*|"
   + "\u0644\u0627 \u0623\u0639\u0631\u0641.*)$");
+/** A whole answer that says nothing never closes a line. */
+const THIN = new RegExp("^(we(('|\u2019)?ll| will) see|good|as usual|"
+  + "the usual|as before|normal|whatever|you know( .{0,20})?)$");
 const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
   + "(choice|call)|whatever you (think|like|want|prefer)|as you (like|"
   + "wish))\\b");
@@ -41,6 +44,10 @@ export function marketingLineRefusal(q: MarketingIntakeQuestion,
   if (LATER.test(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
       + "order waits for it; say what to come back with";
+  }
+  if (THIN.test(v)) {
+    return `"${q.field}" is not answered yet: say what is missing and ask `
+      + "again";
   }
   if (DECIDE.test(v)) {
     return q.answer === "taste" ? `"${q.field}": make the choice, tell the `
