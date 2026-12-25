@@ -24,6 +24,7 @@ import {
   marketingFloorMaxOut,
 } from "./floor-guide-limits";
 import { MARKETING_FLOOR_CHECK_BATCH_CHARS } from "./floor-guide-check";
+import { floorTalkCalls } from "./floor-guide-talk-cost";
 import {
   marketingFloorSections, type MarketingFloorStudy,
 } from "./floor-guide-study";
@@ -88,7 +89,7 @@ export function floorCheckerCeilings(s: MarketingFloorStudy): number[] {
   const back = Array<number>(Math.min(sizes.length, MARKETING_FLOOR_LIMITS
     .patchMax * MARKETING_FLOOR_SITES_MAX)).fill(Math.ceil(avg));
   return [...calls(sizes), ...Array<number>(MARKETING_FLOOR_ROUNDS_BACK_MAX)
-    .fill(0).flatMap(() => calls(back))];
+    .fill(0).flatMap(() => calls(back)), ...floorTalkCalls().claudeUsd];
 }
 
 /** The characters of each batch when sections of these sizes are packed
@@ -106,7 +107,8 @@ const packed = (sizes: number[], max: number): number[] => {
  * 4mm, 4mq): every planned writer call at its answer limit (the
  * revision once for each round back allowed), every planned checker
  * call at its ceiling, and the run's failure budget spent again on the
- * dearest call of either. A call already kept (resumed) is not planned. */
+ * dearest call of either, and the writer's confirmation of each round of
+ * rulings. A call already kept (resumed) is not planned. */
 export function floorWorstCaseUsd(plan: FloorCall[], p: FloorPrices,
   saved: ReadonlySet<string> = new Set(), checker: number[] = []): number {
   const cost = (c: FloorCall) => c.inTokens * p.inUsdPerToken
@@ -117,7 +119,9 @@ export function floorWorstCaseUsd(plan: FloorCall[], p: FloorPrices,
     Array<FloorCall>(MARKETING_FLOOR_ROUNDS_BACK_MAX
       + MARKETING_FLOOR_GATE_FIXES_MAX).fill(c));
   const dearest = Math.max(0, ...plan.map(cost), ...checker);
-  return [...first, ...back].reduce((t, c) => t + cost(c), 0)
+  const confirms = floorTalkCalls().writer.reduce((t, c) => t
+    + c.inTokens * p.inUsdPerToken + c.limit * p.outUsdPerToken, 0);
+  return [...first, ...back].reduce((t, c) => t + cost(c), 0) + confirms
     + checker.reduce((t, c) => t + c, 0) + L.failureBudget * dearest;
 }
 

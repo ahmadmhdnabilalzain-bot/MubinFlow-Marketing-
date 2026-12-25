@@ -8,8 +8,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import type {
-  MarketingFloorDraft, MarketingFloorGuideline,
+import {
+  MARKETING_TALK_TURN_CHARS, type MarketingFloorDraft,
+  type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
@@ -17,6 +18,7 @@ import {
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { floorAllGuidelines } from "./floor-guide-check";
+import { marketingToldCut } from "./told-cut";
 import type { FloorVerdict } from "./floor-guide-prompts";
 import {
   MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_WRITER,
@@ -44,6 +46,8 @@ export class FloorTalks {
   /** The guideline as it was refused last: what a ruling keeps. */
   private readonly stands = new Map<string, MarketingFloorGuideline>();
   private readonly ruled = new Map<string, boolean>();
+  /** What code itself found on a refusal: the ruler is told it. */
+  private readonly found = new Map<string, string | undefined>();
 
   constructor(private readonly now: () => string) {}
 
@@ -91,43 +95,50 @@ export class FloorTalks {
     this.talks.set(id, m.talk);
   }
 
-  /** The writer's draft answers every talk that waits for it. */
-  answer(draft: MarketingFloorDraft): void {
-    const byId = new Map(floorAllGuidelines(draft).map((g) => [g.id, g]));
+  /** The writer's own words on its draft answer every talk that waits
+   * for them; the guideline itself stands in the draft. */
+  answer(words: string): void {
     for (const [id, t] of this.talks) {
       if (t.state !== "open" || t.ruler !== undefined) continue;
-      const g = byId.get(id);
-      this.put(id, marketingTalkAnswer(t, FLOOR_TALK_WRITER,
-        clip(g === undefined ? "dropped" : JSON.stringify(g)),
+      this.put(id, marketingTalkAnswer(t, FLOOR_TALK_WRITER, whole(words),
         this.now()));
     }
   }
 
-  /** The checker's verdicts: refused opens or asks again, a passed
-   * guideline confirms; a dropped one is put to the checker. */
-  async verdicts(draft: MarketingFloorDraft, refused: FloorVerdict[],
-    last: boolean, ask: FloorTalkAsk): Promise<void> {
+  /** Guidelines a talk is open on: a pruned site sends one back. */
+  answeredIds(): string[] {
+    return this.open().filter((t) => t.state === "answered")
+      .map((t) => t.id);
+  }
+
+  /** The checker's verdicts: refused opens or asks again; one it passes
+   * is confirmed in its own words; a dropped one is put to it. */
+  async verdicts(draft: MarketingFloorDraft, items: FloorVerdict[],
+    refused: FloorVerdict[], last: boolean, ask: FloorTalkAsk):
+    Promise<void> {
     const byId = new Map(floorAllGuidelines(draft).map((g) => [g.id, g]));
-    const bad = new Map(refused.map((v) => [v.id, v.why]));
-    const gone = this.open().filter((t) => t.state === "answered"
-      && !byId.has(t.id)).map((t) => t.id);
-    for (const v of await this.askGone(gone, ask)) {
-      if (!v.ok) bad.set(v.id, v.why);
+    const bad = new Map(refused.map((v) => [v.id, v]));
+    const gone = this.answeredIds().filter((id) => !byId.has(id));
+    const dropped = await this.askGone(gone, ask);
+    for (const v of dropped) {
+      if (!v.ok) bad.set(v.id, v);
     }
-    for (const t of this.open()) {
-      if (t.state !== "answered" || bad.has(t.id)) continue;
-      this.put(t.id, marketingTalkConfirm(t, FLOOR_TALK_CHECKER,
-        byId.has(t.id) ? "passed by my verdict on the revision"
-          : "dropped, and that settles it", this.now()));
+    const passed = [...items, ...dropped].filter((v) => v.ok);
+    for (const id of this.answeredIds()) {
+      const why = [...new Set(passed.filter((v) =>
+        v.id.split("@")[0] === id).map((v) => v.why))].join("; ");
+      if (bad.has(id) || why === "") continue;
+      this.put(id, marketingTalkConfirm(this.talks.get(id)!,
+        FLOOR_TALK_CHECKER, whole(why), this.now()));
     }
-    for (const [id, why] of bad) this.refuse(id, why, byId.get(id), last);
+    for (const [id, v] of bad) this.refuse(v, byId.get(id), last);
   }
 
   private async askGone(ids: string[], ask: FloorTalkAsk):
     Promise<FloorVerdict[]> {
     if (ids.length === 0) return [];
     const items = ids.map((id) => ({ id: `${id}@dropped`,
-      why: this.talks.get(id)!.question }));
+      why: clip(this.talks.get(id)!.question) }));
     const prompt = `GUIDELINES:\n${JSON.stringify({ guidelines: items })}\n`
       + "\nRound 1: the writer dropped these guidelines you refused. For "
       + "each, say whether dropping it settles your point (ok true), or "
@@ -136,18 +147,21 @@ export class FloorTalks {
     return got.map((v) => ({ ...v, id: v.id.split("@")[0]! }));
   }
 
-  private refuse(id: string, why: string,
+  /** The checker's turn holds its own sentences and no code's. */
+  private refuse(v: FloorVerdict,
     g: MarketingFloorGuideline | undefined, last: boolean): void {
+    const id = v.id, why = v.own ?? v.why;
     if (g !== undefined) this.stands.set(id, g);
     const t = this.talks.get(id);
     if (t === undefined || t.state === "confirmed") {
       this.talks.set(id, marketingTalkOpen({ id, client: "mubinflow-floor",
         channel: "floor-guide", opener: FLOOR_TALK_CHECKER,
-        to: FLOOR_TALK_WRITER, question: clip(why, 400) }, this.now()));
+        to: FLOOR_TALK_WRITER, question: whole(why) }, this.now()));
     } else {
-      this.put(id, marketingTalkAgain(t, FLOOR_TALK_CHECKER, clip(why),
+      this.put(id, marketingTalkAgain(t, FLOOR_TALK_CHECKER, whole(why),
         this.now()));
     }
+    this.found.set(id, v.found);
     const next = this.talks.get(id)!;
     if (last && next.ruler === undefined) {
       this.talks.set(id, { ...next, ruler: FLOOR_TALK_RULER });
@@ -161,6 +175,7 @@ export class FloorTalks {
     const ids = up.map((t) => t.id);
     const cases = up.map((t) => ({ id: t.id,
       guideline: this.stands.get(t.id) ?? "already dropped",
+      found: this.found.get(t.id),
       turns: t.turns!.map((x) => ({ by: x.by, kind: x.kind,
         text: clip(x.text, 300) })) }));
     const got = await ask("ruler", `TALKS:\n${JSON.stringify(cases)}\n\n`
@@ -171,8 +186,7 @@ export class FloorTalks {
       const keep = r.keep && this.stands.has(r.id);
       this.ruled.set(r.id, keep);
       this.put(r.id, marketingTalkRule(this.talks.get(r.id)!,
-        FLOOR_TALK_RULER, clip(`${keep ? "kept" : "dropped"}: ${r.why}`),
-        this.now()));
+        FLOOR_TALK_RULER, whole(r.why), this.now()));
     }
     await this.confirmRuled(ids, ask);
   }
@@ -180,26 +194,30 @@ export class FloorTalks {
   /** Both sides say they have the ruling; they cannot refuse it. */
   private async confirmRuled(ids: string[], ask: FloorTalkAsk):
     Promise<void> {
-    const said = ids.map((id) => ({ id, ruling: this.talks.get(id)!
-      .answer }));
+    const rulings = ids.map((id) => ({ id, kept: this.ruled.get(id),
+      ruling: clip(this.talks.get(id)!.answer!) }));
     for (const [seat, who] of [["checker", FLOOR_TALK_CHECKER],
       ["writer", FLOOR_TALK_WRITER]] as const) {
-      await ask(seat, `RULINGS:\n${JSON.stringify(said)}\n\nRound 1: the `
-        + "ruling is final. Confirm you have each. Answer with JSON only: "
-        + HAVE, HAVE, readHave(ids));
+      const said = await ask(seat, `RULINGS:\n${JSON.stringify(rulings)}`
+        + "\n\nRound 1: the ruling is final. Confirm you have each, with "
+        + `one sentence in your words. Answer with JSON only: ${HAVE}`,
+      HAVE, readHave(ids));
       for (const id of ids) {
         this.put(id, marketingTalkConfirm(this.talks.get(id)!, who,
-          "I have the ruling", this.now()));
+          whole(said.get(id)!), this.now()));
       }
     }
   }
 }
 
+/** A turn holds a seat's words whole, up to what a turn may hold. */
+const whole = (s: string) => marketingToldCut(s, MARKETING_TALK_TURN_CHARS);
+/** What of a talk is sent back in a prompt. */
 const clip = (s: string, n = 600) => s.length > n ? s.slice(0, n) : s;
 
 const VERDICTS = '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';
-const HAVE = '{"have":["..."]}';
+const HAVE = '{"have":[{"id":"...","words":"..."}]}';
 
 const parse = <T>(text: string, schema: z.ZodType<T>): T =>
   schema.parse(JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null"));
@@ -219,13 +237,15 @@ const readVerdicts = (ids: string[]) => (text: string) => {
 };
 const readRulings = (ids: string[]) => (text: string) => {
   const r = parse(text, z.object({ rulings: z.array(z.object({
-    id: z.string(), keep: z.boolean(), why: z.string().min(1) })) }))
+    id: z.string(), keep: z.boolean(),
+    why: z.string().trim().min(1) })) }))
     .rulings.filter((x) => ids.includes(x.id));
   covers(ids, r.map((x) => x.id));
   return r;
 };
 const readHave = (ids: string[]) => (text: string) => {
-  const h = parse(text, z.object({ have: z.array(z.string()) })).have;
-  covers(ids, h);
-  return h;
+  const h = parse(text, z.object({ have: z.array(z.object({
+    id: z.string(), words: z.string().trim().min(1) })) })).have;
+  covers(ids, h.map((x) => x.id));
+  return new Map(h.map((x) => [x.id, x.words]));
 };
