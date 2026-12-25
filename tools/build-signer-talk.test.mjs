@@ -31,7 +31,7 @@ async function signed({ agreesAt = 0, confirms = true } = {}) {
   const run = () => buildTalks({ file: w.file, jobNumber: 'J1',
     deps: { ask, jobsRoot: w.dir } }, 'bar-compare', ENTRY);
   const talk = () => read(w.file).talks.find((t) => t.to === OPENER);
-  return { run, talk, calls };
+  return { run, talk, calls, order: () => read(w.file) };
 }
 
 test('the signer reads the director\'s answer and closes the talk',
@@ -59,5 +59,15 @@ test('a director who refuses the signer\'s word holds the order, loudly',
     const s = await signed({ confirms: false });
     await assert.rejects(s.run(), /refuses .* decision; the order holds/);
     assert.notEqual(s.talk().state, 'confirmed');
+  });
+
+test('a standing ruling not confirmed by both files one held row',
+  async () => {
+    const s = await signed({ confirms: false });
+    await assert.rejects(s.run());
+    await assert.rejects(s.run());
+    const rows = (s.order().approvals ?? []).filter((r) => r.kind === 'held');
+    assert.deepEqual(rows.map((r) => [r.order, r.matter, r.to]),
+      [['J1', s.talk().id, 'account-manager']]);
   });
 
