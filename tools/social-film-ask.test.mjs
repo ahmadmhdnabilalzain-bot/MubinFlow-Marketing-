@@ -20,7 +20,8 @@ const film = () => ({
 const dir = '/nowhere';
 /** The fields the checks ask of a list whose entries are empty. */
 function asked() {
-  const list = { aspect: '9:16', beatSheet: { kind: 'social' }, look: {}, story: [{}],
+  const list = { aspect: '9:16', beatSheet: { kind: 'social' }, look: {},
+    story: [{}],
     storyboard: [{}], cast: [{}], clothes: [{}], places: [{}],
     props: [{}], shotList: [{ shot: 's1' }, { shot: 's2' }] };
   const f = film();
