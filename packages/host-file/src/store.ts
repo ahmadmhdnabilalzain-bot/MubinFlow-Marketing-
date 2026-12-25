@@ -62,7 +62,7 @@ MarketingAnswer<{ store: FileStore }, "damaged">> {
       for (const o of l.body.ops as Op[]) {
         const a = await play(mem, deps.caps, pinned, key, o);
         if (!a.ok) return marketingRefuse("damaged", `${l.path} line `
-          + `${l.line}: does not play again (${a.code})`);
+          + `${l.line}: does not play again (${a.message ?? a.code})`);
       }
     }
     if (r.torn) torn.push(r.torn);

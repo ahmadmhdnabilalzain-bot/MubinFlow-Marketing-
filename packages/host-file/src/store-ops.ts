@@ -38,20 +38,22 @@ export function capKind(
 type Pin = <T>(at: string | undefined, fn: () => Promise<T>) => Promise<T>;
 
 /** Plays one write again; returns the store's answer. */
+type Played = { ok: boolean; code?: string; message?: string };
+
 export async function play(
   mem: MarketingStore, caps: ReplayCaps, pin: Pin, client: string, o: Op,
-): Promise<{ ok: boolean; code?: string }> {
+): Promise<Played> {
   // a journalled write is read back the way any stored record is
   let args = o.args;
   if (o.cap === undefined && (o.op === "create" || o.op === "replace")) {
     const [collection, value, ...rest] = args as [string, unknown];
     const why = marketingStoredRefusal(collection, value);
-    if (why) return Promise.resolve({ ok: false, code: why });
+    if (why) return Promise.resolve({ ok: false, message: why });
     args = [collection, marketingUpgradeStored(collection, value), ...rest];
   }
   const m = mem as unknown as Record<string, (...a: unknown[]) =>
-    Promise<{ ok: boolean; code?: string }>>;
-  const call = (): Promise<{ ok: boolean; code?: string }> => {
+    Promise<Played>>;
+  const call = (): Promise<Played> => {
     if (o.op === "issueInvoiceNumber") {
       return m[o.op]!(caps.billing, ...args);
     }
