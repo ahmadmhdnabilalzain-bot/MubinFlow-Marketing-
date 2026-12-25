@@ -65,6 +65,8 @@ export type SessionEvent =
   | { kind: "message"; text: string }
   | { kind: "turn"; turns: number; usage: RunUsage; costMicros: number }
   | { kind: "init"; text: string }
+  /** A look at work a provider holds: the run is alive, nothing said. */
+  | { kind: "waiting" }
   | { kind: "unreached"; name: string; input: unknown; answer: string }
   | { kind: "native"; name: "web_search" | "web_fetch"; input: unknown;
     answer: string };
