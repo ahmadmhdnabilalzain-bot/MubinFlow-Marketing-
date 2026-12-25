@@ -172,7 +172,7 @@ File: seo-specialist/playbooks/local-seo.md
 ### Q26 (expert)
 Are virtual offices eligible for a profile?
 
-Expected: No; co-working offices need signage, customers and staff.
+Expected: No; co-working offices need signs, customers and staff.
 
 File: seo-specialist/playbooks/local-seo.md
 

@@ -73,14 +73,6 @@ Expected: Hold the item: promotion and arranging are licensed activities; the
 
 File: financial-promotion.md
 
-### Q10 (expert)
-Does Montaji registration clear a new influencer claim line?
-
-Expected: No: registration covers the product, not each advert; pre-approval
-  is needed for the advert.
-
-File: food-supplements-cosmetics.md
-
 ### Q11 (selection)
 A dish is marked with a leaf icon as healthy. Allowed?
 

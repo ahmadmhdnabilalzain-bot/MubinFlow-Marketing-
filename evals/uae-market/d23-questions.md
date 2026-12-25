@@ -126,7 +126,7 @@ File: languages.md
 Name a case where a community language fits and a case where it does not.
 
 Expected: Fits WhatsApp or video where replies can be staffed; not a fit for a
-  static billboard, which keeps to the languages the client chose.
+  static ad, which keeps to the languages the client chose.
 
 File: languages.md
 

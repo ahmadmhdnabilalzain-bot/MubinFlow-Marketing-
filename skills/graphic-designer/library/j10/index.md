@@ -14,8 +14,8 @@ reading distance.
 
 ## Topics
 
-- [print-vendor-and-proofs](print-vendor-and-proofs.md): read for
-  vendor briefs, proof types, reading a proof, Delta E.
+- [printer-and-proofs](printer-and-proofs.md): read for
+  printer briefs, proof types, reading a proof, Delta E.
 - [wide-gamut](wide-gamut.md): read for Display-P3, oklch, HDR,
   contrast ratio and APCA.
 - [lettering-method](lettering-method.md): read for hand-built

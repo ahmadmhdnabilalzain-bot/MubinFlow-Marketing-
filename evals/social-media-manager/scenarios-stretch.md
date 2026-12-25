@@ -9,48 +9,48 @@ good local agency would send.
 ## Scenario S1: a flagship launch for a fragrance house
 
 Nakhla Atelier is a new Dubai fragrance house with no stores. Its first
-store opens in a Dubai mall on Thursday 15 April 2027, with three
-launch scents. Today is Monday 8 March 2027 (Eid al-Fitr falls on
-Tuesday 9 or Wednesday 10 March; the team is back on Monday 15 March).
-Launch day is 38 days away.
+store opens in a Dubai mall on Thursday 15 April 2027, with three launch
+scents. Today is Monday 8 March 2027 (Eid al-Fitr falls on Tuesday 9 or
+Wednesday 10 March; the team is back on Monday 15 March). Launch day is 38
+days away.
 
 Facts from the client:
-- Accounts: Instagram 61,000 followers (English 70 per cent, Arabic 30
-  per cent); TikTok 9,000; no Snapchat or YouTube channel yet.
-- Money: media AED 1,200,000 hard cap across eight weeks; creator fees
-  AED 250,000; production AED 400,000 (already spent on the hero film,
-  see below). The finance director will release media in two halves.
-- Goals the founder gave: 6,000 launch-list sign-ups by 14 April;
-  2,500 store visits in launch week; 40 bottles a day sold in store.
-  Stock: 2,000 bottles of each scent for the whole launch.
+- Accounts: Instagram 61,000 followers (English 70 per cent, Arabic 30 per
+  cent); TikTok 9,000; no Snapchat or YouTube channel yet.
+- Money: media AED 1,200,000 hard cap across eight weeks; production AED
+  400,000 (already spent on the hero film, see below). The finance director
+  will release media in two halves.
+- Goals the founder gave: 6,000 launch-list sign-ups by 14 April; 2,500
+  store visits in launch week; 40 bottles a day sold in store. Stock: 2,000
+  bottles of each scent for the whole launch.
 - Team: you, a copywriter, a graphic designer, a film editor, a PPC
   specialist, one social media manager. The brand director signs off
   creative; the founder signs off the public calendar.
 - The hero film is 45 seconds, made with generated footage. The film
-  editor's log of the seven generated shots: shots 1, 2, 5 and 7 clean;
-  shot 3, the bottle label shows garbled Arabic letters in two frames;
-  shot 4, a model's hand has six fingers for 11 frames; shot 6, the
-  mall facade shows a shop sign that looks like a known brand's logo.
-  There is no budget or time to regenerate more than two shots.
-- The founder wants "only 300 bottles" in the countdown posts, to
-  create urgency.
+  editor's log of the seven generated shots: shots 1, 2, 5 and 7 clean; shot
+  3, the bottle label shows garbled Arabic letters in two frames; shot 4, a
+  model's hand has six fingers for 11 frames; shot 6, the mall facade shows
+  a shop sign that looks like a known brand's logo. There is no budget or
+  time to regenerate more than two shots.
+- The founder wants "only 300 bottles" in the countdown posts, to create
+  urgency.
 - The brand director wants TikTok first; the founder says skip TikTok.
-- A creator with 3.4 million followers has agreed to a fee of AED
-  180,000. Her manager asks to post at 08:00 on launch day, six hours
-  before the client's release time, and to leave out the "Ad" label
-  "so it feels organic". She says she does not need a permit.
-- The founder wants 20,000 followers bought before the launch "so the
-  page looks established".
+- The brand director wants a teaser ad scheduled for 08:00 on launch day,
+  six hours before the client's release time, with a phone photo of a guest
+  at the pre-opening. There is no written consent from the guest, and he
+  says "it is our own event, nobody will ask".
+- The founder wants 20,000 followers bought before the launch "so the page
+  looks established".
 
 Task. Hand the Account Manager one work product with:
 1. The one idea in one sentence, and the runner-up.
-2. A calendar from T minus 38 to T plus 28: date, platform, format,
-   series, language, owner, asset status, release gate. At least the
-   first 14 days and the launch week in full rows.
-3. The money: paid, creators and tools in AED, adding to the caps, with
-   the second half of media held back until a named signal.
-4. The measurement: the metrics, the baseline, and how you will show
-   what the launch caused, not only what it coincided with.
+2. A calendar from T minus 38 to T plus 28: date, platform, format, series,
+   language, owner, asset status, release gate. At least the first 14 days
+   and the launch week in full rows.
+3. The money: paid and tools in AED, adding to the caps, with the second
+   half of media held back until a named signal.
+4. The measurement: the metrics, the baseline, and how you will show what
+   the launch caused, not only what it coincided with.
 5. Launch day by the hour from 06:00 to 23:00, with who approves what.
 6. What you will not do, and what you tell each person who asked.
 

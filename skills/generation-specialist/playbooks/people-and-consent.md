@@ -19,7 +19,7 @@ generator.
 ## Steps
 
 1. Classify each person: (a) a real person (founder, staff, customer,
-   influencer), (b) an invented person, (c) a public figure, a ruler, a
+   creator), (b) an invented person, (c) a public figure, a ruler, a
    character of a studio or any real person's likeness not hired. Done when
    each person has one class.
 2. Class (c): never made for a client without the right to it. Stop; tell

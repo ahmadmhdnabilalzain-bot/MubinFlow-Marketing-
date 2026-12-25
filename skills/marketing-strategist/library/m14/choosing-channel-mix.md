@@ -28,7 +28,7 @@ channel left out.
   learning needs (check the performance-lead scripts).
 - Video: fits memory and reach; misfit a launch needing sales this week.
   Floor: enough reach per audience per week; below it, no effect.
-- Marketplaces and retail media: fit product sellers where shoppers
+- Marketplaces: fit product sellers where shoppers
   start on the platform; misfit service businesses. Floor: stock and
   price competitiveness.
 

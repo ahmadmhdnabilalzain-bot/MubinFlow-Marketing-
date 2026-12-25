@@ -189,7 +189,7 @@ positioning.
 - **Bevel** at no more than a quarter of the thinnest stroke, or the
   bevel eats the letter. [judgment]
 - **Extrude depth** of 5 to 15% of the letter height reads as
-  signage; deeper looks like a block. [judgment]
+  signs; deeper looks like a block. [judgment]
 - **Fill rule**: the curve's fill mode BOTH with a 2D curve fills
   counters (the holes in letters like waw and meem) correctly [S40].
 - **Never stretch or letter-space**: it breaks joins

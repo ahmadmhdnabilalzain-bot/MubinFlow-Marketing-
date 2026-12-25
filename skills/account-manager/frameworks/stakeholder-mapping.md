@@ -29,7 +29,7 @@ One person can hold several roles. Map the people, not the titles.
 2. For each: role, influence (high, medium, low), attitude to us (champion,
    neutral, sceptic), preferred channel, language, best time.
 3. Mark who decides what: budget, scope, brand, medical or legal claims, timing.
-4. Find the shadow influencers (the owner's spouse, a long-standing adviser, a
+4. Find the hidden advisers (the owner's spouse, a long-standing adviser, a
    senior relative). Ask the day-to-day contact: "Who else should see this
    before it is final?"
 5. Record in the CRM and refresh monthly.

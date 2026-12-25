@@ -41,7 +41,7 @@ you own how the name reads to a Gulf reader and to its owner.
    check only that the Latin and Arabic forms are the same name.
 6. **Places.** UAE places have one local spelling in Arabic and common
    Latin ones (Abu Dhabi, Al Ain). Use the one on the client's own
-   signage; flag a Gulf place written in a neighbour's dialect form.
+   signs; flag a Gulf place written in a neighbour's dialect form.
    [judgment]
 
 ## When the standard move is wrong
@@ -118,7 +118,7 @@ and the sheet records the other; say which in the finding.
 - A new brand name in two scripts: pick the Arabic form first, test
   the reading with the panel, then set the Latin form to match.
   Choosing the Latin first yields an Arabic that reads awkwardly.
-- A place name: the client's signage, then the authority's map form;
+- A place name: the client's signs, then the authority's map form;
   never a scheme.
 - A product name copied from a foreign maker: the maker's registered
   Arabic form if one exists, otherwise leave the Latin.

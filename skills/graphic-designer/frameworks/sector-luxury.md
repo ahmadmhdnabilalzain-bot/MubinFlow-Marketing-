@@ -107,7 +107,7 @@ date read before acting.
 - Video roles: the film, and a craft-shot list for the client's own
   photographer (we cannot yet order a shoot).
 - `compliance`: likeness, AI imagery, creator disclosure.
-- Print vendor via the Director: finishes and proofs.
+- Printer via the Director: finishes and proofs.
 
 ## Choosing
 

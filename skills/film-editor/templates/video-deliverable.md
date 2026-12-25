@@ -9,7 +9,7 @@ release) is left out, and the matter is a row of Open items. Playbook:
 [deliver the film](../playbooks/deliver-the-film.md). Examples follow
 this block heading for heading. The finished piece is described on the video
 sheet that fits it, in `docs/standards/video-sheets.md` (4oz); its fields
-are not copied here. UGC is held (4so).
+are not copied here.
 
 ```
 # Video deliverable (`video-deliverable`)

@@ -118,7 +118,7 @@ you.
    AED 1,100, leaving AED 1,820. Re-running all 14 again (AED 3,080)
    would exceed the AED 2,920 left, and wastes 9 good clips: refused.
 3. **Cause and fix before a second paid attempt.** Write both in the
-   ledger row: "garbled Arabic signage: composite the signage in post",
+   ledger row: "garbled Arabic signs: composite the signs in post",
    "wrong tower shape: take the shape from the approved render". No
    cause, no second attempt. A second attempt that fails the same way
    is escalated to the Operations Manager, not tried a third time.

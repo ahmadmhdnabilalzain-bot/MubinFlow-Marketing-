@@ -94,7 +94,7 @@ When the brand quotes or repeats a user's words, the editor:
 - A youth brand's reply on social, where the client asked for Gulf:
   slang the sheet lists, the sender's own form echoed lightly. Without
   that ask: plain, warm Modern Standard Arabic. Why not stiff Modern
-  Standard: it reads like a press release.
+  Standard: it reads like an announcement.
 - A promotion with a price or a condition: Modern Standard, unless
   the client asked for Gulf.
   Why not slang: a loose word near a condition is a legal risk.

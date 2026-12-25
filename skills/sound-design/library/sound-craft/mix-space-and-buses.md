@@ -109,8 +109,8 @@ on the master, which pumps the dialogue.
 
 - Convolution (a recorded space) fits a scene that must sound like a
   real place; an algorithmic reverb fits a spot where the space is a
-  texture and needs fast tuning. Neither fits a VO read in a booth for a
-  radio spot: use a short room or none.
+  texture and needs fast tuning. Neither fits a dry VO
+  read in a booth: use a short room or none.
 - Send reverb fits a voice and music sharing a space; an insert fits a
   single effect sound that must change character.
 - A delay fits a tagline or a reveal on the beat; a reverb fits a held

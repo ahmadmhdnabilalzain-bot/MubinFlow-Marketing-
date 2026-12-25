@@ -1,8 +1,8 @@
 # Example: Marsa Honey, pack proof and lettering (fictional)
 
 Verified: 2026-12-14 (P3 rules in [wide gamut](wide-gamut.md); Delta E
-against CIE [S18700]; ECI and Fogra in [print vendor and
-proofs](print-vendor-and-proofs.md)). Marsa Honey is an invented Ras
+against CIE [S18700]; ECI and Fogra in [printer and
+proofs](printer-and-proofs.md)). Marsa Honey is an invented Ras
 Al Khaimah honey
 brand. No real client.
 

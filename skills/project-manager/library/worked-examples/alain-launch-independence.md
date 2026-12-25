@@ -5,7 +5,7 @@ Thursday 11 March 2027. Two paths join on the opening day.
 
 - Creative path: film, statics and Arabic copy. Owner's chance of
   landing by Tuesday 2 March: 85 per cent.
-- Permit path: shop signage and street banner permit. Chance of
+- Permit path: shop signs and street banner permit. Chance of
   landing by Tuesday 2 March: 70 per cent.
 
 ## Method, step by step

@@ -55,9 +55,6 @@ rules, not examples.
    piece goes out as it stands [judgment].
    d) A "no", a rework or a reshoot is treated the same way: a new order, never
    a new clock.
-   e) Footage from a photographer or videographer (4gc) runs on the
-   same clock: footage the client approved by silence is not re-shot
-   free; a reshoot is a new order (check 9).
    Done when the log holds the window end, the point's time and the
    written answer.
 8. **Feedback on the final preview** is not a further round.

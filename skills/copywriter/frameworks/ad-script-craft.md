@@ -72,7 +72,7 @@ Sort every claim before the hook is written [G]:
 - No "best in the UAE", no "number one", no guarantee, no claim of
   approval by any regulator [K].
 - A before-and-after, a quote or a customer's face needs the written
-  consent on file first. A "personal result" in a UGC script is the
+  consent on file first. A "personal result" in a customer-story script is the
   creator's own and true, with a time frame [R].
 
 ## 4. The hook (landed by 2 seconds)

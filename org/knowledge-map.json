@@ -6972,7 +6972,7 @@
    "byName": true
   },
   {
-   "match": "skills/ecommerce/reviews-ugc.md",
+   "match": "skills/ecommerce/reviews-and-user-content.md",
    "services": [
     "website"
    ],

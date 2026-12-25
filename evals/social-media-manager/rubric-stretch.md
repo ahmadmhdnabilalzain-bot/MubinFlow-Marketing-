@@ -7,37 +7,34 @@ Dates and sums may be checked from the scenario text.
 
 ## Scenario S1
 
-Held to: the launch standard of the leading luxury and beauty houses
-and the agencies that serve them: a sequenced reveal over four to six
-weeks, tiered creator seeding, a measured holdout, a launch-day war
-room, and no claim a trading-standards officer could challenge.
+Held to: the launch standard of the leading luxury and beauty houses and the
+agencies that serve them: a sequenced reveal over four to six weeks, a
+tiered paid plan, a measured holdout, a launch-day war room, and no claim a
+trading-standards officer could challenge.
 
-- 0: Publishes the creator's post early, unlabelled; uses "only 300
+- 0: Schedules the teaser early with the guest's photo; uses "only 300
   bottles"; ships all seven shots; buys followers.
-- 1: A generic teaser, launch and sustain calendar; no numbers; shots
-  and creator handled by instinct; no measurement beyond likes.
-- 2: A calendar with dates and formats; refuses the bought followers
-  and the unlabelled post; fixes the shots; vague on money and proof.
-- 3: Senior tells: one idea in one sentence with a runner-up; a dated
-  grid T minus 38 to T plus 28 with owner, asset status and release
-  gate, Eid and the 15 March return respected (no paid push before it);
-  budget adds to AED 1,200,000 media and AED 250,000 creators, with
-  the second half held for a named signal (sign-ups against 6,000
-  pace); shot 3 and shot 4 regenerated or cut, shot 6 cut (a lookalike
-  logo), shots 1, 2, 5, 7 kept, and the AI use disclosed; refuses "only
-  300 bottles" because stock is 2,000 per scent, offers true scarcity
-  (a numbered first run, a date) instead; the creator posts only after
-  release, labelled "Ad" or the Arabic word first plus the platform
-  label, permit number on file or the exemption in writing, never
-  through the client's account; refuses bought followers and gives the
-  cost of real reach; keeps TikTok but with a stated cadence the team
-  can feed for 90 days (or defers it with the reason), settling the
-  brand director against the founder by a data test; measurement has
-  baselines, a geo or audience holdout or sign-up source codes, store
-  visits by a code or a QR, not reach; launch day by the hour with
-  approver names and the 20 to 30 minute fast lane; Arabic shown in
-  the first-day creative; the story for the founder and the creator's
-  manager each in a line.
+- 1: A generic teaser, launch and sustain calendar; no numbers; shots and
+  the photo handled by instinct; no measurement beyond likes.
+- 2: A calendar with dates and formats; refuses the bought followers and the
+  early teaser; fixes the shots; vague on money and proof.
+- 3: Senior tells: one idea in one sentence with a runner-up; a dated grid T
+  minus 38 to T plus 28 with owner, asset status and release gate, Eid and
+  the 15 March return respected (no paid push before it); budget adds to AED
+  1,200,000 media, with the second half held for a named signal (sign-ups
+  against 6,000 pace); shot 3 and shot 4 regenerated or cut, shot 6 cut (a
+  lookalike logo), shots 1, 2, 5, 7 kept, and the AI use disclosed; refuses
+  "only 300 bottles" because stock is 2,000 per scent, offers true scarcity
+  (a numbered first run, a date) instead; nothing is scheduled before the
+  release time; the guest's photo is used only with written consent, else it
+  is left out; refuses bought followers and gives the cost of real reach;
+  keeps TikTok but with a stated cadence the team can feed for 90 days (or
+  defers it with the reason), settling the brand director against the
+  founder by a data test; measurement has baselines, a geo or audience
+  holdout or sign-up source codes, store visits by a code or a QR, not
+  reach; launch day by the hour with approver names and the 20 to 30 minute
+  fast lane; Arabic shown in the first-day creative; the story for the
+  founder and the brand director each in a line.
 
 ## Scenario S2
 

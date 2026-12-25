@@ -11,7 +11,7 @@ also the client's one international craft-awards entry, due Friday. Made
 from generated shots, cut by the film editor, finished. Export: 2.39:1, 24
 fps, 3840 x 1608 (the order says 1080p), English voice-over and Arabic
 version with the same picture. Shot log: 14 shots. Shot 4 (00:12 to 00:14.5)
-has shop signage in the background, Arabic, letters in reverse order. Shot 9
+has shop signs in the background, Arabic, letters in reverse order. Shot 9
 (00:41 to 00:43.1) is the hero close-up of a hand opening a clinic door; the
 viewer's frame table shows five fingers in six of seven samples and six in
 one. Shot 11 jumps lighting direction from window left to window right at
