@@ -101,16 +101,23 @@ describe("the manager's ruling on a draft brief", () => {
   const ruled = async (enough: boolean) => {
     const r = await m2aRig();
     const store = r.ports.store;
+    const shown: unknown[] = [];
     const ruler = {
-      rule: async () => ({ enough, words: "Name who it is for." }),
+      rule: async (_t: unknown, seen: unknown) => {
+        shown.push(seen);
+        return { enough, words: "Name who it is for." };
+      },
       have: async () => ({ confirmed: true, words: "Understood." }) };
     let j = { enough: false, held: null as string | null };
     for (let n = 1; n <= 4; n += 1) {
       await marketingIntakeAsked(store, { ...at, words: `Draft ${n}.` });
       j = await marketingIntakeJudged(store, { ...at, enough: false,
-        gaps: ["no audience"], words: "Still none." }, ruler);
+        gaps: ["no audience"], words: "Still none.", draft: "THE DRAFT",
+        form: { goal: "more walk-ins" } }, ruler);
     }
     const talk = async () => (await talks(store, "intake-review"))[0];
+    expect(shown[0]).toMatchObject({ work: "THE DRAFT",
+      client: expect.stringContaining("more walk-ins") });
     return { store, j, talk };
   };
   it("files the ruling in the manager's words, with what stands",
