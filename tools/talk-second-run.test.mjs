@@ -94,7 +94,9 @@ function wire(held, root, yes = false, stands = false) {
         text = JSON.stringify({ concepts: five(`Fresh each day, ${edits}`,
           { narrow: true, narrowWhy: 'a list' }) });
       } else if (task.startsWith('Confirm or not.')) {
-        text = JSON.stringify({ settled: false, words: 'give my lead back' });
+        // after the yes, the director reads the ruled work as done
+        text = JSON.stringify({ settled: yes,
+          words: yes ? 'taken' : 'give my lead back' });
       } else if (task.startsWith('Rule on this talk')) {
         text = ruled('as ruled.', stands);
       } else if (task.includes('THE COUNCIL')) {
@@ -186,6 +188,15 @@ test('a late yes on the concept edit: the same five go on', async () => {
   assert.equal(got.directions[0].narrow, true);
 });
 
+test('a late yes on an edit ruled against: reworked once', async () => {
+  const held = { talks: [] };
+  const root = dir('late-against-');
+  const { second, got } = await late((made, yes) => wire(held, root,
+    yes, false)(made));
+  assert.deepEqual(second, ['edit']);
+  assert.equal(got.ok, true);
+});
+
 test('a late yes on the concept bar: nothing is made again', async () => {
   const held = { talks: [] };
   const root = dir('late-bar-');
@@ -242,4 +253,37 @@ test('a late yes on the cards: none is written or scored again', async () => {
   assert.deepEqual([...new Set(calls)], ['have']);
   assert.equal(second.status, 'ready', second.reasons.join(' | '));
   assert.deepEqual(second.kept, JSON.parse(JSON.stringify(first.kept)));
+});
+
+test('a late yes on a card ruled against: reworked once, and on', async () => {
+  const order = ownOrder();
+  const d = { models: MODELS, job: 'J1' };
+  const good = await runCards(order, { ...d, ask: standInAsk(order) });
+  const low = good.kept[0].filled.headline;
+  const has = (yes) => ({ text: yes ? had('I have it.') : silent,
+    costUsd: 0 });
+  const talk = (yes) => async (q) => (q.task.startsWith(TALK_FORM.rule)
+    ? { text: ruled('rework it.', false), costUsd: 0 } : has(yes));
+  const first = await runCards(order, { ...d,
+    ask: marked(standInAsk(order), low, talk(false)) });
+  const out = (rec) => rec.judgeDropped.map((x) => x.id);
+  const victim = good.kept[0].id;
+  assert.ok(out(first).includes(victim));
+  const calls = [];
+  const real = standInAsk(order);
+  const second = await runCards(order, { ...d,
+    ask: async (q) => {
+      if (q.task.startsWith(TALK_FORM.have)) return has(true);
+      calls.push(q.role ?? q.system?.slice(0, 20));
+      const r = await real(q);
+      // a writer told the ruling changes its card
+      return q.task.includes('Ruling to follow') ? { ...r, text: r.text
+        .replace(/("motion"\s*:\s*")/, '$1Reworked: ') } : r;
+    },
+    filed: JSON.parse(JSON.stringify(first)) });
+  assert.equal(second.status, 'ready', second.reasons.join(' | '));
+  assert.ok(!out(second).includes(victim));
+  assert.ok(second.kept.some((k) => k.id === victim));
+  // once: the writer, its two rule reads and one score; no new set
+  assert.equal(calls.length, 4, `${calls}`);
 });
