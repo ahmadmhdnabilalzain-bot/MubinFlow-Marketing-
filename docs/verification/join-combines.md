@@ -21,3 +21,14 @@ deleted), and the motion choice sent it as "The maker asks". Stand-ins:
 - review-talks-followed: rulings are given in the asked shape; the motion
   maker changes its choice once ruled and its director says yes; the film
   makers say nothing of their own go.
+
+## Chat, "two rounds, then the manager rules" (A)
+
+The ruled reply was sent with no yes from the reviewer. The reviewer reads
+the ruled reply before it goes, so the stand-in now says yes to it.
+
+## Talk-guard allow list (A)
+
+read-back-talk's row follows its changed line. rich-ask, social-buyer-profile
+and strategy-statements have a row each: received() carries the ruling out
+itself now that followRuling is gone. The two package guard reds are D's.

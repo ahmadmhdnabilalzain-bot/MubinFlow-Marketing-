@@ -133,7 +133,8 @@ test("A: the reviewer confirms the adjusted reply before it is sent",
 
 test("A: two rounds, then the manager rules and the ruling is sent",
   async () => {
-    const { log, runs } = await chat([no, no]);
+    // two noes, the ruling, then the reviewer's yes to the ruled reply
+    const { log, runs } = await chat([no, no, yes]);
     const [t] = log.rec[0].talks;
     assert.equal(kinds(t).filter((k) => k === "again").length, 2);
     assert.ok(kinds(t).includes("ruling"));
