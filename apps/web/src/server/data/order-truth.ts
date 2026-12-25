@@ -44,13 +44,14 @@ export async function payNeed(seat: Seat, client: string,
   const w = await signupWorld();
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
-  if (r.code !== "brief-not-confirmed") {
+  if (r.code !== "list-not-complete") {
     return { code: r.code, href: null };
   }
-  const brief = await briefOf(seat, client);
+  const service = (await w.book.order(client, order))?.service;
+  const brief = service === "website" ? await briefOf(seat, client) : null;
   return { code: r.code,
-    href: brief.ok && brief.value.state === "ready" ? "/client/brief"
-      : chatOf("website") };
+    href: brief?.ok && brief.value.state === "ready" ? "/client/brief"
+      : chatOf(service ?? "website") };
 }
 
 async function adsFacts(client: string, order: string) {
