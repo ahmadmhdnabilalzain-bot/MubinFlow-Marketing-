@@ -31262,6 +31262,92 @@
    "kinds": "all"
   },
   {
+   "id": "L-5di",
+   "source": {
+    "ledger": "5di",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Letterhead, presentation need to be added to service 2\""
+   ],
+   "applies": [
+    "logo",
+    "card"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Only the five services left in the code, and the test for ",
+    "it."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5dj",
+   "source": {
+    "ledger": "5dj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Social media packages will become 12 and 24 a month\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The two packages at 12 and 24, everywhere they are read."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dk",
+   "source": {
+    "ledger": "5dk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Service 5 is \""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The name, the platforms, a writer for each; no Pinterest."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dl",
+   "source": {
+    "ledger": "5dl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"leave you to finish the current 4 tasks: 1- 23 agents 2- ",
+    "closed loops 3- company services. All three has to be ",
+    "tested with proof before and after merge on main. And Not ",
+    "a single line in code goes against them.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every task with one agent, and the test over the whole ",
+    "list."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

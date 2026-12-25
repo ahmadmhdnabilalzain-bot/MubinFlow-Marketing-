@@ -5621,3 +5621,37 @@ The owner's words are in
   specialist, the film editor, the marketing strategist and the quality
   reviewer. The other fifteen run on Sonnet 5.6, the account manager with
   them (5bn).
+- **5di** (2026-12-25) Owner, shown every service with its parts and tasks:
+  "Letterhead, presentation need to be added to service 2"; "We dont do
+  email marketing"; then "Anything apart from the agreed services after
+  adjustments need to be removed totally from the code".
+  Rule: five services and no other: website; logo and identity (logo,
+  business cards, email signatures, stamp, letterhead, presentation);
+  social media content; search; paid ads management. Every other service,
+  open or closed, leaves the code whole: its code, knowledge, questions,
+  documents, settings, tests, screens and every mention.
+- **5dj** (2026-12-25) Owner: "Social media packages will become 12 and 24
+  a month".
+  Rule: package 1 is 12 pieces a month and package 2 is 24. The lead's mix
+  until the owner says otherwise: an equal share of statics, carousels,
+  motion and cinematic reels (3 of each, 6 of each); in package 2 the client
+  splits the 12 videos, 6 and 6 when they do not choose.
+- **5dk** (2026-12-25) Owner: "Service 5 is "paid ads management " and it
+  includes all social media platforms possible "exclude pinterest" and add
+  the missings such as meta".
+  Rule: the service is named "Paid ads management" wherever a client or an
+  agent reads it. It covers Meta (Facebook and Instagram), TikTok, Snapchat,
+  LinkedIn, X, Reddit, and Google with YouTube, each able to build a
+  campaign, paused. No Pinterest ads.
+- **5dl** (2026-12-25) Owner, going to sleep: "leave you to finish the
+  current 4 tasks: 1- 23 agents 2- closed loops 3- company services. All
+  three has to be tested with proof before and after merge on main. And Not
+  a single line in code goes against them."; "task 4 would be (confirming
+  that there isnt a single task that is not assigned to a specific agent).
+  And there shouldnt be any task in the code that doest have an owner unless
+  the task is irrelevant and accordingly deleted from the code. Same kind
+  confirmation i am expecting with the proof".
+  Rule: every task in the code has one named agent as its owner, or it is
+  deleted; a test over the whole list fails when one has none. The three
+  tasks before it are merged once their proof has passed on that version,
+  and the same proof is run again on main.
