@@ -60,6 +60,10 @@ async function filed(name) {
   return { w, ids, shots, wordmark, kept };
 }
 
+/** As the real floors do: the judge's own reply beside its verdict. */
+const judgeSaid = (a) => a?.out && fs.writeFileSync(`${a.out}.answers.txt`,
+  'The picture, as I read it.');
+
 /** Fakes of the three seams: a writer that obeys the gates, an image,
  * and a judge that answers `table[concept id]` ('pass' or 'fail'). */
 function fakes(ids, table = {}) {
@@ -80,6 +84,7 @@ function fakes(ids, table = {}) {
     seen.floor += 1;
     seen.subjects.push(a.subject);
     tag.current = a.subject;
+    judgeSaid(a);
     const fail = (table[a.subject] ?? 'pass') === 'fail';
     return { ...(fail ? verdict('back', a.round) : verdict('pass',
       a.round)), round: a.round, outcome: fail ? (a.round < 2 ? 'back'
@@ -328,7 +333,8 @@ test('am-35: the judge seat runs inside the run\'s usage context, so '
   writeOrderId(jobDir(f.w.jobs, f.w.o['job-number']), order.orderId);
   const k = fakes(f.ids);
   const seen = [];
-  const floorGate = async () => {
+  const floorGate = async (a) => {
+    judgeSaid(a);
     seen.push(usageContext().step);
     assertJudgingOpen('the picture judge');
     return verdict('pass', 1);

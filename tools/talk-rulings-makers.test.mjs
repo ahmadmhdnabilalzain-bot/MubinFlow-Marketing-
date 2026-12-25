@@ -24,6 +24,9 @@ test('the ruling reaches the writer of the ideas', async () => {
   await ideaChooser(async (c) => {
     const answer = boss(c.task);
     if (answer) return { text: answer };
+    if (c.task.includes('Confirm or not')) {
+      return { text: '{"settled":true,"words":"That is the change."}' };
+    }
     // the buyer takes none until the writer brings ideas on the ruling
     if (c.task.includes('<ideas>')) {
       const pick = c.task.includes('Ruled ') ? 1 : 0;
