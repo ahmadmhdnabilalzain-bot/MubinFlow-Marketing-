@@ -18,8 +18,8 @@ import { docOf } from './lib/make-host.mjs';
 import { RuleBreach } from './lib/model-door.mjs';
 import { openMakeHost } from './lib/make-util.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
-import { beforeConcept, ROOT, tempDir } from './lib/cards-test-kit.mjs';
-import { beforeProjects } from './lib/before-projects.mjs';
+import { ROOT, tempDir } from './lib/cards-test-kit.mjs';
+import { fileConcept, madeOrder, STOCK } from './lib/made-order.mjs';
 import { plantBrief } from './lib/brief-fixture.mjs';
 import { pickedCard, cardConcept, sealCardLines }
   from './lib/concept-expand.mjs';
@@ -29,25 +29,20 @@ import { standInReview, standInSession, submission }
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 
-const JOB = path.join(ROOT, 'jobs/fixtures-own-site');
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const M = 'MubinFlow - Marketing';
+const M = STOCK;
 
 function picked() {
-  const top = tempDir('review-expand-');
-  const dir = path.join(top, 'order');
-  fs.cpSync(JOB, dir, { recursive: true });
-  const file = path.join(dir, 'order.json');
-  // the stored concept and its review are of the two-product order
-  const order = beforeProjects(beforeConcept(read(file)));
-  order.ownerPick = cardPickRecord(file, read(path.join(JOB,
-    'docs/card-pick.json')), 'owner', '2026-12-21T00:00:00Z');
+  const { top, dir, file, order, pick } = madeOrder(
+    tempDir('review-expand-'));
+  order.ownerPick = cardPickRecord(file, pick, 'owner',
+    '2026-12-21T00:00:00Z');
   fs.writeFileSync(file, JSON.stringify(order));
   return { top, dir, file, order };
 }
 
 const faultsOf = (order, sentence) => cardExpandFaults(order, {
-  cardPick: { id: 'card-s-3' }, landingConcepts: [{ id: 'card-s-3',
+  cardPick: { id: 'card-p-1' }, landingConcepts: [{ id: 'card-p-1',
     status: 'approved', screenIds: [], pagePicture: {
       target: 'full landing page', prompt: `Header.\n${sentence}` } }] });
 
@@ -65,7 +60,7 @@ test('sizes, 3D, ratios and type values are not invented figures', () => {
 });
 
 test('the card review is not asked to judge five concepts', () => {
-  const card = reviewTask({ cardPick: { id: 'card-s-3' } }, null, null);
+  const card = reviewTask({ cardPick: { id: 'card-p-1' } }, null, null);
   assert.doesNotMatch(card, /five|council|coming-soon product/i);
   assert.match(card, /one concept.*card/i);
   assert.match(card, /VERDICT: changes-asked/);
@@ -94,7 +89,7 @@ test('a lift of another version does not open this one', () => {
 
 /** The hold with one lift of the owner for each version named. */
 const liftsOf = (...versions) => ({ reviewHold: { held: true, lifts:
-  versions.map((version) => ({ order: 'mubinflow-ae-site',
+  versions.map((version) => ({ order: 'nakhla-site',
     artifact: 'website-concept', version, agent: 'creative-director',
     lifted_by: 'owner', date: '2026-12-21', ledger: '4yq',
     words: 'allow all' })) } });
@@ -169,6 +164,7 @@ async function withBarLines(p) {
 /** A known start, whatever the live order went through: review 1 asked
  * for changes on the stored version, which is returned. */
 async function sentBack(p) {
+  await fileConcept(p.file, p.order);
   await withBarLines(p);
   const v = await versionIn(p);
   fs.writeFileSync(path.join(p.dir, 'docs/website-concept-review-1.md'),
@@ -225,9 +221,9 @@ test('the maker starts from a whole page, the review knows the limits',
     assert.match(l, /What we are[^]*Closing[^]*Footer[^]*Arabic[^]*Phone/);
     assert.ok(c.layout.every((x) => x.length <= 80));
     assert.match(expandShared(order, c, {}, {}), /whole page in order/);
-    const task = reviewTask({ cardPick: { id: 'card-s-3' } }, null, null);
+    const task = reviewTask({ cardPick: { id: 'card-p-1' } }, null, null);
     assert.match(task, /a longer field is never a fault/);
-    assert.match(reviewContext(order, ''), /marketing-concepts: MubinFlow/);
+    assert.match(reviewContext(order, ''), /stock-home: Nakhla - Stock/);
   });
 
 const reviewFileOf = (p, n) => path.join(p.dir,
@@ -250,7 +246,7 @@ test('stopped after the maker: the next review is a later one', async () => {
 test('no maker is paid for a gate repair whose review is held', async () => {
   const p = picked();
   const v = await sentBack(p);
-  const wrong = JSON.stringify({ 'card-s-3': { sector: 'bakery',
+  const wrong = JSON.stringify({ 'card-p-1': { sector: 'bakery',
     offer: 'bread' } });
   const seen = await made(p, liftsOf(v, v + 1), ['approved'], wrong);
   assert.equal(seen.makers.length, 1);
@@ -319,7 +315,7 @@ test('a filed text that would change is a new version first', async () => {
 
 /** The owner's "Allow all site reviews" (5bl), as the lead filed it. */
 const blanket = (over = {}) => ({ reviewHold: { held: true, lifts: [{
-  order: 'mubinflow-ae-site', artifacts: ['website-concept'],
+  order: 'nakhla-site', artifacts: ['website-concept'],
   lifted_by: 'owner', date: '2026-12-24', ledger: '5bl',
   words: 'Allow all site reviews', ...over }] } });
 
