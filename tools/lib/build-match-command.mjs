@@ -35,8 +35,11 @@ export async function buildMatchCommand(file, opts, deps) {
       } the approved picture of ${entry.concept}`);
     deps.write(file, fileMatch(order, entry));
   } finally { await w.close(); }
+  // unmetered here: the talk meters each call under the seat that speaks
+  const speak = deps.ask ?? (async (a) =>
+    (await import('./claude-ask.mjs')).claudeAsk(a));
   await buildTalks({ file, jobNumber: opts['job-number'], deps:
-    { ask, jobsRoot: process.env.MF_JOBS_ROOT } }, 'build-match',
+    { ask: speak, jobsRoot: process.env.MF_JOBS_ROOT } }, 'build-match',
   matched(entry));
   console.log(`BUILD-MATCH ${file}: version ${entry.version} `
     + `${entry.verdict}${entry.note ? ` (${entry.note})` : ''}`);

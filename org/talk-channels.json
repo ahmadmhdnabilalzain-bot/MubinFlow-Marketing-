@@ -320,7 +320,8 @@
     "tools/lib/site-doc-file.mjs",
     "tools/site-field-repair.mjs",
     "tools/lib/site-copy-return.mjs",
-    "tools/lib/site-return-talk.mjs"
+    "tools/lib/site-return-talk.mjs",
+    "tools/lib/site-talk.mjs"
    ]
   },
   {
@@ -358,7 +359,8 @@
    "sites": [
     "tools/lib/site-legal-language.mjs",
     "tools/lib/site-legal-offer.mjs",
-    "tools/lib/site-talk.mjs"
+    "tools/lib/site-talk.mjs",
+    "tools/lib/site-legal-talk.mjs"
    ]
   },
   {
