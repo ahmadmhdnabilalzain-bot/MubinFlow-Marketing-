@@ -30,9 +30,8 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    2gFGW8LK3XUjhKjAKr (C 2fg5y8GQYiGh914xG7, p2).
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
    `w-services-only-five` 3bdbec5b + 879ca078 with judge 2gWqNddtE8CPqP3A4U;
-   yes: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW. Click cap
-   talk: 1381e88e yes. PAYMENT DOOR 2eRR9MBAvVreW15gMw 9c43dbd4. NO ORDER IS
-   WALKED.
+   yes: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
+   1381e88e. PAYMENT DOOR 2eRR9MBAvVreW15gMw 9c43dbd4. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
    w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
