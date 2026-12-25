@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T21:15Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T21:45Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
@@ -14,45 +14,46 @@ loops + services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt,
 5dv, 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
-MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 2a240cfb holds chat, core
-   b5b184f9, app K d86f807a, main; GitHub's check 51848157108 runs on it
-   (first red: marketing-road, the stand-in client; CI 2fJsWnxv1b2qqWE2mW
-   takes every red). M takes next: core 2eP3Geud4dx9TuyazX `w-closed-loop`
-   10bc8454 or later, K 2e6PQSRBPrWR6T2pZc 8fbeb52f, intake-gate patch of
-   `w-intake-list` 09b0a059. Then R 2dFZnQpwKynzTo4UMo reads, proof, merge
-   by pull request 70. THE MEASURE: tools judge 2eyGofKkN6RMWLfFJC, 56
-   kinds, 55 hold, and each run TWICE more. Core is given: C 6529ad1a yes, J
-   5959beb6 yes, L 264e86ab, web 70f8a161, E's two yes, N 9a2d5db7 (read by
-   2dSUc8e1RYYRPeEGx3). TO COME: web 2cfYPrHtCimGnQSWG1 approve() second
-   run; J 2h9orvwKfzN3Su1HbN held rows that go when solved; E
-   2fsMdCezphqDxnGJ29 silent ranker, next faults; G 2epCbE78tq3qrkVhCi
-   concept-judge; H 2eNy3j6D6s93EfmEuV alarm (K waits for it, then app
-   judge 2ejzLyJih7An4ezfrB). D 2ecpFHfEvD3gRVAPpR compares M, whole tools
-   suite; K sorts 71 reds. T, I, F cannot start (no free machine). Judges
-   B 2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw 7409fee2; browser 2cubj9sbXTYXePY6LW
-   778bc4b5; reader 2ea827aggcuDG88VCF; chat join 2ehDAU9eN2GumQaRnf
+MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 64f2702a (core 10bc8454,
+   K 8fbeb52f, gate patch, main); GitHub's check 51851626916 runs on
+   142046f9. The run before had about 210 tools reds: 115 = the short
+   made-up client (reader 2ea827aggcuDG88VCF `w-tools-intake-client`, CI
+   2fJsWnxv1b2qqWE2mW list-kit.ts, journeys, packages), talk tests = D
+   2ecpFHfEvD3gRVAPpR, lists = clean-lab `w-red-lists` 569557ed. M takes
+   next: core 2eP3Geud4dx9TuyazX `w-closed-loop` 8682627b or later, K
+   2e6PQSRBPrWR6T2pZc 497a9ca0, `w-ads-plan-talk` 1381e88e (app judge
+   2ejzLyJih7An4ezfrB reads it), `w-ads-no-installs` 6dc08f1d. p2 looks
+   for other work never joined. THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC, 56 kinds twice: 13 left (G concept-judge,
+   lettering; L concept-bar, concept-edit, loop-review, make-judge; N
+   read-back, direction, module-review; E cards-drop, cards-review,
+   rule-read; N's 9a2d5db7 yes), all with web 2cfYPrHtCimGnQSWG1's
+   helper dbcd2fed (Q reads it); then the good second run. J
+   2h9orvwKfzN3Su1HbN held rows, gates name their order. Judges B
+   2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3. Last: R 2dFZnQpwKynzTo4UMo
+   reads, proof, pull request 70.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 0201d7de; browser 2cubj9sbXTYXePY6LW
+   a064fd27; reader 2ea827aggcuDG88VCF; chat join 2ehDAU9eN2GumQaRnf
    d6872e63 (must revert M's revert c0394f93); payment door
    2eRR9MBAvVreW15gMw 68bf540d; examples and ad signature
-   2gAiQEg8oUhH1EZipz 4b0d9499 (signer must SEE the picture: sent back); no
-   limits 2fnRiF7RtmfAjEJtiw 02b48a0a; Q 2fvRRW9QgeY1ubgwwe
+   2gAiQEg8oUhH1EZipz 45febd8f (film ads wait for a watcher's report); no
+   limits 2fnRiF7RtmfAjEJtiw a2179820; Q 2fvRRW9QgeY1ubgwwe
    `w-full-talks-c` d0483284; H 70d265c8; L 2cfnmfnfSwqDsyZ7KA one strict
    door; C 2fg5y8GQYiGh914xG7 `w-built-from`: no video without a signed
    video-brief, then the step that writes it; pool cut
-   2gWqNddtE8CPqP3A4U 603586d9, read by P 2gFGW8LK3XUjhKjAKr; p2
-   2fb6Lf7Am818gLYsdC bc5cf22d; old ways 2g3XogYceJ7Gevey7p f9517869, also
-   deletes his old website order (117 tests read it); map
-   2ghZ3bdpHXz6ykAPau. J: job folders by jobDir. NO ORDER IS WALKED.
+   2gWqNddtE8CPqP3A4U 983f25f4, read by P 2gFGW8LK3XUjhKjAKr; p2
+   2fb6Lf7Am818gLYsdC bc5cf22d; old ways 2g3XogYceJ7Gevey7p f9517869:
+   no guess in code; his old website order goes in the clean-up; map
+   2ghZ3bdpHXz6ykAPau 93795a0d. J: jobDir. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
-   w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
-   `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
-   study of the 53 websites. His website order and all old trials go.
+5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
+   2cre8xjFoLm3HSrX9E `w-clean-lab` 7f44d305, 2hLXYKhrvyYV7NYHEW
+   `w-clean-docs` fee5435a. Kept: screens of Insurance Brokers, Projects,
+   the study of 53 websites. His website order, all old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
@@ -63,12 +64,12 @@ is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
   materials 067b39a76, motion 6b9b79259, toolkit 877a2a964 (3 moments).
   LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
   (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
-  words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
-  2hKLrfyvKazbrxJKRR (ten mends).
+  words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting
+  2hKLrfyvKazbrxJKRR.
 - RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK
   2fXQKsK8mej718dWpP, EXAM 2h8mbnDrnYyNx9sKv6: paused.
 - Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
-Asked, open: Nano Banana 3 test pictures (5cs). Then apps, website (5cl). NO
+Asked: Nano Banana 3 test pictures (5cs). Then apps, website (5cl). NO
 PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)

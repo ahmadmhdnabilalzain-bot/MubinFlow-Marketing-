@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T21:15Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T21:45Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -30,9 +30,9 @@ is added here the moment it comes.
 ## 2 Task 2: closed loops
 
 - **2.1** Every talk between agents is a loop, never one way
-  `o---` All parts in one version; GitHub checks it since 21:07
+  `o---` Joined; one missing talk found (price per click), goes in
 - **2.2** No talk ends without a final confirmation
-  `----` 55 of 56 kinds stop; now each run twice: 2 faults, being mended
+  `----` Each of 56 kinds run twice: 43 hold, 13 still being mended
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -40,7 +40,7 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` Tested, then all read at the end; new old ways found go
 - **2.6** Proof before the merge and again on main
-  `----` Joined with main, the app starts, by report; last mends to come
+  `----` GitHub: about 210 tests red, each with a worker; new check runs
 
 ## 3 Why an order stops, and how it never does
 
@@ -69,11 +69,11 @@ is added here the moment it comes.
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
-  `----` Goes in after the loops have joined
+  `----` Silent agent: up to the top manager, then an alarm; merge 3
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `o---` Counts that end a talk are out; the rest opened one by one
+  `o---` Last three stops of the council ruled on; being built
 
 ## 4 What a conversation between agents holds
 
@@ -103,7 +103,7 @@ is added here the moment it comes.
 - **5.5** No Pinterest ads
   `oo--` Reviewed; in the joined version GitHub checks now
 - **5.6** No email marketing, no email campaigns, no billboards
-  `oo--` Reviewed; in the joined version GitHub checks now
+  `oo--` 16 lines looked at: giveaway and influencer question goes
 - **5.7** Proved by the code only, no service is tested
   `----` My own search on the joined version
 - **5.8** Proof before the merge and again on main
@@ -148,7 +148,7 @@ is added here the moment it comes.
 - **6.18** No examples given: no hold, we make our own direction
   `o---` None given: the agent says what it chose and why; by report
 - **6.19** Examples are studied and upgraded, never copied
-  `o---` They reach most makers and judges; one test for all to come
+  `----` Never reached the makers before; sent to them now, by report
 - **6.20** Every point of the list is a must, the agent never picks
   `----` The gate now refuses each missing answer, by report; joining
 - **6.21** An answer given early counts and is not asked again
@@ -174,25 +174,25 @@ is added here the moment it comes.
 ## 8 Task 5: the clean-up
 
 - **8.1** Runs beside the three tasks
-  `oo--` Old trials: 1,623 MB down to 701 MB; documents 153 to 75 MB
+  `oo--` Old trials: 1,623 MB down to 685 MB; documents 153 to 75 MB
 - **8.2** Kept: Insurance Brokers and Projects screenshots
   `o---` Marketing screens gone, every picture left was opened; by report
 - **8.3** Kept: the study of the 53 websites
   `o---` Files stay; do agents use it? Your answer is open
 - **8.4** Old walk-throughs and trial orders go, with their logs
-  `----` 117 tests still read your old website order; all of it goes now
+  `----` Your old website order: 842 files go right after merge 3
 - **8.5** Decoration and tea pictures go, with their logs
   `o---` Search finds none left, by report; I check at the end
 - **8.6** Tests that failed before the four tasks go
   `----` After the three tasks are on main
 - **8.7** Files no service uses are gone
-  `----` Map of all files has started
+  `----` Map ready: about 10,200 files unused; proof first, then deleted
 - **8.8** Every file left is read whole, not skimmed
   `----` After the map and the join
 - **8.9** Proof that nothing you asked to remove remains
   `----` Test is being written
 - **8.10** No agent linked to the old knowledge pool, at all
-  `----` Guides checked: none is from the old pool; last list to come
+  `----` No rule of yours lost by the cut, by report; last list to come
 - **8.11** The tool guides stay; lines not from the makers are checked
   `o---` All 85 traced; mended when they move to the new pool
 
