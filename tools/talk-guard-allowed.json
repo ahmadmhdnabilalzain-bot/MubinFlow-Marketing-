@@ -117,5 +117,30 @@
     "file": "tools/lib/talks.mjs",
     "line": "question: words(spec.about, 'about'),",
     "reason": "'about' labels the error; the question is the caller's own"
+  },
+  {
+    "file": "tools/lib/open-talk.mjs",
+    "line": "await settle(list, { ...spec(t, talk), save });",
+    "reason": "settle() carries the ruling out itself, by act or again."
+  },
+  {
+    "file": "tools/lib/open-talk.mjs",
+    "line": "again: (words, x) => colleague(t, x.to,",
+    "reason": "The reply is the turn; the literal instructs."
+  },
+  {
+    "file": "tools/lib/read-back-talk.mjs",
+    "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
+    "reason": "settle() carries the ruling out itself, by act or again."
+  },
+  {
+    "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": "await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,",
+    "reason": "settle() carries the ruling out itself, by act or again."
+  },
+  {
+    "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": "again: (_open, t) => mend(run, t),",
+    "reason": "The turn is the seat's mended lines."
   }
 ]

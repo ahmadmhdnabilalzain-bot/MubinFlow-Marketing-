@@ -2,7 +2,8 @@
 // talk may open with what the code states happened, which is no speech.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkForced, marketingTalkMemory, marketingTalkOpen,
+  marketingTalkDue, marketingTalkForced, marketingTalkHeld,
+  marketingTalkMemory, marketingTalkOpen,
   marketingTalkUp, marketingTalkWaits, type MarketingTalkSeats,
 } from "../../src/marketing";
 
@@ -108,5 +109,31 @@ describe("a talk opened by an event", () => {
     expect(t.state).toBe("answered");
     expect(t.turns).toHaveLength(1);
     expect(marketingTalkWaits(t)).toEqual([start.opener]);
+  });
+});
+
+describe("whether the work stands, through the ruling in the app", () => {
+  const yes = async () => ({ confirmed: true, words: "Understood." });
+  const ruled = (say: unknown[]) => marketingTalkUp(ask(),
+    { rule: async () => say.shift() as never, have: yes }, () => AT,
+    marketingTalkMemory().put);
+
+  it("lets the work go where it stands", async () => {
+    const t = await ruled([{ stands: true, words: "Keep it." }]);
+    expect(t.stands).toBe(true);
+    expect(marketingTalkHeld([t])).toBeNull();
+  });
+  it("holds confirmed work that does not stand", async () => {
+    const t = await ruled([{ stands: false, words: "Warm it." }]);
+    expect(t).toMatchObject({ state: "confirmed", stands: false,
+      answer: "Warm it." });
+    expect(marketingTalkDue(t)).toBe(true);
+    expect(marketingTalkHeld([t])).toContain("t1");
+  });
+  it("asks once more for a ruling with no flag, then stops", async () => {
+    const bare = { words: "Warm it." };
+    const t = await ruled([bare, { stands: false, words: "Warm it." }]);
+    expect(t.stands).toBe(false);
+    await expect(ruled([bare, bare])).rejects.toThrow("stands or not");
   });
 });

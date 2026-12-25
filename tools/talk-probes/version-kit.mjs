@@ -18,6 +18,6 @@ export const temp = (t, name) => {
 
 /** A seat's words in a ruling: the ruling itself, or having it. */
 export const upWords = (task) => (task.startsWith('Rule on')
-  ? '{"proceed":false,"words":"stop it here"}' : had('I have the ruling.'));
+  ? '{"stands":false,"words":"stop it here"}' : had('I have the ruling.'));
 
 export const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));

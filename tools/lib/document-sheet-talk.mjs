@@ -13,8 +13,9 @@ const MEND = 'The second reader held your sheet against the document and '
   + 'found the points below. Answer with the whole mended sheet, JSON '
   + 'only: {"facts":[..],"leftOut":[".."]}, each fact shaped as before.';
 const RULING = 'Rule on this talk: the writer and the second reader of a '
-  + 'fact sheet did not agree. Answer JSON only: {"words":"your decision",'
-  + '"facts":[lines the sheet must still gain, or none]}.';
+  + 'fact sheet did not agree. Answer JSON only: {"stands": true (the sheet '
+  + 'is used as it is) or false, "words": "your decision; where it does not '
+  + 'stand, what the writer must now put into the sheet"}.';
 
 const pointsOf = (c) => ({ lost: c.lost ?? [], wrong: c.wrong ?? [] });
 const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
@@ -32,14 +33,8 @@ export async function sheetTalk(held, id, name, io) {
   };
   const say = seatSay(io.ask, 'document-sheet');
   // the ruling says what the sheet must still gain
-  const rule = async (t) => {
-    const text = await say(t.ruler, RULING,
-      dataOf({ turns: t.turns.map((x) => x.text), sheet: held.sheet }));
-    const got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? '{}');
-    held.sheet = [...held.sheet, ...io.keep({ facts: got.facts ?? [] })];
-    await held.save?.();
-    return got.words;
-  };
+  const rule = (t) => say(t.ruler, RULING,
+    dataOf({ turns: t.turns.map((x) => x.text), sheet: held.sheet }));
   await seatTalk(held.talks, { id, channel: 'document-sheet',
     opener: SEATS.checker, answerer: SEATS.writer,
     about: `What did the fact sheet of ${name} lose or get wrong?`,
