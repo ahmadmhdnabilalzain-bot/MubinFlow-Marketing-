@@ -54,16 +54,40 @@ function refusedBy(t) {
 export const against = (talks, at) => (talks ?? []).filter((t) =>
   t.id.startsWith(`hand-over/${at}>`)).map(refusedBy).filter(Boolean);
 
+const APPLIED = 'New work came on the ruling.';
+const NOTHING_NEW = 'No new work came on the ruling.';
+const TRIES = 2;
+
+/** A `spec.act` that only new work meets. `work()` is what stands, read
+ * before and after `make(order, t)`; `make` may give the maker's own
+ * words. Nothing new (a refusal) is no act: the talk holds. */
+export const onNewWork = (work, make) => async (order, t) => {
+  const before = JSON.stringify(await work());
+  const words = await make(order, t);
+  if (JSON.stringify(await work()) === before) return { nothing: true };
+  return { event: APPLIED, words };
+};
+
+/** Files that nothing came of one try; the ruling stays not acted on. */
+const unmet = (t, at) => ({ ok: true, held: true, talk: { ...t,
+  turns: [...t.turns,
+    { by: t.to, kind: 'event', text: NOTHING_NEW, at }] } });
+
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is
  * filed. A maker that returns nothing is asked once more, then it stops;
- * LATER says it has not acted yet. */
+ * LATER says it has not acted yet. One whose try brought no new work is
+ * tried once more by a later run, then not again. */
 export async function carryOut(r, t, spec, at) {
   const act = spec.act === undefined ? spec.again : spec.act;
+  if (t.turns.filter((x) => x.text === NOTHING_NEW).length >= TRIES) {
+    return LATER;
+  }
   const order = t.turns.findLast((x) => x.kind === 'ruling').text;
   for (let n = 0; n < 2; n += 1) {
     const said = act ? await act(order, t) : { event: STOPPED };
     if (said === LATER) return LATER;
+    if (said?.nothing) return unmet(t, at());
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };
     if (did.event || did.words) return r.marketingTalkActed(t, did, at());
