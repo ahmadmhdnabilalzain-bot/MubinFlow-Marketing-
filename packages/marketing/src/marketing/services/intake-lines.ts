@@ -40,6 +40,9 @@ const LATER = new RegExp("^((later|maybe|perhaps|tbd|not yet|not sure|"
   + "sure|to be (decided|confirmed))\\b.*|(i|we)('ll| will) (send|tell|"
   + "share|give|check|let)\\b.*|\u0644\u0627\u062d\u0642\u0627.*|"
   + "\u0644\u0627 \u0623\u0639\u0631\u0641.*)$");
+/** A whole answer that says nothing never closes a line. */
+const THIN = new RegExp("^(we(('|\u2019)?ll| will) see|good|as usual|"
+  + "the usual|as before|normal|whatever|you know( .{0,20})?)$");
 const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
   + "(choice|call)|whatever you (think|like|want|prefer)|as you (like|"
   + "wish))\\b");
@@ -55,9 +58,14 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
       + "they have given, and start the logo questions now";
   }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
+  if (q.free === true) return undefined;
   if (LATER.test(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
       + "order waits for it; say what to come back with";
+  }
+  if (THIN.test(v)) {
+    return `"${q.field}" is not answered yet: say what is missing and ask `
+      + "again";
   }
   if (DECIDE.test(v)) {
     return q.answer === "taste" ? `"${q.field}": make the choice, tell the `
@@ -142,8 +150,6 @@ string[] {
   const d = st.deliverables;
   return [...new Set([...marketingLinesMissing(st),
     ...Object.keys(st.prefilled ?? {}), ...unsaid(st),
-    ...(st.benchmarks.length === 0 && st.directionPicked === undefined
-      ? ["references"] : []),
     ...(st.assetsMissing === undefined ? ["assets"] : []),
     ...(d?.confirmedAt === undefined || d.confirmedSha256 !== d.sha256
       ? ["deliverables"] : [])])];

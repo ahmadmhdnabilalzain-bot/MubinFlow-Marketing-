@@ -15,8 +15,7 @@ const SAFE = /^[a-z0-9][a-z0-9-]{0,98}$/;
 /** What an order keeps of a signed intake's guardrail answers. */
 export function intakeFields(signed) {
   return { benchmarks: benchmarkRecords(signed),
-    assetsMissing: signed?.assetsMissing,
-    directionPicked: signed?.directionPicked };
+    assetsMissing: signed?.assetsMissing };
 }
 
 /** The benchmarks of a signed intake as records: an id, the address,
@@ -35,6 +34,7 @@ export function benchmarkRecords(signed) {
   return (signed.benchmarks ?? []).map((b, i) => (b.handle
     ? { id: `b${i + 1}`, handle: b.handle, platform: b.platform,
       like: b.like, dir: null }
+    : !b.url ? { id: `b${i + 1}`, named: b.named, like: b.like, dir: null }
     : { id: `b${i + 1}`, url: b.url, like: b.like,
       dir: `clients/${client}/${order}/b${i + 1}` }));
 }
@@ -61,9 +61,9 @@ export const captureArgs = (rec, out, root = ROOT) => ['--import', 'tsx',
  * that fails is reported with its reason and the run is not ok. */
 export function captureBenchmarks(records, { refDir, run, root = ROOT }) {
   const results = records.map((rec) => {
-    // A handle stays a handle: no page is captured for it.
-    if (rec.handle) return { ...rec, out: null, captured: false,
-      kept: 'handle' };
+    // A handle or a name stays as said: no page is captured for it.
+    if (!rec.url) return { ...rec, out: null, captured: false,
+      kept: rec.handle ? 'handle' : 'name' };
     const out = benchmarkOut(refDir, rec, root);
     const status = run(captureArgs(rec, out, root));
     return { ...rec, out, captured: status === 0,

@@ -9,10 +9,10 @@ import type { ServiceRecords } from "./records";
 const EVENTS = "logo-events";
 const FILE = "logo-order-file";
 
-/** The logo form's answers: the name, the sector, the feelings, the
- * uses and the style direction the client picked. */
+/** The logo form's answers: the name, the sector, the feelings and
+ * the uses. */
 export type LogoIntake = { name: string; sector?: string;
-  feelings: string; uses: string; direction?: string;
+  feelings: string; uses: string;
   /** The client's profile (4zq), one line a fact. */
   facts?: string[] };
 

@@ -78,7 +78,7 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
       return { safeRoad: s.safeRoad !== undefined, files: sent, brief: {
         status: s.status, answers: s.floor, brief: s.brief,
         deliverables: s.deliverables?.list, positioning: s.positioning,
-        benchmarks: s.benchmarks, direction: s.directionPicked,
+        benchmarks: s.benchmarks,
         assetsMissing: s.assetsMissing, social: social.get(s.order) } };
     },
   };

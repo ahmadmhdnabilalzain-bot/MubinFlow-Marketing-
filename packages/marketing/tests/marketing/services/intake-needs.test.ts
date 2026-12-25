@@ -8,6 +8,7 @@ import {
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, NEEDS, READBACK, YES, LIKES,
+  STORY,
   chatRig, opening, scripted, verdicts, type Script,
 } from "./intake-chat-kit";
 import { t9Rig } from "./t9-kit";
@@ -69,6 +70,7 @@ describe("a way round", () => {
 });
 
 describe("real material", () => {
+  const WORDS = `here they are ${LIKES} ${STORY}`;
   const file = [{ name: "booking.png", bytes: new Uint8Array([1, 2]) }];
   const met = { ...SCREENS, status: "met" as const };
   const claim = { need: "screens", name: "booking.png" };
@@ -77,15 +79,16 @@ describe("real material", () => {
     async () => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
         ready({ needs: [met], materials: [claim] })]);
-      const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
-      expect(r.ok && r.state.materials?.[0]).toMatchObject({
+      const r = await chat.upload(CLIENT, file, WORDS);
+      if (!r.ok) throw new Error(r.message);
+      expect(r.state.materials?.[0]).toMatchObject({
         need: "screens", name: "booking.png", source: "client-upload" });
     });
 
   it("refuses a need marked met with no file behind it", async () => {
     const { chat } = await withLook([() => ({ say: "Hello." }),
       ready({ needs: [met] })]);
-    const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
+    const r = await chat.upload(CLIENT, file, WORDS);
     expect(r.ok).toBe(false);
   });
 
@@ -95,7 +98,7 @@ describe("real material", () => {
     "refuses a %s picture", async (_n, seen) => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
         ready({ needs: [met], materials: [claim] })], seen);
-      const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
+      const r = await chat.upload(CLIENT, file, WORDS);
       expect(r.ok).toBe(false);
     });
 

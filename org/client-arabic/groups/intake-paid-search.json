@@ -19,12 +19,6 @@
    "competitors? Name them if you can."
   ],
   "stage.taste-references": "Taste and references",
-  "q.references": [
-   "Name two or three ads or sites in search results you ",
-   "admire, even outside your industry, and tell me in a few ",
-   "words what you like about each. No sites in mind? Say: ",
-   "show me three directions."
-  ],
   "q.feel": "How should your ad copy sound?",
   "q.feel.c0": "formal and premium",
   "q.feel.c1": "direct, offer-first and urgent",
@@ -53,17 +47,7 @@
    "form tracking, and who owns them?"
   ],
   "q.launch": "By what date should the first ads run?",
-  "stage.local-details": "Local details",
-  "dir.offer-first-copy": [
-   "Offer-first copy: the deal and the action in the first ",
-   "line."
-  ],
-  "dir.trust-and-proof-copy": [
-   "Trust and proof copy: years, reviews and clear guarantees."
-  ],
-  "dir.local-convenience-copy": [
-   "Local convenience copy: near you, open now, quick to book."
-  ]
+  "stage.local-details": "Local details"
  },
  "ar": {
   "name": "الإعلانات على محركات البحث",
@@ -84,11 +68,6 @@
    "اذكرهما إن أمكن."
   ],
   "stage.taste-references": "الذوق والمراجع",
-  "q.references": [
-   "اذكر إعلانين أو ثلاثة أو مواقع في نتائج البحث تعجبك، حتى ",
-   "من خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
-   "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": "كيف تريد أن يبدو نص إعلانك؟",
   "q.feel.c0": "رسمي وراقٍ",
   "q.feel.c1": "مباشر يبدأ بالعرض ويحمل إلحاحًا",
@@ -117,15 +96,6 @@
    "النماذج، ومن يملكها؟"
   ],
   "q.launch": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
-  "stage.local-details": "التفاصيل المحلية",
-  "dir.offer-first-copy": [
-   "نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول."
-  ],
-  "dir.trust-and-proof-copy": [
-   "نص الثقة والإثبات: سنوات الخبرة والتقييمات وضمانات واضحة."
-  ],
-  "dir.local-convenience-copy": [
-   "نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع."
-  ]
+  "stage.local-details": "التفاصيل المحلية"
  }
 }

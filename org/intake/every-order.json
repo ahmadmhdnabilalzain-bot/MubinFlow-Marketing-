@@ -92,12 +92,12 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "references", "records": "benchmarks", "required": true,
+     "id": "references", "field": "references", "free": true, "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Share two or three websites you love, even outside your",
-      "industry, and tell me in a few words what you like about",
-      "each. No sites in mind? Say: show me three directions."
+      "Are there examples you like, even outside your line of",
+      "work? A name is enough; say what you like in each, or",
+      "say none. Only if you like: it is never a must."
      ],
      "what": "Examples liked and why",
      "usedBy": ["all/creative-direction", "all/creative-brief"],
@@ -109,9 +109,8 @@
      "id": "assets", "records": "assets", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a logo, brand colours, page text, product or team",
-      "photos? Name each."
+      "Which of these do you have, and which are missing: a",
+      "logo, brand colours, page text, product or team photos?", "Name each."
      ],
      "what": "Which of copy, photos and logo are missing",
      "usedBy": ["all/production-plan", "all/generation-plan"],

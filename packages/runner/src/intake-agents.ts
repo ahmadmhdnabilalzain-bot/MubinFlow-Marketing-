@@ -90,9 +90,9 @@ const Turn = z.object({
   benchmarks: z.array(z.object({ url: z.string().optional(),
     handle: z.string().optional(), platform: z.string().optional(),
     like: z.string(), named: z.string().optional(),
-    dislikes: z.string().optional(), saw: z.string().optional() }))
-    .optional(),
-  directionPick: z.string().optional(),
+    dislikes: z.string().optional(), saw: z.string().optional(),
+    confirm: z.object({ confirmed: z.boolean(), words: z.string() })
+      .optional() })).optional(),
   assets: z.object({ copy: z.boolean(), photos: z.boolean(),
     logo: z.boolean() }).optional(),
   deliverables: z.array(z.string()).optional(),
@@ -282,7 +282,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
         s.sectorWords, id: s.sector, isNew: s.sectorNew === true },
       answersGiven: Object.fromEntries(Object.entries(
         s.floor).map(([k, v]) => [k, v.value])),
-      benchmarks: s.benchmarks, directionPicked: s.directionPicked,
+      benchmarks: s.benchmarks,
       assetsMissing: s.assetsMissing, deliverables: s.deliverables?.list,
       requiredStillMissing: i.floorMissing, open: i.open,
       toConfirmWithClient: i.prefilled,
@@ -295,7 +295,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
       siteCouldNotBeRead: i.siteUnread, logoOnSite: i.siteLogo,
       ...(i.notice ? { refusedBecause: i.notice } : {}),
-      transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
+      transcript: s.turns.map((t, n) => ({ n, from: t.from,
+        text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "
       + "and begin." : "Take your next turn."].join("\n\n");
     const r = await one(cfg, stats,

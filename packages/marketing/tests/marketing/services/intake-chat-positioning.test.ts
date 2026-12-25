@@ -68,24 +68,21 @@ describe("the research step", () => {
 });
 
 describe("a vague answer", () => {
-  it("gets one follow-up with the research, and never a second",
-    async () => {
-      const vague = { field: "buyer", value: "everyone" };
-      const x = await rig([say("Hi"),
-        say("Noted", { floor: [offer, vague] }),
-        say("Is it families or offices? Pick one or say it your way.",
-          { floor: [vague] })]);
-      const ref = `${CLIENT}/organic-social`;
-      const first = await x.chat.reply(ref, "Cakes, for everyone");
-      expect(first.ok && first.say).toContain("families or offices");
-      expect(x.seen.at(-1)!.notice).toContain("ONE friendly follow-up");
-      expect(first.ok && first.state.followedUp).toEqual(["buyer"]);
-      const calls = x.seen.length;
-      const second = await x.chat.reply(ref, "Everyone really");
-      expect(second.ok).toBe(true);
-      expect(x.seen.length).toBe(calls + 1);
-      expect(x.seen.at(-1)!.notice).toBeUndefined();
-    });
+  it("stays open however often it is given", async () => {
+    const vague = { field: "buyer", value: "everyone" };
+    const ask = say("Is it families or offices? Pick one or say it your "
+      + "way.");
+    const x = await rig([say("Hi"),
+      say("Noted", { floor: [offer, vague] }), ask,
+      say("Noted", { floor: [vague] }), ask]);
+    const ref = `${CLIENT}/organic-social`;
+    for (const words of ["Cakes, for everyone", "Everyone really"]) {
+      const r = await x.chat.reply(ref, words);
+      expect(r.ok && r.say).toContain("families or offices");
+      expect(x.seen.at(-1)!.notice).toContain("too general");
+      expect(r.ok && r.state.floor["buyer"]).toBeUndefined();
+    }
+  });
 });
 
 describe("the positioning", () => {

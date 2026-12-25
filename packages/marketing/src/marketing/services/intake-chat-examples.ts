@@ -15,32 +15,48 @@ import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 
 type State = MarketingIntakeChatState;
-type Ref = { url?: string | undefined; handle?: string | undefined;
+type Ref = { named?: string | undefined;
+  url?: string | undefined; handle?: string | undefined;
   platform?: string | undefined };
 
-/** What the agent said that the client has answered since. */
-export const marketingAnswered = (st: State): string[] => {
-  const last = st.turns.map((t) => t.from).lastIndexOf("client");
-  return st.turns.slice(0, Math.max(last, 0))
-    .filter((t) => t.from === "agent").map((t) => t.text);
-};
+/** The client's answer to what was shown, as the agent read it: the
+ * confirmation every talk uses. Only a true one opens or records. */
+export type MarketingSaidYes = { confirmed: boolean; words: string };
 
 const flat = (s: string) => s.normalize("NFKC").toLowerCase()
   .replace(/\s+/g, " ").trim();
 
-/** The client turn that confirms an address the client did not type:
- * they named it in their words, it was shown, they answered. Null when
- * that has not happened. */
+/** The client turn that said yes to what was shown: after the showing,
+ * and holding the very words the agent read. Null without a true yes. */
+export function marketingSaidYes(st: State,
+  shows: (text: string) => boolean, yes: MarketingSaidYes | undefined):
+string | null {
+  const words = flat(yes?.words ?? "");
+  if (yes?.confirmed !== true || words === "") return null;
+  const at = st.turns.findIndex((t) => t.from === "agent" && shows(t.text));
+  if (at < 0) return null;
+  const said = st.turns.findIndex((t, i) => i > at && t.from === "client"
+    && flat(t.text).includes(words));
+  return said < 0 ? null : String(said);
+}
+
+/** The yes for an address the client did not type: they named it in
+ * their words, it was shown, and they said yes to it. */
 export function marketingConfirmed(st: State, named: string | undefined,
-  shows: (text: string) => boolean): string | null {
+  shows: (text: string) => boolean, yes: MarketingSaidYes | undefined) {
   const words = flat(st.turns.filter((t) => t.from === "client")
     .map((t) => t.text).join(" "));
   if (!named || !words.includes(flat(named))) return null;
-  const at = st.turns.findIndex((t) => t.from === "agent" && shows(t.text));
-  if (at < 0) return null;
-  const yes = st.turns.findIndex((t, i) => i > at && t.from === "client");
-  return yes < 0 ? null : String(yes);
+  return marketingSaidYes(st, shows, yes);
 }
+
+/** Whether the client said yes to this address, now or before. */
+export const marketingYesFor = (st: State) => (address: string,
+  yes?: MarketingSaidYes): boolean =>
+  st.benchmarks.some((b) => b.confirmedBy && "url" in b
+    && marketingSamePage(b.url, address))
+  || marketingSaidYes(st, (x) => marketingAddressesIn(x)
+    .some((a) => marketingSamePage(`https://${a}`, address)), yes) !== null;
 
 /** Whether a call of this chat was about this example. */
 function about(address: string, b: Ref): boolean {
@@ -61,11 +77,14 @@ async function callsOf(d: MarketingIntakeChatDeps, st: State, b: Ref) {
 }
 
 const nameOf = (b: Ref) => b.url ?? b.handle ?? "the example";
+/** A name with no page yet has nothing to open. */
+const unfound = (b: Ref) => b.url === undefined && b.handle === undefined;
 
 /** Why the turn goes back over its examples, or null. */
 export async function marketingExampleFault(d: MarketingIntakeChatDeps,
   st: State, t: MarketingIntakeAgentTurn): Promise<string | null> {
   for (const b of t.benchmarks ?? []) {
+    if (unfound(b)) continue;
     const { seen, refused } = await callsOf(d, st, b);
     if (seen.length === 0 && refused === undefined) {
       return `open ${nameOf(b)} before you record it`;
@@ -89,6 +108,7 @@ export async function marketingExamplesFilled(d: MarketingIntakeChatDeps,
   st: State): Promise<State> {
   const out: MarketingBenchmark[] = [];
   for (const b of st.benchmarks) {
+    if (unfound(b)) { out.push(b); continue; }
     const { seen, refused } = await callsOf(d, st, b);
     const pictures = seen.flatMap((u) => u.pictures ?? []);
     const day = seen.at(-1)?.at.slice(0, 10);
@@ -98,7 +118,3 @@ export async function marketingExamplesFilled(d: MarketingIntakeChatDeps,
   }
   return { ...st, benchmarks: out };
 }
-
-/** The addresses the client's answered turns were shown. */
-export const marketingShown = (st: State): string[] =>
-  marketingAnswered(st).flatMap(marketingAddressesIn);

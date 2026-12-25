@@ -42,7 +42,7 @@ test('every service has a question set of five stages', () => {
     const set = intakeSet(id);
     assert.ok(set, `no question set for ${id}`);
     assert.equal(set.stages.length, 5, id);
-    assert.equal(set.guardrails.directions.length, 3, id);
+    assert.ok(requiredFields(set).includes('references'), id);
     assert.ok(!requiredFields(set).includes('sector'), `${id}: sector`);
   }
   assert.equal(intakeSet('no-such-service'), null);
@@ -69,15 +69,11 @@ test('the sector comes from the intake\'s own record, not the set', () => {
   }
 });
 
-test('no reference sites needs a picked style direction', () => {
-  const dirs = intakeSet('website').guardrails.directions.map((d) => d.id);
-  const none = { benchmarks: [] };
-  assert.match(problems(signedFor('website', none)),
-    /no reference sites and no style direction/);
+test('no reference sites stands; a name alone is a reference', () => {
   assert.deepEqual(signedIntakeProblems(signedFor('website',
-    { ...none, directionPicked: dirs[0] })), []);
-  assert.match(problems(signedFor('website', { ...none,
-    directionPicked: 'made-up' })), /no reference sites/);
+    { benchmarks: [] })), []);
+  assert.deepEqual(signedIntakeProblems(signedFor('website',
+    { benchmarks: [{ named: 'Cartier', like: 'calm' }] })), []);
 });
 
 test('the assets flag must be recorded for copy, photos and logo', () => {
@@ -143,11 +139,11 @@ test('a handle stays a handle: no page, no made-up address', () => {
   assert.equal(r.results[0].kept, 'handle');
   assert.equal(r.ok, true);
   const bad = (b) => problems(signedFor('website', { benchmarks: [b] }));
-  assert.match(bad({ handle: '@x', like: 'y' }), /a reference is a web/);
+  assert.match(bad({ handle: '@x', like: 'y' }), /a reference is a name/);
   assert.match(bad({ handle: '@x', url: 'https://x.example/',
-    platform: 'instagram', like: 'y' }), /a reference is a web/);
+    platform: 'instagram', like: 'y' }), /a reference is a name/);
   assert.match(bad({ handle: 'x', platform: 'instagram', like: 'y' }),
-    /a reference is a web/);
+    /a reference is a name/);
 });
 
 test('captures go into the private references clone, never here', () => {

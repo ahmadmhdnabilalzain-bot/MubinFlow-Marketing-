@@ -82,10 +82,6 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
       expect(existsSync(new URL(`skills/${marketingIntakeSource(q)}`,
         ROOT))).toBe(true);
     }
-    expect(set.guardrails.directions).toHaveLength(3);
-    for (const d of set.guardrails.directions) {
-      expect(ARABIC.test(marketingIntakeText(d.ar))).toBe(arabicShown);
-    }
   });
 });
 

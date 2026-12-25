@@ -61,18 +61,15 @@ export const listHash = (list) => crypto.createHash('sha256')
 /** Why the three guardrails of a signed intake do not hold. */
 function guardrailProblems(s, set) {
   const out = [];
-  const dirs = set.guardrails.directions.map((d) => d.id);
-  if (!(s.benchmarks?.length > 0) && !dirs.includes(s.directionPicked)) {
-    out.push('no reference sites and no style direction picked');
-  }
   for (const b of s.benchmarks ?? []) {
     const site = typeof b.url === 'string' && b.url.trim() !== ''
       && !b.handle;
     const acct = /^@[\w.]{1,60}$/.test(b.handle ?? '') && b.platform
       && !b.url;
-    if (!(site || acct) || !b.like) out.push('a reference is a web '
-      + 'address or a handle with its platform, and what the client '
-      + 'likes');
+    const named = typeof b.named === 'string' && b.named.trim() !== '';
+    if (!(site || acct || named) || !b.like) out.push('a reference is a '
+      + 'name, a web address or a handle with its platform, and what '
+      + 'the client likes');
   }
   const a = s.assetsMissing;
   const kinds = ['copy', 'photos', 'logo'];

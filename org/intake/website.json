@@ -121,9 +121,9 @@
      "id": "references",
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
-      "Share two or three websites you love, even outside your",
-      "industry, and tell me in a few words what you like about", "each.",
-      "No sites in mind? Say: show me three directions."
+      "Are there websites you like, even outside your line of",
+      "work? A name is enough; say what you like in each, or",
+      "say none. Only if you like: it is never a must."
      ]
     },
     {
@@ -138,9 +138,8 @@
     {
      "id": "assets", "source": "client-onboarding/library/discovery/index.md",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a logo, brand colours, page text, product or team",
-      "photos? Name each."
+      "Which of these do you have, and which are missing: a",
+      "logo, brand colours, page text, product or team photos?", "Name each."
      ]
     },
     {
@@ -152,8 +151,8 @@
      ],
      "what": "How the site moves", "usedBy": ["website/site-build"],
      "readFrom": [], "inHand": "Their choice: live-3d, film or made-3d",
-     "oneOf": ["live-3d", "film", "made-3d"],
-     "answer": "taste", "ownYes": true
+     "oneOf": ["live-3d", "film", "made-3d"], "answer": "taste",
+     "ownYes": true
     }
    ]
   },
@@ -474,22 +473,6 @@
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "dark-editorial-luxury",
-    "en": ["Dark editorial luxury: deep tones, large type,", "slow reveals."]
-   },
-   {
-    "id": "clean-swiss-tech",
-    "en": ["Clean Swiss tech: crisp grid, plain type, one", "sharp accent."]
-   },
-   {
-    "id": "warm-minimalist",
-    "en": [
-     "Warm minimalist: soft light tones, space and real", "photography."
-    ]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

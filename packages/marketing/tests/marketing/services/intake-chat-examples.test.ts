@@ -17,11 +17,13 @@ const INSTA = "https://www.instagram.com/goldhouse";
 const c = (text: string) => ({ from: "client", at: AT, text });
 const a = (text: string) => ({ from: "agent", at: AT, text });
 const SHOWN = [c("I love Cartier"), a(`Is it ${URL_} ?`), c("yes")];
+const YES_ = { confirmed: true, words: "yes" };
 const state = (turns: object[], benchmarks: object[] = []) => ({
   client: "demo-bakery", order: "o1", service: "website", floor: {},
   benchmarks, turns }) as never;
 const EX = { named: "Cartier", url: URL_, like: "the calm pages",
   dislikes: "nothing", saw: "large pictures, few words" };
+const SENT = { ...EX, confirm: YES_ };
 const scope = (turns: object[], b: object) => marketingScopeBenchmarks(
   state(turns), { say: "ok", benchmarks: [b] } as never, true);
 
@@ -45,16 +47,30 @@ async function rig(wall = false) {
 }
 
 describe("a name is enough, confirmed by the client", () => {
-  it("records the page shown once the client has answered", () => {
-    const r = scope(SHOWN, EX);
+  it("records the page shown once the client has said yes", () => {
+    const r = scope(SHOWN, SENT);
     expect(r.problems).toEqual([]);
     expect(r.value).toEqual([{ ...EX, confirmedBy: "2" }]);
   });
 
   it("records nothing the client did not type or confirm", () => {
-    expect(scope([c("I love Cartier")], EX).problems.join())
+    expect(scope([c("I love Cartier")], SENT).problems.join())
       .toContain("show");
-    expect(scope(SHOWN, { ...EX, named: "Bulgari" }).value).toEqual([]);
+    expect(scope(SHOWN, { ...SENT, named: "Bulgari" }).value).toEqual([]);
+  });
+
+  it.each([["no answer read", undefined],
+    ["a no", { confirmed: false, words: "yes" }],
+    ["words the client never wrote", { confirmed: true, words: "oui" }]])(
+    "opens nothing on %s", (_l, confirm) => {
+      expect(scope(SHOWN, { ...EX, confirm }).value).toEqual([]);
+    });
+
+  it("keeps the name alone while the page is not confirmed", () => {
+    const r = scope([c("I love Cartier")],
+      { named: "Cartier", like: "the calm" });
+    expect(r.problems).toEqual([]);
+    expect(r.value).toEqual([{ named: "Cartier", like: "the calm" }]);
   });
 
   it("caps neither how many nor the words", () => {
@@ -108,14 +124,17 @@ describe("each example is opened before it is recorded", () => {
       .not.toContain("not opened");
   });
 
-  it("opens a named business's account only once shown", async () => {
+  it("opens a named business's account only on a yes", async () => {
     const { browser } = await rig();
     const before = [c("follow Gold House")];
     await browser(before).search("Gold House Dubai");
-    expect((await browser(before).open(INSTA)).text)
+    const shown = [...before, a(`Is it ${INSTA} ?`), c("yes, that one")];
+    const open = async (yes?: typeof YES_) =>
+      (await browser(shown).open(INSTA, 1, yes)).text;
+    expect(await open()).toContain("not opened");
+    expect(await open({ confirmed: false, words: "that one" }))
       .toContain("not opened");
-    const after = [...before, a(`Is it ${INSTA} ?`), c("yes")];
-    expect((await browser(after).open(INSTA)).text)
+    expect(await open({ confirmed: true, words: "that one" }))
       .not.toContain("not opened");
   });
 });

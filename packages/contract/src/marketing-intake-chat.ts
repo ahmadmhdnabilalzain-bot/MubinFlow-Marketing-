@@ -54,7 +54,7 @@ export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
  * stands in, filed by code; an entry without it is not the client's. */
 const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   // bound: id: a turn index
-  said: z.string().max(8).optional() });
+  said: z.string().max(60).optional() });
 
 
 /** What the survey of the client's own site gave, kept short. */
@@ -133,8 +133,6 @@ export const MarketingIntakeChatState = z.strictObject({
   product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).default([]),
-  /** The style direction the client picked when it named no sites. */
-  directionPicked: marketingData(40).optional(),
   /** Which assets the client lacks; absent until recorded. */
   assetsMissing: MarketingAssetsMissing.optional(),
   /** The exact list of what will be delivered, and its confirmation. */
@@ -161,9 +159,6 @@ export const MarketingIntakeChatState = z.strictObject({
   /** Who buys and why the client is stronger, as it will be written
    * from; each line with its client answer or source. */
   positioning: MarketingPositioning.optional(),
-  /** Questions already followed up once after a vague answer. */
-  followedUp: z.array(marketingData(40)).max(MARKETING_RUNAWAY_ITEMS)
-    .optional(),
   /** The needs of the order as last worked out (LEDGER 5bw). */
   needs: z.array(MarketingNeed).max(MARKETING_RUNAWAY_ITEMS).optional(),
   /** The files that meet them, with source and permission. */
@@ -218,7 +213,6 @@ export const MarketingSignedIntake = z.strictObject({
   clientConfirmedAt: Timestamp,
   floor: z.record(marketingData(40), At),
   benchmarks: z.array(MarketingBenchmark),
-  directionPicked: marketingData(40).optional(),
   assetsMissing: MarketingAssetsMissing,
   deliverables: MarketingDeliverables.extend({
     confirmedSha256: MarketingDeliverables.shape.sha256,

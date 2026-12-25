@@ -36,10 +36,8 @@ MarketingIntakeFile {
           ar: one(`q.${q.id}.c${i}`) })) }) })) }));
   const g = raw["guardrails"] as Row | undefined;
   if (g === undefined) return { ...raw, stages };
-  const directions = (g["directions"] as Row[]).map((d) => ({ ...d,
-    ar: lines(`dir.${String(d["id"])}`, d["en"]) }));
   return { ...raw, name: { ...(raw["name"] as Row), ar: one("name") },
-    stages, guardrails: { ...g, directions } };
+    stages, guardrails: g };
 }
 
 /** The question set of a service; throws when its file is not a set. */

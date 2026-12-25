@@ -25,7 +25,7 @@ export const MARKETING_INTAKE_STAGES = ["business-goal",
 /** What every service's conversation also records, beside the fields:
  * the client's reference sites, which assets are missing, and the
  * deliverable list the client confirms. */
-export const MARKETING_INTAKE_RECORDS = ["benchmarks", "assets",
+export const MARKETING_INTAKE_RECORDS = ["assets",
   "deliverables"] as const;
 
 /** The kinds of asset a client may lack. */
@@ -98,9 +98,6 @@ export const MarketingIntakeSet = z.strictObject({
     // bound: rule 4pj: one entry for each of the five stages
     .length(MARKETING_INTAKE_STAGES.length),
   guardrails: z.strictObject({
-    /** Offered when the client names no reference sites. */
-    directions: z.array(z.strictObject({ id: boundedData(40, "id"),
-      en: Lines, ar: Lines })).min(1),
     assetKinds: z.array(z.enum(MARKETING_INTAKE_ASSET_KINDS)).min(1),
     /** What the client types to confirm the deliverable list. */
     confirmWords: z.array(marketingData(40)).min(1) }),
@@ -119,10 +116,10 @@ export const MARKETING_HANDLE_PLATFORMS = ["instagram", "tiktok",
  * it, what they like and do not want, what the agent saw and when. */
 const example = {
   named: marketingData(200).optional(),
-  like: marketingData(300),
-  dislikes: marketingData(300).optional(),
-  saw: marketingData(600).optional(),
-  /** The client turn that answered the address shown. */
+  like: marketingData(2000),
+  dislikes: marketingData(2000).optional(),
+  saw: marketingData(2000).optional(),
+  /** The client turn whose words said yes to the address shown. */
   // bound: id: a turn index
   confirmedBy: z.string().max(8).optional(),
   // bound: id: a date
@@ -135,6 +132,8 @@ export const MarketingBenchmark = z.union([
   z.strictObject({ url: boundedData(400, "url"), ...example }),
   z.strictObject({ handle: z.string().regex(/^@[\w.]{1,60}$/),
     platform: z.enum(MARKETING_HANDLE_PLATFORMS), ...example }),
+  /** A name is enough until its page is found and confirmed (5dv). */
+  z.strictObject({ ...example, named: marketingData(200) }),
 ]);
 export type MarketingBenchmark = z.infer<typeof MarketingBenchmark>;
 

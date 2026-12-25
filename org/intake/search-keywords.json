@@ -86,9 +86,9 @@
      "id": "references",
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
-      "Name two or three sites that show up well in search for",
-      "your field, or that you admire, and tell me what you",
-      "like about each.", "No sites in mind? Say: show me three directions."
+      "When you search for what you sell, which sites that come",
+      "up do you like? Say what you like in each, or say none.",
+      "Only if you like: it is never a must."
      ]
     },
     {
@@ -103,8 +103,8 @@
     {
      "id": "assets", "source": "seo-specialist/playbooks/content-gap-brief.md",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a keyword list, service pages, a logo? Name each."
+      "Which of these do you have, and which are missing: a",
+      "keyword list, service pages, a logo? Name each."
      ]
     }
    ]
@@ -172,20 +172,6 @@
   }
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "buyer-intent-first",
-    "en": ["Buyer-intent first: searches that end in a call or", "a sale."]
-   },
-   {
-    "id": "questions-and-topics",
-    "en": ["Questions and topics: what people ask before they", "choose."]
-   },
-   {
-    "id": "near-me-local",
-    "en": ["Near-me and local: area names, opening hours,", "maps."]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

@@ -59,11 +59,11 @@ export const marketingSamePage = (a: string, b: string): boolean =>
 /** Whether the model did not make this address up: it stands in the
  * client's words, a page read or a search result of this chat. A social
  * profile a search turned up is nobody's to open until the client was
- * shown it and answered; else only the client's own or one a page
+ * shown it and said yes; else only the client's own or one a page
  * links. */
 export async function marketingStanding(c: MarketingCalls,
   given: readonly string[], address: string,
-  shown: readonly string[] = []): Promise<boolean> {
+  yes = false): Promise<boolean> {
   const want = marketingAddressForm(address);
   if (want === null) return false;
   if (given.some((t) => marketingAddressesIn(t).includes(want))) {
@@ -77,8 +77,8 @@ export async function marketingStanding(c: MarketingCalls,
     return true;
   }
   for (const u of await marketingBrowseUses(c)) {
-    // unless it was shown to the client and they have answered (5dv)
-    if (social && u.tool === "search" && !shown.includes(want)) continue;
+    // unless it was shown to the client and they said yes (5dv)
+    if (social && u.tool === "search" && !yes) continue;
     if (u.seen?.some((a) => marketingAddressForm(a) === want)) return true;
     if (u.tool !== "web_read" || u.refused !== undefined) continue;
     const held = await c.ports.store.get(c.client, "site-reading",
