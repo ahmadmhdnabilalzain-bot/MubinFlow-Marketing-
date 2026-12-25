@@ -15257,11 +15257,9 @@
     "\"tick-at-least-one-platform\": \"Tick at least one ",
     "platform.\","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/package-sizes.test.mjs"
    ]
   },
   {
@@ -15740,34 +15738,6 @@
    "words": [
     "\"the rewrite changed a word that must not differ: A \", ⏎ ",
     "\"word that must not differ differs: ايام الايام.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_app-start-ads.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"We never take it.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_app-start-ads.tools.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"We never take it.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18414,9 +18384,11 @@
     "the whole set ⏎ // never dropped silently and never a dead ",
     "end."
    ],
-   "check": "code",
-   "evidence": [
-    "packages/brand-kit/tests/signage.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -18638,66 +18610,7 @@
    "check": "code",
    "evidence": [
     "packages/business-kit/tests/card-design.test.ts",
-    "packages/business-kit/tests/forms.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/flow.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// heading is never left alone at the foot of a page."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/forms-commercial.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// plain fields in fixed columns, so Arabic and Latin ",
-    "cells never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/forms-letter.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// shared header and footer or the same lockup, never a ",
-    "second mark."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/forms.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The finished form as PDF bytes; refuses with every ",
-    "reason. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+    "packages/business-kit/tests/kit.test.ts"
    ]
   },
   {
@@ -18710,7 +18623,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/audit-money.test.ts",
+    "packages/business-kit/tests/audit-vcard.test.ts",
     "packages/business-kit/tests/card-art.test.ts"
    ]
   },
@@ -18769,8 +18682,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/checks.test.ts",
-    "packages/business-kit/tests/idml.test.ts"
+    "packages/business-kit/tests/idml.test.ts",
+    "packages/business-kit/tests/look.test.ts"
    ]
   },
   {
@@ -18827,21 +18740,6 @@
    "evidence": [
     "packages/business-kit/tests/card-design.test.ts",
     "packages/business-kit/tests/outputs.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/takumi-profile.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// to the column stays ragged and is counted, never faked. ",
-    "⏎ /** English page then Arabic page, one PDF. Both views ",
-    "must be built"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/look.test.ts",
-    "packages/business-kit/tests/profile-layout.test.ts"
    ]
   },
   {
@@ -20419,21 +20317,6 @@
     "// (the pages show no header form); it is never logged, ",
     "stored in a ⏎ * extends it is read from Meta's answer, ",
     "never assumed. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/connect-pinterest/src/ads-write.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Lowers the budget or the total; never raises, never ",
-    "changes kind. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27698,10 +27581,11 @@
   },
   {
    "id": "packages/host-prod/src/ads-assets.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// media only: a licence scan or a document is never an ad"
+    "// media only: a licence scan or a document is never an ad ",
+    "⏎ // a Reddit film needs a thumbnail, which we do not hold"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27795,23 +27679,37 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-run-zernio.test.ts",
-    "packages/host-prod/tests/ads-stop.test.ts"
+    "packages/host-prod/tests/ads-platforms.test.ts",
+    "packages/host-prod/tests/ads-run-zernio.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-zernio-parts.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* film needs a thumbnail, which we do not hold: pictures ",
+    "only. */ ⏎ * is never turned into another. Leads need the ",
+    "client's instant form;"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
    "id": "packages/host-prod/src/ads-zernio-port.ts",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* sent again only well inside that, never after. ",
-    "[judgment] */ ⏎ /** Meta's button by goal, never \"Learn ",
-    "more\"; else \"Contact us\". */"
+    "[judgment] */ ⏎ * is searched first, and only when it ",
+    "holds no such campaign is it sent"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-zernio-port.test.ts",
-    "packages/host-prod/tests/ads-zernio-search.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/ads-new-writers.test.ts"
    ]
   },
   {
@@ -27822,11 +27720,9 @@
     "/** The words sent: every language the client chose, never ",
     "fewer (5bf);"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-platforms.test.ts"
    ]
   },
   {
@@ -28112,11 +28008,9 @@
     "each build ⏎ // never in another account than the one it ",
     "was built in"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
@@ -41120,7 +41014,7 @@
    "kinds": "all",
    "words": [
     "// reels, so the estimate follows the split, never a fixed ",
-    "24 or 30."
+    "count."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -46172,7 +46066,7 @@
    "rules": 32,
    "kinds": "all",
    "words": [
-    "The calendar was planned once, for the 30-piece month. You ",
+    "The calendar was planned once, for the 24-piece month. You ",
     "do not ⏎ 2. **Refuse a gap.** If `cost-model` is not ",
     "signed, wait: the"
    ],
@@ -51267,9 +51161,8 @@
    "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "presentation. Cut it from the same source as the profile, ",
-    "never rebuilt. ⏎ Type: projected to a room, body at least ",
-    "28 pt; read on screen or"
+    "## What the client must give ⏎ Type: projected to a room, ",
+    "body at least 28 pt; read on screen or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51311,12 +51204,11 @@
   },
   {
    "id": "skills/business-kit/playbooks/make-the-stationery.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
-    "footer, a smaller mark on page two. Leave at least 60 per ",
-    "cent of the ⏎ 2. Details line: licence number, TRN and ",
-    "registered address show only if"
+    "## What the client must give ⏎ the licence number or TRN ",
+    "only if they are to be shown;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79244,6 +79136,21 @@
    ]
   },
   {
+   "id": "skills/logo-designer/playbooks/write-the-usage-guide.md",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "3. Add the do and do not lines for the logo from the short ",
+    "guidelines."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/logo-designer/scripts/mark-checks.mjs",
    "rules": 2,
    "kinds": "logo-and-identity",
@@ -92026,22 +91933,6 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/library/l2/pinterest-x-reddit.md",
-   "rules": 3,
-   "kinds": "social-campaigns",
-   "words": [
-    "Decision rule: add one of these only when the audience is ",
-    "proven ⏎ collection, lead gen and dynamic product ads; at ",
-    "least two creatives per ad"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ppc-specialist/library/l2/rsa-assets-and-ad-strength.md",
    "rules": 7,
    "kinds": "social-campaigns",
@@ -92094,6 +91985,22 @@
    "words": [
     "times the daily minimum [S9136]. Campaign budget must not ",
     "be lower ⏎ at least 10 times [S9138]."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/ppc-specialist/library/l2/x-reddit.md",
+   "rules": 3,
+   "kinds": "social-campaigns",
+   "words": [
+    "Decision rule: add one of these only when the audience is ",
+    "proven ⏎ collection, lead gen and dynamic product ads; at ",
+    "least two creatives per ad"
    ],
    "check": "review",
    "reasonKey": "guidance",

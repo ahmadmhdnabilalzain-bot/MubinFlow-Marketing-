@@ -31,7 +31,7 @@ export const startSocialOrder: Hook = async () => ok("social-order");
 /** Logo and identity: the order machine is a unit of its own. */
 export const startLogoOrder: Hook = async () =>
   pending("logo-order", "unit U6");
-/** Scheduling and campaigns: a named hook for the unit that builds it. */
+/** Paid ads management: a named hook for the unit that builds it. */
 export const startCampaignsOrder: Hook = async () =>
   pending("campaigns-order", "unit W-J2");
 

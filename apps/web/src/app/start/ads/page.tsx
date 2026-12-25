@@ -45,7 +45,7 @@ const en = {
   save: "Save my ads form",
   platform: { meta: "Facebook and Instagram", tiktok: "TikTok",
     google: "Google and YouTube", snapchat: "Snapchat",
-    linkedin: "LinkedIn", x: "X", pinterest: "Pinterest" },
+    linkedin: "LinkedIn", x: "X", reddit: "Reddit" },
   goals: { enquiries: "Enquiries", sales: "Sales", visits: "Visits",
     followers: "Followers", bookings: "Bookings", installs: "App installs",
     awareness: "Awareness" },

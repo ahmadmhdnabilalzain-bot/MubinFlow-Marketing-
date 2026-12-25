@@ -44,6 +44,9 @@ Promise<Partial<Record<AdsPlatform, AdsCampaignPort>>> {
     today: () => new Date(h.time.ms() + 4 * HOUR).toISOString()
       .slice(0, 10),
     form: (order) => forms.read(order),
+    identity: async (client, order, x) => (await rec.get<
+      Partial<Record<AdsPlatform, string>>>("ads-identity",
+      `${client}/${order}`))?.[x],
     account: async (client, _x, ref) => {
       const profile = await rec.get<string>("ads-profile", client);
       return profile ? accountOf(key, http, profile, ref) : undefined;

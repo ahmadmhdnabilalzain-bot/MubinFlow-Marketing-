@@ -9,6 +9,9 @@
  ],
  "lines": {
   "service-chats": {
+   "name.social-campaigns": [
+    "Paid ads management"
+   ],
    "name.logo": [
     "Logo, cards, signatures, stamps, letterhead ",
     "and presentation"
@@ -33,6 +36,9 @@
    ]
   },
   "app-start-ads": {
+   "platform.reddit": [
+    "Reddit"
+   ],
    "lawNote": [
     "UAE consumer law (Federal Law 15 of 2020, article 26) asks for ",
     "Arabic in adverts to consumers, with other languages beside it. ",
@@ -1054,7 +1060,9 @@
    "step.website-film-script": [
     "read your film's script and approve it"
    ],
-   "step.hosting": ["get your finished files and hand-over guide ready"],
+   "step.hosting": [
+    "get your finished files and hand-over guide ready"
+   ],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
     "them once, so we can carry on."
@@ -2144,6 +2152,11 @@
    ],
    "slotMoved": [
     "The post \"{id}\" has a new time: {when} (Gulf time)."
+   ]
+  },
+  "platforms": {
+   "reddit": [
+    "Reddit"
    ]
   }
  }

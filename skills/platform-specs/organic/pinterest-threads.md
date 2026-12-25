@@ -24,16 +24,6 @@ Re-read 2026-12-14: image and video Pin figures match [S33][S14409].
 - Full-bleed 9:16 at 1080 x 1920; also 1:2, 2:3, 3:4, 4:5, 1:1.
 - Same safe zone and text limits as image Pins.
 
-## Pinterest ads in brief [S34]
-- Standard image: PNG or JPEG, 20 MB desktop, 32 MB in-app.
-- Video ads: up to 2 GB, 4 seconds to 15 minutes; 6 to 15 seconds
-  recommended; ratio between 1:2 and 1.91:1, square or vertical
-  advised.
-- Carousel: 2 to 5 images, 1:1 or 2:3, 20 MB each.
-- Collections: hero 1:1 or 2:3, images 10 MB; 3 or more secondary.
-- Idea ads: safe zone bottom 440 px, 5-minute video limit.
-- Showcase and Quiz ads: 1000 x 1500, 32 MB, 3 to 60 second video.
-
 ## Threads [S36]
 These are API limits from Meta's developer page; the app may differ.
 Re-read 2026-12-14: 500 characters, UTF-8 byte counting for emojis,

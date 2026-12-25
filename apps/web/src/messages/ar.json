@@ -478,7 +478,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       }
     },
     "figures": {
@@ -711,7 +711,7 @@
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       },
       "tooLong": "هذا طويل جدًا. اختصره من فضلك وأرسله مرة أخرى.",
       "failed": "تعذّر تسجيل ذلك. يُرجى المحاولة مرة أخرى.",

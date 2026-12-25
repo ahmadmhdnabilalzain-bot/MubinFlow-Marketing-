@@ -1686,7 +1686,7 @@
   {
    "id": "CAM-28",
    "journey": "social-campaigns",
-   "step": "campaign writer: X and Pinterest",
+   "step": "campaign writer: X",
    "code": "packages/connect-x/src/ads-write.ts:xAds",
    "test": "packages/connect-x/tests/ads-write.test.ts",
    "live": "docs/verification/gu-ads-x-pinterest.txt",

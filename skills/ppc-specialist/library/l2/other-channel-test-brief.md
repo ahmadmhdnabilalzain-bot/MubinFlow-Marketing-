@@ -1,12 +1,11 @@
 # Playbook: pick and brief a test on a second-wave channel
 
 Trigger: a client or the plan names TikTok, Snapchat, LinkedIn, DV360,
-Pinterest, X or Reddit, or Meta and Google have plateaued and a new
+X or Reddit, or Meta and Google have plateaued and a new
 channel is proposed. Output is a one-page test brief for the
 performance lead. Builds are in [TikTok](tiktok-ads-reference.md),
 [Snapchat](snapchat-ads-reference.md), [LinkedIn](linkedin-reference.md),
-[DV360](dv360-reference.md) and [Pinterest, X and
-Reddit](pinterest-x-reddit.md).
+[DV360](dv360-reference.md) and [X and Reddit](x-reddit.md).
 
 Map: steps from "Steps"; the gate from "Quality gate"; the hand-in
 from "Hand-in".
@@ -56,7 +55,6 @@ goal, format, tracking, stop rule, risk, the owner of each item.
 
 - Business buyers by job title, high lead value: LinkedIn.
 - Young, mobile, video, retail or food: TikTok first, then Snapchat.
-- Planned purchases with a catalogue: Pinterest.
 - Live moment or launch buzz: X, with exclusions.
 - English-speaking hobby or tech niche: Reddit.
 - Premium publisher placements at scale: DV360 deals.

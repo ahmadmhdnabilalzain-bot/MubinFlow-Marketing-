@@ -100,7 +100,7 @@ skills/ppc-specialist/library/l2/meta-capi-quality.md
 skills/ppc-specialist/library/l2/microsoft-ads-import.md
 skills/ppc-specialist/library/l2/offline-conversion-import.md
 skills/ppc-specialist/library/l2/other-channel-test-brief.md
-skills/ppc-specialist/library/l2/pinterest-x-reddit.md
+skills/ppc-specialist/library/l2/x-reddit.md
 skills/ppc-specialist/library/l2/rsa-assets-and-ad-strength.md
 skills/ppc-specialist/library/l2/signal-quality-sprint.md
 skills/ppc-specialist/library/l2/snapchat-ads-reference.md

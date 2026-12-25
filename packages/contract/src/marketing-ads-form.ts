@@ -6,10 +6,11 @@
 import { z } from "zod";
 import { MARKETING_RUNAWAY_CHARS } from "./primitives";
 import { MARKETING_URL_CHARS } from "./marketing-bounds";
+import { adsGoalRefusal } from "./marketing-ads-goals";
 
 /** The platforms a client may tick (Google includes YouTube). */
 export const ADS_PLATFORMS = ["meta", "tiktok", "google", "snapchat",
-  "linkedin", "x", "pinterest"] as const;
+  "linkedin", "x", "reddit"] as const;
 export const ADS_GOALS = ["enquiries", "sales", "visits", "followers",
   "bookings", "installs", "awareness"] as const;
 /** The seven emirates of the UAE, and nothing outside them. */
@@ -78,9 +79,13 @@ export const MarketingAdsFormInput = z.strictObject({
    * is enquiries, bookings, sales or installs; else left out. */
   destination: MarketingAdsDestination.nullable().optional(),
 }).superRefine((v, ctx) => {
+  const refused = adsGoalRefusal(v.goal,
+    v.platforms.map((p) => p.platform));
+  if (refused) ctx.addIssue({ code: "custom", path: ["goal"],
+    message: refused });
   const need = ADS_GOAL_DESTINATION[v.goal as keyof
     typeof ADS_GOAL_DESTINATION];
-  if (need && v.platforms.some((p) => p.platform === "meta")
+  if (!refused && need && v.platforms.some((p) => p.platform === "meta")
     && v.destination?.kind !== need) ctx.addIssue({ code: "custom",
     path: ["destination"], message: `Meta needs ${need === "pixel"
       ? "your pixel and the event to count" : need === "app"

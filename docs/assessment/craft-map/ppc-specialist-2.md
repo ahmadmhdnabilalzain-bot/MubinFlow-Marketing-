@@ -153,13 +153,13 @@ Unit P2, other-channel references (10 topics): TikTok settings,
    Snapchat
 settings, LinkedIn formats and bidding, DV360 line items,
    floodlight, PMP
-deals, Pinterest, X and Reddit ads, Meta Conversions
+deals, X and Reddit ads, Meta Conversions
    API quality. Adds
 `playbooks/tiktok-ads-reference.md`,
    `playbooks/snapchat-ads-reference.md`,
 `playbooks/linkedin-reference.md`,
    `playbooks/dv360-reference.md`,
-`playbooks/pinterest-x-reddit.md`.
+`playbooks/x-reddit.md`.
 3. Unit P3, account rescue and agency
 practice (3 topics): inherited
    failing account triage, agency scorecard,

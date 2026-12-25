@@ -700,23 +700,23 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884559
+   "bytes": 12884575
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846430
+   "bytes": 13843611
   },
   "website/craft": {
    "files": 1722,
    "bytes": 11248557
   },
   "logo-and-identity/craft": {
-   "files": 900,
-   "bytes": 6129832
+   "files": 901,
+   "bytes": 6131750
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523076
+   "bytes": 10522598
   },
   "seo-geo/craft": {
    "files": 945,
@@ -724,11 +724,11 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11166922
+   "bytes": 11166101
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173386
+   "bytes": 10172908
   },
   "website/order-steps": {
    "files": 61,
@@ -736,7 +736,7 @@
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233861
+   "bytes": 234122
   },
   "social-content/order-steps": {
    "files": 50,
@@ -760,11 +760,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432644
+   "bytes": 5432660
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491045
+   "bytes": 4488210
   },
   "social-content/rules": {
    "files": 34,
@@ -11964,9 +11964,9 @@
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "78852c90fe8b6135",
+     "18325d7f8ac771a4",
      "craft",
-     20856
+     20845
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
@@ -15311,9 +15311,9 @@
      "make-the-deck.md": [
       "Playbook: make the presentation and pitch deck",
       "Verified: 2026-12-14 (Microsoft PowerPoint help...",
-      "b9900ae16b98a2b6",
+      "5bc08d960c6010b6",
       "craft",
-      4213
+      4453
      ],
      "make-the-email-signature.md": [
       "Playbook: make the email signature",
@@ -15332,9 +15332,9 @@
      "make-the-stationery.md": [
       "Playbook: make the stationery",
       "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "d0e1237a18d57dff",
+      "29651680322f9080",
       "craft",
-      5244
+      5587
      ],
      "make-the-vcard-and-qr.md": [
       "Playbook: make the vCard and the QR code",
@@ -28859,9 +28859,9 @@
     "SKILL.md": [
      "Brand Identity Designer",
      "You are the Brand Identity Designer. You report...",
-     "78af284bdff4a729",
+     "d1e64b1504b73c86",
      "order-steps",
-     13669
+     13722
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -29406,9 +29406,9 @@
      "hand-over.md": [
       "Playbook: hand over",
       "The file tree, the manifest, the short guidelin...",
-      "06aee2c3311045a7",
+      "fc9ca427442081a1",
       "order-steps",
-      5207
+      5415
      ],
      "logo-method.md": [
       "Playbook: the logo method",
@@ -29486,6 +29486,13 @@
       "031bad4353a674f7",
       "order-steps",
       5869
+     ],
+     "write-the-usage-guide.md": [
+      "Playbook: write the usage guide",
+      "The confirmed logo package is being built: the...",
+      "d23ccf42cce98ce2",
+      "craft",
+      1335
      ]
     },
     "sources.md": [
@@ -35218,9 +35225,9 @@
      "ceilings-ads.md": [
       "Paid delivery ceilings",
       "Verified: 2026-12-14",
-      "aaf59c66f06dae15",
+      "07140961155ba801",
       "craft",
-      5608
+      5276
      ],
      "display-banners.md": [
       "Display banners and HTML5",
@@ -35416,9 +35423,9 @@
      "pinterest-threads.md": [
       "Pinterest and Threads",
       "Verified: 2026-12-14",
-      "08496ff0e26aaf4b",
+      "619d3e0c4ad8f844",
       "craft",
-      3985
+      3507
      ],
      "snapchat.md": [
       "Snapchat: Snaps, Spotlight, public profile",
@@ -35487,9 +35494,9 @@
     "sources.md": [
      "Sources",
      "Service (SMS)",
-     "2bcb783e6f321ebd",
+     "5b676290a715507e",
      "studies",
-     98322
+     98338
     ]
    },
    "ppc-specialist": {
@@ -36108,9 +36115,9 @@
       "index.md": [
        "Google settings and other-channel references: i...",
        "Read this file to find the right reference. Old...",
-       "df13485f6fa5b33d",
+       "fe4493327106069c",
        "studies",
-       2317
+       2292
       ],
       "linkedin-reference.md": [
        "LinkedIn Campaign Manager: formats, forms, bidd...",
@@ -36157,16 +36164,9 @@
       "other-channel-test-brief.md": [
        "Playbook: pick and brief a test on a second-wav...",
        "Trigger: a client or the plan names TikTok, Sna...",
-       "c43154bf6a05b37c",
+       "7e0fbd8540640376",
        "studies",
-       2824
-      ],
-      "pinterest-x-reddit.md": [
-       "Pinterest, X and Reddit ads: what each is for a...",
-       "Use when a brief names Pinterest, X (formerly T...",
-       "e76e5130388acb16",
-       "studies",
-       5127
+       2743
       ],
       "rsa-assets-and-ad-strength.md": [
        "Responsive search ads: assets, pinning and ad s...",
@@ -36195,6 +36195,13 @@
        "6e3eb0a054b85fae",
        "studies",
        4182
+      ],
+      "x-reddit.md": [
+       "X and Reddit ads: what each is for and how to s...",
+       "Use when a brief names X (formerly Twitter) or...",
+       "b2551c7a67b4840a",
+       "studies",
+       3433
       ]
      },
      "m17": {
@@ -36534,9 +36541,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "527a80b83d1860f2",
+     "c63e2a2738e6f198",
      "studies",
-     120692
+     119657
     ],
     "templates": {
      "assessment-paid.md": [
