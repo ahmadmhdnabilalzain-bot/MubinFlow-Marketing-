@@ -70,6 +70,13 @@ const ASKS: Record<string, RegExp[]> = {
   P9: [/keywords?|words to (buy|block)|negative/],
   P10: [/catalogue|product feed/],
   P11: [/landing|site|page/, /who can (edit|change)/],
+  P12: [/pause|stop the ads/],
+  A15: [/new name|old name|rebrand/, /date|when|switch/],
+  A16: [/closed|closure|holiday|off.season/],
+  K7: [/(old|former) (name|address)|used to be/],
+  S9: [/giveaway|competition|influencer|paid partnership/],
+  S10: [/complaint|bad (comment|review)|escalat/],
+  W10: [/(how many|number of) (pages|products)/],
 };
 
 /** A line that a new client may skip does not answer these. */
@@ -88,15 +95,22 @@ function held(id: string, set: string) {
   });
 }
 
-const answered = (id: string, sets: readonly string[]) => sets
-  .filter((s) => ONLY[id]?.includes(s) ?? true).every((s) => held(id, s));
+/** A question of another service (a client buying two) is looked for
+ * in that service's sets. */
+const OF: Record<string, keyof typeof SETS> = { W: "website", L: "logo",
+  S: "social", K: "search", P: "ads" };
+
+const answered = (id: string, service: keyof typeof SETS) =>
+  SETS[OF[id[0]!] ?? service]
+    .filter((s) => ONLY[id]?.includes(s) ?? true).every((s) => held(id, s));
 
 describe("the played clients", () => {
   it.each(Object.keys(SETS) as (keyof typeof SETS)[])(
     "%s: no question is left for after payment", (service) => {
       const rows = PLAYED[service]!;
+      expect(rows.length).toBe(100);
       const open = rows.map(([, ids]) => ids.split(" ")
-        .filter((id) => !answered(id, SETS[service])));
+        .filter((id) => !answered(id, service)));
       const left = open.filter((o) => o.length > 0).length;
       console.log(`${service}: ${left} of ${rows.length} clients still `
         + `asked; open: ${[...new Set(open.flat())].sort().join(" ")}`);
