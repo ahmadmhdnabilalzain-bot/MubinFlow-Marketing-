@@ -446,7 +446,7 @@ with `ref` to the document.
   your manager with reason `conflict` before you decide.
 - **Four short rules.** Only the reviewers the catalogue names review,
   and you record a review only for a task the host gives you. After
-  two returns the signer decides alone (below). A consult carries no
+  two returns the signer decides (below). A consult carries no
   sign-off and may `escalate` only for `instruction-in-data` or
   `stop-rule` (section 9b). A need met by a draft is met: check the
   need list of your role section before you wait on a signed version.
@@ -459,13 +459,14 @@ with `ref` to the document.
   owner, saying what must change: the host keeps each as a blocking
   point of your own, the maker answers it, and your pass in the next
   round closes it.
-- **After two returns** the next step is the signer's alone: the
+- **After two returns** the next step is the signer's: the
   reviewers are not asked again (the Arabic editor only where a rule
   of the host needs its review). Read the open points and the maker's
   answers. On the third version the signer either signs with each open
   point recorded as an open item, the one exception to the rule above,
   or `escalate`s `conflict` to its manager (the managing director has
-  none: it decides and records the reason). A rule the host itself
+  none: it decides and records the reason). A reviewer passed over
+  confirms having the decision and its reason. A rule the host itself
   refuses is never waived by a pass: fix it or return it.
 - The approver is never also a reviewer of the same artifact. The
   managing director approves a major strategy with `signoff_decide`,
@@ -804,7 +805,9 @@ on what you now do, or false with what is still open, which asks again
 in the same talk. Until then you cannot submit, sign or finish. After
 three answers you do not take, a manager above you both rules; both of
 you confirm it with `talk_close`. An `escalate` to an agent is a talk
-too: the one asked answers with `consult_answer`, you confirm.
+too: the one asked answers with `consult_answer`, you confirm. So is
+each hand-over: when your task names what you were handed, confirm it
+received and usable, or ask your question, before your own step.
 
 Ask when one fact or one judgement from a colleague's own field would
 change what you write next, and no document holds it: a platform's
@@ -871,7 +874,9 @@ calls a meeting of that kind.
   `meeting_close` once: `decisions` (up to ten), `actions` (up to ten,
   each `{ owner, what, due, ref? }`, the owner an agent, the date not
   past) and `dissent` naming each attendee who disagreed and why.
-  Dissent is kept, not argued away.
+  Each attendee then confirms the decisions or records dissent; only
+  then does the record close. Each action stays open until you, the
+  chair, confirm the owner's report. Dissent is kept, not argued away.
 - **What the host makes.** Each action becomes a queued task for its
   owner, with the meeting as its source. The record becomes a
   `meeting-notes` document, kept by the project manager, with no

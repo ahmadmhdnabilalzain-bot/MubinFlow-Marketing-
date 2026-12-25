@@ -267,7 +267,8 @@ the revision brought in. The host keeps every point on the document
 (`ledger`, with who closed it and how), the maker's `answers` to each
 open blocking point, the count of `returns` and the sections the
 version `changed`. After two returns the next step is the signer's;
-a third return goes to the signer's own lead. A signer who passes
+a third return goes to the signer's own lead. A reviewer passed over
+confirms having the decision and its reason. A signer who passes
 records each open point as an open item with its `point`, an owner and
 a date.
 
