@@ -25,6 +25,8 @@ export const RULES = [
   G('apps/web/src/messages/', 'the app messages and their records'),
   M('tools/lib/five-services-allowed.json',
     'lines the five-services scan lets stand; never shown'),
+  M(['tools/lib/five-services.mjs', 'tools/lib/enquiry-ways.mjs'],
+    'words a scan looks for in the tree; never shown'),
   G('packages/domain-connect/guides/', 'the guide records'),
   G(/^packages\/domain-connect\/src\/(guide-|plain)/,
     'the domain guides, gated by their own records'),

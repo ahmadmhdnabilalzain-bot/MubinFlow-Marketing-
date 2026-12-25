@@ -1,6 +1,6 @@
 # Pages gone, with why, part 8
 
-## sound-designer: 90
+## removed-seat-64b2ca: 90
 
 - moved or renamed: sound-design/SKILL (78% alike): SKILL
 - moved or renamed: sound-design/checklists/pre-handoff (88% alike):
@@ -9,12 +9,12 @@
   checklists/review-check
 - moved or renamed: sound-design/checklists/sound-craft-review-bar (91%
   alike): checklists/sound-craft-review-bar
-- agent gone (sound-designer); not one of the five services: re-recording and
-  broadcast sound (47375e1cda): checklists/voice-session-brief,
+- agent gone (removed-seat-64b2ca); not one of the five services: re-recording
+  and broadcast sound (47375e1cda): checklists/voice-session-brief,
   frameworks/broadcast-loudness-documents, frameworks/immersive-iamf-and-adm,
   library/sound-craft/adr-session
-- agent gone (sound-designer); not one of the five services: cinema, podcast
-  and brand sound (498cc3a8f8): examples/cinema-trailer-sound-example,
+- agent gone (removed-seat-64b2ca); not one of the five services: cinema,
+  podcast and brand sound (498cc3a8f8): examples/cinema-trailer-sound-example,
   frameworks/trailer-and-theatrical-sound,
   library/sound-craft/cinema-calibration, library/sound-craft/field-recording,
   library/sound-craft/podcast-and-audiobook-chain,
@@ -123,8 +123,8 @@
 - moved or renamed: sound-design/library/sound-craft/uae-rights-tariffs (94%
   alike): library/sound-craft/uae-rights-tariffs
 - moved or renamed: sound-design/owner-terms (61% alike): owner-terms
-- agent gone (sound-designer); not one of the five services: no service of the
-  five uses it (a0fad463c7): playbooks/broadcaster-spec-intake,
+- agent gone (removed-seat-64b2ca); not one of the five services: no service
+  of the five uses it (a0fad463c7): playbooks/broadcaster-spec-intake,
   playbooks/radio-and-audio-spot
 - moved or renamed: sound-design/playbooks/cast-a-brand-voice (89% alike):
   playbooks/cast-a-brand-voice

@@ -1,34 +1,34 @@
 # Exam floors: questions gone, part 3
 
-## crm-email-specialist/e3-questions: 35 to 0
+## removed-seat-2a2162/e3-questions: 35 to 0
 
-- the crm-email-specialist agent left: E3-Q1, E3-Q2, E3-Q3, E3-Q4, E3-Q5,
+- the removed-seat-2a2162 agent left: E3-Q1, E3-Q2, E3-Q3, E3-Q4, E3-Q5,
   E3-Q6, E3-Q7, E3-Q8, E3-Q9, E3-Q10, E3-Q11, E3-Q12, E3-Q13, E3-Q14, E3-Q15,
   E3-Q16, E3-Q17, E3-Q18, E3-Q19, E3-Q20, E3-Q21, E3-Q22, E3-Q23, E3-Q24,
   E3-Q25, E3-Q26, E3-Q27, E3-Q28, E3-Q29, E3-Q30, E3-Q31, E3-Q32, E3-Q33,
   E3-Q34, E3-Q35
 
-## crm-email-specialist/f7-questions: 12 to 0
+## removed-seat-2a2162/f7-questions: 12 to 0
 
-- the crm-email-specialist agent left: F7-Q1, F7-Q2, F7-Q3, F7-Q4, F7-Q5,
+- the removed-seat-2a2162 agent left: F7-Q1, F7-Q2, F7-Q3, F7-Q4, F7-Q5,
   F7-Q6, F7-Q7, F7-Q8, F7-Q9, F7-Q10, F7-Q11, F7-Q12
 
-## crm-email-specialist/g6-questions-2: 20 to 0
+## removed-seat-2a2162/g6-questions-2: 20 to 0
 
-- the crm-email-specialist agent left: G6-Q19, G6-Q20, G6-Q21, G6-Q22, G6-Q23,
+- the removed-seat-2a2162 agent left: G6-Q19, G6-Q20, G6-Q21, G6-Q22, G6-Q23,
   G6-Q24, G6-Q25, G6-Q26, G6-Q27, G6-Q28, G6-Q29, G6-Q30, G6-Q31, G6-Q32,
   G6-Q33, G6-Q34, G6-Q35, G6-Q36, G6-Q37, G6-Q38
 
-## crm-email-specialist/g6-questions: 18 to 0
+## removed-seat-2a2162/g6-questions: 18 to 0
 
-- the crm-email-specialist agent left: G6-Q1, G6-Q2, G6-Q3, G6-Q4, G6-Q5,
+- the removed-seat-2a2162 agent left: G6-Q1, G6-Q2, G6-Q3, G6-Q4, G6-Q5,
   G6-Q6, G6-Q7, G6-Q8, G6-Q9, G6-Q10, G6-Q11, G6-Q12, G6-Q13, G6-Q14, G6-Q15,
   G6-Q16, G6-Q17, G6-Q18
 
-## crm-email-specialist/questions-bar: 19 to 0
+## removed-seat-2a2162/questions-bar: 19 to 0
 
-- the crm-email-specialist agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9,
-  Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19
+- the removed-seat-2a2162 agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
+  Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19
 
 ## cro-specialist/d16-questions: 16 to 6
 

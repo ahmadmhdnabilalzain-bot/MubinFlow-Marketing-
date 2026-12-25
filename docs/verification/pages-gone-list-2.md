@@ -1,6 +1,6 @@
 # Pages gone, with why, part 2
 
-## colourist: 81
+## removed-seat-50e5e6: 81
 
 - moved or renamed: colour-grading/SKILL (90% alike): SKILL
 - moved or renamed: colour-grading/checklists/pre-handoff (100% alike):
@@ -15,8 +15,9 @@
   alike): frameworks/arabic-and-bilingual
 - moved or renamed: colour-grading/frameworks/cdl-and-lut-discipline (98%
   alike): frameworks/cdl-and-lut-discipline
-- agent gone (colourist); not one of the five services: cinema, phone agent,
-  campaign, shoot (e48c30c5ea): frameworks/cinema-and-hdr-finishing
+- agent gone (removed-seat-50e5e6); not one of the five services: cinema,
+  phone agent, campaign, shoot (e48c30c5ea):
+  frameworks/cinema-and-hdr-finishing
 - moved or renamed: colour-grading/frameworks/colour-pipeline (100% alike):
   frameworks/colour-pipeline
 - moved or renamed: colour-grading/frameworks/generated-footage-faults (98%
@@ -117,8 +118,8 @@
   alike): library/m8/resolve-studio-colour-tools
 - moved or renamed: colour-grading/playbooks/brand-across-media (100% alike):
   playbooks/brand-across-media
-- agent gone (colourist); not one of the five services: shoot, creator, print
-  and email craft (5159e0215e): playbooks/brief-the-shooter
+- agent gone (removed-seat-50e5e6); not one of the five services: shoot,
+  creator, print and email craft (5159e0215e): playbooks/brief-the-shooter
 - moved or renamed: colour-grading/playbooks/build-a-look (100% alike):
   playbooks/build-a-look
 - moved or renamed: colour-grading/playbooks/calibration-and-viewing (98%

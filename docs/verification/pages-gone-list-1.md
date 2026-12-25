@@ -34,27 +34,27 @@
 - agent gone (app-marketing); not one of the five services: app marketing,
   creator and film costings (221abffe0b): sources
 
-## business-kit-designer: 120
+## removed-seat-89ddd9: 120
 
 - moved or renamed: business-kit/SKILL (62% alike): SKILL
 - moved or renamed: business-kit/checklists/pre-handoff (81% alike):
   checklists/pre-handoff
 - moved or renamed: business-kit/checklists/review-check (93% alike):
   checklists/review-check
-- agent gone (business-kit-designer); not one of the five services:
-  catalogues, reports, sector kits, books (49413742a2):
-  examples/hadaf-book-plan, library/f2/najma-print-spec,
-  library/j3/annual-report-structure, library/j3/catalogue-structure,
-  library/j3/make-the-document, library/j3/make-the-sector-kit,
-  library/j3/sector-government, library/j3/sector-real-estate,
-  library/j3/sector-retail, playbooks/plan-the-book-print
+- agent gone (removed-seat-89ddd9); not one of the five services: catalogues,
+  reports, sector kits, books (49413742a2): examples/hadaf-book-plan,
+  library/f2/najma-print-spec, library/j3/annual-report-structure,
+  library/j3/catalogue-structure, library/j3/make-the-document,
+  library/j3/make-the-sector-kit, library/j3/sector-government,
+  library/j3/sector-real-estate, library/j3/sector-retail,
+  playbooks/plan-the-book-print
 - moved or renamed: business-kit/examples/instruction-in-a-brief (100% alike):
   examples/instruction-in-a-brief
 - moved or renamed: business-kit/examples/lamsa-printed-error (98% alike):
   examples/lamsa-printed-error
 - moved or renamed: business-kit/examples/request-recorded-in-task (51%
   alike): examples/request-recorded-in-task
-- agent gone (business-kit-designer); not one of the five services: company
+- agent gone (removed-seat-89ddd9); not one of the five services: company
   profile, signage, fleet, brochures (65c8e16517):
   examples/sahaab-profile-and-sheet,
   frameworks/brochure-library-built-environment,
@@ -67,7 +67,7 @@
   examples/tharwa-business-kit
 - moved or renamed: business-kit/examples/tharwa-card-and-letterhead (80%
   alike): examples/tharwa-card-and-letterhead
-- agent gone (business-kit-designer); not one of the five services: stands,
+- agent gone (removed-seat-89ddd9); not one of the five services: stands,
   fleet signs, merchandise (c8bb95da7e):
   examples/wahat-fleet-and-facade-sizing, frameworks/sign-arithmetic,
   library/f2/make-certificates-and-vouchers, library/f2/make-diaries,
@@ -112,7 +112,7 @@
   frameworks/sector-trade
 - moved or renamed: business-kit/frameworks/studied-cards (91% alike):
   frameworks/studied-cards
-- agent gone (business-kit-designer); not one of the five services: company
+- agent gone (removed-seat-89ddd9); not one of the five services: company
   profiles (13d2214020): frameworks/studied-profiles
 - moved or renamed: business-kit/frameworks/what-we-never-state (88% alike):
   frameworks/what-we-never-state
@@ -144,19 +144,20 @@
   library/j3/index
 - moved or renamed: business-kit/library/j3/office-templates (89% alike):
   library/j3/office-templates
-- agent gone (business-kit-designer); not one of the five services:
-  advice-only guides about work we do not sell (3d69fc6b12):
-  library/j3/sector-events, library/j3/tender-pack
+- agent gone (removed-seat-89ddd9); not one of the five services: advice-only
+  guides about work we do not sell (3d69fc6b12): library/j3/sector-events,
+  library/j3/tender-pack
 - moved or renamed: business-kit/library/m7/arabic-in-office-tools (100%
   alike): library/m7/arabic-in-office-tools
 - moved or renamed:
   business-kit/library/m7/choosing-process-and-finish-by-item (64% alike):
   library/m7/choosing-process-and-finish-by-item
-- agent gone (business-kit-designer); the digital business card left the logo
-  order (4wy) (0f153f0b4d): library/m7/digital-business-card
+- agent gone (removed-seat-89ddd9); not one of the five services: the digital
+  business card page left the logo order (4wy) (0f153f0b4d):
+  library/m7/digital-business-card
 - moved or renamed: business-kit/library/m7/dtp-tools-and-dielines (98%
   alike): library/m7/dtp-tools-and-dielines
-- agent gone (business-kit-designer); not one of the five services: shoot,
+- agent gone (removed-seat-89ddd9); not one of the five services: shoot,
   creator, print and email craft (5159e0215e): library/m7/einvoice-layout,
   playbooks/make-invoice-and-quotation
 - moved or renamed: business-kit/library/m7/email-client-feature-data-css
@@ -182,9 +183,9 @@
   library/m7/office-cloud-fonts
 - moved or renamed: business-kit/library/m7/preflight-profiles (100% alike):
   library/m7/preflight-profiles
-- agent gone (business-kit-designer); the vCard teaching went with the digital
-  card (4wy) (840408a952): library/m7/vcard-property-registry,
-  playbooks/make-the-vcard-and-qr
+- agent gone (removed-seat-89ddd9); not one of the five services: the digital
+  card teaching went with the card (4wy) (840408a952):
+  library/m7/vcard-property-registry, playbooks/make-the-vcard-and-qr
 - moved or renamed: business-kit/library/m7/word-direction-elements (94%
   alike): library/m7/word-direction-elements
 - moved or renamed: business-kit/owner-terms (54% alike): owner-terms
@@ -198,7 +199,7 @@
   playbooks/hand-off-to-print
 - moved or renamed: business-kit/playbooks/handle-a-printed-error (97% alike):
   playbooks/handle-a-printed-error
-- agent gone (business-kit-designer); not one of the five services: stickers,
+- agent gone (removed-seat-89ddd9); not one of the five services: stickers,
   film, long form, agency set-up (3342949980):
   playbooks/make-social-and-whatsapp-kit
 - moved or renamed: business-kit/playbooks/make-the-business-card (86% alike):

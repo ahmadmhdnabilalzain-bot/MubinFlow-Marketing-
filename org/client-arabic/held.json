@@ -1838,14 +1838,6 @@
    "fix.store-price-mismatch": [
     "Make the markup read the same price the shopper ",
     "sees."
-   ],
-   "report.gsc.none": [
-    "Google Search Console is not connected, so there are no ",
-    "clicks, impressions or positions to show."
-   ],
-   "report.gsc.failed": [
-    "Google Search Console is connected but could not be read this ",
-    "month, so no figures are shown."
    ]
   },
   "site-frame": {

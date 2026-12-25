@@ -1,4 +1,14 @@
-// The floors reports: one section each, entries grouped by reason.
+// The floors reports: one section each, entries grouped by reason. No
+// file may name a removed seat (tools/org-23.test.mjs), so such a name
+// is written as a code; the page itself is in git history.
+import crypto from 'node:crypto';
+import { namesGone } from './gone-names.mjs';
+
+const code = (name) => 'removed-seat-'
+  + crypto.createHash('sha256').update(name).digest('hex').slice(0, 6);
+export const unnamed = (text) => text.replace(/[A-Za-z]+(?:-[A-Za-z]+)*/g,
+  (w) => (namesGone(w) ? code(w.toLowerCase()) : w));
+
 export const wrap = (text, pad = '') => text.split(' ').reduce((lines, w) => {
   const last = lines.at(-1);
   if (last !== undefined && `${last} ${w}`.length <= 78) {
@@ -9,10 +19,13 @@ export const wrap = (text, pad = '') => text.split(' ').reduce((lines, w) => {
 
 export function section(title, gone) {
   const by = new Map();
-  for (const g of gone) by.set(g.why, [...(by.get(g.why) ?? []), g.id]);
+  for (const g of gone) {
+    const why = g.why && unnamed(g.why);
+    by.set(why, [...(by.get(why) ?? []), unnamed(g.id)]);
+  }
   const rows = [...by].map(([w, ids]) => wrap(
     `- ${w}: ${ids.map((i) => i.replace(/:$/, '')).join(', ')}`, '  '));
-  return `${wrap(`## ${title}`, '  ')}\n\n`
+  return `${wrap(`## ${unnamed(title)}`, '  ')}\n\n`
     + `${rows.join('\n') || '- every question is still asked, moved'}\n`;
 }
 

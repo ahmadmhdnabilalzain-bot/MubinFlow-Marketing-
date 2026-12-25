@@ -1,6 +1,6 @@
 # Pages gone, with why, part 4
 
-## compositor: 89
+## removed-seat-fb12c4: 89
 
 - moved or renamed: compositing/SKILL (82% alike): SKILL
 - moved or renamed: compositing/checklists/pre-handoff (96% alike):
@@ -9,8 +9,8 @@
   checklists/review-check
 - moved or renamed: compositing/examples/daleel-composite-pass (64% alike):
   examples/daleel-composite-pass
-- agent gone (compositor); not one of the five services: desk, vendor and
-  cinema craft (e0f5d79849): examples/mawj-vendor-package,
+- agent gone (removed-seat-fb12c4); not one of the five services: desk, vendor
+  and cinema craft (e0f5d79849): examples/mawj-vendor-package,
   frameworks/cinema-delivery-exr-acescg, frameworks/vendor-package-form,
   library/h5/tools-nuke, library/m9/comfyui-repair,
   library/m9/tools-scripts-and-expressions, playbooks/brief-the-desk,
