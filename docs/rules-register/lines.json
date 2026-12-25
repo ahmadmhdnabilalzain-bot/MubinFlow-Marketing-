@@ -23526,9 +23526,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1339",
+   "id": "docs/standards/judge-standards.md:1338",
    "file": "docs/standards/judge-standards.md",
-   "line": 1339,
+   "line": 1338,
    "words": [
     "- type-body-size: Body text is at least 14 px on desktop ",
     "and 16 px on the"
@@ -23541,9 +23541,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1343",
+   "id": "docs/standards/judge-standards.md:1342",
    "file": "docs/standards/judge-standards.md",
-   "line": 1343,
+   "line": 1342,
    "words": [
     "- type-size-jump: The main headline is at least four times ",
     "the body text size,"
@@ -23556,9 +23556,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1354",
+   "id": "docs/standards/judge-standards.md:1353",
    "file": "docs/standards/judge-standards.md",
-   "line": 1354,
+   "line": 1353,
    "words": [
     "- layout-container-width: Page content sits in a container ",
     "of 1200 px at most"
@@ -23571,9 +23571,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1358",
+   "id": "docs/standards/judge-standards.md:1357",
    "file": "docs/standards/judge-standards.md",
-   "line": 1358,
+   "line": 1357,
    "words": [
     "picture and no more than two sentences, so the page reads ",
     "as a clear"
@@ -23586,9 +23586,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1373",
+   "id": "docs/standards/judge-standards.md:1372",
    "file": "docs/standards/judge-standards.md",
-   "line": 1373,
+   "line": 1372,
    "words": [
     "checked, never stock."
    ],
@@ -23600,11 +23600,26 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1385",
+   "id": "docs/standards/judge-standards.md:1384",
    "file": "docs/standards/judge-standards.md",
-   "line": 1385,
+   "line": 1384,
    "words": [
     "at least 2 px wide when reached by keyboard."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1388",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1388,
+   "words": [
+    "of at least 2 px, so every control looks alive and can be ",
+    "found by keyboard."
    ],
    "kinds": "all",
    "check": "code",
@@ -23618,8 +23633,8 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1389,
    "words": [
-    "of at least 2 px, so every control looks alive and can be ",
-    "found by keyboard."
+    "- interact-consent-panel: A consent panel offers accept ",
+    "and refuse as equal"
    ],
    "kinds": "all",
    "check": "code",
@@ -23633,21 +23648,6 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1390,
    "words": [
-    "- interact-consent-panel: A consent panel offers accept ",
-    "and refuse as equal"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1391",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1391,
-   "words": [
     "buttons and sits low and small, so it never covers the ",
     "headline or the first"
    ],
@@ -23659,9 +23659,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1404",
+   "id": "docs/standards/judge-standards.md:1403",
    "file": "docs/standards/judge-standards.md",
-   "line": 1404,
+   "line": 1403,
    "words": [
     "scroll of the whole page, and scripts block for 200 ms at ",
     "most."
@@ -23674,9 +23674,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1408",
+   "id": "docs/standards/judge-standards.md:1407",
    "file": "docs/standards/judge-standards.md",
-   "line": 1408,
+   "line": 1407,
    "words": [
     "- phone-no-sideways: The phone page never scrolls ",
     "sideways, and the headline"
@@ -23689,9 +23689,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1410",
+   "id": "docs/standards/judge-standards.md:1409",
    "file": "docs/standards/judge-standards.md",
-   "line": 1410,
+   "line": 1409,
    "words": [
     "- phone-touch-targets: On the phone, no more than one in ",
     "five of the controls"
@@ -23704,9 +23704,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1414",
+   "id": "docs/standards/judge-standards.md:1413",
    "file": "docs/standards/judge-standards.md",
-   "line": 1414,
+   "line": 1413,
    "words": [
     "- phone-brand-and-cart: The phone header holds the brand ",
     "mark and no more than"
@@ -23719,11 +23719,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1450",
+   "id": "docs/standards/judge-standards.md:1440",
    "file": "docs/standards/judge-standards.md",
-   "line": 1450,
+   "line": 1440,
    "words": [
-    "goes to the others, never zero."
+    "films; every reference there is studied, never a favourite ",
+    "few."
    ],
    "kinds": "all",
    "check": "code",
@@ -23733,12 +23734,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1455",
+   "id": "docs/standards/judge-standards.md:1444",
    "file": "docs/standards/judge-standards.md",
-   "line": 1455,
+   "line": 1444,
    "words": [
-    "count alone refuses it. Every verdict gives a critique per ",
-    "aspect, the score"
+    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
+    "The judge scores a"
    ],
    "kinds": "all",
    "check": "code",
@@ -23748,11 +23749,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1463",
+   "id": "docs/standards/judge-standards.md:1452",
    "file": "docs/standards/judge-standards.md",
-   "line": 1463,
+   "line": 1452,
    "words": [
-    "there is studied, never a favourite few."
+    "an active call to action, proof never invented"
    ],
    "kinds": "all",
    "check": "code",
@@ -23766,6 +23767,35 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1467,
    "words": [
+    "checked, never stock."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1486",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1486,
+   "words": [
+    "for video the owner films; every reference there is ",
+    "studied, never a favourite"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1491",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1491,
+   "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
    ],
@@ -23777,9 +23807,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1475",
+   "id": "docs/standards/judge-standards.md:1499",
    "file": "docs/standards/judge-standards.md",
-   "line": 1475,
+   "line": 1499,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -23791,69 +23821,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1485",
+   "id": "docs/standards/judge-standards.md:1514",
    "file": "docs/standards/judge-standards.md",
-   "line": 1485,
-   "words": [
-    "- type-body-size: Body text is at least 14 px on desktop ",
-    "and 16 px on the"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1489",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1489,
-   "words": [
-    "- type-size-jump: The main headline is at least four times ",
-    "the body text size,"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1500",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1500,
-   "words": [
-    "- layout-container-width: Page content sits in a container ",
-    "of 1200 px at most"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1504",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1504,
-   "words": [
-    "picture and no more than two sentences, so the page reads ",
-    "as a clear"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1519",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1519,
+   "line": 1514,
    "words": [
     "checked, never stock."
    ],
@@ -23865,11 +23835,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1531",
+   "id": "docs/standards/judge-standards.md:1544",
    "file": "docs/standards/judge-standards.md",
-   "line": 1531,
+   "line": 1544,
    "words": [
-    "at least 2 px wide when reached by keyboard."
+    "films; every reference there is studied, never a favourite ",
+    "few."
    ],
    "kinds": "all",
    "check": "code",
@@ -23879,72 +23850,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1535",
+   "id": "docs/standards/judge-standards.md:1548",
    "file": "docs/standards/judge-standards.md",
-   "line": 1535,
+   "line": 1548,
    "words": [
-    "of at least 2 px, so every control looks alive and can be ",
-    "found by keyboard."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1536",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1536,
-   "words": [
-    "- interact-consent-panel: A consent panel offers accept ",
-    "and refuse as equal"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1537",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1537,
-   "words": [
-    "buttons and sits low and small, so it never covers the ",
-    "headline or the first"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1550",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1550,
-   "words": [
-    "scroll of the whole page, and scripts block for 200 ms at ",
-    "most."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1554",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1554,
-   "words": [
-    "- phone-no-sideways: The phone page never scrolls ",
-    "sideways, and the headline"
+    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
+    "The judge scores a"
    ],
    "kinds": "all",
    "check": "code",
@@ -23958,8 +23869,7 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1556,
    "words": [
-    "- phone-touch-targets: On the phone, no more than one in ",
-    "five of the controls"
+    "an active call to action, proof never invented"
    ],
    "kinds": "all",
    "check": "code",
@@ -23969,12 +23879,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1560",
+   "id": "docs/standards/judge-standards.md:1571",
    "file": "docs/standards/judge-standards.md",
-   "line": 1560,
+   "line": 1571,
    "words": [
-    "- phone-brand-and-cart: The phone header holds the brand ",
-    "mark and no more than"
+    "checked, never stock."
    ],
    "kinds": "all",
    "check": "code",
@@ -23984,12 +23893,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1587",
+   "id": "docs/standards/judge-standards.md:1590",
    "file": "docs/standards/judge-standards.md",
-   "line": 1587,
+   "line": 1590,
    "words": [
-    "films; every reference there is studied, never a favourite ",
-    "few."
+    "the owner films; every reference there is studied, never a ",
+    "favourite few."
    ],
    "kinds": "all",
    "check": "code",
@@ -23999,9 +23908,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1591",
+   "id": "docs/standards/judge-standards.md:1594",
    "file": "docs/standards/judge-standards.md",
-   "line": 1591,
+   "line": 1594,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -24014,9 +23923,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1599",
+   "id": "docs/standards/judge-standards.md:1602",
    "file": "docs/standards/judge-standards.md",
-   "line": 1599,
+   "line": 1602,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -24028,9 +23937,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1614",
+   "id": "docs/standards/judge-standards.md:1616",
    "file": "docs/standards/judge-standards.md",
-   "line": 1614,
+   "line": 1616,
    "words": [
     "checked, never stock."
    ],
@@ -24042,9 +23951,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1633",
+   "id": "docs/standards/judge-standards.md:1635",
    "file": "docs/standards/judge-standards.md",
-   "line": 1633,
+   "line": 1635,
    "words": [
     "for video the owner films; every reference there is ",
     "studied, never a favourite"
@@ -24057,9 +23966,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1638",
+   "id": "docs/standards/judge-standards.md:1640",
    "file": "docs/standards/judge-standards.md",
-   "line": 1638,
+   "line": 1640,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -24072,11 +23981,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1646",
+   "id": "docs/standards/judge-standards.md:1659",
    "file": "docs/standards/judge-standards.md",
-   "line": 1646,
+   "line": 1659,
    "words": [
-    "an active call to action, proof never invented"
+    "checked, never stock."
    ],
    "kinds": "all",
    "check": "code",
@@ -24086,11 +23995,27 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1661",
+   "id": "docs/standards/judge-standards.md:1678",
    "file": "docs/standards/judge-standards.md",
-   "line": 1661,
+   "line": 1678,
    "words": [
-    "checked, never stock."
+    "for video the owner films; every reference there is ",
+    "studied, never a favourite"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1683",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1683,
+   "words": [
+    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
+    "The judge scores a"
    ],
    "kinds": "all",
    "check": "code",
@@ -24104,36 +24029,6 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1691,
    "words": [
-    "films; every reference there is studied, never a favourite ",
-    "few."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1695",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1695,
-   "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1703",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1703,
-   "words": [
     "an active call to action, proof never invented"
    ],
    "kinds": "all",
@@ -24144,169 +24039,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1718",
+   "id": "docs/standards/judge-standards.md:1704",
    "file": "docs/standards/judge-standards.md",
-   "line": 1718,
-   "words": [
-    "checked, never stock."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1737",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1737,
-   "words": [
-    "the owner films; every reference there is studied, never a ",
-    "favourite few."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1741",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1741,
-   "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1749",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1749,
-   "words": [
-    "an active call to action, proof never invented"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1763",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1763,
-   "words": [
-    "checked, never stock."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1782",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1782,
-   "words": [
-    "for video the owner films; every reference there is ",
-    "studied, never a favourite"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1787",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1787,
-   "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1806",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1806,
-   "words": [
-    "checked, never stock."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1825",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1825,
-   "words": [
-    "for video the owner films; every reference there is ",
-    "studied, never a favourite"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1830",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1830,
-   "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1838",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1838,
-   "words": [
-    "an active call to action, proof never invented"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1851",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1851,
+   "line": 1704,
    "words": [
     "only when the order holds Arabic"
    ],
@@ -24318,9 +24053,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1855",
+   "id": "docs/standards/judge-standards.md:1708",
    "file": "docs/standards/judge-standards.md",
-   "line": 1855,
+   "line": 1708,
    "words": [
     "- type-body-size: Body text is at least 14 px on desktop ",
     "and 16 px on the"
@@ -24333,9 +24068,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1859",
+   "id": "docs/standards/judge-standards.md:1712",
    "file": "docs/standards/judge-standards.md",
-   "line": 1859,
+   "line": 1712,
    "words": [
     "- type-size-jump: The main headline is at least four times ",
     "the body text size,"
@@ -24348,9 +24083,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1870",
+   "id": "docs/standards/judge-standards.md:1723",
    "file": "docs/standards/judge-standards.md",
-   "line": 1870,
+   "line": 1723,
    "words": [
     "- layout-container-width: Page content sits in a container ",
     "of 1200 px at most"
@@ -24363,9 +24098,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1874",
+   "id": "docs/standards/judge-standards.md:1727",
    "file": "docs/standards/judge-standards.md",
-   "line": 1874,
+   "line": 1727,
    "words": [
     "picture and no more than two sentences, so the page reads ",
     "as a clear"
@@ -24378,9 +24113,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1889",
+   "id": "docs/standards/judge-standards.md:1742",
    "file": "docs/standards/judge-standards.md",
-   "line": 1889,
+   "line": 1742,
    "words": [
     "checked, never stock."
    ],
@@ -24392,9 +24127,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1901",
+   "id": "docs/standards/judge-standards.md:1754",
    "file": "docs/standards/judge-standards.md",
-   "line": 1901,
+   "line": 1754,
    "words": [
     "at least 2 px wide when reached by keyboard."
    ],
@@ -24406,9 +24141,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1905",
+   "id": "docs/standards/judge-standards.md:1758",
    "file": "docs/standards/judge-standards.md",
-   "line": 1905,
+   "line": 1758,
    "words": [
     "of at least 2 px, so every control looks alive and can be ",
     "found by keyboard."
@@ -24421,9 +24156,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1906",
+   "id": "docs/standards/judge-standards.md:1759",
    "file": "docs/standards/judge-standards.md",
-   "line": 1906,
+   "line": 1759,
    "words": [
     "- interact-consent-panel: A consent panel offers accept ",
     "and refuse as equal"
@@ -24436,9 +24171,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1907",
+   "id": "docs/standards/judge-standards.md:1760",
    "file": "docs/standards/judge-standards.md",
-   "line": 1907,
+   "line": 1760,
    "words": [
     "buttons and sits low and small, so it never covers the ",
     "headline or the first"
@@ -24451,12 +24186,172 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1920",
+   "id": "docs/standards/judge-standards.md:1773",
    "file": "docs/standards/judge-standards.md",
-   "line": 1920,
+   "line": 1773,
    "words": [
     "scroll of the whole page, and scripts block for 200 ms at ",
     "most."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1777",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1777,
+   "words": [
+    "- phone-no-sideways: The phone page never scrolls ",
+    "sideways, and the headline"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1779",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1779,
+   "words": [
+    "- phone-touch-targets: On the phone, no more than one in ",
+    "five of the controls"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1783",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1783,
+   "words": [
+    "- phone-brand-and-cart: The phone header holds the brand ",
+    "mark and no more than"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1829",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1829,
+   "words": [
+    "goes to the others, never zero."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1834",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1834,
+   "words": [
+    "count alone refuses it. Every verdict gives a critique per ",
+    "aspect, the score"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1842",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1842,
+   "words": [
+    "films; every reference there is studied, never a favourite ",
+    "few."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1846",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1846,
+   "words": [
+    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
+    "The judge scores a"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1854",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1854,
+   "words": [
+    "an active call to action, proof never invented"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1864",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1864,
+   "words": [
+    "only when the order holds Arabic"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1872",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1872,
+   "words": [
+    "checked, never stock."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1911",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1911,
+   "words": [
+    "goes to the others, never zero."
    ],
    "kinds": "all",
    "check": "code",
@@ -24470,8 +24365,7 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1924,
    "words": [
-    "- phone-no-sideways: The phone page never scrolls ",
-    "sideways, and the headline"
+    "there is studied, never a favourite few."
    ],
    "kinds": "all",
    "check": "code",
@@ -24481,12 +24375,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1926",
+   "id": "docs/standards/judge-standards.md:1928",
    "file": "docs/standards/judge-standards.md",
-   "line": 1926,
+   "line": 1928,
    "words": [
-    "- phone-touch-targets: On the phone, no more than one in ",
-    "five of the controls"
+    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
+    "The judge scores a"
    ],
    "kinds": "all",
    "check": "code",
@@ -24496,12 +24390,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1930",
+   "id": "docs/standards/judge-standards.md:1936",
    "file": "docs/standards/judge-standards.md",
-   "line": 1930,
+   "line": 1936,
    "words": [
-    "- phone-brand-and-cart: The phone header holds the brand ",
-    "mark and no more than"
+    "an active call to action, proof never invented"
    ],
    "kinds": "all",
    "check": "code",
@@ -24511,11 +24404,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1976",
+   "id": "docs/standards/judge-standards.md:1951",
    "file": "docs/standards/judge-standards.md",
-   "line": 1976,
+   "line": 1951,
    "words": [
-    "goes to the others, never zero."
+    "checked, never stock."
    ],
    "kinds": "all",
    "check": "code",
@@ -24525,12 +24418,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1981",
+   "id": "docs/standards/judge-standards.md:1970",
    "file": "docs/standards/judge-standards.md",
-   "line": 1981,
+   "line": 1970,
    "words": [
-    "count alone refuses it. Every verdict gives a critique per ",
-    "aspect, the score"
+    "the owner films; every reference there is studied, never a ",
+    "favourite few."
    ],
    "kinds": "all",
    "check": "code",
@@ -24540,12 +24433,26 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1989",
+   "id": "docs/standards/judge-standards.md:1974",
    "file": "docs/standards/judge-standards.md",
-   "line": 1989,
+   "line": 1974,
    "words": [
-    "films; every reference there is studied, never a favourite ",
-    "few."
+    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
+    "The judge scores a"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1982",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1982,
+   "words": [
+    "an active call to action, proof never invented"
    ],
    "kinds": "all",
    "check": "code",
@@ -24559,8 +24466,7 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1993,
    "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
+    "only when the order holds Arabic"
    ],
    "kinds": "all",
    "check": "code",
@@ -24574,34 +24480,6 @@
    "file": "docs/standards/judge-standards.md",
    "line": 2001,
    "words": [
-    "an active call to action, proof never invented"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2011",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2011,
-   "words": [
-    "only when the order holds Arabic"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2019",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2019,
-   "words": [
     "checked, never stock."
    ],
    "kinds": "all",
@@ -24612,9 +24490,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2058",
+   "id": "docs/standards/judge-standards.md:2040",
    "file": "docs/standards/judge-standards.md",
-   "line": 2058,
+   "line": 2040,
    "words": [
     "goes to the others, never zero."
    ],
@@ -24626,9 +24504,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2071",
+   "id": "docs/standards/judge-standards.md:2053",
    "file": "docs/standards/judge-standards.md",
-   "line": 2071,
+   "line": 2053,
    "words": [
     "there is studied, never a favourite few."
    ],
@@ -24640,9 +24518,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2075",
+   "id": "docs/standards/judge-standards.md:2057",
    "file": "docs/standards/judge-standards.md",
-   "line": 2075,
+   "line": 2057,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -24655,23 +24533,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2083",
+   "id": "docs/standards/judge-standards.md:2076",
    "file": "docs/standards/judge-standards.md",
-   "line": 2083,
-   "words": [
-    "an active call to action, proof never invented"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2098",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2098,
+   "line": 2076,
    "words": [
     "checked, never stock."
    ],
@@ -24683,138 +24547,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2117",
+   "id": "docs/standards/judge-standards.md:2096",
    "file": "docs/standards/judge-standards.md",
-   "line": 2117,
-   "words": [
-    "the owner films; every reference there is studied, never a ",
-    "favourite few."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2121",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2121,
-   "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2129",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2129,
-   "words": [
-    "an active call to action, proof never invented"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2140",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2140,
-   "words": [
-    "only when the order holds Arabic"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2148",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2148,
-   "words": [
-    "checked, never stock."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2187",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2187,
-   "words": [
-    "goes to the others, never zero."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2200",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2200,
-   "words": [
-    "there is studied, never a favourite few."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2204",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2204,
-   "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2223",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2223,
-   "words": [
-    "checked, never stock."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:2243",
-   "file": "docs/standards/judge-standards.md",
-   "line": 2243,
+   "line": 2096,
    "words": [
     "video the owner films; every reference there is studied, ",
     "never a favourite"
@@ -32599,9 +32334,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:27027",
+   "id": "org/knowledge-pool.json:27020",
    "file": "org/knowledge-pool.json",
-   "line": 27027,
+   "line": 27020,
    "words": [
     "\"qualified leads a month at no more than AED 900...\","
    ],
@@ -32613,9 +32348,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:27452",
+   "id": "org/knowledge-pool.json:27445",
    "file": "org/knowledge-pool.json",
-   "line": 27452,
+   "line": 27445,
    "words": [
     "\"Use when a list must be ranked: who is likely t...\","
    ],
@@ -32627,9 +32362,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:27531",
+   "id": "org/knowledge-pool.json:27524",
    "file": "org/knowledge-pool.json",
-   "line": 27531,
+   "line": 27524,
    "words": [
     "\"Use when a tag, trigger or variable must be bui...\","
    ],
@@ -32641,9 +32376,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:27559",
+   "id": "org/knowledge-pool.json:27552",
    "file": "org/knowledge-pool.json",
-   "line": 27559,
+   "line": 27552,
    "words": [
     "\"Use when a report table must refresh without a...\","
    ],
@@ -32655,9 +32390,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:27935",
+   "id": "org/knowledge-pool.json:27928",
    "file": "org/knowledge-pool.json",
-   "line": 27935,
+   "line": 27928,
    "words": [
     "\"The angle log: never repeat a losing angle\","
    ],
@@ -32669,9 +32404,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:29275",
+   "id": "org/knowledge-pool.json:29268",
    "file": "org/knowledge-pool.json",
-   "line": 29275,
+   "line": 29268,
    "words": [
     "\"never-in-a-request.md\": ["
    ],
@@ -32683,9 +32418,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:29276",
+   "id": "org/knowledge-pool.json:29269",
    "file": "org/knowledge-pool.json",
-   "line": 29276,
+   "line": 29269,
    "words": [
     "\"What never goes in a request\","
    ],
@@ -32697,9 +32432,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:29673",
+   "id": "org/knowledge-pool.json:29666",
    "file": "org/knowledge-pool.json",
-   "line": 29673,
+   "line": 29666,
    "words": [
     "\"Read when a beat, a card or an end card must st...\","
    ],
@@ -32711,9 +32446,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30006",
+   "id": "org/knowledge-pool.json:29999",
    "file": "org/knowledge-pool.json",
-   "line": 30006,
+   "line": 29999,
    "words": [
     "\"Read when a motion element must carry alpha (a...\","
    ],
@@ -32725,9 +32460,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30100",
+   "id": "org/knowledge-pool.json:30093",
    "file": "org/knowledge-pool.json",
-   "line": 30100,
+   "line": 30093,
    "words": [
     "\"Accept only when every item passes; a failed it...\","
    ],
@@ -32739,9 +32474,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30179",
+   "id": "org/knowledge-pool.json:30172",
    "file": "org/knowledge-pool.json",
-   "line": 30179,
+   "line": 30172,
    "words": [
     "\"timed-out review only if the reviewer needs it.\","
    ],
@@ -32753,9 +32488,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30872",
+   "id": "org/knowledge-pool.json:30865",
    "file": "org/knowledge-pool.json",
-   "line": 30872,
+   "line": 30865,
    "words": [
     "\"Rejected practices: what you never sign, fund o...\","
    ],
@@ -32767,9 +32502,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:31018",
+   "id": "org/knowledge-pool.json:31011",
    "file": "org/knowledge-pool.json",
-   "line": 31018,
+   "line": 31011,
    "words": [
     "\"Verified: 2026-12-14. Read when you must choose...\","
    ],
@@ -32781,9 +32516,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:31732",
+   "id": "org/knowledge-pool.json:31725",
    "file": "org/knowledge-pool.json",
-   "line": 31732,
+   "line": 31725,
    "words": [
     "\"with at least AED 3 million turnover that has b...\","
    ],
@@ -32795,9 +32530,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:32416",
+   "id": "org/knowledge-pool.json:32409",
    "file": "org/knowledge-pool.json",
-   "line": 32416,
+   "line": 32409,
    "words": [
     "\"campaign, and you must turn it into an account.\","
    ],
@@ -32809,9 +32544,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:32753",
+   "id": "org/knowledge-pool.json:32746",
    "file": "org/knowledge-pool.json",
-   "line": 32753,
+   "line": 32746,
    "words": [
     "\"summer peak at no more than AED 45 per booked j...\","
    ],
@@ -32823,9 +32558,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33615",
+   "id": "org/knowledge-pool.json:33608",
    "file": "org/knowledge-pool.json",
-   "line": 33615,
+   "line": 33608,
    "words": [
     "\"Read when a critique must say what to change....\","
    ],
@@ -32837,11 +32572,25 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33839",
+   "id": "org/knowledge-pool.json:33832",
    "file": "org/knowledge-pool.json",
-   "line": 33839,
+   "line": 33832,
    "words": [
     "\"Read when Arabic copy must sound right for a UA...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33890",
+   "file": "org/knowledge-pool.json",
+   "line": 33890,
+   "words": [
+    "\"Playbook: accept or refuse a generated picture\","
    ],
    "kinds": "all",
    "check": "code",
@@ -32855,7 +32604,7 @@
    "file": "org/knowledge-pool.json",
    "line": 33897,
    "words": [
-    "\"Playbook: accept or refuse a generated picture\","
+    "\"Playbook: accept or refuse a generated shot (film)\","
    ],
    "kinds": "all",
    "check": "code",
@@ -32869,20 +32618,6 @@
    "file": "org/knowledge-pool.json",
    "line": 33904,
    "words": [
-    "\"Playbook: accept or refuse a generated shot (film)\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:33911",
-   "file": "org/knowledge-pool.json",
-   "line": 33911,
-   "words": [
     "\"Playbook: accept or refuse a voice, effect or m...\","
    ],
    "kinds": "all",
@@ -32893,9 +32628,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34010",
+   "id": "org/knowledge-pool.json:34003",
    "file": "org/knowledge-pool.json",
-   "line": 34010,
+   "line": 34003,
    "words": [
     "\"Read when a finished piece must be shown level...\","
    ],
@@ -32907,9 +32642,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34031",
+   "id": "org/knowledge-pool.json:34024",
    "file": "org/knowledge-pool.json",
-   "line": 34031,
+   "line": 34024,
    "words": [
     "\"Any verdict of `refuse` on an attempt, `return`...\","
    ],
@@ -32921,9 +32656,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34284",
+   "id": "org/knowledge-pool.json:34277",
    "file": "org/knowledge-pool.json",
-   "line": 34284,
+   "line": 34277,
    "words": [
     "\"The owner's 100 \\\"never\\\" items are in\","
    ],
@@ -32935,9 +32670,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34300",
+   "id": "org/knowledge-pool.json:34293",
    "file": "org/knowledge-pool.json",
-   "line": 34300,
+   "line": 34293,
    "words": [
     "\"themselves; we never hold a password.\","
    ],
@@ -32949,9 +32684,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:35418",
+   "id": "org/knowledge-pool.json:35411",
    "file": "org/knowledge-pool.json",
-   "line": 35418,
+   "line": 35411,
    "words": [
     "\"Model for \\\"fill it, do not describe it\\\": see...\","
    ],
@@ -32963,9 +32698,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:35426",
+   "id": "org/knowledge-pool.json:35419",
    "file": "org/knowledge-pool.json",
-   "line": 35426,
+   "line": 35419,
    "words": [
     "\"Smart production: what to use, what to refuse\","
    ],
@@ -32977,9 +32712,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:35587",
+   "id": "org/knowledge-pool.json:35580",
    "file": "org/knowledge-pool.json",
-   "line": 35587,
+   "line": 35580,
    "words": [
     "\"Rejected growth tactics: what we never do and w...\","
    ],
@@ -32991,9 +32726,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:35623",
+   "id": "org/knowledge-pool.json:35616",
    "file": "org/knowledge-pool.json",
-   "line": 35623,
+   "line": 35616,
    "words": [
     "\"Use it whenever a campaign idea must become cal...\","
    ],
@@ -33005,9 +32740,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:35672",
+   "id": "org/knowledge-pool.json:35665",
    "file": "org/knowledge-pool.json",
-   "line": 35672,
+   "line": 35665,
    "words": [
     "\"Use it when you must make or defend a judgement...\","
    ],
@@ -33019,11 +32754,25 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:36371",
+   "id": "org/knowledge-pool.json:36364",
    "file": "org/knowledge-pool.json",
-   "line": 36371,
+   "line": 36364,
    "words": [
     "\"Read when music and picture must lock: a film c...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36507",
+   "file": "org/knowledge-pool.json",
+   "line": 36507,
+   "words": [
+    "\"Read when a film, a spot or a page video must b...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -33037,20 +32786,6 @@
    "file": "org/knowledge-pool.json",
    "line": 36514,
    "words": [
-    "\"Read when a film, a spot or a page video must b...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:36521",
-   "file": "org/knowledge-pool.json",
-   "line": 36521,
-   "words": [
     "\"Read when a film or page must work for viewers...\","
    ],
    "kinds": "all",
@@ -33061,9 +32796,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:36785",
+   "id": "org/knowledge-pool.json:36778",
    "file": "org/knowledge-pool.json",
-   "line": 36785,
+   "line": 36778,
    "words": [
     "\"Read when a film must work muted, or needs a he...\","
    ],
@@ -33075,9 +32810,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:38101",
+   "id": "org/knowledge-pool.json:38094",
    "file": "org/knowledge-pool.json",
-   "line": 38101,
+   "line": 38094,
    "words": [
     "\"Sector bars: what a website must reach\","
    ],
@@ -33089,9 +32824,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:38610",
+   "id": "org/knowledge-pool.json:38603",
    "file": "org/knowledge-pool.json",
-   "line": 38610,
+   "line": 38603,
    "words": [
     "\"NOT VISITED: the house's site refuses automated...\","
    ],
@@ -33103,9 +32838,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39263",
+   "id": "org/knowledge-pool.json:39256",
    "file": "org/knowledge-pool.json",
-   "line": 39263,
+   "line": 39256,
    "words": [
     "\"Read when a thing is rising and you must decide...\","
    ],
@@ -33117,9 +32852,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39277",
+   "id": "org/knowledge-pool.json:39270",
    "file": "org/knowledge-pool.json",
-   "line": 39277,
+   "line": 39270,
    "words": [
     "\"Read when a thing is rising and you must say wh...\","
    ],
@@ -33131,9 +32866,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39368",
+   "id": "org/knowledge-pool.json:39361",
    "file": "org/knowledge-pool.json",
-   "line": 39368,
+   "line": 39361,
    "words": [
     "\"Read when a thing is rising and you must say ho...\","
    ],
@@ -33145,9 +32880,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39382",
+   "id": "org/knowledge-pool.json:39375",
    "file": "org/knowledge-pool.json",
-   "line": 39382,
+   "line": 39375,
    "words": [
     "\"Read when you must decide whether something is...\","
    ],
@@ -33159,9 +32894,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40220",
+   "id": "org/knowledge-pool.json:40213",
    "file": "org/knowledge-pool.json",
-   "line": 40220,
+   "line": 40213,
    "words": [
     "\"We never shoot or reshoot: where this page says...\","
    ],
@@ -33173,9 +32908,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40411",
+   "id": "org/knowledge-pool.json:40404",
    "file": "org/knowledge-pool.json",
-   "line": 40411,
+   "line": 40404,
    "words": [
     "\"We never shoot or reshoot: where this page says...\","
    ],
@@ -33187,9 +32922,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40425",
+   "id": "org/knowledge-pool.json:40418",
    "file": "org/knowledge-pool.json",
-   "line": 40425,
+   "line": 40418,
    "words": [
     "\"We never shoot or reshoot: where this page says...\","
    ],
@@ -33201,9 +32936,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40509",
+   "id": "org/knowledge-pool.json:40502",
    "file": "org/knowledge-pool.json",
-   "line": 40509,
+   "line": 40502,
    "words": [
     "\"Read when the agent must write a script and the...\","
    ],
@@ -33215,9 +32950,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40544",
+   "id": "org/knowledge-pool.json:40537",
    "file": "org/knowledge-pool.json",
-   "line": 40544,
+   "line": 40537,
    "words": [
     "\"We never shoot or reshoot: where this page says...\","
    ],
@@ -33229,11 +32964,25 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40558",
+   "id": "org/knowledge-pool.json:40551",
    "file": "org/knowledge-pool.json",
-   "line": 40558,
+   "line": 40551,
    "words": [
     "\"Read when a plan hits a fork and the agent must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40567",
+   "file": "org/knowledge-pool.json",
+   "line": 40567,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -33275,7 +33024,7 @@
    "file": "org/knowledge-pool.json",
    "line": 40588,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
+    "\"Generated by `npm run gen`. Do not edit by hand...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -33289,7 +33038,7 @@
    "file": "org/knowledge-pool.json",
    "line": 40595,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand...\","
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -33369,9 +33118,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40637",
+   "id": "org/knowledge-pool.json:40644",
    "file": "org/knowledge-pool.json",
-   "line": 40637,
+   "line": 40644,
    "words": [
     "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
@@ -33495,23 +33244,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40707",
+   "id": "org/knowledge-pool.json:40896",
    "file": "org/knowledge-pool.json",
-   "line": 40707,
-   "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:40903",
-   "file": "org/knowledge-pool.json",
-   "line": 40903,
+   "line": 40896,
    "words": [
     "\"Use to plan or build a site that must reach the...\","
    ],
@@ -33523,9 +33258,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40959",
+   "id": "org/knowledge-pool.json:40952",
    "file": "org/knowledge-pool.json",
-   "line": 40959,
+   "line": 40952,
    "words": [
     "\"Use when a page must produce sign-ups, leads or...\","
    ],
@@ -33537,9 +33272,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:41069",
+   "id": "org/knowledge-pool.json:41062",
    "file": "org/knowledge-pool.json",
-   "line": 41069,
+   "line": 41062,
    "words": [
     "\"never-ship-may-bend.md\": ["
    ],
@@ -33551,9 +33286,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:41070",
+   "id": "org/knowledge-pool.json:41063",
    "file": "org/knowledge-pool.json",
-   "line": 41070,
+   "line": 41063,
    "words": [
     "\"Never ship, and may bend for a reason\","
    ],
@@ -33565,9 +33300,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:41263",
+   "id": "org/knowledge-pool.json:41256",
    "file": "org/knowledge-pool.json",
-   "line": 41263,
+   "line": 41256,
    "words": [
     "\"Read when you must judge a site against the own...\","
    ],
@@ -33579,9 +33314,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:41269",
+   "id": "org/knowledge-pool.json:41262",
    "file": "org/knowledge-pool.json",
-   "line": 41269,
+   "line": 41262,
    "words": [
     "\"Showcase study: the sites we must beat\","
    ],
@@ -33593,9 +33328,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42513",
+   "id": "org/knowledge-pool.json:42506",
    "file": "org/knowledge-pool.json",
-   "line": 42513,
+   "line": 42506,
    "words": [
     "\"Use when a site needs real-time 3D and you must...\","
    ],
@@ -33607,9 +33342,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42682",
+   "id": "org/knowledge-pool.json:42675",
    "file": "org/knowledge-pool.json",
-   "line": 42682,
+   "line": 42675,
    "words": [
     "\"Scroll: native only, read and never taken over\","
    ],
@@ -33621,9 +33356,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42706",
+   "id": "org/knowledge-pool.json:42699",
    "file": "org/knowledge-pool.json",
-   "line": 42706,
+   "line": 42699,
    "words": [
     "\"Use when a 3D, scroll or motion-heavy page must...\","
    ],
@@ -33635,9 +33370,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42734",
+   "id": "org/knowledge-pool.json:42727",
    "file": "org/knowledge-pool.json",
-   "line": 42734,
+   "line": 42727,
    "words": [
     "\"Use for any site that must reach the level of t...\","
    ],
@@ -33649,11 +33384,25 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43246",
+   "id": "org/knowledge-pool.json:43239",
    "file": "org/knowledge-pool.json",
-   "line": 43246,
+   "line": 43239,
    "words": [
     "\"A three-page site where one 3D scene never relo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:43633",
+   "file": "org/knowledge-pool.json",
+   "line": 43633,
+   "words": [
+    "\"The web never list (part 2: Motion, Copy, Tech,...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -33666,20 +33415,6 @@
    "id": "org/knowledge-pool.json:43640",
    "file": "org/knowledge-pool.json",
    "line": 43640,
-   "words": [
-    "\"The web never list (part 2: Motion, Copy, Tech,...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:43647",
-   "file": "org/knowledge-pool.json",
-   "line": 43647,
    "words": [
     "\"The web never list (part 1: Layout, Surface, Im...\","
    ],
@@ -39160,9 +38895,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:52",
+   "id": "skills/creative-director/checklists/review-bar.md:51",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 52,
+   "line": 51,
    "words": [
     "## Sign-off: must pass (a single failure is a decline)"
    ],
@@ -39175,9 +38910,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:101",
+   "id": "skills/creative-director/checklists/review-bar.md:100",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 101,
+   "line": 100,
    "words": [
     "- [ ] Where maker and signer must differ and no second ",
     "person exists,"
@@ -39191,9 +38926,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:143",
+   "id": "skills/creative-director/checklists/review-bar.md:142",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 143,
+   "line": 142,
    "words": [
     "([WCAG-EM](../frameworks/accessibility-evaluation.md)), ",
     "never a"
@@ -40949,289 +40684,6 @@
     "there is studied, never a favourite few."
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:3",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 3,
-   "words": [
-    "Generated by tools/gen-judge-standards.mjs; do not edit. ",
-    "The judge scores a"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:11",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 11,
-   "words": [
-    "an active call to action, proof never invented"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:22",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 22,
-   "words": [
-    "- type-body-size: Body text is at least 14 px on desktop ",
-    "and 16 px on the"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:26",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 26,
-   "words": [
-    "- type-size-jump: The main headline is at least four times ",
-    "the body text size,"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:37",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 37,
-   "words": [
-    "- layout-container-width: Page content sits in a container ",
-    "of 1200 px at most"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:41",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 41,
-   "words": [
-    "picture and no more than two sentences, so the page reads ",
-    "as a clear"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:56",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 56,
-   "words": [
-    "checked, never stock."
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:68",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 68,
-   "words": [
-    "at least 2 px wide when reached by keyboard."
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:72",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 72,
-   "words": [
-    "of at least 2 px, so every control looks alive and can be ",
-    "found by keyboard."
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:73",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 73,
-   "words": [
-    "- interact-consent-panel: A consent panel offers accept ",
-    "and refuse as equal"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:74",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 74,
-   "words": [
-    "buttons and sits low and small, so it never covers the ",
-    "headline or the first"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:87",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 87,
-   "words": [
-    "scroll of the whole page, and scripts block for 200 ms at ",
-    "most."
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:91",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 91,
-   "words": [
-    "- phone-no-sideways: The phone page never scrolls ",
-    "sideways, and the headline"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:93",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 93,
-   "words": [
-    "- phone-touch-targets: On the phone, no more than one in ",
-    "five of the controls"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:97",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 97,
-   "words": [
-    "- phone-brand-and-cart: The phone header holds the brand ",
-    "mark and no more than"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:133",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 133,
-   "words": [
-    "goes to the others, never zero."
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:138",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 138,
-   "words": [
-    "count alone refuses it. Every verdict gives a critique per ",
-    "aspect, the score"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/standards-card-page.md:146",
-   "file": "skills/judge-standards/standards-card-page.md",
-   "line": 146,
-   "words": [
-    "there is studied, never a favourite few."
-   ],
-   "kinds": "logo-and-identity",
    "check": "review",
    "reasonKey": "judge",
    "reason": [

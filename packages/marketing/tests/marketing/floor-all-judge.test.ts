@@ -12,7 +12,7 @@ import {
 } from "../../src/marketing";
 import { evidenceOf } from "./floor-kit";
 
-const KIND = "card-page" as const;
+const KIND = "post" as const;
 const ids = marketingReferencesOf(KIND).map((r) => r.id);
 const f = (n: string) => ({ name: n, bytes: new Uint8Array([1]) });
 const pictures = Object.fromEntries(ids.map((id) => [id, [f("a.png")]]));

@@ -28,11 +28,16 @@ import floor from "../../../org/reference-floor.json";
 import { boundedText } from "./marketing-bounds";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
-  "card-page", "post", "story", "ad", "report", "deck", "guide",
-  "email", "ui-component"] as const;
+  "post", "story", "ad", "report", "deck", "guide", "email",
+  "ui-component"] as const;
 export type MarketingFloorPieceKind =
   typeof MARKETING_FLOOR_PIECE_KINDS[number];
 export const MarketingFloorPieceKind = z.enum(MARKETING_FLOOR_PIECE_KINDS);
+/** Kinds no one makes or judges any more (4wy). A verdict filed for one
+ * still reads, as it was filed; its figures are not worked out again. */
+export const MARKETING_FLOOR_RETIRED_KINDS = ["card-page"] as const;
+const retired = (kind: string) =>
+  (MARKETING_FLOOR_RETIRED_KINDS as readonly string[]).includes(kind);
 
 export type MarketingReference = { id: string; url: string; group: string;
   kinds: readonly MarketingFloorPieceKind[];
@@ -118,7 +123,8 @@ const Score = z.number().min(0).max(10).nullable();
 const Summary = z.strictObject({ aesthetics: Score, usability: Score,
   originality: Score });
 const shape = {
-  kind: MarketingFloorPieceKind,
+  kind: z.enum([...MARKETING_FLOOR_PIECE_KINDS,
+    ...MARKETING_FLOOR_RETIRED_KINDS]),
   /** The piece: a document's key (or artifact), or a site's job. */
   subject: text(1, 120),
   /** The piece's version, as the gate asks for it; a pass of another
@@ -257,6 +263,7 @@ export function marketingVisualListProblems(v: Shape): string[] {
 }
 
 const check = (v: Shape, ctx: z.RefinementCtx) => {
+  if (retired(v.kind)) return;
   for (const message of [...marketingVisualListProblems(v),
     ...marketingVisualFigureProblems(v)]) {
     ctx.addIssue({ code: "custom", path: [], message });
