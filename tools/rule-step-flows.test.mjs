@@ -40,6 +40,7 @@ test('the senior review of a post is in the design step, a film is not',
       assert.equal(await named(async (note) => {
         await seniorSeam({ briefOf: async () => ({}),
           written: () => ({ kind }), asWritten: async () => ({}),
+          dir: () => '/none',
           wishFaults: async () => { note(); return ['stop']; } })
           .senior('c', 'o', { id: 'p1' });
       }), want, kind);

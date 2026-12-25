@@ -2111,8 +2111,10 @@
     "account?"
    ],
    "q.promotions": [
-    "Giveaways, competitions, influencers or paid ",
-    "partnerships: which do you want, or none?"
+    "In the months of this order, do you plan anything our ",
+    "posts must announce: an offer, an opening or a ",
+    "competition of your own? Give each with its dates and ",
+    "exact terms, or say nothing is planned."
    ],
    "q.complaints": [
     "A complaint or bad comment: who do we tell, and how ",
@@ -3101,7 +3103,7 @@
     "and faces allowed?"
    ],
    "q.aiMedia": [
-    "May we use pictures, film or voice made with AI: all, ",
+    "May we use generated pictures, film or voice: all, ",
     "only some (which), or none?"
    ],
    "q.rights": [

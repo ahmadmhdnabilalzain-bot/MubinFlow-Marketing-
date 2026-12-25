@@ -213,3 +213,9 @@ asked thrice and holds after one try.
   the gate composer; the dropped-stage guard now checks the real files.
 - film-bar: core files the held row (needs a job) ruled or not; Ks case
   now passes the job and takes either wording of the hold.
+## A held approval always has its row (web)
+`tools/approval-run.test.mjs`, "the final seat decides; three returns hold
+it": the run now names its order, and its last record is the held row. Why:
+before, this hold filed no row, so no alarm went out and nothing could
+release it (lead: after three returns a hold has its row like every talk).
+Every other record is still an agent's decision.

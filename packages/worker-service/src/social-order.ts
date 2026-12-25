@@ -105,9 +105,11 @@ async function reviseOne(c: Ctx, p: PieceState) {
   const v = await vetted(c, { ...plain({ ...p, ...next }),
     ...(p.request ? { request: p.request } : {}),
     revised: roundsOf(p.revised) });
-  // a change that waits for parts or a take is a hold, not a failure
-  if (!("piece" in v) && v.unprepared) {
-    Object.assign(p, next, { status: "held", check: "unprepared",
+  // a change that waits for parts, a take or a talk is a hold, not a
+  // failure: a retry would buy the change again
+  if (!("piece" in v) && (v.unprepared || v.held)) {
+    Object.assign(p, next, { status: "held",
+      check: v.unprepared ? "unprepared" : "returned",
       reasons: v.reasons, checkedAt: c.at });
     await tellHold(c, p);
     return;
