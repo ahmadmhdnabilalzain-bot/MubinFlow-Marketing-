@@ -27,21 +27,18 @@ const ASK = 'You read this piece. The faults below are what the checks and '
   + 'Answer one JSON object only: {"confirmed": true or false, "words": '
   + '"one line, your own: that you take it, or what you still need"}.';
 
-const AGAINST = /^\s*(no\b|not\b|i (do not|don't|cannot|can't|won't))/i;
-
-/** A yes or a no is read from `confirmed` alone. Without it, or with
- * words or standing faults against it, the answer is unclear. */
+/** A yes or a no is read from `confirmed` alone, never from the words.
+ * Without it, or as a yes while faults stand, the answer is unclear. */
 const verdictOn = (faults) => (text) => {
   let o = null;
   try { o = JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
   catch { o = null; }
   const words = String(o?.words ?? '').trim();
   const clear = typeof o?.confirmed === 'boolean' && words
-    && !(o.confirmed ? faults.length || AGAINST.test(words)
-      : /^\s*yes\b/i.test(words));
+    && !(o.confirmed && faults.length);
   if (!clear) {
     throw new LoopRefusal('unclear: answer "confirmed" true or false, with '
-      + 'words that agree with it and with the faults listed');
+      + 'your words; no yes while faults are listed');
   }
   return { settled: o.confirmed, words };
 };

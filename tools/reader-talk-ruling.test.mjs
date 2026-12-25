@@ -93,7 +93,7 @@ const yes = (r) => r.talks()[0].turns.filter((x) => x.kind === 'confirm'
 test('a director who says no in words is not filed as a yes', async () => {
   const r = await run({ takes: 1, stands: true, changes: true,
     reads: (n) => (n === 1 ? say(false, OWN)
-      : say(true, 'No. I do not take this version.')) });
+      : 'No. I do not take this version.') });
   await assert.rejects(r.done, /unclear/);
   // the first no, then three asks and held
   assert.equal(r.asks.length, 4);
