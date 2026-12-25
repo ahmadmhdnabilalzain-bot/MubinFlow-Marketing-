@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import 'tsx';
 import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
@@ -29,7 +30,7 @@ function seats(from, proceed = true) {
         verdict: round >= from ? 'right' : 'vague' }) };
     }
     if (q.task.includes('--- the ruling ---')) {
-      return { text: 'I have the ruling.' };
+      return { text: had('I have the ruling.') };
     }
     if (q.task.includes('proceed')) {
       return { text: JSON.stringify({ proceed, words: 'My ruling.' }) };
@@ -79,3 +80,22 @@ test('after three the manager rules to stop', async () => {
   assert.deepEqual(got.views, []);
   assert.match(choiceProblems([got], ['Projects']).join(), /stranger/);
 });
+
+test('a run that dies after the second choice does not pay it again',
+  async () => {
+    const s = seats(2);
+    const held = {};
+    let died = false;
+    held.save = () => {
+      if (!died && held.rounds.length === 2) {
+        died = true;
+        throw new Error('disk gone');
+      }
+    };
+    await assert.rejects(chooseViews(product, { held, ask: s.ask }),
+      /disk gone/);
+    const disk = JSON.parse(JSON.stringify(held));
+    const got = await chooseViews(product, { held: disk, ask: s.ask });
+    assert.equal(check(got).state, 'confirmed');
+    assert.equal(s.seen.filter((q) => q.seat === 'choose').length, 2);
+  });

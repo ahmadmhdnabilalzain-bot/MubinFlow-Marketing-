@@ -166,6 +166,10 @@ export const closeReads = (order, artifact, ask) =>
  * base, deps, reasons }. */
 export async function secondRead(c) {
   const { artifact, life, doc, base, deps, reasons } = c;
+  if (!deps.talkAsk) {
+    throw new Error(`second read of ${artifact}: no seat to end its talk `
+      + '(LEDGER 5dg)');
+  }
   const seat = life.signer;
   const submit = (first) => ({ next: { agent: life.prod, kind: 'submit',
     version: doc.record.envelope.version, fix: [first, ...reasons] } });
@@ -178,13 +182,10 @@ export async function secondRead(c) {
   const got = await freshRead({ artifact, seat, order: base.order,
     brief: base.shared, body: doc.record.body, reasons, root: deps.root,
     job: base.job, ask: deps.secondRead });
-  const talkAsk = deps.talkAsk
-    && ((i) => deps.talkAsk(i, JSON.stringify(doc.record.body)));
+  const talkAsk = (i) => deps.talkAsk(i, JSON.stringify(doc.record.body));
   if (got.second) {
-    if (talkAsk) {
-      await closeReads(base.order, artifact, talkAsk);
-      deps.write(deps.file, base.order);
-    }
+    await closeReads(base.order, artifact, talkAsk);
+    deps.write(deps.file, base.order);
     return { why: `make-second-stop: ${seat} returned ${artifact} again `
       + 'after its second read; nothing is sent' };
   }

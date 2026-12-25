@@ -43,14 +43,14 @@ export async function pageTalk(io, deps, state) {
   await seatTalk(state.talks, { id: `read-back/${io.key}`,
     channel: 'read-back', opener: ASKER, answerer: io.seat,
     about: `Is this page the brief the client signed? ${io.task
-      .slice(0, 500)}`, answer: 'The page.', shown, say: sayOf(deps),
+      .slice(0, 500)}`, handed: 'The page is written.', shown, say: sayOf(deps),
     save: hold, again: async (words) => {
       const next = await page(words);
       if (!next) throw new Error('the read-back seat did not answer in the '
         + 'shape asked');
       state.got = next;
       await hold();
-      return 'The page, written again.';
+      return { event: 'The page is written again.' };
     } });
   return { got: state.got, talks: state.talks };
 }

@@ -75,8 +75,12 @@ async function judged(run, { judge, talks, save, up }) {
   if (latestTalk(talks, base)?.state !== 'open') await next();
   const talk = await judgeTalk(talks, { base, channel: 'lettering-judge',
     opener: 'creative-director', answerer: 'graphic-designer',
-    about: `the name "${name}" drawn as lettering`, answer: 'the drawing',
-    look, remake: next, up, save });
+    about: `The name "${name}" drawn as lettering was handed over.`,
+    event: 'opener',
+    look, up, save, remake: async () => {
+      await next();
+      return now.change.why;
+    } });
   return { talk, now };
 }
 

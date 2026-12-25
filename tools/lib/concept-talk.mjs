@@ -4,7 +4,7 @@
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
-import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
+import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
   wasRuled } from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -27,7 +27,8 @@ export const MATTERS = {
   independent: {
     faults: (j) => (j.independent?.ok === false
       ? [j.independent.text] : []),
-    read: (j) => !!j.independent },
+    read: (j) => !!j.independent,
+    passed: (j) => j.independent?.text },
 };
 
 const door = (base, deps) => ({ agent, ...q }) => withUsage({
@@ -42,12 +43,21 @@ async function hearOne(c, j, name, base, deps) {
   const { id, open } = talkFor(c.talks.talks,
     `${base.job}/concept-${name}`, version);
   if (!faults.length && !(open && m.read(j))) return null;
-  const said = `${versionTag(version)} ${faults.join('; ') || 'Passed.'}`;
+  const said = faults.join('; ');
+  const file = `website-concept version ${version}`;
+  const answers = (c.doc.record.envelope.answers ?? [])
+    .map((a) => a.answer).filter(Boolean).join('; ');
+  const seats = doorSeats(door(base, deps), RULING);
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
-    opener: m.opener ?? c.seat, answerer: MAKER, about: said,
-    save: c.talks.save,
-    read: async () => ({ settled: !faults.length, words: said }),
-    again: laterAnswer(version), ...doorSeats(door(base, deps), RULING) });
+    opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
+    about: open ? undefined : said, fact: filedAs(version, file),
+    // content: the words of the call that was read, else the seat is asked
+    read: async (t) => {
+      if (faults.length) return { settled: false, words: said };
+      const own = m.passed?.(j);
+      return own ? { settled: true, words: own } : seats.reread(t);
+    },
+    again: laterAnswer(version, file, answers), ...seats });
 }
 
 /** Moves the matters this judgement touches. { accept } or { reject }
