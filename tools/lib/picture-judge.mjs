@@ -27,7 +27,7 @@ import { afterChanges, heard, pointsOf, roundOf }
   from './picture-remake.mjs';
 import { byRuling, composedTalk, reviewTalk, talksOf }
   from './picture-talk.mjs';
-import { wasRuled } from './talk-seats.mjs';
+import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
@@ -206,7 +206,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const ok = approvedFor(r.text, r.version);
   const talk = await reviewTalk({ file, step, made, jobNumber, deps },
     { ...r, ok, points: pointsOf(r.text) });
-  if (!ok && wasRuled(talk) && talk.state === 'confirmed') {
+  if (!ok && wasRuled(talk) && talk.state === 'confirmed'
+    && spokeOf(talk, r.version)) {
     return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
       deps });
   }

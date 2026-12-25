@@ -10,6 +10,7 @@ import { producedFaults } from './make-facts.mjs';
 import { carriedFaults } from './read-carry.mjs';
 import { readAmbitionFaults } from './ambition-gate.mjs';
 import { signedBriefVersion } from './read-brief.mjs';
+import { makeTalks } from './make-talk.mjs';
 import {
   MAX_RUNS, dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
 } from './make-util.mjs';
@@ -102,12 +103,17 @@ async function reviewRead(w, order, got, base, deps) {
 async function readSigned(w, fileName, order, base, deps) {
   let back;
   const spent = [];
+  const talk = makeTalks(w, READ, READ_WRITER, base, deps, 'client-brief');
   for (let runs = 0; runs + 2 <= MAX_RUNS; runs += 2) {
     const got = await writeRead(w, fileName, base, deps, back);
     if (!got) return;
     const review = await reviewRead(w, order, got, base, deps);
     if (!review) return;
     spent.push(got.run, review.signed ?? review.run);
+    if (review.signed) talk.signedBy(READ_SIGNER);
+    const why = review.signed ? await talk.end()
+      : await talk.returnedBy(READ_SIGNER, review.words);
+    if (why) return refuse([why]);
     if (review.signed) return { got, review: review.signed,
       costUsd: sum(spent) };
     back = { words: review.words, last: got.text };

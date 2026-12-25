@@ -13,12 +13,31 @@ export class TalkWaits extends Error {}
 
 export const versionTag = (version) => `[v ${String(version).slice(0, 12)}]`;
 
+/** Whether a talk already spoke of this version. */
+export const spokeOf = (talk, version) => (talk?.turns ?? [])
+  .some((x) => x.text.startsWith(versionTag(version)));
+
+const family = (id) => (t) => t.id === id || t.id.startsWith(`${id}#`);
+export const talksUnder = (talks, id) => (talks ?? []).filter(family(id));
+
+/** The talk a reading of `version` belongs to: the last one under `id`
+ * while it is open or spoke of this version; else a new one, so an ended
+ * matter never swallows a new fault. */
+export function talkFor(talks, id, version) {
+  const mine = talksUnder(talks, id);
+  const last = mine.at(-1);
+  if (!last) return { id, open: false };
+  return last.state !== 'confirmed' || spokeOf(last, version)
+    ? { id: last.id, open: true }
+    : { id: `${id}#${mine.length + 1}`, open: false };
+}
+
 /** `again` for an answerer that works between readings: its answer is
  * there once the version read differs from the one last faulted. */
 export const laterAnswer = (version) => async (_, t) => {
-  const last = t.turns.filter((x) => ['ask', 'again'].includes(x.kind))
-    .at(-1).text;
-  if (last.startsWith(versionTag(version))) {
+  // a version already faulted, read again, is no new answer
+  if (t.turns.some((x) => ['ask', 'again'].includes(x.kind)
+    && x.text.startsWith(versionTag(version)))) {
     throw new TalkWaits('the new version is not made yet');
   }
   return `${versionTag(version)} made again.`;

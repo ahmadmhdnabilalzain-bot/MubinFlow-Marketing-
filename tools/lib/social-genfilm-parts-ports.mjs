@@ -8,6 +8,7 @@ import { forCall } from './actions.mjs';
 import { withUsage } from './usage.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
 import { filmJudges } from './social-genfilm-people.mjs';
+import { peopleTalks } from './people-talk.mjs';
 import { judgeOf } from './people-verdict.mjs';
 import { pictureModel } from './people-render.mjs';
 import { seatOf, takeOf } from './people-take.mjs';
@@ -64,6 +65,7 @@ export function partsPorts(o, judges = filmJudges(o)) {
   const seat = seatOf(o.job, own.d);
   return inOrderJob(o, {
     price: PRICE.picture,
+    talk: peopleTalks({ job: o.job, dir: o.dir, ask: o.ask }),
     async write(task) {
       const block = forCall({ declared: ['film-prepare'] }).block;
       const r = await seat({ work: 'production-plan',

@@ -382,7 +382,7 @@
    "id": "cards-review",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the ranking seat",
    "answerer": "the card writer",
    "confirm": "the ranker scores the adjusted card: settled or not",
@@ -393,7 +393,9 @@
     "tools/lib/card-expand-step.mjs",
     "tools/lib/card-steps.mjs",
     "tools/lib/card-pictures.mjs",
-    "tools/lib/cards-run.mjs"
+    "tools/lib/cards-run.mjs",
+    "tools/lib/cards-review.mjs",
+    "tools/lib/cards-talk.mjs"
    ]
   },
   {
@@ -421,7 +423,7 @@
    "id": "people-judge",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the people judge",
    "answerer": "the picture or film maker",
    "confirm": "the judge confirms the next take",
@@ -432,7 +434,8 @@
     "tools/lib/social-genfilm-mend.mjs",
     "tools/lib/social-genfilm-parts-ports.mjs",
     "tools/lib/cast-of.mjs",
-    "tools/lib/motion-people.mjs"
+    "tools/lib/motion-people.mjs",
+    "tools/lib/people-talk.mjs"
    ]
   },
   {
@@ -858,6 +861,34 @@
    "sites": [
     "packages/marketing/src/marketing/services/support-answer.ts",
     "packages/marketing/src/marketing/services/talks-s.ts"
+   ]
+  },
+  {
+   "id": "make-return",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the signer of a made document",
+   "answerer": "its maker",
+   "confirm": "the signer signs the mended one, or reads it and says so",
+   "sites": [
+    "tools/lib/visual-flow-make.mjs",
+    "tools/lib/make-read.mjs",
+    "tools/lib/make-talk.mjs"
+   ]
+  },
+  {
+   "id": "concept-edit",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director",
+   "answerer": "the editor's seat",
+   "confirm": "the director takes the edit, or says what must go back",
+   "sites": [
+    "tools/lib/concept-wire.mjs",
+    "tools/lib/concept-edit-talk.mjs",
+    "tools/lib/concept-wire-run.mjs"
    ]
   }
  ],

@@ -365,6 +365,8 @@ export function runTime(runs, k) {
 }
 
 /** The record of the made concept, awaiting the director's sign-off. */
+const talksOfRun = (c) => [...(c.wireTalks ?? []), ...c.talks.talks];
+
 function recordOf(order, runs, c, cost) {
   return { artifact: ART, role: 'creative-director', kind: 'make',
     model: runs.at(-1)?.model ?? 'unknown',
@@ -376,7 +378,7 @@ function recordOf(order, runs, c, cost) {
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
     reviewFile: rel(c.reviews.at(-1).abs),
     reviewFiles: c.reviews.map((x) => rel(x.abs)),
-    ...(c.talks.talks.length ? { talks: c.talks.talks } : {}) };
+    ...(talksOfRun(c).length ? { talks: talksOfRun(c) } : {}) };
 }
 
 /** `make <order> website-concept`: the whole step. `council`: the
@@ -402,7 +404,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
     wire.faults.join(' | ')}`]);
   const five = applyDirections(set.five, wire);
   Object.assign(c, { ctx, directions: directionsBlock(wire,
-    cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '' });
+    cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '',
+    wireTalks: wire.talks });
   c.kept = [...five, ...set.spare];
   c.extra = set.extra;
   // the maker's `artifact_check` runs the gates `judge` runs (am-40)
