@@ -88,7 +88,7 @@ Evidence:
 Gap and fix: Corrections can be filed, but nothing stops client work before
 the build ends. Add a run-start gate on an owner-site flag.
 
-### 4ch. A costing agent; price is five times cost
+### 4ch. Costing by an agent; price is five times cost
 rule, partial (proof P2)
 Evidence:
 - packages/engine/tests/marketing/proposal.test.ts

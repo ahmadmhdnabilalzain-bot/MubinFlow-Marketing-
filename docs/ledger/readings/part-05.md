@@ -138,7 +138,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   a person and every correction logged per agent, which gives the
   first performance score. No client is used for it.
 
-### 4ch. A costing agent (owner, 2026-12-10)
+### 4ch. Costing by an agent (owner, 2026-12-10)
 
 - **Decided**: a 28th agent, the Project Manager (`project-manager`),
   under the Operations Manager. For each package offered it lists
