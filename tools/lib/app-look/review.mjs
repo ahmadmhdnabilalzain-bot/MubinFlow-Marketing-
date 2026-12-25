@@ -15,10 +15,10 @@ const SYSTEM = 'You are the creative director. You look at the pictures '
 
 /** The seat above director and maker, and each side's word that it has
  * the ruling, on this order's own door and meter. */
-export const lookSeats = (ctx) => upSeats(async (role, task) => {
+export const lookSeats = (ctx) => upSeats(async (role, task, _, check) => {
   const { system } = await agentSeat(role);
   return askSeat(ctx, { step: `app-talk-${role}`, role, system, task,
-    judging: true });
+    judging: true, check });
 });
 
 /** { id: [fault] } for the parts named; an empty list passes. */
@@ -35,12 +35,16 @@ export async function directorReview(ctx, { step, what, ids, files, ask,
   return describe ? { faults, shows: out.shows ?? {} } : faults;
 }
 
-/** The record's points: what was returned, with no words of it. A part
- * still faulted after the last round stays open as advice: the owner
- * judges by picking. */
-export function pointsOf(returned, left) {
+/** The words the opener of `talk` confirmed with. */
+export const confirmedBy = (talk) => talk?.turns
+  ?.findLast((x) => x.kind === 'confirm' && x.by === talk.asker)?.text;
+
+/** The record's points: what was returned, each closed with the words its
+ * opener confirmed with (`words[id]`). A part still faulted after the last
+ * round stays open as advice: the owner judges by picking. */
+export function pointsOf(returned, left, words) {
   return returned.map((id) => (left.includes(id)
     ? { id, kind: 'advisory', status: 'open', raisedBy: DIRECTOR }
     : { id, kind: 'blocking', status: 'closed', raisedBy: DIRECTOR,
-      answer: 'made again by its maker and passed', closedBy: DIRECTOR }));
+      answer: words[id], closedBy: DIRECTOR }));
 }

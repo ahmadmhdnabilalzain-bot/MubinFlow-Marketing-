@@ -86,6 +86,7 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   const task = 'Write the full prompt of one picture for this art '
     + `direction. Answer with the prompt only.\n\n${prompt}`;
   const files = takeFiles(o.dir, keyOf(own, task, uploads));
+  const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
   let cost = 0;
   let t;
   for (const [turn, more] of [['place', ''], ['place-again', EMPTY_WORDS]]) {
@@ -95,13 +96,17 @@ export async function placeShot(o, { prompt, uploads = [] }) {
         underage: !seen.ok, ...seen };
     }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
       people: false, role: '' }) });
-    await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask }).heard({
-      key: `place ${task}`, verdict: { ...t.verdict,
-        change: 'people are shown where nobody was asked' },
+    await talk.nobody({ key: `place ${task}`, believed: t.verdict.believed,
       bytes: t.bytes ?? turn });
     cost += t.paid;
     if (t.verdict.believed) break;
   }
+  // the judge's own no refuses a take the age reading passed; with no
+  // take left it goes to the manager above both
+  const key = `place ${task}`;
+  const held = talk.problems([key]).length > 0;
+  const ruled = held || !t.verdict.believed
+    ? await talk.spent({ key }) : undefined;
   if (t.verdict.underage) {
     files.drop?.();
     throw new AgeRefused('the picture may show someone under age');
@@ -109,7 +114,12 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
     files.drop?.();
-    throw new Error('the scene asked with nobody in it still shows people');
+    throw new Error('the scene asked with nobody in it still shows people'
+      + `; ruled: ${ruled}`);
+  }
+  if (held) {
+    files.drop?.();
+    throw new Error(`the judge did not confirm the scene; ruled: ${ruled}`);
   }
   return { ...t, costUsd: cost };
 }

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mendTalk } from './lib/talk-seats.mjs';
+import { mendTalk, upSeats } from './lib/talk-seats.mjs';
+import { standinSeat } from './lib/talk-standin.mjs';
 
-const up = { rule: async () => 'It stays as it is.',
-  have: async () => 'I have it.' };
+const up = upSeats(standinSeat('It stays as it is.'));
 
 /** One run of the channel over faults that stand until `mends` mends. */
 async function run(talks, mends) {
