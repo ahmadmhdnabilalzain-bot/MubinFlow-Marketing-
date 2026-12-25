@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { interactionFaults } from './lib/interaction-check.mjs';
 import { bundle, catalogue, sourceFaults } from './lib/own-module.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
@@ -35,8 +36,11 @@ const run = (t, code, score = 95) => {
   const { dir, file } = page(t);
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
-    if (c.task.startsWith('Rule on')) return { costUsd: 0, text:
-      '{"proceed":false,"words":"not safe enough"}' };
+    if (c.task.includes('"stands"')) return { costUsd: 0, text:
+      ruled('not safe enough', false) };
+    if (c.task.includes('"confirmed"')) {
+      return { costUsd: 0, text: had('I have it.') };
+    }
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
       ? { score, adjustments: score >= 90 ? [] : [{ what:
         'sharper', where: 'the lamp', rule: 'contrast' }] }
@@ -109,11 +113,11 @@ const noted = (t, rewrite, ruling = '', silent = 0) => {
   const ask = async (c) => {
     tasks.push(c.task);
     const say = (x) => ({ costUsd: 0, text: JSON.stringify(x) });
-    if (c.task.startsWith('Rule on')) {
-      return say({ proceed: true, words: ruling });
+    if (c.task.includes('"stands"')) {
+      return say({ stands: true, words: ruling });
     }
-    if (c.task.startsWith('Say in one line')) {
-      return { costUsd: 0, text: 'I have it.' };
+    if (c.task.includes('"confirmed"')) {
+      return { costUsd: 0, text: had('I have it.') };
     }
     if (c.task.startsWith('You wrote the module again')) {
       return say({ words: silent > 1 ? '' : 'the lamp is warmer now' });

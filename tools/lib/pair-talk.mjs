@@ -19,7 +19,7 @@ export async function pairTalk(file, v, { maker, say }) {
   if (had?.ruler && had.state === 'confirmed') return had;
   const talk = await judgeTalk(rec.talks, { base, channel: 'pair-judge',
     opener: 'creative-director', answerer: maker,
-    about: 'our piece judged beside the rival\'s', answer: `round ${v.round}`,
+    about: 'our piece judged beside the rival\'s', handed: `round ${v.round}`,
     look: async () => ({ settled: v.outcome === 'win', words: said(v) }),
     up: upSeats(say), save });
   save();

@@ -9,7 +9,7 @@ import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
 import { withUsage } from './usage.mjs';
 
 const RANKER = 'graphic-designer';
-const RULING = ' Begin with ACCEPT: (the card is shown) or REJECT: (it '
+const RULING = ' stands true: the card is shown; stands false: it '
   + 'is dropped).';
 const GONE = (note) => 'You ranked a card and noted: ' + note + '\nIts '
   + 'writer\'s adjustment was refused by the code gates, so it is out. '
@@ -59,7 +59,7 @@ function talkOn({ state, mend, d, talks }, id, note) {
   const role = d.writerOf(card()).role;
   return settleSoFar(talks, { id: `${d.job}/card-${id}`,
     channel: 'cards-review',
-    opener: RANKER, answerer: role, about: note, answer: answer(),
+    opener: RANKER, answerer: role, about: note, handed: answer(),
     read: async () => {
       if (state.gone.has(id)) {
         return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
@@ -76,9 +76,10 @@ function talkOn({ state, mend, d, talks }, id, note) {
     },
     again: async (words) => {
       await mend([id, words]);
-      return answer();
+      return { event: answer() };
     },
-    ...doorSeats(door(d), RULING) });
+    ...doorSeats(door(d), RULING),
+    act: null });
 }
 
 /** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
@@ -103,7 +104,7 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
       && talk.turns.find((t) => t.kind === 'ruling').text;
     const faults = faultsOf(state, id);
     const accepted = !state.gone.has(id) && (ruling
-      ? /^\s*ACCEPT/i.test(ruling) : !faults.length);
+      ? talk.stands === true : !faults.length);
     if (accepted) {
       const scored = passed(state).find((k) => k.card.id === id);
       kept.push({ ...x, ...scored, card: state.card.get(id) });

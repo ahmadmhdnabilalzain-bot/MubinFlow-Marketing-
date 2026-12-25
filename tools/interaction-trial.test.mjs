@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { AFTER, film, trialOf } from './lib/interaction-trial.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const PLAN = { picked: 'i1', ideas: [{ id: 'i1' }], plan: {},
   behaviours: [{ id: 'o', trigger: 'press', target: '#s' }] };
@@ -43,8 +44,9 @@ const seats = (proceed, looks) => ({ loop: config(), ask: async (c) => {
     looks.push(c.task);
     return { costUsd: 0, text: JSON.stringify(low) };
   }
-  return { costUsd: 0, text: c.task.startsWith('Rule on')
-    ? JSON.stringify({ proceed, words: 'the ruling' }) : 'I have it.' };
+  return { costUsd: 0, text: c.task.includes('"stands"')
+    ? JSON.stringify({ stands: proceed, words: 'the ruling' })
+    : had('I have it.') };
 } });
 const talksOf = (dir) => JSON.parse(fs.readFileSync(path.join(dir,
   'interaction-trial', 'talks.json'), 'utf8'));

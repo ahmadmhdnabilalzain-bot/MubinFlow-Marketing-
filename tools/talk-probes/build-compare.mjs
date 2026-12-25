@@ -10,6 +10,7 @@ import { buildMatchStep } from '../lib/build-match-step.mjs';
 import { fileSha } from '../lib/build-folder.mjs';
 import { buildMatchProblems } from '../lib/build-match.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -33,9 +34,9 @@ const said = (q, verdict) => {
   if (q.step !== 'talk') {
     return JSON.stringify({ verdict, note: 'the headline differs' });
   }
-  return q.task.includes('"proceed"')
-    ? '{"proceed":false,"words":"The page stays held."}'
-    : 'Understood: the page stays held.';
+  if (q.task.includes('did not agree')) return ruled('The page stays held.');
+  return q.task.includes('this ruling')
+    ? had('I have the ruling.') : 'Understood: the page stays held.';
 };
 const seat = (verdict) => async (q) => ({ model: 'claude-opus-5-6',
   costUsd: 0, text: said(q, verdict) });
