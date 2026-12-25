@@ -50,10 +50,12 @@ function judge(c: Cut, items: FloorVerdict[], out: FloorPruned):
   const left = c.g.sites.filter((s) => !gone.has(s));
   const threshold = bad.some((v) => floorIsThreshold(v.why));
   if (threshold || left.length < c.min) {
-    out.refused.push({ id: c.g.id, ok: false, why: `${reasons} | sites `
-      + `left: ${left.join(", ") || "none"} (needs ${c.min})${threshold
-        ? "; a threshold: meet or exceed the numbers the study measured"
-        : ""}` });
+    const found = `sites left: ${left.join(", ") || "none"} (needs ${c.min})${
+      threshold ? "; a threshold: meet or exceed the numbers the study "
+        + "measured" : ""}`;
+    out.refused.push({ id: c.g.id, ok: false, why: `${reasons} | ${found}`,
+      own: bad.map((v) => v.why).join("; "),
+      found: `refused for ${[...gone].join(", ")}; ${found}` });
     return c.g;
   }
   const kept = { ...c.g, sites: left };
@@ -61,6 +63,15 @@ function judge(c: Cut, items: FloorVerdict[], out: FloorPruned):
   out.dropped.push(...bad.map((v) => ({ guideline: c.g.id,
     site: site(v), why: v.why })));
   return kept;
+}
+
+/** A guideline under talk that lost a site: it goes back, with the
+ * checker's reasons for those sites. */
+export function floorSentBack(id: string, x: FloorDropped[]): FloorVerdict {
+  return { id, ok: false,
+    why: x.map((v) => `${v.site}: ${v.why}`).join("; "),
+    own: x.map((v) => v.why).join("; "),
+    found: `refused for ${x.map((v) => v.site).join(", ")}` };
 }
 
 /** Prunes `d` by the verdicts on its items (`guideline@site`); a

@@ -96,4 +96,18 @@ describe("floor-guide: turns in the seats' own words", () => {
     expect(asked[1]).toContain("broke the shape");
     expect(r.turns("ruling")).toEqual(["it names no number"]);
   });
+  it("files the checker's reasons alone, and tells the ruler the rest",
+    async () => {
+      const ruler = rulerOn();
+      const prompts = changing(ruler, () => false, () => {});
+      const r = await run(true, { ruler });
+      const own = "vague: it names no number a gate can read";
+      for (const text of [...r.turns("ask"), ...r.turns("again")]) {
+        expect(text).toBe(`${own}; ${own}`);
+      }
+      expect(r.turns("again")).toHaveLength(3);
+      expect(r.turns("event")).toEqual([]);
+      expect(prompts[0]).toContain(
+        "refused for family.co, hilos.sh; sites left: none (needs 2)");
+    });
 });

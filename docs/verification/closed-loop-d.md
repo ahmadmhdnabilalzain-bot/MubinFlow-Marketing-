@@ -146,21 +146,17 @@ the ruler's words.
 
 ```
 set accepted; talk confirmed
-web-developer ask: family.co: vague: it names no number a gate can read;
-  hilos.sh: vague: it names no number a gate can read | sites left: none
-  (needs 2)
+web-developer ask: vague: it names no number a gate can read; vague: it names
+  no number a gate can read
 creative-director answer: I named the number the gate reads.
-web-developer again: family.co: vague: it names no number a gate can read;
-  hilos.sh: vague: it names no number a gate can read | sites left: none
-  (needs 2)
+web-developer again: vague: it names no number a gate can read; vague: it
+  names no number a gate can read
 creative-director answer: I named the number the gate reads.
-web-developer again: family.co: vague: it names no number a gate can read;
-  hilos.sh: vague: it names no number a gate can read | sites left: none
-  (needs 2)
+web-developer again: vague: it names no number a gate can read; vague: it
+  names no number a gate can read
 creative-director answer: I named the number the gate reads.
-web-developer again: family.co: vague: it names no number a gate can read;
-  hilos.sh: vague: it names no number a gate can read | sites left: none
-  (needs 2)
+web-developer again: vague: it names no number a gate can read; vague: it
+  names no number a gate can read
 managing-director ruling: as shown
 web-developer confirm: I have the ruling on general-speed.
 creative-director confirm: I have the ruling on general-speed.

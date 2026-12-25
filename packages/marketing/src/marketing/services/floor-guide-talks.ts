@@ -43,6 +43,8 @@ export class FloorTalks {
   /** The guideline as it was refused last: what a ruling keeps. */
   private readonly stands = new Map<string, MarketingFloorGuideline>();
   private readonly ruled = new Map<string, boolean>();
+  /** What code itself found on a refusal: the ruler is told it. */
+  private readonly found = new Map<string, string | undefined>();
 
   constructor(private readonly now: () => string) {}
 
@@ -112,11 +114,11 @@ export class FloorTalks {
     refused: FloorVerdict[], last: boolean, ask: FloorTalkAsk):
     Promise<void> {
     const byId = new Map(floorAllGuidelines(draft).map((g) => [g.id, g]));
-    const bad = new Map(refused.map((v) => [v.id, v.why]));
+    const bad = new Map(refused.map((v) => [v.id, v]));
     const gone = this.answeredIds().filter((id) => !byId.has(id));
     const dropped = await this.askGone(gone, ask);
     for (const v of dropped) {
-      if (!v.ok) bad.set(v.id, v.why);
+      if (!v.ok) bad.set(v.id, v);
     }
     const passed = [...items, ...dropped].filter((v) => v.ok);
     for (const id of this.answeredIds()) {
@@ -126,7 +128,7 @@ export class FloorTalks {
       this.put(id, marketingTalkConfirm(this.talks.get(id)!,
         FLOOR_TALK_CHECKER, whole(why), this.now()));
     }
-    for (const [id, why] of bad) this.refuse(id, why, byId.get(id), last);
+    for (const [id, v] of bad) this.refuse(v, byId.get(id), last);
   }
 
   private async askGone(ids: string[], ask: FloorTalkAsk):
@@ -142,8 +144,10 @@ export class FloorTalks {
     return got.map((v) => ({ ...v, id: v.id.split("@")[0]! }));
   }
 
-  private refuse(id: string, why: string,
+  /** The checker's turn holds its own sentences and no code's. */
+  private refuse(v: FloorVerdict,
     g: MarketingFloorGuideline | undefined, last: boolean): void {
+    const id = v.id, why = v.own ?? v.why;
     if (g !== undefined) this.stands.set(id, g);
     const t = this.talks.get(id);
     if (t === undefined || t.state === "confirmed") {
@@ -154,6 +158,7 @@ export class FloorTalks {
       this.put(id, marketingTalkAgain(t, FLOOR_TALK_CHECKER, whole(why),
         this.now()));
     }
+    this.found.set(id, v.found);
     const next = this.talks.get(id)!;
     if (last && next.ruler === undefined) {
       this.talks.set(id, { ...next, ruler: FLOOR_TALK_RULER });
@@ -167,6 +172,7 @@ export class FloorTalks {
     const ids = up.map((t) => t.id);
     const cases = up.map((t) => ({ id: t.id,
       guideline: this.stands.get(t.id) ?? "already dropped",
+      found: this.found.get(t.id),
       turns: t.turns!.map((x) => ({ by: x.by, kind: x.kind,
         text: clip(x.text, 300) })) }));
     const got = await ask("ruler", `TALKS:\n${JSON.stringify(cases)}\n\n`

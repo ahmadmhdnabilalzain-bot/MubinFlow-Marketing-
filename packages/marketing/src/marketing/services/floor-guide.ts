@@ -37,7 +37,7 @@ import {
   MARKETING_FLOOR_ONE_CALL_CHARS,
 } from "./floor-guide-parts";
 import { floorAllGuidelines, floorCheckBatches } from "./floor-guide-check";
-import {
+import { floorSentBack,
   floorPrune, type FloorDropped, type FloorPruned,
 } from "./floor-guide-prune";
 import {
@@ -236,8 +236,8 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     const under = new Set(talks.answeredIds());
     const back = pruned.dropped.filter((x) => under.has(x.guideline));
     const sent = [...pruned.refused, ...[...new Set(back.map((x) =>
-      x.guideline))].map((id) => ({ id, ok: false, why: back.filter((x) =>
-      x.guideline === id).map((x) => `${x.site}: ${x.why}`).join("; ") }))];
+      x.guideline))].map((id) => floorSentBack(id, back.filter((x) =>
+      x.guideline === id)))];
     for (const x of back) known.delete(x.guideline);
     await talks.verdicts(draft, pruned.items, sent, last, say);
     await talks.rule(say);
