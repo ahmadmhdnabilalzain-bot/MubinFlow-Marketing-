@@ -91,7 +91,7 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
   if (!now.ok || !ms.ok) return "none";
   for (const m of ms.records) await open(e, m.record, now.instant);
   if (await marketingTalksTakeUp(e.ports.store, client,
-    now.instant, e.ports.notify) > 0) return "went";
+    now.instant) > 0) return "went";
   const todo = await waiting(e, client, period, w);
   const most = marketingParallelOf(e.options.parallel
     ?? MARKETING_PARALLEL_DEFAULT);

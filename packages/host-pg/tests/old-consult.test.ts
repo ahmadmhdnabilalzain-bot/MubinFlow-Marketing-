@@ -54,4 +54,19 @@ describe("an old consult row in the database", () => {
     expect(await marketingTalkHold(store, C, "C-0001-J002"))
       .toContain(ID);
   });
+
+  it("naming a seat no roster holds: read, held, kept by name", async () => {
+    const { host, db } = await freshHost();
+    await db.query("insert into records (client, collection, key, version, "
+      + "record) values ($1, 'consult', $2, 1, $3)", [C, ID,
+      JSON.stringify({ id: ID, client: C, asker: "ghost-seat",
+        to: "other-ghost", askerTask: "gone", consultTask: "gone-too",
+        n: 1, question: "Which one?", state: "open",
+        askedAt: "2026-12-21T10:00:00.000Z" })]);
+    const got = await host.ports.store.get(C, "consult", ID);
+    expect(got.ok && got.record.was)
+      .toEqual({ asker: "ghost-seat", to: "other-ghost" });
+    expect(await marketingTalkHold(host.ports.store, C))
+      .toContain("ghost-seat");
+  });
 });

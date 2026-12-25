@@ -110,8 +110,9 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
       + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
-      + `${marketingTalkWaits(r.record).join(", ")
-        || `${r.record.asker} to ask it anew`})`).join("; ");
+      + `${marketingTalkWaits(r.record).join(", ") || (r.record.was
+        ? `a person: ${Object.values(r.record.was)} left the roster`
+        : `${r.record.asker} to ask it anew`)})`).join("; ");
 }
 
 /** The task for `who` to make its move of a talk, made once. */

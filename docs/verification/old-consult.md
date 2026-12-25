@@ -11,8 +11,10 @@ and is never written that way again. The journal is not rewritten.
 - One that names a delivered or closed job is free. One with no job
   number is the client's: it holds every order not delivered, now or
   later, until asked anew and confirmed.
-- A missing asker task frees nothing: the same seat asks anew. No seat
-  has been removed from the roster, so no successor is mapped.
+- A missing asker task frees nothing: the same seat asks anew. A seat
+  no roster holds is kept under `was`, never asks, and the talk stays
+  held. No successor is mapped. Either way the operations manager is
+  told once, by talk and order, with a task.
 - Tests: `tools/old-consult.test.mjs`, `old-consult-ruling.test.mjs`,
   `packages/host-pg/tests/old-consult.test.ts`.
 

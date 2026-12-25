@@ -4,6 +4,7 @@
 // channels and turns. The store runs it on every read, and a journal's
 // replay on every record it plays. Nothing on disk is rewritten.
 // A record that is not of an old shape comes back untouched.
+import { MarketingAgentId } from "@payroll/contract";
 import { z } from "zod";
 
 const Order = z.looseObject({
@@ -38,11 +39,19 @@ const Consult = z.strictObject({ id: z.string(), client: z.string(),
   answeredAt: z.string().optional() });
 
 /** It had no turns, and is given none: nobody said a word in it that
- * the talk rule can count. */
+ * the talk rule can count. A seat it names that has left the roster is
+ * kept under `was`, and a seat that reads stands in its place. */
 function consult(r: unknown): unknown {
   const c = Consult.safeParse(r);
-  return c.success ? { ...(r as object), channel: "consult", turns: [] }
-    : r;
+  if (!c.success) return r;
+  const gone = (id: string) => !MarketingAgentId.safeParse(id).success;
+  const { asker, to } = c.data;
+  const was = { ...(gone(asker) ? { asker } : {}),
+    ...(gone(to) ? { to } : {}) };
+  return { ...(r as object), channel: "consult", turns: [],
+    ...(was.asker ? { asker: "operations-manager" } : {}),
+    ...(was.to ? { to: "account-manager" } : {}),
+    ...(was.asker || was.to ? { was } : {}) };
 }
 
 function order(r: unknown): unknown {

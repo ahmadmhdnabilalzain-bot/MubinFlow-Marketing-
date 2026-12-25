@@ -6,7 +6,7 @@
 import {
   marketingTalkBefore, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { type MarketingNotify, type MarketingStoreOps } from "../ports";
+import { type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 
 /** The id of the talk that asks an old question anew. */
@@ -67,19 +67,38 @@ export async function marketingTalkOldPast(ops: MarketingStoreOps,
   return past;
 }
 
-/** A lost asker's task is damaged data: the order stays held, and the
- * operator is told once, by the talk and every order it holds. */
-export async function marketingTalkOldLost(ops: MarketingStoreOps,
-  notify: MarketingNotify, c: MarketingTalk) {
-  if ((await ops.get(c.client, "task", c.askerTask)).ok) return;
-  const jobs = await ops.list(c.client, "job");
+/** The orders not delivered or closed; none at all when every one is. */
+async function open(ops: MarketingStoreOps, client: string) {
+  const jobs = await ops.list(client, "job");
   const held: string[] = [];
   for (const { record: j } of jobs.ok ? jobs.records : []) {
-    if (!await shipped(ops, c.client, j.number)) {
-      held.push(j.order ?? j.number.toLowerCase());
+    if (!await shipped(ops, client, j.number)) {
+      held.push(j.order ?? j.number);
     }
   }
-  await notify.put(c.client, { to: { kind: "operator" },
-    kind: "operator-advice", refersTo: [c.id, ...held],
-    idempotencyKey: `talk-task-lost-${c.id}` });
+  if (held.length > 0) return held.join(", ");
+  return jobs.ok && jobs.records.length > 0 ? null : "no job yet";
+}
+
+/** The old talks that hold an order by damage (the asker's task lost, a
+ * seat gone from the roster), each with what to say of it. */
+export async function marketingTalkOldStuck(ops: MarketingStoreOps,
+  all: MarketingTalk[]) {
+  const out: { talk: MarketingTalk; says: string }[] = [];
+  for (const c of all.filter(marketingTalkBefore)) {
+    const anew = all.find((t) =>
+      t.id === marketingTalkAnewId(c.client, c.id));
+    const lost = !(await ops.get(c.client, "task", c.askerTask)).ok;
+    if (anew?.state === "confirmed" || !(lost || c.was)) continue;
+    const job = await named(ops, c);
+    if (job !== undefined && await shipped(ops, c.client, job)) continue;
+    const held = await open(ops, c.client);
+    if (held === null) continue;
+    const why = c.was
+      ? `it names ${Object.values(c.was).join(" and ")}, not on the roster`
+      : `the task of ${c.asker}, which asked it, is lost`;
+    out.push({ talk: c,
+      says: `Talk ${c.id} holds delivery: ${why}. Orders: ${held}.` });
+  }
+  return out;
 }

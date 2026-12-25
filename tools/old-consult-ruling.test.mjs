@@ -35,7 +35,7 @@ const old = (state) => ({ id: ID, client: C, asker: 'operations-manager',
     ? { answer: 'Version nine.', answeredAt: WHEN } : {}) });
 
 /** `named`: the job the asker's task names; `lost`: it has no task. */
-async function world(state, { named, lost } = {}) {
+async function world(state, { named, lost, seat } = {}) {
   const store = marketingMemoryStore();
   const put = async (c, r) => {
     const w = await store.create(C, c, r);
@@ -44,7 +44,8 @@ async function world(state, { named, lost } = {}) {
   const job = (number, n, order) => put('job', { client: C, number, n,
     kind: 'website', title: 'Site', order, openedBy: BY,
     openedAt: `2026-12-${17 + n * 4}T09:00:00.000Z` });
-  await put('consult', marketingUpgradeStored('consult', old(state)));
+  await put('consult', marketingUpgradeStored('consult',
+    seat ? { ...old(state), asker: seat } : old(state)));
   await job(J1, 1, 'o-first');
   await put('task', { id: lost ? T_ANS : T_ASK, client: C,
     agent: lost ? 'account-manager' : 'operations-manager',
@@ -114,20 +115,34 @@ for (const state of ['open', 'answered']) {
   });
 }
 
-const { marketingMemoryNotify } = await at(
-  'marketing/src/marketing/memory/notify.ts');
+/** What the operations manager has been told: its talks and its tasks. */
+async function told(store) {
+  const t = (await store.list(C, 'consult', (c) => c.channel
+    === 'escalation' && c.to === 'operations-manager')).records;
+  const k = (await store.list(C, 'task', (x) => x.agent
+    === 'operations-manager' && x.state === 'queued')).records;
+  return { talks: t.map((r) => r.record), tasks: k.length };
+}
 
-test('a lost asker task is told once, by talk and order', async () => {
-  const { store, delivered, later } = await world('open', { lost: true });
-  await delivered();
-  await later();
-  const notify = marketingMemoryNotify(
-    { now: async () => ({ ok: true, instant: NOW }) },
-    () => crypto.randomUUID());
-  await marketingTalksTakeUp(store, C, NOW, notify);
-  await marketingTalksTakeUp(store, C, NOW, notify);
-  const l = await notify.list(C, { kind: 'operator' });
-  assert.equal(l.ok && l.items.length, 1);
-  assert.equal(l.items[0].kind, 'operator-advice');
-  assert.deepEqual(l.items[0].refersTo, [ID, 'o-next']);
-});
+for (const [name, opts, seat] of [['a lost asker task', { lost: true }],
+  ['a seat not on the roster', { lost: true }, 'ghost-seat']]) {
+  test(`${name}: the operations manager is told once`, async () => {
+    const { store, delivered, later } = await world('open',
+      { ...opts, seat });
+    await delivered();
+    await marketingTalksTakeUp(store, C, NOW);
+    if (seat) assert.equal((await told(store)).talks.length, 0);
+    await later();
+    assert.match(await held(store, J2), /not delivered/);
+    assert.equal(await held(store, J1), '');
+    await marketingTalksTakeUp(store, C, NOW);
+    await marketingTalksTakeUp(store, C, NOW);
+    const t = await told(store);
+    assert.equal(t.talks.length, 1);
+    assert.equal(t.tasks, 1);
+    assert.ok(t.talks[0].question.includes(ID));
+    assert.ok(t.talks[0].question.includes('o-next'));
+    assert.equal(t.talks[0].noHold, true);
+    assert.equal((await anew(store)).length, seat ? 0 : 1);
+  });
+}

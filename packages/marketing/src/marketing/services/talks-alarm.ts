@@ -61,3 +61,26 @@ export async function marketingAlarmAnswered(tx: Tx, a: MarketingAlarm,
     at.now);
   return m.ok ? marketingTalkFollow(tx, m.talk, got.version, at) : null;
 }
+
+/** A talk that holds an order by damage goes up to the operations
+ * manager on the same road, once, with its task. It holds nothing. */
+export async function marketingTalkStuck(store: MarketingStore,
+  client: string, stuck: string, says: string,
+  at: { now: string; period: string | undefined }): Promise<boolean> {
+  const id = marketingKeyedId("talk", client, "stuck", stuck);
+  const r = await store.transaction(client, async (tx) => {
+    if ((await tx.get(client, "consult", id)).ok) return marketingOk({});
+    const t = marketingTalkOpen({ id, client, channel: "escalation",
+      opener: "account-manager", to: "operations-manager",
+      question: marketingToldCut(says, 400), noHold: true }, at.now);
+    const w = await tx.create(client, "consult", t);
+    const got = await tx.get(client, "consult", id);
+    if (!w.ok || !got.ok) {
+      return marketingRefuse("store-failed", "not told");
+    }
+    if (at.period === undefined) return marketingOk({});
+    return await marketingTalkFollow(tx as Tx, got.record, got.version,
+      { now: at.now, period: at.period }) ?? marketingOk({});
+  });
+  return r.ok;
+}

@@ -7,14 +7,15 @@ import {
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
-  type MarketingStoreOps, type MarketingNotify,
+  type MarketingStoreOps,
 } from "../ports";
 import { marketingHandOverLeft } from "./talks-a";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
 import {
-  marketingTalkAnewId, marketingTalkOldLost, marketingTalkOldOwed,
+  marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
+import { marketingTalkStuck } from "./talks-alarm";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -95,13 +96,17 @@ async function anew(tx: Tx, old: MarketingTalk, now: string) {
 
 /** Every such question of a client; how many were asked anew. */
 async function askAnew(store: MarketingStore, client: string,
-  now: string, notify?: MarketingNotify): Promise<number> {
+  now: string): Promise<number> {
   const l = await store.list(client, "consult");
-  const owed = l.ok ? await marketingTalkOldOwed(store,
-    l.records.map((r) => r.record)) : [];
+  const all = l.ok ? l.records.map((r) => r.record) : [];
+  for (const { talk, says } of await marketingTalkOldStuck(store, all)) {
+    const { period } = await whereAsked(store as Tx, talk, now);
+    await marketingTalkStuck(store, client, talk.id, says, { now, period });
+  }
   let done = 0;
-  for (const record of owed) {
-    if (notify) await marketingTalkOldLost(store, notify, record);
+  // a seat that left the roster can ask nothing: the talk stays held
+  for (const record of await marketingTalkOldOwed(store, all)) {
+    if (record.was) continue;
     const r = await store.transaction(client, async (tx) =>
       marketingOk({ done: await anew(tx as Tx, record, now) }));
     if (r.ok && r.done) done += 1;
@@ -113,10 +118,10 @@ async function askAnew(store: MarketingStore, client: string,
  * came as the run ended, a report still owed): asked again on a talk
  * task, which the orchestrator then runs. How many were. */
 export async function marketingTalksTakeUp(ops: MarketingStore,
-  client: string, now: string, notify?: MarketingNotify): Promise<number> {
+  client: string, now: string): Promise<number> {
   const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return 0;
-  let taken = await askAnew(ops, client, now, notify);
+  let taken = await askAnew(ops, client, now);
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));
