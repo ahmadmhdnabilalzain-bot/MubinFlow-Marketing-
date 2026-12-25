@@ -210,6 +210,7 @@ export function assemble(role, root = REPO, opts = {}) {
 /** What the usage line records of what a call carried. */
 export const recordOf = (k) => ({ agent: k.agent, rules: k.rules,
   rulesVersion: k.rules.version, briefHash: k.brief?.sha256 ?? null,
+  ...(k.makerPages ? { makerPages: k.makerPages } : {}),
   ...(k.brief ? { brief: k.brief } : {}) });
 
 /** The system prompt with the door's text appended; `own` is the

@@ -36,12 +36,13 @@ import { outsiderCall } from "./outsider-door.mjs";
 import { cardKnowledge, cardWriteCall } from "./card-write.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { takeRecord } from "./prompt-record.mjs";
+import { makerPages } from "./maker-pages.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
 import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
 import {
-  assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
+  assemble, checkOutput, REPO, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
 import { answerFaults } from './door-lines.mjs';
 import { PROMPT_MAX, READER_SYSTEMS, readerList }
@@ -377,10 +378,13 @@ function toLine(c, r, e, o) {
 export function doorOf(c, dir) {
   const order = c.order ?? readOrderId(dir) ?? undefined;
   try {
-    return assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
-      blind: c.blind,
+    const k = assemble(c.role, undefined, { jobsRoot: c.root,
+      step: c.step, blind: c.blind,
       service: c.services ?? c.service ?? readService(dir), order,
       preBrief: c.preBrief, gate: c.gate });
+    const pages = makerPages(c, { order, root: REPO });
+    return pages.block ? { ...k, guides: pages.block,
+      makerPages: pages.files, stepGuides: pages.fixed } : k;
   } catch (err) {
     if (err instanceof DoorRefusal) {
       fs.appendFileSync(path.join(dir, "door-refusals.jsonl"),
