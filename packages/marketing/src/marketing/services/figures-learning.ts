@@ -70,7 +70,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
-  if (got.record.closedAt !== undefined) {
+  // one sent up waits for its answer even when the cause went away
+  if (got.record.closedAt !== undefined
+    && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
   if (got.record.answer !== undefined) {

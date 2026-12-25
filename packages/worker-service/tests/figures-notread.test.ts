@@ -57,6 +57,13 @@ describe("days not read", () => {
     const first = (await alarms(store))[0];
     expect(first.escalatedTo).toBe("operations-manager");
     expect(first.escalatedAt).toBeTruthy();
+    // sent up as a talk that waits for the operations manager
+    const talks = async () => {
+      const l = await deps.store.list(C, "consult");
+      return l.ok ? l.records.map((r: any) => r.record) : [];
+    };
+    expect(await talks()).toMatchObject([{ asker: "account-manager",
+      to: "operations-manager", state: "open" }]);
     t.now = at("2026-11-12");
     expect(await escalateAlarms(deps, C)).toBe(0);
     t.now = at("2026-11-20");
@@ -79,9 +86,10 @@ describe("days not read", () => {
       const closed = await alarms(store);
       expect(closed).toHaveLength(1);
       expect(closed[0].closedAt).toBeTruthy();
-      // a closed alarm calls for no step, and can no longer be answered
+      // this one was sent up, so its talk still waits for the operations
+      // manager's own words: the cause going away is no answer
       expect(await marketingFigureSteps(store, C, "2026-11", at("2026-11-08")))
-        .toEqual([]);
+        .toMatchObject([{ by: "operations-manager" }]);
       t.readable = false;
       for (let i = 0; i < 4; i++) {
         t.now = at(dayPlus("2026-11-08", i));

@@ -6,7 +6,7 @@ import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
 } from "@payroll/engine/marketing";
 import {
-  marketingAnswerAlarm, marketingToldCut,
+  marketingAlarmUp, marketingAnswerAlarm, marketingToldCut,
 } from "@payroll/marketing/marketing";
 import type { FigureDeps } from "./figures-deps";
 import { createOnce, upsert } from "./figures-store";
@@ -35,19 +35,26 @@ export async function answerAlarm(d: FigureDeps, client: string,
 }
 
 /** Sends each unanswered alarm past its time to the operations manager,
- * once. Returns how many it sent up. */
+ * once, as a talk; a talk a crash lost is made here too. Returns how
+ * many it sent up. */
 export async function escalateAlarms(d: FigureDeps, client: string):
   Promise<number> {
   const all = await d.store.list(client, "alarm");
   if (!all.ok) return 0;
   const now = await d.now();
   let n = 0;
-  for (const a of marketingAlarmsToEscalate(
-    all.records.map((r) => r.record), now)) {
+  const records = all.records.map((r) => r.record);
+  for (const a of marketingAlarmsToEscalate(records, now)) {
     const r = await upsert(d.store, client, "alarm",
       marketingAlarmKey(a), { ...a, escalatedAt: now,
         escalatedTo: "operations-manager" });
     if (r.ok) n += 1;
+    if (r.ok) await marketingAlarmUp(d.store, a, now);
+  }
+  for (const a of records) {
+    if (a.escalatedAt !== undefined && a.answer === undefined) {
+      await marketingAlarmUp(d.store, a, now);
+    }
   }
   return n;
 }
