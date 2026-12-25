@@ -112,7 +112,8 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     const done = (status: PanelResult["status"], risks: RiskHit[]): Read =>
       ({ status, rounds: round - 1, lines: cur.lines, findings, risks,
         records, costMicros: cost(records) });
-    const end = async (res: Read, seen?: Round): Promise<PanelResult> => {
+    const end = async (res: Read, seen?: Round):
+      Promise<PanelResult> => {
       // an open talk nobody answered goes up: no word is made for anyone
       const lifted = res.status !== "passed" || await talks.held() !== null
         ? await talks.finish(o.ruler, () => now().toISOString()) : null;

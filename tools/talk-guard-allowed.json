@@ -61,29 +61,24 @@
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
   {
-    "file": "tools/lib/social-direct.mjs",
-    "line": "await received(talksOf(c, o).talks, { channel: 'direction',",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/social-direct.mjs",
-    "line": "await received(talks, {",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/social-directions.mjs",
-    "line": "await received(talks, {",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
     "file": "tools/lib/made-talk.mjs",
     "line": "read, again,",
     "reason":
       "again files the maker's own reply; its literals are the task sent" },
   {
+    "file": "packages/worker-service/src/ads-talk.ts",
+    "line":
+      "?? { creatives: await make(), talks: [], shown: [] };",
+    "reason":
+      "A new record only; kept talks are taken up (ads-talk.test)." },
+  {
     "file": "packages/host-prod/src/team-talk.ts",
     "line": "await marketingTeamTalkRun(d.store, client,",
     "reason":
-      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" },
+      "seats.decide carries the ruling out in the run (team-decide.test)." },
   {
     "file": "packages/host-prod/src/team-decide.ts",
     "line": "await runTeamTalks(d, queue);",
     "reason":
-      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" } ]
+      "Returns nothing; team-talk acts on rulings (team-decide.test)." }
+]

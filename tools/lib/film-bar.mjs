@@ -45,8 +45,8 @@ const OPENER = 'creative-director';
 
 // the makes are used up by the time a ruling comes: it ends the talk,
 // never the bar, and the Account Manager is told
-const ruledHold = (dir, id, why) => heldError(tellHeld(dir,
-  `film-bar/${id}`, held(why).message, null, OPENER));
+const ruledHold = (dir, id, why, job) => heldError(tellHeld(dir,
+  `film-bar/${id}`, held(why).message, job, OPENER));
 const MAKER = 'film-editor';
 
 // the judge opened this talk when a film failed; it is confirmed by its
@@ -90,7 +90,8 @@ async function barTalk({ record, out, bar, d, save }) {
 /** The film compared with the bar and the record filed beside it, or the
  * film held. The judge's talk with the maker is kept in that record; a
  * ruling ends the talk, never the bar. Returns { file, aspects }. */
-export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
+export async function comparedWithBar({ out, id, dir, d, job,
+  bar = readBar() }) {
   if (!d.compareBar) throw held('this host has no watch to compare with');
   const got = await d.compareBar(out, bar.aspects.map((a) => ({ id: a.id,
     bar: text(a.bar) })));
@@ -104,7 +105,9 @@ export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
   const { ruling, open } = await barTalk({ record, out, bar, d, save });
   // the bar's own fault is told first; a talk left open holds as well
   const why = barFault(record, out, bar) || open;
-  if (why && ruling) throw ruledHold(dir, id, `${why}; ruled: ${ruling}`);
+  if (why && ruling) {
+    throw ruledHold(dir, id, `${why}; ruled: ${ruling}`, job);
+  }
   if (why) throw held(why);
   return { file: name, aspects: record.aspects };
 }

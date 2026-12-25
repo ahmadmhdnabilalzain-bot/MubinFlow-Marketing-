@@ -30,7 +30,9 @@ const READER = "quality-reviewer", WRITER = "copywriter";
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[];
   /** The rulings the ads are already redone to: talk#number. */
-  redone?: string[] };
+  redone?: string[];
+  /** The ads each seat has been shown (core). */
+  shown: string[] };
 export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
   read: PanelRead; now: () => string; form: AdsFilled };
@@ -186,8 +188,8 @@ export const talkHeld = (t: MarketingTalk | undefined, r: Read) =>
 export async function talkedAds(o: AdsTalkRun,
   make: () => Promise<AdsCreative[]>): Promise<AdsTalks> {
   const kept = await o.env.records.get<AdsTalks>(ADS_TALKS, o.key);
-  const state = (kept ?? { creatives: await make() }) as AdsTalks;
-  state.talks ??= [];
+  const state = kept
+    ?? { creatives: await make(), talks: [], shown: [] };
   const save = () => o.env.records.put(ADS_TALKS, o.key, state);
   await save();
   for (let n = 0; n < state.creatives.length; n++) {
