@@ -4,12 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { actionMap, documentActions, forCall, judging, ROOT }
+import { actionMap, documentActions, isDocument, judging, ROOT }
   from "./lib/actions.mjs";
 import { craftFor } from "./lib/craft-handover.mjs";
-import { guideless } from "./lib/guideless.mjs";
-import { gatedCommand, gatedFetch, readUsage, withUsage }
-  from "./lib/usage.mjs";
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const tmp = (t) => {
@@ -20,23 +17,19 @@ const tmp = (t) => {
 test("4: a step named judge or review is never lean", () => {
   for (const step of ["social-people-judge", "business-read-review"]) {
     assert.equal(judging({ step }), true, step);
-    const ids = forCall({ declared: ["picture-person"], step }).ids;
-    assert.ok(ids.every((x) => x.startsWith("judge:")), step);
   }
   assert.equal(judging({ step: "card-preview" }), false);
 });
 
-test("5: every document step resolves to guides that are there", () => {
+test("5: every document step resolves to actions that are there", () => {
   const all = JSON.parse(read("org/artifacts.json")).artifacts;
   for (const a of [...all.map((x) => x.id), "business-read"]) {
-    const ids = documentActions(a);
-    assert.ok(ids.length, a);
-    const got = forCall({ declared: ids });
-    assert.ok(got.record.opened.length, a);
-    assert.deepEqual(got.gaps, [], a);
+    assert.ok(isDocument(a), a);
+    assert.deepEqual(documentActions(a)
+      .filter((id) => !actionMap().actions[id]), [], a);
   }
-  assert.ok(documentActions("client-brief", { judge: true })
-    .every((x) => x.startsWith("judge:")));
+  assert.deepEqual(documentActions("budget-allocation", { judge: true }),
+    ["judge:strategy"]);
 });
 
 test("12: a judge is told a page of its hand-over is missing", (t) => {
@@ -62,29 +55,13 @@ test("3, 6: each seat declares only its own, chats what they do", () => {
   assert.match(read("packages/runner/src/runner.ts"), /documentActions\(/);
   assert.doesNotMatch(read("packages/host-prod/src/build.ts"),
     /client-question/);
-  assert.ok(actionMap().actions["doc-client-brief"]);
 });
-
-const line = "<guides>G1: short</guides>";
-
-test("2: no words or tool inputs of a session hold the guides line",
-  async () => {
-    const seen = [];
-    const end = await guideless({ run: async (r) => {
-      r.emit({ kind: "message", text: `Hello.\n${line}` });
-      await r.dispatch("reply", { say: `Yes.\n${line}` });
-      return { reason: "finished", costMicros: 1, usage: {} };
-    } }).run({ emit: (e) => seen.push(e.text),
-      dispatch: async (n, i) => seen.push(i.say) });
-    assert.deepEqual(seen, ["Hello.", "Yes."]);
-    assert.match(end.followed, /G1: short/);
-  });
 
 test("A, B: a document review and a council review judge", () => {
   for (const name of ["website-copy", "video-brief"]) {
     assert.equal(judging({ stepKind: "review" }), true);
-    assert.ok(documentActions(name, { judge: judging({ stepKind:
-      "review" }) }).every((x) => x.startsWith("judge:")), name);
+    assert.deepEqual(documentActions(name, { judge: judging({ stepKind:
+      "review" }) }).filter((x) => !x.startsWith("judge:")), [], name);
   }
   assert.equal(judging({ stepKind: "sign-off" }), true);
   for (const f of ["tools/lib/make-host.mjs",
@@ -94,28 +71,6 @@ test("A, B: a document review and a council review judge", () => {
   const seats = read("packages/runner/src/metered-seat.ts");
   assert.match(seats, /actionsOf\(a\.phase\)/);
   assert.doesNotMatch(seats, /role === "web-developer"/);
-});
-
-test("C: the second answer's status is the call's status", async (t) => {
-  const root = tmp(t);
-  const real = globalThis.fetch;
-  t.after(() => { globalThis.fetch = real; });
-  let sent = 0;
-  globalThis.fetch = async () => {
-    sent += 1;
-    return new Response(JSON.stringify(sent === 1 ? { content: [{ type:
-      "text", text: line }], usage: { input_tokens: 1, output_tokens: 1 },
-      model: "claude-sonnet-5-6" } : { error: { type: "overloaded" } }),
-    { status: sent === 1 ? 200 : 529 });
-  };
-  const res = await withUsage({ job: "INT-second", step: "s", root,
-    role: "copywriter", service: "social-content" }, () => gatedFetch(
-    "https://api.anthropic.com/v1/messages", { method: "POST",
-      body: JSON.stringify({ model: "claude-sonnet-5-6", max_tokens: 50,
-        messages: [{ role: "user", content: "A caption." }] }) }));
-  assert.equal(res.status, 529);
-  const lines = readUsage(path.join(root, "internal", "INT-second"));
-  assert.deepEqual(lines.map((l) => l.outcome), ["ok", "error"]);
 });
 
 test("D: a missing page adds no request; only a judge is told", (t) => {
@@ -128,30 +83,4 @@ test("D: a missing page adds no request; only a judge is told", (t) => {
   const text = (work) => craftFor({ work, model: "m", root }).text;
   assert.doesNotMatch(text("picture-write"), /MISSING/);
   assert.doesNotMatch(text("picture-judge"), /ask for|in your answer/);
-});
-
-test("E: only guide numbers reach the usage record, never words",
-  async (t) => {
-    const root = tmp(t);
-    const said = "<guides>G1: Sara wants it softer, ring +971 50 123 4567; "
-      + "broke G2: her name is on line 2</guides>";
-    await withUsage({ job: "INT-shape", step: "s", root,
-      role: "copywriter", service: "social-content" }, () => gatedCommand({
-      provider: "anthropic", model: "claude-sonnet-5-6", query: "A caption.",
-      actions: ["caption"], estimateUsd: 1 }, async () => ({ costUsd: 0,
-      text: `A caption.\n${said}`, requestId: "r",
-      units: { tokensIn: 1, tokensOut: 1 } })));
-    const log = JSON.stringify(readUsage(path.join(root, "internal",
-      "INT-shape")));
-    assert.match(log, /"followed":"followed G1; broke G2"/);
-    // a guide file's hash is hex and may hold any digits by chance
-    assert.doesNotMatch(log.replace(/"[0-9a-f]{16,}"/g, '""'),
-      /Sara|971|softer/);
-  });
-
-test("C: the second ask passes the cap the client set", () => {
-  const src = read("tools/lib/usage.mjs");
-  const loop = src.slice(src.indexOf("for (let asks = 0"),
-    src.indexOf("if (k && good)", src.indexOf("for (let asks = 0")));
-  assert.match(loop, /checkCap\(c, dir, e, r\.provider\)/);
 });

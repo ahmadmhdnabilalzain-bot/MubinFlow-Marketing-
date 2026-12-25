@@ -6,21 +6,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { actionMap, forCall, ROOT } from "./lib/actions.mjs";
+import { ROOT } from "./lib/actions.mjs";
 import { callSites } from "./lib/gen-loop-scan.mjs";
 import { siteProblems } from "./lib/actions-scan.mjs";
 
 const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
-
-test("every action and its judge has every guide", () => {
-  for (const id of Object.keys(actionMap().actions)) {
-    for (const review of [false, true]) {
-      const got = forCall({ declared: [id], review });
-      assert.deepEqual(got.gaps, [], id);
-      assert.ok(got.block.length > 500, id);
-    }
-  }
-});
 
 test("every call site declares its actions in code", () => {
   assert.deepEqual(siteProblems(ROOT, json("org/action-sites.json"),

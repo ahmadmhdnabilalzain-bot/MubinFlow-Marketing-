@@ -1030,8 +1030,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/actions-sites.test.mjs",
-   "tools/actions.test.mjs"
+   "tools/actions-sites.test.mjs"
   ],
   "fix": "None needed",
   "why": "every seat is handed the pool's guide for its work, by code"
@@ -1053,7 +1052,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/actions.test.mjs",
    "tools/actions-sites.test.mjs",
    "tools/rule-binding.test.mjs",
    "tools/social-seat-guides.test.mjs",
@@ -1093,10 +1091,9 @@
   "evidence": [
    "tools/actions-sites.test.mjs",
    "tools/social-seat-guides.test.mjs",
-   "tools/action-steps.test.mjs",
-   "tools/social-receipt.test.mjs"
+   "tools/action-steps.test.mjs"
   ],
-  "why": "a call takes its step's action; no guide opened, not shown"
+  "why": "a call takes its step's action"
  },
  {
   "id": "4zu",
@@ -1126,8 +1123,7 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/order-steps-replay.test.mjs",
-   "tools/social-receipt.test.mjs"
+   "tools/order-steps-replay.test.mjs"
   ],
   "why": "every website step opens its own guides; ours is judged again"
  },

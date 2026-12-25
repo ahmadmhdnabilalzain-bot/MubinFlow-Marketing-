@@ -28639,8 +28639,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/actions-sites.test.mjs",
-    "tools/actions.test.mjs"
+    "tools/actions-sites.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },
@@ -28694,7 +28693,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/actions.test.mjs",
     "tools/actions-sites.test.mjs",
     "tools/rule-binding.test.mjs",
     "tools/social-seat-guides.test.mjs",
@@ -28836,8 +28834,7 @@
    "also": [
     "tools/actions-sites.test.mjs",
     "tools/social-seat-guides.test.mjs",
-    "tools/action-steps.test.mjs",
-    "tools/social-receipt.test.mjs"
+    "tools/action-steps.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
   },
@@ -28930,8 +28927,7 @@
     "judged again by them."
    ],
    "also": [
-    "tools/order-steps-replay.test.mjs",
-    "tools/social-receipt.test.mjs"
+    "tools/order-steps-replay.test.mjs"
    ],
    "kinds": "all"
   },

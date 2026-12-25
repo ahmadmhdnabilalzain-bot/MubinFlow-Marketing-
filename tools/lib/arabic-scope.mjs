@@ -78,7 +78,6 @@ export const RULES = [
     'Arabic joining words and commas cut from a search; never shown'),
   M('tools/lib/web-runtime/section/claims.mjs',
     'Arabic digits and currency words a claim is read by; never shown'),
-  S('tools/lib/social-receipt-cases.mjs', 'stand-in seats of a test'),
   S('tools/lib/social-layout-cases.mjs', 'layout cases of the tests'),
   I('tools/lib/social-loop.mjs',
     'an instruction to the writer that quotes Arabic forms; never shown'),

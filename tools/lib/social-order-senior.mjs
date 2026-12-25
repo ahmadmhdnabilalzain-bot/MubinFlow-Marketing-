@@ -3,7 +3,6 @@
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { talksAt } from './talks.mjs';
-import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
 import {
   filesOf, isFilm, motionReasons, sameMotion, seatFacts
@@ -108,11 +107,6 @@ export function seniorSeam(k) {
         brief: JSON.stringify(b), job: jobOf(o), root: k.root });
       if (r.why) return { ok: false, reasons: [r.why] };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
-      // a piece whose calls opened no guide is not shown (4zt): it goes
-      // back to be made again through the flow
-      const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
-        keepIn: dir(c, o), piece: p.id });
-      if (bare.length) return { ok: false, reasons: bare };
       return r.status === 'signed-off' ? { ok: true, piece: { ...now,
         caption: cur.caption, ...(cur.left ? { left: cur.left } : {}),
           files: film ? filesOf(p.id, film)

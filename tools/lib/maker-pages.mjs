@@ -31,9 +31,7 @@ const MAKERS = "docs/benchmarks/makers/";
 
 /** The maker manuals an action names beside its craft work. */
 const manualsOf = (ids, map, root) => [...new Set(ids.flatMap((id) => {
-  const a = map.actions[id.replace(/^judge:/, "")];
-  const rows = id.startsWith("judge:") ? a?.judgeGuides ?? a?.guides
-    : a?.guides;
+  const rows = map.actions[id.replace(/^judge:/, "")]?.guides;
   return (rows ?? []).map(([f]) => f).filter((f) => f.startsWith(MAKERS));
 }))].map((file) => ({ files: [file], text: `### from ${file}\n${
   fs.readFileSync(path.join(root, file), "utf8").trim()}` }));

@@ -10,7 +10,6 @@ import { reportBarFaults } from './client-memory-hooks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
-import { receiptFaults } from './social-receipt.mjs';
 import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
 import { against } from './talk-ruling.mjs';
@@ -342,14 +341,6 @@ export const reportBarProblems = (order, artifact, body) => artifact
     order.clientRecord?.reportPeriod ?? new Date().toISOString()
       .slice(0, 7)) : [];
 
-// a page or design whose calls opened no guide is not shown (4zt)
-function unguided(w, artifact, docFile, deps) {
-  const at = deps.jobsRoot && w.usageJob
-    && jobDir(deps.jobsRoot, w.usageJob);
-  return at ? receiptFaults({ dir: at, keepIn: path.dirname(docFile),
-    artifact }) : [];
-}
-
 /** Files the made document and its records on the order (the same
  * gates `step` applies), the history, and says what is next. */
 export async function file(w, fileName, order, artifact, made, life, deps) {
@@ -360,7 +351,7 @@ export async function file(w, fileName, order, artifact, made, life, deps) {
   }
   const bad = [...recordProblems(order, recs, deps.agents),
     ...reportBarProblems(order, artifact, made.doc.record.body),
-    ...unguided(w, artifact, docFile, deps)];
+    ];
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
   fs.mkdirSync(path.dirname(docFile), { recursive: true });
   await supersede(w, fileName, order, artifact, docFile);

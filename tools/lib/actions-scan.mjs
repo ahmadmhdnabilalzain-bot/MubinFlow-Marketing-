@@ -2,8 +2,6 @@
 // their actions.
 import fs from "node:fs";
 import path from "node:path";
-import { actionMap } from "./actions.mjs";
-import { craftMap } from "./craft-handover.mjs";
 
 const SEAT = new RegExp("(?<![.\\w])(claudeAsk|gatedCommand|doorSession|"
   + "generateWith|askOf|readerOf|chatAsk)\\(|[.](claudeAsk|ask)\\(\\{");
@@ -41,31 +39,4 @@ export function siteProblems(root, map, files, read = (f) =>
     }
   }
   return out;
-}
-
-const GUIDE = new RegExp("^(skills|docs/(standards|benchmarks/makers|"
-  + "benchmarks/words))/.*[.]md$");
-
-/** The guides the actions open, by file. */
-export function opened(root) {
-  const map = actionMap(root);
-  const craft = craftMap(root);
-  const rows = Object.values(map.actions).flatMap((a) =>
-    [...(a.guides ?? []), ...(a.judgeGuides ?? [])]);
-  const theirs = [...Object.values(craft.works),
-    ...craft.makers.map(([, r]) => r)].flat();
-  const bar = Object.values(map.actions).some((a) => a.sectorBar)
-    ? barFiles(root) : [];
-  return new Set([...[...rows, ...theirs].map((r) => r[0]), ...bar]);
-}
-
-/** What the sector-bar door opens for an action marked `sectorBar`:
- * every guide and reference study org/sector-bar.json names. */
-export function barFiles(root) {
-  const bar = JSON.parse(fs.readFileSync(path.join(root, "org",
-    "sector-bar.json"), "utf8"));
-  const studies = bar.sectors.flatMap((s) => [s.guide,
-    ...s.references.flatMap((r) => [r.study, ...(r.moreStudies ?? [])])]);
-  const any = "skills/taste/library/sector-bars/any-site.md";
-  return [...new Set([any, ...studies].filter(Boolean))];
 }

@@ -991,9 +991,6 @@
   "source-search:144cd35d10",
   "source-search:c9c3e0ae8b"
  ],
- "tools/actions-sites.test.mjs": [
-  "loop-only:7fa27cbfbf"
- ],
  "tools/app-look-apply.test.mjs": [
   "every:aab3363cf9"
  ],
@@ -1270,11 +1267,6 @@
  ],
  "tools/review-expand.test.mjs": [
   "every:7cefad943f"
- ],
- "tools/review-fixes.test.mjs": [
-  "every:b8e4a787a0",
-  "every:f6796ed17b",
-  "every:19d5371dbe"
  ],
  "tools/review-image-branches.test.mjs": [
   "loop-only:3352b253c9"

@@ -68,7 +68,7 @@ const manual = (rows) => (rows ?? []).some(([f]) =>
   f.startsWith('docs/benchmarks/makers/'));
 const workful = (ids) => ids.some((x) => {
   const a = ACTIONS[x.replace('judge:', '')];
-  return a?.craft || manual(a?.guides) || manual(a?.judgeGuides);
+  return a?.craft || manual(a?.guides);
 });
 const names = (o, of) => Object.entries(o)
   .filter(([, v]) => workful(of(v))).map(([k]) => k).sort();

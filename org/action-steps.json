@@ -116,7 +116,7 @@
    "artefact": "words",
    "add": true,
    "web": true,
-   "actions": ["arabic-wording", "doc-arabic-brand-sheet"]},
+   "actions": ["arabic-wording"]},
   "arabic-headlines": {
    "does": "call",
    "artefact": "words",
@@ -214,22 +214,22 @@
    "does": "call",
    "artefact": "plan",
    "add": true,
-   "actions": ["tracking-plan", "doc-measurement-plan"]},
+   "actions": ["tracking-plan"]},
   "website-brief": {
    "does": "call",
    "artefact": "brief",
    "add": true,
-   "actions": ["strategy", "doc-website-brief"]},
+   "actions": ["strategy"]},
   "client-brief": {
    "does": "call",
    "artefact": "brief",
    "add": true,
-   "actions": ["client-question", "doc-client-brief"]},
+   "actions": ["client-question"]},
   "assessment-website": {
    "does": "call",
    "artefact": "assessment",
    "add": true,
-   "actions": ["doc-assessment-website"]},
+   "actions": []},
   "intake/start": {
    "does": "make",
    "artefact": "message",

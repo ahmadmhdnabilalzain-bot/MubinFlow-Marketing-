@@ -29983,9 +29983,9 @@
    ]
   },
   {
-   "id": "org/actions.json:62",
+   "id": "org/actions.json:18",
    "file": "org/actions.json",
-   "line": 62,
+   "line": 18,
    "words": [
     "\"why\": \"a place must read as that place\","
    ],
@@ -29998,9 +29998,9 @@
    ]
   },
   {
-   "id": "org/actions.json:87",
+   "id": "org/actions.json:25",
    "file": "org/actions.json",
-   "line": 87,
+   "line": 25,
    "words": [
     "\"why\": \"the client's product must stay true\","
    ],
@@ -30013,11 +30013,11 @@
    ]
   },
   {
-   "id": "org/actions.json:139",
+   "id": "org/actions.json:45",
    "file": "org/actions.json",
-   "line": 139,
+   "line": 45,
    "words": [
-    "\"why\": \"a film is never made from a prompt only\","
+    "\"why\": \"a film is never made from a prompt only\""
    ],
    "kinds": "all",
    "check": "review",
@@ -30028,12 +30028,12 @@
    ]
   },
   {
-   "id": "org/actions.json:177",
+   "id": "org/actions.json:69",
    "file": "org/actions.json",
-   "line": 177,
+   "line": 69,
    "words": [
     "\"why\": \"the owner: a scenario must open storyline and ",
-    "hooks (4zn)\","
+    "hooks (4zn)\""
    ],
    "kinds": "all",
    "check": "review",
@@ -30044,11 +30044,11 @@
    ]
   },
   {
-   "id": "org/actions.json:195",
+   "id": "org/actions.json:104",
    "file": "org/actions.json",
-   "line": 195,
+   "line": 104,
    "words": [
-    "\"What the first seconds must do\","
+    "\"why\": \"grammar is learned, never the words or characters\""
    ],
    "kinds": "all",
    "check": "review",
@@ -30059,12 +30059,11 @@
    ]
   },
   {
-   "id": "org/actions.json:317",
+   "id": "org/actions.json:145",
    "file": "org/actions.json",
-   "line": 317,
+   "line": 145,
    "words": [
-    "\"why\": \"grammar is learned, never the words or ",
-    "characters\","
+    "\"why\": \"a mark lasts for years and must work small\""
    ],
    "kinds": "all",
    "check": "review",
@@ -30075,11 +30074,11 @@
    ]
   },
   {
-   "id": "org/actions.json:416",
+   "id": "org/actions.json:155",
    "file": "org/actions.json",
-   "line": 416,
+   "line": 155,
    "words": [
-    "\"What a first line must do\","
+    "\"why\": \"a figure must say one thing truly\""
    ],
    "kinds": "all",
    "check": "review",
@@ -30090,11 +30089,11 @@
    ]
   },
   {
-   "id": "org/actions.json:495",
+   "id": "org/actions.json:175",
    "file": "org/actions.json",
-   "line": 495,
+   "line": 175,
    "words": [
-    "\"why\": \"a mark lasts for years and must work small\","
+    "\"why\": \"a screen in a frame must be real\""
    ],
    "kinds": "all",
    "check": "review",
@@ -30105,71 +30104,11 @@
    ]
   },
   {
-   "id": "org/actions.json:523",
+   "id": "org/actions.json:230",
    "file": "org/actions.json",
-   "line": 523,
+   "line": 230,
    "words": [
-    "\"why\": \"a figure must say one thing truly\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/actions.json:571",
-   "file": "org/actions.json",
-   "line": 571,
-   "words": [
-    "\"why\": \"a screen in a frame must be real\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/actions.json:731",
-   "file": "org/actions.json",
-   "line": 731,
-   "words": [
-    "\"why\": \"a report must say what happened and what next\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/actions.json:755",
-   "file": "org/actions.json",
-   "line": 755,
-   "words": [
-    "\"The ownable-idea test (all five must pass)\"]"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/actions.json:881",
-   "file": "org/actions.json",
-   "line": 881,
-   "words": [
-    "\"What a senior owns, decides and refuses\","
+    "\"why\": \"a report must say what happened and what next\""
    ],
    "kinds": "all",
    "check": "review",

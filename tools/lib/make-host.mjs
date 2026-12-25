@@ -5,7 +5,6 @@
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
 import { documentActions, judging } from './actions.mjs';
-import { guideless } from './guideless.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { orderLanguages } from './scope-languages.mjs';
@@ -186,11 +185,10 @@ export function metered(inner, spec, deps, lc) {
     const got = await gatedCommand({ provider: 'anthropic', model,
       query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
     async (k) => {
-      const end = await guideless(inner).run({ ...r, model,
+      const end = await inner.run({ ...r, model,
         ...sentOf(spec, r, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
-        followed: end.followed,
         requestId: randomUUID(), answer: end };
     });
     return got.answer;

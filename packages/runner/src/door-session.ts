@@ -7,7 +7,6 @@
 import { messageOf, runUnits, systemWith }
   from "../../../tools/lib/prompt-cache.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
-import { guideless } from "../../../tools/lib/guideless.mjs";
 import { leadCache } from "../../../tools/lib/cache-lead.mjs";
 import { OUTSIDER } from "../../../tools/lib/outsider-door.mjs";
 import { sdkSession } from "./sdk-session";
@@ -42,13 +41,10 @@ export function doorSession(inner: ModelSession,
       const system = knowledgeSystem(r.system, k);
       const model = spec.model ?? r.model;
       end = await leadCache([k.prefix, system], model, (started) =>
-        guideless(inner).run({ ...r, system, started,
+        inner.run({ ...r, system, started,
           first: knowledgeMessage(r.first, k) }));
       // `images`: the pictures the call carried (fix-seat-sees)
-      // `wrote`: a loop seat's work is in its tool inputs, not its answer
-      const { followed, wrote } = end as { followed?: string;
-        wrote?: string };
-      return { costUsd: end.costMicros / 1e6, followed, wrote,
+      return { costUsd: end.costMicros / 1e6,
         units: { ...runUnits(end.usage),
         images: r.firstImages?.length ?? 0 } };
     });
