@@ -5,8 +5,20 @@
 import fs from 'node:fs';
 import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
   from './talks.mjs';
+import { CONTENT, pointsOf } from './talk-content.mjs';
 
 export { FULL };
+
+/** What a message of `kind` holds, its list's entries among them. */
+const pointsSaid = (kind) => [...pointsOf(kind),
+  ...CONTENT.kinds[kind].each?.points ?? []].map((p) => p.holds).join('; ');
+
+/** The words that ask what "words" holds, from org/talk-content.json:
+ * `no`, where the reply may say no. */
+export const holds = (yes, no) => (no
+  ? `In "words", each in full. Where yes: ${pointsSaid(yes)}. `
+    + `Where no: ${pointsSaid(no)}.`
+  : `In "words", each in full: ${pointsSaid(yes)}.`);
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
@@ -47,13 +59,11 @@ export const seatSay = (ask, channel) => async (seat, system, task) =>
   (await ask({ channel, model: modelOfSeat(seat), role: seat,
     step: 'review', system: `${seatSystem(seat)} ${system}`, task })).text;
 
-/** What the manager who rules is shown: the matter, the client's brief and
- * own words, the work and the whole talk. */
+/** The matter, the work and the whole talk; the client's brief and words
+ * join them at the model door (ruling-case.mjs). */
 export const ruledCase = (t) => ({ about: t.question,
-  brief: t.seen?.brief ?? 'none on file',
-  clientWords: t.seen?.client ?? 'none on file',
-  work: t.seen?.work ?? t.work ?? t.turns?.find((x) => x.kind === 'answer')
-    ?.text ?? 'none on file',
+  work: t.work ?? t.turns?.find((x) => x.kind === 'answer')?.text
+    ?? 'no work is filed on this talk',
   turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) });
 
 /** The ruling and each side's word that it has it, asked of the seats. */

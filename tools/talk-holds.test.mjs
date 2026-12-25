@@ -49,7 +49,8 @@ test('the asker checks a ruled redo without the caller asking', async () => {
   assert.equal(w.n.check, 1);
   const no = world({ check: NO });
   await no.spend();
-  assert.equal(no.n.check, 1);
+  // words cost no make: two noes, the manager once more, a last make
+  assert.deepEqual([no.n.check, no.n.rule], [3, 2]);
   assert.match(no.problem(), /hour is missing/);
   assert.match(no.problem(), /ruled and not acted on/);
 });

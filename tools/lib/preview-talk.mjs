@@ -10,6 +10,7 @@ import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
   talksAt,
   talksUnder, wasRuled } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 const JUDGE = 'creative-director';
 const MAKER = 'generation-specialist';
@@ -17,8 +18,8 @@ const RULING = ' A picture below the floor is never used, whatever you '
   + 'rule: say what is made in its place.';
 
 const spentAsk = (refused) => `The creative director holds: ${refused}\n`
-  + 'Event: your remakes are spent, no further picture is made. Answer in '
-  + 'a few lines.';
+  + 'Event: your remakes are spent, no further picture is made. '
+  + holds('answer');
 
 /** The manager's words where the talk was ruled; the run acts on it. */
 const rulingOf = (t) => (wasRuled(t)
