@@ -6,6 +6,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
+import { adsLicence, licenceWhy } from "./ads-licence";
 import { marketingAdLanguages } from "@payroll/contract";
 import { panelReadOver } from "./ads-maker";
 import { readerOf } from "./model-ask";
@@ -37,7 +38,8 @@ export function editOver(h: ProdHost, rec: AdsRecords,
       return { ok: false, why: "no such ad" };
     }
     const bad = adWordsWhy(words, brief?.mustNotSay ?? [],
-      marketingAdLanguages(form.languages));
+      marketingAdLanguages(form.languages))
+      ?? licenceWhy(words, await adsLicence(h, seat.client));
     if (bad) return { ok: false, why: bad };
     const read = given !== undefined ? given : await readerOf(process.env,
       { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",

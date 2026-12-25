@@ -185,6 +185,27 @@ describe("WLA-01: the creative maker of a paid order", () => {
     await expect(ads.ports.preview.show(CLIENT, c.order.id, PLAN))
       .rejects.toThrow(/no confirmed brief/);
   });
+  it("tells the writer the client's licence number and holds an ad "
+    + "without it", async () => {
+    const w = await world();
+    const c = await w.choose("2026-12-21");
+    await w.forms.save(CLIENT, c.order.id, FORM);
+    await signBrief(w.h, c.job!);
+    const at = "2026-12-20T08:00:00Z";
+    await w.h.ports.store.transaction(CLIENT, async (tx) =>
+      tx.create(CLIENT, "intake-chat", { client: CLIENT,
+        order: c.order.id, service: "paid-social", status: "open",
+        scenario: null, turns: [], benchmarks: [], brief: {},
+        briefVersion: 0, uploads: [], study: null, ready: false,
+        startedAt: at, floor: { licence: {
+          value: "Yes, permit 7123456789", at } } }));
+    const seen: string[] = [];
+    const ads = await adsDoorsOf(w.h, { read: null,
+      ask: async (a) => { seen.push(a.task); return ANSWER; } });
+    await expect(ads.ports.preview.show(CLIENT, c.order.id, PLAN))
+      .rejects.toThrow(/licence number 7123456789/);
+    expect(seen[0]).toContain("licence number exactly: 7123456789");
+  });
   it("writes the ads from the signed brief and the form, then the readers "
     + "look at them before the client sees the preview", async () => {
     const w = await world();

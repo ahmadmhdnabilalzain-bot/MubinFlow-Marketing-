@@ -36,6 +36,7 @@ import { zernioWriters } from "./ads-zernio-doors";
 import { clientAssets } from "./ads-assets";
 import { editOver, type AdsEdit } from "./ads-edit";
 import { adsFormStore } from "./ads-form";
+import { adsLicence } from "./ads-licence";
 import {
   causesOver, causeViewOver, fileCauseOver, type CauseInput,
 } from "./ads-cause";
@@ -250,7 +251,10 @@ Promise<CreativeMaker> {
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
-  return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
+  const brief = briefOfBook(h);
+  return preflightedMaker(e, adsMaker({ ask,
+    brief: async (c, o) => ({ ...await brief(c, o),
+      licence: await adsLicence(h, c) }),
     media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
   h.time.iso);

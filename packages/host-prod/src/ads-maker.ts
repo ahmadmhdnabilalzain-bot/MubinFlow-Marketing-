@@ -17,13 +17,16 @@ import {
   type AdsCreative, type AdsPlan, type CreativeMaker, type JobEnv,
   type PanelRead,
 } from "@payroll/marketing-worker-service";
+import { licenceWhy } from "./ads-licence";
 import type { Ask } from "./search-doors";
 
 export type Brief = { business: string; sector: string; goals: string;
   tone: string; positioning?: MarketingPositioning;
   /** From the client's profile (4zq): what they gave, what they refuse. */
   clientFacts?: { about: string; say: string }[];
-  mustNotSay?: string[] };
+  mustNotSay?: string[];
+  /** Licence or permit numbers every ad must show. */
+  licence?: string[] };
 
 /** The profile's lines of a writer's task; "" when there are none. */
 const profileLines = (b: Brief) => [
@@ -73,7 +76,8 @@ function tooLong(platform: string, en: string, ar: string) {
 /** The ads of an answer, one for each platform of the plan, or why the
  * answer is not usable. */
 export function creativesFrom(text: string, plan: AdsPlan,
-  never: readonly string[], chosen: readonly MarketingLang[]):
+  never: readonly string[], chosen: readonly MarketingLang[],
+  licence: readonly string[] = []):
 { ok: true; creatives: AdsCreative[] } | { ok: false; why: string } {
   const json = /\{[\s\S]*\}/.exec(text)?.[0];
   let ads: Record<string, unknown>[] = [];
@@ -94,7 +98,8 @@ export function creativesFrom(text: string, plan: AdsPlan,
       list(a!.keywords), headlines: list(a!.headlines),
     descriptions: list(a!.descriptions) } : undefined;
     const bad = adWordsWhy({ en, ar, ...(search ? { search } : {}) },
-      never, chosen) ?? (tooLong(p.platform, en, ar)
+      never, chosen) ?? licenceWhy({ en, ar }, licence)
+      ?? (tooLong(p.platform, en, ar)
       ? en && ar ? "too long for the two languages of this platform"
       : "too long for this platform" : null);
     if (bad) return { ok: false, why: `the creative maker's `
@@ -120,6 +125,8 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
       + `Languages: ${form.languages.join(", ")}\nPlatforms: `
       + plan.platforms.map((p) => p.platform).join(", ")
       + marketingPositioningBlock(b.positioning) + profileLines(b)
+      + (b.licence?.length ? "\nEvery ad shows, in each of its texts, "
+        + `this licence number exactly: ${b.licence.join(", ")}` : "")
       + (change ? `\n\nWrite this ad again. It reads now: `
         + `${[change.old.text.en, change.old.text.ar].filter(Boolean)
           .join(" / ")}\nThe client asks `
@@ -128,7 +135,7 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
     const text = await d.ask({ role: "copywriter", system: SYSTEM,
       task });
     const made = creativesFrom(text, plan, b.mustNotSay ?? [],
-      marketingAdLanguages(form.languages));
+      marketingAdLanguages(form.languages), b.licence);
     if (!made.ok) throw new Error(made.why);
     return Promise.all(made.creatives.map(async (c) => {
       const media = await d.media?.(client, c.platform);

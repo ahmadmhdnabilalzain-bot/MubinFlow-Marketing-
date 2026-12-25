@@ -15603,7 +15603,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 37,
+   "rules": 38,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -16709,17 +16709,16 @@
   },
   {
    "id": "org/intake/paid-social.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"never claim compliance.\""
+    "⏎ \"The pictures and films are yours: we do not make ",
+    "them,\","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-ads-promises.test.ts"
    ]
   },
   {
@@ -27761,7 +27760,7 @@
   },
   {
    "id": "packages/host-prod/src/ads-maker.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// sees the preview. A paid order never receives canned ",
