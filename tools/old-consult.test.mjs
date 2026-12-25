@@ -1,7 +1,8 @@
-// A consult written before talks had channels and turns (the owner's own
-// site order holds two): read as it was written, never written again
-// that way, never counted as confirmed. An open one holds delivery until
-// its asker's new talk on the matter is confirmed.
+// A consult written before talks had channels and turns: read as it was
+// written, never written again that way, never counted as confirmed. An
+// open one holds delivery until its asker's new talk on the matter is
+// confirmed. The journal here is made up; the old record is appended to
+// it as a line, since no road writes that shape any more.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,63 +19,74 @@ const hold = await at('marketing/src/marketing/services/talks.ts');
 const { marketingTalksTakeUp } = await at(
   'marketing/src/marketing/services/talks-take-up.ts');
 
-const SITE = path.join(root, 'jobs/mubinflow-ae-site/order.json.store');
-const CLIENT = 'mubinflow-ae-site';
-const OLD = '51a09cff-b0de-4715-863a-c17b334f6c50';
+const CLIENT = 'acme-demo';
+const OLD = '11111111-1111-4111-8111-111111111111';
+const ASK = '22222222-2222-4222-8222-222222222222';
 const NOW = '2026-12-25T09:00:00.000Z';
+const WHEN = '2026-12-21T10:00:00.000Z';
+const JOURNAL = `store/${CLIENT}.jsonl`;
 
-/** The same journal with the old consult's asker changed to an id no
- * roster holds, the line's checksum made again. */
-async function invent(dir, seat) {
+const record = (id, asker) => ({ id, client: CLIENT, asker,
+  to: 'account-manager', askerTask: ASK,
+  consultTask: '33333333-3333-4333-8333-333333333333', n: 1,
+  question: 'Which version of the brief?', state: 'open',
+  askedAt: WHEN });
+
+const open = async (dir) => {
+  const r = await openFileHost(dir, { allowInsideRepository: true,
+    clock: { now: () => NOW } });
+  assert.ok(r.ok, `${r.code}: ${r.message}`);
+  return r.host;
+};
+
+/** A store of today's records, then the old consult as one more line. */
+async function made(dir, seat) {
+  const host = await open(dir);
+  const put = async (c, v) => {
+    const w = await host.ports.store.create(CLIENT, c, v);
+    assert.ok(w.ok, `${c}: ${w.message}`);
+  };
+  await put('job', { client: CLIENT, number: 'C-0001-J001', n: 1,
+    kind: 'website', title: 'Site', order: 'o-first', openedAt: WHEN,
+    openedBy: { kind: 'agent', id: 'account-manager' } });
+  await put('task', { id: ASK, client: CLIENT, agent: 'operations-manager',
+    artifact: 'website-brief', step: 'start', version: 1, todo: 'ask',
+    builtFrom: [], period: '2026-12-21-31d', state: 'done',
+    createdAt: WHEN });
+  await host.close();
   const { canonTop, sumTop } = await at('host-file/src/canon.ts');
-  const file = path.join(dir, 'store/mubinflow-ae-site.jsonl');
-  const lines = fs.readFileSync(file, 'utf8').split('\n').map((raw) => {
-    if (!raw.includes(OLD)) return raw;
-    const { sum: _s, ...rest } = JSON.parse(raw);
-    for (const o of rest.ops) {
-      const [c, r] = o.args;
-      if (c === 'consult' && r.id === OLD) r.asker = seat;
-    }
-    return canonTop({ ...rest, sum: sumTop(rest) });
-  });
-  fs.writeFileSync(file, lines.join('\n'));
+  const file = path.join(dir, JOURNAL);
+  const lines = fs.readFileSync(file, 'utf8').trimEnd().split('\n');
+  const rest = { n: JSON.parse(lines.at(-1)).n + 1, ops: [{ op: 'create',
+    args: ['consult', record(OLD, seat ?? 'operations-manager')] }] };
+  fs.appendFileSync(file, `${canonTop({ ...rest, sum: sumTop(rest) })}\n`);
 }
 
 async function site(t, seat) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'old-consult-'));
-  fs.cpSync(SITE, path.join(dir, 'copy.store'), { recursive: true });
-  if (seat) await invent(path.join(dir, 'copy.store'), seat);
-  const r = await openFileHost(path.join(dir, 'copy.store'), {
-    allowInsideRepository: true, clock: { now: () => NOW } });
-  assert.ok(r.ok, `${r.code}: ${r.message}`);
-  let open = r.host;
-  t.after(async () => { await open.close();
-    fs.rmSync(dir, { recursive: true, force: true }); });
+  const top = fs.mkdtempSync(path.join(os.tmpdir(), 'old-consult-'));
+  const dir = path.join(top, 'made-up.store');
+  await made(dir, seat);
+  const was = fs.readFileSync(path.join(dir, JOURNAL), 'utf8');
+  let host = await open(dir);
+  t.after(async () => { await host.close();
+    fs.rmSync(top, { recursive: true, force: true }); });
   const again = async () => {
-    await open.close();
-    const next = await openFileHost(path.join(dir, 'copy.store'), {
-      allowInsideRepository: true, clock: { now: () => NOW } });
-    assert.ok(next.ok, `${next.code}: ${next.message}`);
-    open = next.host;
-    return open.ports.store;
+    await host.close();
+    host = await open(dir);
+    return host.ports.store;
   };
-  return { store: r.host.ports.store, again,
-    dir: path.join(dir, 'copy.store') };
+  return { store: host.ports.store, again, dir, was };
 }
 
-const old = (askedAt) => ({ id: 'old-shape-new-write', client: CLIENT,
-  asker: 'operations-manager', to: 'account-manager', askerTask: 't-1',
-  consultTask: 't-2', n: 1, question: 'Which one?', state: 'open',
-  askedAt });
+const old = (askedAt) => ({ ...record('old-shape-new-write',
+  'operations-manager'), askedAt });
 
 test('it is read with no turns, and the journal is left alone', async (t) => {
-  const journal = 'store/mubinflow-ae-site.jsonl';
-  const was = fs.readFileSync(path.join(SITE, journal), 'utf8');
-  const { store, dir } = await site(t);
+  const { store, dir, was } = await site(t);
   const got = await store.get(CLIENT, 'consult', OLD);
   assert.deepEqual([got.ok && got.record.state, got.record.turns,
     got.record.channel], ['open', [], 'consult']);
-  assert.equal(fs.readFileSync(path.join(dir, journal), 'utf8'), was);
+  assert.equal(fs.readFileSync(path.join(dir, JOURNAL), 'utf8'), was);
 });
 
 test('it is never written again that way, by any road', async (t) => {
@@ -112,10 +124,10 @@ test('it holds delivery until a new talk on it is confirmed', async (t) => {
   await marketingTalksTakeUp(store, CLIENT, NOW);
   assert.equal((await fresh()).records.length, 1, 'opened once');
   const a = talk.marketingTalkAnswer(c, 'account-manager',
-    'Version 9 of the brief.', NOW);
+    'Version nine.', NOW);
   assert.ok(a.ok, a.message);
   const done = talk.marketingTalkConfirm(a.talk, 'operations-manager',
-    'I use version 9.', NOW);
+    'I use version nine.', NOW);
   assert.ok(done.ok, done.message);
   assert.ok((await store.replace(CLIENT, 'consult', done.talk, version)).ok);
   assert.doesNotMatch(await hold.marketingTalkHold(store, CLIENT) ?? '',
