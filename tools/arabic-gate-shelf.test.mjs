@@ -25,7 +25,8 @@ const a = (f) => process.argv[process.argv.indexOf(f) + 1];
 const role = a('--role'), task = fs.readFileSync(a('--task'), 'utf8');
 fs.writeFileSync(a('--out'), /ruling|did not agree/.test(task)
   ? 'It stays held; I have it.' : role === 'copywriter'
-    ? 'LINE a: ${AR}\\nSAID: I kept the wording.' : 'VERDICT: faults\\nFAULT a: the wording is wrong');
+    ? 'LINE a: ${AR}\\n'
+      + 'SAID: I kept the wording.' : 'VERDICT: faults\\nFAULT a: the wording is wrong');
 `);
   return `${root}/`;
 }
