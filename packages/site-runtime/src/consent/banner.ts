@@ -65,6 +65,9 @@ export async function mountConsent(o: ConsentOptions): Promise<ConsentUi> {
       translations: { en: translation(TEXTS.en),
         ar: translation(TEXTS.ar) } },
     onFirstConsent: sync, onConsent: sync, onChange: sync,
+    onModalShow: ({ modalName }) => {
+      if (modalName === "consentModal") focus.arrive();
+    },
     onModalHide: ({ modalName }) => {
       if (modalName === "consentModal") focus.restore();
     },

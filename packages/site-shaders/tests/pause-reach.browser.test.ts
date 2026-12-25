@@ -24,6 +24,10 @@ describe("the demo pages on a phone", () => {
       await p.addInitScript(() => Object.defineProperty(navigator,
         "hardwareConcurrency", { get: () => 8 }));
       await p.goto(`file://${join(DEMO, file)}`);
+      // a page that fell back to its still has no button: say why
+      const fx = p.locator("[data-fx]").first();
+      await fx.waitFor({ state: "attached" });
+      expect(await fx.getAttribute("data-why")).toBeNull();
       const button = p.locator("button[data-mf-stop]").first();
       await button.waitFor();
       await button.scrollIntoViewIfNeeded();

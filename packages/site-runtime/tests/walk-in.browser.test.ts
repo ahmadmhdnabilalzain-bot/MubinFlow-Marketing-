@@ -48,6 +48,7 @@ afterEach(async () => {
 });
 
 const LAPTOP = { viewport: { width: 1440, height: 900 } };
+const SMALL = { viewport: { width: 960, height: 600 } };
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true,
   hasTouch: true };
 
@@ -107,8 +108,10 @@ describe("walking in and out", () => {
     expect(await focused(page)).toBe("Product b");
     expect(errors).toEqual([]);
   });
+  // four walks of at least 18 frames each, and the pictures are not the
+  // point: a small desktop window keeps a software renderer's frames short
   it("Escape and the back control walk out", async () => {
-    const { page } = await open();
+    const { page } = await open("", SMALL);
     await page.getByRole("link", { name: "Product a" }).click();
     await arrived(page);
     await page.keyboard.press("Escape");
