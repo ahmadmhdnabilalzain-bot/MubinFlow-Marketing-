@@ -2,6 +2,9 @@
 // tests behind a fake viewer, an agent that plays a script and a
 // reviewer that plays a list of verdicts; both keep what they got.
 import {
+  MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
+} from "@payroll/contract";
+import {
   marketingIntakeChat, type MarketingIntakeAgent,
   type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
   type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
@@ -85,7 +88,7 @@ export const LIKES = "I like example.com/cakes.";
 
 /** The answers of a client with no site: the three first, then the
  * rest of the website set's required questions (LEDGER 4pj). */
-export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
+const SPOKEN = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "language", value: "English and Arabic" },
   { field: "site", value: "none" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
@@ -94,10 +97,23 @@ export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "One landing page" },
   { field: "tools", value: "WhatsApp" },
-  { field: "domain", value: "Not yet" },
+  { field: "domain", value: "None yet: we buy mimi.ae before launch" },
   { field: "launch", value: "1 February" },
   { field: "enquiries", value: "WhatsApp, answered by Mariam" },
   { field: "licence", value: "Trade licence number shown as given" }];
+/** Every line of a service's list: those spoken, then the rest. */
+export function allOf(service: MarketingIntakeService,
+  spoken: { field: string; value: string }[]) {
+  const said = new Set(spoken.map((f) => f.field));
+  const all = MARKETING_INTAKE_FIELDS[service];
+  return [...spoken, ...[...all.required, ...all.optional]
+    .filter((f) => !said.has(f)).map((field) => ({ field,
+      value: field === "notReady" ? "nothing"
+        : field === "testimonials" ? "none"
+        : `${field} as the client said it` }))];
+}
+/** Every line of the website list is in hand (LEDGER 5dq). */
+export const NEW_FLOOR = allOf("website", SPOKEN);
 /** The same, for a client that has the site SITE. */
 export const UPGRADE_FLOOR = NEW_FLOOR.map((f) => f.field === "site"
   ? { field: "site", value: SITE } : f);

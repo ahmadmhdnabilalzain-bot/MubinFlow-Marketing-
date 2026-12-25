@@ -1,9 +1,9 @@
 // The intake chat's two agents over a model session (LEDGER 4lf,
 // 4lq): the client-onboarding agent that holds the chat, and the
 // account-manager agent that reads the draft brief cold. Each call is
-// one short run of the agent's own file, and it must submit its
-// answer with one tool. Nothing is scripted
-// here beyond how the answer is handed back.
+// one short run of the agent's own file: it may open public pages, and
+// must submit its answer with one tool. Nothing is scripted here beyond
+// how the answer is handed back.
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
@@ -18,6 +18,7 @@ import {
   stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
 } from "./intake-stages";
 import { laterSteps, needsProps } from "./intake-needs-seat";
+import { BROWSE_RULES, browseTools } from "./intake-browse-seat";
 import {
   POSITIONING_CHAT_RULES, positioningProp,
 } from "./positioning-seat";
@@ -39,10 +40,13 @@ export type IntakeAgentStats = { calls: number; costMicros: number;
     inputTokens: number; outputTokens: number; cachedTokens: number }[] };
 
 /** The name of this loop's tool subset: the one tool that hands the
- * answer back; no tool of the tool
- * host (the site survey is run by the chat's code, not the agent). */
+ * answer back; no tool of the tool host. The browser is a port of the
+ * chat (`intake-browse-seat.ts`). */
 export const INTAKE_CHAT_TOOLSET = "intake-chat";
 export const INTAKE_CHAT_TOOLS = ["reply", "verdict"] as const;
+/** The agent's own reads, given where the host has a browser. */
+export const INTAKE_BROWSE_TOOLS = ["web_open", "web_look",
+  "web_find", "google_listing"] as const;
 
 const PROFILE_CHAT_RULES = "`profile` is what this client already gave "
   + "or said, in any order or chat, with where each line came from. Never "
@@ -135,7 +139,8 @@ export type RunnerExtra = { tools: SessionTool[];
   native?: ("web_search" | "web_fetch")[];
   /** Hears the run's events (a research seat reads what was seen). */
   emit?: SessionRequest["emit"];
-  call: (name: string, input: unknown) => Promise<string | undefined> };
+  call: (name: string, input: unknown) =>
+    Promise<string | ToolReply | undefined> };
 
 async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   id: string, rules: string, tool: SessionTool, shape: z.ZodType<T>,
@@ -164,7 +169,12 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
           return { text: "Received.", images: [] };
         }
         const own = await extra?.call(name, input);
-        return { text: asData(name, own ?? "refused"), images: [] };
+        if (own !== undefined) {
+          return typeof own === "string"
+            ? { text: asData(name, own), images: [] }
+            : { ...own, text: asData(name, own.text) };
+        }
+        return { text: asData(name, "refused"), images: [] };
       } });
     stats.costMicros += end.costMicros;
     stats.turns += end.turns;
@@ -229,8 +239,10 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const r = await one(cfg, stats, "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
-        fiveServicesRule(cfg.root)}`,
-      replyTool(s), Turn, first);
+        fiveServicesRule(cfg.root)}${
+        i.browse ? `\n${BROWSE_RULES}` : ""}`,
+      replyTool(s), Turn, first,
+      i.browse ? browseTools(i.browse) : undefined);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };

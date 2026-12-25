@@ -50,7 +50,6 @@ import { masterKey, pgSecrets, routedSecrets } from "./secrets";
 import { buildVendors, type Vendors } from "./vendors";
 import { registry } from "./registry";
 import { siteOf, type SiteWiring } from "./site";
-import { termsCell, type TermsCell } from "./terms";
 import { buildEngines, type Finishing, type FinishingDeps }
   from "./finishing";
 import { buildQueue, kindTable, type HostQueue } from "./queue";
@@ -99,8 +98,6 @@ export type ProdHost = Omit<PgHost, "close"> & {
   openShared(token: string): { client: string; ref: string } | undefined;
   /** Counts tries for the doors that have a limit (support). */
   tries: ReturnType<typeof marketingPgTries>;
-  /** The service terms in force (set by the operator). */
-  terms: TermsCell;
   /** What site set-up is given: the deploy options, the purposes. */
   site: SiteWiring;
   /** The host's one clock. */
@@ -327,13 +324,6 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   };
   await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
   await operator.seedTables();
-  const terms = termsCell(ports, pgKeyValue(db, "service-terms",
-    d.time.iso), d.time.iso);
-  await terms.load();
-  const held = terms.get();
-  if (held) parts.on("service-terms", `version ${held.version}`);
-  else parts.notConnected("service-terms", "the operator has not set "
-    + "the service terms: a service order cannot be paid until they are");
   const site = await siteOf({ config, parts, vault, ports,
     adapter: pg.capabilities.adapter, http: d.http?.site,
     sftp: d.http?.sftp });
@@ -363,7 +353,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
-  return { finishing, operator, alerts, queue, terms, site,
+  return { finishing, operator, alerts, queue, site,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
     useStartOrder: (fn: NonNullable<typeof so.fn>) => { so.fn = fn; },

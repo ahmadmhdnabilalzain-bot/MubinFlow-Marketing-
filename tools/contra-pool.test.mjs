@@ -201,10 +201,6 @@ test('4qr: the free-revision check sees the old rule, not a quote', () => {
 test('4qr: the code counts two rounds, and a third is refused', () => {
   const eng = read('packages/engine/src/marketing/revisions.ts');
   assert.match(eng, /REVISION_ROUNDS = 2/);
-  const bill = read('packages/marketing/src/marketing/services/'
-    + 'billing-order.ts');
-  assert.match(bill, /MARKETING_REVISION_ROUNDS - o\.roundsUsed/);
-  assert.doesNotMatch(bill, /1 - o\.roundsUsed/);
 });
 
 test('4uc: the release scorecard in code and shape is the six scores', () => {

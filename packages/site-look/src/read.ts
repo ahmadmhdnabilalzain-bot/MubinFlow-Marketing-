@@ -14,11 +14,13 @@ import type { Browser, Page } from "playwright-core";
 import { readCheap } from "./cheap";
 import { makeGuard } from "./guard";
 import { watch, type Net } from "./net";
+import { askRobots, robotsKeeper } from "./obey";
 import { startDoor } from "./proxy";
 import {
   Failed, launch, load, window, type SiteLookOptions,
 } from "./session";
-import { signInWall } from "./wall";
+import { systemOf } from "./system";
+import { signInWall, unread } from "./wall";
 
 const CONTROLS = new RegExp("[\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f"
   + "\\u202a-\\u202e\\u2066-\\u2069]", "g");
@@ -73,6 +75,29 @@ async function watched<T>(o: SiteLookOptions, browser: Browser,
   }
 }
 
+/** The batch's robots files, each asked in a window of its own. */
+function robotsOf(o: SiteLookOptions, browser: Browser,
+  refused: Map<string, string>, allowed: readonly string[]) {
+  const ms = (o.seconds ?? MARKETING_SITE_LIMITS.seconds) * 1000;
+  const ask = robotsKeeper((origin) => watched(o, browser, refused,
+    allowed, async (page) => {
+      const got = await askRobots(page, origin, ms);
+      // a host the guard or the door refuses is refused with its own
+      // reason when the page is asked for; nothing reaches it
+      return refused.has(new URL(origin).hostname.toLowerCase())
+        ? { status: 404, text: "" } : got;
+    }));
+  return (address: string) => allowed.includes(new URL(address).hostname
+    .toLowerCase()) ? ask(address) : Promise.resolve(null);
+}
+
+/** Why robots.txt forbids a page, or null: for a look. */
+export async function robotsRefusal(o: SiteLookOptions, address: string,
+  allowed: readonly string[]) {
+  return session(o, (browser, refused) =>
+    robotsOf(o, browser, refused, allowed)(address));
+}
+
 async function readPage(o: SiteLookOptions, page: Page, net: Net,
   address: string, allowed: readonly string[]):
   Promise<MarketingPageReadResult> {
@@ -83,11 +108,16 @@ async function readPage(o: SiteLookOptions, page: Page, net: Net,
     const secs = o.seconds ?? MARKETING_SITE_LIMITS.seconds;
     const status = await load(page, a.url, net, secs * 1000);
     if (!allowed.includes(new URL(page.url()).hostname.toLowerCase())) {
-      return { address, refused: "the page left the client's own site" };
+      return { address, refused: "the page left the client's own site "
+        + `for ${page.url().slice(0, 400)}` };
     }
     const wall = await signInWall(page, status, a.url);
+    const why = wall === null ? await unread(page, status) : null;
+    if (why !== null) return { address, refused: why };
     const got = await page.evaluate(readCheap);
+    const system = await page.evaluate(systemOf);
     const read = MarketingPageRead.safeParse(deep({ ...got, status,
+      ...(system === null ? {} : { system }),
       address: page.url().slice(0, 400), wall: wall !== null }));
     return read.success ? { address, read: read.data } : { address,
       refused: "the page's reading did not fit its shape" };
@@ -100,7 +130,15 @@ async function readPage(o: SiteLookOptions, page: Page, net: Net,
 async function readBatch(o: SiteLookOptions, r: Ask) {
   return session(o, async (browser, refused) => {
     const reads: MarketingPageReadResult[] = [];
+    const forbidden = robotsOf(o, browser, refused, r.allowed);
     for (const address of r.addresses) {
+      // a closed page is not loaded at all
+      const why = marketingSiteAddressCheck(address).ok || o.allowLocal
+        ? await forbidden(address) : null;
+      if (why !== null) {
+        reads.push({ address, refused: why });
+        continue;
+      }
       reads.push(await watched(o, browser, refused, r.allowed,
         (page, net) => readPage(o, page, net, address, r.allowed)));
     }

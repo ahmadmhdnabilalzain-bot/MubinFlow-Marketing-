@@ -10,7 +10,7 @@ import {
   applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
   fromFils, handleCallback,
   invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
-  scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
+  scriptedProof, showAed, storeBook, storeListMissing, storeStudyFee,
   storeTiers, studyProgress, supplierOf, uaeDay,
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
@@ -43,7 +43,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "org", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
-    briefConfirmed: storeBriefConfirmed(h.ports.store),
+    listMissing: storeListMissing(h.ports.store),
     planned: async (c) => {
       const l = await h.ports.store.list(c, "period-budget");
       return l.ok ? l.records.map((r) => r.record).sort((a, b) =>

@@ -1,32 +1,18 @@
 {
  "note": [
-  "Staged intake questions of the paid-social order (LEDGER 4pj).",
-  "Each text is an array of lines, joined by a space (the",
-  "80-column rule). The contract mirrors the stage and field",
-  "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from.",
-  "The Arabic is kept in the gated store:",
-  "org/client-arabic/groups/intake-paid-social.json."
+  "The lines of this service's intake list (LEDGER 5dq): what",
+  "must be in hand before payment. `with`: files whose lines it",
+  "also holds; a line here with the same id overrides theirs.",
+  "Arabic: org/client-arabic (held until written)."
  ],
- "service": "paid-social",
- "name": {
-  "en": "Paid ads management"
- },
- "needs": {
-  "site": false,
-  "brandSource": false
- },
+ "service": "paid-social", "name": {"en": "Paid ads management"},
+ "needs": {"site": false, "brandSource": false}, "with": ["every", "paid"],
  "stages": [
   {
-   "id": "business-goal",
-   "title": {
-    "en": "Business and goal"
-   },
+   "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
      "id": "contact",
-     "field": "contact",
-     "required": true,
      "source": "ppc-specialist/playbooks/meta-account-setup.md",
      "en": [
       "What is your name, and what is the best number or email",
@@ -35,8 +21,6 @@
     },
     {
      "id": "offer",
-     "field": "offer",
-     "required": true,
      "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
@@ -44,70 +28,45 @@
      ]
     },
     {
-     "id": "goal",
-     "field": "goal",
-     "required": true,
-     "source": "ppc-specialist/playbooks/meta-campaign-build.md",
+     "id": "goal", "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "What should a social ad make people do: message you,",
-      "fill a form, buy or visit, and what is one result worth",
-      "in AED?"
+      "fill a form, buy or visit, and what is one result worth", "in AED?"
      ]
     },
     {
-     "id": "whyUs",
-     "field": "whyUs",
-     "required": true,
-     "source": "ppc-specialist/playbooks/meta-andromeda.md",
+     "id": "whyUs", "source": "ppc-specialist/playbooks/meta-andromeda.md",
      "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
      ]
     },
     {
-     "id": "buyer",
-     "field": "buyer",
-     "required": false,
-     "source": "ppc-specialist/playbooks/meta-andromeda.md",
+     "id": "buyer", "source": "ppc-specialist/playbooks/meta-andromeda.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
      ]
     },
     {
-     "id": "today",
-     "field": "today",
-     "required": false,
-     "source": "ppc-specialist/playbooks/meta-andromeda.md",
+     "id": "today", "source": "ppc-specialist/playbooks/meta-andromeda.md",
      "en": [
-      "Before they come to you, what do those buyers use or do",
-      "today?"
+      "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
-     "id": "annoys",
-     "field": "annoys",
-     "required": false,
-     "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": [
-      "What annoys them about doing it that way?"
-     ]
+     "id": "annoys", "source": "ppc-specialist/playbooks/meta-andromeda.md",
+     "en": ["What annoys them about doing it that way?"]
     },
     {
-     "id": "proof",
-     "field": "proof",
-     "required": false,
-     "source": "ppc-specialist/playbooks/meta-andromeda.md",
+     "id": "proof", "source": "ppc-specialist/playbooks/meta-andromeda.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady",
-     "field": "notReady",
-     "required": false,
-     "source": "ppc-specialist/playbooks/meta-andromeda.md",
+     "id": "notReady", "source": "ppc-specialist/playbooks/meta-andromeda.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -116,86 +75,54 @@
    ]
   },
   {
-   "id": "taste-references",
-   "title": {
-    "en": "Taste and references"
-   },
+   "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
      "id": "references",
-     "records": "benchmarks",
-     "required": true,
      "source": "ppc-specialist/playbooks/meta-creative-formats.md",
      "en": [
       "Share two or three social ads you love, even outside",
-      "your industry, and tell me in a few words what you like",
-      "about each.",
+      "your industry, and tell me in a few words what you like", "about each.",
       "No sites in mind? Say: show me three directions."
      ]
     },
     {
      "id": "feel",
-     "field": "feel",
-     "required": true,
      "source": "ppc-specialist/playbooks/meta-creative-formats.md",
+     "en": ["How should your ads feel in the feed?"],
      "choices": [
-      {
-       "en": "premium and restrained"
-      },
-      {
-       "en": "bold, high-energy and offer-led"
-      },
-      {
-       "en": "warm, human and proof-led"
-      }
-     ],
-     "en": [
-      "How should your ads feel in the feed?"
+      {"en": "premium and restrained"},
+      {"en": "bold, high-energy and offer-led"},
+      {"en": "warm, human and proof-led"}
      ]
     },
     {
      "id": "assets",
-     "records": "assets",
-     "required": true,
      "source": "social-media-manager/playbooks/paid-social-creative.md",
      "en": [
-      "Do you already have a logo, brand colours, product",
-      "photos or videos and ad copy, or are we creating them",
-      "from scratch?"
+      "Which of these do you have, and which should we create:",
+      "a logo, brand colours, product photos or videos, ad",
+      "copy? Name each."
      ]
     }
    ]
   },
   {
-   "id": "scope",
-   "title": {
-    "en": "Scope"
-   },
+   "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "channels",
-     "field": "channels",
-     "required": true,
-     "source": "ppc-specialist/playbooks/meta.md",
+     "id": "channels", "source": "ppc-specialist/playbooks/meta.md",
      "en": [
       "Which platforms should run ads: Instagram, Facebook,",
       "TikTok, Snapchat, LinkedIn, X, Reddit, YouTube and Google Search?"
      ]
     },
     {
-     "id": "budget",
-     "field": "budget",
-     "required": true,
-     "source": "ppc-specialist/playbooks/paid-media-plan.md",
-     "en": [
-      "What is your monthly ad budget in AED?"
-     ]
+     "id": "budget", "source": "ppc-specialist/playbooks/paid-media-plan.md",
+     "en": ["What is your monthly ad budget in AED?"]
     },
     {
-     "id": "audience",
-     "field": "audience",
-     "required": true,
-     "source": "ppc-specialist/playbooks/meta-andromeda.md",
+     "id": "audience", "source": "ppc-specialist/playbooks/meta-andromeda.md",
      "en": [
       "Where are your buyers (which emirates), what languages",
       "do they use, and who should we leave out?"
@@ -203,8 +130,6 @@
     },
     {
      "id": "language",
-     "field": "language",
-     "required": true,
      "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
@@ -213,9 +138,6 @@
     },
     {
      "id": "deliverables",
-     "records": "deliverables",
-     "required": true,
-     "askLast": true,
      "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
@@ -225,15 +147,10 @@
    ]
   },
   {
-   "id": "technical-launch",
-   "title": {
-    "en": "Technical and launch"
-   },
+   "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
      "id": "destination",
-     "field": "destination",
-     "required": true,
      "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "Where do the ads send people: a page, a form, WhatsApp",
@@ -241,91 +158,45 @@
      ]
     },
     {
-     "id": "access",
-     "field": "access",
-     "required": true,
+     "id": "access", "field": "access", "required": true,
      "source": "ppc-specialist/playbooks/meta-account-setup.md",
      "en": [
-      "Who owns your business manager and ad account, and who",
-      "holds the payment card?"
-     ]
+      "Who owns your business manager, ad account and payment",
+      "card, and will they connect them after payment?"
+     ],
+     "what": [
+      "Business manager, ad account and card: owner and",
+      "agreement to connect after payment"
+     ],
+     "usedBy": ["paid-social/access-checklist"], "readFrom": [],
+     "inHand": "Owner named and agreement to connect", "answer": "consent",
+     "ownYes": true
     },
     {
-     "id": "launch",
-     "field": "launch",
-     "required": true,
-     "source": "ppc-specialist/playbooks/launch-72h.md",
-     "en": [
-      "By what date should the first ads run?"
-     ]
+     "id": "launch", "source": "ppc-specialist/playbooks/launch-72h.md",
+     "en": ["By what date should the first ads run?"]
     }
    ]
   },
-  {
-   "id": "local-details",
-   "title": {
-    "en": "Local details"
-   },
-   "questions": [
-    {
-     "id": "licence",
-     "field": "licence",
-     "required": false,
-     "requiredFor": [
-      "health",
-      "property",
-      "finance",
-      "law",
-      "education",
-      "construction",
-      "hotels-hospitality",
-      "travel-tourism",
-      "food-drink",
-      "beauty-salons",
-      "fitness-wellness"
-     ],
-     "source": "ppc-specialist/playbooks/disapproval.md",
-     "en": [
-      "Does your sector need a licence, permit or approval",
-      "number shown on your ads (for example a trade licence or",
-      "a sector permit)? We only show what you give us and",
-      "never claim compliance."
-     ]
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [
    {
     "id": "offer-led-creative",
-    "en": [
-     "Offer-led creative: the price or deal first, a",
-     "clear button."
-    ]
+    "en": ["Offer-led creative: the price or deal first, a", "clear button."]
    },
    {
     "id": "story-led-video",
-    "en": [
-     "Story-led video: short, human stories before the",
-     "offer."
-    ]
+    "en": ["Story-led video: short, human stories before the", "offer."]
    },
    {
     "id": "clean-product-first",
     "en": [
-     "Clean product first: the product, plain",
-     "background, few words."
+     "Clean product first: the product, plain", "background, few words."
     ]
    }
   ],
-  "assetKinds": [
-   "copy",
-   "photos",
-   "logo"
-  ],
-  "confirmWords": [
-   "Confirmed"
-  ]
+  "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }
