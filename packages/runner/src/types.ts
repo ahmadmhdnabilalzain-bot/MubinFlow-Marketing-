@@ -10,7 +10,9 @@ export type RunEvent =
     text: string }
   /** The money spent so far, written while the run goes on. */
   | { kind: "turn"; at: string; turns: number; usage: RunUsage;
-    costMicros: number }
+    costMicros: number; client: string; task: string;
+    /** When this attempt at the task began: its own key. */
+    began: string }
   | { kind: "tool"; at: string; id: number; name: string; input: unknown;
     answer: string; accepted: boolean; refusal?: string; ms: number;
     images: string[]; packFile?: string }

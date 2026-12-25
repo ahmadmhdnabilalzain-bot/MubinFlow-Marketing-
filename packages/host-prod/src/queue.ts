@@ -2,6 +2,7 @@
 // gives the queue, the handler of each kind, `enqueue` as the one door
 // for work, and the runner port that turns every agent run into a unit
 // and waits for it. Several processes may serve one queue.
+import { runSpendSink } from "./run-spend";
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
   marketingPeriodAt, marketingTalkStuck,
@@ -162,7 +163,8 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
   const made: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
-    session: d.session, sink: { event: () => undefined },
+    session: d.session,
+    sink: runSpendSink(d.db, () => new Date(d.now()).toISOString()),
     strictSearch: d.strictSearch === true,
     onLong: (a) => { void longRunUp(d.ports, a); },
     services: storedServices(d.ports.store),

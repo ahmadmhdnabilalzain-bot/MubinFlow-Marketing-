@@ -304,7 +304,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
           const spent = Math.max(e.costMicros, budget.spentMicros());
           long.turn(e.turns, spent);
           record({ kind: "turn", at: new Date().toISOString(),
-            turns: e.turns, usage: e.usage, costMicros: spent });
+            turns: e.turns, usage: e.usage, costMicros: spent,
+            client: t.client, task: t.id, began: startedAt });
         }
       } }));
   } catch (e) {

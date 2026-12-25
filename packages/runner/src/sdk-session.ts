@@ -22,6 +22,7 @@ import { heldStart }
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
 } from "./types";
+import { costOf, priceOf } from "./budget";
 import { quietWatch, toolGuard } from "./quiet";
 
 const SERVER = "agent";
@@ -281,6 +282,11 @@ export function sdkSession(exe?: string,
       rmSync(d, { recursive: true, force: true });
     }
     // every connection's turns count, not only the last one's
-    return again ? { ...f.end, turns: f.turns, usage: f.total() } : f.end;
+    if (!again) return f.end;
+    // the money too: priced from the turns kept (unverified live)
+    const usage = f.total();
+    return { ...f.end, turns: f.turns, usage,
+      cacheWriteTokens: usage.cacheWriteTokens ?? 0,
+      costMicros: costOf(priceOf(r.model), usage) };
   } };
 }

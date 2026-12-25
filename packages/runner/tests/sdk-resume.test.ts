@@ -40,7 +40,9 @@ describe("a silent model call", () => {
       plan = [async function* (o) {
         yield init; yield turn(1); yield turn(2); yield turn(3);
         await hang(o);
-      }, async function* () { yield turn(4); yield result; }];
+      }, async function* () {
+        yield turn(4); yield { ...result, total_cost_usd: 0.00045 };
+      }];
       const said: string[] = [];
       const run = sdkSession().run(request(said));
       await vi.advanceTimersByTimeAsync(601_000);
@@ -49,6 +51,9 @@ describe("a silent model call", () => {
       expect(said).toEqual(["turn 1", "turn 2", "turn 3", "turn 4"]);
       expect(end).toMatchObject({ reason: "finished" });
       expect(end.usage.inputTokens).toBe(400);
+      // all four turns priced, not the last connection's total alone:
+      // 400 in at USD 3 and 40 out at USD 15 a million
+      expect(end.costMicros).toBe(1800);
     });
   it("starts from the beginning only when nothing had come back",
     async () => {
