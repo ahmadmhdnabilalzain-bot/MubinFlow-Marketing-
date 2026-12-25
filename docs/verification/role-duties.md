@@ -6,8 +6,10 @@ fields, and no pack. What differs on `claude/w-join-23-loops`
 (6896132e12) is under "The joined branch". No model was run: this shows
 what agents are told and what the code takes, not what they then write.
 
+The reasons for each `gap` went to the lead by message.
+
 One row per claim (a "Does" line is split by sentence). Verdicts:
-have 143, against 10, no step 16, gap 8.
+have 144, against 10, no step 16, gap 7.
 
 Citations are `file:line` on the cut:
 - `A:n`: that role's `agents/<role>/agent.md`
@@ -477,11 +479,11 @@ r:intake-stages:104</td>
 <tr>
 <td>Does</td>
 <td>finds what stops people buying</td>
-<td>c:art-research-dossier:49<br>
-c:art-research-dossier:364</td>
+<td>c:art-research-dossier:314<br>
+c:art-research-dossier:32</td>
 <td>research-dossier</td>
 <td></td>
-<td>**gap**</td>
+<td>have</td>
 </tr>
 <tr>
 <td>Does</td>
@@ -1541,68 +1543,21 @@ c:art-cro-audit:26</td>
 </tr>
 </table>
 
-## The gaps
-
-"Shows" is what the code does today. None is an observed bad output:
-a live run would be needed for that. "(run)" marks
-what was executed; the rest is read from the source.
-
-1. **operations-manager, contain, cause, remove.**
-   Shows: an escalated fault reaches the manager as "A matter was
-   escalated to you. Reason: other. Read the document it refers to"
-   (`marketingEscalationTodo`, run). Nothing asks for the cause or its
-   removal. Could break: the manager mending a specialist's work, or
-   doubling the analyst's `recurringCorrections`.
-2. **quality-reviewer, what right looks like.**
-   Shows: a review point is `id, text, rule, kind, ground, section`;
-   a point with no right answer passes and a field for one is refused
-   (run). The maker's revision gets only the point's words. Could break:
-   longer tasks against the 2000-character cap in `orchestrator-todo`,
-   and the reviewer drifting into mending.
-3. **marketing-strategist, what stops people buying.**
-   Shows: no field in the research dossier, strategy, creative brief or
-   copy named for a barrier, objection or doubt (search, no match).
-   `diagnosis` and `voiceOfCustomer` take a text without one. Could
-   break: invented objections where the client gave none.
-4. **marketing-analyst, counting checked first.**
-   Shows: a performance finding is `what, cause, confidence, soWhat`; a
-   cause passes with no word on whether tracking worked. `dataCaveats`
-   needs one row, on any matter. Could break: reports held where the
-   client has no tracking.
-5. **copywriter, the main doubt.**
-   Shows: the copy document asks one action and a claims log, no doubt;
-   the creative brief's `tensionAndInsight` is the nearest input. Could
-   break: forced objection lines in short captions.
-6. **copywriter, false hurry and stock openings.**
-   Shows: `publish-claim-without-proof` covers claims only; no rule on
-   hurry or openings in the copywriter's file, and no package imports
-   `copy-lint` (search, no match). Could break: a true deadline offer
-   being refused.
-7. **seo-specialist, listed, ranked, visited, enquired apart.**
-   Shows: the ranking report's `scorecard` needs one free-named row, so
-   rankings alone pass; no enquiry row is asked. Could break: clients
-   with no enquiry tracking need "not known" (the type allows it).
-8. **cro-specialist, order of fixes.**
-   Shows: an audit with unranked findings passes and a `rank` field is
-   refused (run). The order of `findings` is free and nothing asks for
-   it. Could break: a new required field fails older audits on re-read.
-
 ## The joined branch
 
 There an agent is also told to open its pack first
-(`runner/src/prompt.ts:70`). Its `agent.md` changes for the roles read
-add none of the eight. Packs there carry, if the agent opens them:
+(`runner/src/prompt.ts:70`). Its `agent.md` changes for the roles with a
+gap add no line on that gap. Its packs also say, if the agent opens them:
 
-- 1: `operations-manager/SKILL.md:126` (root cause before fix).
-- 2: `quality-reviewer/SKILL.md:33` (say where, name the move).
-- 4: partly, `measurement/choosing-a-method.md:64` (fix tracking first).
-- 5: partly, `copywriter/playbooks/landing-page-copy.md:19` (pages only).
-- 6: partly, `copywriter/SKILL.md:81` (urgency must be true).
-- 3, 7, 8: a search of the role's `SKILL.md` and its playbooks or
-  templates for that ground found none.
+- operations-manager: `SKILL.md:126`.
+- quality-reviewer: `SKILL.md:33`.
+- marketing-analyst: partly, `measurement/choosing-a-method.md:64`.
+- copywriter: partly, `playbooks/landing-page-copy.md:19` and
+  `SKILL.md:81`.
+- seo-specialist, cro-specialist: nothing found for their gap rows.
 
-Many other "have" rows on the joined branch are also said in a pack.
-After the cut that second source goes; the rows above do not rely on it.
+Many "have" rows on the joined branch are also said in a pack. After the
+cut that second source goes; the rows above do not rely on it.
 
 ## Seen on the way, not a candidate line
 
