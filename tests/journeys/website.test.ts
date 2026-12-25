@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "../../packages/contract/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
-import { confirmBrief, SECRET, signUp, world } from "./world";
+import { answerList, confirmBrief, SECRET, signUp, world } from "./world";
 
 describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
   it("runs from sign-up to the concepts, or names the missing step",
@@ -28,9 +28,10 @@ describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
       const early = await w.s.flow.pay(client, order.id,
         { success: "/ok", cancel: "/no" });
       expect(early).toMatchObject({ ok: false,
-        code: "brief-not-confirmed" });
+        code: "list-not-complete" });
       await confirmBrief(w, client, job);
       t.did("readback-confirm");
+      await answerList(w, client, order.id);
       const asked = await w.s.flow.pay(client, order.id,
         { success: "/ok", cancel: "/no" });
       if (!asked.ok) throw new Error(asked.message);

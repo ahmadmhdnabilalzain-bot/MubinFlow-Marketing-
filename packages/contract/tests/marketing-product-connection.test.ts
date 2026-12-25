@@ -91,28 +91,9 @@ describe("audience spec", () => {
       "targeting.ageMin"],
     ["a source that is unknown", "source", "scraped"],
     ["settings that are not JSON", "settings.f", () => 1],
-    ["a customer list with no file", "source", "customer-list",
-      "listFile"],
-    ["a file where the source is not a list", "listFile",
-      "lists/customers.csv", "listFile"],
-    ["a customer list held as an address", "source", "customer-list",
-      "listFile"],
+    ["a customer list, which we never use", "source", "customer-list"],
+    ["a list file", "listFile", "lists/customers.csv", ""],
   ]);
-});
-describe("audience from a customer list", () => {
-  const list = () => ({ ...product("audience-spec"),
-    source: "customer-list", listFile: "lists/customers.csv" });
-  it("accepts a file reference", () => {
-    expect(issuePath(MarketingAudienceSpec, list())).toBe(null);
-  });
-  it("rejects entries held in the record", () => {
-    const a = { ...list(), entries: ["a@example.test"] };
-    expect(issuePath(MarketingAudienceSpec, a)).toBe("");
-  });
-  it("rejects a file reference that is an address", () => {
-    const a = { ...list(), listFile: "https://x.example/l.csv" };
-    expect(issuePath(MarketingAudienceSpec, a)).toBe("listFile");
-  });
 });
 describe("campaign spec (rule 7)", () => {
   checkRecord("campaign-spec", MarketingCampaignSpec, [

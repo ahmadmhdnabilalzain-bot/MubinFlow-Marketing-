@@ -24,6 +24,8 @@ import { socialStandIns, type Asked } from "./social-writer";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
+import { allOf }
+  from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
@@ -69,7 +71,7 @@ export async function briefByChat(w: World, client: string,
         "female", language: "Arabic", dialect:
         "Modern Standard Arabic" } } },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
-      floor: FLOOR, brief: [{ heading: "The business",
+      floor: allOf("organic-social", FLOOR), brief: [{ heading: "The business",
         text: "A home bakery in Dubai." }], deliverables: LIST,
       benchmarks: [{ handle: "@flourandfig", platform: "instagram",
         like: "warm close photos" }],
@@ -88,6 +90,9 @@ export async function briefByChat(w: World, client: string,
     + "woman's voice in Arabic. I like @flourandfig.", "Nothing else."]) {
     said.push(await chat.reply(ref, w2));
   }
+  // the client's own yes to the list: the till waits for it (5dp)
+  const yes = await chat.confirm(ref, "yes");
+  if (!yes.ok) throw new Error(yes.message);
   return { st, said, answers: (await readSocialForm(rec, client, order))
     ?.answers };
 }

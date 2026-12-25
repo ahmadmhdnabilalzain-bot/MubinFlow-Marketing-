@@ -25,6 +25,8 @@ const F: Record<string, FindingIn[]> = {
 const seen: string[] = [];
 const ports = (verdicts: ("approved" | "returned")[] = ["approved"]):
 SearchPorts => ({
+  seen: async (_o: unknown, work: string) =>
+    ({ brief: "b", client: "c", work }),
   audit: async (step) => { seen.push(step); return F[step] ?? []; },
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: verdicts[0] ?? "approved", at: "",

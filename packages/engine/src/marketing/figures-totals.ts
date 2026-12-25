@@ -21,7 +21,7 @@ export function marketingTotalsOf(platform: string, data: unknown):
       comments: "comment_count", shares: "share_count" }
     : { views: "impressions", likes: "likes", comments: "replies",
       shares: "reposts" };
-  const videos: Video[] = list.slice(0, 100).flatMap((v) => {
+  const videos: Video[] = list.flatMap((v) => {
     const id = typeof v?.id === "string" || typeof v?.id === "number"
       ? String(v.id) : undefined;
     if (!id) return [];

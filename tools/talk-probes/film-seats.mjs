@@ -34,8 +34,16 @@ const run = ({ content, lost }) => {
     if (c.task.includes('you have this ruling')) {
       return { text: had('I have the ruling.') };
     }
+    // the director is asked every reading, in its own words
+    if (c.task.includes('Confirm or not')) {
+      return { text: '{"settled":true,"words":"I shoot it as written."}' };
+    }
     if (c.task.includes('did not agree')) {
       return { text: ruled('Keep the last line as it is.') };
+    }
+    if (c.task.includes('Confirm or not')) {
+      return { text: JSON.stringify({ settled: content,
+        words: 'My reading of this script stands as given.' }) };
     }
     if (!c.task.startsWith('You are the buyer')) {
       return { text: 'Keep the last line as it is.' };

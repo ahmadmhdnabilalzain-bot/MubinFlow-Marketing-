@@ -106,6 +106,8 @@ export async function copyTalk(record, next, io) {
     channel: 'copy-review', opener: DIRECTOR, answerer: WRITER,
     spent: spent(record),
     about: JSON.stringify(record.open),
+    material: () => JSON.stringify(Object.keys(record.open).map((n) =>
+      record.refused[n] ?? next[pick(next, n)])),
     answer: JSON.stringify(Object.keys(record.open).map((n) =>
       record.refused[n] ?? next[pick(next, n)])),
     read: () => reading(record, next, io),
@@ -118,7 +120,7 @@ export async function copyTalk(record, next, io) {
     act: onNewWork(() => JSON.stringify(Object.keys(record.open)
       .map((n) => next[pick(next, n)])), async (order) => {
       await mend(record, next, io, `The ruling, which you follow: ${order}`);
-    }),
+    }, { free: true }),
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
     save: () => {
       noteSettled(record, id);

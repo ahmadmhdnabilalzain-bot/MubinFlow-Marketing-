@@ -9,13 +9,14 @@ const HASH = "a".repeat(64);
 
 export async function giveList(store: MarketingStore, client: string,
   order: string, service: string, without: string[] = [],
-  unsaid: string[] = []) {
+  unsaid: string[] = [], yes = true) {
   const st: any = { client, order, service, status: "confirmed",
     scenario: null, turns: [], floor: {}, benchmarks: [],
     directionPicked: "plain", brief: {}, briefVersion: 1, uploads: [],
     assetsMissing: { copy: false, photos: false, logo: false },
     deliverables: { list: ["x"], sha256: HASH, confirmedSha256: HASH,
-      confirmedAt: AT }, study: null, ready: true, confirmedAt: AT,
+      confirmedAt: AT }, study: null, ready: true,
+    ...(yes ? { confirmedAt: AT } : {}),
     startedAt: AT };
   for (const f of marketingIntakeOpen(st)) {
     if (!RECORDS.includes(f) && !without.includes(f)) {
@@ -29,4 +30,30 @@ export async function giveList(store: MarketingStore, client: string,
     ? await store.replace(client, "intake-chat", st, had.version)
     : await store.create(client, "intake-chat", st);
   if (!w.ok) throw new Error(w.message);
+}
+
+/** The stand-in client's answers to every line of one service's list, for
+ * an order whose chat has not had the client's yes (5dp). What a chat of
+ * this order already holds stays as said; what sign-up prefilled counts
+ * as confirmed. */
+export async function completeList(store: MarketingStore, client: string,
+  order: string, service: string) {
+  const key = marketingChatKey(client, service as "website");
+  const had = await store.get(client, "intake-chat", key);
+  const mine: any = had.ok && had.record.order === order
+    ? had.record : undefined;
+  if (mine?.confirmedAt) return;
+  await giveList(store, client, order, service);
+  if (!mine) return;
+  const now = await store.get(client, "intake-chat", key);
+  if (!now.ok) throw new Error(now.message);
+  const got: any = now.record;
+  const floor = Object.fromEntries(Object.entries<object>(mine.floor)
+    .map(([f, v]) => [f, { said: "0", ...got.floor[f], ...v }]));
+  const kept = await store.replace(client, "intake-chat", { ...got,
+    ...mine, prefilled: got.prefilled, confirmedAt: got.confirmedAt,
+    deliverables: got.deliverables, assetsMissing: got.assetsMissing,
+    directionPicked: got.directionPicked,
+    floor: { ...got.floor, ...floor } }, now.version);
+  if (!kept.ok) throw new Error(kept.message);
 }

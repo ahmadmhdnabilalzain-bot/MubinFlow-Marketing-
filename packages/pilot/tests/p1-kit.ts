@@ -12,8 +12,15 @@ import {
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingTask } from "@payroll/contract";
 import { CLIENT } from "./kit";
+import type { MarketingClock } from "@payroll/marketing/marketing";
 
 export const NOW = "2026-12-10T09:00:00.000Z";
+
+/** NOW and nothing else: the day does not depend on when the test runs. */
+export const fixedClock: MarketingClock = {
+  now: async () => ({ ok: true, instant: NOW }),
+  localDate: async () => ({ ok: true, date: NOW.slice(0, 10) }),
+};
 export const PERIOD = "2026-12-01-31d";
 const enc = (s: string) => new TextEncoder().encode(s);
 export const json = (status: number, v: unknown,

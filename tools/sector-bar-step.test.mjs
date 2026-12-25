@@ -67,6 +67,8 @@ const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   if (q.step === 'talk') {
     const asks = (w) => q.task.includes(w);
     const text = asks('"stands"') ? ruled('It goes back.', false)
+      : asks('names nothing of theirs')
+        ? '{"settled":true,"words":"I take the build."}'
       : asks('"settled"')
         ? '{"settled":false,"words":"The concept is weak."}'
         : had('I have it.');
@@ -102,12 +104,14 @@ test('blind: letters only, the same sheets of every walk, then every '
   const asked = [];
   assert.deepEqual(await step(w, judge(2, [], asked)), { ok: true });
   // one blind call for each reference, never more than 20 pictures
-  const ranks = asked.slice(0, -1);
-  const check = asked.at(-1);
-  assert.ok(asked.length > 1);
+  const compared = asked.filter((q) => q.step !== 'talk');
+  const ranks = compared.slice(0, -1);
+  const check = compared.at(-1);
   assert.equal(ranks.length, STUDIES.length);
-  assert.equal(asked.length, STUDIES.length + 1);
-  assert.ok(asked.every((q) => q.files.length <= 20));
+  assert.equal(compared.length, STUDIES.length + 1);
+  // then one word of the comparing seat's own for the builder
+  assert.equal(asked.length, compared.length + 1);
+  assert.ok(compared.every((q) => q.files.length <= 20));
   const [rank] = ranks;
   const sent = `${rank.task} ${rank.files.map((f) => f.name).join(' ')}`;
   for (const s of STUDIES) assert.doesNotMatch(sent, new RegExp(s.store));

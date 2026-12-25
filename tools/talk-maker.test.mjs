@@ -11,7 +11,7 @@ import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { openingReceipt } from './lib/opening-receipt.mjs';
 import { openingTalk } from './lib/opening-talk.mjs';
 import { studyReport } from './lib/study-talk.mjs';
-import { directorSignOff } from './lib/visual-flow-make.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
 const RULING = 'Move the named thing.';
@@ -172,4 +172,27 @@ test('handed over: the same answer on a rerun is still no act', async () => {
   await assert.rejects(go(), HELD);
   assert.equal(talks.length, 1);
   assert.ok(!talks[0].acted, 'the rerun closed on the old words');
+});
+
+test('a dropped guide still unconfirmed holds a second run', async () => {
+  const gap = { action: 'voice-over', is: 'a voice over', why: 'none' };
+  const talks = [];
+  const run = (note, guide) => handedOver([{ gap, near: [], note }], {
+    talks, maker: 'film-editor', say: async (_r, _s, t, channel) =>
+      (channel === 'guide-dropped' ? guide(t)
+        : '{"settled":true,"words":"Y"}') });
+  await assert.rejects(run('web guide refused: no source', seats({})), HELD);
+  // the next run's note differs; the talk on file is still owed
+  await assert.rejects(run('research failed lately', seats({})), HELD);
+  assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
+  // where only the confirmation is missing, it alone is asked and it goes on
+  talks.length = 0;
+  const good = seats({ changes: true });
+  await assert.rejects(run('web guide refused: no source', (t) => {
+    if (t.includes('"confirmed"')) throw new Error('the seat is away');
+    return good(t);
+  }), /the seat is away/);
+  await run('research failed lately', good);
+  assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
+  assert.equal(talks[0].state, 'confirmed');
 });

@@ -7,8 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { fileHeld, fileHeldIn } from './held-file.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { holds } from './talk-say.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC_SEAT = 'arabic-editor';
@@ -16,7 +18,8 @@ const ARABIC_SEAT = 'arabic-editor';
 const CHANGED = 'You wrote these Arabic lines. The Arabic gate changed '
   + 'some (`now`) or refused them (`held`). Say whether you accept what '
   + 'it did. Where you do not, name the lines and why. Answer one JSON '
-  + 'object {"settled":true|false,"words":"one line","open":[{"id","why"}]}.';
+  + 'object {"settled":true|false,"words":"…","open":[{"id","why"}]}. '
+  + holds('approval', 'change');
 const MEND = 'The writer of these Arabic lines does not accept what was '
   + 'done to the ones named. Answer each with the line that stands: '
   + 'Modern Standard Arabic, names in Latin letters. Answer one JSON '
@@ -36,6 +39,7 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
   say, open, work }) {
   return { id, channel: 'arabic-pass', opener: writer,
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
+    material: work,
     again: (_w, t) => mend('', t),
     rule: async (t) => {
       return await say(t.ruler, 'rule', `${JSON.stringify(
@@ -44,7 +48,7 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
     // the mend's answer is data, never filed as anyone's words
     act: onNewWork(work, async (order, t) => {
       await mend(`The ruling, which you follow: ${order}`, t);
-    }),
+    }, { free: true }),
     have: (who, t) => say(who, 'have', `--- the ruling ---\n${t.answer}`) };
 }
 
@@ -108,24 +112,37 @@ async function talked(run, file) {
   about: kept.first.approved ? 'the Arabic gate changed lines you wrote'
     : 'the Arabic gate refused lines you wrote',
   read: (t) => readBy(run, t), mend: (ruling, t) => mendBy(run, ruling, t) });
+  // a side that does not confirm leaves the talk open: nothing goes on,
+  // and the Account Manager is told
+  const stop = (why, cause) => {
+    run.tell(spec.id, why);
+    return new Error(why, cause && { cause });
+  };
   let t;
   try { t = await settle(kept.talks, spec); } catch (e) {
-    throw new Error(`${e.message}; ${talkProblems(kept.talks).join('; ')}`,
-      { cause: e });
+    throw stop(`${e.message}; ${talkProblems(kept.talks).join('; ')}`, e);
   }
-  // a side that does not confirm leaves the talk open: nothing goes on
   const open = talkProblems([t]);
-  if (open.length) throw new Error(open.join('; '));
+  if (open.length) throw stop(open.join('; '));
   return kept.r;
 }
 
+/** Files the held row on the order where the caller has one, else in the
+ * gate's own folder; once a talk. */
+const teller = ({ dir, order, job = null }) => (matter, why) => {
+  const row = { order: job, matter, seat: ARABIC_SEAT, why };
+  return order ? fileHeld(order, row) : fileHeldIn(dir, row);
+};
+
 /** `gate(lines, ...rest)` with the writer's own word on whatever it
- * changed or refused. `opts(...rest)` -> { writer, dir, say?, changes? }:
+ * changed or refused. `opts(...rest)` -> { writer, dir, say?, changes?,
+ * order?, job? }, `order` the order's file:
  * `changes: false` where the writer reads every line later anyway. A gate
  * carries its live seats as `gate.say`. */
 export const writerGate = (gate, opts) => async (sent, ...rest) => {
+  const where = opts(...rest);
   const { writer = 'copywriter', dir, say = gate.say?.(...rest),
-    changes = true } = opts(...rest);
+    changes = true } = where;
   const file = path.join(dir, `talk-arabic-gate-${shaOf([writer, sent])}`
     + '.json');
   let kept = fs.existsSync(file)
@@ -138,7 +155,8 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   kept.talks ??= [];
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
-  const out = await talked({ gate, rest, sent, writer, say, kept }, file);
+  const out = await talked({ gate, rest, sent, writer, say, kept,
+    tell: teller(where) }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
   if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));

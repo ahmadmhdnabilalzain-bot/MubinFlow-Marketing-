@@ -122,3 +122,94 @@ Settled by hand, both meanings kept:
   "Social media content creation".
 - hw1 and door-list (chat part): the `part` helper put back after the
   old road was deleted; one field typed as present.
+- chat part: a value import of the runner entry from six packages broke
+  the web build; they import "@payroll/marketing-runner/quiet" now.
+- core: org/talk-content.json is in the knowledge map as gate data;
+  contact-talk keeps its act-null row beside core's list.
+- core made usage.mjs pull the whole tool tree into the web build: its
+  lazy load of claude-ask is not bundled; talk-content imports its JSON.
+- chat part: for merge 2 the chat is 041378c2a5. The commits after it
+  (no-limits, old ways) are taken out again; merge 3 must revert that
+  one commit to bring them back.
+- K (d86f807aba): 49 clashes settled. Kept the join's seat models, removed
+  seats and no rounds alarms; took K's talk-held alarm, director seat and
+  the hold on an open bar talk.
+- K: `seen` port and the ads `form` argument added to test stand-ins;
+  the ads state keeps no `shown` list (K removed it).
+- main (merge 1) taken in: only generated files clashed; rebuilt.
+- core 10bc84544f: words kept whole (marketingSaid) over its clip; its
+  film-bar hold taken; dead talk-guard rows removed.
+
+## From the app join
+
+## Arabic gate, most calls for one text: 42 became 37
+
+`packages/arabic-gate/tests/talk-limits.test.ts`: total 42 to 37, ruler
+10 to 9, receipts 20 to 18. The other four maxima did not move.
+
+Cause: a verdict on a talk whose ruling still waits to be acted on now
+goes to that talk (`marketingTalkVerdict` in
+`packages/engine/src/marketing/talk-verdict.ts`) and opens no new one.
+The gate meets this in one place only: a ruling given during the run
+lifts one reader, and the same unchanged text is read again while the
+other reader's ruling still waits for the writer. That reader's repeated
+faults used to open a second dispute, with its own rulings and receipts,
+over a matter already ruled and confirmed. The faults and the ruling
+still go to the writer with the next rewrite.
+
+So a needless call is gone and no confirmation is skipped:
+
+- with only that line switched off, 40,000 scripted runs reach the old
+  maxima (48 calls, 12 rulings); with it, 41 and 9;
+- in 40,000 scripted runs, no approved text ends with a talk not
+  confirmed or a ruling not acted on, with the line or without it;
+- runs held with a talk not confirmed: 2,298 before, 2,180 now.
+
+All figures are from scripted seats; no model was called.
+- reader ced9070662 picked alone (app installs and customer lists out);
+  its branch also carries chat work that waits for merge 3.
+
+## From the core's join
+
+## The interaction trial and the media review count their tries (A)
+
+Neither counted a try after a ruling, so a faulted piece was never held;
+the trial also read one refused page twice in a run. Code first. A page is
+agent work: two new ones are read, then held. A media take is a paid make:
+one more only, two in all (its test expectation is unchanged).
+
+- interaction-trial, "a new page the director still faults": no look after
+  one no; now one more new page is read, then held (LEDGER 5dp), and a
+  refused page is never read again.
+- interaction-trial, "says no on a later page": the held row after one no;
+  now after two.
+
+## Motion choice and film ruling (A)
+
+Code: a ruling was redone twice (by the talk, then by followRuling, now
+deleted), and the motion choice sent it as "The maker asks". Stand-ins:
+
+- review-talks-followed: rulings are given in the asked shape; the motion
+  maker changes its choice once ruled and its director says yes; the film
+  makers say nothing of their own go.
+
+## Chat, "two rounds, then the manager rules" (A)
+
+The ruled reply was sent with no yes from the reviewer. The reviewer reads
+the ruled reply before it goes, so the stand-in now says yes to it.
+
+## Film script and ideas, an asker who says no or is silent (A)
+
+These predate "a no sends the work back" (0c0df63d6a). Words cost no make:
+two tries refused, the manager asked again, one more, then held; silence is
+asked thrice and holds after one try.
+
+- social-ruled-new-work: one try on a no, now three and two rulings. The
+  film stand-in counts only checks of the ruled script; the director's
+  readings before the ruling use the same ask and are not checks.
+- clean-lab: a yes leaves no talks file; every talk kind asserted; its
+  duplicate site-used skip row and stale option row dropped.
+- reader b67c3b2744: its one composer (the contract function) replaces
+  the gate composer; the dropped-stage guard now checks the real files.
+- film-bar: core files the held row (needs a job) ruled or not; Ks case
+  now passes the job and takes either wording of the hold.

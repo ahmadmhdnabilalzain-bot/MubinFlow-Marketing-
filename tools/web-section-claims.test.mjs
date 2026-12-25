@@ -147,14 +147,15 @@ test('the maker is told what is on file, or to leave the blocks out', () => {
   assert.match(claimsNote(ON_FILE), /Mariam A\..*Check-up: AED 150/s);
 });
 
-test('the website intake asks for both, optionally, in both languages', () => {
+test('the website intake asks for both, or none, in both languages', () => {
   const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
   const set = read('org/intake/website.json');
   const words = read('org/client-arabic/groups/intake-website.json');
   const asked = set.stages.flatMap((s) => s.questions);
   for (const id of ['testimonials', 'prices']) {
     const q = asked.find((x) => x.id === id);
-    assert.equal(q?.required, false, id);
+    assert.equal(q?.required, true, id);
+    assert.match(q.en.join(' '), /Say none/, id);
     assert.ok(words.en[`q.${id}`] && words.ar[`q.${id}`], id);
   }
 });

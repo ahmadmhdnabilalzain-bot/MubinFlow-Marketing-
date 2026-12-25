@@ -90,10 +90,9 @@ const mailPlace = (m: { key: string }): string =>
   /^(schedule|social)\//.test(m.key) ? "mail:scheduling"
     : /^campaign/.test(m.key) ? "mail:campaigns" : "mail";
 
-/** Queues a message once per key; false when it was queued already. */
-export async function queueClientMessage(
-  e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
-    ClientMessage, "queued">): Promise<boolean> {
+/** Why a message may not be sent, thrown; nothing is queued. */
+export async function checkClientMessage(m: Omit<ClientMessage, "queued">):
+  Promise<void> {
   const bad = [...plainProblems(m.en), ...plainProblems(m.ar)];
   if (bad.length > 0) {
     throw new Error(`client message not plain (${bad.join(", ")})`);
@@ -104,12 +103,19 @@ export async function queueClientMessage(
   if (terms.length > 0) {
     throw new Error(`client message breaks an owner term: ${terms[0]}`);
   }
-  const key = `${m.client}/${m.key}`;
-  if (await e.records.get(COLLECTION, key) !== undefined) return false;
   const ours = await refusedSum(m, [m.en, m.ar]);
   if (ours !== undefined) {
     throw new Error(`client message breaks an owner term: 5ca ${ours}`);
   }
+}
+
+/** Queues a message once per key; false when it was queued already. */
+export async function queueClientMessage(
+  e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
+    ClientMessage, "queued">): Promise<boolean> {
+  const key = `${m.client}/${m.key}`;
+  if (await e.records.get(COLLECTION, key) !== undefined) return false;
+  await checkClientMessage(m);
   await e.records.put(COLLECTION, key, { ...m, queued: true });
   const owner = await ownerOf(e.host.ports, m.client);
   if (owner !== undefined) {

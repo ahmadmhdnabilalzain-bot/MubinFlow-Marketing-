@@ -87,7 +87,7 @@ export function operatorService(ports: MarketingPorts, db: SqlRunner,
       const next = MarketingOperatorSettings.safeParse({
         ...await read(), ...patch });
       if (!next.success) return marketingRefuse("invalid-input",
-        next.error.issues.map((i) => i.message).join("; ").slice(0, 200));
+        next.error.issues.map((i) => i.message).join("; "));
       const l = await ports.store.list(OPERATOR, "operator-settings");
       const version = 1 + (l.ok ? Math.max(0, ...l.records.map((r) =>
         r.record.version)) : 0);
@@ -107,7 +107,7 @@ export function operatorService(ports: MarketingPorts, db: SqlRunner,
       const w = await ports.store.create(OPERATOR, "cost-table",
         { ...(table as object), version } as never);
       return w.ok ? marketingOk({ version }) : marketingRefuse(
-        "invalid-input", w.message.slice(0, 200));
+        "invalid-input", w.message);
     },
     /** The limit on an account's publishing a platform, where its own
      * pages state none (an account's actions per day, say). */

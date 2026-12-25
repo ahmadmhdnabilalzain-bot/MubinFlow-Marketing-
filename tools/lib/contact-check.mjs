@@ -5,7 +5,7 @@
 // (contact-talk.mjs). It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { seatModelOf } from './approval-seats.mjs';
+import { modelOfSeat } from './talk-say.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, letGo, openFindings, ruledOn, SIGNER, signTalk,
   SPECIALIST } from './contact-talk.mjs';
@@ -31,7 +31,8 @@ export function contactDue(order) {
 const metered = ({ file, jobNumber, deps }, role) => (q) => withUsage({
   job: jobNumber, step: 'contact-check', role, service: 'website',
   root: deps.jobsRoot, spend: readOrder(file).spend }, () => deps.ask({
-  model: seatModelOf(path.resolve(import.meta.dirname, '../..'), role),
+  model: modelOfSeat(role,
+    path.resolve(import.meta.dirname, '../../org/runtime.json')),
   ...q }));
 
 const jsonIn = (text) => JSON.parse(String(text)

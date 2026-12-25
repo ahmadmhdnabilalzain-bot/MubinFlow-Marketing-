@@ -157,7 +157,7 @@ describe("lowering a campaign, and what stays refused", () => {
       const a: any = await r.connector.createAudience(w, CLIENT, {
         idempotencyKey: KEY(13), audience: {} as never });
       expect(a).toMatchObject({ ok: false, code: "operation-not-offered" });
-      expect(a.message).toContain("consent record");
+      expect(a.message).toContain("customer list");
       expect(await r.connector.raiseTotal(w, CLIENT, { idempotencyKey:
         KEY(14), campaignId: "x", total: "1.00" })).toMatchObject({
         ok: false, code: "operation-not-offered" });

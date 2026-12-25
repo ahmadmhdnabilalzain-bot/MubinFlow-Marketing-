@@ -43,6 +43,8 @@
     "actions": ["legal-page", "web-copy"]},
   "talk-legal-read": {"does": "judge", "artefact": "words", "add": true, "web":
     true, "actions": ["legal-page", "web-copy"]},
+  "talk-legal-check": {"does": "judge", "artefact": "words", "add": true, "web":
+    true, "actions": ["legal-page", "web-copy"]},
   "talk-returns": {"does": "judge", "artefact": "words", "add": true, "web":
     true, "actions": ["web-copy"]},
   "talk-answer": {"does": "call", "artefact": "words", "add": true, "web":

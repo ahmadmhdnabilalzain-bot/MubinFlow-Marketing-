@@ -1,5 +1,5 @@
 // An approval's talks hold only a seat's own words: a review or a consult
-// with none is asked for once more, then the run stops.
+// with none is asked for once more, then the matter is held.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -21,14 +21,20 @@ const seats = (queue, asked = []) => async (i) => {
   return { words: `${i.seat} says so.`, settled: true };
 };
 const run = (queue, talks = [], asked = []) => approve({ talks, agents,
-  artifact: 'copy-deliverable', matrix, ask: seats(queue, asked) });
+  order: 'J1', artifact: 'copy-deliverable', matrix,
+  ask: seats(queue, asked) });
+const held = (got, why) => {
+  assert.equal(got.status, 'held');
+  assert.match(got.records.at(-1).why, why);
+};
 const texts = (talks) => talks.flatMap((t) => t.turns.map((x) => x.text));
 
 test('a send-back and a pass with no words are refused', async () => {
   const talks = [];
   const asked = [];
-  await assert.rejects(run([r('return'), r('return'), r('approve')], talks,
-    asked), /creative-director gave no words of its own/);
+  const got = await run([r('return'), r('return'), r('approve')], talks,
+    asked);
+  held(got, /creative-director gave no words of its own/);
   assert.equal(asked.length, 2);
   assert.deepEqual(talks, []);
 });
@@ -46,14 +52,14 @@ test('a pass with no words is asked for once more, then filed', async () => {
 
 test('a pass that never says why closes no talk', async () => {
   const talks = [];
-  await assert.rejects(run([r('return', 'Say it plainly.'), r('approve')],
-    talks), /gave no words of its own/);
+  held(await run([r('return', 'Say it plainly.'), r('approve')], talks),
+    /gave no words of its own/);
   assert.deepEqual(talks.map((t) => t.state), ['answered']);
 });
 
 test('a consulted seat with no words stops the run', async () => {
   const talks = [];
-  await assert.rejects(run([{ ...r('consult'), consult: {
+  held(await run([{ ...r('consult'), consult: {
     seat: 'copywriter', question: 'Is the tone right?' } },
   { stance: 'approve', reasons: [] }], talks),
   /copywriter gave no words of its own/);

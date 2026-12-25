@@ -4,6 +4,7 @@
 // A ruling against the piece is handed to the maker. It is met only when
 // the maker takes it on, a version not judged before comes (`v.version`),
 // and the judge confirms that version; else the piece stays held.
+import { fileWork } from './ruling-case.mjs';
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
@@ -62,8 +63,8 @@ const sentence = (v) => [v.reasons?.verdict ?? []].flat().join(' ');
 
 /** A ruling against the piece fails the command that judged it. */
 export function stopIfRuled(talk) {
-  if (ruledStop(talk)) {
-    if (ruledMet(talk)) return talk;
+  if (ruledStop(talk) || (talk?.ruler && unsettled(talk))) {
+    if (ruledMet(talk) && !unsettled(talk)) return talk;
     console.log('STOPPED by the manager\'s ruling: nothing more goes on');
     process.exitCode = 1;
   }
@@ -102,7 +103,8 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     // the hand-over is a fact of code; the judge's finding is the matter
     answerer: maker, event: 'opener', handed,
     about: `${handed} was handed over to be judged beside the rival's.`,
-    look, up, save };
+    look, up, save,
+    material: () => fileWork(`${handed}\n${words ?? ''}`, file) };
   let talk;
   try {
     talk = await judgeTalk(rec.talks, { ...spec, reopen: ruled });

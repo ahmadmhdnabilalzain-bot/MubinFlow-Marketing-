@@ -2,6 +2,7 @@
 // manager and the writer, and the search change set between the senior
 // seat and the maker. Both run for real (the runner's read-back step,
 // the search machine); only the model's words are stood in.
+import { HAVE_FORM } from "@payroll/marketing-worker-service";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -13,6 +14,7 @@ import { pgRecords } from "../src/kv";
 import { readBackStep, type ReadBackAsk } from "../src/read-back-order";
 import { checkedPage } from "../src/read-back-talk";
 import { searchDoors, type Ask } from "../src/search-doors";
+import { chatted, signed } from "./signed-store";
 import { counted } from "../../../tools/talk-probes/calls.mjs";
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
 import { CLIENT } from "./kit";
@@ -40,11 +42,12 @@ const answering = (say: Say, calls: string[]): Ask => async (a) => {
     say.lost.shift();
     throw new Error("the run was lost");
   }
-  if (a.system.startsWith("Say in one line")) {
+  if (a.system === HAVE_FORM) {
     return '{"confirmed":true,"words":"I have it."}';
   }
   if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
-    return say.rule ?? '{"send":true,"words":"Send it.","drop":[]}';
+    return say.rule
+      ?? '{"send":true,"words":"Send it.","drop":[],"stands":true}';
   }
   if (a.role === "client-onboarding") {
     return `{"en":"Page ${calls.length}","ar":"صفحة"}`;
@@ -70,6 +73,7 @@ async function readBack(ask: Ask) {
     } } }));
   await w.s.callback(w.ev.body, w.ev.signature);
   await w.round();
+  chatted(w.h.ports.store, "Keep it short.");
   const records = pgRecords(w.h.db, w.h.time.iso);
   const step = readBackStep(w.h, { page });
   const run = async () => { await step.run().catch(() => undefined); };
@@ -84,7 +88,7 @@ async function readBack(ask: Ask) {
 async function searchRun(say: Say) {
   const calls: string[] = [];
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "tp-s-"));
-  const ports = searchDoors({ ask: seats(say, calls), out });
+  const ports = searchDoors({ ask: seats(say, calls), store: signed, out });
   const o: SearchOrder = newSearchOrder("S-1", "c1",
     "https://client.example/", false, undefined, ["en", "ar"]);
   o.done = ["brief", "readback", "payment", "audit-technical",
@@ -141,7 +145,8 @@ describe("search-change-set", () => {
     const s = await searchRun({ verdicts: ["Fix it."],
       lost: ["seo-specialist"] });
     await s.tick();
-    const real = searchDoors({ ask: seats({}), out: os.tmpdir() });
+    const real = searchDoors({ ask: seats({}),
+      store: signed, out: os.tmpdir() });
     for (const seat of ["seo-specialist", "account-manager"]) {
       await tickSearchOrder(s.o, { ...real, approve: async () => ({ seat,
         verdict: "approved", at: "", notes: [] }) }, AT(), RULES);

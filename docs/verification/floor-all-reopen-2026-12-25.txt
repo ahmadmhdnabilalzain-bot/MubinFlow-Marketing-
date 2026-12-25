@@ -1,0 +1,25 @@
+floor-all then talk-reopen, real commands, only the claude program
+standing in (no model call, no spend).
+node --test tools/floor-all-reopen.test.mjs
+# Subtest: floor-all names its order, and its talk is released
+# <tmp>/bad.json: the verdict names no order number the maker can be asked under
+ (a paid call needs a job number (C-0001-J001 or INT-<name>); got none): judge t
+he piece again with --job
+# <tmp>/bad.json: the verdict names no order number the maker can be asked under
+ (a paid call needs a job number (C-0001-J001 or INT-<name>); got INT-none x): j
+udge the piece again with --job
+# <tmp>/bad.json: the verdict names no order file that can be read (none): judge
+ the piece again with --order <order.json>
+# <tmp>/bad.json: the verdict names no order file that can be read (<tmp>/gone.j
+son): judge the piece again with --order <order.json>
+# <tmp>/bad.json: the verdict names no order number the maker can be asked under
+ (job C-0009-J001: no job folder (set MF_JOBS_ROOT)): judge the piece again with
+ --job
+# reopened visual:post:e1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

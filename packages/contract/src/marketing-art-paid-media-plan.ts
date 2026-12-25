@@ -97,10 +97,6 @@ const Audiences = marketingSection({
     windowDays: z.number().int().min(1),
   })),
   exclusions: text(1, 200),
-  customerLists: marketingOrNotApplicable(z.strictObject({
-    consentedCount: MarketingCount,
-    basis: text(1, 300),
-  })),
 });
 
 const Creative = marketingSection({

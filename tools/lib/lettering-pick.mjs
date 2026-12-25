@@ -4,9 +4,11 @@
 import { FACES, draw, options } from './lettering-draw.mjs';
 import { letteringFaults } from './lettering-craft.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
-import { judgeTalk, latestTalk, ruledStop, TriesSpent }
+import { judgeTalk, latestTalk, ruledMet, ruledStop, TriesSpent }
   from './judge-talk.mjs';
 import { talkProblems } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 
 const TRIES = ROUNDS.lettering;
 
@@ -53,6 +55,17 @@ async function drawing(run) {
   return null;
 }
 
+/** A ruling against the drawing: the designer is told it and draws once
+ * more, and the judge who asked reads that drawing before the talk ends. */
+const ruledDraw = ({ run, next, now, look, save }) => checked(
+  onNewWork(() => now()?.made.svg, async (order) => {
+    run.notes.push(`The manager ruled: ${order}`);
+    run.bad = TRIES - 1;
+    await next();
+    return now().change.why;
+  }, { free: true }), (t) => askerCheck(t,
+    async () => JSON.stringify(await look()), { drawing: now().change }, save));
+
 /** The judge's talk with the designer over the drawn name. */
 async function judged(run, { judge, talks, save, up }) {
   const { name, face, symbol, notes } = run;
@@ -77,9 +90,13 @@ async function judged(run, { judge, talks, save, up }) {
   if (latestTalk(talks, base)?.state !== 'open') await next();
   const talk = await judgeTalk(talks, { base, channel: 'lettering-judge',
     opener: 'creative-director', answerer: 'graphic-designer',
+    material: () => now?.made.svg ?? 'No drawing was made in this run.',
     about: `The name "${name}" drawn as lettering was handed over.`,
     event: 'opener',
-    look, up, save, remake: async () => {
+    look, save,
+    up: up && { ...up, act: ruledDraw({ run, next, now: () => now, look,
+      save }) },
+    remake: async () => {
       await next();
       return now.change.why;
     } });
@@ -107,7 +124,7 @@ export async function letterName({ name, face, about, symbol, ask, judge,
   }
   const { talk, now } = got;
   const open = talkProblems([talk]);
-  if (open.length || ruledStop(talk)) {
+  if (open.length || (ruledStop(talk) && !ruledMet(talk))) {
     return { ok: false, faults: [...notes, ...open] };
   }
   const { svg, ...lettering } = now.made;

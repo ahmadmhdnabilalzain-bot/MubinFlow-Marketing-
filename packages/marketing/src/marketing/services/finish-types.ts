@@ -96,7 +96,7 @@ export function marketingMemoryFinishJobs(): FinishJobs {
         jobs.set(k(job.client, job.id), d);
       }, (e) => {
         jobs.set(k(job.client, job.id), { ...job, state: "failed",
-          message: String((e as Error)?.message ?? e).slice(0, 300) });
+          message: String((e as Error)?.message ?? e) });
       }));
     },
     async wait(c, id) {

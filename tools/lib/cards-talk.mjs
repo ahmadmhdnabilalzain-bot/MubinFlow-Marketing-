@@ -2,18 +2,22 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import { ruledText } from './talk-state.mjs';
 import { KEEP } from './concept-select.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
   from './talk-seats.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './talk-say.mjs';
 
 const RANKER = 'graphic-designer';
 const RULING = ' stands true: the card is shown; stands false: it '
-  + 'is dropped).';
+  + 'cannot stay as it is and its writer reworks it once.';
 const GONE = (note) => 'You ranked a card and noted: ' + note + '\nIts '
   + 'writer\'s adjustment was refused by the code gates, so it is out. '
-  + 'Answer one JSON object: {"settled":true|false,"words":"one line"}.';
+  + 'Answer one JSON object: {"settled":true|false,"words":"…"}. '
+  + holds('approval', 'question');
 
 const door = (d) => ({ agent, ...q }) => withUsage({ job: d.job,
   step: 'concept-talk', role: agent, service: 'website',
@@ -57,10 +61,12 @@ function talkOn({ state, mend, d, talks }, id, note) {
   // the writer's side is the card as it wrote it
   const answer = () => JSON.stringify(card());
   const role = d.writerOf(card()).role;
+  const up = doorSeats(door(d), RULING);
   return settleSoFar(talks, { id: `${d.job}/card-${id}`,
     channel: 'cards-review',
     opener: RANKER, answerer: role, about: note, handed: answer(),
-    read: async () => {
+    material: answer,
+    read: async (t) => {
       if (state.gone.has(id)) {
         return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
           system: 'You ranked concept cards. Answer JSON only.',
@@ -71,16 +77,26 @@ function talkOn({ state, mend, d, talks }, id, note) {
         throw new TalkWaits('the ranker did not score it');
       }
       const low = state.got.below.find((x) => x.id === id);
-      const up = passed(state).find((x) => x.card.id === id);
-      return { settled: !low,
-        words: low ? low.faults.join('; ') : JSON.stringify(up.scores) };
+      // below the mark, the ranker says its own no to every fault
+      if (low) {
+        return { settled: false, words: await up.holds(t, low.faults) };
+      }
+      // its yes or no came with the scores; without words it is asked
+      const own = passed(state).find((x) => x.card.id === id).scores
+        ?.confirmation;
+      return typeof own?.confirmed === 'boolean' && own.words?.trim?.()
+        ? { settled: own.confirmed, words: own.words } : up.reread(t);
     },
     again: async (words) => {
       await mend([id, words]);
       return { event: answer() };
     },
-    ...doorSeats(door(d), RULING),
-    act: null });
+    ...up,
+    // ruled against: the writer reworks the card once under the ruling
+    act: onNewWork(() => [card(), state.gone.has(id)], async (order) => {
+      await mend([id, `Ruling to follow: ${order}`]);
+      return answer();
+    }, { free: true }) });
 }
 
 /** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
@@ -102,12 +118,13 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     const id = x.card.id;
     const talk = talks.find((t) => t.id === `${d.job}/card-${id}`);
     const ruling = wasRuled(talk)
-      && talk.turns.find((t) => t.kind === 'ruling').text;
+      && ruledText(talk);
     const faults = faultsOf(state, id);
     // a ruling settles the ranker's judgement: never a gate's refusal,
     // nor a card nobody scored
     const accepted = !state.gone.has(id) && !scoreless(state, id)
-      && (ruling ? talk.stands === true : !faults.length);
+      && (!ruling || talk.stands === true || Boolean(talk.acted))
+      && (ruling && talk.stands === true || !faults.length);
     if (accepted) {
       const scored = passed(state).find((k) => k.card.id === id);
       kept.push({ ...x, ...scored, card: state.card.get(id) });

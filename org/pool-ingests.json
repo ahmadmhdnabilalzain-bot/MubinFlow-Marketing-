@@ -322792,6 +322792,151 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/account-manager/templates/website-motion-choice.md",
+   "sha": "cb2976ce2c02efaa",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file":
+    "skills/managing-director/examples/positioning-and-catalogue-case.md",
+   "sha": "5a316d6f67edaf77",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/creative-director/playbooks/review-decision.md",
+   "sha": "2acf65c9ff978a0b",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/creative-director/playbooks/review-decision.md",
+   "sha": "d66f953e7bb3e5a6",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

@@ -15286,7 +15286,9 @@
    "evidence": [
     "packages/engine/tests/marketing/attempts.test.ts",
     "packages/engine/tests/marketing/funding.test.ts",
-    "packages/engine/tests/marketing/generation-rule.test.ts"
+    "packages/engine/tests/marketing/generation-rule.test.ts",
+    "tools/people-two-takes.test.mjs",
+    "tools/social-genfilm-refused.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24387,6 +24389,18 @@
    ],
    "check": "code",
    "evidence": [
+    "tools/approval-unclear.test.mjs",
+    "tools/approval-ruled.test.mjs",
+    "tools/held-row.test.mjs",
+    "tools/talk-mend-ruled.test.mjs",
+    "tools/people-ruled-take.test.mjs",
+    "tools/film-ruled-held.test.mjs",
+    "tools/film-remake.test.mjs",
+    "tools/build-words.test.mjs",
+    "tools/talk-mend-no.test.mjs",
+    "tools/talk-app-held.test.mjs",
+    "tools/talk-second-ask.test.mjs",
+    "tools/judge-own-age.test.mjs",
     "packages/engine/tests/marketing/lifecycle.test.ts",
     "tools/website-flow.test.mjs",
     "tools/visual-flow-make.test.mjs"
@@ -31176,6 +31190,295 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "Every task with one agent, and the test over the whole ",
     "list."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dm",
+   "source": {
+    "ledger": "5dm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea task 5 will be clean up. Just dont delete apps ",
+    "screenshots you did already for my products and the 53 ",
+    "website study as well. Anything else is fine to be ",
+    "removed\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A test that holds the kept screenshots and the study by ",
+    "name. Then the old reports, studies and unused tools are ",
+    "deleted."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dn",
+   "source": {
+    "ledger": "5dn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the previous walkthroughs, they were already having a lot ",
+    "of issues, so I don't think they are really a good ",
+    "references\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The clean-up takes the old runs out as references. Then ",
+    "one test at a time, run twice, by the owner's direction."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5do",
+   "source": {
+    "ledger": "5do",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"can the clean up run in parallel since you are already ",
+    "facing it so that on spot you delete stuff?\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The test that holds the kept things, then the deletions ",
+    "beside. Joined after the three tasks are on main."
+   ],
+   "kinds": "social-content social-campaigns pictures-and-video"
+  },
+  {
+   "id": "L-5dp",
+   "source": {
+    "ledger": "5dp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"a staff cannot disagree with his manager\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Full words, the manager shown everything, no refusal of a ",
+    "ruling. No payment while a must from the client is ",
+    "missing."
+   ],
+   "kinds": "social-content social-campaigns pictures-and-video"
+  },
+  {
+   "id": "L-5dq",
+   "source": {
+    "ledger": "5dq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Of course, we will not connect to the client unless he ",
+    "paid.\""
+   ],
+   "applies": [
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One full checklist a service, proved from the later steps. ",
+    "The first chat studies with its own browser, then asks the ",
+    "rest. Payment only when every line is closed."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5dr",
+   "source": {
+    "ledger": "5dr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you will have to apply it 100% in code after you inspect ",
+    "what is there. And whatever that is not aligning with what ",
+    "I'm saying has to be removed totally, because I don't want ",
+    "to end up with mix-up stuff\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One row an order: the old thing, its search, its test."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ds",
+   "source": {
+    "ledger": "5ds",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's not only you do it, you have to confirm and prove it ",
+    "to me\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every point of the owner confirmed by the lead, with its ",
+    "proof."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dt",
+   "source": {
+    "ledger": "5dt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Part of the cleanup would be also a confirmation that ",
+    "there isn't a single agent or anywhere in the code where ",
+    "those agents are linked to the old pool. So the old pool ",
+    "is gone totally. We took what we need from it and the rest ",
+    "is done. So we don't delete it now yet, but there ",
+    "shouldn't be any agent connected to it now. It's not a ",
+    "reliable source\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every road from an agent to the old pool goes, with a ",
+    "test."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5du",
+   "source": {
+    "ledger": "5du",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"is this document applied with us, or what we have is ",
+    "better?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Each line compared; a decision per line, nothing built."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dv",
+   "source": {
+    "ledger": "5dv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"One of the questions that we should add into the client ",
+    "is actually providing a reference ... it's not mandatory. ",
+    "Like if he shares it, that's good, makes our job easier. ",
+    "If he doesn't, then we have to improvise\""
+   ],
+   "applies": [
+    "logo",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Asked in all five, read, and handed to the makers. Every ",
+    "line a must: early answers count, partial ones go deeper."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-5dw",
+   "source": {
+    "ledger": "5dw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the payment will be done once the full checklist is ",
+    "covered\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The unpaid study road is deleted. One test: every door, ",
+    "five services, unpaid, zero calls."
+   ],
+   "also": [
+    "tools/pay-first.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns pictures-and-video"
+  },
+  {
+   "id": "L-5dx",
+   "source": {
+    "ledger": "5dx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Don't worry about the costing now because we're not done. ",
+    "We'll do the costing later, so I don't want you to spend ",
+    "time or sub-sessions just to check the costing.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every cost job stopped; costing waits for the owner's ",
+    "word."
    ],
    "kinds": "all"
   },

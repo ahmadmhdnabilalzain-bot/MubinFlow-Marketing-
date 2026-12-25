@@ -3,6 +3,7 @@
 // scripted and act through the real tool host and product store (nothing
 // paid). Planted fault, seen failing then removed: the second read left
 // out of the make loop.
+import { had, ruled } from './lib/had-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -28,7 +29,7 @@ const SEAT = async (i) => (i.kind === 'review'
   ? { verdict: 'return', reasons: ['still says nobody is asked'] }
   : { words: 'Understood.',
     ...(i.kind === 'rule' ? { stands: false } : {}),
-    ...(i.kind === 'have' ? { confirmed: true } : {}) });
+    ...(i.kind === 'have' || i.ruling ? { confirmed: true } : {}) });
 
 async function run(file, artifact, opts, session, secondRead,
   talkAsk = SEAT) {
@@ -91,12 +92,23 @@ const reading = async (i, text) => {
   return { verdict: 'approve', reasons: ['my points are met'] };
 };
 
+const readTalk = (o) => o.talks.find((t) => t.channel === 'second-read');
+
+// no run is left: each open sign-off talk goes up, is ruled and is had
+const ruledOn = () => [1, 2].flatMap(() => [
+  says(ruled('It goes on as it is.')), says(had('I have it.')),
+  says(had('Had.'))]);
+
+const RETURNS = ['confirmed', 'confirmed'];
+const returnsOf = (o) => o.talks.filter((t) => t.channel === 'make-return')
+  .map((t) => t.state);
+
 const ROAD = { road: 'another-road', words: 'Lead with the opening hours.' };
 const reads = (o) => o.approvals.filter((a) => a.kind === 'second-read');
 
 test('another road: remade once and signed by the final seat', async () => {
   const b = await lastReturn('road', ROAD,
-    ({ make, pass }) => [make(5), pass(5), taken()],
+    ({ make, pass }) => [make(5), pass(5), taken(), taken()],
     undefined, reading);
   assert.equal(b.code, 0, b.out);
   assert.equal(b.asked.length, 1);
@@ -106,20 +118,22 @@ test('another road: remade once and signed by the final seat', async () => {
   assert.ok(b.order.records.some((r) => r.artifact === BRIEF
     && r.verdict === 'approved'));
   // the signer's own reading of the remake ends the talk
-  assert.deepEqual(b.order.talks.map((t) => [t.channel, t.state]),
-    [['second-read', 'confirmed']]);
-  assert.equal(b.order.talks[0].turns.at(-1).text, 'my points are met');
+  assert.ok(b.order.talks.every((t) => t.state === 'confirmed'));
+  // each return is its own talk, ruled and had
+  assert.deepEqual(returnsOf(b.order), RETURNS);
+  assert.equal(readTalk(b.order).turns.at(-1).text, 'my points are met');
 });
 
 test('a second stop files nothing and says so for the owner', async () => {
   const b = await lastReturn('stop', ROAD,
-    ({ make, back }) => [make(5), back(5)]);
+    ({ make, back }) => [make(5), back(5), ...ruledOn()]);
   assert.equal(b.code, 1);
   assert.match(b.out, /make-second-stop: managing-director/);
   assert.equal(b.asked.length, 1);
   assert.equal(reads(b.order).length, 1);
   assert.ok(!b.order.records.some((r) => r.artifact === BRIEF));
-  assert.equal(b.order.talks[0].state, 'confirmed');
+  assert.equal(readTalk(b.order).state, 'confirmed');
+  assert.deepEqual(returnsOf(b.order), RETURNS);
 });
 
 test('a second stop goes its rounds to a ruling both confirm', async () => {
@@ -132,8 +146,9 @@ test('a second stop goes its rounds to a ruling both confirm', async () => {
       ...(i.kind === 'have' ? { confirmed: true } : {}) };
   };
   const b = await lastReturn('rounds', ROAD,
-    ({ make, back }) => [make(5), back(5)], () => {}, seat);
-  const [talk] = b.order.talks;
+    ({ make, back }) => [make(5), back(5), ...ruledOn()],
+    () => {}, seat);
+  const talk = readTalk(b.order);
   assert.equal(talk.state, 'confirmed', seen.join(' '));
   assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
   assert.match(b.out, /make-second-stop/);
@@ -173,10 +188,8 @@ test('a maker that would repeat itself follows the road', async () => {
     followed ? 'pass' : 'return', v, followed ? ['s3-1', 's4-1'] : [])
     .run(r));
   const b = await lastReturn('follow', ROAD,
-    () => [maker(5), signer(5), taken(),
-      // the one who returned it says so in its own words
-      says('{"settled":true,"words":"put right, I am content"}')],
-    (o) => { order = o; }, reading);
+    () => [maker(5), signer(5), taken(), taken()], (o) => { order = o; },
+    reading);
   assert.equal(b.code, 0, b.out);
   assert.equal(followed, true);
 });

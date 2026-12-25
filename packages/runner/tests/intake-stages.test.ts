@@ -85,6 +85,12 @@ describe("the rules", () => {
       expect(stagedChatRules("logo-identity")).not.toMatch(
         /has a website and its address/);
     });
+  it("tells a client plainly we run no install ads and no lists", () => {
+    const t = stagedChatRules("paid-social");
+    expect(t).toMatch(/We do not run app-install ads/);
+    expect(t).toMatch(/do not build audiences from customer lists/);
+    expect(t).toMatch(/visits, enquiries, bookings and sales/);
+  });
   // LEDGER 5dp: nothing a later step needs is taken for the client
   it("no answer is ever taken for a silent client", () => {
     for (const svc of ["website", "logo-identity", "organic-social",

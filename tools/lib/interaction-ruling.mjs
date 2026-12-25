@@ -4,9 +4,10 @@
 import fs from 'node:fs';
 import { fileHeld } from './held-file.mjs';
 import { PASS } from './interaction-plan.mjs';
+import { latestTalk, ruledStop } from './judge-talk.mjs';
 import { held, onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { LATER } from './talks.mjs';
+import { LATER, settle } from './talks.mjs';
 
 /** The plan made once more on a ruling (`remake`), taken only where the
  * reviewer, reading it (`look`), says yes in its own words. */
@@ -17,7 +18,22 @@ export function ruledRework(work, remake, look, keep) {
     if (did === LATER || did.nothing) return did;
     const read = async () => JSON.stringify(await look());
     return await askerCheck(t, read, {}, keep) ? did : { nothing: true };
-  }, { counted: true });
+  }, { counted: true, free: true });
+}
+
+/** `run` the talk under `base`. A ruled remake that brought nothing new,
+ * or failed, has its second try at once (`spec` carries the seats), so
+ * that the run which refuses the plan is the run which holds it. */
+export async function ruledRun(run, talks, base, spec) {
+  const due = (t) => ruledStop(t) && !t.acted;
+  const once = (go) => go().catch((e) => {
+    const t = latestTalk(talks, base);
+    if (t && due(t)) return t;
+    throw e;
+  });
+  const talk = await once(run);
+  return due(talk) && !held(talk)
+    ? once(() => settle(talks, { ...spec, id: talk.id })) : talk;
 }
 
 /** A plan held under the ruling: the Account Manager's row on the order,

@@ -81,7 +81,8 @@ describe("review point: the reviewer closes each point and note", () => {
       const ruler = up.ruler!;
       expect(ruler).toBeDefined();
       ok(await (await moveOf(r, t!.id, ruler)).call("consult_answer",
-        { consult: t!.id, answer: "It stands as written." }));
+        { consult: t!.id, answer: "It stands as written.",
+          stands: true }));
       no(await (await moveOf(r, t!.id, REVIEWER)).call("talk_close",
         { talk: t!.id, settled: false, words: "No." }), "ruling");
       for (const who of [REVIEWER, MAKER]) {
@@ -219,7 +220,7 @@ describe("return: the signer says of each reason", () => {
       (x) => x.question.startsWith("s1-1"))!;
     expect(t.ruler).toBeDefined();
     ok(await (await moveOf(r, t.id, t.ruler!)).call("consult_answer",
-      { consult: t.id, answer: "Enough as it is." }));
+      { consult: t.id, answer: "Enough as it is.", stands: true }));
     for (const who of [SIGNER, MAKER]) {
       ok(await (await moveOf(r, t.id, who)).call("talk_close",
         { talk: t.id, settled: true, words: "I have the ruling." }));

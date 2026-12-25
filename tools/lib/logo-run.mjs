@@ -7,6 +7,7 @@
 import './logo-tsx.mjs';
 import { languagesOf } from './social-languages.mjs';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { correctSheet } from './logo-correct.mjs';
@@ -26,6 +27,7 @@ import { briefWithProfile } from './client-dossier.mjs';
 import { arabicFaults, kitFileFaults } from './logo-open.mjs';
 import { colourRows, markColours, SUGGESTED } from './logo-pantone.mjs';
 import { folderTalkProblems } from './talk-gate.mjs';
+import { talkProblems } from './talks.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -162,7 +164,15 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       } catch (e) { return fail(e.message); }
     },
     gates: async () => gates(st, readBack),
-    approve: async () => approveKit(st, seatAsk),
+    // a ruling on the kit: the designer changes the route and builds again
+    async approve(_c, o) {
+      return approveKit(st, seatAsk, o, async (_artifact, why) => {
+        const r = await adjustRoute(st, ask, 'ruling.txt', why,
+          await withRivals(symbols, st.dir));
+        const k = r.ok ? await this.kit() : r;
+        if (!k.ok) throw new Error(k.message);
+      });
+    },
     async deliver() {
       // the zip is made only on the client's own pick and payment (4kv)
       const kinds = st.get('events.json', []).map((e) => e.kind);
@@ -252,16 +262,25 @@ async function gates(st, readBack) {
     message: failed.join('; ') } : { ok: true };
 }
 
-async function approveKit(st, seatAsk) {
+/** What the kit is now: every file of it. */
+const kitMark = (st) => listKit(st.dir).map((f) => [f.path,
+  createHash('sha256').update(f.bytes).digest('hex')]);
+
+async function approveKit(st, seatAsk, order, rework) {
   const talks = st.get('talks.json', []);
-  const r = await approve({ artifact: 'business-kit',
+  const r = await approve({ artifact: 'business-kit', order,
     matrix: loadApprovals(ROOT), agents: AGENTS,
     // the seat sees the sheet and the applications, as pictures
     ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
       files: await logoLook(path.join(st.dir, 'kit')) }, st),
-    rework: async () => {}, talks,
+    maker: 'logo-designer', rework, work: () => kitMark(st), talks,
     save: () => st.put('talks.json', talks) });
   st.put('approval.json', r);
-  return r.status === 'signed-off' ? { ok: true } : { ok: false,
-    code: 'failed', message: `held at ${r.by}` };
+  // (b) no kit is passed on while a talk on it is open
+  const open = talkProblems(talks);
+  if (r.status !== 'signed-off' || open.length) {
+    return { ok: false, code: 'failed',
+      message: open.join('; ') || `held at ${r.by}` };
+  }
+  return { ok: true };
 }

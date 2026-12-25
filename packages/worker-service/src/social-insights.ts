@@ -58,7 +58,7 @@ async function one(r: ServiceRecords, p: InsightsPorts, client: string,
       const h = bestHours(await p.bestTime(acct.profileId, platform));
       if (h.length) hours[platform] = h; else delete hours[platform];
     } catch (x) {
-      faults[platform] = String((x as Error).message).slice(0, 120);
+      faults[platform] = String((x as Error).message);
     }
   }
   await r.put(INSIGHTS, key, { syncedOn: day, hours, faults,

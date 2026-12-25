@@ -18,7 +18,7 @@ import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import {
   marketingTalkMemory, type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
-import { PanelTalks } from "./talks";
+import { lifts, PanelTalks } from "./talks";
 
 export const READERS: ReaderId[] = ["editor", "gulf", "back-translation"];
 export const MAX_REWRITES = MARKETING_TALK_ROUNDS;
@@ -107,18 +107,23 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     o.matter ?? `${piece.channel}:${piece.intent}`);
   if (o.rewritten) await talks.answer(o.rewritten, now().toISOString());
   for (let round = 1; ; round++) {
-    const done = (status: PanelResult["status"], risks: RiskHit[]):
-      PanelResult => ({ status, rounds: round - 1, lines: cur.lines,
-      findings, risks, records, costMicros: cost(records), talks: [] });
-    const end = async (res: PanelResult): Promise<PanelResult> => {
+    // the talks are added by `end`, the one way out
+    type Read = Omit<PanelResult, "talks">;
+    const done = (status: PanelResult["status"], risks: RiskHit[]): Read =>
+      ({ status, rounds: round - 1, lines: cur.lines, findings, risks,
+        records, costMicros: cost(records) });
+    const end = async (res: Read, seen?: Round):
+      Promise<PanelResult> => {
       // an open talk nobody answered goes up: no word is made for anyone
-      if (res.status !== "passed" || await talks.held() !== null) {
-        await talks.finish(o.ruler, () => now().toISOString());
-      }
+      const lifted = res.status !== "passed" || await talks.held() !== null
+        ? await talks.finish(o.ruler, () => now().toISOString()) : null;
       const held = await talks.held();
+      const stands = res.status === "refused" && seen !== undefined
+        && lifted !== null && lifted.size > 0
+        && lifts(seen.final, seen.drift, lifted);
+      const status = stands ? "passed" as const : res.status;
       return { ...res, talks: await talks.all(),
-        ...(res.status === "passed" && held !== null
-          ? { status: "refused" as const } : {}) };
+        status: status === "passed" && held !== null ? "refused" : status };
     };
     const listed = riskHits(cur.lines);
     if (listed.length > 0) return end(done("refused-risky", listed));
@@ -133,10 +138,10 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     if (r.verdicts.every((v) => v === "passed") && !r.drift) {
       return end({ ...res, status: "passed" });
     }
-    if (round > MAX_REWRITES || !o.rewrite) return end(res);
+    if (round > MAX_REWRITES || !o.rewrite) return end(res, r);
     const got = await o.rewrite(cur, { findings: r.findings,
       notes: r.notes.concat(r.drift ? ["the meaning drifted"] : []) });
-    if (!got.words.trim()) return end(res);
+    if (!got.words.trim()) return end(res, r);
     await talks.answer(got.words, now().toISOString());
     cur = { ...cur, lines: got.lines };
   }

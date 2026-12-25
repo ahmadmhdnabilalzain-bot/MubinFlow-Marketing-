@@ -11,6 +11,11 @@ import { ends, read, temp } from './version-kit.mjs';
 const VAGUE = { page: 'index.html', problem: 'Vague call', evidence: 'Go',
   recommendation: 'Say Call us', owner: 'copywriter' };
 
+/** A no that answers each point held, on its own numbered line. */
+const numbered = (task) => [...task.matchAll(/^(\d+)\. /gm)]
+  .map((m) => `${m[1]}. I read it again and it still stands.`).join('\n')
+  || 'I read them again.';
+
 async function run(signs, findings = []) {
   const t = ends();
   const dir = temp(t, 'contact-');
@@ -29,7 +34,7 @@ async function run(signs, findings = []) {
     }
     if (q.step === 'contact-word') {
       return say(q.task.includes('"settled"')
-        ? { settled: true, words: 'I accept it' } : 'I read them again.');
+        ? { settled: true, words: 'I accept it' } : numbered(q.task));
     }
     if (q.step === 'contact-rule') {
       return say({ stands: true, words: 'File it as it is.' });

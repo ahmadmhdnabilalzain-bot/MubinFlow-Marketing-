@@ -7,6 +7,7 @@
 // next choice, and only the checker confirms; after three the manager
 // rules. The director takes the reading, or asks again
 // (org/talk-channels.json).
+import { alike, ruledWork } from './talk-baseline.mjs';
 import { ruledStop, upSeats } from './judge-talk.mjs';
 import { filedAs } from './talk-seats.mjs';
 import { seatTalk } from './talk-say.mjs';
@@ -87,6 +88,24 @@ async function chosen(p, ask, held, t, words) {
   return r;
 }
 
+/** The director's choice under the ruling of talk `id`: new where `seen`
+ * of it differs from the choice ruled on. Gives its `why`. */
+function ruledChoice(p, ask, held, id, seen, asked) {
+  const last = (ruled) => held.rounds
+    .findLast((r) => (r.ruledBy === id) === ruled);
+  const before = () => seen(last(false));
+  return ruledWork({ before, now: () => seen(last(true)),
+    make: async (order, t) => {
+      let made = last(true);
+      if (!made || alike(seen(made), before())) {
+        made = { ...await round(p, ask, asked(order, t)), ruledBy: id };
+        held.rounds.push(made);
+        await held.save?.();
+      }
+      return made.why;
+    } });
+}
+
 /** The checker's reason put to the director until the checker confirms. */
 async function checked(p, ask, held) {
   const id = checkId(p.name);
@@ -101,6 +120,7 @@ async function checked(p, ask, held) {
   const seats = upSeats(say);
   return settle(held.talks, { id, channel: 'screen-choice',
     opener: SEATS.check, answerer: SEATS.choose, ...matter, save: held.save,
+    material: () => JSON.stringify(held.rounds.at(-1)),
     again: async (_, t) => (await chosen(p, ask, held, t,
       again(held.rounds.at(-1)))).why,
     read: async () => {
@@ -112,8 +132,10 @@ async function checked(p, ask, held) {
     },
     ...seats,
     // it does not stand: the director chooses again, as ruled
-    act: async (order, t) => (await chosen(p, ask, held, t,
-      `${again(held.rounds.at(-1))}\nThe manager ruled: ${order}`)).why });
+    // other views, or the same ones now passed
+    act: ruledChoice(p, ask, held, id, (r) => [r.views,
+      r.verdict === 'right'], (order) => `${again(held.rounds.at(-1))}`
+      + `\nThe manager ruled: ${order}`) });
 }
 
 /** The director takes the reading or asks for another choice; three
@@ -124,11 +146,15 @@ async function taken(p, ask, held) {
     files: [] })).text;
   const [last] = held.rounds.slice(-1);
   // the views are handed over; what is said of them is the reader's own
-  return seatTalk(held.talks, { id: `screen-choice/${p.name}`,
+  const id = `screen-choice/${p.name}`;
+  return seatTalk(held.talks, { id,
     channel: 'screen-choice', opener: SEATS.choose, answerer: SEATS.read,
     about: `The views chosen for ${p.name} were shown to a stranger.`,
     event: 'opener', answer: last.says || undefined,
     shown: () => roundWords(held.rounds.at(-1)), say, save: held.save,
+    // the views shown, and what the stranger made of them
+    act: ruledChoice(p, ask, held, id, (r) => [r.views, r.says],
+      (order) => order),
     again: async (words, t) => {
       const r = await chosen(p, ask, held, t, words);
       return r.says || { event: filedAs('choice') };

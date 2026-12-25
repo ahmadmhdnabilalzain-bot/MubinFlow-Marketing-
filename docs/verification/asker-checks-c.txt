@@ -1,0 +1,17 @@
+chat-reply and loop-review: after a ruling against the piece, the one
+who asked reads the changed piece and takes it or not. Real chat ask
+and real loop, stand-in seats, no paid call.
+
+Before the mend (tools/talk-asker-checks.test.mjs): 0 pass, 4 fail.
+
+After:
+ok 1 - chat reply: the reviewer reads the ruled reply and takes it
+ok 2 - chat reply: a no on the ruled reply keeps it unsent
+ok 3 - loop review: the reviewer reads the ruled draft and takes it
+ok 4 - loop review: a no on the ruled draft holds the piece
+# pass 4
+# fail 0
+
+Chat and loop suites, 191 tests: 188 pass before the two stand-ins were
+given the asker's yes; the third red, tools/lib/site-used.mjs not listed,
+is red on the untouched core 90b123eb2e too.

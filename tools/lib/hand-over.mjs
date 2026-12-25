@@ -16,6 +16,7 @@ import { against } from './talk-ruling.mjs';
 import { newWords } from './talk-maker.mjs';
 import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './talk-say.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -146,7 +147,7 @@ export function seatCall(c, agent, task) {
 const askAll = (c, reader, list) => seatCall(c, reader,
   'These documents are handed to you. For each say whether you can use '
   + 'it for your work. Answer one JSON object: {"<name>":{"usable":true|'
-  + 'false,"words":"one line: received and usable, or your question"}}.'
+  + `false,"words":"…"}}. ${holds('approval', 'question')}`
   + `\n\n${list.map((h) => `## ${h.artifact} v${h.version}\n${
     textOf(c.dir, h)}`).join('\n\n')}`);
 
@@ -166,12 +167,13 @@ function talkOf(c, talks, h, first, hold) {
     + x.turns.map((t) => `${t.by}: ${t.text}`).join('\n');
   return settle(talks, { id: idOf(h, h.reader), channel: 'hand-over',
     opener: h.reader, answerer: h.maker, save: c.save,
-    event: 'opener',
+    event: 'opener', material: () => textOf(c.dir, h),
     about: `${h.artifact} v${h.version} was handed to ${h.reader}.`,
     read: async (x) => {
       const v = seen ?? verdict(jsonIn(await seatCall(c, h.reader,
         `${about(x)}\n\nAnswer one JSON object: {"${h.artifact}":{"usable"`
-        + ':true|false,"words":"one line"}}.')), h.artifact);
+        + `:true|false,"words":"…"}}. ${holds('approval', 'question')}`)),
+      h.artifact);
       seen = undefined;
       return v;
     },
@@ -187,7 +189,8 @@ function talkOf(c, talks, h, first, hold) {
 }
 
 /** Runs every waiting hand-over of the order file and saves the talks.
- * `deps.ask` stands in for the model in a test. */
+ * `deps.ask` stands in for the model in a test; `deps.only`, a set of talk
+ * ids, runs those talks and no other. */
 export async function runHandOvers(file, opts = {}, deps = {}) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   order.talks ??= [];
@@ -197,7 +200,8 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     ask: deps.ask ?? orderAsk(claudeAsk, file),
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const had = hadOf(order);
-  const waiting = handOvers(order).filter((h) => !had(h, h.reader));
+  const waiting = handOvers(order).filter((h) => !had(h, h.reader)
+    && (!deps.only || deps.only.has(idOf(h, h.reader))));
   for (const reader of new Set(waiting.map((h) => h.reader))) {
     const list = waiting.filter((h) => h.reader === reader);
     const fresh = list.filter((h) => !order.talks.some((t) =>

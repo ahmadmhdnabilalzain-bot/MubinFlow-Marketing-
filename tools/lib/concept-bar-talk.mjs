@@ -6,20 +6,25 @@
 import crypto from 'node:crypto';
 import { JUDGE_SEAT, JUDGE_SYSTEM, seatModel } from './bar-judge.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
+import { cleared } from './talk-maker.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { dataOf, verdictOf } from './talk-say.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 export const JUDGE = 'creative-director';
 /** Who wrote the text the judge read: the editor, or, director-led, the
  * maker who applies the director's directions. */
 export const makerOf = (directorLed) => (directorLed
   ? 'graphic-designer' : 'copywriter');
-const RULE = ' "stands": the narrowing stands; false: it is lifted.';
+const RULE = ' "stands" true: the concepts stay as made and the narrowing '
+  + 'is lifted; false: they cannot stay and their maker narrows them.';
 
 const answerAsk = (held, concepts) => `The blind judge holds: ${held}\n`
-  + 'Event: the concepts below are to be narrowed. Answer the judge in a '
-  + `few lines.\n\n${dataOf({ concepts })}`;
+  + 'Event: the concepts below are to be narrowed. Answer the judge. '
+  + `${holds('answer')}\n\n${dataOf({ concepts })}`;
 
 /** `call(role, model, system, task)` is one metered call: { text }. */
 const sayOf = (call) => async (who, task) => {
@@ -29,6 +34,19 @@ const sayOf = (call) => async (who, task) => {
   const s = await agentSeat(who);
   return call(who, s.model, s.system, task);
 };
+
+const reworkAsk = (order, concepts) => 'The manager ruled that these '
+  + `concepts cannot stay: ${order}\nNarrow each one. Answer one JSON `
+  + 'object {"concepts": [each concept again, in full]}.\n\n'
+  + dataOf({ concepts });
+
+/** The reworked concepts of a reply, one for each asked; else null. */
+function reworked(text, count) {
+  try {
+    const got = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]).concepts;
+    return got.length === count && got.every((c) => c?.headline) ? got : null;
+  } catch { return null; }
+}
 
 /** The concept numbers still narrowed after the talk on them. */
 export async function answerBar({ job, directorLed }, dirs, narrow, v,
@@ -40,15 +58,28 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
   const held = v.reasons.ours ?? JSON.stringify(v.reasons);
   const tag = crypto.createHash('sha256').update(JSON.stringify(concepts))
     .digest('hex').slice(0, 12);
-  const talk = await settle(file.talks, {
+  // only a talk both have confirmed lifts or keeps the narrowing
+  const talk = cleared(await settle(file.talks, {
     id: `${job}/concept-bar:${tag}`, channel: 'concept-bar',
     opener: JUDGE, answerer: maker, save: file.save, about: held,
-    act: null,
+    material: () => JSON.stringify(concepts),
+    // ruled against: the maker narrows them once, told the ruling
+    act: checked(onNewWork(() => narrow.map((n) => dirs[n - 1]), async (
+      order) => {
+      const { text } = await say(maker, reworkAsk(order, concepts));
+      reworked(text, narrow.length)?.forEach((c, i) => {
+        const { concept: _number, ...rest } = c;
+        dirs[narrow[i] - 1] = { ...dirs[narrow[i] - 1], ...rest };
+      });
+      return text;
+    }, { free: true }), (t, said) => askerCheck(t,
+      async (task) => (await say(JUDGE, task)).text,
+      { work: narrow.map((n) => dirs[n - 1]), said }, file.save)),
     fact: `concepts ${narrow.join(', ')} ranked below the fresh set's best`,
     again: async (words) => (await say(maker,
       answerAsk(words, concepts))).text,
     read: async (t, answer) => verdictOf((await say(JUDGE,
       `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text),
-    ...upSeats(async (who, task) => (await say(who, task)).text, RULE) });
-  return wasRuled(talk) && talk.stands ? narrow : [];
+    ...upSeats(async (who, task) => (await say(who, task)).text, RULE) }));
+  return wasRuled(talk) && !talk.stands ? narrow : [];
 }

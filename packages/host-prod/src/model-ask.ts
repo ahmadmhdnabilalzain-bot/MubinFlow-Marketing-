@@ -3,6 +3,7 @@
 // Anthropic API key before launch). Made once here so the search order
 // and the ads order's creative maker share it, each under a job of its
 // own with its own cap.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -89,7 +90,8 @@ Promise<Ask | null> {
       task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root,
         service: o.service }, () =>
-        c.claudeAsk({ ...q, model: q.model as string,
+        c.claudeAsk({ ...q,
+          model: marketingModelNow(q.model as string),
           system: q.system as string, task: q.task as string })),
     { folder: { job, root } });
     if (r.held) throw new Error("review held (4ts): the draft is not final");
@@ -106,8 +108,8 @@ Promise<Ask | null> {
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root, service: o.service }, () =>
-    c.claudeAsk({ channel: o.channel, model: seatModel(role),
-      system, task }))).text;
+    c.claudeAsk({ channel: o.channel,
+      model: marketingModelNow(seatModel(role)), system, task }))).text;
 }
 
 /** A decision a specialist takes, not a text: one metered call on the
@@ -120,7 +122,7 @@ export async function decideOf(env: Env, o: AskOpts &
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({ job,
     step: role, role, root, service: o.service }, () => c.claudeAsk({
-    // the cap goes into the campaign as built (talk-work.json)
-    work: "campaign-build", model: seatModel(role), system, task,
+    // the cap is what the lead confirms on that channel
+    channel: "click-cap", model: seatModel(role), system, task,
     actions: DECISIONS[o.decision] }))).text;
 }

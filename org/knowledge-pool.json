@@ -676,27 +676,27 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327809
+   "bytes": 10327854
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618133
+   "bytes": 5618178
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770588
+   "bytes": 9770633
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062399
+   "bytes": 6062444
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855041
+   "bytes": 9855086
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9569999
+   "bytes": 9570044
   },
   "website/order-steps": {
    "files": 54,
@@ -807,9 +807,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "b3c9a5875aef0190",
+   "804f16b70835465d",
    "rules",
-   319252
+   333003
   ],
   "docs": {
    "benchmarks": {
@@ -10897,7 +10897,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "b7644d02a6cd7583",
+     "3a6f8e42f5bae4bd",
      "order-steps",
      32900
     ]
@@ -20075,9 +20075,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "ecdd8fef32a8c7d3",
+      "d66f953e7bb3e5a6",
       "craft",
-      8686
+      8731
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",

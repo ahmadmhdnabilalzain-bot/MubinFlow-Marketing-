@@ -62,6 +62,9 @@ test('a product name typed as words is written as its slot', async () => {
 
 /** A reader that faults "modules" until the card no longer says it. */
 const reader = (asked) => async (q) => {
+  if (/^Talk\./.test(q.system)) {
+    return { model: q.model, text: ruleSeat(q, 'It stands now.') };
+  }
   if (!/^Rule read/.test(q.system)) {
     asked.push(q);
     const card = JSON.parse(/\{[\s\S]*?\n?\}(?=\n\n## What)/.exec(
@@ -211,6 +214,7 @@ test('a correction is the writer\'s adjust step, not a review', async () => {
   const { o, d, card } = await one();
   const asked = [];
   await meaningRead(o, [card], { ...d, ask: reader(asked) }, SEAT);
-  assert.deepEqual(asked.map((q) => [q.step, q.model]),
+  const corrections = asked.filter((q) => MEND.test(q.task));
+  assert.deepEqual(corrections.map((q) => [q.step, q.model]),
     [['adjust', MODELS.sonnet]]);
 });

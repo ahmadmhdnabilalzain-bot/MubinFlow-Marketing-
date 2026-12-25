@@ -11,6 +11,8 @@ import type { OrderState } from "./types";
 import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
+import { holdRun } from "./order-held";
+import { waitLasts } from "./order-stuck";
 
 /** Once for each set of versions: a changed document asks again. */
 export const tellDocuments = (e: JobEnv, client: string, order: string,
@@ -30,6 +32,7 @@ export async function heldStep(h: Held): Promise<boolean> {
   const { e, k, client, order, st, at } = h;
   const rk = `${client}/${order}`;
   const was = h.rec?.step === st.step ? h.rec : undefined;
+  const rec: OrderRecord = was ?? { step: st.step, since: at };
   let why = was?.waiting?.why ?? "no judge is connected";
   let waiting = was?.waiting;
   const judge = k.ports.judge, of = st.of;
@@ -48,6 +51,9 @@ export async function heldStep(h: Held): Promise<boolean> {
           return r;
         }
         why = r.message;
+        if (r.code === "held") {
+          await holdRun(e, client, order, rec, r, at);
+        }
         waiting = waitedFor(st, why);
         return r;
       });
@@ -56,7 +62,10 @@ export async function heldStep(h: Held): Promise<boolean> {
     const now = await k.ports.state(client, order);
     if (ran && (now.round ?? 1) > (st.round ?? 1)) return true;
   }
-  await keep(e, k, rk, { step: st.step, since: was?.since ?? at },
+  // a held run has its alarm already, one a row
+  if (rec.held === undefined) await waitLasts(e, { client, order, st, why,
+    at });
+  await keep(e, k, rk, rec,
     waiting ?? waitedFor(st, why));
   h.out.push({ job: `website-order:${order}`, slot: st.step,
     state: "held" });

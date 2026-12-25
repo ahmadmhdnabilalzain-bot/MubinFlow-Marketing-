@@ -100,7 +100,7 @@ const PNG = Buffer.from('89504e470d0a1a0a', 'hex');
 
 /** The place way, the age reading taking `people[n]` for take n. */
 async function place(people, judge,
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'place-'))) {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'place-')), stands = false) {
   const asked = [];
   let take = 0;
   const model = fakeModel({});
@@ -119,7 +119,7 @@ async function place(people, judge,
           /## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
       }
       if (c.task.startsWith(TALK_FORM.rule)) {
-        return { text: ruled('No person.', false) };
+        return { text: ruled('No person.', stands) };
       }
       if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
       return { text: c.task.includes('"settled"') ? judge(c)
@@ -128,10 +128,10 @@ async function place(people, judge,
     run: async () => (take += 1, { ok: true, cost: 1,
       files: [Buffer.concat([PNG, Buffer.from([take])])] }) });
   let error = null;
-  await door.edit({ prompt: 'a shop shelf', ratio: '4:5', people: false,
-    refs: [] }).catch((e) => { error = e; });
+  const shot = await door.edit({ prompt: 'a shop shelf', ratio: '4:5',
+    people: false, refs: [] }).catch((e) => { error = e; });
   const talks = storeOf(dir).talks;
-  return { talks, asked, error, dir, bought: take };
+  return { talks, asked, error, dir, shot, bought: take };
 }
 
 const shownTo = (got) => got.asked.filter((c) => c.step === 'talk'
@@ -158,12 +158,16 @@ test('the judge\'s no is a talk that only the judge\'s yes ends',
     assert.equal(got.bought, 2);
   });
 
+/** The stop without the words on how a person releases a take. */
+const said = (got) => got.error?.message.split(' No further take')[0];
+
 // a person where none may be is a hard rule: the take is out, unargued
 test('a place shot with people twice stops, with no talk and no ruling',
   async () => {
     const got = await place([true, true], () => no('People again.'));
-    assert.equal(got.error.message,
-      'the scene asked with nobody in it still shows people');
+    assert.equal(said(got),
+      'The scene asked with nobody in it still shows people.');
+    assert.match(got.error.message, /may release one in .*releases\.json/);
     assert.deepEqual(got.talks, []);
     assert.equal(got.bought, 2);
   });
@@ -176,7 +180,7 @@ test('two takes in all for one view: a new run never buys again',
     assert.match(again.error.message, /still shows people/);
   });
 
-test('a ruling words the next take and the stop, with no extra take',
+test('4k: a ruling words the second take and the stop: two takes',
   async () => {
     const asked = [];
     const no = { believed: false, change: 'waxy skin' };
@@ -188,7 +192,7 @@ test('a ruling words the next take and the stop, with no extra take',
       heard: async () => ((heard += 1) === 1 ? 'Hands only.' : undefined),
     }), /ruled: Hands only\./);
     assert.equal(asked[0], 'Hands only.');
-    assert.equal(heard, asked.length + 3, 'no take was added');
+    assert.equal(heard, 2, 'no take was added');
   });
 
 test('a film held on its people says what was ruled', async () => {
@@ -207,6 +211,7 @@ test('the director confirms a picture only with it in front of them',
     const ctx = { order: { job: 'INT-look' }, spent: { usd: 0, calls: 0 },
       loop: { models: { review: 'claude-opus-5-6' } },
       cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'look-')),
+      jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'look-job-')),
       log: () => {}, ask: async (c) => {
         shown.push(c.files?.length ?? 0);
         return { text: yes('It reads.'), costUsd: 0, model: c.model };
@@ -231,8 +236,8 @@ test('a silent judge stops the place shot after two asks', async () => {
 test('a judge\'s no on the last take goes to the manager, no third take',
   async () => {
     const got = await place([false, true], () => no('A hand at the edge.'));
-    assert.equal(got.error?.message,
-      'the judge did not confirm the scene; ruled: No person.');
+    assert.equal(said(got),
+      'The judge did not confirm the scene; ruled: No person.');
     assert.equal(got.talks[0].state, 'confirmed');
     assert.equal(got.bought, 2);
     const again = await place([false, true], () => no('x'), got.dir);
@@ -245,8 +250,7 @@ test('heard gives the manager\'s ruling back to whoever makes the take',
   async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'heard-'));
     const talk = peopleTalks({ job: 'J-h', dir, ask: async (c) => ({ text:
-      c.task.startsWith(TALK_FORM.rule)
-        ? ruled('Show hands only.', false)
+      c.task.startsWith(TALK_FORM.rule) ? ruled('Show hands only.', false)
         : c.task.startsWith(TALK_FORM.have) ? had('I have it.') : 'No.' }) });
     const got = [];
     for (let n = 1; n <= 3; n += 1) {
@@ -282,4 +286,33 @@ test('a judge with no words for a refusal is asked twice, then it stops',
     await assert.rejects(talk.heard({ key: 'k', bytes: 'b',
       verdict: { believed: false } }), /gave no words/);
     assert.equal(asked, 2);
+  });
+
+const taste = (words) => JSON.stringify({ settled: false, words,
+  taste: true });
+
+test('a no of taste on both takes: the manager may let one stand',
+  async () => {
+    const got = await place([false, false], () => taste('Flat light.'),
+      undefined, true);
+    assert.equal(got.error, null, got.error?.message);
+    assert.equal(got.shot.bytes.at(-1), 2, 'the later take serves');
+    assert.equal(got.talks[0].work.refusal, 'taste');
+    assert.equal(got.talks[0].state, 'confirmed');
+    assert.equal(got.bought, 2);
+  });
+
+test('a no that is not of taste is never lifted by a ruling', async () => {
+  const got = await place([false, false], () => no('A hand at the edge.'),
+    undefined, true);
+  assert.match(got.error?.message ?? '', /judge did not confirm/);
+  assert.equal(got.talks[0].work.refusal, 'hard');
+});
+
+test('a take refused for taste serves when the other shows a person',
+  async () => {
+    const got = await place([false, true], () => taste('Flat light.'),
+      undefined, true);
+    assert.equal(got.error, null, got.error?.message);
+    assert.equal(got.shot.bytes.at(-1), 1);
   });

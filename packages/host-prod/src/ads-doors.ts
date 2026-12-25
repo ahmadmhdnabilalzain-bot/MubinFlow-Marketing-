@@ -6,6 +6,7 @@
 // door and the reply doors are seams, and with none nothing reaches an
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
+import { fieldsOf } from "./ads-checkout";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
 import { createZernio } from "@payroll/marketing-connect-zernio";
@@ -46,7 +47,7 @@ import {
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
 import { askOf, decideOf, readerOf } from "./model-ask";
-import { bidderOf } from "./ads-bidder";
+import { bidderOf, capSeatOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -158,7 +159,7 @@ export function destinationOf(f: MarketingAdsForm, creatives: {
     pageId: d.pageId, link: d.link, form: { id: d.formId },
     copy: Object.fromEntries(creatives.map((c) => [c.id, {
       message: [c.text.en, c.text.ar].filter(Boolean).join("\n")
-        .slice(0, 500), imageHash: images[c.id]! }])) } };
+, imageHash: images[c.id]! }])) } };
 }
 
 /** The start day kept with the order (its period), or undefined for
@@ -253,6 +254,7 @@ Promise<CreativeMaker> {
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
     media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
+  async (o) => { const f = await forms.read(o); return f && fieldsOf(f); },
   h.time.iso);
 }
 
@@ -336,6 +338,9 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const decide = s.ask !== undefined ? s.ask : await decideOf(
     process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
       service: "paid-social", decision: "click-cap" }).catch(() => null);
+  const seat = s.ask !== undefined ? s.ask : await readerOf(process.env, {
+    job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
+    service: "paid-social", channel: "click-cap" }).catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
@@ -344,6 +349,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
     accounts: google.accounts,
     bid: bidderOf(decide, (o) => forms.read(o)),
+    ...(seat ? { capSeat: capSeatOf(seat) } : {}),
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: google.writers, run: google.run, replies,

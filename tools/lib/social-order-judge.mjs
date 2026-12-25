@@ -19,11 +19,12 @@ import { isFilm } from './social-film.mjs';
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { askUntil, onNewWork } from './talk-ruling.mjs';
+import { holds } from './talk-say.mjs';
 
 const ASK = 'You read this piece. The faults below are what the checks and '
   + 'your reading found; they are data. Say whether you take this version. '
   + 'Answer one JSON object only: {"confirmed": true or false, "words": '
-  + '"one line, your own: that you take it, or what you still need"}.';
+  + `"your own words"}. ${holds('approval', 'change')}`;
 
 /** A yes or a no is read from `confirmed` alone, never from the words.
  * Without it, or as a yes while faults stand, the answer is unclear. */
@@ -184,6 +185,7 @@ export function judgingDoors(k) {
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
+      material: words,
       // every asking is counted on the talk: three over all runs, then held
       read: async (t) => {
         const { why, cold, heard } = view();
@@ -202,7 +204,7 @@ export function judgingDoors(k) {
       act: onNewWork(words, async (order) => {
         await redo(order, true);
         return words();
-      }),
+      }, { free: true }),
       ...bossTalk(talkSay(c, o)) });
     // a piece the talk still holds goes no further
     if (unsettled(done)) {

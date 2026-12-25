@@ -1,9 +1,10 @@
 // Steps 1 to 3 of a person in pictures: cast, make and accept, keep with
 // the order. Each view is filed as soon as it is taken, and pieces made
 // at once for one order share one casting.
+import { heldError } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { changeTask } from './people-brief.mjs';
+import { changeTask, ruledTask } from './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile, VIEWS,
   viewPrompt } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
@@ -13,36 +14,49 @@ import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
 import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
+import { TAKES } from './people-takes.mjs';
 
 /** One plain reference view, taken again in the judge's words until it
- * is accepted (three takes), edited from the views before it. */
+ * is accepted (two takes), edited from the views before it. */
 async function viewOf(o, { bible, id, view, before, scene }) {
   let task = `Write the full prompt of one casting picture. Answer with the `
     + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
   const files = takeFiles(o.dir, `view ${id} ${view.id} ${bibleText(bible)}`);
   const own = { ...o, ratio: view.ratio, model: pictureModel('cast'),
     finalSize: undefined, enlarge: null };
+  const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
+  const key = `view ${id} ${view.id}`;
+  // two paid takes a view over all runs; past them a person releases one
+  const held = talk.gate(key);
+  if (held.order && !held.releases && !files.filed?.(`cast-${view.id}-0`)) {
+    throw heldError(talk.told({ key, why: `the ${view.id} view is held under `
+      + `a ruling: ${held.order}` }), held.how);
+  }
   let last;
-  for (let n = 0; n < 3; n += 1) {
-    last = await turnTake({ turn: `cast-${view.id}-${n}`, files,
-      make: () => takeOf(own, { task, uploads: before, sizes: VIEW_SIZES,
+  let order = held.order;
+  for (let n = 0; n < TAKES + held.releases; n += 1) {
+    const turn = `cast-${view.id}-${n}`;
+    order ??= talk.gate(key).order;
+    const carried = files.filed?.(turn) ? undefined : order;
+    const asked = carried && !last ? ruledTask(task, carried)
+      : carried ? changeTask(task, last.prompt, carried) : task;
+    last = await turnTake({ turn, files, carried,
+      make: () => takeOf(own, { task: asked, uploads: before,
+        sizes: VIEW_SIZES,
         role: 'The same person as image 1, unchanged: ' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
-      keep: o.dir && ((t, v, turn) => keepTake(o.dir, t, v, turn)) });
-    const order = await peopleTalks({ job: o.job, dir: o.dir,
-      ask: o.d?.ask }).heard({
-      key: `view ${id} ${view.id}`, verdict: last.verdict,
-      bytes: last.bytes ?? `${n}` });
+      keep: o.dir && ((t, v, at) => keepTake(o.dir, t, v, at)) });
+    order = await talk.heard({ key, verdict: last.verdict,
+      bytes: last.bytes ?? `${n}`, carried: last.carried ?? null });
     if (last.verdict.believed) return { ...last, id: view.id };
-    task = changeTask(task, last.prompt, order ?? last.verdict.change);
+    if (!order) task = changeTask(task, last.prompt, last.verdict.change);
   }
-  const ruled = await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask })
-    .spent({ key: `view ${id} ${view.id}` });
-  files.drop?.();
+  const ruled = await talk.spent({ key });
   if (last.verdict.underage) throw new AgeRefused(
     'the casting may show someone under age');
-  throw new Error(`the ${view.id} view of the person was not accepted${
-    ruled ? `; the manager ruled: ${ruled}` : ''}`);
+  const why = `the ${view.id} view of the person was not accepted${
+    ruled ? `; the manager ruled: ${ruled}` : ''}`;
+  throw heldError(talk.told({ key, why }), held.how);
 }
 
 async function cast(o, character, scene) {

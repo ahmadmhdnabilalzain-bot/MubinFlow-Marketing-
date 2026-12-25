@@ -11,7 +11,7 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import {
   MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_SUMMARIES,
-  MarketingFloorScores, marketingFloorCompare,
+  MarketingFloorScores, marketingFloorCompare, MarketingFloorJob,
 } from "./marketing-floor-verdict";
 import {
   MARKETING_LIVE_ASPECTS, MarketingExtraAspect, marketingAspectCoverage,
@@ -174,6 +174,10 @@ const shape = {
   at: Timestamp,
   /** The judge's talk with the maker (channel `floor-judge`). */
   talk: MarketingConsult.optional(),
+  /** The order's number and file the piece was judged under: a release
+   * reads them here. */
+  jobNumber: MarketingFloorJob.optional(),
+  orderFile: text(1, 500).optional(),
   /** A site page judged beside the sector's own references, those
    * bar-compare shows (LEDGER 5af), not the whole list: at least three;
    * one with no picture is named in `notSeen` and does not decide. */

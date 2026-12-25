@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 
@@ -59,18 +60,17 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   const t = await settle(kept.talks, {
     id: `${PREFIX}${id}`, channel: 'arabic-pass', opener: briefWriter(),
     answerer: seat, about: 'the Arabic of the brief says what was meant',
-    event: 'answerer',
-    answer: JSON.stringify(ar), save,
+    event: 'opener',
+    answer: JSON.stringify(ar), save, material: () => JSON.stringify(ar),
     read: () => reading(run),
     again: () => mend(run),
     rule: async (t) => {
       return said(run, t.ruler, 'rule', `${JSON.stringify(
         { turns: t.turns, open: kept.open })}\n${RULE_ASK}`);
     },
-    act: async (order) => {
+    act: onNewWork(() => run.ar, async (order) => {
       await mend(run, `The ruling, which you follow: ${order}`);
-      return { event: 'The ruling was applied.' };
-    },
+    }),
     have: (who, t) => said(run, who, 'have',
       `--- the ruling ---\n${t.answer}`),
   });

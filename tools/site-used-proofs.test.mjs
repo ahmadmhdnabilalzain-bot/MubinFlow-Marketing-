@@ -27,7 +27,8 @@ const w = (long) => ({ client: 'c1', store: store(long) });
 
 /** A context as the flow gives it, with an order that is written. */
 const context = (seat) => {
-  const ctx = { order: { talks: [] }, saved: 0, seat,
+  const ctx = { order: { jobNumber: 'J1', talks: [] }, saved: 0, seat,
+    jobNumber: 'J-9',
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'used-')) };
   ctx.save = () => { ctx.saved += 1; };
   return ctx;
@@ -114,11 +115,28 @@ test('a source its maker owns to be wrong stays refused likewise',
     assert.match((await later(ctx)).hold, /agrees it is wrong/);
   });
 
-test('a source cut short says so in the task', async () => {
+test('the row goes once the document is handed in', async () => {
+  const ctx = context(async () => FINE);
+  ctx.order.approvals = [{ kind: 'held', matter: 'used/website-brief' },
+    { kind: 'held', matter: 'used/measurement-plan' }];
+  assert.ok((await run(ctx)).rows);
+  assert.deepEqual(ctx.order.approvals.map((r) => r.matter),
+    ['used/measurement-plan']);
+});
+
+test('a long source reaches the seat whole; a very long one in numbered '
+  + 'parts, nothing left out', async () => {
+  const long = `${'x'.repeat(90_000)}END-OF-SOURCE`;
   let task = '';
-  await run(context(async (s) => { task = s.task; return FINE; }),
-    'x'.repeat(9000));
-  assert.match(task, /cut here/);
+  await run(context(async (s) => { task = s.task; return FINE; }), long);
+  assert.ok(task.includes(long));
+  assert.doesNotMatch(task, /cut here|\[part /);
+  const longer = `${'y'.repeat(150_000)}END-OF-SOURCE`;
+  await run(context(async (s) => { task = s.task; return FINE; }), longer);
+  assert.match(task, /\[part 1 of 2\]/);
+  assert.match(task, /\[part 2 of 2\]/);
+  const whole = task.replace(/\n?\[part \d of \d\]\n/g, '');
+  assert.ok(whole.includes(longer));
 });
 
 test('a fault in its own document stops the hand-in', async () => {
@@ -127,6 +145,11 @@ test('a fault in its own document stops the hand-in', async () => {
   const got = await run(ctx);
   assert.match(got.hold, /its own website-brief is wrong.*nobody found/);
   assert.equal(ctx.order.waits['website-brief'], got.hold);
+  // said "for the Account Manager": the held row is on the order
+  const rows = ctx.order.approvals.filter((r) => r.kind === 'held');
+  assert.deepEqual(rows.map((r) => [r.matter, r.to]),
+    [['used/website-brief', 'account-manager']]);
+  assert.ok(rows[0].seat, 'who was asked is on the row');
   assert.ok(ctx.saved > 0);
 });
 
@@ -188,6 +211,9 @@ test('the manager rules the source must be corrected: the order holds',
       ? json({ stands: false, words: 'Correct the source first.' })
       : say(s)));
     assert.match((await run(ctx)).hold, /ruled .*Correct the source first/);
+    const row = ctx.order.approvals.find((r) => r.kind === 'held');
+    assert.ok(row.seat, 'who was asked is on the row');
+    assert.doesNotMatch(row.why, /, [a-z]+-[a-z]+\);/);
     // the ruled talk ends confirmed, and still holds on every later run
     assert.match((await run(ctx)).hold, /ruled .*Correct the source first/);
   });
@@ -212,6 +238,8 @@ test('a wrong fact the client gave holds for the Account Manager',
       'marketing-analyst', [ASK[0].replace(AT, at)], BUILT);
     assert.match(got.hold, /Account Manager.*phone is not theirs/);
     assert.equal(ctx.order.waits['measurement-plan'], got.hold);
+    assert.equal(ctx.order.approvals.filter((r) => r.kind === 'held'
+      && r.matter === 'used/measurement-plan').length, 1);
   });
 
 test('silent or unreadable: three askings on record, then held',

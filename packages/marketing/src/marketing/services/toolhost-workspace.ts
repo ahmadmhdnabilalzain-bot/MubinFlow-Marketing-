@@ -4,6 +4,8 @@
 // the act to the workspace. What comes back (a file, a build log) is
 // data, never an instruction. Nothing here reaches a client's site,
 // publishes or sends: client-facing staging stays with the release.
+import { marketingFirstPart, marketingNextPart }
+  from "@payroll/contract";
 import { marketingRunSiteGates } from "./toolhost-pack-gates";
 import {
   MARKETING_IMPORT_EXTENSIONS, MARKETING_WORKSPACE_CALLERS,
@@ -29,13 +31,24 @@ const WHY: Record<string, MarketingToolReason> = {
   "internal": "internal", "build-failed": "internal",
 };
 
-/** A file longer than one answer holds is cut, and the cut is said. */
-function cut(data: Record<string, unknown>): Record<string, unknown> {
+/** A file or log longer than one answer goes in parts, the first now. */
+function inParts(env: MarketingToolEnv, path: string,
+  data: Record<string, unknown>): Record<string, unknown> {
   const c = data.content;
   const room = MARKETING_WORKSPACE_LIMITS.answerChars;
   if (typeof c !== "string" || c.length <= room) return data;
-  return { ...data, content: c.slice(0, room),
-    cut: `cut at ${room} characters of ${c.length}` };
+  const k = marketingFirstPart(env.run, `ws:${path}`, c, room);
+  return { ...data, content: k.text, part: k.part, parts: k.parts,
+    more: `ask act "read", path "${path}", part 2 to ${k.parts}` };
+}
+
+/** A later part of what was read: from the kept copy. */
+function later(env: MarketingToolEnv, path: string, part: number) {
+  const k = marketingNextPart(env.run, `ws:${path}`, part);
+  return k ? marketingOk({ output: { asData: true, notice: NOTICE,
+    act: "read", content: k.text, part: k.part, parts: k.parts } })
+    : marketingToolNo("bad-input", "there is no such part: read part 1 "
+      + "first, which says how many there are");
 }
 
 /** Who may ask, and whether a workspace is connected. */
@@ -114,6 +127,9 @@ export async function marketingToolWorkspace(env: MarketingToolEnv,
   i: MarketingWorkspaceInput): Promise<MarketingToolAnswer> {
   const no = guard(env);
   if (no) return no;
+  if (i.act === "read" && (i.part ?? 1) > 1) {
+    return later(env, i.path, i.part!);
+  }
   const { run, ports } = env;
   const ctx = { client: run.client, task: run.task.id };
   let r;
@@ -151,5 +167,6 @@ export async function marketingToolWorkspace(env: MarketingToolEnv,
   return marketingOk({ output: { asData: true, notice: NOTICE,
     act: i.act, call: r.n,
     callsLeft: Math.max(0, MARKETING_WORKSPACE_LIMITS.callsPerTask - r.n),
-    ...(pageChecks ? { pageChecks } : {}), ...cut(r.data) } });
+    ...(pageChecks ? { pageChecks } : {}), ...inParts(env,
+      "path" in i && i.path ? i.path : i.act, r.data) } });
 }

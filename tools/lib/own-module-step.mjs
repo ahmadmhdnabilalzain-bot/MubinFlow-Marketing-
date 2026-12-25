@@ -152,7 +152,7 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
       throw new Error(t.turns.at(-1).text);
     }
     return words;
-  });
+  }, { free: true });
 
 /** The reviewer's talk with the web developer over one module. */
 async function moduleTalk(run, first, kept) {
@@ -173,6 +173,7 @@ async function moduleTalk(run, first, kept) {
     opener: 'quality-reviewer', answerer: 'web-developer',
     about: `A module was handed over for: ${first.need.what}`,
     event: 'opener', look, save: kept.save,
+    material: () => box.now.js,
     remake: async () => {
       box.now = await remade(run, first.need, faults);
       return { words: box.now.words || await wordsOf(run, faults, box.now),
@@ -200,7 +201,8 @@ async function spent(run, kept, { base, up, box, why }) {
   inject(run.file, box.now.id, box.now.js);
   const { id } = latestTalk(kept.talks, base);
   try {
-    const talk = await raiseNow(kept.talks, id, { up, save: kept.save,
+    const talk = await raiseNow(kept.talks, id, { save: kept.save,
+      up: { ...up, material: () => box.now.js },
       fact: `The developer's ${TRIES} tries are spent: ${why}` });
     return { talk, made: box.now };
   } catch (e) {
