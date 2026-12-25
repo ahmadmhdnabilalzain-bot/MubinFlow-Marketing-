@@ -12,7 +12,8 @@ import { talksAt } from './lib/talk-seats.mjs';
 const world = () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'make-'));
   const file = talksAt(path.join(dir, 'talks.json'));
-  return (words) => returned({ file, artifact: 'brief', signer: 'creative-director',
+  return (words) => returned({ file, artifact: 'brief',
+    signer: 'creative-director',
     maker: 'copywriter', words });
 };
 
