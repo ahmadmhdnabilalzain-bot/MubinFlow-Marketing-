@@ -60,6 +60,7 @@ function world(over = {}) {
 const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
+  if (q.step === 'talk') return { ...base, text: 'Our own team takes it.' };
   if (q.step === 'review') {
     const points = barFor({ sector: 'software' }).points;
     return { ...base, text: '', barAnswers: Object.fromEntries(points

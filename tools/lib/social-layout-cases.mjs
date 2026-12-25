@@ -9,6 +9,7 @@ import { designerAgent } from './social-layout-agent.mjs';
 import { standInDoc } from './social-layout-standin.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
+import { scratchFolder } from './scratch-folder.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lay-'));
 const copy = (en, ar) => ({ en: { headline: en }, ar: { headline: ar } });
@@ -50,9 +51,9 @@ const deck = await run(slides, designer(JSON.stringify(standInDoc(3)))
 const asked = [];
 const fake = async (x) => { asked.push(x); return { text: good,
   model: x.model }; };
-const held = await designerAgent(fake, { config: loopConfig() })({
-  task: 't', files: [], first: true }).then(() => 'ran',
-  (e) => e.message);
+const held = await designerAgent(fake, { config: loopConfig(),
+  folder: scratchFolder() })({ task: 't', files: [], first: true })
+  .then(() => 'ran', (e) => e.message);
 const direct = await designerAgent(fake, { config: loopConfig() })({
   task: 't', files: [], first: false });
 

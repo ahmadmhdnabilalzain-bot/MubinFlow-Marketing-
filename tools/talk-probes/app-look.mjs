@@ -36,7 +36,10 @@ async function run(stays) {
     } else if (task.includes('Your direction:')) {
       pages += 1;
       text = standinPage(`D a, take ${pages}`, '#8a5a00');
-    } else if (task.startsWith(TALK_FORM.rule)) text = 'Keep the page.';
+    } else if (task.includes(TALK_FORM.rule)) text = 'Keep the page.';
+    else if (task.includes(TALK_FORM.confirm)) {
+      text = JSON.stringify({ settled: true, words: 'The title reads.' });
+    }
     return { text, costUsd: 0, model };
   };
   const ctx = contextOf(file, JSON.parse(fs.readFileSync(file)),
