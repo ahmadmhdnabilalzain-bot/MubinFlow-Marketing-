@@ -16,7 +16,9 @@ const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
  * ruling or to confirm one answers in words. */
 const ask = async (r) => {
   if (!r.system.startsWith('Rule read.')) {
-    return opus({ words: 'The mark goes; the writer drops it.' });
+    const words = 'The mark goes; the writer drops it.';
+    return opus(r.system.includes('"confirmed"')
+      ? { confirmed: true, words } : { words });
   }
   return opus({ findings: r.task.split('--- your')[0].includes(BAD)
     ? [fault] : [], notes: [], setAside: null });

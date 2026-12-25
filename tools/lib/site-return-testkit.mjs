@@ -52,7 +52,7 @@ export function returnSeats(cacheDir, said = () => true, road = 'write') {
         .map((l) => ({ id: l.id, ar: `${l.ar} ${AR}` })) });
     }
     if (step.startsWith('arabic-talk-')) {
-      return JSON.stringify({ words: 'I have it.' });
+      return JSON.stringify({ confirmed: true, words: 'I have it.' });
     }
     return JSON.stringify(pointSaid(step, task, road));
   };

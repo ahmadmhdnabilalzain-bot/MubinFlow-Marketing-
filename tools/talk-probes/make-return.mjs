@@ -14,6 +14,7 @@ import {
   briefInput, inOrder, openOrder, read, readText, says, signs, submits,
   workdir, write, writesRead,
 } from '../lib/make-testkit.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '../..');
@@ -67,8 +68,8 @@ export default async function probe() {
     ...round(o, 2), ...round(o, 3),
     submits(briefInput(o, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
-    open(), open(), says('ACCEPT: it stands.'), says('I have it.'),
-    says('I have it.')]);
+    open(), says('ACCEPT: it stands.'), says(had('I have it.')),
+    says(had('I have it.'))]);
   const rec = good.order.records.findLast((r) => r.talks);
   const block = recordProblems(good.order, [{ ...rec, talks: rec.talks
     .map((t) => ({ ...t, state: 'answered' })) }], agents);

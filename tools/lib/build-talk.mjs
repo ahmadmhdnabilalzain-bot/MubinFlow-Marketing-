@@ -45,11 +45,11 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
   await settle(talks, { id: open?.id ?? `${kind}/${to}/${entry.record}`,
     channel: CHANNEL, opener: OPENER, answerer: to,
     about: `Does the built site pass ${kind}?`,
-    answer: ready(entry.record),
+    handed: ready(entry.record),
     read: async (_t, answer) => (answer.includes(verdict.record)
       ? verdict : null),
-    again: async (_words, t) => (t.turns.findLast((x) => x.kind
-      === 'answer').text === ready(build) ? null : ready(build)),
+    again: async (_words, t) => (t.answer === ready(build) ? null
+      : { event: ready(build) }),
     ...seatsOf(ctx), save });
 }
 

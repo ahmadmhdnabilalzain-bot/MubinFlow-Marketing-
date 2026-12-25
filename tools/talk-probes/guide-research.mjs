@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fillGaps } from '../lib/action-gaps.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const GAP = { action: 'voice-over', is: 'a voice over', why: 'no guide' };
 
@@ -19,6 +20,7 @@ function run({ takes, lost }) {
   const file = path.join(dir, 'talks.json');
   let reads = 0;
   const say = async (_role, step) => {
+    if (step === 'have') return had('I have the ruling.');
     if (step !== 'read') return 'Use the pacing of the nearest guide.';
     if (lost) throw new Error('the maker run failed');
     return JSON.stringify(reads++ >= takes

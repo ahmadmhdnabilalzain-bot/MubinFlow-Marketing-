@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { editedPage, editFiled } from './lib/copy-edits.mjs';
 import { reviewPages, reviewBlocked, scoresIn } from './lib/copy-review.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const page = (name, english) => ({ name, en: { english, heading: 'H' } });
 const edit = { page: 'B', from: 'and reels', to: '', why: 'not built' };
@@ -61,7 +62,7 @@ test('a refused rewrite is recorded and the other pages still go',
       confirm: async (pages) => pages.map((p) => `## ${p.name}\n1: ${
         p.name === 'A' ? 'not, the page is unchanged' : 'mended'}`).join('\n'),
       rule: async () => 'The page stands until its facts are filed.',
-      have: async () => 'I have the ruling.',
+      have: async () => had('I have the ruling.'),
       rewrite: async (name) => {
         if (name === 'A') throw new Error('still wrong after 2 repairs');
         return page(name, 'new');

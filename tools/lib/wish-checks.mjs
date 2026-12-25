@@ -100,12 +100,13 @@ export async function settleWishes(piece, { check, mend, say, held = {},
   const set = async (next) => {
     cur = held.piece = next;
     await held.save?.();
-    return `Mended: ${JSON.stringify(clientWords(cur))}`;
+    return { event: `Mended: ${JSON.stringify(clientWords(cur))}` };
   };
   if (!held.talks.length) await set(await mend(cur, why));
   const talk = await seatTalk(held.talks, { id, channel: 'wish-check',
     opener: WISH_SEATS.judge, answerer: WISH_SEATS.writer,
-    about: `Standing wishes broken: ${why.join('; ')}`, answer: 'Mended.',
+    about: `Standing wishes broken: ${why.join('; ')}`,
+    handed: 'The piece was mended.',
     say, save: held.save, again: async (words) => set(await mend(cur,
       [words])),
     read: async () => {

@@ -10,6 +10,7 @@ import { hearConcept } from './lib/concept-talk.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 import { reviewTalk } from './lib/picture-talk.mjs';
 import { mendTalk, upSeats } from './lib/talk-seats.mjs';
+import { settle } from './lib/talks.mjs';
 
 const YES = 'The new work settles my point.';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'own-words-'));
@@ -86,3 +87,19 @@ for (const part of ['direction-a', 'screens-home']) {
     check(talks, said);
   });
 }
+
+test('work handed over by an act is an event, never the maker\'s answer',
+  async () => {
+    const talks = [];
+    const spec = (handed) => ({ id: 'J-own/h', channel: 'hand-over',
+      opener: 'creative-director', answerer: 'web-developer',
+      about: 'Is it usable?', handed, save: () => {},
+      read: async () => ({ settled: true, words: YES }) });
+    await settle(talks, spec('Version 1 is handed over.'));
+    assert.deepEqual(talks[0].turns.map((x) => x.kind),
+      ['ask', 'event', 'confirm']);
+    await settle(talks, spec('Version 1 is handed over.'));
+    assert.equal(talks.length, 1);
+    await settle(talks, spec('Version 2 is handed over.'));
+    assert.equal(talks.length, 2, 'a new version is a new talk');
+  });

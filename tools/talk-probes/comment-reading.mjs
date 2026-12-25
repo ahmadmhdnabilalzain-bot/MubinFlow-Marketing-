@@ -4,6 +4,7 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { readComment } from '../lib/comment-reading.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const READING = JSON.stringify({ changes_piece: true,
   about_piece: ['make the photo bigger'] });
@@ -13,8 +14,8 @@ const verdict = (settled) => ({ text: JSON.stringify({ settled,
 const run = async (opener) => {
   const keep = { talks: [], id: 'c/a1/reading' };
   const ask = async (q) => (q.system.includes('Confirm or not')
-    ? opener() : q.system.includes('Say in one line')
-      ? { text: 'I have the ruling.' } : q.system.includes('Rule on')
+    ? opener() : q.system.includes('you have this ruling')
+      ? { text: had('I have the ruling.') } : q.system.includes('Rule on')
         ? { text: 'Make the hero photo bigger.' } : { text: READING });
   await readComment({ ask: counted(ask), model: 'm',
     comment: 'bigger photo',

@@ -3,7 +3,8 @@
 // confirmed the step is not done and nothing of it is delivered.
 //
 // A channel is a few lines: `settle(record.talks ??= [], { id, channel,
-// opener, answerer, about, answer, read, again, rule, have, save })`.
+// opener, answerer, about, answer | handed, read, again, rule, have, save })`;
+// `answer` is the answerer's own words, `handed` what the code states it did.
 // Every function is the seat's own call; nothing is confirmed in its
 // place.
 //   read(talk, answer)  the opener, shown the answer: { settled, words }
@@ -104,7 +105,9 @@ const firstAnswer = (t) => t.turns.find((x) => x.kind === 'answer')?.text;
 const moved = (t, spec) => t.state === 'confirmed'
   && ((spec.about !== undefined && t.question !== words(spec.about, 'about'))
     || (spec.answer !== undefined
-      && firstAnswer(t) !== words(spec.answer, 'answer')));
+      && firstAnswer(t) !== words(spec.answer, 'answer'))
+    || (spec.handed !== undefined && !t.turns.some((x) => x.kind === 'event'
+      && x.text === words(spec.handed, 'the event'))));
 
 async function opened(r, talks, spec, at) {
   const same = talks.filter((t) => t.id === spec.id
@@ -122,13 +125,23 @@ async function opened(r, talks, spec, at) {
   const i = talks.push(r.marketingTalkOpen({ id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
     question: words(spec.about, 'about'), answered: spec.answer === undefined
-      ? undefined : words(spec.answer, 'answer') }, at())) - 1;
+      ? undefined : words(spec.answer, spec.answerer) }, at())) - 1;
+  if (spec.handed !== undefined) talks[i] = handedOn(r, talks[i], spec, at);
   if (spec.fact) {
     talks[i] = r.marketingTalkEvent(talks[i], spec.answerer, spec.fact, at());
   }
   // opening is a move too: a run that fails here finds the talk filed
   await kept(talks, i, spec);
   return i;
+}
+
+/** Work handed over by an act: an event line. It stands to be confirmed,
+ * and nobody is said to have said it. */
+function handedOn(r, t, spec, at) {
+  const fact = words(spec.handed, 'the event');
+  const noted = r.marketingTalkEvent(t, t.to, fact, at());
+  return t.state !== 'open' ? noted
+    : { ...noted, state: 'answered', answer: fact, answeredAt: at() };
 }
 
 async function kept(talks, i, spec) {

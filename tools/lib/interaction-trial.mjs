@@ -124,7 +124,7 @@ export function trialOf(ctx, deps, plan) {
       talk = await judgeTalk(talks, { base, channel: 'interaction-trial',
         opener: 'creative-director', answerer: 'web-developer',
         about: 'the first movement read against the plan',
-        answer: 'the built page', look: look1, up: talkSeats(ctx, deps),
+        handed: 'The page is built.', look: look1, up: talkSeats(ctx, deps),
         save });
     } catch (e) {
       // only what cannot be read is a page fault; a failed run is not
