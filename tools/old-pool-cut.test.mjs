@@ -6,6 +6,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { talkSystem } from './lib/talk-system.mjs';
+import { buildSystem } from './media-review.mjs';
 import { agentIds, poolGrams, poolHits, roadsIn, seatOf }
   from './lib/old-pool-cut.mjs';
 
@@ -25,6 +27,17 @@ test('no seat prompt carries a passage of the old pool', async () => {
   for (const id of agentIds(ROOT)) {
     const hits = poolHits(grams, (await seatOf(ROOT, id)).prompt);
     if (hits.length) bad.push(`${id}: ${hits.length} (${hits[0]})`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('a tools seat carries none either, in its work or a talk', () => {
+  const bad = [];
+  for (const id of agentIds(ROOT)) {
+    for (const text of [buildSystem(id).text, talkSystem(id, 'rule')]) {
+      const hits = poolHits(grams, text);
+      if (hits.length) bad.push(`${id}: ${hits.length} (${hits[0]})`);
+    }
   }
   assert.deepEqual(bad, []);
 });

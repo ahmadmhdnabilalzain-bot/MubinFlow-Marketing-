@@ -10,7 +10,7 @@ import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { reviewFile, systemText } from '../media-review.mjs';
+import { buildSystem, reviewFile } from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
@@ -157,7 +157,7 @@ export async function reviewOf(order, step, made, file, ctx) {
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
     spend: order.spend }, () => ctx.deps.ask({ channel: 'picture-judge',
       model: MODEL,
-    system: systemText(SIGNER, []),
+    system: buildSystem(SIGNER).text,
     task: taskOf(order, step, version) + moving, files, notesRoot,
     step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
