@@ -44,7 +44,8 @@ function sum(list, by) {
 
 const totalLine = (name, s) => `| ${name} | ${[0, 1, 2].map((i) =>
   `${s.own[i]} (${usd(s.usd[i])})`).join(' | ')} | ${s.step.join('/')} |`;
-const HEAD = '| Order | All is well | One round | Most | Rework |\n'
+const HEAD = '| Order | All well | Every talk 1 round | Every talk, most '
+  + '| Rework |\n'
   + '|---|---|---|---|---|';
 
 function orderPart(orders, by) {
@@ -92,7 +93,10 @@ Counted at ${head}. ${ran} of ${rows.length} rows ran.
 
 ## Extra calls per order
 
-The talk's own calls, with their money. "Rework" is the step's own calls
+The talk's own calls, with their money. "All well" is what an order costs
+when nobody disagrees. The next two columns multiply a disagreement into
+EVERY talk: "if every talk goes one round", and "the most possible, every
+talk to its end". "Rework" is the step's own calls
 made while those talks were open (all well/one round/most): made today
 too, so not in the extra.
 
