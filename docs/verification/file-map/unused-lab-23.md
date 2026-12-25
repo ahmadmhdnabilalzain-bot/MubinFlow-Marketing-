@@ -1,45 +1,5 @@
 # Unused: lab (23)
 
-## lab/w-gap-props/items/plastic-crate-03
-1 files, 0.0 MB.
-Was: Plastic Crate 03
-README.md
-
-## lab/w-gap-props/items/plastic-jerrycan
-1 files, 0.0 MB.
-Was: Plastic Jerrycan
-README.md
-
-## lab/w-gap-props/items/plastic-monobloc-chair-01
-1 files, 0.0 MB.
-Was: Plastic Monobloc Chair
-README.md
-
-## lab/w-gap-props/items/plastic-thermos
-1 files, 0.0 MB.
-Was: Plastic Thermos
-README.md
-
-## lab/w-gap-props/items/pliers
-1 files, 0.0 MB.
-Was: Pliers
-README.md
-
-## lab/w-gap-props/items/plunger
-1 files, 0.0 MB.
-Was: Plunger
-README.md
-
-## lab/w-gap-props/items/pocket-watch
-1 files, 0.0 MB.
-Was: Pocket Watch
-README.md
-
-## lab/w-gap-props/items/portable-cassette-player
-1 files, 0.0 MB.
-Was: Portable Cassette Player
-README.md
-
 ## lab/w-gap-props/items/portable-generator
 1 files, 0.0 MB.
 Was: Portable Generator
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/schoolchair-01
 1 files, 0.0 MB.
 Was: School Chair
+README.md
+
+## lab/w-gap-props/items/schooldesk-01
+1 files, 0.0 MB.
+Was: School Desk
+README.md
+
+## lab/w-gap-props/items/scifi-cargo-container
+1 files, 0.0 MB.
+Was: HX Sci-Fi Cargo Container: Props
+README.md
+
+## lab/w-gap-props/items/scifi-hatch
+1 files, 0.0 MB.
+Was: HX Sci-Fi Hatch: Props
+README.md
+
+## lab/w-gap-props/items/scifi-wall-panel
+1 files, 0.0 MB.
+Was: HX Sci-Fi Wall Panel: Props
+README.md
+
+## lab/w-gap-props/items/screwdriver
+1 files, 0.0 MB.
+Was: Screwdriver
+README.md
+
+## lab/w-gap-props/items/screwdrivers-02
+1 files, 0.0 MB.
+Was: Screwdrivers
+README.md
+
+## lab/w-gap-props/items/seadogs-compass
+1 files, 0.0 MB.
+Was: Seadogs Compass
+README.md
+
+## lab/w-gap-props/items/searsia-burchellii
+1 files, 0.0 MB.
+Was: Searsia Burchellii
 README.md

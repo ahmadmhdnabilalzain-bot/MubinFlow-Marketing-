@@ -68,6 +68,9 @@ const BARE = /^[*\-_.]*\*[*\-_.]*$/;
 /** Dots alone: a step to a folder, or text joining words. */
 const DOTS = /^\.{1,2}(\/\.{1,2})*$/;
 
+/** Nothing but unknown parts and separators. */
+const HOLES = /^[*/.:_\s-]*\*[*/.:_\s-]*$/;
+
 /** A pattern with no folder and no ending, such as "p*". */
 const VAGUE = (v) => v.includes('*') && !v.includes('/')
   && !/\.\w+$/.test(v);
@@ -79,7 +82,8 @@ const LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:[^/]*)?\//;
 export function resolvePath(repo, from, value) {
   const clean = value.replace(LOCAL, '').replace(/\/+$/, '')
     .replace(/[?#].*$/, '');
-  if (!clean || clean.length > 200 || DOTS.test(clean)) return {};
+  if (!clean || clean.length > 200 || DOTS.test(clean)
+    || HOLES.test(clean)) return {};
   for (const base of basesOf(repo, from, clean)) {
     if (base.startsWith('..')) continue;
     if (base.includes('*')) {

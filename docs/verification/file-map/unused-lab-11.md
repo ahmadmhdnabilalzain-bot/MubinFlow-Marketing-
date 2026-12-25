@@ -1,15 +1,5 @@
 # Unused: lab (11)
 
-## lab/w-council/attempts/client-zero-11-g52-not-in-core/agent-events
-2 files, 0.3 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/client-zero-11-g52-not-in-core
-3 files, 0.0 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
 ## lab/w-council/attempts/client-zero-12-sonnet-no-json/agent-events
 2 files, 0.1 MB.
 Was: no description; .jsonl
@@ -242,10 +232,10 @@ Was: no description; .jsonl
 demo-bakery.jsonl, operator-own.jsonl
 
 ## lab/w-domain-connect
-8 files, 0.0 MB.
+7 files, 0.0 MB.
 Was: Live run: connect the client's domain (LEDGER 4mb, 4kg)
 README.md, apply-link.mjs, faults.mjs, faults.txt, output.txt, record.mjs,
-sample-guide-tasjeel-ar.html, screens-needed.md
+sample-guide-tasjeel-ar.html
 
 ## lab/w-editor
 16 files, 8.0 MB.
@@ -272,6 +262,16 @@ Was: no description; .txt
 answers.txt
 
 ## lab/w-effects-beat/pairs-r1-archive/blob--lusion--hero-objects--r1
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs-r1-archive/chroma--horizonx--home-gallery--r1
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs-r1-archive/film--unicorn-studio--hero-scenes--r1
 1 files, 0.0 MB.
 Was: no description; .txt
 answers.txt

@@ -1,45 +1,5 @@
 # Unused: lab (25)
 
-## lab/w-gap-props/items/television-02
-1 files, 0.0 MB.
-Was: Television 02
-README.md
-
-## lab/w-gap-props/items/throw-pillows-01
-1 files, 0.0 MB.
-Was: Throw Pillows
-README.md
-
-## lab/w-gap-props/items/tire-pump
-1 files, 0.0 MB.
-Was: Tire Pump
-README.md
-
-## lab/w-gap-props/items/tongue-groove-pliers
-1 files, 0.0 MB.
-Was: Tongue & Groove Pliers
-README.md
-
-## lab/w-gap-props/items/tool-cart
-1 files, 0.0 MB.
-Was: Tool Cart
-README.md
-
-## lab/w-gap-props/items/trashbag
-1 files, 0.0 MB.
-Was: Trashbag
-README.md
-
-## lab/w-gap-props/items/treasure-chest
-1 files, 0.0 MB.
-Was: Treasure Chest
-README.md
-
-## lab/w-gap-props/items/tree-small-02
-1 files, 0.0 MB.
-Was: Tree Small
-README.md
-
 ## lab/w-gap-props/items/tree-stump-01
 1 files, 0.0 MB.
 Was: Tree Stump
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/wooden-broom
 1 files, 0.0 MB.
 Was: Wooden Broom
+README.md
+
+## lab/w-gap-props/items/wooden-bucket-01
+1 files, 0.0 MB.
+Was: Wooden Bucket 01
+README.md
+
+## lab/w-gap-props/items/wooden-bucket-02
+1 files, 0.0 MB.
+Was: Wooden Bucket
+README.md
+
+## lab/w-gap-props/items/wooden-bucket
+1 files, 0.0 MB.
+Was: HX Wooden Bucket: Props
+README.md
+
+## lab/w-gap-props/items/wooden-candlestick
+1 files, 0.0 MB.
+Was: Wooden Candlestick
+README.md
+
+## lab/w-gap-props/items/wooden-crate-01
+1 files, 0.0 MB.
+Was: Wooden Crate
+README.md
+
+## lab/w-gap-props/items/wooden-crate-02
+1 files, 0.0 MB.
+Was: Wooden Crate 02
+README.md
+
+## lab/w-gap-props/items/wooden-cutting-board
+1 files, 0.0 MB.
+Was: Wooden Cutting Board
+README.md
+
+## lab/w-gap-props/items/wooden-display-shelves-01
+1 files, 0.0 MB.
+Was: Wooden Display Shelves
 README.md

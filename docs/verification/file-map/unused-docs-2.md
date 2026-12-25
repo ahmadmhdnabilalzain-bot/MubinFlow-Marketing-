@@ -1,16 +1,14 @@
 # Unused: docs (2)
 
 ## docs/plan
-31 files, 0.3 MB.
+24 files, 0.2 MB.
 Was: Ads management service: plan for the owner's approval
 ads-management-service.md, arabic-check.md, audio-voice-and-music.md,
 blender-ecosystem-addons.md, blender-ecosystem-other.md,
-blender-ecosystem.md, block-library.md, cards-in-app.md, cinetic-adopt.md,
-concat-gap.md, cost-audit.md, deploy-runbook.md, element-library.md,
-footage-model-test.md, gaps-units.md, launch-readiness.md,
-ledger-buildout-checks.md, ledger-buildout.md, load-30.md,
-master-plan-gap.md, one-concept-build.md, pool-knowledge-upgrade.md,
-repo-survey-2.md, rival-units-rows.md, rival-units.md, site-build.md,
+blender-ecosystem.md, cards-in-app.md, cinetic-adopt.md, concat-gap.md,
+cost-audit.md, footage-model-test.md, gaps-units.md,
+ledger-buildout-checks.md, ledger-buildout.md, master-plan-gap.md,
+one-concept-build.md, repo-survey-2.md, rival-units-rows.md, rival-units.md,
 site-form-server.md, social-order-path.md, stronger-than-any-agency.md,
 w-converge-spec.md, website-rival-study.md
 
@@ -82,36 +80,30 @@ Was: Stage 3 design: the self-serve product
 2026-12-06-stage-3-product-design.md
 
 ## docs/verification
-220 files, 1.0 MB.
+181 files, 0.8 MB.
 Was: External skills for the three bare groups (ledger debt 4ev)
 2026-12-25-contact-check-run.txt, 2026-12-25-intake-browser-proof.txt,
 2026-12-25-logo-order-stamp-arabic.txt, 4qt-zip-delivery-run.txt,
 4x-site-owner-rules-run.txt, 4yj-intake-rival-scan-run.txt,
 asker-checks-c.txt, bake-exports.txt, branch-delete.txt,
 cap-cloth-layer.txt, cap-depth-relight.txt, cap-effects-stylise.txt,
-cap-embed-targets.txt, cap-env-scenes.txt, cap-particle-form.txt,
-cap-scene-chat.txt, cap-scene-events.txt, cap-scene-sequence.txt,
-cap-shader-author.txt, cap-soc-3d.txt, cap-soc-static.txt,
-cap-text-presets.txt, cap-ui-micro.txt, cap-ui-motion.txt,
-capc-bg-liquid.txt, capc-electric.txt, capc-globe.txt,
-capc-glow-surfaces.txt, capc-nav-fx.txt, capc-text-cycle.txt,
-capc-text-glyph.txt, capc-text-marks.txt, capc-text-swap.txt, captions.txt,
-cards-drop-weak-tests.txt, client-memory.txt, client-profile-live.json,
+cap-embed-targets.txt, cap-env-scenes.txt, cap-scene-sequence.txt,
+cap-soc-static.txt, cap-text-presets.txt, capc-bg-liquid.txt,
+capc-electric.txt, capc-globe.txt, capc-glow-surfaces.txt, capc-nav-fx.txt,
+capc-text-cycle.txt, capc-text-glyph.txt, capc-text-marks.txt,
+capc-text-swap.txt, cards-drop-weak-tests.txt, client-profile-live.json,
 client-profile-review-live.json, cm-b-ar.txt, cm-b-audio.txt,
 cm-b-explode.txt, cm-b-fluid.txt, cm-b-hls.txt, cm-b-keys.txt,
 cm-b-loader.txt, cm-b-portal.txt, cm-b-screen.txt, cm-b-strands.txt,
 cm-vb-bar-race.txt, cm-vb-diagram.txt, cm-vb-particles.txt,
 cm-vb-path-morph.txt, cm-vb-physics2d.txt, cm-vb-text-warp.txt,
-cm-vb-track.txt, contact-check-live.txt, craft-cgi-vfx.txt,
-craft-sfx-music.txt, elsewhere-c.txt, exam-floor-reasons.json, f-extend.txt,
+cm-vb-track.txt, contact-check-live.txt, elsewhere-c.txt, f-extend.txt,
 f-finish.txt, f-grammar.txt, f-record.txt, f-refs.txt, f-takes.txt,
-fix-ads-stop.txt, fix-followups-1.txt, fix-large-media.txt,
-fix-seat-sees.txt, gap-ban-fit-a.txt, gap-ban-fit-b.txt,
+fix-large-media.txt, gap-ban-fit-a.txt, gap-ban-fit-b.txt,
 gap-depth-relight.txt, gap-lib-3d.txt, gap-video-voice.txt,
 gap-web-reach.txt, gate-probe-path-c.txt, gd-stem-weight.txt, gs-lib-3d.txt,
 gs-lib-charts.txt, gs-lib-ui.txt, gs-static-people.txt, gs-web-enums.txt,
-gu-ads-replies.txt, gu-soc-wire.txt, health-while-checking.txt,
-host-smoke.txt, no-ooh-run.txt, org-23-allowed.txt, pacing-store.txt,
+gu-ads-replies.txt, gu-soc-wire.txt, no-ooh-run.txt, org-23-allowed.txt,
 pages-gone-reasons.json, parity-ads-forecast.txt, parity-alpha-hevc.txt,
 parity-cursor-block.txt, parity-explode-hover.txt, parity-film-long.txt,
 parity-fx-block.txt, parity-fx.txt, parity-geo-files.txt,
@@ -120,38 +112,32 @@ parity-mark-3d.txt, parity-mockup-still.txt, parity-particle-path.txt,
 parity-relight-order.txt, parity-scene-bind.txt, parity-scroll-block.txt,
 parity-seo-checks.txt, parity-seo-placements.txt, parity-seo-themes.txt,
 parity-seo-weekly.txt, parity-shader-pointer.txt, parity-stack-layers.txt,
-parity-video-fx-extra.txt, pay-first-run.txt, period-watch.txt,
-plan-trace.txt, pool-chat-cost.txt, pool-fix-cd.txt, posts-before-c.txt,
-pu-alpha-prores.txt, reframe.txt, result-lessons-clock.txt,
-result-lessons.txt, retrieval.txt, review-loop-c.txt, review-loops-app.txt,
-review-meaning-c.txt, review-org23.txt, review-services-ads.txt,
-review-services-clear.txt, review-services-packages.txt, review-web.txt,
-road-talk-reply-c.txt, round2-forms.txt, round2-ledger.txt, rule-reach.txt,
-ruled-consult-c.txt, ruled-makers-c.txt, rv-ads-commerce.txt,
-rv-ads-crisis.txt, rv-ads-dashboard.txt, rv-ads-listen.txt,
-rv-ads-preflight.txt, rv-combo-order.txt, rv-finish-editor.txt,
-rv-k-site-story.txt, rv-mockup-video.txt, rv-model-upload.txt,
-rv-roi-content.txt, rv-seo-fixes.txt, rv-seo-walk.txt, rv-site-blog.txt,
-rv-site-booking.txt, rv-site-forms.txt, rv-site-proof.txt, rv-site-shop.txt,
-rv-svg3d.txt, rv-tuner.txt, rv-view-index.txt, scope-alert.txt,
-second-read-platforms.txt, services-gone-payments.txt,
-services-removal-website-build.txt, shelf-ruling-c.txt, soc-film.txt,
-soc-motion.txt, social-order-1-rehearsal.txt, take-up-event-c.txt,
+parity-video-fx-extra.txt, pay-first-run.txt, pool-chat-cost.txt,
+pool-fix-cd.txt, posts-before-c.txt, pu-alpha-prores.txt, review-loop-c.txt,
+review-loops-app.txt, review-meaning-c.txt, review-org23.txt,
+review-services-ads.txt, review-services-clear.txt,
+review-services-packages.txt, road-talk-reply-c.txt, round2-forms.txt,
+round2-ledger.txt, ruled-consult-c.txt, ruled-makers-c.txt,
+rv-ads-commerce.txt, rv-ads-crisis.txt, rv-ads-dashboard.txt,
+rv-ads-listen.txt, rv-ads-preflight.txt, rv-combo-order.txt,
+rv-finish-editor.txt, rv-k-site-story.txt, rv-mockup-video.txt,
+rv-model-upload.txt, rv-roi-content.txt, rv-seo-fixes.txt, rv-seo-walk.txt,
+rv-site-blog.txt, rv-site-forms.txt, rv-site-proof.txt, rv-site-shop.txt,
+rv-svg3d.txt, rv-tuner.txt, rv-view-index.txt, second-read-platforms.txt,
+services-gone-payments.txt, services-removal-website-build.txt,
+shelf-ruling-c.txt, soc-film.txt, soc-motion.txt, take-up-event-c.txt,
 talk-words-copy-ruled.txt, talk-words-maker-turn.txt, talk-words-n.txt,
 talk-words-people.txt, talk-words-ruling.txt, talk-words-rulings.txt,
 talk-words-tools-rounds.txt, tool-reds-c.txt, u7-run-2.txt,
 u7-social-run.txt, unreadable-alert.txt, utm-no-email-sms.txt,
-va-cat-flags.txt, va-measure-order.txt, w-ads-roi.txt, w-arabic-check.txt,
-w-b2-run.txt, w-cap-web-bake.txt, w-cap-web-orders.txt, w-door-ab.txt,
-w-f2-run-2.txt, w-f2-run.txt, w-f5-search-run.txt, w-film-cost.txt,
-w-gap-lib-style.txt, w-k-zip-reports.txt, w-loop-flow.txt,
-w-loop-session.txt, w-loop.txt, w-n2-logo-run.txt, w-n2-profile-run.txt,
-w-pool-proof-files.tsv, w-reach-adapters-markup.txt,
-w-reach-adapters-media.txt, w-reach-adapters-stage.txt, w-reach-seo.txt,
-w-reach-social-video.txt, w-reach-web-assemble.txt,
-w-reach-web-catalogue.txt, w-s-run.txt, w-s-run2.txt,
-w-s10-refund-draft.txt, w-s11-decide-run.txt, w-s8-drafts.txt,
-w-s9-picture-tokens.txt, w-services-packages.txt, w-site-blocks.txt,
+va-cat-flags.txt, va-measure-order.txt, w-arabic-check.txt, w-b2-run.txt,
+w-cap-web-bake.txt, w-cap-web-orders.txt, w-f5-search-run.txt,
+w-film-cost.txt, w-gap-lib-style.txt, w-k-zip-reports.txt,
+w-n2-logo-run.txt, w-n2-profile-run.txt, w-pool-proof-files.tsv,
+w-reach-adapters-markup.txt, w-reach-adapters-media.txt,
+w-reach-adapters-stage.txt, w-reach-seo.txt, w-reach-social-video.txt,
+w-reach-web-assemble.txt, w-s-run.txt, w-s-run2.txt, w-s10-refund-draft.txt,
+w-s11-decide-run.txt, w-s8-drafts.txt, w-services-packages.txt,
 w-spend-log.txt, w-t3-same-brief.txt, w-v-run.txt
 
 ## docs/verification/audit-read
@@ -276,3 +262,20 @@ watched-beside-scores.json, watched-mended-scores.json
 2 files, 0.0 MB.
 Was: no description; .jsonl .json
 showcase-records.jsonl, showcase-set.json
+
+## docs/verification/publish-holds
+1 files, 0.0 MB.
+Was: Posting check and a film's recorded holds (24 December)
+run.md
+
+## docs/verification/reframe
+12 files, 1.8 MB.
+Was: no description; .png .mp4 .otio .json
+edit-1x1-grab.png, edit-1x1.mp4, edit-1x1.otio, edit-4x5-grab.png,
+edit-4x5.mp4, edit-4x5.otio, edit-9x16-grab.png, edit-9x16.mp4,
+edit-9x16.otio, edit-beats.json, edit-master.otio, master.mp4
+
+## docs/verification/site-motion
+4 files, 0.0 MB.
+Was: Review of the website motion step, 2026-12-24
+review.md, run.md, scene.json, still.jpg

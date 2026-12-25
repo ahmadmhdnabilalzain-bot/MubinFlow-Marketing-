@@ -1,22 +1,5 @@
 # Unused: docs (3)
 
-## docs/verification/publish-holds
-1 files, 0.0 MB.
-Was: Posting check and a film's recorded holds (24 December)
-run.md
-
-## docs/verification/reframe
-12 files, 1.8 MB.
-Was: no description; .png .mp4 .otio .json
-edit-1x1-grab.png, edit-1x1.mp4, edit-1x1.otio, edit-4x5-grab.png,
-edit-4x5.mp4, edit-4x5.otio, edit-9x16-grab.png, edit-9x16.mp4,
-edit-9x16.otio, edit-beats.json, edit-master.otio, master.mp4
-
-## docs/verification/site-motion
-4 files, 0.0 MB.
-Was: Review of the website motion step, 2026-12-24
-review.md, run.md, scene.json, still.jpg
-
 ## docs/verification/social-briefing
 2 files, 0.0 MB.
 Was: Briefing agent: live proof (LEDGER 4kg, 4um, 4ui)

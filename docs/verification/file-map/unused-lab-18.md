@@ -1,35 +1,5 @@
 # Unused: lab (18)
 
-## lab/w-gap-image-fx/pairs/stained-glass
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/thermal
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/trace-motion-default-look
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/vhs-tracking
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/vignette-bloom
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
-## lab/w-gap-image-fx/pairs/wave-lines
-1 files, 0.0 MB.
-Was: no description; .txt
-answers-r1.txt
-
 ## lab/w-gap-image-fx/src
 14 files, 1.2 MB.
 Was: no description; .jpg
@@ -275,6 +245,36 @@ Was: no description; .txt .png
 answers.txt, ours-1.png
 
 ## lab/w-gap-logos/pairs/lilac-compass--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lilac-shutter--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-brackets--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-fold--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-hub--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-molecule--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-notch--r5
 2 files, 0.0 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png

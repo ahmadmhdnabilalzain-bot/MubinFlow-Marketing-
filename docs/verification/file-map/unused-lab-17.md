@@ -1,34 +1,5 @@
 # Unused: lab (17)
 
-## lab/w-gap-image-fx/out
-84 files, 9.5 MB.
-Was: no description; .jpg
-amber-oil.jpg, anaglyph-3d.jpg, arena-glyph.jpg, ascii-art-generator.jpg,
-astral-dust.jpg, bit-plate.jpg, black-ice.jpg, blueprint.jpg,
-braille-gradient.jpg, chroma-shift.jpg, chrome-scales-default-look.jpg,
-code-mist.jpg, contour-map-default-look.jpg, contour-type-default-look.jpg,
-cross-stitch.jpg, crt-filter.jpg, cyanotype-grain.jpg,
-drift-lines-default-look.jpg, echo-blur.jpg, emboss.jpg, engraving.jpg,
-fading-blur.jpg, film-grain-effect.jpg, flare-stipple.jpg, fluted-dusk.jpg,
-fluted-glass.jpg, frosted-glass.jpg, gilded-weave.jpg,
-glass-block-default-look.jpg, glass-drift-default-look.jpg,
-grain-gradient.jpg, graphite-plate.jpg, grid-signal.jpg,
-halftone-generator.jpg, holo-default-look.jpg, image-dithering.jpg,
-infrared.jpg, ink-crosshatch.jpg, ivory-melt.jpg, jumbotron.jpg, knit.jpg,
-lantern-grid.jpg, letterpress.jpg, light-leak.jpg, linocut.jpg,
-liquid-code.jpg, liquid-glass-strips.jpg, luminous-surge.jpg, marquee.jpg,
-mezzotint.jpg, nectar-scan.jpg, newsprint-type.jpg, numeral-field.jpg,
-opaline-echo.jpg, pixel-art-converter.jpg, pixel-sort.jpg,
-pool-light-default-look.jpg, press-screen.jpg, prism-strands.jpg,
-prismatic-veil.jpg, rain-reveal-default-look.jpg,
-retro-matrix-default-look.jpg, riso-glow-default-look.jpg, riso-offset.jpg,
-satin-dots.jpg, screen-print.jpg, silt-grain.jpg, silver-hound.jpg,
-silver-moire.jpg, sky-lattice.jpg, slit-scan.jpg, solarize.jpg,
-spectral-split-default-look.jpg, stained-glass.jpg, stardust-rim.jpg,
-thermal.jpg, trace-motion-default-look.jpg, tulip-study.jpg,
-vhs-tracking.jpg, vignette-bloom.jpg, wave-lines.jpg, winged-reverie.jpg,
-xerox.jpg, zero-bloom.jpg
-
 ## lab/w-gap-image-fx/pairs/amber-oil
 1 files, 0.0 MB.
 Was: no description; .txt
@@ -275,6 +246,36 @@ Was: no description; .txt
 answers-r1.txt
 
 ## lab/w-gap-image-fx/pairs/spectral-split-default-look
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/stained-glass
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/thermal
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/trace-motion-default-look
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/vhs-tracking
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/vignette-bloom
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/wave-lines
 1 files, 0.0 MB.
 Was: no description; .txt
 answers-r1.txt

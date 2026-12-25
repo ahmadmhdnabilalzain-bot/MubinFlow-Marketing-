@@ -1,9 +1,10 @@
 // Which written paths name a file, and how what is left is reported.
+import { edgesOf } from './lib/file-map/edges.mjs';
+import { repoOf } from './lib/file-map/repo.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { deletionList } from './lib/file-map/stays.mjs';
 import { doubtPage } from './lib/file-map/report.mjs';
-import { repoOf } from './lib/file-map/repo.mjs';
 import { mapOf } from './lib/file-map/walk.mjs';
 
 const run = (files, roots = ['src/main.ts']) => mapOf(
@@ -83,4 +84,12 @@ test('a page opened through a local server is named by its path', () => {
     'go(`http://127.0.0.1:${port}/src/view/page.html?x=1`);',
   'src/view/page.html': '' });
   assert.equal(tier(m, 'src/view/page.html'), 'direct');
+});
+
+test('an address that is only holes and a query names no file', () => {
+  const files = { 'src/main.ts':
+    'open(`${app.url}${url}?lang=ar`); id(`${a}-${b}`);',
+    'src/a-b.ts': '' };
+  assert.deepEqual(edgesOf(repoOf(Object.keys(files), (p) => files[p]),
+    'src/main.ts').out, []);
 });

@@ -1,10 +1,5 @@
 # Unused: lab (10)
 
-## lab/w-adjust-guide/runs/guide-dynadot
-3 files, 0.0 MB.
-Was: no description; .html .json
-guide-en.html, summary.json, task.json
-
 ## lab/w-app-visual-2/art
 4 files, 0.3 MB.
 Was: no description; .jpg
@@ -73,11 +68,10 @@ Was: no description; .json
 record.json
 
 ## lab/w-arabic/vet
-11 files, 0.1 MB.
-Was: Vetting the Arabic checkers (LEDGER 4me)
-RESULTS.md, out-set-heldout.txt, out-set.txt, report.mjs, run.mjs,
-scores-heldout.json, scores-set-heldout.json, scores-set.json,
-set-heldout.json, set.json, tables.md
+9 files, 0.1 MB.
+Was: node lab/w-arabic/vet/report.mjs > lab/w-arabic/vet/tables.md
+out-set-heldout.txt, out-set.txt, report.mjs, run.mjs, scores-heldout.json,
+scores-set-heldout.json, scores-set.json, set.json, tables.md
 
 ## lab/w-b3-run
 2 files, 0.0 MB.
@@ -275,3 +269,13 @@ claude-sonnet-web.jsonl, claude-sonnet.jsonl
 4 files, 0.1 MB.
 Was: Our own site: the council's five (flow run, accepted)
 five.md, members.jsonl, order.json, run.json
+
+## lab/w-council/attempts/client-zero-11-g52-not-in-core/agent-events
+2 files, 0.3 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-11-g52-not-in-core
+3 files, 0.0 MB.
+Was: no description; .jsonl .json
+members.jsonl, order.json, run.json

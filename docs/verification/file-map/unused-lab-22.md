@@ -1,45 +1,5 @@
 # Unused: lab (22)
 
-## lab/w-gap-props/items/namaqualand-boulder-05
-1 files, 0.0 MB.
-Was: Namaqualand Boulder 05
-README.md
-
-## lab/w-gap-props/items/namaqualand-boulder-06
-1 files, 0.0 MB.
-Was: Namaqualand Boulder 06
-README.md
-
-## lab/w-gap-props/items/namaqualand-boulders-01
-1 files, 0.0 MB.
-Was: Namaqualand Boulders
-README.md
-
-## lab/w-gap-props/items/namaqualand-cliff-01
-1 files, 0.0 MB.
-Was: Namaqualand Cliff 01
-README.md
-
-## lab/w-gap-props/items/namaqualand-cliff-02
-1 files, 0.0 MB.
-Was: Namaqualand Cliff
-README.md
-
-## lab/w-gap-props/items/namaqualand-rocks-01
-1 files, 0.0 MB.
-Was: Namaqualand Rocks
-README.md
-
-## lab/w-gap-props/items/namaqualand-stones-01
-1 files, 0.0 MB.
-Was: Namaqualand Stones
-README.md
-
-## lab/w-gap-props/items/nettle-plant
-1 files, 0.0 MB.
-Was: Nettle Plant
-README.md
-
 ## lab/w-gap-props/items/oak-barrel
 1 files, 0.0 MB.
 Was: HX Oak Barrel: Props
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/plastic-crate-02
 1 files, 0.0 MB.
 Was: Plastic Crate
+README.md
+
+## lab/w-gap-props/items/plastic-crate-03
+1 files, 0.0 MB.
+Was: Plastic Crate 03
+README.md
+
+## lab/w-gap-props/items/plastic-jerrycan
+1 files, 0.0 MB.
+Was: Plastic Jerrycan
+README.md
+
+## lab/w-gap-props/items/plastic-monobloc-chair-01
+1 files, 0.0 MB.
+Was: Plastic Monobloc Chair
+README.md
+
+## lab/w-gap-props/items/plastic-thermos
+1 files, 0.0 MB.
+Was: Plastic Thermos
+README.md
+
+## lab/w-gap-props/items/pliers
+1 files, 0.0 MB.
+Was: Pliers
+README.md
+
+## lab/w-gap-props/items/plunger
+1 files, 0.0 MB.
+Was: Plunger
+README.md
+
+## lab/w-gap-props/items/pocket-watch
+1 files, 0.0 MB.
+Was: Pocket Watch
+README.md
+
+## lab/w-gap-props/items/portable-cassette-player
+1 files, 0.0 MB.
+Was: Portable Cassette Player
 README.md

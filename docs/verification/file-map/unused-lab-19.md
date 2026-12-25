@@ -1,35 +1,5 @@
 # Unused: lab (19)
 
-## lab/w-gap-logos/pairs/lilac-shutter--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/lime-brackets--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/lime-fold--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/lime-hub--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/lime-molecule--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/lime-notch--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
 ## lab/w-gap-logos/pairs/lime-starburst--r5
 2 files, 0.0 MB.
 Was: no description; .txt .png
@@ -261,3 +231,42 @@ sunset-skincare-brand-identity.json,
 talvo-urban-mobility-brand-identity.json,
 tervik-trail-running-brand-identity.json,
 vangarde-art-books-brand-identity.json
+
+## lab/w-gap-logos/verdicts
+75 files, 0.7 MB.
+Was: no description; .json
+amber-bird.json, aqua-infinity.json, aqua-ripple.json, blue-current.json,
+blue-loopcross.json, blue-orbit.json, blue-pinwheel.json, blue-slab.json,
+blue-spiral.json, blue-spire.json, blue-swirl-badge.json, blue-waves.json,
+copper-quarters.json, copper-script.json, ember-swoosh.json,
+folded-layers.json, gold-column.json, gold-quill.json, gold-sparkle.json,
+green-arrows.json, green-link.json, green-sapling.json, hex-cube.json,
+leaf-whirl.json, lilac-compass.json, lilac-shutter.json, lime-brackets.json,
+lime-fold.json, lime-hub.json, lime-molecule.json, lime-notch.json,
+lime-starburst.json, loop-seal.json, maroon-eight.json, mint-snowflake.json,
+node-chain.json, olive-diamonds.json, olive-flourish.json,
+olive-lattice.json, open-cube.json, orange-core.json, orange-loop.json,
+orange-splat.json, pale-drop.json, pink-burst.json, pixel-cross.json,
+red-blackletter.json, red-bloom.json, red-bow.json, red-chalice.json,
+red-chevrons.json, red-glitch.json, red-ribbon-tile.json, red-tile.json,
+ringed-planet.json, rust-fox.json, script-accent.json, spark-streak.json,
+split-ellipse.json, sprout-tile.json, stacked-planes.json,
+striped-globe.json, tan-crescent.json, tan-quad.json, teal-star.json,
+tilted-ring.json, twin-arches.json, violet-arrowhead.json,
+violet-dragon.json, violet-frame.json, violet-gem.json, violet-knot-x.json,
+violet-knots.json, violet-stride.json, wire-cube.json
+
+## lab/w-gap-mcp
+5 files, 0.0 MB.
+Was: no description; .txt .log .sh
+planted-faults.txt, round1.log, round1b.log, round2.log, run-pairs.sh
+
+## lab/w-gap-mcp/round1-verdicts
+22 files, 0.1 MB.
+Was: no description; .json
+api-catalog.json, copy-prompt.json, endpoint.json, hub.json,
+llms-catalog.json, llms-full.json, llms.json, manifest.json,
+open-source.json, registry.json, robots.json, setup-chatgpt.json,
+setup-claude-code.json, setup-claude.json, setup-codex.json,
+setup-cursor.json, setup-gemini-cli.json, setup-vs-code.json,
+setup-windsurf.json, signin.json, sitemap.json, tools.json

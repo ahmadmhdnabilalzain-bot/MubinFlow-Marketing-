@@ -152,6 +152,12 @@ function byPackage(paths) {
     .filter(([, c]) => c).map(([k, c]) => `${c} ${k}`).join(', ')}`);
 }
 
+/** Ruled to go, yet something still needs it: named with why. */
+const heldLines = (held = new Map()) => (held.size ? ['',
+  '## Ruled gone, but still needed', '',
+  ...[...held].sort().flatMap(([p, by]) => [`- ${p}`, `  by ${by}`])]
+  : []);
+
 /** Not decided: what stays, and what is asked, file by file. */
 export function doubtPage(map) {
   const open = [...map.undecided].sort();
@@ -167,7 +173,7 @@ export function doubtPage(map) {
       + 'looks at. No starting point runs them. Question for each: '
       + 'delete it, or name what runs it? Each stays until answered.'),
     '', ...asked.flatMap(([p, by]) => [`- ${p}`, `  named by ${by}`]),
-    ''].join('\n');
+    ...heldLines(map.held), ''].join('\n');
 }
 
 /** org/file-map-pending.json for the files named. */

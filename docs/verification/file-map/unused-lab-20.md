@@ -1,44 +1,5 @@
 # Unused: lab (20)
 
-## lab/w-gap-logos/verdicts
-75 files, 0.7 MB.
-Was: no description; .json
-amber-bird.json, aqua-infinity.json, aqua-ripple.json, blue-current.json,
-blue-loopcross.json, blue-orbit.json, blue-pinwheel.json, blue-slab.json,
-blue-spiral.json, blue-spire.json, blue-swirl-badge.json, blue-waves.json,
-copper-quarters.json, copper-script.json, ember-swoosh.json,
-folded-layers.json, gold-column.json, gold-quill.json, gold-sparkle.json,
-green-arrows.json, green-link.json, green-sapling.json, hex-cube.json,
-leaf-whirl.json, lilac-compass.json, lilac-shutter.json, lime-brackets.json,
-lime-fold.json, lime-hub.json, lime-molecule.json, lime-notch.json,
-lime-starburst.json, loop-seal.json, maroon-eight.json, mint-snowflake.json,
-node-chain.json, olive-diamonds.json, olive-flourish.json,
-olive-lattice.json, open-cube.json, orange-core.json, orange-loop.json,
-orange-splat.json, pale-drop.json, pink-burst.json, pixel-cross.json,
-red-blackletter.json, red-bloom.json, red-bow.json, red-chalice.json,
-red-chevrons.json, red-glitch.json, red-ribbon-tile.json, red-tile.json,
-ringed-planet.json, rust-fox.json, script-accent.json, spark-streak.json,
-split-ellipse.json, sprout-tile.json, stacked-planes.json,
-striped-globe.json, tan-crescent.json, tan-quad.json, teal-star.json,
-tilted-ring.json, twin-arches.json, violet-arrowhead.json,
-violet-dragon.json, violet-frame.json, violet-gem.json, violet-knot-x.json,
-violet-knots.json, violet-stride.json, wire-cube.json
-
-## lab/w-gap-mcp
-5 files, 0.0 MB.
-Was: no description; .txt .log .sh
-planted-faults.txt, round1.log, round1b.log, round2.log, run-pairs.sh
-
-## lab/w-gap-mcp/round1-verdicts
-22 files, 0.1 MB.
-Was: no description; .json
-api-catalog.json, copy-prompt.json, endpoint.json, hub.json,
-llms-catalog.json, llms-full.json, llms.json, manifest.json,
-open-source.json, registry.json, robots.json, setup-chatgpt.json,
-setup-claude-code.json, setup-claude.json, setup-codex.json,
-setup-cursor.json, setup-gemini-cli.json, setup-vs-code.json,
-setup-windsurf.json, signin.json, sitemap.json, tools.json
-
 ## lab/w-gap-mcp/verdicts
 23 files, 0.1 MB.
 Was: no description; .json
@@ -102,10 +63,9 @@ cap.json, coffee-pouch.json, credit-card.json, cube-box.json, hand.json,
 home-display.json, night-laptop.json, slate-tablet.json
 
 ## lab/w-gap-props
-6 files, 0.3 MB.
+5 files, 0.3 MB.
 Was: w-gap-props: our 3D prop library and scene library (LEDGER 4oa)
-.gitignore, README.md, catalogue.json, live-run.md, planted-faults.txt,
-sha256.json
+.gitignore, README.md, catalogue.json, live-run.md, sha256.json
 
 ## lab/w-gap-props/covers
 312 files, 0.7 MB.
@@ -274,4 +234,44 @@ README.md
 ## lab/w-gap-props/items/marble-bust-01
 1 files, 0.0 MB.
 Was: Marble Bust
+README.md
+
+## lab/w-gap-props/items/measuring-tape-01
+1 files, 0.0 MB.
+Was: Measuring Tape
+README.md
+
+## lab/w-gap-props/items/medical-box
+1 files, 0.0 MB.
+Was: Medical Box
+README.md
+
+## lab/w-gap-props/items/medical-tape
+1 files, 0.0 MB.
+Was: Medical Tape
+README.md
+
+## lab/w-gap-props/items/medieval-dagger
+1 files, 0.0 MB.
+Was: HX Medieval Dagger: Weapons
+README.md
+
+## lab/w-gap-props/items/megaphone-01
+1 files, 0.0 MB.
+Was: Megaphone
+README.md
+
+## lab/w-gap-props/items/metal-detector
+1 files, 0.0 MB.
+Was: Metal Detector
+README.md
+
+## lab/w-gap-props/items/metal-jerrycan-green
+1 files, 0.0 MB.
+Was: Metal Jerrycan Green
+README.md
+
+## lab/w-gap-props/items/metal-jerrycan
+1 files, 0.0 MB.
+Was: Metal Jerrycan
 README.md

@@ -5,16 +5,68 @@
   "keeps. A test goes only with the code it is about; a notice stays; a",
   "package's source goes only if proven names how nothing loads it."
  ],
- "goes": ["lab/", "docs/", "tools/", "jobs/mubinflow-social-1/",
-  "packages/"],
- "stays": ["packages/proof-", "packages/connect-shopify/",
-  "packages/client-sdk/", "jobs/mubinflow-app-look/",
-  "tools/app-look", "tools/lib/app-look/",
-  "tools/talk-probes/app-look"],
+ "goes": [
+  "lab/",
+  "docs/",
+  "tools/",
+  "jobs/mubinflow-social-1/",
+  "packages/"
+ ],
+ "stays": [
+  "packages/proof-",
+  "packages/connect-shopify/",
+  "packages/client-sdk/",
+  "jobs/mubinflow-app-look/",
+  "tools/app-look",
+  "tools/lib/app-look/",
+  "tools/talk-probes/app-look"
+ ],
  "proven": {
   "packages/arabic-gate/src/vet.ts":
    "only tests/vet-live imports it; not exported, scripted or globbed",
   "packages/vectorise/src/kit.ts":
    "only its test imports it; not exported, scripted or globbed"
- }
+ },
+ "keep": [
+  "library/shadcn/**",
+  "packages/proof-*/**",
+  "packages/connect-shopify/**",
+  "packages/client-sdk/**",
+  "packages/host-prod/deploy/**",
+  "packages/queue/data/model-prices.json",
+  "tools/lib/site-fonts/**",
+  "packages/domain-connect/guides/**",
+  "packages/domain-connect/screens/**",
+  "packages/edit/docs/**",
+  "packages/edit/engines/resolve/**",
+  "packages/audio-check/py/requirements.txt",
+  "packages/arabic-check/scripts/fetch-data.ts",
+  "packages/media-gen/scripts/fal-*",
+  "packages/media-gen/scripts/matte/*",
+  "packages/site-runtime/scripts/make-*.ts",
+  "packages/site-runtime/scripts/build-walk-in.ts",
+  "packages/ui-library/scripts/gen-docs.ts",
+  "packages/ui-library/scripts/build-gallery.ts",
+  "packages/ui-library/gallery/page.tsx",
+  "apps/web/scripts/make-icons.ts",
+  "apps/web/scripts/route-sweep.ts",
+  "apps/web/scripts/live-security.ts",
+  "packages/site-deploy/scripts/deploy-form.mjs",
+  "docs/briefs/site-v3-client/brand/**",
+  "docs/briefs/site-v3-client/projects-screens.json",
+  "docs/step-tools.md",
+  "docs/verification/file-map/**",
+  "tools/*.test.mjs",
+  "packages/*/README.md",
+  "packages/*/.gitignore",
+  "apps/arabic-attest.md"
+ ],
+ "gone": [
+  "apps/web/scripts/**",
+  "packages/*/live/**",
+  "packages/*/scripts/**",
+  "packages/*/proof/**",
+  "packages/site-runtime/demo/**",
+  "docs/briefs/site-v3-client/runs/**"
+ ]
 }

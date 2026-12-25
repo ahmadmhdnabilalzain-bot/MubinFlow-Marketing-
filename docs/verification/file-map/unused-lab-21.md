@@ -1,45 +1,5 @@
 # Unused: lab (21)
 
-## lab/w-gap-props/items/measuring-tape-01
-1 files, 0.0 MB.
-Was: Measuring Tape
-README.md
-
-## lab/w-gap-props/items/medical-box
-1 files, 0.0 MB.
-Was: Medical Box
-README.md
-
-## lab/w-gap-props/items/medical-tape
-1 files, 0.0 MB.
-Was: Medical Tape
-README.md
-
-## lab/w-gap-props/items/medieval-dagger
-1 files, 0.0 MB.
-Was: HX Medieval Dagger: Weapons
-README.md
-
-## lab/w-gap-props/items/megaphone-01
-1 files, 0.0 MB.
-Was: Megaphone
-README.md
-
-## lab/w-gap-props/items/metal-detector
-1 files, 0.0 MB.
-Was: Metal Detector
-README.md
-
-## lab/w-gap-props/items/metal-jerrycan-green
-1 files, 0.0 MB.
-Was: Metal Jerrycan Green
-README.md
-
-## lab/w-gap-props/items/metal-jerrycan
-1 files, 0.0 MB.
-Was: Metal Jerrycan
-README.md
-
 ## lab/w-gap-props/items/metal-jug
 1 files, 0.0 MB.
 Was: Metal Jug
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/namaqualand-boulder-04
 1 files, 0.0 MB.
 Was: Namaqualand Boulder 04
+README.md
+
+## lab/w-gap-props/items/namaqualand-boulder-05
+1 files, 0.0 MB.
+Was: Namaqualand Boulder 05
+README.md
+
+## lab/w-gap-props/items/namaqualand-boulder-06
+1 files, 0.0 MB.
+Was: Namaqualand Boulder 06
+README.md
+
+## lab/w-gap-props/items/namaqualand-boulders-01
+1 files, 0.0 MB.
+Was: Namaqualand Boulders
+README.md
+
+## lab/w-gap-props/items/namaqualand-cliff-01
+1 files, 0.0 MB.
+Was: Namaqualand Cliff 01
+README.md
+
+## lab/w-gap-props/items/namaqualand-cliff-02
+1 files, 0.0 MB.
+Was: Namaqualand Cliff
+README.md
+
+## lab/w-gap-props/items/namaqualand-rocks-01
+1 files, 0.0 MB.
+Was: Namaqualand Rocks
+README.md
+
+## lab/w-gap-props/items/namaqualand-stones-01
+1 files, 0.0 MB.
+Was: Namaqualand Stones
+README.md
+
+## lab/w-gap-props/items/nettle-plant
+1 files, 0.0 MB.
+Was: Nettle Plant
 README.md

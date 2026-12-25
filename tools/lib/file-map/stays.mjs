@@ -1,18 +1,18 @@
 // The deletion list: the unused files the rulings let go. A package's
 // source goes only with a proof that nothing loads it (LEDGER 5dr).
+import path from 'node:path';
 import { isTest } from './edges.mjs';
+import { writes } from './ruled.mjs';
 
 const NOTICE = /(^|\/)[^/]*(LICEN[CS]E|NOTICE|VENDOR|COPYING|THIRD.?PARTY)/i;
 const CODE = /\.(ts|tsx|mts|mjs|cjs|jsx?)$/;
 const PACKAGE = /^packages\/[^/]+\//;
 const CHECK = /(^|\/)(fixtures?|testkit|test-kit)[./-]/;
 
-const goes = (p, rules) => !NOTICE.test(p)
-  && !rules.stays.some((d) => p.startsWith(d))
-  && rules.goes.some((d) => p.startsWith(d))
-  && (!PACKAGE.test(p) || isTest(p) || p in rules.proven);
-
-/** A test or fixture goes only with the code it is about. */
+const goes = (p, rules) => !rules.stays.some((d) => p.startsWith(d))
+  && (rules.gone?.has(p) || (!NOTICE.test(p)
+    && rules.goes.some((d) => p.startsWith(d))
+    && (!PACKAGE.test(p) || isTest(p) || p in rules.proven)));
 const about = (repo, edges, list, p) => {
   const own = p.replace(/\.(test|spec)(?=\.\w+$)/, '');
   if (own !== p && list.has(own)) return true;
@@ -26,6 +26,36 @@ function vaguely(repo, edges, list) {
   }
 }
 
+/** A script naming a file beside it, to run or bundle it. */
+const beside = (repo, rules, from, list) => {
+  const dir = path.posix.dirname(from);
+  for (const p of rules.gone ?? []) {
+    if (list.has(p) && path.posix.dirname(p) === dir
+      && writes(repo.read(from), path.posix.basename(p))) list.delete(p);
+  }
+};
+
+const WRITERS = /\.(ts|tsx|mts|mjs|cjs|jsx?|html|py|sh)$/;
+const SEG = '[\\w@.\\-\\[\\]()]+';
+const PATHS = new RegExp(`${SEG}(?:/${SEG})+`, 'g');
+
+/** Every path with a folder that a file's text writes in full. */
+const written = (text) => text.match(PATHS)?.map((m) =>
+  m.replace(/^[./()]+|[./()]+$/g, '')) ?? [];
+
+/** What any staying file imports, or names in full, stays. */
+function protect(repo, edges, list, rules) {
+  for (const p of repo.paths.filter((x) => !list.has(x))) {
+    const found = edges(p);
+    for (const e of found.out) if (e.code) list.delete(e.to);
+    for (const e of found.passes ?? []) list.delete(e.to);
+    if (CODE.test(p)) beside(repo, rules, p, list);
+    if (WRITERS.test(p)) {
+      for (const name of written(repo.read(p))) list.delete(name);
+    }
+  }
+}
+
 export function deletionList(repo, edges, unused, rules) {
   const list = new Set(unused.filter((p) => goes(p, rules)));
   vaguely(repo, edges, list);
@@ -36,11 +66,7 @@ export function deletionList(repo, edges, unused, rules) {
         list.delete(p);
       }
     }
-    for (const p of unused.filter((x) => !list.has(x))) {
-      const found = edges(p);
-      for (const e of found.out) if (e.code) list.delete(e.to);
-      for (const e of found.passes ?? []) list.delete(e.to);
-    }
+    protect(repo, edges, list, rules);
   }
   return list;
 }

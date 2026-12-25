@@ -190,9 +190,9 @@ Was: Shots and checks. Usage: node tools/shoot.mjs [base-url]
 shoot.mjs
 
 ## lab/cap-gpgpu
-7 files, 0.0 MB.
+6 files, 0.0 MB.
 Was: cap-gpgpu lab
-.gitignore, 01-particles.html, 02-field.html, 03-assemble.html, README.md,
+.gitignore, 01-particles.html, 02-field.html, 03-assemble.html,
 package-lock.json, vite.config.js
 
 ## lab/cap-gpgpu/public/models

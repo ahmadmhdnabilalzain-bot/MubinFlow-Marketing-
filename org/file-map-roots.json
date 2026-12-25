@@ -53,6 +53,7 @@
   {"part": "repository", "files": [
    "package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml",
    "tsconfig.base.json", ".gitignore", ".gitattributes", "README.md",
-   "HANDOVER.md", "LEDGER.md"]}
+   "HANDOVER.md", "LEDGER.md",
+   "tools/file-map-deletion.mjs"]}
  ]
 }

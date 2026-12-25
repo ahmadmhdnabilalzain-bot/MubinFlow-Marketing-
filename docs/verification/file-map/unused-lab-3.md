@@ -213,9 +213,9 @@ Was: no description; .html .json .js
 index.html, numbers.json, paper-fx.js
 
 ## lab/cap-map/web-c/path-scrub
-4 files, 0.0 MB.
+3 files, 0.0 MB.
 Was: Live proof for capc-path-scrub: renders the timeline page in Chromium
-beam.js, index.html, numbers.json, proof.mjs
+beam.js, numbers.json, proof.mjs
 
 ## lab/cap-map/web-c/site-utils
 2 files, 0.0 MB.

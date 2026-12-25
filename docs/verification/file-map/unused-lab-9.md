@@ -1,10 +1,5 @@
 # Unused: lab (9)
 
-## lab/lead-floor-guide/jobs/internal/INT-floor-guide/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
 ## lab/lead-neon/jobs/internal/INT-lead-neon/order-file
 1 files, 0.0 MB.
 Was: no description; .json
@@ -226,9 +221,9 @@ Was: no description; .json .txt
 results.json, summary.txt
 
 ## lab/practical-tests
-3 files, 0.0 MB.
+2 files, 0.0 MB.
 Was: The six practical tests (LEDGER 4x)
-README.md, manifest.json, status.json
+README.md, manifest.json
 
 ## lab/premium-bar
 2 files, 0.0 MB.
@@ -279,3 +274,8 @@ faults.md, run-faults.mjs
 1 files, 0.0 MB.
 Was: no description; .txt
 chat-log.txt
+
+## lab/w-adjust-guide/runs/guide-dynadot
+3 files, 0.0 MB.
+Was: no description; .html .json
+guide-en.html, summary.json, task.json

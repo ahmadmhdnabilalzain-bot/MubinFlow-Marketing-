@@ -1,280 +1,281 @@
 # Unused: lab (31)
 
-## lab/w-hx-d
-11 files, 0.2 MB.
-Was: w-hx-d: HorizonX editors and tools (part d)
-README.md, build-catalogue.mjs, copy-pass.mjs, extract.mjs, harvest-key.mjs,
-harvest.mjs, ours-map.mjs, probe.mjs, readme.mjs, run-log.txt, urls.txt
+## lab/w-no-refunds
+4 files, 0.0 MB.
+Was: w-no-refunds (LEDGER 4no, 4ea), run on 2026-12-17
+README.md, live-run.txt, live.ts, planted-faults.txt
 
-## lab/w-hx-d2
-9 files, 0.0 MB.
-Was: w-hx-d2: HorizonX editors and tools, share i % 3 == 2
-README.md, build-catalogue.mjs, copy-pass.mjs, extract.mjs, harvest-key.mjs,
-harvest.log, harvest.mjs, ours-map.mjs, probe.mjs
-
-## lab/w-hx-d3
-9 files, 0.0 MB.
-Was: w-hx-d3: HorizonX part d, share i % 3 == 1
-README.md, build-catalogue.mjs, copy-pass.mjs, extract.mjs, harvest-key.mjs,
-harvest.log, harvest.mjs, ours-map.mjs, probe.mjs
-
-## lab/w-hx-d3/raw
-284 files, 1.4 MB.
-Was: no description; .json
-cursors__aero-arrow.json, cursors__bit-heart.json,
-cursors__click-burst.json, cursors__custom-pointer.json,
-cursors__dot-trail.json, cursors__flashlight.json, cursors__ink-fluid.json,
-cursors__liquid-glass-trail.json, cursors__particle-web.json,
-cursors__rope.json, cursors__spring-chain.json, cursors__swirl.json,
-cursors__y2k-arrow.json, cursors__y2k-heart-arrow.json,
-logos__aqua-infinity.json, logos__blue-loopcross.json,
-logos__blue-slab.json, logos__blue-swirl-badge.json,
-logos__copper-script.json, logos__gold-column.json,
-logos__green-arrows.json, logos__hex-cube.json, logos__lilac-shutter.json,
-logos__lime-hub.json, logos__lime-starburst.json,
-logos__mint-snowflake.json, logos__olive-flourish.json,
-logos__orange-core.json, logos__pale-drop.json, logos__red-blackletter.json,
-logos__red-chalice.json, logos__red-ribbon-tile.json, logos__rust-fox.json,
-logos__split-ellipse.json, logos__striped-globe.json, logos__teal-star.json,
-logos__violet-arrowhead.json, logos__violet-gem.json,
-logos__violet-stride.json, mockups__banner-mockup.json,
-mockups__card-mockup.json, mockups__chopsticks-mockup.json,
-mockups__coffee-pouch-mockup.json, mockups__daylight-mockup.json,
-mockups__dune-card-mockup.json, mockups__glass-tile-mockup.json,
-mockups__id-badge-mockup.json, mockups__lighter-mockup.json,
-mockups__night-laptop-mockup.json, mockups__rock-laptop-mockup.json,
-mockups__shipping-box-mockup.json, mockups__slim-laptop-mockup.json,
-mockups__t-shirt-mockup.json, mockups__vial-mockup.json,
-shaders__a-shader.json, shaders__alabaster-cyan-lagoon.json,
-shaders__ambergris-sunset-dusk.json, shaders__anodized-gunmetal-fold.json,
-shaders__arctic-cerulean-aurora.json, shaders__astral-abyss.json,
-shaders__azure-peach-rise.json, shaders__boreal-cobalt-horizon.json,
-shaders__botanical-moss-folds.json, shaders__cassini-sky-aquamarine.json,
-shaders__cerulean-midnight-abyss.json,
-shaders__chladni-resonance-plate.json, shaders__citrine-gold-plume.json,
-shaders__cobalt-bowtie-wave.json, shaders__cobalt-magenta-prism.json,
-shaders__cobalt-solar-silk.json, shaders__concentric-fresnel-lens.json,
-shaders__coral-terracotta-ivory.json, shaders__crimson-laser-louvers.json,
-shaders__crimson-velvet-vortex.json, shaders__cryo-tunnel-wave.json,
-shaders__deep-cyan-lagoon.json, shaders__deep-trench-dawn.json,
-shaders__electric-cyan-aurora.json, shaders__electric-sapphire-wave.json,
-shaders__embossed-letterpress-card.json, shaders__floating-glass.json,
-shaders__frost-horizontal-glaze.json, shaders__glacial-mist-cascade.json,
-shaders__glacier-iris-cloud.json, shaders__halcyon-fjord-silk.json,
-shaders__helios-flare-marigold.json, shaders__horizon-sunset-arc.json,
-shaders__hyperion-scarlet-silk.json, shaders__indigo-floor-horizon.json,
-shaders__iridescent-flow.json, shaders__kelvin-helmholtz-fluid-shear.json,
-shaders__krypton-teal-silk.json, shaders__lensed-einstein-lens.json,
-shaders__liquid-meniscus-lens.json, shaders__luminous-azure-flare.json,
-shaders__magma-grid-river.json, shaders__magnetic-dipole-flux.json,
-shaders__mezzotint-copperplate-relief.json,
-shaders__mirror-platinum-torus.json, shaders__molten-bronze-swell.json,
-shaders__molten-rose-wave.json, shaders__neural-noise-cursor.json,
-shaders__nordic-slate-wave.json, shaders__opaline-violet-swell.json,
-shaders__orchid-cobalt-grid.json, shaders__orion-citrine-silk.json,
-shaders__particle-veil.json, shaders__peridot-lagoon-citrine.json,
-shaders__periwinkle-sapphire-mist.json,
-shaders__phosphor-cobalt-ribbon.json, shaders__pixel-beams.json,
-shaders__prism-cobalt-shafts.json, shaders__prism-pearl-canopy.json,
-shaders__prismatic-violet-silk.json, shaders__radial-spectrum.json,
-shaders__risograph-soy-overprint.json, shaders__saffron-mirage-nectar.json,
-shaders__scallop-cyan-veil.json, shaders__selene-cinnabar-silk.json,
-shaders__shader-r.json, shaders__silk-fold-velvet.json,
-shaders__silver-stream.json, shaders__solar-amber-beam.json,
-shaders__solar-honey-drift.json, shaders__solstice-cerulean-silk.json,
-shaders__spectral-caustic-weave.json, shaders__sunburst-apricot-wave.json,
-shaders__tangerine-cobalt-arch.json, shaders__terracotta-flame-silk.json,
-shaders__tourmaline-teal-aurora.json, shaders__twin-flame-orbs.json,
-shaders__velvet-billowing-plume.json, shaders__veridian-strait-opal.json,
-shaders__vermilion-periwinkle-blades.json,
-shaders__violet-rosewater-arch.json, shaders__vortex-chartreuse-mist.json,
-shaders__waves.json, shaders__zephyr-cyan-vortex.json,
-textures__amber-oil.json, textures__ascii-art-generator.json,
-textures__black-ice.json, textures__chroma-shift.json,
-textures__contour-map-default-look.json, textures__crt-filter.json,
-textures__echo-blur.json, textures__fading-blur.json,
-textures__fluted-dusk.json, textures__gilded-weave.json,
-textures__grain-gradient.json, textures__halftone-generator.json,
-textures__infrared.json, textures__jumbotron.json,
-textures__letterpress.json, textures__liquid-code.json,
-textures__marquee.json, textures__newsprint-type.json,
-textures__pixel-art-converter.json, textures__press-screen.json,
-textures__rain-reveal-default-look.json, textures__riso-offset.json,
-textures__silt-grain.json, textures__sky-lattice.json,
-textures__spectral-split-default-look.json, textures__thermal.json,
-textures__vhs-tracking.json, textures__winged-reverie.json,
-tools__3d-switch.json, tools__ai-prompt-composer.json,
-tools__assistant-pill.json, tools__binary-dna-gallery.json,
-tools__bounce-tooltip.json, tools__card-fan.json, tools__channel-zoom.json,
-tools__cinema-ticket.json, tools__cobalt-sphere.json,
-tools__cross-morph-checkbox.json, tools__crystal-orb.json,
-tools__curve-card-path.json, tools__depth-scan.json,
-tools__dissolve-orb.json, tools__edge-blur-cards.json,
-tools__effort-slider-overdrive.json, tools__effort-slider-sleek.json,
-tools__ember-sun.json, tools__entrance-orbit.json, tools__face-warp.json,
-tools__flip-gallery.json, tools__fluid-cursor.json,
-tools__gallery-depth.json, tools__gallery-rise.json,
-tools__gallery-sweep.json, tools__generate-button.json,
-tools__glass-ball.json, tools__glass-folder-cards.json,
-tools__glass-slab-crystal.json, tools__glow-grid.json,
-tools__glyph-trail.json, tools__grid-bloom.json, tools__grid-split.json,
-tools__halo-button.json, tools__halo-drift-button-follow.json,
-tools__halo-drift-button-shatter.json, tools__hands-of-light.json,
-tools__horizonx-glow.json, tools__hover-cascade.json,
-tools__hover-deal.json, tools__hover-fan.json, tools__hover-reel.json,
-tools__hover-shutter.json, tools__hover-sprawl.json,
-tools__hover-swarm.json, tools__image-dissolve.json,
-tools__inflatable-logo-default-look.json, tools__jelly-button.json,
-tools__lanyard-carousel.json, tools__light-rays-aurora.json,
-tools__light-rays-eclipse.json, tools__light-rays-golden-hour.json,
-tools__light-rays-moonlight.json, tools__light-rays-paper-light.json,
-tools__light-rays-single-beam.json, tools__light-rays-twin-spot.json,
-tools__liquid-glass-tooltip.json, tools__liquid-pagination.json,
-tools__loader-apple-pulse-dots.json, tools__loader-bounce-dots.json,
-tools__loader-classic-spinner.json, tools__loader-concentric-ring.json,
-tools__loader-drop-dot.json, tools__loader-face-id-scan.json,
-tools__loader-gears.json, tools__loader-intersecting-rings.json,
-tools__loader-magnetic-dots.json, tools__loader-orbiting-dot.json,
-tools__loader-pulsating-dots.json, tools__loader-radar-sweep.json,
-tools__loader-smooth-dot-shift.json, tools__loader-swapping-dots.json,
-tools__loader-trailing-dots.json, tools__loader-wave-dots.json,
-tools__luminous-card.json, tools__medusa-ascii-aura.json,
-tools__morph-dialog.json, tools__motion-column.json,
-tools__motion-fling.json, tools__motion-relay.json,
-tools__motion-tempo.json, tools__neon-edge-button.json,
-tools__noir-deck.json, tools__option-wheel.json, tools__orb-connecting.json,
-tools__orb-searching.json, tools__orb-weaving.json, tools__orbit-cards.json,
-tools__paper-carousel.json, tools__particle-galaxy.json,
-tools__particle-sphere.json, tools__payment-method-checkbox.json,
-tools__pixel-drift.json, tools__plasma-orb.json,
-tools__points-scatter-dof.json, tools__prism-extrude.json,
-tools__prism-wing-carousel.json, tools__radiant-gallery.json,
-tools__relief-button.json, tools__rising-frames.json,
-tools__save-slide-button.json, tools__scroll-dissolve-logo.json,
-tools__scroll-flare.json, tools__scroll-stack.json,
-tools__signal-buttons.json, tools__skewed-carousel.json,
-tools__spike-orb.json, tools__spring-tag-input.json, tools__stepper.json,
-tools__text-loop.json, tools__tide-orb.json, tools__trail-flow-follow.json,
-tools__trail-perspective.json, tools__trail-velocity.json,
-tools__twin-arc-gallery.json, tools__unlock-wave-card.json,
-tools__volume-tube.json, tools__wave-arcs.json
-
-## lab/w-hx-recapture
-11 files, 0.6 MB.
-Was: w-hx-recapture
-README.md, apply.mjs, blank-after.md, blank.md, changed.json, live-run.md,
-make-jobs.mjs, recapture.mjs, results.json, scan-after.json,
-scan-before.json
-
-## lab/w-intake-chat
-1 files, 0.0 MB.
-Was: A real viewer of public pages for the live run (read only, polite:
-live-site.mjs
-
-## lab/w-intake-stages
+## lab/w-order-pay
 5 files, 0.0 MB.
-Was: Staged intake questions: proofs and live runs (LEDGER 4pj, 4kg)
-README.md, faults.txt, live-run.ts, plant.py, profiles.ts
+Was: Live run: payment and margin by order (LEDGER 4lt, 4lo, 4la, 4kg)
+README.md, faults.mjs, faults.txt, output.txt, run.mjs
 
-## lab/w-intake-stages/assets
-1 files, 0.0 MB.
-Was: no description; .svg
-pearl-logo.svg
-
-## lab/w-intake-stages/live/a-dental-new-site
+## lab/w-pay-hold-monthly
 4 files, 0.0 MB.
-Was: Live run: a-dental-new-site (website)
-chat-state.json, score.json, signed-intake.json, transcript.md
+Was: w-pay-hold-monthly (LEDGER 4nq, 4nr), run on 2026-12-17
+README.md, live-run.txt, part2-run.txt, planted-faults.txt
 
-## lab/w-intake-stages/live/b-cleaning-nothing
-4 files, 0.0 MB.
-Was: Live run: b-cleaning-nothing (website)
-chat-state.json, score.json, signed-intake.json, transcript.md
-
-## lab/w-intake-stages/live/c-studio-social
-4 files, 0.0 MB.
-Was: Live run: c-studio-social (organic-social)
-chat-state.json, score.json, signed-intake.json, transcript.md
-
-## lab/w-intake-stages/live/earlier-pass/b-1
-4 files, 0.0 MB.
-Was: Live run: b-cleaning-nothing (website)
-chat-state.json, score.json, signed-intake.json, transcript.md
-
-## lab/w-intake-stages/live/earlier-pass/c-1
-4 files, 0.0 MB.
-Was: Live run: c-studio-social (organic-social)
-chat-state.json, score.json, signed-intake.json, transcript.md
-
-## lab/w-intake-stages/live/earlier-pass/c-2
-3 files, 0.0 MB.
-Was: Live run: c-studio-social (organic-social)
-chat-state.json, score.json, transcript.md
-
-## lab/w-intake-stages/live/failed-attempts/a-attempt-2
-3 files, 0.0 MB.
-Was: Live run: a-dental-new-site (website)
-chat-state.json, score.json, transcript.md
-
-## lab/w-intake-stages/live/failed-attempts/a-attempt-3
-3 files, 0.0 MB.
-Was: Live run: a-dental-new-site (website)
-chat-state.json, score.json, transcript.md
-
-## lab/w-j-campaigns
-9 files, 0.0 MB.
-Was: W-J2 social-campaigns: acceptance record (LEDGER 4st)
-acceptance.md, checks-r10.txt, checks.txt, host-run.txt, live-run-ports.ts,
-live-run-ports.txt, live-run.ts, live-run.txt, tools-suite.txt
-
-## lab/w-knowledge-access
-1 files, 0.0 MB.
-Was: no description; .md
-costs.md
-
-## lab/w-library-mcp
-1 files, 0.0 MB.
-Was: no description; .txt
-transcript-2026-12-17.txt
-
-## lab/w-motion-notes/jobs-sector/internal/INT-motion-notes/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-motion-notes/jobs/internal/INT-motion-notes/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-motion-notes/run2
-1 files, 0.0 MB.
-Was: no description; .txt
-owner-tests.txt
-
-## lab/w-motion-phone-judge/jobs/internal/INT-motion-phone-judge/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-no-gemini-arabic
-1 files, 0.0 MB.
-Was: Plants one fault at a time, records the failing test, restores the
-plant.py
-
-## lab/w-no-gemini-arabic/proofs
-14 files, 0.0 MB.
-Was: no description; .txt
-1-gemini-arabic-seat.txt, 10-gateway-role-check-removed.txt,
-11-new-gemini-call-site.txt, 12-pack-tells-role-to-call-gemini.txt,
-13-seo-on-gemini-without-verdict.txt, 14-copywriter-on-gemini.txt,
-2-second-seat-not-opus.txt, 3-arabic-prompt-to-gemini.txt,
-4-pack-line-gemini-reads-arabic.txt, 5-review-lets-arabic-through.txt,
-6-image-lets-arabic-through.txt, 7-film-lets-arabic-through.txt,
-8-transcript-lets-arabic-through.txt, 9-cross-check-sends-arabic.txt
-
-## lab/w-no-operator
+## lab/w-plan-gap
 5 files, 0.0 MB.
-Was: Live case (LEDGER 4er): a complaint from the help widget. The ticket
-complaint-live.mjs, live.mjs, live.txt, second-read-live.mjs,
-team-decide-live.ts
+Was: Live run for the plan gap map (LEDGER 4kg), 2026-12-17
+README.md, coverage.md, e2e-agency-run.txt, planted-faults.txt,
+run-evidence.json
+
+## lab/w-positioning/live/insurance-brokers
+1 files, 0.0 MB.
+Was: no description; .json
+cost.json
+
+## lab/w-positioning/live/invented-workshop
+1 files, 0.0 MB.
+Was: no description; .json
+cost.json
+
+## lab/w-price-truth
+3 files, 0.0 MB.
+Was: Live run: no price is cost times a number (LEDGER 4ml)
+live-run.md, live-run.ts, plant.py
+
+## lab/w-price-truth/live
+8 files, 0.2 MB.
+Was: no description; .json .log
+1-project-manager-first-run-events.json, 2-unpriced-probe-events.json,
+3-account-manager-events.json, cost-model-from-the-real-agent.json,
+run-1-costing.log, run-1-project-manager.log,
+run-2-account-manager-and-coded-flow.log, run-3-unpriced-probe.log
+
+## lab/w-price-truth/proofs
+12 files, 0.0 MB.
+Was: no description; .txt
+01-proposal-price-from-cost.txt, 02-change-order-price-from-cost.txt,
+03-service-price-from-cost.txt, 04-expectation-guesses-a-price.txt,
+05-cost-model-check-removed.txt, 06-top-up-guesses-a-price.txt,
+07-client-owner-may-set-a-change-price.txt,
+08-guard-exported-multiplier.txt, 09-guard-cost-times-constant.txt,
+10-guard-pack-says-cost-times-five.txt, 11-guard-settings-multiplier.txt,
+summary.txt
+
+## lab/w-q-pay-first
+3 files, 0.0 MB.
+Was: Pay first (LEDGER 4re, 4qs, 4qx, 4rj)
+README.md, dry-run.ts, planted-faults.txt
+
+## lab/w-real-people
+3 files, 1.9 MB.
+Was: no description; .jpg
+scene1-sheet.jpg, scenes-ab.jpg, scenes-cde.jpg
+
+## lab/w-references-wired/jobs/internal/INT-references-wired/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/w-references-wired
+2 files, 0.0 MB.
+Was: w-references-wired live run, 2026-12-17 (LEDGER 4ny, 4nx)
+run.md, verdict.json.answers.txt
+
+## lab/w-rules-u06
+2 files, 0.0 MB.
+Was: Live run: ledger build-out unit U06 (LEDGER 4mx, 4kg)
+README.md, output.txt
+
+## lab/w-rules-u10
+3 files, 0.0 MB.
+Was: U10 live run (LEDGER 4kg), 17 Dec 2026
+live-run.mjs, live-run.txt, planted-faults.txt
+
+## lab/w-rules-u11
+5 files, 0.0 MB.
+Was: LEDGER 4ln live run: each agent on the chart path searches its own
+live-run.sh, live-run.txt, pack-reach.mjs, plant-faults.py, plant-faults.txt
+
+## lab/w-s-support/judge
+6 files, 0.4 MB.
+Was: App judge
+report.json, report.md, support-desktop-ar.png, support-desktop-en.png,
+support-phone-ar.png, support-phone-en.png
+
+## lab/w-s-support
+8 files, 1.2 MB.
+Was: App judge
+signed-in-ar-desktop.png, signed-in-ar-phone.png, signed-in-en-desktop.png,
+signed-in-en-phone.png, signed-out-ar-desktop.png, signed-out-ar-phone.png,
+signed-out-en-desktop.png, signed-out-en-phone.png
+
+## lab/w-s11-decide
+8 files, 1.7 MB.
+Was: no description; .png
+all-answered-desktop.png, approved-desktop.png, desk-desktop-ar.png,
+desk-desktop-en.png, desk-open-desktop.png, desk-phone-ar.png,
+desk-phone-en.png, wrong-word-desktop.png
+
+## lab/w-seo-beat
+13 files, 0.6 MB.
+Was: w-seo-beat live run (LEDGER 4kg, 4nj), 2026-12-17
+README.md, ai-answers-contaminated-run1.json, ai-answers.json, ai-run.log,
+ai-run.mts, measure-run.mts, measure-speed.mts, measure-static.mts,
+measured.md, planted-faults.md, scorecard.md, table.mjs, tools-tests.log
+
+## lab/w-seo-beat/rivals
+17 files, 0.1 MB.
+Was: GEO Agency | Rank in ChatGPT & AI Search | AY Rank
+ayrank-pricing.md, ayrank.com-home.md, digitalgravity-seo.md,
+digitalgravity-services.md, digitalgravity.ae-home.md, mutant-geo.md,
+mutant-rank-chatgpt.md, mutant-seo.md, mutant.ae-home.md,
+seosherpa-services.md, seosherpa.com-home.md, seotechexperts-arabic.md,
+seotechexperts-audit.md, seotechexperts-geo.md, seotechexperts-local.md,
+seotechexperts-technical.md, seotechexperts.ae-home.md
+
+## lab/w-shader-library
+3 files, 0.0 MB.
+Was: no description; no type .json .txt
+.gitignore, check.json, planted-faults.txt
+
+## lab/w-site-blocks/ar
+2 files, 0.2 MB.
+Was: no description; .html
+built.html, plain.html
+
+## lab/w-site-blocks/en
+2 files, 0.2 MB.
+Was: no description; .html
+built.html, plain.html
+
+## lab/w-site-docs
+11 files, 0.0 MB.
+Was: The documents a website build needs (W-SITE-DOCS)
+README.md, proof-host-output.txt, proof-host.mjs, proof-output.txt,
+proof-remake-output.txt, proof-remake.mjs, proof-return-output.txt,
+proof-return.mjs, proof.mjs, return-points.md, search-lines-for-gate.json
+
+## lab/w-site-docs/samples
+1 files, 0.0 MB.
+Was: no description; .json
+arabic-brand-sheet.json
+
+## lab/w-social-beat
+1 files, 0.0 MB.
+Was: w-social-beat: live run and scorecard (2026-12-17)
+README.md
+
+## lab/w-social-beat/measure
+2 files, 0.0 MB.
+Was: no description; .json
+run-2026-12-17.json, run-stories-2026-12-17.json
+
+## lab/w-social-beat/rivals
+38 files, 0.3 MB.
+Was: no description; .txt
+99d-home.txt, 99d-pricing.txt, edelman-home.txt, edelman-services.txt,
+feedbird-home.txt, feedbird-pricing.txt, feedbird-services.txt,
+ignite-home.txt, ignite-services.txt, jelly-home.txt, jelly-social.txt,
+lyfe-home.txt, lyfe-pricing.txt, lyfe-social.txt,
+map-99dollarsocial.com.txt, map-feedbird.com.txt, map-lyfemarketing.com.txt,
+map-mixbloom.com.txt, map-superside.com.txt, mixbloom-home.txt,
+mixbloom-pricing.txt, monks-home.txt, monks-social.txt, ogilvy-home.txt,
+ogilvy-social.txt, superside-home.txt, superside-pricing.txt,
+superside-services.txt, superside-svc.txt, vayner-home.txt,
+vayner-services.txt, viral-home.txt, viral-services.txt,
+wearesocial-home.txt, wearesocial-services.txt, wearesocial-what.txt,
+whalar-about.txt, whalar-home.txt
+
+## lab/w-social-film
+1 files, 1.7 MB.
+Was: no description; .png
+p3-script.png
+
+## lab/w-sound-library
+3 files, 0.0 MB.
+Was: w-sound-library: our own sound library, made in code
+.gitignore, README.md, run.txt
+
+## lab/w-sound-library/covers
+154 files, 0.2 MB.
+Was: no description; .png
+ambience-desert-wind.png, ambience-hvac-hum.png, ambience-lounge-bed.png,
+ambience-night-hush.png, ambience-room-tone-air.png, ambience-sea-swell.png,
+ambience-shimmer-air.png, ambience-soft-pad-bright.png,
+ambience-soft-pad-warm.png, ambience-studio-hiss-low.png,
+impact-boom-01.png, impact-boom-05.png, impact-boom-09.png,
+impact-drop-04.png, impact-drop-08.png, impact-drop-12.png,
+impact-hit-03.png, impact-hit-07.png, impact-hit-11.png, impact-thud-02.png,
+impact-thud-06.png, impact-thud-10.png, notification-chime-01.png,
+notification-chime-02.png, notification-chime-03.png,
+notification-chime-04.png, notification-chime-05.png,
+notification-chime-06.png, notification-chime-07.png,
+notification-chime-08.png, notification-chime-09.png,
+notification-chime-10.png, notification-chime-11.png,
+notification-chime-12.png, notification-chime-13.png,
+notification-chime-14.png, riser-noise-01.png, riser-noise-02.png,
+riser-noise-03.png, riser-noise-04.png, riser-noise-05.png,
+riser-noise-06.png, riser-tone-01.png, riser-tone-02.png, riser-tone-03.png,
+riser-tone-04.png, status-error-01.png, status-error-02.png,
+status-error-03.png, status-error-04.png, status-error-05.png,
+status-error-06.png, status-error-07.png, status-error-08.png,
+status-success-01.png, status-success-02.png, status-success-03.png,
+status-success-04.png, status-success-05.png, status-success-06.png,
+status-success-07.png, status-success-08.png, status-warning-01.png,
+status-warning-02.png, status-warning-03.png, status-warning-04.png,
+sting-01.png, sting-02.png, sting-03.png, sting-04.png, sting-05.png,
+sting-06.png, sting-07.png, sting-08.png, sting-09.png, sting-10.png,
+sting-11.png, sting-12.png, ui-click-01.png, ui-click-02.png,
+ui-click-03.png, ui-click-04.png, ui-click-05.png, ui-click-06.png,
+ui-click-07.png, ui-click-08.png, ui-click-09.png, ui-click-10.png,
+ui-click-11.png, ui-click-12.png, ui-drag-drop-1.png, ui-drag-drop-2.png,
+ui-drag-drop-3.png, ui-drag-drop-4.png, ui-hover-01.png, ui-hover-02.png,
+ui-hover-03.png, ui-hover-04.png, ui-hover-05.png, ui-hover-06.png,
+ui-hover-07.png, ui-hover-08.png, ui-key-1.png, ui-key-2.png, ui-key-3.png,
+ui-key-4.png, ui-key-5.png, ui-key-6.png, ui-select-1.png, ui-select-2.png,
+ui-select-3.png, ui-select-4.png, ui-select-5.png, ui-select-6.png,
+ui-slider-step-1.png, ui-slider-step-2.png, ui-slider-step-3.png,
+ui-slider-step-4.png, ui-tap-1.png, ui-tap-2.png, ui-tap-3.png,
+ui-tap-4.png, ui-tap-5.png, ui-tap-6.png, ui-toggle-off-1.png,
+ui-toggle-off-2.png, ui-toggle-off-3.png, ui-toggle-off-4.png,
+ui-toggle-on-1.png, ui-toggle-on-2.png, ui-toggle-on-3.png,
+ui-toggle-on-4.png, whoosh-down-02.png, whoosh-down-06.png,
+whoosh-down-10.png, whoosh-down-14.png, whoosh-pass-03.png,
+whoosh-pass-07.png, whoosh-pass-11.png, whoosh-pass-15.png,
+whoosh-swipe-01.png, whoosh-swipe-02.png, whoosh-swipe-03.png,
+whoosh-swipe-04.png, whoosh-swipe-05.png, whoosh-swipe-06.png,
+whoosh-up-01.png, whoosh-up-05.png, whoosh-up-09.png, whoosh-up-13.png,
+whoosh-wide-04.png, whoosh-wide-08.png, whoosh-wide-12.png,
+whoosh-wide-16.png
+
+## lab/w-t2-door
+2 files, 0.0 MB.
+Was: Real maker calls through the door (LEDGER 4sk, 4sm): a website first
+live.mjs, run.md
+
+## lab/w-texture-pack
+5 files, 0.3 MB.
+Was: w-texture-pack: procedural PBR materials (LEDGER 4oa)
+README.md, contact-sheet.webp, manifest.json, maps-sha256.txt, run-log.txt
+
+## lab/w-texture-pack/covers
+38 files, 2.7 MB.
+Was: no description; .webp
+aluminium-anodised-ink.webp, brass-brushed.webp, carbon-fibre-twill.webp,
+concrete-formwork.webp, copper-hammered.webp, cork-granulated.webp,
+desert-sand-ripples.webp, dune-crest-wind.webp, fabric-canvas-ecru.webp,
+fabric-linen-oat.webp, fabric-twill-ink.webp, fabric-velvet-ink.webp,
+glass-fluted.webp, glass-frosted.webp, granite-grey.webp,
+jebel-rock-face.webp, leather-ink-grain.webp, leather-tan-grain.webp,
+limestone-honed.webp, marble-nero-gold.webp, marble-white-veined.webp,
+mashrabiya-brass-screen.webp, microcement-trowel.webp,
+plaster-lime-rough.webp, plaster-tadelakt.webp, sandstone-strata.webp,
+steel-brushed.webp, steel-tread-plate.webp, terrazzo-ink.webp,
+terrazzo-paper.webp, tile-ceramic-paper.webp, tile-hexagon-ink.webp,
+tile-mosaic-gold-ink.webp, tile-zellige-blue.webp, travertine-banded.webp,
+wood-date-palm-trunk.webp, wood-oak-planks.webp, wood-walnut-planks.webp
+
+## lab/w-ui-floor
+9 files, 0.0 MB.
+Was: Captures the public showcase pages in pages.json with the real
+capture-refs.mjs, final-scores-r7.md, final-table.mjs, judge-round.mjs,
+live-run.md, pages.json, plan.md, planted-faults.md, register-evidence.mjs
+
+## lab/w-ui-floor/jobs/internal/INT-w-ui-floor/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json

@@ -1,15 +1,5 @@
 # Unused: lab (15)
 
-## lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r8
-4 files, 0.9 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r9
-4 files, 0.9 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
 ## lab/w-effects-beat/pairs/wobble--aceternity--wobble--r4
 1 files, 0.0 MB.
 Was: no description; .txt
@@ -21,10 +11,10 @@ Was: no description; .txt .png
 answers.txt, ours-2.png
 
 ## lab/w-effects-imagery
-6 files, 0.2 MB.
+5 files, 0.2 MB.
 Was: w-effects-imagery: the ten effects pairs we lost (2026-12-17)
-README.md, final-run.log, lost-pairs.json, verdicts-final-a.json,
-verdicts-iter1.json, verdicts.json
+README.md, final-run.log, verdicts-final-a.json, verdicts-iter1.json,
+verdicts.json
 
 ## lab/w-effects-imagery/jobs/internal/INT-effects-imagery-judge/order-file
 1 files, 0.0 MB.
@@ -149,10 +139,9 @@ RUN.md, evidence-used.json, owner-show-refusal.txt, planted-faults.txt,
 verdict-card-en-390.json.answers.txt
 
 ## lab/w-floor-c
-6 files, 0.1 MB.
+4 files, 0.1 MB.
 Was: w-floor-c: live run record (2026-12-17)
-candidates.json, captures.txt, measurements.json, plant-faults.sh,
-planted-faults.txt, run.md
+captures.txt, plant-faults.sh, planted-faults.txt, run.md
 
 ## lab/w-floor-converge/jobs/internal/INT-floor-guide/order-file
 1 files, 0.0 MB.
@@ -274,5 +263,15 @@ answers.txt, ours-1.png, ours-2.png, ours-3.png
 
 ## lab/w-gap-cursors/pairs/butterfly--r3
 4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/click-burst--r3
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/cloth--r1
+4 files, 0.6 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png

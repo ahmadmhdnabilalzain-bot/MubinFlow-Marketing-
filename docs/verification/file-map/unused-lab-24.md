@@ -1,45 +1,5 @@
 # Unused: lab (24)
 
-## lab/w-gap-props/items/schooldesk-01
-1 files, 0.0 MB.
-Was: School Desk
-README.md
-
-## lab/w-gap-props/items/scifi-cargo-container
-1 files, 0.0 MB.
-Was: HX Sci-Fi Cargo Container: Props
-README.md
-
-## lab/w-gap-props/items/scifi-hatch
-1 files, 0.0 MB.
-Was: HX Sci-Fi Hatch: Props
-README.md
-
-## lab/w-gap-props/items/scifi-wall-panel
-1 files, 0.0 MB.
-Was: HX Sci-Fi Wall Panel: Props
-README.md
-
-## lab/w-gap-props/items/screwdriver
-1 files, 0.0 MB.
-Was: Screwdriver
-README.md
-
-## lab/w-gap-props/items/screwdrivers-02
-1 files, 0.0 MB.
-Was: Screwdrivers
-README.md
-
-## lab/w-gap-props/items/seadogs-compass
-1 files, 0.0 MB.
-Was: Seadogs Compass
-README.md
-
-## lab/w-gap-props/items/searsia-burchellii
-1 files, 0.0 MB.
-Was: Searsia Burchellii
-README.md
-
 ## lab/w-gap-props/items/searsia-lucida
 1 files, 0.0 MB.
 Was: Searsia Lucida
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/television-01
 1 files, 0.0 MB.
 Was: Television
+README.md
+
+## lab/w-gap-props/items/television-02
+1 files, 0.0 MB.
+Was: Television 02
+README.md
+
+## lab/w-gap-props/items/throw-pillows-01
+1 files, 0.0 MB.
+Was: Throw Pillows
+README.md
+
+## lab/w-gap-props/items/tire-pump
+1 files, 0.0 MB.
+Was: Tire Pump
+README.md
+
+## lab/w-gap-props/items/tongue-groove-pliers
+1 files, 0.0 MB.
+Was: Tongue & Groove Pliers
+README.md
+
+## lab/w-gap-props/items/tool-cart
+1 files, 0.0 MB.
+Was: Tool Cart
+README.md
+
+## lab/w-gap-props/items/trashbag
+1 files, 0.0 MB.
+Was: Trashbag
+README.md
+
+## lab/w-gap-props/items/treasure-chest
+1 files, 0.0 MB.
+Was: Treasure Chest
+README.md
+
+## lab/w-gap-props/items/tree-small-02
+1 files, 0.0 MB.
+Was: Tree Small
 README.md
