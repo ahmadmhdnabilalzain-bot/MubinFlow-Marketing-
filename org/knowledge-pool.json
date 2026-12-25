@@ -670,19 +670,19 @@
  "segments": {
   "website/studies": {
    "files": 2743,
-   "bytes": 15268121
+   "bytes": 15268132
   },
   "logo-and-identity/studies": {
    "files": 2225,
-   "bytes": 11107044
+   "bytes": 11107055
   },
   "social-content/studies": {
    "files": 2491,
-   "bytes": 12764802
+   "bytes": 12764573
   },
   "social-campaigns/studies": {
    "files": 2611,
-   "bytes": 13425370
+   "bytes": 13425141
   },
   "website/craft": {
    "files": 1670,
@@ -694,7 +694,7 @@
   },
   "social-content/craft": {
    "files": 1573,
-   "bytes": 10371048
+   "bytes": 10371042
   },
   "seo-geo/craft": {
    "files": 924,
@@ -702,11 +702,11 @@
   },
   "social-campaigns/craft": {
    "files": 1594,
-   "bytes": 10567518
+   "bytes": 10567512
   },
   "ugc-photo-video/craft": {
    "files": 1481,
-   "bytes": 10078455
+   "bytes": 10078449
   },
   "website/order-steps": {
    "files": 58,
@@ -738,11 +738,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 944,
-   "bytes": 5345193
+   "bytes": 5344964
   },
   "seo-geo/studies": {
    "files": 798,
-   "bytes": 4422799
+   "bytes": 4422810
   },
   "social-content/rules": {
    "files": 33,
@@ -30636,9 +30636,9 @@
     "sources.md": [
      "sources.md",
      "recommended event names (read again 2026-12-13)",
-     "ce1897088d592fbd",
+     "7736318f6c8db230",
      "studies",
-     126397
+     126408
     ],
     "spend-for-target.md": [
      "From a target to the spend it needs",
@@ -33228,9 +33228,9 @@
     "quick-reference.md": [
      "Quick reference: the sizes that cover most work",
      "Verified: 2026-12-14",
-     "6175a47e11917de1",
+     "54de2d47cce1bfc0",
      "craft",
-     4003
+     3997
     ],
     "refresh-procedure.md": [
      "Refresh procedure",
@@ -33242,9 +33242,9 @@
     "sources.md": [
      "Sources",
      "Limited Access, Advanced Access is now Full Acc...",
-     "cb64310f9e4f9fc8",
+     "52b0bda4bf6298ca",
      "studies",
-     96178
+     95938
     ]
    },
    "ppc-specialist": {

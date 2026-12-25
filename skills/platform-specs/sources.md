@@ -423,15 +423,6 @@
 - tier: P
 - supports: Gmail CSS limits, style block cap, dark theme handling
 
-## S49
-- title: Why is my email being clipped?
-- publisher: Klaviyo Help Center
-- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
-- published: 2026-10-27
-- retrieved: 2026-12-06
-- tier: X
-- supports: Gmail clipping thresholds
-
 ## S50
 - title: Review and decrease the size of marketing emails
 - publisher: HubSpot Knowledge Base
