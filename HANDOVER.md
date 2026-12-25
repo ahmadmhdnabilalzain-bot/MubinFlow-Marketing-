@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T06:44Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T07:04Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -20,16 +20,17 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    ours. Jobs with no agent, 670 files not read by line: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
    2b603736. RULE: code writes no words for an agent; missing = refused.
-   After a ruling a side's NO closes nothing (C and J build it). In, not
-   pushed: c2 6828e02a, j2 430dd2c8, n2 35d75fcf (app builds again), q2.
-   To join: d (next head after deb202b2), e, f, k; `npm run build` must
-   pass; then FROZEN. Tools reviewer reads the unread callers.
-   Reds: H, docs/verification/loop-reds.md. P recounts on the join.
-3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` a23478bb
-   (2gAiQEg8oUhH1EZipz, tools and org reds); packages and apps reds and
-   landing-page-build out: 2dcDznHVwUcBBfXqFQ `w-services-reds` 72489e7e.
-   To join: review-clear 054a3c0f, ads 13a94087 (upload of the client's ad
-   picture in), packages 1e603d3a (scrub going on), gone-packs cddace1f.
+   After a ruling a side's NO closes nothing (C engine, J tools). To join:
+   d c0d47097, f 9b958616, n2 abebbf3b, k f50b0bef (K adds: a talk left
+   open by a resumed run is asked again), e; typecheck of the whole tree
+   and `npm run build` must pass; then FROZEN. Reds: H, loop-reds.md.
+3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` b17f98ee
+   (2gAiQEg8oUhH1EZipz; was 239 tool reds, landed-* go to L
+   `w-services-landed`). CONVERSION SPECIALIST = page check of a built
+   website ONLY: code by B `w-services-cro`, packs gone-packs cad798b1
+   (land together). To join: packages 7c571123 (ONE word test, exact
+   lines), reds 72489e7e (landing-page-build out), ads (one test mend).
+   No exam floor goes down. Reader of all hunks 2gWqNddtE8CPqP3A4U.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops`: trial of 790ba6dc and
 2b603736, then the frozen loops, then services; the eight names out of
@@ -62,9 +63,8 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
   dollars to prove the guide (5cm against 5cs). Never assume yes.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
-3D IS MADE meanwhile (5cm), and later none without its filed reason.
-Claude is Sonnet 5.6 and Opus 5.6 only
-(5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
+3D IS MADE meanwhile (5cm), later none without its filed reason. Claude is
+Sonnet 5.6 and Opus 5.6 only (5bm). Nothing goes live before his yes.
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 

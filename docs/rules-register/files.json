@@ -28,8 +28,8 @@
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ To join: d (next head after deb202b2), e, f, k; ",
-    "`npm run build` must"
+    "(4zr). ⏎ and `npm run build` must pass; then FROZEN. Reds: ",
+    "H, loop-reds.md."
    ],
    "check": "review",
    "reasonKey": "guidance",
