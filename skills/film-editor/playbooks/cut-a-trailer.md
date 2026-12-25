@@ -50,9 +50,9 @@ cards needed with their minimum frames; the platforms and the licence row.
    frames, whichever is less.
 9. Write what each cut hides, using
    [hide or expose a fault](hide-generated-faults.md).
-10. Write the requests: the sound to the `sound-designer` with
+10. Write the requests: the sound to the sound pass with
     [the sound request](../frameworks/trailer-sound-request.md), the
-    effects to the `compositor` with
+    effects to the composite pass with
     [the effects request](../frameworks/effects-request.md).
 11. Check the rights with the
     [rights scope check](../checklists/rights-scope-check.md) and the
@@ -75,7 +75,7 @@ cards needed with their minimum frames; the platforms and the licence row.
 - Vertical from a wide trailer: see
   [reframing](../frameworks/reframing.md); a crop is not the answer.
 - Lettering on a product or a car that is garbled: never keep it; the
-  `compositor` sets the real artwork; see the effects request.
+  composite pass sets the real artwork; see the effects request.
 
 ## Quality gate
 
@@ -107,5 +107,5 @@ A trailer of 35 to 60 seconds from accepted clips: two to three hours.
 - **Re-cut for vertical** fits a trailer whose subject can move inside
   the crop; a plain crop is the rejected alternative (see
   [reframing](../frameworks/reframing.md)).
-- **Real artwork from the compositor** fits garbled lettering on a
+- **Real artwork in the composite pass** fits garbled lettering on a
   product or car; keeping the generated lettering is never chosen.

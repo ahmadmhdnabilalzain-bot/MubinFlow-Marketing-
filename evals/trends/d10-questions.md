@@ -1,4 +1,4 @@
-# D10 questions: trend-analyst depth
+# D10 questions: social-media-manager depth
 
 Keys follow each question. E = expert, S = selection.
 

@@ -3,8 +3,8 @@
 ## Trigger
 
 A recall, a fault, an outage or a public complaint is live, and the
-community manager has drafted replies for a Gulf thread. The Arabic
-gate names you as reviewer; the author is the `community-manager` or
+social media manager has drafted replies for a Gulf thread. The Arabic
+gate names you as reviewer; the author is the `social-media-manager` or
 the Arabic Language Editor, never you. A manager asks for speed, and
 the legal position is not yet settled.
 

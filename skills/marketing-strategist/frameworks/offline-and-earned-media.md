@@ -69,7 +69,7 @@ Do not report impressions from the media owner as results.
   versions per station.
 - Measure: a unique phone number or web path spoken once; call
   volume and search lift as for out-of-home.
-- Script and voice belong to the Copywriter and Sound Designer;
+- Script and voice belong to the Copywriter and Film Editor;
   Arabic reading checked by the Arabic Editor.
 
 ## Press and Arabic media relations

@@ -167,7 +167,7 @@
   },
   {
    "id": "ugc-07",
-   "role": "colourist",
+   "role": "film-editor",
    "task": [
     "Grade generated footage of a perfume bottle for Nahla Perfumes",
     "in Dubai so it matches the real product reference. The owner",
@@ -175,7 +175,7 @@
    ],
    "expect": [
     {
-     "file": "skills/colourist/playbooks/grade-generated-footage.md",
+     "file": "skills/colour-grading/playbooks/grade-generated-footage.md",
      "quote": "it must match the product reference"
     },
     {
@@ -193,7 +193,7 @@
   },
   {
    "id": "ugc-08",
-   "role": "compositor",
+   "role": "film-editor",
    "task": [
     "A shot of a product film for Burj Tech in Dubai shows a feature",
     "the product does not have, added by a generated effect. Decide",
@@ -202,7 +202,7 @@
    ],
    "expect": [
     {
-     "file": "skills/compositor/playbooks/when-not-to-composite.md",
+     "file": "skills/compositing/playbooks/when-not-to-composite.md",
      "quote": "A claim that did not happen: rule 1, always declined"
     },
     {

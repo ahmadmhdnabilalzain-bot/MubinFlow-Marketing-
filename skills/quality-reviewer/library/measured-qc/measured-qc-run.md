@@ -69,7 +69,7 @@ A measured run is accepted into the verdict only if all hold:
   the detectors cannot see a morphed hand.
 - A broadcast or cinema delivery: sync against R37, loudness against the
   broadcaster's number, and hold the rows this pack cannot run (HDR,
-  IMF, DCP) for the colourist or the owner.
+  IMF, DCP) for the film editor or the owner.
 - A rush: steps 3, 4 and the loudness line are the floor; name the rest
   `held` ([under a deadline](../../playbooks/review-under-deadline.md)).
 

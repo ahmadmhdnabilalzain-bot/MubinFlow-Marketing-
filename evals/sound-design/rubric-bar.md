@@ -1,4 +1,4 @@
-# Rubric: sound-designer (senior bar additions)
+# Rubric: film-editor (senior bar additions)
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. Scores
 count with `rubric.md`; a 0 on any scenario fails the run.

@@ -1,4 +1,4 @@
-# Rubric (course upgrade): trend-analyst
+# Rubric (course upgrade): social-media-manager
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 

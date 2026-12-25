@@ -3,13 +3,13 @@
 Read when a film or page must work for viewers who are deaf or hard of
 hearing, or in a muted feed. The timed-text conformance rows are in the
 quality-reviewer's measured QC; the caption commands are in the ffmpeg
-pack; this file owns the sound designer's part. Verified: 2026-12-14.
+pack; this file owns the sound pass's part. Verified: 2026-12-14.
 Tags: [S#] source; [judgment]; [run here]; [not run].
 
 ## What was run, and what was not
 
 - Not run: a caption render or a viewer test. The ffmpeg pack shows the
-  commands; this file gives the sound designer's rules.
+  commands; this file gives the sound rules.
 - Not read: any UAE rule on caption standards for advertising. None is
   stated.
 
@@ -27,7 +27,7 @@ the conformance rows in
 timed text conformance (
 `../../../quality-reviewer/library/measured-qc/timed-text-conformance.md`).
 
-## 2. The sound designer's rules for captions
+## 2. The sound pass's rules for captions
 
 1. Name the speaker when off screen or unclear; the guidance shows a
    speaker-identified caption file [S7442].

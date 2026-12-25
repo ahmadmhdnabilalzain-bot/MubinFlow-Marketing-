@@ -69,7 +69,7 @@ request (`LEDGER.md` 5at) and is not shown here.
 ## Risks
 - dl-est, a car number plate appears: trigger, a plate row refused;
   fall-back, a closer shot of the shimmer on the road, no vehicles.
-- The composite of Ahmed: trigger, the compositor finds the plate's light
+- The composite of Ahmed: trigger, the film editor finds the plate's light
   does not match his photograph; fall-back, regenerate the plate once with
   his photograph's light direction written in.
 

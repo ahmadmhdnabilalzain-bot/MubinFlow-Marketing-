@@ -1,7 +1,7 @@
-# Scenarios: trend analyst, the Meta Ad Library
+# Scenarios: social media manager, the Meta Ad Library
 
 Each scenario gives the agent its full input. The agent has only the
-trend-analyst pack. Clients are fictional
+trends pack. Clients are fictional
 (`docs/standards/fixture-clients.md`). Scored by
 [the course-upgrade rubric](rubric-cu4.md).
 

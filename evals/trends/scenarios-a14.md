@@ -1,4 +1,4 @@
-# Scenarios: trend-analyst, fix wave after exam 2 (A14)
+# Scenarios: social-media-manager, fix wave after exam 2 (A14)
 
 Fictional clients.
 

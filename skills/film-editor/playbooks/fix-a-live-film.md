@@ -35,7 +35,7 @@ Read [change after lock](change-after-lock.md) and the
    same fault in other frames. Done when the chosen attempt's window is
    at least as long as the longest slot, in frames, counted inclusive.
 6. Pass work: a swapped shot is ungraded unless the attempt was graded;
-   ask the `colourist` for the shot, and the `sound-designer` for any
+   grade the shot in the grade pass, and redo in the sound pass any
    hit tied to the old action. Picture is never moved to fit sound.
 7. Write the numbered change record: number, date, file, frames,
    old asset, new asset, class, who asked, root cause as a note (the

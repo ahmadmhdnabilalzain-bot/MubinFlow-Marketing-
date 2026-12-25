@@ -21,9 +21,9 @@ When you need X, read from the line of Y:
    shoot row its sessions or items. Done when no row holds only a
    total ("8 posts") or a word ("some films").
 2. Add the counts by kind and compare with the mix at the top of the
-   Costing Analyst's sheet, and film seconds with its seconds line.
+   Project Manager's sheet, and film seconds with its seconds line.
    Done when each kind and each length equals the sheet. A difference
-   goes back to the Costing Analyst; the proposal does not carry a
+   goes back to the Project Manager; the proposal does not carry a
    number the sheet lacks.
 3. Check each length against the platform's own limit before it is
    sold (the platform specs pack). Done when no length is above it.
@@ -36,7 +36,7 @@ and 30 seconds, so it passes. A row "videos: as needed" fails.
 1. List every figure that is not the agency's own cost sheet total: a
    shoot, talent, a permit, a licence, travel.
 2. Each carries its source, its date, its validity (14 days is
-   common) and its lapse date, as on the Costing Analyst's
+   common) and its lapse date, as on the Project Manager's
    field-work card. Done when no row lacks one of the four.
 3. A row with no dated source is held, not estimated: the proposal
    waits and the Account Manager is asked for the quote by name. Never
@@ -86,6 +86,6 @@ brand kit" with what it adds. The client chooses one or both.
 
 ## Fail handling
 - Any check fails: hold, name the check and the row, send it back to
-  the owner of the row (Costing Analyst, Account Manager, or you).
+  the owner of the row (Project Manager, Account Manager, or you).
 - Two holds on the same proposal: tell the owner of the opportunity
   the date it will be ready; do not release a part.

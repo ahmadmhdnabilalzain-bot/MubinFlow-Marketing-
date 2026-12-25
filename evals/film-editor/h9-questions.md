@@ -4,7 +4,7 @@ Technical questions only (4gs). Keys give the file and source. Level
 tags: (expert) is interviewer depth; (selection) asks which approach
 and why not the others.
 
-### H1 (expert) An EDL of a cut with a music track is opened by a colourist.
+### H1 (expert) An EDL of a cut with a music track is opened in a grading seat.
   What audio is in it?
 None in the run here: the cmx_3600 writer wrote only the picture events, and the
 audio track was lost. Send audio by XML, AAF or stems.
@@ -42,9 +42,9 @@ An M2 line with the clip name and a rate in frames per second (48.0 for 2x at 24
 fps).
 `film-editor/library/h9/interchange-reference.md` [S7600]
 
-### H8 (selection) A locked picture-only cut goes to a Resolve colourist. EDL,
+### H8 (selection) A locked picture-only cut goes to a Resolve grade. EDL,
   XML or the NLE project, and why not the others?
-EDL: the colourist needs picture events only. XML adds tracks the grade does not
+EDL: the grade needs picture events only. XML adds tracks the grade does not
 need; the NLE project does not open across tools.
 `film-editor/library/h9/interchange-reference.md` [S7600]
 

@@ -12,7 +12,7 @@ structure sits in the block below.
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `trend-analyst`
+- Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `research-dossier` v<n>;
   `trend-watch` v<n> of last week when it exists

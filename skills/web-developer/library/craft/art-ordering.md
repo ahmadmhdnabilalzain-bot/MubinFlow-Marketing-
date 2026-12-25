@@ -36,7 +36,7 @@ A slot that needs art gets one of four things, in this order:
   generated glb or gltf. Not a live scene built for the look.
 - Clicks, whooshes, an ambient bed: Web Audio synthesis in code; no
   file.
-- Recorded or composed sound: the sound designer, via the plan; ogg,
+- Recorded or composed sound: the film editor, via the plan; ogg,
   mp3 or wav.
 - A chart of real figures, a small menu icon or words: HTML, SVG or the
   client's file; nothing is ordered. A logo is the client's file, or a
@@ -121,8 +121,8 @@ picture seat, and has a record of its source and licence.
   no licence, no weight. The first screen stays silent; sound starts
   on a click and has a visible off switch.
 - When the idea needs recorded or composed sound (a field recording,
-  a music bed), ask for it through the generation plan: the sound
-  designer makes it and the quality reviewer accepts it. Order it by
+  a music bed), ask for it through the generation plan: the film
+  editor makes it and the quality reviewer accepts it. Order it by
   the same steps as a picture. No outside sound library is added.
 - A sound that cannot be switched off, or plays on load, fails the
   never list (M5).

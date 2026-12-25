@@ -3,7 +3,7 @@
 Artifact id `usage-report`. Producer: `operations-manager`, the usage
 recorder (LEDGER 4la). Reviewer: `quality-reviewer`. Sign-off:
 `managing-director`. Readers: `managing-director`, `project-manager`,
-`costing-analyst`, `account-manager`. Written at each signed step of a
+`account-manager`. Written at each signed step of a
 job and again at final delivery, from the job's `usage.jsonl` (the
 gateway's record of every paid call) and never from memory. A
 `website-launch` needs it signed off. Times are UAE time (GST, UTC+4);
@@ -85,6 +85,6 @@ money is US dollars, as the providers bill it.
 |----|-------------------|----|
 | `managing-director` | sign off, or ask for a rerun | YYYY-MM-DD |
 | `project-manager` | read the spend before the next step starts | YYYY-MM-DD |
-| `costing-analyst` | set the spend against the cost model | YYYY-MM-DD |
+| `project-manager` | set the spend against the cost model | YYYY-MM-DD |
 | `account-manager` | nothing: the client's price does not change | - |
 ```

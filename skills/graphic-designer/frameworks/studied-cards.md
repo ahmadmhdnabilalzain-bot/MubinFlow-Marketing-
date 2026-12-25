@@ -9,7 +9,7 @@ studies live in the shared taste pack at `skills/taste/library/cards/`,
 patterns and a guide by category [S108]. Reach them through
 [taste](../../taste/SKILL.md). File names below are in that folder.
 
-Not for: a business card or any kit item (the `business-kit-designer` owns them
+Not for: a business card or any kit item (the `logo-designer` owns them
 and lays them out from the signed data sheet), press settings (the print
 framework and the print-files playbook) or the mark itself (the
 `logo-designer`).

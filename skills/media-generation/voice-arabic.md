@@ -47,8 +47,8 @@ No score stands. A listening note of 2026-12-10 was made by Gemini
 withdrawn: Gemini never touches Arabic (`LEDGER.md` 4mn). Every Gulf
 voice is "to test": read
 back rhythm, number reading and the brand name on the client's own
-line by speech-to-text and the reader panel. The same wording is in the
-sound-designer's `frameworks/gulf-voice-shortlist.md`. [judgment]
+line by speech-to-text and the reader panel. The same wording is in
+the sound-design pack's `frameworks/gulf-voice-shortlist.md`. [judgment]
 
 ## Names of brands and places
 

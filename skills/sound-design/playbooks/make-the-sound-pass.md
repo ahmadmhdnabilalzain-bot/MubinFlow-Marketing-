@@ -78,7 +78,7 @@ one voice line from the owner's mother, a recorded phone clip.
 
 Check: lines 2,662 are under 2,720, so the reserve (538) is over 480.
 If a quote lifts a line, take it from the next line and say so; never
-from the reserve. The rate card is `skills/costing-analyst`; AED 3.6725 a USD.
+from the reserve. The rate card is `skills/costing`; AED 3.6725 a USD.
 
 ### When the budget is cut
 

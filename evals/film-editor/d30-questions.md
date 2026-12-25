@@ -11,8 +11,8 @@ media that came from an AAF, and a path-only clip has no mob id. Ask the
 NLE for its own AAF.
 `film-editor/library/h9/interchange-reference.md` [S14901]
 
-### D2 (selection) A colourist needs picture only, a mixer needs Pro Tools,
-  a compositor needs a range. Which format each, and why not one for all?
+### D2 (selection) A grade needs picture only, a mixer needs Pro Tools,
+  compositing needs a range. Which format each, and why not one for all?
 EDL plus a reference render; the NLE's own AAF; an image sequence or clip
 with a frame list. One format cannot serve all: EDL drops audio, OTIO does
 not reach Pro Tools, AAF drops effects.
@@ -116,8 +116,8 @@ director's sign-off for a stylised film.
 
 ### D20 (selection) Two takes tie; one has a better look, one has the longer
   window and matches the grade. Which?
-The one that matches the grade and has the longer window; ask the
-colourist before spending an attempt.
+The one that matches the grade and has the longer window; test it
+in the grade before spending an attempt.
 `film-editor/playbooks/choose-takes.md`
 
 ### D21 Why is thinning every shot by a few frames rejected when a cut is 20

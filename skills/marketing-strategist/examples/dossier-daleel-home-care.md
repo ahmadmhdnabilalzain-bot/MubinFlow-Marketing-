@@ -206,4 +206,4 @@ or `[judgment]` are planning values to confirm in week 1.
 | `seo-specialist` | Keyword map from Keywords | 2026-12-21 |
 | `ppc-specialist` | Account rebuild from Keywords | 2026-12-21 |
 | `copywriter` | Copy from Voice of customer, Claims | 2026-12-21 |
-| `trend-analyst` | Judge fit from Audience and Competitors | 2026-12-21 |
+| `social-media-manager` | Judge fit from Audience, Competitors | 2026-12-21 |

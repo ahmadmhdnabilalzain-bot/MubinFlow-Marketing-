@@ -3,7 +3,7 @@
 Technical questions with keys (4gs: no hands-on task). Core first, then
 expert; the selection questions ask which form fits a brief and why not
 the others (4gx). Answers come from the files named in
-`skills/sound-designer/library/hearing-accessibility/`.
+`skills/sound-design/library/hearing-accessibility/`.
 
 ### HA1 (core)
 Name the three forms of audio description in the W3C guidance.

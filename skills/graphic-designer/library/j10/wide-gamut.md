@@ -52,7 +52,7 @@ from "Contrast"; the choice from "Choosing".
   message, not for interface text or logos. Brand colour in HDR
   video must be checked on an HDR screen and an SDR one. [judgment]
 - HDR delivery details of video are in [ffmpeg](../../../ffmpeg/SKILL.md);
-  colour grading is the colourist's.
+  colour grading is the film editor's.
 - Trap: an HDR image shown on an SDR screen with no tone-mapped
   version; deliver both.
 

@@ -9,7 +9,7 @@ narration generated from the script, a line replaced after lock, a
 voice changed from one speaker to another, or a recording sent out to be
 cleaned or re-voiced and brought back. The editor does not tune the
 voice: settings, models and pronunciation belong to the
-[elevenlabs](../../elevenlabs/SKILL.md) pack and the `sound-designer`.
+[elevenlabs](../../elevenlabs/SKILL.md) pack and the sound-design pack.
 This file holds the editor's side: what to send out, what must come back,
 and how to take it in without moving the locked picture.
 

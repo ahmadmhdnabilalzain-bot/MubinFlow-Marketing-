@@ -29,21 +29,21 @@ export const TEAM: Member[] = [
     detail: 'Keeps a brand sheet of names, register and numerals, and '
       + 'the words a brand never uses. Edits Arabic so it reads as '
       + 'written for the Gulf, not translated into it.' },
-  { id: 5, name: 'Colourist', group: 'Craft', next: 6,
-    line: 'Fixes flat, crushed or washed-out footage.',
-    detail: 'Checks range and legibility, matches exposure between '
-      + 'clips and grades so a film still holds up on a phone in '
+  { id: 5, name: 'Film editor', group: 'Craft', next: 6,
+    line: 'Cuts, grades and mixes the films.',
+    detail: 'Cuts the footage, matches exposure between clips, grades '
+      + 'and mixes the sound, so a film still holds up on a phone in '
       + 'daylight.' },
   { id: 6, name: 'Social media manager', group: 'Delivery', next: 7,
     line: 'Plans platforms and calendars, from video to carousels.',
     detail: 'Chooses the platforms, builds a calendar that covers the '
       + 'whole funnel and keeps short video, carousels and trends '
       + 'moving on schedule.' },
-  { id: 7, name: 'Community manager', group: 'Delivery', next: 8,
-    line: 'Answers the audience: comments, reviews, messages.',
-    detail: 'Replies to the client’s audience on social media, '
-      + 'Google reviews and direct messages, in the brand’s voice '
-      + 'and within the rules agreed at onboarding.' },
+  { id: 7, name: 'Project manager', group: 'Delivery', next: 8,
+    line: 'Keeps the plan, the dates and the costs.',
+    detail: 'Plans the work, watches what each step waits for, prices '
+      + 'it from dated rates and says early when a date or a budget '
+      + 'will not hold.' },
   { id: 8, name: 'Account manager', group: 'Delivery', next: 1,
     line: 'Speaks for the client inside, and for us outside.',
     detail: 'Owns the relationship. Carries the client’s wishes to '

@@ -83,7 +83,7 @@ version. [judgment]
   prompt says "low sun, long shadows" only for a time the sun can
   make them.
 - Skin ranges widely across the UAE. Light each face for its own
-  skin and check the grade on the range (`colourist` pack, skin
+  skin and check the grade on the range (`colour-grading` pack, skin
   frameworks); do not set one exposure for all.
 - White dress (kandura, abaya, ghutra) clips in a bright frame. Expose
   for the white, not the face, and add fill [judgment]. Dress and

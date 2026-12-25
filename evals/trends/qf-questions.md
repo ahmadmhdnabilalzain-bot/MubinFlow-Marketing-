@@ -1,4 +1,4 @@
-# Questions: trend-analyst, the order flow (14 Dec)
+# Questions: social-media-manager, the order flow (14 Dec)
 
 Factual questions an agent must answer from the pack.
 

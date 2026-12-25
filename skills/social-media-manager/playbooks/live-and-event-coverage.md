@@ -147,7 +147,7 @@ Worked (AED 6,500 for the weekend):
 - Photographer and editor on site, three evenings at AED 900 = 2,700.
 - Bank day before the event (shoot and cut the banked items) = 800.
 - Paid boosts on the banked reels, kept to the venue's area = 1,800.
-- Community manager's extra evening hours = 700.
+- Extra evening hours on replies = 700.
 - Contingency = 500 (7.7 per cent).
 Sum 6,500. Spend shifts only when the contingency allows; a boost
 runs only on an item that has passed the news check that day.

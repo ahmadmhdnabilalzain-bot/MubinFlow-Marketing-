@@ -1,4 +1,4 @@
-# Questions G11 part 1: trend-analyst culture map
+# Questions G11 part 1: social-media-manager culture map
 
 Answer from the pack alone. Sources are dated 2026-12-13. Expert items
 are marked (expert); selection items (selection).

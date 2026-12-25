@@ -89,7 +89,7 @@ smashes are cuts plus speed, graphics or sound; say so in the
 At each join look at the last frame out and the first frame in, side
 by side (the suite's `lookAt` at the two times):
 
-- Light and colour direction the same? If not, ask the `colourist`.
+- Light and colour direction the same? If not, mend it in the grade.
 - Subject position within 10 per cent of the frame width, or a match.
 - No frame where both shots show a fault.
 - Sound continuous, or a planned break.

@@ -1,4 +1,4 @@
-# Rubric: trend analyst, wave 3 retrieval (B8)
+# Rubric: social media manager, wave 3 retrieval (B8)
 
 Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 

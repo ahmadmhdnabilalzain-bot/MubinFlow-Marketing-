@@ -9,7 +9,7 @@ and their reasons are in [anatomy](
 ../frameworks/proposal-and-sow-anatomy.md). Short form (fee under AED
 5,000 or one project): fill Situation, Scope of work, Exclusions, Fees
 and billing and Terms, and write "Not applicable:" and why elsewhere.
-The Costing Analyst's cost sheet is attached for the file and kept
+The Project Manager's cost sheet is attached for the file and kept
 internal, never in this document; the client sees kinds and counts of
 pieces only ([pricing playbook](../playbooks/pricing-and-packaging.md)).
 

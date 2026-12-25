@@ -40,7 +40,7 @@ job does with them.
 8. Someone asking to remove their post or data goes to the account
    manager the same day.
 9. Complaints about staff or named individuals are routed to the
-   community manager; do not publish them in a report.
+   social media manager; do not publish them in a report.
 
 ## Not covered here
 

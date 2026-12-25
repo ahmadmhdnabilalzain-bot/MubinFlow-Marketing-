@@ -24,7 +24,7 @@ Facts from the client:
   2,500 store visits in launch week; 40 bottles a day sold in store.
   Stock: 2,000 bottles of each scent for the whole launch.
 - Team: you, a copywriter, a graphic designer, a film editor, a PPC
-  specialist, one community manager. The brand director signs off
+  specialist, one social media manager. The brand director signs off
   creative; the founder signs off the public calendar.
 - The hero film is 45 seconds, made with generated footage. The film
   editor's log of the seven generated shots: shots 1, 2, 5 and 7 clean;
@@ -151,7 +151,7 @@ Drafts from the copywriter's first pass (for you to review):
 Operations facts: roasts on Sunday, Tuesday and Thursday; ships the
 morning after a roast; delivery takes one working day in the UAE; no
 dispatch on Friday; the weekend is Saturday and Sunday. Stock of gift
-boxes: 700. The community manager works 10:00 to 18:00 normally, and
+boxes: 700. The social media manager works 10:00 to 18:00 normally, and
 Rimal's private-sector hours may be cut by two hours in Ramadan.
 Maghrib in Dubai in the first week of Ramadan is about 18:20.
 
@@ -168,7 +168,7 @@ posts for the two possible Eid dates.
 Rimal Roastery has a pop-up coffee bar in a hotel garden near the
 Abu Dhabi night-race circuit, open Friday to Sunday, 16:00 to 01:00.
 It is not a sponsor and holds no event rights. The team: you, one
-community manager on shift, a freelance photographer-editor on site.
+social media manager on shift, a freelance photographer-editor on site.
 Budget for the weekend: AED 8,000 total.
 
 Facts:

@@ -1,4 +1,4 @@
-# Scenarios: sound-designer (stretch)
+# Scenarios: film-editor (stretch)
 
 Each gives the agent its whole input. The agent has only the pack.
 All clients are fictional. Today is 2026-12-11. The bar is the sound

@@ -1,4 +1,4 @@
-# Scenarios: trend-analyst
+# Scenarios: social-media-manager
 
 Each scenario gives the full input. All clients and figures are
 fictional.

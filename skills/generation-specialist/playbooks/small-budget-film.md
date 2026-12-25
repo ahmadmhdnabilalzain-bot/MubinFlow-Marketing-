@@ -22,7 +22,7 @@ supply.
    once more for a redo of every shot. Done when worst case sits under the
    spend limit.
 3. Cut scope: fewer shots, shorter shots (3 to 4 s), a designed end card
-   from the designer, the bed from the sound designer. One idea carried
+   from the designer, the bed from the film editor. One idea carried
    by a few shots made well beats many made badly. Do not drop to cheaper
    or draft models; they redo more and cost more usable seconds.
 4. A real person in the idea (a baker, a founder): the client's consent

@@ -22,7 +22,7 @@ claims compliance with any rule; these are working methods.
   hand-in, gate, two worked examples.
 
 Script: [ad-fit](../../scripts/ad-fit.mjs) (gap fit for description cues).
-Questions: `evals/sound-designer/hearing-accessibility-questions.md`.
+Questions: `evals/sound-design/hearing-accessibility-questions.md`.
 Shared: [ffmpeg](../../../ffmpeg/SKILL.md),
 the quality-reviewer's flash script,
 [compliance](../../../compliance/SKILL.md).

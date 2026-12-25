@@ -118,6 +118,6 @@ of work; learn the technique, never copy the design.
 
 Load this pack when making or judging work, then link back to the
 agent's own pack for craft detail. The creative director, copywriter,
-graphic designer, Arabic editor, film editor, colourist, compositor,
-sound designer, generation specialist, social media manager, quality
-reviewer and marketing strategist each carry one line pointing here.
+graphic designer, Arabic editor, film editor, generation specialist, social
+media manager, quality reviewer and marketing strategist each carry one line
+pointing here.

@@ -71,7 +71,7 @@ Daleel). Keep the two products apart.
 - Meta's own business agent is priced per million tokens on Meta's own
   page; read the UAE price on the day. [S149] With no payment method, service
   messages are delivered only within the free 1,000. [S149] The economics
-  sit in the community manager's WhatsApp pricing framework.
+  sit in the community pack's WhatsApp pricing framework.
 - Rule of thumb: design replies to land inside the 24-hour window and
   inside the free allowance; send a template only when the window has
   closed [judgment].
