@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { SETTINGS, type Need } from "./settings-list";
+import { RENAMED } from "../../../tools/lib/renamed-settings.mjs";
 
 const HEAD = `# Settings of the production host
 
@@ -32,10 +33,17 @@ function fold(text: string, width = 78): string {
   return [...lines, line].join("\n");
 }
 
+/** The line naming the setting `name` took the place of, if any. */
+const replaced = (name: string) => RENAMED
+  .filter(([, now]) => now === name)
+  .map(([old]) => `\n  It replaces \`${old}\`, which is no longer read.`)
+  .join("");
+
 export function renderSettingsDoc(): string {
   const parts = (Object.keys(TITLES) as Need[]).map((need) =>
     `\n## ${TITLES[need]}\n\n` + SETTINGS.filter((s) => s.need === need)
-      .map((s) => fold(`- \`${s.name}\`: ${s.what}. Without it: ${s.off}.`))
+      .map((s) => fold(`- \`${s.name}\`: ${s.what}. Without it: ${s.off}.`)
+        + replaced(s.name))
       .join("\n") + "\n");
   return HEAD + parts.join("");
 }
