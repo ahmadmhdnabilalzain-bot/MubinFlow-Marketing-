@@ -71,23 +71,26 @@ function checkRounds(
 }
 
 function checkPremium(b: GradedBody, add: Issue) {
-  if (!b.grade.premium) return;
-  if (!("rounds" in b.reviewLoop)) {
+  if (!b.grade?.premium) return;
+  if (!b.reviewLoop || !("rounds" in b.reviewLoop)) {
     add(["reviewLoop"], "premium needs a review loop, not a skip");
     return;
   }
   checkRounds(b.reviewLoop.rounds, add);
 }
 
-/** The two body keys the grade adds to a built website. */
+/** The two body keys the grade adds to a built website. Optional only so
+ * a record signed before 4ji still reads: a new build without them is
+ * refused at the make gate (tools/lib/make-facts.mjs, gradeFaults). */
 export const marketingWebsiteGradeShape =
-  { grade: Grade, reviewLoop: ReviewLoop };
+  { grade: Grade.optional(), reviewLoop: ReviewLoop.optional() };
 type GradedBody = {
-  grade: z.infer<typeof Grade>; reviewLoop: z.infer<typeof ReviewLoop>;
+  grade?: z.infer<typeof Grade> | undefined;
+  reviewLoop?: z.infer<typeof ReviewLoop> | undefined;
 };
 
 /** The grade and the review loop, held to their rules. */
 export function marketingCheckWebsiteGrade(b: GradedBody, add: Issue) {
-  checkGrade(b.grade, add);
+  if (b.grade) checkGrade(b.grade, add);
   checkPremium(b, add);
 }

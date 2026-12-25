@@ -104,3 +104,13 @@ export function briefFaults(artifact, body) {
   if (artifact !== 'client-brief') return [];
   return countedGroupProblems({ brief: body ?? {} });
 }
+
+/** A built website made or revised now records its grade and its review
+ * loop (4ji). Here and not in the schema, which replays builds signed
+ * before the rule. `body`: the document body. */
+export function gradeFaults(artifact, body) {
+  if (artifact !== 'website-build') return [];
+  return [['grade', 'Grade'], ['reviewLoop', 'Review loop']]
+    .filter(([key]) => body?.[key] === undefined)
+    .map(([key, title]) => `body.${key} is missing: fill "## ${title}"`);
+}

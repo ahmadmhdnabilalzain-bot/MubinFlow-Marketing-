@@ -47,6 +47,12 @@ describe("grade", () => {
       premium: false, authored3d: [{ ref: "art/hero.png", what: "x" }] });
     expect(issues(g)).toEqual(["body.grade.authored3d"]);
   });
+  it("still reads a build signed before the grade was recorded", () => {
+    const old = structuredClone(good) as { body: Record<string, unknown> };
+    delete old.body.grade;
+    delete old.body.reviewLoop;
+    expect(issues(old)).toEqual([]);
+  });
   it("refuses a grade that is not listed", () => {
     expect(path("body.grade.level", "legendary")).toBe("body.grade.level");
   });
