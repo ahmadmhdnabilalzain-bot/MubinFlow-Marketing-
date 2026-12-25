@@ -11,7 +11,7 @@ import { previewCard } from '../lib/card-preview-run.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { PNG } from '../lib/preview-testkit.mjs';
 import { FORM } from '../lib/talk-say.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 const card = { id: 'c1', headline: 'One name. A system.', planId: 'p',
   lead: 'Choose your system.',
@@ -25,8 +25,8 @@ const same = { logo: { differences: [] }, screens: ['client-home',
 const MARK = 'mubinflow-wordmark-paper.svg';
 
 /** `ok(n)`: whether reading n passes; `dies`: the remake fails. */
-async function run(ok, dies = false) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'));
+async function run(ok, dies = false,
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'))) {
   for (const f of ['client-home.png', 'company-fleet.png', MARK]) {
     fs.writeFileSync(path.join(dir, f), PNG);
   }
@@ -63,8 +63,9 @@ async function run(ok, dies = false) {
 export default async function probe() {
   const open = await run(() => false, true);
   const good = await run((n) => n > 1);
-  const never = await step(() => run(() => false), (r) => (r.row.outcome
-    === 'held' ? r.row.reasons.join('; ') : ''));
+  const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'));
+  const never = await step(() => run(() => false, false, kept),
+    (r) => (r.row.outcome === 'held' ? r.row.reasons.join('; ') : ''), SAME);
   return { block: open.row.outcome === 'held' ? open.row.reasons : [],
     confirmed: good.talk, third: never.talk };
 }

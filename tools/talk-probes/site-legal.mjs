@@ -43,7 +43,8 @@ export default async function probe() {
   const good = await run(verdict(true));
   assert.equal((await good.done)[0].to, CUT);
   const never = await run(verdict(false));
-  await step(() => never.done);
+  await step(() => never.done, undefined,
+    () => legalChanges(never.ctx, facts));
   return { block: siteTalkProblems(lost.ctx.order, 'website-copy'),
     confirmed: good.ctx.order.talks[0], third: never.ctx.order.talks[0] };
 }

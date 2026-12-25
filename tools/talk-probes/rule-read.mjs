@@ -39,9 +39,13 @@ export default async function probe() {
     throw new Error('the writer run failed');
   }), /writer run failed/);
   const good = await got(run(async (d) => d.replace(BAD, 'ready')));
-  const never = await step(() => got(run(async (d) => d)), (r) => r.status
-    === 'blocked' && `blocked: ${talkProblems(r.talks).join('; ')}`
-    || '');
+  // run again, the draft carries the talks its record holds
+  let kept;
+  const never = await step(async () => (kept = await got(run(async (d) => d))),
+    (r) => r.status === 'blocked'
+      && `blocked: ${talkProblems(r.talks).join('; ')}` || '',
+    () => got(run(async (d) => d, { drafts: [{ id: 'c1',
+      text: `Ours, ${BAD}.`, talks: kept.talks }] })));
   // the record gate on the same read, its talk filed unfinished
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const gate = (talks) => recordProblems({ version: 2,

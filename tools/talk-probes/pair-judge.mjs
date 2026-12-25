@@ -10,22 +10,22 @@ import { logoPairJudge } from '../lib/logo-pair.mjs';
 import { pairTalk, stopIfRuled } from '../lib/pair-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
-import { step } from './plant.mjs';
+import { reading, step } from './plant.mjs';
 
 const still = [{ name: 'a.png', bytes: new Uint8Array([1]) }];
 const side = (n) => ({ type: n, colour: n, layout: n, imagery: n,
   originality: n, reason: 'seen' });
 
-async function run(ours) {
-  const t = ends();
-  const file = path.join(temp(t, 'pair-'), 'row.json');
-  fs.writeFileSync(file, '{}');
-  for (const [i, n] of ours.entries()) {
+async function run(ours, t = ends(),
+  file = path.join(temp(t, 'pair-'), 'row.json'), from = 0) {
+  if (!fs.existsSync(file)) fs.writeFileSync(file, '{}');
+  for (const [k, n] of ours.entries()) {
+    const i = from + k;
     const d = { shuffle: (x) => x, now: () => 'now',
       compare: marketingFloorCompare,
-      judge: counted(async () => ({ costUsd: 0, model: 'm',
+      judge: reading(counted(async () => ({ costUsd: 0, model: 'm',
         text: JSON.stringify({ A: side(n), B: side(7),
-          verdict: 'seen' }) })) };
+          verdict: 'seen' }) }))) };
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
       rival: { id: 'r' }, ours: still, theirs: still });
     // as each judging command does: the talk, then its own stop
@@ -33,8 +33,9 @@ async function run(ours) {
       say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);
-  t.done();
-  return talks;
+  // the last judging command once more on the same file
+  const again = () => run([ours.at(-1)], t, file, from + ours.length - 1);
+  return Object.assign(talks, { again });
 }
 
 /** A judging command ends here: its exit code says if it stopped. */
@@ -50,7 +51,9 @@ export default async function probe() {
   const good = await run([4, 9]);
   ended();
   assert.equal(good.length, 1);
-  const never = await step(() => run([4, 4, 4, 4]), ended);
+  let kept;
+  const never = await step(async () => (kept = await run([4, 4, 4, 4])),
+    ended, () => kept.again());
   assert.equal(never.length, 1);
   return { block: talkProblems(open), confirmed: good[0], third: never[0] };
 }

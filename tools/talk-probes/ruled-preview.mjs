@@ -18,11 +18,14 @@ export default async function probe() {
   });
   const talk = previewTalk({ dir, job: 'INT-x', concept: 'a', ask });
   for (let round = 1; round <= 4; round += 1) {
-    await step(() => talk.heard({ bytes: Buffer.from(`p${round}`), round,
-      passed: false,
-      plain: ['cut off'], judged: 'The hand is cut off.',
-      prompt: 'A hand holding a cup.' }), (ruling) => (ruling
-      ? `a ruled concept never passes: ${ruling}` : '')).catch((e) => e);
+    const heard = (on) => on.heard({ bytes: Buffer.from(`p${round}`), round,
+      passed: false, plain: ['cut off'],
+      judged: 'The hand is cut off.', prompt: 'A hand holding a cup.' });
+    // run again: a new door on the same folder
+    await step(() => heard(talk), (ruling) => (ruling
+      ? `a ruled concept never passes: ${ruling}` : ''), round === 4
+      ? () => heard(previewTalk({ dir, job: 'INT-x', concept: 'a', ask }))
+      : undefined).catch((e) => e);
   }
   const file = path.join(dir, 'talks.json');
   const got = JSON.parse(fs.readFileSync(file, 'utf8'));

@@ -49,7 +49,8 @@ export default async function probe() {
   assert.deepEqual(copyReviewProblems(good.file), []);
   const last = world(() => 'not, the heading still claims it');
   const never = await step(() => last.run(),
-    () => copyReviewProblems(last.file).join('; '));
+    () => copyReviewProblems(last.file).join('; '),
+    () => last.run(last.saved()));
   return { block, confirmed: done.record.talks[0],
     third: never.record.talks[0] };
 }

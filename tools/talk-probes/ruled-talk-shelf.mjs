@@ -17,13 +17,13 @@ export default async function probe() {
     ? had('I have it.') : ruled('Cut the second panel.')));
   const seats = judgeSeats({ job: 'INT-x', ask });
   let third;
-  for (let n = 1; n <= 4; n += 1) {
-    third = await marketingTalkJudged(shelf, { id: 'f1', client: 'c',
+  const judge = (n) => marketingTalkJudged(shelf, { id: 'f1', client: 'c',
       channel: 'floor-judge', opener: 'creative-director',
       answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`,
       open: 'Still crowded.', words: 'Still crowded.',
       mended: n > 1 ? 'I moved it.' : undefined }, seats);
-  }
-  await step(() => third, (t) => talkProblems([t]).join('; '));
+  for (let n = 1; n <= 4; n += 1) third = await judge(n);
+  await step(() => third, (t) => talkProblems([t]).join('; '),
+    () => judge(4));
   return { third };
 }
