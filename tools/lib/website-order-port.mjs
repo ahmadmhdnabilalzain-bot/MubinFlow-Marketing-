@@ -21,6 +21,7 @@ import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
+import { returnCopy } from './contact-copy-road.mjs';
 import { BAR, barCompareStep } from './sector-bar-step.mjs';
 import { CARDS } from './card-deps.mjs';
 import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
@@ -211,7 +212,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       // the finished site blind beside the sector's references (5af)
       if (step === BAR) {
         return barCompareStep({ file: files[id], flow, jobNumber,
-          deps: makers[BAR], maker: makers['website-build'] });
+          deps: makers[BAR], maker: makers['website-build'],
+          copy: (asks) => returnCopy(files[id], asks, { flow, jobNumber }) });
       }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council

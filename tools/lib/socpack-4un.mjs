@@ -18,7 +18,7 @@ export const SCOPE = {
   files: [
     'skills/costing/frameworks/service-costs-2.md',
     'skills/costing/SKILL.md',
-    'skills/costing/examples/scheduling-four-times-a-week.md',
+    'skills/costing/examples/scheduling-three-times-a-week.md',
     'skills/costing/playbooks/estimate-a-package.md',
     'skills/costing/frameworks/service-route-lines.md',
     'skills/costing/frameworks/price-rule.md',

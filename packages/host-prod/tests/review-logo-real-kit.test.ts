@@ -24,7 +24,7 @@ async function order(real?: RealKit) {
 }
 
 describe("the kit step with the real maker joined", () => {
-  it("reaches mock-ups and signage, no packaging (4wy), and passes its gates",
+  it("reaches the logo files, no signage or packaging, and passes its gates",
     async () => {
       const real: RealKit = { identityOf: async () => sidra,
         build: (id) => buildKitFull(id) };
@@ -37,13 +37,13 @@ describe("the kit step with the real maker joined", () => {
       }
       // no drawn mock-up scene is written (5ad, 4sf, 4tn)
       expect(paths.filter((p) => /mockups\/.*\.png$/.test(p))).toEqual([]);
-      expect(paths).toContain("logo/signage/sidra-fascia.pdf");
+      expect(paths.filter((p) => /signage/.test(p))).toEqual([]);
       expect(paths.filter((p) => /packaging/.test(p))).toEqual([]);
       expect(Object.keys(w.kit ?? {})).not.toContain("logo/logo.txt");
       expect(await m.gates("c", "o")).toMatchObject({ ok: true });
       expect(await m.deliver("c", "o")).toMatchObject({ ok: true });
       const z = (await logoWorkOf(r, "c", "o")).zip!;
-      expect(z.paths).toContain("logo/signage/sidra-fascia.pdf");
+      expect(z.paths.filter((p) => /signage/.test(p))).toEqual([]);
       expect(z.paths.filter((p) => /packaging|strategy/.test(p)))
         .toEqual([]);
     }, 240_000);

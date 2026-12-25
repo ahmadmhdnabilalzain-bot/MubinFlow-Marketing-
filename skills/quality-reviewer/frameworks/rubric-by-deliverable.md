@@ -7,7 +7,7 @@ website. Score each aspect out of 10, weight it, pass at 90 of 100.
 ## website
 
 For:  `website-concept`, `concept-cards`, `card-preview`, `concept-preview`,
-`website-design`, `website-motion`, `website-build`, `landing-page-build`.
+`website-design`, `website-motion`, `website-build`.
 
 Scored by the creative director's rubric (org/cd-rubric.json): page, card-page,
 effect.
@@ -79,8 +79,7 @@ For:  `copy-deliverable`, `website-copy`.
 
 ## proposal
 
-For:  `proposal-draft`, `proposal`, `agency-recommendation`,
-`security-questionnaire-answers`.
+For:  `agency-recommendation`.
 
 - Their problem (30): starts from what this client said.
 - Scope (30): what is delivered, how many, when, what is not.
@@ -93,9 +92,8 @@ Return at once if it holds a price of ours while none is set (5ca).
 
 For:  `win-plan`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
 `content-calendar`, `measurement-plan`, `budget-allocation`, `paid-media-plan`,
-`lifecycle-map`, `experiment-plan`, `optimisation-plan`, `service-plan`,
-`account-plan`, `project-plan`, `keyword-map`, `landing-page-spec`,
-`trend-watch`, `competitor-watch`, `research-dossier`.
+`optimisation-plan`, `project-plan`, `keyword-map`, `trend-watch`,
+`competitor-watch`, `research-dossier`.
 
 - Follows evidence (30): each choice names what it rests on.
 - Doable (30): owner, date, budget and capacity on each line.
@@ -106,8 +104,7 @@ For:  `win-plan`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
 
 For:  `assessment-social`, `assessment-copy`, `assessment-design`,
 `assessment-arabic`, `assessment-search`, `assessment-paid`,
-`assessment-conversion`, `assessment-lifecycle`, `assessment-website`,
-`seo-audit`, `cro-audit`, `qa-report`.
+`assessment-website`, `seo-audit`, `cro-audit`, `qa-report`.
 
 - Seen (35): each finding cites what was read and when.
 - Ranked (30): ordered by what it costs the client.
@@ -125,9 +122,8 @@ For:  `seo-change-set`, `campaign-build`, `website-launch`.
 ## report
 
 For:  `performance-report`, `social-report`, `ranking-report`, `paid-report`,
-`lifecycle-report`, `client-report`, `usage-report`, `performance-dashboard`,
-`effectiveness-case`, `status-report`, `service-update`, `client-update`,
-`ops-review`.
+`client-report`, `usage-report`, `performance-dashboard`, `status-report`,
+`client-update`.
 
 - True figures (30): each has its source and its dates.
 - Meaning (30): what it means for this client, up top.

@@ -4,27 +4,24 @@ Answer from the pack alone. Dated 2026-12-14. Expert items are marked
 (expert); selection items (selection).
 
 ### Q1 (expert)
-A client wants ChatGPT ads for hampers linking to a WhatsApp chat. What fails
-and what is the fix?
+A client wants ads inside AI Mode for a UAE audience. What do you say?
 
-Expected: The destination: OpenAI's policy bars landing pages that link
-  directly to messaging chats or Instagram. Build a reviewable business page
-  with the form first and chat as a contact option; ask OpenAI in writing
-  whether the UAE is eligible first.
+Expected: Not planned: the UAE is not on Google's list and it is English
+  only; standard Search ads still show above or below the AI Overview; ask
+  the rep in writing.
 
 File: ads-in-ai-answers.md
 
 ### Q2 (selection)
-A clinic wants ads in AI answers. Which route?
+A clinic wants ads beside AI answers. Which check first?
 
-Expected: Do not plan ChatGPT: health is restricted and the page names
-  approval for one other market only. Use search and social under the
-  healthcare file; hold the item and ask the client in writing.
+Expected: Hold the item and ask the client in writing; Google's category
+  rules and the UAE healthcare approval apply.
 
 File: ads-in-ai-answers.md
 
 ### Q3 (expert selection)
-A rep says a barred category will be allowed soon. What is the plan?
+A rep says a placement will be allowed soon. What is the plan?
 
 Expected: Plan on the policy text read that day, not the promise; record the
   version and re-read before each flight.
@@ -83,30 +80,12 @@ Expected: Moving content over five seconds needs a pause, stop or hide control
 
 File: digital-accessibility.md
 
-### Q10 (expert)
-Why can a talent agency not apply for its creators' permits?
-
-Expected: The permit goes to a natural person holding a sole-establishment
-  licence; a company or multi-shareholder licence does not qualify; a visitor
-  registers through an NMA-approved agency.
-
-File: advertiser-and-creator-permits.md
-
 ### Q11 (selection)
 Founder posts about own company on a personal account; then also promotes
 another brand. What changes?
 
 Expected: Own-business promotion fits the exemption; the other brand is
   outside it, so permit, label and brief rules apply.
-
-File: advertiser-and-creator-permits.md
-
-### Q12 (expert selection)
-A creator's permit expires inside a paid whitelisting window. What was missed?
-
-Expected: Check 3: the permit validity must cover the whole campaign and the
-  whitelisting period, with the end date in the contract; lapse is 30 days
-  after expiry.
 
 File: advertiser-and-creator-permits.md
 

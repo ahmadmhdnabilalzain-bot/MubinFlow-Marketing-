@@ -49,8 +49,7 @@ Ten minutes once the per-post costs exist.
 ## Choosing
 - Fits: any plan with two or more post types, or a question on why
   two same-count packages cost differently.
-- Does not fit: a single-type plan (the map and budgets suffice) or a
-  shoot (a field-work line, apart).
+- Does not fit: a single-type plan (the map and budgets suffice) .
 - Near alternative, one average post cost: correct only when the mix
   is stable over months and sheet and client agree; otherwise it hides
   the film share. Not chosen as the default.

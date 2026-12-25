@@ -210,7 +210,7 @@ test('4dg: a README that drops "no code copied" is named', () => {
 
 // ---- 4dr: a standing rhythm per client, the five meetings ----
 const RHYTHM = { 'client-update': 'weekly', 'status-report': 'weekly',
-  'client-report': 'monthly', 'account-plan': 'quarterly' };
+  'client-report': 'monthly' };
 export function rhythmProblems(src, artifacts) {
   const e = [];
   for (const [id, cadence] of Object.entries(RHYTHM)) {
@@ -244,7 +244,7 @@ test('4dr: a lost weekly update and a lost meeting kind are named',
     has(out, 'meetings are');
   });
 
-// ---- 4ed, 4ee: card and brochure libraries: words, links, no images ----
+// ---- 4ed, 4ee: card libraries: words, links, no images ----
 const KIT = 'skills/business-kit/';
 const PICTURE = /\.(png|jpe?g|gif|webp|svg|pdf|psd|ai|eps|indd|zip)$/i;
 const IMAGE = /!\[[^\]]*\]\(|data:image\/|<img[^>]+src=["']?(https?:|data:)/i;
@@ -263,10 +263,6 @@ export function libraryProblems(src) {
   }
   const s = src.read(`${KIT}sources.md`);
   if (/dribbble\.com\/search/i.test(s)) e.push('Dribbble search is read');
-  const envato = /elements\.envato\.com[^]*?(?=\n## S)/.exec(s)?.[0] ?? '';
-  if (!/tier: X/.test(envato) || !/not readable/.test(envato)) {
-    e.push('Envato is not recorded as not readable by agents');
-  }
   return e;
 }
 test('4ed, 4ee: the libraries hold words and links, no picture', () => {
@@ -282,14 +278,6 @@ test('4ed, 4ee: a picture, an embed, an unlinked pattern are named', () => {
   has(out, 'card-library-commerce.md: an image');
   has(out, 'R1 Foil on one word');
 });
-test('4ee: an Envato record that is no longer "not readable" is named', () => {
-  const f = `${KIT}sources.md`;
-  const out = libraryProblems(patched({ [f]: real.read(f)
-    .replace('- tier: X\n- supports: not readable by agents',
-      '- tier: S\n- supports: read by agents') }));
-  has(out, 'Envato is not recorded');
-});
-
 // ---- 4eg: no Claude API key in the repository, only gated callers ----
 const API_CALLERS = ['packages/package-plan/src/live.ts',
   'packages/rival-find/src/live-search.ts',
@@ -339,6 +327,8 @@ const PAID = new RegExp(['api\\.envato\\.com', 'elements\\.envato\\.com',
 export function subscriptionProblems(src) {
   return src.list().filter((f) => /^(packages|apps|tools|org)\//.test(f)
     && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f)
+    // the word test's list quotes kept lines and reaches nothing
+    && f !== 'tools/lib/five-services-allowed.json'
     // these tests name the services to prove the readers refuse them
     && !/^packages\/web-(capture|read)\/tests\//.test(f))
     .filter((f) => PAID.test(src.read(f)))

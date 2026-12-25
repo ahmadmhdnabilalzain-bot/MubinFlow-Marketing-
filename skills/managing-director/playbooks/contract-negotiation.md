@@ -2,13 +2,13 @@
 
 Verified: 2026-12-13. Trigger: a client or buyer sends a contract, a
 terms mark-up, a supplier pack or a security questionnaire, or asks for
-terms the agency's paper does not hold. Use with a signed `proposal` as
+terms the agency's paper does not hold. Use with a signed accepted order as
 the input; the output is a decision memo and a signature-ready text.
 Method files: [contract terms](../frameworks/contract-terms.md), [IP and
 AI output](../frameworks/ip-and-ai-output-rights.md), [data and
 confidentiality](../frameworks/data-and-confidentiality.md), [liability
-and insurance](../frameworks/liability-and-insurance.md), [negotiation](
-../frameworks/negotiation.md), [procurement and spec work](
+and insurance](../frameworks/liability-and-insurance.md), [procurement and spec
+work](
 ../frameworks/procurement-and-spec-work.md). Collections later:
 [collections and disputes](../frameworks/collections-and-disputes.md).
 
@@ -33,9 +33,8 @@ confirms the final text; no claim of compliance is made.
    (cancellation, unlimited liability, free work, net 60 or 90). Each
    decline: one sentence of reason, the nearest alternative in the same
    message (4gi). Done when no fail has no decision.
-5. **Prepare the trades** from [negotiation](../frameworks/negotiation.md):
-   concession list, asks in return, walk-away and the buyer's likely
-   alternative. Done when every concession has a paired ask.
+5. **Prepare the answers**: each point we accept or decline, with the
+   reason. Done when every point has an answer.
 6. **Answer the data and security questions** from the tool register
    (never from memory). Attach the client AI policy if asked. Done when
    every answer has a register line or "not held".
@@ -79,9 +78,8 @@ adviser's confirmation.
 ## Output
 
 A decision memo (one page: the table of clauses, the trades, the
-residual risk) and the clean contract text. The `proposal` artifact
-stays the commercial source ([proposal template](
-../templates/proposal.md)).
+residual risk) and the clean contract text. The accepted written offer stays the
+commercial source.
 
 ## Failure modes
 

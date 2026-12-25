@@ -3,7 +3,7 @@
 Use when a site has more than one template, more than one language,
 more than one person editing, or an inherited look that has drifted.
 Do not use for a single campaign page: a short style note in the
-`landing-page-build` is enough. [judgment]
+`website-build` is enough. [judgment]
 
 Verified: 2026-12-16
 

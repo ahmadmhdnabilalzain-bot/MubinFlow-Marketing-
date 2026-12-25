@@ -118,8 +118,8 @@ Echoey rooms, music beds, two speakers apart; check at the end of a
 long take. `multicam-method.md`.
 
 ### H30 (expert) Words in a 5 minute film that is 70 % interview?
-About 525 at 150 words a minute; measure Arabic speakers.
-`documentary-edit.md` [judgment].
+A mid-run template change: where is the number written? On the series sheet,
+one value. `series-edit.md`.
 
 ### H31 (expert) Why is an adjacent product shot a compliance issue?
 Neighbouring shots imply a link, so a result claim is read in every
@@ -150,8 +150,8 @@ disk holds it. `resolve-edit-page.md`; `final-cut-reference.md`
 [S7102] [S7105].
 
 ### H38 (selection) A 40-minute interview, a one-answer testimonial: paper edit?
-The 40-minute one; cut the testimonial on the timeline.
-`documentary-edit.md`.
+A story series with weekly gaps against a daily run: which gets a recap?
+The weekly one; the daily run takes a one-line hook. `series-edit.md`.
 
 ### H39 (selection) Thirty daily films against three one-offs. Template?
 Template for thirty; build the three separately. `series-edit.md`.

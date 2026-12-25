@@ -1,4 +1,4 @@
-// The SEO, GEO and related services journey (LEDGER 4sy, 4rw, 4re,
+// The SEO, GEO and related services journey (LEDGER 4sy, 5di, 4re,
 // 4rr, 4rz). Part one walks the real sign-up and stops at the first
 // step the code cannot take. Part two runs the order machine after
 // it: payment on a signed Stripe event through the real verify, the

@@ -151,6 +151,8 @@ export {
   type ReplyModel, type RepliesRun,
 } from "./ads-replies";
 export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
+export { REPLY_DOORS } from "./ads-reply-rules";
+export { PLATFORM_KEYS } from "./platform-names";
 export {
   marketingUseMailReader, plainProblems, queueClientMessage,
   type MarketingMailReader,

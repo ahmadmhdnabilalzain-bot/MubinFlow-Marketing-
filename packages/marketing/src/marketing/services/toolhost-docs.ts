@@ -7,7 +7,6 @@ import { marketingOk } from "../ports";
 import {
   marketingNotRead, marketingUnread,
 } from "./toolhost-reading";
-import { marketingRoundsOnReturn } from "./rounds-meter";
 import {
   marketingLessonOnReturn, marketingLessonOnSignoff,
 } from "./toolhost-lesson";
@@ -97,9 +96,6 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   if (i.decision === "return") {
     const k = await marketingFindDoc(env.ports.store, env.run.client,
       i.ref, env.run.step);
-    await marketingRoundsOnReturn(env.ports, env.ports.store,
-      env.run.client, { artifact: i.ref.artifact,
-        ...(k?.record.key === undefined ? {} : { key: k.record.key }) });
   }
   await marketingLessonOnSignoff(env, i);
   const up = await marketingThirdReturn(env, i);

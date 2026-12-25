@@ -7,8 +7,8 @@ sheet read; nothing here was run in a RIP).
 Use when: a print job is colour-critical or text-heavy, the printer's
 spec names a PDF flavour or a profile, or a black looks muddy or weak.
 Not for: the basic set-up, bleed and resolution numbers (see
-[print basics](../../frameworks/print.md)); packaging and finishes (see
-[packaging](../../frameworks/packaging-and-finishing.md)).
+[print basics](../../frameworks/print.md)); finishes (see
+[print finishing](../../frameworks/print-finishing.md)).
 
 Map: the file flavour from "PDF/X flavours"; black from "Blacks";
 overprint from "Overprint and knockout"; tone from "Dot gain";
@@ -108,7 +108,7 @@ the choice from "Choosing".
 
 ## Choosing
 
-- CMYK PDF/X-3 from our kit: a flyer, card or poster with a plain
+- CMYK PDF/X-3 from our kit: a card or letterhead with a plain
   CMYK workflow and a printer who does not name a flavour. Misfit: a
   file with transparency effects you have not checked after
   flattening; use X-4 if the printer asks for it. X-1a only when the

@@ -110,12 +110,6 @@
    "date": "2026-12-23",
    "places": [
     {
-     "file": "skills/cro-specialist/playbooks/user-research.md",
-     "line": 52,
-     "says": "Consent needed in regions that require it",
-     "becomes": "Say: the UAE site too."
-    },
-    {
      "file": "skills/cro-specialist/tools.md",
      "line": 33,
      "says": "Vendor behaviour \"in consent-required regions\"",
@@ -126,107 +120,6 @@
      "line": 85,
      "says": "Opt-in onshore and in free zones",
      "becomes": "Holds."
-    }
-   ]
-  },
-  {
-   "id": "email-service",
-   "kind": "conflict",
-   "question": [
-    "Does the agency sell, or plan to sell, email or messaging",
-    "marketing?"
-   ],
-   "answer": [
-    "No. There is no email marketing service and no campaign or",
-    "bulk email for anyone. The only mail sent is order service",
-    "mail."
-   ],
-   "condition": "Order service mail to the person who ordered.",
-   "authority": "LEDGER 4uf (owner), newer than 4ho and 4hq.",
-   "date": "2026-12-20",
-   "places": [
-    {
-     "file": "org/services.json",
-     "line": 141,
-     "says": "A service listed with available false",
-     "becomes": "Removed from what a client can see (owner to confirm)."
-    },
-    {
-     "file": "apps/web/src/messages/en.json",
-     "line": 1359,
-     "says": "Email and messaging: coming soon",
-     "becomes": "Line removed (public wording)."
-    },
-    {
-     "file": "apps/web/src/messages/ar.json",
-     "line": 1359,
-     "says": "The same \"coming soon\" line in Arabic",
-     "becomes": "Line removed."
-    },
-    {
-     "file": "skills/account-manager/templates/agency-recommendation.md",
-     "line": 94,
-     "says": "Not offered now",
-     "becomes": "Not offered."
-    },
-    {
-     "file": "skills/account-manager/playbooks/recommend-after-assessment.md",
-     "line": 157,
-     "says": "Not offered now",
-     "becomes": "Not offered."
-    },
-    {
-     "file": "skills/crm-email/playbooks/email-campaign.md",
-     "line": 3,
-     "says": "Not offered for now; kept until the owner says otherwise",
-     "becomes": "Cite 4uf: no such service."
-    }
-   ]
-  },
-  {
-   "id": "email-work",
-   "kind": "conflict",
-   "question": [
-    "May an agent plan, write or send an email or WhatsApp",
-    "campaign or flow?"
-   ],
-   "answer": [
-    "No campaign or bulk send for anyone. A client who already",
-    "runs email is not served by the agency."
-   ],
-   "condition": [
-    "A strategy may name email as the client's own task, in one",
-    "line; we plan, write and build none of it."
-   ],
-   "authority": "LEDGER 4uf and 4ho (owner).",
-   "date": "2026-12-20",
-   "places": [
-    {
-     "file": "skills/crm-email/SKILL.md",
-     "line": 5,
-     "says": [
-      "Pack loads to build and send flows; no note that it is not",
-      "sold"
-     ],
-     "becomes": "First lines say: not sold (4uf, 4ho); reference only."
-    },
-    {
-     "file": "skills/crm-email/playbooks/sms-marketing.md",
-     "line": 32,
-     "says": "How to run promotional SMS, no note",
-     "becomes": "Add the not-sold note."
-    },
-    {
-     "file": "skills/marketing-strategist/examples/strategy-rimal-roastery.md",
-     "line": 37,
-     "says": "Plan gives Klaviyo flows to the conversion specialist",
-     "becomes": "Drop the row, or mark it the client own task."
-    },
-    {
-     "file": "skills/project-manager/examples/rimal-status-report.md",
-     "line": 25,
-     "says": "Agency copywriter writes an Arabic email flow",
-     "becomes": "Use a task the agency sells."
     }
    ]
   },
@@ -321,55 +214,7 @@
     "judgment."
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "file": "skills/copywriter/checklists/sms-send-test.md",
-     "line": 7,
-     "says": "Checks against 07:00 to 21:00 only",
-     "becomes": "Add the 09:00 to 18:00 rule."
-    },
-    {
-     "file": "skills/compliance/sms-sender-ids-and-opt-out.md",
-     "line": 65,
-     "says": "07:00 to 21:00",
-     "becomes": "Add: agency rule 09:00 to 18:00."
-    },
-    {
-     "file": "skills/crm-email/playbooks/sms-marketing.md",
-     "line": 32,
-     "says": "09:00 to 18:00",
-     "becomes": "Holds."
-    }
-   ]
-  },
-  {
-   "id": "email-quiet-hours-ramadan",
-   "kind": "conflict",
-   "question": "How late may an email go out in Ramadan?",
-   "answer": [
-    "20:30 to 22:30, nothing after 22:30; outside Ramadan none",
-    "from 21:00 to 08:00."
-   ],
-   "condition": "Reference only: email is not sold.",
-   "authority": [
-    "skills/crm-email/frameworks/flow-timing.md",
-    "(judgment)."
-   ],
-   "date": "2026-12-23",
-   "places": [
-    {
-     "file": "skills/crm-email/examples/rimal-roastery-flows.md",
-     "line": 81,
-     "says": "Ramadan sends 21:00 to 23:00",
-     "becomes": "20:30 to 22:30."
-    },
-    {
-     "file": "skills/crm-email/frameworks/flow-timing.md",
-     "line": 27,
-     "says": "20:30 to 22:30",
-     "becomes": "Holds."
-    }
-   ]
+   "places": []
   },
   {
    "id": "hreflang-codes",

@@ -43,7 +43,7 @@ reviewers.
    - landing page, flow and wireframes, 2 languages: 8 to 12 h; high
      fidelity of 5 sections: 8 to 14 h
    - logo from signed identity into a kit: 6 to 10 h
-   - print piece (flyer, poster) with printer rounds: 5 to 8 h
+   - print piece (card, letterhead) with printer rounds: 5 to 8 h
    - pack with dieline and finishes: 12 to 24 h, plus proofs
    - usability check (heuristic and brief): 3 to 4 h
    - design-system audit and kit: 20 to 40 h
@@ -197,7 +197,7 @@ Label layout: trim 100 x 70 mm, 3 mm bleed (106 x 76 mm), live area 3
 mm inside trim. Reserve a data panel for every mandatory word: net
 weight, origin, dates and the others in Arabic and English, with the
 type floors in
-[packaging and finishing](../frameworks/packaging-and-finishing.md),
+[print finishing](../frameworks/print-finishing.md),
 tested with the real strings, not placeholder text.
 
 Decisions: "pure" and "doctor recommended" are not shown: the first is

@@ -86,14 +86,14 @@ describe("effort record", () => {
     await w.host.call("task_update", { client: CLIENT, task: w.task.id,
       status: "done" });
     const ops = await runFor(r, "operations-manager", "start",
-      "ops-review");
+      "usage-report");
     const a = ASK(await ops.host.call("artifact_read", { client: CLIENT,
-      artifact: "ops-review", part: { kind: "effort",
+      artifact: "usage-report", part: { kind: "effort",
         period: "2026-12-01-31d" } }));
     expect(a.ok).toBe(true);
     expect(a.output.total.tasks).toBe(1);
     const no = ASK(await w.host.call("artifact_read", { client: CLIENT,
-      artifact: "ops-review", part: { kind: "effort" } }));
+      artifact: "usage-report", part: { kind: "effort" } }));
     expect(no.ok).toBe(false);
   });
 });

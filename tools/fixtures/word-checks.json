@@ -13,7 +13,6 @@
     "packages/brand-kit/src/checks.ts",
     "packages/business-kit/src/types.ts",
     "packages/client-api/src/schemas.ts",
-    "packages/connect-email/src/domain.ts",
     "packages/connect-linkedin/src/media.ts",
     "packages/connect-meta/src/dm-ops.ts",
     "packages/connect-meta/src/media.ts",

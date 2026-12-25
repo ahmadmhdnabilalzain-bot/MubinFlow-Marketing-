@@ -18,9 +18,7 @@ gate record.
    [compliance](../../../compliance/SKILL.md) for the rule.
 6. People pass: [representation](representation.md) grid.
 7. Season pass: [seasons](uae-season-codes.md) and the calendar.
-8. Capacity pass, only for a client's own team:
-   [studio capacity](studio-capacity.md); the check reads the hours.
-9. Write the hand-in.
+8. Write the hand-in.
 
 ## Hand-in template
 

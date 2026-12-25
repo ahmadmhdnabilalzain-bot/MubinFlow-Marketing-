@@ -7,6 +7,7 @@ import { layout, lockupNames } from "../src/lockups";
 import { drawnOptions } from "../src/letterforms";
 import { contrast } from "../src/colour";
 import { sidra } from "./brands";
+import held from "../../../org/client-arabic/held.json";
 
 const lockups = (id: typeof sidra) =>
   lockupNames(id).map((n) => layout(id, n));
@@ -81,7 +82,11 @@ describe("Arabic edition of the guide", () => {
     const { leftovers } = await import("../src/guide-ar");
     const names = [sidra.name, ...sidra.palette.map((c) => c.name),
       ...sidra.palette.map((c) => c.id)];
-    expect(leftovers(ar, names)).toEqual([]);
+    // a line held in English until its Arabic is gated (4wa) stays English
+    const waiting = Object.values(held.lines["brand-guide"])
+      .map((p) => p.join(""));
+    expect(leftovers(ar, names).filter((t) => !waiting.includes(t)))
+      .toEqual([]);
   });
   it("keeps the English guide in English", () => {
     expect(guideHtml(sidra, lockups(sidra))).not.toContain("دليل الهوية");

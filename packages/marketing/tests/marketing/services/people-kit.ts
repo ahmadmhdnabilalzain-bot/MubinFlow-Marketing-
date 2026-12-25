@@ -30,7 +30,7 @@ function expand(v: unknown): unknown {
 /** The plan screen's documents, each as a signed-off, unreleased,
  * unapproved document of the client. */
 export const PLAN_DOCS = ["budget-allocation", "creative-direction",
-  "content-calendar", "community-rules", "lifecycle-map",
+  "content-calendar", "community-rules",
   "paid-media-plan"] as const;
 
 /** The fixture's reviews, one by each reviewer the catalogue now names

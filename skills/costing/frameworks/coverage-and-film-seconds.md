@@ -99,8 +99,6 @@ counts it once for the whole film.
   to the whole; say so.
 - A film of 3D or Blender shots: GPU time, not this rule
   ([GPU lines](gpu-render-lines.md)).
-- Plates from a live shoot are not generated: they carry no ratio
-  ([hybrid](hybrid-shoot-and-quotes.md)).
 
 ## Rivals' films, read once (LEDGER 4fa)
 Watching a rival's video is a Gemini read of that film, once. It is

@@ -103,7 +103,7 @@ of work; learn the technique, never copy the design.
 - [Logos and identities, studied](library/logos/index.md): read
   when making or judging a logo, wordmark, monogram or bilingual
   mark.
-- [Profiles, brochures and reports](library/profiles/index.md):
+- [Studied books](library/profiles/index.md):
   29 studied pieces and ten patterns; read before making one.
 - [Business cards by business category](library/cards/index.md): read
   when designing or judging a business card or a stationery set.

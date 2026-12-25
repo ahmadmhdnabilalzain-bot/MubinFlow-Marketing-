@@ -49,8 +49,7 @@ floor: cash must stay above 1.5 months of fixed cost and model cost
    example: "if client A gives notice, freeze the two open hires the
    same day, ask three others for early renewal, draw on an
    overdraft the owner has opened" [judgment].
-6. Decide the early warning: a monthly line in the
-   [agency scorecard](../../templates/agency-scorecard.md) showing
+6. Decide the early warning: a monthly line showing
    top-client share and receivables over 45 days.
 7. Revisit twice a year, and when a trigger fires.
 

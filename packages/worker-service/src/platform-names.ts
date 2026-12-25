@@ -1,6 +1,6 @@
 // Platform names in what a client reads. They stay in Latin letters in
 // both languages (Facebook, Instagram, TikTok, Google, Snapchat,
-// LinkedIn, X, Pinterest): the way the owner's clients write them. The
+// LinkedIn, X, Reddit): the way the owner's clients write them. The
 // lines live in the gated store (group `platforms`); only the joining
 // word between two names is Arabic.
 import { marketingClientLine } from "@payroll/contract";
@@ -10,7 +10,7 @@ export type Words = { en: string; ar: string };
 
 /** The platforms an ads order can name. */
 export const PLATFORM_KEYS = ["meta", "tiktok", "google", "snapchat",
-  "linkedin", "x", "pinterest"] as const;
+  "linkedin", "x", "reddit"] as const;
 
 /** One platform's name, or undefined when it is not one of ours. */
 export const platformName = (p: string): Words | undefined =>

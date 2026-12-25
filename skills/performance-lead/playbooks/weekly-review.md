@@ -8,7 +8,7 @@ rules read [S20904]; the cadence, 10 per cent, 15 per cent, 3-day and
 the weekend is complete; Sunday evening is wrong because Friday and
 Saturday conversions are still arriving).
 **Inputs.** `performance-report` and `performance-dashboard` from the analyst,
-`lifecycle-report` from the Conversion Specialist, `paid-report`,
+the client's lead report, `paid-report`,
 `ranking-report`,
 specialists' notes, the change log, `budget-allocation`, the lead-quality
 feed.
@@ -28,8 +28,7 @@ feed.
 2. **Check pacing and anomalies.** Pacing ratio per channel; any
    alert fired ([risk controls](../frameworks/risk-controls.md)). A
    channel above plan is reported with the rule in
-   [over-delivery](
-   ../frameworks/guaranteed-buy-pacing.md#reporting-over-delivery);
+   [over-delivery](../frameworks/risk-controls.md#reporting-over-delivery);
    platform limits behind it are in
    [platform specs, ads](../../platform-specs/SKILL.md).
 3. **Check data lag.** Google reports a conversion against the day of

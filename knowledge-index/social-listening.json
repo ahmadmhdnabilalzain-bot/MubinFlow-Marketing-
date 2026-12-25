@@ -150,7 +150,7 @@
   ]},
   {"file":
    "reading-results.md",
-   "hash":"f4e0beafe2",
+   "hash":"6713a6c880",
    "tags":[
    "share","clusters","posts","reading","test","tool","topic","voice"
   ],"sections":[
@@ -276,7 +276,7 @@
   ]},
   {"file":
    "voice-of-customer-synthesis.md",
-   "hash":"39234e87c8",
+   "hash":"3d8267e289",
    "tags":[
    "reviews","read","items","arabic","counting","client","line","report"
   ],"sections":[
@@ -285,14 +285,14 @@
    [23,2,"Step 1: set the sample"],
    [44,2,"Step 2: extract from each item"],
    [63,2,"Step 3: cluster and rate"],
-   [83,2,"Bias to name in every report"],
-   [95,2,"Use the words, not the phrasing"],
-   [109,2,"Report format"],
-   [117,2,"Failure modes"]
+   [82,2,"Bias to name in every report"],
+   [94,2,"Use the words, not the phrasing"],
+   [108,2,"Report format"],
+   [116,2,"Failure modes"]
   ]},
   {"file":
    "worked-example.md",
-   "hash":"a4f524e95e",
+   "hash":"2f75da6c72",
    "tags":[
    "read","posts","clinic","share","سحاب","first","english","query"
   ],"sections":[

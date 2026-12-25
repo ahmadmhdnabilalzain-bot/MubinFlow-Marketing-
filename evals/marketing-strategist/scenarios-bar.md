@@ -18,12 +18,6 @@ visits and by customers". You have web reading and no paid traffic tool.
 Task: say what you can read, what you cannot, and write the market read
 and the request to the person who has the tool.
 
-## Scenario B3: lifecycle plan for an unused list (Tharwa Advisory)
-
-Input: 1,900 contacts never emailed, no consent record, average client
-AED 30,000 a year, clients stay 3.4 years. Task: write the lifecycle
-strategy and the brief for the Conversion Specialist.
-
 ## Scenario B4: where does demand leak (Sahaab Skin Clinic)
 
 Input: the booking page on a phone is about 2.6 MB, largest element at
@@ -34,9 +28,9 @@ diagnose the leaks and set the order of work.
 ## Scenario B5: prove it worked (Rimal Roastery)
 
 Input: month six; revenue is up; the founder says "the ads did it". A
-price rise and an Eid fell in the period; a 10 per cent holdout of the
-email list was kept. Task: write the structure of the effectiveness case
-and say which claims you can and cannot make.
+price rise and an Eid fell in the period; a 10 per cent holdout area was kept.
+Task: write the structure of the effectiveness case and say which claims you
+can and cannot make.
 
 ## Scenario B6: thought leadership and a bank partner (Tharwa Advisory)
 

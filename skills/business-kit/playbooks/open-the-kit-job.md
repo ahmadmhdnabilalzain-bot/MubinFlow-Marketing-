@@ -2,9 +2,10 @@
 
 ## Trigger
 
-A client's order includes kit items (the business cards, email signatures and
-stamp of the logo package, or a profile and kit order), paid in full, and the
-plan names a kit list. Run this before any layout. It decides what is made, in
+A client's order includes kit items (the business cards, email signatures,
+stamp, letterhead and presentation of the logo service), paid in full, and
+the plan names a kit list. Run this before any layout. It decides what is
+made, in
 which languages, from which identity, and what waits.
 
 ## Inputs
@@ -46,8 +47,8 @@ client's licence documents and logo files, if any.
    starts (5bf); none is added or dropped. Where both were chosen, see
    [bilingual options](../frameworks/bilingual-options.md). Done when
    each item has its edition type recorded.
-5. Fix the order of work: data sheet, confirm gate, copy, profile, then
-   the kit as a set, so items reuse the profile's approved colours, type
+5. Fix the order of work: data sheet, confirm gate, copy, then the
+   kit as a set, so items reuse the approved colours, type
    and mark. Done when the order is in the job note.
 6. Collect printers: for each printed item, ask who prints and get the
    printer's spec sheet before building, as the
@@ -81,14 +82,13 @@ client's licence documents and logo files, if any.
 
 ## Decision points
 
-- Client has no identity and no money for one: the profile and kit still
-  need a mark. Do not draw one here; route to the logo service and tell
+- Client has no identity and no money for one: the kit still needs a
+  mark. Do not draw one here; route to the logo service and tell
   the client plainly that the kit starts when the identity is signed.
 - Kit list names more than the order: tell the account manager now;
   the extra is a new order, paid in advance.
-- Client wants an item this pack has no playbook for (a calendar, a
-  menu): it is a design job, not a kit item; ask the Creative Director
-  whether the graphic designer takes it.
+- Client wants an item this pack has no playbook for: we do not make it; say
+  so and tell the account manager.
 - Client wants IDML of their job or INDD: not promised; offer PDF, SVG,
   EPS, DOCX, PPTX, our own IDML templates, fonts and licences ([editable
   sources](deliver-editable-sources.md)).

@@ -72,9 +72,8 @@ Do these before anything else; most "discrepancies" end here.
   third-party count as normal; and a gap under 2% where its own
   tag type coordinates counting [S300][S302].
 - A common agency rule is a 10% tolerance on billed units
-  [judgment]. Write the tolerance and the tie-break on the IO
-  ([order terms](insertion-order.md)): for example, bill on the
-  agency's third-party ad server count if the gap is over 10%.
+  [judgment]. Write the tolerance and the tie-break in the plan before
+  launch.
 - Above tolerance: escalate while the campaign is live. Platform
   support will not investigate discrepancies after the campaign with
   little data [S300][S302].
@@ -94,6 +93,5 @@ Do these before anything else; most "discrepancies" end here.
   ([rule design](api-automation.md)).
 - Disputing a 6% gap on 5,000 units: the cost of argument is more than
   the value. Pay the billed count within tolerance and move on.
-- Choosing the lower count when the contract names the publisher's.
-  Read the IO first.
+- Choosing the lower count when the platform's count is the one billed.
 - Calling fraud when the cause is a missing cache-buster.

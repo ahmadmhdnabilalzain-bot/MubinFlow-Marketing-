@@ -26,6 +26,8 @@ import { CACHE_ENV, claudeUnits, runUnits, sdkSystem }
 import { PIN_ENV, pinned, takenFrom }
   from "../../../tools/lib/claude-pair.mjs";
 import { cleanEnv } from "./env";
+import { heldStart }
+  from "../../../tools/lib/no-live-model.mjs";
 import { serviceIds } from "./pack-scope";
 import { createRunner } from "./runner";
 import { sdkSession } from "./sdk-session";
@@ -160,15 +162,17 @@ async function plain(c: MarketingClaudeMemberConfig,
   const hang = setTimeout(() => ctl.abort(),
     askLimits(c, a.phase).maxSeconds * 1000);
   try {
+    const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
+      ...CACHE_ENV, ...PIN_ENV });
     const q = query({ prompt: a.prompt, options: { model: c.model,
       systemPrompt: sdkSystem(a.system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
       settings: { disableBundledSkills: true },
       abortController: ctl,
-      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
-        ...CACHE_ENV, ...PIN_ENV }),
-      ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}) } });
+      env,
+      ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}),
+      ...heldStart(c.exe, env) } });
     for await (const m of q) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {

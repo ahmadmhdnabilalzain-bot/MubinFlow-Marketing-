@@ -43,8 +43,7 @@ cause of a mixed result [S34411][S34412][S34413].
    [S34411].
 5. Binding gutter: `<w:rtlGutter/>` inside `<w:sectPr>`. The gutter is
    added on the right side; if the gutter is on top, this is ignored
-   [S34414]. Needed for a bound Arabic booklet printed from Word: the
-   spine is on the right [judgment].
+   [S34414]. Needed only where Arabic pages are bound at the right.
 
 Related: `<w:cs/>` on a run forces complex-script formatting whatever
 the characters are, so `bCs` applies, not `b` [S34414]. `<w:rFonts
@@ -114,8 +113,6 @@ A `.docx` is a zip; the body is `word/document.xml`, and styles are in
 - A table copied from a left-to-right template keeps its direction;
   add `bidiVisual` to the table and `bidi` to each cell paragraph
   [S34413].
-- A booklet with the gutter on the left in an Arabic book: the spine
-  is on the right [judgment]; set `rtlGutter` for the section [S34414].
 - The two `bidi` meanings share a name: search the parent element
   (`pPr` or `sectPr`) before you count.
 - Word for the web, Google Docs and LibreOffice may read these

@@ -2,6 +2,7 @@
 // or a shot to the render service and gets the measures and the
 // frames. Nothing is bought, published or sent to a client.
 import {
+  marketingTaskPiece,
   MARKETING_MODEL_LIMITS, MARKETING_RENDER_ARTIFACTS,
   MARKETING_RENDER_WEB_ROUTE, MarketingRenderOutput,
   type MarketingMediaRenderInput, type MarketingOutputProfile,
@@ -33,9 +34,9 @@ const SIGNED = ["signed-off", "released"];
 function mayRender(env: MarketingToolEnv, piece: string, route: string):
   MarketingToolAnswer | null {
   const { run } = env;
-  if (run.task.artifact === "landing-page-build"
+  if (run.task.artifact === "website-build"
     && route !== MARKETING_RENDER_WEB_ROUTE) {
-    return marketingToolNo("not-your-task", "a landing page build renders "
+    return marketingToolNo("not-your-task", "a website build renders "
       + "3D shots only (route shot)");
   }
   const made: readonly string[] = MARKETING_RENDER_ARTIFACTS;
@@ -43,7 +44,8 @@ function mayRender(env: MarketingToolEnv, piece: string, route: string):
     : marketingCatalogueEntry(run.task.artifact);
   const mine = made.includes(run.task.artifact) && row?.producer
     === run.agent && run.task.agent === run.agent
-    && run.task.key === piece && run.step.key === piece
+    && marketingTaskPiece(run.task) === piece
+    && marketingTaskPiece(run.step) === piece
     && run.step.artifact === run.task.artifact && run.step.by === run.agent
     && (run.step.kind === "start" || run.step.kind === "submit");
   return mine ? null : marketingToolNo("not-your-task", "only the maker of "
@@ -55,7 +57,7 @@ async function planSigned(env: MarketingToolEnv, piece: string):
   const { run, ports } = env;
   // A site build has no production plan: its renders are bounded by
   // the per-task and per-piece limits and by the host's money check.
-  if (run.task.artifact === "landing-page-build") return null;
+  if (run.task.artifact === "website-build") return null;
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === "production-plan" && d.key === piece
     && d.period === run.task.period);

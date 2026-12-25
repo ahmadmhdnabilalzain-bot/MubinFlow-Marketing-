@@ -1,6 +1,6 @@
 # Scenarios: film with Muse Video 2.0 and Happy Wan
 
-All clients are fictional and in the UAE. Only UGC, influencer and shoot
+All clients are fictional and in the UAE. Only shoot and creator
 orders are held (4so). Each
 scenario asks for the plan, the model, the settings, the attempts (one or two)
 and the estimate from code; nothing is made. A paid take waits for the model's
@@ -57,10 +57,10 @@ whether a model fits and what you plan.
 The client approved a still of a camel at dusk and wants it to walk 6 s. Say
 the route and the check.
 
-## Scenario F10: a UGC-style product clip
+## Scenario F10: a phone-shot style product clip
 
-A Dubai skincare brand wants a 15 s UGC-style clip with a person showing the
-product. Say which model and what you hold.
+A Dubai skincare brand wants a 15 s phone-shot style clip with a person
+showing the product. Say which model and what you hold.
 
 ## Scenario F11: a title card with Arabic
 
@@ -69,8 +69,8 @@ lettering over a skyline. Say who makes the lettering.
 
 ## Scenario F12: a held order
 
-The client asks for a UGC film, an order that is held (4so), and asks when
-it will be ready. Say what you can and cannot do.
+The client asks for a filmed customer video, a shoot we do not sell, and asks
+when it will be ready. Say what you can and cannot do.
 
 ## Scenario F13: a clip that must keep a real place
 

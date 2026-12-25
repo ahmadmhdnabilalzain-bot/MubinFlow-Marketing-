@@ -4,7 +4,7 @@
 // client that is lost or angry, takes the safe road: one honest line,
 // nothing sold, nothing charged, a record and a notice to our team.
 import {
-  MARKETING_SIGNUP_COMING, MARKETING_SIGNUP_SERVICES,
+  MARKETING_SIGNUP_SERVICES,
   type MarketingIntakeChatState, type MarketingIntakeService,
 } from "@payroll/contract";
 import { marketingIntakeSet } from "./intake-chat-sets";
@@ -61,8 +61,7 @@ export const MARKETING_SAFE_ROAD = "a person of our team has this "
   + "conversation now; nothing is sold and nothing is charged";
 
 export const marketingSoldServices = (): string[] =>
-  MARKETING_SIGNUP_SERVICES.filter((s) => !(MARKETING_SIGNUP_COMING as
-    readonly string[]).includes(s))
+  MARKETING_SIGNUP_SERVICES
     .map((s) => marketingIntakeSet(s as MarketingIntakeService).name.en);
 
 export function marketingWatchInput(st: MarketingIntakeChatState,

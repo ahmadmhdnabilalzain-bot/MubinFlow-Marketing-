@@ -27,7 +27,7 @@ and restate nothing from it.
   A network that takes only GIF is not served; other banners stay under
   weight and loop limits (see banners playbook).
 - PDF: print and documents; PDF/X for print (see print basics).
-- TIFF: a wrapper for raster data, used for print vendors and archival
+- TIFF: a wrapper for raster data, used for printers and archival
   masters, never for social or web (see the cut-outs and masters
   framework) [S67].
 
@@ -105,4 +105,4 @@ double compressed.
 - AVIF: a web page with a fallback in place. Misfit: any upload to a
   social platform.
 - SVG: logo and icon. Misfit: a photograph.
-- TIFF: a print vendor or archive master. Misfit: web and social.
+- TIFF: a printer or archive master. Misfit: web and social.

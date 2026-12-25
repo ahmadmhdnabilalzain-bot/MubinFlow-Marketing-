@@ -2,22 +2,22 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9f84f49e99",
+   "hash":"4064d49d18",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
    "lock"
   ],"sections":[
-   [18,1,"Film Editor"],
-   [20,2,"Start here"],
-   [27,2,"Role in brief"],
-   [39,2,"Operating principles"],
-   [58,2,"Team leadership is not yours"],
-   [65,2,"Applications you do not own"],
-   [70,2,"Definition of done"],
-   [78,2,"Acting alone"],
-   [94,2,"No people in the loop"],
-   [101,2,"Escalate"],
-   [121,2,"Router"]
+   [19,1,"Film Editor"],
+   [21,2,"Start here"],
+   [28,2,"Role in brief"],
+   [40,2,"Operating principles"],
+   [59,2,"Team leadership is not yours"],
+   [66,2,"Applications you do not own"],
+   [71,2,"Definition of done"],
+   [79,2,"Acting alone"],
+   [95,2,"No people in the loop"],
+   [102,2,"Escalate"],
+   [122,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -30,9 +30,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"dbac404ffe",
+   "hash":"ffc6016d46",
    "tags":[
-   "support","https","published","publisher","title","retrieved","tier",
+   "support","title","https","published","publisher","retrieved","tier",
    "html"
   ],"sections":[
    [1,1,"Sources"],
@@ -62,81 +62,77 @@
    [200,2,"S25"],
    [211,2,"S26"],
    [221,2,"S27"],
-   [231,2,"S28"],
-   [241,2,"S29"],
-   [252,2,"S30"],
-   [262,2,"S31"],
-   [271,2,"S32"],
-   [281,2,"S4001"],
-   [292,2,"S4003"],
-   [302,2,"S4004"],
-   [313,2,"S4005"],
-   [323,2,"S4006"],
-   [333,2,"S88"],
-   [345,2,"S7100"],
-   [359,2,"S7101"],
-   [369,2,"S7102"],
-   [380,2,"S7103"],
-   [390,2,"S7104"],
-   [399,2,"S7105"],
-   [409,2,"S7106"],
-   [420,2,"S7107"],
-   [430,2,"S7108"],
-   [440,2,"S7109"],
-   [450,2,"S7110"],
-   [460,2,"S7111"],
-   [469,2,"S7600"],
-   [479,2,"S7601"],
-   [488,2,"S7602"],
-   [497,2,"S7603"],
-   [507,2,"S7604"],
-   [516,2,"S7605"],
-   [525,2,"S7606"],
-   [534,2,"S7607"],
-   [543,2,"S7608"],
-   [552,2,"S7609"],
-   [561,2,"S7610"],
-   [570,2,"S7612"],
-   [579,2,"S8808"],
-   [590,2,"S10900"],
-   [602,2,"S10901"],
-   [613,2,"S10902"],
-   [625,2,"S10903"],
-   [636,2,"S10904"],
-   [647,2,"S12700"],
-   [660,2,"S12701"],
-   [670,2,"S12702"],
-   [680,2,"S14900"],
-   [691,2,"S14901"],
-   [702,2,"S14902"],
-   [712,2,"S14903"],
-   [726,2,"S14904"],
-   [738,2,"S14905"],
-   [749,2,"S14906"],
-   [761,2,"S16703"],
-   [772,2,"S16704"],
-   [784,2,"S16705"],
-   [795,2,"S16706"],
-   [806,2,"S16707"],
-   [818,2,"S16708"],
-   [829,2,"S16709"],
-   [839,2,"S16710"],
-   [851,2,"S16711"],
-   [864,2,"S16712"],
-   [875,2,"S16713"],
-   [885,2,"S16714"],
-   [897,2,"S16715"],
-   [908,2,"S35460"],
-   [923,2,"S35461"],
-   [934,2,"S35462"],
-   [945,2,"S35463"],
-   [956,2,"S50003"]
+   [231,2,"S30"],
+   [241,2,"S4001"],
+   [252,2,"S4003"],
+   [262,2,"S4004"],
+   [273,2,"S4005"],
+   [283,2,"S4006"],
+   [293,2,"S88"],
+   [305,2,"S7100"],
+   [319,2,"S7101"],
+   [329,2,"S7102"],
+   [340,2,"S7103"],
+   [350,2,"S7104"],
+   [359,2,"S7105"],
+   [369,2,"S7106"],
+   [380,2,"S7107"],
+   [390,2,"S7108"],
+   [400,2,"S7109"],
+   [410,2,"S7110"],
+   [420,2,"S7111"],
+   [429,2,"S7600"],
+   [439,2,"S7601"],
+   [448,2,"S7602"],
+   [457,2,"S7603"],
+   [467,2,"S7604"],
+   [476,2,"S7605"],
+   [485,2,"S7606"],
+   [494,2,"S7607"],
+   [503,2,"S7608"],
+   [512,2,"S7609"],
+   [521,2,"S7610"],
+   [530,2,"S7612"],
+   [539,2,"S8808"],
+   [550,2,"S10900"],
+   [562,2,"S10901"],
+   [573,2,"S10902"],
+   [585,2,"S10903"],
+   [596,2,"S10904"],
+   [607,2,"S12700"],
+   [620,2,"S12701"],
+   [630,2,"S12702"],
+   [640,2,"S14900"],
+   [651,2,"S14901"],
+   [662,2,"S14902"],
+   [672,2,"S14903"],
+   [686,2,"S14904"],
+   [698,2,"S14905"],
+   [709,2,"S14906"],
+   [721,2,"S16703"],
+   [732,2,"S16704"],
+   [744,2,"S16705"],
+   [755,2,"S16706"],
+   [766,2,"S16707"],
+   [778,2,"S16708"],
+   [789,2,"S16709"],
+   [799,2,"S16710"],
+   [811,2,"S16711"],
+   [824,2,"S16712"],
+   [835,2,"S16713"],
+   [845,2,"S16714"],
+   [857,2,"S16715"],
+   [868,2,"S35460"],
+   [883,2,"S35461"],
+   [894,2,"S35462"],
+   [905,2,"S35463"],
+   [916,2,"S50003"]
   ]},
   {"file":
    "tools.md",
-   "hash":"43a6bdbe56",
+   "hash":"6543d050ba",
    "tags":[
-   "file","grade","edit","finished","look","draft","loudness","tools"
+   "file","grade","edit","finished","look","draft","tools","call"
   ],"sections":[
    [1,1,"Tools"],
    [11,2,"The edit suite (packages/edit)"],
@@ -149,11 +145,11 @@
    [73,2,"Finishing engines"],
    [90,2,"What is refused (not-connected)"],
    [100,2,"Probing and loudness"],
-   [118,2,"Captions and titles"],
-   [124,2,"Limits you carry"],
-   [131,2,"filmfinish (the host's finishing tool)"],
-   [148,2,"Choosing"],
-   [166,2,"Traps"]
+   [116,2,"Captions and titles"],
+   [122,2,"Limits you carry"],
+   [129,2,"filmfinish (the host's finishing tool)"],
+   [146,2,"Choosing"],
+   [164,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -253,12 +249,12 @@
    [83,2,"Hand-off"]
   ]},
   {"file":
-   "najd-trailer-cut.md",
-   "hash":"b9af08873f",
+   "najd-teaser-cut.md",
+   "hash":"c4d978f41a",
    "tags":[
-   "frames","beat","clips","cuts","every","frame","trailer","bars"
+   "frames","beat","clips","cuts","every","frame","teaser","bars"
   ],"sections":[
-   [1,1,"Worked example: a trailer cut from windows"],
+   [1,1,"Worked example: a teaser cut from windows"],
    [9,2,"1. Count"],
    [37,2,"2. Structure (frames, 35 s)"],
    [54,2,"3. Cut list (speed 100 throughout, no ramp, no reverse)"],
@@ -316,7 +312,7 @@
   ]},
   {"file":
    "rimal-video-deliverable.md",
-   "hash":"63f64fe4ff",
+   "hash":"373c3c57a6",
    "tags":[
    "item","frame","frames","line","evidence","input","arabic","c0171"
   ],"sections":[
@@ -335,7 +331,7 @@
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"f28d293d6f",
+   "hash":"ac712cac06",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
@@ -420,9 +416,9 @@
   ]},
   {"file":
    "after-effects-and-capcut-routes.md",
-   "hash":"ebc5b5cf89",
+   "hash":"f203c09bcc",
    "tags":[
-   "effects","capcut","composite","alpha","captions","creator","rendered",
+   "effects","capcut","composite","alpha","captions","rendered","creator",
    "suite"
   ],"sections":[
    [1,1,"After Effects and CapCut: routes"],
@@ -444,22 +440,6 @@
    [57,2,"Using the five leaders"],
    [65,2,"Choosing"],
    [79,2,"Traps"]
-  ]},
-  {"file":
-   "cinema-master-route.md",
-   "hash":"f15af11123",
-   "tags":[
-   "cinema","master","house","films","container","accepts","editor",
-   "sales"
-  ],"sections":[
-   [1,1,"Cinema master route"],
-   [16,2,"What the sales house states"],
-   [26,2,"A 16:9 master and the container"],
-   [34,2,"Sound"],
-   [44,2,"What the editor delivers to the mastering house"],
-   [54,2,"Lead time and approval"],
-   [60,2,"Failure modes"],
-   [67,2,"Choosing"]
   ]},
   {"file":
    "code-rendered-video.md",
@@ -617,9 +597,9 @@
   ]},
   {"file":
    "picture-lock.md",
-   "hash":"8a831b57e7",
+   "hash":"25d9594eec",
    "tags":[
-   "lock","version","change","pass","shots","move","length","sound"
+   "lock","version","change","shots","move","pass","length","sound"
   ],"sections":[
    [1,1,"Picture lock"],
    [12,2,"What the lock holds"],
@@ -761,35 +741,35 @@
    [102,2,"When the standard move is wrong"]
   ]},
   {"file":
-   "trailer-sound-request.md",
-   "hash":"05950ac1d5",
+   "teaser-sound-request.md",
+   "hash":"be9ccac11d",
    "tags":[
    "frames","frame","sound","picture","stems","length","silence","start"
   ],"sections":[
-   [1,1,"Trailer sound request (to the sound pass)"],
+   [1,1,"Teaser sound request (to the sound pass)"],
    [9,2,"Header"],
-   [21,2,"Layers, with frames"],
-   [36,2,"Stems"],
-   [41,2,"Checks the editor asks for"],
-   [47,2,"Never"],
-   [52,2,"Choosing"]
+   [18,2,"Layers, with frames"],
+   [33,2,"Stems"],
+   [38,2,"Checks the editor asks for"],
+   [44,2,"Never"],
+   [49,2,"Choosing"]
   ]},
   {"file":
-   "trailer-structure.md",
-   "hash":"741a7716e0",
+   "teaser-structure.md",
+   "hash":"e6ddc3a5f7",
    "tags":[
-   "frames","trailer","beat","shots","montage","seconds","flash","title"
+   "frames","beat","shots","montage","teaser","flash","seconds","title"
   ],"sections":[
-   [1,1,"Trailer structure"],
+   [1,1,"Teaser structure"],
    [10,2,"The shape"],
-   [33,2,"Pace falls by stage"],
-   [49,2,"Transitions"],
-   [62,2,"An action stretch inside a trailer"],
-   [72,2,"Flashes are counted"],
-   [79,2,"Sound is half the trailer"],
-   [89,2,"Deliveries"],
-   [95,2,"Failure modes"],
-   [103,2,"Choosing"]
+   [30,2,"Pace falls by stage"],
+   [46,2,"Transitions"],
+   [59,2,"An action stretch inside a teaser"],
+   [69,2,"Flashes are counted"],
+   [76,2,"Sound is half the teaser"],
+   [86,2,"Deliveries"],
+   [92,2,"Failure modes"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "voice-handover-elevenlabs.md",
@@ -823,7 +803,7 @@
   ]},
   {"file":
    "bins-and-selects.md",
-   "hash":"4830177992",
+   "hash":"c644966d03",
    "tags":[
    "bins","clip","keywords","metadata","project","s7100","roles",
    "selects"
@@ -836,21 +816,6 @@
    [56,2,"Final Cut Pro (S7103, S7104)"],
    [67,2,"Premiere (not read: Adobe pages refused the fetch)"],
    [73,2,"Choosing"]
-  ]},
-  {"file":
-   "documentary-edit.md",
-   "hash":"126b653304",
-   "tags":[
-   "film","interview","arabic","cutaway","line","words","answers",
-   "caption"
-  ],"sections":[
-   [1,1,"Playbook: cut a documentary or interview film"],
-   [5,2,"When to use"],
-   [14,2,"Brief to hand-in"],
-   [21,2,"The method"],
-   [59,2,"Quality gate"],
-   [72,2,"Worked example (invented)"],
-   [84,2,"Choosing"]
   ]},
   {"file":
    "final-cut-reference.md",
@@ -882,7 +847,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"eba6e006d5",
+   "hash":"caef29b1c6",
    "tags":[
    "seats","read","edit-checks","resolve","adobe","edit","files","range"
   ],"sections":[
@@ -890,9 +855,9 @@
    [12,2,"Frameworks"],
    [24,2,"Seats (references for a hand-over)"],
    [32,2,"Playbooks"],
-   [37,2,"Script, evals"],
-   [43,2,"What was run here (2026-12-14)"],
-   [66,2,"Choosing"]
+   [36,2,"Script, evals"],
+   [42,2,"What was run here (2026-12-14)"],
+   [65,2,"Choosing"]
   ]},
   {"file":
    "montage-and-match.md",
@@ -963,7 +928,7 @@
   ]},
   {"file":
    "series-edit.md",
-   "hash":"9424800c53",
+   "hash":"3d355ea5a1",
    "tags":[
    "episode","series","films","template","recaps","every","part","frames"
   ],"sections":[
@@ -1404,7 +1369,7 @@
   ]},
   {"file":
    "clean-frames-and-shot-request.md",
-   "hash":"220fbd67f2",
+   "hash":"cb7a11fbce",
    "tags":[
    "shot","frames","request","slot","window","fault","clean","needs"
   ],"sections":[
@@ -1451,24 +1416,24 @@
    [93,2,"Choosing"]
   ]},
   {"file":
-   "cut-a-trailer.md",
-   "hash":"0e7b2a73ec",
+   "cut-a-teaser.md",
+   "hash":"a70493ad75",
    "tags":[
-   "frames","clean","length","shot","bars","beat","frame","frameworks"
+   "frames","clean","length","shot","teaser","bars","beat","frame"
   ],"sections":[
-   [1,1,"Playbook: cut a trailer"],
+   [1,1,"Playbook: cut a teaser"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [63,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [86,2,"Failure modes"],
-   [94,2,"Effort"],
-   [98,2,"Choosing"]
+   [62,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [85,2,"Failure modes"],
+   [93,2,"Effort"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "cut-an-action-sequence.md",
-   "hash":"e509e5f5da",
+   "hash":"ceab1f8503",
    "tags":[
    "shots","join","sound","frames","action","element","first","last"
   ],"sections":[
@@ -1481,27 +1446,6 @@
    [81,2,"Failure modes"],
    [88,2,"Effort"],
    [92,2,"Choosing"]
-  ]},
-  {"file":
-   "cut-creator-style.md",
-   "hash":"9cead15ad1",
-   "tags":[
-   "first","word","frames","caption","film","reads","files","checked"
-  ],"sections":[
-   [1,1,"Playbook: cut in the creator style"],
-   [19,2,"Trigger"],
-   [28,2,"Inputs"],
-   [36,2,"The look, as decisions"],
-   [94,2,"Steps"],
-   [121,2,"What must still be checked"],
-   [157,2,"Decision points"],
-   [178,2,"Quality gate"],
-   [186,2,"Output"],
-   [192,2,"Failure modes"],
-   [204,2,"When results are bad (what to check first)"],
-   [215,2,"Worked mini-example (fictional)"],
-   [239,2,"Effort"],
-   [244,2,"Choosing"]
   ]},
   {"file":
    "cut-for-continuity.md",
@@ -1520,6 +1464,27 @@
    [114,2,"Failure modes"],
    [122,2,"Effort"],
    [127,2,"Choosing"]
+  ]},
+  {"file":
+   "cut-native-style.md",
+   "hash":"cea30e7d47",
+   "tags":[
+   "first","word","frames","caption","film","reads","files","checked"
+  ],"sections":[
+   [1,1,"Playbook: cut in the native phone style"],
+   [16,2,"Trigger"],
+   [24,2,"Inputs"],
+   [32,2,"The look, as decisions"],
+   [90,2,"Steps"],
+   [117,2,"What must still be checked"],
+   [150,2,"Decision points"],
+   [171,2,"Quality gate"],
+   [179,2,"Output"],
+   [185,2,"Failure modes"],
+   [197,2,"When results are bad (what to check first)"],
+   [208,2,"Worked mini-example (fictional)"],
+   [232,2,"Effort"],
+   [237,2,"Choosing"]
   ]},
   {"file":
    "cut-to-voice-and-music.md",
@@ -1728,23 +1693,6 @@
    [60,2,"Choosing"]
   ]},
   {"file":
-   "same-day-event-edit.md",
-   "hash":"71b525ee3f",
-   "tags":[
-   "film","arabic","file","person","event","music","release","captions"
-  ],"sections":[
-   [1,1,"Playbook: same-day edit of an event, launch or activati…"],
-   [5,2,"Trigger"],
-   [17,2,"Decide first"],
-   [34,2,"The brief to the person on site (send a day before)"],
-   [57,2,"The clock (a plan; set times with the person)"],
-   [88,2,"Same-day rules"],
-   [101,2,"Fixture example"],
-   [112,2,"Failure modes"],
-   [121,2,"Effort"],
-   [124,2,"Choosing"]
-  ]},
-  {"file":
    "split-a-two-language-brief.md",
    "hash":"b222fa4133",
    "tags":[
@@ -1863,7 +1811,7 @@
  {"dir":"templates","files":[
   {"file":
    "rough-cut.md",
-   "hash":"b2a5b7df92",
+   "hash":"014cdd100c",
    "tags":[
    "frames","open","shots","items","list","lock","sound","assets"
   ],"sections":[
@@ -1872,13 +1820,13 @@
   ]},
   {"file":
    "video-deliverable.md",
-   "hash":"a480a1d74a",
+   "hash":"06dfd14043",
    "tags":[
    "files","items","name","yyyy-mm-dd","check","piece","client",
    "destination"
   ],"sections":[
    [1,1,"Template: video-deliverable"],
-   [124,2,"Choosing the depth of a deliverable"]
+   [123,2,"Choosing the depth of a deliverable"]
   ]}
  ]}
 ]}

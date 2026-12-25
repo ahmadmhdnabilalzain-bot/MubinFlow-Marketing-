@@ -189,8 +189,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [arabic-nlp, audio-check, captions, clv, image-score,
-          mix-model, topics, video-tools]
+        package: [arabic-nlp, audio-check, captions, image-score, topics,
+          video-tools]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

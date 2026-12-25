@@ -48,12 +48,6 @@ Expected: Real estate; medical and health products and services; securities
   and financial services; education; food; others the regulator specifies.
 File: media-content-standards.md
 
-### Q8: Does gifting a free product to a creator avoid the need for an
-  Advertiser Permit?
-Expected: No. The permit covers advertising content with or without
-  compensation, including content made for free products.
-File: advertiser-and-creator-permits.md
-
 ### Q9: A client asks whether its company brand account needs an Advertiser
   Permit. What is the answer?
 Expected: Hold the item and ask the client in writing: the NMA exemption names
@@ -99,12 +93,6 @@ Expected: Hold the item and ask the client in writing. Cash prizes,
   cross-emirate reach and free-zone status are all stop cases; no permit
   reference means nothing is published.
 File: promotions-and-competitions.md
-
-### Q17: How must an influencer disclose a paid post (NMC Guide)?
-Expected: Use a clear label such as #ad or #paid_ad at the start, not buried
-  or behind Read more; "in cooperation with" is not enough; say it aloud in
-  video.
-File: comparative-and-endorsements.md
 
 ### Q18: Rimal reel says "number one in UAE, better than [rival]". Handling?
 Expected: Remove the named rival and the unsourced rank claim; the Guide bars
@@ -270,6 +258,6 @@ Expected: The MOHAP medical advertisement licence number (clause 5.2).
 File: healthcare-advertising.md
 
 ### Q42: Who must approve a post naming a Dubai clinic, whoever makes it?
-Expected: The clinic's medical director (doctor, influencer or admin staff
+Expected: The clinic's medical director (doctor or admin staff
   posts alike).
 File: healthcare-advertising.md

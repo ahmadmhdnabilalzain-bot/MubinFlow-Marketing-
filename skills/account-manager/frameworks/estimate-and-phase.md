@@ -69,15 +69,11 @@ the queue; show the order.
 
 ## Worked example: Daleel annual-contract page, phased
 
-Ask: new landing page, quote form rebuild, Arabic and Urdu versions and
-an email series (not sold: the client's own task). Specialists' likely
-hours: 40 for page and form, 12 for Arabic, 10 for Urdu; account and PM
-time 12.
-Phase 1: page, form and Arabic
-(52 plus 6 account hours = 58); measure: form completion; decision in
-four weeks. Phase 2: Urdu; the emails stay the client's own task. Khalid sees
-the order and the
-gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
+Ask: new landing page, quote form rebuild, Arabic and Urdu versions.
+Specialists' likely hours: 40 for page and form, 12 for Arabic, 10 for Urdu;
+account and PM time 12. Phase 1: page, form and Arabic (52 plus 6 account hours
+= 58); measure: form completion; decision in four weeks. Phase 2: Urdu. Khalid
+sees the order and the gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
 
 ## Failure modes
 

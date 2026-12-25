@@ -57,9 +57,6 @@ the two sources' own pages again before a real delivery. [S20][S21]
 5. A generated sound that is stereo-only has no objects. Tell the
    client that an "immersive" claim is not honest for it.
 
-File and metadata facts for IAMF, BW64 and ADM are in
-[immersive files](immersive-iamf-and-adm.md).
-
 ## Choosing
 
 - Social, web, streaming ads, UAE radio: stereo checked in mono. A
@@ -96,8 +93,7 @@ frame rates and whether it resamples; apply by reading
 that divides the refresh rate. A venue master is made for that venue,
 never converted from another master; the beat grid and cue frames are
 re-derived. A speed change moves the pitch: ratio, cents and tempo
-are stated. Steps and an example:
-[broadcaster spec intake](../playbooks/broadcaster-spec-intake.md).
+are stated. 
 
 ## Decision points
 

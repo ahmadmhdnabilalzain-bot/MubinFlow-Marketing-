@@ -13,7 +13,7 @@ export const SEGMENTS = ["rules", "craft", "taste", "studies",
   "review-bar", "order-steps"];
 
 const W = "website", L = "logo-and-identity", S = "social-content";
-const G = "seo-geo", C = "social-campaigns", U = "ugc-photo-video";
+const G = "seo-geo", C = "social-campaigns", U = "pictures-and-video";
 const ALL = "all";
 const std = (n, services, segment) => ({ match: `docs/standards/${n}`,
   services, ...(segment ? { segment } : {}) });
@@ -76,9 +76,7 @@ const STANDARDS = [
   std("skill-matrix-graphic-designer", [L, S, C], "craft"),
   std("skill-matrix-ppc-specialist", [C], "craft"),
   std("skill-matrix-performance-lead", [C], "craft"),
-  std("skill-matrix-crm-email", [C], "craft"),
   std("skill-matrix-trends", [S, C], "craft"),
-  std("skill-matrix-app-marketing", [W, C], "craft"),
   std("skill-matrix-marketing-analyst", [G, C], "craft"),
   std("skill-matrix-marketing-strategist", [C, S], "craft"),
   ...MATRIX_ALL.map((n) => std(`skill-matrix-${n}`, ALL, "craft")),

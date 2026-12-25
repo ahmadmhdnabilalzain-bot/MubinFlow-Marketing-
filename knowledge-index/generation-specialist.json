@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2d693a635b",
+   "hash":"47d2154aaa",
    "tags":[
    "playbooks","frameworks","prompts","examples","model","plan","picture",
    "film"
@@ -26,7 +26,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"a743160150",
+   "hash":"07bce56a85",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "c2pa"
@@ -37,39 +37,37 @@
    [26,2,"S39"],
    [36,2,"S40"],
    [45,2,"S41"],
-   [54,2,"S94"],
-   [66,2,"S95"],
-   [78,2,"S97"],
-   [89,2,"S135"],
-   [102,2,"S15410"],
-   [112,2,"S15411"],
-   [122,2,"S15412"],
-   [132,2,"S15413"],
-   [141,2,"S15414"],
-   [151,2,"S15415"],
-   [160,2,"S15416"],
-   [169,2,"S15417"],
-   [179,2,"S33205"],
-   [189,2,"S38102"],
-   [199,2,"S38103"],
-   [209,2,"S40201"],
-   [222,2,"S40203"],
-   [234,2,"S40209"],
-   [247,2,"S40210"],
-   [259,2,"S40211"],
-   [272,2,"S40212"],
-   [285,2,"S40213"],
-   [295,2,"S40214"],
-   [305,2,"S40215"],
-   [315,2,"S40216"],
-   [325,2,"S40217"],
-   [335,2,"S40218"],
-   [345,2,"S40219"],
-   [355,2,"S40220"],
-   [364,2,"S17630"],
-   [373,2,"S17631"],
-   [382,2,"S17633"],
-   [391,2,"S17640"]
+   [54,2,"S97"],
+   [65,2,"S135"],
+   [78,2,"S15410"],
+   [88,2,"S15411"],
+   [98,2,"S15412"],
+   [108,2,"S15413"],
+   [117,2,"S15414"],
+   [127,2,"S15415"],
+   [136,2,"S15416"],
+   [145,2,"S15417"],
+   [155,2,"S33205"],
+   [165,2,"S38102"],
+   [175,2,"S38103"],
+   [185,2,"S40201"],
+   [198,2,"S40203"],
+   [210,2,"S40209"],
+   [223,2,"S40210"],
+   [235,2,"S40211"],
+   [248,2,"S40212"],
+   [261,2,"S40213"],
+   [271,2,"S40214"],
+   [281,2,"S40215"],
+   [291,2,"S40216"],
+   [301,2,"S40217"],
+   [311,2,"S40218"],
+   [321,2,"S40219"],
+   [331,2,"S40220"],
+   [340,2,"S17630"],
+   [349,2,"S17631"],
+   [358,2,"S17633"],
+   [367,2,"S17640"]
   ]},
   {"file":
    "tools.md",
@@ -174,8 +172,8 @@
    [42,2,"Accept rows per shot"]
   ]},
   {"file":
-   "glass-ferry-trailer-plates.md",
-   "hash":"d402e6347a",
+   "glass-ferry-teaser-plates.md",
+   "hash":"5f20d245ef",
    "tags":[
    "free","invented","pass","plates","captain","ferry","first",
    "generations"
@@ -434,7 +432,7 @@
   ]},
   {"file":
    "camera-and-motion-words.md",
-   "hash":"963ed522b5",
+   "hash":"16b928a6e6",
    "tags":[
    "judgment","words","move","beats","frame","risk","seconds","speed"
   ],"sections":[
@@ -687,18 +685,18 @@
   ]},
   {"file":
    "gulf-method-voice-calendar.md",
-   "hash":"93ed19ff6b",
+   "hash":"3af3edd078",
    "tags":[
    "arabic","voice","dates","words","piece","line","model","names"
   ],"sections":[
    [1,1,"Arabic voice, the calendar and the Gulf frame"],
    [14,2,"Arabic voice: the method"],
    [59,2,"Ramadan, Eid and National Day: how the beats change"],
-   [98,2,"Settings, people and faces: what the method adds"],
-   [123,2,"What models get wrong here (and what to do)"],
-   [142,2,"Done when"],
-   [155,2,"Choosing"],
-   [171,2,"Decision rule"]
+   [97,2,"Settings, people and faces: what the method adds"],
+   [122,2,"What models get wrong here (and what to do)"],
+   [141,2,"Done when"],
+   [154,2,"Choosing"],
+   [170,2,"Decision rule"]
   ]},
   {"file":
    "gulf-method.md",
@@ -781,7 +779,7 @@
   ]},
   {"file":
    "model-facts.md",
-   "hash":"49e3361859",
+   "hash":"ff709c2f8e",
    "tags":[
    "model","plans","video","fields","code","references","change","date"
   ],"sections":[
@@ -902,7 +900,7 @@
   ]},
   {"file":
    "recipes-cars-fashion.md",
-   "hash":"583288191e",
+   "hash":"49e3401aff",
    "tags":[
    "garment","photograph","layer","real","model","colour","judgment",
    "never"
@@ -1472,7 +1470,7 @@
   ]},
   {"file":
    "people-and-consent.md",
-   "hash":"64944333aa",
+   "hash":"15aa118e3e",
    "tags":[
    "person","consent","voice","face","generated","invented","real",
    "class"
@@ -1542,7 +1540,7 @@
   ]},
   {"file":
    "plan-a-month-in-one-run.md",
-   "hash":"8d1706a29b",
+   "hash":"22283eb9a7",
    "tags":[
    "plan","piece","kind","done","pieces","prompt","signed","character"
   ],"sections":[
@@ -1735,20 +1733,20 @@
    [96,2,"Effort"]
   ]},
   {"file":
-   "trailer-plates.md",
-   "hash":"2f25c2a6d6",
+   "teaser-plates.md",
+   "hash":"b103626231",
    "tags":[
-   "made","plates","editor","plate","first","frame","handles","seconds"
+   "plates","made","plate","editor","first","handles","seconds","frame"
   ],"sections":[
-   [1,1,"Playbook: plates for a cinema trailer"],
+   [1,1,"Playbook: plates for a teaser post"],
    [5,2,"Trigger"],
-   [13,2,"Inputs"],
-   [19,2,"Steps"],
-   [64,2,"Choosing"],
-   [72,2,"Decision points"],
-   [82,2,"Output"],
-   [87,2,"Failure modes"],
-   [94,2,"Effort"]
+   [12,2,"Inputs"],
+   [18,2,"Steps"],
+   [58,2,"Choosing"],
+   [66,2,"Decision points"],
+   [76,2,"Output"],
+   [81,2,"Failure modes"],
+   [88,2,"Effort"]
   ]},
   {"file":
    "website-pictures-from-concept.md",

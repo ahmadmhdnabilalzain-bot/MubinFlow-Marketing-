@@ -132,20 +132,20 @@ Expected answer: Fewer and shorter (3 to 4 s) plus a designed end card. File:
 ### GD73 (core)
 How are plates priced?
 
-Expected answer: In made seconds, not usable ones. File: `playbooks/trailer-
+Expected answer: In made seconds, not usable ones. File: `playbooks/teaser-
 plates.md`.
 
 ### GD74 (expert)
 Which risks go first?
 
 Expected answer: Hardest first: faces that turn, particles, crowds. File:
-`playbooks/trailer-plates.md`.
+`playbooks/teaser-plates.md`.
 
 ### GD75 (selection)
 Brief: a plate with a real star's look. Generate? Why not?
 
 Expected answer: Only with written consent naming the use; otherwise change the
-shot. File: `playbooks/trailer-plates.md`.
+shot. File: `playbooks/teaser-plates.md`.
 
 ### GD76 (core)
 What is the first source for an aerial shot?

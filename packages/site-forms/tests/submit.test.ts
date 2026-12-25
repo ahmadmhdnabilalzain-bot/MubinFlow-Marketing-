@@ -1,12 +1,9 @@
-// A form on a built site reaches the client's CRM or inbox: the real
-// connectors run on recorded stand-ins for HubSpot and Mailgun.
+// A form on a built site reaches the client's CRM or inbox: the real CRM
+// connector runs on a recorded HubSpot, the mail door on a recorded send.
 import { describe, expect, it } from "vitest";
-import { spec, post, world, upserted, DOMAIN } from "./kit";
+import { spec, post, world, upserted } from "./kit";
 import { clientLine }
   from "../../../org/client-arabic/lines";
-
-const text = (r: { body?: Uint8Array } | undefined) =>
-  new TextDecoder().decode(r?.body ?? new Uint8Array());
 
 describe("submit to the CRM", () => {
   it("writes the lead with its source and the consent tick", async () => {
@@ -21,7 +18,7 @@ describe("submit to the CRM", () => {
       mf_lead_source: "website-form", mf_lead_source_detail: "contact",
       mf_consent_basis: "consent", mf_consent_how: "form" });
     expect(c.mf_consent_given_at).toContain("2026-12-07T06:59:55");
-    expect(w.mail.posts()).toHaveLength(0);
+    expect(w.mail.sent).toHaveLength(0);
   });
   it("thanks the visitor in the language they used", async () => {
     const w = await world(undefined, {}, spec({ destination: "crm" }));
@@ -41,17 +38,17 @@ describe("submit to the inbox", () => {
     expect(a.receipt.doors[0]).toMatchObject({ door: "inbox",
       state: "delivered" });
     expect(w.crm.seen).toHaveLength(0);
-    const m = w.mail.posts().find((r) => r.url.endsWith("/messages"));
-    const t = text(m);
-    expect(t).toContain("orders@demobakery.example");
-    expect(t).toContain("Do you deliver an Eid box to Sharjah?");
-    expect(t).toContain("amal@customers.example");
-    expect(t).toContain(`hello@${DOMAIN}`);
+    expect(w.mail.sent).toHaveLength(1);
+    const n = w.mail.sent[0]!;
+    expect(n.to).toBe("orders@demobakery.example");
+    expect(n.text).toContain("Do you deliver an Eid box to Sharjah?");
+    expect(n.text).toContain("amal@customers.example");
+    expect(n.text).not.toMatch(/unsubscribe|Stop these notices/);
   });
 });
 
 describe("submit to both", () => {
-  it("hands the same enquiry to each door once, even on a resend",
+  it("writes the CRM once on a resend and repeats the inbox key",
     async () => {
       const w = await world();
       const p = post();
@@ -61,8 +58,9 @@ describe("submit to both", () => {
       const b: any = await w.form.submit(p);
       expect(b.ok).toBe(true);
       expect(w.crm.posts()).toHaveLength(1);
-      expect(w.mail.posts().filter((r) => r.url.endsWith("/messages")))
-        .toHaveLength(1);
+      expect(w.mail.sent.length).toBeGreaterThan(0);
+      expect(new Set(w.mail.sent.map((n) => n.idempotencyKey)).size)
+        .toBe(1);
     });
   it("turns away a form that is not this one, or a language it lacks",
     async () => {
@@ -87,7 +85,7 @@ describe("submit to both", () => {
           code: "invalid-input" });
       }
       expect(w.crm.seen).toHaveLength(0);
-      expect(w.mail.posts()).toHaveLength(0);
+      expect(w.mail.sent).toHaveLength(0);
     });
   it("reads a UAE number written the local way and keeps others",
     async () => {

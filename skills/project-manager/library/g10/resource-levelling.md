@@ -49,7 +49,7 @@ One designer, capacity 4 productive days a week (5 days times 0.8).
 
 | Task | Effort | Window | Float |
 |-|-|-|-|
-| Sahaab brochure | 3 days | week 1 | 0 |
+| Sahaab landing page | 3 days | week 1 | 0 |
 | Tamar logo round 2 | 2 days | weeks 1 to 2 | 3 days |
 | Rimal gift-box art | 3 days | weeks 1 to 2 | 5 days |
 

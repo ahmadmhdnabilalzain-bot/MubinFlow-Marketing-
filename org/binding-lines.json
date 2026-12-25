@@ -6,7 +6,7 @@
  ],
  "lines": [
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "line": "#### `promise-a-result`",
    "says": {
     "join": [
@@ -16,17 +16,17 @@
    }
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "line": "#### `publish-claim-without-proof`",
    "says": "No claim goes out without its proof and its reviewer."
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "line": "#### `regulated-advert-without-approval`",
    "says": "A regulated advert needs its own approval before it runs."
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "line": "#### `property-ad-without-permit`",
    "says": {
     "join": [
@@ -36,7 +36,7 @@
    }
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "line": "#### `claim-a-plan-is-compliant`",
    "says": {
     "join": [
@@ -56,7 +56,7 @@
    }
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "line": "#### `share-one-clients-data-with-another`",
    "says": "Nothing of one client's data appears in another's work."
   },
@@ -86,7 +86,7 @@
    }
   },
   {
-   "file": "docs/standards/product-policy-7.md",
+   "file": "docs/standards/product-policy-6.md",
    "line": "#### `video-deliverable`",
    "says": "A finished film always needs the client's approval."
   },

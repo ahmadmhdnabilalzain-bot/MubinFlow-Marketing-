@@ -5,11 +5,11 @@ import { checkServices, SERVICE_IDS } from './lib/services.mjs';
 
 const ARTS = [{ id: 'plan', inProduct: true },
   { id: 'price', inProduct: false }];
-const svc = (id, artifacts = [], available = id !== 'agency-only') =>
+const svc = (id, artifacts = [], available = true) =>
   ({ id, available, artifacts,
     ...(artifacts.length ? {} : { partOf: 'always' }) });
 const good = () => SERVICE_IDS.map((id) => svc(id,
-  id === 'always' ? ['plan'] : id === 'agency-only' ? ['price'] : []));
+  id === 'always' ? ['plan', 'price'] : []));
 const LIFE = () => ({ artifacts: { plan: { needsWhen: [
   { artifact: 'price', status: 'draft', when: 'x', whenId: 'plan-is-new',
     holdsWhen: 'agent' },
@@ -29,9 +29,8 @@ test('a consistent set passes', () => {
 
 test('a missing service fails', () => {
   has(run((s) => {
-    s.services = s.services.filter((x) => x.id !== 'agency-only');
-    s.services[0].artifacts.push('price');
-  }), 'service agency-only: missing');
+    s.services = s.services.filter((x) => x.id !== 'website');
+  }), 'service website: missing');
 });
 
 test('an unknown or repeated service fails', () => {
@@ -39,11 +38,8 @@ test('an unknown or repeated service fails', () => {
   has(run((s) => { s.services.push(svc('always')); }), 'duplicate id');
 });
 
-test('available must be true or false; agency-only is never available', () => {
+test('available must be true or false', () => {
   has(run((s) => { delete s.services[1].available; }), 'available');
-  has(run((s) => {
-    s.services.find((x) => x.id === 'agency-only').available = true;
-  }), 'never available');
 });
 
 test('a service with no documents needs partOf, with documents', () => {
@@ -77,12 +73,8 @@ test('a service listing an unknown artifact fails', () => {
     'service lists "ghost"');
 });
 
-test('an artifact needs inProduct, true outside agency-only', () => {
+test('an artifact says whether it is in the product', () => {
   has(run((s) => { delete s.arts[0].inProduct; }), 'inProduct is missing');
-  has(run((s) => { s.arts[0].inProduct = false; }),
-    'inProduct false but service is always');
-  has(run((s) => { s.arts[1].inProduct = true; }),
-    'inProduct true but service is agency-only');
 });
 
 test('a whenId is kebab-case and names one condition', () => {
@@ -102,8 +94,6 @@ test('inScopeWhenAny names other known services', () => {
   assert.deepEqual(run(sk), []);
   has(run((s) => { s.services[1].inScopeWhenAny = ['ghost']; }),
     'inScopeWhenAny "ghost"');
-  has(run((s) => { s.services[1].inScopeWhenAny = ['agency-only']; }),
-    'inScopeWhenAny "agency-only"');
   has(run((s) => { s.services[1].inScopeWhenAny = []; }), 'is empty');
 });
 
@@ -116,13 +106,12 @@ test('holdsWhen may be plan', () => {
 test('holdsWhen is agent, plan or known services only', () => {
   const w = (s) => s.life.artifacts.plan.needsWhen[1];
   has(run((s) => { w(s).holdsWhen = ['nowhere']; }), 'holdsWhen "nowhere"');
-  has(run((s) => { w(s).holdsWhen = ['agency-only']; }), 'agency-only');
   has(run((s) => { w(s).holdsWhen = []; }), 'must be "agent"');
   has(run((s) => { w(s).holdsWhen = 'sometimes'; }), 'must be "agent"');
   has(run((s) => { delete w(s).holdsWhen; }), 'must be "agent"');
 });
 
-// LEDGER 4dz: the three standalone services and their Arabic names, as
+// LEDGER 4dz: the website and logo services and their Arabic names, as
 // the owner agreed them. The contract is generated from the data.
 const DATA = JSON.parse(fs.readFileSync('org/services.json', 'utf8'));
 // The Arabic of the names is filed in the gated store (4me).
@@ -137,11 +126,9 @@ const CONTRACT = fs.readFileSync(
 const NAMES_4DZ = [
   ['website', 'Website Design & Build', 'تصميم وبناء المواقع'],
   ['logo', 'Logo & Brand Identity', 'الشعار والهوية البصرية'],
-  ['profile', 'Company Profile & Business Kit',
-    'ملف الشركة وأدوات الأعمال'],
 ];
 
-test('4dz: the three service names and Arabic match the ledger', () => {
+test('4dz: the route names and Arabic match the ledger', () => {
   for (const [id, en, ar] of NAMES_4DZ) {
     const route = DATA.routes.find((r) => r.id === id);
     assert.equal(route?.name, en, `route ${id} name`);
@@ -157,7 +144,7 @@ test('4dz: the three service names and Arabic match the ledger', () => {
 // route's own signers. None of them goes through marketing-strategy.
 const CATALOGUE = JSON.parse(
   fs.readFileSync('org/artifacts.json', 'utf8'));
-const STANDALONE = ['website', 'logo', 'profile'];
+const STANDALONE = ['website', 'logo'];
 
 function derived(route) {
   const skips = new Set(route.skips);

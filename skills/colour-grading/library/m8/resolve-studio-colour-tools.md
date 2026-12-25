@@ -104,8 +104,8 @@ on a moving person; say so and offer the cost.
   owner. Not a hand-tracked window for twenty shots: slower and edges
   fail.
 - A run of clips with auto exposure drift: Color Stabilizer before the
-  grade, or lock exposure on the next shoot (`brief-the-shooter.md` in
-  `../../playbooks/`). Not a manual keyframed gain: it never matches
+  grade, or ask the client to lock exposure next time. Not a manual keyframed
+  gain: it never matches
   frame by frame.
 - A client who needs advanced Dolby Vision trims: a separate Dolby
   licence and a reference display; needs the owner

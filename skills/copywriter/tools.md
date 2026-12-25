@@ -74,33 +74,6 @@ field list. The figures below were read on the dates shown; check
   @ or hashtags; display name 20 characters [S20123].
 - **Google Business Profile posts and product text**: short, factual;
   accuracy supports ranking and trust.
-- **WhatsApp Business templates** (advice only; the client submits and
-  sends them): authored in WhatsApp Manager or via
-  API; each template needs a category (marketing, utility or
-  authentication); only approved ones send [S16]. Read 14 December
-  2026: utility must be non-promotional and tied to the user's order,
-  account or service; a generic survey is not utility; mixed content
-  is marketing. A template chosen as utility that WhatsApp judges to
-  be marketing is approved as marketing, and a review can be asked
-  for within 60 days [S17509]. What the API lets a program do: create
-  and submit templates, read status.
-
-## Email tools
-
-We send no campaign or bulk email for anyone; this is advice for the
-client's own tool.
-
-- Klaviyo, Mailchimp or the client's tool: write in the editor's
-  preview at mobile width; add preheader and plain-text part; check
-  dynamic fields with fallbacks.
-- Bulk-sender rules: Gmail and Yahoo require one-click unsubscribe and
-  low spam-complaint rates [S21][S22]. Read 14 December 2026: spam rate
-  under 0.3% for all senders; 5,000 a day to Gmail adds DMARC and
-  one-click unsubscribe with a visible link [S17507]; Yahoo wants
-  unsubscribes honoured within 2 days [S17508]. The client's own tool
-  sets headers; advise the visible unsubscribe copy.
-- Vendor subject-line studies are correlational or give no method
-  [S23][S24]; test locally.
 
 ## Testing tools
 

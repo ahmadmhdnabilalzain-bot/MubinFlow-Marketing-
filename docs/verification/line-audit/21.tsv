@@ -6,7 +6,6 @@ skills/copywriter/tools.md	196	acf95636107c	-	4	Choose and limit the writing, se
 skills/copywriter/uae.md	165	7b349f4f3b71	254bd644f5be	2	Set UAE language, season, symbol, price and consent rules.
 skills/costing/SKILL.md	250	4c58599d492a	50bbc43b7ed2	6	Cost a clients exact package in USD, set no price.
 skills/costing/checklists/cost-sheet-checks.md	88	0f24f22c3160	3a6883f2799d	2	Pass or fail a cost sheet line by line.
-skills/costing/examples/field-work-restaurant-jewellery.md	35	2bf51291c3cb	0494689042f6	5	Cost a venue shoot, voice-over and product set, advice.
 skills/costing/examples/fit-to-budget-bakehouse.md	70	6d4319fd2aba	da304cc2b19b	7	Fit a named budget by shaping the package.
 skills/costing/examples/hybrid-shoot-surf.md	69	5e55f14805c8	8d93fcdc77a0	1	Cost two months of plates and generated film, advice.
 skills/costing/examples/package-daily.md	55	4d719822a4ed	6900dc63e84a	3	Sample 30-post cost sheet in USD.
@@ -26,7 +25,6 @@ skills/costing/frameworks/coverage-and-film-seconds.md	133	1e3c7bd1737d	ff545f00
 skills/costing/frameworks/currency-and-rounding.md	43	5332d320d2ba	-	0	Keep sheets in dollars, round once a period.
 skills/costing/frameworks/deliverable-to-service-map.md	74	406dc8d70bf3	a14740bf4c15	3	Turn a post type into agent runs and paid calls.
 skills/costing/frameworks/discount-ladder.md	99	4b9741a86a26	-	0	Refuse discounts, show cost falls by set-up spread.
-skills/costing/frameworks/field-work-card.md	90	9e88d21b08e3	f38448b319bf	3	Record shoot and real-world service costs from sources.
 skills/costing/frameworks/gpu-render-lines.md	105	8f85487c4009	-	0	Cost a 3D render by measured machine time.
 skills/costing/frameworks/hybrid-shoot-and-quotes.md	113	b6402590be9a	2e9ea2d338f4	2	Cost a part-shot, part-generated film with quotes apart.
 skills/costing/frameworks/media-rates.md	43	e6c6ba61be99	-	0	Plan reach from dated rates; spend is clients.
@@ -58,15 +56,10 @@ skills/costing/library/g5/cost-a-shoot-with-licences.md	50	b3ec15a63fcf	30fac1d9
 skills/costing/library/g5/example-bakehouse-creator.md	41	2f86d987aa76	-	0	Worked creator campaign lines, advice only, invented figures.
 skills/costing/library/g5/example-surf-club-film.md	44	8b9cd2cc1867	1cc91d4c67fb	1	Worked shoot with licences, advice only, invented figures.
 skills/costing/library/g5/index.md	37	42833d5aa9da	-	0	Point to production and licence costing files.
-skills/costing/library/g5/influencer-and-creator-fees.md	68	7f6ffbd03138	-	0	Structure creator quotes; no figures, advice only.
 skills/costing/library/g5/licence-chain-costing.md	43	449ced028c14	cd56476ba85e	1	List every third-party licence; shortest term governs.
 skills/costing/library/g5/music-licence-costing.md	62	34e36c4d33a0	04b0bf430989	2	Cost bought music: two licences, dated quotes.
-skills/costing/library/g5/ooh-press-net-from-card.md	54	56e1d075d751	2fbef910ba0e	1	Read a rate card to the net, advice only.
 skills/costing/library/g5/print-runs-and-wastage.md	61	92272091b060	-	0	Test a printer's quote; print kept apart at cost.
-skills/costing/library/g5/production-budget-structure.md	83	e73ee9f509d2	77b81dce38a7	2	Lay out a shoot bid form, advice only.
 skills/costing/library/g5/stock-and-font-licence-costing.md	67	40aa65bd34f6	-	0	Count stock and font licences by use and cap.
-skills/costing/library/g5/talent-usage-and-buyouts.md	73	92c92b56ccae	64fa6bfd37ef	1	Split talent session fee from use fee; advice only.
-skills/costing/library/g5/uae-crew-and-permit-rates.md	74	a4bc1c7bc253	-	0	Read permit quotes; never price crew from this file.
 skills/costing/library/m5/agency-cost-per-role.md	73	f4732fed41b4	a565ae35282c	1	Add role runs into cost per post and client.
 skills/costing/library/m5/ai-model-pricing-rules.md	81	05ff449ea8fe	09939d3b80d0	2	Know what changes a token price; follow moves.
 skills/costing/library/m5/analogy-and-parametric.md	55	13cb4c434963	-	0	Estimate a first range from closed past packages.
@@ -94,7 +87,6 @@ skills/costing/library/m5/savings-ranking.md	57	d1498cdc2c9d	bde59bebd9ac	1	Rank
 skills/costing/library/m5/standard-costing-and-mix.md	60	c07847479a50	5f1206f75c5c	1	Split variance into rate, usage and mix.
 skills/costing/playbooks/cost-a-hybrid-shoot.md	65	511d57095c89	6c0748b2942c	1	Cost a hybrid shoot, advice only.
 skills/costing/playbooks/cost-a-multi-month-package.md	73	68ed260c1052	bc00028a3008	1	Cost each period on its own sheet, then sum.
-skills/costing/playbooks/cost-field-work.md	67	48092a7b9804	39f94586b4aa	3	Cost field work lines; outside talent plus 20%.
 skills/costing/playbooks/cost-the-post-mix.md	58	27a6a141d33f	8b97a099c202	1	Cost each post type and show the mix bounds.
 skills/costing/playbooks/estimate-a-package.md	102	537090bc6f6f	-	1	Cost a package line by line; show told price.
 skills/costing/playbooks/estimate-from-an-inquiry.md	76	5e0c7f9cf89d	92015abf97a7	1	Cost a standalone inquiry; hold its price.

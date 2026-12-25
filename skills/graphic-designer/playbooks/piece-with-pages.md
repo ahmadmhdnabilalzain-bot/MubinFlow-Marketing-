@@ -4,12 +4,11 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A campaign needs something a reader turns or swipes through: a
-brochure, a campaign booklet, a report, a sales deck, a document
-carousel of more than five slides.
+An order needs something a reader turns or swipes through: a
+presentation, or a document carousel of more than five slides.
 
-A company profile and kit sold alone is not this playbook: it goes
-to the `logo-designer`.
+The presentation template of a logo and identity order goes to the
+`logo-designer`.
 
 ## Inputs
 
@@ -23,12 +22,12 @@ languages), supplied photographs with their rights, `review-decision`.
    matter most and the one moment the piece turns on. Done when
    both are listed; ask the Copywriter if you cannot find them.
 2. Write the idea sentence for the whole piece, not the cover.
-   Done when it says what the piece is ("the report as a
+   Done when it says what the piece is ("the deck as a
    programme") and passes the swap test in [make first, then
    filter](../frameworks/make-then-filter.md).
 3. Write the default and strike it: for most categories it is
    `topshelf-reports.md` in the profiles group, clean, on-brand and
-   without an idea. Done when it is on the note.
+   without an idea, the middle of the field. Done when it is on the note.
 4. Open the nearest two [studied
    profiles](../frameworks/studied-profiles.md). Done when you can
    name each one's device and where it reappears.
@@ -73,10 +72,10 @@ languages), supplied photographs with their rights, `review-decision`.
   the accent. The data outranks the device.
 - The figures are weak or provisional: no page-sized numerals;
   give the stage to people or to one picture instead.
-- The structure is fixed by statute or by the client's template:
+- The structure is fixed by the client's template:
   put the idea in the cover, dividers, charts and pictures and
   leave the order alone.
-- The piece will be printed in offices: no reversed dark spreads;
+- The deck will be printed in offices: no reversed dark spreads;
   mark the key moment with scale or white space.
 - Page count grows after the pick: add pages inside the template;
   a new layout for the late chapter breaks the set.
@@ -111,9 +110,9 @@ editions: three to five days after the pick, pictures permitting.
 
 ## Choosing
 
-- A brochure or booklet that is handed over: print, with the printer's
-  spec chosen before the grid (see print-files playbook). Not a PDF
-  built for screen and sent to press.
+- A printed presentation: the printer's spec chosen before the grid
+  (see print-files playbook). Not a PDF built for screen and sent to
+  press.
 - A sales deck sent by email: a landscape PDF under a sensible size,
   fonts embedded. Near alternative: a shared web link; it costs
   control of the file and needs the client's access rules.

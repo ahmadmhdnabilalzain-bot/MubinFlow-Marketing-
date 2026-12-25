@@ -1,7 +1,7 @@
 # Variance note: Falaj Bikes, one month, an old sheet
 
 > Illustration of the method only, not a package we sell: we sell
-> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+> 12 or 24 pieces a month, and reels run 30 to 45 s (up to 60).
 
 Client: Falaj Bikes (fictional). Sheet card read 2026-12-10. Both
 sides in USD. The trap: the sheet was issued before coverage lines,

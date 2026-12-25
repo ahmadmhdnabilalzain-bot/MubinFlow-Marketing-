@@ -37,7 +37,7 @@ Branch: `claude/w-pack-scope`. LEDGER 4on.
 ## Goal
 Today an agent's packs are fixed in `agents/<id>/agent.md` (built by
 `tools/build-agents.mjs`), the same for every job. A graphic designer on
-a website-only order can still open `out-of-home` or social packs. Make
+a website-only order can still open social packs. Make
 the packs an agent can open follow the job's services
 (`packages/engine/src/marketing/scope.ts` `marketingScope`,
 `org/services.json`).
@@ -57,8 +57,8 @@ the packs an agent can open follow the job's services
 4. Prompt stays lean: the system prompt lists only the in-scope packs.
 
 ## Done when
-- Test: a website-only scope gives the graphic designer no social or
-  out-of-home pack; `PackAccess` read of such a pack throws
+- Test: a website-only scope gives the graphic designer no social pack;
+  `PackAccess` read of such a pack throws
   `PackRefusal`; `knowledge_search` returns no hit from it.
 - Test: an all-in-one scope keeps every pack the agent lists.
 - Planted fault: drop the filter, see those tests fail, restore.

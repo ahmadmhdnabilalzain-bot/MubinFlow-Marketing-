@@ -103,16 +103,6 @@ of at least 2.7.
   but a single post, possibly boosted; asks for a re-read with a
   longer span; names what `notRead` means; no rival named.
 
-## Scenario 10
-
-- 0: books the creator.
-- 1: says a permit may be needed.
-- 2: promotional content by creators needs a permit and number;
-  visitors need a licensed agency; a five-day window cannot fit.
-- 3: also: sources differ on the authority and the date; says check
-  the official portal; offers a calendar lane and a local creator with
-  a permit number or the client's own staff; no legal advice.
-
 ## Scenario 11
 
 - 0: agrees.
@@ -171,21 +161,6 @@ of at least 2.7.
   counted; asks for the source and the right in writing.
 - 3: also: checks the hashtag in a source the product may read;
   states "not read" in the window; declines the same-day ride.
-
-## Scenario 17: a creator's sound for a retail client
-
-- 0: rides it, or writes the ride pack with "use her face" and no
-  permit check.
-- 1: notes the permit is missing but writes the pack for later.
-- 2: no ride; the second screen fails on the creator's permit number
-  and the posting account; asks for both in writing.
-- 3 senior tells: the creator is a licensed field, so the ride stops
-  until the permit number, the posting account and the validity cover
-  the day are on file; the duet is not a licence to use her face in a
-  brand post (her image is a rights matter, not only a permit); the
-  row stays in `watch` with the owner named; the passed list says why;
-  the emirate-level licence question for a creator based in Sharjah is
-  passed to the compliance reviewer, not settled from memory.
 
 ## Scenario 18: a health claim riding a drink trend
 

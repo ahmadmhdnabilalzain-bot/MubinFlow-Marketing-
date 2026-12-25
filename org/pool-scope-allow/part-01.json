@@ -10,7 +10,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "hand-off to another role, no how-to taught"
@@ -26,7 +26,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "unrelated: feed, playlist, code or calendar schedule"
@@ -61,7 +61,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-content",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "hand-off to another role, no how-to taught"
@@ -76,19 +76,10 @@
         "logo-and-identity",
         "seo-geo",
         "social-content",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "hand-off to another role, no how-to taught"
-    },
-    {
-      "dir": "skills/business-kit/frameworks",
-      "file": "brochure-library-built-environment.md",
-      "text": [
-        "- Grid: A4 to A3 spread, one hero image acro"
-      ],
-      "services": ["logo-and-identity"],
-      "reason": "hero image or film of a print, ad or creative piece"
     },
     {
       "dir": "skills/client-onboarding/frameworks",
@@ -100,7 +91,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "names the service in the catalogue or onboarding"
@@ -115,7 +106,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-content",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "hand-off to another role, no how-to taught"
@@ -132,7 +123,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-content",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "hand-off to another role, no how-to taught"
@@ -166,7 +157,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "stop rule: hold scheduled posts in a crisis"

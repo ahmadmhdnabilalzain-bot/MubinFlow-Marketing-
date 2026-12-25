@@ -12,8 +12,8 @@ engine suite was run (129 files, 2,568
 tests, all passing) and each pass line was read against the test names. A row
 that waits on a native reader has no machine replacement yet (LEDGER 4er)
 and stays at most partly built; "read" below means checked by automated
-readers. Rows MS12 to MS15 are new in round 49;
-MS16 to MS21 and the "Taught in" field are new in round 58.
+readers. Rows MS11 to MS14 are new in round 49;
+MS15 to MS20 and the "Taught in" field are new in round 58.
 
 ## How to read it
 
@@ -35,7 +35,7 @@ adverts (4vi) and creator campaigns (4so) are not sold: advice only.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
+Built: 4 rows. Partly built: 13. Not built: 1. Rows: 18.
 
 ## Rows
 
@@ -102,7 +102,6 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
   packages/engine/tests/marketing/taste-lint.test.ts,
   packages/reader-panel/src/panel.ts, packages/reader-panel/tests/panel.test.ts
 - Taught in: skills/marketing-strategist/playbooks/positioning-messaging.md,
-  skills/marketing-strategist/playbooks/naming.md,
   skills/marketing-strategist/frameworks/motivation-and-message.md,
   skills/marketing-strategist/frameworks/behavioural-science.md,
   skills/marketing-strategist/playbooks/win-plan.md
@@ -246,25 +245,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
   rule is code (major.ts) but the quality of a strategy is not tested.
 - Reference: Rumelt, Good Strategy Bad Strategy (the kernel).
 
-### MS10. Effectiveness case
-
-- Mastery: shows what a plan should return and how it will be proved,
-  with the control or the baseline that would show it.
-- Proof task: write the rimal effectiveness case with a test design.
-- Measured by: a automated readers with the IPA case format.
-- Pass line: a stated measure, baseline and test; reader finds no
-  claim the design cannot prove.
-- State: partly built
-- Backed by: skills/marketing-strategist/playbooks/effectiveness-case.md,
-  skills/marketing-strategist/frameworks/test-and-learn.md,
-  skills/marketing-strategist/examples/effectiveness-case-rimal-roastery.md
-- Taught in: skills/marketing-strategist/playbooks/effectiveness-case.md,
-  skills/marketing-strategist/frameworks/test-and-learn.md,
-  skills/marketing-strategist/frameworks/creative-testing.md
-- Gap: no reader; no live test run.
-- Reference: IPA Effectiveness Awards case format.
-
-### MS11. Arabic and Gulf audience insight
+### MS10. Arabic and Gulf audience insight
 
 - Mastery: reads UAE audiences as they are: language by channel,
   family and season, trust and the role of the majlis and word of mouth.
@@ -283,7 +264,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 - Gap: A native strategist reader is not allowed under 4er. A machine
   Gulf reader exists in reader-panel on recorded answers only; no scored note.
 
-### MS12. Phase 1 study: brand, rivals, own figures and targets
+### MS11. Phase 1 study: brand, rivals, own figures and targets
 
 - Mastery: studies the brand, the real rivals of the same kind and grade and the
   client's own figures, then sets targets from them before any content is made
@@ -310,7 +291,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
   client's figures through their access, and rival strength is a review score,
   not reach or spend; the owner has seen no live proof of this (4bd).
 
-### MS13. The client's own figures against the target
+### MS12. The client's own figures against the target
 
 - Mastery: reads the client's daily figures against the chosen target path and
   says ahead, on the path or behind, with the reason, never counting a missing
@@ -332,7 +313,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
   has run, so the owner's profile visits per dirham view is not shown on real
   data.
 
-### MS14. Visibility in AI answers
+### MS13. Visibility in AI answers
 
 - Mastery: measures where the brand and its rivals appear in AI answers, in
   Arabic and English, and calls a trend only from enough runs.
@@ -353,7 +334,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 - Gap: Recorded callers only: no live answer-engine call runs without keys
   (4eg). The prompt set is the pack's, not read from the client's buyers.
 
-### MS15. The UAE market plan
+### MS14. The UAE market plan
 
 - Mastery: plans one offer for the UAE with its own week, language,
   licence and creator rules, each with a source.
@@ -375,40 +356,7 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
   no checker. A request for another country is declined and passed to the
   account manager.
 
-### MS16. Creators and partnerships
-
-- Mastery: plans a creator programme with fit, fee, rights and a stated way to
-  measure it.
-- Proof task: write the rimal creator programme with a shortlist rule and a
-  test.
-- Measured by: the eval sheets and review checks, scored by automated readers.
-- Pass line: every fee and rate is labelled measured, benchmarked or assumed;
-  no creator is contacted.
-- State: partly built
-- Backed by: skills/marketing-strategist/checklists/review-checks.md
-- Taught in: skills/marketing-strategist/frameworks/creator-programme.md,
-  skills/marketing-strategist/examples/creator-programme-rimal-roastery.md,
-  skills/marketing-strategist/frameworks/thought-leadership-and-partners.md
-- Gap: Knowledge and one worked example; no scored run and no live creator data.
-
-### MS17. Offline, events and earned media
-
-- Mastery: judges boards, radio, press and sponsorships by reach, cost and a
-  break-even.
-- Proof task: write the daleel offline plan with a break-even for one
-  sponsorship.
-- Measured by: the eval sheets and review checks, scored by automated readers.
-- Pass line: each placement shows its cost basis and permit step; no lift is
-  claimed without a test.
-- State: partly built
-- Backed by: skills/marketing-strategist/checklists/review-checks.md
-- Taught in: skills/marketing-strategist/frameworks/offline-and-earned-media.md,
-  skills/marketing-strategist/frameworks/events-and-sponsorship.md,
-  skills/marketing-strategist/examples/offline-plan-daleel-home-care.md
-- Gap: Permit lead times and audience measures are unverified (see
-  verification note).
-
-### MS18. Lifecycle, funnel leaks and redesign choices
+### MS15. Lifecycle, funnel leaks and redesign choices
 
 - Mastery: finds where the funnel leaks, plans repeat and CRM, and says when a
   redesign is not the fix.
@@ -418,16 +366,16 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
   without a stated reason.
 - State: partly built
 - Backed by: skills/marketing-strategist/checklists/review-checks.md
-- Taught in: skills/marketing-strategist/frameworks/lifecycle-strategy.md,
+- Taught in:
   skills/marketing-strategist/frameworks/funnel-conversion-diagnosis.md,
   skills/marketing-strategist/frameworks/redesign-or-not.md
 - Gap: No code reads a real funnel; fixture arithmetic only.
 
-### MS19. Offer, price, product concept and naming
+### MS16. Offer, price and product concept
 
-- Mastery: tests an offer, price move, concept or name from customer language
+- Mastery: tests an offer, price move or concept from customer language
   before launch.
-- Proof task: test a new bundle and a name for the rimal example.
+- Proof task: test a new offer for the rimal example.
 - Measured by: the eval sheets and review checks, scored by automated readers.
 - Pass line: every choice cites customer language and a test; live pricing has
   a stated floor.
@@ -436,11 +384,10 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 - Taught in: skills/marketing-strategist/frameworks/offer-pricing.md,
   skills/marketing-strategist/frameworks/offer-timing-and-live-pricing.md,
   skills/marketing-strategist/frameworks/concept-generation-and-validation.md,
-  skills/marketing-strategist/playbooks/product-concept.md,
-  skills/marketing-strategist/playbooks/naming.md
+  skills/marketing-strategist/playbooks/product-concept.md
 - Gap: No customer data is read; no scored run.
 
-### MS20. B2B, hiring and written craft
+### MS17. B2B, hiring and written craft
 
 - Mastery: adapts strategy to buying groups, employer brand and hard written
   objections; no meeting or call with the client.
@@ -452,11 +399,10 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 - Backed by: skills/marketing-strategist/checklists/review-checks.md
 - Taught in: skills/marketing-strategist/frameworks/b2b-differences.md,
   skills/marketing-strategist/frameworks/recruitment-and-employer.md,
-  skills/marketing-strategist/frameworks/meeting-craft.md,
   skills/marketing-strategist/playbooks/coaching-note.md
 - Gap: Knowledge only; no scored run.
 
-### MS21. Working method: angle log, AI use and review
+### MS18. Working method: angle log, AI use and review
 
 - Mastery: keeps a log of lost angles, uses a model on data with limits, and
   passes the review checks.

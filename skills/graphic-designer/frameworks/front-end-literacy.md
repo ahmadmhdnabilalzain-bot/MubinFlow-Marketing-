@@ -67,8 +67,8 @@ build matches.
 - Email: HTML in email supports far less than a browser; Outlook
   desktop uses a different engine; background images, web fonts and
   Arabic support vary by client; design emails as tables of simple
-  blocks with live text and a plain fallback [judgment; verify with the
-  crm-email pack].
+  blocks with live text and a plain fallback [judgment; verify with a test
+  send].
 
 ## No-code and CMS limits
 

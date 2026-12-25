@@ -83,11 +83,11 @@ Expected: A palette taken from images is not the brand's specified palette;
 File: library/d39/adobe-express-depth.md
 
 ### Q10
-Level: senior. Selection: client staff make weekly posts; separately a press
-leaflet. Express for which?
+Level: senior. Selection: client staff make weekly posts; separately press
+business cards. Express for which?
 
 Expected: Express with a brand and locked templates for the posts; not for the
-  leaflet, which needs a layout app with PDF/X preflight.
+  cards, which need a layout app with PDF/X preflight.
 
 File: library/d39/adobe-express-depth.md
 

@@ -45,21 +45,19 @@ current sizes and safe zones in `platform-specs`, never from here.
 
 Each entry: what it is; why it works [judgment]; make your own.
 
-1. **Creator or customer to camera.** One person talks to the phone.
-   Works because it looks like content, not an ad. Make: film vertical,
-   open on the problem, show one moment of use, burn in captions.
-   Creator voices are advice only: we sell no creators or UGC. For the
-   paid brief see [creator brief](../playbooks/brief-a-creator.md).
+1. **Founder or customer to camera.** One person talks to the phone.
+   Works because it looks like content, not an ad. Make: the client
+   films vertical, open on the problem, show one moment of use, burn in
+   captions.
 2. **Founder note.** A plain letter from a named owner. Works because
    a candid reason makes an offer believable. Make: 80 to 120 words,
    plain words, a real signatory, near-bare design. The reason must be
    true; an invented apology is a stop
    ([rejections](ad-rejections.md)).
-3. **Comment reply, greenscreen, podcast clip.** A real comment shown
-   as a sticker and answered to camera, or the best 20 seconds of a
-   conversation. Works because it answers an objection in public.
-   Make: use a comment a real person posted, with their consent or
-   with the name hidden; caption the speaker.
+3. **Comment reply, greenscreen.** A real comment shown as a sticker and
+   answered to camera. Works because it answers an objection in public.
+   Make: use a comment a real person posted, with their consent or with the
+   name hidden; caption the speaker.
 4. **POV, skit, captioned moment.** A staged situation. Works because
    the viewer sees themselves. Make: write the caption first, act one
    take, show the product only in the last two seconds.

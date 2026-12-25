@@ -131,7 +131,7 @@ write a bar for a type the account will not make.
 
 ## The plan from the study
 
-1. Plan the package ordered once (16 or 30 pieces a month). See
+1. Plan the package ordered once (12 or 24 pieces a month). See
    [the content calendar](monthly-calendar.md).
 2. Give each piece its type, hook and cover, and the gap it fills.
 3. Hand each piece to scripting with its bar; the script says how it
@@ -164,8 +164,6 @@ write a bar for a type the account will not make.
   number as public or derived.
 - Originality: a rival whose feed is mostly reposts is not a bar to
   beat; Instagram does not recommend such accounts [S15003].
-- Label practice: record whether a rival labels its creator posts
-  [S15005]; unlabelled rivals are a risk to copy, not a model.
 
 ## Advanced method: the bar
 

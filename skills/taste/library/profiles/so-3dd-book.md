@@ -52,9 +52,9 @@ grid of project thumbnails and a client logo wall.
 
 ## Lessons for our agent
 
-- For a company profile, show the work large and the words
+- For a presentation, show the work large and the words
   small.
-- Translate the client's craft into one cover finish.
+- Translate the client's craft into one cover slide.
 - Convert mixed-quality project photos to one monochrome look.
 
 ## Suits and does not suit

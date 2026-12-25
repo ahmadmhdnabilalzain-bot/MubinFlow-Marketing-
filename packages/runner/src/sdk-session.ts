@@ -17,6 +17,8 @@ import { CACHE_ENV, sdkSystem } from "../../../tools/lib/prompt-cache.mjs";
 import { PIN_ENV, pinned }
   from "../../../tools/lib/claude-pair.mjs";
 import { cleanEnv } from "./env";
+import { heldStart }
+  from "../../../tools/lib/no-live-model.mjs";
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
 } from "./types";
@@ -217,7 +219,8 @@ export function sdkSession(exe?: string,
     const o = options(r, seen);
     const q = query({ prompt: promptOf(r), options: {
       ...o, env,
-      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
+      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
+      ...heldStart(exe, env) } });
     const beat = turnBeat();
     try {
       for await (const m of q) {

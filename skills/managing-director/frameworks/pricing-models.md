@@ -75,9 +75,9 @@ for the next renewal, so none is given.
 
 ## Worked mini-example
 
-Fictional: Rimal Roastery asks for the 30-piece package below the
-owner's price. Offer the 16-piece package at the price the table holds,
-or the 30-piece one at its own price; do not accept the larger scope for
+Fictional: Rimal Roastery asks for the 24-piece package below the
+owner's price. Offer the 12-piece package at the price the table holds,
+or the 24-piece one at its own price; do not accept the larger scope for
 less. While the table holds none, say the price is shown before they pay
 (5ca).
 

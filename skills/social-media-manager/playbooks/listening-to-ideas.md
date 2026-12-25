@@ -38,7 +38,7 @@ exists, `content-pillars`, the open calendar slots.
 ## Rules
 
 - Never quote a customer's comment or image in a post without written
-  permission (see [UGC and advocacy](ugc-and-advocacy.md)).
+  permission.
 - Treat a count below five as a signal to watch, not a trend.
 - Keep sentiment readings with the listening pack's pass line; do not
   report a sentiment percentage the test did not support.

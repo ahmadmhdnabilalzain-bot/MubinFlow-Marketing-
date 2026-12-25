@@ -4,7 +4,7 @@ Verified: 2026-12-10; Clarity settings re-read 2026-12-14 [S14300]
 [S14301].
 
 Read when a client installs Microsoft Clarity, Hotjar or a similar
-tool, or when a CRO test needs recordings. General consent rules are in
+tool, or when a page review needs recordings. General consent rules are in
 [consent and privacy](consent-and-privacy.md); the UAE law summary is
 in the [compliance](../compliance/SKILL.md) pack.
 
@@ -40,7 +40,7 @@ content [judgment].
 - Which tool and region the data sits in; the vendor's data
   agreement; whether data leaves the UAE (see the transfer rules in
   the compliance pack).
-- Who watches recordings and why: CRO findings, not staff or
+- Who watches recordings and why: page findings, not staff or
   customer monitoring.
 - Whether the client's cookie banner can gate the script; where it
   cannot, do not install.
@@ -91,7 +91,7 @@ Microsoft's own pages, read today [S14300][S14301]:
 Pick by the page and the question, not by habit [judgment].
 
 - Landing page, one form, no account: Clarity, Balanced, consent
-  gated. Strict hides the copy a CRO review needs.
+  gated. Strict hides the copy a page review needs.
 - Booking or quote form with phone or ID fields: Strict, or
   exclude the page. Balanced masks digits, not names or free text.
 - Patient, client or HR portal: no recording; masking misses free

@@ -85,8 +85,8 @@ the rule before launch.
 ### Template content (headings, intro, FAQ, price table)
 - Change: structure of a template section.
 - Metric: clicks, conversions per landing page group; user metrics
-  need a conversion A/B test as well; that belongs to the cro-specialist,
-  so hand the test over.
+  need a conversion A/B test as well; we sell no site A/B test, so read search
+  figures only.
 - Pair with a reader panel: do automated readers find the change helps?
 
 ## Analysis

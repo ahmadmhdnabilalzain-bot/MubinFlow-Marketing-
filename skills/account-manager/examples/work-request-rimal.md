@@ -4,7 +4,7 @@
 - Version: v1, 2026-10-22
 - Author: `account-manager`
 - Status: in review
-- Built from: `client-brief` v2, `proposal-draft` v1, `roadmap-90d` v2
+- Built from: `client-brief` v2, `roadmap-90d` v2
 
 ## Request
 
@@ -54,7 +54,7 @@ claim.
 
 - The launch is ready for the first roast on 2026-10-31: not confirmed; asked of
   Layla on 2026-10-22.
-- Influencers: not sold until talent signs up; declined in writing.
+- Influencers: not a thing we do; declined in writing.
 
 ## Open items
 

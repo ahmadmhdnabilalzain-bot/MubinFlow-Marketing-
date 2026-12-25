@@ -24,8 +24,7 @@ const Input = z.strictObject({
   variant: z.string().regex(/^v\d+$/, "v and a number, like v2"),
   /** `paid` (default) or `organic` for a link in an unpaid post. */
   kind: z.enum(["paid", "organic"]).default("paid"),
-  /** The sender, where the channel does not name it (email, sms) or
-   * to pick instagram for a Meta link. */
+  /** To pick instagram for a Meta link. */
   source: value.optional(),
   /** The ad's name, which is then the content value. */
   // bound: platform: GA4 cuts a parameter value at 100
@@ -66,12 +65,7 @@ function route(i: z.infer<typeof Input>, channel: string):
       + " organic search is never tagged, and an organic Google link has"
       + " no medium to give");
   }
-  const source = i.source ?? r.source;
-  if (!source) {
-    return amRefuse("invalid-request", `a ${channel} link needs its `
-      + "sender as source (the platform's name, like klaviyo)");
-  }
-  return { source, medium };
+  return { source: i.source ?? r.source, medium };
 }
 
 /** Tags a link from its campaign name, placement and variant. The

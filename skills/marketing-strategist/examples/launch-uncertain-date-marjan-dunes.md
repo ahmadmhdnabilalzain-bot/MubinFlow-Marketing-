@@ -82,9 +82,9 @@ Method: reach first, conversion at the gate, event after C, one
 reserve held to a named date; the lines must sum.
 | Line | AED |
 | --- | --- |
-| Foundations: tracking, listings, consent re-ask, content | 50,000 |
-| Reach and reputation: press, partners, seeding | 200,000 |
-| Conversion from gate A and B: search, retargeting, CRM | 125,000 |
+| Foundations: tracking, listings, content | 50,000 |
+| Reach: video and paid social | 200,000 |
+| Conversion from gate A and B: search, retargeting | 125,000 |
 | Event amplification, released at gate C | 40,000 |
 | Pro-player pilot (measure and permit check first) | 30,000 |
 | Measurement: direct-versus-app split | 15,000 |

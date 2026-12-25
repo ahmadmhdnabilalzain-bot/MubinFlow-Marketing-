@@ -167,26 +167,6 @@ bot wall), so the law's articles were not read there.
 - tier: X
 - supports: survey of 4,000 consumers; cultural moments
 
-## S18
-- title: Pricing on the WhatsApp Business Platform
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/pricing/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: 1,000 free service messages; billing lapse; free entry
-  window; business agent rate; quarterly updates
-
-## S19
-- title: WhatsApp Business Platform pricing and rate calculator
-- publisher: WhatsApp Business
-- url: https://business.whatsapp.com/products/platform-pricing
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: UAE service rate, a dated snapshot; read the rate
-  card that day (the page's own calculator feed)
-
 ## S20
 - title: WhatsApp Business Messaging Policy
 - publisher: WhatsApp
@@ -196,15 +176,6 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: opt-in and opt-out; automation with escalation paths
 
-## S21
-- title: Meta Terms for WhatsApp Business Platform, section 4.7
-- publisher: WhatsApp
-- url: https://www.whatsapp.com/legal/business-solution-terms
-- published: 2026-09-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: AI Providers clause
-
 ## S22
 - title: Get opt-in for WhatsApp
 - publisher: Meta for Developers
@@ -213,15 +184,6 @@ bot wall), so the law's articles were not read there.
 - retrieved: 2026-12-10
 - tier: P
 - supports: opt-in requirements and methods
-
-## S23
-- title: Pricing policy for AI Providers on the WhatsApp Business Platform
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers
-- published: 2026-10-15
-- retrieved: 2026-12-10
-- tier: P
-- supports: terms update of 15 January 2026
 
 ## S24
 - title: Private replies, Messenger Platform
@@ -324,16 +286,6 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: harassment, doxing, false or manipulated content, report route
 
-## S35
-- title: UAE Introduces Mandatory Advertiser Permit for Content Creators
-- publisher: Al Tamimi and Company
-- url: https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: Media Council (now the NMA) permit announced July 2025;
-  anyone posting promotional content; standard and visitor types
-
 ## S36
 - title: Spam (Community Standards)
 - publisher: Meta Transparency Center
@@ -403,16 +355,6 @@ bot wall), so the law's articles were not read there.
 - supports: channels are one-way updates; followed channels are private; number
   visible only to admins with the person saved; muted by default
 
-## S43
-- title: marketingskills (open skills collection, MIT)
-- publisher: Corey Haines
-- url: https://github.com/coreyhaines31/marketingskills
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: method for launching and keeping a community (read for coverage;
-  numbers and wording ours)
-
 ## S44
 - title: Impersonation accounts
 - publisher: Instagram Help Centre
@@ -432,17 +374,6 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: extortion pattern; do not engage or pay; merchant extortion
   form; what evidence to prepare
-
-## S46
-- title: Business Platform Pricing
-- publisher: WhatsApp Business
-- url: https://business.whatsapp.com/products/platform-pricing
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: free entry points across all categories; this page says 3 days (72
-  hours) and no charge for service messages, which differs from S18; the rate
-  table did not load as text; page opened 2026-12-24 and its terms found
 
 ## S47
 - title: Percentiles (e-Handbook of Statistical Methods)
@@ -487,41 +418,6 @@ bot wall), so the law's articles were not read there.
 - supports: Page private reply: one message, within 7 days of the post or
   comment, continue only if the person responds, inside the 24-hour window
 
-## S8000
-- title: Understanding Discourse Trust Levels
-- publisher: Discourse
-- url: https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/
-- published: 2018-06
-- retrieved: 2026-12-14
-- tier: P
-- supports: five trust levels 0 to 4; the TL0 limits, the TL1 to TL3
-  thresholds, TL3 lost if the last 100 days fall short, TL4 by staff only;
-  admins can change thresholds in site settings (2018 post: check the
-  live site settings)
-
-## S8001
-- title: SPACES Model: The Framework for Defining Your Community's
-  Business Value
-- publisher: CMX (David Spinks)
-- url: https://cmxhub.com/the-space-model/
-- published: 2021-02-15
-- retrieved: 2026-12-14
-- tier: S
-- supports: the six SPACES objectives (support, product, acquisition and
-  advocacy, content and contribution, engagement, success), most
-  communities drive more than one, and the common metrics per objective
-
-## S8002
-- title: Orbit Model (README)
-- publisher: Orbit, on GitHub
-- url: https://raw.githubusercontent.com/orbit-love/orbit-model/main/README.md
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: the Orbit model for high gravity communities, first used 2014,
-  published 2019, no longer maintained; love, reach and gravity; level names
-  were not in the text read; opened again 2026-12-24
-
 ## S8003
 - title: How to Set Up Your Server's Roles for Members, Mods & Admins
 - publisher: Discord
@@ -533,19 +429,6 @@ bot wall), so the law's articles were not read there.
   moderator permissions such as Manage Messages and Manage Threads;
   mentions of @everyone as a powerful permission; permissions as of
   6 June 2025
-
-## S8004
-- title: Moderator Workplace Wellness (Steiger, Bharucha, Venkatagiri,
-  Riedl, Lease), CHI 2021
-- publisher: ACM
-- url: https://ischool.utexas.edu/ml/papers/steiger-chi21.pdf
-- published: 2021
-- retrieved: 2026-12-14
-- tier: S
-- supports: repeated exposure with little support harms moderators;
-  primary, secondary and tertiary interventions; grayscale and blur
-  reduced distress in studies cited there; programmatic and technical
-  help work together and neither replaces the other
 
 ## S8005
 - title: Channels FAQ
@@ -559,17 +442,6 @@ bot wall), so the law's articles were not read there.
   first 200 subscribers only; public and private channels; deleting a
   message removes it for everyone
 
-## S8006
-- title: The Simple 3-Step Model for Measuring Community
-- publisher: CMX (David Spinks)
-- url: https://cmxhub.com/community-measurement-strategy/
-- published: 2021-07-06
-- retrieved: 2026-12-14
-- tier: S
-- supports: start from the question the numbers must answer; choose the
-  business value with SPACES first; value comes from the programme and
-  not one post or event
-
 ## S8007
 - title: Chat admin rights (Telegram API)
 - publisher: Telegram
@@ -580,24 +452,6 @@ bot wall), so the law's articles were not read there.
 - supports: admin rights are separate flags: change info, post, edit and
   delete messages, ban users, invite users, pin, add admins, anonymous,
   manage calls and topics
-## S8100
-- title: Telegram Bot API
-- publisher: Telegram
-- url: https://core.telegram.org/bots/api
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: invite links with join requests and member limits; slow mode on
-  supergroups; privacy mode fields; Bot API 10.5 setMySettings
-## S8101
-- title: Bots FAQ
-- publisher: Telegram
-- url: https://core.telegram.org/bots/faq
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: about 20 messages a minute in a group, about 30 a second for bulk;
-  privacy mode rules; paid broadcasts
 ## S8102
 - title: Guild resource
 - publisher: Discord Developer Docs
@@ -616,65 +470,6 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: trigger types and per-guild maxima (keyword 6, spam 1, preset 1,
   mention 1, profile 1); keyword limits; actions block, alert, time out
-## S8104
-- title: Permissions
-- publisher: Discord Developer Docs
-- url: https://discord.com/developers/docs/topics/permissions
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Administrator bypasses overwrites; Moderate Members is the time-
-  out permission
-## S8105
-- title: Discourse moderation guide
-- publisher: Discourse Meta
-- url: https://meta.discourse.org/t/discourse-moderation-guide/63116
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: moderators, flags, review queue, trust levels, staff categories;
-  the page says its flag interface text is dated
-## S8106
-- title: Understanding Discourse trust levels
-- publisher: Discourse Meta
-- url: https://meta.discourse.org/t/understanding-discourse-trust-levels/90752
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: sandboxing new users; rights granted over time; TL3 edit, TL4 manual
-## S8107
-- title: What is a channel
-- publisher: Slack Help Centre
-- url: https://slack.com/help/articles/360017938993
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: public and private channels; search visibility; guests
-## S8108
-- title: Rate limits
-- publisher: Slack API
-- url: https://api.slack.com/apis/rate-limits
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: tiers 1 to 4; chat.postMessage about one a second per channel
-## S8109
-- title: WhatsApp Cloud API overview
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/cloud-api/overview
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: what the Cloud API is and what it needs
-## S8110
-- title: Send messages
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 24-hour customer service window, reset by each user message or
-  call; templates outside it; opt-in required
 ## S8111
 - title: comments.setModerationStatus
 - publisher: YouTube Data API
@@ -838,17 +633,6 @@ bot wall), so the law's articles were not read there.
   24-hour window; rate cards effective 1 October 2026; free entry-point
   window and free monthly service tier
 
-## S15055
-- title: Conversation Routing for Instagram
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/messenger-platform/instagram/features/conversation-routing
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Handover Protocol no longer supported for Instagram;
-  businesses migrated to Conversation Routing; several connected apps
-  coordinated, one designated to respond; routing for Click-to-Direct
-
 ## S15056
 - title: Defining SLA policies
 - publisher: Zendesk Support
@@ -881,49 +665,6 @@ bot wall), so the law's articles were not read there.
 - supports: event types stage, voice and external; a voice event ends a
   few minutes after the last user leaves; external events start and end
   at their scheduled times
-## S16900
-- title: Pricing on the WhatsApp Business Platform
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/pricing
-- published: 2026-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: five categories; per delivered message; service charged from
-  1 Oct 2026 after 1,000 free a month per number; free entry point window
-  up to 7 days; Meta Business Agent USD 2.00 per million tokens; price
-  changes only on quarter days; rate card effective 1 Jan 2027
-## S16901
-- title: AED rate card, effective 1 October 2026 (workbook linked from the
-  pricing page)
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/pricing
-- published: 2026-10-01
-- retrieved: 2026-12-14
-- tier: P
-- supports: UAE per delivered message in AED: marketing 0.2115, utility
-  0.0576, authentication 0.0576, authentication-international 0.1872,
-  service 0.0576
-## S16902
-- title: AED rate card and volume tiers, effective 1 January 2027
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/whatsapp/pricing
-- published: 2026-12-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: UAE rates unchanged on 1 Jan 2027 (0.2115, 0.0576, 0.0576,
-  0.1872, 0.0576); UAE utility list rate to 100,000 a month, then 0.0547,
-  0.0518, 0.049, 0.0461, 0.0432 as volume rises; authentication list rate
-  to 300,000, then the same tier rates; same bands on the 1 Oct 2026 card
-## S16903
-- title: WhatsApp Business Platform pricing (marketing site)
-- publisher: WhatsApp Business
-- url: https://business.whatsapp.com/products/platform-pricing
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: marketing site still says four categories, service and reply
-  utility free, and 72 hours; it lags the developer page, which governs
-
 ## S19300
 - title: Hide comments or message requests you don't want to see on
   Instagram (re-read in full)
@@ -1023,94 +764,6 @@ bot wall), so the law's articles were not read there.
   help ids), answered "page isn't available" through the render tool.
   Lines resting on it stay [unverified]
 
-## S19800
-- title: AutoMod FAQ
-- publisher: Discord Support
-- url: https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: custom keyword rule up to 1,000 terms of 60 characters; wildcard *
-  prefix, suffix or anywhere; block-message note up to 150 characters; timeout
-  only on custom keyword and mention rules; mention limit up to 50; Commonly
-  Flagged Words lists and Spam Content filter English only; custom keywords
-  work in any language; apps installed on the server are not flagged; rules
-  edited on desktop only; Administrator and Manage Server members exempt;
-  alert channel for moderators
-## S19801
-- title: Verification Levels
-- publisher: Discord Support
-- url: https://support.discord.com/hc/en-us/articles/216679607-Verification-Levels
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: five levels: None; Low verified email; Medium email over 5 minutes;
-  High plus member over 10 minutes; Highest plus verified phone; a verified
-  phone supersedes all; server-wide, not per channel; Friend and Community
-  server menus differ
-## S19802
-- title: Understanding Discourse Trust Levels (updated December 2025)
-- publisher: Discourse blog
-- url: https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: TL0 limits (1 image, 2 links, 3 topics, 10 replies); TL1 5 topics,
-  30 posts, 10 minutes; TL2 15 days, 20 topics, 100 posts, 60 minutes; TL3
-  over 100 days, can be lost, 2-week grace; TL4 manual; many features moved
-  from trust level to group permissions; advice to tune TL3
-## S19803
-- title: Discourse Moderation Guide, part 1
-- publisher: Discourse Meta
-- url: https://meta.discourse.org/t/discourse-moderation-guide/63116
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Staff category; whispers need whispers_allowed_groups; Lounge no
-  longer default since October 2022; TL3 edit titles and categories, TL4
-  manual global edit
-## S19804
-- title: Understand guest roles in Slack
-- publisher: Slack Help Center
-- url: https://slack.com/help/articles/202518103-Understand-guest-roles-in-Slack
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: guests on paid plans only; multi-channel guests billed as members;
-  single- channel guests free, up to 5 per paid active member; owners and
-  admins invite; automatic deactivation with 5-day reminder; guests cannot
-  create public channels or archive
-## S19805
-- title: Archive or delete a channel
-- publisher: Slack Help Center
-- url: https://slack.com/help/articles/213185307-Archive-or-delete-a-channel
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: archived channel closed to new posts, history kept and searchable on
-  paid plans; members archive by default, owners can restrict; delete is
-  permanent, owners and admins only; unarchive restores members
-## S19806
-- title: Telegram FAQ (groups, admins, bots)
-- publisher: Telegram
-- url: https://telegram.org/faq
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: groups up to 200,000; join requests; Aggressive Anti-Spam in large
-  groups; default permissions; Recent Actions shows 48 hours; invite links
-  with name, expiry, member cap and admin approval; admin bots allowed; bot
-  privacy mode shows has or has no access to messages
-## S19807
-- title: Telegram FAQ: channels
-- publisher: Telegram
-- url: https://telegram.org/faq_channels
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: channels unlimited subscribers; posts signed with channel name;
-  admin rights set per admin; owner enables admin signatures; discussion group
-  adds comments
 ## S19808
 - title: Facebook Pages help and WhatsApp Business app help (second try)
 - publisher: Meta help centres
@@ -1135,21 +788,6 @@ bot wall), so the law's articles were not read there.
   replies only; case-insensitive; a word also mutes its hashtag; time
   Forever, 24 hours, 7 days or 30 days; push alerts for followed
   accounts are not muted; one entry at a time
-
-## S21100
-- title: WhatsApp Business app help: greeting, away, quick replies, labels
-- publisher: WhatsApp Help Center
-- url: https://faq.whatsapp.com/501866148528310
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: greeting sent on first message and after 14 days of
-  inactivity; recipients Everyone, not in address book, except, only;
-  greeting off while Meta Business Agent is connected; away message
-  schedule Always, Custom, Outside business hours (needs hours set);
-  quick replies maximum 50, deleted ones cannot be recovered, media not
-  on Web or Desktop (faq.whatsapp.com/1791149784551042, /2565868990219715);
-  labels maximum 20, now rolling into lists (/3398508707096369)
 
 ## S21101
 - title: About protecting your business on Instagram; pin a post
@@ -1330,27 +968,6 @@ bot wall), so the law's articles were not read there.
   [unverified]; only the Graph API rules are written. Meta's dedicated
   one-time notification page loaded as an empty shell: its rules rest
   on S32405 only
-
-## S38940
-- title: Template categorization (WhatsApp Business Platform)
-- publisher: Meta
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: utility, marketing and authentication tests; mixed and unclear
-  content as marketing; automatic category updates, notice, review and misuse
-  ladder; page updated 2026-12-03
-
-## S38941
-- title: Block users (WhatsApp Business Platform)
-- publisher: Meta
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/block-users/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: block, unblock, list; 24-hour, 1,000 and 64,000 limits; error codes
-  139100 to 139103, 130429, 131021, 131047; page updated 2026-06-26
 
 ## S38942
 - title: Comment moderation (Instagram Platform)

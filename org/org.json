@@ -236,10 +236,7 @@
         "account-manager collects requirements with client-onboarding",
         "client-onboarding produces the onboarding pack",
         "marketing-strategist and marketing-analyst review the data",
-        "project-manager sets the timeline from the pack in the project plan",
-        "project-manager prices the package and its field work in the model",
-        "operations-manager reviews the cost model and confirms resources",
-        "managing-director signs the cost model"
+        "project-manager sets the timeline from the pack in the project plan"
       ]
     },
     {
@@ -263,7 +260,6 @@
     {
       "id": "production",
       "steps": [
-        "project-manager books the shoot before the first piece that needs it",
         "copywriter writes content",
         "arabic-editor and gulf-reader review the Arabic copy",
         "graphic-designer creates visuals",
@@ -283,7 +279,7 @@
         "ppc-specialist launches ads",
         "seo-specialist optimises the website",
         "web-developer builds landing pages",
-        "cro-specialist builds flows",
+        "cro-specialist checks every page leads to contact or buy",
         "performance-lead oversees everything",
         "social-media-manager writes the weekly trend watch",
         "social-media-manager answers the audience under the community rules"

@@ -1,5 +1,6 @@
-// Avatar sets for social profiles. Sizes come from the platform-specs
-// pack (organic/*.md); a platform it gives no size for is not listed.
+// Profile pictures of the logo, each square and round. Sizes
+// come from the platform-specs pack
+// (organic/*.md); a platform it gives no size for is not listed.
 // Every avatar is the mark on a ground, art inside a circle, because
 // profile pictures are cropped to a circle.
 import { type Check, palettePng } from "./checks";
@@ -24,6 +25,17 @@ export const AVATARS: Avatar[] = [
 ];
 const SIDES: Variant[] = ["colour", "reversed"];
 const REL = 0.3;                      // art radius, share of the side
+
+/** The same picture with everything outside the circle clear. */
+export function rounded(im: Image): Image {
+  const data = Uint8Array.from(im.data), c = (im.w - 1) / 2;
+  for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) {
+    const out = Math.hypot(x - c, y - c) - im.w / 2;
+    const a = (y * im.w + x) * 4 + 3;
+    if (out > -1) data[a] = Math.round(data[a]! * Math.max(0, -out));
+  }
+  return { ...im, data };
+}
 
 /** Pixels unlike the ground that lie outside the art circle. */
 export function strayInk(im: Image, ground: string, radius: number): number {
@@ -58,6 +70,9 @@ export function socialFiles(id: Identity): Made[] {
     out.push({ path, bytes: png, master: masterFor(id, a.px), checks: [
       palettePng(id, path, png, { w: a.px, h: a.px, ground: true }),
       avatarCheck(path, im, ground, a.px)] });
+    const disc = path.replace(".png", "-round.png");
+    out.push({ path: disc, bytes: encodePng(rounded(im)),
+      master: masterFor(id, a.px), checks: [] });
   }
   return out;
 }

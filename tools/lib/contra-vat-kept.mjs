@@ -33,10 +33,7 @@ export const VAT_KEPT = {
   'skills/copywriter/examples/tharwa-article.md',
   'skills/copywriter/frameworks/british-house-style.md',
   'skills/copywriter/playbooks/paid-ad-copy.md',
-  'skills/cro-specialist/examples/low-traffic-plan-tharwa-advisory.md',
-  'skills/cro-specialist/frameworks/gated-content-decisions.md',
   'skills/cro-specialist/frameworks/offers-and-dark-patterns.md',
-  'skills/cro-specialist/library/f5/page-craft-brief.md',
   'skills/cro-specialist/uae.md',
   'skills/ecommerce/marketplace-listings.md',
   'skills/ecommerce/pricing-promotions.md',
@@ -92,11 +89,9 @@ export const VAT_KEPT = {
   'skills/ppc-specialist/frameworks/media-maths.md',
   'skills/project-manager/frameworks/budget-and-commercials.md',
   'skills/project-manager/playbooks/supplier-booking.md',
-  'skills/social-media-manager/library/j2/creator-deal-hayat-clinic.md',
   ]),
   // the agency's own tax administration: not a price or a quote
   agency: L([
-  'skills/account-manager/playbooks/pitch-support.md',
   'skills/compliance/SKILL.md',
   'skills/compliance/e-invoicing-agency-invoices.md',
   'skills/compliance/labour-and-admin-dates.md',

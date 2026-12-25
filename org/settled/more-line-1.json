@@ -25,24 +25,7 @@
     "LEDGER 4pa; speech-to-camera.md Route A."
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/generation-specialist/playbooks",
-     "file": "mascot-held-across-clips.md",
-     "line": 64,
-     "says": [
-      "Fit lip movement with the lip-sync tool."
-     ]
-    },
-    {
-     "dir": "docs/benchmarks",
-     "file": "best-tools-2.md",
-     "line": 50,
-     "says": [
-      "Open for the lead; none picked."
-     ]
-    }
-   ]
+   "places": []
   }
  ]
 }

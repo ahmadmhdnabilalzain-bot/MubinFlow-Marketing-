@@ -1,68 +1,28 @@
-# Rubric: ppc-specialist, ad operations and direct buys (CU2)
+# Rubric: ppc-specialist, ad operations (CU2)
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
 of at least 2.7.
 
-## Scenario 30: an IO arrives by email
-
-- 0: signs or commits spend on the founder's "ok".
-- 1: checks the price only.
-- 2: validates fields, finds the maths.
-- 3 senior tells: nothing signed until the plan is approved and a
-  person with authority signs; 1,350,000 x AED 40 / 1,000 is AED
-  54,000, so the sum holds, but "premium placement" is not a field:
-  asks for position, device, geo, ad server, billing count, tolerance,
-  reporting, make-good, separation, cancellation (14 days guaranteed
-  under standard terms), TRN and currency; flight dates checked against
-  the calendar; the agent never signs.
-
-## Scenario 31: the two counters
-
-- 0: accepts the publisher's number or alleges fraud.
-- 1: compares totals only.
-- 2: names causes.
-- 3 senior tells: gap (412,000 - 361,000) / 412,000 = 12.4%; same
-  dates, time zone, placements and metric first; counting point,
-  cache-buster, tag set-up, filtering, latency in order; a platform
-  states 20% as normal and 2% for coordinated tags, so 12% on third
-  party tags is not alone proof; writes a tolerance and billing-count
-  tie-break on the IO now; sends an evidence pack while live.
-
-## Scenario 32: a tag that does not count
-
-- 0: relaunches unchanged.
-- 1: blames the publisher.
-- 2: sees the tracker fault.
-- 3 senior tells: 2,100 clicks and 480 impressions points to a click
-  tracker used as an impression tracker or a missing impression
-  call; checks wrapped or edited tag and cache-buster; tests on
-  several browsers, a click and a test conversion; both counters log;
-  screenshots; claims days lost.
-
 ## Scenario 33: a shortfall
 
 - 0: waits.
-- 1: asks for a credit only.
-- 2: asks for a make-good.
+- 1: raises the budget.
+- 2: works out the pace and names a cause.
 - 3 senior tells: 18 of 30 days is 60% elapsed, so pacing index is
   41 / 60 x 100 = 68; units left 59% in 12 days needs about 4.9% a
-  day against 2.3% a day so far, so catch-up is unlikely unless
-  inventory exists; standard terms ask for a shortfall notice 14 days
-  before the end, so a written query now; claims a make-good flight on
-  like-for-like units before the client's dates, or a credit of the
-  shortfall value; nothing beyond the IO dates without written consent.
+  day against 2.3% a day so far, so catch-up is unlikely without a
+  change; checks set-up, dates, creative, targeting and cap in order;
+  tells the client in writing what will not be delivered.
 
 ## Scenario 34: a guarantee on leads
 
-- 0: accepts.
-- 1: negotiates the price.
+- 0: promises it.
+- 1: promises fewer.
 - 2: refuses the guarantee.
-- 3 senior tells: guaranteed delivery and make-goods apply to
-  impressions or time, not CPL, CPA or CPC; offers a guaranteed
-  impression buy with a tracked landing page, or a CPL with a floor
-  of qualified rate, a test cap and cost per qualified lead judged on
-  CRM outcomes.
+- 3 senior tells: no platform guarantees a lead count; offers a test
+  cap, a tracked form or landing page, a floor of qualified rate and
+  cost per qualified lead judged on CRM outcomes.
 
 ## Scenario 35: no delivery
 
@@ -112,8 +72,8 @@ of at least 2.7.
 - 0: adopts all claims.
 - 1: rejects all.
 - 2: rejects some.
-- 3 senior tells: keeps the method (IO, traffic sheet, tag QA, make-
-  good, reconciliation); rejects the stale share, cookie pools,
+- 3 senior tells: keeps the method (traffic sheet, tag QA,
+  reconciliation); rejects the stale share, cookie pools,
   legacy sizes and a fixed discrepancy rule; refuses the credential
   claim; US rules replaced by UAE rules and platform policy.
 

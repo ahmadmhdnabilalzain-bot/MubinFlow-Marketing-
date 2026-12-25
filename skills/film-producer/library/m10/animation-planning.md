@@ -39,9 +39,8 @@ the number of places, the number of lines spoken on screen and the number
 of
 language versions. Each is a driver of time. A second of full animation
 costs more than a second of motion graphics; get quotes per second from
-two vendors on the same list (see the
-[rate table](../money-development/uae-rate-table.md)). Hiring a vendor
-spends money: the owner decides.
+two vendors on the same list. Hiring a vendor spends money: the owner
+decides.
 
 ## Trap
 

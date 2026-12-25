@@ -17,7 +17,7 @@ const TOPICS = ['ga4-property-setup.md', 'ga4-data-settings.md',
 const PLAYBOOK = 'playbooks/gtm-ga4-build.md';
 const EXAMPLES = ['clinic', 'cafe', 'shop', 'b2b', 'home-services']
   .map((n) => `library/examples/tracking-build-${n}.md`);
-const HOLDERS = ['marketing-analyst', 'web-developer', 'cro-specialist'];
+const HOLDERS = ['marketing-analyst', 'web-developer'];
 
 test('every topic file is dated, sourced and linked from SKILL.md', () => {
   const skill = inPack('SKILL.md');

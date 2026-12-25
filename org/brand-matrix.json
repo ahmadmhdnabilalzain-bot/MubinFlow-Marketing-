@@ -209,7 +209,7 @@
   },
   {
    "id": "stationery",
-   "capability": "Letterhead, invoice and forms",
+   "capability": "Letterhead",
    "rivals": [
     "looka.com",
     "brandmark.io",
@@ -219,14 +219,13 @@
     "skills/business-kit"
    ],
    "code": [
-    "packages/business-kit/src/forms.ts",
     "packages/business-kit/src/docx-out.ts"
    ],
    "gap": null
   },
   {
-   "id": "company-profile",
-   "capability": "Company profile or presentation",
+   "id": "presentation",
+   "capability": "Presentation",
    "rivals": [
     "brandmark.io",
     "vowels.ae",
@@ -236,7 +235,6 @@
     "skills/business-kit"
    ],
    "code": [
-    "packages/business-kit/src/profile-pdf.ts",
     "packages/business-kit/src/pptx-out.ts"
    ],
    "gap": null
@@ -252,19 +250,6 @@
    "packs": [],
    "code": [
     "packages/brand-kit/src/social.ts"
-   ],
-   "gap": null
-  },
-  {
-   "id": "social-covers",
-   "capability": "Cover and header banners, sized per network",
-   "rivals": [
-    "looka.com",
-    "brandcrowd.com"
-   ],
-   "packs": [],
-   "code": [
-    "packages/brand-kit/src/covers.ts"
    ],
    "gap": null
   },
@@ -468,19 +453,6 @@
    "packs": [],
    "code": [
     "packages/business-kit/src/card-page.ts"
-   ],
-   "gap": null
-  },
-  {
-   "id": "virtual-background",
-   "capability": "Branded video-call background",
-   "rivals": [
-    "blinq.me",
-    "hihello.com"
-   ],
-   "packs": [],
-   "code": [
-    "packages/brand-kit/src/covers.ts"
    ],
    "gap": null
   },

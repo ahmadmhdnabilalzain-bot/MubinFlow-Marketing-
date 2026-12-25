@@ -33,14 +33,14 @@ const SERVICE = {
   "social-campaigns": ["paid ads on every platform,"
     + " with comment and DM replies (4uo)", [...UI,
     "ambition-copy"]],
-  "ugc-photo-video": ["UGC, photography, videography (held)", UI],
+  "pictures-and-video": ["pictures and video (held)", UI],
 };
 
 export function seedServices() {
   const out = {};
   for (const s of SERVICES) {
     const [what, rules] = SERVICE[s];
-    out[s] = { holds: what, held: s === "ugc-photo-video",
+    out[s] = { holds: what, held: s === "pictures-and-video",
       rules: ["mistakes-of-agents", "review-bar", ...rules], segments:
       Object.fromEntries(SEGMENTS.map((g) => [g, {
         holds: HOLDS[g], when: WHEN[g] }])) };

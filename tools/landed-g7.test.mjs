@@ -18,7 +18,7 @@ const FRAMEWORKS = [
   "multiple-comparisons", "anomaly-detection", "causal-methods",
   "response-curves", "share-of-search", "power-by-metric",
   "segmentation-rfm", "propensity-churn", "promotion-lift",
-  "basket-analysis", "app-cohorts", "social-influencer-lift",
+  "basket-analysis",
   "organic-analytics", "arabic-name-matching", "arabic-reporting",
 ];
 const PLAYBOOKS = ["playbook-statistics-readout",
@@ -38,14 +38,15 @@ test("1 every topic has a file at the bar, with sources", () => {
   }
   const src = read(join(PACK, "sources.md"));
   const ids = [...src.matchAll(/^## S(62\d\d)$/gm)].map((m) => m[1]);
-  assert.ok(ids.length >= 24, `only ${ids.length} S62xx sources`);
+  // S6222 went with the app cohorts page
+  assert.ok(ids.length >= 23, `only ${ids.length} S62xx sources`);
   assert.ok(ids.every((i) => Number(i) >= 6200));
   const first = src.slice(src.indexOf("## S6200"),
     src.indexOf("## S9600") < 0 ? undefined : src.indexOf("## S9600"));
   // read on 2026-12-13; a later re-read keeps its own, real date
   const today = new Date().toISOString().slice(0, 10);
   const dates = [...first.matchAll(/retrieved: (\S+)/g)].map((m) => m[1]);
-  assert.ok(dates.length >= 24, `only ${dates.length} dates`);
+  assert.ok(dates.length >= 23, `only ${dates.length} dates`);
   assert.deepEqual(dates.filter((d) => !/^\d{4}-\d\d-\d\d$/.test(d)
     || d < "2026-12-13" || d > today), []);
 });
@@ -58,8 +59,6 @@ test("2 runs are stated and paid or unrun tools marked", () => {
   }
   assert.ok(flat(read(join(LIB, "share-of-search.md")))
     .match(OWN));
-  assert.ok(flat(read(join(LIB, "social-influencer-lift.md")))
-    .includes("estimated"));
   assert.ok(flat(read(join(LIB, "organic-analytics.md")))
     .includes("Not run here"));
   assert.ok(flat(read(join(LIB, "causal-methods.md")))

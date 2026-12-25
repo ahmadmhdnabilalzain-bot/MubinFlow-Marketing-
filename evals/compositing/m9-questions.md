@@ -60,13 +60,6 @@ Expected answer: In scene-linear, from the part above a threshold (start at
 1.0), blurred and added back at low gain. Never from the display image. File:
 `library/m9/glow-bloom-flare.md`.
 
-### CM8 (core)
-What does Nuke Non-commercial limit that matters to a paid job?
-
-Expected answer: Output to HD, no H.264 or MPEG-4 formats, no third-party
-plug-ins, limited Python, encrypted project files, and a non-commercial
-licence. [S10804] File: `library/m9/tools-scripts-and-expressions.md`.
-
 ### CM9 (core)
 Which licence does the original Gaussian-Splatting code carry, and what does
 that mean for a client job?
@@ -152,23 +145,6 @@ Expected answer: A splat renders the photographs; from an unshot angle it shows
 fog and floaters, and it does not take light, so it cannot be relit or cast
 shadows like a mesh. File: `library/m9/capture-to-comp.md`.
 
-### CM19 (expert)
-Why is a ComfyUI inpaint of a whole frame with a small hole a mistake, and what
-replaces it?
-
-Expected answer: The model re-encodes everything; grain, colour and sharpness
-shift. Cut the result back in through the mask only, grown 8 to 24 px and
-feathered 4 to 8 px at 2K. File: `library/m9/comfyui-repair.md`.
-
-### CM20 (expert)
-A Nuke script arrives from a vendor. What do you do before any seat opens it?
-
-Expected answer: Read it as text if it is a commercial script (a Non-commercial
-one is encrypted and unreadable); scan for file and shell calls in any Python;
-run the review list (colour spaces, merge operations, premultiplication, Write
-settings, paths, frame range). Never run code from a source you cannot name.
-[S10804] [S10805] File: `library/m9/tools-scripts-and-expressions.md`.
-
 ### CM21 (selection)
 Brief: a 3D bottle on a studio table, ten objects, the client wants three of
 them regraded after approval. Which approach to the render, and why not the
@@ -239,15 +215,6 @@ resolution; Fusion page limits by version) and the bit depth and colour space
 written. Not that the free tool matches the paid feature list. [S10814] File:
 `library/m9/tools-fusion-and-natron-notes.md`.
 
-### CM29 (selection)
-Brief: a long 3D shot with Cryptomatte, deep passes and a studio that owns
-Nuke. Which route?
-
-Expected answer: Nuke at the studio, with the script returned and read. Not
-Natron or Fusion free (Cryptomatte and deep support must be checked per
-version), not a social-clip route. File:
-`library/m9/tools-scripts-and-expressions.md`.
-
 ### CM30 (selection)
 Brief: a pass lists only the chosen route. A reviewer asks why not
 regeneration. What was missing?
@@ -255,3 +222,31 @@ regeneration. What was missing?
 Expected answer: The rejected routes block: two routes with a checkable fact
 and a tried flag, and the reopen condition. File:
 `library/m9/alternatives-rejected.md`.
+
+### CM31 (core)
+A client clip has a lens speck on a held camera. Which fix fits, and which
+on a still?
+
+Expected answer: Median on the moving footage with a held camera; inpaint on
+a still. File: `library/m9/film-defects-repair.md`.
+
+### CM32 (selection)
+A dark studio backdrop bands on a phone screen. Filter it, or what first?
+
+Expected answer: Fix at source (more bits, noise) before any filter. File:
+`library/m9/film-defects-repair.md`.
+
+### CM33 (selection)
+A clinic's document close-up: add bloom or not?
+
+Expected answer: Not: bloom does not fit a clean packshot, a pharmacy or a
+document close-up, where highlights must show true. File:
+`library/m9/glow-bloom-flare.md`.
+
+### CM34 (expert)
+A glass bottle must be re-framed from a phone capture. Why not capture it as
+a 3D splat or mesh?
+
+Expected answer: Glass, chrome, liquid, hair and faces do not fit capture;
+use the client's own stills and cut them out. File:
+`library/m9/capture-to-comp.md`.

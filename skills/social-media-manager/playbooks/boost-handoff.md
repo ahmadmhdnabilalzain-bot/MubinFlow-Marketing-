@@ -13,8 +13,7 @@ published may be boosted. Ad spend stays on the client's own ad account.
 
 ## Inputs
 
-`social-report`, `publishing-log`, `budget-allocation`, creator usage
-rights, client approval.
+`social-report`, `publishing-log`, `budget-allocation`, client approval.
 
 ## Steps
 
@@ -23,11 +22,9 @@ rights, client approval.
    metric.
 2. Screen: claims the client approved for paid use; sector ad rules checked (for
    clinics, regulator approval is needed before healthcare ads run; for
-   TikTok, prohibited categories [S86]); music and talent cleared for
-   paid use; creator partnership ad access granted.
+   TikTok, prohibited categories [S86]); music and people cleared for paid use.
 3. Check technical fit: scheduled LinkedIn Page posts cannot be
-   promoted until published [S25]; Instagram partnership ads accept up
-   to two sponsor tags. [S54]
+   promoted until published [S25]; 
 4. Write the boost brief: post link, objective, audience in plain
    words, region, language, duration, the metric that judges it, the
    copy to keep, the creative to rotate, what to avoid, who approves

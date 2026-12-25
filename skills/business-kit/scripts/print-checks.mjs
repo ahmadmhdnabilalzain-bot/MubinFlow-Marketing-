@@ -1,11 +1,9 @@
 #!/usr/bin/env node
-// Four checks a print buyer makes before a quote, in millimetres.
+// Three checks a print buyer makes before a quote, in millimetres.
 //   fit   <sheetW> <sheetH> <itemW> <itemH> [--bleed 3] [--gutter 0]
 //         [--margin 5] [--qty 1000] [--spoil 30]
-//   spine <pages> <leafMicrons> [--cover 0]
 //   tac   <c> <m> <y> <k> [--limit 300]
 //   grain <long|short> <long|short> [--rotated]
-//   stitch <pages>
 // grain: the sheet's grain, then the edge the fold line runs along.
 import { pathToFileURL } from 'node:url';
 
@@ -44,19 +42,6 @@ export function fit(sheet, item, opt = {}) {
   return out;
 }
 
-// Perfect-bound spine from the caliper of ONE LEAF (two pages), in microns.
-export function spine(pages, leafUm, coverMm = 0) {
-  if (!Number.isInteger(pages) || pages < 2 || pages % 2) {
-    throw new Error('pages must be an even number, 2 or more');
-  }
-  const mm = (pages / 2) * (leafUm / 1000) + coverMm;
-  return {
-    spineMm: Math.round(mm * 100) / 100,
-    stitchable: pages % 4 === 0 && pages <= 64,
-    textOnSpine: mm >= 5, // under 5 mm only if the printer agrees
-  };
-}
-
 export function tac(c, m, y, k, limit = 300) {
   const total = c + m + y + k;
   return { total, over: total > limit, excess: Math.max(0, total - limit) };
@@ -69,22 +54,6 @@ export function grain(sheetGrain, foldEdge, rotated = false) {
   const flip = (e) => (e === 'long' ? 'short' : 'long');
   const onSheet = rotated ? flip(foldEdge) : foldEdge;
   return { parallel: onSheet === sheetGrain, foldOnSheet: onSheet };
-}
-
-// Saddle-stitch imposition: which pages share each side of each sheet,
-// outermost sheet first. Pages round up to a multiple of 4.
-export function stitch(pages) {
-  if (!Number.isInteger(pages) || pages < 1) throw new Error('pages');
-  const total = Math.ceil(pages / 4) * 4;
-  const sheets = [];
-  for (let s = 0; s < total / 4; s++) {
-    sheets.push({
-      sheet: s + 1,
-      front: [total - 2 * s, 2 * s + 1],
-      back: [2 * s + 2, total - 2 * s - 1],
-    });
-  }
-  return { total, blank: total - pages, sheets };
 }
 
 function flags(args) {
@@ -113,16 +82,12 @@ export function run(argv) {
     return fit([n(0, 'sheetW'), n(1, 'sheetH')], [n(2, 'itemW'),
       n(3, 'itemH')], opt);
   }
-  if (cmd === 'spine') {
-    return spine(n(0, 'pages'), n(1, 'leaf'), num(o.cover ?? 0, 'cover'));
-  }
   if (cmd === 'tac') {
     return tac(n(0, 'c'), n(1, 'm'), n(2, 'y'), n(3, 'k'),
       num(o.limit ?? 300, 'limit'));
   }
-  if (cmd === 'stitch') return stitch(n(0, 'pages'));
   if (cmd === 'grain') return grain(rest[0], rest[1], Boolean(o.rotated));
-  throw new Error('commands: fit, spine, tac, grain, stitch');
+  throw new Error('commands: fit, tac, grain');
 }
 
 if (process.argv[1]

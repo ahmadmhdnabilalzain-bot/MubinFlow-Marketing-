@@ -351,17 +351,6 @@ Every volatile fact in this pack cites one of these.
 - supports: readability counts (sentence length, syllables) are
   measurements for English text, not verdicts; read for method only
 
-## S38
-- title: 3GPP TS 23.038, alphabets and language-specific information
-- publisher: 3GPP
-- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.038/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: UCS-2 as the alphabet for Arabic text; the joined-message
-  figures are in TS 23.040, see platform-specs sms-segments.md
-  (read with the GSM 03.38 summary, retrieved the same day)
-
 ## S39
 - title: What is the effect of Unicode bidi controls in markup?
 - publisher: W3C Internationalization
@@ -1299,7 +1288,7 @@ Every volatile fact in this pack cites one of these.
   the two scripts share a line or block
 
 ## S41001
-- title: Dubai out-of-home content technical manual, version 1.08
+- title: Dubai OOH content technical manual, version 1.08
 - publisher: Dubai Municipality
 - url: https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content-Technical-Manual.pdf
 - published: 2026

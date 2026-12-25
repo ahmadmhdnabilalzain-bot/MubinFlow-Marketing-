@@ -88,7 +88,7 @@ goes under Words not used on the brand sheet (see
 - Consent, price condition, warning: back-translation, then adviser.
   Why not bilingual review alone: the reviewer sees the source and
   reads the match in.
-- Product page, brochure body: bilingual review. Why not
+- Product page, website body: bilingual review. Why not
   back-translation: it doubles the work and loses nuance.
 - Advert, slogan, headline: transcreated review. Why not
   back-translation: the Arabic differs by design, and a back-

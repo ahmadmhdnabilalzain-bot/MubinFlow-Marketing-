@@ -23,9 +23,8 @@ Shared packs: [measurement](../measurement/SKILL.md) (KPIs),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
 [google-data](../google-data/SKILL.md) (PageSpeed, Places, YouTube pulls),
 [scrapecreators](../scrapecreators/SKILL.md) (public posts, ads),
-[ai-search](../ai-search/SKILL.md) (AI referrals),
-[uae-media-buying](../uae-media-buying/SKILL.md) (radio, outdoor,
-press response). Run and log the sentiment and query tests in
+[ai-search](../ai-search/SKILL.md) (AI referrals). Run and log the sentiment and
+query tests in
 [social-listening](../social-listening/SKILL.md) before any sentiment
 or share-of-voice figure is reported.
 
@@ -112,7 +111,7 @@ Task words to file:
   template](templates/performance-dashboard.md).
 - "negative coefficient", "wrong sign", "the model says this channel
   loses money": [measurement method](playbooks/measurement-method.md),
-  step 6a, then the [mix model spec](frameworks/mix-model-spec.md).
+  step 6a.
 - "after we changed the window", "the number jumped after the
   setting": [measurement method](playbooks/measurement-method.md),
   "Decision points", then [anomaly alerts](playbooks/anomaly-alerts.md),
@@ -174,7 +173,6 @@ Playbooks (one per recurring job):
   mix model, lift, attribution or test.
 - [Report automation](playbooks/report-automation.md): read to schedule.
 - [Learning log](playbooks/monthly-learning-log.md): read each month.
-- [Effectiveness case](playbooks/effectiveness-case.md): read for a case.
 
 Frameworks (domain knowledge):
 - [Analytics data model](frameworks/analytics-data-model.md): read for GA4.
@@ -204,10 +202,8 @@ Frameworks (domain knowledge):
 - [Personal data](frameworks/personal-data-reports.md): read for names, phones.
 - [Sizing](frameworks/opportunity-sizing.md): read to size a prize, rank.
 - [SQL](frameworks/sql-and-bigquery.md): read to write a query to run.
-- [List health](frameworks/list-health-and-deliverability.md): read for lists.
 - [Incident note](frameworks/incident-note-format.md): read in a split.
 - [Staged budget](frameworks/staged-budget-format.md): read for small tests.
-- [Mix model spec](frameworks/mix-model-spec.md): read to write a mix model.
 - [Challenge](frameworks/stakeholder-challenge.md): read for an unproven claim.
 - [Report complete](frameworks/report-completeness.md): read to write one.
 
@@ -216,18 +212,17 @@ Templates and examples (read the one for the output you write):
   [Dashboard](templates/performance-dashboard.md),
   [Weekly](templates/performance-report.md),
   [Client](templates/client-report.md),
-  [Learning](templates/learning-log.md),
-  [Case](templates/effectiveness-case.md).
+  [Learning](templates/learning-log.md).
 - [Plan: Sahaab](examples/measurement-plan-sahaab.md),
   [Weekly: Rimal](examples/performance-report-rimal.md),
   [Monthly: Daleel](examples/client-report-daleel.md),
   [Dashboard: Tharwa](examples/dashboard-tharwa.md),
   [Learning: Rimal](examples/learning-log-rimal.md),
-  [Case: Daleel](examples/effectiveness-case-daleel.md),
+  
   [Launch: Dune Crest](examples/launch-funnel-marsa.md),
   [Incident: Fanar](examples/incident-layali.md),
   [Arabic: Rawnaq](examples/arabic-summary-wajeeh.md),
-  [Mix: Tamkeen](examples/mix-model-brief-hadiya.md),
+  
   [Staged: Lamsa](examples/staged-test-noor.md),
   [Wrong sign: Zaytoun](examples/wrong-sign-zaytoun.md),
   [Setting change: Bayan](examples/setting-change-bayan.md),

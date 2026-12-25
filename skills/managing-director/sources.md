@@ -55,14 +55,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: lead conversion, sales cycle, annual price rises
-## S8
-- title: Free pitching: advice for agencies
-- publisher: Design Business Association
-- url: https://www.dba.org.uk/resources/free-pitching-02-advice-for-agencies/
-- published: 2025-07-18
-- retrieved: 2026-12-06
-- tier: P
-- supports: recommendation against free pitching
 ## S9
 - title: Supplier registration in the Federal Supplier Register
 - publisher: UAE Ministry of Finance
@@ -167,15 +159,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: billing party stays liable for spend
-## S22
-- title: Google Partner and Premier Partner requirements
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/9702452?hl=en
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: partner and premier partner criteria
-
 ## S24
 - title: UAE data protection law summary
 - publisher: DLA Piper
@@ -280,23 +263,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: delay interest on commercial debts
-## S38
-- title: Ownership of agency ideas and work in the new business process
-- publisher: 4As
-- url: https://www.aaaa.org/resource/best-practice-guidance-ownership-of-agency-ideas-plans-and-work-developed-during-the-new-business-process/
-- published: 2018-02-13
-- retrieved: 2026-12-06
-- tier: P
-- supports: ownership of speculative ideas
-## S39
-- title: Cost of the pitch
-- publisher: ANA with 4As
-- url: https://www.ana.net/miccontent/show/id/rr-2023-07-ana-4as-cost-of-the-pitch
-- published: 2023-07-18
-- retrieved: 2026-12-06
-- tier: P
-- supports: cost of a pitch to agency
-
 ## S42
 - title: Why your client concentration number is misleading you
 - publisher: Mktgventures
@@ -305,14 +271,6 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: concentration has no universal limit
-## S43
-- title: ISBA and IPA launch Pitch Positive Pledge
-- publisher: WFA
-- url: https://wfanet.org/knowledge/item/2022/05/25/ISBA-and-IPA-launch-Pitch-Positive-Pledge-to-improve-pitching-outcomes
-- published: 2022-05-25
-- retrieved: 2026-12-06
-- tier: S
-- supports: pitch conduct pledge
 ## S44
 - title: In-Country Value programme
 - publisher: UAE Ministry of Industry and Advanced Technology
@@ -377,22 +335,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: customer-owned and partner-owned ad accounts
-## S52
-- title: Solutions Partner tiers and benefits 2026
-- publisher: HubSpot
-- url: https://www.hubspot.com/solutions-partners-tiers-and-benefits-2026
-- published: 2026
-- retrieved: 2026-12-06
-- tier: P
-- supports: partner tiers from 15 July 2026
-## S53
-- title: About the Shopify Partner Program
-- publisher: Shopify
-- url: https://help.shopify.com/en/partners/about
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: partner tiers from 1 January 2027
 ## S54
 - title: Gen AI transparency in Meta's ads products
 - publisher: Meta
@@ -433,14 +375,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: corporate tax return due nine months after period
-## S60
-- title: Meta Business Partner programme product policies
-- publisher: Meta
-- url: https://www.facebook.com/business/marketing-partners/become-a-partner/fmp-product-policies
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: badged partner needs a verified business
 ## S61
 - title: Federal Supplier Register
 - publisher: UAE Ministry of Finance
@@ -728,15 +662,6 @@
 - tier: X
 - supports: a claims-made feature; limits are eroded by earlier claims in the
   policy period
-## S5820
-- title: Price anchoring 101
-- publisher: Program on Negotiation, Harvard Law School
-- url: https://www.pon.harvard.edu/daily/negotiation-skills-daily/price-anchoring-101/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: the first offer anchors the exchange; weigh both sides' knowledge of
-  the bargaining zone and BATNA before opening
 ## S5822
 - title: Quarterly economic review, June 2026
 - publisher: Central Bank of the UAE

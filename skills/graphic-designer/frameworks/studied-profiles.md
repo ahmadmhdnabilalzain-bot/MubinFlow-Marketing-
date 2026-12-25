@@ -1,17 +1,16 @@
-# Studied profiles, brochures and reports: judging a piece with pages
+# Studied pieces with pages: judging a deck or a document carousel
 
 Verified: 2026-12-14
 
-Use for any piece a reader turns or swipes through: a brochure, a
-report, a campaign booklet, a sales deck, a document carousel, a
-multi-screen story. The studies live in the shared taste pack at
+Use for a presentation, a document carousel or a multi-screen story.
+The studies are of other studios' brochures, reports and profiles,
+read for their page logic; we make none of those. They live in the shared
+taste pack at
 `skills/taste/library/profiles/`, 29 pieces with `index.md` holding
 the ten patterns [S109]. Reach them through
 [taste](../../taste/SKILL.md). File names below are in that folder.
 
-Not for: a company profile and kit sold alone (the
-`logo-designer`'s route, built from the signed data sheet),
-chart correctness (the charts framework) or press settings.
+Not for: chart correctness (the charts framework) or press settings.
 
 Limits to remember: most pieces were judged from a studio's
 case-study pictures, so a handful of spreads stand for a whole book;
@@ -180,8 +179,6 @@ judgement above; A is the weak-version paragraph of
 
 ## Choosing
 
-- A report: open the nearest two studies plus one from another row.
-  Not only report examples.
 - A deck: open pieces that carry pace by device. Not a template tour.
 - A document carousel: read pace and the first-slide rule.
 - A study that was judged from case-study pictures: treat a few

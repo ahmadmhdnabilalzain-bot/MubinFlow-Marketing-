@@ -98,7 +98,7 @@ test('review roles follow the brief', () => {
   assert.equal(arts.get('website-concept-pictures').producer,
     'generation-specialist');
   assert.deepEqual(arts.get('website-motion').reviewers,
-    ['quality-reviewer', 'cro-specialist']);
+    ['quality-reviewer']);
   assert.equal(arts.get('website-copy').signOff, 'creative-director');
   assert.equal(arts.get('website-launch').signOff, 'operations-manager');
 });

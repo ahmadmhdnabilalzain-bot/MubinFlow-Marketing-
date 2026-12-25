@@ -13,9 +13,9 @@ import {
 } from "./marketing-product-ids";
 import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
 
-/** The three services sold alone. */
+/** The two services sold alone. */
 export const MarketingServiceRoute = z.enum(
-  ["website", "logo", "profile"]);
+  ["website", "logo"]);
 export type MarketingServiceRoute = z.infer<typeof MarketingServiceRoute>;
 
 /** Where an order stands. */

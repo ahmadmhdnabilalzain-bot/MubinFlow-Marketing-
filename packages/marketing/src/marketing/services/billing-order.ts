@@ -62,6 +62,11 @@ async function load(e: Env, client: string, id: string):
 const unset = (e: Env, route: string): boolean =>
   !e.dryOrders && marketingPriceHeld(MARKETING_ROUTE_ITEM[route] ?? "");
 const NOT_SET = "price not set yet";
+/** A stored order of a route no longer sold (5di): refused in the open,
+ * before any price is read. */
+const gone = (route: string) => Object.hasOwn(TITLE, route) ? null
+  : marketingBillingRefuse("bad-input",
+    `${route} is not a service of the agency.`);
 
 export async function marketingOrderEstimate(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ order: Order; already: boolean }>> {
@@ -103,7 +108,7 @@ export async function marketingOrderEstimate(e: Env, input: unknown):
 }
 
 const TITLE: Record<Order["route"], string> = { website: "Website",
-  logo: "Logo", profile: "Company profile" };
+  logo: "Logo" };
 
 /** The order and its job, in one transaction: both are kept or neither,
  * so a crash leaves no job without its order and a retry of the same
@@ -130,6 +135,8 @@ export async function marketingCreateOrderIn(tx: MarketingStoreOps,
 function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
   termsAccepted: boolean; termsHash: string }):
   MarketingBillingAnswer<{ terms: { version: string; wordingHash: string } }> {
+  const out = gone(o.route);
+  if (out) return out;
   if (unset(e, o.route)) return marketingBillingRefuse("no-price", NOT_SET);
   const held = e.serviceTerms?.();
   if (!held) return marketingBillingRefuse("no-terms",
@@ -154,8 +161,8 @@ function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
 
 /** The client owner pays the estimate in full, before any work.
  *
- * Which services use this: the one-off services sold by estimate (the
- * logo and the company profile), whose order is a service order. The
+ * Which services use this: the one-off service sold by estimate (the
+ * logo), whose order is a service order. The
  * website job is NOT on this path: its order is a sign-up order paid on
  * the checkout page, and its build gate reads that order from the
  * sign-up book (`marketingOrderFacts`, LEDGER 4lt). */
@@ -268,6 +275,8 @@ export async function marketingOrderQuote(e: Env, input: unknown):
   if (!held.ok) return held;
   const had = held.record.changes.find((c) => c.id === i.id);
   if (had) return marketingOk({ change: had });
+  const out = gone(held.record.route);
+  if (out) return out;
   const day = await e.ports.clock.localDate();
   const rate = day.ok ? await e.ports.rates.rateOn(day.date) : null;
   if (!rate?.ok) return marketingBillingRefuse("no-rate", "no rate today");

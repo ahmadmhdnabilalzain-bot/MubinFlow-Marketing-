@@ -7,11 +7,12 @@
 import { adsLine } from "./ads-lines";
 
 export const LOGO_KIT_PARTS = ["logo/", "business-cards/", "signature/",
-  "stamp/", "guide/"] as const;
+  "letterhead/", "deck/", "stamp/", "guide/"] as const;
 
 
 const PARTS: [string, string][] = [["logo/", "logo"],
   ["business-cards/", "cards"], ["signature/", "signature"],
+  ["letterhead/", "letterhead"], ["deck/", "deck"],
   ["stamp/", "stamp"], ["guide/", "guide"]];
 const COLUMN = 17;
 /** One part: its folder, then its stored words, set in a column. */

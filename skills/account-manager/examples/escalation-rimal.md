@@ -4,8 +4,8 @@
 - Version: v1, 2026-11-10
 - Author: `account-manager`
 - Status: draft
-- Built from: `account-plan` v4; also useful: `client-report` v10,
-  `client-update` v14, `status-report` v22
+- Built from: also useful: `client-report` v10, `client-update` v14,
+  `status-report` v22
 
 ## Issue
 

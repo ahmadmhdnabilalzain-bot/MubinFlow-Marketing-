@@ -24,7 +24,12 @@ effect (see the minimum below).
 3. Brand and search lift: Google's Brand Lift has a minimum budget over
    10 days that rises with the number of questions, set by country tier;
    Search Lift lasts 28 days [S105][S106]. The UAE
-   tier was not shown on the page I read [unverified].
+   is in Google's "Country A" list: USD 5,000 for one question, 10,000
+   for two, 20,000 for three, across 10 days and summed over the
+   brand's active campaigns; lift may not be detectable even at the
+   minimum [S41118][S41119]. Meta's UAE minimum, survey language
+   English, was USD 22,000 as of 15 September 2026 [S41120]. Do not
+   book a study below the minimum.
 4. On-off test in one emirate: a planned pause of a campaign for 2
    to 4 weeks in one location, compared with others. Weak but cheap
    [judgment]. A planned pause is not a safe stop: it is prepared for

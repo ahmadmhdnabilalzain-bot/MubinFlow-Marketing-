@@ -210,7 +210,7 @@ reads it.
 - Emirati families: the client's own Emirati people and voices, or no
   Emirati character; never a generated Emirati person or voice.
 - Arab residents: formal Arabic (a dialect only if the client asks), a
-  mixed Arab cast; no creators (we sell none).
+  mixed Arab cast.
 - English-speaking residents: English copy written natively, a mixed
   cast.
 Each Arabic version carries the Arabic gate record (4me). The Gulf
@@ -249,12 +249,12 @@ audience has no baseline: a holdout or geo split is set up now and no
 lift is claimed.
 
 **Escalate to the managing director:** the media split (CFO), the
-choice of ownable mechanism, any talent or creator contract, the
+choice of ownable mechanism, the
 recitation request, and counsel's contest position.
 
 **Answers.** CMO "one film with subtitles": no, recast where mouths
 show; one shared system. Arab-resident team lead: an audience film
-inside the system; we sell no creator work. CFO "80 per cent performance": the
+inside the system. CFO "80 per cent performance": the
 long-and-short evidence is evidence, not law ([long and
 short](long-and-short.md)); the split
 goes to the managing director. Counsel: no prize draw; a non-contest

@@ -54,8 +54,9 @@ One row per rival, per quarter, with the date read:
 - Price: place your package against theirs on scope, not on
   headline. Three of five rivals cheaper for the same scope is a
   signal; one cheaper with less scope is not.
-- Offer gap: a service that two or more rivals sell and clients
-  keep asking for goes to [new services](../../playbooks/new-services.md).
+- Offer gap: a service that two or more rivals sell and clients keep asking
+  for goes to [the service
+  catalogue](../../playbooks/positioning-and-catalogue.md).
 - Message gap: claims all rivals make (all say "data-driven") are
   not worth repeating; say something specific.
 - Threat: a rival signing three of your sector's clients is a
@@ -79,14 +80,12 @@ agency's adviser, not this file.
 
 ## Choosing
 
-Fits: a quarterly read for strategy and pricing; a one-time read
-before a pitch against a named rival. Does not fit: deciding the
-agency's positioning (start from clients, then check rivals; see
-[positioning](../../playbooks/positioning-and-catalogue.md));
-negotiating a price (use the client's value, see
-[pricing under pressure](../../frameworks/pricing-under-pressure.md)).
-Near alternative: a paid competitive-intelligence feed. Why not:
-needs the owner to buy, and the eight public reads answer the
-questions that change a decision at this size. Near alternative:
-mystery-shopping a rival. Why not: it deceives, and it breaks the
-honesty rule ([client honesty](../../frameworks/client-honesty.md)).
+Fits: a quarterly read for strategy and pricing; a one-time read before a pitch
+against a named rival. Does not fit: deciding the agency's positioning (start
+from clients, then check rivals; see
+[positioning](../../playbooks/positioning-and-catalogue.md)). Near alternative:
+a paid competitive-intelligence feed. Why not: needs
+the owner to buy, and the eight public reads answer the questions that change a
+decision at this size. Near alternative: mystery-shopping a rival. Why not: it
+deceives, and it breaks the honesty rule ([client
+honesty](../../frameworks/client-honesty.md)).

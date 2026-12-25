@@ -3,9 +3,9 @@
 Trigger: a proposal that needs capacity, utilisation outside the band for
 two months, a vacancy, or a request for a freelancer or a new tool.
 
-Inputs: `ops-review`, `resource-confirmation` (people, hours and tools
+Inputs: monthly operations figures, resource check (people, hours and tools
 confirmed for a client) and resource plan from the Operations Manager,
-`proposal` hours,
+accepted order hours,
 hours plan from the proposal, time-tracking data, pipeline forecast.
 
 ## Steps
@@ -58,8 +58,9 @@ constraint and a decision; no role over 85% without a dated fix.
 
 ## Output
 
-Open items rows on the `ops-review` you sign off, and a requested update
-to the resource plan; changes to the `proposal` timeline if load shifts
+Open items rows on the monthly operations figures you sign off, and a requested
+update
+to the resource plan; changes to the accepted order timeline if load shifts
 the start date.
 
 ## Failure modes

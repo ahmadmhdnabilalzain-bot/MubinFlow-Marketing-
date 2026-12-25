@@ -1,8 +1,9 @@
-# Holding statement and press line
+# Holding statement
 
 A draft the agency prepares for the client's
-authorised user to release, in the client's voice, in the first hours
-of a public incident. Method: [escalation handling](
+authorised user to post, in the client's voice, on the client's own
+accounts and ads in the first hours of a public incident. We do no press
+work. Method: [escalation handling](
 ../playbooks/escalation-handling.md), public incident sequence.
 
 ## Rules
@@ -37,12 +38,7 @@ The form is under 50 words. Keep the final under 60.
 - A technical error: say what happened to the customer, not why.
 - An offensive image: apologise for the image; name no designer.
 
-## Press line (one line, to a reporter)
-
-"Please send questions to [client] press office at [contact]; the
-agency has no comment."
-
-## Holding reply to a creator or customer who tags the brand
+## Holding reply to a customer who tags the brand
 
 Reply from the client's account only, and only after release:
 "Thank you for telling us. We have removed it and are looking into
@@ -56,7 +52,7 @@ final text, the platforms it was posted on.
 ## Choosing
 
 Verified: 2026-12-14. Method read from [S15501] (pre-written
-channels, templates, an update time) and [S15503] (one named lead who
+templates, an update time) and [S15503] (one named lead who
 keeps the record); the wording rules are house rules [judgment].
 
 - Wrong price or claim, fixable today. Send: Variant 1, honour date. Do not
@@ -67,8 +63,6 @@ keeps the record); the wording rules are house rules [judgment].
   time. Do not send: The supplier's name.
 - Facts unknown, post still live. Send: Hold line: "we are looking into it,
   update by [time]". Do not send: Any cause or fault.
-- Reporter asks. Send: The press line, nothing else. Do not send: Off-the-
-  record remarks.
 - A regulated claim (health, finance). Send: Remove first; wording only after
   the client's lawyer reads it. Do not send: A cure or result promise.
 

@@ -28,8 +28,7 @@
   },
   "4fz": {
    "by": [
-    "5di",
-    "4gc"
+    "5di"
    ],
    "gone": "all",
    "why": "we offer no shoots"
@@ -342,47 +341,12 @@
    "gone": "all",
    "why": "the agency never hosts a client site"
   },
-  "4ga": {
-   "by": [
-    "5di"
-   ],
-   "gone": "all",
-   "why": "no UGC service"
-  },
-  "4gb": {
-   "by": [
-    "5di"
-   ],
-   "gone": "all",
-   "why": "no UGC service"
-  },
-  "4gc": {
-   "by": [
-    "5di"
-   ],
-   "gone": "all",
-   "why": "no photography or videography service"
-  },
   "4hp": {
    "by": [
     "5di"
    ],
    "gone": "all",
    "why": "no outside talent"
-  },
-  "4nq": {
-   "by": [
-    "5di"
-   ],
-   "gone": "all",
-   "why": "no UGC service"
-  },
-  "4wc": {
-   "by": [
-    "5di"
-   ],
-   "gone": "all",
-   "why": "no talent sign-up"
   },
   "4wn": {
    "by": [
@@ -801,12 +765,19 @@
   "4gk": {
    "by": [
     "4un",
-    "4rw"
+    "5di"
    ],
    "gone": [
-    "package with the ads"
+    "package with the ads",
+    "UGC content, website design"
    ],
-   "why": "ads are their own service"
+   "why": "ads are their own service, and the service list is 5di's",
+   "stands": [
+    "Clinics, finance, food and education stay. Where one sector",
+    "document the client attaches at intake (an advertising approval,",
+    "a permit, a regulator licence) settles the matter, the agency asks",
+    "for it and carries on."
+   ]
   },
   "4gl": {
    "by": [
@@ -820,7 +791,7 @@
   "4gq": {
    "by": [
     "4un",
-    "4rw",
+    "5di",
     "4ml"
    ],
    "gone": [
@@ -1006,12 +977,19 @@
    ],
    "why": "social pieces carry one free round"
   },
-  "4rw": {
+  "4so": {
    "by": [
     "5di"
    ],
-   "gone": "all",
-   "why": "the services are the five of 5di"
+   "gone": [
+    "UGC, influencer",
+    "talent registers"
+   ],
+   "why": "no UGC, influencer or shoot service",
+   "stands": [
+    "The only exceptions to 4sn are selling domains or hosting (4rz) and",
+    "markets outside the UAE (4fq)."
+   ]
   },
   "4tw": {
    "by": [
@@ -1031,6 +1009,21 @@
     "same segments: rules and bans, craft, taste, studies and",
     "references, review bar, order steps. Common knowledge is copied",
     "into every service that needs it."
+   ]
+  },
+  "4vi": {
+   "by": [
+    "5di"
+   ],
+   "gone": [
+    "except UGC and the photo video",
+    "ugc-photo-video"
+   ],
+   "why": "no such service",
+   "stands": [
+    "Launch the five services of 5di. Prices are set by the owner at",
+    "launch and do not hold the build. Arabic is checked by a tool,",
+    "never by a person. Zernio is the owner's."
    ]
   },
   "4ox": {

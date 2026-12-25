@@ -1,4 +1,4 @@
-// The knowledge map, part two (W-POOL-3, LEDGER 4rw, 4gl, 4tz): web-only
+// The knowledge map, part two (W-POOL-3, LEDGER 5di, 4gl, 4tz): web-only
 // items cut from other services' copies, order steps, and the owner's
 // ledger first in every prefix.
 import test from "node:test";
@@ -79,7 +79,7 @@ test("5: app-design leaves the rules, video-sheets is a study", () => {
   for (const f of open("social-campaigns", "studies").files) {
     assert.notEqual(f.path, "docs/standards/app-design.md");
   }
-  for (const v of ["social-content", "ugc-photo-video"]) {
+  for (const v of ["social-content", "pictures-and-video"]) {
     assert.ok(!open(v, "rules").files.some((f) =>
       f.path === "docs/standards/video-sheets.md"), v);
     assert.ok(open(v, "studies").files.some((f) =>
@@ -126,7 +126,7 @@ test("planted: a copy that still carries a website item is a fault", () => {
   assert.match(copyFaults(root, plan.entries).join("\n"), /t.md/);
 });
 
-// ---- 6. order steps follow 4rw and 4gl ----
+// ---- 6. order steps follow 5di and 4gl ----
 
 const inlineSteps = (s) => open(s, "order-steps").files
   .filter((f) => f.inline).map((f) => f.path);
@@ -136,8 +136,8 @@ const P = "skills/social-media-manager/playbooks/";
 
 test("6: planning, scheduling, making are content's; ads and replies the "
   + "ads service's (4un, 4uo)", () => {
-  const content = ["annual-plan-360", "journey-channel-plan", "win-plan",
-    "product-concept", "team-briefing"].map((n) => `${M}${n}.md`)
+  const content = ["journey-channel-plan", "win-plan",
+    "team-briefing"].map((n) => `${M}${n}.md`)
     .concat([`${P}schedule-and-publish.md`, `${P}monthly-calendar.md`,
       `${P}carousel-and-thumbnail-brief.md`, `${P}video-brief.md`]);
   // scheduling teaching is content's alone; replies are the ads
