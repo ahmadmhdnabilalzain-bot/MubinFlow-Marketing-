@@ -26,7 +26,7 @@
   { "file": "tools/lib/visual-flow-council.mjs",
     "line": "talks: [], returns: 0, decidedBy: null,",
     "reason": "a new council record: the command refuses where one is filed" },
-  { "file": "tools/lib/visual-flow-make.mjs",
+  { "file": "tools/lib/visual-flow-records.mjs",
     "line": "points: [], talks: [], returns, done: true,",
     "reason": "new run records, appended; the made talks are set on the last" },
   { "file": "tools/lib/website-makers.mjs",
