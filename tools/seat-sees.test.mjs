@@ -16,6 +16,7 @@ import { orderLook } from './lib/order-look.mjs';
 import { measureVideo } from './lib/motion-measure.mjs';
 import { seatAsk } from './lib/approval-seats.mjs';
 import { barJudge } from './lib/bar-judge.mjs';
+import { scratchFolder } from './lib/scratch-folder.mjs';
 import { generate } from './lib/gen-loop.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { contentOf } from './lib/claude-ask.mjs';
@@ -62,10 +63,12 @@ test('the loop review of a visual job sees the draft page', async () => {
   const config = { ...loopConfig(), reviewHold: { held: false } };
   const job = { id: 'j', kind: 'website', service: 'website', task: 't',
     visual: true };
-  await assert.rejects(generate(job, { model, config }),
+  const folder = scratchFolder();
+  await assert.rejects(generate(job, { model, config, folder }),
     /carries no picture/);
   calls.length = 0;
-  await generate(job, { model, config, look: async () => [eye()] })
+  await generate(job, { model, config, folder: scratchFolder(),
+    look: async () => [eye()] })
     .catch(() => {});
   const review = calls.find((c) => c.step === 'review');
   assert.equal(review.files.length, 1);
