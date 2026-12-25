@@ -6,17 +6,28 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor, talksAt,
-  talksUnder, versionTag } from './talk-seats.mjs';
+import { agentSeat, doorSeats, settleSoFar, spokeOf, talkFor, talksAt,
+  talksUnder, TalkWaits, versionTag } from './talk-seats.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
 const RULING = ' A refused take is never shown, whatever you rule: say '
   + 'what is made in its place.';
+const refusal = (t) => t.turns.findLast((x) => x.kind === 'again'
+  || x.kind === 'ask')?.text ?? t.question;
 const hash = (x) => createHash('sha256').update(x).digest('hex')
   .slice(0, 12);
 const stores = new Map();
+
+/** A take made since is handed over as a fact, nobody's speech; the same
+ * take read again moves nothing. */
+const handed = (version) => async (_, t) => {
+  if (spokeOf(t, version)) {
+    throw new TalkWaits('the new take is not made yet');
+  }
+  return { event: `${versionTag(version)} Another take was handed over.` };
+};
 
 /** The order's people talks, on file in its folder. */
 export function storeOf(dir) {
@@ -34,6 +45,14 @@ export function peopleTalks({ job, dir, ask }) {
     step: 'talk', files: [], ...q });
   const seats = doorSeats(door, RULING);
   const idOf = (key) => `${job}/people-${hash(String(key))}`;
+  // only where the look itself gave no words
+  const judgeLine = async ({ believed, youngest }) => {
+    const s = await agentSeat(JUDGE);
+    return (await door({ model: s.model, system: s.system, task: 'You '
+      + `looked at a picture and ${believed ? 'accept' : 'refuse'} it`
+      + `${youngest ? ` (youngest seen: ${youngest})` : ''}. Say so in one `
+      + 'line.' })).text;
+  };
   const spec = (id, about) => ({ id, channel: 'people-judge', opener: JUDGE,
     answerer: MAKER, about, save: store.save, ...seats });
   return {
@@ -44,11 +63,11 @@ export function peopleTalks({ job, dir, ask }) {
       const version = hash(bytes);
       const { id, open } = talkFor(store.talks, idOf(key), version);
       if (verdict.believed && !open) return;
-      const said = `${versionTag(version)} ${verdict.believed ? 'Believed.'
-        : verdict.change || 'refused as looking made'}`;
-      await settleSoFar(store.talks, { ...spec(id, said),
-        read: async () => ({ settled: !!verdict.believed, words: said }),
-        again: laterAnswer(version) });
+      await settleSoFar(store.talks, { ...spec(id,
+        `${versionTag(version)} A take was handed over to be judged.`),
+      event: 'opener', again: handed(version),
+      read: async () => ({ settled: !!verdict.believed,
+        words: verdict.words || await judgeLine(verdict) }) });
     },
     /** No take left: the manager rules, and both have the ruling. */
     async spent({ key }) {
@@ -67,12 +86,12 @@ export function peopleTalks({ job, dir, ask }) {
       const say = async (t) => {
         const s = await agentSeat(MAKER);
         return (await door({ model: s.model, system: s.system,
-          task: `The judge refused a take: ${t.question}\n${event}\n`
+          task: `The judge refused a take: ${refusal(t)}\n${event}\n`
             + 'Answer in one line.' })).text;
       };
       await settle(store.talks, { ...spec(id, had.question),
         read: async (t) => jsonOf((await door({ model:
-          'claude-sonnet-5-6', task: `You refused a take: ${t.question}\n${
+          'claude-sonnet-5-6', task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
           + '"one line"}.' })).text, 'the judge\'s word'),
         again: (_, t) => say(t) });
