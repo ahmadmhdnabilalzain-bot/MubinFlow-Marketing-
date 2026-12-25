@@ -107,7 +107,7 @@ colour of the next job in its ink zone, and there is no press check or
 colour proof. Use a dedicated run or a digital proof.
 `library/f2/imposition.md`.
 
-### E13 (expert) Contract proof on gloss for an uncoated job: what is
+### E13 (selection) Contract proof on gloss for an uncoated job: what is
 wrong?
 A proof must simulate the paper; gloss shows colour the uncoated sheet
 will never reach (dot gain, duller white). Ask for paper simulation or
