@@ -9,6 +9,37 @@ const FILM = 'For the `film` piece: kind "reel" with `film`, no `motion`. '
   + 'Build it on one idea with a beginning, a turn and an end: the first '
   + 'shot earns the next, the brand name arrives where the idea pays off.';
 
+// the answer's shape, as the film's own checks read it: not craft
+const FILM_SHAPE = '`film` is { speaker?, shots, prepared, title? }.\n'
+  + '- `shots`: each { scene, seconds, line? }. `scene` is the place, the '
+  + 'subject and the light in English words, no words on screen; `seconds` '
+  + 'is 3 to 8; the film is at most 60. One shot at most carries `line`, '
+  + 'the words spoken, 2.5 words a second at most.\n'
+  + '- `speaker`, when a shot has a `line`: { look, voice: { language } }; '
+  + '`look` is one sentence on an invented adult in modest dress, '
+  + '`language` "en" or "ar". Name no voice id.\n'
+  + '- A film past one take may give `script` (beats: words of a scene, or '
+  + '{ scene, line?, seconds? }) and a whole `seconds`, in place of '
+  + '`shots`.\n'
+  + '- Optional: `place`, `guest` { look }, and on a shot `with` '
+  + '["speaker", "place", "guest"], `endsOn` "plate" or "speaker", or '
+  + '`extends`: true (a silent shot that carries the one before on).\n'
+  + '- `prepared`, every part in words, no file names (files are made '
+  + 'later): `aspect`: "9:16"; '
+  + '`beatSheet` { kind: "social", pace } or { kind: "trailer" or '
+  + '"launch", acts: [{ act, shots: ["s1"], secondsAShot }] }; `story` '
+  + '[{ line, place }]; `look` { light, colour, lens, texture }; '
+  + '`storyboard` [{ beat, who, size, camera }]; `cast` [{ role }] and '
+  + '`clothes` [{ who, wear }], or { none: why } with no people; `places` '
+  + '[{ name }]; `props` [{ name, use }] or { none: why } with no product; '
+  + '`testTake` is made later, so leave it out.\n'
+  + '- `shotList`, one a shot: { shot: "s1", action, camera, lens, '
+  + 'framing: "close-up", "medium" or "wide", person: true or false, '
+  + 'placement (where each person stands, when `person`), sound: { music: '
+  + '"none", speech: the words or "none" }, refs: [{ name, job }], '
+  + 'blender: { none: why }, model: "muse_video_2_0" (the default, 4 '
+  + 'seconds at least) or "happy_wan", reason }.';
+
 const LAID = 'Our own designer lays the piece out from your words, '
   + 'the client\'s colours and wordmark and their filed product screens: '
   + 'leave `family` and every other layout option out of `design`. The '
@@ -144,7 +175,7 @@ export function guidesFor(forms, brief) {
   if (/kind post/i.test(all)) out.push(STATIC, examples('still'));
   if (/`motion`/i.test(all)) out.push(motion(langs), examples('moving'));
   if (/carousel/i.test(all)) out.push(carousel(langs), examples('set'));
-  if (/film/i.test(all)) out.push(FILM, examples('filmed'),
+  if (/film/i.test(all)) out.push(FILM, FILM_SHAPE, examples('filmed'),
     titleGuide(brief));
   return out.length ? `\n\n${out.join('\n\n')}` : '';
 }
