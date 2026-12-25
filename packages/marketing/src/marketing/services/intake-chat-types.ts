@@ -77,7 +77,6 @@ export type MarketingIntakeReviewerInput = {
   brief: Record<string, string>; study: MarketingIntakeChatState["study"];
   uploads: { name: string; summary: string }[];
   benchmarks: MarketingIntakeChatState["benchmarks"];
-  directionPicked: string | undefined;
   assetsMissing: MarketingIntakeChatState["assetsMissing"];
   deliverables: string[];
   needs?: MarketingNeed[];

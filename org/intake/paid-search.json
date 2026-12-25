@@ -85,10 +85,9 @@
      "id": "references",
      "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
-      "Name two or three ads or sites in search results you",
-      "admire, even outside your industry, and tell me in a few",
-      "words what you like about each.",
-      "No sites in mind? Say: show me three directions."
+      "Are there ads or brands you like? A name is enough; say",
+      "what you like in each, or say none. Only if you like: it",
+      "is never a must."
      ]
     },
     {
@@ -189,20 +188,6 @@
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "offer-first-copy",
-    "en": ["Offer-first copy: the deal and the action in the", "first line."]
-   },
-   {
-    "id": "trust-and-proof-copy",
-    "en": ["Trust and proof copy: years, reviews and clear", "guarantees."]
-   },
-   {
-    "id": "local-convenience-copy",
-    "en": ["Local convenience copy: near you, open now, quick", "to book."]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

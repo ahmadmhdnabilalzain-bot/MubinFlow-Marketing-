@@ -70,10 +70,6 @@ export const marketingChatListConfirmed = (
 /** The guardrails of the set: why the brief is not whole yet. */
 function guardrailProblems(st: MarketingIntakeChatState): string[] {
   const out: string[] = [];
-  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
-    out.push("no reference sites: propose the three style directions "
-      + "and have the client pick one");
-  }
   if (st.assetsMissing === undefined) out.push("whether copy, photos and "
     + "logo are missing is not recorded (assets)");
   if (st.deliverables === undefined) out.push("no deliverable list: "

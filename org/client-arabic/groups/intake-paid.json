@@ -16,12 +16,6 @@
    "competitors? Name them if you can."
   ],
   "stage.taste-references": "Taste and references",
-  "q.references": [
-   "Share two or three ads or campaigns you love, even outside ",
-   "your industry, and tell me in a few words what you like ",
-   "about each. No sites in mind? Say: show me three ",
-   "directions."
-  ],
   "q.feel": [
    "How should your ads feel to the people who see them?"
   ],
@@ -51,16 +45,7 @@
    "or a checkout, and is tracking already installed?"
   ],
   "q.launch": "By what date should the first ads run?",
-  "stage.local-details": "Local details",
-  "dir.search-led": [
-   "Search-led: catch people already looking, then widen."
-  ],
-  "dir.social-led": [
-   "Social-led: create demand with strong visuals and video."
-  ],
-  "dir.balanced-mix": [
-   "Balanced mix: search and social share the budget."
-  ]
+  "stage.local-details": "Local details"
  },
  "ar": {
   "name": "الإعلانات المدفوعة",
@@ -78,11 +63,6 @@
    "اذكرهما إن أمكن."
   ],
   "stage.taste-references": "الذوق والمراجع",
-  "q.references": [
-   "شاركنا إعلانين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا ",
-   "بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: ",
-   "اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": "كيف تريد أن تبدو إعلاناتك لمن يشاهدها؟",
   "q.feel.c0": "راقية ومتحفظة",
   "q.feel.c1": "جريئة ومباشرة تركز على العرض",
@@ -110,15 +90,6 @@
    "وهل التتبع مثبّت بالفعل؟"
   ],
   "q.launch": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
-  "stage.local-details": "التفاصيل المحلية",
-  "dir.search-led": [
-   "يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع."
-  ],
-  "dir.social-led": [
-   "تقوده المنصات الاجتماعية: نصنع الطلب بصور وفيديو قويين."
-  ],
-  "dir.balanced-mix": [
-   "مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي الميزانية."
-  ]
+  "stage.local-details": "التفاصيل المحلية"
  }
 }

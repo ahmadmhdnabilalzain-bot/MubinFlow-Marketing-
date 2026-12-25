@@ -96,10 +96,9 @@
     {
      "id": "references", "source": "logo-designer/playbooks/read-the-field.md",
      "en": [
-      "Share two or three logos or brands you love, even",
-      "outside your industry, and tell me in a few words what",
-      "you like about each.",
-      "No sites in mind? Say: show me three directions."
+      "Are there logos or brands you like? A name is enough;",
+      "say what you like in each, or say none. Only if you",
+      "like: it is never a must."
      ]
     },
     {
@@ -517,25 +516,6 @@
   }
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "refined-wordmark",
-    "en": [
-     "Refined wordmark: the name drawn with care,", "English and Arabic."
-    ]
-   },
-   {
-    "id": "symbol-led-mark",
-    "en": ["Symbol-led mark: a simple shape that works very", "small."]
-   },
-   {
-    "id": "arabic-calligraphic",
-    "en": [
-     "Arabic calligraphic: a hand-drawn Arabic letter",
-     "style, paired with Latin."
-    ]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

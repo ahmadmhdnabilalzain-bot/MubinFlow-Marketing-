@@ -5,8 +5,7 @@
 /** What an order keeps of a signed intake's guardrail answers. */
 export function intakeFields(signed) {
   return { benchmarks: benchmarkRecords(signed),
-    assetsMissing: signed?.assetsMissing,
-    directionPicked: signed?.directionPicked };
+    assetsMissing: signed?.assetsMissing };
 }
 
 /** The examples of a signed intake as records: an id and all of it. */

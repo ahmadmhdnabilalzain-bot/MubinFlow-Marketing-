@@ -28,7 +28,7 @@ export const LOGO_SERVICE = "logo-identity";
 
 type Said = { value: string };
 type Chat = { floor?: Record<string, Said>; sector?: string;
-  directionPicked?: string; confirmedAt?: string; order?: string };
+  confirmedAt?: string; order?: string };
 
 /** The signed intake's answers: the name, sector, feelings and uses
  * the client gave in the logo form, and when they confirmed them. */
@@ -46,8 +46,7 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
     profileRecords(h), h.ports.store, client, {
       name: f["names"]?.value ?? "", feelings: f["feel"]?.value ?? "",
       uses: f["usages"]?.value ?? "",
-      ...(st.sector ? { sector: st.sector } : {}),
-      ...(st.directionPicked ? { direction: st.directionPicked } : {}) },
+      ...(st.sector ? { sector: st.sector } : {}) },
   st.order, "design");
   const facts = [...(clientFacts ?? []).map((x) => `${x.about}: ${x.say}`),
     ...(mustNotSay ?? []).map((x) => `never: ${x}`),

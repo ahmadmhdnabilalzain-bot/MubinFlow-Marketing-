@@ -867,6 +867,11 @@
    "q.leadScript": [
     "In a two-language mark, which script leads: Arabic or ",
     "English?"
+   ],
+   "q.references": [
+    "Are there logos or brands you like? A name is enough; ",
+    "say what you like in each, or say none. Only if you ",
+    "like: it is never a must."
    ]
   },
   "logo": {
@@ -1401,6 +1406,11 @@
     "What is the Google Maps location pin of each branch, and ",
     "who will point the domain (without breaking your e-mail ",
     "records)?"
+   ],
+   "q.references": [
+    "Are there websites you like, even outside your line of ",
+    "work? A name is enough; say what you like in each, or ",
+    "say none. Only if you like: it is never a must."
    ]
   },
   "fx-marquee": {
@@ -2133,6 +2143,11 @@
    "q.site": [
     "What is the address of your website today? If there is ",
     "none, say none."
+   ],
+   "q.references": [
+    "Are there social accounts you like? A name is enough; ",
+    "say what you like in each, or say none. Only if you ",
+    "like: it is never a must."
    ]
   },
   "intake-paid": {
@@ -2282,6 +2297,11 @@
    "q.site": [
     "What is the address of your website today? If there is ",
     "none, say none."
+   ],
+   "q.references": [
+    "Are there ads or brands you like? A name is enough; say ",
+    "what you like in each, or say none. Only if you like: it ",
+    "is never a must."
    ]
   },
   "intake-paid-social": {
@@ -2312,6 +2332,11 @@
     "Which of these do you have, and which should we create: ",
     "a logo, brand colours, product photos or videos, ad ",
     "copy? Name each."
+   ],
+   "q.references": [
+    "Are there ads or brands you like? A name is enough; say ",
+    "what you like in each, or say none. Only if you like: it ",
+    "is never a must."
    ]
   },
   "intake-paid-search": {
@@ -2345,6 +2370,11 @@
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "ad copy, a logo, a landing page? Name each."
+   ],
+   "q.references": [
+    "Are there ads or brands you like? A name is enough; say ",
+    "what you like in each, or say none. Only if you like: it ",
+    "is never a must."
    ]
   },
   "intake-search-keywords": {
@@ -2370,6 +2400,11 @@
    "q.assets": [
     "Which of these do you have, and which should we create: ",
     "a keyword list, service pages, a logo? Name each."
+   ],
+   "q.references": [
+    "When you search for what you sell, which sites that come ",
+    "up do you like? Say what you like in each, or say none. ",
+    "Only if you like: it is never a must."
    ]
   },
   "intake-search-optimisation": {
@@ -2459,6 +2494,11 @@
    "q.oldNames": [
     "Old business names or old addresses people still search ",
     "for? Or none."
+   ],
+   "q.references": [
+    "When you search for what you sell, which sites that come ",
+    "up do you like? Say what you like in each, or say none. ",
+    "Only if you like: it is never a must."
    ]
   },
   "app-client-job": {
@@ -3081,9 +3121,9 @@
     "read it, then press Approve or say yes."
    ],
    "q.references": [
-    "Share two or three websites you love, even outside your ",
-    "industry, and tell me in a few words what you like about ",
-    "each. No sites in mind? Say: show me three directions."
+    "Are there examples you like, even outside your line of ",
+    "work? A name is enough; say what you like in each, or ",
+    "say none. Only if you like: it is never a must."
    ],
    "q.assets": [
     "Which of these do you have, and which should we create: ",

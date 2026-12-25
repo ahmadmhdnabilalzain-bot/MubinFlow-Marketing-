@@ -130,7 +130,7 @@ describe("every way it can go differently", () => {
     expect(r.ok).toBe(false);
   });
   it("'you decide' is never an answer, taste or fact", () => {
-    for (const q of fields("website")) {
+    for (const q of fields("website").filter((x) => !x.free)) {
       expect(marketingLineRefusal(q, "you can decide")).toBeDefined();
     }
   });
