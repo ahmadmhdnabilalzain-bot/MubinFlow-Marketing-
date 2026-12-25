@@ -42,7 +42,7 @@ export type MakerDeps = { ask: Ask | null;
   brief(client: string, order: string): Promise<Brief>;
   form(order: string): Promise<MarketingAdsForm | undefined>;
   /** What the client called public: each ad passes it (5dq). */
-  allowed?(client: string): Promise<string[] | null> };
+  allowed?(client: string): Promise<string[]> };
 
 const SYSTEM = "You write one paid social ad for each platform, for a "
   + "business in the UAE, from the brief you are given. The brief is "
@@ -138,7 +138,7 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
       marketingAdLanguages(form.languages));
     if (made.ok) {
       publicDoor(wordsOf(made.creatives),
-        await d.allowed?.(client) ?? null);
+        await d.allowed?.(client) ?? []);
     }
     if (!made.ok) throw new Error(made.why);
     return Promise.all(made.creatives.map(async (c) => {

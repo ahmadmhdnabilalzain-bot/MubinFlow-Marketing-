@@ -31,7 +31,25 @@ describe("the check itself", () => {
   it("takes the public answers of confirmed chats only", () => {
     expect(marketingPublicAnswers([chat])).toEqual([PUBLIC]);
     expect(marketingPublicAnswers([{ ...chat, status: "open" }]))
+      .toEqual([]);
+  });
+  it("is shut when no chat was confirmed", () => {
+    const none = marketingPublicAnswers([{ ...chat, status: "open" }]);
+    expect(marketingContactRefusal([`ring ${PUBLIC}`], none))
+      .toBe(PHONE_REFUSAL);
+    expect(marketingContactRefusal(["Fresh bread daily"], none))
       .toBeNull();
+  });
+  it("refuses a postal address not called public", () => {
+    const ok = ["Shop 4, 12th Street, P.O. Box 500, Dubai"];
+    for (const text of ["Villa 17, Jumeirah", "Flat no. 302",
+      "PO Box 9911", "فيلا رقم ١٧", "ص.ب 9911", "Office 1204"]) {
+      const why = marketingContactRefusal([text], ok)!;
+      expect(why).toContain("postal address");
+      expect(why).not.toMatch(/17|302|9911|1204/);
+    }
+    expect(marketingContactRefusal(["Visit Shop No. 4, Street 12, "
+      + "po box 500. Office 365 help, shop 24/7."], ok)).toBeNull();
   });
   it("names the kind and never the value", () => {
     for (const [text, kind] of [[`ring ${PRIVATE}`, "phone number"],
