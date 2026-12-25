@@ -129,5 +129,9 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   }
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
-  return talked({ gate, rest, sent, writer, say, kept }, file);
+  const r = await talked({ gate, rest, sent, writer, say, kept }, file);
+  // a refusal the writer accepted stays on record, and is not replayed:
+  // a later run asks the gate again
+  if (!r.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));
+  return r;
 };

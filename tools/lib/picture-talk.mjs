@@ -6,6 +6,7 @@ import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
+import { stampTalk } from './media-talk.mjs';
 import { composeStep } from './picture-composed.mjs';
 import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor,
   talksUnder, versionTag } from './talk-seats.mjs';
@@ -96,6 +97,7 @@ export async function byRuling({ file, step, made, r, talk, sign, flow,
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);
+  stampTalk(out, talk);
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
   return sign(made, { model, reviewFile: out });
 }

@@ -145,3 +145,16 @@ test('field repair asked by the writer: nothing is filed', async () => {
     by: 'copywriter', said: 'mend' }, { ctx, gate: gateOf() }), STOPPED);
   notFiled(file);
 });
+
+test('a refusal the writer accepted is not replayed to a later run',
+  async () => {
+    let asked = 0;
+    const gate = async (lines) => ({ lines,
+      approved: (asked += 1) > 1, heldBecause: 'not yet' });
+    gate.say = () => async () => JSON.stringify({ settled: true,
+      words: 'I accept it.', open: [] });
+    const s = social(gate);
+    await assert.rejects(s.keep('c', 'o', 'p1', post('post')), /is held/);
+    await s.keep('c', 'o', 'p1', post('post'));
+    assert.equal(asked, 2);
+  });

@@ -331,6 +331,7 @@
     "tools/effects-imagery-judge.mjs",
     "tools/floor-all.mjs",
     "tools/floor-gate.mjs",
+    "tools/lib/talk-shelf.mjs",
     "tools/floor-social.mjs",
     "tools/interface-beat.mjs",
     "tools/lib/judge-talk.mjs",
@@ -636,6 +637,10 @@
   {
    "why": "chooses what to read before a make; makes nothing",
    "files": ["tools/lib/studies-choice.mjs"]
+  },
+  {
+   "why": "the builder confirms the direction given; makes nothing",
+   "files": ["tools/lib/opening-receipt.mjs"]
   }
  ]
 }

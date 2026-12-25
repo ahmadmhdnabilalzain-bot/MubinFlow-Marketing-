@@ -3,10 +3,10 @@
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
 import fs from 'node:fs';
-import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { settle } from './talks.mjs';
+
+export { talksAt } from './talks.mjs';
 
 /** The answer is not there yet: the talk stays open and on file. */
 export class TalkWaits extends Error {}
@@ -49,16 +49,6 @@ export async function settleSoFar(talks, spec) {
     if (!(e instanceof TalkWaits)) throw e;
     return talks.find((t) => t.id === spec.id);
   }
-}
-
-/** The talks filed at `file`, and how they are saved. */
-export function talksAt(file) {
-  const talks = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  return { talks, save: () => {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    writeAtomic(file, `${JSON.stringify(talks, null, 1)}\n`);
-  } };
 }
 
 export const talkConfirmed = (talks, id) => talks

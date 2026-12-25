@@ -1,14 +1,16 @@
 // A made document the signer keeps returning goes up to the seat above
 // the signer, never to a person (LEDGER 4rd, 4qp, 4kf): after the
-// matrix's `maxReturns` returns, the next sign-off is run by the next
-// senior seat; the final seat's own returns hold the document.
+// rounds (MARKETING_TALK_ROUNDS), the next sign-off is run by the next senior
+// seat; the final seat's own returns hold the document.
 import { loadApprovals, nextSeat } from './approvals.mjs';
+import { MARKETING_TALK_ROUNDS as ROUNDS }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 /** { signer, filed } when the next sign-off moves up a seat; { held }
  * when the final seat has returned it as often; null otherwise. */
 export function escalation(root, life, returns, atSign = true) {
   const m = loadApprovals(root);
-  if (returns < m.maxReturns) return null;
+  if (returns < ROUNDS) return null;
   const up = nextSeat(m, life.signer);
   if (up === null) return atSign ? { held: life.signer } : null;
   return { signer: up, filed: { kind: 'escalation', artifact: life.artifact,
