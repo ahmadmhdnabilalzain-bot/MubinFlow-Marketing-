@@ -180,7 +180,7 @@ test('two takes in all for one view: a new run never buys again',
     assert.match(again.error.message, /still shows people/);
   });
 
-test('a ruling words the next take and the stop, with no extra take',
+test('4k: a ruling words the second take and the stop: two takes',
   async () => {
     const asked = [];
     const no = { believed: false, change: 'waxy skin' };
@@ -192,7 +192,7 @@ test('a ruling words the next take and the stop, with no extra take',
       heard: async () => ((heard += 1) === 1 ? 'Hands only.' : undefined),
     }), /ruled: Hands only\./);
     assert.equal(asked[0], 'Hands only.');
-    assert.equal(heard, asked.length + 3, 'no take was added');
+    assert.equal(heard, 2, 'no take was added');
   });
 
 test('a film held on its people says what was ruled', async () => {

@@ -80,7 +80,7 @@ export async function shotsLookMade(made, d, keep) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
     const v = await d.looksReal(s.file, s.seconds);
     const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
-      bytes: fs.readFileSync(s.file) });
+      bytes: fs.readFileSync(s.file), carried: s.carried });
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
     no.push(...also.map((x) => ({ id: x.id, scene: x.scene,

@@ -13,8 +13,7 @@ import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
 import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
-
-const TAKES = 2;
+import { TAKES } from './people-takes.mjs';
 
 /** One plain reference view, taken again in the judge's words until it
  * is accepted (two takes), edited from the views before it. */
@@ -54,8 +53,10 @@ async function viewOf(o, { bible, id, view, before, scene }) {
   const ruled = await talk.spent({ key });
   if (last.verdict.underage) throw new AgeRefused(
     'the casting may show someone under age');
-  throw new Error(`the ${view.id} view of the person was not accepted${
-    ruled ? `; the manager ruled: ${ruled}` : ''}; ${held.how}`);
+  const why = `the ${view.id} view of the person was not accepted${
+    ruled ? `; the manager ruled: ${ruled}` : ''}`;
+  talk.told({ key, why });
+  throw new Error(`${why}; ${held.how}`);
 }
 
 async function cast(o, character, scene) {

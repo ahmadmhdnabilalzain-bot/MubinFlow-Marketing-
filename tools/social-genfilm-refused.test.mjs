@@ -9,9 +9,12 @@ import path from 'node:path';
 import test from 'node:test';
 
 const { makeGenFilm } = await import('./lib/social-genfilm.mjs');
+const { peopleTalks } = await import('./lib/people-talk.mjs');
+const { had, ruled } = await import('./lib/had-testkit.mjs');
 const { fakePorts, SPOKEN } = await import('./lib/genfilm-fakes.mjs');
 
 const BOUGHT = ['speech', 'shot', 'music'];
+const ORDER = 'Show the hands only.';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ref-'));
 let serial = 0;
 
@@ -78,82 +81,101 @@ test('replaces "bought anew each time": a refused shot is remade once, and '
     ['s1', 's2', 's3']);
   const two = await run(dir, ['s2'], PLAIN);
   assert.deepEqual(two.names, ['s2']);
-  assert.match(two.got.error, /no director seat/);
+  assert.equal(two.got.error, undefined, two.got.error);
+  assert.equal(two.got.shots.find((x) => x.id === 's2').replacedBy, 's1');
   for (let i = 0; i < 6; i++) {
     assert.deepEqual((await run(dir, ['s2'], PLAIN)).names, [], `run ${i}`);
   }
 });
 
-// each take of s2 is refused until `good` words are asked
+// each take is judged by `no`; a person's release buys one more
 async function mended(dir, film, no, direct) {
   const log = [], judged = [], asked = [];
   const d = doors(log, judged, []);
+  const talk = peopleTalks({ job: 'J1', dir, ask: async (q) => ({
+    text: q.task.includes('"stands"') ? ruled(ORDER, false)
+      : had('I have it.') }) });
   const got = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
-    id: 'p1', dir, d: { ...d, direct: async (a) => { asked.push(a);
+    id: 'p1', dir, d: { ...d, talk, direct: async (a) => { asked.push(a);
       return direct(asked.length, a); },
     looksReal: async (f) => (no(f, log) ? { believed: false,
-      change: `tell ${asked.length}` } : { believed: true }) } });
+      change: `tell ${asked.length}`, words: 'It looks made.' }
+      : { believed: true, words: 'Real.' }) } });
   return { got, asked, bought: log.filter((l) => l.name === 'shot')
     .map((l) => l.arg) };
 }
 const s2 = (file) => /-s2\.mp4$/.test(file);
+const s3 = (file) => /-s3\.mp4$/.test(file);
+/** A person writes one row for the shot the film was last held on. */
+function release(dir) {
+  const read = (f) => JSON.parse(fs.readFileSync(
+    path.join(dir, 'people', f), 'utf8'));
+  const file = path.join(dir, 'people', 'releases.json');
+  fs.writeFileSync(file, JSON.stringify([
+    ...(fs.existsSync(file) ? read('releases.json') : []),
+    { talk: read('held.json').at(-1).talk, by: 'A. Person',
+      on: '2026-12-25' }]));
+}
+/** s3 has no other shot in its beat: two takes, then held. */
+async function heldOnS3(dir) {
+  await mended(dir, PLAIN, s3, () => ({}));
+  const r = await mended(dir, PLAIN, s3, () => ({}));
+  assert.match(r.got.error, /no other planned shot serves its beat/);
+  assert.equal(r.asked.length, 0, 'the director is asked only on a release');
+}
 
-test('4zj: refused twice, the director is told both takes\' faults and '
-  + 'rewrites; nobody is waited for', async () => {
+test('4k 4zj: a released shot: the director is told both takes\' faults and '
+  + 'the ruling, and one take is bought', async () => {
   const dir = tmp();
-  await mended(dir, PLAIN, s2, () => ({}));
-  const r = await mended(dir, PLAIN, (f, log) => s2(f)
+  await heldOnS3(dir);
+  release(dir);
+  const r = await mended(dir, PLAIN, (f, log) => s3(f)
     && !log.some((l) => /warm oven light/.test(l.arg?.prompt ?? '')),
-  () => ({ scene: 'a tray of loaves in warm oven light', why: 'less gloss' }));
+  () => ({ scene: 'a door in warm oven light', why: 'less gloss' }));
   assert.equal(r.got.error, undefined, r.got.error);
   assert.equal(r.asked.length, 1);
-  assert.equal(r.asked[0].faults.length, 2);
-  assert.deepEqual(r.bought.map((a) => a.shot), ['s2', 's2']);
-  assert.match(r.bought[1].prompt, /warm oven light/);
-  const calls = r.got.paidCalls.filter((c) => c.what === 'shot s2');
+  assert.equal(r.asked[0].faults.length, 3);
+  assert.match(r.asked[0].faults.at(-1), /The manager ruled: /);
+  assert.deepEqual(r.bought.map((a) => a.shot), ['s3']);
+  assert.match(r.bought[0].prompt, /warm oven light/);
+  const calls = r.got.paidCalls.filter((c) => c.what === 'shot s3');
   assert.match(calls.at(-1).changed.join(), /prompt.*director: less gloss/);
   // and a rerun takes the same road and buys nothing
-  const again = await mended(dir, PLAIN, () => false, () => ({}));
-  assert.deepEqual(again.bought, []);
+  assert.deepEqual((await mended(dir, PLAIN, () => false, () => ({})))
+    .bought, []);
 });
 
-test('4zj: two rewrites at most, then another shot of the beat serves it',
-  async () => {
-    const dir = tmp();
-    await mended(dir, PLAIN, s2, () => ({}));
-    const words = (n) => ({ scene: `a tray of loaves, take ${n}` });
-    const r = await mended(dir, PLAIN, s2, words);
-    assert.equal(r.got.error, undefined, r.got.error);
-    assert.equal(r.asked.length, 2);
-    // one remake and two rewrites; no fifth take
-    assert.deepEqual(r.bought.map((a) => a.shot), ['s2', 's2', 's2']);
-    assert.equal(r.got.shots.find((x) => x.id === 's2').replacedBy, 's1');
-    for (let i = 0; i < 6; i++) {
-      const again = await mended(dir, PLAIN, s2, words);
-      assert.deepEqual(again.bought, [], `run ${i}`);
-      assert.equal(again.got.error, undefined, again.got.error);
-    }
-  });
-
-test('4zj: with no other shot in its beat the film is held, and the '
-  + 'director must change something', async () => {
+test('4k: two takes, then another shot of the beat serves it, with no '
+  + 'director and nothing more bought', async () => {
   const dir = tmp();
-  const no = (f) => /-s3\.mp4$/.test(f);
-  await mended(dir, PLAIN, no, () => ({}));
-  const r = await mended(dir, PLAIN, no, (n) => ({ scene: `a door, ${n}` }));
-  assert.match(r.got.error, /no other planned shot serves its beat/);
-  const other = tmp();
-  await mended(other, PLAIN, no, () => ({}));
-  assert.match((await mended(other, PLAIN, no, () => ({}))).got.error,
+  await mended(dir, PLAIN, s2, () => ({}));
+  const r = await mended(dir, PLAIN, s2, () => ({}));
+  assert.equal(r.got.error, undefined, r.got.error);
+  assert.equal(r.asked.length, 0);
+  assert.deepEqual(r.bought.map((a) => a.shot), ['s2']);
+  assert.equal(r.got.shots.find((x) => x.id === 's2').replacedBy, 's1');
+  for (let i = 0; i < 5; i++) {
+    const again = await mended(dir, PLAIN, s2, () => ({}));
+    assert.deepEqual(again.bought, [], `run ${i}`);
+  }
+});
+
+test('4k 4zj: a released rewrite must change something', async () => {
+  const dir = tmp();
+  await heldOnS3(dir);
+  release(dir);
+  assert.match((await mended(dir, PLAIN, s3, () => ({}))).got.error,
     /changed nothing/);
 });
 
-test('5av: the director may only pick the other model', async () => {
-  const dir = tmp();
-  await mended(dir, PLAIN, s2, () => ({}));
-  const r = await mended(dir, PLAIN, s2, () => ({ model: 'sora' }));
-  assert.match(r.got.error, /not allowed: sora/);
-});
+test('4k 5av: on a release the director may pick the other model only',
+  async () => {
+    const dir = tmp();
+    await heldOnS3(dir);
+    release(dir);
+    const r = await mended(dir, PLAIN, s3, () => ({ model: 'sora' }));
+    assert.match(r.got.error, /not allowed: sora/);
+  });
 
 test('4zj: the real director is told the faults and answers in JSON',
   async () => {

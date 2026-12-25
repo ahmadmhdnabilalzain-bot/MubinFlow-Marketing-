@@ -72,7 +72,7 @@ function shooting() {
     return { bytes: Buffer.from(`${made.length}`), prompt: 'p' };
   };
   const go = () => shootJudged({ files: takeFiles(dir, 'one'),
-    gate: () => talk.gate('k'),
+    gate: () => talk.gate('k'), spent: () => talk.spent({ key: 'k' }),
     first: (words) => take('first', words),
     change: (_t, words) => take('change', words),
     fresh: () => take('fresh'), faceless: () => take('faceless'),

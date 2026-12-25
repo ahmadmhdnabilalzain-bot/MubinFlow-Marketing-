@@ -62,6 +62,8 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
   return shootJudged({
     heard: (read) => talk.heard({ key, ...read }),
     gate: () => talk.gate(key),
+    spent: () => talk.spent({ key }),
+    held: (why) => talk.told({ key, why }),
     first: (words) => take(words ? { task: ruledTask(task, words) } : {}),
     change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
@@ -136,10 +138,11 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   }
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
-    throw new Error(`${ruled
+    const why = ruled
       ? `the judge did not confirm the scene; ruled: ${ruled.words}`
-      : 'the scene asked with nobody in it still shows people'}; ${
-      held.how}`);
+      : 'the scene asked with nobody in it still shows people';
+    talk.told({ key, why });
+    throw new Error(`${why}; ${held.how}`);
   }
   return { ...t, costUsd: cost };
 }

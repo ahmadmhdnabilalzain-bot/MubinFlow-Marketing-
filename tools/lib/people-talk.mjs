@@ -12,6 +12,7 @@ import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';
+import { releasesOf, tellHeld } from './people-takes.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -56,15 +57,6 @@ export function storeOf(dir) {
   const file = path.resolve(dir, 'people', 'talks.json');
   if (!stores.has(file)) stores.set(file, talksAt(file));
   return stores.get(file);
-}
-
-/** The takes a person released for one talk: rows { talk, by, on } a
- * person writes in the order's `people/releases.json`. One row, one take. */
-function releasesOf(dir, talk) {
-  const file = path.join(dir, 'people', 'releases.json');
-  if (!fs.existsSync(file)) return 0;
-  return JSON.parse(fs.readFileSync(file, 'utf8')).filter((r) =>
-    r.talk === talk && r.by?.trim() && r.on?.trim()).length;
 }
 
 /** `heard({ key, verdict, bytes, carried })` after each reading of a take,
@@ -125,12 +117,15 @@ export function peopleTalks({ job, dir, ask }) {
      * be carried out, the takes a person released, and how to release. */
     gate(key) {
       const base = idOf(key);
+      const rows = releasesOf(dir, base);
       return { order: ordered(talksUnder(store.talks, base).at(-1)),
-        releases: releasesOf(dir, base),
+        releases: rows.length, kinds: rows.map((r) => r.take ?? 'change'),
         how: 'no further take is bought; a person may release one in '
           + `people/releases.json: {"talk": "${base}", "by": "...", `
           + '"on": "..."}' };
     },
+    /** Tells the Account Manager, once, why this work is held. */
+    told: ({ key, why }) => tellHeld(dir, idOf(key), why),
     async heard({ key, verdict, bytes, carried }) {
       const version = hash(bytes);
       const base = idOf(key);
@@ -140,7 +135,9 @@ export function peopleTalks({ job, dir, ask }) {
       if (ordered(due)) {
         // only a take whose writer had the ruling's words is its act; a
         // caller that says nothing of it (a film's shot) is not held to it
-        if (carried !== undefined && carried !== ordered(due)) {
+        // nor is a take already read: a filed one read again on a rerun
+        if (talksUnder(store.talks, base).some((x) => spokeOf(x, version))
+          || (carried !== undefined && carried !== ordered(due))) {
           return ordered(due);
         }
         const acted = await settle(store.talks, { ...spec(due.id,

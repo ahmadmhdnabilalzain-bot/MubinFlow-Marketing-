@@ -1,14 +1,15 @@
 // A people picture is shown only when the judge believes it was shot
-// (LEDGER 4zi): the take, then at most two changes in the judge's own
-// words, then a fresh moment, then a picture without faces. Every take
-// is filed with its prompt and verdict as it is made, so a failed shot
-// is taken up where it stopped and nothing is paid for twice.
+// (LEDGER 4zi). Two takes are bought (4k): the first, then one change in
+// the judge's words or the ruling's. A fresh moment, a picture without
+// faces or another change is bought only as a person releases it. Every
+// take is filed with its prompt and verdict as it is made.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { AgeRefused } from './people-age.mjs';
+import { TAKES } from './people-takes.mjs';
 
-export const CHANGES = 2;
+export const CHANGES = TAKES - 1;
 export const JUDGE_ASKS = 3;
 const sha = (x) => createHash('sha256').update(x).digest('hex')
   .slice(0, 12);
@@ -79,14 +80,23 @@ export async function turnTake({ turn, make, judge, files = {}, keep,
   return { ...take, verdict, record, paid };
 }
 
+/** The one more take a release buys, after `was`. */
+function released(ports, was, kind, order) {
+  const turn = { judge: ports.judgeFaceless ?? ports.judge };
+  if (kind === 'faceless') return [ports.faceless, turn];
+  const make = kind === 'fresh' && !order ? () => ports.fresh(was)
+    : () => ports.change(was, order ?? was.verdict.change);
+  return [make, { carried: order }];
+}
+
 /** `ports`: { first(words), change(take, words), fresh(take), faceless(),
  * judge(bytes), judgeFaceless?(bytes), keep(take, verdict, turn), files,
- * heard(take), gate() }.
+ * heard(take), gate(), spent(), held(why) }.
  * A take is { bytes, prompt, model, size, costUsd }. Returns the
- * believed take with its record; `faceless: true` when no face could be
- * made to pass. Throws when even that fails: nothing that looks made is
- * shown. Every take stays filed, so a later run buys none of them again;
- * past them a take is bought only as a person releases it. */
+ * believed take with its record. Two takes are bought over all runs; past
+ * them the manager rules, the work is held and the Account Manager told,
+ * and each release on record buys one more: nothing that looks made is
+ * shown. */
 export async function shootJudged(ports) {
   let cost = 0;
   // the manager's ruling words the takes still to come, and the stop
@@ -114,26 +124,22 @@ export async function shootJudged(ports) {
     t = await run(`change-${n}`, () => ports.change(was,
       was.order ?? was.verdict.change), { carried: was.order });
   }
-  if (!t.verdict.believed) {
-    const was = t;
-    t = await run('fresh', () => (was.order
-      ? ports.change(was, was.order) : ports.fresh(was)),
-    { carried: was.order });
-  }
   if (t.verdict.believed) return done(t, false);
-  let f = await run('faceless', ports.faceless,
-    { judge: ports.judgeFaceless ?? ports.judge });
-  if (f.verdict.believed) return done(f, true);
-  for (let n = 1; n <= (ports.gate?.().releases ?? 0); n += 1) {
-    const was = f;
+  ruled = await ports.spent?.() ?? ruled;
+  const kinds = ports.gate?.().kinds ?? [];
+  for (const [n, kind] of kinds.entries()) {
+    const was = t;
     const order = was.order ?? ports.gate().order;
-    f = await run(`released-${n}`, () => ports.change(was,
-      order ?? was.verdict.change), { carried: order });
-    if (f.verdict.believed) return done(f, false);
+    t = await run(`released-${n + 1}`,
+      ...released(ports, was, kind, order));
+    if (t.verdict.believed) return done(t, kind === 'faceless');
   }
-  if (f.verdict.underage) throw new AgeRefused(
+  // a released take that was refused is ruled on as well, never left open
+  if (kinds.length) ruled = await ports.spent?.() ?? ruled;
+  if (t.verdict.underage) throw new AgeRefused(
     'the takes may show someone under age');
-  throw new Error('no take reads as photographed: '
-    + f.verdict.change + (ruled ? `; ruled: ${ruled}` : '')
-    + (ports.gate ? `; ${ports.gate().how}` : ''));
+  const why = 'no take reads as photographed: ' + t.verdict.change
+    + (ruled ? `; ruled: ${ruled}` : '');
+  ports.held?.(why);
+  throw new Error(why + (ports.gate ? `; ${ports.gate().how}` : ''));
 }

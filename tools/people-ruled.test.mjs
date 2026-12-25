@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import 'tsx';
 import { had, ruled } from './lib/had-testkit.mjs';
-import { shootJudged } from './lib/people-shoot.mjs';
+import { shootJudged, takeFiles } from './lib/people-shoot.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 
 const ORDER = 'Turn the face to the window.';
@@ -18,9 +18,10 @@ const world = (stands) => {
       : had('I have it.') }) });
   const talks = () => JSON.parse(fs.readFileSync(
     path.join(dir, 'people', 'talks.json'), 'utf8'));
-  return { talk, talks };
+  return { dir, talk, talks };
 };
-/** A shot whose takes are believed from take `from` on. */
+/** A shot run to its stop on two takes, released once by a person, and
+ * run again. Takes are believed from take `from` on. */
 async function shot(w, from) {
   const made = [];
   const take = (how, words) => {
@@ -28,7 +29,8 @@ async function shot(w, from) {
     return { bytes: Buffer.from(`${made.length}`), prompt: 'p',
       costUsd: 1 };
   };
-  const got = await shootJudged({
+  const go = () => shootJudged({ files: takeFiles(w.dir, 'one'),
+    gate: () => w.talk.gate('k'), spent: () => w.talk.spent({ key: 'k' }),
     first: () => take('first'),
     change: (_t, words) => take('change', words),
     fresh: () => take('fresh'),
@@ -36,29 +38,39 @@ async function shot(w, from) {
     judge: async (bytes) => ({ believed: Number(bytes) >= from,
       change: `tell ${bytes}`, words: `Verdict ${bytes}.` }),
     heard: (read) => w.talk.heard({ key: 'k', ...read }) });
+  await assert.rejects(go());
+  assert.equal(made.length, 2, 'two takes and no more');
+  fs.writeFileSync(path.join(w.dir, 'people', 'releases.json'),
+    JSON.stringify([{ talk: w.talks()[0].id, by: 'A. Person',
+      on: '2026-12-25' }]));
+  const got = await go().catch((e) => e);
+  assert.equal(made.length, 3, 'one release, one take');
   return { got, made };
 }
 
-test('does not stand: the next take carries the ruling', async () => {
-  const w = world(false);
-  const { made } = await shot(w, 4);
-  assert.deepEqual(made.at(-1), ['change', ORDER]);
-  const [t] = w.talks();
-  assert.equal(t.state, 'confirmed');
-  assert.ok(t.acted, 'the take made after the ruling is its act');
-  assert.match(t.turns.at(-1).text, /after the ruling/);
-});
+test('4k: does not stand: the released take carries the ruling',
+  async () => {
+    const w = world(false);
+    const { made } = await shot(w, 3);
+    assert.deepEqual(made.at(-1), ['change', ORDER]);
+    const [t] = w.talks();
+    assert.equal(t.state, 'confirmed');
+    assert.ok(t.acted, 'the take made after the ruling is its act');
+    assert.match(t.turns.at(-1).text, /after the ruling/);
+  });
 
-test('a refusal after the ruled take is a talk of its own', async () => {
-  const w = world(false);
-  await shot(w, 5);
-  const [first, second] = w.talks();
-  assert.ok(first.acted);
-  assert.equal(second.turns.find((x) => x.kind === 'again').text,
-    'Verdict 4.');
-});
+test('4k: a released take refused again is ruled on in a talk of its own',
+  async () => {
+    const w = world(false);
+    await shot(w, 4);
+    const [first, second] = w.talks();
+    assert.ok(first.acted);
+    assert.match(JSON.stringify(second), /Verdict 3\./);
+    assert.equal(second.state, 'confirmed');
+  });
 
-test('stands: the shot goes on as before', async () => {
-  const { made } = await shot(world(true), 4);
-  assert.equal(made.at(-1)[0], 'fresh');
-});
+test('4k: stands: the released take is changed in the judge\'s own words',
+  async () => {
+    const { made } = await shot(world(true), 3);
+    assert.deepEqual(made.at(-1), ['change', 'tell 2']);
+  });
