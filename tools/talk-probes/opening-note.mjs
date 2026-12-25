@@ -23,6 +23,12 @@ async function run(settled) {
     if (c.task.includes('Say whether you have')) {
       text = had('I keep the room.');
     }
+    if (c.task.includes('Do what the manager ruled')) {
+      text = JSON.stringify({ confirmed: true, words: 'Moved as ruled.' });
+    }
+    if (c.task.includes('Confirm or not')) {
+      text = '{"settled":true,"words":"I take it."}';
+    }
     return { text, costUsd: 0 };
   };
   const file = path.join(dir, 'order.json');

@@ -29,6 +29,10 @@ function run({ takes, lost }) {
     if (task.includes('did not agree')) {
       return { text: ruled('Use what is kept.') };
     }
+    if (task.includes('The ruling on the reel sheets')) {
+      return { text: 'The report.\nSHEETS: '
+        + '{"settled":true,"words":"I take it."}' };
+    }
     if (!task.includes('SHEETS:')) return { text: 'Use what is kept.' };
     const settled = reads++ >= takes;
     return { text: `The report.\nSHEETS: ${JSON.stringify({ settled,

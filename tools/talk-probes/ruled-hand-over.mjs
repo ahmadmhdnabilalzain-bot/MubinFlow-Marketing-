@@ -20,6 +20,13 @@ export default async function probe() {
     directorSignOff({}, { ...made, role: 'creative-director' },
       { version: 1, model: 'stand-in' })] }));
   const ask = counted(async (q) => {
+    if (q.task.includes('Do what the manager ruled')) {
+      return { text: JSON.stringify({ confirmed: true,
+        words: 'Moved as ruled.' }) };
+    }
+    if (q.task.includes('Confirm or not')) {
+      return { text: '{"settled":true,"words":"I take it."}' };
+    }
     if (q.task.includes('Rule on it')) return { text: ruled('Name it.') };
     if (q.task.includes('"confirmed"')) return { text: had('I have it.') };
     if (q.task.includes('Answer the open')) return { text: 'For phones.' };

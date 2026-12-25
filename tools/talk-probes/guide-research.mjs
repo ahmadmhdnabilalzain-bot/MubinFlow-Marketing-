@@ -19,7 +19,15 @@ function run({ takes, lost }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-talk-'));
   const file = path.join(dir, 'talks.json');
   let reads = 0;
-  const say = async (_role, step) => {
+  const say = async (_role, step, task) => {
+    // the maker's new words on a ruling, and the asker's take of them
+    if (task.includes('Do what the manager ruled')) {
+      return JSON.stringify({ confirmed: true,
+        words: 'Moved as ruled.' });
+    }
+    if (task.includes('Confirm or not')) {
+      return '{"settled":true,"words":"I take it."}';
+    }
     if (step === 'have') return had('I have the ruling.');
     if (step === 'rule') return ruled('Use the nearest guide.');
     if (step !== 'read') return 'Use the pacing of the nearest guide.';

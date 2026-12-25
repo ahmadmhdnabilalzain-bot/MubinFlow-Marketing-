@@ -15,7 +15,11 @@ async function run(t, verdicts) {
   const ask = async ({ task }) => {
     let text = task.includes('did not agree')
       ? ruled('Build the first moment first.') : had('I have the ruling.');
-    if (task.includes('You are about to build')) {
+    if (task.includes('Do what the manager ruled')) {
+      text = JSON.stringify({ confirmed: true, words: 'Moved as ruled.' });
+    } else if (task.includes('Confirm or not')) {
+      text = '{"settled":true,"words":"I take it."}';
+    } else if (task.includes('You are about to build')) {
       const settled = verdicts(readings += 1);
       if (settled === null) throw new Error('the seat is away');
       text = JSON.stringify({ settled, words: settled ? 'I can build it'
