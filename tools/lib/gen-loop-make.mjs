@@ -106,7 +106,7 @@ export async function makeJudged(ctx, sheet, steps) {
 }
 
 /** The maker's answer to the judge: mends the sheet and buys the next
- * make where one is left; null where none is. */
+ * make where one is left. { words, bought }; null where none is left. */
 const remake = (ctx, shelf, at, steps) => async (points) => {
   if (at.n >= MOST_MAKES) return null;
   const mended = await steps.mend(at.plan, [{ what: points,
@@ -114,13 +114,14 @@ const remake = (ctx, shelf, at, steps) => async (points) => {
   const plan = await steps.fit(mended.text);
   // the maker's own reasons; with none, it is asked in words (made-talk)
   const words = mended.rows.map((r) => r.reason).filter(Boolean)
-    .join("; ") || null;
+    .join("; ");
   // the same sheet again would buy the same fault: the words answer
-  if (plan !== at.plan) {
+  const bought = plan !== at.plan;
+  if (bought) {
     Object.assign(at, { plan, made: undefined });
     await buy(ctx, shelf, at, steps);
   }
-  return words;
+  return { words, bought };
 };
 
 /** The first judging; true where the thing passes it. */

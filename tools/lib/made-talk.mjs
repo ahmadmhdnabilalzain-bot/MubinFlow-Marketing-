@@ -21,12 +21,16 @@ const RULED = ' stands true: the thing is used as it stands; stands false: '
   + 'it is not used: it is held for the Account Manager and nothing more '
   + 'is bought.';
 
-const HELD = 'Event: no further make is bought. Answer the judge in a few '
-  + 'lines.';
+// what a maker with no words yet is told: what did happen, never more
+const ASK = 'Answer the judge in a few lines.';
+const SPENT = `Event: no further make is bought. ${ASK}`;
+const AGAIN = `Event: It was made again. ${ASK}`;
+const SAME = 'Event: the sheet is unchanged, so nothing was made again. '
+  + ASK;
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
  * `make`: { plan(), made(), sheet(), again(points) }: `again` buys a new
- * version where one is left and gives the maker's words, or null. */
+ * version where one is left: { words, bought }, or null with none left. */
 export async function madeTalk(ctx, faults, make, seats) {
   const talks = ctx.record.talks;
   const id = madeTalkId(ctx.job);
@@ -41,9 +45,12 @@ export async function madeTalk(ctx, faults, make, seats) {
     ctx.record.judged.push(v.settled ? [] : [{ what: v.words }]);
     return v;
   });
-  const again = async (points) => await make.again(points)
-    ?? put(maker, 'ack', `--- the judge holds ---\n${points}\n\n${
-      HELD}`);
+  const again = async (points) => {
+    const got = await make.again(points);
+    if (got?.words) return got.words;
+    const what = got?.bought ? AGAIN : got ? SAME : SPENT;
+    return put(maker, 'ack', `--- the judge holds ---\n${points}\n\n${what}`);
+  };
   return settle(talks, {
     id, channel: 'make-judge', opener: reviewer, answerer: maker,
     about: faults.map((f) => f.what).join('; '), read, again,

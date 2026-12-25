@@ -50,3 +50,30 @@ test('ruled no after two makes: held, nothing bought, also on a rerun',
     await assert.rejects(run(), held);
     assert.equal(seen.makes, 2);
   });
+
+test('a maker whose thing was made again is not told none was bought',
+  async () => {
+    const told = [];
+    let makes = 0;
+    await assert.rejects(generate(job({ kind: 'picture', madeBy: 'gateway',
+      premakeConfig: openGate() }), { config: config(false),
+      model: fakeModel({ review,
+        confirm: () => '{"settled":false,"words":"Still bent."}',
+        // mended rows that give no reason: the maker said nothing
+        adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+          status: 'applied' }], text: `draft v${makes + 1}` }),
+        rule: () => ruled('It is not used.', false),
+        ack: (c) => {
+          told.push({ makes, task: c.task });
+          return 'I straightened the handle.';
+        } }),
+      part: { save: () => {}, done: () => {} },
+      render: async () => {
+        makes += 1;
+        return { content: 'made', model: 'm',
+          files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
+      } }), /held for the Account Manager/);
+    const after = told.filter((x) => /the judge holds/.test(x.task));
+    assert.equal(makes, 2);
+    assert.match(after[0].task, /It was made again/);
+  });
