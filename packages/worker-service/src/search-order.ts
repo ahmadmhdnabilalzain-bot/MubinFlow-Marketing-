@@ -91,7 +91,8 @@ export type SearchOrder = {
    * and who approved it. */
   shownAt?: string; reminded: boolean; stage: "first" | "final";
   revised: number; request?: string; approvedBy?: "client" | "silence";
-  zip?: { name: string; paths: string[] };
+  /** `ref`: the stored zip the client may download. */
+  zip?: { name: string; paths: string[]; ref?: string };
   /** The fixes of the client's own WordPress, and where they stand. */
   fix?: FixState;
   /** The four weekly notes of a monthly order (S18). */
@@ -123,9 +124,10 @@ export interface SearchPorts {
   geoRead?(site: string): Promise<GeoRead>;
   approve(set: ChangeSet, seat: string): Promise<Approval>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
-  /** Keeps the delivery zip and its set-up guide. */
+  /** Keeps the delivery zip and its set-up guide; a host that serves
+   * it to the client answers its reference. */
   storeZip?(order: SearchOrder, name: string, bytes: Uint8Array):
-  Promise<void>;
+  Promise<string | void>;
   /** Queues one message to the client, once per key (the outbox). */
   tell?(order: SearchOrder, key: string, kind: string,
     line: { en: string; ar: string }, at: string, link?: string):
@@ -244,8 +246,8 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
       ...placementFiles(places), ...themeFiles(o.themes, langs) }, langs);
     await p.store(o, o.pack);
     const z = deliveryZip(o.pack, langs);
-    await p.storeZip?.(o, z.name, z.bytes);
-    o.zip = { name: z.name, paths: z.paths };
+    const ref = await p.storeZip?.(o, z.name, z.bytes);
+    o.zip = { name: z.name, paths: z.paths, ...(ref ? { ref } : {}) };
     startWeekly(o, at);
     await p.tell?.(o, `search/${o.id}/delivery`, "stage",
       searchLine("delivery"), at, searchPreviewLink(o));
