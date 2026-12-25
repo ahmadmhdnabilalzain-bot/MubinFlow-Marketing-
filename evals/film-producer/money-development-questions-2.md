@@ -44,16 +44,16 @@ generated or licensed, each logged with its source and licence. File:
 `look-book.md`.
 
 ### M31: expert
-What is the series bible's buffer rule?
+What is the rule on how far ahead a series is finished?
 
-Answer: Never release the last finished episode; keep at least two ahead,
-because the buffer is the series' float. File: `series-bible.md`.
+Answer: Keep two finished episodes ahead of release; the last finished one
+is the float. File: `playbook-develop-a-concept.md`.
 
 ### M40: selection
-A closed-set series with recurring cast and one house. Which shoot structure?
+Does a series bible or a treatment fit one film?
 
-Answer: Season blocks shot together by location with cast days planned per
-block; episode-by-episode shoots double cost. File: `series-bible.md`.
+Answer: One film takes a treatment; write no series paper for it. File:
+`playbook-develop-a-concept.md`.
 
 ### M41: selection
 Early idea doubt, small budget, 5 viewers available. Which test?

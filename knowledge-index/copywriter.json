@@ -41,16 +41,17 @@
   ]},
   {"file":
    "l8-index.md",
-   "hash":"ad6d8f3583",
+   "hash":"cb529ca1e5",
    "tags":[
-   "library","copy","language","craft","award","case","deck","file"
+   "library","copy","language","craft","case","deck","file",
+   "ghostwriting"
   ],"sections":[
    [1,1,"Owned-channel, language and practice copy (unit L8)"],
    [10,2,"Site and owned channels (C3)"],
    [18,2,"Language craft (C4)"],
    [26,2,"Working practice (C5)"],
-   [34,2,"Worked example (invented client)"],
-   [38,2,"Which file for which brief"]
+   [33,2,"Worked example (invented client)"],
+   [37,2,"Which file for which brief"]
   ]},
   {"file":
    "owner-terms.md",
@@ -63,7 +64,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"7cac8b9c80",
+   "hash":"2600e38231",
    "tags":[
    "supports","title","published","publisher","https","retrieved","tier",
    "google"
@@ -190,69 +191,66 @@
    [1021,2,"S9700"],
    [1031,2,"S9702"],
    [1040,2,"S9703"],
-   [1049,2,"S9704"],
-   [1058,2,"S9705"],
-   [1070,2,"S9706"],
-   [1079,2,"S12410"],
-   [1089,2,"S12411"],
-   [1098,2,"S12412"],
-   [1108,2,"S12415"],
-   [1118,2,"S12416"],
-   [1128,2,"S12417"],
-   [1138,2,"S12418"],
-   [1147,2,"S14100"],
-   [1156,2,"S14101"],
-   [1165,2,"S14102"],
-   [1175,2,"S14103"],
-   [1186,2,"S14105"],
-   [1196,2,"S14106"],
-   [1206,2,"S14110"],
-   [1216,2,"S14111"],
-   [1225,2,"S14112"],
-   [1235,2,"S14113"],
-   [1245,2,"S14114"],
-   [1254,2,"S14115"],
-   [1264,2,"S14116"],
-   [1274,2,"S14117"],
-   [1285,2,"S14118"],
-   [1295,2,"S14119"],
-   [1305,2,"S14120"],
-   [1315,2,"S14121"],
-   [1325,2,"S14122"],
-   [1336,2,"S14123"],
-   [1345,2,"S14125"],
-   [1355,2,"S17500"],
-   [1366,2,"S17501"],
-   [1376,2,"S17502"],
-   [1386,2,"S17503"],
-   [1396,2,"S17504"],
-   [1406,2,"S17505"],
-   [1415,2,"S17506"],
-   [1424,2,"S17507"],
-   [1434,2,"S17509"],
-   [1445,2,"S17510"],
-   [1454,2,"S17518"],
-   [1462,2,"S17519"],
-   [1472,2,"S17520"],
-   [1482,2,"S20120"],
-   [1491,2,"S20121"],
-   [1502,2,"S20122"],
-   [1510,2,"S20123"],
-   [1520,2,"S20125"],
-   [1535,2,"S35440"],
-   [1547,2,"S35441"],
-   [1557,2,"S36610"],
-   [1568,2,"S40101"],
-   [1582,2,"S40102"],
-   [1593,2,"S40103"],
-   [1604,2,"S40104"],
-   [1615,2,"S40105"],
-   [1626,2,"S40106"],
-   [1638,2,"S40107"],
-   [1650,2,"S40108"],
-   [1662,2,"S40109"],
-   [1674,2,"S40110"],
-   [1688,2,"S40111"]
+   [1049,2,"S9706"],
+   [1058,2,"S12410"],
+   [1068,2,"S12411"],
+   [1077,2,"S12412"],
+   [1087,2,"S12415"],
+   [1097,2,"S12416"],
+   [1107,2,"S12417"],
+   [1117,2,"S12418"],
+   [1126,2,"S14100"],
+   [1135,2,"S14101"],
+   [1144,2,"S14102"],
+   [1154,2,"S14103"],
+   [1165,2,"S14105"],
+   [1175,2,"S14106"],
+   [1185,2,"S14110"],
+   [1195,2,"S14111"],
+   [1204,2,"S14112"],
+   [1214,2,"S14113"],
+   [1224,2,"S14114"],
+   [1233,2,"S14115"],
+   [1243,2,"S14116"],
+   [1253,2,"S14117"],
+   [1264,2,"S14118"],
+   [1274,2,"S14119"],
+   [1284,2,"S14120"],
+   [1294,2,"S14121"],
+   [1304,2,"S14122"],
+   [1315,2,"S14123"],
+   [1324,2,"S14125"],
+   [1334,2,"S17500"],
+   [1345,2,"S17501"],
+   [1355,2,"S17502"],
+   [1365,2,"S17503"],
+   [1375,2,"S17504"],
+   [1385,2,"S17505"],
+   [1394,2,"S17506"],
+   [1403,2,"S17507"],
+   [1413,2,"S17509"],
+   [1424,2,"S17510"],
+   [1433,2,"S17518"],
+   [1441,2,"S17520"],
+   [1451,2,"S20120"],
+   [1460,2,"S20121"],
+   [1471,2,"S20122"],
+   [1479,2,"S20123"],
+   [1489,2,"S20125"],
+   [1504,2,"S35440"],
+   [1516,2,"S35441"],
+   [1526,2,"S36610"],
+   [1537,2,"S40101"],
+   [1551,2,"S40102"],
+   [1562,2,"S40103"],
+   [1573,2,"S40104"],
+   [1584,2,"S40105"],
+   [1595,2,"S40106"],
+   [1607,2,"S40107"],
+   [1619,2,"S40108"],
+   [1631,2,"S40109"],
+   [1643,2,"S40110"],
+   [1657,2,"S40111"]
   ]},
   {"file":
    "tools.md",
@@ -598,10 +596,10 @@
   ]},
   {"file":
    "sahaab-landing-page.md",
-   "hash":"731b8e4825",
+   "hash":"6179a2b8de",
    "tags":[
-   "doctor","arabic","book","consultation","page","planned","approval",
-   "skin"
+   "doctor","arabic","book","consultation","planned","page","skin",
+   "approval"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -1705,18 +1703,24 @@
    [83,2,"Quality gate"]
   ]},
   {"file":
-   "award-jury-copy.md",
-   "hash":"a7093f85dc",
+   "careers-page.md",
+   "hash":"da26645b12",
    "tags":[
-   "work","results","entry","idea","award","copy","entered","case"
+   "role","vacancies","advert","client's","adviser","line","confirm",
+   "page"
   ],"sections":[
-   [1,1,"Checklist: award jury criteria for copy and its case"],
-   [11,2,"What juries weigh"],
-   [25,2,"The copy checklist"],
-   [39,2,"The case checklist"],
-   [56,2,"Choosing"],
-   [67,2,"Traps"],
-   [74,2,"Quality gate"]
+   [1,1,"Playbook: the careers page of a website"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [19,2,"Steps"],
+   [47,2,"Choosing"],
+   [56,2,"Traps"],
+   [65,2,"Quality gate"],
+   [75,2,"UAE rules for Emiratisation vacancies, read 2026-12-14 …"],
+   [98,2,"Methods"],
+   [112,2,"Decision rules"],
+   [120,2,"Traps"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "copy-operations-and-mentoring.md",
@@ -1796,32 +1800,12 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1b60319afc",
+   "hash":"d3996acdd8",
    "tags":[
    "copy","files","case","ghostwriting","humour","l8-index","language",
-   "study"
+   "page"
   ],"sections":[
    [1,1,"Site, owned-channel, language and practice copy: files"]
-  ]},
-  {"file":
-   "job-ads.md",
-   "hash":"ef61fda3e1",
-   "tags":[
-   "role","advert","client's","line","vacancies","adviser","confirm",
-   "employer-brand"
-  ],"sections":[
-   [1,1,"Playbook: job ads and employer-brand copy"],
-   [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [18,2,"Steps"],
-   [46,2,"Choosing"],
-   [59,2,"Traps"],
-   [68,2,"Quality gate"],
-   [78,2,"UAE rules for Emiratisation adverts, read 2026-12-14 [S…"],
-   [101,2,"Methods"],
-   [115,2,"Decision rules"],
-   [123,2,"Traps"],
-   [130,2,"Choosing"]
   ]},
   {"file":
    "l8-case-study-najm.md",
@@ -1980,7 +1964,7 @@
   ]},
   {"file":
    "edit-proof-self-check.md",
-   "hash":"07e976dbf0",
+   "hash":"10e417b242",
    "tags":[
    "edit","signs","lines","pass","check","checklist","claims","done"
   ],"sections":[
@@ -1991,11 +1975,11 @@
    [66,2,"Decision points"],
    [82,2,"Choosing"],
    [89,2,"Limits to test in step 8"],
-   [103,2,"Quality gate"],
-   [108,2,"Output"],
-   [112,2,"Failure modes"],
-   [122,2,"When results are bad"],
-   [128,2,"Effort"]
+   [100,2,"Quality gate"],
+   [105,2,"Output"],
+   [109,2,"Failure modes"],
+   [119,2,"When results are bad"],
+   [125,2,"Effort"]
   ]},
   {"file":
    "fintech-instalment-copy.md",
@@ -2283,13 +2267,13 @@
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"a701a820a5",
+   "hash":"63634e88d3",
    "tags":[
-   "yyyy-mm-dd","claim","name","words","asset","found","applicable",
+   "claim","yyyy-mm-dd","name","words","asset","found","applicable",
    "client"
   ],"sections":[
    [1,1,"Template: copy-deliverable"],
-   [145,2,"Notes on filling it in"]
+   [144,2,"Notes on filling it in"]
   ]},
   {"file":
    "website-copy.md",

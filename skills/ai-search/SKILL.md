@@ -87,7 +87,7 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
 - [GEO decision test](geo-decision-test.md): read when asked whether a
   brand should invest in AI search at all.
 - [Paid in answers](paid-in-answers.md): read when a client asks about
-  ads in ChatGPT, Google AI Mode or AI Overviews, or Bing and Copilot.
+  ads in Google AI Mode or AI Overviews.
 - [Evidence table](evidence-table.md): read before recommending any
   tactic, or when a client quotes a claim from the web.
 - [Audit playbook](playbooks/audit.md): read when checking a company's

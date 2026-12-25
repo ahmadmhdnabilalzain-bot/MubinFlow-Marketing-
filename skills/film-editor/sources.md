@@ -228,16 +228,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: text-based editing in Premiere: transcribe on import, then build
   the edit from the transcript; opened again 2026-12-24
-## S28
-- title: Theatrical trailer length cap of two minutes thirty seconds
-- publisher: Motion Picture Association (advertising administration)
-- url: https://www.motionpictures.org
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: nothing read; the body's own advertising pages returned 404
-  at the addresses tried, so the cap is stated as the usual one
-  [unverified] and the exhibitor's own rule is asked for
 ## S30
 - title: BT.1702: Guidance for the reduction of photosensitive epileptic
   seizures caused by television

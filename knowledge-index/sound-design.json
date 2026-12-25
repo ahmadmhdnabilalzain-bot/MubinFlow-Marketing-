@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"01ed96cbec",
+   "hash":"f8d192873f",
    "tags":[
-   "reads","music","sound","voice","frameworks","playbook","film",
+   "reads","music","sound","voice","playbook","frameworks","film",
    "arabic"
   ],"sections":[
    [15,1,"Sound Design and Mixing"],
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"2c8423a8e5",
+   "hash":"fb61b2828d",
    "tags":[
    "support","tier","title","https","published","publisher","retrieved",
    "elevenlabs"
@@ -89,60 +89,50 @@
    [562,2,"S6913"],
    [570,2,"S6914"],
    [579,2,"S6915"],
-   [588,2,"S6916"],
-   [598,2,"S6917"],
-   [607,2,"S6918"],
-   [616,2,"S6919"],
-   [624,2,"S6920"],
-   [632,2,"S6921"],
-   [640,2,"S6922"],
-   [648,2,"S6923"],
-   [658,2,"S6924"],
-   [667,2,"S6925"],
-   [676,2,"S6926"],
-   [684,2,"S6927"],
-   [694,2,"S6928"],
-   [702,2,"S6929"],
-   [711,2,"S6930"],
-   [719,2,"S6931"],
-   [727,2,"S6932"],
-   [736,2,"S6933"],
-   [744,2,"S6934"],
-   [752,2,"S6935"],
-   [761,2,"S6936"],
-   [769,2,"S6937"],
-   [777,2,"S6938"],
-   [785,2,"S6939"],
-   [794,2,"S6940"],
-   [802,2,"S6941"],
-   [812,2,"S6942"],
-   [823,2,"S6943"],
-   [832,2,"S6944"],
-   [843,2,"S6945"],
-   [852,2,"S6946"],
-   [861,2,"S12802"],
-   [871,2,"S12803"],
-   [881,2,"S12804"],
-   [892,2,"S12805"],
-   [901,2,"S35005"],
-   [911,2,"S35006"],
-   [920,2,"S35007"],
-   [929,2,"S35008"],
-   [938,2,"S35009"],
-   [947,2,"S35010"],
-   [956,2,"S38700"],
-   [965,2,"S38701"],
-   [974,2,"S38703"],
-   [984,2,"S40204"],
-   [995,2,"S40205"],
-   [1006,2,"S40206"],
-   [1018,2,"S40300"],
-   [1028,2,"S40301"],
-   [1040,2,"S40302"],
-   [1052,2,"S40303"],
-   [1069,2,"S40304"],
-   [1083,2,"S40305"],
-   [1095,2,"S50002"]
+   [588,2,"S6917"],
+   [597,2,"S6918"],
+   [606,2,"S6919"],
+   [614,2,"S6920"],
+   [622,2,"S6921"],
+   [630,2,"S6922"],
+   [638,2,"S6923"],
+   [648,2,"S6924"],
+   [657,2,"S6925"],
+   [666,2,"S6926"],
+   [674,2,"S6927"],
+   [684,2,"S6928"],
+   [692,2,"S6929"],
+   [701,2,"S6930"],
+   [709,2,"S6931"],
+   [717,2,"S6932"],
+   [726,2,"S6933"],
+   [734,2,"S6934"],
+   [742,2,"S6935"],
+   [751,2,"S6936"],
+   [759,2,"S6937"],
+   [767,2,"S6938"],
+   [775,2,"S6939"],
+   [784,2,"S6940"],
+   [792,2,"S6941"],
+   [802,2,"S6942"],
+   [813,2,"S6943"],
+   [822,2,"S6944"],
+   [833,2,"S6945"],
+   [842,2,"S6946"],
+   [851,2,"S12802"],
+   [861,2,"S12803"],
+   [871,2,"S12804"],
+   [882,2,"S12805"],
+   [891,2,"S35007"],
+   [900,2,"S40204"],
+   [911,2,"S40205"],
+   [922,2,"S40300"],
+   [932,2,"S40301"],
+   [944,2,"S40302"],
+   [956,2,"S40303"],
+   [973,2,"S40304"],
+   [987,2,"S40305"],
+   [999,2,"S50002"]
   ]},
   {"file":
    "tools.md",
@@ -215,14 +205,6 @@
    [49,2,"Fix map (check to fix)"],
    [70,2,"Common failures that reach a reviewer"],
    [81,2,"Using the list"]
-  ]},
-  {"file":
-   "voice-session-brief.md",
-   "hash":"7e1450cc7e",
-   "tags":[
-   "recording","room","name","phone","take","agent","booth","line"
-  ],"sections":[
-   [1,1,"Voice session brief (booth or phone recording)"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -334,19 +316,6 @@
    [109,2,"Failure modes"]
   ]},
   {"file":
-   "broadcast-loudness-documents.md",
-   "hash":"fe1974a0b0",
-   "tags":[
-   "loudness","measure","dialnorm","spot","ceiling","channels","effect",
-   "file"
-  ],"sections":[
-   [1,1,"Broadcast loudness: the delivery spec decides"],
-   [10,2,"Measuring"],
-   [21,2,"Dialnorm and the peak ceiling"],
-   [36,2,"Choosing"],
-   [44,2,"Failure modes"]
-  ]},
-  {"file":
    "daw-and-tool-map.md",
    "hash":"003b07366c",
    "tags":[
@@ -437,21 +406,8 @@
    [115,2,"Worked example"]
   ]},
   {"file":
-   "immersive-iamf-and-adm.md",
-   "hash":"6295b0f90e",
-   "tags":[
-   "s35010","loudness","profile","read","iamf","s38700","audio","axml"
-  ],"sections":[
-   [1,1,"Immersive files: IAMF, BW64 and ADM"],
-   [9,2,"Exact values"],
-   [35,2,"IAMF (Immersive Audio Model and Formats), v2.0.0"],
-   [73,2,"BW64 and ADM"],
-   [114,2,"Choosing"],
-   [123,2,"Failure modes"]
-  ]},
-  {"file":
    "levels-ducking-and-bands.md",
-   "hash":"2b5afb6a15",
+   "hash":"2fdb842efb",
    "tags":[
    "voice","loudness","music","speech","levels","ducking","peak","file"
   ],"sections":[
@@ -467,8 +423,8 @@
    [105,2,"Which gap applies"],
    [115,2,"When asked for louder"],
    [124,2,"Loudness by destination, read 2026-12-14"],
-   [163,2,"Choosing"],
-   [178,2,"Failure modes"]
+   [156,2,"Choosing"],
+   [169,2,"Failure modes"]
   ]},
   {"file":
    "music-and-licensing.md",
@@ -593,7 +549,7 @@
   ]},
   {"file":
    "spatial-and-delivery-formats.md",
-   "hash":"286dd4d18b",
+   "hash":"21ddb0a891",
    "tags":[
    "stereo","spatial","venue","atmos","music","service","client","rate"
   ],"sections":[
@@ -601,11 +557,11 @@
    [9,2,"When spatial is worth it, and when not"],
    [25,2,"What the two services ask"],
    [44,2,"What this means for a film's sound"],
-   [63,2,"Choosing"],
-   [75,2,"Delivery formats by destination (summary)"],
-   [87,2,"Refresh cadence on a venue screen"],
-   [101,2,"Decision points"],
-   [112,2,"Worked mini-example (fictional)"]
+   [60,2,"Choosing"],
+   [72,2,"Delivery formats by destination (summary)"],
+   [84,2,"Refresh cadence on a venue screen"],
+   [98,2,"Decision points"],
+   [109,2,"Worked mini-example (fictional)"]
   ]},
   {"file":
    "speech-models-and-settings.md",
@@ -718,23 +674,6 @@
  ]},
  {"dir":"library/sound-craft","files":[
   {"file":
-   "adr-session.md",
-   "hash":"cecadc727c",
-   "tags":[
-   "line","room","record","takes","fits","booth","floor","judgment"
-  ],"sections":[
-   [1,1,"ADR session: cue, record, comp, fit and match"],
-   [21,2,"What a top practitioner holds"],
-   [39,2,"The session sheet"],
-   [46,2,"Steps"],
-   [70,2,"Method: measure the offset, then fit"],
-   [94,2,"Match the noise floor"],
-   [101,2,"UAE conditions"],
-   [115,2,"Choosing"],
-   [129,2,"Worked example, invented"],
-   [142,2,"Hand-in check and gate"]
-  ]},
-  {"file":
    "atmos-binaural-and-downmix.md",
    "hash":"7507780d0c",
    "tags":[
@@ -837,18 +776,18 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0fad7d484f",
+   "hash":"fc3f4c3c49",
    "tags":[
-   "audio","open","tools","dialogue","ffmpeg","hand-over","match",
-   "measured"
+   "audio","open","tools","dialogue","ffmpeg","hand-over","music",
+   "python"
   ],"sections":[
    [1,1,"Sound craft index: dialogue, mix, delivery, tools and r…"],
    [10,2,"Dialogue and repair"],
-   [19,2,"Hearing, space and mix"],
-   [32,2,"Delivery and formats"],
-   [41,2,"Sources, tools and rights"],
-   [58,2,"What was run"],
-   [66,2,"Questions"]
+   [17,2,"Hearing, space and mix"],
+   [30,2,"Delivery and formats"],
+   [39,2,"Sources, tools and rights"],
+   [56,2,"What was run"],
+   [64,2,"Questions"]
   ]},
   {"file":
    "mastering-chain.md",
@@ -914,17 +853,17 @@
   ]},
   {"file":
    "spectral-repair-and-restoration.md",
-   "hash":"efcc5c47d5",
+   "hash":"05d3860c41",
    "tags":[
    "repair","speech","floor","lines","fits","clicks","order","whistle"
   ],"sections":[
    [1,1,"Spectral repair and restoration hand-over"],
    [21,2,"What a top practitioner holds"],
-   [35,2,"Methods run here"],
-   [81,2,"Restoration hand-over (a person with a restoration suit…"],
-   [90,2,"Choosing"],
-   [101,2,"Worked example, invented"],
-   [114,2,"Hand-in check and gate"]
+   [33,2,"Methods run here"],
+   [79,2,"Restoration hand-over (a person with a restoration suit…"],
+   [88,2,"Choosing"],
+   [99,2,"Worked example, invented"],
+   [112,2,"Hand-in check and gate"]
   ]},
   {"file":
    "stem-separation-and-alignment.md",
@@ -1035,9 +974,9 @@
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"7780e66268",
+   "hash":"800f56c81c",
    "tags":[
-   "frame","sound","effects","joins","done","first","blurred","contact"
+   "frame","effects","sound","joins","done","first","blurred","contact"
   ],"sections":[
    [1,1,"Effects to picture"],
    [12,2,"Steps"],
@@ -1073,21 +1012,20 @@
    [53,2,"Failure modes"]
   ]},
   {"file":
-   "foley-and-adr-request.md",
-   "hash":"77073b27ea",
+   "foley-request.md",
+   "hash":"727256b9d1",
    "tags":[
-   "sound","line","recorded","room","check","foley","generation",
-   "library"
+   "sound","recorded","check","generation","library","effects","foley",
+   "request"
   ],"sections":[
-   [1,1,"Foley and ADR request"],
+   [1,1,"Recorded effects request"],
    [18,2,"Decide first: library, generate, or record"],
-   [32,2,"The request (to the client, or the client's own produce…"],
-   [43,2,"ADR, Arabic and English"],
-   [56,2,"Checking what comes back"],
-   [70,2,"Cost"],
-   [76,2,"Worked example"],
-   [85,2,"Choosing"],
-   [101,2,"Failure modes"]
+   [29,2,"The request (to the client, or the client's own produce…"],
+   [38,2,"Checking what comes back"],
+   [51,2,"Cost"],
+   [57,2,"Worked example"],
+   [66,2,"Choosing"],
+   [78,2,"Failure modes"]
   ]},
   {"file":
    "live-failure-incident.md",
@@ -1196,7 +1134,7 @@
   ]},
   {"file":
    "repair-dialogue.md",
-   "hash":"f2639eb628",
+   "hash":"9c4979fe9c",
    "tags":[
    "noise","repair","word","transcript","de-clip","file","voice","check"
   ],"sections":[

@@ -446,15 +446,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: Apple publishes product bezels with its design resources;
   its page tells marketers to review its Marketing Resources and
   Identity Guidelines before using them
-## S66
-- title: Add preview assets to showcase your app
-- publisher: Google Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/9866151
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Play listing feature graphic, screenshots, videos; Google
-  licence to use listing assets for promotion
 ## S67
 - title: TIFF, Revision 6.0: format description
 - publisher: Library of Congress, Digital Formats
@@ -1089,16 +1080,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: Starter plan limits: one team, one folder and three files;
   features by plan
 
-## S5115
-- title: WhatsApp stickers (Android README)
-- publisher: WhatsApp, GitHub
-- url: https://raw.githubusercontent.com/WhatsApp/stickers/main/Android/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: 3 to 30 stickers per pack; 512 x 512 px; 100 KB static, 500 KB
-  animated; tray icon 96 x 96 px, 50 KB
-
 ## S5116
 - title: Adaptive icons
 - publisher: Android Developers
@@ -1622,15 +1603,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: 512 x 512 px; 100 KB static, 500 KB animated; tray 96 x 96
   px, 50 KB; 3 to 30 stickers per pack
-
-## S18704
-- title: Adaptive icons, re-read
-- publisher: Android Developers
-- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: layers 108 x 108 dp; 66 x 66 dp never clipped
 
 ## S18705
 - title: Gmail is clipping my email, re-read

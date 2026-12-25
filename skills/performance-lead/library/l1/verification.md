@@ -52,8 +52,5 @@ Trap: buying "100 per cent viewable" and reading it as attention.
   fee is a visible share of spend.
 - Video reach campaign. Fits: Viewable and audible completion bidding. Does not
   fit: Click goals. Near alternative: Impressions: counts what nobody saw.
-- App install campaign with odd spikes. Fits: Install fraud checks in the app
-  attribution tool. Does not fit: Display filters. Near alternative: Placement
-  blocks only: do not reach in-app fraud.
 
 Write why the nearest alternative fails for this brief.

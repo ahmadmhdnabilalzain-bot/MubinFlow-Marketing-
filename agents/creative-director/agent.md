@@ -947,9 +947,8 @@ For every task:
   - needs first when the order includes a brand-guidelines document:
     `brand-guidelines` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
-    `web-developer`, `cro-specialist` (one Hand-off row for each, and no other;
-    the signer and reviewers are reached by the sign-off route, not a Hand-off
-    row)
+    `web-developer` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `website-copy`, `website-concept-pictures`
   - released: yes, by the client's own release
 - `concept-cards`: Concept cards: the written cards and the five shown

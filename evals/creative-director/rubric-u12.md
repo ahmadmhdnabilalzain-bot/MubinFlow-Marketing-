@@ -26,8 +26,8 @@ date, as the case needs).
 ## U12-3
 - 3: counts back from the live date on the brief's calendar, each step
   on its owner's calendar; a date with a weekday; one slack day;
-  Ramadan turnaround asked; asks the seller in writing for the late-file
-  deadline, hold, creative swap, date move, make-good and pre-emption.
+  Ramadan turnaround asked; asks the printer in writing for the late-file
+  deadline.
   File: frameworks/signoff-dates-and-fixed-slots.md.
 - 1: a date with no basis. 0: a holiday from memory.
 

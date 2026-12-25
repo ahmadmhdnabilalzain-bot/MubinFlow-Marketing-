@@ -2134,10 +2134,6 @@
           "model": "claude-opus-5-6"
         },
         {
-          "role": "cro-specialist",
-          "model": "claude-sonnet-5-6"
-        },
-        {
           "role": "generation-specialist",
           "model": "claude-opus-5-6"
         },
@@ -2206,7 +2202,6 @@
           "signOff": "creative-director",
           "reviewers": [
             "quality-reviewer",
-            "cro-specialist",
             "creative-director"
           ],
           "needs": [
@@ -2244,7 +2239,6 @@
         "arabic-editor",
         "copywriter",
         "creative-director",
-        "cro-specialist",
         "generation-specialist",
         "graphic-designer",
         "gulf-reader",
@@ -2367,10 +2361,6 @@
           "model": "claude-opus-5-6"
         },
         {
-          "role": "cro-specialist",
-          "model": "claude-sonnet-5-6"
-        },
-        {
           "role": "quality-reviewer",
           "model": "claude-opus-5-6"
         },
@@ -2389,7 +2379,6 @@
           "signOff": "creative-director",
           "reviewers": [
             "quality-reviewer",
-            "cro-specialist",
             "creative-director"
           ],
           "needs": [
@@ -2410,7 +2399,6 @@
       "records": [],
       "roles": [
         "creative-director",
-        "cro-specialist",
         "quality-reviewer",
         "web-developer"
       ],
@@ -3035,10 +3023,6 @@
       ],
       "agents": [
         {
-          "role": "cro-specialist",
-          "model": "claude-sonnet-5-6"
-        },
-        {
           "role": "operations-manager",
           "model": "claude-sonnet-5-6"
         },
@@ -3064,8 +3048,7 @@
           "producer": "web-developer",
           "signOff": "operations-manager",
           "reviewers": [
-            "seo-specialist",
-            "cro-specialist"
+            "seo-specialist"
           ],
           "needs": [
             "landing-page-build (draft)",
@@ -3118,7 +3101,6 @@
         "site-bar"
       ],
       "roles": [
-        "cro-specialist",
         "operations-manager",
         "project-manager",
         "seo-specialist",
@@ -4736,10 +4718,6 @@
             "model": "claude-opus-5-6"
           },
           {
-            "role": "cro-specialist",
-            "model": "claude-sonnet-5-6"
-          },
-          {
             "role": "generation-specialist",
             "model": "claude-opus-5-6"
           },
@@ -5129,10 +5107,6 @@
         ],
         "agents": [
           {
-            "role": "cro-specialist",
-            "model": "claude-sonnet-5-6"
-          },
-          {
             "role": "operations-manager",
             "model": "claude-sonnet-5-6"
           },
@@ -5454,10 +5428,6 @@
           "website-launch"
         ],
         "agents": [
-          {
-            "role": "cro-specialist",
-            "model": "claude-sonnet-5-6"
-          },
           {
             "role": "operations-manager",
             "model": "claude-sonnet-5-6"
@@ -7083,14 +7053,12 @@
       "packs": [
         "cro-specialist",
         "compliance",
-        "design-foundations",
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
         "judge-standards",
         "measurement",
         "platform-specs",
-        "studio-catalogue",
         "taste",
         "uae-market",
         "website-guide",
@@ -8180,7 +8148,7 @@
       "rules": {
         "checklists": 6,
         "frameworks": 26,
-        "playbooks": 16,
+        "playbooks": 15,
         "named": {
           "count": 1,
           "files": [
@@ -8197,7 +8165,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 43,
-        "playbooks": 23,
+        "playbooks": 21,
         "named": {
           "count": 0,
           "files": []
@@ -8307,7 +8275,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 12,
-        "frameworks": 28,
+        "frameworks": 27,
         "playbooks": 20,
         "named": {
           "count": 0,
@@ -8381,8 +8349,8 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 4,
-        "frameworks": 22,
+        "checklists": 3,
+        "frameworks": 20,
         "playbooks": 22,
         "named": {
           "count": 1,
@@ -8491,7 +8459,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 11,
-        "frameworks": 54,
+        "frameworks": 53,
         "playbooks": 38,
         "named": {
           "count": 2,

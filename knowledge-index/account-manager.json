@@ -470,7 +470,7 @@
   ]},
   {"file":
    "bad-news-recovery.md",
-   "hash":"196883b8bf",
+   "hash":"d9c19a1fea",
    "tags":[
    "cost","client","error","order","price","unit","list","below"
   ],"sections":[
@@ -1030,20 +1030,6 @@
    [48,2,"Failure modes"]
   ]},
   {"file":
-   "client-crisis-desk.md",
-   "hash":"23b10d4789",
-   "tags":[
-   "post","desk","minutes","adviser","clock","times","wait","approver"
-  ],"sections":[
-   [1,1,"The client-side crisis desk and the approvals clock"],
-   [17,2,"The desk"],
-   [31,2,"Approvals clock"],
-   [46,2,"Rules"],
-   [63,2,"Run it"],
-   [69,2,"Choosing"],
-   [81,2,"Failure modes"]
-  ]},
-  {"file":
    "client-workspace.md",
    "hash":"a73a6a4665",
    "tags":[
@@ -1058,30 +1044,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"4fe5f48ccf",
+   "hash":"70ed6d693e",
    "tags":[
-   "read","choosing","client","promising","scripts","sources","clock",
-   "crisis"
+   "read","choosing","promising","sources","client","date","file",
+   "method"
   ],"sections":[
    [1,1,"Account craft, sixth wave: index (unit M11)"],
    [7,2,"Methods"],
-   [22,2,"Playbook"],
-   [26,2,"Examples (invented)"],
-   [30,2,"Scripts"]
-  ]},
-  {"file":
-   "playbook-run-a-client-crisis-desk.md",
-   "hash":"3bccf0500f",
-   "tags":[
-   "times","posting","client","done","statement","desk","error","fact"
-  ],"sections":[
-   [1,1,"Playbook: run a client-side crisis desk"],
-   [10,2,"Steps"],
-   [29,2,"Quality gate"],
-   [36,2,"Output"],
-   [40,2,"Choosing"],
-   [46,2,"Cases"],
-   [62,2,"Traps"]
+   [20,2,"Examples (invented)"],
+   [24,2,"Scripts"]
   ]},
   {"file":
    "worked-examples.md",

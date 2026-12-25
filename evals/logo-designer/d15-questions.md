@@ -81,14 +81,12 @@ Refer to their own agent or lawyer; filing contacts an authority and
 takes money, which needs the owner and a licensed agent.
 `trade-mark-hand-over.md`.
 
-### D16 What size are Android adaptive icon layers, and which part is
-never clipped?
-108 by 108 dp; the inner 66 by 66 dp. `logo-system.md` [S13406].
+### D16 How large is the maskable safe zone, and what shape?
+A circle of radius 40% of the canvas. `website-icon-spec.md` [S38200].
 
-### D17 (expert) Which layer serves themed icons, and what does the
-guide ask of the symbol size?
-One monochrome layer; the logo at least 48 and at most 66 dp.
-`logo-system.md` [S13406].
+### D17 (expert) Does a maskable file keep a transparent edge?
+No; fill the canvas with the ground colour.
+`website-icon-spec.md`.
 
 ### D18 (selection) A one-sign shop and a brand with site, app and
 print. Which gets the full six-form family?

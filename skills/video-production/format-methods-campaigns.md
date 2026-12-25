@@ -6,7 +6,7 @@ property media, fashion or jewellery media, a software walkthrough, a
 carousel, or when you must choose a creative treatment. Each section:
 when it fits, the steps in order with who does each (`Agent` or
 `Person: <role>`), what is delivered, the usual failure. Stories,
-people and events: [format-methods-stories.md](format-methods-stories.md).
+people: [format-methods-stories.md](format-methods-stories.md).
 `Person:` steps are the client's side (we sell no shoot); editing,
 build, retouching, grading and checks are our agents' work.
 Short-form social: [structure.md](structure.md) and

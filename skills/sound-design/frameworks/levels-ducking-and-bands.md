@@ -153,17 +153,8 @@ Each line is the owner of the number, read from its own page today.
   number from the platform's own specification or call it "not
   confirmed". Never quote a figure from memory.
 
-Channel weights, dialnorm and the -2 dBTP re-encode ceiling are in
-[broadcast loudness documents](broadcast-loudness-documents.md).
-
-A UAE broadcaster or cinema chain writes its own delivery sheet; its
-number overrides every line above (see the broadcaster-spec-intake
-playbook).
-
 ## Choosing
 
-- A spot for a UAE broadcaster that gives no sheet: ask for it; if
-  none comes, hold the delivery and say so. Do not use the social target.
 - Paid social or a website film: -14 LUFS, -1 dBTP, 12 dB speech gap.
   Fits phones in noise; does not fit a lobby TV played at broadcast
   level, where the same file sounds loud beside -23 programmes.

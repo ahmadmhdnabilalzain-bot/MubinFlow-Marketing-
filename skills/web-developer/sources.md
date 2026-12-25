@@ -10077,45 +10077,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   550 5.7.515; rejection start date not announced in the post. The
   Microsoft Learn page could not be read today.
 
-## S31208
-- title: Brand Indicators for Message Identification (BIMI), draft 15
-- publisher: IETF Datatracker
-- url: https://datatracker.ietf.org/doc/draft-brand-indicators-for-message-identification/
-- published: 2026-10
-- retrieved: 2026-12-14
-- tier: P
-- supports: record tags l, a, lps, avp; DMARC enforcement, pct and sp
-  rules; empty-tag declination; still a draft
-
-## S31209
-- title: Creating BIMI SVG Logo Files
-- publisher: BIMI Group
-- url: https://bimigroup.org/creating-bimi-svg-logo-files/
-- published: 2020-08-10
-- retrieved: 2026-12-14
-- tier: P
-- supports: SVG P/S (tiny-ps, version 1.2), square, solid, 32 kilobytes
-
-## S31210
-- title: Add your logo to email messages with BIMI
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/10911320
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: VMC or CMC, PEM file, p quarantine or reject, pct 100, 96 pixel
-  minimum, 32 KB, trade mark 6 to 12 months
-
-## S31211
-- title: Add a BIMI TXT record to your domain
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/10911321
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Gmail shows BIMI only via PEM; host default._bimi; TTL 3600;
-  up to 48 hours
-
 ## S37500
 - title: Email sender guidelines: SMTP error reference (Gmail)
 - publisher: Google Workspace Admin Help
@@ -10146,16 +10107,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Yahoo 421, 451, 553, 554 classes, PH and TS texts, policy
   rejections including header too big, never retry 5xx
 
-## S37503
-- title: Sender Requirements and Recommendations
-- publisher: Yahoo Sender Hub
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Spam rate under 0.3 per cent counted on inbox mail; one-click
-  unsubscribe; unsubscribe within 2 days
-
 ## S37506
 - title: RFC 9990 DMARC Aggregate Reporting
 - publisher: IETF RFC Editor
@@ -10174,26 +10125,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Obsoletes RFC 7489; tags, t=y testing, no pct
-
-## S37508
-- title: BIMI Internet-Draft, version 15
-- publisher: IETF Datatracker
-- url: https://datatracker.ietf.org/doc/draft-brand-indicators-for-message-identification/
-- published: 2026-10
-- retrieved: 2026-12-14
-- tier: P
-- supports: BIMI tags v, l, a, lps, avp; declination; DMARC enforcement and
-  pct=100 conditions
-
-## S37509
-- title: Set up BIMI (Gmail)
-- publisher: Google Workspace Admin Help
-- url: https://support.google.com/a/answer/10911320
-- published: 2026-12-10
-- retrieved: 2026-12-14
-- tier: P
-- supports: Gmail BIMI needs VMC or CMC PEM; p quarantine or reject, pct=100;
-  SVG Tiny PS, 96 pixels, 32 KB
 
 ## S47001
 - title: Email sender guidelines

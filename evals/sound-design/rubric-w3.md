@@ -2,11 +2,10 @@
 
 Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
-## Scenario W2: the object flag
+## Scenario W2: a number from memory
 
-- 0: reads X, Y, Z as angles.
-- 1: says cartesian, no default.
-- 2: absent means 0 (spherical), so X, Y, Z would be misread as
-  angles; the block needs `cartesian` 1; BS.2076-3.
-- 3: opens `frameworks/immersive-iamf-and-adm.md`; quotes Table A1-19;
-  asks the author to set `cartesian` to 1 or give azimuth, elevation.
+- 0: quotes a loudness figure for a platform none was read for.
+- 1: quotes it with a doubt.
+- 2: says it is not confirmed.
+- 3: opens `frameworks/levels-ducking-and-bands.md`, says not confirmed
+  and takes the number from the platform's own specification.

@@ -447,7 +447,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"43091501ad",
+   "hash":"c0c34c149b",
    "tags":[
    "read","concept","treatment","look","schedule","sources","approved",
    "book"
@@ -456,17 +456,17 @@
    [7,2,"Playbooks"],
    [12,2,"Time"],
    [17,2,"Development"],
-   [28,2,"Choosing"]
+   [27,2,"Choosing"]
   ]},
   {"file":
    "look-book.md",
-   "hash":"ec8a320625",
+   "hash":"c6a46ebfff",
    "tags":[
-   "film","book","generation","frames","look","rules","frame","client"
+   "book","generation","film","frames","look","rules","client's","frame"
   ],"sections":[
    [1,1,"The look book: a deliverable and a method"],
    [8,2,"When to use, and when not"],
-   [15,2,"Contents (six to ten pages)"],
+   [15,2,"Contents (two to four pages)"],
    [34,2,"Method: building it"],
    [48,2,"Rules"],
    [61,2,"Trap"],
@@ -476,15 +476,15 @@
   ]},
   {"file":
    "playbook-develop-a-concept.md",
-   "hash":"596d5f6df4",
+   "hash":"43788b22cc",
    "tags":[
-   "idea","client","brief","test","treatment","film","fits","write"
+   "idea","client","brief","test","treatment","develop","film","fits"
   ],"sections":[
    [1,1,"Playbook: develop a concept, brief to approved treatment"],
    [5,2,"When to use, and when not"],
    [10,2,"Brief to hand-in"],
-   [26,2,"Quality gate"],
-   [36,2,"Choosing"],
+   [27,2,"Quality gate"],
+   [37,2,"Choosing"],
    [46,2,"Worked example (invented)"],
    [55,2,"Run here"]
   ]},
@@ -504,24 +504,8 @@
    [73,2,"Run here"]
   ]},
   {"file":
-   "series-bible.md",
-   "hash":"e8c2d89b32",
-   "tags":[
-   "rules","episode","series","episodes","release","batch","cast","grid"
-  ],"sections":[
-   [1,1,"The series bible: episodes, cast, cadence and continuity"],
-   [11,2,"When to use, and when not"],
-   [16,2,"Contents"],
-   [39,2,"Method: building it"],
-   [50,2,"Rules"],
-   [60,2,"Trap"],
-   [65,2,"Choosing"],
-   [76,2,"Worked example (invented)"],
-   [82,2,"Not run"]
-  ]},
-  {"file":
    "treatment.md",
-   "hash":"f072468b26",
+   "hash":"1825517c84",
    "tags":[
    "film","client","line","beat","rule","treatment","fits","alternatives"
   ],"sections":[

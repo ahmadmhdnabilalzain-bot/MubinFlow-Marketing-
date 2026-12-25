@@ -95,11 +95,6 @@
         "by": "2026-12-16"
       },
       {
-        "to": "cro-specialist",
-        "next": "Wait: no customer list shared",
-        "by": "2026-12-20"
-      },
-      {
         "to": "operations-manager",
         "next": "Tool seats for the three platforms",
         "by": "2026-12-10"

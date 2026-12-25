@@ -17,8 +17,7 @@ files, a step list, a ground table and the checks' output.
 4. Build the ground table: for each ground, the named variant
    ([variants by background](variants-by-background.md)).
 5. Run the checks: `logo-checks.mjs ladder` for each width in the
-   use list; `contrast` for each variant and ground pair;
-   `safezone` for app icons.
+   use list; `contrast` for each variant and ground pair.
 6. Build the sprite and the favicon set; read the dark-mode fill in a
    browser in both schemes.
 7. Run the size test sheet on every form
@@ -33,7 +32,7 @@ files, a step list, a ground table and the checks' output.
   listed with the fix.
 - The Arabic name appears in every form where a name appears, and the
   symbol-only form is flagged as used only after the primary is seen.
-- The 66 dp zone check passes for the app icon.
+- The maskable mask preview passes for the site's icon.
 - Dark mode was read in a browser, not assumed.
 - File names carry the form; no file has an unnamed variant.
 - No claim of registrability or of a reading by a person.
@@ -55,5 +54,4 @@ Five forms: primary 300 px, stacked 160, compact 100, symbol 48,
 optical small 24. Ground table: light full colour; dark reversed
 #f2efe6 (15.56:1); photograph white one-colour; stamp black. Checks
 run: ladder 24 returned optical-small; contrast green on #101820
-1.47 so reversed required; safezone 60 dp inside. Sources S8203,
-S8205.
+1.47 so reversed required. Sources S8205.

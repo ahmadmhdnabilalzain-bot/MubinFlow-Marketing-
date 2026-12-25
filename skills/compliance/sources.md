@@ -1108,25 +1108,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: barred and gated ad categories, housing and jobs,
   destination rules, placement
 
-## S128
-- title: Microsoft Advertising: what's new, November 2026
-- publisher: Microsoft Advertising
-- url: https://about.ads.microsoft.com/en/blog/post/november-2026/put-ai-to-work-engaging-customers-in-more-places-whats-new-in-microsoft-advertising-this-november
-- published: 2026-11-19
-- retrieved: 2026-12-10
-- tier: P
-- supports: ads in Bing AI Overviews market coverage, Discover
-  markets, AI content label controls
-
-## S129
-- title: AI Content Labels (Campaign Management API)
-- publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/advertising/guides/ai-transparency?view=bingads-13
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: AdvertiserAILabel values, label cannot be cleared, detection signal
-
 ## S130
 - title: Google Marketing Live 2025
 - publisher: Google (The Keyword)
@@ -1581,16 +1562,6 @@ Every source used in this pack. Tags such as [S12] point here.
   barred; under-13 personal data barred unless strict conditions; Cabinet
   Resolution 106 of 2026
 
-## S8900
-- title: OpenAI Ad policies (v1.8)
-- publisher: OpenAI
-- url: https://openai.com/policies/ad-policies/
-- published: 2026-12-09
-- retrieved: 2026-12-14
-- tier: P
-- supports: health, finance and legal ads gated to one named market, UAE not
-  named; licence proof; geographic compliance
-
 ## S14205
 - title: United Arab Emirates Flag Guidelines (2023)
 - publisher: UAE Government portal (u.ae)
@@ -1827,17 +1798,6 @@ Every source used in this pack. Tags such as [S12] point here.
   only, UAE absent, list may not be exhaustive; ads above or below AI
   Overviews in every country with AI Overviews; Search, Shopping and
   Performance Max eligible; no opt-out; all Google Ads policies apply
-
-## S18407
-- title: About ads in Copilot
-- publisher: Microsoft Advertising
-- url: https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_adsforcopilot
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: automatic opt-in, no opt-out, no guarantee; eligible ad
-  types; restricted categories that serve on Bing can serve in Copilot,
-  prescription ads need disclaimers; no market list on the page
 
 ## S18410
 - title: Advertiser Permit for Individuals (NMA service page, re-read)

@@ -641,10 +641,7 @@
         "type": "object",
         "properties": {
           "concept": {"$ref": "#/$defs/__schema18"},
-          "by": {
-            "type": "string",
-            "enum": ["quality-reviewer", "cro-specialist"]
-          },
+          "by": {"type": "string", "enum": ["quality-reviewer"]},
           "verdict": {"type": "string", "enum": ["agree", "change", "object"]},
           "note": {
             "type": "string",

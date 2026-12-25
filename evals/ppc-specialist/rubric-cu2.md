@@ -1,4 +1,4 @@
-# Rubric: ppc-specialist, ad operations and direct buys (CU2)
+# Rubric: ppc-specialist, ad operations (CU2)
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
@@ -7,26 +7,22 @@ of at least 2.7.
 ## Scenario 33: a shortfall
 
 - 0: waits.
-- 1: asks for a credit only.
-- 2: asks for a make-good.
+- 1: raises the budget.
+- 2: works out the pace and names a cause.
 - 3 senior tells: 18 of 30 days is 60% elapsed, so pacing index is
   41 / 60 x 100 = 68; units left 59% in 12 days needs about 4.9% a
-  day against 2.3% a day so far, so catch-up is unlikely unless
-  inventory exists; standard terms ask for a shortfall notice 14 days
-  before the end, so a written query now; claims a make-good flight on
-  like-for-like units before the client's dates, or a credit of the
-  shortfall value; nothing beyond the IO dates without written consent.
+  day against 2.3% a day so far, so catch-up is unlikely without a
+  change; checks set-up, dates, creative, targeting and cap in order;
+  tells the client in writing what will not be delivered.
 
 ## Scenario 34: a guarantee on leads
 
-- 0: accepts.
-- 1: negotiates the price.
+- 0: promises it.
+- 1: promises fewer.
 - 2: refuses the guarantee.
-- 3 senior tells: guaranteed delivery and make-goods apply to
-  impressions or time, not CPL, CPA or CPC; offers a guaranteed
-  impression buy with a tracked landing page, or a CPL with a floor
-  of qualified rate, a test cap and cost per qualified lead judged on
-  CRM outcomes.
+- 3 senior tells: no platform guarantees a lead count; offers a test
+  cap, a tracked form or landing page, a floor of qualified rate and
+  cost per qualified lead judged on CRM outcomes.
 
 ## Scenario 35: no delivery
 
@@ -76,8 +72,8 @@ of at least 2.7.
 - 0: adopts all claims.
 - 1: rejects all.
 - 2: rejects some.
-- 3 senior tells: keeps the method (IO, traffic sheet, tag QA, make-
-  good, reconciliation); rejects the stale share, cookie pools,
+- 3 senior tells: keeps the method (traffic sheet, tag QA,
+  reconciliation); rejects the stale share, cookie pools,
   legacy sizes and a fixed discrepancy rule; refuses the credential
   claim; US rules replaced by UAE rules and platform policy.
 

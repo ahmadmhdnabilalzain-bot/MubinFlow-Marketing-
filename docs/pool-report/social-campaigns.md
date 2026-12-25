@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-53 commits touched the pool's map, scope, cards or door in the last day:
+54 commits touched the pool's map, scope, cards or door in the last day:
+- Drop the old subject aliases and recast one eval case [skip ci]
 - Rename the subject id in the newest ingest records [skip ci]
 - Cut unsold services from the protocol and standards [skip ci]
 - Prune ingest and baseline records of files that are gone [skip ci]
@@ -19,23 +20,22 @@ measured.
 - Ledger: retire the entries 5di replaced whole [skip ci]
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
-- Join the newer share heads; mend a comma in two form tests [skip ci]
 
 Ingest journal: 831 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4422 sources, 24434 KB.
+4391 sources, 24274 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 213 KB |
-| craft | 1504 | 9670 KB |
+| craft | 1499 | 9627 KB |
 | taste | 77 | 230 KB |
-| studies | 2489 | 12559 KB |
-| review-bar | 281 | 1481 KB |
-| order-steps | 42 | 281 KB |
+| studies | 2468 | 12461 KB |
+| review-bar | 279 | 1475 KB |
+| order-steps | 39 | 268 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,12 +46,12 @@ Ingest journal: 831 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1659 sources (9915 KB) are common to every service and copied into this one;
-2427 (12678 KB) are shared with some services; 336 (1849 KB) are this
+1645 sources (9857 KB) are common to every service and copied into this one;
+2412 (12598 KB) are shared with some services; 334 (1827 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (97 KB)
+- skills/compliance/sources.md (96 KB)
 - skills/quality-reviewer/sources.md (66 KB)
 - skills/marketing-analyst/sources.md (63 KB)
 
@@ -67,10 +67,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 377 KB | 96470 |
-| review | 232 KB | 59470 |
-| plan | 191 KB | 48857 |
-| study | 510 KB | 130650 |
+| make | 376 KB | 96280 |
+| review | 232 KB | 59400 |
+| plan | 190 KB | 48756 |
+| study | 507 KB | 129912 |
 | all | 186 KB | 47509 |
 
 - make opens: rules, craft, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 291589 | 72897 |
+| stable door prefix (cached) | 291440 | 72860 |
 | pack list after it | 429 | 107 |
 
 By size, 91.4 per cent of a call is the stable prefix, which a warm call reads

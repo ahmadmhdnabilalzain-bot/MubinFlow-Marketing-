@@ -87,17 +87,17 @@ File: playbooks/contract-negotiation.md.
 ### QD17-ma22 [selection]
 Q: A client refers a friend while the client has an open dispute. Route?
 Key: Warm introduction does not fit an account with an open dispute; settle
-it first. File: playbooks/win-new-business.md.
+it first. File: playbooks/answer-an-enquiry.md.
 
 ### QD17-ma23 [expert]
 Q: Is contacting a buyer who has not asked a brand decision?
 Key: Yes. It contacts real people, so read the rule before any outreach.
-File: playbooks/win-new-business.md.
+File: playbooks/answer-an-enquiry.md.
 
 ### QD17-ma24 [expert]
 Q: What is counted as pipeline?
 Key: Qualified enquiries only, with a reason each failed to qualify. File:
-playbooks/win-new-business.md.
+playbooks/answer-an-enquiry.md.
 
 ### QD17-ma31 [selection]
 Q: A plan opens a new channel with a health claim. Approval path?

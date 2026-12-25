@@ -863,7 +863,7 @@ For every task:
   - released: yes, by the client's own release
 - `qa-report`: Pre-launch QA: tracking, links, speed, access
   - stage execution; cadence per-campaign
-  - reviewed by: `seo-specialist`, `cro-specialist`
+  - reviewed by: `seo-specialist`
   - signed off by: `operations-manager`
   - client approval: none
   - needs first: `landing-page-build` (draft); `measurement-plan` (signed-off)
@@ -875,14 +875,14 @@ For every task:
   - released: no, this kind of document is never released
 - `website-motion`: Website motion: concepts, previews, the choice
   - stage production; cadence once
-  - reviewed by: `quality-reviewer`, `cro-specialist`
+  - reviewed by: `quality-reviewer`
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `website-design` (signed-off); `website-motion-choice`
     (signed-off, client approved)
-  - hands off to: `cro-specialist`, `seo-specialist`, `quality-reviewer`,
-    `performance-lead` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
+  - hands off to: `seo-specialist`, `quality-reviewer`, `performance-lead` (one
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: `website-build`
   - released: no, this kind of document is never released
 - `website-build`: Built website, one record per build round

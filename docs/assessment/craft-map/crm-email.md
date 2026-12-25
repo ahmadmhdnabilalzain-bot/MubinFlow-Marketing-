@@ -40,7 +40,7 @@ missing is stated.
 
 **Technical**
 
-- SPF, DKIM, DMARC and BIMI: **held**. `frameworks/dmarc-reports.md`
+- SPF, DKIM and DMARC: **held**. `frameworks/dmarc-reports.md`
 ### Messaging
 
 **Channels**

@@ -429,28 +429,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: processing personal data needs the consent of its owner except in
   stated cases
 
-## S49
-- title: MRC viewable ad impression measurement guideline
-- publisher: IAB and Media Rating Council
-- url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: viewable
-  means half the pixels in view for a set time, which differs for
-  video
-
-## S50
-- title: Bid transparency with the SupplyChain object
-- publisher: Google Ad Manager Help
-- url: https://support.google.com/admanager/answer/10368261
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: a buyer
-  may treat a node not listed in the publisher's ads.txt as
-  unauthorised
-
 ## S51
 - title: CausalImpact: an R package for causal inference using
   Bayesian structural time-series models
