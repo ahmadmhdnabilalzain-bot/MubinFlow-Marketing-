@@ -150,9 +150,11 @@ const queue = async (env: Env, e: MarketingSupportEntry, id: string,
 };
 
 /** What the seat above did, told to the seat that passed the matter.
- * Written before the last reply record, so a failed pass tells it. */
+ * Where it drafted nothing, no answer is filed and the question stays
+ * open. Written before the last reply record, so a failed pass tells
+ * it. */
 async function back(env: Env, e: MarketingSupportEntry, seat: string,
-  answered: string): Promise<boolean> {
+  answered: string | undefined): Promise<boolean> {
   const now = env.now();
   const r = await marketingTalkTell(env.store, {
     id: marketingKeyedId("talk-support", e.client, e.id), client: e.client,
@@ -176,7 +178,8 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
     ar: line(`${d ? `${line(d.ar)} ` : ""}${ml.ar}`) };
   const id = `reply-${e.id}-r${round}`;
   if (!await queue(env, e, id, text)) { out.failed += 1; return; }
-  if (round > 1 && !await back(env, e, seat, text.en)) {
+  // the seat's draft only: the management line is the code's, for the client
+  if (round > 1 && !await back(env, e, seat, d ? line(d.en) : undefined)) {
     out.failed += 1;
     return;
   }

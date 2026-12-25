@@ -95,5 +95,27 @@
     "line":
 "again: (open) => took(o, MAKER, () => door(p.answer, \"answer the notes\")",
     "reason": "an error's label; the turn is the seat's own words"
+  },
+  {
+    "file": "packages/marketing/src/marketing/services/talks-gate-take-up.ts",
+    "line":
+"await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,",
+    "reason": "the ruled talk is put on the shelf the gate reads"
+  },
+  {
+    "file": "packages/reader-panel/src/talks.ts",
+    "line":
+"await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),",
+    "reason": "the ruled talk is put on the shelf; held() reads it"
+  },
+  {
+    "file": "tools/lib/preview-talk.mjs",
+    "line": "again: laterAnswer(version) });",
+    "reason": "a version hash; 'sha256' and 'hex' are not anyone's words"
+  },
+  {
+    "file": "tools/lib/talks.mjs",
+    "line": "question: words(spec.about, 'about'),",
+    "reason": "'about' labels the error; the question is the caller's own"
   }
 ]

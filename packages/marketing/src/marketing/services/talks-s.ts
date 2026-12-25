@@ -23,13 +23,17 @@ export const marketingTalkPeriod = async (
   await marketingPeriodAt(store, client, marketingGulfDay(now))
     ?? marketingDayPeriodKey(marketingGulfDay(now));
 
-/** A matter already decided by the other side: the talk opens answered
- * and the opener is given the task to confirm it. Told once. */
+/** A matter told to the other side: with its words the talk opens
+ * answered and the opener is given the task to confirm it; with none it
+ * opens as a question still to be answered. Told once. */
 export async function marketingTalkTell(store: MarketingStore,
-  i: MarketingTalkStart & { answered: string }, at: At) {
-  const talk = marketingTalkOpen({ ...i,
+  i: Omit<MarketingTalkStart, "answered">
+    & { answered?: string | undefined }, at: At) {
+  const { answered, ...start } = i;
+  const talk = marketingTalkOpen({ ...start,
     question: marketingToldCut(i.question, 400),
-    answered: marketingToldCut(i.answered, 600) }, at.now);
+    ...answered === undefined ? {}
+      : { answered: marketingToldCut(answered, 600) } }, at.now);
   return store.transaction(talk.client, async (tx) => {
     const made = await tx.create(talk.client, "consult", talk);
     if (!made.ok) {

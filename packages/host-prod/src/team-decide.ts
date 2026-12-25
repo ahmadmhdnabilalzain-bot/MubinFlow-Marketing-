@@ -5,6 +5,8 @@
 // page shows what was done; a matter a person has taken is left to them. Where
 // the seat whose matter it is did not decide it, that seat confirms the
 // decision before the talk ends (team-talk.ts).
+import { holdMessage, sendConfirmed, waitingMessage, withdrawMessage }
+  from "./team-tell";
 import type { MarketingStore } from "@payroll/marketing/marketing";
 import {
   plainProblems, queueClientMessage, type ServiceRecords,
@@ -76,13 +78,22 @@ async function decide(ask: Seat, m: QueueSource, acts: string[]) {
   return null;
 }
 
+/** `tied` is the seat whose decision a talk must confirm, or null where
+ * the matter has no talk. */
 export async function carryOut(d: DecideDeps, key: string, m: QueueSource,
-  c: Choice): Promise<string> {
+  c: Choice, tied: string | null): Promise<string> {
+  if (tied !== null && c.act !== "tell-client") {
+    await withdrawMessage(d, key, m);
+  }
   if (c.act === "retry") {
     return d.retry(m.client, m.order!) ? "the launch is tried again"
       : "no launch is held: nothing to try again";
   }
   if (c.act === "tell-client") {
+    if (tied !== null) {
+      await holdMessage(d, key, m, tied, c);
+      return "the client is told once this is confirmed";
+    }
     await queueClientMessage({ host: d.host, records: d.records }, {
       client: m.client, key: `team/${key}/${m.at}`, kind: "delay",
       at: d.at, en: c.en!, ar: c.ar! });
@@ -104,17 +115,21 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
     && m.order !== undefined;
   const acts = [...canRetry ? ["retry"] : [], "tell-client", "hold",
     "owner"];
-  const got = await decide(ask, m, acts);
+  // a lost run that had decided to tell the client is not asked again
+  const got = await waitingMessage(d, key, m) ?? await decide(ask, m, acts);
   if (!got) return unsettled(d, key, m, had);
-  const { seat, choice } = got;
-  const did = await carryOut(d, key, m, choice);
+  const { choice } = got;
+  const seat = got.seat as typeof SEATS[number];
+  const tied = m.seat && m.seat !== seat ? seat : null;
+  const did = await carryOut(d, key, m, choice, tied);
   const by = { id: seat, name: NAMES[seat], at: d.at };
   const kept: Done = { of: m.at, takenBy: by,
     retried: had?.retried === true || choice.act === "retry",
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
       act: "taken", note: `${did}: ${choice.words}` }] };
-  await d.records.put(TEAM_WORK, key, kept);
+  // a waiting message is never without its talk
   await openTeamTalk(d, key, m, seat, did, choice.words);
+  await d.records.put(TEAM_WORK, key, kept);
   return { key, seat, act: choice.act };
 }
 
@@ -145,5 +160,6 @@ export async function decideMatters(d: DecideDeps) {
     }
   }
   await runTeamTalks(d, queue);
+  await sendConfirmed(d);
   return out;
 }
