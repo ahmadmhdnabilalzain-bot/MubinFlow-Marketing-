@@ -1,0 +1,8 @@
+A matter brought on a ruled piece is judged by meaning (lead's ruling).
+Stand-in seats through the real approve(); no model call was made, so no
+live run with real agents exists for this yet.
+A reviewer that rewords its consult each time: before, only identical words
+stopped it; after, signed off, 2 manager judgements, 2 confirmations, no
+talk opened. The same for a reviewer that sends back in new words.
+A manager who names no ruling and says nothing: held.
+tools/talk-ruled-loop.test.mjs; with the approval suites: 91 pass, 0 fail.

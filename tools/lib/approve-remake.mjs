@@ -9,6 +9,11 @@ import { isVisual } from './seat-eyes.mjs';
 const ELSEWHERE = { 'copy-deliverable': 'the social order',
   'business-kit': 'the logo order' };
 
+/** A missing input this command cannot file, with the step that does. */
+export const namingStep = (line) => (line.includes(
+  ': copy-deliverable is not signed off') ? `${line}: the social order `
+  + 'makes and signs it on its own road, not this command' : line);
+
 /** Why this command takes no `artifact`, or null. */
 export const decidedElsewhere = (artifact) =>
   (Object.hasOwn(ELSEWHERE, artifact) ? `${artifact} is made and approved `
