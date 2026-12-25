@@ -91,6 +91,10 @@ export async function judge(slug, o) {
   prev.rounds = [...prev.rounds.filter((r) => r.round !== o.round), rec]
     .sort((a, b) => a.round - b.round);
   fs.writeFileSync(file, `${JSON.stringify(prev, null, 1)}\n`);
+  const { meteredSay } = await import('../../../tools/lib/judge-talk.mjs');
+  const { pairTalk } = await import('../../../tools/lib/pair-talk.mjs');
+  await pairTalk(file, rec, { maker: 'web-developer',
+    say: meteredSay({ job: JOB, step: 'image-fx-beat' }) });
   return rec;
 }
 

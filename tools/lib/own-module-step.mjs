@@ -1,12 +1,18 @@
 // The step that writes what the plan needs and no part does: the web
 // developer (Sonnet 5.6) writes, the live check tries the built page with
-// it, the reviewer (Opus 5.6) reads it, and a module that passes is
-// filed. Every call is metered under the order's spend rule.
+// it, and the reviewer (Opus 5.6) reads it in one talk with the
+// developer: what the reviewer (or a ruling) confirms is filed. Every
+// call is metered under the order's spend rule.
+import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
+import { judgeTalk, meteredSay, ruledStop, talksAt, upSeats }
+  from './judge-talk.mjs';
+import { dirOf } from './make-util.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
+import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 export const TRIES = 2;
@@ -75,6 +81,71 @@ async function attempt(ctx, deps, plan, file, root, faults, models) {
   return { faults: rest, made };
 }
 
+const talkFileOf = (ctx, file) => (ctx.file
+  ? path.join(dirOf(ctx.file), 'docs', 'interaction-module-talks.json')
+  : path.join(path.dirname(file), 'module-talks.json'));
+
+/** A module the reviewer faulted, written again until the page takes it:
+ * the new one, or the last faults thrown. */
+async function remade(run, need, faults) {
+  const { ctx, deps, plan, file, root, models } = run;
+  let last = faults;
+  for (let n = 1; n <= TRIES; n += 1) {
+    const m = await written(ctx, deps, plan, need, last, models);
+    if (m.bad) {
+      last = m.bad.map((f) => `interaction: ${f}`);
+      continue;
+    }
+    inject(file, m.id, m.js);
+    last = await deps.interact(file, { ...plan, needsModule: [] }, { root });
+    if (!last.length) return m;
+  }
+  throw Object.assign(new Error(last.join('; ')), { faults: last });
+}
+
+/** The reviewer's talk with the web developer over one module. */
+async function moduleTalk(run, first, kept) {
+  const { ctx, deps, models } = run;
+  let now = first;
+  let faults = [];
+  const look = async () => {
+    faults = (await reviewFaults(ctx, deps, now, models)).faults
+      .map((f) => `interaction: ${f}`);
+    return { settled: !faults.length, words: faults.join('; ') || 'passed' };
+  };
+  const talk = await judgeTalk(kept.talks, {
+    base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
+    opener: 'quality-reviewer', answerer: 'web-developer',
+    about: first.need.what, answer: first.code, look, save: kept.save,
+    remake: async () => {
+      now = await remade(run, first.need, faults);
+    },
+    up: upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
+      step: 'website-interaction-module', door: deps.ask ?? claudeAsk })) });
+  return { talk, made: now };
+}
+
+/** Each module's talk, then the passed ones filed: the faults left. */
+async function reviewedAll(run, made) {
+  const kept = talksAt(talkFileOf(run.ctx, run.file));
+  const passed = [];
+  for (const first of made) {
+    const got = await moduleTalk(run, first, kept);
+    if (ruledStop(got.talk)) {
+      return [`interaction: the ruling drops the module ${first.id}`];
+    }
+    const open = talkProblems([got.talk]);
+    if (open.length) return open.map((f) => `interaction: ${f}`);
+    passed.push(got.made);
+  }
+  for (const m of passed) {
+    fileModule({ id: m.id, does: m.need.what, proven: new Date()
+      .toISOString().slice(0, 10), order: 'a website order', bytes: m.js
+      .length }, m.code, run.deps.catalogueRoot);
+  }
+  return [];
+}
+
 /** The live check with the written modules in the page. `deps.interact`
  * tries the page; a module that passes it and the review is filed. */
 export async function checkWithModules(ctx, deps, plan, file, root) {
@@ -83,21 +154,17 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
     + 'the review is held (4ts)'];
   const models = loopModels(cfg);
   let last = [];
+  let made = [];
   for (let n = 1; n <= TRIES; n += 1) {
-    const got = await attempt(ctx, deps, plan, file, root, last, models);
-    last = got.faults;
-    if (last.length) continue;
-    for (const m of got.made) {
-      const review = await reviewFaults(ctx, deps, m, models);
-      last.push(...review.faults.map((f) => `interaction: ${f}`));
-    }
-    if (last.length) continue;
-    for (const m of got.made) {
-      fileModule({ id: m.id, does: m.need.what, proven: new Date()
-        .toISOString().slice(0, 10), order: 'a website order', bytes: m.js
-        .length }, m.code, deps.catalogueRoot);
-    }
-    return [];
+    ({ faults: last, made } = await attempt(ctx, deps, plan, file, root,
+      last, models));
+    if (!last.length) break;
   }
-  return last;
+  if (last.length) return last;
+  try {
+    return await reviewedAll({ ctx, deps, plan, file, root, models }, made);
+  } catch (e) {
+    if (!e.faults) throw e;
+    return e.faults;
+  }
 }
