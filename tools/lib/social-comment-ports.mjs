@@ -15,6 +15,7 @@ import { makeDirections } from './social-directions.mjs';
 import { writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
+import { seatSay } from './talk-seats.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
 
 /** The brief every writer, designer and judge reads: the client's
@@ -103,6 +104,9 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
       wishes: liveWishes(await readBook(profile, c)),
       ask: seat(c, 'creative-director', 'wish-check', o) }),
+    // the seats of the talk about a refused piece
+    wishSay: (c, o) => seatSay((r) => metered(c, r.role, 'wish-check', o,
+      () => ask(r))),
     watchFor: () => judgeNotes(records, 'social'),
   };
 }

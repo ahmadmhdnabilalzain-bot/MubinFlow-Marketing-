@@ -156,7 +156,8 @@ export async function socialOrderWiring({ records, profile = records, model,
       'social-brand', `${c}/${o}`) ?? undefined),
     performanceOf: performanceOf ?? (async (c, o) => (await records.get(
       'social-performance', `${c}/${o}`))?.rows),
-    ...(given ? {} : { wishFaults: said.wishFaults }),
+    ...(given ? {} : { wishFaults: said.wishFaults,
+      wishSay: said.wishSay }),
     watchFor: said.watchFor,
     job: jobName });
   return { ports: { ...recordsPorts(records, seams),

@@ -249,9 +249,10 @@
    "sites": [
     "tools/lib/screen-choice.mjs", "tools/lib/screen-choice-command.mjs"
    ]},
-  {"id": "wish-check", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the wish judge", "answerer": "the writer",
-   "confirm": "the judge confirms the mended piece",
+  {"id": "wish-check", "road": "tools", "gate": "tools", "built": true,
+   "opener": "the creative director, as wish judge",
+   "answerer": "the copywriter",
+   "confirm": "the judge reads the mended piece and finds no breach",
    "sites": [
     "tools/lib/wish-checks.mjs"
    ]},

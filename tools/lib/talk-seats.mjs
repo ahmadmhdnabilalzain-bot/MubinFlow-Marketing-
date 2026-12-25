@@ -61,13 +61,14 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
       dataOf({ ruling: t.answer })) });
 }
 
-/** The talks of one piece of work kept in a file, written after every
+/** What one piece of work's talk keeps in a file, written after every
  * move, so a run that fails is taken up where it stopped. */
-export function talkFile(file) {
-  const talks = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  return { talks, save: () => {
+export function heldFile(file) {
+  const held = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  held.save = () => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, `${JSON.stringify(talks, null, 2)}\n`);
-  } };
+    fs.writeFileSync(file, `${JSON.stringify(held, null, 2)}\n`);
+  };
+  return held;
 }

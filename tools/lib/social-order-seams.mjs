@@ -51,7 +51,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // the stranger who sees only the cover (4zb); none in a test's order
   stranger,
   // the client's standing wishes and the app's open lessons (4zh)
-  wishFaults, watchFor,
+  wishFaults, wishSay, watchFor,
   // the buyer who reads the whole piece (4zd); likewise
   buyer,
   // three ideas and the buyer's choice before a piece is written
@@ -68,7 +68,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     motion, pictures, describe, genPorts, proof, brandOf, performanceOf,
     draw, trial, peopleDoor, metric, hashtags, memory, describePicture,
     filesGiven, arabicGate, directAsk, seeScreens, lockSeat, designer,
-    stranger, wishFaults, watchFor, buyer, ideas, sorter, standIns,
+    stranger, wishFaults, wishSay, watchFor, buyer, ideas, sorter, standIns,
     secondRead, root,
   };
   // each part adds its own doors; a later part may use an earlier one
