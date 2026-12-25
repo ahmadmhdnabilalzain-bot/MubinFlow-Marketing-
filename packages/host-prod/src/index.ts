@@ -10,8 +10,9 @@ export { migrateAll, type Migrated } from "./migrate";
 export { partBook, type Part, type PartReport, type PartState }
   from "./parts";
 export { OWNER, registry } from "./registry";
-export { kindTable, queuedRunner, RUN_PLAN, type HostQueue, type NewWork }
+export { kindTable, RUN_PLAN, type HostQueue, type NewWork }
   from "./queue";
+export { queuedRunner } from "./queue-runner";
 export { healthPort, AED_PER_USD } from "./health";
 export { profileCheck } from "./check";
 export { serviceHost, serviceJobs } from "./service-host";
