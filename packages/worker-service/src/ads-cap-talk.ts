@@ -11,7 +11,7 @@ import {
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingToldCut } from "@payroll/marketing/marketing";
-import { bidOf } from "./ads-bid";
+import { ASKS as SPECIALIST_ASKS, bidOf } from "./ads-bid";
 import type { AdsRun } from "./ads-core";
 import type { AdsBid, AdsPlan, AdsPlatformPlan, CapAsk }
   from "./ads-ports";
@@ -19,11 +19,13 @@ import { fileMatter } from "./team-matter";
 
 export const CAP_TALKS = "ads-cap-talk";
 const LEAD = "performance-lead", SPECIALIST = "ppc-specialist";
-/** Askings of a seat that says nothing usable, over every restart. */
-const ASKINGS = 3;
+/** Askings of a seat that brings nothing usable, over every restart,
+ * and the least time between two: each pass makes one. */
+const ASKINGS = 3, GAP_MS = 60_000;
 type Kept = { talk: MarketingTalk; caps: Record<string, AdsBid>;
-  /** Askings of each seat not yet answered. */
-  silent: Record<string, number>; redone?: boolean; held?: string };
+  /** Askings of each seat not yet answered, and when the last was. */
+  asked: Record<string, { n: number; at: string }>;
+  redone?: boolean; held?: string };
 type Run = { r: AdsRun; kept: Kept; lines: AdsPlatformPlan[];
   save: () => Promise<void> };
 
@@ -42,28 +44,28 @@ const shown = (o: Run) => o.lines.map((l) => {
 const history = (t: MarketingTalk) => t.turns.map((x) =>
   `${x.by} ${x.kind}: ${x.text}`).join("\n");
 
-/** One seat's answer: words and a plain yes or no, or it is asked again.
- * The asking is filed before the call, so a lost run counts too. A call
- * that fails said nothing: it is taken back, and a later tick asks. */
+/** One seat's answer: words and a plain yes or no. The asking is filed
+ * before the call, so one that throws or is lost counts too; a pass that
+ * brings no answer ends there. */
 async function seat(o: Run, ask: CapAsk) {
   const call = o.r.p.capSeat;
   if (!call) throw held("no seat is joined to confirm it");
-  const { silent } = o.kept;
-  while ((silent[ask.role] ?? 0) < ASKINGS) {
-    silent[ask.role] = (silent[ask.role] ?? 0) + 1;
-    await o.save();
-    const got = await call(o.r.client, o.r.order, ask)
-      .catch(async (e: unknown) => {
-        silent[ask.role]! -= 1;
-        await o.save();
-        throw e;
-      });
-    if (typeof got.yes === "boolean" && got.words.trim()) {
-      delete silent[ask.role];
-      return { yes: got.yes, words: cut(got.words) };
-    }
+  const { asked } = o.kept;
+  const was = asked[ask.role];
+  if (was && was.n >= ASKINGS) {
+    throw held(`${ask.role} was asked ${ASKINGS} times and gave no answer`);
   }
-  throw held(`${ask.role} was asked ${ASKINGS} times and gave no answer`);
+  if (was && Date.parse(o.r.at) - Date.parse(was.at) < GAP_MS) {
+    throw held(`${ask.role} is asked again at a later pass`);
+  }
+  asked[ask.role] = { n: (was?.n ?? 0) + 1, at: o.r.at };
+  await o.save();
+  const got = await call(o.r.client, o.r.order, ask);
+  if (typeof got.yes !== "boolean" || !got.words.trim()) {
+    throw held(`${ask.role} gave no answer`);
+  }
+  delete asked[ask.role];
+  return { yes: got.yes, words: cut(got.words) };
 }
 
 /** New caps for every line, from what was said against the last. */
@@ -141,7 +143,7 @@ async function settle(o: Run) {
 /** A new matter's talk, opened on the specialist's own reason. */
 function opened(r: AdsRun, matter: string,
   lines: AdsPlatformPlan[]): Kept {
-  return { silent: {},
+  return { asked: {},
     caps: Object.fromEntries(lines.map((l) => [l.platform, l.bid!])),
     talk: marketingTalkOpen({
       id: `${r.order}/click-cap/${matter}`.slice(-120), client: r.client,
@@ -149,6 +151,45 @@ function opened(r: AdsRun, matter: string,
       jobNumber: r.order, event: "answerer",
       question: "A click cap was set for the ad plan.",
       answered: cut(lines.map((l) => l.bid!.why).join("; ")) }, r.at) };
+}
+
+/** Held for good until the alarm is answered: a seat or the specialist
+ * has had every asking, or the ruling was refused. */
+const spent = (o: Run) => o.kept.held !== undefined
+  || Object.values(o.kept.asked).some((a) => a.n >= ASKINGS)
+  || o.lines.some((l) => {
+    const b = o.r.s.bids?.[`${l.platform}:again`];
+    return b !== undefined && !b.said && b.tries >= SPECIALIST_ASKS;
+  });
+
+/** An answer to the alarm opens the talk anew, every count at zero. */
+async function release(o: Run) {
+  const next = await o.r.p.capDoor?.released(o.r.client, o.kept.talk);
+  if (!next || next.turns.length === o.kept.talk.turns.length) return;
+  o.kept.talk = next;
+  o.kept.asked = {};
+  delete o.kept.held;
+  for (const l of o.lines) {
+    const b = o.r.s.bids?.[`${l.platform}:again`];
+    if (b && !b.said) b.tries = 0;
+  }
+  await o.save();
+}
+
+/** The order's alarm for a held talk; the team's list where no door is
+ * joined. */
+async function alarm(o: Run, why: string) {
+  const { r } = o;
+  if (r.p.capDoor) {
+    if (!await r.p.capDoor.held(r.client, o.kept.talk,
+      `order ${r.order}, the click cap: ${why}`, r.at)) {
+      throw new Error(`no alarm could be raised on ${o.kept.talk.id}`);
+    }
+    return;
+  }
+  await fileMatter(r.e, `${r.client}/${r.order}/ads-click-cap/held`, {
+    client: r.client, order: r.order, kind: "ads-held",
+    reasons: [why.slice(0, 200)], at: r.at });
 }
 
 /** Every capped line of the plan confirmed, in one talk; its caps are
@@ -165,15 +206,13 @@ Promise<void> {
   const o: Run = { r, kept, lines,
     save: () => r.e.records.put(CAP_TALKS, key, kept) };
   await o.save();
+  await release(o);
   try {
     if (kept.held) throw new Error(kept.held);
     await settle(o);
   } catch (e) {
-    const why = (e as Error).message;
     await o.save();
-    await fileMatter(r.e, `${r.client}/${r.order}/ads-click-cap/held`, {
-      client: r.client, order: r.order, kind: "ads-held",
-      reasons: [why.slice(0, 200)], at: r.at });
+    if (spent(o)) await alarm(o, (e as Error).message);
     throw e;
   }
   for (const l of lines) l.bid = kept.caps[l.platform]!;

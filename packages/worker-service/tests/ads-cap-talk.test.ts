@@ -42,6 +42,24 @@ function world(seat: (a: CapAsk, n: number) => Said) {
 }
 const kinds = (t: MarketingTalk, k: string) =>
   t.turns!.filter((x) => x.kind === k);
+/** A stand-in for the door over held talks: the alarm raised, and the
+ * talk it hands back once that alarm is answered. */
+function doorOf(r: ReturnType<typeof rig>) {
+  const raised: string[] = [];
+  let words = "";
+  r.ports.capDoor = {
+    held: async (_c, talk) => (raised.push(talk.id), true),
+    released: async (_c, talk) => {
+      if (!words) return talk;
+      const by = "account-manager" as const;
+      const next = { ...talk, turns: [...talk.turns, { by, kind:
+        "event" as const, text: words, at: at(0) }] };
+      words = "";
+      return next;
+    },
+  };
+  return { raised, answer: (w: string) => { words = w; } };
+}
 /** Nothing of a plan: not shown, and no money asked. */
 const nothing = async (r: ReturnType<typeof rig>) => {
   expect(r.st.shows).toBe(0);
@@ -76,20 +94,63 @@ describe("the click cap before the plan", () => {
   it.each([
     ["no words", { yes: true, words: " " }],
     ["no yes or no", { words: "Looks fine." }],
-  ])("%s: asked 3 times in all over restarts, then held",
+    ["a call that throws", "throws" as const],
+  ])("%s: once a pass, 3 in all, then held with its alarm",
     async (_n, said) => {
-      const w = world(() => said);
+      const w = world(() => {
+        if (said === "throws") throw new Error("service down");
+        return said;
+      });
+      const door = doorOf(w.r);
       await w.r.pay();
       await w.run(1);
+      expect(w.asks).toHaveLength(1);
+      expect(door.raised).toEqual([]);
+      await w.run(2, 1);
       expect(w.asks).toHaveLength(3);
-      await w.run(6, 1);
+      expect(door.raised).toHaveLength(1);
+      await w.run(4, 3);
       expect(w.asks).toHaveLength(3);
       expect(w.notes).toHaveLength(1);
       await nothing(w.r);
-      const alarm = (await w.r.records.list<any>("senior-queue"))
-        .find((x) => x.key.includes("ads-click-cap"));
-      expect(alarm?.value.reasons.join()).toContain("not confirmed");
     });
+
+  it("asks once in passes less than a minute apart", async () => {
+    const w = world(() => ({ words: "" }));
+    await w.r.pay();
+    for (const s of [0, 10, 20, 59]) {
+      await w.r.tick(at(s / 3600));
+    }
+    expect(w.asks).toHaveLength(1);
+  });
+
+  it("is opened anew by the answer to its alarm, and shown", async () => {
+    let down = true;
+    const w = world(() => {
+      if (down) throw new Error("service down");
+      return YES;
+    });
+    const door = doorOf(w.r);
+    await w.r.pay();
+    await w.run(5);
+    expect(w.asks).toHaveLength(3);
+    await nothing(w.r);
+    down = false;
+    door.answer("The service is back.");
+    await w.run(1, 5);
+    expect(w.asks).toHaveLength(4);
+    expect((await w.talks())[0]!.state).toBe("confirmed");
+    expect(w.r.st.shows).toBeGreaterThan(0);
+  });
+
+  it("with no door joined, files the team matter when held", async () => {
+    const w = world(() => ({ words: "" }));
+    await w.r.pay();
+    await w.run(3);
+    const filed = (await w.r.records.list<any>("senior-queue"))
+      .find((x) => x.key.includes("ads-click-cap"));
+    expect(filed?.value.reasons.join()).toContain("not confirmed");
+  });
 
   it("goes to the manager above after three rounds", async () => {
     const w = world((a) => a.role === "performance-lead"
@@ -165,28 +226,13 @@ describe("the click cap before the plan", () => {
     expect((await w.talks())[0]!.state).toBe("confirmed");
   });
 
-  it("counts no call that failed as silence", async () => {
-    let down = true;
-    const w = world(() => {
-      if (down) throw new Error("service down");
-      return YES;
-    });
-    await w.r.pay();
-    await w.run(5);
-    await nothing(w.r);
-    down = false;
-    await w.run(2, 5);
-    expect((await w.talks())[0]!.state).toBe("confirmed");
-    expect(w.r.st.shows).toBeGreaterThan(0);
-  });
-
   it("is a new matter for a new budget", async () => {
     const w = world(() => ({ words: "" }));
     await w.r.pay();
     await w.run(3);
     w.r.st.form!.adBudget.monthlyAed = 9000;
     await w.run(1, 3);
-    expect(w.asks).toHaveLength(6);
+    expect(w.asks).toHaveLength(4);
     expect(await w.talks()).toHaveLength(2);
   });
 

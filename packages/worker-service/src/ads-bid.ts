@@ -10,7 +10,7 @@ import { changeMark } from "./stops";
 /** The platforms whose writer takes a click cap. */
 export const BIDS_BY_CLICK: readonly string[] = ["youtube"];
 
-const ASKS = 2;
+export const ASKS = 2;
 
 export async function setBids(r: AdsRun, plan: AdsPlan): Promise<void> {
   for (const line of plan.platforms) {
