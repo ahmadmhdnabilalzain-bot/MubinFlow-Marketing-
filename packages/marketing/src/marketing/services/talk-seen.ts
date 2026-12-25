@@ -1,0 +1,43 @@
+// What the ruling manager reads of a client's job besides the talk and
+// the work (engine MarketingSeen), from the store. Where the store holds
+// none, this refuses aloud: nothing stands in for the client.
+import type { MarketingPorts } from "../ports";
+
+type Store = MarketingPorts["store"];
+type Said = { from: string; text: string; at: string };
+const CHATS = ["intake-chat", "adjust-chat", "concept-chat",
+  "scene-chat"] as const;
+
+/** Every message the client wrote, in every chat, whole, oldest first. */
+export async function marketingClientWords(store: Store,
+  client: string): Promise<string> {
+  const said: Said[] = [];
+  for (const kind of CHATS) {
+    const got = await store.list(client, kind);
+    if (!got.ok) throw new Error(`the client's words: ${got.message}`);
+    for (const r of got.records) {
+      const x = r.record as { client: string; turns: Said[] };
+      if (x.client !== client) continue;
+      said.push(...x.turns.filter((t) => t.from === "client"));
+    }
+  }
+  if (!said.length) {
+    throw new Error(`no words of client ${client} are on record`);
+  }
+  return said.sort((a, b) => a.at.localeCompare(b.at))
+    .map((t) => t.text).join("\n");
+}
+
+/** The newest version of the job's brief the client signed, whole. */
+export async function marketingSignedBrief(store: Store, client: string,
+  job: string): Promise<string> {
+  const got = await store.list(client, "document", (d) =>
+    d.jobNumber === job && d.envelope.artifact === "client-brief");
+  if (!got.ok) throw new Error(`the signed brief: ${got.message}`);
+  const signed = got.records.map((r) => r.record).filter((r) =>
+    r.envelope.status === "signed-off"
+    && r.envelope.clientApproval !== undefined)
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
+  if (!signed) throw new Error(`job ${job} has no signed brief on record`);
+  return JSON.stringify(signed.body);
+}
