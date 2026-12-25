@@ -120,7 +120,11 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
   }
   const next: MarketingTalk = { ...add(t, t.asker, "again", text, at),
     state: "open" };
-  const rounds = since(next).filter((x) => x.kind === "again").length;
+  // counted since the last ruling: cancelling never starts them over
+  const all = turnsOf(next);
+  const ruled = all.map((x) => x.kind).lastIndexOf("ruling");
+  const rounds = all.slice(ruled + 1)
+    .filter((x) => x.kind === "again").length;
   return yes(rounds < MARKETING_TALK_ROUNDS ? next
     : { ...next, ruler: marketingTalkRuler(t.asker, t.to) });
 }

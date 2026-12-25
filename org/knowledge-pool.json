@@ -840,51 +840,51 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249501
+   "bytes": 11249606
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130189
+   "bytes": 6130294
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523786
+   "bytes": 10523891
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571496
+   "bytes": 6571601
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167561
+   "bytes": 11167666
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173852
+   "bytes": 10173957
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 433007
+   "bytes": 433213
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235069
+   "bytes": 235275
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 380820
+   "bytes": 381026
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 149590
+   "bytes": 149796
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 310526
+   "bytes": 310732
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 261811
+   "bytes": 262017
   },
   "website/rules": {
    "files": 33,
@@ -11823,9 +11823,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "6d1969840301433e",
+     "ef946ba0044f7e3b",
      "order-steps",
-     21305
+     21511
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -21531,9 +21531,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "0e4bd34594ab782c",
+      "678b31becc664ee8",
       "craft",
-      8579
+      8684
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",
