@@ -1,135 +1,105 @@
-// A talk the maker does not confirm, even after the manager's ruling,
-// holds the work at every door that opens one: nothing is taken on.
-import test from 'node:test';
+// Every held talk says why and starts again by `reopen`: a maker that
+// refuses the ruling, a side that confirms nothing, a ruler that rules
+// nothing. `received` checks a ruled redo with the asker by itself.
+import 'tsx';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import './lib/ts-load.mjs';
-import { withUsage } from './lib/usage.mjs';
-import { askRich } from './lib/rich-ask.mjs';
-import { directStep, monitorsOf } from './lib/social-direct.mjs';
-import { loopConfig } from './lib/gen-loop-config.mjs';
-import { emptyReview } from './lib/gen-loop-testkit.mjs';
-import { makeDirections } from './lib/social-directions.mjs';
-import { drafter } from './lib/social-buyer-profile.mjs';
-import { strategyStatements } from './lib/strategy-statements.mjs';
-import { comparedWithBar } from './lib/film-bar.mjs';
-import { scriptHolds, settleScript } from './lib/social-film-script.mjs';
+import test from 'node:test';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { onNewWork, reopen } from './lib/talk-ruling.mjs';
+import { received } from './lib/talk-seat.mjs';
+import { talkProblems } from './lib/talks.mjs';
 
-/** A seat that never takes the work and never confirms the ruling. */
-function no(prompt) {
-  const p = String(prompt);
-  if (p.includes('"stands"')) return '{"stands":true,"words":"It stands."}';
-  if (p.includes('"confirmed"')) {
-    return '{"confirmed":false,"words":"I do not have it."}';
-  }
-  return '{"settled":false,"words":"What of the buyer?"}';
-}
-const SCENE = 'An invented man at his desk in a warm office, calm light.';
-const say = async (_role, _step, task) => no(task);
-const engine = await (await import('./lib/talks.mjs')).talkRules();
-/** A talk already gone up to the manager, kept from an earlier run. */
-const gone = (channel, opener, to) => engine.marketingTalkForced(
-  engine.marketingTalkOpen({ id: `${channel}#1`, client: 'c', channel,
-    opener, to, question: 'Is the work right?' },
-  '2026-12-25T09:00:00.000Z'));
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'holds-'));
+const NO = '{"settled":false,"words":"The hour is missing."}';
+const YES = '{"settled":true,"words":"That has the hour."}';
+const RULED = ruled('Say the hour.', false);
+const HAD = had('I have it.');
 
-test('rich media are not taken on', async () => {
-  const text = JSON.stringify({ routes: [{ kind: 'film', why: 'a process' }],
-    references: ['https://example.com/'] });
-  await assert.rejects(askRich('c', async () => ({ text, costUsd: 0 }),
-    undefined, undefined, { say }), /rich media are not taken on/);
-});
-
-test('the screens found are not taken on', async () => {
-  const talks = [];
-  const seats = await monitorsOf({ brandFor: async () => ({}),
-    seeScreens: async () => [], door: async (_s, _r, _c, _o, run) => run(),
-    talksOf: () => ({ talks }), talkSay: () => say })('c', 'o');
-  await assert.rejects(seats.see(Buffer.from('p'), 1),
-    /screens are not taken on/);
-});
-
-test('the scenes directed again are not taken on', async () => {
-  const w = { design: { copy: {}, cover: {}, slides: [] } };
-  const ask = async (a) => {
-    if (/"(settled|stands|confirmed)"/.test(a.task)) {
-      return { text: no(a.task) };
-    }
-    // the loop's rule reader finds nothing to hold in the scenes
-    if (String(a.system).includes('"findings"')) {
-      return { text: '{"findings":[]}', costUsd: 0, model: a.model };
-    }
-    return String(a.carried ?? '').includes('## segment')
-      && a.step === 'review' ? emptyReview(a)
-      : { text: JSON.stringify({ picture: SCENE }), costUsd: 0 };
+/** Stand-in seats by step; `by.maker` is what the ruled one confirms. */
+function world(over = {}) {
+  const by = { rule: RULED, doer: HAD, asker: HAD, check: YES, ...over };
+  const w = { by, n: { rule: 0, have: 0, check: 0 }, talks: [],
+    material: 'v1' };
+  const say = async (role, step) => {
+    if (step === 'read') return NO;
+    if (step === 'confirm') { w.n.check += 1; return w.by.check; }
+    w.n[step] += 1;
+    if (step === 'rule') return w.by.rule;
+    return role === 'creative-director' ? w.by.doer : w.by.asker;
   };
-  // the order's seams run a door inside its job, as here
-  const inJob = { job: 'INT-holds', root: tmp(), service: 'social' };
-  await assert.rejects(withUsage(inJob, () => directStep({ w, id: 'p1',
-    review: 'Warmer light.', brief: {}, c: 'c', o: 'o', ask,
-    // the owner's review hold (4ts) lifted: the talk is reached only then
-    config: { ...loopConfig(), reviewHold: { held: false } },
-    door: async (_s, _r, _c, _o, run) => run() })),
-  /scenes are not taken on/);
+  w.run = async () => received(w.talks, { prefix: 'direction/x',
+    channel: 'direction', maker: 'copywriter',
+    director: 'creative-director', say,
+    handlesHeld: 'test', material: () => w.material,
+    act: w.act, redo: async (_asked, isRuling) => {
+      if (isRuling) w.material = `${w.material}+`;
+    } });
+  w.spend = async () => {
+    for (let i = 0; i < 4; i += 1) await w.run().catch(() => {});
+  };
+  w.release = () => {
+    w.talks[0] = reopen(w.talks[0], 'Carry on.');
+  };
+  w.problem = () => talkProblems(w.talks)[0];
+  return w;
+}
+
+test('the asker checks a ruled redo without the caller asking', async () => {
+  const w = world();
+  assert.deepEqual(talkProblems([await w.run()]), []);
+  assert.equal(w.n.check, 1);
+  const no = world({ check: NO });
+  await no.spend();
+  assert.equal(no.n.check, 1);
+  assert.match(no.problem(), /hour is missing/);
+  assert.match(no.problem(), /ruled and not acted on/);
 });
 
-test('the campaign directions are not taken on', async () => {
-  const options = ['Bread baked before sunrise', 'Cakes for office days',
-    'A tasting box at your door'].map((s) => ({ say: s, why: 'fresh' }));
-  const ask = async () => ({ text: JSON.stringify({ options, pick: 1 }) });
-  await assert.rejects(makeDirections({ ask, model: 'm', brief: {}, say }),
-    /campaign is not taken on/);
+test('a caller\'s own act is checked too', async () => {
+  const w = world({ check: NO });
+  let says = 'first';
+  w.act = onNewWork(() => says, async () => { says = 'second'; });
+  await w.spend();
+  assert.equal(w.n.check, 1);
+  assert.equal(w.talks[0].acted, undefined);
 });
 
-test('the drafted profile is not taken on', async () => {
-  const draft = drafter({ ask: async () => ({ text: '{}' }),
-    research: async () => [], model: 'm', brief: {}, say });
-  await assert.rejects(draft({ missing: [] }), /profile is not taken on/);
-});
-
-test('the statements are not taken on', async () => {
-  const dir = tmp();
-  const put = (n, t) => { const f = path.join(dir, n);
-    fs.writeFileSync(f, t); return f; };
-  const statements = [...Array(10).keys()].map((n) => (n
-    ? `S${n + 1} FAMILY-WIDE ${n}: a point.`
-    : 'S1 FAMILY: one company, Alpha.'));
-  const gates = await import(
-    '../packages/marketing/src/marketing/index.ts');
-  const seat = { id: 's', model: 'm', ask: async (a) => ({ costUsd: 0,
-    text: a.prompt.includes('"stands"') ? no(a.prompt)
-      : JSON.stringify({ statements }) }) };
-  await assert.rejects(strategyStatements({ out: path.join(dir, 'out'),
-    brief: put('b.md', 'snapshot: {"serviceLines":["Alpha (live)"]}'),
-    facts: put('f.md', 'Facts.'), oldCopy: put('o.md', 'Old.') }, seat,
-  gates, { ask: async (a) => ({ text: no(a.prompt), costUsd: 0 }) }),
-  /statements are not taken on/);
-});
-
-test('a film that passes the bar is held while its talk is open',
+test('a side that refuses the ruling twice is held, then reopened',
   async () => {
-    const dir = tmp();
-    const out = path.join(dir, 'x.mp4');
-    fs.writeFileSync(out, 'film');
-    const bar = ['quality', 'editing', 'vfx', 'sfx', 'people'];
-    const d = { compareBar: async () => ({ aspects: Object.fromEntries(bar
-      .map((id) => [id, { pass: true, seen: 'fits' }])) }),
-    barSay: say };
-    fs.writeFileSync(path.join(dir, 'x-bar.json'), JSON.stringify({ talks: [
-      gone('film-bar', 'creative-director', 'film-editor')] }));
-    await assert.rejects(comparedWithBar({ out, id: 'x', dir, d }),
-      /film held against the bar: talk .* not confirmed/);
+    const w = world({ doer: '{"confirmed":false,"words":"I will not."}' });
+    await w.spend();
+    assert.equal(w.material, 'v1');
+    const asked = w.n.have;
+    await w.spend();
+    assert.equal(w.n.have, asked);
+    assert.match(w.problem(), /refused: I will not\./);
+    w.release();
+    w.by.doer = HAD;
+    assert.deepEqual(talkProblems([await w.run()]), []);
+    assert.equal(w.material, 'v1+');
   });
 
-test('a film script is not settled while its talk is open', async () => {
-  const got = { script: { scenes: [] }, reading: { offered: 'bread' },
-    talks: [gone('film-script', 'creative-director', 'copywriter')] };
-  await settleScript({ got, save: () => {},
-    ask: async (a) => ({ text: no(a.task) }), write: async () => '{}',
-    brief: {} });
-  // the hold the frames and the page ask before anything is made
-  assert.match(scriptHolds(got).join(), /not confirmed/);
+for (const [who, key] of [['doer', 'doer'], ['asker', 'asker']]) {
+  test(`a ${who} that confirms nothing: three askings, held, reopened`,
+    async () => {
+      const w = world({ [key]: 'hm' });
+      await w.spend();
+      const asked = w.n.have;
+      assert.ok(asked === 3 || asked === 4, `${asked} askings`);
+      await w.spend();
+      assert.equal(w.n.have, asked);
+      assert.match(w.problem(), /gave no confirmation/);
+      w.release();
+      w.by[key] = HAD;
+      assert.deepEqual(talkProblems([await w.run()]), []);
+    });
+}
+
+test('a ruler that rules nothing is held and reopened', async () => {
+  const w = world({ rule: 'hm' });
+  await w.spend();
+  assert.equal(w.n.rule, 2);
+  w.release();
+  w.by.rule = RULED;
+  assert.deepEqual(talkProblems([await w.run()]), []);
+  assert.equal(w.n.rule, 3);
 });

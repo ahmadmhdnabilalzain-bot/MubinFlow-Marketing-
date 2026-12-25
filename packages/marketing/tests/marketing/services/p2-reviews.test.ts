@@ -190,7 +190,7 @@ async function ruled(r: Rig, point: string) {
       { client: CLIENT, talk: t.id, settled: true,
         words: "I have the ruling." });
     const own = who === t.asker && who === t.ruler;
-    expect(a.ok, a.message).toBe(!own);
+    expect(a.ok, a.ok ? "" : a.message).toBe(!own);
   }
   expect((await find()).state).toBe("confirmed");
 }

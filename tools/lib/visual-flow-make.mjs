@@ -196,7 +196,7 @@ export async function makeDoc(w, artifact, first, base, deps) {
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
     if (next.kind === 'sign-off' && r.status === 'signed-off') {
-      talk.signedBy(next.agent);
+      talk.signedBy(next.agent, r.text);
     }
     if (next.kind === 'sign-off' && r.status === 'changes-requested') {
       const why = await talk.returnedBy(next.agent);
