@@ -2,6 +2,7 @@
 // credits (LEDGER 4no). It holds no
 // rule of its own: sums come from the engine, the card from the
 // Payments port, and only the client owner's approval moves money in.
+import type { MarketingSignupService } from "@payroll/contract";
 import {
   MarketingPlanApproval, MarketingTopUp, type MarketingOperatorSettings,
   type MarketingSigner,
@@ -30,6 +31,7 @@ import {
 import {
   MarketingPlanIn, MarketingPlanStateIn, MarketingTopUpIn,
 } from "./input";
+import { marketingListMissing } from "./list-missing";
 
 export * from "./billing-types";
 
@@ -103,6 +105,18 @@ async function planInForce(e: Env, input: unknown):
     ...(hit ? { approval: hit.record.id } : {}) });
 }
 
+/** No money is taken while the list of a service is short (5dp). */
+async function owes(e: Env, client: string,
+  services: MarketingSignupService[]) {
+  const missing: string[] = [];
+  for (const s of services) {
+    missing.push(...await marketingListMissing(e.ports.store, client, s));
+  }
+  return missing.length ? marketingBillingRefuse("list-not-complete",
+    "Before you pay, come back with: "
+    + `${[...new Set(missing)].join("; ")}.`) : null;
+}
+
 async function approvePlan(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ charge?: object; already?: boolean;
     charged: boolean }>> {
@@ -119,6 +133,10 @@ async function approvePlan(e: Env, input: unknown):
   const amount = budget.record.budgets.contentCreating;
   const held = await approved(e, i);
   if (held) return held;
+  const boost = budget.record.budgets.boostingAndOthers;
+  const owed = await owes(e, i.client, marketingMoneyToFils(boost) === 0
+    ? ["organic-social"] : ["organic-social", "paid-social"]);
+  if (owed) return owed;
   if (marketingMoneyToFils(amount) === 0) {
     return boostOnly(e, i, who, budget.record.budgets);
   }
@@ -217,6 +235,8 @@ async function topUp(e: Env, input: unknown) {
       return marketingOk({ charge: held.record, already: true });
     }
   }
+  const owed = await owes(e, i.client, ["organic-social"]);
+  if (owed) return owed;
   const rec = stored.ok ? stored : await ask(e, i, w);
   if (!rec.ok) return rec;
   return charge(e, i, w, rec.record.amount);

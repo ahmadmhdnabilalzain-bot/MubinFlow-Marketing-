@@ -15,6 +15,7 @@ export type MarketingBillingCode =
   | "bad-input" // a field is not in its shape
   | "card-number-refused" // free text could hold a card number
   | "no-budget" // the period has no content creating budget to charge
+  | "list-not-complete" // the client still owes something (5dp)
   | "period-already-charged" // one plan charge for a client and period
   | "no-rate" | "bad-amount" | "no-price" | "no-clock"
   | "declined" | "timeout" | "payment-failed"
