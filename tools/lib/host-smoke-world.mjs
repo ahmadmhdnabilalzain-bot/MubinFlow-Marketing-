@@ -42,6 +42,10 @@ export async function startPostgres(base) {
   const dir = path.join(base, 'pg');
   fs.mkdirSync(dir);
   fs.chmodSync(base, 0o711);
+  // tools/tmp.mjs makes a private TMPDIR: postgres must pass through it
+  if (process.getuid() === 0 && path.dirname(base) === os.tmpdir()) {
+    fs.chmodSync(os.tmpdir(), 0o711);
+  }
   if (process.getuid() === 0) execFileSync('chown', ['postgres', dir]);
   const port = await freePort();
   const data = path.join(dir, 'data');
