@@ -8,29 +8,15 @@
   library/m11/client-crisis-desk,
   library/m11/playbook-run-a-client-crisis-desk
 
-## business-kit-designer: 42
+## app-marketing: 5
 
-- agent gone; 23 agents: taken-over seats, pages not carried over
-  (df38b07453): examples/hadaf-book-plan, examples/sahaab-profile-and-sheet,
-  examples/wahat-fleet-and-facade-sizing, frameworks/bilingual-options,
-  frameworks/brochure-library-built-environment,
-  frameworks/brochure-library-commerce, frameworks/brochure-library-people,
-  frameworks/brochure-library-services, frameworks/brochure-library,
-  frameworks/profile-core-order, frameworks/sign-arithmetic,
-  frameworks/studied-profiles, library/f2/make-certificates-and-vouchers,
-  library/f2/make-diaries, library/f2/make-exhibition-graphics,
-  library/f2/make-id-and-passes, library/f2/make-labels-and-bags,
-  library/f2/make-promo-products, library/f2/make-uniform-marks,
-  library/f2/najma-print-spec, library/j3/annual-report-structure,
-  library/j3/catalogue-structure, library/j3/make-the-document,
-  library/j3/make-the-sector-kit, library/j3/menu-layout,
-  library/j3/sector-events, library/j3/sector-government,
-  library/j3/sector-real-estate, library/j3/sector-retail,
-  library/j3/tender-pack, library/m7/einvoice-layout,
-  playbooks/make-brochures-and-folders, playbooks/make-invoice-and-quotation,
-  playbooks/make-signage-artwork, playbooks/make-social-and-whatsapp-kit,
-  playbooks/plan-large-format-and-fleet, playbooks/plan-the-book-print,
-  playbooks/write-the-company-profile
+- agent gone; ad outlets dropped as outside the five (3d34dcdcf5): apple-ads
+- agent gone; app-install, ChatGPT and Microsoft ads cut (9741f7ac5a):
+  attribution-partners, google-app-campaigns, meta-app-promotion,
+  skan-adattributionkit
+
+## business-kit-designer: 5
+
 - moved or merged: business-kit/examples/warda-small-budget-triage (36%
   alike): examples/warda-small-budget-triage
 - moved or merged: business-kit/frameworks/print-arithmetic (38% alike):
@@ -38,45 +24,11 @@
 - moved or merged: business-kit/frameworks/sector-hospitality (46% alike):
   frameworks/sector-hospitality
 - moved or merged: business-kit/library/j3/index (32% alike): library/j3/index
+- agent gone; stickers, series bible, long form, new services (3342949980):
+  playbooks/make-social-and-whatsapp-kit
 
-## colourist: 2
+## compositor: 2
 
-- agent gone; 23 agents: taken-over seats, pages not carried over
-  (df38b07453): frameworks/cinema-and-hdr-finishing,
-  playbooks/brief-the-shooter
-
-## community-manager: 29
-
-- agent gone; 23 agents: taken-over seats, pages not carried over
-  (df38b07453): frameworks/building-a-brand-community,
-  frameworks/whatsapp-economics-and-policy,
-  frameworks/whatsapp-message-count-design,
-  library/j4/community-purpose-and-models, library/j4/events-and-amas,
-  library/j4/health-metrics, library/j4/moderator-wellbeing,
-  library/j4/onboarding-path, library/j4/platform-choice,
-  library/j4/playbook-launch-an-owned-community,
-  library/j4/playbook-run-a-moderator-team, library/j4/polls-and-prompts,
-  library/j4/rewards-and-gamification, library/j4/roles-and-tiers,
-  library/j4/shift-handover-and-training, library/j4/volunteer-moderators,
-  library/j5/chatbot-handoff, library/j5/discord-setup-and-moderation,
-  library/j5/forums-discourse, library/j5/open-a-channel,
-  library/j5/opening-the-majlis-server, library/j5/slack-communities,
-  library/j5/telegram-groups-and-bots, library/j5/whatsapp-business-setup,
-  library/m11/choosing-channel-and-tool,
-  library/m11/creators-and-ambassadors-inside,
-  library/m11/playbook-run-a-member-content-month,
-  playbooks/run-an-advocate-programme, playbooks/source-and-brief-ugc-creators
-
-## compositor: 13
-
-- agent gone; 23 agents: taken-over seats, pages not carried over
-  (df38b07453): examples/mawj-vendor-package,
-  frameworks/cinema-delivery-exr-acescg, frameworks/vendor-package-form,
-  library/h5/tools-nuke, library/m9/comfyui-repair,
-  library/m9/tools-scripts-and-expressions,
-  playbooks/brief-enlarge-and-repair, playbooks/brief-the-desk,
-  playbooks/client-in-the-room, playbooks/hand-off-to-nuke-and-after-effects,
-  playbooks/run-many-vendors
 - moved or merged: compositing/frameworks/who-does-the-work (48% alike):
   frameworks/who-does-the-work
 - moved or merged: compositing/playbooks/enlarge-and-add-frames (38% alike):
@@ -86,20 +38,12 @@
 
 - award entries cut (67dba930ac): library/l8/award-jury-copy
 
-## costing-analyst: 17
+## costing-analyst: 3
 
-- agent gone; 23 agents: taken-over seats, pages not carried over
-  (df38b07453): examples/field-work-restaurant-jewellery,
-  examples/hybrid-shoot-surf, examples/tamar-cost-model,
-  frameworks/field-work-card, frameworks/hybrid-shoot-and-quotes,
-  library/g5/cost-a-shoot-with-licences, library/g5/example-bakehouse-creator,
-  library/g5/example-surf-club-film, library/g5/influencer-and-creator-fees,
-  library/g5/ooh-press-net-from-card, library/g5/production-budget-structure,
-  library/g5/talent-usage-and-buyouts, library/g5/uae-crew-and-permit-rates,
-  playbooks/cost-a-hybrid-shoot, playbooks/cost-field-work,
-  templates/cost-model
 - moved or merged: costing/examples/fit-to-budget-bakehouse (49% alike):
   examples/fit-to-budget-bakehouse
+- agent gone; documents no longer made (lead ruling on the list) (6d43ac5320):
+  examples/tamar-cost-model, templates/cost-model
 
 ## creative-director: 3
 
@@ -109,58 +53,6 @@
   alike): frameworks/brand-architecture-naming
 - documents no longer made (lead ruling on the list) (6d43ac5320):
   library/j1/effectiveness-case
-
-## crm-email-specialist: 101
-
-- agent gone; 23 agents: taken-over seats, pages not carried over
-  (df38b07453): SKILL, checklists/flow-go-live, checklists/governance-review,
-  checklists/incident-containment, checklists/pre-send,
-  checklists/signoff-review, examples/daleel-renewal-email,
-  examples/fanar-micro-budget, examples/raha-kids-launch-send,
-  examples/rimal-assessment-lifecycle, examples/rimal-lifecycle-report,
-  examples/rimal-roastery-flows, examples/sahaab-whatsapp-campaign,
-  examples/tharwa-nurture-scoring, frameworks/b2b-long-cycle-nurture,
-  frameworks/bimi-records, frameworks/chatbots-ai-replies,
-  frameworks/crm-bulk-and-flows, frameworks/crm-data-model,
-  frameworks/crm-platforms-uae, frameworks/dynamic-content,
-  frameworks/email-design, frameworks/engagement-merges-and-rule-checks,
-  frameworks/flow-timing, frameworks/frequency-sunset,
-  frameworks/header-line-limits, frameworks/health-reminders-recycled-numbers,
-  frameworks/inline-images-cid, frameworks/lifecycle-models,
-  frameworks/list-growth-optin, frameworks/message-queue-and-stale-rules,
-  frameworks/metrics-after-mpp, frameworks/platform-braze-moengage,
-  frameworks/platform-klaviyo-mailchimp, frameworks/privacy-duties,
-  frameworks/refused-practices, frameworks/sales-marketing-sla,
-  frameworks/stop-rules, frameworks/subject-lines,
-  frameworks/testing-small-lists, frameworks/volume-ramp,
-  frameworks/whatsapp-cost-model, library/e3/arabic-merge-fields,
-  library/e3/chatbot-voice-callback, library/e3/choosing-channel-and-flows,
-  library/e3/crm-calendar-uae, library/e3/index,
-  library/e3/language-preference, library/e3/uae-benchmarks,
-  library/e3/uae-content-rules-playbook, library/g6/accessible-email,
-  library/g6/build-and-test-an-email, library/g6/build-najd-dates-eid-email,
-  library/g6/bulk-sender-thresholds, library/g6/email-attribution,
-  library/g6/email-client-rendering, library/g6/esp-and-ip-choice,
-  library/g6/esp-reference, library/g6/flow-holdouts,
-  library/g6/hubspot-reference, library/g6/identity-and-cdp,
-  library/g6/inbox-placement-tests, library/g6/index, library/g6/integrations,
-  library/g6/mjml-build, library/g6/pipeline-reporting,
-  library/g6/push-and-rcs, library/g6/rtl-email-build,
-  library/g6/salesforce-reference, library/g6/send-time-method,
-  library/g6/spam-filter-model, library/g6/transactional-and-newsletter,
-  library/g6/whatsapp-template-api, library/g6/wire-a-crm-flow,
-  library/g6/wire-baraka-studio-leads, library/g6/zoho-reference,
-  playbooks/assess-from-outside, playbooks/consent-and-preferences,
-  playbooks/core-flows, playbooks/crm-setup-clean, playbooks/deliverability,
-  playbooks/dm-funnels, playbooks/lead-nurture-renewal,
-  playbooks/lead-scoring-routing, playbooks/lifecycle-map,
-  playbooks/lifecycle-report, playbooks/mentoring-governance,
-  playbooks/platform-build-handoff, playbooks/platform-migration,
-  playbooks/reporting-optimisation, playbooks/retention-loyalty,
-  playbooks/segmentation-personalisation, playbooks/send-log-reconciliation,
-  playbooks/small-business-budget, playbooks/upgrade-flow, sources,
-  templates/assessment-lifecycle, templates/lifecycle-map,
-  templates/lifecycle-report, tools, uae
 
 ## film-editor: 1
 
@@ -177,7 +69,7 @@
 - stickers, series bible, long form, new services (3342949980):
   library/f1/stickers
 
-## managing-director: 14
+## managing-director: 13
 
 - documents no longer made (lead ruling on the list) (6d43ac5320):
   checklists/monthly-review-checks, checklists/proposal-checks,
@@ -189,8 +81,6 @@
   playbooks/new-services
 - agency partnership playbook dropped (913143ae50):
   playbooks/partnerships-and-representation
-- enquiry answered in writing; no awards or signs (89006c6baf):
-  playbooks/win-new-business
 
 ## marketing-analyst: 6
 
@@ -257,3 +147,27 @@
 ## quality-reviewer: 1
 
 - award entries cut (67dba930ac): frameworks/award-entry-hold
+
+## sound-designer: 4
+
+- agent gone; re-recording and broadcast loudness work cut (47375e1cda):
+  checklists/voice-session-brief, frameworks/broadcast-loudness-documents,
+  frameworks/immersive-iamf-and-adm, library/sound-craft/adr-session
+
+## studio-catalogue: 2
+
+- generated catalogue: that family of pieces left (a06000b686): geo
+- generated catalogue: that family of pieces left (3ca6f4477a): puppet
+
+## video-editing: 1
+
+- stickers, series bible, long form, new services (3342949980): long-form
+
+## web-developer: 6
+
+- landing-page build dropped; website build covers it (b3a89791b2):
+  examples/clinic-landing-page-build, templates/landing-page-build
+- no picture or background is drawn in code (27276d5f46):
+  templates/cap-shaders-starter/README, templates/cap-shaders-starter/licence
+- website starter failed the build look check (9769c3c594):
+  templates/hero-glass-starter/LICENCE, templates/hero-glass-starter/README

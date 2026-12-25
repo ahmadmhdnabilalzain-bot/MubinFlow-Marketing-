@@ -1,6 +1,6 @@
 # Pages gone by an owner order or moved, part 4
 
-## compositor: 76
+## compositor: 87
 
 - moved or merged: compositing/SKILL (82% alike): SKILL
 - moved or merged: compositing/checklists/pre-handoff (96% alike):
@@ -9,6 +9,13 @@
   checklists/review-check
 - moved or merged: compositing/examples/daleel-composite-pass (64% alike):
   examples/daleel-composite-pass
+- agent gone; 5di, service not sold: desk, vendor and cinema craft
+  (e0f5d79849): examples/mawj-vendor-package,
+  frameworks/cinema-delivery-exr-acescg, frameworks/vendor-package-form,
+  library/h5/tools-nuke, library/m9/comfyui-repair,
+  library/m9/tools-scripts-and-expressions, playbooks/brief-the-desk,
+  playbooks/client-in-the-room, playbooks/hand-off-to-nuke-and-after-effects,
+  playbooks/run-many-vendors
 - moved or merged: compositing/examples/nawras-cream-hero (89% alike):
   examples/nawras-cream-hero
 - moved or merged: compositing/examples/rimal-composite-pass (83% alike):
@@ -111,6 +118,8 @@
   playbooks/accept-returned-work
 - moved or merged: compositing/playbooks/action-effects-and-the-hit-frame (93%
   alike): playbooks/action-effects-and-the-hit-frame
+- moved: compositing/playbooks/brief-enlarge-and-repair:
+  playbooks/brief-enlarge-and-repair
 - moved or merged: compositing/playbooks/clean-up-and-remove (86% alike):
   playbooks/clean-up-and-remove
 - moved or merged: compositing/playbooks/cut-out-a-subject (83% alike):
@@ -166,9 +175,10 @@
   playbooks/names-and-taglines, playbooks/press-and-announcements,
   playbooks/radio-copy
 - 5di, service not sold: recast on website and social work (4632085076):
-  examples/raha-reopening-platform, library/l8/case-study-and-white-paper,
-  playbooks/brand-platform-and-launch-film
+  examples/raha-reopening-platform, playbooks/brand-platform-and-launch-film
 - moved or merged: copywriter/library/l8/deck-and-proposal (50% alike):
   library/l8/brochure-deck-packaging
+- moved: copywriter/library/l8/website-case-study:
+  library/l8/case-study-and-white-paper
 - moved or merged: copywriter/library/l8/careers-page (82% alike):
   library/l8/job-ads

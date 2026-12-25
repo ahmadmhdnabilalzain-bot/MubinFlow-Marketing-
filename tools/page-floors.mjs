@@ -36,6 +36,28 @@ function deleters() {
   return by;
 }
 
+/** commit + old path to the new path, for renames made on the way. */
+function steps() {
+  const to = new Map();
+  let commit;
+  for (const l of git(['log', '--full-history', '--no-merges', '-M30',
+    '--diff-filter=R', '--name-status', '--format=@%H', `${MAIN}..HEAD`,
+    '--', 'skills'])) {
+    if (l.startsWith('@')) commit = l.slice(1, 11);
+    else to.set(`${commit} ${l.split('\t')[1]}`, l.split('\t')[2]);
+  }
+  return to;
+}
+
+/** Follows a page through renames to the commit that really removed it. */
+function removal(file, by, to, seen = new Set([file])) {
+  const commit = by.get(file);
+  const next = to.get(`${commit} ${file}`);
+  if (!next || seen.has(next)) return { commit, last: file };
+  seen.add(next);
+  return removal(next, by, to, seen);
+}
+
 const short = (f) => f.replace(/^skills\//, '').replace(/\.md$/, '');
 
 export function reasoned() {
@@ -43,6 +65,7 @@ export function reasoned() {
     `${DIR}/page-floor-reasons.json`, 'utf8'));
   const moved = moves();
   const by = deleters();
+  const to = steps();
   return gonePages().map((file) => {
     const pack = file.split('/')[1];
     const move = moved.get(file);
@@ -50,7 +73,10 @@ export function reasoned() {
     if (move) return { file, pack,
       tier: move.alike < 50 ? 'confirm' : 'moved',
       why: `moved or merged: ${short(move.to)} (${move.alike}% alike)` };
-    const commit = by.get(file);
+    const { commit, last } = removal(file, by, to);
+    if (last !== file && fs.existsSync(last)) {
+      return { file, pack, tier: 'moved', why: `moved: ${short(last)}` };
+    }
     const r = reasons[commit];
     if (!r) throw new Error(`no reason: ${file} ${commit}`);
     const agent = fs.existsSync(`skills/${pack}`) ? '' : 'agent gone; ';

@@ -1,5 +1,76 @@
 # Pages gone by an owner order or moved, part 6
 
+## crm-email-specialist: 114
+
+- agent gone; 5di, service not sold: email, outdoor, app and test knowledge
+  (3e914c647c): SKILL, checklists/flow-go-live, checklists/governance-review,
+  checklists/incident-containment, checklists/pre-send,
+  checklists/signoff-review, examples/daleel-renewal-email,
+  examples/fanar-micro-budget, examples/raha-kids-launch-send,
+  examples/rimal-assessment-lifecycle, examples/rimal-lifecycle-report,
+  examples/rimal-roastery-flows, examples/sahaab-whatsapp-campaign,
+  examples/tharwa-nurture-scoring, frameworks/b2b-long-cycle-nurture,
+  frameworks/bimi-records, frameworks/chatbots-ai-replies,
+  frameworks/crm-bulk-and-flows, frameworks/crm-data-model,
+  frameworks/crm-platforms-uae, frameworks/dynamic-content,
+  frameworks/email-design, frameworks/engagement-merges-and-rule-checks,
+  frameworks/flow-timing, frameworks/frequency-sunset,
+  frameworks/header-line-limits, frameworks/health-reminders-recycled-numbers,
+  frameworks/inline-images-cid, frameworks/lifecycle-models,
+  frameworks/list-growth-optin, frameworks/message-queue-and-stale-rules,
+  frameworks/metrics-after-mpp, frameworks/platform-braze-moengage,
+  frameworks/platform-klaviyo-mailchimp, frameworks/privacy-duties,
+  frameworks/refused-practices, frameworks/sales-marketing-sla,
+  frameworks/stop-rules, frameworks/subject-lines,
+  frameworks/testing-small-lists, frameworks/volume-ramp,
+  frameworks/whatsapp-cost-model, library/e3/arabic-merge-fields,
+  library/e3/chatbot-voice-callback, library/e3/choosing-channel-and-flows,
+  library/e3/crm-calendar-uae, library/e3/index,
+  library/e3/language-preference, library/e3/uae-benchmarks,
+  library/e3/uae-content-rules-playbook, library/g6/accessible-email,
+  library/g6/build-and-test-an-email, library/g6/build-najd-dates-eid-email,
+  library/g6/bulk-sender-thresholds, library/g6/email-attribution,
+  library/g6/email-client-rendering, library/g6/esp-and-ip-choice,
+  library/g6/esp-reference, library/g6/flow-holdouts,
+  library/g6/hubspot-reference, library/g6/identity-and-cdp,
+  library/g6/inbox-placement-tests, library/g6/index, library/g6/integrations,
+  library/g6/mjml-build, library/g6/pipeline-reporting,
+  library/g6/push-and-rcs, library/g6/rtl-email-build,
+  library/g6/salesforce-reference, library/g6/send-time-method,
+  library/g6/spam-filter-model, library/g6/transactional-and-newsletter,
+  library/g6/whatsapp-template-api, library/g6/wire-a-crm-flow,
+  library/g6/wire-baraka-studio-leads, library/g6/zoho-reference,
+  playbooks/assess-from-outside, playbooks/consent-and-preferences,
+  playbooks/core-flows, playbooks/crm-setup-clean, playbooks/deliverability,
+  playbooks/dm-funnels, playbooks/lead-nurture-renewal,
+  playbooks/lead-scoring-routing, playbooks/lifecycle-map,
+  playbooks/lifecycle-report, playbooks/mentoring-governance,
+  playbooks/platform-build-handoff, playbooks/platform-migration,
+  playbooks/reporting-optimisation, playbooks/retention-loyalty,
+  playbooks/segmentation-personalisation, playbooks/send-log-reconciliation,
+  playbooks/small-business-budget, playbooks/upgrade-flow, sources,
+  templates/assessment-lifecycle, templates/lifecycle-map,
+  templates/lifecycle-report, tools, uae
+- moved or merged: ppc-specialist/frameworks/crm-outcomes-to-ad-platforms (85%
+  alike): frameworks/conversions-to-ad-platforms
+- moved or merged: social-media-manager/frameworks/dm-platform-limits (73%
+  alike): frameworks/dm-platform-limits
+- moved or merged: web-developer/frameworks/dmarc-reports (82% alike):
+  frameworks/dmarc-reports
+- moved or merged: web-developer/frameworks/dmarc-rollout-and-reports (98%
+  alike): frameworks/dmarc-rollout-and-reports
+- moved or merged: web-developer/frameworks/email-authentication (81% alike):
+  frameworks/email-authentication
+- moved or merged: measurement/lead-source-in-crm (69% alike):
+  frameworks/lead-source-taxonomy
+- moved or merged: web-developer/frameworks/rejection-codes (69% alike):
+  frameworks/rejection-codes
+- agent gone; 5di, service not sold: email campaigns and sends (e68a012f1f):
+  playbooks/email-campaign, playbooks/incident-misend-deliverability,
+  playbooks/launch-send, playbooks/sms-marketing, playbooks/whatsapp-marketing
+- agent gone; 5di, service not sold: email campaigns (8198c9bcb5):
+  templates/email-campaign
+
 ## cro-specialist: 102
 
 - 5di, service not sold: email, outdoor, app and test knowledge (3e914c647c):
@@ -148,7 +219,7 @@
 - 5di, service not sold: packaging, store, outdoor and sonic craft
   (463690fe0c): library/j7/sonic-logo
 
-## managing-director: 10
+## managing-director: 11
 
 - 5di, service not sold: advice-only guides about work we do not sell
   (3d69fc6b12): examples/field-work-signoff-case,
@@ -158,6 +229,8 @@
   playbooks/rooms-and-representation, playbooks/tender-response
 - moved or merged: managing-director/frameworks/synthetic-media (68% alike):
   frameworks/synthetic-media-and-awards
+- moved: managing-director/playbooks/answer-an-enquiry:
+  playbooks/win-new-business
 
 ## marketing-analyst: 2
 
@@ -186,61 +259,3 @@
   examples/margin-memo-ajman, examples/replay-dubai-clinic
 - moved or merged: operations-manager/playbooks/vendors (58% alike):
   playbooks/vendors-freelancers
-
-## out-of-home: 18
-
-- agent gone; 5di, service not sold: email, outdoor, app and test knowledge
-  (3e914c647c): SKILL, approvals-and-permits, bilingual-lockups,
-  daypart-and-weather, film-delivery-playbook, formats-and-networks,
-  glance-reading, landscape-and-owners, led-wall-test-card, loops-and-motion,
-  reading-a-spec-sheet, refresh-and-gaps, restricted-content-flags,
-  review-checklist, sources, static-and-print-files, type-and-contrast,
-  worked-examples
-
-## performance-lead: 1
-
-- 5di, service not sold: no service of the five uses it (a0fad463c7):
-  library/l1/programmatic
-
-## platform-specs: 7
-
-- 5di, service not sold: no service of the five uses it (a0fad463c7):
-  ads/amazon-ads, ads/audio-ads
-- 5di, service not sold: email, outdoor, app and test knowledge (3e914c647c):
-  ads/dooh
-- moved or merged: platform-specs/ads/youtube-ads (57% alike): ads/youtube-ctv
-- 5di, service not sold: shoot, creator, print and email craft (5159e0215e):
-  email, sms-segments
-- 5di, service not sold: advice-only guides about work we do not sell
-  (3d69fc6b12): organic/creator-partnerships
-
-## ppc-specialist: 6
-
-- 5di, service not sold: no service of the five uses it (a0fad463c7):
-  library/l2/dv360-reference, playbooks/direct-publisher-buys,
-  playbooks/marketplace-ooh-linkups, playbooks/programmatic
-- moved or merged: ppc-specialist/library/m17/media-runner-scorecard (100%
-  alike): library/m17/agency-scorecard
-- 5di, service not sold: advice-only guides about work we do not sell
-  (3d69fc6b12): playbooks/creator-spark-partnership-ads
-
-## project-manager: 7
-
-- 5di, service not sold: advice-only guides about work we do not sell
-  (3d69fc6b12): frameworks/person-in-the-room-routes,
-  frameworks/run-sheet-and-venue-file, library/g10/event-delivery,
-  library/g10/g10-event-rimal, library/g10/production-coordination,
-  playbooks/creator-waves, playbooks/tender-costing
-
-## quality-reviewer: 3
-
-- 5di, service not sold: advice-only guides about work we do not sell
-  (3d69fc6b12): checklists/creator-piece, examples/wahat-cinema-review,
-  playbooks/review-cinema-frames
-
-## seo-specialist: 2
-
-- 5di, service not sold: digital PR and creator work (c16f18b566):
-  playbooks/digital-pr-data-studies
-- moved or merged: seo-specialist/playbooks/product-feed-seo (60% alike):
-  playbooks/marketplace-and-feed-seo

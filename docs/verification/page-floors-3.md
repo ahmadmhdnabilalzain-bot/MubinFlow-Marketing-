@@ -1,6 +1,6 @@
 # Pages gone by an owner order or moved, part 3
 
-## community-manager: 94
+## community-manager: 123
 
 - moved or merged: community/SKILL (89% alike): SKILL
 - moved or merged: community/checklists/community-rules-review (87% alike):
@@ -45,6 +45,25 @@
   frameworks/affected-families-script
 - moved or merged: community/frameworks/arabic-english-mixed (89% alike):
   frameworks/arabic-english-mixed
+- agent gone; 5di, service not sold: advice-only guides about work we do not
+  sell (3d69fc6b12): frameworks/building-a-brand-community,
+  frameworks/whatsapp-economics-and-policy,
+  frameworks/whatsapp-message-count-design,
+  library/j4/community-purpose-and-models, library/j4/events-and-amas,
+  library/j4/health-metrics, library/j4/moderator-wellbeing,
+  library/j4/onboarding-path, library/j4/platform-choice,
+  library/j4/playbook-launch-an-owned-community,
+  library/j4/playbook-run-a-moderator-team, library/j4/polls-and-prompts,
+  library/j4/rewards-and-gamification, library/j4/roles-and-tiers,
+  library/j4/shift-handover-and-training, library/j4/volunteer-moderators,
+  library/j5/chatbot-handoff, library/j5/discord-setup-and-moderation,
+  library/j5/forums-discourse, library/j5/open-a-channel,
+  library/j5/opening-the-majlis-server, library/j5/slack-communities,
+  library/j5/telegram-groups-and-bots, library/j5/whatsapp-business-setup,
+  library/m11/choosing-channel-and-tool,
+  library/m11/creators-and-ambassadors-inside,
+  library/m11/playbook-run-a-member-content-month,
+  playbooks/run-an-advocate-programme
 - moved or merged: community/frameworks/clinic-review-replies (100% alike):
   frameworks/clinic-review-replies
 - moved or merged: community/frameworks/collab-and-live-comments (100% alike):
@@ -161,6 +180,8 @@
   playbooks/run-a-comment-crisis
 - moved or merged: community/playbooks/run-dm-funnels-and-shop-questions (79%
   alike): playbooks/run-dm-funnels-and-shop-questions
+- agent gone; 5di, service not sold: shoot, creator, print and email craft
+  (5159e0215e): playbooks/source-and-brief-ugc-creators
 - moved or merged: community/playbooks/test-a-keyword-filter (100% alike):
   playbooks/test-a-keyword-filter
 - moved or merged: community/playbooks/triage-the-shift (98% alike):

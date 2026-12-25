@@ -16,34 +16,58 @@
 - moved or merged: account-manager/playbooks/service-orders (53% alike):
   playbooks/standalone-service-orders
 
-## app-marketing: 18
+## app-marketing: 13
 
 - agent gone; 5di, service not sold: email, outdoor, app and test knowledge
-  (3e914c647c): SKILL, apple-ads, aso-keywords, attribution-partners,
-  deep-links, google-app-campaigns, in-app-events, launch-and-audit-playbook,
-  meta-app-promotion, paywalls-and-upgrade-screens, product-page-variants,
-  push-and-in-app-messages, retention-uninstalls, skan-adattributionkit,
-  sources, store-listing, store-review-privacy, uae-app-sectors
+  (3e914c647c): SKILL, aso-keywords, deep-links, in-app-events,
+  launch-and-audit-playbook, paywalls-and-upgrade-screens,
+  product-page-variants, push-and-in-app-messages, retention-uninstalls,
+  store-listing, store-review-privacy, uae-app-sectors
+- agent gone; 5di, service not sold: app marketing, creator and film costings
+  (221abffe0b): sources
 
-## business-kit-designer: 78
+## business-kit-designer: 115
 
 - moved or merged: business-kit/SKILL (64% alike): SKILL
 - moved or merged: business-kit/checklists/pre-handoff (81% alike):
   checklists/pre-handoff
 - moved or merged: business-kit/checklists/review-check (93% alike):
   checklists/review-check
+- agent gone; 5di, service not sold: catalogues, reports, sector kits, books
+  (49413742a2): examples/hadaf-book-plan, library/f2/najma-print-spec,
+  library/j3/annual-report-structure, library/j3/catalogue-structure,
+  library/j3/make-the-document, library/j3/make-the-sector-kit,
+  library/j3/sector-government, library/j3/sector-real-estate,
+  library/j3/sector-retail, playbooks/plan-the-book-print
 - moved or merged: business-kit/examples/instruction-in-a-brief (100% alike):
   examples/instruction-in-a-brief
 - moved or merged: business-kit/examples/lamsa-printed-error (98% alike):
   examples/lamsa-printed-error
 - moved or merged: business-kit/examples/request-recorded-in-task (51% alike):
   examples/request-recorded-in-task
+- agent gone; 5di, service not sold: company profile, signage, fleet,
+  brochures (65c8e16517): examples/sahaab-profile-and-sheet,
+  frameworks/brochure-library-built-environment,
+  frameworks/brochure-library-commerce, frameworks/brochure-library-people,
+  frameworks/brochure-library-services, frameworks/brochure-library,
+  frameworks/profile-core-order, library/j3/menu-layout,
+  playbooks/make-brochures-and-folders, playbooks/make-signage-artwork,
+  playbooks/write-the-company-profile
 - moved or merged: business-kit/examples/tharwa-business-kit (69% alike):
   examples/tharwa-business-kit
 - moved or merged: business-kit/examples/tharwa-card-and-letterhead (84%
   alike): examples/tharwa-card-and-letterhead
+- agent gone; 5di, service not sold: stands, fleet signs, merchandise
+  (c8bb95da7e): examples/wahat-fleet-and-facade-sizing,
+  frameworks/sign-arithmetic, library/f2/make-certificates-and-vouchers,
+  library/f2/make-diaries, library/f2/make-exhibition-graphics,
+  library/f2/make-id-and-passes, library/f2/make-labels-and-bags,
+  library/f2/make-promo-products, library/f2/make-uniform-marks,
+  playbooks/plan-large-format-and-fleet
 - moved or merged: business-kit/frameworks/arabic-setting-and-kashida (94%
   alike): frameworks/arabic-setting-and-kashida
+- moved: business-kit/frameworks/bilingual-options:
+  frameworks/bilingual-options
 - moved or merged: business-kit/frameworks/card-library-commerce (84% alike):
   frameworks/card-library-commerce
 - moved or merged: business-kit/frameworks/card-library-studios-and-services
@@ -72,6 +96,8 @@
   frameworks/sector-trade
 - moved or merged: business-kit/frameworks/studied-cards (93% alike):
   frameworks/studied-cards
+- agent gone; 5di, service not sold: company profiles (13d2214020):
+  frameworks/studied-profiles
 - moved or merged: business-kit/frameworks/what-we-never-state (88% alike):
   frameworks/what-we-never-state
 - moved or merged: business-kit/library/f2/colour-and-proofs (87% alike):
@@ -99,6 +125,8 @@
   library/j3/image-rules
 - moved or merged: business-kit/library/j3/office-templates (89% alike):
   library/j3/office-templates
+- agent gone; 5di, service not sold: advice-only guides about work we do not
+  sell (3d69fc6b12): library/j3/sector-events, library/j3/tender-pack
 - moved or merged: business-kit/library/m7/arabic-in-office-tools (100%
   alike): library/m7/arabic-in-office-tools
 - moved or merged: business-kit/library/m7/choosing-process-and-finish-by-item
@@ -107,6 +135,9 @@
   library/m7/digital-business-card
 - moved or merged: business-kit/library/m7/dtp-tools-and-dielines (98% alike):
   library/m7/dtp-tools-and-dielines
+- agent gone; 5di, service not sold: shoot, creator, print and email craft
+  (5159e0215e): library/m7/einvoice-layout,
+  playbooks/make-invoice-and-quotation
 - moved or merged: business-kit/library/m7/email-client-feature-data-css (100%
   alike): library/m7/email-client-feature-data-css
 - moved or merged: business-kit/library/m7/email-client-feature-data-signature

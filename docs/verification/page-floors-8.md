@@ -1,6 +1,6 @@
 # Pages gone by an owner order or moved, part 8
 
-## trend-analyst: 76
+## trend-analyst: 77
 
 - moved or merged: trends/SKILL (97% alike): SKILL
 - moved or merged: trends/checklists/pre-handoff (100% alike):
@@ -72,6 +72,8 @@
   library/g11/uae-subcultures
 - moved or merged: trends/library/l9/audience-research-methods (93% alike):
   library/l9/audience-research-methods
+- agent gone; 5di, service not sold: creator partnership lines (65625bb541):
+  library/l9/creator-trend-partnership
 - moved or merged: trends/library/l9/data-storytelling-and-sheets (94% alike):
   library/l9/data-storytelling-and-sheets
 - moved or merged: trends/library/l9/example-deep-read-hayat-padel (68%

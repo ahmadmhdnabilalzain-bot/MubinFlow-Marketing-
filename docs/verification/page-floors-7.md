@@ -1,5 +1,63 @@
 # Pages gone by an owner order or moved, part 7
 
+## out-of-home: 18
+
+- agent gone; 5di, service not sold: email, outdoor, app and test knowledge
+  (3e914c647c): SKILL, approvals-and-permits, bilingual-lockups,
+  daypart-and-weather, film-delivery-playbook, formats-and-networks,
+  glance-reading, landscape-and-owners, led-wall-test-card, loops-and-motion,
+  reading-a-spec-sheet, refresh-and-gaps, restricted-content-flags,
+  review-checklist, sources, static-and-print-files, type-and-contrast,
+  worked-examples
+
+## performance-lead: 1
+
+- 5di, service not sold: no service of the five uses it (a0fad463c7):
+  library/l1/programmatic
+
+## platform-specs: 7
+
+- 5di, service not sold: no service of the five uses it (a0fad463c7):
+  ads/amazon-ads, ads/audio-ads
+- 5di, service not sold: email, outdoor, app and test knowledge (3e914c647c):
+  ads/dooh
+- moved or merged: platform-specs/ads/youtube-ads (57% alike): ads/youtube-ctv
+- 5di, service not sold: shoot, creator, print and email craft (5159e0215e):
+  email, sms-segments
+- 5di, service not sold: advice-only guides about work we do not sell
+  (3d69fc6b12): organic/creator-partnerships
+
+## ppc-specialist: 6
+
+- 5di, service not sold: no service of the five uses it (a0fad463c7):
+  library/l2/dv360-reference, playbooks/direct-publisher-buys,
+  playbooks/marketplace-ooh-linkups, playbooks/programmatic
+- moved or merged: ppc-specialist/library/m17/media-runner-scorecard (100%
+  alike): library/m17/agency-scorecard
+- 5di, service not sold: advice-only guides about work we do not sell
+  (3d69fc6b12): playbooks/creator-spark-partnership-ads
+
+## project-manager: 7
+
+- 5di, service not sold: advice-only guides about work we do not sell
+  (3d69fc6b12): frameworks/person-in-the-room-routes,
+  frameworks/run-sheet-and-venue-file, library/g10/event-delivery,
+  library/g10/g10-event-rimal, library/g10/production-coordination,
+  playbooks/creator-waves, playbooks/tender-costing
+
+## quality-reviewer: 3
+
+- 5di, service not sold: advice-only guides about work we do not sell
+  (3d69fc6b12): checklists/creator-piece, examples/wahat-cinema-review,
+  playbooks/review-cinema-frames
+
+## seo-specialist: 2
+
+- 5di, service not sold: digital PR and creator work (c16f18b566):
+  playbooks/digital-pr-data-studies
+- moved or merged: seo-specialist/playbooks/product-feed-seo (60% alike):
+  playbooks/marketplace-and-feed-seo
+
 ## social-media-manager: 27
 
 - 5di, service not sold: shoot, creator, print and email craft (5159e0215e):
@@ -20,7 +78,7 @@
   playbooks/live-selling-show, playbooks/on-camera-direction,
   playbooks/platform-whatsapp, playbooks/production-vendors-and-budget
 
-## sound-designer: 77
+## sound-designer: 86
 
 - moved or merged: sound-design/SKILL (78% alike): SKILL
 - moved or merged: sound-design/checklists/pre-handoff (88% alike):
@@ -29,6 +87,12 @@
   checklists/review-check
 - moved or merged: sound-design/checklists/sound-craft-review-bar (91% alike):
   checklists/sound-craft-review-bar
+- agent gone; 5di, service not sold: cinema, podcast and brand sound
+  (498cc3a8f8): examples/cinema-trailer-sound-example,
+  frameworks/trailer-and-theatrical-sound,
+  library/sound-craft/cinema-calibration, library/sound-craft/field-recording,
+  library/sound-craft/podcast-and-audiobook-chain,
+  playbooks/brand-sound-system, playbooks/cinema-trailer-sound
 - moved or merged: sound-design/examples/live-failure-incident-example (93%
   alike): examples/live-failure-incident-example
 - moved or merged: sound-design/examples/peak-ledger-showroom (97% alike):
@@ -132,6 +196,9 @@
 - moved or merged: sound-design/library/sound-craft/uae-rights-tariffs (94%
   alike): library/sound-craft/uae-rights-tariffs
 - moved or merged: sound-design/owner-terms (61% alike): owner-terms
+- agent gone; 5di, service not sold: no service of the five uses it
+  (a0fad463c7): playbooks/broadcaster-spec-intake,
+  playbooks/radio-and-audio-spot
 - moved or merged: sound-design/playbooks/cast-a-brand-voice (89% alike):
   playbooks/cast-a-brand-voice
 - moved or merged: sound-design/playbooks/client-feedback-repair (92% alike):

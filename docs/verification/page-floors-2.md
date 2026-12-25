@@ -1,6 +1,6 @@
 # Pages gone by an owner order or moved, part 2
 
-## colourist: 79
+## colourist: 81
 
 - moved or merged: colour-grading/SKILL (90% alike): SKILL
 - moved or merged: colour-grading/checklists/pre-handoff (100% alike):
@@ -15,6 +15,8 @@
   frameworks/arabic-and-bilingual
 - moved or merged: colour-grading/frameworks/cdl-and-lut-discipline (98%
   alike): frameworks/cdl-and-lut-discipline
+- agent gone; 5di, service not sold: cinema, phone agent, campaign, shoot
+  (e48c30c5ea): frameworks/cinema-and-hdr-finishing
 - moved or merged: colour-grading/frameworks/colour-pipeline (100% alike):
   frameworks/colour-pipeline
 - moved or merged: colour-grading/frameworks/generated-footage-faults (98%
@@ -115,6 +117,8 @@
   alike): library/m8/resolve-studio-colour-tools
 - moved or merged: colour-grading/playbooks/brand-across-media (100% alike):
   playbooks/brand-across-media
+- agent gone; 5di, service not sold: shoot, creator, print and email craft
+  (5159e0215e): playbooks/brief-the-shooter
 - moved or merged: colour-grading/playbooks/build-a-look (100% alike):
   playbooks/build-a-look
 - moved or merged: colour-grading/playbooks/calibration-and-viewing (98%

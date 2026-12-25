@@ -1,10 +1,19 @@
 # Pages gone by an owner order or moved, part 5
 
-## costing-analyst: 86
+## costing-analyst: 100
 
 - moved or merged: costing/SKILL (78% alike): SKILL
 - moved or merged: costing/checklists/cost-sheet-checks (67% alike):
   checklists/cost-sheet-checks
+- agent gone; 5di, service not sold: advice-only guides about work we do not
+  sell (3d69fc6b12): examples/field-work-restaurant-jewellery,
+  frameworks/field-work-card, library/g5/influencer-and-creator-fees,
+  library/g5/production-budget-structure, library/g5/talent-usage-and-buyouts,
+  library/g5/uae-crew-and-permit-rates, playbooks/cost-field-work
+- agent gone; 5di, service not sold: shoot, creator, print and email craft
+  (5159e0215e): examples/hybrid-shoot-surf,
+  frameworks/hybrid-shoot-and-quotes, library/g5/cost-a-shoot-with-licences,
+  playbooks/cost-a-hybrid-shoot
 - moved or merged: costing/examples/package-daily (61% alike):
   examples/package-daily
 - moved or merged: costing/examples/package-four-times-a-week (61% alike):
@@ -88,11 +97,16 @@
   library/g5/ad-spend-rules
 - moved or merged: costing/library/g5/check-a-supplier-quote (100% alike):
   library/g5/check-a-supplier-quote
+- agent gone; 5di, service not sold: app marketing, creator and film costings
+  (221abffe0b): library/g5/example-bakehouse-creator,
+  library/g5/example-surf-club-film
 - moved or merged: costing/library/g5/index (51% alike): library/g5/index
 - moved or merged: costing/library/g5/licence-chain-costing (92% alike):
   library/g5/licence-chain-costing
 - moved or merged: costing/library/g5/music-licence-costing (92% alike):
   library/g5/music-licence-costing
+- agent gone; 5di, service not sold: no service of the five uses it
+  (a0fad463c7): library/g5/ooh-press-net-from-card
 - moved or merged: costing/library/g5/print-runs-and-wastage (95% alike):
   library/g5/print-runs-and-wastage
 - moved or merged: costing/library/g5/stock-and-font-licence-costing (74%
@@ -173,33 +187,13 @@
 - 5di, service not sold: vendor, creator, pitch and shoot craft (175559851c):
   frameworks/freelancers-studios-talent, frameworks/render-plan-review,
   library/j1/packaging-direction, library/j1/retail-environment-direction,
-  library/j9/creative-technology, library/j9/email-web-app-direction,
-  library/j9/experiential-ideas, library/j9/hiring-and-culture,
-  library/j9/partnership-ideas, library/j9/studio-capacity,
-  playbooks/brief-a-creator, playbooks/pitch-and-defend-an-idea
+  library/j9/creative-technology, library/j9/experiential-ideas,
+  library/j9/hiring-and-culture, library/j9/partnership-ideas,
+  library/j9/studio-capacity, playbooks/brief-a-creator,
+  playbooks/pitch-and-defend-an-idea
 - moved or merged: creative-director/library/j1/positioning (70% alike):
   library/j1/positioning-and-platform
+- moved: creative-director/library/j9/web-direction:
+  library/j9/email-web-app-direction
 - 5di, service not sold: email, outdoor, app and test knowledge (3e914c647c):
   library/j9/ooh-cinema-direction
-
-## crm-email-specialist: 13
-
-- moved or merged: ppc-specialist/frameworks/crm-outcomes-to-ad-platforms (85%
-  alike): frameworks/conversions-to-ad-platforms
-- moved or merged: social-media-manager/frameworks/dm-platform-limits (73%
-  alike): frameworks/dm-platform-limits
-- moved or merged: web-developer/frameworks/dmarc-reports (82% alike):
-  frameworks/dmarc-reports
-- moved or merged: web-developer/frameworks/dmarc-rollout-and-reports (98%
-  alike): frameworks/dmarc-rollout-and-reports
-- moved or merged: web-developer/frameworks/email-authentication (81% alike):
-  frameworks/email-authentication
-- moved or merged: measurement/lead-source-in-crm (69% alike):
-  frameworks/lead-source-taxonomy
-- moved or merged: web-developer/frameworks/rejection-codes (69% alike):
-  frameworks/rejection-codes
-- agent gone; 5di, service not sold: email campaigns and sends (e68a012f1f):
-  playbooks/email-campaign, playbooks/incident-misend-deliverability,
-  playbooks/launch-send, playbooks/sms-marketing, playbooks/whatsapp-marketing
-- agent gone; 5di, service not sold: email campaigns (8198c9bcb5):
-  templates/email-campaign
