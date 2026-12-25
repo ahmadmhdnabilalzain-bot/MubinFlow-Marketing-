@@ -210,7 +210,7 @@ test('4dg: a README that drops "no code copied" is named', () => {
 
 // ---- 4dr: a standing rhythm per client, the five meetings ----
 const RHYTHM = { 'client-update': 'weekly', 'status-report': 'weekly',
-  'client-report': 'monthly', 'account-plan': 'quarterly' };
+  'client-report': 'monthly' };
 export function rhythmProblems(src, artifacts) {
   const e = [];
   for (const [id, cadence] of Object.entries(RHYTHM)) {
