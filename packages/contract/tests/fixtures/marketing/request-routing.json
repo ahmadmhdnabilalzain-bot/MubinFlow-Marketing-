@@ -9,7 +9,7 @@
     "status": "released",
     "builtFrom": [
       {
-        "artifact": "proposal-draft",
+        "artifact": "client-brief",
         "version": 1
       },
       {

@@ -281,51 +281,6 @@
           "source": "Demonstration figure for tests"
         }
       ]
-    },
-    {
-      "id": "email-month",
-      "service": "email",
-      "name": "Email programme",
-      "typicalCost": 3800000,
-      "asOf": "2026-12-01",
-      "source": "Demo setting for tests",
-      "parts": [
-        {
-          "part": "generation",
-          "micros": 0,
-          "basis": "demonstration",
-          "asOf": "2026-12-01",
-          "source": "Demonstration figure for tests"
-        },
-        {
-          "part": "finishing",
-          "micros": 0,
-          "basis": "demonstration",
-          "asOf": "2026-12-01",
-          "source": "Demonstration figure for tests"
-        },
-        {
-          "part": "sound",
-          "micros": 0,
-          "basis": "demonstration",
-          "asOf": "2026-12-01",
-          "source": "Demonstration figure for tests"
-        },
-        {
-          "part": "agents",
-          "micros": 3000000,
-          "basis": "demonstration",
-          "asOf": "2026-12-01",
-          "source": "Demonstration figure for tests"
-        },
-        {
-          "part": "review",
-          "micros": 800000,
-          "basis": "demonstration",
-          "asOf": "2026-12-01",
-          "source": "Demonstration figure for tests"
-        }
-      ]
     }
   ]
 }

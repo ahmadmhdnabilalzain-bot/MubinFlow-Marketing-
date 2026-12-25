@@ -14,36 +14,28 @@ import {
 const artifactIds: string[] = MARKETING_ARTIFACTS.map((a) => a.id);
 
 describe("generated services", () => {
-  it("lists the services in the enum, with agency-only unavailable", () => {
+  it("lists the services in the enum, and no other", () => {
     expect([...MarketingServiceId.options].sort()).toEqual(
       MARKETING_SERVICES.map((s) => s.id as string).sort());
-    const agency = MARKETING_SERVICES.find((s) => s.id === "agency-only")!;
-    expect(agency.available).toBe(false);
   });
   it("covers every artifact in exactly one service", () => {
     const all: string[] = MARKETING_SERVICES.flatMap(
       (s) => [...s.artifacts]);
     expect([...all].sort()).toEqual([...artifactIds].sort());
   });
-  it("an artifact is outside the product only in agency-only", () => {
-    for (const s of MARKETING_SERVICES) {
-      for (const id of s.artifacts) {
-        const a = MARKETING_ARTIFACTS.find((x) => x.id === id)!;
-        expect(a.inProduct).toBe(s.id !== "agency-only");
-      }
-    }
+  it("every artifact is in the product", () => {
+    expect(MARKETING_ARTIFACTS.filter((a) => !a.inProduct)).toEqual([]);
   });
 });
 
 describe("generated screens", () => {
   const classes: string[] = MARKETING_ACTION_CLASSES.map((c) => c.id);
   const standing: string[] = MARKETING_STANDING_RELEASES.map((s) => s.id);
-  it("has the nineteen screens, each with its person", () => {
+  it("has the eighteen screens, each with its person", () => {
     expect(Object.keys(MARKETING_SCREENS).sort()).toEqual(
       ["batch", "campaign", "change", "concepts", "flagged", "grant",
         "handover", "intake", "library", "link", "order", "plan", "queue",
-        "recommendation", "setup", "status", "strategy", "switch",
-        "terms"]);
+        "recommendation", "setup", "strategy", "switch", "terms"]);
     const named: Record<string, string> = { flagged: "named-on-item",
       queue: "named-on-class", grant: "named-on-grant" };
     for (const [id, s] of Object.entries(MARKETING_SCREENS)) {
