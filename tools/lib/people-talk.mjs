@@ -163,7 +163,7 @@ export function peopleTalks({ job, dir, ask }) {
           'claude-sonnet-5-6', task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
           + '"one line"}.' })).text, 'the judge\'s word'),
-        again: (_, t) => say(t) });
+        again: (_, now) => say(now) });
     },
   };
 }

@@ -14,7 +14,6 @@ import { dirOf, docOf, runStep, specOf } from './make-util.mjs';
 
 const RULE = ' stands true: the document stands as it is; stands false: it '
   + 'is not used.';
-const MENDED = 'the maker sent it back mended';
 
 /** The talks of one document's sign-off, filed beside the order. */
 export const signoffTalks = (deps, artifact) => talksAt(path.join(
@@ -44,18 +43,23 @@ function mine(talks, c) {
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,
   answerer: c.maker, save: c.file.save, ...upSeats(seatsOf(c), RULE),
+  // the maker's mended document is handed over, not spoken
+  handedOver: true,
   act: null });
 
 /** The signer returned it: the talk opens, or asks again. */
 export async function returned(c) {
   const { talks } = c.file;
   const { id } = mine(talks, c);
-  const words = c.words.join('; ') || 'returned for changes';
+  const words = c.words.join('; ');
+  if (!words.trim()) {
+    throw new Error(`the return by ${c.signer} gave no words`);
+  }
   let heard = !talks.some((t) => t.id === id);
   return settleSoFar(talks, { ...spec(c, id), about: words,
     again: async () => {
       if (heard) throw new TalkWaits('the new version is not made yet');
-      return MENDED;
+      return { event: 'A mended version was handed over.' };
     },
     read: async () => {
       heard = true;
@@ -63,10 +67,11 @@ export async function returned(c) {
     } });
 }
 
-/** What the signer who did not read the mended document says of it. */
+/** What the signer who returned it says of the document as signed. */
 const askOpener = (c) => async (t) => {
+  const by = t.asker === c.signedBy ? 'You have' : 'The seat above you has';
   const task = `${TALK_FORM.confirm}\n\n--- your points ---\n${t.question}`
-    + '\n\nThe seat above you has since signed the document given above.';
+    + `\n\n${by} since signed the document given above.`;
   const j = jsonOf(await seatsOf(c)(t.asker, task), 'the confirmation');
   if (typeof j.settled !== 'boolean' || !String(j.words ?? '').trim()) {
     throw new Error('the confirmation says neither settled nor open');
@@ -83,12 +88,12 @@ export async function signed(c) {
   let bad;
   for (const t of open) {
     const signer = t.asker;
-    const own = async () => ({ settled: true,
-      words: 'signed off the mended document' });
-    const ended = await settle(talks, { ...spec({ ...c, signer }, t.id),
-      about: t.question, again: async () => (signer === c.signer ? MENDED
-        : 'the seat above signed it as it stands'),
-      read: signer === c.signer ? own : () => askOpener(c)(t) });
+    const by = { ...c, signer, signedBy: c.signer };
+    const ended = await settle(talks, { ...spec(by, t.id),
+      about: t.question, read: () => askOpener(by)(t),
+      again: async () => ({ event: signer === c.signer
+        ? 'A mended version was handed over.'
+        : 'The seat above signed the document as it stands.' }) });
     if (rejected(ended)) bad ??= ended;
   }
   return bad ?? talks.find(rejected);

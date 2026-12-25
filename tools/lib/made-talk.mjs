@@ -15,8 +15,9 @@ export const madeTalkId = (job) => `${job.id}/made`;
 const said = (t) => t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
   .join('\n');
 
-const HELD = 'Event: no further make is bought. Answer the judge in a few '
-  + 'lines.';
+/** What the maker is asked when no further make is bought. */
+const FORM = { held: (points) => `--- the judge holds ---\n${points}\n\n`
+  + 'Event: no further make is bought. Answer the judge in a few lines.' };
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
  * `make`: { plan(), made(), sheet(), again(points) }: `again` buys a new
@@ -36,8 +37,7 @@ export async function madeTalk(ctx, faults, make, seats) {
     return v;
   });
   const again = async (points) => await make.again(points)
-    ?? put(maker, 'ack', `--- the judge holds ---\n${points}\n\n${
-      HELD}`);
+    ?? put(maker, 'ack', FORM.held(points));
   return settle(talks, {
     id, channel: 'make-judge', opener: reviewer, answerer: maker,
     about: faults.map((f) => f.what).join('; '), read, again,
