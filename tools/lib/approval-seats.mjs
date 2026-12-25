@@ -68,8 +68,11 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     const model = seatModelOf(root, i.seat);
     // a seat of a visual artifact sees its pixels (fix-seat-sees): the
     // pictures ride in the message, after the cached system text
-    const files = isVisual(i.artifact) ? await look?.(i.artifact, i) : [];
-    if (isVisual(i.artifact)) assertSees(files, `${i.seat} on ${i.artifact}`);
+    // (a reading of the piece; the words of a talk need none)
+    const eyes = isVisual(i.artifact) && (i.kind === 'review'
+      || i.kind === 'consult');
+    const files = eyes ? await look?.(i.artifact, i) : [];
+    if (eyes) assertSees(files, `${i.seat} on ${i.artifact}`);
     const r = await ask({ actions: ACTIONS,
       model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
@@ -81,3 +84,8 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     return { ...parseAnswer(r.text), costUsd: r.costUsd };
   };
 }
+
+/** A seat's word in a talk, over the real metered call: `text` is the
+ * document it is about. */
+export const talkSeat = (i, text) => seatAsk({ root: new URL('../../',
+  import.meta.url).pathname, docOf: () => text })(i);
