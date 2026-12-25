@@ -1,59 +1,45 @@
-# Core against services: what the last join must watch
+# The loops against the services stand: what the last join must do
 
-Read: `claude/w-closed-loop` 8ddf66ab78 against
-`claude/w-services-packages` 186b56a989, by a throwaway merge (services'
-side taken in every conflict) checked by typecheck, an undeclared-name
-and missing-export scan, and the services branch's own checkers, each
-against both parents alone.
+Tried: `claude/w-join-23-loops` b7aa5d4ac4 with
+`claude/w-services-only-five` 2ae1b4db87 and the page-check talk
+`claude/w-talks-b2` 0888b3bae0. Checked by typecheck, the undeclared and
+missing-export name scan against both parents, the gone-names finder,
+the line check and the services, channel and model checkers. No suites.
 
-## Clashes git does not show
+## Files git cannot settle, and how the trial settled them
 
-- `packages/marketing/src/marketing/services/job-launch.ts` and
-  `job-adjust.ts`: the loops keep `MARKETING_BUILD_MAKER` and
-  `MARKETING_BUILD_REVIEWER` in the first, services in the second. The
-  index then exports each twice (TS2308 in every package that reads it).
-  Keep one home.
-- `tools/review-talks-hold.test.mjs`: signs `cost-model` and `ops-review`,
-  which services removed; its hand-over test then fails. It needs
-  documents that are still sold.
-- `tools/lib/contact-check.mjs` (new with services): reaches a model and
-  is not on `org/talk-channels.json`. It needs a row or a `noTalk` line.
-- `docs/verification/closed-loop-calls.md`: names removed documents;
-  recount after the join.
+- `org/monitor/tool-bytes.json`: a measurement; measure again.
+- `org/pool-ingests.json`: both sides' records, less those services
+  removed and those of removed seats' skill files.
+- `packages/host-prod/tests/six-orders.test.ts`: services' body, with the
+  agents' stand-in session.
+- `packages/marketing/src/marketing/services/toolhost-make.ts`: services'
+  `marketingTaskPiece`, with the loops' talk task.
+- `tools/lib/sector-bar-step.mjs`: both: `contacted()` then `heard()`.
+- `tools/lib/social-order-wiring.mjs`: the loops' `atDoor`.
+- `skills/cro-specialist/SKILL.md`: services' rewritten section.
+- `packages/package-plan/tests/live.test.ts` and
+  `tools/profile-pictures.mjs`: deleted.
+- `tools/lib/contact-check.mjs`, `contact-copy-road.mjs` and
+  `tools/contact-check.test.mjs`: the page-check talk's own.
 
-## Conflicts where taking one side breaks callers
+## Clashes git does not show, mended in the trial
 
-- `packages/host-prod/src/model-ask.ts`: without `channel` on `ReadOpts`,
-  `ads-doors.ts`, `ads-edit.ts`, `read-back-wiring.ts` and
-  `team-decide-step.ts` fail typecheck.
-- `tools/lib/second-read.mjs`: services' side lacks `closeReads`,
-  `openRead`, `readHeard` (`picture-remake.mjs`, `visual-flow-make.mjs`).
-- `tools/lib/arabic-headlines.mjs`: lacks `rewritten`
-  (`client-wording.mjs`).
-- `tools/lib/rich-ask.mjs`: lacks the fifth argument (`website-makers.mjs`
-  and two tests).
-- `tools/lib/client-flow-commands.mjs`: lacks `liveAsk`'s third argument
-  (`call-name-talks.test.mjs`).
+- `org/talk-work.json` named 18 removed documents.
+- `org/talk-channels.json` listed the deleted profile tool as a site.
+- A website grade test said "compositor thread", which the finder reads
+  as a removed seat.
+- `tools/lib/contact-check.mjs` was on no channel row (the page-check
+  talk mends it).
 
-## Conflicted files beyond the 17 already listed
+## Still red: each needs a decision
 
-`packages/host-prod/src/runner-wiring.ts`,
-`packages/host-prod/tests/six-orders.test.ts`,
-`packages/intake-reader/src/sdk-see.ts`,
-`packages/marketing/src/marketing/services/job-adjust.ts`,
-`packages/marketing/src/marketing/services/toolhost-make.ts`,
-`packages/runner/src/floor-seats.ts`,
-`packages/runner/tests/intake-watch.test.ts`,
-`tools/approval-run.test.mjs`, `tools/lib/action-gaps.mjs`,
-`tools/lib/arabic-headlines.mjs`, `tools/lib/bar-judge.mjs`,
-`tools/lib/sector-bar-step.mjs`, `tools/lib/social-order-wiring.mjs`,
-`tools/lib/study-claude.mjs`, `tools/profile-pictures.mjs`,
-`tools/social-film-board.mjs`, `tools/strategy-statements.mjs`,
-`org/monitor/line-caps.json`, `org/monitor/tool-bytes.json`; deleted on
-one side: `packages/package-plan/tests/live.test.ts`,
-`tools/approvals-scenario.mjs` and its test.
-
-## Looked for and not found
-
-No module the loops import is gone, no talk channel names a removed
-service or a missing file, and no undeclared name appears.
+1. Services removed the alarm kinds `rounds-near` and `rounds-limit`.
+   They were the only alarms that hold delivery
+   (`talks-alarm.ts`, `talk-alarm.test.ts`: 2 type errors, the only two).
+2. `tools/review-talks-hold.test.mjs`: the managing director is handed no
+   sold document, so the test needs another reader and documents.
+3. `tools/call-name.test.mjs`: wants 100 or more handed-on steps; fewer
+   are sold now.
+4. `org/pool-ingests.json`: two records of an existing playbook carry the
+   removed service `ugc-photo-video`, which the services check refuses.
