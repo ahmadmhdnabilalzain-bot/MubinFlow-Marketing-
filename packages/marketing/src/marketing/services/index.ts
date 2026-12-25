@@ -133,6 +133,7 @@ export * from "./first-shot-report";
 export * from "./first-shot-store";
 export * from "./first-shot-deliver";
 export * from "./card-words";
+export { marketingWordParts } from "./chat-words";
 export { marketingConsultSteps } from "./orchestrator-consult";
 export * from "./pay-period";
 export * from "./policy-door";
