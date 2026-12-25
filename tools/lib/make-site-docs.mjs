@@ -24,7 +24,9 @@ import { answerReturns, closeReturns, returnedPoints }
   from './site-return-talk.mjs';
 import { siteTalkProblems } from './site-talk.mjs';
 import { missingLegal } from './site-legal.mjs';
-import { remade, rewritten, ruledOn } from './site-ruled.mjs';
+import { remade, rewritten, ruledOn, unjudged }
+  from './site-ruled.mjs';
+import { rowOn } from './held-file.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
@@ -101,6 +103,10 @@ async function ensureBuilt(w, order, artifact, base, deps, words) {
  * changed nothing. */
 async function ruledBuild(w, order, artifact, { base, ctx, facts, had,
   words }) {
+  // a version a run died on goes on to its reading as it stands
+  if (unjudged(ruledOn(order, artifact), had.record.envelope.version)) {
+    return { doc: had };
+  }
   const fresh = await BUILDERS[artifact](order, facts, ctx);
   const body = await rewritten({ ctx, facts, order, record: had.record,
     words });
@@ -196,13 +202,16 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
   const due = ruledOn(order, artifact);
   if (due.length === 0 || !await docOf(w, artifact)) return make();
   await unsigned(w, fileName, order, artifact, deps, loop);
-  const { made, left } = await remade({ ctx: seatContext(order, base, deps),
-    due, read: async () => (await docOf(w, artifact)).record, make });
+  const { made, left, why: failed } = await remade({
+    ctx: seatContext(order, base, deps),
+    due, read: async (v) => (await docOf(w, artifact, v)).record, make });
   const [held] = left;
   const [open] = siteTalkProblems(order, artifact);
   if (!held) return open ? refuse([`make-talk: ${open}`]) : made;
   const why = `make-ruled: ${artifact} is held: ${held.to} has not met `
-    + `the ruling on talk ${held.id}`;
+    + `the ruling on talk ${held.id}${failed ? ` (${failed})` : ''}`;
+  rowOn(order, { order: order.jobNumber, matter: held.id, seat: held.to,
+    why });
   waits(order, fileName, deps, artifact, why);
   return refuse([why]);
 }

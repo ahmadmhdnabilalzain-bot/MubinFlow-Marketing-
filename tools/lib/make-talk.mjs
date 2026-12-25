@@ -65,7 +65,8 @@ function actOf(c) {
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,
   answerer: c.maker, save: c.file.save, ...upSeats(seatsOf(c), RULE),
-  act: actOf(c) });
+  // the maker's move is a new version handed over, which is a fact
+  handedOver: true, act: actOf(c) });
 
 /** Ruled against, and no new work has met it yet. */
 const waiting = (t) => wasRuled(t) && t.stands === false && !t.acted;
@@ -74,12 +75,13 @@ const waiting = (t) => wasRuled(t) && t.stands === false && !t.acted;
 export async function returned(c) {
   const { talks } = c.file;
   const { id } = mine(talks, c);
-  const words = c.words.join('; ') || 'returned for changes';
+  const words = c.words.join('; ');
+  if (!words) throw new Error(`${c.signer} returned it and gave no words`);
   let heard = !talks.some((t) => t.id === id);
   return settleSoFar(talks, { ...spec(c, id), about: words,
     again: async () => {
       if (heard) throw new TalkWaits('the new version is not made yet');
-      return MENDED;
+      return { event: MENDED };
     },
     read: async () => {
       heard = true;
@@ -87,10 +89,12 @@ export async function returned(c) {
     } });
 }
 
-/** What the signer who did not read the mended document says of it. */
-const askOpener = (c) => async (t) => {
+/** What a signer who returned the document says of it once it is signed,
+ * in its own words. */
+const askOpener = (c, itself) => async (t) => {
   const task = `${TALK_FORM.confirm}\n\n--- your points ---\n${t.question}`
-    + '\n\nThe seat above you has since signed the document given above.';
+    + `\n\n${itself ? 'You have' : 'The seat above you has'} since signed `
+    + 'the document given above.';
   const j = jsonOf(await seatsOf(c)(t.asker, task), 'the confirmation');
   if (typeof j.settled !== 'boolean' || !String(j.words ?? '').trim()) {
     throw new Error('the confirmation says neither settled nor open');
@@ -98,20 +102,26 @@ const askOpener = (c) => async (t) => {
   return j;
 };
 
-/** The document is signed: every talk about it is ended by its opener. */
+/** The document is signed: every talk about it is put to its opener, who
+ * confirms or says what is still open. Returns a ruled refusal, if any. */
 export async function signed(c) {
   const { talks } = c.file;
   const open = talks.filter((t) => t.id.startsWith(`${c.artifact}/sign-off/`)
     && (t.state !== 'confirmed' || waiting(t)));
+  const done = [];
   for (const t of open) {
     const signer = t.asker;
-    const own = async () => ({ settled: true,
-      words: 'signed off the mended document' });
-    await settle(talks, { ...spec({ ...c, signer }, t.id),
-      about: t.question, again: async () => (signer === c.signer ? MENDED
-        : 'the seat above signed it as it stands'),
-      read: signer === c.signer ? own : () => askOpener(c)(t) });
+    const itself = signer === c.signer;
+    // the reply the signer gave on signing is its yes, in its own words
+    const own = itself && c.reply?.trim();
+    done.push(await settle(talks, { ...spec({ ...c, signer }, t.id),
+      about: t.question,
+      again: async () => ({ event: itself ? MENDED
+        : 'the seat above signed it as it stands' }),
+      read: own ? () => ({ settled: true, words: own })
+        : askOpener(c, itself) }));
   }
+  return done.find(rejected);
 }
 
 /** A ruling that says the document is not used. */
@@ -165,6 +175,7 @@ export function makeTalks(w, artifact, maker, base, deps,
   runAs = artifact) {
   const file = onOrder(deps, base, artifact);
   let signer = null;
+  let reply;
   let up = null;
   let remake = null;
   const ctx = (seat, doc) => ({ w, base, deps, artifact, runAs, maker,
@@ -193,15 +204,15 @@ export function makeTalks(w, artifact, maker, base, deps,
      * ruling's whole words. */
     remakes: (by) => { remake = by; },
     returnedBy: heard,
-    signedBy: (seat) => { signer = seat; },
+    signedBy: (seat, text) => { signer = seat; reply = text; },
     spent: async (seat, doc) => {
       try { return await spent(ctx(seat, doc)); } catch (e) {
         return { why: `make-talk: ${artifact}: ${e.message}` };
       }
     },
     end: (doc) => safely(async () => {
-      await signed(ctx(signer, doc));
-      const bad = file.talks.find(rejected);
+      const bad = await signed({ ...ctx(signer, doc), reply })
+        ?? file.talks.find(rejected);
       return bad ? heldByRuling(artifact, bad) : null;
     }),
   };

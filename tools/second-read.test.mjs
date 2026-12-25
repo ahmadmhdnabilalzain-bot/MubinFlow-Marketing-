@@ -26,7 +26,9 @@ const BRIEF = 'client-brief';
 // a fresh read is only wired with a seat that can end its talk (5dg)
 const SEAT = async (i) => (i.kind === 'review'
   ? { verdict: 'return', reasons: ['still says nobody is asked'] }
-  : { words: 'Understood.' });
+  : { words: 'Understood.',
+    ...(i.kind === 'rule' ? { stands: false } : {}),
+    ...(i.kind === 'have' ? { confirmed: true } : {}) });
 
 async function run(file, artifact, opts, session, secondRead,
   talkAsk = SEAT) {
@@ -171,7 +173,10 @@ test('a maker that would repeat itself follows the road', async () => {
     followed ? 'pass' : 'return', v, followed ? ['s3-1', 's4-1'] : [])
     .run(r));
   const b = await lastReturn('follow', ROAD,
-    () => [maker(5), signer(5), taken()], (o) => { order = o; }, reading);
+    () => [maker(5), signer(5), taken(),
+      // the one who returned it says so in its own words
+      says('{"settled":true,"words":"put right, I am content"}')],
+    (o) => { order = o; }, reading);
   assert.equal(b.code, 0, b.out);
   assert.equal(followed, true);
 });
