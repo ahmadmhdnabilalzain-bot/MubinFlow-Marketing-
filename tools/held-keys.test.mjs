@@ -37,7 +37,8 @@ test('4wa: a screen listed as held has a reason and waiting lines', () => {
   const gated = read('gated.json').gated;
   const lines = read('held.json').lines;
   const screens = Object.entries(read('held-list.json').screens);
-  assert.ok(screens.length > 0, 'no screen is held: delete this test');
+  assert.deepEqual(screens.map(([s]) => s).sort(),
+    ['/client/chat', '/start/social']);
   for (const [screen, d] of screens) {
     assert.ok(d.why.length > 20, `${screen} says why`);
     for (const g of d.groups) {

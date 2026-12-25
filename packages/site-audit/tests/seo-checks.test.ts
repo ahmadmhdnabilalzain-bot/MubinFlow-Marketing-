@@ -46,9 +46,9 @@ describe("S19: conversion checks", () => {
       .toBe(1);
   });
   it("names the maker who fixes it and claims no result", () => {
-    const cro = [...b.findings, ...g.findings]
-      .filter((x) => x.id.startsWith("cro-"));
-    expect(cro.length).toBeGreaterThan(0);
+    const cro = g.findings.filter((x) => x.id.startsWith("cro-"));
+    expect(cro.map((f) => f.id)).toEqual(expect.arrayContaining(
+      ["cro-cta-below-fold", "cro-form-long"]));
     for (const f of cro) {
       expect(f.owner).toBe("web-developer");
       expect(`${f.title} ${f.fix}`).not.toMatch(
