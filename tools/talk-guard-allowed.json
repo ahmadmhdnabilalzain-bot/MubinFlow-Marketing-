@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "file": "tools/approvals-live.mjs",
+  "line": "return { settled: true, words: 'I take the decision.' };",
+  "reason": "Scripted stand-in seats (file header): no agent is called."
+ },
+ {
+  "file": "tools/lib/hand-over.mjs",
+  "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
+  "reason": "The turn is the maker's reply; the literal is its instruction."
+ }
+]
