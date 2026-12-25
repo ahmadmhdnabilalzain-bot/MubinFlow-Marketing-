@@ -31690,6 +31690,20 @@
    ]
   },
   {
+   "id": "org/kept-by-owner.json:4",
+   "file": "org/kept-by-owner.json",
+   "line": 4,
+   "words": [
+    "\"What the owner said is never deleted (25 December ",
+    "2026).\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/kept-by-owner.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-map.json:956",
    "file": "org/knowledge-map.json",
    "line": 956,
@@ -31704,12 +31718,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3375",
+   "id": "org/knowledge-map.json:3251",
    "file": "org/knowledge-map.json",
-   "line": 3375,
+   "line": 3251,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"files the owner said are never deleted, not ",
+    "guidance\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31752,6 +31766,21 @@
    "id": "org/knowledge-map.json:3387",
    "file": "org/knowledge-map.json",
    "line": 3387,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3391",
+   "file": "org/knowledge-map.json",
+   "line": 3391,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36649,8 +36678,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/sector-bar-studies.test.mjs",
-    "tools/site-study-pass.test.mjs"
+    "tools/kept-by-owner.test.mjs",
+    "tools/sector-bar-studies.test.mjs"
    ]
   },
   {

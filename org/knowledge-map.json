@@ -3247,6 +3247,10 @@
    "why": "which actions each step takes: code data"
   },
   {
+   "match": "org/kept-by-owner.json",
+   "why": "files the owner said are never deleted, not guidance"
+  },
+  {
    "match": "org/action-sites.json",
    "why": "which call sites declare which actions"
   },
