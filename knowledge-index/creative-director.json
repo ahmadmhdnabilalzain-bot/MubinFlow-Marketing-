@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a3fd51a1b5",
+   "hash":"ha3fd51a1b5",
    "tags":[
    "frameworks","reads","playbooks","review","briefs","client","creative",
    "signing"
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "ambition-index.md",
-   "hash":"bd55e5c0be",
+   "hash":"hbd55e5c0be",
    "tags":[
    "ambition","library","direction","first","read","idea","index","best"
   ],"sections":[
@@ -25,7 +25,7 @@
   ]},
   {"file":
    "review-kits.md",
-   "hash":"3d1773d296",
+   "hash":"h3d1773d296",
    "tags":[
    "creative-director","frameworks","taste","skills","tokens",
    "critique-method","great-visual","gulf-cliches"
@@ -41,7 +41,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"6f2e51b2bd",
+   "hash":"h6f2e51b2bd",
    "tags":[
    "supports","title","https","published","publisher","retrieved","tier",
    "help"
@@ -216,7 +216,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3c155dd1cf",
+   "hash":"h3c155dd1cf",
    "tags":[
    "arabic","tools","check","fonts","text","pitfall","review","brand"
   ],"sections":[
@@ -235,7 +235,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"e291dae3e0",
+   "hash":"he291dae3e0",
    "tags":[
    "arabic","compliance","date","emirati","skill","client","reading",
    "uae-market"
@@ -256,7 +256,7 @@
  {"dir":"checklists","files":[
   {"file":
    "coaching-and-craft.md",
-   "hash":"87f6248e5d",
+   "hash":"h87f6248e5d",
    "tags":[
    "checks","fault","gate","named","note","real","case","coaching"
   ],"sections":[
@@ -267,7 +267,7 @@
   ]},
   {"file":
    "cultural-review.md",
-   "hash":"e61128a6a0",
+   "hash":"he61128a6a0",
    "tags":[
    "national","arabic","asset","escalate","every","imagery","person",
    "symbols"
@@ -280,7 +280,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"8cfedcec57",
+   "hash":"h8cfedcec57",
    "tags":[
    "arabic","name","claims","every","artifacts","client's","asset",
    "dates"
@@ -294,7 +294,7 @@
   ]},
   {"file":
    "review-agency-recommendation.md",
-   "hash":"2a4c533b0e",
+   "hash":"h2a4c533b0e",
    "tags":[
    "creative","client","signed","assessments","arabic","line","actions",
    "copy"
@@ -308,7 +308,7 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"81c85879bb",
+   "hash":"h81c85879bb",
    "tags":[
    "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
@@ -320,7 +320,7 @@
   ]},
   {"file":
    "script-review.md",
-   "hash":"58c8dc1274",
+   "hash":"h58c8dc1274",
    "tags":[
    "lines","every","script","seconds","words","lead","shape","body"
   ],"sections":[
@@ -330,7 +330,7 @@
   ]},
   {"file":
    "sign-assessments.md",
-   "hash":"9ce8890b6d",
+   "hash":"h9ce8890b6d",
    "tags":[
    "findings","page","line","looked","three","assessment","every","item"
   ],"sections":[
@@ -342,7 +342,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"c987130641",
+   "hash":"hc987130641",
    "tags":[
    "arabic","every","file","check","failed","field","piece","record"
   ],"sections":[
@@ -357,7 +357,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-review-decision.md",
-   "hash":"50a6e69f90",
+   "hash":"h50a6e69f90",
    "tags":[
    "name","check","item","line","price","reason","window","arabic"
   ],"sections":[
@@ -376,7 +376,7 @@
   ]},
   {"file":
    "jazeera-tiles-brief.md",
-   "hash":"ad8b5442f5",
+   "hash":"had8b5442f5",
    "tags":[
    "arabic","brief","budget","code","because","client","product","route"
   ],"sections":[
@@ -388,7 +388,7 @@
   ]},
   {"file":
    "najma-council-record.md",
-   "hash":"bc93a9aa3f",
+   "hash":"hbc93a9aa3f",
    "tags":[
    "claude-opus-lead","claude-second","claude-lead","anthropic","seconds",
    "vendor","bright-day","calm-room"
@@ -404,7 +404,7 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"d4509ea2c5",
+   "hash":"hd4509ea2c5",
    "tags":[
    "bean","order","page","concept","roasting","client","approved",
    "arabic"
@@ -427,7 +427,7 @@
   ]},
   {"file":
    "rimal-brand-guidelines.md",
-   "hash":"b73ec4d293",
+   "hash":"hb73ec4d293",
    "tags":[
    "arabic","rule","roasted","assets","client","colour","every","shows"
   ],"sections":[
@@ -449,7 +449,7 @@
   ]},
   {"file":
    "rimal-review-decision.md",
-   "hash":"0a4225b847",
+   "hash":"h0a4225b847",
    "tags":[
    "arabic","checked","pass","viewer's","evidence","found","report",
    "line"
@@ -469,7 +469,7 @@
   ]},
   {"file":
    "sahaab-creative-direction.md",
-   "hash":"ac5da03438",
+   "hash":"hac5da03438",
    "tags":[
    "arabic","question","book","clinic","answers","doctor","consultation",
    "skin"
@@ -492,7 +492,7 @@
   ]},
   {"file":
    "tharwa-creative-brief.md",
-   "hash":"4e6eeb93fe",
+   "hash":"h4e6eeb93fe",
    "tags":[
    "dates","rule","client","hessa","none","check","copywriter","line"
   ],"sections":[
@@ -524,7 +524,7 @@
   ]},
   {"file":
    "wadi-home-crisis.md",
-   "hash":"df1057493b",
+   "hash":"hdf1057493b",
    "tags":[
    "arabic","word","assets","method","check","other","record","comments"
   ],"sections":[
@@ -538,7 +538,7 @@
   ]},
   {"file":
    "zahra-concept-cards.md",
-   "hash":"737b6a0eee",
+   "hash":"h737b6a0eee",
    "tags":[
    "cards","client","rooms","items","long","nothing","open","priced"
   ],"sections":[
@@ -551,7 +551,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility-evaluation.md",
-   "hash":"ef3754e685",
+   "hash":"hef3754e685",
    "tags":[
    "random","sample","steps","view","page","structured","evaluating",
    "product"
@@ -566,7 +566,7 @@
   ]},
   {"file":
    "ad-format-library-2.md",
-   "hash":"70800d141c",
+   "hash":"h70800d141c",
    "tags":[
    "format","real","review","offer","check","compliance","file",
    "judgment"
@@ -584,7 +584,7 @@
   ]},
   {"file":
    "ad-format-library.md",
-   "hash":"3cc18c7855",
+   "hash":"h3cc18c7855",
    "tags":[
    "format","make","because","fits","works","product","angle","real"
   ],"sections":[
@@ -598,7 +598,7 @@
   ]},
   {"file":
    "ad-rejections.md",
-   "hash":"4bca80de72",
+   "hash":"h4bca80de72",
    "tags":[
    "replace","judgment","client","fake","read","real","name","rule"
   ],"sections":[
@@ -614,7 +614,7 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"02e43b56c5",
+   "hash":"h02e43b56c5",
    "tags":[
    "shot","real","attempts","content","generated","smart","tool","read"
   ],"sections":[
@@ -638,7 +638,7 @@
   ]},
   {"file":
    "brand-architecture.md",
-   "hash":"43aa8bec9d",
+   "hash":"h43aa8bec9d",
    "tags":[
    "brand","house","line","names","sub-brand","budget","client",
    "endorsed"
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "campaign-systems.md",
-   "hash":"5a5b403dbb",
+   "hash":"h5a5b403dbb",
    "tags":[
    "idea","assets","text","variants","versions","arabic","fixed","rules"
   ],"sections":[
@@ -674,7 +674,7 @@
   ]},
   {"file":
    "cg-render-critique.md",
-   "hash":"373c42d4ed",
+   "hash":"h373c42d4ed",
    "tags":[
    "scene","edge","model","light","picture","tells","render","checked"
   ],"sections":[
@@ -691,7 +691,7 @@
   ]},
   {"file":
    "coaching-makers.md",
-   "hash":"748fbe1b8e",
+   "hash":"h748fbe1b8e",
    "tags":[
    "fault","makers","note","work","coaching","brief","fits","round"
   ],"sections":[
@@ -714,7 +714,7 @@
   ]},
   {"file":
    "colour-accessibility.md",
-   "hash":"d195cde7de",
+   "hash":"hd195cde7de",
    "tags":[
    "text","palette","colour","pairs","teal","contrast","fails","ratio"
   ],"sections":[
@@ -733,7 +733,7 @@
   ]},
   {"file":
    "concept-routes.md",
-   "hash":"99bd8b4d02",
+   "hash":"h99bd8b4d02",
    "tags":[
    "route","ideas","brief","test","three","cliché","routes","fits"
   ],"sections":[
@@ -750,7 +750,7 @@
   ]},
   {"file":
    "craft-standards-awards.md",
-   "hash":"586a17066b",
+   "hash":"h586a17066b",
    "tags":[
    "work","idea","film","line","read","results","case","craft"
   ],"sections":[
@@ -771,7 +771,7 @@
   ]},
   {"file":
    "creative-operations.md",
-   "hash":"2f00ba3255",
+   "hash":"h2f00ba3255",
    "tags":[
    "rounds","client","asset","note","review","file","approval","versions"
   ],"sections":[
@@ -789,7 +789,7 @@
   ]},
   {"file":
    "critique-method.md",
-   "hash":"637b407270",
+   "hash":"h637b407270",
    "tags":[
    "round","brief","note","asset","check","size","first","line"
   ],"sections":[
@@ -806,7 +806,7 @@
   ]},
   {"file":
    "cultural-sensitivity.md",
-   "hash":"12fb91bf39",
+   "hash":"h12fb91bf39",
    "tags":[
    "client","flag","national","ramadan","symbols","avoid","shows",
    "arabic"
@@ -828,7 +828,7 @@
   ]},
   {"file":
    "distinctive-assets.md",
-   "hash":"bccd5bebf9",
+   "hash":"hbccd5bebf9",
    "tags":[
    "assets","brand","colour","logo","linked","uniqueness","fame","test"
   ],"sections":[
@@ -847,7 +847,7 @@
   ]},
   {"file":
    "first-time-right.md",
-   "hash":"d39265a92a",
+   "hash":"hd39265a92a",
    "tags":[
    "client","brief","direction","preview","never","step","approves",
    "piece"
@@ -862,7 +862,7 @@
   ]},
   {"file":
    "handling-client-notes.md",
-   "hash":"e555079ddc",
+   "hash":"he555079ddc",
    "tags":[
    "notes","brief","moves","rounds","client","date","line","answers"
   ],"sections":[
@@ -887,7 +887,7 @@
   ]},
   {"file":
    "hero-film-craft.md",
-   "hash":"a2756ae475",
+   "hash":"ha2756ae475",
    "tags":[
    "shot","frames","film","frame","reads","hold","table","card"
   ],"sections":[
@@ -908,7 +908,7 @@
   ]},
   {"file":
    "honest-picture.md",
-   "hash":"1a31765eb9",
+   "hash":"h1a31765eb9",
    "tags":[
    "real","label","never","picture","scene","generated","person","shows"
   ],"sections":[
@@ -926,7 +926,7 @@
   ]},
   {"file":
    "idea-evaluation.md",
-   "hash":"42b81b3681",
+   "hash":"h42b81b3681",
    "tags":[
    "ideas","gates","tests","brand","scores","three","line","budget"
   ],"sections":[
@@ -946,7 +946,7 @@
   ]},
   {"file":
    "imagery-motion.md",
-   "hash":"6c10349e9b",
+   "hash":"h6c10349e9b",
    "tags":[
    "second","motion","product","assets","fits","imagery","direction",
    "framing"
@@ -966,7 +966,7 @@
   ]},
   {"file":
    "logo-identity.md",
-   "hash":"37cd9e679c",
+   "hash":"h37cd9e679c",
    "tags":[
    "mark","logo","arabic","name","sizes","dots","least","stroke"
   ],"sections":[
@@ -989,7 +989,7 @@
   ]},
   {"file":
    "long-and-short.md",
-   "hash":"4c3e62f4a6",
+   "hash":"h4c3e62f4a6",
    "tags":[
    "brand","assets","build","activation","split","offers","creative",
    "client"
@@ -1008,7 +1008,7 @@
   ]},
   {"file":
    "minimum-line-widths.md",
-   "hash":"b7b8b14b5b",
+   "hash":"hb7b8b14b5b",
    "tags":[
    "floors","stroke","mark","pixel","line","banner","brand","device"
   ],"sections":[
@@ -1026,7 +1026,7 @@
   ]},
   {"file":
    "ownable-idea-and-hero-story.md",
-   "hash":"e101ef5cdc",
+   "hash":"he101ef5cdc",
    "tags":[
    "test","work","device","hero","idea","story","turn","brand"
   ],"sections":[
@@ -1043,7 +1043,7 @@
   ]},
   {"file":
    "platform-native-creative.md",
-   "hash":"41013dec3d",
+   "hash":"h41013dec3d",
    "tags":[
    "second","platforms","first","hook","piece","read","same","sound"
   ],"sections":[
@@ -1062,7 +1062,7 @@
   ]},
   {"file":
    "pre-testing.md",
-   "hash":"797e1c5a86",
+   "hash":"h797e1c5a86",
    "tags":[
    "test","reading","brand","buyers","decision","panel","record",
    "audience"
@@ -1082,7 +1082,7 @@
   ]},
   {"file":
    "production-budgets.md",
-   "hash":"bb89986dd8",
+   "hash":"hbb89986dd8",
    "tags":[
    "scope","budgets","client","effort","plan","refused","check",
    "generated"
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "production-quotes.md",
-   "hash":"f0432f465b",
+   "hash":"hf0432f465b",
    "tags":[
    "reserve","parts","scope","cropped","open","cut-down","film","plan"
   ],"sections":[
@@ -1125,7 +1125,7 @@
   ]},
   {"file":
    "ramadan-copy.md",
-   "hash":"529a87fdb1",
+   "hash":"h529a87fdb1",
    "tags":[
    "line","fits","ramadan","fasting","greeting","compliance","first",
    "arabic"
@@ -1141,7 +1141,7 @@
   ]},
   {"file":
    "ramadan-image.md",
-   "hash":"5b754d9db4",
+   "hash":"h5b754d9db4",
    "tags":[
    "brand","charity","fits","food","hero","idea","show","giving"
   ],"sections":[
@@ -1158,7 +1158,7 @@
   ]},
   {"file":
    "ramadan-phases.md",
-   "hash":"c57707a288",
+   "hash":"hc57707a288",
    "tags":[
    "month","last","nights","asset","tone","days","first","announcement"
   ],"sections":[
@@ -1174,7 +1174,7 @@
   ]},
   {"file":
    "ramadan-sound.md",
-   "hash":"cf4bc12ec5",
+   "hash":"hcf4bc12ec5",
    "tags":[
    "sound","music","room","frames","film","silence","tone","licence"
   ],"sections":[
@@ -1191,7 +1191,7 @@
   ]},
   {"file":
    "reference-analysis.md",
-   "hash":"5e03be2d5b",
+   "hash":"h5e03be2d5b",
    "tags":[
    "reference","principle","work","frame","brief","line","assets","board"
   ],"sections":[
@@ -1209,7 +1209,7 @@
   ]},
   {"file":
    "scope-and-automated-review.md",
-   "hash":"06549b47a8",
+   "hash":"h06549b47a8",
    "tags":[
    "line","person","reads","check","scope","second","foreign","reader"
   ],"sections":[
@@ -1226,7 +1226,7 @@
   ]},
   {"file":
    "sector-fmcg.md",
-   "hash":"273762e59a",
+   "hash":"h273762e59a",
    "tags":[
    "pack","brands","assets","shelf","buys","arabic","marketplace","read"
   ],"sections":[
@@ -1244,7 +1244,7 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"7d73f8f403",
+   "hash":"h7d73f8f403",
    "tags":[
    "entity","national","service","client","policy","date","identity",
    "language"
@@ -1264,7 +1264,7 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"b7f27a0534",
+   "hash":"hb7f27a0534",
    "tags":[
    "room","bookings","creative","family","food","sells","rules","alcohol"
   ],"sections":[
@@ -1282,7 +1282,7 @@
   ]},
   {"file":
    "sector-luxury.md",
-   "hash":"09ca44a352",
+   "hash":"h09ca44a352",
    "tags":[
    "luxury","house","arabic","branded","craft","gift","heritage","price"
   ],"sections":[
@@ -1300,7 +1300,7 @@
   ]},
   {"file":
    "sector-technology.md",
-   "hash":"2ff67b2fa4",
+   "hash":"h2ff67b2fa4",
    "tags":[
    "products","screen","real","shows","picture","read","tell","software"
   ],"sections":[
@@ -1315,7 +1315,7 @@
   ]},
   {"file":
    "short-form-loudness.md",
-   "hash":"1b498a3c35",
+   "hash":"h1b498a3c35",
    "tags":[
    "loudness","maximum","programme","sheet","short-term","lufs","second",
    "limit"
@@ -1331,7 +1331,7 @@
   ]},
   {"file":
    "signoff-dates-and-fixed-slots.md",
-   "hash":"0cd4196106",
+   "hash":"h0cd4196106",
    "tags":[
    "dates","working","calendar","hours","days","approver","closure",
    "counting"
@@ -1347,7 +1347,7 @@
   ]},
   {"file":
    "single-minded-proposition.md",
-   "hash":"6d525d2b0d",
+   "hash":"h6d525d2b0d",
    "tags":[
    "proposition","claim","idea","insight","tension","test","brand",
    "brief"
@@ -1365,7 +1365,7 @@
   ]},
   {"file":
    "small-budget-ideas.md",
-   "hash":"b53c7a1f02",
+   "hash":"hb53c7a1f02",
    "tags":[
    "trays","spend","target","cent","client","break-even","budget",
    "orders"
@@ -1386,7 +1386,7 @@
   ]},
   {"file":
    "story-structures.md",
-   "hash":"52d84f3be8",
+   "hash":"h52d84f3be8",
    "tags":[
    "seconds","story","brand","turn","first","payoff","sound","needs"
   ],"sections":[
@@ -1408,7 +1408,7 @@
   ]},
   {"file":
    "typography-arabic-latin.md",
-   "hash":"aefc751842",
+   "hash":"haefc751842",
    "tags":[
    "arabic","latin","line","height","text","size","weights","match"
   ],"sections":[
@@ -1429,7 +1429,7 @@
   ]},
   {"file":
    "web-hero-direction.md",
-   "hash":"0143da34d5",
+   "hash":"h0143da34d5",
    "tags":[
    "hero","picture","crop","phone","first","text","words","arabic"
   ],"sections":[
@@ -1446,7 +1446,7 @@
  {"dir":"library/ambition","files":[
   {"file":
    "before-after-ideas.md",
-   "hash":"3fef8c530c",
+   "hash":"h3fef8c530c",
    "tags":[
    "picture","pass","second","real","date","every","wording","face"
   ],"sections":[
@@ -1467,7 +1467,7 @@
   ]},
   {"file":
    "direction-self-check.md",
-   "hash":"7a0bb2baa8",
+   "hash":"h7a0bb2baa8",
    "tags":[
    "five","route","test","questions","claim","company","idea","note"
   ],"sections":[
@@ -1481,7 +1481,7 @@
   ]},
   {"file":
    "how-the-best-direct.md",
-   "hash":"a88815637e",
+   "hash":"ha88815637e",
    "tags":[
    "read","idea","leaders","product","borrow","first","line","moves"
   ],"sections":[
@@ -1495,7 +1495,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"ac3742534a",
+   "hash":"hac3742534a",
    "tags":[
    "direction","ambition-index","files","ambition","before-after-ideas",
    "best","check","direction-self-check"
@@ -1504,7 +1504,7 @@
   ]},
   {"file":
    "make-big-then-check.md",
-   "hash":"b60335444d",
+   "hash":"hb60335444d",
    "tags":[
    "brief","route","picture","check","client","read","rule","ambition"
   ],"sections":[
@@ -1519,7 +1519,7 @@
  {"dir":"library/j1","files":[
   {"file":
    "brief-a-craft-direction.md",
-   "hash":"097b86fb12",
+   "hash":"h097b86fb12",
    "tags":[
    "craft","brief","studio","delivery","legal","must-haves","never",
    "piece"
@@ -1540,7 +1540,7 @@
   ]},
   {"file":
    "cgi-vfx-direction.md",
-   "hash":"649cf925e7",
+   "hash":"h649cf925e7",
    "tags":[
    "render","frame","product","fits","light","look","change","costs"
   ],"sections":[
@@ -1556,7 +1556,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"898694b989",
+   "hash":"h898694b989",
    "tags":[
    "brief","five","sources","tests","craft","direction","file","here"
   ],"sections":[
@@ -1568,7 +1568,7 @@
   ]},
   {"file":
    "insight-mining.md",
-   "hash":"f950837f38",
+   "hash":"hf950837f38",
    "tags":[
    "interviews","want","count","diaries","insight","answer","data",
    "people"
@@ -1586,7 +1586,7 @@
   ]},
   {"file":
    "motion-direction.md",
-   "hash":"44e1436d5d",
+   "hash":"h44e1436d5d",
    "tags":[
    "motion","fits","seconds","flashes","animation","needs","slow","time"
   ],"sections":[
@@ -1602,7 +1602,7 @@
   ]},
   {"file":
    "photo-direction.md",
-   "hash":"c366c0eb4c",
+   "hash":"hc366c0eb4c",
    "tags":[
    "client's","generated","real","brief","light","photographs","colour",
    "frame"
@@ -1618,7 +1618,7 @@
   ]},
   {"file":
    "positioning.md",
-   "hash":"a81d73c6d5",
+   "hash":"ha81d73c6d5",
    "tags":[
    "tested","position","brand","frame","category","buyers","claim","fits"
   ],"sections":[
@@ -1638,7 +1638,7 @@
   ]},
   {"file":
    "set-and-suite-practice.md",
-   "hash":"e6efdf9281",
+   "hash":"he6efdf9281",
    "tags":[
    "reviewing","films","grade","lock","note","suite","never","reads"
   ],"sections":[
@@ -1653,7 +1653,7 @@
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"304bf5dd8f",
+   "hash":"h304bf5dd8f",
    "tags":[
    "music","sound","voice","loudness","carry","fits","generated",
    "library"
@@ -1672,7 +1672,7 @@
  {"dir":"library/j9","files":[
   {"file":
    "choosing.md",
-   "hash":"fb9f962168",
+   "hash":"hfb9f962168",
    "tags":[
    "file","claims","idea","read","green","line","budget","choosing"
   ],"sections":[
@@ -1684,7 +1684,7 @@
   ]},
   {"file":
    "creative-ethics.md",
-   "hash":"44e39df1a9",
+   "hash":"h44e39df1a9",
    "tags":[
    "real","decline","date","offer","claim","method","child","compliance"
   ],"sections":[
@@ -1699,7 +1699,7 @@
   ]},
   {"file":
    "dynamic-creative.md",
-   "hash":"7b073a0c0d",
+   "hash":"h7b073a0c0d",
    "tags":[
    "rules","price","feeds","method","checks","dynamic","offer","product"
   ],"sections":[
@@ -1715,7 +1715,7 @@
   ]},
   {"file":
    "green-claims.md",
-   "hash":"8496907ae9",
+   "hash":"h8496907ae9",
    "tags":[
    "claims","green","compliance","method","evidence","holds","rule",
    "whole"
@@ -1732,7 +1732,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0196201c6d",
+   "hash":"h0196201c6d",
    "tags":[
    "sources","beyond","choosing","claims","creative","platforms",
    "representation","responsibility"
@@ -1744,7 +1744,7 @@
   ]},
   {"file":
    "media-neutral-ideation.md",
-   "hash":"e80bb9d332",
+   "hash":"he80bb9d332",
    "tags":[
    "limbs","channel","idea","method","integrated","reach","spine",
    "behaviour"
@@ -1761,7 +1761,7 @@
   ]},
   {"file":
    "playbook-platform-brief.md",
-   "hash":"b72680d5d9",
+   "hash":"hb72680d5d9",
    "tags":[
    "claim","brief","pass","gate","idea","hand-in","platform","read"
   ],"sections":[
@@ -1778,7 +1778,7 @@
   ]},
   {"file":
    "representation.md",
-   "hash":"4a134f4e97",
+   "hash":"h4a134f4e97",
    "tags":[
    "casting","roles","emiratis","method","people","speaks","audience",
    "brief"
@@ -1795,7 +1795,7 @@
   ]},
   {"file":
    "sector-codes-health-finance.md",
-   "hash":"9d4270e262",
+   "hash":"h9d4270e262",
    "tags":[
    "rules","claims","compliance","first","approved","clinic","licence",
    "read"
@@ -1811,7 +1811,7 @@
   ]},
   {"file":
    "sector-codes-property-auto.md",
-   "hash":"d8d1a4e243",
+   "hash":"hd8d1a4e243",
    "tags":[
    "rules","claims","permits","real","render","plan","test","buys"
   ],"sections":[
@@ -1823,7 +1823,7 @@
   ]},
   {"file":
    "sector-codes-retail.md",
-   "hash":"7d5e74ea8e",
+   "hash":"h7d5e74ea8e",
    "tags":[
    "price","delivery","method","product","check","claims","offer","sale"
   ],"sections":[
@@ -1842,7 +1842,7 @@
   ]},
   {"file":
    "uae-season-codes.md",
-   "hash":"159992f6dd",
+   "hash":"h159992f6dd",
    "tags":[
    "dates","tone","seasons","flag","image","national","offer","sale"
   ],"sections":[
@@ -1862,7 +1862,7 @@
   ]},
   {"file":
    "web-direction.md",
-   "hash":"f6d7f88a50",
+   "hash":"hf6d7f88a50",
    "tags":[
    "read","screen","arabic","page","seconds","action","book","build"
   ],"sections":[
@@ -1877,7 +1877,7 @@
  {"dir":"library/m15","files":[
   {"file":
    "asset-libraries-and-ai.md",
-   "hash":"05ba5edd3e",
+   "hash":"h05ba5edd3e",
    "tags":[
    "picture","assets","record","boards","file","made","generated","stock"
   ],"sections":[
@@ -1891,7 +1891,7 @@
   ]},
   {"file":
    "copy-direction.md",
-   "hash":"eda241e5cb",
+   "hash":"heda241e5cb",
    "tags":[
    "line","words","reading","copy","arabic","checks","english","review"
   ],"sections":[
@@ -1908,7 +1908,7 @@
   ]},
   {"file":
    "design-and-whiteboard-tools.md",
-   "hash":"89b513c1b4",
+   "hash":"h89b513c1b4",
    "tags":[
    "boards","tools","file","free","layouts","client","export","fits"
   ],"sections":[
@@ -1924,7 +1924,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"50cc0d093f",
+   "hash":"h50cc0d093f",
    "tags":[
    "lines","tools","review","script","sources","assets","check",
    "excalidraw"
@@ -1938,7 +1938,7 @@
   ]},
   {"file":
    "playbook-line-review.md",
-   "hash":"97d3bfe892",
+   "hash":"h97d3bfe892",
    "tags":[
    "lines","arabic","read","check","note","review","english","script"
   ],"sections":[
@@ -1953,7 +1953,7 @@
   ]},
   {"file":
    "playbook-route-for-brief.md",
-   "hash":"b60e1d233a",
+   "hash":"hb60e1d233a",
    "tags":[
    "route","client","packs","budget","misfit","note","brief","chosen"
   ],"sections":[
@@ -1968,7 +1968,7 @@
   ]},
   {"file":
    "playbook-tools-and-asset-record.md",
-   "hash":"7cc762969a",
+   "hash":"h7cc762969a",
    "tags":[
    "asset","tools","record","file","client's","client","board","every"
   ],"sections":[
@@ -1983,7 +1983,7 @@
   ]},
   {"file":
    "review-and-annotation.md",
-   "hash":"25f154d4e0",
+   "hash":"h25f154d4e0",
    "tags":[
    "notes","free","fits","version","comment","frame","members","needs"
   ],"sections":[
@@ -1999,7 +1999,7 @@
   ]},
   {"file":
    "route-choice.md",
-   "hash":"ceb17b1716",
+   "hash":"hceb17b1716",
    "tags":[
    "route","framework","brief","generation","production","choosing",
    "client","exact"
@@ -2018,7 +2018,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"4133f6236a",
+   "hash":"h4133f6236a",
    "tags":[
    "arabic","assets","guidelines","logo","rule","brand","page","client"
   ],"sections":[
@@ -2039,7 +2039,7 @@
   ]},
   {"file":
    "brand-voice-messaging.md",
-   "hash":"92e6db5e30",
+   "hash":"h92e6db5e30",
    "tags":[
    "voice","brand","arabic","customer","messaging","done","line","proof"
   ],"sections":[
@@ -2058,7 +2058,7 @@
   ]},
   {"file":
    "client-presentation.md",
-   "hash":"0fffa4cac2",
+   "hash":"h0fffa4cac2",
    "tags":[
    "client","notes","decision","show","work","idea","strategy","account"
   ],"sections":[
@@ -2079,7 +2079,7 @@
   ]},
   {"file":
    "consistency-governance.md",
-   "hash":"2c2f065ecb",
+   "hash":"h2c2f065ecb",
    "tags":[
    "assets","audit","channels","fits","review","rule","agency","client"
   ],"sections":[
@@ -2097,7 +2097,7 @@
   ]},
   {"file":
    "creative-brief.md",
-   "hash":"805774cfe7",
+   "hash":"h805774cfe7",
    "tags":[
    "brief","done","lines","count","listed","proposition","arabic","claim"
   ],"sections":[
@@ -2116,7 +2116,7 @@
   ]},
   {"file":
    "creative-crisis.md",
-   "hash":"0cd56fcc56",
+   "hash":"h0cd56fcc56",
    "tags":[
    "arabic","pass","statement","client","comments","record","client's",
    "check"
@@ -2139,7 +2139,7 @@
   ]},
   {"file":
    "creative-direction.md",
-   "hash":"1b37d6e625",
+   "hash":"h1b37d6e625",
    "tags":[
    "idea","fits","done","frameworks","territories","three","creative",
    "execution"
@@ -2160,7 +2160,7 @@
   ]},
   {"file":
    "creative-testing.md",
-   "hash":"c4ca010279",
+   "hash":"hc4ca010279",
    "tags":[
    "testing","format","brand","read","metric","hook","plan","angle"
   ],"sections":[
@@ -2184,7 +2184,7 @@
   ]},
   {"file":
    "meeting-creative-review.md",
-   "hash":"84e566e8a3",
+   "hash":"h84e566e8a3",
    "tags":[
    "line","notes","maker","piece","score","sheet","decision","evidence"
   ],"sections":[
@@ -2207,7 +2207,7 @@
   ]},
   {"file":
    "meeting-ideas.md",
-   "hash":"41571d68d4",
+   "hash":"h41571d68d4",
    "tags":[
    "ideas","round","brief","first","route","routes","attendee","judging"
   ],"sections":[
@@ -2230,7 +2230,7 @@
   ]},
   {"file":
    "production-direction.md",
-   "hash":"fa9a0ca18c",
+   "hash":"hfa9a0ca18c",
    "tags":[
    "frameworks","production","assets","client's","consent","film","shot",
    "cut-down"
@@ -2249,7 +2249,7 @@
   ]},
   {"file":
    "ramadan-and-eid-creative.md",
-   "hash":"1017f22966",
+   "hash":"h1017f22966",
    "tags":[
    "idea","asset","frameworks","brief","fits","brand","done","client"
   ],"sections":[
@@ -2268,7 +2268,7 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"6bf98c9d34",
+   "hash":"h6bf98c9d34",
    "tags":[
    "note","sign","changes","fail","files","brief","decline","order"
   ],"sections":[
@@ -2287,7 +2287,7 @@
   ]},
   {"file":
    "rights-clearance.md",
-   "hash":"bee9dbd62f",
+   "hash":"hbee9dbd62f",
    "tags":[
    "consent","licence","done","form","rights","person","signed","work"
   ],"sections":[
@@ -2306,7 +2306,7 @@
   ]},
   {"file":
    "strategy-brand-review.md",
-   "hash":"04863c3ad0",
+   "hash":"h04863c3ad0",
    "tags":[
    "strategy","review","line","check","pillars","account","brand",
    "change"
@@ -2325,7 +2325,7 @@
   ]},
   {"file":
    "the-ambition-bar.md",
-   "hash":"ac1be98f94",
+   "hash":"hac1be98f94",
    "tags":[
    "tests","concept","rules","check","company","fails","first","idea"
   ],"sections":[
@@ -2344,7 +2344,7 @@
   ]},
   {"file":
    "website-concept-pictures.md",
-   "hash":"f45073d7a1",
+   "hash":"hf45073d7a1",
    "tags":[
    "concept","five","picture","client","never","approved","loop","chosen"
   ],"sections":[
@@ -2358,7 +2358,7 @@
  {"dir":"templates","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"1ec2b86e19",
+   "hash":"h1ec2b86e19",
    "tags":[
    "rule","line","client","arabic","name","pairs","colours","version"
   ],"sections":[
@@ -2366,7 +2366,7 @@
   ]},
   {"file":
    "concept-cards.md",
-   "hash":"d044642161",
+   "hash":"hd044642161",
    "tags":[
    "card","client","picks","shown","signed","brief","checks","client's"
   ],"sections":[
@@ -2374,7 +2374,7 @@
   ]},
   {"file":
    "council-record.md",
-   "hash":"4cc7bf13f4",
+   "hash":"h4cc7bf13f4",
    "tags":[
    "draft","concept","council","five","least","members","record","sector"
   ],"sections":[
@@ -2382,7 +2382,7 @@
   ]},
   {"file":
    "creative-brief.md",
-   "hash":"9c985e358c",
+   "hash":"h9c985e358c",
    "tags":[
    "asset","dates","brief","line","name","claims","client","hook"
   ],"sections":[
@@ -2391,7 +2391,7 @@
   ]},
   {"file":
    "creative-direction.md",
-   "hash":"af1eaa2672",
+   "hash":"haf1eaa2672",
    "tags":[
    "yyyy-mm-dd","client","line","name","asset","fixed","metric",
    "territory"
@@ -2400,7 +2400,7 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"38c812f91f",
+   "hash":"h38c812f91f",
    "tags":[
    "review","signed","answers","decision","fails","field","line",
    "yyyy-mm-dd"
@@ -2409,7 +2409,7 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"0b8bfde7c8",
+   "hash":"h0b8bfde7c8",
    "tags":[
    "concept","client","five","page","approves","never","shown","pictures"
   ],"sections":[

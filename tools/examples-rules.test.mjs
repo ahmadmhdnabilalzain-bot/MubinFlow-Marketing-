@@ -11,6 +11,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // Every page that shows or fills a whole website (LEDGER 5bb).
 export const isSite = (text) =>
   /^# .*\(`(website-concept|website-build|landing-page-build)`\)$/m.test(text)
+  || /^# Website motion \(`website-motion`\)$/m.test(text)
   || /^Artifact id `(website-build|landing-page-build)`/m.test(text)
   || /^# Template: website-concept$/m.test(text);
 const DEPTH = new RegExp('^[- ]*Depth[^:\\n]{0,30}:[^\\n]*'

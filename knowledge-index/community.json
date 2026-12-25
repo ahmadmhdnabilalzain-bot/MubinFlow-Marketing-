@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"29bc8301a7",
+   "hash":"h29bc8301a7",
    "tags":[
    "frameworks","read","replies","playbooks","reviews","examples","rules",
    "comments"
@@ -24,7 +24,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d72c9d74ef",
+   "hash":"hd72c9d74ef",
    "tags":[
    "support","published","publisher","retrieved","tiers","title","https",
    "help"
@@ -133,7 +133,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"887f35fdd4",
+   "hash":"h887f35fdd4",
    "tags":[
    "reply","comments","words","held","message","platform","read","tools"
   ],"sections":[
@@ -149,7 +149,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"e0150459bd",
+   "hash":"he0150459bd",
    "tags":[
    "reply","arabic","client","pack","answering","compliance","customers",
    "judgment"
@@ -166,7 +166,7 @@
  {"dir":"checklists","files":[
   {"file":
    "community-rules-review.md",
-   "hash":"4fde28fb60",
+   "hash":"h4fde28fb60",
    "tags":[
    "review","rules","date","arabic","class","client","hours","reply"
   ],"sections":[
@@ -174,7 +174,7 @@
   ]},
   {"file":
    "engagement-log-review.md",
-   "hash":"3e4e26e4c7",
+   "hash":"h3e4e26e4c7",
    "tags":[
    "items","time","every","counted","name","number","open","owner"
   ],"sections":[
@@ -182,7 +182,7 @@
   ]},
   {"file":
    "moderation-action.md",
-   "hash":"2f134c859a",
+   "hash":"h2f134c859a",
    "tags":[
    "action","hide","block","comment","delete","first","live","read"
   ],"sections":[
@@ -191,7 +191,7 @@
   ]},
   {"file":
    "reply-before-sending.md",
-   "hash":"5b0dde3ed1",
+   "hash":"h5b0dde3ed1",
    "tags":[
    "reply","class","person","client","comment","line","person's",
    "sending"
@@ -202,7 +202,7 @@
  {"dir":"examples","files":[
   {"file":
    "arabizi-refund-complaint.md",
-   "hash":"fbe33aae33",
+   "hash":"hfbe33aae33",
    "tags":[
    "arabic","reply","money","reads","client","complaint","editor","level"
   ],"sections":[
@@ -212,7 +212,7 @@
   ]},
   {"file":
    "clinic-replies-sahra.md",
-   "hash":"affe4adbf7",
+   "hash":"haffe4adbf7",
    "tags":[
    "replies","class","level","clinic","review","contact","stars","health"
   ],"sections":[
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "community-rules-daleel.md",
-   "hash":"fbc1d338e6",
+   "hash":"hfbc1d338e6",
    "tags":[
    "khalid","rules","line","reviews","hours","mariam","reply","hide"
   ],"sections":[
@@ -235,7 +235,7 @@
   ]},
   {"file":
    "community-rules-rimal.md",
-   "hash":"6111e47fc9",
+   "hash":"h6111e47fc9",
    "tags":[
    "reply","rules","account","line","hide","layla","manager","omar"
   ],"sections":[
@@ -250,7 +250,7 @@
   ]},
   {"file":
    "conflicting-orders-night-delivery.md",
-   "hash":"0652daef85",
+   "hash":"h0652daef85",
    "tags":[
    "comment","hide","owner","late","orders","update","courier","delivery"
   ],"sections":[
@@ -260,7 +260,7 @@
   ]},
   {"file":
    "copied-post-surge-zahra.md",
-   "hash":"51fed51668",
+   "hash":"h51fed51668",
    "tags":[
    "order","customer","file","account","coordinated","days","followers",
    "minute"
@@ -272,7 +272,7 @@
   ]},
   {"file":
    "cover-budget-hibr.md",
-   "hash":"feadff466f",
+   "hash":"hfeadff466f",
    "tags":[
    "evening","window","afternoon","emergency","items","minutes","misses",
    "complaint"
@@ -285,7 +285,7 @@
   ]},
   {"file":
    "cover-hours-nadra-optics.md",
-   "hash":"6088e03b1f",
+   "hash":"h6088e03b1f",
    "tags":[
    "hours","week","list","alerts","check","contact","cover","funds"
   ],"sections":[
@@ -298,7 +298,7 @@
   ]},
   {"file":
    "engagement-log-rimal.md",
-   "hash":"f7d1e235d6",
+   "hash":"hf7d1e235d6",
    "tags":[
    "instagram","replied","items","escalated","report","question","client",
    "account-manager"
@@ -313,7 +313,7 @@
   ]},
   {"file":
    "engagement-log-sahaab.md",
-   "hash":"e1b90182ba",
+   "hash":"he1b90182ba",
    "tags":[
    "instagram","replied","escalated","hours","items","machine","minutes",
    "booking"
@@ -328,7 +328,7 @@
   ]},
   {"file":
    "incident-run-sheet-rihla.md",
-   "hash":"7337d5b50c",
+   "hash":"h7337d5b50c",
    "tags":[
    "level","owner","route","action","coaches","post","facts","answered"
   ],"sections":[
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "religion-error-post-nahla.md",
-   "hash":"f254511a23",
+   "hash":"hf254511a23",
    "tags":[
    "line","class","post","action","arabic","draft","public","reel"
   ],"sections":[
@@ -352,7 +352,7 @@
   ]},
   {"file":
    "replies-worked-tharwa.md",
-   "hash":"5a14e4797a",
+   "hash":"h5a14e4797a",
    "tags":[
    "replies","question","comment","class","public","thank","advice",
    "arabic"
@@ -369,7 +369,7 @@
   ]},
   {"file":
    "review-strike-dental.md",
-   "hash":"1bf27df376",
+   "hash":"h1bf27df376",
    "tags":[
    "wait","both","clean","clinic","look","review","step","times"
   ],"sections":[
@@ -379,7 +379,7 @@
   ]},
   {"file":
    "sample-hidden-comments-farha.md",
-   "hash":"9f01dc156b",
+   "hash":"h9f01dc156b",
    "tags":[
    "comments","sample","hidden","read","complaints","share","cent",
    "level"
@@ -392,7 +392,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "affected-families-script.md",
-   "hash":"a2c374370b",
+   "hash":"ha2c374370b",
    "tags":[
    "line","number","route","time","names","person","answers","family"
   ],"sections":[
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "arabic-english-mixed.md",
-   "hash":"98033c8c93",
+   "hash":"h98033c8c93",
    "tags":[
    "arabic","replies","line","read","complaint","language","english",
    "name"
@@ -429,7 +429,7 @@
   ]},
   {"file":
    "clinic-review-replies.md",
-   "hash":"d0937f145d",
+   "hash":"hd0937f145d",
    "tags":[
    "review","replies","wait","arabic","team","clinic","patient","thank"
   ],"sections":[
@@ -449,7 +449,7 @@
   ]},
   {"file":
    "collab-and-live-comments.md",
-   "hash":"80be7ac785",
+   "hash":"h80be7ac785",
    "tags":[
    "comments","hide","owner","post","live","reply","accounts","read"
   ],"sections":[
@@ -464,7 +464,7 @@
   ]},
   {"file":
    "contact-hours-matrix-and-cover-gap.md",
-   "hash":"d26eb6e0d1",
+   "hash":"hd26eb6e0d1",
    "tags":[
    "hours","duty","line","client's","alert","answers","matrix","reply"
   ],"sections":[
@@ -480,7 +480,7 @@
   ]},
   {"file":
    "cover-budget-and-honest-figure.md",
-   "hash":"d6a0f19fb8",
+   "hash":"hd6a0f19fb8",
    "tags":[
    "hour","figure","windows","first","class","cover","inside","block"
   ],"sections":[
@@ -502,7 +502,7 @@
   ]},
   {"file":
    "escalation-speed.md",
-   "hash":"9448f16d30",
+   "hash":"h9448f16d30",
    "tags":[
    "levels","account","alert","line","names","public","manager","minutes"
   ],"sections":[
@@ -523,7 +523,7 @@
   ]},
   {"file":
    "holding-lines.md",
-   "hash":"8b06eca223",
+   "hash":"h8b06eca223",
    "tags":[
    "lines","time","person","reply","contact","names","message","thank"
   ],"sections":[
@@ -547,7 +547,7 @@
   ]},
   {"file":
    "holding-statement.md",
-   "hash":"aeb2c4535b",
+   "hash":"haeb2c4535b",
    "tags":[
    "posts","facts","statement","arabic","time","confirmed","update",
    "checking"
@@ -562,7 +562,7 @@
   ]},
   {"file":
    "idempotency-and-retries.md",
-   "hash":"1840b9fdcb",
+   "hash":"h1840b9fdcb",
    "tags":[
    "retry","reply","read","action","call","s32408","same","text"
   ],"sections":[
@@ -575,7 +575,7 @@
   ]},
   {"file":
    "impersonators-and-fraud-accounts.md",
-   "hash":"a2f28d0a43",
+   "hash":"ha2f28d0a43",
    "tags":[
    "accounts","comment","asks","bank","client","fake","line","money"
   ],"sections":[
@@ -589,7 +589,7 @@
   ]},
   {"file":
    "incident-conflicting-orders.md",
-   "hash":"45c91a9a69",
+   "hash":"h45c91a9a69",
    "tags":[
    "time","comments","ledger","line","nothing","written","cause","delete"
   ],"sections":[
@@ -604,7 +604,7 @@
   ]},
   {"file":
    "incident-run-sheet.md",
-   "hash":"efe4f54fff",
+   "hash":"hefe4f54fff",
    "tags":[
    "line","post","time","owner","reply","every","fact","action"
   ],"sections":[
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "instagram-controls-and-spam-folder.md",
-   "hash":"f186e79669",
+   "hash":"hf186e79669",
    "tags":[
    "hidden","comments","spam","words","folder","hide","requests",
    "account"
@@ -640,7 +640,7 @@
   ]},
   {"file":
    "intent-classes.md",
-   "hash":"069e775846",
+   "hash":"h069e775846",
    "tags":[
    "client","class","reply","rules","post","hours","drafted","line"
   ],"sections":[
@@ -661,7 +661,7 @@
   ]},
   {"file":
    "matters-of-law.md",
-   "hash":"6b43e294e0",
+   "hash":"h6b43e294e0",
    "tags":[
    "client's","client","data","level","public","lawyer","person","claim"
   ],"sections":[
@@ -676,7 +676,7 @@
   ]},
   {"file":
    "measuring-answers.md",
-   "hash":"e4c8f51507",
+   "hash":"he4c8f51507",
    "tags":[
    "share","items","inside","read","count","sample","week","window"
   ],"sections":[
@@ -691,7 +691,7 @@
   ]},
   {"file":
    "messaging-outside-the-window.md",
-   "hash":"1d7da67a04",
+   "hash":"h1d7da67a04",
    "tags":[
    "message","person","window","commented","s32404","answers","instagram",
    "past"
@@ -706,7 +706,7 @@
   ]},
   {"file":
    "moderation-ladder.md",
-   "hash":"e685bb0e4e",
+   "hash":"he685bb0e4e",
    "tags":[
    "hide","comment","rule","account","block","filter","complaint","first"
   ],"sections":[
@@ -725,7 +725,7 @@
   ]},
   {"file":
    "out-of-hours-and-night-cover.md",
-   "hash":"4e6acc7043",
+   "hash":"h4e6acc7043",
    "tags":[
    "alert","lines","holding","night","answer","hour","person","time"
   ],"sections":[
@@ -746,7 +746,7 @@
   ]},
   {"file":
    "patient-enquiries-and-privacy.md",
-   "hash":"7b7cec7d2f",
+   "hash":"h7b7cec7d2f",
    "tags":[
    "line","patient","clinic","person","asker","never","clinic's",
    "confirm"
@@ -766,7 +766,7 @@
   ]},
   {"file":
    "personal-data-in-a-crisis.md",
-   "hash":"1269dfb048",
+   "hash":"h1269dfb048",
    "tags":[
    "moves","reported","data","hide","level","name","posting","client"
   ],"sections":[
@@ -781,7 +781,7 @@
   ]},
   {"file":
    "platform-reply-rules.md",
-   "hash":"18d840b5ae",
+   "hash":"h18d840b5ae",
    "tags":[
    "reply","commented","person","windows","message","messages","opt-in",
    "private"
@@ -801,7 +801,7 @@
   ]},
   {"file":
    "platform-report-steps.md",
-   "hash":"3c8984fb28",
+   "hash":"h3c8984fb28",
    "tags":[
    "comment","report","reply","hide","page","block","person","menus"
   ],"sections":[
@@ -822,7 +822,7 @@
   ]},
   {"file":
    "religion-and-our-own-error.md",
-   "hash":"38b6304681",
+   "hash":"h38b6304681",
    "tags":[
    "post","arabic","reply","line","approved","comment","move","class"
   ],"sections":[
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "reply-faults.md",
-   "hash":"b16058f8ef",
+   "hash":"hb16058f8ef",
    "tags":[
    "reply","sign","faults","comment","person","complaint","line","rules"
   ],"sections":[
@@ -858,7 +858,7 @@
   ]},
   {"file":
    "response-windows.md",
-   "hash":"00665ff1a7",
+   "hash":"h00665ff1a7",
    "tags":[
    "hour","minutes","replies","windows","person","item","answered",
    "client"
@@ -877,7 +877,7 @@
   ]},
   {"file":
    "review-attacks-and-extortion.md",
-   "hash":"6d43903630",
+   "hash":"h6d43903630",
    "tags":[
    "review","demand","evidence","flags","account","extortion","reply",
    "report"
@@ -898,7 +898,7 @@
   ]},
   {"file":
    "voice-by-brand.md",
-   "hash":"7673f76d61",
+   "hash":"h7673f76d61",
    "tags":[
    "voice","reply","client","person","arabic","name","brand","comment"
   ],"sections":[
@@ -919,7 +919,7 @@
  {"dir":"library/j4","files":[
   {"file":
    "account-safety.md",
-   "hash":"28f810f86a",
+   "hash":"h28f810f86a",
    "tags":[
    "admin","client","account","page","roles","personal","profile",
    "recovery"
@@ -933,7 +933,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"5d57ffcaf9",
+   "hash":"h5d57ffcaf9",
    "tags":[
    "communities","pages","script","sources","brief","discord","discourse",
    "evals"
@@ -949,7 +949,7 @@
  {"dir":"library/j5","files":[
   {"file":
    "answer-bank.md",
-   "hash":"6378ae9538",
+   "hash":"h6378ae9538",
    "tags":[
    "entry","answer","date","green","price","review","bank","facts"
   ],"sections":[
@@ -964,7 +964,7 @@
   ]},
   {"file":
    "code-and-report-comments.md",
-   "hash":"135ed08172",
+   "hash":"h135ed08172",
    "tags":[
    "code","month","book","items","quotes","reading","report","three"
   ],"sections":[
@@ -978,7 +978,7 @@
   ]},
   {"file":
    "comment-coding.md",
-   "hash":"eb6efe4425",
+   "hash":"heb6efe4425",
    "tags":[
    "code","book","coding","sample","kappa","agreement","items","coders"
   ],"sections":[
@@ -995,7 +995,7 @@
   ]},
   {"file":
    "gulf-dialect-guide.md",
-   "hash":"2931a44921",
+   "hash":"h2931a44921",
    "tags":[
    "words","arabic","list","arabizi","comments","reading","variant",
    "forms"
@@ -1012,7 +1012,7 @@
   ]},
   {"file":
    "inbox-suites-and-studios.md",
-   "hash":"940b015169",
+   "hash":"h940b015169",
    "tags":[
    "replies","suite","inbox","native","comments","channels","reads",
    "studios"
@@ -1024,7 +1024,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"5966516631",
+   "hash":"h5966516631",
    "tags":[
    "read","answer","comment","month","rumour","sources","tools","arabic"
   ],"sections":[
@@ -1037,7 +1037,7 @@
   ]},
   {"file":
    "minors-in-community.md",
-   "hash":"e273e98df5",
+   "hash":"he273e98df5",
    "tags":[
    "signs","brand","reply","thread","account","groups","needing",
    "request"
@@ -1054,7 +1054,7 @@
   ]},
   {"file":
    "moderation-settings-by-platform.md",
-   "hash":"51fd5caead",
+   "hash":"h51fd5caead",
    "tags":[
    "review","filters","list","trap","blocked","comments","report",
    "instagram"
@@ -1067,7 +1067,7 @@
   ]},
   {"file":
    "month-of-comments-hayat-clinic.md",
-   "hash":"b1cba5bab7",
+   "hash":"hb1cba5bab7",
    "tags":[
    "book","clinic","complaint","kappa","wait","added","code","counts"
   ],"sections":[
@@ -1077,7 +1077,7 @@
   ]},
   {"file":
    "ramadan-rumour-tamar-bakery.md",
-   "hash":"c85313ebbc",
+   "hash":"hc85313ebbc",
    "tags":[
    "claim","hour","ramadan","check","client","health","comments",
    "correction"
@@ -1088,7 +1088,7 @@
   ]},
   {"file":
    "rumour-correction.md",
-   "hash":"380a8da23e",
+   "hash":"h380a8da23e",
    "tags":[
    "correction","claim","reply","facts","false","groups","post","stop"
   ],"sections":[
@@ -1103,7 +1103,7 @@
   ]},
   {"file":
    "rumour-response.md",
-   "hash":"404a2f7ac6",
+   "hash":"h404a2f7ac6",
    "tags":[
    "correction","post","claim","count","hours","first","client",
    "replying"
@@ -1118,7 +1118,7 @@
   ]},
   {"file":
    "seasonal-moderation.md",
-   "hash":"565d58ddf5",
+   "hash":"h565d58ddf5",
    "tags":[
    "cover","hours","dates","period","client","strictness","tone",
    "national"
@@ -1133,7 +1133,7 @@
   ]},
   {"file":
    "ticketing-routing.md",
-   "hash":"43f6926248",
+   "hash":"h43f6926248",
    "tags":[
    "clock","ticketing","reply","first","routing","owner","sheet","answer"
   ],"sections":[
@@ -1149,7 +1149,7 @@
   ]},
   {"file":
    "value-narrative-and-spot-checks.md",
-   "hash":"116879545b",
+   "hash":"h116879545b",
    "tags":[
    "counts","report","score","value","reply","sentiment","lines",
    "answered"
@@ -1166,7 +1166,7 @@
  {"dir":"library/m11","files":[
   {"file":
    "comment-section-tactics.md",
-   "hash":"55147126ae",
+   "hash":"h55147126ae",
    "tags":[
    "comments","replies","post","threading","tactics","answer","first",
    "members"
@@ -1180,7 +1180,7 @@
   ]},
   {"file":
    "content-formats.md",
-   "hash":"351c500e0a",
+   "hash":"h351c500e0a",
    "tags":[
    "members","formats","posts","rule","showcase","space","week",
    "question"
@@ -1194,7 +1194,7 @@
   ]},
   {"file":
    "filter-lists-by-platform.md",
-   "hash":"45c759c510",
+   "hash":"h45c759c510",
    "tags":[
    "lists","word","filter","platform","read","testing","arabic","comment"
   ],"sections":[
@@ -1208,7 +1208,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"c94eebc71f",
+   "hash":"hc94eebc71f",
    "tags":[
    "read","posts","sources","content","file","lists","method","pins"
   ],"sections":[
@@ -1220,7 +1220,7 @@
   ]},
   {"file":
    "posts-pins-and-starters.md",
-   "hash":"f8be77ffd6",
+   "hash":"hf8be77ffd6",
    "tags":[
    "posts","members","starters","answers","first","pins","reading","rule"
   ],"sections":[
@@ -1234,7 +1234,7 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"b6be496437",
+   "hash":"hb6be496437",
    "tags":[
    "answers","channel","member","client","discord","inbox","manager",
    "monthly"
@@ -1250,7 +1250,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "answer-questions.md",
-   "hash":"dd7dace96b",
+   "hash":"hdd7dace96b",
    "tags":[
    "answer","line","questions","fact","price","public","done","list"
   ],"sections":[
@@ -1270,7 +1270,7 @@
   ]},
   {"file":
    "handle-complaints.md",
-   "hash":"4ae95641f7",
+   "hash":"h4ae95641f7",
    "tags":[
    "reply","client","complaints","lines","person","contact","public",
    "done"
@@ -1289,7 +1289,7 @@
   ]},
   {"file":
    "handle-praise-and-mentions.md",
-   "hash":"eac792622b",
+   "hash":"heac792622b",
    "tags":[
    "praise","reply","reposting","permissions","post","thank-you",
    "account","lines"
@@ -1309,7 +1309,7 @@
   ]},
   {"file":
    "log-and-measure.md",
-   "hash":"6b9710c617",
+   "hash":"h6b9710c617",
    "tags":[
    "time","item","class","sample","windows","counts","week","done"
   ],"sections":[
@@ -1330,7 +1330,7 @@
   ]},
   {"file":
    "moderate-spam-and-abuse.md",
-   "hash":"c19ada0b0d",
+   "hash":"hc19ada0b0d",
    "tags":[
    "comments","hide","account","block","rules","done","filters","report"
   ],"sections":[
@@ -1348,7 +1348,7 @@
   ]},
   {"file":
    "pass-a-matter-up.md",
-   "hash":"8eaa097d61",
+   "hash":"h8eaa097d61",
    "tags":[
    "level","person","hand-up","line","done","thread","alert","answer"
   ],"sections":[
@@ -1367,7 +1367,7 @@
   ]},
   {"file":
    "reply-to-reviews.md",
-   "hash":"d33ad68a58",
+   "hash":"hd33ad68a58",
    "tags":[
    "reviews","reply","flag","client","policies","offering","name",
    "complaint"
@@ -1388,7 +1388,7 @@
   ]},
   {"file":
    "run-a-comment-crisis.md",
-   "hash":"2d02647806",
+   "hash":"h2d02647806",
    "tags":[
    "replies","comment","hide","post","account","done","every","line"
   ],"sections":[
@@ -1408,7 +1408,7 @@
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"f9414d9434",
+   "hash":"hf9414d9434",
    "tags":[
    "answered","funnels","keyword","price","person","comment","message",
    "questions"
@@ -1424,7 +1424,7 @@
   ]},
   {"file":
    "test-a-keyword-filter.md",
-   "hash":"39dba6577e",
+   "hash":"h39dba6577e",
    "tags":[
    "list","terms","words","free","rule","test","matching","caught"
   ],"sections":[
@@ -1441,7 +1441,7 @@
   ]},
   {"file":
    "triage-the-shift.md",
-   "hash":"57086b86ca",
+   "hash":"h57086b86ca",
    "tags":[
    "item","class","replies","answer","read","client","time","windows"
   ],"sections":[
@@ -1463,7 +1463,7 @@
   ]},
   {"file":
    "turn-comments-into-ideas.md",
-   "hash":"47b2c0609c",
+   "hash":"h47b2c0609c",
    "tags":[
    "ideas","count","people","comments","done","post","answer","questions"
   ],"sections":[
@@ -1482,7 +1482,7 @@
   ]},
   {"file":
    "turn-messages-into-leads.md",
-   "hash":"fa4d8fd962",
+   "hash":"hfa4d8fd962",
    "tags":[
    "book","leads","message","done","person","public","hours","question"
   ],"sections":[
@@ -1497,7 +1497,7 @@
   ]},
   {"file":
    "warm-up-and-follow-through.md",
-   "hash":"bf35b16437",
+   "hash":"hbf35b16437",
    "tags":[
    "post","comments","follows","done","account","drafted","first","likes"
   ],"sections":[
@@ -1513,7 +1513,7 @@
   ]},
   {"file":
    "write-community-rules.md",
-   "hash":"70524c3b01",
+   "hash":"h70524c3b01",
    "tags":[
    "rules","client","hours","replies","class","done","arabic","list"
   ],"sections":[
@@ -1533,7 +1533,7 @@
   ]},
   {"file":
    "write-reply-sets-and-holding-line.md",
-   "hash":"e5ebec9298",
+   "hash":"he5ebec9298",
    "tags":[
    "reply","arabic","line","sets","write","holding","client","first"
   ],"sections":[
@@ -1550,7 +1550,7 @@
  {"dir":"templates","files":[
   {"file":
    "community-rules.md",
-   "hash":"daf954301e",
+   "hash":"hdaf954301e",
    "tags":[
    "client","rules","reply","reviews","yyyy-mm-dd","agents","class",
    "client's"
@@ -1559,7 +1559,7 @@
   ]},
   {"file":
    "engagement-log.md",
-   "hash":"1dc5bf848b",
+   "hash":"h1dc5bf848b",
    "tags":[
    "time","items","count","escalated","minutes","rows","client","line"
   ],"sections":[

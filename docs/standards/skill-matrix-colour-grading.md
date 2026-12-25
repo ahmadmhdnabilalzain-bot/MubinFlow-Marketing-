@@ -303,10 +303,10 @@ campaign, the grade's record, and a check that runs with no person.
 ### C13. Legal levels for each delivery
 
 - Mastery: a grade stays inside the levels of its destination: a
-  broadcaster's legal range, a screen's peak and black, a phone's
+  screen's legal range, its peak and black, a phone's
   full range, with the clip and crush shares read from the file.
-- Proof task: grade one film, deliver it to a broadcast profile and a
-  feed profile, and read the clipped and crushed shares of each.
+- Proof task: grade one film, deliver it to two feed
+  profiles, and read the clipped and crushed shares of each.
 - Measured by: the edit suite's measures and the profile checker.
 - Pass line: clipped and crushed shares under 0.5 per cent on every
   shot; each file passes its profile. Reference: EBU R 103 on legal
@@ -314,8 +314,7 @@ campaign, the grade's record, and a check that runs with no person.
 - State: partly built
 - Backed by: skills/colour-grading/frameworks/measures-and-tolerances.md,
   skills/colour-grading/playbooks/deliver-for-platforms.md,
-  packages/edit/src/stats.ts,
-  packages/delivery-profiles/src/broadcast-data.ts
+  packages/edit/src/stats.ts
 - Taught in: legal range and clip and crush shares in `measures-and-
   tolerances.md` and `masters-and-spec.md` (TV, cinema, outdoor
   files); delivery in `deliver-for-platforms.md`.
@@ -327,15 +326,14 @@ campaign, the grade's record, and a check that runs with no person.
 - Mastery: a look never takes the contrast from titles, prices and
   captions laid over it, in Arabic and English.
 - Proof task: lay six title cards over six graded shots and run the
-  legibility checks.
-- Measured by: the layers check and the screen legibility check.
+  layers check.
+- Measured by: the layers check.
 - Pass line: 0 cards refused for a weak ground after the grade; the
   contrast figure is recorded per card. Reference: WCAG 2.2 contrast
-  ratios and the screen operators' legibility pages.
+  ratios.
 - State: partly built
 - Backed by: skills/colour-grading/checklists/review-check.md,
-  packages/edit/src/layers-check.ts,
-  packages/delivery-profiles/src/dooh-legibility.ts
+  packages/edit/src/layers-check.ts
 - Taught in: contrast over a grade, in Arabic and English, in `arabic-
   and-bilingual.md`; the cover frame and hook in `hook-and-cover-
   frame.md`; the check in `checklists/review-check.md`.

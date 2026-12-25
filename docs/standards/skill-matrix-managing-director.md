@@ -90,11 +90,11 @@ Built: 1 row. Partly built: 8. Not built: 1. Rows: 10.
 - Measured by: evals rubric; the proposal checklist.
 - Pass line: rubric level 3 on both; the reply names what would change
   the answer and names a service we sell; no free strategy sent.
-- Taught in: playbooks/win-new-business.md, 
+- Taught in: playbooks/answer-an-enquiry.md, 
   examples/decline-note-sahaab.md
 - State: partly built
 - Backed by: 
-  skills/managing-director/playbooks/win-new-business.md,
+  skills/managing-director/playbooks/answer-an-enquiry.md,
   skills/managing-director/examples/decline-note-sahaab.md,
   evals/managing-director/rubric.md
 - Gap: no scored run; no trial against a real enquiry set.

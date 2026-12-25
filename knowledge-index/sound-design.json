@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f8d192873f",
+   "hash":"hf8d192873f",
    "tags":[
    "reads","music","sound","voice","playbook","frameworks","film",
    "arabic"
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"2409f28782",
+   "hash":"h2409f28782",
    "tags":[
    "rounds","client","hours","counted","never","work","director","owner"
   ],"sections":[
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"fb61b2828d",
+   "hash":"hfb61b2828d",
    "tags":[
    "support","tier","title","https","published","publisher","retrieved",
    "elevenlabs"
@@ -136,7 +136,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"8317c068df",
+   "hash":"h8317c068df",
    "tags":[
    "model","sound","voice","audio","music","plan","elevenlabs","beat"
   ],"sections":[
@@ -152,7 +152,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"8e083ad69f",
+   "hash":"h8e083ad69f",
    "tags":[
    "sound","arabic","client","music","voice","cents","film","lines"
   ],"sections":[
@@ -169,7 +169,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"6e0bf75e84",
+   "hash":"h6e0bf75e84",
    "tags":[
    "every","line","stems","voice","check","music","name","effect"
   ],"sections":[
@@ -182,7 +182,7 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"e681133c28",
+   "hash":"he681133c28",
    "tags":[
    "voice","findings","sound","wrong","blocks","changes","claim",
    "generated"
@@ -195,7 +195,7 @@
   ]},
   {"file":
    "sound-craft-review-bar.md",
-   "hash":"d94f19de73",
+   "hash":"hd94f19de73",
    "tags":[
    "fail","measured","check","sound","heard","accent","piece","never"
   ],"sections":[
@@ -210,7 +210,7 @@
  {"dir":"examples","files":[
   {"file":
    "live-failure-incident-example.md",
-   "hash":"ee6f8330c2",
+   "hash":"hee6f8330c2",
    "tags":[
    "agent","voice","licence","measured","client","dbtp","friday",
    "organic"
@@ -223,7 +223,7 @@
   ]},
   {"file":
    "peak-ledger-showroom.md",
-   "hash":"e6514d119f",
+   "hash":"he6514d119f",
    "tags":[
    "peak","stems","short-term","gain","integrated","music","voice",
    "maximum"
@@ -240,7 +240,7 @@
   ]},
   {"file":
    "sound-pass-daleel-arabic.md",
-   "hash":"2ab4043edd",
+   "hash":"h2ab4043edd",
    "tags":[
    "voice","music","assets","frame","lufs","right","arabic","c0207"
   ],"sections":[
@@ -255,7 +255,7 @@
   ]},
   {"file":
    "sound-pass-rimal-film.md",
-   "hash":"733c7d1cbb",
+   "hash":"h733c7d1cbb",
    "tags":[
    "voice","frame","frames","right","assets","lufs","music","c0142"
   ],"sections":[
@@ -270,7 +270,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"b85d8addb2",
+   "hash":"hb85d8addb2",
    "tags":[
    "voice","decisions","asked","beats","file","measured","music","social"
   ],"sections":[
@@ -286,7 +286,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ad-mix-recipes-and-ducking.md",
-   "hash":"6f667a1804",
+   "hash":"h6f667a1804",
    "tags":[
    "voice","ducking","speech","lines","effects","loudness","levels",
    "side-chain"
@@ -302,7 +302,7 @@
   ]},
   {"file":
    "beat-grid-and-sync.md",
-   "hash":"61a105612a",
+   "hash":"h61a105612a",
    "tags":[
    "beat","frame","frames","grid","track","tempo","early","file"
   ],"sections":[
@@ -317,7 +317,7 @@
   ]},
   {"file":
    "daw-and-tool-map.md",
-   "hash":"003b07366c",
+   "hash":"h003b07366c",
    "tags":[
    "tool","stems","agent","client's","check","engineer","return",
    "sessions"
@@ -332,7 +332,7 @@
   ]},
   {"file":
    "effects-vocabulary.md",
-   "hash":"9012efeafd",
+   "hash":"h9012efeafd",
    "tags":[
    "sound","effects","brand","packs","layer","voice","whoosh","every"
   ],"sections":[
@@ -347,7 +347,7 @@
   ]},
   {"file":
    "foley-and-spot-kits-uae.md",
-   "hash":"e4aaa2adbc",
+   "hash":"he4aaa2adbc",
    "tags":[
    "events","sound","shot","close","soft","room","trap","music"
   ],"sections":[
@@ -365,7 +365,7 @@
   ]},
   {"file":
    "generated-audio-faults.md",
-   "hash":"f9101c6c76",
+   "hash":"hf9101c6c76",
    "tags":[
    "cure","voice","line","take","first","music","check","remake"
   ],"sections":[
@@ -379,7 +379,7 @@
   ]},
   {"file":
    "gulf-and-standard-arabic.md",
-   "hash":"5b6e5e5e9f",
+   "hash":"h5b6e5e5e9f",
    "tags":[
    "voice","arabic","read","words","gulf","line","judgment","name"
   ],"sections":[
@@ -393,7 +393,7 @@
   ]},
   {"file":
    "gulf-voice-shortlist.md",
-   "hash":"17b063cf3c",
+   "hash":"h17b063cf3c",
    "tags":[
    "voice","notice","emirati","listed","gulf","test","verified","voices"
   ],"sections":[
@@ -407,7 +407,7 @@
   ]},
   {"file":
    "levels-ducking-and-bands.md",
-   "hash":"2fdb842efb",
+   "hash":"h2fdb842efb",
    "tags":[
    "voice","loudness","music","speech","levels","ducking","peak","file"
   ],"sections":[
@@ -428,7 +428,7 @@
   ]},
   {"file":
    "music-and-licensing.md",
-   "hash":"2b85e61dc7",
+   "hash":"h2b85e61dc7",
    "tags":[
    "music","plan","track","generated","licence","library","terms",
    "client"
@@ -442,7 +442,7 @@
   ]},
   {"file":
    "music-bed-and-cut-to-beat.md",
-   "hash":"aa87fe76d4",
+   "hash":"haa87fe76d4",
    "tags":[
    "beat","tempo","frame","frames","last","first","music","whole"
   ],"sections":[
@@ -458,7 +458,7 @@
   ]},
   {"file":
    "pace-and-breath.md",
-   "hash":"cb14077b3a",
+   "hash":"hcb14077b3a",
    "tags":[
    "word","voice","line","take","breath","judgment","speed","film"
   ],"sections":[
@@ -472,7 +472,7 @@
   ]},
   {"file":
    "phone-playback.md",
-   "hash":"42c6e6c0b8",
+   "hash":"h42c6e6c0b8",
    "tags":[
    "check","phone","speaker","mono","voice","film","music","effect"
   ],"sections":[
@@ -486,7 +486,7 @@
   ]},
   {"file":
    "platform-loudness-and-sound-off.md",
-   "hash":"51f7e0ec59",
+   "hash":"h51f7e0ec59",
    "tags":[
    "loudness","sound","file","peak","checked","delivery","hold","first"
   ],"sections":[
@@ -501,7 +501,7 @@
   ]},
   {"file":
    "sfx-whooshes-risers-impacts.md",
-   "hash":"00d703c3b7",
+   "hash":"h00d703c3b7",
    "tags":[
    "risers","whooshes","frame","impacts","moves","piece","reveal","sound"
   ],"sections":[
@@ -516,7 +516,7 @@
   ]},
   {"file":
    "sound-prompt-patterns-by-model.md",
-   "hash":"f7b7a28d94",
+   "hash":"hf7b7a28d94",
    "tags":[
    "sound","prompt","door","instrumental","music","shot","event","file"
   ],"sections":[
@@ -530,7 +530,7 @@
   ]},
   {"file":
    "sound-rights-and-consent.md",
-   "hash":"a6c7f4b1dd",
+   "hash":"ha6c7f4b1dd",
    "tags":[
    "voice","film","library","sound","generated","never","records",
    "rights"
@@ -549,7 +549,7 @@
   ]},
   {"file":
    "spatial-and-delivery-formats.md",
-   "hash":"21ddb0a891",
+   "hash":"h21ddb0a891",
    "tags":[
    "stereo","spatial","venue","atmos","music","service","client","rate"
   ],"sections":[
@@ -565,7 +565,7 @@
   ]},
   {"file":
    "speech-models-and-settings.md",
-   "hash":"87665ba642",
+   "hash":"h87665ba642",
    "tags":[
    "eleven","line","models","text","pages","read","settings","voice"
   ],"sections":[
@@ -579,7 +579,7 @@
   ]},
   {"file":
    "voice-led-timing.md",
-   "hash":"85ef84413e",
+   "hash":"h85ef84413e",
    "tags":[
    "lines","scene","voice","film","picture","starting","captions","clip"
   ],"sections":[
@@ -594,7 +594,7 @@
  {"dir":"library/hearing-accessibility","files":[
   {"file":
    "accessibility-of-generated-media.md",
-   "hash":"e83802d128",
+   "hash":"he83802d128",
    "tags":[
    "text","generated","picture","fits","captions","clips","flash",
    "screen"
@@ -607,7 +607,7 @@
   ]},
   {"file":
    "audio-description.md",
-   "hash":"3dd2d09281",
+   "hash":"h3dd2d09281",
    "tags":[
    "description","voice","lines","fitting","words","film","audio","track"
   ],"sections":[
@@ -623,7 +623,7 @@
   ]},
   {"file":
    "deaf-and-hard-of-hearing-access.md",
-   "hash":"2749e00f38",
+   "hash":"h2749e00f38",
    "tags":[
    "captions","sound","level","sign","speech","film","ffmpeg","language"
   ],"sections":[
@@ -637,7 +637,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"3cc01879ea",
+   "hash":"h3cc01879ea",
    "tags":[
    "description","flashes","generated","rule","compliance","contrast",
    "cues","here"
@@ -649,7 +649,7 @@
   ]},
   {"file":
    "photosensitivity-and-contrast.md",
-   "hash":"f1f1c7a9df",
+   "hash":"hf1f1c7a9df",
    "tags":[
    "flashes","text","white","second","contrast","frame","gold","picture"
   ],"sections":[
@@ -661,7 +661,7 @@
   ]},
   {"file":
    "playbook-described-video.md",
-   "hash":"d451c812c0",
+   "hash":"hd451c812c0",
    "tags":[
    "description","done","file","film","captions","version","cues","plain"
   ],"sections":[
@@ -675,7 +675,7 @@
  {"dir":"library/sound-craft","files":[
   {"file":
    "atmos-binaural-and-downmix.md",
-   "hash":"7507780d0c",
+   "hash":"h7507780d0c",
    "tags":[
    "stereo","fold","objects","binaural","atmos","channels","surround",
    "dialogue"
@@ -691,7 +691,7 @@
   ]},
   {"file":
    "audio-open-tools.md",
-   "hash":"e389e64e12",
+   "hash":"he389e64e12",
    "tags":[
    "read","here","file","measured","s6905","ffmpeg","loudness","audio"
   ],"sections":[
@@ -705,7 +705,7 @@
   ]},
   {"file":
    "chant-and-singing.md",
-   "hash":"e019559dc9",
+   "hash":"he019559dc9",
    "tags":[
    "voice","chant","cents","line","crowd","pitch","takes","check"
   ],"sections":[
@@ -720,7 +720,7 @@
   ]},
   {"file":
    "daw-handover-reference.md",
-   "hash":"0231e10422",
+   "hash":"h0231e10422",
    "tags":[
    "tool","read","sheet","stem","file","frame","open","rate"
   ],"sections":[
@@ -734,7 +734,7 @@
   ]},
   {"file":
    "dialogue-premix.md",
-   "hash":"92b8aa0fde",
+   "hash":"h92b8aa0fde",
    "tags":[
    "lines","loudness","room","gain","voice","fits","clip","judgment"
   ],"sections":[
@@ -748,7 +748,7 @@
   ]},
   {"file":
    "file-metadata.md",
-   "hash":"7d2530d454",
+   "hash":"h7d2530d454",
    "tags":[
    "time","loudness","file","reference","chunk","bext","fields","ixml"
   ],"sections":[
@@ -762,7 +762,7 @@
   ]},
   {"file":
    "hearing-masking-and-phase.md",
-   "hash":"813c7c2286",
+   "hash":"h813c7c2286",
    "tags":[
    "voice","bands","music","sound","mono","level","aligned","different"
   ],"sections":[
@@ -776,7 +776,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"fc3f4c3c49",
+   "hash":"hfc3f4c3c49",
    "tags":[
    "audio","open","tools","dialogue","ffmpeg","hand-over","music",
    "python"
@@ -791,7 +791,7 @@
   ]},
   {"file":
    "mastering-chain.md",
-   "hash":"e5e2616874",
+   "hash":"he5e2616874",
    "tags":[
    "peak","loudness","dbtp","true","lufs","ceiling","fits","limiter"
   ],"sections":[
@@ -805,7 +805,7 @@
   ]},
   {"file":
    "mix-space-and-buses.md",
-   "hash":"483e715749",
+   "hash":"h483e715749",
    "tags":[
    "tail","send","judgment","line","voice","fits","room","reverb"
   ],"sections":[
@@ -821,7 +821,7 @@
   ]},
   {"file":
    "music-sources.md",
-   "hash":"cfc8d349f3",
+   "hash":"hcfc8d349f3",
    "tags":[
    "licence","credits","free","track","author","client","library","page"
   ],"sections":[
@@ -835,7 +835,7 @@
   ]},
   {"file":
    "plugin-chains.md",
-   "hash":"9c62936bb2",
+   "hash":"h9c62936bb2",
    "tags":[
    "peak","chains","compressor","limiter","voice","stage","attack","fits"
   ],"sections":[
@@ -853,7 +853,7 @@
   ]},
   {"file":
    "spectral-repair-and-restoration.md",
-   "hash":"05d3860c41",
+   "hash":"h05d3860c41",
    "tags":[
    "repair","speech","floor","lines","fits","clicks","order","whistle"
   ],"sections":[
@@ -867,7 +867,7 @@
   ]},
   {"file":
    "stem-separation-and-alignment.md",
-   "hash":"80db12d643",
+   "hash":"h80db12d643",
    "tags":[
    "stem","voice","check","model","time","vocals","word","arabic"
   ],"sections":[
@@ -882,7 +882,7 @@
   ]},
   {"file":
    "synthesis-and-sample-sources.md",
-   "hash":"261e034c83",
+   "hash":"h261e034c83",
    "tags":[
    "sound","open","peak","tool","centroid","fits","code","error"
   ],"sections":[
@@ -897,7 +897,7 @@
   ]},
   {"file":
    "uae-rights-tariffs.md",
-   "hash":"0206c5c604",
+   "hash":"h0206c5c604",
    "tags":[
    "music","venue","line","s6910","tariff","range","fitness","licence"
   ],"sections":[
@@ -915,7 +915,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "cast-a-brand-voice.md",
-   "hash":"b8f0338797",
+   "hash":"hb8f0338797",
    "tags":[
    "voice","line","done","library","real","rights","arabic","person"
   ],"sections":[
@@ -928,7 +928,7 @@
   ]},
   {"file":
    "client-feedback-repair.md",
-   "hash":"e7fc457b59",
+   "hash":"he7fc457b59",
    "tags":[
    "voice","note","client","date","music","reply","versions","class"
   ],"sections":[
@@ -946,7 +946,7 @@
   ]},
   {"file":
    "direct-a-voice-take.md",
-   "hash":"9e5eab99c8",
+   "hash":"h9e5eab99c8",
    "tags":[
    "lines","take","voice","words","attempts","request","seed","alone"
   ],"sections":[
@@ -959,7 +959,7 @@
   ]},
   {"file":
    "dub-an-arabic-film.md",
-   "hash":"999b5cda0f",
+   "hash":"h999b5cda0f",
    "tags":[
    "line","voice","source","arabic","film","timing","read","speaker"
   ],"sections":[
@@ -974,7 +974,7 @@
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"800f56c81c",
+   "hash":"h800f56c81c",
    "tags":[
    "frame","effects","sound","joins","done","first","blurred","contact"
   ],"sections":[
@@ -988,7 +988,7 @@
   ]},
   {"file":
    "final-listen.md",
-   "hash":"25ac587c0e",
+   "hash":"h25ac587c0e",
    "tags":[
    "checks","read-back","exported","read","transcript","measured",
    "numbers","words"
@@ -1001,7 +1001,7 @@
   ]},
   {"file":
    "fix-a-bad-sound.md",
-   "hash":"510664e5ae",
+   "hash":"h510664e5ae",
    "tags":[
    "note","fault","band","change","inputs","name","voice","check"
   ],"sections":[
@@ -1013,7 +1013,7 @@
   ]},
   {"file":
    "foley-request.md",
-   "hash":"727256b9d1",
+   "hash":"h727256b9d1",
    "tags":[
    "sound","recorded","check","generation","library","effects","foley",
    "request"
@@ -1029,7 +1029,7 @@
   ]},
   {"file":
    "live-failure-incident.md",
-   "hash":"d26079b6b4",
+   "hash":"hd26079b6b4",
    "tags":[
    "licence","loudness","master","read","track","file","music","voice"
   ],"sections":[
@@ -1045,7 +1045,7 @@
   ]},
   {"file":
    "make-the-sound-pass.md",
-   "hash":"fa6bf0ee56",
+   "hash":"hfa6bf0ee56",
    "tags":[
    "line","peak","done","voice","stems","film","gain","music"
   ],"sections":[
@@ -1063,7 +1063,7 @@
   ]},
   {"file":
    "mix-the-piece.md",
-   "hash":"301a776d73",
+   "hash":"h301a776d73",
    "tags":[
    "loudness","voice","speech","music","stems","destination","level",
    "line"
@@ -1077,7 +1077,7 @@
   ]},
   {"file":
    "music-clearance-request.md",
-   "hash":"d2a6d540e7",
+   "hash":"hd2a6d540e7",
    "tags":[
    "licence","music","track","library","online","master","reply","tier"
   ],"sections":[
@@ -1093,7 +1093,7 @@
   ]},
   {"file":
    "music-for-the-piece.md",
-   "hash":"483c3560ae",
+   "hash":"h483c3560ae",
    "tags":[
    "track","music","voice","client","done","film","length","plan"
   ],"sections":[
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "native-listener-test.md",
-   "hash":"67d9f4f955",
+   "hash":"h67d9f4f955",
    "tags":[
    "word","arabic","transcript","lines","voice","scribe","accent","name"
   ],"sections":[
@@ -1121,7 +1121,7 @@
   ]},
   {"file":
    "prompts-before-quote.md",
-   "hash":"8a9f576e39",
+   "hash":"h8a9f576e39",
    "tags":[
    "piece","voice","music","prompts","line","plan","done","cast"
   ],"sections":[
@@ -1134,7 +1134,7 @@
   ]},
   {"file":
    "repair-dialogue.md",
-   "hash":"9c4979fe9c",
+   "hash":"h9c4979fe9c",
    "tags":[
    "noise","repair","word","transcript","de-clip","file","voice","check"
   ],"sections":[
@@ -1150,7 +1150,7 @@
   ]},
   {"file":
    "sound-off-and-silence.md",
-   "hash":"b7bff732b9",
+   "hash":"hb7bff732b9",
    "tags":[
    "silence","sound","muted","captions","film","done","visible",
    "autoplay"
@@ -1163,7 +1163,7 @@
   ]},
   {"file":
    "spoken-arabic.md",
-   "hash":"3259b256cc",
+   "hash":"h3259b256cc",
    "tags":[
    "arabic","voice","dialect","line","read","film","register","words"
   ],"sections":[
@@ -1175,7 +1175,7 @@
   ]},
   {"file":
    "stems-and-hand-off.md",
-   "hash":"25769ec94b",
+   "hash":"h25769ec94b",
    "tags":[
    "stems","voice","mixdown","version","effects","file","language",
    "music"
@@ -1189,7 +1189,7 @@
   ]},
   {"file":
    "tie-sound-to-picture.md",
-   "hash":"db042e2af8",
+   "hash":"hdb042e2af8",
    "tags":[
    "s50002","sound","approved","versions","event","music","clips",
    "judgment"
@@ -1203,7 +1203,7 @@
   ]},
   {"file":
    "trending-sound-request.md",
-   "hash":"4dfe191ffe",
+   "hash":"h4dfe191ffe",
    "tags":[
    "sound","track","library","cleared","rhythm","trending","voice","date"
   ],"sections":[
@@ -1215,7 +1215,7 @@
   ]},
   {"file":
    "work-to-the-beat-grid.md",
-   "hash":"2cc0206313",
+   "hash":"h2cc0206313",
    "tags":[
    "beat","cuts","grid","frames","music","frame","done","list"
   ],"sections":[
@@ -1229,7 +1229,7 @@
  {"dir":"templates","files":[
   {"file":
    "sound-pass.md",
-   "hash":"4e2bf3df6d",
+   "hash":"h4e2bf3df6d",
    "tags":[
    "voice","arabic","frame","music","stems","assets","checked","client"
   ],"sections":[

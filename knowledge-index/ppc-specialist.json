@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1fe05d420f",
+   "hash":"h1fe05d420f",
    "tags":[
    "frameworks","read","playbooks","builds","tests","plans","lead","meta"
   ],"sections":[
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"48395368a4",
+   "hash":"h48395368a4",
    "tags":[
    "supports","help","google","tier","https","publisher","title",
    "published"
@@ -435,7 +435,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"e4a6d2da21",
+   "hash":"he4a6d2da21",
    "tags":[
    "campaigns","reads","search","google","limits","spend","account",
    "budgets"
@@ -457,7 +457,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"489988221d",
+   "hash":"h489988221d",
    "tags":[
    "compliance","budgets","language","million","hours","ramadan",
    "reaching","reads"
@@ -476,7 +476,7 @@
  {"dir":"checklists","files":[
   {"file":
    "brief-edge-checks.md",
-   "hash":"cf1a41708f",
+   "hash":"hcf1a41708f",
    "tags":[
    "match","broad","cost","read","search","break-even","figure","limits"
   ],"sections":[
@@ -488,7 +488,7 @@
   ]},
   {"file":
    "pre-launch.md",
-   "hash":"8a45ce192c",
+   "hash":"h8a45ce192c",
    "tags":[
    "build","client's","match","account","attach","campaigns","record",
    "page"
@@ -503,7 +503,7 @@
   ]},
   {"file":
    "rep-meeting-brief.md",
-   "hash":"d210f960a2",
+   "hash":"hd210f960a2",
    "tags":[
    "tests","budget","claim","date","accept","account","write","client"
   ],"sections":[
@@ -517,7 +517,7 @@
   ]},
   {"file":
    "sign-off.md",
-   "hash":"35f46c4ba2",
+   "hash":"h35f46c4ba2",
    "tags":[
    "plan","result","review","says","build","checklist","client","needs"
   ],"sections":[
@@ -529,7 +529,7 @@
   ]},
   {"file":
    "traffic-sheet.md",
-   "hash":"925ab51fe6",
+   "hash":"h925ab51fe6",
    "tags":[
    "click","creative","first","live","dates","plan","sheet","size"
   ],"sections":[
@@ -541,7 +541,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-assessment-paid.md",
-   "hash":"b0e5a778e9",
+   "hash":"hb0e5a778e9",
    "tags":[
    "read","pages","account","search","access","adverts","evidence",
    "query"
@@ -559,7 +559,7 @@
   ]},
   {"file":
    "daleel-build.md",
-   "hash":"712cc24d73",
+   "hash":"h712cc24d73",
    "tags":[
    "dhabi","booked","call","search","applicable","arabic","days",
    "english"
@@ -579,7 +579,7 @@
   ]},
   {"file":
    "rimal-report.md",
-   "hash":"aa51850552",
+   "hash":"haa51850552",
    "tags":[
    "returned","orders","meta","target","known","paid-report","period",
    "basis"
@@ -598,7 +598,7 @@
   ]},
   {"file":
    "sahaab-plan.md",
-   "hash":"9e9e849b17",
+   "hash":"h9e9e849b17",
    "tags":[
    "booked","month","meta","conversions","approval","arabic","clicks",
    "consultations"
@@ -622,7 +622,7 @@
   ]},
   {"file":
    "tharwa-linkedin.md",
-   "hash":"d2f948f4e1",
+   "hash":"hd2f948f4e1",
    "tags":[
    "leads","month","qualified","client","call","return","linkedin","role"
   ],"sections":[
@@ -647,7 +647,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-health-scorecard.md",
-   "hash":"2a1c5e37b9",
+   "hash":"h2a1c5e37b9",
    "tags":[
    "page","campaigns","line","points","signals","account","meta","score"
   ],"sections":[
@@ -663,7 +663,7 @@
   ]},
   {"file":
    "ad-ops-glossary.md",
-   "hash":"8137ac0d6f",
+   "hash":"h8137ac0d6f",
    "tags":[
    "deal","rule","server","share","call","counts","discrepancies",
    "seller"
@@ -675,7 +675,7 @@
   ]},
   {"file":
    "api-automation.md",
-   "hash":"56a32b8425",
+   "hash":"h56a32b8425",
    "tags":[
    "rules","limits","access","request","scripts","account","conversions",
    "edit"
@@ -690,7 +690,7 @@
   ]},
   {"file":
    "arabic-ad-copy.md",
-   "hash":"1ee25e7728",
+   "hash":"h1ee25e7728",
    "tags":[
    "original","arabic","transcreated","words","every","line","text",
    "cleaning"
@@ -709,7 +709,7 @@
   ]},
   {"file":
    "attribution.md",
-   "hash":"0378c23806",
+   "hash":"h0378c23806",
    "tags":[
    "click","conversions","days","models","platforms","report","windows",
    "records"
@@ -727,7 +727,7 @@
   ]},
   {"file":
    "auction.md",
-   "hash":"59535348e6",
+   "hash":"h59535348e6",
    "tags":[
    "click","budget","rank","auction","costs","quality","rate","expected"
   ],"sections":[
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "audiences.md",
-   "hash":"8b66a870f8",
+   "hash":"h8b66a870f8",
    "tags":[
    "list","audiences","days","retargeting","audience","customer","meta",
    "need"
@@ -755,7 +755,7 @@
   ]},
   {"file":
    "automation-controls.md",
-   "hash":"dbc159d853",
+   "hash":"hdbc159d853",
    "tags":[
    "text","s116","campaigns","search","brand","match","language",
    "controls"
@@ -771,7 +771,7 @@
   ]},
   {"file":
    "bidding.md",
-   "hash":"b74856c3b7",
+   "hash":"hb74856c3b7",
    "tags":[
    "target","conversions","days","campaign","budget","learning",
    "strategies","lasts"
@@ -788,7 +788,7 @@
   ]},
   {"file":
    "bilingual-tests-and-khda.md",
-   "hash":"22cd54cb72",
+   "hash":"h22cd54cb72",
    "tags":[
    "english","arabic","leads","approval","enrolments","read","cost",
    "every"
@@ -803,7 +803,7 @@
   ]},
   {"file":
    "billing.md",
-   "hash":"fb37425476",
+   "hash":"hfb37425476",
    "tags":[
    "account","billing","invoices","card","client's","credit","monthly",
    "payment"
@@ -818,7 +818,7 @@
   ]},
   {"file":
    "brand-bidding.md",
-   "hash":"1ef3dd1e96",
+   "hash":"h1ef3dd1e96",
    "tags":[
    "brand","rival","search","campaign","name","performance","bidding",
    "cost"
@@ -834,7 +834,7 @@
   ]},
   {"file":
    "break-even-incremental-share.md",
-   "hash":"a43766394e",
+   "hash":"ha43766394e",
    "tags":[
    "orders","lines","share","spend","test","break-even","return",
    "platform"
@@ -849,7 +849,7 @@
   ]},
   {"file":
    "break-even.md",
-   "hash":"0ab8e66428",
+   "hash":"h0ab8e66428",
    "tags":[
    "costs","percent","break-even","contribution","client","return","lead",
    "targets"
@@ -867,7 +867,7 @@
   ]},
   {"file":
    "channel-rejections.md",
-   "hash":"c0ddffed6f",
+   "hash":"hc0ddffed6f",
    "tags":[
    "offer","refuse","assets","client","client's","compliance","fake",
    "leads"
@@ -886,7 +886,7 @@
   ]},
   {"file":
    "claim-words.md",
-   "hash":"72874d48fc",
+   "hash":"h72874d48fc",
    "tags":[
    "needs","refuse","claim","client","date","checked","dated","evidence"
   ],"sections":[
@@ -901,7 +901,7 @@
   ]},
   {"file":
    "conversion-signals.md",
-   "hash":"7f515715f1",
+   "hash":"h7f515715f1",
    "tags":[
    "events","conversion","data","server","match","click","consent",
    "counted"
@@ -916,7 +916,7 @@
   ]},
   {"file":
    "crm-outcomes-to-ad-platforms.md",
-   "hash":"34e9743bc7",
+   "hash":"h34e9743bc7",
    "tags":[
    "leads","event","consent","uploads","sending","booked","cost","form"
   ],"sections":[
@@ -932,7 +932,7 @@
   ]},
   {"file":
    "delivery-pacing.md",
-   "hash":"f6ad3382b6",
+   "hash":"hf6ad3382b6",
    "tags":[
    "units","delivery","pool","delivered","publisher","week","booked",
    "check"
@@ -947,7 +947,7 @@
   ]},
   {"file":
    "discrepancies.md",
-   "hash":"ecafdda223",
+   "hash":"hecafdda223",
    "tags":[
    "counts","s300","server","s302","same","time","tolerance",
    "impressions"
@@ -962,7 +962,7 @@
   ]},
   {"file":
    "fraud-response-ladder.md",
-   "hash":"908eaebf7e",
+   "hash":"h908eaebf7e",
    "tags":[
    "click","invalid","traffic","sessions","names","placement","platform",
    "checks"
@@ -976,7 +976,7 @@
   ]},
   {"file":
    "frequency-placements.md",
-   "hash":"29c6c67fab",
+   "hash":"h29c6c67fab",
    "tags":[
    "creative","placements","frequency","fatigue","caps","week","audience",
    "cost"
@@ -994,7 +994,7 @@
   ]},
   {"file":
    "geo-test-design.md",
-   "hash":"f4fa3d8fad",
+   "hash":"hf4fa3d8fad",
    "tags":[
    "weeks","units","lift","cells","read","test","matched","pairs"
   ],"sections":[
@@ -1008,7 +1008,7 @@
   ]},
   {"file":
    "google-lead-signals.md",
-   "hash":"6f7f258ad0",
+   "hash":"h6f7f258ad0",
    "tags":[
    "conversions","lead","time","imports","data","uploads","google","zone"
   ],"sections":[
@@ -1023,7 +1023,7 @@
   ]},
   {"file":
    "google-scaling-rules.md",
-   "hash":"b231c9dfe5",
+   "hash":"hb231c9dfe5",
    "tags":[
    "conversion","s807","budget","campaigns","goal","rules","target",
    "bidding"
@@ -1038,7 +1038,7 @@
   ]},
   {"file":
    "guardrails.md",
-   "hash":"ed7c64535f",
+   "hash":"hed7c64535f",
    "tags":[
    "budget","limits","rules","client","daily","levels","never","plan"
   ],"sections":[
@@ -1052,7 +1052,7 @@
   ]},
   {"file":
    "incrementality.md",
-   "hash":"47e599672d",
+   "hash":"h47e599672d",
    "tags":[
    "test","lift","brand","platform","conversion","minimum","search",
    "weeks"
@@ -1067,7 +1067,7 @@
   ]},
   {"file":
    "invalid-traffic.md",
-   "hash":"6749cffdc7",
+   "hash":"h6749cffdc7",
    "tags":[
    "clicks","lead","form","junk","invalid","placement","campaign",
    "display"
@@ -1082,7 +1082,7 @@
   ]},
   {"file":
    "match-negatives.md",
-   "hash":"03fbbb9d6a",
+   "hash":"h03fbbb9d6a",
    "tags":[
    "terms","match","search","broad","keywords","exact","negative",
    "conversions"
@@ -1097,7 +1097,7 @@
   ]},
   {"file":
    "media-maths.md",
-   "hash":"967e9fb3b4",
+   "hash":"h967e9fb3b4",
    "tags":[
    "cost","impressions","rate","clicks","units","viewable","leads","line"
   ],"sections":[
@@ -1110,7 +1110,7 @@
   ]},
   {"file":
    "message-match.md",
-   "hash":"e553a6353e",
+   "hash":"he553a6353e",
    "tags":[
    "page","same","call","fits","match","arabic","landing","offer"
   ],"sections":[
@@ -1126,7 +1126,7 @@
   ]},
   {"file":
    "meta-automated-rules.md",
-   "hash":"016dc2789b",
+   "hash":"h016dc2789b",
    "tags":[
    "rules","notify","above","budgets","spend","action","conditions",
    "pause"
@@ -1145,7 +1145,7 @@
   ]},
   {"file":
    "meta-automation-controls.md",
-   "hash":"fab162b58d",
+   "hash":"hfab162b58d",
    "tags":[
    "meta","generation","text","campaigns","label","image","judgment",
    "check"
@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "meta-bid-and-budget.md",
-   "hash":"3abca678de",
+   "hash":"h3abca678de",
    "tags":[
    "budgets","spend","cost","goal","limit","campaign","judgment","week"
   ],"sections":[
@@ -1175,7 +1175,7 @@
   ]},
   {"file":
    "meta-lead-routes.md",
-   "hash":"b3be32d7ed",
+   "hash":"hb3be32d7ed",
    "tags":[
    "lead","form","booking","chat","cost","first","judgment",
    "click-to-whatsapp"
@@ -1189,7 +1189,7 @@
   ]},
   {"file":
    "meta-retargeting-ladder.md",
-   "hash":"3a6d49ad83",
+   "hash":"h3a6d49ad83",
    "tags":[
    "retargeting","testing","audience","campaigns","audiences","creative",
    "people","prospecting"
@@ -1201,7 +1201,7 @@
   ]},
   {"file":
    "meta-settings-that-conflict.md",
-   "hash":"b87d552ce0",
+   "hash":"hb87d552ce0",
    "tags":[
    "objective","reach","budget","settings","week","build","first","fits"
   ],"sections":[
@@ -1215,7 +1215,7 @@
   ]},
   {"file":
    "pause-and-start.md",
-   "hash":"bfc148c8db",
+   "hash":"hbfc148c8db",
    "tags":[
    "line","pause","once","campaigns","every","launch","list","crisis"
   ],"sections":[
@@ -1230,7 +1230,7 @@
   ]},
   {"file":
    "regulated-ads-routing.md",
-   "hash":"53a74f69df",
+   "hash":"h53a74f69df",
    "tags":[
    "claim","sector","approval","expert","rules","client's","list","build"
   ],"sections":[
@@ -1242,7 +1242,7 @@
   ]},
   {"file":
    "seasonal-shape.md",
-   "hash":"8c4c1eb721",
+   "hash":"h8c4c1eb721",
    "tags":[
    "budgets","sale","days","order","break-even","week","targets","plan"
   ],"sections":[
@@ -1256,7 +1256,7 @@
   ]},
   {"file":
    "structure.md",
-   "hash":"ddec890fbf",
+   "hash":"hddec890fbf",
    "tags":[
    "campaigns","budget","bidding","different","meta","split","against",
    "brand"
@@ -1273,7 +1273,7 @@
   ]},
   {"file":
    "test-sample-arithmetic.md",
-   "hash":"8ee32d4baa",
+   "hash":"h8ee32d4baa",
    "tags":[
    "test","cells","click","weeks","gain","rate","sample","baseline"
   ],"sections":[
@@ -1286,7 +1286,7 @@
   ]},
   {"file":
    "trademark-policy.md",
-   "hash":"2e26e91519",
+   "hash":"h2e26e91519",
    "tags":[
    "resellers","page","s4101","name","complaint","restricts","google",
    "trademarks"
@@ -1301,7 +1301,7 @@
   ]},
   {"file":
    "whatsapp-message-costs.md",
-   "hash":"26e1fc5c02",
+   "hash":"h26e1fc5c02",
    "tags":[
    "free","windows","messaging","s16900","costs","service","marketing",
    "chat"
@@ -1320,7 +1320,7 @@
  {"dir":"library/examples","files":[
   {"file":
    "daleel-ai-max-test.md",
-   "hash":"3b2ad67a76",
+   "hash":"h3b2ad67a76",
    "tags":[
    "booking","campaigns","limit","lines","claims","conversion","english",
    "khalid"
@@ -1336,7 +1336,7 @@
   ]},
   {"file":
    "fanar-tracking-incident.md",
-   "hash":"93225cc82b",
+   "hash":"h93225cc82b",
    "tags":[
    "order","rules","meta","budget","google","pause","plan","read"
   ],"sections":[
@@ -1352,7 +1352,7 @@
   ]},
   {"file":
    "google-build-clinic.md",
-   "hash":"7bf07735fd",
+   "hash":"h7bf07735fd",
    "tags":[
    "booked","conversions","target","clinic","search","campaigns",
    "consultations","form"
@@ -1366,7 +1366,7 @@
   ]},
   {"file":
    "google-build-home-services.md",
-   "hash":"aa9a2aa13b",
+   "hash":"haa9a2aa13b",
    "tags":[
    "calls","conversions","target","exact","phrase","repair","sharjah",
    "google"
@@ -1380,7 +1380,7 @@
   ]},
   {"file":
    "google-build-shop.md",
-   "hash":"58d14bd0ec",
+   "hash":"h58d14bd0ec",
    "tags":[
    "brand","target","value","conversions","images","shop","lamps",
    "mirrors"
@@ -1394,7 +1394,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"3d0ea57eff",
+   "hash":"h3d0ea57eff",
    "tags":[
    "read","google","setting","booking","builds","chat","meta","test"
   ],"sections":[
@@ -1402,7 +1402,7 @@
   ]},
   {"file":
    "khayal-geo-test.md",
-   "hash":"b6ff6851d1",
+   "hash":"hb6ff6851d1",
    "tags":[
    "week","orders","platform","test","board","lift","read","units"
   ],"sections":[
@@ -1419,7 +1419,7 @@
   ]},
   {"file":
    "meta-build-cafe.md",
-   "hash":"ae4dac14f9",
+   "hash":"hae4dac14f9",
    "tags":[
    "chat","goal","booked","build","cafe","click","cost","week"
   ],"sections":[
@@ -1431,7 +1431,7 @@
   ]},
   {"file":
    "meta-build-clinic.md",
-   "hash":"943a860aaf",
+   "hash":"h943a860aaf",
    "tags":[
    "chats","approval","approved","build","claims","clinic's","form",
    "none"
@@ -1444,7 +1444,7 @@
   ]},
   {"file":
    "meta-build-gym.md",
-   "hash":"7896234f76",
+   "hash":"h7896234f76",
    "tags":[
    "profile","visits","trial","goal","traffic","engagers","lead","link"
   ],"sections":[
@@ -1456,7 +1456,7 @@
   ]},
   {"file":
    "meta-build-home-services.md",
-   "hash":"d4e3989b39",
+   "hash":"hd4e3989b39",
    "tags":[
    "chat","area","budget","client","answers","districts","feed","home"
   ],"sections":[
@@ -1468,7 +1468,7 @@
   ]},
   {"file":
    "meta-build-salon.md",
-   "hash":"3ba9bbfdc6",
+   "hash":"h3ba9bbfdc6",
    "tags":[
    "bookings","goal","page","cost","pixel","salon","week","creative"
   ],"sections":[
@@ -1480,7 +1480,7 @@
   ]},
   {"file":
    "meta-build-shop.md",
-   "hash":"720913f0b6",
+   "hash":"h720913f0b6",
    "tags":[
    "orders","week","goal","buyers","purchase","checkout","event",
    "learning"
@@ -1493,7 +1493,7 @@
   ]},
   {"file":
    "mirsal-sidra-heights.md",
-   "hash":"7c1a72e950",
+   "hash":"h7c1a72e950",
    "tags":[
    "lead","enrolments","call","january","search","base","case","meta"
   ],"sections":[
@@ -1508,7 +1508,7 @@
   ]},
   {"file":
    "rakan-small-budget.md",
-   "hash":"fa9ed838fa",
+   "hash":"hfa9ed838fa",
    "tags":[
    "jobs","clicks","enquiries","platforms","areas","budget","calls",
    "cannot"
@@ -1524,7 +1524,7 @@
   ]},
   {"file":
    "rimal-meta-concepts.md",
-   "hash":"38f09aabee",
+   "hash":"h38f09aabee",
    "tags":[
    "concept","offer","orders","arabic","first","budget","text","cost"
   ],"sections":[
@@ -1538,7 +1538,7 @@
   ]},
   {"file":
    "snapchat-build-gym.md",
-   "hash":"8be6faa026",
+   "hash":"h8be6faa026",
    "tags":[
    "cost","lead","goal","form","s4230","build","target","auto"
   ],"sections":[
@@ -1551,7 +1551,7 @@
   ]},
   {"file":
    "tamkeen-bilingual-institute.md",
-   "hash":"ff39841009",
+   "hash":"hff39841009",
    "tags":[
    "approval","arabic","enrolments","cost","leads","nothing","read",
    "reply"
@@ -1566,7 +1566,7 @@
   ]},
   {"file":
    "tiktok-build-cafe.md",
-   "hash":"31ef1b756e",
+   "hash":"h31ef1b756e",
    "tags":[
    "cost","booking","event","results","target","arabic","budget","build"
   ],"sections":[
@@ -1579,7 +1579,7 @@
   ]},
   {"file":
    "tiktok-build-salon.md",
-   "hash":"bdb9f0c2bd",
+   "hash":"hbdb9f0c2bd",
    "tags":[
    "leads","form","reception","instant","phone","arabic","client","cost"
   ],"sections":[
@@ -1594,7 +1594,7 @@
  {"dir":"library/l2","files":[
   {"file":
    "display-and-remarketing.md",
-   "hash":"37fecc42f7",
+   "hash":"h37fecc42f7",
    "tags":[
    "lists","display","exclusions","remarketing","demand","audiences",
    "campaigns","placements"
@@ -1608,7 +1608,7 @@
   ]},
   {"file":
    "example-fikra-payroll-channels.md",
-   "hash":"e275d6d767",
+   "hash":"he275d6d767",
    "tags":[
    "leads","test","buyers","cost","budget","channel","form","linkedin"
   ],"sections":[
@@ -1621,7 +1621,7 @@
   ]},
   {"file":
    "example-marjan-movers-calls.md",
-   "hash":"7a92c2d52b",
+   "hash":"h7a92c2d52b",
    "tags":[
    "call","bookings","upload","weeks","conversions","counted","every",
    "quote"
@@ -1634,7 +1634,7 @@
   ]},
   {"file":
    "example-tilal-tiles-google.md",
-   "hash":"05de2d201a",
+   "hash":"h05de2d201a",
    "tags":[
    "audit","account","feed","pages","primary","assets","change",
    "conversions"
@@ -1647,7 +1647,7 @@
   ]},
   {"file":
    "google-account-campaign-settings.md",
-   "hash":"a31c7afbc5",
+   "hash":"ha31c7afbc5",
    "tags":[
    "settings","campaign","s9100","bids","google","search","starting",
    "depart"
@@ -1660,7 +1660,7 @@
   ]},
   {"file":
    "google-assets-reference.md",
-   "hash":"f6c7b5828f",
+   "hash":"hf6c7b5828f",
    "tags":[
    "assets","sitelinks","account","level","campaign","group","offers",
    "starting"
@@ -1674,7 +1674,7 @@
   ]},
   {"file":
    "google-editor-and-planners.md",
-   "hash":"7ad34ae761",
+   "hash":"h7ad34ae761",
    "tags":[
    "reach","planner","keyword","account","editor","forecast","frequency",
    "budget"
@@ -1688,7 +1688,7 @@
   ]},
   {"file":
    "google-settings-audit.md",
-   "hash":"f347d61799",
+   "hash":"hf347d61799",
    "tags":[
    "audit","account","settings","assets","campaign","client","hand-in",
    "lead"
@@ -1702,7 +1702,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"282fc97fde",
+   "hash":"h282fc97fde",
    "tags":[
    "read","settings","sources","file","google","invented","planners",
    "assets"
@@ -1715,7 +1715,7 @@
   ]},
   {"file":
    "linkedin-reference.md",
-   "hash":"0182ce919c",
+   "hash":"h0182ce919c",
    "tags":[
    "lead","budgets","forms","formats","linkedin","bidding","characters",
    "image"
@@ -1730,7 +1730,7 @@
   ]},
   {"file":
    "local-call-lead-assets.md",
-   "hash":"5ba814b485",
+   "hash":"h5ba814b485",
    "tags":[
    "call","assets","lead","form","location","page","profile","s9109"
   ],"sections":[
@@ -1742,7 +1742,7 @@
   ]},
   {"file":
    "merchant-center-feed.md",
-   "hash":"4bf1a9c1b8",
+   "hash":"h4bf1a9c1b8",
    "tags":[
    "rules","feeds","products","price","sources","attribute","data",
    "shopping"
@@ -1756,7 +1756,7 @@
   ]},
   {"file":
    "meta-capi-quality.md",
-   "hash":"5218036afe",
+   "hash":"h5218036afe",
    "tags":[
    "event","server","match","meta","quality","s9151","browser",
    "deduplication"
@@ -1770,7 +1770,7 @@
   ]},
   {"file":
    "offline-conversion-import.md",
-   "hash":"4bde48d1c6",
+   "hash":"h4bde48d1c6",
    "tags":[
    "click","conversion","s9121","leads","time","data","days","files"
   ],"sections":[
@@ -1784,7 +1784,7 @@
   ]},
   {"file":
    "other-channel-test-brief.md",
-   "hash":"0abf4ff8ee",
+   "hash":"h0abf4ff8ee",
    "tags":[
    "channel","budget","stop","check","reddit","result","rule","test"
   ],"sections":[
@@ -1797,7 +1797,7 @@
   ]},
   {"file":
    "rsa-assets-and-ad-strength.md",
-   "hash":"7e936629c8",
+   "hash":"h7e936629c8",
    "tags":[
    "pinning","strength","assets","counts","descriptions","headline",
    "headlines","s9103"
@@ -1812,7 +1812,7 @@
   ]},
   {"file":
    "signal-quality-sprint.md",
-   "hash":"a1124edee7",
+   "hash":"ha1124edee7",
    "tags":[
    "meta","events","leads","google","conversions","quality","week",
    "actions"
@@ -1826,7 +1826,7 @@
   ]},
   {"file":
    "snapchat-ads-reference.md",
-   "hash":"0e90687e5c",
+   "hash":"h0e90687e5c",
    "tags":[
    "goal","leads","views","video","conversions","events","sales",
    "snapchat"
@@ -1841,7 +1841,7 @@
   ]},
   {"file":
    "tiktok-ads-reference.md",
-   "hash":"11562dd726",
+   "hash":"h11562dd726",
    "tags":[
    "smart","leads","tiktok","budget","campaign","learning","result",
    "days"
@@ -1856,7 +1856,7 @@
   ]},
   {"file":
    "x-reddit.md",
-   "hash":"7ec37517d0",
+   "hash":"h7ec37517d0",
    "tags":[
    "reddit","targeting","budget","reach","unverified","conversions",
    "engagement","events"
@@ -1870,7 +1870,7 @@
  {"dir":"library/m17","files":[
   {"file":
    "example-noor-scorecard.md",
-   "hash":"12ee655efa",
+   "hash":"h12ee655efa",
    "tags":[
    "test","agency","ceiling","days","lead","scorecard","against",
    "evidence"
@@ -1881,7 +1881,7 @@
   ]},
   {"file":
    "example-sama-rescue.md",
-   "hash":"2a1fc18e7c",
+   "hash":"h2a1fc18e7c",
    "tags":[
    "booked","tracking","visit","campaigns","search","spends","added",
    "ceiling"
@@ -1895,7 +1895,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"532b896042",
+   "hash":"h532b896042",
    "tags":[
    "read","account","agency","paid","rescue","scorecard","sources","tool"
   ],"sections":[
@@ -1906,7 +1906,7 @@
   ]},
   {"file":
    "media-runner-scorecard.md",
-   "hash":"40905b8b82",
+   "hash":"h40905b8b82",
    "tags":[
    "frameworks","result","client's","score","test","tracking","against",
    "cost"
@@ -1920,7 +1920,7 @@
   ]},
   {"file":
    "options-rejected-record.md",
-   "hash":"56412c938a",
+   "hash":"h56412c938a",
    "tags":[
    "reverse","month","option","plan","recording","rejected","test",
    "bidding"
@@ -1933,7 +1933,7 @@
   ]},
   {"file":
    "paid-tool-stack.md",
-   "hash":"38f674bb90",
+   "hash":"h38f674bb90",
    "tags":[
    "tools","account","trial","hours","reporting","months","paid","read"
   ],"sections":[
@@ -1946,7 +1946,7 @@
   ]},
   {"file":
    "rescue-an-account.md",
-   "hash":"99d9950bff",
+   "hash":"h99d9950bff",
    "tags":[
    "account","tracking","result","campaign","cost","first","rules",
    "spend"
@@ -1963,7 +1963,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-max-and-search-automation.md",
-   "hash":"9657916abc",
+   "hash":"h9657916abc",
    "tags":[
    "target","campaign","search","done","lines","match","terms","assets"
   ],"sections":[
@@ -1982,7 +1982,7 @@
   ]},
   {"file":
    "assess-from-outside.md",
-   "hash":"8305a84fd0",
+   "hash":"h8305a84fd0",
    "tags":[
    "pages","read","account","client's","queries","look","site",
    "libraries"
@@ -2002,7 +2002,7 @@
   ]},
   {"file":
    "audit.md",
-   "hash":"e78351d263",
+   "hash":"he78351d263",
    "tags":[
    "fits","campaign","account","audit","search","spend","tracking",
    "history"
@@ -2022,7 +2022,7 @@
   ]},
   {"file":
    "build-from-plan.md",
-   "hash":"362918343a",
+   "hash":"h362918343a",
    "tags":[
    "campaign","checked","build","line","plan","search","groups","list"
   ],"sections":[
@@ -2038,7 +2038,7 @@
   ]},
   {"file":
    "craft-comparison.md",
-   "hash":"60ed35500a",
+   "hash":"h60ed35500a",
    "tags":[
    "plan","case","results","criteria","read","readers","framework",
    "score"
@@ -2055,7 +2055,7 @@
   ]},
   {"file":
    "demand-gen-youtube.md",
-   "hash":"0e5fbe7f55",
+   "hash":"h0e5fbe7f55",
    "tags":[
    "demand","target","video","campaigns","conversions","budget","reach",
    "times"
@@ -2073,7 +2073,7 @@
   ]},
   {"file":
    "disapproval.md",
-   "hash":"a1eaa0b242",
+   "hash":"ha1eaa0b242",
    "tags":[
    "account","change","google","page","appeal","cause","disapproval",
    "disapproved"
@@ -2093,7 +2093,7 @@
   ]},
   {"file":
    "google-ads-build.md",
-   "hash":"620268b187",
+   "hash":"h620268b187",
    "tags":[
    "conversion","targets","search","lead","google","build","days",
    "campaigns"
@@ -2118,7 +2118,7 @@
   ]},
   {"file":
    "google-ads-pmax-demand-gen-build.md",
-   "hash":"bc88fb051a",
+   "hash":"hbc88fb051a",
    "tags":[
    "search","demand","conversion","video","brand","youtube","assets",
    "default"
@@ -2142,7 +2142,7 @@
   ]},
   {"file":
    "google-policy-and-verification-uae.md",
-   "hash":"e1a22a60d8",
+   "hash":"he1a22a60d8",
    "tags":[
    "account","google","names","licence","sectors","policy",
    "certification","documents"
@@ -2159,7 +2159,7 @@
   ]},
   {"file":
    "google-search.md",
-   "hash":"21839eefa5",
+   "hash":"h21839eefa5",
    "tags":[
    "search","campaign","frameworks","bidding","budget","call","hours",
    "matches"
@@ -2177,7 +2177,7 @@
   ]},
   {"file":
    "high-ticket-launch.md",
-   "hash":"865093ef75",
+   "hash":"h865093ef75",
    "tags":[
    "lead","enrolments","sales","search","call","cost","days","meta"
   ],"sections":[
@@ -2198,7 +2198,7 @@
   ]},
   {"file":
    "launch-72h.md",
-   "hash":"8c61d4ebed",
+   "hash":"h8c61d4ebed",
    "tags":[
    "spend","budget","hours","check","time","first","above","campaign"
   ],"sections":[
@@ -2216,7 +2216,7 @@
   ]},
   {"file":
    "linkedin.md",
-   "hash":"3785455051",
+   "hash":"h3785455051",
    "tags":[
    "lead","company","costs","budget","forms","judgment","list",
    "qualified"
@@ -2234,7 +2234,7 @@
   ]},
   {"file":
    "media-flowchart.md",
-   "hash":"2ce773a47a",
+   "hash":"h2ce773a47a",
    "tags":[
    "plan","weeks","dates","assumptions","export","fits","flowchart",
    "platform"
@@ -2250,7 +2250,7 @@
   ]},
   {"file":
    "meta-account-setup.md",
-   "hash":"1cca702134",
+   "hash":"h1cca702134",
    "tags":[
    "account","events","page","portfolio","client","domain","access",
    "client's"
@@ -2268,7 +2268,7 @@
   ]},
   {"file":
    "meta-andromeda.md",
-   "hash":"edc850594b",
+   "hash":"hedc850594b",
    "tags":[
    "concepts","meta","judgment","budget","frameworks","test","weeks",
    "building"
@@ -2289,7 +2289,7 @@
   ]},
   {"file":
    "meta-campaign-build.md",
-   "hash":"59fede8211",
+   "hash":"h59fede8211",
    "tags":[
    "cost","budget","default","goal","leads","rule","campaign","events"
   ],"sections":[
@@ -2311,7 +2311,7 @@
   ]},
   {"file":
    "meta-creative-formats.md",
-   "hash":"a574468c3d",
+   "hash":"ha574468c3d",
    "tags":[
    "formats","test","concepts","product","offer","real","compliance",
    "judgment"
@@ -2336,7 +2336,7 @@
   ]},
   {"file":
    "meta.md",
-   "hash":"8663f04ca2",
+   "hash":"h8663f04ca2",
    "tags":[
    "budget","events","campaigns","frameworks","settings","placements",
    "plan","rules"
@@ -2356,7 +2356,7 @@
   ]},
   {"file":
    "optimisation.md",
-   "hash":"e817a14918",
+   "hash":"he817a14918",
    "tags":[
    "budget","result","weekly","campaign","cost","creative","frameworks",
    "audience"
@@ -2380,7 +2380,7 @@
   ]},
   {"file":
    "paid-media-plan.md",
-   "hash":"2d076b84a8",
+   "hash":"h2d076b84a8",
    "tags":[
    "plan","budget","platforms","lead","done","google","test","cost"
   ],"sections":[
@@ -2401,7 +2401,7 @@
   ]},
   {"file":
    "pmax-shopping.md",
-   "hash":"f62b0e19f5",
+   "hash":"hf62b0e19f5",
    "tags":[
    "campaign","asset","google","list","pmax","brand","conversion",
    "search"
@@ -2419,7 +2419,7 @@
   ]},
   {"file":
    "post-campaign-review.md",
-   "hash":"2e8c17cfc0",
+   "hash":"h2e8c17cfc0",
    "tags":[
    "reports","plan","pack","quarterly","result","break-even","claim",
    "cost"
@@ -2437,7 +2437,7 @@
   ]},
   {"file":
    "search-term-waste-review.md",
-   "hash":"9f3896a7ae",
+   "hash":"h9f3896a7ae",
    "tags":[
    "terms","words","negative","search","list","negatives","blocking",
    "conversions"
@@ -2455,7 +2455,7 @@
   ]},
   {"file":
    "small-budget.md",
-   "hash":"51b7530452",
+   "hash":"h51b7530452",
    "tags":[
    "enquiry","click","monthly","jobs","spend","conversion","cost",
    "budget"
@@ -2476,7 +2476,7 @@
   ]},
   {"file":
    "snapchat-campaign-build.md",
-   "hash":"b8f7f42c1a",
+   "hash":"hb8f7f42c1a",
    "tags":[
    "leads","pixel","goal","s4230","campaign","cost","default","events"
   ],"sections":[
@@ -2500,7 +2500,7 @@
   ]},
   {"file":
    "spam-leads-fake-forms.md",
-   "hash":"0ae1743cc2",
+   "hash":"h0ae1743cc2",
    "tags":[
    "leads","junk","forms","numbers","books","platform","segment","fake"
   ],"sections":[
@@ -2520,7 +2520,7 @@
   ]},
   {"file":
    "testing.md",
-   "hash":"4612b1944c",
+   "hash":"h4612b1944c",
    "tags":[
    "test","results","budget","learning","weeks","audience","audiences",
    "bids"
@@ -2540,7 +2540,7 @@
   ]},
   {"file":
    "tiktok-campaign-build.md",
-   "hash":"e26d0f28c1",
+   "hash":"he26d0f28c1",
    "tags":[
    "smart","budget","leads","result","cost","targeting","default",
    "events"
@@ -2565,7 +2565,7 @@
   ]},
   {"file":
    "tiktok-snapchat.md",
-   "hash":"80a09d301a",
+   "hash":"h80a09d301a",
    "tags":[
    "lead","tiktok","budget","events","minimums","snapchat","daily","form"
   ],"sections":[
@@ -2584,7 +2584,7 @@
   ]},
   {"file":
    "tracking-check.md",
-   "hash":"75373783e9",
+   "hash":"h75373783e9",
    "tags":[
    "event","check","form","page","test","confirm","launch","tracking"
   ],"sections":[
@@ -2601,7 +2601,7 @@
   ]},
   {"file":
    "tracking-incident-and-overspend.md",
-   "hash":"40bfb32bb3",
+   "hash":"h40bfb32bb3",
    "tags":[
    "orders","budget","plan","campaign","rule","spend","platform","read"
   ],"sections":[
@@ -2620,7 +2620,7 @@
   ]},
   {"file":
    "trafficking-and-tag-qa.md",
-   "hash":"efef78fb50",
+   "hash":"hefef78fb50",
    "tags":[
    "creative","check","page","click","confirm","live","plan","screenshot"
   ],"sections":[
@@ -2636,7 +2636,7 @@
   ]},
   {"file":
    "whatsapp-lead-forms.md",
-   "hash":"d354ad71fa",
+   "hash":"hd354ad71fa",
    "tags":[
    "form","leads","reply","answers","whatsapp","window","chats",
    "client's"
@@ -2657,7 +2657,7 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-paid.md",
-   "hash":"f51d10c11e",
+   "hash":"hf51d10c11e",
    "tags":[
    "page","client","findings","looked","read","form","results","adverts"
   ],"sections":[
@@ -2668,7 +2668,7 @@
   ]},
   {"file":
    "campaign-build.md",
-   "hash":"cc2b98cfd1",
+   "hash":"hcc2b98cfd1",
    "tags":[
    "budget","campaign","sheet","account","check","yyyy-mm-dd","date",
    "platform"
@@ -2679,7 +2679,7 @@
   ]},
   {"file":
    "paid-media-plan.md",
-   "hash":"14cbe6f883",
+   "hash":"h14cbe6f883",
    "tags":[
    "platform","client","month","yyyy-mm-dd","budget","test","approval",
    "cost"
@@ -2690,7 +2690,7 @@
   ]},
   {"file":
    "paid-report.md",
-   "hash":"882cd7b0d3",
+   "hash":"h882cd7b0d3",
    "tags":[
    "result","client","cost","yyyy-mm-dd","platform","report","value",
    "figure"

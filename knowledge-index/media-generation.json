@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2ca0ed272c",
+   "hash":"h2ca0ed272c",
    "tags":[
    "read","request","shot","generation","model","never","piece","judging"
   ],"sections":[
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "attempt-budget.md",
-   "hash":"525030abbf",
+   "hash":"h525030abbf",
    "tags":[
    "attempt","step","call","request","failed","first","piece","same"
   ],"sections":[
@@ -35,7 +35,7 @@
   ]},
   {"file":
    "cgi-compositing-and-plates.md",
-   "hash":"95020b1ed5",
+   "hash":"h95020b1ed5",
    "tags":[
    "plate","elements","light","shadow","colour","same","reviewer","move"
   ],"sections":[
@@ -54,7 +54,7 @@
   ]},
   {"file":
    "cgi-product-shots.md",
-   "hash":"d6a3a98ec9",
+   "hash":"hd6a3a98ec9",
    "tags":[
    "product","soft","light","ground","label","surface","colour","look"
   ],"sections":[
@@ -71,7 +71,7 @@
   ]},
   {"file":
    "cgi-simulation-looks.md",
-   "hash":"cfc84271c1",
+   "hash":"hcfc84271c1",
    "tags":[
    "slow","cloth","thin","liquids","lights","particles","look","read"
   ],"sections":[
@@ -89,7 +89,7 @@
   ]},
   {"file":
    "cgi-vfx-method.md",
-   "hash":"627880f2de",
+   "hash":"h627880f2de",
    "tags":[
    "effects","product","plate","element","never","shot","still","light"
   ],"sections":[
@@ -107,7 +107,7 @@
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"6a040511fa",
+   "hash":"h6a040511fa",
    "tags":[
    "shot","change","effects","cause","checks","plate","single","typical"
   ],"sections":[
@@ -122,7 +122,7 @@
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",
-   "hash":"e95c9e589a",
+   "hash":"he95c9e589a",
    "tags":[
    "slow","briefs","light","soft","still","step","push-in","shot"
   ],"sections":[
@@ -137,7 +137,7 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"88446e971d",
+   "hash":"h88446e971d",
    "tags":[
    "model","shot","video","still","happy","muse","take","fields"
   ],"sections":[
@@ -152,7 +152,7 @@
   ]},
   {"file":
    "fallbacks.md",
-   "hash":"c66406c3dc",
+   "hash":"hc66406c3dc",
    "tags":[
    "piece","template","fallbacks","client's","real","shot","words",
    "attempt"
@@ -167,7 +167,7 @@
   ]},
   {"file":
    "film-method.md",
-   "hash":"a984c31f71",
+   "hash":"ha984c31f71",
    "tags":[
    "shot","film","reported","light","camera","first","frame","judgment"
   ],"sections":[
@@ -184,7 +184,7 @@
   ]},
   {"file":
    "judging.md",
-   "hash":"357b250aa2",
+   "hash":"h357b250aa2",
    "tags":[
    "frames","sampled","report","show","check","clipping","failed",
    "viewer"
@@ -207,7 +207,7 @@
   ]},
   {"file":
    "model-parameters.md",
-   "hash":"53d48bdb18",
+   "hash":"h53d48bdb18",
    "tags":[
    "defaults","model","field","list","page","file","video","host's"
   ],"sections":[
@@ -222,7 +222,7 @@
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"2dd5174484",
+   "hash":"h2dd5174484",
    "tags":[
    "official","shots","clip","keep","take","prompting","reads","look"
   ],"sections":[
@@ -237,7 +237,7 @@
   ]},
   {"file":
    "never-in-a-request.md",
-   "hash":"e3e0edc051",
+   "hash":"he3e0edc051",
    "tags":[
    "never","rule","words","real","consent","model","request","voice"
   ],"sections":[
@@ -253,7 +253,7 @@
   ]},
   {"file":
    "photographed-people.md",
-   "hash":"193de22fdf",
+   "hash":"h193de22fdf",
    "tags":[
    "light","person","camera","picture","skin","hair","source","cloth"
   ],"sections":[
@@ -266,7 +266,7 @@
   ]},
   {"file":
    "preflight.md",
-   "hash":"43092c6b78",
+   "hash":"h43092c6b78",
    "tags":[
    "lists","attempt","route","stop","steps","call","checked","every"
   ],"sections":[
@@ -284,7 +284,7 @@
   ]},
   {"file":
    "product-fidelity.md",
-   "hash":"2f5a7d7667",
+   "hash":"h2f5a7d7667",
    "tags":[
    "label","photograph","product","video","frame","pack","reference",
    "colour"
@@ -300,7 +300,7 @@
   ]},
   {"file":
    "reference-method.md",
-   "hash":"d32b7c93d5",
+   "hash":"hd32b7c93d5",
    "tags":[
    "sheet","piece","request","craft","reference","agent","observations",
    "references"
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"05f51f4716",
+   "hash":"h05f51f4716",
    "tags":[
    "reference","product","shot","frame","character","keeping","model",
    "real"
@@ -333,7 +333,7 @@
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"7d37e88e2b",
+   "hash":"h7d37e88e2b",
    "tags":[
    "attempt","sheet","step","call","never","fields","piece","plate"
   ],"sections":[
@@ -348,7 +348,7 @@
   ]},
   {"file":
    "route-decision.md",
-   "hash":"1c7f9ee538",
+   "hash":"h1c7f9ee538",
    "tags":[
    "route","product","client","piece","client's","clips","generated",
    "file"
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"7b1164148e",
+   "hash":"h7b1164148e",
    "tags":[
    "scoring","input","line","frames","sampled","viewer","clipping",
    "length"
@@ -387,7 +387,7 @@
   ]},
   {"file":
    "second-attempt.md",
-   "hash":"ba09f0a02c",
+   "hash":"hba09f0a02c",
    "tags":[
    "change","cause","model","wording","wrong","attempt","second","length"
   ],"sections":[
@@ -402,7 +402,7 @@
   ]},
   {"file":
    "shot-library-places.md",
-   "hash":"4ab0911092",
+   "hash":"h4ab0911092",
    "tags":[
    "photographs","real","light","shots","generated","goes","hands",
    "wrong"
@@ -417,7 +417,7 @@
   ]},
   {"file":
    "shot-library-products.md",
-   "hash":"61bf6d3ed9",
+   "hash":"h61bf6d3ed9",
    "tags":[
    "goes","light","shots","wrong","judge","hands","macro","slow"
   ],"sections":[
@@ -430,7 +430,7 @@
   ]},
   {"file":
    "sound-and-music.md",
-   "hash":"4ba5b54fe7",
+   "hash":"h4ba5b54fe7",
    "tags":[
    "music","prompts","loop","sound","length","model","route","seconds"
   ],"sections":[
@@ -447,7 +447,7 @@
   ]},
   {"file":
    "sound-finish.md",
-   "hash":"71a2c77251",
+   "hash":"h71a2c77251",
    "tags":[
    "music","piece","effects","sound","voice","room","layer","tone"
   ],"sections":[
@@ -461,7 +461,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"1ae22a8cc1",
+   "hash":"h1ae22a8cc1",
    "tags":[
    "elevenlabs","https","published","publisher","retrieved","supports",
    "tier","title"
@@ -516,7 +516,7 @@
   ]},
   {"file":
    "still-requests.md",
-   "hash":"83b55c3385",
+   "hash":"h83b55c3385",
    "tags":[
    "official","light","s17630","reported","colour","product","sizes",
    "image"
@@ -547,7 +547,7 @@
   ]},
   {"file":
    "transformations.md",
-   "hash":"30c2c6f0ce",
+   "hash":"h30c2c6f0ce",
    "tags":[
    "steps","file","video","product","sizes","first","photograph","real"
   ],"sections":[
@@ -563,7 +563,7 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"b35e841fdc",
+   "hash":"hb35e841fdc",
    "tags":[
    "still","clip","shot","moves","camera","frame","frames","calls"
   ],"sections":[
@@ -581,7 +581,7 @@
   ]},
   {"file":
    "video-from-text.md",
-   "hash":"d4126daaff",
+   "hash":"hd4126daaff",
    "tags":[
    "shots","action","models","video","camera","audio","subject","wording"
   ],"sections":[
@@ -597,7 +597,7 @@
   ]},
   {"file":
    "voice-arabic.md",
-   "hash":"e30e325d5e",
+   "hash":"he30e325d5e",
    "tags":[
    "arabic","words","names","read","dates","judgment","numbers","voice"
   ],"sections":[
@@ -615,7 +615,7 @@
   ]},
   {"file":
    "voice.md",
-   "hash":"44fcfba46a",
+   "hash":"h44fcfba46a",
    "tags":[
    "voice","part","models","script","read","requested","step","judgment"
   ],"sections":[
@@ -634,7 +634,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"0171be6dae",
+   "hash":"h0171be6dae",
    "tags":[
    "senior","junior","options","situation","words","attempt","generate",
    "calls"

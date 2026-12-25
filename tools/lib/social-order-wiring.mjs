@@ -79,9 +79,13 @@ export async function socialOrderWiring({ records, profile = records,
   const { sdkSession, doorSession, runnerSocialAgents,
     runnerPositioningResearch } = await import(runner);
   const { recordsPorts } = await import(store);
+  // every session, the host's own too, is behind the door (4tz)
+  const inDoor = (estimateUsd) => (own
+    ? doorSession(own, { estimateUsd })
+    : doorSession(sdkSession(), { estimateUsd }));
   // no actions here: each call takes its step's and its piece's (4zt)
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: doorSession(own ?? sdkSession(), { estimateUsd: 0.12 }),
+    session: inDoor(0.12),
     limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the
@@ -106,7 +110,7 @@ export async function socialOrderWiring({ records, profile = records,
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const research = async (i) => runnerPositioningResearch({ root,
-    session: doorSession(own ?? sdkSession(), { estimateUsd: 0.3 }),
+    session: inDoor(0.3),
     limits: { maxTurns: 24, maxSeconds: 300, maxCostMicros: 900_000 } })(i);
   // a paid draft is metered under the order's job like every seat
   const draftFor = (c, o, brief) => positioner ?? (given ? undefined

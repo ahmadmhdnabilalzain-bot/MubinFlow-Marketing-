@@ -19,8 +19,9 @@ const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
 
 test('the case ran', () => { assert.equal(r.status, 0, r.stderr); });
 test('the plan has a script for every video and no video is made', () => {
-  assert.equal(got.plan.pieces, 16);
-  assert.equal(got.plan.videos, 8);
+  // package 1 of org/packages.json: 12 pieces, 3 motion + 3 cinematic
+  assert.equal(got.plan.pieces, 12);
+  assert.equal(got.plan.videos, 6);
   assert.equal(got.plan.videosMade, 0);
   assert.equal(got.plan.filmCallsAtPlan, 0);
   assert.match(got.plan.firstScript, /^Length: \d+ seconds\nShot 1/);
@@ -36,7 +37,7 @@ test('only approved or edited-and-checked scripts are made early', () => {
   assert.equal(got.answers.editedMade, true);
   assert.equal(got.answers.editedLine, 'Warm bread, ready at seven.');
   assert.equal(got.beforeDeadline.made, 2);
-  assert.equal(got.beforeDeadline.open, 6);
+  assert.equal(got.beforeDeadline.open, 4);
 });
 test('planted: an edit that fails the checks is returned, not used', () => {
   assert.equal(got.answers.returnedStatus, 'open');
@@ -45,7 +46,7 @@ test('planted: an edit that fails the checks is returned, not used', () => {
   assert.equal(got.review.returnedKept, true);
 });
 test('after the window every video is made and the month is shown', () => {
-  assert.equal(got.review.videosMade, 8);
+  assert.equal(got.review.videosMade, 6);
   assert.equal(got.review.allWaiting, true);
   assert.equal(got.review.shownTogether, true);
 });

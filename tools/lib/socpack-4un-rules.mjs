@@ -42,7 +42,8 @@ function weekly(p) {
   if (!/package/i.test(p)) return false;
   const re = rx(`\\b(${NUM})\\s+${PIECE}\\s+${PER_WEEK}`, 'gi');
   for (const m of p.matchAll(re)) if (!OK_COUNT.test(m[1])) return true;
-  return /\b(24|20|12|10)[- ]pieces\b/i.test(p)
+  // the packages sold are 12 and 24 (org/packages.json); these are not
+  return /\b(30|20|16|10)[- ]pieces\b/i.test(p)
     || /\btwo (motion-graphics|cinematic) reels\b/i.test(p);
 }
 

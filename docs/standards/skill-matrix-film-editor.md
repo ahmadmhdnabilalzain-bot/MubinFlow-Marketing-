@@ -43,7 +43,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 18. Not built: 1. Rows: 22.
+Built: 3 rows. Partly built: 17. Not built: 1. Rows: 21.
 
 Round 58 added a "Taught in" field to every row (the pack file that
 teaches it), changed the judges in the proofs to model viewers (4er),
@@ -375,28 +375,7 @@ the audit that runs without a person, and render capacity.
 - Gap: lengths are refused by the profile; which beats to keep is
   judgement in the pack, and nothing checks a cutdown for them.
 
-### F16. TV, cinema and screen delivery
-
-- Mastery: the film leaves in the form a broadcaster, a cinema chain or
-  an outdoor screen takes, at the right loudness, length and legibility.
-- Proof task: deliver one spot to a broadcast profile and a screen
-  profile and run each file through its checker.
-- Measured by: the broadcast and screen checkers in delivery-profiles.
-- Pass line: each file passes; a file off its profile is refused;
-  loudness within 0.5 LU of -23 LUFS for broadcast (a house check, not
-  an R 128 figure). Reference: EBU R 128 and the screen operators'
-  published specifications.
-- State: partly built
-- Backed by: skills/film-editor/playbooks/deliver-the-film.md,
-  packages/delivery-profiles/src/broadcast-data.ts,
-  packages/delivery-profiles/src/dooh-check.ts,
-  packages/delivery-profiles/src/dooh-legibility.ts,
-  packages/delivery-profiles/tests/dooh.test.ts
-- Taught in: `deliver-the-film.md`.
-- Gap: the broadcast row is EBU R 128, not a UAE broadcaster's own
-  page (none found); no cinema profile; no film of this kind made.
-
-### F17. UAE content rules and the calendar
+### F16. UAE content rules and the calendar
 
 - Mastery: a cut that respects the season and the setting: dress,
   gesture, music, alcohol, religious and royal imagery, Ramadan
@@ -417,7 +396,7 @@ the audit that runs without a person, and render capacity.
 - Gap: knowledge and a calendar; no code reads a cut for these cues,
   and the viewer is not asked about them. Needs the key.
 
-### F18. The audit that runs with no person
+### F17. The audit that runs with no person
 
 - Mastery: every final film is read by the machine checks and the
   model viewer before it goes out, and a failed question stops it.
@@ -439,7 +418,7 @@ the audit that runs without a person, and render capacity.
 - Gap: the parts pass on recorded answers; nothing joins them into one
   blocking gate, and a live call needs the key (4eg).
 
-### F19. Render capacity and turnaround
+### F18. Render capacity and turnaround
 
 - Mastery: a draft in minutes and a final on a rented GPU inside the
   agreed time, with the cost of each render recorded.
@@ -462,7 +441,7 @@ the audit that runs without a person, and render capacity.
 Playbooks written after round 49 that no row held: auto captions, the
 creator style, the picture side of a dub and AI-assisted post.
 
-### F20. Auto captions from speech
+### F19. Auto captions from speech
 
 - Mastery: speech becomes timed Arabic and English words by the best
   route open, with names as key terms and no claim of a transcript
@@ -483,7 +462,7 @@ creator style, the picture side of a dub and AI-assisted post.
   recorded answers); its engines are not yet run live, and the fixture
   is read against the voice by `viewer-av`.
 
-### F21. The picture side of a dub
+### F20. The picture side of a dub
 
 - Mastery: conforms the picture to a new voice, syncs a visible mouth
   within the window, and times Arabic subtitles and on-screen text.
@@ -501,7 +480,7 @@ creator style, the picture side of a dub and AI-assisted post.
   the sound design pack.
 - Gap: the sync window is not measured against real dubbed shots.
 
-### F22. AI-assisted post and close-out
+### F21. AI-assisted post and close-out
 
 - Mastery: uses an AI tool for part of a cut, caption or clean-up only
   with its check; archives a delivered film so it can be re-cut.

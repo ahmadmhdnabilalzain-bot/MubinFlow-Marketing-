@@ -122,6 +122,7 @@ refuse. The counts above do not include these.
 
 ## mixed: to be split
 
+- [W] contact-ways: which button words count as buying
 - [all] read-carry: "Not known" against intake answers
 - [W SC CA U] owner-terms-gate: free, price, VAT, hosting, rounds, AI
 - [SC CA] comment-reading: the owner terms
@@ -151,6 +152,7 @@ refuse. The counts above do not include these.
 
 ## exact fact or action: stays
 
+- [all] rules-kinds: subject by file path and subject id
 - [W L SC U] pre-make: banned path (code-drawn, rival capture)
 - [W] concept-expand: the pick's banned terms, invented figures
 - [W] site-page-checks, site-guard, site-return-edits: required text
