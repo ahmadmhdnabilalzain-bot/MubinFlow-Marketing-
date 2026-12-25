@@ -1,0 +1,59 @@
+{
+ "note": [
+  "Paid calls of lab trials that no spend/<day>.jsonl line held, summed",
+  "when their files were deleted (LEDGER 5do). No total or cap reads",
+  "this file: spend/ is read by day files only. mark: real, or cannot",
+  "tell from the row whether a vendor was paid."
+ ],
+ "trials": [
+  {
+   "name": "lab/w-arabic", "mark": "cannot tell",
+   "first": "2026-12-17", "last": "2026-12-23",
+   "calls": 518, "usd": 0.8229,
+   "models": [
+    "claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-5",
+    "claude-sonnet-5-6", "gemini-4-carbon"
+   ]
+  },
+  {
+   "name": "lab/w-arabic", "mark": "real",
+   "first": "2026-12-17", "last": "2026-12-17",
+   "calls": 52, "usd": 1.6129,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "name": "lab/w-arabic-pending", "mark": "cannot tell",
+   "first": "2026-12-17", "last": "2026-12-17",
+   "calls": 28, "usd": 0.0000,
+   "models": [
+    "claude-opus-5-5", "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "name": "lab/w-guide-pdf", "mark": "cannot tell",
+   "first": "2026-12-17", "last": "2026-12-17",
+   "calls": 53, "usd": 0.0000,
+   "models": [
+    "claude-opus-5-5", "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "name": "lab/w-guide-pdf", "mark": "real",
+   "first": "2026-12-17", "last": "2026-12-17",
+   "calls": 198, "usd": 3.3958,
+   "models": [
+    "claude-haiku-5-5", "claude-opus-5-5", "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "name": "lab/w-make-facts", "mark": "real",
+   "first": "2026-12-18", "last": "2026-12-18",
+   "calls": 10, "usd": 1.9858,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  }
+ ]
+}
