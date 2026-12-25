@@ -3,6 +3,7 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
+import { marketingTalksHeldTold } from "@payroll/marketing/marketing";
 import {
   changeMark, restMinutes, tellDelay, tellStillTrying, unchanged,
 } from "./stops";
@@ -145,6 +146,8 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
     held: (client) => deliveryHold(e, client, o.id), ...memory(e) }, at,
     p.rules);
+  await marketingTalksHeldTold(e.host.ports.store, o.client, o.talks ?? [],
+    `search order ${o.id}`, at);
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
   // the preview mail already tells the client what to do

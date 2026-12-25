@@ -4,6 +4,7 @@
 // would pick. The client taps one or says what they would rather.
 import { gateClientText } from './owner-terms-gate.mjs';
 import { received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 
 const TASK = 'You plan one campaign for a business in the United Arab '
   + 'Emirates. Give exactly three campaign directions that are truly '
@@ -62,9 +63,12 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
     }
   };
   let got = await three('');
-  await received(talks, { prefix: 'direction/campaign', channel: 'direction',
+  const talk = await received(talks, { channel: 'direction',
+    prefix: 'direction/campaign',
     maker: 'copywriter', director: 'creative-director', say, save,
     material: () => JSON.stringify(got),
     redo: async (q) => { got = await three(`\nThe writer asks: ${q}`); } });
+  const [open] = talkProblems([talk]);
+  if (open) throw new Error(`the campaign is not taken on: ${open}`);
   return got;
 }
