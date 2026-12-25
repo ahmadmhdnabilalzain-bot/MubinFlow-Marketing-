@@ -9,7 +9,7 @@ import path from 'node:path';
 import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -52,7 +52,7 @@ async function run({ takes, lost }) {
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: counted(writer), revise: counted(writer) },
     talkSay: () => counted(async (_role, step) => (step === 'have'
-      ? had('I have the ruling.') : 'The second version goes.')) });
+      ? had('I have the ruling.') : ruled('The second version goes.'))) });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
   return { done, talks: () => talksOf().talks };
 }

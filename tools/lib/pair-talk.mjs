@@ -13,7 +13,7 @@ const said = (v) => (v.outcome === 'win' ? 'it beats the rival'
  * (`words`), and names its own channel, piece and judge. */
 export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   opener = 'creative-director', piece, passed = v.outcome === 'win',
-  words = said(v), shown = `round ${v.round}` }) {
+  words = said(v), handed = `round ${v.round}` }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
   const base = `${piece
@@ -27,9 +27,8 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     return had;
   }
   const talk = await judgeTalk(rec.talks, { base, channel, opener,
-    answerer: maker, event: 'answerer',
-    about: 'our piece judged beside the rival\'s', atOpen: shown,
-    handed: shown, look: async () => ({ settled: passed, words }),
+    answerer: maker, about: 'our piece judged beside the rival\'s', handed,
+    look: async () => ({ settled: passed, words }),
     up: upSeats(say), save, reopen: ruled });
   save();
   return talk;

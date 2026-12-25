@@ -672,7 +672,7 @@
    "built": true,
    "opener": "the creative director",
    "answerer": "the second viewer",
-   "confirm": "the director takes the reading or asks for another choice",
+   "confirm": "the director takes the reading; the checker confirms",
    "sites": [
     "tools/lib/screen-choice.mjs",
     "tools/lib/screen-choice-command.mjs"

@@ -4,6 +4,7 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
+import { ruled } from '../lib/had-testkit.mjs';
 
 const BAD = 'marked live';
 const SECTIONS = [{ id: 's/rules', sha: 'x', listed: ['a.md'],
@@ -18,7 +19,7 @@ const ask = async (r) => {
   if (!r.system.startsWith('Rule read.')) {
     const words = 'The mark goes; the writer drops it.';
     return opus(r.system.includes('"confirmed"')
-      ? { confirmed: true, words } : { words });
+      ? { confirmed: true, words } : { stands: true, words });
   }
   return opus({ findings: r.task.split('--- your')[0].includes(BAD)
     ? [fault] : [], notes: [], setAside: null });

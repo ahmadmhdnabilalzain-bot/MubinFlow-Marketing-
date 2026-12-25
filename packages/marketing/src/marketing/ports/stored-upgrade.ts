@@ -1,6 +1,8 @@
 // The one step from a record's old stored shape to today's: orders that
-// sold one round (two now, 4ry ruling) and request routings that still
-// waited on a quote (no quotes now). The store runs it on every read.
+// sold one round (two now, 4ry ruling), request routings that still
+// waited on a quote (no quotes now) and consults from before talks had
+// channels and turns. The store runs it on every read, and a journal's
+// replay on every record it plays. Nothing on disk is rewritten.
 // A record that is not of an old shape comes back untouched.
 import { z } from "zod";
 
@@ -13,6 +15,36 @@ const Routing = z.looseObject({
   priceFils: z.number().optional(), order: z.string().optional(),
   paidAt: z.string().optional(), round: z.number().optional(),
 });
+const Plan = z.looseObject({
+  envelope: z.looseObject({ artifact: z.literal("service-plan") }),
+  body: z.looseObject({
+    scope: z.looseObject({ roundsSold: z.literal(1) }) }) });
+const Update = z.looseObject({
+  envelope: z.looseObject({ artifact: z.literal("service-update") }),
+  body: z.looseObject({ rounds: z.looseObject({
+    used: z.number(), left: z.number() })
+    .refine((r) => r.used + r.left === 1) }) });
+
+/** A consult as written before 25 December 2026 (midnight in the UAE):
+ * exactly its old fields, so no other record is taken for one. */
+const Consult = z.strictObject({ id: z.string(), client: z.string(),
+  asker: z.string(), to: z.string(), askerTask: z.string(),
+  consultTask: z.string(), n: z.number(), question: z.string(),
+  options: z.array(z.string()).optional(), ref: z.unknown().optional(),
+  jobRef: z.string().optional(), state: z.enum(["open", "answered"]),
+  answer: z.string().optional(), choice: z.number().optional(),
+  askedAt: z.string().refine((at) => Date.parse(at)
+    < Date.parse("2026-12-24T20:00:00.000Z")),
+  answeredAt: z.string().optional() });
+
+/** It had no turns, and is given none: nobody said a word in it that
+ * the talk rule can count. */
+function consult(r: unknown): unknown {
+  const c = Consult.safeParse(r);
+  return c.success ? { ...(r as object), channel: "consult", turns: [] }
+    : r;
+}
+
 function order(r: unknown): unknown {
   const o = Order.safeParse(r);
   return o.success ? { ...o.data,
@@ -32,17 +64,23 @@ function routing(r: unknown): unknown {
     state: "recorded", was };
 }
 
-/** How a client came is no longer kept: only proposals differed. */
-function profile(r: unknown): unknown {
-  const p = z.looseObject({ cameBy: z.string() }).safeParse(r);
-  if (!p.success) return r;
-  const { cameBy: _, ...rest } = p.data;
-  return rest;
+function document(r: unknown): unknown {
+  const plan = Plan.safeParse(r);
+  if (plan.success) {
+    const { body } = plan.data;
+    return { ...plan.data, body: { ...body,
+      scope: { ...body.scope, roundsSold: 2 } } };
+  }
+  const update = Update.safeParse(r);
+  if (!update.success) return r;
+  const { body } = update.data;
+  return { ...update.data, body: { ...body,
+    rounds: { ...body.rounds, left: body.rounds.left + 1 } } };
 }
 
 const STEPS: Record<string, (r: unknown) => unknown> = {
-  "service-order": order, "job-request-routing": routing,
-  profile,
+  "service-order": order, "job-request-routing": routing, document,
+  consult,
 };
 
 export const marketingUpgradeStored = (collection: string,

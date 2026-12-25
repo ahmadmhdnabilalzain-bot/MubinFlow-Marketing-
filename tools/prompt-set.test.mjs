@@ -12,6 +12,7 @@ import { recordFaults } from './lib/prompt-record.mjs';
 import { guideLines, isMakerWrite, writerSystem }
   from './lib/maker-write.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
+import { ruleSeat } from './lib/had-testkit.mjs';
 
 const MAKER = 'google/nano-banana-3';
 const JOBS = [{ id: 'sofa', brief: 'An oak sofa by a window.' },
@@ -36,7 +37,7 @@ const model = (seen, { bad = [], breaks = {}, keeps = false } = {}) =>
     });
   }
   if (q.system?.startsWith('Talk.')) {
-    return out({ words: 'The mark stays out.' });
+    return { ...out({}), text: ruleSeat(q, 'The mark stays out.') };
   }
   if (!q.set) return out(standInRead(q, breaks));
   return out({ prompts: q.set.map((id) => ({ id,

@@ -1,5 +1,6 @@
 // A returned website copy with a free seat, for the tests and the probe
 // of the Arabic confirmation on a return.
+import { ruled } from './had-testkit.mjs';
 import { AR } from './site-testkit.mjs';
 
 const POINT = { id: 'p1', by: 'gulf-reader', kind: 'blocking',
@@ -50,6 +51,9 @@ export function returnSeats(cacheDir, said = () => true, road = 'write') {
     if (step.startsWith('arabic-talk-mend')) {
       return JSON.stringify({ lines: JSON.parse(task)
         .map((l) => ({ id: l.id, ar: `${l.ar} ${AR}` })) });
+    }
+    if (step.startsWith('arabic-talk-rule')) {
+      return ruled('It is said whole.', false);
     }
     if (step.startsWith('arabic-talk-')) {
       return JSON.stringify({ confirmed: true, words: 'I have it.' });

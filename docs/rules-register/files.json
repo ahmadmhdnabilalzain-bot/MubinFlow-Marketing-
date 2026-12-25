@@ -30947,11 +30947,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// an ended, cancelled or finished task never ends or ",
-    "strands a talk."
+    "strands a talk. ⏎ /** An open question from before the ",
+    "talk rule, never confirmed: its"
    ],
    "check": "code",
    "evidence": [

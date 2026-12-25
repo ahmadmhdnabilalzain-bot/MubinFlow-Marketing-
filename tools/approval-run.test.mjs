@@ -128,7 +128,7 @@ test('4rd: the final seat decides; three returns hold it', async () => {
       v('return'), v('return'), v('return')],
     // the maker says what it made of each of the three remakes
     'answer:performance-lead': [words(), words(), words(), words()],
-    'rule:managing-director': [words()],
+    'rule:managing-director': [{ stands: true, ...words() }],
     'have:managing-director': [yes()],
     'have:performance-lead': [yes()] }) });
   assert.equal(r.status, 'held');

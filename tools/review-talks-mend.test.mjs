@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mendTalk } from './lib/talk-seats.mjs';
+import { ruled } from './lib/had-testkit.mjs';
 
-const up = { rule: async () => 'It stays as it is.',
+const up = { rule: async () => ruled('It stays as it is.'),
   have: async () => ({ confirmed: true, words: 'I have it.' }),
   reread: async () => ({ settled: true, words: 'Mended: I accept it.' }) };
 
