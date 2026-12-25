@@ -2,6 +2,7 @@
 // the paid-boost part of the order. Parked with the ads service (4un):
 // scheduling and publishing belong to the content service, and ads
 // management is a service of its own, not yet designed.
+import { deliveryHold } from "./talk-hold";
 import {
   change, monitorAction, periodBefore, periodRange, statusPlatformOf,
   totalOf,
@@ -45,6 +46,9 @@ export async function campaign(r: Run): Promise<"next" | "wait"> {
   if (r.s.campaign.starting) return unconfirmed(r, plan.id);
   const a = await r.p.campaignApproval(r.client, r.order, plan.id);
   if (!a) return "wait";
+  const talks = await deliveryHold(r.e, r.client, r.order);
+  if (talks !== null) { r.s.held.campaign = [talks]; return "wait"; }
+  delete r.s.held.campaign;
   const m = await r.p.maySpend(r.client, r.order, "campaign");
   if (!m.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   // the platform is kept, so the campaign can always be paused there: a
