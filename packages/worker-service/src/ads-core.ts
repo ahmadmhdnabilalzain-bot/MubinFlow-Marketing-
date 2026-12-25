@@ -66,7 +66,9 @@ export type AdsState = { step: AdsStep; since: string;
   /** The click caps asked for, by platform: what was asked about, how
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
-    failed?: string[]; said?: { aed: number; why: string } }>;
+    failed?: string[]; said?: { aed: number; why: string };
+    /** Holds in a row, what the lead wrote, when it is asked again. */
+    stops?: number; wrote?: string[]; due?: string }>;
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */
   done?: Partial<Record<AdsStep, string>>;
