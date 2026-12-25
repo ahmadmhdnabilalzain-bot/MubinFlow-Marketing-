@@ -84,3 +84,25 @@ talk seats stay (loop).
 3. `tools/count-talk-calls.mjs` recounts `closed-loop-calls.md`.
 4. A rename on one side (`agent-model` became `seat-model`) needs the
    other side's new imports moved too.
+
+## Core 532d1d661d and services 7a937179d3
+
+Settled by hand, both meanings kept:
+
+- host store-ops (both), services/talks.ts (core's old-talk reading),
+  m2a-kit.ts (core's job number with the services' ids).
+- ads-doors, ads-edit: core's channel and the services' service.
+- ads-maker: the services' copywriter, the core's reader correction.
+- model-ask: a reader names channel and service; the seat's roster
+  model; decideOf names its work step, campaign-build.
+- read-back-wiring, team-decide-step: channel and service both.
+- people-talk, rich-ask, second-read, two talk probes: imports in use.
+- card-meaning test: both sides' tests. seo-reach: the services' mocks
+  without the retired return count.
+- managing-director SKILL.md: the core's line, without the link to a
+  page the services removed.
+- line caps: the services' lower figures. No cap raised.
+- contact check: rules by stands; a ruling lifts a judgement only.
+- world.ts: the logo zip's restored name. guide-seats test: no model
+  setting. Review test: a document still made.
+- talk-channels.json: the click-cap ask listed, no talk.
