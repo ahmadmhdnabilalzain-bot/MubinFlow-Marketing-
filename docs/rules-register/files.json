@@ -32778,21 +32778,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talks-unclosed.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// an open talk is never left with nobody asking: three ",
-    "turns, then the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/talks.ts",
    "rules": 1,
    "kinds": "all",

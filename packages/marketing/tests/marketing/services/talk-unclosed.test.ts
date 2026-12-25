@@ -66,13 +66,13 @@ const settle = (talk: string) =>
   run("talk_close", { talk, settled: true, words: "Warm it is." });
 
 describe("an opener whose run ends without closing its talk", () => {
-  it("is asked three turns more, told once by name, and stays held",
+  it("is given three turns, told once by name, and stays held",
     async () => {
       const x = await rig(() => []);
       await x.walk();
       await x.walk();
-      // the resumed run, then three turns
-      expect(x.turns()).toBe(4);
+      // the resumed work run is the first of the three
+      expect(x.turns()).toBe(3);
       const t = await x.talk();
       expect(t.state).toBe("answered");
       expect((await x.task()).record.state).toBe("blocked");
@@ -102,8 +102,8 @@ describe("an opener whose run ends without closing its talk", () => {
     });
     await x.walk();
     await x.walk();
-    // the resumed run, three turns, and the one that died
-    expect(x.turns()).toBe(5);
+    // the one that died was a turn: three in all
+    expect(x.turns()).toBe(3);
     // what a process that died with the run in hand leaves behind
     const now = await x.task();
     const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
@@ -111,10 +111,48 @@ describe("an opener whose run ends without closing its talk", () => {
     await x.r.ports.store.replace(CLIENT, "task",
       { ...rest, state: "running" }, now.version);
     await x.walk();
-    expect(x.turns()).toBe(5);
+    expect(x.turns()).toBe(3);
     expect((await x.task()).record.state).toBe("blocked");
     expect((await x.told()).length).toBe(1);
-    filed(`crash between: ${x.turns()} runs, one died; told 1`);
+    filed(`crash between: ${x.turns()} turns, one of them died; told 1`);
+  });
+});
+
+describe("a talk-task opener that ends without closing", () => {
+  it("stops after the same three turns", async () => {
+    let started = false, asked = false, turns = 0;
+    const r = await m2aRig({ script: (t) => {
+      if (t.artifact === "consult" && t.agent === "project-manager") {
+        return script([run("consult_answer",
+          { consult: t.key, answer: "Friday." })]);
+      }
+      if (t.artifact === "consult" && t.agent === "copywriter") {
+        if (!asked) {
+          asked = true;
+          return script([run("consult",
+            { to: "project-manager", question: "When?" })]);
+        }
+        turns += 1; // asked and answered: it closes nothing
+        return script([run("consult_answer",
+          { consult: t.key, answer: "Friday." })]);
+      }
+      if (started || t.artifact !== "assessment-social") return script([]);
+      started = true;
+      return script([run("consult",
+        { to: "copywriter", question: "Warm?" })]);
+    } });
+    await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+    await r.make().runClient({ client: CLIENT, period: PERIOD });
+    await r.make().runClient({ client: CLIENT, period: PERIOD });
+    const l = await r.ports.store.list(CLIENT, "consult",
+      (c) => c.asker === "copywriter" && c.to === "project-manager");
+    const id = l.ok ? l.records[0]!.record.id : "";
+    const n = await r.ports.notify.list(CLIENT, { kind: "operator" });
+    const told = n.ok
+      ? n.items.filter((i) => i.refersTo.includes(id)) : [];
+    filed(`talk-task opener: ${turns} turns; told ${told.length}`);
+    expect(turns).toBe(3);
+    expect(told.length).toBe(1);
   });
 });
 

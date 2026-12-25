@@ -51,6 +51,14 @@ test('a page under 90 goes to its writer; again when it falls again,\n'
   assert.equal(last.state, 'confirmed');
   assert.equal(last.turns.filter((x) => x.kind === 'confirm').length, 2);
   assert.match(sent.at(-1)[1], /The ruling, which you follow/);
+  // the ruled page is held by its ruling: no fourth talk, no new pay
+  const paid = sent.length;
+  for (let i = 0; i < 2; i += 1) {
+    got = await reviewPages(got.pages, got.record, io);
+  }
+  assert.equal(got.record.talks.length, 3);
+  assert.equal(sent.length, paid);
+  assert.equal(ruled.length, 1);
   // another page's first fall is not already spent
   const other = await reviewPages([page('C', 'c')], got.record,
     { ...io, ask: async () => '## C\nSCORE: 71/100\n1. no proof',
