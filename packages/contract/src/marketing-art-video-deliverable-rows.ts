@@ -42,7 +42,7 @@ export type MarketingCheckResult = z.infer<typeof MarketingCheckResult>;
 
 /** One item of the final check, with its evidence. */
 export const MarketingCheckItem = z.strictObject({
-  // bound: id: an item of the pack's numbered final check
+  // bound: id: the row's own number in this report
   item: z.number().int().min(1).max(40),
   inputUsed: text(1, 120),
   result: MarketingCheckResult,
@@ -50,7 +50,7 @@ export const MarketingCheckItem = z.strictObject({
   action: marketingProse(300).optional(),
 });
 
-/** The eleven lines of the scoring sheet of the video-editing pack. */
+/** The eleven lines of the maker's scoring sheet. */
 export const MARKETING_SCORE_LINES = ["hook", "story", "pacing", "clarity",
   "picture", "colour", "sound", "titles", "brand-fit", "platform-fit",
   "technical"] as const;
