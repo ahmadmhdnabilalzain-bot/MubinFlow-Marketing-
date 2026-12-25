@@ -210,7 +210,7 @@ async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     go = false;
     o.stuckAt = at;
   }
-  if (go) release(o, p.rules);
+  if (go) release(o);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   return go;
 }

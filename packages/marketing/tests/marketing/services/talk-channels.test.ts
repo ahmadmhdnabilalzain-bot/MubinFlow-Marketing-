@@ -1,7 +1,7 @@
 // Every app channel on org/talk-channels.json marked built is run for
 // real here: it blocks, its opener confirms, and after three rounds it
 // goes up and both sides confirm. A built row with no probe fails.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
 import {
@@ -77,12 +77,25 @@ const PROBES: Record<string, () => Promise<object>> = {
 
 const LIST = JSON.parse(readFileSync(new URL(
   "../../../../../org/talk-channels.json", import.meta.url), "utf8")) as {
-  channels: { id: string; road: string; built: boolean }[] };
-const BUILT = LIST.channels.filter((c) => c.road === "app" && c.built);
+  channels: { id: string; road: string; built: boolean;
+    probe?: string }[] };
+const APP = LIST.channels.filter((c) => c.road === "app" && c.built);
+// a channel whose functions this package cannot import names the suite
+// that runs it
+const BUILT = APP.filter((c) => c.probe === undefined);
 
 describe("each built app channel, run for real", () => {
   it.each(BUILT.map((c) => c.id))("%s", async (id) => {
     expect(PROBES[id], `${id}: built with no probe`).toBeDefined();
     expect(probeFaults(id, await PROBES[id]!())).toEqual([]);
   }, 30000);
+});
+
+describe("a channel probed by another suite", () => {
+  it.each(APP.filter((c) => c.probe !== undefined))("$id", (c) => {
+    const file = new URL(`../../../../../${c.probe}`, import.meta.url);
+    expect(existsSync(file)).toBe(true);
+    expect(readFileSync(file, "utf8"))
+      .toContain(`probeFaults("${c.id}"`);
+  });
 });
