@@ -4,8 +4,8 @@
 
 A quarterly plan, a client who asks "can we start something", a
 quarter where the watch found nothing that fits, or a dated moment
-the client can own. Output: a one-page proposal of an owned format, a
-creator collaboration or a standing lane, for the strategist's review.
+the client can own. Output: a one-page proposal of an owned format or a standing
+lane, for the strategist's review.
 
 ## Inputs
 
@@ -20,9 +20,6 @@ claims record.
   rhythm that only this brand can do (a place, a person, a craft, a
   question). A stable format, 4 to 10 weeks of life
   ([trend life](../frameworks/trend-life.md)).
-- **Creator collaboration** (advice only until talent signs up):
-  a creator, a brief and a format that the
-  creator's audience can adopt and remake.
 - **Standing lane**: a format the client has released in advance with
   limits, an owner and an end date
   ([speed and timing](../frameworks/speed-and-timing.md)).
@@ -41,19 +38,13 @@ claims record.
    episode 1 from it.
 4. Test the format on fit, the code test for premium brands, and the
    sensitivity screen. Done when all pass.
-5. For a collaboration, check the creator: permit number on file, the
-   posting account, the paid-partnership label, fit of audience and
-   voice, no clash with the client's rivals, and the sound or music
-   rights. The client approaches (we sell no influencer work until
-   talent signs up); the trend watch never contacts the creator. Done when the
-   checks are recorded.
-6. Size the make: hours for episode 1 and for each after, the number of
+5. Size the make: hours for episode 1 and for each after, the number of
    episodes (3 to start), and who. Done when the make chain fits the
    rhythm.
-7. Set the test: three episodes, the median to beat (1.5 times the
+6. Set the test: three episodes, the median to beat (1.5 times the
    account's median, as in [review rides](review-rides.md)), and the
    stop rule: retire after three misses, widen after three beats.
-8. Write the proposal with the "by" for the decision. Done when the
+7. Write the proposal with the "by" for the decision. Done when the
    strategist has it.
 
 ## Sizing table for an owned format [judgment]
@@ -77,8 +68,7 @@ hours a week than the later figure, the rhythm is fortnightly.
 ## Decision points
 
 - The format needs a person on camera who is not the client's own:
-  a creator or presenter route, the client's to arrange (advice
-  only); say who and with what permit.
+  change the format; we book no talent.
 - Paid support: the sound or music must be cleared for paid use.
 - A regulated client: the format cannot imply an outcome.
 - The same space is taken this month: wait or change the angle.
@@ -87,8 +77,6 @@ hours a week than the later figure, the rhythm is fortnightly.
 
 - A format that depends on one trend's sound, so it dies with it.
 - Calling a followed trend "ours" because of a logo.
-- A collaboration that is an advertisement with no brief for the
-  creator's audience.
 - No end date or stop rule.
 
 ## Worked example
@@ -101,9 +89,7 @@ door, in Arabic and English, shot by Omar's team (12 hours for
 episode 1, 5.5 after, one a week). Search interest in the Arabic
 for "قهوة مختصة" is read next to the English; replies ask
 how fresh the beans are. Test: 3 episodes, the median to beat 1.5
-times Rimal's own reel median. Collaboration: one Dubai creator with a
-permit on file brews a batch and remakes the frame; the client asks
-(advice only). `by Thu 2026-12-17 15:00 Gulf` for the strategist's
+times Rimal's own reel median. `by Thu 2026-12-17 15:00 Gulf` for the strategist's
 answer.
 
 ## Traps
@@ -115,7 +101,5 @@ answer.
 ## Choosing
 
 - Owned format: fits a client with a steady voice and a weekly slot.
-- Creator collaboration: fits personality-led brands with a permit
-  in hand; not a rushed launch.
 - Standing lane: fits a stable format with limits and an end date.
 - Nothing proposed: right when the audience has no appetite; say so.

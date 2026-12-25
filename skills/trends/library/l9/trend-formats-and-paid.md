@@ -39,11 +39,8 @@ safe zones are in the platform-specs pack.
 
 ## Paid boost rules
 
-Spark Ads use organic posts as ads: your own account's posts or a
-creator's posts with an authorisation code; the engagement goes to
+Spark Ads use organic posts as ads: the client's own account's posts; the engagement goes to
 the organic post; videos up to 10 minutes can be sparked [S9818].
-A creator's authorisation can be set for a length of time, so ask
-for the shortest that covers the window [S9818].
 
 Rules [judgment unless tagged]:
 1. Boost only a post whose organic engagement beats the account's
@@ -56,10 +53,7 @@ Rules [judgment unless tagged]:
    review day.
 5. Audience: the UAE and the language mix of the culture map; do not
    widen to "all" to spend a sum.
-6. Creator posts (advice only until talent signs up): confirm the permit
-   (uae.md) and the authorisation
-   code before the boost, and the pull rule.
-7. Read paid and organic apart: paid likes, shares and comments are
+6. Read paid and organic apart: paid likes, shares and comments are
    counted within 1 day of a paid view [S9818]; keep the two columns.
 
 Needs the client's signed-in yes: any paid media sum; nothing here
@@ -98,7 +92,5 @@ page made for a one-week term and left on the home page for months.
   adds reach but needs a working post first.
 - Boost a working post: fits a rise with proof; does not fit fade.
   Near alternative: a new ad, which loses the post's social proof.
-- Creator's post boosted: fits a host or origin creator with a code;
-  does not fit a creator without a permit.
 - Search page: fits a term with a series and a lasting question; does
   not fit a pure sound trend with no search habit.

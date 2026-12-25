@@ -54,25 +54,6 @@ Expected: 8 to 12 brands, 30 days of posts and ads, tag topic, format, stage
 
 File: library/l9/trend-effect-and-category-map.md
 
-### Q32 (selection)
-A creator brief for a clinic that needs trust and slow approvals: origin
-creator, carrier set or host? Why not the others?
-
-Expected: A host creator; trust brief. Origin fits fast rides, a carrier set
-  needs shared fast approvals.
-
-File: library/l9/creator-trend-partnership.md
-
-### Q33 (expert)
-Which checks must a creator pass before a trend brief is sent, and why the
-permit?
-
-Expected: Evidence of using the trend, paid posts not under half of organic
-  median, and an advertiser permit seen with a date; promotional content
-  needs the permit. Adviser confirms rules.
-
-File: library/l9/creator-trend-partnership.md
-
 ### Q34
 What is the sentence form of an insight, and what separates it from an
 observation?
