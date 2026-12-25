@@ -1005,6 +1005,82 @@
              "is yes"
             ]
            }
+          },
+          {
+           "id": "5dp-toldcut",
+           "order": "5dp",
+           "old": "words between agents cut at a length",
+           "words": [
+            "marketingToldCut\\(",
+            "TODO_HELD = 2000"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": "return marketingToldCut(head, 2000);"
+           }
+          },
+          {
+           "id": "5dp-shown",
+           "order": "5dp",
+           "old": [
+            "a document shown to a colleague cut shor",
+            "t"
+           ],
+           "words": [
+            "SHOWN = 6000",
+            "slice\\(0, (SHOWN|TALK_CHARS)\\)"
+           ],
+           "only": [
+            "^tools/lib/site-used\\.mjs$"
+           ],
+           "plant": {
+            "file": "tools/lib/site-used.mjs",
+            "text": ": `${text.slice(0, TALK_CHARS)}`;"
+           }
+          },
+          {
+           "id": "5dv-provisional",
+           "order": "5dv",
+           "old": "an assumed value with no owner of ours",
+           "words": [
+            "basis: text\\(1, 300\\)"
+           ],
+           "only": [
+            "^packages/contract/src/marketing-envelope\\.ts$"
+           ],
+           "plant": {
+            "file": "packages/contract/src/marketing-envelope.ts",
+            "text": "basis: text(1, 300),"
+           }
+          },
+          {
+           "id": "5di-logo",
+           "order": "5di",
+           "old": [
+            "a logo package without letterhead or dec",
+            "k"
+           ],
+           "words": [
+            "signatures and stamp\\),"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": "email signatures and stamp), built on"
+           }
           }
  ]
 }
