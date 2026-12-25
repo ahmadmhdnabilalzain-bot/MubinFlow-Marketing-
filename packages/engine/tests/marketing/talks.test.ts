@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
-  marketingTalkWaits,
+  marketingTalkWaits, marketingTalkCancel, type MarketingTalk,
 } from "../../src/marketing/talks";
 
 const AT = "2026-12-25T10:00:00Z";
@@ -99,5 +99,51 @@ describe("every walk of moves ends confirmed", () => {
         expect(++steps, `loops, seed ${seed}`).toBeLessThan(60);
       }
     }
+  });
+});
+
+describe("a talk whose task is cancelled", () => {
+  const opened = (channel = "consult") =>
+    open({ channel, to: "creative-director" });
+  const cancelled = (t: MarketingTalk) => ok(marketingTalkCancel(t,
+    "project-manager", "The task was cancelled.", AT));
+  const rounds = (t: MarketingTalk, n: number) => {
+    for (let k = 0; k < n; k += 1) {
+      if (t.state === "open") {
+        t = ok(marketingTalkAnswer(t, "creative-director", "No.", AT));
+      }
+      t = ok(marketingTalkAgain(t, "copywriter", "Still open.", AT));
+    }
+    return t;
+  };
+
+  it("waits for the opener alone and ends on its word", () => {
+    const t = cancelled(opened());
+    expect(marketingTalkWaits(t)).toEqual(["copywriter"]);
+    expect(ok(marketingTalkConfirm(t, "copywriter", "Yes.", AT)).state)
+      .toBe("confirmed");
+  });
+  it("lets an override be opened again after a cancellation", () => {
+    const t = cancelled(opened("override"));
+    expect(marketingTalkAgain(t, "copywriter", "Again.", AT).ok).toBe(true);
+  });
+  it("starts a ruled matter afresh", () => {
+    const up = rounds(opened(), 3);
+    expect(up.ruler).toBeDefined();
+    const t = cancelled(ok(marketingTalkRule(up, up.ruler!, "So.", AT)));
+    expect(t.ruler).toBeUndefined();
+    const again = rounds(t, 3);
+    expect(again.ruler).toBeDefined();
+    expect(marketingTalkWaits(again)).toEqual([again.ruler]);
+    const end = ok(marketingTalkRule(again, again.ruler!, "Then.", AT));
+    expect(marketingTalkWaits(end).sort())
+      .toEqual(["copywriter", "creative-director"]);
+  });
+  it("leaves an ended talk alone", () => {
+    const done = ok(marketingTalkConfirm(
+      ok(marketingTalkAnswer(opened(), "creative-director", "Yes.", AT)),
+      "copywriter", "Good.", AT));
+    expect(marketingTalkCancel(done, "project-manager", "x", AT).ok)
+      .toBe(false);
   });
 });

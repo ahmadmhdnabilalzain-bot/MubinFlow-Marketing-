@@ -17,6 +17,7 @@ import { marketingEffortBook } from "./effort";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
+import { marketingTalkCancelled } from "./talks";
 import { marketingToldCut } from "./told-cut";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
@@ -84,10 +85,15 @@ async function cancelTask(env: MarketingToolEnv, tx: Tx,
       + "cancelled" : null;
   if (why !== null) return marketingRefuse("already-decided", why);
   const { blockedReason: _r, blockedAt: _a, ...rest } = s;
-  const w = await tx.replace(run.client, "task", { ...rest, state:
-    "cancelled", blockedNote: marketingToldCut(i.note ?? "", 200) }, t.version);
-  return w.ok ? marketingOk({ state: "cancelled" })
-    : marketingRefuse("store-failed", w.message);
+  const note = marketingToldCut(i.note ?? "", 200);
+  const w = await tx.replace(run.client, "task",
+    { ...rest, state: "cancelled", blockedNote: note }, t.version);
+  if (!w.ok) return marketingRefuse("store-failed", w.message);
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingRefuse("store-failed", "no clock");
+  const bad = await marketingTalkCancelled(tx, s, run.agent, note,
+    now.instant);
+  return bad ?? marketingOk({ state: "cancelled" });
 }
 
 /** The cancelling is in the audit trail, as a move of the task. */
