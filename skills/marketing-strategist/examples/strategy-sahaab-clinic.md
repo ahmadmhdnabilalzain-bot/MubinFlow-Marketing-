@@ -265,5 +265,4 @@ replaced by day-60 data.
 | `social-media-manager` | Calendar and reply voice | 2026-12-21 |
 | `seo-specialist` | Arabic and English treatment pages | 2026-12-21 |
 | `ppc-specialist` | Search structure from the channel table | 2026-12-21 |
-| `cro-specialist` | Booking and form | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

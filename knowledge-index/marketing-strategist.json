@@ -496,7 +496,7 @@
   ]},
   {"file":
    "strategy-rimal-roastery.md",
-   "hash":"90fae05c72",
+   "hash":"eebd3c2ee5",
    "tags":[
    "customers","revenue","cost","page","order","month","subscriptions",
    "table"
@@ -516,9 +516,9 @@
   ]},
   {"file":
    "strategy-sahaab-clinic.md",
-   "hash":"671636ae0d",
+   "hash":"d8c0f3f0ba",
    "tags":[
-   "booked","table","rate","search","month","cost","reviews","page"
+   "booked","table","rate","search","month","cost","page","reviews"
   ],"sections":[
    [1,1,"Marketing strategy (marketing-strategy)"],
    [22,2,"Page one: the strategy on a page"],
@@ -825,9 +825,9 @@
   ]},
   {"file":
    "funnel-conversion-diagnosis.md",
-   "hash":"c41ce5f9ec",
+   "hash":"4fe8f811eb",
    "tags":[
-   "step","funnel","call","first","page","s19602","booked","leaking"
+   "step","funnel","call","first","pages","s19602","booked","leaking"
   ],"sections":[
    [1,1,"Funnel and conversion diagnosis"],
    [9,2,"When to use"],
@@ -2314,7 +2314,7 @@
   ]},
   {"file":
    "marketing-strategy.md",
-   "hash":"66fa855870",
+   "hash":"48d3ae52fd",
    "tags":[
    "table","monthly","date","line","names","budget","channel","client"
   ],"sections":[

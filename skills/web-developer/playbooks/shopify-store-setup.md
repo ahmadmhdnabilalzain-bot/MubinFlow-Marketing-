@@ -124,7 +124,7 @@ Read from Shopify's own pages on 2026-12-14.
   small feature, write the feature in the theme (Tier 2 change).
 - **Subscriptions** (Rimal Roastery's subscription is 18% of revenue):
   use a maintained subscription app and test renewals and the pause flow;
-  tell the cro-specialist the event names.
+  tell the marketing-analyst the event names.
 
 ## Failure modes
 

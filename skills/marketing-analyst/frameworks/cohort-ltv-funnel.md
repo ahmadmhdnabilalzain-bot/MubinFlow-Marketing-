@@ -45,8 +45,8 @@ diagnosis, comparing audiences.
 4. Segment by device, language, source, new vs returning; mobile and
    Arabic often differ.
 5. Find the largest absolute leak, then ask where fixing it yields the
-   most outcomes per effort. Hand findings to CRO through the
-   Performance Lead.
+   most outcomes per effort. Hand page findings to the web developer
+   through the Performance Lead.
 - Funnels in GA4 explorations depend on retention and sampling limits
   ([data model](analytics-data-model.md)).
 - Off-platform steps (call, WhatsApp, visit) break the funnel. Join

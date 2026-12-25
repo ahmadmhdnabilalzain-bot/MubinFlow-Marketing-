@@ -650,9 +650,9 @@
   ]},
   {"file":
    "cro-aware-layout.md",
-   "hash":"9acca50ca8",
+   "hash":"02266519d4",
    "tags":[
-   "page","action","test","layout","field","first","form","pack"
+   "page","action","tests","layout","field","first","form","recordings"
   ],"sections":[
    [1,1,"CRO-aware layout and data-driven iteration"],
    [5,2,"When to use"],
@@ -1343,7 +1343,7 @@
   ]},
   {"file":
    "print-inks-and-pdfx.md",
-   "hash":"edb1e89f14",
+   "hash":"4b28b70a45",
    "tags":[
    "black","print","overprint","trap","printer","flavour","gain","colour"
   ],"sections":[
@@ -2467,7 +2467,7 @@
   ]},
   {"file":
    "usability-check.md",
-   "hash":"78f6efa188",
+   "hash":"a3f4ac8ba5",
    "tags":[
    "task","visitor","review","heuristic","test","screen","blind","step"
   ],"sections":[
@@ -2502,7 +2502,7 @@
   ]},
   {"file":
    "web-visuals.md",
-   "hash":"64b5501248",
+   "hash":"7a872afe89",
    "tags":[
    "hero","page","image","mobile","text","visuals","arabic","button"
   ],"sections":[

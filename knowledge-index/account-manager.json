@@ -298,24 +298,24 @@
  {"dir":"examples","files":[
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"09c6923f8e",
+   "hash":"6dd950fc65",
    "tags":[
-   "pages","arabic","client","product","order","store","version","owner"
+   "pages","arabic","client","product","order","store","owner","paid"
   ],"sections":[
    [1,1,"What the agency recommends (agency-recommendation)"],
    [18,2,"Summary"],
    [26,2,"The three things that matter most"],
    [37,2,"What we saw"],
-   [63,2,"Diagnosis"],
-   [69,2,"Programme, first 90 days"],
-   [103,2,"Tiers"],
-   [123,2,"What is measured"],
-   [129,2,"What we advise against"],
-   [137,2,"What we assumed"],
-   [140,2,"Questions for you"],
-   [147,2,"The choice"],
-   [151,2,"Open items"],
-   [155,2,"Hand-off"]
+   [61,2,"Diagnosis"],
+   [67,2,"Programme, first 90 days"],
+   [101,2,"Tiers"],
+   [121,2,"What is measured"],
+   [127,2,"What we advise against"],
+   [135,2,"What we assumed"],
+   [138,2,"Questions for you"],
+   [145,2,"The choice"],
+   [149,2,"Open items"],
+   [153,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
@@ -634,7 +634,7 @@
   ]},
   {"file":
    "platform-change-history.md",
-   "hash":"3a7cf5e717",
+   "hash":"03c444e6bf",
    "tags":[
    "conversion","window","click","days","dates","google","report","last"
   ],"sections":[
@@ -1251,7 +1251,7 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"f79bc63c9f",
+   "hash":"a727af674f",
    "tags":[
    "piece","client","window","approval","preview","rounds","final",
    "first"

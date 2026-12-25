@@ -132,10 +132,10 @@
   stop and report if more than 40% of 50 leads are junk [judgment].
 
 ## Test plan
-- Document ad against single image; test plan Not known:
-  `cro-specialist` writes it by 2027-01-20.
+- Document ad against single image; test plan
+  Not known: `ppc-specialist` writes it by 2027-01-20.
 - Lead form with a turnover question against without; test plan
-  Not known: `cro-specialist` writes it by 2027-02-20.
+  Not known: `ppc-specialist` writes it by 2027-02-20.
 
 ## Reporting rhythm
 - Weekly note to `account-manager`, every Monday.

@@ -108,7 +108,7 @@ allowed to make it. Each row is a step with its owner.
 - Restart anything stopped (a release: the client's authorised user,
   asked by the owner: `launch-or-unpause-campaign` for the PPC
   specialist,
-  `restart-stopped-test` for the Conversion Specialist,
+  `restart-stopped-test` for the PPC specialist,
   `restart-social-after-stop` for the social media manager,
   `restart-stopped-page-or-form` for the web developer).
 - Tell the client (the Account Manager, same day, plain terms: what

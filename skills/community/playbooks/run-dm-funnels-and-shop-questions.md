@@ -98,8 +98,8 @@ chat known.
 Rimal Roastery, reel: "Comment BEANS for the price list". Spec: BEANS,
 "بينز", "بيانز"; public line "Sent to your messages"; one private
 reply: "This is an automated message from Rimal. Price list: [link].
-Reply HELP for a person." Layla approves; the Conversion Specialist builds
-it; a test run checks four spellings and "stop".
+Reply HELP for a person." Layla approves; the client sets it in its own tool;
+a test run checks four spellings and "stop".
 
 ## Effort
 

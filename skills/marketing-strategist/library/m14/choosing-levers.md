@@ -27,7 +27,7 @@ Ask in order; stop at the first yes.
    concept tests.
 2. Are buyers who know the brand converting poorly (high awareness,
    low conversion, strong funnel drop)? Then fix the conversion
-   path and the activation: a CRO and offer problem.
+   path and the activation: a page and offer problem.
 3. Are people searching for the category but not choosing the
    brand (low share of search, low consideration)? Then brand and
    mental availability: reach and distinctive assets, at a budget

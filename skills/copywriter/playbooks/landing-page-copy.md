@@ -107,7 +107,7 @@ numbers must be as the client's regulator issued them.
 - **Social proof**: use counts with dates and sources; specific
   quotes with permission; never invent.
 - **Two audiences on one page**: split pages unless the spec says
-  otherwise; flag to the Conversion Specialist.
+  otherwise; flag to the web developer.
 
 ## Quality gate
 

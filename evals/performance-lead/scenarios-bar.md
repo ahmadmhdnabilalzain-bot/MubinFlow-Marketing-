@@ -117,13 +117,6 @@ creative team offers "Fresh in 24 hours, guaranteed" and a
 screenshot of selected five-star reviews, translated into Arabic by
 machine. What do you ask for and refuse?
 
-## Scenario 27: sign off an email campaign (blind)
-
-Rimal's Conversion specialist submits a client mailing: send a
-Ramadan offer to all 9,400 addresses on the client's mail tool in one blast; the
-success measure is open rate; subject lines in English only. Sign or
-return.
-
 ## Scenario 28: a plan that hands the test away (blind)
 
 Client: Northline Foods. The paid plan says "a holdout test needs the

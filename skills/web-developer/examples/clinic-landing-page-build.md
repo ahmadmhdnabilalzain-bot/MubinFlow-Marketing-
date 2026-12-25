@@ -140,6 +140,6 @@
 |----|-------------------|----|
 | `ppc-specialist` | point ads at the URL once released | 2026-12-05 |
 | `seo-specialist` | check noindex and the sitemap | 2026-12-08 |
-| `cro-specialist` | plan a hero test using the hooks | 2026-12-12 |
+| `cro-specialist` | audit the page before approval | 2026-12-12 |
 | `marketing-analyst` | confirm events reach analytics before handover |
 2026-12-07 |

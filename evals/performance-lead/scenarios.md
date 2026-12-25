@@ -106,7 +106,7 @@ CPC at 1.35 times normal and conversion rate at 1.22 times.
 
 ## Scenario 10: sign an assessment that claims too much (judgment)
 
-Client: Sahaab Skin Clinic. The Conversion Specialist submits
+Client: Sahaab Skin Clinic. The SEO specialist submits
 site assessment: five findings, three marked `observed` and
 resting on rows seen with the site tool; one says "visitors leave
 because the page is slow", marked `observed`; an opportunity says

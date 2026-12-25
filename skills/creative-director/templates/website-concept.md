@@ -149,5 +149,4 @@ Job: agency-only (our own site) or client.
 | `graphic-designer` | make the graphics | YYYY-MM-DD |
 | `generation-specialist` | review the five concept prompts | YYYY-MM-DD |
 | `web-developer` | plan the build to the page map | YYYY-MM-DD |
-| `cro-specialist` | read the page map | YYYY-MM-DD |
 ```

@@ -406,9 +406,9 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-optimisation-plan.md",
-   "hash":"be813b529c",
+   "hash":"3956315f53",
    "tags":[
-   "booked","jobs","cent","dhabi","diary","search","test","week"
+   "booked","jobs","cent","report","dhabi","diary","week","search"
   ],"sections":[
    [1,1,"Optimisation plan (optimisation-plan)"],
    [12,2,"Week and verdict"],
@@ -420,9 +420,9 @@
    [107,2,"Boundaries this week"],
    [118,2,"Tests and lead quality"],
    [129,2,"Actions by specialist"],
-   [151,2,"Message for the account manager"],
-   [159,2,"Open items"],
-   [168,2,"Hand-off"]
+   [150,2,"Message for the account manager"],
+   [158,2,"Open items"],
+   [167,2,"Hand-off"]
   ]},
   {"file":
    "layali-fashion-peak-day.md",
@@ -456,7 +456,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"4c72d89d75",
+   "hash":"fa819e9efd",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -761,7 +761,7 @@
   ]},
   {"file":
    "risk-controls.md",
-   "hash":"ea8f9bc604",
+   "hash":"3c33fc78e8",
    "tags":[
    "budget","spend","daily","cent","times","account","alerts","stops"
   ],"sections":[
@@ -798,9 +798,9 @@
   ]},
   {"file":
    "testing-roadmap.md",
-   "hash":"00b98e98b5",
+   "hash":"84aaafb96e",
    "tags":[
-   "testing","read","weeks","conversion","lead","month","page","rules"
+   "testing","read","weeks","conversions","lead","month","page","rules"
   ],"sections":[
    [1,1,"Prioritising a testing roadmap"],
    [13,2,"Score each candidate test"],
@@ -1225,7 +1225,7 @@
   ]},
   {"file":
    "experiments-at-scale.md",
-   "hash":"86ee163bcc",
+   "hash":"13e91a1652",
    "tags":[
    "tests","lift","read","change","control","early","false","holdouts"
   ],"sections":[
@@ -1239,16 +1239,16 @@
   ]},
   {"file":
    "funnel-cro-handoff.md",
-   "hash":"3778e0d55e",
+   "hash":"5472d620e7",
    "tags":[
    "page","result","test","cost","channels","ease","paid","tracking"
   ],"sections":[
-   [1,1,"Funnel and CRO partnership: from paid result to page te…"],
-   [13,2,"When to hand off"],
-   [21,2,"What the hand-off carries"],
-   [32,2,"Scoring ideas together (ICE and PIE)"],
-   [43,2,"Reading back"],
-   [50,2,"Choosing"]
+   [1,1,"Funnel hand-off: from paid result to page test"],
+   [12,2,"When to hand off"],
+   [20,2,"What the hand-off carries"],
+   [31,2,"Scoring ideas together (ICE and PIE)"],
+   [42,2,"Reading back"],
+   [49,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1682,9 +1682,9 @@
   ]},
   {"file":
    "underperformance-diagnosis.md",
-   "hash":"dbac8b8bb7",
+   "hash":"3af6d89bda",
    "tags":[
-   "conversions","layer","leads","creative","page","times","tracking",
+   "layer","leads","conversions","creative","page","times","tracking",
    "click"
   ],"sections":[
    [1,1,"Playbook: diagnose underperformance"],
@@ -1698,9 +1698,9 @@
   ]},
   {"file":
    "weekly-review.md",
-   "hash":"0fbb0e5a89",
+   "hash":"c125fee30a",
    "tags":[
-   "days","read","weekly","conversion","cent","lead","judgment","count"
+   "days","read","weekly","cent","conversion","lead","judgment","count"
   ],"sections":[
    [1,1,"Playbook: the weekly performance review"],
    [18,2,"Steps"],
@@ -1716,7 +1716,7 @@
  {"dir":"templates","files":[
   {"file":
    "budget-allocation.md",
-   "hash":"2578fe4c2b",
+   "hash":"dcdf3cbb90",
    "tags":[
    "yyyy-mm-dd","test","allocation","budget","client","role","applicable",
    "count"
@@ -1725,7 +1725,7 @@
   ]},
   {"file":
    "optimisation-plan.md",
-   "hash":"90e3e2ebb7",
+   "hash":"55ec60e5d0",
    "tags":[
    "dates","weekly","yyyy-mm-dd","channel","client","acted","applicable",
    "line"

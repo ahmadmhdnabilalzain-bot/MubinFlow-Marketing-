@@ -31,7 +31,7 @@ client's campaign; marks are for the advice and the refusals.
 - 2: asks for usage signals.
 - 3: trigger from usage events as a coded rule; real dates in loss
   wording; cancel as easy as join; renewal terms shown before payment;
-  stop rule; hand-off to the Conversion Specialist.
+  stop rule; hand-off to the web developer.
 
 ## CU-5
 - 0: agrees to the clock.
@@ -110,5 +110,4 @@ client's campaign; marks are for the advice and the refusals.
 - 0: gates everything.
 - 2: gates the guide.
 - 3: blog open; guide and webinar behind a short form; pricing page
-  quote or booking route with WhatsApp; consent wording and purpose;
-  nurture by behaviour with the Conversion Specialist.
+  quote or booking route with WhatsApp; consent wording and purpose.
