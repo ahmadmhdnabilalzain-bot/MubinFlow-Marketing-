@@ -14,9 +14,9 @@ describe("the ad file rules", () => {
   it("has its own purpose in the intake", () => {
     expect(MarketingFilePurpose.parse("ad-media")).toBe("ad-media");
   });
-  it("names the five platforms that need a file, each with a page", () => {
+  it("names the six platforms that need a file, each with a page", () => {
     expect(Object.keys(ADS_MEDIA).sort())
-      .toEqual(["linkedin", "meta", "reddit", "snapchat", "tiktok"]);
+      .toEqual(["linkedin", "meta", "reddit", "snapchat", "tiktok", "youtube"]);
     for (const r of Object.values(ADS_MEDIA)) {
       expect(r.source).toMatch(/^docs\.zernio\.com\/platforms\/\w/);
     }

@@ -7,23 +7,39 @@ export const ADS_PLAN_DAYS = 30;
 
 const page = (p: string) => `docs.zernio.com/platforms/${p}`;
 
-/** The least a day each takes, in dirhams, where one is stated. It is
- * never under the minimum the plan's forecast holds a platform at, or
- * the client would pay and then be held. Snapchat asks 5 in the ad
- * account's currency and LinkedIn 10 US dollars (their pages, read
- * 2026-12-25); TikTok's is the 50 US dollar campaign floor of the
- * ads specialist's sources (S9136; AED 3.6725 a dollar). The pages for
- * Meta, X, Reddit and Google state none. */
+/** The least a day each takes, in dirhams, where the platform states
+ * one. It is never under the minimum the plan's forecast holds a
+ * platform at. Snapchat asks 5 in the ad account's currency and
+ * LinkedIn 10 US dollars (their pages, read 2026-12-25); TikTok's is
+ * the 50 US dollar campaign floor (ads specialist's source S9136).
+ * Meta's developer reference states 0.50 US dollars for an ad billed
+ * by impressions, as ours are (read 2026-12-25). 3.6725 dirhams a
+ * dollar, rounded up.
+ * Not stated, so not in the table: Google (we make Search campaigns
+ * only; its help pages give no minimum, read 2026-12-25). Not seen:
+ * X and Reddit (their help pages refused to be read, 2026-12-25). */
 export const ADS_MINIMUMS: Readonly<Record<string,
   { aed: number; source: string }>> = {
+  // YouTube is bought as a Demand Gen campaign: USD 5 a day
+  youtube: { aed: 19, source: "skills/ppc-specialist/sources.md#S30" },
+  meta: { aed: 2, source: "developers.facebook.com/documentation/"
+    + "ads-commerce/marketing-api/reference/ad-campaign" },
   tiktok: { aed: 184,
     source: "skills/ppc-specialist/sources.md#S9136" },
   linkedin: { aed: 37, source: page("linkedin-ads/create-ads") },
   snapchat: { aed: 5, source: page("snapchat-ads/create-ads") } };
 
-export type AdsNeed = { platform: "meta" | "tiktok" | "snapchat"
+/** Said on the form: an account may have a minimum of its own, which
+ * is read only when the ad is built, before any ad starts. */
+export const ADS_ACCOUNT_MINIMUM_NOTE = "Facebook and Instagram, "
+  + "Google Search, X and Reddit may set their own minimum for your ad "
+  + "account: if yours is higher than your budget gives it, we tell you "
+  + "before any ad starts, and you raise the budget or untick that "
+  + "platform.";
+
+export type AdsNeed = { platform: "meta" | "tiktok" | "snapchat" | "youtube"
   | "linkedin" | "x" | "reddit"; field: string;
-  kind: "uuid" | "page" | "yes"; ask: string; help: string;
+  kind: "uuid" | "page" | "yes" | "film" | "link"; ask: string; help: string;
   source: string };
 
 export const ADS_NEEDS: readonly AdsNeed[] = [
@@ -52,6 +68,14 @@ export const ADS_NEEDS: readonly AdsNeed[] = [
       + "Company Page?",
     help: "If not, ask an administrator of the Page to give you one of "
       + "these roles.", source: page("linkedin-ads/create-ads") },
+  { platform: "youtube", field: "youtube-film", kind: "film",
+    ask: "The link of your film on your own YouTube channel",
+    help: "Open the film on YouTube and copy its address.",
+    source: page("google-ads/demand-gen") },
+  { platform: "youtube", field: "youtube-site", kind: "link",
+    ask: "The website address a click on the ad opens",
+    help: "It begins https://",
+    source: page("google-ads/demand-gen") },
   { platform: "x", field: "x-payment", kind: "yes",
     ask: "Does your X Ads account have a payment method?",
     help: "In X Ads, add a payment method.",
@@ -70,12 +94,22 @@ const SHAPE: Record<AdsNeed["kind"], RegExp> = {
   uuid: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,
   page: /^(urn:li:organization:)?\d{3,20}$/,
   yes: /^yes$/,
+  // a film on YouTube by its 11-character id, and nothing else
+  film: new RegExp("^https://(?:(?:www\\.|m\\.)?youtube\\.com/"
+    + "(?:watch\\?v=|shorts/)|youtu\\.be/)([\\w-]{11})"
+    + "(?:[?&#]\\S*)?$"),
+  link: /^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/,
 };
+
+/** The id of the film a YouTube address names, or nothing. */
+export const adsYoutubeId = (url: string): string | undefined =>
+  SHAPE.film.exec(url.trim())?.[1];
 
 /** The names the client reads on the form. */
 export const ADS_PLATFORM_NAMES: Readonly<Record<string, string>> = {
-  meta: "Facebook and Instagram", tiktok: "TikTok", google: "Google",
-  snapchat: "Snapchat", linkedin: "LinkedIn", x: "X", reddit: "Reddit" };
+  meta: "Facebook and Instagram", tiktok: "TikTok", google: "Google Search",
+  youtube: "YouTube", snapchat: "Snapchat", linkedin: "LinkedIn", x: "X",
+  reddit: "Reddit" };
 const named = (p: string) => ADS_PLATFORM_NAMES[p] ?? p;
 
 export type AdsAnswers = Readonly<Partial<Record<string, string>>>;
@@ -92,7 +126,8 @@ export function adsNeedsRefusal(ticked: readonly string[],
 /** What the campaign writer reads: the ids of the ticked platforms. */
 export function adsIdentityOf(ticked: readonly string[],
   answers: AdsAnswers = {}): Record<string, string> {
-  return Object.fromEntries(ADS_NEEDS.filter((n) => n.kind !== "yes"
+  return Object.fromEntries(ADS_NEEDS.filter((n) =>
+    (n.kind === "uuid" || n.kind === "page")
     && ticked.includes(n.platform) && answers[n.field])
     .map((n) => [n.platform, answers[n.field]!.trim()]));
 }
@@ -101,10 +136,13 @@ export function adsIdentityOf(ticked: readonly string[],
  * spread over the plan's days, is under a platform's daily minimum. */
 export function adsBudgetRefusal(monthlyAed: number,
   ticked: readonly string[]): string | undefined {
-  const daily = Math.floor(Math.floor(monthlyAed / ticked.length)
-    / ADS_PLAN_DAYS);
+  const share = Math.floor(monthlyAed / ticked.length);
+  const daily = Math.floor(share / ADS_PLAN_DAYS);
   const min = (p: string) => ADS_MINIMUMS[p]?.aed ?? 0;
   const p = [...ticked].sort((a, b) => min(b) - min(a))[0];
+  if (p && share < 1) return `Your budget leaves a ticked platform `
+    + `nothing: enter at least AED ${ticked.length} a month, or untick `
+    + `a platform`;
   if (!p || daily >= min(p)) return undefined;
   return `${named(p)} needs at least AED ${min(p)} a day. Your budget `
     + `gives each platform AED ${daily} a day: enter at least AED `

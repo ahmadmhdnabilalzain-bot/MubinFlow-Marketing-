@@ -1,9 +1,10 @@
 // The ads order's accounts door (CAM-17, LEDGER 4gm, 4rw): the client's
 // own linked ad accounts, and one connect page for each platform they
-// ticked. The page asks for the rights to ads, comments and messages
-// only; no password is ever asked (the client signs in on the platform's
+// ticked. The connector takes no scopes for an ads connection (its
+// rules.ts), so the platform's own sign-in sets them; no password is
+// ever asked (the client signs in on the platform's
 // own page); an account that is not the client's own is never `owned`.
-import type { AdsAccountsPort, AdsLinked, AdsPlatform }
+import type { AdsAccountsPort, AdsLinked, AdsPlatform, ReplyDoor }
   from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import {
@@ -14,6 +15,10 @@ import {
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { pgRecords } from "./kv";
+
+/** The comment and message doors wired on a running host: none yet. The
+ * connect page names only the rights of a door listed here. */
+export const ADS_WIRED_DOORS: Partial<Record<AdsPlatform, ReplyDoor>> = {};
 
 /** Where the marks of ads accounts are kept, by profile. */
 const MARKS = "ads-linked";
@@ -114,8 +119,16 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
         const adAccountId = owned ? await adAccountOf(d, profileId,
           platform, f?.platforms.find((p) => p.platform === platform)
             ?.adAccount ?? null) : undefined;
-        out.push({ platform, accountId: a.accountId, username: a.username,
-          owned, ...(adAccountId ? { adAccountId } : {}) });
+        const row = { platform, accountId: a.accountId,
+          username: a.username, owned };
+        out.push({ ...row, ...(adAccountId ? { adAccountId } : {}) });
+        // a Google Ads account also buys the client's YouTube ads
+        if (platform !== "google" || !owned) continue;
+        const yt = await adAccountOf(d, profileId, platform,
+          f?.platforms.find((p) => p.platform === "youtube")
+            ?.adAccount ?? null);
+        out.push({ ...row, platform: "youtube",
+          ...(yt ? { adAccountId: yt } : {}) });
       }
       return out;
     },

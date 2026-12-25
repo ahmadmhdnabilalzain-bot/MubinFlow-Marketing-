@@ -59,10 +59,10 @@ describe("the till and our connections", () => {
   it("refuses Google with its connector off, others staying", async () => {
     const { h, forms } = await world(true);
     expect([...await adsBuildable(h)].sort()).toEqual(["linkedin", "meta",
-      "reddit", "snapchat", "tiktok", "x"]);
+      "reddit", "snapchat", "tiktok", "x", "youtube"]);
     await forms.save(CLIENT, "o-1", fields(["meta", "google"]));
     expect(await adsFormGate(h).readyToPay(CLIENT, ORDER))
-      .toBe("Google: not available yet. Untick it to go on");
+      .toBe("Google Search: not available yet. Untick it to go on");
   });
   it("refuses a saved form that lacks an answer now asked", async () => {
     const { h, forms } = await world(true);
@@ -75,13 +75,3 @@ describe("the till and our connections", () => {
       .toContain("Public Profile ID");
   });
 });
-
-const record = { goal: "awareness", emirates: ["dubai"],
-  languages: ["english"], platforms: [],
-  adBudget: { monthlyAed: 3000, paidTo: "platforms" } } as never;
-const snap = async (shape: object | undefined, kind = "image") => partsOf({
-  business: async () => ({ name: "Demo Bakery" }),
-  address: async () => "https://files.example/a",
-  shape: async () => shape } as unknown as ZernioPortDeps, CLIENT, "o-1",
-record, { id: "c", platform: "snapchat", text: { en: "Fresh", ar: "" },
-  media: { kind, file: "f" } } as never);

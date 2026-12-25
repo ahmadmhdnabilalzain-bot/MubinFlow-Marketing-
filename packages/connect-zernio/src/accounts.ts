@@ -112,10 +112,14 @@ export const ADS_AREAS: readonly ZernioArea[] =
  * `linkedinads`, `xads`; `redditads` from
  * docs.zernio.com/platforms/reddit-ads, read 2026-12-25. */
 const ADS_CONNECT: Record<string, string> = { meta: "metaads",
-  tiktok: "tiktokads", google: "googleads", snapchat: "snapchatads",
+  tiktok: "tiktokads", google: "googleads",
+  youtube: "googleads", snapchat: "snapchatads",
   linkedin: "linkedinads", x: "xads", reddit: "redditads" };
 const ADS_BACK: Record<string, string> = Object.fromEntries(
-  Object.entries(ADS_CONNECT).map(([a, z]) => [z, a]));
+  Object.entries(ADS_CONNECT).filter(([a]) => a !== "youtube")
+    .map(([a, z]) => [z, a]));
+// YouTube ads are bought from a Google Ads account too: the account
+// reads back as Google's, and the accounts door offers it to both
 
 /** The connect call of one ticked platform, with the ads rights. */
 export function adsConnectIn(i: { platform: string; profileId: string;

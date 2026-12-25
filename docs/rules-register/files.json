@@ -15603,12 +15603,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 34,
+   "rules": 35,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
     "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: TikTok AED 74 \","
+    "platform: TikTok \","
    ],
    "check": "code",
    "evidence": [
@@ -21804,8 +21804,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-ads-needs.test.ts",
-    "packages/contract/tests/marketing-limits.test.ts"
+    "packages/contract/tests/marketing-ads-media.test.ts",
+    "packages/contract/tests/marketing-ads-needs.test.ts"
    ]
   },
   {
@@ -21823,8 +21823,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-ads-media.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a Reddit film needs a thumbnail, which we do not hold"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-ads-needs.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// What a client must have, or answer, before we can start ",
@@ -24012,6 +24026,21 @@
    "words": [
     "/** The most the platform takes: it refuses or cuts the ",
     "rest. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/delivery-profiles/src/data-other-ads.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Pictures only: a Reddit film needs a thumbnail, which ",
+    "we do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26296,11 +26325,9 @@
     "/** Every reason the rate table refuses. */ ⏎ /** A reason ",
     "the rate table refuses. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/review-ads-platforms.test.ts"
    ]
   },
   {
@@ -27804,7 +27831,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-goal-table.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/review-ads-limits.test.ts"
    ]
   },
   {
@@ -27873,8 +27901,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/client-profile.test.ts",
-    "packages/host-prod/tests/profile-kept.test.ts"
+    "packages/host-prod/tests/ads-files-kit.ts",
+    "packages/host-prod/tests/client-profile.test.ts"
    ]
   },
   {
@@ -30833,6 +30861,21 @@
     "* passed to the port and never kept; it is not free text. ",
     "*/ ⏎ * job must be the one the stored ceilings of these ",
     "places work out. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-ad-media.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never read as a paper: a picture or a film states no ",
+    "fact."
    ],
    "check": "review",
    "reasonKey": "guidance",

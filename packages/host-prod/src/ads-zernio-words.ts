@@ -6,7 +6,7 @@ import type { AdsCreative } from "@payroll/marketing-worker-service";
 /** Snapchat's (its headline) and Reddit's (its title) are on their own
  * pages (read 2026-12-25); LinkedIn's page names none. */
 export const CAP = { meta: 2000, tiktok: 100, x: 255, snapchat: 34,
-  reddit: 300 } as Record<string, number>;
+  reddit: 300, youtube: 90 } as Record<string, number>;
 
 /** The words sent: every language the client chose, never fewer (5bf);
  * words too long for the platform hold the order instead. */
@@ -30,4 +30,4 @@ export const apart = (c: AdsCreative, form: MarketingAdsForm) =>
 /** A platform whose own line is this short: its length is checked even
  * when one language is sent. */
 export const ALWAYS_CAPPED: readonly string[] = ["x", "tiktok",
-  "snapchat", "reddit"];
+  "snapchat", "reddit", "youtube"];

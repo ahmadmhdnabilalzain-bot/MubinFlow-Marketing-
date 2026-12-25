@@ -50,7 +50,7 @@ const json = (url: string, body: object) => new NextRequest(
     headers: { "content-type": "application/json" } });
 
 async function upload(name: string, bytes: Uint8Array,
-  platforms: string[]) {
+  platforms: string[], use = "ad-media") {
   const a = await (await (await import("../src/app/client/upload/route"))
     .POST(json("/client/upload", { name, size: bytes.length }))).json();
   if (!a.ok) return a;
@@ -60,7 +60,7 @@ async function upload(name: string, bytes: Uint8Array,
     { params: Promise.resolve({ token: a.url.split("/").pop()! }) });
   return (await (await import("../src/app/client/upload/finish/route"))
     .POST(json("/client/upload/finish", { upload: a.upload,
-      use: "ad-media", platforms }))).json();
+      use, platforms }))).json();
 }
 
 const form = () => {
@@ -111,6 +111,18 @@ describe("the ad's own file, end to end", () => {
       { platform: "meta" }, { platform: "tiktok" }] } as never, undefined);
     expect(ads.map((a) => a.media?.kind)).toEqual(["video", "video"]);
   });
+
+  it("keeps a logo as a logo: YouTube's, and no other platform's",
+    async () => {
+      expect(await found("youtube")).toBeUndefined();
+      const logo = await upload("logo.png",
+        made("logo.png", "512x512", "-frames:v", "1"),
+        ["meta", "youtube"], "ad-logo");
+      expect(logo).toMatchObject({ ok: true, unfit: [] });
+      expect(await found("youtube")).toBe("image");
+      // the newest file is the logo: Meta keeps the film all the same
+      expect(await found("meta")).toBe("video");
+    }, 100_000);
 
   it("refuses a type no ad takes", async () => {
     const r = await upload("a.gif",

@@ -20,9 +20,19 @@
   "platforms": {
    "reddit": [
     "Reddit"
+   ],
+   "youtube": [
+    "YouTube"
    ]
   },
   "app-start-ads": {
+   "platform.google": [
+    "Google Search"
+   ],
+   "signInAsks": [
+    "The platform's own sign-in may ask for more; we use only what ",
+    "is listed here."
+   ],
    "platform.reddit": [
     "Reddit"
    ],
@@ -40,8 +50,16 @@
     "page. It promises no enquiry, booking or sale."
    ],
    "minimums": [
-    "The least your budget must give each platform: TikTok AED 184 ",
-    "a day, LinkedIn AED 37 a day, Snapchat AED 5 a day."
+    "The least your budget must give each platform: TikTok ",
+    "AED 184 a day, LinkedIn AED 37 a day, Snapchat AED 5 a ",
+    "day, Facebook and Instagram AED 2 a day, YouTube AED 19 ",
+    "a day."
+   ],
+   "accountMinimum": [
+    "Facebook and Instagram, Google Search, X and Reddit may set their ",
+    "own minimum for your ad account: if yours is higher than your ",
+    "budget gives it, we tell you before any ad starts, and you raise ",
+    "the budget or untick that platform."
    ],
    "choose": [
     "Choose"
@@ -139,6 +157,28 @@
    ],
    "fileFor.reddit": [
     "Your file for Reddit: a picture (JPEG or PNG)."
+   ],
+   "platform.youtube": [
+    "YouTube"
+   ],
+   "logoAdd": [
+    "Add your logo, for YouTube"
+   ],
+   "fileFor.youtube": [
+    "Your file for YouTube: your logo, square (1:1), 128 ",
+    "pixels or more (JPEG or PNG, at most 5 MB)."
+   ],
+   "needs.youtube-film.ask": [
+    "The link of your film on your own YouTube channel"
+   ],
+   "needs.youtube-film.help": [
+    "Open the film on YouTube and copy its address."
+   ],
+   "needs.youtube-site.ask": [
+    "The website address a click on the ad opens"
+   ],
+   "needs.youtube-site.help": [
+    "It begins https://"
    ]
   },
   "app-logo": {
@@ -2080,7 +2120,8 @@
    ],
    "refused": [
     "{name}: The platform did not take your ad. Please open the ",
-    "app and check its words and your page address."
+    "app and check its words, your page address and whether your ",
+    "budget meets its minimum."
    ],
    "unknown": [
     "{name}: We could not tell whether your ad was made. Please do ",
