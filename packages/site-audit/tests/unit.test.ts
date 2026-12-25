@@ -33,7 +33,7 @@ describe("facts", () => {
 describe("findings", () => {
   it("every rule names one of the four owner packs", () => {
     for (const [id, r] of Object.entries(RULES)) {
-      expect(["seo-specialist", "web-developer", "copywriter",
+      expect(["seo-specialist", "web-developer",
         "arabic-editor"], id).toContain(r[1]);
     }
   });

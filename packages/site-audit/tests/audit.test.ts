@@ -49,7 +49,7 @@ describe("planted faults are found", () => {
       .toBe(true);
   });
   it("names an owner pack for each finding", () => {
-    const ok = ["seo-specialist", "web-developer", "copywriter",
+    const ok = ["seo-specialist", "web-developer",
       "arabic-editor"];
     for (const f of a.findings) expect(ok).toContain(f.owner);
     expect(find("no-contact-route")!.owner).toBe("web-developer");
