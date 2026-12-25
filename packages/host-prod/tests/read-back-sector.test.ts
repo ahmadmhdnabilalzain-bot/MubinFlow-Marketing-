@@ -7,6 +7,7 @@ import path from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
+// @ts-expect-error plain module of the tools
 import { barFor } from "../../../tools/lib/sector-bar.mjs";
 import { hostReadBack } from "../src/read-back-wiring";
 
