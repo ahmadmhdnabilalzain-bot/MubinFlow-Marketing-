@@ -193,6 +193,10 @@ async function otherWays(ctx, points) {
 async function afterSecond(ctx, points) {
   const { file, step, deps } = ctx;
   if (!deps.secondRead) return otherWays(ctx, points);
+  if (!deps.talkAsk) {
+    throw new Error(`second read of ${step}: no seat to end its talk `
+      + '(LEDGER 5dg)');
+  }
   const order = readOrder(file);
   const had = (order.approvals ?? []).find((a) => a.kind === 'second-read'
     && a.artifact === step);

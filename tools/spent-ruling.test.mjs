@@ -17,7 +17,8 @@ const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
   return file;
-};
+};import { had } from './lib/had-testkit.mjs';
+
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'spent-'));
 const whole = (t, proceed) => {
@@ -63,7 +64,7 @@ test('casting view: takes spent, the manager rules', async () => {
   const dir = tmp();
   const talk = peopleTalks({ job: 'J1', dir, ask: async (q) => ({
     text: /Rule|rule/.test(q.task) && !q.task.includes('--- the ruling')
-      ? 'Stop this view.' : 'I have it.' }) });
+      ? 'Stop this view.' : had('I have it.') }) });
   await talk.heard({ key: 'view a front', bytes: '1',
     verdict: { believed: false, change: 'hands' } });
   await talk.spent({ key: 'view a front' });

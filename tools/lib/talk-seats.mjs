@@ -78,6 +78,22 @@ const ruledWords = (t) => `--- the matter ---\n${t.question}\n\n--- what `
   + `was said ---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
     .join('\n')}`;
 
+const MENDED = 'You were asked to mend these points and have made the work '
+  + 'again. Say in one line what you changed.';
+
+/** An answer that says nothing is asked once more; then the run stops. */
+export async function askedTwice(ask, read) {
+  try { return read(await ask()); } catch { return read(await ask()); }
+}
+
+/** What a seat said, never a word of code's. */
+function spoken(text) {
+  if (typeof text !== 'string' || !text.trim()) {
+    throw new Error('talk: the seat gave no words for its confirmation');
+  }
+  return text.trim();
+}
+
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
  * is added to the manager's instruction where a channel needs a set answer. */
 export const upSeats = (ask, form = '') => ({
@@ -86,8 +102,12 @@ export const upSeats = (ask, form = '') => ({
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
     t.answer}`, t.channel),
   // the opener's own word on work that nothing of its reading faults
-  reread: async (t) => verdictOf(await ask(t.asker,
-    `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel)),
+  reread: (t) => askedTwice(() => ask(t.asker,
+    `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel), verdictOf),
+  // the answerer's own line on the work it made again
+  mended: (who, t, points) => askedTwice(() => ask(who,
+    `${MENDED}\n\n--- the points ---\n${points.join('\n')}\n\n(turn ${
+      t.turns.length})`, t.channel), spoken),
 });
 
 /** The same, over a door `({ channel, model, system, task }) -> { text }`. */
@@ -128,10 +148,13 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   if (ended && wasRuled(last)) return last;
   const at = ended ? `${id}#${same.length + 1}` : last?.id ?? id;
   let left = points;
-  const mend = async () => {
+  // `what` is what the opener said last: its no on a clean reading
+  const mend = async (what, t) => {
+    if (!left.length) left = [what];
     const made = await remake(left) ?? {};
     return { event: made.version ? filedAs(made.version, made.file)
-      : 'The work was made again.', words: made.words };
+      : 'The work was made again.',
+    words: made.words ?? await up.mended?.(answerer, t, left) };
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,

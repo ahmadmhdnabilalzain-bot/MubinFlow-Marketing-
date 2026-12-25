@@ -254,3 +254,23 @@ test('5dg: the picture step\'s second read ends on a confirmed talk',
     assert.ok(asked.includes('confirm:creative-director')
       || asked.includes('have:creative-director'), asked.join());
   });
+
+test('5dg: with no seat to end its talk the second read is not bought',
+  async () => {
+    const { dir, file, first } = scratch();
+    let reads = 0;
+    let n = 0;
+    const make = async () => ({ records: [{ ...first,
+      ...made(dir, 1, `s${n += 1}.png`) }] });
+    const secondRead = async () => (reads += 1, { road: 'another-road',
+      words: 'Show the room, not the sky.' });
+    await assert.rejects(async () => {
+      for (let pass = 0; pass < 4; pass += 1) {
+        await refusedPass(file, { make, secondRead });
+      }
+    }, /no seat to end its talk/);
+    assert.equal(reads, 0, 'the fresh read was paid for');
+    const order = JSON.parse(fs.readFileSync(file));
+    assert.ok(!(order.talks ?? []).some((t) => t.state === 'confirmed'));
+    assert.ok(!(order.approvals ?? []).some((a) => a.kind === 'second-read'));
+  });
