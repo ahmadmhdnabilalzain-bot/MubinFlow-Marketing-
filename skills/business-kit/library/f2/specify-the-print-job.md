@@ -2,8 +2,8 @@
 
 ## Trigger
 
-Any printed item whose stock, process, finish or vendor is not yet
-decided: a card, a brochure, a certificate, a bag, a banner. It sits
+A card, a letterhead or a stamp whose stock, process, finish or vendor is
+not yet decided. It sits
 between the direction and the [print
 hand-off](../../playbooks/hand-off-to-print.md):
 the hand-off sends files, this playbook decides what the files are
@@ -17,8 +17,8 @@ date from the job note, the client's quantity range, the data sheet.
 ## Steps
 
 1. Write the brief in one line per item: what it does, who holds it,
-   where it is used (wallet, desk, van, hall, hot site). Done when each
-   item has a use. Nothing downstream is chosen from a catalogue before
+   where it is used (wallet, desk, office printer, hot site). Done when each
+   item has a use. Nothing downstream is chosen from a price list before
    this line exists (4gx).
 2. Choose the process with
    [print processes](print-processes.md): ask for the
@@ -38,7 +38,7 @@ date from the job note, the client's quantity range, the data sheet.
    one master colour and one swatch book are named.
 6. Size to the sheet with [imposition](imposition.md); apply by reading
    `scripts/print-checks.mjs fit` for each size under consideration, and
-   `stitch` or `spine` for a booklet. Done when the yield and the sheets
+   nothing else. Done when the yield and the sheets
    for the quantity are on the spec, with the printer's spoilage left as
    "to ask".
 7. Run the [sustainable print](sustainable-print.md)
@@ -86,18 +86,17 @@ sheet, and the choice note.
 
 ## Worked example (invented): Najma Opticals, Dubai
 
-Brief: 800 cards, 2,000 leaflets, 40 wall boards for a new shop; brand
-gold; opening in five weeks.
+Brief: 800 cards and 2,000 letterheads for a new shop; brand gold;
+opening in five weeks.
 - Process: cards offset, because the gold is a metallic and the
-  quote at 1,000 favours offset; leaflets digital at 2,000 (quotes
-  equal); boards UV flatbed. Not digital for cards: no metallic ink.
-- Stock: cards 350 gsm uncoated, no fold, so grain is "n/a"; leaflets
-  170 gsm silk with one fold, grain parallel to the fold.
+  quote at 1,000 favours offset; letterheads digital at 2,000 (quotes
+  equal). Not digital for cards: no metallic ink.
+- Stock: cards 350 gsm uncoated, letterheads 120 gsm uncoated that
+  takes a ball pen and an office printer; no fold, so grain is "n/a".
 - Finish: gold hot foil on cards at 8 pt and above, 3 mm inside trim;
-  no spot UV (the matt look is the brief).
-- Colour: FOGRA51 for leaflets, FOGRA52 named for the uncoated cards;
-  gold as a metallic foil, swatch approved on stock; press proof for
-  the cards.
+  none on the letterhead, which goes through a laser printer.
+- Colour: FOGRA52 named for the uncoated stock; gold as a metallic
+  foil, swatch approved on stock; press proof for the cards.
 - Yield: `fit 320 450 90 50 --bleed 3 --margin 5` gave 21; 800 cards
   need 39 sheets plus spoilage.
 - Claims: none.

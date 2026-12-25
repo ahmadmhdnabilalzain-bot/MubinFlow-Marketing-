@@ -28,7 +28,7 @@ Score each from low to high; sum tells you where to start.
 2. Price and commitment: AED 20 against AED 30,000 a year.
 3. Risk: reversible, or health, money, a contract.
 4. Complexity: one feature, or a process with steps.
-5. Channel: an ad slot, a page, an email, a printed brochure.
+5. Channel: an ad slot, a page, an email, a slide.
 
 ## Starting points
 

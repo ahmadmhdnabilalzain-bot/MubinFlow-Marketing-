@@ -72,14 +72,6 @@ Expected: Desktop printers cannot print there when the client prints in house.
 
 File: playbooks/make-the-stationery.md
 
-### Q14
-Level: senior. Selection: foil at 1,000 cards versus 200 cards. Process choice?
-
-Expected: Offset for foil at the higher quantity; digital for short runs, per
-  the Najma method.
-
-File: library/f2/najma-print-spec.md
-
 ### Q15
 Level: senior. Selection: which kit file to open when a sector is not in the
 card library?

@@ -18,13 +18,13 @@ Build one table per kit before any layout. One row per guideline
 rule, with the kit items it touches.
 | Guideline rule | Where it bites in the kit | Test |
 | --- | --- | --- |
-| Logo clear space, minimum | Card, stamp, fleet | Measure proof |
+| Logo clear space, minimum | Card, stamp, signature | Measure proof |
 | Colour by medium | Card CMYK, deck RGB, sign | Printer's proof |
 | Type families and sizes | Letterhead body, invoice, data sheet | Read-back |
 | Arabic partner and weight | Every bilingual item | Arabic read-back |
-| Bilingual order and digits | Card sides, signage, envelope | Side by side |
-| Imagery rules | Brochure, profile, deck | Photo list |
-| Layout grid | Letterhead, brochure | Overlay |
+| Bilingual order and digits | Card sides, letterhead | Side by side |
+| Imagery rules | Deck | Photo list |
+| Layout grid | Letterhead | Overlay |
 
 - Rule: each row ends in a test someone can run; "looks on brand" is
   not a test.

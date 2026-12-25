@@ -19,10 +19,10 @@ spends no money (owner decisions).
    areas such as Al Quoz and Al Qusais in Dubai and the industrial
    areas of Sharjah, and describe offset and digital together [S5218]
    [judgment on locations: public business pages, not verified].
-   Good for: long runs, brochures, books, packaging, exact colour.
+   Good for: long runs of cards and letterheads, exact colour.
 2. Digital print shop and online printer. Short runs, one to a few
-   hundred, quick turn, templates. Good for: cards, flyers, small
-   booklets, proofs. Weak at: special inks, heavy foil, big runs.
+   hundred, quick turn, templates. Good for: cards, letterheads,
+   proofs. Weak at: special inks, heavy foil, big runs.
 3. Specialist finisher. Foil, emboss, die cutting, laminating, edge
    painting; many commercial presses outsource to one.
 
@@ -53,11 +53,10 @@ Rule: compare vendors on one spec and three quantities, never on a
 headline price. Starting point: two vendors of the type that fits, a
 third of the next type if the job sits on a border (a 1,000-card run
 with foil sits between a digital shop and a commercial press). Depart
-when: one vendor owns the only machine for the job (a foil die, a flatbed
-for rigid board); quote that one and name why no other can. Trap: a
-quote that leaves out a line, usually the die, the proof, the
-delivery or the VAT, so the cheapest sheet is the dearest job. Ask for
-each line by name.
+when: one vendor owns the only machine for the job (a foil die); quote
+that one and name why no other can. Trap: a quote that leaves out a
+line, usually the die, the proof, the delivery or the VAT, so the
+cheapest sheet is the dearest job. Ask for each line by name.
 
 ## Lead time and the UAE calendar
 
@@ -70,7 +69,7 @@ each line by name.
   earlier (see Ramadan in [print
   arithmetic](../../frameworks/print-arithmetic.md)).
 - Lead time is working days from the signed proof, not from the order.
-  Imports (promo, lanyards, packaging) run weeks; a local digital job
+  A special stock or foil die adds days; a local digital job
   runs days [judgment]; write each vendor's own figure.
 
 ## Red flags and what to do
@@ -88,21 +87,16 @@ each line by name.
 
 - 500 cards with a gold foil edge: commercial press with a finisher
   or a specialist. Not an online digital printer: no foil.
-- 200 flyers needed in three days: digital shop. Not offset: plates
-  and make-ready.
-- 20,000 menus: commercial offset. Not digital: click cost.
-- A shop facade with fabricated letters: signage shop. Not a general
-  printer: no fabrication or installation.
-- 1,000 branded water bottles: promo supplier. Not a printer: the
-  item is not paper.
+- 200 letterheads needed in three days: digital shop. Not offset:
+  plates and make-ready.
+- 20,000 letterheads: commercial offset. Not digital: click cost.
 Each choice records why not the nearest vendor type (4gx).
 
 ## Worked example (invented)
 
-A Dubai physiotherapy clinic needs 1,000 cards, 500 A5 leaflets and
-a window sticker. One spec sheet goes to a digital shop (cards,
-leaflets) and a signage shop (sticker). Quotes at 500, 1,000, 2,000.
-The digital shop quotes 4 working days from signed proof; the signage
-shop 3 days plus install. The comparison sheet shows no foil and one
-vendor change; the client chooses and orders. The note records why
+A Dubai physiotherapy clinic needs 1,000 cards and 500 letterheads.
+One spec sheet goes to two digital shops and one commercial press.
+Quotes at 500, 1,000, 2,000. The digital shop quotes 4 working days
+from signed proof. The comparison sheet shows no foil and no
+outsourced step; the client chooses and orders. The note records why
 not a commercial press: runs too short.

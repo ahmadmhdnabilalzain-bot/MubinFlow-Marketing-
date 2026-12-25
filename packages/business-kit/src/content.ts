@@ -1,4 +1,4 @@
-// What a company profile says, as data: sections and blocks built
+// What the presentation says, as data: sections and blocks built
 // from the gated view. PDF, DOCX and deck all read this, so a fact
 // changes in one place and every item agrees. The order of sections
 // follows the sector (profile-structure.md); nothing is invented.

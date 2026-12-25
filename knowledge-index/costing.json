@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d52858e022",
+   "hash":"408124b7de",
    "tags":[
    "costing","frameworks","read","price","sheet","package","client",
    "line"
@@ -425,7 +425,7 @@
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"e114a01ffb",
+   "hash":"c30aaa6ba2",
    "tags":[
    "lines","quote","licence","apart","costs","figure","three","client"
   ],"sections":[
@@ -589,19 +589,18 @@
   ]},
   {"file":
    "service-route-lines.md",
-   "hash":"f5124125b4",
+   "hash":"561c500cf4",
    "tags":[
-   "lines","never","route","arabic","costed","counted","month","content"
+   "lines","never","route","costed","month","content","counted","arabic"
   ],"sections":[
    [1,1,"Service route lines"],
    [15,2,"Logo and identity"],
    [27,2,"Website design and build"],
-   [37,2,"Company profile and business kit"],
-   [47,2,"Scheduling (posting a client's content, LEDGER 4gq)"],
-   [66,2,"Campaigns (LEDGER 4gr)"],
-   [73,2,"Never"],
-   [77,2,"Choosing"],
-   [85,2,"Traps and decisions"]
+   [37,2,"Scheduling (posting a client's content, LEDGER 4gq)"],
+   [56,2,"Campaigns (LEDGER 4gr)"],
+   [63,2,"Never"],
+   [67,2,"Choosing"],
+   [75,2,"Traps and decisions"]
   ]},
   {"file":
    "service-run-counts.md",
@@ -790,7 +789,7 @@
   ]},
   {"file":
    "print-runs-and-wastage.md",
-   "hash":"739bc1c1f2",
+   "hash":"11b483c133",
    "tags":[
    "quote","rules","proofs","dates","print","printer","cost","fixed"
   ],"sections":[

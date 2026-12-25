@@ -5,8 +5,9 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { BANNED, catalogueProblems, fileHits, offeredProblems, ROOT,
-  treeHits } from './lib/five-services.mjs';
+import { ALLOWED, BANNED, catalogueProblems, fileHits, hitLines,
+  listProblems, offeredProblems, ROOT, treeLines }
+  from './lib/five-services.mjs';
 
 const json = (f) => JSON.parse(
   fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -52,7 +53,12 @@ test('planted: a removed document, pack or name returns', () => {
     assert.equal(fileHits('a.md', text).length, 1, text);
   }
   assert.equal(fileHits('org/cost-model.json', '{}').length, 1);
-  assert.equal(BANNED.length, 14);
+  for (const text of ['a brochure', 'two flyers', 'a leaflet',
+    'podcasts', 'press ads', 'the roll-up', 'a booklet', 'annual report',
+    'packaging design', 'menu design', 'a trade show', 'newsletter']) {
+    assert.equal(fileHits('a.md', text).length, 1, text);
+  }
+  assert.equal(BANNED.length, 15);
 });
 
 test('ad measurement and the agency-only job are not hits', () => {
@@ -81,9 +87,28 @@ test('no pack keeps removed work under a label', () => {
     [f, fs.readFileSync(path.join(ROOT, f), 'utf8')])), []);
 });
 
-test('no tracked file names a removed service', () => {
-  const hits = treeHits();
-  const files = [...new Set(hits.map((h) => h.file))];
-  assert.deepEqual(files, [], `${files.length} files still name removed `
-    + `services:\n${hits.map((h) => `${h.file}: ${h.hit}`).join('\n')}`);
+test('planted: a changed or new line cannot take a kept one\'s place',
+  () => {
+    const list = { reasons: { r: 'why it stays' }, files: {
+      'a.md': [['r', 'the client\'s ', 'brochure']] } };
+    const at = (text) => ({ 'a.md': hitLines('a.md', text) });
+    const kept = '  the client\'s brochure  \nplain\n';
+    assert.deepEqual(listProblems(at(kept), list), []);
+    assert.deepEqual(listProblems(at('we lay out a brochure'), list),
+      ['a.md: not listed: we lay out a brochure',
+        'a.md: listed, gone: the client\'s brochure']);
+    assert.deepEqual(listProblems(at(kept + kept), list),
+      ['a.md: not listed: the client\'s brochure']);
+  });
+
+test('planted: a row with no reason fails', () => assert.deepEqual(
+  listProblems({ 'a.md': ['a flyer'] },
+    { reasons: {}, files: { 'a.md': [['r', 'a flyer']] } }),
+  ['a.md: no reason: a flyer']));
+
+test('every line naming a removed thing is listed with its reason', () => {
+  const found = listProblems(treeLines(), ALLOWED);
+  const files = new Set(found.map((p) => p.split(': ')[0]));
+  assert.deepEqual([...files], [], `${found.length} lines in ${files.size} `
+    + `files:\n${found.slice(0, 40).join('\n')}`);
 });

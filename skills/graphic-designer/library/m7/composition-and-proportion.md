@@ -83,7 +83,7 @@ judged by this file; it gives a vocabulary and checks.
 
 - Symmetric layout: a certificate, an invitation, a government
   notice. Misfit: a promotion with one offer (asymmetry leads better).
-- Asymmetric layout: most posts, covers and flyers. Misfit: a form or
+- Asymmetric layout: most posts and covers. Misfit: a form or
   a table, where a strict grid wins.
 - Golden section: placing one focal point on a poster. Misfit: a
   modular catalogue (a grid fits better).

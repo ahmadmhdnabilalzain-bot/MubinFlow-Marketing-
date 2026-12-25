@@ -8,6 +8,26 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "brand-guide": {
+   "t045": [
+    "Backgrounds and panels"
+   ],
+   "t046": [
+    "Covers; the mark bleeds off the edge"
+   ],
+   "t047": [
+    "Decks and social: the mark turns round a point"
+   ],
+   "t080": [
+    "horizontal: The default: headers and documents"
+   ],
+   "t081": [
+    "stacked: Square spaces and stamps"
+   ],
+   "t083": [
+    "bilingual: Bilingual headers and covers"
+   ]
+  },
   "service-chats": {
    "name.social-campaigns": [
     "Paid ads management"

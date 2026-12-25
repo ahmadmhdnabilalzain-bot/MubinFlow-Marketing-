@@ -159,7 +159,7 @@ Frameworks:
 - [Scheduling period, worked](examples/scheduling-three-times-a-week.md):
   read for the scheduling cost inside the 4-a-week package, no VAT.
 - [Service route lines](frameworks/service-route-lines.md): read for
-  the lines of a logo, website, profile or scheduling order.
+  the lines of a logo, website or scheduling order.
 - [Token counts](frameworks/token-budgets.md): Claude and Gemini tokens
   per run, tool overhead.
 - [Pass rate](frameworks/retries-and-rejects.md): 90% allowance, rounds.

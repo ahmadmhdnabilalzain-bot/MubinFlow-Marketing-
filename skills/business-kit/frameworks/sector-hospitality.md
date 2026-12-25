@@ -1,13 +1,11 @@
-# Framework: sector page, hospitality
+# Framework: sector slides, hospitality
 
 Verified: 2026-12-11
 
 ## When to use it
 
-Hotels, restaurants, venues and events companies. A hospitality profile
-is a sales kit for corporate buyers and event planners. A guest-facing
-brochure is a different piece. Keep the core order in
-[profile order](profile-core-order.md).
+Hotels, restaurants, venues and events companies. A hospitality presentation
+is a sales kit for corporate buyers and event planners.
 
 ## Lead with the place [judgment]
 
@@ -20,7 +18,7 @@ brochure is a different piece. Keep the core order in
 
 - Capacities as the client states them: rooms, seats, halls, theatre or
   banquet layouts.
-- Facilities, menus or packages, group and corporate offers, location and
+- Facilities, packages, group and corporate offers, location and
   access (parking, transit, distance from the airport as the client
   gives it).
 - Awards as received, with year and body, and permission to show.
@@ -31,7 +29,7 @@ brochure is a different piece. Keep the core order in
 
 Copy follows the Copywriter's hospitality framework. Halal and alcohol
 wording follow `compliance`. The designer shows only what the client has
-confirmed, never a menu claim, a "halal" mark or a licence statement from
+confirmed, never a food claim, a "halal" mark or a licence statement from
 a web page.
 
 ## Credentials
@@ -44,8 +42,8 @@ rating body shows it. All through the confirm gate.
 
 - Where Arabic was chosen, a capacities table must survive it: right-aligned
   columns, digits unmirrored. Test with the long Arabic room names.
-- Menus change; the profile shows packages, not live menus. A QR to the
-  current menu is the client's link.
+- Offers change; the presentation shows packages. A QR to the current list
+  is the client's link.
 - Photographs of people (guests, staff) need consent; avoid them where
   none is on file.
 
@@ -55,7 +53,7 @@ Fictional boutique hotel with 62 rooms and a ballroom: 14 pages, a
 fact sheet on pages 12 to 13 with a capacities table in the two chosen
 languages,
 three photographs per spread, two awards shown with year and body from
-the client's certificates, the star rating `to confirm`. Menu route is a
+the client's certificates, the star rating `to confirm`. Food route is a
 QR the client owns.
 
 ## When the standard move is wrong
@@ -71,9 +69,9 @@ date read before acting.
 ## Choosing
 
 - Place and photography first: a venue or hotel selling to planners.
-  Misfit: a guest brochure, which is a different piece.
-- Packages with a QR to the live menu: menus change. Misfit: printing
-  a live menu in the profile.
+  Misfit: a guest-facing piece, which is not ours.
+- Packages with a QR to the current offer: offers change. Misfit: printing a
+  price list on a slide.
 - Capacities table in the chosen languages: a planner fact sheet. Misfit: a
   restaurant with no hall.
 - Own photography or disclosed generated pictures only. Misfit: web images or

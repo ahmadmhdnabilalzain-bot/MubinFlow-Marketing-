@@ -26,9 +26,9 @@ the platforms the client uses, the client's approved copy.
    edit in PPTX or PNG with fonts listed. A Canva or Figma link is the
    client's choice to build; we ship files.
    Done when a template accepts a long Arabic line without overflow.
-5. WhatsApp Business app: it offers a business profile, a catalogue, a
+5. WhatsApp Business app: it offers a business profile, a
    greeting message and an away message [unverified]. Kit items: a
-   profile picture, a cover, catalogue item images in one ratio,
+   profile picture, a cover,
    quick-reply texts, greeting and away text in the chosen languages. Done
    when each item is laid out and each text is a draft for the client.
 6. Character limits: re-read the current WhatsApp Business help pages

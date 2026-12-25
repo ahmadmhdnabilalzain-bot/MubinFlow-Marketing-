@@ -5,7 +5,7 @@ Verified: 2026-12-11
 ## When to use it
 
 A client wants a halal badge, "approved by the municipality", a grade,
-or any authority's name on a sign, box, menu, card or van. This is not
+or any authority's name on a sign, box, card or van. This is not
 legal advice and claims no compliance or regulator acceptance.
 
 ## What we do

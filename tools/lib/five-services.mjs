@@ -93,6 +93,11 @@ export const BANNED = [
     'press[ _-](buy|release|ad\\b|advert)', 'uae-media-buying',
     'microsoft[ _-]ads', '\\bdv360\\b', 'trading[ _-]desk') },
   { name: 'mail platforms', re: words('mailchimp') },
+  { name: 'items we do not make', re: words('\\bbrochures?\\b',
+    '\\bflyers?\\b', '\\bleaflets?\\b', '\\bpodcasts?\\b',
+    '\\bpress ads\\b', '\\broll-ups?\\b', '\\bbooklets?\\b',
+    '\\bannual reports?\\b', 'packaging design', 'menu design',
+    '\\btrade (show|stand)s?\\b', '\\bnewsletters?\\b') },
 ];
 
 /** Records of what was done, never edited to fit a later rule, and
@@ -116,7 +121,8 @@ export const HISTORY = [
 export const GUARDS = new Set(['tools/lib/five-services.mjs',
   'tools/five-services.test.mjs', 'tools/lib/no-email-marketing.mjs',
   'tools/no-email-marketing.test.mjs',
-  'tools/owner-noes-product.test.mjs']);
+  'tools/owner-noes-product.test.mjs',
+  'tools/lib/five-services-allowed.json']);
 
 const scanned = (f) => !GUARDS.has(f)
   && !HISTORY.some(([p]) => f === p || f.startsWith(p));
@@ -132,13 +138,45 @@ export function fileHits(file, text) {
 const trackedFiles = (root) => execFileSync('git', ['ls-files', '-z'],
   { cwd: root, maxBuffer: 1 << 27 }).toString().split('\0').filter(Boolean);
 
-/** Every hit in every tracked file that is not history or a guard. */
-export function treeHits(root = ROOT) {
-  return trackedFiles(root).filter(scanned).flatMap((f) => {
+/** The lines, trimmed, of one file that name a removed thing; the file's
+ * own path counts as a line when it does. */
+export function hitLines(file, text) {
+  const named = (t) => BANNED.some((b) => b.re.test(t));
+  return [file, ...text.split('\n').map((l) => l.trim())].filter(named);
+}
+
+/** { file: hit lines } over every tracked file not history or a guard. */
+export function treeLines(root = ROOT) {
+  return Object.fromEntries(trackedFiles(root).filter(scanned).flatMap((f) => {
     const at = path.join(root, f);
     if (!fs.existsSync(at) || !fs.statSync(at).isFile()) return [];
     const buf = fs.readFileSync(at);
     // a binary file is judged by its name alone
-    return fileHits(f, buf.includes(0) ? '' : buf.toString('utf8'));
+    const lines = hitLines(f, buf.includes(0) ? '' : buf.toString('utf8'));
+    return lines.length ? [[f, lines]] : [];
+  }));
+}
+
+export const ALLOWED = JSON.parse(fs.readFileSync(
+  new URL('./five-services-allowed.json', import.meta.url), 'utf8'));
+
+/** A row is [reason, ...pieces of the line]; the reason is a key of
+ * reasons or says in itself what the line is about. */
+function fileProblems(file, lines, rows, reasons) {
+  const left = [...lines];
+  const gone = rows.flatMap(([why, ...pieces]) => {
+    const line = pieces.join('');
+    const at = left.indexOf(line);
+    if (at < 0) return [`${file}: listed, gone: ${line}`];
+    left.splice(at, 1);
+    const said = reasons[why] ?? (why.split(' ').length > 2 ? why : null);
+    return said ? [] : [`${file}: no reason: ${line}`];
   });
+  return [...left.map((l) => `${file}: not listed: ${l}`), ...gone];
+}
+
+export function listProblems(found, { reasons, files }) {
+  const names = [...new Set([...Object.keys(found), ...Object.keys(files)])];
+  return names.flatMap((f) =>
+    fileProblems(f, found[f] ?? [], files[f] ?? [], reasons));
 }
