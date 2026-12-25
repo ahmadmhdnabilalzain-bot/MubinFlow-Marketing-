@@ -181,7 +181,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
-  chat: chat.ok ? chat.record.turns.slice(-20) : [],
+  chat: chat.ok ? chat.record.turns : [],
   built, stage: { rows: timelineOf(facts), now: stageOf(facts),
     progress: clockOf(facts, { now, order }) },
   staging: prog.staging, quality: prog.quality,
