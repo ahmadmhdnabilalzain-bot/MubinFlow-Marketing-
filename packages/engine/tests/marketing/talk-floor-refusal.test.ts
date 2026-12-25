@@ -2,7 +2,7 @@
 // scores and file names the code measured stand in an event.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkVerdict, marketingTalkWaits, type MarketingTalkVerdict,
+  marketingTalkMended, marketingTalkVerdict, type MarketingTalkVerdict,
 } from "../../src/marketing";
 
 const v: MarketingTalkVerdict = { id: "t1", client: "acme",
@@ -24,14 +24,15 @@ describe("a floor judge's refusal", () => {
       .toEqual(["event", "answer", "again", "event"]);
     expect(t.turns[2]!.text).toBe(v.open);
   });
-  it("files only the event where the judge gave no sentence", () => {
-    const t = marketingTalkVerdict(undefined, { ...v, open: "" })!;
-    expect(lines(t)).toEqual([["event", v.found]]);
-    expect(marketingTalkWaits(t)).toEqual([v.answerer]);
-    const h = marketingTalkVerdict(undefined,
-      { ...v, open: "", handed: "Done." })!;
-    expect(h.turns.map((x) => x.kind))
-      .toEqual(["event", "answer", "event"]);
-    expect(marketingTalkWaits(h)).toEqual([v.opener]);
+  it("stops loudly on a refusal with no sentence, first or later", () => {
+    const silent = { ...v, open: "" };
+    const why = "talk t1: creative-director gave no words";
+    expect(() => marketingTalkVerdict(undefined, silent)).toThrow(why);
+    expect(() => marketingTalkVerdict(undefined,
+      { ...silent, handed: "Done." })).toThrow(why);
+    const open = marketingTalkVerdict(undefined, v)!;
+    const answered = marketingTalkMended(open, "I mended it.", v.at);
+    expect(() => marketingTalkVerdict(answered, silent)).toThrow(why);
+    expect(() => marketingTalkVerdict(open, silent)).toThrow(why);
   });
 });

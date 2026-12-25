@@ -118,6 +118,19 @@ describe("ours noticeably above the best floor site (LEDGER 4mw)", () => {
       { round: 3 });
     expect(v.outcome).toBe("held");
   });
+  it("asks a judge with no sentence twice, then stops", async () => {
+    const d = deps({ ...floorAt(6, 7, 8), ours: at(5) });
+    const spoke = d.judge;
+    let calls = 0;
+    d.judge = async (x) => {
+      calls += 1;
+      const r = await spoke(x);
+      const { words: _w, ...said } = JSON.parse(r.text);
+      return { ...r, text: JSON.stringify(said) };
+    };
+    await expect(run(d)).rejects.toThrow("floor judge: no words");
+    expect(calls).toBe(2);
+  });
   it("records the judge seat's model and cost", async () => {
     const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(9) }));
     expect(v.judge).toBe("gemini-test");
