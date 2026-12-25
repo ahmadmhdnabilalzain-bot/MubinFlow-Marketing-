@@ -38,8 +38,7 @@ JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
 clashes ruled. Then FROZEN (P counts, R reads); the eight names out of this
 file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs; Arabic
 held; no reply door for comments; old faults. HE DECIDES: ad pictures; HubSpot
-and Zoho; online payment on shops; the terms' "we check our delivery"
-(websites only).
+and Zoho; online payment on shops; the terms' "we check our delivery".
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
