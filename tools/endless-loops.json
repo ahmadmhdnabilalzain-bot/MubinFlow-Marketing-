@@ -1,0 +1,64 @@
+{
+  "loops": [
+    {
+      "id":
+        "floor-guideline-director",
+      "file":
+        "packages/marketing/src/marketing/services/floor-guide.ts",
+      "ends":
+        "directors.length === FLOOR_DIRECTOR_WRITES",
+      "test":
+        "packages/marketing/tests/marketing/floor-guide-prune.test.ts",
+      "proves":
+        "gives the director one more write"
+    },
+    {
+      "id":
+        "council-field-manager",
+      "file":
+        "packages/marketing/src/marketing/services/council-md.ts",
+      "ends":
+        "for (let n = 0; n < 2; n += 1)",
+      "test":
+        "packages/marketing/tests/marketing/council-stops.test.ts",
+      "proves":
+        "on a field: gets the finding, writes once more"
+    },
+    {
+      "id":
+        "council-orders-director",
+      "file":
+        "packages/marketing/src/marketing/services/council-md.ts",
+      "ends":
+        "orders still fail the gate",
+      "test":
+        "packages/marketing/tests/marketing/council-stops.test.ts",
+      "proves":
+        "get the finding once more, then are held"
+    },
+    {
+      "id":
+        "council-picks-director",
+      "file":
+        "packages/marketing/src/marketing/services/council-distinct.ts",
+      "ends":
+        "five still fail the gate",
+      "test":
+        "packages/marketing/tests/marketing/council-stops.test.ts",
+      "proves":
+        "on the five: the same"
+    },
+    {
+      "id":
+        "ads-click-cap-lead",
+      "file":
+        "packages/worker-service/src/ads-bid.ts",
+      "ends":
+        "n < LEAD_WRITES",
+      "test":
+        "packages/worker-service/tests/review-ads-bid-asks.test.ts",
+      "proves":
+        "then the lead twice, then held"
+    }
+  ]
+}
