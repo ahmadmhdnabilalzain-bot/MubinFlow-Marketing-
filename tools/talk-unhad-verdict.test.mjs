@@ -53,6 +53,8 @@ test('the late yes goes on and makes nothing', () => {
   assert.match(at({ refused: 0 }), /never asked/);
   assert.match(at({ step: '' }), /never came/);
   assert.match(at({ again: 'held' }), /still held/);
+  assert.match(at({ told: 2 }), /told 2 times/);
+  assert.match(at({ left: ['sop'] }), /row still open: sop/);
   assert.match(at({ remade: 2 }), /made on the late yes/);
   assert.match(at({ again: undefined }), /cannot run/);
   assert.match(at({}, 'late1'), /to release/);

@@ -7,13 +7,13 @@
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
-import { released } from './shelf.mjs';
+import { heldRows, released, told } from './shelf.mjs';
 
 import { TALK } from './talk-asks.mjs';
 
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
-  remade: 0, made: [], released: 0,
+  remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set() };
 
@@ -147,6 +147,8 @@ export async function step(fn, read = () => '', again) {
     rerun = true;
     seen.again = await worded(again === SAME ? fn : again, read);
     rerun = false;
+    seen.told = told();
+    seen.left = seen.again ? [] : heldRows().map((r) => r.matter);
   }
   if (failed) throw failed;
   return got;

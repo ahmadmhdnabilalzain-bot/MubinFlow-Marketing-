@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const lists = [];
 const dirs = [];
-if (process.env.TALK_PLANT?.startsWith('late')) {
+if (process.env.TALK_PLANT) {
   const make = fs.mkdtempSync;
   fs.mkdtempSync = (...a) => {
     const dir = make(...a);
@@ -38,12 +38,48 @@ async function reread(dir) {
   }
 }
 
+const parsed = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return null;
+  }
+};
+
+/** Every held row filed under the probe's folders, with its file. */
+export function heldRows() {
+  return dirs.filter((d) => fs.existsSync(d)).flatMap((dir) => fs
+    .readdirSync(dir, { recursive: true }).map(String)
+    .filter((n) => n.endsWith('.json')).flatMap((n) => {
+      const file = path.join(dir, n);
+      const v = parsed(file);
+      const rows = path.basename(n) === 'held.json' ? v : v?.approvals;
+      return (Array.isArray(rows) ? rows : [])
+        .filter((r) => r?.kind === 'held').map((r) => ({ ...r, file }));
+    }));
+}
+
+/** The most times the account manager was told of one matter. */
+export const told = () => {
+  const n = {};
+  for (const r of heldRows()) {
+    const k = `${r.file} ${r.order} ${r.matter}`;
+    n[k] = (n[k] ?? 0) + 1;
+  }
+  return Math.max(0, ...Object.values(n));
+};
+
 /** The account manager's release, over all of it; how many it opened. */
 export async function released() {
   const { releaseHeld } = await import('../lib/talk-release.mjs');
-  const open = (dir) => releaseHeld(dir, 'The answer has come: ask again.',
-    'account-manager').length;
+  const { releaseRow } = await import('../lib/talk-release.mjs');
+  const words = 'The answer has come: ask again.';
+  const open = (dir) => releaseHeld(dir, words, 'account-manager').length;
   let n = 0;
+  // the answer to each alarm first, as the account manager gives it
+  for (const r of heldRows()) {
+    await releaseRow(r.file, r.order,
+      { matter: r.matter, words, by: 'account-manager' });
+    n += 1;
+  }
   for (const dir of dirs.filter((d) => fs.existsSync(d))) {
     n += open(dir);
     await reread(dir);

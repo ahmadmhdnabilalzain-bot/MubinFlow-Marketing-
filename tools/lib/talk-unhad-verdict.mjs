@@ -39,5 +39,7 @@ export function yesFault(run, mode) {
     return 'no held talk on file to release';
   }
   if (run.again !== '') return `still held: ${run.again.slice(0, 100)}`;
+  if (run.told > 1) return `told ${run.told} times of one held matter`;
+  if (run.left?.length) return `held row still open: ${run.left.join(', ')}`;
   return run.remade ? `made on the late yes: ${run.remade} calls` : '';
 }
