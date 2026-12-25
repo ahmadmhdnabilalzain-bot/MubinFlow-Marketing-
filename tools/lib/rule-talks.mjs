@@ -4,7 +4,8 @@
 // next reading confirms it. A third unsettled reading goes to the manager
 // above both, whose ruling each side confirms in its own words.
 import { jsonOf } from './gen-loop-record.mjs';
-import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
+  from './talks.mjs';
 
 export const READER = 'quality-reviewer';
 
@@ -46,7 +47,8 @@ export async function raiseRead(o, s) {
   if (s.draft.by === READER) return;
   s.about = faultsOf(s.last);
   // an ended talk never swallows a later raise, though the words match
-  const ended = s.talks.at(-1)?.state === 'confirmed';
+  const last = s.talks.at(-1);
+  const ended = last !== undefined && !unsettled(last);
   await step(o, s, {}, ended ? `${idOf(s)}#${s.talks.length + 1}` : idOf(s));
 }
 

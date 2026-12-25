@@ -5,7 +5,7 @@
 import { openBlocking } from './site-revise.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { settle, unsettled } from './talks.mjs';
 
 const CHANNEL = 'site-return';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -19,10 +19,8 @@ export const returnedPoints = (envelope) => [...openBlocking(envelope),
     && p.kind === 'note' && (p.version ?? envelope.version)
     === envelope.version)];
 
-// a talk still holds while unconfirmed, or ruled against and not acted on
-const holds = (t) => talkProblems([t]).length > 0;
 const mine = (t, artifact) => t.channel === CHANNEL
-  && t.id.startsWith(`${artifact}:`) && holds(t);
+  && t.id.startsWith(`${artifact}:`) && unsettled(t);
 const pointOf = (t) => t.id.slice(t.id.indexOf(':') + 1,
   t.id.lastIndexOf('@'));
 const filed = (version) => `Version ${version} is built.`;
@@ -51,7 +49,7 @@ export async function answerReturns(ctx, facts, { artifact, version,
       again: async (_w, t) => (versionOf(t) >= version ? null
         : { event: handed, words: answer }), ...managerOf(ctx, facts),
       save: ctx.save });
-    if (holds(t)) held.push(t);
+    if (unsettled(t)) held.push(t);
   }
   return held;
 }

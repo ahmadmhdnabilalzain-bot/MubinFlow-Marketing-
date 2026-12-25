@@ -18,7 +18,7 @@ import { claimGeneration } from './generation-lift.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
 import { judgeTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
-import { talkProblems } from './talks.mjs';
+import { talkProblems, unsettled } from './talks.mjs';
 import { intakeOf, orderContext } from './order-context.mjs';
 import { dirOf } from './make-util.mjs';
 import { designRich } from './rich-media-record.mjs';
@@ -164,7 +164,7 @@ function planTalk(talks, root, { key, same }) {
   const last = talks.findLast((t) => t.id === root
     || t.id.startsWith(`${root}#`) || t.id.startsWith(`${root}/`));
   if (!last) return { base: root };
-  const open = last.state !== 'confirmed';
+  const open = unsettled(last);
   const base = open || same ? last.id.split('#')[0] : `${root}/${key}`;
   return { base, done: !open && same ? last : null };
 }
