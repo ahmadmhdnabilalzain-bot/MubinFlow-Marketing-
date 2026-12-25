@@ -4,6 +4,7 @@
 // An order with a signed document not confirmed is not delivered.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { fileURLToPath } from 'node:url';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
@@ -106,8 +107,9 @@ const verdict = (got, name) => {
   return { settled: v.usable, words: v.words };
 };
 
-/** The talk of one hand-over, from the reader's first verdict on. */
-function talkOf(c, talks, h, first) {
+/** The talk of one hand-over, from the reader's first verdict on.
+ * `hold`: file that verdict and ask no maker yet. */
+function talkOf(c, talks, h, first, hold) {
   let seen = first;
   const about = (x) => `${h.artifact} v${h.version}\n${textOf(c.dir, h)}\n\n`
     + x.turns.map((t) => `${t.by}: ${t.text}`).join('\n');
@@ -122,8 +124,8 @@ function talkOf(c, talks, h, first) {
       seen = undefined;
       return v;
     },
-    again: (words, x) => seatCall(c, h.maker, `${about(x)}\n\nAnswer the `
-      + 'open question.'),
+    again: (words, x) => (hold ? null : seatCall(c, h.maker,
+      `${about(x)}\n\nAnswer the open question.`)),
     rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it.`),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nSay in one line `
       + 'that you have this ruling.') });
@@ -138,7 +140,7 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     job: opts['job-number'], service: order.services?.[0] ?? 'website',
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
-    save: () => fs.writeFileSync(file, `${JSON.stringify(order, null, 2)}\n`) };
+    save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const done = new Set(order.talks.filter((t) => t.state === 'confirmed')
     .map((t) => t.id));
   const waiting = handOvers(order).filter((h) => !done.has(idOf(h, h.reader)));
@@ -147,10 +149,11 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     const fresh = list.filter((h) => !order.talks.some((t) =>
       t.id === idOf(h, reader)));
     const got = fresh.length ? jsonIn(await askAll(c, reader, fresh)) : null;
-    for (const h of list) {
-      await talkOf(c, order.talks, h,
-        fresh.includes(h) ? verdict(got, h.artifact) : undefined);
+    // one call paid for every fresh verdict: all are on file first
+    for (const h of fresh) {
+      await talkOf(c, order.talks, h, verdict(got, h.artifact), true);
     }
+    for (const h of list) await talkOf(c, order.talks, h);
   }
   return handOverProblems(order);
 }

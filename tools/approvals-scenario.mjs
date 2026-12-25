@@ -2,11 +2,11 @@
 // A scenario order through the approval seats, with stubbed seats (no
 // paid call; LEDGER 4rd, 4kg): steps start as their inputs are ready,
 // the creative director returns the concept once and consults the copy
-// seat, the disagreement goes up to the managing director, and a later
-// finding pulls an earlier step back. Prints the filed decisions.
+// seat, and the disagreement goes up to the managing director. Prints
+// the filed decisions.
 import fs from 'node:fs';
 import { approve } from './lib/approval-run.mjs';
-import { pullBack, readySteps } from './lib/approval-flow.mjs';
+import { readySteps } from './lib/approval-flow.mjs';
 import { loadApprovals } from './lib/approvals.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 
@@ -65,12 +65,6 @@ async function round(n) {
 }
 
 for (let n = 1; await round(n); n++);
-const p = pullBack({ matrix, lifecycle: life, state,
-  artifact: 'council-record', bySeat: 'creative-director',
-  reason: 'the site read changed the idea of the concept' });
-Object.assign(state, p.state);
-filed.push(p.record);
-say(`pull-back by ${p.record.seat}: affected ${p.record.affected}`);
 say(`state: ${JSON.stringify(state)}`);
 say('\nfiled decisions (artifact, kind, seat, verdict, reasons):');
 for (const r of filed) {

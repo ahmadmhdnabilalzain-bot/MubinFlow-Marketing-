@@ -46,6 +46,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(net, orderFile)' },
   { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
     needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/opening-receipt.mjs', call: 'opening receipt',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/motion-write.mjs',

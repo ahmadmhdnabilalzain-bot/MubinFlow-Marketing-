@@ -53,6 +53,16 @@ test('4rd: a consult is filed with the answer, then it decides', async () => {
   assert.equal(ap.consults[0].seat, 'copywriter');
 });
 
+test('5dg: no count limits how many times a seat may ask', async () => {
+  const ask3 = () => v('consult',
+    { consult: { seat: 'copywriter', question: 'tone?' } });
+  const r = await approve({ artifact: A, matrix, agents, ask: script({
+    'review:creative-director': [ask3(), ask3(), ask3(), v('approve')],
+    'consult:copywriter': [st('approve'), st('approve'), st('approve')] }) });
+  assert.equal(r.status, 'signed-off');
+  assert.equal(r.records.filter((x) => x.kind === 'consult').length, 3);
+});
+
 test('4rd: a consult of a seat outside the matter is refused', async () => {
   await assert.rejects(approve({ artifact: A, matrix, agents,
     ask: script({ 'review:creative-director': [v('consult',
@@ -83,19 +93,19 @@ test('4rd: a disagreement escalates to the next senior seat', async () => {
   assert.deepEqual(open(talks), []);
 });
 
-test('4rd: doubt escalates; two returns escalate', async () => {
+test('4rd: doubt escalates; three returns escalate', async () => {
   const d = await approve({ artifact: A, matrix, agents, ask: script({
     'review:creative-director': [v('doubt')],
     'review:managing-director': [v('approve')],
     'confirm:creative-director': [took()] }) });
   assert.equal(d.by, 'managing-director');
   const t = await approve({ artifact: A, matrix, agents, ask: script({
-    'review:creative-director': [v('return'), v('return')],
+    'review:creative-director': [v('return'), v('return'), v('return')],
     'review:managing-director': [v('approve')] }) });
   assert.equal(t.by, 'managing-director');
-  assert.equal(t.records.filter((x) => x.kind === 'return').length, 2);
+  assert.equal(t.records.filter((x) => x.kind === 'return').length, 3);
   assert.match(t.records.find((x) => x.kind === 'escalation').reasons[0],
-    /2 returns/);
+    /3 returns/);
 });
 
 test('4rd: the concept\'s maker never signs it: the director decides it',
@@ -106,7 +116,7 @@ test('4rd: the concept\'s maker never signs it: the director decides it',
     assert.equal(r.by, 'managing-director');
   });
 
-test('4rd: the final seat decides; two returns hold it', async () => {
+test('4rd: the final seat decides; three returns hold it', async () => {
   const talks = [];
   const r = await approve({ artifact: 'budget-allocation', matrix, agents,
     talks, ask: script({ 'review:managing-director': [v('doubt'),

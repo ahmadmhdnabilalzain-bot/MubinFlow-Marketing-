@@ -26893,6 +26893,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/talks-resume.test.ts",
     "packages/engine/tests/marketing/talks.test.ts"
    ]
   },
@@ -31466,11 +31467,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/job-adjust.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* that cannot be read refuses; nothing passes on a failed ",
-    "read. Every"
+    "read. Every ⏎ * a round never asked, or already done, ",
+    "takes no change. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -32,8 +32,7 @@ import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
-const RULES = { seat: "performance-lead", escalateTo: "creative-director",
-  maxReturns: 2 };
+const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
 const REPORT = "Month report. تقرير الشهر.";
 const loopback = (h: string) => h === "127.0.0.1";
 

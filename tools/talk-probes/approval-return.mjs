@@ -16,8 +16,8 @@ export default async function probe() {
   const good = [];
   await run({ talks: good,
     ask: seats({ 'creative-director': [back, ok] }) });
-  // the director returns twice, the seat above signs, the director never
-  // is content: the matter goes up to a ruling
+  // the director returns three times, the seat above signs, the director
+  // never is content: the matter goes up to a ruling
   const never = [];
   await run({ talks: never, ask: seats({
     'creative-director': [back], 'managing-director': [ok] }) });

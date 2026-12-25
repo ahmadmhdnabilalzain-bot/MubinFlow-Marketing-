@@ -82,7 +82,10 @@ export async function marketingIntakeJudged(store: MarketingStore,
         got.enough = r.enough;
         return `${r.enough ? "Enough" : "Not enough"}: ${r.words}`;
       } };
-    t = await marketingTalkUp(t, seats, () => c.at);
+    t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
+      const w = await save(store, x);
+      if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
+    });
     // a ruling stored before this run is read from its own words
     enough = got.enough ?? t.answer?.startsWith("Enough:") ?? false;
   }
