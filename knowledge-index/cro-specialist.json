@@ -421,21 +421,14 @@
  {"dir":"examples","files":[
   {"file":
    "cro-audit-daleel-home-care.md",
-   "hash":"1a20f750db",
+   "hash":"e23ba15ee7",
    "tags":[
-   "page","week","form","mobile","call","field","visitors","cost"
+   "html","pages","button","ac-repair","call","link","evidence","index"
   ],"sections":[
-   [1,1,"Conversion audit (cro-audit)"],
-   [11,2,"Scope"],
-   [21,2,"Verdict"],
-   [43,2,"Measurement state"],
-   [58,2,"Funnel numbers"],
-   [74,2,"Findings"],
-   [154,2,"What works"],
-   [162,2,"UAE and bilingual checks"],
-   [175,2,"Plan"],
-   [195,2,"Open items"],
-   [202,2,"Hand-off"]
+   [1,1,"Contact and buy check (cro-audit)"],
+   [10,2,"Scope"],
+   [16,2,"Verdict"],
+   [22,2,"Findings"]
   ]},
   {"file":
    "experiment-plan-rimal-roastery.md",
