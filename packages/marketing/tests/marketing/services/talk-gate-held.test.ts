@@ -1,7 +1,8 @@
 // A release gate's talk that no further call can move is told to the
 // account manager, once, whatever ran it.
 import {
-  marketingTalkDue, marketingTalkForced, marketingTalkOpen, marketingTalkUp,
+  marketingTalkDue, marketingTalkEvent, marketingTalkForced,
+  marketingTalkMemory, marketingTalkOpen, marketingTalkUp,
 } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import {
@@ -88,4 +89,27 @@ describe("a gate talk ruled as not standing", () => {
       { rule: off, have: yes } as never, LATER);
     expect(await told(store)).toEqual(TOLD);
   });
+});
+
+describe("a talk that has a ruling", () => {
+  const ruled = async () => marketingTalkUp(marketingTalkForced(
+    marketingTalkOpen({ id: "g:ed", client: C, channel: "reader-panel",
+      opener: "arabic-editor", to: "copywriter",
+      question: "The line reads badly." }, AT)),
+  { rule: off, have: yes }, () => AT, () => undefined);
+  const other = marketingTalkOpen({ id: "g:ed", client: C,
+    channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
+    question: "Another line." }, LATER);
+
+  for (const [name, shelf] of [["memory", marketingTalkMemory()],
+    ["store", marketingStoreTalks(marketingMemoryStore(), C)]] as const) {
+    it(`is not replaced on the ${name} shelf`, async () => {
+      const t = await ruled();
+      await shelf.put(t);
+      await expect(async () => shelf.put(other)).rejects
+        .toThrow("has a ruling");
+      expect(await shelf.get("g:ed")).toEqual(t);
+      await shelf.put(marketingTalkEvent(t, "copywriter", "Noted.", LATER));
+    });
+  }
 });

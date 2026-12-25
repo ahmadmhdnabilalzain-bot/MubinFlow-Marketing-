@@ -37,7 +37,25 @@ export type MarketingTalkHave = { confirmed: boolean; words: string };
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
   return { get: (id) => kept.get(id),
-    put: (t) => { kept.set(t.id, t); } };
+    put: (t) => {
+      marketingTalkKeeps(kept.get(t.id), t);
+      kept.set(t.id, t);
+    } };
+}
+
+/** Throws where `next` would replace a talk that has a ruling: what
+ * was said up to then stays, and another matter takes its own id. */
+export function marketingTalkKeeps(old: MarketingTalk | undefined,
+  next: MarketingTalk): void {
+  if (!old?.turns?.some((x) => x.kind === "ruling")) return;
+  const kept = old.turns.every((x, i) => {
+    const y = next.turns?.[i];
+    return y?.kind === x.kind && y.by === x.by && y.text === x.text
+      && y.at === x.at;
+  });
+  if (!kept) {
+    throw new Error(`talk ${old.id} has a ruling; it is not replaced`);
+  }
 }
 
 const clip = (s: string, n = 600) => s.trim().slice(0, n);
