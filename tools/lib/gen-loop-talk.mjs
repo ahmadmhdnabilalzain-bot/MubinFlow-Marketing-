@@ -14,8 +14,8 @@ import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
   confirm: 'Confirm or not. You raised these points; read what was done. '
-    + 'Answer one JSON object: {"settled":true|false,"words":"one line: '
-    + 'what you now accept, or what is still open"}.',
+    + 'Answer one JSON object: {"settled":true|false,"words":"what you '
+    + 'now accept, or what is still open"}.',
   rule: `Rule on this talk: the reviewer and the maker did not agree. ${
     RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
