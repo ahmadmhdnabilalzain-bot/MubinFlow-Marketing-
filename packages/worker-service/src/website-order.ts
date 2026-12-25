@@ -18,6 +18,7 @@ import {
 import { noteStepTime, timeLeft } from "./order-timing";
 import { heldStep, tellDocuments } from "./order-holding";
 import * as say from "./order-texts";
+import { deliveryHold } from "./talk-hold";
 import type { OrderState } from "./types";
 import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
@@ -75,6 +76,15 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     const st = await p.state(client, order);
     let rec = await e.records.get<OrderRecord>(k.record, rk);
     if (rec?.closed) return;
+    // handing the files over, or calling the order finished, is delivery
+    if (st.done ? !rec?.done : st.step.split(":").at(-1) === "delivery") {
+      const why = await deliveryHold(e, client);
+      if (why !== null) {
+        out.push({ job: `${k.record}:${order}`, slot: st.step,
+          state: "held", why });
+        return;
+      }
+    }
     if (st.done) {
       if (!rec?.done) await tell(e, client, `order/${order}/done`, at,
         "stage", (k.words ?? say).finished());

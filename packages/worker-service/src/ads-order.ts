@@ -5,6 +5,7 @@
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import { recordStops } from "./stops";
+import { deliveryHold } from "./talk-hold";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
@@ -147,6 +148,8 @@ async function launch(r: AdsRun): Promise<AdsGo> {
     || m.how !== "client-signed-in") {
     throw new Error("no approval of this plan");
   }
+  const talks = await deliveryHold(r.e, r.client);
+  if (talks !== null) { r.s.held.launch = [talks]; return "wait"; }
   const ok = await r.p.maySpend(r.client, r.order, "launch");
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   // what the start rests on is stored before anything that can spend

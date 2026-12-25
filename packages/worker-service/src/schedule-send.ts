@@ -14,6 +14,7 @@ import {
 import type { JobEnv } from "./jobs";
 import { attach, tiktokReady, type Uploaded } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
+import { deliveryHold } from "./talk-hold";
 import { choiceOf, choiceRefused } from "./schedule-post-tiktok";
 import { fileMatter } from "./schedule-post-matter";
 import { heldWhy } from "./schedule-post-holds";
@@ -110,6 +111,10 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   if (had) return recorded(e, p, client, order, body, at, had);
   const cfg = await p.config(client, order);
   if (cfg.closed) return refuse(["order-closed"]);
+  // a hold, not a try: the order queues it again once the talk is over
+  if (await deliveryHold(e, client) !== null) {
+    return refuse(["talk-not-confirmed"], "held");
+  }
   const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
   const x = (await p.content(client, order)).find((c) => c.id === body.piece);
   if (!s || !x || !s.planned[body.piece] || !s.approvals[body.piece]) {

@@ -7,6 +7,7 @@ import {
 } from "./answer-window";
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
+import { deliveryHold } from "./talk-hold";
 import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
@@ -293,6 +294,12 @@ async function finish(c: Ctx, was: boolean, complete: boolean) {
   if (!was && complete) c.rec.allApprovedAt ??= c.at;
   await save(c);
   if (complete && !c.rec.delivered) {
+    const why = await deliveryHold(c.e, c.client);
+    if (why !== null) {
+      c.out.push({ job: `social-order:${c.order}`, slot: "deliver",
+        state: "held", why });
+      return;
+    }
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:deliver`,
       `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c), true);
     if (ran) c.out.push(ran);
