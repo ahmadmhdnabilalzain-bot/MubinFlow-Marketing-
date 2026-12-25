@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  ADS_MINIMUMS, ADS_NEEDS, adsBudgetRefusal, adsIdentityOf, adsNeedsNote,
+  ADS_ACCOUNT_MINIMUM_NOTE, ADS_MINIMUMS, ADS_NEEDS, adsBudgetRefusal,
+  adsIdentityOf, adsNeedsNote,
   adsNeedsRefusal, adsOffRefusal, parseMarketingAdsForm,
 } from "../src/index";
 
@@ -66,7 +67,8 @@ describe("the table", () => {
     for (const x of [...ADS_NEEDS, ...Object.values(ADS_MINIMUMS)]) {
       // or the sourced row of the ads specialist, by its number
       expect(x.source).toMatch(new RegExp("^(docs\\.zernio\\.com/platforms/"
-        + "\\w|skills/ppc-specialist/sources\\.md#S\\d)"));
+        + "\\w|developers\\.facebook\\.com/documentation/\\w"
+        + "|skills/ppc-specialist/sources\\.md#S\\d)"));
     }
   });
   it("asks LinkedIn for either role on the page", () => {
@@ -94,12 +96,24 @@ describe("the daily minimum", () => {
   });
 });
 
-describe("a platform with no stated minimum", () => {
-  it.each(["meta", "google", "x", "reddit"])("%s takes AED 1 a day at "
-    + "least, so the plan gives a result", (p) => {
-    expect(adsBudgetRefusal(29, [p])).toMatch(
-      /needs at least AED 1 a day.*AED 30 a month/);
-    expect(adsBudgetRefusal(30, [p])).toBeUndefined();
+describe("a platform that states no minimum", () => {
+  it.each(["google", "x", "reddit"])("%s has no figure in the table, and "
+    + "only a budget that leaves it nothing is refused", (p) => {
+    expect(ADS_MINIMUMS[p]).toBeUndefined();
+    expect(adsBudgetRefusal(1, [p])).toBeUndefined();
+    expect(adsBudgetRefusal(1, [p, "x"])).toMatch(/leaves.*nothing/);
+    expect(adsBudgetRefusal(2, [p, "x"])).toBeUndefined();
+  });
+  it("is named to the client with what happens", () => {
+    for (const x of ["Facebook and Instagram", "Google", "X", "Reddit",
+      "before any ad starts", "raise the budget or untick"]) {
+      expect(ADS_ACCOUNT_MINIMUM_NOTE).toContain(x);
+    }
+  });
+  it("takes Meta's stated floor of USD 0.50, rounded up", () => {
+    expect(adsBudgetRefusal(59, ["meta"]))
+      .toMatch(/needs at least AED 2 a day.*AED 60/);
+    expect(adsBudgetRefusal(60, ["meta"])).toBeUndefined();
   });
 });
 
