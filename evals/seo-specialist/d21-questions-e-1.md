@@ -64,7 +64,7 @@ File: seo-specialist/library/l6/local-pack-and-citations.md
 ### Q9 (expert)
 What proof helps reinstate a suspended profile?
 
-Expected: Licence, signage photos and a utility bill.
+Expected: Licence, signs photos and a utility bill.
 
 File: seo-specialist/library/l6/local-pack-and-citations.md
 

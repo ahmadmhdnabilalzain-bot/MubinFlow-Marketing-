@@ -1,5 +1,7 @@
 # Craft map: marketing-strategist
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: the person who turns a client's business goal into a
 researched, costed marketing strategy, plan and roadmap in the UAE.
 
@@ -68,14 +70,11 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
   visitors
   Filled by M14: `library/m14/community-motives.md`
 - HELD: B2B differences and buying committees (~frameworks/b2b-differences.md)
-- Account-based marketing and sales alignment: held
-  (library/l3/abm.md, library/l3/abm-programme.md)
 
 ## 2 Brand and proposition
 
 - HELD: Brand building versus activation (~frameworks/brand-and-activation.md)
 - HELD: Positioning and messaging (~playbooks/positioning-messaging.md)
-- HELD: Naming (~playbooks/naming.md)
 - Brand architecture and extensions: held
   (library/g9/brand-architecture.md)
 - Brand purpose, values and identity brief: held
@@ -111,22 +110,10 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
 - HELD: Content planning and pillars (~frameworks/content-planning.md,
   ~playbooks/content-pillars-campaigns.md)
 - HELD: Journey and channel plan (~playbooks/journey-channel-plan.md)
-- HELD: Lifecycle and CRM strategy (~frameworks/lifecycle-strategy.md)
-- Loyalty, membership and referral design: held
-  (library/l3/loyalty-design.md, scripts/loyalty-liability.mjs)
-- HELD: Creator programmes (~frameworks/creator-programme.md)
-- HELD: Events and sponsorship (~frameworks/events-and-sponsorship.md)
-- HELD: Offline and earned media (~frameworks/offline-and-earned-media.md,
-  out-of-home/SKILL.md)
 - HELD: Placements beyond feeds (~frameworks/placements-beyond-feeds.md)
 - HELD: Emerging channels, incl. AI search (~frameworks/emerging-channels.md,
   ai-search/SKILL.md)
-- HELD: App marketing strategy (app-marketing/launch-and-audit-playbook.md)
 - HELD: Social listening to shape strategy (social-listening/SKILL.md)
-- Retail, trade and shopper marketing: held
-  (library/l3/trade-marketing.md)
-- Public relations and corporate communications: held
-  (library/l3/pr-and-comms.md, library/l3/pr-plan.md)
 - Multi-location, franchise and local-market planning: held
   (library/l3/multi-location.md, library/l3/store-plan.md)
 - HELD: Sector playbooks (industry-playbooks/choosing-a-playbook.md)
@@ -146,7 +133,6 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
 - HELD: Funnel conversion diagnosis (~frameworks/funnel-conversion-diagnosis.md)
 - HELD: Launch with an uncertain date (~playbooks/launch-with-uncertain-date.md)
 - HELD: Geo tests and power (~frameworks/geo-test-power.md)
-- HELD: Effectiveness case (~playbooks/effectiveness-case.md)
 - Marketing budgeting method (share-of-market rule, zero-based): held
   (library/g9/budgeting-method.md)
 - HELD: Competitor analysis and watch (~playbooks/competitor-analysis.md,

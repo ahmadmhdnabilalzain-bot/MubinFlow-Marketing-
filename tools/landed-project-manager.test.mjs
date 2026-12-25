@@ -70,13 +70,9 @@ test("F4 time from own data in launch runbook step 6", () => {
 });
 
 test("F5 turnaround term and approval matrix", () => {
-  has("playbooks/tender-costing.md", "service remedy");
   has("frameworks/delivery-metrics.md", "service remedy");
   has("playbooks/change-control.md", "## Approval matrix");
   has("playbooks/change-control.md", "item by item");
-  router("turnaround within", "playbooks/tender-costing.md");
-  router("service credit", "playbooks/tender-costing.md");
-  router("late penalty", "playbooks/tender-costing.md");
   router("a batch of changes", "playbooks/change-control.md");
   has(WE + "retainer-turnaround-clause.md", "service remedy");
   has(WE + "fujairah-change-batch.md", "item by item");

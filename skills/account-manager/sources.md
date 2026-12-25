@@ -741,7 +741,7 @@ Every source used in this pack, retrieved on the date shown.
 - tier: P
 - supports: one free revision on clear feedback; reshoot is a new
   order paid first; no refund and no credit on any service (4no);
-  a UGC payment is held, taken on a creator's acceptance, or let go
+  a payment is held, taken on acceptance, or let go
   at the deadline (4nq)
 
 ## S40306

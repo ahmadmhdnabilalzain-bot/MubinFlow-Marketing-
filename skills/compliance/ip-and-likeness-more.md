@@ -3,7 +3,7 @@ Verified: 2026-12-06
 # Likeness, places, drones, national symbols; AI and ownership
 
 Companion to [ip-and-likeness.md](ip-and-likeness.md), which covers
-marks, copyright, music, stock, UGC and landmarks. Same source
+marks, copyright, music, stock, reposts and landmarks. Same source
 caveat: article numbers are from translations, not the Arabic text
 or the official portal, which refused automated access [S81].
 
@@ -47,7 +47,7 @@ Rules for an agent:
 - Whether Art 28(1) makes the agency's client the owner of
   agency-made work, without a signed term, is not something to
   rely on [judgment]. Put it in the contract.
-- Freelancers, photographers and influencers are not employees.
+- Freelancers and photographers are not employees.
   Take a written assignment or licence stating the right, the
   object, the duration and the place [S81] Art 9(1).
 - Moral rights stay with the creator and cannot be assigned

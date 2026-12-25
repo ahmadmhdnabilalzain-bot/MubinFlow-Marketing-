@@ -8,11 +8,11 @@ const PACK = "skills/social-media-manager";
 const LIB = `${PACK}/library/m6`;
 const read = (p) => readFileSync(p, "utf8");
 const TOPICS = ["audience-model", "insights-catalogue",
-  "live-settings-and-encoders", "mobile-editing-and-link-tools",
+  "mobile-editing-and-link-tools",
   "inbox-suites-and-care-handoff", "account-recovery", "sector-approvals",
-  "shoot-logistics", "capacity-model", "choose-route-and-format"];
-const PLAYBOOKS = ["run-a-live-event", "secure-and-hand-over-accounts"];
-const EXAMPLES = ["live-launch-bayt-fitness", "accounts-handover-dar-clinic"];
+  "capacity-model", "choose-route-and-format"];
+const PLAYBOOKS = ["secure-and-hand-over-accounts"];
+const EXAMPLES = ["accounts-handover-dar-clinic"];
 
 test("1 every topic file is at the bar", () => {
   for (const t of TOPICS) {
@@ -26,10 +26,10 @@ test("1 every topic file is at the bar", () => {
   }
 });
 
-test("1 own sources S10500 to S10503 exist and are cited", () => {
+test("1 own sources of this unit exist and are cited", () => {
   const src = read(`${PACK}/sources.md`);
   const all = TOPICS.map((t) => read(`${LIB}/${t}.md`)).join("\n");
-  for (let n = 10500; n <= 10503; n++) {
+  for (const n of [10501, 10502, 10503]) {
     assert.ok(src.includes(`## S${n}\n`), `S${n} missing`);
     assert.ok(all.includes(`S${n}]`), `S${n} never cited`);
   }
@@ -38,7 +38,6 @@ test("1 own sources S10500 to S10503 exist and are cited", () => {
 test("2 what was run and what was not read is said", () => {
   assert.match(read(`${LIB}/capacity-model.md`), /## Run here/);
   assert.match(read(`${LIB}/insights-catalogue.md`), /could\s+not be read/);
-  assert.match(read(`${LIB}/live-settings-and-encoders.md`), /owner/);
 });
 
 test("3 playbooks and fictional examples", () => {

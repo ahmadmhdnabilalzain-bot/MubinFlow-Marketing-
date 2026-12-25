@@ -115,7 +115,7 @@ Set these in writing with the client before launch [judgment]:
 5. Keep a moderation log: comment, time, action, reason, who.
 6. Any deletion in a crisis needs the client's written yes first.
 
-Check first when comment quality is bad: whether an influencer or a
+Check first when comment quality is bad: whether a
 paid ad pushed traffic from the wrong audience.
 
 ## 5. Posting about people, rivals and events

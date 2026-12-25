@@ -24,13 +24,13 @@ export function waysOf(html) {
     /<a\b[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
     .flatMap(([, href, words]) => {
       const kind = kindOf(href.trim());
-      return kind ? [{ kind, href, words: clean(words).slice(0, 80) }] : [];
+      return kind ? [{ kind, href, words: clean(words) }] : [];
     });
   const forms = /<form\b/i.test(html) ? [{ kind: 'form', words: '' }] : [];
   const buttons = [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)]
     .map(([, w]) => clean(w))
     .filter((w) => BUY.test(w))
-    .map((w) => ({ kind: 'buy', words: w.slice(0, 80) }));
+    .map((w) => ({ kind: 'buy', words: w }));
   return [...links, ...forms, ...buttons];
 }
 

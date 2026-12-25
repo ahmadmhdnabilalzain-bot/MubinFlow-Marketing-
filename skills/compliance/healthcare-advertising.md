@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06
 
-Scope: adverts, posts, reels, ads and influencer content for clinics,
+Scope: adverts, posts, reels and ads for clinics,
 doctors, hospitals, pharmacies and medical products. Read this file
 before drafting anything that names a clinic, a doctor, a treatment or
 a medicine. Other emirates and free zones: see "Which regulator".
@@ -44,7 +44,7 @@ Two separate approvals exist. Do not confuse them.
    health facility itself [S42].
 2. Internal sign-off by the medical director. In Dubai, any post that
    uses the facility name or location must be approved by the medical
-   director, including posts by doctors, influencers and
+   director, including posts by doctors and
    administrative staff [S41].
 
 The DHA standard also requires the facility's official account to
@@ -154,7 +154,7 @@ font size" intent. Put the disclaimer on the same image. [judgment]
 - Reposting patient stories, DMs and WhatsApp screenshots: stop and
   ask the client in writing (see Stop rules).
 
-## Doctors, influencers and creators
+## Doctors and the facility
 
 - Doctors keep a separate professional and personal account, and
   should not interact with current or past patients on personal
@@ -162,24 +162,16 @@ font size" intent. Put the disclaimer on the same image. [judgment]
 - A doctor who also practises abroad needs a separate Dubai account;
   patients treated in Dubai facilities must not appear on
   international accounts [S41].
-- Influencers who promote a facility's name or location need the
-  medical director's approval of the content [S41].
 - The facility is liable for content filmed on its premises, including
   on personal phones and on personal accounts [S41].
 - Paid or material benefit relationships must be transparent,
   documented and disclosed [S41].
-- Creator permits are a separate topic: see the permits file in this
-  pack.
-- Medical products may not be advertised, promoted or endorsed
-  through social media influencers. This rests on press coverage of an
-  EDE statement, not on the EDE page or a law text I could open
-  [unverified]. Treat it as a stop rule regardless.
+- We book no influencers; a client's own booking is the client's.
 
-Failure mode: an influencer films a "day at the clinic" reel with a
-patient visible in the background. The clinic is liable even if the
-creator posts it. Brief the creator to film in cleared areas only,
-with no patient, record or screen visible, and approve before
-posting. [S41][judgment]
+Failure mode: a reel filmed at the clinic shows a patient in the
+background. The clinic is liable even if someone else posts it. Film in
+cleared areas only, with no patient, record or screen visible, and
+approve before posting. [S41][judgment]
 
 ## Medical products: prescription medicines, botox, fillers
 
@@ -202,7 +194,7 @@ posting. [S41][judgment]
 Working rule until the client confirms in writing otherwise: advertise the
 consultation and the clinician, not a branded injectable. No brand
 names of toxins or fillers, no unit or vial pricing, no "botox
-offer" hooks, no influencer posts about them. [judgment] Sahaab Skin
+offer" hooks. [judgment] Sahaab Skin
 Clinic sells injectables: draft such posts as "consultation with a
 licensed doctor about wrinkle treatment" and send the claim and
 product to Dr Reem and, if a brand is named, to the EDE route.
@@ -267,7 +259,7 @@ Pick the path by who is named and what the post shows [judgment].
   outcome, speed, comparison or superlative the doctor has not signed.
 - Before-and-after: only if lens, light, angle and distance match, no
   enhancement, consent form on file and the disclaimer on the image.
-- Injectable or branded medical product: no brand, price or influencer;
+- Injectable or branded medical product: no brand or price;
   EDE route first [S43].
 - Reactive content: agree a director-approved template and claim bank
   instead of saying no.

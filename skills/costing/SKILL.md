@@ -121,7 +121,7 @@ Open the file the words point to, and read it to its end:
   route lines](frameworks/service-route-lines.md), "Scheduling", and
   [estimate a package](playbooks/estimate-a-package.md), "Several
   services at once"
-- "influencer", "creator", "brief": [content types and disclosure](
+- "no need to say it is paid": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
 ## Router

@@ -143,7 +143,7 @@ meets it; the facility's medical director and the authority decide.
   state the medical advertisement licence number provided by the
   federal health ministry (clause 5.2).
 - **Medical director approval.** Content that names the facility or its
-  location, from a professional, an influencer or admin staff, must be
+  location, from a professional or admin staff, must be
   approved by the medical director, who must tell all staff (5.3, 5.4).
   The facility is liable for content filmed on its premises, on its own
   or personal accounts (5.5).

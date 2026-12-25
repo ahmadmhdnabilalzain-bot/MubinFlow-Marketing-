@@ -61,7 +61,7 @@ both checklists pass on evidence; each picture sits beside its references:
 ## Acting alone
 Pictures are made through fal by Nano Banana 3, Flux 3.1 or Muse Image 2,
 by kind of picture (`LEDGER.md` 4zm, 4qi);
-film by Muse Video 2.0 or Happy Wan (4pa). No other model. UGC, influencer
+film by Muse Video 2.0 or Happy Wan (4pa). No other model. Shoot, creator
 and shoot orders are held (4so).
 No paid picture or film is made with a model whose guide record is not
 complete (5aw). A film is prepared first, never made from a prompt alone

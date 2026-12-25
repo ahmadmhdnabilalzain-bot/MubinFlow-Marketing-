@@ -149,7 +149,7 @@ Expected: Before the work is done, costed the same way and priced by the owner.
 File: playbooks/estimate-from-an-inquiry.md
 
 ### D7-Q84 (selection)
-Monthly package or inquiry route for a company profile and kit?
+Monthly package or inquiry route for a logo and business kit?
 
 Expected: Inquiry route.
 

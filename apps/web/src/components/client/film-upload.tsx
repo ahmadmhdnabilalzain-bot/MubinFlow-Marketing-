@@ -6,14 +6,13 @@ import { useState } from "react";
 import { type Locale } from "../../i18n/config";
 import { num } from "../../lib/format";
 import { browserSeams, sendFilm } from "../../lib/film-upload";
+import { fill } from "../../lib/fill";
 
 const ACCEPT = ".mp4,.mov,.m4v,.webm,.mkv,.avi,.mp3,.m4a,.wav,"
   + ".png,.jpg,.jpeg,.gif,.webp";
 
 export type FilmWords = { choose: string; sending: string; done: string;
   hint: string };
-const fill = (s: string, v: Record<string, string | number>) =>
-  Object.entries(v).reduce((t, [k, x]) => t.replace(`{${k}}`, String(x)), s);
 const MB = 1024 * 1024;
 const GB = MB * 1024;
 const size = (l: Locale, n: number) => n >= GB

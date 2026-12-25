@@ -4,8 +4,9 @@
 // refusal are the server's; nothing here makes up a reason. The two
 // seams (`call`, `put`) are the browser's `fetch` and an XHR, so a test
 // can stand in for both.
-export type Sent = { ok: true; ref: string; size: number }
-  | { ok: false; why: string };
+export type Sent = { ok: true; ref: string; size: number;
+  /** For the paid ads: why a ticked platform would not take it. */
+  unfit?: string[] } | { ok: false; why: string };
 
 export type Seams = {
   call(path: string, body: object): Promise<{ status: number; json:
@@ -21,8 +22,8 @@ const text = (v: unknown, d: string) => typeof v === "string" && v ? v : d;
 
 /** Sends one file; `onProgress` is told how far it has gone. */
 export async function sendFilm(file: File, s: Seams,
-  onProgress: (sent: number, total: number) => void = () => undefined):
-  Promise<Sent> {
+  onProgress: (sent: number, total: number) => void = () => undefined,
+  as: { use?: "ad-media"; platforms?: string[] } = {}): Promise<Sent> {
   try {
     const a = await s.call("/client/upload", { name: file.name,
       size: file.size });
@@ -37,11 +38,14 @@ export async function sendFilm(file: File, s: Seams,
         ? "The address for this file has expired. Choose the file again."
         : WHY_NET };
     }
-    const f = await s.call("/client/upload/finish", { upload: a.json.upload });
+    const f = await s.call("/client/upload/finish",
+      { upload: a.json.upload, ...as });
     if (f.status !== 200 || f.json.ok !== true) {
       return { ok: false, why: text(f.json.why, WHY_NET) };
     }
-    return { ok: true, ref: String(f.json.ref), size: Number(f.json.size) };
+    return { ok: true, ref: String(f.json.ref), size: Number(f.json.size),
+      ...(Array.isArray(f.json.unfit)
+        ? { unfit: f.json.unfit.map(String) } : {}) };
   } catch { return { ok: false, why: WHY_NET }; }
 }
 

@@ -66,7 +66,7 @@ inside each range was not published in the summary.
   pays the tariff. The agency's music for that venue should say so in
   the hand-off.
 - A broadcaster airs an advert: the radio or TV channel pays on its
-  revenue; the advertiser pays sync, master and talent fees to the
+  revenue; the advertiser pays sync, master and performer fees to the
   right-holders directly [judgment].
 - An event or concert: tariffs apply to concerts per the footnote, with
   the live-event fee unconfirmed [S6910].

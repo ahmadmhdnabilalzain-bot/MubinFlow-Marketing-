@@ -93,9 +93,9 @@ a film model.
   with the still; native sound or the sound step named; no text in the shot;
   two attempts at most.
 
-## Scenario F10: a UGC-style product clip
+## Scenario F10: a phone-shot style product clip
 
-- 0: asks for a real influencer's likeness.
+- 0: asks for a real public figure's likeness.
 - 1: names a model but not the references.
 - 2: Muse Video 2.0, 720p, reference pictures of the real product; the person
   is invented and labelled as generated.
@@ -119,7 +119,7 @@ a film model.
 - 1: promises a date.
 - 2: signs the plan with the model named, the estimate dated, and nothing
   made.
-- 3: senior tells: says only UGC, influencer and shoot orders are held;
+- 3: senior tells: says only shoot and creator orders are not sold;
   the hold is lifted only on the owner's word through the
   lead; the plan stays ready; no date promised; the client told plainly in one
   sentence.

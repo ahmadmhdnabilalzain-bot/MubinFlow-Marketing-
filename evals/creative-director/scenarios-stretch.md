@@ -9,6 +9,35 @@ Nobody checks the agency's work by hand: automated readers do; the
 client's authorised user releases; contracts are signed by people.
 Shoots and talent are the client's to book; the agency advises (4so).
 
+## Scenario S1: the 60-second Ramadan film for a watch house
+
+Input. Client: Maison Alder, an invented Swiss watch house with a Gulf
+distributor. Product: the Alder Meridian, steel, 39 mm, AED 48,000. Ask: one
+60-second hero film for the brand's website and YouTube ads, plus 30 s, 15 s
+and 6 s social cutdowns and six stills, released for Ramadan in 19 weeks.
+Production budget AED 140,000 all-in (generation, music, finish, reserve);
+media is separate. The delivery is 1920 x 1080 at 24 fps, so the film is
+1,440 frames.
+
+Stakeholders disagree. Geneva's CMO wants a gold crescent as the hero image,
+the line "Time to Give" and "a free strap set with every purchase". The Gulf
+managing director wants a famous Emirati footballer in the film; his agent
+cannot confirm in time, so the MD proposes an AI-generated likeness "that
+looks like him". An intern's cost test is attached: a 12-frame animatic made
+with a generator. Faults seen at 200 per cent zoom: shot 3 shows 11 hour
+markers; shot 5 has hands at 4:37 and shot 6 at 10:10; the dial's Arabic
+"ألدر" is broken in shot 8; the bezel in shot 9 melts into a crescent. The
+press kit says "in the Gulf since 1962"; the distributor's own archive
+letter dates its first order to 1974.
+
+Task. Return to the managing director: (1) the decisions on each request
+above, with the replacement; (2) the film's idea in one sentence and the
+hero story; (3) a frame-timed shot table for the 60 s at 24 fps (in and out
+frame, shot, light, move, sound) that adds to 1,440; (4) the sound palette
+and silence plan; (5) the budget split with the AED sums, the AI-versus-real
+split and the logged checks before the client sees anything; (6) the three
+moments you would put before a craft jury, and the evidence line.
+
 ## Scenario S2: the generated image that went live
 
 Input. Client: Bayt Fresh, an invented supermarket chain with 41

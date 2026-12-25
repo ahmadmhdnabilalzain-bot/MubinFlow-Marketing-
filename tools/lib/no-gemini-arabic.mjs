@@ -5,10 +5,12 @@
 // call is made), and the pack and agent text.
 import fs from 'node:fs';
 import path from 'node:path';
+import { OPUS }
+  from './claude-pair.mjs';
 
 const SKIP = new Set(['node_modules', '.cache', 'dist', '.git']);
 export const SECOND_SEAT = 'arabic-second';
-export const SECOND_MODEL = 'claude-opus-5-6';
+export const SECOND_MODEL = OPUS;
 /** A seat of the Arabic work: named for Arabic, or for the readers. */
 const ARABIC_SEAT = /arabic|gulf-reader/i;
 const SECOND = /^arabic-second/;

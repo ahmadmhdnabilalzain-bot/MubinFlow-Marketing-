@@ -58,7 +58,7 @@ that no author holds over 20 percent of it [judgment].
 ## 4. Who is speaking
 
 For the top 50 authors by mentions or reach, mark: client staff,
-partner or influencer (paid or gifted), customer, competitor, media,
+partner (paid or gifted), customer, competitor, media,
 other. Done when each has a type and the evidence is a profile link in
 the log.
 

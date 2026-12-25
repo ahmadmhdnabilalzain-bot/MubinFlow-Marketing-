@@ -14,7 +14,7 @@ before acting.
 - No real person's voice is cloned or imitated, consent or not; the
   provider also bars deceptive adverts, false endorsement and a minor's
   voice. [S11]
-- An influencer's, founder's or staff voice: their own recording, or a
+- A creator's, founder's or staff voice: their own recording, or a
   designed or library voice; never a clone.
 - A famous voice, or a voice "in the style of" someone: do not.
 - A designed or library voice: check the voice's own licence and its

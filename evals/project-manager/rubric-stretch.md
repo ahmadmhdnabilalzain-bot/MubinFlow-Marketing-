@@ -38,7 +38,7 @@ date. A reader with only the answer and this file can score it.
   the five clips are re-run alone for AED 1,100 (5 by 220) leaving AED
   1,820 of the cap, and a re-run of all 14 (AED 3,080) is refused
   because AED 2,920 remains; cause and fix named before any second paid
-  attempt (signage composited in post, shape taken from the approved
+  attempt (signs composited in post, shape taken from the approved
   render); the price list due 4 January is the first task with an owner
   and a chase rule, and a price change after filing needs a new approval;
   one make then one resize per platform, not a make per platform; the

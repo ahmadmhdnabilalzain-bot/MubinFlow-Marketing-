@@ -113,7 +113,7 @@ software is allowed, and the licence text travels with it.
 File: `fonts/licences-in-practice.md`
 
 ### Q18
-May an OFL font be used in a logo or on print and signage?
+May an OFL font be used in a logo or on print and signs?
 Expected answer: Yes, with no extra permission. Customise the letterforms so
 the mark is distinctive.
 File: `fonts/licences-in-practice.md`

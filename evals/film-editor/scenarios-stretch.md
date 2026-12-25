@@ -32,7 +32,7 @@ windows (in to out, frames counted inclusive):
 | c04 | driver close, goggles | 8 to 60 | eyes drift after 60 |
 | c05 | hands on the wheel | 12 to 36 | fingers fuse after 36 |
 | c06 | convoy, aerial | 6 to 108 | clean |
-| c07 | jump over a crest | 18 to 84 | livery changes after 84 |
+| c07 | jump over a crest | 18 to 84 | paint scheme changes after 84 |
 | c08 | the crash, into dust | 30 to 72 | wheels pass through body |
 | c09 | tyre in sand, close | 10 to 58 | repeats its move |
 | c10 | night camp, wide | 12 to 100 | clean |

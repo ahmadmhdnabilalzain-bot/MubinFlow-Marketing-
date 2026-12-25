@@ -30,7 +30,7 @@ code holds costs and returns an estimate per exact request.
   native sound, edit, extend and 1080p; 2 to 45 s; up to 50 pictures, 10
   videos and 10 audio files as references. Chosen when a shot needs an
   end frame or runs over 30 s, or when kept results favour it.
-- UGC, influencer and shoot orders are held (`LEDGER.md` 4so); other
+- Shoot and creator orders are not sold (`LEDGER.md` 4so); other
   film is made as planned.
 
 ## How to re-read it (monthly)

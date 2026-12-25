@@ -28,15 +28,11 @@
   },
   "4fz": {
    "by": [
-    "4gc",
-    "4wc"
+    "5di",
+    "4gc"
    ],
-   "gone": [
-    "AED ?[24],?000",
-    "if not, offer a shoot",
-    "[Cc]harge a shoot"
-   ],
-   "why": "shoot margin is 20 per cent; no shoot until talent is registered"
+   "gone": "all",
+   "why": "we offer no shoots"
   },
   "4hi": {
    "by": [
@@ -346,13 +342,55 @@
    "gone": "all",
    "why": "the agency never hosts a client site"
   },
-  "4wn": {
+  "4ga": {
    "by": [
-    "5dj",
-    "5ca"
+    "5di"
    ],
    "gone": "all",
-   "why": "packages are 12 and 24 pieces a month; no price is set yet"
+   "why": "no UGC service"
+  },
+  "4gb": {
+   "by": [
+    "5di"
+   ],
+   "gone": "all",
+   "why": "no UGC service"
+  },
+  "4gc": {
+   "by": [
+    "5di"
+   ],
+   "gone": "all",
+   "why": "no photography or videography service"
+  },
+  "4hp": {
+   "by": [
+    "5di"
+   ],
+   "gone": "all",
+   "why": "no outside talent"
+  },
+  "4nq": {
+   "by": [
+    "5di"
+   ],
+   "gone": "all",
+   "why": "no UGC service"
+  },
+  "4wc": {
+   "by": [
+    "5di"
+   ],
+   "gone": "all",
+   "why": "no talent sign-up"
+  },
+  "4wn": {
+   "by": [
+    "5ca",
+    "5dj"
+   ],
+   "gone": "all",
+   "why": "12 and 24 pieces a month; no price is set"
   },
   "4in": {
    "by": [
@@ -970,19 +1008,10 @@
   },
   "4rw": {
    "by": [
-    "4un"
+    "5di"
    ],
-   "gone": [
-    "scheduling and campaign management"
-   ],
-   "why": "scheduling sits with content",
-   "stands": [
-    "Five services launch together (4ri): website; logo with business",
-    "cards, email signatures and stamps; social media content creation",
-    "and scheduling; SEO, GEO and related services; paid ads campaign",
-    "management. Each has its own chat (4rk). UGC, photography and",
-    "videography launch later, after a talent recruiting campaign."
-   ]
+   "gone": "all",
+   "why": "the services are the five of 5di"
   },
   "4tw": {
    "by": [
@@ -1619,16 +1648,6 @@
    ]
   },
   "4vf": {
-   "by": [
-    "5ca"
-   ],
-   "gone": [
-    "AED 5,000",
-    "AED 8,000"
-   ],
-   "why": "no price is set until the builds are done"
-  },
-  "4wn": {
    "by": [
     "5ca"
    ],

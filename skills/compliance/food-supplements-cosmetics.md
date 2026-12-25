@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06
 
-Scope: adverts, packaging copy, menus, posts and influencer content
+Scope: adverts, packaging copy, menus, and posts
 for food, drink, dietary supplements, energy drinks and cosmetics.
 Read it before writing any "healthy", "natural", "organic", "halal",
 "slimming" or "anti-ageing" line.
@@ -38,11 +38,6 @@ selling in Dubai and Abu Dhabi needs both rulebooks on every claim.
   Montaji. Registration is valid for five years [S46][S48].
 - I found no Montaji turnaround for advert approval; ask the client
   for their last approval date. [unverified]
-
-Failure mode: the agency launches an influencer campaign for a
-registered product with a new claim line. Registration covers the
-product, not each advert. Check that the advert itself was approved.
-[judgment]
 
 ## Food: claims and "healthy"
 
@@ -181,7 +176,7 @@ on an open page. [unverified]
   target under-16s, do not show use during sport, and send the
   warning text on any pack shot. [judgment]
 - Hold the item and ask the client in writing before campaigns near schools or
-  on youth influencer channels.
+  on youth channels.
 
 ## Cosmetics
 

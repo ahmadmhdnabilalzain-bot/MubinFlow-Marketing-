@@ -20,7 +20,7 @@ endorsements, guaranteed investment returns; no further detail) and
 claims). Do not cite the old pages. Meta's Ad Library shows ads that were
 running, not ads that were approved by a regulator or that worked
 [S163]: a live ad is no proof of compliance. The ICC code, revised in 2024,
-names influencer marketing and AI use as core areas [S170].
+names AI use as core areas [S170].
 
 ## 1. How to use the screen
 

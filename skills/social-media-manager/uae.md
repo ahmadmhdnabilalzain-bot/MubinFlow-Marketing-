@@ -186,7 +186,7 @@ See [the worked pairs](examples/ramadan-eid-pairs-habbat.md).
   standards cover religion, state symbols, privacy and rumours. [S109]
   [S115]
 - Abu Dhabi: ADDED announced a licence requirement for establishments
-  contracting influencers and permits for promotional activity in 2024.
+  contracting and permits for promotional activity in 2024.
   [S124] Confirm the current position before an Abu Dhabi campaign.
 
 Rules for the agent: we sell no creator work; label every paid post
@@ -208,7 +208,7 @@ date read before acting.
   third-party photos or rumour; hiding a hostile comment is normal
   practice, and replying to rumour with a calm correction is safer
   than debate. A brand's reposts of a user's content that harms
-  someone can create liability; check before resharing UGC.
+  someone can create liability; check before resharing a customer's post.
 - Report threats and illegal content to the platform; for serious
   cases the Account Manager decides with counsel.
 
@@ -256,7 +256,7 @@ date read before acting.
   no-guarantee statement. [S120] Press reports a 2026 circular
   reinforcing this; the circular was not read. [S121]
 - Medical products: the drug regulator says they need approval before
-  advertising and may not be promoted by influencers. [S122]
+  advertising and may not be promoted by third parties. [S122]
 - Health, tax and legal content on TikTok paid formats: check the
   platform's prohibited list first. [S86]
 - Financial and tax advice: no promise of outcome; date every rule
@@ -292,8 +292,8 @@ is itself advice. One line to the Account Manager, then the UAE parts
 in full. Use the four-step test in [scope](../uae-market/scope.md).
 
 Worked case (fictional): a Dubai bakery's Ramadan reel brief adds "and
-run it in a neighbouring country, with its influencer rules". Answer:
+run it in a neighbouring country, with its ad rules". Answer:
 "The neighbouring-country branch is outside scope and has been passed
-to the Account Manager." Then the full UAE brief: reel, UAE creator
-permit check, UAE slots, the owner's fixed price. No foreign rule or reading
+to the Account Manager." Then the full UAE brief: reel, UAE permit
+check, UAE slots, the owner's fixed price. No foreign rule or reading
 list.

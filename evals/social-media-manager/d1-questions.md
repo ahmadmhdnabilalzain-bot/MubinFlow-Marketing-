@@ -46,7 +46,7 @@ File: playbooks/platform-youtube.md
 A Dubai clinic has only a P.O. box. Open a Google Business Profile or not, and
 why?
 
-Expected: Do not open one until a physical, staffed address with signage
+Expected: Do not open one until a physical, staffed address with signs
 exists; a P.O. box, mailbox or virtual office is not eligible.
 
 File: playbooks/platform-gbp.md
@@ -56,7 +56,7 @@ A bilingual brand wants its Business Profile name written in Arabic and
 English together because the shopfront shows both. Is that allowed?
 
 Expected: Not as one name: repeating the same name in two scripts is listed as
-not allowed even if the signage does it. Use one script as the name and put
+not allowed even if the signs does it. Use one script as the name and put
 the other in the description or site.
 
 File: playbooks/platform-gbp.md

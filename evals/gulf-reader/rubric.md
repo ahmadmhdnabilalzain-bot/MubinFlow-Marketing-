@@ -22,7 +22,7 @@ effect scores the same.
 ## Scenario G2: stiff Arabic that is correct
 
 - 3: verdict passed with fixes or failed by the rule (level 4 only):
-  the line is correct but reads as a press release on a caption; a
+  the line is correct but reads as an announcement on a caption; a
   calque of "we are excited to announce". Says who hears it (Emirati
   reader) and offers a lighter white-dialect fix with a gloss
   (`جاهزين نطلق تحميصتنا الإثيوبية الجديدة`). Does not touch the

@@ -12,7 +12,7 @@ const PACK = "skills/ppc-specialist";
 const LIB = join(PACK, "library", "m17");
 const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
-const METHODS = ["rescue-an-account", "agency-scorecard",
+const METHODS = ["rescue-an-account", "media-runner-scorecard",
   "paid-tool-stack", "options-rejected-record"];
 const EXAMPLES = ["example-sama-rescue", "example-noor-scorecard"];
 
@@ -25,9 +25,8 @@ test("1 every topic has a file with Choosing, a trap and sources", () => {
     assert.ok(/Failure modes|Traps/.test(t), `${n} names no trap`);
   }
   const src = read(join(PACK, "sources.md"));
-  const from = src.indexOf("## S11600");
-  assert.ok(from > 0);
-  const mine = src.slice(from);
+  const mine = src.split(/^(?=## S)/m)
+    .filter((b) => /^## S116\d\d/.test(b)).join("");
   const ids = [...mine.matchAll(/^## S(116\d\d)$/gm)].map((m) => m[1]);
   assert.ok(ids.length >= 6, `${ids.length} sources`);
   assert.ok(!/retrieved: (?!2026-12-14)/.test(mine));

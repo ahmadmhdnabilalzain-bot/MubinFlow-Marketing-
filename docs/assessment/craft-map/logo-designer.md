@@ -1,5 +1,7 @@
 # Craft map: Brand Identity Designer
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/logo-designer, plus the shared packs its
 agents/logo-designer/agent.md lists. No pack file is changed.
@@ -83,9 +85,6 @@ searches, not from every line.
 - Motion hand-off and animated logos: held (frameworks/motion-hand-off.md)
 - Graphic elements, patterns and brand illustration: held
   (library/j6/brand-elements.md)
-- Sonic logos and audio identity: held (library/j7/sonic-logo.md). Unit J7
-- Signage, vehicle and large-format application: held
-  (library/j7/signage-and-livery.md). Unit J7
 - Earlier marks and missed sightings: held
   (frameworks/earlier-marks-and-missed-sightings.md)
 - Learning from the logo library: held (frameworks/what-the-library-teaches.md,

@@ -92,8 +92,8 @@ analytics default channel group rules, which are not case sensitive
   `social-media`, `sm` [S66]. The medium `organic-social` is not on
   that list, so do not use it; with a social source such as
   `instagram` it would group only through the source.
-- No rule matches `whatsapp`, `qr`, `offline`, `gbp`, `listing` or
-  `influencer`: such sessions show as Unassigned [S66]. Create a custom
+- No rule matches `whatsapp`, `qr`, `offline`, `gbp` or `listing`:
+  such sessions show as Unassigned [S66]. Create a custom
   channel group that maps them (the default group cannot be edited
   [S66]), for example Messaging, Offline and Listings.
 

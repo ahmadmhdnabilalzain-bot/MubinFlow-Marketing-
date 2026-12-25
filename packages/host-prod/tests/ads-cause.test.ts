@@ -14,7 +14,8 @@ import { CLIENT, freshDb, host } from "./kit";
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "awareness", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null };
+  monthlyAdBudgetAed: 3000, tier: null,
+  accounts: { "meta-page": "yes" } };
 const me = { client: CLIENT, name: "Noor" };
 
 async function world() {

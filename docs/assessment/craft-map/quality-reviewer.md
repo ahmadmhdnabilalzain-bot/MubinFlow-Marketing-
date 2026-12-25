@@ -1,5 +1,7 @@
 # Craft map: Quality reviewer
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M4, brief docs/briefs/u-craft-map.md. Role: the reviewer who did
 not make the piece: critique of rendered work, review of generation
 plans, accept or refuse each generated attempt, audit of finished
@@ -134,8 +136,6 @@ teaches it, not that it meets the bar of LEDGER 4gt.
   frameworks/fault-catalogue.md, playbooks/accept-a-shot.md.
 - T29 Flash and photosensitivity measure: HELD. scripts/flash-window.mjs,
   frameworks/accessibility-rows.md.
-- T30 Cinema frame review: HELD. playbooks/review-cinema-frames.md.
-**Sound**
 
 - T31 Loudness, true peak, clipping checks: HELD.
   video-editing/loudness-standards.md, checklists/final-listen.md.
@@ -180,13 +180,11 @@ teaches it, not that it meets the bar of LEDGER 4gt.
   measurable spacing tests.
   Filled in unit H1:
   skills/quality-reviewer/library/measured-qc/design-print-qa.md.
-- T45 Print preflight (bleed, PDF/X, colour): HELD.
-  out-of-home/static-and-print-files.md; no preflight review list.
+- T45 Print preflight (bleed, PDF/X, colour): HELD. no preflight review list.
   Filled in unit H1:
   skills/quality-reviewer/library/measured-qc/design-print-qa.md.
-- T46 Out-of-home legibility and glance test: HELD.
-  out-of-home/glance-reading.md (shared); not wired into reviewer rows.
-  Filled in unit H1:
+- T46 Out-of-home legibility and glance test: HELD. (shared); not wired into
+  reviewer rows. Filled in unit H1:
   skills/quality-reviewer/library/measured-qc/design-print-qa.md.
 ### Arabic
 
@@ -231,8 +229,6 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 
 - T57 Social post sheet and contact points: HELD.
   checklists/social-post-sheet.md, playbooks/check-contact-points.md.
-- T58 Creator piece and price review: HELD. checklists/creator-piece.md,
-  scripts/creator-price.mjs.
 - T59 Platform-specific policy review (Meta, TikTok, Google): HELD.
   compliance/platform-ad-policies-meta-google-more.md; not in reviewer rows.
   Filled in unit H8:

@@ -74,7 +74,7 @@ the regulator's page; each count has its base.
 
 ## Failure modes
 
-Counting repeats as sources; treating a press release as news;
+Counting repeats as sources; treating an announcement as news;
 quoting a thread without its date; reading only English; scraping
 against a site's terms (sources-and-limits).
 

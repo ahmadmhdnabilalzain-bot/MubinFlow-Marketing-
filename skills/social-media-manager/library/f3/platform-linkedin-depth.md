@@ -1,4 +1,4 @@
-# LinkedIn depth: Pages, newsletters, documents, advocacy
+# LinkedIn depth: Pages, documents, advocacy
 
 Verified: 2026-12-13
 
@@ -24,24 +24,6 @@ a paid media admin role for ads. [S5304]
    senior who only reads results.
 3. **Depart when** a person leaves: remove the role the same day.
 4. **Trap.** One super admin who leaves the company strands the Page.
-
-## Newsletters
-
-A newsletter can be made as a person or as a Page, and each edition
-notifies subscribers by push, in-app and email. [S5310]
-
-- **Rule.** A newsletter is a promise of a cadence. Name it for the
-  reader's problem, not the company; commit to a cadence the client
-  can keep for six months.
-- **Start.** One edition a fortnight, 400 to 700 words, one idea, one
-  action. [judgment: length is a starting point; read the opens]
-- **Depart when** subscribers pass what the sales team can follow
-  up: slow the cadence and deepen each edition.
-- **Trap.** Reusing the feed post as the edition. The newsletter
-  reader chose to hear more; give them more.
-- Each edition is an article: the Arabic and English pair follows
-  [bilingual posting](../../frameworks/bilingual-posting.md), one edition per
-  language, not a mixed page.
 
 ## Document posts (carousels)
 
@@ -80,8 +62,6 @@ because the sources read gave none. [S5311]
   Page has no face.
 - **Founder or expert profile** fits trust-led services; not a client
   with no willing person, because a forced voice reads as copy.
-- **Newsletter** fits an audience with a recurring need; not one-off
-  launches, because the promise of a cadence breaks.
 - **Document post** fits a framework or a checklist; not news, because
   a deck is slow to read.
 - **Employee advocacy** fits a hiring push or a flagship; not a
@@ -91,6 +71,6 @@ State in the brief why the choice fits and why the nearest does not.
 
 ## Quality gate
 
-Roles listed and the leaver step written; newsletter cadence the
-client signed; deck read at phone width; staff posts voluntary; no
-platform number stated without the client's own Insights.
+Roles listed and the leaver step written; deck read at phone width;
+staff posts voluntary; no platform number stated without the client's
+own Insights.

@@ -55,8 +55,8 @@ test('planted: a second real run at the same time spends nothing', () => {
   fs.writeFileSync(path.join(home, 'work', 'next.lock'), 'held');
   const r = spawnSync(process.execPath, ['--import', 'tsx',
     'tools/social-order-run.mjs', 'next', '--spend'], { cwd: root,
-    encoding: 'utf8', env: { ...process.env, MARKETING_SOCIAL_DIR: home,
-      MARKETING_SOCIAL_MODEL: 'stand-in' }, timeout: 200_000 });
+    encoding: 'utf8', timeout: 200_000,
+    env: { ...process.env, MARKETING_SOCIAL_DIR: home } });
   assert.equal(r.status, 2, r.stdout + r.stderr);
   assert.match(r.stderr, /already running/);
 });

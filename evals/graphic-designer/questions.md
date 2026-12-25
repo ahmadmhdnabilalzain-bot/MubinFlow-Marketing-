@@ -97,7 +97,7 @@ real product, place or result. File: `cutouts-and-masters.md`
 What are TIFF's limit and proper use?
 
 Expected answer: A wrapper for raster encodings with a 4 GB limit in
-standard form [S67]; for print vendors and archival masters with a
+standard form [S67]; for printers and archival masters with a
 named ICC profile; never social or web. File: `cutouts-and-masters.md`
 
 ### Q15

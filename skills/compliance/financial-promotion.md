@@ -68,8 +68,6 @@ Do not write a headline until all are in hand. [judgment]
   instructing entity's approval before marketing for it. [S61]
 - Any performance figures, rates, returns or testimonials, with the
   source documents that support each one.
-- Influencer or affiliate list, with each person's registration and
-  permit status.
 - Any incentive (bonus, free token, cashback, referral reward).
   VARA requires its confirmation for incentives. [S61]
 - Whether the agency itself may need a licence for its role. See the
@@ -133,24 +131,11 @@ otherwise. [judgment]
   activities, fees and education, with a "not licensed by VARA"
   disclaimer, and may not onboard UAE residents. [S61]
 
-## 7. Finfluencers and paid creators
+## 7. Paid voices
 
-- Registration with the federal authority is reported to be required
-  before a person gives financial recommendations to the public.
-  Details come from law-firm notes, not the resolution. [S69][S70]
-- Paid VA posts need a clear, prominent notice of the paid
-  arrangement. [S61]
-- Check three things per creator: media or influencer permit, finance
-  registration (if they give recommendations), and the client's
-  approval of each post. [judgment]
-- Brief creators with the approved script and the mandatory warning.
-  Do not let them improvise returns, "my results" or referral
-  incentives. [judgment]
-- Failure mode: a creator posts "I made X% last month" in a story.
-  Detect it by logging and monitoring posts for 7 days after
-  publication. [judgment] Remove, notify the client's compliance
-  officer, and keep a record: VARA requires marketing records for at
-  least eight years. [S61]
+We book no influencers; a client's own booking is the client's.
+Paid virtual-asset posts need a clear, prominent notice of the paid
+arrangement. [S61]
 
 ## 8. Decision rules: when to hold the item and ask the client in writing
 

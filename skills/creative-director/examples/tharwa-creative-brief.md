@@ -184,7 +184,7 @@ pack, as estimates). Client approval due 2026-12-10; shoot: none.
 - On brief:
   - A dated regulatory bulletin with one big number per card: it
     shows the date and the rule first.
-  - A clean newsletter masthead: it keeps the layout calm.
+  - A clean masthead: it keeps the layout calm.
   - A partner-signed note: it carries personal accountability.
 - Anti-references:
   - A tax-season "countdown" with red alarms: it sells fear and

@@ -63,7 +63,7 @@ https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 6. **Attractions** sell the moment of arrival and the queue-free
    plan: show the real experience, the height or age limits, and the
    total time. Never imply access that the ticket does not give.
-7. **Review and UGC** are creative assets: guest photos, ratings and
+7. **Reviews and guest posts** are creative assets: guest photos, ratings and
    quotes need the guest's consent and the platform's terms.
 8. **Direct booking creative** names the benefit of booking direct
    (rate, upgrade, flexibility) in one line, not a discount shout.

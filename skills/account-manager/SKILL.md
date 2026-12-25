@@ -35,7 +35,7 @@ Open the file the client's words point to, and read it to its end:
 - "first line", "headline", "update for the MD", "on my phone", "in
   Arabic and English": [bilingual memo](frameworks/bilingual-memo.md) and
   [client-update](templates/client-update.md)
-- "influencer", "creator", "brief", "no need to say it is paid":
+- "no need to say it is paid":
   [content types and disclosure](../compliance/content-types-and-disclosure.md)
 - "they sent us the logins", "took over from another agency", "paid on
   their card": [inherited account](playbooks/inherited-account-and-billing.md)

@@ -19,7 +19,7 @@ const writes = async (piece: object) => {
     return { reason: "finished", turns: 1, costMicros: 1,
       usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
   } };
-  const a = runnerSocialAgents({ root: ROOT, session, model: "m",
+  const a = runnerSocialAgents({ root: ROOT, session,
     limits: { maxTurns: 1, maxSeconds: 30, maxCostMicros: 1000 } },
   newStats());
   return a.write(BRIEF, ["2026-12-28"], "instagram", "", []);

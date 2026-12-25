@@ -133,7 +133,7 @@ cent of booked consultations attend; spend 15 per cent.
 - Ask whether the buyer is Arabic, English or multilingual; the UAE
   has high digital reach (99 per cent internet penetration [S19]),
   so reach is rarely the limit; trust and speed are.
-- Check influencer use against the advertiser permit regime
+- Check who posts against the advertiser permit regime
   [S7][S17]; see [compliance](../compliance/SKILL.md), file
   `advertiser-and-creator-permits.md`.
 

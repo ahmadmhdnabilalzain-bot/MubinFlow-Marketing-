@@ -113,9 +113,7 @@ technicians in Abu Dhabi and Al Ain.
 - Trade licences and technician competence must match the services
   advertised; price and guarantee claims need accuracy. See
   [compliance](../compliance/SKILL.md), file `consumer-protection.md`.
-- Creators and influencers in a campaign need the advertiser permit:
-  [compliance](../compliance/SKILL.md), file
-  `advertiser-and-creator-permits.md`.
+- We book no influencers; a client's own booking is the client's.
 - Cleaning, Dubai: a mainland licence from DET with a cleaning
   activity. Building cleaning (8121 codes) covers homes and offices
   with no outside approval; the 8129 family, such as facade work,
