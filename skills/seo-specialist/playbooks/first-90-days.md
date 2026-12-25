@@ -53,7 +53,7 @@ work on a site that cannot be indexed is wasted money.
 10. Brief the first content pieces for clusters without a good page
     ([brief](content-gap-brief.md)); at most three to five pieces a month
     if one writer is available [judgment].
-11. Start one link or digital PR initiative that the brand can defend in
+11. Start one link initiative that the brand can defend in
     public ([links](link-building.md)).
 12. Send the first full `ranking-report` at day 30 and the second at day
     60; at day 90 send in writing the results, what was learned, and the

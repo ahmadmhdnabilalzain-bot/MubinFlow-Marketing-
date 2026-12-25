@@ -131,9 +131,9 @@
  {"dir":"checklists","files":[
   {"file":
    "brief-coverage.md",
-   "hash":"59ec5387fa",
+   "hash":"3163fa3dbb",
    "tags":[
-   "plan","brief","line","counts","creators","event","every","list"
+   "plan","brief","line","every","list","post","service","calendar"
   ],"sections":[
    [1,1,"Checklist: brief coverage"]
   ]},
@@ -181,18 +181,18 @@
   ]},
   {"file":
    "pre-delivery-gate.md",
-   "hash":"69c083a7aa",
+   "hash":"ee0512e992",
    "tags":[
-   "numbers","brief","posts","dates","fails","match","passes","signer"
+   "brief","numbers","fails","passes","signer","dates","evidence","gate"
   ],"sections":[
    [1,1,"Checklist: pre-delivery gate"],
    [8,2,"Match to brief"],
    [17,2,"Sign-off"],
    [23,2,"Facts"],
    [33,2,"Constraints"],
-   [49,2,"Readiness"],
-   [60,2,"Plan"],
-   [67,2,"Decision"]
+   [45,2,"Readiness"],
+   [56,2,"Plan"],
+   [63,2,"Decision"]
   ]},
   {"file":
    "review-recommendation.md",
@@ -1100,10 +1100,10 @@
   ]},
   {"file":
    "multi-market-adaptation.md",
-   "hash":"7d6e20c31b",
+   "hash":"b0350fdab3",
    "tags":[
    "arabic","review","master","versions","dates","language","plans",
-   "editor"
+   "working"
   ],"sections":[
    [1,1,"Bilingual plans: Arabic and English for the UAE"],
    [18,2,"1. Master and language versions"],
@@ -1111,12 +1111,12 @@
    [46,2,"3. Calendar"],
    [52,3,"An approval window that is shorter than the chain"],
    [73,3,"Questions for the client, in both languages"],
-   [100,2,"4. Language reads and review time"],
-   [110,2,"5. Cost and effort"],
-   [115,2,"Failures"],
-   [122,2,"Worked example (Rimal Roastery)"],
-   [130,2,"Choosing"],
-   [149,2,"Traps"]
+   [93,2,"4. Language reads and review time"],
+   [103,2,"5. Cost and effort"],
+   [108,2,"Failures"],
+   [115,2,"Worked example (Rimal Roastery)"],
+   [123,2,"Choosing"],
+   [142,2,"Traps"]
   ]},
   {"file":
    "pre-delivery-gate.md",

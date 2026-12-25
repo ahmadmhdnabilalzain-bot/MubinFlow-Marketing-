@@ -8338,7 +8338,7 @@
       "rules": {
         "checklists": 3,
         "frameworks": 34,
-        "playbooks": 34,
+        "playbooks": 33,
         "named": {
           "count": 0,
           "files": []

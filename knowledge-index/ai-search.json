@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"25739a725c",
+   "hash":"5b1d1a7c73",
    "tags":[
    "read","client","playbooks","product","search","answer","arabic",
    "facts"
@@ -371,22 +371,22 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"55fa9c5c38",
+   "hash":"a0359a0f21",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
   ],"sections":[
    [1,1,"Earning third-party citations"],
-   [6,2,"Evidence base"],
-   [18,2,"Method"],
-   [42,2,"Choosing"],
-   [58,2,"Roundups and comparison posts"],
-   [79,2,"Link and mention rules read from Google, 2026-12-14"],
-   [97,2,"Advanced methods"],
-   [116,2,"More Choosing"],
-   [128,2,"More traps"],
-   [135,2,"Rules"],
-   [144,2,"Failure modes"]
+   [7,2,"Evidence base"],
+   [19,2,"Method"],
+   [43,2,"Choosing"],
+   [59,2,"Roundups and comparison posts"],
+   [80,2,"Link and mention rules read from Google, 2026-12-14"],
+   [98,2,"Advanced methods"],
+   [117,2,"More Choosing"],
+   [129,2,"More traps"],
+   [136,2,"Rules"],
+   [145,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"5c11a82603",
+   "hash":"8dddc7a768",
    "tags":[
    "days","pages","brief","reports","access","bing","citations","change"
   ],"sections":[

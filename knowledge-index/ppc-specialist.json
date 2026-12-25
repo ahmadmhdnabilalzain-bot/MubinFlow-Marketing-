@@ -2209,9 +2209,9 @@
   ]},
   {"file":
    "demand-gen-youtube.md",
-   "hash":"ba8a0c8d97",
+   "hash":"0e5fbe7f55",
    "tags":[
-   "video","demand","target","campaigns","conversions","budget","reach",
+   "demand","target","video","campaigns","conversions","budget","reach",
    "times"
   ],"sections":[
    [1,1,"Playbook: build Demand Gen and YouTube"],
@@ -2219,11 +2219,11 @@
    [10,2,"Inputs"],
    [14,2,"Steps"],
    [42,2,"Decision points"],
-   [79,2,"Quality gate"],
-   [84,2,"Output"],
-   [88,2,"Failure modes"],
-   [94,2,"Spend guardrail"],
-   [98,2,"Effort"]
+   [76,2,"Quality gate"],
+   [81,2,"Output"],
+   [85,2,"Failure modes"],
+   [91,2,"Spend guardrail"],
+   [95,2,"Effort"]
   ]},
   {"file":
    "disapproval.md",
@@ -2465,7 +2465,7 @@
   ]},
   {"file":
    "meta-creative-formats.md",
-   "hash":"aa553018fa",
+   "hash":"2cd658022d",
    "tags":[
    "formats","test","concepts","product","offer","real","compliance",
    "judgment"

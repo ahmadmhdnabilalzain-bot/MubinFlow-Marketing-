@@ -752,9 +752,9 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"dc26940e64",
+   "hash":"02a07da48c",
    "tags":[
-   "domain","records","dmarc","sending","dkim","report","client","mail"
+   "domain","records","dmarc","sending","dkim","report","mail","client"
   ],"sections":[
    [1,1,"Set-up: domain, DNS, email authentication, CMS and stor…"],
    [17,2,"1. Domain ownership"],
