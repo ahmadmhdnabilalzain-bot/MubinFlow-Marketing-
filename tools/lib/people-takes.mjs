@@ -35,12 +35,13 @@ export function refuseRuled(dir, talk, version, words) {
 }
 
 /** Files that a work is held, once a talk; `matter` is the talk's id. */
-export function tellHeld(dir, matter, why, order) {
+export function tellHeld(dir, matter, why, order,
+  seat = 'quality-reviewer') {
   const file = fileIn(dir, 'held.json');
   const rows = rowsIn(file);
   const had = rows.find((r) => r.matter === matter);
   if (had) return had;
-  const row = heldRow({ order, matter, seat: 'quality-reviewer', why,
+  const row = heldRow({ order, matter, seat, why,
     at: new Date().toISOString() });
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify([...rows, row], null, 1)}\n`);

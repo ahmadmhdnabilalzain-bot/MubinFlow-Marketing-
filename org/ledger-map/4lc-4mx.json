@@ -1496,6 +1496,7 @@
    "tools/held-row.test.mjs",
    "tools/talk-mend-ruled.test.mjs",
    "tools/people-ruled-take.test.mjs",
+   "tools/film-ruled-held.test.mjs",
    "tools/judge-own-age.test.mjs",
    "packages/engine/tests/marketing/lifecycle.test.ts",
    "test: does not list one that exists, or whose gate is shut",

@@ -97,7 +97,8 @@ async function step({ x, s, now, film, made, keys, memo, d }) {
   const other = !s.spoken && sameBeat({ film, made, id: x.id });
   if (!other) {
     const why = `shot ${x.id} is still refused after its ${takes.length} `
-      + 'takes and no other planned shot serves its beat';
+      + 'takes and no other planned shot serves its beat'
+      + (carried ? `; the manager ruled: ${carried}` : '');
     const row = d.talk?.told({ key: talk, why });
     throw row ? heldError(row) : held(why);
   }
