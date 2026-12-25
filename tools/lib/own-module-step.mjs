@@ -71,8 +71,9 @@ async function reviewFaults(ctx, deps, made, models) {
   const { adjustments } = parseReview(said.text, []);
   const notes = adjustments.map((a) => a.what).join('; ');
   // a passing score confirms only where nothing is left to do or answer
-  return { costUsd: said.costUsd ?? 0, faults: score >= PASS && !notes ? []
-    : [`the reviewer scored ${score}: ${notes}`] };
+  return { costUsd: said.costUsd ?? 0, reply: said.text.trim(),
+    faults: score >= PASS && !notes ? []
+      : [`the reviewer scored ${score}: ${notes}`] };
 }
 
 /** One try of every need on the built page: the faults that remain. */
@@ -117,9 +118,10 @@ async function moduleTalk(run, first, kept) {
   let now = first;
   let faults = [];
   const look = async () => {
-    faults = (await reviewFaults(ctx, deps, now, models)).faults
-      .map((f) => `interaction: ${f}`);
-    return { settled: !faults.length, words: faults.join('; ') || 'passed' };
+    const seen = await reviewFaults(ctx, deps, now, models);
+    faults = seen.faults.map((f) => `interaction: ${f}`);
+    // the talk holds the reviewer's own reply, never a line of ours
+    return { settled: !faults.length, words: seen.reply };
   };
   const up = upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
     step: 'website-interaction-module', door: deps.ask ?? claudeAsk }));
