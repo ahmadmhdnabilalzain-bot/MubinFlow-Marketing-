@@ -28,8 +28,8 @@
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ and `npm run build` must pass; then FROZEN. Reds: ",
-    "H, loop-reds.md."
+    "(4zr). ⏎ E. Whole typecheck and `npm run build` must pass; ",
+    "then FROZEN."
    ],
    "check": "review",
    "reasonKey": "guidance",
