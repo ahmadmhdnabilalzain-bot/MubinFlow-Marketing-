@@ -212,6 +212,11 @@ function standInRead(task) {
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  // a dropped card's writer agrees, and the dropper has the agreement
+  if (q.channel === 'cards-drop') {
+    return { costUsd: 0, model, text: JSON.stringify({ agrees: true,
+      confirmed: true, stands: true, words: 'The drop is right.' }) };
+  }
   // a ruling on a card drops it; whoever is ruled says they have it
   const asked = `${q.system}${q.task}`;
   if (asked.includes(RULE_ASK) || asked.includes(HAVE_ASK)) return {

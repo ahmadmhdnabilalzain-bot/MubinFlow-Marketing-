@@ -99,5 +99,9 @@
     "file": "tools/lib/site-legal-talk.mjs",
     "line": "await settle(talks, { id, channel: 'site-legal', opener: OPENER,",
     "reason": "opens only; the next settle acts: ruling-acted-website.test.mjs"
-  }
+  },
+  {
+    "file": "tools/lib/make-signoff.mjs",
+    "line": "round: 1, done: true, talks: [],",
+    "reason": "a new record of the client's typed word; no talk is held on it" }
 ]

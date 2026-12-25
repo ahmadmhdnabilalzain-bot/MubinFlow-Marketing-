@@ -480,9 +480,9 @@
    "road": "tools",
    "gate": "tools",
    "built": true,
-   "opener": "the creative director",
+   "opener": "the managing director; the strategist on sameness",
    "answerer": "the concept makers",
-   "confirm": "the director confirms the five after the mend",
+   "confirm": "the opener reads the mended five: settled or not",
    "sites": [
     "tools/lib/make-concept-run.mjs",
     "tools/lib/concept-distinct-judge.mjs",
@@ -510,6 +510,19 @@
     "tools/lib/cards-run.mjs",
     "tools/lib/cards-review.mjs",
     "tools/lib/cards-talk.mjs"
+   ]
+  },
+  {
+   "id": "cards-drop",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "quality-reviewer or graphic-designer, who dropped",
+   "answerer": "the card writer",
+   "confirm": "the dropper: has the agreement, or takes the drop back",
+   "sites": [
+    "tools/lib/cards-drop-talk.mjs",
+    "tools/talk-probes/cards-drop.mjs"
    ]
   },
   {
@@ -1077,6 +1090,19 @@
     "tools/lib/visual-flow-make.mjs",
     "tools/lib/make-read.mjs",
     "tools/lib/make-talk.mjs"
+   ]
+  },
+  {
+   "id": "concept-bar",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the blind judge of the bar test",
+   "answerer": "the editor, or the maker when director-led",
+   "confirm": "the judge lifts its narrowing or keeps it",
+   "sites": [
+    "tools/lib/concept-bar-talk.mjs",
+    "tools/talk-probes/concept-bar.mjs"
    ]
   },
   {
