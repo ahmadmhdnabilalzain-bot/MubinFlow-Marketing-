@@ -144,3 +144,13 @@ ok 5 - a ruling that does not stand holds the sign-off until acted on
 ok 6 - the same ruling, acted on, holds nothing
 # pass 6
 # fail 0
+
+Verdict count: a ruled talk not acted on. Before the mend:
+not ok 17 - a pass does not count while its ruled talk is not acted on
+# pass 16
+# fail 1
+After (tools, then contract vitest):
+# pass 19
+# fail 0
+ Test Files  186 passed (186)
+      Tests  3960 passed (3960)
