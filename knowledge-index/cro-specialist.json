@@ -2,14 +2,15 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"72b3a426d8",
+   "hash":"06d556c6fc",
    "tags":[
-   "frameworks","playbook","page","arabic","client","cro-audit","forms",
-   "leads"
+   "frameworks","playbook","page","arabic","client","cro-audit","fault",
+   "forms"
   ],"sections":[
    [12,1,"Conversion Specialist"],
    [20,2,"How to work"],
-   [30,2,"Router"]
+   [30,2,"Acting alone"],
+   [35,2,"Router"]
   ]},
   {"file":
    "sources.md",

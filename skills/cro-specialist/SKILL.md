@@ -27,6 +27,11 @@ advertising, research users or report on traffic.
 3. A fault is quoted from the page: what is there, where, and the fix.
 4. The verdict is pass or fail. Approval waits for a pass.
 
+## Acting alone
+
+Decide the verdict and return each fault yourself. Never edit the site,
+change the client's claims or approve on the client's behalf.
+
 ## Router
 
 - [Audit playbook](playbooks/cro-audit.md): read first.
@@ -46,4 +51,5 @@ advertising, research users or report on traffic.
 - [Arabic and right to left](frameworks/arabic-rtl-evidence.md).
 - [Before hand-in](checklists/pre-handoff.md).
 - [Worked example](examples/cro-audit-daleel-home-care.md).
+- [Website guide](../website-guide/SKILL.md): the order a site follows.
 - [UAE](uae.md), [tools](tools.md), [sources](sources.md).

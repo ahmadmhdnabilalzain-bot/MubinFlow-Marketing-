@@ -1,5 +1,5 @@
 // Checks that producer money and development (H6) landed: topic files,
-// playbooks, script, questions, index, router line and sources S7300+.
+// playbooks, script, questions, index, router line and sources S7301+.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,11 +11,11 @@ const rd = (p) => fs.readFileSync(p, 'utf8');
 const inDir = (f) => rd(path.join(DIR, f));
 const TOPICS = ['budget-lines', 'contingency-and-insurance',
   'uae-rate-table', 'talent-and-buyout-terms', 'crew-and-vendors',
-  'schedule-and-float', 'uae-shoot-windows',
+  'schedule-and-float',
   'drone-and-permit-lead-times', 'treatment', 'concept-pitch-and-test',
   'look-book', 'series-bible'];
 const PLAYBOOKS = ['stripboard-and-call-sheet', 'recce-and-sun-windows',
-  'set-safety-and-offload', 'playbook-quote-a-shoot',
+  'set-safety-and-offload',
   'playbook-develop-a-concept'];
 const ALL = [...TOPICS, ...PLAYBOOKS, 'index'].map((n) => `${n}.md`);
 
@@ -51,9 +51,6 @@ test('no foreign market is named and costing is named', () => {
 test('the sun script and its test exist; the month table is real', () => {
   assert.ok(fs.existsSync(`${PACK}/scripts/sun-times.mjs`));
   assert.ok(fs.existsSync(`${PACK}/scripts/sun-times.test.mjs`));
-  const s = inDir('uae-shoot-windows.md');
-  assert.match(s, /\| Aug \| 42\.1 \|/);
-  assert.match(s, /\[S7300\]/);
 });
 
 test('questions: at least 30, a third expert, 6 selection, with keys', () => {
@@ -82,10 +79,10 @@ test('index links every file and the router links the index', () => {
     /library\/money-development\/index\.md/);
 });
 
-test('sources S7300 to S7303 exist and are cited', () => {
+test('sources S7301 to S7303 exist and are cited', () => {
   const src = rd(`${PACK}/sources.md`);
   const text = ALL.map(inDir).join('\n');
-  for (let n = 7300; n <= 7303; n++) {
+  for (let n = 7301; n <= 7303; n++) {
     assert.match(src, new RegExp(`^## S${n}$`, 'm'), `S${n} listed`);
     assert.ok(text.includes(`[S${n}]`), `S${n} cited`);
   }

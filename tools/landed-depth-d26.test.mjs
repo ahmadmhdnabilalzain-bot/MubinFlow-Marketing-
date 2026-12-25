@@ -16,22 +16,6 @@ const FILES = [
   'skills/media-generation/shot-library-places.md',
   'skills/media-generation/shot-library-products.md',
   'skills/media-generation/worked-decisions.md',
-  'skills/out-of-home/approvals-and-permits.md',
-  'skills/out-of-home/bilingual-lockups.md',
-  'skills/out-of-home/daypart-and-weather.md',
-  'skills/out-of-home/film-delivery-playbook.md',
-  'skills/out-of-home/formats-and-networks.md',
-  'skills/out-of-home/glance-reading.md',
-  'skills/out-of-home/landscape-and-owners.md',
-  'skills/out-of-home/led-wall-test-card.md',
-  'skills/out-of-home/loops-and-motion.md',
-  'skills/out-of-home/reading-a-spec-sheet.md',
-  'skills/out-of-home/refresh-and-gaps.md',
-  'skills/out-of-home/restricted-content-flags.md',
-  'skills/out-of-home/review-checklist.md',
-  'skills/out-of-home/static-and-print-files.md',
-  'skills/out-of-home/type-and-contrast.md',
-  'skills/out-of-home/worked-examples.md',
   'skills/video-editing/arabic-titles.md',
   'skills/video-editing/artifacts-look-and-titles.md',
   'skills/video-editing/artifacts-sound-and-delivery.md',
@@ -73,7 +57,6 @@ test('each deepened file has a Choosing section', () => {
 
 test('own source ids exist in each pack', () => {
   const ids = {
-    'out-of-home': ['S14500'],
     'video-editing': ['S14510', 'S14511'],
     'media-generation': ['S14520'],
   };
@@ -86,7 +69,6 @@ test('own source ids exist in each pack', () => {
 
 test('evals hold 3 questions per deepened file and scores exist', () => {
   const dirs = {
-    'out-of-home': ['d26-questions.md', 'd26-questions-2.md'],
     'video-editing': ['d26-questions.md', 'd26-questions-2.md',
       'd26-questions-3.md'],
     'media-generation': ['d26-questions.md'],

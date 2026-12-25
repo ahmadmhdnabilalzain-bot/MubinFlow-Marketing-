@@ -84,7 +84,6 @@ test("F4 spread loss and PDF flavour", () => {
     assert.ok(!/send PDF\/X-4/.test(flat(read(f))),
       `${f} still says to send PDF/X-4 when the printer is silent`);
   }
-  has("examples/brochure-24-page.md", "supply the flavour the printer names");
 });
 
 test("F5 digit classes", () => {

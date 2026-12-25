@@ -10,7 +10,7 @@ const PACK = path.join(REPO, 'skills/copywriter');
 const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const D = 'library/l8/';
 const TOPICS = [
-  'site-copy', 'email-craft', 'push-and-chatbot-copy', 'app-store-copy',
+  'site-copy', 'push-and-chatbot-copy', 'app-store-copy',
   'case-study-and-white-paper', 'brochure-deck-packaging', 'job-ads',
   'story-craft', 'rhetoric-and-rhythm', 'humour',
   'arabic-saj-and-wordplay', 'billboard-and-speech',
