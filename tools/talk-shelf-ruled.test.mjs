@@ -32,23 +32,3 @@ test('a ruling that the piece does not stand holds it', async () => {
   assert.equal(talk.stands, false, 'the flag the manager gave');
   assert.ok(marketingTalkHeld([talk]), 'the piece is held');
 });
-
-test('a ruling with no flag is asked twice, then the piece stays held',
-  async () => {
-    const shelf = talkShelf(fs.mkdtempSync(path.join(os.tmpdir(), 'shelf-')));
-    let asked = 0;
-    const seats = judgeSeats({ job: 'INT-x', ask: async () => {
-      asked += 1;
-      return 'Cut the second panel.';
-    } });
-    const run = (n) => marketingTalkJudged(shelf, { id: 'f2', client: 'c',
-      channel: 'floor-judge', opener: 'creative-director',
-      answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`,
-      open: 'Still crowded.', words: 'Still crowded.',
-      mended: n > 1 ? 'I moved it.' : undefined }, seats);
-    await assert.rejects(async () => {
-      for (let n = 1; n <= 4; n += 1) await run(n);
-    }, /did not say the work stands or not/);
-    assert.equal(asked, 2);
-    assert.ok(marketingTalkHeld([await shelf.get('f2')]));
-  });

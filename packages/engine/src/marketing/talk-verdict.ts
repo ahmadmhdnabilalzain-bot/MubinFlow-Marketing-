@@ -85,7 +85,9 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
   if (v.open !== null && spoke(v.found) && !spoke(v.open)) {
     throw new Error(`talk ${v.id}: ${v.opener} gave no words`);
   }
-  let t = was?.state === "confirmed" ? undefined : was;
+  // ruled against and not acted on: still this matter's talk
+  let t = was?.state === "confirmed" && !marketingTalkDue(was)
+    ? undefined : was;
   if (t === undefined) {
     const start = { id: v.id, client: v.client, channel: v.channel,
       opener: v.opener, to: v.answerer };

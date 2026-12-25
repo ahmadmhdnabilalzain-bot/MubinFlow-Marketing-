@@ -20,6 +20,7 @@ import 'tsx';
 import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { passes, unsettled } from './lib/talk-state.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,7 +100,7 @@ async function referenceCapture(url, kind, cap, at) {
 }
 
 /** Writes the verdict and says what it is; exit code 3 unless it passed. */
-function finish(a, v) {
+export function finish(a, v) {
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
     + `${v.outcome}; ours ${v.oursOverall}; summaries `
@@ -111,11 +112,9 @@ function finish(a, v) {
   }
   for (const r of v.reskin) console.log(`  re-skin (${r.by}): ${r.url}: `
     + r.reason);
-  if (v.talk && v.talk.state !== 'confirmed') console.log(
-    `  talk ${v.talk.id} not confirmed: it holds the work`);
-  if (v.outcome !== 'pass' || (v.talk && v.talk.state !== 'confirmed')) {
-    process.exitCode = 3;
-  }
+  if (v.talk && unsettled(v.talk)) console.log(
+    `  talk ${v.talk.id} is not settled: it holds the work`);
+  if (!passes(v)) process.exitCode = 3;
 }
 
 /** The floor verdict of one set of arguments (`parseArgs`), the one
