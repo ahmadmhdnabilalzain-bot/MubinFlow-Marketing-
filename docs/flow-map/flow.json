@@ -7455,7 +7455,7 @@
       "id": "business-kit",
       "path": "skills/business-kit",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 2,
         "frameworks": 19,

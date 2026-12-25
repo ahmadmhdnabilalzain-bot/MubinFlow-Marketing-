@@ -5899,7 +5899,7 @@
   },
   {
    "id": "evals/graphic-designer/m7-questions.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Expected: Gap inside a group at most half the gap between ",
@@ -48671,12 +48671,12 @@
   },
   {
    "id": "skills/business-kit/sources.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
-    "0.375 in at the fore edge above 32 pages; do not build ",
-    "creep ⏎ laminates do not emboss cleanly; order: print, ",
-    "foil, emboss, die"
+    "laminates do not emboss cleanly; order: print, foil, ",
+    "emboss, die ⏎ - supports: FSC Mix is at least 70 per cent ",
+    "certified or reclaimed"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -56568,7 +56568,7 @@
   },
   {
    "id": "skills/costing/frameworks/service-route-lines.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "The price is the owner's fixed price, never worked from ⏎ ",
@@ -56771,9 +56771,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "Use for business cards, letterheads, stamps and brochures. ",
-    "Do not use for a ⏎ client receives at least the order. ",
-    "Prices below are structure,"
+    "Use for business cards, letterheads and stamps. Do not use ",
+    "for a ⏎ client receives at least the order. Prices below ",
+    "are structure,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62165,20 +62165,6 @@
    ]
   },
   {
-   "id": "skills/ffmpeg/playbook-podcast-audiogram.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "audio made with `asplit`), never the audio you deliver."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ffmpeg/playbook-social-cutdown.md",
    "rules": 1,
    "kinds": "all",
@@ -67097,7 +67083,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "swapped; two flyer batches are already at the printer. We ",
+    "swapped; two card batches are already at the printer. We ",
     "do not yet"
    ],
    "check": "review",
@@ -68428,24 +68414,6 @@
     "group at most half the gap between groups [judgment]. ⏎ - ",
     "Social ratios do not match print: 1080 by 1350 is 1.25, ",
     "1080 by"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/graphic-designer/library/m7/uae-print-and-sign-ma",
-    "rket.md"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "Use when: you must brief a UAE print or sign vendor, plan ",
-    "artwork for"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83189,12 +83157,12 @@
   },
   {
    "id": "skills/ppc-specialist/library/l2/x-reddit.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "Decision rule: add one of these only when the audience is ",
-    "proven ⏎ collection, lead gen and dynamic product ads; at ",
-    "least two creatives per ad"
+    "collection, lead gen and dynamic product ads; at least two ",
+    "creatives per ad ⏎ with a 60/40 budget split; at least USD ",
+    "100 a day for purchase"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95207,7 +95175,7 @@
   },
   {
    "id": "skills/video-production/format-methods-stories.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "days matters; Tharwa Advisory: Hessa, with client names ",
@@ -95302,7 +95270,7 @@
   },
   {
    "id": "skills/video-production/performance-creative.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "batch on at least two of these four axes [judgment]: ⏎ ",
@@ -95323,6 +95291,22 @@
    "words": [
     "Do not restate those rules here and do not quote a fee, a ",
     "penalty or a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/video-production/phone-shooting.md",
+   "rules": 3,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "film a second horizontal take only when the video also ",
+    "goes to a ⏎ - Leave head room and look room; do not crop ",
+    "at the joints."
    ],
    "check": "review",
    "reasonKey": "guidance",

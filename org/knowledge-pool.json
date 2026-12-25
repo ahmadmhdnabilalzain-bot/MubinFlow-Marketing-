@@ -661,24 +661,24 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2652,
-   "bytes": 14885150
+   "files": 2651,
+   "bytes": 14878690
   },
   "logo-and-identity/studies": {
-   "files": 2137,
-   "bytes": 10744018
+   "files": 2136,
+   "bytes": 10737026
   },
   "social-content/studies": {
-   "files": 2387,
-   "bytes": 12325292
+   "files": 2386,
+   "bytes": 12320101
   },
   "social-campaigns/studies": {
-   "files": 2488,
-   "bytes": 12859880
+   "files": 2487,
+   "bytes": 12853393
   },
   "website/craft": {
    "files": 1616,
-   "bytes": 10442608
+   "bytes": 10442524
   },
   "logo-and-identity/craft": {
    "files": 847,
@@ -686,7 +686,7 @@
   },
   "social-content/craft": {
    "files": 1514,
-   "bytes": 9880646
+   "bytes": 9879815
   },
   "seo-geo/craft": {
    "files": 888,
@@ -694,23 +694,23 @@
   },
   "social-campaigns/craft": {
    "files": 1516,
-   "bytes": 9984900
+   "bytes": 9984785
   },
   "ugc-photo-video/craft": {
-   "files": 1426,
-   "bytes": 9611506
+   "files": 1427,
+   "bytes": 9616549
   },
   "website/order-steps": {
    "files": 56,
-   "bytes": 401891
+   "bytes": 402030
   },
   "logo-and-identity/order-steps": {
    "files": 31,
-   "bytes": 212734
+   "bytes": 212791
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 361399
+   "bytes": 361538
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -718,23 +718,23 @@
   },
   "social-campaigns/order-steps": {
    "files": 42,
-   "bytes": 287331
+   "bytes": 287470
   },
   "ugc-photo-video/order-steps": {
    "files": 34,
-   "bytes": 243772
+   "bytes": 243911
   },
   "website/rules": {
    "files": 32,
    "bytes": 276440
   },
   "ugc-photo-video/studies": {
-   "files": 855,
-   "bytes": 4979586
+   "files": 854,
+   "bytes": 4974395
   },
   "seo-geo/studies": {
-   "files": 729,
-   "bytes": 4153629
+   "files": 728,
+   "bytes": 4147142
   },
   "social-content/rules": {
    "files": 33,
@@ -14263,9 +14263,9 @@
     "SKILL.md": [
      "Business kit",
      "As `logo-designer` you design each printed or d...",
-     "96d94c9085839cfe",
+     "704a8db142c20048",
      "order-steps",
-     13951
+     14008
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14825,9 +14825,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "78b40052302c5bf7",
+     "60312891dc8b98fb",
      "studies",
-     42648
+     42116
     ],
     "templates": {
      "business-kit.md": [
@@ -20854,9 +20854,9 @@
     "models-and-limits.md": [
      "Models and limits",
      "Verified: 2026-12-10",
-     "02d7718b358ad43a",
+     "f6898f73c31c4bcc",
      "craft",
-     4733
+     4649
     ],
     "music-api.md": [
      "Music: the API",
@@ -24824,9 +24824,9 @@
       "brief-to-handin.md": [
        "Playbook: from an open brief to a hand-in with...",
        "Verified: 2026-12-14 (composes this unit's files).",
-       "1760101c25b7709c",
+       "620b6379f98a453b",
        "studies",
-       3271
+       3195
       ],
       "choosing-format-medium-finish.md": [
        "Choosing the format, medium and finish for a piece",
@@ -24852,16 +24852,9 @@
       "index.md": [
        "Composition, choosing, stores, fonts, tools and...",
        "Verified: 2026-12-14",
-       "39be132f7c2be154",
+       "efb8aa9edd6f02b0",
        "studies",
-       1440
-      ],
-      "uae-print-and-sign-market.md": [
-       "The UAE print and sign market, from the designe...",
-       "Verified: 2026-12-14 (Dubai Municipality news p...",
-       "771ec67e9c183941",
-       "studies",
-       4395
+       1331
       ],
       "variable-fonts.md": [
        "Variable fonts: using and designing them",
@@ -25066,9 +25059,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "4efff1419821f85c",
+     "d6b903b9dc15e246",
      "studies",
-     63128
+     62517
     ],
     "templates": {
      "assessment-design.md": [
@@ -32469,9 +32462,9 @@
       "index.md": [
        "Google settings and other-channel references: i...",
        "Read this file to find the right reference. Old...",
-       "b8c15a36fe84e486",
+       "d78663a4e77fa25a",
        "studies",
-       2131
+       2118
       ],
       "linkedin-reference.md": [
        "LinkedIn Campaign Manager: formats, forms, bidd...",
@@ -32509,11 +32502,11 @@
        3927
       ],
       "other-channel-test-brief.md": [
-       "Playbook: pick and brief a test on a second-wav...",
+       "Playbook: pick and brief a test on another channel",
        "Trigger: a client or the plan names TikTok, Sna...",
-       "6a97bedb654f1613",
+       "7af789587d90aed8",
        "studies",
-       2723
+       2705
       ],
       "rsa-assets-and-ad-strength.md": [
        "Responsive search ads: assets, pinning and ad s...",
@@ -32546,9 +32539,9 @@
       "x-reddit.md": [
        "X and Reddit ads: what each is for and how to s...",
        "Use when a brief names X (formerly Twitter) or...",
-       "b2551c7a67b4840a",
+       "935fc8aec2c483f4",
        "studies",
-       3433
+       3437
       ]
      },
      "m17": {
@@ -36251,9 +36244,9 @@
      "direct-the-video.md": [
       "Playbook: script, storyboard and edit a video,...",
       "Our films are generated; a client may film its...",
-      "71bf1fa737f6d42a",
+      "cd75d109909193fb",
       "craft",
-      5614
+      6136
      ],
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
@@ -40574,9 +40567,9 @@
     "SKILL.md": [
      "Video production",
      "Used by the social media manager, creative dire...",
-     "c153258099124f44",
+     "d10ffe4165c92257",
      "order-steps",
-     8027
+     8166
     ],
     "accessibility.md": [
      "Accessibility",
@@ -40609,16 +40602,16 @@
     "capture-fundamentals.md": [
      "Capture fundamentals: exposure, sensor, focus,...",
      "Read when briefing a person who films, choosing...",
-     "efd068a551c46076",
+     "0b4b9a9215655a4e",
      "craft",
-     9762
+     9805
     ],
     "capture-sound-and-voice.md": [
      "Capturing sound and directing a voice",
      "Read when briefing a person who records speech...",
-     "d50f923d8466a61d",
+     "5358f684847f837d",
      "craft",
-     9503
+     9563
     ],
     "continuity.md": [
      "Continuity: the sheet and the method",
@@ -40651,16 +40644,16 @@
     "format-methods-campaigns.md": [
      "Format methods: products, campaigns, property a...",
      "Read when the brief names a product advertiseme...",
-     "9335b92b146894f0",
+     "b9b84196a69aaf72",
      "craft",
-     10355
+     10324
     ],
     "format-methods-stories.md": [
      "Format methods: stories, people and events",
      "Read when the brief names a brand film, a found...",
-     "a88b695bc3e0ad45",
+     "17910c5348a753cb",
      "studies",
-     8799
+     7530
     ],
     "formats-and-trends.md": [
      "Formats and trends",
@@ -40686,9 +40679,9 @@
     "light.md": [
      "Cinematography: light",
      "We never shoot or reshoot: where this page says...",
-     "b31b115c098f5d3e",
+     "14f9afcb7169785a",
      "craft",
-     13117
+     13243
     ],
     "music-and-sound.md": [
      "Music and sound",
@@ -40700,9 +40693,9 @@
     "performance-creative.md": [
      "Performance creative: the production side",
      "Verified: 2026-12-10",
-     "1b928171288a87e5",
+     "5f4041a0bef15de4",
      "craft",
-     10758
+     13232
     ],
     "permits-and-consent.md": [
      "Consent and rights in a client's pictures",
@@ -40710,6 +40703,13 @@
      "f40a456ef504c21d",
      "craft",
      2257
+    ],
+    "phone-shooting.md": [
+     "Shooting on a phone",
+     "Read when briefing a person who films on a phon...",
+     "86be16058c6dfa07",
+     "craft",
+     4216
     ],
     "photography.md": [
      "Photography direction by subject",
@@ -40749,9 +40749,9 @@
     "quality-checklist.md": [
      "Quality checklist before sign-off",
      "Read before any video or photo set goes to the...",
-     "4aa57239f48abd1a",
+     "177d433f2f129d9a",
      "craft",
-     4637
+     4145
     ],
     "repurposing.md": [
      "Repurposing long video into short",

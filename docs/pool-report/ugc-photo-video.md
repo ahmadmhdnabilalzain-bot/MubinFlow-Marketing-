@@ -32,9 +32,9 @@ Ingest journal: 1014 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 194 KB |
-| craft | 1426 | 9386 KB |
+| craft | 1427 | 9391 KB |
 | taste | 41 | 131 KB |
-| studies | 855 | 4863 KB |
+| studies | 854 | 4858 KB |
 | review-bar | 263 | 1426 KB |
 | order-steps | 34 | 238 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 1014 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1663 sources (9948 KB) are common to every service and copied into this one;
-792 (5041 KB) are shared with some services; 191 (1264 KB) are this service's
+1662 sources (9943 KB) are common to every service and copied into this one;
+792 (5040 KB) are shared with some services; 192 (1270 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 343 KB | 87698 |
+| make | 343 KB | 87726 |
 | review | 206 KB | 52859 |
 | plan | 171 KB | 43678 |
-| study | 278 KB | 71164 |
+| study | 278 KB | 71123 |
 | all | 166 KB | 42620 |
 
 - make opens: rules, craft, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 339786 | 84947 |
+| stable door prefix (cached) | 339925 | 84981 |
 | pack list after it | 429 | 107 |
 
 By size, 92.5 per cent of a call is the stable prefix, which a warm call reads
