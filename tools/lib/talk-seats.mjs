@@ -152,9 +152,26 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   const mend = async (what, t) => {
     if (!left.length) left = [what];
     const made = await remake(left) ?? {};
-    return { event: made.version ? filedAs(made.version, made.file)
-      : 'The work was made again.',
-    words: made.words ?? await up.mended?.(answerer, t, left) };
+    // a version filed is a fact; the maker is asked only where none is
+    if (made.version) {
+      return { event: filedAs(made.version, made.file), words: made.words };
+    }
+    return { event: 'The work was made again.',
+      words: made.words ?? await up.mended?.(answerer, t, left) };
+  };
+  // the ruling goes to the maker; only new work acts it: a version the
+  // talk has not filed or, where none is named, faults that read otherwise
+  const obey = async (order, t) => {
+    const before = left.join('; ');
+    const made = await remake([order]) ?? {};
+    if (made.version) {
+      return spokeOf(t, made.version) ? { nothing: true }
+        : { event: filedAs(made.version, made.file), words: made.words };
+    }
+    left = await look();
+    return left.join('; ') === before ? { nothing: true }
+      : { event: 'The work was made again.',
+        words: made.words ?? await up.mended?.(answerer, t, [order]) };
   };
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
@@ -165,7 +182,8 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
         : { settled: false, words: left.join('; ') };
     },
     // a fault ruled not to stand is mended once more before going on
-    again: mend, ...up, act: mend, save, spent });
+    again: mend, ...up, act: Object.assign(obey, { counted: true }), save,
+    spent });
 }
 
 /** The answerer's tries are spent, `fact` (code's own, an event): an open

@@ -116,7 +116,8 @@ test('no boxes: asked again, then read in tiles', async () => {
   /close look could not be made/);
 });
 
-test('the faceless picture is written and judged as faceless', async () => {
+test('4k: a released faceless picture is written and judged as such',
+  async () => {
   const words = facelessTask('The main person is one adult man aged 40, '
     + 'slim, wearing a soft shirt. He weighs dates.',
   { bible: { dress: 'smart-modest' } });
@@ -130,8 +131,15 @@ test('the faceless picture is written and judged as faceless', async () => {
     return { believed: /No face was to be shown/.test(more.question ?? '')
       || !!more.question, change: 'x' }; } });
   await d.person(HIM);
-  const got = await d.edit({ prompt: 'He weighs dates', ratio: '4:5',
+  const ask = () => d.edit({ prompt: 'He weighs dates', ratio: '4:5',
     character: HIM });
+  await assert.rejects(ask(), /releases\.json/);
+  const [held] = JSON.parse(fs.readFileSync(
+    path.join(dir, 'people', 'held.json'), 'utf8'));
+  fs.writeFileSync(path.join(dir, 'people', 'releases.json'), JSON.stringify(
+    [{ talk: held.matter, by: 'A. Person', on: '2026-12-25',
+      take: 'faceless' }]));
+  const got = await ask();
   assert.equal(got.faceless, true);
   const last = seen.at(-1);
   assert.match(last.question, /No face was to be shown/);
