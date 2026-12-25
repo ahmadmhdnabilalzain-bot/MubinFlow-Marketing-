@@ -1,5 +1,7 @@
 # Craft map: copywriter
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M2 (4gt, 4gw). Packs read: `copywriter`, `ai-search`, `compliance`,
 `document-shapes`, `ecommerce`, `elevenlabs`, `industry-playbooks`,
 `measurement`, `media-generation`, `out-of-home`, `platform-specs`, `taste`,
@@ -72,7 +74,6 @@ missing is stated.
   `copywriter/library/g2/challenge-a-brief.md`
 `document-shapes/creative-brief.json` is a shape only; no method for questioning
   a weak brief
-- Naming and taglines: **held**. `copywriter/playbooks/names-and-taglines.md`
 ### Persuasion
 
 **Structures**
@@ -123,16 +124,10 @@ missing is stated.
 - Paid social copy: **held**. `copywriter/library/g2/paid-social-copy.md`
 - Static ad copy formats and display: **held**.
   `copywriter/frameworks/static-ad-copy-formats.md`
-- Radio copy: **held**. `copywriter/playbooks/radio-copy.md`
-- Outdoor and billboard copy: **held**.
-  `copywriter/library/l8/billboard-and-speech.md`
 - Video and reel scripts: **held**.
   `copywriter/playbooks/video-and-reel-scripts.md`
 - Creator, UGC and founder-led scripts: **held**.
-  `copywriter/playbooks/creator-scripts.md`,
   `copywriter/playbooks/founder-led-scripts.md`
-- Long-form, podcast and film scripts: **held**.
-  `copywriter/playbooks/long-form-and-podcast-scripts.md`
 
 **Owned**
 
@@ -140,36 +135,16 @@ missing is stated.
 - Landing page copy: **held**. `copywriter/playbooks/landing-page-copy.md`
 - Website home, about and service pages: **held**.
   `copywriter/library/l8/site-copy.md`
-- Email copy, subject lines and sequences: **held**.
-  `copywriter/library/l8/email-craft.md`
-- WhatsApp and SMS copy: **held**. `copywriter/playbooks/email-and-whatsapp.md`,
-  `copywriter/examples/rimal-ramadan-whatsapp.md`
-- Push, in-app and chatbot copy: **held**.
-  `copywriter/library/l8/push-and-chatbot-copy.md`
 - Microcopy and UX writing: **held**.
   `copywriter/frameworks/ux-writing-and-content-design.md`
 - Product descriptions: **held**. `copywriter/playbooks/product-descriptions.md`
-- App store copy: **held**.
-  `copywriter/library/l8/app-store-copy.md`
 - SEO articles and writing for search: **held**.
   `copywriter/playbooks/seo-article.md`
 - Case studies and whitepapers: **held**.
   `copywriter/library/l8/case-study-and-white-paper.md`
 - Thought leadership and executive ghostwriting: **held**.
   `copywriter/library/l8/ghostwriting.md`
-- Press releases and announcements: **held**.
-  `copywriter/playbooks/press-and-announcements.md`
-- Crisis, recall and apology statements: **held**.
-  `copywriter/playbooks/crisis-and-recall-copy.md`
-- Brochures, decks and proposals: **held**.
-  `copywriter/library/l8/brochure-deck-packaging.md`
-- Packaging and in-store copy: **held**.
-  `copywriter/library/l8/brochure-deck-packaging.md`
 - Employer brand and job ads: **held**.
   `copywriter/library/l8/job-ads.md`
-- Speeches and event scripts: **held**.
-  `copywriter/library/l8/billboard-and-speech.md`
-- Marketplace listings (noon, Amazon): **held**.
-  `copywriter/library/g2/marketplace-copy.md`
 
 Continues in copywriter-2.md.

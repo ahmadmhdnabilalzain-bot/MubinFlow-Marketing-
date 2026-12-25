@@ -1,5 +1,7 @@
 # Craft map: Creative Director
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/creative-director, plus the shared packs its
 agents/creative-director/agent.md lists. No pack file is changed.
@@ -37,8 +39,6 @@ searches, not from every line.
 - Brand platform, positioning and purpose: held
   (library/j1/positioning-and-platform.md). Review in
   playbooks/strategy-brand-review.md
-- Briefing creators and freelancers: held (playbooks/brief-a-creator.md)
-**Idea**
 - Concept routes and big-idea generation: held (frameworks/concept-routes.md,
   playbooks/meeting-ideas.md)
 - Ownable idea and hero story: held (frameworks/ownable-idea-and-hero-story.md)
@@ -49,22 +49,12 @@ searches, not from every line.
 - Small-budget ideas: held (frameworks/small-budget-ideas.md)
 - Story structures: held (frameworks/story-structures.md)
 - Reference analysis: held (frameworks/reference-analysis.md)
-- Media-neutral and integrated thinking: held (library/j9/media-neutral-
-  ideation.md)
-- Experiential, activation and event ideas: held (library/j9/experiential-
-  ideas.md)
-- Creative technology, interactive and installation: held (library/j9/creative-
-  technology.md)
-- Brand partnerships and sponsorship ideas: held (library/j9/partnership-
-  ideas.md)
 
 ### Craft
 **Words**
 - Copy direction and line craft: held (library/m15/copy-direction.md,
   scripts/copy-lines.mjs). Unit M15
 - Brand voice and messaging: held (playbooks/brand-voice-messaging.md)
-- Naming and brand architecture: held (frameworks/brand-architecture-naming.md)
-**Image**
 - Art direction of photography: held (library/j1/photo-direction.md,
   frameworks/imagery-motion.md, honest-picture.md)
 - Typography across Arabic and Latin: held
@@ -74,9 +64,6 @@ searches, not from every line.
 - Distinctive assets: held (frameworks/distinctive-assets.md)
 - Brand guidelines authoring: held (playbooks/brand-guidelines.md,
   templates/brand-guidelines.md)
-- Packaging direction: held (library/j1/packaging-direction.md)
-- Retail, in-store and environmental design direction: held
-  (library/j1/retail-environment-direction.md)
 - 3D, CGI and VFX direction: held (library/j1/cgi-vfx-direction.md)
 **Moving**
 - Hero film craft: held (frameworks/hero-film-craft.md)
@@ -94,33 +81,24 @@ searches, not from every line.
   ad-format-library-2.md)
 - Ad rejections and policy: held (frameworks/ad-rejections.md)
 - Dynamic and programmatic creative: held (library/j9/dynamic-creative.md)
-- Out-of-home and cinema creative: held (library/j9/ooh-cinema-direction.md)
-- Email, web and app creative direction: held (library/j9/email-web-app-
-  direction.md)
-- Creator and influencer creative: held (playbooks/brief-a-creator.md)
 
 ### Leadership
 **Leading**
 - Creative review and sign-off: held (playbooks/meeting-creative-review.md,
   review-decision.md, checklists/signoff-review.md)
 - Coaching makers: held (frameworks/coaching-makers.md)
-- Freelancers, studios and talent: held
-  (frameworks/freelancers-studios-talent.md)
 - Creative operations and workflow: held (frameworks/creative-operations.md)
 - Handling client notes: held (frameworks/handling-client-notes.md)
-- Pitch and defend an idea: held (playbooks/pitch-and-defend-an-idea.md,
-  client-presentation.md)
+- Pitch and defend an idea: held (client-presentation.md)
 - First-time-right method: held (frameworks/first-time-right.md)
 - Consistency governance: held (playbooks/consistency-governance.md)
 - Creative crisis: held (playbooks/creative-crisis.md)
 - Team culture, hiring and creative leadership: held (library/j9/hiring-and-
   culture.md)
-- Creative department finance and capacity: held (library/j9/studio-capacity.md)
 - Personal taste and critique vocabulary: held (taste pack)
 - Awards and craft standards: held (frameworks/craft-standards-awards.md)
 - Creative effectiveness (Effie, IPA) and pre-testing: held
-  (library/j1/effectiveness-case.md, frameworks/pre-testing.md,
-  playbooks/creative-testing.md)
+  (frameworks/pre-testing.md, playbooks/creative-testing.md)
 - Scope and automated review limits: held
   (frameworks/scope-and-automated-review.md)
 - Signoff dates and fixed slots: held

@@ -1,5 +1,7 @@
 # Craft map: managing-director
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: the person who runs an AI-operated marketing agency in
 the UAE: strategy, new business, pricing, contracts, money, people,
 risk, quality and the agency's own brand.
@@ -51,19 +53,18 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
   a method to read rivals' pricing, claims, team size and case studies; a rival
   watch sheet
   Filled in L5: `managing-director/library/l5/rival-watch.md`
-- HELD: Build, partner or buy a capability
-  (~playbooks/partnerships-and-representation.md). Lacks: a decision rule with
-  costs, exit and lock-in; acquisition and acqui-hire logic
-  Filled in L5: `managing-director/library/l5/strategy-test.md`
+- HELD: Build, partner or buy a capability. Lacks: a decision rule with costs,
+  exit and lock-in; acquisition and acqui-hire logic Filled in L5:
+  `managing-director/library/l5/strategy-test.md`
 - HELD: Scenario planning and stress tests for the agency ( ). Lacks:
   downside cases for losing the top client, a platform change or a model price
   rise
   Filled in L5: `managing-director/library/l5/scenarios.md`,
   `managing-director/scripts/scenario-stress.mjs`
 - HELD: Annual and quarterly agency planning
-  (~playbooks/monthly-agency-review.md, ~playbooks/portfolio-management.md).
-  Lacks: an annual plan template with targets, hiring and investment gates
-  Filled in L5: `managing-director/library/l5/annual-plan.md`
+  (~playbooks/portfolio-management.md). Lacks: an annual plan template with
+  targets, hiring and investment gates Filled in L5:
+  `managing-director/library/l5/annual-plan.md`
 - HELD: Agency brand strategy and own-site, case-study method ( ). Lacks: how
   the agency markets itself: proof, claims rules, case-study consent
   Filled in L5: `managing-director/library/l5/agency-brand.md`
@@ -93,31 +94,18 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 ### Pipeline and qualification
 - HELD: Pipeline stages, sources and conversion
   (~frameworks/pipeline-and-cash-flow.md, ~playbooks/win-new-business.md)
-- HELD: Pitch qualification and go / no-go (~frameworks/pitch-qualification.md)
-- HELD: Declining work and walk-away rules (~frameworks/pitch-qualification.md)
 - HELD: Inbound authority: content, speaking, referrals
   (~playbooks/win-new-business.md). Lacks: an expertise-led selling plan (Enns)
   and a referral programme
   Filled in L5: `managing-director/library/l5/agency-brand.md`
-- THIN: Chemistry meetings and credentials decks
-  (~frameworks/presenting-and-pitching.md). Lacks: credentials structure,
-  reference calls, security packs
 
 ### Pitch, tender and proposal
-- HELD: Pitch and presentation craft (~frameworks/presenting-and-pitching.md,
-  ~playbooks/rooms-and-representation.md)
 - HELD: Tender and RFP response, incl. government
-  (~playbooks/tender-response.md, industry-playbooks/government.md)
-- HELD: Proposal and scope-of-work anatomy
-  (~frameworks/proposal-and-sow-anatomy.md, ~templates/proposal.md)
+  (industry-playbooks/government.md)
 - HELD: Spec work and paid pitches policy
   (~frameworks/procurement-and-spec-work.md)
 - HELD: Procurement and vendor-onboarding forms of large UAE buyers
   (~frameworks/procurement-and-spec-work.md)
-- HELD: Negotiation craft (anchors, concessions, trade-offs)
-  (~frameworks/negotiation.md)
-- HELD: Pricing under pressure and discount rules
-  (~frameworks/pricing-under-pressure.md)
 
 ## 3 Pricing and commercial terms
 
@@ -157,8 +145,6 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 - HELD: Agency economics: margin, overhead, utilisation
   (~frameworks/agency-economics.md)
 - HELD: Margin and risk budgets (~frameworks/margin-and-risk-budgets.md)
-- HELD: Agency scorecard and monthly review (~templates/agency-scorecard.md,
-  ~playbooks/monthly-agency-review.md)
 - HELD: Cash-flow forecasting and working capital
   (~frameworks/pipeline-and-cash-flow.md). Lacks: a 13-week cash model and
   funding choices
@@ -230,10 +216,9 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 - HELD: Insurance (professional indemnity, cyber)
   (~frameworks/liability-and-insurance.md). Also
   `managing-director/library/g12/continuity-and-security.md` (G12).
-- HELD: Conflicts of interest and category exclusivity
-  (~frameworks/pricing-under-pressure.md). Lacks: a conflict check method and
-  written policy
-  Filled in G12: `managing-director/library/g12/client-due-diligence.md`.
+- HELD: Conflicts of interest and category exclusivity. Lacks: a conflict
+  check method and written policy Filled in G12:
+  `managing-director/library/g12/client-due-diligence.md`.
 - HELD: Advertising law, regulator map and licences
   (compliance/map-of-regulators.md, compliance/licence-record.md)
 - HELD: Data protection duties (compliance/data-protection.md)
@@ -246,15 +231,11 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 
 ## 7 Client leadership
 
-- HELD: Executive sponsorship and rooms (~playbooks/rooms-and-representation.md)
 - THIN: Account growth, retention and renewal
   (~playbooks/portfolio-management.md). Lacks: a renewal calendar and expansion
   plan
 - HELD: Inherited accounts and billing takeover
   (~playbooks/inherited-account-and-billing.md)
-- THIN: Partnerships and platform representation
-  (~playbooks/partnerships-and-representation.md). Lacks: platform partner-tier
-  rules and agency badges
 - THIN: Client report review at MD level (~playbooks/client-report-review.md).
   Lacks: a board-level read of effectiveness, not only platform figures
 - THIN: Marketing effectiveness evidence for clients
@@ -271,9 +252,6 @@ techniques are never defaults.
 - THIN: Choosing the service mix and package for a brief
   (~playbooks/pricing-and-packaging.md). Lacks: a fit and misfit table per
   client type, with why-not-the-alternatives
-- THIN: Choosing between pitch, tender and decline
-  (~frameworks/pitch-qualification.md). Lacks: a recorded why-not for the
-  options not taken
 - HELD: Choosing a contract structure for a brief
   (~frameworks/contract-terms.md)
 

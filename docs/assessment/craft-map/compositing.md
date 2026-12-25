@@ -1,5 +1,7 @@
 # Craft map: Compositing
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M4, brief docs/briefs/u-craft-map.md. Role: after picture lock,
 makes the composite-pass for UAE film and pictures: mattes, putting a
 real product into a generated or filmed scene, relight, clean-up,
@@ -44,8 +46,7 @@ of LEDGER 4gt.
   compositing/frameworks/alpha-colour-and-bit-depth.md,
   blender/compositor-nodes-alpha-math-filters.md.
 - T02 Linear light, ACEScg, bit depth: HELD.
-  frameworks/alpha-colour-and-bit-depth.md,
-  frameworks/cinema-delivery-exr-acescg.md.
+  frameworks/alpha-colour-and-bit-depth.md.
 - T03 OpenEXR, multilayer files, AOVs, Cryptomatte: HELD.
   blender/three-d-compositor-handoffs.md, render-output-settings.md; no
   Cryptomatte method or AOV recipe set.
@@ -201,13 +202,8 @@ of LEDGER 4gt.
   playbooks/deadline-clock.md.
 - T59 Opening a job and take-in of plates: HELD. playbooks/open-the-job.md.
 - T60 Accepting returned work: HELD. playbooks/accept-returned-work.md.
-- T61 Briefing a vendor or desk; running many: HELD.
-  playbooks/brief-the-desk.md, run-many-vendors.md,
-  frameworks/vendor-package-form.md.
 - T62 Who does what, person against engine: HELD.
   frameworks/who-does-the-work.md.
-- T63 Hand-off to Nuke and After Effects: HELD.
-  playbooks/hand-off-to-nuke-and-after-effects.md.
 - T64 Client in the room: HELD. playbooks/client-in-the-room.md.
 - T65 Stills compositing pass: HELD. playbooks/stills-pass.md.
 - T66 Where a cut-out runs (placements): HELD.
@@ -221,10 +217,6 @@ of LEDGER 4gt.
 
 **Node**
 
-- T70 Nuke node graph, scripting, gizmos: HELD. library/h5/tools-nuke.md.
-  Reference only, not run (H5).
-  Filled in unit M9: library/m9/tools-scripts-and-expressions.md
-  (docs read; Nuke paid, not run, needs the owner). (M9).
 - T71 Fusion node tools in Resolve free: HELD. library/h5/tools-fusion.md.
   Reference only, not run (H5).
   Filled in unit M9: library/m9/tools-fusion-and-natron-notes.md
@@ -232,9 +224,8 @@ of LEDGER 4gt.
 - T72 Blender compositor (nodes, passes, Cryptomatte): HELD.
   blender/compositor-nodes-*.md (5 files), compositor-keying-masks.md.
 - T73 After Effects layers, precomps, expressions: HELD.
-  motion-design/tool-lottie-rive.md side; hand-off playbook only.
-  Filled in unit M9: library/m9/tools-scripts-and-expressions.md
-  (expression reference read; After Effects paid, not run). (M9).
+  motion-design/tool-lottie-rive.md side; hand-off playbook only. Filled in
+  unit M9: (expression reference read; After Effects paid, not run). (M9).
 - T74 Natron and open node compositors: HELD. library/h5/tools-natron.md.
   Reference only, not run (H5).
   Filled in unit M9: library/m9/tools-fusion-and-natron-notes.md
@@ -245,10 +236,6 @@ of LEDGER 4gt.
   library/h5/tools-open-code.md. (H5).
 - T76 OpenCV and Python for tracking, inpainting, measures: HELD.
   library/h5/tools-open-code.md. (H5).
-- T77 ComfyUI and open image models for repair: HELD. Named in passing; no
-  workflow.
-  Filled in unit M9: library/m9/comfyui-repair.md
-  (docs and licences read; no GPU, not run). (M9).
 - T78 Frame measures: matte edge, flicker, colour distance: HELD.
   compositing/tools.md "Measures from frames".
 ### Choosing the approach

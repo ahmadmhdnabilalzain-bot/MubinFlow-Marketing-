@@ -1,5 +1,7 @@
 # Craft map: Colour grading
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M4, brief docs/briefs/u-craft-map.md. Role: grades every film and
 still set for UAE brands, keeps brand colour true, delivers masters
 per platform. The agency's engines are Blender's colour management and
@@ -98,7 +100,7 @@ bar of LEDGER 4gt.
 - T22 Contrast shaping, pivot, curves: HELD (was THIN).
   colour-grading/library/h3/relight-and-primaries.md.
 - T23 White balance, tint, mixed light: HELD.
-  video-editing/colour-correction.md, playbooks/brief-the-shooter.md.
+  video-editing/colour-correction.md.
 - T24 Saturation, vibrance, hue curves: HELD (was THIN).
   colour-grading/library/h3/relight-and-primaries.md,
   colour-grading/library/h3/memory-colours.md.
@@ -158,7 +160,6 @@ bar of LEDGER 4gt.
 - T46 Master files, spec and naming: HELD. frameworks/masters-and-spec.md.
 - T47 Platform re-encoding and pre-compensation: HELD.
   frameworks/platform-re-encoding.md, playbooks/deliver-for-platforms.md.
-- T48 Cinema: P3, DCP, projection: HELD. frameworks/cinema-and-hdr-finishing.md.
 - T49 Broadcast legal range and gamut: HELD (was THIN).
   colour-grading/library/h3/delivery-limits.md.
 - T50 Out-of-home and LED wall colour: HELD (was THIN).
@@ -213,8 +214,6 @@ bar of LEDGER 4gt.
 - T66 Client review sessions and notes: HELD.
   playbooks/client-review-session.md.
 - T67 Rework after refusal: HELD. playbooks/rework-after-refusal.md.
-- T68 Briefing the shooter for gradeable footage: HELD.
-  playbooks/brief-the-shooter.md.
 - T69 Variants and same-day turnaround: HELD.
   playbooks/variants-and-same-day.md.
 **Quality**

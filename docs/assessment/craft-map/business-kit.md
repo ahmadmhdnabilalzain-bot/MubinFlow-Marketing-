@@ -1,5 +1,7 @@
 # Craft map: Business kit
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/business-kit, plus the shared packs its
 agents/logo-designer/agent.md lists. No pack file is changed.
@@ -33,54 +35,23 @@ searches, not from every line.
   playbooks/make-the-business-card.md)
 - Letterhead, envelopes, compliments slip: held
   (playbooks/make-the-stationery.md)
-- Invoice and quotation templates: held
-  (playbooks/make-invoice-and-quotation.md)
-- VAT and e-invoice layout rules: held (library/m7/einvoice-layout.md,
-  playbooks/make-invoice-and-quotation.md); the field list is the Ministry's
 - Email signature: held (playbooks/make-the-email-signature.md,
   library/m7/email-signature-clients.md); client support tables and the
   right-to-left wrapper in library/m7/email-client-support-tables.md
 - vCard and QR codes: held (playbooks/make-the-vcard-and-qr.md); property
   and parameter choice in library/m7/vcard-property-registry.md
 - Company stamp and seal artwork: held (playbooks/make-the-stamp-artwork.md)
-- Folders, notebooks, diaries and calendars: held
-  (playbooks/make-brochures-and-folders.md, library/f2/make-diaries.md). Unit F2
-- Certificates, vouchers, tickets and invitations: held
-  (library/f2/make-certificates-and-vouchers.md). Unit F2
-- ID cards, lanyards and access passes: held
-  (library/f2/make-id-and-passes.md). Unit F2
-- Uniforms and workwear marking: held (library/f2/make-uniform-marks.md). Unit
-  F2
 
 ### Documents
 **Profile and brochure**
-- Company profile: held (playbooks/write-the-company-profile.md,
-  frameworks/profile-core-order.md)
-- Brochures and folders (library by sector): held
-  (frameworks/brochure-library*.md, playbooks/make-brochures-and-folders.md)
 - Data sheets and spec sheets: held (playbooks/build-the-data-sheet.md)
-- Catalogues and lookbooks: held (library/j3/catalogue-structure.md)
-- Books and multi-page print planning: held (playbooks/plan-the-book-print.md,
-  examples/hadaf-book-plan.md)
-- Annual and impact reports: held (library/j3/annual-report-structure.md)
-- Proposals, tenders and bid documents: held (library/j3/tender-pack.md)
 - Presentation decks: held (playbooks/make-the-deck.md)
-- Menus and price lists: held (library/j3/menu-layout.md)
 - Data charts and tables: held (frameworks/data-charts.md)
 - Word, Google Docs and slide templates for clients: held
   (library/j3/office-templates.md)
 
 ### Large
 **Large format**
-- Signage artwork and facade sizing: held (playbooks/make-signage-artwork.md,
-  frameworks/sign-arithmetic.md)
-- Fleet and vehicle marking: held (playbooks/plan-large-format-and-fleet.md)
-- Roll-ups, banners and exhibition graphics: held
-  (library/f2/make-exhibition-graphics.md). Unit F2
-- Packaging labels, stickers and shopping bags: held
-  (library/f2/make-labels-and-bags.md). Unit F2
-- Promotional products and gifts: held (library/f2/make-promo-products.md).
-  Unit F2
 - Social and WhatsApp business kit: held
   (playbooks/make-social-and-whatsapp-kit.md)
 
@@ -145,11 +116,6 @@ searches, not from every line.
 **Sector**
 - Contracting, health, hospitality, trade, professional services: held
   (frameworks/sector-*.md)
-- Retail and e-commerce print: held (library/j3/sector-retail.md)
-- Real estate and developer kits: held (library/j3/sector-real-estate.md)
-- Government and semi-government documents: held
-  (library/j3/sector-government.md)
-- Events and weddings printed set: held (library/j3/sector-events.md)
 
 ### Tools
 **Tools**
