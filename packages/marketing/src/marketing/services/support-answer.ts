@@ -15,6 +15,7 @@ import {
 import type { MarketingNotify } from "../ports/notify";
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
+import { marketingTalkHeldAlarm } from "./talks-held";
 import { marketingTalkPeriod, marketingTalkTell } from "./talks-s";
 
 /** What a seat is asked to settle. */
@@ -180,6 +181,12 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
   if (!await queue(env, e, id, text)) { out.failed += 1; return; }
   // the seat's draft only: the management line is the code's, for the client
   if (round > 1 && !await back(env, e, seat, d ? line(d.en) : undefined)) {
+    out.failed += 1;
+    return;
+  }
+  // passed up and nothing drafted: the talk stays open and holds
+  if (round > 1 && !d && !await marketingTalkHeldAlarm(env.store, e.client,
+    e.id, `support entry ${e.id}: ${seat} drafted nothing`, env.now())) {
     out.failed += 1;
     return;
   }

@@ -167,6 +167,11 @@ describe("support: a matter passed up is confirmed back", () => {
     const t = await only(x.r, "support");
     expect(spoken(t)).toEqual([]);
     expect(t.state).toBe("open");
+    // the order holds, and the account manager is told once
+    expect(await hold(x.r)).toContain(t.id);
+    const got = await x.r.ports.store.list(CLIENT, "alarm");
+    expect(got.ok && got.records.map((a) => [a.record.kind,
+      a.record.owner])).toEqual([["talk-held", "account-manager"]]);
   });
   it("tells it once, and only after a matter is passed up", async () => {
     const x = await supportTalk();
