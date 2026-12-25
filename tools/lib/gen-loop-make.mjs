@@ -6,7 +6,8 @@
 // each call, and what is on file is judged or taken, never bought again.
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
-import { madeTalk, madeTalkId, stopped } from "./made-talk.mjs";
+import { HELD_FOR, madeTalk, madeTalkId, stopped }
+  from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -80,7 +81,8 @@ async function buy(ctx, shelf, at, steps) {
     got = await attempt(ctx, shelf, at, steps);
     if (got.error && tries >= MOST_TRIES) throw got.error;
   }
-  Object.assign(at, { made: got.made, faults: undefined, filed: at.n });
+  Object.assign(at, { made: got.made, faults: undefined, filed: at.n,
+    status: "made" });
   shelf.put(at.filed, { plan: at.plan, made: at.made, status: "made" });
 }
 
@@ -105,20 +107,22 @@ export async function makeJudged(ctx, sheet, steps) {
 }
 
 /** The maker's answer to the judge: mends the sheet and buys the next
- * make where one is left; null where none is. */
+ * make where one is left. { words, bought }; null where none is left. */
 const remake = (ctx, shelf, at, steps) => async (points) => {
   if (at.n >= MOST_MAKES) return null;
   const mended = await steps.mend(at.plan, [{ what: points,
     where: "the made thing", rule: "the make talk" }]);
   const plan = await steps.fit(mended.text);
-  const words = mended.rows.map((r) =>
-    [r.outcome, r.reason].filter(Boolean).join(": ")).join("; ");
+  // the maker's own reasons; with none, it is asked in words (made-talk)
+  const words = mended.rows.map((r) => r.reason).filter(Boolean)
+    .join("; ");
   // the same sheet again would buy the same fault: the words answer
-  if (plan !== at.plan) {
+  const bought = plan !== at.plan;
+  if (bought) {
     Object.assign(at, { plan, made: undefined });
     await buy(ctx, shelf, at, steps);
   }
-  return words;
+  return { words, bought };
 };
 
 /** The first judging; true where the thing passes it. */
@@ -130,30 +134,49 @@ async function passes(ctx, at, steps) {
   return !at.faults?.length;
 }
 
+/** Files that `ctx`'s made thing is held, with why; answers `why`. */
+function held(ctx, shelf, why) {
+  shelf.held({ order: null, matter: madeTalkId(ctx.job),
+    seat: ctx.job.madeBy, why });
+  return why;
+}
+
 async function madeAndJudged(ctx, shelf, sheet, steps) {
   const at = await start(ctx, shelf, sheet, steps);
   if (at.status === "refused") {
-    throw refusal(ctx, `made ${at.n} times and still faulty: ${
-      named(at.faults)}`, at.made);
+    throw refusal(ctx, held(ctx, shelf, `${HELD_FOR}: made ${at.n} times `
+      + `and still faulty: ${named(at.faults)}`), at.made);
   }
   if (!at.made) await buy(ctx, shelf, at, steps);
-  const keep = (status) => shelf.put(at.filed,
-    { plan: at.plan, made: at.made, faults: at.faults, status });
+  const keep = (status) => {
+    at.status = status;
+    shelf.put(at.filed,
+      { plan: at.plan, made: at.made, faults: at.faults, status });
+  };
   const open = ctx.record.talks.some((t) => t.id === madeTalkId(ctx.job));
   if (at.status === "passed" || (!open && await passes(ctx, at, steps))) {
     keep("passed");
     return at.made;
   }
-  keep("faulty");
+  // a make no one has read yet stays filed so
+  if (!open || at.status !== "made") keep("faulty");
   const talk = await madeTalk(ctx, at.faults, {
     made: () => at.made, sheet: () => steps.sheet(at.plan, at.made),
-    again: remake(ctx, shelf, at, steps) }, steps.seats);
+    left: () => at.n < MOST_MAKES, unread: () => at.status === "made",
+    read: (faults) => {
+      at.faults = faults;
+      keep("faulty");
+    },
+    rebuy: remake(ctx, shelf, at, steps) }, steps.seats);
   const why = stopped(talk, at.n);
   // what is filed with a refused thing: the judge's last words
   at.faults = why ? [{ what: talk.turns.findLast((x) => ["ask", "again"]
     .includes(x.kind)).text, where: "the made thing",
     rule: "the make talk" }] : [];
   keep(why ? "refused" : "passed");
-  if (why) throw Object.assign(why, { made: at.made, record: ctx.record });
+  if (why) {
+    held(ctx, shelf, why.message);
+    throw Object.assign(why, { made: at.made, record: ctx.record });
+  }
   return at.made;
 }

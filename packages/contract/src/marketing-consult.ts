@@ -89,6 +89,10 @@ const Turn = z.strictObject({
     "event"]),
   text: said,
   at: Timestamp,
+  /** A seat said no, or nothing: the talk is held until released. */
+  refusal: z.boolean().optional(),
+  /** A person released the hold here: asks and tries start again. */
+  released: z.boolean().optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
 
@@ -134,6 +138,8 @@ export const MarketingConsult = z.strictObject({
   stands: z.boolean().optional(),
   /** When the maker acted on a ruling that did not stand. */
   acted: Timestamp.optional(),
+  /** When such a ruling stopped the work: nothing was acted. */
+  stopped: Timestamp.optional(),
   /** Work was handed over as the talk opened: a new version may be. */
   handed: z.literal(true).optional(),
   answer: said.optional(),

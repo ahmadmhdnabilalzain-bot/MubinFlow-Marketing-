@@ -185,6 +185,17 @@ const stoodIn = (n) => n.type === 'LogicalExpression'
   && n.operator !== '&&' && LABEL.test(last(n.right))
   && WORDS.test(last(n.left));
 
+// a yes or no made by joining a list is code's, whoever filled the list
+function joined(n) {
+  let hit = false;
+  each(n, (x) => {
+    hit ||= /CallExpression$/.test(x.type)
+      && x.callee.property?.name === 'join';
+  });
+  return hit || (/CallExpression$/.test(n.type)
+    && n.callee.property?.name === 'join');
+}
+
 /** Turns whose text is code's: a talk's question, answer or verdict. */
 export function saidByCode(tree, names) {
   const out = [];
@@ -194,6 +205,9 @@ export function saidByCode(tree, names) {
     }
     if (n.type !== 'ObjectExpression') return;
     const m = propsOf(n);
+    if (m.has('settled') && m.has('words') && joined(m.get('words'))) {
+      out.push([m.get('words').loc.start.line, 'words is a joined list']);
+    }
     for (const k of turnKeys(n, m)) {
       // only the maker's move may state a fact, and only of handed work
       const strict = k !== 'again' || onQuestion(n, m);

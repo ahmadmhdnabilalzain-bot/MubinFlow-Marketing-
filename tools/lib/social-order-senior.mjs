@@ -2,7 +2,7 @@
 // to what it returns, by the approval matrix.
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
-import { talksAt } from './talks.mjs';
+import { talkProblems, talksAt } from './talks.mjs';
 import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
 import {
@@ -107,8 +107,8 @@ export function seniorSeam(k) {
         }
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
-        agents: names, ask, rework, secondRead: k.secondRead, body: cur,
-        talks, save,
+        agents: names, ask, rework, work: () => cur,
+        secondRead: k.secondRead, body: cur, talks, save,
         brief: JSON.stringify(b), job: jobOf(o), root: k.root });
       if (r.why) return { ok: false, reasons: [r.why] };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
@@ -117,6 +117,9 @@ export function seniorSeam(k) {
       const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
         keepIn: dir(c, o), piece: p.id });
       if (bare.length) return { ok: false, reasons: bare };
+      // a piece with a talk still open, a ruling unmet, is not handed on
+      const open = talkProblems(talks);
+      if (open.length) return { ok: false, reasons: open };
       return r.status === 'signed-off' ? { ok: true, piece: { ...now,
         caption: cur.caption, ...(cur.left ? { left: cur.left } : {}),
           files: film ? filesOf(p.id, film)

@@ -53,7 +53,10 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
   // `change` steers the remake; `words` are what a talk may quote
   const words = a.change || (a.tells ?? [])
     .map((t) => `${t.where}: ${t.tell}`).join('; ');
-  if (!adultsSeen(got)) return { believed: false, change: ADULTS, words };
+  // `underage`: the change is the code's line, never quoted as the judge's
+  if (!adultsSeen(got)) {
+    return { believed: false, underage: true, change: ADULTS, words };
+  }
   return { believed: a.believed, change: words, words };
 };
 
@@ -80,7 +83,7 @@ export async function shotsLookMade(made, d, keep) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
     const v = await d.looksReal(s.file, s.seconds);
     const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
-      bytes: fs.readFileSync(s.file) });
+      bytes: fs.readFileSync(s.file), carried: s.carried });
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
     no.push(...also.map((x) => ({ id: x.id, scene: x.scene,

@@ -32,10 +32,14 @@ const page = (t) => {
     + 'height:200px;background:#123">lamp</button></body></html>');
   return { dir, file };
 };
-const run = (t, code, score = 95) => {
+const run = (t, code, score = 95, mended = code, yes = true) => {
   const { dir, file } = page(t);
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
+    if (c.task.includes('"settled"')) {
+      return { costUsd: 0, text: JSON.stringify({ settled: yes,
+        words: yes ? 'Safe now.' : 'Still unsafe.' }) };
+    }
     if (c.task.startsWith('Rule on')) return { costUsd: 0, text:
       ruled('not safe enough', false) };
     if (c.task.includes('you have this ruling')) {
@@ -44,7 +48,8 @@ const run = (t, code, score = 95) => {
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
       ? { score, adjustments: score >= 90 ? [] : [{ what:
         'sharper', where: 'the lamp', rule: 'contrast' }] }
-      : { code, words: 'I kept it and here is why.' }) }; };
+      : { code: c.task.includes('which you follow') ? mended : code,
+        words: 'I kept it and here is why.' }) }; };
   const deps = { ask, loop: config(), interact: interactionFaults,
     catalogueRoot: dir, jobsRoot: dir };
   return { dir, asked, go: () => checkWithModules({ jobNumber: 'INT-own',
@@ -67,18 +72,43 @@ test('planted: a module that does nothing is tried twice, not filed',
     assert.deepEqual(catalogue(r.dir), []);
   });
 
-test('planted: under 90 three times is ruled, and a stop keeps it out',
+test('under 90 three times: ruled, and the same code is never filed',
   async (t) => {
     const r = run(t, GOOD, 60);
-    assert.match((await r.go()).join(), /ruling drops the module a-lamp/);
+    assert.match((await r.go()).join(), /ruled and not acted on/);
     assert.deepEqual(catalogue(r.dir), []);
     const [talk] = JSON.parse(fs.readFileSync(path.join(r.dir,
       'module-talks.json'), 'utf8'));
     assert.equal(talk.state, 'confirmed');
+    assert.equal(talk.acted, undefined);
     assert.equal(talk.ruler, 'operations-manager');
     assert.deepEqual(talk.turns.filter((x) => x.kind === 'confirm')
       .map((x) => x.by).sort(), ['quality-reviewer', 'web-developer']);
   });
+
+const OTHER = GOOD.replace('#123', '#456') === GOOD
+  ? `${GOOD}\ndocument.title = 'mended';` : GOOD.replace('#123', '#456');
+
+test('a comment alone is no new module', async (t) => {
+  const r = run(t, GOOD, 60, `${GOOD}\n// mended`);
+  assert.match((await r.go()).join(), /ruled and not acted on/);
+  assert.deepEqual(catalogue(r.dir), []);
+});
+
+test('other code the reviewer still refuses is not filed', async (t) => {
+  const r = run(t, GOOD, 60, OTHER, false);
+  assert.match((await r.go()).join(), /Still unsafe/);
+  assert.deepEqual(catalogue(r.dir), []);
+});
+
+test('other code the reviewer confirms is filed', async (t) => {
+  const r = run(t, GOOD, 60, OTHER);
+  assert.deepEqual(await r.go(), []);
+  assert.equal(catalogue(r.dir)[0].id, 'a-lamp');
+  const [talk] = JSON.parse(fs.readFileSync(path.join(r.dir,
+    'module-talks.json'), 'utf8'));
+  assert.ok(talk.acted && talk.stands === false);
+});
 
 test('planted: outside address, storage, eval and stray imports', async () => {
   const say = (x) => sourceFaults(`export default function mount() {${x}}`);

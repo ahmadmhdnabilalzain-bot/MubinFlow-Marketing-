@@ -1,0 +1,175 @@
+// A ruling against a maker whose work is its words: held while it says
+// what it said before; taken on once it says something new.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { handedOver } from './lib/gap-handover.mjs';
+import { runHandOvers } from './lib/hand-over.mjs';
+import { openTalkWorld } from './lib/open-talk-testkit.mjs';
+import { openingReceipt } from './lib/opening-receipt.mjs';
+import { openingTalk } from './lib/opening-talk.mjs';
+import { studyReport } from './lib/study-talk.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
+
+const RULING = 'Move the named thing.';
+const NO = '{"settled":false,"words":"Not yet."}';
+const HELD = /ruled and not acted on|not confirmed/;
+const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'talk-maker-'));
+
+/** One seat by what it is asked. `maker`: its answer to the ruling, as
+ * {confirmed, words}; `taken`: the asker takes the new work. */
+const seats = ({ changes, refuses, doubts, taken = true }, seen = []) => {
+  let doubted = false;
+  return (task) => {
+  if (task.includes('Do what the manager ruled')) {
+    seen.push('maker');
+    return JSON.stringify({ confirmed: !refuses,
+      words: changes ? 'Moved as ruled.' : 'As before.' });
+  }
+  if (task.includes('Confirm or not')) {
+    seen.push('asker');
+    return JSON.stringify({ settled: taken, words: taken ? 'I take it.'
+      : 'Still not.' });
+  }
+  if (task.includes('"stands"')) return ruled(RULING, false);
+  if (task.includes('"confirmed"')) {
+    if (!doubts || doubted) return had('I have it.');
+    doubted = true;
+    return JSON.stringify({ confirmed: false, words: 'Say it again.' });
+  }
+  if (task.includes('"settled"')) return NO;
+  return 'As before.';
+  };
+};
+
+const opening = (ask) => {
+  const root = dir();
+  const file = path.join(root, 'order.json');
+  fs.writeFileSync(file, '{}');
+  return [{ file, order: {}, jobNumber: 'J1' },
+    { jobsRoot: root, ask: async (c) => ({ text: ask(c.task), costUsd: 0 }) }];
+};
+
+const SITES = {
+  'opening note': async (seat) => openingTalk(...opening(seat), 'A note.'),
+  'studies choice': async (seat) => {
+    const got = await openingReceipt(...opening(seat),
+      { actions: ['website:build'], material: 'The study.' });
+    if (got.refusal) throw new Error(got.refusal.message);
+    return got.note;
+  },
+  'guide handed over': async (seat) => handedOver(
+    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
+      near: [] }], { talks: [], say: async (_r, _s, t) => seat(t),
+      maker: 'film-editor' }),
+  'guide dropped': async (seat) => handedOver(
+    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
+      near: [], note: 'web guide refused: no source' }],
+    { talks: [], maker: 'film-editor', say: async (_r, _s, t, channel) =>
+      (channel === 'guide-dropped' ? seat(t) : '{"settled":true,"words":"Y"}'),
+    }),
+};
+
+for (const [name, run] of Object.entries(SITES)) {
+  test(`${name}: held unless new and taken`, async () => {
+    await assert.rejects(run(seats({})), HELD);
+    await assert.rejects(run(seats({ changes: true, refuses: true })),
+      /does not confirm|not acted on/);
+    await assert.rejects(run(seats({ changes: true, taken: false })),
+      /did not take|not acted on/);
+    const seen = [];
+    const got = await run(seats({ changes: true }, seen));
+    assert.deepEqual(seen, ['maker', 'asker']);
+    // a no to the ruling, taken back when asked again, is not the asker's
+    // no to the new work
+    const again = [];
+    await run(seats({ changes: true, doubts: true }, again));
+    assert.deepEqual(again, ['maker', 'asker']);
+    // what goes on from a writer is what it said under the ruling
+    if (name === 'opening note') assert.match(got, /Moved as ruled\./);
+  });
+}
+
+test('study sheets: the same sheets hold, new ones are reported', async () => {
+  const go = (changes, doubts, seat = seats({ doubts })) => studyReport({
+    dir: dir(), stills: [],
+    sheets: async (why) => [{ title: 'Reel 1',
+      text: changes && why === RULING ? 'watched again' : 'watch' }],
+    task: (parts) => `report on ${parts[0].text}`,
+    claude: async ({ task, role }) => {
+      if (role) return { text: seat(task) };
+      const ruledOn = task.includes('The ruling on the reel sheets');
+      const said = ruledOn ? '{"settled":true,"words":"I take it."}' : NO;
+      return { text: `${task.split('\n')[0]}\nSHEETS: ${said}` };
+    } });
+  await assert.rejects(go(false), HELD);
+  assert.match((await go(true)).text, /^report on watched again/);
+  // J's case: a no to the ruling, taken back, is not a no to the sheets
+  assert.match((await go(true, true)).text, /^report on watched again/);
+});
+
+test('open talk: the same answer holds; a new one ends it', async () => {
+  const ask = JSON.stringify({ ask: { to: 'web-developer',
+    question: 'How long may the hero line be?' } });
+  const run = (changes, doubts) => {
+    const w = openTalkWorld();
+    const seat = seats({ changes, doubts });
+    return w.run((c) => {
+      if (c.agent === 'copywriter') {
+        if (c.task.includes('Confirm or not')) return seat(c.task);
+        if (c.task.includes('was ruled on')) return seat(c.task);
+        return c.task.includes('(confirmed)') ? 'Built.' : ask;
+      }
+      return seat(c.task);
+    });
+  };
+  await assert.rejects(run(false), HELD);
+  assert.equal((await run(true)).text, 'Built.');
+  assert.equal((await run(true, true)).text, 'Built.');
+});
+
+/** An order with one signed document to hand over. */
+function signed() {
+  const root = dir();
+  fs.writeFileSync(path.join(root, 'copy.md'), 'The hero line.');
+  const file = path.join(root, 'order.json');
+  const made = { artifact: 'website-copy', role: 'copywriter', round: 1,
+    files: ['copy.md'] };
+  fs.writeFileSync(file, JSON.stringify({ records: [
+    { ...made, kind: 'make' },
+    { artifact: 'website-design', role: 'graphic-designer', kind: 'make' },
+    directorSignOff({}, { ...made, role: 'creative-director' },
+      { version: 1, model: 'stand-in' })] }));
+  return file;
+}
+
+test('hand-over: the same answer holds the order; a new one ends it',
+  async () => {
+    const unread = { 'website-copy': { usable: false, words: 'Which?' } };
+    const go = async (changes, doubts) => {
+      const seat = seats({ changes, doubts });
+      const ask = async ({ task }) => ({ text: task.includes('"usable"')
+        ? JSON.stringify(unread) : seat(task) });
+      return runHandOvers(signed(), {}, { ask });
+    };
+    assert.match((await go(false)).join(' '), /has not confirmed/);
+    assert.deepEqual(await go(true), []);
+    assert.deepEqual(await go(true, true), []);
+  });
+
+test('handed over: the same answer on a rerun is still no act', async () => {
+  const talks = [];
+  const seat = seats({});
+  const go = () => handedOver(
+    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
+      near: [{ file: 'n.md', body: 'Nearest.' }] }],
+    { talks, say: async (_r, _s, t) => seat(t),
+      maker: 'film-editor' });
+  await assert.rejects(go(), HELD);
+  await assert.rejects(go(), HELD);
+  assert.equal(talks.length, 1);
+  assert.ok(!talks[0].acted, 'the rerun closed on the old words');
+});

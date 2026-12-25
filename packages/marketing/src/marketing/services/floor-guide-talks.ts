@@ -17,6 +17,7 @@ import {
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
+import { clip } from "./common";
 import { floorAllGuidelines } from "./floor-guide-check";
 import { marketingToldCut } from "./told-cut";
 import type { FloorVerdict } from "./floor-guide-prompts";
@@ -209,8 +210,6 @@ export class FloorTalks {
 
 /** A turn holds a seat's words whole, up to what a turn may hold. */
 const whole = (s: string) => marketingToldCut(s, MARKETING_TALK_TURN_CHARS);
-/** What of a talk is sent back in a prompt. */
-const clip = (s: string, n = 600) => s.length > n ? s.slice(0, n) : s;
 
 const VERDICTS = '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';

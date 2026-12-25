@@ -42,9 +42,9 @@ import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
 import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
 import { refiled, sealedVersion } from './seal-version.mjs';
-import {
-  currentOf, logRuns, recordProblems, runOne, supersede,
-} from './visual-flow-make.mjs';
+import { currentOf, runOne } from './visual-flow-make.mjs';
+import { logRuns, supersede } from './visual-flow-filing.mjs';
+import { recordProblems } from './visual-flow-records.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import {
   dirOf, docOf, json, markOf, refuse, rel, uae,

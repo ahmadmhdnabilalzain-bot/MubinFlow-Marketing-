@@ -53,13 +53,13 @@ function firstAnswer(ctx, step, sent) {
 }
 
 /** The seats of an arabic-pass talk, as the website documents call. */
-const siteSay = (ctx) => async (role, move, task, t) => {
+export const siteSay = (ctx) => async (role, move, task, t) => {
   const plain = move === 'rule' || move === 'have';
   const a = await seatRepaired(ctx, { role, task, facts: null,
     step: `arabic-talk-wrote-${move}-${role}-${t?.turns.length ?? 0}`,
-    system: plain ? `${TALK_FORM[move]} Answer one JSON object {"words"}.`
+    system: plain ? TALK_FORM[move]
       : 'Answer with the JSON object asked for, nothing else.' }, () => []);
-  return plain ? a.words : JSON.stringify(a);
+  return plain ? a : JSON.stringify(a);
 };
 
 /** One gate call for `lines`; a quoted term replaced is left out. */
@@ -75,6 +75,7 @@ async function ask(ctx, lines, step) {
   // later (`confirmChanges`), a change too
   const gate = !ctx.cacheDir ? twice : writerGate(twice, () => ({
     dir: ctx.cacheDir, changes: Boolean(ctx.confirmChanges),
+    order: ctx.file, job: ctx.jobNumber,
     say: siteSay(ctx) }));
   const r = await gate(sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${

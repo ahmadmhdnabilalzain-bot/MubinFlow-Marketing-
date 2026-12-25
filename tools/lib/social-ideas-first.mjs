@@ -190,7 +190,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
       await renew('');
       return JSON.stringify(offered);
     },
-    act: onNewWork(() => offered, ruledOn),
+    act: onNewWork(() => offered, ruledOn, { free: true }),
     ...bossTalk(say) });
   // a talk still held is what stops the run; this only reports it
   if (unsettled(talk)) {

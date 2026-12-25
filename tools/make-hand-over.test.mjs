@@ -7,7 +7,6 @@ import { run } from './lib/concept-flow-kit.mjs';
 import { assessInput, briefInput, inOrder, openOrder, read, says, session,
   readText, signs, submits, workdir, write, writesRead }
   from './lib/make-testkit.mjs';
-import { STOPPED } from './lib/talk-ruling.mjs';
 
 const NAME = { 'name-ar': 'مخبز الصباح' };
 
@@ -55,10 +54,9 @@ test('a source ruled against is remade with the ruling in the ask',
     const order = read(file);
     write(file, { ...order, talks: [...order.talks ?? [], {
       id: 'hand-over/assessment-website@1>account-manager',
-      state: 'confirmed', stands: false, turns: [
-        { kind: 'ruling', by: 'managing-director',
-          text: 'RULED-WORDS: name the menu.' },
-        { kind: 'event', by: 'web-developer', text: STOPPED }] }] });
+      state: 'confirmed', stands: false, stopped: '2026-12-01T00:00:00Z',
+      turns: [{ kind: 'ruling', by: 'managing-director',
+        text: 'RULED-WORDS: name the menu.' }] }] });
     const told = [];
     const again = await run('make', file, 'assessment-website', o, { session:
       session(async (r) => {

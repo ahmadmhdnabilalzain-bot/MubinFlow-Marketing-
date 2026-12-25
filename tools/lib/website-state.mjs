@@ -26,6 +26,13 @@ export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
+/** A build made again is a step of its own on the clock, which never
+ * runs a done step twice. */
+export function buildRound(state, order) {
+  const had = state.step === 'website-build' && buildRecordOf(order);
+  return had ? { ...state, round: had.n + 1 } : state;
+}
+
 /** Where an order stands: the flow's next step, with the client's
  * moves (pick, motion choice, payment, approval) named as steps. */
 export function stateOf(order, floorReady = true) {
@@ -91,10 +98,10 @@ export function stateOf(order, floorReady = true) {
   // each build record is compared afresh: its number names the run
   const build = ['build-match', 'bar-compare'].includes(step)
     ? buildRecordOf(order) : null;
-  return { step, ahead: aheadOf(order, step),
+  return buildRound({ step, ahead: aheadOf(order, step),
     // the reviewer's run of bar-compare is named apart from the comparison
     ...(build ? { round: build.n + (step === 'bar-compare'
-      && !barDue(order) ? 1000 : 0) } : {}) };
+      && !barDue(order) ? 1000 : 0) } : {}) }, order);
 }
 
 /** The steps after `step`; live 3D is made in the build, so its time

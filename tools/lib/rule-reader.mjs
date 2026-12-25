@@ -22,7 +22,7 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
-import { answerRead, hearRead, openReads, raiseRead }
+import { answerRead, carryRead, hearRead, openReads, raiseRead }
   from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
   from '../../packages/contract/src/marketing-rounds.ts';
@@ -118,19 +118,32 @@ const open = (r) => r.findings.length > 0
 const toMend = (state) => [...state.values()].filter((s) =>
   !s.last.setAside && open(s.last));
 
+/** The writer's new draft, with the ruling's own words where one stands. */
+async function mend(o, s, ruling) {
+  const found = s.last.findings.length ? s.last.findings
+    : s.last.answers.filter((a) => a.breaks);
+  const order = ruling && `The ruling, which you follow: ${ruling}`;
+  const all = order ? [...found, { why: order, fix: order, words: '' }]
+    : found;
+  s.draft = { ...s.draft, text: await o.write(s.draft.text, all,
+    s.draft.id), earlier: s.last.findings };
+  s.rounds += 1;
+}
+
 /** One mend round: the writer corrects each open draft, and only those
  * are read again, only against the batches that held their fault; what
  * now stands clear is read whole once more, and then the reader says
  * whether its talk is settled. */
-async function mendOnce(o, ctx, state, list) {
+async function mendOnce(o, ctx, state, list, ruled = []) {
   const plan = new Map();
   for (const s of list) {
     const found = s.last.findings.length ? s.last.findings
       : s.last.answers.filter((a) => a.breaks);
-    s.draft = { ...s.draft, text: await o.write(s.draft.text, found,
-      s.draft.id), earlier: s.last.findings };
-    s.rounds += 1;
-    await answerRead(o, s);
+    await answerRead(o, s, async () => {
+      s.draft = { ...s.draft, text: await o.write(s.draft.text,
+        [...found, ...ruled], s.draft.id), earlier: s.last.findings };
+      s.rounds += 1;
+    });
     for (const at of s.last.hit) plan.set(at, [...plan.get(at) ?? [],
       s.draft]);
   }
@@ -139,6 +152,16 @@ async function mendOnce(o, ctx, state, list) {
     .map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, final)));
   for (const s of list) await hearRead(o, s, !open(s.last));
+}
+
+/** The ruled rework of each draft a ruling still waits on. */
+async function carryRuled(o, ctx, state) {
+  for (const s of toMend(state)) {
+    await carryRead(o, s, (order) => mendOnce(o, ctx, state, [s], [{
+      file: "the manager's ruling", line: 1, words: "",
+      why: `The manager ruled: ${order}`, fix: order }]),
+    () => !open(s.last));
+  }
 }
 
 function apply(state, got) {
@@ -174,13 +197,15 @@ export async function mendRound(o) {
   for (const s of toMend(state)) await raiseRead(o, s);
   // a talk left open on a draft that now reads clean: the reader ends it
   for (const s of state.values()) {
-    if (!openReads(s.talks) || s.last.setAside || open(s.last)) continue;
+    if (!openReads(s.talks) || s.last.setAside
+      || open(s.last)) continue;
     await answerRead(o, s);
     await hearRead(o, s, true);
   }
   for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
+  await carryRuled(o, ctx, state);
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
 }

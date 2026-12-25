@@ -149,7 +149,8 @@ export const talkHeld = (t: MarketingTalk | undefined, r: Read,
 export async function talkedAds(o: AdsTalkRun,
   make: () => Promise<AdsCreative[]>): Promise<AdsTalks> {
   const kept = await o.env.records.get<AdsTalks>(ADS_TALKS, o.key);
-  const state = kept ?? { creatives: await make(), talks: [], shown: [] };
+  const state = kept
+    ?? { creatives: await make(), talks: [], shown: [] };
   const save = () => o.env.records.put(ADS_TALKS, o.key, state);
   await save();
   for (let n = 0; n < state.creatives.length; n++) {

@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { craftFor } from './craft-handover.mjs';
 import { MIN_AGE } from './people-age.mjs';
+import { holds } from './talk-say.mjs';
 
 export const CROPS = 8;
 
@@ -75,7 +76,8 @@ const AGE_ASK = ' Also give "youngest" in the same object: the '
   + 'youngest apparent age in whole years of anyone visible at all (a face, '
   + 'hands, a back, a far figure, a person on a screen or poster), or '
   + '"nobody" when no human is visible. When unsure, give the lower age.'
-  + ' Also give "words": your own verdict on the picture in one line.';
+  + ` Also give "words": your own verdict on the picture. ${
+    holds('approval', 'change')}`;
 
 export const ADULTS = 'Every person is clearly an adult of thirty or older '
   + 'in face, hands and build.';
