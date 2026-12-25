@@ -7,6 +7,7 @@ import {
   ADS_CRISIS, ADS_ORDERS, CAUSE_DAYS, type AdsPlatform, type CrisisCause,
   type CrisisState, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
+import { ADS_WIRED_DOORS } from "./ads-accounts";
 import { wordsMax } from "../../client-api/src/limits";
 import { adsLine } from "../../worker-service/src/ads-lines";
 import { liveCauses } from "../../worker-service/src/ads-crisis-cause";
@@ -80,10 +81,12 @@ async function pausedOver(rec: Rec, client: string, order: string) {
  * Arabic passes the gate), what the client has told us that still
  * counts, and what is paused. */
 export async function causeViewOver(rec: Rec, now: string, client: string,
-  order: string) {
+  order: string, doors: typeof ADS_WIRED_DOORS = ADS_WIRED_DOORS) {
   const line = (k: string) => adsLine(`ads-crisis.${k}`);
   const closed = (await closedOrder(rec, client, order))?.closed === true;
   return { closed,
+    // the page speaks of watched comments only where a door is joined
+    watched: Object.keys(doors),
     lines: { title: line("causeTitle"), lead: line("causeLead"),
       about: line("causeAbout"), all: line("causeAll"),
       note: line("causeNote"), send: line("causeSend"),

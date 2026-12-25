@@ -23,7 +23,7 @@ export type AdsAct = { kind: "approve-creative"; creative: string;
   | { kind: "revise"; creative: string; note: string }
   | { kind: "approve-money"; plan: string; totalAed: number };
 type Words = { en: string; ar: string };
-export type CauseView = { closed: boolean; lines: Record<"title"
+export type CauseView = { closed: boolean; watched: string[]; lines: Record<"title"
   | "lead" | "about" | "all" | "note" | "send" | "saved" | "filed"
   | "liftTitle" | "liftSince" | "liftWhere" | "liftWhy" | "liftButton"
   | "liftNote" | "liftSaved" | "liftOther", Words>;

@@ -92,7 +92,9 @@ beforeAll(async () => {
     at: at(0), alarm: "a/meta" } }, pending: [], lifted: {},
   seenLifts: [], log: [], held: [] });
   world.view = await viewOver(r.records as never, C, ORDER, PLAN);
-  world.causes = await causeViewOver(r.records as never, at(1), C, ORDER);
+  // a joined door, so the cause card is on the page and checked too
+  world.causes = await causeViewOver(r.records as never, at(1), C, ORDER,
+    { meta: {} as never });
 });
 
 const report = (order: string, missing: string[]) => monthFigures({
@@ -196,6 +198,16 @@ describe("the ads pages in English and Arabic", () => {
         .sort()).toEqual([...OWN].sort());
       expect(seen[lang]).toContain("ads-crisis.liftTitle");
     }
+  });
+  it("says nothing of watched comments with no door joined", async () => {
+    const joined = world.causes as { watched: string[] };
+    now.lang = "en";
+    expect(await text("en", () => preview({})))
+      .toContain("Something people may be commenting about");
+    world.causes = { ...joined, watched: [] };
+    const bare = await text("en", () => preview({}));
+    world.causes = joined;
+    expect(bare).not.toContain("Something people may be commenting about");
   });
   it("names the film it does not show, with its link", async () => {
     now.lang = "en";
