@@ -680,7 +680,7 @@
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618145
+   "bytes": 5618064
   },
   "social-content/craft": {
    "files": 1499,
@@ -11771,9 +11771,9 @@
     "skill-matrix-business-kit.md": [
      "Skill matrix: the brand identity designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "93b73af93834f166",
+     "8d06edad1e5696ff",
      "craft",
-     19944
+     19863
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
