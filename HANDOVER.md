@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T05:59Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T06:13Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -11,31 +11,31 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 
 Four tasks for the night, then STOP and wait for his fifth. One to three:
 proof, merge, the same proof on `main`; then four. No service is run.
+NO ONE runs host-prod/tests/six-orders.test.ts: it starts the REAL model
+client in a cloud session (about 25 runs tonight, told him; Q mends and
+counts: 2fvRRW9QgeY1ubgwwe, `w-talks-q2`). Not on main.
 1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
-   2f11b2fa (three reviews in), whole run going; review 2 mends 11 reds
-   (2fJsWnxv1b2qqWE2mW), review 3 a crash at lifecycle.ts:351. Main
-   918e661a94 was green in every test on GitHub: a red of ours without a
-   missing program is ours. Jobs with no agent: docs/verification/org-23.
+   2f11b2fa (three reviews in), whole run going. Main 918e661a94 was green
+   in all tests: a red of ours is ours. No agent: verification/org-23.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   77ee89c9 (a hand-in carries the receiver's own sentence). RULE: code
-   writes no words for an agent; missing words are refused. To join: app
-   review 6d1c9c28, j f71aed82, l f6d28a07, n ca4b0df7, p 09353d40, q
-   a4278420, then c2 (own words), d2 (cost, seat not reached), b2 (late
-   work alarms), f, e (round 3), k; then FROZEN, only mends. Q mends
-   host-prod six-orders and the first chat's sector door. One red list:
-   H, docs/verification/loop-reds.md. P recounts calls on the join.
+   4746f476. RULE: code writes no words for an agent; missing = refused.
+   To join: c2 d647f312 (engine part, C goes on), b2 25ed710a, l 21ac0874,
+   then d2, e, f, k, j2 (open faults of the tools review), n2 (the apps/web
+   build is BROKEN at 4746f476: tsx in tools/lib/talks.mjs), q2; `npm run
+   build` must pass; then FROZEN. Tools reviewer reads the unread callers.
+   Red list: H, docs/verification/loop-reds.md. P recounts on the join.
 3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` bf0e05ff
-   (2gAiQEg8oUhH1EZipz): 654 files left to clear, ledger rows of removed
-   services leave. Newer: packages 12ca40ae, ads bcdb7743 (needs asked
-   before payment on all seven), packs-2 4b6c9fd3, gone-code-2 e455d775,
-   review-clear 751cc8c7 (NOT ready yet; outside request = one sentence).
+   (2gAiQEg8oUhH1EZipz, tools and org reds); packages and apps reds and
+   landing-page-build out: 2dcDznHVwUcBBfXqFQ `w-services-reds`. To join:
+   review-clear c841079c, ads (builds an upload for the client's ad
+   picture, refused before payment without), packages 65c8e165 (tests and
+   a scrub of packaging, signs, menus in the packs going on).
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4, 1 with 2 at 959d6d74 `w-join-23-loops`, then the
 frozen loops, then services; the eight names out of this file; done briefs
-deleted; PR 69 green; proof. TELL HIM: call costs once counted; Arabic
-held: ads, service chats, social start, logo, brand guide; ads use the
-client's own pictures only (being checked): his decision; older faults of
-main: picture-machine image build, social calendar's practice run.
+deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held: ads,
+service chats, social start, logo, brand guide; HIS DECISION: do we make
+ad pictures; main's older faults: picture-machine image, social calendar.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
