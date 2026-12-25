@@ -16,7 +16,7 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
    90b123eb, p2's slow test left out. THE MEASURE: tools judge
    2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
-   starts the change; 21 talks to clear, 5 C's). ONE RULE: stands:false hands its
+   starts the change; 21 talks to clear). ONE RULE: stands:false hands its
    words to the maker, one rework, asker checks, else HELD, account manager
    told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe 3d7bbde5,
    B H 2eNy3j6D6s93EfmEuV 3b721acb, C p2 `w-full-intake`. THEN I
