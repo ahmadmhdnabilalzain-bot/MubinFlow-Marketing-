@@ -27,28 +27,31 @@ Unpaid: every seat was a stand-in and no model was called. Made by
   likely high. No talk call has been recorded live.
 - Prices are `tools/lib/usage-prices.json`.
 
-Counted at 2b41704ab2. 60 of 60 rows ran.
+Counted at d862048dac. 60 of 60 rows ran.
 
 ## Extra calls per order
 
-The talk's own calls, with their money. "Rework" is the step's own calls
+The talk's own calls, with their money. "All well" is what an order costs
+when nobody disagrees. The next two columns multiply a disagreement into
+EVERY talk: "if every talk goes one round", and "the most possible, every
+talk to its end". "Rework" is the step's own calls
 made while those talks were open (all well/one round/most): made today
 too, so not in the extra.
 
-| Order | All is well | One round | Most | Rework |
+| Order | All well | Every talk 1 round | Every talk, most | Rework |
 |---|---|---|---|---|
-| website, one order | 15 ($0.41) | 192 ($19.73) | 641 ($70.35) | 4/259/601 |
-| logo, one order | 0 ($0.00) | 25 ($3.01) | 92 ($11.37) | 1/42/95 |
-| social, 12 posts | 15 ($0.67) | 275 ($30.83) | 952 ($117.31) | 0/398/923 |
-| social, 24 posts | 27 ($1.06) | 419 ($46.06) | 1480 ($178.84) | 0/614/1427 |
-| search, one month | 2 ($0.15) | 104 ($12.34) | 341 ($44.67) | 1/149/342 |
-| paid ads, one month | 3 ($0.27) | 156 ($18.60) | 510 ($67.03) | 0/220/506 |
+| website, one order | 15 ($0.41) | 68 ($4.81) | 517 ($55.42) | 4/197/539 |
+| logo, one order | 0 ($0.00) | 5 ($0.60) | 72 ($8.97) | 1/32/85 |
+| social, 12 posts | 15 ($0.67) | 79 ($7.24) | 756 ($93.72) | 0/300/825 |
+| social, 24 posts | 27 ($1.06) | 127 ($10.91) | 1188 ($143.69) | 0/468/1281 |
+| search, one month | 2 ($0.15) | 24 ($2.71) | 261 ($35.04) | 1/109/302 |
+| paid ads, one month | 3 ($0.27) | 36 ($4.16) | 390 ($52.58) | 0/160/446 |
 
 ## The app's own channels, one talk each
 
 Apart from the orders. Turns, not calls; money from usage records.
 
-| Order | All is well | One round | Most | Rework |
+| Order | All well | Every talk 1 round | Every talk, most | Rework |
 |---|---|---|---|---|
 | intake-watch | 0 ($0.00) | 2 ($0.41) | 5 ($1.02) | 0/0/0 |
 | intake-review | 0 ($0.00) | 2 ($0.39) | 9 ($1.78) | 0/0/0 |
@@ -282,7 +285,7 @@ output size in the probe, r usage records, t turns only (records).
 | rule-read | refusal | 0/0/3 | 0/2/6 | o |
 | approval-return | refusal | 0/0/4 | 0/3/6 | r |
 | approval-consult | ask | 0/0/3 | 0/2/5 | o |
-| second-read | refusal | 0/5/9 | 0/2/5 | r |
+| second-read | refusal | 0/1/5 | 0/0/3 | r |
 | page-review | refusal | 0/0/3 | 0/2/6 | o |
 | copy-review | work | 0/0/1 | 1/3/8 | o |
 | site-return | work | 0/2/8 | 0/0/0 | o |
@@ -324,7 +327,7 @@ output size in the probe, r usage records, t turns only (records).
 | build-review | refusal | 0/2/9 | - | t |
 | support | work | 1/3/8 | - | t |
 | studies-choice | work | 1/2/6 | 0/1/2 | o |
-| make-return | refusal | 0/1/5 | 0/2/4 | o |
+| make-return | refusal | 0/1/5 | 0/1/2 | o |
 | concept-edit | work | 1/2/6 | 0/1/2 | o |
 
 ## Who speaks in each row
