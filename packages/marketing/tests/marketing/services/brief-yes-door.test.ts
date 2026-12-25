@@ -1,0 +1,55 @@
+// The link to pay opens only on the client's yes to the whole brief as
+// it stands now, for this order (LEDGER 4lq, 5dw): a yes for another
+// order or an older brief keeps the door shut.
+import { marketingChatKey } from "@payroll/contract";
+import { describe, expect, it } from "vitest";
+import {
+  marketingBriefHash, marketingListMissing,
+} from "../../../src/marketing";
+import { giveList } from "./list-kit";
+
+const SERVICES = ["website", "logo-identity", "organic-social",
+  "search-optimisation", "paid-social"] as const;
+
+/** A store of one chat, the list complete and confirmed. */
+async function world(service: (typeof SERVICES)[number]) {
+  let rec: any;
+  const store = {
+    get: async () => rec ? { ok: true, record: rec, version: 1 }
+      : { ok: false },
+    create: async (_c: string, _k: string, r: any) => {
+      rec = r; return { ok: true };
+    },
+  } as never;
+  await giveList(store, "c", "o-1", service);
+  delete rec.briefYes;
+  const missing = () => marketingListMissing(store, "c", service, "o-1");
+  const yes = (order = "o-1") => {
+    rec.briefYes = { order, at: rec.confirmedAt, by: "c",
+      hash: marketingBriefHash(rec) };
+  };
+  return { rec: () => rec, missing, yes,
+    key: marketingChatKey("c", service) };
+}
+
+describe("the yes to the whole brief, asked at the door", () => {
+  it.each(SERVICES)("%s: shut without it, open with it, shut again "
+    + "when an answer changes", async (service) => {
+    const w = await world(service);
+    const name = service.replace(/-/g, " ");
+    const shut = [`your yes to the whole ${name} brief as it is now`];
+    expect(await w.missing()).toEqual(shut);
+    w.yes();
+    expect(await w.missing()).toEqual([]);
+    const [field] = Object.keys(w.rec().floor);
+    w.rec().floor[field!].value = "Changed after the yes";
+    expect(await w.missing()).toEqual(shut);
+    w.yes();
+    expect(await w.missing()).toEqual([]);
+  });
+  it("does not take a yes given for another order", async () => {
+    const w = await world("website");
+    w.yes("o-0");
+    expect(await w.missing()).toHaveLength(1);
+  });
+});

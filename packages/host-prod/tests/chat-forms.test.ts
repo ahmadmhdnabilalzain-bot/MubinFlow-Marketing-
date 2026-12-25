@@ -25,6 +25,19 @@ describe("the forms the chat fills", () => {
     expect(port.asks("website")).toBeUndefined();
     expect(port.asks("search-optimisation")).toContain("dubai");
   });
+  it("asks for the ads package, which the pay door needs", async () => {
+    const port = chatFormsPort(await prod());
+    const form = { platforms: [{ platform: "meta", adAccount: null }],
+      goal: "enquiries", emirates: ["dubai"], languages: ["english"],
+      monthlyAdBudgetAed: 3000, tier: null,
+      accounts: { "meta-page": "yes" },
+      destination: { kind: "instant-form", pageId: "100200300",
+        formId: "400500600", link: "https://shop.ae/enquire" } };
+    expect(port.fault("paid-social", form)).toMatch(/^tier: /);
+    expect(port.fault("paid-social", { ...form, tier: "start" }))
+      .toBeUndefined();
+    expect(port.asks("paid-social")).not.toContain("| null");
+  });
   it("files the social form, with what the chat already heard",
     async () => {
       const h = await prod();

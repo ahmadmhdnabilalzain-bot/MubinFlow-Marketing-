@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingOrchestrator, marketingPeriodPayment, marketingSpendGate,
+  marketingStepGate,
 } from "../../../src/marketing";
 import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
 import { callIdeas, meetingRig } from "./mt1-kit";
@@ -31,7 +32,7 @@ async function order(r: Awaited<ReturnType<typeof m2aRig>>,
   if (!w.ok) throw new Error(w.message);
 }
 
-describe("no agent step runs for an unpaid period", () => {
+describe("no agent step runs for an unpaid period but the brief", () => {
   it("holds every step, then goes on from the same one once paid",
     async () => {
       const r = await m2aRig();
@@ -45,6 +46,20 @@ describe("no agent step runs for an unpaid period", () => {
       const second = await gated(r, true);
       expect(second.ok && second.walk.ran.map((x) => x.task))
         .toContain(held[0]!.record.id);
+    });
+
+  it("lets the brief be written: the client confirms it before paying",
+    async () => {
+      const r = await m2aRig();
+      const gate = (artifact: string) => marketingStepGate(
+        r.ports.store as never, async () => ({ ok: false as const,
+          reason: "payment: not paid" }),
+        { client: CLIENT, period: PERIOD, artifact });
+      expect((await gate("client-brief")).ok).toBe(true);
+      for (const other of ["agency-recommendation", "win-plan",
+        "competitor-watch", "content-pieces"]) {
+        expect((await gate(other)).ok, other).toBe(false);
+      }
     });
 
   it("holds a meeting for an unpaid period, then runs it", async () => {

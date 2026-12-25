@@ -52,7 +52,7 @@ const FORMS: Partial<Record<MarketingIntakeService,
     handle: "flourandfig" }], goal: "enquiries", package: 1 },
   "search-optimisation": { site: SITE, sector: "food", areas: ["dubai"],
     goals: ["calls"], languages: ["en"] },
-  "paid-social": FORM,
+  "paid-social": { ...FORM, tier: "start" },
 };
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };

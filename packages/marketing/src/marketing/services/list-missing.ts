@@ -5,6 +5,7 @@ import {
   marketingChatKey, type MarketingSignupService,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
+import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
 import { marketingOrderAsk } from "./service-order";
 
@@ -32,8 +33,13 @@ export async function marketingListMissing(
       : `${[what].flat().join(" ")} (${
         marketingOrderAsk(service, { logo: false, site: false })})`;
   });
+  // the one yes: to the whole brief as it is now, and for this order
+  const yes = r.record.briefYes;
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
+  } else if (out.length === 0 && (yes?.order !== r.record.order
+    || yes.hash !== marketingBriefHash(r.record))) {
+    out.push(`your yes to the whole ${name} brief as it is now`);
   }
   return out;
 }

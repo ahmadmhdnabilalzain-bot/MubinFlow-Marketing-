@@ -30,7 +30,7 @@ const ASKS: Record<string, () => string> = {
   "paid-social": () => `platforms: [{platform: ${one(ADS_PLATFORMS)
   }}]; goal: ${one(ADS_GOALS)}; emirates: [${one(ADS_EMIRATES)}]; `
     + `languages: [${one(ADS_LANGUAGES)}]; monthlyAdBudgetAed: a whole `
-    + `number; tier: ${one(ADS_TIERS)} | null; destination (Meta, for `
+    + `number; tier (the package): ${one(ADS_TIERS)}; destination (Meta, for `
     + "enquiries or bookings): {kind: instant-form, pageId, formId, "
     + `link}; accounts: {${ADS_NEEDS.map((n) =>
       `"${n.field}" for ${n.platform}`).join(", ")}}`,
@@ -54,7 +54,11 @@ const FAULTS: Record<string,
     },
     "paid-social": (f) => {
       const c = MarketingAdsFormInput.safeParse(f);
-      if (c.success) return undefined;
+      // the pay door needs the package (CHOOSE_PACKAGE): asked here
+      if (c.success) {
+        return c.data.tier ? undefined
+          : `tier: ask which package: ${one(ADS_TIERS)}`;
+      }
       const i = c.error.issues[0]!;
       return `${i.path.join(".")}: ${i.message}`;
     },
