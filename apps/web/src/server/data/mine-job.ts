@@ -40,7 +40,10 @@ type Act = "saveHosting" | "askChange" | "approveFinal"
   | "quoteChange"
   | "payChange" | "startChange";
 type Done = { ok: boolean; code?: string; message?: string;
-  url?: string };
+  url?: string; note?: string };
+/** An act done; a note says part of the words was not taken. */
+const done = (r: object): Done =>
+  ({ ok: true, ...("note" in r ? { note: String(r.note) } : {}) });
 type Change = typeof import("../job-change");
 const change = () => loadServer<Change>("job-change.ts");
 /** One of the client owner's acts on the job. */
@@ -57,11 +60,11 @@ export async function jobAct(seat: Seat, client: string, job: string,
   }
   if (act === "adjustSay") {
     const r = await (await change()).adjustSay(s.value, seat, client, job, f);
-    return r.ok ? { ok: true } : r;
+    return r.ok ? done(r) : r;
   }
   if (act === "sceneSay") {
     const r = await (await change()).sceneSay(s.value, seat, client, job, f);
-    return r.ok ? { ok: true } : r;
+    return r.ok ? done(r) : r;
   }
   const r = act === "approveFinal"
     ? await d.approveFinal(s.value, seat, client, job,
@@ -72,5 +75,5 @@ export async function jobAct(seat: Seat, client: string, job: string,
       : act === "connectCloudflare"
         ? await d.connectCloudflare(s.value, seat, client, job, f, deps)
         : await d[act](s.value, seat, client, job, f);
-  return r.ok ? { ok: true } : r;
+  return r.ok ? done(r) : r;
 }
