@@ -10,6 +10,7 @@ import type {
 import {
   marketingOrderPlanKey, type MarketingPost,
 } from "@payroll/contract";
+import { publicDoor, publicOf, wordsOf } from "./public-door";
 import { isOwnOrder } from "@payroll/marketing-worker-service/own-order";
 
 const SILENCE_HOURS = 48;
@@ -81,6 +82,7 @@ export async function postFacts(store: MarketingStore, client: string,
 export function deliveryGate(inner: MarketingConnector,
   store: MarketingStore): MarketingConnector {
   const publish: MarketingConnector["publish"] = async (cap, client, i) => {
+    publicDoor(wordsOf(i), await publicOf(store, client));
     const f = await postFacts(store, client, i.post);
     return f.approved && f.paid ? inner.publish(cap, client, i)
       : { ok: false, code: "not-permitted", message: "the post goes out "

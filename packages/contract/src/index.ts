@@ -150,6 +150,8 @@ export * from "./marketing-host-access";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";
 export * from "./marketing-intake-chat";
+export * from "./marketing-answers";
+export * from "./marketing-public";
 export * from "./marketing-intake-files";
 export * from "./marketing-intake-lines";
 export * from "./marketing-intake-needs";

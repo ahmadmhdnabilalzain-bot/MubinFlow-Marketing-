@@ -1,4 +1,6 @@
-export { serviceIds, storedServices } from "./pack-scope";
+export { serviceIds, storedServices,
+  storedAnswers,
+  answersFor } from "./pack-scope";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
 export { quietWatch } from "./quiet";
 export { longWatch, type LongRun } from "./long-run";

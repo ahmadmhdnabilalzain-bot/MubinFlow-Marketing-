@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { briefOfBook } from "./social-ports";
+import { publicOf } from "./public-door";
 import { profileDoors, profileRecords } from "./client-profile";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -183,7 +184,8 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h),
-    profile: (c) => profileDoors(h).block(c) }),
+    profile: (c) => profileDoors(h).block(c),
+      publicOf: (c) => publicOf(h.ports.store, c) }),
   open: openSearch(h) } : undefined;
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);

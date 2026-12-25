@@ -14,6 +14,7 @@ import { websiteOrders, type OrderDeps, writeAtomic } from "./runner-orders";
 import { underOrderFile } from "./order-file-lock";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
+import { publicOf } from "./public-door";
 import { linkCommerce } from "./commerce-site";
 import { receiveSite } from "./form-receiver";
 
@@ -73,7 +74,8 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   const job = d.tools.jobNumberOf(file, id);
   const served = path.join(d.builds, job.toLowerCase());
   if (d.builds && !fs.existsSync(served)) {
-    publishSite(d.builds, job, path.dirname(file));
+    publishSite(d.builds, job, path.dirname(file),
+      await publicOf(h.ports.store, c));
   }
   const built = builtFiles(d.builds, job);
   // the whole folder goes in the zip: pictures and styles too

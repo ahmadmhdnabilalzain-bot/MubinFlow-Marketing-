@@ -4,12 +4,14 @@
 // records, where the client's screen reads it.
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { marketingChatKey, marketingClientLine }
+import {
+  marketingChatKey, marketingClientLine, marketingPublicAnswers }
   from "@payroll/contract";
 import { logoEvents, openFact, queueClientMessage, type LogoMakers,
   type ServiceRecords } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { logoSheet } from "./logo-sheet";
+import { publicDoor, wordsOf } from "./public-door";
 import { serviceHost } from "./service-host";
 
 const lib = (f: string) => import(pathToFileURL(path.resolve(
@@ -56,6 +58,9 @@ export async function sheetOfIntake(h: ProdHost, client: string,
       ? st.deliverables.list : [] },
   languagesAsked);
   if (!made.ok) return made;
+  publicDoor(wordsOf(made.sheet), c.ok ? marketingPublicAnswers(
+    [{ status: "handed-over", floor: Object.fromEntries(Object.entries(
+      said.floor).map(([k, value]) => [k, { value }])) }]) : null);
   const rivals = await Promise.all((st.uploads ?? [])
     .filter((u) => u.field === "rivalLogos").map(async (u) => {
       const got = await h.ports.files.read(client, u.ref);

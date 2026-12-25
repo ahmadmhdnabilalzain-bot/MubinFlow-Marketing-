@@ -50,6 +50,7 @@ import { bidderOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
+import { publicOf } from "./public-door";
 
 /** What a host that joins a platform adds; none is set in production
  * before the owner opens the platforms (4uo, 4lh). */
@@ -251,6 +252,7 @@ Promise<CreativeMaker> {
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
+    allowed: (c) => publicOf(h.ports.store, c),
     media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
   h.time.iso);

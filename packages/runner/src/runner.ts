@@ -61,6 +61,9 @@ export type RunnerConfig = {
   /** The jobs folder of the usage gateway (LEDGER 4la): every paid
    * call a run makes is metered under the task's job and step. */
   jobsRoot?: string;
+  /** The client's own confirmed answers this task's seat reads; the
+   * host gives `storedAnswers`. */
+  answers?: (t: MarketingTask) => Promise<string>;
   /** The services of the job (`org/services.json` ids), or a lookup
    * of them for a task: the agent opens only the packs that serve them
    * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
@@ -207,6 +210,11 @@ function scopeOf(services: readonly string[], t: MarketingTask) {
     artifact: t.artifact, step: t.step });
 }
 
+const answersOf = async (cfg: RunnerConfig, t: MarketingTask) => {
+  const said = await cfg.answers?.(t);
+  return said ? `\n\n${said}` : "";
+};
+
 async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   agent: AgentFile, t: MarketingTask,
   host: Parameters<MarketingRunner["run"]>[1]["tools"],
@@ -233,7 +241,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
   const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
     buildFirstMessage(cfg.root, t, stepPreload(know, t,
-      artifactInfo(cfg.root, t.artifact)))}`;
+      artifactInfo(cfg.root, t.artifact)))}${
+    await answersOf(cfg, t)}`;
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);
   // a talk turn reaches no paid search either
