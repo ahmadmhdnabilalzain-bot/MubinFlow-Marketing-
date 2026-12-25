@@ -227,11 +227,8 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   or more.
 - State: partly built
 - Taught in: templates/community-rules.md, playbooks/write-community-rules.md,
-  checklists/community-rules-review.md,
-  playbooks/run-an-advocate-programme.md,
-  playbooks/source-and-brief-ugc-creators.md,
-  playbooks/warm-up-and-follow-through.md,
-  examples/community-rules-daleel.md,
+  checklists/community-rules-review.md, playbooks/run-an-advocate-programme.md,
+  playbooks/warm-up-and-follow-through.md, examples/community-rules-daleel.md,
   frameworks/building-a-brand-community.md
 - Backed by: skills/community/templates/community-rules.md,
   skills/community/checklists/community-rules-review.md,

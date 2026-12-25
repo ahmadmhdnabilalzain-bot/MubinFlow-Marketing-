@@ -49,7 +49,7 @@
       "dir": "skills/social-media-manager/playbooks",
       "file": "scheduling-service.md",
       "text": [
-        "- No email marketing and no replies to comme"
+        "- No mail campaigns and no replies to comme"
       ],
       "services": ["social-content"],
       "reason": "states the 4uo split: replies are the ads service's"

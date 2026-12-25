@@ -100,8 +100,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Pass line: no contradiction left; each change traces to a comment;
   round count recorded; rubric level 3.
 - State: partly built
-- Backed by: packages/marketing/tests/marketing/services/rounds-meter.test.ts,
-  skills/account-manager/playbooks/feedback-rounds.md,
+- Backed by: skills/account-manager/playbooks/feedback-rounds.md,
   skills/account-manager/frameworks/feedback-translation.md
 - Taught in: rounds in `feedback-rounds.md`; reading vague or opposed comments
   in `feedback-translation.md`.
@@ -178,8 +177,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   changes no price, offers only a smaller order; rubric level 3.
 - State: partly built
 - Backed by: skills/account-manager/frameworks/stakeholder-mapping.md,
-  skills/account-manager/frameworks/negotiation-scope.md,
-  skills/account-manager/examples/account-plan-daleel.md
+  skills/account-manager/frameworks/negotiation-scope.md
 - Taught in: who decides in `stakeholder-mapping.md`; trades in
   `negotiation-scope.md`; the worked plan in `account-plan-daleel.md`.
 - Gap: no scored run; no live negotiation trial.
@@ -224,8 +222,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Backed by: packages/engine/src/marketing/silence.ts,
   packages/engine/src/marketing/silence-action.ts,
   packages/engine/tests/marketing/silence.test.ts,
-  packages/engine/tests/marketing/silence-action.test.ts,
-  packages/marketing/tests/marketing/services/rounds-meter.test.ts
+  packages/engine/tests/marketing/silence-action.test.ts
 - Taught in: sign-off in `deliverable-signoff.md` and the review checklists;
   response windows and the trail in `approvals-trail.md`; strategy approval in
   `present-strategy.md`.

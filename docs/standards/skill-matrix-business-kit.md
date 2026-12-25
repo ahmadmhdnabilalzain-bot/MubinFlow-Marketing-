@@ -42,31 +42,31 @@ a person checked anything.
 ## What the pack now teaches, and where
 
 - The idea, the default and the two builds: `SKILL.md`,
-  `playbooks/find-the-direction.md` (rows K18, K12).
+  `playbooks/find-the-direction.md` (rows K17, K11).
 - Reading the studied library: `frameworks/studied-profiles.md`,
-  `frameworks/studied-cards.md` (K12, K18).
+  `frameworks/studied-cards.md` (K11, K17).
 - Pacing and laying out the profile:
   `playbooks/write-the-company-profile.md`,
-  `frameworks/profile-core-order.md`, the sector files (K04).
+  `frameworks/profile-core-order.md`, the sector files.
 - The card as an object: `playbooks/make-the-business-card.md`
   (K03). The old card and brochure libraries stay as production notes
   for stock, finish and print lines, read after the direction (K03,
-  K04, K14).
+  K13).
 - Arabic set as Arabic and justified by kashida:
-  `frameworks/arabic-setting-and-kashida.md` (K05, K19).
+  `frameworks/arabic-setting-and-kashida.md` (K04, K18).
 - Everything else (sheet, gate, vCard and QR, stationery, deck,
   signature, stamp, signage, sources, hand-off, changes) is as
   version 1; the rows below keep it.
 
 Round 56 changes: the HTML and CSS writer with shaped Arabic and
-kashida is built and tested (K05, K19); two rows are added (K18, K19);
+kashida is built and tested (K04, K18); two rows are added (K17, K18);
 the reference set is the studied library; the Arabic read-back runs on
-a rendered page in a test (K13). Nothing here says a person checked
+a rendered page in a test (K12). Nothing here says a person checked
 anything: wording and files are checked by automated readers.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
+Built: 3 rows. Partly built: 11. Not built: 4. Rows: 18.
 
 ## Rows
 
@@ -136,30 +136,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   and 18 print tests). The 4 of 5 craft
   score needs an automated reader (key, 4eg); no printer proof. Size M.
 
-### K04. Company profile and brochure
-
-- Mastery: a profile that reads as a leading studio's: a clear order
-  by sector, set text with real hierarchy, no wall of copy.
-- Proof task: build the profile for a trade and a health fixture and
-  compare the pages with three reference profiles, side by side.
-- Measured by: the kit review sheet (concept, craft, order) by a
-  reviewer who did not build it; typeset tests for fit.
-- Pass line: sections follow the sector order; zero overflow; the
-  reviewer scores 4 of 5 or more on each of concept and craft.
-- State: partly built
-- Backed by: packages/business-kit/src/profile-pdf.ts,
-  packages/business-kit/src/typeset.ts,
-  packages/business-kit/tests/typeset.test.ts,
-  skills/business-kit/playbooks/write-the-company-profile.md,
-  packages/business-kit/src/takumi-profile.ts,
-  skills/business-kit/frameworks/profile-core-order.md,
-  skills/business-kit/frameworks/studied-profiles.md,
-  skills/business-kit/frameworks/brochure-library.md
-- Gap: Sector order and fit are tested (typeset tests pass). The PDF sets its
-  text as outlines, so it has no copyable text layer (K16). Craft is not
-  scored; the brochure library has no writer beyond the profile. Size L.
-
-### K05. Bilingual editions, Arabic first-class
+### K04. Bilingual editions, Arabic first-class
 
 - Mastery: Arabic is set natively, not mirrored: joins kept, digits
   apart, direction right at paragraph and run level, frames mirrored.
@@ -185,7 +162,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   arabic-check or reader-panel; every Arabic line stays
   attested-usage-pending in the manifest. Size M.
 
-### K06. Slide deck
+### K05. Slide deck
 
 - Mastery: a deck with a real master and named layouts that the
   client can edit, with text that splits to fit, not shrink.
@@ -203,7 +180,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   PowerPoint or Slides (no such app on the host) and design is not scored.
   Size M.
 
-### K07. vCard and QR that scan
+### K06. vCard and QR that scan
 
 - Mastery: a contact code that reads back to the exact payload, large
   enough, dark on light, with a quiet zone.
@@ -221,7 +198,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Gap: None for the code (qr and vcard tests pass, decode equals payload). A
   phone camera read is not part of the test.
 
-### K08. Email signature
+### K07. Email signature
 
 - Mastery: a signature that survives Outlook, Gmail and Apple Mail:
   table layout, inline style, alt text, small, Arabic block right to
@@ -241,7 +218,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   no check for tracked links yet. No mail client render is recorded; the host
   has none. Size M.
 
-### K09. Editable sources
+### K08. Editable sources
 
 - Mastery: the client's designer gets files they can edit: IDML with
   named swatches and styles, fonts by name only, bleed set.
@@ -259,25 +236,22 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   checked (idml tests pass). No layout application has opened one; that needs
   an InDesign or Affinity connection. Size M.
 
-### K10. Invoice, quotation, stamp, signage and social kit
+### K09. Stamp and social kit
 
-- Mastery: the rest of the kit: a UAE tax invoice and quotation
-  template, a stamp, signage artwork, social and WhatsApp sizes.
+- Mastery: the rest of the kit: a stamp, social and WhatsApp sizes.
 - Proof task: produce each from the fixture sheet and run the sheet's
   own checks (tax invoice fields, stamp size, sign proportions).
 - Measured by: the kit review sheet; no writer exists to test.
 - Pass line: each item has its file and passes its row on the review
   sheet at 4 of 5 or more; none is promised that is not made.
 - State: not built
-- Backed by: skills/business-kit/playbooks/make-signage-artwork.md,
-  skills/business-kit/playbooks/make-invoice-and-quotation.md,
-  skills/business-kit/playbooks/make-the-stamp-artwork.md,
+- Backed by: skills/business-kit/playbooks/make-the-stamp-artwork.md,
   skills/business-kit/playbooks/make-social-and-whatsapp-kit.md
 - Gap: Confirmed by search: business-kit writes no invoice, quotation, stamp,
   signage or social file (the sheet holds stamp wording only); brand-kit
   social.ts makes avatars, not a social kit. Packs only. Size L.
 
-### K11. Print hand-off and printer sheet
+### K10. Print hand-off and printer sheet
 
 - Mastery: files named, checked and sent with the printer's own
   sheet; CMYK stated honestly as a starting point.
@@ -296,7 +270,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   PDF/X-3 files are made through Ghostscript and say no validator has passed
   them. No validator and no printer acceptance. Size M.
 
-### K12. Design craft against leading studios
+### K11. Design craft against leading studios
 
 - Mastery: the kit looks like the work of a leading studio in the
   field, not a template filled in.
@@ -316,7 +290,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   direction and a default left. The scored trial of three kits needs
   automated readers (key, 4eg) and has not run. Size L.
 
-### K13. Arabic checked by machine on every kit file
+### K12. Arabic checked by machine on every kit file
 
 - Mastery: Every Arabic line in every file is read back, shaped and read for
   meaning by the automated readers, before it is handed on.
@@ -334,7 +308,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   calls neither on every file, and rasterising a PDF page for arabic-check
   is done by hand (Ghostscript). Size M.
 
-### K14. Stock, finish and the printer request
+### K13. Stock, finish and the printer request
 
 - Mastery: Chooses paper, weight and finish (spot UV, foil, emboss) for the
   use, and writes a request the client sends a UAE printer for a price; we
@@ -350,7 +324,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   skills/business-kit/frameworks/card-library.md
 - Gap: Pack text only; no request writer in business-kit. Size M.
 
-### K15. Changes after sign-off
+### K14. Changes after sign-off
 
 - Mastery: A change to one signed fact rebuilds only the files it touches and
   shows exactly what changed.
@@ -365,7 +339,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Gap: Every file has a hash, so a diff is possible; no code compares two
   manifests or demands a fresh sign-off. Size S.
 
-### K16. Text layer and accessibility of the PDF
+### K15. Text layer and accessibility of the PDF
 
 - Mastery: A client can select, copy and search the text of the profile and
   letterhead, and a reader can open it with a screen reader.
@@ -381,7 +355,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   no text layer, no tags and no language. The DOCX carries real styles. Size
   L.
 
-### K17. Regulated sectors
+### K16. Regulated sectors
 
 - Mastery: Knows what a health, real estate, finance or education client may
   not print, and holds it until the authority's wording is on file.
@@ -397,7 +371,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Gap: Health needs a compliance sign; the gate does not use the engine's
   sector rules or the permit formats for real estate or finance. Size M.
 
-### K18. Finding the idea and leaving the default
+### K17. Finding the idea and leaving the default
 
 - Mastery: states the average version of the job, writes six to ten
   one-line directions, builds two, and picks the stronger for a reason
@@ -419,7 +393,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Gap: Pack and evals only; no code builds a direction. The scored run needs
   the key (4eg) and has not happened. Size M.
 
-### K19. Justified Arabic by kashida
+### K18. Justified Arabic by kashida
 
 - Mastery: fills a justified Arabic column at chosen joins, never by
   stretched spaces or letter-spacing, and leaves names alone.

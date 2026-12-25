@@ -5323,24 +5323,9 @@
    "segment": "craft"
   },
   {
-   "match": "docs/standards/skill-matrix-crm-email",
-   "services": [
-    "social-campaigns"
-   ],
-   "segment": "craft"
-  },
-  {
    "match": "docs/standards/skill-matrix-trends",
    "services": [
     "social-content",
-    "social-campaigns"
-   ],
-   "segment": "craft"
-  },
-  {
-   "match": "docs/standards/skill-matrix-app-marketing",
-   "services": [
-    "website",
     "social-campaigns"
    ],
    "segment": "craft"

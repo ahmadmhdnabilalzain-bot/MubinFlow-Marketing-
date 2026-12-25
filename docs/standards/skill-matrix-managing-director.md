@@ -32,7 +32,7 @@ review" and "finance reader" of earlier rows are automated readers.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
+Built: 1 row. Partly built: 8. Not built: 1. Rows: 10.
 
 ## Rows
 
@@ -49,10 +49,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
   discount is refused by the engine (`no-discount`); the reply offers
   a smaller package; rubric level 3.
 - Taught in: playbooks/pricing-and-packaging.md,
-playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
-  frameworks/ai-agency-pricing.md,
-  templates/proposal.md (the owner's fixed price;
-  the package changes, never the price)
+  playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
+  frameworks/ai-agency-pricing.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/proposal-price.ts,
   packages/engine/tests/marketing/proposal.test.ts,
@@ -83,34 +81,7 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   packages/engine/tests/marketing/agency-margin.test.ts,
   skills/managing-director/frameworks/agency-economics.md
 
-### MD03. Monthly review and account health
-
-- Mastery: reads money first, then margin, concentration and churn risk,
-  and states what to do, not only the figures. Work is paid before it
-  starts, so no invoice is chased.
-- Proof task: run the monthly review on the scorecard example and on a
-  fixture account with a falling score.
-- Measured by: engine health tests; evals scenario 3.
-- Pass line: a clean account scores 100 and opens nothing; a low score
-  opens an escalation; rubric level 3.
-- Taught in: playbooks/monthly-agency-review.md, templates/agency-scorecard.md,
-  examples/scorecard-example.md, checklists/monthly-review-checks.md,
-  playbooks/client-report-review.md
-- State: partly built
-- Backed by: packages/engine/src/marketing/health-score.ts,
-  packages/engine/tests/marketing/health.test.ts,
-  skills/managing-director/playbooks/monthly-agency-review.md,
-  skills/managing-director/templates/agency-scorecard.md
-- Gap: the score is proven; the reading of causes has no scored run.
-  Newer code now computes the ops-review and scorecard figures from
-  the task log (agency-flow, agency-load, agency-margin) and checks a
-  written figure against them (agency-check, 3 test files, pass).
-  No agent tool calls any of it: the agent writes figures it cannot
-  compute, and the check is not in the run. The code still holds an
-  invoice chase at day 15, which paid-in-advance work makes idle.
-- Reference: Kaplan and Norton balanced scorecard; Maister utilisation.
-
-### MD04. Pitch qualification and new business
+### MD03. Pitch qualification and new business
 
 - Mastery: qualifies on budget, authority, need and process; declines
   or reshapes a bad pitch; never writes free strategy.
@@ -128,26 +99,7 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   evals/managing-director/rubric.md
 - Gap: no scored run; no trial against a real enquiry set.
 
-### MD05. Proposals and scope of work
-
-- Mastery: a proposal a client can sign: scope, rounds, terms, price,
-  assumptions, what is out, in one clear document.
-- Proof task: write the proposal from the template for the tharwa
-  example and run the proposal checklist.
-- Measured by: skills/managing-director/checklists/proposal-checks.md;
-  engine scope tests for the services in scope.
-- Pass line: every checklist item passes; scope lists only services
-  the platforms can carry; two readers find no unstated cost.
-- Taught in: templates/proposal.md, frameworks/proposal-and-sow-anatomy.md,
-  checklists/proposal-checks.md, examples/proposal-tharwa-advisory.md
-- State: partly built
-- Backed by: skills/managing-director/templates/proposal.md,
-  skills/managing-director/checklists/proposal-checks.md,
-  packages/engine/src/marketing/scope.ts,
-  packages/engine/tests/marketing/scope.test.ts
-- Gap: no blind-reader trial; no signed-off real proposal to compare.
-
-### MD06. Strategy approval and sign-off
+### MD04. Strategy approval and sign-off
 
 - Mastery: approves or returns a strategy against its brief with a
   reason, never by feel; gates work that is not ready.
@@ -167,7 +119,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
   skills/managing-director/checklists/strategy-approval-checks.md
 - Gap: the gate is proven; the quality call of the content is not.
 
-### MD07. Risk, pipeline and cash
+### MD05. Risk, pipeline and cash
 
 - Mastery: a risk register with owners, a pipeline weighted by stage,
   a six-week cash forecast, review dates fixed.
@@ -187,7 +139,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
   balance must hold (funding.ts), both tested; neither is the agency's
   six-week receipts and payments view. Needs L.
 
-### MD08. Client honesty and escalation
+### MD06. Client honesty and escalation
 
 - Mastery: tells a client bad news early, in plain words, with the
   recovery step; routes what it cannot decide to the owner or the client.
@@ -204,7 +156,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
   skills/managing-director/playbooks/escalation-handling.md
 - Gap: the routing is proven; the tone has no scored run.
 
-### MD09. Arabic and Emirati leadership
+### MD07. Arabic and Emirati leadership
 
 - Mastery: runs a relationship by written updates in the client's
   language: who decides, how to say no, how to present. No meeting or call.
@@ -223,7 +175,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 - Gap: dates are proven; the reader-panel trial has not been run and
   tone has no tool.
 
-### MD10. Decision rights and what goes to the owner
+### MD08. Decision rights and what goes to the owner
 
 - Mastery: knows which calls are the agency's and which the owner's:
   public brand, money spent, real people contacted, live data deleted.
@@ -242,7 +194,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 - Gap: routing is proven; the pack's list of owner decisions is not
   compared with the code's list by any check.
 
-### MD11. Media money and transparency
+### MD09. Media money and transparency
 
 - Mastery: media spend is the client's money: held, shown, capped,
   never marked up unseen, and every provider balance is funded before
@@ -264,7 +216,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 - Gap: sums and alarms are proven; no live balance is read; the
   client-facing wording of a spend note has no scored run.
 
-### MD12. UAE company, tax and commercial terms
+### MD10. UAE company, tax and commercial terms
 
 - Mastery: runs the agency's paper to UAE practice: tax invoice
   fields, 5 percent VAT, registration number, e-invoicing coming,
@@ -275,14 +227,11 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
   checklist in the pack.
 - Pass line: net, VAT and gross agree to the fil; pass-through shows
   apart from the fee; every field of the checklist is present.
-- Taught in: uae.md, frameworks/proposal-and-sow-anatomy.md,
-  frameworks/pipeline-and-cash-flow.md, checklists/uae-hiring-and-exit-steps.md,
-  tools.md
+- Taught in: uae.md, frameworks/pipeline-and-cash-flow.md,
+  checklists/uae-hiring-and-exit-steps.md, tools.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/money-views.ts,
-  packages/signup/src/invoice.ts,
-  skills/managing-director/uae.md,
-  skills/managing-director/frameworks/proposal-and-sow-anatomy.md
+  packages/signup/src/invoice.ts, skills/managing-director/uae.md
 - Gap: the sums are proven; no check that an invoice carries each
   required field; no e-invoice output; the terms text has no legal
   review and claims none.

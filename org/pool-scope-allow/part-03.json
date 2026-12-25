@@ -32,26 +32,6 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/out-of-home",
-      "file": "daypart-and-weather.md",
-      "text": [
-        "- When the owner cannot show a working feed:",
-        "- Roadside Dubai face: scheduled versions (2"
-      ],
-      "services": ["social-campaigns"],
-      "reason": "unrelated: feed, playlist, code or calendar schedule"
-    },
-    {
-      "dir": "skills/out-of-home",
-      "file": "worked-examples.md",
-      "text": [
-        "have the owner switch by schedule and feed [",
-        "Decision shown: scheduled versions replace a"
-      ],
-      "services": ["social-campaigns"],
-      "reason": "unrelated: feed, playlist, code or calendar schedule"
-    },
-    {
       "dir": "skills/platform-specs",
       "file": "api-limits.md",
       "text": [

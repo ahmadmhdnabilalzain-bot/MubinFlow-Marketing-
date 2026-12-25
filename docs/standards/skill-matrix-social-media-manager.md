@@ -29,7 +29,7 @@ Tools named: **the engine checks** (`packages/engine`) and **the marketing
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
+Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
 
 ## Rows
 
@@ -228,30 +228,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
   tests skip without client credentials, so no post has been read back from a
   live account.
 
-### SM10. Creator and UGC programme
-
-- Mastery: finds, scores, briefs and pays creators so the work fits the brand
-  and the rights are clean. Not sold: no UGC or influencer order until
-  enough talent is registered (4so).
-- Proof task: score five fixture creators and brief one; check the licence and
-  the disclosure line.
-- Measured by: creator-score in packages/marketing and the creator checklist.
-  Reference: the disclosure rule in skills/social-media-manager/uae.md and
-  the IAB creator economy reports as method.
-- Pass line: the score output names its inputs for every creator; the brief has
-  a usage term and a disclosure line; 0 missing rights fields.
-- State: partly built
-- Backed by: packages/marketing/src/marketing/services/creator-score.ts,
-  packages/marketing/tests/marketing/services/creator-lead.test.ts,
-  packages/engine/src/marketing/preflight-endorsement.ts,
-  skills/social-media-manager/frameworks/creator-scoring.md,
-  skills/social-media-manager/playbooks/creator-and-ugc-programme.md,
-  skills/social-media-manager/checklists/creator-and-shoot-permits.md
-- Gap: scoring is tested (creator-lead.test.ts) and a paid post with no
-  disclosure is held; no real creator data; the brief's usage term and rights
-  fields are not checked by code.
-
-### SM11. Crisis and sensitive moments
+### SM10. Crisis and sensitive moments
 
 - Mastery: sees a spike early, rates its severity, pauses the schedule and holds
   a line until facts are in.
@@ -272,7 +249,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Gap: the detector is tested; the severity rating, the pause and the holding
   line are not code and have had no timed drill with a reader.
 
-### SM12. Taste: work a leading agency would sign
+### SM11. Taste: work a leading agency would sign
 
 - Mastery: the finished post, video and calendar match the craft of the best
   regional and global social work.
@@ -290,7 +267,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Gap: no reference set, no judge run (the key waits, 4eg). The owner rated
   craft low elsewhere; this row is the honest measure.
 
-### SM13. Files to each platform's standard
+### SM12. Files to each platform's standard
 
 - Mastery: every file is made to the platform's own figures so the platform has
   no reason to compress it again, and an off-profile file is refused before it
@@ -309,7 +286,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Gap: closed GOP, the safe zone and the colour matrix are listed as not
   measured; each row carries its read date and goes stale.
 
-### SM14. Daily figures read from the platforms
+### SM13. Daily figures read from the platforms
 
 - Mastery: reads the account's own figures every day into one store, leaves a
   day it could not read out, and never counts it as zero.
@@ -327,7 +304,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Gap: fakes only; no live account has been read; retention fields are not shown
   in a proof. M.
 
-### SM15. Listening and trend use
+### SM14. Listening and trend use
 
 - Mastery: finds what is moving in the client's market, screens it for red
   topics, and uses a trend only when it fits the brand.
@@ -344,7 +321,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Gap: the screen is built; a stop is cleared by a named person today, which 4er
   does not allow: it should rewrite out or leave out. No live trend feed. M.
 
-### SM16. Boosting a post
+### SM15. Boosting a post
 
 - Mastery: puts money behind a post that is already working, within the caller's
   limit, paused until switched on.
@@ -361,7 +338,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Gap: a Facebook page post only; no Instagram, TikTok or LinkedIn boost; fakes
   only. Spend needs the client's signed-in approval. M.
 
-### SM17. AI-made labels by platform
+### SM16. AI-made labels by platform
 
 - Mastery: labels AI-made posts as each platform asks, in the field or by hand,
   and keeps the rule's read date.
@@ -377,7 +354,7 @@ Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 - Gap: 11 of 12 label rules are marked confirm: not yet read on the live page.
   S.
 
-### SM18. One idea, series and the angle log
+### SM17. One idea, series and the angle log
 
 - Mastery: gives each campaign one idea that passes the swap test, turns it
   into series with a fixed part and one variable, and reads and writes the

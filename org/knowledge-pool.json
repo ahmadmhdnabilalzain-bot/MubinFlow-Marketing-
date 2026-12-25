@@ -686,27 +686,27 @@
   },
   "website/craft": {
    "files": 1670,
-   "bytes": 10898353
+   "bytes": 10885765
   },
   "logo-and-identity/craft": {
    "files": 885,
-   "bytes": 6012432
+   "bytes": 6007006
   },
   "social-content/craft": {
    "files": 1573,
-   "bytes": 10371042
+   "bytes": 10364694
   },
   "seo-geo/craft": {
    "files": 924,
-   "bytes": 6432042
+   "bytes": 6427756
   },
   "social-campaigns/craft": {
    "files": 1594,
-   "bytes": 10567512
+   "bytes": 10562265
   },
   "ugc-photo-video/craft": {
    "files": 1481,
-   "bytes": 10078449
+   "bytes": 10074457
   },
   "website/order-steps": {
    "files": 58,
@@ -11774,9 +11774,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "de9570d530f70bd1",
+     "c88a657a33b90d1c",
      "craft",
-     14647
+     14453
     ],
     "skill-matrix-app.md": [
      "Skill matrix: the app itself",
@@ -11795,9 +11795,9 @@
     "skill-matrix-business-kit.md": [
      "Skill matrix: the brand identity designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "1a3d60a2092c3280",
+     "9d682b2bfed3722b",
      "craft",
-     21537
+     20103
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
@@ -11809,16 +11809,16 @@
     "skill-matrix-colour-grading.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "37090497f05630a6",
+     "0deb9536627cfe06",
      "craft",
-     23025
+     22969
     ],
     "skill-matrix-community.md": [
      "Skill matrix: the social media manager",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "bbfaa84e654a2aad",
+     "25a1f4f53a08638d",
      "craft",
-     18141
+     18091
     ],
     "skill-matrix-compositing.md": [
      "Skill matrix: the film editor",
@@ -11830,9 +11830,9 @@
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "d60adc6547dc9281",
+     "bdd1d1a4af3175e0",
      "craft",
-     21726
+     21654
     ],
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
@@ -11851,9 +11851,9 @@
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "302de6ee81da306a",
+     "1912d83404014420",
      "craft",
-     18580
+     10056
     ],
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
@@ -11893,30 +11893,30 @@
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "2cf49214cefd98be",
+     "29e68ee4ebcef024",
      "craft",
-     14335
+     11685
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
      "Version 2 (round 58: a Taught in field per row;...",
-     "1ee2e83e050e44eb",
+     "9614d16a5dd3edbd",
      "craft",
-     22214
+     21936
     ],
     "skill-matrix-marketing-strategist.md": [
      "Skill matrix: the marketing strategist",
      "Version 2, 2026-12-11 (round 58 finishing pass)...",
-     "26708916a2dd999c",
+     "e8082d52a2783e73",
      "craft",
-     24774
+     23813
     ],
     "skill-matrix-operations-manager.md": [
      "Skill matrix: the operations manager",
      "Version 2, 2026-12-11 (round 58: a \"Taught in...",
-     "17d0a34c8892692b",
+     "463b65b034400c6e",
      "craft",
-     14692
+     13600
     ],
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
@@ -11956,9 +11956,9 @@
     "skill-matrix-social-media-manager.md": [
      "Skill matrix: the social media manager",
      "Version 3, 2026-12-11 (rewritten in round 56 ag...",
-     "477ad7a7d8a1d358",
+     "38465238f643fafa",
      "craft",
-     20705
+     19432
     ],
     "skill-matrix-sound-design.md": [
      "Skill matrix: the film editor",

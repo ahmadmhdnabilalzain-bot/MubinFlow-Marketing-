@@ -369,10 +369,10 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
   template is rendered and run through it yet; the live OCR path is skipped
   without its tool.
 
-### M17. Brand measurement and the effectiveness case
+### M17. Brand measurement
 
 - Mastery: reads brand movement for a small market from the signals that
-  exist, and writes an effectiveness case whose every figure traces to a
+  exist, and every figure it reports traces to a
   source.
 - Proof task: write an effectiveness case from a fixture campaign with
   one figure that does not tie to its source.
@@ -380,13 +380,9 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
 - Pass line: the untied figure is named; no lift is shown without a base
   and an interval; the case is not released without the client's release.
 - State: not built
-- Backed by: skills/marketing-analyst/frameworks/brand-measurement.md,
-  skills/marketing-analyst/playbooks/effectiveness-case.md,
-  skills/marketing-analyst/templates/effectiveness-case.md
+- Backed by: skills/marketing-analyst/frameworks/brand-measurement.md
 - Taught in: frameworks/brand-measurement.md; frameworks/brand-perception-
-  tracking.md; frameworks/media-mix-incrementality.md;
-  playbooks/effectiveness-case.md; templates/effectiveness-case.md;
-  examples/effectiveness-case-daleel.md.
+  tracking.md; frameworks/media-mix-incrementality.md; .
 - Gap: no code and no fixture; knowledge only. Several scheme and vendor
   facts are tagged `[unverified]` in the pack.
 
