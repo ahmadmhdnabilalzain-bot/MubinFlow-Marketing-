@@ -3,8 +3,12 @@
 // is the engine's (talks.ts); here the talk is written with the store.
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, type MarketingTalk,
+  marketingSaid,
+  marketingTalkActed, marketingTalkAgain,
+  marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkOpen, marketingTalkRule, marketingTalkUnclear,
+  marketingTalkVague,
+  type MarketingTalk,
   type MarketingTalkStart,
 } from "@payroll/engine/marketing";
 import {
@@ -13,7 +17,7 @@ import {
 import { marketingKeyedId } from "./common";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow } from "./talks";
-import { marketingToldCut } from "./told-cut";
+import { marketingTalkHeldAlarm } from "./talks-held";
 
 type At = { now: string; period: string };
 
@@ -23,13 +27,17 @@ export const marketingTalkPeriod = async (
   await marketingPeriodAt(store, client, marketingGulfDay(now))
     ?? marketingDayPeriodKey(marketingGulfDay(now));
 
-/** A matter already decided by the other side: the talk opens answered
- * and the opener is given the task to confirm it. Told once. */
+/** A matter told to the other side: with its words the talk opens
+ * answered and the opener is given the task to confirm it; with none it
+ * opens as a question still to be answered. Told once. */
 export async function marketingTalkTell(store: MarketingStore,
-  i: MarketingTalkStart & { answered: string }, at: At) {
-  const talk = marketingTalkOpen({ ...i,
-    question: marketingToldCut(i.question, 400),
-    answered: marketingToldCut(i.answered, 600) }, at.now);
+  i: Omit<MarketingTalkStart, "answered">
+    & { answered?: string | undefined }, at: At) {
+  const { answered, ...start } = i;
+  const talk = marketingTalkOpen({ ...start,
+    question: marketingSaid(i.question),
+    ...answered === undefined ? {}
+      : { answered: marketingSaid(answered) } }, at.now);
   return store.transaction(talk.client, async (tx) => {
     const made = await tx.create(talk.client, "consult", talk);
     if (!made.ok) {
@@ -48,17 +56,30 @@ export type MarketingBuildCheck = { client: string; job: string;
  * reviewer passes it: that pass is the confirmation. A talk gone up is
  * ruled, and each side confirms in its own words (`by`). */
 export type MarketingBuildMove =
-  "asked" | "made" | "passed" | "ruled" | "confirmed";
+  "asked" | "made" | "passed" | "ruled" | "confirmed" | "unclear";
 
 const next = (t: MarketingTalk, i: MarketingBuildCheck,
-  move: MarketingBuildMove, words: string, by: string) => {
+  move: MarketingBuildMove, words: string, by: string,
+  stands?: boolean) => {
+  // after "does not stand" the maker's word is no act: only the
+  // reviewer's pass on the site as it then stands is
+  if (move === "passed" && marketingTalkDue(t)) {
+    return marketingTalkActed(t,
+      { event: "the reviewer passed the change then on record" }, i.now);
+  }
   if (move === "made") {
     return marketingTalkAnswer(t, i.maker, words, i.now);
+  }
+  // a ruling that does not say whether the work stands, counted
+  if (move === "unclear") {
+    return { ok: true as const, talk: marketingTalkVague(t, by, i.now) };
   }
   if (move === "asked") {
     return marketingTalkAgain(t, i.reviewer, words, i.now);
   }
-  if (move === "ruled") return marketingTalkRule(t, by, words, i.now);
+  if (move === "ruled") {
+    return marketingTalkRule(t, by, words, i.now, stands);
+  }
   return marketingTalkConfirm(t, move === "passed" ? i.reviewer : by,
     words, i.now);
 };
@@ -81,9 +102,13 @@ const inJob = (tx: Tx, job: string): Tx => ({ ...tx,
  * up gets its tasks: the ruler's, then each side's. */
 export async function marketingBuildTalk(store: MarketingStore,
   i: MarketingBuildCheck, move: MarketingBuildMove, said: string,
-  by = i.reviewer) {
+  by = i.reviewer, stands?: boolean) {
+  if (move === "ruled" && typeof stands !== "boolean") {
+    return marketingRefuse("invalid-input",
+      "a ruling says whether the work stands: true or false");
+  }
   const id = marketingBuildTalkId(i.client, i.job, i.round);
-  const words = marketingToldCut(said, move === "asked" ? 400 : 600);
+  const words = marketingSaid(said);
   const period = await marketingTalkPeriod(store, i.client, i.now);
   return store.transaction(i.client, async (tx) => {
     const got = await tx.get(i.client, "consult", id);
@@ -95,15 +120,25 @@ export async function marketingBuildTalk(store: MarketingStore,
         to: i.maker, question: words, jobNumber: i.job }, i.now));
       return made.ok ? marketingOk({}) : made;
     }
-    const m = next(got.record, i, move, words, by);
+    const m = next(got.record, i, move, words, by, stands);
     if (!m.ok) return marketingOk({});
-    if (m.talk.ruler === undefined) {
+    // two askings and still no word on it: the account manager is told
+    if (move === "unclear" && marketingTalkUnclear(m.talk, by)
+      && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
+        i.client, m.talk, `${by} did not say whether the change `
+        + "stands; the order is held", i.now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+    if (m.talk.ruler === undefined || move === "unclear") {
       const w = await tx.replace(i.client, "consult", m.talk, got.version);
       return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
         w.message);
     }
-    const bad = await marketingTalkFollow(inJob(tx, i.job), m.talk, got.version,
-      { now: i.now, period });
+    // the seat that moved has nothing left on its own task
+    const moved = move === "confirmed" && by === got.record.asker
+      ? got.record.askerTask : got.record.consultTask;
+    const bad = await marketingTalkFollow(inJob(tx, i.job), m.talk,
+      got.version, { now: i.now, period, moved });
     return bad ?? marketingOk({});
   });
 }

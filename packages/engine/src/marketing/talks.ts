@@ -6,7 +6,8 @@
 // cancelled task hands the matter back to the opener, to be confirmed or
 // opened again from the start.
 import {
-  MARKETING_TALK_ROUNDS, marketingSeatsAbove, type MarketingConsult,
+  MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
+  MARKETING_TALK_RULING_ASKS, marketingSeatsAbove, type MarketingConsult,
   type MarketingTalkChannel, type MarketingTalkTurn,
 } from "@payroll/contract";
 
@@ -79,14 +80,30 @@ function since(t: MarketingTalk): MarketingTalkTurn[] {
 export const marketingTalkRuled = (t: MarketingTalk) =>
   since(t).some((x) => x.kind === "ruling");
 
-/** Who has confirmed since the ruling. */
-function acked(t: MarketingTalk): string[] {
+/** The turns that answer the ruling in force: those after the last. */
+function replies(t: MarketingTalk): MarketingTalkTurn[] {
   const now = since(t);
-  // a ruling given again is confirmed again
-  const at = now.map((x) => x.kind).lastIndexOf("ruling");
-  return now.slice(at + 1).filter((x) => x.kind === "confirm")
-    .map((x) => x.by);
+  return now.slice(now.map((x) => x.kind).lastIndexOf("ruling") + 1);
 }
+
+/** Who has said this of the ruling in force. */
+const said = (t: MarketingTalk, kind: MarketingTalkTurn["kind"]) =>
+  replies(t).filter((x) => x.kind === kind).map((x) => x.by);
+
+/** The sides that said no to the ruling in force: none of them is asked
+ * again until there is a new one. */
+export const marketingTalkNoes = (t: MarketingTalk) =>
+  marketingTalkRuled(t) ? said(t, "again") : [];
+
+/** A no the manager still owes an answer: each is a round, and after the
+ * last round the talk holds as it is. */
+export const marketingTalkNoDue = (t: MarketingTalk) => {
+  const now = since(t);
+  const retried = now.map((x) => x.kind === "event" && x.text === RETRY)
+    .lastIndexOf(true);
+  return marketingTalkNoes(t).length > 0 && now.slice(retried + 1)
+    .filter((x) => x.kind === "ruling").length < MARKETING_TALK_ROUNDS;
+};
 
 /** The agents whose move the talk waits for; [] when it has ended. */
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
@@ -94,7 +111,7 @@ export function marketingTalkWaits(t: MarketingTalk): Agent[] {
   if (t.ruler !== undefined) {
     if (!marketingTalkRuled(t)) return [t.ruler];
     // one who opened the talk and decided it confirms nothing of their own
-    const have = acked(t);
+    const have = said(t, "confirm");
     return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a)
       && !(a === t.asker && a === t.ruler));
   }
@@ -182,14 +199,74 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
 
 export function marketingTalkRule(t: MarketingTalk, by: string,
   text: string, at: string, stands?: boolean): MarketingTalkMove {
-  if (t.ruler === undefined || marketingTalkRuled(t)) {
+  if (t.ruler === undefined
+    || (marketingTalkRuled(t) && !marketingTalkNoDue(t))) {
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
-  return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
+  // a new ruling says for itself whether the work stands
+  const { stands: _, ...was } = t;
+  return yes({ ...add(was, t.ruler, "ruling", text, at), state: "answered",
     answer: text, answeredAt: at,
     ...(stands === undefined ? {} : { stands }) });
 }
+
+const SILENT = "gave no words when asked";
+const RETRY = "another try was asked for";
+const UNCLEAR = "ruled without saying whether the work stands";
+
+/** How often `fact` is on record of `who`, since the last answer, ruling
+ * or try again. */
+function noted(t: MarketingTalk, who: string, fact: string): number {
+  const now = since(t);
+  const from = now.map((x) => x.kind === "answer" || x.kind === "ruling"
+    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
+  return now.slice(from + 1).filter((x) => x.kind === "event"
+    && x.text === `${who} ${fact}`).length;
+}
+
+/** `who` said nothing as often as allowed: not called again. */
+export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
+  noted(t, who, SILENT) >= MARKETING_TALK_ASKS;
+
+/** The ruler was asked as often as allowed and never said whether the
+ * work stands: the talk waits for a person. */
+export const marketingTalkUnclear = (t: MarketingTalk, by: string) =>
+  noted(t, by, UNCLEAR) >= MARKETING_TALK_RULING_ASKS;
+
+/** The seats a talk is held for by their silence. */
+export const marketingTalkSilenced = (t: MarketingTalk): Agent[] =>
+  marketingTalkWaits(t).filter((who) => marketingTalkSilent(t, who));
+
+/** Kept on an open talk and on one whose ruling waits to be acted on. */
+const note = (t: MarketingTalk, about: string, fact: string, at: string) =>
+  marketingTalkDue(t) ? add(t, about as Agent, "event", fact, at)
+    : marketingTalkEvent(t, about, fact, at);
+
+/** One asking that brought no words, on record. */
+export const marketingTalkUnheard = (t: MarketingTalk, who: string,
+  at: string) => note(t, who, `${who} ${SILENT}`, at);
+
+/** One ruling that did not say whether the work stands, on record. */
+export const marketingTalkVague = (t: MarketingTalk, by: string,
+  at: string) => note(t, by, `${by} ${UNCLEAR}`, at);
+
+/** A note of the record's own, never a seat's matter. */
+export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
+  x.kind === "event" && (x.text === RETRY
+    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`));
+
+/** "Try again": every seat may be asked afresh, within the same limits.
+ * Words said with it are filed as their speaker's own turn. */
+export const marketingTalkRetry = (t: MarketingTalk, at: string,
+  said?: { by: string; words: string }): MarketingTalk => {
+  const next = note(t, t.asker, RETRY, at);
+  return said ? add(next, said.by as Agent, "ask", said.words, at) : next;
+};
+
+/** How often a held talk has been released. */
+export const marketingTalkRetries = (t: MarketingTalk): number =>
+  since(t).filter((x) => x.kind === "event" && x.text === RETRY).length;
 
 /** The ruler's answer to a question on the ruling: the ruling as it now
  * is. What stood before stays part of it, and both sides confirm it. */
@@ -238,6 +315,43 @@ export function marketingTalkStopped(t: MarketingTalk,
   if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
   const next = add(t, t.to, "event", "The ruling stopped this work.", at);
   return yes({ ...next, stopped: at });
+}
+
+const FILED = "filed for the asker to read: ";
+
+/** A new version of the ruled work is filed and the asker has not said
+ * yet whether it does what was ruled. */
+export function marketingTalkFiled(t: MarketingTalk): boolean {
+  let filed = false;
+  for (const x of t.turns ?? []) {
+    if (x.kind === "event" && x.text.startsWith(FILED)) filed = true;
+    else if (x.by === t.asker) filed = false;
+  }
+  return filed && marketingTalkDue(t);
+}
+
+export function marketingTalkFile(t: MarketingTalk, what: string,
+  at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  return yes(add(t, t.to, "event", FILED + what, at));
+}
+
+/** The asker read it: only a yes, in own words, is the act. */
+export function marketingTalkRead(t: MarketingTalk, by: string,
+  good: boolean, text: string, at: string): MarketingTalkMove {
+  if (!marketingTalkFiled(t) || by !== t.asker) {
+    return no(`nothing filed waits for ${by}`);
+  }
+  const next = add(t, t.asker, good ? "confirm" : "answer", text, at);
+  return yes(good ? { ...next, acted: at } : next);
+}
+
+/** How often the asker has not accepted what was filed. */
+export function marketingTalkUnmet(t: MarketingTalk): number {
+  const from = t.turns.findIndex((x) => x.kind === "event"
+    && x.text.startsWith(FILED));
+  return from < 0 ? 0 : t.turns.slice(from)
+    .filter((x) => x.by === t.asker && x.kind === "answer").length;
 }
 
 /** The talk goes up before its third round, where the client may not be

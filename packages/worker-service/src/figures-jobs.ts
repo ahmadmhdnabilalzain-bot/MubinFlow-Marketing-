@@ -20,7 +20,7 @@ import { dayPlus, gulfDay } from "./figures-time";
 import type { JobPorts, JobResult } from "./types";
 
 const fail = (code: "not-connected" | "failed", message: string):
-JobResult => ({ ok: false, code, message: message.slice(0, 280) });
+JobResult => ({ ok: false, code, message: message });
 
 /** Codes a retry cannot mend today: the platform cannot be read at all.
  * Kept as a day not read with its reason, once, and not tried again
@@ -116,8 +116,8 @@ async function readDay(d: FigureDeps, client: string, platform: string,
   }
   const record = why || got === undefined
     ? { client, platform: p, day, state: "failed" as const, failure: {
-      code: (why?.code ?? "no-row").slice(0, 60), reason: (why?.reason
-        ?? "no figures").slice(0, 300), attempts }, readAt, source: via(p) }
+      code: (why?.code ?? "no-row"), reason: (why?.reason
+        ?? "no figures"), attempts }, readAt, source: via(p) }
     : { client, platform: p, day, state: "read" as const,
       figures: got.figures,
       ...(got.derived ? { derived: got.derived } : {}),
@@ -129,7 +129,7 @@ async function readDay(d: FigureDeps, client: string, platform: string,
   const text = `${platform} ${day}: ${why.reason}`;
   // a platform that cannot be read at all is a day not read, once
   return CANNOT.includes(why.code) || why.code === "no-totals"
-    ? { ok: true, note: `not read: ${text}`.slice(0, 280) }
+    ? { ok: true, note: `not read: ${text}` }
     : fail("failed", text);
 }
 
@@ -165,12 +165,12 @@ async function readPost(d: FigureDeps, client: string, post: string,
     postedAt, mark, dueAt, readAt, source: via(p.platform) };
   await upsert(d.store, client, "post-reading", key, why
     ? { ...base, state: "failed" as const, failure: { code:
-      why.code.slice(0, 60), reason: why.reason.slice(0, 300), attempts } }
+      why.code, reason: why.reason, attempts } }
     : { ...base, state: "read" as const, figures: figures! });
   if (why) {
     return CANNOT.includes(why.code)
       ? { ok: true, note: `not read: ${p.platform}: ${why.reason}`
-        .slice(0, 280) } : fail("failed", `post ${post} ${mark}: `
+ } : fail("failed", `post ${post} ${mark}: `
         + why.reason);
   }
   if (mark === "72h") await afterPost72(d, client, post);

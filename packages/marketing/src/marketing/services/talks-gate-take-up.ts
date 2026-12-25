@@ -2,9 +2,13 @@
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
 import {
-  marketingTalkForced, marketingTalkUp, type MarketingTalkSeats,
+  marketingTalkDue, marketingTalkForced, marketingTalkUp,
+  type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
+import {
+  marketingTalkHeldAlarm, marketingTalksHeldTold,
+} from "./talks-held";
 import { marketingStoreTalks } from "./talks-n";
 
 const GATE = ["reader-panel", "arabic-approve"];
@@ -17,7 +21,8 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
   Promise<number> {
   const l = await store.list(client, "consult", (c) =>
     GATE.includes(c.channel as string)
-    && c.state !== "confirmed" && Date.parse(now)
+    && (c.state !== "confirmed" || marketingTalkDue(c as MarketingTalk))
+    && Date.parse(now)
       - Date.parse(c.turns.at(-1)!.at) >= MARKETING_GATE_TALK_LEFT_MS);
   if (!l.ok) throw new Error(l.message);
   const shelf = marketingStoreTalks(store, client);
@@ -26,11 +31,23 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
     try {
       const t = await shelf.get(record.id);
       if (t === undefined) continue;
-      await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,
-        () => now, shelf.put));
-      done += 1;
+      // ruled already: only the writer can act, with a new version
+      if (!marketingTalkDue(t)) {
+        await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,
+          () => now, shelf.put));
+        done += 1;
+      }
     } catch (x) {
       failed = `${record.id}: ${String(x)}`;
+    }
+    const after = await shelf.get(record.id);
+    // no run is left to send the text back: the account manager hears
+    if (after && marketingTalkDue(after)) {
+      await marketingTalkHeldAlarm(store, client, after,
+        `release gate: ${after.to} owes the change the ruling asked`, now);
+    } else if (after) {
+      await marketingTalksHeldTold(store, client, [after], "release gate",
+        now);
     }
   }
   if (failed) throw new Error(`a gate talk was not finished: ${failed}`);

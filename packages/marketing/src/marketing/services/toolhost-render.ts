@@ -131,7 +131,7 @@ async function call(c: Ctx): Promise<MarketingToolAnswer> {
   if (!r.ok) {
     await end(c, r.code === "render-refused" ? "refused" : "failed");
     return r.code === "render-refused" ? marketingToolNo("render-refused",
-      `the render service says: ${r.message.slice(0, 500)}`)
+      `the render service says: ${r.message}`)
       : marketingToolNo("not-connected", `no render was made (${r.code})`,
         "unavailable");
   }

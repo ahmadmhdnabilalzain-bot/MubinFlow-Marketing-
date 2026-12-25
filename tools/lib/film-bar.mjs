@@ -10,7 +10,8 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { heldError } from './held-row.mjs';
 import { tellHeld } from './people-takes.mjs';
-import { LATER, keepJson, readKept, settle } from './talks.mjs';
+import { LATER, keepJson, readKept, settle, talkProblems }
+  from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
 export const BAR_FILE = fileURLToPath(new URL('../../org/film-bar.json',
@@ -69,7 +70,7 @@ async function barTalk({ record, out, bar, d, save }) {
       return words ? { settled, words } : LATER;
     },
     // only a remade film answers: the same one again waits for its maker
-    again: async (open, t) => {
+    again: async (_open, t) => {
       if (t.turns.some((x) => x.kind === 'event'
         && x.text.includes(film))) {
         throw held(barFault(record, out, bar));
@@ -82,7 +83,8 @@ async function barTalk({ record, out, bar, d, save }) {
     }),
     // a remade film alone meets no ruling: the talk stays the open one
     act: async () => LATER });
-  return ruledText(talk) || undefined;
+  return { open: talkProblems([talk])[0],
+    ruling: ruledText(talk) || undefined };
 }
 
 /** The film compared with the bar and the record filed beside it, or the
@@ -99,8 +101,9 @@ export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
     fromFilms: bar.fromFilms, aspects: got.aspects, talks };
   const save = () => keepJson(file, record);
   save();
-  const ruling = await barTalk({ record, out, bar, d, save });
-  const why = barFault(record, out, bar);
+  const { ruling, open } = await barTalk({ record, out, bar, d, save });
+  // the bar's own fault is told first; a talk left open holds as well
+  const why = barFault(record, out, bar) || open;
   if (why && ruling) throw ruledHold(dir, id, `${why}; ruled: ${ruling}`);
   if (why) throw held(why);
   return { file: name, aspects: record.aspects };

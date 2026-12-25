@@ -2,7 +2,7 @@
 // an ended, cancelled or finished task never ends or strands a talk.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkOpen, marketingTalkWaits,
+  marketingTalkDue, marketingTalkOpen, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -15,7 +15,8 @@ import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
 import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
-import { marketingTalkStuck } from "./talks-alarm";
+import { marketingActHeld, marketingActTask } from "./talks-acted";
+import { marketingTalkSettle, marketingTalkStuck } from "./talks-alarm";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -102,11 +103,13 @@ async function askAnew(store: MarketingStore, client: string,
   now: string): Promise<number> {
   const l = await store.list(client, "consult");
   const all = l.ok ? l.records.map((r) => r.record) : [];
-  for (const { talk, says } of await marketingTalkOldStuck(store, all)) {
+  const stuck = await marketingTalkOldStuck(store, all);
+  for (const { talk, says, releases } of stuck) {
+    if (releases && await marketingTalkSettle(store, talk)) continue;
     const at = await whereAsked(store as Tx, talk, now);
     await marketingTalkStuck(store, client, talk.id, says,
       { now, period: at.period,
-        jobNumber: talk.jobNumber ?? at.jobNumber });
+        jobNumber: talk.jobNumber ?? at.jobNumber }, releases);
   }
   let done = 0;
   // a seat that left the roster can ask nothing: the talk stays held
@@ -127,6 +130,14 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
   const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return 0;
   let taken = await askAnew(ops, client, now);
+  // a task to act that ended without the act: never a silent hold
+  const owed = await ops.list(client, "consult", marketingTalkDue);
+  for (const { record } of owed.ok ? owed.records : []) {
+    const t = await ops.get(client, "task", marketingActTask(record));
+    if (t.ok && ["done", "cancelled"].includes(t.record.state)) {
+      await marketingActHeld(ops, record, now);
+    }
+  }
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));

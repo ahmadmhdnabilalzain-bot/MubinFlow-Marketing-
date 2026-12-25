@@ -48,6 +48,9 @@ export const MarketingWebReadInput = z.strictObject({
   search: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
   /** The most addresses (map) or pages (crawl, never above ten). */
   limit: z.number().int().min(1).max(50).optional(),
+  /** A long page is read in parts: the number of the one wanted. */
+  // bound: id: which part of a long answer
+  part: z.number().int().min(1).max(10_000).optional(),
 });
 export type MarketingWebReadInput = z.infer<typeof MarketingWebReadInput>;
 

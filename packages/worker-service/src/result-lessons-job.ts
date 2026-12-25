@@ -113,7 +113,7 @@ export async function lessonsNote(e: JobEnv, client: string,
       channels);
     return `${r.run.proposed.length} lesson(s) proposed, ${
       r.run.retire.length} due to retire`;
-  } catch (x) { return `lessons not made: ${String(x).slice(0, 80)}`; }
+  } catch (x) { return `lessons not made: ${String(x)}`; }
 }
 
 /** The account manager's (or the signer's) decision, by the rules of

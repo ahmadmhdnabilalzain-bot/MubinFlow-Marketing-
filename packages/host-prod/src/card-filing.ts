@@ -64,7 +64,7 @@ type Order = { job?: string; ownerPick?: Pick };
 
 /** The client's own act, as the record that settles both cards. */
 function proofOf(order: Order, pick: Pick) {
-  return { name: pick.by.slice(0, 80),
+  return { name: pick.by,
     role: order.job === "client" ? "client" : "owner",
     date: pick.at.slice(0, 10), proof: proofLine(pick) };
 }

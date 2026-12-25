@@ -80,8 +80,11 @@ function talkOn({ state, mend, d, talks }, id, note) {
       if (low) {
         return { settled: false, words: await up.holds(t, low.faults) };
       }
-      const at = passed(state).find((x) => x.card.id === id);
-      return { settled: true, words: JSON.stringify(at.scores) };
+      // its yes or no came with the scores; without words it is asked
+      const own = passed(state).find((x) => x.card.id === id).scores
+        ?.confirmation;
+      return typeof own?.confirmed === 'boolean' && own.words?.trim?.()
+        ? { settled: own.confirmed, words: own.words } : up.reread(t);
     },
     again: async (words) => {
       await mend([id, words]);

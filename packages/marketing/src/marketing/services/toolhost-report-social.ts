@@ -43,7 +43,7 @@ export async function marketingToolSocialReport(env: MarketingToolEnv,
   if (!check.ok) {
     return marketingToolNo("not-ready", "the written report's figures "
       + `differ from the computed ones: ${marketingSocialReportCheckLine(
-        check)}`.slice(0, 1500));
+        check)}`);
   }
   return marketingOk({ output: { week: i.week, weeks: got.weeks,
     checked: check.checked, notice: NOTICE } });

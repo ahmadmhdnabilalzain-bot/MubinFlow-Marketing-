@@ -12,7 +12,6 @@ import {
   marketingAlarmWords, marketingAnswerBy, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingPorts, MarketingStoreOps } from "../ports";
-import { marketingToldCut } from "./told-cut";
 
 type Doc = MarketingStoredDocument;
 const SIGNED = ["signed-off", "released"];
@@ -99,9 +98,8 @@ export async function marketingRoundsOnReturn(
   if (row === undefined || a === null) return [];
   const alarm = { client, kind: a.kind, subject: subjectOf(row),
     raisedAt: now.instant, answerBy: marketingAnswerBy(now.instant),
-    figures: marketingToldCut(a.figures, 400),
-    clientWords: marketingToldCut(
-      marketingAlarmWords(a.kind, a.what), 400),
+    figures: a.figures,
+    clientWords: marketingAlarmWords(a.kind, a.what),
     owner: "account-manager" };
   if (marketingAlarmKey(alarm).length === 0) return [];
   const w = await ops.create(client, "alarm", alarm);

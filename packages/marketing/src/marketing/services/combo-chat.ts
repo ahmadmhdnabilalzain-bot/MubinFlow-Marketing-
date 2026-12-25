@@ -150,7 +150,7 @@ function judgeChange(t: ComboAgentTurn, say: string,
   if (ch.matter !== "taste" && ch.matter !== "fact") {
     return "the change is a matter of taste or a fact: say which";
   }
-  const text = marketingChatClean(ch.text, MAX_CHANGE + 1);
+  const text = marketingChatClean(ch.text);
   if (text === "" || text.length > MAX_CHANGE) {
     return `the change is 1 to ${MAX_CHANGE} characters`;
   }
@@ -183,7 +183,7 @@ export function marketingComboChat(d: ComboChatDeps) {
       idea: c.idea, at };
     return t.change ? { kind: "change", half: t.change.half,
       matter: t.change.matter, at,
-      change: marketingChatClean(t.change.text, MAX_CHANGE) } : undefined;
+      change: marketingChatClean(t.change.text) } : undefined;
   };
 
   /** The client says something; the agent answers. A concept or a
@@ -220,13 +220,13 @@ export function marketingComboChat(d: ComboChatDeps) {
         left: comboRoundsLeft(combo, ctx.limits) };
       const t = await d.agent(input).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
-      if (t instanceof Error) { notice = t.message.slice(0, 400); break; }
+      if (t instanceof Error) { notice = t.message; break; }
       const j = judge(t, input);
       if (j !== null) { notice = j; continue; }
       return conclude({ ...x, t });
     }
     await d.records.put("combo-chat", `${combo.client}/${combo.id}`,
-      { ...st, notice: (notice ?? "no turn").slice(0, 1200) });
+      { ...st, notice: (notice ?? "no turn") });
     return marketingRefuse("agent-refused", notice ?? "no turn");
   }
 

@@ -209,7 +209,7 @@ async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
   }
   if (!r.ok) {
     return r.code === "site-refused" ? marketingToolNo("site-refused",
-      `the viewer says: ${r.message.slice(0, 500)}`)
+      `the viewer says: ${r.message}`)
       : marketingToolNo("not-connected", `nothing was seen (${r.code})`,
         "unavailable");
   }

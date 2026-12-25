@@ -25,7 +25,7 @@ export function adSpendCheck(candidate: unknown):
   const r = AdSpendRow.safeParse(candidate);
   return r.success ? { ok: true, row: r.data }
     : { ok: false, why: r.error.issues.map((i) =>
-      `${i.path.join(".")}: ${i.message}`).join("; ").slice(0, 200) };
+      `${i.path.join(".")}: ${i.message}`).join("; ") };
 }
 
 /** `[from, to]` cut into spans of at most `max` days, both ends

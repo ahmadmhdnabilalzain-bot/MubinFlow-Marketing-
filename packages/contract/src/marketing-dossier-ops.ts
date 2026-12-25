@@ -34,8 +34,8 @@ function named(d: MarketingDossier, product: string | undefined) {
   if (!product || !key) return undefined;
   const held = d.products.find((p) => marketingProductKey(p) === key);
   if (held) return held;
-  d.products.push(product.slice(0, 120));
-  return product.slice(0, 120);
+  d.products.push(product);
+  return product;
 }
 
 const slot = (f: { area: string; key?: string | undefined;
@@ -187,7 +187,7 @@ export function marketingDossierChange(d: MarketingDossier, id: string,
   if (marketingWords(say) === marketingWords(old.say)) return d;
   const row: MarketingDossierFact = { id: `f${dossier.facts.length + 1}-${
     Date.parse(at).toString(36)}`, area: old.area, say: say.trim()
-    .slice(0, 4000), at, source: { kind: "client-page",
+, at, source: { kind: "client-page",
     ref: "changed by the client on their profile" },
   ...(old.product ? { product: old.product } : {}),
   ...(old.products ? { products: old.products } : {}),

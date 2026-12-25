@@ -30,7 +30,7 @@ type Seen = { url: string; html: string; title: string; note: string;
 /** A page as the site names it: title, own description and language. */
 function seen(p: { url: string; html: string }): Seen {
   const f = pageFacts(p.html);
-  const note = one(f.description).slice(0, 160);
+  const note = one(f.description);
   return { ...p, title: f.title, note, arabic: /^ar\b/i.test(f.lang)
     || ARABIC.test(f.title) || ARABIC.test(note) };
 }
