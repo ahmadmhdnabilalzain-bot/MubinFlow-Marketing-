@@ -28,7 +28,7 @@ Read this file to find the right reference. Older files stay in
 
 - [TikTok](tiktok-ads-reference.md), [Snapchat](snapchat-ads-reference.md),
   [LinkedIn](linkedin-reference.md): read for settings, bids, budgets.
-- [Pinterest, X and Reddit](pinterest-x-reddit.md): read when a brief names
+- [Pinterest, X and Reddit](x-reddit.md): read when a brief names
   one of the three.
 - [Meta Conversions API quality](meta-capi-quality.md): read for EMQ,
   dedup and diagnostics.

@@ -41,9 +41,9 @@
   ]},
   {"file":
    "l8-index.md",
-   "hash":"77b2a845eb",
+   "hash":"c07fed0d0b",
    "tags":[
-   "library","copy","craft","language","award","case","deck","file"
+   "library","copy","language","craft","award","case","deck","file"
   ],"sections":[
    [1,1,"Owned-channel, language and practice copy (unit L8)"],
    [10,2,"Site and owned channels (C3)"],
@@ -515,10 +515,10 @@
   ]},
   {"file":
    "noura-micro-business.md",
-   "hash":"0cf5183228",
+   "hash":"7fb7004886",
    "tags":[
-   "review","whatsapp","applicable","arabic","owner","items","language",
-   "noura"
+   "review","owner","arabic","profile","whatsapp","applicable","noura",
+   "items"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -526,15 +526,14 @@
    [37,2,"Assets"],
    [39,3,"nouprofileenv1"],
    [57,3,"noucat1env1"],
-   [71,3,"nouflyerenv1"],
-   [85,2,"Attention case"],
-   [97,2,"Claims log"],
-   [104,3,"Claim checks"],
-   [114,2,"Policy and compliance"],
-   [124,2,"Test plan"],
-   [131,2,"Self-check"],
-   [138,2,"Open items"],
-   [143,2,"Hand-off"]
+   [71,2,"Attention case"],
+   [82,2,"Claims log"],
+   [89,3,"Claim checks"],
+   [99,2,"Policy and compliance"],
+   [109,2,"Test plan"],
+   [117,2,"Self-check"],
+   [124,2,"Open items"],
+   [129,2,"Hand-off"]
   ]},
   {"file":
    "optician-implied-defects.md",
@@ -548,7 +547,7 @@
   ]},
   {"file":
    "raha-reopening-platform.md",
-   "hash":"3780184970",
+   "hash":"8f1d9139ad",
    "tags":[
    "raha","words","applicable","boards","arabic","known","layla","opens"
   ],"sections":[
@@ -559,7 +558,7 @@
    [39,3,"rahaplatformv1"],
    [58,3,"rahaboard1env1"],
    [74,3,"rahafilm45env1"],
-   [95,3,"rahabrochureopenenv1"],
+   [95,3,"rahapageopenenv1"],
    [112,2,"Attention case"],
    [123,2,"Claims log"],
    [133,3,"Claim checks"],
@@ -747,7 +746,7 @@
   ]},
   {"file":
    "awareness-stages.md",
-   "hash":"0e6e8a43e6",
+   "hash":"82e9f4f372",
    "tags":[
    "stage","query","search","words","claims","page","reader","stages"
   ],"sections":[
@@ -1020,7 +1019,7 @@
   ]},
   {"file":
    "readability-scanning-microcopy.md",
-   "hash":"107b3ae7d4",
+   "hash":"7dace4b403",
    "tags":[
    "word","arabic","field","pages","buttons","read","length","sentence"
   ],"sections":[
@@ -1133,7 +1132,7 @@
   ]},
   {"file":
    "sector-real-estate.md",
-   "hash":"58a3a7d4b7",
+   "hash":"b4368e7a2e",
    "tags":[
    "copy","line","arabic","permit","name","compliance","off-plan","read"
   ],"sections":[
@@ -1224,7 +1223,7 @@
   ]},
   {"file":
    "testing-copy.md",
-   "hash":"223c098813",
+   "hash":"60b0b7667e",
    "tags":[
    "testing","clicks","reading","rules","send","rate","cent","copy"
   ],"sections":[
@@ -1233,31 +1232,31 @@
    [42,2,"Every plan names its measures and its test plan"],
    [62,2,"Choosing what to test first"],
    [76,2,"Platform tooling"],
-   [90,2,"Worked mini-example"],
-   [105,2,"When the test cannot decide"],
-   [123,2,"The rule for the next read"],
-   [149,2,"When results are bad"],
-   [156,2,"What the evidence says about copy rules"],
-   [169,2,"Failure modes"]
+   [89,2,"Worked mini-example"],
+   [104,2,"When the test cannot decide"],
+   [122,2,"The rule for the next read"],
+   [148,2,"When results are bad"],
+   [155,2,"What the evidence says about copy rules"],
+   [168,2,"Failure modes"]
   ]},
   {"file":
    "ux-writing-and-content-design.md",
-   "hash":"7525f0e8d2",
+   "hash":"1c99fa99fd",
    "tags":[
    "string","arabic","form","error","designers","name","quote","number"
   ],"sections":[
    [1,1,"UX writing and content design with designers"],
    [18,2,"Order of work"],
-   [56,2,"Rules for the common strings [S31][S32]"],
-   [72,2,"Arabic and Gulf points that change the string table"],
-   [96,2,"Money, reminders, states and direction"],
-   [124,2,"Tools and how this agent gets the same result"],
-   [140,2,"Failure modes"],
-   [150,2,"Worked example (Daleel Home Care quote form)"]
+   [55,2,"Rules for the common strings [S31][S32]"],
+   [71,2,"Arabic and Gulf points that change the string table"],
+   [95,2,"Money, reminders, states and direction"],
+   [123,2,"Tools and how this agent gets the same result"],
+   [139,2,"Failure modes"],
+   [149,2,"Worked example (Daleel Home Care quote form)"]
   ]},
   {"file":
    "verbal-hooks-retention.md",
-   "hash":"a0a7b9df64",
+   "hash":"96b7b5dc12",
    "tags":[
    "hooks","first","line","words","arabic","seconds","tests","three"
   ],"sections":[
@@ -1986,7 +1985,7 @@
   ]},
   {"file":
    "brand-platform-and-launch-film.md",
-   "hash":"620f9979bd",
+   "hash":"236348b400",
    "tags":[
    "words","film","platform","boards","line","opening","second","arabic"
   ],"sections":[
@@ -2102,7 +2101,7 @@
   ]},
   {"file":
    "landing-page-copy.md",
-   "hash":"99f5630556",
+   "hash":"771dbd78ee",
    "tags":[
    "page","words","proofs","language","arabic","price","write","done"
   ],"sections":[
@@ -2115,11 +2114,11 @@
    [118,2,"Output"],
    [123,2,"Failure modes"],
    [131,2,"When results are bad"],
-   [137,2,"Effort"],
-   [141,2,"Reading evidence and how to use it (read 2026-12-14)"],
-   [159,2,"Methods"],
-   [177,2,"Traps"],
-   [185,2,"Choosing"]
+   [136,2,"Effort"],
+   [140,2,"Reading evidence and how to use it (read 2026-12-14)"],
+   [158,2,"Methods"],
+   [176,2,"Traps"],
+   [184,2,"Choosing"]
   ]},
   {"file":
    "mentoring-and-editing-writers.md",
@@ -2144,22 +2143,22 @@
   ]},
   {"file":
    "micro-budget-business.md",
-   "hash":"a21b45d985",
+   "hash":"b8256ee8fb",
    "tags":[
-   "reviews","write","read","catalogue","profile","budget","business",
-   "flyer"
+   "reviews","read","write","catalogue","profile","budget","business",
+   "limit"
   ],"sections":[
    [1,1,"Playbook: a whole small business on a micro budget"],
    [5,2,"Trigger"],
    [16,2,"Facts that shape the work"],
    [57,2,"Steps"],
-   [105,2,"Limits to write inside"],
-   [120,2,"Budget table (example shape)"],
-   [134,2,"Decision points"],
-   [145,2,"Quality gate"],
-   [151,2,"Output"],
-   [157,2,"Failure modes"],
-   [165,2,"Effort"]
+   [101,2,"Limits to write inside"],
+   [114,2,"Budget table (example shape)"],
+   [127,2,"Decision points"],
+   [138,2,"Quality gate"],
+   [144,2,"Output"],
+   [150,2,"Failure modes"],
+   [158,2,"Effort"]
   ]},
   {"file":
    "paid-ad-copy.md",

@@ -154,3 +154,11 @@ Name the licence of FFmpeg and the caution for shipping it.
 Expected answer: LGPL 2.1 or later; optional parts under GPL make the whole
 build GPL if used. [S18]
 File: `programmatic-video.md`
+
+### Q26
+The client sends their own clip for an ad. When does the agent refuse it?
+
+Expected answer: Out of focus at the key moment, faces in shadow, speech
+unintelligible, wrong orientation, under about 1080p, or a person shown
+without a consent form on file. [judgment]
+File: `quality-checklist.md`

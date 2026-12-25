@@ -200,9 +200,9 @@
   ]},
   {"file":
    "format-methods-stories.md",
-   "hash":"9797f6b0d2",
+   "hash":"3c92b437ff",
    "tags":[
-   "agent","person","steps","customer","list","client","stories",
+   "agent","person","steps","customer","client","list","stories",
    "transcript"
   ],"sections":[
    [1,1,"Format methods: stories, people and events"],
@@ -210,10 +210,9 @@
    [44,2,"Founder or company story"],
    [65,2,"Customer testimonial: consent and honesty first"],
    [99,2,"Tutorial or training"],
-   [117,2,"Interview or podcast"],
-   [138,2,"Event coverage"],
-   [161,2,"Corporate communication"],
-   [180,2,"Choosing"]
+   [117,2,"Event coverage"],
+   [140,2,"Corporate communication"],
+   [159,2,"Choosing"]
   ]},
   {"file":
    "formats-and-trends.md",

@@ -54,8 +54,8 @@ Everything here sits under your landing page build task, as
 
 Generated pictures need a signed generation plan. For a web page that
 plan is opened when the signed landing page spec declares
-`piece-is-generated` on its first screen. If the spec lacks it, ask
-the Conversion Specialist for a revised spec; do not order the pictures.
+`piece-is-generated` on its first screen. If the spec lacks it, ask for a
+revised spec from whoever signed it; do not order the pictures.
 
 Which picture goes to which model, by case:
 

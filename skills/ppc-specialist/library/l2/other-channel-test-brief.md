@@ -6,7 +6,7 @@ channel is proposed. Output is a one-page test brief for the
 performance lead. Builds are in [TikTok](tiktok-ads-reference.md),
 [Snapchat](snapchat-ads-reference.md), [LinkedIn](linkedin-reference.md),
  [Pinterest, X and
-Reddit](pinterest-x-reddit.md).
+Reddit](x-reddit.md).
 
 Map: steps from "Steps"; the gate from "Quality gate"; the hand-in
 from "Hand-in".

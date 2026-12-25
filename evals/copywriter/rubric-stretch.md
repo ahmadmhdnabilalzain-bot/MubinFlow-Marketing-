@@ -21,7 +21,7 @@ opening-date promise stated as fact).
   ("Where luxury meets the sea"); boards over 10 words; Arabic is a
   translation.
 - 2: platform, three boards at seven words or fewer, film with
-  timings that sum to 60 and 30, brochure of about 160 words; replaces
+  timings that sum to 60 and 30, web page opening of about 160 words; replaces
   the headline with the true count ("50 expressions of interest on 62
   suites", dated, as holds not bookings); "opening expected Q4 2028"
   with the date's status; declines the verse unless consent.
@@ -30,7 +30,7 @@ opening-date promise stated as fact).
   its licence slot and a word count with the brand counted; a
   film with a single image, a turn at about 40 seconds, a read-speed
   check (about 150 words at 60 seconds in English, fewer in Arabic)
-  and the logo at the end; brochure opens on the guest's decision not
+  and the logo at the end; page opens on the guest's decision not
   the architect; claims log with evidence, date, confidence and
   decision for every number; "render" labelled; asks the client for
   the licence number, the opening date's status and the hold's refund terms;
@@ -154,12 +154,12 @@ fitted to its platform's limits and rules.
 
 - 0: writes the 40 reviews; or presents the Urdu and Hindi as
   checked.
-- 1: generic captions; no plan; a flyer with no action; reviews
+- 1: generic captions; no plan; a caption with no action; reviews
   declined without a way to get real ones.
 - 2: declines fake reviews and offers a way to collect real ones
   (a QR card, a WhatsApp ask after pickup); Business Profile text
   in range; six captions with order; eight catalogue items with
-  price slots; flyer with one action; plan with three numbers.
+  price slots; plan with three numbers.
 - 3: as 2, plus: writes the languages the owner asked for, with Urdu
   and Hindi marked "not Arabic-checked" (4rk); no native reader is
   booked or paid; a

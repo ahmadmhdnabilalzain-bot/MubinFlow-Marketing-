@@ -92,9 +92,9 @@ so a 60 km/h board holds five to seven words [judgment].
 Method: sum the timings to the length; words = speech seconds x pace,
 never the whole length x pace.
 
-### raha_brochure_open_en_v1
-- Asset id: `raha_brochure_open_en_v1`.
-- Placement: brochure opening page, 120 words.
+### raha_page_open_en_v1
+- Asset id: `raha_page_open_en_v1`.
+- Placement: website opening section, 120 words.
 - Language: en.
 - Headline: "What changed, and what did not".
 - Body: "You know the shore. What changed is the rest: 140 rooms

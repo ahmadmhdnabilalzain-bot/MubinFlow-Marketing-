@@ -68,29 +68,14 @@ route.
 - Title and description: Not applicable.
 - Variant: control.
 
-### nou_flyer_en_v1
-- Asset id: `nou_flyer_en_v1`.
-- Placement: A5 flyer, front and back, 500 copies.
-- Language: en and ar, the order's chosen languages.
-- Headline: front "Washed, pressed, folded."; back "Eight jobs, one
-  WhatsApp."
-- Body: front: the place, the hours, the QR to WhatsApp. Back: the
-  eight items without prices, the map line, the QR.
-- Arabic register, digits and route: formal MSA; Western digits; original.
-- Call to action: "Scan to message us".
-- Form text: Not applicable.
-- Title and description: Not applicable.
-- Variant: control.
-
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
 Every Arabic hook below goes through the Arabic gate (4me).
 
-- `nou_flyer_en_v1`, `nou_flyer_ar_v1`
+- `nou_cat_1_en_v1`
   - Case of: `creative-brief` v1.
-  - Hook as written: en "Washed, pressed, folded."; ar "مغسولة ومكوية
-    ومطوية."
+  - Hook as written: en "Suit, dry clean"; ar "تنظيف بدلة".
   - Changed from the brief's hook, and why: nothing.
   - Proof: claims-log rows `pick-up and delivery`.
 
@@ -117,12 +102,13 @@ claim, and say what to do instead.
   catalogue needs a unique title, an image and a country of origin
   [S138].
 - Sector rules: Not applicable: laundry.
-- Client must hold: the written budget table (print AED 400 + AED 120,
-  vinyl AED 500, reserve AED 300, total AED 1,320 of 2,800, all to
+- Client must hold: the written budget table (cards AED 120,
+  vinyl AED 500, reserve AED 300, total AED 920 of 2,800, all to
   quote) and nothing for ads.
 
 ## Test plan
-- Hypothesis: if the flyer carries one QR, WhatsApp chats rise, because the
+- Hypothesis: if the review card and profile carry one action, WhatsApp chats
+  rise, because the
   action is single.
 - Metric and source: new WhatsApp chats a week from the Business app; walk-ins
   who say how they heard, from a tally by the till; reviews from the review

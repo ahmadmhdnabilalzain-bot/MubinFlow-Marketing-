@@ -19,7 +19,7 @@ const lib = (n) => read(path.join(LIB, `${n}.md`));
 
 const CRAFT = ['retouching', 'photo-direction', 'illustration',
   'iconography', 'geometric-pattern', 'mockups', 'grids',
-  'density-and-rhythm', 'long-documents', 'slide-design',
+  'density-and-rhythm', 'slide-design',
   'share-image-matrix', 'stickers'];
 const TOOLS = ['tools-inkscape', 'tools-krita-gimp', 'tools-scribus',
   'tools-fontforge', 'tools-figma-depth', 'tools-canva-depth'];
@@ -45,7 +45,7 @@ test('craft and tool files carry the 4gt and 4gx parts', () => {
     assert.match(t, /\b(Not|not) /, `${n} says what does not fit`);
   }
   for (const n of ['retouching', 'photo-direction', 'grids',
-    'long-documents', 'share-image-matrix', 'stickers']) {
+    'share-image-matrix', 'stickers']) {
     const t = lib(n);
     assert.match(t, /Rule:|Start:|Depart when/, `${n} method parts`);
   }

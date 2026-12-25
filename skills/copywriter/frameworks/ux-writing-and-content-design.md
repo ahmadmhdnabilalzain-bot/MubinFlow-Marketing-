@@ -49,9 +49,8 @@ often skipped or rushed [S101].
    in both directions. Done when each frame reads correctly in
    English left to right and in Arabic right to left, with no
    clipped, wrapped or reversed text.
-8. **Hand to the Conversion Specialist.** Write the three questions the test
-   must answer: what the screen is for, what to do next, and what
-   would stop the reader. The Conversion Specialist runs the test.
+8. **Read it as the visitor.** Answer: what the screen is for, what to do
+   next, and what would stop the reader.
 
 ## Rules for the common strings [S31][S32]
 

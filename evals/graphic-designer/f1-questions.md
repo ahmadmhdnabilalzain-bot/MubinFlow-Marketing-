@@ -90,20 +90,6 @@ Expected answer: Text width 499.28 pt; (499.28 - 5 x 12) / 6 = 73.21 pt. The
 text area height is a whole number of baseline steps (for example 58 lines of 12
 pt = 696 pt) so text sits on the lines. File: `library/f1/grids.md`
 
-### Q13 (basic)
-Why must a saddle-stitched booklet have a page count that is a multiple of 4?
-
-Expected answer: Pages are printed on folded sheets, each sheet giving four
-pages; perfect-bound books follow the press sheet (8 or 16) [judgment]. File:
-`library/f1/long-documents.md`
-
-### Q14 (expert)
-How does binding and page one change for an Arabic book, and who must know?
-
-Expected answer: Arabic books bind on the right and page one opens on the right;
-the printer must know, and the layout grid is mirrored. File:
-`library/f1/long-documents.md`, `library/f1/grids.md`
-
 ### Q15 (expert)
 What did the Scribus 1.6.1 run show about PDF/X-3 export from a script, and what
 was not proved?

@@ -131,8 +131,7 @@ Arabic, character counts and design notes.
 ## When results are bad
 
 Check traffic quality, then message match, then first-screen clarity,
-then proof, then form friction, in that order; hand test ideas to the
-Conversion Specialist with your variants labelled by variable.
+then proof, then form friction, in that order.
 
 ## Effort
 

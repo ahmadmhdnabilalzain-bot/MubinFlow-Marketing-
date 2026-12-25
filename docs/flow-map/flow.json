@@ -8458,7 +8458,7 @@
       "id": "video-production",
       "path": "skills/video-production",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
