@@ -2,8 +2,8 @@
 
 ## Trigger
 
-Step 7 of the weekly watch, and whenever the social media manager
-reports a slot with no idea. Output: the `slots` section of
+Step 7 of the weekly watch, and whenever your calendar
+has a slot with no idea. Output: the `slots` section of
 `trend-watch`.
 
 ## Inputs

@@ -29,7 +29,7 @@ Size: <w> x <h> per master; one composition per delivery size
 Name: <film>_<shot>_<task>_v<nnn>.<frame>.exr
 HDR master: <none, or transfer curve (PQ or HLG), primaries (BT.2020
        container; mastering display, such as P3-D65), peak nits,
-       grade owner (the grade pass, named)>
+       grade owner (the Film Editor, named)>
 Plate decode: once, by <vendor or tool>, to linear
 Proxy: H.264, labelled PROXY, one encode
 Returns: shot folder, EXR sequence, proxy, return note, element ids

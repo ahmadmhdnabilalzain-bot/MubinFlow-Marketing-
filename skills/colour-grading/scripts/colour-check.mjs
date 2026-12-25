@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Two checks a senior grade runs before a master leaves:
+// Two checks run in a senior grade before a master leaves:
 //   tags      reads ffprobe JSON and flags missing, mixed or wrong
 //             colour tags (library/h3/container-tags.md)
 //   contrast  WCAG contrast ratio of two colours

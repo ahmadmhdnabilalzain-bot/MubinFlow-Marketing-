@@ -74,7 +74,7 @@ both rules; ride it by Tue 15:00 Gulf. I re-read the cold brew reel Thu
 - A reply that opens with the history of the rules.
 - Quoting a ratio without its counts.
 - "Monitor": a reply with no hour.
-- A sum named by the analyst.
+- A sum named by you.
 
 ## Choosing
 

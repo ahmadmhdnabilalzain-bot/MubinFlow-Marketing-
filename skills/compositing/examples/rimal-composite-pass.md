@@ -72,7 +72,7 @@ Labels and records:
   platform before release.
 - Content Credentials: Not known: the generated plates carried a
   manifest; the bench re-render of S2, S5 and S7 carries none that is
-  confirmed. the edit pass finds out at the host's signing step.
+  confirmed. The edit pass finds out at the host's signing step.
 - Source of truth for the product: supplied photographs `P-0041` to
   `P-0045` (250 g Ethiopia bag, five angles).
 

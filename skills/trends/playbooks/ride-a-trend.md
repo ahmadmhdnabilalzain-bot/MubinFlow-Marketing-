@@ -3,8 +3,8 @@
 ## Trigger
 
 A row of `rising` has the call ride, or a daily alert is accepted.
-Output: a ride pack to the social media manager and the account
-manager: what to make, by when, who releases.
+Output: a ride pack to the account manager, kept for your calendar:
+what to make, by when, who releases.
 
 ## Inputs
 
@@ -48,8 +48,8 @@ The row; the client's strategy and voice; the speed chain.
 
 - Handing over a wish: a ride pack with no by hour.
 - Skipping the re-screen: things change in a day.
-- Posting for the client: the analyst never posts; the content service's
-  social media manager schedules it once it is released.
+- Posting for the client: the trend watch never posts; schedule it in
+  the content calendar once it is released.
 
 ## Effort
 

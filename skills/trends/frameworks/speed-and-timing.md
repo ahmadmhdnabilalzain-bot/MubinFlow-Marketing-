@@ -7,7 +7,7 @@ and what has to happen first.
 
 A trend used on its day looks like culture; used a week late it looks
 like a brand trying. Speed is a property of the whole chain, not of
-the analyst: read, fit, make, check, release. Count the hours in the
+the watcher: read, fit, make, check, release. Count the hours in the
 chain before you recommend a ride.
 
 ## Budget the chain [judgment]
@@ -111,7 +111,7 @@ act on; see the playbook
   hour in Gulf time.
 - Riding the sound's peak, not its rise: if five of the client's rivals
   used it yesterday, you are late.
-- Counting the analyst's hours, not the chain's: a 20-minute read
+- Counting your own hours, not the chain's: a 20-minute read
   followed by a two-day approval is a two-day ride.
 
 ## First check when a ride missed

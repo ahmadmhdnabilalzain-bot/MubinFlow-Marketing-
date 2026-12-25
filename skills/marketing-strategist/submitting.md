@@ -81,7 +81,7 @@ condition; `by` is a date or absent.
 - `marketing-strategy`: `project-manager`, `creative-director`,
   `performance-lead`, `social-media-manager`, `seo-specialist`,
   `ppc-specialist`, `cro-specialist`,
-  `marketing-analyst`, `social-media-manager`, `arabic-editor`.
+  `marketing-analyst`, `arabic-editor`.
 - `roadmap-90d`: `project-manager`, `account-manager`.
 - `content-pillars`: `creative-director`, `social-media-manager`,
   `copywriter`, `project-manager`.

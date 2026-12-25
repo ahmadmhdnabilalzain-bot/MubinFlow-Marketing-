@@ -53,7 +53,7 @@ frames, the measures, the brief, the brand palette.
 
 ## After approval
 
-Rules the grade states and the account manager prices:
+Rules you state at the grade and the account manager prices:
 
 - Free rounds, only on clear, workable feedback (specific points on
   delivered work, within the signed brief): one on a social piece
@@ -63,7 +63,7 @@ Rules the grade states and the account manager prices:
   the round starts; the round does not begin until the points are
   specific.
 - A new direction after the client approves a look is refused: the pick is
-  locked (4rk). No cancellations. The grade pass quotes no price and gives no
+  locked (4rk). No cancellations. You quote no price and gives no
   discount.
 - Versions: every version stays on record and visible to the client.
   Nothing is hidden or deleted; a superseded version is marked, not

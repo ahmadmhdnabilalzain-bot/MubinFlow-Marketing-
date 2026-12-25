@@ -1,6 +1,6 @@
 # Pre-hand-off check
 
-Run before every hand-over to the `film-editor`. Each item passes or
+Run before the stems go into your edit pass. Each item passes or
 fails on evidence: a number, a file name or a row. A fail goes back to
 the playbook named.
 

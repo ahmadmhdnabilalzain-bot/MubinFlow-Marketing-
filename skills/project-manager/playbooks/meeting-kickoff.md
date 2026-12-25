@@ -29,8 +29,9 @@ five, swapped by scope:
 - `performance-lead`: any paid or search work, and tracking.
 - `social-media-manager`: owns the channels, the calendar, the gaps.
 
-Swap in `web-developer` for a site, `project-manager` for a vendor or
-paid-heavy scope, `operations-manager` when capacity is the doubt. The
+Swap in `web-developer` for a site and `operations-manager` when
+capacity is the doubt. For a vendor or paid-heavy scope, bring your own
+cost sheet ([costing](../../costing/SKILL.md)). The
 `operations-manager` signs the plan later; do not seat them to
 pre-approve it. Leave out anyone with no task in the first 30 days.
 

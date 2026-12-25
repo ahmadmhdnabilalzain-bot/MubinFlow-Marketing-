@@ -102,10 +102,10 @@ Not applicable: nothing is open that the cut cannot hold.
 | Read the three Arabic lines | `arabic-editor` | 2027-03-05 |
 | Steam of s01 shimmers from 40 | `film-editor` | 2027-03-08 |
 | Voice phrase 2 late by 3 frames | `film-editor` | 2027-03-08 |
+| Grade, mix, real box in s07 (f6-78) | `film-editor` | 2027-03-08 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| `film-editor` | Grade, mix, real box in s07 (f6-78) | 2027-03-08 |
 | `quality-reviewer` | Look at the draft and fault notes | 2027-03-05 |

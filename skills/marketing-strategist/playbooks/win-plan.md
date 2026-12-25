@@ -40,8 +40,8 @@ library's note on whether the choice widened.
    never entered, a tone that does not suit the client, anything a
    rule forbids. Done when each has a reason a reader can check.
 6. Submit for review by the Creative Director, the Social Media
-   Manager, the Performance Lead and the Social Media Manager. The Managing
-   Director signs. Done when all four reviews are in.
+   Manager and the Performance Lead. The Managing Director signs. Done
+   when all three reviews are in.
 
 ## Never
 

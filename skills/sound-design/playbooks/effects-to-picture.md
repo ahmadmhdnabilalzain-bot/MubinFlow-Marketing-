@@ -70,12 +70,12 @@ to 3.1 late, aim 122.
 - Premium, medical, financial or heritage brand: few or no whooshes,
   one real sound per product moment. A young food or app brand: more
   accents, still 3 s apart. The weight is the brand's, not the
-  editor's taste.
+  agent's taste.
 - A physical event (pour, tap, door): a generated or recorded
   effect with a sync frame. An interface or a join: the engine's cue.
   A recorded Foley layer only when generated hands or steps read
   false; it costs a session.
-- A weak join: tell the editor. A whoosh over a weak join fits no
+- A weak join: mend it in the cut. A whoosh over a weak join fits no
   brief; it hides the fault and the client hears it.
 - A phone-first piece: lower sharp attacks 2 dB and keep body in the
   mids; a bass-led effect does not fit a phone speaker.
@@ -88,7 +88,7 @@ to 3.1 late, aim 122.
   goes through the [foley and ADR request](foley-and-adr-request.md).
 - A cue with a sharp attack on a phone speaker: lower 2 dB, soften with
   a 1 to 2 ms fade. [judgment]
-- A join that needs a whoosh to work: tell the editor the join is weak.
+- A join that needs a whoosh to work: the join is weak: mend the cut.
 
 ## Failure modes
 

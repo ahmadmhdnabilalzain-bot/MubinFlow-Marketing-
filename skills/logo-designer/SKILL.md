@@ -117,8 +117,8 @@ on evidence.
   domain and handles; write concepts; draw and test marks; write the
   decision data; run the kit; send `logo-brief` and `logo-routes` for
   review to the Creative Director, their signer; hand signed work to
-  the Graphic Designer, the Brand Identity Designer (`logo-routes`;
-  cards, stamp once confirmed) and the Arabic Editor.
+  the Graphic Designer and the Arabic Editor; the cards and stamp are your
+  next job (from `logo-routes`, once confirmed).
 - Inside a standing release (level 2 only; the task names the record,
   `template-reexport-rules`): re-export a signed-off logo file in a
   new size or format a signed-off template covers.

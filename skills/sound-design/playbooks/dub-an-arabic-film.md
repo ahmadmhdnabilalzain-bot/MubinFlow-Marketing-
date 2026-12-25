@@ -9,7 +9,7 @@ one language and a brief asking for a second-language version.
 `brand-guidelines`, `arabic-brand-sheet`, accepted `generation-plan`
 voice assets. The Arabic script is the copywriter's and the
 `arabic-editor`'s; the picture side of the dub (conform, lip-sync cuts,
-subtitle and on-screen text timing) is the `film-editor`'s.
+subtitle and on-screen text timing) is your edit pass's.
 **Output:** a `sound-pass` for the dubbed version, with a dub section:
 cast, timing table, lip-sync grade per line, mix, rights line.
 
@@ -44,8 +44,8 @@ cast, timing table, lip-sync grade per line, mix, rights line.
    lines may start up to 6 frames early or 12 late; on-camera
    lines in a close-up must hold within 3 frames at the first and last
    mouth movement. [judgment] Where a line overruns, ask for: a
-   shorter wording first, a cut to a cutaway second (a request to
-   the `film-editor`), a faster read third, at most 8 percent
+   shorter wording first, a cut to a cutaway second (made in
+   your edit pass), a faster read third, at most 8 percent
    faster than the cast voice's natural pace.
 6. Grade the lip-sync of every on-camera line: A (within 3 frames and
    the mouth shape fits the open vowels), B (within 6 frames), C
@@ -54,8 +54,8 @@ cast, timing table, lip-sync grade per line, mix, rights line.
    is from timings only; mouth shape is `not checked`.
 7. Rebuild the sound around the new voice. Keep the source music
    and effects stems if the delivery gives them (an M&E track:
-   music and effects with no speech). If it does not, ask the
-   `film-editor` for the originals before you separate stems from
+   music and effects with no speech). If it does not, get the
+   originals from your edit before you separate stems from
    a mixed file; separation leaves traces and is a last route.
 8. Mix by [mix the piece](mix-the-piece.md): voice 12 dB or more over
    the music in speech; same loudness target as the source film so
@@ -66,9 +66,9 @@ cast, timing table, lip-sync grade per line, mix, rights line.
    music licence (a dub in a new territory may leave the original
    licence's scope). See
    [sound rights](../frameworks/sound-rights-and-consent.md).
-10. Hand the stems and the timing table to the `film-editor`, with
+10. Hand the stems and the timing table into your edit pass, with
     the pointer: subtitles and on-screen text for the Arabic version
-    are the editor's, read against your final timings.
+    belong to that pass, read against your final timings.
 
 ## Choosing
 
@@ -113,7 +113,7 @@ maker, not on.
    with the picture ([listening check](native-listener-test.md)).
 3. You: loudness measured on the export, dub within 1 LU of the
    source, rights row for every voice and track, the `not checked` list.
-4. `film-editor`: conforms picture, subtitles and on-screen text to
+4. Your edit pass: conforms picture, subtitles and on-screen text to
    your final timings.
 5. `quality-reviewer`: reviews the finished film against the
    pre-hand-off check.

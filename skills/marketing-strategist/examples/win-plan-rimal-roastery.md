@@ -11,7 +11,7 @@
   `assessment-website` v1
 - Reviews: `creative-director`: agree, 2027-02-11;
   `social-media-manager`: agree, 2027-02-11; `performance-lead`: agree,
-  2027-02-11; `social-media-manager`: agree, 2027-02-11
+  2027-02-11
 - Sign-off: `managing-director`, 2027-02-12
 
 All figures are invented; the leaders carry the agency's own labels.

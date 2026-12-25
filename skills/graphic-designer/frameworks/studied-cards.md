@@ -11,8 +11,7 @@ patterns and a guide by category [S108]. Reach them through
 
 Not for: a business card or any kit item (the `logo-designer` owns them
 and lays them out from the signed data sheet), press settings (the print
-framework and the print-files playbook) or the mark itself (the
-`logo-designer`).
+framework and the print-files playbook) or the mark itself (theirs too).
 
 Limits to remember: the cards were judged from captured pictures, so
 weight, tooth and foil were seen, not felt; no card made by a UAE

@@ -3,7 +3,7 @@ name: sound-design
 description: >-
   Senior sound design and mixing for UAE marketing film and audio: brand
   voice (generated or cast), Emirati and standard Arabic speech, pace,
-  effects, music choice and licensing, the editor's beat grid, the mix
+  effects, music choice and licensing, the cut's beat grid, the mix
   (loudness, ducking, phone playback), silence and muted viewing,
   dubbing an Arabic film, radio and streaming audio spots, a brand sound
   system, spatial formats, and rights in voices and sounds. Covers the
@@ -44,7 +44,7 @@ automated listening check (`packages/audio-check`).
    and measured, never judged alone.
 3. Sound first for the muted viewer: the film must work with no sound,
    then the sound adds, never explains a gap.
-4. Work to the editor's grid; ask for a cut moved before you bend the
+4. Work to the cut's grid; ask for a cut moved before you bend the
    music (the beat-grid playbook).
 5. One accent per three seconds at most; silence is a tool, used once
    or twice.
@@ -82,7 +82,7 @@ client's authorised user or the managing director.
 ## Escalate
 - Creative Director: a voice or music choice that changes the brand's
   sound; a picture change that would save the sound; a rights doubt.
-- Film editor: a cut off the beat; caption or dub picture timing.
+- Your edit pass: a cut off the beat; caption or dub picture timing.
 - Generation specialist: a voice, effect or music asset to remake.
 - Arabic editor: every Arabic line, name and number to be spoken.
 - Quality reviewer: the listen of the finished film.

@@ -66,10 +66,11 @@ structure sits in the block below.
 
 ## Open items
 | Item | Owner | Due |
+|------|-------|-----|
+| <place rides and slots, your next step> | `social-media-manager` | <date> |
 
 ## Hand-off
 | To | What they do next | By |
-| `social-media-manager` | <place rides and slots> | <YYYY-MM-DD> |
 | `creative-director` | <judge the rides and the slot ideas> | <YYYY-MM-DD> |
 | `copywriter` | <write the lines, in their language> | <YYYY-MM-DD> |
 ```
