@@ -192,7 +192,8 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
 
 /** A ruling that the work does not stand, not yet acted on. */
 export const marketingTalkDue = (t: MarketingTalk): boolean =>
-  t.state === "confirmed" && t.stands === false && t.acted === undefined;
+  t.state === "confirmed" && t.stands === false && t.acted === undefined
+  && t.stopped === undefined;
 
 /** The maker acted on such a ruling: what code knows of the act is an
  * event, and only words the maker returned are filed as its speech. */
@@ -204,6 +205,15 @@ export function marketingTalkActed(t: MarketingTalk,
   if (said.event) next = add(next, t.to, "event", said.event, at);
   if (said.words) next = add(next, t.to, "answer", said.words, at);
   return yes({ ...next, acted: at });
+}
+
+/** Such a ruling that stops the work: nothing was acted, so nothing is
+ * filed as acted; the maker is told by an event and the time is kept. */
+export function marketingTalkStopped(t: MarketingTalk,
+  at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  const next = add(t, t.to, "event", "The ruling stopped this work.", at);
+  return yes({ ...next, stopped: at });
 }
 
 /** The talk goes up before its third round, where the client may not be
