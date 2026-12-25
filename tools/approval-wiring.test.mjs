@@ -123,7 +123,7 @@ test('4rd: the live run files every matter, a send-back, an escalation',
     for (const m of Object.keys(matrix.matters)) {
       assert.match(out, new RegExp(`== ${m}: `), m);
     }
-    assert.match(out, /FILED return copy-deliverable/);
+    assert.match(out, /FILED return website-copy/);
     assert.match(out, /FILED escalation website-design by creative-director/);
     assert.match(out, /SIGNED-OFF website-design by managing-director/);
     assert.match(out, /decided by a person: 0/);

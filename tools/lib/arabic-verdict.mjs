@@ -3,12 +3,14 @@
 // or names the lines that do not.
 const list = (v) => (Array.isArray(v) ? v : []);
 
+import { holds } from './talk-say.mjs';
+
 export const CONFIRM = 'You wrote, or asked for, these words; the Arabic '
   + 'editor put them into Arabic. Read each Arabic line against its '
   + 'English, or against the facts where there is none. Answer one JSON '
-  + 'object {"settled":true|false,"words":"one line","open":[{"id","why"}]}:'
+  + 'object {"settled":true|false,"words":"…","open":[{"id","why"}]}:'
   + ' open lists every line whose Arabic does not say what was meant, and '
-  + 'is empty when settled is true.';
+  + `is empty when settled is true. ${holds('approval', 'change')}`;
 
 /** What is wrong with a verdict on the lines `ids`, as field faults. */
 export function verdictFaults(a, ids) {

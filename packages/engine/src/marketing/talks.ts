@@ -82,7 +82,8 @@ export const marketingTalkRuled = (t: MarketingTalk) =>
 /** Who has confirmed since the ruling. */
 function acked(t: MarketingTalk): string[] {
   const now = since(t);
-  const at = now.findIndex((x) => x.kind === "ruling");
+  // a ruling given again is confirmed again
+  const at = now.map((x) => x.kind).lastIndexOf("ruling");
   return now.slice(at + 1).filter((x) => x.kind === "confirm")
     .map((x) => x.by);
 }
@@ -190,9 +191,33 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
     ...(stands === undefined ? {} : { stands }) });
 }
 
+/** The ruler's answer to a question on the ruling: the ruling as it now
+ * is. What stood before stays part of it, and both sides confirm it. */
+export function marketingTalkRuleAnswer(t: MarketingTalk, by: string,
+  text: string, at: string, stands: boolean): MarketingTalkMove {
+  if (t.state !== "answered" || !marketingTalkRuled(t)) {
+    return no("no ruling is being confirmed");
+  }
+  if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  return yes({ ...add(t, t.ruler, "ruling", text, at),
+    answer: t.answer?.split("\n").includes(text) ? t.answer
+      : `${t.answer}\n${text}`, answeredAt: at, stands });
+}
+
+/** The ruler's answer where the one who asked still says no to the ruled
+ * work: the ruling as it now is, to be confirmed by both sides again. */
+export function marketingTalkRuledAgain(t: MarketingTalk, by: string,
+  text: string, at: string, stands: boolean): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
+    answer: `${t.answer}\n${text}`, answeredAt: at, stands });
+}
+
 /** A ruling that the work does not stand, not yet acted on. */
 export const marketingTalkDue = (t: MarketingTalk): boolean =>
-  t.state === "confirmed" && t.stands === false && t.acted === undefined;
+  t.state === "confirmed" && t.stands === false && t.acted === undefined
+  && t.stopped === undefined;
 
 /** The maker acted on such a ruling: what code knows of the act is an
  * event, and only words the maker returned are filed as its speech. */
@@ -204,6 +229,15 @@ export function marketingTalkActed(t: MarketingTalk,
   if (said.event) next = add(next, t.to, "event", said.event, at);
   if (said.words) next = add(next, t.to, "answer", said.words, at);
   return yes({ ...next, acted: at });
+}
+
+/** Such a ruling that stops the work: nothing was acted, so nothing is
+ * filed as acted; the maker is told by an event and the time is kept. */
+export function marketingTalkStopped(t: MarketingTalk,
+  at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  const next = add(t, t.to, "event", "The ruling stopped this work.", at);
+  return yes({ ...next, stopped: at });
 }
 
 /** The talk goes up before its third round, where the client may not be

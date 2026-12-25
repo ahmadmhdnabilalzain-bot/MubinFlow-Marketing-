@@ -90,6 +90,10 @@ const newer = (a, was) => !was || a.version > was.version
   || (a.version === was.version && a.at > was.at
     && Boolean(a.fingerprint) && a.fingerprint !== was.fingerprint);
 
+/** An approval given before the build was taken back is of the old one. */
+const takenBack = (order, a) => (order.remakes ?? []).some((r) =>
+  r.artifact === 'website-build' && Date.parse(a.at) <= Date.parse(r.at));
+
 /** The client's final approval and hand-over choice reach the order
  * file (WL-10): `approved` from the job's approval record, `hosting`
  * from its hosting record unless it says "no host yet" (that order
@@ -97,7 +101,8 @@ const newer = (a, was) => !was || a.version > was.version
  * file already carries are left as they are. */
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const fresh = acts.approval && newer(acts.approval, order.approved);
+  const fresh = acts.approval && newer(acts.approval, order.approved)
+    && !takenBack(order, acts.approval);
   const next = fresh ? { ...signedWithSite(order, acts.approval) }
     : { ...order };
   if (fresh) next.approved = { by: acts.approval.approvedBy?.name,

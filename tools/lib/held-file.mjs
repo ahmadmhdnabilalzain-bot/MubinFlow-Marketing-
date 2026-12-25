@@ -11,6 +11,12 @@ const has = (rows, { matter, seat }) => rows.some((r) => r.kind === 'held'
   && r.matter === matter && r.seat === seat);
 const rowOf = (row) => heldRow({ ...row, at: new Date().toISOString() });
 
+/** `row` added to an order held in memory, whose caller writes it. */
+export function rowOn(order, row) {
+  const rows = order.approvals ?? [];
+  if (!has(rows, row)) order.approvals = [...rows, rowOf(row)];
+}
+
 /** `row`: { order (job number), matter, seat, why }. */
 export function fileHeld(file, row) {
   const order = readOrderFile(file);

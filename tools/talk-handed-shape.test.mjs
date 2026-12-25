@@ -19,7 +19,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'own-words-'));
  * handed to the code. */
 const seat = (said) => async (q) => {
   said.push(YES);
-  const line = /Say (so )?in one line/.test(q.task);
+  const line = /Say what you changed/.test(q.task);
   return { text: line ? YES : JSON.stringify({ settled: true, words: YES }),
     model: 'm', costUsd: 0, units: {} };
 };

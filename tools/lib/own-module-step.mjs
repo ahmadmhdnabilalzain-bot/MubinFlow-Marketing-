@@ -152,7 +152,7 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
       throw new Error(t.turns.at(-1).text);
     }
     return words;
-  });
+  }, { free: true });
 
 /** The reviewer's talk with the web developer over one module. */
 async function moduleTalk(run, first, kept) {

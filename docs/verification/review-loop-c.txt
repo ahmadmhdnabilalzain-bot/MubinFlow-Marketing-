@@ -1,0 +1,23 @@
+A seat that is asked for ever is paid for ever. The approval review
+now stops, held, where a consult says nothing new; the same went for
+a seat putting one question to one colleague again (open-talk).
+Real approve() and real seat door, stand-in seats, no paid call.
+
+Before (tools/talk-ruled-loop.test.mjs):
+not ok 1 - ruled against and held: the review stops there
+not ok 2 - ruled as standing: the same question is not opened again
+not ok 3 - a side that will not have the ruling: no more colleague calls
+not ok 4 - two colleagues asked in turn, the same questions: it stops
+not ok 5 - something new on a ruled matter goes to the manager
+# pass 0
+# fail 5
+Before (tools/talk-ruled-repeat.test.mjs):
+not ok 1 - the same question to the same colleague is not put twice
+  error: asked for ever
+
+After: both files pass. Wide run (approval, logo, social order,
+visual-flow, strategy, open-talk suites): 371 pass, 1 fail
+(visual-flow-make, final seat returning it: red before this).
+
+tools/endless-loops.json lists each loop with no end in its head that
+awaits, with its stop; tools/endless-loops.test.mjs fails on a new one.

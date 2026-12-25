@@ -17,12 +17,14 @@ const spec = (over = {}) => ({ id: 'k1', channel: 'x',
 const events = (t) => t.turns.filter((x) => x.kind === 'event')
   .map((x) => x.text);
 
-test('a ruling that stops the work files that it did', async () => {
-  const talks = [];
-  await settle(talks, spec({ act: null }));
-  assert.ok(talks[0].acted);
-  assert.match(events(talks[0]).at(-1), /not taken on as it is/);
-});
+test('a ruling that stops the work is kept stopped, never acted',
+  async () => {
+    const talks = [];
+    await settle(talks, spec({ act: null }));
+    assert.ok(talks[0].stopped);
+    assert.equal(talks[0].acted, undefined);
+    assert.match(events(talks[0]).at(-1), /ruling stopped this work/);
+  });
 
 test('a maker that returns nothing is asked once more, then it stops',
   async () => {

@@ -109,6 +109,22 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
     status: after?.record.envelope.status };
 }
 
+/** The maker's run on a ruling, as the next version of the document: its
+ * words go whole in the shared material (a task is cut at 2000). */
+const remakeOn = (w, artifact, base, deps, now) => ({
+  work: async () => (await docOf(w, artifact))?.record.body,
+  make: async (words) => {
+    const doc = await docOf(w, artifact);
+    const { life, runs } = now();
+    const next = { agent: life.prod, kind: 'start',
+      version: doc.record.envelope.version + 1, shared: `${base.shared}\n\n`
+        + `--- the manager ruled on this document, do all of it ---\n${
+          words}` };
+    const r = await runOne(w, artifact, life, next, doc, base, deps);
+    runs.push(r);
+    if (!r.ok) throw new Error(`${life.prod}: ${r.why}`);
+  } });
+
 const stood = (artifact, at, life, runs) => ({ runs, why: at
   === 'changes-requested' ? heldWhy(artifact, life.signer, runs.length)
   : `make-not-signed: ${artifact} stands at ${at} in the product store`
@@ -139,6 +155,7 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let limit = MAX_RUNS;
   let raised = false;
   const talk = makeTalks(w, artifact, life.prod, base, deps);
+  talk.remakes(remakeOn(w, artifact, base, deps, () => ({ life, runs })));
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
@@ -147,8 +164,14 @@ export async function makeDoc(w, artifact, first, base, deps) {
     const at = doc?.record.envelope.status;
     if (at === 'signed-off') {
       const why = await talk.end(doc);
-      return why ? { runs, why }
-        : { doc, runs, escalations, talks: talk.talks };
+      if (why) return { runs, why };
+      // a version made on a ruling is signed like any other
+      if ((await docOf(w, artifact))?.record.envelope.version
+        !== doc.record.envelope.version) {
+        limit += 2;
+        continue;
+      }
+      return { doc, runs, escalations, talks: talk.talks };
     }
     let next = nextOf(doc, life);
     const up = next?.kind === 'sign-off'

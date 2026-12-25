@@ -9,6 +9,7 @@ import { TALK_FORM } from './gen-loop-talk.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { dataOf, verdictOf } from './talk-say.mjs';
 import { settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 export const JUDGE = 'creative-director';
 /** Who wrote the text the judge read: the editor, or, director-led, the
@@ -18,8 +19,8 @@ export const makerOf = (directorLed) => (directorLed
 const RULE = ' "stands": the narrowing stands; false: it is lifted.';
 
 const answerAsk = (held, concepts) => `The blind judge holds: ${held}\n`
-  + 'Event: the concepts below are to be narrowed. Answer the judge in a '
-  + `few lines.\n\n${dataOf({ concepts })}`;
+  + 'Event: the concepts below are to be narrowed. Answer the judge. '
+  + `${holds('answer')}\n\n${dataOf({ concepts })}`;
 
 /** `call(role, model, system, task)` is one metered call: { text }. */
 const sayOf = (call) => async (who, task) => {
@@ -43,6 +44,7 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
   const talk = await settle(file.talks, {
     id: `${job}/concept-bar:${tag}`, channel: 'concept-bar',
     opener: JUDGE, answerer: maker, save: file.save, about: held,
+    material: () => JSON.stringify(concepts),
     act: null,
     fact: `concepts ${narrow.join(', ')} ranked below the fresh set's best`,
     again: async (words) => (await say(maker,

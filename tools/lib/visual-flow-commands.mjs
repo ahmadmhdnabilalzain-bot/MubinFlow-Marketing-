@@ -8,6 +8,7 @@ import { holdProblems } from './order-holds.mjs';
 import { readText } from './read-text.mjs';
 import { profileRefusals } from './order-profile.mjs';
 import { refuse } from './make-util.mjs';
+import { decidedElsewhere } from './approve-remake.mjs';
 
 /** A command's module is loaded when the command is run: the owner's
  * signing waits for what signing needs and nothing else (the whole tool
@@ -151,6 +152,8 @@ export async function runCommand(cmd, file, rec, opts, flow) {
   if (!Object.hasOwn(COMMANDS, cmd)) {
     throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
   }
+  const elsewhere = ['make', 'signoff'].includes(cmd) && decidedElsewhere(rec);
+  if (elsewhere) return refuse([`${cmd}: ${elsewhere}`]);
   if (READS_SCREENS.has(cmd)) await syncFiledScreens(file, io(flow));
   // 4zq: no paid step while the profile lacks what the order holds
   if (PAID.has(cmd)) {
