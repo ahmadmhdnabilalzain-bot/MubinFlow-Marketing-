@@ -1,0 +1,102 @@
+W-BRIEFS paid-social filed run, 2026-12-20 (LEDGER 4kg, 4lc, 4ui, 4ua, 4fq, 4rz).
+Live: the real runChat (order, intake stages, pool opened by the door),
+Sonnet drafting through doorSession, scripted client. Held: the Opus
+review step (4ua) and judging (4sm); neither ran and none is counted as
+passed. The in-chat cold reviewer (account-manager, Sonnet) did run.
+COST: 12 calls, USD 1.372. Expected (W-POOL-2 estimate, social-campaigns): cold
+opening about 0.51, warm 0.07 to 0.08. Actual: call 12: USD 0.515.
+The cold call near the end is the reviewer: another role, another door
+prefix, so a fresh cache write. Turn costs rise from 0.05 to 0.09 as
+the transcript grows. Where the first call is warm, an earlier run of
+the same service had written the cache within the hour.
+EARLIER ATTEMPT (not filed as a run): 47 calls, USD 3.565; the scripted client named ads with no handle or address, so the agent kept sending references the recorder refuses ("undefined is not a web address"); I corrected the script (handles given) and stopped it by process id.
+Its usage lines are left out below.
+==================================================================
+W-BRIEFS paid-social, 2026-12-20; cap none (4ui)
+SCRIPTED ANSWERS (tools/fixtures/w-briefs-answers.mjs):
+  opening: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. I want our social ads to make people message us on WhatsApp to order a celebration cake; one cake order is worth about AED 280 to us. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning with local dates.
+  when /name|number|reach|contact|approv/i: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example.
+  when /sell|buyer|offer|what do you/i: We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings.
+  when /competitor|choose you|different|why/i: Our rivals are Dune Ovens and Marina Crumb. People pick us because everything is baked the same morning in our own kitchen with local dates.
+  when /language|arabic/i: Arabic and English, Arabic first.
+  when /ads you love|reference|admire|like/i: I like the ads of @flourandfig on Instagram: one big close photo of the cake and a single clear button; and @cardamomclub on Instagram for their short, warm words.
+  when /feel|feed/i: Warm and appetising, clear and not shouty.
+  when /logo|colours|photos|videos|copy|assets|scratch/i: We have our logo, cream and deep green colours and cake photos. We need the ad copy and a short video written and made.
+  when /platform|channel|run ads|instagram|facebook/i: Instagram and Facebook only for now.
+  when /budget/i: Our monthly ad budget is AED 6,000.
+  when /buyers|emirate|leave out|audience/i: Women and men 25 to 55 in Sharjah, Dubai and Ajman, Arabic and English speakers; leave out Abu Dhabi and anyone under 21.
+  when /send people|destination|page|form|whatsapp|tracking/i: The ads open our WhatsApp chat; no tracking is installed yet.
+  when /business manager|ad account|owns|payment card/i: I own the business manager and the ad account, and I hold the payment card. I will not share any password.
+  when /date|launch|when|run/i: The first ads should run from Sunday 3 January 2027.
+  when /licen|permit/i: No licence number needs to show on ads.
+  when /yes|approve|deliver|list|confirm/i: Yes, that list is right. I approve it.
+
+START: {"ok":true}
+
+CLIENT 1: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. I want our social ads to make people message us on WhatsApp to order a celebration cake; one cake order is worth about AED 280 to us. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning with local dates.
+AGENT: Thank you, Noor, that is a clear start. I have you as Noor at Kestrel Bakery, WhatsApp +971 50 000 0000, owner@kestrel.example. Tell me if any of that is wrong. Now the look of the ads. 1. Which social ads do you love, even from other industries, and what do you like about each? If none come to mind, say "show me three directions". 2. How should your ads feel in the feed: premium and restrained, bold and offer-led, or warm, human and proof-led? 3. Do you have a logo, brand colours, product photos or videos and ad copy? Or should we create any of these from scratch?
+[ok=true ready=false spent=3.744]
+
+CLIENT 2: We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings. I like the ads of @flourandfig on Instagram: one big close photo of the cake and a single clear button; and @cardamomclub on Instagram for their short, warm words. Warm and appetising, clear and not shouty. We have our logo, cream and deep green colours and cake photos. We need the ad copy and a short video written and made. The ads open our WhatsApp chat; no tracking is installed yet.
+AGENT: Thank you, Noor. I have noted @flourandfig (one big close photo and a single clear button) and @cardamomclub (short, warm words). I took your feel as warm and human, appetising and not shouty. I also noted that you have your logo, cream and deep green colours and cake photos, and that we write the ad copy and make the short video. Your ads will open your WhatsApp chat. Tracking isn't installed yet, so we'll note that for set-up. Next is the scope. 1. Which platforms should run ads: Instagram, Facebook, TikTok, Snapchat or LinkedIn? 2. What is your monthly ad budget in AED? 3. Where are your buyers (which emirates), and who should we leave out?
+[ok=true ready=false spent=3.811]
+
+CLIENT 3: We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings. Warm and appetising, clear and not shouty. We have our logo, cream and deep green colours and cake photos. We need the ad copy and a short video written and made. Instagram and Facebook only for now. Our monthly ad budget is AED 6,000. Women and men 25 to 55 in Sharjah, Dubai and Ajman, Arabic and English speakers; leave out Abu Dhabi and anyone under 21. The ads open our WhatsApp chat; no tracking is installed yet. The first ads should run from Sunday 3 January 2027.
+AGENT: Thank you, Noor. I have these down: Instagram and Facebook only, AED 6,000 a month, women and men 25 to 55 in Sharjah, Dubai and Ajman (leaving out Abu Dhabi and anyone under 21), and first ads live from Sunday 3 January 2027. Three last things before I read the list back to you. 1. Should the ads be written in English, Arabic or both? Arabic is written in Modern Standard Arabic. 2. Who owns your Meta business manager and ad account, and who holds the payment card? Please don't send me any passwords or card details. I only need to know who it is. 3. Does a bakery in Sharjah need a licence or permit number shown on your ads? We only show a number you give us and never claim compliance.
+[ok=true ready=false spent=3.882]
+
+CLIENT 4: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. Instagram and Facebook only for now. I own the business manager and the ad account, and I hold the payment card. I will not share any password. No licence number needs to show on ads. Yes, that list is right. I approve it.
+AGENT: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. Instagram and Facebook only for now. I own the business manager and the ad account, and I hold the payment card. I will not share any password. No licence number needs to show on ads. Yes, that list is right. I approve it.
+[ok=false ready=false spent=4.246 notice=ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: The campaign built but paused on your own ad account: Instagram and Facebook only, opens your WhatsApp chat, women and men 25 to 55 in Sharjah, Dubai and Ajman, leaving out Abu Dhabi and anyone under )]
+
+CLIENT 5: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. Instagram and Facebook only for now. The ads open our WhatsApp chat; no tracking is installed yet. I own the business manager and the ad account, and I hold the payment card. I will not share any password. No licence number needs to show on ads. Yes, that list is right. I approve it.
+AGENT: Thank you, Noor. I have your last answers: Arabic and English with Arabic first, you own the business manager and ad account and hold the card, and no licence number is needed on the ads. I'll never take a password. You said yes to a list, but I hadn't shown it yet. Here it is, so please read it: 1. Ad copy for your celebration cakes, written in Arabic first (Modern Standard Arabic), with an English version. 2. One short video for the ads, warm and appetising, using your logo, cream and deep green colours and your cake photos. 3. Ad images built on one big close cake photo and a single clear WhatsApp button, in Arabic and English, sized for Instagram and Facebook. 4. An Instagram and Facebook campaign set up in your own ad account and left paused. It uses AED 6,000 a month and targets women and men 25 to 55 in Sharjah, Dubai and Ajman, leaving out Abu Dhabi and under 21s. You release it to go live. 5. A tracking plan for WhatsApp chat starts, since no tracking is installed yet. 6. Everything ready for the first ads to run from Sunday 3 January 2027. If this is right, press Approve or say yes. If anything needs changing, tell me and I'll show the list again.
+[ok=true ready=true spent=4.937]
+
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"campaigns-order"}
+
+THE DOOR'S USAGE LINES (/tmp/claude-0/s/806851832365/scratchpad/jobs-paid-social-2/internal/INT-intake-kestrel-bakery)
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.059489,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.055256,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.064312,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.066653,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.071674,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.093332,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.089279,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.09292,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.088308,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.088045,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.08745,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.515172,"rulesVersion":"e0f14220c8f5","pool":{"services":["social-campaigns"],"segments":[{"id":"social-campaigns/rules","sha":"23b1f048b47c8986"},{"id":"social-campaigns/order-steps","sha":"d9b84d6fda5a1b80"}]}}
+
+model calls 12, total USD 1.372 (no cap, 4ui)
+OPUS REVIEW STEP: held (4ua); judging: held (4sm); not run, not counted as passed.
+
+THE BRIEF (state.brief of the signed chat):
+## Business
+Kestrel Bakery, Sharjah. Owner: Noor. Date-and-cardamom loaves, pastries and celebration cakes for families and small offices.
+## Goal
+Paid social ads that make people message on WhatsApp to order a celebration cake; one order is worth about AED 280.
+## Why us
+Everything baked the same morning with local dates. Rivals: Dune Ovens, Marina Crumb.
+## Taste
+Warm, human, appetising, clear, not shouty. References: @flourandfig, @cardamomclub (Instagram).
+## Assets
+Client has logo, cream and deep green colours, cake photos. We write the ad copy and make a short video.
+## Destination
+WhatsApp chat. No tracking installed yet; a tracking plan is delivered.
+## Scope
+Instagram and Facebook, AED 6,000 a month, women and men 25 to 55 in Sharjah, Dubai and Ajman; exclude Abu Dhabi and under 21s. First ads Sunday 3 January 2027.
+## Still to settle
+Language of the work, ownership of business manager, ad account and payment card, licence or permit number.
+## Language
+Arabic and English, Arabic first (Modern Standard Arabic).
+## Access
+Client owns the business manager and ad account and holds the card. No passwords taken.
+## Licence
+No licence or permit number to show on ads.
+
+GATE gateClientText(brief): pass (sections: ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok)
+QUESTION SET COMPLETENESS: missing=[] problems=[] ready=true review={"enough":true,"gaps":[],"later":["The 'Still to settle' line lists language, ownership of business manager, ad account and card, and licence, but the brief already answers all of them. Remove it so it doesn't look open.","Say whether the client supplies the cake photos in print-ready quality, and how many.","Name the WhatsApp number to use for the ad button. The contact line has one, so confirm it is the ordering number.","Add a rule for handling the Arabic checks and a proof owner for the 'baked the same morning with local dates' claim.","Give a date for the client to confirm the tracking plan, since the first ads run on 3 January 2027."],"by":"account-manager","briefVersion":4,"scenario":"new","at":"2026-12-20T10:29:40.870Z"}
+
