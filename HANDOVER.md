@@ -6,7 +6,7 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
 never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dy, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5dz, 25 Dec, the owner awake)
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
 69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
 services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,

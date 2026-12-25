@@ -178,7 +178,7 @@ is added here the moment it comes.
 - **8.2** Kept: Insurance Brokers and Projects screenshots
   `o---` Marketing screens gone, every picture left was opened; by report
 - **8.3** Kept: the study of the 53 websites
-  `o---` Files stay; do agents use it? Your answer is open
+  `o---` Files stay; the study itself is for later, by your word
 - **8.4** Old walk-throughs and trial orders go, with their logs
   `----` Its tests move to a made-up company first; then all of it goes
 - **8.5** Decoration and tea pictures go, with their logs

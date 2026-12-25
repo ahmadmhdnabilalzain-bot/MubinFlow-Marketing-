@@ -1814,6 +1814,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's own plan; both wait for the end of the five tasks"
+ },
+ {
   "id": "5dy",
   "class": "rule",
   "grade": "partial",

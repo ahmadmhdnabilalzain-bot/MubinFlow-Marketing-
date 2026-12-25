@@ -5857,3 +5857,7 @@ The owner's words are in
   pool when work on it starts, after the five tasks. Every line in them that
   is not the maker's own is checked first: where it came from, why, and
   whether it is true today; the owner sees the list.
+- **5dz** (2026-12-25) Owner, asked again about the 53-website study: "i said
+  the 53 and the pool are later."
+  Rule: the study and the pool wait until after the five tasks; no work on
+  them and no question about them before.

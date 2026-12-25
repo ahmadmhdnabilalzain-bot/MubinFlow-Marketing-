@@ -31657,6 +31657,27 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5dz",
+   "source": {
+    "ledger": "5dz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i said the 53 and the pool are later.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The study and the pool stay as they are until the five ",
+    "tasks end."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
