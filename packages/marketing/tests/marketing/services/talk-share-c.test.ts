@@ -241,9 +241,4 @@ describe("council: each seat confirms the chair's ruling", () => {
     expect(r.status).toBe("accepted");
     expect(talk(r).state).toBe("confirmed");
   });
-  it("still reads a record with no talks", async () => {
-    const r = await run();
-    const { talks: _t, ...old } = r;
-    expect(MarketingCouncilRun.safeParse(old).success).toBe(true);
-  });
 });

@@ -184,10 +184,10 @@ async function logMove(env: MarketingToolEnv, id: string,
 
 type Rule = (t: MarketingTalk) => MarketingTalkMove;
 
-/** The task is closed by this move when it was made for this talk; a
- * task asked in another talk goes on to its own answer. */
+/** A talk's own task is closed by this move, unless another talk on
+ * it still waits for its agent (`marketingTalkFollow` looks). */
 const madeFor = (task: MarketingTask, ids: readonly string[]) =>
-  (task.artifact === "consult" && ids.includes(task.key ?? ""))
+  task.artifact === "consult"
   || (task.artifact === "escalation" && ids.includes(task.id));
 
 /** One move on one record: apply the rule, make the next tasks. */
@@ -211,9 +211,7 @@ async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
     ? { askerTask: run.task.id } : {}) };
   const bad = await marketingTalkFollow(tx, next, c.version, { now,
     period: run.task.period,
-    // the short task of several hand-overs ends by its own word
-    ...(madeFor(run.task, ids) && (r.channel !== "hand-over"
-      || run.task.key === r.id) ? { moved: run.task.id } : {}) });
+    ...(madeFor(run.task, ids) ? { moved: run.task.id } : {}) });
   const settled = bad === null && next.channel === "meeting-decisions"
     && next.state === "confirmed"
     ? await marketingMeetingSettle(tx, next, now) : null;

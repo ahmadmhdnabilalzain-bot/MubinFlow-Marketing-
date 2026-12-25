@@ -58,7 +58,12 @@ describe("open talk through the orchestrator", () => {
       const { r, w, first } = await walk();
       expect(w.ok).toBe(true);
       const l = await r.ports.store.list(CLIENT, "consult");
-      const talks = l.ok ? l.records.map((x) => x.record) : [];
+      const all = l.ok ? l.records.map((x) => x.record) : [];
+      // this script's receivers use no seeded document, so their
+      // hand-overs stay open and hold: nothing else may be left
+      const talks = all.filter((t) => t.channel === "consult");
+      expect(all.filter((t) => t.state !== "confirmed")
+        .every((t) => t.channel === "hand-over")).toBe(true);
       const lines = talks.map((t) => `${t.asker} -> ${t.to} [${t.state}]`
         + `: ${(t.turns ?? []).map((x) => `${x.by} ${x.kind}`).join(", ")}`);
       if (process.env.TALK_PROOF) {
@@ -70,7 +75,8 @@ describe("open talk through the orchestrator", () => {
       expect(talks.some((t) => t.to === first()), lines.join("\n")).toBe(true);
       expect(talks.map((t) => t.state), lines.join("\n"))
         .toEqual(talks.map(() => "confirmed"));
-      expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
+      expect(await marketingTalkHold(r.ports.store, CLIENT))
+        .toContain("waits for");
     });
 });
 
@@ -85,7 +91,8 @@ describe("a run that ends without its answer", () => {
     const w = await r.make().runClient({ client: CLIENT,
       period: "2026-12-01-31d" });
     const l = await r.ports.store.list(CLIENT, "consult");
-    const open = l.ok ? l.records.map((x) => x.record) : [];
+    const open = l.ok ? l.records.map((x) => x.record)
+      .filter((t) => t.channel === "consult") : [];
     expect(open.length).toBeGreaterThan(0);
     const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
     for (const t of open) expect(stopped).toContain(t.consultTask);

@@ -3,6 +3,7 @@
 // opens it; the watch's pass on the rewrite confirms it. A second refusal
 // sends the client down the safe road at once, and the talk goes up: the
 // manager rules and both confirm, in their own tasks, not in the chat.
+import { marketingToldCut } from "./told-cut";
 import {
   marketingDayPeriodKey, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -17,7 +18,7 @@ import type { MarketingWatchVerdict } from "./intake-chat-watch";
 
 const WATCH = "account-manager", CHAT = "client-onboarding";
 /** The most a turn of a talk holds. */
-const cut = (s: string) => s.slice(0, 600) || "no words";
+const cut = (s: string) => marketingToldCut(s, 600) || "no words";
 const mine = (order: string) => `watch-${order}-`.replace(/[^\w.-]/g, "-");
 
 type Held = { talk: MarketingTalk; version: number };
