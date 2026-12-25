@@ -685,8 +685,8 @@
    "bytes": 13486670
   },
   "website/craft": {
-   "files": 1687,
-   "bytes": 10989997
+   "files": 1686,
+   "bytes": 10981011
   },
   "logo-and-identity/craft": {
    "files": 893,
@@ -701,12 +701,12 @@
    "bytes": 6492315
   },
   "social-campaigns/craft": {
-   "files": 1604,
-   "bytes": 10652828
+   "files": 1602,
+   "bytes": 10628664
   },
   "ugc-photo-video/craft": {
    "files": 1489,
-   "bytes": 10138970
+   "bytes": 10138900
   },
   "website/order-steps": {
    "files": 61,
@@ -11778,13 +11778,6 @@
      "craft",
      14647
     ],
-    "skill-matrix-app-marketing.md": [
-     "Skill matrix: app marketing",
-     "Version 1, 2026-12-11 (round 59). Owner directi...",
-     "9e5992ee4956650a",
-     "craft",
-     8986
-    ],
     "skill-matrix-app.md": [
      "Skill matrix: the app itself",
      "Version 2, 2026-12-11 (audit 49).",
@@ -11855,13 +11848,6 @@
      "craft",
      12371
     ],
-    "skill-matrix-crm-email.md": [
-     "Skill matrix: the Conversion Specialist",
-     "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "d0080d616fb6c3af",
-     "craft",
-     15178
-    ],
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
@@ -11872,9 +11858,9 @@
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "b89a9b98a5c8c78d",
+     "2c7b1876b755f6ca",
      "craft",
-     26069
+     25999
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
