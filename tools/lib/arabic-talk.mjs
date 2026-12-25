@@ -38,6 +38,7 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
   say, open, work }) {
   return { id, channel: 'arabic-pass', opener: writer,
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
+    material: work,
     again: (_w, t) => mend('', t),
     rule: async (t) => {
       return await say(t.ruler, 'rule', `${JSON.stringify(

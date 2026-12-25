@@ -107,10 +107,12 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     o.matter ?? `${piece.channel}:${piece.intent}`);
   if (o.rewritten) await talks.answer(o.rewritten, now().toISOString());
   for (let round = 1; ; round++) {
-    const done = (status: PanelResult["status"], risks: RiskHit[]):
-      PanelResult => ({ status, rounds: round - 1, lines: cur.lines,
-      findings, risks, records, costMicros: cost(records), talks: [] });
-    const end = async (res: PanelResult, seen?: Round):
+    // the talks are added by `end`, the one way out
+    type Read = Omit<PanelResult, "talks">;
+    const done = (status: PanelResult["status"], risks: RiskHit[]): Read =>
+      ({ status, rounds: round - 1, lines: cur.lines, findings, risks,
+        records, costMicros: cost(records) });
+    const end = async (res: Read, seen?: Round):
       Promise<PanelResult> => {
       // an open talk nobody answered goes up: no word is made for anyone
       const lifted = res.status !== "passed" || await talks.held() !== null

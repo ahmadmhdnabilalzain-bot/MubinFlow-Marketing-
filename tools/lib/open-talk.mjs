@@ -157,6 +157,8 @@ async function verdict(t, talk) {
 /** After three rounds: the manager rules, both say they have it. */
 const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
   opener: talk.asker, answerer: talk.to, about: talk.question,
+  material: () => `The question: ${talk.question}\nThe answer so far: ${
+    list.find((x) => x.id === talk.id)?.answer ?? talk.answer ?? 'none'}`,
   read: (x) => verdict(t, x),
   again: (words, x) => colleague(t, x.to,
     brief(t, x, `Answer it. ${FULL}`)),

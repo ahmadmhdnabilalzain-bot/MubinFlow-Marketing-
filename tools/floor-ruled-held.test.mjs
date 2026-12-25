@@ -100,11 +100,13 @@ test('still bad: held with one row, reopened by a person, tried again',
     const row = path.join(jobs, 'INT-x', 'people', 'held.json');
     const out = path.join(s.dir, 'v.json');
     const a = { out, kind: 'page', subject: 'v1', job: 'INT-x' };
-    finish(a, verdict(s.talk));
+    const orderFile = path.join(s.dir, 'order.json');
+    fs.writeFileSync(orderFile, JSON.stringify({ sector: 'software' }));
+    finish(a, { ...verdict(s.talk), orderFile });
     assert.equal(fs.existsSync(row), false);
     const bad = await s.judge(5, { mended: 'I moved it.' });
-    finish(a, verdict(bad));
-    finish(a, verdict(bad));
+    finish(a, { ...verdict(bad), orderFile });
+    finish(a, { ...verdict(bad), orderFile });
     const rows = JSON.parse(fs.readFileSync(row, 'utf8'));
     assert.equal(rows.length, 1);
     assert.deepEqual([rows[0].kind, rows[0].matter, rows[0].to],

@@ -22,6 +22,10 @@ export const releasesOf = (dir, talk) => rowsIn(fileIn(dir,
   'releases.json')).filter((r) => r.talk === talk && r.by?.trim()
   && r.on?.trim());
 
+/** The row already filed on `matter`, or undefined. */
+export const heldFor = (dir, matter) => rowsIn(fileIn(dir, 'held.json'))
+  .find((r) => r.matter === matter);
+
 /** The takes made on a ruling that the judge still refused, in all runs. */
 export const ruledRefusals = (dir, talk) => rowsIn(fileIn(dir,
   'ruled.json')).filter((r) => r.talk === talk);

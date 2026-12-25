@@ -74,6 +74,67 @@ const refusal = (kind, p) => CONTENT.refusal
   .replace('{kind}', kindOf(kind).is.replace(/^./, (c) => c.toUpperCase()))
   .replace('{holds}', p.holds);
 
+const WISHES = new Set(CONTENT.wishes.words);
+/** True where a value says nothing to act on: empty, or a wish alone. */
+const hollow = (v) => !said(v)
+  || (bare(v).match(/[\p{L}\p{N}]+/gu) ?? []).every((w) => WISHES.has(w));
+
+/** Every point a message of `kind` may label, its entries' among them. */
+const labels = (kind) => [...pointsOf(kind),
+  ...kindOf(kind).each?.points ?? [],
+  ...kindOf(kind).points.flatMap((p) => (p.as ? entryPoints(p.as) : []))];
+
+const LABEL = /^[\s*-]*([a-z]+)\**\s*:\**(.*)$/i;
+
+/** The labelled lines of `words`: each id with every value given for it,
+ * a value running on until the next label. */
+function labelled(words, ids) {
+  const got = new Map();
+  let at = null;
+  for (const line of String(words ?? '').split('\n')) {
+    const m = LABEL.exec(line);
+    const id = m?.[1].toLowerCase();
+    if (ids.has(id)) {
+      at = got.get(id) ?? [];
+      got.set(id, at);
+      at.push(m[2]);
+    } else if (at) at[at.length - 1] += `\n${line}`;
+  }
+  return got;
+}
+
+/** Each part a turn's words of `kind` lack, as the sentence that sends it
+ * back; [] where whole. One check for the model door and the write. */
+export function lineHoles(kind, words) {
+  const got = labelled(words, new Set(labels(kind).map((p) => p.id)));
+  const lacks = (from, p, entries = 1) => {
+    const values = got.get(p.id) ?? [];
+    return values.length >= entries && !values.some((v) => hollow(v.trim()))
+      ? [] : [`${refusal(from, p)} (line "${p.id}:")`];
+  };
+  // every entry of a list carries every one of its lines
+  const each = (from, points) => {
+    const n = Math.max(1, ...points.map((p) => got.get(p.id)?.length ?? 0));
+    return points.flatMap((p) => lacks(from, p, n));
+  };
+  return [...pointsOf(kind).flatMap((p) => {
+    if (!p.as) return lacks(kind, p);
+    const list = got.get(p.id) ?? [];
+    return list.some((v) => noneBecause(v)) ? []
+      : each(p.as, entryPoints(p.as));
+  }), ...each(kind, kindOf(kind).each?.points ?? [])];
+}
+
+/** The words that ask for a turn of `kind` as labelled lines. */
+export function linesAsk(kind) {
+  const { is } = kindOf(kind);
+  return [`Your words are ${is}. Give each of these on its own line, as `
+    + '"name: what it is", each in full:',
+  ...labels(kind).map((p) => `${p.id}: ${p.holds}`
+    + (p.as ? ' (lines below, or "None: " and why)' : '')),
+  CONTENT.empty.rule, CONTENT.wish].join('\n');
+}
+
 const parsed = (reply) => {
   if (typeof reply !== 'string') return reply;
   try { return JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {

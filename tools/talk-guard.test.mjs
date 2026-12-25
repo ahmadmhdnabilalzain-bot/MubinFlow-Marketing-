@@ -203,3 +203,13 @@ for (const name of Object.keys(TREES)) {
     assert.deepEqual(found(name, saidByCode), []);
   });
 }
+
+test('a list joined by code is nobody\'s yes or no', () => {
+  const t = (x) => planted(saidByCode, `const r = async () => (${x});`);
+  assert.equal(t(`{ settled: false, words: left.join('; ') }`), 1);
+  assert.equal(t(`{ settled: !f.length, words: f.join('; ') || v.words }`),
+    1);
+  assert.equal(t(`{ settled: false, words: await up.holds(t, left) }`), 0);
+  assert.equal(t(`{ settled: false, words: v.words }`), 0);
+  assert.equal(t(`{ words: left.join('; ') }`), 0);
+});
