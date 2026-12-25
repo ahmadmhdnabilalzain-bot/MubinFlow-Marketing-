@@ -30790,6 +30790,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/service-order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What must exist before each service (LEDGER 4lu, 5dq): ",
+    "read from the"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/service-orde",
+     "r.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/setup-scope.ts",
    "rules": 1,
    "kinds": "all",

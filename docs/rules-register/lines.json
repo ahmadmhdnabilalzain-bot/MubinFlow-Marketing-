@@ -36668,6 +36668,38 @@
    ]
   },
   {
+   "id": "org/service-order.json:3",
+   "file": "org/service-order.json",
+   "line": 3,
+   "words": [
+    "\"What must exist before each service (LEDGER 4lu, 5dq). ",
+    "The talk,\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/service-order.json:12",
+   "file": "org/service-order.json",
+   "line": 12,
+   "words": [
+    "\"\\\\b(don't|do not|haven't|have not) (have )?(one|any|a ",
+    "logo|it)\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/step-record.json:38",
    "file": "org/step-record.json",
    "line": 38,
