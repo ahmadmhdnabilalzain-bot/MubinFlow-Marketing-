@@ -54,12 +54,12 @@ function openItems(s: MarketingStep, v: MarketingView): string[] {
  * have been, and the reviewers who asked for a change or objected. */
 function returned(s: MarketingStep, v: MarketingView):
   MarketingReturned | undefined {
-  const d = s.kind === "submit" || s.kind === "review"
-    ? docOf(s, v) : undefined;
+  const judges = ["review", "sign-off", "approve"].includes(s.kind);
+  const d = s.kind === "submit" || judges ? docOf(s, v) : undefined;
   if (!d) return undefined;
-  if (s.kind === "review") {
+  if (judges) {
     const own = (d.envelope.ledger ?? []).filter((p) => p.by === s.by
-      && p.state === "open" && p.kind === "blocking")
+      && p.state === "open")
       .map((p) => `${p.id}: ${p.text}`);
     return own.length === 0 ? undefined : { status: d.envelope.status,
       by: [], notes: [], own };
@@ -72,8 +72,7 @@ function returned(s: MarketingStep, v: MarketingView):
     .map((r) => `${r.by} said ${r.verdict}`
       + (r.note === undefined ? "" : `: ${r.note}`));
   const blocking = (d.envelope.ledger ?? []).filter((p) =>
-    p.state === "open" && p.kind === "blocking")
-    .map((p) => `${p.id} (${p.by}): ${p.text}`);
+    p.state === "open").map((p) => `${p.id} (${p.by}): ${p.text}`);
   return { status: d.envelope.status, by, notes, blocking };
 }
 

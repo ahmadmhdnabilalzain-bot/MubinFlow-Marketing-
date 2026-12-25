@@ -20,12 +20,17 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   const waits = (c: (typeof l.records)[number]["record"]) =>
     c.turns === undefined && c.state === "open" ? [c.to]
       : marketingTalkWaits(c);
-  return l.records.flatMap((c) => waits(c.record).flatMap(
-    (who) => {
+  // a task may carry several talks: one step for it
+  const steps = new Map<string, MarketingStep>();
+  for (const c of l.records) {
+    for (const who of waits(c.record)) {
       const task = mine.get(who === c.record.asker ? c.record.askerTask
         : c.record.consultTask);
-      return task && task.agent === who ? [{ kind: "start" as const,
-        artifact: "consult" as never, version: task.version, period,
-        key: c.record.id, by: who }] : [];
-    }));
+      if (task?.agent !== who) continue;
+      steps.set(task.id, { kind: "start", artifact: "consult" as never,
+        version: task.version, period, key: task.key ?? c.record.id,
+        by: who });
+    }
+  }
+  return [...steps.values()];
 }

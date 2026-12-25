@@ -226,6 +226,9 @@ export const MarketingSignoffDecideInput = z.strictObject({
   kind: z.enum(["sign-off", "approval", "release"]),
   decision: z.enum(["pass", "return"]),
   openItems: OpenItems,
+  /** On a return: of each earlier reason of the signer's own, whether
+   * it is settled. A pass says all of them are. */
+  closes: z.array(MarketingPointClose).optional(),
 }).superRefine((v, ctx) => {
   if (v.decision === "return" && v.openItems.length === 0) {
     fail(ctx, ["openItems"], "a return lists at least one open item");

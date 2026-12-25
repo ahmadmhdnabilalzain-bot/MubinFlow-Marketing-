@@ -108,6 +108,11 @@ async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
   if (!m.ok || !["consult", "escalation"].includes(m.record.artifact)) {
     return true;
   }
+  // one task may carry several talks: it ends with the last of them
+  const others = await tx.list(t.client, "consult", (c) => c.id !== t.id
+    && (c.askerTask === moved || c.consultTask === moved)
+    && marketingTalkWaits(c).includes(m.record.agent));
+  if (!others.ok || others.records.length > 0) return others.ok;
   return (await tx.replace(t.client, "task",
     { ...m.record, state: "done" }, m.version)).ok;
 }
