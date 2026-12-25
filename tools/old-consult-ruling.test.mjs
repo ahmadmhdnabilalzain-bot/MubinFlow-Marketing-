@@ -1,7 +1,8 @@
-// The ruling on old consults: an old "answered" was never confirmed by
-// its asker, so on an order not delivered it holds like "open"; the new
-// talk carries the question and answer as an event. On a delivered
-// order both stay records and hold nothing.
+// The ruling on old consults. An old "answered" was never confirmed by
+// its asker, so it owes a confirmation like "open". One that names a
+// delivered or closed job is free. One with no job number is the
+// client's: it holds every order not delivered, now or later, until it
+// is asked anew and confirmed. A missing asker task frees nothing.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -22,9 +23,10 @@ const C = 'mubinflow-ae-site';
 const NOW = '2026-12-25T09:00:00.000Z';
 const WHEN = '2026-12-21T10:00:00.000Z';
 const ID = '11111111-1111-4111-8111-111111111111';
-const JOB = 'C-0001-J001';
+const [J1, J2] = ['C-0001-J001', 'C-0001-J002'];
 const T_ASK = '22222222-2222-4222-8222-222222222222';
 const T_ANS = '33333333-3333-4333-8333-333333333333';
+const BY = { kind: 'agent', id: 'account-manager' };
 
 const old = (state) => ({ id: ID, client: C, asker: 'operations-manager',
   to: 'account-manager', askerTask: T_ASK, consultTask: T_ANS, n: 1,
@@ -32,33 +34,36 @@ const old = (state) => ({ id: ID, client: C, asker: 'operations-manager',
   ...(state === 'answered'
     ? { answer: 'Version nine.', answeredAt: WHEN } : {}) });
 
-async function world(state) {
+/** `named`: the job the asker's task names; `lost`: it has no task. */
+async function world(state, { named, lost } = {}) {
   const store = marketingMemoryStore();
   const put = async (c, r) => {
     const w = await store.create(C, c, r);
     assert.ok(w.ok, `${c}: ${w.message}`);
   };
+  const job = (number, n, order) => put('job', { client: C, number, n,
+    kind: 'website', title: 'Site', order, openedBy: BY,
+    openedAt: `2026-12-${17 + n * 4}T09:00:00.000Z` });
   await put('consult', marketingUpgradeStored('consult', old(state)));
-  await put('job', { client: C, number: JOB, n: 1, kind: 'website',
-    title: 'Site', openedBy: { kind: 'agent', id: 'account-manager' },
-    openedAt: '2026-12-18T09:00:00.000Z' });
-  await put('task', { id: T_ASK, client: C, agent: 'operations-manager',
+  await job(J1, 1, 'o-first');
+  await put('task', { id: lost ? T_ANS : T_ASK, client: C,
+    agent: lost ? 'account-manager' : 'operations-manager',
     artifact: 'website-brief', step: 'start', version: 1, todo: 'ask',
     builtFrom: [], period: '2026-12-21-31d', state: 'done',
-    createdAt: WHEN });
-  const delivered = () => put('job-history', { client: C, jobNumber: JOB,
-    seq: 1, at: NOW, by: { kind: 'agent', id: 'account-manager' },
-    kind: 'delivered', what: 'Delivered' });
-  return { store, delivered };
+    createdAt: WHEN, ...(named ? { jobNumber: named } : {}) });
+  const delivered = () => put('job-history', { client: C, jobNumber: J1,
+    seq: 1, at: NOW, by: BY, kind: 'delivered', what: 'Delivered' });
+  return { store, delivered, later: () => job(J2, 2, 'o-next') };
 }
 
 const anew = async (store) => (await store.list(C, 'consult',
   (c) => c.matter === ID)).records.map((r) => r.record);
+const held = async (store, job, order) =>
+  await hold.marketingTalkHold(store, C, job, order) ?? '';
 
 test('an old answered record holds until asked anew', async () => {
   const { store } = await world('answered');
-  assert.match(await hold.marketingTalkHold(store, C, JOB) ?? '',
-    new RegExp(ID));
+  assert.match(await held(store, J1), new RegExp(ID));
   await marketingTalksTakeUp(store, C, NOW);
   const [t] = await anew(store);
   assert.deepEqual([t.state, t.question], ['answered',
@@ -68,48 +73,43 @@ test('an old answered record holds until asked anew', async () => {
   assert.match(t.turns[0].text, /Version nine\./);
   const task = await store.get(C, 'task', t.askerTask);
   assert.equal(task.ok && task.record.agent, 'operations-manager');
-  assert.match(await hold.marketingTalkHold(store, C, JOB),
-    new RegExp(t.id));
+  assert.match(await held(store, J1), new RegExp(t.id));
 });
 
 for (const state of ['open', 'answered']) {
-  test(`on a delivered order an old ${state} one holds nothing`,
-    async () => {
-      const { store, delivered } = await world(state);
-      await delivered();
-      assert.equal(await hold.marketingTalkHold(store, C, JOB), null);
-      assert.equal(await marketingTalksTakeUp(store, C, NOW), 0);
-      assert.equal((await anew(store)).length, 0);
-      const got = await store.get(C, 'consult', ID);
-      assert.equal(got.ok && got.record.state, state);
-    });
-}
+  test(`one that names a delivered job is free (${state})`, async () => {
+    const { store, delivered, later } = await world(state, { named: J1 });
+    await delivered();
+    await later();
+    assert.equal(await held(store, J1), '');
+    assert.equal(await held(store, J2), '');
+    assert.equal(await marketingTalksTakeUp(store, C, NOW), 0);
+    const got = await store.get(C, 'consult', ID);
+    assert.equal(got.ok && got.record.state, state);
+  });
 
-const J2 = 'C-0001-J002';
-for (const state of ['open', 'answered']) {
-  test(`an earlier delivered order does not free a new one (${state})`,
-    async () => {
-      const { store, delivered } = await world(state);
-      await delivered();
-      assert.ok((await store.create(C, 'job', { client: C, number: J2,
-        n: 2, kind: 'website', title: 'Next', order: 'o-next',
-        openedBy: { kind: 'agent', id: 'account-manager' },
-        openedAt: '2026-12-22T09:00:00.000Z' })).ok);
-      assert.match(await hold.marketingTalkHold(store, C, J2) ?? '',
-        new RegExp(ID));
-      assert.match(await hold.marketingTalkHold(store, C, undefined,
-        'o-next') ?? '', new RegExp(ID));
-      assert.equal(await hold.marketingTalkHold(store, C, JOB), null);
-      assert.equal(await marketingTalksTakeUp(store, C, NOW), 1);
-    });
-}
+  test(`with no job it holds a later order (${state})`, async () => {
+    const { store, delivered, later } = await world(state);
+    await delivered();
+    assert.equal(await held(store, J1), '');
+    await later();
+    assert.match(await held(store, J2), new RegExp(ID));
+    assert.match(await held(store, undefined, 'o-next'), new RegExp(ID));
+    assert.equal(await marketingTalksTakeUp(store, C, NOW), 1);
+    const [t] = await anew(store);
+    assert.match(await held(store, J2), new RegExp(t.id));
+    assert.equal(await held(store, J1), '');
+  });
 
-test('an asker task that cannot be read is not delivered', async () => {
-  const { store, delivered } = await world('open');
-  await delivered();
-  const blind = { ...store, get: async (c, col, id) => col === 'task'
-    ? { ok: false, code: 'not-found', message: 'gone' }
-    : store.get(c, col, id) };
-  assert.match(await hold.marketingTalkHold(blind, C, JOB) ?? '',
-    new RegExp(ID));
-});
+  test(`a missing asker task frees nothing (${state})`, async () => {
+    const { store } = await world(state, { lost: true });
+    assert.match(await held(store, J1), new RegExp(ID));
+    assert.equal(await marketingTalksTakeUp(store, C, NOW), 1);
+    const [t] = await anew(store);
+    assert.equal(t.asker, 'operations-manager');
+    assert.match(await held(store, J1), new RegExp(t.id));
+    const who = state === 'open' ? t.consultTask : t.askerTask;
+    const task = await store.get(C, 'task', who);
+    assert.equal(task.ok && task.record.period, '2026-12-21-31d');
+  });
+}

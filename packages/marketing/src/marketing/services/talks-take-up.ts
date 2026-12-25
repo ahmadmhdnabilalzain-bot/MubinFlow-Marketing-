@@ -10,6 +10,7 @@ import {
   type MarketingStoreOps,
 } from "../ports";
 import { marketingHandOverLeft } from "./talks-a";
+import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
 import { marketingTalkAnewId, marketingTalkOldOwed } from "./talks-before";
 
@@ -48,6 +49,18 @@ export async function marketingTalksLeftBy(tx: MarketingStoreOps,
   return null;
 }
 
+/** The job and period of an old question: its asker's task's; where that
+ * is lost, the colleague's period, else the client's today. */
+async function whereAsked(tx: Tx, old: MarketingTalk, now: string) {
+  const asked = await tx.get(old.client, "task", old.askerTask);
+  if (asked.ok) return asked.record;
+  const other = await tx.get(old.client, "task", old.consultTask);
+  const period = other.ok ? other.record.period
+    : await marketingPeriodAt(tx, old.client, marketingGulfDay(now))
+      ?? undefined;
+  return { jobNumber: undefined, period };
+}
+
 /** A question from before the talk rule, never confirmed, asked anew
  * once. Unanswered: the asker's own words open it and the colleague
  * answers. Answered: the question and answer of then are an event on
@@ -55,9 +68,9 @@ export async function marketingTalksLeftBy(tx: MarketingStoreOps,
 async function anew(tx: Tx, old: MarketingTalk, now: string) {
   const id = marketingTalkAnewId(old.client, old.id);
   if ((await tx.get(old.client, "consult", id)).ok) return false;
-  const asked = await tx.get(old.client, "task", old.askerTask);
-  if (!asked.ok) return false;
-  const { jobNumber, period } = asked.record;
+  // a lost asker's task frees nothing: the same seat asks all the same
+  const { jobNumber, period } = await whereAsked(tx, old, now);
+  if (period === undefined) return false;
   const then = old.state === "answered"
     ? `Asked before the talk rule and never confirmed. The question: `
       + `"${old.question}" The answer ${old.to} gave then: `
@@ -75,7 +88,7 @@ async function anew(tx: Tx, old: MarketingTalk, now: string) {
   const got = await tx.get(old.client, "consult", id);
   if (!made.ok || !got.ok) return false;
   return await marketingTalkFollow(tx, got.record, got.version,
-    { now, period: period! }) === null;
+    { now, period }) === null;
 }
 
 /** Every such question of a client; how many were asked anew. */

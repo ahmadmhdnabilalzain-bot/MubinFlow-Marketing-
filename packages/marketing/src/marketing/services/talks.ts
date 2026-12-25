@@ -18,7 +18,7 @@ import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
 import { marketingToldCut } from "./told-cut";
-import { marketingTalkOldOwed } from "./talks-before";
+import { marketingTalkOldPast } from "./talks-before";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -101,12 +101,11 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   const all = await ops.list(client, "consult");
   if (!all.ok) return UNREAD;
   // an old question holds until it is asked anew; then that talk does
-  const old = new Set((await marketingTalkOldOwed(ops,
-    all.records.map((r) => r.record), { job,
-      order: job === undefined ? order : undefined })).map((c) => c.id));
-  const l = { records: all.records.filter(({ record: c }) =>
-    (marketingTalkBefore(c) ? old.has(c.id)
-      : c.state !== "confirmed" && !c.noHold) && holds(c, job, order)) };
+  const past = await marketingTalkOldPast(ops,
+    all.records.map((r) => r.record), job);
+  const l = { records: all.records.filter(({ record: c }) => !past.has(c.id)
+    && (marketingTalkBefore(c) || (c.state !== "confirmed" && !c.noHold))
+    && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `

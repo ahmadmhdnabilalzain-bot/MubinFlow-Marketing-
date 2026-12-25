@@ -6,10 +6,13 @@ and is never written that way again. The journal is not rewritten.
 - Read: the store's one upgrade step (`stored-upgrade.ts`), run on every
   read and on replay, gives it the channel `consult` and no turns.
 - A talk with no turns: nothing waits on it, no move is made in it, it
-  confirms nothing. Open or answered, its asker never confirmed: on an
-  order not delivered it holds until a new talk is confirmed. An
+  confirms nothing. Open or answered, its asker never confirmed. An
   answered one's new talk carries the question and answer as an event.
-  On a delivered order both stay records and hold nothing.
+- One that names a delivered or closed job is free. One with no job
+  number is the client's: it holds every order not delivered, now or
+  later, until asked anew and confirmed.
+- A missing asker task frees nothing: the same seat asks anew. No seat
+  has been removed from the roster, so no successor is mapped.
 - Tests: `tools/old-consult.test.mjs`, `old-consult-ruling.test.mjs`,
   `packages/host-pg/tests/old-consult.test.ts`.
 
