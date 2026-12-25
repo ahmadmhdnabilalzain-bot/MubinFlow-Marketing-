@@ -40,7 +40,7 @@ function world({ unclear = 0 } = {}) {
   const make = { sheet: () => 'sheet', made, left: () => makes < 2,
     unread: () => unread, read: () => { unread = false; },
     held: (why) => held.push(why),
-    again: async (points) => {
+    rebuy: async (points) => {
       if (makes >= 2) return null;
       makes += 1;
       unread = true;
@@ -95,12 +95,12 @@ test('a seat that never says it whole stops the road', async () => {
 test('a make left when it is ruled gets the whole ruling, once', async () => {
   const w = world();
   let bought = 0;
-  const { again } = w.make;
+  const { rebuy } = w.make;
   // the rounds buy nothing: the sheet is unchanged
-  w.make.again = async (points) => {
+  w.make.rebuy = async (points) => {
     if (!points.startsWith('The ruling')) return { words: '' };
     bought += 1;
-    return again(points);
+    return rebuy(points);
   };
   await run(w);
   assert.equal(bought, 1);

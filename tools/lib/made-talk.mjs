@@ -75,7 +75,7 @@ function road(ctx, make, seats) {
 const rounds = (make, to) => async (points) => {
   const full = make.left()
     ? await to.restated(points, 'reader', to.reviewer) : points;
-  const got = await make.again(full);
+  const got = await make.rebuy(full);
   const what = got?.bought ? AGAIN : got ? SAME : SPENT;
   return (await sent(to.ask(to.maker, 'ack'),
     got?.bought ? 'work' : MAKER_NO,
@@ -92,7 +92,7 @@ function ruledRemake(ctx, make, seats, to) {
     if (!make.unread()) {
       if (!make.left()) return { nothing: true };
       try {
-        await make.again(await to.restated(
+        await make.rebuy(await to.restated(
           `The ruling, which you follow: ${order}`, 'manager', t.ruler));
       } catch (e) {
         return { nothing: true, why: e.message };
@@ -138,8 +138,8 @@ function above(make, to, lacking) {
 }
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
- * `make`: { left(), unread(), read(faults), made(), sheet(), again(points),
- * held(why) }: `again` buys a new version where one is left:
+ * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points),
+ * held(why) }: `rebuy` buys a new version where one is left:
  * { words, bought }, or null; `unread()` stays true, over runs, until
  * `read` files the judge's verdict; `held` files why the thing waits. */
 export async function madeTalk(ctx, faults, make, seats) {
