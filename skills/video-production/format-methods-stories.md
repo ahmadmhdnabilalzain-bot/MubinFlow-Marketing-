@@ -1,4 +1,4 @@
-# Format methods: stories, people and events
+# Format methods: stories and people
 
 Read when the brief names a brand film, a founder or company story, a
 customer testimonial, a tutorial or training video, or a corporate

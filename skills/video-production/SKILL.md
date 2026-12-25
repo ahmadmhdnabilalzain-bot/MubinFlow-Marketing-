@@ -143,7 +143,7 @@ public, paid or sent to people waits for the client's release.
 - [Decision frameworks](decision-frameworks.md): read to judge hook, story.
 - [Formats and trends](formats-and-trends.md): read to pick a format or trend.
 - [Software demos](software-demos.md): read when filming software.
-- [People formats](format-methods-stories.md): read for film, interview, event.
+- [People formats](format-methods-stories.md): read for film and interview.
 - [Campaigns](format-methods-campaigns.md): read for ads, property, fashion.
 - [Scoring a plan](plan-scoring.md): read before a plan is shot.
 - [Performance creative](performance-creative.md): read for ad batches.
