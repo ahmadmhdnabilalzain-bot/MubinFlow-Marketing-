@@ -125,6 +125,28 @@ describe("several colleagues in one talk", () => {
   });
 });
 
+describe("who may read a talk", () => {
+  it("its sides only: another agent sees neither it nor its line",
+    async () => {
+      const r = await m2aRig();
+      const { h, id } = await asked(r);
+      const other = r.tools.forRun({ client: CLIENT,
+        agent: "seo-specialist" as never,
+        task: { ...h.task, agent: "seo-specialist" as never },
+        step: h.step });
+      const one = await call(other, "talk_read", { talk: id });
+      expect(one.ok).toBe(false);
+      const list = await call(other, "talk_read", {});
+      expect(JSON.stringify(list.output)).not.toContain(id);
+      const c = await moveOf(r, id, "marketing-strategist");
+      for (const side of [h.host, c.host]) {
+        expect((await call(side, "talk_read", { talk: id })).ok).toBe(true);
+        expect(JSON.stringify((await call(side, "talk_read", {})).output))
+          .toContain(id);
+      }
+    });
+});
+
 describe("the one asked may ask before it answers", () => {
   it("goes on to its answer, and answers when it has asked", async () => {
     const r = await m2aRig();
