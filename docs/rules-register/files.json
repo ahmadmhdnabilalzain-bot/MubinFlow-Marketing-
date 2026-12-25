@@ -42337,6 +42337,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-cap-talk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* talk takes, a hash of the order, so two orders never ",
+    "share one. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-changed.ts",
    "rules": 1,
    "kinds": "all",
