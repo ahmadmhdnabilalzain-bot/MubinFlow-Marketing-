@@ -129,7 +129,7 @@ function watch(page, base, icons = []) {
   page.on('response', (r) => here(r.url()) && r.status() >= 400
     && out.push(`request failed: ${r.url().slice(base.length)} `
     + `answers ${r.status()}`));
-  return { out, settle: requestWatch(page, base, out) };
+  return { out, quiet: requestWatch(page, base, out) };
 }
 
 /** From this width the page's grid is narrower than the window, so
@@ -157,7 +157,7 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     // the motion read opens pages of its own: it runs beside the rest
     const moved = motionRead(browser, base, at, width);
     moved.catch(() => {}); // thrown where it is awaited, below
-    const { out, settle } = watch(page, base,
+    const { out, quiet } = watch(page, base,
       ownIcons(fs.readFileSync(file, 'utf8')));
     await page.goto(`${base}/${at}`,
       { waitUntil: 'domcontentloaded' });
@@ -188,7 +188,7 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     const m = await moved;
     more.push(...motionFaults(m.normal),
       ...(m.reduced ? motionFaults(m.reduced) : []));
-    await settle(ctx);
+    await quiet(ctx);
     return [...out, ...rest, ...more].map((f) => `${width} px: ${f}`);
   } finally { await ctx.close(); }
 }
