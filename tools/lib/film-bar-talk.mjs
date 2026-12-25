@@ -22,7 +22,8 @@ const linesOf = (record, bar) => bar.aspects.map(({ id }) => ({ id,
 function holdRow({ record, dir, id, shots, fault, held }, ruling) {
   const takes = shots.map((s) => `${s.id} ${takesOf(dir, id, s.id)} of `
     + `${TAKES} takes`).join(', ');
-  const why = [held(fault()).message, ruling && `ruled: ${ruling}`,
+  const unmet = fault() ?? 'the ruling is not confirmed by both';
+  const why = [held(unmet).message, ruling && `ruled: ${ruling}`,
     `changed: ${JSON.stringify(record.recut)}`, takes].filter(Boolean)
     .join('; ');
   return heldError(tellHeld(dir, `film-bar/${id}`, why, null, OPENER));
@@ -114,7 +115,9 @@ export async function barTalk(a) {
     spec(a, nextTalkId(record.talks, 'film-bar')));
   if (a.changed) return { remake: true };
   const ruling = rulingOf(talk);
-  if (ruling && talk.stands !== false && talk.state === 'confirmed') {
+  // a ruled talk one side never confirmed holds the film, whatever it ruled
+  if (ruling && talk.state !== 'confirmed') return { hold: holdRow(a, ruling) };
+  if (ruling && talk.stands !== false) {
     if (fault() && !record.recut.ruled) {
       const change = await work(a, orderText(linesOf(record, a.bar),
         ruling));
