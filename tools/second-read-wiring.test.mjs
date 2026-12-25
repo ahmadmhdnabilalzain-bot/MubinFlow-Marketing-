@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { callers, unended } from './lib/second-read-wiring.mjs';
+import { callers, shadowed, unended } from './lib/second-read-wiring.mjs';
 
 const LIB = new URL('./lib/', import.meta.url);
 const lib = () => fs.readdirSync(LIB).filter((f) => f.endsWith('.mjs'))
@@ -22,14 +22,11 @@ test('5dg: planted: a caller with no seat to end it is named', () => {
   ['bad.mjs']);
 });
 
-// the returned piece's talk is asked as `(talk, text)`: a local of the
-// imported name would hand it the `(task, channel)` seat instead
+// the returned piece's talk is asked as `(talk, text)`
 test('5dg: the seat a fresh read\'s talk is asked by is not shadowed',
   () => {
-    const text = fs.readFileSync(new URL('social-order-wiring.mjs', LIB),
-      'utf8');
-    const name = /talkAsk = given \? undefined : (\w+),/.exec(text)[1];
-    assert.match(text, new RegExp(
-      `import \\{ talkSeat as ${name} \\} from './approval-seats\\.mjs'`));
-    assert.match(text, /secondRead: askSenior, talkAsk/);
+    assert.equal(shadowed(fs.readFileSync(
+      new URL('social-order-wiring.mjs', LIB), 'utf8')), '');
+    assert.notEqual(shadowed('import { talkSeat } from \'./a.mjs\';\n'
+      + 'talkSeat = 1; secondRead: askSenior, talkAsk: talkSeat'), '');
   });
