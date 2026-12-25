@@ -52,7 +52,7 @@ function prepare(a, env) {
   if (readCap(dir) === null) throw new Error('no cap: give --cap usd');
   return { job: MOTION_JOB, step: 'describe', role: MOTION_ROLE,
     use: MOTION_USE,
-    service: 'ugc-photo-video', root };
+    service: 'pictures-and-video', root };
 }
 
 async function one(file, a, usage) {

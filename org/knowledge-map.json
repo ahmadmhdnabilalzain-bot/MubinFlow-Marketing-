@@ -18,9 +18,9 @@
   "paid-search": "social-campaigns",
   "search-optimisation": "seo-geo",
   "search-keywords": "seo-geo",
-  "ugc": "ugc-photo-video",
-  "photography": "ugc-photo-video",
-  "videography": "ugc-photo-video",
+  "ugc": "pictures-and-video",
+  "photography": "pictures-and-video",
+  "videography": "pictures-and-video",
   "social": "social-content"
  },
  "ignore": [
@@ -227,7 +227,7 @@
     }
    }
   },
-  "ugc-photo-video": {
+  "pictures-and-video": {
    "holds": "UGC, photography, videography (held)",
    "held": true,
    "rules": [
@@ -1314,7 +1314,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "website-only budget; the logo service has no pages"
   },
@@ -1326,7 +1326,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "page-only layout rule; the logo service has no pages"
   },
@@ -1338,7 +1338,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "page-only hero image; the logo service has no pages"
   },
@@ -1350,7 +1350,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "page weight row; the logo service has no pages"
   },
@@ -1362,7 +1362,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "Core Web Vitals are a page matter"
   },
@@ -1374,7 +1374,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "Core Web Vitals are a page matter"
   },
@@ -1386,7 +1386,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "page checks; the logo service has no pages"
   },
@@ -1398,7 +1398,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "page check routing; no pages in the logo service"
   },
@@ -1410,7 +1410,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "page audit tool; no pages in the logo service"
   },
@@ -1422,7 +1422,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "why": "WebGL fallback is a page matter"
   },
@@ -3713,7 +3713,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3737,7 +3737,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3756,7 +3756,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3775,7 +3775,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3817,7 +3817,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3826,7 +3826,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3835,7 +3835,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3844,7 +3844,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3873,7 +3873,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3882,7 +3882,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3891,7 +3891,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3900,7 +3900,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3909,7 +3909,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3935,7 +3935,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3959,7 +3959,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3984,7 +3984,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -3993,7 +3993,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -4011,7 +4011,7 @@
    "services": [
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -4027,7 +4027,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -4071,7 +4071,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -4080,7 +4080,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -4134,7 +4134,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -4143,7 +4143,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -4447,7 +4447,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4459,7 +4459,7 @@
     "seo-geo": {
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "inline": false
     }
    }
@@ -4480,7 +4480,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4507,7 +4507,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4537,7 +4537,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4564,7 +4564,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4579,7 +4579,7 @@
     "social-campaigns": {
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "inline": false
     }
    }
@@ -4597,7 +4597,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4612,7 +4612,7 @@
     "social-campaigns": {
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "inline": false
     }
    }
@@ -4627,7 +4627,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4642,7 +4642,7 @@
     "social-campaigns": {
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "inline": false
     }
    }
@@ -4660,7 +4660,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4675,7 +4675,7 @@
     "social-campaigns": {
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "inline": false
     }
    }
@@ -4693,7 +4693,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -4708,7 +4708,7 @@
     "social-campaigns": {
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "inline": false
     }
    }
@@ -4808,7 +4808,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "logo-and-identity": {
@@ -4827,7 +4827,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -4845,7 +4845,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "logo-and-identity": {
@@ -4864,7 +4864,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -4946,7 +4946,7 @@
   {
    "match": "skills/external",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "website",
     "social-content"
    ]
@@ -4979,14 +4979,14 @@
   {
    "match": "docs/research/ai-film",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "studies"
   },
   {
    "match": "docs/research/media-repos",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content"
    ],
    "segment": "studies"
@@ -5021,7 +5021,7 @@
     "logo-and-identity",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "rules"
   },
@@ -5091,7 +5091,7 @@
   {
    "match": "docs/standards/video-sheets",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content"
    ],
    "segment": "studies"
@@ -5163,14 +5163,14 @@
   {
    "match": "docs/standards/skill-matrix-film-editor",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft"
   },
   {
    "match": "docs/standards/skill-matrix-sound-design",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft"
   },
@@ -5179,7 +5179,7 @@
    "services": [
     "website",
     "social-content",
-    "ugc-photo-video",
+    "pictures-and-video",
     "logo-and-identity"
    ],
    "segment": "craft"
@@ -5188,7 +5188,7 @@
    "match": "docs/standards/skill-matrix-compositing",
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft"
   },
@@ -5198,7 +5198,7 @@
     "website",
     "logo-and-identity",
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft"
   },
@@ -5330,7 +5330,7 @@
     "logo-and-identity",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "review-bar"
   },
@@ -5683,7 +5683,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true,
    "in": {
@@ -5699,7 +5699,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -5711,7 +5711,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true,
    "in": {
@@ -5727,7 +5727,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -5833,14 +5833,14 @@
     "-faults.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/colour-grading/playbooks/grade-a-film.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -5850,7 +5850,7 @@
     "otage.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6623,7 +6623,7 @@
     "e-footage.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6640,7 +6640,7 @@
   {
    "match": "skills/compositing/playbooks/graphics-over-film.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6701,7 +6701,7 @@
     "nch-film.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6729,7 +6729,7 @@
    ],
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6760,7 +6760,7 @@
     "s.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6832,7 +6832,7 @@
    ],
    "services": [
     "website",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6967,7 +6967,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -6997,7 +6997,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true,
    "in": {
@@ -7013,7 +7013,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -7043,7 +7043,7 @@
   {
    "match": "skills/film-editor/frameworks/action-cut-rules.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7053,7 +7053,7 @@
     "pcut-routes.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7063,7 +7063,7 @@
     "rates.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7073,28 +7073,28 @@
     "md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/cover-frame.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/cut-point-rule.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/cuts-and-joins.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7104,14 +7104,14 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/effects-request.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7121,14 +7121,14 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/generated-faults.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7138,21 +7138,21 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/pace-by-platform.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/picture-lock.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7162,21 +7162,21 @@
     "b.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/reading-time.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/reframing.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7186,35 +7186,35 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/shot-request.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/sound-off.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/speed-and-time.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/subtitle-timing.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7224,14 +7224,14 @@
     "t.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/frameworks/trailer-structure.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7241,14 +7241,14 @@
     "nlabs.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/owner-terms.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7256,7 +7256,7 @@
    "match": "skills/film-editor/playbooks/ai-assisted-post.md",
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7264,7 +7264,7 @@
    "match": "skills/film-editor/playbooks/auto-captions.md",
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7275,7 +7275,7 @@
    ],
    "services": [
     "website",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7285,7 +7285,7 @@
     "d"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7293,21 +7293,21 @@
    "match": "skills/film-editor/playbooks/captions-by-shape.md",
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/change-after-lock.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/choose-takes.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7317,7 +7317,7 @@
     "-request.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7327,21 +7327,21 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/cut-a-recitation.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/cut-a-trailer.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7351,14 +7351,14 @@
     "e.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/cut-for-continuity.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7368,7 +7368,7 @@
     "c.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7378,21 +7378,21 @@
     "md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/fine-cut-and-lock.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/fix-a-live-film.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7402,7 +7402,7 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7412,7 +7412,7 @@
     "s.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7422,7 +7422,7 @@
     "s.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7432,7 +7432,7 @@
     "ples.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7442,7 +7442,7 @@
     "e.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7452,28 +7452,28 @@
     "on.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/take-in-the-assets.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/take-in-the-passes.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/playbooks/versions-and-cover.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7481,7 +7481,7 @@
    "match": "skills/film-editor/playbooks/words-and-captions.md",
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7489,7 +7489,7 @@
    "match": "skills/film-editor/templates/rough-cut.md",
    "services": [
     "website",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7497,21 +7497,21 @@
    "match": "skills/film-editor/templates/video-deliverable.md",
    "services": [
     "website",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/tools.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-editor/uae.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7521,7 +7521,7 @@
     "md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7531,7 +7531,7 @@
     "nguage.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7541,14 +7541,14 @@
     "ions.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-producer/frameworks/format-and-look.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7558,14 +7558,14 @@
     "tic.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-producer/frameworks/light-design.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7575,7 +7575,7 @@
     "d"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7585,14 +7585,14 @@
     "budget.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-producer/playbooks/clear-a-track.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7602,14 +7602,14 @@
     "md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-producer/playbooks/design-coverage.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7619,7 +7619,7 @@
     "-coverage.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7629,7 +7629,7 @@
     "rd.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7639,14 +7639,14 @@
     "al-rejection.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-producer/playbooks/review-gates.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7654,21 +7654,21 @@
    "match": "skills/film-producer/templates/production-plan.md",
    "services": [
     "website",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-producer/tools.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/film-producer/uae.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7678,7 +7678,7 @@
     "es-film.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7688,7 +7688,7 @@
     "eo.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7728,7 +7728,7 @@
     "-still.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7738,7 +7738,7 @@
     "ords.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7748,7 +7748,7 @@
     "-film.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7758,7 +7758,7 @@
     "st-and-clock.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7771,7 +7771,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true,
    "in": {
@@ -7787,7 +7787,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -7799,7 +7799,7 @@
     "t-film.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7943,14 +7943,14 @@
     "d"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/graphic-designer/frameworks/photo.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -7970,7 +7970,7 @@
     "k-a-video.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -8337,14 +8337,14 @@
   {
    "match": "skills/motion-design/catalogue/video-1.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/motion-design/catalogue/video-2.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -8354,7 +8354,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true,
    "in": {
@@ -8370,7 +8370,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -8382,7 +8382,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true,
    "in": {
@@ -8398,7 +8398,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -10048,7 +10048,7 @@
     "d"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10134,21 +10134,21 @@
   {
    "match": "skills/video-editing/arabic-titles.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/artifacts-look-and-titles.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/artifacts-picture.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10158,35 +10158,35 @@
     "md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/broll-and-archive.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/choosing-takes.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/colour-correction.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/colour-grading.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10196,147 +10196,147 @@
     "md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/colour-theory.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/conform-and-interchange.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/cut-stages.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/cutting-craft.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/daw-control-names.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/diagnosis-picture.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/diagnosis-sound.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/dialogue-cleanup.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/export-and-delivery.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/feedback-notes.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/final-check.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/inputs.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/long-form.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/loudness-standards.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/media-management.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/mixing-and-loudness.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/motion-and-titles.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/motion-numbers.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/music-direction.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/music-editing.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10346,105 +10346,105 @@
     "nd.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/problem-solving.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/rhythm-by-format.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/scoring-sheet.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/sound-design.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/sound-finishing.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/storytelling.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/structure.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/sync-and-multicam.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/tool-map.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/variants-and-sound-off.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/worked-decisions-2.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/worked-decisions.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/accessibility.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/ai-video.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10454,7 +10454,7 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10462,49 +10462,49 @@
    "match": "skills/video-production/captions.md",
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/capture-fundamentals.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/capture-sound-and-voice.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/continuity.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/decision-frameworks.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/editing.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/finding-the-idea.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10515,119 +10515,119 @@
    ],
    "services": [
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/formats-and-trends.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/framing-composition.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/light-numbers.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/light.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/music-and-sound.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/performance-creative.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/permits-and-consent.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/photography.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/plan-scoring.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/preproduction.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/production-design.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/programmatic-video.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/quality-checklist.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/repurposing.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/script-formats.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/software-demos.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10635,7 +10635,7 @@
    "match": "skills/video-production/story-craft.md",
    "services": [
     "social-content",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10645,28 +10645,28 @@
     ".md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/structure.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/talking-head.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-production/worked-decisions.md",
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
@@ -10721,7 +10721,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10731,7 +10731,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10744,7 +10744,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10757,7 +10757,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10770,7 +10770,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10783,7 +10783,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10796,7 +10796,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10806,7 +10806,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10819,7 +10819,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10829,7 +10829,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10839,7 +10839,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10852,7 +10852,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10865,7 +10865,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10878,7 +10878,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10888,7 +10888,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ]
   },
   {
@@ -10901,7 +10901,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "review-bar"
   },
@@ -10915,7 +10915,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "review-bar"
   },
@@ -10929,7 +10929,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "review-bar"
   },
@@ -10943,7 +10943,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "review-bar"
   },
@@ -11127,7 +11127,7 @@
     "on.md"
    ],
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "website",
     "social-content"
    ],
@@ -11154,7 +11154,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -11173,7 +11173,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -11192,7 +11192,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -11211,7 +11211,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -11239,7 +11239,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {
@@ -11250,7 +11250,7 @@
   {
    "match": "skills/video-editing/pace-review.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content"
    ],
    "byName": true,
@@ -11264,7 +11264,7 @@
   {
    "match": "skills/video-editing/export-review.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content"
    ],
    "byName": true,
@@ -11324,7 +11324,7 @@
   {
    "match": "skills/video-editing/reframe-and-beat-cuts.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content",
     "social-campaigns"
    ],
@@ -11525,7 +11525,7 @@
   {
    "match": "skills/video-editing/performance-faces.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content",
     "social-campaigns"
    ],
@@ -11544,7 +11544,7 @@
   {
    "match": "skills/video-editing/performance-action.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content",
     "social-campaigns"
    ],
@@ -11563,7 +11563,7 @@
   {
    "match": "skills/video-editing/performance-failures.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content",
     "social-campaigns"
    ],
@@ -11585,14 +11585,14 @@
     "s.md"
    ],
    "services": [
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "byName": true
   },
   {
    "match": "skills/video-editing/performance-prompts.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content",
     "social-campaigns"
    ],
@@ -11614,10 +11614,10 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "craft"
     }
    }
@@ -11625,7 +11625,7 @@
   {
    "match": "skills/video-editing/SKILL.md",
    "services": [
-    "ugc-photo-video",
+    "pictures-and-video",
     "social-content",
     "social-campaigns"
    ],
@@ -11647,7 +11647,7 @@
     "website",
     "social-content",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "social-content": {
@@ -11656,7 +11656,7 @@
     "social-campaigns": {
      "segment": "review-bar"
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "review-bar"
     },
     "website": {
@@ -11700,7 +11700,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "social-content": {
@@ -11718,7 +11718,7 @@
    "services": [
     "social-campaigns",
     "social-content",
-    "ugc-photo-video",
+    "pictures-and-video",
     "website"
    ],
    "byName": true,
@@ -11727,7 +11727,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     },
@@ -11801,7 +11801,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft",
    "byName": true,
@@ -11822,7 +11822,7 @@
      "segment": "studies",
      "inline": false
     },
-    "ugc-photo-video": {
+    "pictures-and-video": {
      "segment": "studies",
      "inline": false
     }
@@ -11938,7 +11938,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft",
    "byName": true,
@@ -11978,7 +11978,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft",
    "byName": true,
@@ -12028,7 +12028,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "segment": "craft",
    "byName": true,
@@ -12864,7 +12864,7 @@
     "social-content",
     "seo-geo",
     "social-campaigns",
-    "ugc-photo-video"
+    "pictures-and-video"
    ],
    "in": {
     "website": {

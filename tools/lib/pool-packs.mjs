@@ -6,20 +6,19 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const SERVICES = ["website", "logo-and-identity", "social-content",
-  "seo-geo", "social-campaigns", "ugc-photo-video"];
+  "seo-geo", "social-campaigns", "pictures-and-video"];
 const W = "website", L = "logo-and-identity", S = "social-content";
-const G = "seo-geo", C = "social-campaigns", U = "ugc-photo-video";
+const G = "seo-geo", C = "social-campaigns", U = "pictures-and-video";
 
 // The service ids of 4on (org/services.json) as pool services.
 export const ALIASES = { website: W, "logo-identity": L,
   "organic-social": S, "search-optimisation": G, "search-keywords": G,
-  paid: C, "paid-social": C, "paid-search": C, 
-  ugc: U, photography: U, videography: U };
+  paid: C, "paid-social": C, "paid-search": C };
 export const IGNORE = ["always"];
 
-// Packs that also serve UGC, photography and videography (held): the
-// packs that make or finish pictures, films and sound.
-export const UGC_PACKS = ["blender", "colour-grading", "compositing",
+// Packs that also serve pictures and video (held): the packs that make
+// or finish pictures, films and sound.
+export const PICTURE_PACKS = ["blender", "colour-grading", "compositing",
   "design-foundations", "elevenlabs", "ffmpeg", "film-editor",
   "film-producer", "gemini", "generation-specialist",
   "media-generation", "motion-design", "platform-specs", "sound-design",
@@ -38,13 +37,13 @@ export function resolve(row, aliases = ALIASES, ignore = IGNORE) {
   return SERVICES.filter((s) => ids.includes(s));
 }
 
-/** { pack: [services] } from 4on, with UGC added for its packs. */
-export function packServices(root, ugc = UGC_PACKS) {
+/** { pack: [services] } from 4on, plus pictures and video. */
+export function packServices(root, held = PICTURE_PACKS) {
   const out = {};
   for (const [id, row] of Object.entries(json(root,
     "org/pack-services.json").packs)) {
     const s = resolve(row);
-    out[id] = ugc.includes(id) && !s.includes(U)
+    out[id] = held.includes(id) && !s.includes(U)
       ? SERVICES.filter((x) => x === U || s.includes(x)) : s;
   }
   return out;

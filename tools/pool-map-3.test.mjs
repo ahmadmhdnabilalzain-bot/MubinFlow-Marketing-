@@ -156,9 +156,9 @@ test("3: every pack of the map serves what 4on says", () => {
   assert.deepEqual(rule("skills/zernio").services,
     ["social-content", "social-campaigns"]);
   assert.ok(rule("skills/film-editor").services
-    .includes("ugc-photo-video"));
+    .includes("pictures-and-video"));
   assert.ok(!rule("skills/web-developer").services
-    .includes("ugc-photo-video"));
+    .includes("pictures-and-video"));
   assert.ok(!rule("skills/studio-catalogue").services.includes("seo-geo"));
 });
 
