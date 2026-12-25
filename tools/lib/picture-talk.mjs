@@ -72,15 +72,14 @@ export async function composedTalk(ctx) {
     return (await ask({ channel: had.channel, agent, model, system, task }))
       .text;
   };
-  const note = 'Composed without the picture.';
   return settle(store.talks, { id: had.id, channel: had.channel,
     opener: had.asker, answerer: had.to, about: had.question,
     save: store.save,
     read: async (t) => jsonOf(await say(SIGNER, COMPOSED_ASK(t.question)),
       'the director\'s word on the composition'),
-    again: async (words) => (words === had.question ? note
-      : say(made.role, `The creative director still holds: ${words}\nThe `
-        + 'step is composed without the picture. Answer in a few lines.')),
+    again: async (words) => say(made.role, `The creative director holds: ${
+      words}\nEvent: the step is composed without the picture. Answer in a `
+      + 'few lines.'),
     ...doorSeats(ask, RULING) });
 }
 
