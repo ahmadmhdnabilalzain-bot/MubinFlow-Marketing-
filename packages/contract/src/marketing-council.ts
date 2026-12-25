@@ -24,6 +24,7 @@ export const MARKETING_COUNCIL_MEMBERS_MIN = 3;
 export const MARKETING_COUNCIL_MODELS_MIN = 2;
 /** The aim and the hard limit of the whole council, in milliseconds. */
 export const MARKETING_COUNCIL_TARGET_MS = 120_000;
+export const MARKETING_COUNCIL_LIMIT_MS = 300_000;
 /** The council returns five whole-page concepts. */
 export const MARKETING_COUNCIL_PICKS = 5;
 /** Each reviewer backs this many drafts (fewer if there are fewer), so
@@ -303,6 +304,7 @@ export const MarketingCouncilRun = z.strictObject({
   failureBudget: z.strictObject({ limit: z.number().int().min(0),
     used: z.number().int().min(0), held: z.boolean() }).optional(),
   elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),
+  limitMs: z.number().int().min(1).max(MARKETING_COUNCIL_LIMIT_MS),
   withinTarget: z.boolean(),
   phaseMs: z.strictObject({ brainstorm: Ms, draft: Ms, review: Ms,
     distinct: Ms, bench: Ms }),
@@ -329,6 +331,10 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
     if (t.state !== "confirmed") {
       out.push(`${t.seat} has not confirmed the ruling`);
     }
+  }
+  if (r.elapsedMs > r.limitMs) {
+    out.push(`the council took ${r.elapsedMs} ms, past the limit of `
+      + `${r.limitMs} ms: refused`);
   }
   if (r.picks.length !== MARKETING_COUNCIL_PICKS) {
     out.push(`the council returns ${MARKETING_COUNCIL_PICKS}, not `

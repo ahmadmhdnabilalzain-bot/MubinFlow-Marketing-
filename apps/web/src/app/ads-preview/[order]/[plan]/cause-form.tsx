@@ -31,7 +31,7 @@ export function CauseForm({ view, lang, order, plan, platforms }: {
             <option key={p.id} value={p.id}>{p.label}</option>)}
         </select></label>
       <label className={SM} dir="auto">{w("note")}
-        <WordGuard>
+        <WordGuard kind="other">
           <textarea name="words" required dir="auto"
             className="mt-1 w-full rounded-xl border p-2" />
         </WordGuard></label>

@@ -46,6 +46,19 @@ describe.each(STORES)("an empty talk in the %s store", (_name, make) => {
     expect(got.ok && got.record).toMatchObject({ turns: [],
       state: "open" });
   });
+  it("is written again only to mark it settled", async () => {
+    const s = await make();
+    const got = await s.get(CLIENT, "consult", ID);
+    if (!got.ok) throw new Error(got.message);
+    const settled = { ...got.record, settledBy: "talk-1" };
+    expect((await s.replace(CLIENT, "consult", settled, got.version)).ok)
+      .toBe(true);
+    const back = await s.get(CLIENT, "consult", ID);
+    expect(back.ok && back.record).toMatchObject({ turns: [],
+      settledBy: "talk-1" });
+    expect((await s.create(CLIENT, "consult",
+      { ...settled, id: ID.replace(/a$/, "d") })).ok).toBe(false);
+  });
   it("is not written back, and no new one passes as it", async () => {
     const s = await make();
     const got = await s.get(CLIENT, "consult", ID);

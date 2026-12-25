@@ -3,11 +3,11 @@
 // opens it; the watch's pass on the rewrite confirms it. A second refusal
 // sends the client down the safe road at once, and the talk goes up: the
 // manager rules and both confirm, in their own tasks, not in the chat.
-import { marketingToldCut } from "./told-cut";
 import {
   marketingDayPeriodKey, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
+  marketingSaid,
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRaise, type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -19,8 +19,8 @@ import type { MarketingWatchVerdict } from "./intake-chat-watch";
 const WATCH = "account-manager", CHAT = "client-onboarding";
 /** The most the record holds of the question (400) and of a turn (600):
  * a longer one is told as cut. The reason stays whole on the safe road. */
-const asked = (s: string) => marketingToldCut(s, 400);
-const said = (s: string) => marketingToldCut(s, 600);
+const asked = (s: string) => marketingSaid(s);
+const said = (s: string) => marketingSaid(s);
 const mine = (order: string) => `watch-${order}-`.replace(/[^\w.-]/g, "-");
 
 type Held = { talk: MarketingTalk; version: number };
@@ -101,8 +101,7 @@ async function keep(store: MarketingStore,
 }
 
 /** What the chat does with the watch's verdict on the reply `say`, the
- * talk kept first. A second refusal goes up to the account manager; the
- * safe road is only for a client who is lost. */
+ * talk kept first. A second refusal takes the safe road at once. */
 export async function marketingWatched(store: MarketingStore,
   r: { cur: MarketingIntakeChatState; notice?: string | undefined;
     refused: number }, v: MarketingWatchVerdict | Error, say: string,
@@ -111,9 +110,8 @@ export async function marketingWatched(store: MarketingStore,
     r.notice = `the watcher failed: ${v.message}`;
     return "stop";
   }
-  const safe = v.lost;
-  const up = v.lost || (!v.ok && ++r.refused > 1);
-  const why = await keep(store, r.cur, v, say, at, up);
+  const safe = v.lost || (!v.ok && ++r.refused > 1);
+  const why = await keep(store, r.cur, v, say, at, safe);
   if (why !== null) {
     r.notice = `the talk with the watcher was not kept: ${why}`;
     return "stop";

@@ -7,12 +7,14 @@
 // Usage: NODE_USE_ENV_PROXY=1 tsx scripts/live-chat-desk-proof.ts <out>
 import fs from "node:fs";
 import path from "node:path";
+import { marketingUseLineFinder } from "@payroll/marketing/marketing";
 import { jobWorld, CLIENT } from "../tests/job-world";
 import { chatAct, chatView, type ChatAct } from "../src/server/chat-run";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
 import { guardedKit } from "../src/server/chat-desk-guard";
 import { runnerChatPeople } from "../src/server/chat-people";
 import { judgePresence } from "../src/server/chat-presence";
+import { findLines } from "../src/server/earlier-lines";
 import { serviceRecords } from "../src/server/social-view-node";
 import { withUsage } from "../src/server/usage-context";
 import { answerAs, spentSince } from "./live-chat-player";
@@ -26,6 +28,7 @@ if (!records) throw new Error("no folder to keep the talk in");
 const w = await jobWorld();
 const { agent, reviewer, reader } = runnerChatPeople(
   path.resolve(import.meta.dirname, "../../.."));
+marketingUseLineFinder(findLines);
 
 const t0 = Date.now();
 let ahead = 0;

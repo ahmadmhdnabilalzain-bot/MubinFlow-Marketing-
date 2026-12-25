@@ -81,7 +81,7 @@ export async function sayConcepts(seat: Seat, client: string,
   Promise<Result<{ say: string; adjustment?: number }>> {
   const k = await seatFor(seat, client, ["client-owner"]);
   if (!k.ok) return k;
-  if (tooLong(words)) {
+  if (tooLong(words, "chat")) {
     return no("too-long", "shorten the words and send them again");
   }
   const job = await orderOfJobId(seat, client, order);

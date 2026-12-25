@@ -34,7 +34,7 @@ export async function runnerTick(h: ProdHost, steps: RunnerStep[],
     } catch (x) {
       logError(x, { correlationId: idFrom(s.id, String(slot)),
         step: s.id, owner, ts: h.time.iso() });
-      const error = String((x as Error)?.message ?? x).slice(0, 300);
+      const error = String((x as Error)?.message ?? x);
       await finish(h.db, s.id, slot, owner, h.time.iso(), `failed: ${error}`);
       await stepRan(h, s.id, error).catch(() => undefined);
       out.push({ step: s.id, ran: true, error });

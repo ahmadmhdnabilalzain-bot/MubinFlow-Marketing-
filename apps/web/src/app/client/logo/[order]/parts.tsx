@@ -61,7 +61,7 @@ export function Ideas({ v, order, w, src }: Base & { v: LogoScreen;
 }
 
 const Words40 = ({ id, w }: { id: string; w: Words }) =>
-  <WordGuard>
+  <WordGuard kind="chat">
     <Field id={id} label={w.text("words")}>
       <Textarea name="text" required dir="auto" /></Field>
   </WordGuard>;

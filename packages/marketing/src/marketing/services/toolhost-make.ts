@@ -230,9 +230,9 @@ function refusedBy(c: Ctx, code: string, message: string):
   MarketingToolAnswer {
   return code === "not-connected" ? marketingToolNo("not-connected",
     `the adapter "${c.route.provider}" is not connected: `
-    + `${message.slice(0, 300)}`, "unavailable")
+    + `${message}`, "unavailable")
     : marketingToolNo("make-refused", `the adapter says: `
-      + `${message.slice(0, 500)}`);
+      + `${message}`);
 }
 
 async function spend(c: Ctx, req: MarketingMediaRequest,

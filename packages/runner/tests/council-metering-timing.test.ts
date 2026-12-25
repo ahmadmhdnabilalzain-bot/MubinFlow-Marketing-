@@ -130,7 +130,7 @@ describe("TIMING: a limit fits the phase and the model", () => {
         }
       }
     });
-  it("gives up a plain ask only after ten silent minutes", async () => {
+  it("still stops a plain ask that hangs", async () => {
     vi.useFakeTimers();
     hangs = true;
     const { marketingCouncilMembers } = await import(
@@ -138,7 +138,7 @@ describe("TIMING: a limit fits the phase and the model", () => {
     const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT,
       service: "website" });
     const done = sonnet!.ask(ask("bench")).catch((e: Error) => e.message);
-    await vi.advanceTimersByTimeAsync(601_000);
+    await vi.advanceTimersByTimeAsync(61_000);
     expect(await done).toMatch(/abort/);
   });
 });

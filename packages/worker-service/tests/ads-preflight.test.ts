@@ -47,7 +47,8 @@ function recorded(script = SCRIPT): ModelSession & { calls: number } {
     // the manager's question on a talk that went up is no criterion
     const asked = key(r.first);
     // and the reader of a ruling says it has it and accepts it
-    const verdict = r.first.includes("have the ruling") ? "clear"
+    const verdict = /(have|accept) the ruling/.test(r.first)
+      ? "clear"
       : asked ? row?.[1][asked] ?? "unsure" : "stop";
     await r.dispatch("submit_check", { verdict, why: "recorded" });
     return end;
@@ -144,7 +145,8 @@ function door(o: Parameters<typeof rig>[0] = {}) {
     return change?.old.id === "b" ? [{ ...A, id: "b" }] : [D, B, A];
   };
   const preview = adsPreviewOver(r.e as never, preflightMaker(
-    r.e as never, inner, readWith(s), () => START), () => START);
+    r.e as never, inner, readWith(s), async () => undefined, () => START),
+    () => START);
   return { r, s, preview, made: () => made };
 }
 

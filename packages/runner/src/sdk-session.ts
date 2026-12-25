@@ -2,6 +2,7 @@
 // given no default prompt, no settings, no memory, no plugins and no
 // built-in tool except the web tools the agent's file enables. Every
 // other tool is an in-process one that calls `dispatch`.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -100,13 +101,15 @@ function options(r: SessionRequest, seen: string[]): Options {
   // a chat turn given up on ends the model's process too (5bz)
   onStop(() => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
-  return { model: r.model, systemPrompt: sdkSystem(r.system), cwd: mkdtempSync(
+  return { model: marketingModelNow(r.model), systemPrompt: sdkSystem(
+    r.system), cwd: mkdtempSync(
     path.join(tmpdir(), "runner-")), tools: nat,
   mcpServers: { [SERVER]: server }, strictMcpConfig: true,
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],
   permissionMode: "dontAsk", settingSources: [], persistSession: false,
   skills: [], agents: {}, settings: { disableBundledSkills: true },
-  // no turn limit, and no money limit on a Claude run (LEDGER 4ui)
+  maxTurns: r.limits.maxTurns,
+  // no money limit on a Claude run (LEDGER 4ui)
   abortController: ctl };
 }
 
@@ -171,7 +174,7 @@ export class Follow {
       if (m) this.reached(m, b["content"]);
       const n = this.native.get(id);
       if (n) this.r.emit({ kind: "native", name: n.n, input: n.input,
-        answer: JSON.stringify(b["content"]).slice(0, 20_000) });
+        answer: JSON.stringify(b["content"]) });
     }
   }
 
@@ -179,7 +182,7 @@ export class Follow {
     const at = this.seen.indexOf(keyOf(m.name, m.input));
     if (at >= 0) this.seen.splice(at, 1);
     else this.r.emit({ kind: "unreached", name: m.name, input: m.input,
-      answer: JSON.stringify(c).slice(0, 5000) });
+      answer: JSON.stringify(c) });
   }
 
   /** What the client says it started with: the evidence that no
@@ -193,7 +196,9 @@ export class Follow {
 
   result(msg: Msg): void {
     const sub = msg["subtype"] as string;
-    const reason = sub === "success" ? "finished" : "error";
+    const reason = sub === "success" ? "finished"
+      : sub === "error_max_turns" ? "max-turns"
+        : "error";
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),

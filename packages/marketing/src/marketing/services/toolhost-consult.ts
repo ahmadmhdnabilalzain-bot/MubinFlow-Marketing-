@@ -9,10 +9,15 @@ import {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkFiled, marketingTalkOpen, marketingTalkRead,
+  marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuled, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
+import {
+  marketingActDue, marketingActHeld,
+} from "./talks-acted";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
@@ -264,7 +269,8 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  return moved(env, i.consult, async (tx, now) => {
+  let unacted: MarketingTalk | undefined;
+  const answer = await moved(env, i.consult, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.consult);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
     if (!here(env, got.record)) return notYours();
@@ -272,12 +278,34 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       && (got.record.options?.length ?? 0) <= i.choice) {
       return marketingRefuse("bad-input", "choice is not one of the options");
     }
-    return apply(tx, env, i.consult, now, [i.consult], (t) =>
-      t.ruler === run.agent
-        ? marketingTalkRule(t, run.agent, i.answer, now)
+    const due = marketingActDue(got.record, run.agent);
+    const rules = !due && got.record.ruler === run.agent;
+    if (rules && i.stands === undefined) {
+      return marketingRefuse("bad-input", "a ruling says whether the work "
+        + 'stands: {"consult", "answer", "stands": true or false}');
+    }
+    if (!rules && i.stands !== undefined) {
+      return marketingRefuse("bad-input", "only a manager's ruling says "
+        + "whether the work stands");
+    }
+    // words are never the act: the new version is
+    if (due) {
+      unacted = got.record;
+      return marketingRefuse("already-decided", "the work does not stand: "
+        + "file its new version with `artifact_submit`; words change "
+        + "nothing and the order stays held");
+    }
+    return apply(tx, env, i.consult, now, [i.consult], (t) => rules
+        ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
         : marketingTalkAnswer(t, run.agent, i.answer, now),
     i.choice === undefined ? {} : { choice: i.choice });
   });
+  // refused as no act: told outside the move that was not stored
+  if (unacted !== undefined) {
+    const at = await env.ports.clock.now();
+    if (at.ok) await marketingActHeld(env.ports.store, unacted, at.instant);
+  }
+  return answer;
 }
 
 /** The opener ends a talk of several once, with every answer in. */
@@ -313,11 +341,18 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   return moved(env, i.talk, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.talk);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
-    const rule: Rule = (t) => i.settled
+    // where the work does not stand, a no is a question back to the
+    // manager who ruled
+    const rule: Rule = (t) => marketingTalkFiled(t)
+      ? marketingTalkRead(t, run.agent, i.settled, i.words, now)
+      : i.settled
       ? marketingTalkConfirm(t, run.agent, i.words, now)
-      : marketingTalkAgain(t, run.agent, i.words, now);
+      : marketingTalkRuled(t) && t.stands === false
+        ? marketingTalkRefused(t, run.agent, i.words, now)
+        : marketingTalkAgain(t, run.agent, i.words, now);
     const parts = await partsOf(tx, got.record);
-    if (parts.length > 1 && got.record.asker === run.agent) {
+    if (parts.length > 1 && got.record.asker === run.agent
+      && !marketingTalkFiled(got.record)) {
       return closeAll(tx, env, parts, now, rule);
     }
     if (!here(env, got.record)) return notYours();

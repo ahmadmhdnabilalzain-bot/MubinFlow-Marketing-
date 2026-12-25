@@ -89,7 +89,7 @@ export default async function Concepts({ params, searchParams }: {
         <div className="grid max-w-xl gap-2">
           <label htmlFor="comments" className="app-t-label">
             {t("likeLabel")}</label>
-          <WordGuard>
+          <WordGuard kind="concept">
             <Textarea id="comments" name="comments" dir="auto"
               rows={3} placeholder={t("likeHint")} />
           </WordGuard>
@@ -104,7 +104,7 @@ export default async function Concepts({ params, searchParams }: {
       <input type="hidden" name="job" value={job} />
       <h2 className="app-t-h3">{t("moreTitle")}</h2>
       <p className="app-t-small">{t("moreNote")}</p>
-      <WordGuard>
+      <WordGuard kind="concept">
         <Textarea name="why" dir="auto" rows={2}
           aria-label={t("moreWhy")} placeholder={t("moreWhy")} />
       </WordGuard>

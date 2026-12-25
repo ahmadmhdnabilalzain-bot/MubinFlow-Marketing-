@@ -24,7 +24,7 @@ function Ask({ kind, label, l, page }: { kind: "stuck" | "complaint";
     <input type="hidden" name="page" value={page} />
     <input type="hidden" name="lang" value={l.lang} />
     <span className="app-t-label">{label}</span>
-    <WordGuard>
+    <WordGuard kind="support">
       <Textarea name="words" required dir="auto" rows={3}
         aria-label={l.words} placeholder={l.words} />
     </WordGuard>

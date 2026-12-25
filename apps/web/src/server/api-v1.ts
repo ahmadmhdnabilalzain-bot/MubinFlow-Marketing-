@@ -13,7 +13,7 @@ import { devicesOf, endDevice, issue, refresh, revokeRefresh,
   seatOfAccess } from "./api-tokens";
 import { cleanEmail, openSession, sendCode } from "./sign-in-core";
 
-const MAX_BODY = 1024 * 1024;
+const MAX_BODY = 64 * 1024;
 const MIN = 60_000;
 const json = (status: number, body: unknown, h: HeadersInit = {}) =>
   new Response(JSON.stringify(body), { status, headers: {

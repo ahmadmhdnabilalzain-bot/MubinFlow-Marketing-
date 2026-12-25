@@ -155,7 +155,7 @@ export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
 export { REPLY_DOORS } from "./ads-reply-rules";
 export { PLATFORM_KEYS } from "./platform-names";
 export {
-  marketingUseMailReader, plainProblems, queueClientMessage,
+  marketingUseMailReader, plainProblems, checkClientMessage, queueClientMessage,
   type MarketingMailReader,
 } from "./client-messages";
 export { answerOpenReadBack, answerReadBack, openOrderReadBack,
@@ -205,3 +205,4 @@ export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
+export type { AdsFilled } from "./ads-talk";

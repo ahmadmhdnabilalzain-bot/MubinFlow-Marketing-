@@ -1,3 +1,4 @@
+import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import { mkdtempSync, readdirSync } from "node:fs";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -32,6 +33,8 @@ function rig(over: Partial<SearchJobPorts> = {}) {
   const records = sending(memoryRecords());
   const notified: unknown[] = [];
   const ports: SearchJobPorts = { rules,
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage"
       ? [fx("title-missing", "high")] : []),
     approve: gateApprover(), store: async () => undefined, ...over };
@@ -176,6 +179,26 @@ describe("the search order job", () => {
     expect(opens).toEqual(["drop it"]);
     expect(o.talks?.map((t) => t.state)).toEqual(["confirmed"]);
     expect(o.set?.approval?.verdict).toBe("approved");
+  });
+});
+
+describe("a search talk that cannot move", () => {
+  it("is told to the account manager once over ten runs", async () => {
+    const r = rig({
+      approve: async (_set, seat) => ({ seat, at: "", notes: ["drop it"],
+        verdict: "returned" as const }),
+      answer: async () => ({ words: " ", drop: [] }) });
+    const store = marketingMemoryStore();
+    (r.e as unknown as { host: { ports: { store: unknown } } })
+      .host.ports.store = store;
+    await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
+      ["en", "ar"]);
+    await r.tick(); await pay(r); await r.tick();
+    await approve(r);
+    for (let i = 0; i < 10; i += 1) await r.tick();
+    const l = await store.list("c1", "alarm");
+    expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner]))
+      .toEqual([["talk-held", "account-manager"]]);
   });
 });
 

@@ -1,8 +1,6 @@
 // Review (LEDGER 4xa): an edited video script reaches the job whole.
 // A script runs to several shots, each with its scene, voice line and
 // on-screen text: the edit may not be cut short on the way in.
-import { CLIENT_WORDS_MAX }
-  from "@payroll/marketing-client-api/limits";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const acts: Record<string, unknown>[] = [];
@@ -39,7 +37,7 @@ describe("a script edit", () => {
   it("a script past the script limit is refused in words, not cut",
     async () => {
       const r = await actOn(seat, "c", "o1", "p9",
-        { kind: "script-edit", text: "x".repeat(CLIENT_WORDS_MAX + 1) });
+        { kind: "script-edit", text: "x".repeat(20_000) });
       expect(r.ok).toBe(false);
       expect(acts).toEqual([]);
     });

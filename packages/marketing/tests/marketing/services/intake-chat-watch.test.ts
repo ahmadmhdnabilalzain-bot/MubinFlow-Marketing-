@@ -66,28 +66,27 @@ describe("the watch on a live conversation", () => {
     expect((await state(g.chat)).safeRoad).toBeUndefined();
   });
 
-  it("gives a twice refused reply to the account manager", async () => {
-    const two = { ...BAD, reason: "still no answer to the price" };
-    const g = await rig(OK, BAD, two, OK);
+  it("takes the safe road when it fails twice", async () => {
+    const g = await rig(OK, BAD);
     const out = await g.chat.reply(CLIENT, "We fit kitchens.");
-    expect(out.ok).toBe(true);
-    const by = g.s.seen.slice(1).map((i) => i.takenOver ?? false);
-    expect(by).toEqual([false, false, true]);
-    expect(g.s.seen.at(-1)?.notice).toContain(BAD.reason);
-    expect(g.s.seen.at(-1)?.notice).toContain(two.reason);
-    expect((await state(g.chat)).safeRoad).toBeUndefined();
-    expect(g.told).toEqual([]);
+    if (!out.ok) throw new Error(out.message);
+    expect(out.say).toContain("nothing is charged");
+    const st = await state(g.chat);
+    expect(st.safeRoad).toMatchObject({ reason: BAD.reason, told: true });
+    expect(st.ready).toBe(false);
+    expect(g.told).toHaveLength(1);
+    expect(g.told[0]).toMatchObject({ client: CLIENT, order: "o1",
+      reason: BAD.reason });
   });
 
-  it("keeps a long reason whole, and its talk told as cut", async () => {
+  it("keeps a long reason whole, on record and in its talk", async () => {
     const reason = "it asks again ".repeat(100).trim();
-    const g = await rig(OK, { ...LOST, reason });
+    const g = await rig(OK, { ...BAD, reason });
     await g.chat.reply(CLIENT, "We fit kitchens.");
     expect((await state(g.chat)).safeRoad?.reason).toBe(reason);
     const l = await g.ports.store.list(CLIENT, "consult");
     if (!l.ok) throw new Error(l.message);
-    expect(l.records[0]!.record.question).toMatch(/ \[cut\]$/);
-    expect(l.records[0]!.record.question).toHaveLength(400);
+    expect(l.records[0]!.record.question).toBe(reason);
   });
 
   it("takes the safe road at once when the client is lost", async () => {
@@ -95,17 +94,6 @@ describe("the watch on a live conversation", () => {
     await g.chat.reply(CLIENT, "Forget it, I am going.");
     expect((await state(g.chat)).safeRoad?.reason).toBe(LOST.reason);
     expect(g.read).toHaveLength(2);
-    expect(g.told).toHaveLength(1);
-  });
-
-  it("has the account manager answer a lost client", async () => {
-    const g = await rig(OK, LOST);
-    const out = await g.chat.reply(CLIENT, "Forget it, I am going.");
-    if (!out.ok) throw new Error(out.message);
-    expect(g.s.seen.at(-1)).toMatchObject({ takenOver: true });
-    expect(g.s.seen.at(-1)?.notice).toContain(LOST.reason);
-    expect(out.say).toContain("nothing is charged");
-    expect(out.say).toContain("Where are you based?");
   });
 
   it("answers in Arabic to a client who wrote in Arabic", async () => {

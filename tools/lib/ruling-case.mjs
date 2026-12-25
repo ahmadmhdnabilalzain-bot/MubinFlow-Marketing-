@@ -29,6 +29,7 @@ function wordsSaid(dir) {
 }
 
 const SHOWN = /\.(png|jpe?g|webp|gif|mp4|mov|webm)$/i;
+const READ = /\.(json|md|txt|html|svg|m?js|css|csv)$/i;
 
 /** The work a ruling is on: its words, and its files by name. A picture
  * or film is attached; any other file is read in whole. */
@@ -42,6 +43,11 @@ function workOf(work) {
   for (const f of files) {
     const at = typeof f === 'string' ? f : f.name;
     const bytes = () => f.bytes ?? fs.readFileSync(f);
+    // another kind (a sound, a binary) is named, never read in as words
+    if (!SHOWN.test(at) && !READ.test(at)) {
+      said.push(`${at}: not attached`);
+      continue;
+    }
     if (SHOWN.test(at)) shown.push({ name: path.basename(at),
       bytes: bytes() });
     said.push(SHOWN.test(at) ? `attached: ${at}`
@@ -75,3 +81,24 @@ export const asDecided = (o) => (deciding()
     files: [...o.files ?? [], ...workOf(workDecided()).files],
     task: ruledTask(o.task) }
   : o);
+
+/** `label` with the files of it that are there; a missing one is said. */
+export function fileWork(label, ...files) {
+  const there = files.filter((f) => f && fs.existsSync(f));
+  return there.length ? { text: label, files: there }
+    : `${label}\nNo file of it is on disk.`;
+}
+
+/** `label` with the pages of the built folder `dir`. */
+export const folderWork = (label, dir) => fileWork(label,
+  ...(dir && fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true })
+    .filter((f) => /\.html$/.test(f)).map((f) => path.join(dir, f)) : []));
+
+/** One take: a picture is attached; a film's verdicts are on the talk. */
+export function takeWork(label, bytes) {
+  const png = bytes?.[0] === 0x89 && bytes?.[1] === 0x50;
+  const jpg = bytes?.[0] === 0xff && bytes?.[1] === 0xd8;
+  return png || jpg ? { text: label,
+    files: [{ name: png ? 'take.png' : 'take.jpg', bytes }] }
+    : `${label}: the take is a film and is not attached here.`;
+}

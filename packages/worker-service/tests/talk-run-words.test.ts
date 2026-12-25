@@ -17,6 +17,7 @@ function seats(more: Partial<TalkSeats> = {}) {
     read: async () => ({ settled: false, words: "Still wrong." }),
     again: async () => "I changed it.",
     rule: async () => { asked.push("rule"); return "It stays out."; },
+    seen: () => ({ brief: "b", client: "c", work: "w" }),
     have: async (who) => { asked.push(who);
       return { confirmed: true, words: `${who} has it.` }; },
     ...more };
@@ -32,8 +33,8 @@ describe("no word of a talk is filled in", () => {
       const talks: MarketingTalk[] = [];
       let n = 0;
       await expect(run(talks, seats({ [part]: async () => {
-        n += 1; return "  "; } }).s)).rejects.toThrow(/no words of its own/);
-      expect(n).toBe(2);
+        n += 1; return "  "; } }).s)).rejects.toThrow(/gave no words/);
+      expect(n).toBe(3);
       expect(texts(talks[0]!)).not.toContain("(no words)");
       expect(talks[0]!.state).not.toBe("confirmed");
     });
@@ -43,10 +44,19 @@ describe("no word of a talk is filled in", () => {
       { have: async () => ({ confirmed: true, words: " " }) }]) {
       const talks: MarketingTalk[] = [];
       await expect(run(talks, seats(more).s)).rejects
-        .toThrow(/no words of its own/);
+        .toThrow(/gave no words/);
       expect(talks[0]!.turns!.filter((t) => t.kind === "confirm"))
         .toEqual([]);
     }
+  });
+  it("asks a silent seat three times over ten runs", async () => {
+    const talks: MarketingTalk[] = [];
+    let n = 0;
+    const quiet = seats({ again: async () => { n += 1; return " "; } });
+    for (let i = 0; i < 10; i += 1) {
+      await expect(run(talks, quiet.s)).rejects.toThrow(/gave no words/);
+    }
+    expect(n).toBe(3);
   });
   it("opens nothing on an empty question", async () => {
     const talks: MarketingTalk[] = [];
@@ -57,16 +67,19 @@ describe("no word of a talk is filled in", () => {
 });
 
 describe("after a ruling", () => {
-  it("is not closed by a no, and is not ruled twice", async () => {
+  it("rules again on a no, three times, then calls no one", async () => {
     const talks: MarketingTalk[] = [];
     const no = seats({ have: async () => ({ confirmed: false,
       words: "I cannot do that." }) });
     await expect(run(talks, no.s)).rejects
       .toThrow(/has not confirmed.*I cannot do that/);
     expect(talks[0]!.turns!.filter((t) => t.kind === "confirm")).toEqual([]);
+    expect(no.asked.filter((x) => x === "rule")).toHaveLength(3);
     const yes = seats();
-    expect((await run(talks, yes.s)).state).toBe("confirmed");
-    expect(yes.asked).not.toContain("rule");
+    for (let n = 0; n < 10; n += 1) {
+      await expect(run(talks, yes.s)).rejects.toThrow(/I cannot do that/);
+    }
+    expect(yes.asked).toEqual([]);
   });
   it("asks only who has not answered, after a run that stopped",
     async () => {

@@ -2,7 +2,7 @@
 // time limit, the cost and the failure of every call are written down
 // here, so no member's trouble is ever left out of the record.
 import {
-  MARKETING_COUNCIL_FAILURES_MAX,
+  MARKETING_COUNCIL_FAILURES_MAX, MARKETING_COUNCIL_LIMIT_MS,
   type MarketingCouncilPhase,
   type MarketingCouncilRepair,
   type MarketingCouncilSeat,
@@ -26,7 +26,7 @@ export class Hold extends Error {}
 
 export type CouncilRun = {
   members: MarketingCouncilMember[]; now: () => number;
-  rng: () => number; start: number;
+  rng: () => number; limitMs: number; start: number;
   ctl: AbortController;
   /** The input held Arabic script: a Gemini seat is told it is left out. */
   arabic: boolean;
@@ -50,13 +50,14 @@ export type CouncilRun = {
   phaseMs: Record<MarketingCouncilPhase, number>;
 };
 
-/** A run and its clock. It has no limit of time: each member's call is
- * watched for silence, and the time taken is written on the record. */
+/** A run, with its clock and its limit of at most five minutes. */
 export function startRun(members: MarketingCouncilMember[],
   o: MarketingCouncilOptions): CouncilRun {
   const now = o.now ?? Date.now;
+  const limitMs = Math.min(o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS,
+    MARKETING_COUNCIL_LIMIT_MS);
   return { members, now, acked: new Map(), read: new Map(),
-    rng: o.rng ?? Math.random,
+    rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
     repair: o.repair !== false, slips: 0, seatSlips: new Map(),
     repairs: [], repaired: new Set(), renewed: new Set(),
@@ -66,7 +67,8 @@ export function startRun(members: MarketingCouncilMember[],
 }
 
 export const elapsed = (r: CouncilRun) => r.now() - r.start;
-
+export const overLimit = (r: CouncilRun) =>
+  r.ctl.signal.aborted || elapsed(r) > r.limitMs;
 
 /** Notes a call's cost and time against the member's seat. */
 export function spend(r: CouncilRun, id: string,
@@ -78,7 +80,7 @@ export function spend(r: CouncilRun, id: string,
 /** Notes that a member failed in a phase, and why. */
 export function failed(r: CouncilRun, id: string,
   phase: MarketingCouncilPhase, why: string): void {
-  r.seats.get(id)?.failures.push({ phase, why: why.slice(0, 600) });
+  r.seats.get(id)?.failures.push({ phase, why: why });
 }
 
 const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
@@ -175,7 +177,7 @@ async function fieldRepaired<T>(r: CouncilRun,
   }
   const tries = new Map<string, number>();
   const note = { seat: member.id, phase, problem:
-    (err as Error).message.slice(0, 600) };
+    (err as Error).message };
   for (let n = 0; n < FIELD_ROUNDS && issues.length > 0; n += 1) {
     if (issues.some((i) => (tries.get(i.path) ?? 0) >= FIELD_TRIES)) break;
     issues.forEach((i) => tries.set(i.path, (tries.get(i.path) ?? 0) + 1));
@@ -207,7 +209,7 @@ async function refusedOnce(r: CouncilRun, member: MarketingCouncilMember,
   again: (problem: string) => Promise<MarketingCouncilAnswer>):
   Promise<MarketingCouncilAnswer> {
   const note = { seat: member.id, phase,
-    problem: first.message.slice(0, 600) };
+    problem: first.message };
   let err: unknown = first;
   for (let n = 0; n < 3; n += 1) {
     try {
@@ -239,7 +241,7 @@ async function repaired<T>(r: CouncilRun, member: MarketingCouncilMember,
   // a fault costs one call, never the run); a later one is a slip
   if (!free && !take(r, member.id)) throw held(r, member.id);
   const problem = first instanceof Error ? first.message : "no answer";
-  const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
+  const note = { seat: member.id, phase, problem: problem };
   let value: T;
   let b: MarketingCouncilAnswer;
   try {
@@ -266,7 +268,7 @@ async function replaced<T>(r: CouncilRun, member: MarketingCouncilMember,
   r.renewed.add(member.id);
   const fresh = member.renew();
   const note = { seat: member.id, phase, problem: `replaced by a fresh `
-    + `member of the same seat after: ${why.slice(0, 400)}` };
+    + `member of the same seat after: ${why}` };
   try {
     const value = await answered(r, fresh, phase, system, prompt(fresh),
       read);

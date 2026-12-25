@@ -44,7 +44,7 @@ export async function approveAd(f: FormData) {
 }
 
 export async function changeAd(f: FormData) {
-  if (tooLong(text(f, "note"))) {
+  if (tooLong(text(f, "note"), "other")) {
     redirect(withoutBase(`/ads-preview/${encodeURIComponent(
       text(f, "order"))}/${encodeURIComponent(text(f, "plan"))}`)
       + "?e=too-long");
@@ -106,7 +106,7 @@ export async function tellCause(f: FormData) {
   const order = text(f, "order"), here = place(order, text(f, "plan"));
   const seat = await requireClientPerson();
   if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
-  if (tooLong(text(f, "words"))) redirect(`${here}?e=too-long`);
+  if (tooLong(text(f, "words"), "cause")) redirect(`${here}?e=too-long`);
   if (marketingCardRefusal(text(f, "words"))) redirect(`${here}?e=card`);
   const door = await adsDoor();
   const r = door ? await door.cause({ client: seat.client,

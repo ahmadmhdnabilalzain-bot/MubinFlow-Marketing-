@@ -77,8 +77,8 @@
  "tools/interface-beat.mjs": ["if (i === 1) throw e"],
  "tools/lib/app-look/checks.mjs": ["if (round >= ROUNDS)"],
  "tools/lib/app-look/directions.mjs": ["!wasRuled(talks.get(x))"],
- "tools/lib/approval-run.mjs":
-  ["return { stuck: true }", "if (r.stuck) return { stuck: seat }"],
+ "tools/lib/approval-review.mjs": ["return { stuck: true }"],
+ "tools/lib/approval-run.mjs": ["if (r.stuck) return { stuck: seat }"],
  "tools/lib/build-match-step.mjs": ["!repairsLeft(file)"],
  "tools/lib/fal-scribe.mjs": ["if (t >= waitMs) throw"],
  "tools/lib/gen-loop-answer.mjs": ["n === ANSWER_REPAIRS"],

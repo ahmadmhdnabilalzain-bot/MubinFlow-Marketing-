@@ -86,7 +86,7 @@ function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
-    const r = marketingChatClean(t.request, MAX_REQUEST + 1);
+    const r = marketingChatClean(t.request);
     if (r === "" || r.length > MAX_REQUEST) {
       return `the request is 1 to ${MAX_REQUEST} characters`;
     }
@@ -171,7 +171,10 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   Promise<Answer> {
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(d.ports.store,
-      { client: st.client, own: `changes, job ${st.jobNumber}` });
+      { client: st.client, own: `changes, job ${st.jobNumber}` },
+      st.turns
+        .filter((x) => x.from === "client")
+        .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
         turns: st.turns.map((x) => ({ from: x.from,
@@ -181,7 +184,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       notice }).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) {
-        notice = `the agent failed: ${t.message}`.slice(0, 400);
+        notice = `the agent failed: ${t.message}`;
         break;
       }
       const j = judge(t, st.pending?.request,
@@ -190,7 +193,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       return conclude(st, version, t, j, by, at);
     }
     const held: MarketingAdjustChat = { ...st,
-      notice: (notice ?? "no turn").slice(0, 1200) };
+      notice: (notice ?? "no turn") };
     const w = await save(held, version);
     return w ?? marketingRefuse("agent-refused", held.notice ?? "");
   }
@@ -236,7 +239,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     } else if (t.request !== undefined) {
       next = { ...next, pending: { at, route: j?.route ?? "revision",
         ...(j?.reason ? { reason: j.reason } : {}),
-        request: marketingChatClean(t.request, MAX_REQUEST) } };
+        request: marketingChatClean(t.request) } };
     }
     const w = await save(next, version);
     return w ?? marketingOk({ say, ...(round ? { round } : {}),

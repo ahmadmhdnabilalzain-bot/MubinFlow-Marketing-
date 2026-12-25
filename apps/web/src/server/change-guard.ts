@@ -35,7 +35,7 @@ async function fact(k: HostKit, seat: Seat, client: string, job: string,
   words: string): Promise<Guarded> {
   const wordsData = `[fact correction for ${job}, not a revision round] `
     .concat(words);
-  if (tooLong(wordsData)) return TOO_LONG;
+  if (tooLong(wordsData, "change")) return TOO_LONG;
   const at = await k.ports.clock.now();
   const r = at.ok ? await k.ports.store.create(client, "client-request", {
     id: randomUUID(), client, by: seat.signer, at: at.instant,
@@ -47,7 +47,7 @@ async function fact(k: HostKit, seat: Seat, client: string, job: string,
 export async function guardChange(k: HostKit, seat: Seat, client: string,
   job: string, words: string): Promise<Guarded | null> {
   // the one abuse guard on a client's words: told, never cut (4za)
-  if (tooLong(words)) return TOO_LONG;
+  if (tooLong(words, "chat")) return TOO_LONG;
   // a card number is seen and nothing of the words is kept
   const card = marketingCardRefusal(words);
   if (card) return card;

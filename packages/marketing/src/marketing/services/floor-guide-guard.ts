@@ -136,7 +136,7 @@ export class FloorBudget {
   take(why: string): void {
     if (this.used >= L.failureBudget) {
       throw new Error(`the run's failure budget of ${L.failureBudget} is `
-        + `used; held (${why.slice(0, 200)})`);
+        + `used; held (${why})`);
     }
     this.used += 1;
   }

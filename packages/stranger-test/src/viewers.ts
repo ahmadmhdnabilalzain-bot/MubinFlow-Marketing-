@@ -4,7 +4,6 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { quietWatch } from "@payroll/marketing-runner/quiet";
 import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { renderPng } from "@payroll/marketing-vector-kit";
 import { z } from "zod";
@@ -85,13 +84,11 @@ async function view(svg: string, b: Brief, size: number, index: number,
   const path = join(o.dir, `mark-${size}-${index}.png`);
   writeFileSync(path, (await renderPng(svg, size, "#ffffff")).png);
   const d = desk(path), t0 = Date.now();
-  const ctl = new AbortController();
-  const quiet = quietWatch(o.limits, () => ctl.abort());
   const end = await o.session.run({ system: SYSTEM, model: o.model,
     limits: o.limits, first: "Look at the mark and give your reading.",
-    native: [], signal: ctl.signal,
-    emit: () => quiet.heard(), tools: TOOLS, dispatch: d.dispatch })
-    .catch(() => ({ costMicros: 0 })).finally(() => quiet.done());
+    native: [], signal: AbortSignal.timeout(o.limits.maxSeconds * 1000),
+    emit: () => {}, tools: TOOLS, dispatch: d.dispatch })
+    .catch(() => ({ costMicros: 0 }));
   return scored(d.reading(), b, size, index, o.model, t0,
     end.costMicros);
 }

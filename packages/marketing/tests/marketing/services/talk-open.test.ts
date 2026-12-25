@@ -1,8 +1,7 @@
 // Talk as in an office: anyone, anything, as often as it takes, several
 // at once and several colleagues in one; long messages; the runaway is
 // seen; the record is read whole.
-import { MARKETING_AGENTS, MARKETING_TALK_TURN_CHARS }
-  from "@payroll/contract";
+import { MARKETING_AGENTS } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { marketingTalkHold } from "../../../src/marketing";
 import { CLIENT, m2aRig, runFor, storeDoc } from "./m2a-kit";
@@ -203,9 +202,9 @@ describe("the one asked may ask before it answers", () => {
 });
 
 describe("room for a real message", () => {
-  const long = (w: string) => `${w} `.repeat(MARKETING_TALK_TURN_CHARS
+  const long = (w: string) => `${w} `.repeat(20_000
     / (w.length + 1)).trim();
-  it("holds 6,000 characters a turn and tells how to read", async () => {
+  it("holds 20,000 characters a turn and tells how to read", async () => {
     const r = await m2aRig();
     const h = await open(r);
     const q = long("tone");

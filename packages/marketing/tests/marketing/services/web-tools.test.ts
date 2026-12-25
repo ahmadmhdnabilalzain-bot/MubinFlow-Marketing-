@@ -88,18 +88,27 @@ async function rig(agent: string, web: MarketingWebTools,
 }
 
 describe("web_read", () => {
-  it("answers every role, as data, cut at 12,000 characters", async () => {
+  it("answers every role, as data, in parts to the last word", async () => {
     for (const agent of ["copywriter", "seo-specialist", "account-manager"]) {
       const log: string[] = [];
       const { host } = await rig(agent, fakeWeb(log));
-      const a = ask(await host.call("web_read", { mode: "read",
-        address: "https://news.example/story" }));
+      const read = async (more: object) => ask(await host.call("web_read", {
+        mode: "read", address: "https://news.example/story", ...more }));
+      const a = await read({});
       expect(a.ok, a.message).toBe(true);
-      expect(a.output.asData).toBe(true);
-      expect(a.output.status).toBe("read");
-      expect(a.output.text.length).toBe(12_000);
-      expect(a.output.cut).toMatch(/12000/);
+      expect([a.output.asData, a.output.status, a.output.part])
+        .toEqual([true, "read", 1]);
+      expect(a.output.parts).toBeGreaterThan(1);
+      const got = [a.output.text as string];
+      for (let part = 2; part <= a.output.parts; part += 1) {
+        got.push((await read({ part })).output.text);
+      }
+      expect(got.every((t) => t.length <= 12_000)).toBe(true);
+      // the page was fetched once: later parts come from the kept copy
       expect(log).toEqual(["read https://news.example/story"]);
+      const whole = await fakeWeb([]).read("https://news.example/story", {});
+      expect(got.join("")).toBe(whole.markdown);
+      expect((await read({ part: 99 })).ok).toBe(false);
     }
   });
   it("maps, and crawls at most ten pages with the text shared", async () => {

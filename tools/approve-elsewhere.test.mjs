@@ -69,3 +69,18 @@ test('the social order still approves its post on its own road',
       || JSON.parse(fs.readFileSync(talks, 'utf8')).every((t) =>
         t.state === 'confirmed'));
   });
+
+test('what takes the posts is refused naming them and their step',
+  async () => {
+    const { needsOf } = await import('./visual-flow.mjs');
+    // publishing-log has no seat in the matrix: it is never taken at all
+    for (const piece of ['campaign-build', 'video-brief']) {
+      const asked = [];
+      const r = await said(() => approveCommand('f', piece, {}, {
+        read: () => ({ signed: [], records: [] }), write: () => {},
+        needsOf, ask: async (i) => asked.push(i) }));
+      assert.match(r.text, /copy-deliverable is not signed off: the social/,
+        piece);
+      assert.equal(asked.length, 0);
+    }
+  });

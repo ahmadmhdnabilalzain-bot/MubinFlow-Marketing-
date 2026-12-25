@@ -29,6 +29,7 @@
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-consult.ts",
     "packages/marketing/src/marketing/services/orchestrator-consult.ts",
+    "packages/marketing/src/marketing/services/talks-acted.ts",
     "packages/marketing/src/marketing/services/talks.ts"
    ]
   },
@@ -373,7 +374,7 @@
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
    "sites": ["tools/lib/approval-run.mjs",
-    "tools/lib/approve-remake.mjs"]
+    "tools/lib/approval-review.mjs", "tools/lib/approve-remake.mjs"]
   },
   {
    "id": "second-read",
@@ -941,6 +942,7 @@
    "confirm": "each reviewer reads the rewrite: settled or open",
    "sites": [
     "packages/arabic-gate/src/approve.ts",
+    "packages/arabic-gate/src/judge.ts",
     "packages/arabic-gate/src/seats-live.ts",
     "packages/arabic-gate/src/talks.ts"
    ]
@@ -1144,8 +1146,16 @@
  ],
  "noTalk": [
   {
-   "why": "the walks' stand-in for the model: it refuses or passes a call",
-   "files": ["tools/lib/stand-in-ask.mjs"]
+    "why": "the walks' stand-in for the model: it refuses or passes a call",
+    "files": ["tools/lib/stand-in-ask.mjs"]
+  },
+  {
+    "why": "marks a call as a ruling for the model door; it carries no words",
+    "files": ["packages/contract/src/ruling.ts"]
+  },
+  {
+    "why": "what a message must hold; its caller's channel does the asking",
+    "files": ["packages/contract/src/marketing-talk-content.ts"]
   },
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
@@ -1398,6 +1408,7 @@
     "packages/web-capture/src/extra-steps.ts",
     "packages/worker-service/src/ads-replies.ts",
     "apps/web/src/server/chat-presence.ts",
+    "apps/web/src/server/earlier-lines.ts",
     "packages/ai-visibility/src/port.ts"
    ]
   },

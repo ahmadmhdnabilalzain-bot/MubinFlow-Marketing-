@@ -4,8 +4,7 @@
 // is told: the seat reads its entries.
 import { marketingCardRefusal } from "./card-words";
 import {
-  MARKETING_RUNAWAY_CHARS, marketingClientLine,
-  MarketingSupportEntry as Entry,
+  marketingClientLine, MarketingSupportEntry as Entry,
   type MarketingSupportTopic,
 } from "@payroll/contract";
 import type { MarketingSupportEntry } from "@payroll/contract";
@@ -77,14 +76,11 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
         reason: "support-received", text: ACK, to: i.email,
         at: parsed.data.at });
       if (!msg.ok || !forwardTo) return msg.ok ? marketingOk() : msg;
-      for (const [n, line] of forwardTexts(parsed.data).entries()) {
-        const fwd = await tx.create(client, "client-message", {
-          id: n ? `fwd-${id}-${n + 1}` : `fwd-${id}`, client,
-          direction: "out", state: "queued", reason: "support-forward",
-          text: line, to: forwardTo, at: parsed.data.at });
-        if (!fwd.ok) return fwd;
-      }
-      return marketingOk();
+      const fwd = await tx.create(client, "client-message", {
+        id: `fwd-${id}`, client, direction: "out", state: "queued",
+        reason: "support-forward", text: forwardText(parsed.data),
+        to: forwardTo, at: parsed.data.at });
+      return fwd.ok ? marketingOk() : fwd;
     });
     if (!put.ok && put.code === "exists") continue;
     if (!put.ok) return marketingRefuse("store-failed", put.message);
@@ -108,17 +104,17 @@ async function counted(limit: MarketingTryCounter | undefined,
     + "later") : null;
 }
 
-/** What one queued line holds beside its own opening words. */
-const ROOM = MARKETING_RUNAWAY_CHARS - 1_000;
+/** The message as the forwarded line carries it: a long one says
+ * where the whole of it is (the line holds 1,200 characters). */
+const FORWARDED = 700;
+const forwarded = (m: string) => m.length <= FORWARDED ? m
+  : `${m.slice(0, FORWARDED)} [the whole message is in the entry]`;
 
-/** The copy for the owner: who, what about, all they wrote; one mail,
- * or numbered ones when it is longer than a mail's line holds. */
-function forwardTexts(e: MarketingSupportEntry) {
+/** The copy for the owner: who, what about, what they wrote. */
+function forwardText(e: MarketingSupportEntry) {
   const body = `${e.topic} | ${e.email} | `
     + `${e.signedIn ? "client " + e.client : "visitor"}`
     + `${e.order ? " | order " + e.order : ""} | seat ${e.seat} | `
-    + e.message;
-  return body.match(new RegExp(`.{1,${ROOM}}`, "gsu"))!.map((part) =>
-    marketingClientLine("support-entry.forward",
-      { id: e.id, body: part }));
+    + forwarded(e.message);
+  return marketingClientLine("support-entry.forward", { id: e.id, body });
 }

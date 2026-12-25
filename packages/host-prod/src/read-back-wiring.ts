@@ -11,7 +11,8 @@ type Env = Record<string, string | undefined>;
 type Intake = { sector?: string | undefined;
   sectorWords?: string | undefined };
 type Bar = { withSectorBar: <T>(read: () => Intake | null,
-  fn: () => T) => T };
+  fn: () => T) => T;
+  withOrderFile: <T>(file: string, fn: () => T) => T };
 type Config = { loopConfig: () => { reviewHold?: { held?: boolean } } };
 /** Each client's asking is metered and capped on its own. */
 export const readBackJob = (client: string) => ({
@@ -52,8 +53,10 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
     const read = await readerOf(env, { ...readBackJob(client),
       channel: "read-back", service: "website" });
     if (!read) throw new Error("no read-back seat: MF_JOBS_ROOT");
-    return { text: await read({ role: a.seat, system: a.system,
-      task: a.task }) };
+    // asked of an order file only: the door has that order in hand
+    const file = path.join(dir!, client, "order.json");
+    return { text: await bar.withOrderFile(file, () => read({
+      role: a.seat, system: a.system, task: a.task })) };
   };
   return { ...(dir ? { orders: { dir,
     seat: (c) => held() ? null : seatOf(c) } } : {}),

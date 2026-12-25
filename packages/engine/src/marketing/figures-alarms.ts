@@ -29,6 +29,8 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
       + `the usual level (${what}). Your account manager is reviewing it.`;
     case "spend-no-conversions": return `Ads spent money with no `
       + `conversions recorded (${what}). We are checking the ads and tracking.`;
+    case "talk-held": return `A matter of yours is waiting on our team `
+      + `(${what}). Your account manager has been told.`;
   }
 }
 

@@ -1,0 +1,115 @@
+// A release gate's talk that no further call can move is told to the
+// account manager, once, whatever ran it.
+import {
+  marketingTalkDue, marketingTalkEvent, marketingTalkForced,
+  marketingTalkMemory, marketingTalkOpen, marketingTalkUp,
+} from "@payroll/engine/marketing";
+import { describe, expect, it } from "vitest";
+import {
+  marketingGateTalksTakeUp,
+} from "../../../src/marketing/services/talks-gate-take-up";
+import { marketingStoreTalks } from "../../../src/marketing/services/talks-n";
+import { marketingMemoryStore } from "../../../src/marketing/memory/store";
+
+const C = "c1";
+const AT = "2026-12-25T09:00:00.000Z";
+const LATER = "2026-12-26T09:00:00.000Z";
+
+async function sweep(seats: { rule: () => Promise<unknown>;
+  have: () => Promise<{ confirmed: boolean; words: string }> }) {
+  const store = marketingMemoryStore();
+  await marketingStoreTalks(store, C).put(marketingTalkOpen({ id: "g:ed",
+    client: C, channel: "reader-panel", opener: "arabic-editor",
+    to: "copywriter", question: "The line reads badly." }, AT));
+  for (let n = 0; n < 10; n += 1) {
+    await marketingGateTalksTakeUp(store, C, seats as never, LATER)
+      .catch(() => 0);
+  }
+  const l = await store.list(C, "alarm");
+  return l.ok ? l.records.map((x) => [x.record.kind, x.record.owner]) : [];
+}
+const TOLD = [["talk-held", "account-manager"]];
+const yes = async () => ({ confirmed: true, words: "Noted." });
+
+describe("a gate talk that cannot move", () => {
+  it("is told when a side says nothing", async () => {
+    expect(await sweep({ rule: async () => "Held.",
+      have: async () => ({ confirmed: true, words: " " }) })).toEqual(TOLD);
+  });
+  it("is told when the ruler gives no flag", async () => {
+    expect(await sweep({ rule: async () => ({ words: "Held." }),
+      have: yes })).toEqual(TOLD);
+  });
+  it("is told when every ruling was refused", async () => {
+    expect(await sweep({ rule: async () => "Held.",
+      have: async () => ({ confirmed: false, words: "No." }) }))
+      .toEqual(TOLD);
+  });
+  it("is not told while the talk closes", async () => {
+    expect(await sweep({ rule: async () => "Held.", have: yes }))
+      .toEqual([]);
+  });
+});
+
+const off = async () => ({ stands: false, words: "Held." });
+const told = async (store: ReturnType<typeof marketingMemoryStore>) => {
+  const l = await store.list(C, "alarm");
+  return l.ok ? l.records.map((x) => [x.record.kind, x.record.owner]) : [];
+};
+
+describe("a gate talk ruled as not standing", () => {
+  it("keeps the act owed and tells the account manager once", async () => {
+    const store = marketingMemoryStore();
+    const shelf = marketingStoreTalks(store, C);
+    await shelf.put(marketingTalkOpen({ id: "g:ed", client: C,
+      channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
+      question: "The line reads badly." }, AT));
+    let calls = 0;
+    const seats = { have: yes, rule: async () => {
+      calls += 1;
+      return off();
+    } };
+    for (let n = 0; n < 10; n += 1) {
+      await marketingGateTalksTakeUp(store, C, seats as never, LATER);
+    }
+    const t = (await shelf.get("g:ed"))!;
+    expect([t.state, marketingTalkDue(t)]).toEqual(["confirmed", true]);
+    expect(calls).toBe(1);
+    expect(await told(store)).toEqual(TOLD);
+  });
+  it("tells of one a run left owed", async () => {
+    const store = marketingMemoryStore();
+    const shelf = marketingStoreTalks(store, C);
+    await shelf.put(await marketingTalkUp(marketingTalkForced(
+      marketingTalkOpen({ id: "g:ed", client: C, channel: "reader-panel",
+        opener: "arabic-editor", to: "copywriter",
+        question: "The line reads badly." }, AT)),
+    { rule: off, have: yes }, () => AT, shelf.put));
+    await marketingGateTalksTakeUp(store, C,
+      { rule: off, have: yes } as never, LATER);
+    expect(await told(store)).toEqual(TOLD);
+  });
+});
+
+describe("a talk that has a ruling", () => {
+  const ruled = async () => marketingTalkUp(marketingTalkForced(
+    marketingTalkOpen({ id: "g:ed", client: C, channel: "reader-panel",
+      opener: "arabic-editor", to: "copywriter",
+      question: "The line reads badly." }, AT)),
+  { rule: off, have: yes }, () => AT, () => undefined);
+  const other = marketingTalkOpen({ id: "g:ed", client: C,
+    channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
+    question: "Another line." }, LATER);
+
+  for (const [name, shelf] of [["memory", marketingTalkMemory()],
+    ["store", marketingStoreTalks(marketingMemoryStore(), C)]] as const) {
+    it(`is not replaced on the ${name} shelf`, async () => {
+      const t = await ruled();
+      await shelf.put(t);
+      await expect(async () => shelf.put(other)).rejects
+        .toThrow("has a ruling");
+      expect(await shelf.get("g:ed")).toEqual(t);
+      await shelf.put(marketingTalkEvent(t, "copywriter", "Noted.", LATER));
+    });
+  }
+});

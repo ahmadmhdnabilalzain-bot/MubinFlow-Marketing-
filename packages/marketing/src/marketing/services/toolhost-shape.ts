@@ -27,7 +27,7 @@ export function marketingIssueText(i: z.core.$ZodIssue): string {
 export function marketingShapeOf(error: z.ZodError, max = MAX_ISSUES):
   string {
   const all = error.issues;
-  const lines = all.slice(0, max).map(marketingIssueText);
+  const lines = all.map(marketingIssueText);
   const more = all.length > max ? `; and ${all.length - max} more` : "";
   return `${lines.join("; ")}${more}`;
 }

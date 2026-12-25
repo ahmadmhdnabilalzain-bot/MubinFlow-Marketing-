@@ -157,7 +157,7 @@ export async function chooseDirection(seat: Seat, client: string,
     "there is no idea waiting for you");
   if (!text.trim()) return no("empty", "say what you would rather");
   await (await node()).fileAct(client, order, { piece: "direction",
-    kind: "direction", text: text.trim() },
+    kind: "direction", text: text.trim().slice(0, 300) },
   new Date().toISOString());
   return yes(true);
 }
@@ -184,14 +184,16 @@ export async function actOn(seat: Seat, client: string, order: string,
     return no("empty", "say what to change");
   }
   if (a.kind === "script-edit" && a.text.trim().length > SCRIPT_TEXT_MAX) {
-    return no("too-long", "the script is too long: send it as a file or "
-      + "in two messages");
+    return no("too-long", "the script is too long: shorten it and send it "
+      + "again");
   }
-  if (a.kind !== "script-edit" && "text" in a && tooLong(a.text)) {
-    return no("too-long", "the words are too long: send them as a file "
-      + "or in two messages");
+  if (a.kind !== "script-edit" && "text" in a && tooLong(a.text, "other")) {
+    return no("too-long", "the words are too long: shorten them and send "
+      + "them again");
   }
-  const text = "text" in a ? a.text.trim() : "";
+  const text = !("text" in a) ? ""
+    : a.kind === "script-edit" ? a.text.trim()
+      : a.text.trim();
   await (await node()).fileAct(client, order, "text" in a
     ? { piece, kind: a.kind, text } : { piece, kind: a.kind },
   new Date().toISOString());

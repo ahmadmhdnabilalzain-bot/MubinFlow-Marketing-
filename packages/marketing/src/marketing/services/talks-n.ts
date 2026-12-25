@@ -4,9 +4,12 @@
 // `attempt-judge` (the quality reviewer's refusal of an attempt,
 // answered by the maker's next attempt). The reviewer's next verdict
 // confirms or asks again; the third refusal goes up.
+import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
-  marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
+  marketingSaid,
+  marketingTalkActed, marketingTalkDue, marketingTalkHeld, marketingTalkUp,
+  marketingTalkVerdict,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -18,7 +21,6 @@ import type { MakeAttempt } from "./make-attempts";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
 
-const clip = (s: string, n = 400) => s.length > n ? s.slice(0, n) : s;
 
 async function kept(store: MarketingStore, client: string, id: string):
   Promise<MarketingTalk | undefined> {
@@ -68,7 +70,17 @@ export async function marketingIntakeAsked(store: MarketingStore,
   c: { client: string; order: string; words?: string | undefined;
     at: string }): Promise<{ open: string[]; silent: boolean }> {
   const t = await kept(store, c.client, intakeId(c.client, c.order));
-  if (!t || t.state === "confirmed") return { open: [], silent: false };
+  if (!t) return { open: [], silent: false };
+  // ruled not to stand: the maker's words on what it did are its act
+  if (marketingTalkDue(t)) {
+    const words = c.words?.trim();
+    const acted = words
+      ? marketingTalkActed(t, { words: marketingSaid(words) }, c.at) : null;
+    if (!acted?.ok) return { open: [], silent: true };
+    await save(store, acted.talk);
+    return { open: [t.answer!], silent: false };
+  }
+  if (t.state === "confirmed") return { open: [], silent: false };
   const asked = t.turns!.filter((x) => x.by === INTAKE_ASKS
     && (x.kind === "ask" || x.kind === "again")).at(-1);
   const next = marketingTalkMended(t, c.words ?? "", c.at);
@@ -99,19 +111,17 @@ export async function marketingIntakeJudged(store: MarketingStore,
   let enough = c.enough;
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
-    const got: { enough?: boolean } = {};
     const seats: MarketingTalkSeats = { have: ruler.have,
-      rule: async (x) => {
+      rule: marketingRuling(async (x) => {
         const r = await ruler.rule(x);
-        got.enough = r.enough;
-        return `${r.enough ? "Enough" : "Not enough"}: ${r.words}`;
-      } };
+        return { words: r.words, stands: r.enough };
+      }) };
     t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
       const w = await save(store, x);
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
     });
-    // a ruling stored before this run is read from its own words
-    enough = got.enough ?? t.answer?.startsWith("Enough:") ?? false;
+    // a ruling stored before this run says whether the brief stands
+    enough = t.stands === true;
   }
   if (t) await save(store, t);
   const held = marketingTalkHeld([t]);
@@ -170,7 +180,8 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
   const owed = t.state === "open" ? t.to
     : t.state === "answered" ? t.asker : null;
   return owed !== env.run.agent ? null : "a talk on this asset waits for "
-    + "you: give `words`, one sentence in your own words to the other seat";
+    + "you: give `words`, your own words to the other seat: each point, "
+    + "in full";
 }
 
 /** The maker's next attempt answers the reviewer's refusal. */
@@ -201,7 +212,7 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
-    open: refused === null ? null : clip(refused.said),
+    open: refused === null ? null : marketingSaid(refused.said),
     ...(refused === null ? {} : { found: `Attempt ${a.attempt} of asset `
       + `${a.asset}, piece ${a.piece}, is refused: ${refused.cause}` }) });
   if (!t || (was && t === was)) return;

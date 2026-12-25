@@ -9,7 +9,7 @@ import { z } from "zod";
 const Body = z.object({
   request_id: z.string().min(1).max(200),
   status: z.enum(["completed", "failed", "nsfw", "canceled"]),
-  error: z.string().max(500).optional(),
+  error: z.string().max(100_000).optional(),
   video: z.object({ url: z.string() }).optional(),
   images: z.array(z.object({ url: z.string().optional() })).optional(),
 });

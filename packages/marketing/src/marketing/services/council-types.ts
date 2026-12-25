@@ -62,9 +62,14 @@ export type MarketingCouncilOptions = {
   /** A number in [0, 1); used to hide who drafted a draft and to
    * place the two sets on the blind bench. */
   rng?: () => number;
+  /** A limit lower than the hard limit of five minutes. */
+  limitMs?: number;
   /** The id of the member that judges distinctness; by default the
    * creative director's seat, else the first. */
   judge?: string;
+  /** The managing director's own seat, asked where a seat and the chair
+   * cannot agree; with none the council is not accepted. */
+  director?: MarketingCouncilMember;
   /** Ask a seat once more after a shape or reading slip; on unless
    * set to false (LEDGER 4mq: a paid run needs it on). */
   repair?: boolean;

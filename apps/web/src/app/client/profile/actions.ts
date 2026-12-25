@@ -10,9 +10,8 @@ import { changeProfileFor } from "../../../server/profile-view";
 import type { ProfileAct } from "../../../server/profile-node";
 import { requireClientPerson } from "../../../server/seat";
 
-const text = (f: FormData, name: string) =>
-  String(f.get(name) ?? "").trim();
-
+const text = (f: FormData, name: string, max: number) =>
+  String(f.get(name) ?? "").trim().slice(0, max);
 
 function refuseCard(f: FormData) {
   if (marketingCardRefusal(String(f.get("say") ?? ""))) {
@@ -27,7 +26,7 @@ async function act(a: ProfileAct) {
 }
 
 const byId = (kind: "remove" | "confirm" | "remove-document",
-  f: FormData) => act({ kind, id: text(f, "id") });
+  f: FormData) => act({ kind, id: text(f, "id", 80) });
 
 export const removeLine = async (f: FormData) => byId("remove", f);
 export const confirmLine = async (f: FormData) => byId("confirm", f);
@@ -36,15 +35,15 @@ export const removeDocument = async (f: FormData) =>
 
 export async function changeLine(f: FormData) {
   refuseCard(f);
-  const say = text(f, "say");
-  if (say) await act({ kind: "change", id: text(f, "id"), say });
+  const say = text(f, "say", 4000);
+  if (say) await act({ kind: "change", id: text(f, "id", 80), say });
 }
 
 export async function addLine(f: FormData) {
   refuseCard(f);
-  const say = text(f, "say");
-  const area = text(f, "area") as MarketingDossierArea;
+  const say = text(f, "say", 1200);
+  const area = text(f, "area", 40) as MarketingDossierArea;
   if (!say || !MARKETING_DOSSIER_AREAS.includes(area)) return;
   await act({ kind: "add", area, say,
-    product: text(f, "product") || undefined });
+    product: text(f, "product", 120) || undefined });
 }

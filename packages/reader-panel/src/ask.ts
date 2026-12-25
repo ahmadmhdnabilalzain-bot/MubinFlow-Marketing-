@@ -1,6 +1,5 @@
 // One call to a model session that has one tool. What comes back is
 // checked against a zod shape; anything else is a failed answer.
-import { quietWatch } from "@payroll/marketing-runner/quiet";
 import type {
   ModelSession, RunLimits,
 } from "@payroll/marketing-runner";
@@ -34,13 +33,12 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
   let submitted: unknown;
   const t0 = Date.now();
   const ctl = new AbortController();
-  const quiet = quietWatch(a.limits, () => ctl.abort());
+  const timer = setTimeout(() => ctl.abort(), a.limits.maxSeconds * 1000);
   const done = (error: string, cost: number): Asked<z.infer<S>> => ({
     error, seconds: (Date.now() - t0) / 1000, costMicros: cost });
   try {
     const end = await a.session.run({ system, first, model: a.model,
-      limits: a.limits, native: [], signal: ctl.signal,
-      emit: () => quiet.heard(),
+      limits: a.limits, native: [], signal: ctl.signal, emit: () => {},
       tools: [{ name: tool, description: "Submits the answer, once.",
         inputSchema: z.toJSONSchema(shape) as Record<string, unknown> },
       ...(a.pictures?.length ? [VIEW_TOOL] : [])],
@@ -62,11 +60,11 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
     if (!p.success) {
       const why = p.error.issues.slice(0, 3)
         .map((i) => `${i.path.join(".")} ${i.message}`).join("; ");
-      return done(`not the asked shape: ${why.slice(0, 200)}`,
+      return done(`not the asked shape: ${why}`,
         end.costMicros);
     }
     return { value: p.data, seconds: secs, costMicros: end.costMicros };
   } finally {
-    quiet.done();
+    clearTimeout(timer);
   }
 }

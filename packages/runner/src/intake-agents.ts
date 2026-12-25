@@ -13,8 +13,6 @@ import type {
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
-import { longRead } from "./long-read";
-import { quietWatch } from "./quiet";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -110,8 +108,8 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   // `remember` is asked for every turn: left out, what they said is lost
   inputSchema: { type: "object", required: ["say", "remember"], properties: {
     say: str, words: { type: "string", description: "Only when the "
-      + "reviewer's points are open: one sentence, to the reviewer, on "
-      + "what you changed for them. Never shown to the client." },
+      + "reviewer's points are open: to the reviewer, all "
+      + "you changed for them. Never shown to the client." },
     ...stagedReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
@@ -129,7 +127,7 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "{kind:\"none\"}." },
     remember: { type: "array", items: str, description: "Each thing the "
       + "client typed this turn about their business, or that they will "
-      + "not have or do, which no field holds: one short sentence in "
+      + "not have or do, which no field holds: all of it, in "
       + "their own words. Empty when there is none. Never from a file, a "
       + "page or research." },
     noLogo: { type: "boolean", description: "True when the client has "
@@ -139,13 +137,13 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
-  + "no, every gap that blocks when no, and what is only "
+  + "no, the gaps that block when no (at most 3), and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
   type: "object", required: ["enough", "gaps", "words"], properties: {
     enough: { type: "boolean" }, words: { type: "string", description:
-      "One sentence in your own words on this verdict; where earlier "
+      "Your own words on this verdict, in full; where earlier "
       + "points of yours are listed as open, say how they stand." },
-    gaps: { type: "array",
+    gaps: { type: "array", maxItems: 3,
       items: str }, later: { type: "array", items: str } } } };
 
 type Run<T> = { value?: T; error?: string };
@@ -169,35 +167,22 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   let got: unknown;
   const ctl = new AbortController();
-  const quiet = quietWatch(cfg.limits, () => ctl.abort());
+  const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
   stats.calls += 1;
-  const long = longRead(first);
   try {
     const end = await cfg.session.run({
-      system: `${buildSystemPrompt(agent)}\n${rules}`, first: long.first,
-      model: agent.model, tools: [...READ, ...long.tools,
-        ...(extra?.tools ?? []), tool],
+      system: `${buildSystemPrompt(agent)}\n${rules}`, first,
+      model: agent.model, tools: [...READ, ...(extra?.tools ?? []), tool],
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
       native: extra?.native ?? [],
       limits: { ...cfg.limits,
         maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
       signal: ctl.signal,
-      emit: (e) => { quiet.heard(); extra?.emit?.(e); },
-      dispatch: (name, input) => quiet.during(async ():
-      Promise<ToolReply> => {
+      emit: extra?.emit ?? (() => {}),
+      dispatch: async (name, input): Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
-        if (name === "read_rest" && long.parts > 0) {
-          const text = long.read(Number(i["part"]));
-          return { text: text === undefined ? "There is no such part."
-            : asData(name, text), images: [] };
-        }
         if (name === tool.name) {
-          const owed = long.unread();
-          if (owed !== undefined) {
-            return { text: `First read part ${owed} with read_rest, and `
-              + "every part after it.", images: [] };
-          }
           if (got !== undefined) return { text: "Already received.",
             images: [] };
           got = input;
@@ -220,7 +205,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
           return { text: asData(name, e instanceof Error ? e.message
             : "refused"), images: [] };
         }
-      }) });
+      } });
     stats.costMicros += end.costMicros;
     stats.turns += end.turns;
     stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
@@ -240,7 +225,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
         .map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` };
     }
     return { value: p.data };
-  } finally { quiet.done(); }
+  } finally { clearTimeout(timer); }
 }
 
 /** One run of an agent that hands back one answer, for the units that
@@ -262,7 +247,6 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingIntakeAgentInput) => {
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
-      ...(i.profile ? { profile: i.profile } : {}),
       scenario: s.scenario, questionSet: stagedSetData(s),
       sectorsWeHold: i.sectors,
       sectorRecorded: s.sector === undefined ? null : { words:
@@ -285,8 +269,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "
       + "and begin." : "Take your next turn."].join("\n\n");
-    const r = await one(cfg, stats,
-      i.takenOver ? "account-manager" : "client-onboarding",
+    const r = await one(cfg, stats, "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
         needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}${

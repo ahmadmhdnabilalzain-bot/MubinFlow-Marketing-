@@ -209,7 +209,10 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     const left = await marketingRoundsLeft(store, client, job, allowed);
     const now = settingsNow();
     const earlier = await marketingEarlierTalks(store,
-      { client: client, own: `scene, job ${job}` });
+      { client: client, own: `scene, job ${job}` },
+      st.turns
+        .filter((x) => x.from === "client")
+        .at(-1)?.text);
     return d.agent({ ...(earlier ? { earlier } : {}),
         turns: st.turns.map((x) => ({ from: x.from,
       text: x.text })), pending: st.pending?.request, roundsLeft: left,
@@ -221,7 +224,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
   async function refuse(client: string, job: string, st: SceneChatRecord,
     why: string): Promise<SceneAnswer> {
     await d.state.set(client, job, st);
-    return marketingRefuse("agent-refused", why.slice(0, 400));
+    return marketingRefuse("agent-refused", why);
   }
 
   /** The answer, or the notice that sends the agent round again. */

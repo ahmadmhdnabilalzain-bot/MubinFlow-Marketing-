@@ -178,7 +178,7 @@ Promise<Result<true>> {
   const shown = set.rows.map((r) => r.concept);
   const bad = pickProblem(i.concept, shown);
   if (bad) return no(bad.code, bad.message);
-  if (tooLong(i.comments)) return no("too-long", TOO_LONG);
+  if (tooLong(i.comments, "concept")) return no("too-long", TOO_LONG);
   const seen = marketingCardRefusal(i.comments);
   if (seen) return no(seen.code, seen.message);
   const held = await readPickV(s, client, job);
@@ -278,7 +278,7 @@ export async function moreConcepts(seat: Seat, client: string,
     return no("already-picked", LOCKED);
   }
   const words = why.trim();
-  if (tooLong(words)) return no("too-long", TOO_LONG);
+  if (tooLong(words, "concept")) return no("too-long", TOO_LONG);
   const card = marketingCardRefusal(words);
   if (card) return no(card.code, card.message);
   if (await turnOf(g.value, client, seen.version, "more") !== "more") {
