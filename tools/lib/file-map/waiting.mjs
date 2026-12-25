@@ -12,5 +12,8 @@ export function waitingOf(text) {
       [n].flat().join('')))));
 }
 
+/** The tool's own report: written for the lead, loaded by nothing. */
+const MADE = 'docs/verification/file-map/';
+
 export const newlyUnused = (unused, waiting) =>
-  unused.filter((p) => !waiting.has(p));
+  unused.filter((p) => !waiting.has(p) && !p.startsWith(MADE));

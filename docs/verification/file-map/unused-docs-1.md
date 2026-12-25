@@ -165,7 +165,7 @@ Was: no description; .txt
 59.txt, 6.txt, 60.txt, 7.txt, 8.txt, 9.txt
 
 ## docs/briefs
-265 files, 1.2 MB.
+266 files, 1.2 MB.
 Was: BM1 to BM5: the owner's reference accounts, studied in full
 benchmarks.md, best-tools.md, cap-a11y.md, cap-aiux.md, cap-camera.md,
 cap-depth.md, cap-domgl.md, cap-gpgpu.md, cap-imagery.md, cap-kinetic.md,
@@ -207,11 +207,11 @@ w-gaps-plan.md, w-gemini-cache.md, w-gemini-review.md, w-gen-models.md,
 w-google-relay.md, w-grant-wire.md, w-guide-pdf.md, w-hero-redo.md,
 w-host-deploy.md, w-hx-d2.md, w-hx-d3.md, w-hx-recapture.md, w-hx-study.md,
 w-intake-chat.md, w-intake-reopen.md, w-intake-stages.md, w-intake-study.md,
-w-job-folders.md, w-judge-allow.md, w-judge-loop.md, w-judge-scroll.md,
-w-kit-visual.md, w-know-the-business.md, w-knowledge-access.md,
-w-layer-store.md, w-lean.md, w-ledger-audit.md, w-ledger-guard.md,
-w-leftovers.md, w-library-mcp.md, w-line-audit.md, w-live-mark.md,
-w-loudness.md, w-marketing-showcase.md, w-merge-soc.md,
+w-invoice-design.md, w-job-folders.md, w-judge-allow.md, w-judge-loop.md,
+w-judge-scroll.md, w-kit-visual.md, w-know-the-business.md,
+w-knowledge-access.md, w-layer-store.md, w-lean.md, w-ledger-audit.md,
+w-ledger-guard.md, w-leftovers.md, w-library-mcp.md, w-line-audit.md,
+w-live-mark.md, w-loudness.md, w-marketing-showcase.md, w-merge-soc.md,
 w-meter-interactions.md, w-midnight.md, w-motion-checks.md,
 w-motion-email-visual.md, w-motion-notes.md, w-motion-phone-judge.md,
 w-n-logo-bans.md, w-nb3-adapter.md, w-no-gemini-arabic.md, w-no-limits.md,

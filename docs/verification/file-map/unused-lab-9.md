@@ -1,5 +1,20 @@
 # Unused: lab (9)
 
+## lab/lead-floor-guide/jobs/internal/INT-floor-guide/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/lead-neon/jobs/internal/INT-lead-neon/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/pool-exam/logo-and-identity/2026-12-20
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
 ## lab/pool-exam/logo-and-identity/2026-12-21
 2 files, 0.1 MB.
 Was: no description; .json .txt
@@ -71,9 +86,9 @@ Was: no description; .json .txt
 results.json, summary.txt
 
 ## lab/pool-exam/social-campaigns/2026-12-22-resit-cam-10
-1 files, 0.0 MB.
-Was: no description; .txt
-summary.txt
+2 files, 0.0 MB.
+Was: no description; .json .txt
+results.json, summary.txt
 
 ## lab/pool-exam/social-campaigns/2026-12-22
 2 files, 0.1 MB.
@@ -210,6 +225,11 @@ results.json, summary.txt
 Was: no description; .json .txt
 results.json, summary.txt
 
+## lab/practical-tests
+3 files, 0.0 MB.
+Was: The six practical tests (LEDGER 4x)
+README.md, manifest.json, status.json
+
 ## lab/premium-bar
 2 files, 0.0 MB.
 Was: 1. Concept Scores and Checks
@@ -259,23 +279,3 @@ faults.md, run-faults.mjs
 1 files, 0.0 MB.
 Was: no description; .txt
 chat-log.txt
-
-## lab/w-adjust-guide/runs/guide-dynadot
-3 files, 0.0 MB.
-Was: no description; .html .json
-guide-en.html, summary.json, task.json
-
-## lab/w-app-visual-2/art
-4 files, 0.3 MB.
-Was: no description; .jpg
-01.jpg, 02.jpg, 03.jpg, 04.jpg
-
-## lab/w-app-visual-2
-4 files, 0.0 MB.
-Was: Side-by-side sheets: ours | the like-for-like rival screen. The sheets
-compose.py, live-run.txt, make-runs.sh, shoot.mjs
-
-## lab/w-app-visual-2/jobs/internal/INT-app-art/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json

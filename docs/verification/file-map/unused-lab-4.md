@@ -1,10 +1,5 @@
 # Unused: lab (4)
 
-## lab/cap-perf/src
-3 files, 0.0 MB.
-Was: no description; .js .css
-after.js, before.js, style.css
-
 ## lab/cap-perf/src/lib
 17 files, 0.0 MB.
 Was: no description; .js
@@ -35,9 +30,9 @@ Was: no description; .hdr
 studio_small_09_1k.hdr
 
 ## lab/cap-physics/public/models/camera
-3 files, 0.9 MB.
-Was: no description; .bin .gltf .txt
-Camera_01.bin, Camera_01_1k.gltf, LICENCE.txt
+2 files, 0.9 MB.
+Was: no description; .bin .gltf
+Camera_01.bin, Camera_01_1k.gltf
 
 ## lab/cap-physics/public/models/camera/textures
 9 files, 1.6 MB.
@@ -275,3 +270,8 @@ boot.js, pose.js, product.js
 1 files, 0.0 MB.
 Was: no description; .css
 style.css
+
+## lab/cap-scrollseq/tools
+5 files, 0.0 MB.
+Was: Encode raw PNG frames to AVIF/WebP sets, stills and film clips.
+encode.mjs, measure.mjs, render-frames.mjs, sheet.sh, shoot.mjs

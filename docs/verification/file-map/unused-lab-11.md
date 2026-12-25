@@ -1,5 +1,25 @@
 # Unused: lab (11)
 
+## lab/w-council/attempts/client-zero-11-g52-not-in-core/agent-events
+2 files, 0.3 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-11-g52-not-in-core
+3 files, 0.0 MB.
+Was: no description; .jsonl .json
+members.jsonl, order.json, run.json
+
+## lab/w-council/attempts/client-zero-12-sonnet-no-json/agent-events
+2 files, 0.1 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-12-sonnet-no-json
+3 files, 0.0 MB.
+Was: no description; .jsonl .json
+members.jsonl, order.json, run.json
+
 ## lab/w-council/attempts/client-zero-14-statement-deal/agent-events
 2 files, 0.3 MB.
 Was: no description; .jsonl
@@ -252,26 +272,6 @@ Was: no description; .txt
 answers.txt
 
 ## lab/w-effects-beat/pairs-r1-archive/blob--lusion--hero-objects--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/chroma--horizonx--home-gallery--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/film--unicorn-studio--hero-scenes--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/gallery--horizonx--home-gallery--r1
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs-r1-archive/gallery--horizonx--tools-spiral-flux--r1
 1 files, 0.0 MB.
 Was: no description; .txt
 answers.txt

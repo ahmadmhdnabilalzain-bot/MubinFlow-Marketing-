@@ -1,10 +1,5 @@
 # Unused: lab (5)
 
-## lab/cap-scrollseq/tools
-5 files, 0.0 MB.
-Was: Encode raw PNG frames to AVIF/WebP sets, stills and film clips.
-encode.mjs, measure.mjs, render-frames.mjs, sheet.sh, shoot.mjs
-
 ## lab/cap-shaders
 7 files, 0.0 MB.
 Was: cap-shaders lab
@@ -163,11 +158,6 @@ Camera_01_body_nor_gl_1k.jpg, Camera_01_lens_body_arm_1k.jpg,
 Camera_01_lens_body_diff_1k.jpg, Camera_01_lens_body_nor_gl_1k.jpg,
 Camera_01_strap_arm_1k.jpg, Camera_01_strap_diff_1k.jpg,
 Camera_01_strap_nor_gl_1k.jpg
-
-## lab/cap-transitions/public/models
-1 files, 0.0 MB.
-Was: no description; .txt
-LICENCE.txt
 
 ## lab/cap-transitions/public/models/brass_diya_lantern
 2 files, 0.5 MB.

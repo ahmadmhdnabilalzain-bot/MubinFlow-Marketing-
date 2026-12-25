@@ -196,9 +196,9 @@ Was: cap-gpgpu lab
 package-lock.json, vite.config.js
 
 ## lab/cap-gpgpu/public/models
-3 files, 0.8 MB.
-Was: no description; .bin .txt .gltf
-Camera_01.bin, LICENCE.txt, camera.gltf
+2 files, 0.8 MB.
+Was: no description; .bin .gltf
+Camera_01.bin, camera.gltf
 
 ## lab/cap-gpgpu/public/pictures
 2 files, 0.1 MB.

@@ -1,5 +1,25 @@
 # Unused: lab (15)
 
+## lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r8
+4 files, 0.9 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r9
+4 files, 0.9 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-effects-beat/pairs/wobble--aceternity--wobble--r4
+1 files, 0.0 MB.
+Was: no description; .txt
+answers.txt
+
+## lab/w-effects-beat/pairs/wobble--aceternity--wobble--r5
+2 files, 0.4 MB.
+Was: no description; .txt .png
+answers.txt, ours-2.png
+
 ## lab/w-effects-imagery
 6 files, 0.2 MB.
 Was: w-effects-imagery: the ten effects pairs we lost (2026-12-17)
@@ -254,25 +274,5 @@ answers.txt, ours-1.png, ours-2.png, ours-3.png
 
 ## lab/w-gap-cursors/pairs/butterfly--r3
 4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/click-burst--r3
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/cloth--r1
-4 files, 0.6 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/cloth--r2
-4 files, 0.5 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/cloth--r3
-4 files, 0.5 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png

@@ -232,11 +232,6 @@ after.html, before.html, package-lock.json, vite.config.js
 Was: no description; .sh
 run.sh
 
-## lab/cap-perf/public
-1 files, 0.0 MB.
-Was: no description; .txt
-LICENCE.txt
-
 ## lab/cap-perf/public/basis
 2 files, 0.6 MB.
 Was: no description; .js .wasm
@@ -253,9 +248,9 @@ Was: no description; .glb
 camera-512.glb, camera.glb
 
 ## lab/cap-perf/public/models/camera
-3 files, 0.9 MB.
-Was: no description; .bin .gltf .txt
-Camera_01.bin, Camera_01_1k.gltf, LICENCE.txt
+2 files, 0.9 MB.
+Was: no description; .bin .gltf
+Camera_01.bin, Camera_01_1k.gltf
 
 ## lab/cap-perf/public/models/camera/textures
 9 files, 1.6 MB.
@@ -277,3 +272,8 @@ Was: no description; .jpg .json
 after-1440.jpg, after-375.jpg, after-low-1440.jpg, after-low-375.jpg,
 after-poster-1440.jpg, after-poster-375.jpg, before-1440.jpg,
 before-375.jpg, behaviour.json, starter-1440.jpg, starter-375.jpg
+
+## lab/cap-perf/src
+3 files, 0.0 MB.
+Was: no description; .js .css
+after.js, before.js, style.css

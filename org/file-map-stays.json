@@ -8,12 +8,12 @@
  "goes": ["lab/", "docs/", "tools/", "jobs/mubinflow-social-1/",
   "packages/"],
  "stays": ["packages/proof-", "packages/connect-shopify/",
-  "packages/client-sdk/", "jobs/mubinflow-app-look/"],
+  "packages/client-sdk/", "jobs/mubinflow-app-look/",
+  "tools/app-look", "tools/lib/app-look/",
+  "tools/talk-probes/app-look"],
  "proven": {
   "packages/arabic-gate/src/vet.ts":
    "only tests/vet-live imports it; not exported, scripted or globbed",
-  "packages/host-prod/src/study-ports.ts":
-   "only tests/social-wire imports it; no string or folder read names it",
   "packages/vectorise/src/kit.ts":
    "only its test imports it; not exported, scripted or globbed"
  }

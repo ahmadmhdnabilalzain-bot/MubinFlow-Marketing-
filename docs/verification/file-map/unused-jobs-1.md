@@ -1,40 +1,5 @@
 # Unused: jobs (1)
 
-## jobs/fixtures/site-order-awaiting-brief
-2 files, 0.0 MB.
-Was: The mubinflow.ae order, waiting for the owner's brief
-README.md, order.json
-
-## jobs/fixtures/site-order-awaiting-brief/docs
-1 files, 0.0 MB.
-Was: no description; .json
-client-brief.json
-
-## jobs/fixtures/site-order-awaiting-brief/order.json.store/audit
-2 files, 0.0 MB.
-Was: no description; .head .jsonl
-mubinflow-ae-site.head, mubinflow-ae-site.jsonl
-
-## jobs/fixtures/site-order-awaiting-brief/order.json.store
-2 files, 0.0 MB.
-Was: no description; .json .jsonl
-format.json, ids.jsonl
-
-## jobs/fixtures/site-order-awaiting-brief/order.json.store/store
-2 files, 1.4 MB.
-Was: no description; .jsonl
-mubinflow-ae-site.jsonl, operator-own.jsonl
-
-## jobs/internal/guide-gaps
-1 files, 0.0 MB.
-Was: no description; .jsonl
-gaps.jsonl
-
-## jobs/internal/guide-gaps/talks
-1 files, 0.0 MB.
-Was: no description; .json
-INT-logo-o1-brief.json
-
 ## jobs/mubinflow-social-1/desktop
 4 files, 0.4 MB.
 Was: no description; .png .json

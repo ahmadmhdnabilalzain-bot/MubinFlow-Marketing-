@@ -5,6 +5,34 @@
  ],
  "holders": {
   "tools/lib/seo-geo-stage.mjs": {"opens": ["site-v2/src/**"]},
+  "packages/host-prod/src/logo-host.ts": {"opens": [
+   "tools/lib/logo-host-makers.mjs", "tools/lib/logo-ports-order.mjs",
+   "tools/lib/social-languages.mjs"]},
+  "tools/live/web-b-reach/order.mjs": {"list": true},
+  "packages/ui-library/src/elements/kit-sheet.ts": {"list": true},
+  "packages/host-prod/src/outside-tools.ts": {"opens": [
+   "tools/lib/outside-tools.mjs",
+   "tools/lib/languagetool-server.mjs"]},
+  "tools/lib/visit/rent.mjs": {"opens": ["tools/lib/visit/agent/**"]},
+  "tools/arabic-check.mjs": {"opens": ["tools/dict/**"]},
+  "tools/lib/site-build/pages/script.mjs": {"opens": [
+   "tools/lib/site-build/pages/client/**"]},
+  "tools/lib/word-check-scan.mjs": {"list": true},
+  "tools/exam-floors.mjs": {"list": true},
+  "packages/host-prod/src/logo-held.ts": {"opens": [
+   "tools/lib/judging-hold.mjs", "tools/lib/pre-make.mjs",
+   "tools/lib/logo-symbol.mjs"]},
+  "tools/asset-3d.mjs": {"opens": ["lab/w-3d-assets/**"]},
+  "tools/converge-replay.mjs": {"opens": ["lab/w-converge/fixture/**"]},
+  "tools/lib/line-audit-data.mjs": {"opens": [
+   "docs/verification/line-audit/**"]},
+  "tools/lib/practical-tests.mjs": {"opens": ["lab/practical-tests/**"]},
+  "tools/gap-lib-style-run.mjs": {"list": true},
+  "tools/live/web-gap-ban-fit-b/proof.mjs": {"list": true},
+  "tools/live/web-depth-order/proof.mjs": {"list": true},
+  "tools/live/web-assemble/site-docs-make-testkit.mjs": {"list": true},
+  "tools/file-map.mjs": {"list": true},
+  "apps/web/src/app/client/chat/actions.ts": {"list": true},
   "org/knowledge-pool.json": {"follow": true},
   "tools/flow-map.mjs": {"opens": [
    "tools/approvals-live.mjs",

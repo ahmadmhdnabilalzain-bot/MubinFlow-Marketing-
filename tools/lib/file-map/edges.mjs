@@ -76,6 +76,9 @@ function codeEdges(repo, file, text) {
   }
   named(repo, file, found.strings.flatMap((s) =>
     (s.includes(' ') ? tokens(s) : [s])), DIRECT, out);
+  const joins = [];
+  named(repo, file, found.built, DIRECT, joins);
+  out.push(...joins.map((e) => ({ ...e, built: true })));
   for (const s of found.strings) {
     for (const to of scripts(repo, file, s)) {
       out.push({ to, strength: DIRECT });

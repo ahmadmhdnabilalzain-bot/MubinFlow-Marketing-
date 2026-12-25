@@ -1,5 +1,80 @@
 # Unused: lab (19)
 
+## lab/w-gap-logos/pairs/lilac-shutter--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-brackets--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-fold--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-hub--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-molecule--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-notch--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-starburst--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/loop-seal--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/maroon-eight--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/mint-snowflake--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/node-chain--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/olive-diamonds--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/olive-flourish--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/olive-lattice--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/open-cube--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
 ## lab/w-gap-logos/pairs/orange-core--r5
 2 files, 0.0 MB.
 Was: no description; .txt .png
@@ -175,65 +250,14 @@ answers.txt, ours-1.png
 Was: no description; .txt .png
 answers.txt, ours-1.png
 
-## lab/w-gap-mcp
-5 files, 0.0 MB.
-Was: no description; .txt .log .sh
-planted-faults.txt, round1.log, round1b.log, round2.log, run-pairs.sh
-
-## lab/w-gap-mockups
-10 files, 1.7 MB.
-Was: w-gap-mockups: status against the references
-credit-card.png, device-clear.png, device-orbit.mp4, device.jpg, device.png,
-laptop-embed.png, laptop.png, live-run.md, status.md, t-shirt.png
-
-## lab/w-gap-mockups/pairs/cap--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/coffee-pouch--r1
-2 files, 0.3 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/credit-card--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/cube-box--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/hand--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/home-display--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/night-laptop--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/slate-tablet--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/verdicts
-8 files, 0.0 MB.
+## lab/w-gap-logos/verdicts-packs
+10 files, 0.0 MB.
 Was: no description; .json
-cap.json, coffee-pouch.json, credit-card.json, cube-box.json, hand.json,
-home-display.json, night-laptop.json, slate-tablet.json
-
-## lab/w-gap-props
-6 files, 0.3 MB.
-Was: w-gap-props: our 3D prop library and scene library (LEDGER 4oa)
-.gitignore, README.md, catalogue.json, live-run.md, planted-faults.txt,
-sha256.json
+mireva-skincare-brand-identity.json, mr-grahams-bakery-brand-identity.json,
+natur-vitamins-brand-identity.json,
+orynth-spatial-audio-brand-identity.json,
+solvra-home-energy-brand-identity.json, stryx-brand-system.json,
+sunset-skincare-brand-identity.json,
+talvo-urban-mobility-brand-identity.json,
+tervik-trail-running-brand-identity.json,
+vangarde-art-books-brand-identity.json

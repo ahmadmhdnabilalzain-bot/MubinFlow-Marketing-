@@ -11,6 +11,11 @@ const inside = (file, holder) => {
   return dir !== '' && file.startsWith(`${dir}/`);
 };
 
+/** In the holder's own folder: naming that folder says no file. */
+const beside = (by, file) => by.includes('/')
+  && by.slice(0, by.lastIndexOf('/')) === file.slice(0,
+    file.lastIndexOf('/'));
+
 /** The names a re-exporting file can give. */
 function givenBy(edges, file, seen = new Set()) {
   if (seen.has(file)) return [];
@@ -91,7 +96,8 @@ function doubts(edges, holders, files, ruled) {
     if (ruleFor(ruled, by) || !HOLDS.test(by)) continue;
     for (const e of edges(by).out) {
       if (e.strength === FOLDER && !files.has(e.to) && !isTest(e.to)
-        && !inside(by, e.to) && !inside(e.to, by) && !out.has(e.to)) {
+        && !inside(by, e.to) && !out.has(e.to)
+        && (!inside(e.to, by) || (e.built && !beside(by, e.to)))) {
         out.set(e.to, by);
       }
     }
@@ -99,8 +105,8 @@ function doubts(edges, holders, files, ruled) {
   return out;
 }
 
-/** @param roots [{ part, files: patterns }]
- * @param ruled { holder: { list } | { opens: patterns } } */
+// roots: { part, files: patterns } per starting point. ruled: by holder,
+// { list } or { opens: patterns }.
 export function mapOf(repo, roots, ruled = {}, cut = () => false) {
   const cache = new Map();
   const edges = (f) => {

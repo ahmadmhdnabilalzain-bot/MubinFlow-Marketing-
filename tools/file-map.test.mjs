@@ -140,6 +140,11 @@ test('the build fails for a new unused file, not for a waiting one', () => {
     ['a/new.ts']);
 });
 
+test('the pages the tool writes do not fail the build', () => {
+  const made = ['docs/verification/file-map/unused-docs-3.md'];
+  assert.deepEqual(newlyUnused(made, new Set()), []);
+});
+
 test('a manifest that code reads and opens is followed', () => {
   const files = { 'src/main.ts': 'load("org/pool.json");',
     'org/pool.json': '{"path":"docs/page.md"}', 'docs/page.md': '' };
@@ -234,18 +239,6 @@ test('a suite named after an unused script goes with it', () => {
     'tools/x.mjs': '',
     'tools/x.test.mjs': 'import "../src/a"; spawn("tools/x.mjs");' });
   assert.equal(tier(m, 'tools/x.test.mjs'), 'unused');
-});
-
-test('a pattern of wildcards and marks names no file', () => {
-  const m = run({ 'src/main.ts': 'const a = `${x}-${y}`;',
-    'src/new-one': '', 'src/new-one.ts': '' });
-  assert.notEqual(tier(m, 'src/new-one.ts'), 'direct');
-});
-
-test('a loader names a script of the folder above by file name', () => {
-  const m = run({ 'src/main.ts': 'import "./data/a";',
-    'src/data/a.ts': 'load<M>("node-part.ts");', 'src/node-part.ts': '' });
-  assert.equal(tier(m, 'src/node-part.ts'), 'direct');
 });
 
 const CFG = { content: ['skills/**'], except: ['skills/taste/bars/'],

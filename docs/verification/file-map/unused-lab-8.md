@@ -1,9 +1,9 @@
 # Unused: lab (8)
 
 ## lab/craft-3d/public/models/camera
-3 files, 0.9 MB.
-Was: no description; .bin .gltf .txt
-Camera_01.bin, Camera_01_1k.gltf, LICENCE.txt
+2 files, 0.9 MB.
+Was: no description; .bin .gltf
+Camera_01.bin, Camera_01_1k.gltf
 
 ## lab/craft-3d/public/models/camera/textures
 9 files, 1.6 MB.
@@ -112,6 +112,24 @@ shell.js, states-page.css, states.css, type-page.css
 1 files, 0.0 MB.
 Was: no description; .json
 gated.json
+
+## lab/gap-ban-fit-b
+22 files, 0.5 MB.
+Was: no description; .png .json .log
+1440-ltr-beam.png, 1440-ltr-lanyard-dragged.png,
+1440-ltr-lanyard-thrown.png, 1440-ltr-lanyard.png,
+1440-ltr-reduced-beam.png, 1440-ltr-reduced-lanyard.png, 1440-rtl-beam.png,
+1440-rtl-lanyard.png, 1440-rtl-reduced-beam.png,
+1440-rtl-reduced-lanyard.png, 375-ltr-beam.png, 375-ltr-lanyard-dragged.png,
+375-ltr-lanyard-thrown.png, 375-ltr-lanyard.png, 375-ltr-reduced-beam.png,
+375-ltr-reduced-lanyard.png, 375-rtl-beam.png, 375-rtl-lanyard.png,
+375-rtl-reduced-beam.png, 375-rtl-reduced-lanyard.png, numbers.json, run.log
+
+## lab/gap-depth-relight
+6 files, 0.4 MB.
+Was: no description; .png
+1440-no-script.png, 1440-normal.png, 1440-reduced.png, 390-no-script.png,
+390-normal.png, 390-reduced.png
 
 ## lab/gaps/U01
 14 files, 0.0 MB.
@@ -260,18 +278,3 @@ run.json
 1 files, 0.0 MB.
 Was: no description; .json
 cap.json
-
-## lab/lead-floor-guide/jobs/internal/INT-floor-guide/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/lead-neon/jobs/internal/INT-lead-neon/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/pool-exam/logo-and-identity/2026-12-20
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt

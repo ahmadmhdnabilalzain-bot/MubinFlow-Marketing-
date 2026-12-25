@@ -1,5 +1,112 @@
 # Unused: lab (20)
 
+## lab/w-gap-logos/verdicts
+75 files, 0.7 MB.
+Was: no description; .json
+amber-bird.json, aqua-infinity.json, aqua-ripple.json, blue-current.json,
+blue-loopcross.json, blue-orbit.json, blue-pinwheel.json, blue-slab.json,
+blue-spiral.json, blue-spire.json, blue-swirl-badge.json, blue-waves.json,
+copper-quarters.json, copper-script.json, ember-swoosh.json,
+folded-layers.json, gold-column.json, gold-quill.json, gold-sparkle.json,
+green-arrows.json, green-link.json, green-sapling.json, hex-cube.json,
+leaf-whirl.json, lilac-compass.json, lilac-shutter.json, lime-brackets.json,
+lime-fold.json, lime-hub.json, lime-molecule.json, lime-notch.json,
+lime-starburst.json, loop-seal.json, maroon-eight.json, mint-snowflake.json,
+node-chain.json, olive-diamonds.json, olive-flourish.json,
+olive-lattice.json, open-cube.json, orange-core.json, orange-loop.json,
+orange-splat.json, pale-drop.json, pink-burst.json, pixel-cross.json,
+red-blackletter.json, red-bloom.json, red-bow.json, red-chalice.json,
+red-chevrons.json, red-glitch.json, red-ribbon-tile.json, red-tile.json,
+ringed-planet.json, rust-fox.json, script-accent.json, spark-streak.json,
+split-ellipse.json, sprout-tile.json, stacked-planes.json,
+striped-globe.json, tan-crescent.json, tan-quad.json, teal-star.json,
+tilted-ring.json, twin-arches.json, violet-arrowhead.json,
+violet-dragon.json, violet-frame.json, violet-gem.json, violet-knot-x.json,
+violet-knots.json, violet-stride.json, wire-cube.json
+
+## lab/w-gap-mcp
+5 files, 0.0 MB.
+Was: no description; .txt .log .sh
+planted-faults.txt, round1.log, round1b.log, round2.log, run-pairs.sh
+
+## lab/w-gap-mcp/round1-verdicts
+22 files, 0.1 MB.
+Was: no description; .json
+api-catalog.json, copy-prompt.json, endpoint.json, hub.json,
+llms-catalog.json, llms-full.json, llms.json, manifest.json,
+open-source.json, registry.json, robots.json, setup-chatgpt.json,
+setup-claude-code.json, setup-claude.json, setup-codex.json,
+setup-cursor.json, setup-gemini-cli.json, setup-vs-code.json,
+setup-windsurf.json, signin.json, sitemap.json, tools.json
+
+## lab/w-gap-mcp/verdicts
+23 files, 0.1 MB.
+Was: no description; .json
+api-catalog.json, copy-prompt.json, endpoint.json, export.json, hub.json,
+llms-catalog.json, llms-full.json, llms.json, manifest.json,
+open-source.json, registry.json, robots.json, setup-chatgpt.json,
+setup-claude-code.json, setup-claude.json, setup-codex.json,
+setup-cursor.json, setup-gemini-cli.json, setup-vs-code.json,
+setup-windsurf.json, signin.json, sitemap.json, tools.json
+
+## lab/w-gap-mockups
+10 files, 1.7 MB.
+Was: w-gap-mockups: status against the references
+credit-card.png, device-clear.png, device-orbit.mp4, device.jpg, device.png,
+laptop-embed.png, laptop.png, live-run.md, status.md, t-shirt.png
+
+## lab/w-gap-mockups/pairs/cap--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/coffee-pouch--r1
+2 files, 0.3 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/credit-card--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/cube-box--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/hand--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/home-display--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/night-laptop--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/slate-tablet--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/verdicts
+8 files, 0.0 MB.
+Was: no description; .json
+cap.json, coffee-pouch.json, credit-card.json, cube-box.json, hand.json,
+home-display.json, night-laptop.json, slate-tablet.json
+
+## lab/w-gap-props
+6 files, 0.3 MB.
+Was: w-gap-props: our 3D prop library and scene library (LEDGER 4oa)
+.gitignore, README.md, catalogue.json, live-run.md, planted-faults.txt,
+sha256.json
+
 ## lab/w-gap-props/covers
 312 files, 0.7 MB.
 Was: no description; .webp
@@ -145,136 +252,26 @@ prop-woodentable-03.webp, prop-worn-metal-rack.webp, prop-yellow-onion.webp,
 table--01.webp, table--tall-01.webp
 
 ## lab/w-gap-props/items/lubricant-spray
-2 files, 0.0 MB.
+1 files, 0.0 MB.
 Was: Lubricant Spray
-LICENCE.txt, README.md
+README.md
 
 ## lab/w-gap-props/items/machete
-2 files, 0.0 MB.
+1 files, 0.0 MB.
 Was: Machete
-LICENCE.txt, README.md
+README.md
 
 ## lab/w-gap-props/items/magnifying-glass-01
-2 files, 0.0 MB.
+1 files, 0.0 MB.
 Was: Magnifying Glass
-LICENCE.txt, README.md
+README.md
 
 ## lab/w-gap-props/items/mantel-clock-01
-2 files, 0.0 MB.
+1 files, 0.0 MB.
 Was: Mantel Clock
-LICENCE.txt, README.md
+README.md
 
 ## lab/w-gap-props/items/marble-bust-01
-2 files, 0.0 MB.
+1 files, 0.0 MB.
 Was: Marble Bust
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/measuring-tape-01
-2 files, 0.0 MB.
-Was: Measuring Tape
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/medical-box
-2 files, 0.0 MB.
-Was: Medical Box
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/medical-tape
-2 files, 0.0 MB.
-Was: Medical Tape
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/medieval-dagger
-2 files, 0.0 MB.
-Was: HX Medieval Dagger: Weapons
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/megaphone-01
-2 files, 0.0 MB.
-Was: Megaphone
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-detector
-2 files, 0.0 MB.
-Was: Metal Detector
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-jerrycan-green
-2 files, 0.0 MB.
-Was: Metal Jerrycan Green
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-jerrycan
-2 files, 0.0 MB.
-Was: Metal Jerrycan
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-jug
-2 files, 0.0 MB.
-Was: Metal Jug
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-office-desk
-2 files, 0.0 MB.
-Was: Metal Office Desk
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-stool-01
-2 files, 0.0 MB.
-Was: Metal Stool 01
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-stool-02
-2 files, 0.0 MB.
-Was: Metal Stool
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-stool-03
-2 files, 0.0 MB.
-Was: Metal Stool 03
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-tool-chest
-2 files, 0.0 MB.
-Was: Metal Tool Chest
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-toolbox
-2 files, 0.0 MB.
-Was: Metal Toolbox
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/metal-trash-can
-2 files, 0.0 MB.
-Was: Metal Trash Can
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/mid-century-lounge-chair
-2 files, 0.0 MB.
-Was: Mid Century Lounge Chair
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/modern-arm-chair-01
-2 files, 0.0 MB.
-Was: Modern Arm Chair
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/modern-ceiling-lamp-01
-2 files, 0.0 MB.
-Was: Modern Ceiling Lamp
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/modern-coffee-table-01
-2 files, 0.0 MB.
-Was: Modern Coffee Table
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/modern-coffee-table-02
-2 files, 0.0 MB.
-Was: Modern Coffee Table 02
-LICENCE.txt, README.md
-
-## lab/w-gap-props/items/modern-wooden-cabinet
-2 files, 0.0 MB.
-Was: Modern Wooden Cabinet
-LICENCE.txt, README.md
+README.md

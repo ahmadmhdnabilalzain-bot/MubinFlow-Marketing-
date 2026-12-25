@@ -85,7 +85,10 @@ function call(n, out) {
   }
   if (JOINS.has(name)) {
     const value = joined(n.arguments);
-    if (value !== null) out.strings.push(value);
+    if (value !== null) {
+      out.strings.push(value);
+      out.built.push(value);
+    }
   }
   if (READS.has(name) && first) {
     let said = false;
@@ -96,7 +99,7 @@ function call(n, out) {
 
 export function readCode(file, text) {
   const out = { imports: [], passes: [], own: new Set(), strings: [],
-    unfollowed: [] };
+    built: [], unfollowed: [] };
   visit(syntaxOf(file, text), (n) => {
     moduleLine(n, out);
     if (n.type === 'ImportExpression') {

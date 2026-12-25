@@ -5,7 +5,7 @@ import { mapOf } from './walk.mjs';
 
 const PAGE = /\.(md|json)$/;
 
-/** @param cfg { content: globs, except: prefixes, entries: files } */
+// cfg holds content (globs), except (prefixes) and entries (files).
 export function poolOf(repo, roots, ruled, cfg) {
   const stays = (p) => cfg.except.some((d) => p.startsWith(d));
   const content = new Set(cfg.content.flatMap((g) => repo.glob(g))

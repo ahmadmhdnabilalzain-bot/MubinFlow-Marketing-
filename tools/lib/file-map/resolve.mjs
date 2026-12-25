@@ -65,10 +65,17 @@ const basesOf = (repo, from, value) => {
 /** A name of wildcards and marks only says no file in particular. */
 const BARE = /^[*\-_.]*\*[*\-_.]*$/;
 
+/** Dots alone: a step to a folder, or text joining words. */
+const DOTS = /^\.{1,2}(\/\.{1,2})*$/;
+
+/** A pattern with no folder and no ending, such as "p*". */
+const VAGUE = (v) => v.includes('*') && !v.includes('/')
+  && !/\.\w+$/.test(v);
+
 /** What a path or pattern names: files, or one folder. */
 export function resolvePath(repo, from, value) {
   const clean = value.replace(/\/+$/, '').replace(/[?#].*$/, '');
-  if (!clean || clean.length > 200) return {};
+  if (!clean || clean.length > 200 || DOTS.test(clean)) return {};
   for (const base of basesOf(repo, from, clean)) {
     if (base.startsWith('..')) continue;
     if (base.includes('*')) {
@@ -77,7 +84,8 @@ export function resolvePath(repo, from, value) {
       const hits = repo.glob(base);
       // "dir/*" says no file: it holds only as a folder's name does
       if (hits.length && hits.length <= WIDE) {
-        const weak = /\/\*+$/.test(base) || BARE.test(clean);
+        const weak = /\/\*+$/.test(base) || BARE.test(clean)
+          || VAGUE(clean);
         return weak ? { loose: hits } : { files: hits };
       }
     } else if (repo.files.has(base)) return { files: [base] };

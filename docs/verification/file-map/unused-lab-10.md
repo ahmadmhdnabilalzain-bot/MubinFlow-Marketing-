@@ -1,5 +1,25 @@
 # Unused: lab (10)
 
+## lab/w-adjust-guide/runs/guide-dynadot
+3 files, 0.0 MB.
+Was: no description; .html .json
+guide-en.html, summary.json, task.json
+
+## lab/w-app-visual-2/art
+4 files, 0.3 MB.
+Was: no description; .jpg
+01.jpg, 02.jpg, 03.jpg, 04.jpg
+
+## lab/w-app-visual-2
+4 files, 0.0 MB.
+Was: Side-by-side sheets: ours | the like-for-like rival screen. The sheets
+compose.py, live-run.txt, make-runs.sh, shoot.mjs
+
+## lab/w-app-visual-2/jobs/internal/INT-app-art/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
 ## lab/w-app-visual
 4 files, 0.0 MB.
 Was: Before | after sheets of our own pictures, into the ignored
@@ -161,29 +181,29 @@ Was: w-component-library: pictures, loops and the live run
 README.md, faults.txt, gallery.html, run.txt
 
 ## lab/w-component-library/covers
-102 files, 1.4 MB.
+100 files, 1.4 MB.
 Was: no description; .webp
 accordion-1440.webp, accordion-390.webp, announcement-bar-1440.webp,
 announcement-bar-390.webp, before-after-1440.webp, before-after-390.webp,
 blog-cards-1440.webp, blog-cards-390.webp, breadcrumbs-1440.webp,
 breadcrumbs-390.webp, case-study-cards-1440.webp, case-study-cards-390.webp,
 command-palette-1440.webp, command-palette-390.webp, contact-form-1440.webp,
-contact-form-390.webp, cookie-notice-1440.webp, cookie-notice-390.webp,
-countdown-1440.webp, countdown-390.webp, cta-banner-1440.webp,
-cta-banner-390.webp, cta-split-1440.webp, cta-split-390.webp,
-dropdown-menu-1440.webp, dropdown-menu-390.webp, faq-1440.webp,
-faq-390.webp, feature-alternating-1440.webp, feature-alternating-390.webp,
-feature-bento-1440.webp, feature-bento-390.webp,
-feature-checklist-1440.webp, feature-checklist-390.webp,
-feature-grid-1440.webp, feature-grid-390.webp, footer-columns-1440.webp,
-footer-columns-390.webp, footer-minimal-1440.webp, footer-minimal-390.webp,
-gallery-grid-1440.webp, gallery-grid-390.webp, hero-centred-1440.webp,
-hero-centred-390.webp, hero-lead-1440.webp, hero-lead-390.webp,
-hero-split-1440.webp, hero-split-390.webp, language-switch-1440.webp,
-language-switch-390.webp, location-cards-1440.webp, location-cards-390.webp,
-logo-marquee-1440.webp, logo-marquee-390.webp, logo-wall-1440.webp,
-logo-wall-390.webp, modal-1440.webp, modal-390.webp, navbar-1440.webp,
-navbar-390.webp, newsletter-form-1440.webp, newsletter-form-390.webp,
+contact-form-390.webp, countdown-1440.webp, countdown-390.webp,
+cta-banner-1440.webp, cta-banner-390.webp, cta-split-1440.webp,
+cta-split-390.webp, dropdown-menu-1440.webp, dropdown-menu-390.webp,
+faq-1440.webp, faq-390.webp, feature-alternating-1440.webp,
+feature-alternating-390.webp, feature-bento-1440.webp,
+feature-bento-390.webp, feature-checklist-1440.webp,
+feature-checklist-390.webp, feature-grid-1440.webp, feature-grid-390.webp,
+footer-columns-1440.webp, footer-columns-390.webp, footer-minimal-1440.webp,
+footer-minimal-390.webp, gallery-grid-1440.webp, gallery-grid-390.webp,
+hero-centred-1440.webp, hero-centred-390.webp, hero-lead-1440.webp,
+hero-lead-390.webp, hero-split-1440.webp, hero-split-390.webp,
+language-switch-1440.webp, language-switch-390.webp,
+location-cards-1440.webp, location-cards-390.webp, logo-marquee-1440.webp,
+logo-marquee-390.webp, logo-wall-1440.webp, logo-wall-390.webp,
+modal-1440.webp, modal-390.webp, navbar-1440.webp, navbar-390.webp,
+newsletter-form-1440.webp, newsletter-form-390.webp,
 package-builder-1440.webp, package-builder-390.webp, pagination-1440.webp,
 pagination-390.webp, pricing-table-1440.webp, pricing-table-390.webp,
 pricing-tiers-1440.webp, pricing-tiers-390.webp, process-steps-1440.webp,
@@ -200,16 +220,16 @@ timeline-390.webp, trust-badges-1440.webp, trust-badges-390.webp,
 whatsapp-card-1440.webp, whatsapp-card-390.webp
 
 ## lab/w-component-library/loops
-51 files, 3.5 MB.
+50 files, 3.5 MB.
 Was: no description; .mp4
 accordion.mp4, announcement-bar.mp4, before-after.mp4, blog-cards.mp4,
 breadcrumbs.mp4, case-study-cards.mp4, command-palette.mp4,
-contact-form.mp4, cookie-notice.mp4, countdown.mp4, cta-banner.mp4,
-cta-split.mp4, dropdown-menu.mp4, faq.mp4, feature-alternating.mp4,
-feature-bento.mp4, feature-checklist.mp4, feature-grid.mp4,
-footer-columns.mp4, footer-minimal.mp4, gallery-grid.mp4, hero-centred.mp4,
-hero-lead.mp4, hero-split.mp4, language-switch.mp4, location-cards.mp4,
-logo-marquee.mp4, logo-wall.mp4, modal.mp4, navbar.mp4, newsletter-form.mp4,
+contact-form.mp4, countdown.mp4, cta-banner.mp4, cta-split.mp4,
+dropdown-menu.mp4, faq.mp4, feature-alternating.mp4, feature-bento.mp4,
+feature-checklist.mp4, feature-grid.mp4, footer-columns.mp4,
+footer-minimal.mp4, gallery-grid.mp4, hero-centred.mp4, hero-lead.mp4,
+hero-split.mp4, language-switch.mp4, location-cards.mp4, logo-marquee.mp4,
+logo-wall.mp4, modal.mp4, navbar.mp4, newsletter-form.mp4,
 package-builder.mp4, pagination.mp4, pricing-table.mp4, pricing-tiers.mp4,
 process-steps.mp4, product-cards.mp4, progress-bars.mp4, quote-form.mp4,
 search-field.mp4, service-cards.mp4, stats-counter.mp4, sticky-cta.mp4,
@@ -255,23 +275,3 @@ claude-sonnet-web.jsonl, claude-sonnet.jsonl
 4 files, 0.1 MB.
 Was: Our own site: the council's five (flow run, accepted)
 five.md, members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/client-zero-11-g52-not-in-core/agent-events
-2 files, 0.3 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/client-zero-11-g52-not-in-core
-3 files, 0.0 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json
-
-## lab/w-council/attempts/client-zero-12-sonnet-no-json/agent-events
-2 files, 0.1 MB.
-Was: no description; .jsonl
-claude-sonnet-web.jsonl, claude-sonnet.jsonl
-
-## lab/w-council/attempts/client-zero-12-sonnet-no-json
-3 files, 0.0 MB.
-Was: no description; .jsonl .json
-members.jsonl, order.json, run.json

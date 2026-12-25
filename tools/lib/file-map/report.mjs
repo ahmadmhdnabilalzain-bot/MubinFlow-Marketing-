@@ -135,23 +135,39 @@ export function listOf(map) {
   return [...out, ['not-decided.md', doubtPage(map)]];
 }
 
-/** Files under a folder that used code names, with no ruling yet. */
-export function doubtPage(map) {
-  const rows = new Map();
-  for (const [p, by] of map.undecided) {
-    const key = `${by}|${top(p)}`;
-    const row = rows.get(key) ?? { n: 0, bytes: 0 };
-    rows.set(key, { n: row.n + 1, bytes: row.bytes + map.size(p) });
+/** Of a package or app: source a loader may reach, or its notes. */
+const SOURCE = /^(packages|apps)\/[^/]+\/(src|tests)\//;
+const NOTES = /^(packages|apps)\/([^/]+\/)?[^/]*(\.md|\.gitignore)$/;
+
+/** "packages/a: 2 source, 1 notes", one line a package. */
+function byPackage(paths) {
+  const found = new Map();
+  for (const p of paths) {
+    const at = p.split('/').slice(0, 2).join('/');
+    const kind = SOURCE.test(p) ? 'source' : 'notes';
+    const n = found.get(at) ?? { source: 0, notes: 0 };
+    found.set(at, { ...n, [kind]: n[kind] + 1 });
   }
-  const sorted = [...rows].sort((a, b) => b[1].bytes - a[1].bytes);
-  const small = sorted.slice(90).reduce((n, [, r]) => n + r.n, 0);
-  return ['# Not decided', '',
-    ...wrap('Used code names these folders and no ruling says what it '
-      + 'opens. Never treat them as unused.'),
-    '', ...sorted.slice(0, 90).map(([key, r]) => {
-      const [by, dir] = key.split('|');
-      return `- ${dir}: ${r.n}, ${mb(r.bytes)} MB, named by\n  ${by}`;
-    }), '', `In smaller blocks: ${small} files.`, ''].join('\n');
+  return [...found].map(([at, n]) => `- ${at}: ${Object.entries(n)
+    .filter(([, c]) => c).map(([k, c]) => `${c} ${k}`).join(', ')}`);
+}
+
+/** Not decided: what stays, and what is asked, file by file. */
+export function doubtPage(map) {
+  const open = [...map.undecided].sort();
+  const stays = open.map(([p]) => p)
+    .filter((p) => SOURCE.test(p) || NOTES.test(p));
+  const asked = open.filter(([p]) => !stays.includes(p));
+  return ['# Not decided', '', '## Stays', '',
+    ...wrap(`${stays.length} files stay: source a loader may reach, `
+      + 'with no proof that nothing does, and the notes of packages '
+      + 'that stay.'),
+    '', ...byPackage(stays), '', `## ${asked.length} to decide`, '',
+    ...wrap('Code and pages run by hand, and libraries only a checker '
+      + 'looks at. No starting point runs them. Question for each: '
+      + 'delete it, or name what runs it? Each stays until answered.'),
+    '', ...asked.flatMap(([p, by]) => [`- ${p}`, `  named by ${by}`]),
+    ''].join('\n');
 }
 
 /** org/file-map-pending.json for the files named. */
