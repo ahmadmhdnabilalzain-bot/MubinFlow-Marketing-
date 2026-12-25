@@ -3,6 +3,7 @@
 // review files. A returned work stays open until the director passes a
 // new version, or the ruling after three returns settles it.
 import { createHash } from 'node:crypto';
+import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -116,6 +117,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   const talk = await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
+    material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say, newTake(mark, a, say, review)), save });

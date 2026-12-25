@@ -2,6 +2,7 @@
 // delivered only with the record of that comparison, every line of the bar
 // passed, for that very file. The watch of our own film is a port of `d`;
 // a host without one delivers nothing.
+import { fileWork } from './ruling-case.mjs';
 import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,6 +60,7 @@ async function barTalk({ record, out, bar, d, save }) {
     // the question and the hand-over are facts, nobody's speech
     event: 'answerer', about: `film ${film} compared with the bar`,
     handed: `film ${film}`, save,
+    material: () => fileWork(`film ${film}`, out),
     read: async () => {
       const all = bar.aspects.map(({ id }) => record.aspects?.[id]);
       const settled = !barFault(record, out, bar);

@@ -219,7 +219,8 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     answerer: 'creative-director',
     // the plan handed over is a fact of code, nobody's speech
     about: `The plan is handed over, to be held to ${P.PASS}.`,
-    event: 'opener', look, remake, save: keep, up }),
+    event: 'opener', look, remake, save: keep, up,
+    material: () => JSON.stringify(record.plan ?? now) }),
     record.talks, base, { ...up, handedOver: true, save: keep,
       channel: 'interaction-score', opener: 'quality-reviewer',
       answerer: 'creative-director' });

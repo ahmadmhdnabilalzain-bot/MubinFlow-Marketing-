@@ -42,7 +42,7 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
     channel: 'study-sheet', opener: 'marketing-analyst',
     answerer: 'film-editor', event: 'answerer',
     about: `${parts.length} reel sheets handed over to report from`,
-    answer: material(), save, read,
+    answer: material(), material, save, read,
     again: async (why) => {
       parts = await sheets(why);
       return material();

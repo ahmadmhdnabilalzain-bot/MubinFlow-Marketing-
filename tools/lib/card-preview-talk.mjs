@@ -52,6 +52,7 @@ export function talkCard(card, k, paid, d, remake) {
   return settle(store.talks, { id: `${k.job}/card-preview-${card.id}`,
     channel: 'card-preview', opener: READER, answerer: MAKER,
     save: store.save, about: first.said,
+    material: () => JSON.stringify(fresh ?? first),
     fact: `held to the records: ${first.faults.join('; ')}`, act: null,
     again: async (words) => {
       fresh = await remake();
