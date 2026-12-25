@@ -25,6 +25,16 @@ format.json, ids.jsonl
 Was: no description; .jsonl
 mubinflow-ae-site.jsonl, operator-own.jsonl
 
+## jobs/internal/guide-gaps
+1 files, 0.0 MB.
+Was: no description; .jsonl
+gaps.jsonl
+
+## jobs/internal/guide-gaps/talks
+1 files, 0.0 MB.
+Was: no description; .json
+INT-logo-o1-brief.json
+
 ## jobs/mubinflow-social-1/desktop
 4 files, 0.4 MB.
 Was: no description; .png .json
@@ -34,6 +44,20 @@ broker-clients.png, broker-home.png, client-app.png, screens.json
 1 files, 0.0 MB.
 Was: no description; .json
 ideas-on-file.json
+
+## jobs/mubinflow-social-1/lifts
+12 files, 0.0 MB.
+Was: no description; .json
+social-piece-p1-social-2-v1.lift.json,
+social-piece-p1-social-2-v2.lift.json,
+social-piece-p1-social-2-v3.lift.json,
+social-piece-p1-social-2-v4.lift.json,
+social-piece-p1-social-3-v1.lift.json,
+social-piece-p1-social-3-v2.lift.json,
+social-piece-p1-social-3-v3.lift.json,
+social-piece-p1-social-3-v4.lift.json, social-piece-p1-social-v6.lift.json,
+social-piece-p1-social-v7.lift.json, social-piece-p1-social-v8.lift.json,
+social-piece-p1-social-v9.lift.json
 
 ## jobs/mubinflow-social-1/records/client-message
 6 files, 0.0 MB.

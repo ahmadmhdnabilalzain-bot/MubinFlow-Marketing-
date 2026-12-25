@@ -138,12 +138,13 @@ scores-creative-director-b.md, scores-creative-director.md,
 scores-iq-hooks.md, scores-iq-story.md, scores-social.md
 
 ## docs/briefs/attachments
-14 files, 0.1 MB.
+16 files, 0.2 MB.
 Was: gu-ads-wire: what the merged ads units need from the wire
 ads-wire-notes.md, arabic-held-drafts.md, cap-reach.md, ci-red-1224.txt,
-gap-row-edits.md, gemini-concepts-2026-12-21.md, lean-rules.md,
-own-site-open.md, owner-film-guide.md, pack-lanes.txt, pool-plan.md,
-study-sources.txt, w-n-card-bans-list.md, web-200b.md
+gap-row-edits.md, gemini-concepts-2026-12-21.md, intake-checklist.md,
+lean-rules.md, own-site-open.md, owner-film-guide.md, pack-lanes.txt,
+pool-plan.md, role-duties.md, study-sources.txt, w-n-card-bans-list.md,
+web-200b.md
 
 ## docs/briefs/attachments/audit-read
 13 files, 0.2 MB.
@@ -164,7 +165,7 @@ Was: no description; .txt
 59.txt, 6.txt, 60.txt, 7.txt, 8.txt, 9.txt
 
 ## docs/briefs
-255 files, 1.2 MB.
+265 files, 1.2 MB.
 Was: BM1 to BM5: the owner's reference accounts, studied in full
 benchmarks.md, best-tools.md, cap-a11y.md, cap-aiux.md, cap-camera.md,
 cap-depth.md, cap-domgl.md, cap-gpgpu.md, cap-imagery.md, cap-kinetic.md,
@@ -191,50 +192,53 @@ w-card-redesign.md, w-cd-gemini.md, w-cd-judge.md, w-cd-route-review.md,
 w-cd-upgrade.md, w-chart-partials.md, w-chart-truth.md, w-claude-only.md,
 w-clean-pool-cases.md, w-clean-pool-cheap.md, w-clean-pool-door.md,
 w-clean-pool-entry.md, w-clean-pool-making.md, w-clean-pool-rules.md,
-w-clean-pool-shape.md, w-clear-out.md, w-client-zero.md, w-closed-loop.md,
-w-component-library.md, w-concept-budget.md, w-concept-preview.md,
-w-cost-truth.md, w-council-display.md, w-council-refill.md, w-council.md,
-w-counted-gate.md, w-craft-pack.md, w-domain-connect.md, w-e2e.md,
-w-editor.md, w-effects-beat.md, w-effects-fix.md, w-effects-frameworks.md,
+w-clean-pool-shape.md, w-clean-up.md, w-client-references.md,
+w-client-zero.md, w-closed-loop.md, w-component-library.md,
+w-concept-budget.md, w-concept-preview.md, w-cost-truth.md,
+w-council-display.md, w-council-refill.md, w-council.md, w-counted-gate.md,
+w-craft-pack.md, w-domain-connect.md, w-e2e.md, w-editor.md,
+w-effects-beat.md, w-effects-fix.md, w-effects-frameworks.md,
 w-effects-imagery.md, w-effects-lift.md, w-fable-audit.md, w-fable-pool.md,
 w-fable-review.md, w-family-fit.md, w-floor-a.md, w-floor-all.md,
 w-floor-b.md, w-floor-c.md, w-floor-converge.md, w-floor-d.md,
 w-floor-gate.md, w-floor-guide.md, w-flow-make.md, w-flow-map.md,
-w-frame-rate.md, w-gap-plan.md, w-gap-unit.md, w-gap.md, w-gaps-plan.md,
-w-gemini-cache.md, w-gemini-review.md, w-gen-models.md, w-google-relay.md,
-w-grant-wire.md, w-guide-pdf.md, w-hero-redo.md, w-host-deploy.md,
-w-hx-d2.md, w-hx-d3.md, w-hx-recapture.md, w-hx-study.md, w-intake-chat.md,
-w-intake-reopen.md, w-intake-stages.md, w-job-folders.md, w-judge-allow.md,
-w-judge-loop.md, w-judge-scroll.md, w-kit-visual.md, w-know-the-business.md,
-w-knowledge-access.md, w-layer-store.md, w-lean.md, w-ledger-audit.md,
-w-ledger-guard.md, w-leftovers.md, w-library-mcp.md, w-line-audit.md,
-w-live-mark.md, w-loudness.md, w-marketing-showcase.md, w-merge-soc.md,
+w-frame-rate.md, w-full-talks.md, w-gap-plan.md, w-gap-unit.md, w-gap.md,
+w-gaps-plan.md, w-gemini-cache.md, w-gemini-review.md, w-gen-models.md,
+w-google-relay.md, w-grant-wire.md, w-guide-pdf.md, w-hero-redo.md,
+w-host-deploy.md, w-hx-d2.md, w-hx-d3.md, w-hx-recapture.md, w-hx-study.md,
+w-intake-chat.md, w-intake-reopen.md, w-intake-stages.md, w-intake-study.md,
+w-job-folders.md, w-judge-allow.md, w-judge-loop.md, w-judge-scroll.md,
+w-kit-visual.md, w-know-the-business.md, w-knowledge-access.md,
+w-layer-store.md, w-lean.md, w-ledger-audit.md, w-ledger-guard.md,
+w-leftovers.md, w-library-mcp.md, w-line-audit.md, w-live-mark.md,
+w-loudness.md, w-marketing-showcase.md, w-merge-soc.md,
 w-meter-interactions.md, w-midnight.md, w-motion-checks.md,
 w-motion-email-visual.md, w-motion-notes.md, w-motion-phone-judge.md,
-w-n-logo-bans.md, w-nb3-adapter.md, w-no-gemini-arabic.md, w-no-refunds.md,
-w-no-reskin.md, w-open-talk.md, w-open-talks.md, w-option-keep.md,
-w-order-amend.md, w-order-pay.md, w-order-wiring.md, w-own-site-3.md,
-w-own-site-projects.md, w-pack-scope.md, w-paudit.md, w-period-model.md,
-w-picture-direction.md, w-picture-tools.md, w-plan-check.md, w-plan-gap.md,
-w-pool-conflicts.md, w-pool-exam.md, w-pool.md, w-preview-desktop-style.md,
-w-preview-images.md, w-preview-paid-faults.md, w-preview-preflight-fixes.md,
-w-price-truth.md, w-read-evidence.md, w-ref-sector.md, w-references-repo.md,
-w-references-wired.md, w-review-converge.md, w-rule-hunt.md,
-w-rule-order.md, w-rules-unit.md, w-scene-passes-gpu.md,
+w-n-logo-bans.md, w-nb3-adapter.md, w-no-gemini-arabic.md, w-no-limits.md,
+w-no-refunds.md, w-no-reskin.md, w-old-pool-cut.md, w-old-ways.md,
+w-open-talk.md, w-open-talks.md, w-option-keep.md, w-order-amend.md,
+w-order-pay.md, w-order-wiring.md, w-own-site-3.md, w-own-site-projects.md,
+w-pack-scope.md, w-paudit.md, w-period-model.md, w-picture-direction.md,
+w-picture-tools.md, w-plan-check.md, w-plan-gap.md, w-pool-conflicts.md,
+w-pool-exam.md, w-pool.md, w-preview-desktop-style.md, w-preview-images.md,
+w-preview-paid-faults.md, w-preview-preflight-fixes.md, w-price-truth.md,
+w-read-evidence.md, w-ref-sector.md, w-references-repo.md,
+w-references-wired.md, w-review-converge.md, w-role-duties.md,
+w-rule-hunt.md, w-rule-order.md, w-rules-unit.md, w-scene-passes-gpu.md,
 w-search-strands.md, w-senior-audit-build.md, w-senior-audit-visuals.md,
 w-senior-audit-words.md, w-senior-bar.md, w-seo-beat.md,
-w-services-only-five.md, w-shader-library.md, w-shot-recipes.md,
-w-site-3d.md, w-site-copy-review.md, w-site-font-choice.md,
-w-site-mubinflow.md, w-site-one-picture-maker.md, w-small-joins.md,
-w-social-beat.md, w-social-templates.md, w-sound-library.md,
-w-sound-packs.md, w-spend-log.md, w-spend-rule.md, w-staging.md,
-w-strategy-first.md, w-stripe-checkout.md, w-studio-tests.md,
-w-take-check.md, w-talk-tools.md, w-texture-pack.md, w-time-tools.md,
-w-tool-subsets.md, w-ui-floor.md, w-ui-motion.md, w-upload-kinds.md,
-w-usage-ledger.md, w-visual-audit.md, w-visual-evidence.md,
-w-visual-flow.md, w-voice-candidate.md, w-voice-retime.md,
-w-void-verdicts.md, w-website-flow.md, w-website-guide.md,
-w-wire-delivery.md, wave-3.md
+w-services-intake.md, w-services-only-five.md, w-shader-library.md,
+w-shot-recipes.md, w-site-3d.md, w-site-copy-review.md,
+w-site-font-choice.md, w-site-mubinflow.md, w-site-one-picture-maker.md,
+w-small-joins.md, w-social-beat.md, w-social-templates.md,
+w-sound-library.md, w-sound-packs.md, w-spend-log.md, w-spend-rule.md,
+w-staging.md, w-strategy-first.md, w-stripe-checkout.md, w-studio-tests.md,
+w-take-check.md, w-talk-content.md, w-talk-tools.md, w-texture-pack.md,
+w-time-tools.md, w-tool-subsets.md, w-ui-floor.md, w-ui-motion.md,
+w-upload-kinds.md, w-usage-ledger.md, w-visual-audit.md,
+w-visual-evidence.md, w-visual-flow.md, w-voice-candidate.md,
+w-voice-retime.md, w-void-verdicts.md, w-website-flow.md,
+w-website-guide.md, w-whole-read.md, w-wire-delivery.md, wave-3.md
 
 ## docs/briefs/e1r3-fixes
 13 files, 0.1 MB.

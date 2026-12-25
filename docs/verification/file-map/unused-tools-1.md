@@ -1,7 +1,7 @@
 # Unused: tools (1)
 
 ## tools
-298 files, 1.4 MB.
+295 files, 1.4 MB.
 Was: Prints the guides of the pool that no action opens, by group of
 actions-unread.mjs, app-look-apply.test.mjs, app-look-carried.test.mjs,
 app-look-steps.test.mjs, app-look.mjs, app-look.test.mjs,
@@ -31,9 +31,8 @@ effects-imagery-judge.mjs, effects-imagery-sheets.mjs,
 effects-imagery.test.mjs, effects-measure.mjs, effects-shoot.test.mjs,
 element-guidelines.test.mjs, element-library.mjs, element-library.test.mjs,
 endless-loops.test.mjs, film-long-proof.mjs, film-watch-hold.test.mjs,
-find-gone.mjs, floor-added.test.mjs, floor-ruled-held.test.mjs,
-floors.test.mjs, flow-map.test.mjs, frame-cap.test.mjs,
-gateway-token-repair.test.mjs, gateway-token.mjs,
+find-gone.mjs, floor-added.test.mjs, floors.test.mjs, flow-map.test.mjs,
+frame-cap.test.mjs, gateway-token-repair.test.mjs, gateway-token.mjs,
 gen-loop-session-scenario.mjs, genfilm-assemble-proof.mjs,
 genfilm-proof-b.mjs, genfilm-sound-proof.mjs, guide-gaps.mjs,
 health-while-checking.mjs, horizonx-study-a.test.mjs, host-smoke.mjs,
@@ -101,17 +100,16 @@ social-study-tt.mjs, social-study.mjs, social-study.test.mjs,
 social-video-live.mjs, sound-craft-plan.test.mjs, strategy-statements.mjs,
 strategy-statements.test.mjs, talk-app-held.test.mjs,
 talk-channels.test.mjs, talk-count.test.mjs, talk-fails-closed.test.mjs,
-talk-guard.test.mjs, talk-own-words.test.mjs, talk-reopen.mjs,
-talk-reopen.test.mjs, talk-ruled-consult.test.mjs, talk-ruled-loop.test.mjs,
-talk-second-ask.test.mjs, talk-words.test.mjs, templates-beat.mjs,
-templates-beat.test.mjs, texture-pack.test.mjs, verdict-void-rows.mjs,
-verdict-void.test.mjs, video-acting-proof.mjs, viewed-answers.mjs,
-visual-floor.test.mjs, visual-recapture.mjs, visual-recapture.test.mjs,
-web-fx-behaviour.test.mjs, web-fx-browser.test.mjs, web-fx-piece.test.mjs,
-web-page-words.test.mjs, web-pause-follows.test.mjs,
-web-pause-moves.test.mjs, web-runtime-audit.test.mjs,
-web-scroll-block.test.mjs, web-section-blocks.test.mjs,
-web-section-claims.test.mjs
+talk-guard.test.mjs, talk-own-words.test.mjs, talk-ruled-consult.test.mjs,
+talk-ruled-loop.test.mjs, talk-second-ask.test.mjs, talk-words.test.mjs,
+templates-beat.mjs, templates-beat.test.mjs, texture-pack.test.mjs,
+verdict-void-rows.mjs, verdict-void.test.mjs, video-acting-proof.mjs,
+viewed-answers.mjs, visual-floor.test.mjs, visual-recapture.mjs,
+visual-recapture.test.mjs, web-fx-behaviour.test.mjs,
+web-fx-browser.test.mjs, web-fx-piece.test.mjs, web-page-words.test.mjs,
+web-pause-follows.test.mjs, web-pause-moves.test.mjs,
+web-runtime-audit.test.mjs, web-scroll-block.test.mjs,
+web-section-blocks.test.mjs, web-section-claims.test.mjs
 
 ## tools/dict
 2 files, 3.0 MB.

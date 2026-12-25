@@ -3,7 +3,7 @@
 Used code names these folders and no ruling says what it opens. Never treat
 them as unused.
 
-- docs/verification: 608, 9.0 MB, named by
+- docs/verification: 612, 9.0 MB, named by
   tools/exam-floors.mjs
 - lab/w-gap-lib-style: 70, 2.3 MB, named by
   tools/gap-lib-style-run.mjs
@@ -15,11 +15,11 @@ them as unused.
   tools/live/web-gap-ban-fit-b/proof.mjs
 - packages/site-runtime: 76, 0.5 MB, named by
   tools/lib/web-bundle.mjs
-- docs/verification: 56, 0.4 MB, named by
-  tools/file-map.mjs
 - lab/gap-depth-relight: 6, 0.4 MB, named by
   tools/live/web-depth-order/proof.mjs
-- tools: 83, 0.4 MB, named by
+- docs/verification: 51, 0.4 MB, named by
+  tools/file-map.mjs
+- tools: 82, 0.4 MB, named by
   packages/host-prod/src/logo-held.ts
 - apps/web: 57, 0.2 MB, named by
   apps/web/src/app/client/chat/actions.ts
