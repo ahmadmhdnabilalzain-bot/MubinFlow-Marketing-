@@ -1,5 +1,6 @@
 // The last count of the month (LEDGER 5dj, 4wn): at delivery the made
 // pieces are counted by what each holds, against the mix bought.
+import { wholeCarousel } from "./social-carousel-whole";
 import type { Form, Mix } from "./social-calendar";
 import type { SocialPiece } from "./social-order-types";
 
@@ -9,10 +10,8 @@ const FORMS: Form[] = ["static", "carousel", "motion", "cinematic"];
 /** What a made piece is, or null when it is no whole form. */
 export function madeForm(p: Made): Form | null {
   if (p.kind === "post") return "static";
-  // a carousel is its cover and at least one slide, as drawn
   if (p.kind === "carousel") {
-    const frames = p.design?.slides ?? p.design?.frames ?? 0;
-    return frames > 1 ? "carousel" : null;
+    return wholeCarousel(p.design) ? "carousel" : null;
   }
   if (!p.film || p.film.error) return null;
   if (p.film.route) return "cinematic";

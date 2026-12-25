@@ -38,6 +38,11 @@ test('a cover and one slide in one language is a carousel', () => {
   assert.equal(got.one.got.ok, true, got.one.got.message);
   assert.deepEqual(got.one.got.piece.files, ['p2.png', 'p2-2.png']);
 });
+test('a cover and one slide in two languages is a carousel', () => {
+  assert.equal(got.oneBoth.got.ok, true, got.oneBoth.got.message);
+  assert.deepEqual(got.oneBoth.got.piece.files,
+    ['p2.png', 'p2-2.png', 'p2-ar.png', 'p2-2-ar.png']);
+});
 test('planted: two language covers with no slide are no carousel', () => {
   assert.equal(got.bare.got.ok, false);
   assert.match(got.bare.got.message, /design\.slides/);

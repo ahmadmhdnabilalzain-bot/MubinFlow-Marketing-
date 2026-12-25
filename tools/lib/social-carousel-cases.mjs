@@ -51,6 +51,7 @@ console.log(JSON.stringify({
   none: await run('none', undefined),
   one: await run('one', { ...good, slides: [SLIDES[0]] },
     { languages: ['en'] }),
+  oneBoth: await run('oneBoth', { ...good, slides: [SLIDES[0]] }),
   bare: await run('bare', { family: good.family, copy: good.copy }),
   long: await run('long', long, { repair: good }),
 }));
