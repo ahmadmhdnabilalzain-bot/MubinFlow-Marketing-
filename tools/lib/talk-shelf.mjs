@@ -18,17 +18,20 @@ export function talkShelf(dir) {
 const said = (t) => (t.turns ?? [])
   .map((x) => `${x.by} (${x.kind}): ${x.text}`).join('\n');
 
-/** The live seats; `ask` and `models` may be given (tests). */
-export function judgeSeats({ job, ask, models }) {
+const ACTIONS = ['judge:page-layout'];
+
+/** The live seats; `ask` and `models` may be given (tests). With no
+ * `service` the caller's usage context gives it, as for its judging. */
+export function judgeSeats({ job, ask, models, service }) {
   const call = ask ?? (async (role, task) => {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
     const { buildSystem } = await import('../media-review.mjs');
     const rt = models ?? JSON.parse(fs.readFileSync(new URL(
       '../../org/runtime.json', import.meta.url), 'utf8')).models;
-    const r = await withUsage({ job, step: 'talk-ruling', role },
-      () => claudeAsk({ model: rt[role], system: buildSystem(role).text,
-        task }));
+    const r = await withUsage({ actions: ACTIONS, job, service,
+      step: 'talk-ruling', role }, () => claudeAsk({ model: rt[role],
+      system: buildSystem(role).text, task }));
     return r.text;
   });
   return {

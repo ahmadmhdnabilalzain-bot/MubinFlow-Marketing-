@@ -331,6 +331,7 @@
     "tools/effects-imagery-judge.mjs",
     "tools/floor-all.mjs",
     "tools/floor-gate.mjs",
+    "tools/lib/talk-shelf.mjs",
     "tools/floor-social.mjs",
     "tools/interface-beat.mjs",
     "tools/lib/judge-talk.mjs",
