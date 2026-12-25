@@ -112,8 +112,6 @@ async function onOrder(ctx, agent, source, words) {
 // cannot close the talk
 const AGREED = ' agrees it is wrong: ';
 const UNREAD = ' gave no readable answer';
-const RULING = '\n\nStart your ruling with REJECT if the document must be '
-  + 'corrected before anything is built on it, else ACCEPT.';
 
 /** The maker's answer to a doubt, in its own words, and whether it
  * agrees; three askings at most. */
@@ -134,7 +132,7 @@ async function answerOf(ctx, source, told) {
   return `${source.maker}${UNREAD} in ${ASKINGS} askings`;
 }
 
-const stands = (answer) => String(answer).includes(AGREED)
+const blocks = (answer) => String(answer).includes(AGREED)
   || String(answer).includes(UNREAD);
 
 /** The doubt to the source's maker and back until the producer confirms
@@ -149,20 +147,22 @@ async function talked(ctx, agent, source, doubt) {
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save,
     again: (_q, t) => answerOf(ctx, source, `${told}\n\n${turns(t)}`),
-    read: async (t) => (stands(t.answer) ? LATER
+    read: async (t) => (blocks(t.answer) ? LATER
       : verdictOf(await say(ctx, agent, 'used-read',
         `${told}\n\n${turns(t)}\n\nAnswer one JSON object: {"settled":`
         + 'true|false,"words":"one line: what you now take from it, or '
         + 'what is still wrong"}.'))),
+    // no new version is filed on this road: a ruling against it stops
+    act: null,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
-      step === 'rule' ? `${task}${RULING}` : task)) });
-  if (talk.state !== 'confirmed') {
-    return { why: stands(talk.answer) ? talk.answer
-      : 'the talk with its maker is not confirmed' };
-  }
-  const ruling = talk.turns.findLast((x) => x.kind === 'ruling');
-  if (/^\s*REJECT/i.test(ruling?.text ?? '')) {
+      task)) });
+  if (talk.stands === false) {
+    const ruling = talk.turns.findLast((x) => x.kind === 'ruling');
     return { why: `${ruling.by} ruled it must be corrected: ${ruling.text}` };
+  }
+  if (talk.state !== 'confirmed') {
+    return { why: blocks(talk.answer) ? talk.answer
+      : 'the talk with its maker is not confirmed' };
   }
   return { words: talk.turns.findLast((x) => x.by === agent).text };
 }

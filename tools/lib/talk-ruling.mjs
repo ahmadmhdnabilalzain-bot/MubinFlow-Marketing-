@@ -28,6 +28,11 @@ export async function ruling(r, t, spec, at) {
 const STOPPED = 'The ruling does not let this version stand: it is not '
   + 'taken on as it is.';
 
+/** True where a ruling stopped the work: the talk is over and what it was
+ * about is still not to be taken on. */
+export const stopped = (t) => t.stands === false
+  && t.turns.some((x) => x.text === STOPPED);
+
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is
  * filed. A maker that returns nothing is asked once more, then it stops;

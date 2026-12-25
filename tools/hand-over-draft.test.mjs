@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { draftSay } from './lib/draft-say.mjs';
-import { handOvers } from './lib/hand-over.mjs';
+import { handOverProblems, handOvers } from './lib/hand-over.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -99,4 +99,29 @@ test('a draft its maker owns to be wrong stops the build', async () => {
     : words(task, { wrong: true }));
   const why = await draftSay({ file, artifact: 'copy-deliverable', seat });
   assert.match(why, /agrees it is wrong: So it is/);
+});
+
+test('a draft ruled to be corrected is never built on', async () => {
+  const file = orderWith(['creative-brief']);
+  const seat = async ({ step, task }) => {
+    if (step === 'used-answer') {
+      return JSON.stringify({ wrong: false, words: 'It is right.' });
+    }
+    if (step === 'used-read') {
+      return JSON.stringify({ settled: false, words: 'Still wrong.' });
+    }
+    if (step === 'used-rule') {
+      return JSON.stringify({ stands: false, words: 'Correct it.' });
+    }
+    if (step === 'used-have') {
+      return JSON.stringify({ confirmed: true, words: 'I have it.' });
+    }
+    return words(task, { wrong: true });
+  };
+  const ask = () => draftSay({ file, artifact: 'copy-deliverable', seat });
+  assert.match(await ask(), /ruled .*Correct it/);
+  assert.match(await ask(), /ruled .*Correct it/);
+  const order = { services: ['website'], records: [...json(file).records,
+    made('copy-deliverable', 'copywriter')], talks: json(file).talks };
+  assert.ok(handOverProblems(order).some((p) => /copywriter/.test(p)));
 });

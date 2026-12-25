@@ -12,6 +12,7 @@ import { roleText } from './lean-door.mjs';
 import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
+import { stopped } from './talk-ruling.mjs';
 import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -40,6 +41,10 @@ function makerOf(order, doc, row) {
 
 const versionOf = (r) => r.version ?? r.round;
 
+/** The hand-overs confirmed; one a ruling stopped is not among them. */
+const hadIds = (order) => new Set((order.talks ?? [])
+  .filter((t) => t.state === 'confirmed' && !stopped(t)).map((t) => t.id));
+
 /** The latest made, not yet signed, document of each artifact. */
 function draftDocs(order) {
   const docs = new Map();
@@ -66,8 +71,7 @@ export function draftSources(order, dir, artifact, agent) {
   const org = read('org/org.json');
   const row = loadLifecycle(ROOT, org).data.artifacts[artifact];
   const rows = read('org/artifacts.json').artifacts;
-  const done = new Set((order.talks ?? [])
-    .filter((t) => t.state === 'confirmed').map((t) => t.id));
+  const done = hadIds(order);
   const signed = new Set(signedDocs(order).map((d) => d.artifact));
   return (row?.needs ?? []).filter((n) => n.status === 'draft'
     && !signed.has(n.artifact)).flatMap((n) => {
@@ -106,8 +110,7 @@ export function handOvers(order) {
 
 /** Why hand-overs still hold the order; [] when every one is confirmed. */
 export function handOverProblems(order) {
-  const done = new Set((order.talks ?? [])
-    .filter((t) => t.state === 'confirmed').map((t) => t.id));
+  const done = hadIds(order);
   return handOvers(order).filter((h) => !done.has(idOf(h, h.reader)))
     .map((h) => `hand-over: ${h.reader} has not confirmed ${h.artifact} `
       + `v${h.version} (hand-overs)`);
@@ -184,8 +187,7 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
-  const done = new Set(order.talks.filter((t) => t.state === 'confirmed')
-    .map((t) => t.id));
+  const done = hadIds(order);
   const waiting = handOvers(order).filter((h) => !done.has(idOf(h, h.reader)));
   for (const reader of new Set(waiting.map((h) => h.reader))) {
     const list = waiting.filter((h) => h.reader === reader);

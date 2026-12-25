@@ -44,7 +44,9 @@ const seats = (log, verdicts) => async (s) => {
   }
   if (s.step === 'used-read') return json(verdicts.shift()
     ?? { settled: false, words: 'Still no menu.' });
-  if (s.step === 'used-rule') return 'The menu is named in the brief.';
+  if (s.step === 'used-rule') {
+    return json({ stands: true, words: 'The menu is named in the brief.' });
+  }
   return json({ confirmed: true, words: 'I have the ruling and follow it.' });
 };
 
@@ -136,9 +138,12 @@ test('the maker agrees it is wrong: the order holds, nothing bought twice',
 test('the manager rules the source must be corrected: the order holds',
   async () => {
     const say = seats([], []);
-    const got = await run(context(async (s) => (s.step === 'used-rule'
-      ? 'REJECT: the source is to be corrected.' : say(s))));
-    assert.match(got.hold, /managing-director ruled .*corrected/);
+    const ctx = context(async (s) => (s.step === 'used-rule'
+      ? json({ stands: false, words: 'Correct the source first.' })
+      : say(s)));
+    assert.match((await run(ctx)).hold, /ruled .*Correct the source first/);
+    // the ruled talk ends confirmed, and still holds on every later run
+    assert.match((await run(ctx)).hold, /ruled .*Correct the source first/);
   });
 
 test('a maker that never answers in shape holds after three askings',
