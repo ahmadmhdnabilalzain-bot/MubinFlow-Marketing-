@@ -17,7 +17,8 @@ const verdict = (settled) => () => JSON.stringify({ settled,
 async function run(confirm, proceed) {
   let filed;
   // a made kind the visual gate does not cover: no probe opens the gate
-  const made = generate(job({ kind: 'voice', madeBy: 'gateway' }), { config: config(false),
+  const said = job({ kind: 'voice', madeBy: 'gateway' });
+  const made = generate(said, { config: config(false),
     model: counted(fakeModel({ review, confirm,
       adjust: () => JSON.stringify({ outcomes: [{ index: 0,
         status: 'applied', reason: 'straightened' }], text: 'draft v2' }),
