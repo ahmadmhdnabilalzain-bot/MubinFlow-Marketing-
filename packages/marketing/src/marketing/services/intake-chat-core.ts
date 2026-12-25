@@ -37,7 +37,7 @@ import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
-import { marketingChatBrowser, marketingClaimFault }
+import { marketingChatBrowser, marketingTurnFault }
   from "./intake-chat-web";
 import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
@@ -348,7 +348,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
     if (f !== "on") return f;
-    const unseen = await marketingClaimFault(d, r.cur, t.say);
+    const unseen = await marketingTurnFault(d, r.cur, t);
     if (unseen) {
       if (++r.wrong > 1) { r.bad = [unseen]; return "refuse"; }
       r.notice = unseen;
