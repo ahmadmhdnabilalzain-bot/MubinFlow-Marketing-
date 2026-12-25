@@ -23,7 +23,9 @@ function collect(cwd, cmd, args) {
 }
 
 function runProbes() {
-  fs.rmSync(out, { recursive: true, force: true });
+  // nothing is removed: each run writes into a new, empty folder
+  fs.mkdirSync(out, { recursive: true });
+  if (fs.readdirSync(out).length) throw new Error(`${out} is not empty`);
   for (const r of LIST.filter((x) => x.road === 'tools'
     && fs.existsSync(probeFile(ROOT, x.id)))) {
     collect(ROOT, process.execPath,
@@ -66,30 +68,28 @@ function rowOf(r, got, opens) {
     note: max === null ? '*' : '' };
 }
 
-function totals(rows, costs) {
-  const by = new Map(rows.map((r) => [r.id, r]));
-  return Object.entries(ORDERS.orders).map(([name, list]) => {
-    const sum = { name, all: 0, one: 0, max: 0, usd: [0, 0, 0], lost: [] };
-    for (const [id, n] of Object.entries(list)) {
-      const r = by.get(id);
-      if (!r || r.max === undefined || r.max === null) {
-        sum.lost.push(id);
-        continue;
-      }
-      const one = Math.min(r.max, r.all + r.round);
-      // the maker and the opener share a round; the price is the mean
-      const names = [...new Set(r.far.slice(1).map((t) => t.by))];
-      const price = names.reduce((a, b) => a + costs.of(MODELS[b]), 0)
-        / (names.length || 1);
-      [r.all, one, r.max].forEach((calls, i) => {
-        sum.usd[i] += calls * n * price;
-      });
-      sum.all += r.all * n;
-      sum.one += one * n;
-      sum.max += r.max * n;
+/** The extra calls and money of `list`, a count of talks by row. */
+function sumOf(name, list, by, costs) {
+  const sum = { name, all: 0, one: 0, max: 0, usd: [0, 0, 0], lost: [] };
+  for (const [id, n] of Object.entries(list)) {
+    const r = by.get(id);
+    if (!r || r.max === undefined || r.max === null) {
+      sum.lost.push(id);
+      continue;
     }
-    return sum;
-  });
+    const one = Math.min(r.max, r.all + r.round);
+    // the maker and the opener share a round; the price is the mean
+    const names = [...new Set(r.far.slice(1).map((t) => t.by))];
+    const price = names.reduce((a, b) => a + costs.of(MODELS[b]), 0)
+      / (names.length || 1);
+    [r.all, one, r.max].forEach((calls, i) => {
+      sum.usd[i] += calls * n * price;
+    });
+    sum.all += r.all * n;
+    sum.one += one * n;
+    sum.max += r.max * n;
+  }
+  return sum;
 }
 
 runProbes();
@@ -109,10 +109,16 @@ const OPENS = { 'with the work': 'work', question: 'ask',
 const table = rows.map((r) => `| ${r.id}${r.note ?? ''} | ${
   OPENS[r.kind] ?? '?'} | ${cell(r.all)} | ${cell(r.round)} | ${
   cell(r.max)} | ${r.who ?? r.note} |`);
-const summed = totals(rows, costs);
-const sums = summed.map((s) => `| ${s.name} | ${s.all} (${
-  usd(s.usd[0])}) | ${s.one} (${usd(s.usd[1])}) | ${s.max} (${
-  usd(s.usd[2])}) |`);
+const byId = new Map(rows.map((r) => [r.id, r]));
+const line = (s) => `| ${s.name} | ${s.all} (${usd(s.usd[0])}) | ${
+  s.one} (${usd(s.usd[1])}) | ${s.max} (${usd(s.usd[2])}) |`;
+const summed = Object.entries(ORDERS.orders)
+  .map(([name, list]) => sumOf(name, list, byId, costs));
+const sums = summed.map(line);
+const appRows = ORDERS.app.rows;
+const appSums = [...Object.entries(appRows)
+  .map(([id, n]) => sumOf(id, { [id]: n }, byId, costs)),
+sumOf('all of them', appRows, byId, costs)].map(line);
 const lost = summed.map((s) => `- ${s.name}: ${
   s.lost.join(', ') || 'none'}`);
 const keys = legend(new Set(rows.flatMap((r) => r.by ?? [])))
@@ -132,6 +138,14 @@ ${sums.join('\n')}
 Rows left out of each total because their probe stops short:
 
 ${lost.join('\n')}
+
+## The app's own channels, one talk each
+
+A separate total, not part of the orders above.
+
+| Row | All is well | One round | Most |
+|---|---|---|---|
+${appSums.join('\n')}
 
 ## Price of one call
 

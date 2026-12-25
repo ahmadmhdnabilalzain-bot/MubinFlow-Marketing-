@@ -21,44 +21,55 @@ Unpaid: every seat was a stand-in and no model was called. Made by
   no answer from the maker.
 - **Which rows one order passes is a judgement** (from each row's
   purpose, listed in `tools/lib/talk-orders.json`), not a measured order.
-  Our whole-order tests stand most seats in and open only three rows.
-  The app's own channels (consult, hand-over, reviews, meetings) are
-  left out of these totals: an order made by the coded flow does not
-  pass them.
+  The app's own channels are totalled apart.
 - Money is the median recorded call of each model times the calls. Those
   records are whole tool runs with large cached context, not short
   confirmations, so the money is likely high. No talk call has been
   recorded live yet.
-- Prices: the asked $4 in and $20 out (half for Sonnet) match
-  `tools/lib/usage-prices.json`. **Cached reads differ**: our table has a
-  twentieth of the input price (Opus $0.20 a million), not a tenth
-  ($0.40). Both are shown below; the totals use the tenth. No price table
-  is under `org/`.
+- Prices are `tools/lib/usage-prices.json`: a cached read is a twentieth
+  of the input price.
 
-Counted at b7719e9f81. 59 of 59 rows ran.
+Counted at febda65f40. 60 of 60 rows ran.
 
 ## Totals for one typical order
 
 | Order | All is well | One round each | Most |
 |---|---|---|---|
-| website | 14 ($3.05) | 54 ($11.89) | 166 ($36.72) |
-| logo | 4 ($0.96) | 20 ($4.65) | 68 ($15.64) |
-| social, 12 still posts | 15 ($2.99) | 99 ($20.65) | 363 ($76.49) |
+| website | 15 ($2.91) | 59 ($11.68) | 183 ($36.51) |
+| logo | 4 ($0.85) | 20 ($4.12) | 68 ($13.85) |
+| social, 12 still posts | 15 ($2.64) | 123 ($24.46) | 471 ($95.58) |
 
 Rows left out of each total because their probe stops short:
 
-- website: cards-review, picture-judge
+- website: none
 - logo: none
-- social, 12 still posts: picture-judge
+- social, 12 still posts: none
+
+## The app's own channels, one talk each
+
+A separate total, not part of the orders above.
+
+| Row | All is well | One round | Most |
+|---|---|---|---|
+| intake-watch | 0 ($0.00) | 2 ($0.43) | 5 ($1.06) |
+| intake-review | 0 ($0.00) | 2 ($0.43) | 9 ($1.92) |
+| consult | 1 ($0.17) | 3 ($0.50) | 8 ($1.33) |
+| meeting-decisions | 1 ($0.21) | 3 ($0.64) | 8 ($1.70) |
+| meeting-action | 0 ($0.00) | 2 ($0.43) | 9 ($1.92) |
+| council | 1 ($0.17) | 3 ($0.50) | 8 ($1.33) |
+| hand-over | 1 ($0.21) | 3 ($0.64) | 8 ($1.70) |
+| review-point | 0 ($0.00) | 2 ($0.43) | 9 ($1.92) |
+| return | 0 ($0.00) | 2 ($0.33) | 9 ($1.50) |
+| all of them | 4 ($0.76) | 22 ($4.31) | 73 ($14.38) |
 
 ## Price of one call
 
-Medians of the recorded calls; the last two columns are one call.
+Medians of the recorded calls; the last column is one call.
 
-| Model | Calls | In (cached) | Out | Tenth | Ours |
-|---|---|---|---|---|---|
-| opus-5-6 | 313 | 183182 (162305) | 2628 | $0.291 | $0.259 |
-| sonnet-5-6 | 934 | 180656 (160043) | 2513 | $0.138 | $0.120 |
+| Model | Calls | In (cached) | Out | Per call |
+|---|---|---|---|---|
+| opus-5-6 | 313 | 183182 (162305) | 2628 | $0.259 |
+| sonnet-5-6 | 934 | 180656 (160043) | 2513 | $0.120 |
 
 ## Rows
 
@@ -91,8 +102,8 @@ fails its own probe check before the ruling, so its most is unknown.
 | arabic-pass | work | 1 | 2 | 8 | ae-S cw-S cd-O |
 | site-legal | work | 1 | 2 | 8 | ae-S cw-S cd-O |
 | concept-judge | refusal | 0 | 2 | 9 | cd-O ms-S md-O |
-| cards-review* | work | 1 | 2 | ? | cw-S |
-| picture-judge* | refusal | 0 | 2 | ? | cd-O |
+| cards-review | work | 1 | 2 | 8 | cw-S gd-O cd-O |
+| picture-judge | refusal | 0 | 2 | 9 | gs-O cd-O md-O |
 | people-judge | refusal | 0 | 2 | 9 | gs-O qr-S md-O |
 | app-look | work | 1 | 2 | 8 | gd-O cd-O md-O |
 | film-seats | work | 1 | 2 | 8 | cw-S cd-O md-O |
@@ -125,7 +136,8 @@ fails its own probe check before the ruling, so its most is unknown.
 | lesson | work | 1 | 2 | 8 | am-S cd-O md-O |
 | build-review | refusal | 0 | 2 | 9 | wd-S qr-S om-S |
 | support | work | 1 | 2 | 8 | md-O om-S |
-| make-return* | refusal | 0 | 2 | ? | co-O am-S |
+| studies-choice | work | 1 | 2 | 8 | cd-O wd-S md-O |
+| make-return | refusal | 0 | 2 | 9 | co-O am-S md-O |
 | concept-edit | work | 1 | 2 | 8 | cw-S cd-O md-O |
 
 Seats and their models (org/runtime.json; O Opus, S Sonnet):

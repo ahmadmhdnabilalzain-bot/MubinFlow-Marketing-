@@ -21,16 +21,10 @@ Unpaid: every seat was a stand-in and no model was called. Made by
   no answer from the maker.
 - **Which rows one order passes is a judgement** (from each row's
   purpose, listed in `tools/lib/talk-orders.json`), not a measured order.
-  Our whole-order tests stand most seats in and open only three rows.
-  The app's own channels (consult, hand-over, reviews, meetings) are
-  left out of these totals: an order made by the coded flow does not
-  pass them.
+  The app's own channels are totalled apart.
 - Money is the median recorded call of each model times the calls. Those
   records are whole tool runs with large cached context, not short
   confirmations, so the money is likely high. No talk call has been
   recorded live yet.
-- Prices: the asked $4 in and $20 out (half for Sonnet) match
-  `tools/lib/usage-prices.json`. **Cached reads differ**: our table has a
-  twentieth of the input price (Opus $0.20 a million), not a tenth
-  ($0.40). Both are shown below; the totals use the tenth. No price table
-  is under `org/`.
+- Prices are `tools/lib/usage-prices.json`: a cached read is a twentieth
+  of the input price.
