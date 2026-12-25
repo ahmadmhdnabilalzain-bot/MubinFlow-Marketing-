@@ -58,13 +58,25 @@ const APPLIED = 'New work came on the ruling.';
 const NOTHING_NEW = 'No new work came on the ruling.';
 const TRIES = 2;
 
+/** What stands, so that the same thing laid out otherwise reads the same. */
+const laid = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object'
+  && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort()
+    .map((k) => [k, x[k]])) : x));
+
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
- * words. Nothing new (a refusal) is no act: the talk holds. */
+ * words, or LATER where it has not acted. Nothing new (a refusal, or a
+ * try that failed) is no act: the talk holds. */
 export const onNewWork = (work, make) => async (order, t) => {
-  const before = JSON.stringify(await work());
-  const words = await make(order, t);
-  if (JSON.stringify(await work()) === before) return { nothing: true };
+  const before = laid(await work());
+  let words;
+  try {
+    words = await make(order, t);
+  } catch (e) {
+    return { nothing: true, why: e.message };
+  }
+  if (words === LATER) return LATER;
+  if (laid(await work()) === before) return { nothing: true };
   return { event: APPLIED, words };
 };
 
@@ -87,7 +99,9 @@ export async function carryOut(r, t, spec, at) {
   for (let n = 0; n < 2; n += 1) {
     const said = act ? await act(order, t) : { event: STOPPED };
     if (said === LATER) return LATER;
-    if (said?.nothing) return unmet(t, at());
+    if (said?.nothing) {
+      return { ...unmet(t, at()), ...(said.why ? { stop: said.why } : {}) };
+    }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };
     if (did.event || did.words) return r.marketingTalkActed(t, did, at());
