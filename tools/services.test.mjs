@@ -177,8 +177,9 @@ test('4dv: no standalone route goes through marketing-strategy', () => {
   }
 });
 
-// LEDGER 4lg: the search service is named with all five parts, each with
-// a plain line, in English and Arabic; no umbrella name stands alone.
+// LEDGER 4rw, 4lg: the search service carries the owner's name for it,
+// and wherever it is described all five parts have a plain line, in
+// English and Arabic: the name never stands alone.
 const FIVE = ['SEO', 'GEO', 'AEO', 'AIO', 'SXO'];
 
 test('4lg: the search service names all five parts in both languages', () => {
@@ -187,8 +188,10 @@ test('4lg: the search service names all five parts in both languages', () => {
     (_, i) => [stored(l, `${s.id}.d${i}`)]);
   for (const [name, lines] of [[s.name, s.description],
     [stored('ar', `${s.id}.name`), key('ar')]]) {
-    for (const part of FIVE) {
+    for (const part of ['SEO', 'GEO']) {
       assert.ok(name.includes(part), `name lacks ${part}: ${name}`);
+    }
+    for (const part of FIVE) {
       assert.ok(lines.map((l) => l.join(' ')).some((l) =>
         l.startsWith(`${part}:`) && l.length > 12),
       `no plain line for ${part}`);
@@ -197,10 +200,11 @@ test('4lg: the search service names all five parts in both languages', () => {
   for (const part of FIVE) assert.ok(CONTRACT.includes(`${part}:`), part);
 });
 
-test('4lg: the priced search item carries the five-part name', () => {
+test('4rw: the priced search item carries the service\'s name', () => {
   const prices = JSON.parse(fs.readFileSync('org/prices.json', 'utf8'));
   const item = prices.items.find((x) => x.id === 'seo-geo');
   const svc = DATA.services.find((x) => x.id === 'search-optimisation');
+  assert.equal(svc.name, 'SEO, GEO and related services');
   assert.equal(item.name, svc.name);
   // 5ca: no selling price is set yet, so every price is 0
   assert.equal(item.price, 0);
