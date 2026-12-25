@@ -10,9 +10,9 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 406
-- works: 6
-- cannot-reach: 6
+- reachable: 399
+- works: 5
+- cannot-reach: 7
 
 ## Gaps
 
@@ -373,9 +373,9 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - cro-audit start: write-doc
   artifact_submit: reachable
 - cro-audit start: see-web
-  web_capture+site_look: reachable
+  site_look: reachable
 - cro-audit start: walk-app
-  order_pictures: works
+  order_pictures: cannot-reach
 
 ## film-editor
 
@@ -641,10 +641,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - assessment-website sign-off: verdict
   signoff_decide: reachable
-- landing-page-build sign-off: read-docs
-  artifact_read: reachable
-- landing-page-build sign-off: verdict
-  signoff_decide: reachable
 - qa-report sign-off: read-docs
   artifact_read: reachable
 - qa-report sign-off: verdict
@@ -901,16 +897,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - assessment-website start: check-site
   site_check: reachable
 - assessment-website start: speed
-  site_speed: reachable
-- landing-page-build start: read-docs
-  artifact_read: reachable
-- landing-page-build start: write-doc
-  artifact_submit: reachable
-- landing-page-build start: build-site
-  site_workspace: reachable
-- landing-page-build start: check-site
-  site_check: reachable
-- landing-page-build start: speed
   site_speed: reachable
 - qa-report start: read-docs
   artifact_read: reachable
