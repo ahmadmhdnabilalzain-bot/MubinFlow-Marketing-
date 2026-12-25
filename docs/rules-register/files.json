@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 23,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ dc0fed6f, run 51765291346: website walks stop, ",
-    "concept-cards refuses"
+    "(4zr). ⏎ ruling never lifts a fault held by code; at most ",
+    "two paid takes. Then"
    ],
    "check": "review",
    "reasonKey": "guidance",

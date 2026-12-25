@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T09:55Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T10:16Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -16,21 +16,22 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   dc0fed6f, run 51765291346: website walks stop, concept-cards refuses
-   "talks" (Q 2fvRRW9QgeY1ubgwwe mends). Four mends were lost in joins: each
-   branch's own tests run on the head after every join. Lot 2: N, K with D
-   e78125ea as one hash, H, F, web, E, G; lot 3: J's third hash (binding
-   rulings, 40 stand-ins red), then B, C 313a40d1, p1 c17c072d. Tools
-   reviewer 2eyGofKkN6RMWLfFJC (guard), app reviewer 2ejzLyJih7An4ezfrB (K,
-   D, H, N). RULE: code writes no words for an agent; at most two paid takes.
-   Then FROZEN: journeys, P counts the calls, R reads the join.
+   dc0fed6f, run 51765291346: 53 tools reds, F 2g7pXfwnPEeM5j28bC sorts them
+   by owner and finds mends lost in joins; walks stop (Q 2fvRRW9QgeY1ubgwwe
+   mends concept-cards). Lot 2: N bdabbbdc, K with D a81c872a as one hash,
+   H, F beb1199c, web, E, G by own commits; lot 3: J's third hash (rulings
+   bind), then B, C 313a40d1, p1 c17c072d. Judges: tools 2eyGofKkN6RMWLfFJC,
+   app 2ejzLyJih7An4ezfrB. RULES: code writes no words for an agent; a
+   ruling never lifts a fault held by code; at most two paid takes. Then
+   FROZEN: journeys, P counts the calls, R reads the join.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` 84dfa504, joining social 326e4ec3 (read).
-   Judge 2gWqNddtE8CPqP3A4U: search 6a803c72, logo, website, then SOLD
-   against DELIVERED from the real form. Logo T 2gMXHuAxpNHLcRSbgh b1bc579c:
-   digital card out (4wy), then names for cards and signatures (4hy). Exams
-   L 2cfnmfnfSwqDsyZ7KA d1e17daf sent back. Website 2dcDznHVwUcBBfXqFQ.
-   Ads 2eRR9MBAvVreW15gMw 309502da: ten promises; judge 2dSUc8e1RYYRPeEGx3.
+   `w-services-only-five` c2d21e43, run 51768049272. Judge
+   2gWqNddtE8CPqP3A4U: SOLD against DELIVERED. To join, each on its yes:
+   Arabic records 2ehDAU9eN2GumQaRnf 5050991b, website 2dcDznHVwUcBBfXqFQ
+   1f3b8768, logo T 2gMXHuAxpNHLcRSbgh (cards, signatures, stamp), ads
+   2eRR9MBAvVreW15gMw ba2d152b (judge 2dSUc8e1RYYRPeEGx3), exams L
+   2cfnmfnfSwqDsyZ7KA, card-page kind P 2gFGW8LK3XUjhKjAKr. CI runs only
+   four packages' tests: a job for all by 2fJsWnxv1b2qqWE2mW, first of all.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
 services tried on it, nine clashes ruled. Last: 17 shared files, w-talks-b2
