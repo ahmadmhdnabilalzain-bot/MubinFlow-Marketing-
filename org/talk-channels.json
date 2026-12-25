@@ -100,10 +100,11 @@
     "tools/lib/social-genfilm-ports.mjs", "tools/claude-seat.mjs",
     "tools/profile-pictures.mjs"
    ]},
-  {"id": "rule-read", "road": "tools", "gate": "tools", "built": false,
+  {"id": "rule-read", "road": "tools", "gate": "tools", "built": true,
    "opener": "the rule reader", "answerer": "the writer of the piece",
    "confirm": "the reader confirms the mended piece",
    "sites": [
+    "tools/lib/rule-talks.mjs",
     "tools/lib/rule-reader.mjs", "tools/lib/card-meaning.mjs",
     "tools/lib/prompt-set.mjs", "tools/lib/prompt-write.mjs",
     "tools/lib/card-prompt-write.mjs", "tools/prompt-set.mjs"

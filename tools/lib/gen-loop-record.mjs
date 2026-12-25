@@ -93,7 +93,8 @@ function talkGate(r) {
 /** Every reason a record is not whole; [] when it is. */
 export function recordProblems(r, content) {
   if (!r || typeof r !== "object") return ["no loop record"];
-  const out = [...stepProblems(r), ...talkGate(r)];
+  const out = [...stepProblems(r), ...talkGate(r),
+    ...talkProblems(r.rules?.talks)];
   if (!r.job) out.push("no job id");
   const segs = r.pool?.segments ?? [];
   if (segs.length === 0 || segs.some((s) => !s.id || !s.sha)) {

@@ -79,11 +79,15 @@ test('a finding still open blocks the piece in the loop', async () => {
     adjust: (c) => JSON.stringify({ outcomes: JSON.parse(c.task.split(
       '--- adjustments ---\n')[1]).map((_, index) => ({ index,
       status: 'applied' })), text: BADGE }) });
+  const talk = (c) => c.system.startsWith('Talk.')
+    ? opus('{"words":"The mark is dropped."}') : fake(c);
   const ports = { config: config(false), sections: () => sec,
-    model: async (c) => isRuleRead(c) ? finder()(c) : fake(c) };
+    model: async (c) => isRuleRead(c) ? finder()(c) : talk(c) };
   await assert.rejects(generate(job(), ports), (e) => {
     assert.ok(e instanceof PieceBlocked);
     assert.equal(e.record.status, 'blocked');
+    assert.equal(e.record.talks[0].state, 'confirmed');
+    assert.ok(e.record.talks[0].turns.some((t) => t.kind === 'ruling'));
     assert.equal(e.record.findings[0].words, 'marked live');
     assert.throws(() => assertDeliverable({ content: BADGE, record: {
       job: 'j', rules: e.record } }), /the rule read is blocked/);
