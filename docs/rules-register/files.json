@@ -23697,7 +23697,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// decides a document after two returns is one of these, ",
+    "// decides a document after three returns is one of these, ",
     "never a person."
    ],
    "check": "review",
@@ -24354,21 +24354,6 @@
    "evidence": [
     "packages/domain-connect/tests/arabic-gate.test.ts",
     "packages/domain-connect/tests/arabic-kit.ts"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/guide-build.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// cites; a failed check goes back to the drafter, at most ",
-    "two rounds,"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

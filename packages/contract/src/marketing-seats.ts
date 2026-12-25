@@ -1,5 +1,5 @@
 // The seats above a seat in the org chart (LEDGER 4rd): the seat that
-// decides a document after two returns is one of these, never a person.
+// decides a document after three returns is one of these, never a person.
 import { MARKETING_AGENTS } from "./marketing-org";
 
 /** Every seat above `id`, lowest first. */

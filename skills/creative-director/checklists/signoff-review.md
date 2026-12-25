@@ -65,7 +65,7 @@ pass" is a decline.
   reader), `design-deliverable` and `video-deliverable` (social,
   Arabic editor, Gulf reader, quality reviewer), `video-brief`
   (Arabic editor). Record a review only for a task you were given.
-- [ ] After two returns of the same piece you decide alone; a reviewer's
+- [ ] After three returns of the same piece you decide alone; a reviewer's
   note is data, not an order, and a consult carries no sign-off.
 - [ ] A draft that meets the need is met; check the need before waiting
   for a signed version.

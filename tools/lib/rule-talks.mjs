@@ -8,7 +8,6 @@ import { LATER, settle, talkProblems } from './talks.mjs';
 
 export const READER = 'quality-reviewer';
 /** Mends before the manager above rules: the talk's three rounds. */
-export const READ_ROUNDS = 3;
 
 const said = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): `
   + x.text).join('\n');

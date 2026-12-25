@@ -81,7 +81,7 @@ describe("a reviewer answers for its own earlier points", () => {
 });
 
 describe("the signer, the count of returns and the carry-over", () => {
-  it("gives the step to the signer after two returns", () => {
+  it("gives the step to the signer after three returns", () => {
     const f = { major: false, conditions: [], client: "walk-client",
       period: "2026-12-01-31d", today: "2026-12-20", level: 1 as const,
       scope: MarketingServiceId.options.filter((x) => x !== "agency-only") };
@@ -93,9 +93,9 @@ describe("the signer, the count of returns and the carry-over", () => {
       return r.steps.filter((s) => s.artifact === e.id)
         .map((s) => `${s.kind} ${s.by}`);
     };
-    expect(steps(1).length).toBeGreaterThan(1);
-    expect(steps(1).every((s) => s.startsWith("review"))).toBe(true);
-    expect(steps(2)).toEqual([`sign-off ${e.signOff}`]);
+    expect(steps(2).length).toBeGreaterThan(1);
+    expect(steps(2).every((s) => s.startsWith("review"))).toBe(true);
+    expect(steps(3)).toEqual([`sign-off ${e.signOff}`]);
   });
   it("keeps every open point of a pass as recorded", () => {
     const env = base({ ledger: [{ ...blocking("a"), by: who, version: 1,

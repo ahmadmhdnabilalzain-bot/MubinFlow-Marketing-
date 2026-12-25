@@ -741,7 +741,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/approvals-scenario.mjs",
             "tools/check-org.mjs",
             "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
@@ -1379,7 +1378,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/approvals-scenario.mjs",
             "tools/check-org.mjs",
             "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",

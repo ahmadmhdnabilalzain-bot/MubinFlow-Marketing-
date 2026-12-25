@@ -1491,7 +1491,8 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/approval-flow.test.mjs: 4rd: a step waits until its needs are",
+   "packages/engine/tests/marketing/lifecycle.test.ts",
+   "test: does not list one that exists, or whose gate is shut",
    "tools/website-flow.test.mjs: 4rd: after three returns the seat above",
    "tools/visual-flow-make.test.mjs: 4rd: after three returns the seat above"
   ]

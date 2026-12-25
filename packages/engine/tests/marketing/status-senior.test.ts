@@ -16,7 +16,7 @@ const at = (returns: number) => envelope(e, { status: "in-review", returns });
 const run = (returns: number, by: string) =>
   marketingApplyMove(at(returns), sign(by), facts(e, {}));
 
-describe("4rd: the seat above the signer decides after two returns", () => {
+describe("4rd: the seat above the signer decides after three returns", () => {
   it("lists the seats above, lowest first", () => {
     expect(marketingSeatsAbove("creative-director"))
       .toEqual(["managing-director"]);
@@ -25,16 +25,16 @@ describe("4rd: the seat above the signer decides after two returns", () => {
   it("the signer signs at any time", () => {
     expect(run(0, signer(e)).ok).toBe(true);
   });
-  it("the seat above may not decide before two returns", () => {
-    const r = run(1, "managing-director");
+  it("the seat above may not decide before three returns", () => {
+    const r = run(2, "managing-director");
     expect(r.ok ? "ok" : r.code).toBe("wrong-actor");
   });
-  it("the seat above decides after two returns", () => {
-    const r = run(2, "managing-director");
+  it("the seat above decides after three returns", () => {
+    const r = run(3, "managing-director");
     expect(r.ok && r.envelope.signOff?.by).toBe("managing-director");
   });
   it("a seat that is neither the signer nor above is refused", () => {
-    const r = run(2, "web-developer");
+    const r = run(3, "web-developer");
     expect(r.ok ? "ok" : r.code).toBe("wrong-actor");
   });
 });

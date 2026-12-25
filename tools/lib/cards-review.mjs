@@ -74,19 +74,21 @@ async function rescored(order, ranked, sheet, d, rec) {
   return out.kept;
 }
 
-/** The whole last read, mending nothing: a card with an open finding
- * falls and the next ranked card is read in its place. */
-async function lastRead(order, ranked, d, rec) {
+/** The whole last read: a fault is a talk with the card's writer like any
+ * other; a card still faulted at its end falls and the next ranked card
+ * is read in its place. */
+export async function lastRead(order, ranked, d, rec) {
   const passed = [];
   let rest = ranked;
   while (passed.length < SHOW && rest.length) {
     const take = rest.slice(0, SHOW - passed.length);
     rest = rest.slice(take.length);
     const got = await meaningRead(order, take.map((x) => x.card), d,
-      seatOf(d.models), { rounds: 0 });
+      seatOf(d.models));
     filed(rec, got, take.map((x) => x.card));
-    passed.push(...take.filter((x) => got.kept.some((c) => c.id
-      === x.card.id)));
+    const kept = new Map(got.kept.map((c) => [c.id, c]));
+    passed.push(...take.filter((x) => kept.has(x.card.id))
+      .map((x) => ({ ...x, card: kept.get(x.card.id) })));
   }
   return [...passed, ...rest];
 }

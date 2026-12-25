@@ -89,7 +89,7 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
 
 - Alone: read analytics and recordings, analyse funnels, audit, draft
   artifacts, size and design tests, hand off internally, log learnings.
-  Record a review only for a task given; after two returns the signer
+  Record a review only for a task given; after three returns the signer
   decides alone; a consult carries no sign-off.
 - The client releases (release level, LEDGER 4a): the client's own
   authorised user releases a test programme (named pages, traffic

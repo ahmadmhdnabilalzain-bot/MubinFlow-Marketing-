@@ -41,7 +41,7 @@ items that are really notes. Done when each stop names its ground.
 For the Creative Director's sign-off of a `design-deliverable`. Pass,
 fail or query each item; failing items go back with the fix named.
 Only the reviewers the catalogue names review it; record a review only
-for a task the host gives you. After two returns the signer decides
+for a task the host gives you. After three returns the signer decides
 alone.
 
 ## Strategy fit

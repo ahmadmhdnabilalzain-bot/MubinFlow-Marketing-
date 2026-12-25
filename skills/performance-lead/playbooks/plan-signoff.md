@@ -68,7 +68,7 @@ sending; we send nothing.
 - Do not sign off a report that shows platform numbers without the
   business-side reconciliation
   ([blended against platform](../frameworks/blended-vs-platform.md)).
-- A specialist plan returned twice goes to the Managing Director with
+- A specialist plan returned three times goes to the Managing Director with
   a note on the pattern.
 - Review the craft only at the level that changes the decision; do
   not rewrite the specialist's work.

@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { cardFindings, fillTyped, MEND, meaningRead,
 } from './lib/card-meaning.mjs';
 import { runCards } from './lib/cards-run.mjs';
+import { lastRead } from './lib/cards-review.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
 import { batchesOf, sectionsOf } from './lib/rule-sections.mjs';
 import { draftCards } from './lib/concept-cards.mjs';
@@ -176,3 +177,31 @@ test('90 holds for what is shown: a card that falls is replaced', async () => {
   assert.ok(r.judgeDropped.some((x) => x.id === victim.id));
   assert.ok(r.replaced.some((x) => x.out === victim.id));
 });
+
+/** The reader above, and a plain word for each seat of its talk. */
+const talking = (asked, mends) => async (q) => (/^Talk\./.test(q.system)
+  ? { model: q.model, text: '{"words":"I hear it; the card falls."}' }
+  : mends ? reader(asked)(q)
+    : /^Rule read/.test(q.system) ? reader(asked)(q)
+      : { model: q.model, text: JSON.stringify({ card: JSON.parse(
+        /\{[\s\S]*?\n?\}(?=\n\n## What)/.exec(q.task)[0]) }) });
+
+test('5dg: no card falls to a read without a confirmed talk', async () => {
+  const { o, d, card } = await one();
+  const got = await meaningRead(o, [card],
+    { ...d, ask: talking([], false) }, SEAT, { rounds: 0 });
+  assert.equal(got.dropped.length, 1);
+  const [talk] = got.records['card-b-1'].talks;
+  assert.equal(talk.state, 'confirmed');
+  assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
+});
+
+test('5dg: the last read is a talk, and its mended card goes on',
+  async () => {
+    const { o, d, card } = await one();
+    const rec = { gateDropped: [], ruleReads: {}, costUsd: 0 };
+    const out = await lastRead(o, [{ card }],
+      { ...d, ask: talking([], true) }, rec);
+    assert.doesNotMatch(out[0].card.lead, /Smart modules/);
+    assert.equal(rec.ruleReads['card-b-1'].talks[0].state, 'confirmed');
+  });

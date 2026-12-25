@@ -58,7 +58,7 @@ What you could not see or measure is written "not checked".
 ## Reviews and the call forms
 
 Only the catalogue's reviewers review; you record a review only for
-a task the host gives you. After two returns the signer decides
+a task the host gives you. After three returns the signer decides
 alone. A `release_request` names its `ref`. A `done` carries a `ref`
 only to what the task made, and a note saying any class is "not in
 the product". A Hand-off row holds no condition; `by` is a date or absent.

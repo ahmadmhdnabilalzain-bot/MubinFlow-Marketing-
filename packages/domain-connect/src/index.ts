@@ -50,7 +50,7 @@ export {
 } from "./guide-draft";
 export {
   marketingKeptGuides, marketingGuideSentence, marketingNeedGuide,
-  MARKETING_GUIDE_ROUNDS, MARKETING_GUIDE_SENTENCES,
+  MARKETING_GUIDE_SENTENCES,
 } from "./guide-task";
 export type { NeedGuide } from "./guide-task";
 export { marketingGuideProblems } from "./guide-check";

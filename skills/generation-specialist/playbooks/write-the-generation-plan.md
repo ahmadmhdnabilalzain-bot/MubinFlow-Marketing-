@@ -171,7 +171,7 @@ total within reserve; no asset asks for words.
 ## Output
 
 A `generation-plan`, signed off by the Creative Director agent after the
-Quality Reviewer's review. After two
+Quality Reviewer's review. After three
 returns the signer decides alone. The final `task_update` `done` carries
 the `ref` of the plan made, never of a brief read, and a `note`. A
 request the product never does (words on screen, a face without consent)

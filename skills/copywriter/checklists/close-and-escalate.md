@@ -43,7 +43,7 @@ task note or the deliverable's open items.
 
 ## Review and what cannot be checked
 - Only the reviewers the catalogue names review the piece; you
-  record a review only for a task the host gives you. After two
+  record a review only for a task the host gives you. After three
   returns the signer decides alone.
 - What cannot be seen or heard is written "not checked": spoken
   timing, a read-aloud, a voice-over. An automated read-back is

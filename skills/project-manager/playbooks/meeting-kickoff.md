@@ -89,8 +89,8 @@ every clash named in Round 1 has a fix or an owner for finding one.
   `account-manager` (a client date). Do not absorb it.
 - Attendees disagree on a date: take the later date into the plan,
   with the earlier as a stretch. Record the dissent.
-- Two rounds finished, a decision still missing: it becomes an action
-  for its owner with a date, not a third round.
+- Three rounds finished, a decision still missing: the manager above
+  both rules, both confirm, and it becomes an action with a date.
 
 ## Quality gate
 

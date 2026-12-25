@@ -1,9 +1,10 @@
 // Building the guide of one provider (LEDGER 4mb): the web developer
 // drafts it from the provider's own help pages; a second agent, the
 // roster's reviewer of a build, checks every step against the page it
-// cites; a failed check goes back to the drafter, at most two rounds,
+// cites; a failed check goes back to the drafter, for three rounds,
 // then the task is held for the operator. Only a checked guide is
 // kept, and it is then served by `marketingSetupGuide`.
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import type {
   MarketingGuideCheck, MarketingGuideDraft, MarketingGuideTask,
 } from "@payroll/contract";
@@ -12,7 +13,6 @@ import {
   MARKETING_BUILD_REVIEWER, type MarketingAnswer, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import { marketingGuideProblems, type GuidePage } from "./guide-check";
-import { MARKETING_GUIDE_ROUNDS } from "./guide-task";
 
 /** What the drafter is given and what it hands back: the guide and
  * the pages it read to write it. */
@@ -76,7 +76,7 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
   };
   let findings = task.checks.at(-1)?.steps.filter((s) => !s.ok)
     .map((s) => `${s.id}: ${s.note}`) ?? [];
-  while (task.rounds < MARKETING_GUIDE_ROUNDS) {
+  while (task.rounds < MARKETING_TALK_ROUNDS) {
     const round = task.rounds + 1;
     const made = await d.drafter({ provider: task.provider,
       providerId, domain: task.domain, round, findings, previous: task.draft })

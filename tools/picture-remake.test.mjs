@@ -224,3 +224,33 @@ test('only a composition with no picture is signed without a review', () => {
   assert.equal(sign({ ...first, composed: true }), false);
   assert.equal(sign({ ...first, files: [note] }), false);
 });
+
+test('5dg: the picture step\'s second read ends on a confirmed talk',
+  async () => {
+    const { dir, file, first } = scratch();
+    const asked = [];
+    const talkAsk = async (i) => {
+      asked.push(`${i.kind}:${i.seat}`);
+      return i.kind === 'confirm' ? { settled: true,
+        words: 'I take the step without the picture.' }
+        : { words: `My ${i.kind}.` };
+    };
+    const secondRead = async () => ({ road: 'another-road',
+      words: 'Show the room, not the sky.' });
+    let n = 0;
+    const make = async () => ({ records: [{ ...first,
+      ...made(dir, 1, `s${n += 1}.png`) }] });
+    let r;
+    for (let pass = 0; pass < 4; pass += 1) {
+      r = await refusedPass(file, { make, secondRead, talkAsk });
+    }
+    assert.deepEqual(r, { ok: true, composed: true });
+    const talk = JSON.parse(fs.readFileSync(file)).talks
+      .find((t) => t.id.startsWith(`second-read:${STEP}:`));
+    assert.equal(talk.asker, 'creative-director');
+    assert.equal(talk.to, 'generation-specialist');
+    assert.equal(talk.state, 'confirmed');
+    assert.match(talk.question, /Show the room/);
+    assert.ok(asked.includes('confirm:creative-director')
+      || asked.includes('have:creative-director'), asked.join());
+  });

@@ -8,9 +8,10 @@ import type {
   MarketingSignoffDecideInput,
 } from "@payroll/contract";
 import {
-  MARKETING_RETURNS_TO_LEAD, marketingCarryOver, marketingChangedSections,
+  marketingCarryOver, marketingChangedSections,
   marketingStrayAnswers, marketingUnanswered,
 } from "@payroll/engine/marketing";
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingToolEscalate } from "./toolhost-misc";
 import { marketingFindDoc } from "./toolhost-moves";
@@ -58,7 +59,7 @@ export async function marketingThirdReturn(env: MarketingToolEnv,
   const got = await marketingFindDoc(env.ports.store, env.run.client,
     i.ref, env.run.step);
   if (!got || (got.record.envelope.returns ?? 0)
-    < MARKETING_RETURNS_TO_LEAD) return null;
+    < MARKETING_TALK_ROUNDS) return null;
   const lead = MARKETING_AGENTS.find((a) => a.id === env.run.agent)
     ?.reportsTo ?? null;
   const r = await marketingToolEscalate(env, { client: env.run.client,

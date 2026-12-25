@@ -21,12 +21,13 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
-import { answerRead, hearRead, openReads, raiseRead, READ_ROUNDS }
+import { answerRead, hearRead, openReads, raiseRead }
   from "./rule-talks.mjs";
+import { MARKETING_TALK_ROUNDS as TALK }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 export { parseRead };
 export const ROUNDS = 2;
-export { READ_ROUNDS };
 export const SYSTEM = "Rule read. You did not write this piece. Read the "
   + "numbered rule sections below line by line and judge each draft by "
   + "meaning, in context; a word alone is never a fault. Answer one JSON "
@@ -162,12 +163,10 @@ export async function mendRound(o) {
   const state = new Map(o.drafts.map((d) => [d.id, { rounds: 0,
     history: [], talks: [], draft: { ...d, notes: d.notes ?? [],
       by: d.by ?? o.role ?? "copywriter" } }]));
-  const rounds = o.rounds ?? READ_ROUNDS;
   const all = () => [...state.values()].map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
-  // a reading that mends nothing (rounds 0) opens no talk of its own
-  for (const s of rounds ? toMend(state) : []) await raiseRead(o, s);
-  for (let n = 0; n < rounds && toMend(state).length; n += 1) {
+  for (const s of toMend(state)) await raiseRead(o, s);
+  for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
   return new Map([...state].map(([id, s]) => [id,

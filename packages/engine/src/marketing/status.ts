@@ -74,7 +74,7 @@ function review(c: Ctx, m: Move<"review">): Out {
   return bad ?? marketingReviewPoints(c, m);
 }
 
-/** The signer decides; after two returns a seat above the signer in the
+/** The signer decides; after three returns a seat above the signer in the
  * org chart may decide instead. Never a person (LEDGER 4rd, 4qp). */
 function decider(c: Ctx, by: MarketingAgentId): Out | null {
   if (c.env.status !== "in-review") return wrongStatus(c, "be decided");
@@ -82,12 +82,12 @@ function decider(c: Ctx, by: MarketingAgentId): Out | null {
   const senior = marketingSignerOnly(c.env)
     && marketingSeatsAbove(c.entry.signOff).includes(by);
   return senior ? null : no("wrong-actor",
-    "Only the signer decides on the document, or after two returns the "
+    "Only the signer decides on the document, or after three returns "
     + "seat above the signer.");
 }
 
 /** What the reviewers owe a sign-off: every required review, each one
- * agreeing. After two returns the reviewers are not asked again: only
+ * agreeing. After three returns the reviewers are not asked again: only
  * the Arabic editor's review stands, where the host needs it. */
 function reviewsProblem(c: Ctx): Out | null {
   const have = c.env.reviews.map((r) => r.by);

@@ -11,8 +11,6 @@ import {
 import { marketingProviderId, marketingSetupGuide } from "./guide";
 import type { Guide, Lang } from "./guide-types";
 
-/** The two rounds the drafter and the checker get (LEDGER 4mb). */
-export const MARKETING_GUIDE_ROUNDS = 2;
 
 /** What the client reads while their guide is made or held. The
  * Arabic is fixed text: it is served only once the Arabic gate has

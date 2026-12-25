@@ -91,7 +91,7 @@ Send the whole set back, not one concept, when three or more fail
 the same test: the cause is upstream (a missing business read, or
 the maker was shaped by rules before making). Say so in the note.
 
-Limit the loop: two rounds of send-backs per set. If round two still
+Limit the loop: three rounds of send-backs per set. If round three still
 fails the five-second test, escalate to the Managing Director with
 the fresh-chat comparison attached.
 

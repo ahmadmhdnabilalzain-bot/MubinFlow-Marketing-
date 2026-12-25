@@ -172,7 +172,7 @@ File: playbooks/design-to-dev-handoff.md
 ### Q18
 How many review rounds, and how is feedback written to a junior?
 
-Expected: At most two rounds; each finding states where, what, why and the
+Expected: At most three rounds; each finding states where, what, why and the
   fix, with the reason.
 
 File: checklists/design-review.md

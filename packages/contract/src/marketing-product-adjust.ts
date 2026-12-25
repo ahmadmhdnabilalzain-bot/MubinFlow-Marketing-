@@ -5,6 +5,7 @@
 // agent from the provider's own help pages and checked by a second
 // agent; only a checked guide is kept for the next client.
 import { z } from "zod";
+import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { MARKETING_RUNAWAY_CHARS, Timestamp, text }
   from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
@@ -73,7 +74,7 @@ export type MarketingGuideDraft = z.infer<typeof MarketingGuideDraft>;
 
 /** The second agent's verdict on each step against its cited page. */
 export const MarketingGuideCheck = z.strictObject({
-  round: z.number().int().min(1).max(2), by: text(1, 60),
+  round: z.number().int().min(1).max(MARKETING_TALK_ROUNDS), by: text(1, 60),
   passed: z.boolean(),
   steps: z.array(z.strictObject({ id: boundedText(1, 60, "id"), ok: z.boolean(),
     note: text(1, 400) })),
@@ -85,7 +86,7 @@ export const MARKETING_GUIDE_TASK_STATES = ["drafting", "checked",
   "held"] as const;
 
 /** The task of building the guide of one provider for one job. Key:
- * job and provider. `held` means two rounds did not pass: the
+ * job and provider. `held` means three rounds did not pass: the
  * operator decides. */
 export const MarketingGuideTask = z.strictObject({
   client: MarketingClientId,
@@ -94,10 +95,10 @@ export const MarketingGuideTask = z.strictObject({
     .regex(/^[a-z0-9][a-z0-9-]{0,40}$/),
   domain: boundedText(3, 253, "standard"),
   state: z.enum(MARKETING_GUIDE_TASK_STATES),
-  rounds: z.number().int().min(0).max(2),
+  rounds: z.number().int().min(0).max(MARKETING_TALK_ROUNDS),
   draft: MarketingGuideDraft.optional(),
-  // bound: rule: 4qr, two revision rounds
-  checks: z.array(MarketingGuideCheck).max(2),
+  // bound: rule: 5dg, one check a round
+  checks: z.array(MarketingGuideCheck).max(MARKETING_TALK_ROUNDS),
   openedAt: Timestamp, closedAt: Timestamp.optional(),
   heldBecause: text(1, 600).optional(),
 });

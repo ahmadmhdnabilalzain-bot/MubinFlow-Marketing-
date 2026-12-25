@@ -6,6 +6,7 @@ import type {
   MarketingEnvelope, MarketingLedgerPoint, MarketingPoint,
   MarketingPointClose,
 } from "@payroll/contract";
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { done, no } from "./status-core";
 import type { MarketingMoveContext as Ctx, Out } from "./status-core";
 import type { MarketingMove } from "./status-moves";
@@ -13,10 +14,6 @@ import type { MarketingMove } from "./status-moves";
 type Review = Extract<MarketingMove, { kind: "review" }>;
 type Ledger = readonly MarketingLedgerPoint[];
 
-/** The returns after which the next step is the signer's alone. */
-export const MARKETING_RETURNS_TO_SIGNER = 2;
-/** The return that raises an escalation to the signer's lead. */
-export const MARKETING_RETURNS_TO_LEAD = 3;
 /** The grounds on which a new blocking point may stand after round one. */
 const LATER = ["fact", "rule", "revision"];
 
@@ -26,7 +23,7 @@ export const marketingLaterRound = (e: MarketingEnvelope): boolean =>
 
 /** Whether the next step of this version is the signer's alone. */
 export const marketingSignerOnly = (e: { returns?: number | undefined }) =>
-  (e.returns ?? 0) >= MARKETING_RETURNS_TO_SIGNER;
+  (e.returns ?? 0) >= MARKETING_TALK_ROUNDS;
 
 const isOpen = (p: MarketingLedgerPoint) => p.state === "open";
 

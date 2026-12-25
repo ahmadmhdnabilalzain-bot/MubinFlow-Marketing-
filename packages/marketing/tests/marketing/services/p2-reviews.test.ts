@@ -2,7 +2,7 @@
 // of a paper with several reviewers (the win-plan: the recommendation
 // has the strategist alone) review one document; points are data; a
 // reviewer answers for its own earlier points; the maker answers every
-// point and note; the signer decides after two returns; reviewers who
+// point and note; the signer decides after three returns; reviewers who
 // agreed and whose part is untouched are not asked again.
 import { describe, expect, it } from "vitest";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
@@ -185,14 +185,20 @@ describe("a point kept not fixed twice", () => {
         [{ item: "The figure still has no basis", owner: MAKER }],
         ["s1-1"]);
       await revise(r, 2, [SUM], ["k1", "s2-1"]);
-      const three = await env(r, 3);
-      expect(three.returns).toBe(2);
-      expect(await stepsOf(r)).toEqual(["sign-off managing-director v3"]);
+      // Two returns: the reviewers are still asked, a third round.
+      for (const w of WHO) {
+        const own = w === WHO[0];
+        expect((await review(r, w, 3, { touches: [SUM],
+          ...(own ? { closes: [{ point: "k1", how: "not-fixed" }] }
+            : {}) })).ok).toBe(true);
+      }
       expect((await decide(r, 3, "return", [{ item: "Fix k1 first",
         owner: MAKER }], ["s2-1"])).ok).toBe(true);
       const l = await r.ports.notify.list(CLIENT, { kind: "operator" });
       expect(l.ok && l.items.length).toBeGreaterThan(0);
-      expect((await env(r, 3)).returns).toBe(3);
+      await revise(r, 3, [SUM], ["k1", "s3-1"]);
+      expect((await env(r, 4)).returns).toBe(3);
+      expect(await stepsOf(r)).toEqual(["sign-off managing-director v4"]);
     }, 120_000);
 });
 

@@ -50,7 +50,7 @@ frame.
       written.
 - [ ] No request was made outside a signed asset.
 - [ ] Only a reviewer the catalogue names records a review, and only
-      for a task the host gave; after two returns the signer decides.
+      for a task the host gave; after three returns the signer decides.
 - [ ] What cannot be seen or heard (faces, text under motion, sound) is
       written "not checked"; an automated read-back is not a look.
 - [ ] The reviewer did not repair the shot: a fault is written up and
