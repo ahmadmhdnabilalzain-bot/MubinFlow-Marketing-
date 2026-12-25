@@ -226,8 +226,17 @@ export interface AdsPorts {
   run: AdsRunPort; replies: AdsRepliesPort;
   maySpend(client: string, order: string, step: string): Promise<AdsMoney>;
   /** The ads specialist's click cap for one line of a plan. */
-  bid?(client: string, order: string, line: AdsPlatformPlan):
+  bid?(client: string, order: string, line: AdsPlatformPlan,
+    note?: string):
   Promise<AdsBid>;
+  /** A seat's answer on a click cap: the lead's, the specialist's or
+   * the manager's. `yes` is absent where it said neither. */
+  capSeat?(client: string, order: string, ask: CapAsk):
+    Promise<{ yes?: boolean; words: string }>;
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }
+
+/** One asking about a click cap; `flag` is the word the answer takes. */
+export type CapAsk = { role: string; question: string; material: string;
+  flag: "confirmed" | "stands" };

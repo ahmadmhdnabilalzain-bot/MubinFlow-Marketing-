@@ -19,28 +19,31 @@ export async function setBids(r: AdsRun, plan: AdsPlan): Promise<void> {
   }
 }
 
-async function bidOf(r: AdsRun, line: AdsPlatformPlan) {
+/** The specialist's cap for one plan line; `note` is what was said
+ * against the last one in round `round`, and asks for another. */
+export async function bidOf(r: AdsRun, line: AdsPlatformPlan,
+  note?: string, round = 0) {
   if (!r.p.bid) throw new Error("no ads specialist is joined to set "
     + "the click cap");
   const f = r.cfg.form;
   const key = JSON.stringify([line.dailyAed, f.goal, f.emirates,
-    f.languages]);
+    f.languages, ...(note ? [round, note] : [])]);
   const bids = r.s.bids ??= {};
-  const was = bids[line.platform]?.key === key
-    ? bids[line.platform] : undefined;
+  const slot = note ? `${line.platform}:again` : line.platform;
+  const was = bids[slot]?.key === key ? bids[slot] : undefined;
   if (was?.said) return was.said;
   // a new build of ours, or a word from the client, opens it again
   const mark = await changeMark(r.e, r.client);
   const tries = was?.mark === mark ? was.tries : 0;
   if (tries >= ASKS) throw new Error("the ads specialist was asked "
     + `${ASKS} times and gave no click cap that can be used`);
-  const asked = bids[line.platform] = { key, mark, tries: tries + 1 };
-  const said = await r.p.bid(r.client, r.order, line);
+  const asked = bids[slot] = { key, mark, tries: tries + 1 };
+  const said = await r.p.bid(r.client, r.order, line, note);
   if (!(said.aed > 0) || said.aed > line.dailyAed || !said.why.trim()) {
     throw new Error("the click cap the ads specialist gave cannot be "
       + "used: it needs a figure within the daily budget and a reason");
   }
   const kept = { aed: said.aed, why: said.why.trim() };
-  bids[line.platform] = { ...asked, said: kept };
+  bids[slot] = { ...asked, said: kept };
   return kept;
 }

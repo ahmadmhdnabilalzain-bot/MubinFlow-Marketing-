@@ -46,7 +46,7 @@ import {
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
 import { askOf, decideOf, readerOf } from "./model-ask";
-import { bidderOf } from "./ads-bidder";
+import { bidderOf, capSeatOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -336,6 +336,9 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const decide = s.ask !== undefined ? s.ask : await decideOf(
     process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
       service: "paid-social", decision: "click-cap" }).catch(() => null);
+  const seat = s.ask !== undefined ? s.ask : await readerOf(process.env, {
+    job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
+    service: "paid-social", channel: "click-cap" }).catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
@@ -344,6 +347,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
     accounts: google.accounts,
     bid: bidderOf(decide, (o) => forms.read(o)),
+    ...(seat ? { capSeat: capSeatOf(seat) } : {}),
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: google.writers, run: google.run, replies,
