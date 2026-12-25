@@ -29,6 +29,11 @@ export function standInSeat(log, dieAt = null) {
     if (step === dieAt) throw new Error(`the process died at ${step}`);
     log.push(step);
     if (step === 'headline-ar') return json({ arabic: AR });
+    // the producer's own sentence on each document it built from
+    if (step.startsWith('used-')) {
+      return json(Object.fromEntries([...task.matchAll(/^## (\S+@\d+)$/gm)]
+        .map(([, at]) => [at, { words: `I built on what ${at} states.` }])));
+    }
     if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
     if (step.startsWith('answers-')) return json(answersTo(task));
     if (step.startsWith('restate-')) return json({ text: restated(task) });

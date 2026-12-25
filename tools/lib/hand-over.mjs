@@ -84,7 +84,7 @@ function textOf(dir, doc) {
 const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');
 
 /** A seat's own call, on its own model and instructions, metered. */
-function seatCall(c, agent, task) {
+export function seatCall(c, agent, task) {
   const model = read('org/runtime.json').models[agent];
   return withUsage({ job: c.job, root: c.jobsRoot, step: 'hand-over',
     role: agent, service: c.service }, () => withOrderFile(c.file,

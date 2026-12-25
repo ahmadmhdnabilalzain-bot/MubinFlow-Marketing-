@@ -170,6 +170,9 @@ export const thrown: string[] = [];
 /** What the flow's own `step` and `build` refused: none now (WL-5). */
 export const refusals: string[] = [];
 
+const SETTLED = JSON.stringify({ settled: true,
+  words: "I have it and build the picture on it." });
+
 /** The seats of the makers at their edge (4sm): the model's and the
  * picture model's answers are recorded; the makers, their gates and
  * their filing are the production ones, wired by `wiringOf`. */
@@ -197,8 +200,11 @@ export function websiteSeams(card?: { order(): string;
     ask: stepAsk(async (r: { system: string; unit?: string;
       task: string }) => planningSaid(r) ?? (r.unit ? designSaid({
       unit: r.unit, task: r.task, model: "claude-sonnet-5-6" }) : {
-        text: /"routes"/.test(r.task) ? RICH
-          : /Web Developer/.test(r.system) ? PAGE : "a prompt",
+        // a talk asks for its yes or no in words: answered as asked,
+        // whatever the material it quotes says
+        text: r.task.includes('{"settled":true|false') ? SETTLED
+          : /"routes"/.test(r.task) ? RICH
+            : /Web Developer/.test(r.system) ? PAGE : "a prompt",
         costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
     // the planning agent answers as a real one; the browser tries of the
