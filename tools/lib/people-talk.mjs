@@ -2,7 +2,9 @@
 // take, the maker's next take, and only the judge's own reading of it
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
+import { ruledText, waits } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
@@ -13,6 +15,10 @@ import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';
+import { holds } from './talk-say.mjs';
+import { heldError } from './held-row.mjs';
+import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
+  from './people-takes.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -20,6 +26,17 @@ const NOBODY = 'This picture was asked with nobody and no part of a person '
   + 'in it.';
 const RULING = ' A refused take is never shown, whatever you rule: say '
   + 'what is made in its place.';
+// only a no of taste is the manager's to lift
+const TASTE = ' The judge refuses for a matter of taste only: you may let '
+  + 'the take stand.';
+const CLASS = 'In the same object give "taste": true only where your no is '
+  + 'a matter of taste; false where it is about anyone\'s age, consent, a '
+  + 'stock face, or a person or part of one in the picture.';
+const lookOf = (text) => {
+  const v = verdictOf(text);
+  return { believed: v.settled, words: v.words,
+    taste: JSON.parse(/\{[\s\S]*\}/.exec(text)[0]).taste === true };
+};
 const refusal = (t) => t.turns.findLast((x) => x.kind === 'again'
   || x.kind === 'ask')?.text ?? t.question;
 const hash = (x) => createHash('sha256').update(x).digest('hex')
@@ -28,8 +45,8 @@ const stores = new Map();
 
 /** The ruling's words where the work does not stand and no take has been
  * made under it yet: the next paid take does what they say. */
-const ordered = (t) => (t?.stands === false && !t.acted
-  ? t.turns.findLast((x) => x.kind === 'ruling').text : undefined);
+const ordered = (t) => (t && waits(t)
+  ? ruledText(t) : undefined);
 /** The take the ruling asks for is made outside the talk. */
 const later = async () => LATER;
 
@@ -48,7 +65,7 @@ export function storeOf(dir) {
   return stores.get(file);
 }
 
-/** `heard({ key, verdict, bytes })` after each reading of a take,
+/** `heard({ key, verdict, bytes, carried })` after each reading of a take,
  * `replaced({ key, by })` where another take serves in its place. */
 export function peopleTalks({ job, dir, ask }) {
   const store = storeOf(dir);
@@ -62,8 +79,8 @@ export function peopleTalks({ job, dir, ask }) {
     return askedTwice(async () => (await door({ model: s.model,
       system: s.system, task: 'You looked at a picture and '
       + `${believed ? 'accept' : 'refuse'} it`
-      + `${youngest ? ` (youngest seen: ${youngest})` : ''}. Say so in one `
-      + 'line.' })).text, (text) => {
+      + `${youngest ? ` (youngest seen: ${youngest})` : ''}. Say so. ${
+        holds('work').replace('"words"', 'your reply')}` })).text, (text) => {
       if (!text?.trim()) throw new Error('talk: the judge gave no words');
       return text.trim();
     });
@@ -78,8 +95,40 @@ export function peopleTalks({ job, dir, ask }) {
       || await judgeLine(verdict);
     return { settled: false, words };
   };
-  const spec = (id, about) => ({ id, channel: 'people-judge', opener: JUDGE,
-    answerer: MAKER, about, save: store.save, ...seats });
+  const spec = (id, about, refusal = store.talks.find((t) => t.id === id)
+    ?.work?.refusal) => ({ id, channel: 'people-judge', opener: JUDGE,
+    answerer: MAKER, about, save: store.save,
+    ...(refusal === 'taste' ? doorSeats(door, TASTE) : seats),
+    // the class of the last no is kept on the talk's record
+    ...(refusal && { work: () => ({ refusal }) }) });
+  const how = (base) => 'no further take is bought; a person may release '
+    + `one in people/releases.json: {"talk": "${base}", "by": "...", `
+    + '"on": "..."}';
+  /** Two refused takes in all (4k), and one for each a person released. */
+  const usedUp = (base) => ruledRefusals(dir, base).length
+    >= 2 + releasesOf(dir, base).length;
+  /** Ends the run once the takes made on a ruling are used up. */
+  const holdSpent = (base) => {
+    const t = talksUnder(store.talks, base).at(-1);
+    if (!ordered(t) || !usedUp(base)) return;
+    const why = 'the work is still refused after two takes made on the '
+      + `ruling: ${ruledRefusals(dir, base).at(-1).words}`;
+    throw heldError(tellHeld(dir, base, why, job), how(base));
+  };
+  /** A take made on the ruling acts it only on the judge's own yes. */
+  const judgeRuled = async (due, verdict, version, base) => {
+    const got = await reading(verdict, due);
+    if (got.settled) {
+      const acted = await settle(store.talks, { ...spec(due.id,
+        due.question), act: async () => ({ words: got.words,
+        event: `${versionTag(version)} A take made after the ruling `
+          + 'was accepted.' }) });
+      if (!acted.acted) throw new Error(`talk ${due.id}: not acted on`);
+      return true;
+    }
+    refuseRuled(dir, base, version, got.words);
+    return false;
+  };
   return {
     /** Why takes under these keys still hold the work. */
     problems: (keys) => talkProblems(keys.flatMap((k) =>
@@ -87,29 +136,59 @@ export function peopleTalks({ job, dir, ask }) {
     /** The judge's own reading of a take asked with nobody in it. */
     async looks(bytes) {
       const s = await agentSeat(JUDGE);
-      const v = await askedTwice(async () => (await door({ model: s.model,
+      return askedTwice(async () => (await door({ model: s.model,
         system: s.system, files: [{ name: 'frame.png', bytes }],
-        task: `${NOBODY}\n\n${TALK_FORM.confirm}` })).text, verdictOf);
-      return { believed: v.settled, words: v.words };
+        task: `${NOBODY}\n\n${TALK_FORM.confirm} ${CLASS}` })).text,
+      lookOf);
     },
-    async heard({ key, verdict, bytes }) {
+    /** The ruling on this work, where there was one. */
+    ruledOn(key) {
+      const t = talksUnder(store.talks, idOf(key)).at(-1);
+      const words = t?.turns.findLast((x) => x.kind === 'ruling')?.text;
+      return words && { stands: t.stands === true, words };
+    },
+    /** What holds the next take of this work: the ruling's words still to
+     * be carried out, the takes a person released, and how to release. */
+    gate(key) {
+      const base = idOf(key);
+      const rows = releasesOf(dir, base);
+      const t = talksUnder(store.talks, base).at(-1);
+      return { order: ordered(t), releases: rows.length,
+        spent: Boolean(ordered(t)) && usedUp(base),
+        kinds: rows.map((r) => r.take ?? 'change'), how: how(base) };
+    },
+    /** Tells the Account Manager, once, why this work is held. */
+    told: ({ key, why }) => tellHeld(dir, idOf(key), why,
+      job),
+    async heard({ key, verdict, bytes, carried }) {
       const version = hash(bytes);
       const base = idOf(key);
       const tag = versionTag(version);
       let { id, open } = talkFor(store.talks, base, version);
       const due = talksUnder(store.talks, base).at(-1);
       if (ordered(due)) {
-        if (spokeOf(due, version)) return ordered(due);
-        const acted = await settle(store.talks, { ...spec(due.id,
-          due.question), act: async () => ({ event: `${tag} A take made `
-          + 'after the ruling was handed over.' }) });
-        if (!acted.acted) throw new Error(`talk ${due.id}: not acted on`);
+        // only a take whose writer had the ruling's words is its act; a
+        // caller that says nothing of it (a film's shot) is not held to it
+        // nor is a take already read: a filed one read again on a rerun
+        // a take already judged on the ruling is not judged again
+        if (talksUnder(store.talks, base).some((x) => spokeOf(x, version))
+          || ruledRefusals(dir, base).some((x) => x.version === version)
+          || (carried !== undefined && carried !== ordered(due))) {
+          holdSpent(base);
+          return ordered(due);
+        }
+        if (!await judgeRuled(due, verdict, version, base)) {
+          holdSpent(base);
+          return ordered(due);
+        }
         id = `${base}#${talksUnder(store.talks, base).length + 1}`;
         open = false;
       }
       if (verdict.believed && !open) return undefined;
+      const refusal = verdict.taste === undefined || verdict.believed
+        ? undefined : verdict.taste ? 'taste' : 'hard';
       const t = await settleSoFar(store.talks, { ...spec(id,
-        `${tag} A take was handed over to be judged.`),
+        `${tag} A take was handed over to be judged.`, refusal),
       event: 'opener', again: handed(version), act: later,
       read: (t) => reading(verdict, t) });
       return ordered(t);
@@ -134,15 +213,16 @@ export function peopleTalks({ job, dir, ask }) {
         return (await door({ model: s.model, system: s.system,
           task: `The judge refused a take: ${refusal(t)}\n${event}\n`
             + (order ? `The manager ruled: ${order}\n` : '')
-            + 'Answer in one line.' })).text;
+            + holds('answer') })).text;
       };
       return settle(store.talks, { ...spec(id, had.question),
         act: async (order, t) => ({ event, words: await say(t, order) }),
         read: async (t) => jsonOf((await door({ model:
           modelOfAgent(JUDGE), task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
-          + '"one line"}.' })).text, 'the judge\'s word'),
-        again: (_, t) => say(t) });
+          + `"…"}. ${holds('approval', 'change')}` })).text,
+          'the judge\'s word'),
+        again: (_, now) => say(now) });
     },
   };
 }

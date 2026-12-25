@@ -36884,6 +36884,7 @@
    ]
   },
   {
+<<<<<<< HEAD
    "id": "org/talk-channels.json:423",
    "file": "org/talk-channels.json",
    "line": 423,
@@ -36904,6 +36905,11 @@
    "id": "org/talk-channels.json:1026",
    "file": "org/talk-channels.json",
    "line": 1026,
+=======
+   "id": "org/talk-channels.json:1014",
+   "file": "org/talk-channels.json",
+   "line": 1014,
+>>>>>>> origin/claude/w-closed-loop
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36919,9 +36925,15 @@
    ]
   },
   {
+<<<<<<< HEAD
    "id": "org/talk-channels.json:1132",
    "file": "org/talk-channels.json",
    "line": 1132,
+=======
+   "id": "org/talk-channels.json:1120",
+   "file": "org/talk-channels.json",
+   "line": 1120,
+>>>>>>> origin/claude/w-closed-loop
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","

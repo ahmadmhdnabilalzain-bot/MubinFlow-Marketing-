@@ -2,6 +2,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
+import { counted } from './calls.mjs';
 import { matrix, ok, run, seats } from './approval-kit.mjs';
 
 const ROW = { kind: 'sign-off', role: 'creative-director',
@@ -18,9 +19,15 @@ export default async function probe() {
   const good = [];
   await run({ talks: good,
     ask: seats({ 'creative-director': [ask2, ok] }) });
-  // four asks: the third unsettled answer goes up
+  // four asks: the third unsettled answer goes up; told a ruling, the maker
+  // of the document changes it
+  let doc = 'the first draft';
+  const write = counted(async (_who, why) => (why.length
+    ? 'the draft, reworked' : 'the first draft'));
+  await write('copywriter', []);
   const never = [];
-  await run({ talks: never,
+  await run({ talks: never, work: () => doc,
+    rework: async (_a, why) => { doc = await write('copywriter', why); },
     ask: seats({ 'creative-director': [ask2, ask2, ask2, ask2, ok] }) });
   return { block: trailProblems({ talks: open }, ROW, matrix),
     confirmed: good[0], third: never[0] };

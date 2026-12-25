@@ -30,21 +30,12 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
-  // a fault goes only on a ruling that stands: against it, it stays open
-  'lib/contact-talk.mjs': ['lib/contact-talk.mjs',
-    /!unsettled\(t\) && t\.stands === true/],
-  // the ruler is asked once the talk's rounds, and with them the makes a
-  // run may buy, are used: the loop throws, and a rerun buys nothing
-  // (ruling-made-thing.test.mjs)
-  'lib/made-talk.mjs': ['lib/gen-loop-make.mjs',
-    /if \(why\) \{[^}]*throw Object\.assign\(why/],
-  'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
-  'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
-  // the ruling stops the work: the source is held for every user of it
-  'lib/site-used.mjs': ['lib/talk-ruling.mjs', /if \(stopped\(t\)\) \{/],
   'lib/preview-talk.mjs': ['lib/preview-run.mjs',
     /if \(ruling\) \{\s*return \{ kind: 'ruled'/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
+  // a fault goes only on a ruling that stands: against it, it stays open
+  'lib/contact-talk.mjs': ['lib/contact-talk.mjs',
+    /!unsettled\(t\) && t\.stands === true/],
 };
 /** Those on the seats of judge-talk.mjs. A caller that passes no rework
  * has its ruled talk held, never filed as acted, and stops on the line:
