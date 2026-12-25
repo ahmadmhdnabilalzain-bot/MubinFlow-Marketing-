@@ -24,11 +24,12 @@ export default async function probe() {
   await sop({ talks: good,
     ask: seats({ 'managing-director': [back, back, back, ok] }) });
   const never = [];
-  const over = (o) => sop({ talks: never,
-    ask: seats({ 'managing-director': [back] }), ...o });
-  // the next run counts the returns on file, as the real command does
-  await step(() => over(), heldWords(never),
-    () => over({ prior: () => 3 }));
+  const over = (says, o) => sop({ talks: never,
+    ask: seats({ 'managing-director': says }), ...o });
+  // the next run counts the returns on file, as the real command does; the
+  // director, with the ruling had, then passes the document
+  await step(() => over([back]), heldWords(never),
+    () => over([ok], { prior: () => 3 }));
   const of = (t) => t.find((x) => x.channel === 'second-read');
   // the second read's talk alone: no other open talk may hold for it
   return { block: trailProblems({ talks: [of(open)] }, ROW, matrix),
