@@ -40,6 +40,8 @@ const today = () => new Date().toISOString().slice(0, 10);
 export function workdir(name) {
   const dir = tempDir(`make-${name}-`);
   const jobs = path.join(dir, 'jobs');
+  // stand-in calls cost nothing: their lines stay out of spend/
+  process.env.MF_SPEND_ROOT ??= path.join(dir, 'spend');
   fs.mkdirSync(path.join(jobs, 'internal', 'INT-make-test'),
     { recursive: true });
   plantBrief(jobs, 'demo-bakery-site');
