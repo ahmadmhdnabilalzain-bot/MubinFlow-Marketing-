@@ -14,7 +14,6 @@ import {
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
-import { marketingToldCut } from "./told-cut";
 import {
   marketingFloorTalk, marketingFloorTalkId, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
@@ -43,7 +42,7 @@ export type MarketingEffectPairInput = {
 
 /** A reason as lines of at most 76 characters (the repository keeps
  * every line of every file short), in the judge's words. */
-const Reason = z.array(z.string().min(1).max(76)).min(1).max(12);
+const Reason = z.array(z.string().min(1).max(76)).min(1);
 export const MarketingEffectPairVerdict = z.strictObject({
   effect: z.string().min(1), round: z.number().int().min(1),
   rival: z.strictObject({ id: z.string().min(1), name: z.string().min(1),
@@ -99,8 +98,8 @@ export function marketingEffectPairTask(files: Record<"A" | "B", string[]>):
     + "originality (how far it goes beyond what is common). Judge only "
     + "what you see, and use the whole scale: a good piece is 7, an "
     + "award-winning one 9. Reply with one JSON object only: "
-    + `{"A": {${form}, "reason": "one or two sentences"}, "B": {...}, `
-    + '"verdict": "one sentence on which is better and why"}.'].join("\n");
+    + `{"A": {${form}, "reason": "your whole reason"}, "B": {...}, `
+    + '"verdict": "which is better and why, in full"}.'].join("\n");
 }
 
 /** The answer, read; throws on a missing or out-of-range score. */
@@ -176,9 +175,8 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
     rivalOriginality: at("rival").originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? "win" : "lose",
     reasons: {
-      ours: marketingWrapLines(marketingToldCut(at("ours").reason, 700)),
-      rival: marketingWrapLines(marketingToldCut(
-        at("rival").reason, 700)),
-      verdict: marketingWrapLines(marketingToldCut(a.verdict, 700)) },
+      ours: marketingWrapLines(at("ours").reason),
+      rival: marketingWrapLines(at("rival").reason),
+      verdict: marketingWrapLines(a.verdict) },
     at: when });
 }

@@ -409,14 +409,69 @@
            "words": [
                      [
                       "\\b(words|say|said|answer|reply|ruling|reason|why|f",
-                      "act|task|about)\\b[\\w.?()]{0,20} ?\\.slice\\(0, ?",
-                      "\\d+\\)"
+                      "act|task|about|verdict|seen)\\b[\\w.?()]{0,20} ?\\.",
+                      "slice\\(0, ?\\d+\\)"
                      ]
                     ],
-           "only": ["(talk|ruling|ruler|consult)[\\w-]*\\.(mjs|tsx?)$"],
+           "only": [
+                    [
+                     "(talk|ruling|ruler|consult|judge|pair|beat|verdict|d",
+                     "istinct)[\\w-]*\\.(mjs|tsx?)$"
+                    ]
+                   ],
+           "keep": [
+                    [
+                     "tools/lib/site-standins-repair.mjs",
+                     [
+                      "a heading made from a page's words, not said by an ",
+                      "agent"
+                     ]
+                    ]
+                   ],
            "plant": {
                      "file": "tools/lib/x-talk.mjs",
                      "text": "const a = words.slice(0, 500);"
+                    }
+          },
+          {
+           "id": "5dp-told",
+           "order": "5dp",
+           "old": "an agent's words shortened with a \"cut\" mark",
+           "words": [
+                     [
+                      "marketingToldCut\\([^;]{0,30}?\\b(why|said|says|rea",
+                      "son|answered|decisions|note|words|figures|evidence)",
+                      "\\b"
+                     ]
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)"
+                   ],
+           "plant": {
+                     "file": "packages/a/src/talk.ts",
+                     "text": "x(marketingToldCut(v.why, 300));"
+                    }
+          },
+          {
+           "id": "5dp-room",
+           "order": "5dp",
+           "old": "a cap on the lines of a judge's reason",
+           "words": [
+                     "const Reason = [^;]{0,60}\\.min\\(1\\)\\.max\\(\\d+\\);"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)"
+                   ],
+           "plant": {
+                     "file": "packages/a/src/pair.ts",
+                     "text": [
+                              "const Reason = z.array(z.string().max(76)).",
+                              "min(1).max(12);"
+                             ]
                     }
           },
           {
