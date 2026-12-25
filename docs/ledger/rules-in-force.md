@@ -2851,3 +2851,21 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   Insurance Brokers product page comes first, carried by generated pictures
   beside the app screens already in the repository; no new screens are taken for
   it.
+- 5db: work goes step by step, on the task he has just given. A sub-session runs
+  only for that task; all other work stays saved and paused, and joins nothing,
+  until he says so.
+- 5dc: an answer to him is checked in the code just before it is given, and what
+  is not checked is called not confirmed. "Done" is said only after the lead's
+  own proof on the version that is on `main`, naming what was checked and what
+  was not.
+- 5dd: those guides are deleted and nothing of them enters the code.
+- 5de: the agency has 23 agents, held in one list, `org/org.json`; every chart,
+  count or list of agents is made from it. The eight removed agents stand
+  nowhere in the repository, by id or by title, but in the word for word record
+  of the talk with the owner; no agent makes and also reviews or signs a
+  document. A test reads every file and fails otherwise.
+- 5df: every matter between two agents ends only when the one who opened it
+  confirms, after an answer. Silence, a time limit or a finished task is no
+  confirmation. Until then the work it belongs to cannot be handed in, signed or
+  delivered. After three rounds the manager above both rules, and both confirm
+  that ruling. Every channel is on one list, each with its gate.
