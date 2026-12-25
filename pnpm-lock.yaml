@@ -263,6 +263,9 @@ importers:
 
   packages/arabic-gate:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine
@@ -2148,6 +2151,12 @@ importers:
 
   packages/reader-panel:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
