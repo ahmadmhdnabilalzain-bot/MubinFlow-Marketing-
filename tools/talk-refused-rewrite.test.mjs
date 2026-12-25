@@ -1,0 +1,67 @@
+// A ruled rewrite that changes nothing is not filed as applied: the talk
+// holds the step (copy review and the brief's Arabic).
+import 'tsx';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { confirmBrief } from './lib/brief-arabic-talk.mjs';
+import { BRIEF_ARABIC_SEAT } from './lib/brief-arabic.mjs';
+import { copyTalk } from './lib/copy-review-talk.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { talkProblems } from './lib/talks.mjs';
+
+const ORDER = 'Say what the facts hold.';
+const rule = async () => ruled(ORDER, false);
+const applied = (talks) => talks[0].turns.some((t) => /applied|New work/
+  .test(t.text));
+
+async function copy(rewritten) {
+  const page = (english) => ({ name: 'Home', en: { english } });
+  const record = { talks: [], refused: {}, sentBack: [],
+    open: { Home: { points: 40, faults: ['no proof'] } } };
+  const next = [page('v1')];
+  await copyTalk(record, next, { rule,
+    have: async () => had('I have it.'),
+    confirm: async () => '## Home\n1: not, it still claims it',
+    rewrite: async (_, why) => (why.includes(ORDER) ? rewritten(page)
+      : page('v1')) });
+  return record.talks;
+}
+
+test('copy review: a refused ruled rewrite holds', async () => {
+  const talks = await copy(() => {
+    throw new Error('still wrong after 2 repairs');
+  });
+  assert.equal(talkProblems(talks).length, 1);
+  assert.ok(!applied(talks), 'filed as applied');
+});
+
+test('copy review: a new page meets the ruling', async () => {
+  const talks = await copy((page) => page('v2'));
+  assert.deepEqual(talkProblems(talks), []);
+  assert.ok(applied(talks));
+});
+
+async function brief(again) {
+  const kept = { talks: [], open: [] };
+  const ask = async (q) => {
+    if (/"stands"/.test(q.system + q.task)) return { text: await rule() };
+    if (/"confirmed"/.test(q.system)) return { text: had('I have it.') };
+    return { text: JSON.stringify({ settled: false, words: 'not meant',
+      open: [{ id: 'line-1', why: 'wrong sense' }] }) };
+  };
+  await confirmBrief({ id: 'c1', lines: ['Open daily.'], ar: ['old'], kept,
+    ask, seat: BRIEF_ARABIC_SEAT, translate: async (_, why) => ({
+      ar: [why.includes(ORDER) ? again : 'old'] }) });
+  return kept.talks;
+}
+
+test('brief Arabic: the same Arabic again holds', async () => {
+  const talks = await brief('old');
+  assert.equal(talkProblems(talks).length, 1);
+  assert.ok(!applied(talks), 'filed as applied');
+});
+
+test('brief Arabic: new Arabic meets the ruling', async () => {
+  const talks = await brief('new');
+  assert.deepEqual(talkProblems(talks), []);
+});
