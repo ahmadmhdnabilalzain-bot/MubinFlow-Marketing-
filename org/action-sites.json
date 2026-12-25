@@ -103,11 +103,6 @@
   ],
    "packages/pilot/src/host.ts": ["judge:film-shot"],
   "packages/task-visitor/src/cli.ts": ["judge:page-layout"],
-  "packages/package-plan/src/live.ts": [
-   "film-script",
-   "carousel",
-   "headline-hook"
-  ],
   "packages/runner/src/floor-seats.ts": ["web-copy", "judge:web-copy"]
  },
  "byArtifact": {

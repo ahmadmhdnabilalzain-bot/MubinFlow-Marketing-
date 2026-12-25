@@ -110,7 +110,7 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   fs.mkdirSync(jobDir, { recursive: true });
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
     talks, save,
-    generate: (j, a) => generateWith(j, a, { folder: { dir: jobDir } }),
+    generate: generateWith, folder: { dir: jobDir },
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),
     seat: (q, doc) => {

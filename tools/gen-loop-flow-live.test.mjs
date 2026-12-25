@@ -42,17 +42,15 @@ const more = execFileSync("node", ["--import", "tsx",
   "tools/fixtures/gen-loop-more-scenario.mjs"], { cwd: ROOT,
   encoding: "utf8", maxBuffer: 1 << 24 });
 
-test("more sites under the hold: talk live, plan and model held", () => {
+test("more sites under the hold: talk live, model held", () => {
   const h = more.split("PART B")[0];
   assert.match(h, /TALK held: draft@claude-sonnet-5-6;/);
-  assert.match(h, /PLAN held: model calls draft; not made: review held/);
   assert.match(h, /3D held: .*held: no model is final/);
 });
 
-test("more sites open: Opus reviews, plan and model are final", () => {
+test("more sites open: Opus reviews, the model is final", () => {
   const o = more.split("PART B")[1];
   assert.match(o, /TALK open: draft@claude-sonnet-5-6 review@claude-opus/);
-  assert.match(o, /PLAN open: .*plan made/);
   assert.match(o, /3D open: .*final model, record final/);
   assert.match(o, /FLOOR record: final/);
 });

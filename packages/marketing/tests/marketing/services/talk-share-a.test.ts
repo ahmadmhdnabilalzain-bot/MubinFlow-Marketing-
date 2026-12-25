@@ -384,6 +384,19 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
     expect((await finish(h)).ok).toBe(false);
     expect((await talkOf(r, "copywriter")).state).toBe("open");
   });
+  it("takes one row for a document listed twice", async () => {
+    const r = await held();
+    const ref = { artifact: DOC, version: 1 };
+    const task = { id: crypto.randomUUID(), client: CLIENT,
+      agent: "copywriter" as never, artifact: "copy-deliverable" as never,
+      step: "start" as const, version: 1, todo: "Write it.",
+      period: PERIOD, createdAt: AT, state: "running" as const,
+      builtFrom: [ref, ref] as never };
+    await r.ports.store.create(CLIENT, "task", task);
+    const done = await finish({ task, host: hostOf(r, task) });
+    expect(done.ok, done.message).toBe(true);
+    expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
+  });
   it("holds a patch that submits to the same rule", async () => {
     const { r, h } = await open();
     const no = await call(h.host, "artifact_patch", { artifact:

@@ -11,8 +11,9 @@ const makerOf = (artifact: string) =>
   MARKETING_ARTIFACTS.find((a) => a.id === artifact)?.producer;
 
 export const usedRows = (t: MarketingTask) => (t.builtFrom ?? [])
-  .filter((b) => b.artifact !== t.artifact
-    && makerOf(b.artifact) !== t.agent)
+  .filter((b, i, all) => b.artifact !== t.artifact
+    && makerOf(b.artifact) !== t.agent && all.findIndex((x) =>
+    x.artifact === b.artifact && x.version === b.version) === i)
   .map((ref) => ({ ref, words: `I make my ${t.artifact} from what `
     + `${ref.artifact} ${ref.version} states.` }));
 

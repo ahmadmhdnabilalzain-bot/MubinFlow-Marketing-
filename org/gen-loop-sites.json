@@ -136,13 +136,6 @@
   },
   {
    "files": [
-    "packages/package-plan/src/live.ts"
-   ],
-   "kind": "social",
-   "why": "plans of the package: the loop"
-  },
-  {
-   "files": [
     "tools/lib/asset-3d/photo-model.mjs"
    ],
    "kind": "3d",

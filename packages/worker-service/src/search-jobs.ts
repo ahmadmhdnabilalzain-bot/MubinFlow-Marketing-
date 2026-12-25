@@ -9,6 +9,7 @@ import {
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { deliveryHold } from "./talk-hold";
 import { clientTold } from "./client-told";
 import { lessonsNote } from "./result-lessons-job";
 import { withOrderLock } from "./order-lock";
@@ -142,7 +143,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string, out: JobRan[]) {
   const was = o.done.length;
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
-    ...memory(e) }, at,
+    held: (client) => deliveryHold(e, client, o.id), ...memory(e) }, at,
     p.rules);
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
@@ -167,6 +168,10 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,
       state: "gave-up", why: o.stuck });
     await tellStop(e, o, at);
+  }
+  else if (r.held) {
+    out.push({ job: `search-order:${o.id}`, slot: nextStep(o)!.id,
+      state: "held", why: r.held });
   }
   else if (r.waitingFor) rec("waiting-client", r.waitingFor);
   else rec("done", nextStep(o)?.id ?? "whole");
