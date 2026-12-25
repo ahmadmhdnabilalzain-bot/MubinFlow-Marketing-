@@ -38,6 +38,9 @@ export type PanelOptions = {
   now?: () => Date;
   /** Where the talks are kept, to carry them into another reading. */
   talks?: MarketingTalkShelf;
+  /** What the piece is, so its talks are not taken for another's;
+   * without it, its channel and intent. */
+  matter?: string;
   /** The lines were rewritten since the talks' last reading. */
   rewritten?: boolean;
   /** Rules a talk that goes up; without it the talk stays open. */
@@ -98,14 +101,15 @@ export async function readPanel(piece: Piece, o: PanelOptions):
   let cur = piece;
   let findings: Finding[] = [];
   const talks = new PanelTalks(o.talks ?? marketingTalkMemory(),
-    `${piece.channel}:${piece.intent}`);
+    o.matter ?? `${piece.channel}:${piece.intent}`);
   for (let round = 1; ; round++) {
     const done = (status: PanelResult["status"], risks: RiskHit[]):
       PanelResult => ({ status, rounds: round - 1, lines: cur.lines,
       findings, risks, records, costMicros: cost(records), talks: [] });
     const end = async (res: PanelResult): Promise<PanelResult> => {
-      if (res.status !== "passed") await talks.finish(o.ruler,
-        () => now().toISOString());
+      if (res.status !== "passed" || await talks.wentUp()) {
+        await talks.finish(o.ruler, () => now().toISOString());
+      }
       const held = await talks.held();
       return { ...res, talks: await talks.all(),
         ...(res.status === "passed" && held !== null

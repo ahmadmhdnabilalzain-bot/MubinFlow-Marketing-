@@ -157,6 +157,9 @@ export interface SearchPorts {
    * is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
+  /** Why no work may be delivered now (a talk not confirmed), or null.
+   * The order job always gives it. */
+  held?(client: string): Promise<string | null>;
   /** Client memory: the hand-over joins the client's record. */
   handedOver?(order: SearchOrder, at: string): Promise<void>;
   /** Client memory: the line that states the bar to beat, added to the
@@ -223,6 +226,9 @@ const need = (o: SearchOrder, id: string): string | null => {
   }
   return null;
 };
+
+const delivers = (id: string) => id === "handover"
+  || id === "monthly-report" || id.startsWith("fix-");
 
 async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   r: Rules) {
@@ -296,7 +302,8 @@ export function release(o: SearchOrder): void {
 /** One tick: runs agent steps until the order needs the client, is
  * whole, or a step fails (retried next tick; stuck after three). */
 export async function tick(o: SearchOrder, p: SearchPorts, at: string,
-  r: Rules): Promise<{ ran: string[]; waitingFor: string | null }> {
+  r: Rules): Promise<{ ran: string[]; waitingFor: string | null;
+    held?: string }> {
   const ran: string[] = [];
   holdOldReturn(o, r, at);
   await watchSilence(o, p, at, r.regulated ?? false);
@@ -304,6 +311,8 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
     const s = nextStep(o);
     if (!s) return { ran, waitingFor: null };
     if (s.who === "client") return { ran, waitingFor: s.id };
+    const held = delivers(s.id) ? await p.held?.(o.client) : null;
+    if (held) return { ran, waitingFor: null, held };
     try {
       await run(o, s, p, at, r);
       o.done.push(s.id);

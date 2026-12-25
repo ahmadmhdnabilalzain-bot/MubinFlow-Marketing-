@@ -1,0 +1,51 @@
+Review of the talk loops, app side: live unpaid run through the
+real tool host and walk (scripted stand-ins), 25 December 2026.
+
+ ✓ tests/marketing/services/review-talks.test.ts > a talk never stays open
+for ever > cancelling the task asked in leaves the asked one a task
+ ✓ tests/marketing/services/review-talks.test.ts > a talk never stays open
+for ever > cancelling a receiver's task asks it to confirm its hand-overs
+ ✓ tests/marketing/services/review-talks.test.ts > a talk never stays open
+for ever > an opener whose task ended before confirming is asked again
+ ✓ tests/marketing/services/review-talks.test.ts > a talk never stays open
+for ever > a talk asked in one period is still run in the next
+ ✓ tests/marketing/services/review-talks.test.ts > nobody confirms their own
+matter > refuses an escalation to oneself
+ ✓ tests/marketing/services/review-talks.test.ts > a fault never counts as
+confirmed > holds the task where the talks cannot be read
+ ✓ tests/marketing/services/review-talks.test.ts > no job closes with a talk
+open > refuses a job marked delivered
+ ✓ tests/marketing/services/review-talks.test.ts > no job closes with a talk
+open > refuses a job marked closed
+ ✓ tests/marketing/services/review-talks.test.ts > no job closes with a talk
+open > refuses a job marked closed for silence
+ ✓ tests/marketing/services/talk-walk.test.ts > open talk through the
+orchestrator > ends a talk of two, a sub-talk and a ring, all confirmed
+ ✓ tests/marketing/services/talk-closed-loop-walk.test.ts > the closed loop,
+walked > frees delivery only with every talk confirmed
+ ✓ tests/marketing/services/talk-walk.test.ts > a run that ends without its
+answer > shows the talk as stuck, by name, never lost
+ ✓ tests/marketing/services/talk-closed-loop-walk.test.ts > the closed loop,
+walked > holds delivery with one confirmation withheld
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the refusals >
+refuses another client
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the refusals >
+refuses the asker itself, a person and an unknown agent
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the round trip >
+blocks the asker, tasks the colleague, queues the asker again
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the round trip >
+accepts the answer only from the colleague asked, once
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the round trip >
+keeps every consult and answer as a record and in the trail
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the round trip >
+does not requeue a task that was not waiting
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the 2000
+characters > keeps the question whole and marks a tail that did not fit
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the 2000
+characters > does not stack a second resume on the first
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: the run count >
+counts the colleague's runs in the asker's period
+ ✓ tests/marketing/services/p19-consult.test.ts > consult: through the
+orchestrator > runs the colleague, then the asker again, within the bound
+ Test Files  4 passed (4)
+      Tests  23 passed (23)

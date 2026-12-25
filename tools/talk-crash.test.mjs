@@ -9,8 +9,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { talksIn, folderTalkProblems } from './lib/talk-gate.mjs';
+import { generate } from './lib/gen-loop.mjs';
+import { loopConfig } from './lib/gen-loop-config.mjs';
+import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 
-const KIT = fileURLToPath(new URL('./lib/talk-crash-kit.mjs',
+const KIT = fileURLToPath(new URL('./fixtures/talk-crash-run.mjs',
   import.meta.url));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'crash-'));
 const run = (kind, dir, stop = 'none') => spawnSync(process.execPath,
@@ -77,4 +80,13 @@ test('a torn talks file holds the work: nothing starts over', () => {
   assert.match(next.stderr, /half written/);
   assert.deepEqual(calls(dir), before);
   assert.match(folderTalkProblems(dir).join(), /cannot be read/);
+});
+
+test('a loop with no folder for its talk calls nothing', async () => {
+  const calls = [];
+  const real = { ...config(false), unfiled: undefined };
+  await assert.rejects(generate(job(), { config: real,
+    model: fakeModel({}, calls) }), /no job folder/);
+  assert.equal(calls.length, 0);
+  assert.equal(loopConfig().unfiled, undefined);
 });

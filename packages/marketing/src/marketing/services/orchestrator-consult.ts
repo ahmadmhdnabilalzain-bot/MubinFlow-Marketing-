@@ -14,6 +14,7 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   client: string, period: string): Promise<MarketingStep[]> {
   const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return [];
+  // whatever period it was asked in: a talk does not end with a month
   const tasks = await ops.list(client, "task",
     (t) => t.artifact === "consult");
   if (!tasks.ok) return [];

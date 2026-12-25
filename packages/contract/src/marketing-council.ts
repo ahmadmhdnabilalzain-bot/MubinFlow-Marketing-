@@ -269,7 +269,7 @@ export const MarketingCouncilTalk = z.strictObject({
   seat: Slug,
   state: z.enum(["open", "answered", "confirmed"]),
   turns: z.array(z.strictObject({ by: Slug,
-    kind: z.enum(["ask", "answer", "again", "confirm", "ruling"]),
+    kind: z.enum(["ask", "answer", "again", "confirm", "ruling", "cancel"]),
     text: Para })),
 });
 export type MarketingCouncilTalk = z.infer<typeof MarketingCouncilTalk>;

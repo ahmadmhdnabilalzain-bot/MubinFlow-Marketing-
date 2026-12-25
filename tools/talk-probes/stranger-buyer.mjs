@@ -1,5 +1,6 @@
 // Runs the real judging of a piece's words (designed): the buyer reads,
 // the writer mends, until the reader takes a version.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -41,14 +42,14 @@ async function run({ takes, lost }) {
   const { designed } = judgingDoors({ dir: () => dir, talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
-    buyer: async () => reading(reads++ >= takes),
+    buyer: counted(async () => reading(reads++ >= takes)),
     resume: async (_c, _o, _k, _asked, make) => make(),
     refusedIdeas: () => [], gated: async (_c, _o, w) => w,
     setOfPiece: async () => ({ opening: false, used: [], things: [],
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
-    agents: { repair: writer, revise: writer },
-    talkSay: () => async () => 'The second version goes.' });
+    agents: { repair: counted(writer), revise: counted(writer) },
+    talkSay: () => counted(async () => 'The second version goes.') });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
   return { done, talks: () => talksOf().talks };
 }

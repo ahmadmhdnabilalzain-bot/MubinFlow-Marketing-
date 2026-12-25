@@ -256,7 +256,7 @@ async function handedOver(done, { talks, save, say, maker: named }) {
     redo: async (q) => {
       block += `\n\n### the research seat answers: ${q}\n${await say(
         researcher, "answer", `From these notes only, answer in a few `
-          + `lines: ${q}\n\n${block}`)}`;
+          + `lines: ${q}\n\n${block}`, "guide-research")}`;
     } }));
   return block;
 }

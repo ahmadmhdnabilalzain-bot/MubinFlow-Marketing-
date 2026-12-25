@@ -19,6 +19,7 @@ import {
   marketingToolHost, type MarketingOrchestratorOptions,
   type MarketingScript,
 } from "../../../src/marketing";
+import { withUsed } from "./used-kit";
 
 export const DATE = "2026-12-06";
 export const PERIOD = "2026-12-01-31d";
@@ -177,7 +178,7 @@ export async function m2aRig(more: {
   store?: (s: any) => any;
 } = {}) {
   const host = marketingMemoryHost({ scriptFor: (t) =>
-    (more.script ?? scriptOf)(t) });
+    withUsed(t, (more.script ?? scriptOf)(t)) });
   await marketingSeedClient(host);
   const { store } = host.ports;
   const sw = await store.get(CLIENT, "switch", CLIENT);

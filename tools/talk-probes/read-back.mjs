@@ -1,4 +1,5 @@
 // Runs the real read-back of a signed brief for the read-back channel.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,7 +26,7 @@ const run = async (opener, hold) => {
     if (a.system.includes('Say in one line')) return { text: 'I have it.' };
     return { text: JSON.stringify(page) };
   };
-  return readBack(signed, { ask, hold });
+  return readBack(signed, { ask: counted(ask), hold });
 };
 
 const verdict = (settled) => () => JSON.stringify({ settled,
