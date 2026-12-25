@@ -52,12 +52,9 @@ fact or to add a short cross-reference to a new file.
    (tiers, budget, contract clauses); the creative director owns
    the creator brief; the copywriter owns scripts; the film editor
    owns the cut; the quality reviewer owns the check.
-4. Out-of-home: the strategist owns planning (when, where, how
-   measured, bought by a person); creative craft and specs go to a
-   new pack `out-of-home`, built later. Do not start it.
-5. Markets beyond the UAE go to a new pack `gcc-markets`, built
+4. Markets beyond the UAE go to a new pack `gcc-markets`, built
    later. Do not add Saudi or other Gulf facts to a role pack.
-6. No paid generation, no paid call and no message to a real
+5. No paid generation, no paid call and no message to a real
    person. Where a method needs a test generation, write the test,
    its pass line and its record sheet, and mark the result "to
    measure in the first real job".

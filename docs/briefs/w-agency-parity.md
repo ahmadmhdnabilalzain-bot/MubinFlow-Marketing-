@@ -26,7 +26,7 @@ rankings and effectiveness rankings of the last three years, for each
 discipline. UAE: every agency at the top of its field here (regional
 award rankings, agency-of-the-year lists, named clients). Disciplines:
 creative, digital, social, media buying, performance, search, branding,
-production and film, influencer, public relations, events, e-commerce,
+production and film, e-commerce,
 data. The six agencies already studied are in the list.
 
 ## 2. What each one knows (lanes by discipline)

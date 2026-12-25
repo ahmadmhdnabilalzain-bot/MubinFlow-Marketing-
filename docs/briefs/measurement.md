@@ -1,6 +1,6 @@
 # Brief: `measurement` (shared pack)
 
-Used by the analyst, performance lead, PPC, SEO, CRO, CRM and social
+Used by the analyst, performance lead, PPC, SEO, CRO and social
 agents, the strategist and the web developer.
 Branch: `claude/kb-measurement`.
 Build to `docs/standards/knowledge-pack.md` (section 4 for a shared

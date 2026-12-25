@@ -134,7 +134,7 @@ shared-pack gaps; sources you could not read.
   the brief and the judgement for each, and owns outright: platform-
   native storytelling, full-funnel content, social SEO, trend use,
   repurposing flywheels, hooks in the brief, live streaming and event
-  coverage plans, UGC and creator programmes, paid-social creative
+  coverage plans, paid-social creative
   alignment with the performance team, social commerce, localisation,
   creator and permit rules, retention analytics and content systems.
 
@@ -199,8 +199,8 @@ Branch for each: `claude/bar-<agent>`.
 ### BB7 marketing-analyst
 
 - Add top-down opportunity sizing, SQL and BigQuery methods (the agent
-  writes the query and a person or a connector runs it; say so), email
-  and CRM list-health reading, a review-and-coaching checklist, and a
+  writes the query and a person or a connector runs it; say so), a
+  review-and-coaching checklist, and a
   persuasion scenario. Route `ai-search` and `uae-media-buying` by link.
   A GA4 or Search Console reader is a code gap: list it, do not build.
 

@@ -34,7 +34,7 @@ The owner cancelled cost x5 (4ch) and cost x20 (4gr) long ago; the
 code still carries them. Prices are only: the owner's fixed AED table
 (`MARKETING_FIXED_PRICES` in
 `packages/engine/src/marketing/proposal-price.ts`, 4hj, 4ho, 4hq and
-later), and outside talent at their price plus 20% (4hp). Cost is
+later). Cost is
 still worked out, to show the margin and flag a cost above half the
 price (4hj, 4ho), never to set a price.
 
@@ -48,7 +48,7 @@ price (4hj, 4ho), never to set a price.
    `packages/host-prod/src/operator.ts`, `packages/engine/src/
    marketing/{plan-size,cost-parts,service-rules,expectation}.ts`,
    the contracts in `packages/contract/src/marketing-product-*.ts`).
-   An item not in the table and not outside talent is refused with
+   An item not in the table is refused with
    "no price: the owner sets it" (code `no-price`); nothing guesses.
    Keep cost fields and the margin flag. Grep `multiplier`; files
    where the word means something else (studio fonts, edit grade)
