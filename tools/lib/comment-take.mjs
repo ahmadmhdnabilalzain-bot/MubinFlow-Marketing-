@@ -27,7 +27,8 @@ export async function fileComment(records, { client, id, ...c }) {
 
 export const unreadComments = async (records, client) =>
   (await records.list(COMMENTS, `${client}/`)).map((x) => x.value)
-    .filter((c) => c.status === 'unread' && c.tries < MOST_TRIES);
+    .filter((c) => c.status === 'unread'
+      && (c.tries < MOST_TRIES || c.unruled));
 
 /** The tries are spent: a talk still open goes to the seat above both,
  * which rules, and each side says it has the ruling (5df). */
@@ -54,20 +55,28 @@ async function failed(records, was, e, ask) {
   const tries = row.tries + 1;
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
     error: String(e.message ?? e).slice(0, 300) });
-  if (tries >= MOST_TRIES) {
-    const held = await records.get(COMMENTS, keyOf(row.client, row.id));
-    held.talks ??= [];
-    const keep = () => records.put(COMMENTS, keyOf(row.client, row.id), held);
-    // a ruling that cannot be had leaves the talk open for the senior
-    const rulings = await ruleOpenTalks(ask, held.talks, keep)
-      .catch((x) => { held.error += `; no ruling: ${x.message}`; return []; });
-    await keep();
-    await records.put('senior-queue', `${row.client}/${row.id}/unread`, {
-      client: row.client, kind: 'comment-unread', seat: 'account-manager',
-      status: 'open', reasons: ['a client comment could not be read',
-        ...rulings],
-      at: row.at });
-  }
+  if (tries >= MOST_TRIES) await giveUp(records, row, ask);
+}
+
+/** The last reading failed: the open talk is ruled and the case goes to
+ * the senior. `unruled` brings the row back until the ruling is had. */
+async function giveUp(records, row, ask) {
+  const key = keyOf(row.client, row.id);
+  const held = await records.get(COMMENTS, key);
+  held.talks ??= [];
+  delete held.unruled;
+  const keep = () => records.put(COMMENTS, key, held);
+  const rulings = await ruleOpenTalks(ask, held.talks, keep).catch((x) => {
+    held.unruled = true;
+    held.error = `${held.error}; no ruling: ${x.message}`.slice(0, 300);
+    return [];
+  });
+  await keep();
+  await records.put('senior-queue', `${row.client}/${row.id}/unread`, {
+    client: row.client, kind: 'comment-unread', seat: 'account-manager',
+    status: 'open', reasons: ['a client comment could not be read',
+      ...rulings],
+    at: row.at });
 }
 
 /** Reads one filed comment and keeps what it holds. `ask` is the metered
@@ -76,6 +85,11 @@ async function failed(records, was, e, ask) {
 export async function takeComment({ records, profile = records, ask, model,
   row, told,
   piece, terms = [] }) {
+  // its tries are spent: only the ruling is still owed, no new reading
+  if (row.tries >= MOST_TRIES) {
+    await giveUp(records, row, ask);
+    return null;
+  }
   const book = await readBook(profile, row.client);
   const lessons = (await openLessons(records, row.service))
     .map((r) => r.lesson);

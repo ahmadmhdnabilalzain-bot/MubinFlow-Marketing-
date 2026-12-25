@@ -17,7 +17,7 @@ import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
 import { settle } from './talks.mjs';
-import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { bossTalk, nextTalkId, readBy } from './talk-seat.mjs';
 
 export function judgingDoors(k) {
   const {
@@ -132,10 +132,12 @@ export function judgingDoors(k) {
     if (j.cold.length) {
       await readerTalk({ c, o, id, shown: () => cur,
         view: () => j,
-        redo: async () => {
+        redo: async (said) => {
           // an unreadable buyer is no reason to write again
           if (!(j.read?.unread !== undefined && j.cold.length === 1)) {
-            await mend(j, tries++);
+            // a director who refuses an unfaulted piece is mended to
+            await mend(j.cold.length || j.why.length ? j
+              : { ...j, cold: [said] }, tries++);
           }
           j = await judge();
         } });
@@ -156,11 +158,16 @@ export function judgingDoors(k) {
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
       read: async () => {
         const all = [...view().why, ...view().cold];
+        if (all.length) return { settled: false, words: all.join('; ') };
         // taken: the reader's own reply on this version, as it came
-        return { settled: !all.length, words: all.join('; ')
-          || JSON.stringify({ buyer: view().read ?? null, faults: all }) };
+        if (view().read) {
+          return { settled: true, words: JSON.stringify(view().read) };
+        }
+        // no buyer read it: the director says it, in its own call
+        return readBy(talkSay(c, o), 'creative-director', words(),
+          'stranger-buyer');
       },
-      again: async () => { await redo(); return words(); },
+      again: async (said) => { await redo(said); return words(); },
       ...bossTalk(talkSay(c, o)) });
   };
   // the designer and the readers of a post read one rule prefix (4vc)

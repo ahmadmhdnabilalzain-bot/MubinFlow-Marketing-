@@ -45,6 +45,10 @@ export function nextTalkId(talks, prefix) {
   return open ? open.id : `${prefix}#${mine.length + 1}`;
 }
 
+/** `who`'s own verdict on `material`, from its own call. */
+export const readBy = async (say, who, material, channel) => verdictOf(
+  await say(who, 'read', `${RECEIPT}\n\n${material}`, channel));
+
 /** The maker given a direction confirms it, or asks the one who gave it.
  * `material()` is what was given now; `redo(question)` gives it again. */
 export function received(talks, { prefix, channel, maker, director,
@@ -52,8 +56,7 @@ export function received(talks, { prefix, channel, maker, director,
   return settle(talks, { id: nextTalkId(talks, prefix), channel,
     opener: maker, answerer: director, about: 'Received and usable?',
     answer: material(), save,
-    read: async () => verdictOf(await say(maker, 'read',
-      `${RECEIPT}\n\n${material()}`, channel)),
+    read: () => readBy(say, maker, material(), channel),
     again: async (question) => { await redo(question); return material(); },
     ...bossTalk(say) });
 }

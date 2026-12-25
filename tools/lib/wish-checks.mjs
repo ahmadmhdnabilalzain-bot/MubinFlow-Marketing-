@@ -108,8 +108,8 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     event: 'answerer',
     about: `Standing wishes broken: ${why.join('; ')}`,
     answer: JSON.stringify(clientWords(cur)), say, save: held.save,
-    again: async (words) => set(await mend(cur,
-      [words])),
+    // the breach the code check found goes with the director's words
+    again: async (words) => set(await mend(cur, [...why, words])),
     read: async () => {
       why = await check(cur);
       // the director says it in its own words; a wish the check still
@@ -121,7 +121,7 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     rule: async (t) => {
       const words = await say(t.ruler, FORM.rule, dataOf({ wishes: why,
         piece: clientWords(cur) }));
-      await set(await mend(cur, [words]));
+      await set(await mend(cur, [...why, words]));
       return words;
     } });
   // a ruling cannot set a client's wish aside: the mended piece is
