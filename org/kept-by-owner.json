@@ -1,0 +1,153 @@
+{
+ "ledger": "5dm",
+ "note": [
+  "What the owner said is never deleted (25 December 2026).",
+  "tools/kept-by-owner.test.mjs fails when a listed file is missing or",
+  "empty, or a folder holds fewer files than its number here."
+ ],
+ "screens": {
+  "docs/briefs/site-v3-client/screens/insurance-brokers": [
+   "broker-home-phone.webp", "broker-home.webp", "broker-insurance-ar.webp",
+   "broker-insurance.webp", "broker-quotes-phone.webp", "broker-quotes.webp",
+   "broker-renewals-phone.webp", "broker-renewals.webp",
+   "client-claims-phone.webp", "client-claims.webp", "client-cover.webp",
+   "client-home.webp", "company-fleet-phone.webp", "company-fleet.webp",
+   "company-medical-phone.webp", "company-medical.webp",
+   "company-overview.webp", "flow-1.webp", "flow-2.webp", "flow-3.webp",
+   "flow-4.webp", "flow-5.webp", "home-company-pay-ar.webp",
+   "home-company-pay.webp", "home-pay-ar.webp", "home-pay.webp", "record.json",
+   "screens.json", "shelf-cards-ar.webp", "shelf-cards.webp",
+   "shelf-cover-ar.webp", "shelf-cover.webp", "shelf-members-ar.webp",
+   "shelf-members.webp", "story.json", "text.json",
+   "view-claim-broker-ar.webp", "view-claim-broker-phone.webp",
+   "view-claim-broker.webp", "view-claim-client-ar.webp",
+   "view-claim-client.webp", "view-company-broker-ar.webp",
+   "view-company-broker.webp", "view-company-portal-ar.webp",
+   "view-company-portal.webp", "view-person-broker-ar.webp",
+   "view-person-broker.webp", "view-person-client-ar.webp",
+   "view-person-client.webp"
+  ],
+  "docs/briefs/site-v3-client/screens/insurance-brokers/social": [
+   "broker-commission.png", "broker-home.png", "broker-insurance.png",
+   "broker-quotes.png", "broker-renewals.png", "client-claims.png",
+   "client-home.png", "company-fleet.png", "company-medical.png",
+   "screens.json"
+  ],
+  "docs/briefs/site-v3-client/screens/marketing": [
+   "assets.json", "marketing-approvals-phone.png", "marketing-approvals.png",
+   "marketing-concepts-ar-phone.png", "marketing-concepts-ar.png",
+   "marketing-concepts-phone.png", "marketing-concepts.png",
+   "marketing-content-calendar-phone.png", "marketing-content-calendar.png",
+   "marketing-dashboard-ar-phone.png", "marketing-dashboard-ar.png",
+   "marketing-dashboard-phone.png", "marketing-dashboard.png",
+   "marketing-ideas-ar.webp", "marketing-ideas.webp", "marketing-month.webp",
+   "marketing-order-timeline-ar-phone.png", "marketing-order-timeline-ar.png",
+   "marketing-order-timeline-phone.png", "marketing-order-timeline.png",
+   "marketing-results-ar-phone.png", "marketing-results-ar.png",
+   "marketing-results-phone.png", "marketing-results.png", "record.json",
+   "screens.json", "story.json", "text.json"
+  ],
+  "docs/briefs/site-v3-client/screens/projects": [
+   "projects-contracts-ar-dark-phone.png", "projects-contracts-ar-dark.png",
+   "projects-contracts-ar-phone.png", "projects-contracts-ar.png",
+   "projects-contracts-dark-phone.png", "projects-contracts-dark.png",
+   "projects-contracts-phone.png", "projects-contracts.png",
+   "projects-drawing-sheet-ar-dark-phone.png",
+   "projects-drawing-sheet-ar-dark.png", "projects-drawing-sheet-ar-phone.png",
+   "projects-drawing-sheet-ar.png", "projects-drawing-sheet-dark-phone.png",
+   "projects-drawing-sheet-dark.png", "projects-drawing-sheet-phone.png",
+   "projects-drawing-sheet.png", "projects-drawings-ar-dark-phone.png",
+   "projects-drawings-ar-dark.png", "projects-drawings-ar-phone.png",
+   "projects-drawings-ar.png", "projects-drawings-dark-phone.png",
+   "projects-drawings-dark.png", "projects-drawings-phone.png",
+   "projects-drawings.png", "projects-meeting-record-ar-dark-phone.png",
+   "projects-meeting-record-ar-dark.png",
+   "projects-meeting-record-ar-phone.png", "projects-meeting-record-ar.png",
+   "projects-meeting-record-dark-phone.png",
+   "projects-meeting-record-dark.png", "projects-meeting-record-phone.png",
+   "projects-meeting-record.png", "projects-my-work-ar-dark-phone.png",
+   "projects-my-work-ar-dark.png", "projects-my-work-ar-phone.png",
+   "projects-my-work-ar.png", "projects-my-work-dark-phone.png",
+   "projects-my-work-dark.png", "projects-my-work-phone.png",
+   "projects-my-work.png", "projects-organisation-ar-dark-phone.png",
+   "projects-organisation-ar-dark.png", "projects-organisation-ar-phone.png",
+   "projects-organisation-ar.png", "projects-organisation-dark-phone.png",
+   "projects-organisation-dark.png", "projects-organisation-phone.png",
+   "projects-organisation.png", "projects-project-home-ar-dark-phone.png",
+   "projects-project-home-ar-dark.png", "projects-project-home-ar-phone.png",
+   "projects-project-home-ar.png", "projects-project-home-dark-phone.png",
+   "projects-project-home-dark.png", "projects-project-home-phone.png",
+   "projects-project-home.png", "projects-review-ar-dark-phone.png",
+   "projects-review-ar-dark.png", "projects-review-ar-phone.png",
+   "projects-review-ar.png", "projects-review-dark-phone.png",
+   "projects-review-dark.png", "projects-review-phone.png",
+   "projects-review.png", "projects-rfi-ar-dark-phone.png",
+   "projects-rfi-ar-dark.png", "projects-rfi-ar-phone.png",
+   "projects-rfi-ar.png", "projects-rfi-dark-phone.png",
+   "projects-rfi-dark.png", "projects-rfi-phone.png", "projects-rfi.png",
+   "projects-signature-ar-dark-phone.png", "projects-signature-ar-dark.png",
+   "projects-signature-ar-phone.png", "projects-signature-ar.png",
+   "projects-signature-dark-phone.png", "projects-signature-dark.png",
+   "projects-signature-phone.png", "projects-signature.png",
+   "projects-site-weather-ar-dark-phone.png",
+   "projects-site-weather-ar-dark.png", "projects-site-weather-ar-phone.png",
+   "projects-site-weather-ar.png", "projects-site-weather-dark-phone.png",
+   "projects-site-weather-dark.png", "projects-site-weather-phone.png",
+   "projects-site-weather.png", "projects-submittals-ar-dark-phone.png",
+   "projects-submittals-ar-dark.png", "projects-submittals-ar-phone.png",
+   "projects-submittals-ar.png", "projects-submittals-dark-phone.png",
+   "projects-submittals-dark.png", "projects-submittals-phone.png",
+   "projects-submittals.png", "record.json", "screens.json", "text.json"
+  ]
+ },
+ "study": {
+  "docs/briefs/attachments": [
+   "site-study-list.md"
+  ],
+  "docs/briefs": [
+   "w-sector-bar.md", "w-site-visitor.md"
+  ],
+  "docs/handover": [
+   "2026-12-23-study.md"
+  ],
+  "lab/sector-bar-join": [
+   "any-site-table.md", "bar-claims-with.jsonl", "calls.txt", "comparison.md",
+   "concept-none.json", "concept-with.json", "concept-without.json"
+  ],
+  "lab/sector-bar-wire": [
+   "run.txt"
+  ],
+  "org": [
+   "sector-bar.json"
+  ],
+  "skills/taste/library/sector-bars": [
+   "any-site.md", "automotive-mobility.md",
+   "climate-sustainability-non-profit.md", "energy-industrial-engineering.md",
+   "finance-commodities-web3.md", "food-beverage-culinary.md",
+   "gaming-sports-entertainment.md", "healthcare-biotech-wellness.md",
+   "index.md", "luxury-fashion-watchmaking.md", "museums-culture-education.md",
+   "real-estate-architecture-hospitality.md", "tech-ai-saas.md"
+  ],
+  "skills/taste/library/websites": [
+   "anduril.md", "anima-wellness.md", "artis-milky-way.md", "autopilot.md",
+   "bbf.md", "bennos-light.md", "cartier-le-choeur-des-pierres.md",
+   "cartier-watches-and-wonders.md", "casa-momo.md", "chartogne-taillet.md",
+   "dior-dioriviera.md", "dior-rouge-dior.md", "esa-eclipse-trio.md",
+   "everswap.md", "explore-primland.md", "floema.md", "forge-automotive.md",
+   "general-fusion.md", "good-meat.md", "google-cloud-healthcare.md",
+   "gucci-dive.md", "hanwha-ocean.md", "hubtown.md", "igloo-inc.md",
+   "kombu.md", "kpr.md", "kriss-ai.md", "landonorris.md", "lightship.md",
+   "m2-clinic.md", "messenger-abeto.md", "moncler-mondogenius.md",
+   "monet-100.md", "montfort.md", "navigate.md", "on-energy.md", "oryzo.md",
+   "pebble.md", "pendereckis-garden.md", "polestar.md", "rivian.md",
+   "rspca-animal-futures.md", "santioni-spirits.md",
+   "sea-shepherd-no-fishing-net.md", "seed.md", "siena-film.md", "springs.md",
+   "star-atlas.md", "terminal-industries.md", "tracing-art.md",
+   "umami-land.md", "vibrant-wellness.md", "zentry.md", "zettajoule.md"
+  ]
+ },
+ "folders": {
+  "jobs/mubinflow-ae-site": 957,
+  "lab/w-site-mubinflow": 305
+ }
+}
