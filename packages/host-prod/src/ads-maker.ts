@@ -155,21 +155,24 @@ const READER = "You are a blind reader. You are told only the question "
 /** The panel's one reading over the host's reader door; an answer that
  * cannot be read counts as failed, which is a no (never a pass). */
 export function panelReadOver(ask: Ask, seat = "gulf-reader",
-  brief = READER): PanelRead {
+  brief = READER, lost = (_why: string) => "no answer"): PanelRead {
   return async (q) => {
     const none = { verdict: "failed" as const, why: "no answer",
       costMicros: 0 };
     try {
       const text = await ask({ role: seat,
         system: `${brief}\n${q.role}`,
-        task: `${q.question}\n\nAd:\n${q.material}` });
+        task: `${q.question}\n\nAd:\n${q.material}`,
+        ...(q.files?.length ? { files: q.files } : {}) });
       const a = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as {
         verdict?: string; why?: string };
       return a.verdict === "clear" || a.verdict === "stop"
         || a.verdict === "unsure" ? { verdict: a.verdict,
           why: String(a.why ?? "") || "no reason given",
           costMicros: 0 } : none;
-    } catch { return none; }
+    } catch (e) {
+      return { ...none, why: lost((e as Error).message) };
+    }
   };
 }
 
@@ -192,9 +195,10 @@ const aboutOf = (brief: MakerDeps["brief"]) =>
       b.clientExamples ?? marketingExamplesBlock([])].join("\n");
   };
 
-export const adSigner = (ask: Ask | null,
-  brief: MakerDeps["brief"]): AdsSigner => ({ about: aboutOf(brief),
-  read: (seat) => ask ? panelReadOver(ask, seat, SIGNS)
+export const adSigner = (ask: Ask | null, brief: MakerDeps["brief"],
+  file: AdsSigner["file"]): AdsSigner => ({ about: aboutOf(brief), file,
+  // the signer's own why is kept: it goes to the team, never the client
+  read: (seat) => ask ? panelReadOver(ask, seat, SIGNS, (why) => why)
     : async () => ({ verdict: "failed", why: "no signer is joined",
       costMicros: 0 }) });
 

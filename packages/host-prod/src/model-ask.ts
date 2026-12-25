@@ -36,6 +36,7 @@ type Usage = { withUsage: Function;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
   task: string; channel?: string; work?: string;
+  files?: readonly { name: string; bytes: Uint8Array }[];
   actions?: string[] }) => Promise<{ text: string }> };
 const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
@@ -104,10 +105,10 @@ Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
   const { u, c, root, job } = m;
-  return async ({ role, system, task }) => (await u.withUsage({
+  return async ({ role, system, task, files }) => (await u.withUsage({
     job, step: role, role, root, service: o.service }, () =>
     c.claudeAsk({ channel: o.channel, model: seatModel(role),
-      system, task }))).text;
+      system, task, ...(files?.length ? { files } : {}) }))).text;
 }
 
 /** A decision a specialist takes, not a text: one metered call on the

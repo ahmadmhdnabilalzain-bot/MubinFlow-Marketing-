@@ -122,7 +122,7 @@ describe("the creative director who signs an ad", () => {
       return '{"verdict":"clear","why":"ours is above"}';
     }, async (c, o) => await profiled(profileRecords(h), h.ports.store, c,
       { business: "Demo", sector: "cafe", goals: "g", tone: "warm",
-        languages: ["en"] }, o) as never);
+        languages: ["en"] }, o) as never, async () => new Uint8Array());
     await signer.read("creative-director")({ role: "creative-director",
       question: "Sign it?", material: await signer.about(CLIENT, "o1") });
     expect(seen[0]).toMatch(/^creative-director/);

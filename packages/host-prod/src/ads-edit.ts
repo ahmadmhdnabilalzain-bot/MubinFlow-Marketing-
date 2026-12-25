@@ -9,6 +9,7 @@ import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { marketingAdLanguages } from "@payroll/contract";
 import { adSigner, panelReadOver } from "./ads-maker";
+import { clientAssets } from "./ads-assets";
 import { readerOf } from "./model-ask";
 import { briefOfBook } from "./social-ports";
 import type { Ask } from "./search-doors";
@@ -61,7 +62,8 @@ export function editOver(h: ProdHost, rec: AdsRecords,
     if (!sign) return { ok: false, why: "your words could not be checked "
       + "just now; please try again" };
     const unsigned = await signAsWritten({ records: rec as never,
-      client: seat.client, order, signer: adSigner(sign, briefs),
+      client: seat.client, order,
+      signer: adSigner(sign, briefs, clientAssets(h).bytes),
       now: h.time.iso }, { ...c.creative,
       text: { en: words.en, ar: words.ar },
       ...(words.search ? { search: words.search } : {}) });

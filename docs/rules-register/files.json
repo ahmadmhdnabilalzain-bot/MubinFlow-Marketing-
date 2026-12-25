@@ -26298,7 +26298,7 @@
   },
   {
    "id": "packages/host-prod/src/ads-maker.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// sees the preview. A paid order never receives canned ",
@@ -42259,11 +42259,9 @@
     "// What the signed-in door refuses before it writes a ",
     "client's act on an"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-signature.test.ts"
    ]
   },
   {

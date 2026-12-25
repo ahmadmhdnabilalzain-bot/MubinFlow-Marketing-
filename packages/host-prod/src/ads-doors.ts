@@ -260,7 +260,7 @@ Promise<CreativeMaker> {
   const brief = briefOfBook(h);
   return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
-  adSigner(sign, brief), h.time.iso);
+  adSigner(sign, brief, assets.bytes), h.time.iso);
 }
 
 /** The client's signed-in lift of a comment alarm: written under the

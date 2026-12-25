@@ -20,7 +20,10 @@ export const ADVICE = "ads-preflight";
 /** One yes-or-no reading. The reader panel's `blindCheck` fits it:
  * `(q) => blindCheck(ask, q)`; tests and recorded runs stand in. */
 export type PanelRead = (q: { role: string; question: string;
-  material: string }) => Promise<{ verdict: "clear" | "stop" | "unsure"
+  material: string;
+  /** What the reader looks at beside the words. */
+  files?: readonly { name: string; bytes: Uint8Array }[] }) =>
+  Promise<{ verdict: "clear" | "stop" | "unsure"
   | "failed"; why: string; costMicros: number }>;
 
 export type Reading = { criterion: string; clear: boolean; why: string;

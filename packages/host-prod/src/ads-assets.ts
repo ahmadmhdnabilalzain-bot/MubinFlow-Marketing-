@@ -24,6 +24,12 @@ export function clientAssets(h: ProdHost) {
   };
   return {
     files,
+    /** The bytes of one of the client's files. */
+    async bytes(client: string, ref: string) {
+      const got = await h.ports.files.read(client, ref);
+      if (!got.ok) throw new Error(`file ${ref}: ${got.message}`);
+      return got.bytes;
+    },
     async business(client: string) {
       const p = await h.ports.store.get(client, "profile", client);
       const site = (await intake(client))?.website;
