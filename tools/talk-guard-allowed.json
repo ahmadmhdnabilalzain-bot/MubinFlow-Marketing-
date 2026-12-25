@@ -16,5 +16,20 @@
     "reason": "a new restore record; the applied record keeps its talks" },
   { "file": "tools/lib/app-look/order.mjs",
     "line": "talks: [], done: true,",
-    "reason": "a default on a new record; the talks of rec replace it" }
+    "reason": "a default on a new record; the talks of rec replace it" },
+  { "file": "tools/lib/arabic-talk.mjs",
+    "line": "kept = { first: r, r, open: [], talks: [] };",
+    "reason": "a new file record: written only where no file is kept" },
+  { "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": ": { talks: [], open: [], mended: {} };",
+    "reason": "a new cache record: taken only where no file is kept" },
+  { "file": "tools/lib/site-approval.mjs",
+    "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
+    "reason": "a new sign-off record appended to records; none is replaced" },
+  { "file": "tools/lib/visual-flow-council.mjs",
+    "line": "talks: [], returns: 0, decidedBy: null,",
+    "reason": "a new council record: the command refuses where one is filed" },
+  { "file": "tools/lib/visual-flow-make.mjs",
+    "line": "points: [], talks: [], returns, done: true,",
+    "reason": "new run records, appended; the made talks are set on the last" }
 ]
