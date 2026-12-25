@@ -4,6 +4,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // images, a film as a few stills; sound cannot be heard by Claude.
 //   node tools/media-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
+//     --maker <agent whose work this is>
 //     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md
@@ -23,10 +24,15 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // (tools/lib/usage.mjs): --job and --step are required, MF_JOBS_ROOT
 // names the jobs folder, the job's order file holds the cap, and the
 // call (failed or not) is added to the job's usage.jsonl.
+// The judgement is a talk with the maker (lib/media-talk.mjs): a
+// returned work holds its step until a new version is passed.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
+import { meteredSay } from "./lib/judge-talk.mjs";
+import { mediaTalk, returnedBy, reviewTalkFault, VERDICT_NOTE }
+  from "./lib/media-talk.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { readHeld } from "./lib/references.mjs";
@@ -51,12 +57,12 @@ export function parseArgs(argv) {
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
     } else if (["--role", "--task", "--out", "--kit", "--business",
-      "--job", "--step", "--order"]
+      "--job", "--step", "--order", "--maker"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
-  for (const k of ["role", "task", "out"]) {
+  for (const k of ["role", "task", "out", "maker"]) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   return a;
@@ -239,9 +245,12 @@ export function judgementProblems(rec, read) {
   const by = [...text.matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1] ?? '';
   const holds = by !== '' && seatRecordHolds(by, 'creative-director',
     REVIEW_MODEL);
-  return holds && /^Cost: USD /m.test(text) ? []
-    : [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
+  if (!holds || !/^Cost: USD /m.test(text)) {
+    return [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
       + 'with its cost'];
+  }
+  const open = reviewTalkFault(text);
+  return open ? [`${at}: ${open}`] : [];
 }
 
 /** What the judge is sent, as repository pictures and outside files. */
@@ -264,7 +273,8 @@ export async function main() {
   console.log(`system text: ${sent.length} files, about `
     + `${Math.round(system.length / 4)} tokens (characters / 4)`);
   const task = fs.readFileSync(a.task, "utf8")
-    + (bar ? premiumNote(a.media, a.refs) : "") + FORMAT_NOTE;
+    + (bar ? premiumNote(a.media, a.refs) : "") + FORMAT_NOTE
+    + (bar ? "" : VERDICT_NOTE);
   const sendNames = [...a.media, ...(bar ? a.refs : [])];
   const files = sendNames.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(readHeld(ROOT,
@@ -290,12 +300,17 @@ export async function main() {
   const pv = bar ? premiumVerdict(r.text, a.media) : null;
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
+  const returned = pv ? pv.returned : returnedBy(r.text);
+  const { talk, line } = await mediaTalk({ a, text: r.text, returned,
+    say: meteredSay({ job: a.job, step: a.step }) });
   fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
-    + wrapLong(tail));
+    + wrapLong(tail) + line);
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
-    + `${r.outputTokens + r.thoughtTokens} out)`);
-  if (pv?.returned) {
-    console.error("premium bar: RETURNED (not premium or no verdict)");
+    + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
+  if (talk.state !== "confirmed" || line.includes(" stopped")) {
+    console.error(pv?.returned
+      ? "premium bar: RETURNED (not premium or no verdict)"
+      : "RETURNED: the talk with the maker is not closed");
     process.exit(3);
   }
 }

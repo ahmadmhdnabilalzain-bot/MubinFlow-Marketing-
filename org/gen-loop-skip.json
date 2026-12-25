@@ -328,6 +328,7 @@
     "tools/floor-gate.mjs",
     "tools/floor-social.mjs",
     "tools/interface-beat.mjs",
+    "tools/lib/judge-talk.mjs",
     "tools/logo-beat.mjs",
     "tools/media-review.mjs",
     "tools/mockup-beat.mjs",

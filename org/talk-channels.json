@@ -612,64 +612,72 @@
    "id": "interaction-score",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the second agent that scores the idea",
-   "answerer": "the creative director",
+   "built": true,
+   "opener": "quality-reviewer",
+   "answerer": "creative-director",
    "confirm": "the scorer reads the adjusted idea: settled or still open",
-   "sites": ["tools/lib/website-interaction.mjs"]
+   "sites": ["tools/lib/website-interaction.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "module-review",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the quality reviewer",
-   "answerer": "the web developer",
+   "built": true,
+   "opener": "quality-reviewer",
+   "answerer": "web-developer",
    "confirm": "the reviewer reads the mended module: settled or open",
-   "sites": ["tools/lib/own-module-step.mjs"]
+   "sites": ["tools/lib/own-module-step.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "interaction-trial",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the creative director",
-   "answerer": "the page builder",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "web-developer",
    "confirm": "the director sees the mended trial: settled or open",
-   "sites": ["tools/lib/interaction-trial.mjs"]
+   "sites": ["tools/lib/interaction-trial.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "media-review",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the creative director",
-   "answerer": "the maker of the work",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "the agent named by --maker",
    "confirm": "the director sees the returned work: settled or open",
-   "sites": ["tools/media-review.mjs"]
+   "sites": [
+    "tools/media-review.mjs",
+    "tools/lib/media-talk.mjs",
+    "tools/lib/judge-talk.mjs"
+   ]
   },
   {
    "id": "pair-judge",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the judging seat",
-   "answerer": "the maker of the piece",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "logo-designer, business-kit-designer or web-developer",
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
     "tools/lib/logo-pair.mjs",
-    "packages/image-effects/live/beat.mjs"
+    "packages/image-effects/live/beat.mjs",
+    "tools/logo-beat.mjs",
+    "tools/pack-beat.mjs",
+    "tools/lib/pair-talk.mjs",
+    "tools/lib/judge-talk.mjs"
    ]
   },
   {
    "id": "lettering-judge",
    "road": "tools",
    "gate": "tools",
-   "built": false,
-   "opener": "the judging seat",
-   "answerer": "the designer seat",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "graphic-designer",
    "confirm": "the judge sees the changed lettering: settled or open",
-   "sites": ["tools/lib/lettering-pick.mjs"]
+   "sites": ["tools/lib/lettering-pick.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "intake-review",
