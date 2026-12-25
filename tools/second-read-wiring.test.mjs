@@ -5,13 +5,20 @@ import assert from 'node:assert/strict';
 import { askSenior, secondRead } from './lib/second-read.mjs';
 import { freshReadSeats } from './lib/second-read-wiring.mjs';
 
+// with no seat nothing is confirmed, nothing is paid and it stops loudly
 test('5dg: a fresh read with no seat to end its talk is refused',
   async () => {
+    const paid = [];
+    const written = [];
+    const order = {};
     await assert.rejects(secondRead({ artifact: 'copy-deliverable',
       life: { signer: 'creative-director', prod: 'copywriter' },
       doc: { record: { body: {}, envelope: { version: 1 } } },
-      base: { order: {} }, deps: { secondRead: askSenior }, reasons: [] }),
+      base: { order }, reasons: [],
+      deps: { secondRead: async (c) => paid.push(c),
+        write: (...a) => written.push(a) } }),
     /no seat to end its talk/);
+    assert.deepEqual([paid, written, order], [[], [], {}]);
   });
 
 // the returned piece's talk is asked as `(talk, text)`: a `(task, channel)`
