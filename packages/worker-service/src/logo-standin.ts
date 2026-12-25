@@ -76,7 +76,8 @@ Promise<Licence> {
 const text = (path: string, body: string) => ({ path,
   text: `${STAND_IN}\n${body}\n` });
 
-/** The kit's files, as text: logo, card drafts, signature, stamps. */
+/** The kit's files, as text: logo, card drafts, signature, letterhead,
+ * presentation, stamps. */
 export async function kitFiles(r: ServiceRecords, c: string, o: string,
   pick: string): Promise<Record<string, string>> {
   const f = await logoFileOf(r, c, o);
@@ -85,6 +86,8 @@ export async function kitFiles(r: ServiceRecords, c: string, o: string,
     ...cardDraftIds().map((id) => text(`business-cards/${id}.txt`,
       `Card draft ${id} for ${name} on ${pick}`)),
     text("signature/signature.txt", `Email signature of ${name}`),
+    text("letterhead/letterhead.txt", `Letterhead of ${name}`),
+    text("deck/presentation.txt", `Presentation of ${name}`),
     ...stampFiles(await licenceOf(r, f))];
   return Object.fromEntries(files.map((x) => [x.path, x.text]));
 }
@@ -174,7 +177,8 @@ export function standInMakers(r: ServiceRecords,
     async gates(c, o) {
       const w = await workOf(r, c, o);
       const want = [...(w.kitBin ? [] : ["logo/logo.txt"]),
-        "signature/signature.txt",
+        "signature/signature.txt", "letterhead/letterhead.txt",
+        "deck/presentation.txt",
         ...cardDraftIds().map((id) => `business-cards/${id}.txt`)];
       const gone = [...want.filter((p) => !w.kit?.[p]),
         ...(w.kitBin ? REAL_KIT_FOLDERS.filter((d) => !Object.keys(

@@ -36,6 +36,21 @@ function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
   return goal ? { goal } : undefined;
 }
 
+/** Snapchat shows a full screen: 9 by 16, and a picture of 5 MB at
+ * most (docs.zernio.com/platforms/snapchat-ads/create-ads). */
+export async function snapUnfit(d: Pick<ZernioPortDeps, "shape">,
+  client: string,
+  media: NonNullable<AdsCreative["media"]>): Promise<string | undefined> {
+  const s = await d.shape?.(client, media.file);
+  if (!s) return "the shape of your file could not be read";
+  if (Math.abs(s.width / s.height - 9 / 16) > 0.01) {
+    return `Snapchat needs a tall 9:16 file and yours is ${s.width} by `
+      + `${s.height}`;
+  }
+  return media.kind === "image" && s.bytes > 5 * 1024 * 1024
+    ? "Snapchat takes a picture of 5 MB at most" : undefined;
+}
+
 export type Parts = { why: string; mend: AdsMend; parts?: never;
   file?: never; video?: never; second?: never }
   | { why?: never; mend?: never; parts: object; file?: string;
@@ -79,6 +94,8 @@ export async function partsOf(d: ZernioPortDeps, client: string,
     && (need !== "image" || c.media.kind === "image");
   if (need && !fits) return { mend: "media" as const,
     why: `${x} needs your own ${need} and none is stored` };
+  const unfit = x === "snapchat" && await snapUnfit(d, client, c.media!);
+  if (unfit) return { mend: "media" as const, why: unfit };
   // every goal but awareness sends people to the site, and Meta's and
   // Reddit's picture ads always link to it
   if (!b.site && (made.goal === "traffic" || x === "meta" || x === "reddit"

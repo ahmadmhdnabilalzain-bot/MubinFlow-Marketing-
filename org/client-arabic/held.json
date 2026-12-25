@@ -30,6 +30,87 @@
     "UAE consumer law (Federal Law 15 of 2020, article 26) asks for ",
     "Arabic in adverts to consumers, with other languages beside it. ",
     "This is not legal advice. The choice is yours."
+   ],
+   "where": [
+    "For Facebook and Instagram enquiries or bookings (your own ",
+    "Page and instant form)"
+   ],
+   "googleNote": [
+    "On Google your ad is a search ad that sends people to your ",
+    "page. It promises no enquiry, booking or sale."
+   ],
+   "minimums": [
+    "The least your budget must give each platform: TikTok AED 74 ",
+    "a day, LinkedIn AED 37 a day, Snapchat AED 5 a day."
+   ],
+   "choose": [
+    "Choose"
+   ],
+   "yes": [
+    "Yes"
+   ],
+   "no": [
+    "No"
+   ],
+   "needs.snapchat-profile.ask": [
+    "Your Snapchat Public Profile ID"
+   ],
+   "needs.snapchat-profile.help": [
+    "In Snapchat Business Manager, open Public Profiles, choose ",
+    "your profile and copy its ID."
+   ],
+   "needs.linkedin-page.ask": [
+    "Your LinkedIn Company Page ID"
+   ],
+   "needs.linkedin-page.help": [
+    "Open your Company Page as its administrator: the number in ",
+    "the page's address is its ID."
+   ],
+   "needs.linkedin-admin.ask": [
+    "Are you an administrator or sponsored content poster of that ",
+    "Company Page?"
+   ],
+   "needs.linkedin-admin.help": [
+    "If not, ask an administrator of the Page to give you one of ",
+    "these roles."
+   ],
+   "needs.reddit-pixel.ask": [
+    "Does your Reddit ad account have a pixel?"
+   ],
+   "needs.reddit-pixel.help": [
+    "In Reddit Ads Manager, open Events Manager and create a pixel."
+   ],
+   "needs.reddit-profile.ask": [
+    "Does your Reddit ad account have a profile to post from?"
+   ],
+   "needs.reddit-profile.help": [
+    "In Reddit Ads Manager, add a profile."
+   ],
+   "snapFile": [
+    "If you give us your own picture or film for Snapchat, it must ",
+    "be upright (9:16); a picture at most 5 MB."
+   ],
+   "needs.meta-page.ask": [
+    "Do you have a Facebook Page for your business that you manage?"
+   ],
+   "needs.meta-page.help": [
+    "Ads run as your Page: create one in Facebook first. Instagram ",
+    "ads also need your Instagram professional account linked to ",
+    "it."
+   ],
+   "needs.tiktok-identity.ask": [
+    "Is your TikTok account added in TikTok Ads Manager as an ",
+    "identity?"
+   ],
+   "needs.tiktok-identity.help": [
+    "In TikTok Ads Manager, add your business's TikTok account as ",
+    "an identity."
+   ],
+   "needs.x-payment.ask": [
+    "Does your X Ads account have a payment method?"
+   ],
+   "needs.x-payment.help": [
+    "In X Ads, add a payment method."
    ]
   },
   "app-logo": {
@@ -2175,10 +2256,19 @@
   "logo-guide": {
    "inside_7": [
     "letterhead/: your letterhead as Word files, to type your ",
-    "letters in"
+    "letters in; its print-ready PDF files are in print/"
    ],
    "inside_8": [
     "deck/: your presentation as PowerPoint files"
+   ]
+  },
+  "logo-readme": {
+   "letterhead": [
+    "your letterhead: a Word file to type your ",
+    "letters in, and a print-ready PDF."
+   ],
+   "deck": [
+    "your presentation. Open it in PowerPoint."
    ]
   }
  }

@@ -7,6 +7,9 @@ import { z } from "zod";
 import { MARKETING_RUNAWAY_CHARS } from "./primitives";
 import { MARKETING_URL_CHARS } from "./marketing-bounds";
 import { adsGoalRefusal } from "./marketing-ads-goals";
+import {
+  ADS_NEEDS, adsBudgetRefusal, adsNeedsRefusal,
+} from "./marketing-ads-needs";
 
 /** The platforms a client may tick (Google includes YouTube). */
 export const ADS_PLATFORMS = ["meta", "tiktok", "google", "snapchat",
@@ -34,9 +37,6 @@ export const ADS_LANGUAGES = ["english", "modern-standard-arabic",
 /** The package tiers are not decided: the slot may stay open. */
 export const ADS_TIERS = ["start", "grow", "everywhere"] as const;
 
-/** Conversion events a sales ad may count (the purchase funnel). */
-export const ADS_SALES_EVENTS = ["PURCHASE", "ADD_TO_CART",
-  "INITIATED_CHECKOUT", "ADD_PAYMENT_INFO", "ADD_TO_WISHLIST"] as const;
 const MetaId = z.string().trim().regex(/^\d{5,30}$/,
   "a number of 5 to 30 digits, as Meta shows it");
 const Https = z.string().trim()
@@ -44,26 +44,18 @@ const Https = z.string().trim()
   .max(MARKETING_URL_CHARS).regex(/^https:\/\/[^\s"'<>]+$/,
   "an address that begins https://");
 
-/** Where Meta sends the people who act, for the goals that need one:
- * an instant form for enquiries and bookings, a pixel for sales and a
- * store page for installs (the Meta Page, pixel and app are the
- * client's own). */
-export const MarketingAdsDestination = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.literal("instant-form"), pageId: MetaId,
-    formId: MetaId, link: Https }),
-  z.strictObject({ kind: z.literal("pixel"), pixelId: MetaId,
-    event: z.enum(ADS_SALES_EVENTS) }),
-  z.strictObject({ kind: z.literal("app"), appId: MetaId,
-    store: z.enum(["apple", "google"]), storeUrl: Https }),
-]);
+/** Where Meta sends the people who act, for the goals that need one: an
+ * instant form (the Meta Page and form are the client's own). */
+export const MarketingAdsDestination = z.strictObject({
+  kind: z.literal("instant-form"), pageId: MetaId, formId: MetaId,
+  link: Https });
 export type MarketingAdsDestination =
   z.infer<typeof MarketingAdsDestination>;
 
-/** The kind of destination each goal needs on Meta; the other goals
- * (visits, followers, awareness) are made from the client's own posts
- * and need none. */
+/** The goals that need a destination on Meta; the other goals are made
+ * from the client's own posts and need none. */
 export const ADS_GOAL_DESTINATION = { enquiries: "instant-form",
-  bookings: "instant-form", sales: "pixel", installs: "app" } as const;
+  bookings: "instant-form" } as const;
 
 const Text = (max: number) => z.string().trim()
   .min(1).max(MARKETING_RUNAWAY_CHARS)
@@ -89,21 +81,26 @@ export const MarketingAdsFormInput = z.strictObject({
   /** The tier asked for, or `null` to leave the choice open. */
   tier: z.enum(ADS_TIERS).nullable(),
   /** Where Meta sends people: needed when Meta is ticked and the goal
-   * is enquiries, bookings, sales or installs; else left out. */
+   * is enquiries or bookings; else left out. */
   destination: MarketingAdsDestination.nullable().optional(),
+  /** The answers `ADS_NEEDS` asks for the ticked platforms. */
+  accounts: z
+    .partialRecord(z.enum(ADS_NEEDS.map((n) => n.field)), z.string().trim()
+    // bound: answer: an id or a yes, far under this
+    .max(MARKETING_RUNAWAY_CHARS)).optional(),
 }).superRefine((v, ctx) => {
-  const refused = adsGoalRefusal(v.goal,
-    v.platforms.map((p) => p.platform));
-  if (refused) ctx.addIssue({ code: "custom", path: ["goal"],
-    message: refused });
-  const need = ADS_GOAL_DESTINATION[v.goal as keyof
-    typeof ADS_GOAL_DESTINATION];
-  if (!refused && need && v.platforms.some((p) => p.platform === "meta")
-    && v.destination?.kind !== need) ctx.addIssue({ code: "custom",
-    path: ["destination"], message: `Meta needs ${need === "pixel"
-      ? "your pixel and the event to count" : need === "app"
-        ? "your app and its store page" : "your Page, its instant form "
-          + "and a link"} for the goal "${v.goal}"` });
+  const ticked = v.platforms.map((p) => p.platform);
+  const no = (path: string, message: string) =>
+    ctx.addIssue({ code: "custom", path: [path], message });
+  const refused = adsGoalRefusal(v.goal, ticked);
+  if (refused) no("goal", refused);
+  const needs = adsNeedsRefusal(ticked, v.accounts);
+  if (needs) no("accounts", needs);
+  const budget = adsBudgetRefusal(v.monthlyAdBudgetAed, ticked);
+  if (budget) no("budget", budget);
+  if (!refused && v.goal in ADS_GOAL_DESTINATION && !v.destination
+    && ticked.includes("meta")) no("destination", "Meta needs your Page, "
+    + `its instant form and a link for the goal "${v.goal}"`);
   const seen = new Set<string>();
   for (const p of v.platforms) {
     if (seen.has(p.platform)) ctx.addIssue({ code: "custom",
@@ -137,6 +134,8 @@ export const MarketingAdsForm = z.strictObject({
   }),
   /** Where Meta sends people, when the goal needs one. */
   destination: MarketingAdsDestination.optional(),
+  /** What the ticked platforms needed to know (`ADS_NEEDS`). */
+  accounts: z.record(z.string(), z.string()).optional(),
 });
 export type MarketingAdsForm = z.infer<typeof MarketingAdsForm>;
 
@@ -146,23 +145,15 @@ const digits = (t: string) => t.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
   (c) => String(c.charCodeAt(0) - (c.charCodeAt(0) >= 0x06f0 ? 0x06f0
     : 0x0660)));
 
-/** The destination the fields give for the goal ticked, or `null`
- * when that goal's fields are all empty. */
+/** The instant form the fields give for a goal that needs one, or
+ * `null` when those fields are all empty. */
 function destinationOf(s: (k: string) => string): unknown {
-  const goal = s("goal") as keyof typeof ADS_GOAL_DESTINATION;
-  const kind = ADS_GOAL_DESTINATION[goal];
-  const bare = (o: Record<string, string>) =>
-    Object.values(o).every((x) => x === "") ? null : o;
-  if (kind === "pixel") return bare({ pixelId: s("pixel-id"),
-    event: s("pixel-event") }) && { kind, pixelId: s("pixel-id"),
-    event: s("pixel-event") };
-  if (kind === "instant-form") return bare({ pageId: s("lead-page"),
-    formId: s("lead-form"), link: s("lead-link") }) && { kind,
-    pageId: s("lead-page"), formId: s("lead-form"), link: s("lead-link") };
-  if (kind === "app") return bare({ appId: s("app-id"),
-    storeUrl: s("app-url") }) && { kind, appId: s("app-id"),
-    store: s("app-store"), storeUrl: s("app-url") };
-  return null;
+  const kind = ADS_GOAL_DESTINATION[s("goal") as
+    keyof typeof ADS_GOAL_DESTINATION];
+  const o = { pageId: s("lead-page"), formId: s("lead-form"),
+    link: s("lead-link") };
+  return kind && Object.values(o).some((x) => x !== "")
+    ? { kind, ...o } : null;
 }
 
 /** Reads the form's fields (a `FormData`, or anything with `getAll`
@@ -174,6 +165,9 @@ export function marketingAdsFormFields(f: {
   const s = (k: string) => String(f.get(k) ?? "").trim();
   const ticked = f.getAll("platform").map(String);
   const budget = digits(s("budget")).replace(/[,\s\u066c\u060c]/g, "");
+  const accounts = Object.fromEntries(ADS_NEEDS
+    .filter((n) => ticked.includes(n.platform))
+    .map((n) => [n.field, s(n.field)]).filter(([, v]) => v !== ""));
   return {
     platforms: ticked.map((platform) => ({ platform,
       adAccount: s(`account-${platform}`) || null })),
@@ -182,6 +176,7 @@ export function marketingAdsFormFields(f: {
     languages: f.getAll("language").map(String),
     monthlyAdBudgetAed: /^\d+$/.test(budget) ? Number(budget) : NaN,
     tier: s("tier") || null,
+    accounts,
     ...(destinationOf(s) ? { destination: destinationOf(s) } : {}),
   };
 }

@@ -15603,11 +15603,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 27,
+   "rules": 30,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"figure-never\": ["
+    "letters.\" ⏎ \"The least your budget must give each ",
+    "platform: TikTok AED 74 \","
    ],
    "check": "code",
    "evidence": [
@@ -15769,35 +15770,6 @@
    "words": [
     "\"the rewrite changed a word that must not differ: A \", ⏎ ",
     "\"word that must not differ differs: ايام الايام.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_app-start-social.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"en\": \"Tick at least one platform.\" ⏎ \"idiom for \\\"at ",
-    "least\\\". The suggested \\\"في الأقل\\\" is \","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_app-start-social.tools.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"en\": \"Tick at least one platform.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21832,8 +21804,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-limits.test.ts",
-    "packages/contract/tests/marketing-product-ids-walk.test.ts"
+    "packages/contract/tests/marketing-ads-needs.test.ts",
+    "packages/contract/tests/marketing-limits.test.ts"
    ]
   },
   {
@@ -21848,6 +21820,22 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/review-ads-form.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-ads-needs.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// What a client must have, or answer, before we can start ",
+    "an ad on a ⏎ // platform: a client never pays for what we ",
+    "cannot start. One table,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -27737,9 +27725,9 @@
    "rules": 9,
    "kinds": "all",
    "words": [
-    "* is a named hold (WLA-01), never canned text. */ ⏎ * link ",
-    "clicks, never for conversions that no pixel is there to ",
-    "count. */"
+    "* is a named hold (WLA-01), never canned text. */ ⏎ /** ",
+    "The goals Meta is asked for; the form refuses the others ",
+    "on it. */"
    ],
    "check": "code",
    "evidence": [
@@ -27832,7 +27820,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-goal-table.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/ads-needs-host.test.ts"
    ]
   },
   {
@@ -27847,7 +27836,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-goal-table.test.ts",
-    "packages/host-prod/tests/ads-new-writers.test.ts"
+    "packages/host-prod/tests/ads-needs-host.test.ts"
    ]
   },
   {
@@ -35627,6 +35616,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/package-plan/tests/review-old-id.test.ts",
     "packages/package-plan/tests/sizes.test.ts"
    ]
   },
@@ -35638,11 +35628,9 @@
     "* never inside it (LEDGER 4nm). */ ⏎ /** Kinds the ",
     "client's own account never or rarely uses. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/package-plan/tests/review-old-id.test.ts"
    ]
   },
   {
@@ -40854,11 +40842,9 @@
     "// itself is the owner's fixed price, never worked out ",
     "from cost (4ml)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/social-chain/tests/review-old-id.test.ts"
    ]
   },
   {
@@ -40869,11 +40855,9 @@
     "/** The languages the client chose (5bf); never assumed. ",
     "*/ ⏎ /** Rivals that must be studied (default 5). */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/social-chain/tests/review-old-id.test.ts"
    ]
   },
   {
@@ -44919,14 +44903,16 @@
   },
   {
    "id": "packages/worker-service/src/social-split.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Keeps the split the client chose, or refuses it in ",
-    "words. */"
+    "* package size) is left out, so the month never changes ",
+    "its count. */ ⏎ /** Keeps the split the client chose, or ",
+    "refuses it in words. */"
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/review-split.test.ts",
     "packages/worker-service/tests/social-month.test.ts"
    ]
   },

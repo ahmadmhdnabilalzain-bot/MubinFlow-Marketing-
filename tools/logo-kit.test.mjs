@@ -187,3 +187,12 @@ test('the delivery holds the seven kinds and no other',
     assert.deepEqual(paths.filter((p) => BANNED.test(p)), []);
     assert.deepEqual([...new Set(paths.flatMap(kindOf))].sort(), STEPS);
   });
+
+test('the client is told both letterhead files: Word and print PDF', () => {
+  const held = json('org/client-arabic/held.json').lines;
+  for (const l of [held['logo-readme'].letterhead,
+    held['logo-guide'].inside_7]) {
+    assert.match(l.join(''), /Word/);
+    assert.match(l.join(''), /print-ready PDF/);
+  }
+});

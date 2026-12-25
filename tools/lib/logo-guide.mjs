@@ -37,7 +37,8 @@ const T = {
       'stamp/: your company stamp as vector files, round and rectangular, '
       + 'in blue and in black', 'card/ and vcard/: your digital card',
       'data-sheet.json: the details we used, as you confirmed them',
-      'letterhead/: your letterhead as Word files, to type your letters in',
+      'letterhead/: your letterhead as Word files, to type your letters in; '
+      + 'its print-ready PDF files are in print/',
       'deck/: your presentation as PowerPoint files'],
     print: ['Business card size: 85 x 55 mm, with 3 mm bleed on every side '
       + '(the PDF files carry crop marks).', 'Send the print/ PDF files '

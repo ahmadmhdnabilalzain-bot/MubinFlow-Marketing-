@@ -25,9 +25,17 @@ function need(k: keyof Mix, f: StudyFindings): number {
   return weak + (f.clientGaps?.includes(k) ? 0.5 : 0);
 }
 
+/** Why an id cannot be planned, or null: a record kept from an older
+ * package size names a package that is not sold (LEDGER 5dj). */
+export const packageFault = (pkg: string): string | null =>
+  Object.hasOwn(POSTS, pkg) ? null : `the package "${pkg}" is no longer `
+    + "sold: choose 12 or 24 pieces a month";
+
 /** Move pieces from the kind the study needs least to the one it
  * needs most, one at a time, up to a fifth of the month. */
 export function planMix(pkg: PackageId, f: StudyFindings = {}): Mix {
+  const fault = packageFault(pkg);
+  if (fault) throw new Error(fault);
   const mix: Mix = { ...BASE_MIX[pkg] };
   const budget = Math.floor(POSTS[pkg] * MOVE_SHARE);
   for (let i = 0; i < budget; i++) {

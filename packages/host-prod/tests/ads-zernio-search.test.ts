@@ -46,6 +46,7 @@ function world() {
     },
     form: async () => FORM,
     account: async () => ({ currency: "AED", timeZone: null }),
+    shape: async () => ({ width: 1080, height: 1920, bytes: 1 }),
     address: async (_c, f) => `https://files.example/${f}`,
     business: async () => ({ name: "Demo Bakery",
       site: "https://bakery.example/" }) };

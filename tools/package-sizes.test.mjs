@@ -57,7 +57,9 @@ const DIRS = ['skills', 'evals', 'agents', 'org', 'packages', 'apps',
 // today: social-measure.json (runs made before 5dj) and the two ledger
 // files, which quote the owner's earlier rules and follow LEDGER.md.
 const SKIP = new RegExp(['node_modules', '/dist', '\\.next', 'social-measure',
-  'package-sizes\\.test', 'org/ledger-(scope|supersedes)\\.json'].join('|'));
+  'package-sizes\\.test', 'org/ledger-(scope|supersedes)\\.json',
+  // the review's tests quote the old sizes to show they are refused
+  '/review-(split|briefing-count)\\.test'].join('|'));
 const KIND = /\.(ts|tsx|mjs|js|json|md)$/;
 
 function files(rel) {
