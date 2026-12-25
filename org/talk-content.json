@@ -100,7 +100,8 @@
     },
     {
      "id": "conditions",
-     "holds": "each condition, written as a change asked"
+     "holds": "each condition, written as a change asked",
+     "as": "change"
     }
    ]
   },

@@ -44320,6 +44320,52 @@
    ]
   },
   {
+   "id": "org/talk-content.json:3",
+   "file": "org/talk-content.json",
+   "line": 3,
+   "words": [
+    "\"refusal\": \"Sent back. {kind} must say: {holds}.\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:24",
+   "file": "org/talk-content.json",
+   "line": 24,
+   "words": [
+    "\"holds\": \"what must not change, and the limits that hold\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/talk-content.json:87",
+   "file": "org/talk-content.json",
+   "line": 87,
+   "words": [
+    "\"holds\": \"what it must become, so it can be seen or ",
+    "checked\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/template-verdicts.json:305",
    "file": "org/template-verdicts.json",
    "line": 305,
