@@ -13,8 +13,8 @@ describe("a job's matter", () => {
       host: { ports: { clock: { now: () => "2026-12-23T08:00:00.000Z" },
         store: { acquireRunLease: yes, renewRunLease: yes,
           releaseRunLease: yes,
-          list: async () => ({ ok: true, records: [] }) } } } }
-      as unknown as JobEnv;
+          list: async () => ({ ok: true, records: [] }) } } }
+    } as unknown as JobEnv;
     await records.put("job-state", "cafe/day", { job: "day",
       client: "cafe", slot: "d1", failures: 3, state: "gave-up",
       doneSlot: "d1", lastRunAt: "2026-12-22T08:00:00.000Z" });
