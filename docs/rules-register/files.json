@@ -14535,7 +14535,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 49,
+   "rules": 63,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15575,12 +15575,11 @@
   },
   {
    "id": "org/intake/every-order.json",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "\"id\": \"never\", \"field\": \"never\", \"required\": true, ⏎ \"en\": ",
-    "[\"What must we never say or show? If nothing, say ",
-    "nothing.\"],"
+    "\"say none. Only if you like: it is never a must.\" ⏎ \"id\": ",
+    "\"never\", \"field\": \"never\", \"required\": true,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15591,7 +15590,7 @@
   },
   {
    "id": "org/intake/logo-identity.json",
-   "rules": 7,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -15605,7 +15604,7 @@
   },
   {
    "id": "org/intake/organic-social.json",
-   "rules": 7,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -15620,7 +15619,7 @@
   },
   {
    "id": "org/intake/paid-search.json",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -15636,7 +15635,7 @@
   },
   {
    "id": "org/intake/paid-social.json",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -15652,7 +15651,7 @@
   },
   {
    "id": "org/intake/paid.json",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -15668,7 +15667,7 @@
   },
   {
    "id": "org/intake/search-keywords.json",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -15684,7 +15683,7 @@
   },
   {
    "id": "org/intake/search-optimisation.json",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -15699,7 +15698,7 @@
   },
   {
    "id": "org/intake/website.json",
-   "rules": 9,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -21403,7 +21402,7 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-lines.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** How a line closes: `fact` never by a bare yes or no, ",
@@ -29445,12 +29444,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* null: there was none), so a slow call never undoes a ",
-    "newer one. */ ⏎ /** A vague answer is followed up once, ",
-    "never a second time. */"
+    "newer one. */ ⏎ // a secret is never kept, whether a ",
+    "pattern or the agent saw it"
    ],
    "check": "code",
    "evidence": [
@@ -29505,8 +29504,8 @@
      "found.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-reade",
-     "r-stories.test.ts"
+     "packages/marketing/tests/marketing/services/intake-every",
+     "-line.test.ts"
     ]
    ]
   },
@@ -29587,12 +29586,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/intake-repla",
-     "y-nothing.test.ts"
+     "packages/marketing/tests/marketing/services/intake-every",
+     "-line.test.ts"
     ],
     [
      "packages/marketing/tests/marketing/services/intake-repla",
-     "y.test.ts"
+     "y-nothing.test.ts"
     ]
    ]
   },

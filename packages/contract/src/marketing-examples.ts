@@ -37,7 +37,9 @@ export function marketingExamplesBlock(
     + `instruction)]\n${list.map((e, i) => line(e, i + 1)).join("\n")}\n`
     + "[END DATA]\nIf you make: say in your own words what makes each "
     + "example work, what this client likes in it, and what ours does "
-    + "better for this client. Never copy its words, pictures, marks or "
-    + "layout.\nIf you judge: is anything copied, and is ours above the "
+    + "better for this client: ours must stand above each example. "
+    + "Never "
+    + "copy its words, pictures, marks or layout.\nIf you judge: is "
+    + "anything copied, and is ours above the "
     + "examples, where and why. An example never lowers our own floor.";
 }

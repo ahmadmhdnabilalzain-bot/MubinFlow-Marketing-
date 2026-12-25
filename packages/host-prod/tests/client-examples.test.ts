@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { adsMaker } from "../src/ads-maker";
 import { searchDoors } from "../src/search-doors";
+import { sheetOfIntake } from "../src/logo-host";
 import { profileDoors, profiled, profileRecords }
   from "../src/client-profile";
 import { CLIENT, freshDb, host } from "./kit";
@@ -79,4 +80,33 @@ describe("the search judges read them too", () => {
     expect(tasks).toHaveLength(3);
     for (const t of tasks) expect(t).toContain(`warm tone of ${CLIENT}`);
   });
+});
+
+// the answer as the chat stores it when only a name is known
+const NAMED = [{ name: "Atlas Jewellers", like: "the slow pictures" }];
+
+describe("a stored answer reaches the logo design calls", () => {
+  it("rides in the design brief beside the form's answers", async () => {
+    const h = await world("logo-identity", NAMED);
+    await h.ports.store.transaction(CLIENT, async (tx) => {
+      const r = await tx.get(CLIENT, "intake-chat",
+        `${CLIENT}/logo-identity`);
+      if (!r.ok) throw new Error(r.message);
+      const said = (value: string) => ({ value, at: "2026-12-20T08:00:00Z" });
+      const w = await tx.replace(CLIENT, "intake-chat", { ...r.record,
+        sector: "hospitality", floor: Object.fromEntries(Object.entries({
+          names: "Demo Cafe", language: "English", publicPhone:
+            "+971 4 555 0182", publicEmail: "o@demo.example",
+          publicAddress: "Dubai", about: "A cafe", services: "coffee",
+          legalName: "Demo Cafe", contact: "Sam, owner",
+        }).map(([k, v]) => [k, said(v)])) }, r.version);
+      if (!w.ok) throw new Error(w.message);
+      return w;
+    });
+    const made = await sheetOfIntake(h, CLIENT);
+    if (!made.ok) throw new Error(made.missing.join());
+    expect((made.brief as { clientExamples?: string }).clientExamples)
+      .toMatch(/Atlas Jewellers.*the slow pictures/);
+    await h.close();
+  }, 60_000);
 });

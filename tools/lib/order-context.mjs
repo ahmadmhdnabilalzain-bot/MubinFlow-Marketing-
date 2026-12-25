@@ -122,6 +122,9 @@ const wishesOf = (order) => wishContext(order?.profile
   ? bookOf(dossierOfOrder(order))
   : bookFromFolder(serviceFolder(), order?.client));
 
+const examplesLine = (list) => Array.isArray(list)
+  ? marketingExamplesBlock(list) : 'Client examples: in the brief, if any';
+
 /** The order's shared context as a data block; a part the order does
  * not hold says so. */
 export function orderContext(order, opts = {}) {
@@ -140,7 +143,7 @@ export function orderContext(order, opts = {}) {
     + `never copied as names; they win over the brief): ${
       p.amendments}\nClient history (what this client already `
     + 'received, its results and the bar to beat; never repeat it): '
-    + `${p.history}\n${marketingExamplesBlock(intakeOf(order).benchmarks)}`
+    + `${p.history}\n${examplesLine(intakeOf(order).benchmarks)}`
     + `\nSector patterns (the only values of a concept's `
     + `\`sectorPattern\`): ${p.patterns}\n${wishesOf(order)}`
     + `${orderProfileBlock(order, { room: 12_000 }).trim()}\n`

@@ -41,7 +41,7 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
   const f = st.floor ?? {};
   // with the client's one profile in, and what they removed out (4zq)
   const { clientFacts, approvedBefore: _a, factsLeftOut: _l,
-    mustNotSay, clientExamples, ...intake } = await profiled<LogoIntake
+    mustNotSay, ...intake } = await profiled<LogoIntake
   & { mustNotSay?: string[]; clientExamples?: string }>(
     profileRecords(h), h.ports.store, client, {
       name: f["names"]?.value ?? "", feelings: f["feel"]?.value ?? "",
@@ -49,8 +49,7 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
       ...(st.sector ? { sector: st.sector } : {}) },
   st.order, "design");
   const facts = [...(clientFacts ?? []).map((x) => `${x.about}: ${x.say}`),
-    ...(mustNotSay ?? []).map((x) => `never: ${x}`),
-    ...(clientExamples ? [clientExamples] : [])];
+    ...(mustNotSay ?? []).map((x) => `never: ${x}`)];
   return { intake: { ...intake, ...(facts.length ? { facts } : {}) },
     ...(st.confirmedAt ? { confirmedAt: st.confirmedAt } : {}) };
 }

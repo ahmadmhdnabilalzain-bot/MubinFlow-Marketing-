@@ -91,7 +91,8 @@ const approver = ({ job, orderFile, dir, call = raw }) => async (q, st) => {
 /** The order's signed brief, from what really happened: the account
  * manager's pass and the client's own typed words. */
 export function signBrief(jobDir, job, s) {
-  writeSignedBrief(jobDir, job, { business: s.name, brief: s.text },
+  writeSignedBrief(jobDir, job, { business: s.name, brief: s.text,
+    ...(s.clientExamples ? { clientExamples: s.clientExamples } : {}) },
     s.name, s.date, { by: s.by, said: s.said });
 }
 
@@ -135,7 +136,9 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
   writeCap(jobDir, cap);
   writeOrderId(jobDir, job);
   const id = gateJob(job);
-  if (signed) signBrief(jobDir, job, signed);
+  // every seat of the job reads the client's examples in it (5dv)
+  if (signed) signBrief(jobDir, job, { ...signed,
+    clientExamples: brief?.clientExamples });
   const orderFile = orderFileOf(dir, brief, sheet);
   return { brief: briefWriter({ dir, job, orderFile,
     facts: { brief, sheet } }),
