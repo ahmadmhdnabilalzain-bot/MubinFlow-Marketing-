@@ -73,7 +73,7 @@ first shot, hook, last frame and price line, never a speed-up. File:
 A 15 second cut is planned with a 2 second brand sting. About how many English
 words does it hold?
 
-Answer: About 26, at about 2.5 words a second. File:
+Answer: About 32: 13 seconds at about 2.5 words a second. File:
 `durations-and-versions.md`.
 
 ### M45: basic
@@ -112,10 +112,11 @@ Answer: 4 times: shot rate divided by playback rate. File:
 `frame-rate-arithmetic.md`.
 
 ### M51: basic
-Name the two risk classes that plan one attempt and hold text composited.
+Which class plans one attempt for a still picture, and how is a lettering fault
+in it cured?
 
-Answer: A, a still object, and G, a picture; text is composited so a lettering
-fault needs no third attempt. File: `takes-and-attempt-budget.md`.
+Answer: G; text is composited, so a composite cures it, not a third attempt.
+File: `takes-and-attempt-budget.md`.
 
 ### M52: basic
 Which columns does a row of the chain of title table hold?

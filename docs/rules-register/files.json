@@ -1080,7 +1080,7 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
@@ -1112,7 +1112,7 @@
   },
   {
    "id": "evals/business-kit/m7-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "derived and propose it to the Creative Director; never ",
@@ -2058,7 +2058,7 @@
   },
   {
    "id": "evals/community/questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
@@ -3368,11 +3368,12 @@
   },
   {
    "id": "evals/costing/g5-questions.md",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "receives at least the order. ⏎ Which assets may never be ",
-    "used in advertising, even on an extended licence?"
+    "Which assets may never be used in advertising, even on an ",
+    "extended licence? ⏎ Expected: The platform's own page, ",
+    "read on the day; never from memory."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5962,7 +5963,7 @@
   },
   {
    "id": "evals/graphic-designer/m7-questions.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Expected: Gap inside a group at most half the gap between ",
@@ -6888,7 +6889,7 @@
   },
   {
    "id": "evals/managing-director/d17-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "must change. Which mode for each? ⏎ when; do not reply to ",
@@ -7600,7 +7601,7 @@
   },
   {
    "id": "evals/marketing-strategist/l3-questions-2.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "Expected: The name must be the real-world name with no ",
@@ -9811,7 +9812,7 @@
   },
   {
    "id": "evals/ppc-specialist/l2-questions.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "Expected: 25 characters (12 double-width); at least 2 on ",
@@ -71681,7 +71682,7 @@
     "skills/managing-director/frameworks/procurement-and-spec",
     "-work.md"
    ],
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Rule: never claim a certificate, tier or registration the ",

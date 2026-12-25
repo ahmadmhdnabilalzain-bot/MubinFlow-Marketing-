@@ -197,10 +197,10 @@ Expected: Affinity by Canva fits a client with no Adobe plan, but is a misfit if
 File: adobe-affinity-and-image-tools.md
 
 ### Q32
-Level: senior. Which axes are registered in a variable font?
+Level: senior. A variable font goes to software that is older. What is
+kept ready, and what do you check about the client's design tool?
 
-Expected: Weight, width, slant, italic and optical size; custom axes take
-  a four-letter tag.
+Expected: A static file as fallback; test the tool the client edits in.
 
 File: variable-fonts.md
 
@@ -214,12 +214,13 @@ Expected: Many Arabic families vary on weight only; confirm the range, then
 File: variable-fonts.md
 
 ### Q34
-Level: senior. When does `font-variation-settings` belong in the CSS?
+Level: senior. Why is a golden-ratio type scale a poor fit for most
+interfaces?
 
-Expected: Only for custom axes or values the standard properties do not
-  reach; it overrides them.
+Expected: Its steps (16, 26, 42, 68) climb too steeply; pick one ratio per
+  job.
 
-File: variable-fonts.md
+File: composition-and-proportion.md
 
 ### Q35
 Level: expert. Selection. A client changes prices monthly and wants them
@@ -230,19 +231,19 @@ Expected: A social post or website page; offset print misfits.
 File: choosing-format-medium-finish.md
 
 ### Q36
-Level: basic. On a 1080 px wide post, where does the golden section split it?
+Level: basic. What quick check do you use for a crop on a 1080 px wide
+post?
 
-Expected: At 667.5 px and 412.5 px.
+Expected: Thirds, in steps of 360 px.
 
 File: composition-and-proportion.md
 
 ### Q37
-Level: basic. How many axes are registered for variable fonts, and which are
-they?
+Level: basic. Under similarity, what is one accent colour used for?
 
-Expected: Five: weight, width, slant, italic and optical size.
+Expected: One job only, so things of one colour read as one set.
 
-File: variable-fonts.md
+File: composition-and-proportion.md
 
 ### Q38
 Level: senior. A layout has equal spacing everywhere and feels loose. Which
@@ -279,13 +280,13 @@ Expected: Test both extremes and halfway; a form that breaks at one weight
 File: variable-fonts.md
 
 ### Q42
-Level: expert. Selection. A brand wants one weight used once on a printed card.
-A variable or a static file, and why not the other?
+Level: expert. Selection. On a form, equal alignment leaves each label
+nearer the field above than its own. Keep the alignment or depart?
 
-Expected: Static: one weight used once makes a static file smaller; a variable
-  file pays for range nobody uses.
+Expected: Depart: the label goes nearer its own field; proximity beats
+  alignment.
 
-File: variable-fonts.md
+File: composition-and-proportion.md
 
 ### Q43
 Level: expert. Selection. A launch offer and a formal invitation are to be laid

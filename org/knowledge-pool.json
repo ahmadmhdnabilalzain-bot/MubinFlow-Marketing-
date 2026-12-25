@@ -676,31 +676,31 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327689
+   "bytes": 10327532
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5626874
+   "bytes": 5626533
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770560
+   "bytes": 9770265
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062641
+   "bytes": 6062346
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855007
+   "bytes": 9854712
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9570279
+   "bytes": 9569938
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 393247
+   "bytes": 393358
   },
   "logo-and-identity/order-steps": {
    "files": 29,
@@ -708,7 +708,7 @@
   },
   "social-content/order-steps": {
    "files": 46,
-   "bytes": 353444
+   "bytes": 353555
   },
   "seo-geo/order-steps": {
    "files": 18,
@@ -716,11 +716,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 39,
-   "bytes": 274992
+   "bytes": 275103
   },
   "pictures-and-video/order-steps": {
    "files": 32,
-   "bytes": 233073
+   "bytes": 233184
   },
   "website/rules": {
    "files": 32,
@@ -11806,9 +11806,9 @@
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "01893fc355827d71",
+     "f337ac6e509dbf02",
      "craft",
-     21382
+     21428
     ],
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
@@ -20290,9 +20290,9 @@
      "arabic-reader-review.md": [
       "Playbook: Arabic review by automated readers an...",
       "Trigger: any Arabic page, flow, ad landing or t...",
-      "a21ffc9ec70cb91c",
+      "2a76b86b313d2967",
       "craft",
-      5763
+      5901
      ],
      "cro-audit.md": [
       "Playbook: check that every page leads to contac...",
@@ -22470,9 +22470,9 @@
      "deliver-the-film.md": [
       "Playbook: deliver the film",
       "Verified: 2026-12-14",
-      "a55caf48ca120e1a",
+      "8f5a2a91219f4db9",
       "order-steps",
-      4226
+      4337
      ],
      "drive-the-edit-suite.md": [
       "Playbook: drive the edit suite",
@@ -22697,7 +22697,7 @@
      "durations-and-versions.md": [
       "Durations and versions",
       "Verified: 2026-12-14",
-      "f9fac88134c34c71",
+      "2b67e9a58f23b4a1",
       "craft",
       10249
      ],
@@ -26580,9 +26580,9 @@
      "procurement-and-spec-work.md": [
       "Procurement forms, vendor onboarding and the sp...",
       "Verified: 2026-12-13. Read when a large UAE buy...",
-      "d4d487a0e09dadf2",
+      "7db85e32bf870e96",
       "craft",
-      6308
+      5967
      ],
      "quality-governance.md": [
       "Quality governance",

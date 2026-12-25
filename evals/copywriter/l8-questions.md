@@ -57,8 +57,9 @@ library/l8/writer-designer-pair.md.
 Who approved, which version, when, in writing, saved with the file. File:
 library/l8/copy-operations-and-mentoring.md.
 
-### QL21 [core]: what comes before anything else on a case study page?
-Written consent for the name, logo, quote and every figure. File:
+### QL21 [core]: a customer's story has no obstacle in it. Is the case study
+ready?
+No; a case with none reads as an advertisement: ask what went wrong. File:
 library/l8/website-case-study.md.
 
 ### QL22 [expert]: who approves a ghostwritten byline before release?

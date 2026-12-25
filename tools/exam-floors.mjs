@@ -1,0 +1,108 @@
+// Every exam file under main's count: each question gone, and why.
+// node tools/exam-floors.mjs         writes docs/verification/exam-floors*.md
+// A question without a reason stops the run.
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+export const MAIN = '918e661a94';
+const git = (a) => execFileSync('git', a, { encoding: 'utf8',
+  maxBuffer: 3e8, stdio: ['pipe', 'pipe', 'ignore'] });
+const blocks = (t) => t.split(/^### /m).slice(1).map((b) => b.trim());
+const HEAD = new RegExp('^(?:[A-Za-z0-9]+-)?[A-Z]{0,3}\\d+[a-z]?[.:]?\\s*'
+  + '(\\((?:basic|core|expert|selection)\\))?');
+const KEY = new RegExp('^(?:- )?(?:\\*\\*)?(?:expected|key|answer)\\b|'
+  + '^(?:- )?(?:file|kind):? ', 'im');
+export const idOf = (b) => b.split(/[\s(]/)[0].replace(/\.$/, '');
+export const textOf = (b) => {
+  const [first, ...more] = b.split('\n');
+  const body = `${first.replace(HEAD, '')}\n${more.join('\n')}`
+    .replace(/^\s*(?:- )?level: *\w+[.,]? *(?:selection[.:] *)?/gim, '');
+  return (body.split(KEY)[0].toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+    .join(' ');
+};
+const refsOf = (b) => [...new Set((b.match(/[\w./-]+\.md\b/g) ?? [])
+  .map((r) => r.replace(/^(\.\.?\/)+/, '')))];
+
+function now() {
+  const have = new Set();
+  for (const f of git(['ls-files', 'evals']).split('\n')) {
+    if (!f.endsWith('.md') || !fs.existsSync(f)) continue;
+    for (const b of blocks(fs.readFileSync(f, 'utf8'))) {
+      have.add(`${f.split('/')[1]}|${textOf(b)}`);
+    }
+  }
+  return have;
+}
+
+export function why(file, block, reasons, pages) {
+  const pack = file.split('/')[1];
+  const given = reasons[`${file} ${idOf(block)}`];
+  if (given) return given;
+  if (!fs.existsSync(`skills/${pack}`)) return `the ${pack} agent left`;
+  const refs = refsOf(block);
+  const live = (r) => pages.some((p) => p === r
+    || (p.startsWith(`skills/${pack}/`) && p.endsWith(`/${r.split('/')
+      .pop()}`)));
+  if (refs.length && !refs.some(live)) {
+    return `page left: ${refs.map((r) => r.split('/').pop()).join(', ')}`;
+  }
+  return null;
+}
+
+export function lost(reasons) {
+  const have = now();
+  const pages = git(['ls-files', 'skills', 'docs', 'org']).split('\n')
+    .filter((p) => fs.existsSync(p));
+  return git(['ls-tree', '-r', '--name-only', MAIN, 'evals']).split('\n')
+    .filter((f) => /questions[^/]*\.md$/.test(f)).flatMap((f) => {
+      const main = blocks(git(['show', `${MAIN}:${f}`]));
+      const count = fs.existsSync(f)
+        ? blocks(fs.readFileSync(f, 'utf8')).length : 0;
+      if (count >= main.length) return [];
+      const gone = main.filter((b) => !have.has(
+        `${f.split('/')[1]}|${textOf(b)}`))
+        .map((b) => ({ id: idOf(b), why: why(f, b, reasons, pages) }));
+      return [{ file: f, main: main.length, now: count, gone }];
+    });
+}
+
+/** [{ why: [..wrapped], ids: ['file id id', ..] }] to { 'file id': why }. */
+export function readReasons() {
+  const rows = JSON.parse(fs.readFileSync(
+    'docs/verification/exam-floor-reasons.json', 'utf8'));
+  return Object.fromEntries(rows.flatMap((r) => r.ids.flatMap((line) => {
+    const [file, ...ids] = line.split(' ');
+    return ids.map((id) => [`${file} ${id}`, r.why.join(' ')]);
+  })));
+}
+
+async function write() {
+  const { section, parts } = await import('./lib/exam-floors-doc.mjs');
+  const reasons = readReasons();
+  const rows = lost(reasons);
+  const bare = rows.flatMap((r) => r.gone.filter((g) => !g.why)
+    .map((g) => `${r.file} ${g.id}`));
+  if (bare.length) throw new Error(`no reason:\n${bare.join('\n')}`);
+  const dir = 'docs/verification';
+  const made = parts(rows.map(section));
+  made.forEach((text, i) => fs.writeFileSync(
+    `${dir}/exam-floors-${i + 1}.md`,
+    `# Exam floors: questions gone, part ${i + 1}\n\n${text}`));
+  const total = (k) => rows.reduce((n, r) => n + k(r), 0);
+  fs.writeFileSync(`${dir}/exam-floors.md`, `# Exam floors after the five
+services
+
+Questions are counted by their headings against main, commit ${MAIN}.
+Made by \`node tools/exam-floors.mjs\`; reasons given by hand are in
+\`exam-floor-reasons.json\`.
+
+- Exam files under main's count: ${rows.length}.
+- Questions they had on main: ${total((r) => r.main)}; now: ${
+  total((r) => r.now)}.
+- Questions of main not now asked word for word: ${total((r) => r.gone
+    .length)}.
+- Each has its reason, in parts 1 to ${made.length}.
+`);
+  console.log(rows.length, 'files', made.length, 'parts');
+}
+if (process.argv[1]?.endsWith('exam-floors.mjs')) await write();

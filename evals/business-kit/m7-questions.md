@@ -252,13 +252,13 @@ Expected: No; inkcov gave the same numbers for the RGB and CMYK copies. Search
 File: preflight-profiles.md
 
 ### Q35
-Level: senior. A kit folder has a printed card and a phone page per person.
-What must the QR on that page carry, and why?
+Level: senior. pdfwrite is asked to convert to CMYK and the fills stay RGB.
+What was likely missing?
 
-Expected: The vCard itself, so a scan saves the contact with no network and
-  does not die with a page.
+Expected: The colour conversion strategy; without it the conversion has no
+  effect.
 
-File: digital-business-card.md
+File: preflight-profiles.md
 
 ### Q36
 Level: senior. Why does every row of the guideline mapping table end in a test?
@@ -276,10 +276,9 @@ Expected: The pass ran without /prepress settings; embed on every pass.
 File: preflight-profiles.md
 
 ### Q38
-Level: expert. Selection. A client wants view counts on a digital card. What do
-you say?
+Level: expert. Selection. A printer asks what each page lays down in cyan,
+magenta, yellow and black. Which Ghostscript device answers?
 
-Expected: The page cannot count views; that needs the client's own accounts,
-  so it is named as a gap, not promised.
+Expected: `inkcov`, which prints the four coverage fractions per page.
 
-File: digital-business-card.md
+File: preflight-profiles.md

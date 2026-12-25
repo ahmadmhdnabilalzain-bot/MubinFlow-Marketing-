@@ -262,9 +262,10 @@ foil. `marks-for-making.md`.
 A missing dot makes another word; the maker may drop fine dots.
 `marks-for-making.md`.
 
-### Q56 (selection) A one-week brief needs a name drawn. Set, adjust or custom?
-Set (licensed face, spaced by hand); custom needs time.
-`write-the-concepts.md`, `lettering-and-letterforms.md`.
+### Q56 (selection) A plain wordmark is the obvious answer and it is right
+for this heritage client. Reject it as too safe?
+No: keep it and say why in the client's own terms; sometimes the plain choice
+is the idea. `write-the-concepts.md`.
 
 ### Q57 (expert) What makes a test sheet's threshold useful?
 The pass number is written before the render, not after.

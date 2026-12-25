@@ -37,11 +37,10 @@ media. Local: community, partners, hours and 20 to 30 per cent of reach.
 File: library/l3/multi-location.md The method
 
 ### Q25 (expert)
-How is a multi-site change rolled out?
-
-Expected: Pilot in two sites of different tier for six weeks against two
-matched sites, then roll out.
-
+How are the sites of a chain sorted, and what does spend follow?
+Expected: Flagship, core and weak by sales per square metre and trend; spend
+follows
+the tier and the headroom, not the loudest manager.
 File: library/l3/multi-location.md The method
 
 ### Q26 (expert)
@@ -70,11 +69,10 @@ compliance or approval.
 File: library/l3/regulated-sector-routine.md The routine
 
 ### Q29
-What is done first in the regulated-sector routine?
-
-Expected: Name the regulator that licenses the client and reviews its
-advertising.
-
+What is each claim in the inventory tagged as?
+Expected: Allowed as is, with approval, with a disclosure, or not allowed, each
+with
+its source read on the day.
 File: library/l3/regulated-sector-routine.md The routine
 
 ### Q30 (expert)
@@ -132,20 +130,14 @@ freedom breaks the brand; no local room starves weak sites.
 File: library/l3/multi-location.md Choosing
 
 ### Q41 (expert)
-A franchise agreement gives each franchisee its own media budget. Do you
-keep 70 to 80 per cent central?
-
-Expected: No: depart from the starting split and follow the agreement.
-
-File: library/l3/multi-location.md The method
+How long does a clinic keep a published number without a fresh source?
+Expected: It refreshes every 90 days, each with a stored source and date.
+File: library/l3/regulated-sector-routine.md The routine
 
 ### Q42
-How is the catchment of a site drawn in a spread-out emirate and in a dense
-tower area?
-
-Expected: 10 to 15 minutes by car, or five to seven minutes on foot, listing
-what sits inside; never one radius for all.
-
+What goes on the one-page plan for a single store?
+Expected: Catchment facts, the goal, three actions with owner and date, the
+budget and the measure read monthly.
 File: library/l3/multi-location.md The method
 
 ### Q43 (selection)
@@ -158,12 +150,9 @@ corporate-owned sites with one manager.
 File: library/l3/multi-location.md Choosing
 
 ### Q44 (expert)
-A local manager adds "Best Offer" and the area to one outlet's profile name.
-What is wrong and what do you set?
-
-Expected: The name must be the real-world name with no taglines or codes; set
-one naming rule centrally and check every profile.
-
+A franchise outlet writes a promotion and its prices into its map profile
+description. What is wrong?
+Expected: The description may not carry links or lead on promotions and prices.
 File: library/l3/multi-location.md Business Profile rules
 
 ### Q45 (selection)
@@ -204,13 +193,12 @@ allowed list.
 File: library/l3/regulated-sector-routine.md The routine
 
 ### Q50 (expert)
-A clinic's best message is not allowed by its regulator. What do you build
-the strategy from?
-
-Expected: From the allowed claims only: education, proof by process and
-service quality.
-
-File: library/l3/regulated-sector-routine.md The routine
+A clinic wants to reuse the advert copy approved last year. What do you
+check first?
+Expected: Whether a rule changed since; reusing old approved copy after a
+change is a
+failure.
+File: library/l3/regulated-sector-routine.md Failure modes
 
 ### Q51 (selection)
 A bank repeats campaigns each quarter. What helps?

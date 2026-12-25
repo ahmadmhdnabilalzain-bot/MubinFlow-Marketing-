@@ -104,10 +104,10 @@ Five habits: brief, status word, approval record, style sheet, retire stale
 snippets. Not a heavy system; the cost exceeds the errors prevented. File:
 library/l8/copy-operations-and-mentoring.md.
 
-### QL44 [selection]: a buyer needs one fact for a quick, low-cost choice.
-Case study?
-No; a line of proof on the service page does the job and is read. File:
-library/l8/website-case-study.md.
+### QL44 [selection]: sales grew a lot, and the customer gave no starting
+figure. Publish that as the result?
+No; a result with no baseline is a trap: pin baseline, result and period first.
+File: library/l8/website-case-study.md.
 
 ### QL47 [expert]: what separates an op-ed byline from a polished
 corporate article under a personal name?

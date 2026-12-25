@@ -27184,9 +27184,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:267",
+   "id": "docs/standards/skill-matrix-copywriter.md:268",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 267,
+   "line": 268,
    "words": [
     "- Pass line: every planted fault is gone; word count down ",
     "by at least 25"
@@ -31949,21 +31949,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3363",
-   "file": "org/knowledge-map.json",
-   "line": 3363,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3367",
    "file": "org/knowledge-map.json",
    "line": 3367,
@@ -31997,6 +31982,21 @@
    "id": "org/knowledge-map.json:3375",
    "file": "org/knowledge-map.json",
    "line": 3375,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3379",
+   "file": "org/knowledge-map.json",
+   "line": 3379,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""

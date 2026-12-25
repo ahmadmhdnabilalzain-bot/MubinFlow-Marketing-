@@ -1,0 +1,26 @@
+# node --test tools/exam-repeats.test.mjs
+# run 2026-12-25T10:17Z; a test run only: no model or agent run, USD 0
+TAP version 13
+# Subtest: no exam file repeats a question, beyond the listed old ones
+ok 1 - no exam file repeats a question, beyond the listed old ones
+  ---
+  duration_ms: 156.939204
+  type: 'test'
+  ...
+# Subtest: a planted repeat and a reworded one are caught
+ok 2 - a planted repeat and a reworded one are caught
+  ---
+  duration_ms: 0.250844
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 272.853264
+a tools test left a tracked file changed: lab/w-services-landed/exam-repeats.txt
+# exit 1

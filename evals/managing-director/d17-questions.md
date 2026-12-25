@@ -139,10 +139,9 @@ Key: Point to the package on the price list; a smaller scope is a smaller
 package. Never cut the price. File: playbooks/answer-an-enquiry.md.
 
 ### QD17-ma39 [expert]
-Q: A client will leave at renewal unless the price falls. What may the
-reply offer?
-Key: The price moves only when the owner changes it. Offer the same price
-with a smaller scope, or the same scope at the price as it stands.
+Q: A renewal follows a price rise. Which two alternatives does the notice set
+out?
+Key: The same price with a smaller scope, or the same scope at the new price.
 File: frameworks/value-pricing-and-rises.md.
 
 ### QD17-ma40 [expert]
@@ -167,11 +166,10 @@ Key: The reason in one sentence and the nearest alternative, in the same
 message. File: frameworks/procurement-and-spec-work.md.
 
 ### QD17-ma44 [selection]
-Q: A well-known buyer will pay nothing for a pitch and wants a visible
-idea. Paid pitch, or decline?
-Key: Decline with the reason and a way forward; a paid pitch does not fit a
-buyer who will pay for nothing. File:
-frameworks/procurement-and-spec-work.md.
+Q: A tender requires free creative work. What do you answer, and what do you
+decline?
+Key: Answer the compliance items and decline the free creative, with the
+reason in one sentence. File: frameworks/procurement-and-spec-work.md.
 
 ### QD17-ma45 [expert]
 Q: Twenty enquiries are waiting. Why is that not a pipeline of twenty?

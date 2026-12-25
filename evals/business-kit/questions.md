@@ -149,8 +149,10 @@ A footnote limit only; it is too small for text. `document-typography.md`.
 Space after the paragraph, 0.5 to 1 line, never blank lines.
 `document-typography.md`.
 
-### Q62 What do Word's Single, 1.5 and Double come to as shares of point size?
-About 117, 175 and 233 per cent. `document-typography.md` [S7910].
+### Q62 Word leaves borders and no padding on a new table by default. Which
+two changes do you make?
+Remove cell borders except thin rules between groups, and add cell margins.
+`document-typography.md`.
 
 ### Q63 How are numbers and text aligned in a table?
 Numbers right with tabular figures, text left, no vertical rules.
@@ -193,11 +195,10 @@ dense column grid?
 One column at about 10.5 pt with tables; a grid suits longer work.
 `document-typography.md`.
 
-### Q75 (selection) A slide shows a table of figures. How is it set, and why
-not
-tabs and spaces?
-Tabular numerals and a repeating header; spacing breaks on edit.
-`document-typography.md`.
+### Q75 (selection) Stock models could be captioned as the client's team.
+Use them?
+No: pictures of real staff with consent; never stock people posed as staff.
+`image-rules.md`.
 
 ### Q76 (selection) A shop needs product pictures for one presentation. Cut-
 outs or
@@ -237,8 +238,6 @@ style gallery. `office-templates.md`.
 Someone who did not build it writes a page, a table and a slide; fix what
 breaks. `office-templates.md`.
 
-### Q84 (expert) A clinic has no photography and asks for a generated picture
-of
-its own staff. What do you say?
-No: a generated picture serves only setting or mood, with disclosure,
-never their real product, place or staff. `image-rules.md`.
+### Q84 (expert) A legal tender arrives with its own font and size. Your
+system says 10 pt. Which wins?
+The buyer's font and size. `document-typography.md`.

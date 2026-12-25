@@ -181,10 +181,10 @@ laid out?
 One item per page at trim plus bleed, same page size throughout; singles for
 imposition. `library/f2/imposition.md`.
 
-### F26 In what order do print, hot foil, emboss, die cut and edge painting
-run?
-Print, foil, emboss or deboss, die cut, edge painting last.
-`library/f2/finishes-reference.md` [S5211].
+### F26 What happens to a PMS colour converted to CMYK?
+It may leave its gamut and go dull, so the brand guide lists the CMYK build,
+the spot and the screen value separately.
+`library/f2/colour-and-proofs.md`.
 
 ### F27 Which finish on a matt card shows a gloss logo, and how is it drawn?
 Spot UV over matt lamination, with shapes overlapping the print, on its own
@@ -200,15 +200,15 @@ Uncoated at one weight is about 1.5 times thicker than gloss coated
 (292 against 190 microns at 80 lb cover); use caliper, not weight.
 `library/f2/paper-stocks.md` [S5227].
 
-### E20 (expert) A spot UV outline traced exactly round a printed logo is
-proofed. What goes wrong and what do you change?
-UV registration drifts by about 0.5 mm and leaves a gap on one side; design
-an overlap. `library/f2/finishes-reference.md`.
+### E20 (expert) A card has a dark solid matt face and lives in a pocket.
+What goes wrong and what do you change?
+It scuffs to grey at the edge; use soft-touch or a varnish, or edge-paint.
+`library/f2/finishes-reference.md`.
 
-### E21 (expert) A contract proof on gloss paper is signed for a letterhead
-on uncoated stock. What is wrong?
-A proof must simulate the paper; ask for paper simulation on.
-`library/f2/colour-and-proofs.md`.
+### E21 (expert) The back of a double-sided letterhead shows through in a
+window light. What was missed and what is the starting sheet?
+Opacity: test a printed sample held against light; start at 100 gsm uncoated.
+`library/f2/paper-stocks.md`.
 
 ### E22 (expert) Ink coverage averaged over the page reads 72 per cent. Why
 can the sheet still set off?

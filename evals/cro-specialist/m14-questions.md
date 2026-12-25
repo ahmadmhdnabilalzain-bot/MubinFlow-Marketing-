@@ -28,21 +28,19 @@ Expected answer: Walk it in a browser at phone and laptop widths and follow
 each call; there is no analytics before launch.
 File: `tools.md`
 
-### M14-Q6 (core) What does each source entry record besides its title and
-address?
-Expected answer: Publisher, published date, date retrieved, tier and what it
-supports.
-File: `sources.md`
+### M14-Q6 (core) At 320 CSS px wide, what must a page do to pass?
+Expected answer: Scroll one way only and lose nothing.
+File: `frameworks/accessibility-for-conversion.md`
 
 ### M14-Q7 (core) At what size is the phone layout walked?
 Expected answer: 360 by 640.
 File: `tools.md`
 
-### M14-Q8 (expert) A form's phone field takes numbers beginning 05 only, typed
-in as a fixed list. What is the fault?
-Expected answer: Formats differ: validate with a library, accept the +971
-forms; never hard-code the prefixes.
-File: `uae.md`
+### M14-Q8 (expert) A field in error is marked by a red border and nothing
+else. What is the fault?
+Expected answer: Colour is the only signal: the error names the field and the
+fix in text.
+File: `frameworks/accessibility-for-conversion.md`
 
 ### M14-Q9 (core) Which line about the business goes in every footer and beside
 the form, and what may not be claimed about it?
@@ -56,9 +54,9 @@ Expected answer: No: that is the only exemption.
 File: `frameworks/accessibility-for-conversion.md`
 
 ### M14-Q11 (expert) A client wants the page called accessible after the five
-blockers pass. What may be written?
-Expected answer: Only the checks done, named, with what was not done; never
-"accessible" or "compliant".
+blockers pass, with no full audit. What may be written?
+Expected answer: Only "We design towards WCAG 2.2 AA; an audit has not been
+done." Never "accessible", "checked" or "compliant".
 File: `frameworks/accessibility-for-conversion.md`
 
 ### M14-Q12 (selection) An Arabic-conversion claim is wanted in the audit.

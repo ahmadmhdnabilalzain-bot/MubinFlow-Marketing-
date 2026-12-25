@@ -637,17 +637,17 @@
   ]},
   {"file":
    "procurement-and-spec-work.md",
-   "hash":"d9aa23cb7b",
+   "hash":"a9d3f8701e",
    "tags":[
-   "buyer","certificate","free","decline","supplier","first","paid",
-   "agency"
+   "certificate","free","decline","supplier","buyer","first","agency",
+   "answers"
   ],"sections":[
    [1,1,"Procurement forms, vendor onboarding and the spec-work …"],
    [11,2,"Supplier pack"],
    [47,2,"ICV"],
    [69,2,"Buyer terms against the agency's"],
    [88,2,"Spec-work policy"],
-   [109,2,"Choosing the response to a request for free work"]
+   [107,2,"Choosing the response to a request for free work"]
   ]},
   {"file":
    "quality-governance.md",

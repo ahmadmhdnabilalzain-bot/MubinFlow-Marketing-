@@ -233,9 +233,10 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - Measured by: preflight claims tests.
 - Pass line: zero held claims left; each subject matches its body; zero
   marketing content in a service mail.
-- Taught in: no pack file
+- Taught in: `uae.md` (no campaign is sent)
 - State: partly built
-- Backed by: packages/engine/src/marketing/preflight-claims.ts
+- Backed by: packages/engine/src/marketing/preflight-claims.ts,
+  skills/copywriter/uae.md
 - Gap: no pack file teaches the service mail, and no service-mail set has
   been written.
 

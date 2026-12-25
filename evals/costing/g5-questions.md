@@ -108,19 +108,19 @@ Expected: 3.6725.
 File: library/g5/check-a-supplier-quote.md
 
 ### G5-Q34 (basic)
-Which fixed costs make the unit price fall as a print run grows?
+Whose name is a client's stock licence held in, and what does a second
+client need?
 
-Expected: Set-up, file preparation and make-ready.
+Expected: The client's own, on its own file; a second client needs a second one.
 
-File: library/g5/print-runs-and-wastage.md
+File: library/g5/stock-and-font-licence-costing.md
 
 ### G5-Q35 (basic)
-What is wastage on a print run, and why do printers add overs?
+A brief allows an open-licence font. What is read before it is used?
 
-Expected: Paper and ink lost in set-up and finishing; overs so the client
-receives at least the order.
+Expected: The licence text, on the day.
 
-File: library/g5/print-runs-and-wastage.md
+File: library/g5/stock-and-font-licence-costing.md
 
 ### G5-Q36 (basic)
 Which assets may never be used in advertising, even on an extended licence?
@@ -176,12 +176,11 @@ email.
 File: library/g5/music-licence-costing.md
 
 ### G5-Q43 (expert)
-A client mailing needs an exact count of letterheads. What must be asked?
+A platform bills the client for ads with VAT on top. Whose VAT is it?
 
-Expected: The overs tolerance in writing; printers commonly allow a variance
-either way, not verified.
+Expected: The client's; it is not part of the agency's package.
 
-File: library/g5/print-runs-and-wastage.md
+File: library/g5/ad-spend-rules.md
 
 ### G5-Q44 (expert)
 Which four drivers set a music licence fee?
@@ -214,12 +213,13 @@ Expected: Test then scale: a new offer has no lead engine to run flat.
 File: library/g5/ad-spend-rules.md
 
 ### G5-Q48 (selection)
-A printed card carries this year's price. One large run or staged?
+A client wants most of the ad budget spent in the first week. What is
+the risk and what is signed?
 
-Expected: Print in stages: dated stock goes stale; a date-free version if the
-brief allows.
+Expected: The end of the flight is left uncovered; a pacing plan the client
+signs.
 
-File: library/g5/print-runs-and-wastage.md
+File: library/g5/ad-spend-rules.md
 
 ### G5-Q49 (selection)
 One quote arrives for a supplier item and no second is available. Price it from
