@@ -42,7 +42,7 @@ describe("floor-guide: the checker ends its own refusal", () => {
       expect(written(root)).toBe(false);
       if (out.status !== "held") return;
       expect(out.why).toContain("talks still open: general-speed (");
-      expect(out.why).toContain("web-developer with creative-director");
+      expect(out.why).toContain("creative-director with web-developer");
       expect(out.talks[0]!.state).not.toBe("confirmed");
     });
   it("ends on the checker's verdict on the revision, by no one else",
@@ -54,8 +54,8 @@ describe("floor-guide: the checker ends its own refusal", () => {
         checker: checkerOn(onceRefusing({ "general-speed": VAGUE })) });
       expect(out.status).toBe("accepted");
       expect(written(root)).toBe(true);
-      expect(kinds(out.talks[0]!)).toEqual(["web-developer:ask",
-        "creative-director:answer", "web-developer:confirm"]);
+      expect(kinds(out.talks[0]!)).toEqual(["creative-director:ask",
+        "web-developer:answer", "creative-director:confirm"]);
     });
   it("takes the third refusal up, and both seats have the ruling",
     async () => {
@@ -69,8 +69,8 @@ describe("floor-guide: the checker ends its own refusal", () => {
       expect(out.status).toBe("accepted");
       expect(ruler.calls).toHaveLength(1);
       expect(kinds(out.talks[0]!).slice(-3)).toEqual([
-        "managing-director:ruling", "web-developer:confirm",
-        "creative-director:confirm"]);
+        "managing-director:ruling", "creative-director:confirm",
+        "web-developer:confirm"]);
     });
   it("holds a run whose seat will not confirm the ruling", async () => {
     const root = floorRoot();

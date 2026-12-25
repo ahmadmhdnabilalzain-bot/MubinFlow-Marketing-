@@ -18,9 +18,12 @@ import {
 } from "@payroll/engine/marketing";
 import { floorAllGuidelines } from "./floor-guide-check";
 import type { FloorVerdict } from "./floor-guide-prompts";
+import {
+  MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_WRITER,
+} from "./floor-guide-seats";
 
-export const FLOOR_TALK_CHECKER = "web-developer";
-export const FLOOR_TALK_WRITER = "creative-director";
+export const FLOOR_TALK_CHECKER = MARKETING_FLOOR_CHECKER;
+export const FLOOR_TALK_WRITER = MARKETING_FLOOR_WRITER;
 /** The seat above both, who rules a talk that goes up. */
 export const FLOOR_TALK_RULER = marketingTalkRuler(FLOOR_TALK_CHECKER,
   FLOOR_TALK_WRITER);

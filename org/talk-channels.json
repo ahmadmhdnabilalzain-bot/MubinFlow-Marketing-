@@ -160,7 +160,7 @@
    "gate": "floor-write",
    "built": true,
    "opener": "the checking seat that refuses",
-   "answerer": "the creative director",
+   "answerer": "the writing seat, web-developer",
    "confirm": "the checker passes the revision; ruled after three",
    "sites": [
     "packages/marketing/src/marketing/services/floor-guide.ts",
@@ -708,7 +708,7 @@
    "gate": "tools",
    "built": true,
    "opener": "creative-director",
-   "answerer": "logo-designer, business-kit-designer or web-developer",
+   "answerer": "logo-designer or web-developer",
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
     "tools/lib/logo-pair.mjs",

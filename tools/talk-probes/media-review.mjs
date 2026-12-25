@@ -9,7 +9,7 @@ import { ends, temp, upWords } from './version-kit.mjs';
 async function run(verdicts) {
   const t = ends();
   const dir = temp(t, 'media-');
-  const a = { role: 'creative-director', maker: 'compositor', job: 'J1',
+  const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
     step: 'pictures', media: ['a.png'], out: path.join(dir, 'review.md') };
   let got;
   for (const v of verdicts) {
