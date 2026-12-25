@@ -2,8 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { DOT, num, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
-import { SERVICE_CHATS, serviceChat } from
-  "../../../lib/service-chats";
+import { SERVICE_CHATS, serviceChat, chatRouteOf }
+  from "../../../lib/service-chats";
 import Link from "next/link";
 import {
   Card, Frame, Problem,
@@ -147,7 +147,9 @@ export default async function Checkout({ params, searchParams }: {
         : <PayStep client={client} order={order.id} action={startPayment}
           waiting={paying.ok ? null : paying.code}
           missing={paying.ok ? undefined
-            : (paying as { message?: string }).message} />}
+            : (paying as { message?: string }).message}
+          mend={chatRouteOf(order.service
+            ?? order.orderedServices?.[0] ?? "website")} />}
       {!gate.ok ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}

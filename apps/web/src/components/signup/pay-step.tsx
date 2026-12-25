@@ -1,16 +1,20 @@
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
 import { Button } from "../ui/button";
 
 /** LEDGER 4re: where payment is asked. It says, in plain words, that
  * payment opens the design work; the button shows only once the brief
  * is confirmed and a price is set, else the reason it waits. */
-export async function PayStep({ client, order, waiting, missing, action }: {
+export async function PayStep({ client, order, waiting, missing, mend,
+  action }: {
   client: string; order: string;
   /** The code the order waits on, or null when payment may be asked. */
   waiting: string | null;
   /** The door's own words for an incomplete list: what to come back
    * with (LEDGER 5dp). */
   missing?: string | undefined;
+  /** The chat where the list is finished. */
+  mend?: string | null | undefined;
   action: (form: FormData) => void | Promise<void> }) {
   const t = await getTranslations("payFirst");
   // held in English until its Arabic passes the gate (4wa)
@@ -30,5 +34,8 @@ export async function PayStep({ client, order, waiting, missing, action }: {
           ? missing ?? held("listNotComplete")
           : t.has(waiting as never) ? t(waiting as never)
             : t("payments-off")} {t("waits")}</p>}
+    {waiting === "list-not-complete" && mend
+      ? <Link className="underline" data-testid="pay-mend" href={mend}>
+        {held("listNotComplete")}</Link> : null}
   </section>;
 }
