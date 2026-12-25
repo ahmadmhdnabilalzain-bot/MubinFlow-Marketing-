@@ -1,6 +1,7 @@
 // A rig's task finds its inputs on file, as a real one does: the
 // documents a sample says it is built from, filed before it is used.
-import { MARKETING_ARTIFACTS } from "@payroll/contract";
+import { MARKETING_ARTIFACTS, marketingDocumentStorageKey }
+  from "@payroll/contract";
 import { submission, identity, ofJob, RIG, type M2aRig }
   from "./m2a-kit";
 
@@ -9,32 +10,61 @@ type Ref = { artifact: string; version: number };
 /** The documents a rig writes itself, each by the call that writes it. */
 type Own = Map<string, () => Promise<void>>;
 
-/** Files what the sample of `artifact` is built from. */
+/** The samples filed only so that a citation has its document. */
+const standIns = new WeakMap<object, Set<string>>();
+
+/** Takes a stand-in away, for the test now writes that document. */
+export async function dropStandIn(r: M2aRig, artifact: string,
+  version: number, client = r.client) {
+  const of = `${client}/${artifact}@${version}`;
+  if (!standIns.get(r.ports.store)?.delete(of)) return;
+  const l = await r.ports.store.list(client, "document", (d) =>
+    d.envelope.artifact === artifact && d.envelope.version === version);
+  for (const d of l.ok ? l.records : []) {
+    await r.ports.store.remove(client, "document",
+      marketingDocumentStorageKey(d.record as never), d.version);
+  }
+}
+
+/** Files what the sample of `artifact` is built from; answers the
+ * citations no document can be filed for, the circle closing on it. */
 export async function fileInputs(r: M2aRig, artifact: string,
   client = r.client) {
-  if (!MARKETING_ARTIFACTS.some((a) => a.id === artifact)) return;
+  const lost = new Set<string>();
+  if (!MARKETING_ARTIFACTS.some((a) => a.id === artifact)) return lost;
   const refs = sampleCites(artifact, 1, client);
   const chain = new Set([`${artifact}@1`]);
-  for (const ref of refs) await fileRef(r, ref, client, chain);
+  for (const ref of refs) {
+    if (!await fileRef(r, ref, client, chain)) {
+      lost.add(`${ref.artifact}@${ref.version}`);
+    }
+  }
+  return lost;
 }
 
 /** Files one referred document, unless that version is on file. The
  * samples cite each other in circles, so it is filed citing nothing where
- * its kind allows that, and else after what it cites. */
+ * its kind allows that, and else after what it cites. False where the
+ * circle leaves it no way to be filed. */
 export async function fileRef(r: M2aRig, ref: Ref, client = r.client,
-  chain = new Set<string>(), own?: Own) {
+  chain = new Set<string>(), own?: Own): Promise<boolean> {
   const of = `${ref.artifact}@${ref.version}`;
-  if (chain.has(of)) return;
+  if (chain.has(of)) return false;
   const mine = own?.get(of);
-  if (mine) return mine();
-  if (await onFile(r, ref, client)) return;
-  if ((await write(r, ref, client, [])).ok) return;
+  if (mine) return mine().then(() => true);
+  if (await onFile(r, ref, client)) return true;
+  const filed = () => {
+    const mine = standIns.get(r.ports.store) ?? new Set<string>();
+    standIns.set(r.ports.store, mine.add(`${client}/${of}`));
+    return true;
+  };
+  if ((await write(r, ref, client, [])).ok) return filed();
   const within = new Set(chain).add(of);
-  const cites = sampleCites(ref.artifact, ref.version, client).filter(
-    (c) => !within.has(`${c.artifact}@${c.version}`));
-  for (const c of cites) await fileRef(r, c, client, within, own);
-  const w = await write(r, ref, client, cites);
-  if (!w.ok) throw new Error(`${of}: ${w.message}`);
+  const held: Ref[] = [];
+  for (const c of sampleCites(ref.artifact, ref.version, client)) {
+    if (await fileRef(r, c, client, within, own)) held.push(c);
+  }
+  return (await write(r, ref, client, held)).ok ? filed() : false;
 }
 
 async function onFile(r: M2aRig, ref: Ref, client: string) {
@@ -73,8 +103,12 @@ export async function fileAll<T extends Cites>(store: Store,
   for (const rec of records) {
     const of = `${rec.envelope.artifact}@${rec.envelope.version}`;
     let done: Promise<void> | undefined;
-    const mine = (refs: Ref[]) => write({ ...rec,
-      envelope: { ...rec.envelope, builtFrom: refs } });
+    const mine = async (refs: Ref[]) => {
+      await dropStandIn(r, String(rec.envelope.artifact),
+        Number(rec.envelope.version));
+      await write({ ...rec,
+        envelope: { ...rec.envelope, builtFrom: refs } });
+    };
     own.set(of, () => done ??= (async () => {
       open.add(of);
       const refs = ((rec.envelope.builtFrom ?? []) as Ref[]).filter(
@@ -83,7 +117,7 @@ export async function fileAll<T extends Cites>(store: Store,
         const cites: Ref[] = [];
         for (const c of refs) {
           await fileRef(r, c, client, new Set(open), own).then(
-            () => cites.push(c), () => undefined);
+            (ok) => ok && cites.push(c), () => undefined);
         }
         await mine(cites);
       };

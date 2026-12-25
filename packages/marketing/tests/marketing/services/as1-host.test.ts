@@ -13,6 +13,7 @@ import {
 import { marketingRecommendCheck }
   from "../../../src/marketing/services/toolhost-recommend";
 import { calendarBody } from "./w1-kit";
+import { fileInputs } from "./inputs-kit";
 
 // the figures here are a frozen table: the real one holds none (5ca)
 vi.mock("../../../../../org/prices.json", () =>
@@ -43,6 +44,7 @@ async function rig(budget = "5000.00") {
       period: PERIOD, state: "running" as const,
       createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
     await r.ports.store.create(CLIENT, "task", task);
+  await fileInputs(r, artifact);
     return tools.forRun({ client: CLIENT, agent: agent as never, task,
       step });
   };

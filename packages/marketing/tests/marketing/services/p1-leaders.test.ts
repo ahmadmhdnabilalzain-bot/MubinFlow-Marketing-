@@ -8,6 +8,7 @@ import {
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { PERIOD, said, submission } from "./m2a-kit";
 import { CLIENT, ask, publicRig, read } from "./p1-public-kit";
+import { fileInputs } from "./inputs-kit";
 
 type Rig = Awaited<ReturnType<typeof publicRig>>;
 
@@ -24,6 +25,7 @@ async function as(r: Rig, agent: string, artifact: string) {
     period: PERIOD, state: "running" as const,
     createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
   await r.ports.store.create(CLIENT, "task", task);
+  await fileInputs(r, artifact);
   return host.forRun({ client: CLIENT, agent: agent as never, task, step });
 }
 
