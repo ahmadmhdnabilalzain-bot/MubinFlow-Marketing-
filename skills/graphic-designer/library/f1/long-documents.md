@@ -12,8 +12,7 @@ When you need X, read from the line of Y:
 
 Use for anything over eight pages: reports, catalogues, company
 profiles, books, menus, manuals. The two-to-eight page piece is
-`playbooks/piece-with-pages.md`; the example is
-`examples/brochure-24-page.md`; press files are
+`playbooks/piece-with-pages.md`; press files are
 `playbooks/prepare-print-files.md`.
 
 ## Set-up

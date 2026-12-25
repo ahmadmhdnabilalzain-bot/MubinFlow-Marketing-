@@ -65,14 +65,6 @@ Expected answer: 16:9 widescreen is the default [S5122]; body 24 pt and up,
 nothing under 18 pt in a room deck [judgment]. File:
 `library/f1/slide-design.md`
 
-### Q29 (basic)
-State the pack's email layout starting values: width, button height and the
-right-to-left attributes.
-
-Expected answer: Single column 600 to 640 px; buttons bulletproof, at least 44
-px high, 16 px text; `dir="rtl"` and `lang="ar"` with right-aligned text and
-mirrored column order. File: `library/f1/email-design.md`
-
 ### Q30 (expert)
 A static sticker is 120,000 bytes at 512 x 512. What does the script
 return, and what do you cut first for an animated one?
@@ -150,4 +142,3 @@ each and say why not the same file for both.
 Expected answer: Board deck: dense, read as a document at 12 to 14 pt, answer
 first; stage deck: large type, few words, the speaker carries the detail. One
 file fails both. File: `library/f1/slide-design.md`
-

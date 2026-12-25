@@ -108,8 +108,7 @@ the toggle does not replace the words [S18][S102].
   if the brand denies the request the label is removed [S19914]. The
   brand needs a professional account [S19914]. Keep the label on when
   boosting [S96]; plus the word "Ad" or "إعلان" first in the caption.
-  The authorisation record for partnership ad codes and Spark Ads is
-  in video-production `performance-rights-and-screens.md`.
+  
 - **TikTok**: turn on "Disclose commercial content" on the post
   screen (Content disclosure and ads), then choose "Your brand" or
   "Branded content". Own brand shows "Promotional content"; a third

@@ -506,16 +506,16 @@
   ]},
   {"file":
    "chroma-and-illuminants.md",
-   "hash":"4f4a99c665",
+   "hash":"b80b98ab98",
    "tags":[
-   "colour","mired","edges","grade","light","temperature","tlci","chroma"
+   "colour","mired","edges","grade","temperature","tlci","chroma","light"
   ],"sections":[
    [1,1,"Chroma subsampling and illuminants: the maths a grade l…"],
    [13,2,"When to use"],
-   [20,2,"Chroma subsampling"],
-   [47,2,"Colour temperature"],
-   [70,2,"CRI and TLCI"],
-   [83,2,"Choosing"]
+   [19,2,"Chroma subsampling"],
+   [46,2,"Colour temperature"],
+   [69,2,"CRI and TLCI"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "colour-scripts.md",
@@ -963,7 +963,7 @@
   ]},
   {"file":
    "resolve-studio-colour-tools.md",
-   "hash":"2a5ad306d9",
+   "hash":"f88968f46d",
    "tags":[
    "studio","clicks","mask","need","noise","tools","s10703","clips"
   ],"sections":[

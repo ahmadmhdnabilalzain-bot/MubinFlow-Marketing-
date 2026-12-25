@@ -59,20 +59,20 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"438aa9321f",
+   "hash":"b0729e1dc4",
    "tags":[
    "plans","shot","model","cost","finishing","frame","length","line"
   ],"sections":[
    [1,1,"Tools"],
    [15,2,"The generation interface"],
    [35,2,"Blender (previs and the finishing engine)"],
-   [53,2,"FFmpeg and probes"],
-   [64,2,"The edit suite and the cost sheet"],
-   [89,2,"Price lines"],
-   [95,2,"The finishing and mixing tools"],
-   [106,2,"What no tool does for the plan"],
-   [115,2,"Choosing a route for a shot"],
-   [131,2,"Traps"]
+   [52,2,"FFmpeg and probes"],
+   [63,2,"The edit suite and the cost sheet"],
+   [88,2,"Price lines"],
+   [94,2,"The finishing and mixing tools"],
+   [105,2,"What no tool does for the plan"],
+   [114,2,"Choosing a route for a shot"],
+   [130,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -198,7 +198,7 @@
   ]},
   {"file":
    "camera-and-lens-language.md",
-   "hash":"e26419a29b",
+   "hash":"06146feff6",
    "tags":[
    "lens","judgment","sensor","frame","look","shot","depth","focus"
   ],"sections":[
@@ -210,12 +210,12 @@
    [98,2,"Lens families"],
    [130,2,"Movement"],
    [151,2,"Words a video model obeys"],
-   [177,2,"When the standard move is wrong"],
-   [186,2,"What to check first when a shot looks wrong"],
-   [193,2,"Camera settings, read from the maker today (2026-12-14)…"],
-   [221,2,"Traps"],
-   [231,2,"Choosing"],
-   [247,2,"Sources used in this file"]
+   [176,2,"When the standard move is wrong"],
+   [185,2,"What to check first when a shot looks wrong"],
+   [192,2,"Camera settings, read from the maker today (2026-12-14)…"],
+   [220,2,"Traps"],
+   [230,2,"Choosing"],
+   [246,2,"Sources used in this file"]
   ]},
   {"file":
    "durations-and-versions.md",
@@ -240,7 +240,7 @@
   ]},
   {"file":
    "format-and-look.md",
-   "hash":"11ec7b0ac9",
+   "hash":"c9a02476d6",
    "tags":[
    "look","frame","degrees","light","rate","shots","judgment","motion"
   ],"sections":[
@@ -275,7 +275,7 @@
   ]},
   {"file":
    "light-design.md",
-   "hash":"d85fbbb5d6",
+   "hash":"5505650adb",
    "tags":[
    "light","faces","shadows","window","colour","ratio","source","warm"
   ],"sections":[
@@ -287,12 +287,12 @@
    [83,2,"Scene patterns (each a worked default)"],
    [100,2,"Practical limits of generated light"],
    [112,2,"Words a video model obeys"],
-   [131,2,"When the standard move is wrong"],
-   [139,2,"What to check first when the light is wrong"],
-   [147,2,"The sun over Dubai, computed (run 2026-12-14)"],
-   [180,2,"Traps"],
-   [188,2,"Choosing"],
-   [200,2,"Sources used in this file"]
+   [130,2,"When the standard move is wrong"],
+   [138,2,"What to check first when the light is wrong"],
+   [146,2,"The sun over Dubai, computed (run 2026-12-14)"],
+   [179,2,"Traps"],
+   [187,2,"Choosing"],
+   [199,2,"Sources used in this file"]
   ]},
   {"file":
    "short-film-concepts.md",
@@ -431,7 +431,7 @@
  {"dir":"library/money-development","files":[
   {"file":
    "concept-pitch-and-test.md",
-   "hash":"690249ac22",
+   "hash":"746c7c6699",
    "tags":[
    "testing","film","idea","rules","fits","question","reading","cost"
   ],"sections":[

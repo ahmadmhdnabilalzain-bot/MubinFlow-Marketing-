@@ -37,8 +37,7 @@ records what a plan must know of each tool so a shot row is possible.
 - Use: greybox previs: simple blocks, a camera set to a real focal
   length and a depth of field, and the move [S10]. The result is a
   frame or a short reference video the generation-specialist may use
-  for camera and layout (`generation-specialist`,
-  `frameworks/film-lessons.md`, section 1). Blender is also the
+  for camera and layout. Blender is also the
   finishing engine (`blender` pack; `film_finish`).
 - Settings that matter: the camera's focal length in mm or its field
   of view, its focal point and aperture for depth of field, the

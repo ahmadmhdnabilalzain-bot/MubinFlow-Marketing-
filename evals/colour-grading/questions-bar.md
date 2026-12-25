@@ -53,14 +53,6 @@ brand hex rules for a flat logo; tolerances 8 degrees and 8 per cent.
 
 File: playbooks/brand-across-media.md
 
-### Q7
-What goes in the first frame of every set-up when you brief a shooter?
-
-Expected: a grey card or chart for 3 seconds, then a product swatch,
-in the light of the shot.
-
-File: playbooks/brief-the-shooter.md
-
 ### Q8
 What do you keep and what do you skip in a same-day grade?
 

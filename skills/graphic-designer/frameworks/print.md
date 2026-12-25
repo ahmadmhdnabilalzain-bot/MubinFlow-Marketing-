@@ -112,8 +112,7 @@ is a problem, because the extra pages become a loose 2-page leaf
   strip at the binding. Ask the printer for the loss; when it is not
   given, hold about 3 mm each side of the fold [judgment]. Keep faces,
   letters and prices out of that strip and extend the picture across
-  it, so nothing that matters falls in the loss. Worked example:
-  `../examples/brochure-24-page.md`.
+  it, so nothing that matters falls in the loss. 
 - Spine width: leaves times thickness, from the printer's sample, not a
   formula. 24 leaves of 150 gsm uncoated at about 0.18 mm give about
   4.3 mm before the cover [judgment]; the printer confirms.

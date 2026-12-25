@@ -1,19 +1,3 @@
-# Scenarios (prompt method): generation-specialist
-
-Each scenario gives the full input. The agent under test has only the
-pack (`frameworks/prompt-method.md`, `prompt-method-2.md`,
-`prompt-reverse.md` and the recipes). All clients are fictional. Numbered
-PM1 to PM12. They test that the agent builds a prompt through the six
-layers (intent, beats, shot spec, grammar, dialect, check), derives it
-from the brief instead of reusing a recipe's wording, and handles a kind
-of piece no sample shows. Scenarios marked (new) are media or industries
-no sample covers.
-
-For each scenario the answer gives: the one-line intent; the beats as
-cause and effect; the shot spec for the named shot or still, in fields;
-the grammar choices; the dialect fields for the model named or chosen;
-the check, and the layer to fix for the named fault.
-
 ## Scenario PM2: bank app savings goal (new)
 
 Client: Marjan Bank. A 10 s motion piece for a savings-goal feature of its

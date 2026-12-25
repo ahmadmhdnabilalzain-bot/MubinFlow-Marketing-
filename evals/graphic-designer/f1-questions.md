@@ -39,14 +39,6 @@ grain or noise, perspective. If the pieces were shot apart under different
 lights, reshoot a plate or choose another picture; add shared noise last. File:
 `library/f1/retouching.md`
 
-### Q5 (basic)
-What does Gmail do to an email over 102 KB, and what working limit does the pack
-set?
-
-Expected answer: It clips the message behind a View entire message link [S5123];
-keep the HTML under about 80 KB; the limit is on message size, not on linked
-pictures [judgment]. File: `library/f1/email-design.md`
-
 ### Q6 (basic)
 State the Open Graph image sizes for Facebook: advised, minimum for a large link
 image, and the file limit.
@@ -158,4 +150,3 @@ mode; a semantic collection (surface, text, border, accent) with light and dark
 modes, aliasing the primitives; bind every fill and spacing to a variable; a
 language mode can hold strings. Trap: modes multiply, so keep them to the axes
 shipped [S5112]. File: `library/f1/tools-figma-depth.md`
-
