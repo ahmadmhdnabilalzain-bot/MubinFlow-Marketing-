@@ -77,9 +77,8 @@ export async function run({ lifts, stands = true }) {
 
 export default async function probe() {
   const good = await run({ lifts: true });
-  const never = await step(() => run({ lifts: false }), (n) => doneProblems({
-    done: true,
-    orderFileVersion: 1, points: [], talks: n.talks }).join('; '));
+  const never = await step(() => run({ lifts: false }),
+    (n) => (n.ok ? '' : 'the wire is refused'));
   const block = doneProblems({ done: true, talks: good.talks.map((t) =>
     ({ ...t, state: 'answered' })) });
   return { block, confirmed: good.talks[0], third: never.talks[0] };

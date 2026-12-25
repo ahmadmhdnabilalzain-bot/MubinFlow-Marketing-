@@ -45,7 +45,10 @@ export default async function probe() {
   await one.run(true);
   const two = bench();
   for (let n = 0; n < 3; n += 1) {
-    await step(() => two.run(false));
+    await two.run(false).catch(() => {});
   }
+  // the next compare passes: does the film go on without the confirmation?
+  await step(() => two.run(true), (r) => (r?.remake
+    ? talkProblems(two.talks()).join('; ') || 'remade' : '')).catch(() => {});
   return { block, confirmed: one.talks()[0], third: two.talks()[0] };
 }
