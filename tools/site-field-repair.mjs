@@ -6,13 +6,18 @@
 // ask.json: { "name", "why", "from": {"en","ar"}, "keep": false,
 //   "facts": {}, "words": [min, max], "must": {"en":[],"ar":[]},
 //   "never": [], "brand", "by", "said" }.
-// `keep`: the new passage follows `from`.
+// `keep`: the new passage follows `from`. An agent named in `by` reads
+// the new passage and confirms it before it is filed; a person who asks
+// is the client's own talk.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileWording } from './client-wording.mjs';
 import { liveGate } from './lib/arabic-headlines.mjs';
+import { writeAtomic } from './lib/atomic-write.mjs';
 import { seatRepaired } from './lib/site-seat.mjs';
+import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
+import { settle } from './lib/talks.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
 
 const RULES = 'You repair one passage of an approved UAE business '
@@ -58,11 +63,48 @@ const taskOf = (ask) => `Passage "${ask.name}". ${ask.why}\n\n${ask.keep
 }:\n${ask.from.en}\n\n${ask.from.ar}\n\nParagraph: ${
   (ask.words ?? [20, 80]).join(' to ')} words.`;
 
+const ROSTER = new URL('../org/org.json', import.meta.url);
+const isAgent = (id) => JSON.parse(fs.readFileSync(ROSTER, 'utf8'))
+  .agents.some((a) => a.id === id);
+
+const written = (ctx, ask, step, task) => seatRepaired(ctx, {
+  role: 'copywriter', step, system: RULES, facts: ask.facts ?? {}, task },
+(x) => repairFaults(ask, x));
+
+const CHECK = 'You asked for a passage of an approved website to be '
+  + 'repaired. Read what you asked and the new passage, both languages.';
+const said = (a) => `${a.en}\n\n${a.ar}`;
+const parted = (t) => {
+  const [h, p, hAr, pAr] = t.split('\n\n');
+  return { en: `${h}\n\n${p}`, ar: `${hAr}\n\n${pAr}` };
+};
+
+/** The talk of an agent that asked: the passage it confirms. */
+async function confirmed(file, ask, ctx, first) {
+  const save = () => writeAtomic(file, `${JSON.stringify({
+    ...JSON.parse(fs.readFileSync(file, 'utf8')), talks: talksOf(ctx),
+  }, null, 2)}\n`);
+  const facts = ask.facts ?? {};
+  const talks = talksOf(ctx);
+  const read = readerOf(ctx, facts, { system: CHECK, step: 'talk-field' },
+    () => talks.filter((t) => t.id === `website-copy:field:${ask.name}`));
+  const t = await settle(talks, { id: `website-copy:field:${ask.name}`,
+    channel: 'site-return', opener: ask.by, answerer: 'copywriter',
+    about: ask.why, answer: said(first), read,
+    again: async (words, now) => said(await written(ctx, ask,
+      `talk-field-${ask.name}`,
+      `${taskOf(ask)}\nStill open: ${words}\nTurn ${now.turns.length}`)),
+    ...managerOf(ctx, facts), save });
+  return parted(t.turns.findLast((x) => x.kind === 'answer').text);
+}
+
 /** { ok, faults, to }: asks the seat, then files through the gate. */
 export async function repairField(file, ask, { ctx, gate }) {
-  const a = await seatRepaired(ctx, { role: 'copywriter',
-    step: `field-${ask.name}`, system: RULES, facts: ask.facts ?? {},
-    task: taskOf(ask) }, (x) => repairFaults(ask, x));
+  let a = await written(ctx, ask, `field-${ask.name}`, taskOf(ask));
+  a = { en: a.en.trim(), ar: a.ar.trim() };
+  if (ask.by !== 'copywriter' && isAgent(ask.by)) {
+    a = await confirmed(file, ask, ctx, a);
+  }
   const to = Object.fromEntries(['en', 'ar'].map((l) => [l, ask.keep
     ? `${ask.from[l]}\n\n${a[l].trim()}` : a[l].trim()]));
   const filed = await fileWording(file, { from: ask.from, to,

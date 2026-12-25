@@ -103,7 +103,11 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
       service: 'logo-and-identity', actions: ['client-brief'] }, fn);
   };
   const ask = orderAsk(call, orderFile);
+  const at = path.join(dir, 'brief-talks.json');
+  const talks = fs.existsSync(at)
+    ? JSON.parse(fs.readFileSync(at, 'utf8')) : [];
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
+    talks, save: () => fs.writeFileSync(at, JSON.stringify(talks)),
     generate: generateWith,
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),

@@ -2,10 +2,12 @@
 // a tools talk. The reviewer asked for changes; after the maker's
 // answer the same reviewer reads the result and says it is settled, or
 // what is still open. The words are the seat's own each time.
+import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { settle } from './talks.mjs';
+import { onRoster, settle } from './talks.mjs';
+import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
   confirm: 'Confirm or not. You raised these points; read what was done. '
@@ -27,10 +29,25 @@ export function verdict(text) {
   return j;
 }
 
+/** The two seats of the talk: the job's maker and the reviewer. */
+function seatsOf(ctx) {
+  const { reviewers, makers } = ctx.cfg.talk;
+  const maker = [ctx.job.madeBy, usageContext().role].find(onRoster)
+    ?? makers[ctx.job.kind];
+  return { maker, reviewer: reviewers.find((r) => r !== maker) };
+}
+
+/** A seat's own instructions, as its pack states them. */
+const ownWords = (id) => fs.readFileSync(
+  new URL(`../../skills/${id}/SKILL.md`, import.meta.url), 'utf8');
+
+const ruling = (id, body) => `--- you are ${id}, the manager above both `
+  + `---\n${ownWords(id)}\n\n${body}`;
+
 /** The talk about one review's points. `tools.ask` and `tools.applied`
  * are the loop's own; returns the text the talk ended on. */
 export async function reviewTalk(ctx, review, first, tools) {
-  const { ask, applied } = tools;
+  const { ask, applied, handed } = tools;
   let text = first;
   const points = JSON.stringify(review.adjustments);
   const shown = () => `--- your points ---\n${points}\n\n--- outcomes ---\n${
@@ -40,24 +57,35 @@ export async function reviewTalk(ctx, review, first, tools) {
       rule: 'the review talk' }]);
     ctx.record.adjustments.push(...a.rows);
     text = a.text;
-    return `${a.rows[0].outcome}: ${a.rows[0].reason || what}`;
+    return a.rows[0];
   };
-  const say = (step, model, task) => ask(ctx, step, model, task);
-  await settle(ctx.record.talks ??= [], {
+  const { maker, reviewer } = seatsOf(ctx);
+  // the reviewer confirms with the craft pages it reviewed with (4zi)
+  const say = (seat, step, model, task) => withUsage({ role: seat,
+    step: `loop-talk-${step}` },
+  () => ask(ctx, step, model, handed(ctx, 'judge', task)));
+  await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
-    opener: 'reviewer', answerer: ctx.job.madeBy ?? 'maker',
+    opener: reviewer, answerer: maker,
     answer: JSON.stringify(ctx.record.adjustments),
-    read: () => readAnswer((t) => say('confirm', ctx.models.review, t),
-      shown(), verdict),
-    again: mend,
-    rule: async () => {
-      const words = await say('rule', ctx.models.review, shown());
-      await mend(words);
+    read: () => readAnswer((t) => say(reviewer, 'confirm',
+      ctx.models.review, t), shown(), verdict),
+    again: async (what) => {
+      const row = await mend(what);
+      return `${row.outcome}: ${row.reason || what}`;
+    },
+    rule: async (t) => {
+      const words = await say(t.ruler, 'rule', ctx.models.review,
+        ruling(t.ruler, shown()));
+      if ((await mend(words)).outcome === 'refused') {
+        throw new LoopRefusal('the ruling was not applied');
+      }
       return words;
     },
-    have: (who, t) => say(who === 'reviewer' ? 'have' : 'ack',
-      who === 'reviewer' ? ctx.models.review : ctx.models.draft,
-      `--- the ruling ---\n${t.answer}`),
+    have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
+      who === reviewer ? ctx.models.review : ctx.models.draft,
+      `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),
+    save: () => ctx.ports.save?.(ctx.record),
   });
   return text;
 }

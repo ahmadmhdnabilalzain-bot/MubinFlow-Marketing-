@@ -1,5 +1,6 @@
 // The senior seat's reading of a finished piece, and the writer's answer
 // to what it returns, by the approval matrix.
+import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { receiptFaults } from './social-receipt.mjs';
@@ -43,7 +44,13 @@ export function seniorSeam(k) {
       if (broken.length) return { ok: false, reasons: broken };
       const notes = await watchFor?.() ?? [];
       const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
+      const at = path.join(dir(c, o), `talks-${p.id}.json`);
+      const talks = fs.existsSync(at)
+        ? JSON.parse(fs.readFileSync(at, 'utf8')) : [];
       const ask = async (i) => {
+        if (!['review', 'consult'].includes(i.kind)) {
+          return k.talkAsk(i, JSON.stringify(cur));
+        }
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
         // the seat sees the post's picture; a film it judges from its
@@ -107,6 +114,7 @@ export function seniorSeam(k) {
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework, secondRead: k.secondRead, body: cur,
+        talks, save: () => fs.writeFileSync(at, JSON.stringify(talks)),
         brief: JSON.stringify(b), job: jobOf(o), root: k.root });
       if (r.why) return { ok: false, reasons: [r.why] };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];

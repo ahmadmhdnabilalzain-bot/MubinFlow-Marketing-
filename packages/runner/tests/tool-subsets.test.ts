@@ -134,6 +134,14 @@ describe("every lifecycle artifact", () => {
       }
     }
   });
+  it("lets an action's owner report it on the action task", () => {
+    for (const agent of AGENTS) {
+      expect(names(agent, "meeting-notes", "meeting-action"), agent)
+        .toContain("consult_answer");
+      expect(names(agent, "meeting-notes", "meeting-r1"), agent)
+        .not.toContain("consult_answer");
+    }
+  });
   it("gives each producer the tools only it may use", () => {
     const at = (agent: string, art: string) => names(agent, art, "start");
     expect(at("web-developer", "landing-page-build")).toEqual(

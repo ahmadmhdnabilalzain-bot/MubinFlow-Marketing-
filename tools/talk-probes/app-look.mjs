@@ -1,0 +1,54 @@
+// Runs the real direction judging (app-look): the director faults one
+// direction, its maker makes it again, the director reads it again.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { judged } from '../lib/app-look/directions.mjs';
+import { newOrder, recordProblems } from '../lib/app-look/order.mjs';
+import { contextOf } from '../lib/app-look/seat.mjs';
+import { standinPage } from '../lib/app-look/standin.mjs';
+import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
+
+const briefs = ['a', 'b', 'c'].map((id) => ({ id, name: `D ${id}`,
+  idea: `Idea ${id}.` }));
+const work = () => Object.fromEntries(briefs.map((d) => [d.id, {
+  html: standinPage(d.name, '#0f6e62'), faults: [],
+  shots: { light: Buffer.from(d.id), dark: Buffer.from(`${d.id}2`) } }]));
+
+/** `stays(n)`: whether the director still faults "a" at reading n. */
+async function run(stays) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-look-'));
+  fs.mkdirSync(path.join(dir, 'docs'));
+  fs.writeFileSync(path.join(dir, 'docs', 'app-read.json'),
+    '{"screens":[]}');
+  const file = path.join(dir, 'order.json');
+  newOrder(file);
+  let readings = 0;
+  let pages = 0;
+  const ask = async ({ task, model }) => {
+    let text = 'I have it.';
+    if (task.includes('Three directions for the look')) {
+      readings += 1;
+      text = JSON.stringify({ shows: { a: 'A ring.' }, faults: {
+        a: stays(readings) ? ['the title is cut'] : [], b: [], c: [] } });
+    } else if (task.includes('Your direction:')) {
+      pages += 1;
+      text = standinPage(`D a, take ${pages}`, '#8a5a00');
+    } else if (task.startsWith(TALK_FORM.rule)) text = 'Keep the page.';
+    return { text, costUsd: 0, model };
+  };
+  const ctx = contextOf(file, JSON.parse(fs.readFileSync(file)), { ask });
+  try {
+    return await judged(ctx, briefs, work());
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+export default async function probe() {
+  const good = await run((n) => n === 1);
+  const never = await run(() => true);
+  const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
+  const rec = { artifact: 'app-read', role: 'graphic-designer',
+    orderFileVersion: 1, done: true, points: [], talks: open };
+  return { block: recordProblems({ signed: [], orderVersion: 1 }, rec),
+    confirmed: good.talks[0], third: never.talks[0] };
+}

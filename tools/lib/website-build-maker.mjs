@@ -414,7 +414,7 @@ export function buildMaker(deps = {}) {
         runtimeGzip: built.runtime.gzip, hash: built.runtime.hash } } : {}),
       files: [path.relative(process.cwd(), path.join(final, 'index.html'))],
       findings: 0,
-      points: [], returns: 0, decidedBy: null, done: true,
+      points: [], talks: [], returns: 0, decidedBy: null, done: true,
       started: uae(started), finished: uae(Date.now()),
       costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }],

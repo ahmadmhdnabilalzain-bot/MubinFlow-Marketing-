@@ -17,14 +17,13 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
     && t.artifact === "consult" && t.state !== "done");
   if (!tasks.ok) return [];
   const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
-  const waits = (c: (typeof l.records)[number]["record"]) =>
-    c.turns === undefined && c.state === "open" ? [c.to]
-      : marketingTalkWaits(c);
-  return l.records.flatMap((c) => waits(c.record).flatMap(
+  return l.records.flatMap((c) => marketingTalkWaits(c.record).flatMap(
     (who) => {
       const task = mine.get(who === c.record.asker ? c.record.askerTask
         : c.record.consultTask);
-      return task && task.agent === who ? [{ kind: "start" as const,
+      // the short task of several hand-overs is stepped by talks-a
+      return task && task.agent === who
+        && task.key === c.record.id ? [{ kind: "start" as const,
         artifact: "consult" as never, version: task.version, period,
         key: c.record.id, by: who }] : [];
     }));

@@ -34,6 +34,11 @@ export const formSaid = (task) => JSON.stringify({ lines: JSON
 export const ARABIC_SETTLED = JSON.stringify({ settled: true,
   words: 'Each line says what was meant.', open: [] });
 
+/** A seat that reads talks and finds each settled. */
+export const settledSaid = (task) => JSON.stringify({ verdicts: JSON
+  .parse(task.slice(task.indexOf('['), task.lastIndexOf(']') + 1))
+  .map(({ id }) => ({ id, settled: true, words: 'Taken.' })) });
+
 /** A seat that answers each call, counting them; `die` names one. */
 export function ctxOf(cacheDir, die = null) {
   const calls = [];

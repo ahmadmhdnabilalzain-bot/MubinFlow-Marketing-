@@ -15,6 +15,24 @@ const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + '"question":"..."}}. "consult" is only for verdict consult.';
 const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
   + '"reasons":["..."]}.';
+const SAY = 'Reply with JSON only: {"words":"<one or two plain '
+  + 'sentences>"}.';
+const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
+  + '"<what you now do, or what is still open>"}.';
+
+/** The words that open each call of a talk, and the form of its answer. */
+const TALK = {
+  consult: (i) => [`${i.asker} asks you as ${i.seat}: ${i.question}`,
+    CONSULT],
+  answer: (i) => [`${i.asker} is still not content and asks you as ${
+    i.seat}: ${i.question}. Answer what is open.`, SAY],
+  confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `
+    + `${i.decision}. Does it settle your matter?`, CONFIRM],
+  rule: (i) => [`You are ${i.seat}. Two agents under you have not agreed `
+    + `on ${i.artifact} after three rounds. Give your ruling.`, SAY],
+  have: (i) => [`You are ${i.seat}. The ruling on ${i.artifact} is above. `
+    + 'It is final. Confirm you have it and say what you do.', SAY],
+};
 
 export function seatModelOf(root, seat) {
   const rt = JSON.parse(fs.readFileSync(path.join(root, 'org',
@@ -28,13 +46,12 @@ export function seatModelOf(root, seat) {
 export function taskOf(i, doc) {
   const seen = (i.positions ?? []).map((p) => `${p.seat} ${p.kind}: `
     + `${(p.reasons ?? []).join('; ')}`).join('\n');
-  const head = i.kind === 'consult'
-    ? `${i.asker} asks you as ${i.seat}: ${i.question}`
-    : `You are ${i.seat}. Review ${i.artifact} and decide.`;
+  const [head, form] = TALK[i.kind]?.(i)
+    ?? [`You are ${i.seat}. Review ${i.artifact} and decide.`, REVIEW];
   const ways = i.kind === 'review' && i.canConsult === false
     ? ' You may not consult again.' : '';
   return `${head}${ways}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
-    + `${seen || 'none'}\n\n${i.kind === 'consult' ? CONSULT : REVIEW}`;
+    + `${seen || 'none'}\n\n${form}`;
 }
 
 export function parseAnswer(text) {
@@ -51,8 +68,11 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     const model = seatModelOf(root, i.seat);
     // a seat of a visual artifact sees its pixels (fix-seat-sees): the
     // pictures ride in the message, after the cached system text
-    const files = isVisual(i.artifact) ? await look?.(i.artifact, i) : [];
-    if (isVisual(i.artifact)) assertSees(files, `${i.seat} on ${i.artifact}`);
+    // (a reading of the piece; the words of a talk need none)
+    const eyes = isVisual(i.artifact) && (i.kind === 'review'
+      || i.kind === 'consult');
+    const files = eyes ? await look?.(i.artifact, i) : [];
+    if (eyes) assertSees(files, `${i.seat} on ${i.artifact}`);
     const r = await ask({ actions: ACTIONS,
       model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
@@ -64,3 +84,8 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     return { ...parseAnswer(r.text), costUsd: r.costUsd };
   };
 }
+
+/** A seat's word in a talk, over the real metered call: `text` is the
+ * document it is about. */
+export const talkSeat = (i, text) => seatAsk({ root: new URL('../../',
+  import.meta.url).pathname, docOf: () => text })(i);

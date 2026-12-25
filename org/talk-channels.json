@@ -8,298 +8,824 @@
   "app-delivery": [
    "order delivery and close refused while a talk is not confirmed"
   ],
-  "tools": "step record not done and order not delivered while a talk is open"
+  "tools": "step record not done and order not delivered while a talk is open",
+  "floor-write": "the guidelines are not written while a talk is open"
  },
  "channels": [
-  {"id": "consult", "road": "app", "gate": "app", "built": true,
-   "opener": "the asking agent", "answerer": "the colleague named",
+  {
+   "id": "consult",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "the asking agent",
+   "answerer": "the colleague named",
    "confirm": "the asker: settled (what it now does) or asks again",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-consult.ts",
     "packages/marketing/src/marketing/services/orchestrator-consult.ts",
     "packages/marketing/src/marketing/services/talks.ts"
-   ]},
-  {"id": "escalation", "road": "app", "gate": "app", "built": true,
-   "opener": "the agent that escalates", "answerer": "the agent asked",
+   ]
+  },
+  {
+   "id": "escalation",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "the agent that escalates",
+   "answerer": "the agent asked",
    "confirm": "the raiser: settled or what is still open",
-   "sites": [
-    "packages/marketing/src/marketing/services/toolhost-misc.ts"
-   ]},
-  {"id": "hand-over", "road": "app", "gate": "app", "built": false,
-   "opener": "the receiver of a version", "answerer": "the maker of it",
+   "sites": ["packages/marketing/src/marketing/services/toolhost-misc.ts"]
+  },
+  {
+   "id": "hand-over",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "the receiver of a version",
+   "answerer": "the maker of it",
    "confirm": "the receiver: received and usable, or a question back",
    "sites": [
+    "packages/marketing/src/marketing/services/talks-a.ts",
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
     "packages/marketing/src/marketing/services/orchestrator-run.ts"
-   ]},
-  {"id": "review-point", "road": "app", "gate": "app", "built": false,
-   "opener": "the reviewer", "answerer": "the maker",
+   ]
+  },
+  {
+   "id": "review-point",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the reviewer",
+   "answerer": "the maker",
    "confirm": "the reviewer closes each point and note",
-   "sites": [
-    "packages/marketing/src/marketing/services/toolhost-review.ts"
-   ]},
-  {"id": "override", "road": "app", "gate": "app", "built": false,
-   "opener": "the reviewer passed over", "answerer": "the signer",
+   "sites": ["packages/marketing/src/marketing/services/toolhost-review.ts"]
+  },
+  {
+   "id": "override",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the reviewer passed over",
+   "answerer": "the signer",
    "confirm": "the reviewer: has the decision and its reason",
-   "sites": [
-    "packages/marketing/src/marketing/services/toolhost-review.ts"
-   ]},
-  {"id": "return", "road": "app", "gate": "app", "built": false,
-   "opener": "the signer that returns", "answerer": "the maker",
+   "sites": ["packages/marketing/src/marketing/services/toolhost-review.ts"]
+  },
+  {
+   "id": "return",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the signer that returns",
+   "answerer": "the maker",
    "confirm": "the signer: each reason settled or not",
-   "sites": [
-    "packages/marketing/src/marketing/services/revisions.ts"
-   ]},
-  {"id": "meeting-decisions", "road": "app", "gate": "app", "built": false,
-   "opener": "the chair", "answerer": "each attendee",
-   "confirm": "each attendee confirms or records dissent",
+   "sites": ["packages/marketing/src/marketing/services/revisions.ts"]
+  },
+  {
+   "id": "meeting-decisions",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "each attendee, asked for the chair's close",
+   "answerer": "the chair",
+   "confirm": "each attendee confirms or records dissent; then it closes",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
     "packages/marketing/src/marketing/services/orchestrator-meeting.ts"
-   ]},
-  {"id": "meeting-action", "road": "app", "gate": "app", "built": false,
-   "opener": "the chair", "answerer": "each action owner",
+   ]
+  },
+  {
+   "id": "meeting-action",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "the chair",
+   "answerer": "each action owner",
    "confirm": "the owner reports done and the chair confirms",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting-close.ts"
-   ]},
-  {"id": "council", "road": "app", "gate": "app-delivery", "built": false,
-   "opener": "the council chair", "answerer": "each seat",
-   "confirm": "each seat confirms the ruling on its points",
+   ]
+  },
+  {
+   "id": "council",
+   "road": "app",
+   "gate": "app-delivery",
+   "built": true,
+   "opener": "each seat of the council, on its own points",
+   "answerer": "the council chair",
+   "confirm": "each seat confirms the ruling; the run is refused until then",
    "sites": [
-    "packages/marketing/src/marketing/services/council-round.ts"
-   ]},
-  {"id": "floor-guide", "road": "app", "gate": "app-delivery", "built": false,
-   "opener": "the creative director", "answerer": "the checking seat",
-   "confirm": "the checker confirms the revised guidelines",
+    "packages/marketing/src/marketing/services/council-round.ts",
+    "packages/marketing/src/marketing/services/council-types.ts",
+    "packages/marketing/src/marketing/services/council-rehearsal.ts",
+    "tools/lib/council-resume.mjs",
+    "tools/lib/visual-flow-council.mjs",
+    "packages/runner/src/council-member.ts",
+    "packages/runner/src/council-members.ts",
+    "packages/marketing/src/marketing/services/talks-c.ts"
+   ]
+  },
+  {
+   "id": "floor-guide",
+   "road": "app",
+   "gate": "floor-write",
+   "built": true,
+   "opener": "the checking seat that refuses",
+   "answerer": "the creative director",
+   "confirm": "the checker passes the revision; ruled after three",
    "sites": [
     "packages/marketing/src/marketing/services/floor-guide.ts",
-    "packages/runner/src/floor-seats.ts"
-   ]},
-  {"id": "team-queue", "road": "app", "gate": "app-delivery", "built": false,
-   "opener": "the agent that raised a matter", "answerer": "the senior seat",
-   "confirm": "the raiser confirms the decision",
+    "packages/runner/src/floor-seats.ts",
+    "packages/marketing/src/marketing/services/floor-guide-parts.ts",
+    "packages/marketing/src/marketing/services/floor-guide-rehearse.ts",
+    "packages/marketing/src/marketing/services/floor-guide-pre.ts",
+    "packages/marketing/src/marketing/services/floor-guide-talks.ts"
+   ]
+  },
+  {
+   "id": "team-queue",
+   "road": "app",
+   "gate": "app-delivery",
+   "built": true,
+   "opener": "the seat whose matter it is",
+   "answerer": "the senior seat",
+   "confirm": "that seat confirms the decision; ruled after three",
    "sites": [
     "packages/host-prod/src/team-decide.ts",
-    "packages/host-prod/src/team-decide-step.ts"
-   ]},
-  {"id": "loop-review", "road": "tools", "gate": "tools", "built": true,
-   "opener": "the Opus reviewer of the loop", "answerer": "the maker",
+    "packages/host-prod/src/team-decide-step.ts",
+    "packages/host-prod/src/team-talk.ts",
+    "packages/marketing/src/marketing/services/talks-d.ts"
+   ]
+  },
+  {
+   "id": "open-talk",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "any seat that asks instead of doing the work",
+   "answerer": "any agent of org/org.json it names",
+   "confirm": "the asker: a SETTLED line of its own, or asks again",
+   "sites": ["tools/lib/open-talk.mjs"]
+  },
+  {
+   "id": "loop-review",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the Opus reviewer of the loop",
+   "answerer": "the maker",
    "confirm": "the reviewer reads the adjusted text: settled or still open",
    "sites": [
-    "tools/lib/gen-loop.mjs", "tools/lib/gen-loop-ports.mjs",
-    "tools/lib/gen-loop-chat.mjs", "tools/lib/gen-loop-session.mjs",
-    "tools/lib/social-loop.mjs", "tools/lib/site-seat.mjs",
-    "tools/lib/site-build/step.mjs", "tools/lib/motion-write.mjs",
-    "tools/lib/website-makers.mjs", "tools/lib/website-build-maker.mjs",
-    "tools/lib/app-look/seat.mjs", "tools/lib/logo-symbol-ports.mjs",
-    "tools/lib/people-take.mjs", "tools/lib/bed-cast-seat.mjs",
-    "tools/lib/voice-cast-seat.mjs", "tools/lib/asset-3d/photo-model.mjs",
-    "tools/lib/social-layout-agent.mjs", "tools/lib/social-pictures.mjs",
-    "tools/lib/social-genfilm-ports.mjs", "tools/claude-seat.mjs",
-    "tools/profile-pictures.mjs"
-   ]},
-  {"id": "rule-read", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the rule reader", "answerer": "the writer of the piece",
+    "tools/lib/gen-loop.mjs",
+    "tools/lib/gen-loop-ports.mjs",
+    "tools/lib/gen-loop-chat.mjs",
+    "tools/lib/gen-loop-session.mjs",
+    "tools/lib/social-loop.mjs",
+    "tools/lib/site-seat.mjs",
+    "tools/lib/site-build/step.mjs",
+    "tools/lib/motion-write.mjs",
+    "tools/lib/website-makers.mjs",
+    "tools/lib/website-build-maker.mjs",
+    "tools/lib/app-look/seat.mjs",
+    "tools/lib/logo-symbol-ports.mjs",
+    "tools/lib/people-take.mjs",
+    "tools/lib/bed-cast-seat.mjs",
+    "tools/lib/voice-cast-seat.mjs",
+    "tools/lib/asset-3d/photo-model.mjs",
+    "tools/lib/social-layout-agent.mjs",
+    "tools/lib/social-pictures.mjs",
+    "tools/lib/social-genfilm-ports.mjs",
+    "tools/claude-seat.mjs",
+    "tools/profile-pictures.mjs",
+    "tools/lib/gen-loop-talk.mjs",
+    "tools/lib/gen-loop-answer.mjs",
+    "tools/lib/gen-loop-lifecycle.mjs",
+    "packages/runner/src/loop-session.ts",
+    "tools/lib/site-build/maker.mjs",
+    "tools/lib/site-build/seat-run.mjs",
+    "tools/lib/motion-model.mjs"
+   ]
+  },
+  {
+   "id": "rule-read",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the rule reader",
+   "answerer": "the writer of the piece",
    "confirm": "the reader confirms the mended piece",
    "sites": [
-    "tools/lib/rule-reader.mjs", "tools/lib/card-meaning.mjs",
-    "tools/lib/prompt-set.mjs", "tools/lib/prompt-write.mjs",
-    "tools/lib/card-prompt-write.mjs", "tools/prompt-set.mjs"
-   ]},
-  {"id": "approval-return", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the approving seat", "answerer": "the maker",
+    "tools/lib/rule-reader.mjs",
+    "tools/lib/card-meaning.mjs",
+    "tools/lib/prompt-set.mjs",
+    "tools/lib/prompt-write.mjs",
+    "tools/lib/card-prompt-write.mjs",
+    "tools/prompt-set.mjs",
+    "tools/lib/gen-loop-rules.mjs"
+   ]
+  },
+  {
+   "id": "approval-return",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the approving seat",
+   "answerer": "the maker",
    "confirm": "the seat: settled at its next reading",
    "sites": [
-    "tools/lib/approval-run.mjs", "tools/lib/approval-seats.mjs",
-    "tools/lib/approve-command.mjs", "tools/lib/logo-ports-order.mjs",
-    "tools/lib/logo-run.mjs"
-   ]},
-  {"id": "approval-consult", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the approving seat", "answerer": "the consulted seat",
+    "tools/lib/approval-run.mjs",
+    "tools/lib/approval-seats.mjs",
+    "tools/lib/approve-command.mjs",
+    "tools/lib/logo-ports-order.mjs",
+    "tools/lib/logo-run.mjs",
+    "tools/lib/approval-gate.mjs",
+    "tools/lib/approval-talks.mjs"
+   ]
+  },
+  {
+   "id": "approval-consult",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the approving seat",
+   "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
-   "sites": [
-    "tools/lib/approval-run.mjs"
-   ]},
-  {"id": "second-read", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the final seat on a fresh read", "answerer": "the maker",
+   "sites": ["tools/lib/approval-run.mjs"]
+  },
+  {
+   "id": "second-read",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the final seat on a fresh read",
+   "answerer": "the maker",
    "confirm": "the seat confirms the road taken",
    "sites": [
-    "tools/lib/second-read.mjs"
-   ]},
-  {"id": "page-review", "road": "tools", "gate": "tools", "built": true,
-   "opener": "the page reviewer", "answerer": "the maker of the site",
+    "tools/lib/second-read.mjs",
+    "tools/lib/visual-flow-commands.mjs",
+    "tools/lib/picture-remake.mjs"
+   ]
+  },
+  {
+   "id": "page-review",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the page reviewer",
+   "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": [
-    "tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"
-   ]},
-  {"id": "copy-review", "road": "tools", "gate": "tools", "built": true,
-   "opener": "the creative director", "answerer": "the copywriter",
+   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
+  },
+  {
+   "id": "copy-review",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director",
+   "answerer": "the copywriter",
    "confirm": "the director re-reads each page sent back",
    "sites": [
-    "tools/lib/copy-review.mjs", "tools/lib/copy-review-command.mjs",
-    "tools/lib/ask-again.mjs", "tools/lib/copy-review-talk.mjs"
-   ]},
-  {"id": "site-return", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the reviewer of returned copy", "answerer": "the writer",
+    "tools/lib/copy-review.mjs",
+    "tools/lib/copy-review-command.mjs",
+    "tools/lib/ask-again.mjs",
+    "tools/lib/copy-review-talk.mjs"
+   ]
+  },
+  {
+   "id": "site-return",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the reviewer of returned copy",
+   "answerer": "the writer",
    "confirm": "the reviewer confirms each point is met",
    "sites": [
-    "tools/lib/site-revise.mjs", "tools/lib/site-return-page.mjs",
-    "tools/lib/site-return-lines.mjs", "tools/lib/site-return-edits.mjs",
-    "tools/lib/site-copy-points.mjs", "tools/lib/site-doc-file.mjs",
-    "tools/site-field-repair.mjs"
-   ]},
-  {"id": "arabic-pass", "road": "tools", "gate": "tools", "built": true,
-   "opener": "the writer of the piece", "answerer": "the Arabic seat",
+    "tools/lib/site-revise.mjs",
+    "tools/lib/site-return-page.mjs",
+    "tools/lib/site-return-lines.mjs",
+    "tools/lib/site-return-edits.mjs",
+    "tools/lib/site-copy-points.mjs",
+    "tools/lib/site-doc-file.mjs",
+    "tools/site-field-repair.mjs",
+    "tools/lib/site-copy-return.mjs",
+    "tools/lib/site-return-talk.mjs"
+   ]
+  },
+  {
+   "id": "arabic-pass",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the English writer",
+   "answerer": "the Arabic seat",
    "confirm": "the writer confirms the Arabic says what was meant",
    "sites": [
-    "tools/lib/site-copy-doc.mjs", "tools/lib/site-first-screen.mjs",
-    "tools/lib/site-contact-form.mjs", "tools/lib/site-lines-arabic.mjs",
-    "tools/lib/site-sheet-doc.mjs", "tools/lib/site-copy-gloss.mjs",
-    "tools/lib/site-turns.mjs", "tools/lib/site-home.mjs",
-    "tools/lib/site-faq.mjs", "tools/lib/brief-arabic.mjs",
-    "tools/lib/site-arabic-confirm.mjs", "tools/lib/brief-arabic-talk.mjs"
-   ]},
-  {"id": "site-legal", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the legal check", "answerer": "the Arabic seat",
+    "tools/lib/site-copy-doc.mjs",
+    "tools/lib/site-first-screen.mjs",
+    "tools/lib/site-contact-form.mjs",
+    "tools/lib/site-lines-arabic.mjs",
+    "tools/lib/site-sheet-doc.mjs",
+    "tools/lib/site-copy-gloss.mjs",
+    "tools/lib/site-turns.mjs",
+    "tools/lib/site-home.mjs",
+    "tools/lib/site-faq.mjs",
+    "tools/lib/brief-arabic.mjs",
+    "tools/lib/site-gate-lines.mjs"
+   ]
+  },
+  {
+   "id": "site-legal",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the legal check",
+   "answerer": "the Arabic seat",
    "confirm": "the check confirms the proposed edit",
    "sites": [
-    "tools/lib/site-legal-language.mjs", "tools/lib/site-legal-offer.mjs"
-   ]},
-  {"id": "concept-judge", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the creative director", "answerer": "the concept makers",
+    "tools/lib/site-legal-language.mjs",
+    "tools/lib/site-legal-offer.mjs",
+    "tools/lib/site-talk.mjs"
+   ]
+  },
+  {
+   "id": "concept-judge",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director",
+   "answerer": "the concept makers",
    "confirm": "the director confirms the five after the mend",
    "sites": [
-    "tools/lib/make-concept-run.mjs", "tools/lib/concept-distinct-judge.mjs",
-    "tools/lib/concept-distinct-paid.mjs"
-   ]},
-  {"id": "cards-review", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the ranking seat", "answerer": "the card writer",
+    "tools/lib/make-concept-run.mjs",
+    "tools/lib/concept-distinct-judge.mjs",
+    "tools/lib/concept-distinct-paid.mjs",
+    "tools/lib/concept-wire.mjs",
+    "tools/lib/concept-wire-ctx.mjs",
+    "tools/lib/concept-talk.mjs"
+   ]
+  },
+  {
+   "id": "cards-review",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the ranking seat",
+   "answerer": "the card writer",
    "confirm": "the ranker scores the adjusted card: settled or not",
    "sites": [
-    "tools/lib/concept-select.mjs", "tools/lib/concept-cards.mjs"
-   ]},
-  {"id": "picture-judge", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the creative director", "answerer": "the generation seat",
+    "tools/lib/concept-select.mjs",
+    "tools/lib/concept-cards.mjs",
+    "tools/lib/cards-command.mjs",
+    "tools/lib/card-expand-step.mjs",
+    "tools/lib/card-steps.mjs",
+    "tools/lib/card-pictures.mjs",
+    "tools/lib/cards-run.mjs"
+   ]
+  },
+  {
+   "id": "picture-judge",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director",
+   "answerer": "the generation seat",
    "confirm": "the director confirms the remade version",
    "sites": [
-    "tools/lib/picture-judge.mjs", "tools/lib/make-preview.mjs",
-    "tools/lib/preview-run.mjs", "tools/lib/card-preview-run.mjs"
-   ]},
-  {"id": "people-judge", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the people judge", "answerer": "the picture or film maker",
+    "tools/lib/picture-judge.mjs",
+    "tools/lib/make-preview.mjs",
+    "tools/lib/preview-run.mjs",
+    "tools/lib/card-preview-run.mjs",
+    "tools/lib/picture-fit.mjs",
+    "tools/lib/cd-judge.mjs",
+    "tools/lib/card-preview-command.mjs",
+    "tools/lib/social-genfilm-draw.mjs",
+    "tools/lib/picture-remake.mjs",
+    "tools/lib/picture-talk.mjs"
+   ]
+  },
+  {
+   "id": "people-judge",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the people judge",
+   "answerer": "the picture or film maker",
    "confirm": "the judge confirms the next take",
    "sites": [
-    "tools/lib/people-judge.mjs", "tools/lib/people-read.mjs",
+    "tools/lib/people-judge.mjs",
+    "tools/lib/people-read.mjs",
     "tools/lib/social-genfilm-people.mjs",
     "tools/lib/social-genfilm-mend.mjs",
-    "tools/lib/social-genfilm-parts-ports.mjs", "tools/lib/cast-of.mjs"
-   ]},
-  {"id": "app-look", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the creative director", "answerer": "the design seat",
+    "tools/lib/social-genfilm-parts-ports.mjs",
+    "tools/lib/cast-of.mjs",
+    "tools/lib/motion-people.mjs"
+   ]
+  },
+  {
+   "id": "app-look",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director",
+   "answerer": "the design seat",
    "confirm": "the director reads the remade direction: settled or not",
    "sites": [
-    "tools/lib/app-look/directions.mjs", "tools/lib/app-look/build.mjs"
-   ]},
-  {"id": "film-seats", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the creative director", "answerer": "the copywriter",
+    "tools/lib/app-look/directions.mjs",
+    "tools/lib/app-look/build.mjs",
+    "tools/lib/app-look/review.mjs",
+    "tools/lib/app-look/judging.mjs",
+    "tools/lib/talk-seats.mjs"
+   ]
+  },
+  {
+   "id": "film-seats",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director",
+   "answerer": "the copywriter",
    "confirm": "the director confirms the mended script",
    "sites": [
-    "tools/lib/social-film-seats.mjs", "tools/lib/website-motion-film.mjs",
-    "tools/lib/website-motion-maker.mjs", "tools/social-film-board.mjs"
-   ]},
-  {"id": "film-bar", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the judge seat", "answerer": "the video viewer and maker",
+    "tools/lib/social-film-seats.mjs",
+    "tools/lib/website-motion-film.mjs",
+    "tools/lib/website-motion-maker.mjs",
+    "tools/social-film-board.mjs"
+   ]
+  },
+  {
+   "id": "film-bar",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the judge seat",
+   "answerer": "the video viewer and maker",
    "confirm": "the judge confirms the remade shots",
    "sites": [
-    "tools/lib/film-bar-door.mjs"
-   ]},
-  {"id": "stranger-buyer", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the stranger or buyer reader", "answerer": "the writer",
+    "tools/lib/film-bar-door.mjs",
+    "packages/viewer-frames/src/viewer.ts"
+   ]
+  },
+  {
+   "id": "stranger-buyer",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the stranger or buyer reader",
+   "answerer": "the writer",
    "confirm": "the reader reads the new version: settled or not",
    "sites": [
-    "tools/lib/social-stranger.mjs", "tools/lib/social-buyer.mjs",
-    "tools/lib/social-ideas-first.mjs", "tools/lib/social-buyer-profile.mjs"
-   ]},
-  {"id": "direction", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the maker given a direction", "answerer": "the director seat",
+    "tools/lib/social-stranger.mjs",
+    "tools/lib/social-buyer.mjs",
+    "tools/lib/social-ideas-first.mjs",
+    "tools/lib/social-buyer-profile.mjs",
+    "tools/lib/social-film-script.mjs",
+    "tools/lib/social-order-wiring.mjs"
+   ]
+  },
+  {
+   "id": "direction",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the maker given a direction",
+   "answerer": "the director seat",
    "confirm": "the maker: received and usable, or a question back",
    "sites": [
-    "tools/lib/social-directions.mjs", "tools/lib/social-direct.mjs",
-    "tools/lib/social-monitors.mjs", "tools/lib/social-lock.mjs",
-    "tools/lib/strategy-statements.mjs", "tools/lib/rich-ask.mjs"
-   ]},
-  {"id": "read-back", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the quality reviewer", "answerer": "the account manager",
-   "confirm": "the reviewer confirms the restated brief",
+    "tools/lib/social-directions.mjs",
+    "tools/lib/social-direct.mjs",
+    "tools/lib/social-monitors.mjs",
+    "tools/lib/social-lock.mjs",
+    "tools/lib/strategy-statements.mjs",
+    "tools/lib/rich-ask.mjs"
+   ]
+  },
+  {
+   "id": "read-back",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the account manager, who asks for the page",
+   "answerer": "the quality reviewer",
+   "confirm": "the account manager: takes the page or asks again",
    "sites": [
-    "tools/lib/read-back.mjs"
-   ]},
-  {"id": "build-compare", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the comparing seat", "answerer": "the site maker",
+    "tools/lib/read-back.mjs",
+    "packages/host-prod/src/read-back-order.ts",
+    "packages/host-prod/src/read-back-website.ts",
+    "tools/lib/read-back-talk.mjs"
+   ]
+  },
+  {
+   "id": "build-compare",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the comparing seat",
+   "answerer": "the site maker",
    "confirm": "the seat compares the rebuilt page: settled or not",
    "sites": [
-    "tools/lib/build-match-compare.mjs", "tools/lib/build-match-command.mjs",
-    "tools/lib/sector-bar-step.mjs"
-   ]},
-  {"id": "screen-choice", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the creative director", "answerer": "the second viewer",
-   "confirm": "the director confirms the second reading",
+    "tools/lib/build-match-compare.mjs",
+    "tools/lib/build-match-command.mjs",
+    "tools/lib/sector-bar-step.mjs",
+    "tools/lib/build-match-step.mjs",
+    "tools/lib/build-talk.mjs"
+   ]
+  },
+  {
+   "id": "screen-choice",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director",
+   "answerer": "the second viewer",
+   "confirm": "the director takes the reading or asks for another choice",
    "sites": [
-    "tools/lib/screen-choice.mjs", "tools/lib/screen-choice-command.mjs"
-   ]},
-  {"id": "wish-check", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the wish judge", "answerer": "the writer",
-   "confirm": "the judge confirms the mended piece",
-   "sites": [
-    "tools/lib/wish-checks.mjs"
-   ]},
-  {"id": "document-sheet", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the second reader", "answerer": "the sheet writer",
+    "tools/lib/screen-choice.mjs",
+    "tools/lib/screen-choice-command.mjs"
+   ]
+  },
+  {
+   "id": "wish-check",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the creative director, as wish judge",
+   "answerer": "the copywriter",
+   "confirm": "the judge reads the mended piece and finds no breach",
+   "sites": ["tools/lib/wish-checks.mjs"]
+  },
+  {
+   "id": "document-sheet",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the second reader",
+   "answerer": "the sheet writer",
    "confirm": "the reader confirms nothing is lost",
    "sites": [
-    "tools/lib/document-sheet.mjs", "tools/lib/document-read.mjs"
-   ]},
-  {"id": "comment-reading", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the comment reader", "answerer": "the makers it hands to",
-   "confirm": "each maker: received and usable, or a question back",
-   "sites": [
-    "tools/lib/comment-reading.mjs"
-   ]},
-  {"id": "guide-research", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the maker short of a guide", "answerer": "the research seat",
+    "tools/lib/document-sheet.mjs",
+    "tools/lib/document-read.mjs",
+    "tools/lib/document-sheet-talk.mjs"
+   ]
+  },
+  {
+   "id": "comment-reading",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the maker who takes the reading",
+   "answerer": "the account manager, who read the comment",
    "confirm": "the maker: received and usable, or a question back",
    "sites": [
-    "tools/lib/action-gaps.mjs", "tools/lib/web-guide.mjs",
+    "tools/lib/comment-reading.mjs",
+    "tools/lib/comment-take.mjs",
+    "packages/host-prod/src/comment-wiring.ts",
+    "tools/lib/talk-say.mjs"
+   ]
+  },
+  {
+   "id": "guide-research",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the maker short of a guide",
+   "answerer": "the research seat",
+   "confirm": "the maker: received and usable, or a question back",
+   "sites": [
+    "tools/lib/action-gaps.mjs",
+    "tools/lib/web-guide.mjs",
     "tools/lib/guide-audit.mjs"
-   ]}
+   ]
+  },
+  {
+   "id": "interaction-score",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the second agent that scores the idea",
+   "answerer": "the creative director",
+   "confirm": "the scorer reads the adjusted idea: settled or still open",
+   "sites": ["tools/lib/website-interaction.mjs"]
+  },
+  {
+   "id": "module-review",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the quality reviewer",
+   "answerer": "the web developer",
+   "confirm": "the reviewer reads the mended module: settled or open",
+   "sites": ["tools/lib/own-module-step.mjs"]
+  },
+  {
+   "id": "interaction-trial",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the creative director",
+   "answerer": "the page builder",
+   "confirm": "the director sees the mended trial: settled or open",
+   "sites": ["tools/lib/interaction-trial.mjs"]
+  },
+  {
+   "id": "media-review",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the creative director",
+   "answerer": "the maker of the work",
+   "confirm": "the director sees the returned work: settled or open",
+   "sites": ["tools/media-review.mjs"]
+  },
+  {
+   "id": "pair-judge",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the judging seat",
+   "answerer": "the maker of the piece",
+   "confirm": "the judge sees the mended piece: settled or open",
+   "sites": [
+    "tools/lib/logo-pair.mjs",
+    "packages/image-effects/live/beat.mjs"
+   ]
+  },
+  {
+   "id": "lettering-judge",
+   "road": "tools",
+   "gate": "tools",
+   "built": false,
+   "opener": "the judging seat",
+   "answerer": "the designer seat",
+   "confirm": "the judge sees the changed lettering: settled or open",
+   "sites": ["tools/lib/lettering-pick.mjs"]
+  },
+  {
+   "id": "intake-review",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the account manager",
+   "answerer": "the client onboarding agent",
+   "confirm": "the account manager reads the revision: settled or open",
+   "sites": ["apps/web/src/server/chat-people.ts"]
+  },
+  {
+   "id": "floor-judge",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the judge of the floor",
+   "answerer": "the maker of the piece",
+   "confirm": "the judge sees the mended piece: settled or open",
+   "sites": [
+    "packages/marketing/src/marketing/services/floor-all-judge.ts",
+    "packages/marketing/src/marketing/services/floor-pair.ts",
+    "packages/mockup-studio/src/judge.ts"
+   ]
+  },
+  {
+   "id": "arabic-approve",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the Arabic editor and second reviewer",
+   "answerer": "the Arabic writer",
+   "confirm": "each reviewer reads the rewrite: settled or open",
+   "sites": [
+    "packages/arabic-gate/src/approve.ts",
+    "packages/arabic-gate/src/seats-live.ts"
+   ]
+  },
+  {
+   "id": "attempt-judge",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the quality reviewer",
+   "answerer": "the generation specialist",
+   "confirm": "the reviewer sees the new attempt: settled or open",
+   "sites": [
+    "packages/marketing/src/marketing/services/toolhost-make.ts",
+    "packages/marketing/src/marketing/services/toolhost-finish.ts"
+   ]
+  },
+  {
+   "id": "reader-panel",
+   "road": "app",
+   "gate": "app",
+   "built": false,
+   "opener": "the panel reader",
+   "answerer": "the writer of the piece",
+   "confirm": "the reader reads the revision: settled or open",
+   "sites": [
+    "packages/reader-panel/src/reader.ts",
+    "packages/reader-panel/src/blind.ts"
+   ]
+  }
  ],
  "noTalk": [
   {
    "why": "measures our library or bench; no maker is answered in the run",
    "files": [
-    "tools/cd-judge.mjs", "tools/concept-bench.mjs",
-    "tools/converge-replay.mjs", "tools/cursors-beat.mjs",
-    "tools/effects-beat.mjs", "tools/effects-imagery-judge.mjs",
-    "tools/floor-all.mjs", "tools/floor-gate.mjs", "tools/floor-social.mjs",
-    "tools/interface-beat.mjs", "tools/logo-beat.mjs",
-    "tools/mockup-beat.mjs", "tools/pack-beat.mjs", "tools/props-judge.mjs",
-    "tools/scenes-judge.mjs", "tools/shaders-beat.mjs",
-    "tools/templates-beat.mjs", "tools/social-study.mjs",
-    "tools/seat-sees-website-live.mjs", "tools/logo-live-run.mjs",
-    "tools/lead/replay.mjs", "tools/lib/bar-fresh.mjs",
-    "tools/lib/bar-judge.mjs", "tools/lib/door-ab-run.mjs",
-    "tools/lib/pool-exam-run.mjs", "tools/lib/live-run-exec.mjs",
-    "tools/lib/sector-bar-seats-testkit.mjs", "tools/lib/study-claude.mjs"
-   ]},
+    "tools/cd-judge.mjs",
+    "tools/concept-bench.mjs",
+    "tools/converge-replay.mjs",
+    "tools/cursors-beat.mjs",
+    "tools/effects-beat.mjs",
+    "tools/effects-imagery-judge.mjs",
+    "tools/floor-all.mjs",
+    "tools/floor-gate.mjs",
+    "tools/floor-social.mjs",
+    "tools/interface-beat.mjs",
+    "tools/logo-beat.mjs",
+    "tools/mockup-beat.mjs",
+    "tools/pack-beat.mjs",
+    "tools/props-judge.mjs",
+    "tools/scenes-judge.mjs",
+    "tools/shaders-beat.mjs",
+    "tools/templates-beat.mjs",
+    "tools/social-study.mjs",
+    "tools/seat-sees-website-live.mjs",
+    "tools/logo-live-run.mjs",
+    "tools/lead/replay.mjs",
+    "tools/lib/bar-fresh.mjs",
+    "tools/lib/bar-judge.mjs",
+    "tools/lib/door-ab-run.mjs",
+    "tools/lib/pool-exam-run.mjs",
+    "tools/lib/live-run-exec.mjs",
+    "tools/lib/sector-bar-seats-testkit.mjs",
+    "tools/lib/study-claude.mjs",
+    "apps/web/scripts/live-chat-player.ts",
+    "apps/web/scripts/live-security.ts",
+    "apps/web/scripts/measure-picture-tokens.ts",
+    "apps/web/scripts/shoot-tiktok-choices.ts",
+    "apps/web/scripts/u5-guard.ts",
+    "packages/e2e-agency/src/practice/ask.ts",
+    "packages/e2e-agency/src/practice/converse.ts",
+    "packages/e2e-agency/src/practice/planted.ts",
+    "packages/e2e-agency/src/practice/rejudge.ts",
+    "packages/e2e-agency/src/practice/round.ts",
+    "packages/e2e-agency/src/recorded.ts",
+    "packages/eval-run/src/pairwise.ts",
+    "packages/pilot/src/real.ts",
+    "tools/door-ab.mjs",
+    "tools/lib/live-run-table.mjs",
+    "tools/lib/live-run.mjs",
+    "tools/lib/social-rehearsal.mjs",
+    "tools/live/limits-proof.mjs",
+    "tools/live/web-b-adapt/live.mjs",
+    "tools/live/web-media/live.mjs",
+    "tools/result-lessons-dry-run.mjs",
+    "tools/seat-sees-social-live.mjs",
+    "tools/social-order-live.mjs",
+    "tools/talk-probes/loop-review.mjs",
+    "tools/web-orders-live.mjs",
+    "tools/web-reach-bake-live.mjs",
+    "tools/rule-reach.mjs",
+    "tools/social-briefing-ask.mjs"
+   ]
+  },
   {
    "why": "the model door or meter itself; it passes no work between agents",
    "files": [
-    "tools/lib/claude-ask.mjs", "tools/lib/usage.mjs",
-    "tools/lib/make-host.mjs", "tools/lib/client-flow-commands.mjs",
-    "packages/host-prod/src/model-ask.ts", "packages/host-prod/src/queue.ts"
-   ]},
+    "tools/lib/claude-ask.mjs",
+    "tools/lib/call-name.mjs",
+    "tools/lib/usage.mjs",
+    "tools/lib/make-host.mjs",
+    "tools/lib/client-flow-commands.mjs",
+    "packages/host-prod/src/model-ask.ts",
+    "packages/host-prod/src/queue.ts",
+    "packages/host-prod/src/job-usage.ts",
+    "packages/host-prod/src/runner-wiring.ts",
+    "packages/intake-reader/src/sdk-see.ts",
+    "packages/runner/src/sdk-session.ts",
+    "tools/lib/bar-keep.mjs",
+    "tools/lib/cache-check-live.mjs",
+    "tools/lib/cache-check-static.mjs",
+    "tools/lib/call-size.mjs",
+    "tools/lib/card-held.mjs",
+    "tools/lib/claude-spawn.mjs",
+    "tools/lib/concept-repair.mjs",
+    "tools/lib/gemini-role.mjs",
+    "tools/lib/governor.mjs",
+    "tools/lib/lean-door.mjs",
+    "tools/lib/order-consistency.mjs",
+    "tools/lib/order-context.mjs",
+    "tools/lib/past-seats.mjs",
+    "tools/lib/picture-again.mjs",
+    "tools/lib/picture-composed.mjs",
+    "tools/lib/pool-ingest-audit.mjs",
+    "tools/lib/pool-page.mjs",
+    "tools/lib/pool-proof.mjs",
+    "tools/lib/usage-meter.mjs",
+    "tools/lib/website-paid.mjs",
+    "tools/lib/website-steps.mjs",
+    "packages/marketing/src/marketing/services/index.ts",
+    "packages/reader-panel/src/index.ts",
+    "packages/media-gen/src/google-common.ts",
+    "packages/media-gen/src/stt-gemini.ts"
+   ]
+  },
   {
    "why": [
     "one seat writes for the client; no other agent reads or answers it here",
@@ -313,8 +839,30 @@
     "packages/host-prod/src/search-reach.ts",
     "packages/package-plan/src/live.ts",
     "packages/worker-service/src/social-script.ts",
-    "packages/viewer-av/src/schema-call.ts", "packages/vision/src/index.ts"
-   ]},
+    "packages/viewer-av/src/schema-call.ts",
+    "packages/vision/src/index.ts",
+    "apps/web/src/app/client/piece/[id]/page.tsx",
+    "apps/web/src/components/client/job-cards.tsx",
+    "apps/web/src/server/open-question.ts",
+    "apps/web/src/server/profile-node.ts",
+    "packages/intake-reader/src/session.ts",
+    "packages/marketing/src/marketing/services/intake-chat-core.ts",
+    "packages/marketing/src/marketing/services/intake-chat-profile.ts",
+    "packages/marketing/src/marketing/services/intake-file.ts",
+    "packages/marketing/src/marketing/services/scene-chat.ts",
+    "packages/marketing/src/marketing/services/toolhost-intake.ts",
+    "packages/worker-service/src/social-direction.ts",
+    "tools/client-profile.mjs",
+    "tools/lib/client-dossier-store.mjs",
+    "tools/lib/client-dossier.mjs",
+    "tools/lib/logo-adjust.mjs",
+    "tools/lib/logo-correct.mjs",
+    "tools/lib/social-comment-ports.mjs",
+    "tools/lib/social-order-client.mjs",
+    "packages/worker-service/src/ads-order.ts",
+    "packages/worker-service/src/schedule-post-tiktok.ts"
+   ]
+  },
   {
    "why": "test-practice harness or road proof; not an agency agent",
    "files": [
@@ -322,13 +870,156 @@
     "packages/e2e-agency/src/practice/compare.ts",
     "packages/e2e-agency/src/practice/judge.ts",
     "packages/e2e-agency/src/practice/player.ts",
-    "packages/road/src/figures.ts", "packages/road/src/steps-pieces.ts",
+    "packages/road/src/figures.ts",
+    "packages/road/src/steps-pieces.ts",
     "packages/road/src/steps-silence.ts"
-   ]},
+   ]
+  },
   {
    "why": "the dispatcher of the tools listed in the rows",
+   "files": ["packages/marketing/src/marketing/services/toolhost.ts"]
+  },
+  {
+   "why": [
+    "its `ask` is its own HTTP, store, text or question function, or it",
+    "only names a door in code; no agent is reached"
+   ],
    "files": [
-    "packages/marketing/src/marketing/services/toolhost.ts"
-   ]}
+    "packages/connect-crm/src/zoho-token.ts",
+    "packages/connect-meta/src/ad-library.ts",
+    "packages/connect-shopify/src/read.ts",
+    "packages/domain-connect/src/doh.ts",
+    "packages/edit-remote/src/gateway.ts",
+    "packages/engine/src/marketing/spend-watch.ts",
+    "packages/host-prod/src/commerce-order-mail.ts",
+    "packages/host-prod/src/film-part.ts",
+    "packages/library-mcp/src/discovery.ts",
+    "packages/marketing/src/marketing/ports/film.ts",
+    "packages/marketing/src/marketing/ports/public.ts",
+    "packages/marketing/src/marketing/services/billing.ts",
+    "packages/marketing/src/marketing/services/changes.ts",
+    "packages/marketing/src/marketing/services/floor-guide-prompts.ts",
+    "packages/marketing/src/marketing/services/meter-ledger.ts",
+    "packages/marketing/src/marketing/services/public-route.ts",
+    "packages/media-gen/src/fal-picture.ts",
+    "packages/media-gen/src/film-chain.ts",
+    "packages/media-gen/src/runpod-studio-film.ts",
+    "packages/piece-make/src/live-takes.ts",
+    "packages/scroll-kit/src/runtime/scrub.cjs",
+    "packages/site-deploy/src/adapters/cpanel.ts",
+    "packages/site-deploy/src/switch/forms.ts",
+    "packages/site-runtime/src/scroll/frame.ts",
+    "packages/viewer-frames/src/prompt.ts",
+    "packages/web-capture/src/walk-keep.ts",
+    "packages/worker-service/src/ads-preflight.ts",
+    "packages/worker-service/src/figures-jobs.ts",
+    "tools/lib/actions-scan.mjs",
+    "tools/lib/client-questions.mjs",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/order-call-sites.mjs",
+    "tools/lib/plan-picture.mjs",
+    "tools/lib/reference-consumers.mjs",
+    "tools/lib/search-loop.mjs",
+    "tools/lib/sector-bar-command.mjs",
+    "tools/lib/sector-bar-door.mjs",
+    "tools/lib/social-genfilm-parts.mjs",
+    "tools/lib/social-layers.mjs",
+    "tools/lib/talk-channels.mjs",
+    "tools/lib/visit/agent/push.mjs",
+    "tools/lib/visit/kept.mjs",
+    "tools/site-visit.mjs"
+   ]
+  },
+  {
+   "why": [
+    "hands the model door to seats whose talks are rows; it passes no",
+    "work itself"
+   ],
+   "files": [
+    "packages/host-prod/src/ads-doors.ts",
+    "packages/host-prod/src/ads-edit.ts",
+    "packages/host-prod/src/website-makers.ts",
+    "tools/app-look.mjs",
+    "tools/lib/build-assets.mjs",
+    "tools/lib/card-deps.mjs",
+    "tools/lib/concept-elements.mjs",
+    "tools/lib/concept-flow-kit.mjs",
+    "tools/lib/logo-host-makers.mjs",
+    "tools/lib/make-read.mjs",
+    "tools/lib/make-site-docs.mjs",
+    "tools/lib/site-build-setup.mjs",
+    "tools/lib/social-layout.mjs",
+    "tools/lib/social-order-seams.mjs",
+    "tools/lib/social-order-senior.mjs",
+    "tools/site-build-run.mjs"
+   ]
+  },
+  {
+   "why": [
+    "one seat reads, sorts or makes and code checks it; no other agent",
+    "answers it here"
+   ],
+   "files": [
+    "packages/marketing/src/marketing/services/flagger-text.ts",
+    "packages/runner/src/knowledge.ts",
+    "packages/runner/src/sorter.ts",
+    "tools/app-art.mjs",
+    "tools/card-art.mjs",
+    "tools/effects-imagery.mjs",
+    "tools/lib/logo-routes.mjs",
+    "tools/lib/meaning-pick.mjs",
+    "tools/lib/motion-gemini.mjs",
+    "tools/lib/sector-notes.mjs",
+    "tools/lib/studies-choice.mjs",
+    "tools/motion-notes.mjs",
+    "tools/social-study-read.mjs",
+    "tools/template-art.mjs",
+    "packages/media-gen/src/index.ts",
+    "packages/media-gen/src/take-check.ts",
+    "packages/media-gen/src/written.ts",
+    "packages/web-capture/src/extra-steps.ts",
+    "packages/worker-service/src/ads-replies.ts",
+    "apps/web/src/server/chat-presence.ts",
+    "apps/web/src/server/earlier-lines.ts",
+    "packages/ai-visibility/src/port.ts"
+   ]
+  },
+  {
+   "why": [
+    "the probe of a row: runs that channel on stand-ins for its test; no",
+    "agent is reached"
+   ],
+   "files": [
+    "tools/talk-probes/app-look.mjs",
+    "tools/talk-probes/comment-reading.mjs",
+    "tools/talk-probes/copy-review.mjs",
+    "tools/talk-probes/document-sheet.mjs",
+    "tools/talk-probes/film-seats.mjs",
+    "tools/talk-probes/page-review.mjs",
+    "tools/talk-probes/picture-judge.mjs",
+    "tools/talk-probes/read-back.mjs"
+   ]
+  },
+  {
+   "why": [
+    "stand-ins, cases or a scenario run of a tool: every seat in it is",
+    "scripted"
+   ],
+   "files": [
+    "tools/gen-loop-session-scenario.mjs",
+    "tools/lib/app-look/standin.mjs",
+    "tools/lib/comment-reading-cases.mjs",
+    "tools/lib/concept-testkit.mjs",
+    "tools/lib/gen-loop-open-testkit.mjs",
+    "tools/lib/motion-model-testkit.mjs",
+    "tools/lib/open-talk-testkit.mjs",
+    "tools/lib/social-layout-lift-cases.mjs",
+    "tools/lib/social-motion-files-film-cases.mjs",
+    "tools/lib/social-seat-guides-cases.mjs",
+    "tools/meaning-check-scenario.mjs",
+    "tools/prompt-door-make-scenario.mjs",
+    "tools/prompt-door-scenario.mjs"
+   ]
+  }
  ]
 }

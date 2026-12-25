@@ -3,6 +3,7 @@
 // and the judge seat weighs those words against the line.
 import { judged } from './people-shoot.mjs';
 import { watchPeople } from './motion-people.mjs';
+import { withUsage } from './usage.mjs';
 
 export const viewerPrompt = (aspects) => 'You watch a finished short film '
   + 'for a colleague who cannot watch it. Judge nothing. Under each of these '
@@ -29,3 +30,14 @@ export const compareBarDoor = ({ watch, ask, model }) => async (file,
     files: [] });
   return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
 };
+
+/** The port `barSay(role, step, task)`: a seat of the judge's talk, the
+ * manager's ruling among them, each asked under its own role. */
+export const barSayDoor = ({ job, root, model, ask }) => async (role, step,
+  task) => withUsage({ job, step: `social-film-talk-${step}`, role,
+  service: 'social-content', root }, async () => {
+  const own = ask ?? (await import('./claude-ask.mjs')).claudeAsk;
+  const { loopConfig, loopModels } = await import('./gen-loop-config.mjs');
+  return (await own({ step: 'review', system: '', task, files: [],
+    model: model ?? loopModels(loopConfig()).review })).text;
+});

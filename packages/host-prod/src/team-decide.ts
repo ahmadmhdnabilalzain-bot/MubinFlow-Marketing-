@@ -2,26 +2,32 @@
 // matter on the team's queue is read by a senior seat, which decides and
 // acts. The account manager first, the managing director when that does
 // not settle it, the owner only for money or a legal matter. The team's
-// page shows what was done; a matter a person has taken is left to them.
+// page shows what was done; a matter a person has taken is left to them. Where
+// the seat whose matter it is did not decide it, that seat confirms the
+// decision before the talk ends (team-talk.ts).
+import type { MarketingStore } from "@payroll/marketing/marketing";
 import {
   plainProblems, queueClientMessage, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { Seat } from "./read-back-website";
 import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
   from "./team-queue";
+import { openTeamTalk, runTeamTalks } from "./team-talk";
 
 export type DecideDeps = { records: ServiceRecords; at: string;
   /** null: no seat may be asked now, so nothing is decided. */
   seat: (client: string) => Promise<Seat | null>;
   retry: (client: string, job: string) => boolean;
   host: Parameters<typeof queueClientMessage>[0]["host"];
+  /** The client's talks between agents (delivery waits for them). */
+  store: MarketingStore;
   owner: (client: string, about: string[]) => Promise<void> };
 
 const SEATS = ["account-manager", "managing-director"] as const;
 const NAMES = { "account-manager": "Account manager",
   "managing-director": "Managing director" } as const;
 type Act = "retry" | "tell-client" | "hold" | "owner";
-type Choice = { act: Act; why: string; en?: string; ar?: string;
+export type Choice = { act: Act; why: string; en?: string; ar?: string;
   about?: "money" | "legal" };
 type Done = Work & { retried?: boolean };
 
@@ -36,7 +42,7 @@ const system = (acts: string[]) => "A matter is waiting on the agency's "
   + '{"act":"","why":"","en":"","ar":"","about":""}';
 
 /** The seat's answer as a choice; null when it settles nothing. */
-function choiceOf(text: string, acts: string[]): Choice | null {
+export function choiceOf(text: string, acts: string[]): Choice | null {
   const found = /\{[\s\S]*\}/.exec(text)?.[0];
   let c: Partial<Choice>;
   try {
@@ -67,7 +73,7 @@ async function decide(ask: Seat, m: QueueSource, acts: string[]) {
   return null;
 }
 
-async function carryOut(d: DecideDeps, key: string, m: QueueSource,
+export async function carryOut(d: DecideDeps, key: string, m: QueueSource,
   c: Choice): Promise<string> {
   if (c.act === "retry") {
     return d.retry(m.client, m.order!) ? "the launch is tried again"
@@ -107,6 +113,7 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
       act: "taken", note: `${did}: ${choice.why}` }] };
   await d.records.put(TEAM_WORK, key, kept);
+  await openTeamTalk(d, key, m, seat, `${did}: ${choice.why}`);
   return { key, seat, act: choice.act };
 }
 
@@ -114,8 +121,8 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
  * asked again at the next turn; the others are still decided. */
 export async function decideMatters(d: DecideDeps) {
   const out: { key: string; seat: string; act: Act }[] = [];
-  for (const { key, value: m } of
-    await d.records.list<QueueSource>(TEAM_QUEUE)) {
+  const queue = await d.records.list<QueueSource>(TEAM_QUEUE);
+  for (const { key, value: m } of queue) {
     if ((m.status ?? "open") !== "open") continue;
     try {
       const done = await one(d, key, m);
@@ -124,5 +131,6 @@ export async function decideMatters(d: DecideDeps) {
       console.error(`matter not decided: ${key}: ${String(x)}`);
     }
   }
+  await runTeamTalks(d, queue);
   return out;
 }

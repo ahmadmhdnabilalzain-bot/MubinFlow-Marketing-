@@ -5,7 +5,7 @@
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { settle, talkProblems } from './talks.mjs';
-import { talkSystem } from './talk-seat.mjs';
+import { talkSystem } from './talk-system.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const REVIEWER = 'creative-director';
