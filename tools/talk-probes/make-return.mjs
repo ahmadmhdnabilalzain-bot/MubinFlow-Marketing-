@@ -52,8 +52,10 @@ async function run(name, steps, w = workdir(name), opened) {
     await make(file, 'client-brief', opts, inOrder(...steps(read(file))));
     const at = path.join(w.dir, 'docs', 'client-brief-signoff-talks.json');
     const exit = process.exitCode ?? 0;
-    // the sign-off command once more on the same order
-    const again = () => run(name, steps, w, file);
+    // the sign-off command once more on the same order: what is asked of it
+    // is the yes still missing, so that is what its sessions say
+    const yes = () => [says(had('I have it.')), says(had('I have it.'))];
+    const again = () => run(name, yes, w, file);
     return { exit, order: read(file), talks: JSON.parse(fs.readFileSync(at,
       'utf8')), again };
   } finally {

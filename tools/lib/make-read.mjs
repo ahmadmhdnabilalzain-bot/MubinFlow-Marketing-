@@ -125,6 +125,8 @@ async function readSigned(w, fileName, order, base, deps) {
   const { spent } = at;
   const talk = makeTalks(w, READ, READ_WRITER, base, deps, 'client-brief');
   talk.remakes(rewriteOn(w, fileName, base, deps, at));
+  const unmet = await talk.finish();
+  if (unmet) return refuse([unmet]);
   for (let version = 1; version <= rounds; version += 1) {
     const got = at.redone ?? await writeRead(w, fileName, base, deps, back);
     if (!got) return;
