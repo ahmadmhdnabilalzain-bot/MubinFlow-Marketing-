@@ -1,39 +1,43 @@
 # Handover
 
-Updated: 2026-12-25T12:37Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T12:56Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dl, 25 Dec, the owner asleep)
+## THE ORDER IN FORCE NOW (5db to 5dm, 25 Dec, the owner awake)
 
-Four tasks for the night, then STOP and wait for his fifth. One to three:
-proof, merge, the same proof on `main`; then four. No service is run.
+One to three: proof, merge, the same proof on `main`; then four, then five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   2410ec01, lot 2 not pushed yet. JUDGED YES, next lot: J a2659649, C
-   7089b34a, B a20b70c1, p1 df3853a3, alarms ff20ca1d + b5d103b0, guard
-   2aace480. WITH THE TOOLS JUDGE 2eyGofKkN6RMWLfFJC: C 499e1e8a, E (from
-   48b24c5f, new hash due), web, G's patch. WITH THE APP JUDGE
-   2ejzLyJih7An4ezfrB: p2 19f83b9f, D, K, N, H, Q, each to give a last hash.
-   F 2g7pXfwnPEeM5j28bC keeps the table of reds. RULES: code writes no words
-   and no ruling for an agent; no ruling lifts a fault held by code; a
-   silent seat is asked three times, then held; the way out is D's.
+   2410ec01, lot 2 not pushed yet; it mends road.test.ts step 18 (a walk
+   that never ends) and domain-connect's test records. JUDGED YES, lot 3: J
+   a2659649, C 499e1e8a, B a20b70c1, p1 df3853a3, alarms ff20ca1d +
+   b5d103b0, guard 2aace480. TOOLS JUDGE 2eyGofKkN6RMWLfFJC: web 85d00dc9,
+   E (48b24c5f, new hash due), G's patch. APP JUDGE 2ejzLyJih7An4ezfrB: p2
+   19f83b9f, D, K, H. SECOND JUDGE 2dSUc8e1RYYRPeEGx3: N refused (five
+   points), Q 5e3b1182. F 2g7pXfwnPEeM5j28bC: table of reds. L
+   2cfnmfnfSwqDsyZ7KA lists dead one-way code and doubles. RULES: code
+   writes no words and no ruling for an agent; no ruling lifts a fault held
+   by code; a silent seat is asked three times, then held.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five`. OWNER, 12:15Z: "I didn't ask you to test any
-   service": NO ORDER IS WALKED, nothing found that way is mended. JOINS:
-   L 3f498322, card-page afdc447e, logo fde31e4a, website 518e6720,
-   feb134d3, 65c0a40d, ads 6c9e0dde (mail reader only), mix and Arabic
-   2ehDAU9eN2GumQaRnf on their last hash. SET ASIDE, never joined unless he
-   asks: the rest of those branches and `w-services-intake`. Trial join M
-   2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 738ea278: 51 reds, all listed.
+   `w-services-only-five` 0a338533. NO ORDER IS WALKED (owner, 12:15Z).
+   GOING: three service commits that came with the Arabic are reverted
+   (4b890d02, 24d8f279, e38ed65c); one name a service; five picks of
+   w-services-packages and the Arabic wait for judge 2gWqNddtE8CPqP3A4U;
+   2ehDAU9eN2GumQaRnf holds 32 app lines without a record. SET ASIDE, never
+   joined unless he asks: the rest of the service branches.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
+5. CLEAN-UP (5dm): after four is on `main`. Kept by his word: the screenshots
+   of his products (docs/briefs/site-v3-client/screens) and the study of
+   the 53 websites (org/sector-bar.json, skills/taste/library/sector-bars,
+   the recordings on the volume mf-site-study).
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f24b0697: 23 + loops, names 0;
 clashes ruled. Then FROZEN (P counts, R reads); the eight names out of this
 file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs; Arabic
 held; no reply door for comments; old faults. HE DECIDES: ad pictures; HubSpot
@@ -53,12 +57,9 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
   (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
   words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
   2hKLrfyvKazbrxJKRR (ten mends).
-- RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: 810bf2798, frame
-  and client-photos pages accepted; its after-test on my word only.
-- DOOR 2gGuUdgGoSbJAAd6Tj: built; live proof on two invented businesses
-  waits for the one hash and my word.
-- BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
-  first six (at most 10 dollars), then stops for the lead.
+- RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: paused.
+- DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK 2fXQKsK8mej718dWpP, EXAM
+  2h8mbnDrnYyNx9sKv6: paused; live runs only on the lead's word.
 - Rules 5cu to 5cy stand in LEDGER.md; briefs w-site-one-picture-maker,
   w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5

@@ -5661,3 +5661,12 @@ The owner's words are in
   deleted; a test over the whole list fails when one has none. The three
   tasks before it are merged once their proof has passed on that version,
   and the same proof is run again on main.
+- **5dm** (2026-12-25) Owner, on the lead's proposal to clear old reports,
+  studies and unused tools out of the code: "Yea task 5 will be clean up.
+  Just dont delete apps screenshots you did already for my products and the
+  53 website study as well. Anything else is fine to be removed".
+  Rule: the fifth task starts when the fourth is merged and proved on main.
+  Two things are never deleted by it: the screenshots of the owner's own
+  products (Insurance Brokers, Projects, Marketing) and the study of the 53
+  websites, its list, guides and recordings. What the program, its agents
+  and its tests use stays because it is used, not because it is old.

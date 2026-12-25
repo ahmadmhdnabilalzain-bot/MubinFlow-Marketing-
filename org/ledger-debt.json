@@ -1629,6 +1629,20 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dm",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "A test that holds the kept screenshots and the study by name.",
+   "Then the old reports, studies and unused tools are deleted."
+  ],
+  "files": [
+   "org/sector-bar.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dl",
   "grade": "partial",
   "unit": "w-task-owners",

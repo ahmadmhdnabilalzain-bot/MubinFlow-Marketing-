@@ -31348,6 +31348,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-5dm",
+   "source": {
+    "ledger": "5dm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea task 5 will be clean up. Just dont delete apps ",
+    "screenshots you did already for my products and the 53 ",
+    "website study as well. Anything else is fine to be ",
+    "removed\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A test that holds the kept screenshots and the study by ",
+    "name. Then the old reports, studies and unused tools are ",
+    "deleted."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

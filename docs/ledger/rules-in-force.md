@@ -2835,3 +2835,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   deleted; a test over the whole list fails when one has none. The three tasks
   before it are merged once their proof has passed on that version, and the same
   proof is run again on main.
+- 5dm: the fifth task starts when the fourth is merged and proved on main. Two
+  things are never deleted by it: the screenshots of the owner's own products
+  (Insurance Brokers, Projects, Marketing) and the study of the 53 websites, its
+  list, guides and recordings. What the program, its agents and its tests use
+  stays because it is used, not because it is old.

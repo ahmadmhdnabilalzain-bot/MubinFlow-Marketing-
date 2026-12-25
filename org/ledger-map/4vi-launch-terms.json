@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the fifth task; it starts after the fourth is on main"
+ },
+ {
   "id": "5dl",
   "class": "rule",
   "grade": "partial",
