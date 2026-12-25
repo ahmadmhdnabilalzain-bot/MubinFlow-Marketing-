@@ -143,7 +143,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string, out: JobRan[]) {
   const was = o.done.length;
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
-    held: (client) => deliveryHold(e, client), ...memory(e) }, at,
+    held: (client) => deliveryHold(e, client, o.id), ...memory(e) }, at,
     p.rules);
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });

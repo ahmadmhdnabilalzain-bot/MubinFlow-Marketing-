@@ -148,7 +148,7 @@ async function launch(r: AdsRun): Promise<AdsGo> {
     || m.how !== "client-signed-in") {
     throw new Error("no approval of this plan");
   }
-  const talks = await deliveryHold(r.e, r.client);
+  const talks = await deliveryHold(r.e, r.client, r.order);
   if (talks !== null) { r.s.held.launch = [talks]; return "wait"; }
   const ok = await r.p.maySpend(r.client, r.order, "launch");
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }

@@ -78,7 +78,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     if (rec?.closed) return;
     // handing the files over, or calling the order finished, is delivery
     if (st.done ? !rec?.done : st.step.split(":").at(-1) === "delivery") {
-      const why = await deliveryHold(e, client);
+      const why = await deliveryHold(e, client, order);
       if (why !== null) {
         out.push({ job: `${k.record}:${order}`, slot: st.step,
           state: "held", why });

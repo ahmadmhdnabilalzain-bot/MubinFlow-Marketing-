@@ -195,3 +195,22 @@ describe("an open talk stops delivery", () => {
     expect(await done()).toContain("handover");
   });
 });
+
+describe("an intake talk of another order", () => {
+  const run = async (of: string) => {
+    const e = jobEnv({ websiteOrders: { orders: async () => ["o1"],
+      state: async (): Promise<OrderState> => ({ step: "done",
+        done: true }),
+      maySpend: async () => ({ ok: true }),
+      run: async () => ({ ok: true }) } } as never as JobPorts);
+    openTalk(e, "cafe", of);
+    return (await orderJobs(e as never, row("website-order"), "cafe", T,
+      "Asia/Dubai")).at(-1);
+  };
+  it("lets this order be delivered", async () => {
+    expect(await run("o2")).not.toMatchObject({ state: "held" });
+  });
+  it("and holds its own", async () => {
+    expect(await run("o1")).toMatchObject({ state: "held" });
+  });
+});

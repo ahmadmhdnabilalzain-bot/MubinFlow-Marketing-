@@ -145,7 +145,7 @@ async function post(r: Run): Promise<"next" | "wait"> {
   const ready = pieces.filter((x) => r.s.planned[x.id]
     && r.s.approvals[x.id] && !r.s.sent[x.id] && !spent(r.s, x.id));
   if (ready.length === 0) return "next";
-  const talks = await deliveryHold(r.e, r.client);
+  const talks = await deliveryHold(r.e, r.client, r.order);
   if (talks !== null) { r.s.held.post = [talks]; return "wait"; }
   delete r.s.held.post;
   const m = await r.p.maySpend(r.client, r.order, "post");

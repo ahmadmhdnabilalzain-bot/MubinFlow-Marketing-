@@ -112,7 +112,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   const cfg = await p.config(client, order);
   if (cfg.closed) return refuse(["order-closed"]);
   // a hold, not a try: the order queues it again once the talk is over
-  if (await deliveryHold(e, client) !== null) {
+  if (await deliveryHold(e, client, order) !== null) {
     return refuse(["talk-not-confirmed"], "held");
   }
   const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);

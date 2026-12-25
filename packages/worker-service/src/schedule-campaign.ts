@@ -46,7 +46,7 @@ export async function campaign(r: Run): Promise<"next" | "wait"> {
   if (r.s.campaign.starting) return unconfirmed(r, plan.id);
   const a = await r.p.campaignApproval(r.client, r.order, plan.id);
   if (!a) return "wait";
-  const talks = await deliveryHold(r.e, r.client);
+  const talks = await deliveryHold(r.e, r.client, r.order);
   if (talks !== null) { r.s.held.campaign = [talks]; return "wait"; }
   delete r.s.held.campaign;
   const m = await r.p.maySpend(r.client, r.order, "campaign");

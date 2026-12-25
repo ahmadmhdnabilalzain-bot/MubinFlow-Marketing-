@@ -294,7 +294,7 @@ async function finish(c: Ctx, was: boolean, complete: boolean) {
   if (!was && complete) c.rec.allApprovedAt ??= c.at;
   await save(c);
   if (complete && !c.rec.delivered) {
-    const why = await deliveryHold(c.e, c.client);
+    const why = await deliveryHold(c.e, c.client, c.order);
     if (why !== null) {
       c.out.push({ job: `social-order:${c.order}`, slot: "deliver",
         state: "held", why });
