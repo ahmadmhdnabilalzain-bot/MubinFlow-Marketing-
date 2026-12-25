@@ -16,3 +16,29 @@ test('the maker repeats its own last work, not the ruling', () => {
   assert.equal(seen.reached, 1);
   delete process.env.TALK_PLANT;
 });
+
+test('a seat that speaks by its session message is heard too', async () => {
+  process.env.TALK_PLANT = 'mark';
+  const run = plant(async (r) => {
+    r.emit({ kind: 'message', text: '{"stands":true,"words":"Fine."}' });
+  });
+  const got = [];
+  await run({ role: 'manager', emit: (e) => got.push(e.text) });
+  assert.ok(got[0].includes(MARK), got[0]);
+  delete process.env.TALK_PLANT;
+});
+
+test('a confirmation by session message is not the maker reached', async () => {
+  process.env.TALK_PLANT = 'mark';
+  const run = plant(async (r) => {
+    r.emit({ kind: 'message', text: r.role === 'manager'
+      ? '{"stands":true,"words":"Fine."}'
+      : '{"confirmed":true,"words":"I have it."}' });
+  });
+  const emit = () => {};
+  await run({ role: 'manager', emit });
+  const before = seen.reached;
+  await run({ role: 'maker', system: `ruling: ${MARK}`, emit });
+  assert.equal(seen.reached, before);
+  delete process.env.TALK_PLANT;
+});

@@ -45,6 +45,19 @@ const keys = ([q]) => {
     loose: JSON.stringify(who) };
 };
 
+/** A session's seat speaks by `emit`, not by what the call returns: each
+ * message goes through `out` as a reply does. */
+function heard(a, out, said) {
+  const [q, ...rest] = a;
+  if (typeof q?.emit !== 'function') return a;
+  const emit = (e) => {
+    if (e?.kind !== 'message') return q.emit(e);
+    said.message = true;
+    return q.emit({ ...e, text: out(e.text) });
+  };
+  return [{ ...q, emit }, ...rest];
+}
+
 /** `fn` under the plant; itself where nothing is planted. Under `same`
  * each seat gives its own last work from before the ruling again, never a
  * ruling and never another seat's words. */
@@ -70,7 +83,10 @@ export function plant(fn) {
       if (!work.has(had)) seen.fresh += 1;
       return work.has(had) ? work.get(had) : v;
     };
-    const r = fn(...a);
-    return typeof r?.then === 'function' ? r.then(out) : out(r);
+    const said = {};
+    const r = fn(...heard(a, out, said));
+    // what a session said was judged as it was said
+    const done = (v) => (said.message ? v : out(v));
+    return typeof r?.then === 'function' ? r.then(done) : done(r);
   };
 }
