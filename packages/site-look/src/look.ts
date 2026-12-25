@@ -15,7 +15,7 @@ import { makeGuard } from "./guard";
 import {
   Failed, Refused, VIEWS, load, open, type SiteLookOptions,
 } from "./session";
-import { createRead } from "./read";
+import { createRead, robotsRefusal } from "./read";
 import { watch } from "./net";
 import { startDoor, type Door } from "./proxy";
 import { signInWall, WALL_WORDS } from "./wall";
@@ -101,6 +101,9 @@ export function createSiteLook(o: SiteLookOptions): MarketingSite {
       : marketingSiteAddressCheck(r.address);
     if (!a.ok) return marketingRefuse("site-refused", a.why);
     const seconds = o.seconds ?? MARKETING_SITE_LIMITS.seconds;
+    const closed = await robotsRefusal(o, a.url, r.allowed)
+      .catch(() => null);
+    if (closed !== null) return marketingRefuse("site-refused", closed);
     let timer: ReturnType<typeof setTimeout> | undefined;
     const live: Live = {};
     const late = new Promise<never>((_, no) => {

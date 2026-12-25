@@ -93,7 +93,7 @@ async function keepReading(c: MarketingBrowserConfig,
 
 type Read = Pick<MarketingPageRead, "address" | "title"
   | "description" | "language" | "headings" | "words" | "text" | "forms"
-  | "links">;
+  | "links" | "system">;
 
 /** One part of the page's words; `more` says where the next starts.
  * Everything but the words goes with the first part. */
@@ -106,6 +106,7 @@ function shown(r: Read, from: number) {
   return from > 0 ? part : { ...part, title: r.title,
     description: r.description, language: r.language,
     headings: r.headings.map((h) => h.text), words: r.words,
+    system: r.system,
     forms: r.forms, links: r.links.map((l) => ({ text: l.text,
       address: l.address, place: l.place })) };
 }
