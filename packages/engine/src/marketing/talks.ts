@@ -95,6 +95,13 @@ export function marketingTalkAnswer(t: MarketingTalk, by: string,
     answer: text, answeredAt: at });
 }
 
+/** A machine fact on the talk, filed under the agent it is about. */
+export function marketingTalkEvent(t: MarketingTalk, about: string,
+  fact: string, at: string): MarketingTalk {
+  return t.state === "confirmed" ? t
+    : add(t, about as Agent, "event", fact, at);
+}
+
 export function marketingTalkConfirm(t: MarketingTalk, by: string,
   line: string, at: string): MarketingTalkMove {
   if (t.state !== "answered") return no("nothing is answered to confirm");
