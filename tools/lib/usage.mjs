@@ -28,7 +28,7 @@ import { keepAnswer } from "./answer-keep.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
-import { barDoor, barHttp } from "./sector-bar-door.mjs";
+import { barHttp, returnsNote } from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
 import { passedOf } from "./set-marks.mjs";
 import { makerWriteCall } from "./maker-write.mjs";
@@ -694,7 +694,7 @@ export async function gatedReader(spec, send) {
 export async function gatedCommand(spec, run) {
   if (spec.provider === "anthropic") pinned(spec.model);
   const c = { ...usageContext(), ...defined({ stepKind: spec.stepKind,
-    answers: spec.answers, barJudge: spec.barJudge }) };
+    answers: spec.answers }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
   // a rule read carries its own rules and nothing else (rule-door.mjs)
@@ -711,11 +711,12 @@ export async function gatedCommand(spec, run) {
   const card = spec.cardWrite ? cardWriteCall(spec) : null;
   if (spec.cardWrite && !card) fail(`job ${c.job ?? "none"}: only a card `
     + "writer's call may carry the card writer's words");
-  // the sector bar (5af): refused before any spend when it is not there
-  const bar = rule || out ? null : barDoor(c);
-  const own = write && bar ? bar.into(write.k) : (rule ?? write ?? out)?.k;
-  const packed = own ?? (bar ? bar.into(doorOf(c, dir)) : doorOf(c, dir));
-  const k = card ? cardKnowledge(packed) : packed;
+  const packed = (rule ?? write ?? out)?.k ?? doorOf(c, dir);
+  // what the last comparison sent back to this seat goes with its call
+  const back = rule || out ? "" : returnsNote(c);
+  const told = back ? { ...packed, prefix: `${packed.prefix}\n\n${back}` }
+    : packed;
+  const k = card ? cardKnowledge(told) : told;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -734,11 +735,8 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
-  let met;
   try {
     a = await run(k);
-    if (bar) ({ answer: a, met } = await bar.take(a,
-      () => run(k), path.join(dir, "order-file")));
   } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
@@ -746,7 +744,6 @@ export async function gatedCommand(spec, run) {
   }
   // which of the set's texts the reading passed (set-marks.mjs)
   if (door.read) door.passed = passedOf(spec.ruleRead.task, a.text);
-  if (met) door.bar = met;
   // findings are not client work, so no output rules judge them
   if (!rule && !write && !out) await judged(dir, c, r, e, k, a, callId, order);
   append(dir, toLine(c, r, e, { ...reported(a.costUsd),

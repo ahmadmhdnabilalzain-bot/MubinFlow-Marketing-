@@ -77,7 +77,7 @@ export function boundaryProblems(files, root = REPO,
 /** A call path that reads the door's guides or passages itself places
  * them itself: they go where `withKnowledge` and `withPassages` put
  * them, or they are written again on every call (call-cost). */
-const HAND = /(?<![\w.])(?:k|\(k as [^)]*\))\.(guides|barBlock|passageBlock)\b/;
+const HAND = /(?<![\w.])(?:k|\(k as [^)]*\))\.(guides|passageBlock)\b/;
 export const handPlacedProblems = (files) => files
   .filter((f) => !EXEMPT[f.name] && !BUILDERS.includes(f.name)
     && HAND.test(code(f.text)))
