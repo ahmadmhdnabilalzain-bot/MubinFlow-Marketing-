@@ -47,9 +47,19 @@ async function site(t, seat) {
   const r = await openFileHost(path.join(dir, 'copy.store'), {
     allowInsideRepository: true, clock: { now: () => NOW } });
   assert.ok(r.ok, `${r.code}: ${r.message}`);
-  t.after(async () => { await r.host.close();
+  let open = r.host;
+  t.after(async () => { await open.close();
     fs.rmSync(dir, { recursive: true, force: true }); });
-  return { store: r.host.ports.store, dir: path.join(dir, 'copy.store') };
+  const again = async () => {
+    await open.close();
+    const next = await openFileHost(path.join(dir, 'copy.store'), {
+      allowInsideRepository: true, clock: { now: () => NOW } });
+    assert.ok(next.ok, `${next.code}: ${next.message}`);
+    open = next.host;
+    return open.ports.store;
+  };
+  return { store: r.host.ports.store, again,
+    dir: path.join(dir, 'copy.store') };
 }
 
 const old = (askedAt) => ({ id: 'old-shape-new-write', client: CLIENT,
@@ -126,4 +136,23 @@ test('a seat no roster holds never stops the store opening', async (t) => {
   assert.equal(got.ok && got.record.was.asker, 'ghost-seat');
   assert.match(await hold.marketingTalkHold(store, CLIENT) ?? '',
     new RegExp(`${OLD}.*ghost-seat`));
+});
+
+test('the manager confirms: settled, and still so when reopened', async (t) => {
+  const { store, again } = await site(t, 'ghost-seat');
+  await marketingTalksTakeUp(store, CLIENT, NOW);
+  const up = await store.list(CLIENT, 'consult', (c) =>
+    c.channel === 'escalation' && c.asker === 'operations-manager');
+  assert.equal(up.records.length, 1);
+  const { record: c, version } = up.records[0];
+  const done = talk.marketingTalkConfirm(c, 'operations-manager',
+    'The seat is gone; the order goes on.', NOW);
+  assert.ok(done.ok, done.message);
+  assert.ok((await store.replace(CLIENT, 'consult', done.talk, version)).ok);
+  await marketingTalksTakeUp(store, CLIENT, NOW);
+  const after = await again();
+  const got = await after.get(CLIENT, 'consult', OLD);
+  assert.equal(got.record.settledBy, c.id);
+  assert.doesNotMatch(await hold.marketingTalkHold(after, CLIENT) ?? '',
+    new RegExp(OLD));
 });

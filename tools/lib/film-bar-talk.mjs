@@ -7,7 +7,7 @@
 import { heldError } from './held-row.mjs';
 import { TAKES, tellHeld } from './people-takes.mjs';
 import { EDITOR, remade, takesOf } from './film-remake.mjs';
-import { LATER, settle } from './talks.mjs';
+import { LATER, settle, talkProblems } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
 import { fileWork } from './ruling-case.mjs';
 import { askerCheck, bossTalk, nextTalkId } from './talk-seat.mjs';
@@ -19,14 +19,15 @@ const linesOf = (record, bar) => bar.aspects.map(({ id }) => ({ id,
   .map((a) => `- ${a.id}: ${a.seen ?? ''}`).join('\n');
 
 /** The film held, with one row that shows all of it. */
-function holdRow({ record, dir, id, shots, fault, held }, ruling) {
+function holdRow({ record, dir, id, job, shots, fault, held }, ruling,
+  open) {
   const takes = shots.map((s) => `${s.id} ${takesOf(dir, id, s.id)} of `
     + `${TAKES} takes`).join(', ');
-  const unmet = fault() ?? 'the ruling is not confirmed by both';
+  const unmet = fault() || open || 'the ruling is not confirmed by both';
   const why = [held(unmet).message, ruling && `ruled: ${ruling}`,
     `changed: ${JSON.stringify(record.recut)}`, takes].filter(Boolean)
     .join('; ');
-  return heldError(tellHeld(dir, `film-bar/${id}`, why, null, OPENER));
+  return heldError(tellHeld(dir, `film-bar/${id}`, why, job, OPENER));
 }
 
 /** One go of the makers at `points`: their words, and `what` they changed
@@ -133,5 +134,8 @@ export async function barTalk(a) {
     }
   }
   const unsure = ruling && talk.stands === false && !talk.acted;
-  return fault() || unsure ? { hold: holdRow(a, ruling) } : {};
+  // a talk left open holds as well, ruled or not
+  const open = talkProblems([talk])[0];
+  return fault() || unsure || open
+    ? { hold: holdRow(a, ruling, open) } : {};
 }

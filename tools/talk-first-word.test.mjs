@@ -15,8 +15,6 @@ const FIRST_WORD = [
 /** Still read by first word, each with why. It may only shrink. */
 const SERVICES = 'packages/marketing/src/marketing/services';
 const KNOWN = {
-  [`${SERVICES}/talks-n.ts`]:
-    'app intake: a ruling stored before the flag, not moved yet',
   [`${SERVICES}/council-rehearsal.ts`]: 'reads our own prompt, no reply',
   'packages/arabic-gate/src/protocol.ts':
     "a reader's VERDICT field, not a ruling",

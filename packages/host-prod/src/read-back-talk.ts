@@ -82,6 +82,6 @@ export async function checkedPage(o: ReadBackAsk, ask: { write: Ask;
       await (who === CHECKER ? ask.check : ask.write)({
         role: who, system: HAVE, task: t.answer! })),
   }, at);
-  const ruled = talk.turns!.find((x) => x.kind === "ruling");
+  const ruled = talk.turns!.filter((x) => x.kind === "ruling").at(-1);
   return ruled?.text.startsWith(HOLD) ? { refused: ruled.text } : page!;
 }

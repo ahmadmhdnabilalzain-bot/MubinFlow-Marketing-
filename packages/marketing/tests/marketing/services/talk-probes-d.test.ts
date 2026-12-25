@@ -42,9 +42,12 @@ async function queued(settled: boolean | null) {
     decider: "account-manager", matter: "launch-stuck: it failed",
     words: "I try it again", fact: "the launch is tried", now: NOW() });
   const run = (yes: boolean) => marketingTeamTalkRun(s, CLIENT, {
-    async stuck() {},
-    async decide() { return { words: "again" }; },
-    async confirm() { return { settled: yes, words: "as I see it" }; } },
+    async decide() { return { words: "again", stands: true }; },
+    // a "no" goes up; the ruling itself is accepted
+    async confirm(t) {
+      return { settled: yes || t.ruler !== undefined,
+        words: "as I see it" };
+    } },
   NOW());
   if (settled !== null) await run(settled);
   // never content: ruled, and then it says it has the ruling

@@ -49,7 +49,8 @@ export async function cutToBar(a) {
     cut: fit, dir, id, d, hitAt: title?.hitAt });
   const rate = await rated({ film: now.film, made, files, out, d });
   const scene = (m) => now.film.shots[Number(m.id.slice(1)) - 1].scene;
-  const bar = await comparedWithBar({ out, id, dir, d, shots: whole
+  const bar = await comparedWithBar({ out, id, dir, d, job: d.job,
+    shots: whole
     .map((m) => ({ id: m.id, seconds: m.seconds, scene: scene(m) })) });
   if (!bar.remake) return { made, out, fit, title, fin, rate, bar };
   // the shots nobody asked to change are kept, though what they open on is
