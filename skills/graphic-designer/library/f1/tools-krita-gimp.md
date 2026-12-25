@@ -20,7 +20,7 @@ When you need X, read from the line of Y:
   script-fu and Python [S5107]. Best for retouching, compositing,
   batch conversion.
 - Neither is a layout tool; type is for captions and effects, not
-  paragraphs (`long-documents.md`).
+  paragraphs.
 - Paid replacement: Adobe Photoshop: needs the owner. Affinity is free
   (needs a free Canva account).
 

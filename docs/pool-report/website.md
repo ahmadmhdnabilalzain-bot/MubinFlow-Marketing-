@@ -26,14 +26,14 @@ Ingest journal: 6456 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## What it includes
 
-4727 sources, 27145 KB.
+4726 sources, 27134 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 270 KB |
-| craft | 1617 | 10208 KB |
+| craft | 1617 | 10203 KB |
 | taste | 91 | 276 KB |
-| studies | 2653 | 14543 KB |
+| studies | 2652 | 14536 KB |
 | review-bar | 278 | 1456 KB |
 | order-steps | 56 | 392 KB |
 
@@ -46,8 +46,8 @@ Ingest journal: 6456 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1664 sources (9959 KB) are common to every service and copied into this one;
-2367 (12389 KB) are shared with some services; 696 (4797 KB) are this
+1663 sources (9949 KB) are common to every service and copied into this one;
+2367 (12388 KB) are shared with some services; 696 (4797 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 450 KB | 115154 |
 | review | 290 KB | 74116 |
 | plan | 250 KB | 63903 |
-| study | 586 KB | 149951 |
+| study | 586 KB | 149920 |
 | all | 243 KB | 62154 |
 
 - make opens: rules, craft, taste

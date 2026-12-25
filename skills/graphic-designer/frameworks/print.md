@@ -2,32 +2,29 @@
 
 Map: set-up below; inks and PDF flavours in [print
 depth](../library/d13/print-inks-and-pdfx.md); one brand colour from
-"One spot colour on three processes" and "One brand colour for vinyl";
+"One spot colour on three processes";
 Ramadan from "Capacity in Ramadan and Eid"; dates from "Critical path".
 
 Verified: 2026-12-06
 
 ## When to use
 
-Use for flyers, brochures, posters, roll-ups, signage and outdoor
-artwork. Digital-only jobs skip it. Always get the printer's own spec
+Use for printed cards, letterheads, stamps and presentations.
+Digital-only jobs skip it. Always get the printer's own spec
 sheet; the numbers below are common working values, not the printer's
 requirements.
 
 ## Standard set-up
 
 1. Document at trim size plus bleed on all sides.
-2. Bleed: 3 mm past trim at a UAE flyer printer [S17] [S18];
-   large-format printers ask for more [S15] [S16]. Default 3 mm
-   for small print and 6 mm for large format unless the printer
-   says otherwise [judgment].
+2. Bleed: 3 mm past trim at a UAE small-print house [S17] [S18].
+   Default 3 mm unless the printer says otherwise [judgment].
 3. Safe margin: keep text and logos at least 5 mm inside trim [S17]
-   [S18] (6 mm on a business card); much more on banners with hems [S15] [S16].
+   [S18] (6 mm on a business card).
 4. Colour: CMYK. UAE printers convert RGB and spot colours to CMYK
    themselves, so colours shift [S18]. Convert yourself with the
    printer's profile and check.
-5. Images: 300 dpi at final size for flyers and brochures [S14]
-   [S17] [S18].
+5. Images: 300 dpi at final size [S14] [S17] [S18].
 6. Fonts: embed or outline all fonts [S18].
 7. Export a PDF; ask which flavour. PDF/X-1a is CMYK only, no
    transparency; PDF/X-4 allows transparency and colour-managed
@@ -39,23 +36,6 @@ requirements.
    Failure sign: muddy or fuzzy small text, which points to
    RGB-to-CMYK conversion or transparency flattening done by the RIP.
 8. Proof: ask for a digital proof for any colour-critical brand job.
-
-## Resolution for large format
-
-Resolution depends on viewing distance. Practical bands from printers:
-- 1 to 3 ft: 150 to 300 dpi [S15].
-- 3 to 10 ft: 100 to 150 dpi [S15].
-- Over 10 ft: 30 to 100 dpi [S15];
-  another printer uses 75 dpi above 20 ft and 100 dpi from 5 to
-  20 ft [S16]; one lists billboards at 50 to 72 [S14].
-Resolution is at final size, so a 2 m wide banner at 100 dpi is 7,874 px
-wide. Design at 1:10 scale at 1,000 dpi equivalent where the tool
-allows, or at the printer's recommended scale.
-
-For outdoor boards, screens and facades, the road-site rules (no video visible
-to
-drivers, content guidelines, Arabic above English on shopfronts) come from
-the media owner's written specification.
 
 ## CMYK profiles
 
@@ -71,12 +51,12 @@ Uncoated v3 (FOGRA52); laminated: matching set; unknown: unconverted, 240%.
 
 ## Worked mini-example
 
-Sahaab A5 clinic flyer (fictional). Trim 148 x 210 mm; document 154 x
+Sahaab A5 clinic appointment card (fictional). Trim 148 x 210 mm; document 154 x
 216 mm (3 mm bleed). Safe zone 5 mm: live area 138 x 200 mm. Photo 300
 dpi at size = 1,748 x 2,480 px. Text black K100 for body, avoid 4-colour
 black for text under 12 pt. Exported CMYK PDF/X-3 from our kit, fonts
-embedded, CMYK profile as per printer. Licence number and
-regulator approval line inside the safe area, 8 pt minimum.
+embedded, CMYK profile as per printer. Licence number inside the safe
+area, 8 pt minimum.
 
 ## Failure modes
 
@@ -92,30 +72,17 @@ regulator approval line inside the safe area, 8 pt minimum.
 Ask what was sent: RGB or CMYK, profile, flatten, fonts embedded, bleed
 present. Most print failures are file prep, not design.
 
-## Signatures and binding
+## Bound presentations
 
-A sheet folded to 16 pages is a signature; a book is whole signatures
-(8, 16 or 32 pages), so 48 pages is three 16-page signatures and 50
-is a problem, because the extra pages become a loose 2-page leaf
-[judgment]. Ask the printer which fold it runs.
-- Binding side follows the script. Arabic books bind on the right: the
-  spine sits on the right of the front cover, pages turn right to
-  left, page 1 is where an English reader expects the last page. A
-  bilingual book with Arabic first is bound this way and the English
-  section reads from the other end, or sits in its own order, stated
-  in the spec. Check the page order and folios on a folded imposition
-  proof of the files before release.
-- Inner margin: add 5 to 8 mm to the inner side for a glued spine so
-  text is not lost in the gutter [judgment]; sewn books need less. Add
-  it on the spine edge of every page, which for Arabic is the right.
-- Spread loss: an image crossing the centre of a bound spread loses a
-  strip at the binding. Ask the printer for the loss; when it is not
-  given, hold about 3 mm each side of the fold [judgment]. Keep faces,
-  letters and prices out of that strip and extend the picture across
-  it, so nothing that matters falls in the loss. 
-- Spine width: leaves times thickness, from the printer's sample, not a
-  formula. 24 leaves of 150 gsm uncoated at about 0.18 mm give about
-  4.3 mm before the cover [judgment]; the printer confirms.
+Printed copies of a presentation are bound by the printer; ask which
+binding.
+- Binding side follows the script: an Arabic presentation binds on the
+  right and page 1 is on the right as it opens.
+- Inner margin: add 5 to 8 mm to the inner side for a glued spine
+  [judgment].
+- Spread loss: a picture crossing the centre of a bound spread loses a
+  strip. Ask the printer for the loss; when it is not given, hold about
+  3 mm each side of the fold [judgment].
 
 ## Effective resolution, worked per image
 
@@ -197,25 +164,6 @@ Do not promise one match across all three [judgment].
    in writing: shift the digital colour (one step toward the sample),
    or print the spot on all runs.
 
-## One brand colour for vinyl
-
-Vinyl is a coloured film, not a printed ink, and a hex does not
-specify it [judgment].
-1. Choose the film from the maker's range, by maker, series and colour
-   number (for example a named series and a number from its chart),
-   not by Pantone or hex.
-2. Have the client order a swatch of that film and compare it with the
-   offset or screen master, in daylight and under shop light.
-3. If the colour must be printed on a wrap film instead (a van wrap),
-   print the spot on that film and get a printed swatch from the wrap
-   printer; cut vinyl and printed wrap film will not match by number.
-4. The spec carries: film maker, series, colour number, finish
-   (gloss or matt), the swatch signed by the client, the hex as screen
-   reference only. Done when one signed swatch governs both jobs.
-5. Cast and calendered films age and shrink differently; ask the
-   maker which suits the surface, and let the sign maker confirm
-   [unverified].
-
 ## Capacity in Ramadan and Eid
 
 Count capacity, not days [judgment]. A printer on shortened hours
@@ -260,13 +208,13 @@ spec [S120] [S121].
    half, as it may be seen on a screen proof). If no decoder is
    available, write "decode NOT VERIFIED" and name the tool needed
    (a decoder library or a phone scan); never claim a scan.
-Worked case 1 (fictional): a Wadi Bakery poster seen from 2 m. Width
+Worked case 1 (fictional): a Wadi Bakery screen slide seen from 2 m. Width
 = 2000 mm / 10 = 200 mm. A 120-character link with tracking is
 version 7 (45 modules): module 200 / 45 = 4.4 mm. The short redirect
 of 21 characters is version 2 (25 modules): 200 / 25 = 8.0 mm, nearly
 double and far safer. Ship the short one, 200 mm wide plus 4 modules
 (32 mm) of quiet zone on each side.
-Worked case 2 (fictional): a flyer read in the hand at 30 cm. Width
+Worked case 2 (fictional): a business card read in the hand at 30 cm. Width
 = 300 mm / 10 = 30 mm; with 25 modules that is 1.2 mm a module, well
 over 4 dots at 300 dpi (0.34 mm). The long link would be 0.67 mm a
 module and still print, but is a worse scan for no gain.
@@ -287,8 +235,7 @@ proof, the proof must be approved by day 5 for delivery on day 12.
 | 6-12 | Print, foil, bind, deliver (7 days) | Printer |
 
 If a step slips, cut scope before checks: drop foil to blind deboss
-(shorter), print the cover foil only, or reduce pages by whole
-signatures. Never cut the proof.
+(shorter) or print the cover foil only. Never cut the proof.
 
 ## Choosing
 
@@ -296,4 +243,3 @@ signatures. Never cut the proof.
   Misfit: a run of 50, which goes digital.
 - Digital press: the printer's profile, proof on the job stock.
   Misfit: a spot colour held to a tolerance.
-- Large format: size by viewing distance. Misfit: a poster in the hand.

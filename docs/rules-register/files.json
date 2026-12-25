@@ -1080,12 +1080,12 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
-    "stop between 0 ⏎ A multiple of 4, cover included; about 64 ",
-    "pages at most."
+    "stop between 0 ⏎ A proof must simulate the paper; gloss ",
+    "shows colour the uncoated sheet"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5851,7 +5851,7 @@
   },
   {
    "id": "evals/graphic-designer/f1-questions-2.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "indent and send; do not mirror a clock, a logo or a tick. ",
@@ -5867,7 +5867,7 @@
   },
   {
    "id": "evals/graphic-designer/f1-questions.md",
-   "rules": 9,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "minus mid-grey must return the original. ImageMagick ",
@@ -12873,7 +12873,7 @@
   },
   {
    "id": "evals/video-production/questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
@@ -47773,12 +47773,12 @@
   },
   {
    "id": "skills/business-kit/frameworks/print-arithmetic.md",
-   "rules": 7,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
-    "never divide the whole count by one figure. ⏎ Worked ",
-    "(fictional): a card QR is at most 14 mm (card-bans 92). At ",
-    "the"
+    "Worked (fictional): a card QR is at most 14 mm (card-bans ",
+    "92). At the ⏎ 0.4 mm floor the dark pattern holds 14 / 0.4 ",
+    "= 35 modules at most, so"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47839,7 +47839,7 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "confirmed, never a menu claim, a \"halal\" mark or a licence ",
+    "confirmed, never a food claim, a \"halal\" mark or a licence ",
     "statement from ⏎ - Where Arabic was chosen, a capacities ",
     "table must survive it: right-aligned"
    ],
@@ -47871,9 +47871,9 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "a request page. Never print a price list in the profile. ⏎ ",
-    "- Arabic product names: copy the client's, never ",
-    "re-translate; run the"
+    "a request page. Never print a price list in the ",
+    "presentation. ⏎ - Arabic product names: copy the client's, ",
+    "never re-translate; run the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47890,22 +47890,6 @@
     "is in the object, the faces and the stock, never in a new ",
     "mark. ⏎ ## The questions a card must answer, and who ",
     "answers them best"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/frameworks/studied-profiles.md",
-   "rules": 4,
-   "kinds": "logo-and-identity",
-   "words": [
-    "directory. Do not use this file as a menu of looks: it ",
-    "says which ⏎ ## The questions a profile must answer, and ",
-    "who answers them best"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47934,8 +47918,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "Use it when a brand colour must match across card, ",
-    "letterhead, folder, ⏎ blurred; set them in K 100 only. ",
-    "Never leave 100 / 100 / 100 / 100: 400"
+    "letterhead, ⏎ blurred; set them in K 100 only. Never leave ",
+    "100 / 100 / 100 / 100: 400"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48579,7 +48563,7 @@
   },
   {
    "id": "skills/business-kit/playbooks/open-the-kit-job.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "logo-and-identity",
    "words": [
     "never invent a mark. ⏎ first date the client must act. ",
@@ -54533,8 +54517,8 @@
    "rules": 1,
    "kinds": "website social-content seo-geo",
    "words": [
-    "- Client must hold: the written budget table (print AED ",
-    "400 + AED 120,"
+    "- Client must hold: the written budget table (cards AED ",
+    "120,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55125,12 +55109,11 @@
   },
   {
    "id": "skills/copywriter/frameworks/ux-writing-and-content-design.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website social-content seo-geo",
    "words": [
     "English and Arabic side by side, never one translated from ",
-    "the ⏎ must answer: what the screen is for, what to do ",
-    "next, and what"
+    "the ⏎ never \"click here\" [S53]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -67554,7 +67537,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/print.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "3. Safe margin: keep text and logos at least 5 mm inside ",
@@ -68077,22 +68060,6 @@
    "words": [
     "page that must follow a grid and stay consistent across ",
     "versions."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/library/f1/long-documents.md",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "- Hierarchy: at most three heading levels; each differs by ",
-    "size and ⏎ weight by at least a 1.25 ratio [judgment] ",
-    "(`type.md`)."
    ],
    "check": "review",
    "reasonKey": "guidance",

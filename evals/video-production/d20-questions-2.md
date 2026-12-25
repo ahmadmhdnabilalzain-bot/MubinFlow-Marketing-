@@ -240,12 +240,6 @@ File: `format-methods-stories.md`
 Expected answer: Consent and honesty first; their own words.
 File: `format-methods-stories.md`
 
-### V74
-(S) A podcast-style interview?
-
-Expected answer: Questions that invite a story.
-File: `format-methods-stories.md`
-
 ### V75
 (E) How is a batch sized?
 

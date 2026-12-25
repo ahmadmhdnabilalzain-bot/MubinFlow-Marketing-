@@ -38,9 +38,6 @@ File list: [library/l8/index.md](library/l8/index.md).
 ## Which file for which brief
 
 - "Write the whole website": site copy.
-do nothing": email craft.
-about delivery": push and chatbot copy.
-app store copy.
 - "Show we did it for them": case study.
 - "A deck for the investor meeting": deck and proposal.
 - "We need a sales engineer": job ads.
@@ -48,7 +45,6 @@ app store copy.
 - "It must be memorable aloud": rhetoric and rhythm.
 - "Make it funny": humour, risk gate first.
 - "Arabic tagline, bilingual sign": saj and lockups.
-or CEO speech": billboard and speech.
 - "Terms nobody understands": plain language.
 - "The client hates line two": defend and concede.
 - "Write it for our CEO": ghostwriting.

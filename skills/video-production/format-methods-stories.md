@@ -1,8 +1,8 @@
 # Format methods: stories, people and events
 
 Read when the brief names a brand film, a founder or company story, a
-customer testimonial, a tutorial or training video, an interview or
-podcast, event coverage, or a corporate communication. Each section is
+customer testimonial, a tutorial or training video, event coverage, or a
+corporate communication. Each section is
 a repeatable method: when it fits, the steps in order with who does
 each (`Agent` or `Person: <role>`), what is delivered, and the usual
 failure. The idea comes first
@@ -114,27 +114,6 @@ grading and checks are our agents' work.
   walking the list against the cut. Safety: a step that can hurt (electrical
   work, hot machines) carries the warning and the expert's approval.
 
-## Interview or podcast
-
-- **Fits**: an expert or guest's voice carries value and the audience
-  likes long form.
-- **Steps**: (1) Agent: guest research and a question list in three
-  parts (warm-up, core, close) with follow-ups; (2) Person:
-  guest release and consent; (3) Agent: run sheet, set-up note (two
-  or three cameras or one, microphones for each speaker,
-  [capture-sound-and-voice.md](capture-sound-and-voice.md)); (4)
-  Person: record, with a clap and room tone; (5) Agent: timed
-  transcript with speaker labels ([captions.md](captions.md)),
-  highlights list (3 to 8 candidates,
-  [repurposing.md](repurposing.md)); (6) Agent: cuts the
-  episode; (7) Agent: titles, speaker graphics text, chapters; (8)
-  Person: guest approves quotes where agreed, client releases.
-- **Delivered**: full episode, audio file, 3 to 8 clips, transcript.
-- **Usual failure**: unprepared questions, crosstalk, off-mic
-  coughs; fix: one speaker at a time, a recording check before the
-  guest arrives. Accuracy: a figure or a claim by a guest is checked
-  before release.
-
 ## Event coverage
 
 - **Fits**: a launch, a talk, an opening, an iftar, a trade show,
@@ -186,8 +165,6 @@ Deepened 2026-12-14.
   words; not a scripted line.
 - A tutorial: steps in order with the result shown; not a feature
   tour.
-- An interview or podcast: questions that invite a story; not a
-  list of facts.
 - Event coverage: the moments people will want to share, cleared for
   consent; not every minute.
 - Near alternative: photography (photography.md) when a still

@@ -51,14 +51,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: S
 - supports: PDF/X-1a and PDF/X-4 differences
-## S15
-- title: Large format printing file requirements
-- publisher: Mack Media
-- url: https://www.mackmedia.ca/post/large-format-printing-file-requirements-resolution-bleed-scale-and-file-types-a-practical-guide
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: large-format resolution by viewing distance
 ## S17
 - title: Artwork guide
 - publisher: Inkwell Printing
@@ -315,14 +307,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: X
 - supports: bleed, safe area, resolution by product
-## S16
-- title: File prep for large format
-- publisher: IW Banner
-- url: https://iwbanner.com/blog/file-prep-large-format/
-- published: 2026-04-26
-- retrieved: 2026-12-06
-- tier: X
-- supports: large-format resolution, bleed, safe margin
 ## S24
 - title: Human Interface Guidelines: Right to left
 - publisher: Apple

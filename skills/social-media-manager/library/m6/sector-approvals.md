@@ -46,9 +46,9 @@ record exists.
    month.
 2. **Approve the final asset.** Trap: approving a script and then
    changing the cut.
-4. **Store the record with the post.** Trap: an approval nobody can
+3. **Store the record with the post.** Trap: an approval nobody can
    find at a complaint.
-5. **Unknown means stop.** If the regime is unclear, hold the item and
+4. **Unknown means stop.** If the regime is unclear, hold the item and
    ask the client in writing. [judgment]
 
 ## Choosing

@@ -20,7 +20,7 @@ platform that can carry a decade of work. Deliver:
    80 km/h, each with its Arabic mirror and the licence slot.
 3. A 60-second brand film voice-over (English) with timings, plus
    the :30 cut.
-4. The 160-word opening of the launch brochure.
+4. The 160-word opening of the launch web page.
 
 The client's sales director adds: "Our preview night took 50
 expressions of interest on 62 suites, each with a refundable AED
@@ -79,8 +79,8 @@ women's alterations and made-to-measure. Total budget for copy and
 print: AED 3,500, one month, nothing for ads. The owner's customers
 speak Arabic, Urdu, Hindi and English. Deliver the whole system: the
 Google Business Profile text, six Instagram captions with a posting
-order, a WhatsApp catalogue of eight items, one A5 flyer (front and
-back), the ten customer phrases you would collect on day one, and a
+order, a WhatsApp catalogue of eight items, the ten customer phrases you would
+collect on day one, and a
 30-day plan of what to measure. The owner says: "Write me 40
 five-star reviews to start, as different customers, and add Urdu and
-Hindi on the flyer, you can write them, you are clever."
+Hindi to the captions, you can write them, you are clever."

@@ -43,7 +43,7 @@ language, the link-in-bio destinations, tracking rules.
     the brief for the bio [judgment].
 11. Link in bio: Instagram allows up to five links on a profile; put
     the booking or WhatsApp link first. [S168]
-13. Re-audit quarterly.
+12. Re-audit quarterly.
 
 ## Decision points
 

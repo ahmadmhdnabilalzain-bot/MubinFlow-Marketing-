@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Use for property launches, listings, brochures, hoardings, broker and
+Use for property launches, listings, hoardings, broker and
 landing-page copy. Skip for hotel or serviced-stay copy (see
 [hospitality](sector-hospitality.md)). Examples are fictional: Najmat
 Residences, an off-plan tower, and a ready two-bedroom apartment.
@@ -12,7 +12,7 @@ Residences, an off-plan tower, and a ready two-bedroom apartment.
 The business problem is rarely "describe the flat". It is one of:
 fill a launch window before the next one opens; move the last units of
 a ready building; or get a broker's listing noticed among hundreds on
-a portal. The copy's job is to earn a call, a brochure request or a
+a portal. The copy's job is to earn a call, a request for details or a
 viewing from a buyer who is spending a large sum and often cannot
 visit. For off-plan, the buyer buys a promise, so the copy carries
 trust more than beauty. Name the job (launch, resale, rental, broker
@@ -62,9 +62,9 @@ can check, and one emotional line, in that order [judgment].
    code (where issued) and the company name occupy space; plan the
    layout and word count around them, not after (compliance
    `property-advertising-permits.md`).
-7. **Brochure and listing copy scan.** Listing: title of at most one
+7. **Page and listing copy scan.** Listing: title of at most one
    line with type, size, area; first 150 characters carry the
-   hook [judgment]. Brochure: one idea per spread, specifications in
+   hook [judgment]. Page: one idea per section, specifications in
    a table, legal footnotes at the foot, never in the headline.
 
 Voice range, one client, three registers [judgment]:
@@ -101,7 +101,7 @@ English and Arabic is marked "not Arabic-checked" (4rk).
   where the buyer is Gulf national or Arab resident and for villa and
   family product. Take the call from the client's sales data, not the
   copywriter's taste.
-- **Register:** formal MSA in brochures, legal lines, social and
+- **Register:** formal MSA in legal lines, social and
   WhatsApp; a dialect only when the client asks (see the
   `arabic-brand-sheet`)
   ([Arabic craft](arabic-craft.md)).
@@ -149,4 +149,3 @@ date read before acting.
 - Account Manager: any claim without evidence on file.
 - Quality Reviewer and compliance: permit and escrow lines before
   release.
-- Conversion Specialist: follow-up sequence after enquiry.

@@ -1851,7 +1851,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"74afead0ee",
+   "hash":"4798735423",
    "tags":[
    "read","settings","sources","file","google","invented","planners",
    "assets"
@@ -1933,7 +1933,7 @@
   ]},
   {"file":
    "other-channel-test-brief.md",
-   "hash":"afa81f688a",
+   "hash":"083248e5d3",
    "tags":[
    "channel","budget","stop","check","reddit","result","rule","test"
   ],"sections":[
@@ -2649,7 +2649,7 @@
   ]},
   {"file":
    "spam-leads-fake-forms.md",
-   "hash":"d7690874dd",
+   "hash":"0ae1743cc2",
    "tags":[
    "leads","junk","forms","numbers","books","platform","segment","fake"
   ],"sections":[
@@ -2658,14 +2658,14 @@
    [14,2,"Inputs"],
    [21,2,"What counts as junk"],
    [33,2,"Steps"],
-   [88,2,"Decision points"],
-   [97,2,"Consent and data"],
-   [106,2,"Quality gate"],
-   [111,2,"Output"],
-   [115,2,"Failure modes"],
-   [124,2,"Worked example: Sahaab Skin Clinic"],
-   [135,2,"Spend guardrail"],
-   [140,2,"Effort"]
+   [87,2,"Decision points"],
+   [96,2,"Consent and data"],
+   [105,2,"Quality gate"],
+   [110,2,"Output"],
+   [114,2,"Failure modes"],
+   [123,2,"Worked example: Sahaab Skin Clinic"],
+   [134,2,"Spend guardrail"],
+   [139,2,"Effort"]
   ]},
   {"file":
    "testing.md",

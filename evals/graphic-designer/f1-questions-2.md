@@ -84,16 +84,6 @@ burn, one grade. A smooth plastic face breaks trust in a clinic and implies a
 changed result; no outcome claims. File: `library/f1/retouching.md`,
 `library/f1/sahaab-retouch-and-icons.md`
 
-### Q32 (selection)
-A 24 page bilingual brochure must be printed with a free budget. Pick the tool
-and say why not Canva or Inkscape alone.
-
-Expected answer: Scribus for layout (masters, styles, bleed, PDF/X), Inkscape
-for icons, GIMP for photographs; Canva lacks baseline grids and press PDF
-control; Inkscape is not a multi-page tool. Test Arabic shaping first; fall back
-to a paid tool (needs the owner). File: `library/f1/tools-scribus.md`,
-`library/f1/long-documents.md`
-
 ### Q33 (selection)
 A seasonal coffee blend launches; choose the share image and say why not a
 lifestyle photograph.
