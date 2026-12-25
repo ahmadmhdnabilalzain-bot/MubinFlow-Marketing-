@@ -123,7 +123,7 @@ export async function checkRound(w, i, opts) {
   if (!v) return refuse('the check gave no verdict: the round stays open');
   const r = await w.m.marketingAdjustmentReviewed(w.env, k,
     { kind: 'agent', id: w.m.MARKETING_BUILD_REVIEWER },
-    v.pass ? 'approved' : 'changes-asked', v.pass ? c.change : words(v));
+    v.pass ? 'approved' : 'changes-asked', words(v), c.change);
   if (!r.ok) return refuse(r.message);
   if (r.backToClient) return console.log(`RECORDED round ${c.round} done`);
   console.log(`CHANGES ASKED round ${c.round}: ${words(v)}`);
