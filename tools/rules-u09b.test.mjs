@@ -1,4 +1,5 @@
-// Ledger build-out, unit U09, second file: 4gn and 4go (Zernio first, the agency's own Meta app as fallback).
+// Ledger build-out, unit U09, second file: 4gn and 4go (Zernio first, the
+// agency's own Meta app as fallback).
 // Each test fails when its rule breaks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
