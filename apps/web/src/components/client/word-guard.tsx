@@ -1,8 +1,8 @@
 "use client";
 // Keeps a person's words whole (LEDGER 4za). A browser `maxLength`
-// drops the end of pasted text without a word; this lets every word in,
-// says when there are more than can be kept, and holds the send until
-// the person shortens them. The server refuses in words too.
+// drops the end of pasted text without a word; this lets every word in.
+// Only past the abuse guard it holds the send and says to use a file or
+// two messages; the words stay in the box. The server refuses too.
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent, type ReactNode }
   from "react";
