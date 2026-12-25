@@ -9,7 +9,8 @@ import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { settle, talkProblems } from './talks.mjs';
-import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { bossTalk, nextTalkId, verdictOf } from './talk-seat.mjs';
+import { dataOf, FORM } from './talk-say.mjs';
 
 const says = (brief) => Object.values(brief.facts ?? {}).flat()
   .filter((f) => f?.say);
@@ -175,49 +176,90 @@ const seatSay = (ask, door) => (role, step, task) => door(
     step: 'review', model: loopModels(loopConfig()).draft, system: '',
     files: [], task })).text);
 
-// one mend on what the director still asks; a mend that breaks a rule
-// keeps the script, and the answer says so
-async function mended({ ask, write, brief, got, door }, asks) {
+const HEARD = 'Your mend could not be taken: ';
+const ANSWER = 'Answer the director in a line or two, in your own words: '
+  + 'what you do now.';
+
+/** The writer's mend on `asks`, taken only where it keeps the rules;
+ * [] when taken, else what it broke. */
+async function mendOnce({ ask, write, brief, got, door }, asks) {
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
     + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
     + `the rest: ${asks}`;
   const script = read(await write(task));
   const why = scriptChecks(script, f);
-  if (why.length) {
-    got.mendRefused = why;
-    return `The script stands: the mend broke ${why.join('; ')}`;
-  }
+  if (why.length) return why;
+  delete got.mendRefused;
   got.first ??= got.script;
   got.firstReading ??= got.reading;
   got.script = script;
   got.reading = await readScript({ ask, brief, script, door });
-  return `Mended script: ${JSON.stringify(script)}`;
+  return [];
+}
+
+// one mend on what the director still asks; a mend that breaks a rule is
+// an event, which the writer hears and answers
+async function mended(a, say, asks) {
+  const why = await mendOnce(a, asks);
+  if (!why.length) return `Mended script: ${JSON.stringify(a.got.script)}`;
+  a.got.mendRefused = why;
+  const event = `The mend broke ${why.join('; ')}`;
+  return { event, words: await say(WRITER, 'answer',
+    `${HEARD}${event}\nThe director asked: ${asks}\n${ANSWER}`) };
+}
+
+/** The ruling is carried out before it is filed, so no frame is paid for
+ * on a script the ruling asked to be mended. */
+async function ruledOn(a, ruling) {
+  const asks = `the manager ruled, and the ruling is final: ${ruling}\nIf `
+    + 'it says to go on as it stands, give the script unchanged.';
+  let why = [];
+  for (let n = 0; n < 3; n += 1) {
+    why = await mendOnce(a, why.length
+      ? `${asks}\nTurned away: ${why.join('; ')}.` : asks);
+    if (!why.length) return ruling;
+  }
+  throw new Error(`the ruled script breaks ${why.join('; ')}: it is held`);
+}
+
+/** The director's reading: the buyer's faults where the buyer read it,
+ * else the director's own call. */
+async function directorReads(got, say) {
+  if (!got.reading) {
+    return verdictOf(await say(DIRECTOR, 'confirm', `${FORM.confirm}\n`
+      + dataOf({ script: got.script })));
+  }
+  const faults = buyerFaults(got.reading);
+  return { settled: !faults.length, words: faults.join('; ')
+    || `Taken: ${got.reading.offered || 'the script stands'}` };
 }
 
 /** Why the script's talk still holds the frames and the page. */
-export const scriptHolds = (got) => talkProblems(got?.talks);
+export const scriptHolds = (got) => [
+  ...(got?.unread ? ['the script as it stands has not been talked over'] : []),
+  ...talkProblems(got?.talks)];
 
 /** The creative director reads as the buyer and the copywriter mends,
  * until the director says it is settled (the film-seats talk). Kept in
- * `got.talks`; `save()` files `got` after each move. With no reading (no
- * whole positioning) nobody has asked anything. */
+ * `got.talks`; `save()` files `got` after each move. */
 export async function settleScript(a) {
   const { got, door = bare, save } = a;
-  if (!got.reading) return got;
   got.talks ??= [];
   const say = seatSay(a.ask, door);
-  await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),
-    channel: 'film-seats', opener: DIRECTOR, answerer: WRITER,
-    about: 'Read the script as its buyer',
-    answer: JSON.stringify(got.script), save,
-    read: async () => {
-      const faults = buyerFaults(got.reading);
-      return { settled: !faults.length, words: faults.join('; ')
-        || `Taken: ${got.reading.offered || 'the script stands'}` };
-    },
-    again: (asks) => mended({ ...a, door }, asks),
-    ...bossTalk(say) });
+  const boss = bossTalk(say);
+  const run = { ...a, door };
+  const t = await settle(got.talks, { id: nextTalkId(got.talks,
+    'film-script'), channel: 'film-seats', opener: DIRECTOR,
+  answerer: WRITER, about: 'Read the script as its buyer',
+  answer: JSON.stringify(got.script), save,
+  read: () => directorReads(got, say),
+  again: (asks) => mended(run, say, asks),
+  ...boss, rule: async (talk) => ruledOn(run, await boss.rule(talk)) });
+  if (t.state === 'confirmed' && got.unread) {
+    delete got.unread;
+    await save?.();
+  }
   return got;
 }
 
@@ -244,7 +286,7 @@ export async function reviseScript({ ask, write, brief, got, notes,
   }
   for (const x of script.shots) adultsOnly(x.still ?? '');
   const reading = await readScript({ ask, brief, script, door });
-  return { ...got, script, reading, before: got.script };
+  return { ...got, script, reading, before: got.script, unread: true };
 }
 
 /** Each printed figure names the filed fact it comes from, as its group

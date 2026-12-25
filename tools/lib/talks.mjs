@@ -7,7 +7,8 @@
 // Every function is the seat's own call; nothing is confirmed in its
 // place.
 //   read(talk, answer)  the opener, shown the answer: { settled, words }
-//   again(words, talk)  the answerer answers what is still open
+//   again(words, talk)  the answerer answers what is still open; it may
+//                       give { event, words } where a fact came up
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it
 // Every turn is on file as it happens: written whole to a file beside and
@@ -127,9 +128,12 @@ async function move(r, t, spec, at) {
       : r.marketingTalkConfirm(t, who, words(line, who), at());
   }
   if (t.state === 'open') {
-    const said = await spec.again(t.turns.at(-1).text, t);
-    return said === LATER ? LATER
-      : r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
+    const got = await spec.again(t.turns.at(-1).text, t);
+    if (got === LATER) return LATER;
+    // a fact met on the way is filed as an event, then the seat answers
+    const [on, said] = got?.event === undefined ? [t, got]
+      : [r.marketingTalkEvent(t, t.to, got.event, at()), got.words];
+    return r.marketingTalkAnswer(on, t.to, words(said, t.to), at());
   }
   const v = await spec.read(t, t.answer);
   if (v === LATER) return LATER;
