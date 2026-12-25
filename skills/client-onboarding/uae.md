@@ -132,8 +132,8 @@ before anyone else, and the Arabic-editor reader checks it.
   its own signatory read from the licence. A licence in a relative's
   name is that entity's signatory; if the person who accepts terms
   differs, send it to the account manager, undecided.
-- The after-the-meeting decider is recorded as assumed until the
-  contact confirms, with a replace-by date.
+- The after-the-meeting decider is recorded only as the contact states
+  it; until then the line reads "Not known:" and is asked.
 
 ## Cafés and food and drink
 

@@ -18,7 +18,7 @@ meeting, and what you ask once.
   turnaround. Refuses an approver who is "the team".
 - Never writes a person's influence or attitude as fact. A role from
   the licence is observed; a role from a message is stated; a guess
-  about who really decides is assumed, with a replace-by date.
+  about who really decides is not written; it is asked.
 
 ## The nine roles to look for
 
@@ -74,8 +74,8 @@ role" [judgment].
 | Dr Reem | Claims approver | Medical claims | EN, AR | Email | 24 h | stated |
 | Faisal | Day-to-day | Timing, assets | EN | Inbox | 4 h | stated |
 
-Label each row stated, observed or assumed; add the date of the label
-and the replace-by date for an assumed row.
+Label each row stated or observed and date the label; a role neither
+gives reads "Not known:" and is asked.
 
 ## Risks the map exposes
 
@@ -135,8 +135,8 @@ claims approver (stated); Faisal is the day-to-day contact (stated).
 The intake does not say who approves a post's look. Question, once:
 "Who approves how a post looks, and who else should see it before we
 start?" If the answer is "the owner and her sister, who runs the
-Instagram", the sister is recorded as brand holder, assumed until she
-confirms; turnaround for Dr Reem is set at 24 hours because every
+Instagram", the sister is recorded as brand holder, as the clinic
+stated; turnaround for Dr Reem is set at 24 hours because every
 claim waits for her. Open item: deputy for Dr Reem during leave.
 
 ## Common failures and how to catch them

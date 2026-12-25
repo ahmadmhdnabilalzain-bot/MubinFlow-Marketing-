@@ -1757,3 +1757,30 @@ joined across line breaks and cut short where long.
   host.
 - skills/account-manager/templates/agency-recommendation.md line 84: said: "the
   same connect wording"; now: "zip and guide, questions in chat"; why: 4qt 4rz.
+- skills/account-manager/templates/website-motion-choice.md
+  line 4: said the choice is "asked after payment"; says before payment
+  (owner order 5dq, later than 5bb).
+- skills/account-manager/templates/agency-recommendation.md
+  line 117: had a "What we assumed" section; removed: nothing about the
+  client is assumed (owner orders 5dp, 5dq).
+- skills/account-manager/examples/agency-recommendation-rimal.md
+  line 135: had a "What we assumed" section; removed: nothing about the
+  client is assumed (owner orders 5dp, 5dq).
+- skills/account-manager/examples/agency-recommendation-rimal.md
+  line 135: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/account-manager/frameworks/client-context.md
+  line 41: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/account-manager/templates/agency-recommendation.md
+  line 117: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/account-manager/examples/agency-recommendation-rimal.md
+  line 135: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/account-manager/frameworks/client-context.md
+  line 41: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/account-manager/templates/agency-recommendation.md
+  line 117: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).

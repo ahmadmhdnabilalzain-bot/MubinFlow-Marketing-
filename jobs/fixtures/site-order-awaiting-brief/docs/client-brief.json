@@ -251,7 +251,7 @@
     },
     "competitors": [
       {
-        "evidence": "assumed",
+        "evidence": "stated",
         "kind": "direct",
         "name": "Rival scan not yet done",
         "siteAddress": {

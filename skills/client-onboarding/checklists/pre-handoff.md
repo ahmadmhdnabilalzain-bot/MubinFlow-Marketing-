@@ -9,8 +9,8 @@ the account manager. Each item passes or fails on evidence.
 - [ ] Budget verdict shows the arithmetic and the coverage figure.
 - [ ] Decision-maker and approver are named, with turnaround days.
 - [ ] Every metric has a one-line definition and a source of truth.
-- [ ] Every claim is labelled stated, observed or assumed.
-- [ ] Every gap is asked once or recorded as an assumption with a date.
+- [ ] Every claim is labelled stated or observed.
+- [ ] Every gap reads "Not known:" and is asked once; nothing is assumed.
 - [ ] Legal entity, licence number and issuing authority recorded.
 - [ ] Permits recorded with numbers, or "pending" with an owner.
 - [ ] Competitors have a reason and a link or screenshot each.

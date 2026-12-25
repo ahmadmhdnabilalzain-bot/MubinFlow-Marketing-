@@ -2,7 +2,6 @@ import { z } from "zod";
 import { Money, text } from "./primitives";
 import { MarketingWorkService } from "./marketing-product-money";
 import {
-  marketingOptionalSection,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -148,13 +147,6 @@ const NotDoing = marketingSection({
   claimsWeWillNotMake: z.array(text(1, 300)).min(1),
 });
 
-// Where the brief says "not known", what the recommendation assumed.
-const Assumed = z.strictObject({
-  field: text(1, 120),
-  assumed: marketingProse(300),
-  because: marketingProse(300),
-});
-
 type Body = z.infer<typeof MarketingAgencyRecommendationBodyShape>;
 type Bad = (path: (string | number)[], message: string) => void;
 
@@ -216,8 +208,6 @@ const MarketingAgencyRecommendationBodyShape = marketingSection({
   tiers: marketingTable(Tier, { min: 1 }),
   measures: Measures,
   notDoing: NotDoing,
-  assumed: marketingOptionalSection({
-    assumptions: marketingTable(Assumed, { min: 1 }) }),
   openQuestions: z.array(text(1, 300)),
   ask: marketingNoPromise(600),
 });
@@ -302,7 +292,6 @@ export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
   "Tiers": "tiers",
   "What is measured": "measures",
   "What we advise against": "notDoing",
-  "What we assumed": "assumed",
   "Questions for you": "openQuestions",
   "The choice": "ask",
 } as const;

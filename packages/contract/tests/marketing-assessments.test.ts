@@ -80,6 +80,12 @@ const at = (p: string, v: unknown) =>
   firstIssuePath(MarketingAgencyRecommendation, withPath(rec, p, v));
 
 describe("agency-recommendation", () => {
+  it("has no section that assumes for the client (5dq)", () => {
+    const r = MarketingAgencyRecommendation.safeParse(withPath(rec,
+      "body.assumed", { assumptions: [{ field: "budget.mediaMonthly",
+        assumed: "AED 9,000", because: "a benchmark" }] }));
+    expect(r.success).toBe(false);
+  });
   it("accepts the example", () => {
     const r = MarketingAgencyRecommendation.safeParse(rec);
     expect(r.success ? [] : r.error.issues).toEqual([]);

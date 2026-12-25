@@ -9,16 +9,21 @@ import os from 'node:os';
 import path from 'node:path';
 import { assetFaults } from './lib/visual-flow-screens.mjs';
 import { screenAssetsOf } from './lib/preview-screens.mjs';
+import { BOOKINGS, madeOrder, SCREEN_LIST, STOCK }
+  from './lib/made-order.mjs';
 
-const DIR = 'docs/briefs/site-v3-client/screens/marketing';
-const LIVE = ['MubinFlow - Insurance Brokers', 'MubinFlow - Marketing'];
+const DIR = path.dirname(SCREEN_LIST);
+const LIVE = [STOCK, BOOKINGS];
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const LIST = `${DIR}/assets.json`;
+const LIST = SCREEN_LIST;
 
 test('every screen is labelled as fictional demo data', () => {
-  for (const r of read(`${DIR}/screens.json`)) {
+  const rows = read(`${DIR}/screens.json`);
+  // every screen of the list the flow takes is in it, none left unlabelled
+  assert.deepEqual(rows.map((r) => r.id), read(LIST).map((a) => a.id));
+  for (const r of rows) {
     assert.equal(r.label, 'Example: demo with fictional data', r.id);
-    // a tall page is filed as webp; the name is still the id
+    // a screen's file is named by its id, a tall page as webp
     assert.ok([`${r.id}.png`, `${r.id}.webp`].includes(r.file), r.id);
     assert.ok(fs.existsSync(`${DIR}/${r.file}`), r.file);
   }
@@ -31,7 +36,7 @@ test('the filed list stands; each bad entry is refused by name', () => {
   const bad = (x) => assetFaults([{ ...a, ...x }], LIVE).join(' ');
   assert.match(bad({ id: '../up' }), /needs an id/);
   assert.match(bad({ product: undefined }), /needs an id, a product/);
-  assert.match(bad({ product: 'MubinFlow - Clinics' }), /not a live/);
+  assert.match(bad({ product: 'Nakhla - Clinics' }), /not a live/);
   assert.match(bad({ file: 'no-such.png' }), /no picture inside/);
   assert.match(bad({ file: 'package.json' }), /no picture inside/);
   assert.match(assetFaults([a, a], LIVE).join(' '), /listed twice/);
@@ -43,9 +48,7 @@ test('the filed list stands; each bad entry is refused by name', () => {
 });
 
 test('the command records on the order, once, and spares the intake', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'screens-'));
-  fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
-  const file = path.join(dir, 'order.json');
+  const { dir, file } = madeOrder();
   const intake = fs.readFileSync(read(file).intake.file, 'utf8');
   const { screenAssets: _, ...bare } = read(file);
   fs.writeFileSync(file, JSON.stringify(bare));
@@ -58,16 +61,14 @@ test('the command records on the order, once, and spares the intake', () => {
   fs.writeFileSync(wrong, JSON.stringify([{ id: 'x' }]));
   assert.match(run(wrong), /REFUSED screens/);
   assert.equal(fs.readFileSync(file, 'utf8'), before);
-  assert.match(run(LIST), /SCREENS 8/);
-  assert.equal(screenAssetsOf(read(file)).length, 8);
+  assert.match(run(LIST), /SCREENS 4/);
+  assert.equal(screenAssetsOf(read(file)).length, 4);
   assert.match(run(LIST), /unchanged/);
   assert.equal(fs.readFileSync(read(file).intake.file, 'utf8'), intake);
 });
 
 test('agency captures are recorded with source, date and permission', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'captures-'));
-  fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
-  const file = path.join(dir, 'order.json');
+  const { dir, file } = madeOrder();
   const run = (...more) => { try {
     return execFileSync('node', ['--import', 'tsx', 'tools/visual-flow.mjs',
       'screens', file, '--assets', LIST, ...more], { encoding: 'utf8' });
@@ -77,9 +78,9 @@ test('agency captures are recorded with source, date and permission', () => {
   assert.match(run(...flags), /REFUSED screens: captures need/);
   assert.match(run(...flags, '--allowed-by', 'someone'), /LEDGER|client:/);
   assert.equal(read(file).agencyCaptures, undefined);
-  assert.match(run(...flags, '--allowed-by', 'LEDGER 4pm'), /SCREENS 8/);
+  assert.match(run(...flags, '--allowed-by', 'LEDGER 4pm'), /SCREENS 4/);
   const kept = read(file).agencyCaptures;
-  assert.equal(kept.length, 8);
+  assert.equal(kept.length, 4);
   assert.match(kept[0].sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual([kept[0].date, kept[0].allowedBy], ['2026-12-21',
     'LEDGER 4pm']);

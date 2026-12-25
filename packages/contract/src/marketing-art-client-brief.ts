@@ -3,10 +3,8 @@ import { MarketingSector } from "./marketing-reference-index";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
   MarketingCount,
-  MarketingEvidence,
   MarketingMeasure,
   marketingKnownAsked,
-  marketingKnownAskedAssumed as KAA,
   marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
@@ -19,6 +17,9 @@ import { MarketingPositioning } from "./marketing-positioning";
 const Who = z.strictObject({ name: text(1, 80), role: text(1, 120) });
 // What only the client knows may be "not known", with who is asked.
 const KA = marketingKnownAsked;
+/** How a fact of the brief is known: the client's word, or read on a
+ * page. Nothing about the client is assumed. */
+const ClientEvidence = z.enum(["stated", "observed"]);
 const Reckoning = z.strictObject({
   results: marketingKnownAsked(MarketingCount),
   arithmetic: text(1, 160),
@@ -63,11 +64,11 @@ const BusinessGoal = marketingSection({
 
 const GoalTargetCeilingLeadDefinition = marketingSection({
   metric: text(1, 160),
-  baselineValue: KAA(z.number()),
+  baselineValue: KA(z.number()),
   baselineSource: text(1, 200),
-  targetValue: KAA(z.number()),
-  targetDate: KAA(IsoDate),
-  costCeiling: KAA(Money),
+  targetValue: KA(z.number()),
+  targetDate: KA(IsoDate),
+  costCeiling: KA(Money),
   resultDefinition: text(1, 160),
   leadDefinition: z.strictObject({
     counts: marketingProse(600),
@@ -83,9 +84,9 @@ const GoalTargetCeilingLeadDefinition = marketingSection({
 });
 
 const Budget = marketingSection({
-  mediaMonthly: KAA(Money),
+  mediaMonthly: KA(Money),
   vatBasis: marketingKnownAsked(z.enum(["included", "excluded"])),
-  agencyFee: KAA(Money),
+  agencyFee: KA(Money),
   platformPayer: KA(z.enum(["client-card", "agency-card", "invoiced"])),
   resultsBoughtAtCeiling: Reckoning,
   extraResultsNeeded: Reckoning,
@@ -105,7 +106,7 @@ const Customers = marketingSection({
   idealCustomerObjection: text(1, 300),
   secondSegment: text(1, 300),
   buyerVersusUser: KA(z.enum(["same-person", "different-people"])),
-  sourceOfClaims: MarketingEvidence,
+  sourceOfClaims: ClientEvidence,
   statedBy: marketingTable(Who, { min: 1 }),
 });
 
@@ -114,7 +115,7 @@ const Competitor = z.strictObject({
   siteAddress: marketingOrNotApplicable(marketingKnownAsked(text(1, 160))),
   kind: z.enum(["direct", "indirect", "aspirational"]),
   whyListed: text(1, 200),
-  evidence: MarketingEvidence,
+  evidence: ClientEvidence,
 });
 
 const OfferAndSalesProcess = marketingSection({

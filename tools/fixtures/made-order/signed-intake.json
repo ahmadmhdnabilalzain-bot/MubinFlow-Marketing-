@@ -1,0 +1,42 @@
+{
+ "artifact": "client-brief",
+ "service": "website",
+ "scenario": "upgrade",
+ "client": "nakhla-site",
+ "order": "nakhla-site",
+ "version": "1",
+ "signedBy": "client-onboarding",
+ "signedAt": "2026-12-01T08:00:00.000Z",
+ "clientConfirmedAt": "2026-12-01T08:00:00.000Z",
+ "sector": "software",
+ "floor": {
+  "site": {
+   "value": "https://nakhla.example/",
+   "at": "2026-12-01T08:00:00.000Z"
+  },
+  "action": {
+   "value": "Book a demo",
+   "at": "2026-12-01T08:00:00.000Z"
+  }
+ },
+ "brief": {
+  "Business": {
+   "$lines": [
+    "Nakhla Software in Sharjah sells two systems: stock and",
+    "bookings."
+   ]
+  }
+ },
+ "deliverables": {
+  "list": [
+   "A home page in English and Arabic"
+  ]
+ },
+ "changeList": [
+  {
+   "kind": "page",
+   "action": "change",
+   "name": "Home"
+  }
+ ]
+}

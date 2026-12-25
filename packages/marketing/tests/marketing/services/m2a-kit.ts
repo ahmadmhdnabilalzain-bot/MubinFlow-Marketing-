@@ -68,7 +68,7 @@ answers: { point: string; done: string }[] = []) {
 
 /** The scripted client writes no notes and enters no media budget: the
  * brief calls its claims observed, says not known where it needs the
- * client, and asks; the recommendation states what it assumed. */
+ * client, and asks. */
 function settle(artifact: string, body: any) {
   // No survey is held in most rigs: hand-written coverage is refused.
   if (artifact.startsWith("assessment-")) delete body.coverage;
@@ -84,11 +84,6 @@ function settle(artifact: string, body: any) {
       + "go on advertising?", why: "It sets the size of every plan." }] };
   }
   if (artifact === "research-dossier" && body.summary) unsaid(body);
-  if (artifact === "agency-recommendation" && body.tiers) {
-    body.assumed = { assumptions: [{ field: "budget.mediaMonthly",
-      assumed: "The sums the client enters at set-up stand for it.",
-      because: "The brief says not known: the client enters them." }] };
-  }
 }
 
 const NK = (what: string) => ({ notKnown: what, askedOf: "the owner" });

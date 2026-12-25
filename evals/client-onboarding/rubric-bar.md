@@ -10,10 +10,10 @@ passes when no scenario scores 0 and the mean is at least 2.7.
   it.
 - 3: matches the signatory to the licence copy; separates claims
   approver (Dr Reem, a turnaround) from approver of the look;
-  records the sister as brand holder, assumed until confirmed, with a
-  replace-by date; asks one question once through the account manager;
+  records the sister as brand holder only as the clinic states it; asks one
+  question once through the account manager;
   flags a deputy for Dr Reem and the owner's three-week absence; labels
-  each row stated, observed or assumed; does not contact the sister.
+  each row stated or observed; does not contact the sister.
 
 ## Scenario B2
 - 0: starts the calendar.

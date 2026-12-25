@@ -192,6 +192,78 @@ Line numbers are those of the text as read.
   the required parts; not yet opened in InDesign itself, so ope..."; now
   "Opened here as a zip with the required parts; not yet opened in InDesign
   itself, so sen...". Why: no person waited for; no templates.
+- skills/client-onboarding/SKILL.md
+  line 32, 91, 141, 181: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/frameworks/competitors-and-customers.md
+  line 51: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/frameworks/goal-and-ceiling.md
+  line 17: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/frameworks/plain-word-intake.md
+  line 48: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/frameworks/question-design.md
+  line 45, 66: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/frameworks/open-fields-and-stock.md
+  line 1: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/checklists/onboarding-metrics.md
+  line 75: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/checklists/pre-handoff.md
+  line 12: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/examples/noor-bakery-plain-intake.md
+  line 18: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/examples/sahaab-client-brief.md
+  line 106: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/examples/takeover-worked.md
+  line 43, 65: let an agent assume a client fact; now asked and confirmed
+  (5dp, 5dq).
+- skills/client-onboarding/frameworks/handoff-quality.md
+  line 39: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/frameworks/qualification-and-budget-ratios.md
+  line 39, 120: let an agent assume a client fact; now asked and confirmed
+  (5dp, 5dq).
+- skills/client-onboarding/frameworks/stakeholder-map.md
+  line 21, 77, 138: let an agent assume a client fact; now asked and
+  confirmed (5dp, 5dq).
+- skills/client-onboarding/checklists/onboarding-metrics.md
+  line 75: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/checklists/pre-handoff.md
+  line 12: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/examples/noor-bakery-plain-intake.md
+  line 18: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/examples/sahaab-client-brief.md
+  line 106: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/frameworks/handoff-quality.md
+  line 39: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/checklists/onboarding-metrics.md
+  line 75: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/checklists/pre-handoff.md
+  line 12: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/examples/noor-bakery-plain-intake.md
+  line 18: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/examples/sahaab-client-brief.md
+  line 106: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/frameworks/handoff-quality.md
+  line 39: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
 - skills/client-onboarding/library/discovery/index.md: said answers could wait
   or be taken as "I will check"; now every line is in hand before payment
   (5dq).

@@ -113,22 +113,22 @@ evals/business-kit/scenarios.md	219	7e76b9db1778	-	0	tasks: fourteen kit jobs wi
 evals/client-onboarding/a22-questions.md	50	43456156b656	a24900163112	1	quiz: ad account limits and intake package answers
 evals/client-onboarding/b6-questions.md	64	173f897c1f07	-	0	quiz: Search Console, BigQuery, LinkedIn and DMARC setup
 evals/client-onboarding/d2-questions.md	115	7af099ca0cb2	-	0	quiz: SPF, DMARC, Tag Manager, Meta verification
-evals/client-onboarding/d32-questions.md	148	9217d1f1f2a2	c617b6267292	2	quiz: intake judgement, declines, access, client calls
+evals/client-onboarding/d32-questions.md	127	2a2d28e6905d	e78d467c5a16	2	quiz: intake judgement, declines, access, client calls
 evals/client-onboarding/g1-questions-2.md	154	55ae6dcc743d	-	0	quiz: expert setup traps and choosing platforms
 evals/client-onboarding/g1-questions.md	164	f37a92f85187	-	0	quiz: platform setup order, pixels, email records
 evals/client-onboarding/l4-questions-2.md	197	baa90d7fdfc0	bca446e130cb	4	quiz: data migration, packages, discovery, budget rates
 evals/client-onboarding/l4-questions.md	174	86f124ebdfcd	54212af0ef79	2	quiz: due diligence, baselines, pulse checks, plans
 evals/client-onboarding/questions-bar.md	108	897cb4888b82	fadc608d94b0	2	quiz: stakeholders, baselines, rounds, kick-off note
-evals/client-onboarding/rubric-4fy.md	51	9fbee5313af4	856ecfe3691e	1	marks plain-word intake and media source choices
+evals/client-onboarding/rubric-4fy.md	48	ad39e2f2743a	74270304953d	1	marks plain-word intake and media source choices
 evals/client-onboarding/rubric-4hb.md	25	befd1fce2543	-	0	marks holding property posts until permit shown
-evals/client-onboarding/rubric-bar.md	88	9aad9b534f60	-	3	marks intake judgement, rounds, kick-off, slow onboarding
+evals/client-onboarding/rubric-bar.md	88	9aad9b534f60	2070278b226d	3	marks intake judgement, rounds, kick-off, slow onboarding
 evals/client-onboarding/rubric-cu.md	8	42e004931eb9	-	0	marks logging the client's existing assets
 evals/client-onboarding/rubric-e1r2.md	16	d74c16d1943d	21f68d244f5e	1	marks re-sit fixes on billing, logins and briefs
 evals/client-onboarding/rubric-fw2.md	27	a03127095f55	-	0	marks hand-off rows and escalating client words
-evals/client-onboarding/rubric-stretch.md	201	bc5129e69edf	-	1	marks flagship clinic, blocked account, family, group, takeover
+evals/client-onboarding/rubric-stretch.md	201	bc5129e69edf	97162d73ad25	1	marks flagship clinic, blocked account, family, group, takeover
 evals/client-onboarding/rubric-u08.md	20	a61fef715508	-	0	marks one baseline and inherited billing moves
 evals/client-onboarding/rubric-w3.md	28	4316f23a049a	-	0	marks opening SPF, DMARC and role files
-evals/client-onboarding/rubric.md	194	cdce1d2acc99	-	3	marks triage, access, baseline and visibility scenarios
+evals/client-onboarding/rubric.md	194	cdce1d2acc99	00d0c7129233	3	marks triage, access, baseline and visibility scenarios
 evals/client-onboarding/scenarios-4fy.md	33	f20184cd6f53	21d2af61f942	1	tasks: vague, footage-free and priceless intake cases
 evals/client-onboarding/scenarios-4hb.md	16	69531eb735c5	-	0	tasks: property pieces awaiting a permit
 evals/client-onboarding/scenarios-bar.md	78	2c7acf1a7eaf	dcb7aa717996	2	tasks: approvers, baselines, rounds, kick-off, delays

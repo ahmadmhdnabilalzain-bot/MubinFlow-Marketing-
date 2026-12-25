@@ -29,8 +29,8 @@ document. Assessments follow the services in scope once the client's budget is
 entered: none is made for a service not bought, and a proposal may name one only
 as an upsell, marked as such, from the services we sell (website, logo and brand
 kit, social content, SEO and GEO, paid ads with replies). Ask the
-client once for what blocks work, through the account manager's inbox item;
-assume the rest, label it.
+client once, through the account manager's inbox item; what they have not
+said stays "Not known:", never assumed.
 
 ## Two checks before you write
 
@@ -88,7 +88,7 @@ Open the file the client's words point to, and read it to its end:
 7. Collect only the personal data the work needs; customer lists wait
    for a stated purpose.
 8. Say "not yet" or "no" early; it costs less than a failed package.
-9. Label claims stated, observed or assumed in notes and Evidence fields.
+9. Label claims stated or observed in notes and Evidence fields.
 10. Never guess what only the client knows: "Not known:", asked once.
 11. Ask about the business, never about formats; "I don't know" gets
     your recommended choice in one plain line; a clear request wins.
@@ -138,7 +138,7 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Triage and qualify](playbooks/triage-qualify-enquiry.md): read when
   an enquiry, form or booking arrives and you must qualify, redirect or decline.
 - [Intake questions](playbooks/discovery-interview.md): read when
-  reading the intake: ask once or assume.
+  reading the intake: what to ask.
 - [Lead a non-marketer](playbooks/lead-a-non-marketer.md): read when
   the client is vague, says "I don't know", or asks for a format.
 - [Write the client brief](playbooks/write-client-brief.md): read when
@@ -178,9 +178,8 @@ Frameworks:
 - [Plain-word intake](frameworks/plain-word-intake.md): nine questions.
 - [Media source](frameworks/media-source-per-piece.md): photo/video source.
 - [Goal and ceiling](frameworks/goal-and-ceiling.md): restating a goal.
-- [The assumed path](frameworks/assumed-path.md): read when the client
-  gave no baseline, target, date, ceiling or budget, before you write
-  "Not known:" at one, or when a field needs its route to an answer.
+- [Open fields and stock](frameworks/open-fields-and-stock.md): read when
+  a field needs its route to an answer, or a product's stock matters.
 - [Competitors and customers](frameworks/competitors-and-customers.md):
   read when recording competitors and the ideal customer.
 - [Brand asset inventory](frameworks/brand-asset-inventory.md): read

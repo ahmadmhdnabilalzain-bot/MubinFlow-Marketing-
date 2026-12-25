@@ -1,0 +1,11 @@
+{
+ "client": "nakhla-site",
+ "version": 1,
+ "products": [
+  "Stock",
+  "Bookings"
+ ],
+ "facts": [],
+ "documents": [],
+ "approved": []
+}

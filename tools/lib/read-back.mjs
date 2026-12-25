@@ -188,7 +188,7 @@ export function taskOf(order) {
 /** The read-back: asks the seat, diffs, and returns the order with
  * `readBack` set (`held` on any mismatch or fault, else
  * `awaiting-client` with the page queued for the client), or
- * { problems } when the seat gave no usable answer. */
+ * { problems } when the seat's filing does not fit its shape. */
 export async function readBack(order, deps) {
   if (order.intake?.kind !== 'chat') {
     return { problems: ['only an order on a signed intake has a read-back'] };

@@ -40,7 +40,8 @@ Method: start from the claim, then take each ceiling in order.
 3. Returns: net of 12 per cent, 495,238 x 0.88 = AED 435,810;
    435,810 / 80,000 = 5.45.
 4. Revenue no ad could touch: renewals at 31 per cent (taken as the
-   share of revenue, labelled assumed): 435,810 x 0.69 = AED 300,709;
+   share of revenue: our working, not her figure): 435,810 x 0.69 =
+   AED 300,709;
    300,709 / 80,000 = 3.76.
 5. 3.76 is a ceiling: every remaining sale credited to ads. The
    claim needs AED 400,000, 1.33 times that. It cannot hold.
@@ -62,7 +63,7 @@ changed before the snapshot is dated.
 
 - Returns by order and renewals by revenue: shop backend; Hind;
   asked 2026-12-14; chase 2026-12-17; meanwhile the stated figures,
-  labelled stated and assumed.
+  labelled stated; any step of ours on them is our working.
 - Google Ads spend and conversions: not granted; Hind; asked
   2026-12-14; chase 2026-12-17; meanwhile Meta only.
 

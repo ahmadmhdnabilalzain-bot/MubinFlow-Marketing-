@@ -72,7 +72,7 @@ day-to-day contact; this agent prepares the pre-read from the log and metrics.
 
 1. What happened against the 14-day plan and the dates promised.
 2. What the client had to do twice, and why.
-3. Which assumptions were replaced by facts; which remain.
+3. Which "Not known:" fields now hold a fact; which remain.
 4. Which risk flags were raised and what each cost in days.
 5. The client's own view: two written questions, "What was easy?" and
    "What would you change?" sent by the account manager.

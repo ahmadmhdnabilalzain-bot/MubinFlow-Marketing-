@@ -765,25 +765,25 @@
   ]},
   {"file":
    "derive-the-plan.md",
-   "hash":"hdd8ed4c2a2",
+   "hash":"h39eaba1747",
    "tags":[
-   "platforms","client","pictures","formats","carousels","first","offer",
+   "client","platforms","pictures","formats","carousels","first","offer",
    "reels"
   ],"sections":[
    [1,1,"Derive the plan from the business"],
    [9,2,"Map"],
    [14,2,"Inputs"],
-   [20,2,"Platforms"],
-   [34,2,"Formats and sizes"],
-   [46,2,"The mix"],
-   [55,2,"Media source"],
-   [62,2,"Calendar"],
-   [69,2,"The one line"],
-   [76,2,"A clear request"],
-   [82,2,"Worked"],
-   [89,2,"Choosing"],
-   [98,2,"More traps"],
-   [103,2,"Failure modes"]
+   [21,2,"Platforms"],
+   [35,2,"Formats and sizes"],
+   [47,2,"The mix"],
+   [56,2,"Media source"],
+   [63,2,"Calendar"],
+   [70,2,"The one line"],
+   [77,2,"A clear request"],
+   [83,2,"Worked"],
+   [90,2,"Choosing"],
+   [99,2,"More traps"],
+   [104,2,"Failure modes"]
   ]},
   {"file":
    "emerging-channels.md",

@@ -38,8 +38,9 @@ The numbers in the worked example are in the
 3. Returns: net of the returns rate, (R / 1.05) x (1 - r), then
    divide by S.
 4. Revenue no ad could touch: where the client states a share k
-   (label it stated, or assumed if it is a count of orders and not
-   revenue), take it out: (R / 1.05) x (1 - r) x (1 - k), then
+   (label it stated; where it is a count of orders and not revenue,
+   say that using it for revenue is our working), take it
+   out: (R / 1.05) x (1 - r) x (1 - k), then
    divide by S. If k is not given, ask once; meanwhile skip this move
    and say so.
 5. Ceiling: the last figure assumes every remaining sale came from
@@ -81,8 +82,8 @@ the shop kept (after VAT, returns and untouchable revenue) to get the
 multiple, and state it (the example shows 6 against 3.76: 1.60 times
 the ceiling revenue). Do not accept or reject in the first message:
 say it is not reachable on the shop's own totals, show the ceiling,
-and propose a reset only after the baseline, labelled assumed with a replace-by
-date. Changes to campaign structure wait for the dated baseline;
+and propose a reset only after the baseline, as our proposal for the client
+to confirm. Changes to campaign structure wait for the dated baseline;
 give the date they can start and one sentence why.
 
 ## Keep unmatched sources beside the baseline

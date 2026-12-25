@@ -165,3 +165,6 @@
 - `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 82: said
   "formulas and the client's account holder pastes the data."; now "formulas
   and works from the screenshots."; 5by screenshots, the agent never logs in.
+- skills/marketing-strategist/frameworks/derive-the-plan.md
+  line 18, 72: let an agent assume a client fact; now asked and confirmed
+  (5dp, 5dq).

@@ -1,7 +1,6 @@
 // Round 35, HW1: what the packages now offer, wired into the host. Each
 // part is live only behind its key and says what is missing without it.
 import { describe, expect, it } from "vitest";
-import { assumptionReopens } from "../src/reopens";
 import { briefBook } from "../src/first-shot";
 import {
   CLIENT, ENV, FULL, freshDb, host,
@@ -48,53 +47,6 @@ describe("site set-up is wired behind the staging login", () => {
       await h.close();
     });
 });
-
-describe("an answer that replaces an assumed fact reopens its documents",
-  () => {
-    const MARK = { basis: "Benchmark for baby-product stores, UAE",
-      source: "skills/measurement/benchmarks.md", date: "2026-12-01" };
-    const brief = (media: unknown) => ({ snapshot: { tradeName: "Nest" },
-      budget: { mediaMonthly: media, platformPayer: "client-card" } });
-    /** A host whose stored documents are the ones a test gives. */
-    async function rig() {
-      const h = await host(await freshDb());
-      const docs: any[] = [];
-      const store = { list: async () => ({ ok: true,
-        records: docs.map((d) => ({ record: d })) }) };
-      const put = (artifact: string, version: number, body: unknown) =>
-        docs.push({ envelope: { artifact, version }, body });
-      const look = () => assumptionReopens({ ports: { store }, db: h.db,
-        time: h.time } as never, CLIENT);
-      return { h, put, look };
-    }
-    it("records the brief at first look and reopens nothing", async () => {
-      const { h, put, look } = await rig();
-      expect(await look()).toEqual([]);
-      put("client-brief", 1, brief({ assumed: "9000.00", ...MARK }));
-      put("budget-allocation", 1, {});
-      expect(await look()).toEqual([]);
-      expect(await look()).toEqual([]);
-      await h.close();
-    });
-    it("names the document resting on the field the answer replaced",
-      async () => {
-        const { h, put, look } = await rig();
-        put("client-brief", 1, brief({ assumed: "9000.00", ...MARK }));
-        put("budget-allocation", 1, {});
-        put("measurement-plan", 1, {});
-        await look();
-        put("client-brief", 2, brief("12000.00"));
-        const r = await look();
-        expect(r.map((x) => x.artifact)).toEqual(["budget-allocation"]);
-        expect(r[0]!.fields).toEqual(["budget.mediaMonthly"]);
-        const kept = await h.db.query("select key from host_kv where "
-          + "area = 'assumed-reopens'");
-        expect(kept.rows.map((x: any) => x.key)).toEqual([
-          `${CLIENT}:budget-allocation:v2`]);
-        expect(await look()).toEqual([]); // looked at once
-        await h.close();
-      });
-  });
 
 // A host with the owner's go-ahead, as a fixture for these tests only.
 const GO = { gateOpen: () => true, brief: () => "brief-1" };

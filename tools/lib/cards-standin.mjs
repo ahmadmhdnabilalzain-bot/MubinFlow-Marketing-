@@ -52,34 +52,35 @@ function product(o) {
   const p = (n) => `${wordsOf(o, n)}: a visitor expects it first`;
   return [
     C('Two live systems on one stage: {product:1} and {product:2}',
-      'The real broker home screen fills the left two thirds in a slim '
-      + 'frame; the real company overview screen overlaps from the right; '
+      'The real shop stock screen fills the left two thirds in a slim '
+      + 'frame; the real bookings diary screen overlaps from the right; '
       + 'wordmark top left, {action:primary} top right.',
-      'One platform. Every system your company runs on.',
-      '{product:1} and {product:2} run sales, service and approvals in '
+      'One platform for your shelves and your diary.',
+      '{product:1} and {product:2} run counts, orders and visits in '
       + 'one place, built for UAE businesses. {action:primary}.',
       `${k}; fine grain.`, 'The two screens slide together and lock.',
       p(0)),
-    C('The claims desk, live: {product:1} beside {product:2}',
-      'A tall client claims screen rises from the bottom edge, a '
-      + 'narrow approvals card to its right, the wordmark centred above.',
-      'Claims settled. Campaigns approved. One system.',
+    C('The front counter, live: {product:1} beside {product:2}',
+      'A tall client diary screen rises from the bottom edge, a '
+      + 'narrow stock card to its right, the wordmark centred above.',
+      'Shelves counted. Visits booked. One system.',
       '{product:1} and {product:2} give owners one place to follow the '
-      + 'work and approve it. {action:secondary}.',
-      `${k}; matt paper edges.`, 'The claims screen scrolls itself.',
+      + 'day as it goes. {action:secondary}.',
+      `${k}; matt paper edges.`, 'The diary screen scrolls itself.',
       p(0)),
-    C('A fleet, a policy, a post: {product:1} and {product:2} at work',
-      'The real company fleet screen sits centre on a slate plinth; a '
-      + 'small marketing approvals card floats at its right edge.',
-      'Software that runs your whole company',
+    C('A shelf, a visit, a sale: {product:1} and {product:2} at work',
+      'The real stock list screen sits centre on a sand plinth; a '
+      + 'small booking card floats at its right edge.',
+      'Software that runs your whole shop',
       'Systems for UAE businesses of every size: {product:1} and '
       + '{product:2}. {action:primary}.',
       `${k}; soft shadow under the plinth.`,
-      'A cursor-less highlight steps along the fleet rows.', p(1)),
+      'A cursor-less highlight steps along the stock rows.', p(1)),
     C('Straight to the work: {product:2} typed into the first screen',
-      'Types out the name MubinFlow - Marketing beside the broker '
-      + 'screen, wordmark above.',
-      'The platform for UAE business systems',
+      // a name typed in full, not by its slot: code fills the slot (5br)
+      `Types out the name ${slotTable(o).products.at(1)?.name} beside the `
+      + 'first screen, wordmark above.',
+      'The platform for UAE shop systems',
       'Built for UAE businesses: {product:1} and {product:2}.',
       `${k}.`, 'Slow fade.', p(0))];
 }
@@ -90,7 +91,7 @@ function sector(o) {
     C('Sector chapters: {product:1} first, {product:2} beside it',
       'A single row of two large sector cards, each holding a real '
       + 'screen and its own {action:primary} style action below.',
-      'A system for every sector you run',
+      'A system for every counter you run',
       'Pick your sector: {product:1} or {product:2}, built for UAE '
       + 'owners and managers.',
       `${k}; calm hairline rules.`, 'Each card lifts as the page lands.',
@@ -99,12 +100,12 @@ function sector(o) {
       'A shelf of two framed product cards on pale paper, a screen in '
       + 'each, a status mark {status:1} and {status:2} in the corner.',
       'Choose the system that fits your business',
-      'Every system comes with its own screens and workflow: '
+      'Every system comes with its own screens and daily steps: '
       + '{product:1}, {product:2}. {action:secondary}.',
       `${k}; paper tone.`, 'Cards settle onto the shelf one by one.',
       `${wordsOf(o, 2)}: a list of products with a screen each`),
     C('Proof first: real screens, as shipped, for {product:1}',
-      'Three real screens in a staggered row: claims, cover, home; a '
+      'Three real screens in a staggered row: stock, diary, home; a '
       + 'plain caption under each; {product:2} named at the right.',
       'See the work before you read about it',
       'Real screens of {product:1} and {product:2}, for UAE business '
@@ -126,16 +127,16 @@ function brand(o) {
       'The wordmark alone at top left; one real screen centred under '
       + 'a single line; two small marks for {product:1} and '
       + '{product:2} in the lower corners.',
-      'A calm system for the whole company',
+      'A calm system for the whole shop',
       'Clear in seconds: {product:1} and {product:2}, for UAE business '
       + 'owners. {action:primary}.',
       `${k}; generous space.`, 'One slow settle, nothing else moves.',
       `${wordsOf(o, 4)}: standing said plainly`),
     C('Quiet luxury: dark glass over a real screen',
-      'A smoked panel sits over the lower half of the broker screen; '
+      'A smoked panel sits over the lower half of the diary screen; '
       + 'the headline floats on the panel; {action:primary} at its '
       + 'right edge.',
-      'Premium software for UAE company systems',
+      'Premium software for UAE shop systems',
       'Built for owners who value calm: {product:1} and {product:2}.',
       `${k}; smoked glass.`, 'The panel rises with a slow ease.',
       `${wordsOf(o, 0)}: the family at once`),
@@ -143,7 +144,7 @@ function brand(o) {
       'The headline spans the width; under it two framed screens '
       + 'side by side, one per product, each with its status {status:1} '
       + 'and {status:2}.',
-      'The system for every sector, made clear',
+      'The system for every counter, made clear',
       'See {product:1} and {product:2} at work; built in the UAE for '
       + 'UAE businesses. {action:secondary}.',
       `${k}; fine hairlines.`, 'The frames draw themselves.',
@@ -152,7 +153,7 @@ function brand(o) {
       'The wordmark alone at top left; one real screen centred under '
       + 'a single line; two small marks for {product:1} and '
       + '{product:2} in the lower corners.',
-      'A calm system for the whole company',
+      'A calm system for the whole shop',
       'Clear in seconds: {product:1} and {product:2}, for UAE business '
       + 'owners. {action:primary}.',
       `${k}; generous space.`, 'One slow settle, nothing else moves.',

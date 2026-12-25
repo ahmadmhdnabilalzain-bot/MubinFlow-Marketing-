@@ -1325,11 +1325,12 @@
   },
   {
    "id": "evals/client-onboarding/d32-questions.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "Budget below the ratio for the goal: refuse? ⏎ A decline ",
-    "is needed. What must it contain?"
+    "Expected: \"Not known:\" with who is asked, and one question ",
+    "for each; never a ⏎ Budget below the ratio for the goal: ",
+    "refuse?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -20526,7 +20527,7 @@
      "packages/contract/tests/marketing-art-budget-allocation.",
      "test.ts"
     ],
-    "packages/contract/tests/marketing-assumed-plan.test.ts"
+    "packages/contract/tests/marketing-open-plan.test.ts"
    ]
   },
   {
@@ -20580,7 +20581,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-content-calendar.test.ts",
-    "packages/contract/tests/marketing-assumed-plan.test.ts"
+    "packages/contract/tests/marketing-attention-case.test.ts"
    ]
   },
   {
@@ -21230,7 +21231,7 @@
   },
   {
    "id": "packages/contract/src/marketing-fields.ts",
-   "rules": 8,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// `<id>.patches.json`; the schema stays tight. A section ",
@@ -21240,7 +21241,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-client-brief.test.ts",
-    "packages/contract/tests/marketing-assumed-plan.test.ts"
+    "packages/contract/tests/marketing-fields.test.ts"
    ]
   },
   {
@@ -23625,21 +23626,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/agency-diff.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* assumed value (never compared: it is not a figure that ",
-    "was kept). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/agency-flow.ts",
    "rules": 1,
    "kinds": "all",
@@ -23908,24 +23894,8 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/brief-assumed.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// and a dated source, and never the client's word. A ",
-    "truthful brief ⏎ /** A field as it is read: how it is ",
-    "known, never a bare number. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/brief-review.ts",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// known\" is never one: a missing answer is a standing, ",
@@ -24465,24 +24435,12 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/lifecycle-moves.ts",
+   "id": "packages/engine/src/marketing/lifecycle-stock.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* and shown as provisional, never released as final. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/fuzz-e4.test.ts"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/lifecycle-provisional.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// provisional; it is never released to the client as ",
-    "final, and a"
+    "// stock record): the plan and the build do not go on with ",
+    "it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49409,12 +49367,11 @@
   },
   {
    "id": "skills/client-onboarding/SKILL.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "own sharing screen (never a password), set up the project, ",
-    "send the ⏎ hold. Price or scope never delays either. ",
-    "[Detail]("
+    "send the ⏎ said stays \"Not known:\", never assumed."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49560,22 +49517,6 @@
     "2. Linked accounts: every manager account can link at most ",
     "85,000 ⏎ Managers. A client account has one owner manager ",
     "at most, and the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/client-onboarding/frameworks/assumed-path.md",
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "otherwise wait for an invented number. Never invent one. ",
-    "Assume one ⏎ the media budget. Our own price is never ",
-    "assumed: it is the package the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49737,6 +49678,22 @@
    "words": [
     "floor, never the whole interview. ⏎ what a stranger must ",
     "see or believe before they act. Then picture the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/client-onboarding/frameworks/open-fields-and-stock.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "confirmed, or it is \"Not known:\". Never fill it from a ",
+    "benchmark, a sum ⏎ left without one; do not write a ",
+    "question for a field a box answers."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50339,7 +50296,7 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/discovery-interview.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "# Playbook: read the intake and list what it must answer ⏎ ",
@@ -50517,12 +50474,12 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/write-client-brief.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "known and who is asked; never zero, never a placeholder. ⏎ ",
-    "with the paper and page they came from; never as ",
-    "\"checked\". A part"
+    "Never fill one in for the client, by estimate or ",
+    "benchmark. Record, in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50567,9 +50524,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "has one row, `to: \"all\"`, never a row per agent (what each ",
-    "starts with: the ⏎ it known and who is asked. It is never ",
-    "0 and never a placeholder, and every"
+    "agent; the Hand-off table has one row, `to: \"all\"`, never ",
+    "a row per agent (what ⏎ asked. It is never 0 and never a ",
+    "placeholder, and every reader treats it as no"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74903,12 +74860,12 @@
   },
   {
    "id": "skills/marketing-strategist/frameworks/derive-the-plan.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "(LEDGER 4fy). Do not use to override a clear request: that ",
-    "wins. ⏎ first; add TikTok only when the customer is under ",
-    "30 and the budget"
+    "wins. ⏎ exists. What only the client knows and has not ",
+    "said is asked, never"
    ],
    "check": "review",
    "reasonKey": "guidance",

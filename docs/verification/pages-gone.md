@@ -3,7 +3,7 @@
 Made by `node tools/pages-gone.mjs` against commit 918e661a94; reasons by
 removing commit are in `pages-gone-reasons.json`.
 
-- Pages on main and not here: 1247.
+- Pages on main and not here: 1248.
 - Moved or renamed: 606.
 - Agent folders gone or renamed: 11.
 - For the lead to rule on: 0.

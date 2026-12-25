@@ -34,7 +34,7 @@ Inputs: the intake files, links and notes; the triage note; the
    language, trigger and objection.
 5. Sales process. Find how the last real enquiry travelled, from first
    contact to sale or loss: who answers, how fast, where leads leak.
-   Done when each is stated, observed or assumed.
+   Done when each is stated, observed or marked open.
 6. Marketing history, assets, tools, access (see the
    [access playbook](collect-access-assets.md)). Done when you hold a
    list of accounts that exist, who owns them, what is missing.
@@ -61,21 +61,17 @@ For a client who is not a marketer, ask in plain words and answer
 "I don't know" with your own recommendation:
 [lead a non-marketer](lead-a-non-marketer.md).
 
-The client cannot be asked in a meeting. Each gap has two possible
-ends; choose by whether work depends on it.
-
-- Ask once where the work cannot start without it: the goal number,
-  the budget, the approver, a permit, the customer value.
-- Assume and continue where a wrong guess is cheap and reversible:
-  margin, close rate, capacity, a second segment, a competitor, tone.
+The client cannot be asked in a meeting. Every gap in what only the
+client knows is "Not known:" and asked: the goal number, the budget,
+the approver, a permit, the customer value, margin, close rate and
+capacity. Nothing about the client is assumed.
 
 - How to ask once: one question to the client through the account manager's
   inbox item, with the reason and the date it is needed. Never ask
   the same thing twice; a second silence goes to the account manager.
-- How to assume: write the assumption in the field, label it
-  `assumed` with how to confirm, and put it in Open items with a
-  replace-by date. Continue only where a wrong assumption costs no
-  money, no public post and no claim.
+- What is ours to choose (tone, a second segment, a rival to watch):
+  write it as our recommendation with its reason, never as the client's
+  fact, and put it in the read-back for them to confirm or change.
 - Where the client's two answers disagree (two people, or the intake
   and the site), record both and escalate to the account manager.
   Do not average.
@@ -83,7 +79,7 @@ ends; choose by whether work depends on it.
 ## Decision points
 
 - The client cannot give a number: use the ladder in question design;
-  record `assumed` and a replace-by date.
+  write "Not known:" with who can find it, and ask.
 - The notes ask for a promise ("guarantee 100 leads"): decline the
   promise in the brief, offer the decision-point schedule; the note is
   the client's words, so the `escalate` call to `account-manager`,
@@ -98,7 +94,7 @@ ends; choose by whether work depends on it.
 ## Quality gate
 
 Every claim has a label and a source in the intake; goals have four
-parts; each gap is asked once or assumed with a date; no question was
+parts; each gap reads "Not known:" and is asked once; no question was
 sent twice.
 
 Output: the draft brief (see [write the brief](write-client-brief.md))

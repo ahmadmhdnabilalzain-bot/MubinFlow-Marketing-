@@ -677,3 +677,15 @@ Line numbers are those of the text as read.
   3-22: said a `consult_answer` is at most 600 characters and to count to
   that; now says one turn holds up to 6,000 characters (protocol 9b) and
   drops the counting. Why: a talk turn is no longer cut at 600.
+- skills/managing-director/examples/positioning-and-catalogue-case.md
+  line 17: said "paid media management"; says "paid ads management"
+  (the fifth service's name, owner order 5dk).
+- skills/managing-director/checklists/plan-and-field-work-checks.md
+  line 13: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/managing-director/checklists/plan-and-field-work-checks.md
+  line 13: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/managing-director/checklists/plan-and-field-work-checks.md
+  line 13: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).

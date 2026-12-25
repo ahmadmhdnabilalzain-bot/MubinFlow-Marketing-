@@ -4,19 +4,19 @@ Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).
 
 ### D32-Q1 (basic)
-What does the assumed path forbid?
+The client gave no target or budget. What goes in the brief?
 
-Expected: Inventing a number; assume only with a named basis, mark it, ask the
-  client to confirm.
+Expected: "Not known:" with who is asked, and one question for each; never a
+  number filled in for the client.
 
-File: frameworks/assumed-path.md
+File: frameworks/open-fields-and-stock.md
 
 ### D32-Q2 (selection)
 No baseline but the client has monthly sales in their books?
 
-Expected: Ask for the figure and mark it 'client figure, unaudited'.
+Expected: Ask for the figure and mark it stated; until then "Not known:".
 
-File: frameworks/assumed-path.md
+File: frameworks/open-fields-and-stock.md
 
 ### D32-Q3 (expert)
 Why can a goal of 60 tours a month still fail a ceiling check?

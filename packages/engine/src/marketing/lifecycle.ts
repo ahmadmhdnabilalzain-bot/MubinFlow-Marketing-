@@ -41,10 +41,7 @@ import { marketingMovesFor } from "./lifecycle-moves";
 import type { MarketingBlocked, MarketingStep }
   from "./lifecycle-moves";
 import { marketingSourceReopens } from "./source-reopen";
-import {
-  marketingHoldProvisional,
-  marketingProvisionalReopens,
-} from "./lifecycle-provisional";
+import { marketingHoldStock } from "./lifecycle-stock";
 import { marketingHoldFigures } from "./lifecycle-figures";
 import { MARKETING_TRIGGERED, MarketingTrigger } from "./triggers";
 
@@ -70,9 +67,7 @@ export type MarketingHaveDoc = MarketingHave & {
   returns?: number;
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource?: boolean;
-  /** The assumed brief fields the document was written on. */
-  provisional?: readonly string[];
-  /** The assumed or not-known money figures still open in the body. */
+  /** The not-known money figures still open in the body. */
   figures?: readonly string[];
   /** The documents it is built from, as it names them. */
   builtFrom?: readonly { artifact: string; version: number }[];
@@ -92,7 +87,6 @@ const Doc = z.object({
   returns: z.number().int().min(0).optional(),
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource: z.boolean().optional(),
-  provisional: z.array(z.string()).optional(),
   figures: z.array(z.string()).optional(),
   builtFrom: z.array(z.strictObject({ artifact: z.string(),
     version: z.number().int().min(1) })).optional(),
@@ -112,8 +106,6 @@ const Facts = z.object({
   standing: z.array(z.unknown()).optional(),
   triggers: z.array(z.unknown()).optional(),
   briefUnknown: z.array(z.string()).optional(),
-  /** The fields of the signed brief that hold an assumed value. */
-  briefAssumed: z.array(z.string()).optional(),
   /** Promoted products held back by the brief's stock record. */
   stockHolds: z.array(z.strictObject({ product: z.string(),
     why: z.enum(["out-of-stock", "not-on-record"]) })).optional(),
@@ -413,14 +405,13 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const moves = live.map((d) => marketingMovesFor(d, f));
   const t = triggered(index, seenOf(have), f);
   const starts = selfStarts(live, index, f);
-  const again = [...marketingSourceReopens(live, f.sourceReady),
-    ...marketingProvisionalReopens(live, f.briefAssumed ?? [])]
+  const again = marketingSourceReopens(live, f.sourceReady)
     .filter((s) => may(s.artifact, f));
   const held = awaiting([...starts, ...t.steps, ...again],
     f.briefUnknown ?? []);
-  const mv = marketingHoldProvisional(moves.flatMap((m) => m.steps),
-    live, f);
-  const go = marketingHoldProvisional(held.go, live, f);
+  const mv = marketingHoldStock(moves.flatMap((m) => m.steps),
+    f.stockHolds);
+  const go = marketingHoldStock(held.go, f.stockHolds);
   const fm = marketingHoldFigures(mv.steps, live, have);
   const fg = marketingHoldFigures(go.steps, live, have);
   return { ok: true,

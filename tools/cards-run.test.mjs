@@ -9,8 +9,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
-import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { MODELS, otherOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import { warnOver } from './lib/size-warn.mjs';
+
+const ownOrder = () => madeOrder().order;
+const { file: ORDER_FILE } = madeOrder();
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -30,8 +34,8 @@ test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
   assert.ok(r.spare && !r.shown.includes(r.spare));
   assert.equal(r.costUsd, 0);
   assert.equal(r.drafted, 16);
-  assert.ok(r.kept.every((k) => /MubinFlow - /.test(k.filled.idea)
-    || /MubinFlow - /.test(k.filled.lead)), 'facts filled by code');
+  assert.ok(r.kept.every((k) => /Nakhla - /.test(k.filled.idea)
+    || /Nakhla - /.test(k.filled.lead)), 'facts filled by code');
   assert.deepEqual(r.reasons, []);
 });
 
@@ -104,7 +108,7 @@ test('preflight lists every call and a worst case of three rounds', () => {
 const cli = (...a) => {
   try {
     return execFileSync(process.execPath, ['tools/visual-flow.mjs',
-      'cards', 'jobs/mubinflow-ae-site/order.json', ...a],
+      'cards', ORDER_FILE, ...a],
     { cwd: ROOT, encoding: 'utf8' });
   } catch (e) { return String(e.stdout); }
 };

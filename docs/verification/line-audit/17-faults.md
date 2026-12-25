@@ -218,3 +218,21 @@
   wait, with no holding line, and a second paragraph repeating the
   hand-over with one. Now one section: one holding line may stand. Why:
   org/settled/README.md, replies at an urgent matter.
+- skills/client-onboarding/playbooks/discovery-interview.md
+  line 37, 64, 75, 86, 101: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/playbooks/write-client-brief.md
+  line 11, 74, 123, 143: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/templates/client-brief.md
+  line 3, 9, 78, 83, 105, 112: let an agent assume a client fact;
+  now asked and confirmed (5dp, 5dq).
+- skills/client-onboarding/playbooks/takeover-baseline.md
+  line 41, 84: let an agent assume a client fact; now asked and confirmed
+  (5dp, 5dq).
+- skills/client-onboarding/uae.md
+  line 135: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).
+- skills/client-onboarding/uae.md
+  line 135: let an agent assume a client fact; now asked and confirmed (5dp,
+  5dq).

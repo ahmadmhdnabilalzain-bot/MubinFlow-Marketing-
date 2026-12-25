@@ -15,7 +15,8 @@ client who named a format.
 Only what the intake plain-word questions give: what is sold and to
 whom, the goal in the client's words, where customers look today, the
 best seller, an offer or season, the budget tick, and what media
-exists. Anything missing is assumed and marked `assumed`.
+exists. What only the client knows and has not said is asked, never
+assumed.
 
 ## Platforms
 Choose by where this customer looks before buying, not by habit
@@ -69,8 +70,8 @@ say so and plan without it; never price it yourself.
 ## The one line
 "I chose [platforms] with [formats], because [customer behaviour];
 tell me if you would rather [alternative]." One sentence, under 40
-words, no marketing term the client did not use. Record the choice
-`assumed` until the client says yes. Note, internally, why each
+words, no marketing term the client did not use. It is our
+recommendation until the client says yes. Note, internally, why each
 platform left out was left out.
 
 ## A clear request

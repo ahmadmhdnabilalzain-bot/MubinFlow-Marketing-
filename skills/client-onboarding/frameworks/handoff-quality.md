@@ -36,7 +36,7 @@ Pass all ten:
 6. Tracking class (trusted, partial, broken) per metric.
 7. Access status per asset, verified or blocked with owner.
 8. Permits and claims restrictions recorded with numbers or "pending".
-9. Every claim labelled stated, observed or assumed.
+9. Every claim labelled stated or observed; a gap reads "Not known:".
 10. A cold reader answers three questions from the brief alone: what
     does the client want, what can they afford, what could go wrong.
 

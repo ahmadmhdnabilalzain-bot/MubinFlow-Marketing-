@@ -36,8 +36,8 @@ definitions in the measurement pack, file unit-economics); target no
 more than a third of it for a lead-to-customer path of weeks, no more than a
 half where repeat purchase is strong [judgment]. Then convert to cost
 per lead by multiplying by the lead-to-customer rate the client
-reports. If the client cannot report that rate, say so in the brief
-and use the sector range only as an assumption, labelled.
+reports. If the client cannot report that rate, it is "Not known:" in
+the brief and asked; no sector range stands in for it.
 
 ## Worked examples (fictional clients)
 
@@ -117,7 +117,7 @@ change that would make the enquiry viable, and a date to revisit.
 ## Failure modes
 
 - Accepting a ratio because the client said "we can raise it later".
-  Write the assumption into the brief.
+  Ask for the new figure and size on that.
 - Counting the whole budget as media when the client expects it to
   cover production or tools. Ask what the figure includes.
 - Mixing currencies or VAT-inclusive and VAT-exclusive figures. Ask,

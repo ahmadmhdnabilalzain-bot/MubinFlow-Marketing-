@@ -10,7 +10,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { coverageFaults, briefItemsOf } from './lib/brief-coverage.mjs';
-import { orderContext } from './lib/order-context.mjs';
 import { goReason } from './lib/picture-go.mjs';
 import { expectedOf, guardFaults } from './lib/site-guard.mjs';
 import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
@@ -21,18 +20,31 @@ import { spendProblems } from './lib/spend-rule.mjs';
 import { gatedFetch, readUsage, withUsage } from './lib/usage.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 
-const ORDER = JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8'));
 const LIVE = ['MubinFlow - Insurance Brokers', 'MubinFlow - Marketing',
   'MubinFlow - Projects'];
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'own-'));
+/** A made-up own-site order: its brief names the three live products,
+ * and the owner's picture go is for this order only. */
+const ID = 'made-up-own-site';
+const brief = path.join(tmp(), 'client-brief.json');
+fs.writeFileSync(brief, JSON.stringify({ body: {
+  snapshot: { business: 'Pages: Home, Contact.' },
+  offerAndSalesProcess: { heroStock: LIVE.map((product) =>
+    ({ product, inStock: true })) } } }));
+const intake = path.join(path.dirname(brief), 'intake.json');
+fs.writeFileSync(intake, '{}');
+const ORDER = { orderId: ID, client: ID, ownSite: true, job: 'agency-only',
+  sector: 'software', intake: { file: intake },
+  languages: ['en', 'ar'], signed: ['website-concept'],
+  records: [{ artifact: 'client-brief', files: [brief] }],
+  spend: { pictures: { model: 'nano_banana_3', order: ID } } };
 
-test('5bi: the amended order holds three live products', () => {
+test('5bi: the order holds the three live products of its brief', () => {
   assert.deepEqual(suiteRecordOf(ORDER).live, LIVE);
 });
 
 test('5bi: the Projects summary reaches our own site only', () => {
-  assert.match(orderContext(ORDER), /product source \(projects/);
+  assert.match(ownProductBlock(ORDER), /product source \(projects/);
   assert.equal(ownProductBlock({ ownSite: false }), '');
 });
 
@@ -106,13 +118,13 @@ test('5bi: the live step refuses a build without Projects', () => {
 });
 
 const GO = ORDER.spend.pictures;
-const ON = { job: 'INT-x', order: 'mubinflow-ae-site', provider: 'fal' };
+const ON = { job: 'INT-x', order: ID, provider: 'fal' };
 const NANO = 'google/nano-banana-3/edit';
 
 test('5bj: the go is Nano Banana 3 on this order, and nothing else',
   () => {
     assert.deepEqual(GO, { model: 'nano_banana_3',
-      order: 'mubinflow-ae-site' });
+      order: ID });
     assert.equal(goReason(GO, { ...ON, model: NANO }), null);
     assert.match(goReason(GO, { ...ON, model: 'fal-ai/veo3/image-to-video' }),
       /no film/);
@@ -148,16 +160,16 @@ const call = async (model, orderId) => {
 };
 
 test('5bj: the paid gateway sends Nano Banana 3 for this order', async () => {
-  const c = await call(NANO, 'mubinflow-ae-site');
+  const c = await call(NANO, ID);
   assert.equal(c.why, undefined);
   assert.equal(c.sent, 1);
 });
 
 test('5bj: the paid gateway refuses the rest before it sends', async () => {
   for (const [model, order, why] of [
-    ['fal-ai/flux/dev', 'mubinflow-ae-site', /no other model/],
+    ['fal-ai/flux/dev', ID, /no other model/],
     [NANO, 'another-order', /does not cover order another-order/],
-    ['fal-ai/kling-video/v2/image-to-video', 'mubinflow-ae-site',
+    ['fal-ai/kling-video/v2/image-to-video', ID,
       /no film|picture go/],
   ]) {
     const c = await call(model, order);
@@ -177,14 +189,10 @@ test('5bj: spend refuses a picture model that is not on the list', () => {
 
 const flow = (...args) => spawnSync(process.execPath,
   ['tools/visual-flow.mjs', ...args], { encoding: 'utf8' });
-const orderCopy = () => {
-  const dir = tmp();
-  fs.cpSync('jobs/fixtures-own-site', dir, { recursive: true });
-  return path.join(dir, 'order.json');
-};
 
 test('5bj: a later spend rule keeps the picture go', () => {
-  const file = orderCopy();
+  const file = path.join(tmp(), 'order.json');
+  fs.writeFileSync(file, JSON.stringify(ORDER));
   const run = flow('spend', file, '--no-cap', '--by', 'owner',
     '--said', 'no limit');
   assert.equal(run.status, 0, run.stderr);
@@ -192,14 +200,14 @@ test('5bj: a later spend rule keeps the picture go', () => {
 });
 
 test('5bi: the build refuses a site without Projects', () => {
-  const file = orderCopy();
-  const dir = path.dirname(file);
-  fs.rmSync(path.join(dir, 'build'), { recursive: true, force: true });
+  const dir = tmp();
   twoProductSite(dir);
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, JSON.stringify(ORDER));
   const rec = path.join(dir, 'rec.json');
   fs.writeFileSync(rec, JSON.stringify({ kind: 'make',
     role: 'web-developer', buildDir: 'build',
-    origin: 'https://mubinflow.ae' }));
+    origin: 'https://made-up.example' }));
   const run = flow('build', file, rec);
   assert.match(run.stdout, /no page was built for MubinFlow - Projects/);
 });

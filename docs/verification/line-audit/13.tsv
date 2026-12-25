@@ -12,7 +12,7 @@ skills/account-manager/checklists/recommendation-checks.md	45	293d12e233bf	-	0	S
 skills/account-manager/checklists/signoff-assessment-social.md	43	7ea1a321155d	-	0	Signs a social assessment only on observed, sourced findings.
 skills/account-manager/checklists/strategy-review.md	55	193297968a90	-	0	Signs research, strategy and roadmap when evidence, fit and risk pass.
 skills/account-manager/examples/account-plan-daleel.md	112	019726aeb66b	d3f423e07936	5	Shows an account plan with health, stakeholders, growth and renewal dates.
-skills/account-manager/examples/agency-recommendation-rimal.md	165	e4333eb66fda	c3b5fced0c9e	6	Models a recommendation offering two packages, with honest limits and access.
+skills/account-manager/examples/agency-recommendation-rimal.md	154	ed314757f987	ded5059bd43f	1	Models a recommendation offering two packages, with honest limits and access.
 skills/account-manager/examples/client-update-sahaab.md	69	a967439c2175	-	0	Shows a written weekly update with decisions, progress, results and owners.
 skills/account-manager/examples/escalation-rimal.md	85	67d3a94cfe9f	d9606c78b40b	7	Shows a red escalation: impact, words sent, options, redo at no charge.
 skills/account-manager/examples/motion-choice.md	29	abcda89f0dfd	-	0	Records the motion style the client chose and who builds it.
@@ -24,7 +24,7 @@ skills/account-manager/frameworks/account-health-metrics.md	155	e5da08e2eff8	bc2
 skills/account-manager/frameworks/approvals-trail.md	90	2310647eebf7	36d687361b27	3	Sets what silence approves and how every client decision is recorded.
 skills/account-manager/frameworks/bad-news-recovery.md	139	a6430cfba56b	255ab4d222aa	3	Tells bad news same day with impact, free redo and prevention.
 skills/account-manager/frameworks/bilingual-memo.md	270	ee56766f98e4	cbd68213b34e	12	Shapes a one-decision memo in English and Arabic with matching figures.
-skills/account-manager/frameworks/client-context.md	138	3ba5d8efa900	5eefb16131e4	3	Keeps one dated, sourced fact file per client for every agent.
+skills/account-manager/frameworks/client-context.md	138	146eeef05ae4	164cf87e04a1	3	Keeps one dated, sourced fact file per client for every agent.
 skills/account-manager/frameworks/commercial-basics.md	136	b38e85993eb2	ca32c96f1ba5	7	Explains fixed pay-first pricing, invoices, IP and an unpaid order.
 skills/account-manager/frameworks/communication-cadence.md	90	fd3ea5f11c59	4c44c174fcb5	6	Fixes written channels, reply windows and how voice notes are recorded.
 skills/account-manager/frameworks/estimate-and-phase.md	103	668d09412726	602799ad65a5	6	Sizes work in hours and phases without ever making a price from them.
@@ -86,12 +86,12 @@ skills/account-manager/playbooks/team-leadership.md	103	618a6dbb7414	6de2c6fcd30
 skills/account-manager/playbooks/weekly-meeting.md	86	eda23dff7ddc	c52b9a640292	3	Sends a one-page weekly written update led by the decisions needed.
 skills/account-manager/sources.md	822	30ce41b97093	-	0	Records each source the pack cites, with what it supports.
 skills/account-manager/templates/account-plan.md	77	ed2df9c95435	86f596237739	2	Shapes the internal health, commercial and growth plan per client.
-skills/account-manager/templates/agency-recommendation.md	140	76faafcc6865	aafaeb4d94b2	1	fill the recommendation document the client chooses a package from
+skills/account-manager/templates/agency-recommendation.md	131	9028f7a54cd3	ca880171770e	1	fill the recommendation document the client chooses a package from
 skills/account-manager/templates/client-update.md	102	9d17fb79e053	a562044675f4	0	Shapes the written weekly update, stream table and correction notice.
 skills/account-manager/templates/escalation.md	91	f49c980ea024	4768f2476384	1	Shapes a one-page internal note with impact, options and the ask.
 skills/account-manager/templates/request-routing.md	73	69c68dcceb2d	5e5b001f9b87	1	Shapes a no-price record of where a client request goes and why.
 skills/account-manager/templates/website-brief.md	72	37781f51b64c	-	0	Shapes the single brief for a whole website with goals and pages.
-skills/account-manager/templates/website-motion-choice.md	44	38e3074882c1	-	1	Records whether the client chose static, 3D or animated motion.
+skills/account-manager/templates/website-motion-choice.md	46	38e3074882c1	cb2976ce2c02	1	Records the motion choice the client made before payment.
 skills/account-manager/templates/work-request.md	58	f59c2f3abfcf	-	0	Shapes an internal brief from a client request with scope check.
 skills/account-manager/tools.md	91	ee0e9b76db86	-	0	Says which tools hold records and that messages go by app and email.
 skills/account-manager/uae.md	133	665b237c7e1b	c9d028b71940	2	Gives UAE calendar, hierarchy, language and data rules for accounts.

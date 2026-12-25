@@ -63,7 +63,20 @@ async function replayProblems(store) {
 const EDITED = new Map([['lab/w-flow-make/order.json.store',
   /fails its checksum/]]);
 
-const stores = storesIn(root).map((s) => path.relative(root, s)).sort();
+// The first trial order and its frozen copy are not replayed: their
+// briefs hold "assumed" answers, which no brief may hold any more
+// (5dp), and both go whole with the clean-up (5do). The made-up order
+// is replayed in their place.
+const GOES = new Set(['jobs/mubinflow-ae-site/order.json.store',
+  'jobs/fixtures-own-site/order.json.store']);
+const MADE_UP = 'jobs/fixtures/site-order-awaiting-brief/order.json.store';
+
+const stores = storesIn(root).map((s) => path.relative(root, s))
+  .filter((s) => !GOES.has(s)).sort();
+
+test('schema change: the made-up order is replayed', () => {
+  assert.ok(stores.includes(MADE_UP));
+});
 
 test('a log in segments is one client', () => {
   assert.deepEqual(clientsOf(['a.jsonl', 'a.0002.jsonl', 'b-1.jsonl']),

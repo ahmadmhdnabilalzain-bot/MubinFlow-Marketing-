@@ -8,9 +8,7 @@ settings). The brief starts once the intake is
 stored and the set-up is whole. A budget, a baseline, a rate, a target
 or a date may still be absent: write "Not known:", what would make it
 known and who is asked; never zero, never a placeholder.
-A goal number, date, ceiling or media budget the client has not
-given may instead be assumed, with its basis and a dated source: read
-[the assumed path](../frameworks/assumed-path.md) first. Record, in
+Never fill one in for the client, by estimate or benchmark. Record, in
 section 8, whether each hero product is in stock, with source and date.
 Write the business in section 1 as a short paragraph.
 Output: `client-brief` using
@@ -71,7 +69,7 @@ Output: `client-brief` using
    drives revenue; the offer's eligibility, limits and commercial
    terms; the client's position against competitors and the category's
    conventions; reputation and strategic priorities; and the claims
-   the client forbids. Each is stated, observed or assumed; where the
+   the client forbids. Each is stated or observed; where the
    intake is silent, write "Not known:" and the question that finds it
    (ask once, through the account manager).
    Read `site_survey` (`accounts`, then `profile` of each) before you
@@ -120,7 +118,7 @@ Output: `client-brief` using
   section 5; do not soften it to keep the client comfortable.
 - A section cannot be filled: write "Not known:" with how it will
   be found and who is asked; never delete the section. Ask once if
-  work depends on it, otherwise record the assumption and continue.
+  work depends on it.
 
 ## Quality gate
 
@@ -140,6 +138,6 @@ Effort: 3 to 4 hours after the intake is read.
 ## Choosing
 
 - Complete intake: write the brief in one pass.
-- Missing numbers: use the [assumed path](../frameworks/assumed-path.md).
+- Missing numbers: "Not known:" and one question for each.
 - Conflicting statements: record both and ask one clarifying question.
 - Regulated claims: mark each claim "needs permit holder".

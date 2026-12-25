@@ -1,0 +1,67 @@
+{
+ "envelope": {
+  "artifact": "client-brief",
+  "client": "nakhla-site",
+  "version": 1,
+  "date": "2026-12-01",
+  "author": "client-onboarding",
+  "status": "signed-off",
+  "builtFrom": [],
+  "reviews": [],
+  "signOff": {
+   "by": "account-manager",
+   "date": "2026-12-01"
+  },
+  "openItems": [],
+  "handOff": [],
+  "clientApproval": {
+   "name": "Mariam",
+   "role": "Owner",
+   "date": "2026-12-01",
+   "proof": "typed Confirmed"
+  }
+ },
+ "body": {
+  "sectorWords": "We build booking and stock software in Sharjah.",
+  "sector": "software",
+  "snapshot": {
+   "legalName": "Nakhla Software LLC",
+   "tradeName": "Nakhla",
+   "zone": "mainland",
+   "address": "Al Majaz, Sharjah",
+   "website": "nakhla.example",
+   "business": "Two systems for UAE shops and clinics: stock and bookings",
+   "markets": [
+    "Sharjah",
+    "Dubai"
+   ],
+   "customerLanguages": [
+    "ar",
+    "en"
+   ],
+   "serviceLines": [
+    "Website"
+   ]
+  },
+  "offerAndSalesProcess": {
+   "heroStock": [
+    {
+     "product": "Nakhla - Stock",
+     "inStock": true
+    },
+    {
+     "product": "Nakhla - Bookings",
+     "inStock": true
+    }
+   ],
+   "enquiryChannels": [
+    "phone",
+    "whatsapp"
+   ]
+  },
+  "customers": {
+   "idealCustomerWho": "Owners of small shops and clinics",
+   "idealCustomerWhere": "Sharjah and Dubai"
+  }
+ }
+}

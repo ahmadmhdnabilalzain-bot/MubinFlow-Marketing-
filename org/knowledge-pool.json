@@ -660,67 +660,67 @@
  "segments": {
   "website/studies": {
    "files": 2637,
-   "bytes": 14804393
+   "bytes": 14804395
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10655130
+   "bytes": 10655153
   },
   "social-content/studies": {
    "files": 2373,
-   "bytes": 12254282
+   "bytes": 12254305
   },
   "social-campaigns/studies": {
    "files": 2468,
-   "bytes": 12753626
+   "bytes": 12753649
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327854
+   "bytes": 10324665
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618178
+   "bytes": 5615045
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770633
+   "bytes": 9767500
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062444
+   "bytes": 6059311
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855086
+   "bytes": 9851953
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9570044
+   "bytes": 9566911
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 394775
+   "bytes": 394516
   },
   "logo-and-identity/order-steps": {
    "files": 29,
-   "bytes": 204863
+   "bytes": 204880
   },
   "social-content/order-steps": {
    "files": 46,
-   "bytes": 354956
+   "bytes": 354973
   },
   "seo-geo/order-steps": {
    "files": 18,
-   "bytes": 135290
+   "bytes": 135307
   },
   "social-campaigns/order-steps": {
    "files": 39,
-   "bytes": 276504
+   "bytes": 276521
   },
   "pictures-and-video/order-steps": {
    "files": 32,
-   "bytes": 234585
+   "bytes": 234602
   },
   "website/rules": {
    "files": 32,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
-   "bytes": 4904296
+   "bytes": 4904319
   },
   "seo-geo/studies": {
    "files": 712,
-   "bytes": 4065194
+   "bytes": 4065217
   },
   "social-content/rules": {
    "files": 33,
@@ -748,27 +748,27 @@
   },
   "website/review-bar": {
    "files": 275,
-   "bytes": 1467992
+   "bytes": 1467986
   },
   "logo-and-identity/review-bar": {
    "files": 243,
-   "bytes": 1362716
+   "bytes": 1362710
   },
   "social-content/review-bar": {
    "files": 269,
-   "bytes": 1457301
+   "bytes": 1457295
   },
   "seo-geo/review-bar": {
    "files": 250,
-   "bytes": 1408775
+   "bytes": 1408769
   },
   "social-campaigns/review-bar": {
    "files": 278,
-   "bytes": 1493193
+   "bytes": 1493187
   },
   "pictures-and-video/review-bar": {
    "files": 260,
-   "bytes": 1437478
+   "bytes": 1437472
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -11778,9 +11778,9 @@
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
      "Version 2, 2026-12-11 (round 58 finishing pass:...",
-     "be1b7bfcc2cf68d6",
+     "fdea0a9778197c8f",
      "craft",
-     14041
+     13918
     ],
     "skill-matrix-colour-grading.md": [
      "Skill matrix: the film editor",
@@ -12151,9 +12151,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "ed314757f98736a4",
+      "ded5059bd43f5656",
       "studies",
-      7603
+      7518
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",
@@ -12237,9 +12237,9 @@
      "client-context.md": [
       "One client context: the file every agent reads...",
       "We hold no meetings, calls or visits with clien...",
-      "146eeef05ae40bb8",
+      "164cf87e04a1f943",
       "craft",
-      5413
+      5488
      ],
      "commercial-basics.md": [
       "Framework: commercial basics for the Account Ma...",
@@ -12674,9 +12674,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "9028f7a54cd354c4",
+      "ca880171770eb331",
       "craft",
-      6219
+      5825
      ],
      "client-update.md": [
       "Template: client-update",
@@ -12709,9 +12709,9 @@
      "website-motion-choice.md": [
       "Template: website-motion-choice",
       "The client picks one of three for the website (...",
-      "38e3074882c19499",
+      "cb2976ce2c02efaa",
       "craft",
-      1664
+      1801
      ],
      "work-request.md": [
       "Template: work-request",
@@ -14834,24 +14834,24 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "871a619432f1aa8b",
+     "9d071ab57054d39d",
      "craft",
-     13583
+     13512
     ],
     "checklists": {
      "onboarding-metrics.md": [
       "Checklist: onboarding metrics, service levels a...",
       "Verified: 2026-12-10. Use to run onboarding as...",
-      "1973bb9bb1c36260",
+      "f4cc9f09a5d826aa",
       "review-bar",
-      4619
+      4620
      ],
      "pre-handoff.md": [
       "Checklist: pre-handoff",
       "Run before sending the brief, access checklist...",
-      "b83cdb704c0c36c3",
+      "c9e45dff0b3d53b5",
       "review-bar",
-      2001
+      1994
      ],
      "signoff-review.md": [
       "Checklist: sign-off review for the account manager",
@@ -14900,9 +14900,9 @@
      "noor-bakery-plain-intake.md": [
       "Example: a plain-word intake (Noor, Jabal, Mina...",
       "Invented clients. Intake agent's work on four n...",
-      "f04db57169d41875",
+      "b89ad45b8a6c3ea2",
       "studies",
-      2111
+      2157
      ],
      "property-permit-ask-worked.md": [
       "Example: the permit ask and the hold for Wadi H...",
@@ -14928,16 +14928,16 @@
      "sahaab-client-brief.md": [
       "Client brief (`client-brief`)",
       "the clinic came by one",
-      "538262c7b57a0821",
+      "df7bd2b3cd77f818",
       "order-steps",
-      10142
+      10163
      ],
      "takeover-worked.md": [
       "Example: takeover baseline for Rumman Pet Suppl...",
       "Date: Monday 14 December 2026. Rumman Pet Suppl...",
-      "beb0693c0aecd4ca",
+      "36c054991433bbbc",
       "studies",
-      3869
+      3912
      ],
      "tharwa-triage.md": [
       "Example: triage note for Tharwa Advisory (ficti...",
@@ -14962,13 +14962,6 @@
       "craft",
       7119
      ],
-     "assumed-path.md": [
-      "The assumed path: a truthful brief that does no...",
-      "Verified: 2026-12-11.",
-      "1b277697ae1e3718",
-      "craft",
-      4104
-     ],
      "brand-asset-inventory.md": [
       "Brand asset inventory",
       "Use when you audit what brand material exists b...",
@@ -14986,9 +14979,9 @@
      "competitors-and-customers.md": [
       "Capturing competitors and the ideal customer",
       "Use at discovery and when writing sections 6 an...",
-      "7b0cf888a28670c9",
+      "149907e4dc1e6f57",
       "craft",
-      3796
+      3812
      ],
      "data-protection-at-intake.md": [
       "Data protection at intake",
@@ -15014,16 +15007,16 @@
      "goal-and-ceiling.md": [
       "Restating a goal: number, ceiling and lead defi...",
       "Use when a client states a business goal and yo...",
-      "5aa01e9ccbd0b8f7",
+      "640765042396c074",
       "craft",
-      4027
+      4029
      ],
      "handoff-quality.md": [
       "Hand-off quality",
       "Use before handing on the `client-brief` and `o...",
-      "acc395f95859a8b6",
+      "bbd0749eb784f95d",
       "order-steps",
-      2516
+      2533
      ],
      "media-source-per-piece.md": [
       "Media source for each piece, and the field-work...",
@@ -15039,12 +15032,19 @@
       "craft",
       5571
      ],
+     "open-fields-and-stock.md": [
+      "Open fields and stock",
+      "Verified: 2026-12-25.",
+      "e0d6ecdd884b9b0f",
+      "craft",
+      1291
+     ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "0ea1d4310879c4db",
+      "c3e4b64a0ac6a43a",
       "craft",
-      5241
+      5282
      ],
      "platform-access-models.md": [
       "Platform access models",
@@ -15063,9 +15063,9 @@
      "qualification-and-budget-ratios.md": [
       "Budget ratios and fit",
       "Use when an enquiry arrives, when a goal and a...",
-      "046c3f1a4fa3ad96",
+      "32dabae5ee589d7a",
       "craft",
-      6837
+      6840
      ],
      "question-banks.md": [
       "Question banks",
@@ -15077,9 +15077,9 @@
      "question-design.md": [
       "Question design",
       "Use when you write or run any intake question....",
-      "15e60cee0c8fc1d6",
+      "dc6d085a32610ae2",
       "craft",
-      3695
+      3705
      ],
      "risk-flags.md": [
       "Onboarding risk flags",
@@ -15140,9 +15140,9 @@
      "stakeholder-map.md": [
       "Framework: stakeholder and approver map",
       "Verified: 2026-12-10. Use at intake, before the...",
-      "6ee3cc9a80e5f5b3",
+      "0f8072cdfd30a2c5",
       "craft",
-      7755
+      7736
      ]
     },
     "g1-index.md": [
@@ -15358,9 +15358,9 @@
      "discovery-interview.md": [
       "Playbook: read the intake and list what it must...",
       "Trigger: the client has submitted the intake sc...",
-      "50cf00e69728f083",
+      "5594999f1a412a62",
       "craft",
-      5883
+      5750
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
@@ -15414,9 +15414,9 @@
      "takeover-baseline.md": [
       "Playbook: the takeover baseline and the return...",
       "Verified: 2026-12-11. Trigger: a client moves f...",
-      "5658b6b631e3f2f7",
+      "99c7be709939046c",
       "craft",
-      6101
+      6144
      ],
      "triage-qualify-enquiry.md": [
       "Playbook: triage and qualify an enquiry",
@@ -15435,9 +15435,9 @@
      "write-client-brief.md": [
       "Playbook: write the client brief",
       "Trigger: the intake is read and its questions l...",
-      "0997dcf1b148f0b2",
+      "10960ba4b0ce9cef",
       "order-steps",
-      7977
+      7776
      ]
     },
     "sources.md": [
@@ -15458,9 +15458,9 @@
      "client-brief.md": [
       "Client brief (`client-brief`)",
       "Producer: client-onboarding. A line marked Opti...",
-      "a36edb8914769db0",
+      "6814f9cecd92c608",
       "order-steps",
-      9239
+      9143
      ],
      "onboarding-pack.md": [
       "Onboarding pack (`onboarding-pack`)",
@@ -15480,9 +15480,9 @@
     "uae.md": [
      "The UAE angle for client onboarding",
      "Verified: 2026-12-06. What changes in intake an...",
-     "d518a26af131f086",
+     "f5d57da5d1ffa05f",
      "craft",
-     9893
+     9914
     ]
    },
    "colour-grading": {
@@ -26387,7 +26387,7 @@
      "plan-and-field-work-checks.md": [
       "Checks: the plan fits the business",
       "Run before signing a package or a quotation for...",
-      "3ea77de98f50441a",
+      "deb31866f5dd7719",
       "review-bar",
       1484
      ],
@@ -26431,9 +26431,9 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "21da0aac1ddc22d5",
+      "5a316d6f67edaf77",
       "studies",
-      2707
+      2705
      ]
     },
     "frameworks": {
@@ -28004,9 +28004,9 @@
      "derive-the-plan.md": [
       "Derive the plan from the business",
       "Verified: 2026-12-14 (method file; the Choosing...",
-      "0dc18eaf6aff5cad",
+      "28fae35c4431a62c",
       "craft",
-      4545
+      4561
      ],
      "emerging-channels.md": [
       "Judging emerging and specialist channels",
@@ -33627,7 +33627,7 @@
      "rubric-by-deliverable.md": [
       "Rubric by deliverable",
       "Generated by `node tools/gen-deliverable-rubric...",
-      "670f23651c4bda22",
+      "086aeb1936c3cc4f",
       "review-bar",
       5106
      ],

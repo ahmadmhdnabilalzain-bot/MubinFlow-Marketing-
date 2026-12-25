@@ -1,0 +1,68 @@
+{
+ "status": "ready",
+ "shown": [
+  "card-p-1",
+  "card-b-1"
+ ],
+ "kept": [
+  {
+   "id": "card-p-1",
+   "lens": "product-led",
+   "total": 21,
+   "filled": {
+    "id": "card-p-1",
+    "lens": "product-led",
+    "idea": "One counter, two jobs: stock and diary",
+    "firstScreen": {
+     "$lines": [
+      "The real stock home screen left, the diary screen right,",
+      "name above"
+     ]
+    },
+    "headline": "Software for your shop shelves and your diary",
+    "lead": {
+     "$lines": [
+      "Nakhla - Stock and Nakhla - Bookings: two systems for UAE",
+      "shops and clinics."
+     ]
+    },
+    "look": "Sand ground, dark green headline, fine grain",
+    "motion": {
+     "$lines": [
+      "Arrival: nothing, phone same. Pointer: nothing, phone same.",
+      "Hover: nothing, phone same. Press: nothing, phone same."
+     ]
+    },
+    "suits": "live-3d",
+    "sectorPattern": "suite-first: a visitor expects both systems first"
+   }
+  },
+  {
+   "id": "card-b-1",
+   "lens": "brand-led",
+   "total": 21,
+   "filled": {
+    "id": "card-b-1",
+    "lens": "brand-led",
+    "idea": "A day that opens ready",
+    "firstScreen": "A wide morning diary screen with the name top left",
+    "headline": "Open the day already sorted",
+    "lead": {
+     "$lines": [
+      "Nakhla - Bookings and Nakhla - Stock show the day before it",
+      "starts."
+     ]
+    },
+    "look": "Sand ground, soft shadow",
+    "motion": {
+     "$lines": [
+      "Arrival: nothing, phone same. Pointer: nothing, phone same.",
+      "Hover: nothing, phone same. Press: nothing, phone same."
+     ]
+    },
+    "suits": "live-3d",
+    "sectorPattern": "proof-wall: screens before claims"
+   }
+  }
+ ]
+}

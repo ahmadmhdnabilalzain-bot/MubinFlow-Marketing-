@@ -298,7 +298,7 @@
  {"dir":"examples","files":[
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"h6dd950fc65",
+   "hash":"hedc45d28bd",
    "tags":[
    "pages","arabic","client","product","order","store","owner","paid"
   ],"sections":[
@@ -311,11 +311,10 @@
    [101,2,"Tiers"],
    [121,2,"What is measured"],
    [127,2,"What we advise against"],
-   [135,2,"What we assumed"],
-   [138,2,"Questions for you"],
-   [145,2,"The choice"],
-   [149,2,"Open items"],
-   [153,2,"Hand-off"]
+   [135,2,"Questions for you"],
+   [142,2,"The choice"],
+   [146,2,"Open items"],
+   [150,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
@@ -511,7 +510,7 @@
   ]},
   {"file":
    "client-context.md",
-   "hash":"h19a2087c5c",
+   "hash":"hf9eb39f04d",
    "tags":[
    "client","file","claims","every","dates","agent","fill","account"
   ],"sections":[
@@ -1404,7 +1403,7 @@
  {"dir":"templates","files":[
   {"file":
    "agency-recommendation.md",
-   "hash":"h77001a4de2",
+   "hash":"hf785c3193b",
    "tags":[
    "client","line","price","tiers","assessments","choice","name","reads"
   ],"sections":[
@@ -1450,7 +1449,7 @@
   ]},
   {"file":
    "website-motion-choice.md",
-   "hash":"h505782a4e9",
+   "hash":"h052d3f38fb",
    "tags":[
    "client","yyyy-mm-dd","choice","made","film","name","asked","owner"
   ],"sections":[

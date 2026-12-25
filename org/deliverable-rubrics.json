@@ -113,7 +113,7 @@
         "access-checklist", "work-request"],
       "aspects": [
         [40, "Stands alone", "a maker can work from it and ask nothing"],
-        [30, "Client's words", "facts are theirs or marked assumed"],
+        [30, "Client's words", "facts are theirs or read Not known"],
         [30, "Testable", "what done looks like can be checked"]] }
   },
   "clientFacing": ["agency-recommendation",
