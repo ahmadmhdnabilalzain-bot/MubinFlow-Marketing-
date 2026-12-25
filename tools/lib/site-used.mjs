@@ -17,7 +17,7 @@ const ASK = /own sentence for (.+?): what you took/;
 const ASKINGS = 3;
 const CLIENT_GIVEN = new Set(['client-brief']);
 
-const shown = (body) => {
+export const shown = (body) => {
   const text = JSON.stringify(body);
   return text.length <= TALK_CHARS ? text
     : `${text.slice(0, TALK_CHARS)}\n[cut here: ${text.length} `
@@ -141,14 +141,11 @@ const taskOf = (artifact, document, sources) =>
   + `\n\n## your ${artifact}\n${shown(document.body)}\n\n${
     sources.map((s) => `## ${s.at}\n${s.text}`).join('\n\n')}`;
 
-/** `{ rows }` for the hand-in (none where the refusal asks for none), or
+/** `{ rows }`, one for each source in the producer's words, or
  * `{ hold }`: why the work waits, written on the order. */
-export async function usedRows(ctx, w, artifact, agent, faults, document) {
-  const found = ASK.exec(faults.join(' '));
-  if (!found) return { rows: [] };
-  const names = found[1].split(', ');
-  const sources = [];
-  for (const at of names) sources.push(await sourceOf(w, at));
+export async function producerSays(ctx, artifact, agent, document,
+  sources) {
+  const names = sources.map((s) => s.at);
   const got = await spoken(ctx, agent, artifact, names,
     taskOf(artifact, document, sources));
   const tell = `for the Account Manager: ${agent}`;
@@ -179,4 +176,14 @@ export async function usedRows(ctx, w, artifact, agent, faults, document) {
     rows.push({ ref: { artifact: name, version }, words });
   }
   return { rows };
+}
+
+/** The same for a hand-in the host refused for want of those rows; no
+ * rows where the refusal asks for none. */
+export async function usedRows(ctx, w, artifact, agent, faults, document) {
+  const found = ASK.exec(faults.join(' '));
+  if (!found) return { rows: [] };
+  const sources = [];
+  for (const at of found[1].split(', ')) sources.push(await sourceOf(w, at));
+  return producerSays(ctx, artifact, agent, document, sources);
 }

@@ -2,6 +2,7 @@
 // each, the fact reader, and a failed picture tried again alone, at most
 // PICTURE_TRIES times in all; then the step is held with the reasons.
 // Passed pictures are never made again, and every answer is journalled.
+import { cardSay, cardsSource } from './card-say.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
@@ -99,6 +100,9 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
   const shown = cards.map((x) => x.id);
   const talks = cards.flatMap((x) => talksAt(path.join(i.out,
     `talks-${x.id}.json`)).talks);
+  const why = await cardSay({ file, deps, jobNumber }, 'card-preview',
+    WRITER, summary, cardsSource(file));
+  if (why) return { ok: false, code: 'failed', message: why };
   fileStep(file, 'card-preview', { role: WRITER, files: [doc], talks,
     costUsd: summary.costUsd }, { pictures: shown.length,
     shortlist: shown });
