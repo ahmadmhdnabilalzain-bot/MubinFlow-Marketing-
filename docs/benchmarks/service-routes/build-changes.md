@@ -187,8 +187,8 @@ in `packages/contract/src/` (by `npm run gen:org`).
 ## 8. Decisions the lead closes before the build (with a lean)
 
 1. Option B (routes) over option A: yes (overview s3).
-2. Logo designer and business-kit report to the creative
-   director: yes.
+2. The Brand Identity Designer, business kit included, reports to the
+   creative director: yes.
 3. Sold rounds: five concept routes + two refinements (logo), two
    rounds (profile, website): yes [judgment].
 4. Hosting plan, domain and renewal paid by the client direct: yes.

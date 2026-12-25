@@ -120,7 +120,7 @@ the piece does after the meeting and design that side first.
   (`full-of-luck-club.md` does this for another pair of scripts).
 - Never stretch or letter-space Arabic to match a Latin line; change
   the size or the layout.
-- Arabic lettering for a name is drawn by the logo designer or set in
+- Arabic lettering for a name is drawn by the Brand Identity Designer or set in
   a licensed face; it is not typed in a system font beside a drawn
   Latin mark.
 - Keep numerals and phone formats the same on both sides.

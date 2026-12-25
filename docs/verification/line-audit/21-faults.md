@@ -40,7 +40,8 @@ Each entry: file, line as read, what it said, what it says now, why.
   the lines below.
 - `skills/copywriter/tools.md` line 76. Said: templates created and submitted
   with no advice mark. Now: advice only; the client submits. Why: 4uf.
-- `skills/copywriter/tools.md` line 98. Said: our CRM Specialist sets headers.
+- `skills/copywriter/tools.md` line 98. Said: our Conversion Specialist sets
+  headers.
   Now: the client's tool does; we advise. Why: 4uf.
 - `skills/copywriter/tools.md` line 145. Said: 30 looks a task at a rival's
   website. Now: the code stops at 300. Why: loop-guards.ts, 4za.

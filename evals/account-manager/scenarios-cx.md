@@ -15,7 +15,7 @@ Task: pick the stronger, say why, and say what is still missing.
 
 ## Scenario C2: a specialist asks the client again
 
-The strategist, the social manager and the CRO specialist each message
+The strategist, the social manager and the Conversion Specialist each message
 Sahaab Skin Clinic for the same list of banned claims. Candidate A: the
 Account Manager forwards all three questions. Candidate B: reads the
 client-context file, answers from Off limits, sends the client one

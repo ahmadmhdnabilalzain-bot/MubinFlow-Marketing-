@@ -61,7 +61,7 @@ consent state, approved copy.
 - Client asks for a countdown, forced trial auto-renewal or a hidden
   cancel link: refuse and explain
   ([refused practices](../frameworks/refused-practices.md)); the
-  CRO specialist's pack holds the page-side rule.
+  Conversion Specialist's pack holds the page-side rule.
 
 ## Quality gate
 

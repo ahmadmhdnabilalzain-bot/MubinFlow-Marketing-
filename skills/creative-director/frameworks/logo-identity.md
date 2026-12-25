@@ -5,8 +5,9 @@ Verified: 2026-12-06
 ## When to use it
 
 Use it when judging a logo or the system around it. The logo craft
-(routes, drawing, tests, files, minimum sizes) is owned by the Logo
-Designer: see logo designer (`skills/logo-designer/SKILL.md`). Skip it
+(routes, drawing, tests, files, minimum sizes) is owned by the Brand
+Identity Designer: see Brand Identity Designer
+(`skills/logo-designer/SKILL.md`). Skip it
 for campaign lock-ups that borrow an existing logo.
 
 ## Logo principles
@@ -65,7 +66,7 @@ under the 3:1 non-text rule [S2].
 
 ## Calligraphy and Arabic logotypes
 
-- A calligraphic logotype is drawn, not typed: the Logo Designer
+- A calligraphic logotype is drawn, not typed: the Brand Identity Designer
   draws letterforms in the manner of a studied style
   (Arabic lettering (`skills/logo-designer/frameworks/arabic-lettering.md`)).
 - Test legibility with the machine stranger test; if the name is not
@@ -210,7 +211,7 @@ five veins to one.
 - Symbol and wordmark with a small master: fits a brand with an app, a
   sign and an avatar; brief the small form from the start.
 - Monogram: fits a long name or a two-script name that needs a compact
-  mark (see the logo designer's monograms).
+  mark (see the Brand Identity Designer's monograms).
 - Calligraphic Arabic logotype: fits heritage and display; it needs a
   small form; say "drawn in the manner of" a style.
 - Redesign vs refresh vs keep: a new order makes a new mark; keep or

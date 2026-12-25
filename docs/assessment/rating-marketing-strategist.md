@@ -177,7 +177,7 @@ A person covers each, as set in `agents/marketing-strategist/agent.md`
   - skills/ecommerce/retention.md
   - skills/measurement/funnel-metrics.md
 - Why: cohort and flywheel views exist, but no lifecycle strategy
-  file; WhatsApp, email and SMS design lies with the CRM specialist.
+  file; WhatsApp, email and SMS design lies with the Conversion Specialist.
 
 ### 15. Funnel and conversion diagnosis
 - Rating: Partial

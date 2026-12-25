@@ -12,7 +12,7 @@ of `org/runtime.json`. No 1 / 0.9 on text. Re-count a run when its
 playbook changes size.
 
 ## Logo and identity: runs, USD
-- Logo Designer: open the job 0.354; read the field 0.479; write
+- Brand Identity Designer: open the job 0.354; read the field 0.479; write
   the concepts 0.540; build three, show two 0.946; test sheet 0.411;
   present the routes 0.499; accept and build 0.337; short
   guidelines 0.435; hand over 0.389. Nine runs, USD 4.390.
@@ -22,7 +22,8 @@ playbook changes size.
   Nano Banana 3 at USD 0.059, / 0.9: 6 x 0.066 = 0.396. Files: exports
   none paid.
 - Sheet USD 6.68. Pricing is parked (4qq); the sheet shows cost only.
-- Round cost (information only, never a line): Logo Designer revision run
+- Round cost (information only, never a line): Brand Identity Designer revision
+  run
   0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28.
   The round is on the agency.
 - A logo with no Arabic drops the Arabic Editor and Reader runs

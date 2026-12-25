@@ -12,11 +12,11 @@ crm-email. Each map is in this folder (`<agent>.md`, with
 | copywriter | 95 | 49 | 34 | 12 |
 | arabic-editor | 70 | 44 | 20 | 6 |
 | gulf-reader | 67 | 30 | 30 | 7 |
-| trends | 70 | 37 | 24 | 9 |
+| social-media-manager | 70 | 37 | 24 | 9 |
 | marketing-analyst | 71 | 50 | 17 | 4 |
 | seo-specialist | 80 | 60 | 20 | 0 |
 | ppc-specialist | 78 | 62 | 15 | 1 |
-| crm-email | 71 | 48 | 21 | 2 |
+| cro-specialist | 71 | 48 | 21 | 2 |
 | Total | 602 | 380 | 181 | 41 |
 
 ## How the marks were made

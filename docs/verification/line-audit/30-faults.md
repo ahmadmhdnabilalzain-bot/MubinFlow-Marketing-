@@ -506,7 +506,8 @@ Each entry: file, line as read, what it said, what it says now, why.
   tests 1 to 6 block the report. Now: tests 1, 3, 5, 8, 11 block. Why: same file
   and checklists say so.
 - `skills/marketing-analyst/frameworks/list-health-and-deliverability.md` line
-  8. Said: the CRM specialist sends. Now: the client sends; we advise. Why: 4uf.
+  8. Said: the Conversion Specialist sends. Now: the client sends; we advise.
+     Why: 4uf.
 - `skills/marketing-analyst/frameworks/list-health-and-deliverability.md` line
   10. Said: our method for sending. Now: advice on sending. Why: 4uf: we send no
   campaigns.

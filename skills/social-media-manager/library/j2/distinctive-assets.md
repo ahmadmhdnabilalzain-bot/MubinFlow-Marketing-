@@ -10,7 +10,8 @@ small or absent, assets do the recognising.
 
 Use when a brand's posts look like any category post, when a new creator or
 agency joins, and before a refresh. Do not use it to choose a logo: that is
-the logo designer's job. Do not run a consumer test here: ask for the client's
+the Brand Identity Designer's job. Do not run a consumer test here: ask for the
+client's
 brand-health data.
 
 ## The method: fame and uniqueness

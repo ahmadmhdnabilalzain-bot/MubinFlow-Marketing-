@@ -55,23 +55,18 @@ logo styles (no business kit), business-kit moves to job 3.
 
 ### 3. One small order for an invented UAE business
 
-Seats that only a wider order reaches (13):
+Seats that only a wider order reaches (8):
 
 |seat|reached through|service the order must buy|
 |---|---|---|
 |graphic-designer|assessment-design|marketing, any|
-|social-media-manager|assessment-social, content-calendar|organic social|
-|trends|trend-watch|organic social|
-|community|community-rules|organic social|
+|social-media-manager|assessment, calendar, trends, community|organic social|
 |ppc-specialist|assessment-paid|paid ads|
-|crm-email|assessment-lifecycle|email and messaging|
-|costing|cost-model|agency only (our own books)|
+|cro-specialist|assessment-lifecycle|email and messaging|
+|project-manager|cost-model|agency only (our own books)|
 |marketing-analyst|performance-report|marketing, any|
 |film-producer|production-plan|marketing, with video|
-|film-editor|rough-cut, video-deliverable|marketing, with video|
-|colour-grading|grade-pass|marketing, with video|
-|sound-design|sound-pass|marketing, with video|
-|compositing|composite-pass|marketing, with video|
+|film-editor|rough cut, video, grade, sound, composite|marketing, with video|
 
 The order's other documents are what these need first. Conditional
 needs are not counted, so the document count is a lower bound.

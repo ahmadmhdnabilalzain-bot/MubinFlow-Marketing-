@@ -55,7 +55,7 @@ client asks why analytics shows fewer users than ad platforms.
   hashed first-party data such as email [S119]. This needs a lawful
   basis and consent text from the client; refer to the
   [compliance](../../compliance/SKILL.md) pack and the Account Manager.
-- Ask the CRO specialist (via the Performance Lead) to test banner
+- Ask the Conversion Specialist (via the Performance Lead) to test banner
   design; opt-in rate is a measurable KPI. A 10 to 20 point swing in
   opt-in moves reported users by the same share `[judgment]`.
 

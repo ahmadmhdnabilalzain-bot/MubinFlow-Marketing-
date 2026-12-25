@@ -13,7 +13,7 @@ Counted runs for the three services, with worked prices, are in
 offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 
 ## Logo and identity
-- Claude runs: Logo Designer (brief, routes, files), Creative
+- Claude runs: Brand Identity Designer (brief, routes, files), Creative
   Director review, Arabic Language Editor and Gulf Arabic Reader when
   the mark carries Arabic, Quality Reviewer; each with a token budget
   ([budgets](token-budgets.md)).

@@ -32,9 +32,10 @@ how they perform.
 
 ## The table
 
-Each agent is held against its own bar of 21 to 27 senior skills. "Match"
+Each agent is held against its own bar or bars of senior skills. "Match"
 counts include the assessors' "Exceeds". "Open" is partial, missing or written
-but untested.
+but untested. An agent with several bars shows their sum and the lowest
+verdict among them. "Not scored" is not part of this count.
 
 | Agent | Bars | Match before | Match after | Open | Route | Verdict |
 |---|---|---|---|---|---|---|
@@ -45,25 +46,22 @@ but untested.
 | project-manager | 25 | 13 | 22 | 0 | 3 | Under review |
 | marketing-strategist | 25 | 14 | 23 | 0 | 2 | Under review |
 | marketing-analyst | 25 | 17 | 23 | 0 | 2 | Named gaps |
-| trends | 23 | 14 | 21 | 2 | 0 | Named gaps |
+| social-media-manager | 69 | 35 | 63 | 3 | 3 | Named gaps |
 | quality-reviewer | 25 | 15 | 20 | 2 | 3 | Named gaps |
 | performance-lead | 24 | 17 | 21 | 1 | 2 | Named gaps |
 | ppc-specialist | 23 | 15 | 22 | 0 | 1 | Named gaps |
 | seo-specialist | 24 | 6 | 23 | 0 | 1 | Named gaps |
-| cro-specialist | 22 | 16 | 21 | 0 | 1 | Named gaps |
-| crm-email | 22 | 18 | 22 | 0 | 0 | Named gaps |
-| social-media-manager | 25 | 4 | 21 | 1 | 3 | Named gaps |
-| community | 21 | 17 | 21 | 0 | 0 | Under review |
+| cro-specialist | 44 | 34 | 43 | 0 | 1 | Named gaps |
 | web-developer | 27 | 9 | 26 | 0 | 1 | Named gaps |
 | creative-director | 25 | 19 | 23 | 0 | 2 | Under review |
 | copywriter | 25 | 18 | 25 | 0 | 0 | Under review |
 | graphic-designer | 25 | 11 | 22 | 0 | 3 | Named gaps |
 | arabic-editor | 25 | 18 | 22 | 0 | 3 | Under review |
-| film-editor | 24 | 14 | 18 | 0 | 6 | Named gaps |
-| colour-grading | 25 | 14 | 23 | 0 | 2 | Named gaps |
-| compositing | 25 | 14 | 14 | 2 | 9 | Needs a person |
-| sound-design | 25 | 15 | 20 | 3 | 2 | Named gaps |
+| film-editor | 99 | 57 | 75 | 5 | 19 | Needs a person |
 | generation-specialist | 24 | 16 | 22 | 1 | 1 | Named gaps |
+| film-producer | - | - | - | - | - | Not scored |
+| gulf-reader | - | - | - | - | - | Not scored |
+| logo-designer | - | - | - | - | - | Not scored |
 | **Total** | **633** | **376** | **568** | **12** | **53** | |
 
 How the verdicts read, using the owner's scale:
@@ -73,7 +71,7 @@ How the verdicts read, using the owner's scale:
 - **Needs a person** = Needs a person for core parts. 
 
 Counted by hand, because the coverage file gave no clear count, or its own
-counts did not add up: managing-director, trends, web-developer,
+counts did not add up: managing-director, the trends bar, web-developer,
 operations-manager. The operations-manager was finished and merged while this
 was written; its two untested rules (web release gates, ad-account appeals)
 count as matched, as its own file does.
@@ -97,8 +95,6 @@ Strategy and insight (strategy.md):
   every claim; paid market panels are a person's licence.
 - Marketing Analyst: Ready for most work, named gaps. Strong method; no live
   link to analytics.
-- Trends: Ready for most work, named gaps. Strong
-  screening; live trend lists need a token or a person.
 - Quality Reviewer: Ready for most work, named gaps. Consistent gatekeeper;
   cannot hear, dial or scan, and its viewer is unproven.
 
@@ -109,16 +105,14 @@ Performance (performance.md):
   Google Ads link, so a person builds.
 - SEO Specialist: Ready for most work, named gaps. Biggest rise in the build;
   no live link to Search Console or a crawler.
-- CRO Specialist: Ready for most work, named gaps. Strong statistics; cannot
-  edit a site or talk to visitors.
+- Conversion Specialist: Ready for most work, named gaps. Strong
+  statistics; cannot edit a site or talk to visitors; no link to any CRM, so
+  a person builds from its spec.
 
 Customer and web (customer.md):
-- CRM and email: Ready for most work, named gaps. No link to any
-  CRM, so a person builds from its spec.
 - Social Media Manager: Ready for most work, named gaps. Rules and planning
-  solid; shooting, live and taste need people.
-- Community: Ready to work under review. A person releases complaint
-  replies; Arabic needs a native reader.
+  solid; shooting, live and taste need people; a person releases complaint
+  replies; live trend lists need a token or a person.
 - Web Developer: Ready for most work, named gaps. Specs and launch discipline;
   nothing yet built on a real site.
 
@@ -133,14 +127,9 @@ Creative (creative.md):
   reader checks launch lines.
 
 Production (production.md):
-- Film Editor: Ready for most work, named gaps. Written to the frame; cannot
-  see motion or use pro editing software.
-- Colour grading: Ready for most work, named gaps. Decides from readings; a
-  person views each master.
-- Compositing: Needs a person for core parts. Writes the senior spec; a person
-  does the compositing.
-- Sound design: Ready for most work, named gaps. Rights and rules strong; a
-  person listens to every release.
+- Film Editor: Needs a person for core parts. Written to the frame; cannot
+  see motion or use pro editing software; grade, composite and sound are
+  judged by a person.
 - Generation Specialist: Ready for most work, named gaps. Plans and costs
   well; nothing generated live yet.
 
@@ -149,11 +138,11 @@ Production (production.md):
 1. **No live data connections.** Most analysis agents work from figures a
    person pastes in. They cannot read Google Analytics, Search Console, ad
    accounts, a CRM, or platform trend lists themselves. This affects the
-   Analyst, Performance Lead, PPC, SEO, CRO, CRM, Trend, Onboarding and parts
+   Analyst, Performance Lead, PPC, SEO, CRO, Social Media, Onboarding and parts
    of Strategy. *What closes it: a connector for each source, read-only
    first.*
-2. **They cannot see or hear the work.** The Film Editor, Colour grading,
-   Compositing, Sound design, Quality Reviewer, Creative Director and Graphic
+2. **They cannot see or hear the work.** The Film Editor, Quality Reviewer,
+   Creative Director and Graphic
    Designer judge by readings and written specs. The viewer that returns
    frames and scopes, and the tool that measures audio, are not connected or
    not yet proven. *What closes it: those viewing and measuring tools, plus a

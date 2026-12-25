@@ -41,10 +41,7 @@ senior bar is in `bars/<agent>.md`.
 
 | Agent | Verdict | Tests | Gap that matters |
 |---|---|---|---|
-| film-editor | Senior reviewer | 3,3,3; probe sound | no edit tools |
-| colour-grading | Senior reviewer | 3,3,3; probe sound | cannot see |
-| compositing | Not ready | 3,3,3; probe sound | desk work is a person's |
-| sound-design | Senior reviewer | 3,3,3; probe sound | cannot hear |
+| film-editor | Not ready | 3,3,3; probe sound | no tools, sight or hearing |
 | generation-specialist | Senior reviewer | 3,3,3; probe sound | no live key |
 
 Bar ratings (bullets: Exceeds, Matches, Partial, Missing, Untested,

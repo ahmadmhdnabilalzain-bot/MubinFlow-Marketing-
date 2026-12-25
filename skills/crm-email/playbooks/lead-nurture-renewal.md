@@ -64,7 +64,7 @@ Done when every nurture message in the map names its stage and no
 message before consideration carries a price cut. A deadline is real
 or absent: see [refused practices](../frameworks/refused-practices.md).
 Gated assets and the form that unlocks them follow the rule in the
-CRO specialist's pack (gated or open content).
+Conversion Specialist's pack (gated or open content).
 
 ## Decision points
 

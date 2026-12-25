@@ -172,7 +172,7 @@ Line numbers are those of the text as read.
   Said: Plan, settings, readout, decision and next test, to the managing
   director.
   Now: Plan, settings, readout, decision and next test, to the performance-lead.
-  Why: org.json: the CRO specialist reports to the performance-lead
+  Why: org.json: the Conversion Specialist reports to the performance-lead
 - skills/cro-specialist/playbooks/experiment-plan.md, line 45.
   Said: 8. QA the variants on phone and desktop, English and Arabic, with the
   events firing.

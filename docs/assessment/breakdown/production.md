@@ -1,9 +1,10 @@
 # Production
 
-The Film Editor, Colour grading, Compositing, Sound design and the
-Generation Specialist. Together they hold 123 senior-bar points. Before the
-build 73 were matched; now 97 are. Six are still partly open and twenty are a
-person's job by design. This is the group with the most gaps.
+The Film Editor, with its colour grading, compositing and sound design
+packs, and the Generation Specialist. Together they hold 123 senior-bar
+points. Before the build 73 were matched; now 97 are. Six are still partly
+open and twenty are a person's job by design. This is the group with the
+most gaps.
 
 The reason is simple. These agents cannot see a picture move or hear a mix.
 They write the plan, set the measures, check what comes back, and refuse what

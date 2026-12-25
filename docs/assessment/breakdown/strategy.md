@@ -1,9 +1,9 @@
 # Strategy and insight
 
-The Marketing Strategist, the Marketing Analyst, Trends
-and the Quality Reviewer. Together they hold 98 senior-bar points. Before the
-build 60 were matched; now 87 are. Four are still partly open and seven are a
-person's job by design.
+The Marketing Strategist, the Marketing Analyst, the Social Media Manager's
+trend work and the Quality Reviewer. Together they hold 98 senior-bar
+points. Before the build 60 were matched; now 87 are. Four are still partly
+open and seven are a person's job by design.
 
 Read the main summary first (README.md in this folder).
 

@@ -7,7 +7,7 @@ Verified: 2026-12-14
 A client needs a logo built, cleaned up or applied: new brand, a
 trace of a poor file, a variant set, or identity guidelines.
 
-Router: the Logo Designer owns the logo (`skills/logo-designer`: the
+Router: the Brand Identity Designer owns the logo (`skills/logo-designer`: the
 routes, the drawing, the tests and the files) and the Brand Identity
 Designer owns the cards (`skills/business-kit`). This
 playbook holds only what the Graphic Designer adds when applying a
@@ -32,7 +32,7 @@ if any, `creative-brief`, usage list (where the logo appears).
    height of a letter or the icon x) and set clear space as 1x on all
    sides; for small sizes 0.5x [judgment]. Write it as a diagram spec
    with values.
-5. Set minimum sizes from the logo designer's `marks-that-scale.md`
+5. Set minimum sizes from the Brand Identity Designer's `marks-that-scale.md`
    (`skills/logo-designer/frameworks`), the one source; test
    legibility there.
 6. Colour: record palette values in sRGB hex, CMYK values from the

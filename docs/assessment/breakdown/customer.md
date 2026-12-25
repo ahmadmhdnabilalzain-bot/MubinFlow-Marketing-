@@ -1,9 +1,9 @@
 # Customer and web
 
-CRM and email, the Social Media Manager, Community and the
-Web Developer. Together they hold 95 senior-bar points. Before the
-build 48 were matched; now 90 are. One is still partly open and four are a
-person's job by design.
+The Conversion Specialist's CRM and email work, the Social Media Manager
+with community, and the Web Developer. Together they hold 95 senior-bar
+points. Before the build 48 were matched; now 90 are. One is still partly
+open and four are a person's job by design.
 
 Read the main summary first (README.md in this folder).
 

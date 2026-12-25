@@ -58,8 +58,8 @@ more than one day of a stated limit.
 1. Confirm the anomaly in the platform and the bank or card feed.
    Done when you know the amount and the time window.
 2. Contain. Under the safe-stop rule only the agent that owns the
-   channel stops it: the PPC specialist for paid campaigns, the CRM
-   specialist for flows, and so on. The Performance Lead orders the
+   channel stops it: the PPC specialist for paid campaigns, the Conversion
+   Specialist for flows, and so on. The Performance Lead orders the
    stop (`order-safe-stop` first, then one urgent `stop-rule` escalation
    to the owner), and the channel agent stops or lowers the daily budget
    and logs it. If the channel agent has not acted within 1 hour
@@ -108,7 +108,7 @@ allowed to make it. Each row is a step with its owner.
 - Restart anything stopped (a release: the client's authorised user,
   asked by the owner: `launch-or-unpause-campaign` for the PPC
   specialist,
-  `restart-stopped-test` for the CRO specialist,
+  `restart-stopped-test` for the Conversion Specialist,
   `restart-social-after-stop` for the social media manager,
   `restart-stopped-page-or-form` for the web developer).
 - Tell the client (the Account Manager, same day, plain terms: what

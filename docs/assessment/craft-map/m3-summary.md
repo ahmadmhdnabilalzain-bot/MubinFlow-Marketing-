@@ -12,13 +12,11 @@ checked tool by tool against LEDGER.md.
 
 | Agent | Topics | Held | Thin | Missing |
 |---|---|---|---|---|
-| social-media-manager | 83 | 49 | 29 | 5 |
-| community | 70 | 34 | 19 | 17 |
+| social-media-manager | 153 | 83 | 48 | 22 |
 | cro-specialist | 73 | 42 | 19 | 12 |
 | web-developer | 81 | 40 | 29 | 12 |
 | graphic-designer | 71 | 43 | 20 | 8 |
-| logo-designer | 66 | 37 | 19 | 10 |
-| business-kit | 67 | 35 | 21 | 11 |
+| logo-designer | 133 | 72 | 40 | 21 |
 | creative-director | 74 | 45 | 21 | 8 |
 | Total | 585 | 325 | 177 | 83 |
 

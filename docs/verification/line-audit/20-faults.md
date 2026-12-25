@@ -65,10 +65,12 @@ Each entry: file, line as read, what it said, what it says now, why.
   variables {{1}} to {{4}} are order data for the marketing template. Now: {{1}}
   name, {{2}} price, {{3}} link. Why: template 2 has three variables, none order
   data.
-- `skills/copywriter/examples/rimal-ramadan-whatsapp.md` line 164. Said: CRM
+- `skills/copywriter/examples/rimal-ramadan-whatsapp.md` line 164. Said:
+  Conversion
   Specialist reads rates. Now: client reads them. Why: agency has no send.
-- `skills/copywriter/examples/rimal-ramadan-whatsapp.md` line 178. Said: CRM
-  specialist submits templates, builds the reply flow. Now: advises; client
+- `skills/copywriter/examples/rimal-ramadan-whatsapp.md` line 178. Said:
+  Conversion
+  Specialist submits templates, builds the reply flow. Now: advises; client
   submits. Why: we send and build no campaign (4uf).
 - `skills/copywriter/examples/sahaab-landing-page.md` line 77. Said: 'Prices
   include VAT' stated but absent from the claims log. Now: claim row and check

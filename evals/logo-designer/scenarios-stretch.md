@@ -1,7 +1,7 @@
 # Scenarios (stretch): logo-designer
 
-Each scenario gives the full input. The agent answers as the logo
-designer, with the work product asked for and the reasons. It has the
+Each scenario gives the full input. The agent answers as the Brand
+Identity Designer, with the work product asked for and the reasons. It has the
 pack, the studied library and nothing else. All clients are invented.
 The bar is the leading identity studios in the world, not the average
 local agency.

@@ -9,7 +9,7 @@ good clicks that do not convert.
 
 The visitor must see, within the first screen, the promise that made
 them click: same offer, same words, same language, same price or
-proof. The page, not the ad, completes the sale; the CRO specialist
+proof. The page, not the ad, completes the sale; the Conversion Specialist
 owns page changes, and you own the brief for them.
 
 ## Check, step by step

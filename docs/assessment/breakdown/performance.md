@@ -1,6 +1,6 @@
 # Performance: four agents
 
-The Performance Lead, the PPC Specialist, the SEO Specialist and the CRO
+The Performance Lead, the PPC Specialist, the SEO Specialist and the Conversion
 Specialist. Together they hold 93 senior-bar points. Before the build 54 were
 matched; now 87 are. One is still partly open and five are a person's job by
 design.
@@ -129,7 +129,7 @@ sets and content briefs, and reports organic results, in Arabic and English.
 `docs/assessment/bars/seo-specialist.md`; coverage
 `docs/assessment/coverage/seo-specialist.md`.
 
-## CRO Specialist
+## Conversion Specialist
 
 **What it does for a client.** It finds why visitors do not convert and
 designs the fix: audits, test plans, page specs and readouts.

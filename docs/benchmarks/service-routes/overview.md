@@ -42,7 +42,7 @@ Files in this folder:
 - **Agents** (`org/org.json`): The web developer
 
   reports to the operations manager; the graphic designer to the
-  creative director. There is no logo designer and no company profile
+  creative director. There is no Brand Identity Designer and no company profile
   agent.
 - **Release** (`org/release-policy/*.json`, `docs/standards/
   hand-offs.md` s1, s2): sign-off is an agent's gate; client approval
