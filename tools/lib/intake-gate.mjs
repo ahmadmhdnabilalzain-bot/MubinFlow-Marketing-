@@ -100,6 +100,13 @@ function openNeeds(s) {
     .map((n) => `still needed before work starts: ${n.what} (${n.id})`);
 }
 
+/** What a refusal says of a missing answer, in plain words. */
+const missingWords = (f) => (f === 'publicDetails'
+  ? `answer not given: ${f} (the public details are missing: the phone, `
+    + 'e-mail, address and opening hours the site may show; the chat can '
+    + 'ask for them)'
+  : `answer not given: ${f}`);
+
 export function signedIntakeProblems(s) {
   if (!s || typeof s !== 'object') return ['the intake is not an object'];
   const out = [];
@@ -116,7 +123,7 @@ export function signedIntakeProblems(s) {
   for (const f of set ? requiredFields(set, s.sector) : []) {
     if (!s.floor?.[f]?.value) {
       out.push(f === 'sector' ? 'sector is not set: the client\'s '
-        + 'business sector is not recorded' : `answer not given: ${f}`);
+        + 'business sector is not recorded' : missingWords(f));
     }
   }
   out.push(...intakeSectorProblems(s));

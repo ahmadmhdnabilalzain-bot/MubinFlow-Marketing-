@@ -9,6 +9,7 @@ import path from 'node:path';
 import { publicFaults, publicOf, publicNote }
   from './lib/public-details.mjs';
 import { factsOf } from './lib/site-facts.mjs';
+import { signedIntakeProblems } from './lib/intake-gate.mjs';
 import { englishFaults, RULES } from './lib/site-copy-page.mjs';
 
 const GIVEN = 'Call 04 123 4567 or hello@sample.ae. No office. '
@@ -71,3 +72,21 @@ test('the website set asks it, and requires it, before payment', () => {
   assert.equal(q.required, true);
   assert.match(q.en.join(' '), /phone number, e-mail, address and opening/);
 });
+
+test('the account\'s own phone or e-mail is never shown unless public', () => {
+  const order = orderWith({ publicDetails: { value: 'not given' },
+    contact: { value: 'Sample Co, +971501112222' },
+    enquiries: { value: 'desk@account.example' } });
+  const f = factsOf(order);
+  for (const page of ['<a href="tel:+971501112222">call</a>',
+    '<p>desk@account.example</p>']) {
+    assert.equal(publicFaults(page, f.publicDetails).length, 1, page);
+  }
+});
+
+test('an earlier intake without the answer is refused in plain words',
+  () => {
+    const s = { artifact: 'client-brief', service: 'website', floor: {} };
+    assert.match(signedIntakeProblems(s).join('\n'),
+      /public details are missing .*the chat can ask for them/);
+  });

@@ -57,6 +57,20 @@ describe("the floor", () => {
     expect((await said.chat.confirm(CLIENT, "Confirmed")).ok).toBe(true);
   });
 
+  it("takes no public phone or e-mail the client did not write", async () => {
+    const own = (said: string) => chatRig([() => ({ ...fin,
+      floor: [...NEW_FLOOR.filter((f) => f.field !== "publicDetails"),
+        { field: "publicDetails", value: "050 111 2222, me@acc.example" }] })])
+      .then(async (rig) => {
+        await rig.chat.start(OPEN);
+        return rig.chat.reply(CLIENT, said);
+      });
+    const made = await own("Use what you have.");
+    expect(made).toMatchObject({ ok: false });
+    expect(JSON.stringify(made)).toContain("never take it from the sign-up");
+    expect(await own("Show +971 50 111 2222 and Me@acc.example"))
+      .toMatchObject({ ok: true });
+  });
   it("records nothing before the client speaks", async () => {
     const rig = await chatRig([
       () => ({ say: "Hi", floor: [NEW_FLOOR[0]!] }), ask("Hi")]);
