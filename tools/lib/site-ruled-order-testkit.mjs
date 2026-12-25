@@ -36,10 +36,11 @@ export async function ruledOrder(artifact = 'arabic-brand-sheet') {
   return { file, jobs: path.join(out, 'jobs') };
 }
 
-export function run({ file, jobs }, mode, clock) {
+export function run({ file, jobs }, mode, clock, port = '') {
   const kit = path.join(import.meta.dirname, 'site-ruled-testkit.mjs');
   const r = spawnSync(process.execPath, ['--import', 'tsx', kit, file, jobs,
-    mode, ...(clock ? [clock] : [])], { encoding: 'utf8' });
+    mode, ...(clock ? [clock] : [])], { encoding: 'utf8',
+    env: { ...process.env, RULED_PORT: port } });
   const said = r.stdout.split('\n@@')[1];
   assert.ok(said, `${r.stdout}${r.stderr.slice(-1500)}`);
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -49,3 +50,14 @@ export function run({ file, jobs }, mode, clock) {
 }
 export const of = (got, start) =>
   got.log.filter((s) => s.step.startsWith(start));
+
+/** The order as it stands once its site is built and approved. */
+export function built(file, more = {}) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  order.records = [...(order.records ?? []), { artifact: 'website-build',
+    kind: 'make', buildDir: 'build-1', finished: '2026-01-01T00:00:00Z' }];
+  order.signed = [...(order.signed ?? []), 'website-build'];
+  order.approved = { by: 'The client', at: '2026-01-02T00:00:00Z',
+    version: 1 };
+  fs.writeFileSync(file, JSON.stringify({ ...order, ...more }));
+}
