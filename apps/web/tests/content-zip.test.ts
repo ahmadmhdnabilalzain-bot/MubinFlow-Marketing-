@@ -74,8 +74,7 @@ describe("the content zip", () => {
         .toBe("date,platform,folder,caption,caption_ar,files");
       const g = z.get("usage-guide.txt")!;
       expect(g).toContain("How to use your content package");
-      // no `social` line has judged Arabic, so the guide has no Arabic
-      // half rather than the English twice
+      // lines of the guide are held, so it has no Arabic half at all
       expect(g).not.toContain("=".repeat(40));
       expect(g).toContain("we schedule it");
       expect(g).not.toMatch(/team member|someone from|our staff/i);
