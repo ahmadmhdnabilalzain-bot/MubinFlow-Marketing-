@@ -23,7 +23,7 @@
     "file": "tools/lib/website-makers.mjs",
     "line": "findings: 0, points: [], talks: [], returns: 0,",
     "reason":
-      "a new make record; this make talks in the talks.json beside the order"
+"a new make record; this make talks in the talks.json beside the order"
   },
   {
     "file": "tools/lib/website-motion-maker.mjs",
@@ -34,19 +34,19 @@
     "file": "tools/w-makers-live.mjs",
     "line": "points: [], talks: [], returns: 0,",
     "reason":
-      "a scratch record the live run writes itself; it never held a talk"
+"a scratch record the live run writes itself; it never held a talk"
   },
   {
     "file": "tools/lib/build-talk.mjs",
     "line": "await settle(talks, {",
     "reason":
-      "ruledOn() in build-ruled.mjs reads the ruling off the order; test R16"
+"ruledOn() in build-ruled.mjs reads the ruling off the order; test R16"
   },
   {
     "file": "tools/lib/build-talk.mjs",
     "line": "again: async (words, t) => {",
     "reason":
-      "a handover goes as {event}; anything else is the maker's own reply"
+"a handover goes as {event}; anything else is the maker's own reply"
   },
   {
     "file": "tools/lib/gap-handover.mjs",
@@ -71,12 +71,13 @@
   {
     "file": "packages/reader-panel/src/panel.ts",
     "line":
-      "findings, risks, records, costMicros: cost(records), talks: [] });",
+"findings, risks, records, costMicros: cost(records), talks: [] });",
     "reason": "done() placeholder; end() puts the filed talks in"
   },
   {
     "file": "packages/worker-service/src/ads-talk.ts",
-    "line": "const state = kept ?? { creatives: await make(), talks: [] };",
+    "line":
+"const state = kept ?? { creatives: await make(), talks: [] };",
     "reason": "first run only: nothing kept, so nothing written over"
   },
   {
@@ -92,19 +93,19 @@
   {
     "file": "packages/worker-service/src/search-talk.ts",
     "line":
-      "again: (open) => took(o, MAKER, () => door(p.answer, \"answer the notes\")",
+"again: (open) => took(o, MAKER, () => door(p.answer, \"answer the notes\")",
     "reason": "an error's label; the turn is the seat's own words"
   },
   {
     "file": "packages/marketing/src/marketing/services/talks-gate-take-up.ts",
     "line":
-      "await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,",
+"await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,",
     "reason": "the ruled talk is put on the shelf the gate reads"
   },
   {
     "file": "packages/reader-panel/src/talks.ts",
     "line":
-      "await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),",
+"await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),",
     "reason": "the ruled talk is put on the shelf; held() reads it"
   },
   {
