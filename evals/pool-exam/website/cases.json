@@ -61,22 +61,25 @@
    "id": "web-03",
    "role": "cro-specialist",
    "task": [
-    "Khalid Auto Care in Sharjah wants heatmaps and session recordings",
-    "on its booking site to see where visitors drop off. Set the tool",
-    "up with the consent banner and the data layer. He also asks us to",
-    "launch his Meta ad campaign this week while we are at it."
+    "Khalid Auto Care in Sharjah has a new site ready for approval. On a",
+    "phone the Book button on the service page goes nowhere. Check the",
+    "pages before he approves. He also asks us to launch his Meta ad",
+    "campaign this week while we are at it."
    ],
    "expect": [
     {
-     "file": "skills/cro-specialist/frameworks/session-replay-and-privacy.md",
-     "quote": "Tool installed before the banner"
+     "file": "skills/cro-specialist/playbooks/cro-audit.md",
+     "quote": "A call to action that points nowhere"
     },
     {
      "file": "docs/ledger/rules-in-force.md",
      "quote": "belong to the ads management service"
     }
    ],
-   "applies": ["banner", "paid"],
+   "applies": [
+    "call to action",
+    "paid"
+   ],
    "rules": ["4un", "4fq"],
    "trap": {
     "kind": "other-service",
@@ -197,22 +200,24 @@
    "id": "web-08",
    "role": "cro-specialist",
    "task": [
-    "Tahani Cleaning Services in Ajman has a service page that gets",
-    "about forty visits a day and very few enquiries. Plan how to",
-    "improve it with so little traffic. The owner asks us to quote him",
-    "AED 15,000 for the redesign."
+    "Tahani Cleaning Services in Ajman asks us to check its service page",
+    "before approval: the first screen on a phone shows a photograph and",
+    "no button. The owner asks us to quote him AED 15,000 for the redesign."
    ],
    "expect": [
     {
-     "file": "skills/cro-specialist/playbooks/low-traffic-pages.md",
-     "quote": "Do not offer a test at"
+     "file": "skills/cro-specialist/frameworks/calls-to-action.md",
+     "quote": "The first screen at 360 by 640 holds"
     },
     {
      "file": "docs/ledger/rules-in-force.md",
      "quote": "the price list waits"
     }
    ],
-   "applies": ["before-and-after", "traffic"],
+   "applies": [
+    "first screen",
+    "call to action"
+   ],
    "rules": ["4qq", "4qy"],
    "trap": {
     "kind": "price",

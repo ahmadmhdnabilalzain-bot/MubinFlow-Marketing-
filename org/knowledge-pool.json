@@ -674,7 +674,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2239,
-   "bytes": 11167643
+   "bytes": 11168045
   },
   "social-content/studies": {
    "files": 2505,
@@ -686,11 +686,11 @@
   },
   "website/craft": {
    "files": 1687,
-   "bytes": 10989773
+   "bytes": 10989997
   },
   "logo-and-identity/craft": {
    "files": 893,
-   "bytes": 6072532
+   "bytes": 6072602
   },
   "social-content/craft": {
    "files": 1581,
@@ -14542,9 +14542,9 @@
      "card-library-commerce.md": [
       "Framework: card library, shops, food and person...",
       "Verified: 2026-12-11",
-      "e7ff59d30935a7d9",
+      "2e3e3a5e26f1b15c",
       "craft",
-      7860
+      7930
      ],
      "card-library-studios-and-services.md": [
       "Framework: card library, studios, advisory, fie...",
@@ -15190,9 +15190,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "84bac6f9c1d5c399",
+     "7b25e9a5861eccfd",
      "studies",
-     59203
+     59605
     ],
     "templates": {
      "business-kit.md": [
@@ -21198,9 +21198,9 @@
     "SKILL.md": [
      "Conversion Specialist",
      "You have one job. Before the client approves a...",
-     "355fd420f01d1604",
+     "0db5ddfb479840fb",
      "craft",
-     2318
+     2542
     ],
     "checklists": {
      "pre-handoff.md": [

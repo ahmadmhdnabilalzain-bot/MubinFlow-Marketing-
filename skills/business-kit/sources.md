@@ -172,6 +172,17 @@ those opened again for this pack are listed.
   0.375 in at the fore edge above 32 pages; do not build creep
   compensation into the file, the imposition software shingles pages
 
+## S67
+- title: Envato Elements brochure templates (access record)
+- publisher: Envato
+- url: https://elements.envato.com/graphic-templates/brochure
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: not readable by agents: one ordinary browser load returned
+  403 and a "Just a moment" challenge, as its robots file did; stopped,
+  not solved, not waited out; nothing taken (ledger 4ee)
+
 ## S71
 - title: Arabic and Persian Layout Requirements
 - publisher: W3C Internationalization Working Group
