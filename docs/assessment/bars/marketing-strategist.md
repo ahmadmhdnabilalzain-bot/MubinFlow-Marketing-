@@ -51,7 +51,7 @@ into a strategy the founder, the board and the teams can all act on**.
   60-day calibration where UAE benchmarks are scarce.
 * **Lifecycle, CRM & retention strategy:** Planning cohorts, repeat and
   referral loops, WhatsApp Business, email and SMS, and loyalty, within
-  consent and PDPL rules, and handing the build to CRM specialists.
+  consent and PDPL rules, and handing the build to Conversion Specialists.
 * **Funnel and conversion diagnosis:** Finding where site, page, checkout,
   call handling and speed-to-lead lose demand, and setting the CRO agenda
   with the people who build it.

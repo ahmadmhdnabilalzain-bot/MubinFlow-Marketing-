@@ -347,7 +347,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   for the business cards design:
   https://www.designrush.com/best-designs/print/business-cards They
   have them per category of business which is useful"
-- **Meaning**: the business kit designer gets a library of business
+- **Meaning**: the brand identity designer gets a library of business
   card design patterns, grouped by business category, drawn from
   that gallery and other open sources as inspiration. The library
   records techniques (layout, type, colour, finish, stock, Arabic

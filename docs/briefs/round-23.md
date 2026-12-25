@@ -64,7 +64,7 @@ else.
 
 ## SV1. One answer on the Arabic voices
 
-`skills/sound-designer/frameworks/gulf-voice-shortlist.md` lists a
+`skills/sound-design/frameworks/gulf-voice-shortlist.md` lists a
 voice that `skills/generation-specialist/playbooks/
 talking-head-lip-sync.md` calls robotic. Read both and their sources.
 Where a dated listening note or source settles it, make both files

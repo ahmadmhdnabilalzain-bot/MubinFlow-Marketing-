@@ -111,7 +111,7 @@ figures route and its `can`.
    is refused. Each setting is read where it acts: what a piece
    may state (the copy and the claims rules), where its call to
    act leads, the place a plan and a paid plan aim at, and who
-   answers (the reply rules of the community manager: with "the
+   answers (the reply rules of the social media manager: with "the
    client handles it" no reply or moderation step is given).
    Wire the readers you can reach in your files and list the
    rest for the lead.

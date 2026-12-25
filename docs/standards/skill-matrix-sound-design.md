@@ -1,4 +1,4 @@
-# Skill matrix: the sound designer
+# Skill matrix: the film editor
 
 Version 3, 2026-12-11 (round 58: a Taught in field per row, from the
 finishing pass; version 2 was round 49, version 1 round 39).
@@ -67,9 +67,9 @@ S10 and S11 were corrected. S13 to S19 are new.
   frameworks/gulf-voice-shortlist.md,
   frameworks/speech-models-and-settings.md,
   checklists/voice-session-brief.md
-- Backed by: skills/sound-designer/playbooks/cast-a-brand-voice.md,
-  skills/sound-designer/frameworks/gulf-voice-shortlist.md,
-  skills/sound-designer/checklists/voice-session-brief.md,
+- Backed by: skills/sound-design/playbooks/cast-a-brand-voice.md,
+  skills/sound-design/frameworks/gulf-voice-shortlist.md,
+  skills/sound-design/checklists/voice-session-brief.md,
   packages/media-gen/src/eleven-voice.ts
 - Gap: the voices are listed; no blind ranking of a cast has been run.
   Under 4er a model reader would rank them; that needs the key.
@@ -89,9 +89,9 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: partly built
 - Taught in: playbooks/spoken-arabic.md, frameworks/gulf-and-standard-arabic.md,
   playbooks/native-listener-test.md, uae.md
-- Backed by: skills/sound-designer/playbooks/spoken-arabic.md,
-  skills/sound-designer/frameworks/gulf-and-standard-arabic.md,
-  skills/sound-designer/playbooks/native-listener-test.md,
+- Backed by: skills/sound-design/playbooks/spoken-arabic.md,
+  skills/sound-design/frameworks/gulf-and-standard-arabic.md,
+  skills/sound-design/playbooks/native-listener-test.md,
   packages/media-gen/src/eleven-pron.ts
 - Gap: a dictionary helper exists. Speech-to-text (`stt-scribe.ts`) and the
   Arabic gate (4me) pass on
@@ -112,8 +112,8 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: built
 - Taught in: playbooks/direct-a-voice-take.md, frameworks/pace-and-breath.md,
   frameworks/speech-models-and-settings.md
-- Backed by: skills/sound-designer/playbooks/direct-a-voice-take.md,
-  skills/sound-designer/frameworks/pace-and-breath.md,
+- Backed by: skills/sound-design/playbooks/direct-a-voice-take.md,
+  skills/sound-design/frameworks/pace-and-breath.md,
   packages/media-gen/src/narration-gate.ts,
   packages/media-gen/src/speech-fit.ts,
   packages/media-gen/tests/narration.test.ts
@@ -132,8 +132,8 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: built
 - Taught in: frameworks/levels-ducking-and-bands.md,
   playbooks/broadcaster-spec-intake.md, playbooks/mix-the-piece.md
-- Backed by: skills/sound-designer/frameworks/levels-ducking-and-bands.md,
-  skills/sound-designer/playbooks/broadcaster-spec-intake.md,
+- Backed by: skills/sound-design/frameworks/levels-ducking-and-bands.md,
+  skills/sound-design/playbooks/broadcaster-spec-intake.md,
   packages/edit/src/loudnorm.ts,
   packages/edit/tests/loudnorm.test.ts,
   packages/delivery-profiles/src/audio-check.ts
@@ -155,8 +155,8 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: partly built
 - Taught in: playbooks/mix-the-piece.md, frameworks/levels-ducking-and-bands.md,
   playbooks/fix-a-bad-sound.md
-- Backed by: skills/sound-designer/playbooks/mix-the-piece.md,
-  skills/sound-designer/frameworks/levels-ducking-and-bands.md,
+- Backed by: skills/sound-design/playbooks/mix-the-piece.md,
+  skills/sound-design/frameworks/levels-ducking-and-bands.md,
   packages/edit/src/mix.ts,
   packages/media-studio/src/analyse-audio.ts
 - Gap: the duck depth is a plan value in gain keys (a -12 dB duck
@@ -177,8 +177,8 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Taught in: playbooks/effects-to-picture.md,
   playbooks/work-to-the-beat-grid.md,
   frameworks/effects-vocabulary.md, frameworks/beat-grid-and-sync.md
-- Backed by: skills/sound-designer/playbooks/effects-to-picture.md,
-  skills/sound-designer/playbooks/work-to-the-beat-grid.md,
+- Backed by: skills/sound-design/playbooks/effects-to-picture.md,
+  skills/sound-design/playbooks/work-to-the-beat-grid.md,
   packages/media-studio/src/sound-events.ts,
   packages/edit/src/beat-check.ts,
   packages/media-studio/tests/sound-events.test.ts
@@ -198,9 +198,9 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Taught in: playbooks/music-for-the-piece.md,
   playbooks/music-clearance-request.md, frameworks/music-and-licensing.md,
   playbooks/trending-sound-request.md
-- Backed by: skills/sound-designer/frameworks/music-and-licensing.md,
-  skills/sound-designer/playbooks/music-clearance-request.md,
-  skills/sound-designer/playbooks/music-for-the-piece.md,
+- Backed by: skills/sound-design/frameworks/music-and-licensing.md,
+  skills/sound-design/playbooks/music-clearance-request.md,
+  skills/sound-design/playbooks/music-for-the-piece.md,
   packages/media-gen/src/eleven-music.ts
 - Gap: nothing checks a record before a render; music fit is judged.
 
@@ -217,9 +217,9 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: partly built
 - Taught in: frameworks/phone-playback.md, playbooks/sound-off-and-silence.md,
   playbooks/final-listen.md
-- Backed by: skills/sound-designer/frameworks/phone-playback.md,
-  skills/sound-designer/playbooks/sound-off-and-silence.md,
-  skills/sound-designer/playbooks/final-listen.md
+- Backed by: skills/sound-design/frameworks/phone-playback.md,
+  skills/sound-design/playbooks/sound-off-and-silence.md,
+  skills/sound-design/playbooks/final-listen.md
 - Gap: no tool plays on a phone; the fold-down read-back stands in.
 
 ### S09. Dubbing an Arabic film
@@ -232,7 +232,7 @@ S10 and S11 were corrected. S13 to S19 are new.
   drift over 3 frames. Reference: a published dubbing studio method.
 - State: partly built
 - Taught in: playbooks/dub-an-arabic-film.md, playbooks/foley-and-adr-request.md
-- Backed by: skills/sound-designer/playbooks/dub-an-arabic-film.md,
+- Backed by: skills/sound-design/playbooks/dub-an-arabic-film.md,
   skills/film-editor/frameworks/picture-side-of-a-dub.md,
   packages/media-gen/src/eleven-dub.ts
 - Gap: the helper is built; no dub has been heard.
@@ -249,8 +249,8 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: partly built
 - Taught in: playbooks/repair-dialogue.md, frameworks/generated-audio-faults.md,
   playbooks/fix-a-bad-sound.md
-- Backed by: skills/sound-designer/playbooks/repair-dialogue.md,
-  skills/sound-designer/frameworks/generated-audio-faults.md,
+- Backed by: skills/sound-design/playbooks/repair-dialogue.md,
+  skills/sound-design/frameworks/generated-audio-faults.md,
   packages/media-studio/src/analyse-audio.ts
 - Gap: audio is analysed for loudness, mono sum, clipping and silence;
   no noise floor is measured and no repair step exists. Size M.
@@ -267,9 +267,9 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: partly built
 - Taught in: playbooks/stems-and-hand-off.md, checklists/pre-handoff.md,
   templates/sound-pass.md
-- Backed by: skills/sound-designer/playbooks/stems-and-hand-off.md,
-  skills/sound-designer/checklists/pre-handoff.md,
-  skills/sound-designer/templates/sound-pass.md
+- Backed by: skills/sound-design/playbooks/stems-and-hand-off.md,
+  skills/sound-design/checklists/pre-handoff.md,
+  skills/sound-design/templates/sound-pass.md
 - Gap: no stem exporter in this repository (the Higgsfield route names
   a stem tool) and no automatic stem check against the sheet. Size M.
 
@@ -285,7 +285,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - State: not built
 - Taught in: frameworks/sound-rights-and-consent.md,
   playbooks/trending-sound-request.md, playbooks/cast-a-brand-voice.md
-- Backed by: skills/sound-designer/frameworks/sound-rights-and-consent.md,
+- Backed by: skills/sound-design/frameworks/sound-rights-and-consent.md,
   packages/media-gen/src/eleven-voice.ts
 - Gap: no code refuses a clone with no consent; knowledge only.
 
@@ -310,7 +310,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - State: built
 - Taught in: frameworks/pace-and-breath.md, playbooks/direct-a-voice-take.md,
   playbooks/radio-and-audio-spot.md
-- Backed by: skills/sound-designer/frameworks/pace-and-breath.md,
+- Backed by: skills/sound-design/frameworks/pace-and-breath.md,
   packages/media-gen/src/speech-timing.ts,
   packages/media-gen/src/speech-fit.ts,
   packages/media-gen/tests/speech-captions.test.ts
@@ -331,7 +331,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - State: built
 - Taught in: playbooks/radio-and-audio-spot.md,
   playbooks/broadcaster-spec-intake.md
-- Backed by: skills/sound-designer/playbooks/broadcaster-spec-intake.md,
+- Backed by: skills/sound-design/playbooks/broadcaster-spec-intake.md,
   packages/delivery-profiles/src/audio-check.ts,
   packages/delivery-profiles/src/audio-data.ts,
   packages/delivery-profiles/src/broadcast-data.ts,
@@ -355,8 +355,8 @@ audio check with no person, the cost of sound, and cinema formats.
 - State: partly built
 - Taught in: uae.md, frameworks/sound-rights-and-consent.md,
   playbooks/music-for-the-piece.md
-- Backed by: skills/sound-designer/uae.md,
-  skills/sound-designer/frameworks/sound-rights-and-consent.md
+- Backed by: skills/sound-design/uae.md,
+  skills/sound-design/frameworks/sound-rights-and-consent.md
 - Gap: only the dialect rule is code (`dialectAllowed`, tested); no
   step reads a music choice for these cases. No claim of compliance.
 
@@ -372,8 +372,8 @@ audio check with no person, the cost of sound, and cinema formats.
 - State: not built
 - Taught in: playbooks/brand-sound-system.md, playbooks/cast-a-brand-voice.md,
   templates/sound-pass.md
-- Backed by: skills/sound-designer/templates/sound-pass.md,
-  skills/sound-designer/playbooks/cast-a-brand-voice.md
+- Backed by: skills/sound-design/templates/sound-pass.md,
+  skills/sound-design/playbooks/cast-a-brand-voice.md
 - Gap: no store of a client's sound choices and no check that a new film
   used them. Size M.
 
@@ -391,7 +391,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - State: partly built
 - Taught in: playbooks/final-listen.md, checklists/review-check.md,
   playbooks/native-listener-test.md
-- Backed by: skills/sound-designer/playbooks/final-listen.md,
+- Backed by: skills/sound-design/playbooks/final-listen.md,
   packages/media-gen/src/stt-compare.ts,
   packages/arabic-check,
   packages/delivery-profiles/src/audio-check.ts
@@ -412,7 +412,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - State: built
 - Taught in: frameworks/speech-models-and-settings.md, tools.md,
   playbooks/music-clearance-request.md
-- Backed by: skills/sound-designer/playbooks/music-clearance-request.md,
+- Backed by: skills/sound-design/playbooks/music-clearance-request.md,
   packages/media-gen/src/prices-eleven.ts,
   packages/media-gen/src/first-shot.ts,
   packages/media-gen/tests/eleven-gaps-more.test.ts,
@@ -432,5 +432,5 @@ audio check with no person, the cost of sound, and cinema formats.
 - Taught in: frameworks/spatial-and-delivery-formats.md,
   frameworks/levels-ducking-and-bands.md,
   playbooks/broadcaster-spec-intake.md
-- Backed by: skills/sound-designer/frameworks/levels-ducking-and-bands.md
+- Backed by: skills/sound-design/frameworks/levels-ducking-and-bands.md
 - Gap: no cinema profile and no multichannel mix or check. Size L.

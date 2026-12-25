@@ -11,22 +11,22 @@ minutes; progress line to the lead at 90.
 
 The owner's ruling (`LEDGER.md` 4bv): every film is finished in
 Blender, driven by code, on a rented machine; it must serve every
-type of film, not only animation. The film editor, compositor,
-colourist and sound designer hold craft packs but almost nothing on
+type of film, not only animation. The film editor
+holds craft packs but almost nothing on
 Blender. This pack gives them senior-level command of it.
 
 ## What the pack covers
 
 Built to `docs/standards/knowledge-pack.md` (version 6) as a shared
 pack, wired as `motion-design` is (its entry in `org/packs.json`,
-the agents that hold it). Held by: film-editor, compositor,
-colourist, sound-designer, generation-specialist,
+the agents that hold it). Held by: film-editor,
+generation-specialist,
 quality-reviewer.
 
 1. The Video Sequence Editor for real cutting: strips, retiming,
    transitions, proxies, frame rates, audio sync, multi-camera,
    and its limits against Resolve and Premiere, stated plainly.
-2. The compositor: keying, masks and rotoscoping, colour work in
+2. The film editor: keying, masks and rotoscoping, colour work in
    OpenColorIO and ACES, glow, grain, lens effects, depth of field,
    motion blur; node trees that read as expensive, and the cheap
    tells.

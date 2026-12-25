@@ -24,7 +24,7 @@ Holders:
 - social-media-manager: "When a post or creator runs in another
   Gulf market, load gcc-markets for that market's platform mix and
   creator-permit rules."
-- trend-analyst: "When a trend is read for another Gulf market,
+- social-media-manager (trends): "When a trend is read for another Gulf market,
   load gcc-markets for that market's platforms and calendar."
 
 Pointers:
@@ -39,7 +39,7 @@ Pointers:
 
 - ppc-specialist: Meta's text generation for ads offers no Arabic;
   images Meta's tools make are labelled "AI info" (see
-  community-manager and quality-reviewer sources).
+  social-media-manager and quality-reviewer sources).
 - every pack that cites C2PA 2.1: the current specification is 2.5.
   Search with `grep -rn "C2PA 2.1" skills` and update each line with
   its source.
@@ -48,9 +48,9 @@ Pointers:
   30 days ahead; the figures and sources are in social-media-manager.
 - ecommerce: TikTok Shop has no UAE or Saudi seller portal (see
   social-media-manager sources).
-- crm-email-specialist: search for "0.0577" and "72 hours". The
+- cro-specialist (crm-email): search for "0.0577" and "72 hours". The
   verified figures are AED 0.0576 for a service message and a free
-  window of up to 7 days (community-manager whatsapp files).
+  window of up to 7 days (social-media-manager whatsapp files).
 
 ## Sixth batch (performance-lead, Google and media adapters)
 
@@ -75,11 +75,11 @@ Pointers:
 
 ## Seventh batch (platform-specs, gemini part 2)
 
-- sound-designer radio-and-audio-spot, step 8: cite Spotify's true
+- film-editor radio-and-audio-spot, step 8: cite Spotify's true
   peak of -2.0 dBTP from platform-specs (S112). The Anghami line
   stays [unverified]; its "15s, up to 30" disagrees with a third
   party's 20 seconds.
-- sound-designer: the loudness and true peak of Gemini speech and
+- film-editor (sound-design): the loudness and true peak of Gemini speech and
   Lyria music must be measured before mastering; both arrive as
   24 kHz or 44.1 kHz source, not a broadcast master (gemini
   speech-generation.md and music-guide.md).
@@ -101,7 +101,7 @@ Pointers:
   compliance ads-in-ai-answers.md.
 - gcc-markets saudi-creator-licence.md, kuwait.md and oman.md: compliance
   gulf-markets.md and permit-chain-check.md.
-- crm-email-specialist whatsapp-cost-model.md and app-marketing
+- cro-specialist whatsapp-cost-model.md and app-marketing
   push-and-in-app-messages.md: compliance electronic-marketing.md,
   section 6b.
 - arabic-editor: official government lines and luxury house wordmarks

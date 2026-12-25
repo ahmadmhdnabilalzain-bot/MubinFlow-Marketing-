@@ -60,8 +60,8 @@ rule, partial
 Evidence:
 - docs/assessment/bars/
 - tools/skill-matrix.test.mjs
-Gap and fix: 28 bars for 31 agents: film-producer, logo-designer and
-business-kit-designer have none. Add a test that every org agent has
+Gap and fix: bars are missing for film-producer and logo-designer;
+have none. Add a test that every org agent has
 docs/assessment/bars/<id>.md.
 
 ### 4cd. The lead writes to Higgsfield itself
@@ -94,7 +94,7 @@ Evidence:
 - packages/engine/tests/marketing/proposal.test.ts
 - packages/engine/src/marketing/proposal-price.ts
 - packages/contract/tests/marketing-product-ids.test.ts
-- skills/costing-analyst/SKILL.md
+- skills/costing/SKILL.md
 Gap and fix: Two price paths: marketingProposalPrice (5, tested, no caller)
 and the plan multiplier setting (default 5). Wire one and add a test that both
 agree.

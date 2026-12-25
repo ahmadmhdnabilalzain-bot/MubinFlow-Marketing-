@@ -180,16 +180,16 @@ every example, so the example check still passes: the idea
 sentence, the routes considered, the pick and the runner-up, and
 the default it left and why.
 
-### PB1: business kit designer
-Files: `skills/business-kit-designer/**`,
-`evals/business-kit-designer/**`,
-`docs/standards/skill-matrix-business-kit-designer.md`,
-`docs/verification/business-kit-designer.md`. The old pattern
+### PB1: brand identity designer
+Files: `skills/business-kit/**`,
+`evals/business-kit/**`,
+`docs/standards/skill-matrix-business-kit.md`,
+`docs/verification/business-kit.md`. The old pattern
 libraries (card-library*, brochure-library*) stay as production
 notes; prune only what the new playbooks replace.
 
-### PE1: CRM and email specialist
-Files: `skills/crm-email-specialist/**`,
-`evals/crm-email-specialist/**`,
-`docs/standards/skill-matrix-crm-email-specialist.md`,
-`docs/verification/crm-email-specialist.md`.
+### PE1: Conversion Specialist
+Files: `skills/crm-email/**`,
+`evals/crm-email/**`,
+`docs/standards/skill-matrix-crm-email.md`,
+`docs/verification/crm-email.md`.

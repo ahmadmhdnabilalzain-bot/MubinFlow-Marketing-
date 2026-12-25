@@ -101,7 +101,7 @@ licence details shown) as items to confirm, not legal advice.
 
 Folder `service-routes`. Read `org/services.json`, `org/org.json`,
 `org/lifecycle/`, `org/release-policy/`, `org/artifacts.json`,
-`docs/standards/product-policy.md` and the costing analyst pack
+`docs/standards/product-policy.md` and the project manager pack
 first. Design, for each of website, logo and identity, and company
 profile and business kit sold alone:
 

@@ -1,4 +1,4 @@
-# Skill matrix: the compositor
+# Skill matrix: the film editor
 
 Version 4, 2026-12-11 (round 59: K16 and K17 taught; round 58: a
 Taught in field per row, from the
@@ -35,9 +35,9 @@ Tools named here:
   frames and answers fixed questions, among them whether the product
   is drawn the same in every frame. 20 tests passed on 2026-12-11 on
   recorded answers; a live call waits for the key (`LEDGER.md` 4eg).
-  Under 4er it stands where a compositor panel stood; it is a second
+  Under 4er it stands where a compositing panel stood; it is a second
   opinion and no row claims a person looked.
-- **A desk compositor** (Nuke, After Effects): a person's tool; no
+- **A desk compositing tool** (Nuke, After Effects): a person's tool; no
   agent drives it today. The pass lines below that need it are not
   built and say so.
 
@@ -67,9 +67,9 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   decision cites the playbook rule. Reference: a published visual
   effects supervisor's guide to when a shot is worth its cost.
 - State: partly built
-- Backed by: skills/compositor/playbooks/when-not-to-composite.md,
-  skills/compositor/playbooks/open-the-job.md,
-  skills/compositor/frameworks/who-does-the-work.md,
+- Backed by: skills/compositing/playbooks/when-not-to-composite.md,
+  skills/compositing/playbooks/open-the-job.md,
+  skills/compositing/frameworks/who-does-the-work.md,
   packages/edit/src/refuse-route.ts
 - Taught in: playbooks/when-not-to-composite.md (the rules and the least-work
   order), playbooks/open-the-job.md (triage), frameworks/who-does-the-work.md
@@ -88,8 +88,8 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   stills; the clip shows no edge chatter over 3 frames. Reference:
   public matte-quality criteria from keying and roto tutorials.
 - State: partly built
-- Backed by: skills/compositor/playbooks/cut-out-a-subject.md,
-  skills/compositor/frameworks/matte-quality.md,
+- Backed by: skills/compositing/playbooks/cut-out-a-subject.md,
+  skills/compositing/frameworks/matte-quality.md,
   packages/media-gen/src/matte.ts,
   packages/media-gen/tests/matte.test.ts
 - Taught in: playbooks/cut-out-a-subject.md (route, hair, glass, spill),
@@ -108,9 +108,9 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   both readers in 3 of 3 plates. Reference: a leading product
   photography campaign, read for light technique only.
 - State: not built
-- Backed by: skills/compositor/playbooks/put-a-product-in-a-scene.md,
-  skills/compositor/frameworks/light-shadow-reflection.md,
-  skills/compositor/playbooks/relight-a-shot.md
+- Backed by: skills/compositing/playbooks/put-a-product-in-a-scene.md,
+  skills/compositing/frameworks/light-shadow-reflection.md,
+  skills/compositing/playbooks/relight-a-shot.md
 - Taught in: playbooks/put-a-product-in-a-scene.md,
   frameworks/light-shadow-reflection.md, playbooks/relight-a-shot.md; worked
   in examples/rimal-composite-pass.md.
@@ -127,7 +127,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   size matches a reference object within 3 per cent. Reference:
   published camera-matching and photogrammetry methods.
 - State: partly built
-- Backed by: skills/compositor/frameworks/perspective-scale-and-lens.md,
+- Backed by: skills/compositing/frameworks/perspective-scale-and-lens.md,
   packages/scene-kit/src/render/cameras.ts,
   packages/scene-kit/tests/cameras.test.ts
 - Taught in: frameworks/perspective-scale-and-lens.md; placement steps in
@@ -145,7 +145,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   cent of the plate after matching; noise cut keeps edges. Reference:
   published practice on matching grain and focus in compositing.
 - State: partly built
-- Backed by: skills/compositor/frameworks/grain-sharpness-and-colour-match.md,
+- Backed by: skills/compositing/frameworks/grain-sharpness-and-colour-match.md,
   packages/edit/src/look.ts,
   packages/edit/src/fix.ts,
   packages/edit/tests/colour.test.ts
@@ -162,10 +162,10 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 - Pass line: the picture places and follows the track every frame;
   an empty or bad track and a missing picture are refused; the shot
   keeps its sound. Reference: the published tracking and stabilising
-  method of a leading desk compositor.
+  method of a leading desk compositing package.
 - State: built
-- Backed by: skills/compositor/playbooks/track-and-attach.md,
-  skills/compositor/playbooks/graphics-over-film.md,
+- Backed by: skills/compositing/playbooks/track-and-attach.md,
+  skills/compositing/playbooks/graphics-over-film.md,
   packages/edit/src/plate-lock.ts,
   packages/edit/tests/plate-lock.test.ts
 - Taught in: playbooks/track-and-attach.md, playbooks/graphics-over-film.md.
@@ -181,8 +181,8 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 - Pass line: 0 visible traces in 3 of 3 shots at full size. Reference:
   published rig-removal and clean-plate methods.
 - State: not built
-- Backed by: skills/compositor/playbooks/clean-up-and-remove.md,
-  skills/compositor/frameworks/who-does-the-work.md
+- Backed by: skills/compositing/playbooks/clean-up-and-remove.md,
+  skills/compositing/frameworks/who-does-the-work.md
 - Taught in: playbooks/clean-up-and-remove.md; worked in
   examples/daleel-composite-pass.md.
 - Gap: the suite refuses removal; only a delogo filter for flat marks.
@@ -197,8 +197,8 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   cent with edges kept; every unfixed clip names its fault.
   Reference: published artefact catalogues from the model makers.
 - State: partly built
-- Backed by: skills/compositor/playbooks/repair-generated-faults.md,
-  skills/compositor/playbooks/brief-enlarge-and-repair.md,
+- Backed by: skills/compositing/playbooks/repair-generated-faults.md,
+  skills/compositing/playbooks/brief-enlarge-and-repair.md,
   packages/edit/tests/colour.test.ts,
   packages/finish/src/stabilise-apply.ts
 - Taught in: playbooks/repair-generated-faults.md; briefing in
@@ -217,8 +217,8 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   tearing on the added frames. Reference: published upscaling and
   frame interpolation comparisons.
 - State: not built
-- Backed by: skills/compositor/frameworks/enlargement-and-added-frames.md,
-  skills/compositor/playbooks/enlarge-and-add-frames.md
+- Backed by: skills/compositing/frameworks/enlargement-and-added-frames.md,
+  skills/compositing/playbooks/enlarge-and-add-frames.md
 - Taught in: frameworks/enlargement-and-added-frames.md,
   playbooks/enlarge-and-add-frames.md, playbooks/brief-enlarge-and-repair.md.
 - Gap: the suite refuses both; no engine here.
@@ -233,7 +233,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   with an unknown mode in the check. Reference: the published
   OpenEXR and PNG alpha conventions.
 - State: partly built
-- Backed by: skills/compositor/frameworks/alpha-colour-and-bit-depth.md,
+- Backed by: skills/compositing/frameworks/alpha-colour-and-bit-depth.md,
   packages/edit/src/layers-check.ts,
   packages/edit/src/layers-studio.ts
 - Taught in: frameworks/alpha-colour-and-bit-depth.md; used in
@@ -255,9 +255,9 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   generated products presented as real. Reference: the published
   Content Credentials specification.
 - State: partly built
-- Backed by: skills/compositor/frameworks/product-truth-and-honest-edits.md,
-  skills/compositor/frameworks/content-credentials-handback.md,
-  skills/compositor/templates/composite-pass.md,
+- Backed by: skills/compositing/frameworks/product-truth-and-honest-edits.md,
+  skills/compositing/frameworks/content-credentials-handback.md,
+  skills/compositing/templates/composite-pass.md,
   packages/media-gen/src/provenance.ts
 - Taught in: frameworks/product-truth-and-honest-edits.md,
   frameworks/content-credentials-handback.md, templates/composite-pass.md.
@@ -276,9 +276,9 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   package with no missing layer; the phone view shows no halo.
   Reference: each platform's published specification page.
 - State: partly built
-- Backed by: skills/compositor/frameworks/phone-and-encode-test.md,
-  skills/compositor/playbooks/accept-returned-work.md,
-  skills/compositor/playbooks/hand-off-to-nuke-and-after-effects.md,
+- Backed by: skills/compositing/frameworks/phone-and-encode-test.md,
+  skills/compositing/playbooks/accept-returned-work.md,
+  skills/compositing/playbooks/hand-off-to-nuke-and-after-effects.md,
   packages/delivery-profiles/tests/check.test.ts
 - Taught in: frameworks/phone-and-encode-test.md,
   playbooks/hand-off-to-nuke-and-after-effects.md,
@@ -287,7 +287,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 
 ## Rows added in round 49
 
-What a senior compositor in a UAE agency owns that the first twelve
+What a senior film-editor in a UAE agency owns that the first twelve
 rows did not hold: Arabic lockups over film, safe zones, the real
 product checked by the machine, filmed keying, 3D and motion graphics,
 what a cut-out costs and where it runs, and a check with no person.
@@ -303,8 +303,8 @@ what a cut-out costs and where it runs, and a check with no person.
   size, ground or frame. Reference: the Unicode Arabic shaping rules
   and the platforms' safe-area pages.
 - State: partly built
-- Backed by: skills/compositor/uae.md,
-  skills/compositor/playbooks/graphics-over-film.md,
+- Backed by: skills/compositing/uae.md,
+  skills/compositing/playbooks/graphics-over-film.md,
   packages/arabic-check/src/readback.ts,
   packages/edit/src/layers-check.ts
 - Taught in: uae.md (Arabic and mixed-script lockups),
@@ -322,7 +322,7 @@ what a cut-out costs and where it runs, and a check with no person.
 - Pass line: 0 graphics outside the safe area on 3 of 3 ratios.
   Reference: the platforms' published safe-zone pages.
 - State: partly built
-- Backed by: skills/compositor/frameworks/phone-and-encode-test.md,
+- Backed by: skills/compositing/frameworks/phone-and-encode-test.md,
   packages/edit/src/layers-check.ts,
   packages/delivery-profiles/src/check.ts
 - Taught in: frameworks/phone-and-encode-test.md (safe areas per ratio),
@@ -343,7 +343,7 @@ what a cut-out costs and where it runs, and a check with no person.
   refused. Reference: a published product-photography colour guide
   and the marketplace image rules.
 - State: not built
-- Backed by: skills/compositor/frameworks/product-truth-and-honest-edits.md,
+- Backed by: skills/compositing/frameworks/product-truth-and-honest-edits.md,
   packages/finish/src/picture-check.ts,
   packages/viewer-frames/src/questions.ts
 - Taught in: frameworks/product-truth-and-honest-edits.md (colour-difference
@@ -362,7 +362,7 @@ what a cut-out costs and where it runs, and a check with no person.
   unless asked; a title with no Arabic letters refused. Reference:
   the Blender and OpenColorIO documentation.
 - State: partly built
-- Backed by: skills/compositor/playbooks/put-a-product-in-a-scene.md,
+- Backed by: skills/compositing/playbooks/put-a-product-in-a-scene.md,
   packages/edit/src/blender-tpl-turntable.ts,
   packages/edit/src/blender-tpl-tower.ts,
   packages/edit/tests/blender-tpl.test.ts,
@@ -385,7 +385,7 @@ what a cut-out costs and where it runs, and a check with no person.
   RunPod waits for the host; an unmeasured film is refused. Reference:
   RunPod's published pricing and endpoint pages, read on a dated page.
 - State: built
-- Backed by: skills/compositor/playbooks/cut-out-a-subject.md,
+- Backed by: skills/compositing/playbooks/cut-out-a-subject.md,
   packages/media-gen/src/matte-policy.ts,
   packages/media-gen/src/matte-runpod.ts,
   packages/media-gen/tests/matte.test.ts
@@ -403,7 +403,7 @@ what a cut-out costs and where it runs, and a check with no person.
 - Pass line: 0 fringes or holes at 200 per cent; no chatter over 3
   frames. Reference: public keying and roto tutorials.
 - State: not built
-- Backed by: skills/compositor/frameworks/matte-quality.md,
+- Backed by: skills/compositing/frameworks/matte-quality.md,
   packages/media-gen/src/matte.ts
 - Taught in: playbooks/cut-out-a-subject.md (spill) and
   frameworks/matte-quality.md; keying a green screen is thin and the hand roto
@@ -422,7 +422,7 @@ what a cut-out costs and where it runs, and a check with no person.
   record says "checked by automated readers". Reference:
   `docs/standards/automated-review.md`.
 - State: partly built
-- Backed by: skills/compositor/templates/composite-pass.md,
+- Backed by: skills/compositing/templates/composite-pass.md,
   packages/edit/src/layers-check.ts,
   packages/viewer-frames/src/questions.ts,
   packages/delivery-profiles/src/check.ts

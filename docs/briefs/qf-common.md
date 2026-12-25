@@ -20,7 +20,7 @@ Read `LEDGER.md` 4hd to 4hh, then `docs/plan/quote-flow-design.md`
   document. The gulf-reader checks at release, not before the quote.
 - E4. `win-plan` leaves the social-media path; other services keep it.
 - E5. Opus writes final generation prompts: generation-specialist
-  (footage), graphic-designer (images), sound-designer (voice, music).
+  (footage), graphic-designer (images), film-editor (voice, music).
   The managing director also runs Opus. `org/runtime.json` belongs to
   another unit: do not touch it.
 - E6. The one acceptance gate is client approval on
@@ -28,7 +28,7 @@ Read `LEDGER.md` 4hd to 4hh, then `docs/plan/quote-flow-design.md`
   Strategy, guidelines and calendar approvals ride on the same click.
 - E7. Rivals: the top five of each category in Dubai, from the stored
   file `org/category-rivals.json`; Dubai is the bar for every emirate.
-  The trend-analyst refreshes it monthly, the strategist signs it, it
+  The social-media-manager refreshes it monthly, the strategist signs it, it
   is stale after 45 days.
 - E8. Keep stage tags; change `needs`, reviewers and order only.
 - LEDGER 4hf: no fixed script and no timers in code. Order comes from
@@ -44,7 +44,7 @@ Read `LEDGER.md` 4hd to 4hh, then `docs/plan/quote-flow-design.md`
   only. No client names, figures or claims of compliance.
 - Never hand-edit `agents/`; run `npm run gen`.
 - Out of scope for both units: `org/runtime.json`,
-  `skills/costing-analyst/`, `skills/document-shapes/`,
+  `skills/costing/`, `skills/document-shapes/`,
   `packages/contract/tests/`, `tools/lead-checks.sh` (other units own
   them).
 

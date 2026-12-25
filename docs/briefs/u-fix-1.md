@@ -57,9 +57,9 @@ Fix each item below where it appears, re-reading the source today.
 
 - Friday prayer time: 12.45 from 2 January 2026, not 1.15. Seen in
   `account-manager/frameworks/bad-news-recovery.md`,
-  `trend-analyst/frameworks/ramadan-hours.md`,
+  `trends/frameworks/ramadan-hours.md`,
   `project-manager/frameworks/run-sheet-and-venue-file.md`,
-  `community-manager/examples/engagement-log-rimal.md`; grep for more
+  `community/examples/engagement-log-rimal.md`; grep for more
   outside `gulf-reader`.
 - New UAE Civil Code (2026) replaced the Civil Transactions Law and
   renumbered articles (G8 found old 249 is now 224; old 383 moved).
@@ -77,7 +77,7 @@ Fix each item below where it appears, re-reading the source today.
   embedding marks U+202B and U+202C (see `skills/ffmpeg`). Make sure
   `arabic-editor` and any bilingual subtitle playbook say so, linking
   the ffmpeg file if the pack already links ffmpeg.
-- `film-producer` names `costing-analyst` in plain text and lacks
+- `film-producer` names `project-manager` in plain text and lacks
   links to `industry-playbooks` and `motion-design`. Add the links in
   the files that need them if `node tools/check-org.mjs` and
   validate-pack allow; if a rule forbids it, report which.
@@ -95,14 +95,14 @@ figure. A designer's or studio's home city as plain attribution in
 - `ai-search/shopping-and-local.md`, `ai-search/paid-in-answers.md`,
   `ai-search/questions*` files
 - `compliance/ads-in-ai-answers.md`
-- `crm-email-specialist/frameworks/crm-platforms-uae.md`
+- `crm-email/frameworks/crm-platforms-uae.md`
 - `seo-specialist/uae.md`, `seo-specialist/frameworks/
   locale-redirect-testing.md`
-- `trend-analyst/uae.md`
+- `trends/uae.md`
 - `taste/library/cards/*.md`, `taste/library/websites/gulf-bateel.md`,
   `taste/library/logos/mizna.md`
 - the matching entries in each pack's `sources.md`, and
-  `graphic-designer/sources.md`, `costing-analyst/sources.md`,
+  `graphic-designer/sources.md`, `costing/sources.md`,
   `video-production/sources.md`: drop sources no longer cited.
 - Grep the whole of `skills/` for `United States|\bUSA\b|\bUK\b|
   Britain|Europe|EU\b|India|Saudi|KSA` and list in your report any hit

@@ -34,7 +34,7 @@ unit owns a file set named in its brief and edits nothing outside it.
 ## R2 Prices
 
 Pricing is parked (4qq, 4qy). Remove every AED figure, fee, quote,
-"price sheet", "costing analyst quotes", x5 or x20 and worked fee
+"price sheet", "project manager quotes", x5 or x20 and worked fee
 case from packs and standards. We charge no VAT (4ru). Code files
 holding prices (org/prices.json, org/logo-package.json) are not
 edited by fix units.

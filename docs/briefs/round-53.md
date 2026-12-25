@@ -199,10 +199,10 @@ Files: `skills/graphic-designer/**`, `evals/graphic-designer/**`.
 Rebuild around `library/social`, `library/cards` and
 `library/profiles`.
 
-### BK1: business kit designer
+### BK1: brand identity designer
 
-Files: `skills/business-kit-designer/**`,
-`evals/business-kit-designer/**`. Rebuild around `library/profiles`
+Files: `skills/business-kit/**`,
+`evals/business-kit/**`. Rebuild around `library/profiles`
 and `library/cards`, with PR1's shaped Arabic and kashida.
 
 ### SM1: social media manager
@@ -242,6 +242,6 @@ English and Arabic pairs with hreflang.
 
 ### EM1: email and CRM
 
-Files: `skills/crm-email-specialist/**`,
-`evals/crm-email-specialist/**`. Deliverability as DL1 runs it,
+Files: `skills/crm-email/**`,
+`evals/crm-email/**`. Deliverability as DL1 runs it,
 volume ramps, and the stop rules.

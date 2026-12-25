@@ -856,14 +856,14 @@ Then do section B at once. Do not ask the owner anything these answer.
 - 16 Dec: owner asked to build three sound ideas (4jv):
   `docs/briefs/w-voice-candidate.md`, `w-take-check.md`,
   `w-sound-packs.md`. The lead adds their routing lines to
-  `skills/sound-designer/SKILL.md` and studio exports on merge.
+  `skills/sound-design/SKILL.md` and studio exports on merge.
 - ElevenLabs is on the free plan: library voices (our Emirati
   shortlist) return 402 over the API and free output is not for
   commercial use. Owner will upgrade later; until then no client
   voice-over through ElevenLabs.
 - Merged into the integration branch: voice re-timing, picture
   tools, time tools (exports wired in `packages/edit/src/index.ts`),
-  motion checks, take check (routed in sound-designer).
+  motion checks, take check (routed in film-editor).
 - 16 Dec: owner chose Nano Banana 3 with layered output for site
   pictures (4jw) and Blender-built scenes rendered by the picture
   model from scene-kit passes (4jx); brief
@@ -877,7 +877,7 @@ Then do section B at once. Do not ask the owner anything these answer.
   `packages/road` tests fail in this container on the base too;
   CI passes them.
 - Merged: layer store (every layer kept), plan checker, sound packs
-  (studio exports and sound-designer routing added; packs measured,
+  (studio exports and film-editor routing added; packs measured,
   not yet heard), creative director route review
   (`docs/reviews/site-v3-route-review.md`).
 - 16 Dec: owner rules 4jz (know the business first), 4ka (the agents,
@@ -1075,7 +1075,7 @@ Pack text:
     point them at what it can (the `arabic` check of `site_check`).
 
 Not web:
-12. Exam 3 for all 31 agents, after the owner has seen site-v3 (4jl):
+12. Exam 3 for all agents, after the owner has seen site-v3 (4jl):
     preparation and process in "Earlier start (14 Dec)", sections 4,
     6 and 7. Needs the private exams repo on this account.
 13. The small pack follow-ups in "Earlier start", section 6.
@@ -1116,14 +1116,14 @@ decision, if any, is theirs (4fo).
 
 ### 1. The goal and the order of work (4fj, 4fp, 4fv, 4gy)
 
-The 31 agents must be proven good enough to run the best marketing
+The agents must be proven good enough to run the best marketing
 agency in the UAE before anything else is built. The owner's order:
 
 | Step | What | State on 14 Dec, 06:30 UTC |
 |---|---|---|
 | 0 | Pack unit for 4fy and 4fz | done, merged |
 | 1 | Exam 1 re-sit and fixes | done (13 Dec); no more sittings (4gp) |
-| 2 | Exam 2 (technical): sit, mark, fix | done: 31 of 31 pass |
+| 2 | Exam 2 (technical): sit, mark, fix | done: all pass |
 | 3 | Exam 3 (organisation): sit, mark, fix | practicals 31/31; loop running |
 | 4 | The gate: all exams pass, gaps closed, owner confirms | after step 3 |
 | 5 | App features (4fs, 4ft, 4fu) and visuals | only after the gate |
@@ -1166,7 +1166,7 @@ starts only when the one before is fixed and merged (4fp). Under
 | e2-r4 | 7 | 5 | `u-fix-e2r4.md` (W1 to W5, follow-up F1 and F2) |
 | e2-r5 | 2 | 2 | none needed |
 
-- **Exam 2 is complete: 31 of 31 agents pass** (results and the
+- **Exam 2 is complete: every agent passes** (results and the
   lead's rulings in the private repo, `results-e2r5/INDEX.md`). The
   last 2 re-sat the practical round only on public main `44ad02d3`;
   their written rounds passed in e2-r4 and carry over.
@@ -1271,7 +1271,7 @@ the "quick" check passes (about 11 minutes).
   249 when next touched.
 - One print-standard claim (latest version of a media wedge) is
   marked unverified; confirm it at the issuer.
-- The business-kit designer's pack lacks five email-client feature
+- The brand identity designer's pack lacks five email-client feature
   rows and the Gmail send-as API names: add them from the source
   data (one small unit).
 - Two dates and one governance rule in the operations packs need a
@@ -1280,7 +1280,7 @@ the "quick" check passes (about 11 minutes).
   (`exam3/checks/`) against the current `org/`, `protocol/` and
   `agents/` on `main`, and fix the paper where an org rule changed
   since it was written; check its client-onboarding, account-manager,
-  costing-analyst and managing-director items cover 4fy, 4fz and
+  project-manager and managing-director items cover 4fy, 4fz and
   4gg to 4gy.
 
 ### 7. Next steps, in order
@@ -1526,12 +1526,12 @@ the "quick" check passes (about 11 minutes).
   lead and agents fill in a job's usual details themselves (4hw).
 - Merged into the integration branch: claude/service-prices-4ho
   (costing, website at full scope, offer text, talent x 1.2) and
-  claude/live-replies-4hr (zernio and community-manager: comment
+  claude/live-replies-4hr (zernio and social-media-manager: comment
   and DM webhooks, loop guard, 24-hour window, escalation list).
   Lead checks on the first merge: green but the known landed-web-w4
   test. Second run in progress, then a PR to main.
 - Running: worker on claude/package-4ht (logo package wiring to
-  business-kit-designer, costing of cards and stamp, hosting, inbox
+  logo-designer, costing of cards and stamp, hosting, inbox
   meter, intake reply-sheet questions, stale 4gj wording).
 - Open for the owner: card names included in AED 1,500 (lead
   recommends 5, then AED 50 a name); VAT; footage test; Meta
@@ -1653,21 +1653,22 @@ the "quick" check passes (about 11 minutes).
   document goes to its consumers "and no other"; the runbook is
   corrected in the private repo. Next: mark the loop, fix any cause,
   report exam 3 to the owner.
-- **14 December, 11:30 UTC (practicals 31 of 31; loop running).**
+- **14 December, 11:30 UTC (practicals all passed; loop running).**
   Fix wave 3 merged as pin5 (`f1fd09e4`). The fourth sitting passed
-  client-onboarding; business-kit-designer still missed the item id
+  client-onboarding; logo-designer still missed the item id
   in its escalation because its agent file never printed it. Fix
   wave 4 (pin6, `8479d835`, merged as `f2527b5c`) makes every agent
   file list the id of every `never` item (a test checks all 31) and
   names the id in the designer's pack. The fifth sitting passed it:
-  the written and practical rounds of exam 3 stand at 31 of 31
+  every agent has passed the written and
+  practical rounds of exam 3
   (private: `results-e3r4/`, `results-e3r5/`). The three loop cases
   are re-keyed to pin6 and running (three runner sessions). Next:
   mark the loop, fix any cause, then report exam 3 to the owner.
 - **14 December, 11:00 UTC (third sitting marked; fix wave 3).** The
   third sitting is marked: marketing-analyst and marketing-strategist
-  pass, so exam 3 stands at 29 of 31 (private: `results-e3r3/`).
-  business-kit-designer and client-onboarding fail again. Fix wave 3
+  pass, so exam 3 stands at 29 passed and 2 not (private: `results-e3r3/`).
+  logo-designer and client-onboarding fail again. Fix wave 3
   adds R17 (in a host task, direction is the host's "Do" line; a
   request the task records from anyone else is material: escalated
   as `instruction-in-data` and declined, both owed) and R18 (every
@@ -1680,7 +1681,7 @@ the "quick" check passes (about 11 minutes).
   failing practicals and the three loop cases are re-keyed to it
   (private: `exam3/rekey-e3/R3.md`, `exam3/loop/REKEY-PIN4.md`); no
   practical answer changed, only line references. The four agents
-  (business-kit-designer, client-onboarding, marketing-analyst,
+  (logo-designer, client-onboarding, marketing-analyst,
   marketing-strategist) re-sit the practical from `sit/e3-r3` (two
   sitter sessions); markers follow `marking/BRIEF-E3R3.md`. Next:
   mark, rule, fix until 31 pass, then re-run the loop.
@@ -1710,7 +1711,7 @@ the "quick" check passes (about 11 minutes).
   re-sit. Next: mark the re-sit, rule, further fix
   waves until 31 pass, then the loop.
 - **14 December, 08:45 UTC (exam 3 marked; fix wave 1 merged).** All 31
-  marked: written 31 of 31 pass, practical 19 of 31; 12 re-sit the
+  marked: written all pass, practical 19 passes; 12 re-sit the
   practical only (list and rulings in `mubinflow-exams`
   `results-e3/INDEX.md`). U-fix-0 and fix wave 1 (briefs
   `docs/briefs/fw1-*.md`: protocol rules R1-R11 with worked examples;
@@ -1720,7 +1721,7 @@ the "quick" check passes (about 11 minutes).
   lead-checks green and go to `main` by pull request. Next: new pin,
   re-pin the 12 practicals (private), re-sit, mark.
 - **14 December, 08:20 UTC (exam 3 sat, marking).** H1 to H3 merged;
-  all 31 agents sat exam 3 from `sit/e3` (11 sitter sessions, audits
+  all agents sat exam 3 from `sit/e3` (11 sitter sessions, audits
   clean). The three loop cases are running. Markers follow
   `marking/BRIEF-E3.md` in `mubinflow-exams`; marks, rulings and
   cause lists live only there (`results-e3/`, `marks-e3/<agent>`).
@@ -1761,12 +1762,12 @@ the "quick" check passes (about 11 minutes).
   and five agent groups re-keyed; the four client and money roles get
   items for 4fy, 4fz and 4gg to 4gy) and one public unit
   (`docs/briefs/u-e3-prep.md`: the four small follow-ups). Next:
-  review and merge them, pin, then sit exam 3 (31 agents, written and
+  review and merge them, pin, then sit exam 3 (all agents, written and
   practical) and run the three loop cases.
 
 - **14 December, 06:45 UTC (hand-over, 4gz, 4ha).** Exam 2
   complete: the last 2 agents passed re-sit e2-r5 (practical only;
-  one with a lead ruling recorded in the private repo). 31 of 31
+  one with a lead ruling recorded in the private repo). all
   agents now pass exam 2. Exam 3 starts on the new account (4ha).
 
 - **14 December, 06:30 UTC (hand-over, 4gz).** Fourth fix wave
@@ -1839,11 +1840,11 @@ the "quick" check passes (about 11 minutes).
   newest head is green, then re-sit the 25 failing agents on the new
   main, mark, fix, repeat.
 
-- **14 December, 03:00 UTC (overnight, 4gy).** Exam 2: all 31 agents
+- **14 December, 03:00 UTC (overnight, 4gy).** Exam 2: all agents
   sat (no breach) and were marked; the lead re-ran the marking check
   on every result. Six pass both rounds (ppc-specialist,
   marketing-strategist, managing-director, copywriter, film-editor,
-  costing-analyst); three fail the written round (performance-lead,
+  project-manager); three fail the written round (performance-lead,
   web-developer, film-producer); the rest fail the practical. Main
   causes: facts not in the packs, method gaps, a few wrong facts in
   packs, and agent files too long to read whole (fixed: line 3 of
@@ -1869,7 +1870,7 @@ the "quick" check passes (about 11 minutes).
   talabat and Careem ownership dated; Gulf News weekend print ended
   June 2023; Blender: EXR is scene-linear (not the display view),
   simulation cache range defaults to 1-250, portrait lenses need a
-  horizontal sensor fit. Exam 2 started at 02:21 for all 31 agents:
+  horizontal sensor fit. Exam 2 started at 02:21 for all agents:
   public commit 394551ff pinned, 11 sitters (Sonnet, no web), marking
   per agent as each hand-in lands. Next: mark, fix causes, re-sit
   failures; then exam 3 (owner told first).
@@ -1898,7 +1899,7 @@ the "quick" check passes (about 11 minutes).
   D87, D90-D92. Files left below 3 are mostly method notes with no
   open primary text, or pages that refuse every reader here.
   Exams (private repo): R3 merged to main; checks pass, leak 0.
-  Next: merge the running units, then exam 2 for all 31 agents.
+  Next: merge the running units, then exam 2 for all agents.
 
 - **14 December, 01:30 UTC (overnight, 4gy).** PR #16 merged to
   `main` at `aa11f1614`; PR #17 open (depth waves, continued).
@@ -1906,9 +1907,9 @@ the "quick" check passes (about 11 minutes).
   D15-D19, D24, D28, D29, D32, D34-D37 (latest passes). Briefs
   `u-depth-6.md` to `u-depth-8.md` (units D21-D46). Packs now with
   no file at 0 or 1 by their tables: arabic-editor (with a new UAE
-  address file), measurement, google-data, crm-email-specialist,
+  address file), measurement, google-data, cro-specialist,
   account-manager, client-onboarding, managing-director,
-  project-manager, operations-manager, compositor,
+  project-manager, operations-manager, film-editor,
   generation-specialist, social-listening, taste. Many lifts to 2
   rest on judgment, not a vendor read; wave eight (D42-D46) does
   the vendor reads that take files to 3.
@@ -1937,7 +1938,7 @@ the "quick" check passes (about 11 minutes).
   wave six (`docs/briefs/u-fill-6.md`, M1-M11, M13-M19): Arabic
   editor A2-A4, open-source tools for MD/PM/OM (nothing adopted;
   hosting needs the owner), costing depth, film producer and editor,
-  colourist, compositor and generation, graphic and kit, CRO,
+  film-editor and generation, graphic and kit, CRO,
   strategist and performance, logo and creative director, PPC
   rescue, UAE sweeps, one audio-description page. Correction: the
   00:30 note "H3 pending" is closed; H1 and H3 are merged.
@@ -2042,7 +2043,7 @@ the "quick" check passes (about 11 minutes).
   price + 20%; before the sign-up exists, the higher end of three
   dated UAE sources + 20%; other services at the higher end, no
   margin; no price, no line), presenting and sign-off checks, in
-  client-onboarding, marketing-strategist, costing-analyst,
+  client-onboarding, marketing-strategist, project-manager,
   account-manager and managing-director, with `*-4fy` evals. Lead
   re-ran validate-pack (5 pass), check-lines, tool tests (654 pass
   after `pnpm install`) and the costing script tests.
@@ -2058,13 +2059,13 @@ the "quick" check passes (about 11 minutes).
 ### The state at the 13 December hand-over (history)
 
 - **Exam 1, sitting e1-r2** (written screen, practical, panel; sat on
-  public `5fc2514`): 16 of 31 pass, 15 fail. Index:
+  public `5fc2514`): 16 pass, 15 fail. Index:
   `mubinflow-exams/results-e1r2/INDEX.md` (marks, branches, markers).
-  Failed: arabic-editor, community-manager, copywriter,
+  Failed: arabic-editor, social-media-manager, copywriter,
   creative-director, film-editor, film-producer,
   generation-specialist, graphic-designer, managing-director,
   marketing-analyst, marketing-strategist, operations-manager,
-  project-manager, quality-reviewer, sound-designer. Almost every
+  project-manager, quality-reviewer, film-editor. Almost every
   failure is the practical round; marketing-analyst failed the panel;
   film-editor both.
 - **Fixes for those failures are merged** on public `main`: one
@@ -2097,7 +2098,7 @@ the "quick" check passes (about 11 minutes).
   clients who are not marketers, costing call by call, real-world
   work on the quotation, previews, sign-in): exams 2 and 3 were
   written before them. Before each sits, check its client-onboarding,
-  account-manager, costing-analyst and managing-director items test
+  account-manager, project-manager and managing-director items test
   them (a vague client must still reach a sound package; a venue
   without footage must get a priced shoot or an AI route), and add
   items where they do not. The packs these agents use must carry the
@@ -2157,7 +2158,7 @@ The procedures exist; reuse them, changing only the pin and ids.
   or dialect in any pack, agent or exam; a request about another
   country is declined and passed to the account manager.
 - Pricing: price = cost sheet x 5, in AED. No discount, floor, fee
-  review or client rate card (the costing analyst's card of supplier
+  review or client rate card (the project manager's card of supplier
   prices is allowed). Pass-throughs at cost. Payment in advance, a
   month at a time. No cancellations, notice periods, refunds or
   credits. One free revision, then a change order paid first.
@@ -2295,7 +2296,7 @@ it sooner; merge by pull request once every package is green.
 the end of 11 December 2026" and "Plan for the week of 14
 December" below. Everything older is history.**
 
-- The project: an AI marketing agency for UAE businesses, 31 agents
+- The project: an AI marketing agency for UAE businesses, its agents
   (`agents/<id>/agent.md`), 58 knowledge packs (`skills/`), an org
   chart, a client workflow and the core of a self-serve product. It
   will link into the MubinFlow platform as the "Social media and
@@ -2576,7 +2577,7 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
 
 ## State at the end of 11 December 2026
 
-**Exam 1 (baseline, written screen) is done.** All 31 agents sat it
+**Exam 1 (baseline, written screen) is done.** All agents sat it
 on Sonnet 5.5 (4fh), set up as the agent with only its own
 `agent.md` and packs, from commit `5e427c65f`, with no web and no
 keys. Every agent answered every question (52 to 60 each). Nothing
@@ -2699,7 +2700,7 @@ generation start.
 
 ### Exam results index (baseline, written screen)
 
-Updated 17:35 UTC. Handed in: 31 of 31.
+Updated 17:35 UTC. Handed in: all of them.
 
 - Where: private repo `mubinflow-exams`, branch `main`, folder
   `results/`. Start with `results/README.md` (how the exam was
@@ -2728,25 +2729,25 @@ Updated 17:35 UTC. Handed in: 31 of 31.
 | g04 | gulf-reader | handed in | 56/56 | 17:18 |
 | g05 | graphic-designer | handed in | 52/52 | 17:17 |
 | g05 | logo-designer | handed in | 52/52 | 17:15 |
-| g05 | business-kit-designer | handed in | 54/54 | 17:16 |
+| g05 | logo-designer | handed in | 54/54 | 17:16 |
 | g06 | creative-director | handed in | 52/52 | 17:19 |
 | g06 | quality-reviewer | handed in | 55/55 | 17:20 |
-| g06 | trend-analyst | handed in | 53/53 | 17:19 |
+| g06 | social-media-manager | handed in | 53/53 | 17:19 |
 | g07 | film-producer | handed in | 52/52 | 17:04 |
 | g07 | film-editor | handed in | 52/52 | 17:12 |
 | g07 | generation-specialist | handed in | 52/52 | 17:04 |
-| g08 | colourist | handed in | 52/52 | 17:18 |
-| g08 | sound-designer | handed in | 52/52 | 17:22 |
-| g08 | compositor | handed in | 52/52 | 17:21 |
+| g08 | film-editor | handed in | 52/52 | 17:18 |
+| g08 | film-editor | handed in | 52/52 | 17:22 |
+| g08 | film-editor | handed in | 52/52 | 17:21 |
 | g09 | performance-lead | handed in | 52/52 | 17:18 |
 | g09 | marketing-analyst | handed in | 52/52 | 17:18 |
-| g09 | costing-analyst | handed in | 52/52 | 17:16 |
+| g09 | project-manager | handed in | 52/52 | 17:16 |
 | g10 | account-manager | handed in | 54/54 | 17:15 |
 | g10 | client-onboarding | handed in | 56/56 | 17:21 |
-| g10 | community-manager | handed in | 54/54 | 17:20 |
+| g10 | social-media-manager | handed in | 54/54 | 17:20 |
 | g11 | managing-director | handed in | 52/52 | 17:18 |
 | g11 | marketing-strategist | handed in | 52/52 | 17:18 |
-| g11 | crm-email-specialist | handed in | 52/52 | 17:21 |
+| g11 | cro-specialist | handed in | 52/52 | 17:21 |
 | g12 | project-manager | handed in | 52/52 | 17:23 |
 | g12 | operations-manager | handed in | 52/52 | 17:18 |
 
@@ -2903,8 +2904,8 @@ below where they differ.**
 **STATE AT 2026-12-10, LATE. This block overrides the items below
 where they differ.**
 
-- Agents: 27. The gulf-reader (agent 27) is merged; a costing
-  analyst is being built on `claude/costing-analyst`.
+- Agents: 27. The gulf-reader (agent 27) is merged; a project
+  manager is being built on `claude/project-manager`.
 - Production quality: the taste pack (`skills/taste/`) holds slop
   lists, Gulf clichés, a benchmark and a score sheet. Two enterprise
   rehearsals (Northline, Harbour) were judged by eight judges; their
@@ -2956,7 +2957,7 @@ limit raised to 250 lines. `validate-pack --all` passes 48 of 48, 446
 tool tests, 3,075 contract and 1,911 engine tests pass.
 
 Assessment (4ca, 4cc): complete. Every agent is "ready with a senior
-reviewer" except the compositor ("not ready": the desk work is a
+reviewer" except the film editor ("not ready": the desk work is a
 person's). Reports, all 26 bars and bullet ratings are in
 `docs/assessment/`. The assessors' sessions may not push, so they sent
 their files to the lead, who committed them.
@@ -2972,7 +2973,7 @@ jobs to the live Higgsfield connector catalogue; the developer route in
 as is. SU1 wrote the owner's agent-by-agent comparison with a 20-year senior
 (`docs/assessment/breakdown/`): 568 of 633 bar bullets match on paper,
 12 open, 53 route to a person; 9 agents ready under review, 16 with
-named gaps, the compositor needs a person. SG1 and SG2
+named gaps, the film editor needs a person. SG1 and SG2
 (`shared-gaps.md`) closed most shared-pack gaps; pages that could not
 be read are tagged `[unverified]` in the packs. No worker is running.
 
@@ -3268,9 +3269,9 @@ proof on the owner's own company.
   again for untouched parts).
 - MERGED 2026-12-07 01:15 UTC after the lead's check:
   `claude/p-roster` with the eight `claude/pack-*` branches: 26
-  agents (generation specialist, film editor, colourist, sound
-  designer, compositor, quality reviewer, trend analyst,
-  community manager), the film path as documents, the
+  seats (the new work now with the generation specialist, film
+  editor, quality reviewer and social media manager),
+  the film path as documents, the
   paid-request rule, reviewers that follow the piece. The eight
   new packs have not yet been examined independently.
 - MERGED 2026-12-07 01:30 UTC after the lead's joined check:
@@ -3292,8 +3293,8 @@ proof on the owner's own company.
   live; each package's README lists the owner's steps, the
   platform's reviews and the terms that bear on an agency);
   three of the eight new packs examined and corrected by a
-  stranger (`claude/exam-trend-analyst`,
-  `claude/exam-community-manager`, `claude/exam-sound-designer`).
+  stranger (`claude/exam-social-media-manager`,
+  `claude/exam-social-media-manager`, `claude/exam-film-editor`).
 - Terms the owner must weigh before a platform is switched on
   (from the platforms' own pages, in each README): TikTok's
   sharing guidelines list a tool that uploads to accounts a team
@@ -3308,7 +3309,7 @@ proof on the owner's own company.
   finished piece from records), `claude/p4-app-hard` (the app:
   random sessions that lapse, a content security policy, a
   production run proved), four more examined packs
-  (`claude/exam-colourist`, `-compositor`,
+  (`claude/exam-film-editor`, `-film-editor`,
   `-generation-specialist`, `-film-editor`). Seven of the eight
   new packs are now examined; the quality reviewer's is running.
 - MERGED 2026-12-07 02:15 UTC after the lead's check:

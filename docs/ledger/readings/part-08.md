@@ -389,7 +389,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   in another emirate), with what they post and why it works; another
   agent plans the three packages (animation, real footage, the
   client's own photos); costing; the quotation goes out. The client
-  then finalises. The 31 agents exist to work in parallel.
+  then finalises. The agents exist to work in parallel.
 - **Owner, same day**: every agent the service needs takes part before
   the proposal. Nothing is generated, but everything is planned: the
   content, the scripts and the final generation prompts. At the
@@ -443,7 +443,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   a month.
 - **Decided**: these are the quoted prices for the two social-media
   packages of 4hi. They replace times five (4ch) for these packages;
-  the costing analyst still works out the cost of each client's plan,
+  the project manager still works out the cost of each client's plan,
   to show the margin, not to set the price.
 - **Open, owner's**: whether the prices include VAT. Until the owner
   says, they are shown before VAT.
@@ -503,6 +503,6 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
     permission; the agency does the rest, fully automated.
 - **Owner**: the web developer also uses the "awesome design" brand
   guideline collection as a reference beside its own knowledge.
-- **Decided**: the costing analyst costs each service at its full
+- **Decided**: the project manager costs each service at its full
   scope, every recurring task counted per month, on the dearest model;
   the owner sets the prices from those costs.

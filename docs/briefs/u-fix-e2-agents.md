@@ -25,7 +25,7 @@ For every agent unit, also:
   checked, how, against which file); link trade mark filing to the
   compliance pack (F5) and BIMI to the CRM email pack (F7).
 - creative-director: short-form loudness: the short-term loudness
-  tolerance and when it applies (link sound-designer's loudness
+  tolerance and when it applies (link film-editor's loudness
   file); WCAG-EM evaluation steps; the render options of the video
   code tools the studio uses (Remotion), for review of a render
   plan; link content provenance (F5) and the dirham sign and UAE
@@ -42,7 +42,7 @@ For every agent unit, also:
   abbreviations, normalisation checks before release.
 - Link marketing SMS rules (F5).
 
-## A3: community-manager (S32400+)
+## A3: social-media-manager (S32400+)
 
 - Comment permissions on media owned by two accounts (collaboration
   posts): who can read, hide, delete; what hiding your own comment
@@ -139,9 +139,9 @@ For every agent unit, also:
 - Flicker: exposure as whole light-pulse periods and frame rate as
   pulse rate divided by an integer; PWM-driven fixtures.
 - Storage budget worked from data rates (link F3). TLCI: link the
-  colourist pack. Platform disclosure examples for paid partnerships.
+  colour-grading pack. Platform disclosure examples for paid partnerships.
 
-## A13: business-kit-designer (S34400+)
+## A13: logo-designer (S34400+)
 
 - Current vCard property registry, print standard data sets (coated,
   uncoated, laminated, unknown), Office cloud fonts policy and
@@ -150,7 +150,7 @@ For every agent unit, also:
   colour strategies, transparency and page boxes. Word direction
   elements in the file format.
 
-## A14: trend-analyst (S34600+)
+## A14: social-media-manager (S34600+)
 
 - Google Trends surfaces: Trending now (exact match, predicted
   baseline), Explore (broad match), Top and Rising and their dates.
@@ -165,7 +165,7 @@ For every agent unit, also:
   limits); a provisional value for a work package without milestone
   data. Link reverse charge and held invoices (F4).
 
-## A16: sound-designer (S35000+)
+## A16: film-editor (S35000+)
 
 - Broadcast loudness supplements and the EBU technical documents:
   dialogue loudness for multichannel, the radio supplement's range,
@@ -201,7 +201,7 @@ For every agent unit, also:
   and motion blur failure cases; link loudness (A16) and true-peak
   before encode.
 
-## A19: compositor (S35600+)
+## A19: film-editor (S35600+)
 
 - OpenEXR as now released: every compression option with its levels
   and ranges (including the newer lossless and proxy codecs), the
@@ -213,7 +213,7 @@ For every agent unit, also:
   filter tables; node limits in Mocha, After Effects, Photoshop and
   Blender compositing. Link ProRes rates (F3) and C2PA (F5).
 
-## A20: colourist (S35800+)
+## A20: film-editor (S35800+)
 
 - ITU HDR reference levels: skin by skin type in HLG and PQ, grass,
   graphics white in display light, HLG system gamma including the
@@ -255,7 +255,7 @@ For every agent unit, also:
 - Method: test every condition at its edge; keep interim figures out
   of client wording. Link VAT invoices (F4).
 
-Costing-analyst joins A18: server-tool token overhead in the token
+Project Manager joins A18: server-tool token overhead in the token
 budget; correct any "at cost" line for real-world services to the
 three dated UAE sources rule; a first-pass rate below target is
 raised as a readiness issue and never changes the price; a plan goes

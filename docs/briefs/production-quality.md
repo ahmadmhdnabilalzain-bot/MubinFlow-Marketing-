@@ -22,8 +22,8 @@ Gap, with what closes a gap.
 The chain is what the agents and packs route to:
 `skills/higgsfield/`, `skills/generation-specialist/`,
 `skills/media-generation/`, `skills/video-production/`,
-`skills/video-editing/`, `skills/colourist/`, `skills/compositor/`,
-`skills/sound-designer/`, `skills/elevenlabs/`, `skills/motion-design/`,
+`skills/video-editing/`, `skills/colour-grading/`, `skills/compositing/`,
+`skills/sound-design/`, `skills/elevenlabs/`, `skills/motion-design/`,
 `skills/blender/` and the agents that use them.
 
 Qualities, at least:

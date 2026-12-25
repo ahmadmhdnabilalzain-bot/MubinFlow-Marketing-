@@ -39,7 +39,7 @@ booked, with an eval).
 
 In: `skills/**` and `evals/**` text only. Out: code, `LEDGER.md`,
 `HANDOVER.md`, `docs/research/local-reads.md` itself, and
-`skills/costing-analyst/**` (another unit). No claim of compliance or
+`skills/costing/**` (another unit). No claim of compliance or
 regulator acceptance: write what the text says, not that we meet it.
 
 ## Checks, time, branch, report

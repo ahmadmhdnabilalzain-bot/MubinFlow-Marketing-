@@ -23,7 +23,7 @@ here (other units own them). Regenerate `agents/` with `npm run gen`
 and commit the result; the lead regenerates again when merging.
 
 Branch: `claude/fw1-c1-insight`. Packs: `skills/marketing-analyst`,
-`skills/trend-analyst`, `skills/marketing-strategist`,
+`skills/trends`, `skills/marketing-strategist`,
 `skills/performance-lead`, `skills/ppc-specialist`.
 
 ## Items
@@ -32,7 +32,7 @@ Branch: `claude/fw1-c1-insight`. Packs: `skills/marketing-analyst`,
    live dashboard itself (SKILL.md near lines 73-76). Who owns that
    class is in `org/release-policy/`; the pack must name that owner
    and say the analyst asks for it.
-2. trend-analyst: reading public social posts must match protocol
+2. social-media-manager: reading public social posts must match protocol
    section 13 exactly; internal trend papers may name competitors
    (only public output is limited).
 3. marketing-strategist: a budget change proposal carries `amount`

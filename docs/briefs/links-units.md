@@ -38,13 +38,13 @@ the same file.
   measurement, ai-search, ecommerce, platform-specs, google-data,
   app-marketing, uae-media-buying. Branch `claude/w-links-1`.
 - **L2, strategy, customer and leadership:** marketing-strategist,
-  trend-analyst, social-media-manager, community-manager,
-  crm-email-specialist, account-manager, managing-director,
+  social-media-manager,
+  cro-specialist, account-manager, managing-director,
   client-onboarding, operations-manager, project-manager,
   quality-reviewer, uae-market, gcc-markets, social-listening,
   industry-playbooks. Branch `claude/w-links-2`.
-- **L3, production and media:** film-editor, colourist, compositor,
-  sound-designer, generation-specialist, arabic-editor,
+- **L3, production and media:** film-editor,
+  generation-specialist, arabic-editor,
   video-production, video-editing, motion-design, media-generation,
   out-of-home, higgsfield, elevenlabs, gemini, scrapecreators,
   studio-catalogue, document-shapes, external. Branch

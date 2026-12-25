@@ -41,7 +41,7 @@ client brief, with no reviewers and one signer:
 | `assessment-search` | seo-specialist | performance-lead |
 | `assessment-paid` | ppc-specialist | performance-lead |
 | `assessment-conversion` | cro-specialist | performance-lead |
-| `assessment-lifecycle` | crm-email-specialist | performance-lead |
+| `assessment-lifecycle` | cro-specialist | performance-lead |
 | `assessment-website` | web-developer | operations-manager |
 
 One body for all nine (`MarketingAssessmentBody`):
@@ -188,7 +188,7 @@ claims without access. The opportunities are the three the
 client would feel first.
 
 - **AS3a** (`claude/s4-as3a`, 120 min): `seo-specialist`,
-  `ppc-specialist`, `cro-specialist`, `crm-email-specialist`;
+  `ppc-specialist`, `cro-specialist`;
   and in `performance-lead` a checklist for signing its team's
   four assessments and its position as a reviewer of the
   recommendation.

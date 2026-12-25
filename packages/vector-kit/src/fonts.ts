@@ -1,6 +1,7 @@
 // Fonts are fetched at run time into a git-ignored cache from their
 // open sources. None is committed. Each licence is recorded beside it.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync,
+  writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -64,6 +65,14 @@ export async function download(url: string, waitMs = 1000): Promise<Buffer> {
   }
 }
 
+/** A cache file appears whole or not at all: a process running beside
+ * this one reads any file that exists. */
+export function writeWhole(file: string, data: Buffer | string): void {
+  const part = `${file}.${process.pid}.part`;
+  writeFileSync(part, data);
+  renameSync(part, file);
+}
+
 function recordLicence(s: FontSource, text: string): void {
   const file = join(CACHE_DIR, "licences.json");
   const all = existsSync(file)
@@ -71,7 +80,7 @@ function recordLicence(s: FontSource, text: string): void {
   all[s.id] = { family: s.family, licence: s.licence,
     fontUrl: s.url, licenceUrl: s.licenceUrl,
     licenceText: text, fetchedOn: new Date().toISOString() };
-  writeFileSync(file, JSON.stringify(all, null, 2));
+  writeWhole(file, JSON.stringify(all, null, 2));
 }
 
 /** Fetch a font once; later calls read the cache. */
@@ -82,7 +91,7 @@ export async function ensureFont(id: string): Promise<Buffer> {
   mkdirSync(dirname(path), { recursive: true });
   const [font, licence] = await Promise.all(
     [download(s.url), download(s.licenceUrl)]);
-  writeFileSync(path, font);
+  writeWhole(path, font);
   recordLicence(s, licence.toString("utf8"));
   return font;
 }

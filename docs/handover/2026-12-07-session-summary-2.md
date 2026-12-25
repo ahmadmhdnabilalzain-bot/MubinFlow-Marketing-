@@ -15,9 +15,9 @@ to the handover to a new account. Read `CLAUDE.md`, then
   5 publishing, a daily dashboard, a 72-hour learning loop;
   6 logos, websites, search work, and scale to fifty new clients
   a day. Best tools, cost no constraint; many sub-sessions.
-- **4bf**: eight new agents (generation specialist, film editor,
-  colourist, sound designer, compositor, quality reviewer, trend
-  analyst, community manager): 26 in all.
+- **4bf**: eight new seats (their work now with the generation
+  specialist, film editor, quality reviewer and social media
+  manager): 26 in all then.
 - **4bh, 4bi**: the price is five times the whole cost of every
   paid interface used to deliver the work, in AED. The client
   sees counts and lengths by category, never a model or a tool.

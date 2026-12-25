@@ -1,15 +1,15 @@
 ROLE: WORKER
 
-# E1R3 fix: community-manager
+# E1R3 fix: social-media-manager
 
 Read docs/briefs/e1r3-fixes/COMMON.md first; it holds the setup,
 scope, owner rules, landed test and report. Branch
-claude/e1r3-fix-community-manager.
+claude/e1r3-fix-social-media-manager.
 
 SKILL.md has no Router heading: its entries are "Start here: task
 words that lead to a file", Playbooks and Frameworks. Put each new
 entry in "Start here" and name the playbook first where one exists.
-Scripts go in `skills/community-manager/scripts/` (new), each with a
+Scripts go in `skills/community/scripts/` (new), each with a
 `.test.mjs` beside it: plain node, no dependencies; steps say "run it".
 Each worked example is an invented UAE client with new figures, the
 method applied step by step, and the finished output.

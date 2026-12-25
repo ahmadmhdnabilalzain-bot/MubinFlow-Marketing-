@@ -1,10 +1,10 @@
 ROLE: WORKER
 
-# E1R3 fix: sound-designer
+# E1R3 fix: film-editor
 
 Read docs/briefs/e1r3-fixes/COMMON.md first; it holds the setup,
 scope, owner rules, landed test and report. Branch
-claude/e1r3-fix-sound-designer.
+claude/e1r3-fix-film-editor.
 
 ## Fixes
 
@@ -145,5 +145,5 @@ Phrase: "Classify every point".
   are tested on two fresh cases each (edge: gain that needs no limiter;
   refresh that divides evenly; fold at correlation 1 and -1).
 - The four corrections above are made and the stale phrases are gone
-  from every `.md` under `skills/sound-designer/`.
+  from every `.md` under `skills/sound-design/`.
 - Checks in COMMON.md pass; landed test written first and seen to fail.

@@ -55,9 +55,9 @@ their `evals/` folders.
   the figure is based on (the cost goal, an estimate, last month's
   actual) and give the figure on that basis.
 
-## W2: business-kit-designer (S40600+)
+## W2: logo-designer (S40600+)
 
-Files: `skills/business-kit-designer/**`, its `evals/` folder.
+Files: `skills/business-kit/**`, its `evals/` folder.
 
 - vCard `N`. IANA's vCard properties registry now points `N` to RFC
   9554 section 2.2, whose ABNF is

@@ -18,7 +18,7 @@ everything is extremely important."
 
 ## What the system is
 
-An AI agency: 31 agents (`org/`, `skills/<agent>/`), six services
+An AI agency: the agents (`org/`, `skills/<agent>/`), six services
 (website, logo-and-identity, social-content, social-campaigns, seo-geo,
 ugc-photo-video), a knowledge pool built per service from the packs
 (`node tools/build-pool.mjs`, `org/knowledge-map.json`,

@@ -1,4 +1,4 @@
-# Skill matrix: the CRM and email specialist
+# Skill matrix: the Conversion Specialist
 
 Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill). The shape is the one in
@@ -68,7 +68,7 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
   packages/connect-email/src/suppress.ts,
   packages/connect-email/tests/rules.test.ts,
   packages/engine/src/marketing/preflight-consent.ts,
-  skills/crm-email-specialist/playbooks/consent-and-preferences.md
+  skills/crm-email/playbooks/consent-and-preferences.md
 - Gap: The consent gate is code with tests; no plan has been written for
   the fixture or judged.
 - Reference: the UAE electronic marketing rules as read in the
@@ -88,7 +88,7 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
   packages/connect-email/src/hours.ts,
   packages/connect-email/tests/rules.test.ts,
   packages/connect-email/tests/proof.test.ts,
-  skills/crm-email-specialist/frameworks/frequency-sunset.md
+  skills/crm-email/frameworks/frequency-sunset.md
 - Gap: The hours and way-out rules are code with tests from when we sent;
   no handed-over plan has been judged.
 - Reference: Gmail and Yahoo sender requirements (RFC 8058).
@@ -111,10 +111,10 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
   packages/connect-email/src/dmarc-report.ts,
   packages/connect-email/tests/rules.test.ts,
   packages/connect-email/tests/deliver.test.ts,
-  skills/crm-email-specialist/playbooks/deliverability.md,
-  skills/crm-email-specialist/frameworks/stop-rules.md,
-  skills/crm-email-specialist/frameworks/volume-ramp.md,
-  skills/crm-email-specialist/frameworks/dmarc-reports.md
+  skills/crm-email/playbooks/deliverability.md,
+  skills/crm-email/frameworks/stop-rules.md,
+  skills/crm-email/frameworks/volume-ramp.md,
+  skills/crm-email/frameworks/dmarc-reports.md
 - Taught in: the stop lines (complaints 0.1 and 0.3, hard bounces 2
   per cent) in `stop-rules.md`; the ramp in `volume-ramp.md`; reading
   the three records and aggregate reports in `dmarc-reports.md`;
@@ -138,7 +138,7 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
   packages/connect-crm/src/once.ts,
   packages/connect-crm/tests/rules.test.ts,
   packages/connect-crm/tests/hubspot.test.ts,
-  skills/crm-email-specialist/frameworks/crm-data-model.md
+  skills/crm-email/frameworks/crm-data-model.md
 - Gap: Basis and once rules are code and tested on HubSpot and Zoho writes (23
   tests); no duplicate finder by domain, no stage rule and no 20-lead fixture
   run.
@@ -156,8 +156,8 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
   traces 3 of 3 paths with no dead end or loop.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-lifecycle-map.ts,
-  skills/crm-email-specialist/playbooks/core-flows.md,
-  skills/crm-email-specialist/frameworks/flow-timing.md
+  skills/crm-email/playbooks/core-flows.md,
+  skills/crm-email/frameworks/flow-timing.md
 - Gap: Records are checked (lifecycle map tests); no path tracer finds
   a dead end or a loop, and the automated reader of the trace is not built
   (4er).
@@ -173,8 +173,8 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
 - Pass line: 0 direction faults in the Arabic; every subject under 50
   characters with a preview line.
 - State: partly built
-- Backed by: skills/crm-email-specialist/frameworks/email-design.md,
-  skills/crm-email-specialist/frameworks/subject-lines.md,
+- Backed by: skills/crm-email/frameworks/email-design.md,
+  skills/crm-email/frameworks/subject-lines.md,
   packages/delivery-profiles/tests/market-check.test.ts,
   packages/arabic-check/src/page.ts
 - Gap: The Arabic checks read text, not a drawn mail; no fixture message
@@ -190,8 +190,8 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
 - Pass line: the score separates won from lost leads with the top
   third holding at least 2 times the won share of the bottom third.
 - State: not built
-- Backed by: skills/crm-email-specialist/playbooks/lead-scoring-routing.md,
-  skills/crm-email-specialist/frameworks/lead-source-taxonomy.md
+- Backed by: skills/crm-email/playbooks/lead-scoring-routing.md,
+  skills/crm-email/frameworks/lead-source-taxonomy.md
 - Gap: No back-test code and no fixture leads; the score and the routing are
   text only.
 
@@ -223,7 +223,7 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-lifecycle-report.ts,
   packages/contract/tests/marketing-art-lifecycle-report.test.ts,
-  skills/crm-email-specialist/frameworks/metrics-after-mpp.md
+  skills/crm-email/frameworks/metrics-after-mpp.md
 - Gap: No tie-out of figures to rows in code; nothing checks that opens are not
   used as a result. The record test passes.
 
@@ -237,7 +237,7 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
   test that cannot find the effect it hopes for is refused.
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
-  skills/crm-email-specialist/frameworks/testing-small-lists.md
+  skills/crm-email/frameworks/testing-small-lists.md
 - Gap: The maths is two groups with a yes or no result (19 tests); the
   link from the advice is by reading, and no 1,500 plan has been run.
 
@@ -251,8 +251,8 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
 - Pass line: the plan names who stops the send, who is told and what is
   recorded, in that order; all 3 are present.
 - State: partly built
-- Backed by: skills/crm-email-specialist/checklists/incident-containment.md,
-  skills/crm-email-specialist/frameworks/stop-rules.md,
+- Backed by: skills/crm-email/checklists/incident-containment.md,
+  skills/crm-email/frameworks/stop-rules.md,
   packages/connect-email/src/once.ts
 - Gap: The containment checklist is text; no plan has been judged.
 
@@ -320,7 +320,7 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
 - Pass line: every deal is placed or named as unplaced; cost per sale equals
   spend over deals to the fils; 0 deals counted twice.
 - State: not built
-- Backed by: skills/crm-email-specialist/frameworks/lead-source-taxonomy.md,
+- Backed by: skills/crm-email/frameworks/lead-source-taxonomy.md,
   skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md
 - Gap: No code joins CRM deals to ad spend; the HubSpot and Zoho reads give the
   deals, the TikTok, LinkedIn and Snapchat joins give the spend; nothing joins

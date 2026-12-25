@@ -1,7 +1,7 @@
-# Brief: `crm-email-specialist` (role pack)
+# Brief: `cro-specialist` (role pack)
 
-Agent: Email, CRM and Automation Specialist. Reports to the Performance
-Marketing Lead. Branch: `claude/kb-crm-email-specialist`.
+Agent: Conversion Specialist. Reports to the Performance
+Marketing Lead. Branch: `claude/kb-cro-specialist`.
 Build to `docs/standards/knowledge-pack.md`. Minimums and the template
 list are in `org/packs.json`.
 

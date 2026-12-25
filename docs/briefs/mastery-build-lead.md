@@ -7,7 +7,7 @@ Sizes are in units of about 150 minutes. Background, if you want it:
 `git show origin/claude/audit-lead:docs/research/mastery-audit-lead-1.md`
 (and `-2.md`); this file is the contract.
 
-## community-manager (1 unit)
+## social-media-manager (1 unit)
 
 - Framework `whatsapp-economics-and-policy.md`: the WhatsApp
   Business rules and price of every reply as they stand today.
@@ -29,7 +29,7 @@ Sizes are in units of about 150 minutes. Background, if you want it:
 ## social-media-manager (1 unit)
 
 - Bring `playbooks/platform-whatsapp.md` up to today with the
-  facts above, cited to Meta's pages (the community manager's new
+  facts above, cited to Meta's pages (the social media manager's new
   framework holds the economics; link to it by name in your report).
 - Platform currency, Q4 2026, each read on the platform's own post:
   Instagram's "Your Algorithm" control, the limit on repeated
@@ -50,7 +50,7 @@ Sizes are in units of about 150 minutes. Background, if you want it:
 - Settle one point for `compliance` and report it: whether
   advertising under the federal data law needs opt-in consent or
   can rest on another ground. Cite the law's text.
-- Cost lines: WhatsApp service messages (from the community
+- Cost lines: WhatsApp service messages (from the social media
   manager's facts) and cost per approved piece, in the operations
   cost playbook.
 - Start from: u.ae data protection page; the UAE Data Office; the
@@ -102,7 +102,8 @@ Sizes are in units of about 150 minutes. Background, if you want it:
   relations, events and sponsorship around the big UAE moments;
   how each is measured; marked as bought by a person.
 
-## small closes: project-manager, client-onboarding, trend-analyst (1 unit)
+## small closes: project-manager, client-onboarding, social-media-manager (1
+unit)
 
 Branch `claude/mb-small-closes`; this unit may edit these three
 packs only.
@@ -111,6 +112,7 @@ packs only.
   before publishing, with lead times read on the Media Council page.
 - client-onboarding: a share-of-search and AI-search visibility
   baseline in the baseline snapshot, linking to `ai-search`.
-- trend-analyst: a trend that touches a licensed field (a creator,
+- social-media-manager (trends): a trend that touches a licensed field (a
+  creator,
   a health or finance claim) goes through the permit and
   sensitivity screens before use.

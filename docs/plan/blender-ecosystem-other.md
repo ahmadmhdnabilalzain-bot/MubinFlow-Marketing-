@@ -20,7 +20,7 @@ open it before any adoption (repos-b4.md, "Install and pin").
   transcription step: it says captions come from a timed transcript made
   outside. This is that step, with no upload. Arabic accuracy on UAE voice-overs
   is untested here and must be measured first.
-- Gains: film editor, sound designer, arabic editor. Area: captions and type.
+- Gains: film editor, arabic editor. Area: captions and type.
 
 ### S02 pysubs2
 - URL: https://pypi.org/project/pysubs2/
@@ -105,7 +105,7 @@ open it before any adoption (repos-b4.md, "Install and pin").
 - Headless: Yes: plain HTTPS downloads and a JSON API.
 - Adds: Already listed. New: the JSON API for scripted search and download,
   decals and atlases, and the credit line it offers.
-- Gains: 3D product, compositor. Area: assets.
+- Gains: 3D product, film-editor. Area: assets.
 
 ### S10 CC0 node and asset libraries (extensions)
 - URL: https://extensions.blender.org/asset-libraries/charge/
@@ -119,7 +119,7 @@ open it before any adoption (repos-b4.md, "Install and pin").
   Cartesian Caramel's Everyday Nodes (geometry node groups); rileyb3d Models
   (136 interiors and details); Cube Diorama. Index:
   https://extensions.blender.org/asset-libraries/
-- Gains: compositor, 3D product. Area: assets, motion graphics.
+- Gains: film-editor, 3D product. Area: assets, motion graphics.
 
 ### S11 mediaforge-mcp
 - URL: https://github.com/ymorningstar/mediaforge-mcp
@@ -131,7 +131,7 @@ open it before any adoption (repos-b4.md, "Install and pin").
   logical order, ASS with Encoding=178 and \an2\q2, shaping left to libass,
   two-pass EBU R128 loudnorm with the measured numbers fed back. Young and
   unproven: take the method, not the code.
-- Gains: arabic editor, sound designer, film editor. Area: captions and type,
+- Gains: arabic editor, film editor. Area: captions and type,
   sound.
 
 ### S12 blender-editable-timeline
@@ -165,7 +165,7 @@ open it before any adoption (repos-b4.md, "Install and pin").
 - Headless: Yes: pure Python.
 - Adds: ITU-R BS.1770 loudness meter in Python, a measurement route that needs
   no ffmpeg filter graph.
-- Gains: sound designer. Area: sound.
+- Gains: film editor. Area: sound.
 
 ### S15 glTF-Transform
 - URL: https://github.com/donmccurdy/glTF-Transform
@@ -184,7 +184,7 @@ open it before any adoption (repos-b4.md, "Install and pin").
 - Headless: Yes: config files.
 - Adds: Reference ACES configs to check colour-ocio-aces.md against when naming
   spaces; the product keeps Blender's own config.
-- Gains: colourist. Area: colour.
+- Gains: film-editor. Area: colour.
 
 ### S17 Blender geometry-node catalogue (built in)
 - URL: https://docs.blender.org/api/current/bpy.types.GeometryNode.html
@@ -197,7 +197,7 @@ open it before any adoption (repos-b4.md, "Install and pin").
   Foreach Geometry Element, Mesh Boolean, String Join and the grid and volume
   nodes. Name list from bpy.types; sockets must be measured on the installed
   version.
-- Gains: compositor, 3D product, logo designer. Area: motion graphics.
+- Gains: film-editor, 3D product, logo designer. Area: motion graphics.
 
 ### S18 rust-blender-mcp
 - URL: https://github.com/EL4CTEO/rust-blender-mcp

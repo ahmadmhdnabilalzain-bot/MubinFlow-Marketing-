@@ -26,7 +26,7 @@ a `## Pack router` section, built by `tools/lib/build-role.mjs` and
 1. `OWNER_RULES` in `tools/lib/build-role.mjs` states these rules,
    each one or two lines ending with its ledger id in brackets. Read
    `LEDGER.md` at each id and keep the wording faithful:
-   - Price = the costing analyst's cost sheet x 5, in AED; nothing
+   - Price = the project manager's cost sheet x 5, in AED; nothing
      moves it [4ch, 4bh]. A generation line carries at most 1 / 0.9
      of its unit cost [4de].
    - Campaign work (audit, build, launch, optimise, report) is cost
