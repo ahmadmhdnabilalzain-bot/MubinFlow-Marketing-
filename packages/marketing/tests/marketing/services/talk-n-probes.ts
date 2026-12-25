@@ -29,7 +29,8 @@ const AT = "2026-12-26T09:00:00.000Z";
 
 export const RULER: MarketingTalkSeats = {
   rule: async () => "Keep it back; mend it next week.",
-  have: async (who) => `${who} has the ruling and goes on.`,
+  have: async (who) => ({ confirmed: true,
+    words: `${who} has the ruling and goes on.` }),
 };
 
 // ---- intake-review ----
@@ -40,9 +41,10 @@ export const INTAKE_RULER: MarketingIntakeRuler = {
 export async function intakeRound(r: Rig, enough: boolean, n: number,
   ruler?: MarketingIntakeRuler) {
   const c = { client: CLIENT, order: "ord-1", at: AT };
-  const open = await marketingIntakeAsked(r.ports.store,
-    { ...c, version: n });
+  const { open } = await marketingIntakeAsked(r.ports.store,
+    { ...c, words: `I named the audience, version ${n}.` });
   const j = await marketingIntakeJudged(r.ports.store, { ...c, enough,
+    words: enough ? "The audience is named now." : "Still no audience.",
     gaps: enough ? [] : ["no audience is named"] }, ruler);
   return { ...j, open };
 }
@@ -87,13 +89,15 @@ export async function remake(r: Awaited<ReturnType<typeof mkRig>>,
   id: string) {
   const at = await moveOf(r as never, id, ATTEMPT_MAKER);
   return ask(await at.host.call("media_make", make("still-one",
-    "key-talk-2", { redo: { replaces: 1, why: "Cold light" } })));
+    "key-talk-2", { redo: { replaces: 1, why: "Cold light" },
+      words: "I warmed the light in the prompt." })));
 }
 export async function attemptProbe(): Promise<Shown> {
   const a = await refusedAttempt();
   const block = [await marketingTalkHold(a.r.ports.store, CLIENT) ?? ""];
   await remake(a.r, a.id);
-  ask(await a.q.call("media_make", judge("still-one", 2, "accept")));
+  ask(await a.q.call("media_make", judge("still-one", 2, "accept",
+    { words: "The light is warm now." })));
   const b = await refusedAttempt();
   const rig = b.r as never as Rig;
   await remake(b.r, b.id);
@@ -134,13 +138,15 @@ const floorDeps = (n: number): MarketingFloorJudgeDeps => ({
         ...Object.fromEntries(POINTS.map((p) => [p, score])) };
       if (who !== "ours") reskin[f.name[0]!] = { yes: false };
     }
-    return { text: JSON.stringify({ ...out, reskin }), costUsd: 0,
+    return { text: JSON.stringify({ ...out, reskin,
+      words: "A holds up best; the rest read alike." }), costUsd: 0,
       model: "gemini-test" };
   } });
 export const floorRound = (round: number, score: number,
   more: Partial<MarketingFloorJudgeDeps>) => marketingFloorJudge(
   { ...floorDeps(score), ...more }, { job: "INT-floor", kind: "page",
-    subject: "v1", round, sector: "software", ours: cap("ours") });
+    subject: "v1", round, sector: "software", ours: cap("ours"),
+    words: `I set the type and spacing, round ${round}.` });
 export async function floorProbe(): Promise<Shown> {
   const talks = marketingTalkMemory();
   const first = await floorRound(1, 5, { talks });

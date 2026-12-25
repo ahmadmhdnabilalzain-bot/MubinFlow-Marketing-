@@ -63,7 +63,8 @@ export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business', '--sector', '--order', '--arabic'];
+  '--lang', '--business', '--sector', '--order', '--arabic',
+  '--words'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -215,6 +216,7 @@ export async function main(argv) {
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',
+      ...(a.words ? { words: a.words } : {}),
       ...(cd ? { cd } : {}) } });
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);

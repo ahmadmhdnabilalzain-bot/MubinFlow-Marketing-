@@ -40,9 +40,14 @@ export type MarketingTalkStart = {
   /** A talk that starts with its answer (a version handed over, a
    * decision made): the answer, in words. */
   answered?: string;
+  /** `question` is what the code states happened, filed as an event and
+   * nobody's speech; it says whose move is next. */
+  event?: "answerer" | "opener";
 };
 
-/** A new talk; the opener's words are its first turn. */
+const t0 = (id: string) => id as Agent;
+
+/** A new talk; its first turn is the opener's words, or an event. */
 export function marketingTalkOpen(i: MarketingTalkStart, at: string):
   MarketingTalk {
   const t: MarketingTalk = { id: i.id, client: i.client as never,
@@ -51,10 +56,15 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
     n: i.n ?? 1, question: i.question,
     ...(i.jobNumber === undefined ? {} : { jobNumber: i.jobNumber }),
     state: "open", askedAt: at,
-    turns: [{ by: i.opener as Agent, kind: "ask", text: i.question, at }] };
-  return i.answered === undefined ? t
-    : { ...add(t, t.to, "answer", i.answered, at), state: "answered",
+    turns: [{ by: i.event ? t0(i.to) : t0(i.opener),
+      kind: i.event ? "event" : "ask", text: i.question, at }] };
+  if (i.answered !== undefined) {
+    return { ...add(t, t.to, "answer", i.answered, at), state: "answered",
       answer: i.answered, answeredAt: at };
+  }
+  // the record of an answered talk holds what stands to be confirmed
+  return i.event !== "opener" ? t
+    : { ...t, state: "answered", answer: i.question, answeredAt: at };
 }
 
 /** The turns that count now: from the last cancellation, if any. */
@@ -95,6 +105,13 @@ export function marketingTalkAnswer(t: MarketingTalk, by: string,
     answer: text, answeredAt: at });
 }
 
+/** A machine fact on the talk, filed under the agent it is about. */
+export function marketingTalkEvent(t: MarketingTalk, about: string,
+  fact: string, at: string): MarketingTalk {
+  return t.state === "confirmed" ? t
+    : add(t, about as Agent, "event", fact, at);
+}
+
 export function marketingTalkConfirm(t: MarketingTalk, by: string,
   line: string, at: string): MarketingTalkMove {
   if (t.state !== "answered") return no("nothing is answered to confirm");
@@ -105,6 +122,17 @@ export function marketingTalkConfirm(t: MarketingTalk, by: string,
   const done = t.ruler === undefined
     || marketingTalkWaits(next).length === 0;
   return yes(done ? { ...next, state: "confirmed" } : next);
+}
+
+/** A side that will not confirm a ruling: its words are kept as a turn,
+ * and the talk still waits for it. */
+export function marketingTalkRefused(t: MarketingTalk, by: string,
+  text: string, at: string): MarketingTalkMove {
+  if (!marketingTalkRuled(t)
+    || !marketingTalkWaits(t).includes(by as Agent)) {
+    return no(`no ruling waits for ${by}`);
+  }
+  return yes(add(t, by as Agent, "again", text, at));
 }
 
 /** The opener is not satisfied: the same talk asks again, or goes up. */

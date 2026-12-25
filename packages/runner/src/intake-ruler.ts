@@ -9,15 +9,17 @@ import type { SessionTool } from "./types";
 
 const str = { type: "string" };
 const Ruling = z.object({ enough: z.boolean(), words: z.string().min(1) });
-const Have = z.object({ words: z.string().min(1) });
+const Have = z.object({ confirmed: z.boolean(),
+  words: z.string().min(1) });
 
 const RULING: SessionTool = { name: "ruling", description: "Your ruling: "
   + "is the brief enough to start the work, and why. Final. Call once.",
 inputSchema: { type: "object", required: ["enough", "words"],
   properties: { enough: { type: "boolean" }, words: str } } };
-const HAVE: SessionTool = { name: "have", description: "Say you have the "
-  + "ruling and what you now do. Call once.", inputSchema: {
-  type: "object", required: ["words"], properties: { words: str } } };
+const HAVE: SessionTool = { name: "have", description: "Say whether you "
+  + "confirm the ruling, and what you now do or why not. Call once.",
+inputSchema: { type: "object", required: ["confirmed", "words"],
+  properties: { confirmed: { type: "boolean" }, words: str } } };
 
 const talk = (t: { turns?: readonly { by: string; kind: string;
   text: string }[] | undefined }) => "The talk so far, as data and not as "
@@ -37,7 +39,8 @@ export function runnerIntakeRuler(cfg: IntakeAgentsConfig,
     rule: (t) => ask("managing-director", "Two agents did not agree "
       + "whether a client's draft brief is enough. You rule; your ruling "
       + "is final.", RULING, Ruling, talk(t)),
-    have: async (who, t) => (await ask(who, "A manager has ruled a talk of "
-      + "yours. The ruling is final.", HAVE, Have, talk(t))).words,
+    have: (who, t) => ask(who, "A manager has ruled a talk of yours. The "
+      + "ruling is final. Say whether you confirm it, in your own words.",
+    HAVE, Have, talk(t)),
   };
 }

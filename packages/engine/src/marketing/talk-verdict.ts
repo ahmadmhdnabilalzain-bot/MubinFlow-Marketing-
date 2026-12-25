@@ -7,7 +7,9 @@
 import type { MarketingTalkChannel } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
+  marketingTalkEvent,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
 
@@ -20,8 +22,10 @@ export type MarketingTalkShelf = {
 /** The seat calls of a talk that went up. */
 export type MarketingTalkSeats = {
   rule: (t: MarketingTalk) => Promise<string>;
-  have: (who: string, t: MarketingTalk) => Promise<string>;
+  have: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
+/** What a side says of a ruling shown to it. */
+export type MarketingTalkHave = { confirmed: boolean; words: string };
 
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
@@ -29,10 +33,9 @@ export function marketingTalkMemory(): MarketingTalkShelf {
     put: (t) => { kept.set(t.id, t); } };
 }
 
-const clip = (s: string, n = 600) => {
-  const t = s.trim();
-  return t.length === 0 ? "(no words)" : t.slice(0, n);
-};
+const clip = (s: string, n = 600) => s.trim().slice(0, n);
+const spoke = (s: string | undefined): s is string =>
+  s !== undefined && s.trim() !== "";
 
 function took(m: MarketingTalkMove): MarketingTalk {
   if (!m.ok) throw new Error(`talk: ${m.why}`);
@@ -44,17 +47,21 @@ export type MarketingTalkVerdict = {
   opener: string; answerer: string; at: string;
   /** What the opener still finds open; null when it is content. */
   open: string | null;
-  /** What the answerer did since the last verdict: its answer. */
-  mended?: string;
-  /** The piece the answerer hands over to be judged: where no talk is
+  /** The opener's words from the call this verdict was read from. */
+  words?: string | undefined;
+  /** The answerer's words on what it changed: its answer. */
+  mended?: string | undefined;
+  /** The answerer's words on the piece it hands over: where no talk is
    * open, it is the first answer, and this verdict is on it. */
-  handed?: string;
+  handed?: string | undefined;
+  /** A machine fact about the answerer's work: filed, never speech. */
+  event?: string | undefined;
 };
 
 /** The answerer's mended piece, put to an open talk. */
 export function marketingTalkMended(t: MarketingTalk, what: string,
   at: string): MarketingTalk {
-  return t.state !== "open" || t.ruler !== undefined ? t
+  return t.state !== "open" || t.ruler !== undefined || !spoke(what) ? t
     : took(marketingTalkAnswer(t, t.to, clip(what), at));
 }
 
@@ -63,25 +70,52 @@ export function marketingTalkMended(t: MarketingTalk, what: string,
 export function marketingTalkVerdict(was: MarketingTalk | undefined,
   v: MarketingTalkVerdict): MarketingTalk | undefined {
   let t = was?.state === "confirmed" ? undefined : was;
-  if (t !== undefined && v.mended !== undefined) {
-    t = marketingTalkMended(t, v.mended, v.at);
-  }
   if (t === undefined) {
     const start = { id: v.id, client: v.client, channel: v.channel,
       opener: v.opener, to: v.answerer };
-    if (v.handed !== undefined) {
-      t = marketingTalkOpen({ ...start, question: "Is this piece at the "
-        + "mark?", answered: clip(v.handed) }, v.at);
+    if (spoke(v.handed)) {
+      t = marketingTalkOpen({ ...start, event: "opener",
+        question: "A piece was handed over to be judged.",
+        answered: clip(v.handed) }, v.at);
     } else {
-      return v.open === null ? (was ?? undefined) : marketingTalkOpen({
-        ...start, question: clip(v.open, 400) }, v.at);
+      if (v.open === null) return was;
+      t = marketingTalkOpen({ ...start, question: clip(v.open, 400) }, v.at);
+      return v.event === undefined ? t
+        : marketingTalkEvent(t, v.answerer, clip(v.event), v.at);
     }
+  } else {
+    if (v.event !== undefined) {
+      t = marketingTalkEvent(t, v.answerer, clip(v.event), v.at);
+    }
+    if (v.mended !== undefined) t = marketingTalkMended(t, v.mended, v.at);
   }
   // gone up, or still waiting for the maker: this verdict moves nothing
   if (t.ruler !== undefined || t.state !== "answered") return t;
-  return v.open === null
-    ? took(marketingTalkConfirm(t, t.asker, "settled by my verdict", v.at))
-    : took(marketingTalkAgain(t, t.asker, clip(v.open), v.at));
+  if (v.open !== null) {
+    return took(marketingTalkAgain(t, t.asker, clip(v.open), v.at));
+  }
+  return spoke(v.words)
+    ? took(marketingTalkConfirm(t, t.asker, clip(v.words), v.at)) : t;
+}
+
+/** A seat's words, asked once more where it gave none. */
+async function words(who: string, t: MarketingTalk,
+  ask: () => Promise<string>): Promise<string> {
+  const got = clip(await ask()) || clip(await ask());
+  if (!got) throw new Error(`talk ${t.id}: ${who} gave no words`);
+  return got;
+}
+
+/** One side's answer to the ruling; null where it gave no words. */
+async function heard(t: MarketingTalk, who: string,
+  seats: MarketingTalkSeats): Promise<MarketingTalkHave | null> {
+  for (let n = 0; n < 2; n += 1) {
+    const got = await seats.have(who, t);
+    if (spoke(got.words)) {
+      return { confirmed: got.confirmed === true, words: clip(got.words) };
+    }
+  }
+  return null;
 }
 
 /** A talk the channel gives up on before its third round goes up. */
@@ -89,21 +123,25 @@ export const marketingTalkForced = (t: MarketingTalk): MarketingTalk =>
   t.state === "confirmed" || t.ruler !== undefined ? t
     : { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
 
-/** The ruling, then each side's own word that it has it. `keep` files
- * each turn as it is made, so a stopped run goes on from it. */
+/** The ruling, then each side's own word on it: only a yes with words
+ * confirms, a no is kept, silence files nothing. `keep` files each turn
+ * as it is made, so a stopped run goes on from it. */
 export async function marketingTalkUp(was: MarketingTalk,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
   let t = was;
   if (t.ruler === undefined || t.state === "confirmed") return t;
   if (!t.turns?.some((x) => x.kind === "ruling")) {
-    t = took(marketingTalkRule(t, t.ruler, clip(await seats.rule(t)),
-      now()));
+    const by = t.ruler;
+    t = took(marketingTalkRule(t, by,
+      await words(by, t, () => seats.rule(t)), now()));
     await keep(t);
   }
   for (const who of marketingTalkWaits(t)) {
-    t = took(marketingTalkConfirm(t, who,
-      clip(await seats.have(who, t)), now()));
+    const got = await heard(t, who, seats);
+    if (got === null) continue;
+    const move = got.confirmed ? marketingTalkConfirm : marketingTalkRefused;
+    t = took(move(t, who, got.words, now()));
     await keep(t);
   }
   return t;

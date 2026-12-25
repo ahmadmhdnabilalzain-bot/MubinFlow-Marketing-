@@ -26,9 +26,11 @@ describe.each([false, true])("with the store %s", (store) => {
       await rv.call("media_make", judge("still-one", 1, "refuse",
         { note: "The light is cold" }));
       const redo = await call(make("still-one", "key-still-2",
-        { redo: { replaces: 1, why: "The light is cold" } }));
+        { words: "I mended the light.",
+        redo: { replaces: 1, why: "The light is cold" } }));
       expect(redo.output.attempt).toBe(2);
-      await rv.call("media_make", judge("still-one", 2, "accept"));
+      await rv.call("media_make", judge("still-one", 2, "accept",
+        { words: "It will do now." }));
       // The two shots are not made here: films have one road, the flow.
       for (const [id, key] of [["shot-one", "key-shot-1"],
         ["shot-two", "key-shot-2"]] as const) {
@@ -56,7 +58,8 @@ describe.each([false, true])("with the store %s", (store) => {
         await rv.call("media_make", judge("still-one", 1, "refuse",
           { note: "Cold light" }));
         const b = ask(await h.call("media_make", make("still-one",
-          "key-still-2", { redo: { replaces: 1, why: "Cold light" } })));
+          "key-still-2", { words: "I mended the light.",
+          redo: { replaces: 1, why: "Cold light" } })));
         expect(b.output.redoes).toMatchObject({ attempts: 2, redone: 1,
           redoPercent: 50 });
       });

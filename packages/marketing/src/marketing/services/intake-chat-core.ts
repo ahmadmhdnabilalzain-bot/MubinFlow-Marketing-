@@ -108,18 +108,29 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   /** The reviewer's yes or no on the brief now, kept on the state. */
-  async function review(st: State, at: string) {
+  async function review(st: State, at: string, words?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
-    const open = await marketingIntakeAsked(d.ports.store,
-      { ...talk, version: st.briefVersion });
-    const v = await d.reviewer({ ...reviewInput(
+    const { open, silent } = await marketingIntakeAsked(d.ports.store,
+      { ...talk, words });
+    if (silent) return { silent: true as const };
+    const input = { ...reviewInput(
       await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}) }).catch(asError);
+    ...(open.length ? { open } : {}) };
+    const ask = () => d.reviewer(input).catch(asError);
+    let v = await ask();
+    // a verdict on open points carries the reviewer's own words
+    if (open.length && !(v instanceof Error) && !v.words?.trim()) {
+      v = await ask();
+      if (!(v instanceof Error) && !v.words?.trim()) {
+        return { error: "the reviewer gave no words on its open points" };
+      }
+    }
     if (v instanceof Error) return { error: v.message };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
-      enough: v.enough, gaps: v.gaps }, d.ruler).catch(asError);
+      enough: v.enough, gaps: v.gaps, words: v.words }, d.ruler)
+      .catch(asError);
     if (j instanceof Error) return { error: j.message };
     const r: MarketingIntakeReview = { enough: j.enough,
       gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
@@ -203,11 +214,16 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   /** The brief's own checks, then the reviewer's yes. */
-  async function checked(r: Run, at: string): Promise<Go> {
+  async function checked(r: Run, t: Turn, at: string): Promise<Go> {
     const g = marketingChatProblems(r.cur, true);
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
-    const v = await review(r.cur, at);
+    const v = await review(r.cur, at, t.words);
+    if ("silent" in v) {
+      r.notice = "the reviewer's points are still open: give `words`, one "
+        + "sentence on what you changed for them";
+      return "again";
+    }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
@@ -326,7 +342,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const k = await taken(r, t, at);
     r.reading = k === "review" && d.watch
       ? ask(r, t, { ...r.cur, ready: true }) : undefined;
-    return k === "review" ? checked(r, at) : k;
+    return k === "review" ? checked(r, t, at) : k;
   }
 
   /** The chat of a client that is still open. */
