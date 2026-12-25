@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
-import { settle, talkProblems } from './lib/talks.mjs';
+import { LATER, settle, talkProblems } from './lib/talks.mjs';
 
 const world = (rewrite) => {
   const w = { page: 'first', asked: [], talks: [] };
@@ -76,3 +76,42 @@ test('the try is on file before the maker is asked, two over all runs',
     assert.equal(asked, 2);
     assert.equal(talkProblems(talks).length, 1);
   });
+
+// each counted try that fails is named on the talk, for every later run
+test('a held talk names what stopped each counted try', async () => {
+  const faults = ['OUTAGE 529', 'no readable script'];
+  const w = world(() => { throw new Error(faults.shift()); });
+  await assert.rejects(w.run(), /OUTAGE 529/);
+  await assert.rejects(w.run(), /no readable script/);
+  for (let n = 0; n < 2; n += 1) await w.run();
+  const [why] = talkProblems(w.talks);
+  assert.match(why, /try 1: OUTAGE 529; try 2: no readable script/);
+});
+
+test('a try whose run stopped is named too', async () => {
+  let filed = [];
+  let dead;
+  const run = (talks) => settle(talks, { id: 'copy-review:1',
+    channel: 'copy-review', opener: 'creative-director',
+    answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    spent: true, save: () => { filed = structuredClone(talks); },
+    rule: async () => ruled('Say the hour.', false),
+    have: async () => had('I have it.'),
+    act: onNewWork(() => 'the same', async () => {
+      dead = structuredClone(filed);
+    }) });
+  await run([]);
+  assert.match(talkProblems(dead)[0], /try 1: the run stopped during it/);
+});
+
+test('a ruler not ready is not an unread ruling', async () => {
+  const talks = [];
+  const run = () => settle(talks, { id: 'copy-review:1',
+    channel: 'copy-review', opener: 'creative-director',
+    answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    spent: true, rule: async () => LATER,
+    have: async () => had('I have it.') });
+  for (let n = 0; n < 4; n += 1) await run();
+  assert.equal(talks[0].turns.filter((x) => x.by === talks[0].ruler).length,
+    0);
+});

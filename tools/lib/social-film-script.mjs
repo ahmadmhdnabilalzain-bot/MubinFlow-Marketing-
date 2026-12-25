@@ -10,7 +10,8 @@ import { ideaChooser } from './social-ideas-first.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
-import { bossTalk, nextTalkId, verdictOf } from './talk-seat.mjs';
+import { askerCheck, bossTalk, nextTalkId, verdictOf }
+  from './talk-seat.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 
 const says = (brief) => Object.values(brief.facts ?? {}).flat()
@@ -215,17 +216,29 @@ async function mended(a, say, asks) {
     `${HEARD}${event}\nThe director asked: ${asks}\n${ANSWER}`) };
 }
 
-/** The writer's one try at what was ruled; the script changes only where
- * the mend keeps the rules. */
-async function ruledOn(a, ruling) {
-  const turned = a.got.mendRefused;
+/** The writer's one try at what was ruled: the script changes only where
+ * the mend keeps the rules and the director, who asked, takes it. A no
+ * is final: nothing more is bought. */
+async function ruledOn(a, say, ruling, talk) {
+  const { got } = a;
+  if (got.askerNo) return;
+  const { script, reading, mendRefused: turned } = got;
   const why = await mendOnce(a, 'the manager ruled, and the ruling is '
     + `final: ${ruling}${turned ? `\nTurned away: ${turned.join('; ')}.`
       : ''}`);
-  if (!why.length) return;
-  a.got.mendRefused = why;
-  throw new Error(`film-script ruling not carried out: the mend broke ${
-    why.join('; ')}: the script is held`);
+  if (why.length) {
+    got.mendRefused = why;
+    throw new Error(`film-script ruling not carried out: the mend broke ${
+      why.join('; ')}: the script is held`);
+  }
+  let taken;
+  try {
+    taken = await askerCheck(talk, (task) => say(DIRECTOR, 'confirm', task),
+      { script: got.script });
+    got.askerNo = !taken;
+  } finally {
+    if (!taken) Object.assign(got, { script, reading });
+  }
 }
 
 /** The director's reading: the buyer's faults where the buyer read it,
@@ -261,7 +274,7 @@ export async function settleScript(a) {
   read: () => directorReads(got, say),
   again: (asks) => mended(run, say, asks),
   // a ruling is met by a new script that keeps the rules, or not at all
-  act: onNewWork(() => got.script, (order) => ruledOn(run, order)),
+  act: onNewWork(() => got.script, (order, t) => ruledOn(run, say, order, t)),
   ...boss });
   if (t.state === 'confirmed' && got.unread) {
     delete got.unread;

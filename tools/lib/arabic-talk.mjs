@@ -8,6 +8,7 @@ import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC_SEAT = 'arabic-editor';
@@ -32,7 +33,7 @@ const parsed = (text) => {
 /** The talk of one piece of Arabic, for `settle`. `say(role, move, task)`
  * is the seat's own call; `mend(ruling)` changes the open lines. */
 export function arabicSpec({ id, writer, about, shown, save, read, mend,
-  say, open }) {
+  say, open, work }) {
   return { id, channel: 'arabic-pass', opener: writer,
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     again: (_w, t) => mend('', t),
@@ -40,10 +41,10 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
       return say(t.ruler, 'rule', `${JSON.stringify(
         { turns: t.turns, open: open() })}\n${RULE_ASK}`);
     },
-    act: async (order, t) => {
+    // the mend's answer is data, never filed as anyone's words
+    act: onNewWork(work, async (order, t) => {
       await mend(`The ruling, which you follow: ${order}`, t);
-      return { event: 'The ruling was applied.' };
-    },
+    }),
     have: (who, t) => say(who, 'have', `--- the ruling ---\n${t.answer}`) };
 }
 
@@ -103,6 +104,7 @@ async function talked(run, file) {
   const shown = JSON.stringify(shownOf(sent, kept.first));
   const spec = arabicSpec({ id: `arabic-pass:gate:${path.basename(file,
     '.json')}`, writer, save, say, shown, open: () => kept.open,
+  work: () => kept.r.lines,
   about: kept.first.approved ? 'the Arabic gate changed lines you wrote'
     : 'the Arabic gate refused lines you wrote',
   read: (t) => readBy(run, t), mend: (ruling, t) => mendBy(run, ruling, t) });

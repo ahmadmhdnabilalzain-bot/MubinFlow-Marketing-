@@ -9,6 +9,7 @@ import { keepReading, liveWishes, readBook } from './client-wishes.mjs';
 import { readComment } from './comment-reading.mjs';
 import { ruleAndHave, seatSay } from './talk-say.mjs';
 import { settle, talkProblems, talkRules } from './talks.mjs';
+import { PERSON_ASKS } from './talk-ruling.mjs';
 
 export const COMMENTS = 'client-comments';
 export const MOST_TRIES = 3;
@@ -53,7 +54,7 @@ export async function unreadComments(records, client) {
 
 /** The tries are spent: a talk still open goes to the seat above both,
  * which rules, and each side says it has the ruling (5df). */
-async function ruleOpenTalks(ask, talks, save) {
+async function ruleOpenTalks(ask, talks, save, again) {
   const rules = await talkRules();
   const say = seatSay((q) => ask({ channel: 'comment-reading', ...q }),
     'comment-reading');
@@ -68,6 +69,10 @@ async function ruleOpenTalks(ask, talks, save) {
   for (const [i, t] of talks.entries()) {
     if (t.state === 'confirmed') continue;
     if (t.ruler === undefined) talks[i] = rules.marketingTalkRaise(t).talk;
+    else if (again) {
+      talks[i] = rules.marketingTalkEvent(t, t.ruler, PERSON_ASKS,
+        new Date().toISOString());
+    }
     await save();
     const done = await settle(talks, { id: t.id, channel: t.channel,
       // no reading came, so no maker can act: the senior gets the ruling
@@ -96,10 +101,12 @@ async function giveUp(records, row, ask) {
   const key = keyOf(row.client, row.id);
   const held = await records.get(COMMENTS, key);
   held.talks ??= [];
+  // taken up again only once a person marked it done (unreadComments)
+  const again = Boolean(held.unruled);
   delete held.unruled;
   const keep = () => records.put(COMMENTS, key, held);
   let stop;
-  const rulings = await ruleOpenTalks(ask, held.talks, keep)
+  const rulings = await ruleOpenTalks(ask, held.talks, keep, again)
     .catch((x) => {
       stop = x.message;
       return [];

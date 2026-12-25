@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { RULE_ASK, HAVE_ASK, onRoster, settle } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, onRoster, settle,
+  talkProblems, unsettled } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
@@ -65,7 +67,7 @@ export async function reviewTalk(ctx, review, first, tools) {
   const say = (seat, step, model, task) => withUsage({ role: seat,
     step: `loop-talk-${step}`, service },
   () => ask(ctx, step, model, handed(ctx, 'judge', task)));
-  await settle(ctx.record.talks, {
+  const done = await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
     opener: reviewer, answerer: maker,
     // taken up, the answer on file stands: nothing new is opened
@@ -81,16 +83,18 @@ export async function reviewTalk(ctx, review, first, tools) {
       return say(t.ruler, 'rule', ctx.models.review,
         ruling(t.ruler, shown()));
     },
-    act: async (order) => {
+    act: onNewWork(() => text, async (order) => {
       if ((await mend(order)).outcome === 'refused') {
         throw new LoopRefusal('the ruling was not applied');
       }
-      return { event: 'The ruling was applied.' };
-    },
+    }),
     have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
       who === reviewer ? ctx.models.review : ctx.models.draft,
       `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),
     save: () => save?.(text),
   });
+  if (unsettled(done)) {
+    throw new LoopRefusal(talkProblems([done]).join('; '));
+  }
   return text;
 }
