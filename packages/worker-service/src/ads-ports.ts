@@ -226,8 +226,10 @@ export interface AdsPorts {
   run: AdsRunPort; replies: AdsRepliesPort;
   maySpend(client: string, order: string, step: string): Promise<AdsMoney>;
   /** The ads specialist's click cap for one line of a plan. */
-  bid?(client: string, order: string, line: AdsPlatformPlan):
-  Promise<AdsBid>;
+  /** With `failed`, what went wrong before, the performance lead is
+   * asked in the specialist's place. */
+  bid?(client: string, order: string, line: AdsPlatformPlan,
+    failed?: string[]): Promise<AdsBid>;
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }

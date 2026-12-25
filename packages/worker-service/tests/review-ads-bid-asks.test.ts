@@ -27,11 +27,16 @@ describe("a click cap that cannot be read", () => {
   it.each([
     ["throws", async () => { throw new Error("no answer"); }],
     ["is above the daily budget", async () => ({ aed: 9999, why: "x" })],
-  ])("%s: asked twice, then the order waits", async (_n, bid) => {
+  ])("%s: asked twice, then the performance lead", async (_n, bid) => {
     const { r, asked } = world(bid);
     await r.pay();
     await ticks(r, 0, 10);
-    expect(asked).toHaveBeenCalledTimes(2);
+    expect(asked).toHaveBeenCalledTimes(3);
+    const calls = asked.mock.calls as unknown as unknown[][];
+    expect(calls.slice(0, 2).map((c) => c[3])).toEqual(
+      [undefined, undefined]);
+    // the lead is given what went wrong both times
+    expect(calls[2]![3]).toHaveLength(2);
     expect((await queuedMessages(r.e.records, C))
       .some((m) => m.key.includes("gave-up/"))).toBe(true);
   });
@@ -44,7 +49,20 @@ describe("a click cap that cannot be read", () => {
     await ticks(r, 0, 4);
     answered = "2";
     await ticks(r, 4, 6);
-    expect(asked).toHaveBeenCalledTimes(4);
+    expect(asked).toHaveBeenCalledTimes(6);
+  });
+  it("goes on with the lead's cap", async () => {
+    let n = 0;
+    const { r, asked } = world(async () => {
+      n += 1;
+      if (n < 3) throw new Error("no answer");
+      return { aed: 1, why: "the lead set it" };
+    });
+    await r.pay();
+    await ticks(r, 0, 6);
+    expect(asked).toHaveBeenCalledTimes(3);
+    expect((await queuedMessages(r.e.records, C))
+      .some((m) => m.key.includes("gave-up/"))).toBe(false);
   });
 });
 

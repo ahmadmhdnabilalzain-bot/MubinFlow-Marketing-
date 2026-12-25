@@ -16,13 +16,16 @@ const NONE = "the ads specialist has not set the click cap";
 export function bidderOf(ask: Ask | null,
   form: (order: string) => Promise<MarketingAdsForm | undefined>):
   NonNullable<AdsPorts["bid"]> {
-  return async (client, order, line) => {
+  return async (client, order, line, failed) => {
     const f = await form(order);
     if (!ask || !f) throw new Error(NONE);
-    const text = await ask({ role: "ppc-specialist", system: SYSTEM,
+    const whole = failed ? "\nThe ads specialist was asked and gave none "
+      + `that can be used:\n${failed.join("\n")}` : "";
+    const text = await ask({ system: SYSTEM,
+      role: failed ? "performance-lead" : "ppc-specialist",
       task: `Platform: ${line.platform}\nGoal: ${f.goal}\nPlaces: `
         + `${f.emirates.join(", ")}\nLanguages: ${f.languages.join(", ")}`
-        + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}` });
+        + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}${whole}` });
     try {
       const a = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as {
         cpcAed?: unknown; reason?: unknown };
