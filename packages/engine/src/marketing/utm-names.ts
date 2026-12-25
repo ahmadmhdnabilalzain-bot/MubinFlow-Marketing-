@@ -1,5 +1,5 @@
-// The naming rule checker: a campaign, ad set, ad, creative file or
-// email name is read against its pattern and the controlled lists,
+// The naming rule checker: a campaign, ad set, ad or creative file
+// name is read against its pattern and the controlled lists,
 // and each fault is named with the field it is in. Patterns and
 // lists: skills/measurement/naming-conventions.md (2026-12-06).
 import {
@@ -9,8 +9,8 @@ import {
 } from "./utm-lists";
 
 /** The kinds of name the checker reads. */
-export type MarketingNameKind = "campaign" | "adset" | "ad" | "creative"
-  | "email";
+export type MarketingNameKind = "campaign" | "adset" | "ad"
+  | "creative";
 
 /** One fault of a name; `field` is the field's name, or "name". */
 export type MarketingNameFault = { field: string; code: string;
@@ -76,14 +76,7 @@ const SPECS: Record<MarketingNameKind, Spec> = {
     { name: "ratio", rule: ratio },
     { name: "language", rule: inList(MARKETING_UTM_LANGUAGES,
       "language") },
-    { name: "version", rule: version }],
-  email: [{ name: "client", rule: client },
-    { name: "type", rule: inList(["camp", "flow", "trans"], "type") },
-    { name: "name", rule: theme },
-    { name: "position", rule: pattern(/^(e\d+|\d{8})$/, "a position is "
-      + "e2 or a send date like 20270305") },
-    { name: "language", rule: inList(MARKETING_UTM_LANGUAGES,
-      "language") }],
+    { name: "version", rule: version }]
 };
 
 const MAX_CAMPAIGN = 60;
