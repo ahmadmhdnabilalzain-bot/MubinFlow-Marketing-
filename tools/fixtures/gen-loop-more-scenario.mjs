@@ -41,7 +41,8 @@ async function talk(title, config) {
     claudeAsk(a)), { config, services: ["website"],
     usage: { job, role: "account-manager", service: "website" },
     onRecord: (r) => recs.push(r) });
-  const r = await ask({ model: "claude-sonnet-5-6", system: "Ask the "
+  const r = await ask({ work: 'live-proof',
+    model: "claude-sonnet-5-6", system: "Ask the "
     + "client one question.", task: "the business read is unclear" });
   say(`TALK ${title}: ${calls.slice(before).map((c) => `${c.step}@${
     c.model}`).join(" ")}; answer ${JSON.stringify(r.text.slice(0, 30))}`);

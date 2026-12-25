@@ -1,14 +1,18 @@
-// Hand-overs (share A): each receiver in scope confirms the exact version
-// it received, or asks back; only that ends it. Through the real tool
-// host, walk and hold.
+// Hand-overs (share A): whoever uses a document in a job confirms it.
+// Built from it or opened in the task; handing in the work is the word,
+// a question back the other way. Through the real tool host and walk.
+import {
+  MARKETING_ARTIFACTS, MARKETING_LIFECYCLE,
+} from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
-  marketingConsultSteps, marketingHandOverOpen, marketingHandOverSteps,
-  marketingReadView, marketingReceivers, marketingTalkHold,
+  marketingConsultSteps, marketingReadView, marketingTalkHold,
 } from "../../../src/marketing";
 import {
-  CLIENT, PERIOD, askAsClient, handOversOf, m2aRig, scriptOf, storeDoc,
-  walkAll, type M2aRig,
+  marketingEnsureTask,
+} from "../../../src/marketing/services/orchestrator-tasks";
+import {
+  CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, walkAll, type M2aRig,
 } from "./m2a-kit";
 
 const DOC = "creative-direction";
@@ -21,37 +25,29 @@ type Host = { call(n: string, i: unknown): Promise<unknown> };
 const call = async (h: Host, tool: string, more: object = {}) =>
   (await h.call(tool, { client: CLIENT, ...more })) as Ans;
 
-async function view(r: M2aRig) {
-  const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
-    PERIOD);
-  if (!v.ok) throw new Error(v.message);
-  return v.view;
-}
 const talks = async (r: M2aRig) => {
   const l = await r.ports.store.list(CLIENT, "consult",
-    (c) => c.channel === "hand-over" && c.ref?.artifact === DOC);
+    (c) => c.channel === "hand-over");
   if (!l.ok) throw new Error(l.message);
   return l.records.map((x) => x.record);
 };
 const talkOf = async (r: M2aRig, to: string) =>
   (await talks(r)).find((t) => t.asker === to)!;
 
-/** A signed-off creative direction, handed over. */
-async function handed(version = 1) {
+/** A rig holding a signed-off creative direction. */
+async function held() {
   const r = await m2aRig();
-  await storeDoc(r, DOC, version, "signed-off", signed);
-  expect(await marketingHandOverOpen(r.ports.store, await view(r), AT))
-    .toBe(true);
+  await storeDoc(r, DOC, 1, "signed-off", signed);
   return r;
 }
 
 /** A task of `agent` built from that version, and its tool host. */
 async function reading(r: M2aRig, agent: string, version = 1) {
-  const task = { id: crypto.randomUUID(), client: CLIENT, agent: agent as never,
-    artifact: "copy-deliverable" as never, step: "start" as const,
-    version: 1, todo: "Write it.", period: PERIOD, createdAt: AT,
-    builtFrom: [{ artifact: DOC as never, version }],
-    state: "running" as const };
+  const task = { id: crypto.randomUUID(), client: CLIENT,
+    agent: agent as never, artifact: "copy-deliverable" as never,
+    step: "start" as const, version: 1, todo: "Write it.",
+    period: PERIOD, createdAt: AT, state: "running" as const,
+    builtFrom: version === 0 ? [] : [{ artifact: DOC as never, version }] };
   await r.ports.store.create(CLIENT, "task", task);
   return { task, host: hostOf(r, task) };
 }
@@ -69,86 +65,123 @@ async function moveOf(r: M2aRig, id: string, agent: string) {
   if (!t.ok) throw new Error(`no task for ${agent}`);
   return { task: t.record, host: hostOf(r, t.record) };
 }
-const finish = (h: { host: Host; task: { id: string } }) =>
+type Hand = { host: Host; task: { id: string } };
+const finish = (h: Hand) =>
   call(h.host, "task_update", { task: h.task.id, status: "done" });
+const read = (h: Hand, version?: number) => call(h.host, "artifact_read",
+  { artifact: DOC, ...(version ? { version } : {}) });
 const close = (h: Host, id: string, settled: boolean,
   words = "Received and usable.") =>
   call(h, "talk_close", { talk: id, settled, words });
+/** A task that opened the document: its talk waits for this agent. */
+async function opened(r: M2aRig, agent = "copywriter") {
+  const h = await reading(r, agent, 0);
+  const a = await read(h);
+  expect(a.ok, a.message).toBe(true);
+  return { h, id: (await talkOf(r, agent)).id };
+}
 
-describe("hand-over: who receives", () => {
-  it("is the catalogue's consumers in scope, never the maker", async () => {
-    const r = await handed();
-    const all = await talks(r);
-    const to = all.map((t) => t.asker).sort();
-    const v = await view(r);
-    const doc = v.docs.find((d) => d.envelope.artifact === DOC)!;
-    expect(to).toEqual([...marketingReceivers(doc, v.scope)].sort());
-    expect(to).toContain("copywriter");
-    expect(to).not.toContain(MAKER);
-    expect(all.every((t) => t.to === MAKER && t.state === "answered"
-      && t.ref?.version === 1)).toBe(true);
-  });
-  it("leaves out an agent the client's scope leaves out", async () => {
-    const r = await handed();
-    const v = await view(r);
-    const doc = v.docs.find((d) => d.envelope.artifact === DOC)!;
-    expect(marketingReceivers(doc, v.scope)).toContain("film-producer");
-    expect(marketingReceivers(doc, [])).not.toContain("film-producer");
-  });
-  it("is not opened twice, and a new version is a new one", async () => {
-    const r = await handed();
-    const n = (await talks(r)).length;
-    await marketingHandOverOpen(r.ports.store, await view(r), AT);
-    expect((await talks(r)).length).toBe(n);
-    await storeDoc(r, DOC, 2, "signed-off", signed);
-    await marketingHandOverOpen(r.ports.store, await view(r), AT);
-    const all = await talks(r);
-    expect(all.length).toBe(2 * n);
-    expect(all.filter((t) => t.ref?.version === 2).length).toBe(n);
-  });
-  it("opens nothing for a version not yet passed", async () => {
+type Row = { needsWhen?: { artifact: string }[];
+  cites?: { artifact: string }[] };
+
+describe("hand-over: what is used", () => {
+  it.each(["needsWhen", "cites"] as const)("a task is built from its %s "
+    + "inputs too, each a talk for it", async (kind) => {
+    // the first such input that another agent makes
+    const maker = (id: string) => MARKETING_ARTIFACTS.find((a) =>
+      a.id === id)!.producer as string;
+    const [artifact, used] = Object.entries(
+      MARKETING_LIFECYCLE as unknown as Record<string, Row>)
+      .flatMap(([id, x]) => (x[kind] ?? []).map(
+      (n) => [id, n.artifact] as const))
+      .find(([id, u]) => maker(id) !== maker(u))!;
+    const by = maker(artifact);
     const r = await m2aRig();
-    await storeDoc(r, DOC, 1, "in-review");
-    await marketingHandOverOpen(r.ports.store, await view(r), AT);
+    const signer = MARKETING_ARTIFACTS.find((a) => a.id === used)!.signOff;
+    await storeDoc(r, used, 1, "signed-off", signer === null ? {}
+      : { signOff: { by: signer, date: "2026-12-06" } });
+    const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
+      PERIOD);
+    if (!v.ok) throw new Error(v.message);
+    const step = { kind: "start", artifact, version: 1, period: PERIOD, by };
+    const made = await marketingEnsureTask(r.ports.store, CLIENT,
+      step as never, v.view, AT);
+    expect(made.ok).toBe(true);
+    const l = await r.ports.store.list(CLIENT, "task",
+      (t) => t.artifact === artifact);
+    const task = l.ok ? l.records[0]!.record : undefined;
+    expect(task!.builtFrom).toContainEqual({ artifact: used, version: 1 });
+    const t = (await talks(r)).find((x) => x.ref?.artifact === used)!;
+    expect([t.asker, t.state]).toEqual([by, "answered"]);
+    expect(task!.todo).toContain(t.id);
+  });
+  it("a document opened in a task joins it at that version", async () => {
+    const r = await held();
+    const { h, id } = await opened(r);
+    const t = await r.ports.store.get(CLIENT, "task", h.task.id);
+    expect(t.ok && t.record.builtFrom)
+      .toEqual([{ artifact: DOC, version: 1 }]);
+    expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(id);
+    await read(h);
+    expect((await talks(r)).length).toBe(1);
+  });
+  it("makes no talk of a right to read that nobody uses, and none of a "
+    + "maker reading its own", async () => {
+    const r = await held();
+    await opened(r, MAKER).catch(() => undefined);
     expect(await talks(r)).toEqual([]);
   });
 });
 
 describe("hand-over: no end without the receiver's word", () => {
-  it("blocks the reading task and delivery, then frees both", async () => {
-    const r = await handed();
-    const h = await reading(r, "copywriter");
+  it("handing in confirms the version and frees delivery", async () => {
+    const r = await held();
+    const { h, id } = await opened(r);
+    expect((await finish(h)).ok).toBe(true);
     const t = await talkOf(r, "copywriter");
+    expect([t.id, t.state, t.ref?.version]).toEqual([id, "confirmed", 1]);
+    expect(t.turns!.at(-1)!.by).toBe("copywriter");
+    expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
+  });
+  it("confirms what the task was built from without a read", async () => {
+    const r = await held();
+    expect((await finish(await reading(r, "copywriter"))).ok).toBe(true);
+    expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
+  });
+  it("tells of a version that moved, and confirms that one too", async () => {
+    const r = await held();
+    const { h } = await opened(r);
+    await storeDoc(r, DOC, 2, "signed-off", signed);
     const no = await finish(h);
     expect(no.ok).toBe(false);
-    expect(no.message).toContain(t.id);
-    expect(no.message).toContain("talk_close");
-    expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(t.id);
-    for (const x of await talks(r)) {
-      if (x.asker === "copywriter") continue;
-      const o = await reading(r, x.asker);
-      expect((await close(o.host, x.id, true)).ok).toBe(true);
-    }
-    expect((await close(h.host, t.id, true)).ok).toBe(true);
+    expect(no.message).toContain("version 2");
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+    expect((await read(h, 2)).ok).toBe(true);
     expect((await finish(h)).ok).toBe(true);
-    expect((await talks(r)).every((x) => x.state === "confirmed"))
-      .toBe(true);
+    const all = await talks(r);
+    expect(all.map((t) => [t.ref?.version, t.state]).sort())
+      .toEqual([[1, "confirmed"], [2, "confirmed"]]);
   });
-  it("takes a second confirmation of the same receiver as done",
-    async () => {
-      const r = await handed();
-      const t = await talkOf(r, "copywriter");
-      const a = await reading(r, "copywriter");
-      const b = await reading(r, "copywriter");
-      expect((await close(a.host, t.id, true)).ok).toBe(true);
-      expect((await close(b.host, t.id, true)).ok).toBe(true);
-      expect((await talkOf(r, "copywriter")).turns!.length).toBe(3);
-    });
+  it("is not held by a newer version not yet passed", async () => {
+    const r = await held();
+    const { h } = await opened(r);
+    await storeDoc(r, DOC, 2, "draft");
+    expect((await finish(h)).ok).toBe(true);
+  });
+  it("two tasks may each confirm the same version", async () => {
+    const r = await held();
+    const a = await opened(r);
+    const b = await reading(r, "copywriter");
+    expect((await finish(a.h)).ok).toBe(true);
+    expect((await finish(b)).ok).toBe(true);
+    expect((await close(b.host, a.id, true)).ok).toBe(true);
+  });
   it("lets nobody confirm for another", async () => {
-    const r = await handed();
+    const r = await held();
+    await opened(r);
     const t = await talkOf(r, "copywriter");
     for (const who of ["graphic-designer", MAKER]) {
-      const h = await reading(r, who);
+      const h = await reading(r, who, 0);
       const a = await close(h.host, t.id, true);
       expect(a.ok, who).toBe(false);
     }
@@ -156,13 +189,13 @@ describe("hand-over: no end without the receiver's word", () => {
   });
   it("asks back: the maker answers, the receiver's task waits and then "
     + "confirms", async () => {
-    const r = await handed();
-    const h = await reading(r, "copywriter");
+    const r = await held();
+    const { h } = await opened(r);
     const t = await talkOf(r, "copywriter");
     const q = await close(h.host, t.id, false, "Which tone?");
     expect(q.ok, q.message).toBe(true);
-    const held = await r.ports.store.get(CLIENT, "task", h.task.id);
-    expect(held.ok && held.record.blockedReason).toBe("consult");
+    const waiting = await r.ports.store.get(CLIENT, "task", h.task.id);
+    expect(waiting.ok && waiting.record.blockedReason).toBe("consult");
     const m = await moveOf(r, t.id, MAKER);
     expect(m.task.todo).toContain("Which tone?");
     expect((await call(m.host, "consult_answer",
@@ -171,28 +204,25 @@ describe("hand-over: no end without the receiver's word", () => {
     expect(back.ok && back.record.state).toBe("queued");
     expect(back.ok && back.record.todo).toContain("Warm.");
     const c = hostOf(r, back.ok ? back.record : h.task);
+    const early = await call(c, "task_update",
+      { task: h.task.id, status: "done" });
+    expect(early.message).toContain(t.id);
     expect((await close(c, t.id, true)).ok).toBe(true);
     expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
   });
   it("does not hold the maker's other work built on that version",
     async () => {
-      const r = await handed();
-      const h = await reading(r, "copywriter");
+      const r = await held();
+      const { h } = await opened(r);
       const t = await talkOf(r, "copywriter");
       await close(h.host, t.id, false, "Which tone?");
       expect((await finish(await reading(r, MAKER))).ok).toBe(true);
     });
-  it("waits for the client's approval before a short task", async () => {
-    const r = await handed();
-    const approval = [{ kind: "client-approve", artifact: DOC,
-      version: 1, by: "client", period: PERIOD }];
-    expect(await marketingHandOverSteps(r.ports.store, CLIENT, PERIOD,
-      approval as never, AT)).toEqual([]);
-  });
   it("goes up after three rounds and ends on both confirming", async () => {
-    const r = await handed();
-    let h = await reading(r, "copywriter");
-    const id = (await talkOf(r, "copywriter")).id;
+    const r = await held();
+    const o = await opened(r);
+    const id = o.id;
+    let h = o.h;
     for (let n = 1; n <= 3; n += 1) {
       const a = await close(h.host, id, false, `No ${n}.`);
       expect(a.ok, a.message).toBe(true);
@@ -218,9 +248,8 @@ describe("hand-over: no end without the receiver's word", () => {
     expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
   });
   it("takes up a maker's run that was lost", async () => {
-    const r = await handed();
-    const h = await reading(r, "copywriter");
-    const id = (await talkOf(r, "copywriter")).id;
+    const r = await held();
+    const { h, id } = await opened(r);
     await close(h.host, id, false, "Which tone?");
     const m = await moveOf(r, id, MAKER);
     const t = await r.ports.store.get(CLIENT, "task", m.task.id);
@@ -230,85 +259,28 @@ describe("hand-over: no end without the receiver's word", () => {
       PERIOD);
     expect(steps.map((s) => [s.key, s.by])).toContainEqual([id, MAKER]);
   });
-  it("leaves a consult from before today blocking nothing", async () => {
-    const r = await m2aRig();
-    await r.ports.store.create(CLIENT, "consult", { id: "old-1",
-      client: CLIENT, asker: "copywriter", to: MAKER, askerTask: "a",
-      consultTask: "b", n: 1, question: "Which tone?", state: "answered",
-      answer: "Warm.", askedAt: AT, answeredAt: AT });
-    expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
-  });
-});
-
-describe("hand-over: the receiver with no task of its own", () => {
-  const sweeps = async (r: M2aRig, steps: any[] = []) =>
-    marketingHandOverSteps(r.ports.store, CLIENT, PERIOD, steps, AT);
-  it("gets one short task for all that wait, once nothing else runs",
-    async () => {
-      const r = await handed();
-      await storeDoc(r, "content-calendar", 1, "signed-off", signed);
-      await marketingHandOverOpen(r.ports.store, await view(r), AT);
-      const running = [{ kind: "start", artifact: "copy-deliverable",
-        version: 1, by: "copywriter", period: PERIOD }];
-      expect(await sweeps(r, running)).toEqual([]);
-      const steps = await sweeps(r);
-      const mine = steps.filter((s) => s.by === "copywriter");
-      expect(mine.length).toBe(1);
-      const t = await r.ports.store.list(CLIENT, "task",
-        (x) => x.agent === "copywriter" && x.artifact === "consult");
-      expect(t.ok && t.records.length).toBe(1);
-      const task = t.ok ? t.records[0]!.record : undefined;
-      const waits = await r.ports.store.list(CLIENT, "consult", (c) =>
-        c.channel === "hand-over" && c.asker === "copywriter");
-      expect(handOversOf(task!).length)
-        .toBe(waits.ok ? waits.records.length : -1);
-      expect(handOversOf(task!).length).toBeGreaterThan(1);
-      const h = hostOf(r, task);
-      expect((await finish({ host: h, task: task! })).ok).toBe(false);
-      for (const c of handOversOf(task!)) {
-        expect((await call(h, c.tool, c.input)).ok).toBe(true);
-      }
-      expect((await finish({ host: h, task: task! })).ok).toBe(true);
-      expect((await sweeps(r)).filter((s) => s.by === "copywriter"))
-        .toEqual([]);
-    });
-  it("is taken up again when its run was lost", async () => {
-    const r = await handed();
-    const first = await sweeps(r);
-    const l = await r.ports.store.list(CLIENT, "task",
-      (x) => x.agent === "copywriter" && x.artifact === "consult");
-    const t = l.ok ? l.records[0]! : undefined;
-    await r.ports.store.replace(CLIENT, "task",
-      { ...t!.record, state: "failed" }, t!.version);
-    expect(await sweeps(r)).toEqual(first);
-  });
 });
 
 describe("hand-over: through the orchestrator", () => {
-  const run = async (confirms: boolean) => {
-    const r = await m2aRig({ script: (t) => {
-      const s = scriptOf(t);
-      return confirms || t.agent !== "copywriter" ? s
-        : { ...s, calls: s.calls.filter((c) => c.tool !== "talk_close") };
-    } });
+  it("every use of another's document ends confirmed", async () => {
+    const r = await m2aRig();
     await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
     await walkAll(r, {}, false);
-    const l = await r.ports.store.list(CLIENT, "consult",
-      (c) => c.channel === "hand-over");
-    return { r, all: l.ok ? l.records.map((x) => x.record) : [],
-      hold: await marketingTalkHold(r.ports.store, CLIENT) };
-  };
-  it("confirms every hand-over and holds nothing", async () => {
-    const w = await run(true);
-    expect(w.all.length).toBeGreaterThan(0);
-    expect(w.all.filter((t) => t.state !== "confirmed")).toEqual([]);
-    expect(w.hold).toBeNull();
-  }, 60_000);
-  it("holds delivery while one receiver withholds", async () => {
-    const w = await run(false);
-    const open = w.all.filter((t) => t.state !== "confirmed");
-    expect(open.length).toBeGreaterThan(0);
-    expect(open.every((t) => t.asker === "copywriter")).toBe(true);
-    expect(w.hold).toContain("copywriter");
+    const all = await talks(r);
+    const done = await r.ports.store.list(CLIENT, "task",
+      (t) => t.state === "done" && t.artifact !== "consult");
+    const docs = await r.ports.store.list(CLIENT, "document", () => true);
+    if (!done.ok || !docs.ok) throw new Error("not read");
+    const uses = done.records.flatMap(({ record: t }) => t.builtFrom
+      .filter((b) => b.artifact !== t.artifact && docs.records.some(
+        ({ record: d }) => d.envelope.artifact === b.artifact
+          && d.envelope.version === b.version
+          && d.envelope.author !== t.agent))
+      .map((b) => ({ t, b })));
+    expect(uses.length).toBeGreaterThan(0);
+    expect(uses.filter(({ t, b }) => !all.some((c) => c.asker === t.agent
+      && c.ref?.artifact === b.artifact && c.ref.version === b.version
+      && c.state === "confirmed"))).toEqual([]);
+    expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
   }, 60_000);
 });

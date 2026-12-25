@@ -26,6 +26,7 @@ import { marketingIdsFor } from "./marketing-reference-index";
 import { marketingVerdictCounts } from "./marketing-verdict-void";
 import floor from "../../../org/reference-floor.json";
 import { boundedText } from "./marketing-bounds";
+import { MarketingConsult } from "./marketing-consult";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
   "card-page", "post", "story", "ad", "report", "deck", "guide",
@@ -164,6 +165,8 @@ const shape = {
   cd: MarketingCdVerdict.optional(),
   outcome: z.enum(["pass", "fail"]),
   at: Timestamp,
+  /** The judge's talk with the maker (channel `floor-judge`). */
+  talk: MarketingConsult.optional(),
   /** A site page judged beside the sector's own references, those
    * bar-compare shows (LEDGER 5af), not the whole list: at least three;
    * one with no picture is named in `notSeen` and does not decide. */

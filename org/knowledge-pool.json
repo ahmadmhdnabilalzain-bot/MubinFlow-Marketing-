@@ -864,27 +864,27 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 432939
+   "bytes": 433007
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235001
+   "bytes": 235069
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 380752
+   "bytes": 380820
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 149522
+   "bytes": 149590
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 310458
+   "bytes": 310526
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 261743
+   "bytes": 261811
   },
   "website/rules": {
    "files": 33,
@@ -11823,9 +11823,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "800414c6f7690d84",
+     "6d1969840301433e",
      "order-steps",
-     21237
+     21305
     ],
     "judge-standards.md": [
      "Judge standards",

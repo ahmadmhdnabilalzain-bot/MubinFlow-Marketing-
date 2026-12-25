@@ -26,7 +26,7 @@ Ingest journal: 5548 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## What it includes
 
-5017 sources, 28764 KB.
+5017 sources, 28765 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415796 | 103949 |
+| stable door prefix (cached) | 415864 | 103966 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

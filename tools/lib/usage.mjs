@@ -363,6 +363,8 @@ function toLine(c, r, e, o) {
   return {
     at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
     role: c.role ?? "unknown",
+    // the talk this call belongs to, or the own step it is (call-name.mjs)
+    ...c.named,
     provider: r.provider, model: o.model ?? e.model,
     units: o.units ?? e.units,
     kind: kindOf({ provider: r.provider, model: o.model ?? e.model }),
@@ -835,7 +837,7 @@ export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
-    queries: spec.queries,
+    queries: spec.queries, named: spec.named,
     barJudge: spec.barJudge,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };

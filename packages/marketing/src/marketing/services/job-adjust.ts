@@ -17,6 +17,7 @@ import {
   type MarketingJobEnv, type MarketingStepKey,
 } from "./job";
 import { marketingDoneAdjustment } from "./job-launch";
+import { marketingBuildTalk, type MarketingBuildMove } from "./talks-s";
 
 /** The rounds of change an order includes: two, and no more (LEDGER
  * 4qr). A third is refused as a round; nothing is priced for it
@@ -97,7 +98,17 @@ export async function marketingAdjustmentMade(env: MarketingJobEnv,
   const made = await marketingCloseStep(env,
     key(k, "make", MARKETING_BUILD_MAKER), by, "approved");
   if (!made.ok) return made;
-  return reviewOpens(env, k);
+  const open = await reviewOpens(env, k);
+  return open.ok ? told(env, k, "made", change) : open;
+}
+
+/** The talk of this round's check (the closed loop). */
+async function told(env: MarketingJobEnv, k: K,
+  move: MarketingBuildMove, words: string): A {
+  const r = await marketingBuildTalk(env.store, { ...k, now: env.now(),
+    maker: MARKETING_BUILD_MAKER, reviewer: MARKETING_BUILD_REVIEWER },
+  move, words.trim() || "Changes are asked on the built site.");
+  return r.ok ? marketingOk() : marketingRefuse(r.code, r.message);
 }
 
 /** The reviewer's step of a round: started, or opened again after a
@@ -115,7 +126,8 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
 
 /** The reviewer's verdict on the change. Approved: the round is done
  * with the change on record, and the build goes back to the client.
- * Otherwise the round stays open. */
+ * Otherwise the round stays open and a talk with the maker opens: the
+ * reviewer's later pass confirms it, a new ask reopens it. */
 export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   k: K, by: MarketingJobBy, verdict: "approved" | "changes-asked",
   change: string): A<{ backToClient: boolean }> {
@@ -126,7 +138,12 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   const closed = await marketingCloseStep(env,
     key(k, "review", MARKETING_BUILD_REVIEWER), by, verdict);
   if (!closed.ok) return closed;
-  if (verdict !== "approved") return marketingOk({ backToClient: false });
+  if (verdict !== "approved") {
+    const t = await told(env, k, "asked", change);
+    return t.ok ? marketingOk({ backToClient: false }) : t;
+  }
+  const t = await told(env, k, "passed", change);
+  if (!t.ok) return t;
   const done = await marketingDoneAdjustment(env, by,
     { client: k.client, jobNumber: k.job, round: k.round }, change);
   return done.ok ? marketingOk({ backToClient: true }) : done;

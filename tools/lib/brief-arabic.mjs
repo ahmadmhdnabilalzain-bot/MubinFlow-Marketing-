@@ -68,8 +68,8 @@ export async function translateLines(lines, deps, note = '') {
   const out = [];
   for (let i = 0; i < lines.length; i += 60) {
     const chunk = lines.slice(i, i + 60);
-    const r = await deps.ask({ seat: BRIEF_ARABIC_SEAT,
-      system: note ? `${SYSTEM} ${note}` : SYSTEM,
+    const r = await deps.ask({ channel: 'arabic-pass',
+      seat: BRIEF_ARABIC_SEAT, system: note ? `${SYSTEM} ${note}` : SYSTEM,
       task: JSON.stringify(chunk) });
     const m = /\[[\s\S]*\]/.exec(r.text ?? '');
     let got = [];

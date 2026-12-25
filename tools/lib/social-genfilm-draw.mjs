@@ -38,6 +38,8 @@ async function judgedPicture(k, { kind, prompt, entry, refs = [] }) {
     const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
       shape: shapeOfFilm(k.film) });
     const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
+    await k.d.parts.talk?.heard({ key: `${kind} ${prompt}`, verdict: v,
+      bytes: got.bytes });
     if (v.believed) return { bytes: got.bytes };
     why = v.change;
     ask = `${prompt} The last picture was refused: ${why}. Mend that.`;

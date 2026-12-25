@@ -2518,7 +2518,7 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"6bf98c9d34",
+   "hash":"1045ad2679",
    "tags":[
    "note","sign","changes","fail","files","brief","decline","order"
   ],"sections":[
@@ -2531,9 +2531,9 @@
    [120,2,"Choosing"],
    [132,2,"Quality gate"],
    [138,2,"Pictures and films: the Opus seat judges"],
-   [161,2,"Output"],
-   [165,2,"Failure modes"],
-   [178,2,"Effort"]
+   [163,2,"Output"],
+   [167,2,"Failure modes"],
+   [180,2,"Effort"]
   ]},
   {"file":
    "rights-clearance.md",

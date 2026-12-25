@@ -10,6 +10,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/shaders-beat.mjs --look <id> | --tech <id>
 //     [--round n] [--seed n] [--url <catalogue url>]
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -126,11 +127,14 @@ export async function main(argv) {
   for (const row of rows.slice(0, a.look ? 1 : 8)) {
     const dir = path.join(LAB, 'pairs', `${row.id}--r${a.round}`);
     const answers = path.join(dir, 'answers.txt');
-    const dep = { shuffle: shuffler(a.seed === undefined ? undefined
+    const dep = { talks: talkShelf(path.join(LAB, 'verdicts')),
+      seats: judgeSeats({ job: JOB }),
+      shuffle: shuffler(a.seed === undefined ? undefined
       : Number(a.seed)), now: () => new Date().toISOString(),
     judge: checkedSeat(async ({ task, files }) => {
       const r = await withUsage({ job: JOB, step: 'beat-check',
-        role: 'creative-director' }, () => claudeAsk({ model: seat,
+        role: 'creative-director' }, () => claudeAsk({ channel: 'pair-judge',
+          model: seat,
         system, task, files }));
       fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
         + `${r.text}\n`);

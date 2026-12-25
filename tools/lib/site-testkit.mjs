@@ -30,14 +30,14 @@ export const formSaid = (task) => JSON.stringify({ lines: JSON
   .map(({ id, en }) => ({ id, ar: /UAE/.test(en)
     ? 'أوافق على المعالجة خارج الإمارات' : 'أرسلوا طلبكم' })) });
 
-/** The writer's stand-in yes to the Arabic. */
-export const ARABIC_SETTLED = JSON.stringify({ settled: true,
-  words: 'Each line says what was meant.', open: [] });
-
 /** A seat that reads talks and finds each settled. */
 export const settledSaid = (task) => JSON.stringify({ verdicts: JSON
   .parse(task.slice(task.indexOf('['), task.lastIndexOf(']') + 1))
   .map(({ id }) => ({ id, settled: true, words: 'Taken.' })) });
+
+/** The writer's stand-in yes to the Arabic. */
+export const ARABIC_SETTLED = JSON.stringify({ settled: true,
+  words: 'Each line says what was meant.', open: [] });
 
 /** A seat that answers each call, counting them; `die` names one. */
 export function ctxOf(cacheDir, die = null) {

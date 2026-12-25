@@ -98,8 +98,9 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
     if (!job) return { approved: false, models: [], heldBecause:
       'no job number to meter the Arabic seats under' };
     const g = await import('../../packages/arabic-gate/src/index.ts');
-    const rt = g.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
-      `${root}/org/runtime.json`, 'utf8')));
+    const runtime = JSON.parse(fs.readFileSync(
+      `${root}/org/runtime.json`, 'utf8'));
+    const rt = g.marketingRuntimeSeats(runtime);
     const o = { repo: root, role: 'arabic-editor', job,
       jobsRoot, step: 'arabic-headlines', service: 'website' };
     const seat = (n, role, m) => g.marketingClaudeSeat(n, { ...o, role }, m);
@@ -107,7 +108,9 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
       lines, known: [], keptBrand: { name: 'MubinFlow' } }, {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
-      writer: seat('writer', 'copywriter', rt.editor) });
+      writer: seat('writer', 'copywriter', rt.editor),
+      ruler: seat('ruler', 'creative-director',
+        g.marketingRulerModel(runtime)) });
     const models = [...new Set(r.record.rounds.flatMap((x) => x.reviews
       .map((v) => v.model)))];
     return { approved: r.approved, models, heldBecause:

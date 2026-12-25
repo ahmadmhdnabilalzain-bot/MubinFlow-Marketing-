@@ -1,7 +1,6 @@
 // The shape of a live-3D opening's interaction plan, its code gate and
 // what each agent of the step is asked. Pure: no model, no file.
 export const PASS = 90;
-export const ROUNDS = 2;
 
 export const PLAN_FIELDS = ['rest', 'pointer', 'press', 'scroll', 'enter',
   'back', 'phone', 'keyboard', 'reducedMotion', 'lighter'];

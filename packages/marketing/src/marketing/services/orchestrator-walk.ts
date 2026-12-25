@@ -19,7 +19,6 @@ import {
   marketingIsSeatRelease, marketingSeatReleases,
 } from "./orchestrator-seat-release";
 import { marketingConsultSteps } from "./orchestrator-consult";
-import { marketingHandOverOpen, marketingHandOverSteps } from "./talks-a";
 import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingRoundsHold } from "./rounds-meter";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
@@ -94,11 +93,6 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period));
-      const now = at.ok ? at.instant : undefined;
-      if (now && await marketingHandOverOpen(ports.store, v.view, now)) {
-        s.steps.push(...await marketingHandOverSteps(ports.store, client,
-          period, s.steps, now));
-      }
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);

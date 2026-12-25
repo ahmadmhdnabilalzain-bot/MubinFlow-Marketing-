@@ -104,7 +104,8 @@ async function writePrompt(c, i, d, k) {
   for (let n = 0; n <= REVISIONS.gate; n++) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
-    const r = await d.ask({ model: i.model, system: i.system,
+    const r = await d.ask({ work: 'concept-preview',
+      model: i.model, system: i.system,
       task: `${guidesText(ENDPOINT)}\n\n${task}` });
     k.planId = r.callId;
     spend(i, k, r.costUsd ?? 0);
