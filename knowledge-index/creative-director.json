@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a4d8d1e219",
+   "hash":"21dbd7365f",
    "tags":[
    "frameworks","reads","playbooks","review","briefs","client","creative",
    "signing"
@@ -337,9 +337,9 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"d2f9b7eeb4",
+   "hash":"44993d83e5",
    "tags":[
-   "file","arabic","every","check","failed","field","piece","record"
+   "arabic","every","file","check","failed","field","piece","record"
   ],"sections":[
    [1,1,"Checklist: sign-off (others' work)"],
    [7,2,"Must pass"],
@@ -347,7 +347,7 @@
    [75,2,"Should pass"],
    [87,2,"Video brief extras"],
    [96,2,"Outdoor and screen extras"],
-   [102,2,"Record"]
+   [101,2,"Record"]
   ]},
   {"file":
    "vendor-and-craft-checks.md",
@@ -1021,7 +1021,7 @@
   ]},
   {"file":
    "long-and-short.md",
-   "hash":"f1e1fe5357",
+   "hash":"4c3e62f4a6",
    "tags":[
    "brand","assets","build","activation","split","offers","creative",
    "client"
@@ -1034,9 +1034,9 @@
    [44,2,"How to apply"],
    [55,2,"Worked mini-example"],
    [62,2,"Failure modes"],
-   [72,2,"What the sources add, read 14 Dec 2026"],
-   [83,2,"Choosing"],
-   [96,2,"More traps"]
+   [69,2,"What the sources add, read 14 Dec 2026"],
+   [80,2,"Choosing"],
+   [93,2,"More traps"]
   ]},
   {"file":
    "minimum-line-widths.md",
@@ -1491,7 +1491,7 @@
  {"dir":"library/ambition","files":[
   {"file":
    "before-after-ideas.md",
-   "hash":"dc8463f7c4",
+   "hash":"1d124e31b0",
    "tags":[
    "picture","pass","second","real","date","every","wording","face"
   ],"sections":[
@@ -2217,7 +2217,7 @@
   ]},
   {"file":
    "brief-a-creator.md",
-   "hash":"64d1bd9f73",
+   "hash":"963183c908",
    "tags":[
    "creator","brief","posting","claims","creator's","label","wording",
    "account"
@@ -2262,21 +2262,21 @@
   ]},
   {"file":
    "consistency-governance.md",
-   "hash":"b2a369b1fb",
+   "hash":"2c2f065ecb",
    "tags":[
-   "assets","audit","channels","fits","review","rule","accounts","agency"
+   "assets","audit","channels","fits","review","rule","agency","client"
   ],"sections":[
    [1,1,"Playbook: keep assets consistent across channels"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
-   [16,2,"Steps"],
-   [40,2,"Decision points"],
-   [51,2,"Quality gate"],
-   [56,2,"Output"],
-   [61,2,"Failure modes"],
-   [70,2,"Effort"],
-   [74,2,"Choosing"],
-   [88,2,"More traps"]
+   [14,2,"Steps"],
+   [38,2,"Decision points"],
+   [49,2,"Quality gate"],
+   [54,2,"Output"],
+   [59,2,"Failure modes"],
+   [68,2,"Effort"],
+   [72,2,"Choosing"],
+   [86,2,"More traps"]
   ]},
   {"file":
    "creative-brief.md",

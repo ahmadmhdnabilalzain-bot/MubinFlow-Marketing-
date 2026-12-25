@@ -95,7 +95,7 @@ Table two | ID | Signer | Outside party | Start | End | After |
 Table | Agent | Week | Planned hours | Available hours | Percent |
 - Agent is an agent id; Week is the Monday, YYYY-MM-DD; Percent is a
   number; flag above 80 amber and above 90 red
-- Confirmation: the `resource-confirmation` version and its date
+- Confirmation: the resource check version and its date
 
 ## Cadence and escalation
 - Daily check: time (HH:MM, Gulf Standard Time); digest time (HH:MM)

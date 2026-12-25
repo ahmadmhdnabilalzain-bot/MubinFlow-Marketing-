@@ -224,7 +224,7 @@ What are the SKAdNetwork conversion windows?
 Expected: Days 0 to 2, 3 to 7 and 8 to 35 from first launch, up to three
   postbacks; the first arrives 24 to 48 hours after its window.
 
-File: ../app-marketing/skan-adattributionkit.md (shared pack)
+File: ../app ads/skan-adattributionkit.md (shared pack)
 
 ### Q28
 What cap does a fully automated campaign start with, and when does it roll back?
@@ -271,7 +271,7 @@ Expected: Licence number, health licence and credentials, review counts quoted
 File: frameworks/creative-lever.md
 
 ### Q33
-What must an email-campaign report show, and why not opens?
+What must an client mailing report show, and why not opens?
 
 Expected: Revenue or qualified outcomes per recipient; opens are unreliable
   where mail apps preload images (62 per cent of Rimal's opens are Apple

@@ -8,7 +8,7 @@ Verified: 2026-12-10.
 ## When to use, and when not
 
 When one campaign runs across creative, social, paid media, creators,
-public relations (PR), out-of-home and production at the same time.
+public relations (PR), outdoor and production at the same time.
 For a single-channel request use
 [request to brief](request-to-brief.md). You do not make the work; you
 make sure there is one plan, one message, one timeline and one named
@@ -85,7 +85,7 @@ Columns: owner; counts; lead time; approval; cost; depends on.
   permit and claims; per brief; permit and approved copy.
 - Press note: client's PR person; 1 note; 4 days; claims; priced line;
   the claims approval.
-- Lift-wall: out-of-home; 1 site; 21 days; building owner; priced line;
+- Lift-wall: outdoor; 1 site; 21 days; building owner; priced line;
   final artwork.
 - Film: film-editor; 1 x 30 s; 12 days; Dr Reem; production line;
   signed script.

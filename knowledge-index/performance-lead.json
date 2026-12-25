@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d5db113b66",
+   "hash":"b2660b0cec",
    "tags":[
-   "frameworks","playbooks","read","checklists","test","lead","review",
+   "frameworks","playbooks","read","checklists","lead","test","review",
    "spend"
   ],"sections":[
    [16,1,"Performance Marketing Lead"],
@@ -237,7 +237,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"0390e97d34",
+   "hash":"e9c9564155",
    "tags":[
    "read","reporting","platform","conversions","spend","change","client",
    "budget"
@@ -246,12 +246,12 @@
    [8,2,"Ad platform reporting"],
    [35,2,"Analytics and CRM"],
    [47,2,"What reaches the agent, and what does not"],
-   [73,2,"The allocation model (spreadsheet)"],
-   [97,2,"Alerting"],
-   [106,2,"Choosing"],
-   [121,2,"More traps"],
-   [126,2,"What programs can do through APIs"],
-   [136,2,"spendwatch (the agency's own tool)"]
+   [74,2,"The allocation model (spreadsheet)"],
+   [98,2,"Alerting"],
+   [107,2,"Choosing"],
+   [122,2,"More traps"],
+   [127,2,"What programs can do through APIs"],
+   [137,2,"spendwatch (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
@@ -323,16 +323,14 @@
   ]},
   {"file":
    "review-conversion.md",
-   "hash":"94cf44bfd3",
+   "hash":"5e7693b559",
    "tags":[
-   "test","conversion","review","traffic","document","form","marks",
-   "metric"
+   "document","marks","review","approved","audit","cro-audit","data",
+   "evidence"
   ],"sections":[
    [1,1,"Checklist: review conversion work"],
    [13,2,"Audit (cro-audit)"],
-   [25,2,"Experiment plan (experiment-plan)"],
-   [40,2,"Landing page spec (landing-page-spec)"],
-   [56,2,"Fit with performance"]
+   [25,2,"Fit with performance"]
   ]},
   {"file":
    "review-organic.md",
@@ -383,17 +381,16 @@
   ]},
   {"file":
    "sign-assessments.md",
-   "hash":"ea2e71ff00",
+   "hash":"47b18bf57b",
    "tags":[
-   "reads","judged","looks","pages","client's","count","every","first"
+   "reads","pages","site","assessments","every","looks","returns",
+   "finding"
   ],"sections":[
    [1,1,"Checklist: sign the four outside assessments"],
    [9,2,"Every assessment"],
    [38,2,"Search (assessment-search)"],
    [47,2,"Paid (assessment-paid)"],
-   [57,2,"Conversion (assessment-conversion)"],
-   [66,2,"Lifecycle (assessment-lifecycle)"],
-   [75,2,"Decision"]
+   [57,2,"Decision"]
   ]},
   {"file":
    "tie-out.md",
@@ -411,7 +408,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-optimisation-plan.md",
-   "hash":"d62b26dbe2",
+   "hash":"b3c00dab59",
    "tags":[
    "booked","jobs","cent","dhabi","diary","week","search","test"
   ],"sections":[
@@ -461,7 +458,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"2de855a1e6",
+   "hash":"7914799acf",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -491,7 +488,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "allocation-and-pacing.md",
-   "hash":"571f916292",
+   "hash":"e36e2a56cb",
    "tags":[
    "budget","cent","month","spend","daily","plan","pacing","target"
   ],"sections":[
@@ -533,25 +530,25 @@
   ]},
   {"file":
    "blended-vs-platform.md",
-   "hash":"459653d65c",
+   "hash":"70199e7c2f",
    "tags":[
    "platform","orders","count","claimed","window","clicked","read",
    "report"
   ],"sections":[
    [1,1,"Blended efficiency against platform-reported return"],
    [11,2,"Why platforms over-claim"],
-   [40,2,"The reconciliation you run each week"],
-   [67,2,"One source, one count"],
-   [81,2,"What to trust for which decision"],
-   [92,2,"When the standard move is wrong"],
-   [101,2,"Attribution settings you can read today"],
-   [115,2,"Choosing"],
-   [128,2,"More traps"],
-   [136,2,"Failure modes"]
+   [41,2,"The reconciliation you run each week"],
+   [68,2,"One source, one count"],
+   [82,2,"What to trust for which decision"],
+   [93,2,"When the standard move is wrong"],
+   [102,2,"Attribution settings you can read today"],
+   [116,2,"Choosing"],
+   [129,2,"More traps"],
+   [137,2,"Failure modes"]
   ]},
   {"file":
    "channel-roles.md",
-   "hash":"21b979e686",
+   "hash":"257940e34c",
    "tags":[
    "creation","capture","return","channel","closing","skill","blended",
    "demand"
@@ -675,7 +672,7 @@
   ]},
   {"file":
    "ltv-and-payback.md",
-   "hash":"95b7b70d36",
+   "hash":"ff964b8c95",
    "tags":[
    "cohorts","months","order","contribution","client","payback","value",
    "days"
@@ -694,7 +691,7 @@
   ]},
   {"file":
    "marginal-returns.md",
-   "hash":"2127c87413",
+   "hash":"6764f1c266",
    "tags":[
    "channel","weeks","marginal","share","spend","budget","steps","read"
   ],"sections":[
@@ -1256,7 +1253,7 @@
   ]},
   {"file":
    "funnel-cro-handoff.md",
-   "hash":"eee3b557d0",
+   "hash":"3778e0d55e",
    "tags":[
    "page","result","test","cost","channels","ease","paid","tracking"
   ],"sections":[
@@ -1435,7 +1432,7 @@
   ]},
   {"file":
    "launch-readiness-gate.md",
-   "hash":"352a0ef8f9",
+   "hash":"a92e16dc6c",
    "tags":[
    "launch","budgets","lead","test","time","conversion","fail","first"
   ],"sections":[
@@ -1450,7 +1447,7 @@
   ]},
   {"file":
    "lead-quality-loop.md",
-   "hash":"1d7fb04e03",
+   "hash":"9046b925d0",
    "tags":[
    "leads","qualified","form","upload","whatsapp","call","enquiries",
    "cost"
@@ -1544,10 +1541,10 @@
   ]},
   {"file":
    "performance-story.md",
-   "hash":"7f16a1c418",
+   "hash":"f0146f660e",
    "tags":[
-   "against","booked","numbers","account","client","goal","result",
-   "weekly"
+   "against","booked","numbers","account","client","goal","monthly",
+   "result"
   ],"sections":[
    [1,1,"Playbook: tell the performance story"],
    [13,2,"Structure of the story"],
@@ -1561,17 +1558,17 @@
   ]},
   {"file":
    "plan-signoff.md",
-   "hash":"495d3725b1",
+   "hash":"e6200f35cb",
    "tags":[
    "note","sign","block","returned","checklist","decision","fails","item"
   ],"sections":[
    [1,1,"Playbook: sign off a specialist's plan"],
-   [15,2,"Steps"],
-   [58,2,"Decision rules"],
-   [73,2,"Choosing"],
-   [81,2,"Quality gate"],
-   [86,2,"Failure modes"],
-   [92,2,"Effort"]
+   [14,2,"Steps"],
+   [57,2,"Decision rules"],
+   [72,2,"Choosing"],
+   [80,2,"Quality gate"],
+   [85,2,"Failure modes"],
+   [91,2,"Effort"]
   ]},
   {"file":
    "planted-flaw-read.md",
@@ -1589,7 +1586,7 @@
   ]},
   {"file":
    "platform-negotiation-brief.md",
-   "hash":"a904b114d8",
+   "hash":"856eff5553",
    "tags":[
    "credits","written","spend","test","terms","lift","price","writing"
   ],"sections":[
@@ -1639,7 +1636,7 @@
   ]},
   {"file":
    "seo-paid-programme.md",
-   "hash":"9b15a206ec",
+   "hash":"3e138fd59f",
    "tags":[
    "paid","organic","page","queries","tests","specialist","conversions",
    "clicks"
@@ -1716,9 +1713,9 @@
   ]},
   {"file":
    "weekly-review.md",
-   "hash":"3b8b28c35d",
+   "hash":"0fbb0e5a89",
    "tags":[
-   "days","read","weekly","conversion","cent","judgment","lead","count"
+   "days","read","weekly","conversion","cent","lead","judgment","count"
   ],"sections":[
    [1,1,"Playbook: the weekly performance review"],
    [18,2,"Steps"],
@@ -1743,7 +1740,7 @@
   ]},
   {"file":
    "optimisation-plan.md",
-   "hash":"17bc60219e",
+   "hash":"6cf7f4bf5f",
    "tags":[
    "dates","weekly","yyyy-mm-dd","channel","client","acted","applicable",
    "block"

@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Read when buying digital screens, buying out-of-home programmatically
+Read when buying digital screens, buying outdoor programmatically
 or writing the playout clause. Standards come from the IAB's July
 2025 guide; UAE seller facts come from the sellers named.
 
@@ -54,7 +54,7 @@ Advice only (4vi): the order is the client's; we draft the clause.
    clause with no written acceptance is not confirmed: the stricter
    version stays in the draft and no figure rests on it.
 
-## Programmatic out-of-home: when and how
+## Programmatic outdoor: when and how
 
 - Use it for: day-part and context triggers, many small screens
   bought through one platform, and short flights [judgment].

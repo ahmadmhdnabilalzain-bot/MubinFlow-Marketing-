@@ -7,7 +7,7 @@ attaches to the proposal file; the client never sees it.
 Client; package name; months; sheet date. One line each; a senior
 fills the package exactly as offered.
 
-## Order header (standalone services only)
+## Order header (single services only)
 Route; no round line (rounds are included); the apart
 lines. Provider fees are never on the sheet (4dy).
 

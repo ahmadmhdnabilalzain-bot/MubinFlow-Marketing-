@@ -4,7 +4,7 @@ Factual questions an agent must answer from the pack.
 
 ### Q1
 When is the `agency-recommendation` written for a social-media client, and who
-reviews and signs it? After `cost-model` is signed, with the strategy,
+reviews and signs it? After cost sheet is signed, with the strategy,
 calendar and plans already signed; the marketing-strategist is the one reviewer
 and the managing-director signs. File:
 `playbooks/recommend-after-assessment.md`.
@@ -19,7 +19,7 @@ is fixed, not worked out per client. File:
 `playbooks/recommend-after-assessment.md`.
 
 ### Q3
-Is there a `proposal` or `win-plan` on the social-media path? No: we send
+Is there an accepted order or `win-plan` on the social-media path? No: we send
 no quote; the client reads the recommendation and pays on the order page. The
 win plan stays for other services. File:
 `playbooks/recommend-after-assessment.md`.

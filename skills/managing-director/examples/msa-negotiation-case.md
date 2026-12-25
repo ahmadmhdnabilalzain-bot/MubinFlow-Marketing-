@@ -5,7 +5,7 @@
 
 Context: Al Noor Medical Group (fictional, three clinics in Dubai and
 Sharjah) sends its standard supplier agreement for a 12-month social,
-content and lead-form package. Agreed scope from the `proposal`: 20
+content and lead-form package. Agreed scope from the accepted order: 20
 posts and 4 films each period, lead forms into the clinics' CRM, a report
 each period. Costing sheet AED 6,420 per period; no price is set
 yet (5ca): call it P a period (the owner sets it, never cost times a

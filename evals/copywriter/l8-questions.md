@@ -68,7 +68,7 @@ Balanced clauses ending on the same sound; the trap is sound chosen over
 meaning. File: library/l8/arabic-saj-and-wordplay.md.
 
 ### QL16 [core]: how many words does the pack allow on a board?
-Seven or fewer, or a written reason, per the out-of-home glance-reading file;
+Seven or fewer, or a written reason, per the outdoor glance-reading file;
 this file adds the craft inside the limit. File: library/l8/billboard-and-
 speech.md.
 

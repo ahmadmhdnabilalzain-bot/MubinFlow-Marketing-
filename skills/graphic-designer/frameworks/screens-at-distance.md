@@ -114,8 +114,8 @@ mock-up: pass. Venue's technical sheet requested for pixel size and
 safe area; assumed 1920 x 1080 until received (open item).
 
 For outdoor and screen media (billboards, mall, metro, airport and
-building screens) load the out-of-home pack for specs, glance rules,
-contrast, bilingual lockups and delivery. Road-site rules are in
+building screens) take the media owner's
+specification. Road-site rules are in
 uae-media-buying `public-space-rules.md`.
 
 ## Failure modes

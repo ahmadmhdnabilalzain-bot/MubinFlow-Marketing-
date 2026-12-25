@@ -1411,7 +1411,7 @@
   ]},
   {"file":
    "hand-over.md",
-   "hash":"71b1b84d81",
+   "hash":"18212ecde7",
    "tags":[
    "file","client","folder","hand-over","mark","licence","lists","font"
   ],"sections":[
@@ -1451,9 +1451,9 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"f3e88c9c5b",
+   "hash":"363eca81ad",
    "tags":[
-   "name","mark","client","brief","signed","list","client's","framework"
+   "name","mark","client","brief","signed","list","order","client's"
   ],"sections":[
    [1,1,"Playbook: open the job"],
    [3,2,"Trigger"],

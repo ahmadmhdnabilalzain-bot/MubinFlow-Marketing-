@@ -90,7 +90,7 @@ field list. The figures below were read on the dates shown; check
 We send no campaign or bulk email for anyone; this is advice for the
 client's own tool.
 
-- Klaviyo, Mailchimp or the client's tool: write in the editor's
+- The client's own mail tool: write in the editor's
   preview at mobile width; add preheader and plain-text part; check
   dynamic fields with fallbacks.
 - Bulk-sender rules: Gmail and Yahoo require one-click unsubscribe and

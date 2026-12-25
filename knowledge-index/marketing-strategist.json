@@ -290,7 +290,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"d73874782a",
+   "hash":"27229151bd",
    "tags":[
    "document","dossier's","strategy","audience","choice","holds","names",
    "note"
@@ -587,19 +587,19 @@
   ]},
   {"file":
    "win-plan-rimal-roastery.md",
-   "hash":"1de07e7520",
+   "hash":"f4a1812e79",
    "tags":[
    "leaders","finding","basis","discipline","reading","rests","figure",
    "none"
   ],"sections":[
    [1,1,"How we win (win-plan)"],
-   [21,2,"Field and leaders"],
-   [26,2,"Where each leader is strong"],
-   [38,2,"What none of them does"],
-   [43,2,"What we will do better"],
-   [67,2,"What we will not copy"],
-   [71,2,"Open items"],
-   [75,2,"Hand-off"]
+   [19,2,"Field and leaders"],
+   [24,2,"Where each leader is strong"],
+   [36,2,"What none of them does"],
+   [41,2,"What we will do better"],
+   [65,2,"What we will not copy"],
+   [69,2,"Open items"],
+   [73,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -848,7 +848,7 @@
   ]},
   {"file":
    "emerging-channels.md",
-   "hash":"b104d14504",
+   "hash":"cd660deac4",
    "tags":[
    "line","pilot","pass","channels","search","client","never","buyer"
   ],"sections":[
@@ -1162,13 +1162,13 @@
   ]},
   {"file":
    "offline-and-earned-media.md",
-   "hash":"31446696f4",
+   "hash":"be2b78c4e2",
    "tags":[
    "weeks","arabic","search","site","area","first","judgment","lift"
   ],"sections":[
-   [1,1,"Offline and earned media: out-of-home, radio, press"],
+   [1,1,"Offline and earned media: outdoor, radio, press"],
    [12,2,"When to use, when not"],
-   [21,2,"Out-of-home and digital screens"],
+   [21,2,"Outdoor and digital screens"],
    [59,2,"Radio"],
    [75,2,"Press and Arabic media relations"],
    [96,2,"Choosing and sequencing"],
@@ -2139,7 +2139,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "annual-plan-360.md",
-   "hash":"6c964b07d4",
+   "hash":"2449a96e7b",
    "tags":[
    "dates","months","year","launch","moment","owned","calendar","days"
   ],"sections":[

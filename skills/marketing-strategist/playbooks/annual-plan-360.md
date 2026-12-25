@@ -62,7 +62,7 @@ launch day (L).
 
 1. **Name the one thing the launch must do** (a number: units, leads,
    store visits) and the single message that carries it.
-2. **Allocate a job per medium.** Reach and fame: out-of-home, video, PR
+2. **Allocate a job per medium.** Reach and fame: outdoor, video, PR
    (client's own), creators (unsold until talent signs up). Consideration:
    search, social, retail. Action: search, Business Profile, WhatsApp,
    marketplace and store. Owned: site, email and WhatsApp to consented lists
@@ -79,7 +79,7 @@ launch day (L).
    capture search at peak with budget and landing pages ready. Never
    switch on reach before the landing page, tracking and stock exist.
 5. **Make the measurement fit the mix.** Unique codes and phone numbers
-   for out-of-home and radio, holdout areas where the geography allows,
+   for outdoor and radio, holdout areas where the geography allows,
    search lift as a read, conversion lift where audience size allows
    (S12). Say in advance what result counts as a pass.
 6. **Write the approvals strip**: item, approver (client, compliance

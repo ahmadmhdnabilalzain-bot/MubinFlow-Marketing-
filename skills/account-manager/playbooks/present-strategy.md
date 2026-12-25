@@ -16,7 +16,7 @@ Artifact ids consumed: `marketing-strategy`, `roadmap-90d`, `content-pillars`,
 `budget-allocation`, `client-brief` (Goal, target, ceiling, lead definition).
 
 The deliverables, the stakeholder map, the client's stated goal and budget, the
-`research-dossier` findings that support the argument, the `account-plan`, prior
+`research-dossier` findings that support the argument, prior
 objections from the client.
 
 ## Steps
@@ -88,7 +88,6 @@ reasons, cost, range and the decision wanted), the deck (bilingual if needed),
 and the client approval recorded on the artifact's header with who, when and
 where the proof is. The deck and any message to the client reach the
 client only when the client releases them (release level, LEDGER 4a).
-
 
 ## Failure modes
 

@@ -247,9 +247,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"19479c1a8b",
+   "hash":"2359167e13",
    "tags":[
-   "events","read","reports","client","figure","data","limits","tools"
+   "events","read","reports","client","figure","tools","data","limits"
   ],"sections":[
    [1,1,"Tools the Marketing Analyst operates"],
    [6,2,"Google Analytics 4"],
@@ -260,11 +260,11 @@
    [61,2,"What reaches the agent"],
    [68,2,"Search Console"],
    [76,2,"Commerce and CRM"],
-   [85,2,"Warehouse (where one exists)"],
-   [92,2,"Choosing"],
-   [105,2,"Chart and design"],
-   [109,2,"socialreport (the agency's own tool)"],
-   [135,2,"Rivals' public figures: official routes before any scra…"]
+   [86,2,"Warehouse (where one exists)"],
+   [93,2,"Choosing"],
+   [106,2,"Chart and design"],
+   [110,2,"socialreport (the agency's own tool)"],
+   [136,2,"Rivals' public figures: official routes before any scra…"]
   ]},
   {"file":
    "uae.md",
@@ -456,18 +456,18 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"9d519714c6",
+   "hash":"45791099b8",
    "tags":[
    "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
    [1,1,"Learning log (learning-log)"],
-   [12,2,"Tests"],
-   [29,2,"Findings"],
-   [45,2,"Recurring corrections"],
-   [56,2,"Next period"],
-   [65,2,"Withdrawn"],
-   [71,2,"Open items"],
-   [77,2,"Hand-off"]
+   [11,2,"Tests"],
+   [28,2,"Findings"],
+   [44,2,"Recurring corrections"],
+   [55,2,"Next period"],
+   [64,2,"Withdrawn"],
+   [70,2,"Open items"],
+   [76,2,"Hand-off"]
   ]},
   {"file":
    "measurement-plan-sahaab.md",
@@ -493,7 +493,7 @@
   ]},
   {"file":
    "performance-report-rimal.md",
-   "hash":"a1b057f0f0",
+   "hash":"f8da621060",
    "tags":[
    "revenue","pace","orders","weekly","days","mean","meta","sale"
   ],"sections":[
@@ -814,9 +814,9 @@
   ]},
   {"file":
    "escalation-record.md",
-   "hash":"49c102bb9c",
+   "hash":"515e0a5bfb",
    "tags":[
-   "task","escalations","escalate","client's","complaint","data","note",
+   "task","escalations","escalate","note","client's","complaint","data",
    "account-manager"
   ],"sections":[
    [1,1,"Framework: escalations, the task history and submitting"],
@@ -869,7 +869,7 @@
   ]},
   {"file":
    "list-health-and-deliverability.md",
-   "hash":"202ecf35aa",
+   "hash":"763dcdbd28",
    "tags":[
    "send","rates","read","clicks","mail","cent","list","report"
   ],"sections":[
@@ -998,7 +998,7 @@
   ]},
   {"file":
    "reporting-apis.md",
-   "hash":"69057f9974",
+   "hash":"4bc239d3ba",
    "tags":[
    "hour","requests","reporting","project","pull","quota","date",
    "metrics"
@@ -1006,14 +1006,14 @@
    [1,1,"Framework: platform reporting APIs"],
    [6,2,"When to use"],
    [11,2,"Freshness and limits by source"],
-   [79,2,"Local and messaging sources"],
-   [110,2,"Design rules"],
-   [126,2,"Worked mini-example"],
-   [133,2,"Failure modes"],
-   [139,2,"GA4 Data API quota, re-read 2026-12-14 [S14105]"],
-   [157,2,"Decision rules"],
-   [171,2,"Traps"],
-   [181,2,"Choosing"]
+   [80,2,"Local and messaging sources"],
+   [111,2,"Design rules"],
+   [127,2,"Worked mini-example"],
+   [134,2,"Failure modes"],
+   [140,2,"GA4 Data API quota, re-read 2026-12-14 [S14105]"],
+   [158,2,"Decision rules"],
+   [172,2,"Traps"],
+   [182,2,"Choosing"]
   ]},
   {"file":
    "reporting-tool-limits.md",
@@ -1339,7 +1339,7 @@
   ]},
   {"file":
    "playbook-customer-analytics.md",
-   "hash":"bc506d294c",
+   "hash":"ac090c7072",
    "tags":[
    "lists","holdout","calibration","contact","action","customer","read",
    "sizes"
@@ -1718,9 +1718,9 @@
   ]},
   {"file":
    "dashboard-build.md",
-   "hash":"0c24dc5127",
+   "hash":"c3f8bf4d13",
    "tags":[
-   "tiles","page","done","join","dashboard","blends","data","frameworks"
+   "tiles","page","done","join","dashboard","blends","reporting","data"
   ],"sections":[
    [1,1,"Playbook: design and build a dashboard"],
    [3,2,"Trigger"],
@@ -1738,7 +1738,7 @@
   ]},
   {"file":
    "data-collection.md",
-   "hash":"e2ac899528",
+   "hash":"73c1e029b6",
    "tags":[
    "dates","time","source","spend","done","join","table","campaign"
   ],"sections":[
@@ -1780,9 +1780,9 @@
   ]},
   {"file":
    "experiment-analysis.md",
-   "hash":"ebf2cb33a5",
+   "hash":"ca794444ff",
    "tags":[
-   "test","metric","read","interval","looks","planned","sample","stop"
+   "test","metric","read","planned","interval","looks","sample","stop"
   ],"sections":[
    [1,1,"Playbook: analyse an experiment"],
    [3,2,"Trigger"],
@@ -1874,7 +1874,7 @@
   ]},
   {"file":
    "monthly-client-report.md",
-   "hash":"964abe3720",
+   "hash":"3bb004a2c7",
    "tags":[
    "monthly","client","report","decision","figure","summary","date",
    "done"
@@ -1897,7 +1897,7 @@
   ]},
   {"file":
    "monthly-learning-log.md",
-   "hash":"79fe0ae8b9",
+   "hash":"916dbe7316",
    "tags":[
    "test","monthly","corrections","client","learning","adopt","change",
    "code"
@@ -1940,7 +1940,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"548f5099e5",
+   "hash":"b5a9deee11",
    "tags":[
    "data","script","test","event","order","session","list","check"
   ],"sections":[
@@ -1961,7 +1961,7 @@
   ]},
   {"file":
    "weekly-analysis.md",
-   "hash":"8191841a79",
+   "hash":"e4c250cd4a",
    "tags":[
    "week","frameworks","check","done","last","data","finding","cause"
   ],"sections":[
@@ -1983,7 +1983,7 @@
  {"dir":"templates","files":[
   {"file":
    "client-report.md",
-   "hash":"db23c27299",
+   "hash":"ce650cce94",
    "tags":[
    "client","yyyy-mm-dd","line","figure","dates","units","arabic",
    "monthly"
@@ -1992,7 +1992,7 @@
   ]},
   {"file":
    "learning-log.md",
-   "hash":"48fde2e05f",
+   "hash":"3ea826fd76",
    "tags":[
    "item","client","learning","list","test","yyyy-mm-dd","applicable",
    "findings"
@@ -2019,7 +2019,7 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"14bb426139",
+   "hash":"b4f34cbcac",
    "tags":[
    "yyyy-mm-dd","week","confidence","change","changes","client","days",
    "effort"

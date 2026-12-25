@@ -357,7 +357,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"1bc354336c",
+   "hash":"4be76f5f31",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -1133,7 +1133,7 @@
   ]},
   {"file":
    "sector-budget-norms.md",
-   "hash":"4a0528a230",
+   "hash":"a67b2f11f8",
    "tags":[
    "budget","floors","goal","rate","sector","clicks","minimum","cost"
   ],"sections":[
@@ -1283,7 +1283,7 @@
   ]},
   {"file":
    "contract-scope-handoff.md",
-   "hash":"40c68e52c1",
+   "hash":"4e886b86b9",
    "tags":[
    "terms","account","manager","accepted","confirmed","scope","stated",
    "done"
@@ -1444,21 +1444,21 @@
   ]},
   {"file":
    "triage-qualify-enquiry.md",
-   "hash":"f57ba2a150",
+   "hash":"1d9a01f0b4",
    "tags":[
-   "client","done","account","property","qualify","manager","notes",
-   "reply"
+   "client","done","property","qualify","account","notes","reply",
+   "manager"
   ],"sections":[
    [1,1,"Playbook: triage and qualify an enquiry"],
    [10,2,"Steps"],
-   [66,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [89,2,"Failure modes"],
-   [99,2,"Choosing"]
+   [63,2,"Decision points"],
+   [78,2,"Quality gate"],
+   [86,2,"Failure modes"],
+   [96,2,"Choosing"]
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"b02809d6d3",
+   "hash":"e5f9baa46b",
    "tags":[
    "client","welcome","account","set-up","connect","done","ends",
    "message"
@@ -1475,16 +1475,16 @@
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"031f41c5bf",
+   "hash":"129245e0d7",
    "tags":[
    "client","intake","write","brief","done","every","read","date"
   ],"sections":[
    [1,1,"Playbook: write the client brief"],
-   [20,2,"Steps"],
-   [115,2,"Decision points"],
-   [126,2,"Quality gate"],
-   [132,2,"Failure modes"],
-   [141,2,"Choosing"]
+   [19,2,"Steps"],
+   [114,2,"Decision points"],
+   [125,2,"Quality gate"],
+   [131,2,"Failure modes"],
+   [140,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1498,7 +1498,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"7114d90664",
+   "hash":"c292a8a5b7",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"

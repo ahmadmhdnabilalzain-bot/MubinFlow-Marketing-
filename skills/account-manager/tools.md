@@ -63,7 +63,7 @@ only; never record anyone without their agreement.
 - Shared calendar: internal dates only; no client meetings.
 - Email: one thread per topic; subject lines that carry the decision needed
   ("Decision needed by Thu: acne claims v2").
-- Templates: store the `client-update`, `account-plan` and `escalation`
+- Templates: store the `client-update` and `escalation`
   templates where the team can find them.
 
 ## What a program can do

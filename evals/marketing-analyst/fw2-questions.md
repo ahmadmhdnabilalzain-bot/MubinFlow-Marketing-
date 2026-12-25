@@ -25,7 +25,7 @@ File: skills/marketing-analyst/frameworks/escalation-record.md
 ### F4: Which of your documents go `as: "for-review"` and which stay
   `draft`, and what if the task gives the body as `{}`?
 Expected: Those with a signer (measurement-plan, performance-dashboard,
-  learning-log, client-report, effectiveness-case) go for-review
+  learning-log, client-report, results note) go for-review
   (status in-review); performance-report has none and stays draft. A
   given body is submitted exactly as given, with no placeholder
   zeros or "TBC".

@@ -638,7 +638,7 @@
   ]},
   {"file":
    "sahaab-plan.md",
-   "hash":"09f04d56f9",
+   "hash":"bf3038b56b",
    "tags":[
    "booked","month","meta","conversions","approval","arabic","clicks",
    "consultations"
@@ -662,7 +662,7 @@
   ]},
   {"file":
    "tharwa-linkedin.md",
-   "hash":"93cd81a0ef",
+   "hash":"14898d8acd",
    "tags":[
    "leads","month","qualified","client","call","return","linkedin","role"
   ],"sections":[
@@ -907,7 +907,7 @@
   ]},
   {"file":
    "channel-rejections.md",
-   "hash":"9b0b6d2088",
+   "hash":"58f3c2b184",
    "tags":[
    "offer","refuse","assets","client","client's","compliance","creator",
    "fake"
@@ -1368,7 +1368,7 @@
   ]},
   {"file":
    "whatsapp-message-costs.md",
-   "hash":"070ff7c974",
+   "hash":"26e1fc5c02",
    "tags":[
    "free","windows","messaging","s16900","costs","service","marketing",
    "chat"
@@ -1767,7 +1767,7 @@
  {"dir":"library/l2","files":[
   {"file":
    "app-campaigns.md",
-   "hash":"71a8961e0f",
+   "hash":"7216731ef0",
    "tags":[
    "campaigns","s9116","action","installs","target","in-app","assets",
    "users"
@@ -2808,7 +2808,7 @@
   ]},
   {"file":
    "testing.md",
-   "hash":"c0f79e3503",
+   "hash":"a2e688b248",
    "tags":[
    "test","results","budget","learning","weeks","audience","audiences",
    "bids"
@@ -2968,10 +2968,10 @@
   ]},
   {"file":
    "paid-media-plan.md",
-   "hash":"0ac7e1bd01",
+   "hash":"14cbe6f883",
    "tags":[
-   "platform","client","month","yyyy-mm-dd","budget","approval","cost",
-   "result"
+   "platform","client","month","yyyy-mm-dd","budget","test","approval",
+   "cost"
   ],"sections":[
    [1,1,"Template: paid-media-plan"],
    [122,2,"Traps"],

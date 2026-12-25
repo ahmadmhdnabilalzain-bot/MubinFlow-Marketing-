@@ -54,11 +54,11 @@ shown to a client.
 6. Discipline: paid. What we will do: boost only the reels above the
    leaders' median. Rests on: figure. Basis: leaders' median 3.2%.
 7. Discipline: conversion. What we will do: put the weekly roast on the
-   first screen. Rests on: finding. Basis: `assessment-conversion`
+   first screen. Rests on: finding. Basis: site assessment
    finding 2.
 8. Discipline: lifecycle. What we will do: advise the client's own
    monthly roast-day mail.
-   Rests on: finding. Basis: `assessment-lifecycle` finding 1.
+   Rests on: finding. Basis: follow-up assessment finding 1.
 9. Discipline: website. What we will do: a page for each batch. Rests
    on: finding. Basis: `assessment-website` finding 3.
 

@@ -146,7 +146,7 @@ quote. The hours below are your internal measure and never the price.
    rework is a new piece from the package's remainder or a new order,
    never a price set by hand (see the account manager's standalone
    orders (
-   `../../account-manager/playbooks/standalone-service-orders.md`)). Hours
+   `../../account-manager/playbooks/service-orders.md`)). Hours
    are your internal measure, never the price (4ch).
 
 Worked case (invented): six shots. A 5 s still patch (1 to 2 h); a

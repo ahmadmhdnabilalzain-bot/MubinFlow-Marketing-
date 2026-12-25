@@ -66,7 +66,7 @@ level, LEDGER 4a).
 - [Abu Dhabi and the northern emirates](ooh-abu-dhabi-and-north.md):
   read when buying outdoor outside Dubai.
 - [Screens and proof of play](dooh-proof-of-play.md): read when buying
-  digital screens, programmatic out-of-home or writing the playout
+  digital screens, programmatic outdoor or writing the playout
   clause.
 - [Connected TV and streaming](connected-tv.md): read when buying
   YouTube on TV, Shahid, OSN+ or other streaming video.

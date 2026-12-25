@@ -155,11 +155,11 @@
   releases it ([guardrails](../frameworks/guardrails.md)).
 
 ## Test plan
-- Arabic against English message on Search; `experiment-plan` Not known:
+- Arabic against English message on Search; test plan Not known:
   `cro-specialist` writes it by 2027-01-15.
-- Doctor-led video against clinic-room video on Meta; `experiment-plan`
+- Doctor-led video against clinic-room video on Meta; test plan
   Not known: `cro-specialist` writes it by 2027-02-15.
-- WhatsApp entry against a short form; `experiment-plan` Not known:
+- WhatsApp entry against a short form; test plan Not known:
   `cro-specialist` writes it by 2027-03-15.
 
 ## Reporting rhythm

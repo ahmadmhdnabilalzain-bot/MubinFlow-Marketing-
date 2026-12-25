@@ -103,8 +103,8 @@ false claim. The Creative Director's rule on the honest picture decides
 the label and its wording; you write the line so it is true for every
 frame it sits over, and mark the scene type in the audio column.
 
-For outdoor and screen copy, follow the out-of-home pack's word limit
-(seven or fewer), bilingual-lockup and glance-reading rules.
+For outdoor and screen copy, keep to seven words or fewer [judgment], with
+both languages checked at a glance.
 
 ## Failure modes
 

@@ -88,7 +88,7 @@ ROAS 9.0) is as given in scenario briefs.
     Stop-loss: below 2.58 for two reads, `ppc-specialist` switches it
     off. Owner: `ppc-specialist`.
 - Owned channels spend: AED 0 of media (sends run on the existing
-  Klaviyo plan).
+  the client's mail tool plan).
 - Owned channels pacing: the client's own gifting sends on 2027-03-01
   and 2027-03-05 (not sold by us).
 - Owned channels fees: Not known: plan and broadcast fees; Omar

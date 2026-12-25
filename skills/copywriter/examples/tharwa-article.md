@@ -114,8 +114,7 @@
   > Federal Tax Authority or a registered adviser.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: Book a 20-minute discovery call.
-- Form text: Not applicable: the call booking form sits in the
-  `landing-page-spec`.
+- Form text: Not applicable: the call booking form sits on the landing page.
 - Title and description: title tag "UAE Corporate Tax Registration: Do
   Free Zone Firms Need It?" (59); meta description "A plain guide for UAE
   founders: who registers for corporate tax, how to check your position,

@@ -1,8 +1,8 @@
-# Playbook: standalone service orders
+# Playbook: service orders
 
 ## Trigger
-A client asks for a website, a logo or a company profile and kit on
-its own (LEDGER 4dw, 4qr), or sends revision feedback on one.
+A client asks for a website or a logo and kit on its own (LEDGER 4dw, 4qr), or
+sends revision feedback on one.
 
 ## The service list the client is offered (LEDGER 4gk, 4gq)
 Five services only: website, logo and brand kit, social content with
@@ -69,5 +69,5 @@ Ten minutes to check a round; thirty to take an inquiry.
 - Client wants one service: take that service alone; do not push a
   package.
 - Client wants several: each is its own order; no package option, no discount.
-- Revision on a standalone order: within the stated rounds, else a
+- Revision on an order: within the stated rounds, else a
   new order.

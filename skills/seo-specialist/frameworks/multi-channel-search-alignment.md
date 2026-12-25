@@ -6,7 +6,7 @@ Use when: the client is findable on more than Google's web results:
 an app, a YouTube channel, social search (TikTok, Instagram), a
 marketplace listing. The SEO specialist owns the alignment (one demand
 map, one vocabulary, one measurement); the craft sits elsewhere:
-store listings in `app-marketing`, video in
+store listings with the client, video in
 [YouTube and video SEO](youtube-and-video-seo.md), social captions with
 the social-media-manager, marketplaces in `ecommerce`. Not for:
 building every channel for every client; most clients need two.
@@ -44,11 +44,12 @@ name in the organisation node ([entity graph](structured-data-entity-graph.md)).
 ## Step 3: app stores (alignment, not the craft)
 
 App-store listings are not a service we sell (4vi), so what is said
-about the store side is advice to the client. The `app-marketing` pack
-owns listings, keywords and tests; this role owns the bridge:
+about the store side is advice to the client. The client owns listings, keywords
+and tests; this role owns the
+bridge:
 - Web to app: a page for each app feature with the same words the store
   uses; a smart banner or store badge; a deep link that opens the right
-  screen (see `deep-links.md` in app-marketing). Test that the link
+  screen (a deep link). Test that the link
   works with the app installed and not installed.
 - Keywords: feed Search Console queries and Arabic queries to the app
   keyword sheet (`aso-keywords.md`); take store search terms back into
@@ -59,11 +60,10 @@ owns listings, keywords and tests; this role owns the bridge:
   previews [S132]; Google Play runs store listing experiments
   (one default graphics experiment or up to five localised experiments
   at a time) [S133]. Use the web analytics landing page as the test
-  idea source; the test itself belongs to `app-marketing`.
+  idea source; the test itself is the client's.
 - Measure the chain: web visit, store view, install, first open or key
-  event, by source. Install attribution partners and SKAN are in
-  `attribution-partners.md` and `skan-adattributionkit.md` in
-  app-marketing; the SEO report shows only the web-to-store click.
+  event, by source. Install attribution partners and SKAN are in the ads pack's
+  app ads files; the SEO report shows only the web-to-store click.
 - Ratings and reviews affect conversion on the store; coordinate the
   ask moment with the product team (`store-review-privacy.md`).
 
@@ -107,7 +107,6 @@ next action. Keep surfaces apart; do not add impressions across them.
   report line.
 - Video where buyers watch (how-to, repair, recipes) and not where
   they read (tax, legal): decide by the results page, not fashion.
-
 
 ## Surface limits read 2026-12-14
 

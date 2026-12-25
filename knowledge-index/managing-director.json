@@ -2,25 +2,25 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2f20a26be8",
+   "hash":"99285227ed",
    "tags":[
    "frameworks","playbook","agency","client","read","price","pricing",
    "checklist"
   ],"sections":[
-   [13,1,"Managing Director"],
-   [15,2,"Role in brief"],
-   [22,2,"Task words, then file"],
-   [86,2,"Operating principles"],
-   [108,2,"Definition of done"],
-   [113,2,"Acting alone"],
-   [136,2,"Escalation"],
-   [147,2,"Router"],
-   [148,3,"Playbooks"],
-   [167,3,"Frameworks"],
-   [190,3,"Templates"],
-   [192,3,"Examples"],
-   [198,3,"Checklists"],
-   [207,3,"Reference"]
+   [14,1,"Managing Director"],
+   [16,2,"Role in brief"],
+   [24,2,"Task words, then file"],
+   [88,2,"Operating principles"],
+   [111,2,"Definition of done"],
+   [116,2,"Acting alone"],
+   [140,2,"Escalation"],
+   [151,2,"Router"],
+   [152,3,"Playbooks"],
+   [171,3,"Frameworks"],
+   [194,3,"Templates"],
+   [196,3,"Examples"],
+   [202,3,"Checklists"],
+   [211,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -203,7 +203,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"411c3f1dae",
+   "hash":"5496d285cb",
    "tags":[
    "access","pitfalls","tools","used","account","dates","finance",
    "invoicing"
@@ -262,19 +262,18 @@
   ]},
   {"file":
    "sign-off-checks.md",
-   "hash":"290e01ddce",
+   "hash":"17cbf80283",
    "tags":[
-   "date","client","owner","release","terms","budget","channel","checks"
+   "release","terms","budget","channel","checks","client","date","exit"
   ],"sections":[
    [1,1,"Sign-off checks"],
-   [7,2,"budget-allocation (from the Performance Lead)"],
-   [21,2,"sop (from the Operations Manager)"],
-   [33,2,"ops-review (from the Operations Manager)"],
-   [42,2,"Contract draft (for a SOW, terms or an exit clause)"]
+   [8,2,"budget-allocation (from the Performance Lead)"],
+   [22,2,"sop (from the Operations Manager)"],
+   [34,2,"Contract draft (for a SOW, terms or an exit clause)"]
   ]},
   {"file":
    "signoff-recommendation.md",
-   "hash":"2709bd2a01",
+   "hash":"8bb4cb6408",
    "tags":[
    "client","sign","fails","hold","none","reads","says","chosen"
   ],"sections":[
@@ -288,7 +287,7 @@
   ]},
   {"file":
    "strategy-approval-checks.md",
-   "hash":"663964a1d2",
+   "hash":"db03df9489",
    "tags":[
    "times","ceiling","contribution","media","units","plan","sales","cost"
   ],"sections":[
@@ -340,9 +339,9 @@
   ]},
   {"file":
    "msa-negotiation-case.md",
-   "hash":"d96561b4a7",
+   "hash":"5ca8515379",
    "tags":[
-   "month","payment","days","clinics","step","clinic's","data","decline"
+   "month","payment","days","clinics","step","accepted","clinic's","data"
   ],"sections":[
    [1,1,"Example: an enterprise paper answered (fictional)"],
    [16,2,"The clause table (step 1)"],
@@ -763,22 +762,22 @@
   ]},
   {"file":
    "quality-governance.md",
-   "hash":"bb54310b62",
+   "hash":"a60d14f9b3",
    "tags":[
-   "gates","date","signs","changes","client","first","account","briefs"
+   "gates","date","signs","account","changes","client","first","briefs"
   ],"sections":[
    [1,1,"Quality governance"],
    [7,2,"Sign-off chain by artifact"],
-   [23,2,"What counts as a major strategy"],
-   [31,2,"Sign-off gate for sop and ops-review"],
-   [43,2,"Sign-off gate for request-routing"],
-   [59,2,"Four gates"],
-   [70,2,"How to review a major strategy fast"],
-   [77,2,"Decline, return or approve"],
-   [86,2,"Quality signals from the field"],
-   [93,2,"Failure modes"],
-   [106,2,"Choosing"],
-   [125,2,"Traps"]
+   [24,2,"What counts as a major strategy"],
+   [32,2,"Sign-off gate for sop and monthly operations figures"],
+   [45,2,"Sign-off gate for request-routing"],
+   [61,2,"Four gates"],
+   [72,2,"How to review a major strategy fast"],
+   [79,2,"Decline, return or approve"],
+   [88,2,"Quality signals from the field"],
+   [95,2,"Failure modes"],
+   [108,2,"Choosing"],
+   [127,2,"Traps"]
   ]},
   {"file":
    "risk-register.md",
@@ -1185,7 +1184,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"f5a91e675e",
+   "hash":"b923e8495d",
    "tags":[
    "price","sheet","package","cost","done","pricing","fixed","check"
   ],"sections":[
@@ -1201,9 +1200,10 @@
   ]},
   {"file":
    "client-report-review.md",
-   "hash":"932be76ce9",
+   "hash":"8fa586b4ec",
    "tags":[
-   "accounts","reports","review","client","line","check","claim","done"
+   "accounts","reports","review","client","line","monthly","check",
+   "claim"
   ],"sections":[
    [1,1,"Playbook: review the monthly client reports of high-val…"],
    [13,2,"Steps"],
@@ -1230,7 +1230,7 @@
   ]},
   {"file":
    "contract-negotiation.md",
-   "hash":"6013ba1dc6",
+   "hash":"b91e7b6fc6",
    "tags":[
    "clause","paper","done","terms","agency","client","frameworks",
    "signed"
@@ -1240,9 +1240,9 @@
    [56,2,"Decision points"],
    [71,2,"Quality gate"],
    [79,2,"Output"],
-   [84,2,"Failure modes"],
-   [97,2,"Effort"],
-   [103,2,"Choosing"]
+   [85,2,"Failure modes"],
+   [98,2,"Effort"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "escalation-handling.md",
@@ -1287,7 +1287,7 @@
   ]},
   {"file":
    "lead-senior-team.md",
-   "hash":"09371d8f80",
+   "hash":"8d66b7fedf",
    "tags":[
    "manager","goals","monthly","review","days","change","decision",
    "limits"
@@ -1352,9 +1352,9 @@
   ]},
   {"file":
    "portfolio-management.md",
-   "hash":"79a6765186",
+   "hash":"9ae0146b02",
    "tags":[
-   "accounts","client","revenue","sector","concentration","done","days",
+   "account","client","revenue","sector","concentration","done","days",
    "price"
   ],"sections":[
    [1,1,"Playbook: manage the portfolio"],
@@ -1370,7 +1370,7 @@
   ]},
   {"file":
    "positioning-and-catalogue.md",
-   "hash":"291e20df01",
+   "hash":"cfdee1dcc6",
    "tags":[
    "client","service","catalogue","positioning","sector","done","margin",
    "item"
@@ -1387,7 +1387,7 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"04e850ccfc",
+   "hash":"74d6dd2c67",
    "tags":[
    "price","sheet","client","cost","owner's","package","pricing","never"
   ],"sections":[
@@ -1403,9 +1403,9 @@
    [161,3,"The reply"],
    [167,2,"Quality gate"],
    [174,2,"Output"],
-   [179,2,"Failure modes"],
-   [188,2,"Effort"],
-   [192,2,"Choosing"]
+   [180,2,"Failure modes"],
+   [189,2,"Effort"],
+   [193,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
@@ -1425,10 +1425,10 @@
   ]},
   {"file":
    "resources-and-capacity.md",
-   "hash":"740bf93000",
+   "hash":"8b675e96e9",
    "tags":[
-   "capacity","hours","months","role","freelancer","plan","proposal",
-   "check"
+   "capacity","months","hours","operations","role","check","freelancer",
+   "plan"
   ],"sections":[
    [1,1,"Playbook: decide resources and capacity with operations"],
    [11,2,"Steps"],
@@ -1436,8 +1436,8 @@
    [46,2,"Capacity facts to keep"],
    [54,2,"Quality gate"],
    [59,2,"Output"],
-   [65,2,"Failure modes"],
-   [73,2,"Effort"]
+   [66,2,"Failure modes"],
+   [74,2,"Effort"]
   ]},
   {"file":
    "rooms-and-representation.md",
@@ -1457,7 +1457,7 @@
   ]},
   {"file":
    "strategy-approval.md",
-   "hash":"0d9f633412",
+   "hash":"db66a87851",
    "tags":[
    "client","checks","approval","strategy","account","manager","sign-off",
    "approve"

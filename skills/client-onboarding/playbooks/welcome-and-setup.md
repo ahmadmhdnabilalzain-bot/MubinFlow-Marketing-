@@ -5,7 +5,7 @@ checked (see [terms and scope check](contract-scope-handoff.md)).
 The product has no meeting step and no deposit step; the written kick-off
 note is prepared by the [kick-off playbook](kickoff-meeting.md). The
 client's first sitting is the set-up screen, and this playbook is the
-guide to it. Inputs: `proposal` when one exists, the client brief
+guide to it. Inputs: the accepted order, the client brief
 draft, the access checklist. Output: Parts A, B and D of the
 `onboarding-pack` ([template](../templates/onboarding-pack.md)).
 
@@ -15,7 +15,7 @@ The welcome and reminder messages of the signed flow reach the
 client's inbox with no release. Any other message is prepared for the
 client's release or sent through the account manager.
 
-0. Read `proposal` when one exists: scope list, fee, term. Check each
+0. Read the accepted order: scope list, fee, term. Check each
    against the brief's service lines and budget; list any difference
    for the account manager before anything is sent. Done when the list
    is empty or sent.

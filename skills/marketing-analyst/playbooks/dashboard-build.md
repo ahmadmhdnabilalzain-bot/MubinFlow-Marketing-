@@ -4,7 +4,7 @@
 Onboarding, a new reporting need, or a dashboard no one opens.
 
 ## Inputs
-`measurement-plan`, `lifecycle-report` (cost per lead by flow), the
+`measurement-plan`, lead report (cost per lead by flow), the
 clean table from
 [collect and join data](data-collection.md), the audience and its
 decisions, [dashboard tool](../frameworks/dashboard-tool.md),

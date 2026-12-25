@@ -22,9 +22,8 @@ numbers, and judges the photographs and notes they bring back with
   authorised user prints their name on the proof record
   (`prepare-print-files.md`).
 - For outdoor and venue work the permit and approval chain sits with
-  the client's authorised user, with the `out-of-home` pack
-  (approvals-and-permits.md, reading-a-spec-sheet.md) and the
-  compliance pack (`outdoor-and-site-permits.md`); the designer's job
+  the client's authorised user, with the compliance pack
+  (`outdoor-and-site-permits.md`); the designer's job
   is the file and the check.
 
 ## Before the day (agent work)

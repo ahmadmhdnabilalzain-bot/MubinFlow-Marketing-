@@ -169,7 +169,8 @@ fastest route to a blocked sender ID [judgment].
 
 ## 5. Email
 
-- No UAE federal email-marketing statute or TDRA email annex was found in opened
+- No UAE federal statute on promotional email or TDRA email annex was found in
+  opened
   sources. Ask the client to put to TDRA or their lawyer whether the 2009 policy
   reaches a client's own list; until they answer, apply the working rule below.
   The 2009 policy defines electronic communications to include email and
@@ -213,7 +214,7 @@ Meta's policy [S39] (last updated 23 September 2026):
   gambling and cryptocurrency are on its restricted list; a clinic
   client's promotion by WhatsApp may be refused whatever the licence.
 
-The Resolution treats social-app marketing messages as telemarketing
+The Resolution treats social-app promotional messages as telemarketing
 [S31]. So a WhatsApp promotion needs the platform opt-in and the
 UAE-law basis, and Meta's rules do not replace either.
 
@@ -253,8 +254,7 @@ App push
   in the app's interface, and the app gives a way to opt out [S144].
 - Android 13 and later: an app sending notifications asks for the
   POST_NOTIFICATIONS runtime permission [S145].
-- Detail and build steps: app-marketing `push-and-in-app-messages.md`.
-  A UAE push promotion still needs the consent record in section 7.
+- A UAE push promotion still needs the consent record in section 7.
 
 ## 7. Evidence to keep (opt-in file)
 
@@ -284,7 +284,7 @@ the telco annex period [S34]) [judgment]. Log withdrawals with times.
 
 ## 10. Worked example: Rimal Roastery (fictional)
 
-Rimal has a 9,400-address email list on Klaviyo that has only ever
+Rimal has a 9,400-address email list that has only ever
 received a welcome email. The founder asks for a Friday 8 pm SMS to
 "everyone" with "20% off beans". Rimal holds no SMS opt-in list, and
 the email consents were never recorded for SMS.

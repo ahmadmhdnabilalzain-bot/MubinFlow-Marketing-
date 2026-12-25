@@ -12,7 +12,7 @@ Read it before writing any "healthy", "natural", "organic", "halal",
 - Dubai products and adverts: Dubai Municipality (DM), Health and
   Safety Department, through the Montaji system [S46][S48].
 - Abu Dhabi food advertising: the Department of Health (DoH) runs a
-  food and beverage advertising policy for out-of-home media, with a
+  food and beverage advertising policy for outdoor media, with a
   nutritional review before an outdoor permit. I could not open the
   policy, and reports disagree on which SEHHI grades are covered.
   [unverified]
@@ -91,9 +91,9 @@ writing before any outdoor or digital campaign for fast food, sweets or soft
 drinks in Abu Dhabi. One report also says outdoor food and drink adverts there
 are limited to SEHHI grades A and B from the end of 2025; no primary text was
 read. [unverified] Site permits and approvals: see
-[outdoor-and-site-permits.md](outdoor-and-site-permits.md); outdoor craft and
-content flags are in the out-of-home pack, `restricted-content-flags.md` and
-`approvals-and-permits.md`. Dubai's content guidelines of 17 October 2026 cover
+[outdoor-and-site-permits.md](outdoor-and-site-permits.md); the media owner
+confirms content
+limits. Dubai's content guidelines of 17 October 2026 cover
 outdoor copy [S135].
 
 ## Halal claims

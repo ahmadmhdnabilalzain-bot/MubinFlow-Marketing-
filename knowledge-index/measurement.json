@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"54e7bb7a0a",
+   "hash":"d38f073f34",
    "tags":[
    "reading","test","event","reports","tracking","intervals","rate",
    "reached"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "attribution.md",
-   "hash":"33fbac23f1",
+   "hash":"1076677d0d",
    "tags":[
    "windows","click","platform","conversion","models","view","claims",
    "days"
@@ -551,7 +551,7 @@
   ]},
   {"file":
    "lead-source-in-crm.md",
-   "hash":"0063b2cfd2",
+   "hash":"4cf3573de0",
    "tags":[
    "source","campaign","fields","first","link","referral","forms",
    "google"
@@ -725,7 +725,7 @@
   ]},
   {"file":
    "reporting-cadence.md",
-   "hash":"b2713fb84e",
+   "hash":"462b4eba34",
    "tags":[
    "reporting","daily","monthly","weekly","days","lead","lines","against"
   ],"sections":[
@@ -1180,7 +1180,7 @@
   ]},
   {"file":
    "spend-for-target.md",
-   "hash":"ffdf56c0c6",
+   "hash":"4e482948c8",
    "tags":[
    "cost","result","spend","curve","marginal","average","ceiling",
    "planning"
@@ -1287,21 +1287,21 @@
   ]},
   {"file":
    "utm-convention.md",
-   "hash":"bbfef98e9f",
+   "hash":"76e88673d4",
    "tags":[
    "campaign","source","medium","link","name","lists","paid","parameters"
   ],"sections":[
    [1,1,"UTM convention"],
-   [9,2,"Map"],
-   [19,2,"What the parameters mean"],
-   [39,2,"Agency rules"],
-   [62,2,"Controlled values"],
-   [131,2,"Examples (fictional clients)"],
-   [198,2,"Platform tagging mechanics"],
-   [246,2,"What breaks reports and how to detect it"],
-   [268,2,"Quality gate"],
-   [276,2,"Choosing"],
-   [288,2,"Traps"]
+   [10,2,"Map"],
+   [20,2,"What the parameters mean"],
+   [40,2,"Agency rules"],
+   [63,2,"Controlled values"],
+   [132,2,"Examples (fictional clients)"],
+   [199,2,"Platform tagging mechanics"],
+   [248,2,"What breaks reports and how to detect it"],
+   [270,2,"Quality gate"],
+   [278,2,"Choosing"],
+   [290,2,"Traps"]
   ]}
  ]},
  {"dir":"library/examples","files":[

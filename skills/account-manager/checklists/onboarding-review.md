@@ -14,10 +14,8 @@ unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document. An
 honest "Not known:" is never a ground to block.
 
-
-- [!] Goal, target, timeframe and budget match the signed `proposal`
-  (a client who came by a proposal; a "Not known:" there returns the
-  brief). A self-serve client has no proposal: nothing to match.
+- [!] Goal, target, timeframe and budget match what the
+  client accepted with the order; a "Not known:" there returns the brief.
 - [!] Baseline figures have a source and a date; gaps are listed. A gap
   is an honest "Not known:" with who is asked, never a fault.
 - [ ] Audience, offer, margins and capacity limits are stated.

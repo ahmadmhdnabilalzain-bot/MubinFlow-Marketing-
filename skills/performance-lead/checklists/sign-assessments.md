@@ -1,7 +1,7 @@
 # Checklist: sign the four outside assessments
 
-For `assessment-search`, `assessment-paid`, `assessment-conversion` and
-`assessment-lifecycle`: the team's looks at a new client before any
+For `assessment-search`, `assessment-paid`, site assessment and
+follow-up assessment: the team's looks at a new client before any
 access. You are the only signer. Items marked (M) must pass; a failed
 (M) returns the document with the reason. Each item passes or fails on
 evidence in the document.
@@ -53,24 +53,6 @@ evidence in the document.
   judged.
 - [ ] An advert seen is dated and timed, as one sample.
 - [ ] A tag is not said to be present or missing from a look.
-
-## Conversion (`assessment-conversion`)
-
-- [ ] (M) No conversion rate, drop-off or reason for leaving is stated
-  as seen; reasons are `inferred` or `assumed`.
-- [ ] Mobile was looked at first; right-to-left and Arabic are judged
-  or listed as not assessed.
-- [ ] No test is proposed that the client's counts cannot power;
-  counting the conversion is the first step if it is not counted.
-
-## Lifecycle (`assessment-lifecycle`)
-
-- [ ] (M) Nothing is sent, signed up to or tested in the client's name,
-  and no send to the existing list is proposed.
-- [ ] (M) Consent is judged from what is seen, or listed in
-  `notAssessed`; no list value, open rate or reputation is stated.
-- [ ] The first lifecycle stage for the client's own team to build is
-  named, and why it comes first for this client.
 
 ## Decision
 

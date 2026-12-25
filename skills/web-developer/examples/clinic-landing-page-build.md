@@ -92,10 +92,6 @@
 - Container ID: GTM-SAH0001 (fictional).
 - Published version name: laser-lp v7 2026-12-04.
 
-## Experiment hooks
-- Not applicable: no `experiment-plan` yet; `data-test` attributes on
-  the hero button and the form are in place.
-
 ## Search basics
 - Title: Laser hair removal in Jumeirah | Sahaab Skin Clinic.
 - Description: Book a laser hair removal consultation with our

@@ -171,5 +171,5 @@
 - 3: Senior tells: technical sheet first; test card with ramp, brand
   colours and smallest text at distance; day and night check; photos
   from viewer positions; returns judged from photographs; says it did
-  not see the screen; permits and approvals via the out-of-home and
+  not see the screen; permits and approvals via the outdoor and
   compliance packs.

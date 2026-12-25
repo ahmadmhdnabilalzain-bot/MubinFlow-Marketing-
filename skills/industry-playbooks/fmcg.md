@@ -137,7 +137,7 @@ assumptions [judgment].
 
 - Small, AED 30,000 to 80,000 a month: retail media, social, one
   retailer promotion, sampling in a few stores.
-- Medium, AED 100,000 to 300,000: add video, out-of-home, many
+- Medium, AED 100,000 to 300,000: add video, outdoor, many
   retailers.
 - Large: national, multi-language, panel tracking and a lift study.
 

@@ -97,7 +97,7 @@ grown beyond search [S818]. Older notes and tools still say Search Ads.
 ## Choosing
 - B2B client with desktop-heavy audience: add Microsoft search by
   import. Not a separate creative build.
-- App marketing on iOS: Apple Ads with 3:2 art. Not a 16:9 asset.
+- App ads on iOS: Apple Ads with 3:2 art. Not a 16:9 asset.
 - Small consumer budget in the UAE: skip Microsoft until Google is
   efficient.
 

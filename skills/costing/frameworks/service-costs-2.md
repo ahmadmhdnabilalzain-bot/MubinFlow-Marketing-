@@ -158,7 +158,7 @@ only as the record of what 4hs once assumed.
   buys is a pass-through; the client's own domain is never a line.
 
 ## 6b. Email, monthly: reference only, not offered (LEDGER 4hq)
-Not sold for now (4hq). WhatsApp marketing was removed first (4ho): Meta's
+Not sold for now (4hq). WhatsApp promotions were removed first (4ho): Meta's
 fees are the client's own, and the read rate (S35499) stays in the
 [rate card](rate-card.md) as reference only. No price, no margin, not in
 any quote. Kept so the cost is known if email returns.

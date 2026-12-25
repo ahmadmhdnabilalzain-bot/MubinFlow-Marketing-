@@ -134,7 +134,7 @@ Playbooks:
 - [Cost the post mix](playbooks/cost-the-post-mix.md): read when a
   client's plan has pictures, carousels, stories and films together.
 - [Estimate from an inquiry](playbooks/estimate-from-an-inquiry.md):
-  read when a standalone service is asked for and nothing is paid.
+  read when one service is asked for and nothing is paid.
 - [Refresh the rate card](playbooks/refresh-rate-card.md): read when a
   card line is older than 30 days, a provider changes a price, a page
   will not load or the price cannot be read, or the card's source,

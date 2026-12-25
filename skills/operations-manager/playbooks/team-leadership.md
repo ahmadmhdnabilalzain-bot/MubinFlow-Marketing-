@@ -13,7 +13,8 @@ or probation) is advice for a client only. The agent never
 disciplines, dismisses, sets pay or tells a person their job is at
 risk. It can coach, measure, write expectations and plan cover.
 
-**Inputs:** `ops-review` metrics for each report's work, `task-log`,
+**Inputs:** monthly operations figures metrics for each report's work,
+`task-log`,
 `status-report`, QA and review outcomes, capacity table, SOP set, the
 last objectives, notes of the last one-to-one.
 
@@ -64,7 +65,8 @@ Keep three or fewer objectives a quarter; more is a list, not a focus.
 - **Weekly one-to-one**, 30 minutes: what is blocked, what is next, one
   thing to learn, one thing the manager must change. The report sets
   the agenda. Notes go in one shared file the report can read.
-- **Monthly performance conversation** from the `ops-review` numbers for
+- **Monthly performance conversation** from the monthly operations figures
+  numbers for
   their own work: lead time, yield, estimate accuracy, rework causes.
   Numbers first, then the cause, then the next step.
 - **Quarterly**: score objectives, set the next set, check skills and
@@ -145,7 +147,8 @@ threatens what only the Managing Director and counsel can do.
 2. **Cover test each quarter**: the backup runs one real task from the
    SOP with the owner silent. Failures fix the SOP, not the person.
 3. **Manager's own file**: the change log, open decisions, access
-   inventory, renewal calendar, the ops-review history and who to call.
+   inventory, renewal calendar, the monthly operations figures history and who
+   to call.
    A new manager should run a month from it.
 4. **Grow a deputy**: one named person or agent who attends the monthly
    review and runs one section. Their promotion path is a decision for

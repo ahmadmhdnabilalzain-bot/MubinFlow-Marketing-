@@ -52,7 +52,7 @@ vendor's page before relying on one.
 
 ## Dashboards
 
-- Used for: the `agency-scorecard` and client reports.
+- Used for: the monthly figures and client reports.
 - Settings: one source per metric, refreshed before the review; a
   cut-off date on every page; thresholds from [agency economics](
   frameworks/agency-economics.md).

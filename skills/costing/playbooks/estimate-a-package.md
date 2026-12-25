@@ -89,7 +89,7 @@ About forty minutes for a new package, ten for a mix change.
 
 ## Choosing
 - This playbook: a monthly social package with a plan of post types.
-  Does not fit: a standalone service (website, logo, kit), which runs
+  Does not fit: a single service (website, logo, kit), which runs
   [estimate from an inquiry](estimate-from-an-inquiry.md); a package
   over several periods with changing mix, which runs
   [multi-period](cost-a-multi-month-package.md).

@@ -36,7 +36,7 @@ summary starting "Client's words:", with the facts.
 - A document whose catalogue entry names a signer goes `as:
   "for-review"` (envelope `status: "in-review"`): measurement-plan,
   performance-dashboard, learning-log, client-report,
-  effectiveness-case. A document with no signer stays `draft`:
+  results note. A document with no signer stays `draft`:
   performance-report.
 - When the task gives the body (for example `{}`), submit it exactly as
   given. Never fill a shape with placeholder figures: no zeros, no

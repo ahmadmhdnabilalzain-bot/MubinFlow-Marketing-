@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1729bd170a",
+   "hash":"aeb935f486",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -133,7 +133,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d2d7a914fe",
+   "hash":"fc136efdae",
    "tags":[
    "client","record","tickets","approvals","decision","tools","client's",
    "contacts"
@@ -261,19 +261,19 @@
   ]},
   {"file":
    "onboarding-review.md",
-   "hash":"027fdfea8c",
+   "hash":"19ba9ee965",
    "tags":[
    "client","never","brief","document","known","access","honest",
    "checklist"
   ],"sections":[
    [1,1,"Checklist: onboarding review"],
    [8,2,"Client brief"],
-   [29,2,"Access checklist"],
-   [43,2,"Onboarding pack"]
+   [27,2,"Access checklist"],
+   [41,2,"Onboarding pack"]
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"f25ec7d9c6",
+   "hash":"95658cf54e",
    "tags":[
    "client","action","names","price","reads","claim","first","month"
   ],"sections":[
@@ -306,24 +306,24 @@
  {"dir":"examples","files":[
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"9515c5cbee",
+   "hash":"02c3163ef9",
    "tags":[
    "pages","arabic","client","product","store","order","version","owner"
   ],"sections":[
    [1,1,"What the agency recommends (agency-recommendation)"],
-   [20,2,"Summary"],
-   [28,2,"The three things that matter most"],
-   [39,2,"What we saw"],
-   [65,2,"Diagnosis"],
-   [71,2,"Programme, first 90 days"],
-   [107,2,"Tiers"],
-   [127,2,"What is measured"],
-   [133,2,"What we advise against"],
-   [142,2,"What we assumed"],
-   [145,2,"Questions for you"],
-   [152,2,"The choice"],
-   [156,2,"Open items"],
-   [160,2,"Hand-off"]
+   [18,2,"Summary"],
+   [26,2,"The three things that matter most"],
+   [37,2,"What we saw"],
+   [63,2,"Diagnosis"],
+   [69,2,"Programme, first 90 days"],
+   [105,2,"Tiers"],
+   [125,2,"What is measured"],
+   [131,2,"What we advise against"],
+   [140,2,"What we assumed"],
+   [143,2,"Questions for you"],
+   [150,2,"The choice"],
+   [154,2,"Open items"],
+   [158,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
@@ -343,7 +343,7 @@
   ]},
   {"file":
    "escalation-rimal.md",
-   "hash":"db02217535",
+   "hash":"870cbeaf4a",
    "tags":[
    "check","client","link","page","layla","live","message","owner"
   ],"sections":[
@@ -414,7 +414,7 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"e24bcf0b61",
+   "hash":"e2b4b90dee",
    "tags":[
    "order","hessa","scope","video","plan","series","article","carries"
   ],"sections":[
@@ -443,7 +443,7 @@
   ]},
   {"file":
    "work-request-rimal.md",
-   "hash":"2bc90703ff",
+   "hash":"1e66ad57dc",
    "tags":[
    "date","layla","launch","orders","roasted","founder","influencers",
    "omar"
@@ -560,7 +560,7 @@
   ]},
   {"file":
    "client-context.md",
-   "hash":"80e3d64c7e",
+   "hash":"19a2087c5c",
    "tags":[
    "client","file","claims","every","dates","agent","fill","account"
   ],"sections":[
@@ -1115,7 +1115,7 @@
   ]},
   {"file":
    "qbr-template.md",
-   "hash":"081bfb6ba0",
+   "hash":"6ed68c87a2",
    "tags":[
    "clients","quarterly","decision","list","goals","numbered",
    "yyyy-mm-dd","base"
@@ -1319,7 +1319,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "account-health.md",
-   "hash":"a9773075b4",
+   "hash":"11821dee35",
    "tags":[
    "renewal","results","account","days","goal","review","done","health"
   ],"sections":[
@@ -1354,7 +1354,7 @@
   ]},
   {"file":
    "escalation-talks.md",
-   "hash":"9759ba505c",
+   "hash":"2a4749a7ec",
    "tags":[
    "clients","note","facts","write","date","first","offered","hold"
   ],"sections":[
@@ -1415,7 +1415,7 @@
   ]},
   {"file":
    "integrated-campaign.md",
-   "hash":"a1f93f377e",
+   "hash":"dd28130453",
    "tags":[
    "creators","approval","workstream","claims","owner","permits","dates",
    "line"
@@ -1431,7 +1431,7 @@
   ]},
   {"file":
    "monthly-report.md",
-   "hash":"725485f285",
+   "hash":"f46ad0f917",
    "tags":[
    "report","results","client","done","goal","headline","lead","monthly"
   ],"sections":[
@@ -1499,7 +1499,7 @@
   ]},
   {"file":
    "present-strategy.md",
-   "hash":"c342e8d2bc",
+   "hash":"0ff04de8b6",
    "tags":[
    "client","decision","approval","done","memo","goal","strategy",
    "approved"
@@ -1511,9 +1511,9 @@
    [64,2,"Decision points"],
    [79,2,"Quality gate"],
    [84,2,"Output"],
-   [93,2,"Failure modes"],
-   [105,2,"Effort"],
-   [109,2,"Choosing"]
+   [92,2,"Failure modes"],
+   [104,2,"Effort"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
@@ -1549,7 +1549,7 @@
   ]},
   {"file":
    "production-handover.md",
-   "hash":"9044e7352a",
+   "hash":"58a61f3331",
    "tags":[
    "date","master","book","version","delivery","media","right","arabic"
   ],"sections":[
@@ -1564,19 +1564,19 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"11968c3ca9",
+   "hash":"7e92b5a7a5",
    "tags":[
-   "client","tiers","assessments","price","never","done","holds","line"
+   "client","assessment","tiers","price","never","done","holds","line"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
    [33,2,"Social media: two packages from one plan"],
-   [55,2,"Steps"],
-   [186,2,"Two tracks from day one"],
-   [210,2,"Decision points"],
-   [233,2,"Quality gate"],
-   [247,2,"Failure modes"],
-   [266,2,"Effort"],
-   [271,2,"Choosing"]
+   [54,2,"Steps"],
+   [184,2,"Two tracks from day one"],
+   [208,2,"Decision points"],
+   [231,2,"Quality gate"],
+   [245,2,"Failure modes"],
+   [264,2,"Effort"],
+   [269,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1597,9 +1597,9 @@
   ]},
   {"file":
    "request-to-brief.md",
-   "hash":"1333357ecf",
+   "hash":"f60198ef45",
    "tags":[
-   "brief","client","scope","request","done","date","change","start"
+   "brief","client","scope","request","done","date","change","client's"
   ],"sections":[
    [1,1,"Playbook: turn a client request into an internal brief"],
    [6,2,"Trigger"],
@@ -1608,9 +1608,9 @@
    [63,2,"Decision points"],
    [79,2,"Quality gate"],
    [84,2,"Output"],
-   [90,2,"Failure modes"],
-   [102,2,"Effort"],
-   [107,2,"Choosing"]
+   [89,2,"Failure modes"],
+   [101,2,"Effort"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "roster-review.md",
@@ -1629,30 +1629,30 @@
   ]},
   {"file":
    "scope-change.md",
-   "hash":"d103ad5883",
+   "hash":"ba92a56d57",
    "tags":[
-   "scope","clients","orders","request","signed","swap","date","price"
+   "scope","clients","orders","request","swap","date","price","signed"
   ],"sections":[
    [1,1,"Playbook: control scope and change"],
    [6,2,"Trigger"],
    [12,2,"The rules that bind this playbook"],
    [27,2,"Inputs"],
-   [37,2,"Steps"],
-   [76,2,"Decision points"],
-   [97,2,"Quality gate"],
-   [103,2,"Output"],
-   [108,2,"Failure modes"],
-   [121,2,"Effort"],
-   [125,2,"Choosing"]
+   [36,2,"Steps"],
+   [75,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [102,2,"Output"],
+   [107,2,"Failure modes"],
+   [120,2,"Effort"],
+   [124,2,"Choosing"]
   ]},
   {"file":
-   "standalone-service-orders.md",
-   "hash":"55a0f832dd",
+   "service-orders.md",
+   "hash":"0a6c6f2cc4",
    "tags":[
    "rounds","client","orders","service","asks","done","feedback",
    "inquiry"
   ],"sections":[
-   [1,1,"Playbook: standalone service orders"],
+   [1,1,"Playbook: service orders"],
    [3,2,"Trigger"],
    [7,2,"The service list the client is offered (LEDGER 4gk, 4gq)"],
    [16,2,"Inputs"],
@@ -1682,7 +1682,7 @@
   ]},
   {"file":
    "weekly-meeting.md",
-   "hash":"fdd20d3073",
+   "hash":"dc276c2d6a",
    "tags":[
    "update","client","decisions","done","client-update","weekly",
    "working","actions"
@@ -1702,9 +1702,9 @@
  {"dir":"templates","files":[
   {"file":
    "agency-recommendation.md",
-   "hash":"0d096f64b5",
+   "hash":"44853b902d",
    "tags":[
-   "client","line","price","tiers","choice","name","reads","saying"
+   "client","line","price","tiers","assessments","choice","name","reads"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},
@@ -1721,7 +1721,7 @@
   ]},
   {"file":
    "escalation.md",
-   "hash":"3ea581115a",
+   "hash":"fc17156eaf",
    "tags":[
    "client","note","yyyy-mm-dd","decision","unknown","cost","date",
    "escalation"
@@ -1730,7 +1730,7 @@
   ]},
   {"file":
    "request-routing.md",
-   "hash":"23ba62d63b",
+   "hash":"b6049e90f9",
    "tags":[
    "client","dates","yyyy-mm-dd","change","request","line","scope",
    "signed"
@@ -1756,7 +1756,7 @@
   ]},
   {"file":
    "work-request.md",
-   "hash":"77e4c8256a",
+   "hash":"95e543838e",
    "tags":[
    "date","client","request","scope","name","role","yyyy-mm-dd","assets"
   ],"sections":[

@@ -14,10 +14,10 @@ flow of one journey, its screens and states.
 
 ## Inputs
 
-`creative-brief`, `landing-page-spec` (the page's job and sections),
+`creative-brief` (the page's job and sections),
 `cro-audit` where one exists, `brand-guidelines`, `copy-deliverable`
-or the copywriter's draft, `lifecycle-map` for where the person came
-from. If the landing-page-spec is missing, ask the Creative Director.
+or the copywriter's draft. If the page's job is missing, ask the Creative
+Director.
 
 ## Steps
 

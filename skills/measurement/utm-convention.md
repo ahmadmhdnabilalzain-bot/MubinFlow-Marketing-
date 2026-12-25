@@ -1,6 +1,7 @@
 # UTM convention
 
-Verified: 2026-12-14 (Meta, TikTok, Klaviyo macros and settings read).
+Verified: 2026-12-14 (Meta, TikTok, the client's mail tool macros and settings
+read).
 
 Use when tagging any link, when auditing tracking, or when traffic shows
 as direct, unassigned or split across spellings. The campaign value
@@ -139,7 +140,7 @@ https://rimalroastery.example/collections/gifts
 &utm_content=c0142_vid_proof_shop_v2
 ```
 
-Klaviyo welcome flow, second email (the client's own; we sell no
+the client's mail tool welcome flow, second email (the client's own; we sell no
 email campaigns):
 ```
 https://rimalroastery.example/products/house-blend
@@ -220,7 +221,8 @@ therefore do not appear under Paid Social in the default groups.
   upgraded Smart+ campaigns `__ADID_V2_NAME__` and `__ADID_V2__`.
   An option adds `utm_source` and `utm_medium` automatically; turn it
   on, then check nothing doubles [S16510].
-- **Klaviyo**, read 2026-12-14 [S19510]: set under Settings, Other,
+- **the client's mail tool**, read 2026-12-14 [S19510]: set under Settings,
+  Other,
   UTM tracking. `utm_source` and `utm_medium` are required once
   tracking is on; `utm_campaign`, `utm_id` and `utm_term` are
   optional, plus up to five fully custom parameters. Since 2 June

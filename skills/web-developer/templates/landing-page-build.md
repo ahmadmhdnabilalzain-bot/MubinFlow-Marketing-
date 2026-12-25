@@ -81,10 +81,6 @@ than leave a field empty. Event rows answer the rows of the
 - Container ID.
 - Published version name.
 
-## Experiment hooks
-- Selectors, flags and exposure events built for an `experiment-plan`,
-  or "Not applicable:" and why.
-
 ## Search basics
 - Title: the text.
 - Description: the text.

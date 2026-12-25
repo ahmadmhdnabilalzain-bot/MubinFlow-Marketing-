@@ -7396,7 +7396,7 @@
       "id": "account-manager",
       "path": "skills/account-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 12,
         "frameworks": 18,
@@ -7476,7 +7476,7 @@
       "id": "client-onboarding",
       "path": "skills/client-onboarding",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 4,
         "frameworks": 27,
@@ -7546,7 +7546,7 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 6,
         "frameworks": 38,
@@ -8196,7 +8196,7 @@
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 5,
         "frameworks": 48,
@@ -8292,7 +8292,7 @@
       "id": "project-manager",
       "path": "skills/project-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 6,
         "frameworks": 18,
@@ -8508,7 +8508,7 @@
       "id": "web-developer",
       "path": "skills/web-developer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 11,
         "frameworks": 54,

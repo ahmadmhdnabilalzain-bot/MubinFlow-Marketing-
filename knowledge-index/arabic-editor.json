@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"97e2878f3b",
+   "hash":"6410e9d9ca",
    "tags":[
    "read","arabic","frameworks","playbooks","sheet","lines","name",
    "checklist"
@@ -1457,23 +1457,23 @@
   ]},
   {"file":
    "review-transcreated-advert.md",
-   "hash":"e0c80f7cbd",
+   "hash":"9fa100023b",
    "tags":[
    "arabic","english","assets","label","wording","pairing","policy",
    "advert"
   ],"sections":[
    [1,1,"Review a transcreated advert against the English and th…"],
    [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [17,2,"Steps"],
-   [50,2,"Decisions"],
-   [59,2,"Quality gate"],
-   [64,2,"Output"],
-   [69,2,"Failure modes"],
-   [75,2,"Effort"],
-   [79,2,"Method of a senior, in more detail"],
-   [90,2,"More traps"],
-   [101,2,"Choosing: label, keep, return or fix"]
+   [8,2,"Inputs"],
+   [16,2,"Steps"],
+   [49,2,"Decisions"],
+   [58,2,"Quality gate"],
+   [63,2,"Output"],
+   [68,2,"Failure modes"],
+   [74,2,"Effort"],
+   [78,2,"Method of a senior, in more detail"],
+   [89,2,"More traps"],
+   [100,2,"Choosing: label, keep, return or fix"]
   ]},
   {"file":
    "review-voice-script.md",
@@ -1512,7 +1512,7 @@
   ]},
   {"file":
    "review-written-copy.md",
-   "hash":"b785ffa527",
+   "hash":"b131c6e09b",
    "tags":[
    "lines","framework","client","every","finding","sheet","pass","read"
   ],"sections":[

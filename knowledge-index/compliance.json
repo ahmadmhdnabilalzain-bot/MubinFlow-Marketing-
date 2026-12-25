@@ -279,9 +279,9 @@
   ]},
   {"file":
    "data-protection.md",
-   "hash":"1dc101abac",
+   "hash":"b812b2ce2e",
    "tags":[
-   "data","consent","health","pdpl","difc","judgment","marketing","list"
+   "data","consent","health","pdpl","difc","judgment","list","marketing"
   ],"sections":[
    [1,1,"Personal data: which regime, what consent, what to stop…"],
    [8,2,"1. The three regimes and which one binds a client"],
@@ -353,7 +353,7 @@
   ]},
   {"file":
    "electronic-marketing-choosing.md",
-   "hash":"afdc4a4121",
+   "hash":"4a7eff3e29",
    "tags":[
    "consent","section","calls","picks","channel","record","rules","send"
   ],"sections":[
@@ -363,7 +363,7 @@
   ]},
   {"file":
    "electronic-marketing.md",
-   "hash":"ba3995e42a",
+   "hash":"cc18f4e899",
    "tags":[
    "marketing","calls","number","consent","text","sending","senders",
    "messages"
@@ -374,8 +374,8 @@
    [68,2,"3. The Do Not Call Registry"],
    [81,2,"4. SMS: what TDRA says, and what it leaves to the telcos"],
    [170,2,"5. Email"],
-   [199,2,"6. WhatsApp Business messaging as applied in the UAE"],
-   [220,2,"6b. WhatsApp platform changes (read 2026-12-10)"],
+   [200,2,"6. WhatsApp Business messaging as applied in the UAE"],
+   [221,2,"6b. WhatsApp platform changes (read 2026-12-10)"],
    [259,2,"7. Evidence to keep (opt-in file)"],
    [268,2,"8. When a complaint or regulator query arrives"],
    [277,2,"9. Hold the item and ask the client in writing"],
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "food-supplements-cosmetics.md",
-   "hash":"c83bc8e791",
+   "hash":"8ddf4cb572",
    "tags":[
    "claims","products","halal","food","cosmetics","needs","drink",
    "adverts"
@@ -673,7 +673,7 @@
   ]},
   {"file":
    "outdoor-and-site-permits.md",
-   "hash":"2387d799d7",
+   "hash":"6270879279",
    "tags":[
    "site","permits","dubai","unverified","holds","owner","read","s136"
   ],"sections":[

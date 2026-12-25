@@ -1441,9 +1441,9 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"eb44447fd1",
+   "hash":"110e5425ca",
    "tags":[
-   "page","laser","analytics","clinic","event","form","once","checks"
+   "page","laser","analytics","clinic","event","once","checks","client"
   ],"sections":[
    [1,1,"Built landing page with tracking (landing-page-build)"],
    [16,2,"Summary"],
@@ -1453,39 +1453,38 @@
    [53,2,"Accessibility and language"],
    [61,2,"Form and leads"],
    [78,2,"Tracking"],
-   [95,2,"Experiment hooks"],
-   [99,2,"Search basics"],
-   [107,2,"Restore point and rollback"],
-   [113,2,"Maintenance"],
-   [123,2,"Grade"],
-   [132,2,"Review loop"],
-   [136,2,"Open items"],
-   [142,2,"Hand-off"]
+   [95,2,"Search basics"],
+   [103,2,"Restore point and rollback"],
+   [109,2,"Maintenance"],
+   [119,2,"Grade"],
+   [128,2,"Review loop"],
+   [132,2,"Open items"],
+   [138,2,"Hand-off"]
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"5d6c2c4eb9",
+   "hash":"b7b15ab01a",
    "tags":[
    "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
    [1,1,"Pre-launch QA: tracking, links, speed, access (qa-repor…"],
-   [13,2,"Scope"],
-   [23,2,"Result"],
-   [27,2,"Devices and browsers"],
-   [36,2,"Links and buttons"],
-   [42,2,"Forms"],
-   [58,2,"Tracking"],
-   [73,2,"Speed"],
-   [84,2,"Accessibility"],
-   [92,2,"Language and direction"],
-   [99,2,"Search basics"],
-   [107,2,"Security and privacy"],
-   [115,2,"Content match"],
-   [123,2,"Rollback"],
-   [130,2,"Defects"],
-   [138,2,"Automated UX checks"],
-   [143,2,"Open items"],
-   [148,2,"Hand-off"]
+   [12,2,"Scope"],
+   [22,2,"Result"],
+   [26,2,"Devices and browsers"],
+   [35,2,"Links and buttons"],
+   [41,2,"Forms"],
+   [57,2,"Tracking"],
+   [72,2,"Speed"],
+   [83,2,"Accessibility"],
+   [91,2,"Language and direction"],
+   [98,2,"Search basics"],
+   [106,2,"Security and privacy"],
+   [114,2,"Content match"],
+   [122,2,"Rollback"],
+   [129,2,"Defects"],
+   [137,2,"Automated UX checks"],
+   [142,2,"Open items"],
+   [147,2,"Hand-off"]
   ]},
   {"file":
    "home-care-tracking-repair.md",
@@ -2357,9 +2356,9 @@
   ]},
   {"file":
    "style-materials.md",
-   "hash":"240b56cac8",
+   "hash":"da509e330a",
    "tags":[
-   "materials","colour","motion","page","texture","type","image","client"
+   "materials","page","colour","motion","texture","type","image","client"
   ],"sections":[
    [1,1,"A style is its materials"],
    [16,2,"The principle"],
@@ -2424,7 +2423,7 @@
  {"dir":"library/bar","files":[
   {"file":
    "atlas-eleken-2.md",
-   "hash":"b9afad2692",
+   "hash":"fb04202e2c",
    "tags":[
    "phone","colour","cards","type","product","score","screen","beats"
   ],"sections":[
@@ -3626,9 +3625,9 @@
   ]},
   {"file":
    "engineering-build-to-handoff.md",
-   "hash":"cf2da4d5e2",
+   "hash":"0ebbbeff8a",
    "tags":[
-   "build","tests","done","note","list","brief","client","data"
+   "build","tests","done","note","brief","list","client","data"
   ],"sections":[
    [1,1,"Playbook: engineering build, brief to hand-in"],
    [18,2,"Steps"],
@@ -5803,9 +5802,9 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"c649a91ae5",
+   "hash":"cc1f51bad9",
    "tags":[
-   "checks","test","forms","page","site","links","path","change"
+   "checks","test","page","forms","site","links","path","change"
   ],"sections":[
    [1,1,"Playbook: run automated UX checks"],
    [18,2,"The five checks"],
@@ -5818,7 +5817,7 @@
   ]},
   {"file":
    "bilingual-rtl-pages.md",
-   "hash":"0998eb2a1b",
+   "hash":"da41d369b1",
    "tags":[
    "arabic","pages","language","marks","fonts","mirror","text",
    "direction"
@@ -5877,7 +5876,7 @@
   ]},
   {"file":
    "design-to-dev-handoff.md",
-   "hash":"caa93ee9d7",
+   "hash":"53eabe2c4d",
    "tags":[
    "review","spec","design","build","pack","acceptance","arabic","list"
   ],"sections":[
@@ -5938,7 +5937,7 @@
   ]},
   {"file":
    "forms-crm-whatsapp.md",
-   "hash":"bdf3af0a5b",
+   "hash":"3aab4fa06a",
    "tags":[
    "forms","leads","whatsapp","fields","events","done","server","checked"
   ],"sections":[
@@ -5964,7 +5963,7 @@
   ]},
   {"file":
    "hero-first.md",
-   "hash":"ae65dc5cb1",
+   "hash":"a274a4268c",
    "tags":[
    "hero","reviewed","page","answers","first","idea","cold","headline"
   ],"sections":[
@@ -5994,9 +5993,9 @@
   ]},
   {"file":
    "integrations-more.md",
-   "hash":"3ec73579b0",
+   "hash":"a005f5454e",
    "tags":[
-   "client","test","pages","client's","account","consented","chat","live"
+   "client","test","pages","account","client's","chat","consented","live"
   ],"sections":[
    [1,1,"Playbook: gateways, pay later, WhatsApp, booking, CRM, …"],
    [13,2,"Payment gateway: the client's own UAE provider"],
@@ -6004,14 +6003,13 @@
    [83,2,"WhatsApp"],
    [102,2,"Booking"],
    [110,2,"CRM"],
-   [117,2,"Email lists"],
-   [123,2,"Analytics and pixels"],
-   [133,2,"Maps, chat, reviews, search"],
-   [141,2,"More integrations, one rule set each"],
-   [176,2,"Content systems"],
-   [185,2,"Choosing"],
-   [202,2,"Order of work [judgment]"],
-   [207,2,"Failure modes"]
+   [117,2,"Analytics and pixels"],
+   [127,2,"Maps, chat, reviews, search"],
+   [135,2,"More integrations, one rule set each"],
+   [170,2,"Content systems"],
+   [179,2,"Choosing"],
+   [196,2,"Order of work [judgment]"],
+   [201,2,"Failure modes"]
   ]},
   {"file":
    "integrations.md",
@@ -6044,7 +6042,7 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"d12e9550f8",
+   "hash":"ab1d778a49",
    "tags":[
    "page","form","build","design","done","frameworks","client","spec"
   ],"sections":[
@@ -6087,7 +6085,7 @@
   ]},
   {"file":
    "no-code-and-cms-builds.md",
-   "hash":"abd86ea6d1",
+   "hash":"daa7927c7a",
    "tags":[
    "pages","plan","editor","site","theme","building","limits","code"
   ],"sections":[
@@ -6102,7 +6100,7 @@
   ]},
   {"file":
    "no-dead-ends.md",
-   "hash":"192338f023",
+   "hash":"bd1d5078cb",
    "tags":[
    "route","client","second","fails","step","date","same","never"
   ],"sections":[
@@ -6115,7 +6113,7 @@
   ]},
   {"file":
    "pre-launch-qa.md",
-   "hash":"dd846f15c9",
+   "hash":"4e3dabb9f4",
    "tags":[
    "page","tests","done","tracking","every","form","language","step"
   ],"sections":[
@@ -6294,7 +6292,7 @@
   ]},
   {"file":
    "ux-architecture.md",
-   "hash":"d8ac8d1d69",
+   "hash":"f4677b1729",
    "tags":[
    "page","flows","action","labels","test","tasks","tree","visitor"
   ],"sections":[
@@ -6393,23 +6391,22 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"02c974ac17",
+   "hash":"5fabd50001",
    "tags":[
-   "yyyy-mm-dd","name","client","event","page","known","applicable",
-   "build"
+   "yyyy-mm-dd","name","client","event","page","known","build","field"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
-   [146,2,"Choosing"]
+   [142,2,"Choosing"]
   ]},
   {"file":
    "qa-report.md",
-   "hash":"98c5a8d9bc",
+   "hash":"04ef4dfdf1",
    "tags":[
    "result","yyyy-mm-dd","tested","links","check","evidence","defects",
    "columns"
   ],"sections":[
    [1,1,"Template: qa-report"],
-   [149,2,"Choosing"]
+   [148,2,"Choosing"]
   ]},
   {"file":
    "website-build.md",

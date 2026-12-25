@@ -340,7 +340,7 @@
   ]},
   {"file":
    "masters-and-spec.md",
-   "hash":"981285283e",
+   "hash":"0a4973476f",
    "tags":[
    "masters","file","spec","cinema","grade","range","copy","upload"
   ],"sections":[
@@ -594,17 +594,17 @@
   ]},
   {"file":
    "delivery-limits.md",
-   "hash":"5431539de8",
+   "hash":"38a654eef3",
    "tags":[
    "print","range","walls","text","colour","screen","brng","master"
   ],"sections":[
    [1,1,"Delivery limits: broadcast range, LED walls, print, tex…"],
    [12,2,"When to use"],
-   [20,2,"Broadcast"],
-   [64,2,"LED and outdoor"],
-   [83,2,"Print"],
-   [98,2,"Text contrast"],
-   [114,2,"Choosing"]
+   [19,2,"Broadcast"],
+   [63,2,"LED and outdoor"],
+   [82,2,"Print"],
+   [97,2,"Text contrast"],
+   [113,2,"Choosing"]
   ]},
   {"file":
    "dolby-vision-and-hdr-trims.md",
@@ -1034,7 +1034,7 @@
   ]},
   {"file":
    "calibration-and-viewing.md",
-   "hash":"c559a81bcf",
+   "hash":"5c0e7eda8e",
    "tags":[
    "read","screen","brightness","checks","grade","master","measured",
    "skin"

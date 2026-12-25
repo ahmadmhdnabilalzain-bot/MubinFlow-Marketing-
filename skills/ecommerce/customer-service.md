@@ -123,7 +123,7 @@ date read before acting.
 ## Choosing
 - Under 1,000 service messages a month per number: no service
   charges; plan only template costs.
-- Ad-driven enquiries: click-to-WhatsApp ads; replies inside the free
+- Ad-driven enquiries: click-to-WhatsApp promotions; replies inside the free
   entry point window avoid charges.
 - Large store: a bot for status and policy, the client's staff for
   complaints;

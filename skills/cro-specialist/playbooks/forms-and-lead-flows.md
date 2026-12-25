@@ -5,7 +5,7 @@ rest is method.)
 
 Trigger: low form completion, poor lead quality, slow response, or a
 phone-first business. Output: findings and a spec section in a
-`cro-audit` or `landing-page-spec`. Effort: 2 to 4 hours.
+`cro-audit`. Effort: 2 to 4 hours.
 
 Write from the Ambition first (LEDGER 4rb). Every output opens with the
 client's Ambition: one big line on what the business will be (for a

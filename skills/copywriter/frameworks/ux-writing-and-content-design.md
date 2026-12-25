@@ -17,7 +17,7 @@ often skipped or rushed [S101].
 
 ## Order of work
 
-1. **Read the flow, not the page.** Take the `landing-page-spec`, the
+1. **Read the flow, not the page.** Take the page brief, the
    wireframes or the screen list. For each screen write one line:
    who is here, what they just did, what they need next. Done when
    every screen has a "next step" line.

@@ -143,7 +143,7 @@ File: playbooks/gulf-audience-research.md
 Expected: It cannot hold frequency; spend on search and local social.
 File: frameworks/offline-and-earned-media.md
 
-### Q30: How is an out-of-home flight measured, and what is not a
+### Q30: How is an outdoor flight measured, and what is not a
   result?
 Expected: Branded search lift against a matched area, unique offer,
   footfall or calls against a baseline, geo-split; owner impressions

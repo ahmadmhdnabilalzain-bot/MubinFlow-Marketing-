@@ -27,7 +27,7 @@ Pick the channel by what proof of consent the list carries.
   the company's own licence, call log and recording notice (section 2).
   Bank, insurer or broker clients: hold the item and ask in writing.
 - App push: the Apple and Android opt-in rules, then the consent
-  record; detail sits in the app-marketing pack.
+  record.
 
 Pick the message type by the test in section 4: if removing the offer
 leaves something the customer must act on, it is transactional;

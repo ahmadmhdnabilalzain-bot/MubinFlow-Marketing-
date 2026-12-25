@@ -19,7 +19,7 @@ Artifact ids consumed: `status-report` (Overall; Red and amber items),
 
 Last `client-update` and its actions; the Project Manager's `status-report`; the
 Marketing Analyst's weekly numbers; open approvals and their age; budget and
-invoice status; the `account-plan`.
+invoice status.
 
 ## Steps
 

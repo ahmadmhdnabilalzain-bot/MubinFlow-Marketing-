@@ -59,7 +59,7 @@ provider [S24].
    practice. A supplier without a valid licence goes no further; tell
    the Operations Manager.
    A shoot also gets a row in `shoots` of the production plan: shooter,
-   date, place, items, the cost-model line it is billed on, and its
+   date, place, items, the cost sheet line it is billed on, and its
    `permit` (authority, reference once issued, status needed, applied or
    granted; or not applicable). Permits are recorded there only.
 6. **Recommend, do not order.** One note: recommended supplier, why,

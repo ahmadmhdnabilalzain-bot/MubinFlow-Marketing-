@@ -2,11 +2,11 @@
 
 Verified: 2026-12-06
 
-**Trigger**: a `landing-page-spec` signed off by the performance-lead.
-**Inputs**: `landing-page-spec`, `copy-deliverable` (headline, body,
+**Trigger**: a page brief signed off by the performance-lead.
+**Inputs**: page brief, `copy-deliverable` (headline, body,
 form text, both languages), `design-deliverable` (layout, images,
 fonts), `brand-guidelines`, `measurement-plan`, `access-checklist`;
-when they exist, `cro-audit`, `experiment-plan` (variants to hook),
+when they exist, `cro-audit`, test plan (variants to hook),
 `seo-change-set` and the latest `optimisation-plan`.
 **Output**: `landing-page-build`
 ([template](../templates/landing-page-build.md)) plus a

@@ -5,15 +5,15 @@ visit with a client below as a written message in the client's app or email.
 
 ## Trigger
 
-Monthly (health score), quarterly (business review and `account-plan` refresh),
+Monthly (health score), quarterly (business review),
 120 days before a renewal, and whenever a churn signal or an upsell trigger
 fires. Metrics and definitions are in
 [Account health metrics](../frameworks/account-health-metrics.md).
 
 ## Inputs
 
-Artifact ids consumed: `account-plan` (prior), `client-report`,
-`engagement-log`, `agency-scorecard`, `status-report`, `client-brief` (Goal,
+Artifact ids consumed: `client-report`, `engagement-log`, `status-report`,
+`client-brief` (Goal,
 target, ceiling, lead definition; Baseline).
 
 Contract and renewal date, invoices and payment history, the last three
@@ -81,7 +81,7 @@ dated plan.
 
 ## Output
 
-`account-plan` (signed off by the Managing Director), QBR deck and notes,
+QBR deck and notes,
 renewal outcome in the CRM.
 
 ## Failure modes

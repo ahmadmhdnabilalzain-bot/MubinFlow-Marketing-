@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7ba6d4ce43",
+   "hash":"97f8d805fe",
    "tags":[
    "read","playbooks","frameworks","plan","client","tasks","manager",
    "dates"
@@ -217,26 +217,26 @@
   ]},
   {"file":
    "daleel-project-plan.md",
-   "hash":"d97a04fa51",
+   "hash":"79162df5fa",
    "tags":[
    "account-manager","client","days","build","plan","operations-manager",
    "performance-lead","sign-off"
   ],"sections":[
    [1,1,"Project plan (project-plan)"],
-   [12,2,"Objective and commitments"],
-   [25,2,"Deliverables"],
-   [45,2,"Task schedule"],
-   [107,2,"Critical path and buffers"],
-   [121,2,"Calendar"],
-   [135,2,"Responsibility matrix"],
-   [146,2,"Capacity"],
-   [157,2,"Cadence and escalation"],
-   [169,2,"Open items"],
-   [181,2,"Hand-off"]
+   [11,2,"Objective and commitments"],
+   [24,2,"Deliverables"],
+   [44,2,"Task schedule"],
+   [106,2,"Critical path and buffers"],
+   [120,2,"Calendar"],
+   [134,2,"Responsibility matrix"],
+   [145,2,"Capacity"],
+   [156,2,"Cadence and escalation"],
+   [168,2,"Open items"],
+   [180,2,"Hand-off"]
   ]},
   {"file":
    "daleel-task-log.md",
-   "hash":"b2ce795a41",
+   "hash":"0f96e5b6d5",
    "tags":[
    "progress","none","queued","review","client","account-manager",
    "budget-allocation","marketing-analyst"
@@ -438,7 +438,7 @@
   ]},
   {"file":
    "marketing-dependency-chains.md",
-   "hash":"b161dc5e00",
+   "hash":"7130c85652",
    "tags":[
    "chains","client","approval","copy","filing","tracking","need",
    "permit"
@@ -597,7 +597,7 @@
   ]},
   {"file":
    "work-breakdown.md",
-   "hash":"fa50eb2c1f",
+   "hash":"c19c4db9ec",
    "tags":[
    "tasks","work","owner","agents","approval","client","output",
    "breakdown"
@@ -1127,7 +1127,7 @@
   ]},
   {"file":
    "meeting-kickoff.md",
-   "hash":"87815dce95",
+   "hash":"dbf858ebc3",
    "tags":[
    "round","date","meeting","client","first","needs","work","dissent"
   ],"sections":[
@@ -1249,7 +1249,7 @@
   ]},
   {"file":
    "project-plan.md",
-   "hash":"7f5dec9bee",
+   "hash":"7a2566558a",
    "tags":[
    "plan","dates","start","tasks","work","client","days","rows"
   ],"sections":[
@@ -1280,22 +1280,22 @@
   ]},
   {"file":
    "retrospective.md",
-   "hash":"575905fddb",
+   "hash":"3010b383d0",
    "tags":[
    "manager","item","change","estimates","account","changes","facts",
-   "plan"
+   "operations"
   ],"sections":[
    [1,1,"Hold the retrospective"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
-   [14,2,"Steps"],
-   [38,2,"Decision points"],
-   [50,2,"Quality gate"],
-   [55,2,"Output"],
-   [60,2,"Failure modes"],
-   [68,2,"Effort"],
-   [73,2,"Choosing"],
-   [88,2,"Traps"]
+   [15,2,"Steps"],
+   [39,2,"Decision points"],
+   [51,2,"Quality gate"],
+   [56,2,"Output"],
+   [61,2,"Failure modes"],
+   [69,2,"Effort"],
+   [74,2,"Choosing"],
+   [89,2,"Traps"]
   ]},
   {"file":
    "run-cadence.md",
@@ -1353,7 +1353,7 @@
   ]},
   {"file":
    "supplier-booking.md",
-   "hash":"a6be18757f",
+   "hash":"d58a85d651",
    "tags":[
    "supplier","date","manager","brief","number","booking","quote","needs"
   ],"sections":[
@@ -1395,7 +1395,7 @@
   ]},
   {"file":
    "project-plan.md",
-   "hash":"a2621009b8",
+   "hash":"75c45a9e46",
    "tags":[
    "yyyy-mm-dd","dates","agent","client","task","days","plan","working"
   ],"sections":[

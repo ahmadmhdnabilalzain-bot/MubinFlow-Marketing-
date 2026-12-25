@@ -93,7 +93,7 @@ who knew them leaves, and at least every 90 days [judgment].
 
 ## Monthly review
 
-Use the access-review checklist. Findings go in the ops-review.
+Use the access-review checklist. Findings go in the monthly operations figures.
 
 ## Urgent recovery after an unplanned exit
 

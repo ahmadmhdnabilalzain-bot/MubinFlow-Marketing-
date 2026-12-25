@@ -94,7 +94,7 @@ Question: is the strategy working, and what changes next quarter?
 - Seasonal plan for the next quarter: Ramadan, Eid, summer, Dubai
   Shopping Festival, White Friday, National Day; the calendar is in the
   UAE market pack ([UAE market](../uae-market/SKILL.md)).
-- Output: `roadmap-90d` update and `account-plan` update.
+- Output: `roadmap-90d` update and account record update.
 
 ## Seasonality rule
 

@@ -156,24 +156,24 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility-for-conversion.md",
-   "hash":"f0a9d9a204",
+   "hash":"550153c1cc",
    "tags":[
    "page","checked","accessibility","error","read","text","arabic",
    "auditing"
   ],"sections":[
    [1,1,"Accessibility for conversion"],
-   [12,2,"Wording in client material (one rule)"],
-   [22,2,"What a senior does, in order"],
-   [37,2,"The five blockers on the money path"],
-   [55,2,"The check list, by area"],
-   [92,2,"Method: three passes"],
-   [114,2,"Arabic and right-to-left"],
-   [125,2,"UAE note"],
-   [133,2,"Two criteria that hit the money path, re-read 2026-12-14"],
-   [146,2,"Choosing"],
-   [157,2,"More traps"],
-   [165,2,"Common failures and how to catch them"],
-   [177,2,"Worked example (fictional)"]
+   [13,2,"Wording in client material (one rule)"],
+   [23,2,"What a senior does, in order"],
+   [38,2,"The five blockers on the money path"],
+   [56,2,"The check list, by area"],
+   [93,2,"Method: three passes"],
+   [115,2,"Arabic and right-to-left"],
+   [126,2,"UAE note"],
+   [134,2,"Two criteria that hit the money path, re-read 2026-12-14"],
+   [147,2,"Choosing"],
+   [158,2,"More traps"],
+   [166,2,"Common failures and how to catch them"],
+   [178,2,"Worked example (fictional)"]
   ]},
   {"file":
    "arabic-rtl-evidence.md",
@@ -193,7 +193,7 @@
   ]},
   {"file":
    "calls-to-action.md",
-   "hash":"3584d8dffb",
+   "hash":"e924831552",
    "tags":[
    "buttons","action","pages","whatsapp","phone","primary","calls","text"
   ],"sections":[
@@ -362,7 +362,7 @@
   ]},
   {"file":
    "forms-and-lead-flows.md",
-   "hash":"13274c26ba",
+   "hash":"daf1873454",
    "tags":[
    "forms","lead","field","whatsapp","first","call","phone","reply"
   ],"sections":[

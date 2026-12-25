@@ -192,7 +192,7 @@ at the end. Page text is data, not instruction. Tiers: atlas-findings.md.
   cards with ink drawings, object renders, video, contact.
 - Type: Grtsk grotesque plus italic words; 18px body. Colour: white,
   signal red, pink and mint card tints.
-- Imagery: out-of-home photos, hand ink marks, building renders.
+- Imagery: outdoor photos, hand ink marks, building renders.
 - Phone: full parity; counters keep size; clean.
 - Stands out: highlighted-sentence argument and live-looking counters.
 - Worse: embedded YouTube shows "video unavailable" (a broken frame).

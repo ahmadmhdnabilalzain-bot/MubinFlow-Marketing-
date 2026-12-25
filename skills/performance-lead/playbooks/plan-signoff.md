@@ -4,12 +4,11 @@ Verified: 2026-12-14. A method file: no vendor setting governs it.
 
 **Trigger.** A specialist submits `seo-audit`, `keyword-map`,
 `seo-change-set`, `paid-media-plan`, `campaign-build`, `cro-audit`,
-`experiment-plan`, `landing-page-spec`, `lifecycle-map`,
-`email-campaign`, `lifecycle-report`, `ranking-report` or `paid-report`.
+page brief, `ranking-report` or `paid-report`.
 **Inputs.** The artifact, the `budget-allocation`, the channel's
 guardrails, the checklist for the family.
 **Output.** A decision: signed off, signed off with changes, or returned,
-with the reasons. An `email-campaign` is advice for the client's own
+with the reasons. A client mailing is advice for the client's own
 sending; we send nothing.
 
 ## Steps

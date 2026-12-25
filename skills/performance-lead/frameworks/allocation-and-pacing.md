@@ -46,7 +46,7 @@ by role first ([channel roles](channel-roles.md)), then by curve
 
 1. Fund capture lines up to their ceiling, strongest marginal return
    first. Marketplace and retail-media search is capture at the shelf.
-2. Fund creation (social, connected TV, audio; out-of-home is advice only, 4vi;
+2. Fund creation (social, connected TV, audio; outdoor is advice only, 4vi;
    creators not until talent signs up) as a block: the 20 to 35 per cent range
    above, inside which no single route takes more than half unless a lift or geo
    test backs it [judgment].
@@ -54,7 +54,7 @@ by role first ([channel roles](channel-roles.md)), then by curve
    and delivery-app media, creators) as a test line of 10 to 15 per cent
    of its block, with a pass line written before the flight
    ([marketplace test rules](../../ecommerce/SKILL.md)).
-4. Flights are lumpy: out-of-home, radio and television are bought by
+4. Flights are lumpy: outdoor, radio and television are bought by
    the flight, not the day. Pace them by flight dates, and read the
    pacing ratio on delivery (plays or spots) as well as spend
    ([screens and proof of play](../../uae-media-buying/SKILL.md)).

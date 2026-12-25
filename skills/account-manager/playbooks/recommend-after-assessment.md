@@ -6,12 +6,13 @@
 
 Verified: 2026-12-14
 
-**Trigger**: `cost-model` is signed for a client whose `client-brief`
-is signed. For a social-media client the planning is already done:
+**Trigger**: every chosen assessment is signed for a client whose
+`client-brief` is signed. For a social-media client the planning is already
+done:
 the `research-dossier`, the four sold assessments, `competitor-watch`,
 `marketing-strategy`, `content-calendar` and the per-piece plans are
 signed before you write.
-**Inputs**: `client-brief`, `research-dossier`, `cost-model`,
+**Inputs**: `client-brief`, `research-dossier`,
 `marketing-strategy`, `content-calendar` (the 30-piece month),
 `competitor-watch`, and the chosen ones of `assessment-social`,
 `assessment-copy`, `assessment-design`, `assessment-arabic` (and, for
@@ -27,8 +28,7 @@ This is the first thing the client sees of the whole agency; it is
 not a promise of more planning to come. Everything is
 already planned, down to the final generation prompts; after the
 client accepts the agency only presses generate. Say so in the
-summary, in one line. There is no `proposal` and no `win-plan` on
-this path.
+summary, in one line. There is no `win-plan` on this path.
 
 ## Social media: two packages from one plan
 
@@ -45,23 +45,21 @@ it says not set, write `price not set yet`):
 
 Package 1 is a list of piece ids taken from the same calendar rows,
 so nothing is re-planned. The price is not worked out per client:
-show what each package holds, with no figure. The signed
-`cost-model` is made first because it checks the margin; if the
-project manager flags a plan whose cost passes half the price, the
-managing-director sees it before the recommendation goes out. Done when each
+show what each package holds, with no figure. A plan the project manager flags
+as costing more than half the price
+goes to the managing-director before the recommendation goes out. Done when each
 package lists its piece ids, its fixed price and what the client
 receives.
 
 ## Steps
 
 1. **Read them all, in this order**: brief, dossier, strategy,
-   calendar, `cost-model`, then the assessments chosen for the
+   calendar, then the assessments chosen for the
    client. Write one line for each
    assessment: what it found first, and what it could not judge. Done
    when each chosen assessment has its line and you could say each in
    a sentence aloud.
-2. **Refuse a gap.** If `cost-model` is not signed, wait: the
-   recommendation is made after it. If one assessment is not signed, or is
+2. **Refuse a gap.** If one assessment is not signed, or is
    signed but
    its `looked` rows are all `given`, do not write. Ask its maker's
    signer to return it, or write to the managing-director that the
@@ -213,8 +211,8 @@ content that makes no such claim does not wait.
   and never a placeholder: do not compute with it, carry the "Not
   known:" and who is asked into your own document, and say what the
   work does meanwhile.
-- Fewer signed assessments than were chosen, or `cost-model` not
-  signed: stop; do not send the reviewer a partial draft.
+- Fewer signed assessments than were chosen: stop; do not send the reviewer a
+  partial draft.
 - Ad spend (LEDGER 4hn) is the client's own budget, never in our
   prices. At intake ask the monthly ad-spend figure and record it;
   tell the client to keep that amount available on their card. The

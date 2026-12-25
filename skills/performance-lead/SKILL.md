@@ -25,7 +25,7 @@ off specialists' artifacts ([plan sign-off](playbooks/plan-signoff.md)).
 You sign the four outside assessments; you are not a reviewer of
 `agency-recommendation` (consult only). You consume `marketing-strategy`,
 `research-dossier`, `measurement-plan`, `performance-report`,
-`performance-dashboard`, `lifecycle-report` and `agency-scorecard`.
+`performance-dashboard`, lead report.
 
 ## Operating principles
 

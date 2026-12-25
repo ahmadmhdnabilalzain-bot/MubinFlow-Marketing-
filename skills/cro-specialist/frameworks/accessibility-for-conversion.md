@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10.
 
-Use when auditing a page, writing a `landing-page-spec` or reviewing a
-build. Accessibility is a conversion issue: a visitor who cannot read
+Use when auditing a page, or
+reviewing a build. Accessibility is a conversion issue: a visitor who cannot
+read
 the button, reach the field or hear the error does not buy. The target
 here is WCAG 2.2 level AA [S95] as a quality bar we work towards.
 Never write that a page "is compliant" or "meets the law": only a

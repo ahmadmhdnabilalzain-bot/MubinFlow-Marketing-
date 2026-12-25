@@ -10,7 +10,7 @@ before approving creative for one. The site permit (the structure and
 the right to display) is a different document from content approval and
 from the sector approval (health, property, food, finance). Buying
 craft is in the uae-media-buying pack, files `public-space-rules.md`
-and `buying-procedure.md`, and in the out-of-home pack; this file holds
+and `buying-procedure.md`; this file holds
 the legal layer.
 
 ## 1. Dubai
@@ -35,10 +35,10 @@ the legal layer.
   read; quote none.
 - Effective date: three months after publication in the Official
   Gazette [S136]. The Gazette text itself was not opened. [unverified]
-- Mada Media organises and manages the Dubai out-of-home sector and
+- Mada Media organises and manages the Dubai outdoor sector and
   awards assets by tender; it reported about AED 1.5 billion of signed
   contracts over 683 assets in the first half of 2026 [S137].
-- A "unified platform" through which Dubai out-of-home permits run
+- A "unified platform" through which Dubai outdoor permits run
   since April 2025 was reported to the unit but not found on a page I
   could open; the Mada host refused the connection. [unverified]
   Primary text still needed: Mada Media's own page. Until then, ask the

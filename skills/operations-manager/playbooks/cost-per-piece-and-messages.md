@@ -4,7 +4,7 @@
 what output costs or what its own WhatsApp sends cost.
 **Inputs:** run logs, time entries, tool inventory, supplier
 invoices, the message volumes from the platform.
-**Output:** two lines in the cost section of the `ops-review`
+**Output:** two lines in the cost section of the monthly operations figures
 (see [cost control](cost-control.md)).
 
 ## Cost per approved piece

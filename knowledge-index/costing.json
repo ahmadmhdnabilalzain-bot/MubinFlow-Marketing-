@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e8c0cb691c",
+   "hash":"e9871410de",
    "tags":[
    "costing","frameworks","read","price","sheet","package","client",
    "line"
@@ -524,7 +524,7 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"3f928ae8f6",
+   "hash":"edd990623c",
    "tags":[
    "read","page","free","rate","month","prices","second","account"
   ],"sections":[
@@ -593,7 +593,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"a4a5105a5b",
+   "hash":"468d7a2417",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -622,7 +622,7 @@
   ]},
   {"file":
    "service-route-lines.md",
-   "hash":"42f15b0f32",
+   "hash":"9592ab9a1b",
    "tags":[
    "lines","never","route","arabic","costed","counted","month","content"
   ],"sections":[
@@ -667,7 +667,7 @@
   ]},
   {"file":
    "terms-and-over-budget-offers.md",
-   "hash":"6add72f06b",
+   "hash":"5931e1b691",
    "tags":[
    "rounds","costing","terms","client","offers","work","amount","budget"
   ],"sections":[
@@ -837,11 +837,12 @@
   ]},
   {"file":
    "ooh-press-net-from-card.md",
-   "hash":"35a3d6f650",
+   "hash":"2423dfe5c0",
    "tags":[
-   "gross","card","commission","rules","client","media","agency","owner"
+   "gross","card","commission","rules","client","media","agency",
+   "outdoor"
   ],"sections":[
-   [1,1,"Out-of-home, press and audio: net from the rate card"],
+   [1,1,"Outdoor, press and audio: net from the rate card"],
    [11,2,"When to use, and when not"],
    [17,2,"Gross, net and commission"],
    [25,2,"Rules: rule, start, depart, trap"],
@@ -1315,7 +1316,7 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"5f10683054",
+   "hash":"899b392904",
    "tags":[
    "costs","price","done","line","frameworks","client","counts","package"
   ],"sections":[
@@ -1333,7 +1334,7 @@
   ]},
   {"file":
    "estimate-from-an-inquiry.md",
-   "hash":"2d7008eb2f",
+   "hash":"190f4f9471",
    "tags":[
    "price","lines","client","cost","count","estimate","frameworks",
    "never"
@@ -1419,13 +1420,13 @@
  {"dir":"templates","files":[
   {"file":
    "review-cost-sheet.md",
-   "hash":"9e7c2dd4fa",
+   "hash":"eb1b4ac7d4",
    "tags":[
    "line","cost","date","film","rate","sheet","totals","client"
   ],"sections":[
    [1,1,"Template: cost sheet"],
    [6,2,"Header"],
-   [10,2,"Order header (standalone services only)"],
+   [10,2,"Order header (single services only)"],
    [14,2,"Assumed mix (change here only)"],
    [19,2,"Rate card and rate"],
    [22,2,"Lines"],

@@ -12,7 +12,7 @@ Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 
 Inputs: the Project Manager's cost sheet for the exact package,
-client brief and baseline, `proposal` draft; `request-routing` when the
+client brief and baseline, accepted order draft; `request-routing` when the
 Account Manager asks you to sign off a change to scope, price or dates.
 
 The price rule (4ml): a price is never cost times a number. You quote
@@ -173,7 +173,8 @@ by the cost-sheet check, not the author.
 
 ## Output
 
-Priced `proposal` (fee section), updated price list (the owner's fixed price);
+Priced accepted order (fee section), updated price list (the owner's fixed
+price);
 Sign-off on any `request-routing`.
 
 ## Failure modes

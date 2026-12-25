@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"750961d6de",
+   "hash":"87f0d625e0",
    "tags":[
    "read","buying","media","planning","client","measurement","outdoor",
    "permitting"
@@ -64,7 +64,7 @@
   ]},
   {"file":
    "dooh-proof-of-play.md",
-   "hash":"e80acac2a2",
+   "hash":"464ebaae2d",
    "tags":[
    "screens","play","seller","impression","judgment","clause","sensors",
    "creative"
@@ -73,7 +73,7 @@
    [9,2,"Terms a buyer must define"],
    [22,2,"What the UAE sellers offer"],
    [37,2,"The proof-of-play clause (put it in the order)"],
-   [57,2,"Programmatic out-of-home: when and how"],
+   [57,2,"Programmatic outdoor: when and how"],
    [70,2,"Choosing"],
    [83,2,"Privacy"],
    [90,2,"Failure modes"],

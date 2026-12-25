@@ -5,7 +5,7 @@ says "AI made it cheaper"; a client or prospect asks for fees tied to
 results.
 
 Inputs: the Project Manager's cost sheet for the exact package,
-`proposal` draft, client baseline. Method: [pricing for an AI agency](
+accepted order draft, client baseline. Method: [pricing for an AI agency](
 ../frameworks/ai-agency-pricing.md).
 
 Also read: [AI agency pricing](../frameworks/ai-agency-pricing.md),
@@ -85,7 +85,7 @@ the author; no results bonus; regulated-sector rule applied;
 
 ## Output
 
-Package and fee section of `proposal`; one line on `agency-scorecard`.
+Package and fee section of accepted order; one line on monthly figures.
 
 ## Failure modes
 

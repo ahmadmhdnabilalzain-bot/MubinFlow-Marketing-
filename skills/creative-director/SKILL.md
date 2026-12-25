@@ -206,7 +206,7 @@ Frameworks:
   formats, the funnel map and the risk screen;
   [refusals](frameworks/ad-rejections.md): a trick (pods, fake scarcity).
 - [Platforms, responsibility, leadership](library/j9/index.md): read for
-  experiential, dynamic, email, out-of-home, green claims, seasons.
+  experiential, dynamic, email, outdoor, green claims, seasons.
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):

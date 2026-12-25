@@ -1,10 +1,10 @@
 # Template: agency-recommendation
 
 Artifact id `agency-recommendation`. Made by the account-manager, after
-`cost-model` is signed. One reviewer: marketing-strategist. Signed by
+the chosen assessments are signed. One reviewer: marketing-strategist. Signed by
 the managing-director; then the client reads it, chooses a package
 and pays on the order page (the one acceptance). Built from the signed
-`client-brief`, `research-dossier`, `cost-model`, strategy, calendar
+`client-brief`, `research-dossier`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
 `Built from`. A social-media client is offered two packages (16 and 30
 pieces, each at the price tool's figure or `price not set yet`, no VAT

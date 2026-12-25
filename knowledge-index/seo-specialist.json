@@ -887,9 +887,9 @@
   ]},
   {"file":
    "multi-channel-search-alignment.md",
-   "hash":"c0529bb26d",
+   "hash":"2ef291778e",
    "tags":[
-   "search","store","surface","video","name","terms","channel","youtube"
+   "search","store","surface","video","name","terms","channel","client"
   ],"sections":[
    [1,1,"Framework: aligning web search with app stores, video, …"],
    [14,2,"What a senior does"],
@@ -901,12 +901,12 @@
    [87,2,"Step 6: marketplaces and maps"],
    [95,2,"Step 7: report one line per surface"],
    [101,2,"Decisions"],
-   [112,2,"Surface limits read 2026-12-14"],
-   [127,2,"Advanced methods"],
-   [145,2,"Choosing"],
-   [156,2,"Failure modes"],
-   [167,2,"Tools and how this agent gets the result"],
-   [179,2,"Worked mini-example: Rimal Roastery"]
+   [111,2,"Surface limits read 2026-12-14"],
+   [126,2,"Advanced methods"],
+   [144,2,"Choosing"],
+   [155,2,"Failure modes"],
+   [166,2,"Tools and how this agent gets the result"],
+   [178,2,"Worked mini-example: Rimal Roastery"]
   ]},
   {"file":
    "other-engines.md",

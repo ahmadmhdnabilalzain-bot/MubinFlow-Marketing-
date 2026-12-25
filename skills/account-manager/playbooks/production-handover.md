@@ -106,7 +106,7 @@ poster that opens the English page; fixed before print.
 
 - Print: proof sign-off before files go to the printer.
 - Digital: hand over source and exports with sizes and names.
-- Retail or out-of-home: confirm the media owner's specification
+- Retail or outdoor: confirm the media owner's specification
   first.
 - Client holds licences: record who owns each asset and the licence
   period.

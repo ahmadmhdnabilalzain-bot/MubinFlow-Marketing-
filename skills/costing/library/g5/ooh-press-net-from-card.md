@@ -1,4 +1,4 @@
-# Out-of-home, press and audio: net from the rate card
+# Outdoor, press and audio: net from the rate card
 
 > Advice only: we sell no outdoor, press or audio buying (4vi).
 

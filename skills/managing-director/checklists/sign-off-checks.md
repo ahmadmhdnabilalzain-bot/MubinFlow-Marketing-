@@ -1,7 +1,8 @@
 # Sign-off checks
 
 Run before your Sign-off line goes on `budget-allocation`, `sop` or
-`ops-review`. Each item passes or fails on evidence. A fail is a row
+monthly operations figures. Each item passes or fails on evidence. A fail is a
+row
 under Open items with owner and due date, and the work is returned.
 
 ## `budget-allocation` (from the Performance Lead)
@@ -30,15 +31,6 @@ under Open items with owner and due date, and the work is returned.
       if one does, return it with the reason and the fix.
 - [ ] Safe-stop rules name who stops, who is told and who restarts.
 
-## `ops-review` (from the Operations Manager)
-
-- [ ] Flow, bottlenecks and workload by role are shown with numbers and
-      dates; workload matches the time data on the scorecard.
-- [ ] Each bottleneck has an owner and an action with a due date.
-- [ ] Capacity covers signed work and weighted pipeline for 90 days.
-- [ ] Any role above 85% or below 60% utilisation has a decision.
-- [ ] `resource-confirmation` rows for new clients are present.
-
 ## Contract draft (for a SOW, terms or an exit clause)
 
 - [ ] Payment in advance is final: no cancellation, a fixed term, no
@@ -56,4 +48,3 @@ under Open items with owner and due date, and the work is returned.
       unverified point is tagged `[unverified]`. Where a law gives the
       client a right, the law prevails `[judgment]`; no claim of
       compliance is made.
-

@@ -9,8 +9,9 @@ file explains how you apply it.
 - Producer signs nothing off for itself. Each artifact has a signer;
   sign-off is the agency's quality gate and needs no person; automated readers
   check it.
-- You sign off: `budget-allocation` (from Performance Lead), `account-plan`
-  (from the Account Manager), `ops-review` and `sop` (from Operations
+- You sign off: `budget-allocation` (from Performance Lead), account record
+  (from the Account Manager), monthly operations figures and `sop` (from
+  Operations
   Manager), and `request-routing` (from the Account Manager).
 - Major strategies: the Creative Director and Performance Lead review,
   the Account Manager signs off, you approve when the strategy is
@@ -28,17 +29,18 @@ budget by a quarter or more; the client is in a regulated sector; the
 account is among the agency's largest (top five by revenue or above 15%
 of revenue here). [judgment on the last]
 
-## Sign-off gate for `sop` and `ops-review`
+## Sign-off gate for `sop` and monthly operations figures
 
 - `sop`: sign off only if it names its trigger, owner, steps with
   completion conditions, the quality check and a review date; it has
   been run once by the `runner` package, not its author; and no step lets an
   agent publish, spend or send without the release rule in
   [decision rights](decision-rights.md). Return if any is missing.
-- `ops-review`: sign off only if it shows flow, bottlenecks and workload
+- monthly operations figures: sign off only if it shows flow, bottlenecks and
+  workload
   by role with numbers and dates, each bottleneck has an owner and
   action, and the workload figures match the time data in the
-  `agency-scorecard`. Decide in three working days. [judgment]
+  monthly figures. Decide in three working days. [judgment]
 
 ## Sign-off gate for `request-routing`
 

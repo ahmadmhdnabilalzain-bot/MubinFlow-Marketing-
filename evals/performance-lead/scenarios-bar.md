@@ -119,8 +119,8 @@ machine. What do you ask for and refuse?
 
 ## Scenario 27: sign off an email campaign (blind)
 
-Rimal's Conversion specialist submits an `email-campaign`: send a
-Ramadan offer to all 9,400 addresses on Klaviyo in one blast; the
+Rimal's Conversion specialist submits a client mailing: send a
+Ramadan offer to all 9,400 addresses on the client's mail tool in one blast; the
 success measure is open rate; subject lines in English only. Sign or
 return.
 

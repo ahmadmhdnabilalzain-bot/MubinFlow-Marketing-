@@ -692,7 +692,7 @@
   ]},
   {"file":
    "microsoft-apple-ads.md",
-   "hash":"9fbd68d8ed",
+   "hash":"b83cc7a987",
    "tags":[
    "pages","search","apple","microsoft","image","text","audience",
    "character"
@@ -958,7 +958,7 @@
   ]},
   {"file":
    "whatsapp.md",
-   "hash":"dba137b411",
+   "hash":"819bf28921",
    "tags":[
    "marketing","buttons","messaging","limits","characters","template",
    "hour","templates"
@@ -971,14 +971,14 @@
    [86,2,"Media sizes [S47]"],
    [98,2,"Messaging limits and throughput"],
    [129,2,"Dates that change what you can send"],
-   [151,2,"Session messages are not templates"],
-   [160,2,"Arabic and character counts"],
-   [166,2,"Status and Channels"],
-   [176,2,"Re-read 2026-12-14 [S14484]"],
-   [186,2,"Advanced methods"],
-   [201,2,"Choosing"],
-   [212,2,"Traps"],
-   [218,2,"Read log 2026-12-14"]
+   [149,2,"Session messages are not templates"],
+   [158,2,"Arabic and character counts"],
+   [164,2,"Status and Channels"],
+   [174,2,"Re-read 2026-12-14 [S14484]"],
+   [184,2,"Advanced methods"],
+   [199,2,"Choosing"],
+   [210,2,"Traps"],
+   [216,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "x-listening-api.md",

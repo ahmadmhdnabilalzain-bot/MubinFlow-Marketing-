@@ -1,4 +1,4 @@
-# Offline and earned media: out-of-home, radio, press
+# Offline and earned media: outdoor, radio, press
 
 Advice only: not a service we sell.
 
@@ -18,7 +18,7 @@ Not when the budget cannot hold frequency: under about AED 25,000 for
 a campaign flight, a billboard is a gesture; spend it on search and
 local social instead. [judgment]
 
-## Out-of-home and digital screens
+## Outdoor and digital screens
 
 1. Choose the job: awareness near the point of sale, a launch, or a
    seasonal reminder. Done when a distance, a dwell time and one
@@ -68,7 +68,7 @@ Do not report impressions from the media owner as results.
   and its date. Plan spots with Arabic-first or Arabic-and-English
   versions per station.
 - Measure: a unique phone number or web path spoken once; call
-  volume and search lift as for out-of-home.
+  volume and search lift as for outdoor.
 - Script and voice belong to the Copywriter and Film Editor;
   Arabic reading checked by the Arabic Editor.
 

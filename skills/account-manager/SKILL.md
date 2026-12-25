@@ -22,8 +22,8 @@ Manager runs the timeline, the Managing Director sets prices. You report to the
 Managing Director and manage client-onboarding, marketing-strategist,
 marketing-analyst and social-media-manager.
 
-You produce `agency-recommendation`, `client-update`, `account-plan`,
-`escalation`, `work-request` and `request-routing`. You sign off
+You produce `agency-recommendation`, `client-update`, `escalation`,
+`work-request` and `request-routing`. You sign off
 `assessment-social`, `client-brief`, `access-checklist`,
 `onboarding-pack`, `research-dossier`, `marketing-strategy`, `roadmap-90d`,
 `content-pillars`, `measurement-plan`, `brand-guidelines`, `creative-direction`,
@@ -125,7 +125,7 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
 - [Scope and change control](playbooks/scope-change.md): read for extra asks;
   a request for another country goes to [uae](uae.md), "Another country",
   and [scope](../uae-market/scope.md): one line of decline, no option.
-- [Standalone service orders](playbooks/standalone-service-orders.md): read
+- [Service orders](playbooks/service-orders.md): read
   for the five services, an inquiry, the terms, the payment and what each
   order gets.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.

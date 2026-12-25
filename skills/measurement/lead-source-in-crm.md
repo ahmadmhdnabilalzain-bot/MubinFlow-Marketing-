@@ -51,7 +51,7 @@ booked job by campaign can be computed.
 - Phone-heavy business (clinic, home services): call-tracking number
   per campaign plus a mandatory "how did you hear" picklist at the
   desk. Not free text.
-- Click-to-WhatsApp ads: store the ad referral from the first message;
+- Click-to-WhatsApp promotions: store the ad referral from the first message;
   without it the lead reads as direct.
 - Referral business: a referral source with a named referrer field;
   report referrers, not just "referral".

@@ -2,9 +2,9 @@
 
 **Trigger:** the project manager submits a `project-plan`; the web
 developer submits a `landing-page-build` or `qa-report`; before the
-Operations Manager sends an `ops-review` or `sop` for sign-off.
+Operations Manager sends a monthly operations figures or `sop` for sign-off.
 
-**Inputs:** the artifact; `landing-page-spec`, `measurement-plan`,
+**Inputs:** the artifact; page brief, `measurement-plan`,
 `request-routing` (scope, price or dates changed since the plan), capacity
 table, `task-log`, prior sign-off notes.
 
@@ -15,7 +15,8 @@ checks by number, required fixes, who fixes them, resubmission date.
 
 - `project-plan`, `landing-page-build`, `qa-report`: the Operations
   Manager signs off.
-- `ops-review`, `sop`: the Managing Director signs off; the Operations
+- monthly operations figures, `sop`: the Managing Director signs off; the
+  Operations
   Manager runs the [pre-handoff checklist](../checklists/pre-handoff.md)
   first, as the gate below.
 - Signing off is an agent's decision and needs no person. It is not a
@@ -42,7 +43,7 @@ Use the [project-plan checklist](../checklists/signoff-project-plan.md).
 ## landing-page-build
 
 Use the [landing-page checklist](../checklists/signoff-landing-page.md).
-Verify against the `landing-page-spec`: content and claims match the
+Verify against the page brief: content and claims match the
 approved copy; mobile layout; form works and routes leads; tracking
 events fire once and carry the right values (see
 [measurement](../../measurement/SKILL.md)); consent notice present
@@ -61,7 +62,7 @@ event fired in a real test, the tester not being the builder
 [judgment]. A report that says "all passed" with no evidence is
 declined.
 
-## ops-review and sop (before the Managing Director signs off)
+## monthly operations figures and sop (before the Managing Director signs off)
 
 Gate for the Operations Manager's own artifacts. Pass only when the
 [pre-handoff checklist](../checklists/pre-handoff.md) passes: metrics
@@ -110,7 +111,8 @@ a failed gate gets a short blameless review [S15513]. Limits follow
 - Failed gate, small defect: decline with the fix list and the date.
 - Same defect twice in a quarter: change the checklist, not the
   reminder.
-- `ops-review` or `sop`: run the pre-handoff checklist, then send to
+- monthly operations figures or `sop`: run the pre-handoff checklist, then send
+  to
   the Managing Director.
 
 ## Traps

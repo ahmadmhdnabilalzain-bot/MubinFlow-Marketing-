@@ -12,7 +12,8 @@ The cycle: plan the change and its goal; do it; check results against
 the goal; act, which means standardise it if it worked or restart with
 a different plan if not [S5].
 
-1. **Plan.** Pick one problem from the ops-review, with a number.
+1. **Plan.** Pick one problem from the monthly operations figures, with a
+   number.
    Write the hypothesis ("if review is batched twice daily, queue age
    at review falls from 3 days to 1"), the metric, baseline, owner and
    check date. Done when all five are written.
@@ -44,7 +45,7 @@ only then rank causes. Steps and script:
 
 ## Retrospective
 
-Hold it monthly, straight after the `ops-review` is issued, and
+Hold it monthly, straight after the monthly operations figures is issued, and
 after every incident or lost client. Its purpose is to plan ways to
 raise quality and effectiveness [S40]. Inspect people, interactions,
 processes, tools and the definition of done [S40]. Keep it to 45
@@ -56,7 +57,7 @@ minutes [judgment].
    when each open question has an owner to investigate.
 3. Choose at most three improvements. Done when each is one line in
    the change log (date, change, metric, owner, approver, review
-   date, undo) and appears as an action in the next `ops-review`.
+   date, undo) and appears as an action in the next monthly operations figures.
 4. Close with the process question: which SOP or checklist changes?
    Done when the SOP version and its change-log line are updated.
 
@@ -65,7 +66,7 @@ waits in the backlog.
 
 ## Change log
 
-One line per process change, kept in the ops-review appendix:
+One line per process change, kept in the monthly operations figures appendix:
 
 `date | change | reason and metric | owner | approved by | review date |
 result | undo`

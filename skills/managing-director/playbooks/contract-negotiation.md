@@ -2,7 +2,7 @@
 
 Verified: 2026-12-13. Trigger: a client or buyer sends a contract, a
 terms mark-up, a supplier pack or a security questionnaire, or asks for
-terms the agency's paper does not hold. Use with a signed `proposal` as
+terms the agency's paper does not hold. Use with a signed accepted order as
 the input; the output is a decision memo and a signature-ready text.
 Method files: [contract terms](../frameworks/contract-terms.md), [IP and
 AI output](../frameworks/ip-and-ai-output-rights.md), [data and

@@ -7,7 +7,7 @@ results are flat and the page,
 not the ad, may be the cause, or before asking the Conversion Specialist
 for a test. The funnel diagnosis sits in the marketing-strategist
 pack (`funnel-conversion-diagnosis`) and test methods in the
-cro-specialist pack (`prioritisation-models`, `experiment-plan`),
+cro-specialist pack (`prioritisation-models`),
 both named in plain text.
 
 ## When to hand off

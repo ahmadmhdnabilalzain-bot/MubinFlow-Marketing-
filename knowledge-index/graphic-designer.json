@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"58e7d66670",
+   "hash":"c96b00254f",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","design","examples",
    "piece"
@@ -836,7 +836,7 @@
   ]},
   {"file":
    "large-format-and-objects.md",
-   "hash":"4e764f0546",
+   "hash":"051628481e",
    "tags":[
    "painted","sizes","colours","words","arabic","distance","height",
    "print"
@@ -987,7 +987,7 @@
   ]},
   {"file":
    "print-review.md",
-   "hash":"06f6baa5c2",
+   "hash":"16be0d0f5d",
    "tags":[
    "uncoated","profile","limit","arabic","black","size","spec","stock"
   ],"sections":[
@@ -999,7 +999,7 @@
   ]},
   {"file":
    "print.md",
-   "hash":"a401a05126",
+   "hash":"8bab5bda35",
    "tags":[
    "printer","print","colour","foil","days","proof","spot","working"
   ],"sections":[
@@ -1082,7 +1082,7 @@
   ]},
   {"file":
    "screens-at-distance.md",
-   "hash":"bd6e33bc76",
+   "hash":"ff784b1672",
    "tags":[
    "screens","read","slide","distance","panel","seconds","sizes","text"
   ],"sections":[
@@ -2125,7 +2125,7 @@
   ]},
   {"file":
    "uae-print-and-sign-market.md",
-   "hash":"c2d6a71544",
+   "hash":"9c6ec6166e",
    "tags":[
    "permit","sign","vendor","print","proofs","time","lead","client"
   ],"sections":[
@@ -2309,7 +2309,7 @@
   ]},
   {"file":
    "flows-and-wireframes.md",
-   "hash":"e38e122c8e",
+   "hash":"64ebe27f61",
    "tags":[
    "flow","screens","wireframe","action","done","form","phone","booking"
   ],"sections":[
@@ -2488,24 +2488,24 @@
   ]},
   {"file":
    "press-and-screen-on-site.md",
-   "hash":"20c57633e2",
+   "hash":"c07a31cfa3",
    "tags":[
    "proof","colour","check","sheet","screen","stock","press","read"
   ],"sections":[
    [1,1,"Playbook: directing a press check and an on-site screen…"],
    [5,2,"Trigger"],
    [16,2,"Who does it"],
-   [30,2,"Before the day (agent work)"],
-   [51,2,"Press check sheet (the person ticks; photos attached)"],
-   [72,2,"Large-format and wraps"],
-   [87,2,"Screens and LED on site"],
-   [103,2,"What the agent does with the return"],
-   [109,2,"Worked example (Rimal Roastery bag)"],
-   [119,2,"A colour complaint after the run"],
-   [145,2,"Failure modes"],
-   [153,2,"Effort"],
-   [157,2,"Choosing"],
-   [168,2,"Traps"]
+   [29,2,"Before the day (agent work)"],
+   [50,2,"Press check sheet (the person ticks; photos attached)"],
+   [71,2,"Large-format and wraps"],
+   [86,2,"Screens and LED on site"],
+   [102,2,"What the agent does with the return"],
+   [108,2,"Worked example (Rimal Roastery bag)"],
+   [118,2,"A colour complaint after the run"],
+   [144,2,"Failure modes"],
+   [152,2,"Effort"],
+   [156,2,"Choosing"],
+   [167,2,"Traps"]
   ]},
   {"file":
    "release-unsigned-work.md",
@@ -2677,21 +2677,21 @@
   ]},
   {"file":
    "web-visuals.md",
-   "hash":"51ddf0afa8",
+   "hash":"64b5501248",
    "tags":[
    "hero","page","image","mobile","text","visuals","arabic","button"
   ],"sections":[
    [1,1,"Playbook: landing page and web visuals"],
    [6,2,"Trigger"],
    [11,2,"Inputs"],
-   [19,2,"Steps"],
-   [47,2,"Decision points"],
-   [58,2,"Quality gate"],
-   [63,2,"Output"],
-   [67,2,"Failure modes"],
-   [75,2,"Effort"],
-   [79,2,"Choosing"],
-   [90,2,"Traps"]
+   [18,2,"Steps"],
+   [46,2,"Decision points"],
+   [57,2,"Quality gate"],
+   [62,2,"Output"],
+   [66,2,"Failure modes"],
+   [74,2,"Effort"],
+   [78,2,"Choosing"],
+   [89,2,"Traps"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -2706,7 +2706,7 @@
   ]},
   {"file":
    "design-deliverable.md",
-   "hash":"3e8d4a8990",
+   "hash":"6261fcd045",
    "tags":[
    "line","applicable","asset","yyyy-mm-dd","client","name","design",
    "files"

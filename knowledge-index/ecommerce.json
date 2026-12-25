@@ -54,7 +54,7 @@
   ]},
   {"file":
    "customer-service.md",
-   "hash":"f990604283",
+   "hash":"ed5434bee0",
    "tags":[
    "messages","service","marketing","read","charges","business","free",
    "staff"
@@ -287,22 +287,22 @@
   ]},
   {"file":
    "retention.md",
-   "hash":"6782ceffb2",
+   "hash":"39978d8db9",
    "tags":[
    "monthly","cent","order","subscriptions","judgment","churn","product",
    "repeat"
   ],"sections":[
    [1,1,"Retention for stores"],
-   [14,2,"Know the baseline"],
-   [23,2,"Levers in order of effort"],
-   [41,2,"The arithmetic"],
-   [60,2,"Advanced methods"],
-   [71,2,"Choosing"],
-   [80,2,"When the standard move is wrong"],
-   [87,2,"Failure modes"],
-   [93,2,"Checks"],
-   [102,2,"Traps"],
-   [107,2,"Read log 2026-12-14"]
+   [11,2,"Know the baseline"],
+   [20,2,"Levers in order of effort"],
+   [38,2,"The arithmetic"],
+   [57,2,"Advanced methods"],
+   [68,2,"Choosing"],
+   [77,2,"When the standard move is wrong"],
+   [84,2,"Failure modes"],
+   [90,2,"Checks"],
+   [99,2,"Traps"],
+   [104,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "reviews-ugc.md",

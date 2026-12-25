@@ -3,7 +3,7 @@
 Trigger: a new agency, a quarterly strategy review, a loss pattern, or a
 request that the catalogue cannot answer.
 
-Inputs: `agency-scorecard` (last three months), win and loss notes,
+Inputs: monthly figures (last three months), win and loss notes,
 client list with revenue and margin, delivery capacity from the
 Operations Manager.
 
@@ -53,10 +53,10 @@ client in two sentences.
 
 ## Output
 
-Updated catalogue with the owner's prices (feeds `proposal`) and a
+Updated catalogue with the owner's prices (feeds accepted order) and a
 one-paragraph positioning statement. Record the decision as a row
 under Open items of the next
-`agency-scorecard`.
+monthly figures.
 
 ## Failure modes
 

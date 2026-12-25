@@ -38,7 +38,7 @@ booking routes. For the page-level layout see
   to book a laser consultation") so the team knows the source and the
   customer need not type. Use a different prefill per page to tell
   sources apart.
-- Click-to-WhatsApp ads exist on Meta; ad set up needs a Page linked
+- Click-to-WhatsApp promotions exist on Meta; ad set up needs a Page linked
   to a WhatsApp number [S46].
 - Promise a realistic response time and staff it. A WhatsApp button
   that is answered next morning loses emergency jobs.

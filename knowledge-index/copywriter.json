@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6451794fa2",
+   "hash":"ca45740c06",
    "tags":[
    "frameworks","playbooks","read","copy","examples","arabic","claims",
    "checks"
@@ -291,7 +291,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"87c99bd723",
+   "hash":"5a24f8d34d",
    "tags":[
    "read","tools","text","search","client's","pages","arabic",
    "description"
@@ -468,24 +468,24 @@
   ]},
   {"file":
    "daleel-search-ads.md",
-   "hash":"63b651dc17",
+   "hash":"76e07eb152",
    "tags":[
    "arabic","review","owner","booking","called","khalid","search","c0412"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
-   [17,2,"Brief"],
-   [33,2,"Voice of customer"],
-   [41,2,"Assets"],
-   [43,3,"dalc0412rsaenv1"],
-   [79,3,"dalc0412rsaarv1"],
-   [107,2,"Attention case"],
-   [120,2,"Claims log"],
-   [134,3,"Claim checks"],
-   [154,2,"Policy and compliance"],
-   [165,2,"Test plan"],
-   [173,2,"Self-check"],
-   [177,2,"Open items"],
-   [185,2,"Hand-off"]
+   [16,2,"Brief"],
+   [32,2,"Voice of customer"],
+   [40,2,"Assets"],
+   [42,3,"dalc0412rsaenv1"],
+   [78,3,"dalc0412rsaarv1"],
+   [106,2,"Attention case"],
+   [119,2,"Claims log"],
+   [133,3,"Claim checks"],
+   [153,2,"Policy and compliance"],
+   [164,2,"Test plan"],
+   [172,2,"Self-check"],
+   [176,2,"Open items"],
+   [184,2,"Hand-off"]
   ]},
   {"file":
    "daleel-video-script.md",
@@ -693,31 +693,31 @@
   ]},
   {"file":
    "sahaab-landing-page.md",
-   "hash":"1194edfeb1",
+   "hash":"0ded7ebd8f",
    "tags":[
-   "doctor","arabic","planned","book","consultation","page","skin",
+   "doctor","arabic","book","consultation","planned","page","skin",
    "approval"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
-   [17,2,"Brief"],
-   [36,2,"Voice of customer"],
-   [44,2,"Assets"],
-   [46,3,"sahc0305docenv1"],
-   [99,3,"sahc0305docarv1"],
-   [144,3,"sahtransconsult-reminderen"],
-   [161,3,"sahtransconsult-reminderar"],
-   [178,2,"Attention case"],
-   [195,2,"Claims log"],
-   [203,3,"Claim checks"],
-   [213,2,"Policy and compliance"],
-   [228,2,"Test plan"],
-   [233,2,"Self-check"],
-   [237,2,"Open items"],
-   [246,2,"Hand-off"]
+   [16,2,"Brief"],
+   [35,2,"Voice of customer"],
+   [43,2,"Assets"],
+   [45,3,"sahc0305docenv1"],
+   [98,3,"sahc0305docarv1"],
+   [143,3,"sahtransconsult-reminderen"],
+   [160,3,"sahtransconsult-reminderar"],
+   [177,2,"Attention case"],
+   [194,2,"Claims log"],
+   [202,3,"Claim checks"],
+   [212,2,"Policy and compliance"],
+   [227,2,"Test plan"],
+   [232,2,"Self-check"],
+   [236,2,"Open items"],
+   [245,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-article.md",
-   "hash":"4194048564",
+   "hash":"bb80d0dfaf",
    "tags":[
    "free","zone","licence","register","founders","call","date",
    "registration"
@@ -727,14 +727,14 @@
    [35,2,"Voice of customer"],
    [42,2,"Assets"],
    [44,3,"thwc0311docenv2"],
-   [125,2,"Attention case"],
-   [135,2,"Claims log"],
-   [142,3,"Claim checks"],
-   [149,2,"Policy and compliance"],
-   [162,2,"Test plan"],
-   [167,2,"Self-check"],
-   [170,2,"Open items"],
-   [177,2,"Hand-off"]
+   [124,2,"Attention case"],
+   [134,2,"Claims log"],
+   [141,3,"Claim checks"],
+   [148,2,"Policy and compliance"],
+   [161,2,"Test plan"],
+   [166,2,"Self-check"],
+   [169,2,"Open items"],
+   [176,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -1312,7 +1312,7 @@
   ]},
   {"file":
    "ux-writing-and-content-design.md",
-   "hash":"bb1411dd58",
+   "hash":"7525f0e8d2",
    "tags":[
    "string","arabic","form","error","designers","name","quote","number"
   ],"sections":[
@@ -1401,7 +1401,7 @@
   ]},
   {"file":
    "writing-for-screen.md",
-   "hash":"9e2bf9673b",
+   "hash":"5327403f7f",
    "tags":[
    "words","arabic","title","description","hold","read","video","first"
   ],"sections":[
@@ -1843,7 +1843,7 @@
   ]},
   {"file":
    "app-store-copy.md",
-   "hash":"6993023b3e",
+   "hash":"f56f94b20a",
    "tags":[
    "name","apple","keywords","bytes","characters","description","listing",
    "store"
@@ -1888,17 +1888,17 @@
   ]},
   {"file":
    "billboard-and-speech.md",
-   "hash":"81fca02206",
+   "hash":"7361f61328",
    "tags":[
    "line","words","board","speeches","picture","short","event","long"
   ],"sections":[
    [1,1,"Playbook: billboard copy and speeches"],
    [7,2,"Trigger"],
-   [16,2,"Billboard: steps"],
-   [39,2,"Speech and event script: steps"],
-   [63,2,"Choosing"],
-   [76,2,"Traps"],
-   [83,2,"Quality gate"]
+   [15,2,"Billboard: steps"],
+   [38,2,"Speech and event script: steps"],
+   [62,2,"Choosing"],
+   [75,2,"Traps"],
+   [82,2,"Quality gate"]
   ]},
   {"file":
    "case-study-and-white-paper.md",
@@ -2342,7 +2342,7 @@
   ]},
   {"file":
    "landing-page-copy.md",
-   "hash":"26588f8011",
+   "hash":"99f5630556",
    "tags":[
    "page","words","proofs","language","arabic","price","write","done"
   ],"sections":[
@@ -2445,7 +2445,7 @@
   ]},
   {"file":
    "paid-ad-copy.md",
-   "hash":"b7a3abfcb3",
+   "hash":"2ec6238c85",
    "tags":[
    "price","assets","line","read","headline","write","claims","condition"
   ],"sections":[
@@ -2486,9 +2486,9 @@
   ]},
   {"file":
    "product-descriptions.md",
-   "hash":"fa8701fa4a",
+   "hash":"b1524f0269",
    "tags":[
-   "title","product","facts","descriptions","feed","arabic","pages",
+   "title","product","facts","descriptions","feed","arabic","page",
    "s12411"
   ],"sections":[
    [1,1,"Playbook: product descriptions for a store"],
@@ -2606,7 +2606,7 @@
   ]},
   {"file":
    "website-order-copy-run.md",
-   "hash":"22c941b513",
+   "hash":"c67a702264",
    "tags":[
    "page","arabic","copy","claims","every","done","reads","deck"
   ],"sections":[
@@ -2632,13 +2632,13 @@
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"c8769577ab",
+   "hash":"6a5e4a372e",
    "tags":[
    "yyyy-mm-dd","claim","name","words","asset","client","found",
    "applicable"
   ],"sections":[
    [1,1,"Template: copy-deliverable"],
-   [146,2,"Notes on filling it in"]
+   [145,2,"Notes on filling it in"]
   ]},
   {"file":
    "website-copy.md",

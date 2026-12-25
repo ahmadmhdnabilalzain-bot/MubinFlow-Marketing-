@@ -1,7 +1,7 @@
 # Checklist: sign off an agency-recommendation
 
 You are the signer, after one reviewer
-(marketing-strategist), and only after `cost-model` is signed. After you
+(marketing-strategist), and only after the cost sheet is signed. After you
 sign, the client reads it, chooses a package and accepts; that one
 click is the acceptance, and nothing is generated before it. Each item passes or
 fails on evidence. A fail is a row under Open items with owner and due
@@ -9,7 +9,7 @@ date, and the recommendation is returned to the account manager.
 
 ## Every discipline took part
 - [ ] `Built from` lists the signed `client-brief`, the signed
-      `research-dossier`, the signed `cost-model` and all the signed
+      `research-dossier`, the signed cost sheet and all the signed
       assessments chosen for this client, with versions. A draft or
       unsigned one fails the item.
 - [ ] `whatWeSaw` has one row for each assessment chosen for this client
@@ -66,7 +66,7 @@ date, and the recommendation is returned to the account manager.
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
 - [ ] A social-media client has two packages (16 and 30 pieces) at the
-      price the table holds (none yet, 5ca: no figure), the signed `cost-model`
+      price the table holds (none yet, 5ca: no figure), the signed cost sheet
       checked for margin, and the recommendation says the plans are
       made and, after the choice, the agency generates.
 

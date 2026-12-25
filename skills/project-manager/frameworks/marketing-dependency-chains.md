@@ -64,7 +64,7 @@ first optimisation window.
 ## 4. Site and landing-page chain
 
 `cro-audit` (only when the page replaces or changes an existing page)
--> `landing-page-spec` (cro-specialist; also needs the
+-> page brief (cro-specialist; also needs the
 `optimisation-plan`) -> copy and design for the page ->
 `landing-page-build` (web-developer; also needs `measurement-plan`) ->
 `qa-report`
@@ -145,8 +145,8 @@ Link every dependent task to it so the plan moves when the input does.
 
 Advice only: not a service we sell.
 
-`lifecycle-map` (cro-specialist) -> `copy-deliverable` ->
-`email-campaign`; add `design-deliverable` before the campaign only
+follow-up map (cro-specialist) -> `copy-deliverable` ->
+client mailing; add `design-deliverable` before the campaign only
 when the email carries designed assets. The campaign needs the
 `measurement-plan` for its tracking.
 
