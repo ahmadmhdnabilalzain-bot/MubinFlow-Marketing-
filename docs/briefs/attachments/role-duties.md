@@ -2,9 +2,9 @@
 
 Source: the owner's own paper on the 23 positions (25 December 2026), edited
 by the lead (LEDGER 5du). CANDIDATES ONLY: nothing here is in force and no
-agent is given it before each line is compared (brief w-role-duties). Each role: **For** (why it exists),
-**Does** (how good work is made), **Decides** (its own call) and **Not its
-call**. The text goes into the agent's own instructions word for word.
+agent is given it before each line is compared (brief w-role-duties). Each
+role: **For** (why it exists), **Does** (how good work is made), **Decides**
+(its own call) and **Not its call**.
 
 ## managing-director
 
