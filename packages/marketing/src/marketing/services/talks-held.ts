@@ -39,7 +39,9 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   at: string): Promise<void> {
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
-    if (!await marketingTalkHeldAlarm(store, client, t, why, at)) throw new Error(`no alarm could be raised on talk ${t.id}`);
+    if (!await marketingTalkHeldAlarm(store, client, t, why, at)) {
+      throw new Error(`no alarm could be raised on talk ${t.id}`);
+    }
   }
 }
 
