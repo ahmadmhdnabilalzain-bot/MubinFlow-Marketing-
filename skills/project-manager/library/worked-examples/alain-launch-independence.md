@@ -5,15 +5,15 @@ Thursday 11 March 2027. Two paths join on the opening day.
 
 - Creative path: film, statics and Arabic copy. Owner's chance of
   landing by Tuesday 2 March: 85 per cent.
-- Permit path: shop signage and street banner permit. Chance of
+- Website path: the new shop page and its domain access. Chance of
   landing by Tuesday 2 March: 70 per cent.
 
 ## Method, step by step
 
 1. **Shared list.** Both paths wait on one approver: the shop
-   manager, Mr Salem, who signs the Arabic copy and the banner
-   artwork. Nothing else is shared: the permit goes through the
-   landlord, the film through the studio.
+   manager, Mr Salem, who signs the Arabic copy and the static
+   artwork. Nothing else is shared: domain access goes through the
+   co-op's IT contact, the film through the studio.
    Done: shared list = one approver.
 2. **Joint chance.** Apply by reading
    `scripts/joint-chance.mjs 0.85 0.7 --shared --buffer-days 2`:

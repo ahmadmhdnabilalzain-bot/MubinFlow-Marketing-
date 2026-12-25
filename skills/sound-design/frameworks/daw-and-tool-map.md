@@ -20,7 +20,7 @@ the live app.
   only the client's engineer edits it.
 - Reaper: cheap, scriptable batch work, stems, renders. The agent
   writes a render spec; the client's engineer scripts.
-- Adobe Audition: quick voice edits, repair, podcast work. The agent
+- Adobe Audition: quick voice edits and repair. The agent
   gives the repair route and a settings sheet.
 - DaVinci Resolve Fairlight: picture-locked mix, loudness, ADR,
   stems. The agent uses the host's `film_finish` mix and the edit

@@ -45,7 +45,7 @@ Pattern: `<client>_<market>_<objective>_<channel>_<theme>_<yyyymm>`
 - `objective`: `awr` awareness, `trf` traffic, `eng` engagement, `lgn`
   lead generation, `sal` sales, `app` app, `ret` retention.
 - `channel`: `meta`, `goog`, `tt`, `li`, `yt`, `snap`, `x`, `wa`,
-  `email`, `sms`, `seo`, `ooh`.
+  `email`, `sms`, `seo`, `qr`.
 - `theme`: one to three hyphenated words: `laser-hair`, `ac-service`,
   `eid-gifting`.
 - `yyyymm`: the month the campaign starts. An always-on campaign uses
