@@ -90,7 +90,8 @@ export async function confirmHad(r, t, spec, at, file) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    if (askedBefore(now, who)) {
+    // n: after a release no new ruling yet marks the first question
+    if (n || askedBefore(now, who)) {
       return holding(now, who, `${who} still asks: ${said}`);
     }
     const got = await answered(now, spec, now, file);
