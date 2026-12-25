@@ -179,6 +179,7 @@ export * from "./marketing-order-id";
 export * from "./marketing-order-languages";
 export * from "./marketing-org";
 export * from "./marketing-output-ceilings";
+export * from "./marketing-parts";
 export * from "./marketing-period";
 export * from "./marketing-picture-words";
 export * from "./marketing-points";
