@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T04:13Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T04:41Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,21 +12,26 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Four tasks for the night, then STOP and wait for his fifth. One to three:
 proof, merge, the same proof on `main`; then four. No service is run.
 1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
-   12d893f0 (never join an older head): finder 0, whole suite running;
-   owes the first chat's two agents each on its own model, and a wider
-   model test. Review 2 c10e7e3b; package reds 2ehDAU9eN2GumQaRnf.
+   12d893f0; to join in it: reviews code 7840b2d1, tools c10e7e3b, guides
+   ac57bb9e; owes the first chat's two agents each on its own model, and
+   the red list against main 918e661a94 (install its built assets).
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   joins the newest head of every `claude/w-talks-*` and pushes; D changes
-   the floor guide's talk (web developer writes, creative director checks,
-   managing director rules). Then a review worker, then R reads all.
-3. FIVE SERVICES (5di to 5dk): packages 2hLXYKhrvyYV7NYHEW, ads
-   2eRR9MBAvVreW15gMw; removal: documents 2gAiQEg8oUhH1EZipz (also the
-   id ugc-photo-video), code 2dcDznHVwUcBBfXqFQ, packs 2cfYPrHtCimGnQSWG1
-   with claude/w-services-gone-crm 2f4ffb96, briefs 2dSUc8e1RYYRPeEGx3.
-   Then a review worker.
+   a63ac110: 60 kinds, all built; full run going; 19 calls without a talk
+   name (H, L). Still to join: c c39c9d66, f d0908453, h 3e000423, then
+   the new heads of e, f, l, p, q. Reviewers push claude/w-review-loops-
+   tools and -app. H owns the tools reds (docs/verification/loop-reds.md).
+   P's cost table is counted again on the join; no figure to him before.
+3. FIVE SERVICES (5di to 5dk): packages 5dd12362, ads 7695a15e; removal:
+   list and test 689e8b86 (2gAiQEg8oUhH1EZipz counts for all), code
+   afabf485 (2dcDznHVwUcBBfXqFQ) with -code-2 (2fg5y8GQYiGh914xG7), packs
+   c972df86, briefs 4c571182 (done). Reviewers: ads 2dSUc8e1RYYRPeEGx3,
+   packages 2dfyTdusDqehizQ4Sg, clear-out 2gWqNddtE8CPqP3A4U.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: w-org-23, closed loop, services; gen:agents; the eight names out of
-this file; briefs of done units deleted; PR 69 green; proof; merge.
+JOIN: 2f4mwkwaPS2J9Z1aG4 does 1 with 2 on claude/w-join-23-loops, then
+services; hand-written files line by line, never one side whole; the
+eight names out of this file; done briefs deleted; PR 69 green; proof.
+TELL HIM: the first chat's own talk may end before payment (one ruling,
+two confirms); Arabic held for ads pages; outdoor, radio, press, retail.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -54,8 +59,7 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
   dollars to prove the guide (5cm against 5cs). Never assume yes.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
-PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
-marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
+Claude is Sonnet 5.6 and Opus 5.6 only
 (5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
@@ -86,7 +90,7 @@ marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
   that page is public.
 
 TO ASK HIM with the prices: a social piece after its free round; working
-days promised for website, logo, search work, films (social: 4xa, 4xb).
+days for website, logo, search work, films.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
@@ -95,8 +99,7 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
    (its open points: missed-kinds-part4.md, one code unit after main), 5
    d5d18fc1e, 6 10465851a, 7 3c1ab383b,
    8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
-   hunt-visuals 76de35682, hunt-service 96be34712. A whole read found 28
-   real faults a search had passed over: only whole reading counts.
+   hunt-visuals 76de35682, hunt-service 96be34712.
 2. FIXES IN CODE
    - REASON BEFORE ANYTHING (5cm): 2eG5Jz2iZ6zhX7rJVt `w-strategy-first`
      085cc15ab: strategy, plan, scenario, words, judge in social, ads,
@@ -132,8 +135,6 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
   picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
   hunt-visuals 76de35682, hunt-service 96be34712, the readers above, and
   the reviewed branches.
-- LATER UNIT: design families out (docs/briefs/w-families-out.md on
-  w-code-backgrounds), after social has its clean pool.
 - UNIT TO START after main: packages/site-deploy still publishes a client's
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
