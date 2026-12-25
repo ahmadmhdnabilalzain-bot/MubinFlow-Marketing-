@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T10:59Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T11:21Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -16,22 +16,21 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
    GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   055b9684 joins E now, then ONE lot: K+D eb7b1bb0, J 671ff689 (or its
-   newest), p1 df3853a3 (judge: yes), guard d593fabc (93 open, each with
-   a mender); then alarms M ff20ca1d, E 89996524, C 4fedd9c2, D 74760c93,
-   Q b249f701, F, G, N, H, B, web. F 2g7pXfwnPEeM5j28bC sorts what stays
-   red. Q 2fvRRW9QgeY1ubgwwe walks the orders. Judges: tools
-   2eyGofKkN6RMWLfFJC (its checkouts ran an old engine: verdicts rerun),
-   app 2ejzLyJih7An4ezfrB. RULES: code writes no words for an agent; a
-   ruling never lifts a fault held by code; two paid takes; a silent seat
-   is asked three times in all, then held. Then FROZEN: P counts, R reads.
+   2410ec01 joins ONE lot now: K 67084765, D 74760c93, J 9cdc8264, p1
+   df3853a3 (judge: yes), alarms M ff20ca1d, guard d593fabc. Then E (face
+   and film shots to two paid takes, 4k), C 959f737f, Q afe5809f, N
+   b7e0fefd, F, G, H, B, web, each on its judge's yes. Judges: tools
+   2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB. F 2g7pXfwnPEeM5j28bC keeps
+   the table of 53 reds with owners. M 2f4mwkwaPS2J9Z1aG4 holds the big
+   merge (it typechecks), pushes `w-join-23-loops`. RULES: code writes no
+   words for an agent; a ruling never lifts a fault held by code; a silent
+   seat is asked three times, then held. Then FROZEN: P counts, R reads.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` e7f94648. Judge 2gWqNddtE8CPqP3A4U. To join on
-   its yes: Arabic 2ehDAU9eN2GumQaRnf 0149c092, website 2dcDznHVwUcBBfXqFQ,
-   logo T 2gMXHuAxpNHLcRSbgh, ads 2eRR9MBAvVreW15gMw, packages and mix
-   2hLXYKhrvyYV7NYHEW 343671fb, exams L (4c34f323 sent back, one wrong
-   key; D samples again), card-page kind P. ALL packages on GitHub:
-   2fJsWnxv1b2qqWE2mW, first run 51772633657 on c684c338, reds to sort.
+   `w-services-only-five` 21318b93. Judge 2gWqNddtE8CPqP3A4U. To join on
+   its yes: exams L 020bf679 (frozen, D samples), card-page 2a7e1073, logo
+   T (357bc5bd sent back: a red journey), Arabic 2ehDAU9eN2GumQaRnf,
+   website 2dcDznHVwUcBBfXqFQ, ads 2eRR9MBAvVreW15gMw, packages and mix
+   2hLXYKhrvyYV7NYHEW. ALL packages on GitHub: 2fJsWnxv1b2qqWE2mW sorts 13.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b7aa5d4a: 23 + loops, names 0;
 services tried on it, nine clashes ruled. Last: 17 shared files, w-talks-b2
