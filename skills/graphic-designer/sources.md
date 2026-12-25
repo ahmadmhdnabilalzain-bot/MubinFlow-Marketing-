@@ -1613,15 +1613,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: 512 x 512 px; 100 KB static, 500 KB animated; tray 96 x 96
   px, 50 KB; 3 to 30 stickers per pack
 
-## S18704
-- title: Adaptive icons, re-read
-- publisher: Android Developers
-- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: layers 108 x 108 dp; 66 x 66 dp never clipped
-
 ## S18705
 - title: Gmail is clipping my email, re-read
 - publisher: Mailchimp

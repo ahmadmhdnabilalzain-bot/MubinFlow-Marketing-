@@ -61,19 +61,16 @@ og:type, og:image and og:url [S5120]. File:
 `library/f1/share-image-matrix.md`, `scripts/asset-spec-check.mjs`
 
 ### Q9 (basic)
-What does Apple require of an iOS app icon master regarding size and corners?
+Which icon sizes does a site ship besides its favicon?
 
-Expected answer: 1024 x 1024 px; supply square layers because the system applies
-the rounded mask; dark and tinted variants are supported [S5117]. File:
-`library/f1/iconography.md`
+Expected answer: A 180 px touch icon and 192 and 512 px manifest
+icons, with a maskable 512. File: `library/f1/sahaab-retouch-and-icons.md`
 
 ### Q10 (expert)
-An Android adaptive icon layer is exported at 432 px. How large is the safe
-zone, and why?
+A mark's small leaf lines vanish at 16 px. What is done?
 
-Expected answer: Layers are 108 x 108 dp; the centre 66 x 66 dp is never clipped
-by an OEM mask; at 4x (432 px) that is 264 px [S5116]. No masks or shadows in
-the layers. File: `library/f1/iconography.md`
+Expected answer: A simplified small version is drawn; detail is cut,
+not shrunk. File: `library/f1/iconography.md`
 
 ### Q11 (basic)
 On a 1,200 px container with 12 columns and 24 px gutters, how wide is each

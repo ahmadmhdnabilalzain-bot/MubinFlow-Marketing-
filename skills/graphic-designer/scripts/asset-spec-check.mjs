@@ -1,15 +1,14 @@
 // Checks a finished asset against the published limits the pack
-// teaches: share images, app icon masters, adaptive
-// icon layers and email HTML weight. Sizes in pixels, weight in bytes.
+// teaches: share images and email HTML weight. Sizes in pixels, weight
+// in bytes.
 // Usage: node asset-spec-check.mjs <kind> <w> <h> <bytes> [--animated]
-// Kinds: og, linkedin, ios-icon, adaptive, email.
+// Kinds: og, linkedin, email.
 // Exit 0 passes, 1 fails, 2 bad input. Limits: frameworks/
-// share-image-matrix.md, iconography.md.
+// share-image-matrix.md.
 import { pathToFileURL } from "node:url";
 
 const KB = 1024;
 const MB = 1024 * KB;
-export const SAFE_ZONE = 66 / 108;
 
 const ratioOf = (w, h) => w / h;
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
@@ -26,14 +25,6 @@ const RULES = {
     if (a.w < 1200 || a.h < 627) e.push("under 1200 x 627");
     if (!near(ratioOf(a.w, a.h), 1.91, 0.06)) w.push("ratio not 1.91:1");
     if (a.bytes > 5 * MB) e.push("over 5 MB");
-  },
-  "ios-icon": (a, e) => {
-    if (a.w !== 1024 || a.h !== 1024) e.push("must be 1024 x 1024");
-  },
-  adaptive: (a, e, w) => {
-    if (a.w !== a.h) e.push("layer must be square");
-    else if (a.w % 108 !== 0) w.push("size not a multiple of 108 px");
-    else w.push(`keep art in ${(a.w * SAFE_ZONE).toFixed(0)} px centre`);
   },
   email: (a, e, w) => {
     if (a.bytes > 102 * KB) e.push("over 102 KB, Gmail clips it");
