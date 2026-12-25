@@ -189,8 +189,8 @@ export async function bakeAll(html, ctx, cat) {
     if (bad.length) { faults.push(...bad); continue; }
     const props = { ...t.defaultsOf(d.props), ...given };
     const r = await MAKERS[m.id]({ props, m, dir: ctx.dir,
-      files: ctx.files ?? [], model: ctx.model, keep: ctx.keep,
-      exports: ctx.exports }).catch((e) => ({
+      files: ctx.files ?? [], model: ctx.model, keep: ctx.keep })
+      .catch((e) => ({
       faults: [`${m.id}: it could not be baked: ${String(e.message)
         .slice(0, 160)}`] }));
     if (r.faults) { faults.push(...r.faults); continue; }
@@ -203,8 +203,7 @@ export async function bakeAll(html, ctx, cat) {
         : ` data-mf-baked="${m.id}">`);
     out = out.slice(0, m.start) + open + r.html + '</div>'
       + out.slice(m.end);
-    baked.push({ id: m.id, files: r.files,
-      ...(r.exports ? { exports: r.exports } : {}) });
+    baked.push({ id: m.id, files: r.files });
   }
   return { html: out, faults, baked };
 }

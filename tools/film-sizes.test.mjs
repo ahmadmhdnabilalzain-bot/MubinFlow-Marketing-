@@ -6,7 +6,6 @@ import { test } from 'node:test';
 import {
   FILM_SIZES, filmSizeNameProblem, filmSizeProblem,
 } from '../org/film-sizes.mjs';
-import { parseExports } from './lib/web-exports.mjs';
 
 test('the list allows 1080p and 720p shapes and refuses more', () => {
   for (const [w, h] of [[1920, 1080], [1080, 1920], [1080, 1350],
@@ -19,15 +18,6 @@ test('the list allows 1080p and 720p shapes and refuses more', () => {
   assert.match(filmSizeNameProblem('3840x2160'), /1080p or 720p/);
   assert.match(filmSizeNameProblem('4K'), /nothing was spent/);
   assert.match(filmSizeNameProblem('480p'), /not made/);
-});
-
-test('a client export is made in 1080p or 720p only', () => {
-  const width = (words) => parseExports(words).width;
-  assert.equal(width('mp4 4K'), 1920);
-  assert.equal(width('mp4 3000 px'), 1920);
-  assert.equal(width('mp4 800 px wide'), 1280);
-  assert.equal(width('webm 720p'), 1280);
-  assert.equal(width('mp4 1600 px'), 1920);
 });
 
 test('the studio engine holds the same limits (site films)', () => {

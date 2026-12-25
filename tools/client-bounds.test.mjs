@@ -8,7 +8,6 @@ import { noteOf, returnSiteDoc } from './lib/site-return.mjs';
 import { signoffCommand } from './lib/make-signoff.mjs';
 import { approveSiteDocs, askDocChange } from './lib/site-client.mjs';
 import { factsProblems } from './lib/site-facts.mjs';
-import { parseExports } from './lib/web-exports.mjs';
 import { filmRefusal } from './lib/social-genfilm-plan.mjs';
 import { restyleFaults } from './lib/social-genfilm-restyle.mjs';
 
@@ -71,10 +70,9 @@ test('the client\'s buttons refuse over the bound, in words', async () => {
   }
 });
 
-test('the facts, the export wish and a film refuse over the bound', () => {
+test('the facts and a film refuse over the bound', () => {
   assert.match(factsProblems({ pages: [1], concept: {}, action: 'a',
     whyUs: LONG }).join(' '), /site-facts.whyUs is 20001/);
-  assert.throws(() => parseExports(LONG), /nothing was recorded/);
   assert.match(filmRefusal({ shots: [{ scene: LONG, seconds: 4 }] })
     .join(' '), /film.shots.0.scene is 20001/);
   assert.match(restyleFaults({ mode: 'restyle', scene: LONG }, [])

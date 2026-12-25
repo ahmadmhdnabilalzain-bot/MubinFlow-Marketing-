@@ -5313,20 +5313,12 @@
     ]
    },
    "ours": [
-    "Built as bake block scene-sequence (unit cap-scene-sequence)",
-    "and, for the client's own export, a choice in the order's intake",
-    "(format, width, frame rate) that the build bakes into",
-    "handoff/exports/ (MP4 or WebM, up to 3840 wide, up to 120 fps)."
+    "Bake block scene-sequence makes the page clip. No export file is",
+    "asked for or made: the choice left the website questions."
    ],
-   "gap": [
-    "Closed 2026-12-21: a real order (bake-exports.txt) asked for",
-    "4K WebM at 120 fps; the build filed a 3840x2160, 120 fps, 204",
-    "frame VP9 file in its hand-off folder, ffprobe checked. The page",
-    "clip stays MP4, 640 wide, 24 fps. The look is not judged (4tr)."
-   ],
+   "gap": "A client gets no video file of a moving scene to keep.",
    "unit": "cap-scene-sequence",
-   "status": "closed-with-proof",
-   "proof": "docs/verification/bake-exports.txt"
+   "status": "open"
   },
   {
    "id": "website.horizonx.capmap-t07",

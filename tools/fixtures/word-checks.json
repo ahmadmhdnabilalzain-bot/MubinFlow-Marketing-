@@ -234,7 +234,6 @@
     "tools/lib/visit/agent/guards.mjs",
     "tools/lib/web-bundle.mjs",
     "tools/lib/web-claims.mjs",
-    "tools/lib/web-exports.mjs",
     "tools/lib/web-guide.mjs",
     "tools/lib/web-keys-check.mjs",
     "tools/lib/web-mounts.mjs",

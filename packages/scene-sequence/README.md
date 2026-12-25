@@ -70,9 +70,5 @@ proof; the run is filed in `docs/verification/cap-scene-sequence.txt`.
 
 ## From an order
 
-A client page carries only the page clip (MP4, 640 wide, 24 fps). The
-client's own export is the optional intake answer `exports` (format,
-width, frame rate); the website build reads it (`tools/lib/web-exports.mjs`),
-tells the maker to place this block, and the bake writes each format to
-`handoff/exports/` beside the build, after checking the spec against the
-limits above. The page never links or plays those files.
+A client page carries only the page clip (MP4, 640 wide, 24 fps). No
+client export file is asked for or made.

@@ -216,9 +216,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/web-exports.test.mjs: 4wf"
+   "tools/enquiry-ways.test.mjs: 4wf"
   ],
-  "why": "no 4K offered; a 4K ask is made at 1920 and said so"
+  "why": "no 4K offered: no question asks for a video file of any size"
  },
  {
   "id": "4wg",

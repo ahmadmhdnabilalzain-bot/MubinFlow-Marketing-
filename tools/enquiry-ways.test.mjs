@@ -56,7 +56,7 @@ const site = JSON.parse(fs.readFileSync('org/intake/website.json', 'utf8'));
 const questions = site.stages.flatMap((s) => s.questions);
 const said = (q) => q.en.join(' ');
 
-test('no website question asks for what code cannot give', () => {
+test('4wf: no question offers 4K or asks what code cannot give', () => {
   for (const id of ['exports', 'tools']) {
     assert.equal(questions.find((q) => q.id === id), undefined, id);
   }

@@ -595,9 +595,9 @@
   "id": "4vz",
   "grade": "partial",
   "unit": "fix-no-4k",
-  "plan": "drop 4K from the export question and refuse 4K bakes",
+  "plan": "no export file is asked or made; film sizes refuse 4K",
   "files": [
-   "tools/lib/web-exports.mjs",
+   "org/film-sizes.mjs",
    "org/intake/website.json"
   ],
   "due": "2027-01-21",

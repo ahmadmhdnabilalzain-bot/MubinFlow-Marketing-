@@ -98,7 +98,6 @@ covering 10 rows.
 - **E-T03** every block has reducedMotion+fallback; V/w-cap-web-orders.
 - **E-T04** looks/editor.ts, export.ts; P/library-mcp; row cap02.
 - **E-T05** P/scene-sequence; scene-sequence block; V/cap-scene-sequence.
-- **E-T05b** 4wf: L/web-exports.mjs CLIENT_MAX_WIDTH 1920.
 - **E-T06** was unreached (5 of 84 presets); built here: image-look block;
   V/parity-image-look; tools/web-image-look.test.mjs.
 - **E-T07a** P/video-fx; video-fx-clip block; V/w-cap-web-bake.
