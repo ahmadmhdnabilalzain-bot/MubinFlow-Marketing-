@@ -66,9 +66,8 @@ and labelled fictional.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: Meta and TikTok teasers and countdowns; creator and artist
-  tags with permits; email and WhatsApp presale lists; ticket-platform
-  placements; Google Search on event name; partner media.
+- Carry: Meta and TikTok teasers and countdowns; artist tags with permits;
+  Google Search on event name.
 - Waste: all budget on the final week; broad reach to people with no
   event habit; paid ads before the permit and ticket registration.
 - Search benchmark: see Benchmarks below.
@@ -92,10 +91,9 @@ and labelled fictional.
 
 - Chain: impression, page visit, checkout start, ticket sold,
   attendance, repeat purchase.
-- KPIs: tickets sold against a daily curve to the event date; cost per
-  ticket; presale conversion; revenue per click; email list growth;
-  share of sales by channel. Set a sell-through curve with the
-  organiser at day 0 [judgment].
+- KPIs: tickets sold against a daily curve to the event date; cost per ticket;
+  presale conversion; revenue per click; share of sales by channel. Set a
+  sell-through curve with the organiser at day 0 [judgment].
 
 ## Worked case (fictional): Marina Nights open-air concert
 
@@ -178,14 +176,12 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
 
 ## What a monthly budget buys [judgment]
 
-- Small, AED 8,000 to 20,000: one event, email, Meta, search; at AED
-  30 a ticket, 270 to 670 tickets.
-- Medium, AED 30,000 to 80,000: a campaign arc from announce to sold
-  out, creators, retargeting, ticket-partner placements; 1,000 to
-  2,700 tickets at AED 30.
-- Larger, AED 100,000 and above: festival or multi-date series, video,
-  outdoor, media partnerships; about 3,300 tickets, fewer once the
-  cheap audience is used.
+- Small, AED 8,000 to 20,000: one event, Meta, search; at AED 30 a ticket, 270
+  to 670 tickets.
+- Medium, AED 30,000 to 80,000: a campaign arc from announce to sold out,
+  retargeting; 1,000 to 2,700 tickets at AED 30.
+- Larger, AED 100,000 and above: festival or multi-date series, video; about
+  3,300 tickets, fewer once the cheap audience is used.
 - Arithmetic is in the worked case.
 
 ## The first 90 days
@@ -194,7 +190,7 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
    presale list and tracking.
 2. Weeks 3 to 8: announce, presale, then on-sale; monitor the curve
    weekly.
-3. Weeks 9 to 12: post-event content, survey, and next edition list.
+3. Weeks 9 to 12: post-event content and the next edition plan.
 
 ## How it goes wrong
 

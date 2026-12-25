@@ -55,9 +55,9 @@ client's own data by day 60.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: Google Business Profile and Maps; Instagram and TikTok
-  portfolio content; WhatsApp booking; referrals and reviews;
-  Meta geo-targeted offers within a short radius.
+- Carry: Google Business Profile and Maps; Instagram and TikTok portfolio
+  content; WhatsApp booking; reviews; Meta geo-targeted offers within a short
+  radius.
 - Waste: wide-area awareness; paid posts with no booking link; daily
   deep discounts on group-buy sites; paid search for a one-visit
   service (see the cap below).
@@ -153,7 +153,7 @@ value AED 1,134; spend at most 35 per cent, AED 397 per join.
 - Cosmetic products and supplements sold or claimed: Dubai Municipality
   in Dubai. See [compliance](../compliance/SKILL.md), file
   `food-supplements-cosmetics.md`.
-- Influencer and ambassador posts need the advertiser permit [S7]; see
+- Paid posts about the business need the advertiser permit [S7]; see
   [compliance](../compliance/SKILL.md), file
   `advertiser-and-creator-permits.md`.
 - Giveaways, membership prize draws, terms and price display: files
@@ -171,16 +171,16 @@ show, 40 per cent rebook:
   a booking, 71 bookings, 57 attended, about 23 rebooking.
 - Medium, AED 15,000: add geo-targeted Meta and retargeting. At AED 85,
   176 bookings, 141 attended, AED 106 each: at the cap.
-- Larger, AED 30,000: multi-site and CRM reminders. At AED 120, 250
-  bookings, 200 attended, AED 150 each: over the cap unless rebooking
-  reaches 70 per cent or ticket size is higher.
+- Larger, AED 30,000: multi-site. At AED 120, 250 bookings, 200 attended, AED
+  150 each: over the cap unless rebooking reaches 70 per cent or ticket size is
+  higher.
 
 Gym, using AED 28 per lead and 7.0 per cent lead to join:
 
-- Small, AED 4,000: Maps, referral, Meta lead ads. At AED 25 a lead,
-  160 leads, 11 joins, AED 357 each.
-- Medium, AED 12,000: add retargeting and trial-day events. At AED 30,
-  400 leads, 28 joins, AED 429 each: just over the AED 397 cap.
+- Small, AED 4,000: Maps, Meta lead ads. At AED 25 a lead, 160 leads, 11 joins,
+  AED 357 each.
+- Medium, AED 12,000: add retargeting. At AED 30, 400 leads, 28 joins, AED 429
+  each: just over the AED 397 cap.
 - Larger, AED 30,000: multi-site. At AED 40, 750 leads, 52 joins, AED
   571 each: over the cap; justify with personal-training upsell only.
 

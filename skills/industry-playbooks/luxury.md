@@ -20,8 +20,8 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
 
 ## The journey
 
-- Discovery starts on screen: luxury buyers in the UAE research on
-  screen first, and Reels and creators start the path [judgment].
+- Discovery starts on screen: luxury buyers in the UAE research on screen first,
+  and Reels start the path [judgment].
 - Then the boutique, a WhatsApp chat with a named advisor, a private
   appointment, and a purchase that is often in store or by advisor.
   Online matters most for research and replenishment [judgment].
@@ -30,35 +30,17 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
 
 ## Channels and their roles
 
-- Clienteling and CRM: the advisor's list is the highest-value
-  channel; the agency supplies content, rules and consent, not the
-  relationship [judgment].
-- Owned: boutique, site, app, WhatsApp opt-in lists, email.
-- Paid: brand search to protect the name; Instagram and YouTube video
-  for desire; premium outdoor and mall screens for the capsule;
-  press and magazines for authority; connected TV for reach.
-  
-- Creators: chosen for fit and restraint, with the platform paid label.
+- Paid: brand search to protect the name; Instagram and YouTube video for
+  desire.
 - Waste: promotion-led performance ads, a retargeting loop that shows
   the same bag for 30 days, marketplace feeds with discount flags.
 
-## Events and private sales
-
-- Boutique launches, private previews, collection dinners, partner
-  events with hospitality and art; invitation only, advisor led.
-- "Private sale" means an appointment and a service, not a discount;
-  where stock must be cleared, use a closed list or an outlet, off the
-  brand channels [judgment].
-- Event audience size and guest list are the client's data: the agency
-  sees only what is agreed; see consent in compliance.
-
 ## The Gulf luxury calendar
 
-- Ramadan: reflective tone, capsules, evening events; Worldpanel,
-  Toluna and Khaleej Times reporting show shoppers planning earlier
-  and spending more selectively [S195][S192]. A fashion analysis
-  reports luxury spending slow in early Ramadan and rising towards
-  Eid [unverified].
+- Ramadan: reflective tone, capsules; Worldpanel, Toluna and Khaleej Times
+  reporting show shoppers planning earlier and spending more selectively
+  [S195][S192]. A fashion analysis reports luxury spending slow in early Ramadan
+  and rising towards Eid [unverified].
 - Eid gifting: 84 per cent of UAE residents planned to give Eid gifts
   in 2026, down from 90 per cent; chocolates, dates and sweets were the
   most popular gifts at 43 per cent, fragrance 40 per cent, cash 36 per
@@ -66,9 +48,9 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
   Fragrance and jewellery are the luxury entries; check by category.
 - Ramadan 2027 is expected from 8 February, Eid Al Fitr 9 or 10 March
   [S195]; Eid Al Adha in May [S6].
-- National Day (2 and 3 December) and year-end gifting; Dubai Shopping
-  Festival from December; summer, when residents travel: move spend to
-  travel retail, concierge, digital and private events [judgment].
+- National Day (2 and 3 December) and year-end gifting; Dubai Shopping Festival
+  from December; summer, when residents travel: move spend to digital
+  [judgment].
 - Regional shocks move spend: reporting in 2026 describes affluent
   Gulf buyers pulling back during a conflict [unverified]; plan a
   flexible 20 per cent reserve [judgment].
@@ -121,8 +103,8 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
   forecasting one brand.
 - A jewellery or watch brief with weeks to months to decide:
   appointments and aftercare are the KPI, not clicks.
-- A small budget (AED 20,000 to 40,000 a month): brand search,
-  Instagram video and CRM only; skip premium outdoor.
+- A small budget (AED 20,000 to 40,000 a month): brand search and Instagram
+  video only.
 
 Source note: the Bain page for the study moved on 2026-12-14 (the
 topic URL returned 404); the 2025-11-20 press release in [S189]
@@ -150,24 +132,22 @@ A two-boutique Dubai jeweller. All figures are assumptions [judgment].
 
 ## What a budget buys [judgment]
 
-- Small, AED 20,000 to 40,000 a month: brand search, Instagram video,
-  CRM, one capsule.
-- Medium, AED 60,000 to 150,000: add YouTube, premium outdoor, a
-  creator set, events support.
+- Small, AED 20,000 to 40,000 a month: brand search, Instagram video, one
+  capsule.
+- Medium, AED 60,000 to 150,000: add YouTube.
 - Large: multi-boutique, several emirates, film, a lift study.
 
 ## The first 90 days
 
 1. Weeks 1 to 2: audit the client list, consent, advisor routing,
    brand search and discount leaks.
-2. Weeks 3 to 8: capsule campaign, one event, appointment tracking.
+2. Weeks 3 to 8: capsule campaign, appointment tracking.
 3. Weeks 9 to 12: read appointment and repeat data; plan the next date.
 
 ## How it goes wrong
 
 - Performance tactics cheapen the name. Signal: discount terms in ads.
 - A leak: a code on a coupon site. Signal: price below boutique.
-- A creator posts a rival's promotion. Signal: feed check before pay.
 - Heritage claim unsupported. Signal: no archive proof.
 - Advisors ignore digital leads. Signal: contact lag over one day.
 - Regional crisis hits traffic. Signal: flows fall while spend holds.
@@ -175,8 +155,6 @@ A two-boutique Dubai jeweller. All figures are assumptions [judgment].
 ## Hand-offs
 
 creative-director, copywriter and graphic-designer
-`frameworks/sector-luxury.md`; social-media-manager for creators;
-cro-specialist for lists and WhatsApp; arabic-editor for the
-Arabic wordmark and lines; measurement for lift tests;
-retail-and-online-stores.md and beauty-spa-fitness.md for related
-sector facts.
+`frameworks/sector-luxury.md`; cro-specialist for the WhatsApp route;
+arabic-editor for the Arabic wordmark and lines; measurement for lift tests;
+retail-and-online-stores.md and beauty-spa-fitness.md for related sector facts.
