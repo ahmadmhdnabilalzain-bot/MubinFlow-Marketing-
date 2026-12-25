@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T04:41Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T05:59Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,26 +12,30 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Four tasks for the night, then STOP and wait for his fifth. One to three:
 proof, merge, the same proof on `main`; then four. No service is run.
 1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
-   12d893f0; to join in it: reviews code 7840b2d1, tools c10e7e3b, guides
-   ac57bb9e; owes the first chat's two agents each on its own model, and
-   the red list against main 918e661a94 (install its built assets).
+   2f11b2fa (three reviews in), whole run going; review 2 mends 11 reds
+   (2fJsWnxv1b2qqWE2mW), review 3 a crash at lifecycle.ts:351. Main
+   918e661a94 was green in every test on GitHub: a red of ours without a
+   missing program is ours. Jobs with no agent: docs/verification/org-23.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   a63ac110: 60 kinds, all built; full run going; 19 calls without a talk
-   name (H, L). Still to join: c c39c9d66, f d0908453, h 3e000423, then
-   the new heads of e, f, l, p, q. Reviewers push claude/w-review-loops-
-   tools and -app. H owns the tools reds (docs/verification/loop-reds.md).
-   P's cost table is counted again on the join; no figure to him before.
-3. FIVE SERVICES (5di to 5dk): packages 5dd12362, ads 7695a15e; removal:
-   list and test 689e8b86 (2gAiQEg8oUhH1EZipz counts for all), code
-   afabf485 (2dcDznHVwUcBBfXqFQ) with -code-2 (2fg5y8GQYiGh914xG7), packs
-   c972df86, briefs 4c571182 (done). Reviewers: ads 2dSUc8e1RYYRPeEGx3,
-   packages 2dfyTdusDqehizQ4Sg, clear-out 2gWqNddtE8CPqP3A4U.
+   77ee89c9 (a hand-in carries the receiver's own sentence). RULE: code
+   writes no words for an agent; missing words are refused. To join: app
+   review 6d1c9c28, j f71aed82, l f6d28a07, n ca4b0df7, p 09353d40, q
+   a4278420, then c2 (own words), d2 (cost, seat not reached), b2 (late
+   work alarms), f, e (round 3), k; then FROZEN, only mends. Q mends
+   host-prod six-orders and the first chat's sector door. One red list:
+   H, docs/verification/loop-reds.md. P recounts calls on the join.
+3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` bf0e05ff
+   (2gAiQEg8oUhH1EZipz): 654 files left to clear, ledger rows of removed
+   services leave. Newer: packages 12ca40ae, ads bcdb7743 (needs asked
+   before payment on all seven), packs-2 4b6c9fd3, gone-code-2 e455d775,
+   review-clear 751cc8c7 (NOT ready yet; outside request = one sentence).
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4 does 1 with 2 on claude/w-join-23-loops, then
-services; hand-written files line by line, never one side whole; the
-eight names out of this file; done briefs deleted; PR 69 green; proof.
-TELL HIM: the first chat's own talk may end before payment (one ruling,
-two confirms); Arabic held for ads pages; outdoor, radio, press, retail.
+JOIN: 2f4mwkwaPS2J9Z1aG4, 1 with 2 at 959d6d74 `w-join-23-loops`, then the
+frozen loops, then services; the eight names out of this file; done briefs
+deleted; PR 69 green; proof. TELL HIM: call costs once counted; Arabic
+held: ads, service chats, social start, logo, brand guide; ads use the
+client's own pictures only (being checked): his decision; older faults of
+main: picture-machine image build, social calendar's practice run.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -74,11 +78,9 @@ Claude is Sonnet 5.6 and Opus 5.6 only
   has put it beside it and found it equal (5cc). He gave the movement:
   tilt with the pointer, unfold on arrival, hover focus, then walk in
   (5cd).
-- Rule check by meaning, every mend for every client (5br). After the
-  pick agents finish alone (5bu); real material before concepts (5bv);
-  interview worked out per client (5bw), an open conversation without
-  stages (5by); practice clients before real ones (5bx); a chat is never
-  silent, reset or lost (5bz).
+- Rule check by meaning (5br); agents finish alone after the pick (5bu);
+  real material before concepts (5bv); an open interview (5bw, 5by);
+  practice clients first (5bx); a chat is never silent or lost (5bz).
 - Every selling price is 0 = not set yet; no figure, zero or "free" is
   ever stated (5ca). He names prices when the builds give real costs.
 - A product is shown by its strongest screen, examples from several
@@ -128,7 +130,6 @@ TO ASK HIM with the prices: a post after its free round; working days.
 
 ## Code
 
-- PR 69 merges only when green and the proof of 1 to 3 has passed.
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
   picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
@@ -138,8 +139,7 @@ TO ASK HIM with the prices: a post after its free round; working days.
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
-- OPEN: adsListen, adsCommerce joined nowhere; a film's music.
-- Never join `claude/w-measured-costs`. 62 source entries stay unverified.
+- Never join `claude/w-measured-costs`. OPEN: adsListen, a film's music.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 
