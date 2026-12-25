@@ -124,3 +124,5 @@ Settled by hand, both meanings kept:
   old road was deleted; one field typed as present.
 - chat part: a value import of the runner entry from six packages broke
   the web build; they import "@payroll/marketing-runner/quiet" now.
+- core: org/talk-content.json is in the knowledge map as gate data;
+  contact-talk keeps its act-null row beside core's list.

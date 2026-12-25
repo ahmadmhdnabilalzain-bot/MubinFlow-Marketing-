@@ -31704,12 +31704,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3379",
+   "id": "org/knowledge-map.json:3203",
    "file": "org/knowledge-map.json",
-   "line": 3379,
+   "line": 3203,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"what each talk channel must hand over: data a gate ",
+    "reads\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31752,6 +31752,21 @@
    "id": "org/knowledge-map.json:3391",
    "file": "org/knowledge-map.json",
    "line": 3391,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3395",
+   "file": "org/knowledge-map.json",
+   "line": 3395,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
