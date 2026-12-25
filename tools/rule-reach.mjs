@@ -12,7 +12,7 @@ import { cardsFor } from "./lib/ledger-scope.mjs";
 
 export const REPORT = "docs/verification/rule-reach.txt";
 const seat = (role, ...actions) => ({ role, actions });
-const judge = (action) => ({ role: "judge", actions: [action],
+const judge = (action) => ({ role: "creative-director", actions: [action],
   stepKind: "review" });
 
 /** Piece -> its service and its maker, writer and judge seats. */

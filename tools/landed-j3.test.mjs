@@ -18,7 +18,7 @@ const FRAMEWORKS = ['catalogue-structure', 'annual-report-structure',
   'sector-events', 'sector-retail'];
 const PLAYBOOKS = ['make-the-document', 'make-the-sector-kit'];
 const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
-const QS = 'evals/business-kit/j3-questions.md';
+const QS = 'evals/business-kit/questions.md';
 
 test('every topic has a file in the unit library', () => {
   for (const n of ALL) assert.ok(fs.existsSync(`${LIB}/${n}.md`), n);
