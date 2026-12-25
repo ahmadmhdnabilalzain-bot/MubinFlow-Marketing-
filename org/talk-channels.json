@@ -373,7 +373,8 @@
    "opener": "the approving seat",
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
-   "sites": ["tools/lib/approval-run.mjs"]
+   "sites": ["tools/lib/approval-run.mjs",
+    "tools/lib/approve-remake.mjs"]
   },
   {
    "id": "second-read",
