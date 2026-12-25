@@ -12,7 +12,7 @@ import { roundIn } from "./meeting-state";
 import { marketingMeetingClosedOutput, marketingMeetingPropose }
   from "./talks-c";
 import { refusal } from "./toolhost-refusal";
-import {
+import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 
@@ -41,7 +41,7 @@ export async function marketingToolMeetingClose(env: MarketingToolEnv,
   }
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("internal", "no clock");
-  const r = await ports.store.transaction(run.client, async (tx) => {
+  const r = await marketingFiling(env, async (tx) => {
     const got = await tx.get(run.client, "meeting", i.meeting);
     if (!got.ok) return marketingRefuse("no-such-document", "no such meeting");
     const m = got.record;

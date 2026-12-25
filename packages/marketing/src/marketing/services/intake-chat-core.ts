@@ -119,12 +119,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     ...(open.length ? { open } : {}) };
     const ask = () => d.reviewer(input).catch(asError);
     let v = await ask();
-    // a verdict on open points carries the reviewer's own words
-    if (open.length && !(v instanceof Error) && !v.words?.trim()) {
+    // a verdict on open points carries the reviewer's own words, and a
+    // refusal says what is missing: asked once more, then it stops
+    const mute = () => !(v instanceof Error) && !v.words?.trim()
+      && (open.length > 0 || (!v.enough && !v.gaps.join("").trim()));
+    if (mute()) {
       v = await ask();
-      if (!(v instanceof Error) && !v.words?.trim()) {
-        return { error: "the reviewer gave no words on its open points" };
-      }
+      if (mute()) return { error: "the reviewer gave no words" };
     }
     if (v instanceof Error) return { error: v.message };
     // the reviewer's verdict moves its talk with the onboarding agent

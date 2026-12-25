@@ -70,13 +70,14 @@ const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
-/** One metered question to the creative director's model. Each one
+/** One metered question to a judging seat's model. Each one
  * judges work, so its notes are review text, never client copy (step
  * review: usage.mjs reviewFaults). */
-async function ask(deps, step, job, task, system) {
+async function ask(deps, step, job, task, system,
+  role = 'creative-director') {
   const call = deps.ask ?? claudeAsk;
   return withUsage({ actions: ACTIONS,
-    job, step, role: 'creative-director',
+    job, step, role,
     service: 'website', root: deps.jobsRoot }, () => call({
     channel: 'concept-judge', model: MODEL, system, task,
     step: 'review' }));
@@ -84,8 +85,8 @@ async function ask(deps, step, job, task, system) {
 
 /** The question, asked once more when its answer broke a rule it
  * carried; `verdict`: what the retry may not change (ask-again). */
-const askJudge = (deps, step, job, task, system, verdict) => askAgain(
-  (t) => ask(deps, step, job, t, system), task, verdict);
+const askJudge = (deps, step, job, task, system, verdict, role) => askAgain(
+  (t) => ask(deps, step, job, t, system, role), task, verdict);
 
 /** The blind bench of the five against the owner's five, filed; the
  * record, or why the five are beaten. */
@@ -160,16 +161,20 @@ async function freshEyes(order, job, body, deps) {
   return faultsOf(r.text);
 }
 
-/** The creative director's review of the document, filed under its own
+/** Who signs a website concept, and so reviews it (LEDGER 5de). */
+const SIGNER = 'managing-director';
+
+/** The managing director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:
  * the texts of the reviews before it. */
 async function review(order, job, doc, deps, file, earlier, c = {}) {
-  const { text: system, sent } = buildSystem('creative-director', {
+  const { text: system, sent } = buildSystem(SIGNER, {
     business: order.businessRead?.file });
   const r = await askJudge(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
     reviewContext(order, c.directions), earlier,
-    c.before ? changedPaths(c.before, doc.record.body) : []), system);
+    c.before ? changedPaths(c.before, doc.record.body) : []), system,
+  undefined, SIGNER);
   // a point the reviewer answers no is not approved, whatever the
   // verdict says or the maker claimed (5af)
   const said = withNo(r.text, r.barAnswers);
@@ -302,7 +307,7 @@ async function judge(w, order, base, deps, c) {
   // a missing number is the reviewer's fault: no maker is paid for it
   if (r.unscored) return { kind: 'unscored' };
   return { kind: 'review', fix: [pointerOf(n)], whole: [
-    `The creative director's review ${n} asks for changes: ${r.text}`] };
+    `The managing director's review ${n} asks for changes: ${r.text}`] };
 }
 
 /** How many revisions each kind of fault gets (4mq, am-18): a gate fault

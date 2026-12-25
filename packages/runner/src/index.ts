@@ -39,7 +39,7 @@ export { runnerAdjustAgent } from "./adjust-agent";
 export { runnerSceneAgent } from "./scene-agent";
 export { runnerConceptAgent } from "./concept-agent";
 export {
-  runnerGuideChecker, runnerGuideDrafter,
+  runnerGuideChecker, runnerGuideDrafter, runnerGuideSeats,
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";

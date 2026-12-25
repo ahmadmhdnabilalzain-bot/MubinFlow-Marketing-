@@ -39,8 +39,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     base: `${a.job}/${a.step}/media-review`, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
     about: `Handed over for the ${a.step} judgement: ${files}.`,
-    look: async () => ({ settled: !returned,
-      words: `${returned ? 'returned' : 'passed'}: ${lines}` }),
+    look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say), save });
   return { talk, line: talkLine(talk) };
 }

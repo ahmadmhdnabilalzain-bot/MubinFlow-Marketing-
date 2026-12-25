@@ -1,0 +1,76 @@
+// A seat's turn holds only words that seat said. Where it said none the
+// call is refused and nothing moves; what code measured is an event
+// beside the words, never the words themselves.
+import { describe, expect, it } from "vitest";
+import {
+  marketingAdjustmentReviewed, marketingIntakeJudged,
+} from "../../../src/marketing";
+import { CLIENT, m2aRig } from "./m2a-kit";
+import { ask, judge, make, maker, mkRig, reviewer } from "./mk-kit";
+import { buildWorld } from "./talk-kit-s";
+
+const talks = async (store: { list: Function }, channel: string) => {
+  const l = await store.list(CLIENT, "consult",
+    (t: { channel: string }) => t.channel === channel);
+  return (l.records as { record: any }[]).map((x) => x.record);
+};
+const spoken = (t: any) => t.turns.filter((x: any) => x.kind !== "event")
+  .map((x: any) => x.text);
+const events = (t: any) => t.turns.filter((x: any) => x.kind === "event")
+  .map((x: any) => x.text);
+
+describe("the check of a changed site", () => {
+  const reviewed = async (v: "approved" | "changes-asked") => {
+    const w = await buildWorld();
+    await w.made();
+    const before = await talks(w.r.ports.store, "build-review");
+    const r = await marketingAdjustmentReviewed(w.env, w.k,
+      { kind: "agent", id: "quality-reviewer" }, v, "  ");
+    return { w, r, before };
+  };
+  for (const v of ["approved", "changes-asked"] as const) {
+    it(`refuses ${v} from a reviewer who said nothing`, async () => {
+      const { w, r, before } = await reviewed(v);
+      expect(r.ok ? "" : r.message).toContain("your own words");
+      expect(await talks(w.r.ports.store, "build-review")).toEqual(before);
+      const again = await marketingAdjustmentReviewed(w.env, w.k,
+        { kind: "agent", id: "quality-reviewer" }, "approved", "Larger now.");
+      expect(again.ok).toBe(true);
+    });
+  }
+});
+
+describe("the reading of a draft brief", () => {
+  const at = { client: CLIENT, order: "ord-1", at:
+    "2026-12-26T09:00:00.000Z", enough: false, gaps: [] };
+  it("opens no talk on a refusal with no words", async () => {
+    const r = await m2aRig();
+    await expect(marketingIntakeJudged(r.ports.store, at))
+      .rejects.toThrow("gave no words");
+    expect(await talks(r.ports.store, "intake-review")).toEqual([]);
+  });
+  it("files the reviewer's words where it listed no gap", async () => {
+    const r = await m2aRig();
+    await marketingIntakeJudged(r.ports.store,
+      { ...at, words: "Who is it for?" });
+    const [t] = await talks(r.ports.store, "intake-review");
+    expect(spoken(t)).toEqual(["Who is it for?"]);
+  });
+});
+
+describe("the refusal of a paid attempt", () => {
+  const made = async () => {
+    const r = await mkRig();
+    const m = await maker(r);
+    ask(await m.call("media_make", make("still-one", "key-talk-1")));
+    return { r, q: await reviewer(r) };
+  };
+  it("files the reviewer's words; the finding is an event", async () => {
+    const { r, q } = await made();
+    ask(await q.call("media_make", judge("still-one", 1, "refuse",
+      { words: "The light is cold.", note: "Cold light" })));
+    const [t] = await talks(r.ports.store, "attempt-judge");
+    expect(spoken(t)).toEqual(["The light is cold."]);
+    expect(events(t).join(" ")).toContain("prompt-fault");
+  });
+});

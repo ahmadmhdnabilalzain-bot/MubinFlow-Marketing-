@@ -159,7 +159,7 @@ export function trialOf(ctx, deps, plan) {
       const talk = await raiseNow(kept.talks, open.id, { up: talkSeats(ctx,
         deps), save: kept.save, fact: `No further page will be generated: ${
         why}` });
-      return !ruledStop(talk);
+      return talk.stands === true;
     },
   });
 }

@@ -253,3 +253,12 @@ test('4op: the props and image-effect movers read no old verdict', () => {
     assert.equal(fxVerdict('ink', tmp).last.outcome, 'win');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('a pass does not count while its ruled talk is not acted on', () => {
+  const pass = (more) => ({ at: CUT, outcome: 'pass',
+    talk: { state: 'confirmed', stands: false, ...more } });
+  for (const counts of [verdictCounts, c.marketingVerdictCounts]) {
+    assert.equal(counts(pass()), false);
+    assert.equal(counts(pass({ acted: true })), true);
+  }
+});

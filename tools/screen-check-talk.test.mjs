@@ -5,16 +5,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import 'tsx';
-import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
 const DIRECTOR = 'creative-director';
 const CHECKER = 'marketing-strategist';
 
-/** The checker passes from round `from`; the manager says `proceed`. */
-function seats(from, proceed = true) {
+/** The checker passes from round `from`; the manager says `stands`. */
+function seats(from, stands = true) {
   const seen = [];
   let round = 0;
   const ask = async (q) => {
@@ -33,7 +33,7 @@ function seats(from, proceed = true) {
       return { text: had('I have the ruling.') };
     }
     if (q.task.includes('"stands"')) {
-      return { text: ruled('My ruling.', proceed) };
+      return { text: ruled('Show the site list.', stands) };
     }
     return { text: '{"settled":true,"words":"I take these views."}' };
   };
@@ -74,7 +74,20 @@ test('after three the manager rules to go on', async () => {
   assert.deepEqual(choiceProblems([got], ['Projects']), []);
 });
 
-test('after three the manager rules to stop', async () => {
+test('a ruling that the views do not stand is acted on, then judged',
+  async () => {
+    const s = seats(5, false);
+    const got = await chooseViews(product, { ask: s.ask });
+    const chose = s.seen.filter((q) => q.seat === 'choose');
+    assert.equal(chose.length, 5, 'one more choice, after the ruling');
+    assert.match(chose.at(-1).task, /Show the site list/);
+    assert.equal(check(got).stands, false);
+    assert.ok(check(got).acted);
+    assert.deepEqual(got.views, ['home'], 'the checker passed the fifth');
+    assert.deepEqual(choiceProblems([got], ['Projects']), []);
+  });
+
+test('still wrong after the ruled choice: no views go on', async () => {
   const got = await chooseViews(product, { ask: seats(99, false).ask });
   assert.equal(check(got).state, 'confirmed');
   assert.deepEqual(got.views, []);

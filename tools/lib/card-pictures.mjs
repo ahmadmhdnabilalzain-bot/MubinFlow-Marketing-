@@ -2,6 +2,7 @@
 // each, the fact reader, and a failed picture tried again alone, at most
 // PICTURE_TRIES times in all; then the step is held with the reasons.
 // Passed pictures are never made again, and every answer is journalled.
+import { draftSay } from './draft-say.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
@@ -77,6 +78,10 @@ at: new Date().toISOString() });
 
 /** The picture step of one order. */
 export async function cardPicturesStep({ file, deps, jobNumber }) {
+  // no picture is bought on a set its maker has not had a word on
+  const why = await draftSay({ file, artifact: 'card-preview', jobNumber,
+    jobsRoot: deps.jobsRoot, seat: deps.seat, ask: deps.seatAsk });
+  if (why) return { ok: false, code: 'failed', message: why };
   const order = readOrder(file);
   const lines = deps.live ? jobLines(deps.jobsRoot, jobNumber) : undefined;
   const cards = shownCards(path.join(docsDir(file), 'concept-cards.json'),
