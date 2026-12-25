@@ -41,7 +41,8 @@ function attempt(a: Attempt, n: number, pictures: string[]): string {
     + (said.length ? fold("What the agent wrote between calls",
       said.map((m) => verbatim(m.text)).join("")) : "")
     + (start ? fold("Technical: system prompt, tools, limits",
-      kv({ tools: start.tools, limits: start.limits }) + verbatim(start.system)) : "")
+      kv({ tools: start.tools, limits: start.limits })
+        + verbatim(start.system)) : "")
     + "</div>";
 }
 
