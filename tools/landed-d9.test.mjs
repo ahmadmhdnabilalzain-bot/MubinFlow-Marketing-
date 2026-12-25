@@ -34,8 +34,8 @@ test('edge: every playbook and framework has a Choosing section', () => {
   }
 });
 
-test('d9 eval file has at least 12 questions', () => {
+test('d9 eval file has at least 15 questions', () => {
   const q = read('evals/sound-design/d9-questions.md');
-  assert.ok((q.match(/^### Q\d+/gm) || []).length >= 12);
+  assert.ok((q.match(/^### Q\d+/gm) || []).length >= 15);
   assert.ok((q.match(/\(selection\)/g) || []).length >= 5);
 });
