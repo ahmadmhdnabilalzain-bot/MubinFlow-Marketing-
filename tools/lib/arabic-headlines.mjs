@@ -90,7 +90,8 @@ export async function approveHeadlines(file, concept, gate, ctx = {}) {
   if (lines.some((l) => l.ar === '')) return { ok: false, why: 'no Arabic' };
   const writer = seatsOf({}).find((s) => s.lens === concept.lens)?.role
     ?? 'creative-director';
-  const r = await writerGate(gate, () => ({ writer,
+  const r = await writerGate(gate, () => ({ writer, order: file,
+    job: ctx.jobNumber,
     dir: path.join(path.dirname(file), 'docs', 'arabic-talk') }))(lines,
     concept, ctx);
   const kept = r.approved !== true ? undefined : rewritten(lines, r.lines);

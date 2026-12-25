@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { orderTalkProblems } from './lib/talk-gate.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
@@ -392,8 +393,9 @@ test('4rd: the final seat returning it holds the document, filed with '
     submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'return', 4),
     // no run is left: each open talk goes up, is ruled and is had
-    says('REJECT: it is not used.'), says('I have it.'), says('Had.'),
-    says('REJECT: it is not used.'), says('I have it.'), says('Had.')];
+    says(ruled('It is not used.', false)), says(had('I have it.')),
+    says(had('Had.')), says(ruled('It is not used.', false)),
+    says(had('I have it.')), says(had('Had.'))];
   const b = await run('make', w.file, 'client-brief', w.o,
     inOrder(...steps));
   assert.equal(b.code, 1);
