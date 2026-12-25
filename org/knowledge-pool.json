@@ -660,23 +660,23 @@
  "segments": {
   "website/studies": {
    "files": 2637,
-   "bytes": 14804391
+   "bytes": 14804393
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10655128
+   "bytes": 10655130
   },
   "social-content/studies": {
    "files": 2373,
-   "bytes": 12254280
+   "bytes": 12254282
   },
   "social-campaigns/studies": {
    "files": 2468,
-   "bytes": 12753624
+   "bytes": 12753626
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327991
+   "bytes": 10327854
   },
   "logo-and-identity/craft": {
    "files": 844,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
-   "bytes": 4904294
+   "bytes": 4904296
   },
   "seo-geo/studies": {
    "files": 712,
-   "bytes": 4065192
+   "bytes": 4065194
   },
   "social-content/rules": {
    "files": 33,
@@ -12709,9 +12709,9 @@
      "website-motion-choice.md": [
       "Template: website-motion-choice",
       "The client picks one of three for the website (...",
-      "cb2976ce2c02efaa",
+      "38e3074882c19499",
       "craft",
-      1801
+      1664
      ],
      "work-request.md": [
       "Template: work-request",
@@ -26431,9 +26431,9 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "5a316d6f67edaf77",
+      "21da0aac1ddc22d5",
       "studies",
-      2705
+      2707
      ]
     },
     "frameworks": {
