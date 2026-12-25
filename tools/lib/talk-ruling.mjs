@@ -1,19 +1,58 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
-import { LATER, ruleOf } from './talks.mjs';
+import { haveOf, LATER, ruleOf, words } from './talks.mjs';
+
+/** How often a seat that answers nothing readable is asked, in all. H's
+ * ASKS in the contract takes this constant's place once it is joined. */
+export const ASKINGS = 3;
+
+const askedOf = (t, who) => t.asks?.[who] ?? 0;
+const count = (t, who, n) => {
+  const { [who]: _, ...rest } = t.asks ?? {};
+  t.asks = n ? { ...rest, [who]: n } : rest;
+};
+
+/** `read` of `who`'s answer to `ask()`. Each asking is counted on the talk
+ * and filed by `save` before it is made, so a run that dies has used it;
+ * a readable answer clears the count. `read` gives undefined for one that
+ * is not readable. Undefined once ASKINGS are used; LATER takes none. */
+export async function askUntil(t, who, ask, read, save) {
+  while (askedOf(t, who) < ASKINGS) {
+    const was = askedOf(t, who);
+    count(t, who, was + 1);
+    await save?.();
+    const reply = await ask();
+    if (reply === LATER) {
+      count(t, who, was);
+      await save?.();
+      return LATER;
+    }
+    const got = read(reply);
+    if (got === undefined) continue;
+    count(t, who, 0);
+    return got;
+  }
+  return undefined;
+}
 
 const RULE_AGAIN = 'No ruling was read: say in the shape asked whether the '
   + 'work stands.';
 /** Filed on a talk when a person has its ruling asked for again. */
 export const PERSON_ASKS = 'A person had the ruling asked for again.';
 
+/** The ruler's unread answers, since the talk was released or a person
+ * had the ruling asked for again. */
+function rulerAsks(t) {
+  const now = sinceRelease(t);
+  return now.slice(now.findLastIndex((y) => y.text === PERSON_ASKS) + 1)
+    .filter((y) => y.text === RULE_AGAIN).length;
+}
+
 /** The manager's ruling, asked once more where it does not say whether
  * the work stands. Each such answer is filed: two in all, over every run,
  * and after them nothing more is bought until a person asks again. */
 export async function ruling(r, t, spec, at) {
-  const asked = (x) => x.turns
-    .slice(x.turns.findLastIndex((y) => y.text === PERSON_ASKS) + 1)
-    .filter((y) => y.text === RULE_AGAIN).length;
+  const asked = rulerAsks;
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
   if (asked(t) >= 2) {
@@ -27,6 +66,44 @@ export async function ruling(r, t, spec, at) {
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,
     ...(asked(now) >= 2 ? { stop: `${stop}; the talk is kept` } : {}) };
+}
+
+const HAVE_AGAIN = 'The ruling is final. What is asked is your '
+  + 'confirmation that you have it.';
+
+const haveRead = (reply) => {
+  const h = haveOf(reply);
+  return h.unread || !h.words ? undefined : h;
+};
+
+/** A turn that holds the talk until `reopen`. */
+const holding = (now, who, text) => ({ ok: true, held: true, talk: { ...now,
+  turns: [...now.turns, { by: who, kind: 'event', text,
+    at: new Date().toISOString(), refusal: true }] } });
+
+/** One side's word on the ruling, asked once more after a no. A second no
+ * is a refusal, and a side that confirms nothing readable is asked ASKINGS
+ * times: either holds the talk. `file` keeps each asking. */
+export async function confirmHad(r, t, spec, at, file) {
+  if (silentHeld(t)) return LATER;
+  const who = r.marketingTalkWaits(t)[0];
+  let now = structuredClone(t);
+  let shown = now;
+  for (let n = 0; n < 2; n += 1) {
+    const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
+      () => file(now));
+    if (h === LATER) return LATER;
+    if (!h) return holding(now, who, `${who} gave no confirmation.`);
+    const said = words(h.words, who);
+    if (h.confirmed) return r.marketingTalkConfirm(now, who, said, at());
+    const no = r.marketingTalkRefused(now, who, said, at());
+    if (!no.ok) return no;
+    now = no.talk;
+    if (n === 1) return holding(now, who, `${who} refused: ${said}`);
+    now = r.marketingTalkEvent(now, who, HAVE_AGAIN, at());
+    shown = { ...now, answer: `${HAVE_AGAIN}\n\n${t.answer}` };
+  }
+  return undefined;
 }
 
 export const STOPPED = 'The ruling does not let this version stand: it is not '
@@ -77,22 +154,26 @@ function spent(t) {
     || now.some((x) => x.refusal);
 }
 
-/** True where the one asked to confirm said nothing and the talk is held. */
+/** True where a seat refused or confirmed nothing, and the talk is held. */
 export const silentHeld = (t) => t.state !== 'confirmed'
   && sinceRelease(t).some((x) => x.refusal);
+
+/** True where nothing more is asked or bought on the talk by itself. */
+export const held = (t) => silentHeld(t) || (t.ruler !== undefined
+  && rulerAsks(t) >= 2
+  && !t.turns.some((x) => x.kind === 'ruling'))
+  || (t.state === 'confirmed' && t.stands === false && !t.acted && spent(t));
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held
  * alarm and nothing else; the caller saves what it gets. */
 export function reopen(t, words, by = 'person') {
-  const ruledHeld = t.state === 'confirmed' && t.stands === false
-    && !t.acted && spent(t);
-  if (!ruledHeld && !silentHeld(t)) {
+  if (!held(t)) {
     throw new Error(`talk ${t.id} is not held: nothing to reopen`);
   }
   const text = String(words ?? '').trim();
   if (!text) throw new Error(`talk ${t.id}: reopening needs the words`);
-  return { ...t, turns: [...t.turns, { by, kind: 'event', text,
+  return { ...t, asks: {}, turns: [...t.turns, { by, kind: 'event', text,
     at: new Date().toISOString(), released: true }] };
 }
 

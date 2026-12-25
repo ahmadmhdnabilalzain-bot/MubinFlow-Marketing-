@@ -12,7 +12,8 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
-import { failedTries, onNewWork, SILENT } from './talk-ruling.mjs';
+import { askUntil, failedTries, onNewWork, SILENT }
+  from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { askerCheck, bossTalk } from './talk-seat.mjs';
 
@@ -93,6 +94,8 @@ export const pickOf = (a, n) => {
   return Number.isInteger(pick) && pick >= 1 && pick <= n ? pick : null;
 };
 
+const UNCHOSEN = 'no readable choice was given';
+
 // the choice in its shape, asked twice; no readable one takes none
 async function choice(ask, n) {
   let a = null;
@@ -100,7 +103,7 @@ async function choice(ask, n) {
     a = await ask();
     if (pickOf(a, n) !== null) return a;
   }
-  return { pick: 0, why: 'no readable choice was given' };
+  return { pick: 0, why: UNCHOSEN };
 }
 
 const toldOf = ({ request, passed, taken, opening, p, direction }) => [
@@ -155,11 +158,14 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     try {
       await renew(`The ruling, obey it: ${order}\n`);
       if (offered === was) return;
-      const said = await pick(offered);
-      const n = pickOf(said, offered.length);
+      const said = await askUntil(t, t.asker, () => pick(offered),
+        (x) => (pickOf(x, offered.length) > 0 || (x.why && x.why !== UNCHOSEN)
+          ? x : undefined), save);
+      const n = said ? pickOf(said, offered.length) : 0;
       if (!(n > 0)) {
-        t.turns.push({ by: t.asker, kind: 'again', text: said.why || SILENT,
-          at: new Date().toISOString(), refusal: true });
+        t.turns.push({ by: t.asker, kind: said ? 'again' : 'event',
+          text: said?.why ?? SILENT, at: new Date().toISOString(),
+          refusal: true });
         return;
       }
       taken = await askerCheck(t, (task) => say('creative-director',

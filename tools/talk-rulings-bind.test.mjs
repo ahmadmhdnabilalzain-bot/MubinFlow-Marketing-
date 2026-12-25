@@ -26,6 +26,8 @@ function talk(stands, make) {
       ruled = true;
       return JSON.stringify({ stands, words: WORDS });
     }
+    // the asker's own check of the work made again
+    if (step === 'confirm') return '{"settled":true,"words":"Good."}';
     return JSON.stringify(step === 'have'
       ? { confirmed: true, words: 'I have it.' }
       : { settled: false, words: 'Not yet usable.' });
