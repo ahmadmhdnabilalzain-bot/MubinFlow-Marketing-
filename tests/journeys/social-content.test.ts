@@ -197,6 +197,8 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
       ports: { socialOrders: ports(facts, acts, log) },
       host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
         store: { get: async () => ({ ok: false }),
+          // the host's own records: delivery reads the talks open (4sm)
+          list: w.h.ports.store.list.bind(w.h.ports.store),
           acquireRunLease: async () => ({ ok: true }),
           releaseRunLease: async () => ({ ok: true }) } } } };
     const row = JOBS.find((j) => j.id === "social-order")!;

@@ -66,6 +66,20 @@ describe("card records in the store", () => {
     expect(read.ok && read.bytes[0]).toBe(0x89);
   });
 
+  // the order folder's copy holds the writers' talks; the client's
+  // document has no place for them (the step's record keeps them)
+  it("files the card set though its folder copy holds talks", async () => {
+    const h = await held();
+    const file = orderDir(["concept-cards"]);
+    const set = path.join(path.dirname(file), "docs", "concept-cards.json");
+    fs.writeFileSync(set, JSON.stringify({ ...fixture("concept-cards"),
+      talks: [] }));
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    const [doc] = await documents(h);
+    expect(doc?.envelope.artifact).toBe("concept-cards");
+    expect(doc?.body).not.toHaveProperty("talks");
+  });
+
   it("stays open until the client's pick closes each", async () => {
     const h = await held();
     const file = orderDir(["concept-cards", "card-preview"]);
