@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { clearCarried } from './lib/app-look/carried.mjs';
 import { lookSeats, pointsOf } from './lib/app-look/review.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 import { openGate } from './lib/pre-make.mjs';
@@ -118,7 +118,9 @@ async function place(people, judge,
         return model({ ...c, segments: [...String(c.carried).matchAll(
           /## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
       }
-      if (c.task.startsWith(TALK_FORM.rule)) return { text: 'No person.' };
+      if (c.task.startsWith(TALK_FORM.rule)) {
+        return { text: ruled('No person.', false) };
+      }
       if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
       return { text: c.task.includes('"settled"') ? judge(c)
         : 'I took them out.' };
@@ -243,7 +245,8 @@ test('heard gives the manager\'s ruling back to whoever makes the take',
   async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'heard-'));
     const talk = peopleTalks({ job: 'J-h', dir, ask: async (c) => ({ text:
-      c.task.startsWith(TALK_FORM.rule) ? 'Show hands only.'
+      c.task.startsWith(TALK_FORM.rule)
+        ? ruled('Show hands only.', false)
         : c.task.startsWith(TALK_FORM.have) ? had('I have it.') : 'No.' }) });
     const got = [];
     for (let n = 1; n <= 3; n += 1) {

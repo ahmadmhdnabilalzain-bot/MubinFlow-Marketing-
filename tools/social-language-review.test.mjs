@@ -1,6 +1,7 @@
 // LEDGER 4yz: every later way into a piece keeps to the order's
 // languages too: the client's script edit, the senior's rework, and
 // the writer's other words.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { C, O, orderIn } from './lib/social-lang-cases.mjs';
@@ -28,7 +29,7 @@ test('the senior rework cannot bring in another language', async () => {
   let reads = 0;
   const r = await orderIn(['en'], (f) => {
     f.agents.seat = async () => ++reads === 1
-      ? { ok: false, reasons: ['once more'] } : { ok: true };
+      ? { ok: false, reasons: ['once more'] } : SEAT_YES;
     f.agents.repair = async (_b, p) => dubbed(p);
   });
   const [p] = await r.make(MIX);

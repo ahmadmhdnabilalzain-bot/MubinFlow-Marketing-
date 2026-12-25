@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { interactionFaults } from './lib/interaction-check.mjs';
 import { bundle, catalogue, sourceFaults } from './lib/own-module.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
@@ -36,10 +37,14 @@ const run = (t, code, score = 95) => {
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
     if (c.task.startsWith('Rule on')) return { costUsd: 0, text:
-      '{"proceed":false,"words":"not safe enough"}' };
+      ruled('not safe enough', false) };
+    if (c.task.includes('you have this ruling')) {
+      return { costUsd: 0, text: had('I have it.') };
+    }
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
       ? { score, adjustments: score >= 90 ? [] : [{ what:
-        'sharper', where: 'the lamp', rule: 'contrast' }] } : { code }) }; };
+        'sharper', where: 'the lamp', rule: 'contrast' }] }
+      : { code, words: 'I kept it and here is why.' }) }; };
   const deps = { ask, loop: config(), interact: interactionFaults,
     catalogueRoot: dir, jobsRoot: dir };
   return { dir, asked, go: () => checkWithModules({ jobNumber: 'INT-own',
@@ -100,7 +105,7 @@ test('the walk-in is in the index as a proven module', () => {
 
 /** A run whose first review passes with a note; `rewrite` is the maker's
  * second module, `words` what it says of the note. */
-const noted = (t, rewrite, ruling = '') => {
+const noted = (t, rewrite, ruling = '', silent = 0) => {
   const { dir, file } = page(t);
   const tasks = [];
   let reviews = 0;
@@ -109,14 +114,17 @@ const noted = (t, rewrite, ruling = '') => {
     tasks.push(c.task);
     const say = (x) => ({ costUsd: 0, text: JSON.stringify(x) });
     if (c.task.startsWith('Rule on')) {
-      return say({ proceed: true, words: ruling });
+      return { costUsd: 0, text: ruled(ruling || 'Keep it.') };
     }
-    if (c.task.startsWith('Say in one line')) {
-      return { costUsd: 0, text: 'I have it.' };
+    if (c.task.includes('you have this ruling')) {
+      return { costUsd: 0, text: had('I have it.') };
+    }
+    if (c.task.startsWith('You wrote the module again')) {
+      return say({ words: silent > 1 ? '' : 'the lamp is warmer now' });
     }
     if (c.step !== 'review') {
       return say({ code: writes++ ? rewrite : GOOD, words: writes > 1
-        ? 'the lamp is warmer now' : undefined });
+        && !silent ? 'the lamp is warmer now' : undefined });
     }
     return say({ score: 95, adjustments: reviews++ ? [] : [{ what:
       'warmer light', where: 'the lamp', rule: 'light' }] });
@@ -151,4 +159,20 @@ test('H: tries spent on a note: the manager rules on the one that works',
     assert.ok(talk.turns.some((x) => x.kind === 'ruling'));
     assert.match(fs.readFileSync(path.join(r.dir, 'own', 'a-lamp.js'),
       'utf8'), /f7c948/);
+  });
+
+test('a module written again is answered in words, the hand-over beside',
+  async (t) => {
+    const r = noted(t, GOOD, '', 1);
+    assert.deepEqual(await r.go(), []);
+    const turns = r.talks()[0].turns.map((x) => [x.kind, x.text]);
+    const at = turns.findLastIndex(([k]) => k === 'event');
+    assert.deepEqual(turns[at + 1], ['answer', 'the lamp is warmer now']);
+  });
+
+test('a developer silent twice stops the run, and nothing confirms',
+  async (t) => {
+    const r = noted(t, GOOD, '', 2);
+    await assert.rejects(r.go(), /gave no words, asked twice/);
+    assert.notEqual(r.talks()[0].state, 'confirmed');
   });

@@ -1,6 +1,7 @@
 // Runs the real copy step (websiteCopy) and the real return step
 // (returnedCopy) for the arabic-pass channel. The seats and the Arabic
 // gate are stand-ins; the order is made up.
+import { ruled } from '../lib/had-testkit.mjs';
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
@@ -29,6 +30,9 @@ function world(said) {
     }
     if (spec.step.startsWith('arabic-talk-mend')) {
       return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
+    }
+    if (spec.step.startsWith('arabic-talk-rule')) {
+      return ruled('Say it is the request.', false);
     }
     if (spec.step.startsWith('arabic-talk-')) {
       return JSON.stringify(

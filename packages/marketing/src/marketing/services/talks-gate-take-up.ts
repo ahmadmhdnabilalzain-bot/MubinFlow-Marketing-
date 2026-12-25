@@ -16,7 +16,7 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
   client: string, seats: MarketingTalkSeats, now: string):
   Promise<number> {
   const l = await store.list(client, "consult", (c) =>
-    GATE.includes(c.channel as string) && c.turns !== undefined
+    GATE.includes(c.channel as string)
     && c.state !== "confirmed" && Date.parse(now)
       - Date.parse(c.turns.at(-1)!.at) >= MARKETING_GATE_TALK_LEFT_MS);
   if (!l.ok) throw new Error(l.message);

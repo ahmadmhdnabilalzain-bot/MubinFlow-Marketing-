@@ -120,6 +120,10 @@ export const MarketingConsult = z.strictObject({
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
   turns: z.array(Turn),
+  /** A task of the talk was cancelled: who, when, and how many turns had
+   * been said. The seat's own reason, if it gave one, is the next turn. */
+  cancelled: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    after: z.number().int().min(1) }).optional(),
   /** The job of the task that opened it; a talk with neither this nor
    * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
@@ -127,15 +131,25 @@ export const MarketingConsult = z.strictObject({
   order: boundedText(1, 100, "id").optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
+  /** The ruling's outcome: false, the maker acts on it first. */
+  stands: z.boolean().optional(),
+  /** When the maker acted on a ruling that did not stand. */
+  acted: Timestamp.optional(),
+  /** Work was handed over as the talk opened: a new version may be. */
+  handed: z.literal(true).optional(),
   answer: said.optional(),
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
+  /** Of an old record: the seats it named that no roster holds, as they
+   * were stored. A roster seat stands in their place above. */
+  was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
+    .partial().optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;
   // a talk reopened by the opener keeps the answer it did not take
-  if (done && !has) {
+  if (done && !has && c.cancelled === undefined) {
     ctx.addIssue({ code: "custom", path: ["answer"],
       message: "an answered talk holds its answer and its time" });
   }

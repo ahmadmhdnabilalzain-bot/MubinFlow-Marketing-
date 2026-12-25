@@ -41,7 +41,7 @@ export { runnerScopeAgent, type ScopeInput, type ScopeReading }
   from "./scope-agent";
 export { runnerConceptAgent } from "./concept-agent";
 export {
-  runnerGuideChecker, runnerGuideDrafter,
+  runnerGuideChecker, runnerGuideDrafter, runnerGuideSeats,
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";

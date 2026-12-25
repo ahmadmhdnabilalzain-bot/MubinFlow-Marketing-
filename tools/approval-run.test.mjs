@@ -102,7 +102,7 @@ test('4rd: doubt escalates; three returns escalate', async () => {
     'confirm:creative-director': [took()] }) });
   assert.equal(d.by, 'managing-director');
   const t = await approve({ artifact: A, matrix, agents, ask: script({
-    // three returns, and its own last reading of the maker's answers
+    // the fourth is its closing read of the last remake
     'review:creative-director': [v('return'), v('return'), v('return'),
       v('approve')],
     'review:managing-director': [v('approve')],
@@ -128,7 +128,7 @@ test('4rd: the final seat decides; three returns hold it', async () => {
       v('return'), v('return'), v('return')],
     // the maker says what it made of each of the three remakes
     'answer:performance-lead': [words(), words(), words(), words()],
-    'rule:managing-director': [words()],
+    'rule:managing-director': [{ stands: true, ...words() }],
     'have:managing-director': [yes()],
     'have:performance-lead': [yes()] }) });
   assert.equal(r.status, 'held');

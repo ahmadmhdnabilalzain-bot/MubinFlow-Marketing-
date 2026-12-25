@@ -6,6 +6,7 @@ import { conceptText } from './preview-prompt.mjs';
 import { received } from './talk-seat.mjs';
 import { SONNET }
   from './claude-pair.mjs';
+import { followRuling } from './follow-ruling.mjs';
 
 const SYSTEM = 'You are the designer of a UAE brand website. Answer with '
   + 'JSON alone.';
@@ -34,14 +35,16 @@ export async function askRich(concept, ask, chosen, kinds = KINDS,
   if (got.refusal) return got;
   let costUsd = got.costUsd;
   const { talks = [], say, save } = talk;
-  await received(talks, { prefix: 'direction/rich-media',
+  const redo = async (asked) => {
+    got = judged(await choose(`\n\n${asked}`), chosen, kinds);
+    if (got.refusal) throw new Error(got.refusal);
+    costUsd += got.costUsd;
+  };
+  await followRuling(await received(talks, { prefix: 'direction/rich-media',
     channel: 'direction', maker: 'film-editor', director: 'web-developer',
     material: () => JSON.stringify(got.richMedia), say, save,
-    redo: async (q) => {
-      got = judged(await choose(`\n\nThe maker asks: ${q}`), chosen, kinds);
-      if (got.refusal) throw new Error(got.refusal);
-      costUsd += got.costUsd;
-    } });
+    redo: (q) => redo(`The maker asks: ${q}`) }),
+  (words) => redo(`The ruling to follow: ${words}`));
   return { richMedia: got.richMedia, costUsd };
 }
 

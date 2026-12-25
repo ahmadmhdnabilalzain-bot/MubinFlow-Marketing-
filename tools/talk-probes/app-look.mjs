@@ -11,7 +11,7 @@ import { contextOf } from '../lib/app-look/seat.mjs';
 import { standinPage } from '../lib/app-look/standin.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { FORM } from '../lib/talk-say.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const briefs = ['a', 'b', 'c'].map((id) => ({ id, name: `D ${id}`,
   idea: `Idea ${id}.` }));
@@ -38,7 +38,7 @@ async function run(stays) {
     } else if (task.includes('Your direction:')) {
       pages += 1;
       text = standinPage(`D a, take ${pages}`, '#8a5a00');
-    } else if (task.startsWith(TALK_FORM.rule)) text = 'Keep the page.';
+    } else if (task.includes('did not agree')) text = ruled('Keep the page.');
     else if (task.includes(FORM.confirm)) {
       text = '{"settled":true,"words":"The title reads whole."}';
     }

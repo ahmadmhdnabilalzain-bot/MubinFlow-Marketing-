@@ -113,6 +113,13 @@ function fileFaults(read, ids) {
   return [...logo, ...screens];
 }
 
+/** The faults that are the reader's own judgement: likeness to the logo
+ * and screen files, and what it found itself. A ruling may settle these;
+ * every other fault is held by code, and none lifts it. */
+export const judgedFaults = (read, ids) => [
+  ...fileFaults(read, ids).filter((f) => f.includes(' differs from its ')),
+  ...list(read.faults).map(String)];
+
 /** The faults of a read picture: `read` is the model's JSON, `ids` the
  * screens whose files went with it. */
 export function readFaults(read, card, facts, ids = []) {

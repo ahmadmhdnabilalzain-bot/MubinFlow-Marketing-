@@ -10,6 +10,7 @@ import { standInWriter } from '../lib/card-prompt-write.mjs';
 import { previewCard } from '../lib/card-preview-run.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { PNG } from '../lib/preview-testkit.mjs';
+import { FORM } from '../lib/talk-say.mjs';
 
 const card = { id: 'c1', headline: 'One name. A system.', planId: 'p',
   lead: 'Choose your system.',
@@ -32,8 +33,14 @@ async function run(ok, dies = false) {
   let made = 0;
   const ask = async (q) => {
     if (q.prompting) return standInWriter(q);
-    if (q.task.startsWith(TALK_FORM.rule)) return { text: 'REJECT: held.' };
+    if (q.task.startsWith(TALK_FORM.rule)) {
+      return { text: '{"stands":false,"words":"held"}' };
+    }
     if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
+    if (q.task.startsWith(FORM.confirm)) {
+      return { text: '{"settled":false,"words":"it is still wrong"}' };
+    }
+    if (q.task.startsWith('The reader holds')) return { text: 'Noted.' };
     n += 1;
     return { costUsd: 0, text: JSON.stringify({ faults: [], ...same,
       lines: ok(n) ? [card.headline, card.lead] : ['wrong'] }) };

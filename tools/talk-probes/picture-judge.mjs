@@ -9,7 +9,7 @@ import path from 'node:path';
 import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -53,7 +53,7 @@ async function run(passes) {
       text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
         + `\nVersion: ${version}\n- the light is flat`;
     } else if (task.startsWith('Rule on this talk')) {
-      text = 'REJECT: the step is made without it.';
+      text = ruled('the step is made without it.', false);
     }
     return { text, model, costUsd: 0, units };
   };

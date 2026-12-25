@@ -28,6 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { carryOut, ruling } from './talk-ruling.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -45,12 +46,18 @@ export const LATER = null;
 /** Room for one turn of a talk, in characters. */
 export const TALK_CHARS = 6000;
 
+const waits = (t) => t.state === 'confirmed' && t.stands === false
+  && !t.acted;
+/** Still this matter's talk: not confirmed, or ruled and not acted on.
+ * Nothing new opens on the matter while it is. */
+export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
+
 /** Why talks still hold the work; [] when every one is confirmed. */
 export const talkProblems = (talks) => (!Array.isArray(talks)
   ? ['no talks on the record: nothing was confirmed']
-  : talks.filter((t) => t.state !== 'confirmed')
-    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${t.state}, not `
-      + 'confirmed'));
+  : talks.filter(unsettled)
+    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${waits(t)
+      ? 'ruled and not acted on' : `${t.state}, not confirmed`}`));
 
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
@@ -81,6 +88,25 @@ export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
 const HAVE_AGAIN = 'The ruling is final. What is asked is your '
   + 'confirmation that you have it.';
 
+/** What the manager above both is asked, after what was said. */
+export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
+  + 'false, "words": "your ruling; where it does not stand, what the maker '
+  + 'must now do"}. stands true: the work goes on as it is. stands false: the '
+  + 'maker does what you say before anything goes on or is paid.';
+
+/** The ruling as the seat gave it, text or object; null without a flag. */
+export function ruleOf(reply) {
+  let o = reply;
+  if (typeof reply === 'string') {
+    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
+      return null;
+    }
+  }
+  const said = typeof o?.words === 'string' ? o.words.trim() : '';
+  return typeof o?.stands === 'boolean' && said
+    ? { stands: o.stands, words: said } : null;
+}
+
 /** A side's reply to a ruling, as its seat gave it: text or the object
  * read from it. Without the flag it is words that confirm nothing. */
 export function haveOf(reply) {
@@ -106,7 +132,7 @@ const firstAnswer = (t) => t.turns.find((x) => x.kind === 'answer')?.text;
 /** True where a confirmed talk was about something else: what is new
  * has not been confirmed and gets a talk of its own. A caller that only
  * takes a talk up again states neither. */
-const moved = (t, spec) => t.state === 'confirmed'
+const moved = (t, spec) => !unsettled(t)
   && ((spec.about !== undefined && t.question !== words(spec.about, 'about'))
     || (spec.answer !== undefined
       && firstAnswer(t) !== words(spec.answer, 'answer'))
@@ -132,6 +158,12 @@ async function opened(r, talks, spec, at) {
     ...(spec.event ? { event: spec.event } : {}),
     answered: spec.answer === undefined
       ? undefined : words(spec.answer, spec.answerer) }, at())) - 1;
+  // work handed over as it opens: a new version may be handed over later
+  const given = [spec.answer, spec.handed, spec.fact]
+    .some((x) => x !== undefined);
+  if (given || spec.event === 'opener' || spec.handedOver) {
+    talks[i] = { ...talks[i], handed: true };
+  }
   if (spec.handed !== undefined) talks[i] = handedOn(r, talks[i], spec, at);
   if (spec.fact) {
     talks[i] = r.marketingTalkEvent(talks[i], spec.answerer, spec.fact, at());
@@ -197,9 +229,7 @@ function answerOf(r, t, said, at) {
 async function move(r, t, spec, at) {
   const ruled = (t.turns ?? []).some((x) => x.kind === 'ruling');
   if (t.ruler && !ruled) {
-    const rule = await spec.rule(t);
-    return rule === LATER ? LATER
-      : r.marketingTalkRule(t, t.ruler, words(rule, 'the ruling'), at());
+    return ruling(r, t, spec, at);
   }
   if (t.ruler) return confirmHad(r, t, spec, at);
   if (t.state === 'open') {
@@ -228,8 +258,10 @@ export async function settle(talks, spec,
     talks[i] = r.marketingTalkForced(talks[i]);
     await kept(talks, i, spec);
   }
-  while (talks[i].state !== 'confirmed') {
-    const m = await move(r, talks[i], spec, at);
+  while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
+    const m = talks[i].state === 'confirmed'
+      ? await carryOut(r, talks[i], spec, at)
+      : await move(r, talks[i], spec, at);
     if (m === LATER) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
@@ -239,6 +271,7 @@ export async function settle(talks, spec,
       talks[i] = r.marketingTalkRaise(m.talk).talk;
     }
     await kept(talks, i, spec);
+    if (m.stop) throw new Error(m.stop);
     if (m.held) break;
   }
   return talks[i];

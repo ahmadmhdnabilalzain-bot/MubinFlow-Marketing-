@@ -76,6 +76,10 @@ test('4qo: a five that loses twice is recorded as lost, sent back only '
   assert.equal(order.barTest.oursWins, false);
   assert.equal(order.barTest.rounds, 2);
   assert.ok(order.barTest.narrow.length > 0);
+  const talk = order.records.at(-1).talks.find((t) => t.channel
+    === 'concept-bar');
+  assert.deepEqual([talk.asker, talk.to, talk.state],
+    ['creative-director', 'copywriter', 'confirmed']);
 });
 
 test('narrowOf marks our concepts ranked below the fresh best', () => {

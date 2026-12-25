@@ -38,6 +38,7 @@
     ["website-guide", "web-concept"]},
   "talk": {"does": "judge", "add": true, "web": true, "actions":
     ["picture-person"]},
+  "chat-talk": {"does": "judge", "actions": []},
   "talk-legal": {"does": "call", "artefact": "words", "add": true, "web": true,
     "actions": ["legal-page", "web-copy"]},
   "talk-legal-read": {"does": "judge", "artefact": "words", "add": true, "web":
@@ -420,7 +421,7 @@
   ["^arabic-talk-", "arabic-talk"],
   ["^legal-", "legal-pages"],
   ["(^|-)talk-[a-z]+$", "agent-talk"],
-  ["^social-script-(rule|have)$", "agent-talk"],
+  ["^social-script-(rule|have|answer|confirm)$", "agent-talk"],
   ["^concept-(create|edit)", "concept-new"],
   ["^concept-(fresh|bench)", "concept-judge"],
   ["^social-picture-", "social-picture"],

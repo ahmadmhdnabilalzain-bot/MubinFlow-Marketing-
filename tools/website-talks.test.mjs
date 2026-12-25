@@ -15,6 +15,7 @@ import { builder, page, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
 import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
+import { had,ruled as stands } from './lib/had-testkit.mjs';
 
 const list = entries();
 const POINT = { what: 'x', where: 'press', rule: 'way back' };
@@ -112,7 +113,8 @@ test('R9: what the manager rules changes what the maker is given',
   async () => {
     const say = async (_role, step) => (step === 'read'
       ? '{"settled":false,"words":"What pace?"}'
-      : step === 'rule' ? 'Read it slowly, one idea a breath.' : 'Noted.');
+      : step === 'rule' ? stands('Read it slowly, one idea a breath.')
+        : had('Noted.'));
     const got = await fill({ say, ask: async () => 'YES',
       readPage: async () => null }).done;
     assert.match(got.block, /manager ruled[\s\S]*one idea a breath/);
@@ -154,6 +156,13 @@ test('R16: a ruling to stop keeps the build held', async () => {
   assert.equal(r.ok, false);
   assert.match(r.message, /after 2 repairs/);
   assert.equal(matchDue(read(w.file)), true);
+  // nothing after it: no approval, so no payment for it, and no more calls
+  assert.match(buildMatchProblems(read(w.file), 3, w.file).join(),
+    /differs from the approved/);
+  const asked = [];
+  const next = await run(w, { ask: seat(['match'], asked) });
+  assert.equal(next.ok, false);
+  assert.equal(asked.length, 0);
 });
 
 test('R17: a weakness of the concept is a talk with its signer',

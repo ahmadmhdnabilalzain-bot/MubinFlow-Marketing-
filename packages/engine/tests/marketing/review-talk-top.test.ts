@@ -35,7 +35,11 @@ describe("a talk the managing director is part of", () => {
       expect(t.turns.find((x) => x.kind === "ruling")!.by).toBe(MD);
       expect(t.state).not.toBe("confirmed");
       expect(marketingTalkWaits(t)).toContain(other);
-      const mine = ok(marketingTalkConfirm(t, MD, "As I ruled.", AT));
+      // where MD opened it, the decision is its own: it confirms nothing
+      // of it, and the other side alone does
+      const own = marketingTalkConfirm(t, MD, "As I ruled.", AT);
+      expect(own.ok).toBe(opener !== MD);
+      const mine = own.ok ? own.talk : t;
       expect(mine.state).not.toBe("confirmed");
       expect(marketingTalkWaits(mine)).toEqual([other]);
       expect(ok(marketingTalkConfirm(mine, other, "I have it.", AT)).state)
