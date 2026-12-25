@@ -15287,7 +15287,9 @@
    "evidence": [
     "packages/engine/tests/marketing/attempts.test.ts",
     "packages/engine/tests/marketing/funding.test.ts",
-    "packages/engine/tests/marketing/generation-rule.test.ts"
+    "packages/engine/tests/marketing/generation-rule.test.ts",
+    "tools/people-two-takes.test.mjs",
+    "tools/social-genfilm-refused.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24499,6 +24501,13 @@
    ],
    "check": "code",
    "evidence": [
+    "tools/approval-unclear.test.mjs",
+    "tools/approval-ruled.test.mjs",
+    "tools/held-row.test.mjs",
+    "tools/talk-mend-ruled.test.mjs",
+    "tools/people-ruled-take.test.mjs",
+    "tools/film-ruled-held.test.mjs",
+    "tools/judge-own-age.test.mjs",
     "packages/engine/tests/marketing/lifecycle.test.ts",
     "tools/website-flow.test.mjs",
     "tools/visual-flow-make.test.mjs"

@@ -19,7 +19,11 @@ test('chat: a crash in the act, then other words: one talk, acted once',
   async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'due-'));
     const ctx = { dir, job: 'j', role: 'account-manager' };
-    const say = async (_who, _model, system) => {
+    const say = async (_who, _model, system, task) => {
+      // shown the ruled reply, the reviewer takes it
+      if (/"reply":"short"/.test(task)) {
+        return '{"settled":true,"words":"Taken."}';
+      }
       if (/you have this ruling/.test(system)) return had('I have it.');
       return /^Rule on/.test(system) ? ruled('Say it shorter.', false)
         : open;

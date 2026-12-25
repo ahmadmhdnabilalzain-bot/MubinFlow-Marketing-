@@ -120,22 +120,46 @@ export const stopped = (t) => t.stands === false
 export const AGREED = ' agrees it is wrong: ';
 export const UNREAD = ' gave no readable answer';
 
+/** The fact that the maker's side disowns or never answered for the
+ * document, as filed since the asker last spoke; undefined where not. */
+export function disowned(t) {
+  const turns = t.turns ?? [];
+  const asked = turns.findLastIndex((x) => x.by === t.asker);
+  return [...turns.slice(asked + 1).map((x) => x.text), t.answer]
+    .map((x) => String(x ?? ''))
+    .find((x) => x.includes(AGREED) || x.includes(UNREAD));
+}
+
+/** Ruled against, and the maker has not acted on it yet. */
+const due = (t) => t.stands === false && t.state === 'confirmed' && !t.acted;
+
+/** A version a ruling still waits on: the one ruled on where a reviewer
+ * or the maker was on the point, and any later one once the maker has had
+ * a try at it that was not accepted. */
+function waitsOn(t, at) {
+  const m = /^(?:hand-over\/(.+)@(\d+)>|([a-z-]+):.*@v(\d+))/.exec(t.id);
+  const [name, version] = at.split('@');
+  if (!due(t) || m === null || (m[1] ?? m[3]) !== name) return false;
+  const ruled = Number(m[2] ?? m[4]);
+  return Number(version) === ruled
+    || (Number(version) > ruled && t.turns.some((x) => x.text === TRIED));
+}
+
 /** Why one talk leaves the document it is about not to be taken on. */
 function refusedBy(t) {
-  if (stopped(t)) {
+  if (stopped(t) || due(t)) {
     const r = t.turns.findLast((x) => x.kind === 'ruling');
     return `${r.by} ruled it must be corrected: ${r.text}`;
   }
-  const said = String(t.answer ?? '');
-  return t.state !== 'confirmed'
-    && (said.includes(AGREED) || said.includes(UNREAD)) ? said : undefined;
+  return t.state !== 'confirmed' ? disowned(t) : undefined;
 }
 
 /** The one place that says whether a version of a document stands: why
  * not, for every user of it, one entry a talk. Its maker answers them in
  * a new version, and nothing else clears them. */
 export const against = (talks, at) => (talks ?? []).filter((t) =>
-  t.id.startsWith(`hand-over/${at}>`)).map(refusedBy).filter(Boolean);
+  t.id.startsWith(`hand-over/${at}>`) || waitsOn(t, at))
+  .map(refusedBy).filter(Boolean);
 
 const APPLIED = 'New work came on the ruling.';
 const NOTHING_NEW = 'No new work came on the ruling.';
@@ -185,7 +209,8 @@ const orderOf = (t) => [t.turns.findLast((x) => x.kind === 'ruling').text,
     .map((x) => `${x.by}, releasing the hold: ${x.text}`)].join('\n');
 
 /** What stands, so that the same thing laid out otherwise reads the same. */
-const laid = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object'
+export const laid = (v) => JSON.stringify(v, (_k, x) => (x
+  && typeof x === 'object'
   && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort()
     .map((k) => [k, x[k]])) : x));
 

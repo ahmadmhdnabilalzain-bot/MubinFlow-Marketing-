@@ -9,6 +9,7 @@ import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { settle, talkProblems, talksAt, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { jobDir } from './usage.mjs';
 
 export const CHAT_ROUNDS = 2;
@@ -56,10 +57,15 @@ export async function replyTalk(o) {
     read: (t) => say(reviewer, TALK_FORM.confirm, shown(t), verdict),
     again: async (what) => (await adjust(what)).words,
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
-    act: onNewWork(() => text, async (order) => {
+    // the reviewer reads the ruled reply; on a no the earlier one stands
+    act: onNewWork(() => text, async (order, t) => {
+      const was = text;
       if ((await adjust(order)).refused) {
         throw new LoopRefusal('the ruling was not applied to the reply');
       }
+      if (text !== was && !await askerCheck(t, (task) => o.say(reviewer,
+        cfg.models.review, TALK_FORM.confirm, task),
+      { ruling: order, reply: text }, save)) text = was;
     }),
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
