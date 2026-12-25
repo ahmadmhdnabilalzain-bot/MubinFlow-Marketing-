@@ -4,7 +4,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { against } from './lib/talk-ruling.mjs';
-import { of, ruledOrder, run, RULING } from './lib/site-ruled-order.mjs';
+import { of, ruledOrder, run, RULING }
+  from './lib/site-ruled-order-testkit.mjs';
 
 const waits = (o, a) => (o.awaiting ?? []).find((w) => w.artifact === a);
 

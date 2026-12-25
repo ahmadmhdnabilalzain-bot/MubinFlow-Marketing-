@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { built, of, ruledOrder, run } from './lib/site-ruled-order.mjs';
+import { built, of, ruledOrder, run } from './lib/site-ruled-order-testkit.mjs';
 import { takeClientActs } from './lib/pick-lock.mjs';
 import { buildRound } from './lib/website-state.mjs';
 

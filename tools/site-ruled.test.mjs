@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { against } from './lib/talk-ruling.mjs';
 import { forStep } from './lib/action-steps.mjs';
-import { of, ruledOrder, run, RULING } from './lib/site-ruled-order.mjs';
+import { of, ruledOrder, run, RULING }
+  from './lib/site-ruled-order-testkit.mjs';
 
 const AT = 'arabic-brand-sheet@1';
 

@@ -71,7 +71,7 @@ const make = (name) => makeDispatch('make', file, name,
   { 'job-number': order.jobNumber }, deps);
 let step;
 const port = process.env.RULED_PORT;
-if (port) step = await (await import('./site-ruled-port.mjs'))
+if (port) step = await (await import('./site-ruled-port-testkit.mjs'))
   .walk({ file, order, make, log, lose: port === 'lose' });
 else if (clock) {
   const { makePre } = await import('./website-order-port.mjs');

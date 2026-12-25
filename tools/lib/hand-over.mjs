@@ -187,7 +187,8 @@ function talkOf(c, talks, h, first, hold) {
 }
 
 /** Runs every waiting hand-over of the order file and saves the talks.
- * `deps.ask` stands in for the model in a test. */
+ * `deps.ask` stands in for the model in a test; `deps.only`, a set of talk
+ * ids, runs those talks and no other. */
 export async function runHandOvers(file, opts = {}, deps = {}) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   order.talks ??= [];
@@ -197,7 +198,8 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     ask: deps.ask ?? orderAsk(claudeAsk, file),
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const had = hadOf(order);
-  const waiting = handOvers(order).filter((h) => !had(h, h.reader));
+  const waiting = handOvers(order).filter((h) => !had(h, h.reader)
+    && (!deps.only || deps.only.has(idOf(h, h.reader))));
   for (const reader of new Set(waiting.map((h) => h.reader))) {
     const list = waiting.filter((h) => h.reader === reader);
     const fresh = list.filter((h) => !order.talks.some((t) =>

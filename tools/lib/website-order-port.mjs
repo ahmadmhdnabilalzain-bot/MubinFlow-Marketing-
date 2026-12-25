@@ -29,6 +29,7 @@ import { CARDS } from './card-deps.mjs';
 import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
 import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
 import { launchView } from './site-launch-view.mjs';
+import { clockHandOvers } from './hand-over-clock.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -184,6 +185,10 @@ export function websiteOrderPort(client, files, flow, dry = false,
     state: async (c, id) => {
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);
+      if (!dry) {
+        await clockHandOvers(files[id], jobNumberOf(files[id], id),
+          makers['hand-overs']);
+      }
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
       await takeWords(c, id);
