@@ -15,7 +15,7 @@ import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-import { readBlocked, walkBlocked } from "./stopped";
+import { lockedOut, readBlocked, walkBlocked } from "./stopped";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -32,7 +32,10 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
     ports: h.ports, run: h.capabilities.run,
     walk: async (r) => {
       const first = ownerSiteGate(r.client, site);
-      if (!first.ok) return first;
+      if (!first.ok) {
+        await lockedOut(h, r.client);
+        return first;
+      }
       const open = await opened(h, r.client);
       if (!open.ok) return open;
       // no scope stored: a run placed now could only fail
