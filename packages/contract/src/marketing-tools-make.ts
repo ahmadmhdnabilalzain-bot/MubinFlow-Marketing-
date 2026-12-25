@@ -49,6 +49,7 @@ const fail = (ctx: Ctx, path: string, message: string) =>
 type Make = { act: string; key?: string | undefined;
   attempt?: number | undefined;
   verdict?: string | undefined; note?: string | undefined;
+  words?: string | undefined;
   cause?: string | undefined;
   promptData?: string | undefined; references?: string[] | undefined;
   redo?: unknown };
@@ -63,7 +64,7 @@ function checkMake(v: Make, ctx: Ctx) {
 /** Filing a flow's film names only the asset: all else is journalled. */
 function checkFilm(v: Make, ctx: Ctx) {
   if (v.key === undefined) fail(ctx, "key", "a filing has a key");
-  for (const k of ["attempt", "verdict", "note", "cause", "promptData",
+  for (const k of ["attempt", "verdict", "note", "cause", "words", "promptData",
     "references", "redo"] as const) {
     if (v[k] !== undefined) fail(ctx, k, "a filing carries none");
   }
@@ -104,6 +105,9 @@ export const MarketingMediaMakeInput = z.strictObject({
   attempt: z.number().int().min(1).max(L.attemptsMax).optional(),
   verdict: z.enum(["accept", "refuse"]).optional(),
   note: text(1, 300).optional(),
+  /** The caller's own words to the other seat of an open talk on this
+   * asset: the maker's on what it changed, the reviewer's on a pass. */
+  words: text(1, 300).optional(),
   /** What a refusal of a paid attempt is put down to (waste log). */
   cause: MarketingWasteCause.optional(),
 }).superRefine((v, ctx) => {

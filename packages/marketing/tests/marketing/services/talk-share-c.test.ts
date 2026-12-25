@@ -183,7 +183,7 @@ describe("council: each seat confirms the chair's ruling", () => {
       const r = await run(says([false, true]));
       expect(r.status).toBe("accepted");
       expect(talk(r).turns.map((x) => x.kind))
-        .toEqual(["ask", "answer", "again", "answer", "confirm"]);
+        .toEqual(["event", "again", "answer", "confirm"]);
     });
   it("goes up after three objections and both confirm the ruling",
     async () => {
@@ -199,6 +199,11 @@ describe("council: each seat confirms the chair's ruling", () => {
     expect(r.refusedWhy).toContain("beta");
     expect(MarketingCouncilRun.safeParse({ ...r, status: "accepted",
       refusedWhy: undefined }).success).toBe(false);
+  });
+  it("keeps a no to the final ruling, and stays unconfirmed", async () => {
+    const r = await run(says([false, false, false, false]));
+    expect(talk(r).turns.at(-1)).toMatchObject({ kind: "again" });
+    expect(talk(r).state).not.toBe("confirmed");
   });
   it("takes up a lost seat with a fresh member of the seat", async () => {
     const m = says([new Error("lost")]);

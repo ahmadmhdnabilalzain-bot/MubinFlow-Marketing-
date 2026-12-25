@@ -30,7 +30,8 @@ function seats(log: string[], die?: string): MarketingTalkSeats {
     log.push(name);
     return `${name}: said`;
   };
-  return { rule: () => call("rule"), have: (who) => call(who) };
+  return { rule: () => call("rule"), have: async (who) =>
+    ({ confirmed: true, words: await call(who) }) };
 }
 
 /** The talk refused three times: it has gone up. */

@@ -86,7 +86,8 @@ describe("attempt-judge", () => {
       const after = await moveOf(rig, a.id, ATTEMPT_JUDGE);
       const gated = await done(after as never);
       expect(gated.message).toContain("talk_close");
-      ask(await a.q.call("media_make", judge("still-one", 2, "accept")));
+      ask(await a.q.call("media_make", judge("still-one", 2, "accept",
+        { words: "Warm now." })));
       expect((await talkOf(rig, a.id)).state).toBe("confirmed");
       expect(await marketingTalkHold(a.r.ports.store, CLIENT)).toBeNull();
     });
@@ -113,7 +114,8 @@ describe("attempt-judge", () => {
       const at = await moveOf(rig, a.id, ATTEMPT_MAKER);
       // the maker remakes from the task it was already in
       ask(await a.m.call("media_make", make("still-one", "key-own-2",
-        { redo: { replaces: 1, why: "Cold light" } })));
+        { redo: { replaces: 1, why: "Cold light" },
+          words: "I warmed the light." })));
       const now = await rig.ports.store.get(CLIENT, "task", at.task.id);
       expect(now.ok && now.record.state).toBe("done");
     });
@@ -152,7 +154,7 @@ describe("floor-judge", () => {
     const v = await floorRound(1, 9, {});
     expect(v.talk).toMatchObject({ state: "confirmed" });
     expect(v.talk?.turns?.map((t) => t.kind))
-      .toEqual(["ask", "answer", "confirm"]);
+      .toEqual(["event", "answer", "confirm"]);
   });
   it("never lets two long matters share a talk", () => {
     const long = "v".repeat(200);
