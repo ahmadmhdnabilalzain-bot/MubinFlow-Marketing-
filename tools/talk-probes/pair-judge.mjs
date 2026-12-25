@@ -9,7 +9,7 @@ import { marketingFloorCompare } from
 import { logoPairJudge } from '../lib/logo-pair.mjs';
 import { pairTalk } from '../lib/pair-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { ends, read, temp, upWords } from './version-kit.mjs';
+import { ends, read, temp, makerWords } from './version-kit.mjs';
 
 const still = [{ name: 'a.png', bytes: new Uint8Array([1]) }];
 const side = (n) => ({ type: n, colour: n, layout: n, imagery: n,
@@ -28,7 +28,7 @@ async function run(ours) {
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
       rival: { id: 'r' }, ours: still, theirs: still });
     await pairTalk(file, v, { maker: 'logo-designer',
-      say: counted(async (who, c) => upWords(c.task)) });
+      say: counted(async (who, c) => makerWords(c.task)) });
   }
   const { talks } = read(file);
   t.done();

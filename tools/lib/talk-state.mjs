@@ -12,3 +12,8 @@ export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
 /** Every word the manager ruled, the answers to questions among them. */
 export const ruledText = (t) => [...new Set(t.turns
   .filter((x) => x.kind === 'ruling').map((x) => x.text))].join('\n');
+
+/** A judge's verdict a gate may exit 0 on: a pass whose talk with the
+ * maker, where it has one, holds nothing. */
+export const passes = (v) => v.outcome === 'pass'
+  && (v.talk === undefined || !unsettled(v.talk));
