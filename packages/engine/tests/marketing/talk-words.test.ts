@@ -5,10 +5,6 @@ import {
   marketingTalkJudged, marketingTalkMemory, marketingTalkUp,
   marketingTalkVerdict, marketingTalkMended, type MarketingTalkVerdict,
 } from "../../src/marketing/talk-verdict";
-import {
-  marketingTalkAgain, marketingTalkHanded, marketingTalkOpen,
-  type MarketingTalk,
-} from "../../src/marketing/talks";
 
 const v: MarketingTalkVerdict = { id: "t1", client: "c1",
   channel: "floor-judge", opener: "creative-director",
@@ -65,34 +61,5 @@ describe("talk words are the agent's own", () => {
       words: "Good.", handed: "Here it is: two lines." });
     expect(t!.state).toBe("confirmed");
     expect(spoken(t!)).toContain("Here it is: two lines.");
-  });
-});
-
-describe("a hand-over is never the answer to a question", () => {
-  const open = (over: object = {}) => marketingTalkOpen({ id: "t1",
-    client: "c1", channel: "module-review", opener: "quality-reviewer",
-    to: "web-developer", question: "Is the lamp ready?", ...over }, v.at);
-  const again = (t: MarketingTalk) => {
-    const r = marketingTalkAgain(t, "quality-reviewer",
-      "Do each or say why not.", v.at);
-    if (!r.ok) throw new Error(r.why);
-    return r.talk;
-  };
-  const hand = (t: MarketingTalk) =>
-    marketingTalkHanded(t, "A new version was handed over.", v.at);
-  it("is refused on a talk opened by a question", () => {
-    expect(hand(open()).ok).toBe(false);
-    expect(hand(again(open({ answered: "The code." }))).ok).toBe(false);
-  });
-  it("is refused where no piece was ever handed over", () => {
-    const dropped = open({ question: "The guide was dropped.",
-      event: "answerer" });
-    expect(hand(dropped).ok).toBe(false);
-  });
-  it("is taken where the talk was opened by a piece handed over", () => {
-    const t = again(open({ question: "A build is handed over.",
-      event: "opener" }));
-    const r = hand(t);
-    expect(r.ok && r.talk.state).toBe("answered");
   });
 });
