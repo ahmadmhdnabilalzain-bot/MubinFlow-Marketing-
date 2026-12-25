@@ -162,7 +162,7 @@ Playbooks:
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   judge a cut by others, or brief one.
 - [Smart-assisted post](playbooks/ai-assisted-post.md): a smart tool cut part;
-  [cut a trailer](playbooks/cut-a-trailer.md): a trailer or teaser.
+  [cut a teaser](playbooks/cut-a-teaser.md): a teaser post.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
   crash or chase; "cut on action", "dust", "empty frame".
 - [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
@@ -200,9 +200,9 @@ Frameworks:
 - [Seats](frameworks/nle-seats-and-routes.md): Premiere, Resolve, Final Cut;
   [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
   motion graphics or a CapCut source.
-- [Trailer structure](frameworks/trailer-structure.md): acts, pace;
+- [Teaser structure](frameworks/teaser-structure.md): acts, pace;
   [action cut rules](frameworks/action-cut-rules.md): six rules for action;
-- Ask another role: [trailer sound](frameworks/trailer-sound-request.md),
+- Ask another role: [teaser sound](frameworks/teaser-sound-request.md),
   [effects](frameworks/effects-request.md),
   [shot](frameworks/shot-request.md) requests.
 
@@ -220,7 +220,7 @@ Templates, checklists, examples:
   [home care](examples/daleel-rough-cut.md),
   [roastery video](examples/rimal-video-deliverable.md),
   [clinic](examples/sahaab-video-deliverable.md),
-  [trailer](examples/najd-trailer-cut.md),
+  [teaser](examples/najd-teaser-cut.md),
   [reference film](examples/reference-the-fall-cut.md),
   [live fix](examples/rahaal-live-fix.md),
   [recitation](examples/sidr-recitation-cut.md),

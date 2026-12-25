@@ -1,10 +1,10 @@
-# Worked example: a trailer cut from windows
+# Worked example: a teaser cut from windows
 
 Client: Najd Ridge Challenge (invented), a three-day desert race on
-20 March. Brief: a 45 s trailer, 16:9, from ten accepted clips, to the
+20 March. Brief: a 45 s teaser, 16:9, from ten accepted clips, to the
 licensed track "Sand Run" (96 BPM, 4/4; licence: online and social, UAE,
 six months from 1 February). Method:
-[cut a trailer](../playbooks/cut-a-trailer.md).
+[cut a teaser](../playbooks/cut-a-teaser.md).
 
 ## 1. Count
 
@@ -45,7 +45,7 @@ Director is offered 35 s.
 | Title, on the drop | 480 to 569 | 90 |
 | Act 3, montage | 570 to 704 | 135 |
 | Date card | 705 to 764 | 60 |
-| End card and billing | 765 to 839 | 75 |
+| End card | 765 to 839 | 75 |
 
 Cold open is the ridge, moving from frame 75. The crash is the first shot
 after the title, where the best frame pays. Bars: 1 to 4 quiet, 5 to 8
@@ -123,7 +123,7 @@ The 35 s, why 45 does not cut, the requests, and the open licence row.
 - **Count clean frames first** (out minus in plus one): the cut is built
   from windows, not from clip lengths.
 - **A beat driver** fits a 96 BPM licensed track with no voice; a
-  spoken trailer would be voice-led (see [cut-point
+  spoken teaser would be voice-led (see [cut-point
   rule](../frameworks/cut-point-rule.md)).
-- **The licence's media and dates** bound where the trailer may run: a
+- **The licence's media and dates** bound where the teaser may run: a
   version outside them waits for a new row.

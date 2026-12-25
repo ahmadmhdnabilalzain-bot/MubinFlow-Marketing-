@@ -55,7 +55,7 @@ curl and pdftotext when the page renderer returns nothing.
 - Amazon ads: ad-specs pages [S89]-[S95]; check locale lists.
 - noon, talabat, Careem: noon guidelines PDF [S96]-[S99]; Careem
   page [S100]; ask talabat and Careem for sheets.
-- YouTube and connected TV: [S107]-[S110].
+- YouTube: [S107]-[S109].
 - Audio ads: Spotify [S111][S112]; Anghami needs a written spec from
   its sales contact; Amazon audio [S92].
 - AI answer-surface ads: Google AI ads [S115].

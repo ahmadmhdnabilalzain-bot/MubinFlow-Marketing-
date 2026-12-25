@@ -130,7 +130,7 @@ Paid formats
   building paid creative on either platform.
 - [Display banners](ads/display-banners.md): read when building
   standard banner sizes or HTML5 ads.
-- [YouTube](ads/youtube-ctv.md): read when exporting video for YouTube
+- [YouTube](ads/youtube-ads.md): read when exporting video for YouTube
   formats, on phones and TV screens.
 - [AI answer-surface ads](ads/ai-search-ads.md): read when planning
   Google ads in AI Overviews and AI Mode.

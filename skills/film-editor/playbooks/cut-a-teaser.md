@@ -1,12 +1,12 @@
-# Playbook: cut a trailer
+# Playbook: cut a teaser
 
 Verified: 2026-12-14
 
 ## Trigger
 
-A brief asks for a trailer, a teaser or a film "in the manner of" one,
-for an event, a launch or a film. Read
-[trailer structure](../frameworks/trailer-structure.md) first.
+A brief asks for a teaser post, cinematic in look, for an event or a
+launch. Read
+[teaser structure](../frameworks/teaser-structure.md) first.
 
 ## Inputs
 
@@ -51,7 +51,7 @@ cards needed with their minimum frames; the platforms and the licence row.
 9. Write what each cut hides, using
    [hide or expose a fault](hide-generated-faults.md).
 10. Write the requests: the sound to the sound pass with
-    [the sound request](../frameworks/trailer-sound-request.md), the
+    [the sound request](../frameworks/teaser-sound-request.md), the
     effects to the composite pass with
     [the effects request](../frameworks/effects-request.md).
 11. Check the rights with the
@@ -71,7 +71,7 @@ cards needed with their minimum frames; the platforms and the licence row.
 - A shot needed that does not exist: use
   [clean frames and the shot request](clean-frames-and-shot-request.md);
   nothing is ordered by you.
-- Vertical from a wide trailer: see
+- Vertical from a wide teaser: see
   [reframing](../frameworks/reframing.md); a crop is not the answer.
 - Lettering on a product or a car that is garbled: never keep it; the
   composite pass sets the real artwork; see the effects request.
@@ -92,18 +92,18 @@ says why; sections match the bars; flashes per second are counted.
 
 ## Effort
 
-A trailer of 35 to 60 seconds from accepted clips: two to three hours.
+A teaser of 35 to 60 seconds from accepted clips: two to three hours.
 
 ## Choosing
 
-- **Cold open on a hold** fits a trailer whose strongest frame earns a
+- **Cold open on a hold** fits a teaser whose strongest frame earns a
   silence; **opening with the strongest frame** fits a short teaser. If
   the Director insists, cut both and say which you would sign.
 - **Driver action in act 2** fits a fight or crash stretch; the beat grid
   returns at the title (see [cut an action
   sequence](cut-an-action-sequence.md)).
 - **Order a shot** through the clean frames route, never by yourself.
-- **Re-cut for vertical** fits a trailer whose subject can move inside
+- **Re-cut for vertical** fits a teaser whose subject can move inside
   the crop; a plain crop is the rejected alternative (see
   [reframing](../frameworks/reframing.md)).
 - **Real artwork in the composite pass** fits garbled lettering on a

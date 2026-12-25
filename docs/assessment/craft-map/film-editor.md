@@ -50,8 +50,8 @@ the best-practitioner bar of LEDGER 4gt.
 - T03 Cutting to voice and to music: HELD.
   film-editor/playbooks/cut-to-voice-and-music.md,
   video-editing/music-editing.md.
-- T04 Trailer and teaser cutting: HELD. playbooks/cut-a-trailer.md,
-  frameworks/trailer-structure.md.
+- T04 Teaser cutting: HELD. playbooks/cut-a-teaser.md,
+  frameworks/teaser-structure.md.
 - T06 Long-form and episodic editing: HELD.
   library/h4/series-edit.md.
   Was thin: no series-level continuity or recap
@@ -151,7 +151,7 @@ the best-practitioner bar of LEDGER 4gt.
 - T41 Rough mix and ducking in the edit: HELD.
   video-editing/mixing-and-loudness.md, sound-finishing.md.
 - T42 Hand-off to sound design and stems: HELD.
-  frameworks/trailer-sound-request.md, video-editing/sound-design.md.
+  frameworks/teaser-sound-request.md, video-editing/sound-design.md.
 ### Picture
 
 **Finish**

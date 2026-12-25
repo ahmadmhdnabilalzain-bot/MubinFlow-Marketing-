@@ -22,7 +22,7 @@ slot has no usable shot. Read before asking for anything.
    b. a crop to a second framing, if the pixels allow
       ([reframing](../frameworks/reframing.md)); frames are the same
       clean frames, only the view changes;
-   c. a shorter whole-bar length ([trailer](cut-a-trailer.md)) or a
+   c. a shorter whole-bar length ([trailer](cut-a-teaser.md)) or a
       shorter film, offered to the Director with the numbers;
    d. speed between 90 and 125 per cent; it moves a gap by one part in ten
       at the most: clean / 0.9 frames, so 800 frames give 889;
