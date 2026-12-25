@@ -8,7 +8,7 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
   upSeats } from './talk-seats.mjs';
-import { settle, talkRules } from './talks.mjs';
+import { settle } from './talks.mjs';
 import { returnedOf } from './make-text.mjs';
 import { dirOf, docOf, runStep, specOf } from './make-util.mjs';
 
@@ -114,22 +114,14 @@ function onOrder(deps, base, artifact) {
  * ruled, and both sides have the ruling. `seat` is the signer now; its
  * talk's ruler is returned, to read the document once more. */
 async function spent(c) {
-  const { talks, save } = c.file;
-  const r = await talkRules();
+  const { talks } = c.file;
   let ruler = null;
   let why = null;
-  for (const [i, t] of talks.entries()) {
+  for (const t of [...talks]) {
     if (!t.id.startsWith(`${c.artifact}/sign-off/`)
       || t.state === 'confirmed') continue;
-    if (!t.ruler) {
-      const up = r.marketingTalkRaise(t);
-      if (!up.ok) throw new Error(up.why);
-      talks[i] = r.marketingTalkEvent(up.talk, t.asker,
-        `No run is left for ${c.artifact}.`, new Date().toISOString());
-      save();
-    }
     const done = await settle(talks, { ...spec({ ...c, signer: t.asker },
-      t.id), about: t.question });
+      t.id), about: t.question, spent: true });
     if (rejected(done)) why ??= heldByRuling(c.artifact, done);
     if (t.asker === c.signer) ruler = done.ruler;
   }

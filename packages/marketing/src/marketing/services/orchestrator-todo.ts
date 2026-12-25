@@ -5,7 +5,9 @@ import { marketingKeyedId } from "./common";
 
 /** The id of the task for a step of a client: the same step, the same
  * id, so a second orchestrator makes the same task, never another. */
-export function marketingTaskId(client: string, s: MarketingStep): string {
+export function marketingTaskId(client: string,
+  s: MarketingStep & { task?: string }): string {
+  if (s.task !== undefined) return s.task;
   // A consult is its own record's task: one id for each consult.
   if ((s.artifact as string) === "consult") {
     // the first move keeps the id it always had; a later move has its own

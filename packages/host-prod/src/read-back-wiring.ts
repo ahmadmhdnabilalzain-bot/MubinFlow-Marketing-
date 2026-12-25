@@ -8,14 +8,22 @@ import { checkedPage } from "./read-back-talk";
 import type { Seat } from "./read-back-website";
 
 type Env = Record<string, string | undefined>;
+type Intake = { sector?: string | undefined;
+  sectorWords?: string | undefined };
+type Bar = { withSectorBar: <T>(read: () => Intake | null,
+  fn: () => T) => T };
 type Config = { loopConfig: () => { reviewHold?: { held?: boolean } } };
 /** Each client's asking is metered and capped on its own. */
 export const readBackJob = (client: string) => ({
-  job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD" });
+  job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD",
+  // writer and account manager open the same pool: the door asks for it
+  service: "website" });
 
 export async function hostReadBack(env: Env): Promise<ReadBack> {
   const c = await import(pathToFileURL(path.join(REPO,
     "tools/lib/gen-loop-config.mjs")).href) as Config;
+  const bar = await import(pathToFileURL(path.join(REPO,
+    "tools/lib/sector-bar-door.mjs")).href) as Bar;
   // a config with no switch is held
   const held = () => c.loopConfig().reviewHold?.held !== false;
   const dir = env["MARKETING_ORDERS_DIR"];
@@ -31,10 +39,14 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
   page: async (o) => {
     if (held()) return null;
     const job = readBackJob(o.client);
-    const write = await askOf(env, { ...job, service: "website" });
+    const write = await askOf(env, job);
     const check = await readerOf(env, { ...job, channel: "read-back" });
     if (!write || !check) return null;
-    return checkedPage(o, { write, check },
-      () => new Date().toISOString());
+    // no order file before payment: the sector guide is opened by the
+    // sector the client gave, and with no intake at all it stays shut
+    const { sector, sectorWords } = (o.facts ?? {}) as Intake;
+    const intake = sector || sectorWords ? { sector, sectorWords } : null;
+    return bar.withSectorBar(() => intake, () => checkedPage(o,
+      { write, check }, () => new Date().toISOString()));
   } };
 }

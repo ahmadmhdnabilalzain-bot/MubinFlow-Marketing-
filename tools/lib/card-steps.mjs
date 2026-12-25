@@ -81,7 +81,8 @@ async function cardsStep({ file, deps, jobNumber }) {
       .join(' | ')}`);
   }
   fileStep(file, 'concept-cards', { role: 'creative-director',
-    model: deps.models.cd, files: [doc], costUsd: rec.costUsd });
+    model: deps.models.cd, files: [doc], costUsd: rec.costUsd,
+    talks: rec.talks });
   return { ok: true, doc: { artifact: 'concept-cards', body } };
 }
 

@@ -29,7 +29,8 @@ export async function orderIn(languages, tweak = () => {}) {
     genPorts: async () => fakes.film, describe: fakes.describe,
     arabicGate: async (lines) => { gate.push(lines.length);
       return { approved: true, lines, record: {} }; },
-    catalogue: 'CATALOGUE', designer: fakes.designer });
+    catalogue: 'CATALOGUE', designer: fakes.designer,
+    talkAsk: fakes.talkAsk });
   process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
   const make = async (mix) => {
     const count = Object.values(mix).reduce((a, x) => a + x, 0);
