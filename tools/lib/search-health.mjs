@@ -19,11 +19,10 @@ export function checkModels() {
       timeout: 180_000 });
     if (r.status !== 0) {
       return `a model did not load: ${(r.stderr || r.error?.message || '')
-        .trim().split('\n').at(-1)?.slice(0, 150)}`;
+        .trim().split('\n').at(-1)}`;
     }
     if (script === RERANK_SCRIPT && r.stdout.includes('not loaded')) {
-      return `the first reranker is missing: ${r.stdout.trim()
-        .slice(0, 150)}`;
+      return `the first reranker is missing: ${r.stdout.trim()}`;
     }
   }
   return '';

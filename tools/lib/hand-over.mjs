@@ -14,7 +14,7 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
 import { newWords } from './talk-maker.mjs';
-import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle, unsettled } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -129,8 +129,7 @@ const found = (dir, f) => (fs.existsSync(path.resolve(f))
 
 function textOf(dir, doc) {
   return doc.files.map((f) =>
-    `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')
-      .slice(0, TALK_CHARS)}`).join('\n');
+    `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')}`).join('\n');
 }
 
 const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');

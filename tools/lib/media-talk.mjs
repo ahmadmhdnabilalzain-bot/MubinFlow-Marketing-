@@ -34,7 +34,7 @@ export function stampTalk(file, talk) {
 export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
     a.out)), `${a.job}-${a.step}.talks.json`));
-  const lines = text.trim().split('\n').slice(-6).join(' ');
+  const lines = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const talk = await judgeTalk(talks, {
     base: `${a.job}/${a.step}/media-review`, channel: 'media-review',
