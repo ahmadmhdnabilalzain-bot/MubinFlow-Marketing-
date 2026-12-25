@@ -102,3 +102,13 @@ describe("saying no to a document", () => {
       ok: false, code: "not-found" });
   });
 });
+
+describe("ninety thousand characters of what is wrong", () => {
+  it("are kept whole on the change", async () => {
+    const r = await rigged();
+    const long = "we bake sourdough. ".repeat(4_800).trim();
+    const said = await piece(r, r.owner, { wordsData: long });
+    expect(said.ok, JSON.stringify(said).slice(0, 400)).toBe(true);
+    expect((await get(r, "client-change", uid(500))).wordsData).toBe(long);
+  });
+});

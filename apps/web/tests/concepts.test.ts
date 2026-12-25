@@ -18,7 +18,9 @@ beforeAll(async () => {
 }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
-const say = { concept: "idea-3", comments: "The light and the colours" };
+// ninety thousand characters: kept whole with the pick
+const long = "The light and the colours. ".repeat(3_400).trim();
+const say = { concept: "idea-3", comments: long };
 
 describe("no concept before payment (LEDGER 4re)", () => {
   it("shows none, serves none and takes no pick while unpaid", async () => {
@@ -77,7 +79,7 @@ describe("none of these: five new ones (LEDGER 4rf)", () => {
   });
   it("files the ask as the client's, not a revision round", async () => {
     const r = await moreConcepts(w.owner, CLIENT, w.orderId,
-      "Too alike each other");
+      `Too alike each other. ${long}`);
     expect(r.ok).toBe(true);
     const g = await w.kit.ports.store.get(CLIENT, "concept-more", w.job);
     if (!g.ok) throw new Error("not filed");
@@ -127,7 +129,7 @@ describe("the pick", () => {
     if (!g.ok) throw new Error("no pick filed");
     expect(g.record).toMatchObject({ pick: "idea-3", jobNumber: w.job,
       by: { name: "Noor Owner", role: "client" },
-      comments: "The light and the colours" });
+      comments: long });
     expect(g.record.order[0]).toBe("idea-3");
     expect(g.record.order).toHaveLength(5);
     const shown = await w.kit.ports.store.list(CLIENT, "shown-options");

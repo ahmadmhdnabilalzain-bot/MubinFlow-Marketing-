@@ -13,9 +13,6 @@ import {
 } from "./intake-lines";
 import { marketingWords } from "./chat-words";
 
-/** What the chat record holds of one field (the contract's ceiling): a
- * longer one is sent back to the agent, never cut. */
-const VALUE_HELD = 600;
 export const tooLong = (what: string, max: number) =>
   `${what} is longer than ${max} characters: say it in ${max} or less, `
   + "or split it, and leave nothing out";
@@ -49,8 +46,6 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       if (no) problems.push(no);
       else { out.add(f.field); delete floor[f.field]; }
     } else if (v === "") problems.push(`"${f.field}" has no value`);
-    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
-      VALUE_HELD));
     else if (closeRefusal(st, f.field, v)) {
       problems.push(closeRefusal(st, f.field, v)!);
     } else if (f.field === "site" && siteKept) {
