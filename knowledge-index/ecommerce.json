@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4aa1f1ea90",
+   "hash":"391f5214bb",
    "tags":[
    "read","store","pages","listings","live","marketplace","product",
    "release"
@@ -148,25 +148,25 @@
   ]},
   {"file":
    "product-page.md",
-   "hash":"6df97b9c6b",
+   "hash":"59205cc96e",
    "tags":[
    "page","price","product","delivery","feeds","review","check","image"
   ],"sections":[
    [1,1,"The product page standard"],
    [8,2,"Components in order of importance"],
-   [43,2,"Re-read 2026-12-14 [S14454]"],
-   [50,2,"Writing rules"],
-   [59,2,"Structured data"],
-   [65,2,"Quality gate"],
-   [74,2,"When the standard move is wrong"],
-   [81,2,"Rimal Roastery worked example"],
-   [93,2,"Advanced methods"],
-   [107,2,"Choosing"],
-   [117,2,"Traps"],
-   [123,2,"Read log 2026-12-14"]
+   [44,2,"Re-read 2026-12-14 [S14454]"],
+   [51,2,"Writing rules"],
+   [60,2,"Structured data"],
+   [66,2,"Quality gate"],
+   [75,2,"When the standard move is wrong"],
+   [82,2,"Rimal Roastery worked example"],
+   [94,2,"Advanced methods"],
+   [108,2,"Choosing"],
+   [118,2,"Traps"],
+   [124,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "reviews-ugc.md",
+   "reviews-and-user-content.md",
    "hash":"c19b3d6e58",
    "tags":[
    "reviews","products","page","request","ratings","read","check",

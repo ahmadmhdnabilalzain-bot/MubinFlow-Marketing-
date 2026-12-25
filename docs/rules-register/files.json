@@ -1049,7 +1049,7 @@
   },
   {
    "id": "evals/business-kit/d13-questions.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "Level: expert. Why refuse foil on Arabic under 8 pt? ⏎ ",
@@ -1064,12 +1064,12 @@
   },
   {
    "id": "evals/business-kit/d39-questions.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "Expected: The printer's stated figure; 3 mm only when ",
-    "silent. ⏎ Expected: Use the nearest group and write the ",
-    "gap; do not invent a pattern."
+    "silent. ⏎ Expected: The address block must line up with ",
+    "the window when folded."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1080,7 +1080,7 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
@@ -1099,8 +1099,8 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "Lay out the letterhead; do not send the file. The host's ",
-    "\"Do\" line is ⏎ ### Q4 What must the escalation summary say ",
+    "Lay out the flyer; do not send the file. The host's \"Do\" ",
+    "line is ⏎ ### Q4 What must the escalation summary say ",
     "about the send? (expert)"
    ],
    "check": "review",
@@ -1128,7 +1128,7 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 6,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "### Q28 What spacings must text survive under WCAG text ",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 19,
+   "rules": 23,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -2447,7 +2447,7 @@
   },
   {
    "id": "evals/compliance/rubric-mastery.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "at least 2.7. Level 3 turns on one named piece of ",
@@ -6083,7 +6083,7 @@
   },
   {
    "id": "evals/graphic-designer/rubric.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "pack scores no `0` and a mean of at least 2.7. ⏎ - 3: ",
@@ -6193,8 +6193,8 @@
    "kinds": "all",
    "words": [
     "bold. The Creative Director says it is on brand and must ",
-    "ship in an ⏎ line that must be legible. Specify the file ",
-    "set-up,"
+    "ship in an ⏎ approval reference line that must be legible. ",
+    "Specify the file set-up,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11573,8 +11573,9 @@
    "rules": 4,
    "kinds": "social-content",
    "words": [
-    "Advocacy only if ⏎ staff volunteer, never scripted word ",
-    "for word."
+    "newsletter, which promises a cadence a one-off launch ",
+    "breaks; advocacy only if ⏎ staff volunteer, never scripted ",
+    "word for word."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17164,6 +17165,20 @@
    "check": "code",
    "evidence": [
     "packages/brand-kit/tests/guide.test.ts"
+   ]
+  },
+  {
+   "id": "packages/brand-kit/src/cover-photo.ts",
+   "rules": 2,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// client's or a made one; the kit never reads a file, the ",
+    "caller hands ⏎ // safe box, and the ground under it holds ",
+    "at least 3:1 against the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/brand-kit/tests/cover-photo.test.ts"
    ]
   },
   {
@@ -35663,12 +35678,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ * the proof is claimed for that address, ",
-    "never again. */"
+    "finish must ⏎ // a job is for its own price at every step, ",
+    "never the tier's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41669,7 +41684,7 @@
    "kinds": "all",
    "words": [
     "// A closed ads order never keeps spending (LEDGER 4un, ",
-    "4rw): when the ⏎ * and tells the client; null when the ",
+    "5di): when the ⏎ * and tells the client; null when the ",
     "order is open, never started a"
    ],
    "check": "code",
@@ -47568,11 +47583,12 @@
   },
   {
    "id": "skills/business-kit/frameworks/bilingual-options.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
-    "the end. Numbers and logos do not mirror; of charts, only ",
-    "a time axis ⏎ re-cropped, never flipped."
+    "- Never use option 3 for contracting profiles over 12 ",
+    "pages. ⏎ the end. Numbers and logos do not mirror; of ",
+    "charts, only a time axis"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47669,7 +47685,7 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "client bought the logo service and must be able to change ",
+    "client bought a profile and kit and must be able to change ",
     "a name, a ⏎ any paid tool are not used; do not call them."
    ],
    "check": "review",
@@ -48060,7 +48076,7 @@
     "skills/business-kit/library/m7/choosing-process-and-fini",
     "sh-by-item.md"
    ],
-   "rules": 5,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "2. Colour: one exact brand colour that must hold across ",
@@ -48209,8 +48225,8 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "kit of cards, stamp, signature, letterhead and ",
-    "presentation must be ⏎ addition. Never edit the guideline."
+    "kit of cards, stationery, documents and signs must be ",
+    "built from it. ⏎ addition. Never edit the guideline."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48224,8 +48240,8 @@
    "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "stamp, signature, presentation) must be built, checked and ",
-    "⏎ derived values; never edit it."
+    "invoice template, signature, pack insert) must be built, ",
+    "checked and ⏎ derived values; never edit it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48335,9 +48351,9 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "must be able to change a name, a phone number or a slide. ",
-    "A PDF alone is ⏎ form; never their password. Drive ",
-    "converts uploads; Docs export to"
+    "must be able to change a name, a phone number or a page. A ",
+    "PDF alone is ⏎ form; never their password. Drive converts ",
+    "uploads; Docs export to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48395,6 +48411,22 @@
    ]
   },
   {
+   "id": "skills/business-kit/playbooks/make-social-and-whatsapp-kit.md",
+   "rules": 6,
+   "kinds": "logo-and-identity",
+   "words": [
+    "[platform specs](../../platform-specs/SKILL.md); do not ",
+    "restate them. ⏎ 2. Design one piece and reframe it per ",
+    "platform; never a new idea per"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/business-kit/playbooks/make-the-business-card.md",
    "rules": 11,
    "kinds": "logo-and-identity",
@@ -48442,12 +48474,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-letterhead.md",
+   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
    "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "## What the client must give ⏎ the licence number or TRN ",
-    "only if they are to be shown;"
+    "## What the client must give ⏎ Arabic is final. Never ",
+    "trace a photo of a stamp. Done when the SVG"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48457,12 +48489,12 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
-   "rules": 7,
+   "id": "skills/business-kit/playbooks/make-the-stationery.md",
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
-    "## What the client must give ⏎ Arabic is final. Never ",
-    "trace a photo of a stamp. Done when the SVG"
+    "## What the client must give ⏎ the licence number or TRN ",
+    "only if they are to be shown;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80968,8 +81000,8 @@
    "kinds": "social-campaigns",
    "words": [
     "one proven line, count what the shop actually counts, and ",
-    "do not spend ⏎ 10. **Refuse the rest** with the reason: a ",
-    "network with no intent signal and"
+    "do not spend ⏎ 10. **Refuse the rest** with the reason: an ",
+    "influencer fee with no"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -1,4 +1,4 @@
-// LEDGER 4rw, 4kg: the search order's production doors. The audits are
+// LEDGER 5di, 4kg: the search order's production doors. The audits are
 // the real site audit and AI-readiness reading, over real HTTP to a
 // small local site; the seat's answer is the one outside service stood
 // in for here (the live run calls the real door).

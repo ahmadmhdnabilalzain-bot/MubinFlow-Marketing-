@@ -1,4 +1,4 @@
-// The search order's production doors (LEDGER 4rw, 4rr, 4kg): what the
+// The search order's production doors (LEDGER 5di, 4rr, 4kg): what the
 // order machine calls, made over real code. The four audits read the
 // client's public site (the site audit: GET and HEAD, robots obeyed, one
 // request a second; and the AI-readiness reading of its pages). The
@@ -206,7 +206,7 @@ SearchWiring {
   return { ports: searchDoors(o), rules: o.rules };
 }
 
-/** The fix door (LEDGER 4rw): the client's own connected WordPress
+/** The fix door (LEDGER 5di): the client's own connected WordPress
  * connector, a log of every line written, and the clock. A fix is shown,
  * approved, applied and rolled back through it, never any other way. */
 export function fixDoor(o: { wp: FixDoor; now: () => string;

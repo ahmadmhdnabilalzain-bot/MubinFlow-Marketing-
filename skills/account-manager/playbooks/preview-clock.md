@@ -42,8 +42,8 @@ rules, not examples.
 6. **A final "no" inside the final window** takes the piece off the
    schedule on the minute it arrives. No refund, no new clock, no
    second revision. Tell the client in writing what happens next.
-7. **A client point after its window closed** (LEDGER 4qr, 4fs, 4ft,
-   4gc). Silence approved the piece on the minute the window ended,
+7. **A client point after its window closed** (LEDGER 4qr, 4fs, 4ft).
+   Silence approved the piece on the minute the window ended,
    (a client who is not regulated), so a point that arrives later is not
    feedback inside the round:
    a) Work out the window's end: the preview's show minute plus 48

@@ -4,6 +4,7 @@
 // is kept; the viewer looks at the file before it can be called usable.
 import {
   MARKETING_MAKE_CALLERS, MARKETING_MAKE_WEB_ARTIFACTS, MarketingFileRef,
+  marketingTaskPiece,
   type MarketingGenerationAsset, type MarketingMediaMakeInput,
 } from "@payroll/contract";
 import {
@@ -48,11 +49,11 @@ function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
     || (i.act === "make" && web.includes(run.task.artifact));
   const mine = who.includes(run.agent) && place
     && run.task.agent === run.agent
-    && (i.act === "judge" || (run.task.key === i.piece
+    && (i.act === "judge" || (marketingTaskPiece(run.task) === i.piece
       && run.step.by === run.agent));
   return mine ? null : marketingToolNo("not-your-task", i.act === "make"
-    ? "only the generation specialist, or the web developer in a landing "
-      + "page build, makes, in the task of its piece"
+    ? "only the generation specialist, or the web developer in a website "
+      + "build, makes, in the task of its piece"
     : "only the quality reviewer judges an attempt");
 }
 

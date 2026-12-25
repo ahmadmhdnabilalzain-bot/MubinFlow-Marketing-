@@ -62,6 +62,11 @@ async function load(e: Env, client: string, id: string):
 const unset = (e: Env, route: string): boolean =>
   !e.dryOrders && marketingPriceHeld(MARKETING_ROUTE_ITEM[route] ?? "");
 const NOT_SET = "price not set yet";
+/** A stored order of a route no longer sold (5di): refused in the open,
+ * before any price is read. */
+const gone = (route: string) => Object.hasOwn(TITLE, route) ? null
+  : marketingBillingRefuse("bad-input",
+    `${route} is not a service of the agency.`);
 
 export async function marketingOrderEstimate(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ order: Order; already: boolean }>> {
@@ -130,6 +135,8 @@ export async function marketingCreateOrderIn(tx: MarketingStoreOps,
 function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
   termsAccepted: boolean; termsHash: string }):
   MarketingBillingAnswer<{ terms: { version: string; wordingHash: string } }> {
+  const out = gone(o.route);
+  if (out) return out;
   if (unset(e, o.route)) return marketingBillingRefuse("no-price", NOT_SET);
   const held = e.serviceTerms?.();
   if (!held) return marketingBillingRefuse("no-terms",
@@ -268,6 +275,8 @@ export async function marketingOrderQuote(e: Env, input: unknown):
   if (!held.ok) return held;
   const had = held.record.changes.find((c) => c.id === i.id);
   if (had) return marketingOk({ change: had });
+  const out = gone(held.record.route);
+  if (out) return out;
   const day = await e.ports.clock.localDate();
   const rate = day.ok ? await e.ports.rates.rateOn(day.date) : null;
   if (!rate?.ok) return marketingBillingRefuse("no-rate", "no rate today");

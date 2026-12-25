@@ -28,7 +28,7 @@ export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
   "organic-social", "search-optimisation", "paid-social"] as const;
 export const MarketingSignupService = z.enum(MARKETING_SIGNUP_SERVICES);
 export type MarketingSignupService = z.infer<typeof MarketingSignupService>;
-/** One chat for each service of a client (LEDGER 4rw, 4rk): the
+/** One chat for each service of a client (LEDGER 5di, 4rk): the
  * website's keeps the client's own key, the others the client and the
  * service. `ref` is a client, or `client/service`. */
 export const marketingChatKey = (client: string, service: string) =>

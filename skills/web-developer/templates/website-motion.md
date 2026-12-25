@@ -3,7 +3,7 @@
 The motion step of a website order (`LEDGER.md` 4kq). One per website,
 written after `website-visuals` is signed off: the animation concepts for
 the approved pictures (how the layers move, scroll and enter), each shown
-as a short preview. `quality-reviewer` checks them;
+as a short preview. `quality-reviewer` and `cro-specialist` check them;
 the `creative-director` approves one; then the `web-developer` applies it
 in a build round. It stays inside the agency: the owner and the client are
 not approvers here and the document has no client approval or release.
@@ -19,7 +19,8 @@ apply write "Not applicable:" and why.
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `website-visuals` v<n> (signed off, required)
-- Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD
+- Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD;
+  `cro-specialist`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 
 ## Motion concepts
@@ -58,6 +59,7 @@ Note: what the build changes.
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
+| `cro-specialist` | reads the page with the motion | - |
 | `seo-specialist` | reads the page with the motion | - |
 | `quality-reviewer` | reviews the build round | - |
 | `performance-lead` | reads the weight and speed | - |

@@ -269,38 +269,3 @@ describe("something starts every catalogued document", () => {
       ...NOTHING_STARTS]) expect(ids).toContain(k);
   });
 });
-
-describe("what a document starts when it reaches a status", () => {
-  const sign = (artifact: string, status: string, key?: string) => ({
-    artifact, version: 1, status, clientApproved: true, period: PERIOD,
-    ...(key ? { key } : {}) });
-  const base = ["marketing-strategy", "measurement-plan", "usage-report"]
-    .map((a) => sign(a, "signed-off"));
-  const startsOf = (docs: object[], bodies: object[] = []) => {
-    const triggers = marketingPlanTriggers(bodies as never);
-    const held = marketingConditions({ inScope: [...FULL_SCOPE],
-      planIds: [], declared: [] });
-    const r = marketingNextSteps([...base, ...docs] as never, {
-      client: "walk-client", period: PERIOD, today: dayOf(3), level: 1,
-      scope: [...FULL_SCOPE], major: false,
-      conditions: held.ok ? held.held : [], triggers });
-    if (!r.ok) throw new WalkRefusal("starts", "next-steps", r.code);
-    return r.steps.filter((x) => x.kind === "start")
-      .map((x) => `${x.artifact}/${x.key}`);
-  };
-  const doc = (artifact: string, status: string, key?: string,
-    body?: unknown) => ({ ...sign(artifact, status, key), body });
-
-  it("starts the QA report when the build is submitted for review", () => {
-    const build = (status: string) => [sign("landing-page-build",
-      status, "camp-a")];
-    const body = (status: string) => [
-      doc("landing-page-build", status, "camp-a")];
-    expect(startsOf(build("draft"), body("draft")))
-      .not.toContain("qa-report/camp-a");
-    for (const s of ["in-review", "signed-off", "released"]) {
-      expect(startsOf(build(s), body(s)), s)
-        .toContain("qa-report/camp-a");
-    }
-  });
-});

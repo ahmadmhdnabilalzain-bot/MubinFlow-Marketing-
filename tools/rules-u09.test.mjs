@@ -1,4 +1,4 @@
-// Ledger build-out, unit U09 (LEDGER 4mx): 4ge, 4gn, 4gb, 4gs, 4ht, 4hu,
+// Ledger build-out, unit U09 (LEDGER 4mx): 4ge, 4gn, 4gs, 4ht, 4hu,
 // 4hw. The rules of 4gq, 4gr, 4hb, 4hn, 4hr and 4go sit in the tests of
 // their own packages and landed-* files, named in org/ledger-map/.
 import test from 'node:test';

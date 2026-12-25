@@ -15,7 +15,7 @@ agency, never marked up (owner, LEDGER 4ml).
   rights holder's own quote.
 - Printing: the higher end of three dated UAE sources.
 
-We sell no shoots and arrange no real-world service (4so, 4wc). Statutory fees
+We sell no shoots and arrange no real-world service (5di). Statutory fees
 (permits, government licences) are priced at the issuer's published figure, one
 dated source; printing and other bought-in services use the three-source rule. A
 supplier's written quote for those counts as one of the three dated sources, not

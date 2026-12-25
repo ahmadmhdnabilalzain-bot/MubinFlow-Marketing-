@@ -308,8 +308,7 @@
   "evidence": [
    "tools/rules-u06.test.mjs: 4dr tests",
    "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
-   "packages/marketing/tests/marketing/services/p19-consult.test.ts",
-   "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+   "packages/marketing/tests/marketing/services/p19-consult.test.ts"
   ]
  },
  {
@@ -911,36 +910,6 @@
    "skills/client-onboarding/templates/client-brief.md"
   ],
   "fix": "test media source field"
- },
- {
-  "id": "4ga",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: serves /join/creator",
-   "apps/web/tests/talent-rules.test.ts: accounts and prices required",
-   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
-  ]
- },
- {
-  "id": "4gb",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/rules-u09b.test.mjs",
-   "packages/engine/tests/marketing/ugc-4gb.test.ts"
-  ],
-  "fix": "build UGC chat and clocks"
- },
- {
-  "id": "4gc",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: serves /join/shooter",
-   "apps/web/tests/talent-rules.test.ts: shooter needs price and sample",
-   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
-  ]
  },
  {
   "id": "4gd",

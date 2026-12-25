@@ -1,4 +1,4 @@
-// The five services launch together (LEDGER 4ri, 4rw), each with its
+// The five services launch together (LEDGER 4ri, 5di), each with its
 // own chat (4rk). This fails while any of the five has no chat entry in
 // the service map (the sign-up list in the contract, and a chat that
 // starts for that service) or no intake path (a question set under
@@ -12,7 +12,7 @@ import fs from 'node:fs';
 const root = new URL('..', import.meta.url).pathname;
 const read = (f) => fs.readFileSync(`${root}${f}`, 'utf8');
 
-/** The five services of 4rw, with the ids each may be filed under. */
+/** The five services of 5di, with the ids each may be filed under. */
 export const LAUNCH = [
   { name: 'website', ids: ['website'] },
   { name: 'logo, cards, signatures, stamps', ids: ['logo-identity'] },

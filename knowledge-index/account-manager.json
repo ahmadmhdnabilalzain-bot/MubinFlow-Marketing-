@@ -30,7 +30,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"81fed79035",
+   "hash":"a169b8ebb0",
    "tags":[
    "support","retrieved","title","https","published","publisher","tier",
    "google"
@@ -120,7 +120,7 @@
    [715,2,"S36409"],
    [724,2,"S37600"],
    [735,2,"S37601"],
-   [747,2,"S40306"]
+   [745,2,"S40306"]
   ]},
   {"file":
    "tools.md",
@@ -673,7 +673,7 @@
   ]},
   {"file":
    "stakeholder-mapping.md",
-   "hash":"aa899830d2",
+   "hash":"8a92cdbdc5",
    "tags":[
    "owner","contact","role","day-to-day","buyer","family","approver",
    "champion"
@@ -1251,7 +1251,7 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"a727af674f",
+   "hash":"7c5b4f0d73",
    "tags":[
    "piece","client","window","approval","preview","rounds","final",
    "first"
@@ -1260,9 +1260,9 @@
    [3,2,"Trigger"],
    [9,2,"The clock (read first)"],
    [26,2,"Numbered checks (run in order)"],
-   [72,2,"Worked case"],
-   [91,2,"Refunds and credits"],
-   [102,2,"Linked facts"]
+   [69,2,"Worked case"],
+   [88,2,"Refunds and credits"],
+   [99,2,"Linked facts"]
   ]},
   {"file":
    "production-handover.md",

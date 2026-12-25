@@ -12,7 +12,6 @@
       "packages/marketing/tests/marketing/services/billing.test.ts",
       "packages/marketing/tests/marketing/services/billing-order.test.ts",
       "packages/marketing/tests/marketing/services/plan-sizing.test.ts",
-      "packages/contract/tests/marketing-art-cost-model.test.ts",
       "packages/host-prod/tests/operator.test.ts",
       "packages/spec-cost/tests/spec-cost.test.ts",
       "lab/w-price-truth/plant.py",
