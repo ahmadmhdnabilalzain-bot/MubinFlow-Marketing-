@@ -43,12 +43,13 @@
    "built": true,
    "opener": "the receiver of a version",
    "answerer": "the maker of it",
-   "confirm": "the receiver: received and usable, or a question back",
+   "confirm": "the user, per version: handing in the work, or a question back",
    "sites": [
     "packages/marketing/src/marketing/services/talks-a.ts",
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
     "packages/marketing/src/marketing/services/orchestrator-run.ts",
-    "tools/lib/hand-over.mjs"
+    "tools/lib/hand-over.mjs",
+    "packages/marketing/src/marketing/services/toolhost-docs-read.ts"
    ]
   },
   {

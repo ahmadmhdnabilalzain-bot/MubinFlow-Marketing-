@@ -28,9 +28,7 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
       // the opener's turn waits while another of its talks is open
       if (who === c.asker && c.state === "answered" && notDue(c)) continue;
       const task = mine.get(who === c.asker ? c.askerTask : c.consultTask);
-      // the short task of several hand-overs is stepped by talks-a
-      if (task?.agent !== who || (c.channel === "hand-over"
-        && task.key !== c.id)) continue;
+      if (task?.agent !== who) continue;
       steps.set(task.id, { kind: "start", artifact: "consult" as never,
         version: task.version, period, key: task.key ?? c.id, by: who });
     }

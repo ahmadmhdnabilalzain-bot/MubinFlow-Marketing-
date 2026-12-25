@@ -1,184 +1,155 @@
-// Hand-overs (channel `hand-over`): each receiver in scope confirms the
-// exact version it received. The talk starts answered (the version is
-// the answer); the receiver says "received and usable", or asks back.
-// It does so inside its own next task that reads the document; one with
-// no such task gets one short task for all that wait for it together.
+// Hand-overs (channel `hand-over`): whoever uses a document in a job
+// confirms it. Used means what the task is built from, and what it opens
+// with `artifact_read`. Handing in the work confirms each of them at that
+// version; to question one the receiver asks its maker instead. A right
+// to read that nobody uses is no talk, and no run is made for any of it.
 import {
-  MARKETING_ARTIFACTS, MarketingAgentId, type MarketingStoredDocument,
-  type MarketingRef, type MarketingTask,
+  MarketingAgentId, type MarketingRef, type MarketingStoredDocument,
+  type MarketingTask,
 } from "@payroll/contract";
 import {
-  marketingCatalogueEntry, marketingLifecycleRow, marketingTalkOpen,
-  type MarketingStep,
+  marketingCatalogueEntry, marketingTalkConfirm, marketingTalkOpen,
+  marketingTalkWaits,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
-import type { MarketingView } from "./orchestrator-facts";
-import { marketingReviewerInScope } from "./orchestrator-reviewers";
-import { marketingFitTodo, marketingTaskId } from "./orchestrator-todo";
+import { marketingFitTodo } from "./orchestrator-todo";
 
 type Agent = MarketingTask["agent"];
-/** The versions that have been handed over: passed by their sign-off
- * or, where no seat signs, sent in. */
-const FINAL = ["signed-off", "released"];
-const SWEEP = "handover-";
-/** The hand-overs one task names; the rest wait for the next one. */
-const PER_TASK = 30;
+const PASSED = ["signed-off", "released"];
 
-const isAgent = (a: string): a is Agent =>
-  MarketingAgentId.safeParse(a).success;
+const makerOf = (d: MarketingStoredDocument): Agent => {
+  const a = MarketingAgentId.safeParse(d.envelope.author);
+  return a.success ? a.data
+    : marketingCatalogueEntry(d.envelope.artifact)!.producer;
+};
+const talkId = (client: string, ref: MarketingRef, agent: string) =>
+  marketingKeyedId("handover", client, ref.artifact, String(ref.version),
+    agent);
+const name = (r: MarketingRef) => `${r.artifact}@${r.version}`;
+const same = (a: MarketingRef, b: MarketingRef) =>
+  a.artifact === b.artifact && a.version === b.version;
 
-/** Who the catalogue hands a document to; for one handed to "all", the
- * makers of what is built from it. */
-function consumersOf(artifact: string): string[] {
-  const c = marketingCatalogueEntry(artifact as never)?.consumers as
-    readonly string[] | "all" | undefined;
-  if (c !== "all") return [...(c ?? [])];
-  return MARKETING_ARTIFACTS.filter((a) => marketingLifecycleRow(
-    a.id as never)?.needs.some((n) => n.artifact === artifact))
-    .map((a) => a.producer);
+async function docsOf(ops: MarketingStoreOps, client: string,
+  artifact: string) {
+  const l = await ops.list(client, "document", (d) =>
+    d.envelope.artifact === artifact);
+  return l.ok ? l.records.map((r) => r.record) : [];
 }
 
-/** The agents a version is handed to: in scope, never its maker, and
- * not one whose review or sign-off of it is already on record. */
-export function marketingReceivers(doc: MarketingStoredDocument,
-  scope: MarketingView["scope"]): Agent[] {
-  const e = doc.envelope;
-  const seen = [e.author, e.signOff?.by,
-    ...e.reviews.map((r) => r.by)] as (string | undefined)[];
-  return [...new Set(consumersOf(e.artifact))].filter(isAgent)
-    .filter((a) => !seen.includes(a) && marketingReviewerInScope(a, scope));
-}
-
-function finalOf(doc: MarketingStoredDocument): boolean {
-  const e = doc.envelope;
-  return FINAL.includes(e.status) || (e.status === "in-review"
-    && marketingCatalogueEntry(e.artifact)?.signOff === null);
-}
-
-/** The newest final version of each document of the period. */
-function handed(v: MarketingView): MarketingStoredDocument[] {
-  const newest = new Map<string, MarketingStoredDocument>();
-  for (const d of v.docs.filter(finalOf)) {
-    if (d.period !== undefined && d.period !== v.period) continue;
-    const at = `${d.envelope.artifact}|${d.key ?? ""}|${d.period ?? ""}`;
-    const have = newest.get(at);
-    if (!have || have.envelope.version < d.envelope.version) {
-      newest.set(at, d);
-    }
+/** What a task uses from another seat: not the piece it works on, and
+ * nothing the agent made. */
+async function usedBy(ops: MarketingStoreOps, task: MarketingTask) {
+  const out: { ref: MarketingRef; doc: MarketingStoredDocument }[] = [];
+  for (const ref of task.builtFrom) {
+    if (ref.artifact === task.artifact) continue;
+    const doc = (await docsOf(ops, task.client, ref.artifact)).find((d) =>
+      d.envelope.version === ref.version);
+    if (doc && makerOf(doc) !== task.agent) out.push({ ref, doc });
   }
-  return [...newest.values()];
+  return out;
 }
 
-/** Opens the hand-overs not yet opened. The same version to the same
- * receiver is the same talk. */
+/** The talk of each document the task uses, opened as handed over. */
 export async function marketingHandOverOpen(ops: MarketingStoreOps,
-  v: MarketingView, now: string): Promise<boolean> {
-  for (const doc of handed(v)) {
-    const e = doc.envelope;
-    const maker = isAgent(e.author) ? e.author
-      : marketingCatalogueEntry(e.artifact)!.producer;
-    for (const to of marketingReceivers(doc, v.scope)) {
-      const id = marketingKeyedId("handover", v.client, e.artifact,
-        doc.key ?? "", doc.period ?? "", String(e.version), to);
-      const what = `${e.artifact}@${e.version}`;
-      const talk = { ...marketingTalkOpen({ id, client: v.client,
-        channel: "hand-over", opener: to, to: maker,
-        question: `Is ${what} received and usable?`,
-        answered: `${maker} hands you ${what}.` }, now),
-      ref: { artifact: e.artifact, version: e.version } };
-      const w = await ops.create(v.client, "consult", talk);
-      if (!w.ok && w.code !== "exists") return false;
-    }
+  task: MarketingTask, now: string): Promise<boolean> {
+  for (const { ref, doc } of await usedBy(ops, task)) {
+    const maker = makerOf(doc);
+    const talk = { ...marketingTalkOpen({
+      id: talkId(task.client, ref, task.agent), client: task.client,
+      channel: "hand-over", opener: task.agent, to: maker,
+      jobNumber: task.jobNumber,
+      question: `Is ${name(ref)} received and usable?`,
+      answered: `${maker} hands you ${name(ref)}.` }, now), ref };
+    const w = await ops.create(task.client, "consult", talk);
+    if (!w.ok && w.code !== "exists") return false;
   }
   return true;
 }
 
-/** The hand-overs that wait for their receiver's first confirmation. */
-async function waiting(ops: MarketingStoreOps, client: string,
-  agent?: string) {
-  const l = await ops.list(client, "consult", (c) =>
-    c.channel === "hand-over" && c.state === "answered"
-    && c.ruler === undefined && (agent === undefined || c.asker === agent));
-  return l.ok ? l.records.map((r) => r.record) : [];
-}
-
-const reads = (built: readonly MarketingRef[], ref?: MarketingRef) =>
-  built.some((b) => b.artifact === ref?.artifact
-    && b.version === ref.version);
-
-const ask = (ids: readonly string[]) => "First confirm what you were "
-  + "handed: `talk_close` for each, `settled` true with \"received and "
-  + "usable\" once you have read it, or false with your question. "
-  + ids.map((i) => `talk "${i}"`).join(", ") + ". ";
-
-/** A new task's `todo`, with the hand-overs it reads first. */
+/** A new task's `todo`, saying how to question what it is built from. */
 export async function marketingHandOverTodo(ops: MarketingStoreOps,
-  client: string, agent: string, built: readonly MarketingRef[],
-  todo: string): Promise<string> {
-  const ids = (await waiting(ops, client, agent))
-    .filter((c) => reads(built, c.ref)).map((c) => c.id);
-  return ids.length === 0 ? todo
-    : marketingFitTodo(ask(ids.slice(0, PER_TASK)), todo);
+  task: MarketingTask): Promise<string> {
+  const used = await usedBy(ops, task);
+  if (used.length === 0) return task.todo;
+  const list = used.map((u) => `${name(u.ref)} (talk "${
+    talkId(task.client, u.ref, task.agent)}")`).join(", ");
+  return marketingFitTodo("Handing in your work confirms you received "
+    + `and could use: ${list}. To question one, ask its maker first: `
+    + "`talk_close` with `settled` false. ", task.todo);
 }
 
-/** The steps of the agents that may still run and read a document. */
-async function stillToRun(ops: MarketingStoreOps, client: string,
-  steps: readonly MarketingStep[]): Promise<Set<string>> {
-  const who = new Set<string>();
-  for (const s of steps) {
-    if (s.by === "person" || s.by === "client"
-      || String(s.artifact) === "consult") continue;
-    const t = await ops.get(client, "task", marketingTaskId(client, s));
-    const idle = t.ok && ["blocked", "cancelled", "done"]
-      .includes(t.record.state);
-    if (!idle) who.add(s.by);
-  }
-  return who;
+/** The run's task as stored; `none` for a run that holds no task, which
+ * has nothing to join or confirm; `lost` when it could not be read. */
+async function stored(ops: MarketingStoreOps, t: MarketingTask) {
+  const got = await ops.get(t.client, "task", t.id);
+  if (got.ok) return got;
+  return got.code === "not-found" ? "none" : "lost";
 }
 
-async function sweepOf(ops: MarketingStoreOps, client: string,
-  period: string, agent: Agent, mine: Awaited<ReturnType<typeof waiting>>,
-  now: string): Promise<MarketingStep | null> {
-  const open = await ops.list(client, "task", (t) => t.agent === agent
-    && t.period === period && t.key?.startsWith(SWEEP) === true
-    && !["done", "cancelled"].includes(t.state));
-  if (!open.ok) return null;
-  const ids = mine.map((c) => c.id).sort().slice(0, PER_TASK);
-  const key = open.records[0]?.record.key
-    ?? SWEEP + marketingKeyedId("sweep", client, ...ids);
-  const step: MarketingStep = { kind: "start",
-    artifact: "consult" as never, version: 1, period, key, by: agent };
-  if (open.records.length > 0) return step;
-  const built = mine.filter((c) => ids.includes(c.id))
-    .flatMap((c) => c.ref ? [c.ref] : []);
-  const w = await ops.create(client, "task", {
-    id: marketingTaskId(client, step), client, agent, artifact: "consult",
-    step: "start", version: 1, key, builtFrom: built, period,
-    todo: ask(ids) + "Then close this task with `task_update`.",
-    state: "queued", createdAt: now });
-  return w.ok || w.code === "exists" ? step : null;
+/** A document opened during the task joins what it is built from. */
+export async function marketingHandOverRead(ops: MarketingStoreOps,
+  run: MarketingTask, doc: MarketingStoredDocument, now: string):
+  Promise<boolean> {
+  const got = await stored(ops, run);
+  if (typeof got === "string") return got === "none";
+  const ref = { artifact: doc.envelope.artifact,
+    version: doc.envelope.version };
+  if (ref.artifact === got.record.artifact
+    || makerOf(doc) === got.record.agent) return true;
+  if (!got.record.builtFrom.some((b) => same(b, ref))) {
+    const task = { ...got.record,
+      builtFrom: [...got.record.builtFrom, ref] };
+    const w = await ops.replace(run.client, "task", task, got.version);
+    if (!w.ok) return false;
+    return marketingHandOverOpen(ops, task, now);
+  }
+  return marketingHandOverOpen(ops, got.record, now);
 }
 
-/** The one short task of each receiver none of whose own steps is left
- * to run; a receiver with a task blocked on its question is waiting for
- * the answer. */
-export async function marketingHandOverSteps(ops: MarketingStoreOps,
-  client: string, period: string, steps: readonly MarketingStep[],
-  now: string): Promise<MarketingStep[]> {
-  const all = await waiting(ops, client);
-  // a client's approval still to come opens more work: its tasks take
-  // these hand-overs with them
-  if (all.length === 0 || steps.some((s) => s.kind === "client-approve")) {
-    return [];
+/** Why the work may not be handed in yet, or null: a document it uses
+ * has a newer passed version that the task has not opened. */
+export async function marketingHandOverMoved(ops: MarketingStoreOps,
+  run: MarketingTask): Promise<string | null> {
+  const got = await stored(ops, run);
+  if (got === "none") return null;
+  if (got === "lost") return "the task could not be read";
+  for (const { ref, doc } of await usedBy(ops, got.record)) {
+    const newer = (await docsOf(ops, run.client, ref.artifact))
+      .filter((d) => d.key === doc.key && d.period === doc.period
+        && PASSED.includes(d.envelope.status))
+      .map((d) => d.envelope.version)
+      .filter((v) => v > ref.version);
+    const top = Math.max(0, ...newer);
+    if (top > 0 && !got.record.builtFrom.some((b) =>
+      same(b, { artifact: ref.artifact, version: top }))) {
+      return `${ref.artifact} has moved to version ${top} since you took `
+        + `up version ${ref.version}: read it with \`artifact_read\`, then `
+        + "hand in";
+    }
   }
-  const busy = await stillToRun(ops, client, steps);
-  if (busy.size > 0) return [];
-  const out: MarketingStep[] = [];
-  for (const agent of new Set(all.map((c) => c.asker))) {
-    const s = await sweepOf(ops, client, period, agent,
-      all.filter((c) => c.asker === agent), now);
-    if (s) out.push(s);
+  return null;
+}
+
+/** The work is handed in: the receiver's own act confirms each document
+ * it used. A talk still waiting for its maker is left open. */
+export async function marketingHandOverConfirm(ops: MarketingStoreOps,
+  run: MarketingTask, now: string): Promise<boolean> {
+  const got = await stored(ops, run);
+  if (typeof got === "string") return got === "none";
+  const task = got.record;
+  if (!await marketingHandOverOpen(ops, task, now)) return false;
+  for (const { ref } of await usedBy(ops, task)) {
+    const t = await ops.get(task.client, "consult",
+      talkId(task.client, ref, task.agent));
+    if (!t.ok || !marketingTalkWaits(t.record).includes(task.agent)) {
+      continue;
+    }
+    const m = marketingTalkConfirm(t.record, task.agent,
+      `Handed in ${task.artifact} built on ${name(ref)}.`, now);
+    if (!m.ok) continue;
+    const w = await ops.replace(task.client, "consult", m.talk, t.version);
+    if (!w.ok) return false;
   }
-  return out;
+  return true;
 }
