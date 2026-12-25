@@ -1027,6 +1027,7 @@ export const MARKETING_LIFECYCLE = {
       {
         artifact: "production-plan",
         status: "signed-off",
+        anyOf: [{ artifact: "website-build", status: "draft" }],
       },
     ],
     needsWhen: [

@@ -14,6 +14,8 @@ import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
 /** Which port keeps the attempts: the tests run on both. */
 export const backing = { store: false };
 export const PIECE = "k1";
+/** The piece of a website build, whose task carries no key. */
+export const SITE = "website";
 export const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
 
@@ -48,6 +50,8 @@ export const planBody = (b: any) => ({ ...b, assets: [
   total: { total: 1_290_000 } });
 
 export type MkOptions = { shotLedger?: unknown; firstShot?: unknown;
+  /** The piece the stored plan is for; `k1` unless said. */
+  piece?: string;
   confirmed?: string; viewer?: FakeViewerOptions;
   notConnected?: string[]; plan?: "signed-off" | "in-review" | "none";
   actual?: (r: any, n: number) => number;
@@ -63,7 +67,7 @@ export async function mkRig(o: MkOptions = {}) {
   if (plan !== "none") {
     await storeDoc(r, "generation-plan", 1, plan, plan === "signed-off"
       ? { signOff: { by: "creative-director", date: "2026-12-06" } } : {},
-    CLIENT, false, planBody);
+    CLIENT, false, planBody, o.piece ? { key: o.piece } : {});
   }
   const m = marketingScriptedMedia({ files: r.ports.files,
     ...(o.notConnected ? { notConnected: o.notConnected } : {}),

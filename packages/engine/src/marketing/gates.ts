@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  marketingTaskPiece,
   MARKETING_PIECE_DOCUMENTS,
   MarketingArtifactId,
   MarketingPeriod,
@@ -278,14 +279,18 @@ function wideNeed(n: MarketingNeed, a: Ask): boolean {
 }
 
 /** A need, with the other documents that meet it as it is: unmet only
- * when none of them is. An alternative is asked of its own key whatever
- * its kind of document, so it is the same piece's, not the period's. */
+ * when none of them is. An alternative is the same piece's, not the
+ * period's, whatever its kind of document: the website build, made once
+ * and keyless, is the piece of the site and of no other. */
 function unmet(n: MarketingNeed, live: StartIndex, a: Ask) {
   const { anyOf, ...own } = n;
   const missing = unmetOne(own, live, a);
   if (missing === null || !anyOf) return missing;
   const other = { ...a, piece: false };
-  return anyOf.some((alt) => unmetOne(alt, live, other) === null)
+  const samePiece = (alt: MarketingNeed): StartIndex => a.key === undefined
+    ? live : new Map([[alt.artifact, (live.get(alt.artifact) ?? [])
+      .filter((h) => marketingTaskPiece(h) === a.key)]]);
+  return anyOf.some((alt) => unmetOne(alt, samePiece(alt), other) === null)
     ? null : missing;
 }
 

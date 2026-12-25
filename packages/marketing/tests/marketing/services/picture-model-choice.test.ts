@@ -3,10 +3,10 @@
 // stay with Nano Banana 3 (4pc).
 import { describe, expect, it } from "vitest";
 import { said, storeDoc, CLIENT } from "./m2a-kit";
-import { ask, make, mkRig, planBody } from "./mk-kit";
+import { ask, make, mkRig, SITE, planBody } from "./mk-kit";
 
 async function rig(need: string, model: string) {
-  const r = await mkRig({ plan: "none" });
+  const r = await mkRig({ plan: "none", piece: SITE });
   await storeDoc(r, "generation-plan", 1, "signed-off",
     { signOff: { by: "creative-director", date: "2026-12-06" } },
     CLIENT, false, (b: any) => {
@@ -14,10 +14,11 @@ async function rig(need: string, model: string) {
       body.assets[0].model = model;
       body.assets[0].settings.push({ key: "need", value: need });
       return body;
-    });
-  const h = await r.run("web-developer", "landing-page-build");
+    }, { key: SITE });
+  const h = await r.run("web-developer", "website-build", null);
   const go = async () =>
-    ask(await h.call("media_make", make("still-one", "choice-key-1")));
+    ask(await h.call("media_make",
+      make("still-one", "choice-key-1", { piece: SITE })));
   const used = () => r.media.log.map((l) => l.request.model);
   return { go, used };
 }
