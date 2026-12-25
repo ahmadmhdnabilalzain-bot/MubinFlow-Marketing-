@@ -85,7 +85,10 @@ function planWords(plan: AdsPlan, cs: AdsCreative[]) {
   // the forecast table, estimates only, no source paths: in English in
   // both languages until its Arabic is gated (4wa)
   if (!plan.forecast) return w;
-  const f = forecastLines(plan.forecast, false).join("\n");
+  // a platform's own minimum is a sum beside an estimate, which no mail
+  // may carry: a share under it is told by its own message
+  const f = forecastLines(plan.forecast, false)
+    .filter((l) => !/\bAED\b/.test(l)).join("\n");
   return { en: `${w.en}\n\n${f}`, ar: `${w.ar}\n\n${f}` };
 }
 

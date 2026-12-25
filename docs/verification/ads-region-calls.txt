@@ -1,0 +1,31 @@
+Region keys: the calls someone must run at launch set-up. Until a real
+key is known none is sent, and ads reach the whole UAE.
+
+Page: https://docs.zernio.com/ad-targeting/search-ad-targeting.md
+(GET /v1/ads/targeting/search; our writers use the /v2 base, and no v2
+page for this search was found: confirm the path when running.)
+
+For each platform's connected account, once for each emirate:
+
+  GET https://api.zernio.com/v1/ads/targeting/search
+    ?accountId=<the connected account on that platform>
+    &dimension=geo
+    &geoType=region
+    &countryCode=AE
+    &q=<emirate>
+  Authorization: Bearer <the agency's Zernio key>
+
+<emirate>, one call each: Abu Dhabi, Dubai, Sharjah, Ajman,
+Umm Al Quwain, Ras Al Khaimah, Fujairah. q holds the name only.
+
+Accounts to run it with: Meta, TikTok (add adAccountId=<advertiser> if
+the connection holds several), Google Ads (also serves YouTube),
+LinkedIn, Reddit.
+
+Read before using an answer:
+- LinkedIn applies neither geoType nor countryCode: check each result's
+  name by hand.
+- Google applies no geoType: keep results whose type is region.
+- Snapchat and X: the page documents no region search for them.
+- A result is used only when it names the emirate; none is guessed. An
+  emirate with no result on a platform stays the whole UAE there.

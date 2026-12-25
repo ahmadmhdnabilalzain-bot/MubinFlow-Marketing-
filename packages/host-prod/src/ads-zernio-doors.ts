@@ -29,6 +29,22 @@ async function accountOf(key: string, http: Http, profile: string,
     ?? a.timezone ?? null };
 }
 
+/** An address the platform can fetch. A logo is not stored as a public
+ * file, so the copy the ad shows is kept as one (same bytes, same name). */
+async function addressOf(h: ProdHost, client: string, file: string) {
+  let ref = file;
+  if (file.split("/")[1] === "logo") {
+    const got = await h.ports.files.read(client, file);
+    if (!got.ok) return undefined;
+    const put = await h.ports.files.put(client, { purpose: "media",
+      extension: file.split(".").pop()!, bytes: got.bytes });
+    if (!put.ok) return undefined;
+    ref = put.ref;
+  }
+  const r = await h.ports.files.publicAddress(client, ref, 24 * 3600);
+  return r.ok ? r.url : undefined;
+}
+
 export async function zernioWriters(h: ProdHost, o: { http?: Http;
   records?: ServiceRecords } = {}):
 Promise<Partial<Record<AdsPlatform, AdsCampaignPort>>> {
@@ -52,10 +68,7 @@ Promise<Partial<Record<AdsPlatform, AdsCampaignPort>>> {
       const profile = await rec.get<string>("ads-profile", client);
       return profile ? accountOf(key, http, profile, ref) : undefined;
     },
-    address: async (client, file) => {
-      const r = await h.ports.files.publicAddress(client, file, 24 * 3600);
-      return r.ok ? r.url : undefined;
-    },
+    address: (client, file) => addressOf(h, client, file),
     business: (client) => assets.business(client),
     film: filmLookup(http) };
   return Object.fromEntries(ZERNIO_WRITERS.map((x) =>

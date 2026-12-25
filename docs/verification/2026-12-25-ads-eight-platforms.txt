@@ -1,0 +1,30 @@
+The eight platforms sold, walked from the real form's answers to a
+built, paused campaign. Run: 2026-12-25, packages/host-prod,
+npx vitest run tests/ads-eight --reporter=verbose
+
+Real: the host, its form store, checks, order machine, ad maker's checks
+and campaign writers. Stood in: the model's answers, the outside network
+(Zernio, Google, YouTube's look-up), the mail reader, the linked
+accounts (Google's is linked through its own sign-in). No live call, no
+paid call. So this shows what would be sent, not that a platform takes it.
+
+✓ tests/ads-eight.test.ts > the eight platforms sold > meta: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > tiktok: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > google: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > youtube: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > snapchat: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > linkedin: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > x: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > reddit: form to a paused campaign
+✓ tests/ads-eight.test.ts > the eight platforms sold > refuses pinterest at the form
+✓ tests/ads-eight.test.ts > the eight platforms sold > refuses microsoft at the form
+Tests  10 passed (10)
+
+Connector for each platform in the real host:
+- meta, tiktok, youtube, snapchat, linkedin, x, reddit: Zernio. Joined
+  only with vendors.zernio on, live and a key: all off as shipped, so
+  each waits for launch.
+- google (search): our own Google Ads connector. Joined only when
+  connectors.google-ads is on with the app's credentials and the client
+  has signed in: off as shipped, so it waits for launch.
+- pinterest, microsoft: not sold, refused at the form.
