@@ -54,7 +54,8 @@ function readingOf(say, before, now) {
  * five as they now stand; a ruling against the edit that brings no new
  * one puts `before` back, which the director reads. */
 export async function takeEdit(job, before, after, file, tools) {
-  let dirs = after;
+  // taken up, the editor's latest five stand, not its first
+  let dirs = tools.latest ?? after;
   const edited = editedOf(before, after);
   if (!edited.length) return dirs;
   // only an edit both have confirmed goes on, however it was ruled

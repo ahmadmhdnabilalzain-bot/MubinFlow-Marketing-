@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { keepJson, readKept } from './talks.mjs';
 import { jobDir, usageContext } from './usage.mjs';
+import { waitingAt } from './waiting-work.mjs';
 
 const tag = (s) => crypto.createHash('sha256').update(String(s))
   .digest('hex').slice(0, 12);
@@ -25,7 +26,11 @@ export function partOf(job, folder) {
   const name = job.id.replace(/[^\w.-]+/g, '_');
   const file = path.join(dir, 'talks', `loop-${name}-${tag(job.task)}.json`);
   const kept = readKept(file, null);
+  const waiting = waitingAt(file.replace(/\.json$/, '-waiting.json'));
   return { had: kept?.text === undefined ? null : kept,
-    save: (part) => keepJson(file, part),
-    done: (talks) => keepJson(file, { done: true, talks }) };
+    save: (part) => keepJson(file, part), waiting,
+    done: (talks) => {
+      keepJson(file, { done: true, talks });
+      waiting.drop();
+    } };
 }

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { editTools, runWire, wireConfig } from './concept-wire.mjs';
 import { takeEdit } from './concept-edit-talk.mjs';
 import { talksAt } from './talk-seats.mjs';
+import { waitingAt } from './waiting-work.mjs';
 import { wireCtx } from './concept-wire-ctx.mjs';
 import { json } from './make-util.mjs';
 
@@ -26,6 +27,9 @@ export async function wired(deps, order, run, job, file) {
       return { cfg, ctx, wire: had };
     }
   }
+  // the five wait beside the talks until both have confirmed them
+  talks.waiting = waitingAt(file.replace(/(\.json)?$/,
+    `-waiting-${fp.slice(0, 12)}.json`));
   // the bar test's answers are kept beside the wire's own file
   const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot },
     { ...ctx, keep: path.join(path.dirname(file), 'bar-kept') }, cfg,

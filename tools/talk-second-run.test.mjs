@@ -76,8 +76,9 @@ test('the make talk: the second run makes and buys nothing', async () => {
 const five = (lead, mark = {}) => [1, 2, 3, 4, 5].map((n) => ({
   headline: `H${n}`, lead: `${lead} ${n}`, ...mark }));
 
-/** The wire on one talk file, the director never taking the edit. */
-function wire(held, root) {
+/** The wire on one talk file, the director never taking the edit;
+ * `yes`: every ruling is confirmed. */
+function wire(held, root, yes = false, stands = false) {
   let edits = 0;
   return async (made) => {
     const ask = async ({ system, task, model }) => {
@@ -90,12 +91,12 @@ function wire(held, root) {
       } else if (task.startsWith('Confirm or not.')) {
         text = JSON.stringify({ settled: false, words: 'give my lead back' });
       } else if (task.startsWith('Rule on this talk')) {
-        text = ruled('the director\'s five stand.', false);
+        text = ruled('as ruled.', stands);
       } else if (task.includes('THE COUNCIL')) {
         made.push('create');
         text = JSON.stringify({ concepts: five('Baked before the city') });
       }
-      if (confirms(text)) text = silent;
+      if (!yes && confirms(text)) text = silent;
       return { text, model, costUsd: 0,
         units: { tokensIn: 0, tokensOut: 0 } };
     };
@@ -104,7 +105,8 @@ function wire(held, root) {
       facts: {} };
     const got = await runWire({ ask, jobsRoot: root }, ctx,
       { directorLed: false, barRetries: 0 }, held);
-    assert.fail(`the wire went on: ${JSON.stringify(got).slice(0, 80)}`);
+    if (!yes) assert.fail('the wire went on');
+    return got;
   };
 }
 
@@ -129,4 +131,65 @@ test('the concept bar: the second run asks for no five', async () => {
     } }).then((got) => assert.fail(`went on: ${got.ok}`)));
   assert.ok(first.includes('create'));
   assert.deepEqual(second, []);
+});
+
+/** The same command again, the yes given this time. */
+async function late(run) {
+  await assert.rejects(run([], false));
+  const second = [];
+  return { second, got: await run(second, true) };
+}
+
+test('a late yes on the make talk: the same thing goes on', async () => {
+  const at = dir('late-made-');
+  const bought = [];
+  const judged = (c) => c.task.includes('--- the made thing ---');
+  const review = (c) => JSON.stringify({ adjustments: judged(c)
+    ? [{ what: 'the handle is bent', where: 'left', rule: 'bar' }] : [],
+  checked: c.segments.map((s) => ({ segment: s.id, reason: 'read' })) });
+  const adjust = () => JSON.stringify({ text: 'draft v2', outcomes: [
+    { index: 0, status: 'applied', reason: 'straightened' }] });
+  const { second, got } = await late((steps, yes) => {
+    const model = fakeModel({ review, confirm: no, adjust,
+      rule: () => ruled('as ruled', true) });
+    return generate(pictureJob(), { config: config(false),
+      folder: { dir: at },
+      model: yes ? async (c) => { steps.push(c.step); return model(c); }
+        : withheld(model, steps),
+      render: async () => {
+        bought.push(yes);
+        return { content: `made ${bought.length}`, model: 'm',
+          files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
+      } });
+  });
+  assert.equal(bought.filter(Boolean).length, 0);
+  assert.deepEqual(second.filter((s) => MAKES.includes(s)), []);
+  assert.equal(got.content, `made ${bought.length}`);
+  assert.deepEqual(fs.readdirSync(`${at}/talks`)
+    .filter((n) => n.includes('waiting')), []);
+});
+
+test('a late yes on the concept edit: the same five go on', async () => {
+  const held = { talks: [] };
+  const root = dir('late-wire-');
+  const { second, got } = await late((made, yes) => wire(held, root,
+    yes, true)(made));
+  assert.deepEqual(second, []);
+  assert.equal(got.ok, true);
+  // the five as filed: the created idea with the editor's marks
+  assert.equal(got.directions[0].lead, 'Baked before the city 1');
+  assert.equal(got.directions[0].narrow, true);
+});
+
+test('a late yes on the concept bar: nothing is made again', async () => {
+  const held = { talks: [] };
+  const root = dir('late-bar-');
+  const { second, got } = await late((made, yes) => barRun({ lifts: false,
+    held, root, over: ({ system, task }) => {
+      if (system === EDIT_SYSTEM) made.push('edit');
+      else if (task.includes('THE COUNCIL')) made.push('create');
+      return !yes && task.includes('--- the ruling ---') ? silent : null;
+    } }));
+  assert.deepEqual(second, []);
+  assert.equal(got.ok, true);
 });

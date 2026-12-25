@@ -18,6 +18,7 @@ import { MODEL } from './concept-bench.mjs';
 import { withUsage } from './usage.mjs';
 import { EDITOR, earlierEdit, sayBy, takeEdit } from './concept-edit-talk.mjs';
 import { answerBar, earlierBar } from './concept-bar-talk.mjs';
+import { waitingAt } from './waiting-work.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['page-layout', 'headline-hook'];
@@ -170,7 +171,8 @@ async function bar(deps, ctx, dirs) {
 }
 
 /** The edit pass, its code faults fixed once, then the director's
- * reading of what the editor changed: { dirs, faults, costUsd }. */
+ * reading of what the editor changed: { dirs, faults, costUsd }. Each five
+ * is filed as waiting the moment the editor gives it. */
 async function edited(deps, ctx, made, file) {
   let cost = 0;
   const pay = (r) => { cost += r.costUsd; return r.dirs; };
@@ -180,11 +182,19 @@ async function edited(deps, ctx, made, file) {
     if (faults.length) dirs = pay(await edit(deps, ctx, dirs, faults));
     return dirs;
   };
-  const first = await mend([]);
+  const note = (more) => file.waiting.put({ ...file.waiting.get(), ...more });
+  const had = file.waiting.get();
+  const first = had?.first ?? await mend([]);
+  note({ first });
   let faults = directionFaults(first);
   if (faults.length) return { faults, costUsd: cost };
-  const dirs = await takeEdit(ctx.job, made, first, file,
-    editTools(deps, ctx, (words) => mend(words), (c) => { cost += c; }));
+  const redo = async (words) => {
+    const latest = await mend(words);
+    note({ latest });
+    return latest;
+  };
+  const dirs = await takeEdit(ctx.job, made, first, file, { latest:
+    had?.latest, ...editTools(deps, ctx, redo, (c) => { cost += c; }) });
   faults = directionFaults(dirs);
   return { dirs, faults, costUsd: cost };
 }
@@ -197,6 +207,12 @@ export const editTools = (deps, ctx, redo, spent) => ({ redo,
     spent(r.costUsd ?? 0);
     return r;
   }) });
+
+/** A five the code refuses is not kept for a later run. */
+function refused(file, faults) {
+  file.waiting.drop();
+  return { ok: false, faults };
+}
 
 /** One metered call of the bar talk's seats. */
 const barCall = (deps, ctx, spent) => async (role, model, system, task) => {
@@ -222,25 +238,32 @@ async function finishEarlier(deps, ctx, file) {
  * test sends the five back to the create pass once more (barRetries). */
 export async function runWire(deps, ctx, cfg, file) {
   await finishEarlier(deps, ctx, file);
-  const rounds = [];
-  let cost = 0; let reasons = null; let dirs = []; let v = null;
-  for (let n = 0; n <= cfg.barRetries; n++) {
-    const made = await create(deps, ctx, reasons);
+  file.waiting ??= waitingAt();
+  let had = file.waiting.get();
+  const rounds = had?.rounds ?? [];
+  let cost = 0; let reasons = had?.reasons ?? null; let dirs = [];
+  let v = null;
+  for (let n = had?.n ?? 0; n <= cfg.barRetries; n++) {
+    const made = had?.made ? { dirs: had.made, costUsd: 0 }
+      : await create(deps, ctx, reasons);
     cost += made.costUsd;
     dirs = made.dirs;
+    if (!had?.made) file.waiting.put({ n, rounds, reasons, made: dirs });
     if (!ctx.directorLed) {
       const e = await edited(deps, ctx, dirs, file);
       cost += e.costUsd;
-      if (e.faults.length) return { ok: false, faults: e.faults };
+      if (e.faults.length) return refused(file, e.faults);
       dirs = e.dirs;
     } else {
       const faults = directionFaults(dirs);
-      if (faults.length) return { ok: false, faults };
+      if (faults.length) return refused(file, faults);
     }
     // judgeBy owner (4xe, 4xl): no blind judge ranks the five
-    v = ctx.ownerJudged ? { oursWins: null, setOrder: [],
-      reasons: [], costUsd: 0 } : await bar(deps, ctx, dirs);
-    cost += v.costUsd;
+    v = had?.v ?? (ctx.ownerJudged ? { oursWins: null, setOrder: [],
+      reasons: [], costUsd: 0 } : await bar(deps, ctx, dirs));
+    file.waiting.put({ ...file.waiting.get(), v });
+    cost += had?.v ? 0 : v.costUsd;
+    had = null;
     const hand = dirs.map((d, i) => d.narrow === true ? i + 1 : 0)
       .filter(Boolean);
     const narrow = [...new Set([...hand, ...narrowOf(v)])].sort();
@@ -255,6 +278,7 @@ export async function runWire(deps, ctx, cfg, file) {
     barCall(deps, ctx, (c) => { cost += c; }));
   last.narrow = [...new Set([...dirs.map((d, i) => d.narrow === true
     ? i + 1 : 0).filter(Boolean), ...judged])].sort();
+  file.waiting.drop();
   return { ok: true, directions: dirs, narrow: last.narrow, rounds,
     oursWins: last.oursWins, retried: rounds.length > 1, costUsd: cost,
     talks: file.talks };
