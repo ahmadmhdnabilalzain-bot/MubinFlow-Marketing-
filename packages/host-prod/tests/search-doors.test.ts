@@ -51,8 +51,10 @@ describe("the seat's answer", () => {
 describe("the ruler's answer on a change set", () => {
   const set = { items: [], arabicShown: false, site: "s" } as never;
   const talk = { ruler: "managing-director", turns: [] } as never;
+  const seen = { brief: "b", client: "c", work: "w" };
   const rule = (reply: string) => searchDoors({ ask: async () => reply,
-    out: mkdtempSync(path.join(tmpdir(), "sd3-")) }).rule!(set, talk);
+    store: {} as never,
+    out: mkdtempSync(path.join(tmpdir(), "sd3-")) }).rule!(set, talk, seen);
   it("says whether the set stands", async () => {
     expect(await rule('{"words":"Not yet.","drop":[],"stands":false}'))
       .toEqual({ words: "Not yet.", drop: [], stands: false });
@@ -70,7 +72,8 @@ describe("the search order over its production doors", () => {
       const ask: Ask = async (a) => { asked.push(a);
         return '{"verdict":"approved","notes":["grounded in the audit"]}'; };
       const out = mkdtempSync(path.join(tmpdir(), "sd-"));
-      const ports = searchDoors({ ask, out, maxPages: 4, gapMs: 0,
+      const ports = searchDoors({ ask, out, store: {} as never,
+        maxPages: 4, gapMs: 0,
         allowLocal: true });
       const o = newSearchOrder("S-1", "c1", site, false,
         undefined, ["en", "ar"]);
@@ -111,7 +114,8 @@ describe("the search order over its production doors", () => {
   it("reads a site on this machine only when told to (proofs only)",
     async () => {
       const ask: Ask = async () => "{}";
-      const on = (allowLocal: boolean) => searchDoors({ ask, maxPages: 4,
+      const on = (allowLocal: boolean) => searchDoors({ ask, store: {} as never,
+        maxPages: 4,
         gapMs: 0, out: mkdtempSync(path.join(tmpdir(), "sd3-")),
         ...(allowLocal ? { allowLocal } : {}) })
         .audit("audit-onpage", site);
@@ -125,7 +129,8 @@ describe("the search order over its production doors", () => {
     + "order's record", async () => {
     const ask: Ask = async () => "I think it looks fine.";
     const out = mkdtempSync(path.join(tmpdir(), "sd2-"));
-    const ports = searchDoors({ ask, out, maxPages: 3, gapMs: 0,
+    const ports = searchDoors({ ask, out, store: {} as never,
+        maxPages: 3, gapMs: 0,
       allowLocal: true });
     const o = newSearchOrder("S-2", "c1", site, false,
       undefined, ["en", "ar"]);
