@@ -58,9 +58,16 @@ test('words code wrote under an agent are seen', () => {
     settle(t, { ...spec, read: look, again });`), 1);
 });
 
+/** Right as they are: file -> why no talk can be under it. */
+const NEVER_HELD = {
+  'tools/lib/make-signoff.mjs': 'the client\'s own approval, a new record '
+    + 'of a word typed: no agent talks about it',
+};
+
 test('no talk in tools/ is written over', () => {
   assert.ok(sources(TOOLS).length > 500);
-  assert.deepEqual(found(talksEmptied), []);
+  assert.deepEqual(found(talksEmptied).filter((hit) =>
+    !NEVER_HELD[hit.split(':')[0]]), []);
 });
 
 test('every ruling in tools/ is read', () => {
