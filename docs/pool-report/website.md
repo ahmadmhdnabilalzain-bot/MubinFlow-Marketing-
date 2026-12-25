@@ -21,12 +21,12 @@ token is counted as four characters unless a line says it was measured.
 - Retire the card-page piece kind from the judges (4wy) [skip ci]
 - Ingest the joined page through the pool tool [skip ci]
 
-Ingest journal: 6595 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6599 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4689 sources, 26907 KB.
+4689 sources, 26908 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Ingest journal: 6595 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1646 sources (9845 KB) are common to every service and copied into this one;
+1646 sources (9846 KB) are common to every service and copied into this one;
 2350 (12285 KB) are shared with some services; 693 (4776 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)

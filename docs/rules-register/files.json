@@ -21094,7 +21094,7 @@
   },
   {
    "id": "packages/contract/src/marketing-council.ts",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "/** At least three members sit, on at least two different ",
@@ -28776,6 +28776,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/council-md.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* contract's gates still read it; a second write they ",
+    "refuse is a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/council-prompts.ts",
    "rules": 2,
    "kinds": "all",
@@ -28795,7 +28810,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/council-refill.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// deal keeps \"no screen in more than two of the five\". At ",
@@ -29265,12 +29280,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/floor-guide.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// only a round back answers a talk, so only it must say ",
-    "something ⏎ * seat that fails to answer, or a draft that ",
-    "is never good enough,"
+    "something ⏎ // the director is asked afresh each time, or ",
+    "a held run never moves"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31258,8 +31273,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// called into it and the team is told once by name. The ",
-    "count never"
+    "// comes back by itself. The count never ends, holds or ",
+    "closes a talk."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33048,8 +33063,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* is accepted only when an earlier try exists; three tries ",
-    "then stop. */"
+    "* is accepted only when an earlier try exists; after the ",
+    "last paid take"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33064,8 +33079,8 @@
    "kinds": "all",
    "words": [
     "// one retry and named in the receipt, speed never ",
-    "changed, three tries ⏎ /** One voice take, measured from ",
-    "the audio file, never estimated. */"
+    "changed, a tail of ⏎ /** One voice take, measured from the ",
+    "audio file, never estimated. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -42249,19 +42264,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/ads-bid.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// paid, so it is asked twice at most until somebody acts, ",
-    "and an answer"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/ads-bid.test.ts"
    ]
   },
   {
