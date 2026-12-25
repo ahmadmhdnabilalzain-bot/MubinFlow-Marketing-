@@ -166,10 +166,11 @@
    "sites": [
     "tools/lib/site-legal-language.mjs", "tools/lib/site-legal-offer.mjs"
    ]},
-  {"id": "concept-judge", "road": "tools", "gate": "tools", "built": false,
+  {"id": "concept-judge", "road": "tools", "gate": "tools", "built": true,
    "opener": "the creative director", "answerer": "the concept makers",
    "confirm": "the director confirms the five after the mend",
    "sites": [
+    "tools/lib/concept-talk.mjs",
     "tools/lib/make-concept-run.mjs", "tools/lib/concept-distinct-judge.mjs",
     "tools/lib/concept-distinct-paid.mjs"
    ]},

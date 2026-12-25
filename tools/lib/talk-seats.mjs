@@ -11,6 +11,19 @@ import { settle } from './talks.mjs';
 /** The answer is not there yet: the talk stays open and on file. */
 export class TalkWaits extends Error {}
 
+export const versionTag = (version) => `[v ${String(version).slice(0, 12)}]`;
+
+/** `again` for an answerer that works between readings: its answer is
+ * there once the version read differs from the one last faulted. */
+export const laterAnswer = (version) => async (_, t) => {
+  const last = t.turns.filter((x) => ['ask', 'again'].includes(x.kind))
+    .at(-1).text;
+  if (last.startsWith(versionTag(version))) {
+    throw new TalkWaits('the new version is not made yet');
+  }
+  return `${versionTag(version)} made again.`;
+};
+
 /** `settle`, stopping quietly where the answerer's work is still due. */
 export async function settleSoFar(talks, spec) {
   try { return await settle(talks, spec); } catch (e) {

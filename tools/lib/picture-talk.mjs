@@ -8,7 +8,8 @@ import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { composeStep } from './picture-composed.mjs';
-import { doorSeats, settleSoFar, TalkWaits } from './talk-seats.mjs';
+import { doorSeats, laterAnswer, settleSoFar, versionTag }
+  from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -34,8 +35,6 @@ const door = ({ step, jobNumber, deps }, order) => ({ agent, ...q }) =>
     root: deps.jobsRoot, spend: order.spend },
   () => deps.ask({ ...q, step: 'review' }));
 
-const tag = (version) => `[${version.slice(0, 12)}]`;
-
 /** After a reading of `version`: opens the talk on a refusal, and moves it
  * with the director's verdict once a new version has answered. Resolves
  * with the talk, or nothing where nothing was ever refused. */
@@ -43,19 +42,13 @@ export async function reviewTalk(ctx, { version, ok, points }) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
   if (ok && !store.talks.some((t) => t.id === talkId(step))) return null;
-  const said = `${tag(version)} ${ok ? 'Approved.' : points.join('; ')}`;
+  const said = `${versionTag(version)} ${ok ? 'Approved.'
+    : points.join('; ')}`;
   return settleSoFar(store.talks, { id: talkId(step),
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
     about: said, save: store.save,
     read: async () => ({ settled: ok, words: said }),
-    again: async (_, t) => {
-      const last = t.turns.filter((x) => ['ask', 'again'].includes(x.kind))
-        .at(-1).text;
-      if (last.startsWith(tag(version))) {
-        throw new TalkWaits('the new version is not made yet');
-      }
-      return `${tag(version)} made again.`;
-    },
+    again: laterAnswer(version),
     ...doorSeats(door(ctx, readOrder(file)), RULING) });
 }
 
