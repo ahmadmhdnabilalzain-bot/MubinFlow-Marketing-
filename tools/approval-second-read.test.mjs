@@ -1,0 +1,77 @@
+// The second read is bought once (LEDGER 4er, 5dg): a run after the stop
+// buys nothing, and only the answer to its hold lets the seat read again.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import './lib/ts-load.mjs';
+import { approve } from './lib/approval-run.mjs';
+import { loadApprovals } from './lib/approvals.mjs';
+import { releaseFile } from './lib/talk-release.mjs';
+import { keepJson, readKept } from './lib/talks.mjs';
+
+const root = new URL('..', import.meta.url).pathname;
+const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));
+const matrix = loadApprovals(root);
+const A = 'copy-deliverable';
+
+/** The same talks over several runs, as a piece's file keeps them. */
+function world() {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'second-')),
+    'talks.json');
+  const w = { file, calls: [], good: false, read: 0 };
+  const note = (kind, got) => { w.calls.push(kind); return got; };
+  const ask = async (i) => {
+    if (i.kind === 'answer') return note('answer', { words: 'Mended.' });
+    if (i.kind === 'confirm') {
+      return note('confirm', { settled: true, words: 'Taken.' });
+    }
+    if (i.kind === 'have') {
+      return note('have', { confirmed: true, words: 'I have it.' });
+    }
+    if (i.kind === 'rule') {
+      return note('rule', { stands: true, words: 'It stands.' });
+    }
+    if (i.kind === 'same') {
+      return note('same', { same: false, words: 'It is new.' });
+    }
+    return note('review', { verdict: w.good ? 'approve' : 'return',
+      reasons: [w.good ? 'It holds now.' : `Fault ${w.read += 1}.`] });
+  };
+  w.run = async () => {
+    const talks = fs.existsSync(file) ? readKept(file) : [];
+    w.calls = [];
+    return approve({ artifact: A, matrix, ask, talks, order: 'J1',
+      agents: org.agents.map((a) => a.id), work: () => 'v',
+      rework: async () => note('rework'),
+      secondRead: async () => note('second-read',
+        { road: 'another-road', words: 'Cut to one line.' }),
+      save: () => keepJson(file, talks) });
+  };
+  return w;
+}
+
+test('a run after the second stop makes no call; the answer to the hold '
+  + 'buys one reading and no rework', async () => {
+  const w = world();
+  const first = await w.run();
+  assert.equal(first.status, 'held');
+  assert.equal(w.calls.filter((c) => c === 'second-read').length, 1);
+  for (let n = 0; n < 2; n += 1) {
+    const again = await w.run();
+    assert.equal(again.status, 'held');
+    assert.equal(again.secondStop, true);
+    assert.deepEqual(w.calls, []);
+  }
+  releaseFile(w.file, 'Read it once more.', 'person', A);
+  assert.equal((await w.run()).status, 'held');
+  const reading = () => w.calls.filter((c) => c !== 'same');
+  assert.deepEqual(reading(), ['review']);
+  await w.run();
+  assert.deepEqual(w.calls, []);
+  releaseFile(w.file, 'And once more.', 'person', A);
+  w.good = true;
+  assert.equal((await w.run()).status, 'signed-off');
+  assert.deepEqual(reading(), ['review']);
+});

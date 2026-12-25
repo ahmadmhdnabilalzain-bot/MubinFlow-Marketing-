@@ -13,10 +13,19 @@ import { keepJson, readKept } from './talks.mjs';
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
 
+/** A second read that ended in a stop takes the words as they are. */
+function heard(t, how, done) {
+  done.push(t.id);
+  return { ...t, turns: [...t.turns, { by: how.by, kind: 'event',
+    text: how.words, at: new Date().toISOString(), released: true }] };
+}
+
 /** `value` with each held talk `wanted` in it reopened; ids to `done`. */
 function released(value, how, done) {
   if (!value || typeof value !== 'object') return value;
   if (isTalk(value)) {
+    if (value.stopped !== undefined
+      && value.id.split(':')[1] === how.matter) return heard(value, how, done);
     if (!held(value) || !how.wanted(value.id)) return value;
     done.push(value.id);
     return reopen(value, how.words, how.by);
@@ -36,7 +45,7 @@ export function releaseFile(file, words, by, matter, done = []) {
   if (!file.endsWith('.json') || !fs.existsSync(file)
     || !fs.readFileSync(file, 'utf8').includes('"turns"')) return done;
   const before = done.length;
-  const how = { words, by, wanted: onMatter(matter) };
+  const how = { words, by, matter, wanted: onMatter(matter) };
   const value = released(readKept(file, null), how, done);
   if (done.length > before) keepJson(file, value);
   return done;
