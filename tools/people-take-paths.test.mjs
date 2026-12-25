@@ -100,3 +100,34 @@ test('4k: a film shot is counted by the shot, whatever its words, over '
   }
   assert.equal(bought, 2);
 });
+
+// the loop road renders again inside one call, when its judge refuses
+const { generate } = await import('./lib/gen-loop.mjs');
+const { renders } = await import('./lib/people-takes.mjs');
+const { job } = await import('./lib/gen-loop-testkit.mjs');
+
+test('4k: a shot through the loop road is two renders in all, not two a '
+  + 'call', async () => {
+  const dir = tmp();
+  let rendered = 0;
+  const fault = { what: 'bent', where: 'left', rule: 'bar' };
+  const seat = fakeModel({
+    review: (c) => JSON.stringify({ adjustments: String(c.task)
+      .includes('--- the made thing ---') ? [fault] : [],
+    checked: c.segments.map((s) => ({ segment: s.id, reason: 'read' })) }),
+    confirm: () => JSON.stringify({ settled: false, words: 'bent' }),
+    rule: () => ruled('Not used.', false),
+    adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+      status: 'applied' }], text: 'v2' }) });
+  const shot = (a) => generate(job({ kind: 'picture', madeBy: 'gateway',
+    premakeConfig: openGate(), most: a.takes.most }), {
+    config: config(false), model: seat, render: renders(a.takes, async () => (
+      { content: Buffer.from(`${rendered += 1}`), model: 'm', route: 'fal',
+        files: [{ name: 'x.png', bytes: Buffer.from('x') }] })) });
+  const ask = (words) => paidOnce({ talk: talks(dir), shot }, dir, 'p1')
+    .shot({ shot: 's1', seconds: 3, prompt: words });
+  await assert.rejects(ask('one'), /still faulty/);
+  assert.equal(rendered, 2);
+  await assert.rejects(ask('two'), /4k/);
+  assert.equal(rendered, 2);
+});

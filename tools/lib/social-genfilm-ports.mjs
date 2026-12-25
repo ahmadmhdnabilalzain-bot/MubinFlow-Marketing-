@@ -8,6 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { renders } from './people-takes.mjs';
 import { directDoor } from './social-genfilm-mend.mjs';
 import { barSayDoor, compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
@@ -273,15 +274,15 @@ export async function genFilmPorts(o) {
         heard: rep.heard, reason: rep.measures.map((x) => `${x.name}=${
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
-    async shot(a) {
+    async shot({ takes, ...a }) {
       const filmModel = a.model ?? 'happy_wan';
-      return loop('film', a.prompt, async (text) => {
+      return loop('film', a.prompt, renders(takes, async (text) => {
         const op = planned(planShotOp(m, check, { ...a, prompt: text }));
         const got = await send('social-film-shot', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      }, { model: filmModel });
+      }), { model: filmModel, most: takes?.most });
     },
     /** A client's clip made again (f-restyle): Muse video-to-video for
      * a new look, Happy Wan with the clip as motion reference. */
