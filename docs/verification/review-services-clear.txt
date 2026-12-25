@@ -1,0 +1,14 @@
+Review of the services clear-out, 25 December 2026. Not ready to merge.
+
+Mended, red test first
+(packages/engine/tests/marketing/review-services-clear.test.ts):
+1 a stored document of a removed kind stopped the whole next-steps list
+2 a stored scope naming a removed service did the same
+
+Open, for the authors of the clear-out
+- engine and marketing suites fail on the clear-out, pass on w-org-23
+- signup: two tests still expect the removed services
+- the company profile and the signage flats are still built
+- five-services test red, and does not look for those or for ugc/talent
+
+Not proven: host-prod and web suites, journeys, a live run.
