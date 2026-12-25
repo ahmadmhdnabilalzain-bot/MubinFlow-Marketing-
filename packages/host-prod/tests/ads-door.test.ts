@@ -68,6 +68,29 @@ describe("the ads seats at the knowledge door", () => {
     expect(opened(got)).toContain(
       "skills/copywriter/playbooks/paid-ad-copy.md");
   }, 120_000);
+  it("reads on the reader's own model from the roster", async () => {
+    const read = await readerOf(env, { job: "INT-door-seat", capEnv: "X",
+      service: "paid-social" });
+    await read!({ role: "quality-reviewer", system: "Judge.", task: "x" });
+    expect(usage("INT-door-seat").at(-1)!.model).toBe("claude-opus-5-6");
+  }, 120_000);
+  it("refuses a role that is not on the roster, before any call",
+    async () => {
+      calls = 0;
+      const job = { job: "INT-door-none", capEnv: "X",
+        service: "paid-social" };
+      const q = { role: "ads-reader", system: "s", task: "t" };
+      await expect((await readerOf(env, job))!(q))
+        .rejects.toThrow(/not on the roster/);
+      await expect((await askOf(env, job))!(q))
+        .rejects.toThrow(/not on the roster/);
+      expect(calls).toBe(0);
+    }, 120_000);
+  it("has no reader that names no service", () => {
+    // @ts-expect-error the door opens a service's pool: it must be named
+    const none = () => readerOf(env, { job: "INT-door-none" });
+    expect(none).toBeTypeOf("function");
+  });
   it("has a roster reader judge the ad", async () => {
     const read = await readerOf(env, { job: "INT-door-read", capEnv: "X",
       service: "paid-social" });
