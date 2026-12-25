@@ -21,11 +21,11 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   eventually with my other repo (mubinflow). The direction lists ten service
   areas the module must "handle and master", the agent roles with full job
   descriptions, a thirteen-agent workflow "from client onboarding → strategy →
-  execution → reporting", and how each role connects. It is kept word for word
-  in `docs/direction/2026-12-06-owner-direction.md`. It ends: now you need to
-  create the plan and build tasks for the sub sessions as per the above and
-  ingest the required knowledge in details. all agents need to be equivalent to
-  senior human experts in their related fields.
+  execution → reporting", and how each role connects. His words are on record in
+  `docs/history/chat-owner-2026-12-06.md`; 5de and 5di now rule. It ends: now
+  you need to create the plan and build tasks for the sub sessions as per the
+  above and ingest the required knowledge in details. all agents need to be
+  equivalent to senior human experts in their related fields.
 - 3g: Every changeable fact carries its source (2026-12-06) | Give every
   changeable fact (price, law, platform rule) its source; never state one
   without it.
@@ -76,8 +76,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4x: The media creator blueprint (owner, 2026-12-06) | The owner attached a
   thirty-one section specification of a professional media content creator and
   editor agent and asked whether we have all of it
-  (`docs/direction/2026-12-06-owner-direction-27.md`, with the document beside
-  it).
+  (`docs/history/chat-owner-2026-12-06-27.md`, with the document beside it).
 - 4ad: The studio inside the product, and the top five (owner, 2026-12-06) | Ask
   of every piece: would the top five brands of this field in the world publish
   it? If not, it is not good enough.
@@ -173,7 +172,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   direction** (owner): three files, a senior social media content creator, a
   senior SEO expert and a senior website designer, sent as "examples for the
   minimum standard required. i cant create for each agent but i am showing you
-  an example". Kept as `docs/direction/2026-12-10-owner-direction-58.md`.
+  an example". Kept as `docs/history/chat-owner-2026-12-10-58.md`.
 - 4cd: The lead writes to Higgsfield itself (owner, 2026-12-10) | - **Owner's
   words**: "yea reply to higgsfield yourself", answering the lead's question
   whether to ask Higgsfield to confirm its training and commercial-use terms in
@@ -1286,19 +1285,20 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   brandmark.io, brandcrowd.com, blinq.me, hihello.com, skyne.com, marrow.red,
   vowels.ae, aimstyle.com.
 - 4nl: Owner handed over a benchmark of horizonx.so and a blueprint for beating
-  it, filed as `docs/direction/horizonx-blueprint.md`. The lead's reading: it is
-  direction under 4ng and 4nh, not a spec to copy. Its scorecard (section 12:
-  thirteen capability rows and twelve 0-5 project scores) and its hard gates
-  (broken build, broken route, dead primary action, severe accessibility fault,
-  exposed secret, unverified integration) join the rivals judgement in code, and
-  a test fails on a row we do not hold or a gate not wired.
+  it, filed as `docs/history/chat-owner-horizonx-blueprint.md`. The lead's
+  reading: it is direction under 4ng and 4nh, not a spec to copy. Its scorecard
+  (section 12: thirteen capability rows and twelve 0-5 project scores) and its
+  hard gates (broken build, broken route, dead primary action, severe
+  accessibility fault, exposed secret, unverified integration) join the rivals
+  judgement in code, and a test fails on a row we do not hold or a gate not
+  wired.
 - 4nm: "for social media we need to beat these": feedbird.com, mixbloom.com,
   lyfemarketing.com, 99dollarsocial.com, superside.com, vaynermedia.com,
   wearesocial.com, jellyfish.com, monks.com, whalar.com, viralnation.com,
   ignitesocialmedia.com, ogilvy.com, edelman.com.
 - 4nn: Owner handed over "Autonomous AI Company - Master Build Plan", filed as
-  `docs/direction/master-build-plan.md`: "this would help you to understand what
-  i have in mind".
+  `docs/history/chat-owner-master-build-plan.md`: "this would help you to
+  understand what i have in mind".
 - 4no: Give no credits or refunds on any service. Rounds of changes are as 4qr
   and 5ba set them. (Replaced in part by 4qr, 5ba.)
 - 4np: Every client page has a help widget: "I'm stuck" and "raise a complaint",

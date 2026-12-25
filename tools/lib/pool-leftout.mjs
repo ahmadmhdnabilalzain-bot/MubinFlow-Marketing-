@@ -47,7 +47,7 @@ export const LEFT_OUT = [
   ...g("generated from the packs: the packs are in the pool", "agents/"),
   ...g("the lead's hand-over file, not guidance for making", "HANDOVER.md"),
   ...g("the owner's plans: read by the lead, quoted in the ledger",
-    "docs/direction/", "docs/owner/", "docs/plan/"),
+    "docs/owner/", "docs/plan/"),
   ...g("the ledger's side files: the ledger itself is carried",
     "docs/ledger/readings.md", "docs/ledger/removed.md"),
 ];

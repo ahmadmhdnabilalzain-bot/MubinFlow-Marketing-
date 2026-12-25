@@ -6,7 +6,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
 ### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-30.md`.
+`docs/history/chat-owner-2026-12-06-30.md`.
 
 - **What an agent can use must be in the product.** A tool or a
   skill that exists only in the lead's session does not count. The
@@ -43,7 +43,7 @@ The owner's words are in
 ### 4ae. The craft of the render itself (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-31.md`. They correct the
+`docs/history/chat-owner-2026-12-06-31.md`. They correct the
 lead's reading in 4ab and 4ac.
 
 - **The fault was the rendering, not the absence of footage.** The
@@ -78,7 +78,7 @@ it) is kept outside the repository.
 ### 4ag. A new lead, and the standing rules restated (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-32.md`. A lead on another
+`docs/history/chat-owner-2026-12-06-32.md`. A lead on another
 account takes over on the integration branch.
 
 - **The priority is media quality**: the studio, the 3D and physics
@@ -174,7 +174,7 @@ protect its type that way. The pieces are not shown to the owner.
 ### 4aj. The agents hold the skills; the module proves it (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-33.md`. He gave the
+`docs/history/chat-owner-2026-12-06-33.md`. He gave the
 client's address again (kept outside the repository), said he had
 seen no generated piece, sent six public links to skills and tools
 for motion graphics, and asked two things.
@@ -311,7 +311,7 @@ each a technical call the owner can overrule:
 ### 4an. The first run: expert decides, one week, the why (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-35.md`.
+`docs/history/chat-owner-2026-12-06-35.md`.
 
 - **Approvals.** For this run the client has chosen "let the
   expert decide": the client's approvals are given in advance, and
@@ -332,7 +332,7 @@ The owner's words are in
 ### 4ao. Speed, and content that earns attention (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-36.md`.
+`docs/history/chat-owner-2026-12-06-36.md`.
 
 - **Speed.** As many workers at once as the work allows. Eleven
   were started on this direction (six effect families; render
@@ -358,7 +358,7 @@ The owner's words are in
 ### 4ap. Stronger than any agency in Dubai (owner and lead, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-37.md`.
+`docs/history/chat-owner-2026-12-06-37.md`.
 
 - **The aim.** Eventually the product is to be stronger than any
   marketing agency in Dubai. The plan built for that is
@@ -442,7 +442,7 @@ price and terms with quality. The lead's call, for the owner's aim
 ### 4as. The bar for film is a studio's trailer (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-38.md`.
+`docs/history/chat-owner-2026-12-06-38.md`.
 
 - **The bar.** The owner's standards are "extremely high": the
   product should be able to make a trailer of the quality a
@@ -472,7 +472,7 @@ The owner's words are in
 ### 4at. The whole agency recommends, before any content (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-39.md`.
+`docs/history/chat-owner-2026-12-06-39.md`.
 
 - **The test.** Before any content is generated the owner wants
   proof that the product works as an agency running on its own
@@ -499,7 +499,7 @@ The owner's words are in
 ### 4au. Film is edited, not only generated (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-40.md`.
+`docs/history/chat-owner-2026-12-06-40.md`.
 
 - **The rule.** A client's film may need several shots, from
   several angles and sources, combined, trimmed, graded,
