@@ -8,7 +8,8 @@
 // up again.
 import type { MarketingTalkChannel } from "@payroll/contract";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
+  marketingTalkConfirm, marketingTalkDue,
   marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -42,15 +43,22 @@ export type TalkSeats = {
   read(t: MarketingTalk): Promise<{ settled: boolean; words: string }>;
   /** The other seat answers what is open and redoes the work. */
   again(open: string, t: MarketingTalk): Promise<string>;
-  /** The manager above both decides, after three rounds. */
-  rule(t: MarketingTalk): Promise<string>;
+  /** The manager above both decides, after three rounds, and says
+   * whether the work stands. A plain string says neither: for callers
+   * not yet moved to the flag. */
+  rule(t: MarketingTalk): Promise<string | { words: string;
+    stands?: boolean | undefined }>;
+  /** The maker acts on a ruling that does not stand, and says how. */
+  act?(ruling: string, t: MarketingTalk): Promise<string>;
   /** One side, shown the ruling, confirms having it. */
   have(who: string, t: MarketingTalk): Promise<TalkReceipt>;
 };
 
+const open = (t: MarketingTalk) =>
+  t.state !== "confirmed" || marketingTalkDue(t);
 /** The talk that still holds the record's work, if any. */
 export const unconfirmed = (talks: MarketingTalk[] | undefined) =>
-  talks?.find((t) => t.state !== "confirmed");
+  talks?.find(open);
 
 const cut = (text: string, most: number) => text.trim().slice(0, most);
 
@@ -60,11 +68,21 @@ const sentence = (who: string, call: () => Promise<string>) =>
 
 async function move(t: MarketingTalk, seats: TalkSeats, at: string):
   Promise<MarketingTalkMove> {
+  if (marketingTalkDue(t)) {
+    if (!seats.act) throw new Error(`no seat can act on the ruling`);
+    const act = seats.act;
+    return marketingTalkActed(t, { words: await sentence(t.to,
+      () => act(t.answer!, t)) }, at);
+  }
   const who = marketingTalkWaits(t)[0]!;
   const ruled = (t.turns ?? []).some((x) => x.kind === "ruling");
   if (t.ruler && !ruled) {
-    return marketingTalkRule(t, t.ruler,
-      await sentence(t.ruler, () => seats.rule(t)), at);
+    const got = await ownWords(async () => {
+      const r = await seats.rule(t);
+      return typeof r === "string" ? { words: r } : r;
+    }, (r) => r.words, t.ruler);
+    return marketingTalkRule(t, t.ruler, cut(got.words, 600), at,
+      got.stands);
   }
   if (t.ruler) {
     const got = await ownWords(() => seats.have(who, t), (r) => r.words,
@@ -89,7 +107,7 @@ async function move(t: MarketingTalk, seats: TalkSeats, at: string):
 export async function runTalk(talks: MarketingTalk[], start: TalkStart,
   seats: TalkSeats, at: () => string,
   keep?: () => Promise<void>): Promise<MarketingTalk> {
-  let i = talks.findIndex((t) => t.state !== "confirmed");
+  let i = talks.findIndex(open);
   if (i < 0) {
     const question = cut(start.question, 400);
     if (!question) {
@@ -99,7 +117,7 @@ export async function runTalk(talks: MarketingTalk[], start: TalkStart,
       id: `${start.id}/${talks.length + 1}`, question }, at())) - 1;
     await keep?.();
   }
-  while (talks[i]!.state !== "confirmed") {
+  while (open(talks[i]!)) {
     const t = talks[i]!;
     let m: MarketingTalkMove;
     try {

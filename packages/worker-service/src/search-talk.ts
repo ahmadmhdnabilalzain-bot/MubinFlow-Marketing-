@@ -23,8 +23,9 @@ const start = (o: SearchOrder, r: Rules, question: string) => ({
 export function holdOldReturn(o: SearchOrder, r: Rules, at: string): void {
   const old = o as SearchOrder & { returns?: number };
   if (!old.returns || o.talks || o.done.includes("handover")) return;
-  o.talks = [marketingTalkOpen({ ...start(o, r, "Returned before."),
-    id: `${o.id}/change-set/1` }, at)];
+  o.talks = [marketingTalkOpen({ ...start(o, r, "The change set was "
+    + "returned before talks were kept."), id: `${o.id}/change-set/1`,
+    event: "answerer" }, at)];
   o.done = o.done.filter((x) => x !== "approval");
 }
 
@@ -88,8 +89,17 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
     },
     again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
       .call(p, set(), open)),
-    rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
-      .call(p, set(), t)),
+    rule: async (t) => {
+      let stands: boolean | undefined;
+      const words = await took(o, t.ruler!, async () => {
+        const reply = await door(p.rule, "rule").call(p, set(), t);
+        stands = reply.stands;
+        return reply;
+      });
+      return { words, stands };
+    },
+    act: (ruling) => took(o, MAKER, () => door(p.answer,
+      "act on the ruling").call(p, set(), ruling)),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
   }, () => at);
   (o.set as ChangeSet).approval = { seat: talk.ruler ?? r.seat,

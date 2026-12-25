@@ -138,7 +138,8 @@ export interface SearchPorts {
    * takes out. Absent: a returned set stays held. */
   answer?(set: ChangeSet, open: string): Promise<Reply>;
   /** The ruling after three returns, and each side having it. */
-  rule?(set: ChangeSet, talk: MarketingTalk): Promise<Reply>;
+  rule?(set: ChangeSet, talk: MarketingTalk):
+    Promise<Reply & { stands?: boolean }>;
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
