@@ -19,10 +19,10 @@ import { leadCache } from './lib/cache-lead.mjs';
 import { handPlacedProblems, staticProblems }
   from './lib/cache-check-static.mjs';
 import { preflight } from './lib/cards-run.mjs';
-import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
+import { MODELS } from './lib/cards-test-kit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 
-const order = JSON.parse(fs.readFileSync(new URL(
-  '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
+const { order } = madeOrder();
 const call = (query) => barFirst(assemble('creative-director', undefined,
   { service: 'website', step: 'concept-cards', query,
     actions: ['web-concept'], byStep: { gap: null } }),
@@ -121,7 +121,7 @@ const FILED = 254_739;
 test('planted: an estimate under half of the filed count fails; the '
   + 'preflight of the card run is not', () => {
   const under = (n) => n < FILED / 2;
-  const p = preflight(ownOrder(), MODELS);
+  const p = preflight(madeOrder().order, MODELS);
   for (const c of p.calls) assert.ok(!under(c.tokens), `${c.call} ${c.tokens}`);
   // what the old preflight counted: the caller's own words alone
   assert.ok(under(estimateSeatCalls('opus', 'a'.repeat(30_000), '').tokens));

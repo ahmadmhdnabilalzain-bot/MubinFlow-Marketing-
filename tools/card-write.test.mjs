@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { cardKnowledge, cardWriteCall, isCardWrite, writerSystem }
   from './lib/card-write.mjs';
 import { gateCards, seatsOf } from './lib/concept-cards.mjs';
-import { ownOrder } from './lib/cards-test-kit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import { withKnowledge, withPassages } from './lib/model-door.mjs';
 
 const seat = seatsOf({})[0];
@@ -34,7 +34,7 @@ test('planted: a card that breaks a fact is still dropped', () => {
   const card = { id: 'card-x', idea: 'a', firstScreen: 'b', look: 'c',
     headline: 'MubinFlow Ltd, licence 12345', lead: 'd', motion: 'e',
     suits: 'film', sectorPattern: 'f' };
-  const got = gateCards(ownOrder(), [card]);
+  const got = gateCards(madeOrder().order, [card]);
   assert.equal(got.kept.length, 0);
   assert.ok(got.dropped[0].faults.length > 0);
 });

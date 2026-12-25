@@ -10,7 +10,7 @@ import { batchesOf, sectionsOf } from './lib/rule-sections.mjs';
 import { draftCards } from './lib/concept-cards.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { slotTable } from './lib/concept-slots.mjs';
-import { ownOrder } from './lib/cards-test-kit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import { ruleSeat } from './lib/had-testkit.mjs';
 
 const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
@@ -32,7 +32,7 @@ const clear = (task) => answer(task, (_, notes) => ({ findings: [],
   setAside: null, notes }));
 
 async function one() {
-  const o = ownOrder();
+  const o = madeOrder().order;
   const d = { models: MODELS, job: 'J1', ask: standInAsk(o) };
   const r = await draftCards(o, d);
   const card = r.cards.find((c) => c.id === 'card-b-1');
@@ -111,7 +111,7 @@ test('a card the reader never read is held, not passed', async () => {
 
 test('the ranking\'s faults go back to the writer before the picture',
   async () => {
-    const o = ownOrder();
+    const o = madeOrder().order;
     const real = standInAsk(o);
     const asked = [];
     const ask = async (q) => {
@@ -130,7 +130,7 @@ test('the ranking\'s faults go back to the writer before the picture',
   });
 
 test('one read for all the cards, and it is the system text', async () => {
-  const o = ownOrder();
+  const o = madeOrder().order;
   const real = standInAsk(o);
   const reads = [];
   const ask = async (q) => {
@@ -165,7 +165,7 @@ const marking = (order, low) => {
 };
 
 test('90 holds for what is shown: a card that falls is replaced', async () => {
-  const o = ownOrder();
+  const o = madeOrder().order;
   const first = await runCards(o, { models: MODELS, job: 'J1',
     ask: standInAsk(o) });
   const victim = first.kept[0];

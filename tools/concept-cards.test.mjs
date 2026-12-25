@@ -9,7 +9,8 @@ import {
 } from './lib/concept-cards.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './lib/concept-sheet.mjs';
-import { MODELS, otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
+import { MODELS, otherOrder } from './lib/cards-test-kit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import { usageContext } from './lib/usage.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 
@@ -28,7 +29,7 @@ test('three seats: lenses, one creative director and two Sonnet', () => {
 });
 
 test('a writer reads the sheet and its lens: nothing else', () => {
-  const o = ownOrder();
+  const o = madeOrder().order;
   const sheet = conceptSheet(o).text;
   for (const seat of seatsOf(MODELS)) {
     const task = writerTask(sheet, seat);
@@ -41,7 +42,7 @@ test('a writer reads the sheet and its lens: nothing else', () => {
 
 test('a draft call\'s input is under 20,000 tokens, the sheet measured',
   () => {
-    for (const o of [ownOrder(), otherOrder()]) {
+    for (const o of [madeOrder().order, otherOrder()]) {
       const sheet = conceptSheet(o);
       warnOver('a test sheet', sheet.bytes, SHEET_MAX_BYTES);
       for (const seat of seatsOf(MODELS)) {
@@ -53,7 +54,7 @@ test('a draft call\'s input is under 20,000 tokens, the sheet measured',
 
 test('the writers run at once, one call each, each under its own spend '
   + 'line', async () => {
-  const o = ownOrder();
+  const o = madeOrder().order;
   const seen = [];
   let open = 0;
   let peak = 0;
@@ -78,7 +79,7 @@ test('the writers run at once, one call each, each under its own spend '
 });
 
 test('a writer that fails does not stop the others', async () => {
-  const o = ownOrder();
+  const o = madeOrder().order;
   const ask = async (q) => {
     if (/brand-led/.test(q.task)) return { text: 'not json', costUsd: 0 };
     return standInAsk(o)(q);
@@ -107,7 +108,7 @@ test('a reply is four cards of seven string fields, or it is refused',
 
 test('the gates drop a typed fact; a twin and a stock look go back',
   async () => {
-    const o = ownOrder();
+    const o = madeOrder().order;
     const r = await draftCards(o, deps(o));
     const g = gateCards(o, r.cards);
     assert.equal(g.kept.length, 11);
