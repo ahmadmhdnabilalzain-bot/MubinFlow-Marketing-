@@ -2,7 +2,7 @@
 // its own pack, metered under the job like the gate's seats.
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { rulingCase } from './ruling-case.mjs';
+import { ruledTask } from './ruling-case.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 
@@ -17,7 +17,6 @@ export const liveSay = (o) => async (role, move, task) => {
     step: `${o.step}-${move}` }, model);
   const said = move === 'rule' || move === 'have'
     ? `${TALK_FORM[move]}\n\n${task}` : task;
-  // the arabic seat has its own door: the client's case goes on here
-  return seat.ask(move === 'rule' ? `${said}\n\n${rulingCase({ job: o.job,
-    root: o.jobsRoot })}` : said);
+  // the arabic seat has its own door: what a ruling is shown goes on here
+  return seat.ask(ruledTask(said, { job: o.job, root: o.jobsRoot }));
 };

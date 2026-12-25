@@ -60,13 +60,18 @@ export function rulingCase(at = usageContext()) {
     dir ? wordsSaid(dir) : `No client words: ${none}.`].join('\n\n');
 }
 
+/** `task` with what a ruling is shown, inside a manager's decision: for
+ * the model door, and for a seat that has a door of its own. */
+export function ruledTask(task, at) {
+  if (!deciding()) return task;
+  return [task, ...workOf(workDecided()).said, rulingCase(at)].join('\n\n');
+}
+
 /** The call `o` as it goes out: a manager's decision goes on the ruling
  * model with the work, the client's brief and words; any other is left as
  * made. */
-export function asDecided(o) {
-  if (!deciding()) return o;
-  const work = workOf(workDecided());
-  return { ...o, model: modelNow(o.model),
-    files: [...o.files ?? [], ...work.files],
-    task: [o.task, ...work.said, rulingCase()].join('\n\n') };
-}
+export const asDecided = (o) => (deciding()
+  ? { ...o, model: modelNow(o.model),
+    files: [...o.files ?? [], ...workOf(workDecided()).files],
+    task: ruledTask(o.task) }
+  : o);

@@ -105,3 +105,12 @@ test('a ruling carries the work as it stands now, whatever the prompt',
     assert.match(got, /--- the work as it stands ---(\\n)+THE FIRST DRAFT/);
     assert.ok(got.includes(file));
   });
+
+test('a seat with its own door is handed the same work and case', async () => {
+  const { ruledTask } = await import('./lib/ruling-case.mjs');
+  const got = await asRuling(async () => ruledTask('Rule on it.'),
+    'THE LINES');
+  assert.match(got, /^Rule on it\.\s+--- the work as it stands ---\s+THE/);
+  assert.match(got, /--- the client's brief ---/);
+  assert.equal(ruledTask('Plain.'), 'Plain.');
+});
