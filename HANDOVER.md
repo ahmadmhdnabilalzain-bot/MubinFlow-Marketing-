@@ -1,6 +1,5 @@
 # Handover
 
-Updated: 2026-12-25T16:05Z (lead)
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
