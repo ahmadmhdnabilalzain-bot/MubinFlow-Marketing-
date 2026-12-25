@@ -10,6 +10,8 @@ import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, talkShelf } from './talk-shelf.mjs';
 import { held, reopen } from './talk-ruling.mjs';
+import { rowGoneIn } from './held-file.mjs';
+import { waits } from './talk-state.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
@@ -42,6 +44,12 @@ function tell(a, t) {
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return tell(a, t);
+  if (t.state === 'confirmed' && !waits(t)) {
+    const root = process.env.MF_JOBS_ROOT;
+    const [matter] = t.id.split('#');
+    if (root && a.job) rowGoneIn(path.join(root, a.job, 'people'), matter);
+    return undefined;
+  }
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }

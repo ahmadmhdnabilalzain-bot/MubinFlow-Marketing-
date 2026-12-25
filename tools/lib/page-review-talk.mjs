@@ -8,7 +8,7 @@ import { folderWork } from './ruling-case.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { buildOf } from './build-folder.mjs';
-import { fileHeld } from './held-file.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 
@@ -46,7 +46,9 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
   const talks = list(order.talks);
   const at = talks.findIndex((t) => t.channel === 'page-review'
     && unsettled(t));
-  if (at < 0 && seen.outcome === 'pass') return undefined;
+  // a page that passes takes away what an earlier build was held for
+  const passed = () => rowGone(file, `page-review:${jobNumber}:`);
+  if (at < 0 && seen.outcome === 'pass') return passed();
   // the built files, so the same files built again are no new build
   const stamp = `[build ${buildOf(order, file).sha256}]`;
   const id = at >= 0 ? talks[at].id
@@ -66,5 +68,7 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),
   });
+  const stands = talk.stands !== false || talk.acted;
+  if (talk.state === 'confirmed' && stands) passed();
   return talk.turns.find((x) => x.kind === 'ruling')?.text;
 }
