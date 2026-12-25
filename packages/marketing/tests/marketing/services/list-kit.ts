@@ -8,7 +8,8 @@ const RECORDS = ["references", "assets", "deliverables"];
 const HASH = "a".repeat(64);
 
 export async function giveList(store: MarketingStore, client: string,
-  order: string, service: string, without: string[] = []) {
+  order: string, service: string, without: string[] = [],
+  unsaid: string[] = []) {
   const st: any = { client, order, service, status: "confirmed",
     scenario: null, turns: [], floor: {}, benchmarks: [],
     directionPicked: "plain", brief: {}, briefVersion: 1, uploads: [],
@@ -18,7 +19,8 @@ export async function giveList(store: MarketingStore, client: string,
     startedAt: AT };
   for (const f of marketingIntakeOpen(st)) {
     if (!RECORDS.includes(f) && !without.includes(f)) {
-      st.floor[f] = { value: "Said by the client", at: AT };
+      st.floor[f] = { value: "Said by the client", at: AT,
+        ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }
   const key = marketingChatKey(client, service);

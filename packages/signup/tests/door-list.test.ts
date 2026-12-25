@@ -1,6 +1,7 @@
 // LEDGER 5dp/5dq: nobody pays while one must of an ordered service's
 // list is missing. The door reads the list itself, on every road.
 import { describe, expect, it } from "vitest";
+import { marketingIntakeSet } from "@payroll/marketing/marketing";
 import { createFlow, storeListMissing, storeTiers } from "../src";
 import { PERIOD, signedUp, supplier, world } from "./kit";
 import { giveList } from "./list-kit";
@@ -49,6 +50,15 @@ describe("the payment door reads the list", () => {
     expect(await d.flow.payState(d.client, d.id)).toEqual({ ok: true });
     await d.give(SERVICE, ["approver"]);
     expect(await d.pay()).toMatchObject(shut);
+  });
+  it("is shut while a yes stands in no message of theirs", async () => {
+    const d = await setup();
+    const own = marketingIntakeSet(SERVICE).stages
+      .flatMap((s) => s.questions).find((q) => q.ownYes === true)!.field;
+    await giveList(d.w.host.ports.store, d.client, d.id, SERVICE, [], [own]);
+    expect(await d.pay()).toMatchObject(shut);
+    await d.give(SERVICE);
+    expect(await d.pay()).toMatchObject({ ok: true });
   });
   it("is shut for a list filed for another order", async () => {
     const d = await setup();
