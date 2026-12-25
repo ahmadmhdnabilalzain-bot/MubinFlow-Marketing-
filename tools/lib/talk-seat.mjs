@@ -5,7 +5,8 @@
 // text; the call it makes names that channel.
 import fs from 'node:fs';
 import path from 'node:path';
-import { onNewWork, SILENT, silentHeld } from './talk-ruling.mjs';
+import { askUntil, onNewWork, SILENT, silentHeld }
+  from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, settle, talkProblems, talksAt, unsettled }
   from './talks.mjs';
@@ -48,38 +49,19 @@ export function nextTalkId(talks, prefix) {
   return open ? open.id : `${prefix}#${mine.length + 1}`;
 }
 
-/** How often a seat that answers nothing readable is asked, in all. H's
- * ASKS in the contract takes this constant's place once it is joined. */
-export const ASKINGS = 3;
-const ASKED = 'Asked to confirm.';
+const verdict = (reply) => {
+  try { return verdictOf(reply); } catch { return undefined; }
+};
 
 const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
   at: new Date().toISOString(), ...more });
-
-/** The askings not yet answered: those on file since the asker's last
- * verdict, or since the talk's release. */
-const unanswered = (t) => t.turns.slice(t.turns.findLastIndex((x) => x.released
-  || (x.by === t.asker && ['confirm', 'again'].includes(x.kind))) + 1)
-  .filter((x) => x.text === ASKED).length;
-
-/** The asker's readable verdict by `ask()`, each asking filed by `save`
- * before it is made; undefined once ASKINGS are used. */
-async function verdictFrom(t, ask, save) {
-  while (unanswered(t) < ASKINGS) {
-    t.turns.push(turn(t, 'event', ASKED));
-    await save?.();
-    const reply = await ask();
-    try { return verdictOf(reply); } catch { /* asked again */ }
-  }
-  return undefined;
-}
 
 /** The one who asked checks ruled work before its talk `t` closes, by
  * `ask(task)`: yes or no in its own words, filed on the talk; silent in
  * every asking is a no. */
 export async function askerCheck(t, ask, work, save) {
-  const v = await verdictFrom(t,
-    () => ask(`${FORM.confirm}\n${dataOf(work)}`), save);
+  const v = await askUntil(t, t.asker,
+    () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save);
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',
     v?.words ?? SILENT, v?.settled ? {} : { refusal: true }));
   return v?.settled === true;
@@ -96,12 +78,19 @@ export function unheld(talk) {
  * asking: the talk is held with that reason, and nothing more is bought. */
 async function receipt(t, ask, save) {
   if (silentHeld(t)) return LATER;
-  const v = await verdictFrom(t, ask, save);
+  const v = await askUntil(t, t.asker, ask, verdict, save);
   if (v) return v;
   t.turns.push(turn(t, 'event', SILENT, { refusal: true }));
   await save?.();
   return LATER;
 }
+
+/** `act`, met only where the one who asked then says the work is settled. */
+const checked = (act, check) => Object.assign(async (order, t) => {
+  const did = await act(order, t);
+  if (did === LATER || did?.nothing) return did;
+  return await check(t, did?.words) ? did : { nothing: true };
+}, { counted: act?.counted });
 
 /** `who`'s own verdict on `material`, from its own call. */
 export const readBy = async (say, who, material, channel) => verdictOf(
@@ -109,9 +98,14 @@ export const readBy = async (say, who, material, channel) => verdictOf(
 
 /** The maker given a direction confirms it, or asks the one who gave it.
  * `material()` is what was given now; `redo(asked, ruled)` gives it again,
- * `ruled` true where `asked` is a ruling. */
+ * `ruled` true where `asked` is a ruling. `act` stands in for that where
+ * the ruled work is not the material; its result is checked alike. */
 export function received(talks, { prefix, channel, maker, director,
-  material, say, redo, save }) {
+  material, say, redo, act, save }) {
+  // one ruling buys one redo, and only new material carries it out
+  const made = act ?? onNewWork(material, async (order) => {
+    await redo(order, true);
+  });
   return settle(talks, { id: nextTalkId(talks, prefix), channel,
     opener: maker, answerer: director, about: 'Received and usable?',
     event: 'answerer',
@@ -119,8 +113,9 @@ export function received(talks, { prefix, channel, maker, director,
     read: (t) => receipt(t, () => say(maker, 'read',
       `${RECEIPT}\n\n${material()}`, channel), save),
     again: async (question) => { await redo(question); return material(); },
-    // one ruling buys one redo, and only new material carries it out
-    act: onNewWork(material, async (order) => { await redo(order, true); }),
+    act: checked(made, (t, said) => askerCheck(t,
+      (task) => say(maker, 'confirm', task, channel),
+      { work: material(), said }, save)),
     ...bossTalk(say) });
 }
 

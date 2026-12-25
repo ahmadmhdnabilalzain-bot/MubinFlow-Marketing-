@@ -19,6 +19,7 @@ function world({ reads, change = true }) {
   const say = async (_role, step) => {
     if (step === 'rule') return ruled('Say the hour.', false);
     if (step === 'have') return had('I have it.');
+    if (step === 'confirm') return YES;
     w.asks += 1;
     w.dead = structuredClone(w.filed);
     const next = w.reads.length > 1 ? w.reads.shift() : w.reads[0];
