@@ -6,14 +6,14 @@
 // client while its talk is not confirmed.
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
-  marketingSaid,
+  marketingSaid, marketingSeenText,
   marketingTalkAgain, marketingTalkAsk, marketingTalkBookkeeping,
   marketingTalkConfirm,
   marketingTalkEvent,
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingTalksHeldTold }
+import { marketingJobSeen, marketingTalksHeldTold }
   from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
@@ -131,11 +131,14 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       words: r.verdict === "failed" ? "" : r.why };
   };
   const next = await marketingTalkUp(t, {
-    rule: marketingRuling(async (x) => {
+    seen: () => marketingJobSeen(o.env.host.ports.store, o.client, o.order,
+      said(state.creatives[n]!)),
+    rule: marketingRuling(async (x, seen) => {
       const got = await seat("You are the manager above the writer and the "
         + "reader of a paid ad. Your ruling is final.", "May the ad as last "
         + "written be shown to the client? Say clear to show it, stop to "
-        + "hold it, and why, in full.", history(x));
+        + "hold it, and why, in full.",
+      `${marketingSeenText(seen!)}\nThe talk:\n${history(x)}`);
       return { stands: got.clear, words: got.words };
     }),
     have: async (who, x) => {

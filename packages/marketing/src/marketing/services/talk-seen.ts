@@ -41,3 +41,10 @@ export async function marketingSignedBrief(store: Store, client: string,
   if (!signed) throw new Error(`job ${job} has no signed brief on record`);
   return JSON.stringify(signed.body);
 }
+
+/** The ruler's view of a job whose work is `work` (with its versions). */
+export async function marketingJobSeen(store: Store, client: string,
+  job: string, work: string) {
+  return { brief: await marketingSignedBrief(store, client, job),
+    client: await marketingClientWords(store, client), work };
+}
