@@ -61,7 +61,7 @@ const en = {
   tierOpen: "Decide later",
   save: "Save my ads form",
   platform: { meta: "Facebook and Instagram", tiktok: "TikTok",
-    google: "Google and YouTube", snapchat: "Snapchat",
+    google: "Google Search", snapchat: "Snapchat",
     linkedin: "LinkedIn", x: "X", reddit: "Reddit" },
   goals: { enquiries: "Enquiries", sales: "Sales", visits: "Visits",
     followers: "Followers", bookings: "Bookings", installs: "App installs",
