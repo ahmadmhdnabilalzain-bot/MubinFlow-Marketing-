@@ -78,8 +78,8 @@ export const approvedFor = (review, version) =>
 export function signRecord(order, made, { model, reviewFile: file }) {
   const rec = directorSignOff(order, { ...made, role: SIGNER },
     { version: made.orderFileVersion ?? 1, model });
-  const talks = talksOf(order, made.artifact);
-  return { ...rec, ...(talks.length ? { talks } : {}), reviewFile: file,
+  // every record names its talks, none of them too
+  return { ...rec, talks: talksOf(order, made.artifact), reviewFile: file,
     reviewFiles: undefined,
     ...(made.design ? { design: made.design } : {}) };
 }
