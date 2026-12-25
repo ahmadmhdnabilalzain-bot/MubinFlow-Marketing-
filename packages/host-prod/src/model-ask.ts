@@ -35,7 +35,7 @@ type Usage = { withUsage: Function;
   writeCap: (d: string, c: number) => void;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
-  task: string; channel?: string;
+  task: string; channel?: string; work?: string;
   actions?: string[] }) => Promise<{ text: string }> };
 const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
@@ -120,6 +120,7 @@ export async function decideOf(env: Env, o: AskOpts &
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({ job,
     step: role, role, root, service: o.service }, () => c.claudeAsk({
-    model: seatModel(role), system, task,
+    // the cap goes into the campaign as built (talk-work.json)
+    work: "campaign-build", model: seatModel(role), system, task,
     actions: DECISIONS[o.decision] }))).text;
 }

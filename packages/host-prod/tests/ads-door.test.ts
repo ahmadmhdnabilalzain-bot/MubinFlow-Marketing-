@@ -70,7 +70,7 @@ describe("the ads seats at the knowledge door", () => {
   }, 120_000);
   it("reads on the reader's own model from the roster", async () => {
     const read = await readerOf(env, { job: "INT-door-seat", capEnv: "X",
-      service: "paid-social" });
+      service: "paid-social", channel: "reader-panel" });
     await read!({ role: "quality-reviewer", system: "Judge.", task: "x" });
     expect(usage("INT-door-seat").at(-1)!.model).toBe("claude-opus-5-6");
   }, 120_000);
@@ -78,7 +78,7 @@ describe("the ads seats at the knowledge door", () => {
     async () => {
       calls = 0;
       const job = { job: "INT-door-none", capEnv: "X",
-        service: "paid-social" };
+        service: "paid-social", channel: "reader-panel" };
       const q = { role: "ads-reader", system: "s", task: "t" };
       await expect((await readerOf(env, job))!(q))
         .rejects.toThrow(/not on the roster/);
@@ -93,7 +93,7 @@ describe("the ads seats at the knowledge door", () => {
   });
   it("has a roster reader judge the ad", async () => {
     const read = await readerOf(env, { job: "INT-door-read", capEnv: "X",
-      service: "paid-social" });
+      service: "paid-social", channel: "reader-panel" });
     expect(await panelReadOver(read!)({ role: "", question: "Clear?",
       material: "Warm bread" })).toMatchObject({ verdict: "clear" });
     expect(usage("INT-door-read").at(-1)!.agent).toBe("gulf-reader");

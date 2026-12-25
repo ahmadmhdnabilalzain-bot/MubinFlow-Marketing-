@@ -14,7 +14,7 @@ const seatsOf = (said: Record<string, unknown>) => {
     return { reason: "finished", turns: 1, costMicros: 1,
       usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
   } };
-  return { seen, seats: runnerGuideSeats({ root: ROOT, session, model: "m",
+  return { seen, seats: runnerGuideSeats({ root: ROOT, session,
     limits: { maxTurns: 4, maxSeconds: 30, maxCostMicros: 100_000 } },
   newStats()) };
 };
