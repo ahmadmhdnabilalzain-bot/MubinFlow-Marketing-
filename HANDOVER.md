@@ -7,7 +7,7 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dm, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5dn, 25 Dec, the owner awake)
 
 One to three: proof, merge, the same proof on `main`; then four, then five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
@@ -36,7 +36,8 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 5. CLEAN-UP (5dm): after four is on `main`. Kept by his word: the screenshots
    of his products (docs/briefs/site-v3-client/screens) and the study of
    the 53 websites (org/sector-bar.json, skills/taste/library/sector-bars,
-   the recordings on the volume mf-site-study).
+   the volume mf-site-study). THEN (5dn): one small test at a time, directed
+   by him, run twice. Old runs and walk-throughs are never proof.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f24b0697: 23 + loops, names 0;
 clashes ruled. Then FROZEN (P counts, R reads); the eight names out of this
 file; done briefs deleted; PR 69 green; proof. TELL HIM: call costs; Arabic
@@ -64,9 +65,8 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
   w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
   dollars to prove the guide (5cm against 5cs). Never assume yes.
-Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
-3D IS MADE meanwhile (5cm), later none without its filed reason. Claude is
-Sonnet 5.6 and Opus 5.6 only (5bm). Nothing goes live before his yes.
+Then the look of the apps, then the website (5cl). NO PICTURE, FILM OR 3D
+IS MADE meanwhile (5cm). Claude: Sonnet and Opus 5.6 only (5bm).
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 

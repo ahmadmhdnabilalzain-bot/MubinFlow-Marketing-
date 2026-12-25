@@ -2840,3 +2840,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   (Insurance Brokers, Projects, Marketing) and the study of the 53 websites, its
   list, guides and recordings. What the program, its agents and its tests use
   stays because it is used, not because it is old.
+- 5dn: no old run, its output or its walk-through is proof or an example of what
+  is right. After the fifth task the owner directs one small test at a time: its
+  whole workflow is shown, only what failed is mended, the log is cleared and
+  the same test is run again; then the next one.

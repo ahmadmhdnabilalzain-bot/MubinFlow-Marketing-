@@ -5670,3 +5670,15 @@ The owner's words are in
   products (Insurance Brokers, Projects, Marketing) and the study of the 53
   websites, its list, guides and recordings. What the program, its agents
   and its tests use stays because it is used, not because it is old.
+- **5dn** (2026-12-25) Owner, on 14 failing walk-throughs of the app in the
+  whole check: "the previous walkthroughs, they were already having a lot of
+  issues, so I don't think they are really a good references"; "The previous
+  walkthroughs were not correct"; after the agents, the loops and the
+  clean-up "we can really do a small test one by one for everything", "you
+  will prove to me that the whole workflow for that exact task that we will
+  do, how it's running", "we'll fix them on point, and then clear the log,
+  and then redo the same test again to prove that it didn't happen again".
+  Rule: no old run, its output or its walk-through is proof or an example of
+  what is right. After the fifth task the owner directs one small test at a
+  time: its whole workflow is shown, only what failed is mended, the log is
+  cleared and the same test is run again; then the next one.
