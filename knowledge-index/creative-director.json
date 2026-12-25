@@ -404,7 +404,7 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"d4509ea2c5",
+   "hash":"ea324797c6",
    "tags":[
    "bean","order","page","concept","roasting","client","approved",
    "arabic"
@@ -2411,9 +2411,10 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"0b8bfde7c8",
+   "hash":"50544c7b23",
    "tags":[
-   "concept","client","five","page","approves","never","shown","pictures"
+   "concept","client","five","page","approves","never","shown",
+   "yyyy-mm-dd"
   ],"sections":[
    [1,1,"Template: website-concept"]
   ]}

@@ -35,7 +35,9 @@ test("1 every topic has a file at the bar", () => {
 test("1 sources of this unit exist and are cited", () => {
   const src = read(`${PACK}/sources.md`);
   const all = TOPICS.map((t) => read(`${LIB}/${t}.md`)).join("\n");
-  for (const n of [5304, 5306, 5307, 5308, 5309, 5310, 5311, 5312, 5313]) {
+  // cut (5di): S5310, LinkedIn newsletters
+  assert.ok(!src.includes('## S5310\n'));
+  for (const n of [5304, 5306, 5307, 5308, 5309, 5311, 5312, 5313]) {
     assert.ok(src.includes(`## S${n}\n`), `S${n} not in sources.md`);
     assert.ok(all.includes(`S${n}]`), `S${n} never cited in a topic file`);
   }

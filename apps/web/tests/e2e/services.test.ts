@@ -1,4 +1,4 @@
-// The five services in the app (LEDGER 4rw, 4rk): the chat page for
+// The five services in the app (LEDGER 5di, 4rk): the chat page for
 // each, the links between them, a start for the order of that service,
 // and a service that is not launched says so plainly.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";

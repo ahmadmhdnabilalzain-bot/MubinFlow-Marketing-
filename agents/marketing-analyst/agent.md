@@ -781,7 +781,7 @@ For every task:
 - Decide copy and design by best practice and log why; ask no owner. [4hw, 4ik]
 - Property adverts are held until their permit number is on them. Clinics,
   finance, food and education give one sector document at intake. [4gk, 4hb]
-- Six services (4rw); another service's request gets a link to its own chat
+- Six services (5di); another service's request gets a link to its own chat
   (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
   (4nr). A website pick locks nothing: re-pick that day (4yc).
 - Social: content (12 or 24 a month, each with a story, via connected accounts)
@@ -827,9 +827,9 @@ For every task:
   - needs first for v2: `marketing-strategy` (signed-off, client approved);
     `budget-allocation` (signed-off)
   - hands off to: `web-developer`, `ppc-specialist`, `seo-specialist`,
-    `cro-specialist`, `marketing-strategist`, `performance-lead`,
-    `social-media-manager` (one Hand-off row for each, and no other; the signer
-    and reviewers are reached by the sign-off route, not a Hand-off row)
+    `marketing-strategist`, `performance-lead`, `social-media-manager` (one
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: none
   - versions: v1 after the client accepts; v2 after the strategy and the budget
   - released: no, this kind of document is never released
@@ -865,9 +865,9 @@ For every task:
   - needs first when the client runs that channel: `paid-report` (signed-off)
   - needs first when the client runs that channel: `social-report` (draft)
   - needs first when the client runs that channel: `ranking-report` (signed-off)
-  - hands off to: `account-manager`, `performance-lead`, `marketing-strategist`,
-    `cro-specialist` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
+  - hands off to: `account-manager`, `performance-lead`, `marketing-strategist`
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `client-report`: Monthly client report

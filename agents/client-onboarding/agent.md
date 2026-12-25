@@ -777,7 +777,7 @@ For every task:
 - Decide copy and design by best practice and log why; ask no owner. [4hw, 4ik]
 - Property adverts are held until their permit number is on them. Clinics,
   finance, food and education give one sector document at intake. [4gk, 4hb]
-- Six services (4rw); another service's request gets a link to its own chat
+- Six services (5di); another service's request gets a link to its own chat
   (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
   (4nr). A website pick locks nothing: re-pick that day (4yc).
 - Social: content (12 or 24 a month, each with a story, via connected accounts)
@@ -828,9 +828,9 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `web-developer`, `marketing-analyst`, `ppc-specialist`,
-    `seo-specialist`, `social-media-manager`, `cro-specialist`,
-    `operations-manager` (one Hand-off row for each, and no other; the signer
-    and reviewers are reached by the sign-off route, not a Hand-off row)
+    `seo-specialist`, `social-media-manager`, `operations-manager` (one Hand-off
+    row for each, and no other; the signer and reviewers are reached by the
+    sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, by the `account-manager` seat; no person of ours is waited
     for

@@ -1,4 +1,4 @@
-// The campaign, its monitor and the period's report (LEDGER 4rw, 4ry):
+// The campaign, its monitor and the period's report (LEDGER 5di, 4ry):
 // the paid-boost part of the order. Parked with the ads service (4un):
 // scheduling and publishing belong to the content service, and ads
 // management is a service of its own, not yet designed.

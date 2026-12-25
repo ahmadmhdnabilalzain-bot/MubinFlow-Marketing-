@@ -1064,7 +1064,7 @@
   },
   {
    "id": "evals/business-kit/d39-questions.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "Expected: The printer's stated figure; 3 mm only when ",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 19,
+   "rules": 21,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -15769,6 +15769,38 @@
    "words": [
     "\"README; we guide, we do not host (4rz).\" ⏎ \"README; we ",
     "guide, we do not host (4rz).\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/rival-gaps/social-campaigns.json",
+   "rules": 15,
+   "kinds": "all",
+   "words": [
+    "\"the client signed in to approve; silence never approves\", ",
+    "⏎ \"the client signed in to approve; silence never ",
+    "approves\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/rival-gaps/social-campaigns.json",
+   "rules": 15,
+   "kinds": "all",
+   "words": [
+    "\"the client signed in to approve; silence never approves\", ",
+    "⏎ \"the client signed in to approve; silence never ",
+    "approves\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35646,12 +35678,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ * the proof is claimed for that address, ",
-    "never again. */"
+    "finish must ⏎ // a job is for its own price at every step, ",
+    "never the tier's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41652,7 +41684,7 @@
    "kinds": "all",
    "words": [
     "// A closed ads order never keeps spending (LEDGER 4un, ",
-    "4rw): when the ⏎ * and tells the client; null when the ",
+    "5di): when the ⏎ * and tells the client; null when the ",
     "order is open, never started a"
    ],
    "check": "code",

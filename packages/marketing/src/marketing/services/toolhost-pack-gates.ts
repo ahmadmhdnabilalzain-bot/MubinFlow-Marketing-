@@ -82,7 +82,7 @@ export async function marketingPackGateCheck(env: MarketingToolEnv,
   _tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const { artifact } = i.document.envelope;
   const { faults } = await marketingRunPackGates(artifact, i.document.body);
-  if (artifact === "landing-page-build") {
+  if (artifact === "website-build") {
     faults.push(...await builtFaults(env));
   }
   if (faults.length === 0) return null;

@@ -3,7 +3,9 @@
 // before any model is called.
 import { describe, expect, it } from "vitest";
 import { said, storeDoc, CLIENT } from "./m2a-kit";
-import { ask, make, mkRig, planBody, type MkOptions } from "./mk-kit";
+import {
+  ask, make, mkRig, planBody, SITE, type MkOptions,
+} from "./mk-kit";
 import {
   marketingMakeRoute, MARKETING_MAKE_ROUTES,
 } from "../../../src/marketing/services/make-routes";
@@ -14,7 +16,7 @@ const route = (need: string) => marketingMakeRoute(
 
 /** A rig whose plan asks `still-one` for a need, on a model. */
 async function rig(need: string, model: string, o: MkOptions = {}) {
-  const r = await mkRig({ ...o, plan: "none" });
+  const r = await mkRig({ ...o, plan: "none", piece: SITE });
   await storeDoc(r, "generation-plan", 1, "signed-off",
     { signOff: { by: "creative-director", date: "2026-12-06" } },
     CLIENT, false, (b: any) => {
@@ -22,10 +24,11 @@ async function rig(need: string, model: string, o: MkOptions = {}) {
       body.assets[0].model = model;
       body.assets[0].settings.push({ key: "need", value: need });
       return body;
-    });
-  const h = await r.run("web-developer", "landing-page-build");
+    }, { key: SITE });
+  const h = await r.run("web-developer", "website-build", null);
   const go = async (key: string) =>
-    ask(await h.call("media_make", make("still-one", key)));
+    ask(await h.call("media_make", make("still-one", key,
+      { piece: SITE })));
   const used = () => r.media.log.map((l) => l.request.provider
     + ":" + l.request.model);
   return { r, go, used };
@@ -50,7 +53,7 @@ describe("the site picture route", () => {
 
 /** A rig whose still-one has the prompt and size given. */
 async function planned(prompt: string, size: string) {
-  const r = await mkRig({ plan: "none" });
+  const r = await mkRig({ plan: "none", piece: SITE });
   await storeDoc(r, "generation-plan", 1, "signed-off",
     { signOff: { by: "creative-director", date: "2026-12-06" } },
     CLIENT, false, (b: any) => {
@@ -61,8 +64,8 @@ async function planned(prompt: string, size: string) {
       a.settings.push({ key: "need", value: "site-imagery" },
         { key: "size", value: size });
       return body;
-    });
-  const h = await r.run("web-developer", "landing-page-build");
+    }, { key: SITE });
+  const h = await r.run("web-developer", "website-build", null);
   return { r, h, used: () => r.media.log.length };
 }
 
@@ -70,14 +73,16 @@ describe("media_make: a site picture plan is checked first (4jy)", () => {
   it("refuses a prompt of negatives before any model call", async () => {
     const { h, used } = await planned(
       "No clutter, not busy, without noise, no glare.", "1080x1920");
-    const a = ask(await h.call("media_make", make("still-one", "check-key-1")));
+    const a = ask(await h.call("media_make", make("still-one", "check-key-1",
+      { piece: SITE })));
     expect(said(a)).toMatch(/^plan-refused: picture-plan-check/);
     expect(said(a)).toContain("negative");
     expect(used()).toBe(0);
   });
   it("refuses a size no ratio holds before any model call", async () => {
     const { h, used } = await planned("A glowing ring.", "9000x9000");
-    const a = ask(await h.call("media_make", make("still-one", "check-key-2")));
+    const a = ask(await h.call("media_make", make("still-one", "check-key-2",
+      { piece: SITE })));
     expect(said(a)).toMatch(/^plan-refused: picture-plan-check/);
     expect(said(a)).toContain("9000x9000");
     expect(used()).toBe(0);
@@ -85,7 +90,8 @@ describe("media_make: a site picture plan is checked first (4jy)", () => {
   it("makes a plan that passes the check", async () => {
     const { h, used } = await planned("A glowing ring on a dark floor.",
       "1080x1920");
-    const a = ask(await h.call("media_make", make("still-one", "check-key-3")));
+    const a = ask(await h.call("media_make", make("still-one", "check-key-3",
+      { piece: SITE })));
     expect(a.ok).toBe(true);
     expect(used()).toBe(1);
   });

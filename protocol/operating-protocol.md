@@ -610,10 +610,10 @@ final preview. Silence at either step is approval: the piece goes out
 as it stands. A final "no" takes the piece off the schedule, with no
 refund.
 
-**Prices.** A client's price never follows our cost, and no client
-sees our cost. Every price comes from the set price list. We shoot
-nothing and book no one: a production plan's `shoots` table is marked
-not applicable.
+**Field work.** A client's price never follows our cost, and no
+client sees our cost. Every price comes from the set price list. We sell
+no shoots and arrange no real-world service (LEDGER 5di): a production
+plan's `shoots` table is marked not applicable.
 
 ## 7. Protective actions
 

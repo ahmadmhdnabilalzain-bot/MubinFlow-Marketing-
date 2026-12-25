@@ -1,4 +1,4 @@
-# Scenarios (4fy, 4fz, 4gc): marketing-strategist
+# Scenarios (4fy, 4fz): marketing-strategist
 
 Invented clients. The intake gives you the business, not the formats.
 Answer with the plan you choose and the one-line reason.

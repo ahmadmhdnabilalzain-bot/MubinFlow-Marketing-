@@ -42,7 +42,7 @@ durations, periods); the client's plan of post types if one exists; the
    sheet to the Managing Director and Operations Manager.
 
 ## Several services at once
-No bundle is sold: five services only, each its own order (4rw, 4vi);
+No bundle is sold: five services only, each its own order (5di, 4vi);
 scheduling is inside the content package (4ul).
 - Cost each service on its own sheet at its own formula
   ([service lines](../frameworks/service-route-lines.md)); only the

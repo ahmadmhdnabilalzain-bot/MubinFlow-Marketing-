@@ -662,67 +662,67 @@
  "segments": {
   "website/studies": {
    "files": 2654,
-   "bytes": 14896737
+   "bytes": 14897036
   },
   "logo-and-identity/studies": {
    "files": 2136,
-   "bytes": 10732568
+   "bytes": 10732686
   },
   "social-content/studies": {
    "files": 2389,
-   "bytes": 12336627
+   "bytes": 12336679
   },
   "social-campaigns/studies": {
    "files": 2490,
-   "bytes": 12870774
+   "bytes": 12870826
   },
   "website/craft": {
    "files": 1604,
-   "bytes": 10360662
+   "bytes": 10360913
   },
   "logo-and-identity/craft": {
    "files": 845,
-   "bytes": 5645723
+   "bytes": 5645713
   },
   "social-content/craft": {
    "files": 1501,
-   "bytes": 9792741
+   "bytes": 9792731
   },
   "seo-geo/craft": {
    "files": 886,
-   "bytes": 6086261
+   "bytes": 6086251
   },
   "social-campaigns/craft": {
    "files": 1504,
-   "bytes": 9902334
+   "bytes": 9902324
   },
   "pictures-and-video/craft": {
    "files": 1427,
-   "bytes": 9606745
+   "bytes": 9606735
   },
   "website/order-steps": {
    "files": 56,
-   "bytes": 401888
+   "bytes": 401808
   },
   "logo-and-identity/order-steps": {
    "files": 31,
-   "bytes": 212302
+   "bytes": 212222
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 361479
+   "bytes": 361819
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146240
+   "bytes": 146160
   },
   "social-campaigns/order-steps": {
    "files": 42,
-   "bytes": 287419
+   "bytes": 287339
   },
   "pictures-and-video/order-steps": {
    "files": 34,
-   "bytes": 241526
+   "bytes": 241446
   },
   "website/rules": {
    "files": 32,
@@ -730,11 +730,11 @@
   },
   "pictures-and-video/studies": {
    "files": 854,
-   "bytes": 4973494
+   "bytes": 4973546
   },
   "seo-geo/studies": {
    "files": 729,
-   "bytes": 4148465
+   "bytes": 4148517
   },
   "social-content/rules": {
    "files": 33,
@@ -750,27 +750,27 @@
   },
   "website/review-bar": {
    "files": 278,
-   "bytes": 1491090
+   "bytes": 1491085
   },
   "logo-and-identity/review-bar": {
    "files": 245,
-   "bytes": 1384157
+   "bytes": 1384152
   },
   "social-content/review-bar": {
    "files": 272,
-   "bytes": 1480399
+   "bytes": 1480394
   },
   "seo-geo/review-bar": {
    "files": 252,
-   "bytes": 1430939
+   "bytes": 1430934
   },
   "social-campaigns/review-bar": {
    "files": 281,
-   "bytes": 1517002
+   "bytes": 1516997
   },
   "pictures-and-video/review-bar": {
    "files": 263,
-   "bytes": 1460576
+   "bytes": 1460571
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -809,9 +809,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "7d0ecffe19709790",
+   "69a821e93b0dc5b5",
    "rules",
-   323874
+   319466
   ],
   "docs": {
    "benchmarks": {
@@ -10913,9 +10913,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "1784b26c5fd3d758",
+     "086bf7e8bf033084",
      "order-steps",
-     32894
+     32814
     ]
    },
    "references": {
@@ -12618,9 +12618,9 @@
      "preview-clock.md": [
       "Playbook: the preview clock",
       "A piece is due; a preview is out, a client has...",
-      "ac7f0f137d816532",
+      "4b79fc658f1a3d83",
       "craft",
-      5377
+      5372
      ],
      "production-handover.md": [
       "Playbook: production hand-over and asset delivery",
@@ -12682,9 +12682,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack, retrieved on th...",
-     "fbe5d4a9cc244d22",
+     "8385173792f4e9ff",
      "studies",
-     27897
+     27815
     ],
     "templates": {
      "agency-recommendation.md": [
@@ -14467,9 +14467,9 @@
       "colour-and-proofs.md": [
        "Framework: colour matching, spot inks and proofing",
        "Verified: 2026-12-13",
-       "2cd8697cefef64fa",
+       "8e5b5cbd40f234ad",
        "studies",
-       7311
+       7377
       ],
       "finishes-reference.md": [
        "Framework: finishes (foil, emboss, spot UV, die...",
@@ -17904,9 +17904,9 @@
      "sahaab-landing-page.md": [
       "Copy deliverable (`copy-deliverable`)",
       "director signs off after review",
-      "846acbef0f5ea4da",
+      "94438bfbcac0b6b3",
       "studies",
-      13043
+      13102
      ],
      "tharwa-article.md": [
       "Copy deliverable (`copy-deliverable`)",
@@ -18632,9 +18632,9 @@
      "copy-deliverable.md": [
       "Template: copy-deliverable",
       "Artifact id `copy-deliverable`. Produced by the...",
-      "99a5e958cba6bc54",
+      "9c16c53f047211ca",
       "craft",
-      6892
+      6964
      ],
      "website-copy.md": [
       "Template: website-copy",
@@ -18671,9 +18671,9 @@
      "cost-sheet-checks.md": [
       "Checklist: cost sheet",
       "Each item passes or fails on evidence in the sh...",
-      "e40a6373092de292",
+      "98656d3ab818f36d",
       "review-bar",
-      4333
+      4328
      ]
     },
     "examples": {
@@ -18822,9 +18822,9 @@
      "pass-through-lines.md": [
       "Lines kept apart",
       "Ad spend is not here: it is the client's own mo...",
-      "1f5cb48f5f4dbe2a",
+      "c97c0f8873b08362",
       "craft",
-      3480
+      3475
      ],
      "price-ladder-and-cuts.md": [
       "Tier ladders and requests to cut the price",
@@ -19215,7 +19215,7 @@
      "estimate-a-package.md": [
       "Playbook: estimate a package",
       "A package is offered to a client, or the Managi...",
-      "d6b5a87beefef4bf",
+      "e9459c7ff48b10fd",
       "craft",
       4897
      ],
@@ -19384,9 +19384,9 @@
      "qahwa-hadi-website-concept.md": [
       "Website concept (`website-concept`)",
       "his written reply in the account folder",
-      "b0dd70a5b455fda9",
+      "b74070b2a88c1373",
       "studies",
-      6134
+      6209
      ],
      "rimal-brand-guidelines.md": [
       "Brand guidelines (`brand-guidelines`)",
@@ -20212,9 +20212,9 @@
      "website-concept.md": [
       "Template: website-concept",
       "The concept of a whole website: five landing-pa...",
-      "38be2cc1ff9be933",
+      "13dd8ae6e33eae60",
       "craft",
-      7330
+      7384
      ]
     },
     "tools.md": [
@@ -26306,7 +26306,7 @@
      "hand-over.md": [
       "Playbook: hand over",
       "The file tree, the manifest, the short guidelin...",
-      "fa427d0beb60577b",
+      "7ca323b4e2658a8f",
       "order-steps",
       5412
      ],
@@ -41078,9 +41078,9 @@
      "najma-website-motion.md": [
       "Website motion (`website-motion`)",
       "on the Home page, from the model the clinic sup...",
-      "2c907de1f147c5e9",
+      "2b0072395f5d2a64",
       "studies",
-      2020
+      2267
      ],
      "site-migration-cutover-marsa.md": [
       "Example: cut-over for Marsa Furnishings (invent...",
@@ -43645,9 +43645,9 @@
      "website-motion.md": [
       "Template: website-motion",
       "The motion step of a website order (`LEDGER.md`...",
-      "31a79899d1a750c8",
+      "3bd99572ea3ce5a7",
       "craft",
-      2324
+      2459
      ]
     },
     "tools.md": [

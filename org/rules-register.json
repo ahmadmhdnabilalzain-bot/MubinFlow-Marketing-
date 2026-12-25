@@ -18654,78 +18654,6 @@
    "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
-   "id": "L-4ga",
-   "source": {
-    "ledger": "4ga",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: user-generated content needs real people ",
-    "reviewing the product on camera. The app gets a sign-up ",
-    "for content creators: their social accounts, their prices ",
-    "for every option (a 30-second review reel, a story only, ",
-    "and so on), age"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Closed by 5di: the agency sells ",
-    "no talent or UGC work"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4gb",
-   "source": {
-    "ledger": "4gb",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the client may sell a service (a clinic, ",
-    "say), not a product: then nothing is shipped; the creator ",
-    "books a visit. Client and creator agree the date and how ",
-    "it will go in a chat inside the app that the agency ",
-    "monitors and keeps"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Closed by 5di: the agency sells ",
-    "no talent or UGC work"
-   ],
-   "kinds": "all"
-  },
-  {
-   "id": "L-4gc",
-   "source": {
-    "ledger": "4gc",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "- **Owner**: the platform is fully automated, so ",
-    "photographers and videographers sign up like UGC creators. ",
-    "An agent asks them every question needed for the agency to ",
-    "know their prices for any client request. Each uploads ",
-    "sample photos and"
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Closed by 5di: the agency sells ",
-    "no talent or UGC work"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4gd",
    "source": {
     "ledger": "4gd",
@@ -22488,29 +22416,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4nq",
-   "source": {
-    "ledger": "4nq",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"for ugc the client can share a common request as per the ",
-    "criteria he needs so after who ever approves, then the ",
-    "client payment will be released otherwise it will be ",
-    "reversed\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Closed by 5di: the agency sells ",
-    "no talent or UGC work"
-   ],
-   "kinds": "all"
-  },
-  {
    "id": "L-4nr",
    "source": {
     "ledger": "4nr",
@@ -24884,32 +24789,6 @@
    "kinds": "all"
   },
   {
-   "id": "L-4rw",
-   "source": {
-    "ledger": "4rw",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"website / logo including (business cards, email ",
-    "signatures, stamps) / social media content creation / SEO, ",
-    "GEO AND RELATED SERVICES / social media scheduling and ",
-    "campaigns management. for UGC, photography and ",
-    "videography, we will need to start a campaign to collect ",
-    "talents and influencers first then we can launch it\""
-   ],
-   "applies": [
-    "picture",
-    "logo",
-    "card",
-    "seo"
-   ],
-   "check": "code",
-   "evidence": [
-    "tools/launch-services.test.mjs"
-   ],
-   "kinds": "all-but:website"
-  },
-  {
    "id": "L-4rx",
    "source": {
     "ledger": "4rx",
@@ -26880,28 +26759,6 @@
     "tools/rival-gaps.test.mjs"
    ],
    "kinds": "logo-and-identity"
-  },
-  {
-   "id": "L-4wc",
-   "source": {
-    "ledger": "4wc",
-    "file": "LEDGER.md"
-   },
-   "words": [
-    "\"For ugc and photo video sign up, we will have it in the ",
-    "launch. Its just a sign up, not a big deal. However ",
-    "clients cant use the service\""
-   ],
-   "applies": [
-    "process"
-   ],
-   "check": "n/a",
-   "reasonKey": "superseded",
-   "reason": [
-    "superseded (ledger map): Closed by 5di: the agency sells ",
-    "no talent or UGC work"
-   ],
-   "kinds": "all"
   },
   {
    "id": "L-4wd",
@@ -31181,9 +31038,6 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "The 23 agents everywhere, and the test over every file."
-   ],
-   "also": [
-    "tools/org-23.test.mjs"
    ],
    "kinds": "all"
   },

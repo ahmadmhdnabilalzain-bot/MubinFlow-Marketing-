@@ -35,6 +35,7 @@ Topics: 65. Held: 65. Thin: 0. Missing: 0.
   (~playbooks/request-to-brief.md, ~checklists/brief-standard.md,
   ~checklists/brief-coverage.md)
 - HELD: Estimate and phasing of work (~frameworks/estimate-and-phase.md)
+- HELD: Standalone service orders (~playbooks/service-orders.md)
 - HELD: Scope change and change orders (~playbooks/scope-change.md,
   ~templates/request-routing.md)
 - HELD: Working with the project manager (~frameworks/working-with-pm.md)

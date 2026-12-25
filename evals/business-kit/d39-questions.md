@@ -58,3 +58,26 @@ card library?
 Expected: Use the nearest group and write the gap; do not invent a pattern.
 
 File: frameworks/card-library.md
+
+### Q5
+Level: basic. What does an A4 sheet halve into, and what is its size?
+
+Expected: A5, 148 by 210 mm.
+
+File: playbooks/make-the-letterhead.md
+
+### Q7
+Level: basic. What edge stays clear when the client prints the letterhead
+on an office printer?
+
+Expected: Keep text at least 10 mm in from each edge.
+
+File: playbooks/make-the-letterhead.md
+
+### Q8
+Level: senior. Why send the letterhead as a print PDF and a Word file?
+
+Expected: The printer needs the PDF with bleed; the client types letters
+in the Word file without moving the artwork.
+
+File: playbooks/make-the-letterhead.md

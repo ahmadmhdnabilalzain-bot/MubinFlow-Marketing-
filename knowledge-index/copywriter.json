@@ -622,10 +622,10 @@
   ]},
   {"file":
    "sahaab-landing-page.md",
-   "hash":"6179a2b8de",
+   "hash":"731b8e4825",
    "tags":[
-   "doctor","arabic","book","consultation","planned","page","skin",
-   "approval"
+   "doctor","arabic","book","consultation","page","planned","approval",
+   "skin"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -2311,13 +2311,13 @@
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"63634e88d3",
+   "hash":"a701a820a5",
    "tags":[
-   "claim","yyyy-mm-dd","name","words","asset","found","applicable",
+   "yyyy-mm-dd","claim","name","words","asset","found","applicable",
    "client"
   ],"sections":[
    [1,1,"Template: copy-deliverable"],
-   [144,2,"Notes on filling it in"]
+   [145,2,"Notes on filling it in"]
   ]},
   {"file":
    "website-copy.md",
