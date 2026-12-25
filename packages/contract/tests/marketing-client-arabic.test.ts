@@ -125,7 +125,7 @@ describe("lines held in English (LEDGER 4wa)", () => {
     }
   });
   it("leaves a stored line alone", () => {
-    expect(marketingClientLineHeld("logo.auto.kit")).toBe(false);
+    expect(marketingClientLineHeld("logo.auto.kit-gates")).toBe(false);
   });
 });
 

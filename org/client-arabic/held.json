@@ -2175,10 +2175,19 @@
   "logo-guide": {
    "inside_7": [
     "letterhead/: your letterhead as Word files, to type your ",
-    "letters in"
+    "letters in; its print-ready PDF files are in print/"
    ],
    "inside_8": [
     "deck/: your presentation as PowerPoint files"
+   ]
+  },
+  "logo-readme": {
+   "letterhead": [
+    "your letterhead: a Word file to type your ",
+    "letters in, and a print-ready PDF."
+   ],
+   "deck": [
+    "your presentation. Open it in PowerPoint."
    ]
   }
  }

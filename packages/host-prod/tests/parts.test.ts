@@ -27,7 +27,7 @@ describe("the brand kit part", () => {
     expect(other.ok).toBe(false);
     await h.close();
   }, 180_000);
-  it("keeps the full kit: signage and every matrix path", async () => {
+  it("keeps every matrix path, with no signage (5dj)", async () => {
     const h = await host(await freshDb());
     const part = brandKitPart(h.ports.store, h.ports.files, at);
     const a: any = await part.build(CLIENT, { key: "kit-full",
@@ -38,7 +38,7 @@ describe("the brand kit part", () => {
     const m = JSON.parse(a.manifest);
     const pend = new Set<string>(m.pending.map((p: { path: string }) =>
       p.path));
-    expect([...have].some((p) => p.startsWith("signage/"))).toBe(true);
+    expect([...have].some((p) => p.startsWith("signage/"))).toBe(false);
     const all = Object.values(m.matrix).flat() as string[];
     expect(all.length).toBeGreaterThan(50);
     for (const p of all) expect(have.has(p) || pend.has(p)).toBe(true);
