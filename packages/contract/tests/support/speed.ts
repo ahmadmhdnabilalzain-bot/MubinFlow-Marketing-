@@ -41,25 +41,21 @@ function best(f: () => unknown, runs: number): number {
   return b;
 }
 
-/** A planted slow path: the same work done `n` times over. */
-export const times = (f: () => unknown, n: number) => () => {
-  for (let i = 0; i < n; i++) f();
+/** A planted slow path: the same work done twice. */
+export const twice = (f: () => unknown) => () => {
+  f();
+  f();
 };
 
-/** A planted slow path: the same work done twice. */
-export const twice = (f: () => unknown) => times(f, 2);
-
 /**
- * How much longer `big` takes than `small`, both timed in this run. The limit
- * is `base` (the ratio on an idle machine) times SLACK. `planted` is the same
- * ratio with a path twice as slow on the big input, which must be over the
- * limit for the guard to count; `slower` sets how many times as slow it is,
- * where twice does not stand clear of the noise. The ratios are taken again,
- * three times at most, when they miss, and the best stand. A big job takes
- * few `runs`, so the guard stays short. For a `heavy` job a path twice as
- * slow is not run: its time is twice the time of the job.
- * round4's control, `slower` 4, shows a 4x slowdown is caught; where the real
- * ratio reads under about 15.4 a 2x one is not (limit 30.75).
+ * How much longer `big` takes than `small`, both timed in this run. The
+ * limit is `base` (the ratio on an idle machine) times SLACK. `planted` is
+ * the same ratio with a path twice as slow on the big input, which must be
+ * over the limit for the guard to count. The ratios are taken again, three
+ * times at most, when they miss, and the best stand. A big job takes few
+ * `runs`, so the guard stays short. For a `heavy` job a path twice as slow
+ * is not run: its time is twice the time of the job; `slower` sets how many
+ * times it stands for, where twice is too near the limit.
  */
 export function guard(small: () => unknown, big: () => unknown, base: number,
   runs = 5, heavy = false, slower = 2) {
@@ -73,7 +69,7 @@ export function guard(small: () => unknown, big: () => unknown, base: number,
     ratio = Math.min(ratio, r);
     seen = Math.max(seen, r);
     planted = Math.max(planted,
-      heavy ? slower * seen : best(times(big, slower), runs) / s);
+      heavy ? slower * seen : best(twice(big), runs) / s);
   }
   return { ratio, limit, planted };
 }
