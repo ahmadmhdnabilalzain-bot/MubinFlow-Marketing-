@@ -72,6 +72,8 @@ export async function marketingIntakeJudged(store: MarketingStore,
     client: c.client, channel: "intake-review", opener: INTAKE_ASKS,
     answerer: INTAKE_ANSWERS, at: c.at,
     open: c.enough ? null : c.gaps.join("; ") || "the brief is not enough" });
+  // the talk holds its own order's delivery and no other
+  if (t) t = { ...t, order: c.order };
   let enough = c.enough;
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);

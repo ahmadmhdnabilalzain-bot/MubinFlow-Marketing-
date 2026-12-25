@@ -71,7 +71,7 @@ export async function marketingWatchTalk(store: MarketingStore,
     if (!r.ok) return r.why;
     talk = r.talk;
   }
-  const t = talk, day = at.slice(0, 10);
+  const t = { ...talk, order: st.order }, day = at.slice(0, 10);
   const period = await marketingPeriodAt(store, st.client, day)
     ?? marketingDayPeriodKey(day);
   const w = await store.transaction(st.client, async (tx) => {
