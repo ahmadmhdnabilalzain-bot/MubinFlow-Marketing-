@@ -13,7 +13,6 @@
    "questions": [
     {
      "id": "contact",
-     "source": "ppc-specialist/playbooks/meta-account-setup.md",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
@@ -21,53 +20,45 @@
     },
     {
      "id": "offer",
-     "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
     },
     {
-     "id": "goal", "source": "ppc-specialist/playbooks/meta-campaign-build.md",
-     "en": [
+     "id": "goal", "en": [
       "What should a social ad make people do: message you,",
       "fill a form, buy or visit, and what is one result worth", "in AED?"
      ]
     },
     {
-     "id": "whyUs", "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": [
+     "id": "whyUs", "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
      ]
     },
     {
-     "id": "buyer", "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": [
+     "id": "buyer", "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
      ]
     },
     {
-     "id": "today", "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": [
+     "id": "today", "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
-     "id": "annoys", "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": ["What annoys them about doing it that way?"]
+     "id": "annoys", "en": ["What annoys them about doing it that way?"]
     },
     {
-     "id": "proof", "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": [
+     "id": "proof", "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady", "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": [
+     "id": "notReady", "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
@@ -79,7 +70,6 @@
    "questions": [
     {
      "id": "references",
-     "source": "ppc-specialist/playbooks/meta-creative-formats.md",
      "en": [
       "Are there ads or brands you like? A name is enough; say",
       "what you like in each, or say none. Only if you like: it",
@@ -88,7 +78,6 @@
     },
     {
      "id": "feel",
-     "source": "ppc-specialist/playbooks/meta-creative-formats.md",
      "en": ["How should your ads feel in the feed?"],
      "choices": [
       {"en": "premium and restrained"},
@@ -98,7 +87,6 @@
     },
     {
      "id": "assets",
-     "source": "social-media-manager/playbooks/paid-social-creative.md",
      "en": [
       "Which of these do you have, and which are missing: a",
       "logo, brand colours, product photos or videos, ad copy?", "Name each."
@@ -110,26 +98,22 @@
    "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
-     "id": "channels", "source": "ppc-specialist/playbooks/meta.md",
-     "en": [
+     "id": "channels", "en": [
       "Which platforms should run ads: Instagram, Facebook,",
       "TikTok, Snapchat, LinkedIn, X, Reddit, YouTube and Google Search?"
      ]
     },
     {
-     "id": "budget", "source": "ppc-specialist/playbooks/paid-media-plan.md",
-     "en": ["What is your monthly ad budget in AED?"]
+     "id": "budget", "en": ["What is your monthly ad budget in AED?"]
     },
     {
-     "id": "audience", "source": "ppc-specialist/playbooks/meta-andromeda.md",
-     "en": [
+     "id": "audience", "en": [
       "Where are your buyers (which emirates), what languages",
       "do they use, and who should we leave out?"
      ]
     },
     {
      "id": "language",
-     "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
@@ -137,7 +121,6 @@
     },
     {
      "id": "deliverables",
-     "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
@@ -150,7 +133,6 @@
    "questions": [
     {
      "id": "destination",
-     "source": "ppc-specialist/playbooks/meta-campaign-build.md",
      "en": [
       "Where do the ads send people: a page, a form, WhatsApp",
       "or a shop, and is tracking installed there?"
@@ -158,7 +140,6 @@
     },
     {
      "id": "access", "field": "access", "required": true,
-     "source": "ppc-specialist/playbooks/meta-account-setup.md",
      "en": [
       "Who owns your business manager, ad account and payment",
       "card, and will they connect them after payment?"
@@ -172,8 +153,7 @@
      "ownYes": true
     },
     {
-     "id": "launch", "source": "ppc-specialist/playbooks/launch-72h.md",
-     "en": ["By what date should the first ads run?"]
+     "id": "launch", "en": ["By what date should the first ads run?"]
     }
    ]
   },

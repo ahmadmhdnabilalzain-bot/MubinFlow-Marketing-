@@ -135,6 +135,13 @@
   "packages/contract/tests/marketing-floor-all.test.ts": [
    ["guard","it(\"4wy: the digital card page is judged by no one\", () => {"]
   ],
+  "packages/marketing/tests/marketing/services/intake-no-offers.test.ts": [
+   ["guard",
+    "\"influencer\", \"paid partnership\", \"outdoor\", \"billboard\","],
+   ["guard",
+    "\"photo ?shoot\", \"photograph(y|er)\", \"videograph\", \"\\\\bugc\\\\b",
+    "\","]
+  ],
   "tools/visual-evidence.test.mjs": [
    ["guard",
     "const looks = (a, id = 'digital-card-page') => a.matrices.brandM.r",
