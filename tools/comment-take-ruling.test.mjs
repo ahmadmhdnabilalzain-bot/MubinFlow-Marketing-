@@ -77,6 +77,17 @@ test('two asks, then it waits for a person, not for the next run',
     assert.match((await c.sent()).reasons.join(' '), /mark it done/);
   });
 
+// a clock that does not move still files each matter apart
+test('marked done in the same instant, it is not asked without end',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: 1000 });
+    const c = await spent(true);
+    await done(c);
+    await c.run();
+    await c.run();
+    assert.equal(c.state.asked, 4);
+  });
+
 test('marked done, it is asked twice more and waits again', async () => {
   const c = await spent(true);
   await done(c);

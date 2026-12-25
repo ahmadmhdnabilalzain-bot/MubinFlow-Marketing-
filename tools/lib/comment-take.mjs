@@ -28,6 +28,11 @@ export async function fileComment(records, { client, id, ...c }) {
 /** The matter a person works on the team page, for one comment. */
 const matterOf = (c) => `${c.client}/${c.id}/unread`;
 
+/** A time strictly after the last filing: the queue tells filings apart
+ * by it, and a person's "done" must never fall on a newer one. */
+const laterThan = (at) => new Date(Math.max(Date.now(),
+  (Date.parse(at) || 0) + 1)).toISOString();
+
 /** True once a person has marked this filing of the matter done. */
 async function actedOn(records, c) {
   const sent = await records.get('senior-queue', matterOf(c));
@@ -106,12 +111,13 @@ async function giveUp(records, row, ask) {
   }
   await keep();
   // a new filing: what a person did on the last one does not count for it
+  const last = await records.get('senior-queue', matterOf(row));
   await records.put('senior-queue', matterOf(row), {
     client: row.client, kind: 'comment-unread', seat: 'account-manager',
     status: 'open', reasons: ['a client comment could not be read',
       ...rulings, ...(stop === undefined ? [] : [`no ruling: ${stop}; `
         + 'it waits: mark it done to have it asked again'])],
-    at: new Date().toISOString() });
+    at: laterThan(last?.at) });
 }
 
 /** Reads one filed comment and keeps what it holds. `ask` is the metered
