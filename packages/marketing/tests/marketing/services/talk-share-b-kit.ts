@@ -35,7 +35,7 @@ export async function seat(r: Rig, agent: string, kind: string,
   version: number) {
   const h = await runFor(r as never, agent, kind, ART, version);
   return async (tool: string, more: object = {}) =>
-    (await h.host.call(tool, tool === "artifact_submit" ? more
+    (await h.host.call(tool as never, tool === "artifact_submit" ? more
       : { client: CLIENT, ...more })) as Ans;
 }
 
@@ -92,5 +92,6 @@ export async function moveOf(r: Rig, talk: string, agent: string) {
     task: t.record, step: { kind: "start", artifact: "consult",
       version: t.record.version, by: agent } as never });
   return { task: t.record, call: async (tool: string, more: object = {}) =>
-    (await host.call(tool, { client: CLIENT, ...more })) as Ans };
+    (await host.call(tool as never,
+      { client: CLIENT, ...more })) as Ans };
 }
