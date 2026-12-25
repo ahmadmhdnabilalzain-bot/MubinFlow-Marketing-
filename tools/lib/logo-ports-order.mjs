@@ -108,7 +108,7 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   const at = path.join(dir, 'brief-talks.json');
   const { talks, save } = talksAt(at);
   fs.mkdirSync(jobDir, { recursive: true });
-  return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
+  return () => writeBrief({ id: `${job}:logo-brief`, facts, job, agents: AGENTS,
     talks, save,
     generate: generateWith, folder: { dir: jobDir },
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',

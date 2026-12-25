@@ -226,7 +226,8 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
     + `the ruling on talk ${first.id}${failed ? ` (${failed})` : ''}`;
   // a try still left: the next run takes it, nobody is told yet
   if (held(first)) {
-    rowOn(order, { order: order.jobNumber, matter: first.id,
+    rowOn(order, { matter: first.id,
+      order: order.jobNumber ?? order.orderId,
       seat: first.to, why });
   }
   waits(order, fileName, deps, artifact, why);

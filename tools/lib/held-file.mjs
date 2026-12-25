@@ -32,7 +32,8 @@ export function fileHeld(file, row) {
   const order = readOrderFile(file);
   const rows = order.approvals ?? [];
   if (has(rows, row)) return;
-  const named = { ...row, order: row.order ?? order.jobNumber };
+  const named = { ...row, order: row.order ?? order.jobNumber
+    ?? order.orderId };
   writeOrderFile(file, { ...order, approvals: [...rows, rowOf(named)] });
 }
 

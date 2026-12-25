@@ -178,7 +178,7 @@ test('a gate talk that stops tells the account manager, once', async () => {
 
 test('a writer who does not agree tells the account manager, on the order',
   async () => {
-    const file = fileOf(tmp(), {});
+    const file = fileOf(tmp(), { jobNumber: 'J1' });
     const say = async (role, move) => (move === 'read' ? JSON.stringify({
       settled: false, words: 'No.', open: [{ id: 'ar', why: 'no' }] })
       : 'nothing readable');
