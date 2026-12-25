@@ -163,12 +163,12 @@
       "breakEvenReturnOnAdSpend": {
         "basis": "Not computed: AED 0.00 paid media",
         "value": {
-          "askedOf": "costing-analyst",
+          "askedOf": "project-manager",
           "notKnown": "Needs contribution; no paid media is planned"
         }
       },
       "contributionPerSale": {
-        "askedOf": "costing-analyst; Owner of MubinFlow",
+        "askedOf": "project-manager; Owner of MubinFlow",
         "notKnown": "Needs the costing sheet and a customer term (questions 14, 15)"
       },
       "decisionTriggers": [
@@ -194,7 +194,7 @@
         }
       ],
       "firstSaleContribution": {
-        "askedOf": "costing-analyst",
+        "askedOf": "project-manager",
         "notKnown": "Needs the costing sheet (question 14)"
       },
       "funnel": [
@@ -744,7 +744,7 @@
       {
         "by": "2027-01-04",
         "next": "No lifecycle or WhatsApp sends are planned (LEDGER 4ho, 4hr); confirm and record the form-reply route only.",
-        "to": "crm-email-specialist"
+        "to": "cro-specialist"
       },
       {
         "by": "2027-01-04",
@@ -754,7 +754,7 @@
       {
         "by": "2027-01-04",
         "next": "Voice: short, plain, level; no superlatives; replies to comments only if the owner buys it.",
-        "to": "community-manager"
+        "to": "social-media-manager"
       },
       {
         "by": "2027-01-04",

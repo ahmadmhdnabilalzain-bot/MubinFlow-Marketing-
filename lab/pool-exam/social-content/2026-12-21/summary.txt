@@ -5,7 +5,7 @@ PASS soc-03 social-media-manager 100/100
 PASS soc-04 social-media-manager 100/100
 HELD soc-05 social-media-manager 85/100 (reviewer failed it: Wrong figure and a stray rule. It says TikTok allows "6 requests a minute" and ends there, fine, but it omits the Instagram live-limit step )
 PASS soc-06 social-media-manager 90/100 (not applied: evidence)
-PASS soc-07 trend-analyst 100/100
+PASS soc-07 social-media-manager 100/100
 PASS soc-08 copywriter 100/100
 PASS soc-09 social-media-manager 90/100 (not applied: privacy)
 FAIL soc-10 social-media-manager 100/100 (reviewer failed it: Three faults:)

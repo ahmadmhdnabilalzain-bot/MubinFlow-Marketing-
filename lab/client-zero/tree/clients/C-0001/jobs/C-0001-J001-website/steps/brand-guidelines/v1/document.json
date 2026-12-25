@@ -326,7 +326,7 @@
     "motionAndSound": {
       "logoAnimation": "None approved. Default is static. An optional reveal (about 1.2 s, M tile first, then wordmark, then a static end frame) waits for the animation round (4kq). Arabic pages: the wordmark never mirrors.",
       "principle": "Motion shows where the work is and what changes; it never hides the screen, and it stops when asked.",
-      "sonicAsset": "None. The site is silent: no autoplay sound. Film sound, if any, is the sound-designer's brief. A cloned voice needs a consented reference clip (open, LEDGER 4kr).",
+      "sonicAsset": "None. The site is silent: no autoplay sound. Film sound, if any, is the film-editor's brief. A cloned voice needs a consented reference clip (open, LEDGER 4kr).",
       "subtitleRules": "Every film carries English and Modern Standard Arabic captions; words a visitor reads or clicks stay live text, not pixels (4kp); the Example label stays on screen for the whole shot.",
       "timings": "Proposed [judgment]: UI enter 280 ms, exit 200 ms, ease cubic-bezier(.2,.7,.2,1) (the app's value); scroll scenes follow scroll, no loop; preloader ceiling 2.2 s with a skip, never on a repeat visit. Under reduced motion or no WebGL: a designed still, same content (4in). Gates: phone LCP 2.5 s, CLS 0.1."
     },
@@ -552,17 +552,17 @@
       {
         "by": "2027-01-18",
         "next": "Silent by default; any sound only by brief; no cloned voice without a consented clip.",
-        "to": "sound-designer"
+        "to": "film-editor"
       },
       {
         "by": "2027-01-18",
         "next": "Hold: no community job yet. Voice and must-not-claim rules apply to any reply.",
-        "to": "community-manager"
+        "to": "social-media-manager"
       },
       {
         "by": "2027-01-18",
         "next": "Grade to the colour-grade line: cool ink blacks, paper highlights, Mark as the one warm accent.",
-        "to": "colourist"
+        "to": "film-editor"
       },
       {
         "by": "2027-01-18",
@@ -572,7 +572,7 @@
       {
         "by": "2027-01-18",
         "next": "Hold: no kit in this job. Logo files and clear space are as listed.",
-        "to": "business-kit-designer"
+        "to": "logo-designer"
       }
     ],
     "openItems": [

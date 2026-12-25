@@ -24,11 +24,11 @@ change: replace [["Hard rules", 2],] with [["Hard rules", 2], ["Owner rules", 2]
 ```
      × keeps account-manager under the ceiling and 4x under the old one 113ms
      × keeps arabic-editor under the ceiling and 4x under the old one 61ms
-     × keeps business-kit-designer under the ceiling and 4x under the old one 63ms
+     × keeps logo-designer under the ceiling and 4x under the old one 63ms
      × keeps client-onboarding under the ceiling and 4x under the old one 60ms
-     × keeps colourist under the ceiling and 4x under the old one 60ms
-     × keeps community-manager under the ceiling and 4x under the old one 63ms
-     × keeps compositor under the ceiling and 4x under the old one 67ms
+     × keeps film-editor under the ceiling and 4x under the old one 60ms
+     × keeps social-media-manager under the ceiling and 4x under the old one 63ms
+     × keeps film-editor under the ceiling and 4x under the old one 67ms
      × keeps copywriter under the ceiling and 4x under the old one 58ms
 ```
 restored: packages/runner/src/prompt.ts
@@ -39,11 +39,11 @@ change: replace [n === "knowledge_search" || a.builtIn.includes(n))] with [a.bui
 ```
      × is a tool of account-manager whatever its file lists 114ms
      × is a tool of arabic-editor whatever its file lists 58ms
-     × is a tool of business-kit-designer whatever its file lists 49ms
+     × is a tool of logo-designer whatever its file lists 49ms
      × is a tool of client-onboarding whatever its file lists 64ms
-     × is a tool of colourist whatever its file lists 55ms
-     × is a tool of community-manager whatever its file lists 56ms
-     × is a tool of compositor whatever its file lists 67ms
+     × is a tool of film-editor whatever its file lists 55ms
+     × is a tool of social-media-manager whatever its file lists 56ms
+     × is a tool of film-editor whatever its file lists 67ms
      × is a tool of copywriter whatever its file lists 54ms
 ```
 restored: packages/runner/src/tools.ts

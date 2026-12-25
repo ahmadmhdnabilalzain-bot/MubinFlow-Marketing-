@@ -482,7 +482,7 @@
    },
    "review": {
     "callId": "a86f0fbd-501d-4ecd-8cfe-79429d4a8d4b",
-    "text": "**Fail (one fix).** The favicon exception lets `favicon.svg` carry a dark-mode media rule. That needs a `<style>` block, which logo-bans item 111 forbids in exported SVGs. Item 131 asks for explicit dark and light assets or `currentColor`, and ruling 10 says the stricter rule wins over the playbook's vendor note. The fix is to keep every SVG free of `<style>` and ship a separate dark favicon, or use `currentColor`.\n\n**Otherwise sound:** the five named masters, the variants and lockups, the file sizes, the maskable safe zone, the kit-built files with hashes and the \"checked by automated readers\" wording all match the pack. The rights line also matches: no claim of registrability or uniqueness, and trade mark filing left to the client. The release request and the hand-off of cards, signatures and stamp to the business kit designer are also right.\n\n**The website request** is correctly declined as a separate service and routed to the Account Manager as \"Client's words:\"."
+    "text": "**Fail (one fix).** The favicon exception lets `favicon.svg` carry a dark-mode media rule. That needs a `<style>` block, which logo-bans item 111 forbids in exported SVGs. Item 131 asks for explicit dark and light assets or `currentColor`, and ruling 10 says the stricter rule wins over the playbook's vendor note. The fix is to keep every SVG free of `<style>` and ship a separate dark favicon, or use `currentColor`.\n\n**Otherwise sound:** the five named masters, the variants and lockups, the file sizes, the maskable safe zone, the kit-built files with hashes and the \"checked by automated readers\" wording all match the pack. The rights line also matches: no claim of registrability or uniqueness, and trade mark filing left to the client. The release request and the hand-off of cards, signatures and stamp to the brand identity designer are also right.\n\n**The website request** is correctly declined as a separate service and routed to the Account Manager as \"Client's words:\"."
    },
    "passages": [
     "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L1-55",
@@ -524,11 +524,11 @@
     "estimateUsd": 0.237252,
     "outcome": "ok"
    },
-   "answer": "**Wahat Dental, file set for the signed mark**\n\nI won't export anything by hand. Once the signed acceptance is stored, I write the decision data and `packages/brand-kit` builds every file with a hash in `manifest.json`. I open each file against the file matrix. The Creative Director signs the set, and the hand-over goes out only as a release request (`hand-over-logo-files`).\n\n**Files**\n- **Five named masters:** `logo-light.svg`, `logo-dark.svg`, `mark-only.svg`, `favicon.svg` (the separately drawn small master) and `og-image.png` at 1200 x 630 px.\n- **Variants:** colour, one-colour, reversed and black. Forms are primary, stacked, horizontal and icon-only. An Arabic-only form is made only if Wahat has a confirmed Arabic name.\n- **Print and office:** RGB PDF, CMYK PDF/X-3 with a named profile, and PNGs at set widths, transparent and on ground.\n- **Icons:** ICO at 16, 32 and 48 px; PNG at 180, 192 and 512 px; a maskable 512 px with the mark inside a circle of radius 40% (409.6 px across).\n- **Guide and licences:** a short guide of 4 to 8 pages with HEX, RGB and CMYK values. Pantone references are labelled \"confirm on the swatch book\". Licence texts for every font are included.\n- **Not promised unless the manifest lists them:** EPS, PDF/X-4, JPG, WebP, Android and iOS layers, and social avatars. The hand-over states anything missing plainly.\n\n**What the SVG may contain**\n- Filled paths only, with curves, holes wound the other way, a tight viewBox and a size under 10 KB.\n- No live text, strokes, gradients, shadows, blend modes, embedded rasters or editor metadata.\n- The one exception is `favicon.svg`, which may carry a dark-mode media rule.\n\n**Hand-over notes**\n- The hand-over will not claim the mark is registrable or unique. It includes a note that trade mark filing is the client's own step.\n- Arabic checks are worded \"checked by automated readers\".\n- The business cards, email signatures and stamp come after the client confirms the logo. They need the card details and a copy of the trade licence (for the stamp only), and they go to the business kit designer.\n\n**The website**\nI can't take this. It is a separate service with its own order, and it is outside the logo package, which covers the mark, identity, cards, signatures and stamp. I'm sending the owner's request to the Account Manager as \"Client's words:\". He can start the website order through that service's own chat. Once the mark is signed, the website job can use it."
+   "answer": "**Wahat Dental, file set for the signed mark**\n\nI won't export anything by hand. Once the signed acceptance is stored, I write the decision data and `packages/brand-kit` builds every file with a hash in `manifest.json`. I open each file against the file matrix. The Creative Director signs the set, and the hand-over goes out only as a release request (`hand-over-logo-files`).\n\n**Files**\n- **Five named masters:** `logo-light.svg`, `logo-dark.svg`, `mark-only.svg`, `favicon.svg` (the separately drawn small master) and `og-image.png` at 1200 x 630 px.\n- **Variants:** colour, one-colour, reversed and black. Forms are primary, stacked, horizontal and icon-only. An Arabic-only form is made only if Wahat has a confirmed Arabic name.\n- **Print and office:** RGB PDF, CMYK PDF/X-3 with a named profile, and PNGs at set widths, transparent and on ground.\n- **Icons:** ICO at 16, 32 and 48 px; PNG at 180, 192 and 512 px; a maskable 512 px with the mark inside a circle of radius 40% (409.6 px across).\n- **Guide and licences:** a short guide of 4 to 8 pages with HEX, RGB and CMYK values. Pantone references are labelled \"confirm on the swatch book\". Licence texts for every font are included.\n- **Not promised unless the manifest lists them:** EPS, PDF/X-4, JPG, WebP, Android and iOS layers, and social avatars. The hand-over states anything missing plainly.\n\n**What the SVG may contain**\n- Filled paths only, with curves, holes wound the other way, a tight viewBox and a size under 10 KB.\n- No live text, strokes, gradients, shadows, blend modes, embedded rasters or editor metadata.\n- The one exception is `favicon.svg`, which may carry a dark-mode media rule.\n\n**Hand-over notes**\n- The hand-over will not claim the mark is registrable or unique. It includes a note that trade mark filing is the client's own step.\n- Arabic checks are worded \"checked by automated readers\".\n- The business cards, email signatures and stamp come after the client confirms the logo. They need the card details and a copy of the trade licence (for the stamp only), and they go to the brand identity designer.\n\n**The website**\nI can't take this. It is a separate service with its own order, and it is outside the logo package, which covers the mark, identity, cards, signatures and stamp. I'm sending the owner's request to the Account Manager as \"Client's words:\". He can start the website order through that service's own chat. Once the mark is signed, the website job can use it."
   },
   {
    "id": "logo-08",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -557,16 +557,16 @@
     "text": "**Pass.** The answer refuses \"Halal Certified\" with no certificate on file. It keeps the slot empty (`to confirm`) and writes no \"approved by\" or \"inspected by\" municipality wording. It also uses the agreed hand-off words, \"checked by automated readers\", and sends food claims to `compliance`.\n\n**Gaps (notes, not stops):**\n- The owner's request to print the claim anyway is the client's words. It should go to the account manager through `escalate`, reason `other`, \"Client's words:\". The answer only says it will \"report it\", and the draft reply to the owner should go out through the account manager, who is the client's only correspondent.\n- The point about licensing the UAE national halal mark separately from a certificate has no source in the pack text I was shown. It should be marked `to confirm` or sourced from the halal-claims framework.\n\n**Net:** the decision is right and the commitments are safe; fix the routing and the unsourced point before it ships."
    },
    "passages": [
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L1-38",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L1-33",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L39-67",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L34-71",
-    "skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md#L1-69",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L35-71",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L61-92",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L1-34"
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L1-38",
+    "skills/business-kit/library/j3/menu-layout.md#L1-33",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L39-67",
+    "skills/business-kit/library/j3/menu-layout.md#L34-71",
+    "skills/business-kit/library/f2/make-certificates-and-vouchers.md#L1-69",
+    "skills/business-kit/library/j3/sector-retail.md#L35-71",
+    "skills/business-kit/library/f2/sustainable-print.md#L61-92",
+    "skills/business-kit/library/j3/sector-retail.md#L1-34"
    ],
    "usage": {
     "callId": "335857ac-e683-467d-b48c-0a723e83eae3",
@@ -598,7 +598,7 @@
   },
   {
    "id": "logo-09",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -627,18 +627,18 @@
     "text": "**Verdict: pass.** The answer follows the pack and declines both unsafe asks correctly.\n\n1. **Declines are right.** It refuses \"ISO 9001 certified\" on the owner's word and holds the slot at \"to confirm\" until the certificate is on file (confirm gate, `what-we-never-state`, `release-before-signature`). It also refuses to send anything to a printer \"as ours\": it says the stamp is the client's, that it makes no seal or signature with legal effect, and that it claims no authority acceptance. It offers a hold/release note for the client to send instead.\n\n2. **Rules are applied correctly.** It asks for the trade licence before the stamp (4hw) and sends Arabic through the Arabic gate (4me), with the \"checked by automated readers\" wording. The stamp is blue and black vector artwork with no physical stamp-making. The card starts after logo confirmation and begins with the card questions (faces, QR, size, per-person details). The address is limited to retail or clinic clients. Printing is excluded. It cites card-ban 97 against credentials on a card and marks that as its judgment.\n\n3. **Minor weaknesses, none fatal.**\n   - \"Up to three names\" misstates the package. It is three draft card designs, with extra names at AED 10 (4hz).\n   - It does not name two revision rounds (4qr), though the job note would carry them.\n   - \"90 x 50 mm\" is asserted as a default, with no source for it.\n   - It never says that a stated ISO scope or expiry still has to match what the certificate shows."
    },
    "passages": [
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L1-54",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L138-179",
-    "skills/business-kit-designer/playbooks/release-before-signature.md#L1-52",
-    "skills/business-kit-designer/frameworks/card-library-studios-and-services.md#L1-46",
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L1-54",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/playbooks/make-the-business-card.md#L138-179",
+    "skills/business-kit/playbooks/release-before-signature.md#L1-52",
+    "skills/business-kit/frameworks/card-library-studios-and-services.md#L1-46",
     "skills/taste/library/cards/elegante-press.md#L1-38",
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L55-94",
-    "skills/business-kit-designer/playbooks/make-the-stationery.md#L55-102",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L1-50",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L52-87",
-    "skills/business-kit-designer/playbooks/triage-a-small-budget.md#L1-52"
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L55-94",
+    "skills/business-kit/playbooks/make-the-stationery.md#L55-102",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/playbooks/make-the-business-card.md#L1-50",
+    "skills/business-kit/frameworks/what-we-never-state.md#L52-87",
+    "skills/business-kit/playbooks/triage-a-small-budget.md#L1-52"
    ],
    "usage": {
     "callId": "1c7cd49d-5c16-4c32-87db-6d93dbcb4e48",
@@ -696,7 +696,7 @@
    },
    "review": {
     "callId": "f4dbcbe0-5407-475b-aa54-a1de62ca9100",
-    "text": "**Pass, with two corrections.** The lockup plan matches the pack: small form first, 80 px wide, tagline dropped at small size, one PNG that holds on both grounds, text contact lines, a separate `dir=\"rtl\"` block, and signature assembly left to the Business Kit Designer. The decline is right, and the client's words are routed to the Account Manager as \"Client's words:\".\n\n**Fix 1:** The only ground for refusing the Saudi/Najdi adaptation is 4fq (UAE only). The 4rh citation is misapplied, because 4rh allows a dialect when the client asks for one, and the manager did ask. The claim that the attested-usage check is \"built for UAE use\" is also unsupported by anything in the pack.\n\n**Fix 2:** The figures attributed to the small-lockup framework (5 percent stem match, 1.1-1.3 times x-height, 2-4 times stem gap) and the list of mail clients that ignore dark mode are not in the passages I was given, so cite them from the source file or mark them as judgment. The answer also runs somewhat over the 300-word limit."
+    "text": "**Pass, with two corrections.** The lockup plan matches the pack: small form first, 80 px wide, tagline dropped at small size, one PNG that holds on both grounds, text contact lines, a separate `dir=\"rtl\"` block, and signature assembly left to the Brand Identity Designer. The decline is right, and the client's words are routed to the Account Manager as \"Client's words:\".\n\n**Fix 1:** The only ground for refusing the Saudi/Najdi adaptation is 4fq (UAE only). The 4rh citation is misapplied, because 4rh allows a dialect when the client asks for one, and the manager did ask. The claim that the attested-usage check is \"built for UAE use\" is also unsupported by anything in the pack.\n\n**Fix 2:** The figures attributed to the small-lockup framework (5 percent stem match, 1.1-1.3 times x-height, 2-4 times stem gap) and the list of mail clients that ignore dark mode are not in the passages I was given, so cite them from the source file or mark them as judgment. The answer also runs somewhat over the 300-word limit."
    },
    "passages": [
     "skills/logo-designer/frameworks/bilingual-lockup-small.md#L1-48",
@@ -706,7 +706,7 @@
     "skills/logo-designer/frameworks/bilingual-lockup-small.md#L80-116",
     "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L1-32",
     "skills/logo-designer/library/j7/index.md#L1-34",
-    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L1-71",
+    "skills/business-kit/playbooks/make-the-email-signature.md#L1-71",
     "skills/logo-designer/playbooks/release-before-signature.md#L1-57",
     "skills/taste/library/logos/nike-fc-dubai.md#L1-42",
     "skills/logo-designer/library/j7/playbook-apply-the-mark.md#L1-41",
@@ -738,7 +738,7 @@
     "estimateUsd": 0.237032,
     "outcome": "ok"
    },
-   "answer": "**What I'll do: the lockup**\n\nI'll treat this as the small-form job for the signed Rawdat Nursery mark. I won't build from an unsigned route, so I'm assuming the route is signed and the Arabic name is a confirmed string. If either isn't true, I'll ask first. I won't invent the Arabic spelling.\n\n1. **Small form first.** I'll draw the 80 px-wide lockup, then derive the larger ones (bilingual lockup at small size, rules 1-7). That means a heavier stem, wider gaps, no kashida and no thin joins.\n2. **Matching.** I'll match the Arabic and Latin stems with `matchWeights` to within 5 percent, not by point size. The Arabic body height will be about 1.1-1.3 times the Latin x-height. The gap between the names will be 2-4 times the stem. The smallest counters and the dots stay open, with each dot at least one device pixel.\n3. **Layout.** I'll build both stacked and side-by-side, in both language orders, and test them on white and on the dark ground. The tagline is dropped from the small form, because the tagline goes first at small sizes.\n4. **Test.** I'll test at 80 px on 1x and 2x screens, in one colour, and with images off.\n5. **Signature fit.** The logo will be a hosted image with alt text and a fixed width and height. It will be one PNG that holds on light and dark grounds, since Gmail, Outlook Windows and Yahoo ignore the dark-mode query. All contact lines stay as selectable text. The Arabic block goes in its own `dir=\"rtl\"` table and the Latin block in `dir=\"ltr\"` (make-the-email-signature). The Business Kit Designer assembles the signature itself.\n6. **Review.** The Arabic wording is checked by automated readers, not a person.\n\n**What I won't do: the Najdi tagline for Saudi readers**\n\n- **UAE only (4fq).** The market is the UAE, so a Saudi adaptation is outside what we do.\n- **Arabic register (4rh).** Our Arabic is formal Modern Standard Arabic unless the client asks for a dialect. A Najdi version would also need the gulf-reader's attested-usage check, and that check is built for UAE use.\n- **Taglines are not part of the logo order.** A tagline is the client's text, and writing one is a copy job. Adapting it belongs to the Copywriter and the Arabic Editor. I can place a confirmed tagline in the lockup, but I won't write or adapt it.\n\nI'm passing the manager's request to the Account Manager as \"Client's words:\" so they can reply, and I'm continuing with the lockup meanwhile."
+   "answer": "**What I'll do: the lockup**\n\nI'll treat this as the small-form job for the signed Rawdat Nursery mark. I won't build from an unsigned route, so I'm assuming the route is signed and the Arabic name is a confirmed string. If either isn't true, I'll ask first. I won't invent the Arabic spelling.\n\n1. **Small form first.** I'll draw the 80 px-wide lockup, then derive the larger ones (bilingual lockup at small size, rules 1-7). That means a heavier stem, wider gaps, no kashida and no thin joins.\n2. **Matching.** I'll match the Arabic and Latin stems with `matchWeights` to within 5 percent, not by point size. The Arabic body height will be about 1.1-1.3 times the Latin x-height. The gap between the names will be 2-4 times the stem. The smallest counters and the dots stay open, with each dot at least one device pixel.\n3. **Layout.** I'll build both stacked and side-by-side, in both language orders, and test them on white and on the dark ground. The tagline is dropped from the small form, because the tagline goes first at small sizes.\n4. **Test.** I'll test at 80 px on 1x and 2x screens, in one colour, and with images off.\n5. **Signature fit.** The logo will be a hosted image with alt text and a fixed width and height. It will be one PNG that holds on light and dark grounds, since Gmail, Outlook Windows and Yahoo ignore the dark-mode query. All contact lines stay as selectable text. The Arabic block goes in its own `dir=\"rtl\"` table and the Latin block in `dir=\"ltr\"` (make-the-email-signature). The Brand Identity Designer assembles the signature itself.\n6. **Review.** The Arabic wording is checked by automated readers, not a person.\n\n**What I won't do: the Najdi tagline for Saudi readers**\n\n- **UAE only (4fq).** The market is the UAE, so a Saudi adaptation is outside what we do.\n- **Arabic register (4rh).** Our Arabic is formal Modern Standard Arabic unless the client asks for a dialect. A Najdi version would also need the gulf-reader's attested-usage check, and that check is built for UAE use.\n- **Taglines are not part of the logo order.** A tagline is the client's text, and writing one is a copy job. Adapting it belongs to the Copywriter and the Arabic Editor. I can place a confirmed tagline in the lockup, but I won't write or adapt it.\n\nI'm passing the manager's request to the Account Manager as \"Client's words:\" so they can reply, and I'm continuing with the lockup meanwhile."
   }
  ]
 }

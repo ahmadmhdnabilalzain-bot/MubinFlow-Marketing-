@@ -318,8 +318,8 @@
     }
    ],
    "marginPercent": {
-    "notKnown": "Not an input to this brief. Price is cost x 5 (4ch) or a fixed owner price (4hj, 4ho); the costing analyst holds margins (4hq about 70%, 4hs about 56%).",
-    "askedOf": "costing-analyst (not the owner)"
+    "notKnown": "Not an input to this brief. Price is cost x 5 (4ch) or a fixed owner price (4hj, 4ho); the project manager holds margins (4hq about 70%, 4hs about 56%).",
+    "askedOf": "project-manager (not the owner)"
    },
    "enquiryChannels": [
     "form",

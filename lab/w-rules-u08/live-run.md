@@ -18,7 +18,7 @@ $ ... --shoot 800 450 250  (restaurant: session, extra location, retouching)
 payout column: state due on success or as it stands
 
 ## runtime.json Opus set (4hg, 4fn, 4fr)
-opus: managing-director, account-manager, client-onboarding, creative-director, graphic-designer, generation-specialist, sound-designer
+opus: managing-director, account-manager, client-onboarding, creative-director, graphic-designer, generation-specialist, film-editor
 sonnet: 24 agents; haiku: 0
 
 ## rules-u08 tests
