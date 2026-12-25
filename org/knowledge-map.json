@@ -9810,16 +9810,6 @@
    "byName": true
   },
   {
-   "match": [
-    "skills/seo-specialist/playbooks/digital-pr-data-st",
-    "udies.md"
-   ],
-   "services": [
-    "seo-geo"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/seo-specialist/playbooks/first-90-days.md",
    "services": [
     "seo-geo"
