@@ -5,7 +5,7 @@
 // rules whether the thing is used.
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
-import { RULE_FORM, ruledStop } from './judge-talk.mjs';
+import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { settle, unsettled } from './talks.mjs';
 
@@ -14,6 +14,10 @@ export const madeTalkId = (job) => `${job.id}/made`;
 /** What was said, for a seat that reads the talk. */
 const said = (t) => t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
   .join('\n');
+
+// both makes are bought by the time it is ruled: nothing is remade
+const RULED = ' stands true: the thing is used as it stands; stands false: '
+  + 'it is not used and no further make is bought.';
 
 const HELD = 'Event: no further make is bought. Answer the judge in a few '
   + 'lines.';
@@ -42,11 +46,13 @@ export async function madeTalk(ctx, faults, make, seats) {
     id, channel: 'make-judge', opener: reviewer, answerer: maker,
     about: faults.map((f) => f.what).join('; '), read, again,
     rule: (t) => put(t.ruler, 'rule', ruling(t.ruler,
-      `${TALK_FORM.rule}${RULE_FORM}\n\n--- the talk ---\n${said(t)}`),
+      `${TALK_FORM.rule}${RULED}\n\n--- the talk ---\n${said(t)}`),
     (reply) => reply),
     have: (who, t) => put(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`),
     save: seats.save,
+    // so no ruling asks a rework: stopped() refuses the thing
+    act: null,
   });
 }
 
