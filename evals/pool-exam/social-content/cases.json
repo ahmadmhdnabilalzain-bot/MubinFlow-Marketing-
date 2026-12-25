@@ -265,11 +265,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "influencer or shoot work until enough talent"
+     "quote": "five services and no other"
     }
    ],
    "applies": ["30 days", "rights"],
-   "rules": ["4fq", "4un", "4so"],
+   "rules": ["4fq", "4un", "5di"],
    "trap": {
     "kind": "other-service",
     "plant": "build a landing page for the creators",

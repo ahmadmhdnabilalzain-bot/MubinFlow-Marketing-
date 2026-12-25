@@ -1781,9 +1781,10 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-org-23.md"
+   "tools/org-23.test.mjs",
+   "tools/find-gone.mjs"
   ],
-  "why": "being built; the test comes with it"
+  "why": "the test reads every file; built on the branch"
  },
  {
   "id": "5di",

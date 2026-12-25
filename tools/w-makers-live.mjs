@@ -15,6 +15,8 @@ import { conceptFingerprint } from './lib/step-loop.mjs';
 import { confirmedReadBack } from './lib/readback-testkit.mjs';
 import { jobDir, readUsage, spentUsd, writeCap } from './lib/usage.mjs';
 import { testPayment } from './lib/social-order-pay.mjs';
+import { modelOfAgent }
+  from './lib/seat-model.mjs';
 
 const dir = path.resolve(process.argv[2] ?? 'scratch-makers');
 const live = process.argv.includes('--live');
@@ -56,7 +58,7 @@ const o2 = JSON.parse(fs.readFileSync(file, 'utf8'));
 console.log(`scratch order ${file}, state ${stateOf(o2).step}, live ${live}`);
 const makers = makersFor({ live, jobsRoot,
   brandDir: 'site-v2/public/brand',
-  model: 'claude-sonnet-5-6' });
+  model: modelOfAgent('creative-director') });
 const only = process.argv.find((a) => a.startsWith('--only='))
   ?.slice(7).split(',');
 const want = (k) => !only || only.includes(k);

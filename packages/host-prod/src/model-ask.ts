@@ -7,6 +7,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Ask } from "./search-doors";
+import { modelForRole }
+  from "../../../tools/lib/seat-model.mjs";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 
 // what a door's seat makes, by the service it files under (4zn)
 const ACTIONS: Record<string, string[]> = {
@@ -86,5 +90,5 @@ Promise<Ask | null> {
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root }, () => c.claudeAsk({
-    model: "claude-sonnet-5-6", system, task }))).text;
+    model: modelForRole(role, SONNET), system, task }))).text;
 }

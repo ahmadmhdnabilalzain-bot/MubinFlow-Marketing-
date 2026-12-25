@@ -19,6 +19,8 @@ import { PIN_ENV, takenFrom }
 import { gatedCommand, gatedReader } from "../../../tools/lib/usage.mjs";
 import { READER_MODEL } from "../../../tools/lib/reader-prompts.mjs";
 import { knowledgeMessage, knowledgeSystem } from "./door-session";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 
 /** Asks a model one question; answers its text, or throws. */
 export type AskModel = (system: string, prompt: string) => Promise<string>;
@@ -115,7 +117,7 @@ async function askOnce(model: string, exe: string | undefined,
 /** An `AskModel` through the knowledge door (LEDGER 4sk): the call
  * names its job, step and role with `withUsage`; its rules and brief go
  * into the system. */
-export function sdkAsk(model = "claude-sonnet-5-6", exe?: string):
+export function sdkAsk(model = SONNET, exe?: string):
   AskModel {
   return async (system, prompt) => (await gatedCommand({
     provider: "anthropic", model, query: prompt, estimateUsd: 0.03 },

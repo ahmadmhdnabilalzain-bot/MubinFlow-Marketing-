@@ -81,9 +81,8 @@ const say = (s = '') => { lines.push(s); console.log(s); };
 
 const { sdkSession, doorSession, runnerSocialAgents } = await import(
   '../packages/runner/src/index.ts');
-const model = 'claude-sonnet-5-6';
-const real = runnerSocialAgents({ root: repo, model,
-  session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
+const real = runnerSocialAgents({ root: repo,
+  session: doorSession(sdkSession(), { estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });
 // The loop writer's review is held (4ts), so the free run keeps the
 // runner's writer and hands it, as notes, the guides the loop writer
@@ -118,7 +117,7 @@ const portsFor = (job, dir) => genFilmPorts({ job,
   jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'loop', python,
   faceModel, capUsd: 12, brief: { business: brief.business, order: O } });
 const records = memoryRecords();
-const wiring = await socialOrderWiring({ records, model, agents,
+const wiring = await socialOrderWiring({ records, agents,
   base: path.join(work, 'base'), jobsRoot: process.env.MF_JOBS_ROOT,
   catalogue: await catalogueSummary(), briefOf: async () => brief,
   capUsd: 12,

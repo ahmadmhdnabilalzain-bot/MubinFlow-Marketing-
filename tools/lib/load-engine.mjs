@@ -7,6 +7,8 @@ import { createRequire } from "node:module";
 import { capOf } from "./capacity-inputs.mjs";
 import { orderPlan, unitKindOf } from "./capacity-plan.mjs";
 import { wantOf } from "./capacity-rate.mjs";
+import { SONNET }
+  from './claude-pair.mjs';
 
 const q = await import("../../packages/queue/src/index.ts");
 const host = await import("../../packages/host-pg/src/index.ts");
@@ -21,12 +23,12 @@ export async function openDb() {
   return db;
 }
 
-const VENDOR = (res) => res === "model" ? "anthropic:claude-sonnet-5-6"
+const VENDOR = (res) => res === "model" ? `anthropic:${SONNET}`
   : `fal:${res}`;
 
 /** Limit rows: the model's tier row and each vendor's calls a minute. */
 export function limitRows(inp) {
-  const rows = q.limitRowsFor("claude-sonnet-5-6", inp.tier);
+  const rows = q.limitRowsFor(SONNET, inp.tier);
   for (const [res, v] of Object.entries(inp.vendors)) {
     if (res === "model" || !v.perMin) continue;
     rows.push({ vendor: VENDOR(res), keyId: "default", dim: "requests",

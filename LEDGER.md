@@ -5643,7 +5643,7 @@ The owner's words are in
   includes all social media platforms possible "exclude pinterest" and add
   the missings such as meta".
   Rule: the service is named "Paid ads management" wherever a client or an
-  agent reads it. It covers Meta (Facebook and Instagram), TikTok, Snapchat,
+  agent reads it. It covers Meta (Facebook, Instagram), TikTok, Snapchat,
   LinkedIn, X, Reddit, and Google with YouTube, each able to build a
   campaign, paused. No Pinterest ads.
 - **5dl** (2026-12-25) Owner, going to sleep: "leave you to finish the

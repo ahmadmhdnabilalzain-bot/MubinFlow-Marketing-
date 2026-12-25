@@ -29,9 +29,8 @@ const post = { kind: 'post', platform: 'instagram', day: '2026-12-23',
     + 'من الاثنين إلى الجمعة، في القوز.' } };
 const plate = path.join(out, 'p1.png');
 fs.writeFileSync(plate, standInPng(64));
-const model = 'claude-sonnet-5-6';
-const agents = runnerSocialAgents({ root: repo, model,
-  session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
+const agents = runnerSocialAgents({ root: repo,
+  session: doorSession(sdkSession(), { estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });
 const pics = asImages(socialLook({ picture: plate, dir: out }));
 const r = await withUsage({ job: 'INT-seat-sees', step: 'social-seat',

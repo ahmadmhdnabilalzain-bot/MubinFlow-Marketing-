@@ -22,7 +22,7 @@ import { jobWorld, CLIENT } from "../tests/job-world";
 const say = (s: string) => console.log(s);
 const root = process.env["MF_JOBS_ROOT"];
 if (!root) throw new Error("set MF_JOBS_ROOT");
-process.env["MARKETING_CHAT_MODEL"] = "claude-sonnet-5-6";
+process.env["MARKETING_CHAT"] = "on";
 process.env["MF_RUN_BUDGET_USD"] = "2";
 const w = await jobWorld();
 const tune = mkdtempSync(path.join(tmpdir(), "scene-live-"));
