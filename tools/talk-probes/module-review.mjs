@@ -21,7 +21,7 @@ async function run(review) {
   const deps = { catalogueRoot: dir, jobsRoot: dir, interact: async () => [],
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
     ask: async (q) => ({ costUsd: 0, text: q.step !== 'review'
-      ? JSON.stringify({ code: CODE })
+      ? JSON.stringify({ code: CODE, words: 'I changed what was asked.' })
       : q.actions ? review() : upWords(q.task) }) };
   deps.ask = counted(deps.ask);
   let faults;

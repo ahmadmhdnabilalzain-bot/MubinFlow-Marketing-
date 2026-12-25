@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { keepJson, readKept, settle, talkProblems }
+import { LATER, keepJson, readKept, settle, talkProblems }
   from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
@@ -44,31 +44,35 @@ const MAKER = 'film-editor';
 // own reading of a film that passes, never by code
 async function barTalk({ record, out, bar, d, save }) {
   const film = record.film.slice(0, 12);
-  const seen = (keep) => Object.values(record.aspects ?? {}).filter(keep)
-    .map((a) => a?.seen).filter(Boolean).join('; ');
-  const said = seen(() => true);
-  const failed = () => seen((a) => a?.pass === false);
-  const talk = await settle(record.talks, {
-    id: nextTalkId(record.talks, 'film-bar'),
+  const seen = (list) => list.map((a) => a?.seen).filter(Boolean)
+    .join('; ');
+  const id = nextTalkId(record.talks, 'film-bar');
+  const talk = await settle(record.talks, { id,
     channel: 'film-bar', opener: OPENER, answerer: MAKER,
-    event: 'answerer', about: 'Does the film meet every line of the bar?',
+    // the question and the hand-over are facts, nobody's speech
+    event: 'answerer', about: `film ${film} compared with the bar`,
     handed: `film ${film}`, save,
     read: async () => {
-      const why = barFault(record, out, bar);
-      // the watcher's own words; the code's fault is thrown, never said
-      return { settled: !why, words: failed() || said };
+      const all = bar.aspects.map(({ id }) => record.aspects?.[id]);
+      const settled = !barFault(record, out, bar);
+      const words = seen(settled ? all : all.filter((a) => !a?.pass));
+      // a line nobody judged has no words: the bar holds the film itself
+      return words ? { settled, words } : LATER;
     },
     // only a remade film answers: the same one again waits for its maker
     again: async (_open, t) => {
       if (t.turns.some((x) => x.kind === 'event'
-        && x.text.includes(film))) throw held(barFault(record, out, bar));
+        && x.text.includes(film))) {
+        throw held(barFault(record, out, bar));
+      }
       return { event: `remade film ${film}` };
     },
-    ...bossTalk(async (...ask) => {
+    ...bossTalk(async (...said) => {
       if (!d.barSay) throw held('this host has no seat to rule the talk');
-      return d.barSay(...ask);
+      return d.barSay(...said);
     }) });
-  return talkProblems([talk])[0];
+  return { open: talkProblems([talk])[0],
+    ruling: talk.turns.findLast((x) => x.kind === 'ruling')?.text };
 }
 
 /** The film compared with the bar and the record filed beside it, or the
@@ -85,9 +89,10 @@ export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
     fromFilms: bar.fromFilms, aspects: got.aspects, talks };
   const save = () => keepJson(file, record);
   save();
-  const open = await barTalk({ record, out, bar, d, save });
+  const { ruling, open } = await barTalk({ record, out, bar, d, save });
   // the bar's own fault is told first; a talk left open holds as well
   const why = barFault(record, out, bar) || open;
-  if (why) throw held(why);
+  // a ruling ends the talk, never the bar: whoever remakes is told it
+  if (why) throw held(ruling ? `${why}; ruled: ${ruling}` : why);
   return { file: name, aspects: record.aspects };
 }

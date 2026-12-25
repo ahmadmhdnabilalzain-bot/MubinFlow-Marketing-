@@ -220,7 +220,7 @@ describe("a point kept not fixed twice", () => {
         const own = w === WHO[0];
         expect((await review(r, w, 3, { touches: [SUM],
           ...(own ? { closes: [{ point: "k1", how: "not-fixed",
-            words: "Still not there." }] } : {}) })).ok).toBe(true);
+            words: "Still no basis." }] } : {}) })).ok).toBe(true);
       }
       expect((await decide(r, 3, "return", [{ item: "Fix k1 first",
         owner: MAKER }], ["s2-1"])).ok).toBe(true);

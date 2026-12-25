@@ -15,18 +15,21 @@ async function run(settled) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-open-'));
   const seat = async (c) => {
     let text = 'The room is the cover, lit from the left.';
-    if (c.task.startsWith('The writer says')) {
+    if (c.task.includes('The writer says')) {
       text = JSON.stringify({ settled, words: settled ? 'accepted'
         : 'the room is missing' });
     }
-    if (c.task.startsWith('Two of our agents')) text = ruled('Keep the room.');
-    if (c.task.startsWith('Say whether you have')) {
+    if (c.task.includes('Two of our agents')) text = ruled('Keep the room.');
+    if (c.task.includes('Say whether you have')) {
       text = had('I keep the room.');
     }
     return { text, costUsd: 0 };
   };
-  await openingTalk({ file: path.join(dir, 'order.json'), jobNumber: 'J1',
-    order: {} }, { ask: counted(seat), jobsRoot: dir }, NOTE);
+  const file = path.join(dir, 'order.json');
+  const order = { scenario: 'new', records: [] };
+  fs.writeFileSync(file, JSON.stringify(order));
+  await openingTalk({ file, order, jobNumber: 'J1' },
+    { ask: counted(seat), jobsRoot: dir }, NOTE);
   return talksAt(path.join(dir, 'docs', 'opening-talks.json')).talks[0];
 }
 

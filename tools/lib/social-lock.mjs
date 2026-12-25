@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { bibleOf, filePerson } from './people-cast.mjs';
 import { received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 
 const sharp = createRequire(new URL(
   '../../packages/asset-pipe/package.json', import.meta.url))('sharp');
@@ -92,12 +93,14 @@ export async function lockStep({ w, dir, take, character, ask, model, say,
     return got;
   };
   let seen = await look('');
-  await received(talks, { prefix: `direction/lock/${take}`,
+  const talk = await received(talks, { prefix: `direction/lock/${take}`,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(seen), say,
     save, redo: async (q) => {
       seen = await look(`\nThe maker asks: ${q}`);
     } });
+  const [held] = talkProblems([talk]);
+  if (held) throw new Error(`nothing is locked: ${held}`);
   if (character) {
     const { face, skin, signature } = seen;
     filePerson(dir, character.id, { ...bibleOf(character, w.picture),

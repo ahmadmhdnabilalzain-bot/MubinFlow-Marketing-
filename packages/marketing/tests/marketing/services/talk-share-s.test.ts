@@ -155,6 +155,22 @@ describe("support: a matter passed up is confirmed back", () => {
       expect(spoken(t).map((u) => u.text))
         .toEqual(["We have sent it again."]);
     });
+  it("asks a seat with no words three times, then holds", async () => {
+    let asked = 0;
+    const x = await supportTalk(true, async (a) => {
+      if (a.round === 1) {
+        return { ok: true, en: "Passing it up.", ar: "أرفعه.",
+          settled: false };
+      }
+      asked += 1;
+      return { ok: true, en: " ", ar: " ", settled: true };
+    });
+    const t = await only(x.r, "support");
+    expect([asked, spoken(t), t.state]).toEqual([3, [], "open"]);
+    const l = await x.r.ports.store.list(CLIENT, "alarm");
+    expect(l.ok && l.records.map((y) => y.record.kind))
+      .toContain("talk-held");
+  });
   it("files no answer for a seat that drafted nothing", async () => {
     const x = await supportTalk(true, async (a) => a.round === 1
       ? { ok: true, en: "Passing it up.", ar: "أرفعه.", settled: false }

@@ -14,7 +14,7 @@ import { marketingPlainArabicLines } from "../src/plain";
 
 const seat = (model: "sonnet" | "opus"): MarketingSeat => ({
   seat: `test-${model}`, model: `${model}-test`,
-  ask: async () => "VERDICT: pass" });
+  ask: async () => "VERDICT: pass\nSAID: The lines read as written." });
 const clean = async () => [
   { tool: "languagetool" as const, ran: true as const, findings: [] },
   { tool: "camel" as const, ran: true as const, findings: [] }];

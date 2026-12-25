@@ -37,7 +37,7 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
   const talk = await settle(talks, { id: nextTalkId(talks, 'study-sheet'),
     channel: 'study-sheet', opener: 'marketing-analyst',
     answerer: 'film-editor', event: 'answerer',
-    about: 'Are the sheets enough to report from?',
+    about: `${parts.length} reel sheets handed over to report from`,
     answer: material(), save, read,
     again: async (why) => {
       parts = await sheets(why);

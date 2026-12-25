@@ -12,6 +12,7 @@ import {
 } from "./protocol";
 import {
   marketingArabicTextHash, type MarketingArabicRecord,
+  type MarketingArabicReview,
 } from "./record";
 import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
@@ -85,9 +86,10 @@ export async function marketingArabicApproved(
   const talks = new ArabicTalks(input.subject, now, d.talks);
   let held: string | undefined;
   const earlier: string[] = [];
-  // a ruling lifts a reader once, and sends the text back once
-  const lifted = new Set<ArabicRole>();
-  let returned = false;
+  // a ruling lifts a reader once, and sends the text back once: over
+  // restarts too, so a ruling already on the shelf has used it
+  const lifted = new Map<ArabicRole, MarketingArabicReview>();
+  let returned = (await talks.all()).some((t) => t.stands === false);
   for (let n = 0; ; n++) {
     let r;
     try {
@@ -109,15 +111,17 @@ export async function marketingArabicApproved(
     }
     if (r.unreadable) { held = r.unreadable; break; }
     // what a ruling says the writer must now do with the text
-    let order = "";
+    let order = await talks.owed();
     if (r.faults.length === 0) {
-      order = await talks.owed();
-      if (order === "" || returned) break;
+      if (order === "" || (returned
+        && n >= MARKETING_ARABIC_MAX_REWRITES)) break;
     } else if (n >= MARKETING_ARABIC_MAX_REWRITES) {
       // a checker's fault is held by code: no ruling is asked to lift it
       if (!returned && r.round.engineFaults.length === 0) {
         const had = lifted.size;
-        for (const role of await talks.finish(d)) lifted.add(role);
+        for (const role of await talks.finish(d)) {
+          lifted.set(role, r.round.reviews.find((v) => v.role === role)!);
+        }
         // the same text is read again: it takes the round's place
         if (lifted.size > had) {
           rounds.pop();
@@ -125,7 +129,7 @@ export async function marketingArabicApproved(
           continue;
         }
         order = await talks.owed();
-      }
+      } else order = "";
       if (order === "") {
         held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
         break;
@@ -171,6 +175,8 @@ export async function marketingArabicApproved(
     drift = next.flatMap((l, i) => marketingRewriteDrift(base[i]!, l));
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
+    // a ruling was made on the text before this one
+    lifted.clear();
   }
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {

@@ -15,7 +15,7 @@ import { makeDirections } from './lib/social-directions.mjs';
 import { drafter } from './lib/social-buyer-profile.mjs';
 import { strategyStatements } from './lib/strategy-statements.mjs';
 import { comparedWithBar } from './lib/film-bar.mjs';
-import { settleScript } from './lib/social-film-script.mjs';
+import { scriptHolds, settleScript } from './lib/social-film-script.mjs';
 
 /** A seat that never takes the work and never confirms the ruling. */
 function no(prompt) {
@@ -127,7 +127,9 @@ test('a film that passes the bar is held while its talk is open',
 test('a film script is not settled while its talk is open', async () => {
   const got = { script: { scenes: [] }, reading: { offered: 'bread' },
     talks: [gone('film-script', 'creative-director', 'copywriter')] };
-  await assert.rejects(settleScript({ got, save: () => {},
+  await settleScript({ got, save: () => {},
     ask: async (a) => ({ text: no(a.task) }), write: async () => '{}',
-    brief: {} }), /script is not settled/);
+    brief: {} });
+  // the hold the frames and the page ask before anything is made
+  assert.match(scriptHolds(got).join(), /not confirmed/);
 });

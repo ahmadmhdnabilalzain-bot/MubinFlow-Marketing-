@@ -1,5 +1,6 @@
 // A change taken up again after a stop buys no second picture, whether
 // the change touched the words alone or the picture too.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,7 +20,7 @@ async function order(revise) {
   const seams = socialSeams({ base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: 'INT-social-resume',
     arabicGate: standInArabic, catalogue: 'CAT',
-    agents: { write: async () => [post], seat: async () => ({ ok: true }),
+    agents: { write: async () => [post], seat: async () => SEAT_YES,
       repair: async (_b, w) => w, revise },
     pictures: async () => { bought += 1;
       return { bytes: standInPng(), standIn: false }; },

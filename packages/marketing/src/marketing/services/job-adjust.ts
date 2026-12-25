@@ -124,7 +124,7 @@ async function told(env: MarketingJobEnv, k: K,
   move: MarketingBuildMove, words: string): A {
   const r = await marketingBuildTalk(env.store, { ...k, now: env.now(),
     maker: MARKETING_BUILD_MAKER, reviewer: MARKETING_BUILD_REVIEWER },
-  move, words.trim() || "Changes are asked on the built site.");
+  move, words);
   return r.ok ? marketingOk() : marketingRefuse(r.code, r.message);
 }
 
@@ -152,6 +152,11 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   if (by.kind !== "agent" || by.id !== MARKETING_BUILD_REVIEWER) {
     return marketingRefuse("not-the-reviewer",
       `only the ${MARKETING_BUILD_REVIEWER} reviews the change`);
+  }
+  // the verdict is filed as the reviewer's turn: its own words, or none
+  if (change.trim() === "") {
+    return marketingRefuse("no-words",
+      "give the verdict in your own words: what you saw, what to change");
   }
   const closed = await marketingCloseStep(env,
     key(k, "review", MARKETING_BUILD_REVIEWER), by, verdict);

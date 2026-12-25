@@ -91,7 +91,7 @@ export type FilmFacts = { file?: string; lengthMs?: number;
   error?: string };
 /** One picture a seat is shown: the post's own picture, a still. */
 export type SeatPicture = { path: string; mediaType: string };
-export type SeatAnswer = { ok: true } | { ok: false; reasons: string[] };
+export type SeatAnswer = { ok: boolean; reasons: string[] };
 
 const FRAME = /(contact-?sheet|^[a-z]*\d+-sheet\.|(^|[-_.])frames?[-_.]?\d)/i;
 const str = { type: "string" };
@@ -173,9 +173,9 @@ const oneTool = (langs: Lang[]): SessionTool => ({ name: "piece",
   description: "The post, written again. Call it once.",
   inputSchema: piece(langs) as never });
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
-  + "judgement of the post: approve it, or return it with reasons. "
-  + "Call it once.", inputSchema: { type: "object",
-  required: ["verdict", "reasons"], properties: { verdict: {
+  + "judgement of the post: approve it, or return it. Give your reasons "
+  + "in your own words either way. Call it once.", inputSchema: {
+  type: "object", required: ["verdict", "reasons"], properties: { verdict: {
     enum: ["approve", "return"] }, reasons: { type: "array",
     items: str } } } };
 
@@ -501,7 +501,6 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
           : [])].join("\n\n"),
         { tools: [], call: async () => undefined, firstImages: pictures });
       if (!r.value) throw new Error(r.error ?? "the seat gave nothing");
-      return r.value.verdict === "approve" ? { ok: true }
-        : { ok: false, reasons: r.value.reasons };
+      return { ok: r.value.verdict === "approve", reasons: r.value.reasons };
     }, stats };
 }

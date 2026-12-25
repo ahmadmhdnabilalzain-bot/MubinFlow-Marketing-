@@ -19,7 +19,9 @@ export function probeFaults(id, got, rounds = 3) {
   if (rounds === 0) return out;
   no(turns(t, 'again').length === rounds && turns(t, 'ruling').length === 1,
     `no round ${rounds} that goes up to a ruling`);
+  // one who opened the talk and decided it confirms nothing of their own
+  const sides = t?.ruler === t?.asker ? 1 : 2;
   no(t?.state === 'confirmed' && new Set(turns(t, 'confirm')
-    .map((x) => x.by)).size === 2, 'the ruling is not confirmed by both');
+    .map((x) => x.by)).size === sides, 'the ruling is not confirmed by both');
   return out;
 }

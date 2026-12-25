@@ -1,6 +1,7 @@
 // An approved script is rendered as approved, or not at all (LEDGER 4xa):
 // a repair of a refused render that changes a word is neither kept nor
 // rendered. Stand-ins only; nothing is spent.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -100,7 +101,7 @@ test('a senior rework is checked against the client\'s own files',
     const org = JSON.parse(fs.readFileSync(`${root}/org/org.json`, 'utf8'));
     const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'af-senior-'));
     let reads = 0;
-    const seat = async () => (reads++ ? { ok: true }
+    const seat = async () => (reads++ ? SEAT_YES
       : { ok: false, reasons: ['once more'] });
     const { senior } = seniorSeam({ jobsRoot: jobs, jobOf: () => 'INT-x',
       motion: { refusal: async (_m, files) => { given.push(files);
