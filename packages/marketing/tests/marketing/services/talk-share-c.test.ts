@@ -158,6 +158,35 @@ describe("through the orchestrator", () => {
 });
 
 describe("council: each seat confirms the chair's ruling", () => {
+  const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
+  const run = (m = three()) => marketingRunCouncil(input, m,
+    { rng: seeded(), judge: "alpha" });
+  const isConfirm = (p: string) => p.startsWith("Confirm the ruling");
+  /** beta answers its confirmations in the order given; the chair and
+   * the ruling answer in words. */
+  const says = (answers: (boolean | Error)[]) => {
+    const m = three();
+    const real = m[1]!.ask.bind(m[1]);
+    let n = 0;
+    m[1]!.ask = async (a) => {
+      if (!isConfirm(a.prompt)) return real(a);
+      const x = answers[Math.min(n++, answers.length - 1)]!;
+      if (x instanceof Error) throw x;
+      return { costUsd: 0, text: JSON.stringify({ confirm: x,
+        words: x ? "Taken." : "My draft was better." }) };
+    };
+    const chair = m[0]!.ask.bind(m[0]);
+    m[0]!.ask = async (a) => {
+      if (a.prompt.startsWith("A seat objects")) {
+        return { costUsd: 0, text: '{"answer": "Not taken: weaker."}' };
+      }
+      if (a.prompt.startsWith("Rule on")) {
+        return { costUsd: 0, text: '{"ruling": "The five stand."}' };
+      }
+      return chair(a);
+    };
+    return m;
+  };
   const talk = (r: MarketingCouncilRun, seat = "beta") =>
     r.talks!.find((t) => t.seat === seat)!;
 
