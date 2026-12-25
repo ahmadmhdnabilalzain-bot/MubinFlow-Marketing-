@@ -10,7 +10,10 @@ import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, UNREAD } from './talk-ruling.mjs';
-import { LATER, settle, TALK_CHARS } from './talks.mjs';
+import { LATER, settle } from './talks.mjs';
+
+// how much of one source document the task shows
+const SHOWN = 6000;
 
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
@@ -20,9 +23,9 @@ const CLIENT_GIVEN = new Set(['client-brief']);
 
 export const shown = (body) => {
   const text = JSON.stringify(body);
-  return text.length <= TALK_CHARS ? text
-    : `${text.slice(0, TALK_CHARS)}\n[cut here: ${text.length} `
-      + `characters, the first ${TALK_CHARS} shown]`;
+  return text.length <= SHOWN ? text
+    : `${text.slice(0, SHOWN)}\n[cut here: ${text.length} `
+      + `characters, the first ${SHOWN} shown]`;
 };
 
 async function sourceOf(w, at) {

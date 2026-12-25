@@ -70,9 +70,6 @@ export async function ruling(r, t, spec, at) {
     ...(asked(now) >= 2 ? { stop: `${stop}; the talk is kept` } : {}) };
 }
 
-const HAVE_AGAIN = 'The ruling is final. What is asked is your '
-  + 'confirmation that you have it.';
-
 const haveRead = (reply) => {
   const h = haveOf(reply);
   return h.unread || !h.words ? undefined : h;
@@ -83,9 +80,14 @@ const holding = (now, who, text) => ({ ok: true, held: true, talk: { ...now,
   turns: [...now.turns, { by: who, kind: 'event', text,
     at: new Date().toISOString(), refusal: true }] } });
 
-/** One side's word on the ruling, asked once more after a no. A second no
- * is a refusal, and a side that confirms nothing readable is asked ASKINGS
- * times: either holds the talk. `file` keeps each asking. */
+/** The manager's answer to `who`'s question on the ruling, or LATER. */
+const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
+  () => spec.rule(shown), (x) => ruleOf(x) ?? undefined, () => file(now));
+
+/** One side's word on the ruling. A side does not refuse it: where it does
+ * not confirm, its words are a question, the manager answers in full and
+ * the side is asked again. A second question, or nothing readable in
+ * ASKINGS askings, holds the talk. `file` keeps each asking. */
 export async function confirmHad(r, t, spec, at, file) {
   if (silentHeld(t)) return LATER;
   const who = r.marketingTalkWaits(t)[0];
@@ -101,9 +103,13 @@ export async function confirmHad(r, t, spec, at, file) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    if (n === 1) return holding(now, who, `${who} refused: ${said}`);
-    now = r.marketingTalkEvent(now, who, HAVE_AGAIN, at());
-    shown = { ...now, answer: `${HAVE_AGAIN}\n\n${t.answer}` };
+    if (n === 1) return holding(now, who, `${who} still asks: ${said}`);
+    const got = await answered(now, spec, now, file);
+    if (got === LATER) return LATER;
+    if (!got) return holding(now, who, `No answer to ${who}: ${said}`);
+    now = r.marketingTalkEvent(now, now.ruler, got.words, at());
+    shown = { ...now, answer: `${t.answer}\n\nYou asked: ${said}\n`
+      + `The manager answers: ${got.words}` };
   }
   return undefined;
 }
