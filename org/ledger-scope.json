@@ -1238,6 +1238,7 @@
   "5dp": "lead",
   "5dq": "lead",
   "5dr": "lead",
+  "5ds": "lead",
   "5dj": [
    "social-content"
   ],
@@ -4105,6 +4106,7 @@
   "5dp": "the talk code, the asks and the payment door carry it",
   "5dq": "the checklist files, the chat and the payment door carry it",
   "5dr": "how the lead applies an order; a test over the rows holds it",
+  "5ds": "how the lead reports; the list itself carries it",
   "5do": "when the lead's clean-up runs; no order's agent does it",
   "5dm": "a clean-up the lead owes; no order's agent does it",
   "5di": "the service list itself carries it, with a test over every file",

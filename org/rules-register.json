@@ -31490,6 +31490,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ds",
+   "source": {
+    "ledger": "5ds",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's not only you do it, you have to confirm and prove it ",
+    "to me\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every point of the owner confirmed by the lead, with its ",
+    "proof."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

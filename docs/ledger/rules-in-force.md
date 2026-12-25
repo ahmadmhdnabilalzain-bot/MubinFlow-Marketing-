@@ -2873,3 +2873,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   since the three tasks began, one row names the old thing, how it is searched
   for, and a test that fails if it comes back. Work is not done while such a row
   is missing or finds anything.
+- 5ds: every order of the owner is written point by point in
+  `docs/owner-orders.md` the moment it comes. A point is confirmed only when the
+  lead has seen it in the code, run its test, searched for anything against it
+  and found it on main with green checks. The owner is given the list with what
+  is confirmed and what is not. No test the owner directs is run before all
+  these points pass again. No limit ends a conversation.

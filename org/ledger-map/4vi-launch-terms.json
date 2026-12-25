@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5ds",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the list stands; its points are not confirmed yet"
+ },
+ {
   "id": "5dr",
   "class": "rule",
   "grade": "partial",

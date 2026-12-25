@@ -5753,3 +5753,20 @@ The owner's words are in
   For each order since the three tasks began, one row names the old thing,
   how it is searched for, and a test that fails if it comes back. Work is
   not done while such a row is missing or finds anything.
+- **5ds** (2026-12-25) Owner: "It's not only you do it, you have to confirm
+  and prove it to me"; "You have to prepare it like a sort of a checklist
+  and confirm to me that every step of it was done and proved in the code
+  and nothing goes against it"; "otherwise, now I don't know if you're doing
+  what I'm saying or you're just reading my messages and moving forward";
+  "everything that I asked in a checklist: confirmed, passed, tested,
+  nothing goes against it, merged, green, everything." Later: "I ask you
+  any question from what I said in the ledger, and you give me something
+  opposite, that's a disaster"; that a conversation stopped "because there
+  was a limit on the conversation ... While you know that I already briefed
+  you that this should not happen ... that's not acceptable at all".
+  Rule: every order of the owner is written point by point in
+  `docs/owner-orders.md` the moment it comes. A point is confirmed only when
+  the lead has seen it in the code, run its test, searched for anything
+  against it and found it on main with green checks. The owner is given the
+  list with what is confirmed and what is not. No test the owner directs
+  is run before all these points pass again. No limit ends a conversation.
