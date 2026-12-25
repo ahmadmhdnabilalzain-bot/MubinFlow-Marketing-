@@ -43,3 +43,15 @@ ok 13 - each built tools channel, run for real, blocks, confirms and goes up
 ok 14 - a probe that shows nothing is refused
 # pass 14
 # fail 0
+
+Guard after its change ad725bc09a, my files:
+ok 1 - an empty talks list over an open talk is seen
+ok 2 - a ruling nobody reads is seen
+ok 3 - words code wrote under an agent are seen
+ok 4 - a question opened as an event is nobody's words
+ok 5 - a bare event is a fact of code, not words
+ok 6 - a talk handed to a printer is not read
+ok 7 - a fixed word turned into text is still code's
+ok 8 - an allowed row must still name a hit, and say why
+ok 9 - no row of the allowed list is dead
+Left in my files: people-talk:127 (E's file now).
