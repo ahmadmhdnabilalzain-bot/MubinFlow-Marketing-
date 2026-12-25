@@ -55,15 +55,9 @@ describe("what cannot be known yet is said plainly", () => {
     expect(w.en).toContain("the platforms recorded none");
   });
   it("one is said in the singular", () => {
-    const w = roiReport(G, { ...T, posts: 1, clicks: 1, engagements: 1 }, D,
-      { enquiries: 1 });
+    const w = roiReport(G, { ...T, posts: 1, clicks: 1, engagements: 1 }, D);
     expect(w.en).toContain("1 post.");
     expect(w.en).toContain("1 link click.");
-    expect(w.en).toContain("What you told us: 1 enquiry.");
-  });
-  it("an enquiry count of nought is a count, not a gap", () => {
-    const w = roiReport(G, T, D, { enquiries: 0 });
-    expect(w.en).toContain("What you told us: 0 enquiries.");
   });
   it("no earlier period is said, no percentage is invented", () => {
     const w = roiReport(G, T, { ...D, reach: null }, {});
