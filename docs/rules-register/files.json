@@ -15866,7 +15866,7 @@
   },
   {
    "id": "org/settled/RULINGS.md",
-   "rules": 109,
+   "rules": 107,
    "kinds": "all",
    "words": [
     "- **How fast may a TikTok budget rise?** At most 20 per ",
@@ -16084,7 +16084,7 @@
   },
   {
    "id": "org/settled/more-logo.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "\"Must an ad to UAE consumers carry Arabic when the brief\", ",
@@ -16515,10 +16515,11 @@
   },
   {
    "id": "org/settled/service.json",
-   "rules": 12,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "\"roundsSold must equal 1\", ⏎ \"roundsSold must equal 1\","
+    "\"roundsSold must equal 1\", ⏎ \"Website: never by silence ",
+    "(4rm, 4rg).\""
    ],
    "check": "code",
    "evidence": [
@@ -16527,12 +16528,11 @@
   },
   {
    "id": "org/settled/uae.json",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "\"A wider window, never beyond 07:00 to 21:00, only when ",
-    "the client\", ⏎ \"answer\": [\"At once, and never later than ",
-    "24 hours, in every channel.\"],"
+    "\"answer\": [\"At once, and never later than 24 hours, in ",
+    "every channel.\"], ⏎ \"never a flag\"],"
    ],
    "check": "code",
    "evidence": [

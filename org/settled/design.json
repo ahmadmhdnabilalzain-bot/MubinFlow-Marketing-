@@ -1589,18 +1589,6 @@
 "authority": "Stationery playbook trap note",
 "date": "2026-12-14",
 "places": [
-{
-"file": "skills/business-kit/playbooks/make-the-stationery.md",
-"line": 37,
-"says": "Check a 5 mm unprinted edge.",
-"becomes": "10 mm when printed in house."
-},
-{
-"file": "skills/business-kit/playbooks/make-the-stationery.md",
-"line": 111,
-"says": "A footer inside 10 mm fails to print.",
-"becomes": "No change."
-}
 ]
 },
 {

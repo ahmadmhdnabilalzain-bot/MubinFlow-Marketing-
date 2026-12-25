@@ -178,7 +178,6 @@ showed them, so they are leads for the next rival read, not gaps.
 | Chart or timeline infographic post | JF, SS case pages | `ledger` stat only |
 | Seamless panorama across carousel slides | FB, OG feeds | none |
 | Product cut-out on colour block | FB, 99 tiles | no cut-out step |
-| Announcement or countdown flyer | LY, MB feeds | `billboard` only |
 
 Next step for the lead: one rival read (`tools/web.mjs read`) of the
 feedbird and 99dollarsocial portfolio pages for these six, then rows.

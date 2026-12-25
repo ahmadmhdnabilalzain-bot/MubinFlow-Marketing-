@@ -121,6 +121,7 @@ export const HISTORY = [
   ['docs/ledger', 'closed decisions'],
   ['docs/history/', 'chat history'],
   ['docs/verification/', 'filed runs and reviews'],
+  ['docs/audit/', 'dated record'],
   ['docs/briefs/', 'briefs of finished work, and this one'],
   ['docs/research/', 'studies as read'],
   ['docs/benchmarks/', 'studies as read'],

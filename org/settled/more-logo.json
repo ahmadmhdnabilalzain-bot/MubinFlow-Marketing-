@@ -94,26 +94,6 @@
    ]
   },
   {
-   "id": "ooh-sold",
-   "kind": "conflict",
-   "question": [
-    "Is outdoor advertising creative part of a sold service?"
-   ],
-   "status": "open",
-   "answer": [
-    "Not said: the sold list does not name it."
-   ],
-   "condition": [],
-   "authority": [
-    "org/settled/README.md"
-   ],
-   "date": "2026-12-24",
-   "places": [],
-   "recommendation": [
-    "Sell it under paid ads only if the owner says so."
-   ]
-  },
-  {
    "id": "arabic-face",
    "kind": "conflict",
    "question": [

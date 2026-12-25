@@ -364,14 +364,6 @@ the README settles it.
 - **Does a UAE visitor have to agree before analytics or recording tags?**
   Yes: opt-in before analytics, advertising and recording tags. (Strictly
   necessary storage needs no consent. Agency reading, not legal advice.)
-- **Does the agency sell, or plan to sell, email or messaging marketing?** No.
-  There is no email marketing service and no campaign or bulk email for
-  anyone. The only mail sent is order service mail. (Order service mail to the
-  person who ordered.)
-- **May an agent plan, write or send an email or WhatsApp campaign or flow?**
-  No campaign or bulk send for anyone. A client who already runs email is not
-  served by the agency. (Whether a strategy may name email as the client own
-  task is an owner question (see ownerDecides).)
 - **Does the agency answer a client WhatsApp chats?** No. It directs people to
   the client WhatsApp or booking link. Comment and DM replies belong to the
   ads management service. (WhatsApp auto-replies may come later as a feature.)
@@ -545,10 +537,6 @@ the README settles it.
   mood across a site, a set and a film. Camera and styling follow the kind of
   piece inside that grade. (A documentary piece may look rougher, on the same
   grade.)
-- **May a plan include a photo or video shoot?** No shoot by the agency and no
-  UGC or influencer work until enough talent is registered. Pictures and films
-  are generated; a client's own photographs and footage are used. (Advice on a
-  client's own shoot is not a shoot we sell.)
 - **May a generated man wear the Emirati kandura in a promotion?** Not until
   the official rule is read or the client confirms casting in writing: a press
   report says the dress is reserved for Emirati citizens in advertising, and a
@@ -716,9 +704,6 @@ the README settles it.
 - **When does the client pay, and what waits for it?** Full price once the
   intake is complete, before any concept. No quote to accept first; access and
   onboarding follow payment. (Every service sold through an order.)
-- **Do we send campaign or bulk email, or WhatsApp marketing?** No, for
-  anyone. Only the order's own service mail. (Knowledge may stay for advice if
-  marked not offered.)
 - **Is VAT shown on a price?** No VAT is charged and no tax line is shown.
   (Supplier and permit costs may carry their own VAT.)
 - **May an agent quote the prices for search, logo, website and ads?** Newest
@@ -727,10 +712,6 @@ the README settles it.
 
 ## uae
 
-- **At what hours may a marketing SMS or WhatsApp promotion be sent?** The
-  agency default is 09:00 to 18:00 UAE time. The TDRA outer limit for
-  marketing SMS is 07:00 to 21:00. (A wider window, never beyond 07:00 to
-  21:00, only when the client confirms it in writing.)
 - **In Ramadan, when are offers released?** Social posts and email after
   iftar. SMS and WhatsApp promotion stays inside 09:00 to 18:00. (As for the
   send window: wider only with written client confirmation.)
