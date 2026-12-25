@@ -562,7 +562,7 @@
   ]},
   {"file":
    "creative-lever.md",
-   "hash":"3bbb473b9c",
+   "hash":"3ed192e3bb",
    "tags":[
    "creative","angle","read","angles","test","assets","three","client"
   ],"sections":[
@@ -1637,16 +1637,16 @@
   ]},
   {"file":
    "small-account.md",
-   "hash":"6e0be5af7f",
+   "hash":"697904ed95",
    "tags":[
    "orders","cost","rate","shop","booking","monthly","paid","capacity"
   ],"sections":[
    [1,1,"Playbook: plan a very small account"],
    [16,2,"Principle"],
    [22,2,"Steps"],
-   [68,2,"Worked example"],
-   [73,2,"Failure modes"],
-   [80,2,"Effort"]
+   [67,2,"Worked example"],
+   [72,2,"Failure modes"],
+   [79,2,"Effort"]
   ]},
   {"file":
    "specialist-review-notes.md",

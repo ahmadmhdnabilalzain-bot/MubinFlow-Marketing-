@@ -54,8 +54,7 @@ survey-based, not a count [S68].
 - Accounts ran at 105.5% of population, with 2 hours 50 minutes a day
   on social media and 8.2 platforms used a month [S68].
 - Top reasons for use: family and friends 46.8%, finding inspiring
-  things to buy or stimulate 30.4%, buying products 26.9%, following
-  influencers 23.1% [S68].
+  things to buy or stimulate 30.4%, buying products 26.9% [S68].
 - The same factsheet lists Botim among the most-used apps and Instagram
   among the most downloaded [S68]. Botim carries calls: see the
   calls note below.

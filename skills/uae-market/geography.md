@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14 for emirates, regions and address systems. Arabic
 place names are general knowledge [judgment]; check them against the
-client's own signs before use.
+client's own signage before use.
 
 Read when targeting locations, writing place names or handling
 addresses.
@@ -35,7 +35,7 @@ addresses.
 
 ## Dubai and the northern emirates
 
-Names from general knowledge; check them against the client's signs
+Names from general knowledge; check them against the client's signage
 [judgment].
 
 - Dubai: Downtown Dubai (وسط مدينة دبي), Dubai Marina (دبي مارينا),
@@ -64,7 +64,7 @@ Names from general knowledge; check them against the client's signs
   building number [judgment].
 - Makani coverage outside Dubai, and the number of digits in an entrance
   number, were not confirmed on an opened page [unverified].
-- Rule: use the spelling the client uses on signs and on its map
+- Rule: use the spelling the client uses on signage and on its map
   listing, and keep Arabic and English names together [judgment].
 
 ## Choosing the location target
@@ -72,7 +72,7 @@ Names from general knowledge; check them against the client's signs
 - City or emirate: fits a service business with delivery by emirate;
   check that targeting uses the emirate and not a landline area code.
 - District or radius around a branch: fits retail and clinics; name
-  the district as the client's signs writes it, in Arabic and English.
+  the district as the client's signage writes it, in Arabic and English.
 - Workplace targeting: fits Dubai, where the day population is about a
   million larger than the night population [S61]; not a fit for residential
   services.

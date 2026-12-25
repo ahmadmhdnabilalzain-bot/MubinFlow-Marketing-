@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Read when a client sells to, signs up, features or hires someone under
 21, when a form or terms text states an age, when a competition or
-influencer brief names an age, or when a platform's under-15 rule hits
+brief names an age, or when a platform's under-15 rule hits
 a campaign. Data on children, consent steps and the under-13 rule:
 [children's data](children-data.md). Photos, voice and releases:
 [people in media](people-consent-in-media.md). Creator permits:

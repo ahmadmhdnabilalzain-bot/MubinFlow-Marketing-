@@ -106,3 +106,21 @@ test('an unsigned audit is asked once more, then nothing passes', async () => {
   assert.match(deps.calls[2].task, /a page was missed/);
   assert.equal(read(file).contactChecks, undefined);
 });
+
+test('a missing summary is asked again, never written by code', async () => {
+  const file = order({ 'en/index.html': SITE['en/index.html'] });
+  const deps = seat([]);
+  const ask = deps.ask;
+  deps.ask = async (q) => {
+    const made = await ask(q);
+    return q.step === 'contact-sign' ? made
+      : { ...made, text: '{"summary":"  ","findings":[]}' };
+  };
+  const r = await run(file, deps);
+  assert.equal(r.ok, false);
+  assert.match(r.message, /no summary/);
+  assert.match(deps.calls[1].task, /had no summary/);
+  assert.deepEqual(deps.calls.map((q) => q.step),
+    ['contact-check', 'contact-check']);
+  assert.equal(read(file).contactChecks, undefined);
+});

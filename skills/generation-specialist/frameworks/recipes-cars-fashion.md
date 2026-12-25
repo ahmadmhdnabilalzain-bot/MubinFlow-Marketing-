@@ -119,7 +119,7 @@ date read before acting.
 
 Pick the route by what must be exact:
 
-- A car with a specific badge, wheel or paint scheme: composite the real
+- A car with a specific badge, wheel or livery: composite the real
   photograph onto a generated scene, or shoot; a model changes small
   shapes and print.
 - A garment with a pattern, print or label: photograph the garment;

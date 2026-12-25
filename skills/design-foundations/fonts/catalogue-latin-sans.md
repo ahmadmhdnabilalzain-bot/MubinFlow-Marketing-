@@ -127,7 +127,7 @@ it [S2]. Licence, axes and Reserved Font Name notices were re-read on
 - **Barlow** · Jeremy Tribby · OFL 1.1 [S3]
   18 static styles. Latin.
   x 0.50, cap 0.70, line box 1.20 em; 694 glyphs.
-  Fits: sport, automotive, signs; slightly condensed. Fails: soft or luxury
+  Fits: sport, automotive, signage; slightly condensed. Fails: soft or luxury
   categories. Pair: Changa.
 
 - **Albert Sans** · Andreas Rasmussen · OFL 1.1 [S3]
