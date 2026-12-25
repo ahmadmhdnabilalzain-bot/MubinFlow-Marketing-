@@ -9,7 +9,9 @@ import { nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
-  makerOf, actOn, openOf, raise, said, waiting } from './approval-talks.mjs';
+  makerOf, actOn, openOf, raise, said, waiting, ruledTalks, confirmAgain }
+  from './approval-talks.mjs';
+import { talkProblems } from './talks.mjs';
 import { against, assertAgent, disagree, file, review }
   from './approval-review.mjs';
 import { askConsult, Unclear } from './approval-asks.mjs';
@@ -179,12 +181,25 @@ const actOnAll = async (run) => {
   for (const t of waiting(run)) await actOn(run, t);
 };
 
-/** A ruling an earlier run left unacted is taken up first: the maker
- * acts on it, and where the run stops at a return it stops here. */
-async function ruledBefore(run) {
+/** A ruled talk an earlier run left unfinished is taken up first, and
+ * nothing else is bought until it is finished: the missing confirmation is
+ * asked, then the maker acts. Where the run stops at a return it stops
+ * here; else the talk holds the piece with its reason. */
+async function ruledBefore(run, opts) {
+  const open = ruledTalks(run);
+  for (const t of open.filter((x) => x.state !== 'confirmed')) {
+    await confirmAgain(run, t);
+  }
   const due = waiting(run);
   await actOnAll(run);
-  return due.length && run.stopOnReturn && !waiting(run).length
+  const [left] = ruledTalks(run);
+  if (left) {
+    run.records.push(heldRow({ order: opts.order, matter: run.artifact,
+      seat: left.to, at: run.now(),
+      why: `${run.artifact} is held: ${talkProblems([left])[0]}` }));
+    return { status: 'held', by: left.to, records: run.records };
+  }
+  return due.length && run.stopOnReturn
     ? { status: 'returned', by: due[0].asker, records: run.records }
     : undefined;
 }
@@ -205,9 +220,9 @@ function finished(run, opts, r) {
 
 async function climb(run, opts) {
   const { artifact, matrix } = run;
-  await takenUp(run);
-  const back = await ruledBefore(run);
+  const back = await ruledBefore(run, opts);
   if (back) return back;
+  await takenUp(run);
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);
