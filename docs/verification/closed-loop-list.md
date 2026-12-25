@@ -25,10 +25,11 @@ Files read: 328. Not yet read: 0.
 
 ## Third search
 
-Targeted only: signer loops, lesson tools, the app marketing
-services and `org/artifacts.json`. Misses 10 to 13 came from it. It
-is not a proof that no other talk exists: files it surfaced were
-read in part or by header, not all of them whole.
+Targeted only: signer loops, lesson tools and the app marketing
+services. Misses 10 to 13 came from it. The consumers in
+`org/artifacts.json` and the app task kinds were not checked one by
+one. This is not a proof that no other talk exists: files the third
+search surfaced were read in part or by header, not all whole.
 
 ## Verdicts
 
@@ -287,6 +288,5 @@ read in part or by header, not all of them whole.
 - [0] tools/seat-sees-website-live.mjs
 
 ### no: measure, proof, dry run, words, questions or cost report
-
 
 Continued in `closed-loop-list-2.md`.
